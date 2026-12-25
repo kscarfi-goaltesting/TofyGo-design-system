@@ -1,4 +1,6 @@
-import { enMessages } from '@ds/core';
+import { cityNames, type CityName } from '@ds/art';
+import { hasCharacter } from '@ds/brand';
+import { enMessages, isCharacterPose } from '@ds/core';
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 import { render } from '../../test/render.tsx';
@@ -41,14 +43,18 @@ describe('Celebration', () => {
   });
 
   it('sonunda karakter şehrin eşyasıyla durur; eşyası çizilmemiş şehirde sevinen karesiyle', async () => {
-    const { getByLabelText, queryByLabelText, getByText, update } = await render(<Celebration kind="city" city="tokyo" title="We were here!" onAction={() => {}} />);
-    const { tokyo, correct } = enMessages.CharacterStage;
-    expect(queryByLabelText(tokyo)).toBeNull();
+    // Hangi şehrin eşyası çizili, marka söyler.
+    const [drawn, plain] = [cityNames.find((city) => isCharacterPose(city)), cityNames.find((city) => !isCharacterPose(city))];
+    const at = (city: CityName) => <Celebration kind="city" city={city} title="We were here!" onAction={() => {}} />;
+    const { queryByLabelText, getByText, update } = await render(at(drawn ?? plain!));
+    const stands = (as: keyof typeof enMessages.CharacterStage) => queryByLabelText(enMessages.CharacterStage[as]) !== null;
+    if (drawn) expect(stands(drawn)).toBe(false);
     await skip(getByText('We were here!'));
-    expect(getByLabelText(tokyo)).toBeOnTheScreen();
-    await update(<Celebration kind="city" city="cairo" title="We were here!" onAction={() => {}} />);
+    if (drawn) expect(stands(drawn)).toBe(true);
+    if (!plain) return;
+    await update(at(plain));
     await skip(getByText('We were here!'));
-    expect(getByLabelText(correct)).toBeOnTheScreen();
+    expect(stands('correct')).toBe(hasCharacter);
   });
 
   it('şehirde damga vardır, yıldız yoktur', async () => {

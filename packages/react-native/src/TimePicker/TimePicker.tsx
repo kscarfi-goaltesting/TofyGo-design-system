@@ -7,7 +7,7 @@ import { useTokens } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldAction } from '../internal/field-action.tsx';
-import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
+import { FieldBox, FieldShell, useFieldLabel, useWrongStatus } from '../internal/field.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { OptionList } from '../internal/option-list.tsx';
 import { AnchoredLayer, PreviewContext } from '../internal/overlay.tsx';
@@ -18,7 +18,7 @@ export interface TimePickerProps extends CoreTimePickerProps, Omit<NativeProps, 
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function TimePicker({ value, defaultValue, onChange, min, max, step = 30, size = 'md', disabled: off, readOnly, testID, style, ref, ...given }: TimePickerProps) {
+export function TimePicker({ value, defaultValue, onChange, min, max, step = 30, size = 'md', shape, disabled: off, readOnly, testID, style, ref, ...given }: TimePickerProps) {
   const disabled = useDisabled(off);
   const messages = useMessages(TimePickerTexts);
   const t = useTokens();
@@ -27,6 +27,7 @@ export function TimePicker({ value, defaultValue, onChange, min, max, step = 30,
   const box = useRef<HostInstance>(null);
   const input = useFieldInput({ ref, disabled, readOnly });
   const typed = useTypedValue({
+    wrong: useWrongStatus(),
     value,
     defaultValue,
     onChange,
@@ -45,7 +46,7 @@ export function TimePicker({ value, defaultValue, onChange, min, max, step = 30,
     <>
       <FieldShell {...field} style={style}>
         <View ref={box} style={{ width: t.timePicker.maxWidth, maxWidth: '100%' }}>
-          <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
+          <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
             <TextInput
               {...input.props}
               {...useFieldLabel(field)}

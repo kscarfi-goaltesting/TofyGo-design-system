@@ -195,7 +195,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Koyu mod** | Durum zemini koyu kalır. Yeşil ve sarı, kenarda ve ikonda görünür. |
 | **Aynı sarı** | `accent` ile `not-yet` aynı sarıdır. Soru ekranında sarı "henüz değil" demektir, orada `accent` kullanılmaz. |
 | **Boş hâl** | Yoktur: söyleyecek bir durum yoksa etiket konmaz. |
-| **Hata hâli** | Etiket hatayı kendisi anlatmaz. `not-yet` tonu ikon ve kelimeyle gelir, renk tek başına kalmaz. |
+| **Hata hâli** | Etiket hatayı kendisi anlatmaz. Çocukta `not-yet`, yetişkinde `danger` tonu ikon ve kelimeyle gelir, renk tek başına kalmaz. |
 
 ## Hareket
 
@@ -358,7 +358,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `badge.strong.accent.text` | `#3a2462` | `text.on-accent` |
 | `badge.strong.correct.fill` | `#57b269` | `fill.correct.default` |
 | `badge.strong.correct.text` | `#3a2462` | `text.on-correct` |
-| `badge.strong.danger.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.danger.default` |
+| `badge.strong.danger.fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
 | `badge.strong.danger.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-danger` |
 | `badge.strong.info.fill` | açık `#8350da`, koyu `#b596e9` | `fill.info.default` |
 | `badge.strong.info.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-info` |
@@ -378,8 +378,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `badge.subtle.correct.border` | `#57b269` | `fill.correct.default` |
 | `badge.subtle.correct.fill` | `#c8f0d0` | `fill.correct.subtle` |
 | `badge.subtle.correct.text` | `#3a2462` | `text.on-correct-subtle` |
-| `badge.subtle.danger.border` | açık `#3a2462`, koyu `#f7f5ff` | `border.danger` |
-| `badge.subtle.danger.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.danger.subtle` |
+| `badge.subtle.danger.border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
+| `badge.subtle.danger.fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
 | `badge.subtle.danger.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-danger-subtle` |
 | `badge.subtle.info.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `badge.subtle.info.fill` | açık `#e3ddfc`, koyu `#4a3175` | `fill.info.subtle` |

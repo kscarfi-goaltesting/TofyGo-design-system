@@ -7,6 +7,7 @@ import { language } from '../src/brand.js';
 import { checkCode } from '../src/check.js';
 import { open } from '../src/rules/no-deep-import.js';
 import { tokens } from '../src/tokens.js';
+import { isRed } from '../src/values.js';
 
 const react = "import { useState } from 'react';\n";
 
@@ -98,6 +99,18 @@ const cases = {
     fails: [`import { Button } from '@ds/react/src/Button/Button.tsx';`, `import { x } from '../../node_modules/@ds/react/dist/index.js';`, `import { Button } from '@ds/ui';`, `export * from '@ds/core';`],
     passes: [`import { Button } from '@ds/react';`, `import '@ds/react/styles.css';`, `import { ListenIcon } from '@ds/icons/icons/Listen';`],
   },
+  'danger-button': {
+    fails: [
+      `<Button variant="danger" icon={TrashIcon}>Delete</Button>`,
+      `<Button variant="danger">Delete class 4B</Button>`,
+      `<Stack><Button variant="danger" icon={TrashIcon}>Delete class 4B</Button><Button variant="danger" icon={TrashIcon}>Delete class 5A</Button></Stack>`,
+    ],
+    passes: [
+      `<Button variant="danger" icon={TrashIcon}>Delete class 4B</Button>`,
+      `<Button variant="danger" icon={TrashIcon}>{messages.remove(name)}</Button>`,
+      `<Stack><Button variant="danger" icon={TrashIcon}>Delete the account</Button><Dialog title="Delete the account"><Button variant="danger" icon={TrashIcon}>Delete the account</Button></Dialog></Stack>`,
+    ],
+  },
   'one-primary-button': {
     fails: [`<Stack><Button>Start</Button><Button>Listen</Button></Stack>`, `<><Button variant="primary">Start</Button><FeedbackBar status="correct" /></>`],
     passes: [
@@ -157,6 +170,22 @@ test('token adı ve değeri önerir', async () => {
   assert.match(color.message, /fill\.primary\.default: var\(--ds-fill-primary-default\) on web, t\.fill\.primary\.default in React Native/);
   const [unknown] = await checkCode(`<div style={{ color: 'var(--ds-text-defualt)' }} />`);
   assert.match(unknown.message, /--ds-text-default/);
+});
+
+test('kırmızı ayrıca söylenir ve danger rolüne götürür', async () => {
+  for (const [code, token] of [
+    [`<div style={{ color: '#d32f2f' }} />`, 'text.danger'],
+    [`<div style={{ backgroundColor: 'crimson' }} />`, 'fill.danger.default'],
+    [`<div style={{ borderColor: 'rgb(198, 40, 56)' }} />`, 'border.danger'],
+    [`<div style={{ backgroundColor: 'hsl(355 70% 45%)' }} />`, 'fill.danger.default'],
+  ]) {
+    const [found] = await checkCode(react + code);
+    assert.match(found.message, /only adults see it/, code);
+    assert.ok(found.message.includes(`Use ${token}:`), `${code} → ${found.message}`);
+  }
+  // Turuncu, pembe, mor ve soluk mercan kırmızı değildir.
+  for (const color of ['#8250df', '#ffd966', '#ff9d3b', '#e8a0c8', '#2f6b3b', '#fde3e1']) assert.equal(isRed(color), false, color);
+  for (const color of ['#c00', '#c62838', '#f44336', 'rgb(200 0 0)', 'red']) assert.equal(isRed(color), true, color);
 });
 
 test('açık yollar paketlerin exports alanıyla aynıdır', () => {

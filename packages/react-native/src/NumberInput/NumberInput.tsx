@@ -17,7 +17,7 @@ export interface NumberInputProps extends CoreNumberInputProps, Omit<NativeProps
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function NumberInput({ value, defaultValue, onChange, min: least, max: most, step: by, unit, size = 'md', message, disabled: off, readOnly, testID, style, ref, ...field }: NumberInputProps) {
+export function NumberInput({ value, defaultValue, onChange, min: least, max: most, step: by, unit, size = 'md', shape, message, disabled: off, readOnly, testID, style, ref, ...field }: NumberInputProps) {
   const messages = useMessages(NumberInputTexts);
   const { locale } = useLocale();
   const t = useTokens();
@@ -56,7 +56,7 @@ export function NumberInput({ value, defaultValue, onChange, min: least, max: mo
   return (
     <FieldShell {...field} message={note} style={style}>
       <View style={{ maxWidth: t.numberInput.maxWidth * grown }}>
-        <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
+        <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
           {action('start')}
           <View style={[styles.value, { gap: t.numberInput.gap }]}>
             <View style={styles.size}>

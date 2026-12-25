@@ -2,6 +2,7 @@ import { controlSizes, type ChoiceOption } from '@ds/core';
 import { CityIcon, HomeIcon, MoonIcon } from '@ds/icons';
 import { Card, Grid, OverlayPreview, Select, Stack, Text } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
+import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const cities: ChoiceOption[] = ['Istanbul', 'London', 'Tokyo', 'New York', 'Cairo', 'Lisbon'].map((label) => ({ value: label, label }));
@@ -34,6 +35,7 @@ export const WithDescriptions: Story = { args: { label: 'Level', options: levels
 /** Liste kayar, seçili satır görünür açılır. Harfe basınca o harfle başlayan satıra gidilir. */
 export const Long: Story = { args: { label: 'İl', placeholder: 'İl seç', options: provinces, defaultValue: 'Şanlıurfa' }, parameters: { audience: 'adult' } };
 export const NotYet: Story = { args: { status: 'not-yet', message: 'Pick a city to go on.' } };
+export const Danger: Story = { args: { label: 'Level', options: levels, placeholder: 'Pick a level', status: 'danger', message: 'Pick a level to go on.' }, parameters: { audience: 'adult' } };
 export const Correct: Story = { args: { status: 'correct', message: 'Your next stop is ready.', defaultValue: 'London' } };
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'London' } };
 export const Disabled: Story = { args: { disabled: true, defaultValue: 'London' } };
@@ -88,7 +90,11 @@ export const Overview: Story = {
       <Select label="Long value" options={[{ value: 'long', label: 'Kahramanmaraş ile Diyarbakır arasındaki bütün duraklar ve öğrencileri' }]} defaultValue="long" />
       <AdultOnly>
         <Select size="xs" label="Size xs" options={places} defaultValue="home" />
+        <Select label="School" placeholder="Pick a school" status="danger" message="Pick a school to go on." options={cities} />
       </AdultOnly>
     </Stack>
   ),
 };
+
+/** Genel bakışın tamamı hap biçimde. */
+export const Pill: Story = { ...Overview, decorators: inPill };

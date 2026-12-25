@@ -159,6 +159,9 @@
       "not-yet": {
         "$value": "{border.not-yet}"
       },
+      "danger": {
+        "$value": "{border.danger}"
+      },
       "disabled": {
         "$value": "{border.disabled}"
       }

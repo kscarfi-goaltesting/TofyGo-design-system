@@ -8,6 +8,8 @@ export interface Brand {
   readonly prefix: string;
   /** Yayımlanan paketlerin kapsamı: `@acme` */
   readonly scope: string;
+  /** Kontrollerin köşesi. `pill` yazan markada buton, alan ve sekme baştan sona haptır. */
+  readonly shape: 'rounded' | 'pill';
 }
 
 /** Amblemin dört parçasından biri. Biçimi elipstir; `d` verilmişse o çizimdir ve elips onun içine sığan en büyüğüdür. */
@@ -51,6 +53,21 @@ export interface EmblemWindow {
 /** Maskot. Maskotu olmayan markada `null` durur, hiçbir bileşen ona yer ayırmaz. */
 export interface Character {
   readonly name: string;
+}
+
+/** Harflerin eni, markanın fontlarında ölçülür. */
+export interface LetterShape {
+  /** Kalın yazıda sıradan bir küçük harfin eni, yazı boyunun katı. Tarayıcılar arası yuvarlama için yüzde bir payı vardır. */
+  readonly strong: number;
+  /** Başlık yazısında aynı ölçü */
+  readonly title: number;
+  /** Öbeğin en geniş harfi, sıradan harfin katı */
+  readonly narrow: number;
+  readonly slim: number;
+  readonly small: 1;
+  readonly digit: number;
+  readonly capital: number;
+  readonly wide: number;
 }
 
 /** Logonun harfleri ve simgeyle arasındaki ölçü, marka dosyasının biriminde. */

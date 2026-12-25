@@ -1,31 +1,39 @@
 import { useId, type ReactNode } from 'react';
-import { commonTexts, TextFieldTexts, useMessages, type ControlSize, type FieldProps } from '@ds/core';
-import { CheckCircleIcon, NotYetIcon } from '@ds/icons';
+import { commonTexts, TextFieldTexts, useMessages, warnOnce, type ControlSize, type FieldProps, type ShapedProps } from '@ds/core';
+import { CheckCircleIcon, NotYetIcon, WarningIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useApp } from '../AppProvider/context.ts';
 import { useAdultOnly } from './adult-only.ts';
 import { cx } from './cx.ts';
+import { usePill } from './pill.ts';
 
 type FieldText = Pick<FieldProps, 'label' | 'hideLabel' | 'description' | 'message' | 'status' | 'optional'>;
 
 /**
  * Alanın kimlikleri ve ekran okuyucuya söyledikleri. `aria` kutudaki girişe ya da gruba verilir.
- * `aria-invalid` yalnızca yetişkinde: okuyucu onu "geçersiz" diye söyler, çocuğa öyle denmez; sonucu mesajın kendisi anlatır.
+ * `aria-invalid` yalnızca `danger` sonucunda: okuyucu onu "geçersiz" diye söyler, çocuğa öyle denmez; sonucu mesajın kendisi anlatır.
  */
 export function useField(props: FieldText & { id?: string | undefined }, also: { suffix?: boolean; extra?: boolean } = {}) {
   const auto = useId();
-  const { audience } = useApp();
+  const { status, message } = props;
+  useAdultOnly('danger', status === 'danger');
+  const wrong = useWrongStatus();
+  warnOnce(status === 'not-yet' && wrong === 'danger' && 'field:not-yet', 'Yetişkinin formunda hata `status="danger"` ile gösterilir. `not-yet` çocuğun cevabı içindir.');
+  warnOnce(status === 'danger' && !message && 'field:message', 'Kırmızı kenar tek başına bir şey söylemez: `message` ile ne yapılacağını yaz.');
   const id = props.id ?? auto;
   const ids = { control: id, label: `${id}-label`, description: `${id}-description`, suffix: `${id}-suffix`, message: `${id}-message`, extra: `${id}-extra` };
-  const describedBy = [props.description && ids.description, also.suffix && ids.suffix, props.message && ids.message, also.extra && ids.extra].filter(Boolean).join(' ');
+  const describedBy = [props.description && ids.description, also.suffix && ids.suffix, message && ids.message, also.extra && ids.extra].filter(Boolean).join(' ');
   return {
     ids,
     aria: {
       'aria-describedby': describedBy || undefined,
-      'aria-invalid': (props.status === 'not-yet' && audience === 'adult') || undefined,
+      'aria-invalid': status === 'danger' || undefined,
     },
   };
 }
+
+/** Alanın kendi bulduğu hatanın sonucu: yetişkinde kırmızı, çocukta "henüz değil". */
+export const useWrongStatus = () => (useApp().audience === 'adult' ? 'danger' : 'not-yet');
 
 export interface FieldShellProps extends FieldText {
   ids: ReturnType<typeof useField>['ids'];
@@ -37,15 +45,17 @@ export interface FieldShellProps extends FieldText {
   children: ReactNode;
 }
 
-/** Sonucun ikonu. Sonucu olmayan alanın cümlesi ikonsuzdur. */
+const statusIcons = { correct: CheckCircleIcon, 'not-yet': NotYetIcon, danger: WarningIcon };
+
+/** Sonucun ikonu, cümlenin ilk satırının ortasında. Sonucu olmayan alanın cümlesi ikonsuzdur. */
 export function StatusIcon({ status = 'default' }: Pick<FieldProps, 'status'>) {
-  return status !== 'default' && <Icon icon={status === 'correct' ? CheckCircleIcon : NotYetIcon} tone={status} />;
+  return status !== 'default' && <Icon icon={statusIcons[status]} tone={status} className="ds-status-icon" />;
 }
 
 /** Sonuç cümlesi ve ikonu. Boşken de sayfada durur; sonra gelen cümle ancak böyle duyurulur. */
 export function FieldMessage({ id, message, status }: Pick<FieldProps, 'message' | 'status'> & { id: string }) {
   return (
-    <span id={id} className="ds-field__message" aria-live="polite">
+    <span id={id} className="ds-field__message" data-status={status} aria-live="polite">
       {message && <StatusIcon status={status} />}
       {message}
     </span>
@@ -94,23 +104,24 @@ export function CharactersLeft({ id, left }: { id: string; left: number | undefi
   );
 }
 
-export interface FieldBoxProps {
+export interface FieldBoxProps extends ShapedProps {
   size?: ControlSize | undefined;
   status?: FieldProps['status'];
   disabled?: boolean | undefined;
   readOnly?: boolean | undefined;
-  /** Birden çok satır: kutu yazıyla uzar. */
+  /** Birden çok satır: kutu yazıyla uzar, köşesi hep markanın köşe ölçeğindedir. */
   multiline?: boolean | undefined;
   className?: string | undefined;
   children: ReactNode;
 }
 
 /** Girişin kutusu. İkona, birime ya da boşluğa basınca da yazı alanı odaklanır; `data-target` bu yüzden bütün kutudur. */
-export function FieldBox({ size = 'md', status = 'default', disabled, readOnly, multiline, className, children }: FieldBoxProps) {
+export function FieldBox({ size = 'md', shape, status = 'default', disabled, readOnly, multiline, className, children }: FieldBoxProps) {
   useAdultOnly('xs', size === 'xs');
+  const pill = usePill(shape);
   return (
     <span
-      className={cx('ds-field__box', className)}
+      className={cx('ds-field__box', !multiline && pill, className)}
       data-size={size}
       data-status={status}
       data-disabled={disabled || undefined}

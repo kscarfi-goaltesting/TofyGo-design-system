@@ -4,6 +4,7 @@ import { CheckCircleIcon, CloseIcon, InfoIcon, NotYetIcon, WarningIcon, type Ico
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useApp } from '../AppProvider/context.ts';
+import { useAdultOnly } from './adult-only.ts';
 
 export type NoticeTone = MessageTone | 'neutral';
 
@@ -25,8 +26,9 @@ export function Notice({ tone, icon = icons[tone], title, titleId, children, act
   const messages = useMessages(AlertTexts);
   const common = useMessages(commonTexts);
   const { theme } = useApp();
+  useAdultOnly('danger', tone === 'danger');
   return (
-    <div className="ds-notice" data-icon={icon && ''} data-theme={theme}>
+    <div className="ds-notice" data-icon={icon && ''} data-tone={tone} data-theme={theme}>
       <div className="ds-notice__main">
         <div className="ds-notice__body">
           {icon && (

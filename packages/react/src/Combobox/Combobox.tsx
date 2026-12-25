@@ -78,7 +78,7 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
       form={form}
     >
       <FieldShell {...field} ids={ids} aside={<OptionStatus field={box} loading={loading} empty={empty} more={more} />}>
-        <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly}>
+        <FieldBox size={size} shape={field.shape} status={field.status} disabled={disabled} readOnly={readOnly}>
           {listed?.icon && <Icon icon={listed.icon} tone={disabled ? 'inherit' : 'soft'} />}
           <Input
             {...aria}

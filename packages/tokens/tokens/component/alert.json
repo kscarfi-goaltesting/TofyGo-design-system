@@ -25,7 +25,17 @@
     "fill": {
       "$type": "color",
       "$value": "{fill.neutral.default}",
-      "$description": "Her tonda aynı sakin zemin. Hem sayfanın hem kartın üstünde görünür"
+      "$description": "`danger` dışında her tonda aynı sakin zemin. Hem sayfanın hem kartın üstünde görünür"
+    },
+    "danger-fill": {
+      "$type": "color",
+      "$value": "{fill.danger.subtle}",
+      "$description": "Tehlikeli ya da başarısız olanı anlatan kutu"
+    },
+    "danger-border": {
+      "$type": "color",
+      "$value": "{border.danger}",
+      "$description": "Açık kırmızı zemin yüzeyden zor ayrılır; kenar ayırır"
     }
   }
 }

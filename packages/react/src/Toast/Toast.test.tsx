@@ -90,6 +90,23 @@ describe('Toast', () => {
     }
   });
 
+  it('hata okunup kapatılana kadar durur; uygulama süre verdiyse o geçerlidir', async () => {
+    const failed = { title: 'The report was not saved', tone: 'danger' } as const;
+    const queue = createToastQueue<ToastContent>();
+    const pause = vi.spyOn(queue, 'pause');
+    const { getByText } = await render(<ToastProvider queue={queue}>page</ToastProvider>, { audience: 'adult' });
+    await act(async () => void queue.show(failed));
+    await expect.element(getByText(failed.title, { exact: true })).toBeVisible();
+    expect(pause).toHaveBeenCalledWith('focus');
+    await act(async () => queue.clear());
+    await expect.element(getByText(failed.title, { exact: true })).not.toBeInTheDocument();
+    pause.mockClear();
+    await act(async () => void queue.show(failed, { duration: 60_000 }));
+    await expect.element(getByText(failed.title, { exact: true })).toBeVisible();
+    expect(pause).not.toHaveBeenCalled();
+    await act(async () => queue.clear());
+  });
+
   it('yukarı itilince gider', async () => {
     const queue = createToastQueue<ToastContent>();
     await render(<ToastProvider queue={queue}>Page</ToastProvider>);

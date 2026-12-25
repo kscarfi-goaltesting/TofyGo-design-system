@@ -19,7 +19,7 @@ export const Filled: Story = { args: { defaultValue: ['Animals', 'Food', 'Music'
 /** Yazdıkça öneri çıkar; listede olmayan da eklenebilir. */
 export const Suggestions: Story = { args: { suggestions: subjects, defaultValue: ['Food'] } };
 export const Max: Story = { args: { max: 3, description: 'Up to three subjects.', defaultValue: ['Animals', 'Food', 'Music'] } };
-export const NotYet: Story = { args: { status: 'not-yet', message: 'Add at least one subject.' } };
+export const Danger: Story = { args: { status: 'danger', message: 'Add at least one subject.' } };
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: ['Animals', 'Food'] } };
 export const Disabled: Story = { args: { disabled: true, defaultValue: ['Animals', 'Food'] } };
 
@@ -33,7 +33,7 @@ export const Overview: Story = {
       <TagInput label="Empty" placeholder="Type a subject" />
       <TagInput label="Two lines" defaultValue={['Animals', 'Food', 'Music', 'Weather', 'Family', 'School']} />
       <TagInput label="Long tag" defaultValue={['Kahramanmaraş ile Diyarbakır arasındaki yol', 'Art']} />
-      <TagInput label="Not yet" status="not-yet" message="Add at least one subject." />
+      <TagInput label="Needs a change" status="danger" message="Add at least one subject." />
       <TagInput label="Correct" status="correct" message="Your class is ready." defaultValue={['Colours']} />
       <TagInput label="Read only" readOnly defaultValue={['Animals', 'Food']} />
       <TagInput label="Disabled" disabled defaultValue={['Animals', 'Food']} />

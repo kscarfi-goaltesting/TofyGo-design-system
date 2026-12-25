@@ -8,7 +8,8 @@
 //
 // Bakılanlar: hata, axe (WCAG 2.2 AA, açık ve koyu), 320-1280 px'te yana taşma, %200 yazıda taşma ve kesilen metin,
 // dar ekranda ve %200 yazıda harf ortasından bölünen kelime,
-// 48 px dokunma alanı, komşu dokunma alanları arasında 8 px, 15 px'ten küçük yazı, azaltılmış harekette süren animasyon.
+// 48 px dokunma alanı, komşu dokunma alanları arasında 8 px, 15 px'ten küçük yazı, azaltılmış harekette süren animasyon,
+// çocuk ekranında kırmızı ve ekranda ikinci dolu kırmızı buton.
 // Hikâye bir kuralın dışındaysa nedenini yazar: parameters: { audit: { ignore: ['target'], why: '…' } }
 // `previewOnly: true`: kural web'de geçerlidir, yalnızca native önizlemede sayılmaz (cihazın yaptığı işi tarayıcı bilmiyorsa).
 import { createRequire } from 'node:module';
@@ -39,9 +40,19 @@ const audienceOf = (story: string) => components.find((c) => story.startsWith(`$
 interface StoryEntry { id: string; type: string; title: string; name: string }
 interface Problem { story: string; rule: string; where: string; detail: string }
 interface Found { rule: string; detail: string }
+/** Kırmızının açık temadaki değerleri, tarayıcının yazdığı biçimde. Başka bir rol de aynı rengi kullanıyorsa o değer sayılmaz. */
+interface Red { fill: string; all: string[] }
+const red: Red = (() => {
+  const tokens = (JSON.parse(readFileSync(new URL('../packages/tokens/dist/meta.json', import.meta.url), 'utf8')) as { id: string; type: string; layer: string; value: string | Record<string, string> }[]).filter(({ type, layer }) => type === 'color' && layer === 'semantic');
+  const light = ({ value }: { value: string | Record<string, string> }) => (typeof value === 'string' ? value : (value['light'] ?? ''));
+  const css = (hex: string) => `rgb(${[1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16)).join(', ')})`;
+  const others = new Set(tokens.filter(({ id }) => !id.includes('danger')).map(light));
+  const own = [...new Set(tokens.filter(({ id }) => id.includes('danger') && !id.includes('on-danger')).map(light))].filter((hex) => !others.has(hex));
+  return { fill: css(light(tokens.find(({ id }) => id === 'fill.danger.default')!)), all: own.map(css) };
+})();
 
 /** Sayfanın içinde koşar: kendi kurallarımız. */
-function inspect({ checks, joined }: { checks: string[]; joined: Joined[] }): Found[] {
+function inspect({ checks, joined, red }: { checks: string[]; joined: Joined[]; red: Red }): Found[] {
   const root = document.querySelector('#storybook-root')!;
   const found: Found[] = [];
   const name = (el: Element) => `${el.tagName.toLowerCase()}${el.getAttribute('class') ? '.' + el.getAttribute('class')!.split(' ')[0] : ''}${el.textContent ? ` "${el.textContent.trim().slice(0, 40)}"` : ''}`;
@@ -106,6 +117,28 @@ function inspect({ checks, joined }: { checks: string[]; joined: Joined[] }): Fo
   };
   const pressable = 'button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button], [role=radio], [role=checkbox], [role=switch], [role=tab], [role=option], [role=menuitem], [role=slider], [role=link]';
   const targets = all.filter((el) => el.matches(pressable) && visible(el) && !el.closest('[inert]') && !(el.matches('a, [role=link]') && getComputedStyle(el).display === 'inline'));
+  // Öbür ölçümler öğeleri ortaya kaydırır ve kapalı satırı açar: renge önce bakılır.
+  if (checks.includes('danger')) {
+    // Kaydırınca açılan satırın butonu kapalıyken satırın altında ya da ekranın yanındadır, görünmez.
+    const covered = (el: Element) => {
+      const { left, top, width, height } = el.getBoundingClientRect();
+      if (left >= innerWidth || left + width <= 0) return true;
+      const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+      return !!hit && !el.contains(hit) && !hit.contains(el);
+    };
+    const filled = targets.filter((el) => el.matches('button, a, [role=button]') && !covered(el) && [el, ...el.querySelectorAll('*')].some((part) => getComputedStyle(part).backgroundColor === red.fill));
+    if (filled.length > 1) found.push({ rule: 'danger', detail: `ekranda ${filled.length} dolu kırmızı buton var, en çok bir olmalı: ${filled.map(name).join(' | ')}` });
+    // Native önizlemede kapsam yazılmaz: orada geliştirme uyarısı söyler.
+    for (const el of all) {
+      if (!visible(el) || el.closest('[data-audience]')?.getAttribute('data-audience') !== 'child') continue;
+      const style = getComputedStyle(el);
+      const seen = [el.closest('svg') ? style.fill : style.color, style.backgroundColor, ...(parseFloat(style.borderTopWidth) > 0 ? [style.borderTopColor] : [])].find((color) => red.all.includes(color));
+      if (seen) {
+        found.push({ rule: 'danger', detail: `çocuk ekranında kırmızı var: ${name(el)}` });
+        break;
+      }
+    }
+  }
   if (checks.includes('target')) {
     for (const el of targets) {
       el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
@@ -136,10 +169,21 @@ function inspect({ checks, joined }: { checks: string[]; joined: Joined[] }): Fo
     const surfaces = [...new Set([...targets.map((el) => el.closest('label') ?? el.closest('[data-target]') ?? el), ...(labelled as Element[])])];
     // Safari'nin motoru ve Firefox noktayı tam piksele yuvarlar: uzayan alan bir piksel fazla çıkabilir. Aralığın kendisi Chromium'da ölçülür.
     const rounding = navigator.userAgent.includes('Chrome/') ? 0 : 1;
+    /** Kayan kutunun dışında kalan kısım basılmaz: yandaki kutunun içindekine yakın sayılmaz. */
+    const inWindow = (el: Element, area: DOMRect) => {
+      let [left, right, top, bottom] = [area.left, area.right, area.top, area.bottom];
+      for (let box = el.parentElement; box && box !== document.body; box = box.parentElement) {
+        const { overflowX, overflowY } = getComputedStyle(box);
+        const edge = box.getBoundingClientRect();
+        if (/auto|scroll/.test(overflowX) && box.scrollWidth > box.clientWidth) [left, right] = [Math.max(left, edge.left), Math.min(right, edge.right)];
+        if (/auto|scroll/.test(overflowY) && box.scrollHeight > box.clientHeight) [top, bottom] = [Math.max(top, edge.top), Math.min(bottom, edge.bottom)];
+      }
+      return new DOMRect(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
+    };
     /** Görünen alan ve `::after` ile büyütülen pay. Her kenarın ortasından dışarı doğru, piksel piksel yürünür. */
     const area = (el: Element) => {
       const device = nativeTarget(el);
-      if (device) return device;
+      if (device) return inWindow(el, device);
       const box = el.getBoundingClientRect();
       const [cx, cy] = [box.x + box.width / 2, box.y + box.height / 2];
       // Chromium sol ve üst kenarın bir piksel dışını da kutudan sayar.
@@ -151,7 +195,7 @@ function inspect({ checks, joined }: { checks: string[]; joined: Joined[] }): Fo
       };
       // Kenar pikselin ortasına düşerse tarayıcı o pikselin tamamını kutudan sayar: bir sonraki tam pikselden başlanır.
       const [left, right, top, bottom] = [grow(Math.floor(box.left), cy, -1, 0), grow(Math.ceil(box.right), cy, 1, 0), grow(cx, Math.floor(box.top), 0, -1), grow(cx, Math.ceil(box.bottom), 0, 1)];
-      return new DOMRect(box.x - left, box.y - top, box.width + left + right, box.height + top + bottom);
+      return inWindow(el, new DOMRect(box.x - left, box.y - top, box.width + left + right, box.height + top + bottom));
     };
     /** Bu alanın o noktası gerçekten basılabiliyor mu, yoksa kaydırılan kutunun dışında ya da bir pencerenin altında mı kaldı? */
     const reachable = (el: Element, x: number, y: number) => {
@@ -245,7 +289,7 @@ async function settle(page: Page) {
 
 const only = options.rules?.split(',');
 const wants = (rule: string) => only?.includes(rule) ?? true;
-const look = (page: Page, rules: string[]): Promise<Found[]> => page.evaluate(inspect, { checks: rules.filter(wants), joined });
+const look = (page: Page, rules: string[]): Promise<Found[]> => page.evaluate(inspect, { checks: rules.filter(wants), joined, red });
 
 const runAxe = (page: Page): Promise<Found[]> =>
   !wants('axe') ? Promise.resolve([]) : page.evaluate(async () => {
@@ -326,7 +370,7 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
         const audit = await page.evaluate(() => (window as unknown as { __STORYBOOK_PREVIEW__?: { currentRender?: { story?: { parameters?: { audit?: { ignore?: string[]; previewOnly?: boolean } } } } } }).__STORYBOOK_PREVIEW__?.currentRender?.story?.parameters?.audit);
         if (audit && (options.native || !audit.previewOnly)) ignore = audit.ignore ?? [];
         add('light', await axeSettled(page));
-        add('390', await look(page, ['small-text', 'target', 'gap', 'clipped']));
+        add('390', await inspectSettled(page, ['small-text', 'target', 'gap', 'clipped', 'danger']));
         for (const width of widths) {
           const rules = ['overflow', ...(width === 1280 ? ['gap'] : []), ...(width === 320 ? ['word'] : [])].filter(wants);
           if (!rules.length) continue;
@@ -382,15 +426,18 @@ async function selfTest(browser: Browser): Promise<void> {
     // Aralığı görünmeyen pay kapatıyor: kutuların arası 12 px, dokunma alanlarının arası 0.
     ['gap', '<style>.p{position:relative;width:36px;height:36px;padding:0;margin-right:12px}.p::after{content:"";position:absolute;inset:-6px}</style><button class="p">B</button><button class="p">C</button>', ['gap']],
     ['gap', '<div style="border:1px solid"><input aria-label="Ad" style="border:0;height:48px;background:none"><button style="width:60px;height:48px;border:0">Temizle</button></div><button style="width:200px;height:48px;display:block">Devam</button>', ['gap']],
+    ['danger', `<button style="width:120px;height:48px;font-size:16px;background:${red.fill};color:#fff">Sil</button><button style="width:120px;height:48px;margin-left:8px;font-size:16px;background:${red.fill};color:#fff">Kapat</button>`, ['danger']],
+    ['danger', `<div data-audience="child"><p style="font-size:16px;color:${red.fill}">Olmadı</p></div>`, ['danger']],
     ['motion', '<style>@keyframes k{to{transform:translateX(9px)}}</style><div style="animation:k 900ms infinite">döner</div>', ['motion']],
     ['axe:color-contrast', '<p style="font-size:16px;color:#bbb;background:#fff">soluk</p>', ['axe']],
     ['axe:button-name', '<button style="width:60px;height:60px"></button>', ['axe']],
   ];
   const plain = 'font-size:16px;color:#000;background:#fff';
-  /** Sağlam örnek: 8 px aralık, tek kutudaki alan ve düğmesi, silinebilir etiket. */
+  /** Sağlam örnek: 8 px aralık, tek kutudaki alan ve düğmesi, silinebilir etiket, kayan kutudan taşan (görünmeyen kısmı yandakine değen) buton. */
   const good = `<button style="width:120px;height:48px;${plain}">Tamam</button><button style="width:120px;height:48px;margin-left:8px;${plain}">Sonra</button>
     <div style="display:flex;margin-top:8px;border:1px solid;width:300px"><input aria-label="Ad" style="border:0;height:48px;${plain};background:none"><button style="width:90px;height:48px;border:0;${plain}">Temizle</button></div>
-    <div style="display:flex;margin-top:8px"><button style="width:120px;height:48px;${plain}">Class 4B</button><button aria-label="Remove Class 4B" style="width:48px;height:48px;${plain}">x</button></div>`;
+    <div style="display:flex;margin-top:8px"><button style="width:120px;height:48px;${plain}">Class 4B</button><button aria-label="Remove Class 4B" style="width:48px;height:48px;${plain}">x</button></div>
+    <div style="display:flex;gap:16px;margin-top:8px"><div style="width:80px;overflow-x:auto"><button style="width:92px;height:48px;${plain}">Reading</button></div><button style="width:120px;height:48px;${plain}">Writing</button></div>`;
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   const read = async (html: string, checks: string[]) => {

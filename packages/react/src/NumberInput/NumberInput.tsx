@@ -47,7 +47,7 @@ export function NumberInput({ value, defaultValue, onChange, min: least, max: mo
         </span>
       }
     >
-      <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} className="ds-number-input">
+      <FieldBox size={size} shape={field.shape} status={field.status} disabled={disabled} readOnly={readOnly} className="ds-number-input">
         {action('start')}
         <span className="ds-number-input__value">
           <span className="ds-number-input__size" data-value={number.text}>

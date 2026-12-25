@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { FileUploadTexts, useMessages, useUploadText, type FileUploadProps as CoreFileUploadProps, type UploadItem } from '@ds/core';
-import { CheckCircleIcon, CloseIcon, FileIcon, FileTableIcon, FileTextIcon, FileUploadIcon, NotYetIcon, RetryIcon, type IconData } from '@ds/icons';
+import { CheckCircleIcon, CloseIcon, FileIcon, FileTableIcon, FileTextIcon, FileUploadIcon, RetryIcon, WarningIcon, type IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { ProgressBar } from '../ProgressBar/ProgressBar.tsx';
@@ -150,20 +150,20 @@ interface RowProps {
 
 function Row({ file: { name, state, progress, message }, text, disabled, onRetry, onRemove }: RowProps) {
   const messages = useMessages(FileUploadTexts);
+  const failed = state === 'failed';
   return (
     <li className="ds-file-upload__row" data-state={state}>
-      {/* Yeniden dene butonu NotYet ile aynı oku taşır; ikisi yan yana durmaz. */}
-      <Icon icon={state === 'done' ? CheckCircleIcon : state === 'not-yet' && !onRetry ? NotYetIcon : iconOf(name)} tone={state === 'done' ? 'correct' : state === 'not-yet' ? 'not-yet' : 'primary'} />
+      <Icon icon={state === 'done' ? CheckCircleIcon : failed ? WarningIcon : iconOf(name)} tone={state === 'done' ? 'correct' : failed ? 'danger' : 'primary'} />
       <span className="ds-file-upload__about">
         <span className="ds-file-upload__name">{name}</span>
         {state === 'loading' ? (
           <ProgressBar label={messages.loading(name)} hideLabel size="sm" value={progress ?? null} max={1} valueLabel={text} />
         ) : (
-          <span className="ds-file-upload__note">{state === 'not-yet' ? (message ?? messages.stopped(name)) : text}</span>
+          <span className="ds-file-upload__note">{failed ? (message ?? messages.stopped(name)) : text}</span>
         )}
       </span>
       <span className="ds-file-upload__acts">
-        {state === 'not-yet' && onRetry && <IconButton icon={RetryIcon} label={messages.retry(name)} size="sm" disabled={disabled} onPress={onRetry} />}
+        {failed && onRetry && <IconButton icon={RetryIcon} label={messages.retry(name)} size="sm" disabled={disabled} onPress={onRetry} />}
         {onRemove && <IconButton icon={CloseIcon} label={messages.remove(name)} size="sm" disabled={disabled} onPress={onRemove} />}
       </span>
     </li>

@@ -1,4 +1,4 @@
-/* Zemin her tonda aynıdır: anlamı ikonun yastığı ve başlık taşır. */
+/* Zemin `danger` dışında her tonda aynıdır: anlamı ikonun yastığı ve başlık taşır. */
 .ds-alert {
   position: relative;
   container: ds / inline-size;
@@ -8,6 +8,12 @@
   padding: var(--ds-alert-padding);
   border-radius: var(--ds-alert-radius);
   background-color: var(--ds-alert-fill);
+}
+
+.ds-alert:where([data-tone='danger']) {
+  padding: calc(var(--ds-alert-padding) - var(--ds-line-width-control));
+  border: var(--ds-line-width-control) solid var(--ds-alert-danger-border);
+  background-color: var(--ds-alert-danger-fill);
 }
 
 @media (forced-colors: active) {

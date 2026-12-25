@@ -170,7 +170,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Boş hâl** | `value={null}` hiçbirini seçmez. Seçildikten sonra kişi boşaltamaz. |
 | **Dar kap** | Yatay dizi sığarsa tek satırdır, sığmazsa hepsi alt alta iner. Bir satırda iki, altında bir seçenek kalmaz. |
 | **Uzun metin** | Alt satıra iner. Yuvarlak ilk satırın hizasında kalır. |
-| **Hata hâli** | `message` grubun altına gelir. `not-yet` seçimin tamamını çerçeveler, `correct` yalnızca seçileni yeşile boyar. Seçim silinmez. |
+| **Hata hâli** | `message` grubun altına gelir. `not-yet` ve `danger` seçimin tamamını çerçeveler, `correct` yalnızca seçileni yeşile boyar. Seçim silinmez. |
 
 ## Hareket
 
@@ -337,7 +337,7 @@ export default function Example() {
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |

@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react';
+import { hasCharacter } from '@ds/brand';
 import type { FeedbackBarProps } from '@ds/core';
 import { HomeIcon, PassportIcon } from '@ds/icons';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -147,7 +148,10 @@ describe('alta yapışan çubuk', () => {
     ]) {
       const { container, unmount } = await render(<SafeAreaScreen footer={footer}>{rows}</SafeAreaScreen>);
       const top = container.querySelector('[data-covers]')!.getBoundingClientRect().top;
-      expect(top).toBeLessThan(page.getByTestId('feedback').element().getBoundingClientRect().top);
+      const bar = page.getByTestId('feedback').element().getBoundingClientRect().top;
+      // Maskotu olmayan markada çubuktan taşan bir şey yoktur.
+      if (hasCharacter) expect(top).toBeLessThan(bar);
+      else expect(top).toBe(bar);
       expect(pad()).toBeGreaterThanOrEqual(Math.floor(window.innerHeight - top));
       await unmount();
       expect(document.documentElement.style.scrollPaddingBlockEnd).toBe('');

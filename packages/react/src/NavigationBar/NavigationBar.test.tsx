@@ -92,10 +92,19 @@ describe('NavigationBar', () => {
       </div>
     );
     await document.fonts.ready;
+    /** Beş öğenin yan yana isteği: en uzun kelimeleri ya da 48 px, aralarda 8 px. Geniş harfli font daha çok yer ister. Sayılar token'dan okunmaz: çubuğun payı büyürse sınav düşer. */
+    const needed = (font: string) => {
+      const measure = document.createElement('canvas').getContext('2d')!;
+      measure.font = font;
+      const widths = labels.map((label) => Math.max(48, ...label.split(' ').map((word) => measure.measureText(word).width)));
+      return widths.reduce((sum, width) => sum + width, 8 * (labels.length - 1));
+    };
+    let font = '';
     const rows = async (width: number, text: string) => {
       document.documentElement.style.fontSize = text;
       const { container, unmount } = await render(bar(width));
       const list = container.querySelector('.ds-navigation-bar__list')!;
+      font = getComputedStyle(container.querySelector('.ds-navigation__label')!).font;
       expect(list.scrollWidth, `${width} px, ${text}`).toBeLessThanOrEqual(list.clientWidth);
       for (const label of container.querySelectorAll('.ds-navigation__label')) {
         const words = document.createRange();
@@ -109,7 +118,7 @@ describe('NavigationBar', () => {
     };
     try {
       expect(await rows(360, '')).toBe(1);
-      expect(await rows(320, '')).toBe(1);
+      expect(await rows(320, '')).toBe(needed(font) <= 320 ? 1 : 2);
       expect(await rows(360, '200%')).toBeGreaterThan(1);
       expect(await rows(320, '200%')).toBeGreaterThan(1);
     } finally {

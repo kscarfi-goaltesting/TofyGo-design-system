@@ -17,6 +17,11 @@
   color: var(--ds-link-text-visited);
 }
 
+/* Geri alınamayan işe götüren bağlantı. Ziyaret edilmiş olması onu yumuşatmaz. */
+.ds-link:where([data-tone='danger']) {
+  color: var(--ds-link-text-danger);
+}
+
 @media (hover: hover) {
   .ds-link:where(:hover) {
     --_underline: var(--ds-link-underline-hover);
@@ -29,10 +34,18 @@
 
 .ds-link__icon {
   margin-inline-start: var(--ds-link-gap);
+}
+
+.ds-link__lead {
+  margin-inline-end: var(--ds-link-gap);
+}
+
+.ds-link__icon,
+.ds-link__lead {
   --ds-size-icon-sm: var(--ds-link-icon-size);
 }
 
-.ds-link__icon :where(.ds-icon) {
+:where(.ds-link__icon, .ds-link__lead) :where(.ds-icon) {
   vertical-align: calc(-1 * var(--ds-link-icon-drop));
 }
 

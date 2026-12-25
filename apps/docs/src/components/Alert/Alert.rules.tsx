@@ -46,8 +46,8 @@ export default {
       </Alert>
     ),
     dont: (
-      <Alert tone="danger" title="This file is over 10 MB">
-        Pick a smaller one to add it.
+      <Alert tone="danger" title="Reports come on Mondays">
+        The next one is ready in two days.
       </Alert>
     ),
   },

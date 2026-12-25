@@ -3,15 +3,15 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  inline-size: var(--_size);
-  block-size: var(--_size);
+  inline-size: var(--_height);
+  block-size: var(--_height);
   margin: 0;
   padding: 0;
   border: 0 solid transparent;
   border-radius: var(--_radius);
   background-color: var(--_fill);
   color: var(--_text);
-  --_size: var(--ds-button-height-default);
+  --_height: var(--ds-button-height-default);
   --_radius: var(--ds-button-radius-default);
   --_fill: transparent;
   --_pressed: var(--ds-button-quiet-pressed);
@@ -43,32 +43,28 @@
 }
 
 .ds-icon-button:where([data-size='xs']) {
-  --_size: var(--ds-button-height-xs);
+  --_height: var(--ds-button-height-xs);
   --_radius: var(--ds-button-radius-xs);
 }
 
 .ds-icon-button:where([data-size='sm']) {
-  --_size: var(--ds-button-height-sm);
+  --_height: var(--ds-button-height-sm);
   --_radius: var(--ds-button-radius-sm);
 }
 
 .ds-icon-button:where([data-size='md']) {
-  --_size: var(--ds-button-height-md);
+  --_height: var(--ds-button-height-md);
   --_radius: var(--ds-button-radius-md);
 }
 
 .ds-icon-button:where([data-size='lg']) {
-  --_size: var(--ds-button-height-lg);
+  --_height: var(--ds-button-height-lg);
   --_radius: var(--ds-button-radius-lg);
 }
 
 .ds-icon-button:where([data-size='xl']) {
-  --_size: var(--ds-button-height-xl);
+  --_height: var(--ds-button-height-xl);
   --_radius: var(--ds-button-radius-xl);
-}
-
-.ds-icon-button:where([data-round]) {
-  --_radius: var(--ds-radius-full);
 }
 
 .ds-icon-button:where([data-selected][data-variant='quiet']) {

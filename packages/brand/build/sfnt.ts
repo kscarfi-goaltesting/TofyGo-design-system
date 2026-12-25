@@ -1,4 +1,5 @@
 // Font dosyasının kendi ölçüleri: hangi harfler var, ne kadar geniş, satır ne kadar yüksek. TTF ve OTF tabloları doğrudan okunur.
+import { letterGroupOf } from '../src/letters.ts';
 
 export interface SfntFont {
   metrics: { unitsPerEm: number; ascent: number; descent: number; lineGap: number; xHeight: number; capHeight: number };
@@ -67,6 +68,19 @@ function readLetters(view: DataView, cmap: number): Map<number, number> {
     }
   }
   return glyphs;
+}
+
+const everyLetter = `abcdefghijklmnopqrstuvwxyzçğıöşüABCDEFGHIJKLMNOPQRSTUVWXYZÇĞİÖŞÜ0123456789.,!’'`;
+
+/** Her öbeğin en geniş harfi, yazı boyunun katı. Fontta olmayan harf sayılmaz. */
+export function letterWidths(bytes: Uint8Array): Record<ReturnType<typeof letterGroupOf>, number> {
+  const { advance } = readFont(bytes);
+  const widest = { narrow: 0, slim: 0, wide: 0, digit: 0, small: 0, capital: 0 };
+  for (const letter of everyLetter) {
+    const group = letterGroupOf(letter);
+    widest[group] = Math.max(widest[group], advance(letter.codePointAt(0)!) ?? 0);
+  }
+  return widest;
 }
 
 export interface FontLine {

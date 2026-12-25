@@ -64,6 +64,11 @@
   transform: translateY(calc(var(--ds-word-face-lift) * -1)) scale(var(--ds-scale-lifted));
 }
 
+/* İşaret kartın üstünden taşar: kart ekrana kaydırılınca o da görünür. */
+:where(:has(> .ds-face-badge)) {
+  scroll-margin-block-start: calc(var(--ds-word-face-badge-height-md) / 2);
+}
+
 /*
  * Sonuç işareti: her kartta sağ üst köşede, kenarın üstünde durur. Yüksekliği yoktur, kartın içini itmez.
  * Kabı kartın enidir: kelime sığmazsa yalnızca ikon kalır, işaret hiçbir zaman kartın öbür kenarından taşmaz.

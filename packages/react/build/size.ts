@@ -66,15 +66,18 @@ const tokens = readFileSync(join(packages, 'tokens/dist/tokens.css'), 'utf8');
 const styles = readFileSync(join(packages, 'react/dist/styles.css'), 'utf8');
 const fonts = [...readFileSync(join(packages, 'art/generated/assets/font/fonts.css'), 'utf8').matchAll(/url\(['"]?\.?\/?([^'")]+\.woff2)/g)].filter(([, file]) => !file?.endsWith('-ext.woff2')).map(([, file]) => readFileSync(join(packages, 'art/generated/assets/font', file ?? '')).length);
 
-/** Sınırlar: docs/decisions/0004 ve docs/BRIEF.md, KB. */
+/** İki toplam bileşen sayısıyla büyür, bileşen başına pay büyümez: docs/decisions/0018. */
+const perComponent = (share: number) => Math.round(share * names.length * 10) / 10;
+
+/** Sınırlar: docs/decisions/0004, 0018 ve docs/BRIEF.md, KB. */
 const totals = [
   { id: 'button', what: 'Yalnızca Button', bytes: components.Button ?? Infinity, limit: 6 },
   { id: 'icon', what: 'Tek ikon', bytes: await measure(`export { ListenIcon } from '@ds/icons'`), limit: 1 },
   { id: 'question', what: 'Soru ekranının tamamı', bytes: await measure(`import { AppProvider } from '@ds/react'; import { Question } from './apps/docs/src/screens/Question/Question.tsx'; export { AppProvider, Question }`), limit: 55 },
-  { id: 'library', what: 'Kütüphanenin tamamı', bytes: await measure(`export * from '@ds/react'`), limit: 190 },
+  { id: 'library', what: 'Kütüphanenin tamamı', bytes: await measure(`export * from '@ds/react'`), limit: perComponent(1.63) },
   { id: 'player', what: 'Karakterin oynatıcısı, karakter ekrana gelince', bytes: await measure(`export { default } from './packages/react/dist/vendor/lottie-web/build/player/lottie_light.js'`), limit: 50 },
   { id: 'tokens', what: 'Token CSS dosyası', bytes: gzip(tokens), limit: 15 },
-  { id: 'styles', what: 'Bütün bileşenlerin stilleri, tokenlar dahil', bytes: gzip(styles), limit: 50 },
+  { id: 'styles', what: 'Bütün bileşenlerin stilleri, tokenlar dahil', bytes: gzip(styles), limit: perComponent(0.43) },
   { id: 'fonts', what: 'Fontlar: İngilizce ve Türkçe için inen üç dosya', bytes: fonts.reduce((sum, size) => sum + size, 0), limit: 55 },
 ];
 

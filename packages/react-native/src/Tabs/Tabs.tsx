@@ -10,6 +10,7 @@ import { useEdges } from '../internal/edges.ts';
 import { InkContext } from '../internal/ink.ts';
 import { animate, fade, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { usePill } from '../internal/pill.ts';
 import { PressBox } from '../internal/press.tsx';
 import { Slide, useSlide } from '../internal/slide.tsx';
 
@@ -18,15 +19,17 @@ export interface TabsProps extends CoreTabsProps, NativeProps {}
 interface TabProps {
   tab: TabItem;
   size: NonNullable<TabsProps['size']>;
+  shape: TabsProps['shape'];
   selected: boolean;
   onSelect: () => void;
 }
 
-function Tab({ tab: { label, icon, disabled }, size, selected, onSelect }: TabProps) {
+function Tab({ tab: { label, icon, disabled }, size, shape, selected, onSelect }: TabProps) {
   const t = useTokens();
   const token = t.tabs;
   const height = token.height[size];
-  const ink = disabled ? token.text.disabled : selected ? token.text.selected : token.text.default;
+  const { pill, radius, room } = usePill(shape, height, token.radius);
+  const ink = disabled ? token.text.disabled : selected ? (pill ? token.pill.text : token.text.selected) : token.text.default;
   return (
     <PressBox
       role="tab"
@@ -37,10 +40,10 @@ function Tab({ tab: { label, icon, disabled }, size, selected, onSelect }: TabPr
       haptic={selected ? null : 'tap'}
       still={selected}
       pressedFill={selected ? 'transparent' : token.pressed}
-      radius={token.radius}
+      radius={radius}
       // Dokunma payı yalnızca yukarıdadır: aşağısı kayan satırın dışında kalır.
       touch={{ height: height - Math.max(0, t.size.touch - height) }}
-      style={[styles.tab, { gap: token.gap, minWidth: t.size.touch, minHeight: height, paddingHorizontal: token.padding[size] }]}
+      style={[styles.tab, { gap: token.gap, minWidth: t.size.touch, minHeight: height, paddingHorizontal: token.padding[size] + room }]}
     >
       {(presses) => (
         <>
@@ -57,13 +60,14 @@ function Tab({ tab: { label, icon, disabled }, size, selected, onSelect }: TabPr
   );
 }
 
-export function Tabs({ label, tabs, value, defaultValue, onChange, size = 'md', testID, style, ref }: TabsProps) {
+export function Tabs({ label, tabs, value, defaultValue, onChange, size = 'md', shape, testID, style, ref }: TabsProps) {
   const t = useTokens();
   const rowItem = useRowItem();
   const reduced = useReducedMotion();
   const token = t.tabs;
   const { active, select, isSeen, hasMoved } = useTabs({ tabs, value, defaultValue, onChange });
   const slide = useSlide(active);
+  const { pill, radius } = usePill(shape, token.height[size], token.radius);
   const { before, after, seen, view } = useEdges(false);
   const scroller = useRef<ScrollViewInstance>(null);
   const reach = Math.max(0, t.size.touch - token.height[size]);
@@ -83,14 +87,14 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, size = 'md', 
   return (
     <View ref={ref} testID={testID} style={[rowItem, style]}>
       <View>
-        {/* Sekmelerin durduğu çizgi. İşaret bunun üstünde kayar. */}
-        <View style={[styles.line, { height: token.line, borderRadius: t.radius.full, backgroundColor: token.lineColor }]} />
+        {/* Sekmelerin durduğu çizgi. İşaret bunun üstünde kayar. Hap biçimde çizgi yoktur: seçilenin arkasına dolu hap kayar. */}
+        {!pill && <View style={[styles.line, { height: token.line, borderRadius: t.radius.full, backgroundColor: token.lineColor }]} />}
         <ScrollView ref={scroller} style={{ marginTop: -reach }} contentContainerStyle={{ paddingTop: reach }} horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" {...view}>
           <View role="tablist" aria-label={label} style={styles.list}>
-            <Slide slide={slide} fill={token.mark} radius={token.markHeight / 2} inset={{ top: box ? box.height - token.markHeight : 0, side: token.markInset }} />
+            {pill ? <Slide slide={slide} fill={token.pill.fill} radius={radius} /> : <Slide slide={slide} fill={token.mark} radius={token.markHeight / 2} inset={{ top: box ? box.height - token.markHeight : 0, side: token.markInset }} />}
             {tabs.map((tab) => (
               <View key={tab.id} onLayout={slide.measure(tab.id)}>
-                <Tab tab={tab} size={size} selected={tab.id === active} onSelect={() => select(tab.id)} />
+                <Tab tab={tab} size={size} shape={shape} selected={tab.id === active} onSelect={() => select(tab.id)} />
               </View>
             ))}
           </View>

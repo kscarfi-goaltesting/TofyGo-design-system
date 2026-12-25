@@ -51,8 +51,8 @@ const spot = ({ x, y, width, height }: HiddenObjectTarget): CSSProperties => ({ 
 export function HiddenObject({ label, scene, source, alt, objects, onFound, onDone, testID, className, id, ref }: HiddenObjectProps) {
   const messages = useMessages(HiddenObjectTexts);
   const effects = useEffects();
-  /** Az önce bulunan nesne: cümlesi ve karakter o bitene kadar durur. */
-  const [cheer, setCheer] = useState<string | null>(null);
+  /** Karakter sevinirken cümle değişse de o hareketini bitirir. */
+  const [playing, setPlaying] = useState(false);
   const [trace, setTrace] = useState<{ key: number; x: number; y: number } | null>(null);
   const textOf = (object: string | null) => objects.find((item) => item.id === object)?.text ?? '';
   const game = useHiddenObjects({
@@ -60,12 +60,12 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
     onFound: (object) => {
       effects.sound('object-found');
       effects.haptic('correct');
-      setCheer(object);
+      setPlaying(true);
       onFound?.(object);
     },
     onDone,
   });
-  const { target, hinted, done } = game;
+  const { target, hinted, done, cheer } = game;
 
   const touch = (event: MouseEvent<HTMLElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -112,7 +112,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
           </p>
           {!done && <p className="ds-hidden-object__remaining">{messages.remaining(game.remaining)}</p>}
         </div>
-        {hasCharacter && (cheer !== null || done) && <CharacterStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setCheer(null)} />}
+        {hasCharacter && (playing || cheer !== null || done) && <CharacterStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setPlaying(false)} />}
       </div>
       <ul className="ds-hidden-object__list" role="list" aria-label={messages.list}>
         {objects.map((object) => {

@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 9 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/checkbox--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/checkbox--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -195,7 +195,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Geniş kap** | Yazı en çok 680 px yer kaplar. Satır geniş ekranda uzayıp gitmez. |
 | **Yarım işaret** | `indeterminate` verilince onay yerine çizgi durur: listenin bir kısmı seçilidir. Dokununca `onChange(true)` gelir, çizgiyi ekran kaldırır. |
 | **Gizli ad** | `hideLabel` adı ekrandan kaldırır, ekran okuyucu yine okur. Tablo satırındaki kutu böyledir. |
-| **Hata hâli** | `status="not-yet"` ile kutunun kenarı ve `message` birlikte gelir. İkonu kutunun, cümlesi adın hizasındadır. |
+| **Hata hâli** | Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kutunun kenarı ve `message` birlikte gelir. İkonu kutunun, cümlesi adın hizasındadır. |
 | **Kapalıyken** | Yazı okunur kalır. Web’de Tab kapalı kutuyu atlar, native’de ekran okuyucu onu kapalı diye okur. |
 | **Boy** | Verilmezse `md`. Kutu 24, 28 ya da 32 px olur. |
 | **Dar kap** | Yazı kalan yere sarılır, kutu ezilmez. |
@@ -401,7 +401,7 @@ export default function Example() {
   return (
     <Stack gap="md">
       <Stack gap="xs">
-        <Checkbox label="I agree to the terms" checked={agreed} onChange={setAgreed} status={missing ? 'not-yet' : 'default'} message={missing ? 'Tick this box to go on.' : undefined} />
+        <Checkbox label="I agree to the terms" checked={agreed} onChange={setAgreed} status={missing ? 'danger' : 'default'} message={missing ? 'Tick this box to go on.' : undefined} />
         <Checkbox label="Email me a weekly report" description="One short email every Sunday." checked={report} onChange={setReport} />
       </Stack>
       <Button onPress={() => setTried(true)} fullWidth>
@@ -431,7 +431,7 @@ export default function Example() {
   return (
     <Stack gap="md">
       <Stack gap="xs">
-        <Checkbox label="I agree to the terms" checked={agreed} onChange={setAgreed} status={missing ? 'not-yet' : 'default'} message={missing ? 'Tick this box to go on.' : undefined} />
+        <Checkbox label="I agree to the terms" checked={agreed} onChange={setAgreed} status={missing ? 'danger' : 'default'} message={missing ? 'Tick this box to go on.' : undefined} />
         <Checkbox label="Email me a weekly report" description="One short email every Sunday." checked={report} onChange={setReport} />
       </Stack>
       <Button onPress={() => setTried(true)} fullWidth>
@@ -458,7 +458,7 @@ export default function Example() {
 | `defaultChecked` | `boolean` | `false` | İlk hâli işaretli olsun mu? |
 | `onChange` | `(checked: boolean) => void` |  | İşaretlenince `true`, kaldırılınca `false` ile çalışır. |
 | `indeterminate` | `boolean` | `false` | Alt seçeneklerin bir kısmı işaretli. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Sonuç. Düzeltilecek bir şey varsa yetişkinde `danger`, çocukta `not-yet`: ikon ve cümleyle birlikte görünür. |
 | `message` | `string` |  | Sonucun cümlesi: ne olduğunu ve ne yapılacağını söyler. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
@@ -499,7 +499,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `measure` `text.default` `type.helper`
+Doğrudan okuduğu anlamsal değerler: `measure` `text.danger` `text.default` `type.helper`
 
 ## Yakın bileşenler
 

@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { BadgeProps as CoreBadgeProps, BadgeTone, IconTone } from '@ds/core';
 import type { Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
+import { useAdultOnly } from '../internal/adult-only.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { Lit, useLitTokens } from '../internal/lit.tsx';
@@ -12,7 +13,7 @@ export interface BadgeProps extends CoreBadgeProps, NativeProps {}
 /** Bu üç yumuşak zemin her temada ışıklıdır. */
 const lit: readonly BadgeTone[] = ['correct', 'not-yet', 'accent'];
 /** Yumuşak zeminde ikon durumun rengini taşır; öbür tonlarda yazının rengindedir. */
-const iconTones: Partial<Record<BadgeTone, IconTone>> = { primary: 'primary', correct: 'correct', 'not-yet': 'not-yet', info: 'info' };
+const iconTones: Partial<Record<BadgeTone, IconTone>> = { primary: 'primary', correct: 'correct', 'not-yet': 'not-yet', danger: 'danger', info: 'info' };
 
 /** Ters zemin resmin ve renkli yüzeyin üstü içindir; hep doludur. */
 function colorsOf(t: Tokens, tone: BadgeTone, subtle: boolean): { fill: string; text: string; border?: string } {
@@ -22,6 +23,7 @@ function colorsOf(t: Tokens, tone: BadgeTone, subtle: boolean): { fill: string; 
 }
 
 export function Badge({ children, tone = 'neutral', emphasis = 'subtle', icon, size = 'md', testID, style, ref }: BadgeProps) {
+  useAdultOnly('danger', tone === 'danger');
   const subtle = emphasis === 'subtle';
   const on = subtle && lit.includes(tone);
   const t = useLitTokens(on);

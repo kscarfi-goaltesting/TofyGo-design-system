@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BookIcon } from '@ds/icons';
 import { Button, Card, Grid, List, ListItem, Skeleton, Stack, Text } from '@ds/ui';
+import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -13,7 +14,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const Rows: Story = { args: { shape: 'row', count: 3 } };
+export const Rows: Story = { args: { kind: 'row', count: 3 } };
 /** İçerik gelince hiçbir satır yerinden oynamaz. */
 export const Arriving: Story = {
   render: function Arrives() {
@@ -31,7 +32,7 @@ export const Arriving: Story = {
             <ListItem icon={BookIcon} title="A Cat in Istanbul" description="Deniz read 5 pages." />
           </List>
         ) : (
-          <Skeleton shape="row" count={2} label="Loading books" />
+          <Skeleton kind="row" count={2} label="Loading books" />
         )}
         <Button size="md" variant="secondary" onPress={() => setReady(false)}>
           Load again
@@ -47,21 +48,21 @@ export const Overview: Story = {
       <Grid itemWidth="md">
         <Card>
           <Stack gap="sm">
-            <Skeleton shape="image" />
-            <Skeleton shape="heading" />
+            <Skeleton kind="image" />
+            <Skeleton kind="heading" />
             <Skeleton label="Loading the story" />
-            <Skeleton shape="button" />
+            <Skeleton kind="button" />
           </Stack>
         </Card>
         <Card>
           <Stack gap="sm">
             <Stack direction="horizontal" gap="sm" align="center">
-              <Skeleton shape="avatar" />
+              <Skeleton kind="avatar" />
               <Stack grow>
-                <Skeleton shape="heading" />
+                <Skeleton kind="heading" />
               </Stack>
             </Stack>
-            <Skeleton shape="row" count={3} />
+            <Skeleton kind="row" count={3} />
           </Stack>
         </Card>
       </Grid>
@@ -71,3 +72,6 @@ export const Overview: Story = {
     </Stack>
   ),
 };
+
+/** Genel bakışın tamamı hap biçimde. */
+export const Pill: Story = { ...Overview, decorators: inPill };

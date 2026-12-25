@@ -6,7 +6,7 @@ import { Checkbox } from './Checkbox.tsx';
 
 describe('Checkbox', () => {
   it('adı, açıklaması ve sonucu kutuya bağlıdır', async () => {
-    const { getByRole } = await render(<Checkbox label="I agree to the terms" description="Two short pages." status="not-yet" message="Tick this box to go on." />, { audience: 'adult' });
+    const { getByRole } = await render(<Checkbox label="I agree to the terms" description="Two short pages." status="danger" message="Tick this box to go on." />, { audience: 'adult' });
     const box = getByRole('checkbox', { name: 'I agree to the terms', exact: true });
     await expect.element(box).toHaveAccessibleDescription('Two short pages. Tick this box to go on.');
     await expect.element(box).toHaveAttribute('aria-invalid', 'true');

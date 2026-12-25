@@ -1,3 +1,4 @@
+import { hasCharacter } from '@ds/brand';
 import { userEvent, waitFor } from '@testing-library/react-native';
 import { AccessibilityInfo, Dimensions } from 'react-native';
 import { render } from '../../test/render.tsx';
@@ -40,7 +41,7 @@ describe('FeedbackBar', () => {
     const { queryByTestId, update } = await render(<FeedbackBar kind="hint" message="It says “meow”." onAction={noop} />);
     expect(queryByTestId('lottie', { includeHiddenElements: true })).toBeNull();
     await update(<FeedbackBar kind="correct" onAction={noop} />);
-    await waitFor(() => expect(queryByTestId('lottie', { includeHiddenElements: true })).toBeTruthy());
+    await waitFor(() => expect(queryByTestId('lottie', { includeHiddenElements: true }) !== null).toBe(hasCharacter));
   });
 
   it('işlem yalnızca uygulamanındır, buton ilk andan çalışır', async () => {

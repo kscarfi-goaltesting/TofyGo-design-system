@@ -16,9 +16,9 @@ export interface ReportCardProps extends CoreReportCardProps, NativeProps {}
 export function ReportCard({ title, summary, children, nextStep, action, loading, emptyText, size = 'md', testID, style, ref }: ReportCardProps) {
   const messages = useMessages(ReportCardTexts);
   const t = useTokens();
-  const { reached, onLayout } = useContainer();
-  const rowItem = useRowItem();
   const token = t.reportCard;
+  const { reached, onLayout } = useContainer(token.padding[size] * 2);
+  const rowItem = useRowItem();
   const empty = emptyText ?? (summary || children ? undefined : messages.empty);
   return (
     <View ref={ref} testID={testID} onLayout={onLayout} style={[{ gap: token.gap, padding: token.padding[size], borderRadius: token.radius, backgroundColor: token.fill }, rowItem, style]}>

@@ -4,6 +4,7 @@ import { menuGroups, type MenuAction, type MenuEntry, type MenuSize } from '@ds/
 import { CheckIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../AppProvider/context.ts';
+import { useDanger } from './adult-only.ts';
 import { InkContext } from './ink.ts';
 import { Mark } from './Mark.tsx';
 import { AnchoredLayer } from './overlay.tsx';
@@ -30,6 +31,8 @@ const choiceRole = (Platform.OS === 'web' ? 'menuitemcheckbox' : 'checkbox') as 
 export function MenuLayer({ button, label, items, size, open, onOpenChange, align = 'start', testID, style, ref }: MenuLayerProps) {
   const t = useTokens();
   const groups = menuGroups(items);
+  const risky = groups.flatMap((group) => group.items).find((item) => item.tone === 'danger');
+  useDanger(risky !== undefined, risky?.icon);
   const hasIcons = groups.some((group) => group.items.some((item) => item.icon));
   const press = (item: MenuAction) => {
     // Seçim satırları birkaçı birden değişebilsin diye menüyü kapatmaz.
@@ -55,7 +58,7 @@ export function MenuLayer({ button, label, items, size, open, onOpenChange, alig
                   inactive={item.disabled}
                   sound={group.isChoice ? 'select' : 'tap'}
                   still
-                  pressedFill={t.option.pressed}
+                  pressedFill={danger ? t.option.dangerPressed : t.option.pressed}
                   radius={t.option.radius}
                   style={[styles.row, { minHeight: Math.max(t.option.height[size], t.size.touch), gap: t.option.gap[size], paddingHorizontal: t.option.padding[size], paddingVertical: t.option.paddingBlock }]}
                 >
@@ -68,7 +71,7 @@ export function MenuLayer({ button, label, items, size, open, onOpenChange, alig
                       )}
                     </View>
                   )}
-                  <Text style={[danger ? t.option.strong[size] : t.option.type[size], styles.text, { color: item.disabled ? t.option.text.disabled : t.option.text.default }]}>{item.label}</Text>
+                  <Text style={[danger ? t.option.strong[size] : t.option.type[size], styles.text, { color: item.disabled ? t.option.text.disabled : danger ? t.option.text.danger : t.option.text.default }]}>{item.label}</Text>
                   {group.isChoice && <Mark icon={CheckIcon} visible={item.selected === true} tone="primary" />}
                 </PressBox>
               );

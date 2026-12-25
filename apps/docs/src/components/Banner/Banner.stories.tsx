@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { WifiOffIcon } from '@ds/icons';
 import { Banner, Button, Card, Heading, Stack, Text } from '@ds/ui';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -78,7 +79,9 @@ export const Overview: Story = {
         }
         onClose={() => {}}
       />
-      <Banner tone="danger" title="This account closes on 1 March" description="Download the reports before that day." />
+      <AdultOnly>
+        <Banner tone="danger" title="This account closes on 1 March" description="Download the reports before that day." />
+      </AdultOnly>
       <Banner
         title="We will be working on the site on Sunday between 02:00 and 04:00"
         description="Reports and class lists will not open during that time. Lessons on phones and tablets keep working as usual."

@@ -27,7 +27,7 @@ export default {
     { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Uzun etiket ikinci satıra iner.' },
     { topic: 'Uzun yazı', text: 'Kutu uzamaz, yazı içinde kayar. Uzun metin için Textarea vardır.' },
     { topic: 'Sınır', text: '`maxLength` verilince kalan harf sayısı altta yazar. Alan dolunca ekran okuyucu bunu bir kez söyler.' },
-    { topic: 'Hata hâli', text: '`status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Kutu kıpırdamaz, yazı silinmez.' },
+    { topic: 'Hata hâli', text: '`status="danger"` ile kırmızı kenar, ikon ve `message` birlikte gelir. Çocuk ekranında aynı işi sarı `not-yet` görür. Kutu kıpırdamaz, yazı silinmez.' },
     { topic: 'Kapalı ve salt okunur', text: 'Salt okunur yazı seçilip kopyalanır. Kapalı alan seçilmez.' },
     { topic: 'Form sıfırlanınca', text: 'Web’de alan ilk yazısına döner. Bunu `name` alan bütün alanlar yapar. Dışarıdan yönetilen alan ilk değerini `onChange` ile ister.' },
     { topic: 'Uyarı zamanı', text: '`onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.' },

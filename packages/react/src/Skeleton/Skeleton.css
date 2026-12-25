@@ -26,7 +26,7 @@
   --_width: 60%;
 }
 
-.ds-skeleton:where([data-shape='heading']) .ds-skeleton__line {
+.ds-skeleton:where([data-kind='heading']) .ds-skeleton__line {
   --_type: var(--ds-type-card-narrow);
   --_line: var(--ds-skeleton-heading);
   --_width: 60%;
@@ -45,29 +45,32 @@
 .ds-skeleton__block {
   display: block;
   flex: none;
-  inline-size: var(--_side);
-  block-size: var(--_side);
+  inline-size: var(--_height);
+  block-size: var(--_height);
   border-radius: var(--_radius);
   background-color: var(--ds-skeleton-fill);
 }
 
-.ds-skeleton:where([data-shape='image']) .ds-skeleton__block {
+.ds-skeleton:where([data-kind='image']) .ds-skeleton__block {
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 4 / 3;
   --_radius: var(--ds-radius-inner);
 }
 
-.ds-skeleton:where([data-shape='avatar']) .ds-skeleton__block {
-  --_side: var(--ds-avatar-size-md);
+.ds-skeleton:where([data-kind='avatar']) {
+  --_height: var(--ds-avatar-size-md);
   --_radius: var(--ds-avatar-radius-md);
 }
 
-.ds-skeleton:where([data-shape='button']) .ds-skeleton__block {
+.ds-skeleton:where([data-kind='button']) {
+  --_height: var(--ds-skeleton-button-default);
+  --_radius: var(--ds-skeleton-button-radius-default);
+}
+
+.ds-skeleton:where([data-kind='button']) .ds-skeleton__block {
   inline-size: var(--ds-skeleton-button-width);
   max-inline-size: 100%;
-  --_side: var(--ds-skeleton-button-default);
-  --_radius: var(--ds-skeleton-button-radius-default);
 }
 
 .ds-skeleton__row {
@@ -75,7 +78,7 @@
   gap: var(--ds-list-item-gap-default);
   align-items: center;
   padding-block: var(--ds-list-item-padding-block-default);
-  --_side: var(--ds-list-item-tile-default);
+  --_height: var(--ds-list-item-tile-default);
   --_radius: var(--ds-list-item-tile-radius);
 }
 

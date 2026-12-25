@@ -10,6 +10,7 @@ import { DropdownMenu } from '../DropdownMenu/DropdownMenu.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useEffects, useTokens } from '../AppProvider/context.ts';
+import { useAdultOnly } from '../internal/adult-only.ts';
 import { restOfRow } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { ListContext } from '../internal/list.ts';
@@ -45,6 +46,7 @@ export function SwipeActions({ children, actions: all, menuLabel, testID, style,
   const effects = useEffects();
   const listed = use(ListContext);
   if (all.length > 2) warnOnce(`swipe-actions:${menuLabel}`, `SwipeActions en fazla iki işi kaydırınca gösterir (${menuLabel}). Öbürleri yalnızca menüdedir.`);
+  useAdultOnly('danger', all.some((action) => action.tone === 'danger'));
   // Silme her zaman en dıştadır.
   const actions = [...all].sort((a, b) => Number(a.tone === 'danger') - Number(b.tone === 'danger'));
   const shown = actions.slice(-2);

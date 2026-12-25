@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MicrophoneOffIcon } from '@ds/icons';
 import { Alert, Button, Card, Heading, Stack, Text } from '@ds/ui';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -15,7 +16,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Correct: Story = { args: { tone: 'correct', title: 'Saved to your notebook', children: 'Find it on the passport page.' } };
 export const NotYet: Story = { args: { tone: 'not-yet', title: 'One word to go', children: 'Pick one more word first.' } };
-/** Yalnızca yetişkin ekranında. Kırmızı yoktur, önemi koyu yastık ve ikon anlatır. */
+/** Yalnızca yetişkin ekranında: geri alınamayan iş ya da başarısız olan kayıt. Kırmızının yanında ikon ve kelime vardır. */
 export const Danger: Story = {
   args: { tone: 'danger', title: 'Deleting is permanent', children: 'All stamps and reports are removed with the account.' },
   parameters: { audience: 'adult' },
@@ -81,9 +82,19 @@ export const Overview: Story = {
           <Alert tone="not-yet" title="One word to go">
             Pick one more word first.
           </Alert>
-          <Alert tone="danger" title="Deleting is permanent">
-            All stamps and reports are removed with the account.
-          </Alert>
+          <AdultOnly>
+            <Alert
+              tone="danger"
+              title="Your changes are not saved"
+              action={
+                <Button variant="quiet" size="sm">
+                  Save again
+                </Button>
+              }
+            >
+              The connection stopped halfway. Everything you wrote is still here.
+            </Alert>
+          </AdultOnly>
         </Stack>
       </Stack>
       <Alert

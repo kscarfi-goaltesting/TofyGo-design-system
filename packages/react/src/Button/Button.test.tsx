@@ -1,6 +1,6 @@
 import { userEvent } from 'vitest/browser';
 import { controlSizes, resetWarnings } from '@ds/core';
-import { ListenIcon } from '@ds/icons';
+import { ListenIcon, TrashIcon } from '@ds/icons';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
 import { Button } from './Button.tsx';
@@ -75,7 +75,7 @@ describe('Button', () => {
         <Button variant="secondary">Listen</Button>
         <Button variant="quiet">Skip</Button>
         <Button variant="accent">Press</Button>
-        <Button variant="danger">Delete</Button>
+        <Button variant="danger" icon={TrashIcon}>Delete</Button>
         <Button disabled>Continue</Button>
         <Button loading>Save</Button>
       </>,
@@ -90,7 +90,7 @@ describe('Button', () => {
       <>
         <Button size="xs">Edit</Button>
         <Button size="xs">Copy</Button>
-        <Button variant="danger">Delete</Button>
+        <Button variant="danger" icon={TrashIcon}>Delete</Button>
       </>
     );
     await render(both, { audience: 'adult' });

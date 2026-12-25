@@ -1,5 +1,6 @@
 import { timePickerSizes } from '@ds/core';
 import { TimePicker, Grid, OverlayPreview, Stack } from '@ds/ui';
+import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -36,10 +37,13 @@ export const Overview: Story = {
       ))}
       <TimePicker label="Nothing picked yet" description="No reminders after this time." />
       <TimePicker label="Quiet from" optional defaultValue="20:00" />
-      <TimePicker label="Not yet" status="not-yet" message="Choose 08:00 or later." defaultValue="06:30" />
+      <TimePicker label="Needs a change" status="danger" message="Choose 08:00 or later." defaultValue="06:30" />
       <TimePicker label="Correct" status="correct" message="We will write at this time." defaultValue="17:00" />
       <TimePicker label="Read only" readOnly defaultValue="09:00" />
       <TimePicker label="Disabled" disabled defaultValue="16:00" />
     </Grid>
   ),
 };
+
+/** Genel bakışın tamamı hap biçimde. */
+export const Pill: Story = { ...Overview, decorators: inPill };

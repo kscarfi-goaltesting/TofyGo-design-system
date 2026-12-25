@@ -7,22 +7,23 @@
   align-self: flex-start;
   max-inline-size: 100%;
   padding: var(--ds-segmented-control-inset);
-  border-radius: var(--_track-radius);
+  border-radius: var(--_radius);
   background-color: var(--ds-segmented-control-track);
   font: var(--_type);
   --_height: var(--ds-segmented-control-height-md);
-  --_track-radius: var(--ds-segmented-control-radius-md);
+  --_radius: var(--ds-segmented-control-radius-md);
   --_padding: var(--ds-segmented-control-padding-md);
   --_type: var(--ds-segmented-control-type-md);
+  --_room: 0px;
   --_ground: var(--ds-segmented-control-ground);
   --_ground-line: var(--ds-line-width-selected);
   --_ground-border: var(--ds-segmented-control-ground-border);
-  --_ground-radius: calc(var(--_track-radius) - var(--ds-segmented-control-inset));
+  --_ground-radius: calc(var(--_radius) - var(--ds-segmented-control-inset));
 }
 
 .ds-segmented-control__track:where([data-size='xs']) {
   --_height: var(--ds-segmented-control-height-xs);
-  --_track-radius: var(--ds-segmented-control-radius-xs);
+  --_radius: var(--ds-segmented-control-radius-xs);
   --_padding: var(--ds-segmented-control-padding-xs);
   --_type: var(--ds-segmented-control-type-xs);
   --_ground-line: var(--ds-line-width-control);
@@ -30,21 +31,21 @@
 
 .ds-segmented-control__track:where([data-size='sm']) {
   --_height: var(--ds-segmented-control-height-sm);
-  --_track-radius: var(--ds-segmented-control-radius-sm);
+  --_radius: var(--ds-segmented-control-radius-sm);
   --_padding: var(--ds-segmented-control-padding-sm);
   --_type: var(--ds-segmented-control-type-sm);
 }
 
 .ds-segmented-control__track:where([data-size='lg']) {
   --_height: var(--ds-segmented-control-height-lg);
-  --_track-radius: var(--ds-segmented-control-radius-lg);
+  --_radius: var(--ds-segmented-control-radius-lg);
   --_padding: var(--ds-segmented-control-padding-lg);
   --_type: var(--ds-segmented-control-type-lg);
 }
 
 .ds-segmented-control__track:where([data-size='xl']) {
   --_height: var(--ds-segmented-control-height-xl);
-  --_track-radius: var(--ds-segmented-control-radius-xl);
+  --_radius: var(--ds-segmented-control-radius-xl);
   --_padding: var(--ds-segmented-control-padding-xl);
   --_type: var(--ds-segmented-control-type-xl);
 }
@@ -75,7 +76,7 @@
   min-inline-size: var(--ds-size-touch);
   max-inline-size: 100%;
   min-block-size: calc(var(--_height) - 2 * var(--ds-segmented-control-inset));
-  padding-inline: var(--_padding);
+  padding-inline: calc(var(--_padding) + var(--_room));
   border-radius: var(--_radius);
   color: var(--ds-segmented-control-text);
   text-align: center;
@@ -91,7 +92,7 @@
 
 /* Tek harf de parmağa sığar: `fit-content` bir alt sınırla birlikte yazılamadığı için pay yazıya verilir. */
 .ds-segmented-control__track:where([data-full-width]) :where(.ds-segmented-control__input) + .ds-segmented-control__text {
-  min-inline-size: calc(var(--ds-size-touch) - 2 * var(--_padding));
+  min-inline-size: calc(var(--ds-size-touch) - 2 * (var(--_padding) + var(--_room)));
 }
 
 /* Tek satıra sığmayınca ikonlar gider (`internal/fit.ts`): anlamı yazı taşır, yazının iki yanı ezilmez. */

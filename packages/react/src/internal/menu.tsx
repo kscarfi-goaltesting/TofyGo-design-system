@@ -4,6 +4,7 @@ import { menuGroups, type MenuAction, type MenuEntry, type MenuSize } from '@ds/
 import { CheckIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects } from '../AppProvider/context.ts';
+import { useDanger } from './adult-only.ts';
 import { cx } from './cx.ts';
 import { Mark } from './Mark.tsx';
 import { AnchoredLayer, type AnchoredLayerProps } from './overlay.tsx';
@@ -34,6 +35,8 @@ export function MenuLayer({ button, label, items, size, open, onOpenChange, star
   const effects = useEffects();
   const preview = use(PreviewContext);
   const groups = menuGroups(items);
+  const risky = groups.flatMap((group) => group.items).find((item) => item.tone === 'danger');
+  useDanger(risky !== undefined, risky?.icon);
   const hasIcons = groups.some((group) => group.items.some((item) => item.icon));
   const press = (item: MenuAction) => {
     effects.sound(item.selected === undefined ? 'tap' : 'select');

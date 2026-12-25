@@ -22,8 +22,8 @@ const rem = (d: Dimension): string => `${round(d.value / 16)}rem`;
 const ms = (v: number): string => (v !== 0 && v % 100 === 0 ? `${round(v / 1000)}s` : `${v}ms`);
 const bezier = (v: number[]): string => `cubic-bezier(${v.map((n) => round(n)).join(',')})`;
 
-/** CSS'e yazılmayanlar: kırılım (değişken `@container` içinde çalışmaz), ses, titreşim ve yalnızca telefonda olan bileşenler. Bunlar JavaScript çıktısındadır. */
-export const inCss = (t: TokenRecord): boolean => t.layer !== 'ref' && !t.nativeOnly && !/^(breakpoint|sound|haptic)\./.test(t.id) && t.type !== 'string';
+/** CSS'e yazılmayanlar: kırılım (değişken `@container` içinde çalışmaz), ses, titreşim, yalnızca telefonda olan bileşenler ve yalnızca kodun okuduğu süreler. Bunlar JavaScript çıktısındadır. */
+export const inCss = (t: TokenRecord): boolean => t.layer !== 'ref' && !t.outOfCss && !/^(breakpoint|sound|haptic)\./.test(t.id) && t.type !== 'string';
 
 function literal(token: TokenRecord, key: ModeKey, table: TokenTable): string {
   const v = token.values[key];

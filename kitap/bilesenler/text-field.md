@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/text-field--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/text-field--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -171,7 +171,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Kabının genişliğini doldurur. Uzun etiket ikinci satıra iner. |
 | **Uzun yazı** | Kutu uzamaz, yazı içinde kayar. Uzun metin için Textarea vardır. |
 | **Sınır** | `maxLength` verilince kalan harf sayısı altta yazar. Alan dolunca ekran okuyucu bunu bir kez söyler. |
-| **Hata hâli** | `status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Kutu kıpırdamaz, yazı silinmez. |
+| **Hata hâli** | `status="danger"` ile kırmızı kenar, ikon ve `message` birlikte gelir. Çocuk ekranında aynı işi sarı `not-yet` görür. Kutu kıpırdamaz, yazı silinmez. |
 | **Kapalı ve salt okunur** | Salt okunur yazı seçilip kopyalanır. Kapalı alan seçilmez. |
 | **Form sıfırlanınca** | Web’de alan ilk yazısına döner. Bunu `name` alan bütün alanlar yapar. Dışarıdan yönetilen alan ilk değerini `onChange` ile ister. |
 | **Uyarı zamanı** | `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler. |
@@ -234,7 +234,7 @@ export default function Example() {
         value={name}
         onChange={setName}
         onSubmit={() => setAsked(true)}
-        status={missing ? 'not-yet' : undefined}
+        status={missing ? 'danger' : undefined}
         message={missing ? 'Write a name first, like Class 4B.' : undefined}
       />
       <Button onPress={() => setAsked(true)}>Save</Button>
@@ -266,7 +266,7 @@ export default function Example() {
         value={name}
         onChange={setName}
         onSubmit={() => setAsked(true)}
-        status={missing ? 'not-yet' : undefined}
+        status={missing ? 'danger' : undefined}
         message={missing ? 'Write a name first, like Class 4B.' : undefined}
       />
       <Button onPress={() => setAsked(true)}>Save</Button>
@@ -301,10 +301,11 @@ export default function Example() {
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |

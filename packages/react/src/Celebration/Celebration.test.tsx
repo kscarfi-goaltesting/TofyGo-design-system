@@ -1,4 +1,6 @@
-import { enMessages } from '@ds/core';
+import { cityNames, type CityName } from '@ds/art';
+import { hasCharacter } from '@ds/brand';
+import { enMessages, isCharacterPose } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -6,7 +8,9 @@ import { Celebration, type CelebrationProps } from './Celebration.tsx';
 
 const base: CelebrationProps = { kind: 'task', title: 'Task done!', stars: 3, ink: 2, onAction: () => {} };
 const shown = (container: Element) => [...container.querySelectorAll('.ds-celebration__part')].map((part) => part.hasAttribute('data-shown'));
-const character = (container: Element) => container.querySelector('.ds-character-stage')!.getAttribute('data-motion-name');
+const character = (container: Element) => container.querySelector('.ds-character-stage')?.getAttribute('data-motion-name');
+/** Karakterden beklenen. Maskotu olmayan markada sahne yoktur. */
+const plays = (motion: string) => (hasCharacter ? motion : undefined);
 
 describe('Celebration', () => {
   it('buton ilk andan çalışır, odak başlıktadır, her şey baştan okunur', async () => {
@@ -38,31 +42,35 @@ describe('Celebration', () => {
 
   it('damga ile çakma dönüşümlüdür; yeni görev baştan oynar', async () => {
     const { container, update } = await render(<Celebration {...base} taskNumber={1} />);
-    await expect.poll(() => character(container)).toBe('stamp');
+    await expect.poll(() => character(container)).toBe(plays('stamp'));
     await update(<Celebration {...base} taskNumber={2} />);
     expect(shown(container)).toEqual([false, false, false]);
-    await expect.poll(() => character(container)).toBe('high-five');
+    await expect.poll(() => character(container)).toBe(plays('high-five'));
   });
 
   it('şehirde damga basılır, ardından karakter zıplar', async () => {
     const { container, getByRole } = await render(<Celebration kind="city" city="london" title="We were here!" actionLabel="Next city" onAction={() => {}} />);
     await expect.element(getByRole('button', { name: 'Next city' })).toBeVisible();
     expect(container.querySelector('.ds-stamp')!.hasAttribute('data-playing')).toBe(true);
-    expect(character(container)).toBe('breathe');
-    await expect.poll(() => character(container), { timeout: 2000 }).toBe('jump');
+    expect(character(container)).toBe(plays('breathe'));
+    await expect.poll(() => character(container), { timeout: 2000 }).toBe(plays('jump'));
     await expectNoAxeProblems(container);
   });
 
   it('sonunda karakter şehrin eşyasıyla durur; eşyası çizilmemiş şehirde sevinen karesiyle', async () => {
-    const { container, getByRole, update } = await render(<Celebration kind="city" city="london" title="We were here!" onAction={() => {}} />);
+    // Hangi şehrin eşyası çizili, marka söyler.
+    const [drawn, plain] = [cityNames.find((city) => isCharacterPose(city)), cityNames.find((city) => !isCharacterPose(city))];
+    const at = (city: CityName) => <Celebration kind="city" city={city} title="We were here!" onAction={() => {}} />;
+    const { container, getByRole, update } = await render(at(drawn ?? plain!));
     const pose = () => container.querySelector('.ds-character-stage[data-posed]')?.getAttribute('data-pose');
     expect(pose()).toBeUndefined();
     await userEvent.click(getByRole('heading', { level: 1 }));
-    await expect.poll(pose).toBe('london');
-    await expect.element(getByRole('img', { name: enMessages.CharacterStage.london })).toBeInTheDocument();
-    await update(<Celebration kind="city" city="cairo" title="We were here!" onAction={() => {}} />);
+    await expect.poll(pose).toBe(drawn);
+    if (drawn) await expect.element(getByRole('img', { name: enMessages.CharacterStage[drawn] })).toBeInTheDocument();
+    if (!plain) return;
+    await update(at(plain));
     await userEvent.click(getByRole('heading', { level: 1 }));
-    await expect.poll(() => character(container)).toBe('correct');
+    await expect.poll(() => character(container)).toBe(plays('correct'));
     expect(pose()).toBeUndefined();
   });
 

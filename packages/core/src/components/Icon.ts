@@ -3,7 +3,7 @@ import type { CommonProps } from './shared.ts';
 
 export const iconSizes = ['sm', 'md', 'lg'] as const;
 export type IconSize = (typeof iconSizes)[number];
-export const iconTones = ['default', 'soft', 'primary', 'correct', 'not-yet', 'info', 'reward', 'inherit'] as const;
+export const iconTones = ['default', 'soft', 'primary', 'correct', 'not-yet', 'danger', 'info', 'reward', 'inherit'] as const;
 export type IconTone = (typeof iconTones)[number];
 
 /** Solar Bold ve marka ikonları. */

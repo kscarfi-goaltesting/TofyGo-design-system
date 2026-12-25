@@ -1047,6 +1047,10 @@
     grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--doc-w-2xl)), 1fr));
   }
 
+  .doc-states__row[data-size='pair'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   /* Dört hâl ikişerdir, son satırda tek kutu kalmaz. */
   .doc-states__row:has(> :nth-child(4):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1091,6 +1095,22 @@
 .doc-state__name {
   font: var(--ds-type-label);
   text-align: center;
+}
+
+/* İki biçimin kutusu aynı boydadır, açıklamaları aynı çizgide başlar. */
+.doc-shapes > .doc-state {
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+
+.doc-state__about {
+  margin: 0 !important;
+  font: var(--ds-type-helper);
+}
+
+.doc-state__about b {
+  display: block;
+  font: var(--ds-type-label);
 }
 
 /* Dokunmatik ekranda fare yoktur. */

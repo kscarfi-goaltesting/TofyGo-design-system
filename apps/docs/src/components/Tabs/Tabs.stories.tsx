@@ -1,6 +1,7 @@
 import { tabsSizes } from '@ds/core';
 import { BookIcon, CityIcon, PassportStampIcon } from '@ds/icons';
 import { Card, Grid, ListItem, Stack, Tabs, Text } from '@ds/ui';
+import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const tabs = [
@@ -66,3 +67,6 @@ export const Overview: Story = {
     </Grid>
   ),
 };
+
+/** Genel bakışın tamamı hap biçimde. */
+export const Pill: Story = { ...Overview, decorators: inPill };

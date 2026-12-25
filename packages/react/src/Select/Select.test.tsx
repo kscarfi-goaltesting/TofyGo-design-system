@@ -161,7 +161,7 @@ describe('Select', () => {
     await render(
       <>
         {select({ description: 'For the map', optional: true })}
-        {select({ label: 'Second', status: 'not-yet', message: 'Pick a city to go on.' })}
+        {select({ label: 'Second', status: 'danger', message: 'Pick a city to go on.' })}
         {select({ label: 'Third', readOnly: true, defaultValue: 'Ankara' })}
         {select({ label: 'Fourth', disabled: true })}
       </>,

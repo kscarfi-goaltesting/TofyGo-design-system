@@ -11,7 +11,7 @@ import { useMergedRef } from '../internal/refs.ts';
 
 export interface SelectProps extends CoreSelectProps, NativeProps {}
 
-export function Select({ options, value, defaultValue = null, onChange, placeholder, size = 'md', disabled: off, testID, style, ref, ...field }: SelectProps) {
+export function Select({ options, value, defaultValue = null, onChange, placeholder, size = 'md', shape, disabled: off, testID, style, ref, ...field }: SelectProps) {
   if (options.length > 50) warnOnce(`select:${field.label}`, `Select "${field.label}" ${options.length} seçenek taşıyor. 50'den uzun liste yazarak aranır: Combobox kullan.`);
   const disabled = useDisabled(off);
   const messages = useMessages(SelectTexts);
@@ -39,6 +39,7 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
         option={options.find((option) => option.value === chosen)}
         placeholder={placeholder ?? messages.placeholder}
         size={size}
+        shape={shape}
         open={isOpen}
         onOpen={open}
         controls={listId}

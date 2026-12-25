@@ -7,7 +7,7 @@ import { CloseIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useEffects } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
-import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
+import { FieldBox, FieldShell, useField, useWrongStatus } from '../internal/field.tsx';
 import { useAfterPress, useFormField } from '../internal/form-field.ts';
 import { optionRows } from '../internal/option-list.tsx';
 import { OptionLayer, OptionStatus, useFieldBox } from '../internal/typed-options.tsx';
@@ -26,8 +26,9 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
 
   // Eklenmeyen etiketin nedeni herkese yazar. Eklenen ve silinen zaten görünür, yalnızca okunur.
   // Yeni yazmaya başlayınca kalkar.
+  const wrong = useWrongStatus();
   const refused = news?.type === 'duplicate' && text === '' ? messages.duplicate(news.tags) : isFull && text !== '' ? messages.full(max!) : undefined;
-  const shell = { ...field, description: field.description ?? (readOnly ? undefined : messages.hint), message: refused ?? field.message, status: refused ? ('not-yet' as const) : field.status };
+  const shell = { ...field, description: field.description ?? (readOnly ? undefined : messages.hint), message: refused ?? field.message, status: refused ? wrong : field.status };
   const { ids, aria } = useField({ ...shell, id }, { extra: field.description !== undefined });
 
   // Kaldırma butonu etiketiyle birlikte gider: odak komşu etikete, son etiket de gittiyse yazılan yere geçer.

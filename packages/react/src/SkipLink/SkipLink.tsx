@@ -1,6 +1,7 @@
 import { use, type MouseEvent } from 'react';
 import { SkipLinkTexts, useMessages, type SkipLinkProps as CoreSkipLinkProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
+import { usePill } from '../internal/pill.ts';
 import { PreviewContext } from '../internal/preview.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
@@ -19,7 +20,7 @@ export function SkipLink({ href, children, testID, className, id, ref }: SkipLin
   const messages = useMessages(SkipLinkTexts);
   const preview = use(PreviewContext);
   return (
-    <a ref={ref} id={id} href={href} className={cx('ds-skip-link', className)} data-preview={preview || undefined} data-testid={testID} onClick={moveTo}>
+    <a ref={ref} id={id} href={href} className={cx('ds-skip-link', usePill(), className)} data-preview={preview || undefined} data-testid={testID} onClick={moveTo}>
       {children ?? messages.content}
     </a>
   );

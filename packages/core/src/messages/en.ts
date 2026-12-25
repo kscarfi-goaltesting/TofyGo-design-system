@@ -493,7 +493,7 @@ export const CharacterStage = {
   greet: 'Say hi',
 };
 
-export const SpeechBubble = { says: 'The character says:' };
+export const SpeechBubble = { says: 'Hint:' };
 
 export const Celebration = {
   action: 'Continue',

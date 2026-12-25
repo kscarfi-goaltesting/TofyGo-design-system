@@ -8,6 +8,7 @@ import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell } from '../internal/field.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { usePill } from '../internal/pill.ts';
 import { PressBox } from '../internal/press.tsx';
 import { useRoom } from '../internal/room.ts';
 import { Slide, useSlide } from '../internal/slide.tsx';
@@ -24,13 +25,15 @@ interface SegmentProps {
   icons: boolean;
   /** Yazının iki yanındaki boşluk. */
   padding: number;
+  /** Zeminin köşesi. */
+  radius: number;
   selected: boolean;
   disabled: boolean | undefined;
   onChoose: () => void;
   text: { key: string; onLayout: (event: LayoutChangeEvent) => void };
 }
 
-function Segment({ option, size, icons, padding, selected, disabled, onChoose, text }: SegmentProps) {
+function Segment({ option, size, icons, padding, radius, selected, disabled, onChoose, text }: SegmentProps) {
   const t = useTokens();
   const token = t.segmentedControl;
   const [picks, setPicks] = useState(0);
@@ -51,7 +54,7 @@ function Segment({ option, size, icons, padding, selected, disabled, onChoose, t
       haptic={selected ? null : 'tap'}
       still={selected}
       pressedFill={selected ? 'transparent' : token.pressed}
-      radius={token.radius[size] - token.inset}
+      radius={radius}
       touch={{ height }}
       style={[styles.segment, { gap: token.gap, minHeight: height, paddingHorizontal: padding }]}
     >
@@ -77,7 +80,7 @@ function Segment({ option, size, icons, padding, selected, disabled, onChoose, t
   );
 }
 
-export function SegmentedControl({ label, hideLabel, options, value: given, defaultValue, onChange, size = 'md', fullWidth, disabled: off, testID, style, ref }: SegmentedControlProps) {
+export function SegmentedControl({ label, hideLabel, options, value: given, defaultValue, onChange, size = 'md', shape, fullWidth, disabled: off, testID, style, ref }: SegmentedControlProps) {
   const disabled = useDisabled(off);
   useAdultOnly('xs', size === 'xs');
   const t = useTokens();
@@ -85,18 +88,19 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
   // Seçim hiç boş kalmaz: değer verilmezse açık olan ilk seçenek seçilidir.
   const [value, setValue] = useControllableState({ value: given, defaultValue: defaultValue ?? options.find((option) => !option.disabled)?.value ?? '', onChange });
   const slide = useSlide(value);
-  const share = useShares(options, size, fullWidth ?? false);
+  const { radius, room } = usePill(shape, token.height[size], token.radius[size]);
+  const share = useShares(options, size, room, fullWidth ?? false);
   return (
     <FieldShell label={label} hideLabel={hideLabel} group="radiogroup" hug style={style}>
       <View onLayout={share.onLayout}>
-        <View ref={ref} testID={testID} style={[styles.track, fullWidth && styles.full, share.measuring && styles.measuring, { padding: token.inset, borderRadius: token.radius[size], backgroundColor: token.track }]}>
+        <View ref={ref} testID={testID} style={[styles.track, fullWidth && styles.full, share.measuring && styles.measuring, { padding: token.inset, borderRadius: radius, backgroundColor: token.track }]}>
           {!share.measuring && (
             <Slide
               slide={slide}
               fill={disabled ? 'transparent' : token.ground}
               border={disabled ? token.groundBorderDisabled : token.groundBorder}
               line={size === 'xs' ? t.lineWidth.control : t.lineWidth.selected}
-              radius={token.radius[size] - token.inset}
+              radius={radius - token.inset}
             />
           )}
           {options.map((option) => (
@@ -106,6 +110,7 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
                 size={size}
                 icons={share.icons}
                 padding={share.padding}
+                radius={radius - token.inset}
                 selected={option.value === value}
                 disabled={disabled || option.disabled}
                 onChoose={() => setValue(option.value)}
@@ -138,7 +143,7 @@ interface Form {
  * uzun yazıya büyük pay düşer. Bu yüzden yazılar ve oluk önce ölçülür, sonra eşitlenir.
  * İkonların sığıp sığmadığı da aynı ölçüden çıkar.
  */
-function useShares(options: readonly Option[], size: Size, fullWidth: boolean) {
+function useShares(options: readonly Option[], size: Size, side: number, fullWidth: boolean) {
   const t = useTokens();
   const token = t.segmentedControl;
   const { fontScale } = useWindowDimensions();
@@ -151,14 +156,14 @@ function useShares(options: readonly Option[], size: Size, fullWidth: boolean) {
   const room = track - 2 * token.inset;
   // Sığmayınca önce ikonlar gider, sonra yan boşluk biraz daralır. Eşit parçalarda daralma göze batmaz, ikon ondan sonra gider.
   // Hiçbiri sığmazsa parçalar rahat payla alt satıra iner.
-  const [comfortable, snug] = [token.padding[size], token.paddingSnug];
+  const [comfortable, snug] = [token.padding[size] + side, token.paddingSnug + side];
   const plain: Form = { icons: false, padding: comfortable };
   const forms: Form[] = [
     { icons: true, padding: comfortable },
     ...(fullWidth ? [{ icons: true, padding: snug }] : []),
     plain,
     { icons: false, padding: snug },
-    ...(fullWidth ? [{ icons: false, padding: t.space.xs }] : []),
+    ...(fullWidth ? [{ icons: false, padding: t.space.xs + side }] : []),
   ];
   const fitting = known ? forms.find((held) => options.reduce((sum, option) => sum + width(option, held), 0) <= room) : forms[0];
   const form = fitting ?? plain;

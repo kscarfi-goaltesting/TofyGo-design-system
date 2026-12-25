@@ -1,3 +1,4 @@
+import { TrashIcon } from '@ds/icons';
 import { Card, Link, Stack, Text, AppProvider } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
@@ -29,6 +30,12 @@ export const Standalone: Story = { args: { standalone: true, children: 'See all 
 /** Uygulamanın dışına çıkar. Yalnızca ParentGate arkasında, yetişkin ekranında. */
 export const External: Story = {
   args: { external: true, standalone: true, children: 'Privacy notice', href: 'https://example.com/privacy' },
+  parameters: { audience: 'adult' },
+};
+
+/** Silme sayfasına götürür. Silmenin kendisi orada, butonla yapılır. */
+export const Danger: Story = {
+  args: { tone: 'danger', icon: TrashIcon, standalone: true, children: 'Delete the account', href: '#delete' },
   parameters: { audience: 'adult' },
 };
 
@@ -73,6 +80,9 @@ export const Overview: Story = {
             </Text>
             <Link standalone external href="https://example.com/contact">
               Contact us
+            </Link>
+            <Link standalone tone="danger" icon={TrashIcon} href="#delete" onPress={go}>
+              Delete the account
             </Link>
           </Stack>
         </Card>

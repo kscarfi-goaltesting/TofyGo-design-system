@@ -1,3 +1,4 @@
+import { hasCharacter } from '@ds/brand';
 import { enMessages } from '@ds/core';
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { AppState, type AppStateStatus } from 'react-native';
@@ -7,7 +8,8 @@ import { CharacterStage } from './CharacterStage.tsx';
 const user = userEvent.setup();
 const hidden = { includeHiddenElements: true };
 
-describe('CharacterStage', () => {
+// Maskotu olmayan markada sahne boştur; onu internal/bare-brand.test.tsx denetler.
+(hasCharacter ? describe : describe.skip)('CharacterStage', () => {
   it('hareketi bir kez oynar, bitince haber verir', async () => {
     const onEnd = jest.fn();
     const { getByTestId } = await render(<CharacterStage motion="hello" onEnd={onEnd} />);
@@ -54,9 +56,9 @@ describe('CharacterStage', () => {
   });
 
   it('hareketsiz verilen poz baştan durur', async () => {
-    const { queryByTestId, getByRole } = await render(<CharacterStage pose="map" />);
+    const { queryByTestId, getByRole } = await render(<CharacterStage pose="suitcase" />);
     expect(queryByTestId('lottie', hidden)).toBeNull();
-    expect(getByRole('img').props['aria-label']).toBe(enMessages.CharacterStage.map);
+    expect(getByRole('img').props['aria-label']).toBe(enMessages.CharacterStage.suitcase);
   });
 
   it('duruşunu anlatır; süs olunca okuyucu atlar', async () => {

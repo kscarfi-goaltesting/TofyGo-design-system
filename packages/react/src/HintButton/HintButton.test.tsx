@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import { hasCharacter } from '@ds/brand';
 import { enMessages, hintButtonSizes, useAnswerFlow } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
@@ -15,7 +16,7 @@ describe('HintButton', () => {
     expect(container.querySelector('.ds-speech-bubble')).toBeNull();
     await userEvent.click(getByRole('button', { name: 'Show a hint' }));
     await expect.element(getByText(hint, { exact: true })).toBeVisible();
-    expect(container.querySelector('.ds-character-stage')).not.toBeNull();
+    expect(container.querySelector('.ds-character-stage') !== null).toBe(hasCharacter);
     await expect.element(getByRole('status')).toHaveTextContent(said);
     await userEvent.click(getByRole('button', { name: 'Hide the hint' }));
     await expect.poll(() => container.querySelector('.ds-speech-bubble')).toBeNull();

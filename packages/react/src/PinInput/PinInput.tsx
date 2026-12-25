@@ -1,8 +1,10 @@
 import type { CSSProperties } from 'react';
 import { PinInputTexts, useMessages, usePinInput, type PinInputProps as CorePinInputProps } from '@ds/core';
 import { useApp } from '../AppProvider/context.ts';
+import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell, useField } from '../internal/field.tsx';
+import { usePill } from '../internal/pill.ts';
 import { useFormField } from '../internal/form-field.ts';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
@@ -15,6 +17,7 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
   const disabled = useDisabled(off);
   const pin = usePinInput({ length, value, defaultValue, onChange, onComplete, kind });
   const { ids, aria } = useField({ ...field, id }, { extra: true });
+  const pill = usePill(field.shape);
   return (
     <FieldShell
       {...field}
@@ -26,7 +29,7 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
         </span>
       }
     >
-      <span className="ds-pin-input" style={{ '--_count': length } as CSSProperties} data-size={size} data-status={field.status} data-disabled={disabled || undefined} data-readonly={readOnly || undefined}>
+      <span className={cx('ds-pin-input', pill)} style={{ '--_count': length } as CSSProperties} data-size={size} data-status={field.status} data-disabled={disabled || undefined} data-readonly={readOnly || undefined}>
         <input
           {...aria}
           ref={useFormField(pin.reset, [ref])}

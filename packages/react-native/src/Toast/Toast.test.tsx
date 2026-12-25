@@ -67,6 +67,21 @@ describe('Toast', () => {
     await waitFor(() => expect(queryByText('Class 4B deleted')).toBeNull());
   });
 
+  it('hata okunup kapatılana kadar durur; uygulama süre verdiyse o geçerlidir', async () => {
+    const failed = { title: 'The report was not saved', tone: 'danger' } as const;
+    const pause = jest.spyOn(queue, 'pause');
+    const { getByText, queryByText } = await render(<ToastProvider queue={queue}><Text>Page</Text></ToastProvider>, { audience: 'adult' });
+    await act(async () => void queue.show(failed));
+    expect(getByText(failed.title)).toBeTruthy();
+    expect(pause).toHaveBeenCalledWith('focus');
+    await act(async () => queue.clear());
+    await waitFor(() => expect(queryByText(failed.title)).toBeNull());
+    pause.mockClear();
+    await act(async () => void queue.show(failed, { duration: 60_000 }));
+    expect(getByText(failed.title)).toBeTruthy();
+    expect(pause).not.toHaveBeenCalled();
+  });
+
   it('yukarı itilince gider', async () => {
     const { getByText } = await render(<ToastProvider queue={queue}><Text>Page</Text></ToastProvider>);
     await act(async () => void queue.show({ title: 'Report saved' }, { duration: null }));

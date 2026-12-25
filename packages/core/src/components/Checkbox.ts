@@ -20,7 +20,7 @@ export interface CheckboxProps extends CommonProps {
   /** Alt seçeneklerin bir kısmı işaretli. */
   indeterminate?: boolean | undefined;
   /**
-   * Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler.
+   * Sonuç. Düzeltilecek bir şey varsa yetişkinde `danger`, çocukta `not-yet`: ikon ve cümleyle birlikte görünür.
    * @default 'default'
    */
   status?: FieldStatus | undefined;

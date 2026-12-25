@@ -6,10 +6,32 @@ const colorNames =
   'aliceblue|antiquewhite|aqua|aquamarine|azure|beige|bisque|black|blanchedalmond|blue|blueviolet|brown|burlywood|cadetblue|chartreuse|chocolate|coral|cornflowerblue|cornsilk|crimson|cyan|darkblue|darkcyan|darkgoldenrod|darkgr[ae]y|darkgreen|darkkhaki|darkmagenta|darkolivegreen|darkorange|darkorchid|darkred|darksalmon|darkseagreen|darkslateblue|darkslategr[ae]y|darkturquoise|darkviolet|deeppink|deepskyblue|dimgr[ae]y|dodgerblue|firebrick|floralwhite|forestgreen|fuchsia|gainsboro|ghostwhite|gold|goldenrod|gr[ae]y|green|greenyellow|honeydew|hotpink|indianred|indigo|ivory|khaki|lavender|lavenderblush|lawngreen|lemonchiffon|lightblue|lightcoral|lightcyan|lightgoldenrodyellow|lightgr[ae]y|lightgreen|lightpink|lightsalmon|lightseagreen|lightskyblue|lightslategr[ae]y|lightsteelblue|lightyellow|lime|limegreen|linen|magenta|maroon|mediumaquamarine|mediumblue|mediumorchid|mediumpurple|mediumseagreen|mediumslateblue|mediumspringgreen|mediumturquoise|mediumvioletred|midnightblue|mintcream|mistyrose|moccasin|navajowhite|navy|oldlace|olive|olivedrab|orange|orangered|orchid|palegoldenrod|palegreen|paleturquoise|palevioletred|papayawhip|peachpuff|peru|pink|plum|powderblue|purple|rebeccapurple|red|rosybrown|royalblue|saddlebrown|salmon|sandybrown|seagreen|seashell|sienna|silver|skyblue|slateblue|slategr[ae]y|snow|springgreen|steelblue|tan|teal|thistle|tomato|turquoise|violet|wheat|white|whitesmoke|yellow|yellowgreen';
 
 const hex = /#[0-9a-f]{3,8}\b(?![-\w])/gi;
-const colorFunction = /\b(?:rgba?|hsla?|hwb|lch|oklch|lab|oklab|color-mix|color)\(/g;
+const colorFunction = /\b(?:rgba?|hsla?|hwb|lch|oklch|lab|oklab|color-mix|color)\((?:[^()]*\))?/g;
 const named = new RegExp(`(?<![\\w-])(?:${colorNames})(?![\\w-(])`, 'gi');
 const measure = /(?<![\w.-])-?(?!-?0(?:px|ms|s|rem|em)\b|-?1px)\d*\.?\d+(?:px|rem|em|pt|ch|ms|s|vh|vw|dvh|dvw|svh|lvh)\b/g;
 const easing = /cubic-bezier\(|(?<![\w.-])ease(?:-in|-out|-in-out)?(?![\w.(-])/g;
+
+/** Hata kırmızısı diye okunan renkler: tonu 345 ile 12 derece arasında, canlı ve ne çok açık ne çok koyu. */
+const redNames = /^(?:red|crimson|darkred|firebrick|indianred|maroon|tomato|orangered)$/i;
+/** @param {string} color `#c62838`, `rgb(198 40 56)`, `hsl(353 66% 47%)` ya da `crimson` */
+export function isRed(color) {
+  if (redNames.test(color.trim())) return true;
+  const code = /^#([\da-f]{3,8})$/i.exec(color.trim())?.[1];
+  const numbers = [...color.matchAll(/-?[\d.]+/g)].map(Number);
+  let [hue = 90, saturation = 0, light = 0] = numbers;
+  if (/^hsla?\(/i.test(color)) [saturation, light] = [saturation / 100, light / 100];
+  else {
+    const channels = code ? (code.length < 6 ? [...code].map((one) => one + one) : (code.match(/../g) ?? [])).map((pair) => parseInt(pair, 16)) : /^rgba?\(/i.test(color) ? numbers : [];
+    if (channels.length < 3) return false;
+    const [r, g, b] = /** @type {[number, number, number]} */ (channels.slice(0, 3).map((value) => value / 255));
+    const [most, least] = [Math.max(r, g, b), Math.min(r, g, b)];
+    const range = most - least;
+    light = (most + least) / 2;
+    saturation = range === 0 ? 0 : range / (1 - Math.abs(2 * light - 1));
+    hue = range === 0 || most !== r ? 90 : (((g - b) / range) * 60 + 360) % 360;
+  }
+  return (hue >= 345 || hue <= 12) && saturation >= 0.5 && light >= 0.15 && light <= 0.7;
+}
 
 /** Rengi yazılabilen özellikler: `color`, `backgroundColor`, `border-top`, `fill`. */
 export const takesColor = (/** @type {string} */ property) => /color$|^(?:background|border|outline|fill|stroke|caret|accent|column-rule|text-decoration|--)/i.test(property);

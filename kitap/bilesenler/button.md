@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 11 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -422,6 +422,7 @@ export default function Example() {
 | `loadingLabel` | `string` |  | Sürerken okunan yazı. Verilmezse butonun kendi yazısı kalır. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
 | `fullWidth` | `boolean` |  | Kabın bütün genişliğini kaplar. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `type` | `'button' \| 'submit' \| 'reset'` |  | Formu gönderen buton için `submit`. Yalnızca React. |
 
 <details>
@@ -453,8 +454,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `button.accent.fill` | `#ffd966` | `fill.accent.default` |
 | `button.accent.pressed` | `#f5c94a` | `fill.accent.pressed` |
 | `button.accent.text` | `#3a2462` | `text.on-accent` |
-| `button.danger.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.danger.default` |
-| `button.danger.pressed` | açık `#241640`, koyu `#d7cbf7` | `fill.danger.pressed` |
+| `button.danger.fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
+| `button.danger.pressed` | açık `#a31c2f`, koyu `#ffb3b6` | `fill.danger.pressed` |
 | `button.danger.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-danger` |
 | `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `button.disabled.text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |

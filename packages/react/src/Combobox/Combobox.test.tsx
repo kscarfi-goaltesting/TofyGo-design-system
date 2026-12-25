@@ -160,7 +160,7 @@ describe('Combobox', () => {
   });
 
   it('erişilebilirlik sorunu yok: kapalı, açık ve boş sonuç', async () => {
-    await render(combobox({ status: 'not-yet', message: 'Choose the city.', description: 'For the map' }), { audience: 'adult' });
+    await render(combobox({ status: 'danger', message: 'Choose the city.', description: 'For the map' }), { audience: 'adult' });
     await expect.element(field()).toHaveAccessibleDescription('For the map Choose the city.');
     await expect.element(field()).toHaveAttribute('aria-invalid', 'true');
     await expectNoAxeProblems(document.body);

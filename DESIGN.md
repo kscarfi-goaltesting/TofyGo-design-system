@@ -69,7 +69,7 @@ Fills:
 | `fill.not-yet.default` | `#ffd966` | `#ffd966` | Not yet; at most one area on a screen |
 | `fill.not-yet.subtle` | `#ffecb3` | `#ffecb3` | Background of the not-yet option |
 | `fill.info.default` | `#8350da` | `#b596e9` | Information |
-| `fill.danger.default` | `#3a2462` | `#f7f5ff` | Delete; adult screens only, with a trash icon and a verb |
+| `fill.danger.default` | `#c62838` | `#ff8e93` | Delete; adult screens only, with a trash icon and a verb |
 | `fill.disabled` | `#efe8fb` | `#3a2462` | Disabled control |
 | `fill.progress.full` | `#8350da` | `#b596e9` | Filled bar, switch that is on, filled finger |
 | `fill.progress.empty` | `#d7cbf7` | `#5b4386` | Empty part of a bar, switch that is off, empty finger |
@@ -114,7 +114,7 @@ Brand surfaces, used through `<Surface tone="â€¦">` and `<SafeAreaScreen tone="â
 <!-- ds:end -->
 
 - White text stands only on passport purple and night train. On green and yellow the text is dark.
-- There is no red and no gray or black. A miss is `not-yet`, deleting is `danger`.
+- There is no gray or black. Red is `danger` and only adults see it: deleting and errors, always with an icon and words. A child's miss is `not-yet`, in yellow.
 - Coral is decoration. It never means an error.
 - Bright yellow (`fill.not-yet.default`, `fill.accent.default`, the `accent` tone) fills at most one area on a screen.
 - Color never carries meaning alone. A state has an icon or a shape, a word and a color.

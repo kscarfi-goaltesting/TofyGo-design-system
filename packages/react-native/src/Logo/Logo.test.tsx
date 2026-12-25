@@ -36,8 +36,8 @@ describe('Logo', () => {
 
   it('harflerin içi marka dosyasının dediği gibi boş kalır', async () => {
     const screen = await render(<Logo />);
-    // react-native-svg kuralı sayıyla yazar: 0 `evenodd`, 1 `nonzero`.
-    expect(new Set(nodes(screen, 'RNSVGPath').map((node) => node.props.fillRule))).toEqual(new Set([file.fillRule === 'evenodd' ? 0 : 1]));
+    // react-native-svg kuralı sayıyla yazar: 0 `evenodd`, 1 `nonzero`. Verilmeyen kural `nonzero` sayılır.
+    expect(new Set(nodes(screen, 'RNSVGPath').map((node) => node.props.fillRule ?? 1))).toEqual(new Set([file.fillRule === 'evenodd' ? 0 : 1]));
   });
 
   it('simge yalnızca istenince çizilir, tek renkte çizilmez', async () => {

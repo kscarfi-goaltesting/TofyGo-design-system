@@ -1,3 +1,4 @@
+import { hasCharacter } from '@ds/brand';
 import { AccessibilityInfo, Text } from 'react-native';
 import { act, fireEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
@@ -39,12 +40,14 @@ describe('ScreenTransition', () => {
     await fireEvent(getByTestId('box'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 360, height: 640 } } });
     await update(screen('two', { kind: 'city', onEnd, testID: 'box' }));
     await wait(400);
-    // Sayfa geçişi bu sürede biterdi: karakter hâlâ yürüyor.
-    expect(onEnd).not.toHaveBeenCalled();
     expect(getByText('Screen two')).toBeOnTheScreen();
-    // Yeni ekran altta saydam bekler: okuyucunun imleci o görününce geçer.
-    expect(focus).not.toHaveBeenCalled();
-    await fireEvent(getByTestId('lottie', hidden), 'animationFinish', false);
+    // Sayfa geçişi bu sürede biter. Karakter varsa hâlâ yürüyordur.
+    expect(onEnd).toHaveBeenCalledTimes(hasCharacter ? 0 : 1);
+    if (hasCharacter) {
+      // Yeni ekran altta saydam bekler: okuyucunun imleci o görününce geçer.
+      expect(focus).not.toHaveBeenCalled();
+      await fireEvent(getByTestId('lottie', hidden), 'animationFinish', false);
+    }
     await wait(300);
     expect(onEnd).toHaveBeenCalledTimes(1);
     expect(focus.mock.calls.map(([, event]) => event)).toEqual(['focus']);

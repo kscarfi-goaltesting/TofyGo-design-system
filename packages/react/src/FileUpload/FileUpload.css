@@ -30,8 +30,8 @@
   --_choose-type: var(--ds-file-upload-choose-type-lg);
 }
 
-.ds-file-upload__zone:where([data-status='not-yet']) {
-  border-color: var(--ds-file-upload-not-yet-border);
+.ds-file-upload__zone:where([data-status='danger']) {
+  border-color: var(--ds-file-upload-danger-border);
 }
 
 .ds-file-upload__zone:where([data-disabled]) {
@@ -193,8 +193,8 @@
   overflow-wrap: anywhere;
 }
 
-.ds-file-upload__row:where([data-state='not-yet']) .ds-file-upload__note {
-  color: var(--ds-text-default);
+.ds-file-upload__row:where([data-state='failed']) .ds-file-upload__note {
+  color: var(--ds-text-danger);
 }
 
 @media (forced-colors: active) {

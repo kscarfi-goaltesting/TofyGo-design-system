@@ -125,7 +125,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
       </View>
       {last > 0 && (
         <View style={[styles.controls, { gap: token.controlsGap }]}>
-          <IconButton icon={ChevronLeftIcon} label={common.previous} variant="secondary" round disabled={!canPrevious} onPress={() => move(index - 1)} />
+          <IconButton icon={ChevronLeftIcon} label={common.previous} variant="secondary" shape="pill" disabled={!canPrevious} onPress={() => move(index - 1)} />
           {last < MOST_DOTS ? (
             <View aria-hidden style={styles.dots}>
               {Array.from({ length: last + 1 }, (_, dot) => (
@@ -137,7 +137,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
               {messages.short(at + 1, last + 1)}
             </Text>
           )}
-          <IconButton icon={ChevronRightIcon} label={common.next} variant="secondary" round disabled={!canNext} onPress={() => move(index + 1)} />
+          <IconButton icon={ChevronRightIcon} label={common.next} variant="secondary" shape="pill" disabled={!canNext} onPress={() => move(index + 1)} />
         </View>
       )}
     </View>

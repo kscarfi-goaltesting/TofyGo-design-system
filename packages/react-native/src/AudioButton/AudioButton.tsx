@@ -13,6 +13,7 @@ import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import { animate, fade, transition, transitions } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { usePill } from '../internal/pill.ts';
 import { PressBox } from '../internal/press.tsx';
 
 export interface AudioButtonProps extends CoreAudioButtonProps, NativeProps {}
@@ -50,7 +51,7 @@ export function AudioButton({ text, label, source, onPress, playing: given, load
     if (playing) setWave((last) => ({ ...last, count: last.count + 1 }));
   };
   const side = token.size[size];
-  const radius = token.radius[size];
+  const { radius } = usePill(undefined, side, token.radius[size]);
   const halo = token.halo[size];
   const colors = slow ? token.slow : token;
   return (

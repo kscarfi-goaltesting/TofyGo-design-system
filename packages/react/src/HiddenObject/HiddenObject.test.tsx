@@ -1,3 +1,4 @@
+import { hasCharacter } from '@ds/brand';
 import type { HiddenObjectTarget } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
@@ -34,8 +35,8 @@ describe('HiddenObject', () => {
     expect(said(container)).toBe('You found the boat.');
     expect(container.querySelector('.ds-hidden-object__spot')!.getAttribute('data-status')).toBe('found');
     await expect.element(getByRole('button', { name: 'You found the boat.' })).toHaveAttribute('aria-disabled', 'true');
-    const character = container.querySelector('.ds-character-stage')!;
-    expect(character.closest('.ds-hidden-object__scene')).toBeNull();
+    expect(container.querySelector('.ds-character-stage') !== null).toBe(hasCharacter);
+    expect(container.querySelector('.ds-hidden-object__scene .ds-character-stage')).toBeNull();
   });
 
   it('küçük nesne 48 px’lik alandan bulunur ve büyüğün önünde sayılır', async () => {

@@ -14,7 +14,7 @@ import { useScreenReader } from '../internal/screen-reader.ts';
 
 export interface ComboboxProps extends CoreComboboxProps, NativeProps {}
 
-export function Combobox({ options, value, defaultValue = null, onChange, onSearch, loading = false, emptyMessage, placeholder, size = 'md', disabled: off, testID, style, ref, ...field }: ComboboxProps) {
+export function Combobox({ options, value, defaultValue = null, onChange, onSearch, loading = false, emptyMessage, placeholder, size = 'md', shape, disabled: off, testID, style, ref, ...field }: ComboboxProps) {
   const disabled = useDisabled(off);
   const messages = useMessages(ComboboxTexts);
   const t = useTokens();
@@ -45,6 +45,7 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
         option={held?.value === chosen ? held : undefined}
         placeholder={placeholder ?? ''}
         size={size}
+        shape={shape}
         open={isOpen}
         onOpen={open}
         controls={panelId}

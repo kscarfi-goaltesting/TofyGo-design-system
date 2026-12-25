@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/icon-button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/icon-button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -364,13 +364,13 @@ export default function Example() {
 | `onPress` | `() => void` |  | Basılınca çalışır. |
 | `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'danger'` | `'quiet'` | Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `child 'lg', adult 'md'` | Yükseklik ve genişlik: 32, 40, 48, 56, 64 px. Dokunma alanı her boyda en az 48 px'tir. |
-| `round` | `boolean` |  | Köşe yerine tam yuvarlak. |
 | `selected` | `boolean` |  | Verilirse buton açılıp kapanan bir seçim olur. |
 | `selectedIcon` | `IconData` |  | Seçiliyken görünen ikon. Seçim yalnızca renkle anlatılmaz. |
 | `playing` | `boolean` |  | Sürerken ikonun kendi hareketi döner. |
 | `loading` | `boolean` |  | İş sürerken `true`. İkonun yerinde bekleme işareti durur, buton basılmaz. |
 | `sound` | `'tap' \| 'back'` |  | Dokununca çalan efekt. Bir önceki ekrana dönen butonda `back`. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `type` | `'button' \| 'submit' \| 'reset'` |  | Formu gönderen buton için `submit`. Yalnızca React. |
 
 <details>
@@ -401,8 +401,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `button.accent.fill` | `#ffd966` | `fill.accent.default` |
 | `button.accent.pressed` | `#f5c94a` | `fill.accent.pressed` |
 | `button.accent.text` | `#3a2462` | `text.on-accent` |
-| `button.danger.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.danger.default` |
-| `button.danger.pressed` | açık `#241640`, koyu `#d7cbf7` | `fill.danger.pressed` |
+| `button.danger.fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
+| `button.danger.pressed` | açık `#a31c2f`, koyu `#ffb3b6` | `fill.danger.pressed` |
 | `button.danger.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-danger` |
 | `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `button.height.default` | çocuk 56 px, yetişkin 48 px | `button.height.lg` |
@@ -427,7 +427,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.disabled` `icon.primary` `line-width.control` `radius.full`
+Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.disabled` `icon.primary` `line-width.control`
 
 ## Yakın bileşenler
 

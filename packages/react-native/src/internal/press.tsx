@@ -6,6 +6,7 @@ import { useEffects, useTokens } from '../AppProvider/context.ts';
 import { transition } from './motion.ts';
 import { OpenerContext, rememberPress } from './opener.ts';
 import { useMergedRef } from './refs.ts';
+import { PressedPartContext } from './screen.ts';
 import { useTrigger } from './trigger.tsx';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -56,6 +57,7 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, sou
   const effects = useEffects();
   const trigger = useTrigger();
   const around = use(OpenerContext);
+  const pressedPart = use(PressedPartContext);
   const [pressed, setPressed] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -67,6 +69,7 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, sou
   const press = () => {
     if (inactive) return;
     if (box.current) rememberPress(box.current, around.current);
+    if (pressedPart) pressedPart.current = box.current;
     setPresses((count) => count + 1);
     if (sound) effects.sound(sound);
     if (haptic) effects.haptic(haptic);

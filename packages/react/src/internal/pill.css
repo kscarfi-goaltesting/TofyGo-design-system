@@ -1,0 +1,8 @@
+/*
+ * Hap biçim. Bileşen boyunu `--_height` ile verir; köşesi `--_radius`, yan boşluğu `--_padding` + `--_room` olur.
+ * Köşe tek satırın yarısıdır: yazı ikinci satıra inince kutu yumurtaya dönmez. Bütün bileşenlerden sonra gelir, boyların köşesini ezer.
+ */
+.ds-pill {
+  --_radius: calc(var(--_height) / 2);
+  --_room: calc(var(--_height) * var(--ds-pill-room));
+}

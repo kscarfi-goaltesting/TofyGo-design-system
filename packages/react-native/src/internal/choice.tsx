@@ -43,7 +43,7 @@ export function ChoiceBox({ kind = 'checkbox', checked, indeterminate = false, s
   const ink = disabled ? token.mark.disabled : correct ? token.mark.correct : token.mark.default;
   const mark = [styles.mark, { transform: [{ scale: token.markScale[size] }] }];
   const icon = size === 'lg' ? 'md' : 'sm';
-  const border = disabled ? token.border.disabled : status === 'not-yet' ? token.border.notYet : token.border.default;
+  const border = disabled ? token.border.disabled : status === 'not-yet' ? token.border.notYet : status === 'danger' ? token.border.danger : token.border.default;
   return (
     <View
       aria-hidden

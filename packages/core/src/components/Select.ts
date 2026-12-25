@@ -1,7 +1,7 @@
-import type { ChoiceOption, ControlSize, FieldProps } from './shared.ts';
+import type { ChoiceOption, ControlSize, FieldProps, ShapedProps } from './shared.ts';
 
 /** Listeden bir seçim. Dar kapta liste alttan açılan panel olur. */
-export interface SelectProps extends FieldProps {
+export interface SelectProps extends FieldProps, ShapedProps {
   /** Seçenekler. `value` değişmez kimliktir, `label` ekranda görünür. Elliden çoksa Combobox kullanılır. */
   options: readonly ChoiceOption[];
   /** Seçili değer. Seçim yoksa `null`. */

@@ -1,3 +1,4 @@
+import { brand } from '@ds/brand';
 import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Heading } from '../Heading/Heading.tsx';
@@ -17,7 +18,7 @@ function linesOf(file: string) {
 
 describe('Font satırı', () => {
   it.each(Object.keys(fontLines))('%s ölçüsü font dosyasındakiyle aynıdır', (name) => {
-    const { line, below } = linesOf(`../art/generated/assets/font/native/${name}.ttf`);
+    const { line, below } = linesOf(`../../brands/${brand.id}/fonts/${name}.ttf`);
     expect(line).toBeCloseTo(fontLines[name]!.line, 3);
     expect(below).toBeCloseTo(fontLines[name]!.below, 3);
   });

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { hasCharacter } from '@ds/brand';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -89,7 +90,9 @@ describe('ScreenTransition', () => {
     );
     const { container, update } = await render(at('one', 360));
     await update(at('two', 360));
-    expect(container.querySelector('[data-motion-name="pass-by"]')).not.toBeNull();
+    expect(container.querySelector('[data-motion-name="pass-by"]') !== null).toBe(hasCharacter);
+    // Yürüyecek karakter yoksa dar kapta da sayfa kayar.
+    expect(box(container).getAttribute('data-playing')).toBe(hasCharacter ? 'walk' : 'page');
     window.dispatchEvent(new PointerEvent('pointerdown'));
     await expect.poll(() => container.querySelector('.ds-character-stage')).toBeNull();
     await update(at('two', 700));

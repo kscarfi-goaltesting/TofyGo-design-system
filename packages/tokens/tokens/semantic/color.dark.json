@@ -78,6 +78,11 @@
       "$value": "{ref.soft.300}",
       "$description": "Bağlantı ve sessiz buton. Bağlantının altı çizilidir"
     },
+    "danger": {
+      "$type": "color",
+      "$value": "{ref.red.400}",
+      "$description": "Hatanın cümlesi, silen satırın ve bağlantının yazısı. Yanında ikon durur"
+    },
     "inverse": {
       "$type": "color",
       "$value": "{ref.ink.700}",
@@ -267,16 +272,17 @@
     "danger": {
       "default": {
         "$type": "color",
-        "$value": "{ref.page.100}",
-        "$description": "Silme. Yalnızca adult, çöp kutusu ikonu ve fiille"
+        "$value": "{ref.red.400}",
+        "$description": "Silen ya da geri alınamayan işin butonu. Yalnızca yetişkin ekranında, ikon ve fiille"
       },
       "pressed": {
         "$type": "color",
-        "$value": "{ref.soft.300}"
+        "$value": "{ref.red.300}"
       },
       "subtle": {
         "$type": "color",
-        "$value": "{ref.ink.600}"
+        "$value": "{ref.red.900}",
+        "$description": "Hata kutusunun zemini. Yüzeyden zor ayrılır: kenarla kullanılır"
       }
     },
     "inverse": {
@@ -368,7 +374,8 @@
     },
     "danger": {
       "$type": "color",
-      "$value": "{ref.page.100}"
+      "$value": "{ref.red.400}",
+      "$description": "Hatalı alanın ve hata kutusunun kenarı"
     },
     "placeholder": {
       "$type": "color",
@@ -405,6 +412,11 @@
     "info": {
       "$type": "color",
       "$value": "{ref.soft.400}"
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{ref.red.400}",
+      "$description": "Hatanın ve silen işin ikonu"
     },
     "reward": {
       "$type": "color",

@@ -15,6 +15,10 @@ export interface ProgressBarProps extends CommonProps {
   max?: number | undefined;
   /** Yanındaki yazı. Verilmezse "6 / 10". Yüzde yalnızca `adult` ekranında yazılır. */
   valueLabel?: string | undefined;
+  /** `danger`: iş durdu. Çubuk kaldığı yerde kırmızıya döner. Yalnızca yetişkin ekranında. */
+  status?: 'default' | 'danger' | undefined;
+  /** Çubuğun altındaki cümle: ne olduğu ve ne yapılacağı. */
+  message?: string | undefined;
   /** Çubuğun kalınlığı: 8, 12 ya da 20 px. */
   size?: ProgressBarSize | undefined;
 }

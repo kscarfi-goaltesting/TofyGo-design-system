@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/toast--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 11 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/toast--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -169,7 +169,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Ekranın iki kenarından içeride durur, iş butonu yazının altına iner. |
 | **Uzun metin** | Başlık ve açıklama alt satıra iner, kesilmez. Uzun haber için `Alert` daha uygundur. |
 | **Boş hâl** | Yoktur: haber yokken ekranda hiçbir şey durmaz. Okuyucunun dinlediği bölge görünmez. |
-| **Hata hâli** | Yarıda kalan iş `not-yet` tonuyla ve “Try again” işiyle verilir. Düzeltilmesi gereken hata `Alert` ile kalıcı yazılır. |
+| **Hata hâli** | Yarıda kalan iş yetişkin ekranında `danger` tonuyla ve “Send again” gibi bir işle verilir, okunup kapatılana kadar bekler. Düzeltilmesi gereken hata `Alert` ile kalıcı yazılır. |
 
 ## Hareket
 
@@ -370,7 +370,7 @@ Kısa haber. Aynı anda bir tane görünür; dokunulurken kapanmaz.
 | `title` (zorunlu) | `string` |  | Ne olduğu, bir cümle: "Report saved". |
 | `onClose` | `() => void` |  | Kapatma butonuna basılınca. |
 | `description` | `string` |  | İkinci cümle: ne yapılacağı. |
-| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'neutral'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger' \| 'neutral'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
 | `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
 | `action` | `{ label: string; onPress: () => void }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
 
@@ -444,7 +444,7 @@ Haber gösterirken verilebilecekler.
 | --- | --- | --- | --- |
 | `title` (zorunlu) | `string` |  | Ne olduğu, bir cümle: "Report saved". |
 | `description` | `string` |  | İkinci cümle: ne yapılacağı. |
-| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'neutral'` |  | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger' \| 'neutral'` |  | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
 | `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
 | `action` | `{ label: string; onPress: () => void }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
 
@@ -469,11 +469,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Toast okur: 6 bileşen token'ı</summary>
+<summary>Toast okur: 8 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `toast.border` | açık `#8066b4`, koyu `#9c86cc` | `border.overlay` |
+| `toast.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
+| `toast.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
 | `toast.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.overlay` |
 | `toast.margin` | 16 px | `space.sm` |
 | `toast.padding` | 16 px | `space.sm` |

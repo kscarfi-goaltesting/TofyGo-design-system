@@ -1,3 +1,4 @@
+import { windowLabel } from '@ds/core';
 import { act, fireEvent } from '@testing-library/react-native';
 import { getTokens } from '@ds/tokens/native';
 import { processColor } from 'react-native';
@@ -5,12 +6,14 @@ import { render } from '../../test/render.tsx';
 import { CityWindow } from './CityWindow.tsx';
 
 type Element = Parameters<typeof fireEvent>[0];
+/** Pencere butonun ölçülen parçasıdır. Ad alta indiyse son çocuk değildir. */
+const sceneOf = (button: Element) => button.children.find((child) => typeof child !== 'string' && child.props.onLayout) as Element;
 
 /** Pencere kendi genişliğini ölçer; testte ölçüyü biz veririz. */
 async function show(width: number, enter: () => void, options?: Parameters<typeof render>[1]) {
   const view = await render(<CityWindow city="london" label="Open London" onEnter={enter} />, options);
   const button = view.getByRole('button', { name: 'Open London' });
-  await fireEvent(button.children.at(-1) as Element, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: width * 0.8 } } });
+  await fireEvent(sceneOf(button), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: width * 0.8 } } });
   return { ...view, button };
 }
 
@@ -44,7 +47,7 @@ describe('CityWindow', () => {
   it('kapanan sekmede ölçü 0 gelse de çizim yerinde durur', async () => {
     const { button, toJSON } = await show(600, () => {});
     const before = JSON.stringify(toJSON());
-    await fireEvent(button.children.at(-1) as Element, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 0, height: 0 } } });
+    await fireEvent(sceneOf(button), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 0, height: 0 } } });
     expect(JSON.stringify(toJSON())).toBe(before);
   });
 
@@ -61,7 +64,8 @@ describe('CityWindow', () => {
     const names = () => getAllByText('London', { includeHiddenElements: true });
     const before = names().length;
     await fireEvent(names()[0]!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 60 } } });
-    expect(names()).toHaveLength(before + 1);
+    // Gövdesi olmayan amblemde ad baştan alttadır.
+    expect(names()).toHaveLength(before + (windowLabel ? 1 : 0));
     await fireEvent(names()[0]!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 120, height: 30 } } });
     expect(names()).toHaveLength(before);
   });

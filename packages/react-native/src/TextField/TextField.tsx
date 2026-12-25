@@ -23,7 +23,7 @@ const kinds: Record<TextFieldKind, TextInputProps> = {
   url: { inputMode: 'url', autoCapitalize: 'none', autoCorrect: false },
 };
 
-export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit, placeholder, kind = 'text', autoComplete, maxLength: most, icon, suffix, lang, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: TextFieldProps) {
+export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit, placeholder, kind = 'text', autoComplete, maxLength: most, icon, suffix, lang, size = 'md', shape, disabled: off, readOnly, testID, style, ref, ...field }: TextFieldProps) {
   const disabled = useDisabled(off);
   const maxLength = realLimit(most);
   const messages = useMessages(TextFieldTexts);
@@ -39,7 +39,7 @@ export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit
   const roomyInput = useRoomyInput();
   return (
     <FieldShell {...field} style={style} aside={left !== undefined && <Text style={[t.type.helper, { color: t.text.soft }]}>{left}</Text>}>
-      <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} focused={focused} onPress={() => input.current?.focus()}>
+      <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={focused} onPress={() => input.current?.focus()}>
         {icon && <Icon icon={icon} tone={disabled ? 'inherit' : 'soft'} />}
         <TextInput
           {...kinds[kind]}

@@ -1,5 +1,8 @@
 import { userEvent } from 'vitest/browser';
 import type { ReactNode } from 'react';
+import { cities, dayTimes } from '@ds/art';
+import { hasCharacter } from '@ds/brand';
+import { windowLabel } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { CityWindow } from './CityWindow.tsx';
@@ -15,8 +18,8 @@ describe('CityWindow', () => {
     );
     await expect.element(getByRole('button', { name: 'Open Rio de Janeiro' })).toBeVisible();
     await expect.poll(() => container.querySelectorAll('image').length).toBe(4);
-    // Rio öğleden sonradır: üçüncü parça.
-    expect([...container.querySelectorAll('.ds-emblem-window__segment')].map((segment) => segment.hasAttribute('data-own'))).toEqual([false, false, true, false]);
+    // Şehir kendi saatinin parçasında durur.
+    expect([...container.querySelectorAll('.ds-emblem-window__segment')].map((segment) => segment.hasAttribute('data-own'))).toEqual(dayTimes.map((time) => time === cities.rio.time));
     await expectNoAxeProblems(container);
   });
 
@@ -65,7 +68,9 @@ describe('CityWindow', () => {
     await expect.poll(() => container.querySelector('.ds-emblem')).not.toBeNull();
     expect(container.querySelector('image')).toBeNull();
     await getByRole('button').click();
-    expect(container.querySelector('[data-motion-name="pass-by"]')).not.toBeNull();
+    expect(container.querySelector('[data-motion-name="pass-by"]') !== null).toBe(hasCharacter);
+    // Maskotu olmayan markada beklenecek yürüyüş yoktur, kapı hemen açılır.
+    expect(enter).toHaveBeenCalledTimes(hasCharacter ? 0 : 1);
     await userEvent.click(document.body);
     await expect.poll(() => enter.mock.calls.length).toBe(1);
   });
@@ -101,8 +106,12 @@ describe('CityWindow', () => {
     );
     const inside = () => container.querySelector('.ds-city-window__name[data-visible]');
     const below = () => container.querySelector<HTMLElement>('.ds-city-window__below');
-    await expect.poll(inside).not.toBeNull();
-    expect(below()).toBeNull();
+    // Adın yeri amblemin gövdesidir. Gövdesi olmayan amblemde ad hep alttadır.
+    const rests = async () => {
+      await expect.poll(windowLabel ? inside : below).not.toBeNull();
+      expect((windowLabel ? below : inside)()).toBeNull();
+    };
+    await rests();
     try {
       at(2);
       await expect.poll(below).not.toBeNull();
@@ -110,8 +119,7 @@ describe('CityWindow', () => {
       expect(below()!.scrollWidth).toBeLessThanOrEqual(below()!.clientWidth);
       expect(below()!.getBoundingClientRect().top).toBeGreaterThanOrEqual(container.querySelector('.ds-city-window__scene')!.getBoundingClientRect().bottom);
       at(1);
-      await expect.poll(inside).not.toBeNull();
-      expect(below()).toBeNull();
+      await rests();
     } finally {
       at(1);
     }

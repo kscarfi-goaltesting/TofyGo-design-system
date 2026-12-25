@@ -11,8 +11,8 @@ export default {
     dont: <FileUpload label="Class list" onPick={none} openPicker={picker} />,
   },
   'say-next': {
-    do: <FileUpload label="Class list" files={[{ id: 'a', name: 'class.csv', bytes: 14 * MB, state: 'not-yet', message: 'This file is over 10 MB. Pick a smaller one.' }]} onPick={none} onRemove={none} />,
-    dont: <FileUpload label="Class list" files={[{ id: 'a', name: 'class.csv', bytes: 14 * MB, state: 'not-yet', message: 'Upload error 413.' }]} onPick={none} onRemove={none} />,
+    do: <FileUpload label="Class list" files={[{ id: 'a', name: 'class.csv', bytes: 14 * MB, state: 'failed', message: 'This file is over 10 MB. Pick a smaller one.' }]} onPick={none} onRemove={none} />,
+    dont: <FileUpload label="Class list" files={[{ id: 'a', name: 'class.csv', bytes: 14 * MB, state: 'failed', message: 'Upload error 413.' }]} onPick={none} onRemove={none} />,
   },
   'say-what': {
     do: <FileUpload label="Word list" description="One word in each row." accept={['.csv']} onPick={none} openPicker={picker} />,

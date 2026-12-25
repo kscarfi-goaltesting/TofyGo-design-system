@@ -37,7 +37,7 @@ export function newBrand(id: string, given: { name?: string; prefix?: string; sc
   const letters = id.replace(/[^a-z]/g, '');
   const free = [letters.slice(0, 2), ...[...letters.slice(1)].map((letter) => letters[0] + letter), letters.slice(0, 3)].find((prefix) => prefix.length > 1 && prefix !== 'ds' && !taken.includes(prefix));
   const files: Record<string, unknown> = {
-    'brand.json': { id, name: given.name ?? '', prefix: given.prefix ?? free ?? '', scope: given.scope ?? `@${id}`, description: '', about: '' },
+    'brand.json': { id, name: given.name ?? '', prefix: given.prefix ?? free ?? '', scope: given.scope ?? `@${id}`, shape: 'rounded', description: '', about: '' },
     ...Object.fromEntries((Object.keys(kinds) as (keyof typeof kinds)[]).map((file) => [`tokens/${file}.json`, skeleton(file)])),
     'fonts/fonts.json': { $description: 'Yazı yüzleri. `source` özgün dosyayı gösterir (fonts/ klasörüne göre), `axes` değişken fontta sabitlenen eksendir.', faces: [], licence: '' },
     'messages/en.json': { $description: 'Ortak metinden ayrılan cümleler. Yazılmayan her cümle ortak metinden gelir.' },

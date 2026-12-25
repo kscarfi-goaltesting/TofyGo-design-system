@@ -24,7 +24,7 @@ export default {
     { id: 'next-step', do: 'Ne olduğu ve ne yapılabileceği yazıyor.', dont: 'Yalnızca sorun yazıyor.', why: 'Yolu yazılmayan sorun çocuğu durdurur. Çocuk uygulamanın bozulduğunu sanır ve çıkar.' },
     { id: 'quiet-action', do: 'İçindeki eylem sessiz buton.', dont: 'İçindeki eylem dolu mor buton.', why: 'Ekranın ana butonu zaten altta duruyor. İkinci mor buton, asıl işi bölen bir seçim yaratır.' },
     { id: 'one-box', do: 'Aynı konudaki bilgiler tek kutuda.', dont: 'Her cümle kendi kutusunda.', why: 'Üst üste duran kutular birbirini bastırır. Göz hepsini birden atlar, önemli olan da okunmaz.' },
-    { id: 'danger-rare', audience: 'adult', do: '`danger` yalnızca geri dönüşü olmayan işte.', dont: 'Sıradan bir uyarı da `danger`.', why: 'Koyu yastık sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.' },
+    { id: 'danger-rare', audience: 'adult', do: 'Kırmızı, geri alınamayan işi ve başarısız olan kaydı anlatıyor.', dont: 'Sıradan bir not da kırmızı.', why: 'Kırmızı sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.' },
   ],
   behavior: [
     { topic: 'Dar kap', text: 'Eylem yazının altına iner ve yazıyla aynı hizada başlar.' },
@@ -33,7 +33,7 @@ export default {
     { topic: 'Sonradan gelen bilgi', text: '`live` verilir ve ekran okuyucu bilgiyi hemen söyler. Sayfayla birlikte gelende gerekmez.' },
     { topic: 'Kapatma', text: 'Kapatma butonu yoktur. Durum düzelince uygulama kutuyu kaldırır.' },
     { topic: 'Boş hâl', text: 'Yoktur: söylenecek durum yoksa kutu çizilmez, yeri de ayrılmaz.' },
-    { topic: 'Hata hâli', text: 'Hatayı anlatmanın yolu budur: `not-yet` ya da `danger` tonu, bir cümle ve bir iş.' },
+    { topic: 'Hata hâli', text: 'Hatayı anlatmanın yolu budur: çocukta `not-yet`, yetişkinde `danger` tonu, bir cümle ve bir iş.' },
   ],
   motion: { moments: [] },
   writing: {

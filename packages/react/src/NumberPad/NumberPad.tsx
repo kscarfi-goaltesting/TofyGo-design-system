@@ -2,8 +2,10 @@ import { useState, type ReactNode } from 'react';
 import { NumberPadTexts, useMessages, type NumberPadProps as CoreNumberPadProps } from '@ds/core';
 import { BackspaceIcon, CheckIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
+import { cx } from '../internal/cx.ts';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { useTextEntry } from '../internal/form-field.ts';
+import { usePill } from '../internal/pill.ts';
 import { usePress } from '../internal/press.ts';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
@@ -16,6 +18,7 @@ export function NumberPad({ label, defaultValue = '', onSubmit, size = 'md', cla
   const submit = (text: string) => void (text && onSubmit?.(text));
   const { text: typed, setText, disabled, props } = useTextEntry({ ...entry, defaultValue, onSubmit: submit }, [ref]);
   const { ids } = useField({ label, id });
+  const pill = usePill();
   const [said, setSaid] = useState(false);
   const write = (raw: string) => setText(raw.replace(/\D/g, '').slice(0, props.maxLength));
   // Odak tuştayken göstergenin değişen değerini okuyucu kendiliğinden söylemez.
@@ -44,7 +47,7 @@ export function NumberPad({ label, defaultValue = '', onSubmit, size = 'md', cla
         </span>
       }
     >
-      <span className="ds-number-pad" data-size={size}>
+      <span className={cx('ds-number-pad', pill)} data-size={size}>
         <FieldBox size={size === 'lg' ? 'xl' : 'lg'} disabled={disabled}>
           <input
             {...props}

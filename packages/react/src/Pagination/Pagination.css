@@ -1,6 +1,6 @@
 .ds-pagination {
-  --_size: var(--ds-pagination-size-md);
-  --_corner: var(--ds-pagination-radius-md);
+  --_height: var(--ds-pagination-size-md);
+  --_radius: var(--ds-pagination-radius-md);
   --_type: var(--ds-pagination-type-md);
   --_gap: var(--ds-pagination-gap-md);
 
@@ -9,15 +9,15 @@
 }
 
 .ds-pagination:where([data-size='sm']) {
-  --_size: var(--ds-pagination-size-sm);
-  --_corner: var(--ds-pagination-radius-sm);
+  --_height: var(--ds-pagination-size-sm);
+  --_radius: var(--ds-pagination-radius-sm);
   --_type: var(--ds-pagination-type-sm);
   --_gap: var(--ds-pagination-gap-sm);
 }
 
 .ds-pagination:where([data-size='xs']) {
-  --_size: var(--ds-pagination-size-xs);
-  --_corner: var(--ds-pagination-radius-xs);
+  --_height: var(--ds-pagination-size-xs);
+  --_radius: var(--ds-pagination-radius-xs);
   --_type: var(--ds-pagination-type-xs);
   --_gap: var(--ds-pagination-gap-xs);
 }
@@ -59,8 +59,8 @@
 .ds-pagination__gap {
   display: grid;
   place-items: center;
-  min-inline-size: var(--_size);
-  block-size: var(--_size);
+  min-inline-size: var(--_height);
+  block-size: var(--_height);
   color: var(--ds-pagination-text);
   font: var(--_type);
 }
@@ -70,7 +70,6 @@
 }
 
 .ds-pagination__page {
-  --_radius: var(--_corner);
   --_pressed: var(--ds-pagination-pressed);
   --_state-fill: var(--ds-pagination-current-fill);
 

@@ -8,7 +8,7 @@ import { announce, moveFocus } from '../internal/announce.ts';
 import { restOfRow } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
-import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
+import { FieldBox, FieldShell, useFieldLabel, useWrongStatus } from '../internal/field.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { OptionList } from '../internal/option-list.tsx';
@@ -33,8 +33,9 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   const fixed = disabled || readOnly;
 
   // Eklenmeyen etiketin nedeni herkese yazar. Yeni yazmaya başlayınca kalkar.
+  const wrong = useWrongStatus();
   const refused = news?.type === 'duplicate' && text === '' ? messages.duplicate(news.tags) : isFull && text !== '' ? messages.full(max!) : undefined;
-  const shell = { ...field, description: field.description ?? (readOnly ? undefined : messages.hint), message: refused ?? field.message, status: refused ? ('not-yet' as const) : field.status };
+  const shell = { ...field, description: field.description ?? (readOnly ? undefined : messages.hint), message: refused ?? field.message, status: refused ? wrong : field.status };
   const fieldLabel = useFieldLabel(shell);
 
   // Etiket virgülle, Enter ile ya da yapıştırınca da eklenir: ses ve duyuru yola değil sonuca bağlıdır.

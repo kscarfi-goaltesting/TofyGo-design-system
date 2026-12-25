@@ -26,6 +26,8 @@
   gap: var(--ds-state-screen-gap);
   align-items: center;
   justify-content: center;
+  /* Boyu başlığın uzunluğu değil kap belirler: damga kısa başlıkta küçülmez. */
+  inline-size: 100%;
   max-inline-size: min(100%, var(--ds-size-content-narrow));
   text-align: center;
 }

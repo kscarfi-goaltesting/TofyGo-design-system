@@ -51,7 +51,7 @@ export const Overview: Story = {
             <IconButton icon={PassportIcon} label="Passport" variant="secondary" />
           </Indicator>
           <Indicator label="New stamp" size={size}>
-            <IconButton icon={PassportIcon} label="Passport" variant="primary" round />
+            <IconButton icon={PassportIcon} label="Passport" variant="primary" shape="pill" />
           </Indicator>
           <Indicator label="New city" size={size}>
             <Icon icon={MyJourneyIcon} size="lg" />

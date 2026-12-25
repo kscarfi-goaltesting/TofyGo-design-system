@@ -18,9 +18,9 @@ export interface ListenButtonProps {
 
 /** Kelime kartlarındaki dinle butonu. Kartın dokunma alanının üstünde ayrı bir butondur. */
 export function ListenButton({ audio, text, label }: ListenButtonProps) {
-  const character = useApp();
+  const app = useApp();
   return (
-    <AppContext value={{ ...character, createAudio: audio.createAudio }}>
+    <AppContext value={{ ...app, createAudio: audio.createAudio }}>
       <AudioButton text={text} label={label} source={audio.source} size="md" />
     </AppContext>
   );

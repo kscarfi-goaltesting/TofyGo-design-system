@@ -1,6 +1,7 @@
 import { radioSizes } from '@ds/core';
 import { MoonIcon, SunIcon } from '@ds/icons';
 import { Card, Grid, RadioGroup, Stack } from '@ds/ui';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const levels = [
@@ -38,6 +39,9 @@ export const Overview: Story = {
           <RadioGroup label="When do you want to play?" options={times} defaultValue="day" />
         </Card>
         <RadioGroup label="Not yet" options={levels} status="not-yet" message="Pick one to go on." />
+        <AdultOnly>
+          <RadioGroup label="Report day" options={levels.slice(0, 2)} status="danger" message="Pick a day to go on." />
+        </AdultOnly>
         <RadioGroup label="Correct" options={levels} status="correct" message="Good choice." defaultValue="easy" />
         <RadioGroup label="Read only" readOnly options={levels} defaultValue="medium" />
         <RadioGroup label="Disabled" disabled options={levels} defaultValue="medium" />

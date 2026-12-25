@@ -7,8 +7,8 @@ export default {
     dont: <TextField label="Class name" hideLabel placeholder="Class name" />,
   },
   'say-the-fix': {
-    do: <TextField label="E-mail" defaultValue="name.example.com" status="not-yet" message="Add an @, like name@example.com." />,
-    dont: <TextField label="E-mail" defaultValue="name.example.com" status="not-yet" message="Invalid value." />,
+    do: <TextField label="E-mail" defaultValue="name.example.com" status="danger" message="Add an @, like name@example.com." />,
+    dont: <TextField label="E-mail" defaultValue="name.example.com" status="danger" message="Invalid value." />,
   },
   'width-fits': {
     do: (

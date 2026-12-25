@@ -41,6 +41,7 @@ for (const c of components) {
   if (!LAYERS[c.layer]) problems.push(`${c.name}: "${c.layer}" diye bir katman yok`);
   if (!c.audience.length || c.audience.some((x) => !['child', 'adult'].includes(x))) problems.push(`${c.name}: kitle hatalı`);
   if (c.sizes.includes('xs') && !c.audience.includes('adult')) problems.push(`${c.name}: xs yalnızca adult içindir`);
+  if (c.shapes !== undefined && c.shapes.join() !== 'rounded,pill') problems.push(`${c.name}: biçim "rounded" ve "pill" olur`);
   const order = c.sizes.filter((s) => SIZES.includes(s)).map((s) => SIZES.indexOf(s));
   if (order.some((n, i) => i && n < order[i - 1])) problems.push(`${c.name}: boy sırası bozuk`);
   const platform = `${c.web ? 'web' : ''}${c.native ? 'native' : ''}`;
@@ -74,6 +75,7 @@ Web'de ${count((c) => c.web)}, native'de ${count((c) => c.native)} bileşen var.
 - **Katman** kimin kimi kullanabileceğini söyler: birleşik bileşen temelden, ürün bileşeni ikisinden kurulur. Ters yönde içe aktarma testte düşer.
 - **Web ve Native** sütunu bileşenin neyin üstüne kurulduğunu söyler. "Davranış katmanı" [karar 0004](decisions/0004-web-davranis-katmani.md) ile seçilen kütüphanedir.
 - **xs*** yalnızca yetişkin modunda, masaüstü tablo ve araç çubuğunda kullanılır.
+- **Biçim** kontrolün köşesidir ([karar 0017](decisions/0017-hap-bicim.md)). Varsayılanını marka seçer. "-" yazan bileşenin tek köşesi vardır.
 - **Durumlar** varsayılan hâlin dışındakilerdir. \`not-yet\`, başka sistemlerdeki hata durumunun yerini tutar.
 - **Hareket** sütunundaki eğriler ve bütçeler [görev dosyasının](BRIEF.md) 10. ve 11. bölümünden gelir. Parmak, yol, bekleme ve pencere süreleri (340, 110, 170, 480 ve 3000 ms) marka belgelerindendir. "Yok" yazan bileşen kıpırdamaz.
 
@@ -81,11 +83,11 @@ ${groups
   .map(
     (g) => `## ${g}
 
-| Bileşen | Katman | Web | Native | Kitle | Boylar | Durumlar | Hareket | Not |
-|---|---|---|---|---|---|---|---|---|
+| Bileşen | Katman | Web | Native | Kitle | Boylar | Biçim | Durumlar | Hareket | Not |
+|---|---|---|---|---|---|---|---|---|---|
 ${components
   .filter((c) => c.group === g)
-  .map((c) => `| **${c.name}** | ${LAYERS[c.layer]} | ${c.web ?? 'Yok'} | ${c.native ?? 'Yok'} | ${aud(c)} | ${size(c)} | ${c.states.join(', ') || '-'} | ${c.motion} | ${c.note} |`)
+  .map((c) => `| **${c.name}** | ${LAYERS[c.layer]} | ${c.web ?? 'Yok'} | ${c.native ?? 'Yok'} | ${aud(c)} | ${size(c)} | ${c.shapes?.join(', ') ?? '-'} | ${c.states.join(', ') || '-'} | ${c.motion} | ${c.note} |`)
   .join('\n')}
 `,
   )

@@ -16,6 +16,7 @@ const families = [
   { id: 'accent', name: 'Street Light', text: 'Tek vurgu. Ekranda en fazla bir alan.' },
   { id: 'green', name: 'City Park', text: 'Doğru cevap ve biten iş.' },
   { id: 'play', name: 'Reef', text: 'Küçük sıcak dokunuş. Hata rengi değildir.' },
+  { id: 'red', name: 'Kırmızı', text: 'Silme ve hata. Yalnızca yetişkin ekranında.' },
   { id: 'record', name: 'Paper', text: 'Damganın ve pasaportun kâğıdı.' },
   { id: 'page', name: 'Morning', text: 'Her ekranın sessiz zemini.' },
 ];
@@ -25,9 +26,9 @@ const roles = [
   { id: 'neutral', name: 'Nötr', use: 'Kapat, geri, sayaç', on: 'text.on-neutral' },
   { id: 'accent', name: 'Vurgu', use: 'Koyu yüzeyde tek çağrı', on: 'text.on-accent' },
   { id: 'correct', name: 'Doğru', use: 'Doğru cevap, biten iş', on: 'text.on-correct' },
-  { id: 'not-yet', name: 'Henüz değil', use: 'Yanlış cevap, eksik alan', on: 'text.on-not-yet' },
+  { id: 'not-yet', name: 'Henüz değil', use: 'Çocuğun yanlış cevabı', on: 'text.on-not-yet' },
   { id: 'info', name: 'Bilgi', use: 'Not ve ipucu', on: 'text.on-info' },
-  { id: 'danger', name: 'Önemli', use: 'Silme, yalnızca yetişkin', on: 'text.on-danger' },
+  { id: 'danger', name: 'Tehlike', use: 'Silme ve hata, yalnızca yetişkin', on: 'text.on-danger' },
   { id: 'inverse', name: 'Ters', use: 'Açık ekranda koyu parça', on: 'text.on-inverse' },
 ];
 /** Yoğunluklar: rolün aynı renginin güçlüsü ve sakini. */
@@ -239,11 +240,11 @@ export function ColorPage() {
             {
               do: 'Yanlış cevap sarı, dönen ok ve cümleyle anlatılıyor.',
               dont: 'Yalnızca renk değişiyor, neden belli değil.',
-              why: 'Kırmızı ceza gibi okunur, tek başına renk de herkese ulaşmaz.',
-              good: <TextField label="Class name" status="not-yet" message="Write a name first." />,
+              why: 'Kırmızı çocuğa ceza gibi okunur, tek başına renk de herkese ulaşmaz.',
+              good: <TextField label="The word you hear" status="not-yet" message="Not yet. One letter is missing." defaultValue="brige" />,
               bad: (
                 <div className="doc-bad-field">
-                  <TextField label="Class name" defaultValue="" />
+                  <TextField label="The word you hear" defaultValue="brige" />
                 </div>
               ),
             },
@@ -270,7 +271,7 @@ export function ColorPage() {
         <List
           items={[
             'Gradyan, gölge, parlama ve cam efekti yok. Yükseklik yalnızca zemin rengiyle anlatılır.',
-            'Kırmızı yok. Yanlış cevap `not-yet`, silme `danger` rolüdür.',
+            'Çocuk ekranında kırmızı yok: yanlış cevap `not-yet` rolüdür. Kırmızı `danger`, yetişkinin silme işi ve hatası içindir.',
             'Beyaz yazı yalnızca Passport ve Night Train üstünde durur.',
             'Tofy’nin kahverengisi arayüzde kullanılmaz.',
             'Kodda renk değeri yazılmaz. Token yoksa önce token açılır.',

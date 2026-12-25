@@ -167,7 +167,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Geniş kap** | Zemin kenardan kenara uzar. İçindeki satır 1280 px'i geçmez. |
 | **Uzun metin** | Yazı alt satıra iner, kesilmez. |
 | **Boş hâl** | Yoktur: haber yoksa şerit çizilmez ve sayfa en üstten başlar. |
-| **Hata hâli** | Bütün ekranı ilgilendiren sorunu `not-yet` tonuyla söyler. Tek alanın hatası şeritte yazılmaz. |
+| **Hata hâli** | Bütün ekranı ilgilendiren sorunu çocuk ekranında `not-yet`, yetişkin ekranında `danger` tonuyla söyler. Tek alanın hatası şeritte yazılmaz. |
 
 ## Hareket
 
@@ -355,11 +355,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Banner okur: 6 bileşen token'ı</summary>
+<summary>Banner okur: 8 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `banner.basis` | 280 px |  |
+| `banner.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
+| `banner.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
 | `banner.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `banner.max-width` | 1280 px | `size.content.wide` |
 | `banner.padding.block` | 16 px | `space.sm` |

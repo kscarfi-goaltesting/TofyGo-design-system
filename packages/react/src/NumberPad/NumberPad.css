@@ -4,14 +4,14 @@
   inline-size: 100%;
   max-inline-size: var(--_width);
   --_width: var(--ds-number-pad-max-width-md);
-  --_key: var(--ds-number-pad-key-md);
-  --_corner: var(--ds-number-pad-radius-md);
+  --_height: var(--ds-number-pad-key-md);
+  --_radius: var(--ds-number-pad-radius-md);
 }
 
 .ds-number-pad:where([data-size='lg']) {
   --_width: var(--ds-number-pad-max-width-lg);
-  --_key: var(--ds-number-pad-key-lg);
-  --_corner: var(--ds-number-pad-radius-lg);
+  --_height: var(--ds-number-pad-key-lg);
+  --_radius: var(--ds-number-pad-radius-lg);
 }
 
 .ds-number-pad__value {
@@ -28,7 +28,7 @@
 .ds-number-pad__key {
   display: grid;
   place-items: center;
-  min-block-size: var(--_key);
+  min-block-size: var(--_height);
   margin: 0;
   padding: 0;
   border: 0;
@@ -36,7 +36,6 @@
   background-color: var(--_fill);
   color: var(--_text);
   font: var(--ds-number-pad-type);
-  --_radius: var(--_corner);
   --_fill: var(--ds-number-pad-fill);
   --_pressed: var(--ds-number-pad-pressed);
   --_text: var(--ds-number-pad-text);

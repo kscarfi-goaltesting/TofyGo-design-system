@@ -2,6 +2,16 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Son tur (25 Aralık)
+
+**Yüz yirmi belge sayfası sessizce kayboldu.** Öbür markaların derlemesinde belge sayfası istemiyordum; koşulu Storybook'un `tags` satırına yazdım. Storybook o satırı çalıştırmaz, dosyadan okur. İfadeyi anlayamayınca bütün belgeyi bıraktı ve hiçbir hata vermedi. Yayından önce, başka bir şeyin görüntüsünü ararken gördüm. Koşul artık derleme ayarında duruyor. Kural: üretilen sitenin sayfa sayısı, bir önceki derlemeyle yan yana okunur.
+
+**Denetçi kendi açtığı satırı suçladı.** "Ekranda dört kırmızı buton var" dedi, ekran görüntüsünde hiç yoktu. Dokunma alanını ölçerken öğeleri ortaya kaydırıyor, kaydırınca kapalı satırlar açılıyordu. Renge artık kaydırmadan önce bakılıyor. Kural: ölçüm, ölçtüğü şeyi değiştirmeden önce okunur.
+
+**Testler yazılınca dört gerçek hata çıktı.** Kırmızı rol iki platforma elle eklenmişti ve gözle doğru görünüyordu. Aynı test iki pakette de koşunca telefondaki Checkbox'ın çocuk ekranında uyarmadığı, Toast'ın süreyi dinlemediği, ikonun iki satırda ortada durduğu ve kutuların kırılımı dış genişlikten aldığı görüldü. Kural: iki platforma giren her kuralın testi de iki platformda koşar.
+
+**Kelime genişlikleri bir fontun sabitiydi.** Dar kartta yazıyı küçülten hesap, harflerin enini koddaki bir tablodan okuyordu. TofyGo'da doğruydu, başka fontlu bir markada kelime taşacaktı. Genişlikler artık markanın font dosyasından ölçülüyor.
+
 ## Son denemeler (24 Aralık, gece)
 
 **Bir deneme yalnızca Firefox'ta düştü.** Rapor kartının butonu yerindeydi; Firefox kenarını 600 yerine 600,00002 ölçtü. Aynı kalıbı taşıyan üç deneme artık yarım piksel pay bırakıyor. Kural: konum karşılaştıran deneme yuvarlama payı bırakır.

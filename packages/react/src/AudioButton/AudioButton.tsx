@@ -7,6 +7,7 @@ import { useApp } from '../AppProvider/context.ts';
 import { browserAudio } from '../internal/audio.ts';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
+import { usePill } from '../internal/pill.ts';
 import { usePress } from '../internal/press.ts';
 import { withWord } from '../internal/spoken.tsx';
 import type { WebProps } from '../internal/web-props.ts';
@@ -49,7 +50,7 @@ export function AudioButton({ text, label, source, onPress, playing: given, load
   });
   const quiet = size === 'md' ? 'md' : 'lg';
   return (
-    <span className={cx('ds-audio-button', className)} data-size={size} data-slow={slow || undefined} data-playing={playing || undefined} data-disabled={disabled || undefined}>
+    <span className={cx('ds-audio-button', usePill(), className)} data-size={size} data-slow={slow || undefined} data-playing={playing || undefined} data-disabled={disabled || undefined}>
       <span className="ds-audio-button__body">
         <span className="ds-audio-button__halo" />
         <button

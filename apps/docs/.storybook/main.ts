@@ -23,6 +23,8 @@ const config: StorybookConfig = {
   // Prop bilgisi tek yerden, tiplerden okunur: `arg-types.ts`.
   typescript: { reactDocgen: false },
   docs: { defaultName: 'Belge' },
+  // Belge sayfaları yalnızca varsayılan markanın derlemesindedir.
+  experimental_indexers: (known = []) => (main ? known : known.map((indexer) => ({ ...indexer, createIndex: async (file, options) => (await indexer.createIndex(file, options)).map((entry) => ({ ...entry, tags: [...(entry.tags ?? []), '!autodocs'] })) }))),
   staticDirs: [
     { from: `${art}/assets/font`, to: '/fonts' },
     { from: `${art}/assets/logo`, to: '/marka' },

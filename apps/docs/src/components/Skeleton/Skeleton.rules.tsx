@@ -9,19 +9,19 @@ const Heard = ({ children }: { children: string }) => (
 
 export default {
   'same-shape': {
-    do: <Skeleton shape="row" count={2} />,
-    dont: <Skeleton shape="image" />,
+    do: <Skeleton kind="row" count={2} />,
+    dont: <Skeleton kind="image" />,
   },
   'one-label': {
     do: (
       <Stack gap="xs">
-        <Skeleton shape="row" count={2} />
+        <Skeleton kind="row" count={2} />
         <Heard>Loading reports</Heard>
       </Stack>
     ),
     dont: (
       <Stack gap="xs">
-        <Skeleton shape="row" count={2} />
+        <Skeleton kind="row" count={2} />
         <Heard>Loading, loading, loading, loading</Heard>
       </Stack>
     ),
@@ -38,7 +38,7 @@ export default {
     dont: (
       <Card>
         <Stack gap="sm">
-          <Skeleton shape="heading" />
+          <Skeleton kind="heading" />
           <Skeleton count={2} />
         </Stack>
       </Card>

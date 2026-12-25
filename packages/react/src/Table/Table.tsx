@@ -127,7 +127,7 @@ function Cards<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId 
   const messages = useMessages(TableTexts);
   const sorts = table.sortOptions.length > 0;
   const { sorted } = table;
-  if (table.isWaiting) return <Skeleton shape="row" count={WAITING.length} label={messages.loading} />;
+  if (table.isWaiting) return <Skeleton kind="row" count={WAITING.length} label={messages.loading} />;
   const all = <Checkbox hideLabel={sorts} label={messages.selectAll} checked={table.all} indeterminate={table.some} onChange={() => table.toggleAll(!table.all)} />;
   return (
     <>

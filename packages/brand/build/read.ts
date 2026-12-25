@@ -26,6 +26,8 @@ export interface BrandFile {
   prefix: string;
   /** Yayımlanan paketlerin kapsamı: `@acme` */
   scope: string;
+  /** Kontrollerin köşesi: `rounded` markanın köşe ölçeğini kullanır, `pill` hepsini hap yapar */
+  shape: 'rounded' | 'pill';
   /** Tek cümle: marka kimin için, ne hissettirir */
   description: string;
   /** İngilizce, adın arkasına gelir: "a free English app for children". Yapay zekâ araçlarına söylenir. */
@@ -76,7 +78,7 @@ export interface MotionEntry {
   avoid: string;
 }
 export interface EmblemFile {
-  /** Amblemin adı: örnek cümlelerde "Fill the paw" gibi geçer. */
+  /** Amblemin adı: örnek cümlelerde "Fill the leaf" gibi geçer. */
   name: { en: string; tr: string };
   viewBox: string;
   /** Çizimin görünen kutusu: küçük işaret ve ikon bununla ortalanır. Verilmezse hesaplanır. */
@@ -188,7 +190,7 @@ export function readBrand(id: string): Brand {
     logo: read<LogoFile>('logo/logo.json') ?? ({ letters: {}, colors: {}, lockups: [], forSurface: {} } as unknown as LogoFile),
     ...(emblem && { emblem }),
     ...(character && { character }),
-    pictures: read<PicturesFile>('pictures/pictures.json') ?? ({ cities: {}, firstCities: [], dayTimes: [], scenes: {}, sceneAspectRatio: 1.777, words: {} } as PicturesFile),
+    pictures: { cities: {}, firstCities: [], dayTimes: ['morning', 'noon', 'afternoon', 'evening'], scenes: {}, sceneAspectRatio: 1.777, words: {}, ...read<PicturesFile>('pictures/pictures.json') },
     ...(sounds && { sounds }),
     messages: { en: read<MessagesFile>('messages/en.json') ?? {}, tr: read<MessagesFile>('messages/tr.json') ?? {} },
     language: read<LanguageFile>('language.json') ?? {},

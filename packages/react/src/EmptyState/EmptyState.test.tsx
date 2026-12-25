@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { hasCharacter } from '@ds/brand';
 import { resetWarnings } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
@@ -16,7 +17,7 @@ describe('EmptyState', () => {
     resetWarnings();
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const child = await render(<EmptyState title="No friends yet" character="peek-in" />);
-    expect(child.container.querySelector('.ds-character-stage')).not.toBeNull();
+    expect(child.container.querySelector('.ds-character-stage') !== null).toBe(hasCharacter);
     await child.unmount();
     const adult = await render(<EmptyState title="No reports yet" character="peek-in" />, { audience: 'adult' });
     expect(adult.container.querySelector('.ds-character-stage')).toBeNull();

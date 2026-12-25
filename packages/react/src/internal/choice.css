@@ -115,11 +115,19 @@
   --_box-border: var(--ds-choice-border-not-yet);
 }
 
-.ds-choices:where([data-status='not-yet'])::before {
+.ds-choice:where([data-status='danger']:not(.ds-choices *)) {
+  --_box-border: var(--ds-choice-border-danger);
+}
+
+.ds-choices:where([data-status='danger']) {
+  --_frame: var(--ds-choice-border-danger);
+}
+
+.ds-choices:where([data-status='not-yet'], [data-status='danger'])::before {
   position: absolute;
   inset-block: 0;
   inset-inline: calc(-1 * var(--ds-choice-bleed));
-  border: var(--ds-line-width-control) solid var(--ds-choice-border-not-yet);
+  border: var(--ds-line-width-control) solid var(--_frame, var(--ds-choice-border-not-yet));
   border-radius: var(--ds-choice-radius);
   content: '';
   pointer-events: none;

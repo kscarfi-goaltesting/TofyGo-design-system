@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/link--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/link--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -190,6 +190,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Cümleyle birlikte alt satıra iner. `standalone` bağlantı da kabından taşmaz. |
 | **Uzun metin** | İki satıra bölünür, alt çizgi iki satırda da sürer. |
 | **Boş hâl** | Yoktur: bağlantının yazısı gideceği yeri söyler. Yazısız bağlantı olmaz. |
+| **Silme sayfası** | `tone="danger"` silme sayfasına götüren bağlantıdır, başında ikonuyla gelir. Silmenin kendisi orada butonla yapılır. Yalnızca yetişkin ekranında durur. |
 | **Hata hâli** | Bağlantı hatayı göstermez. Açılmayan sayfanın nedenini gidilen ekran söyler. |
 
 ## Hareket
@@ -373,6 +374,8 @@ export default function Example() {
 | `children` (zorunlu) | `TextContent` |  | Nereye gittiğini söyler: "Privacy notice". "Click here" yazılmaz. |
 | `href` | `string` |  | Web'de adres. |
 | `onPress` | `() => void` |  | Uygulama içi geçiş. Web'de `href` ile birlikte verilirse sayfa yenilenmez. |
+| `tone` | `'default' \| 'danger'` | `'default'` | `danger` geri alınamayan işe götürür: ikonuyla durur, ne silineceğini söyler. Yalnızca yetişkin ekranında. |
+| `icon` | `IconData` |  | Yazının önündeki ikon. |
 | `external` | `boolean` | `isOutside(href)` | Uygulamanın dışına çıkar: ok ikonu ve ekran okuyucuya bilgi eklenir. Yalnızca ParentGate arkasında. Yalnızca yetişkin ekranında. |
 | `standalone` | `boolean` |  | Cümlenin içinde değil, tek başına durur: 48 px dokunma alanı alır. |
 
@@ -398,7 +401,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Link okur: 15 bileşen token'ı</summary>
+<summary>Link okur: 16 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -410,6 +413,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `link.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `link.radius.inline` | 4 px | `radius.inline` |
 | `link.radius.standalone` | 14 px | `radius.control.sm` |
+| `link.text.danger` | açık `#a31c2f`, koyu `#ff8e93` | `text.danger` |
 | `link.text.default` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
 | `link.text.pressed` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `link.text.visited` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |

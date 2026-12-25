@@ -1,9 +1,11 @@
+import { hasCharacter } from '@ds/brand';
 import { enMessages } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { CharacterStage } from './CharacterStage.tsx';
 
-describe('CharacterStage', () => {
+// Maskotu olmayan markada sahne boştur; onu internal/bare-brand.test.tsx denetler.
+describe.runIf(hasCharacter)('CharacterStage', () => {
   it('hareket oynar, sesi tam yerinde ister, bitince haber verir', async () => {
     const onEnd = vi.fn();
     const { container, onSound } = await render(<CharacterStage motion="stamp" onEnd={onEnd} />);
@@ -61,10 +63,10 @@ describe('CharacterStage', () => {
   });
 
   it('hareketsiz verilen poz ve azaltılmış hareket baştan durur', async () => {
-    const { container, update } = await render(<CharacterStage pose="map" />, { motion: 'reduce' });
+    const { container, update } = await render(<CharacterStage pose="passport" />, { motion: 'reduce' });
     const posed = () => container.querySelector('.ds-character-stage')!.hasAttribute('data-posed');
     expect(posed()).toBe(true);
-    await update(<CharacterStage motion="hello" pose="map" />);
+    await update(<CharacterStage motion="hello" pose="passport" />);
     expect(posed()).toBe(true);
   });
 

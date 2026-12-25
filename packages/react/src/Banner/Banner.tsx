@@ -36,6 +36,7 @@ export function Banner({ title, description, tone = 'info', icon, action, onClos
       ref={ref}
       id={id}
       className={cx('ds-banner', className)}
+      data-tone={tone}
       data-phase={phase}
       data-still={still || undefined}
       data-testid={testID}

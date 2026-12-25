@@ -4,22 +4,23 @@ import { commonTexts, letterWidth, useMessages, type ButtonProps as CoreButtonPr
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useTokens } from '../AppProvider/context.ts';
-import { useAdultOnly } from '../internal/adult-only.ts';
+import { useAdultOnly, useDanger } from '../internal/adult-only.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import { animate, fade as fadeIn, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { usePill } from '../internal/pill.ts';
 import { PressBox } from '../internal/press.tsx';
 import { useWholeWords } from '../internal/whole-words.ts';
 import { buttonColors } from './colors.ts';
 
 export interface ButtonProps extends CoreButtonProps, NativeProps {}
 
-export function Button({ children, onPress, variant = 'primary', size, icon, iconPosition = 'start', loading, loadingLabel, disabled: off, fullWidth, accessibilityLabel, testID, style, ref }: ButtonProps) {
+export function Button({ children, onPress, variant = 'primary', size, shape, icon, iconPosition = 'start', loading, loadingLabel, disabled: off, fullWidth, accessibilityLabel, testID, style, ref }: ButtonProps) {
   const disabled = useDisabled(off);
   useAdultOnly('xs', size === 'xs');
-  useAdultOnly('danger', variant === 'danger');
+  useDanger(variant === 'danger', icon);
   const messages = useMessages(commonTexts);
   const t = useTokens();
   const fitItem = useFitItem();
@@ -28,6 +29,8 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
   const colors = disabled ? { ...t.button.disabled, pressed: t.button.disabled.fill } : buttonColors(t, variant);
   const line = variant === 'quiet' && !disabled ? t.lineWidth.control : 0;
   const height = t.button.height[key];
+  const { radius, room } = usePill(shape, height, t.button.radius[key]);
+  const padding = t.button.padding[key] + room - line;
   // Yan yana sıkışan butonda kelime ortadan bölünmez, yazı küçülür.
   const { type, onTextLayout } = useWholeWords(children, t.button.type[key], letterWidth);
   const label = [type, styles.label, { color: colors.text }];
@@ -41,7 +44,7 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
       sound={main ? 'button' : 'tap'}
       haptic={main ? 'press' : 'tap'}
       pressedFill={colors.pressed}
-      radius={t.button.radius[key]}
+      radius={radius}
       line={line}
       touch={{ width: height, height }}
       aria-label={accessibilityLabel ?? (loading ? (loadingLabel ?? messages.loading) : undefined)}
@@ -51,7 +54,7 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
         {
           minWidth: height,
           minHeight: height,
-          paddingHorizontal: t.button.padding[key] - line,
+          paddingHorizontal: padding,
           paddingVertical: t.button.paddingBlock[key] - line,
           borderWidth: line,
           borderColor: t.button.quiet.border,
@@ -81,7 +84,7 @@ export function Button({ children, onPress, variant = 'primary', size, icon, ico
               </View>
             )}
             {loading && (
-              <Animated.View style={[styles.content, styles.over, { gap: t.button.gap, paddingHorizontal: t.button.padding[key] - line }, animate([fadeIn, t.motion.fade])]} aria-hidden>
+              <Animated.View style={[styles.content, styles.over, { gap: t.button.gap, paddingHorizontal: padding }, animate([fadeIn, t.motion.fade])]} aria-hidden>
                 <Spinner size="sm" delayed={false} label="" tone="inherit" />
                 {loadingLabel && <Text style={label}>{loadingLabel}</Text>}
               </Animated.View>

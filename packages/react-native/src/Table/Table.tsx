@@ -170,7 +170,7 @@ function Cards<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, s
   const { sorted } = table;
   const { fontSize } = token.type[size];
   const { fontScale } = useWindowDimensions();
-  if (table.isWaiting) return <Skeleton shape="row" count={WAITING.length} label={messages.loading} />;
+  if (table.isWaiting) return <Skeleton kind="row" count={WAITING.length} label={messages.loading} />;
   const box = [styles.line, { width: token.select, height: token.select }];
   const toggleAll = () => table.toggleAll(!table.all);
   return (

@@ -1,11 +1,11 @@
 import { use, useId, useRef, useState, type ReactNode } from 'react';
-import { useTypedValue, type DatePickerSize, type FieldProps, type TypedValueOptions } from '@ds/core';
+import { useTypedValue, type DatePickerSize, type FieldProps, type ShapedProps, type TypedValueOptions } from '@ds/core';
 import type { IconData } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { cx } from './cx.ts';
 import { useDisabled } from './disabled.ts';
 import { FieldAction } from './field-action.tsx';
-import { FieldBox, FieldShell, useField } from './field.tsx';
+import { FieldBox, FieldShell, useField, useWrongStatus } from './field.tsx';
 import { useAfterPress, useFormField } from './form-field.ts';
 import { AnchoredLayer } from './overlay.tsx';
 import { PreviewContext } from './preview.ts';
@@ -15,7 +15,7 @@ import type { WebFieldProps, WebProps } from './web-props.ts';
 /** Panel butona değil kutuya hizalanır; odak yine butona döner. */
 const boxOf = (button: Element) => (button.closest('.ds-field__box') ?? button).getBoundingClientRect();
 
-export interface TypedPickerProps extends FieldProps, WebProps<HTMLInputElement>, WebFieldProps, Pick<TypedValueOptions, 'value' | 'defaultValue' | 'onChange' | 'read' | 'write' | 'refuse'> {
+export interface TypedPickerProps extends FieldProps, ShapedProps, WebProps<HTMLInputElement>, WebFieldProps, Pick<TypedValueOptions, 'value' | 'defaultValue' | 'onChange' | 'read' | 'write' | 'refuse'> {
   /** Sınıf adı: `ds-date-picker`. */
   root: string;
   icon: IconData;
@@ -29,12 +29,12 @@ export interface TypedPickerProps extends FieldProps, WebProps<HTMLInputElement>
 }
 
 /** DatePicker ve TimePicker'ın ortak gövdesi: elle yazılan alan, yanında seçme butonu ve altında açılan panel. */
-export function TypedPicker({ value, defaultValue, onChange, read, write, refuse, root, icon, messages, size, list, children, disabled: off, readOnly, name, form, required, testID, className, id, ref, ...given }: TypedPickerProps) {
+export function TypedPicker({ value, defaultValue, onChange, read, write, refuse, root, icon, messages, size, shape, list, children, disabled: off, readOnly, name, form, required, testID, className, id, ref, ...given }: TypedPickerProps) {
   const disabled = useDisabled(off);
   const [isOpen, setOpen] = useState(use(PreviewContext));
   const button = useRef<HTMLElement>(null);
   const panel = useId();
-  const typed = useTypedValue({ value, defaultValue, onChange, read, write, refuse, invalid: messages.invalid, say: useAfterPress() });
+  const typed = useTypedValue({ value, defaultValue, onChange, read, write, refuse, invalid: messages.invalid, wrong: useWrongStatus(), say: useAfterPress() });
   const field = { ...given, ...typed.result(given) };
   const { ids, aria } = useField({ ...field, id });
   const choose = (next: string | null) => {
@@ -45,7 +45,7 @@ export function TypedPicker({ value, defaultValue, onChange, read, write, refuse
   return (
     <>
       <FieldShell {...field} ids={ids} className={cx(root, className)}>
-        <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} className={`${root}__box`}>
+        <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} className={`${root}__box`}>
           <input
             {...aria}
             ref={useFormField(typed.reset, [ref], typed.problem ?? '')}

@@ -31,7 +31,7 @@ export default {
     { topic: 'Uyarı zamanı', text: '`onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.' },
     { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Satırlar daha çabuk dolar, kutu birlikte uzar.' },
     { topic: 'Boş hâl', text: '`minRows` kadar satır açık durur. `placeholder` örnek gösterir, yazınca kaybolur.' },
-    { topic: 'Hata hâli', text: '`status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez.' },
+    { topic: 'Hata hâli', text: 'Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez.' },
   ],
   motion: { moments: [] },
   writing: {

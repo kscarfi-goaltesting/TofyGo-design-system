@@ -31,7 +31,7 @@ Yeni oturum buradan devam eder.
 - `node scripts/index.ts` dizin dosyalarını yeniler; bitmemiş bileşen dışa aktarılmaz.
 - Belge, prop ya da token değişince `node scripts/ai.ts` ve `node scripts/kitap.ts` koşulur. Kitabın görselleri `node apps/kitap/src/gorseller.ts` ile yeniden çekilir.
 - Görünüş bilerek değişince görsel karşılaştırma düşer. Yeni referansı "Görsel referans" iş akışı alır.
-- Kütüphanenin web boyu 190 KB sınırına dayandı ve sınır yükselmez. Yeni kod, yerine bir şey kısalınca girer.
+- Kütüphanenin ve stillerin toplam sınırı bileşen sayısıyla büyür, bileşen başına pay büyümez ([0018](decisions/0018-boyut-butcesi.md)). Var olan bileşene giren kod, yerine bir şey kısalınca girer.
 - Paketleri son kodla yenileyen iş akışı "Sürüm"dür, `yenile` seçeneğiyle başlatılır.
 
 ## Bu ortamda denenemeyenler

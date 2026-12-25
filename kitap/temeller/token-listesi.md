@@ -1,5 +1,5 @@
 ---
-description: "Kodda ve tasarımda kullanılan 300 anlamsal değer, adı ve karşılığıyla."
+description: "Kodda ve tasarımda kullanılan 304 anlamsal değer, adı ve karşılığıyla."
 icon: list
 tone: calm
 keywords:
@@ -16,6 +16,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
+| `text.danger` | açık `#a31c2f`, koyu `#ff8e93` | Hatanın cümlesi, silen satırın ve bağlantının yazısı. Yanında ikon durur |
 | `text.default` | açık `#3a2462`, koyu `#f7f5ff` | Bütün metin |
 | `text.disabled` | açık `#5f5180`, koyu `#b596e9` | Pasif kontrolün yazısı. Okunur kalır |
 | `text.inverse` | açık `#ffffff`, koyu `#3a2462` | Ters zeminde metin |
@@ -49,9 +50,9 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `fill.correct.default` | `#57b269` | Doğru cevap ve onay |
 | `fill.correct.strong` | açık `#2f6b3b`, koyu `#c8f0d0` | Doğru işaretlenen kutu ve yuvarlak |
 | `fill.correct.subtle` | `#c8f0d0` | Doğru şıkkın zemini. Her temada açıktır, yazısı koyu metin |
-| `fill.danger.default` | açık `#3a2462`, koyu `#f7f5ff` | Silme. Yalnızca adult, çöp kutusu ikonu ve fiille |
-| `fill.danger.pressed` | açık `#241640`, koyu `#d7cbf7` | Basılı silme butonu |
-| `fill.danger.subtle` | açık `#efe8fb`, koyu `#4a3175` | Silme etiketinin sakin zemini |
+| `fill.danger.default` | açık `#c62838`, koyu `#ff8e93` | Silen ya da geri alınamayan işin butonu. Yalnızca yetişkin ekranında, ikon ve fiille |
+| `fill.danger.pressed` | açık `#a31c2f`, koyu `#ffb3b6` | Basılı silme butonu |
+| `fill.danger.subtle` | açık `#ffe4e3`, koyu `#5e2145` | Hata kutusunun zemini. Yüzeyden zor ayrılır: kenarla kullanılır |
 | `fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | Pasif kontrol |
 | `fill.info.default` | açık `#8350da`, koyu `#b596e9` | Bilgi etiketi |
 | `fill.info.subtle` | açık `#e3ddfc`, koyu `#4a3175` | Bilgi ikonunun yuvarlağı ve sakin etiket |
@@ -99,7 +100,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `border.control` | açık `#8066b4`, koyu `#9c86cc` | Şık, giriş alanı, sessiz buton |
 | `border.control-hover` | açık `#7345c4`, koyu `#b596e9` | Fare kontrolün üstündeyken |
 | `border.correct` | açık `#2f6b3b`, koyu `#57b269` | Doğru şık ve onaylanan alan |
-| `border.danger` | açık `#3a2462`, koyu `#f7f5ff` | Silme etiketi |
+| `border.danger` | açık `#c62838`, koyu `#ff8e93` | Hatalı alanın ve hata kutusunun kenarı |
 | `border.disabled` | açık `#d7cbf7`, koyu `#5b4386` | Kapalı kontrol |
 | `border.divider` | açık `#d7cbf7`, koyu `#5b4386` | Yalnızca süs çizgisi |
 | `border.focus` | açık `#3a2462`, koyu `#ffd966` | Odak halkası, 4 px |
@@ -114,6 +115,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | Token | Değer | Ne için |
 | --- | --- | --- |
 | `icon.correct` | açık `#2f6b3b`, koyu `#57b269` | Doğru işareti |
+| `icon.danger` | açık `#c62838`, koyu `#ff8e93` | Hatanın ve silen işin ikonu |
 | `icon.default` | açık `#3a2462`, koyu `#f7f5ff` | Yazıyla aynı ağırlıktaki ikon |
 | `icon.disabled` | açık `#5f5180`, koyu `#b596e9` | Kapalı kontrolün ikonu |
 | `icon.info` | açık `#8350da`, koyu `#b596e9` | Bilgi ikonu |
@@ -292,6 +294,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `delay.answer` | 100 ms | Şıkkın rengi gelir, işaret ve çubuk ondan sonra başlar |
 | `delay.bar` | 60 ms | Raporda iki çubuk arası |
 | `delay.breath` | 400 ms | karakterin iki hareketi arası |
+| `delay.found` | 1500 ms | Bulunan nesnenin cümlesi bu kadar durur, sonra sıradaki sorulur |
 | `delay.ink` | 600 ms | Arka arkaya gelen damlalar tek sayımda toplanır |
 | `delay.letter` | 40 ms | Biten kelimede iki harf arası |
 | `delay.loading-segment` | 480 ms | Beklemede parça başına |
@@ -461,6 +464,12 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `person.5.fill` | `#3a2462` | Kişinin mürekkep rengi. İki temada aynıdır |
 | `person.5.text` | `#ffffff` | Beşinci kişinin üstündeki yazı |
 
+## pill
+
+| Token | Değer | Ne için |
+| --- | --- | --- |
+| `pill.room` | 0.125 | Hap biçimde iki yana eklenen pay, kontrol boyunun oranı: yuvarlak uç yazıya yaklaşmaz |
+
 ## scrim
 
 | Token | Değer | Ne için |
@@ -469,4 +478,4 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 ## Bileşen token’ları
 
-1437 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
+1451 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.

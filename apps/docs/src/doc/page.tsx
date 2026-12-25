@@ -16,6 +16,7 @@ import { ScreenPage } from './screen.tsx';
 import { PhoneRule, Stage } from './stage.tsx';
 import { Live, phoneStory, readStories, type LiveStory } from './story.tsx';
 import { sizeTable } from './sizes.ts';
+import { ShapePair } from './shape.tsx';
 import { StateStrip } from './state-row.tsx';
 import { plainCode, PropTables, SizesTable, TokenList } from './tables.tsx';
 
@@ -151,6 +152,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
       <Section id="cesitler" title="Çeşit, boy ve durumlar" lead={doc.accessibility.keyboard.length ? 'Hepsi canlıdır: üzerine gelin, basın, klavyeyle gezin.' : 'Hepsi canlıdır: temayı, dili ve yazı boyunu değiştirin.'}>
         <Stage {...platforms} story={find('Overview')} audience={audience} resizable label={`${name} çeşitleri`} />
         {sizes && <SizesTable name={name} table={sizes} audience={audience} audiences={audiences} story={primary} />}
+        {web && row.shapes && <ShapePair story={primary} audience={audience} />}
         {web && <StateStrip name={name} part={part} stories={stories} audience={audience} />}
       </Section>
 

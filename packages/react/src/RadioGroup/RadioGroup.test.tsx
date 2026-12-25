@@ -12,7 +12,7 @@ const levels = [
 
 describe('RadioGroup', () => {
   it('grubun adı ve sonucu okunur', async () => {
-    const { getByRole, container } = await render(<RadioGroup label="How hard?" options={levels} status="not-yet" message="Pick one to go on." />, { audience: 'adult' });
+    const { getByRole, container } = await render(<RadioGroup label="How hard?" options={levels} status="danger" message="Pick one to go on." />, { audience: 'adult' });
     const group = getByRole('radiogroup', { name: 'How hard?' });
     await expect.element(group).toHaveAccessibleDescription('Pick one to go on.');
     await expect.element(group).toHaveAttribute('aria-invalid', 'true');

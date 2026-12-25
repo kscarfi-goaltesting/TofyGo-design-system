@@ -1,5 +1,6 @@
 // ESLint eklentisi ve iki hazır ayar: `recommended` uygulamalar, `system` bu depo için.
 import tseslint from 'typescript-eslint';
+import dangerButton from './rules/danger-button.js';
 import knownToken from './rules/known-token.js';
 import motionProperties from './rules/motion-properties.js';
 import noDeepImport from './rules/no-deep-import.js';
@@ -13,6 +14,7 @@ import { named, space } from './space.js';
 export const plugin = {
   meta: { name: '@ds/lint', version: '1.0.0' },
   rules: {
+    'danger-button': dangerButton,
     'known-token': knownToken,
     'motion-properties': motionProperties,
     'no-deep-import': noDeepImport,
@@ -41,6 +43,7 @@ export const recommended = [
     ...base,
     name: `${space}/recommended`,
     rules: named({
+      'danger-button': 'error',
       'known-token': 'error',
       'motion-properties': 'error',
       'no-deep-import': 'error',
@@ -61,6 +64,7 @@ export const system = [
     ...base,
     name: `${space}/system`,
     rules: named({
+      'danger-button': ['error', { counterExamples }],
       'known-token': 'error',
       'motion-properties': ['error', { counterExamples }],
       'no-deep-import': ['error', { repository: true }],

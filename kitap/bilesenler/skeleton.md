@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/skeleton--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/skeleton--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -213,7 +213,7 @@ export default function Example({ books }: { books?: Book[] }) {
             ))}
           </List>
         ) : (
-          <Skeleton shape="row" count={3} label="Loading books" />
+          <Skeleton kind="row" count={3} label="Loading books" />
         )}
       </Stack>
     </Card>
@@ -245,7 +245,7 @@ export default function Example({ books }: { books?: Book[] }) {
             ))}
           </List>
         ) : (
-          <Skeleton shape="row" count={3} label="Loading books" />
+          <Skeleton kind="row" count={3} label="Loading books" />
         )}
       </Stack>
     </Card>
@@ -262,9 +262,10 @@ export default function Example({ books }: { books?: Book[] }) {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `shape` | `'text' \| 'heading' \| 'image' \| 'avatar' \| 'button' \| 'row'` | `'text'` | Yerini tuttuğu parça. |
-| `count` | `number` | `shape === 'text' ? 3 : 1` | `text` ve `row` için kaç tane. Verilmezse üç satır yazı, bir liste satırı. |
+| `kind` | `'text' \| 'heading' \| 'image' \| 'avatar' \| 'button' \| 'row'` | `'text'` | Yerini tuttuğu parça. |
+| `count` | `number` | `kind === 'text' ? 3 : 1` | `text` ve `row` için kaç tane. Verilmezse üç satır yazı, bir liste satırı. |
 | `label` | `string` |  | Ekranda bir tanesine verilir: "Loading reports". Öbürleri ekran okuyucudan gizlenir. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 
 <details>
 

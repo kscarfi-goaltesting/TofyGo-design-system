@@ -1,9 +1,13 @@
+import { useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { clampNumber, formatNumber, ProgressBarTexts, ratioOf, useLocale, useMessages, warnOnce, type ProgressBarProps as CoreProgressBarProps } from '@ds/core';
 import { CheckCircleIcon } from '@ds/icons';
 import { useApp, useTokens } from '../AppProvider/context.ts';
+import { useAdultOnly } from '../internal/adult-only.ts';
+import { useAnnounce } from '../internal/announce.ts';
 import { useRowItem } from '../internal/container.tsx';
+import { StatusIcon } from '../internal/field.tsx';
 import { Mark } from '../internal/Mark.tsx';
 import { animate, transition, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -17,12 +21,16 @@ const wait = fromTokens<Keyframes>((t) => {
   return { '0%': { transform: [{ translateX: '0%' }] }, '50%': { transform: [{ translateX: far }] }, '100%': { transform: [{ translateX: '0%' }] } };
 });
 
-export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLabel, size = 'md', testID, style, ref }: ProgressBarProps) {
+export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLabel, status = 'default', message, size = 'md', testID, style, ref }: ProgressBarProps) {
   const messages = useMessages(ProgressBarTexts);
   const { locale } = useLocale();
   const { audience } = useApp();
   const t = useTokens();
   const rowItem = useRowItem();
+  const stopped = status === 'danger';
+  useAdultOnly('danger', stopped);
+  const shown = useRef(false);
+  useAnnounce(message, shown);
   // Boş ders ya da daha gelmemiş sayı: çubuk boş durur.
   const max = clampNumber(whole, { min: 0 });
   const number = value === null ? null : clampNumber(value, { min: 0, max });
@@ -32,15 +40,17 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
   const { height, radius, empty, full } = t.progress;
   const sizes = t.progressBar;
 
+  const waits = number === null && !stopped;
+
   const track = (
     <View style={[styles.track, hideLabel && [styles.grow, { flexBasis: sizes.least }], { height: height[size], borderRadius: radius, backgroundColor: empty }]}>
       <Animated.View
-        key={number === null ? 'waiting' : 'known'}
+        key={waits ? 'waiting' : 'known'}
         style={[
-          { height: '100%', borderRadius: radius, backgroundColor: full },
-          number === null
+          { height: '100%', borderRadius: radius, backgroundColor: stopped ? sizes.dangerFill : full },
+          waits
             ? [{ width: `${sizes.waitWidth * 100}%` }, animate([wait(t), t.motion.loading, { loop: true }])]
-            : [{ transform: [{ translateX: `${(ratioOf(number, max) - 1) * 100}%` }] }, transition(t.motion.progress, 'transform')],
+            : [{ transform: [{ translateX: `${(ratioOf(number ?? 0, max) - 1) * 100}%` }] }, transition(t.motion.progress, 'transform')],
         ]}
       />
     </View>
@@ -61,6 +71,7 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
       aria-valuemin={0}
       aria-valuemax={max}
       {...(number !== null && { 'aria-valuenow': number })}
+      accessibilityHint={message}
       aria-valuetext={number === null ? messages.unknown : (valueLabel ?? messages.value(...written))}
       style={[hideLabel && styles.row, { gap: hideLabel ? sizes.space : sizes.gap }, rowItem, style]}
     >
@@ -78,6 +89,12 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
           {track}
         </>
       )}
+      {message && (
+        <View style={[styles.message, hideLabel && styles.whole, { gap: sizes.gap }]}>
+          <StatusIcon status={status} />
+          <Text style={[t.type.helper, styles.label, { color: stopped ? t.text.danger : t.text.default }]}>{message}</Text>
+        </View>
+      )}
     </View>
   );
 }
@@ -89,6 +106,8 @@ const styles = StyleSheet.create({
   value: { flexDirection: 'row', alignItems: 'center', maxWidth: '60%' },
   under: { maxWidth: '100%', marginStart: 'auto' },
   number: { flexShrink: 1, fontVariant: ['tabular-nums'] },
+  message: { flexDirection: 'row' },
+  whole: { width: '100%' },
   track: { overflow: 'hidden' },
   grow: { flexGrow: 1, flexShrink: 1 },
 });

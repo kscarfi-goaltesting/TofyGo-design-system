@@ -264,7 +264,7 @@
 }
 
 .doc-bad-field .ds-field {
-  /* token-dışı: yanlış örneğin kendisi, markada olmayan kırmızı */
+  /* token-dışı: yanlış örneğin kendisi, tokenı olmayan bir kırmızı */
   --ds-field-border: #d22;
 }
 

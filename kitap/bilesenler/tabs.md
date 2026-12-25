@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tabs--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tabs--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -344,6 +344,7 @@ export default function Example() {
 | `defaultValue` | `string` |  | İlk açılan sekme. Verilmezse birincisi. |
 | `onChange` | `(id: string) => void` |  | Sekme değişince kimliğiyle çalışır. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 
 ### TabItem
 
@@ -375,7 +376,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Tabs okur: 23 bileşen token'ı</summary>
+<summary>Tabs okur: 25 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -394,6 +395,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `tabs.padding.md` | 16 px | `space.sm` |
 | `tabs.padding.lg` | 16 px | `space.sm` |
 | `tabs.panel-gap` | 24 px | `space.md` |
+| `tabs.pill.fill` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
+| `tabs.pill.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-primary-subtle` |
 | `tabs.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `tabs.radius` | 12 px | `radius.control.xs` |
 | `tabs.text.default` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
@@ -405,7 +408,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.control` `line-width.focus` `motion.fade` `radius.full` `size.touch`
+Doğrudan okuduğu anlamsal değerler: `border.control` `line-width.focus` `line-width.selected` `motion.fade` `radius.full` `size.touch`
 
 ## Yakın bileşenler
 

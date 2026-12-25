@@ -28,6 +28,8 @@ const heads = {
 };
 /** Ortak parçaların stilleri bileşenlerden önce gelir. */
 const internals = ['base', 'press', 'mark', 'emblem', 'art', 'field', 'overlay'];
+/** Bileşenlerin değerini ezen ortak parça en sonda gelir. */
+const last = ['pill'];
 
 const staging = process.argv.includes('--stage');
 const git = (args: string[], input?: string) => execFileSync('git', args, { cwd: root, encoding: 'utf8', input }).trim();
@@ -47,9 +49,9 @@ export function buildIndexes(): Record<string, string> {
     files[`packages/${pkg}/src/index.ts`] = [`// ${note}`, ...kit, ...head, ...names.map((name) => `export * from './${name}/${name}.tsx';`), ''].join('\n');
   }
   const shared = readdirSync(`${root}packages/react/src/internal`).filter((file) => file.endsWith('.css') && present(`packages/react/src/internal/${file}`)).map((file) => file.slice(0, -4));
-  const rest = shared.filter((name) => !internals.includes(name)).sort();
+  const rest = shared.filter((name) => ![...internals, ...last].includes(name)).sort();
   const styles = folders('react', (name) => `${name}.css`);
-  files['packages/react/src/styles.css'] = [`/* ${note} */`, `@import '@ds/tokens/tokens.css';`, ...[...internals, ...rest].map((name) => `@import './internal/${name}.css';`), ...styles.map((name) => `@import './${name}/${name}.css';`), ''].join('\n');
+  files['packages/react/src/styles.css'] = [`/* ${note} */`, `@import '@ds/tokens/tokens.css';`, ...[...internals, ...rest].map((name) => `@import './internal/${name}.css';`), ...styles.map((name) => `@import './${name}/${name}.css';`), ...last.map((name) => `@import './internal/${name}.css';`), ''].join('\n');
   return files;
 }
 

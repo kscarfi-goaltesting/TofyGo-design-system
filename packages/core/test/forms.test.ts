@@ -195,7 +195,7 @@ describe('dosya yükleme', () => {
     const state = runMachine(list, [{ type: 'add', files: [pdf] }, { type: 'progress', id: 'file-1', progress: 0.6 }, { type: 'progress', id: 'file-1', progress: 0.4 }]);
     expect(state.items[0]).toMatchObject({ state: 'loading', progress: 0.6 });
     const stopped = list.reduce(state, { type: 'stop', id: 'file-1', message: 'Try again.' });
-    expect(stopped.items[0]).toMatchObject({ state: 'not-yet', message: 'Try again.' });
+    expect(stopped.items[0]).toMatchObject({ state: 'failed', message: 'Try again.' });
     expect(list.reduce(stopped, { type: 'progress', id: 'file-1', progress: 0.9 })).toBe(stopped);
     const again = list.reduce(stopped, { type: 'retry', id: 'file-1' });
     expect(again.items[0]).toMatchObject({ state: 'loading', progress: undefined, message: undefined });

@@ -419,7 +419,7 @@ export default function Example() {
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
@@ -430,9 +430,9 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `name` (zorunlu) | `string` |  | Dosyanın adı. |
 | `bytes` | `number` |  | Bayt. |
-| `state` (zorunlu) | `'loading' \| 'done' \| 'not-yet'` |  | Yükleniyor, bitti ya da henüz olmadı. |
+| `state` (zorunlu) | `'loading' \| 'done' \| 'failed'` |  | Yükleniyor, bitti ya da yüklenemedi. |
 | `progress` | `number` |  | 0 ile 1 arası. Bilinmiyorsa verilmez. |
-| `message` | `string` |  | Olmadıysa ne yapılacağı: "This file is over 10 MB. Pick a smaller one." |
+| `message` | `string` |  | Yüklenemediyse ne yapılacağı: "This file is over 10 MB. Pick a smaller one." |
 
 ### PickedFile
 
@@ -481,6 +481,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `file-upload.choose-text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `file-upload.choose-type.md` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `file-upload.choose-type.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
+| `file-upload.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
 | `file-upload.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
 | `file-upload.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `file-upload.drop-fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
@@ -489,7 +490,6 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `file-upload.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
 | `file-upload.gap` | 16 px | `space.sm` |
 | `file-upload.name` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `file-upload.not-yet-border` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `file-upload.padding.md` | 24 px | `space.md` |
 | `file-upload.padding.lg` | 32 px | `space.lg` |
 | `file-upload.place.md` | 48 px |  |
@@ -507,7 +507,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.focus` `fill.disabled` `line-width.control` `line-width.focus` `motion.fade` `motion.open` `motion.state` `offset.focus` `text.default` `text.soft` `type.body` `type.helper`
+Doğrudan okuduğu anlamsal değerler: `border.focus` `fill.disabled` `line-width.control` `line-width.focus` `motion.fade` `motion.open` `motion.state` `offset.focus` `text.danger` `text.default` `text.soft` `type.body` `type.helper`
 
 ## Yakın bileşenler
 

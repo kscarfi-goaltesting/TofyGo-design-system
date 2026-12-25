@@ -18,9 +18,13 @@
   display: grid;
   grid-template-columns: var(--_column) minmax(0, 1fr);
   column-gap: var(--ds-choice-gap);
-  place-items: center;
+  place-items: start center;
   color: var(--ds-text-default);
   font: var(--ds-type-helper);
+}
+
+.ds-checkbox__message:where([data-status='danger']) {
+  color: var(--ds-text-danger);
 }
 
 .ds-checkbox__text {

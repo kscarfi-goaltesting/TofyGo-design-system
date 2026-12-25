@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/progress-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/progress-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -171,7 +171,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Gizli ad** | `hideLabel` ile sayı çubuğun yanına geçer. Ekran okuyucu adı yine söyler. |
 | **Dar kap** | Çubuk kapla kısalır, sayı bölünmez. Adın ya da çubuğun yanında yer yoksa sayı alta iner. |
 | **Boş hâl** | Sıfırda çubuk boş görünür ve sayı yazar. Süresi bilinmeyen işte `value={null}` verilir. `max` henüz gelmediyse çubuk boş durur. |
-| **Hata hâli** | Çubuk hatayı göstermez, geldiği yerde durur. Nedenini yanındaki `Alert` söyler. |
+| **Hata hâli** | `status="danger"` ile çubuk geldiği yerde durur ve kırmızıya döner, `message` ne yapılacağını söyler. Yalnızca yetişkin ekranında. Çocuk ekranında çubuk yerinde kalır, nedenini `Alert` söyler. |
 
 ## Hareket
 
@@ -179,6 +179,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Değer artınca** | Çubuk sağa kayar. Kabı kıpırdamaz. | `motion.progress` |
 | **Dolunca** | Sayının yanında yeşil işaret oturur. | `motion.check` |
+| **İş durunca** | Çubuk yerinden oynamaz. Rengi değişir, altına cümlesi gelir. | `motion.state` |
 | **Süre bilinmiyorsa** | Parça gidip gelir. Azaltılmış harekette başta durur. | `motion.loading` |
 
 {% tabs %}
@@ -190,6 +191,16 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 /* Dolunca */
 .progress-bar__mark {
   animation: tg-settle var(--tg-motion-check) backwards;
+}
+
+/* İş durunca */
+.progress-bar__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.progress-bar[data-selected] .progress-bar__fill {
+  opacity: 1;
 }
 ```
 {% endcode %}
@@ -229,12 +240,20 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { ProgressBar, animate, settleFrom, useTokens } from '@tofygo/react-native';
+import { ProgressBar, animate, settleFrom, transition, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Dolunca
 <Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
+
+// İş durunca
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
+  ]}
+/>
 
 // Süre bilinmiyorsa
 <ProgressBar label="Loading" value={null} />
@@ -370,6 +389,8 @@ export default function Example() {
 | `hideLabel` | `boolean` |  | Ad görünmez, ekran okuyucu yine söyler. Sayı çubuğun yanına geçer. |
 | `max` | `number` | `100` | Hepsi kaç? Verilmezse 100. |
 | `valueLabel` | `string` |  | Yanındaki yazı. Verilmezse "6 / 10". Yüzde yalnızca `adult` ekranında yazılır. |
+| `status` | `'default' \| 'danger'` | `'default'` | `danger`: iş durdu. Çubuk kaldığı yerde kırmızıya döner. Yalnızca yetişkin ekranında. |
+| `message` | `string` |  | Çubuğun altındaki cümle: ne olduğu ve ne yapılacağı. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Çubuğun kalınlığı: 8, 12 ya da 20 px. |
 
 <details>
@@ -393,7 +414,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ProgressBar okur: 12 bileşen token'ı</summary>
+<summary>ProgressBar okur: 13 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -403,6 +424,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `progress.height.md` | 12 px |  |
 | `progress.height.lg` | 20 px |  |
 | `progress.radius` | 9999 px | `radius.full` |
+| `progress-bar.danger-fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
 | `progress-bar.gap` | 8 px | `space.xs` |
 | `progress-bar.label` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `progress-bar.least` | 64 px |  |
@@ -412,7 +434,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.loading` `motion.progress` `space.xs` `text.default` `text.soft`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.loading` `motion.progress` `space.xs` `text.danger` `text.default` `text.soft` `type.helper`
 
 ## Yakın bileşenler
 

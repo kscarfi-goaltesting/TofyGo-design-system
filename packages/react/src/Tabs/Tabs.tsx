@@ -6,6 +6,7 @@ import { useEffects } from '../AppProvider/context.ts';
 import { chain } from '../internal/chain.ts';
 import { cx } from '../internal/cx.ts';
 import { useEdges } from '../internal/edges.ts';
+import { usePill } from '../internal/pill.ts';
 import { usePress } from '../internal/press.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import { useMergedRef } from '../internal/refs.ts';
@@ -66,7 +67,7 @@ function Panel({ id, tab, entering, children }: { id: string; tab: string; enter
   );
 }
 
-export function Tabs({ label, tabs, value, defaultValue, onChange, size = 'md', testID, className, id, ref }: TabsProps) {
+export function Tabs({ label, tabs, value, defaultValue, onChange, size = 'md', shape, testID, className, id, ref }: TabsProps) {
   const root = useId();
   const effects = useEffects();
   const reduced = useReducedMotion();
@@ -93,7 +94,7 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, size = 'md', 
     select(tab.id);
   };
   return (
-    <div ref={ref} id={id} className={cx('ds-tabs', className)} data-size={size} data-testid={testID}>
+    <div ref={ref} id={id} className={cx('ds-tabs', usePill(shape), className)} data-size={size} data-testid={testID}>
       <div className="ds-tabs__bar">
         <div ref={view} className="ds-tabs__view" onScroll={edges.measure}>
           <div role="tablist" aria-label={label} className="ds-tabs__list" onKeyDown={roving.onKeyDown}>

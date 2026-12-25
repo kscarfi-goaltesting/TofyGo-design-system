@@ -1,5 +1,6 @@
 import { textareaSizes } from '@ds/core';
 import { Stack, Textarea } from '@ds/ui';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -35,6 +36,9 @@ export const Overview: Story = {
       <Textarea label="One row, then it grows" minRows={1} placeholder="I saw a…" />
       <Textarea label="Filled" description="Two sentences are enough." defaultValue={story} />
       <Textarea label="Not yet" status="not-yet" message="Add one more sentence." defaultValue="I saw a tower." />
+      <AdultOnly>
+        <Textarea label="Note to the class" status="danger" message="Write the note before you send it." />
+      </AdultOnly>
       <Textarea label="Correct" status="correct" message="Your story has two sentences." defaultValue={story} />
       <Textarea label="With a limit" optional maxLength={80} defaultValue="I saw a tall tower." />
       <Textarea label="Read only" readOnly defaultValue={story} />

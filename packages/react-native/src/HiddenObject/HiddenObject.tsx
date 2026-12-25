@@ -78,8 +78,8 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
   const { ring, mark } = token;
   const effects = useEffects();
   const [size, setSize] = useState({ width: 0, height: 0 });
-  /** Az önce bulunan nesne: cümlesi ve karakter o bitene kadar durur. */
-  const [cheer, setCheer] = useState<string | null>(null);
+  /** Karakter sevinirken cümle değişse de o hareketini bitirir. */
+  const [playing, setPlaying] = useState(false);
   const [trace, setTrace] = useState<{ key: number; x: number; y: number } | null>(null);
   const textOf = (object: string | null) => objects.find((item) => item.id === object)?.text ?? '';
   const game = useHiddenObjects({
@@ -87,12 +87,12 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
     onFound: (object) => {
       effects.sound('object-found');
       effects.haptic('correct');
-      setCheer(object);
+      setPlaying(true);
       onFound?.(object);
     },
     onDone,
   });
-  const { target, hinted, done } = game;
+  const { target, hinted, done, cheer } = game;
 
   const sizes = { ...size, touch: t.size.touch, edge: mark.offset };
   // Yer parmağın değdiği andan alınır: `onPress` olayı onu her platformda taşımaz.
@@ -180,7 +180,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
           </Animated.Text>
           {!done && <Text style={[token.remaining, { color: token.text }]}>{messages.remaining(game.remaining)}</Text>}
         </View>
-        {hasCharacter && (cheer !== null || done) && <CharacterStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setCheer(null)} />}
+        {hasCharacter && (playing || cheer !== null || done) && <CharacterStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setPlaying(false)} />}
       </View>
       <View role="list" aria-label={messages.list} style={[styles.list, { gap: token.item.gap }]}>
         {objects.map((object) => {

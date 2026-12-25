@@ -2,7 +2,7 @@ import { gameCardSizes } from '@ds/core';
 import { FlashcardsIcon } from '@ds/icons';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
-import { emblemHits, emblemParts } from '../../test/emblem.ts';
+import { emblemHits, expectEmblem } from '../../test/emblem.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { GameCard } from './GameCard.tsx';
 
@@ -86,9 +86,7 @@ describe('GameCard', () => {
           expect({ size, width, hits: emblemHits(container, '.ds-game-card__title, .ds-game-card__description') }).toEqual({ size, width, hits: [] });
           if (size === 'md' && width === 163 && title === 'Flashcards') {
             const card = container.querySelector('.ds-game-card')!.getBoundingClientRect();
-            const parts = emblemParts(container);
-            expect(parts.length).toBeGreaterThan(1);
-            for (const part of parts) expect(part.bottom).toBeLessThan(card.top + card.height / 2);
+            for (const part of expectEmblem(container)) expect(part.bottom).toBeLessThan(card.top + card.height / 2);
           }
           await unmount();
         }

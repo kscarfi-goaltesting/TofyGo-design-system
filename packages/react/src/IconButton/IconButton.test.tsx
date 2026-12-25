@@ -29,7 +29,7 @@ describe('IconButton', () => {
   it('erişilebilirlik sorunu yok', async () => {
     const { container } = await render(
       <>
-        <IconButton icon={ListenIcon} label="Listen" variant="primary" round size="xl" />
+        <IconButton icon={ListenIcon} label="Listen" variant="primary" shape="pill" size="xl" />
         <IconButton icon={ListenIcon} label="Loading" loading />
         <IconButton icon={ListenIcon} label="Disabled" disabled />
       </>,

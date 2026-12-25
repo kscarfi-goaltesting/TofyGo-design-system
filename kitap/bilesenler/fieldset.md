@@ -265,7 +265,7 @@ export default function Example({ onSave }: { onSave?: () => Promise<void> }) {
 | `legend` (zorunlu) | `string` |  | Grubun adı. Her alandan önce okunur. |
 | `children` (zorunlu) | `ReactNode` |  | Birlikte cevaplanan alanlar. |
 | `description` | `string` |  | Grubun adının altındaki açıklama. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Sonuç. Düzeltilecek bir şey varsa yetişkinde `danger`, çocukta `not-yet`: ikon ve cümleyle birlikte görünür. |
 | `message` | `string` |  | Sonucun cümlesi: ne olduğunu ve ne yapılacağını söyler. |
 | `disabled` | `boolean` |  | İçindeki bütün alanları kapatır. |
 

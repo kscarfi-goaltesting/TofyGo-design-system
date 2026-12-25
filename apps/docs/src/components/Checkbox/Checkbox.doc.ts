@@ -29,7 +29,7 @@ export default {
     { topic: 'Geniş kap', text: 'Yazı en çok 680 px yer kaplar. Satır geniş ekranda uzayıp gitmez.' },
     { topic: 'Yarım işaret', text: '`indeterminate` verilince onay yerine çizgi durur: listenin bir kısmı seçilidir. Dokununca `onChange(true)` gelir, çizgiyi ekran kaldırır.' },
     { topic: 'Gizli ad', text: '`hideLabel` adı ekrandan kaldırır, ekran okuyucu yine okur. Tablo satırındaki kutu böyledir.' },
-    { topic: 'Hata hâli', text: '`status="not-yet"` ile kutunun kenarı ve `message` birlikte gelir. İkonu kutunun, cümlesi adın hizasındadır.' },
+    { topic: 'Hata hâli', text: 'Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kutunun kenarı ve `message` birlikte gelir. İkonu kutunun, cümlesi adın hizasındadır.' },
     { topic: 'Kapalıyken', text: 'Yazı okunur kalır. Web’de Tab kapalı kutuyu atlar, native’de ekran okuyucu onu kapalı diye okur.' },
     { topic: 'Boy', text: 'Verilmezse `md`. Kutu 24, 28 ya da 32 px olur.' },
     { topic: 'Dar kap', text: 'Yazı kalan yere sarılır, kutu ezilmez.' },

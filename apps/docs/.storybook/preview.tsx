@@ -21,8 +21,8 @@ function applyToPage({ sight, text }: { sight?: string; text?: string }): void {
 }
 
 const preview: Preview = {
-  // Belge sayfaları yalnızca varsayılan markanın derlemesindedir.
-  tags: __BRANDS__[0]?.id === __BRAND__ ? ['autodocs'] : [],
+  // Storybook bu satırı çalıştırmadan okur: koşul yazılırsa bütün belge sayfaları sessizce kaybolur. Öbür markalar `main.ts` içinde ayrılır.
+  tags: ['autodocs'],
   argTypesEnhancers: [argTypesFromApi as NonNullable<Preview['argTypesEnhancers']>[number]],
   globalTypes: {
     brand: {

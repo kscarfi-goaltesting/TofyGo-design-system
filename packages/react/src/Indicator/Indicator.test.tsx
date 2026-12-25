@@ -59,7 +59,7 @@ describe('Indicator', () => {
       for (const button of ['sm', 'md', 'lg', 'xl'] as const) {
         const { container, unmount } = await render(
           <Indicator label="New stamp" size={size}>
-            <IconButton icon={PassportIcon} label="Passport" variant="primary" round size={button} />
+            <IconButton icon={PassportIcon} label="Passport" variant="primary" shape="pill" size={button} />
           </Indicator>,
         );
         const circle = container.querySelector('button')!;

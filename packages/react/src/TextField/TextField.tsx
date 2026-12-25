@@ -20,7 +20,7 @@ export function TextField({ defaultValue = '', kind = 'text', autoComplete, icon
   const { ids, aria } = useField({ ...field, id }, { suffix: Boolean(suffix), extra: left !== undefined });
   return (
     <FieldShell {...field} ids={ids} className={className} aside={<CharactersLeft id={ids.extra} left={left} />}>
-      <FieldBox size={size} status={field.status} disabled={disabled} readOnly={field.readOnly}>
+      <FieldBox size={size} shape={field.shape} status={field.status} disabled={disabled} readOnly={field.readOnly}>
         {icon && <Icon icon={icon} tone="soft" />}
         <input
           {...kinds[kind]}

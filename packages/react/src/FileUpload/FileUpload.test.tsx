@@ -18,7 +18,7 @@ const drop = (container: Element, files: File[]) => {
 const items: UploadItem[] = [
   { id: 'a', name: 'grade-3.csv', bytes: 2048, state: 'done' },
   { id: 'b', name: 'grade-4.csv', bytes: 4096, state: 'loading', progress: 0.5 },
-  { id: 'c', name: 'grade-5.csv', bytes: 4096, state: 'not-yet' },
+  { id: 'c', name: 'grade-5.csv', bytes: 4096, state: 'failed' },
 ];
 
 describe('FileUpload', () => {

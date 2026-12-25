@@ -24,7 +24,7 @@ describe('TextField', () => {
   });
 
   it('etiketi, açıklaması ve sonucu alana bağlıdır', async () => {
-    const { getByLabelText } = await render(<TextField label="Email" description="One report a week." status="not-yet" message="Add the part after the @ sign." />, { audience: 'adult' });
+    const { getByLabelText } = await render(<TextField label="Email" description="One report a week." status="danger" message="Add the part after the @ sign." />, { audience: 'adult' });
     const field = getByLabelText('Email');
     await expect.element(field).toHaveAccessibleDescription('One report a week. Add the part after the @ sign.');
     await expect.element(field).toHaveAttribute('aria-invalid', 'true');

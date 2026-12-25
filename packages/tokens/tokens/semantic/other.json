@@ -94,6 +94,13 @@
       "$description": "Dolmamış parça bekler"
     }
   },
+  "pill": {
+    "room": {
+      "$type": "number",
+      "$value": 0.125,
+      "$description": "Hap biçimde iki yana eklenen pay, kontrol boyunun oranı: yuvarlak uç yazıya yaklaşmaz"
+    }
+  },
   "sound": {
     "$type": "number",
     "$description": "Ses düzeyi, LUFS. Varsayılan kapalıdır, İngilizce kelime çalarken efekt çalmaz.",

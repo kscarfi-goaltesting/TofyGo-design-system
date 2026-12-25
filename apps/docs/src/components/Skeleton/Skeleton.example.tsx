@@ -15,7 +15,7 @@ export default function Example({ books }: { books?: Book[] }) {
             ))}
           </List>
         ) : (
-          <Skeleton shape="row" count={3} label="Loading books" />
+          <Skeleton kind="row" count={3} label="Loading books" />
         )}
       </Stack>
     </Card>

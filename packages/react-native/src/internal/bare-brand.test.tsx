@@ -99,18 +99,16 @@ describe('Maskotu olmayan marka', () => {
     expect(getByText('two')).toBeVisible();
   });
 
-  // Bilinen hata: cümle karakterin hareketi bitince değişir, karakter yoksa hiç değişmez. HiddenObject düzelince `failing` kalkar.
-  it.failing('HiddenObject bulunanı söyler, sonra sıradaki nesneyi sorar', async () => {
+  it('HiddenObject bulunanı söyler, sonra sıradaki nesneyi sorar', async () => {
     const user = userEvent.setup();
     const objects = [
       { id: 'cup', text: 'cup', x: 0.1, y: 0.1, width: 0.2, height: 0.2 },
       { id: 'boat', text: 'boat', x: 0.6, y: 0.6, width: 0.2, height: 0.2 },
     ];
-    const { getByRole, getByText, queryByText } = await render(<T.HiddenObject label="Find the objects" scene="istanbul" alt="A ferry." objects={objects} />);
+    const { getByRole, getByText } = await render(<T.HiddenObject label="Find the objects" scene="istanbul" alt="A ferry." objects={objects} />);
     await user.press(getByRole('button', { name: 'cup' }));
     await user.press(getByRole('button', { name: 'Look here for the cup.' }));
-    // İlk cümle gelmediyse sebep başkadır: test burada biter ve `failing` yüzünden düşer.
-    if (!queryByText('You found the cup.')) return;
+    expect(getByText('You found the cup.')).toBeOnTheScreen();
     const from = performance.now();
     await waitFor(() => expect(getByText('Find the boat.')).toBeOnTheScreen(), { timeout: 2500 });
     // Çocuk cümleyi okuyabilmeli.

@@ -13,7 +13,8 @@ export function ActionBar({ children, secondary, sticky = true, testID, style, r
   const t = useTokens();
   const token = t.actionBar;
   const insets = use(SafeAreaInsetsContext);
-  const { reached, onLayout } = useContainer();
+  const [left, right] = [Math.max(token.padding, insets?.left ?? 0), Math.max(token.padding, insets?.right ?? 0)];
+  const { reached, onLayout } = useContainer(left + right);
   const wide = reached.includes('md');
   return (
     <View
@@ -24,8 +25,8 @@ export function ActionBar({ children, secondary, sticky = true, testID, style, r
         {
           paddingTop: token.padding,
           paddingBottom: Math.max(token.padding, insets?.bottom ?? 0),
-          paddingLeft: Math.max(token.padding, insets?.left ?? 0),
-          paddingRight: Math.max(token.padding, insets?.right ?? 0),
+          paddingLeft: left,
+          paddingRight: right,
         },
         sticky && { borderTopWidth: t.lineWidth.divider, borderTopColor: token.border, backgroundColor: token.fill },
         style,

@@ -356,7 +356,7 @@ Look:
 
 - No gradient, shadow, glow, glass, blur, outlined drawing or puffy button. Show height with surface color.
 - No raw color, size, duration, easing or font. Everything comes from tokens.
-- No red. A miss is `not-yet`; deleting is `danger`. The coral tone is not an error color.
+- Red is `danger` and only adults see it: deleting, a failed save, an invalid field. Always with an icon and words, at most one filled red button on a screen, and the button names what it deletes ("Delete class 4B"). A child's miss is `not-yet`, in yellow. The coral tone is not an error color.
 - White text only on passport purple and night train. Never on green or yellow.
 - At most one bright yellow area and one primary button on a screen.
 - Do not redraw or recolor Tofy, the logo, stamps or scenes.
@@ -399,6 +399,7 @@ export { recommended as default } from '@tofygo/lint/stylelint';
 | `no-forbidden-copy` | Words children never read, spelling of the name, long dash, emoji, long sentences |
 | `no-deep-import` | Importing a file inside a package |
 | `one-primary-button` | Two primary buttons on one screen |
+| `danger-button` | A red button that has no icon, does not name what it deletes, or is the second one on a screen |
 | `prefer-component` | Bare HTML or React Native parts that have a TofyGo component (warning) |
 
 If no token fits, write the reason on the same line or the line above: `// token-dışı: width of the map drawing`. An empty reason does not count. Shadows and gradients have no such exception in an app.
@@ -481,7 +482,7 @@ Fills:
 | `fill.not-yet.default` | `#ffd966` | `#ffd966` | Not yet; at most one area on a screen |
 | `fill.not-yet.subtle` | `#ffecb3` | `#ffecb3` | Background of the not-yet option |
 | `fill.info.default` | `#8350da` | `#b596e9` | Information |
-| `fill.danger.default` | `#3a2462` | `#f7f5ff` | Delete; adult screens only, with a trash icon and a verb |
+| `fill.danger.default` | `#c62838` | `#ff8e93` | Delete; adult screens only, with a trash icon and a verb |
 | `fill.disabled` | `#efe8fb` | `#3a2462` | Disabled control |
 | `fill.progress.full` | `#8350da` | `#b596e9` | Filled bar, switch that is on, filled finger |
 | `fill.progress.empty` | `#d7cbf7` | `#5b4386` | Empty part of a bar, switch that is off, empty finger |
@@ -521,7 +522,7 @@ Brand surfaces, used through `<Surface tone="…">` and `<SafeAreaScreen tone="�
 | `accent` | `#ffd966` | `#ffd966` | The one highlighted area; parts inside it use light mode |
 
 - White text stands only on passport purple and night train. On green and yellow the text is dark.
-- There is no red and no gray or black. A miss is `not-yet`, deleting is `danger`.
+- There is no gray or black. Red is `danger` and only adults see it: deleting and errors, always with an icon and words. A child's miss is `not-yet`, in yellow.
 - Coral is decoration. It never means an error.
 - Bright yellow (`fill.not-yet.default`, `fill.accent.default`, the `accent` tone) fills at most one area on a screen.
 - Color never carries meaning alone. A state has an icon or a shape, a word and a color.
@@ -1047,7 +1048,7 @@ Related: IconButton, Indicator, Badge, Logo
 | --- | --- | --- | --- |
 | icon (required) | `IconData` |  | İkonun kendisi: `import { ListenIcon } from '@tofygo/icons'`. Yalnızca kullandığın ikon indirilir. |
 | size | `'sm' \| 'md' \| 'lg'` | `'sm'` | 24, 32 ya da 48 px. 24'ten küçük ikon yoktur. |
-| tone | `'default' \| 'soft' \| 'primary' \| 'correct' \| 'not-yet' \| 'info' \| 'reward' \| 'inherit'` | `'default'` | `inherit` yanındaki yazının rengini alır. |
+| tone | `'default' \| 'soft' \| 'primary' \| 'correct' \| 'not-yet' \| 'danger' \| 'info' \| 'reward' \| 'inherit'` | `'default'` | `inherit` yanındaki yazının rengini alır. |
 | label | `string` |  | İkon tek başına anlam taşıyorsa adı. Verilmezse ikon süstür ve ekran okuyucu onu atlar. |
 | playing | `boolean` | `false` | Sürerken ikonun kendi hareketi döner. Örnek: ses çalarken dinleme dalgası. |
 | playKey | `string \| number` |  | Her değiştiğinde ikonun hareketi bir kez oynar, en çok 420 ms. |
@@ -1843,7 +1844,7 @@ Also takes: testID, className, id, ref, style.
 - Koyu mod: Durum zemini koyu kalır. Yeşil ve sarı, kenarda ve ikonda görünür.
 - Aynı sarı: `accent` ile `not-yet` aynı sarıdır. Soru ekranında sarı "henüz değil" demektir, orada `accent` kullanılmaz.
 - Boş hâl: Yoktur: söyleyecek bir durum yoksa etiket konmaz.
-- Hata hâli: Etiket hatayı kendisi anlatmaz. `not-yet` tonu ikon ve kelimeyle gelir, renk tek başına kalmaz.
+- Hata hâli: Etiket hatayı kendisi anlatmaz. Çocukta `not-yet`, yetişkinde `danger` tonu ikon ve kelimeyle gelir, renk tek başına kalmaz.
 
 ### Writing
 
@@ -2986,6 +2987,7 @@ Related: IconButton, Link, ActionBar, AnswerOption
 | loadingLabel | `string` |  | Sürerken okunan yazı. Verilmezse butonun kendi yazısı kalır. |
 | disabled | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
 | fullWidth | `boolean` |  | Kabın bütün genişliğini kaplar. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | type | `'button' \| 'submit' \| 'reset'` |  | Formu gönderen buton için `submit`. React only. |
 
 Also takes: testID, accessibilityLabel, className, id, ref, style.
@@ -3122,13 +3124,13 @@ Related: Button, AudioButton, Tooltip, DropdownMenu
 | onPress | `() => void` |  | Basılınca çalışır. |
 | variant | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'danger'` | `'quiet'` | Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. |
 | size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `child 'lg', adult 'md'` | Yükseklik ve genişlik: 32, 40, 48, 56, 64 px. Dokunma alanı her boyda en az 48 px'tir. |
-| round | `boolean` |  | Köşe yerine tam yuvarlak. |
 | selected | `boolean` |  | Verilirse buton açılıp kapanan bir seçim olur. |
 | selectedIcon | `IconData` |  | Seçiliyken görünen ikon. Seçim yalnızca renkle anlatılmaz. |
 | playing | `boolean` |  | Sürerken ikonun kendi hareketi döner. |
 | loading | `boolean` |  | İş sürerken `true`. İkonun yerinde bekleme işareti durur, buton basılmaz. |
 | sound | `'tap' \| 'back'` |  | Dokununca çalan efekt. Bir önceki ekrana dönen butonda `back`. |
 | disabled | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | type | `'button' \| 'submit' \| 'reset'` |  | Formu gönderen buton için `submit`. React only. |
 
 Also takes: testID, className, id, ref, style.
@@ -3237,6 +3239,8 @@ Related: Button, ListItem, NavigationBar, ParentGate
 | children (required) | `TextContent` |  | Nereye gittiğini söyler: "Privacy notice". "Click here" yazılmaz. |
 | href | `string` |  | Web'de adres. |
 | onPress | `() => void` |  | Uygulama içi geçiş. Web'de `href` ile birlikte verilirse sayfa yenilenmez. |
+| tone | `'default' \| 'danger'` | `'default'` | `danger` geri alınamayan işe götürür: ikonuyla durur, ne silineceğini söyler. Yalnızca yetişkin ekranında. |
+| icon | `IconData` |  | Yazının önündeki ikon. |
 | external | `boolean` | `isOutside(href)` | Uygulamanın dışına çıkar: ok ikonu ve ekran okuyucuya bilgi eklenir. Yalnızca ParentGate arkasında. Adult screens only. |
 | standalone | `boolean` |  | Cümlenin içinde değil, tek başına durur: 48 px dokunma alanı alır. |
 
@@ -3261,6 +3265,7 @@ Also takes: testID, accessibilityLabel, className, id, ref, style.
 - Dar kap: Cümleyle birlikte alt satıra iner. `standalone` bağlantı da kabından taşmaz.
 - Uzun metin: İki satıra bölünür, alt çizgi iki satırda da sürer.
 - Boş hâl: Yoktur: bağlantının yazısı gideceği yeri söyler. Yazısız bağlantı olmaz.
+- Silme sayfası: `tone="danger"` silme sayfasına götüren bağlantıdır, başında ikonuyla gelir. Silmenin kendisi orada butonla yapılır. Yalnızca yetişkin ekranında durur.
 - Hata hâli: Bağlantı hatayı göstermez. Açılmayan sayfanın nedenini gidilen ekran söyler.
 
 ### Writing
@@ -3864,10 +3869,11 @@ Related: Textarea, PasswordField, SearchField, Fieldset
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | message | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
@@ -3885,7 +3891,7 @@ Also takes: testID, className, id, ref.
 - Dar kap: Kabının genişliğini doldurur. Uzun etiket ikinci satıra iner.
 - Uzun yazı: Kutu uzamaz, yazı içinde kayar. Uzun metin için Textarea vardır.
 - Sınır: `maxLength` verilince kalan harf sayısı altta yazar. Alan dolunca ekran okuyucu bunu bir kez söyler.
-- Hata hâli: `status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Kutu kıpırdamaz, yazı silinmez.
+- Hata hâli: `status="danger"` ile kırmızı kenar, ikon ve `message` birlikte gelir. Çocuk ekranında aynı işi sarı `not-yet` görür. Kutu kıpırdamaz, yazı silinmez.
 - Kapalı ve salt okunur: Salt okunur yazı seçilip kopyalanır. Kapalı alan seçilmez.
 - Form sıfırlanınca: Web’de alan ilk yazısına döner. Bunu `name` alan bütün alanlar yapar. Dışarıdan yönetilen alan ilk değerini `onChange` ile ister.
 - Uyarı zamanı: `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.
@@ -3929,7 +3935,7 @@ export default function Example() {
         value={name}
         onChange={setName}
         onSubmit={() => setAsked(true)}
-        status={missing ? 'not-yet' : undefined}
+        status={missing ? 'danger' : undefined}
         message={missing ? 'Write a name first, like Class 4B.' : undefined}
       />
       <Button onPress={() => setAsked(true)}>Save</Button>
@@ -3957,7 +3963,7 @@ export default function Example() {
         value={name}
         onChange={setName}
         onSubmit={() => setAsked(true)}
-        status={missing ? 'not-yet' : undefined}
+        status={missing ? 'danger' : undefined}
         message={missing ? 'Write a name first, like Class 4B.' : undefined}
       />
       <Button onPress={() => setAsked(true)}>Save</Button>
@@ -4006,7 +4012,7 @@ Related: TextField, SpellRow, AnswerGroup
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | message | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
@@ -4033,7 +4039,7 @@ Also takes: testID, className, id, ref.
 - Uyarı zamanı: `onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.
 - Dar kap: Kabının genişliğini doldurur. Satırlar daha çabuk dolar, kutu birlikte uzar.
 - Boş hâl: `minRows` kadar satır açık durur. `placeholder` örnek gösterir, yazınca kaybolur.
-- Hata hâli: `status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez.
+- Hata hâli: Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez.
 
 ### Writing
 
@@ -4170,6 +4176,7 @@ Related: TextField, Combobox, ListItem, EmptyState
 | emptyMessage | `string` |  | Sonuç yokken bir sonraki adım: "No match. Try the first name." |
 | size | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | disabled | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
@@ -4304,10 +4311,11 @@ Related: Slider, NumberPad, TextField, SegmentedControl
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | message | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
@@ -4406,7 +4414,7 @@ Related: CheckboxGroup, Switch, RadioGroup, Fieldset
 | defaultChecked | `boolean` | `false` | İlk hâli işaretli olsun mu? |
 | onChange | `(checked: boolean) => void` |  | İşaretlenince `true`, kaldırılınca `false` ile çalışır. |
 | indeterminate | `boolean` | `false` | Alt seçeneklerin bir kısmı işaretli. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Sonuç. Düzeltilecek bir şey varsa yetişkinde `danger`, çocukta `not-yet`: ikon ve cümleyle birlikte görünür. |
 | message | `string` |  | Sonucun cümlesi: ne olduğunu ve ne yapılacağını söyler. |
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | disabled | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
@@ -4431,7 +4439,7 @@ Also takes: testID, className, id, ref, style.
 - Geniş kap: Yazı en çok 680 px yer kaplar. Satır geniş ekranda uzayıp gitmez.
 - Yarım işaret: `indeterminate` verilince onay yerine çizgi durur: listenin bir kısmı seçilidir. Dokununca `onChange(true)` gelir, çizgiyi ekran kaldırır.
 - Gizli ad: `hideLabel` adı ekrandan kaldırır, ekran okuyucu yine okur. Tablo satırındaki kutu böyledir.
-- Hata hâli: `status="not-yet"` ile kutunun kenarı ve `message` birlikte gelir. İkonu kutunun, cümlesi adın hizasındadır.
+- Hata hâli: Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kutunun kenarı ve `message` birlikte gelir. İkonu kutunun, cümlesi adın hizasındadır.
 - Kapalıyken: Yazı okunur kalır. Web’de Tab kapalı kutuyu atlar, native’de ekran okuyucu onu kapalı diye okur.
 - Boy: Verilmezse `md`. Kutu 24, 28 ya da 32 px olur.
 - Dar kap: Yazı kalan yere sarılır, kutu ezilmez.
@@ -4477,7 +4485,7 @@ export default function Example() {
   return (
     <Stack gap="md">
       <Stack gap="xs">
-        <Checkbox label="I agree to the terms" checked={agreed} onChange={setAgreed} status={missing ? 'not-yet' : 'default'} message={missing ? 'Tick this box to go on.' : undefined} />
+        <Checkbox label="I agree to the terms" checked={agreed} onChange={setAgreed} status={missing ? 'danger' : 'default'} message={missing ? 'Tick this box to go on.' : undefined} />
         <Checkbox label="Email me a weekly report" description="One short email every Sunday." checked={report} onChange={setReport} />
       </Stack>
       <Button onPress={() => setTried(true)} fullWidth>
@@ -4503,7 +4511,7 @@ export default function Example() {
   return (
     <Stack gap="md">
       <Stack gap="xs">
-        <Checkbox label="I agree to the terms" checked={agreed} onChange={setAgreed} status={missing ? 'not-yet' : 'default'} message={missing ? 'Tick this box to go on.' : undefined} />
+        <Checkbox label="I agree to the terms" checked={agreed} onChange={setAgreed} status={missing ? 'danger' : 'default'} message={missing ? 'Tick this box to go on.' : undefined} />
         <Checkbox label="Email me a weekly report" description="One short email every Sunday." checked={report} onChange={setReport} />
       </Stack>
       <Button onPress={() => setTried(true)} fullWidth>
@@ -4550,7 +4558,7 @@ Related: Checkbox, RadioGroup, Chip, Fieldset
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | message | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
@@ -4581,7 +4589,7 @@ Also takes: testID, className, id, ref, style.
 - Sıra: `onChange` seçilenleri dokunma sırasıyla değil, listenin sırasıyla verir.
 - Listede olmayan seçim: Süzülen ya da henüz gelmeyen seçenek seçili kalır. `onChange` ve form onu listeden önce verir.
 - Dar kap: Yatay dizi sığarsa tek satırdır, sığmazsa hepsi alt alta iner. Bir satırda iki, altında bir seçenek kalmaz.
-- Hata hâli: `message` grubun altına gelir. `not-yet` seçimin tamamını çerçeveler, `correct` yalnızca seçilenleri yeşile boyar.
+- Hata hâli: `message` grubun altına gelir. `not-yet` ve `danger` seçimin tamamını çerçeveler, `correct` yalnızca seçilenleri yeşile boyar.
 - Salt okunur: Seçim görünür ve okunur, dokunuş değiştirmez.
 - Uzun metin: Seçeneğin adı alt satıra iner. Kutu ilk satırın hizasında kalır.
 - Boş hâl: Hiçbir kutu seçili olmayabilir, `onChange` boş liste verir. Seçenek yoksa grup konmaz.
@@ -4703,7 +4711,7 @@ Related: CheckboxGroup, SegmentedControl, Select, AnswerGroup
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | message | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
@@ -4738,7 +4746,7 @@ Also takes: testID, className, id, ref, style.
 - Boş hâl: `value={null}` hiçbirini seçmez. Seçildikten sonra kişi boşaltamaz.
 - Dar kap: Yatay dizi sığarsa tek satırdır, sığmazsa hepsi alt alta iner. Bir satırda iki, altında bir seçenek kalmaz.
 - Uzun metin: Alt satıra iner. Yuvarlak ilk satırın hizasında kalır.
-- Hata hâli: `message` grubun altına gelir. `not-yet` seçimin tamamını çerçeveler, `correct` yalnızca seçileni yeşile boyar. Seçim silinmez.
+- Hata hâli: `message` grubun altına gelir. `not-yet` ve `danger` seçimin tamamını çerçeveler, `correct` yalnızca seçileni yeşile boyar. Seçim silinmez.
 
 ### Writing
 
@@ -5060,6 +5068,7 @@ Related: RadioGroup, Select, Tabs, Chip
 | size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | fullWidth | `boolean` |  | Kabın bütün genişliğini kaplar, parçalar eşit olur. |
 | disabled | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
@@ -5199,10 +5208,11 @@ Related: Combobox, RadioGroup, SegmentedControl, DropdownMenu
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | message | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
@@ -5237,7 +5247,7 @@ Also takes: testID, className, id, ref, style.
 - Salt okunur: Değer bir yazı olur: seçilir ve kopyalanır. Ok kalkar, liste açılmaz.
 - Geri alma: Seçim boşaltılamaz. Boş kalabilecekse "No class" gibi bir seçenek ekle.
 - Boş hâl: Seçim yokken `placeholder` görünür, verilmezse “Pick one” yazar. Seçenek yoksa alan konmaz.
-- Hata hâli: `status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez.
+- Hata hâli: Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez.
 
 ### Writing
 
@@ -5356,10 +5366,11 @@ Related: Select, SearchField, TagInput, TextField
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | message | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
@@ -5396,7 +5407,7 @@ Also takes: testID, className, id, ref, style.
 - Dar pencere: Web’de liste alanın yanında kalır, yazılan yazı görünür. Native’de alttan bir panel gelir, arama panelin içindedir.
 - Uzun metin: Listedeki uzun ad alt satıra iner. Alanda tek satırda kalır ve yazdıkça kayar.
 - Boş hâl: Eşleşme yoksa “No match. Try fewer letters.” yazar ve okunur. Cümleyi `emptyMessage` değiştirir.
-- Hata hâli: `status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez.
+- Hata hâli: `status="danger"` ile kırmızı kenar, ikon ve `message` birlikte gelir. Çocuk ekranında aynı işi sarı `not-yet` görür. Seçim silinmez.
 
 ### Writing
 
@@ -5675,10 +5686,11 @@ Related: Calendar, TimePicker, TextField, NumberInput
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | message | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
@@ -5825,7 +5837,7 @@ Related: TextField, CheckboxGroup, RadioGroup, Card
 | legend (required) | `string` |  | Grubun adı. Her alandan önce okunur. |
 | children (required) | `ReactNode` |  | Birlikte cevaplanan alanlar. |
 | description | `string` |  | Grubun adının altındaki açıklama. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Sonuç. Düzeltilecek bir şey varsa yetişkinde `danger`, çocukta `not-yet`: ikon ve cümleyle birlikte görünür. |
 | message | `string` |  | Sonucun cümlesi: ne olduğunu ve ne yapılacağını söyler. |
 | disabled | `boolean` |  | İçindeki bütün alanları kapatır. |
 
@@ -5955,7 +5967,7 @@ Related: ProgressBar, TextField, Textarea, Alert
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | message | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
@@ -5966,9 +5978,9 @@ Related: ProgressBar, TextField, Textarea, Alert
 | --- | --- | --- | --- |
 | name (required) | `string` |  | Dosyanın adı. |
 | bytes | `number` |  | Bayt. |
-| state (required) | `'loading' \| 'done' \| 'not-yet'` |  | Yükleniyor, bitti ya da henüz olmadı. |
+| state (required) | `'loading' \| 'done' \| 'failed'` |  | Yükleniyor, bitti ya da yüklenemedi. |
 | progress | `number` |  | 0 ile 1 arası. Bilinmiyorsa verilmez. |
-| message | `string` |  | Olmadıysa ne yapılacağı: "This file is over 10 MB. Pick a smaller one." |
+| message | `string` |  | Yüklenemediyse ne yapılacağı: "This file is over 10 MB. Pick a smaller one." |
 
 #### PickedFile
 
@@ -6121,10 +6133,11 @@ Related: TextField, PinInput, Fieldset
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | message | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
@@ -6146,7 +6159,7 @@ Also takes: testID, className, id, ref.
 - Dar kap: Kabının genişliğini doldurur. Göster butonu sonda kalır, kurallar alt alta iner.
 - Uzun metin: Şifre tek satırda kalır, yazdıkça kayar. Göster butonu hep görünür.
 - Boş hâl: Kurallar yazmadan önce de görünür, hiçbiri işaretli değildir.
-- Hata hâli: `status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez.
+- Hata hâli: `status="danger"` ile kırmızı kenar, ikon ve `message` birlikte gelir. Yazılan silinmez.
 
 ### Writing
 
@@ -6254,10 +6267,11 @@ Related: TextField, PasswordField, NumberPad, ParentGate
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | message | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
@@ -6279,7 +6293,7 @@ Also takes: testID, className, id, ref.
 - Mesajla gelen kod: Telefon onu yalnızca yetişkin ekranında önerir.
 - Uzun metin: Yoktur: uzunluğu `length` belirler, fazlası yazılmaz. Etiket ve mesaj alt satıra iner.
 - Boş hâl: Bütün kutular boş çizilir, sıradaki kutu odağı gösterir.
-- Hata hâli: `status="not-yet"` ile kutuların kenarı ve `message` gelir. Kod silinmez, kişi düzeltir.
+- Hata hâli: Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kutuların kenarı ve `message` gelir. Kod silinmez, kişi düzeltir.
 
 ### Writing
 
@@ -6382,10 +6396,11 @@ Related: DatePicker, NumberInput, Select, Switch
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | message | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
 | required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
@@ -6510,7 +6525,7 @@ Related: Chip, Combobox, CheckboxGroup, TextField
 | hideLabel | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | description | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | message | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| status | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| status | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | optional | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | disabled | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
@@ -7433,6 +7448,7 @@ Related: SegmentedControl, NavigationBar, Accordion, Stepper
 | defaultValue | `string` |  | İlk açılan sekme. Verilmezse birincisi. |
 | onChange | `(id: string) => void` |  | Sekme değişince kimliğiyle çalışır. |
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 
 #### TabItem
 
@@ -7682,6 +7698,7 @@ Related: Table, Tabs, Stepper, Carousel
 | onChange (required) | `(page: number) => void` |  | Sayfa değişince numarasıyla çalışır. |
 | size | `'xs' \| 'sm' \| 'md'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | disabled | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -8727,7 +8744,7 @@ export default function Example() {
           { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast('Rename') },
           { id: 'send', label: 'Send to parents', icon: SendIcon, onPress: () => setLast('Send to parents') },
           { id: 'names', label: 'Show names', selected: names, onPress: () => setNames(!names) },
-          { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setLast('Delete') },
+          { id: 'delete', label: 'Delete this report', icon: TrashIcon, tone: 'danger', onPress: () => setLast('Delete this report') },
         ]}
       />
       <Text tone="soft">Last action: {last}</Text>
@@ -8759,7 +8776,7 @@ export default function Example() {
           { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast('Rename') },
           { id: 'send', label: 'Send to parents', icon: SendIcon, onPress: () => setLast('Send to parents') },
           { id: 'names', label: 'Show names', selected: names, onPress: () => setNames(!names) },
-          { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setLast('Delete') },
+          { id: 'delete', label: 'Delete this report', icon: TrashIcon, tone: 'danger', onPress: () => setLast('Delete this report') },
         ]}
       />
       <Text tone="soft">Last action: {last}</Text>
@@ -8909,7 +8926,7 @@ Related: Alert, Banner, Dialog, FeedbackBar
 | title (required) | `string` |  | Ne olduğu, bir cümle: "Report saved". |
 | onClose | `() => void` |  | Kapatma butonuna basılınca. |
 | description | `string` |  | İkinci cümle: ne yapılacağı. |
-| tone | `'info' \| 'correct' \| 'not-yet' \| 'neutral'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| tone | `'info' \| 'correct' \| 'not-yet' \| 'danger' \| 'neutral'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
 | icon | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
 | action | `{ label: string; onPress: () => void }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
 
@@ -8983,7 +9000,7 @@ Haber gösterirken verilebilecekler.
 | --- | --- | --- | --- |
 | title (required) | `string` |  | Ne olduğu, bir cümle: "Report saved". |
 | description | `string` |  | İkinci cümle: ne yapılacağı. |
-| tone | `'info' \| 'correct' \| 'not-yet' \| 'neutral'` |  | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| tone | `'info' \| 'correct' \| 'not-yet' \| 'danger' \| 'neutral'` |  | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
 | icon | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
 | action | `{ label: string; onPress: () => void }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
 
@@ -9008,7 +9025,7 @@ Also takes: testID, className, id, ref, style.
 - Dar kap: Ekranın iki kenarından içeride durur, iş butonu yazının altına iner.
 - Uzun metin: Başlık ve açıklama alt satıra iner, kesilmez. Uzun haber için `Alert` daha uygundur.
 - Boş hâl: Yoktur: haber yokken ekranda hiçbir şey durmaz. Okuyucunun dinlediği bölge görünmez.
-- Hata hâli: Yarıda kalan iş `not-yet` tonuyla ve “Try again” işiyle verilir. Düzeltilmesi gereken hata `Alert` ile kalıcı yazılır.
+- Hata hâli: Yarıda kalan iş yetişkin ekranında `danger` tonuyla ve “Send again” gibi bir işle verilir, okunup kapatılana kadar bekler. Düzeltilmesi gereken hata `Alert` ile kalıcı yazılır.
 
 ### Writing
 
@@ -9122,7 +9139,7 @@ Also takes: testID, className, id, ref, style.
 - Do: Ne olduğu ve ne yapılabileceği yazıyor. Don't: Yalnızca sorun yazıyor. Why: Yolu yazılmayan sorun çocuğu durdurur. Çocuk uygulamanın bozulduğunu sanır ve çıkar.
 - Do: İçindeki eylem sessiz buton. Don't: İçindeki eylem dolu mor buton. Why: Ekranın ana butonu zaten altta duruyor. İkinci mor buton, asıl işi bölen bir seçim yaratır.
 - Do: Aynı konudaki bilgiler tek kutuda. Don't: Her cümle kendi kutusunda. Why: Üst üste duran kutular birbirini bastırır. Göz hepsini birden atlar, önemli olan da okunmaz.
-- Do: `danger` yalnızca geri dönüşü olmayan işte. Don't: Sıradan bir uyarı da `danger`. Why: Koyu yastık sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.
+- Do: Kırmızı, geri alınamayan işi ve başarısız olan kaydı anlatıyor. Don't: Sıradan bir not da kırmızı. Why: Kırmızı sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.
 
 ### Behavior
 
@@ -9132,7 +9149,7 @@ Also takes: testID, className, id, ref, style.
 - Sonradan gelen bilgi: `live` verilir ve ekran okuyucu bilgiyi hemen söyler. Sayfayla birlikte gelende gerekmez.
 - Kapatma: Kapatma butonu yoktur. Durum düzelince uygulama kutuyu kaldırır.
 - Boş hâl: Yoktur: söylenecek durum yoksa kutu çizilmez, yeri de ayrılmaz.
-- Hata hâli: Hatayı anlatmanın yolu budur: `not-yet` ya da `danger` tonu, bir cümle ve bir iş.
+- Hata hâli: Hatayı anlatmanın yolu budur: çocukta `not-yet`, yetişkinde `danger` tonu, bir cümle ve bir iş.
 
 ### Writing
 
@@ -9276,7 +9293,7 @@ Also takes: testID, className, id, ref, style.
 - Geniş kap: Zemin kenardan kenara uzar. İçindeki satır 1280 px'i geçmez.
 - Uzun metin: Yazı alt satıra iner, kesilmez.
 - Boş hâl: Yoktur: haber yoksa şerit çizilmez ve sayfa en üstten başlar.
-- Hata hâli: Bütün ekranı ilgilendiren sorunu `not-yet` tonuyla söyler. Tek alanın hatası şeritte yazılmaz.
+- Hata hâli: Bütün ekranı ilgilendiren sorunu çocuk ekranında `not-yet`, yetişkin ekranında `danger` tonuyla söyler. Tek alanın hatası şeritte yazılmaz.
 
 ### Writing
 
@@ -9964,6 +9981,8 @@ Related: LessonProgress, SkillProgress, Spinner, Stepper
 | hideLabel | `boolean` |  | Ad görünmez, ekran okuyucu yine söyler. Sayı çubuğun yanına geçer. |
 | max | `number` | `100` | Hepsi kaç? Verilmezse 100. |
 | valueLabel | `string` |  | Yanındaki yazı. Verilmezse "6 / 10". Yüzde yalnızca `adult` ekranında yazılır. |
+| status | `'default' \| 'danger'` | `'default'` | `danger`: iş durdu. Çubuk kaldığı yerde kırmızıya döner. Yalnızca yetişkin ekranında. |
+| message | `string` |  | Çubuğun altındaki cümle: ne olduğu ve ne yapılacağı. |
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Çubuğun kalınlığı: 8, 12 ya da 20 px. |
 
 Also takes: testID, className, id, ref, style.
@@ -9982,7 +10001,7 @@ Also takes: testID, className, id, ref, style.
 - Gizli ad: `hideLabel` ile sayı çubuğun yanına geçer. Ekran okuyucu adı yine söyler.
 - Dar kap: Çubuk kapla kısalır, sayı bölünmez. Adın ya da çubuğun yanında yer yoksa sayı alta iner.
 - Boş hâl: Sıfırda çubuk boş görünür ve sayı yazar. Süresi bilinmeyen işte `value={null}` verilir. `max` henüz gelmediyse çubuk boş durur.
-- Hata hâli: Çubuk hatayı göstermez, geldiği yerde durur. Nedenini yanındaki `Alert` söyler.
+- Hata hâli: `status="danger"` ile çubuk geldiği yerde durur ve kırmızıya döner, `message` ne yapılacağını söyler. Yalnızca yetişkin ekranında. Çocuk ekranında çubuk yerinde kalır, nedenini `Alert` söyler.
 
 ### Writing
 
@@ -10193,9 +10212,10 @@ Related: LoadingState, Spinner, ProgressBar, EmptyState
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| shape | `'text' \| 'heading' \| 'image' \| 'avatar' \| 'button' \| 'row'` | `'text'` | Yerini tuttuğu parça. |
-| count | `number` | `shape === 'text' ? 3 : 1` | `text` ve `row` için kaç tane. Verilmezse üç satır yazı, bir liste satırı. |
+| kind | `'text' \| 'heading' \| 'image' \| 'avatar' \| 'button' \| 'row'` | `'text'` | Yerini tuttuğu parça. |
+| count | `number` | `kind === 'text' ? 3 : 1` | `text` ve `row` için kaç tane. Verilmezse üç satır yazı, bir liste satırı. |
 | label | `string` |  | Ekranda bir tanesine verilir: "Loading reports". Öbürleri ekran okuyucudan gizlenir. |
+| shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -10249,7 +10269,7 @@ export default function Example({ books }: { books?: Book[] }) {
             ))}
           </List>
         ) : (
-          <Skeleton shape="row" count={3} label="Loading books" />
+          <Skeleton kind="row" count={3} label="Loading books" />
         )}
       </Stack>
     </Card>
@@ -10277,7 +10297,7 @@ export default function Example({ books }: { books?: Book[] }) {
             ))}
           </List>
         ) : (
-          <Skeleton shape="row" count={3} label="Loading books" />
+          <Skeleton kind="row" count={3} label="Loading books" />
         )}
       </Stack>
     </Card>
@@ -17282,7 +17302,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
 - border.control: light #8066b4, dark #9c86cc, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-control), native t.border.control. Şık, giriş alanı, sessiz buton
 - border.control-hover: light #7345c4, dark #b596e9, light-high #3a2462, dark-high #e3ddfc. CSS var(--tg-border-control-hover), native t.border.controlHover. Fare kontrolün üstündeyken
 - border.correct: light #2f6b3b, dark #57b269, light-high #1d502e, dark-high #c8f0d0. CSS var(--tg-border-correct), native t.border.correct. Doğru şık ve onaylanan alan
-- border.danger: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-border-danger), native t.border.danger. Silme etiketi
+- border.danger: light #c62838, dark #ff8e93, light-high #7a1424, dark-high #ffcfd0. CSS var(--tg-border-danger), native t.border.danger. Hatalı alanın ve hata kutusunun kenarı
 - border.disabled: light #d7cbf7, dark #5b4386, light-high #8066b4, dark-high #9c86cc. CSS var(--tg-border-disabled), native t.border.disabled. Kapalı kontrol
 - border.divider: light #d7cbf7, dark #5b4386, light-high #8066b4, dark-high #9c86cc. CSS var(--tg-border-divider), native t.border.divider. Yalnızca süs çizgisi
 - border.focus: light #3a2462, dark #ffd966, light-high #3a2462, dark-high #ffd966. CSS var(--tg-border-focus), native t.border.focus. Odak halkası, 4 px
@@ -17295,13 +17315,13 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
 - breakpoint.md: 600 px. CSS @container (min-width: token(breakpoint.md)), native t.breakpoint.md. Küçük tablet
 - breakpoint.sm: 480 px. CSS @container (min-width: token(breakpoint.sm)), native t.breakpoint.sm. Büyük telefon, yatay telefon
 - breakpoint.xl: 1280 px. CSS @container (min-width: token(breakpoint.xl)), native t.breakpoint.xl. Masaüstü
-- budget.city-done: 2800 ms. CSS var(--tg-budget-city-done), native t.budget.cityDone. Şehir bitti kutlaması
-- budget.correct: 900 ms. CSS var(--tg-budget-correct), native t.budget.correct. Doğru cevap
-- budget.icon: 420 ms. CSS var(--tg-budget-icon), native t.budget.icon. Bir ikonun kendi hareketi
-- budget.not-yet: 1500 ms. CSS var(--tg-budget-not-yet), native t.budget.notYet. "Henüz değil": ok döner, karakter düşünür
-- budget.press: 100 ms. CSS var(--tg-budget-press), native t.budget.press. Basış: dokununca hemen görülür
-- budget.screen: 280 ms. CSS var(--tg-budget-screen), native t.budget.screen. Ekran değişimi
-- budget.task-done: 1900 ms. CSS var(--tg-budget-task-done), native t.budget.taskDone. Görev bitti kutlaması
+- budget.city-done: 2800 ms. not in CSS, native t.budget.cityDone. Şehir bitti kutlaması
+- budget.correct: 900 ms. not in CSS, native t.budget.correct. Doğru cevap
+- budget.icon: 420 ms. not in CSS, native t.budget.icon. Bir ikonun kendi hareketi
+- budget.not-yet: 1500 ms. not in CSS, native t.budget.notYet. "Henüz değil": ok döner, karakter düşünür
+- budget.press: 100 ms. not in CSS, native t.budget.press. Basış: dokununca hemen görülür
+- budget.screen: 280 ms. not in CSS, native t.budget.screen. Ekran değişimi
+- budget.task-done: 1900 ms. not in CSS, native t.budget.taskDone. Görev bitti kutlaması
 - chart.first: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-chart-first), native t.chart.first. Rapordaki en uzun çubuk
 - chart.rest: light #9c86cc, dark #876eba, light-high #8066b4, dark-high #a98ae0. CSS var(--tg-chart-rest), native t.chart.rest. Kalan çubuklar
 - default-size.button: child lg, adult md. not in CSS, native t.defaultSize.button. `size` verilmeyen Button ve IconButton
@@ -17309,21 +17329,22 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
 - default-size.row: child lg, adult md. not in CSS, native t.defaultSize.row. `size` verilmeyen liste satırı
 - delay.answer: 100 ms. CSS var(--tg-delay-answer), native t.delay.answer. Şıkkın rengi gelir, işaret ve çubuk ondan sonra başlar
 - delay.bar: 60 ms. CSS var(--tg-delay-bar), native t.delay.bar. Raporda iki çubuk arası
-- delay.breath: 400 ms. CSS var(--tg-delay-breath), native t.delay.breath. karakterin iki hareketi arası
-- delay.ink: 600 ms. CSS var(--tg-delay-ink), native t.delay.ink. Arka arkaya gelen damlalar tek sayımda toplanır
+- delay.breath: 400 ms. not in CSS, native t.delay.breath. karakterin iki hareketi arası
+- delay.found: 1500 ms. not in CSS, native t.delay.found. Bulunan nesnenin cümlesi bu kadar durur, sonra sıradaki sorulur
+- delay.ink: 600 ms. not in CSS, native t.delay.ink. Arka arkaya gelen damlalar tek sayımda toplanır
 - delay.letter: 40 ms. CSS var(--tg-delay-letter), native t.delay.letter. Biten kelimede iki harf arası
 - delay.loading-segment: 480 ms. CSS var(--tg-delay-loading-segment), native t.delay.loadingSegment. Beklemede parça başına
-- delay.long: 8000 ms. CSS var(--tg-delay-long), native t.delay.long. Uzun beklemede ne yapılabileceği söylenir
-- delay.memory: 1200 ms. CSS var(--tg-delay-memory), native t.delay.memory. Eşleşmeyen iki kart bu kadar açık kalır
+- delay.long: 8000 ms. not in CSS, native t.delay.long. Uzun beklemede ne yapılabileceği söylenir
+- delay.memory: 1200 ms. not in CSS, native t.delay.memory. Eşleşmeyen iki kart bu kadar açık kalır
 - delay.pair: 80 ms. CSS var(--tg-delay-pair), native t.delay.pair. Eşleşen iki kart arası: iki amblem arka arkaya basar
 - delay.segment: 110 ms. CSS var(--tg-delay-segment), native t.delay.segment. İki parça arası
-- delay.spinner: 1000 ms. CSS var(--tg-delay-spinner), native t.delay.spinner. İlk saniyede bekleme göstergesi çıkmaz
+- delay.spinner: 1000 ms. not in CSS, native t.delay.spinner. İlk saniyede bekleme göstergesi çıkmaz
 - delay.step: 170 ms. CSS var(--tg-delay-step), native t.delay.step. Haritada iki adım arası
-- delay.toast: 6000 ms. CSS var(--tg-delay-toast), native t.delay.toast. Haberin ekranda kaldığı süre
-- delay.toast-action: 10000 ms. CSS var(--tg-delay-toast-action), native t.delay.toastAction. Butonu olan haberin ekranda kaldığı süre
-- delay.tooltip: 500 ms. CSS var(--tg-delay-tooltip), native t.delay.tooltip. Fare durduktan sonra açıklamanın açılması
-- delay.typeahead: 1000 ms. CSS var(--tg-delay-typeahead), native t.delay.typeahead. Listede yazarak aramada harfler bu süre içinde birleşir
-- delay.video-controls: 3000 ms. CSS var(--tg-delay-video-controls), native t.delay.videoControls. Oynayan videonun kontrolleri dokunulmazsa çekilir
+- delay.toast: 6000 ms. not in CSS, native t.delay.toast. Haberin ekranda kaldığı süre
+- delay.toast-action: 10000 ms. not in CSS, native t.delay.toastAction. Butonu olan haberin ekranda kaldığı süre
+- delay.tooltip: 500 ms. not in CSS, native t.delay.tooltip. Fare durduktan sonra açıklamanın açılması
+- delay.typeahead: 1000 ms. not in CSS, native t.delay.typeahead. Listede yazarak aramada harfler bu süre içinde birleşir
+- delay.video-controls: 3000 ms. not in CSS, native t.delay.videoControls. Oynayan videonun kontrolleri dokunulmazsa çekilir
 - ease.flow: 0.45, 0, 0.2, 1. CSS var(--tg-ease-flow), native t.ease.flow. Akar
 - ease.lift: 0.3, 0, 0.2, 1. CSS var(--tg-ease-lift), native t.ease.lift. Ağır kalkar
 - ease.press: 0.6, 0, 1, 0.6. CSS var(--tg-ease-press), native t.ease.press. Hızlı basar
@@ -17333,9 +17354,9 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
 - fill.correct.default: light #57b269, dark #57b269, light-high #c8f0d0, dark-high #c8f0d0. CSS var(--tg-fill-correct-default), native t.fill.correct.default. Doğru cevap ve onay
 - fill.correct.strong: light #2f6b3b, dark #c8f0d0, light-high #1d502e, dark-high #c8f0d0. CSS var(--tg-fill-correct-strong), native t.fill.correct.strong. Doğru işaretlenen kutu ve yuvarlak
 - fill.correct.subtle: #c8f0d0. CSS var(--tg-fill-correct-subtle), native t.fill.correct.subtle. Doğru şıkkın zemini. Her temada açıktır, yazısı koyu metin
-- fill.danger.default: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-fill-danger-default), native t.fill.danger.default. Silme. Yalnızca adult, çöp kutusu ikonu ve fiille
-- fill.danger.pressed: light #241640, dark #d7cbf7, light-high #241640, dark-high #d7cbf7. CSS var(--tg-fill-danger-pressed), native t.fill.danger.pressed. Basılı silme butonu
-- fill.danger.subtle: light #efe8fb, dark #4a3175, light-high #efe8fb, dark-high #4a3175. CSS var(--tg-fill-danger-subtle), native t.fill.danger.subtle. Silme etiketinin sakin zemini
+- fill.danger.default: light #c62838, dark #ff8e93, light-high #7a1424, dark-high #ffcfd0. CSS var(--tg-fill-danger-default), native t.fill.danger.default. Silen ya da geri alınamayan işin butonu. Yalnızca yetişkin ekranında, ikon ve fiille
+- fill.danger.pressed: light #a31c2f, dark #ffb3b6, light-high #5e2145, dark-high #ffe4e3. CSS var(--tg-fill-danger-pressed), native t.fill.danger.pressed. Basılı silme butonu
+- fill.danger.subtle: light #ffe4e3, dark #5e2145, light-high #ffe4e3, dark-high #5e2145. CSS var(--tg-fill-danger-subtle), native t.fill.danger.subtle. Hata kutusunun zemini. Yüzeyden zor ayrılır: kenarla kullanılır
 - fill.disabled: light #efe8fb, dark #3a2462, light-high #efe8fb, dark-high #3a2462. CSS var(--tg-fill-disabled), native t.fill.disabled. Pasif kontrol
 - fill.info.default: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-fill-info-default), native t.fill.info.default. Bilgi etiketi
 - fill.info.subtle: light #e3ddfc, dark #4a3175, light-high #e3ddfc, dark-high #4a3175. CSS var(--tg-fill-info-subtle), native t.fill.info.subtle. Bilgi ikonunun yuvarlağı ve sakin etiket
@@ -17370,6 +17391,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
 - haptic.stamp: impact-heavy. not in CSS, native t.haptic.stamp. Damga basılınca
 - haptic.tap: selection. not in CSS, native t.haptic.tap. Küçük bir seçimde
 - icon.correct: light #2f6b3b, dark #57b269, light-high #1d502e, dark-high #c8f0d0. CSS var(--tg-icon-correct), native t.icon.correct. Doğru işareti
+- icon.danger: light #c62838, dark #ff8e93, light-high #7a1424, dark-high #ffcfd0. CSS var(--tg-icon-danger), native t.icon.danger. Hatanın ve silen işin ikonu
 - icon.default: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-icon-default), native t.icon.default. Yazıyla aynı ağırlıktaki ikon
 - icon.disabled: light #5f5180, dark #b596e9, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-icon-disabled), native t.icon.disabled. Kapalı kontrolün ikonu
 - icon.info: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-icon-info), native t.icon.info. Bilgi ikonu
@@ -17443,6 +17465,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
 - person.4.text: #3a2462. CSS var(--tg-person-4-text), native t.person[4].text. Dördüncü kişinin üstündeki yazı
 - person.5.fill: #3a2462. CSS var(--tg-person-5-fill), native t.person[5].fill. Kişinin mürekkep rengi. İki temada aynıdır
 - person.5.text: #ffffff. CSS var(--tg-person-5-text), native t.person[5].text. Beşinci kişinin üstündeki yazı
+- pill.room: 0.125. CSS var(--tg-pill-room), native t.pill.room. Hap biçimde iki yana eklenen pay, kontrol boyunun oranı: yuvarlak uç yazıya yaklaşmaz
 - radius.card: 24 px. CSS var(--tg-radius-card), native t.radius.card. Kart, pencere ve panel
 - radius.control.lg: 20 px. CSS var(--tg-radius-control-lg), native t.radius.control.lg. 56 px yüksek kontrol
 - radius.control.md: 16 px. CSS var(--tg-radius-control-md), native t.radius.control.md. 48 px yüksek kontrol
@@ -17509,6 +17532,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
 - surface.record: light #fff4e0, dark #3a2462, light-high #fff4e0, dark-high #3a2462. CSS var(--tg-surface-record), native t.surface.record. Pasaport sayfası ve konuşma balonu
 - surface.selected: light #efe8fb, dark #4a3175, light-high #efe8fb, dark-high #4a3175. CSS var(--tg-surface-selected), native t.surface.selected. Seçili satır ve şık zemini
 - surface.sunken: light #efe8fb, dark #241640, light-high #efe8fb, dark-high #241640. CSS var(--tg-surface-sunken), native t.surface.sunken. Kartın içindeki çukur zemin, seçilebilir satır alanı
+- text.danger: light #a31c2f, dark #ff8e93, light-high #7a1424, dark-high #ffcfd0. CSS var(--tg-text-danger), native t.text.danger. Hatanın cümlesi, silen satırın ve bağlantının yazısı. Yanında ikon durur
 - text.default: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-default), native t.text.default. Bütün metin
 - text.disabled: light #5f5180, dark #b596e9, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-text-disabled), native t.text.disabled. Pasif kontrolün yazısı. Okunur kalır
 - text.inverse: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-inverse), native t.text.inverse. Ters zeminde metin

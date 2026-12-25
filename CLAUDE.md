@@ -36,8 +36,8 @@ Bir kural işi durduruyorsa sessizce dolanma: hangisi olduğunu yaz, seçenek ö
 - **Fikir:** Her biçim, hareket ve cümle pati izinden gelir. Dört parmağın sırası değişmez: reading, listening, speaking, writing.
 - **Ad:** Uygulama `TofyGo`, ayı `Tofy`, yaş `Ages 8+`. `TOFYGO` ve `TOFY Go!` yazılmaz. TOEFL çocuk ekranında, kod adında ve rotada geçmez.
 - **Yüzey:** Gradyan, gölge, parlama, cam efekti, çizimde kontur ve kabarık buton yok. Yükseklik renkle anlatılır.
-- **Kırmızı yok:** Yanlış cevap `not-yet`, silme işlemi `critical`. Reef bir hata rengi değildir.
-- **Metin rengi:** Açık zeminde Night Train. Beyaz yalnızca Passport ve Night Train üstünde. Yeşil ve sarı üstüne beyaz yazılmaz.
+- **Kırmızı yalnızca yetişkinde:** `danger`, silme ve hata içindir; yanında ikon ve kelime durur ([0014](docs/decisions/0014-kirmizi-danger.md)). Çocuğun yanlış cevabı sarı `not-yet`tir. Reef bir hata rengi değildir.
+- **Metin rengi:** Açık zeminde Night Train. Beyaz yalnızca Passport, Night Train ve dolu kırmızı üstünde. Yeşil ve sarı üstüne beyaz yazılmaz.
 - **Vurgu:** Ekranda en fazla bir Street Light alanı, tek ana buton ve o da altta.
 - **Yazı:** Başlıkta Baloo 2. Soru, buton, öğretilen kelime ve kalan her şeyde Atkinson Hyperlegible Next.
 - **Dosyadan gelir:** Logo ve Tofy yeniden çizilmez, rengi ve oranı değişmez. `#CF8B5C` yalnızca Tofy'nindir.
@@ -56,7 +56,7 @@ Bir kural işi durduruyorsa sessizce dolanma: hangisi olduğunu yaz, seçenek ö
 
 - DTCG 2025.10, önek `--tg-`. Üç katman: ham → anlamsal → bileşen. Ham katmanı yalnızca anlamsal katman okur.
 - Renk, yazı, boşluk, boyut, köşe, kenarlık, katman sırası, kırılım, opaklık, hareket, ses ve titreşim elle yazılmaz.
-- Roller: `primary`, `secondary`, `neutral`, `correct`, `not-yet`, `info`, `accent`, `critical`, `inverse`.
+- Roller: `primary`, `secondary`, `neutral`, `correct`, `not-yet`, `info`, `accent`, `danger`, `inverse`.
 - Modlar: tema × kitle × kontrast. Bileşen kodu hangi modda olduğunu bilmez. En yakın mod kazanır.
 - Gölge tokenı açılmaz. Kontrast bir çiftte düşerse derleme durur; marka rengi sessizce değişmez.
 - Token ve `core` değişikliği tek elden yürür.

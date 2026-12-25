@@ -11,6 +11,7 @@ import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { usePill } from '../internal/pill.ts';
 import { PressBox } from '../internal/press.tsx';
 
 export interface NumberPadProps extends CoreNumberPadProps, Omit<NativeProps, 'ref'> {
@@ -104,6 +105,7 @@ interface KeyProps {
 function Key({ label, look, size, inactive, onPress, children }: KeyProps) {
   const token = useTokens().numberPad;
   const colors = look ? token.submit : token;
+  const { radius } = usePill(undefined, token.key[size], token.radius[size]);
   return (
     <PressBox
       onPress={onPress}
@@ -111,7 +113,7 @@ function Key({ label, look, size, inactive, onPress, children }: KeyProps) {
       sound={look ? 'button' : 'tap'}
       haptic={look ? 'press' : 'tap'}
       pressedFill={colors.pressed}
-      radius={token.radius[size]}
+      radius={radius}
       aria-label={label}
       style={[styles.key, { minHeight: token.key[size], backgroundColor: inactive ? token.disabled.fill : colors.fill }]}
     >

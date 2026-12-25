@@ -1,4 +1,4 @@
-/* Kenardan kenara şerit. Zemin her tonda aynıdır: anlamı ikonun yastığı ve başlık taşır. */
+/* Kenardan kenara şerit. Zemin `danger` dışında her tonda aynıdır: anlamı ikonun yastığı ve başlık taşır. */
 .ds-banner {
   position: relative;
   container: ds / inline-size;
@@ -10,6 +10,11 @@
   padding: var(--ds-banner-padding-block) var(--_side);
   background-color: var(--ds-banner-fill);
   --_side: var(--ds-banner-padding-narrow);
+}
+
+.ds-banner:where([data-tone='danger']) .ds-banner__panel {
+  border-block-end: var(--ds-line-width-control) solid var(--ds-banner-danger-border);
+  background-color: var(--ds-banner-danger-fill);
 }
 
 .ds-banner__content {

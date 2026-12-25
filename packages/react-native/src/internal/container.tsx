@@ -77,13 +77,17 @@ function useReached(width: number): Reached {
   return useMemo(() => (key ? (key.split(' ') as BreakpointName[]) : []), [key]);
 }
 
-/** Kabın genişliğini ölçer. Ölçülene kadar üstteki kabın değeri geçerlidir, ekran bir kare bile yanlış boyda durmaz. */
-export function useContainer() {
+/**
+ * Kabın genişliğini ölçer. Ölçülene kadar üstteki kabın değeri geçerlidir, ekran bir kare bile yanlış boyda durmaz.
+ * `sides`: ölçülen `View`'un iki yandaki payı ve kenarı, toplam. Web'de `@container` iç genişliğe bakar; verilmezse düzen
+ * iki platformda ayrı genişlikte kırılır.
+ */
+export function useContainer(sides = 0) {
   const outer = use(ContainerContext);
   const window = useWindowDimensions();
   const [width, setWidth] = useState<number | null>(null);
   const own = useReached(width ?? window.width);
-  const onLayout = useCallback((event: LayoutChangeEvent) => setWidth(Math.round(event.nativeEvent.layout.width)), []);
+  const onLayout = useCallback((event: LayoutChangeEvent) => setWidth(Math.round(event.nativeEvent.layout.width - sides)), [sides]);
   return { reached: width === null && outer ? outer : own, width, onLayout };
 }
 
@@ -103,12 +107,14 @@ export function useAtLeast(name: BreakpointName | undefined, side: 'width' | 'he
 export interface ContainerProviderProps {
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
+  /** `style` içindeki iki yan pay, toplam: bkz. `useContainer`. */
+  sides?: number;
   ref?: Ref<HostInstance> | undefined;
 }
 
 /** İçindeki başlık ve düzen kırılımı bu kabın genişliğine bakar: Card, Surface, Dialog, uygulamanın kökü. */
-export function ContainerProvider({ children, style, ref }: ContainerProviderProps) {
-  const { reached, onLayout } = useContainer();
+export function ContainerProvider({ children, style, sides, ref }: ContainerProviderProps) {
+  const { reached, onLayout } = useContainer(sides);
   return (
     <View ref={ref} style={style} onLayout={onLayout}>
       <ContainerScope reached={reached}>{children}</ContainerScope>

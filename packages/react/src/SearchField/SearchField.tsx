@@ -30,7 +30,7 @@ export function SearchField({ defaultValue = '', loading = false, resultCount, e
         </span>
       }
     >
-      <FieldBox size={size} disabled={disabled}>
+      <FieldBox size={size} shape={field.shape} disabled={disabled}>
         <span className="ds-search-field__lead">{searching ? <Spinner size="sm" delayed={false} label="" /> : <Icon icon={SearchIcon} tone={disabled ? 'inherit' : 'soft'} />}</span>
         <input
           {...aria}

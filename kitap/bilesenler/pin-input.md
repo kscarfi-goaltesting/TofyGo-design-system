@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/pin-input--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/pin-input--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -170,7 +170,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Mesajla gelen kod** | Telefon onu yalnızca yetişkin ekranında önerir. |
 | **Uzun metin** | Yoktur: uzunluğu `length` belirler, fazlası yazılmaz. Etiket ve mesaj alt satıra iner. |
 | **Boş hâl** | Bütün kutular boş çizilir, sıradaki kutu odağı gösterir. |
-| **Hata hâli** | `status="not-yet"` ile kutuların kenarı ve `message` gelir. Kod silinmez, kişi düzeltir. |
+| **Hata hâli** | Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kutuların kenarı ve `message` gelir. Kod silinmez, kişi düzeltir. |
 
 ## Hareket
 
@@ -318,10 +318,11 @@ export default function Example({ openClass }: { openClass?: (code: string) => P
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
-| `status` | `'default' \| 'correct' \| 'not-yet'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. |
+| `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Alanın sonucu. Kenar rengiyle birlikte ikon da değişir. Hata yetişkinde `danger`, çocukta `not-yet` olur. |
 | `optional` | `boolean` |  | Boş bırakılabiliyorsa etiketin yanına "optional" yazar. Zorunlu alan yıldızla işaretlenmez. |
 | `disabled` | `boolean` |  | Şu an kullanılamıyor. Yazısı okunur kalır. |
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
+| `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
 | `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
@@ -346,13 +347,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>PinInput okur: 19 bileşen token'ı</summary>
+<summary>PinInput okur: 20 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `field.border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `field.border-hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
 | `field.correct-border` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
+| `field.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
 | `field.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
 | `field.disabled-fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `field.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |

@@ -13,7 +13,7 @@ export function RadioGroup({ options, value, defaultValue = null, onChange, orie
   const [picked, setPicked] = useControllableState<string | null>({ value, defaultValue, onChange: onChange && ((next) => next !== null && onChange(next)) });
   return (
     <FieldShell {...field} group="radiogroup" hug style={style}>
-      <ChoiceList ref={ref} testID={testID} options={options} size={size} orientation={orientation} notYet={field.status === 'not-yet'}>
+      <ChoiceList ref={ref} testID={testID} options={options} size={size} orientation={orientation} status={field.status}>
         {(option, index, inline) => {
           const checked = option.value === picked;
           const closed = disabled || option.disabled;
@@ -32,7 +32,7 @@ export function RadioGroup({ options, value, defaultValue = null, onChange, orie
               inline={inline}
               sound={checked ? null : 'select'}
               onPress={() => setPicked(option.value)}
-              control={<ChoiceBox kind="radio" checked={checked} size={size} status={field.status === 'not-yet' ? 'default' : field.status} disabled={closed} readOnly={readOnly} />}
+              control={<ChoiceBox kind="radio" checked={checked} size={size} status={field.status === 'correct' ? 'correct' : 'default'} disabled={closed} readOnly={readOnly} />}
             />
           );
         }}

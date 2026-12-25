@@ -7,12 +7,13 @@ import { useAnnounceChange } from '../internal/announce.ts';
 import { useContainer } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { usePill } from '../internal/pill.ts';
 import { PressBox, pressedState } from '../internal/press.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
 
 export interface PaginationProps extends CorePaginationProps, NativeProps {}
 
-export function Pagination({ label, page, pageCount: given, onChange, size = 'md', disabled: off, testID, style, ref }: PaginationProps) {
+export function Pagination({ label, page, pageCount: given, onChange, size = 'md', shape, disabled: off, testID, style, ref }: PaginationProps) {
   const disabled = useDisabled(off);
   const messages = useMessages(PaginationTexts);
   const t = useTokens();
@@ -22,16 +23,17 @@ export function Pagination({ label, page, pageCount: given, onChange, size = 'md
   const { pageCount } = pages;
   const said = messages.current(pages.page, pageCount);
   const asked = useAnnounceChange(said);
+  const side = token.size[size];
+  const { radius } = usePill(shape, side, token.radius[size]);
   if (pageCount <= 1) return null;
   const go = (move: () => void) => () => {
     asked();
     move();
   };
-  const side = token.size[size];
   const box = { minWidth: side, height: side };
   return (
     <View ref={ref} testID={testID} onLayout={onLayout} role="navigation" aria-label={messages.label(label)} style={[styles.row, { gap: token.gap[size] }, style]}>
-      <IconButton icon={ChevronLeftIcon} label={messages.previous} size={size} disabled={disabled || !pages.canPrevious} onPress={go(pages.previous)} />
+      <IconButton icon={ChevronLeftIcon} label={messages.previous} size={size} shape={shape} disabled={disabled || !pages.canPrevious} onPress={go(pages.previous)} />
       {reached.includes('md') ? (
         pages.items.map((item) => {
           if (typeof item === 'string')
@@ -51,11 +53,11 @@ export function Pagination({ label, page, pageCount: given, onChange, size = 'md
               }}
               inactive={disabled}
               pressedFill={current ? token.currentFill : token.pressed}
-              radius={token.radius[size]}
+              radius={radius}
               touch={{ width: side, height: side }}
               style={[styles.box, box]}
             >
-              <StateLayer visible={current} fill={disabled ? t.fill.disabled : token.currentFill} radius={token.radius[size]} />
+              <StateLayer visible={current} fill={disabled ? t.fill.disabled : token.currentFill} radius={radius} />
               <Text style={[token.type[size], { color: disabled ? token.disabled : current ? token.currentText : token.text }]}>{item}</Text>
             </PressBox>
           );
@@ -65,7 +67,7 @@ export function Pagination({ label, page, pageCount: given, onChange, size = 'md
           {messages.short(pages.page, pageCount)}
         </Text>
       )}
-      <IconButton icon={ChevronRightIcon} label={messages.next} size={size} disabled={disabled || !pages.canNext} onPress={go(pages.next)} />
+      <IconButton icon={ChevronRightIcon} label={messages.next} size={size} shape={shape} disabled={disabled || !pages.canNext} onPress={go(pages.next)} />
     </View>
   );
 }

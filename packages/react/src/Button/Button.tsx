@@ -1,9 +1,10 @@
 import { commonTexts, useMessages, type ButtonProps as CoreButtonProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
-import { useAdultOnly } from '../internal/adult-only.ts';
+import { useAdultOnly, useDanger } from '../internal/adult-only.ts';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
+import { usePill } from '../internal/pill.ts';
 import { usePress } from '../internal/press.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
@@ -17,6 +18,7 @@ export function Button({
   onPress,
   variant = 'primary',
   size,
+  shape,
   icon,
   iconPosition = 'start',
   loading,
@@ -32,7 +34,7 @@ export function Button({
 }: ButtonProps) {
   const disabled = useDisabled(off);
   useAdultOnly('xs', size === 'xs');
-  useAdultOnly('danger', variant === 'danger');
+  useDanger(variant === 'danger', icon);
   const messages = useMessages(commonTexts);
   const main = variant === 'primary' || variant === 'accent';
   const { props, presses } = usePress({ onPress, inactive: disabled || loading, sound: main ? 'button' : 'tap', haptic: main ? 'press' : 'tap', ref, id });
@@ -42,7 +44,7 @@ export function Button({
       <button
         {...props}
         type={type}
-        className={cx('ds-button ds-press', className)}
+        className={cx('ds-button ds-press', usePill(shape), className)}
         data-variant={variant}
         data-size={size}
         data-full-width={fullWidth || undefined}

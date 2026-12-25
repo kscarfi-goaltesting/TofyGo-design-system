@@ -43,6 +43,7 @@ export function Banner({ title, description, tone = 'info', icon, action, onClos
         <Animated.View
           style={[
             { paddingVertical: token.padding.block, paddingHorizontal: reached.includes('lg') ? token.padding.wide : token.padding.narrow, backgroundColor: token.fill },
+            tone === 'danger' && { borderBottomWidth: t.lineWidth.control, borderBottomColor: token.dangerBorder, backgroundColor: token.dangerFill },
             closing && (still ? animate([fadeOut, t.motion.reduced]) : animate([away, t.motion.open])),
           ]}
         >

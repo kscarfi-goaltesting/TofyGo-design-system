@@ -1,3 +1,5 @@
+import { brand } from '@ds/brand';
+
 declare const process: { env: Record<string, string | undefined> };
 
 /** Geliştirme modunda mıyız? Değeri paketleyici yazar; yazmamışsa hayır sayılır. */
@@ -18,7 +20,7 @@ const warned = new Set<string>();
 export function warnOnce(key: string | false, message: string): void {
   if (!key || warned.has(key) || !isDevelopment()) return;
   warned.add(key);
-  console.warn(`[marka] ${message}`);
+  console.warn(`[${brand.name}] ${message}`);
 }
 
 /** Yazılmış uyarıları unutur. Yalnızca testler için. */

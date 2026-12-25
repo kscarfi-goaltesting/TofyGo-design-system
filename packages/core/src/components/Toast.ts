@@ -9,8 +9,8 @@ export interface ToastContent {
   title: string;
   /** İkinci cümle: ne yapılacağı. */
   description?: string | undefined;
-  /** Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. */
-  tone?: Exclude<MessageTone, 'danger'> | 'neutral' | undefined;
+  /** Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. */
+  tone?: MessageTone | 'neutral' | undefined;
   /** Verilmezse tonun kendi ikonu kullanılır. */
   icon?: IconData | undefined;
   /** Haberin içindeki iş. Aynı iş ekranda da bulunur. */

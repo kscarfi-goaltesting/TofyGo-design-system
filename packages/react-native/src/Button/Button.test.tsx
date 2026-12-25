@@ -1,5 +1,6 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import { controlSizes, resetWarnings } from '@ds/core';
+import { TrashIcon } from '@ds/icons';
 import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Button } from './Button.tsx';
@@ -87,7 +88,7 @@ describe('Button', () => {
       <>
         <Button size="xs">Edit</Button>
         <Button size="xs">Copy</Button>
-        <Button variant="danger">Delete</Button>
+        <Button variant="danger" icon={TrashIcon}>Delete</Button>
       </>
     );
     await render(parts, { audience: 'adult' });

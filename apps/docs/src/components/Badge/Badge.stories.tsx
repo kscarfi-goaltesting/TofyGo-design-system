@@ -1,6 +1,7 @@
 import { badgeTones } from '@ds/core';
-import { BookIcon, CheckCircleIcon, InfoIcon, ListeningIcon, NotYetIcon, ReadingIcon, StarIcon, TrashIcon, WifiOffIcon } from '@ds/icons';
+import { BookIcon, CheckCircleIcon, InfoIcon, ListeningIcon, NotYetIcon, ReadingIcon, StarIcon, WarningIcon, WifiOffIcon } from '@ds/icons';
 import { Badge, Card, Heading, Stack, Surface, Text } from '@ds/ui';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -18,7 +19,7 @@ export const WithIcon: Story = { args: { tone: 'correct', icon: CheckCircleIcon,
 export const NotYet: Story = { args: { tone: 'not-yet', icon: NotYetIcon, children: 'Not yet' } };
 export const Strong: Story = { args: { tone: 'primary', emphasis: 'strong', children: 'New' } };
 export const Small: Story = { args: { size: 'sm', icon: BookIcon, children: '12 pages' } };
-export const Danger: Story = { args: { tone: 'danger', icon: TrashIcon, children: 'Deleted' }, parameters: { audience: 'adult' } };
+export const Danger: Story = { args: { tone: 'danger', icon: WarningIcon, children: 'Not sent' }, parameters: { audience: 'adult' } };
 /** Renkli yüzeyde etiket yüzeyin temasını alır. */
 export const OnSurface: Story = {
   render: () => (
@@ -40,7 +41,7 @@ export const Overview: Story = {
     <Stack gap="lg">
       {(['subtle', 'strong'] as const).map((emphasis) => (
         <Stack key={emphasis} direction="horizontal" gap="xs" wrap>
-          {badgeTones.map((tone) => (
+          {badgeTones.filter((tone) => tone !== 'danger').map((tone) => (
             <Badge key={tone} tone={tone} emphasis={emphasis}>
               {tone}
             </Badge>
@@ -62,6 +63,16 @@ export const Overview: Story = {
         </Badge>
         <Badge icon={WifiOffIcon}>Offline</Badge>
       </Stack>
+      <AdultOnly>
+        <Stack direction="horizontal" gap="xs" wrap>
+          <Badge tone="danger" icon={WarningIcon}>
+            Not sent
+          </Badge>
+          <Badge tone="danger" emphasis="strong" icon={WarningIcon}>
+            Not sent
+          </Badge>
+        </Stack>
+      </AdultOnly>
       <Stack direction="horizontal" gap="xs" wrap>
         <Badge size="sm" tone="correct" icon={CheckCircleIcon}>
           Done

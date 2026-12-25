@@ -193,7 +193,7 @@ describe('form alanları', () => {
     expect(number.result.current).toMatchObject({ text: '20', value: 20 });
     expect(onChange.mock.calls.flat()).toEqual([45, 20]);
 
-    const typed = await renderHook(() => useTypedValue({ defaultValue: null, read: (text) => (text === 'ok' ? text : null), write: String, refuse: () => undefined, invalid: 'Write ok', say: () => {} }));
+    const typed = await renderHook(() => useTypedValue({ defaultValue: null, read: (text) => (text === 'ok' ? text : null), write: String, refuse: () => undefined, invalid: 'Write ok', wrong: 'not-yet', say: () => {} }));
     await typed.act(() => typed.result.current.type('no'));
     await typed.act(() => typed.result.current.commit());
     // Cümle ekrana sonra çıkabilir; formu durduran bilgi beklemez.

@@ -419,7 +419,7 @@ export const CharacterStage: Messages['CharacterStage'] = {
   greet: 'Selam ver',
 };
 
-export const SpeechBubble: Messages['SpeechBubble'] = { says: 'Karakter diyor ki:' };
+export const SpeechBubble: Messages['SpeechBubble'] = { says: 'İpucu:' };
 
 export const Celebration: Messages['Celebration'] = { action: 'Devam et', ink: (count) => `${num(count)} mürekkep damlası daha` };
 

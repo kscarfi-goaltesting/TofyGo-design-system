@@ -5,6 +5,7 @@ import { Spinner } from '../Spinner/Spinner.tsx';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
+import { usePill } from '../internal/pill.ts';
 import { usePress } from '../internal/press.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
@@ -19,7 +20,7 @@ export function IconButton({
   onPress,
   variant = 'quiet',
   size,
-  round,
+  shape,
   selected,
   selectedIcon,
   playing,
@@ -42,10 +43,9 @@ export function IconButton({
       <button
         {...props}
         type={type}
-        className={cx('ds-icon-button ds-press', className)}
+        className={cx('ds-icon-button ds-press', usePill(shape), className)}
         data-variant={variant}
         data-size={size}
-        data-round={round || undefined}
         data-selected={selected || undefined}
         data-loading={loading || undefined}
         data-disabled={disabled || undefined}

@@ -65,6 +65,8 @@
 }
 
 .ds-option:where([data-tone='danger']) {
+  color: var(--ds-option-text-danger);
+  --_pressed: var(--ds-option-danger-pressed);
   --_type: var(--_strong);
   --_icon: var(--ds-option-icon-danger);
 }

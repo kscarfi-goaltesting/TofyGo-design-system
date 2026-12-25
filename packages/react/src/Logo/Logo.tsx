@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { LogoTexts, useMessages, type LogoProps as CoreLogoProps } from '@ds/core';
 import { loadLockup } from '@ds/art';
 import { logoShape } from '@ds/brand';
@@ -8,6 +8,16 @@ import { useMergedRef } from '../internal/refs.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface LogoProps extends CoreLogoProps, WebProps<HTMLSpanElement> {}
+
+const { width, height, gap, icon: side } = logoShape;
+const beside = width + gap + side.horizontal;
+/** Kutunun eni (boyun katı), oranı, yazının ve simgenin ondaki payı. */
+const sizes = {
+  wordmark: [width / height, width / height, 1, 0],
+  horizontal: [beside / height, beside / height, width / beside, side.horizontal / beside],
+  stacked: [width / height, width / (height + gap + side.stacked), 1, side.stacked / width],
+  'app-icon': [1, 1, 0, 1],
+} as const;
 
 /** Harfler ve oranlar marka dosyasındandır, renkleri bulunduğu yüzey verir: beyazda iki renk, dolu renkli yüzeyde tek renk. */
 export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, testID, className, id, ref }: LogoProps) {
@@ -29,11 +39,13 @@ export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, 
   const shape = mono ? 'wordmark' : asked;
   const small = narrow && !mono && asked !== 'app-icon';
   const kind = small ? 'app-icon' : shape;
+  const [across, ratio, word, icon] = sizes[shape];
   return (
     <span
       ref={useMergedRef(box, ref)}
       id={id}
       className={cx('ds-logo', className)}
+      style={{ '--_across': across, '--_shape': ratio, '--_word': word, '--_icon': icon } as CSSProperties}
       data-kind={shape}
       data-narrow={small || undefined}
       data-mono={mono || undefined}

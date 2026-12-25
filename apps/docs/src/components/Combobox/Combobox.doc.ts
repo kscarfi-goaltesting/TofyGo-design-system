@@ -33,7 +33,7 @@ export default {
     { topic: 'Dar pencere', text: 'Web’de liste alanın yanında kalır, yazılan yazı görünür. Native’de alttan bir panel gelir, arama panelin içindedir.' },
     { topic: 'Uzun metin', text: 'Listedeki uzun ad alt satıra iner. Alanda tek satırda kalır ve yazdıkça kayar.' },
     { topic: 'Boş hâl', text: 'Eşleşme yoksa “No match. Try fewer letters.” yazar ve okunur. Cümleyi `emptyMessage` değiştirir.' },
-    { topic: 'Hata hâli', text: '`status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez.' },
+    { topic: 'Hata hâli', text: '`status="danger"` ile kırmızı kenar, ikon ve `message` birlikte gelir. Çocuk ekranında aynı işi sarı `not-yet` görür. Seçim silinmez.' },
   ],
   motion: {
     story: 'Default',

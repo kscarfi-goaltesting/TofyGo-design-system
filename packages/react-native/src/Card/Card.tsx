@@ -26,7 +26,7 @@ const inactiveTokens = fromTokens((t: Tokens) => {
  */
 export function Card({ children, size = 'lg', onPress, selected, disabled, accessibilityLabel, testID, style, ref }: CardProps) {
   const t = useTokens();
-  const { reached, onLayout } = useContainer();
+  const { reached, onLayout } = useContainer(t.card.padding[size] * 2);
   const rowItem = useRowItem();
   const selectable = selected !== undefined;
   const line = onPress && !disabled ? t.lineWidth.control : 0;

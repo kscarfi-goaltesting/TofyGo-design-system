@@ -29,13 +29,14 @@ export default {
     { topic: 'Gizli ad', text: '`hideLabel` ile sayı çubuğun yanına geçer. Ekran okuyucu adı yine söyler.' },
     { topic: 'Dar kap', text: 'Çubuk kapla kısalır, sayı bölünmez. Adın ya da çubuğun yanında yer yoksa sayı alta iner.' },
     { topic: 'Boş hâl', text: 'Sıfırda çubuk boş görünür ve sayı yazar. Süresi bilinmeyen işte `value={null}` verilir. `max` henüz gelmediyse çubuk boş durur.' },
-    { topic: 'Hata hâli', text: 'Çubuk hatayı göstermez, geldiği yerde durur. Nedenini yanındaki `Alert` söyler.' },
+    { topic: 'Hata hâli', text: '`status="danger"` ile çubuk geldiği yerde durur ve kırmızıya döner, `message` ne yapılacağını söyler. Yalnızca yetişkin ekranında. Çocuk ekranında çubuk yerinde kalır, nedenini `Alert` söyler.' },
   ],
   motion: {
     story: 'Filling',
     moments: [
       { when: 'Değer artınca', what: 'Çubuk sağa kayar. Kabı kıpırdamaz.', tokens: ['motion.progress'] },
       { when: 'Dolunca', what: 'Sayının yanında yeşil işaret oturur.', tokens: ['motion.check'] },
+      { when: 'İş durunca', what: 'Çubuk yerinden oynamaz. Rengi değişir, altına cümlesi gelir.', tokens: ['motion.state'] },
       { when: 'Süre bilinmiyorsa', what: 'Parça gidip gelir. Azaltılmış harekette başta durur.', tokens: ['motion.loading'] },
     ],
   },

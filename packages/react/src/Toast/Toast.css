@@ -8,6 +8,11 @@
   background-color: var(--ds-toast-fill);
 }
 
+.ds-toast:where([data-tone='danger']) {
+  border-color: var(--ds-toast-danger-border);
+  background-color: var(--ds-toast-danger-fill);
+}
+
 /* Haberin yeri: ekranın üstü, ortası. Altındaki sayfa basılmayı sürdürür. */
 .ds-toasts {
   position: fixed;

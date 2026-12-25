@@ -8,11 +8,12 @@ import { useAdultOnly } from '../internal/adult-only.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { usePill } from '../internal/pill.ts';
 import { PressBox, pressedState } from '../internal/press.tsx';
 
 export interface IconButtonProps extends CoreIconButtonProps, NativeProps {}
 
-export function IconButton({ icon, label, onPress, variant = 'quiet', size, round, selected, selectedIcon, playing, loading, sound, disabled: off, testID, style, ref }: IconButtonProps) {
+export function IconButton({ icon, label, onPress, variant = 'quiet', size, shape, selected, selectedIcon, playing, loading, sound, disabled: off, testID, style, ref }: IconButtonProps) {
   const disabled = useDisabled(off);
   useAdultOnly('xs', size === 'xs');
   useAdultOnly('danger', variant === 'danger');
@@ -22,6 +23,7 @@ export function IconButton({ icon, label, onPress, variant = 'quiet', size, roun
   const quiet = variant === 'quiet';
   const colors = buttonColors(t, variant);
   const side = t.button.height[key];
+  const { radius } = usePill(shape, side, t.button.radius[key]);
   const ink = disabled ? t.icon.disabled : quiet ? (selected ? t.icon.primary : t.icon.default) : colors.text;
   return (
     <PressBox
@@ -31,7 +33,7 @@ export function IconButton({ icon, label, onPress, variant = 'quiet', size, roun
       inactive={disabled || loading}
       sound={sound}
       pressedFill={colors.pressed}
-      radius={round ? t.radius.full : t.button.radius[key]}
+      radius={radius}
       touch={{ width: side, height: side }}
       aria-label={loading ? `${label}, ${messages.loading}` : label}
       aria-busy={loading}

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { FileUploadTexts, useMessages, useUploadText, type FileUploadProps as CoreFileUploadProps, type UploadItem } from '@ds/core';
-import { CheckCircleIcon, CloseIcon, FileIcon, FileTableIcon, FileTextIcon, FileUploadIcon, NotYetIcon, RetryIcon, type IconData } from '@ds/icons';
+import { CheckCircleIcon, CloseIcon, FileIcon, FileTableIcon, FileTextIcon, FileUploadIcon, RetryIcon, WarningIcon, type IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { ProgressBar } from '../ProgressBar/ProgressBar.tsx';
@@ -65,7 +65,7 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
               gap: token.gap,
               padding: token.padding[size],
               borderWidth: t.lineWidth.control,
-              borderColor: disabled ? token.disabledBorder : field.status === 'not-yet' ? token.notYetBorder : token.border,
+              borderColor: disabled ? token.disabledBorder : field.status === 'danger' ? token.dangerBorder : token.border,
               backgroundColor: token.fill,
             },
           ]}
@@ -122,27 +122,27 @@ function Row({ file: { name, state, progress, message }, text, disabled, onRetry
   const messages = useMessages(FileUploadTexts);
   const t = useTokens();
   const token = t.fileUpload;
-  const note = state === 'not-yet' ? (message ?? messages.stopped(name)) : text;
+  const failed = state === 'failed';
+  const note = failed ? (message ?? messages.stopped(name)) : text;
   const grown = useTextScale(token.name.fontSize);
   return (
     <Animated.View
       role="listitem"
       style={[styles.row, { gap: token.gap, padding: token.rowPadding, borderRadius: token.rowRadius, backgroundColor: token.rowFill }, animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])]}
     >
-      {/* Yeniden dene butonu NotYet ile aynı oku taşır; ikisi yan yana durmaz. */}
-      <Icon icon={state === 'done' ? CheckCircleIcon : state === 'not-yet' && !onRetry ? NotYetIcon : iconOf(name)} tone={state === 'done' ? 'correct' : state === 'not-yet' ? 'not-yet' : 'primary'} />
+      <Icon icon={state === 'done' ? CheckCircleIcon : failed ? WarningIcon : iconOf(name)} tone={state === 'done' ? 'correct' : failed ? 'danger' : 'primary'} />
       {/* Büyük yazıda ada yer kalmazsa butonlar altına iner. */}
       <View style={[styles.about, { flexBasis: NAME * token.name.fontSize * grown, gap: token.textGap }]}>
         <Text style={[token.name, { color: t.text.default }]}>{name}</Text>
         {state === 'loading' ? (
           <ProgressBar label={messages.loading(name)} hideLabel size="sm" value={progress ?? null} max={1} valueLabel={text} />
         ) : (
-          note !== undefined && <Text style={[t.type.helper, { color: state === 'not-yet' ? t.text.default : t.text.soft }]}>{note}</Text>
+          note !== undefined && <Text style={[t.type.helper, { color: failed ? t.text.danger : t.text.soft }]}>{note}</Text>
         )}
       </View>
-      {((state === 'not-yet' && onRetry) || onRemove) && (
+      {((failed && onRetry) || onRemove) && (
         <View style={[styles.acts, { gap: token.gap }]}>
-          {state === 'not-yet' && onRetry && <IconButton icon={RetryIcon} label={messages.retry(name)} size="sm" disabled={disabled} onPress={onRetry} />}
+          {failed && onRetry && <IconButton icon={RetryIcon} label={messages.retry(name)} size="sm" disabled={disabled} onPress={onRetry} />}
           {onRemove && <IconButton icon={CloseIcon} label={messages.remove(name)} size="sm" disabled={disabled} onPress={onRemove} />}
         </View>
       )}

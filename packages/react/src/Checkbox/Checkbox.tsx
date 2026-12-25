@@ -48,7 +48,7 @@ export function Checkbox({ label, hideLabel, description, checked, defaultChecke
         data-testid={testID}
       />
       {/* Boşken de sayfada durur; sonra gelen cümle ancak böyle duyurulur. */}
-      <span id={ids.message} className="ds-checkbox__message" aria-live="polite">
+      <span id={ids.message} className="ds-checkbox__message" data-status={status} aria-live="polite">
         {message && <StatusIcon status={status} />}
         {message && <span className="ds-checkbox__text">{message}</span>}
       </span>

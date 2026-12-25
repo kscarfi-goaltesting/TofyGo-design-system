@@ -264,7 +264,7 @@ TofyGo bir yolculuktur: büyük tek renkli yüzeyler, köşeden taşan dev pati 
 - **Durum hep üç şeyle anlatılır:** ikon ya da biçim, kelime ve renk. Gri tonda da ayırt edilir.
 - **Yazı** Atkinson. Baloo yalnızca ekran başlığında ve kart adında (`type.display`, `title`, `card`). Öğretilen kelime, soru, buton ve sayı Atkinson.
 - **Beyaz yazı** yalnızca Passport ve Night Train üstünde. Sarı ve yeşil üstünde Night Train.
-- **Yok:** emoji, ince çizgi ikon, gölge, gradyan, kırmızı, kabarık buton, dönen halka, parlayan iskelet, kilit simgesi, yüzde (çocukta), can ve seri sayacı.
+- **Yok:** emoji, ince çizgi ikon, gölge, gradyan, çocuk ekranında kırmızı, kabarık buton, dönen halka, parlayan iskelet, kilit simgesi, yüzde (çocukta), can ve seri sayacı.
 - **Tofy** `CharacterStage` ile gelir ve soru cevaplanmadan önce, raporda, hata ve silme uyarısında görünmez.
 - **Yetişkin ekranı** aynı dildedir ama sakindir: daha sık yerleşim, eğim yok, karakter yok.
 

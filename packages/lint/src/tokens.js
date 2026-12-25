@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { nearest } from './nearest.js';
+import { isRed } from './values.js';
 
 /** @typedef {{ id: string, type: string, layer: 'ref' | 'semantic' | 'component', css?: string, js: string, value: string | Record<string, string>, description?: string }} Token */
 
@@ -64,6 +65,10 @@ export function tokenFor(property, value, kind, css = false) {
   const named = (/** @type {string} */ id) => both(tokens.find((token) => token.id === id));
   if (kind === 'font' || /^(?:font$|font-?size|line-?height)/i.test(property)) return `Use a whole type token, as ${css ? '"font: var(--ds-type-body)"' : 'font: var(--ds-type-body) on web, t.type.body in React Native'}, or the Text and Heading components.`;
   if (kind === 'easing') return `Use a motion token, which carries its own curve: ${named('motion.open')}.`;
+  if (kind === 'color' && isRed(value)) {
+    const part = /border|outline|stroke/i.test(property) ? 'border.danger' : /^(?:color|tint-?color|text)/i.test(property) ? 'text.danger' : 'fill.danger.default';
+    return `Red is the danger role and only adults see it, with an icon and words. Use ${part}: ${named(part)}. A child's miss is not-yet.`;
+  }
   const prefixes = (families.find(([pattern]) => pattern.test(property))?.[1] ?? (kind === 'color' ? 'fill.|surface.|text.' : 'space.|size.')).split('|');
   const lower = value.toLowerCase();
   const written = (cssNames[lower] ?? lower).replace(/^#(.)(.)(.)$/, '#$1$1$2$2$3$3').replace(/^-/, '');

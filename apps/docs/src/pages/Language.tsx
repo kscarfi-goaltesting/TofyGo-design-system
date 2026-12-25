@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState } from 'react';
 import { enMessages, trMessages } from '@ds/core';
-import { AnswerOption, Button, SearchField, Stack, Text, TextField } from '@ds/react';
+import { AppProvider, AnswerOption, Button, SearchField, Stack, Text, TextField } from '@ds/react';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
@@ -124,8 +124,8 @@ export function LanguagePage() {
               do: 'Mesaj nasıl düzeltileceğini söylüyor.',
               dont: 'Mesaj yalnızca hatayı bildiriyor.',
               why: '“Geçersiz” demek kapıyı kapatır. Ne yazılacağı kapıyı açar.',
-              good: <TextField label="Class code" status="not-yet" message="Use six letters or numbers." defaultValue="AB1" />,
-              bad: <TextField label="Class code" status="not-yet" message="Invalid input." defaultValue="AB1" />,
+              good: <AppProvider audience="adult"><TextField label="Class code" status="danger" message="Use six letters or numbers." defaultValue="AB1" /></AppProvider>,
+              bad: <AppProvider audience="adult"><TextField label="Class code" status="danger" message="Invalid input." defaultValue="AB1" /></AppProvider>,
             },
           ]}
         />

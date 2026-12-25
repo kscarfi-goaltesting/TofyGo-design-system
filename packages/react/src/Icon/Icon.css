@@ -34,6 +34,10 @@
   --_color: var(--ds-icon-not-yet);
 }
 
+.ds-icon:where([data-tone='danger']) {
+  --_color: var(--ds-icon-danger);
+}
+
 .ds-icon:where([data-tone='info']) {
   --_color: var(--ds-icon-info);
 }

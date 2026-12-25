@@ -7,15 +7,18 @@
   display: grid;
   align-items: center;
   max-inline-size: calc(100% - 2 * var(--ds-skip-link-inset));
-  min-block-size: var(--ds-skip-link-height);
-  padding-inline: var(--ds-skip-link-padding);
-  border-radius: var(--ds-skip-link-radius);
+  min-block-size: var(--_height);
+  padding-inline: calc(var(--ds-skip-link-padding) + var(--_room));
+  border-radius: var(--_radius);
   background-color: var(--ds-skip-link-fill);
   color: var(--ds-skip-link-text);
   font: var(--ds-skip-link-type);
   text-decoration: none;
   overflow-wrap: anywhere;
   transform: translateY(calc(-100% - 2 * var(--ds-skip-link-inset)));
+  --_height: var(--ds-skip-link-height);
+  --_radius: var(--ds-skip-link-radius);
+  --_room: 0px;
 }
 
 .ds-skip-link:where(:focus) {

@@ -1,11 +1,11 @@
 import type { IconData } from '@ds/icons';
-import type { CommonProps, ControlSize, NamedProps, TextContent } from './shared.ts';
+import type { CommonProps, ControlSize, NamedProps, ShapedProps, TextContent } from './shared.ts';
 
 export const buttonVariants = ['primary', 'secondary', 'quiet', 'accent', 'danger'] as const;
 export type ButtonVariant = (typeof buttonVariants)[number];
 
 /** Bir iş yapan buton. Ekranda tek ana buton olur, o da altta durur. */
-export interface ButtonProps extends CommonProps, NamedProps {
+export interface ButtonProps extends CommonProps, NamedProps, ShapedProps {
   /** Fiille başlar, en fazla üç kelime: "Continue", "Pick a city". */
   children: TextContent;
   /** Basılınca çalışır. */

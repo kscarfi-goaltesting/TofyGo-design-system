@@ -1,3 +1,6 @@
+import { emblemShape } from '@ds/brand';
+import { expect } from 'vitest';
+
 const overlap = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
 /** Köşedeki izin ekranda görünen parçaları ve gövdesi, kabının kestiği hâliyle. Çizilmeyen iz boş dizi verir. */
@@ -11,6 +14,14 @@ export function emblemParts(card: Element): DOMRect[] {
       return width > 0 && height > 0 ? [new DOMRect(left, top, width, height)] : [];
     });
   });
+}
+
+/** İz gerçekten görünür, sınav boş yere geçmez. Kendi amblemi olmayan marka köşeye iz basmaz. */
+export function expectEmblem(card: Element): DOMRect[] {
+  const parts = emblemParts(card);
+  if (emblemShape.own) expect(parts.length).toBeGreaterThan(1);
+  else expect(parts).toEqual([]);
+  return parts;
 }
 
 /** İzin üstüne düşen yazı satırları ve butonlar. Yazının kutusu değil, harflerin durduğu satırlar ölçülür. */

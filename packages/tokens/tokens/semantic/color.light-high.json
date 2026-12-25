@@ -15,6 +15,11 @@
       "$type": "color",
       "$value": "{ref.ink.700}",
       "$description": "Bağlantı ve sessiz buton. Bağlantının altı çizilidir"
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{ref.red.800}",
+      "$description": "Hata yazısı"
     }
   },
   "fill": {
@@ -69,6 +74,18 @@
         "$value": "{ref.brand.700}",
         "$description": "Dolan çubuk, açık anahtar, dolu parça"
       }
+    },
+    "danger": {
+      "default": {
+        "$type": "color",
+        "$value": "{ref.red.800}",
+        "$description": "Silme butonu"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{ref.red.900}",
+        "$description": "Basılan silme butonu"
+      }
     }
   },
   "border": {
@@ -115,6 +132,11 @@
       "$type": "color",
       "$value": "{ref.ink.600}",
       "$description": "Boş damga yerinin kesik çizgisi"
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{ref.red.800}",
+      "$description": "Hatanın kenarı"
     }
   },
   "icon": {
@@ -137,6 +159,11 @@
     "info": {
       "$type": "color",
       "$value": "{ref.brand.700}"
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{ref.red.800}",
+      "$description": "Hatanın ikonu"
     },
     "reward": {
       "$type": "color",

@@ -301,7 +301,7 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `icon` (zorunlu) | `IconData` |  | İkonun kendisi: `import { ListenIcon } from '@tofygo/icons'`. Yalnızca kullandığın ikon indirilir. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'sm'` | 24, 32 ya da 48 px. 24'ten küçük ikon yoktur. |
-| `tone` | `'default' \| 'soft' \| 'primary' \| 'correct' \| 'not-yet' \| 'info' \| 'reward' \| 'inherit'` | `'default'` | `inherit` yanındaki yazının rengini alır. |
+| `tone` | `'default' \| 'soft' \| 'primary' \| 'correct' \| 'not-yet' \| 'danger' \| 'info' \| 'reward' \| 'inherit'` | `'default'` | `inherit` yanındaki yazının rengini alır. |
 | `label` | `string` |  | İkon tek başına anlam taşıyorsa adı. Verilmezse ikon süstür ve ekran okuyucu onu atlar. |
 | `playing` | `boolean` | `false` | Sürerken ikonun kendi hareketi döner. Örnek: ses çalarken dinleme dalgası. |
 | `playKey` | `string \| number` |  | Her değiştiğinde ikonun hareketi bir kez oynar, en çok 420 ms. |
@@ -325,7 +325,7 @@ export default function Example() {
 
 Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
 
-Doğrudan okuduğu anlamsal değerler: `icon.correct` `icon.default` `icon.info` `icon.not-yet` `icon.primary` `icon.reward` `icon.soft` `size.icon.sm` `size.icon.md` `size.icon.lg`
+Doğrudan okuduğu anlamsal değerler: `icon.correct` `icon.danger` `icon.default` `icon.info` `icon.not-yet` `icon.primary` `icon.reward` `icon.soft` `size.icon.sm` `size.icon.md` `size.icon.lg`
 
 ## Yakın bileşenler
 

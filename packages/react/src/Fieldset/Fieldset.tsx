@@ -8,7 +8,7 @@ export interface FieldsetProps extends CoreFieldsetProps, WebProps<HTMLFieldSetE
 
 export function Fieldset({ legend, description, children, status, message, disabled: off, name, form, testID, className, id, ref }: FieldsetProps) {
   const disabled = useDisabled(off);
-  const { ids, aria } = useField({ label: legend, description, message, id });
+  const { ids, aria } = useField({ label: legend, description, message, status, id });
   return (
     <fieldset ref={ref} id={ids.control} className={cx('ds-fieldset', className)} aria-describedby={aria['aria-describedby']} disabled={disabled} name={name} form={form} data-testid={testID}>
       <legend className="ds-fieldset__legend">{legend}</legend>

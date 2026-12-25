@@ -78,7 +78,7 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
   );
   const arrow = <Icon icon={ChevronDownIcon} tone="inherit" className="ds-select__arrow" />;
   const control = { ref: buttonRef, id: ids.control, form, 'data-testid': testID, 'aria-labelledby': `${ids.label} ${valueId}`, className: 'ds-field__control ds-select__button' };
-  const box = { size, status: field.status, disabled, readOnly };
+  const box = { size, shape: field.shape, status: field.status, disabled, readOnly };
 
   // Açılmayan alan React Aria'ya hiç girmez. Salt okunurken değer bir yazıdır: seçilir ve kopyalanır.
   if (disabled || readOnly)

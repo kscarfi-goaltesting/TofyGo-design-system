@@ -142,7 +142,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
       </div>
       {last > 0 && (
         <div className="ds-carousel__controls">
-          <IconButton icon={ChevronLeftIcon} label={common.previous} variant="secondary" round disabled={!canPrevious} onPress={() => move(index - 1)} />
+          <IconButton icon={ChevronLeftIcon} label={common.previous} variant="secondary" shape="pill" disabled={!canPrevious} onPress={() => move(index - 1)} />
           {last < MOST_DOTS ? (
             <span className="ds-carousel__dots" aria-hidden="true">
               {Array.from({ length: last + 1 }, (_, dot) => (
@@ -154,7 +154,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
               {messages.short(at + 1, last + 1)}
             </span>
           )}
-          <IconButton icon={ChevronRightIcon} label={common.next} variant="secondary" round disabled={!canNext} onPress={() => move(index + 1)} />
+          <IconButton icon={ChevronRightIcon} label={common.next} variant="secondary" shape="pill" disabled={!canNext} onPress={() => move(index + 1)} />
         </div>
       )}
       <Announce text={news} />

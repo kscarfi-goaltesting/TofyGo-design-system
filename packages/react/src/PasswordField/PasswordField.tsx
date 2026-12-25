@@ -25,7 +25,7 @@ export function PasswordField({ defaultValue = '', purpose = 'current', rules, s
           </span>
         }
       >
-        <FieldBox size={size} status={field.status} disabled={disabled} readOnly={field.readOnly}>
+        <FieldBox size={size} shape={field.shape} status={field.status} disabled={disabled} readOnly={field.readOnly}>
           <input
             {...aria}
             {...props}

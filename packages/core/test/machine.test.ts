@@ -1,3 +1,4 @@
+import { brand } from '@ds/brand';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import tokens from '../../tokens/tokens/semantic/motion.json';
 import { createStore, randomInt, resetWarnings, runMachine, shuffle, timing, warnOnce } from '../src/logic/index.ts';
@@ -44,7 +45,7 @@ describe('uyarı', () => {
     warnOnce('a', 'bir');
     warnOnce('a', 'bir');
     expect(warn).toHaveBeenCalledTimes(1);
-    expect(warn).toHaveBeenCalledWith('[marka] bir');
+    expect(warn).toHaveBeenCalledWith(`[${brand.name}] bir`);
   });
 
   it('üründe hiç yazmaz', () => {
@@ -94,6 +95,7 @@ describe('süreler token ile aynıdır', () => {
     ['close', ms(motion.close.$value.duration)],
     ['reduced', ms(motion.reduced.$value.duration)],
     ['memoryHold', ms(delay.memory.$value)],
+    ['foundHold', ms(delay.found.$value)],
     ['typeahead', ms(delay.typeahead.$value)],
     ['tooltip', ms(delay.tooltip.$value)],
     ['videoControls', ms(delay['video-controls'].$value)],
@@ -103,6 +105,6 @@ describe('süreler token ile aynıdır', () => {
   });
 
   it('her sürenin token karşılığı vardır', () => {
-    expect(Object.keys(timing)).toHaveLength(23);
+    expect(Object.keys(timing)).toHaveLength(24);
   });
 });

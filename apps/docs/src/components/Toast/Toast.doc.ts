@@ -35,7 +35,7 @@ export default {
     { topic: 'Dar kap', text: 'Ekranın iki kenarından içeride durur, iş butonu yazının altına iner.' },
     { topic: 'Uzun metin', text: 'Başlık ve açıklama alt satıra iner, kesilmez. Uzun haber için `Alert` daha uygundur.' },
     { topic: 'Boş hâl', text: 'Yoktur: haber yokken ekranda hiçbir şey durmaz. Okuyucunun dinlediği bölge görünmez.' },
-    { topic: 'Hata hâli', text: 'Yarıda kalan iş `not-yet` tonuyla ve “Try again” işiyle verilir. Düzeltilmesi gereken hata `Alert` ile kalıcı yazılır.' },
+    { topic: 'Hata hâli', text: 'Yarıda kalan iş yetişkin ekranında `danger` tonuyla ve “Send again” gibi bir işle verilir, okunup kapatılana kadar bekler. Düzeltilmesi gereken hata `Alert` ile kalıcı yazılır.' },
   ],
   motion: {
     story: 'Live',

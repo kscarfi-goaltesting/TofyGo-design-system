@@ -1,9 +1,9 @@
 import type { IconData } from '@ds/icons';
 import type { ButtonVariant } from './Button.ts';
-import type { CommonProps, ControlSize } from './shared.ts';
+import type { CommonProps, ControlSize, ShapedProps } from './shared.ts';
 
-/** Yazısız buton. Çocuk ekranında yalnızca kapat, geri ve dinle içindir. */
-export interface IconButtonProps extends CommonProps {
+/** Yazısız buton. Çocuk ekranında yalnızca kapat, geri ve dinle içindir. `shape="pill"` onu daire yapar. */
+export interface IconButtonProps extends CommonProps, ShapedProps {
   /** `@ds/icons` içinden bir ikon: `icon={ListenIcon}`. */
   icon: IconData;
   /** Butonun adı. Görünmez, ekran okuyucu ve sesle kullanım için zorunludur. */
@@ -17,8 +17,6 @@ export interface IconButtonProps extends CommonProps {
    * @default child 'lg', adult 'md'
    */
   size?: ControlSize | undefined;
-  /** Köşe yerine tam yuvarlak. */
-  round?: boolean | undefined;
   /** Verilirse buton açılıp kapanan bir seçim olur. */
   selected?: boolean | undefined;
   /** Seçiliyken görünen ikon. Seçim yalnızca renkle anlatılmaz. */

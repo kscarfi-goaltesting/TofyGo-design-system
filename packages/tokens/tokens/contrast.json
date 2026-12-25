@@ -1,6 +1,6 @@
 {
   "$description": "Her modda ölçülen renk çiftleri. Sayı beklenenden farklıysa derleme durur: bir çift sessizce kaybolmasın.",
-  "expected": 1010,
+  "expected": 1122,
   "minimum": {
     "normal": {
       "text": 4.5,
@@ -290,7 +290,7 @@
       ]
     },
     {
-      "what": "danger zeminin yazısı",
+      "what": "Silme butonunun yazısı",
       "kind": "text",
       "fg": [
         "text.on-danger"
@@ -301,7 +301,7 @@
       ]
     },
     {
-      "what": "danger-subtle zeminin yazısı",
+      "what": "Hata kutusunun yazısı",
       "kind": "text",
       "fg": [
         "text.on-danger-subtle"
@@ -473,15 +473,40 @@
       ]
     },
     {
-      "what": "Silme",
-      "kind": "ui",
+      "what": "Hatanın cümlesi ve silen satırın yazısı",
+      "kind": "text",
       "fg": [
-        "border.danger"
+        "text.danger"
       ],
       "on": [
+        "surface.canvas",
         "surface.default",
         "surface.raised",
-        "surface.overlay"
+        "surface.overlay",
+        "surface.sunken",
+        "surface.selected",
+        "surface.record",
+        "fill.danger.subtle",
+        "fill.neutral.default"
+      ]
+    },
+    {
+      "what": "Hatanın kenarı ve ikonu",
+      "kind": "ui",
+      "fg": [
+        "border.danger",
+        "icon.danger"
+      ],
+      "on": [
+        "surface.canvas",
+        "surface.default",
+        "surface.raised",
+        "surface.overlay",
+        "surface.sunken",
+        "surface.selected",
+        "surface.record",
+        "fill.danger.subtle",
+        "fill.neutral.default"
       ]
     },
     {
@@ -539,6 +564,19 @@
       "kind": "ui",
       "fg": [
         "fill.progress.full"
+      ],
+      "on": [
+        "fill.progress.empty",
+        "surface.canvas",
+        "surface.default",
+        "surface.raised"
+      ]
+    },
+    {
+      "what": "Duran ilerlemenin dolu kısmı",
+      "kind": "ui",
+      "fg": [
+        "fill.danger.default"
       ],
       "on": [
         "fill.progress.empty",

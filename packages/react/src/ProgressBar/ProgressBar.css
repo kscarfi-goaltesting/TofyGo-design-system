@@ -68,6 +68,26 @@
   transition: transform var(--ds-motion-progress);
 }
 
+/* Duran iş kaldığı yerde kırmızıya döner. Ne yapılacağını altındaki cümle söyler. */
+.ds-progress-bar:where([data-status='danger']) .ds-progress-bar__fill {
+  background-color: var(--ds-progress-bar-danger-fill);
+}
+
+.ds-progress-bar__message {
+  display: flex;
+  flex: 1 0 100%;
+  gap: var(--ds-progress-bar-gap);
+  align-items: flex-start;
+  order: 2;
+  min-inline-size: 0;
+  color: var(--ds-text-default);
+  font: var(--ds-type-helper);
+}
+
+.ds-progress-bar:where([data-status='danger']) .ds-progress-bar__message {
+  color: var(--ds-text-danger);
+}
+
 /* Süresi bilinmeyen iş: parça gidip gelir. Azaltılmış harekette başta durur, ne olduğunu yazı söyler. */
 .ds-progress-bar__fill:where([data-waiting]) {
   inline-size: calc(var(--ds-progress-bar-wait-width) * 100%);

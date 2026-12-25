@@ -1,3 +1,4 @@
+import { emblemShape } from '@ds/brand';
 import { surfaceTones } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it } from 'vitest';
@@ -88,7 +89,7 @@ describe('Surface', () => {
     await expect.poll(() => new Set([...emblem.querySelectorAll('image')].map((image) => image.getAttribute('href'))).size).toBe(4);
     await rerender(<Surface emblem="bottom-right">We were here!</Surface>);
     expect(container.querySelector('.ds-emblem-window')).toBeNull();
-    expect(container.querySelector('.ds-surface__emblem svg')).not.toBeNull();
+    expect(container.querySelector('.ds-surface__emblem svg') !== null).toBe(emblemShape.own);
   });
 
   it('aynı tonun içindeki kart çizilmez: girintisi, köşesi ve izi kalkar', async () => {
@@ -113,13 +114,15 @@ describe('Surface', () => {
       const surface = getByTestId(id).element();
       const { backgroundColor, borderTopLeftRadius } = getComputedStyle(surface);
       const { paddingLeft } = getComputedStyle(surface.querySelector(':scope > .ds-surface__content')!);
-      return { ground: backgroundColor !== 'rgba(0, 0, 0, 0)', padding: paddingLeft !== '0px', radius: borderTopLeftRadius !== '0px' };
+      return { ground: backgroundColor !== 'rgba(0, 0, 0, 0)', padding: paddingLeft !== '0px', radius: borderTopLeftRadius };
     };
-    expect(look('same')).toEqual({ ground: false, padding: false, radius: false });
+    // Köşesi keskin markada kartın köşesi de 0 olabilir: beklenen değer token'dandır.
+    const card = { ground: true, padding: true, radius: `${light.surface.radius}px` };
+    expect(look('same')).toEqual({ ground: false, padding: false, radius: '0px' });
     expect(getByTestId('same').element().querySelector('.ds-surface__emblem')).toBeNull();
-    expect(look('other')).toEqual({ ground: true, padding: true, radius: true });
-    expect(look('again')).toEqual({ ground: true, padding: true, radius: true });
+    expect(look('other')).toEqual(card);
+    expect(look('again')).toEqual(card);
     // Card kendi zeminini çizer: içindeki yüzey yine karttır.
-    expect(look('card')).toEqual({ ground: true, padding: true, radius: true });
+    expect(look('card')).toEqual(card);
   });
 });

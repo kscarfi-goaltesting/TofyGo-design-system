@@ -22,7 +22,7 @@ export default {
   'say-what-is-missing': {
     do: (
       <Stack gap="sm">
-        <Checkbox label="I agree to the terms" status="not-yet" message="Tick this box to go on." />
+        <Checkbox label="I agree to the terms" status="danger" message="Tick this box to go on." />
         <Button>Create account</Button>
       </Stack>
     ),

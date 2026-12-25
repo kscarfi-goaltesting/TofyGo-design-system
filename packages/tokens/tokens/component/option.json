@@ -94,6 +94,9 @@
       "soft": {
         "$value": "{text.soft}"
       },
+      "danger": {
+        "$value": "{text.danger}"
+      },
       "disabled": {
         "$value": "{text.disabled}"
       }
@@ -104,7 +107,7 @@
         "$value": "{icon.primary}"
       },
       "danger": {
-        "$value": "{icon.default}"
+        "$value": "{icon.danger}"
       },
       "disabled": {
         "$value": "{icon.disabled}"
@@ -113,6 +116,11 @@
     "pressed": {
       "$type": "color",
       "$value": "{fill.neutral.pressed}"
+    },
+    "danger-pressed": {
+      "$type": "color",
+      "$value": "{fill.danger.subtle}",
+      "$description": "Silen satırın basılı zemini. Koyu temada kırmızı yazı lila zeminde okunmaz"
     },
     "line": {
       "$type": "color",

@@ -230,7 +230,7 @@ The book is written in Turkish; code, props, tokens and child-facing copy are En
 
 Rules to know before writing anything:
 
-- Colors, sizes, durations and fonts come only from tokens. No shadows, gradients, blur or red.
+- Colors, sizes, durations and fonts come only from tokens. No shadows, gradients or blur. Red is \`danger\`, for adults only.
 - One primary button on a screen, at the bottom.
 - After a miss: "Not yet. Listen once more." Then a hint, then the answer. No lives, countdown, lost streak or ranking.
 - A sentence for a child has at most 8 words.

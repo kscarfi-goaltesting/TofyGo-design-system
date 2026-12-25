@@ -39,6 +39,8 @@ export const timing = {
   toastWithAction: 10000,
   /** Eşleşmeyen iki kartın açık kaldığı süre. Çocuk ikisini de okuyabilmeli. `delay.memory` */
   memoryHold: 1200,
+  /** Bulunan nesnenin cümlesinin durduğu süre. Çocuk okuyabilmeli; sonra sıradaki sorulur. `delay.found` */
+  foundHold: 1500,
   /** Yazarak seçmede iki tuş arasındaki en uzun ara. `delay.typeahead` */
   typeahead: 1000,
   /** Fare durduktan ya da parmak bastıktan sonra açıklamanın açılması. `delay.tooltip` */

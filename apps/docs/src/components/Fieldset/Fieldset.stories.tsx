@@ -33,8 +33,8 @@ export const Overview: Story = {
         </Fieldset>
       </Card>
       <Card>
-        <Fieldset legend="Email" status="not-yet" message="Add a name to go on.">
-          <TextField label="Your name" status="not-yet" />
+        <Fieldset legend="Email" status="danger" message="Add a name to go on.">
+          <TextField label="Your name" status="danger" message="Write the name you use at school." />
           <Switch label="Weekly report" defaultChecked />
         </Fieldset>
       </Card>

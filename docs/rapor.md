@@ -58,7 +58,7 @@ Görev dosyası "kusursuz" sözünü bu kapıların geçmesi olarak tanımlıyor
 | 14. Kapılar | `pnpm verify`, biri düşerse iş bitmemiştir | ✅ 22 adım. [51675351942](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51675351942) yeşil, [sonrakiler burada](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/workflows/denetim.yml) |
 | 15. Fazlar | Üç yerde durup onay almak | Hepsi tek seferde yapıldı; durmamamı siz istediniz |
 | 16. Çalışma biçimi | Faz başına PR | Ana dala doğrudan yazıldı; bunu siz istediniz |
-| 17. Yapma | Gölge, gradyan, cam, kırmızı, emoji ikon, TOEFL, "wrong" | Lint ve marka denetçisi her gönderimde tarıyor: 0 |
+| 17. Yapma | Gölge, gradyan, cam, çocuk ekranında kırmızı, emoji ikon, TOEFL, "wrong" | Lint ve marka denetçisi her gönderimde tarıyor: 0 |
 
 ### Performans
 

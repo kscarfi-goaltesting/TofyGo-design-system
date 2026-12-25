@@ -41,7 +41,7 @@ Aşağıdakiler geçerlidir. Ayrıntısı ve sonradan değişeni `docs/decisions
 | Kitle | `child` ve `adult` iki yoğunluk modu | Çocuk ekranı ile öğretmen paneli aynı ölçüyü kullanamaz |
 | Doküman dili | Türkçe metin, İngilizce kod ve prop adları | Ekip Türkçe okur |
 | İkon | Solar **Bold**, ayrıca TofyGo'nun 19 kendi ikonu | Marka ince çizgi ikonu yasaklıyor |
-| Kırmızı | Yok. Yanlış cevap "henüz değil", silme işlemi `critical` | Marka kuralı |
+| Kırmızı | Yalnızca yetişkinde: silme ve hata, `danger` ([karar 0014](decisions/0014-kirmizi-danger.md)). Çocuğun yanlış cevabı "henüz değil" | Geri alınamayan iş ilk bakışta ayrılmalı; çocuk ekranında baskı dili yok |
 | Yayın | GitHub sürümü ve GitHub Pages. npm'e çıkılmaz | npm'de yayımlanan geri alınamaz |
 
 Uygulama Expo ile yazılacak; paketler GitHub sürümünden kurulur.
@@ -101,7 +101,7 @@ Biçim: DTCG 2025.10. Önek: `--tg-`.
 | Bileşen | `button.height.lg`, `answer-option.fill.correct` | Yalnızca o bileşen |
 
 - **Kapsam:** renk, yazı, boşluk, boyut, köşe, kenarlık, katman sırası, kırılım noktası, opaklık, hareket (süre, eğri, gecikme), ses, titreşim. Kodda bunlardan birinin elle yazılmış hâli hatadır.
-- **Roller:** `primary`, `secondary`, `neutral`, `correct`, `not-yet`, `info`, `accent`, `critical`, `inverse`.
+- **Roller:** `primary`, `secondary`, `neutral`, `correct`, `not-yet`, `info`, `accent`, `danger`, `inverse`.
 - **Yoğunluklar:** `default`, `strong`, `subtle`, `subtlest` ve üstüne gelen metin için `on-*`.
 - **Modlar:** tema (`light`, `dark`, `auto`) × kitle (`child`, `adult`) × kontrast (`normal`, `high`). Bileşen kodu hangi modda olduğunu bilmez.
 - **Web:** `data-theme`, `data-audience`, `data-contrast`. İç içe kullanılabilir, en yakın olan kazanır.

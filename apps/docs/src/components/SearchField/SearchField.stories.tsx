@@ -1,6 +1,7 @@
 import { searchFieldSizes } from '@ds/core';
 import { SearchField, Stack } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
+import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -43,3 +44,6 @@ export const Overview: Story = {
     </Stack>
   ),
 };
+
+/** Genel bakışın tamamı hap biçimde. */
+export const Pill: Story = { ...Overview, decorators: inPill };

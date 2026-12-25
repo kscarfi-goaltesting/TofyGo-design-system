@@ -1,8 +1,9 @@
 import * as own from '../generated/index.js';
 import { brandedWith } from './branded.ts';
-import type { Brand, Character, EmblemShape, EmblemWindow, LogoShape, Segment } from './types.ts';
+import type { Brand, Character, EmblemShape, EmblemWindow, LetterShape, LogoShape, Segment } from './types.ts';
 
-export type { Brand, Character, EmblemShape, EmblemWindow, LogoShape, Segment } from './types.ts';
+export { letterGroupOf } from './letters.ts';
+export type { Brand, Character, EmblemShape, EmblemWindow, LetterShape, LogoShape, Segment } from './types.ts';
 
 export const brand = own.brand as Brand;
 
@@ -20,6 +21,9 @@ export const character = own.character as Character | null;
 export const hasCharacter: boolean = own.character !== null;
 
 export const logoShape = own.logo as LogoShape;
+
+/** Harflerin eni: kelimenin sığıp sığmadığı bununla hesaplanır. */
+export const letterShape = own.letters as LetterShape;
 
 /** Parçanın yerine oturması. Elips kendi merkezinde döner; yolu olan parça yerinde çizilidir, yalnızca büyür. */
 export function segmentTransform({ d, cx, cy, rotate, scale = 1 }: Segment & { readonly scale?: number }): string | undefined {

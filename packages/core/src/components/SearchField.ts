@@ -1,10 +1,10 @@
-import type { CommonProps } from './shared.ts';
+import type { CommonProps, ShapedProps } from './shared.ts';
 
 export const searchFieldSizes = ['xs', 'sm', 'md', 'lg'] as const;
 export type SearchFieldSize = (typeof searchFieldSizes)[number];
 
 /** Arama alanı. Büyüteç ikonu ve silme butonu kendiliğinden gelir. */
-export interface SearchFieldProps extends CommonProps {
+export interface SearchFieldProps extends CommonProps, ShapedProps {
   /** Aranan şey: "Search students". */
   label: string;
   /** Etiketi görünmez yapar. Büyüteç ikonu aramayı anlatır. */

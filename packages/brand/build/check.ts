@@ -74,6 +74,7 @@ function identity({ id, json }: Brand, error: Say): void {
   if (!/^[a-z][a-z0-9]{1,3}$/.test(json.prefix ?? '')) error(`${file} → prefix`, 'sınıf ve CSS değişkeni öneki: iki ile dört küçük harf, örneğin "ab" yazarsan --ab-text-default olur.');
   if (!/^@[a-z0-9][a-z0-9-]*$/.test(json.scope ?? '')) error(`${file} → scope`, 'paketlerin kapsamı: @ işaretiyle başlar, örneğin "@acme".');
   if (json.prefix === 'ds' || json.scope === '@ds') error(file, '"ds" ortak kodun kendi önekidir, marka başka bir önek seçer.');
+  if (!['rounded', 'pill'].includes(json.shape)) error(`${file} → shape`, 'kontrollerin köşesi: "rounded" köşe ölçeğini kullanır, "pill" buton, alan ve sekmeyi hap yapar.');
   if (!json.description?.trim()) error(`${file} → description`, 'markanın kime ne hissettirdiğini bir cümleyle yaz.');
   if (!json.about?.trim()) error(`${file} → about`, 'aynı cümlenin kısa İngilizcesi: "a banking app for small shops". Yapay zekâ araçlarına söylenir.');
   for (const other of brandIds()) {
@@ -131,6 +132,7 @@ function pictures(brand: Brand, error: Say, note: Say): void {
   const { pictures: own } = brand;
   if (!Object.keys(own.cities).length) note('pictures/pictures.json → cities', 'şehir yok: pasaport, damga ve şehir penceresi boş kalır.');
   if (!Object.keys(own.words).length) note('pictures/pictures.json → words', 'kelime çizimi yok: kelime kartları resimsiz kalır.');
+  for (const [city, { time }] of Object.entries(own.cities)) if (!own.dayTimes.includes(time as string)) error(`pictures/pictures.json → cities.${city}.time`, `"${String(time)}" saatlerde yok. Olanlar: ${own.dayTimes.join(', ')}.`);
   for (const city of own.firstCities) if (!own.cities[city]) error('pictures/pictures.json → firstCities', `"${city}" şehirlerde yok.`);
   for (const family of familiesOf(brand)) {
     const files = family.names.flatMap((name) => {
@@ -153,7 +155,7 @@ function clips(brand: Brand, folder: 'emblem' | 'character', name: string, file:
 function emblem(brand: Brand, error: Say, note: Say): void {
   const { emblem: own } = brand;
   if (!own) return note('emblem/emblem.json', 'markanın imza biçimi yok: beceri ilerlemesi dört yalın kareyle çizilir, köşeye iz basılmaz.');
-  if (!own.name?.en || !own.name.tr) error('emblem/emblem.json → name', 'amblemin adı yok. Örnek: { "en": "paw", "tr": "pati" }');
+  if (!own.name?.en || !own.name.tr) error('emblem/emblem.json → name', 'amblemin adı yok. Örnek: { "en": "leaf", "tr": "yaprak" }');
   if (own.viewBox !== '0 0 480 384') error('emblem/emblem.json → viewBox', `"0 0 480 384" olmalı, "${own.viewBox}" yazıyor. Bileşenlerin ayırdığı yer bu orandadır.`);
   if (own.segments?.length !== 4) error('emblem/emblem.json → segments', 'dört parça ister, sırasıyla: reading, listening, speaking, writing.');
   for (const name of ['emblem-fill', 'emblem-loading', 'stamp-press']) {
@@ -174,7 +176,7 @@ function character(brand: Brand, error: Say, note: Say): void {
       if (!motion.alt?.en || !motion.alt.tr) error(`character/character.json → motions.${name}.alt`, 'duruşu bir cümleyle anlat, iki dilde. Ekran okuyucu bunu söyler.');
     }
   }
-  for (const pose of ['suitcase', 'waiting', 'passport']) if (!own.poses?.[pose]) error(`character/character.json → poses.${pose}`, 'poz yok. Yükleme, boş ekran ve pasaport bunu ister; başka bir çizimi `file` ile gösterebilirsin.');
+  for (const pose of ['suitcase', 'waiting', 'passport', 'map']) if (!own.poses?.[pose]) error(`character/character.json → poses.${pose}`, 'poz yok. Yükleme, boş ekran, bağlantı ekranı ve pasaport bunu ister; başka bir çizimi `file` ile gösterebilirsin.');
 }
 
 function sounds(brand: Brand, error: Say, note: Say): void {

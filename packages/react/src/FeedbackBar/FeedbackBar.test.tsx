@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { hasCharacter } from '@ds/brand';
 import { useAnswerFlow, type FeedbackBarProps } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
@@ -84,7 +85,7 @@ describe('FeedbackBar', () => {
     const { container, update } = await render(<FeedbackBar kind="hint" message="It says “meow”." onAction={noop} />);
     expect(container.querySelector('.ds-character-stage')).toBeNull();
     await update(<FeedbackBar kind="correct" onAction={noop} />);
-    await expect.poll(() => container.querySelector('.ds-character-stage')?.getAttribute('aria-hidden')).toBe('true');
+    await expect.poll(() => container.querySelector('.ds-character-stage')?.getAttribute('aria-hidden')).toBe(hasCharacter ? 'true' : undefined);
   });
 
   it('işlem yalnızca uygulamanındır', async () => {
@@ -121,16 +122,18 @@ describe('FeedbackBar', () => {
   it('karakter en az 96 px görünür, butonla aynı hizada başlar ve çubuğu büyütmez', async () => {
     const { container, update } = await render(<FeedbackBar kind="correct" onAction={noop} />, { motion: 'reduce' });
     const height = () => container.querySelector('.ds-feedback-bar__panel')!.getBoundingClientRect().height;
-    await expect.poll(() => container.querySelector('.ds-character-stage__still svg')).not.toBeNull();
-    const shapes = [...container.querySelectorAll('.ds-character-stage__still path')].map((shape) => shape.getBoundingClientRect()).filter((box) => box.width > 0);
-    const [left, top, bottom] = [Math.min(...shapes.map((box) => box.left)), Math.min(...shapes.map((box) => box.top)), Math.max(...shapes.map((box) => box.bottom))];
-    expect(bottom - top).toBeGreaterThanOrEqual(96);
-    // Firefox çizimin kutusunu 2-3 px geniş verir; kutu orada da aynı yerdedir.
-    expect(Math.abs(left - container.querySelector('.ds-button')!.getBoundingClientRect().left)).toBeLessThanOrEqual(3);
-    expect(top).toBeLessThan(container.querySelector('.ds-feedback-bar__panel')!.getBoundingClientRect().top);
+    if (hasCharacter) {
+      await expect.poll(() => container.querySelector('.ds-character-stage__still svg')).not.toBeNull();
+      const shapes = [...container.querySelectorAll('.ds-character-stage__still path')].map((shape) => shape.getBoundingClientRect()).filter((box) => box.width > 0);
+      const [left, top, bottom] = [Math.min(...shapes.map((box) => box.left)), Math.min(...shapes.map((box) => box.top)), Math.max(...shapes.map((box) => box.bottom))];
+      expect(bottom - top).toBeGreaterThanOrEqual(96);
+      // Firefox çizimin kutusunu 2-3 px geniş verir; kutu orada da aynı yerdedir.
+      expect(Math.abs(left - container.querySelector('.ds-button')!.getBoundingClientRect().left)).toBeLessThanOrEqual(3);
+      expect(top).toBeLessThan(container.querySelector('.ds-feedback-bar__panel')!.getBoundingClientRect().top);
+    }
     const withCharacter = height();
     await update(<FeedbackBar kind="correct" character={false} onAction={noop} />);
-    // Karaktersiz çubuktan en çok, tek satırlık yazı ile buton boyu arasındaki fark kadar yüksektir.
-    expect(withCharacter - height()).toBeLessThanOrEqual(24);
+    // Karaktersiz çubuktan en çok, tek satırlık yazı ile buton boyu arasındaki fark kadar yüksektir. Maskotu olmayan markada fark yoktur.
+    expect(withCharacter - height()).toBeLessThanOrEqual(hasCharacter ? 24 : 0);
   });
 });

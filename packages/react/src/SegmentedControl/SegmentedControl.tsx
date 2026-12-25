@@ -7,6 +7,7 @@ import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell, useField } from '../internal/field.tsx';
 import { useFormField } from '../internal/form-field.ts';
+import { usePill } from '../internal/pill.ts';
 import { segmentForms, useFit, wideSegmentForms } from '../internal/fit.ts';
 import { Slide } from '../internal/slide.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
@@ -43,7 +44,7 @@ function Segment({ option, onChoose, ...input }: SegmentProps) {
   );
 }
 
-export function SegmentedControl({ label, hideLabel, options, value: given, defaultValue, onChange, size = 'md', fullWidth, disabled: off, name, form, required, testID, className, id, ref }: SegmentedControlProps) {
+export function SegmentedControl({ label, hideLabel, options, value: given, defaultValue, onChange, size = 'md', shape, fullWidth, disabled: off, name, form, required, testID, className, id, ref }: SegmentedControlProps) {
   const disabled = useDisabled(off);
   useAdultOnly('xs', size === 'xs');
   const group = useId();
@@ -60,7 +61,7 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
         role="radiogroup"
         aria-labelledby={ids.label}
         aria-disabled={disabled || undefined}
-        className="ds-segmented-control__track"
+        className={cx('ds-segmented-control__track', usePill(shape))}
         data-size={size}
         data-full-width={fullWidth || undefined}
         data-disabled={disabled || undefined}

@@ -1,7 +1,7 @@
 import type { CreateAudio } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
-import { emblemHits, emblemParts } from '../../test/emblem.ts';
+import { emblemHits, expectEmblem } from '../../test/emblem.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { FlashCard } from './FlashCard.tsx';
 
@@ -109,8 +109,8 @@ describe('FlashCard', () => {
         const faces = [...container.querySelectorAll('.ds-flash-card__face')];
         expect(faces.map((face) => emblemHits(face, '.ds-word-face__text, .ds-flash-card__meaning'))).toEqual([[], []]);
         expect(emblemHits(container, '.ds-audio-button__press')).toEqual([]);
-        // Kısa yazıda iz gerçekten görünür, sınav boş yere geçmez.
-        if (width === 342 && index === 0) for (const face of faces) expect(emblemParts(face).length).toBeGreaterThan(1);
+        // Kısa yazıda iz iki yüzde de görünür.
+        if (width === 342 && index === 0) faces.forEach(expectEmblem);
         await unmount();
       }
   });

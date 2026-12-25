@@ -68,6 +68,9 @@
       "default": {
         "$value": "{text.link}"
       },
+      "danger": {
+        "$value": "{text.danger}"
+      },
       "pressed": {
         "$value": "{text.default}"
       },

@@ -3,6 +3,7 @@ import { ArrowLeftIcon, BookBookmarkIcon, BookmarkIcon, CloseIcon, ListenIcon, T
 import { IconButton, Stack } from '@ds/ui';
 import { useState } from 'react';
 import { AdultOnly } from '../../adult-only.tsx';
+import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -16,8 +17,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const Listen: Story = { args: { icon: ListenIcon, label: 'Listen', variant: 'primary', round: true, size: 'xl' } };
-export const Playing: Story = { args: { icon: ListenIcon, label: 'Listen', variant: 'primary', round: true, size: 'xl', playing: true } };
+export const Listen: Story = { args: { icon: ListenIcon, label: 'Listen', variant: 'primary', shape: 'pill', size: 'xl' } };
+export const Playing: Story = { args: { icon: ListenIcon, label: 'Listen', variant: 'primary', shape: 'pill', size: 'xl', playing: true } };
 export const Loading: Story = { args: { icon: ListenIcon, label: 'Listen', variant: 'secondary', loading: true } };
 export const Disabled: Story = { args: { disabled: true, variant: 'secondary' } };
 export const Toggle: Story = {
@@ -42,7 +43,7 @@ export const Overview: Story = {
         ))}
       </Stack>
       <Stack direction="horizontal" gap="sm" wrap>
-        <IconButton icon={ListenIcon} label="Listen" variant="primary" round size="xl" />
+        <IconButton icon={ListenIcon} label="Listen" variant="primary" shape="pill" size="xl" />
         <IconButton icon={CloseIcon} label="Close" />
         <IconButton icon={BookmarkIcon} selectedIcon={BookBookmarkIcon} label="Save this word" selected />
         <IconButton icon={ListenIcon} label="Loading" variant="secondary" loading />
@@ -58,3 +59,6 @@ export const Overview: Story = {
     </Stack>
   ),
 };
+
+/** Genel bakışın tamamı hap biçimde. */
+export const Pill: Story = { ...Overview, decorators: inPill };

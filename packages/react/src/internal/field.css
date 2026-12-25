@@ -30,7 +30,7 @@
   align-items: center;
   gap: var(--ds-field-gap);
   min-block-size: var(--_height);
-  padding-inline: calc(var(--_padding) - var(--ds-line-width-control));
+  padding-inline: calc(var(--_padding) + var(--_room) - var(--ds-line-width-control));
   border: var(--ds-line-width-control) solid var(--_border);
   border-radius: var(--_radius);
   background-color: var(--_fill);
@@ -40,6 +40,7 @@
   --_height: var(--ds-field-height-md);
   --_radius: var(--ds-field-radius-md);
   --_padding: var(--ds-field-padding-md);
+  --_room: 0px;
   --_type: var(--ds-field-type-md);
   --_fill: var(--ds-field-fill);
   --_border: var(--ds-field-border);
@@ -97,6 +98,10 @@
 
 .ds-field__box:where([data-status='not-yet']) {
   --_border: var(--ds-field-not-yet-border);
+}
+
+.ds-field__box:where([data-status='danger']) {
+  --_border: var(--ds-field-danger-border);
 }
 
 .ds-field__box:where(:has(.ds-field__control:focus-visible)) {
@@ -172,10 +177,19 @@
 .ds-field__message {
   display: flex;
   gap: var(--ds-field-gap);
-  align-items: center;
+  align-items: flex-start;
   min-inline-size: 0;
   color: var(--ds-text-default);
   overflow-wrap: anywhere;
+}
+
+/* Sonucun ikonu ilk satırın ortasındadır; cümle ikinci satıra inince de orada kalır. Satırdan uzunsa iki yandan eşit taşar. */
+.ds-status-icon {
+  margin-block: calc((1lh - var(--_size)) / 2);
+}
+
+.ds-field__message:where([data-status='danger']) {
+  color: var(--ds-text-danger);
 }
 
 .ds-field__message:not(:empty),

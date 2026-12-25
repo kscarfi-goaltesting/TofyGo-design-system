@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BookmarkIcon } from '@ds/icons';
 import { Button, Dialog, Stack, Toast, ToastProvider, useToast } from '@ds/ui';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -17,6 +18,8 @@ export const Default: Story = {};
 export const Neutral: Story = { args: { tone: 'neutral', title: 'Sounds are off' } };
 export const Info: Story = { args: { tone: 'info', title: 'New words are ready' } };
 export const NotYet: Story = { args: { tone: 'not-yet', title: 'One word to go' } };
+/** Hata okunup kapatılmadan gitmez. */
+export const Danger: Story = { args: { tone: 'danger', title: 'The report was not sent', description: 'The connection stopped halfway.', action: { label: 'Send again', onPress: () => {} } }, parameters: { audience: 'adult' } };
 export const WithDescription: Story = { args: { title: 'Report saved', description: 'Find it on the page of Class 4B.' }, parameters: { audience: 'adult' } };
 /** İçindeki iş ekranda da vardır. Haber giderse yol kapanmaz. */
 export const WithAction: Story = { args: { tone: 'neutral', title: 'Class 4B deleted', action: { label: 'Bring it back', onPress: () => {} } }, parameters: { audience: 'adult' } };
@@ -72,7 +75,7 @@ export const OverDialog: Story = {
   parameters: { audience: 'adult' },
 };
 
-/** Dört ton, açıklamalı ve eylemli. */
+/** Bütün tonlar, açıklamalı ve eylemli. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="sm">
@@ -81,6 +84,9 @@ export const Overview: Story = {
       <Toast tone="info" title="New words are ready" description="Open your notebook to see them." onClose={() => {}} />
       <Toast tone="not-yet" title="One word to go" onClose={() => {}} />
       <Toast title="Word taken out" action={{ label: 'Bring it back', onPress: () => {} }} onClose={() => {}} />
+      <AdultOnly>
+        <Toast tone="danger" title="The report was not sent" action={{ label: 'Send again', onPress: () => {} }} onClose={() => {}} />
+      </AdultOnly>
     </Stack>
   ),
 };

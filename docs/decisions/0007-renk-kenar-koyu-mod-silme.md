@@ -1,6 +1,6 @@
 # 0007. Renk: kenarlar, koyu mod ve silme
 
-**Durum:** Onaylandı. Kullanıcı kararları bana bıraktı (23 Aralık 2026)
+**Durum:** Geçerli (23 Aralık 2026). Silme bölümünün yerine 25 Aralık'ta [0014](0014-kirmizi-danger.md) geçti: rolün adı `danger`, rengi kırmızıdır. Aşağıdaki `critical` satırları o günün kaydıdır.
 
 **24 Aralık 2026:** Tonları ve yüksek kontrast değerlerini ben seçtim, son bakış senindir. Beğenmediğin tonu `packages/tokens/tokens/semantic/color.*.json` içinde tek yerde değiştirebilirsin; kontrast yetmezse derleme durur.
 

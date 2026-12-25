@@ -36,6 +36,7 @@ const rows: readonly [name: string, tokens: string, text: string][] = [
   ['toast', 'delay.toast', 'Kısa haberin ekranda kaldığı süre.'],
   ['toastWithAction', 'delay.toast-action', "İçinde eylem olan haber daha uzun kalır. Web'de süre verilmediyse kapatılana kadar durur (WCAG 2.2.1)."],
   ['memoryHold', 'delay.memory', 'Eşleşmeyen iki kartın açık kaldığı süre. Çocuk ikisini de okuyabilmeli.'],
+  ['foundHold', 'delay.found', 'Bulunan nesnenin cümlesinin durduğu süre. Çocuk okuyabilmeli; sonra sıradaki sorulur.'],
   ['typeahead', 'delay.typeahead', 'Yazarak seçmede iki tuş arasındaki en uzun ara.'],
   ['tooltip', 'delay.tooltip', 'Fare durduktan ya da parmak bastıktan sonra açıklamanın açılması.'],
   ['videoControls', 'delay.video-controls', 'Oynayan videonun kontrolleri son dokunuştan sonra bu kadar durur.'],

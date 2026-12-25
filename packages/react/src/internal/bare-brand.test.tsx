@@ -80,8 +80,7 @@ describe('Maskotu olmayan marka', () => {
     expect(container.querySelector('.ds-screen-transition')!.getAttribute('data-playing')).toBe('page');
   });
 
-  // Bilinen hata: cümle karakterin hareketi bitince değişir, karakter yoksa hiç değişmez. HiddenObject düzelince `fails` kalkar.
-  it.fails('HiddenObject bulunanı söyler, sonra sıradaki nesneyi sorar', async () => {
+  it('HiddenObject bulunanı söyler, sonra sıradaki nesneyi sorar', async () => {
     const objects = [
       { id: 'cup', text: 'cup', x: 0.1, y: 0.1, width: 0.2, height: 0.2 },
       { id: 'boat', text: 'boat', x: 0.6, y: 0.6, width: 0.2, height: 0.2 },
@@ -90,8 +89,7 @@ describe('Maskotu olmayan marka', () => {
     await getByRole('button', { name: 'cup' }).click();
     await userEvent.keyboard('{Enter}');
     const said = () => container.querySelector('.ds-hidden-object__line')!.textContent;
-    // İlk cümle gelmediyse sebep başkadır: test burada biter ve `fails` yüzünden düşer.
-    if (said() !== 'You found the cup.') return;
+    await expect.poll(said).toBe('You found the cup.');
     const from = performance.now();
     await expect.poll(said, { timeout: 2500 }).toBe('Find the boat.');
     // Çocuk cümleyi okuyabilmeli.

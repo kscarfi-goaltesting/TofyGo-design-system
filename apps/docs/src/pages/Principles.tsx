@@ -7,7 +7,7 @@ const principles = [
   { title: 'Her şey pati izinden gelir', text: 'Dört parmak dört beceridir: okuma, dinleme, konuşma, yazma. Biçim, hareket ve cümle bu izden çıkar.' },
   { title: 'Kazanım geri alınmaz', text: 'Can, kalp, geri sayım, seri kaybı ve sıralama yok. Basılan damga pasaportta kalır.' },
   { title: 'Ekranda tek iş var', text: 'Tek ana buton, en altta. Çocuk ne yapacağını iki saniyede görür.' },
-  { title: 'Yanlış, yolun bir parçası', text: 'Önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir. Kırmızı yoktur.' },
+  { title: 'Yanlış, yolun bir parçası', text: 'Önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir. Çocuk kırmızı görmez.' },
   { title: 'Renk tek başına konuşmaz', text: 'Yanında her zaman biçim, ikon ve kelime bulunur.' },
   { title: 'Hareket bir şey anlatır', text: 'Ağır kalkar, hızlı basar, iz bırakır. Anlatmıyorsa kıpırdamaz.' },
 ];

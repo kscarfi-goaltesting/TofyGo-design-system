@@ -1,5 +1,8 @@
+import { act, fireEvent } from '@testing-library/react-native';
 import { Dimensions, Text, View } from 'react-native';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
+import * as T from '../index.ts';
 import { ContainerScope, useAtLeast } from './container.tsx';
 
 const Told = () => <Text>{[useAtLeast('md'), useAtLeast('md', 'height'), useAtLeast(undefined, 'height')].join(' ')}</Text>;
@@ -29,5 +32,22 @@ describe('useAtLeast', () => {
       </View>,
     );
     expect(getByText('false true false')).toBeTruthy();
+  });
+
+  // Web'de `@container` kutunun iç genişliğine bakar. Dış genişliğe bakılırsa aynı kutu iki platformda ayrı yerde kırılır.
+  const { alert, card, reportCard, actionBar, breakpoint } = getTokens();
+  it.each([
+    ['Alert', alert.padding, <T.Alert key="a" testID="box" title="Note"><Told /></T.Alert>],
+    ['Card', card.padding.lg, <T.Card key="c" testID="box"><Told /></T.Card>],
+    ['ReportCard', reportCard.padding.md, <T.ReportCard key="r" testID="box" title="Week" nextStep="Read one story."><Told /></T.ReportCard>],
+    ['ActionBar', actionBar.padding, <T.ActionBar key="b" testID="box"><Told /></T.ActionBar>],
+  ])('%s: içindeki düzen kutunun iç genişliğinde kırılır', async (_, padding, box) => {
+    at(390, 844);
+    const { getByTestId, getByText } = await render(box);
+    const grow = (width: number) => act(async () => void fireEvent(getByTestId('box'), 'layout', { nativeEvent: { layout: { width, height: 100, x: 0, y: 0 } } }));
+    await grow(breakpoint.md + padding * 2 - 1);
+    expect(getByText('false true false')).toBeTruthy();
+    await grow(breakpoint.md + padding * 2);
+    expect(getByText('true true false')).toBeTruthy();
   });
 });

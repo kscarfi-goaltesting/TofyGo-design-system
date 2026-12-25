@@ -60,6 +60,10 @@
   --_border: var(--ds-field-not-yet-border);
 }
 
+.ds-pin-input:where([data-status='danger']) {
+  --_border: var(--ds-field-danger-border);
+}
+
 /* Halka sıradaki kutuda durur. */
 .ds-pin-input:where(:has(:focus-visible)) .ds-pin-input__cell:where([data-active]) {
   outline: var(--ds-line-width-focus) solid var(--ds-border-focus);

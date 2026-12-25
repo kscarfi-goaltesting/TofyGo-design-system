@@ -6,8 +6,8 @@
   align-items: center;
   inline-size: auto;
   margin: calc(-1 * var(--ds-line-width-control));
-  margin-inline: calc(-1 * var(--_padding));
-  padding-inline: var(--_padding);
+  margin-inline: calc(-1 * (var(--_padding) + var(--_room)));
+  padding-inline: calc(var(--_padding) + var(--_room));
   border-radius: var(--_radius);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -21,6 +21,11 @@
   flex: none;
   color: var(--ds-icon-soft);
   transition: transform var(--ds-motion-open);
+}
+
+/* Hapın ucunda ok, alanların içindeki butonlarla aynı dikey çizgidedir: yarım dairenin merkezi. */
+.ds-pill .ds-select__arrow {
+  margin-inline-end: calc((var(--_height) - var(--ds-size-icon-sm)) / 2 - var(--_padding) - var(--_room));
 }
 
 .ds-select__button:where([aria-expanded='true']) .ds-select__arrow {

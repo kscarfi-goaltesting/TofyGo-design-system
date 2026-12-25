@@ -30,7 +30,7 @@ export default {
     { topic: 'Salt okunur', text: 'Değer bir yazı olur: seçilir ve kopyalanır. Ok kalkar, liste açılmaz.' },
     { topic: 'Geri alma', text: 'Seçim boşaltılamaz. Boş kalabilecekse "No class" gibi bir seçenek ekle.' },
     { topic: 'Boş hâl', text: 'Seçim yokken `placeholder` görünür, verilmezse “Pick one” yazar. Seçenek yoksa alan konmaz.' },
-    { topic: 'Hata hâli', text: '`status="not-yet"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez.' },
+    { topic: 'Hata hâli', text: 'Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez.' },
   ],
   motion: {
     story: 'Default',

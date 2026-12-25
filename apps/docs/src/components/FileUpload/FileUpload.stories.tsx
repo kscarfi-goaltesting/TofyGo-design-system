@@ -7,7 +7,7 @@ const MB = 1024 * 1024;
 const files: UploadItem[] = [
   { id: 'a', name: 'grade-3-words.csv', bytes: 48_000, state: 'done' },
   { id: 'b', name: 'grade-4-words.csv', bytes: 2.4 * MB, state: 'loading', progress: 0.45 },
-  { id: 'c', name: 'grade-5-words.csv', bytes: 1.1 * MB, state: 'not-yet' },
+  { id: 'c', name: 'grade-5-words.csv', bytes: 1.1 * MB, state: 'failed' },
 ];
 const none = () => {};
 
@@ -67,9 +67,9 @@ export const Overview: Story = {
       {fileUploadSizes.map((size) => (
         <FileUpload key={size} {...args} label={`Size ${size}`} size={size} />
       ))}
-      <FileUpload {...args} label="Done, loading, not yet" multiple files={files} onRemove={none} onRetry={none} />
+      <FileUpload {...args} label="Done, loading, stopped" multiple files={files} onRemove={none} onRetry={none} />
       <Stack gap="lg">
-        <FileUpload {...args} label="Another file type" status="not-yet" message="class.png is another file type. Choose CSV or PDF." />
+        <FileUpload {...args} label="Another file type" status="danger" message="class.png is another file type. Choose CSV or PDF." />
         <FileUpload {...args} label="One file, done" files={files.slice(0, 1)} onRemove={none} />
         <FileUpload {...args} label="Read only" readOnly files={files.slice(0, 1)} />
         <FileUpload {...args} label="Disabled" disabled />

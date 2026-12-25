@@ -106,8 +106,8 @@
       "$value": "{border.placeholder}",
       "$description": "Kesik çizgi: burası doldurulacak"
     },
-    "not-yet-border": {
-      "$value": "{border.not-yet}"
+    "danger-border": {
+      "$value": "{border.danger}"
     },
     "disabled-border": {
       "$value": "{border.disabled}"

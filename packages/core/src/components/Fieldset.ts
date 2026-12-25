@@ -10,7 +10,7 @@ export interface FieldsetProps extends CommonProps {
   /** Birlikte cevaplanan alanlar. */
   children: ReactNode;
   /**
-   * Sonuç. `not-yet` düzeltilecek bir şey olduğunu ikon ve cümleyle söyler.
+   * Sonuç. Düzeltilecek bir şey varsa yetişkinde `danger`, çocukta `not-yet`: ikon ve cümleyle birlikte görünür.
    * @default 'default'
    */
   status?: FieldStatus | undefined;

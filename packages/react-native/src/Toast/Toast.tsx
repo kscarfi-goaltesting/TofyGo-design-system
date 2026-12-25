@@ -13,7 +13,7 @@ import { InkContext } from '../internal/ink.ts';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, fade, fadeOut, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { Notice, useNoticeText } from '../internal/notice.tsx';
+import { Notice, noticeBox, useNoticeText } from '../internal/notice.tsx';
 import { useScreenReader } from '../internal/screen-reader.ts';
 import { useWindowInsets } from '../internal/screen.ts';
 import { pickStage, putLayer, ToastStageContext, type StageLayer, type ToastStage } from '../internal/toast-stage.ts';
@@ -28,7 +28,7 @@ export function Toast({ title, description, tone = 'neutral', icon, action, onCl
   const token = t.toast;
   const fitItem = useFitItem();
   return (
-    <View ref={ref} testID={testID} style={[fitItem, styles.box, { padding: token.padding, borderWidth: t.lineWidth.control, borderColor: token.border, borderRadius: token.radius, backgroundColor: token.fill }, style]}>
+    <View ref={ref} testID={testID} style={[fitItem, styles.box, { padding: token.padding, borderWidth: t.lineWidth.control, borderColor: token.border, borderRadius: token.radius, backgroundColor: token.fill }, noticeBox(t, tone, token), style]}>
       <View style={{ maxWidth: token.width - 2 * (token.padding + t.lineWidth.control) }}>
         <Notice
           tone={tone}
@@ -98,7 +98,7 @@ export function ToastProvider({ children, queue: given }: ToastProviderProps) {
   return (
     <ToastContext value={actions}>
       <ToastStageContext value={stage}>{children}</ToastStageContext>
-      {held && <ToastVoice key={held.id} content={held.content} queue={queue} onDrawn={() => (drawn.current = held.id)} />}
+      {held && <ToastVoice key={held.id} content={held.content} isTimed={held.isTimed} queue={queue} onDrawn={() => (drawn.current = held.id)} />}
       {place === null && stage.region}
     </ToastContext>
   );
@@ -132,7 +132,7 @@ function OwnScope({ tokens, children }: { tokens: ReturnType<typeof useTokens>; 
 }
 
 /** Haberin sesi, okuyucuya söylenen cümlesi ve süresini durduran hâli. Haber pencere değiştirse de bir kez kurulur. */
-function ToastVoice({ content, queue, onDrawn }: { content: ToastContent; queue: ToastQueue<ToastContent>; onDrawn: () => void }) {
+function ToastVoice({ content, isTimed, queue, onDrawn }: { content: ToastContent; isTimed: boolean; queue: ToastQueue<ToastContent>; onDrawn: () => void }) {
   const effects = useEffects();
   const said = useNoticeText(content.tone ?? 'neutral', content.title, content.description);
   const start = useRef({ sound: effects.sound, drawn: onDrawn });
@@ -146,7 +146,8 @@ function ToastVoice({ content, queue, onDrawn }: { content: ToastContent; queue:
 
   // Ekran okuyucuyla butona ulaşmak zaman alır: içinde iş olan haber kendiliğinden kapanmaz.
   const reader = useScreenReader();
-  const waits = reader && Boolean(content.action);
+  // Hata da okunup kapatılmadan gitmez; uygulama kendi süresini verdiyse o geçerlidir.
+  const waits = (reader && Boolean(content.action)) || (content.tone === 'danger' && !isTimed);
   useEffect(() => {
     if (!waits) return;
     queue.pause('focus');
@@ -192,7 +193,7 @@ function ToastSpot({ content, arrives, closing, queue }: { content: ToastContent
   const follow = useAnimatedStyle(() => ({ transform: [{ translateY: offset.value }] }));
   return (
     <GestureHandlerRootView style={[styles.region, { zIndex: t.layer.toast }]}>
-      <ContainerProvider style={[styles.lane, { paddingTop: Math.max(t.toast.margin, insets?.top ?? 0), paddingHorizontal: t.toast.margin }]}>
+      <ContainerProvider sides={t.toast.margin * 2} style={[styles.lane, { paddingTop: Math.max(t.toast.margin, insets?.top ?? 0), paddingHorizontal: t.toast.margin }]}>
         <GestureDetector gesture={pan}>
           <Animated.View
             onAccessibilityEscape={close}

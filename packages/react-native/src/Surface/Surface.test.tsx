@@ -1,4 +1,5 @@
 import { fireEvent } from '@testing-library/react-native';
+import { emblemShape } from '@ds/brand';
 import { surfaceTones } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { StyleSheet } from 'react-native';
@@ -51,8 +52,8 @@ describe('Surface', () => {
     );
     expect(JSON.stringify(toJSON())).not.toContain('RNSVG');
     await fireEvent(getByTestId('surface'), 'layout', layout(320, 480));
-    expect(JSON.stringify(toJSON())).toContain('RNSVG');
-    expect(JSON.stringify(toJSON())).toContain('"aria-hidden":true');
+    // Kendi amblemi olmayan marka iz basmaz, boş kabı da kalmaz.
+    for (const part of ['RNSVG', '"aria-hidden":true']) expect([part, JSON.stringify(toJSON()).includes(part)]).toEqual([part, emblemShape.own]);
   });
 
   it('şehir verilince dev izin parçalarında dört ayrı şehir görünür, iz en az 480 olur', async () => {
@@ -79,7 +80,7 @@ describe('Surface', () => {
       </>,
     );
     expect(flat(getByTestId('screen')).borderRadius).toBe(0);
-    expect(flat(getByTestId('card')).borderRadius).toBeGreaterThan(0);
+    expect(flat(getByTestId('card')).borderRadius).toBe(getTokens().surface.radius);
   });
 
   it('marka yüzeyinin ana butonu zeminin tersidir; içindeki başka yüzey kendi butonuna döner', async () => {
@@ -122,6 +123,6 @@ describe('Surface', () => {
     expect(flat(getByTestId('card')).backgroundColor).toBe(getTokens().tone.record.surface);
     expect(flat(getByTestId('same'))).toMatchObject({ backgroundColor: 'transparent', borderRadius: 0 });
     expect(flat(getByTestId('again')).backgroundColor).toBe(getTokens().tone.record.surface);
-    expect(flat(getByTestId('again')).borderRadius).toBeGreaterThan(0);
+    expect(flat(getByTestId('again')).borderRadius).toBe(getTokens().surface.radius);
   });
 });

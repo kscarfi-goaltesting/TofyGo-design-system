@@ -6,6 +6,7 @@ import { overrideColors, type Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { TokensContext, useTokens } from '../AppProvider/context.ts';
+import { useAdultOnly } from './adult-only.ts';
 import { restOfRow, useAtLeast } from './container.tsx';
 import { InkContext } from './ink.ts';
 import { BesideLine } from './line-box.tsx';
@@ -19,6 +20,8 @@ const icons: Partial<Record<NoticeTone, IconData>> = { info: InfoIcon, correct: 
 
 /** Kutunun zemini sessiz butonun basılı tonuyla aynıdır; içindeki buton bir ton koyusuna basar. */
 const insideTokens = fromTokens((t: Tokens) => overrideColors(t, { 'fill.neutral.default': t.fill.neutral.pressed }));
+/** Kırmızı kutunun kendi yazı rengi vardır. */
+const dangerTokens = fromTokens((t: Tokens) => overrideColors(insideTokens(t), { 'text.default': t.text.onDangerSubtle }));
 
 export interface NoticeProps {
   tone: NoticeTone;
@@ -39,20 +42,22 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
   const messages = useMessages(AlertTexts);
   const common = useMessages(commonTexts);
   const t = useTokens();
+  useAdultOnly('danger', tone === 'danger');
   const wide = useAtLeast('md');
   const token = t.notice;
   const grown = useTextScale(token.type.title.lineHeight);
   const key = tone === 'not-yet' ? 'notYet' : tone;
   // Sonucun yastığı her temada ışıklıdır.
   const { cushion, icon: inks } = useLitTokens(tone === 'correct' || tone === 'not-yet').notice;
-  const ink = t.text.default;
+  const inner = (tone === 'danger' ? dangerTokens : insideTokens)(t);
+  const ink = inner.text.default;
   // İkon başlığın ilk satırıyla ortalanır. Satırdan uzunsa taşan yarısının payı üsttedir; yazı büyüyünce pay sıfıra iner.
   const lead = Math.max(0, (token.iconSize - token.type.title.lineHeight * grown) / 2);
   const parts = Children.toArray(children);
   const grow = hug ? styles.hug : styles.grow;
   const inline = parts.some((part) => typeof part === 'string' || typeof part === 'number');
   return (
-    <TokensContext value={insideTokens(t)}>
+    <TokensContext value={inner}>
       <InkContext value={ink}>
         <View style={[styles.row, { gap: token.gap }, wide && styles.middle]}>
           <View style={[grow, { gap: token.gap }, wide && [styles.row, styles.middle]]}>
@@ -81,6 +86,10 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
     </TokensContext>
   );
 }
+
+/** Kırmızı kutunun kenarı ve zemini. Öbür tonlarda kutu kendi zeminini korur. */
+export const noticeBox = (t: Tokens, tone: NoticeTone, { dangerFill, dangerBorder }: { dangerFill: string; dangerBorder: string }) =>
+  tone === 'danger' && { borderWidth: t.lineWidth.control, borderColor: dangerBorder, backgroundColor: dangerFill };
 
 /** Haberin ekran okuyucuya söylenen hâli: "Done: Report saved. Open it from the class page." */
 export function useNoticeText(tone: NoticeTone, title: string, details?: ReactNode): string {

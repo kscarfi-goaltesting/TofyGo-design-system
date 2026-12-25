@@ -12,7 +12,7 @@ export function CheckboxGroup({ options, value, defaultValue = [], onChange, ori
   const [picked, setPicked] = useControllableState<readonly string[]>({ value, defaultValue, onChange: onChange && ((next) => onChange([...next])) });
   return (
     <FieldShell {...field} group="group" hug style={style}>
-      <ChoiceList ref={ref} testID={testID} options={options} size={size} orientation={orientation} notYet={field.status === 'not-yet'}>
+      <ChoiceList ref={ref} testID={testID} options={options} size={size} orientation={orientation} status={field.status}>
         {(option, _index, inline) => {
           const checked = picked.includes(option.value);
           const closed = disabled || option.disabled;
@@ -29,7 +29,7 @@ export function CheckboxGroup({ options, value, defaultValue = [], onChange, ori
               readOnly={readOnly}
               inline={inline}
               onPress={() => setPicked(toggleOption(options, picked, option.value))}
-              control={<ChoiceBox checked={checked} size={size} status={field.status === 'not-yet' ? 'default' : field.status} disabled={closed} readOnly={readOnly} />}
+              control={<ChoiceBox checked={checked} size={size} status={field.status === 'correct' ? 'correct' : 'default'} disabled={closed} readOnly={readOnly} />}
             />
           );
         }}

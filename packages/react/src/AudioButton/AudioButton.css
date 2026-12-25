@@ -6,20 +6,20 @@
   justify-items: center;
   max-inline-size: 100%;
   vertical-align: middle;
-  --_size: var(--ds-audio-button-size-md);
-  --_corner: var(--ds-audio-button-radius-md);
+  --_height: var(--ds-audio-button-size-md);
+  --_radius: var(--ds-audio-button-radius-md);
   --_halo: var(--ds-audio-button-halo-md);
 }
 
 .ds-audio-button:where([data-size='lg']) {
-  --_size: var(--ds-audio-button-size-lg);
-  --_corner: var(--ds-audio-button-radius-lg);
+  --_height: var(--ds-audio-button-size-lg);
+  --_radius: var(--ds-audio-button-radius-lg);
   --_halo: var(--ds-audio-button-halo-lg);
 }
 
 .ds-audio-button:where([data-size='xl']) {
-  --_size: var(--ds-audio-button-size-xl);
-  --_corner: var(--ds-audio-button-radius-xl);
+  --_height: var(--ds-audio-button-size-xl);
+  --_radius: var(--ds-audio-button-radius-xl);
   --_halo: var(--ds-audio-button-halo-xl);
 }
 
@@ -31,7 +31,7 @@
 .ds-audio-button__halo {
   position: absolute;
   inset: calc(-1 * var(--_halo));
-  border-radius: calc(var(--_corner) + var(--_halo));
+  border-radius: calc(var(--_radius) + var(--_halo));
   background-color: var(--ds-audio-button-trace);
   opacity: 0;
   transform: scale(var(--ds-scale-rest));
@@ -50,15 +50,14 @@
   display: grid;
   grid-template-areas: 'icon';
   place-items: center;
-  inline-size: var(--_size);
-  block-size: var(--_size);
+  inline-size: var(--_height);
+  block-size: var(--_height);
   margin: 0;
   padding: 0;
   border: 0 solid transparent;
   border-radius: var(--_radius);
   background-color: var(--_fill);
   color: var(--_ink);
-  --_radius: var(--_corner);
   --_fill: var(--ds-audio-button-fill);
   --_pressed: var(--ds-audio-button-pressed);
   --_ink: var(--ds-audio-button-icon);

@@ -41,6 +41,7 @@ export * from './screens.ts';
 export * from './search.ts';
 export * from './sections.ts';
 export * from './selection.ts';
+export * from './shape.ts';
 export * from './slider.ts';
 export * from './sound-gate.ts';
 export * from './speech.ts';

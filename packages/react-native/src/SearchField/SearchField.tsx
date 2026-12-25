@@ -17,7 +17,7 @@ export interface SearchFieldProps extends CoreSearchFieldProps, Omit<NativeProps
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function SearchField({ label, hideLabel, value, defaultValue = '', onChange, onSubmit, placeholder, loading = false, resultCount, emptyMessage, size = 'md', disabled: off, testID, style, ref }: SearchFieldProps) {
+export function SearchField({ label, hideLabel, value, defaultValue = '', onChange, onSubmit, placeholder, loading = false, resultCount, emptyMessage, size = 'md', shape, disabled: off, testID, style, ref }: SearchFieldProps) {
   const disabled = useDisabled(off);
   const messages = useMessages(SearchFieldTexts);
   const t = useTokens();
@@ -32,7 +32,7 @@ export function SearchField({ label, hideLabel, value, defaultValue = '', onChan
   const lead = { width: t.size.icon.sm, height: t.size.icon.sm };
   return (
     <FieldShell label={label} hideLabel={hideLabel} message={message} style={style}>
-      <FieldBox size={size} disabled={disabled} focused={input.focused} onPress={input.focus}>
+      <FieldBox size={size} shape={shape} disabled={disabled} focused={input.focused} onPress={input.focus}>
         {/* Büyüteç ile bekleme amblemi aynı yerde durur: biri gidip öbürü gelince yazı kaymaz. */}
         <View style={[styles.lead, lead]}>{searching ? <Spinner size="sm" delayed={false} label="" /> : <Icon icon={SearchIcon} tone={disabled ? 'inherit' : 'soft'} />}</View>
         <TextInput

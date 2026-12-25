@@ -1,11 +1,12 @@
 import { use, useState } from 'react';
 import { Linking, StyleSheet, Text as NativeText, View, type TextStyle } from 'react-native';
 import { LinkTexts, useMessages, warnOnce, type LinkProps as CoreLinkProps } from '@ds/core';
-import { ExternalLinkIcon } from '@ds/icons';
+import { ExternalLinkIcon, type IconData } from '@ds/icons';
 import type { Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { Text } from '../Text/Text.tsx';
 import { TokensContext, useEffects, useApp, useTokens } from '../AppProvider/context.ts';
+import { useDanger } from '../internal/adult-only.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { useSunkenBy } from '../internal/font-line.ts';
 import { InkContext, InTextContext } from '../internal/ink.ts';
@@ -27,13 +28,14 @@ async function openOutside(href: string) {
   }
 }
 
-export function Link({ children, href, onPress, external = isOutside(href), standalone: alone, accessibilityLabel, testID, style, ref }: LinkProps) {
+export function Link({ children, href, onPress, tone = 'default', icon, external = isOutside(href), standalone: alone, accessibilityLabel, testID, style, ref }: LinkProps) {
   const t = useTokens();
   const messages = useMessages(LinkTexts);
   const effects = useEffects();
   const { audience } = useApp();
   const fitItem = useFitItem();
   const [pressed, setPressed] = useState(false);
+  useDanger(tone === 'danger', icon);
   // Yazının dışında duran bağlantı boyunu ve rengini kimseden alamaz: istenmese de tek başına duran hâliyle çizilir.
   const around = use(InTextContext);
   const standalone = !around || alone;
@@ -59,14 +61,16 @@ export function Link({ children, href, onPress, external = isOutside(href), stan
   };
   const name = accessibilityLabel ?? [children].flat().join('');
   const label = external ? `${name}, ${messages.external}` : accessibilityLabel;
-  const color = pressed ? t.link.text.pressed : t.link.text.default;
-  const arrow = external && (
+  const color = pressed ? t.link.text.pressed : t.link.text[tone];
+  const draw = (glyph: IconData) => (
     <TokensContext value={arrowTokens(t)}>
       <InkContext value={color}>
-        <Icon icon={ExternalLinkIcon} tone="inherit" />
+        <Icon icon={glyph} tone="inherit" />
       </InkContext>
     </TokensContext>
   );
+  const lead = icon && draw(icon);
+  const arrow = external && draw(ExternalLinkIcon);
 
   if (standalone)
     return (
@@ -82,7 +86,8 @@ export function Link({ children, href, onPress, external = isOutside(href), stan
         aria-label={label}
         style={[styles.alone, { minHeight: t.link.height, gap: t.link.gap, paddingHorizontal: t.link.padding, marginHorizontal: -t.link.padding }, fitItem, style]}
       >
-        <NativeText style={[t.link.type, styles.underline, styles.shrink, { color: t.link.text.default }]}>{children}</NativeText>
+        {lead}
+        <NativeText style={[t.link.type, styles.underline, styles.shrink, { color }]}>{children}</NativeText>
         {arrow}
       </PressBox>
     );
@@ -104,6 +109,12 @@ export function Link({ children, href, onPress, external = isOutside(href), stan
       onPressOut={() => setPressed(false)}
       style={[styles.underline, { color }, style]}
     >
+      {lead && (
+        <>
+          <View style={{ paddingEnd: t.link.gap, transform: [{ translateY: t.link.iconDrop - sunkenBy }] }}>{lead}</View>
+          {'\u2060'}
+        </>
+      )}
       {children}
       {arrow && (
         <>

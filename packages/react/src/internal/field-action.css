@@ -38,6 +38,11 @@
   margin-inline-end: calc((var(--ds-size-icon-sm) - var(--_side)) / 2);
 }
 
+/* Hapın ucunda buton da yarım dairenin merkezine oturur. */
+.ds-pill > .ds-field-action:where([data-at='end']) {
+  margin-inline-end: calc(var(--_line) - var(--_padding) - var(--_room));
+}
+
 /* Arkasından bir buton daha geliyor: 48 px'lik iki dokunma alanının arasında da boşluk kalır. */
 .ds-field-action:where([data-at='middle']) {
   margin-inline-end: calc(var(--ds-size-touch) - var(--_side) + var(--ds-offset-touch) - var(--ds-field-gap));
@@ -45,11 +50,11 @@
 
 /* Zemini görünen buton kutunun kenarına eşit payla oturur. */
 .ds-field-action:where([data-look='step'][data-at='start']) {
-  margin-inline-start: calc(var(--_line) - var(--_padding));
+  margin-inline-start: calc(var(--_line) - var(--_padding) - var(--_room));
 }
 
 .ds-field-action:where([data-look='step'][data-at='end']) {
-  margin-inline-end: calc(var(--_line) - var(--_padding));
+  margin-inline-end: calc(var(--_line) - var(--_padding) - var(--_room));
 }
 
 .ds-field-action:where([data-look='step']) {

@@ -23,9 +23,9 @@ const same: { ids: string[]; modes: readonly ColorMode[]; why: string }[] = [
   { ids: ['fill.primary.subtle', 'fill.info.subtle'], modes: colorModes, why: 'Bilgi ayrı bir renk değildir, ana rengin açık tonudur' },
   { ids: ['fill.primary.subtle', 'fill.info.subtle', 'tone.calm.surface'], modes: ['light', 'light-high'], why: 'Açık modda ana rengin açık tonu sakin yüzeydir' },
   {
-    ids: ['fill.primary.subtle', 'fill.info.subtle', 'fill.danger.subtle', 'tone.welcome.surface'],
+    ids: ['fill.primary.subtle', 'fill.info.subtle', 'tone.welcome.surface'],
     modes: ['dark', 'dark-high'],
-    why: 'Koyu modda sakin zemin tektir. Kırmızı yoktur: silme işini ikon ve kelime anlatır',
+    why: 'Koyu modda sakin zemin tektir',
   },
 ];
 
@@ -63,12 +63,12 @@ for (const brand of brandIds()) test(`${brand}: haber kutusunda ikonun yastığ�
     assert.ok(token, `${id} yok`);
     return new Color(hexOf(token.values[`${mode}|child`] as Parameters<typeof hexOf>[0]));
   };
-  // Hangi tonun hangi kutuda durabildiği tiplerden gelir: `neutral` yalnızca Toast'ta, `danger` yalnızca Alert ve Banner'dadır.
+  // Hangi tonun hangi kutuda durabildiği tiplerden gelir: `neutral` yalnızca Toast'tadır. `danger` kutunun zeminini de değiştirir.
   const boxes: Record<string, string[]> = {
     info: ['alert.fill', 'banner.fill', 'toast.fill'],
     correct: ['alert.fill', 'banner.fill', 'toast.fill'],
     'not-yet': ['alert.fill', 'banner.fill', 'toast.fill'],
-    danger: ['alert.fill', 'banner.fill'],
+    danger: ['alert.danger-fill', 'banner.danger-fill', 'toast.danger-fill'],
     neutral: ['toast.fill'],
   };
   const problems = colorModes.flatMap((mode) =>

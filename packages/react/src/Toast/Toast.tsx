@@ -18,7 +18,7 @@ export interface ToastProps extends CoreToastProps, WebProps<HTMLDivElement> {}
 /** Haberin kutusu. Uygulamada `useToast` çizer; belgede ve görsel testte tek başına durur. */
 export function Toast({ title, description, tone = 'neutral', icon, action, onClose, testID, className, id, ref }: ToastProps) {
   return (
-    <div ref={ref} id={id} className={cx('ds-toast', className)} data-testid={testID}>
+    <div ref={ref} id={id} className={cx('ds-toast', className)} data-tone={tone} data-testid={testID}>
       <Notice
         tone={tone}
         icon={icon}
@@ -92,8 +92,9 @@ function ToastSpot({ content, isTimed, closing, queue }: { content: ToastContent
 
   // Klavyeyle ve ekran okuyucuyla habere ulaşmak zaman alır: içinde iş olan haber kapatılana kadar durur (WCAG 2.2.1).
   // Uygulama kendi süresini verdiyse o geçerlidir.
-  const { action } = content;
-  const waits = Boolean(action) && !isTimed;
+  // Hata da okunup kapatılmadan gitmez.
+  const { action, tone } = content;
+  const waits = (Boolean(action) || tone === 'danger') && !isTimed;
   useEffect(() => {
     if (!waits) return;
     queue.pause('focus');
@@ -135,7 +136,7 @@ function ToastSpot({ content, isTimed, closing, queue }: { content: ToastContent
       onBlur={(event: FocusEvent<HTMLElement>) => waits || event.currentTarget.contains(event.relatedTarget) || queue.resume('focus')}
       onKeyDown={(event) => event.key === 'Escape' && close()}
     >
-      <Announce text={said} />
+      <Announce text={said} urgent={tone === 'danger'} />
       <div {...drag} className="ds-toasts__hold">
         <Toast
           {...content}

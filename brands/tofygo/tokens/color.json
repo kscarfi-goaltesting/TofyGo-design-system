@@ -438,6 +438,104 @@
         "$description": "Açık mercan üstündeki dev iz. Sistemin eklediği ton"
       }
     },
+    "red": {
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.8941,
+            0.8902
+          ],
+          "hex": "#ffe4e3"
+        },
+        "$description": "Hata ve silmenin açık zemini. Yüzeyden zor ayrılır, kenarla kullanılır"
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.8118,
+            0.8157
+          ],
+          "hex": "#ffcfd0"
+        },
+        "$description": "Koyu temada en güçlü kırmızı: yüksek kontrast"
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.702,
+            0.7137
+          ],
+          "hex": "#ffb3b6"
+        },
+        "$description": "Koyu temada basılan silme butonu"
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.5569,
+            0.5765
+          ],
+          "hex": "#ff8e93"
+        },
+        "$description": "Koyu temada silme butonu, hata yazısı, kenarı ve ikonu"
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7765,
+            0.1569,
+            0.2196
+          ],
+          "hex": "#c62838"
+        },
+        "$description": "Silme butonu, hatanın kenarı ve ikonu"
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6392,
+            0.1098,
+            0.1843
+          ],
+          "hex": "#a31c2f"
+        },
+        "$description": "Hata yazısı ve basılan silme butonu"
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4784,
+            0.0784,
+            0.1412
+          ],
+          "hex": "#7a1424"
+        },
+        "$description": "Yüksek kontrastta silme ve hata"
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3686,
+            0.1294,
+            0.2706
+          ],
+          "hex": "#5e2145"
+        },
+        "$description": "Koyu temada hatanın sakin zemini"
+      }
+    },
     "character": {
       "500": {
         "$value": {

@@ -19,7 +19,7 @@ export interface PasswordFieldProps extends CorePasswordFieldProps, Omit<NativeP
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function PasswordField({ value, defaultValue = '', onChange, onBlur, onSubmit, purpose = 'current', rules, size = 'md', disabled: off, readOnly, testID, style, ref, ...field }: PasswordFieldProps) {
+export function PasswordField({ value, defaultValue = '', onChange, onBlur, onSubmit, purpose = 'current', rules, size = 'md', shape, disabled: off, readOnly, testID, style, ref, ...field }: PasswordFieldProps) {
   const messages = useMessages(PasswordFieldTexts);
   const t = useTokens();
   const token = t.passwordField;
@@ -33,7 +33,7 @@ export function PasswordField({ value, defaultValue = '', onChange, onBlur, onSu
   return (
     <View style={[{ gap: t.field.gap }, wideItem, style]}>
       <FieldShell {...field}>
-        <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
+        <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
           <TextInput
             {...input.props}
             {...useFieldLabel(field, rules?.map((rule) => `${rule.label}, ${rule.met ? messages.ruleMet : messages.ruleNotMet}.`).join(' '))}

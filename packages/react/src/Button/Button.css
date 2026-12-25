@@ -9,7 +9,7 @@
   min-block-size: var(--_height);
   max-inline-size: 100%;
   margin: 0;
-  padding: calc(var(--_padding-block) - var(--_line)) calc(var(--_padding) - var(--_line));
+  padding: calc(var(--_padding-block) - var(--_line)) calc(var(--_padding) + var(--_room) - var(--_line));
   border: var(--_line) solid var(--_border);
   border-radius: var(--_radius);
   background-color: var(--_fill);
@@ -22,6 +22,7 @@
   --_radius: var(--ds-button-radius-default);
   --_padding: var(--ds-button-padding-default);
   --_padding-block: var(--ds-button-padding-block-default);
+  --_room: 0px;
   --_type: var(--ds-button-type-default);
   --_line: 0px;
   --_border: transparent;
@@ -37,7 +38,7 @@
   gap: var(--ds-button-gap);
   align-items: center;
   justify-content: center;
-  min-inline-size: max(0px, var(--_height) - 2 * var(--_padding));
+  min-inline-size: max(0px, var(--_height) - 2 * (var(--_padding) + var(--_room)));
   max-inline-size: 100%;
   transition: opacity var(--ds-motion-fade);
 }

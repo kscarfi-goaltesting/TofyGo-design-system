@@ -1,4 +1,5 @@
 import { fireEvent } from '@testing-library/react-native';
+import { emblemShape } from '@ds/brand';
 import { letterWidth, longestWord } from '@ds/core';
 import { Dimensions, Platform, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
@@ -46,8 +47,11 @@ describe('FaceEmblem', () => {
   it('köşedeki iz yerine göre küçülür, sığmayınca çizilmez', async () => {
     const { root } = await render(<FaceEmblem corner="bottom" color="#000" radius={24} />);
     const [room] = root!.queryAll((node) => node.props['aria-hidden'] === true);
+    // Kendi amblemi olmayan marka köşeye iz basmaz.
+    expect(room !== undefined).toBe(emblemShape.own);
+    if (!room) return;
     const drawn = async (width: number, height: number) => {
-      await fireEvent(room!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height } } });
+      await fireEvent(room, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height } } });
       const [svg] = root!.queryAll((node) => node.props.vbWidth !== undefined || node.props.bbWidth !== undefined);
       return svg ? Math.round(parseFloat(String(svg.props.bbWidth))) : 0;
     };

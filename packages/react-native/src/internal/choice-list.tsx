@@ -1,6 +1,6 @@
 import { useState, type ReactNode, type Ref } from 'react';
 import { StyleSheet, useWindowDimensions, View, type HostInstance, type LayoutChangeEvent } from 'react-native';
-import type { ChoiceOption } from '@ds/core';
+import type { ChoiceOption, FieldStatus } from '@ds/core';
 import { useTokens } from '../AppProvider/context.ts';
 import type { ChoiceSize } from './choice.tsx';
 import { useRoom } from './room.ts';
@@ -9,8 +9,8 @@ export interface ChoiceListProps<Option> {
   options: readonly Option[];
   size: ChoiceSize;
   orientation: 'vertical' | 'horizontal';
-  /** Sonuç `not-yet` ise tek tek kutular değil, seçimin tamamı çerçevelenir. */
-  notYet: boolean;
+  /** Düzeltilecek bir şey varsa tek tek kutular değil, seçimin tamamı çerçevelenir. */
+  status: FieldStatus | undefined;
   testID?: string | undefined;
   ref?: Ref<HostInstance> | undefined;
   /** Bir satır. `inline`: satırlar yan yana duruyor. */
@@ -18,12 +18,13 @@ export interface ChoiceListProps<Option> {
 }
 
 /** CheckboxGroup ve RadioGroup'un satırları. Yan yana dizi ya tek satırdır ya alt alta: bir satırda iki, altında bir seçenek kalmaz. */
-export function ChoiceList<Option extends Pick<ChoiceOption, 'value' | 'label' | 'description'>>({ options, size, orientation, notYet, testID, ref, children }: ChoiceListProps<Option>) {
+export function ChoiceList<Option extends Pick<ChoiceOption, 'value' | 'label' | 'description'>>({ options, size, orientation, status, testID, ref, children }: ChoiceListProps<Option>) {
   const t = useTokens();
   const { fontScale } = useWindowDimensions();
   const { room, onLayout } = useRoom();
   const [widths, setWidths] = useState<Readonly<Record<string, number>>>({});
   const { bleed, spacing } = t.choice;
+  const wrong = status === 'not-yet' ? t.choice.border.notYet : status === 'danger' ? t.choice.border.danger : null;
   const horizontal = orientation === 'horizontal';
   const key = (option: Option) => [option.value, option.label, option.description, size, fontScale].join();
   // Ölçü yan yana dururken alınır ve tutulur: alt alta dizide satırın eni yazısının eni değildir.
@@ -38,7 +39,7 @@ export function ChoiceList<Option extends Pick<ChoiceOption, 'value' | 'label' |
   return (
     <View onLayout={horizontal ? onLayout : undefined}>
       <View ref={ref} testID={testID} style={[{ gap: spacing }, inline && [styles.inline, { marginHorizontal: -bleed }]]}>
-        {notYet && <View style={[styles.frame, { left: inline ? 0 : -bleed, right: inline ? 0 : -bleed, borderWidth: t.lineWidth.control, borderColor: t.choice.border.notYet, borderRadius: t.choice.radius }]} />}
+        {wrong && <View style={[styles.frame, { left: inline ? 0 : -bleed, right: inline ? 0 : -bleed, borderWidth: t.lineWidth.control, borderColor: wrong, borderRadius: t.choice.radius }]} />}
         {options.map((option, index) =>
           inline ? (
             <View key={option.value} onLayout={measure(option)} style={styles.item}>

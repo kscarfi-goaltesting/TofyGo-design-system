@@ -140,26 +140,26 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/danger-rare-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/danger-rare-yap.png" alt="Yap: `danger` yalnızca geri dönüşü olmayan işte."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/danger-rare-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/danger-rare-yap.png" alt="Yap: Kırmızı, geri alınamayan işi ve başarısız olan kaydı anlatıyor."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** `danger` yalnızca geri dönüşü olmayan işte.
+**Yap.** Kırmızı, geri alınamayan işi ve başarısız olan kaydı anlatıyor.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/danger-rare-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/danger-rare-yapma.png" alt="Yapma: Sıradan bir uyarı da `danger`."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/danger-rare-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/danger-rare-yapma.png" alt="Yapma: Sıradan bir not da kırmızı."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sıradan bir uyarı da `danger`.
+**Yapma.** Sıradan bir not da kırmızı.
 {% endhint %}
 
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Koyu yastık sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.
+**Neden?** Kırmızı sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.
 
 ## Parçaları
 
@@ -191,7 +191,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Sonradan gelen bilgi** | `live` verilir ve ekran okuyucu bilgiyi hemen söyler. Sayfayla birlikte gelende gerekmez. |
 | **Kapatma** | Kapatma butonu yoktur. Durum düzelince uygulama kutuyu kaldırır. |
 | **Boş hâl** | Yoktur: söylenecek durum yoksa kutu çizilmez, yeri de ayrılmaz. |
-| **Hata hâli** | Hatayı anlatmanın yolu budur: `not-yet` ya da `danger` tonu, bir cümle ve bir iş. |
+| **Hata hâli** | Hatayı anlatmanın yolu budur: çocukta `not-yet`, yetişkinde `danger` tonu, bir cümle ve bir iş. |
 
 ## Hareket
 
@@ -346,11 +346,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Alert okur: 5 bileşen token'ı</summary>
+<summary>Alert okur: 7 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `alert.basis` | 280 px |  |
+| `alert.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
+| `alert.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
 | `alert.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `alert.max-width` | 680 px | `size.content.default` |
 | `alert.padding` | 16 px | `space.sm` |

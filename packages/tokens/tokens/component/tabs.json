@@ -94,6 +94,16 @@
       "$type": "color",
       "$value": "{border.selected}"
     },
+    "pill": {
+      "$type": "color",
+      "$description": "Hap biçimde seçilen sekmenin zemini ve yazısı",
+      "fill": {
+        "$value": "{fill.primary.subtle}"
+      },
+      "text": {
+        "$value": "{text.on-primary-subtle}"
+      }
+    },
     "line-color": {
       "$type": "color",
       "$value": "{border.divider}"

@@ -364,7 +364,7 @@ Look:
 
 - No gradient, shadow, glow, glass, blur, outlined drawing or puffy button. Show height with surface color.
 - No raw color, size, duration, easing or font. Everything comes from tokens.
-- No red. A miss is `not-yet`; deleting is `danger`. The coral tone is not an error color.
+- Red is `danger` and only adults see it: deleting, a failed save, an invalid field. Always with an icon and words, at most one filled red button on a screen, and the button names what it deletes ("Delete class 4B"). A child's miss is `not-yet`, in yellow. The coral tone is not an error color.
 - White text only on passport purple and night train. Never on green or yellow.
 - At most one bright yellow area and one primary button on a screen.
 - Do not redraw or recolor Tofy, the logo, stamps or scenes.
@@ -407,6 +407,7 @@ export { recommended as default } from '@tofygo/lint/stylelint';
 | `no-forbidden-copy` | Words children never read, spelling of the name, long dash, emoji, long sentences |
 | `no-deep-import` | Importing a file inside a package |
 | `one-primary-button` | Two primary buttons on one screen |
+| `danger-button` | A red button that has no icon, does not name what it deletes, or is the second one on a screen |
 | `prefer-component` | Bare HTML or React Native parts that have a TofyGo component (warning) |
 
 If no token fits, write the reason on the same line or the line above: `// token-dışı: width of the map drawing`. An empty reason does not count. Shadows and gradients have no such exception in an app.

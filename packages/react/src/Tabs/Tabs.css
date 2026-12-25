@@ -3,6 +3,8 @@
   --_height: var(--ds-tabs-height-md);
   --_padding: var(--ds-tabs-padding-md);
   --_type: var(--ds-tabs-type-md);
+  --_radius: var(--ds-tabs-radius);
+  --_room: 0px;
   /* Küçük boyun dokunma alanı yukarı taşar. Kayan satır taşanı kestiği için pay satırın kendisindedir. */
   --_reach: max(0px, calc(var(--ds-size-touch) - var(--_height)));
 }
@@ -64,14 +66,13 @@
   min-inline-size: var(--ds-size-touch);
   min-block-size: var(--_height);
   margin: 0;
-  padding: 0 var(--_padding);
+  padding: 0 calc(var(--_padding) + var(--_room));
   border: 0;
   border-radius: var(--_radius);
   background: none;
   color: var(--ds-tabs-text-default);
   font: var(--_type);
   white-space: nowrap;
-  --_radius: var(--ds-tabs-radius);
   --_pressed: var(--ds-tabs-pressed);
 }
 
@@ -117,6 +118,27 @@
   --_slide-fill: var(--ds-tabs-mark);
   --_slide-radius: calc(var(--ds-tabs-mark-height) / 2);
   --_slide-forced: Highlight;
+}
+
+/* Hap biçimde çizgi yoktur: seçilen sekmenin arkasına dolu hap kayar. */
+.ds-tabs:where(.ds-pill) .ds-tabs__bar::before {
+  display: none;
+}
+
+.ds-tabs:where(.ds-pill) .ds-tabs__tab:where([data-selected]) {
+  color: var(--ds-tabs-pill-text);
+}
+
+.ds-tabs:where(.ds-pill) .ds-tabs__place {
+  inset: 0;
+  block-size: auto;
+}
+
+.ds-tabs:where(.ds-pill) .ds-tabs__mark {
+  --_slide-fill: var(--ds-tabs-pill-fill);
+  --_slide-radius: var(--_radius);
+  --_slide-line: var(--ds-line-width-selected);
+  --_slide-forced: Canvas;
 }
 
 /* Bu uçta devamı var. */

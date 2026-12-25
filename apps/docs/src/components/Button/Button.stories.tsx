@@ -2,6 +2,7 @@ import { buttonVariants, controlSizes } from '@ds/core';
 import { ArrowRightIcon, DownloadIcon, ListenIcon, TrashIcon } from '@ds/icons';
 import { Button, Stack, Surface, Text } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
+import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -75,10 +76,15 @@ export const Overview: Story = {
       </Stack>
       <AdultOnly>
         <Stack direction="horizontal" gap="sm" wrap>
-          <Button variant="danger">danger</Button>
+          <Button variant="danger" icon={TrashIcon}>
+            Delete class 4B
+          </Button>
           <Button size="xs">xs</Button>
         </Stack>
       </AdultOnly>
     </Stack>
   ),
 };
+
+/** Genel bakışın tamamı hap biçimde. */
+export const Pill: Story = { ...Overview, decorators: inPill };
