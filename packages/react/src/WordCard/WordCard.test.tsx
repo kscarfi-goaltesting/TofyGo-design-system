@@ -1,3 +1,4 @@
+import { wordNames } from '@ds/art';
 import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { userEvent } from 'vitest/browser';
@@ -26,7 +27,7 @@ describe('WordCard', () => {
     await expectNoAxeProblems(container);
   });
 
-  it('uzun ve geniş çizim aynı yuvarlak lekenin içindedir', async () => {
+  it.skipIf(!wordNames.length)('uzun ve geniş çizim aynı yuvarlak lekenin içindedir', async () => {
     for (const size of ['md', 'lg'] as const) {
       for (const word of ['ice-cream', 'bread', 'key'] as const) {
         const { container, unmount } = await render(<WordCard text={word} word={word} size={size} />);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CityName } from '@ds/art';
-import { avatarColors } from '@ds/core';
+import { avatarColors, isDrawnCity } from '@ds/core';
 import { SuitcaseIcon } from '@ds/icons';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Avatar } from './Avatar.tsx';
@@ -62,7 +62,7 @@ describe('Avatar', () => {
     }
   });
 
-  it('damga gelince renk çekilir, damganın yerine nesne de konabilir', async () => {
+  it.skipIf(!isDrawnCity('istanbul'))('damga gelince renk çekilir, damganın yerine nesne de konabilir', async () => {
     const screen = await render(
       <>
         <Avatar name="Mira" city="istanbul" testID="stamp" />

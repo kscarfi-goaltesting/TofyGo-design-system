@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useControllableState, type SegmentedControlProps as CoreSegmentedControlProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../AppProvider/context.ts';
@@ -10,7 +10,7 @@ import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { usePill } from '../internal/pill.ts';
 import { PressBox } from '../internal/press.tsx';
-import { useNaturalWidths, useRoom } from '../internal/room.tsx';
+import { useRoom, useRuler } from '../internal/room.tsx';
 import { Slide, useSlide } from '../internal/slide.tsx';
 
 export interface SegmentedControlProps extends CoreSegmentedControlProps, NativeProps {}
@@ -32,10 +32,9 @@ interface SegmentProps {
   onChoose: () => void;
   /** Yazının tek satırda sığdığı ölçüldü: daralmaz. */
   whole: boolean;
-  text: { key: string; onLayout: (event: LayoutChangeEvent) => void };
 }
 
-function Segment({ option, size, icons, padding, radius, selected, disabled, onChoose, whole, text }: SegmentProps) {
+function Segment({ option, size, icons, padding, radius, selected, disabled, onChoose, whole }: SegmentProps) {
   const t = useTokens();
   const token = t.segmentedControl;
   const [picks, setPicks] = useState(0);
@@ -65,8 +64,6 @@ function Segment({ option, size, icons, padding, radius, selected, disabled, onC
         </InkContext>
       )}
       <Text
-        key={text.key}
-        onLayout={text.onLayout}
         style={[
           token.type[size],
           styles.text,
@@ -96,6 +93,7 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
     <FieldShell label={label} hideLabel={hideLabel} group="radiogroup" hug style={style}>
       <View>
         {share.probe}
+        {share.ruler}
         <View ref={ref} testID={testID} style={[styles.track, share.fills && styles.full, (share.measuring || share.single) && styles.measuring, { padding: token.inset, borderRadius: radius, backgroundColor: token.track }]}>
           {!share.measuring && (
             <Slide
@@ -118,7 +116,6 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
                 disabled={disabled || option.disabled}
                 onChoose={() => setValue(option.value)}
                 whole={share.single}
-                text={share.text(option)}
               />
             </View>
           ))}
@@ -144,21 +141,19 @@ interface Form {
 /**
  * Bütün genişliği kaplayan parçalar eşittir; yazısı eşit paya sığmayan, kendi yazısı kadar yer alır.
  * Web'de `min-inline-size: fit-content` bunu tek başına yapar. Yoga ise büyütmeye tabandan değil alt sınırdan başlar,
- * uzun yazıya büyük pay düşer. Bu yüzden yazılar ve oluk önce ölçülür, sonra eşitlenir.
+ * uzun yazıya büyük pay düşer. Bu yüzden yazılar (görünmeyen cetvelde) ve oluk önce ölçülür, sonra eşitlenir.
  * İkonların sığıp sığmadığı da aynı ölçüden çıkar.
  */
 function useShares(options: readonly Option[], size: Size, side: number, fullWidth: boolean) {
   const t = useTokens();
   const token = t.segmentedControl;
   const { fontScale } = useWindowDimensions();
-  const { room: track, seen, probe } = useRoom();
-  const widths = useNaturalWidths(seen);
+  const { room: track, probe } = useRoom();
+  const word = (option: Option) => [size, fontScale, option.label].join();
+  const { of: widthOf, ruler } = useRuler(options.map((option) => ({ name: word(option), text: option.label, style: token.type[size] })));
   const [comfortable, snug] = [token.padding[size] + side, token.paddingSnug];
-  /** Yazının iki yanında duranlar. Ölçülürken ikon vardır, boşluk rahattır. */
-  const beside = (option: Option, { icons, padding }: Form) => (icons && option.icon ? t.size.icon.sm + token.gap : 0) + 2 * padding;
-  const word = (option: Option) => [[size, fontScale, option.label].join(), beside(option, { icons: true, padding: comfortable + token.inset })] as const;
-  const known = track > 0 && options.every((option) => widths.of(...word(option)) !== undefined);
-  const natural = (option: Option, form: Form) => widths.of(...word(option))! + beside(option, form);
+  const known = track > 0 && options.every((option) => widthOf(word(option)) !== undefined);
+  const natural = (option: Option, { icons, padding }: Form) => widthOf(word(option))! + (icons && option.icon ? t.size.icon.sm + token.gap : 0) + 2 * padding;
   // Ölçü aşağı yuvarlanmış olabilir. Bir piksellik pay olmazsa son harf alt satıra düşer.
   const width = (option: Option, form: Form) => Math.max(t.size.touch, Math.ceil(natural(option, form)) + 1); // token-dışı: yuvarlama payı
   const room = track - 2 * token.inset;
@@ -189,7 +184,7 @@ function useShares(options: readonly Option[], size: Size, side: number, fullWid
     /** İlk kare: yazılar tek satırda ölçülür. Zemin henüz çizilmez, yoksa yanlış yerde belirip atlardı. */
     measuring: !known && (fullWidth || options.some((option) => option.icon !== undefined)),
     probe,
-    text: (option: Option) => widths.measure(...word(option)),
+    ruler,
     style: (option: Option) => {
       if (!known || !fullWidth) return undefined;
       // Sığmayan parça alt satıra iner. Taban 0 kalırsa Yoga satırın taştığını görmez, her satırı bütün oluk kadar uzatır.

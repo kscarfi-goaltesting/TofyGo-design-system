@@ -1,5 +1,6 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
+import { wordNames } from '@ds/art';
 import { answerOptionStatuses } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
@@ -75,7 +76,7 @@ describe('AnswerOption', () => {
     expect((await least('a cat and a dog and a bird')).width).toBe(short.width);
   });
 
-  it('ızgaranın gözünü doldurur, çizimi kart genişledikçe büyür', async () => {
+  (wordNames.length ? it : it.skip)('ızgaranın gözünü doldurur, çizimi kart genişledikçe büyür', async () => {
     const screen = await render(
       <Grid itemWidth="xs" maxColumns={2}>
         <AnswerOption value="apple" label="an apple" word="apple" layout="grid" onChoose={() => {}} />
@@ -92,7 +93,7 @@ describe('AnswerOption', () => {
     expect(seen).toEqual([96, 139, 160]);
   });
 
-  it('aynı sıradaki çizimler hizalı dursun diye resimli kart üstten başlar, resimsiz kart ortalanır', async () => {
+  (wordNames.length ? it : it.skip)('aynı sıradaki çizimler hizalı dursun diye resimli kart üstten başlar, resimsiz kart ortalanır', async () => {
     for (const [word, place] of [['apple', 'flex-start'], [undefined, 'center']] as const) {
       const { getByRole, unmount } = await render(<AnswerOption value="apple" label="an apple" word={word} layout="grid" />);
       expect(getByRole('radio')).toHaveStyle({ justifyContent: place });

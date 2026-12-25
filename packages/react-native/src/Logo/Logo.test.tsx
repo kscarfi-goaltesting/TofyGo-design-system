@@ -1,12 +1,13 @@
 import { brand, logoShape } from '@ds/brand';
 import { fireEvent } from '@testing-library/react-native';
 import { processColor } from 'react-native';
+import { brandFolder } from '../../test/brand-folder.ts';
 import { render } from '../../test/render.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { Logo } from './Logo.tsx';
 
 /** Markanın logo dosyası: hangi zeminde hangi sürüm durur, sürümün renkleri ne. */
-const file = jest.requireActual<{ colors: Record<string, string[]>; forSurface: Record<string, string>; fillRule?: string }>(`../../../../brands/${brand.id}/logo/logo.json`);
+const file = jest.requireActual<{ colors: Record<string, string[]>; forSurface: Record<string, string>; fillRule?: string }>(`${brandFolder}/logo/logo.json`);
 /** Yüzeydeki sürümün renkleri. Tek parçalı logoda ikinci renk kullanılmaz. */
 const colorsOn = (surface: string) => file.colors[file.forSurface[surface]!]!.slice(0, logoShape.letters.second ? 2 : 1).map((color) => Number(processColor(color)) >>> 0);
 

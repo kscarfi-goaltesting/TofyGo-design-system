@@ -1,5 +1,6 @@
 import { Dimensions, StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
+import { wordNames } from '@ds/art';
 import { useAnswerFlow } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
@@ -83,7 +84,7 @@ describe('AnswerGroup', () => {
     size.mockRestore();
   });
 
-  it('dört kart ikişer durur, geniş kapta tek sıra olur; çizim kartla birlikte büyür', async () => {
+  (wordNames.length ? it : it.skip)('dört kart ikişer durur, geniş kapta tek sıra olur; çizim kartla birlikte büyür', async () => {
     const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1280, height: 800, scale: 2, fontScale: 1 });
     const four = (['apple', 'ball', 'bus', 'hat'] as const).map((word) => ({ value: word, label: word, word }));
     const seen: unknown[] = [];

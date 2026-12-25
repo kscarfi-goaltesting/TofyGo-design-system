@@ -1,4 +1,5 @@
 import { Dimensions, StyleSheet, type TextStyle } from 'react-native';
+import { isDrawnCity } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { Avatar } from './Avatar.tsx';
 
@@ -26,7 +27,7 @@ describe('Avatar', () => {
     expect(screen.queryByRole('img')).toBeNull();
   });
 
-  it('şehir damgasını, nesne verilirse nesneyi çizer', async () => {
+  (isDrawnCity('istanbul') ? it : it.skip)('şehir damgasını, nesne verilirse nesneyi çizer', async () => {
     const screen = await render(<Avatar name="Mira" city="istanbul" />);
     expect(images(screen)).toHaveLength(1);
     expect(screen.queryByText('M')).toBeNull();

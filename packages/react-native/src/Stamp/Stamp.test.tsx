@@ -1,6 +1,7 @@
 import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 import { fireEvent } from '@testing-library/react-native';
 import { cityNames, type CityName } from '@ds/art';
+import { isDrawnCity } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { Stamp } from './Stamp.tsx';
 
@@ -56,7 +57,7 @@ describe('Stamp', () => {
     jest.useRealTimers();
   });
 
-  it('boş yer, damganın çizimi açılana kadar durur; baştan basılı duran damga boş yer göstermez', async () => {
+  (isDrawnCity('cairo') ? it : it.skip)('boş yer, damganın çizimi açılana kadar durur; baştan basılı duran damga boş yer göstermez', async () => {
     const { container, update } = await render(<Stamp city="cairo" />);
     const place = () => container.queryAll((node) => node.props['strokeDasharray'] !== undefined).length > 0;
     const print = () => container.queryAll((node) => node.type === 'Image')[0]!;

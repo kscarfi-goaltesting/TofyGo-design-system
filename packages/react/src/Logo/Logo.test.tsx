@@ -10,6 +10,8 @@ import { Logo } from './Logo.tsx';
 /** Markanın logo dosyası: hangi zeminde hangi sürüm durur, sürümün renkleri ne. */
 const files = import.meta.glob<{ colors: Record<string, string[]>; forSurface: Record<string, string>; fillRule?: string }>('../../../../brands/*/logo/logo.json', { eager: true, import: 'default' });
 const file = files[`../../../../brands/${brand.id}/logo/logo.json`]!;
+/** Markanın klasörü başka yerdeyse (`DS_BRANDS`) dosyası buradan okunamaz. */
+const away = file === undefined;
 const { width, height, gap, icon } = logoShape;
 /** Biçimlerin eni ve boyu, dosyadaki birimle. */
 const shapes = { wordmark: [width, height], horizontal: [icon.horizontal + gap + width, height], stacked: [width, icon.stacked + gap + height], 'app-icon': [1, 1] } as const;
@@ -30,7 +32,7 @@ describe('Logo', () => {
     await expectNoAxeProblems(screen.container);
   });
 
-  it('rengi yüzeye göre marka dosyasındaki sürümle aynıdır', async () => {
+  it.skipIf(away)('rengi yüzeye göre marka dosyasındaki sürümle aynıdır', async () => {
     for (const tone of ['page', 'record', 'welcome', 'accent', 'success', 'play', 'finale'] as const) {
       const screen = await render(
         <Surface tone={tone}>
@@ -47,7 +49,7 @@ describe('Logo', () => {
     expect(colors(dark.container)).toEqual(colorsOn('finale'));
   });
 
-  it('harflerin içi marka dosyasının dediği gibi boş kalır', async () => {
+  it.skipIf(away)('harflerin içi marka dosyasının dediği gibi boş kalır', async () => {
     const { container } = await render(<Logo />);
     for (const part of container.querySelectorAll('.ds-logo__word path')) expect(getComputedStyle(part).fillRule).toBe(file.fillRule ?? 'nonzero');
   });

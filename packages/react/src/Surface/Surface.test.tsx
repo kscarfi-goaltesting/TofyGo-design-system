@@ -1,5 +1,5 @@
 import { emblemShape } from '@ds/brand';
-import { denseTones, surfaceTones } from '@ds/core';
+import { denseTones, isDrawnCity, surfaceTones } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it } from 'vitest';
 import { rgbOf } from '../../test/color.ts';
@@ -126,7 +126,7 @@ describe('Surface', () => {
     expect(colors('Start')).toEqual([dark.fill.primary.default, dark.text.onPrimary].map(rgbOf));
   });
 
-  it('şehir verilince dev izin parçaları dört ayrı pencere olur, okuyucu onları atlar', async () => {
+  it.skipIf(!isDrawnCity('london'))('şehir verilince dev izin parçaları dört ayrı pencere olur, okuyucu onları atlar', async () => {
     const { container, rerender } = await render(
       <Surface emblem="bottom-right" city="london">
         We were here!

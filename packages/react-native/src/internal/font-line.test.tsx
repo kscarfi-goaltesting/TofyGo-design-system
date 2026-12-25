@@ -1,5 +1,5 @@
-import { brand } from '@ds/brand';
 import { Dimensions, StyleSheet } from 'react-native';
+import { brandFolder } from '../../test/brand-folder.ts';
 import { render } from '../../test/render.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { fontLines, getTokens } from '@ds/tokens/native';
@@ -21,7 +21,7 @@ const ownLine = (fontSize: number) => fontLines[getTokens().type.title.narrow.fo
 
 describe('Font satırı', () => {
   it.each(Object.keys(fontLines))('%s ölçüsü font dosyasındakiyle aynıdır', (name) => {
-    const { line, below } = linesOf(`../../brands/${brand.id}/fonts/${name}.ttf`);
+    const { line, below } = linesOf(`${brandFolder}/fonts/${name}.ttf`);
     expect(line).toBeCloseTo(fontLines[name]!.line, 3);
     expect(below).toBeCloseTo(fontLines[name]!.below, 3);
   });

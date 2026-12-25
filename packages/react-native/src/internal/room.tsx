@@ -1,9 +1,15 @@
-import { use, useRef, useState, type RefObject } from 'react';
-import { StyleSheet, useWindowDimensions, View, type LayoutChangeEvent, type ViewStyle } from 'react-native';
+import { use, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { RowContext } from './container.tsx';
 
 /** Görünmeyen ölçü kutusu: içinde durduğu kutuyu kaplar, dokunuşu almaz. */
 export const PROBE: ViewStyle = { ...StyleSheet.absoluteFill, pointerEvents: 'none' };
+
+/** Ölçü kutusunun eni: son çizimde bilinen ve son bildirilen. İkincisi henüz çizilmemiş olabilir. */
+interface Seen {
+  now: number;
+  latest: RefObject<number>;
+}
 
 /**
  * Dizinin tek satırda kullanabileceği yer; ölçülene kadar 0. Yazının eni dile, fonta ve yazı boyuna bağlıdır,
@@ -11,12 +17,6 @@ export const PROBE: ViewStyle = { ...StyleSheet.absoluteFill, pointerEvents: 'no
  * Pencerenin eni değişince yeniden doğar. Eni aynı kalan kutu yeni ölçü bildirmez, dizi eski kararında takılırdı.
  * Kabını doldurmayan dizi sıkışık görünüşe geçince kutusu da küçülür: orada pencere değişene kadar en geniş ölçü geçerlidir.
  */
-/** Ölçü kutusunun eni: son çizimde bilinen ve son bildirilen. İkincisi henüz çizilmemiş olabilir. */
-interface Seen {
-  now: number;
-  latest: RefObject<number>;
-}
-
 export function useRoom() {
   const latest = useRef(0);
   const { width: screen } = useWindowDimensions();
@@ -35,6 +35,42 @@ export function useRoom() {
     /** Kutunun son bildirdiği en. `room` ondan geniş olabilir. `useNaturalWidths`'e verilir. */
     seen: { now: seen.now, latest },
     probe: <View key={screen} onLayout={measure} style={PROBE} />,
+  };
+}
+
+interface RulerText {
+  /** Yazıyı, boyunu ve yazı ölçeğini içerir: biri değişince ad da değişir, yazı yeniden ölçülür. */
+  name: string;
+  text: string;
+  style: StyleProp<TextStyle>;
+}
+
+/**
+ * Yazıların tek satırdaki doğal enleri. Görünmeyen, eni sınırsız bir cetvelde ölçülür: kap o an dar da olsa
+ * (sayfa açılırken, telefon dönerken) yazı kesilmez ve ölçü kabın ölçüsünü beklemez.
+ */
+export function useRuler(texts: readonly RulerText[]): { of: (name: string) => number | undefined; ruler: ReactNode } {
+  const [held, setHeld] = useState<Readonly<Record<string, number>>>({});
+  return {
+    of: (name) => held[name],
+    ruler: (
+      <View style={styles.ruler} aria-hidden>
+        <View style={styles.line}>
+          {texts.map(({ name, text, style }) => (
+            <Text
+              key={name}
+              style={[style, styles.word]}
+              onLayout={({ nativeEvent }) => {
+                const { width } = nativeEvent.layout;
+                setHeld((all) => (all[name] === width ? all : { ...all, [name]: width }));
+              }}
+            >
+              {text}
+            </Text>
+          ))}
+        </View>
+      </View>
+    ),
   };
 }
 
@@ -81,3 +117,10 @@ export function useNaturalWidths({ now, latest }: Seen) {
     },
   };
 }
+
+const styles = StyleSheet.create({
+  // Boyu sıfırdır ve taşanı keser: cetvelin uzunluğu sayfayı yana kaydırmaz.
+  ruler: { position: 'absolute', top: 0, left: 0, right: 0, height: 0, overflow: 'hidden', pointerEvents: 'none' },
+  line: { flexDirection: 'row', width: 100_000 }, // token-dışı: hiçbir yazının sığmazlık etmeyeceği bir en
+  word: { flexShrink: 0 },
+});

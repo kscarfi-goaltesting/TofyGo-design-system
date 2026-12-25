@@ -130,5 +130,22 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 113 | `LanguageSwitch`, native | Arapça dil adı satırın öbür ucunda duruyordu | `language-switch--overview` | düzeltildi, bütün adlar aynı hizada başlar |
 | 114 | Kayan alanlar, native önizleme | Klavye odağında tarayıcının siyah halkası çıkıyordu | `scroll-area--rows`, Tab | düzeltildi, ortak halka: `internal/focus-ring.tsx` |
 | 115 | `JourneyMap`, yüksek karşıtlık | Gidilen yol ile kalan yol aynı görünüyordu | Zorunlu renk kipi | düzeltildi, iki ayrı sistem rengi |
+| 116 | `SegmentedControl`, native | Sayfa açılırken ya da telefon dönerken kap bir an dar durursa ölçülen yazı hep dar kalıyordu, "Mon" ve "Easy" ortadan bölünüyordu | `segmented-control--overview`, 360 px, yazı %200 | düzeltildi, yazılar görünmeyen ve eni sınırsız bir cetvelde ölçülür: `internal/room.tsx`, `useRuler` |
+| 117 | Küçülen başlık ve cümleler, native | Dar yerde küçülen yazı, kap genişleyince eski boyuna dönmüyordu | 390 pikselden 840 piksele geniş | düzeltildi, `internal/whole-words.ts` testleri |
+| 118 | Uyarı, ipucu ve liste satırı, native | İki satırlık cümlenin ikonu cümlenin ortasına iniyordu | `alert--in-card`, 390 px | düzeltildi, ikon ilk satırda durur: `internal/line-box.tsx` |
+| 119 | `AudioPlayer` | %200 yazıda "10" sayısı atlama butonunun kenarına değiyordu | `audio-player--overview`, yazı %200 | düzeltildi, buton yazıyla büyür: `player.jump.padding` |
+| 120 | Şehir sahneleri | İstanbul ve Londra çizimlerinin en alt satırı ile en sağ sütunu başka renkteydi, kenarda ince bir çizgi görünüyordu | `city-window--overview`, 2 kat yakın | düzeltildi, kaynak çizim kırpılır: `brands/tofygo/tools/art/kit.ts` |
+| 121 | `Checkbox`, native | Odak halkası yalnızca satırı sarıyor, altındaki hata cümlesinin üstünden geçiyordu | Yetişkinde hatalı kutu, klavyeyle | düzeltildi, halka cümleyi de sarar |
+| 122 | Salt okunur alanlar, native | Ekran okuyucu alanın değiştirilemediğini söylemiyordu | `readOnly` verilen dokuz alan | düzeltildi, `common.readOnly` metni ipucuna eklenir |
+| 123 | `Carousel` | Ucu görünen komşu kart, odaktaki kartın halkasını örtüyordu | `carousel--overview`, klavyeyle | düzeltildi, iki platformda `Carousel.test.tsx` |
+| 124 | `ProgressBar` | Adı gizli çubuğun üstünde görünmeyen onay işareti için 48 piksellik boşluk kalıyordu | `hideLabel` verilen çubuk | düzeltildi, iki platformda `ProgressBar.test.tsx` |
+| 125 | Keskin köşeli marka | Kerte'de köşeler sıfırken etiketler ve ilerleme çubukları yuvarlak kalıyordu | `badge--overview`, `progress-bar--overview`, Kerte | düzeltildi, `radius.tag` ve `radius.bar` markanındır |
+| 126 | Bileşen token'ları | 301 ölçü elle yazılmıştı, 24 token hiçbir yerde okunmuyordu | `packages/tokens/test/used.test.ts` | düzeltildi, ölçüler ham ölçeğe bağlanır. Elle yazılan ölçü derlemeyi durdurur, okunmayan token testi düşürür |
+| 127 | Vuruş anları | Sesin hangi milisaniyede vurduğu iki yerde elle yazılmıştı: hareket değişse ses yerinde kalırdı | `packages/brand/build/strike.ts` | düzeltildi, süreler token'dan okunur: `packages/tokens/build/duration.ts` |
+| 128 | `Slider`, `RangeSlider`, koyu tema | Dolu kısımdaki basamak çentiği seçilmiyordu: kontrast 2,29:1, yüksek karşıtlıkta 1,41:1 | `slider--steps`, koyu | düzeltildi, üç markada en az 5,29:1: `Slider.test.tsx` |
+| 129 | `Calendar`, `DatePicker` | Dar kapta büyük boyun günü yumurta gibi uzuyordu. %200 yazıda sayı ve gün adı çerçeveyi, tarih de alanı aşıyordu | `calendar--overview`, 320 px; yazı %200 | düzeltildi, gün kare kalır, alan yazıyla uzar: `Calendar.test.tsx`, `DatePicker.test.tsx` |
+| 130 | `SegmentedControl`, Pırpır | 390 pikselde en büyük boy bir küçüğünden kısaydı, yazıları sıkışıktı | `segmented-control--overview`, 390 px, Pırpır | düzeltildi, sıkışan dizi kabın enini doldurur: `SegmentedControl.test.tsx` |
+| 131 | `WordCard`, web | "Dinle"ye basınca kart da 2 piksel iniyor, seçilmiş gibi duruyordu | `word-card--overview`, Dinle butonuna bas | düzeltildi, yalnızca buton iner: `WordCard.test.tsx` |
+| 132 | `FeedbackBar`, `SpellRow`, azaltılmış hareket | "Henüz değil" sesi işaretten 101 ms sonra geliyordu | `motion: reduce`, yanlış cevap | düzeltildi, ses işaretle aynı anda başlar: iki platformda `FeedbackBar.test.tsx`, `SpellRow.test.tsx` |
 
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.
