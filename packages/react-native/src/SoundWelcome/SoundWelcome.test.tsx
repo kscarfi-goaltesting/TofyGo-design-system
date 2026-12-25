@@ -1,5 +1,8 @@
 import { fireEvent } from '@testing-library/react-native';
+import { Dimensions, StyleSheet } from 'react-native';
+import { hasCharacter } from '@ds/brand';
 import { soundChannels, type SoundChannel } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { createRecorder } from '../../../player/src/recorder.ts';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
@@ -45,5 +48,30 @@ describe('SoundWelcome', () => {
     const { getByRole } = await render(<SoundWelcome store={storeOf()} onDone={() => {}} />);
     const look = (name: string) => styleOf(getByRole('button', { name }));
     expect(look('Turn sounds on')).toEqual(look('Not now'));
+  });
+
+  it('yatay telefonda soru küçülür, iki cevap yan yana ve eşittir', async () => {
+    const { type, soundWelcome } = getTokens();
+    const drawn = async (width: number, height: number) => {
+      const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width, height, scale: 3, fontScale: 1 });
+      const { getByRole, unmount } = await render(<SoundWelcome store={storeOf()} onDone={() => {}} />);
+      const buttons = ['Turn sounds on', 'Not now'].map((name) => getByRole('button', { name }));
+      const found = {
+        way: StyleSheet.flatten(buttons[0]!.parent!.props.style).flexDirection as string | undefined,
+        sides: buttons.map((button) => styleOf(button).width),
+        size: StyleSheet.flatten(getByRole('heading').props.style).fontSize as number,
+      };
+      await unmount();
+      window.mockRestore();
+      return found;
+    };
+    expect(await drawn(844, 390)).toEqual({ way: 'row', sides: [soundWelcome.answer, soundWelcome.answer], size: type.title.wide.fontSize });
+    expect(await drawn(390, 844)).toEqual({ way: undefined, sides: ['100%', '100%'], size: type.display.narrow.fontSize });
+  });
+
+  (hasCharacter ? it.skip : it)('maskotu olmayan markada ses dalgası ortadadır', async () => {
+    const { getByTestId } = await render(<SoundWelcome testID="ask" store={storeOf()} onDone={() => {}} />);
+    const [wave] = getByTestId('ask').queryAll(({ props }) => StyleSheet.flatten(props.style as never as { height?: number })?.height === getTokens().waveform.height.lg);
+    expect(StyleSheet.flatten(wave!.props.style as never as { alignSelf?: string }).alignSelf).toBeUndefined();
   });
 });

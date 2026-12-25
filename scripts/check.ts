@@ -5,7 +5,7 @@
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { checkDocs, checkScreens } from './lib/docs-check.ts';
+import { checkDocs, checkGuide, checkScreens } from './lib/docs-check.ts';
 import { pick, root, type Component } from './lib/components.ts';
 import { rawValues } from './lib/raw-values.ts';
 import { writeIndexes } from './index.ts';
@@ -90,8 +90,8 @@ const jobs: Promise<Result>[] = [];
 if (!steps) jobs.push(Promise.resolve({ step: 'dosyalar', problems: missing }));
 if (wants('raw')) jobs.push(rawValues(names).then((problems) => ({ step: 'raw', problems })));
 if (wants('docs')) jobs.push(checkDocs(targets).then((problems) => ({ step: 'docs', problems })));
-// Ad verilmeden koşunca örnek ekranlar da denetlenir.
-if (wants('docs') && positionals.length === 0) jobs.push(checkScreens().then((problems) => ({ step: 'ekranlar', problems })));
+// Ad verilmeden koşunca örnek ekranlar ve yazım kılavuzu da denetlenir.
+if (wants('docs') && positionals.length === 0) jobs.push(checkScreens().then((problems) => ({ step: 'ekranlar', problems })), Promise.resolve({ step: 'kılavuz', problems: checkGuide() }));
 if (wants('types')) jobs.push(types());
 if (wants('web')) jobs.push(tests('web'));
 if (wants('native')) jobs.push(tests('native'));

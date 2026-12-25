@@ -364,7 +364,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.place` `radius.card` `scale.pressed`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.place` `radius.card` `scale.pressed`
 
 ## Yakın bileşenler
 

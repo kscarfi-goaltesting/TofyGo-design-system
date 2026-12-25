@@ -108,7 +108,7 @@ export function CopyButton({ value, label, iconOnly, variant = iconOnly ? 'quiet
             )}
           </InkContext>
         </PressBox>
-        {failed && <FieldMessage message={texts.failed} status="not-yet" turn={turn} box={across ? { ...least, flexShrink: 1 } : undefined} />}
+        {failed && <FieldMessage message={texts.failed} status="danger" turn={turn} box={across ? { ...least, flexShrink: 1 } : undefined} />}
         {failed && !iconOnly && (
           <Passing turn={turn} way="above" box={styles.within} style={[styles.value, { padding: t.copyButton.value.padding, borderRadius: t.copyButton.value.radius, backgroundColor: t.copyButton.value.fill }]}>
             <Text selectable style={[t.copyButton.value.type, { color: t.copyButton.value.text }]}>

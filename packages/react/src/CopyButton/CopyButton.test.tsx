@@ -76,6 +76,10 @@ describe('CopyButton', () => {
     await expect.element(getByText(failed)).toBeVisible();
     // Sonradan gelen cümle ancak baştan duran bölgede duyurulur.
     expect(getByText(failed).element().closest('[aria-live="polite"]')).not.toBeNull();
+    // Yetişkinin hatası kırmızıdır, sarı "henüz değil" çocuğundur. Yanında uyarı ikonu durur.
+    const said = container.querySelector('.ds-field__said')!;
+    expect(said).toHaveAttribute('data-status', 'danger');
+    expect(said.querySelector('.ds-icon')).toHaveAttribute('data-tone', 'danger');
     await expect.element(button).toHaveAccessibleDescription(failed);
     expect(getSelection()?.toString()).toBe(link);
     expect(container.querySelector('.ds-copy-button__value')!.getBoundingClientRect().top).toBeGreaterThan(button.element().getBoundingClientRect().bottom);

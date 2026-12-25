@@ -27,7 +27,7 @@ function Circle({ number, state, size }: { number: number; state: StepState; siz
   return (
     <View style={[styles.circle, { minWidth: side, minHeight: side, borderRadius: t.radius.full, borderWidth: line, borderColor: current ? token.border.current : token.border.ahead, backgroundColor: current ? token.fill.current : token.fill.ahead }]}>
       <Text style={[token.number[size], styles.number, { color: current ? token.ink.current : token.ink.ahead }]}>{number}</Text>
-      <StateLayer visible={state === 'done'} fill={token.fill.done} border={token.fill.done} line={line} radius={t.radius.full} />
+      <StateLayer visible={state === 'done'} fill={token.fill.done} border={token.fill.done} line={line} radius={t.radius.full} boxLine={line} />
       <View style={styles.mark}>
         <InkContext value={token.mark}>
           <Mark icon={CheckIcon} visible={state === 'done'} />

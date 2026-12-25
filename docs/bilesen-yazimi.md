@@ -72,7 +72,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface ChipProps extends CoreChipProps, WebProps<HTMLButtonElement> {}
 
 export function Chip({ children, selected, onPress, size = 'md', disabled, testID, className, id, ref }: ChipProps) {
-  const { props } = usePress({ onPress, inactive: disabled, sound: 'select', ref, id });
+  const { props } = usePress({ onPress, inactive: disabled, moment: 'select', ref, id });
   return (
     <button {...props} type="button" className={cx('ds-chip ds-press', className)} data-size={size} data-disabled={disabled || undefined} data-testid={testID} aria-pressed={selected} aria-disabled={disabled || undefined}>
       …
@@ -97,12 +97,12 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - Gölge, gradyan, `filter`, `backdrop-filter` yok. Yükseklik zemin rengiyle anlatılır: `surface.canvas` → `default` → `raised` → `overlay`.
 - Üzerine gelme `@media (hover: hover)` içinde; basılı tonun yarısıdır. Yalnızca üzerine gelince görünen bilgi yok.
 - `@media (forced-colors: active)`: renkle anlatılan her durumun bir kenarı olur.
-- Kırılım ekrana değil kaba bakar: `@container (min-width: token(breakpoint.md))`. Kap olan bileşen `container: tg / inline-size` alır.
+- Kırılım ekrana değil kaba bakar: `@container (min-width: token(breakpoint.md))`. Kap olan bileşen `container: ds / inline-size` alır.
 - Sabit boyda taşma olmasın: `inline-size: var(--_size); max-inline-size: 100%`. Esneyen parçada `min-inline-size: 0`.
 - Başka bileşenin kök sınıfını ezme. Onu bir kaba koy, kabı düzenle. İçindeki rengi değiştirmek için anlamsal değişkeni ez; bileşen token'ları ancak aynı öğede `data-theme` varsa yeniden hesaplanır.
 - **Işıklı parça:** sarı, yeşil, mercan ya da kâğıt zeminli kart ve sonuçlanan şık koyu temada da açık temanın rengini taşır. Web'de zemini çizen öğeye `data-lit` ver; yazı rengini de o öğede yaz, yoksa dıştaki temanınkini alır. Native'de `useLitTokens(on)` kartın kendi rengini, `<Lit on>` içindekilerinkini verir; `PressBox` sağlayıcının dışında kalır, halkası çevrenin rengindedir. Tam ekran zemin ışıklı olmaz (0007).
 - Bileşen CSS dosyası TypeScript'ten alınmaz.
-- Kap olan bileşen (`container: tg / inline-size`) `contain-intrinsic-inline-size` satırından sonra `min-inline-size: 0` alır. Yoksa ızgaranın içinde daralmaz.
+- Kap olan bileşen (`container: ds / inline-size`) `contain-intrinsic-inline-size` satırından sonra `min-inline-size: 0` alır. Yoksa ızgaranın içinde daralmaz.
 - Tam ekran boyu `min-block-size: var(--ds-screen-height, 100dvh)`. Çerçeve ve bölme içinde bu değişken yeniden verilir.
 - `useAtLeast('lg')` web'de pencereye bakar ve sunucuda `false` döner. Yalnızca düzen seçerken kullanılır, bileşen kendi kabına bakar.
 - `useAtLeast('md', 'height')` iki platformda da ekranın boyunu sorar. Yatay telefonda büyük çizim küçülür ya da yana geçer, ana buton görünür kalır.
@@ -138,12 +138,12 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 | `SliderBox` | Slider ve RangeSlider'ın şeridi |
 | `Scrubber`, `PlayButton`, `JumpButton` | Ses ve video oynatıcısının ortak parçaları |
 | `WordFace`, `FaceBadge`, `Flip`, `LetterBox` | Oyunların kart yüzü, durum damgası, dönen kart, harf kutusu |
-| `useMoment(key, süre)` | Bir kez oynayan uzun hareket. Aynı `key` bir daha oynamaz |
+| `usePlaying(key, süre)` | Bir kez oynayan uzun hareket. Aynı `key` bir daha oynamaz |
 | `Announce` | Ekran okuyucuya tek cümle |
 | `Slide` | Seçilenin altında kayan zemin |
 | `useDisabled(disabled)` | Kapalı bir `Fieldset` içindeki kontrol de kapanır |
 | `useScope()` | Gövdeye çizilen katmana tetikleyicinin modlarını taşır |
-| `useEffects()` | `sound(ad)`, `haptic(ad)` |
+| `useMoment()` | Anı isteyen işlev: sesi ve titreşimi oynatıcı verir |
 | `ds-hidden` | Yalnızca ekran okuyucunun okuduğu yazı |
 | `ds-fade`, `ds-rise`, `ds-settle`, `ds-slide-up`, `ds-turn` | Ortak anahtar kareler |
 
@@ -168,7 +168,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
   const t = useTokens();
   const fitItem = useFitItem();
   return (
-    <PressBox ref={ref} testID={testID} onPress={onPress} inactive={disabled} sound="select" pressedFill={t.chip.pressed} radius={t.chip.radius} touch={{ height: t.chip.height[size] }} {...pressedState(selected)} style={[fitItem, { minHeight: t.chip.height[size], backgroundColor: t.chip.fill }, style]}>
+    <PressBox ref={ref} testID={testID} onPress={onPress} inactive={disabled} moment="select" pressedFill={t.chip.pressed} radius={t.chip.radius} touch={{ height: t.chip.height[size] }} {...pressedState(selected)} style={[fitItem, { minHeight: t.chip.height[size], backgroundColor: t.chip.fill }, style]}>
       …
     </PressBox>
   );
@@ -242,18 +242,27 @@ Ağır kalkar, hızlı basar, iz bırakır.
 
 ## Ses ve titreşim
 
-| İş | Ses | Titreşim |
-|---|---|---|
-| Ana buton | `button` | `press` |
-| Öbür butonlar, satır, sekme | `tap` | `tap` |
-| Şık, seçilebilir kart, etiket | `select` | `tap` |
-| Geri | `back` | `tap` |
-| Anahtar | `switch-on`, `switch-off` | `tap` |
-| Kart çevirme, eşleşme, harf, nesne | `card-flip`, `match`, `letter`, `object-found` | `tap` |
-| Damga, parmak, mürekkep | `stamp`, `skill-reading`…, `ink` | `stamp` |
-| Doğru, henüz değil, ipucu | FeedbackBar ister | FeedbackBar ister |
+Bileşen ses ya da titreşim adı vermez, bir **an** ister. Görüntü, ses ve titreşim aynı anda oradan başlar. Hangi anın hangi dosyayı çaldığını marka söyler; karşılığı olmayan an sessiz geçer ([0016](decisions/0016-an-ve-oynatici.md)).
 
-Bileşen dosya çalmaz, yalnızca adını verir. Sesin söylediği her şey ekranda da görünür.
+| İş | An |
+|---|---|
+| Ana buton | `press` |
+| Öbür butonlar, bağlantı, satır | `tap` |
+| Şık, seçilebilir kart, sekme, kutu | `select` |
+| Geri | `back` |
+| Anahtar | `switch-on`, `switch-off` |
+| Kaydırıcının adımı, sürüklenen kart | `step` |
+| Basılı tutunca açılan menü | `hold` |
+| Kelimeyi çalan buton | `listen` |
+| Geri alınamayan işin onayı, yetişkinde | `danger` |
+| Kart çevirme, eşleşme, harf, nesne | `card-flip`, `match`, `letter`, `object-found` |
+| Damga, dolan parça, mürekkep | `stamp`, `skill-reading`…, `ink` |
+| Doğru, henüz değil, ipucu | `correct`, `not-yet`, `hint`. `FeedbackBar` ister, şık istemez |
+
+- Basılan parça anı prop ile alır: `usePress({ moment: 'select' })`, `<PressBox moment="select">`.
+- Basıştan sonra gelen an `useMoment()` ile istenir ve hareketin vurduğu kareyi bekler. Süreler `packages/core/src/logic/timing.ts` içindedir, token'dan üretilir.
+- Kendiliğinden olan ve kaydırılan hiçbir şey titremez.
+- Sesin söylediği her şey ekranda da görünür.
 
 ## Görünüş
 

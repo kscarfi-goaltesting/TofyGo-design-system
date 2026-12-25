@@ -220,19 +220,17 @@ function Halo({ box, closing, corner: { size = 'default', shape, icon, children 
   const key = (size in t.button.radius ? size : 'default') as keyof typeof t.button.radius;
   const pill = usePill(shape, t.button.height[key], t.button.radius[key]);
   const way = useWay(t.motion.open, undefined, { closing, ready: Boolean(box) });
-  const { halo, haloFill } = t.coachMark;
+  const { halo, haloFill, border } = t.coachMark;
+  const line = t.lineWidth.control;
   const { x, y, width, height } = box ?? { x: 0, y: 0, width: 0, height: 0 };
   const round = Math.min(width, height) / 2;
+  const radius = (icon || children ? Math.min(round, pill.radius) : round) + halo;
   return (
-    <Animated.View
-      style={[
-        styles.halo,
-        { left: x - halo, top: y - halo, width: width + 2 * halo, height: height + 2 * halo, borderRadius: (icon || children ? Math.min(round, pill.radius) : round) + halo, borderColor: haloFill },
-        // İç kenarı öğenin altına girer, arada çizgi kalmaz. Ortası boştur: zemini olmayan butonun ikonu kendi zemininde okunur.
-        { borderWidth: halo + t.lineWidth.divider },
-        way,
-      ]}
-    />
+    // Yumuşak dolgu koyu temada ve yüksek kontrastta zemine yaklaşır. Onu balonun kendi çizgisi ayırır.
+    <Animated.View style={[styles.halo, { left: x - halo, top: y - halo, width: width + 2 * halo, height: height + 2 * halo, borderRadius: radius, borderWidth: line, borderColor: border }, way]}>
+      {/* İç kenarı öğenin altına girer, arada çizgi kalmaz. Ortası boştur: zemini olmayan butonun ikonu kendi zemininde okunur. */}
+      <View style={[styles.fill, { borderRadius: radius - line, borderWidth: halo + t.lineWidth.divider - line, borderColor: haloFill }]} />
+    </Animated.View>
   );
 }
 
@@ -381,6 +379,7 @@ const flows: Record<Placement, ViewStyle> = { top: { flexDirection: 'column-reve
 const styles = StyleSheet.create({
   origin: { position: 'absolute', left: 0, top: 0, width: 0, height: 0, pointerEvents: 'none' },
   halo: { position: 'absolute', pointerEvents: 'none', borderCurve: 'continuous' },
+  fill: { flex: 1, borderCurve: 'continuous' },
   /** Pencerenin kenarına kadar uzanan boş şerit: balon ona yaslanınca da daralmaz, enini kendi sınırı verir. Dokunuşu yalnızca balon görür. */
   lane: { position: 'absolute', top: 0, height: 0, pointerEvents: 'box-none' },
   balloon: { alignItems: 'flex-end', borderCurve: 'continuous' },

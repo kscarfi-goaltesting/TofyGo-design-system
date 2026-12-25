@@ -212,15 +212,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 /* Liste açılır */
 .filter-bar__panel {
-  animation: tg-rise var(--tg-motion-open) backwards;
+  transform-origin: var(--trigger-anchor-point, center);
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(var(--tg-overlay-scale));
+  }
 }
 
-.filter-bar[data-closing] {
+.filter-bar__panel[data-closing] {
   opacity: 0;
-  transform: translateY(var(--tg-offset-enter));
+  transform: scale(var(--tg-overlay-scale));
   transition:
     transform var(--tg-motion-close),
-    opacity var(--tg-motion-close);
+    opacity var(--tg-motion-fade);
 }
 
 /* İlk seçim yapılır */
@@ -259,12 +267,10 @@ const t = useTokens(); // bileşenin içinde
 <Animated.View style={animate([rise(-t.offset.enter), t.motion.open])} />
 
 // Liste açılır
-<Animated.View style={animate([rise(t.offset.enter), t.motion.open])} />
-
 <Animated.View
   style={[
-    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
-    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+    { transformOrigin: origin, opacity: open ? 1 : 0, transform: [{ scale: open ? 1 : t.overlay.scale }] },
+    transitions([open ? t.motion.open : t.motion.close, 'transform'], [t.motion.fade, 'opacity']),
   ]}
 />
 

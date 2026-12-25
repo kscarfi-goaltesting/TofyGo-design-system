@@ -7,12 +7,13 @@ import { IconButton } from '@ds/react';
 import { List, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
+import { Studio } from '../doc/studio.tsx';
 import { plainCode } from '../doc/tables.tsx';
 
 const kinds = [
   { id: 'wood', name: 'Tahta', text: 'Sonuç. Tok ve kısa: bir şey tamamlandı.' },
   { id: 'paper', name: 'Kâğıt', text: 'Hareket. Sayfa, kart, adım.' },
-  { id: 'ink', name: 'Mürekkep', text: 'Kazanım. Damla ve seçim.' },
+  { id: 'ink', name: 'Mürekkep', text: 'Kazanım, seçim, kayıt.' },
   { id: 'voice', name: 'Islık', text: 'Tofy. Kelime söylemez, sesini duyurur.' },
 ];
 const loudest = -14;
@@ -59,8 +60,12 @@ export function SoundPage() {
         </Hero>
       }
     >
-      {kinds.map((kind, index) => (
-        <Section key={kind.id} id={`ses-${kind.id}`} title={kind.name} lead={kind.text} panel={index === 0}>
+      <Section id="studyo" title="Stüdyo" lead="Her anın hareketi, sesi ve titreşimi aynı eksende." panel>
+        <Studio />
+      </Section>
+
+      {kinds.map((kind) => (
+        <Section key={kind.id} id={`ses-${kind.id}`} title={kind.name} lead={kind.text}>
           <ul className="doc-sounds">
             {sounds
               .filter((sound) => sound.kind === kind.id)

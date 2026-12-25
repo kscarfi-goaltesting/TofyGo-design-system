@@ -14,9 +14,9 @@ import { chromium, chromiumOptions } from '../../../scripts/lib/browser.ts';
 import type { ComponentDoc } from '../../docs/src/doc.ts';
 import { components, root } from '../../../scripts/lib/components.ts';
 import { serve } from '../../../scripts/lib/serve.ts';
-import { basePath, defaultBrand } from '../../../scripts/lib/site.ts';
+import { basePath } from '../../../scripts/lib/site.ts';
 import { firstStory, screens } from '../../../scripts/kitap.ts';
-import { brandIds } from '../../../packages/brand/build/read.ts';
+import { brandsPage } from './markalar.ts';
 import { png8 } from './png8.ts';
 import { valueOf } from './sema.ts';
 
@@ -246,23 +246,10 @@ async function foundation(page: Page, id: string, theme: Theme): Promise<void> {
   }
 }
 
-/** Aynı ekran bütün markalarda, yan yana. Her marka kendi derlemesinden çekilir; aralarındaki boşluğu sayfa kendi zeminiyle çizer. */
+/** Aynı ekran bütün markalarda, yan yana. Her marka kendi derlemesinden gelir. */
 async function brandsTogether(page: Page, theme: Theme): Promise<void> {
-  const [width, height, gap] = [390, 760, 24];
-  const shots: string[] = [];
-  await page.setViewportSize({ width, height });
-  for (const id of [defaultBrand.id, ...brandIds().filter((each) => each !== defaultBrand.id)]) {
-    await open(page, id === defaultBrand.id ? books.web : `${served.url}/marka/${id}/storybook`, 'ekranlar-soru--default', 'story', theme);
-    await settle(page);
-    await healthy(page, 'ekranlar-soru--default');
-    shots.push((await page.screenshot({ animations: 'disabled' })).toString('base64'));
-  }
-  const total = shots.length * width + (shots.length - 1) * gap;
-  await page.setViewportSize({ width: total + 2, height: height + 2 });
-  await page.goto('about:blank');
-  await page.setContent(`<style>body{margin:0;padding:1px;display:flex;gap:${gap}px;background:${ground[theme === 'dark' ? 1 : 0]}}img{width:${width}px;height:${height}px;border-radius:28px}</style>${shots.map((data) => `<img src="data:image/png;base64,${data}">`).join('')}`);
-  await page.evaluate(() => Promise.all([...document.images].map((image) => image.decode())));
-  await save(page, await page.screenshot(), `marka/${named('uc-marka', theme)}`);
+  await brandsPage(page, served.url, 'ekranlar-cevap--correct', theme, { width: 1200, height: 760, scale: 0.86 });
+  await save(page, await page.screenshot({ animations: 'disabled' }), `marka/${named('uc-marka', theme)}`);
 }
 
 /** `file` işin yazdığı ilk dosyadır: `--eksik` ona bakar. */

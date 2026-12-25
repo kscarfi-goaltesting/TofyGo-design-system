@@ -6,6 +6,8 @@
   min-inline-size: 0;
   /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--ds-screen-height: 100%` verilir */
   min-block-size: var(--ds-screen-height, 100dvh);
+  /* İz ekranın temasındadır. Yüzeyin içi koyu temadır, orada okunsa iz zeminden kopar. */
+  --_print: var(--ds-tone-brand-emblem);
 }
 
 .ds-app-opening__stage {
@@ -32,8 +34,9 @@
   inset-block-start: 50%;
   inset-inline-start: 50%;
   translate: -50% -50%;
-  rotate: calc(var(--ds-tilt-emblem) * 1deg);
-  --_empty: var(--ds-tone-brand-emblem);
+  /* Marka filmindeki gibi sola yatar. */
+  rotate: calc(var(--ds-tilt-emblem) * -1deg);
+  --_empty: var(--_print);
 }
 
 .ds-app-opening__word {

@@ -33,8 +33,8 @@ export default {
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Açılınca', what: 'Bağlı olduğu butondan büyür ve belirir.', tokens: ['motion.open', 'motion.fade'] },
-      { when: 'Kapanınca', what: 'Butona doğru daha hızlı küçülür. Açılırken kapatılırsa bulunduğu yerden döner.', tokens: ['motion.close', 'motion.fade'] },
+      { when: 'Açılınca', what: 'Bağlı olduğu butondan büyür ve belirir. Butondaki ok yukarı döner.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Kapanınca', what: 'Butona doğru daha hızlı küçülür, ok aşağı döner. Açılırken kapatılırsa bulunduğu yerden döner.', tokens: ['motion.close', 'motion.fade'] },
       { when: 'Seçim değişince', what: 'Onay işareti belirir.', tokens: ['motion.check'] },
     ],
   },

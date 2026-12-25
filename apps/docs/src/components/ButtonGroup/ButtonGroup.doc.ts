@@ -23,7 +23,7 @@ export default {
   behavior: [
     { topic: 'Dar kap', text: 'Bitişik grup satıra sığmazsa bir bütün olarak alt alta iner. Aralıklı grupta yalnızca sığmayan buton alt satıra geçer.' },
     { topic: 'Uzun metin', text: 'Yazı kesilmez. Grup alt alta indikten sonra da sığmayan yazı, butonun içinde ikinci satıra geçer.' },
-    { topic: 'Alt alta', text: 'Butonların eni en uzununki kadardır. Büyük köşeler ilk butonun üstünde ve son butonun altındadır.' },
+    { topic: 'Alt alta', text: 'Butonların eni en uzununki kadardır. İkonlar bir sütunda, yazılar bir sütunda durur; ikonsuz grupta yazı ortadadır. Büyük köşeler ilk butonun üstünde ve son butonun altındadır.' },
     { topic: 'Boy ve biçim', text: 'Grubun boyu ve biçimi, butonun kendi `size` ve `shape` değerinin önüne geçer: bir grupta iki boy karışmaz.' },
     { topic: 'Küçük boy', text: '`xs` ve `sm` bitişik grupta en az 48 px geniştir. Aralıklı grupta araları açılır: dokunma alanları arasında 8 px kalır.' },
     { topic: 'Bütün genişlik', text: '`fullWidth` verilirse butonlar eşit olur. Yazısı paya sığmayan kendi yerini alır, yazılı butonun yanındaki ikon kare kalır.' },

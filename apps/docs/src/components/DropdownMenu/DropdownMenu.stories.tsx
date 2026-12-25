@@ -9,7 +9,7 @@ const items: MenuEntry[] = [
   { id: 'rename', label: 'Rename', icon: EditIcon, onPress },
   { id: 'send', label: 'Send to parents', icon: SendIcon, onPress },
   { id: 'print', label: 'Print', icon: PrinterIcon, onPress, disabled: true },
-  { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress },
+  { id: 'delete', label: 'Delete this report', icon: TrashIcon, tone: 'danger', onPress },
 ];
 const view: MenuEntry[] = [
   { type: 'heading', id: 'show', label: 'Show' },

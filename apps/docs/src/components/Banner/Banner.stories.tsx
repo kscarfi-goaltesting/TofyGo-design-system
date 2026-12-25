@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { WifiOffIcon } from '@ds/icons';
-import { Banner, Button, Card, Heading, Stack, Text } from '@ds/ui';
-import { AdultOnly } from '../../adult-only.tsx';
+import { AppProvider, Banner, Button, Card, Heading, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -79,9 +78,17 @@ export const Overview: Story = {
         }
         onClose={() => {}}
       />
-      <AdultOnly>
-        <Banner tone="danger" title="This account closes on 1 March" description="Download the reports before that day." />
-      </AdultOnly>
+      <AppProvider audience="adult">
+        <Stack gap="none">
+          {/* Şerit kenardan kenaradır, etiketi sayfanın payından başlar. */}
+          <Stack padding="md">
+            <Text size="helper" tone="soft">
+              Adults only
+            </Text>
+          </Stack>
+          <Banner tone="danger" title="This account closes on 1 March" description="Download the reports before that day." />
+        </Stack>
+      </AppProvider>
       <Banner
         title="We will be working on the site on Sunday between 02:00 and 04:00"
         description="Reports and class lists will not open during that time. Lessons on phones and tablets keep working as usual."

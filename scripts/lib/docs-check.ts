@@ -26,6 +26,13 @@ function portable(text: string): string[] {
   ];
 }
 
+/** Yazım kılavuzunun andığı kanca, bileşen ve sınıf kodda durmalı: ad değişince kılavuz eskir, yeni bileşen yanlış yazılır. */
+export function checkGuide(): string[] {
+  const code = globSync(['packages/{react,react-native,core}/src/**/*.{ts,tsx,css}', 'apps/docs/src/**/*.{ts,tsx}', 'packages/tokens/build/*.ts'], { cwd: root }).map((file) => readFileSync(`${root}/${file}`, 'utf8')).join('\n');
+  const names = readFileSync(`${root}/docs/bilesen-yazimi.md`, 'utf8').matchAll(/`(use[A-Z]\w+|[A-Z][a-z]\w+|ds-[a-z]+(?:-[a-z]+)*)(?![\w-])/g);
+  return [...new Set([...names].map(([, name]) => name!))].filter((name) => !new RegExp(`(?<![\\w-])${name}(?![\\w-])`).test(code)).map((name) => `docs/bilesen-yazimi.md: "${name}" kodda yok`);
+}
+
 /** Örnek ekranlar: belgesinin dili ve kodunun iki platforma da uygunluğu. */
 export async function checkScreens(): Promise<string[]> {
   const folder = `${root}apps/docs/src/screens`;

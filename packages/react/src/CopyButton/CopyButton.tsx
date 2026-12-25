@@ -66,7 +66,7 @@ export function CopyButton({ value, label, iconOnly, variant = iconOnly ? 'quiet
       <span className="ds-hidden" role="status">
         {copied && texts.copied}
       </span>
-      <FieldMessage id={message} status="not-yet" message={failed ? texts.failed : undefined} />
+      <FieldMessage id={message} status="danger" message={failed ? texts.failed : undefined} />
       {failed && !iconOnly && (
         <span ref={select} className="ds-copy-button__value">
           {/* Uzun bağlantı kelimenin ortasından değil, işaretin ardından bölünür. `wbr` panoya bir şey eklemez. */}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { hasCharacter } from '@ds/brand';
 import { SoundWelcomeTexts, useMessages, useMoment, useSoundSettings, warnOnce, type SoundWelcomeProps as CoreSoundWelcomeProps } from '@ds/core';
 import { SpeakerIcon } from '@ds/icons';
@@ -14,6 +14,7 @@ import { RowContext, useAtLeast } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useSample } from '../internal/sample.ts';
 import { SampleButton } from '../internal/sample-button.tsx';
+import { useTextScale } from '../internal/text-scale.ts';
 
 export interface SoundWelcomeProps extends CoreSoundWelcomeProps, NativeProps {}
 
@@ -37,8 +38,14 @@ function Body({ onDone, size = 'full', store: own }: CoreSoundWelcomeProps) {
   const token = t.soundWelcome;
   const full = size === 'full';
   const roomy = useAtLeast('md');
+  // Yatay telefon: karakter sorunun yanına geçer, soru küçülür, iki cevap yan yana gelir. Hepsi ilk ekrandadır.
+  const { height } = useWindowDimensions();
+  const short = useAtLeast('sm') && height <= t.breakpoint.sm;
   // Geniş ekranda karakter sorunun yanına geçer ve büyür.
-  const beside = useAtLeast(full ? 'lg' : 'md');
+  const beside = useAtLeast(full ? 'lg' : 'md') || short;
+  const gap = short ? token.gapShort : token.gap;
+  const least = token.answer * Math.max(1, useTextScale(t.button.type.default.fontSize));
+  const paired = short && { width: least, flexGrow: 1 };
   const playing = sample.playing !== undefined;
   // Selam bir kez verilir: örneği duyan çocuğun yanında karakter nefes alır.
   if (playing && !heard) setHeard(true);
@@ -54,22 +61,24 @@ function Body({ onDone, size = 'full', store: own }: CoreSoundWelcomeProps) {
   const across = beside ? styles.start : styles.center;
   const low = { ...t, characterStage: { ...t.characterStage, tallest: { ...t.characterStage.tallest, narrow: token.tallest } } };
   return (
-    <View style={[full && styles.grow, beside ? styles.beside : styles.stacked, roomy && styles.middle, { gap: token.gap }]}>
-      <View style={[styles.art, !beside && styles.wide, beside && full && { flexBasis: t.characterStage.size.xl }]}>
-        {hasCharacter ? (
-          <TokensContext value={low}>
-            <CharacterStage size={full ? 'xl' : 'md'} motion={playing ? 'listen' : heard ? 'breathe' : 'hello'} />
-          </TokensContext>
-        ) : (
-          <Waveform size="lg" tone="inherit" state={playing ? 'playing' : 'idle'} />
-        )}
+    <View style={[full && styles.grow, beside ? styles.beside : styles.stacked, (roomy || short) && styles.middle, { gap }]}>
+      <View style={[styles.art, !beside && styles.wide, short ? styles.firm : beside && full && { flexBasis: t.characterStage.size.xl }]}>
+        <RowContext value="aligned">
+          {hasCharacter ? (
+            <TokensContext value={low}>
+              <CharacterStage size={full ? 'xl' : 'md'} motion={playing ? 'listen' : heard ? 'breathe' : 'hello'} />
+            </TokensContext>
+          ) : (
+            <Waveform size="lg" tone="inherit" state={playing ? 'playing' : 'idle'} />
+          )}
+        </RowContext>
       </View>
       {/* Dar kapta cevaplar altta, başparmağın yanında durur. */}
-      <View style={[styles.side, full && !roomy && styles.grow, { gap: token.gap, maxWidth: token.column }]}>
+      <View style={[styles.side, full && !roomy && !short && styles.grow, { gap, maxWidth: short ? token.columnShort : token.column }]}>
         <RowContext value="aligned">
-          <View style={[across, { gap: token.gap }]}>
+          <View style={[across, { gap }]}>
             <View style={{ gap: token.textGap, maxWidth: '100%' }}>
-              <Heading level={full ? 1 : 2} align={align}>
+              <Heading level={full ? 1 : 2} size={short ? 'title' : undefined} align={align}>
                 {messages.title}
               </Heading>
               <Text align={align}>{messages.body}</Text>
@@ -84,14 +93,14 @@ function Body({ onDone, size = 'full', store: own }: CoreSoundWelcomeProps) {
             </SampleButton>
           </View>
           {/* İki cevap aynı ağırlıktadır: biri ana buton olsaydı soru, cevabını da söylerdi. */}
-          <View style={[across, { gap: token.answerGap }]}>
-            <Button variant="secondary" fullWidth moment="step" onPress={() => answer(true)}>
+          <View style={[across, short && styles.pair, { gap: token.answerGap }]}>
+            <Button variant="secondary" fullWidth moment="step" onPress={() => answer(true)} style={paired}>
               {messages.on}
             </Button>
-            <Button variant="secondary" fullWidth moment="step" onPress={() => answer(false)}>
+            <Button variant="secondary" fullWidth moment="step" onPress={() => answer(false)} style={paired}>
               {messages.off}
             </Button>
-            <Text size="helper" align={align}>
+            <Text size="helper" align={align} style={short && styles.wide}>
               {messages.later}
             </Text>
           </View>
@@ -107,8 +116,10 @@ const styles = StyleSheet.create({
   beside: { flexDirection: 'row-reverse', alignItems: 'center' },
   middle: { justifyContent: 'center' },
   art: { flexGrow: 0, flexShrink: 1, alignItems: 'center' },
+  firm: { flexShrink: 0 },
   wide: { width: '100%' },
   side: { width: '100%', flexShrink: 1, justifyContent: 'space-between' },
   start: { alignItems: 'flex-start' },
   center: { alignItems: 'center' },
+  pair: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'stretch' },
 });

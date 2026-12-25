@@ -184,13 +184,24 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="context-menu.css" %}
 ```css
 /* Açılınca */
-.context-menu__track {
-  transform: translateX(var(--x));
-  transition: transform var(--tg-motion-open);
+.context-menu__panel {
+  transform-origin: var(--trigger-anchor-point, center);
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(var(--tg-overlay-scale));
+  }
 }
 
-.context-menu__content {
-  animation: tg-fade var(--tg-motion-fade) backwards;
+.context-menu__panel[data-closing] {
+  opacity: 0;
+  transform: scale(var(--tg-overlay-scale));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-fade);
 }
 
 /* Kapanınca */
@@ -211,19 +222,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, transition, transitions, useTokens } from '@tofygo/react-native';
+import { transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Açılınca
 <Animated.View
   style={[
-    { transform: [{ translateX: x }] },
-    transition(t.motion.open, 'transform'),
+    { transformOrigin: origin, opacity: open ? 1 : 0, transform: [{ scale: open ? 1 : t.overlay.scale }] },
+    transitions([open ? t.motion.open : t.motion.close, 'transform'], [t.motion.fade, 'opacity']),
   ]}
 />
-
-<Animated.View style={animate([fade, t.motion.fade])} />
 
 // Kapanınca
 <Animated.View
@@ -291,7 +300,7 @@ export default function Example() {
             label={`More for ${name}`}
             items={[
               { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast(`Rename ${name}`) },
-              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
+              { id: 'delete', label: 'Delete class', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
             ]}
           >
             <ListItem title={name} icon={ClassIcon} onPress={() => setLast(`Open ${name}`)} />
@@ -327,7 +336,7 @@ export default function Example() {
             label={`More for ${name}`}
             items={[
               { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast(`Rename ${name}`) },
-              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
+              { id: 'delete', label: 'Delete class', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
             ]}
           >
             <ListItem title={name} icon={ClassIcon} onPress={() => setLast(`Open ${name}`)} />

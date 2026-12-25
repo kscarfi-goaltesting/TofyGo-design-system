@@ -103,6 +103,14 @@ describe('CoachMark', () => {
     expect(screen.getAllByText(/Later content|Tap here/).map((item) => item.children.join(''))).toEqual(['Later content', 'Tap here to listen.']);
   });
 
+  it('çerçeve öğeyi 8 px dışından sarar, kenarı balonun kenarıdır: yumuşak dolgu her zeminde seçilmez', async () => {
+    placeAt(100, 200);
+    const screen = await render(mark());
+    const { borderColor, borderWidth } = styleOf(await settle(screen));
+    const [halo] = screen.container.queryAll((node) => styleOf(node).width === 160 + 2 * 8);
+    expect(styleOf(halo!)).toMatchObject({ left: 92, top: 192, height: 72, borderColor, borderWidth });
+  });
+
   it('kayan ekranda öğeyi izler; öğe pencereden çıkınca kapanır, dönünce geri gelir', async () => {
     placeAt(100, 200);
     const screen = await render(mark());

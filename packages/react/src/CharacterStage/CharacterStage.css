@@ -42,6 +42,16 @@
   --_across: 1;
 }
 
+/* Karakter ilk çizimiyle bir kez belirir. Duran kareden harekete geçiş bu belirmenin içindedir, ikinci kez solmaz. */
+.ds-character-stage:where([data-playing], :has(> .ds-art[data-ready])) {
+  animation: ds-fade var(--ds-motion-fade) backwards;
+}
+
+.ds-character-stage__still,
+.ds-character-stage__pose {
+  animation: none;
+}
+
 .ds-character-stage__still,
 .ds-character-stage__motion > :where(*),
 .ds-character-stage__greet {
@@ -78,8 +88,10 @@
   }
 }
 
-/* Hareketin ilk karesi çizilince duran kare aradan çekilir. */
-.ds-character-stage:where([data-playing]) .ds-character-stage__still {
+/* Ekranda tek çizim vardır: hareket çizilince duran kare, yeni hareket gelince öncekisi aynı karede çekilir. */
+.ds-character-stage:where([data-playing]) .ds-character-stage__still,
+.ds-character-stage:where(:not([data-playing])) .ds-character-stage__motion,
+.ds-character-stage__motion > :where(* + *) {
   visibility: hidden;
 }
 

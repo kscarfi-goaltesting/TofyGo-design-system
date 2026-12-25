@@ -216,6 +216,7 @@
 * [Gün sonu](ekranlar/gun-sonu.md)
 * [Ebeveyn raporu](ekranlar/ebeveyn-raporu.md)
 * [Ayarlar](ekranlar/ayarlar.md)
+* [Sınıf formu](ekranlar/sinif-formu.md)
 * [Öğretmen paneli](ekranlar/ogretmen-paneli.md)
 
 ## Metin

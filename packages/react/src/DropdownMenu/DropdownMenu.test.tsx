@@ -1,9 +1,10 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MenuEntry } from '@ds/core';
-import { EditIcon, SendIcon, TrashIcon } from '@ds/icons';
+import { ChevronDownIcon, EditIcon, SendIcon, TrashIcon } from '@ds/icons';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
+import { IconButton } from '../IconButton/IconButton.tsx';
 import { DropdownMenu, type DropdownMenuProps } from './DropdownMenu.tsx';
 
 const press = { rename: vi.fn(), send: vi.fn(), names: vi.fn(), remove: vi.fn() };
@@ -34,6 +35,23 @@ describe('DropdownMenu', () => {
     expect(play).toHaveBeenLastCalledWith('tap');
     await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
     await expect.element(button).toHaveFocus();
+  });
+
+  it('butondaki ok menü açıkken yukarı bakar, kapanınca döner; menüsü olmayan butonda kımıldamaz', async () => {
+    const triggers = [<Button icon={ChevronDownIcon}>Report</Button>, <IconButton icon={ChevronDownIcon} label="Report" />];
+    for (const trigger of triggers) {
+      const { container, unmount } = await render(menu({ trigger }), { audience: 'adult' });
+      const turned = () => getComputedStyle(container.querySelector('.ds-icon')!).transform;
+      expect(turned()).toBe('none');
+      await userEvent.click(page.getByRole('button', { name: 'Report' }));
+      await expect.poll(turned).toBe('matrix(-1, 0, 0, -1, 0, 0)');
+      await userEvent.keyboard('{Escape}');
+      await expect.poll(turned).toBe('none');
+      await unmount();
+    }
+    const { container } = await render(<Button icon={ChevronDownIcon}>More</Button>);
+    await userEvent.click(page.getByRole('button', { name: 'More' }));
+    expect(container.querySelector('.ds-icon')!.getAnimations()).toEqual([]);
   });
 
   it('klavyeyle açılınca ilk satırdan başlar, kapalı satırı atlar, yazılan harfe gider', async () => {

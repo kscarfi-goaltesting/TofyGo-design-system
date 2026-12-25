@@ -2,38 +2,33 @@
 
 Yeni oturum buradan devam eder.
 
-**Şu an:** Sistem bitti ve yayında. Durma noktaları kullanıcının isteğiyle kalktı (23 Aralık 2026). Ne istendi, nasıl denendi, sonuç ne: [kabul listesi](kabul-listesi.md). Yapılamayanlar ve elinizde bakılacaklar: [rapor](rapor.md).
+**Şu an:** Sistem yayında ve [son tur](SON-TUR.md) uygulandı. Ne istendi, nasıl denendi, sonuç ne: [kabul listesi](kabul-listesi.md). Yapılamayanlar ve elinizde bakılacaklar: [rapor](rapor.md).
 
-| İş | Durum |
+| İş | Nerede |
 |---|---|
-| Kararlar | [13 kayıt](decisions/), hepsi onaylı |
-| Token'lar: üç katman, açık ve koyu, iki kitle, yüksek kontrast | Bitti |
-| Ortak çekirdek (`core`): prop tipleri, mantık, metinler | Bitti |
-| İkonlar: 225 ikon, üretici ve denetleyici | Bitti, [ikonlar](ikonlar.md) |
-| Çizimler ve fontlar | Bitti, [çizimler](cizimler.md) |
-| Tofy'nin 16 hareketi, üç pati hareketi, 44 ses dosyası | Bitti, [0013](decisions/0013-tofy-oynatici.md) |
-| 120 bileşen: web, native, test, belge | Bitti, [matris](bilesen-matrisi.md) |
-| Storybook'un görünümü ve temel sayfaları | Bitti: 143 belge sayfası, denetimi `scripts/audit-docs.ts` |
-| Altı örnek ekran | Bitti: `apps/docs/src/screens/` |
-| Kitap ve iki Storybook | Yayında, `main` dalına her gönderimde yenilenir |
-| Yapay zekâ katmanı ve lint kuralları | Bitti: `AGENTS.md`, `DESIGN.md`, `llms.txt`, `packages/mcp-server`, `packages/lint` |
-| Kurulabilir paketler | Yayında: GitHub'daki v1.0.0 sürümü. Boş projede deneyen komut `pnpm test:install` |
-| Kalite kapıları (`pnpm verify`) | Bitti: 22 adım, GitHub'da her gönderimde koşar |
-| Android emülatörü | 636 hikâye hatasız çizildi, 14 dokunma senaryosu geçti: [koşu](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/runs/51675351325) |
-| iPhone simülatörü | 636 hikâyenin 472'si çizildi, hepsi hatasız; 14 dokunma senaryosunun 9'u geçti. Düşen beşi düzeltildi, iPhone'da yeniden koşmadı; ayrıntı [raporda](rapor.md) |
+| Kararlar | [docs/decisions](decisions/) |
+| Son turda bulunan ve kapanan kusurlar | [bulgular](son-tur/bulgular.md) |
+| Her bileşenin yedi ölçüyle sonucu | [karne](son-tur/bilesen-karnesi.md) |
+| Hangi bileşen neden var, hangisi neden yok | [galeri karşılaştırması](son-tur/galeri-karsilastirmasi.md) |
+| Hangi an hangi sesi çalar, ne hissettirir | [ses eşleşmesi](son-tur/ses-eslesmesi.md) |
+| Hareketi olmayan bileşenlerin gerekçesi | [hareket kararları](son-tur/hareket-kararlari.md) |
+| Telefonda on dakikalık titreşim denemesi | [deneme kartı](son-tur/titresim-deneme-karti.md) |
+| Markalar: TofyGo ve iki deneme markası | [`brands/`](../brands), nasıl eklenir: [yeni marka](../kitap/baslangic/yeni-marka.md) |
+| Bileşen, token, ikon ve test sayıları | [README](../README.md); kaynaktan yazılır |
 
 ## Bir sonraki oturum için
 
 - Bileşen nasıl yazılır: [yazım kılavuzu](bilesen-yazimi.md). Bir bileşeni denetleyen komut: `node scripts/check.ts Button`.
 - Kurulum: `pnpm install`. Üretilen dosyalar depoda durmaz, kurulum onları kendisi üretir. Markayı ya da tokenları değiştirince `pnpm marka`.
 - Kalite kapısı: `pnpm verify`. Tek adım için `pnpm verify --only lint,tip`, adımların listesi için `pnpm verify --list`.
-- Adresler ve ortak sürüm tek yerde: `docs/yayin.json`.
+- Başka markayla bakmak: `BRAND=kerte pnpm storybook`. Bileşen kodunda marka adı geçmez, geçerse test düşer.
+- Adresler ve ortak sürüm tek yerde: `docs/yayin.json`. README'nin ve sürüm notunun sayılarını `node scripts/readme.ts` yazar.
 - `node scripts/index.ts` dizin dosyalarını yeniler; bitmemiş bileşen dışa aktarılmaz.
-- Belge, prop ya da token değişince `node scripts/ai.ts` ve `node scripts/kitap.ts` koşulur. Kitabın görselleri `node apps/kitap/src/gorseller.ts` ile yeniden çekilir.
+- Belge, prop ya da token değişince `node scripts/kitap.ts` ve ardından `node scripts/ai.ts` koşulur. Kitabın görselleri `node apps/kitap/src/gorseller.ts` ile yeniden çekilir.
 - Görünüş bilerek değişince görsel karşılaştırma düşer. Yeni referansı "Görsel referans" iş akışı alır.
-- Kütüphanenin ve stillerin toplam sınırı bileşen sayısıyla büyür, bileşen başına pay büyümez ([0018](decisions/0018-boyut-butcesi.md)). Var olan bileşene giren kod, yerine bir şey kısalınca girer.
-- Paketleri son kodla yenileyen iş akışı "Sürüm"dür, `yenile` seçeneğiyle başlatılır.
+- Kütüphanenin ve stillerin toplam sınırı bileşen sayısıyla büyür, bileşen başına pay büyümez ([0018](decisions/0018-boyut-butcesi.md)).
+- Paketleri "Sürüm" iş akışı yayımlar. Aynı numaranın dosyalarını yenilemek için `yenile` seçilir.
 
 ## Bu ortamda denenemeyenler
 
-Gerçek telefon, elle ekran okuyucu, orta seviye telefonda akıcılık ve gerçek mikrofon. Tam liste ve adımlar [raporda](rapor.md).
+Gerçek telefon ve titreşimin hissi, elle ekran okuyucu, orta seviye telefonda akıcılık ve gerçek mikrofon. Tam liste ve adımlar [raporda](rapor.md).

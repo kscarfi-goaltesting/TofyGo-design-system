@@ -19,8 +19,8 @@ The packages are not on a registry. They install from the GitHub release page of
 React:
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0
-npm install $R/tofygo-react-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo-art-1.0.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0
+npm install $R/tofygo-react-2.0.0.tgz $R/tofygo-icons-2.0.0.tgz $R/tofygo-art-2.0.0.tgz
 ```
 
 ```tsx
@@ -41,8 +41,8 @@ export default function Root() {
 React Native:
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0
-npm install $R/tofygo-react-native-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo-art-1.0.0.tgz $R/tofygo-motion-1.0.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0
+npm install $R/tofygo-react-native-2.0.0.tgz $R/tofygo-icons-2.0.0.tgz $R/tofygo-art-2.0.0.tgz $R/tofygo-motion-2.0.0.tgz
 ```
 
 ```tsx
@@ -71,8 +71,8 @@ If the app shows messages with `useToast`, put `<ToastProvider>` right inside `A
 Sound and haptics are one more package. Make the player once, outside of any component; everything stays off until the user turns it on.
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0
-npm install $R/tofygo-player-1.0.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0
+npm install $R/tofygo-player-2.0.0.tgz
 ```
 
 ```tsx
@@ -3911,7 +3911,7 @@ Also takes: testID, className, id, ref, style.
 
 - Dar kap: Bitişik grup satıra sığmazsa bir bütün olarak alt alta iner. Aralıklı grupta yalnızca sığmayan buton alt satıra geçer.
 - Uzun metin: Yazı kesilmez. Grup alt alta indikten sonra da sığmayan yazı, butonun içinde ikinci satıra geçer.
-- Alt alta: Butonların eni en uzununki kadardır. Büyük köşeler ilk butonun üstünde ve son butonun altındadır.
+- Alt alta: Butonların eni en uzununki kadardır. İkonlar bir sütunda, yazılar bir sütunda durur; ikonsuz grupta yazı ortadadır. Büyük köşeler ilk butonun üstünde ve son butonun altındadır.
 - Boy ve biçim: Grubun boyu ve biçimi, butonun kendi `size` ve `shape` değerinin önüne geçer: bir grupta iki boy karışmaz.
 - Küçük boy: `xs` ve `sm` bitişik grupta en az 48 px geniştir. Aralıklı grupta araları açılır: dokunma alanları arasında 8 px kalır.
 - Bütün genişlik: `fullWidth` verilirse butonlar eşit olur. Yazısı paya sığmayan kendi yerini alır, yazılı butonun yanındaki ikon kare kalır.
@@ -11508,7 +11508,7 @@ export default function Example() {
             label={`More for ${name}`}
             items={[
               { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast(`Rename ${name}`) },
-              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
+              { id: 'delete', label: 'Delete class', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
             ]}
           >
             <ListItem title={name} icon={ClassIcon} onPress={() => setLast(`Open ${name}`)} />
@@ -11540,7 +11540,7 @@ export default function Example() {
             label={`More for ${name}`}
             items={[
               { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast(`Rename ${name}`) },
-              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
+              { id: 'delete', label: 'Delete class', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
             ]}
           >
             <ListItem title={name} icon={ClassIcon} onPress={() => setLast(`Open ${name}`)} />
@@ -18169,6 +18169,7 @@ Also takes: testID, className, id, ref, style.
 - Örnek: Efekt kapalıyken de bir kez çalar ve ayarı değiştirmez. Yeniden basınca baştan başlar.
 - Dar ekran: Çizim üstte, cevaplar altta, başparmağın yanında durur. 375 × 667 pikselde hepsi ilk ekrandadır.
 - Geniş ekran: 840 pikselden sonra karakter sorunun yanına geçer ve büyür. Kart hâli bunu 600 pikselde yapar.
+- Yatay telefon: Ekran 480 pikselden kısaysa soru küçülür, karakter yanına geçer, iki cevap yan yana gelir. Hepsi ilk ekrandadır.
 - Karaktersiz marka: Karakterin yerinde ses dalgası durur; örnek çalarken kıpırdar.
 - Boş hâl: Yoktur: soru ve iki cevap her zaman durur.
 - Uzun metin: Soru ve butonlar satır sayısı kadar büyür, ekran gerekirse kayar.
@@ -19586,6 +19587,122 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
         <QuestionHeader audio={talk}>{title}</QuestionHeader>
         <AnswerGroup label={title} layout="grid" size={tall ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
       </Stack>
+    </SafeAreaScreen>
+  );
+}
+```
+
+## ClassForm
+
+Öğretmenin sınıf formu. Eksik alan yerini söyler, silme ancak kayıttan sonra görünür.
+
+Uses: Heading, Text, Stack, Card, SafeAreaScreen, Button, TextField, Textarea, Select, Form, MultiSelect, DateRangePicker, PageHeader, AlertDialog, EmptyState.
+
+- Yazarken uyarmaz: Hatalar yalnızca gönderince çıkar. Düzelen alanın hatası hemen kalkar.
+- Zorunlu olan sayılır, olmayan yazılır: İki alan zorunludur. Ötekilerin yanında “optional” durur.
+- Silme sonradan gelir: Henüz kaydedilmemiş sınıfın silinecek bir şeyi yoktur. Bölüm kayıttan sonra belirir.
+- Ne gidecek, ne kalacak: Pencere silinenleri söyler. Çocukların haritası kalır, bu da yazılıdır.
+
+```tsx
+import { useState } from 'react';
+import { ClassIcon, TrashIcon } from '@tofygo/icons';
+import { AlertDialog, Button, Card, DateRangePicker, EmptyState, Form, Heading, MultiSelect, PageHeader, SafeAreaScreen, Select, Stack, Text, Textarea, TextField, type DayRange, type FormErrors } from '@tofygo/react';
+
+export interface ClassDraft {
+  name: string;
+  level: string;
+  topics: string[];
+  term: DayRange | null;
+  /** Ailelerin raporda gördüğü cümle. */
+  note: string;
+}
+
+export interface ClassFormProps {
+  levels: { value: string; label: string }[];
+  topics: { value: string; label: string }[];
+  /** Okulun dönemleri, takvimin yanında hazır durur. */
+  terms: { label: string; value: DayRange }[];
+  /** Sunucu bir alanı kabul etmezse nedenini alanın adıyla döndürür. */
+  onSave: (draft: ClassDraft) => Promise<FormErrors | void>;
+  onDelete: () => Promise<void>;
+  onBack: () => void;
+}
+
+const empty: ClassDraft = { name: '', level: '', topics: [], term: null, note: '' };
+
+/** Öğretmenin sınıf formu. Önce hata, sonra kayıt, en sonda silme; üçü de ne olduğunu yazıyla söyler. */
+export function ClassForm({ levels, topics, terms, onSave, onDelete, onBack }: ClassFormProps) {
+  const [draft, setDraft] = useState(empty);
+  const [savedName, setSavedName] = useState<string>();
+  const [asks, setAsks] = useState(false);
+  const [deleted, setDeleted] = useState<string>();
+  const set = <Key extends keyof ClassDraft>(key: Key) => (value: ClassDraft[Key]) => setDraft((before) => ({ ...before, [key]: value }));
+
+  const save = async () => {
+    const errors = await onSave(draft);
+    if (errors) return errors;
+    setSavedName(draft.name.trim());
+  };
+  const remove = async () => {
+    await onDelete();
+    setDeleted(savedName);
+    setSavedName(undefined);
+    setDraft(empty);
+  };
+
+  if (deleted) {
+    return (
+      <SafeAreaScreen width="wide" scroll>
+        <PageHeader title="Classes" onBack={onBack} />
+        <EmptyState
+          icon={ClassIcon}
+          title={`${deleted} is deleted.`}
+          description="The children keep their own maps and words."
+          action={<Button onPress={() => setDeleted(undefined)}>Make a new class</Button>}
+        />
+      </SafeAreaScreen>
+    );
+  }
+
+  return (
+    <SafeAreaScreen scroll>
+      <PageHeader title={savedName ?? 'New class'} description="You can change all of this later." onBack={onBack} />
+      <Card size="lg">
+        <Form
+          label={savedName ?? 'New class'}
+          validate={() => ({ name: draft.name.trim() ? undefined : 'Write a name.', level: draft.level ? undefined : 'Pick a level.' })}
+          onSubmit={save}
+          actions={<Button submit>Save the class</Button>}
+        >
+          <TextField label="Class name" name="name" description="For example Class 4B." value={draft.name} onChange={set('name')} />
+          <Select label="Level" name="level" options={levels} value={draft.level} onChange={set('level')} />
+          <MultiSelect label="Topics" optional description="The first stories come from these." options={topics} value={draft.topics} onChange={set('topics')} />
+          <DateRangePicker label="Term" optional presets={terms} value={draft.term} onChange={set('term')} />
+          <Textarea label="Note for families" optional description="They read it first in the report." value={draft.note} onChange={set('note')} />
+        </Form>
+      </Card>
+      {savedName && (
+        <Card size="lg">
+          <Stack gap="md" align="start">
+            <Heading level={2} size="card">
+              Delete the class
+            </Heading>
+            <Text>Reports for this class go away. The children keep their own maps.</Text>
+            <Button variant="secondary" icon={TrashIcon} onPress={() => setAsks(true)}>
+              Delete the class
+            </Button>
+          </Stack>
+        </Card>
+      )}
+      <AlertDialog
+        open={asks}
+        onOpenChange={setAsks}
+        title={`Delete ${savedName ?? ''}?`}
+        description="Its reports and tasks are deleted too. This cannot be undone."
+        confirmLabel="Delete the class"
+        cancelLabel="Keep the class"
+        onConfirm={remove}
+      />
     </SafeAreaScreen>
   );
 }

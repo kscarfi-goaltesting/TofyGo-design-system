@@ -28,17 +28,19 @@ export function AppOpening({ ready, onFinish, testID, style, ref }: AppOpeningPr
   const messages = useMessages(LogoTexts);
   const reduced = useReducedMotion();
   const { phase, skip } = useOpening({ ready, reduced, onFinish });
+  // İz ekranın temasındadır. Yüzeyin içi koyu temadır, orada okunsa iz zeminden kopar.
+  const trace = useTokens().tone.brand.emblem;
   return (
     <Surface ref={ref} testID={testID} tone="brand" padding="none" fill style={style}>
       <Pressable accessible={false} android_disableSound onPressIn={skip} style={styles.stage}>
-        <Stage phase={phase} reduced={reduced} name={messages.alt} />
+        <Stage phase={phase} reduced={reduced} name={messages.alt} trace={trace} />
       </Pressable>
     </Surface>
   );
 }
 
-/** Renkler yüzeyindir, bu yüzden yüzeyin içindedir. */
-function Stage({ phase, reduced, name }: { phase: OpeningPhase; reduced: boolean; name: string }) {
+/** Harflerin rengi yüzeyindir, bu yüzden yüzeyin içindedir. */
+function Stage({ phase, reduced, name, trace }: { phase: OpeningPhase; reduced: boolean; name: string; trace: string }) {
   const t = useTokens();
   const playing = phase === 'playing';
   const token = t.appOpening;
@@ -47,9 +49,10 @@ function Stage({ phase, reduced, name }: { phase: OpeningPhase; reduced: boolean
     <Animated.View style={[styles.stage, reduced && animate([fade, t.motion.reduced])]}>
       {emblemShape.own && (
         <>
-          <View aria-hidden style={[styles.middle, { transform: [{ rotate: `${t.tilt.emblem}deg` }] }]}>
+          {/* Marka filmindeki gibi sola yatar. */}
+          <View aria-hidden style={[styles.middle, { transform: [{ rotate: `${-t.tilt.emblem}deg` }] }]}>
             <Animated.View style={playing && animate([grow(t), t.motion.launchPrint])}>
-              <EmblemPrint size={print} color={t.tone.brand.emblem} />
+              <EmblemPrint size={print} color={trace} />
             </Animated.View>
           </View>
           <View aria-hidden style={styles.middle}>

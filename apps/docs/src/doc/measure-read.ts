@@ -200,11 +200,13 @@ function collect(root: HTMLElement, read: ReadonlySet<string>, table: TokenTable
         if (strips.length) add('gap', shown(gap), token, strips.slice(0, 6));
       }
 
-    const radius = Math.min(px(style.borderStartStartRadius), size.height / 2, size.width / 2);
+    // Bitişik parçada köşelerin yarısı düzdür: en yuvarlak köşe okunur.
+    const rounded = Math.max(...[style.borderStartStartRadius, style.borderStartEndRadius, style.borderEndStartRadius, style.borderEndEndRadius].map(px));
+    const radius = Math.min(rounded, size.height / 2, size.width / 2);
     const drawn = style.overflow !== 'visible' || !clear(style.backgroundColor) || (line.block > 0 && !clear(style.borderTopColor));
     if (radius > 0 && drawn) {
       const tokens = tokensOf(element, 'border-radius').filter(({ type }) => type === 'dimension');
-      const token = tokens.find((one) => same(one, radius)) ?? tokens[0];
+      const token = [(one: TokenMeta) => same(one, radius), (one: TokenMeta) => sizeOf(one) > 999, (one: TokenMeta) => same(one, radius * 2), (one: TokenMeta) => sizeOf(one) > radius].map((fits) => tokens.find(fits)).find(Boolean);
       const half = token !== undefined && !same(token, radius) && close(radius * 2, Math.min(size.width, size.height)) && same(token, radius * 2);
       // Kutu alçaksa köşe token'ındaki sayıya varamaz. Köşesi token'ından büyük kutu ise başka bir kutuyu saran halkadır, ölçü içtekinden okunur.
       const value = !token ? undefined : sizeOf(token) > 999 ? 'Tam yuvarlak' : half || same(token, radius) ? shown(radius) : sizeOf(token) > radius ? `en çok ${shown(sizeOf(token))}` : undefined;

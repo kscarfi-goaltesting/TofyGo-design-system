@@ -18,9 +18,9 @@ Sekiz yaş ve üstü çocukların İngilizce yolculuğu için tek tasarım dili:
 <!-- ds:begin kur-web -->
 ```bash
 npm install \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-react-1.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-icons-1.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-art-1.0.0.tgz
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-react-2.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-icons-2.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-art-2.0.0.tgz
 ```
 
 ```tsx
@@ -48,10 +48,10 @@ Expo projesinde:
 <!-- ds:begin kur-telefon -->
 ```bash
 npm install \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-react-native-1.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-icons-1.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-art-1.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-motion-1.0.0.tgz
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-react-native-2.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-icons-2.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-art-2.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-motion-2.0.0.tgz
 npx expo install expo-font \
   lottie-react-native \
   react-native-gesture-handler \
@@ -96,12 +96,12 @@ Koyu mod, büyük yazı ve azaltılmış hareket kendiliğinden çalışır. pnp
 |  | Kaç | Ne işe yarar |
 | --- | --- | --- |
 | **Bileşen** | 140 | Butondan oyun kartına. Web ve telefonda aynı ad, aynı prop, aynı boylar |
-| **Token** | 2.112 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
+| **Token** | 2.115 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
 | **Kontrast çifti** | 1.162 | Her biri dört modda ölçülür. Biri düşerse derleme durur |
 | **İkon** | 227 | Solar Bold, TofyGo’nun kendi ikonları ve aynı dilde yeni ikon çizen araç |
 | **Hareket** | 19 | Tofy ve pati izi. Lottie ve SVG olarak |
 | **Ses** | 38 + 10 | Dokunuşun ve sonucun sesi, on dakikalık derse müzik. Görüntüyle aynı karede başlar |
-| **Örnek ekran** | 9 | Karşılamadan gün sonuna, kopyalanıp çalıştırılan ekranlar |
+| **Örnek ekran** | 10 | Karşılamadan gün sonuna, kopyalanıp çalıştırılan ekranlar |
 <!-- ds:end -->
 
 ## Kim nereye bakar
@@ -140,6 +140,15 @@ pnpm marka:renk acme brand=#0b7a5b
 
 Font, köşe ve logo da gelince bütün bileşenler yeni markayla açılır. Bileşen koduna dokunulmaz.
 
+<p align="center">
+  <picture>
+    <source srcset="docs/gorsel/markalar-koyu.webp" media="(prefers-color-scheme: dark)">
+    <img src="docs/gorsel/markalar.webp" alt="Aynı cevap ekranı üç markada. TofyGo mor ve ayılı, Kerte petrol yeşili ve köşeli, Pırpır mavi ve yuvarlak" width="960">
+  </picture>
+</p>
+
+Soldan sağa: TofyGo, Kerte ve Pırpır. Son ikisi sistemi denemek için uydurulmuş markalardır.
+
 ```bash
 BRAND=acme pnpm storybook
 ```
@@ -156,7 +165,7 @@ Adım adım: [Yeni marka çıkarma](https://kscarfi-goaltesting.github.io/TofyGo
 
 <!-- ds:begin tema-kitle -->
 ```tsx
-import { AppProvider, Button, Heading, Stack } from '@tofygo/ui';
+import { AppProvider, Button, Heading, Stack } from '@tofygo/react';
 
 export function ParentArea() {
   return (
@@ -177,7 +186,7 @@ Hap biçim tek prop'tur. Verilmezse markanın biçimi kullanılır.
 
 <!-- ds:begin bicim -->
 ```tsx
-import { Button, SearchField, Stack } from '@tofygo/ui';
+import { Button, SearchField, Stack } from '@tofygo/react';
 
 export function FindCity({ onSearch }: { onSearch: () => void }) {
   return (
@@ -200,7 +209,7 @@ Kırmızı yalnızca yetişkinin gördüğü silme ve hatadadır. Çocuğun yanl
 ```tsx
 import { useState } from 'react';
 import { TrashIcon } from '@tofygo/icons';
-import { AlertDialog, Button } from '@tofygo/ui';
+import { AlertDialog, Button } from '@tofygo/react';
 
 export function DeleteClass({ onDelete }: { onDelete: () => Promise<void> }) {
   const [asking, setAsking] = useState(false);
@@ -231,7 +240,7 @@ Bileşen ses dosyası istemez, bir an ister: basış, doğru cevap, damga. Oynat
 ```tsx
 import type { ReactNode } from 'react';
 import { createPlayer } from '@tofygo/player';
-import { AppProvider } from '@tofygo/ui';
+import { AppProvider } from '@tofygo/react';
 
 const player = createPlayer();
 

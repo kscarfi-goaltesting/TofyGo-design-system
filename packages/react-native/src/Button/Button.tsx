@@ -2,7 +2,6 @@ import { use } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { commonTexts, FormContext, letterWidth, useGroupSize, useMessages, type ButtonProps as CoreButtonProps } from '@ds/core';
-import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { useAdultOnly, useDanger } from '../internal/adult-only.ts';
@@ -14,6 +13,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 import { usePill } from '../internal/pill.ts';
 import { PressBox } from '../internal/press.tsx';
 import { useWholeWords } from '../internal/whole-words.ts';
+import { ButtonIcon } from './ButtonIcon.tsx';
 import { buttonColors } from './colors.ts';
 
 export interface ButtonProps extends CoreButtonProps, NativeProps {}
@@ -73,13 +73,14 @@ export function Button({ children, onPress, variant = 'primary', size: own, shap
       ]}
     >
       {(presses) => {
-        const glyph = icon && <Icon icon={icon} tone="inherit" playKey={presses} />;
+        const glyph = icon && <ButtonIcon icon={icon} presses={presses} />;
         return (
           <InkContext value={colors.text}>
             {/* Sürerken yazı yerinde kalır, genişlik değişmez. Sürerken okunacak yazının yeri de baştan ayrılır. */}
             <Animated.View style={[styles.content, styles.within, { gap: t.button.gap, opacity: busy ? t.opacity.hidden : 1 }, fade]} aria-hidden={busy && !!loadingLabel}>
               {iconPosition === 'start' && glyph}
-              <Text style={label} onTextLayout={onTextLayout}>
+              {/* Yanında ikon varken bölünen yazı ortaya toplanmaz, ikonun yanından başlar. */}
+              <Text style={[label, !icon && styles.alone]} onTextLayout={onTextLayout}>
                 {children}
               </Text>
               {iconPosition === 'end' && glyph}
@@ -111,5 +112,6 @@ const styles = StyleSheet.create({
   within: { maxWidth: '100%' },
   over: { ...StyleSheet.absoluteFill },
   reserve: { height: 0, overflow: 'hidden' },
-  label: { flexShrink: 1, textAlign: 'center' },
+  label: { flexShrink: 1 },
+  alone: { textAlign: 'center' },
 });

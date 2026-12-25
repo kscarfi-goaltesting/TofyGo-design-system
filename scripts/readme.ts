@@ -1,17 +1,19 @@
-// README'nin sayılarını, kurulum komutlarını ve kod örneklerini kaynaktan yazar; bağlantılarını, komutlarını ve cümlelerini denetler.
+// README'nin ve sürüm notunun sayılarını, kurulum komutlarını ve kod örneklerini kaynaktan yazar; bağlantılarını, komutlarını ve cümlelerini denetler.
 //   node scripts/readme.ts           yazar
 //   node scripts/readme.ts --check   yazmaz; bayat bölüm, kırık bağlantı, olmayan komut ya da elle yazılmış sayı varsa 1 ile çıkar
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { checkCopy } from '@ds/lint/words';
 import { slugFor } from '../apps/kitap/src/kitap.ts';
 import { iconMeta } from '../packages/icons/generated/meta.js';
+import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
 import { components } from './lib/components.ts';
-import { branded, catalog, release, repository, root, site, tarball, type PackageName } from './lib/site.ts';
+import { branded, catalog, defaultBrand, packageNames, release, repository, root, site, tarball, type PackageName } from './lib/site.ts';
 import { browserSupport, phoneSupport } from './lib/support.ts';
 
 const read = (path: string) => readFileSync(`${root}/${path}`, 'utf8');
 const json = <T>(path: string) => JSON.parse(read(path)) as T;
-const example = (name: string) => `\`\`\`tsx\n${read(`apps/docs/src/readme/${name}.tsx`).trim()}\n\`\`\``;
+/** Hikâyelerin yazdığı `@ds/ui` diye bir paket yoktur: kısa örnek web paketinin adıyla yazılır. */
+const example = (name: string) => `\`\`\`tsx\n${platformCode(read(`apps/docs/src/readme/${name}.tsx`), 'web').trim()}\n\`\`\``;
 const install = (...names: PackageName[]) => `npm install \\\n${names.map((name) => `  ${release}/${tarball(name)}`).join(' \\\n')}`;
 const table = (head: string[], rows: string[][]) => [head, head.map(() => '---'), ...rows].map((row) => `| ${row.join(' | ')} |`).join('\n');
 const count = (value: number) => value.toLocaleString('tr');
@@ -48,6 +50,7 @@ function blocks(): Record<string, string> {
     bicim: example('shape'),
     danger: example('danger'),
     ses: example('sound'),
+    gecis: read('kitap/surumler.md').split("## 1.0.0'dan geçiş\n")[1]!.split('\n## ')[0]!.trim(),
     destek: table(
       ['Nerede', 'En eski'],
       [
@@ -66,13 +69,14 @@ function blocks(): Record<string, string> {
 }
 
 const block = /(<!-- ds:begin ([\w-]+) -->)[\s\S]*?(<!-- ds:end -->)/g;
-export function filled(source = read('README.md')): string {
+/** Bölümleri kaynaktan dolan belgeler. */
+export const pages = ['README.md', 'docs/surum-notu.md'] as const;
+export type FilledPage = (typeof pages)[number];
+
+export function filled(page: FilledPage = pages[0], source = read(page)): string {
   const content = blocks();
-  const used = [...source.matchAll(block)].map(([, , name]) => name!);
-  const lost = Object.keys(content).filter((name) => !used.includes(name));
-  if (lost.length) throw new Error(`README.md içinde bölümü yok: ${lost.join(', ')}`);
   return source.replace(block, (_, begin: string, name: string, end: string) => {
-    if (!content[name]) throw new Error(`README.md içindeki "${name}" bölümünün kaynağı yok.`);
+    if (!content[name]) throw new Error(`${page} içindeki "${name}" bölümünün kaynağı yok.`);
     return `${begin}\n${branded(content[name])}\n${end}`;
   });
 }
@@ -98,6 +102,7 @@ export function problems(source = read('README.md')): string[] {
     else if (link.startsWith(repository) && !/^\/(releases|actions|issues|tree\/[\w-]+)?(\/|$)/.test(link.slice(repository.length) || '/')) found.push(`depoda böyle bir yer yok: ${link}`);
   }
   for (const [, command] of source.matchAll(/\bpnpm (?!install\b)([a-z][\w:-]*)/g)) if (!scripts[command!]) found.push(`komut yok: pnpm ${command}`);
+  for (const [, name] of source.matchAll(new RegExp(`${defaultBrand.scope}/([\\w-]+)`, 'g'))) if (!packageNames.includes(name as PackageName)) found.push(`böyle bir paket yok: ${defaultBrand.scope}/${name}`);
   for (const [tag] of source.matchAll(/<img [^>]*>/g)) if (!/ alt="[^"]+"/.test(tag)) found.push(`alt metni yok: ${tag}`);
   const text = written.replace(/```[\s\S]*?```/g, '').replace(/<[^>]+>/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
   for (const [number] of text.matchAll(/\b\d[\d.]*\s+(?:bileşen|token|ikon|ses|müzik|hareket|ekran|test|sayfa|marka)\p{L}*/gu)) found.push(`elle yazılmış sayı: ${number}`);
@@ -107,14 +112,15 @@ export function problems(source = read('README.md')): string[] {
 }
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
-  const fresh = filled();
-  if (process.argv.includes('--check')) {
-    const found = [...(fresh === read('README.md') ? [] : ['README.md bayat. Çözüm: node scripts/readme.ts']), ...problems()];
-    console.log(found.length ? found.join('\n') : 'README taze: sayılar, komutlar, bağlantılar ve örnekler kaynağıyla aynı.');
-    process.exitCode = found.length ? 1 : 0;
-  } else {
-    writeFileSync(`${root}/README.md`, fresh);
-    const found = problems(fresh);
-    console.log(`README.md  ${Math.round(Buffer.byteLength(fresh) / 1024)} KB${found.length ? `\n${found.join('\n')}` : ''}`);
+  const check = process.argv.includes('--check');
+  const lost = Object.keys(blocks()).filter((name) => !pages.some((page) => read(page).includes(`<!-- ds:begin ${name} -->`)));
+  if (lost.length) throw new Error(`Hiçbir belgede yeri olmayan bölüm: ${lost.join(', ')}`);
+  for (const page of pages) {
+    const fresh = filled(page);
+    const stale = fresh !== read(page);
+    if (!check) writeFileSync(`${root}/${page}`, fresh);
+    const found = [...(check && stale ? ['bayat. Çözüm: node scripts/readme.ts'] : []), ...problems(fresh)];
+    console.log([`${page}  ${Math.round(Buffer.byteLength(fresh) / 1024)} KB`, ...found].join('\n  '));
+    if (check && found.length) process.exitCode = 1;
   }
 }

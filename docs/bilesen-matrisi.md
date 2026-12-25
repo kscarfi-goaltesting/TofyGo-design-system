@@ -59,7 +59,7 @@ Web'de 137, native'de 139 bileşen var. Temel: 44, Birleşik: 55, Ürün: 41.
 | **PullToRefresh** | Birleşik | Yok | `ScrollView` + Gesture Handler + Reanimated, içinde Spinner | Yetişkin | - | - | pulling, loading | Parmaklar çekildikçe dolar | Sistemin dönen halkası gösterilmez. Yenileme butonu da bulunur. |
 | **ButtonGroup** | Birleşik | `div`, rol group | `View`, grup adı | Çocuk, Yetişkin | xs*, sm, md, lg, xl | rounded, pill | selected, disabled | Yok: hareket içindeki butonundur | Aynı şey üstünde çalışan butonlar. Bitişik grupta iç köşeler küçüktür. Satıra sığmazsa dikey olur. Bir seçim için SegmentedControl. |
 | **ToggleButton** | Temel | `button`, `aria-pressed` | `Pressable`, seçili durumu | Çocuk, Yetişkin | xs*, sm, md, lg, xl | rounded, pill | hover, focus, pressed, selected, disabled | Basış 100 ms. İkon `settle` 180 ms ile değişir | Adı açılınca değişmez. Açık olduğu ikonla da görünür. Ayar ekranında Switch. |
-| **CopyButton** | Temel | `button`, `navigator.clipboard` | `Pressable`; panoya `AppProvider` yazar | Yetişkin | xs, sm, md, lg, xl | rounded, pill | hover, focus, pressed, done, not-yet, disabled | İkon onay işaretine `settle` 180 ms ile döner, 1500 ms sonra geri gelir | Genişliği iki yazının uzununa göre baştan ayrılır. Kopyalanamazsa elle nasıl alınacağı yazar. |
+| **CopyButton** | Temel | `button`, `navigator.clipboard` | `Pressable`; panoya `AppProvider` yazar | Yetişkin | xs, sm, md, lg, xl | rounded, pill | hover, focus, pressed, done, danger, disabled | İkon onay işaretine `settle` 180 ms ile döner, 1500 ms sonra geri gelir | Genişliği iki yazının uzununa göre baştan ayrılır. Kopyalanamazsa elle nasıl alınacağı yazar. |
 
 ## Form
 

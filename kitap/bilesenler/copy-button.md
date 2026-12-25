@@ -146,7 +146,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 1. **Buton.** Ölçüsü ve görünüşü aynı boydaki Button ile aynıdır.
 2. **Yazı.** Neyin kopyalandığı. Kopyalanınca yerini 1,5 saniye "Copied" alır.
-3. **Cümle.** Yalnızca kopyalanamayınca gelir. Ne olduğunu ve ne yapılacağını söyler.
+3. **Cümle.** Yalnızca kopyalanamayınca gelir. Uyarı ikonuyla ve kırmızı yazar: ne olduğunu ve ne yapılacağını söyler.
 4. **Metin.** Kopyalanamayan yazı. Bir dokunuş hepsini seçer.
 
 {% endcolumn %}

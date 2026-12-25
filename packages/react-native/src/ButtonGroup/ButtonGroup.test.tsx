@@ -91,6 +91,26 @@ describe('ButtonGroup', () => {
     expect(corners(buttonsIn(screen)[0]!)).toEqual(expected('OiiO'));
   });
 
+  it('alt alta duran ikonlar bir sütunda başlar; yan yanayken ve ikonsuz grupta yazı ortadadır', async () => {
+    const screen = await render(
+      <ButtonGroup testID="group" label="Text size">
+        {two}
+      </ButtonGroup>,
+    );
+    const sides = () => buttonsIn(screen).map((node) => styleOf(node).alignItems);
+    await place(screen, 400, [150, 140]);
+    expect(sides()).toEqual(['center', 'center']);
+    await measure(screen.getByTestId('group'), 200);
+    expect(sides()).toEqual(['flex-start', 'flex-start']);
+    await screen.update(
+      <ButtonGroup testID="group" label="Story" orientation="vertical">
+        <Button>Read</Button>
+        <IconButton icon={PlusIcon} label="Bigger" />
+      </ButtonGroup>,
+    );
+    expect(sides()).toEqual(['center', 'center']);
+  });
+
   it('satır kadar geniş ölçülen buton yer genişleyince, yazısı değişen buton hemen yeniden ölçülür', async () => {
     const group = (words: string) => (
       <ButtonGroup testID="group" label="Report" fullWidth>

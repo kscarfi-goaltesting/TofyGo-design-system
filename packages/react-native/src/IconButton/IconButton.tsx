@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { commonTexts, useGroupSize, useMessages, type IconButtonProps as CoreIconButtonProps } from '@ds/core';
+import { ButtonIcon } from '../Button/ButtonIcon.tsx';
 import { buttonColors } from '../Button/colors.ts';
-import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
@@ -43,7 +43,7 @@ export function IconButton({ icon, label, onPress, variant = 'quiet', size: own,
     >
       {(presses) => (
         <InkContext value={ink}>
-          {loading ? <Spinner size="sm" delayed={false} label="" tone="inherit" /> : <Icon icon={(selected && selectedIcon) || icon} tone="inherit" playing={playing} playKey={presses} />}
+          {loading ? <Spinner size="sm" delayed={false} label="" tone="inherit" /> : <ButtonIcon icon={(selected && selectedIcon) || icon} playing={playing} presses={presses} />}
         </InkContext>
       )}
     </PressBox>

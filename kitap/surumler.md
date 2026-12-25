@@ -13,7 +13,40 @@ keywords:
 
 <figure><img src=".gitbook/assets/sema/surumler/numara.svg" alt="Büyük, küçük ve yama sürüm"></figure>
 
-Bütün paketler bugün `1.0.0` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v1.0.0); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
+Bütün paketler bugün `2.0.0` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v2.0.0); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
+
+## 1.0.0'dan geçiş
+
+Eski adlar kalktı. Kodda arayıp değiştirin.
+
+| 1.0.0 | 2.0.0 |
+| --- | --- |
+| `TofyProvider`, `useTofy` | `AppProvider`, `useApp` |
+| `TofyStage` | `CharacterStage` |
+| `LoadingPaws` | `LoadingState` |
+| `PawProgress`, `usePawProgress` | `SkillProgress`, `useSkillProgress` |
+| Sağlayıcıda `onSound`, `onHaptic` | `player={createPlayer()}` |
+| `@tofygo/motion/sound/*` | `@tofygo/player/sound/*` |
+| `critical` | `danger` |
+| `Surface` içinde `paw` | `emblem` |
+| `Avatar` içinde `ink` | `color` |
+| `Skeleton` içinde `shape` | `kind` |
+| `loadPawWindow` | `loadEmblemWindow` |
+
+`Surface` tonları artık renk değil iş söyler:
+
+| 1.0.0 | 2.0.0 |
+| --- | --- |
+| `morning` | `page` |
+| `lilac` | `calm` |
+| `dusk` | `welcome` |
+| `paper` | `record` |
+| `sun` | `notice` |
+| `mint` | `success` |
+| `coral` | `play` |
+| `passport` | `brand` |
+| `night` | `finale` |
+| `street-light` | `accent` |
 
 ## Denenen set
 

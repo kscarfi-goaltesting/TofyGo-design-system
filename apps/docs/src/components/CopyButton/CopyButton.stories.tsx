@@ -36,8 +36,8 @@ export const Done: Story = {
     </Pressed>
   ),
 };
-/** Pano kapalıysa cümle ve metin altta durur. Metin seçili gelir. */
-export const NotYet: Story = {
+/** Pano kapalıysa cümle ve metin altta durur. Cümle kırmızıdır, metin seçili gelir. */
+export const Danger: Story = {
   args: { value: link, label: 'Copy invite link' },
   render: (args) => (
     <Pressed refused>

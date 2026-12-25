@@ -9,11 +9,6 @@
   --_text: var(--ds-toggle-button-text);
 }
 
-/* İkon hep vardır: bölünen yazı ortaya toplanmaz, ikonun yanından başlar. */
-.ds-toggle-button .ds-button__label {
-  text-align: start;
-}
-
 /* Kenarı burada tarayıcı çizer; açılınca buton genişlemesin diye payı da kalır. */
 @media (forced-colors: active) {
   .ds-toggle-button {

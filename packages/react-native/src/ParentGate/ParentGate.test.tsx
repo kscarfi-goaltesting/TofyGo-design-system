@@ -1,5 +1,6 @@
 import { userEvent, waitFor } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { ParentGate, type ParentGateProps } from './ParentGate.tsx';
 
@@ -43,5 +44,14 @@ describe('ParentGate', () => {
     await user.press(screen.getByRole('button', { name: 'Close', ...hidden }));
     expect(onOpenChange).toHaveBeenCalledWith(false);
     expect(onPass).not.toHaveBeenCalled();
+  });
+
+  it('tuşlar pencereyi doldurur: tuş takımının kendi dar eni burada geçmez', async () => {
+    const screen = await render(gate({}));
+    const field = await waitFor(() => screen.getByLabelText('Answer', hidden));
+    let node = field.parent;
+    while (node && StyleSheet.flatten(node.props.style as never as { maxWidth?: number })?.maxWidth === undefined) node = node.parent;
+    const { width, maxWidth } = StyleSheet.flatten(node!.props.style as never as { width: string; maxWidth: number });
+    expect({ width, maxWidth }).toEqual({ width: '100%', maxWidth: getTokens().dialog.width.sm });
   });
 });

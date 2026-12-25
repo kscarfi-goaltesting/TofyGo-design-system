@@ -46,7 +46,7 @@ const report = (findings: Finding[]) => {
 
 /** Sunucuyu kurar. Veri verilmezse paketin içindeki dosya okunur. */
 export function createServer(data: Data = readData()): McpServer {
-  const server = new McpServer({ name: data.brand.id, version: '1.0.0' }, { instructions: instructions(data.brand) });
+  const server = new McpServer({ name: data.brand.id, version: data.version }, { instructions: instructions(data.brand) });
   const { brand, components, tokens, icons, motions, recipes, guides, screens } = data;
   const all = everything(data);
   const annotations = { readOnlyHint: true, openWorldHint: false };

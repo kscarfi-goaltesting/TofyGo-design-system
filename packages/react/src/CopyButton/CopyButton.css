@@ -29,11 +29,6 @@
   margin-block-start: 0;
 }
 
-/* İkon hep vardır: bölünen yazı ortaya toplanmaz, ikonun yanından başlar. */
-.ds-copy-button .ds-button__label {
-  text-align: start;
-}
-
 /* İki söz üst üste durur: genişlik baştan uzun olanınkidir, söz değişince komşular kaymaz. */
 .ds-copy-button__copied,
 .ds-button:where([data-copied]) .ds-copy-button__label {

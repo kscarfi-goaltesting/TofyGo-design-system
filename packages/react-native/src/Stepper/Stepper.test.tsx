@@ -1,6 +1,7 @@
 import { fireEvent } from '@testing-library/react-native';
 import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { Stepper } from './Stepper.tsx';
 
 const steps = [
@@ -26,6 +27,15 @@ describe('Stepper', () => {
     expect(minWidth).toBe(minHeight);
     expect(minWidth).toBeGreaterThan(32);
     jest.restoreAllMocks();
+  });
+
+  it('biten adımın dolgusu dairenin kenarını da örter: çevresinde başka renkte halka kalmaz', async () => {
+    const { getByText } = await render(<Stepper label="Set up" steps={steps} current="children" />);
+    const circle = getByText('1', { includeHiddenElements: true }).parent!;
+    const { borderWidth } = StyleSheet.flatten(circle.props.style) as { borderWidth: number };
+    const [layer] = circle.queryAll((node) => styleOf(node).position === 'absolute' && styleOf(node).borderWidth !== undefined);
+    const { top, left, right, bottom, opacity } = styleOf(layer!);
+    expect({ top, left, right, bottom, opacity }).toEqual({ top: -borderWidth, left: -borderWidth, right: -borderWidth, bottom: -borderWidth, opacity: 1 });
   });
 
   it('dar kapta yalnızca bulunulan adımın adı yazar, geniş kapta hepsi', async () => {

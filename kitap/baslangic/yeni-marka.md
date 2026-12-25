@@ -18,7 +18,7 @@ keywords:
 
 Aynı bileşenler başka bir ürünün rengi, yazısı ve sesiyle açılır. Bir klasör eklersiniz, bileşen koduna dokunmazsınız.
 
-<figure><img src="../.gitbook/assets/marka/uc-marka.png" alt="Aynı soru ekranı üç markada: TofyGo mor ve yuvarlak, Kerte petrol yeşili ve keskin köşeli, Pırpır mavi ve hap biçimli"><figcaption><p>Soldan sağa TofyGo, Kerte ve Pırpır. Son ikisi deneme için uydurduğumuz markalardır.</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/marka/uc-marka.png" alt="Aynı cevap ekranı üç markada: TofyGo mor ve yuvarlak, Kerte petrol yeşili ve keskin köşeli, Pırpır mavi ve hap biçimli"><figcaption><p>Soldan sağa TofyGo, Kerte ve Pırpır. Son ikisi deneme için uydurduğumuz markalardır.</p></figcaption></figure>
 
 ## Sizden istenenler
 

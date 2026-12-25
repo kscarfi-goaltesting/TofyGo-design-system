@@ -85,3 +85,35 @@
     --_art: var(--ds-character-stage-size-xl);
   }
 }
+
+/* Yatay telefon: karakter sorunun yanına geçer, soru küçülür, iki cevap yan yana gelir. Hepsi ilk ekrandadır. */
+/* stylelint-disable-next-line media-query-no-invalid -- `token(...)` derlemede değerine döner, kural çözülmeden okur. */
+@media (max-height: token(breakpoint.sm)) {
+  @container (min-width: token(breakpoint.sm)) {
+    .ds-sound-welcome .ds-sound-welcome__body {
+      justify-content: center;
+      --_way: row-reverse;
+      --_align: start;
+      --_art: auto;
+      --ds-sound-welcome-gap: var(--ds-sound-welcome-gap-short);
+      --ds-sound-welcome-column: var(--ds-sound-welcome-column-short);
+    }
+
+    .ds-sound-welcome__side {
+      flex: 0 1 var(--ds-sound-welcome-column);
+    }
+
+    .ds-sound-welcome__text {
+      --ds-type-display-narrow: var(--ds-type-title-narrow);
+      --ds-type-display-wide: var(--ds-type-title-wide);
+    }
+
+    .ds-sound-welcome__answers {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ds-sound-welcome-answer)), 1fr));
+    }
+
+    .ds-sound-welcome__answers > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+}

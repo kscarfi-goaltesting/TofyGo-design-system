@@ -259,6 +259,7 @@ Rules to know before writing anything:
 - [Gün sonu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/gun-sonu.md): Günün sonu: önce bugünün izi, sonra veda. Kapatmak ödüldür.
 - [Ebeveyn raporu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ebeveyn-raporu.md): Ebeveynin haftalık raporu. Yüzde, sıralama ve kıyas yoktur; her hafta evde yapılacak tek işle biter.
 - [Ayarlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ayarlar.md): Ebeveynin ayarları: ses, hatırlatma, görünüm ve silme. Çocuk buraya ParentGate'ten geçmeden gelmez.
+- [Sınıf formu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/sinif-formu.md): Öğretmenin sınıf formu. Önce hata, sonra kayıt, en sonda silme; üçü de ne olduğunu yazıyla söyler.
 - [Öğretmen paneli](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ogretmen-paneli.md): Öğretmenin paneli. Çocuklar yalnızca ada göre dizilir; puan sütunu ve kıyas yoktur.
 
 ## Metin

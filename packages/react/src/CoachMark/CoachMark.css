@@ -151,6 +151,9 @@
   inset: 0 auto auto 0;
   /* İç kenarı öğenin altına girer, arada çizgi kalmaz. Ortası boştur: zemini olmayan butonun ikonu kendi zemininde okunur. */
   border: calc(var(--ds-coach-mark-halo) + var(--ds-line-width-divider)) solid var(--ds-coach-mark-halo-fill);
+  /* Yumuşak dolgu koyu temada ve yüksek kontrastta zemine yaklaşır. Onu balonun kendi çizgisi ayırır. */
+  outline: var(--ds-line-width-control) solid var(--ds-coach-mark-border);
+  outline-offset: calc(-1 * var(--ds-line-width-control));
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--ds-motion-fade);
@@ -218,5 +221,6 @@
 
   .ds-coach-mark-halo {
     border-color: Highlight;
+    outline-color: Highlight;
   }
 }

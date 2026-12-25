@@ -89,6 +89,35 @@ describe('Button', () => {
     }
   });
 
+  it('yanında ikon varken bölünen yazı ikonun yanından başlar, araları açılmaz', async () => {
+    const { getByTestId } = await render(
+      <div style={{ inlineSize: 240 }}>
+        <Button testID="ikonlu" variant="secondary" icon={ListenIcon}>
+          Listen to the word one more time
+        </Button>
+        <Button testID="ikonsuz" variant="secondary">
+          Listen to the word one more time
+        </Button>
+      </div>,
+    );
+    await document.fonts.ready;
+    /** Yazının satırları, kutunun değil. */
+    const lines = (name: string) => {
+      const words = document.createRange();
+      words.selectNodeContents(getByTestId(name).element().querySelector('.ds-button__label')!);
+      return [...words.getClientRects()];
+    };
+    const button = getByTestId('ikonlu').element();
+    const { right } = button.querySelector('.ds-icon')!.getBoundingClientRect();
+    const gap = Number.parseFloat(getComputedStyle(button.querySelector('.ds-button__content')!).columnGap);
+    expect(lines('ikonlu').length).toBeGreaterThan(1);
+    for (const line of lines('ikonlu')) expect(line.left).toBeCloseTo(right + gap, 0);
+    // İkonsuz yazı ortadadır: satırların ortası butonun ortasıdır.
+    const alone = getByTestId('ikonsuz').element().getBoundingClientRect();
+    expect(lines('ikonsuz').length).toBeGreaterThan(1);
+    for (const line of lines('ikonsuz')) expect(Math.abs(line.left + line.width / 2 - alone.left - alone.width / 2)).toBeLessThanOrEqual(1);
+  });
+
   it('erişilebilirlik sorunu yok', async () => {
     const { container } = await render(
       <>

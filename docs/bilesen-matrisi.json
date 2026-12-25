@@ -613,7 +613,7 @@
         "focus",
         "pressed",
         "done",
-        "not-yet",
+        "danger",
         "disabled"
       ],
       "motion": "İkon onay işaretine `settle` 180 ms ile döner, 1500 ms sonra geri gelir",

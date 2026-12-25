@@ -84,6 +84,32 @@ describe('ButtonGroup', () => {
     expect(corners(first)).toEqual(expected('OiiO'));
   });
 
+  it('alt alta duran ikonlar bir sütunda, yazılar bir sütundadır; ikonsuz grupta yazı ortadadır', async () => {
+    const { getByTestId } = await render(
+      <>
+        <div data-testid="dar" style={{ inlineSize: 300 }}>
+          <ButtonGroup label="Reading help" size="md">
+            <ToggleButton icon={SubtitlesIcon}>Captions</ToggleButton>
+            <ToggleButton icon={SlowIcon}>Slow</ToggleButton>
+            <Button variant="quiet" icon={PlusIcon}>
+              Bigger words
+            </Button>
+          </ButtonGroup>
+        </div>
+        <ButtonGroup testID="ikonsuz" label="Story" orientation="vertical" size="md">
+          <Button variant="secondary">Listen again</Button>
+          <Button variant="secondary">Read</Button>
+        </ButtonGroup>
+      </>,
+    );
+    const lefts = (group: Element, part: string) => buttonsIn(group).map((button) => Math.round(box(button.querySelector(part)!).left));
+    const narrow = getByTestId('dar').element();
+    await expect.poll(() => new Set(buttonsIn(narrow).map((button) => box(button).top)).size).toBe(3);
+    for (const part of ['.ds-icon', '.ds-button__label']) expect(new Set(lefts(narrow, part)).size).toBe(1);
+    const [long, short] = buttonsIn(getByTestId('ikonsuz').element()).map((button) => box(button.querySelector('.ds-button__label')!));
+    expect(Math.abs(long!.left + long!.width / 2 - short!.left - short!.width / 2)).toBeLessThanOrEqual(1);
+  });
+
   it('aralıklı butonların dokunma alanları arasında her boyda en az 8 px kalır, sığmayan alt satıra iner', async () => {
     for (const size of controlSizes) {
       const { container, unmount } = await render(

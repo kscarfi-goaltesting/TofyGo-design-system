@@ -9,11 +9,11 @@ export default {
     { text: 'Yazı değiştirilebiliyorsa', use: 'TextField' },
   ],
   anatomy: {
-    story: 'NotYet',
+    story: 'Danger',
     parts: [
       { name: 'Buton', selector: '.ds-button', text: 'Ölçüsü ve görünüşü aynı boydaki Button ile aynıdır.' },
       { name: 'Yazı', selector: '.ds-copy-button__label .ds-button__label', text: 'Neyin kopyalandığı. Kopyalanınca yerini 1,5 saniye "Copied" alır.' },
-      { name: 'Cümle', selector: '.ds-field__said', text: 'Yalnızca kopyalanamayınca gelir. Ne olduğunu ve ne yapılacağını söyler.' },
+      { name: 'Cümle', selector: '.ds-field__said', text: 'Yalnızca kopyalanamayınca gelir. Uyarı ikonuyla ve kırmızı yazar: ne olduğunu ve ne yapılacağını söyler.' },
       { name: 'Metin', selector: '.ds-copy-button__value', text: 'Kopyalanamayan yazı. Bir dokunuş hepsini seçer.' },
     ],
   },

@@ -1,6 +1,6 @@
 import type { IconButtonProps as CoreIconButtonProps } from '@ds/core';
 import { commonTexts, useGroupSize, useMessages } from '@ds/core';
-import { Icon } from '../Icon/Icon.tsx';
+import { ButtonIcon } from '../Button/ButtonIcon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { cx } from '../internal/cx.ts';
@@ -51,7 +51,7 @@ export function IconButton({
         aria-pressed={selected}
         aria-disabled={disabled || loading || undefined}
       >
-        {loading ? <Spinner size="sm" delayed={false} label="" tone="inherit" /> : <Icon icon={(selected && selectedIcon) || icon} tone="inherit" playing={playing} playKey={presses} />}
+        {loading ? <Spinner size="sm" delayed={false} label="" tone="inherit" /> : <ButtonIcon icon={(selected && selectedIcon) || icon} playing={playing} presses={presses} />}
       </button>
       {loading !== undefined && (
         <span className="ds-hidden" role="status">

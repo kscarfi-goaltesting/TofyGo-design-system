@@ -1,5 +1,6 @@
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { ControlGroupContext, controlSizes, resetWarnings, timing } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { AccessibilityInfo, StyleSheet, type ViewStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { CopyButton } from './CopyButton.tsx';
@@ -54,7 +55,8 @@ describe('CopyButton', () => {
     };
     expect(queryByText(code)).toBeNull();
     await press();
-    expect(getByText(failed)).toBeOnTheScreen();
+    // Yetişkinin hatası kırmızıdır, sarı "henüz değil" çocuğundur.
+    expect(getByText(failed)).toHaveStyle({ color: getTokens().text.danger });
     expect(getByText(code).props.selectable).toBe(true);
     await press();
     expect(getByText(failed)).toBeOnTheScreen();

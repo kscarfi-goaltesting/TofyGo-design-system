@@ -60,6 +60,11 @@
   flex: none;
 }
 
+/* Alt alta duran ikonlar bir sütunda, yazılar bir sütunda durur. İkonsuz grupta yazı ortada kalır. */
+.ds-button-group:where([data-orientation='vertical'], [data-fit='stack'][data-layout='joined'], [data-fit='stack'][data-full-width]):where(:has(> .ds-button > .ds-button__content .ds-icon)) > .ds-button > .ds-button__content {
+  justify-self: start;
+}
+
 /* Bitişik: yalnızca dıştaki köşeler butonun kendi köşesidir. Basılı ton kenarın içinde kaldığı için köşesi o kadar küçüktür. */
 .ds-button-group:where([data-layout='joined']) > button {
   --_first: var(--ds-button-group-radius);

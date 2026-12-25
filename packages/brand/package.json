@@ -1,6 +1,6 @@
 {
   "name": "@ds/brand",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Markanın kod tarafı: adı, amblemi, karakteri, logosu ve kendi cümleleri. Marka klasöründen üretilir.",
   "license": "UNLICENSED",

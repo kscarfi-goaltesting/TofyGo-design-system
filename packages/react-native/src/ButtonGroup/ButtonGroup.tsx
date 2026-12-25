@@ -12,7 +12,7 @@ import { useRoom } from '../internal/room.ts';
 
 export interface ButtonGroupProps extends CoreButtonGroupProps, NativeProps {}
 
-type Part = ReactElement<{ children?: ReactNode; trigger?: ReactNode; size?: ControlSize; style?: StyleProp<ViewStyle> }>;
+type Part = ReactElement<{ children?: ReactNode; trigger?: ReactNode; icon?: unknown; size?: ControlSize; style?: StyleProp<ViewStyle> }>;
 const isPart = (node: ReactNode): node is Part => isValidElement(node);
 
 /** Grubun butonları. Koşula bağlı butonları saran fragment da açılır. */
@@ -88,6 +88,8 @@ export function ButtonGroup({ label, children, layout = 'joined', size: own, ori
   const fits = parts.reduce((sum, part) => sum + need(part), 0) <= free + (fullWidth ? 0 : slack);
   const column = orientation === 'vertical' || (whole && known && !fits);
   const equal = fullWidth && known && !column;
+  // Alt alta duran ikonlar bir sütunda, yazılar bir sütunda durur. İkonsuz grupta yazı ortada kalır.
+  const lined = column && parts.some(({ part, icon }) => !icon && buttonIn(part)?.props.icon);
 
   // Yazılı butonun yanındaki ikon kare kalır, yer yazınındır.
   const mixed = parts.some(({ icon }) => !icon);
@@ -119,7 +121,7 @@ export function ButtonGroup({ label, children, layout = 'joined', size: own, ori
               >
                 <JointContext value={joined ? { first: index === 0, last: index === parts.length - 1, vertical: column, inner: t.buttonGroup.radius } : null}>
                   <RowContext value={column ? 'aligned' : grows ? 'fill' : true}>
-                    {whole || column ? dress(part, { minWidth: touch, minHeight: joined && column ? touch : side, ...(icon && { width: 'auto', height: 'auto', flexGrow: grows ? 1 : 0 }) }) : part}
+                    {whole || column ? dress(part, { minWidth: touch, minHeight: joined && column ? touch : side, ...(icon ? { width: 'auto', height: 'auto', flexGrow: grows ? 1 : 0 } : lined && { alignItems: 'flex-start' }) }) : part}
                   </RowContext>
                 </JointContext>
                 {/* Buton yalnızca yazısı kadar dururken ölçülür. Ölçen kutu yazıyla birlikte yeniden doğar: en aynı kalsa bile ölçüsü gelir. */}

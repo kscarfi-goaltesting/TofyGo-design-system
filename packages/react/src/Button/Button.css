@@ -48,6 +48,22 @@
   text-wrap: balance;
 }
 
+/* Yanında ikon varken bölünen yazı ortaya toplanmaz, ikonun yanından başlar. Satırları dolar: butonun öbür ucu boş kalmaz. */
+.ds-button__label:where(:not(:only-child)) {
+  text-align: start;
+  text-wrap: pretty;
+}
+
+/* Menüyü açan butonun oku. IconButton da kullanır. */
+.ds-button__arrow {
+  transition: transform var(--ds-motion-open);
+}
+
+:where([aria-expanded='true']) > .ds-button__arrow,
+:where([aria-expanded='true']) > .ds-button__content > .ds-button__arrow {
+  transform: rotate(180deg);
+}
+
 .ds-button__loading {
   opacity: 0;
 }

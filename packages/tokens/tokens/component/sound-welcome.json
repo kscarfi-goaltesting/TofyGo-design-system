@@ -11,6 +11,11 @@
       "$value": "{space.lg}",
       "$description": "Çizim, soru ve cevaplar arası"
     },
+    "gap-short": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Yatay telefonda aynı aralık: iki cevap ve altındaki cümle ilk ekranda kalır"
+    },
     "text-gap": {
       "$type": "dimension",
       "$value": "{space.xs}",
@@ -21,6 +26,17 @@
       "$value": "{space.sm}",
       "$description": "İki cevap arası"
     },
+    "answer": {
+      "$type": "dimension",
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      },
+      "$description": "Yatay telefonda bir cevabın en dar hâli: ikisi yan yana sığmazsa alt alta durur. Yazıyla birlikte büyür",
+      "$extensions": {
+        "ds.with-text": true
+      }
+    },
     "column": {
       "$type": "dimension",
       "$value": {
@@ -28,6 +44,11 @@
         "unit": "px"
       },
       "$description": "Sorunun ve cevapların sütunu"
+    },
+    "column-short": {
+      "$type": "dimension",
+      "$value": "{size.content.narrow}",
+      "$description": "Yatay telefonda aynı sütun: iki cevap yan yana sığar"
     }
   }
 }

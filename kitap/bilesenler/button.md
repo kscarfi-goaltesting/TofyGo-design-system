@@ -255,7 +255,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { Spinner, animate, fade, fadeOut, transition, useTokens } from '@tofygo/react-native';
+import { Spinner, animate, fadeOut, transition, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 

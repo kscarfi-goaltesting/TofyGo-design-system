@@ -87,7 +87,7 @@ Aralık 2026. Rakamlar Duolingo'nun ya da iş ortağının kendi beyanıdır; ba
 | Form | kaynak yok | `TextField`: etiket hep görünür. Çocuktan ad, okul ve adres istenmez | – |
 | Kelime kartı | Bilinmeyen kart dönüyor, cevabı okunuyor ve destenin sonuna gidiyor [B19] | `FlashCard` aynı akışı kurar | Özette yanlışları gri ya da kırmızı kutuyla göstermek [B19] |
 | Yol | Tek yol, adım adım; yeni konu ile tekrar karışık [B4] | `JourneyMap`: neredeydim, neredeyim, sırada ne var | Kilit simgesi |
-| Sunucudan gelen ekran | Mağaza ekranını sunucu tarif ediyor, uygulama 12 yapı taşıyla çiziyor [B18] | Altı örnek ekran, yalnızca sistem bileşenleriyle | Sunucudan değişen çocuk ekranı: önceden denenemez |
+| Sunucudan gelen ekran | Mağaza ekranını sunucu tarif ediyor, uygulama 12 yapı taşıyla çiziyor [B18] | Örnek ekranlar yalnızca sistem bileşenleriyle kurulur | Sunucudan değişen çocuk ekranı: önceden denenemez |
 
 ### Ders akışı
 

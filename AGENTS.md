@@ -18,8 +18,8 @@ The packages are not on a registry. They install from the GitHub release page of
 React:
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0
-npm install $R/tofygo-react-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo-art-1.0.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0
+npm install $R/tofygo-react-2.0.0.tgz $R/tofygo-icons-2.0.0.tgz $R/tofygo-art-2.0.0.tgz
 ```
 
 ```tsx
@@ -40,8 +40,8 @@ export default function Root() {
 React Native:
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0
-npm install $R/tofygo-react-native-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo-art-1.0.0.tgz $R/tofygo-motion-1.0.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0
+npm install $R/tofygo-react-native-2.0.0.tgz $R/tofygo-icons-2.0.0.tgz $R/tofygo-art-2.0.0.tgz $R/tofygo-motion-2.0.0.tgz
 ```
 
 ```tsx
@@ -70,8 +70,8 @@ If the app shows messages with `useToast`, put `<ToastProvider>` right inside `A
 Sound and haptics are one more package. Make the player once, outside of any component; everything stays off until the user turns it on.
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0
-npm install $R/tofygo-player-1.0.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0
+npm install $R/tofygo-player-2.0.0.tgz
 ```
 
 ```tsx

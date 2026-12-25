@@ -32,9 +32,9 @@ keywords:
 {% code title="Terminal" %}
 ```bash
 npm install \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-react-1.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-icons-1.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-art-1.0.0.tgz
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-react-2.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-icons-2.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-art-2.0.0.tgz
 ```
 {% endcode %}
 
@@ -45,10 +45,10 @@ npm install \
 {% code title="Terminal" %}
 ```bash
 npm install \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-react-native-1.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-icons-1.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-art-1.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-motion-1.0.0.tgz
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-react-native-2.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-icons-2.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-art-2.0.0.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-motion-2.0.0.tgz
 npx expo install expo-font lottie-react-native react-native-gesture-handler \
   react-native-keyboard-controller react-native-reanimated react-native-safe-area-context \
   react-native-svg react-native-worklets
@@ -249,7 +249,7 @@ module.exports = withCharacterMotion(getDefaultConfig(__dirname));
 {% code title="Terminal" %}
 ```bash
 npm install --save-dev eslint typescript-eslint stylelint \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v1.0.0/tofygo-lint-1.0.0.tgz
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-lint-2.0.0.tgz
 ```
 {% endcode %}
 

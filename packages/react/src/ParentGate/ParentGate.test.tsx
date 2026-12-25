@@ -80,6 +80,21 @@ describe('ParentGate', () => {
     await expect.element(page.getByText('What is 14 × 6?')).not.toBeInTheDocument();
   });
 
+  it('başlık, alan ve tuşlar dar ve geniş ekranda aynı çizgide başlar, tuşlar pencereyi doldurur', async () => {
+    await openGate();
+    await expect.poll(() => gate().element().closest('.ds-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
+    const box = (selector: string) => gate().element().querySelector(selector)!.getBoundingClientRect();
+    for (const [width, height] of [[320, 640], [390, 844], [1024, 768]] as const) {
+      await page.viewport(width, height);
+      const body = box('.ds-parent-gate__body');
+      expect(body.left, `${width}`).toBeCloseTo(box('.ds-overlay__title').left, 0);
+      for (const selector of ['.ds-field__box', '.ds-number-pad__keys']) {
+        expect(box(selector).left, `${width} ${selector}`).toBeCloseTo(body.left, 0);
+        expect(box(selector).right, `${width} ${selector}`).toBeCloseTo(body.right, 0);
+      }
+    }
+  });
+
   it('açıkken erişilebilirlik sorunu yok', async () => {
     await openGate();
     await userEvent.type(answer(), '11{Enter}');

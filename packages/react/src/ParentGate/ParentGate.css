@@ -9,10 +9,12 @@
   gap: var(--ds-parent-gate-gap);
 }
 
+/* Tuşlar pencereyi doldurur: başlık, cümle, alan ve tuşlar tek çizgide başlar. */
 .ds-parent-gate__pad {
   inline-size: 100%;
-  max-inline-size: var(--ds-number-pad-max-width-md);
+  max-inline-size: var(--ds-dialog-width-sm);
   justify-self: center;
+  --ds-number-pad-max-width-md: 100%;
 }
 
 .ds-parent-gate__ask {

@@ -1,6 +1,6 @@
 {
   "name": "@ds/player",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Anların sesi ve titreşimi, istenirse müzik: web ve React Native için aynı oynatıcı. Dosyalar markadan üretilir.",
   "license": "UNLICENSED",

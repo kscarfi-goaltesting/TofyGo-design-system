@@ -101,6 +101,8 @@ export interface ScreenInfo {
   code: string;
 }
 export interface Data {
+  /** Paketlerin ortak sürümü. */
+  version: string;
   /** Sistemin markası: sunucunun adı ve ilk cümlesi */
   brand: { id: string; name: string; about: string; character?: string };
   components: ComponentInfo[];

@@ -1,6 +1,5 @@
 import { use } from 'react';
 import { commonTexts, FormContext, useGroupSize, useMessages, type ButtonProps as CoreButtonProps } from '@ds/core';
-import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useAdultOnly, useDanger } from '../internal/adult-only.ts';
 import { cx } from '../internal/cx.ts';
@@ -8,6 +7,7 @@ import { useDisabled } from '../internal/disabled.ts';
 import { usePill } from '../internal/pill.ts';
 import { usePress } from '../internal/press.ts';
 import type { WebProps } from '../internal/web-props.ts';
+import { ButtonIcon } from './ButtonIcon.tsx';
 
 export interface ButtonProps extends CoreButtonProps, WebProps<HTMLButtonElement> {}
 
@@ -41,7 +41,7 @@ export function Button({
   const messages = useMessages(commonTexts);
   const main = variant === 'primary' || variant === 'accent';
   const { props, presses } = usePress({ onPress, inactive: disabled || busy, moment: moment ?? (main ? 'press' : 'tap'), ref, id });
-  const glyph = icon && <Icon icon={icon} tone="inherit" playKey={presses} />;
+  const glyph = icon && <ButtonIcon icon={icon} presses={presses} />;
   return (
     <>
       <button

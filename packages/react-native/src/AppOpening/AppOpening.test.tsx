@@ -1,6 +1,8 @@
 import { act, fireEvent } from '@testing-library/react-native';
-import { brand, logoGlyphs } from '@ds/brand';
+import { processColor } from 'react-native';
+import { brand, emblemShape, logoGlyphs } from '@ds/brand';
 import { timing } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { AppOpening } from './AppOpening.tsx';
 
@@ -36,6 +38,16 @@ describe('AppOpening', () => {
     expect(onFinish).not.toHaveBeenCalled();
     await update(<AppOpening ready onFinish={onFinish} />);
     expect(onFinish).toHaveBeenCalledTimes(1);
+  });
+
+  // Yüzeyin içi koyu temadır: renk orada okunsa iz açık temada zeminden kopar.
+  it('dev iz iki temada da ekranın kendi temasındaki rengi alır', async () => {
+    for (const theme of ['light', 'dark'] as const) {
+      const { toJSON, unmount } = await render(<AppOpening onFinish={() => {}} />, { theme });
+      const trace = `"payload":${processColor(getTokens({ theme }).tone.brand.emblem) as number}`;
+      expect([theme, JSON.stringify(toJSON()).includes(trace)]).toEqual([theme, emblemShape.own]);
+      await unmount();
+    }
   });
 
   it('azaltılmış harekette hemen biter', async () => {

@@ -1,6 +1,61 @@
-React ve React Native için 120 bileşen, tek token kaynağı, 225 ikon ve Tofy'nin 16 hareketi.
+Ses, titreşim ve marka artık sistemin parçası. Kırmızı `danger` rolü geldi, yeni bileşenler eklendi ve her bileşen iki platformda baştan gözden geçirildi.
 
-- **Kurulum:** [Başlangıç sayfası](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kurulum/)
-- **Storybook:** [web](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/), [React Native önizlemesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/)
+<!-- ds:begin sayilar -->
+|  | Kaç | Ne işe yarar |
+| --- | --- | --- |
+| **Bileşen** | 140 | Butondan oyun kartına. Web ve telefonda aynı ad, aynı prop, aynı boylar |
+| **Token** | 2.115 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
+| **Kontrast çifti** | 1.162 | Her biri dört modda ölçülür. Biri düşerse derleme durur |
+| **İkon** | 227 | Solar Bold, TofyGo’nun kendi ikonları ve aynı dilde yeni ikon çizen araç |
+| **Hareket** | 19 | Tofy ve pati izi. Lottie ve SVG olarak |
+| **Ses** | 38 + 10 | Dokunuşun ve sonucun sesi, on dakikalık derse müzik. Görüntüyle aynı karede başlar |
+| **Örnek ekran** | 10 | Karşılamadan gün sonuna, kopyalanıp çalıştırılan ekranlar |
+<!-- ds:end -->
+
+**[Kurulum](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kurulum/)** · **[Web bileşenleri](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/)** · **[Telefon önizlemesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/)**
+
+## Yeni ne var
+
+- **Ses ve titreşim:** `@tofygo/player` paketi görüntüyü, sesi ve titreşimi aynı karede başlatır. Efekt, müzik ve titreşim kapalı başlar.
+- **Marka klasörü:** renk, yazı, logo, karakter ve ses tek klasördedir. Bileşen koduna dokunmadan yeni marka çıkar.
+- **`danger`:** silme ve hata yetişkin ekranında kırmızıdır, yanında hep ikon ve kelime vardır. Çocuğun yanlış cevabı yine sarıdır.
+- **Hap biçim:** butonda, alanda, sekmede ve seçim gruplarında `shape="pill"`.
+- **Formlar:** `Form` gönderimi, hata özetini ve odağı yönetir.
+- **Yeni bileşenler:** `AlertDialog`, `AppOpening`, `ButtonGroup`, `CoachMark`, `CopyButton`, `DateRangePicker`, `ErrorSummary`, `FieldMessage`, `FilterBar`, `Footer`, `Form`, `HintText`, `Label`, `MultiSelect`, `QRCode`, `SoundSettings`, `SoundWelcome`, `Timeline`, `Timestamp`, `ToggleButton`.
+
+## 1.0.0'dan geçiş
+
+<!-- ds:begin gecis -->
+Eski adlar kalktı. Kodda arayıp değiştirin.
+
+| 1.0.0 | 2.0.0 |
+| --- | --- |
+| `TofyProvider`, `useTofy` | `AppProvider`, `useApp` |
+| `TofyStage` | `CharacterStage` |
+| `LoadingPaws` | `LoadingState` |
+| `PawProgress`, `usePawProgress` | `SkillProgress`, `useSkillProgress` |
+| Sağlayıcıda `onSound`, `onHaptic` | `player={createPlayer()}` |
+| `@tofygo/motion/sound/*` | `@tofygo/player/sound/*` |
+| `critical` | `danger` |
+| `Surface` içinde `paw` | `emblem` |
+| `Avatar` içinde `ink` | `color` |
+| `Skeleton` içinde `shape` | `kind` |
+| `loadPawWindow` | `loadEmblemWindow` |
+
+`Surface` tonları artık renk değil iş söyler:
+
+| 1.0.0 | 2.0.0 |
+| --- | --- |
+| `morning` | `page` |
+| `lilac` | `calm` |
+| `dusk` | `welcome` |
+| `paper` | `record` |
+| `sun` | `notice` |
+| `mint` | `success` |
+| `coral` | `play` |
+| `passport` | `brand` |
+| `night` | `finale` |
+| `street-light` | `accent` |
+<!-- ds:end -->
 
 Paketler bir kayıt deposunda değildir. Aşağıdaki dosyalar adresleriyle kurulur ve birbirini kendileri bulur.

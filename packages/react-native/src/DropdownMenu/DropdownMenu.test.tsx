@@ -1,9 +1,11 @@
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import type { MenuEntry } from '@ds/core';
-import { EditIcon, SendIcon, TrashIcon } from '@ds/icons';
+import { ChevronDownIcon, EditIcon, SendIcon, TrashIcon } from '@ds/icons';
 import { escapeOf } from '../../test/escape-of.ts';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { Button } from '../Button/Button.tsx';
+import { IconButton } from '../IconButton/IconButton.tsx';
 import { DropdownMenu } from './DropdownMenu.tsx';
 
 const user = userEvent.setup();
@@ -29,6 +31,18 @@ describe('DropdownMenu', () => {
     expect(press.rename).toHaveBeenCalledTimes(1);
     expect(play).toHaveBeenLastCalledWith('tap');
     await waitFor(() => expect(queryByText('Rename', hidden)).toBeNull());
+  });
+
+  it('butondaki ok menü açıkken yukarı bakar, kapanınca döner', async () => {
+    for (const trigger of [<Button icon={ChevronDownIcon}>Report</Button>, <IconButton icon={ChevronDownIcon} label="Report" />]) {
+      const menu = (open: boolean) => <DropdownMenu open={open} onOpenChange={() => {}} trigger={trigger} label="Report actions" items={items} />;
+      const { getByRole, update, unmount } = await render(menu(false), { audience: 'adult' });
+      const turns = () => getByRole('button', { name: 'Report' }).queryAll((node) => Array.isArray(styleOf(node).transform) && JSON.stringify(styleOf(node).transform).includes('rotate')).map((node) => styleOf(node).transform);
+      expect(turns()).toEqual([[{ rotate: '0deg' }]]);
+      await update(menu(true));
+      expect(turns()).toEqual([[{ rotate: '180deg' }]]);
+      await unmount();
+    }
   });
 
   it('seçim satırı durumunu söyler ve menüyü kapatmaz, kapalı satır iş yapmaz', async () => {

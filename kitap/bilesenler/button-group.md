@@ -192,7 +192,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Dar kap** | Bitişik grup satıra sığmazsa bir bütün olarak alt alta iner. Aralıklı grupta yalnızca sığmayan buton alt satıra geçer. |
 | **Uzun metin** | Yazı kesilmez. Grup alt alta indikten sonra da sığmayan yazı, butonun içinde ikinci satıra geçer. |
-| **Alt alta** | Butonların eni en uzununki kadardır. Büyük köşeler ilk butonun üstünde ve son butonun altındadır. |
+| **Alt alta** | Butonların eni en uzununki kadardır. İkonlar bir sütunda, yazılar bir sütunda durur; ikonsuz grupta yazı ortadadır. Büyük köşeler ilk butonun üstünde ve son butonun altındadır. |
 | **Boy ve biçim** | Grubun boyu ve biçimi, butonun kendi `size` ve `shape` değerinin önüne geçer: bir grupta iki boy karışmaz. |
 | **Küçük boy** | `xs` ve `sm` bitişik grupta en az 48 px geniştir. Aralıklı grupta araları açılır: dokunma alanları arasında 8 px kalır. |
 | **Bütün genişlik** | `fullWidth` verilirse butonlar eşit olur. Yazısı paya sığmayan kendi yerini alır, yazılı butonun yanındaki ikon kare kalır. |

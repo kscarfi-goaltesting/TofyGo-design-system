@@ -56,7 +56,8 @@ function Question({ createQuestion, onPass }: { createQuestion: (() => GateQuest
           )}
         </View>
       </View>
-      <NumberPad label={messages.answer} value={gate.input} onChange={gate.write} maxLength={gateAnswerLength} onSubmit={gate.submit} style={[styles.pad, { maxWidth: t.numberPad.maxWidth.md }]} />
+      {/* Tuşlar pencereyi doldurur: başlık, cümle, alan ve tuşlar tek çizgide başlar. */}
+      <NumberPad label={messages.answer} value={gate.input} onChange={gate.write} maxLength={gateAnswerLength} onSubmit={gate.submit} style={[styles.pad, { maxWidth: t.dialog.width.sm }]} />
     </View>
   );
 }

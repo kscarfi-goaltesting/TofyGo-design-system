@@ -66,6 +66,19 @@ describe('SoundWelcome', () => {
     expect(boxOf(getByText('You can change this later.').element()).bottom).toBeLessThanOrEqual(667);
   });
 
+  it('yatay telefonda soru, yan yana iki eşit cevap ve güvence ilk ekrandadır', async () => {
+    const { container, getByRole, getByText } = await render(<SoundWelcome store={storeOf()} onDone={() => {}} />);
+    for (const [width, height] of [[844, 390], [667, 375], [640, 360]] as const) {
+      await page.viewport(width, height);
+      expect(boxOf(container.querySelector('.ds-sound-welcome')!).height, `${width} × ${height}`).toBe(height);
+      expect(boxOf(getByText('You can change this later.').element()).bottom).toBeLessThanOrEqual(height);
+      const [on, off] = ['Turn sounds on', 'Not now'].map((name) => boxOf(getByRole('button', { name }).element()));
+      for (const side of ['top', 'width', 'height'] as const) expect(off![side], side).toBeCloseTo(on![side], 0);
+      expect(off!.left).toBeGreaterThan(on!.right);
+      expect(boxOf(container.querySelector('.ds-sound-welcome__art')!).left).toBeGreaterThan(off!.right);
+    }
+  });
+
   it('geniş ekranda çizim sorunun yanına geçer, kart da ekranı kaplamaz', async () => {
     await page.viewport(1280, 800);
     const { container, update } = await render(<SoundWelcome store={storeOf()} onDone={() => {}} />);

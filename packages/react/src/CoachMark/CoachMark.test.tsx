@@ -185,6 +185,9 @@ describe('CoachMark', () => {
     const halo = document.querySelector('.ds-coach-mark-halo')!;
     const around = () => [box(target().element()).left - box(halo).left, box(target().element()).top - box(halo).top, box(halo).right - box(target().element()).right].map(Math.round);
     expect(around()).toEqual([8, 8, 8]);
+    // Yumuşak dolgu her zeminde seçilmez: çerçevenin kenarı balonun kenarıdır ve 8 px'in içinde kalır.
+    const [ring, bubble] = [getComputedStyle(halo), getComputedStyle(root.querySelector('.ds-coach-mark__balloon')!)];
+    expect([ring.outlineColor, ring.outlineWidth, ring.outlineOffset]).toEqual([bubble.borderTopColor, bubble.borderTopWidth, `-${bubble.borderTopWidth}`]);
     const scroller = page.getByTestId('scroller').element();
     scroller.scrollTop = 40;
     await vi.waitFor(() => expect(Math.round(box(root).top - box(target().element()).bottom)).toBe(24));

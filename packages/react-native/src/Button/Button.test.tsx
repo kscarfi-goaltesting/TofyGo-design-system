@@ -71,6 +71,21 @@ describe('Button', () => {
     expect(getByRole('button', { name: 'Saving…' })).toBeBusy();
   });
 
+  it('yanında ikon varken bölünen yazı ikonun yanından başlar, ikonsuz yazı ortadadır', async () => {
+    const { getByText } = await render(
+      <>
+        <Button icon={TrashIcon} variant="danger">
+          Delete the class and its reports
+        </Button>
+        <Button variant="secondary">Keep the class</Button>
+      </>,
+      { audience: 'adult' },
+    );
+    const align = (words: string) => (StyleSheet.flatten(getByText(words).props.style) as { textAlign?: string }).textAlign;
+    expect(align('Delete the class and its reports')).toBeUndefined();
+    expect(align('Keep the class')).toBe('center');
+  });
+
   it('kelimeyi ortadan bölen satır yazıyı küçültür, 15 px altına indirmez; sığan yazının boyu değişmez', async () => {
     jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 360, height: 800, scale: 3, fontScale: 1 });
     const lines = (...parts: [string, number][]) => ({ nativeEvent: { lines: parts.map(([text, width]) => ({ text, width })) } });

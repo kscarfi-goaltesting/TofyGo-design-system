@@ -3,6 +3,7 @@ import { timing } from '@ds/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Surface } from '../Surface/Surface.tsx';
 import { AppOpening } from './AppOpening.tsx';
 
 const phaseOf = (container: Element) => container.querySelector('.ds-app-opening')!.getAttribute('data-phase');
@@ -66,6 +67,23 @@ describe('AppOpening', () => {
     const { container } = await render(<AppOpening onFinish={onFinish} />, { motion: 'reduce' });
     expect(onFinish).toHaveBeenCalledTimes(1);
     expect(container.querySelector('.ds-app-opening__letter')!.getAnimations()).toHaveLength(0);
+  });
+
+  it.runIf(emblemShape.own)('dev iz iki temada da marka yüzeyinin kendi iziyle aynı renktedir', async () => {
+    for (const theme of ['light', 'dark'] as const) {
+      const { container, unmount } = await render(
+        <>
+          <AppOpening onFinish={() => {}} />
+          <Surface tone="brand" emblem="top-right">
+            {null}
+          </Surface>
+        </>,
+        { theme },
+      );
+      const fill = (place: string) => getComputedStyle(container.querySelector(`${place} .ds-emblem`)!).fill;
+      expect([theme, fill('.ds-app-opening__print')]).toEqual([theme, fill('.ds-surface__emblem')]);
+      await unmount();
+    }
   });
 
   it('adı markanın adıdır, odak almaz; erişilebilirlik kurallarına uyar', async () => {

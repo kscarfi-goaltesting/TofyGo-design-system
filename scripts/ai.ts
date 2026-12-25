@@ -15,7 +15,7 @@ import type { ComponentDoc, ScreenDoc } from '../apps/docs/src/doc.ts';
 import { catalog, familyWords, groupNames, roleWords, rootCode, tokenUse, turkishWords } from './lib/ai-catalog.ts';
 import { readApi } from './lib/api.ts';
 import { components as rows, root } from './lib/components.ts';
-import { branded, defaultBrand, release, site as address, tarball, type PackageName } from './lib/site.ts';
+import { branded, defaultBrand, release, site as address, tarball, version, type PackageName } from './lib/site.ts';
 
 const read = (path: string) => readFileSync(root + path, 'utf8');
 const json = (path: string) => JSON.parse(read(path)) as unknown;
@@ -285,6 +285,7 @@ const dataPath = 'packages/mcp-server/generated/data.json';
 export async function files(): Promise<Map<string, string>> {
   const components = await readComponents();
   const data: Data = {
+    version,
     brand: { id: defaultBrand.id, name: brandName, about: language.about, ...(character ? { character } : {}) },
     components,
     hooks: readHooks(),

@@ -77,6 +77,8 @@ test('dışa açık her kanca Kancalar sayfasındadır', () => {
   });
   assert.ok(new Set(names).size > 20);
   assert.deepEqual([...new Set(names)].filter((name) => !page.includes(`\`${name}\``) && !page.includes(`## ${name}`)), []);
+  const told = [...page.matchAll(/^(?:\| `|## )(use[A-Z]\w+)/gm)].map(([, name]) => name!);
+  assert.deepEqual(told.filter((name) => !names.includes(name)), [], 'kütüphanede olmayan kanca anlatılıyor');
 });
 
 test('kök kodu tek kaynaktan gelir ve çalışan kökün parçalarını taşır', async () => {
@@ -86,7 +88,7 @@ test('kök kodu tek kaynaktan gelir ve çalışan kökün parçalarını taşır
 });
 
 test('elle denetim listesi istenen bütün konuları, denenmemiş sonucu gizlemeden taşır', () => {
-  assert.deepEqual(subjects.map(({ title }) => title), ['Soru akışı', 'Dialog', 'Sheet', 'Select', 'Slider', 'SwipeActions', 'Toast', 'Carousel', 'JourneyMap']);
+  assert.deepEqual(subjects.map(({ title }) => title), ['Soru akışı', 'AlertDialog', 'Sheet', 'Select', 'Slider', 'SwipeActions', 'Toast', 'Carousel', 'JourneyMap']);
   for (const { steps } of subjects) for (const { ios, android } of steps) for (const result of [ios, android]) assert.ok(result === 'Denenmedi' || (result.device && result.day));
 });
 
