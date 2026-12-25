@@ -18,11 +18,16 @@ export function SvgArt({ name, load, label, className }: SvgArtProps) {
   const [art, setArt] = useState<{ name: string; svg: string } | null>(null);
   useEffect(() => {
     let live = true;
-    void load().then((svg) => {
-      if (live) setArt({ name, svg });
-    });
+    const ask = () =>
+      load().then(
+        (svg) => live && setArt({ name, svg }),
+        // Bağlantı yokken inemeyen çizimin yeri boş kalır. Bağlantı gelince yeniden istenir.
+        () => live && window.addEventListener('online', ask, { once: true }),
+      );
+    void ask();
     return () => {
       live = false;
+      window.removeEventListener('online', ask);
     };
     // `load` her çizimde yeni bir işlevdir; neyin yükleneceğini `name` söyler.
     // eslint-disable-next-line react-hooks/exhaustive-deps

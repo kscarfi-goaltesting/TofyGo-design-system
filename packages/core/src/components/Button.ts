@@ -22,7 +22,7 @@ export interface ButtonProps extends CommonProps, NamedProps, ShapedProps {
   icon?: IconData | undefined;
   /** İkon yazının başında mı, sonunda mı? Sonda yalnızca yön gösteren ok durur. */
   iconPosition?: 'start' | 'end' | undefined;
-  /** İş sürerken `true`. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz. */
+  /** İş sürerken `true`. Eni ve boyu değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz. */
   loading?: boolean | undefined;
   /** Sürerken okunan yazı. Verilmezse butonun kendi yazısı kalır. */
   loadingLabel?: string | undefined;

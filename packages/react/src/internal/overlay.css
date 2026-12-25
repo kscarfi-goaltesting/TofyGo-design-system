@@ -67,8 +67,8 @@
  * Klavyeyle açılınca odak pencerenin kendisindedir: halka panelin çevresinde görünür.
  * Alta yaslanan panelde dışarıda yer yoktur, halka kenarın içine çizilir.
  */
-.ds-overlay:where(:focus-visible) .ds-overlay__panel,
-.ds-overlay__panel:where(:has(> .ds-overlay__dialog:focus-visible)) {
+.ds-overlay:where(:focus-visible):where(:not([data-exiting])) .ds-overlay__panel,
+.ds-overlay:where(:not([data-exiting])) .ds-overlay__panel:where(:has(> .ds-overlay__dialog:focus-visible)) {
   outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
   outline-offset: var(--_ring);
 }
@@ -80,6 +80,12 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0 var(--ds-space-xs);
   padding: var(--_padding) var(--_padding) 0;
+}
+
+/* Kayan içerik başlığın hemen altında kesilmez: iki uçta da bir çizginin arkasına girer. */
+.ds-overlay__head:where([data-scrolls]) {
+  padding-block-end: var(--ds-overlay-gap);
+  border-block-end: var(--ds-line-width-divider) solid var(--ds-border-divider);
 }
 
 .ds-overlay__close {
@@ -99,6 +105,10 @@
 }
 
 .ds-overlay__body:where([data-titled]) {
+  padding-block-start: var(--ds-overlay-gap);
+}
+
+.ds-overlay__body:where([data-titled='closes']) {
   /* Kapatma butonunun dokunma alanı satırın altına taşar; içerik ondan en az bir dokunma aralığı uzakta başlar. */
   padding-block-start: max(var(--ds-overlay-gap), calc((var(--ds-size-touch) - var(--ds-size-icon-sm)) / 2 + var(--ds-offset-touch)));
 }

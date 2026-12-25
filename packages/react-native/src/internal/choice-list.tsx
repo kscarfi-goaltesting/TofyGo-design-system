@@ -3,7 +3,7 @@ import { StyleSheet, useWindowDimensions, View, type HostInstance, type LayoutCh
 import type { ChoiceOption, FieldStatus } from '@ds/core';
 import { useTokens } from '../AppProvider/context.ts';
 import type { ChoiceSize } from './choice.tsx';
-import { useRoom } from './room.ts';
+import { useRoom } from './room.tsx';
 
 export interface ChoiceListProps<Option> {
   options: readonly Option[];
@@ -21,7 +21,7 @@ export interface ChoiceListProps<Option> {
 export function ChoiceList<Option extends Pick<ChoiceOption, 'value' | 'label' | 'description'>>({ options, size, orientation, status, testID, ref, children }: ChoiceListProps<Option>) {
   const t = useTokens();
   const { fontScale } = useWindowDimensions();
-  const { room, onLayout } = useRoom();
+  const { room, probe } = useRoom();
   const [widths, setWidths] = useState<Readonly<Record<string, number>>>({});
   const { bleed, spacing } = t.choice;
   const wrong = status === 'not-yet' ? t.choice.border.notYet : status === 'danger' ? t.choice.border.danger : null;
@@ -37,7 +37,8 @@ export function ChoiceList<Option extends Pick<ChoiceOption, 'value' | 'label' |
     setWidths((held) => (key(option) in held ? held : { ...held, [key(option)]: width }));
   };
   return (
-    <View onLayout={horizontal ? onLayout : undefined}>
+    <View>
+      {horizontal && probe}
       <View ref={ref} testID={testID} style={[{ gap: spacing }, inline && [styles.inline, { marginHorizontal: -bleed }]]}>
         {wrong && <View style={[styles.frame, { left: inline ? 0 : -bleed, right: inline ? 0 : -bleed, borderWidth: t.lineWidth.control, borderColor: wrong, borderRadius: t.choice.radius }]} />}
         {options.map((option, index) =>

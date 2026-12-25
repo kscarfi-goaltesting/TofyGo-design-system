@@ -85,7 +85,8 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
             </View>
             {action && <View style={[styles.action, !wide && icon && { paddingStart: token.iconSize + token.gap }]}>{action}</View>}
           </View>
-          {onClose && <IconButton icon={CloseIcon} label={common.close} size="sm" onPress={onClose} />}
+          {/* Kapatma butonunun boşluğu dokunma alanıdır: işareti kutunun iç kenarında dursun diye kutusu dışarı taşar, yazıdan yer almaz. */}
+          {onClose && <IconButton icon={CloseIcon} label={common.close} size="sm" onPress={onClose} style={{ marginEnd: (t.size.icon.sm - t.button.height.sm) / 2 }} />}
         </View>
       </InkContext>
     </TokensContext>

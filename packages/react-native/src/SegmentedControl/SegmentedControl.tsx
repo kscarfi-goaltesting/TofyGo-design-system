@@ -10,7 +10,7 @@ import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { usePill } from '../internal/pill.ts';
 import { PressBox } from '../internal/press.tsx';
-import { useRoom } from '../internal/room.ts';
+import { useRoom } from '../internal/room.tsx';
 import { Slide, useSlide } from '../internal/slide.tsx';
 
 export interface SegmentedControlProps extends CoreSegmentedControlProps, NativeProps {}
@@ -91,7 +91,8 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
   const share = useShares(options, size, room, fullWidth ?? false);
   return (
     <FieldShell label={label} hideLabel={hideLabel} group="radiogroup" hug style={style}>
-      <View onLayout={share.onLayout}>
+      <View>
+        {share.probe}
         <View ref={ref} testID={testID} style={[styles.track, fullWidth && styles.full, share.measuring && styles.measuring, { padding: token.inset, borderRadius: radius, backgroundColor: token.track }]}>
           {!share.measuring && (
             <Slide
@@ -147,11 +148,12 @@ function useShares(options: readonly Option[], size: Size, side: number, fullWid
   const token = t.segmentedControl;
   const { fontScale } = useWindowDimensions();
   const [widths, setWidths] = useState<Readonly<Record<string, number>>>({});
-  const { room: track, onLayout } = useRoom();
+  const { room: track, probe } = useRoom();
   const key = (option: Option) => [size, fontScale, option.label].join();
   const known = track > 0 && options.every((option) => key(option) in widths);
+  const natural = (option: Option, { icons, padding }: Form) => widths[key(option)]! + (icons && option.icon ? t.size.icon.sm + token.gap : 0) + 2 * padding;
   // Ölçü aşağı yuvarlanmış olabilir. Bir piksellik pay olmazsa son harf alt satıra düşer.
-  const width = (option: Option, { icons, padding }: Form) => Math.max(t.size.touch, Math.ceil(widths[key(option)]! + (icons && option.icon ? t.size.icon.sm + token.gap : 0) + 2 * padding) + 1); // token-dışı: yuvarlama payı
+  const width = (option: Option, form: Form) => Math.max(t.size.touch, Math.ceil(natural(option, form)) + 1); // token-dışı: yuvarlama payı
   const room = track - 2 * token.inset;
   // Sığmayınca önce ikonlar gider, sonra yan boşluk biraz daralır. Eşit parçalarda daralma göze batmaz, ikon ondan sonra gider.
   // Yer dar olduğunda hapın fazladan payı da gider; yazı ortadadır, yuvarlak uca değmez. Hiçbiri sığmazsa parçalar rahat payla alt satıra iner.
@@ -164,7 +166,9 @@ function useShares(options: readonly Option[], size: Size, side: number, fullWid
     { icons: false, padding: snug },
     ...(fullWidth ? [{ icons: false, padding: t.space.xs }] : []),
   ];
-  const fitting = known ? forms.find((held) => options.reduce((sum, option) => sum + width(option, held), 0) <= room) : forms[0];
+  // Bölüşülmeyen parça kendi yazısı kadardır. Kap ona göre daralmışsa (satırın içinde) yuvarlama payı aranmaz, ikonlar yerinde kalır.
+  const fits = (held: Form) => options.reduce((sum, option) => sum + (fullWidth ? width(option, held) : Math.max(t.size.touch, natural(option, held))), 0) <= room + (fullWidth ? 0 : 1); // token-dışı: yuvarlama payı
+  const fitting = known ? forms.find(fits) : forms[0];
   const form = fitting ?? plain;
   const need = (option: Option) => width(option, form);
   const share = known ? equalShare(options.map(need), room) : undefined;
@@ -174,7 +178,7 @@ function useShares(options: readonly Option[], size: Size, side: number, fullWid
     wraps: fitting === undefined,
     /** İlk kare: yazılar tek satırda ölçülür. Zemin henüz çizilmez, yoksa yanlış yerde belirip atlardı. */
     measuring: !known && (fullWidth || options.some((option) => option.icon !== undefined)),
-    onLayout,
+    probe,
     text: (option: Option) => ({
       // Yazı ya da boyu değişince yeniden doğar; eni aynı kalsa bile ölçüsü gelir.
       key: key(option),

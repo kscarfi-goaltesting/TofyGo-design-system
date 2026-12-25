@@ -87,7 +87,8 @@ export function useContainer(sides = 0) {
   const window = useWindowDimensions();
   const [width, setWidth] = useState<number | null>(null);
   const own = useReached(width ?? window.width);
-  const onLayout = useCallback((event: LayoutChangeEvent) => setWidth(Math.round(event.nativeEvent.layout.width - sides)), [sides]);
+  // Daha yerleşmemiş ya da gizli kabın eni sıfır gelir: o bir kırılım değildir, son bilinen en geçerli kalır.
+  const onLayout = useCallback(({ nativeEvent: { layout } }: LayoutChangeEvent) => layout.width > 0 && setWidth(Math.round(layout.width - sides)), [sides]);
   return { reached: width === null && outer ? outer : own, width, onLayout };
 }
 

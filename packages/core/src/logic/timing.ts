@@ -37,7 +37,7 @@ export const timing = {
   stampPress: 80,
   /** Damganın inmeye başladığı andan kâğıda değdiği ana kadar. `motion.stamp-press.delay + motion.stamp-press` */
   stampLand: 320,
-  /** Görev ezgisinin son akoru: damga kâğıda değer ya da iki pati çakışır. `beat.task` */
+  /** Görev ezgisinin son akoru: damga kâğıda değer ya da iki el çakışır. `beat.task` */
   beatTask: 320,
   /** Şehir ezgisinde damganın kâğıda değdiği an. `beat.city` */
   beatCity: 760,

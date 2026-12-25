@@ -31,11 +31,11 @@
   box-sizing: border-box;
 }
 
-.doc :where(p, ul, ol, dl, dd, figure, h1, h2, h3, h4, pre) {
+.doc :where(p, ul, ol, dl, dd, figure, h1, h2, h3, h4, pre):where(:not(.doc-live *)) {
   margin: 0;
 }
 
-.doc :where(ul, ol) {
+.doc :where(ul, ol):where(:not(.doc-live *)) {
   padding: 0;
   list-style: none;
 }

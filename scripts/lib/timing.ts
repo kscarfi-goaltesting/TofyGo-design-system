@@ -36,7 +36,7 @@ const rows: readonly [name: string, tokens: string, text: string][] = [
   ['taskCelebration', 'budget.task-done', 'Görev bitti kutlaması.'],
   ['stampPress', 'motion.stamp-press', 'Damganın hızlı basışı.'],
   ['stampLand', 'motion.stamp-press.delay + motion.stamp-press', 'Damganın inmeye başladığı andan kâğıda değdiği ana kadar.'],
-  ['beatTask', 'beat.task', 'Görev ezgisinin son akoru: damga kâğıda değer ya da iki pati çakışır.'],
+  ['beatTask', 'beat.task', 'Görev ezgisinin son akoru: damga kâğıda değer ya da iki el çakışır.'],
   ['beatCity', 'beat.city', 'Şehir ezgisinde damganın kâğıda değdiği an.'],
   ['beatCityRise', 'beat.city-rise', 'Dört notanın ilki: karakter yerden kalkar.'],
   ['beatCityLand', 'beat.city-land', 'Son akor: karakter yere basar.'],

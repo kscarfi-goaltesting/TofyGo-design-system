@@ -66,8 +66,9 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, size = 'md', 
   const token = t.tabs;
   const { active, select, isSeen, hasMoved } = useTabs({ tabs, value, defaultValue, onChange });
   const slide = useSlide(active);
-  const { pill, radius } = usePill(shape, token.height[size], token.radius);
-  const { before, after, seen, view } = useEdges(false);
+  const { pill, radius, room } = usePill(shape, token.height[size], token.radius);
+  // Uçtaki sekmenin yalnızca kendi payı gizliyken kenardaki çizgi çıkmaz.
+  const { before, after, seen, view } = useEdges(false, token.padding[size] + room);
   const scroller = useRef<ScrollViewInstance>(null);
   const reach = Math.max(0, t.size.touch - token.height[size]);
   const line = { width: token.line, backgroundColor: t.border.control };

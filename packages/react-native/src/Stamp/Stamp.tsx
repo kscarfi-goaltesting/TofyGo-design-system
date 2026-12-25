@@ -51,16 +51,15 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
   if (!stamped && opened !== null) setOpened(null);
 
   const side = token.size[size];
-  // Dar kapta damga boyundan küçük durur; içindeki amblem ve çizgi görünen boya göre çizilir.
-  const [seen, setSeen] = useState(side);
-  const drawn = Math.min(seen, side);
+  // Kap damgayı küçültür, harita büyütür. İçindeki amblem ve çizgi görünen boya göre çizilir.
+  const [drawn, setDrawn] = useState(side);
   // Çizgi ve kesik çizimin biriminde yazılır: ekranda her boyda aynı kalınlıkta görünür.
   const unit = stampBox / drawn;
   return (
     <View
       ref={ref}
       testID={testID}
-      onLayout={stamped ? undefined : ({ nativeEvent: { layout } }) => setSeen(layout.width || side)}
+      onLayout={stamped ? undefined : ({ nativeEvent: { layout } }) => setDrawn(layout.width || side)}
       style={[{ width: side, maxWidth: '100%' }, style]}
     >
       <View

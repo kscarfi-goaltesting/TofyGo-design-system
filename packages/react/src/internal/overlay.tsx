@@ -237,7 +237,7 @@ function Frame({ title, titleId, description, descriptionId, actions, drag, fixe
     <TriggerProvider value={null}>
       <ControlGroupContext value={null}>
         {title !== undefined && (
-          <div className="ds-overlay__head" {...(drag && head)}>
+          <div className="ds-overlay__head" data-scrolls={scrolls || undefined} {...(drag && head)}>
             {drag && <span className="ds-overlay__handle" aria-hidden="true" />}
             <Heading level={2} size="card" id={titleId} className="ds-overlay__title">
               {title}
@@ -250,7 +250,7 @@ function Frame({ title, titleId, description, descriptionId, actions, drag, fixe
           </div>
         )}
         {(description || children) && (
-          <div ref={body} className="ds-overlay__body" data-titled={title !== undefined || undefined} {...(scrolls && { tabIndex: 0, role: 'region', 'aria-labelledby': title === undefined ? undefined : titleId })}>
+          <div ref={body} className="ds-overlay__body" data-titled={title === undefined ? undefined : fixed ? '' : 'closes'} {...(scrolls && { tabIndex: 0, role: 'region', 'aria-labelledby': title === undefined ? undefined : titleId })}>
             {description && (
               <Text id={descriptionId} tone="soft">
                 {description}

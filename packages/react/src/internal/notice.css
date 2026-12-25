@@ -38,6 +38,8 @@
   gap: var(--ds-notice-gap);
   align-items: flex-start;
   min-inline-size: 0;
+  /* İkonsuz satır da ikonlu kadar yüksektir: yazı kapatma işaretiyle aynı hizada durur. */
+  min-block-size: var(--ds-notice-icon-size);
 }
 
 .ds-notice__icon {
@@ -92,6 +94,12 @@
 .ds-notice__description {
   text-wrap: pretty;
   font: var(--ds-notice-type-text);
+}
+
+/* Kapatma butonunun boşluğu dokunma alanıdır: işareti kutunun iç kenarında dursun diye kutusu dışarı taşar, yazıdan yer almaz. */
+.ds-notice__close {
+  flex: none;
+  margin-inline-end: calc((var(--ds-size-icon-sm) - var(--ds-button-height-sm)) / 2);
 }
 
 .ds-notice__action {

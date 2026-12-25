@@ -12,6 +12,9 @@
   -webkit-tap-highlight-color: transparent;
   appearance: none;
   transition: transform var(--ds-motion-press-out);
+  /* Seçimin çizgisi öğenin kendisinindir: içinde durduğu kartınkini almaz. */
+  --_state-line: initial;
+  --_within: initial;
   /* Ekrana kaydırılınca odak halkası da görünür. Yapışkan çubuktaki parçanın payı çubuğunkidir (`base.css`). */
   --_ring: calc(var(--ds-offset-focus) + var(--ds-line-width-focus));
   scroll-margin-block: var(--_ring) var(--_pinned, var(--_ring));

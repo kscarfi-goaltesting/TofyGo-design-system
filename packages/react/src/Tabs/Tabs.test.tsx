@@ -90,6 +90,25 @@ describe('Tabs', () => {
     await expect.poll(() => Math.abs(middle(getByRole('tab', { name: 'Tokyo' }).element()) - middle(getByTestId('box').element())), { timeout: 2500 }).toBeLessThan(2);
   });
 
+  it('devam çizgisi sekme kesilince çıkar, uçta yalnızca sekmenin kendi payı gizliyken çıkmaz', async () => {
+    const { container, getByTestId } = await render(
+      <div data-testid="box">
+        <Tabs label="My passport" tabs={tabs} />
+      </div>,
+    );
+    await document.fonts.ready;
+    const box = getByTestId('box').element() as HTMLElement;
+    const view = container.querySelector<HTMLElement>('.ds-tabs__view')!;
+    const lines = () => [...container.querySelectorAll('.ds-tabs__edge[data-visible]')].map((line) => (line as HTMLElement).dataset.at);
+    const whole = view.firstElementChild!.getBoundingClientRect().width;
+    const padding = Number.parseFloat(getComputedStyle(container.querySelector('[role=tab]')!).paddingInlineStart);
+    box.style.inlineSize = `${whole - padding - 8}px`;
+    await expect.poll(lines).toEqual(['end']);
+    box.style.inlineSize = `${whole - padding + 4}px`;
+    await expect.poll(lines).toEqual([]);
+    expect(view.scrollWidth - view.clientWidth).toBeGreaterThan(1);
+  });
+
   it('seçili sekme listeden çıkınca ilk açık sekme gösterilir', async () => {
     const { getByRole, update } = await render(<Tabs label="My passport" tabs={tabs} defaultValue="trips" />);
     await update(<Tabs label="My passport" tabs={tabs.slice(0, 3)} defaultValue="trips" />);

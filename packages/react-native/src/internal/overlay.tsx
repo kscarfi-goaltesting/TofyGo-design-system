@@ -85,9 +85,11 @@ export function AnchoredLayer({ anchor, title, width, placement = 'bottom', alig
   if (preview)
     return anchor.isOpen ? (
       <Panel form="anchored" testID={testID} ref={ref} style={[{ width, maxWidth: '100%', transformOrigin: 'top' }, animate([settleFrom(t.overlay.scale), t.motion.open], [fade, t.motion.fade]), style]}>
-        <Frame title={header ? title : undefined} padding={padding} list={list} startAt={startAt} onClose={close}>
-          {children}
-        </Frame>
+        <Lifted>
+          <Frame title={header ? title : undefined} padding={padding} list={list} startAt={startAt} onClose={close}>
+            {children}
+          </Frame>
+        </Lifted>
       </Panel>
     ) : null;
   if (narrow)
@@ -135,7 +137,9 @@ export function ModalLayer({ open, onOpenChange, form, title, description, actio
   if (preview && form === 'window')
     return (
       <Panel form="window" testID={testID} ref={ref} style={[styles.center, { width: '100%', maxWidth: width }, animate([settleFrom(t.overlay.scale), t.motion.open], [fade, t.motion.fade]), style]}>
-        <Frame {...frame}>{children}</Frame>
+        <Lifted>
+          <Frame {...frame}>{children}</Frame>
+        </Lifted>
       </Panel>
     );
   if (preview)
@@ -144,9 +148,11 @@ export function ModalLayer({ open, onOpenChange, form, title, description, actio
       <View style={[styles.center, styles.panel, { width: '100%', maxWidth: t.overlay.preview.width, paddingTop: t.overlay.preview.page, borderWidth: t.lineWidth.control, borderColor: t.overlay.border, borderRadius: t.overlay.radius, backgroundColor: t.surface.canvas }]}>
         <View style={[StyleSheet.absoluteFill, { backgroundColor: t.overlay.scrim }]} />
         <Panel form="bottom" testID={testID} ref={ref} style={[styles.flush, animate([slideUp, t.motion.open], [fade, t.motion.fade]), style]}>
-          <Frame {...frame} drag>
-            {children}
-          </Frame>
+          <Lifted>
+            <Frame {...frame} drag>
+              {children}
+            </Frame>
+          </Lifted>
         </Panel>
       </View>
     );
@@ -290,7 +296,6 @@ function Shell({ open, onClose, dismissable = true, scrim = false, label, opener
 
 /** `Modal` ayrı bir köktür: dokunuşu izleyen alan ve sürükleme kökü burada yeniden kurulur. */
 function Room({ closing, scrim, onClose, onOutsidePress, children }: { closing: boolean; scrim: boolean; onClose: () => void; onOutsidePress: (() => void) | undefined; children: ReactNode }) {
-  const t = lift(useTokens());
   const [settled, setSettled] = useState(false);
   // Kapanırken yeniden açılan panel yine yol alır.
   if (closing && settled) setSettled(false);
@@ -308,12 +313,7 @@ function Room({ closing, scrim, onClose, onOutsidePress, children }: { closing: 
         <KeyboardAvoidingView behavior="padding" onAccessibilityEscape={onClose} style={[styles.fill, styles.open]}>
           <LayerContext value={toast.id}>
             <PhaseContext value={phase}>
-              <TokensContext value={t}>
-                <InkContext value={t.text.default}>
-                  {/* Dıştaki bir Tooltip'in bağı katmanın içindeki butonlara geçmesin. */}
-                  <TriggerProvider value={null}>{children}</TriggerProvider>
-                </InkContext>
-              </TokensContext>
+              <Lifted>{children}</Lifted>
             </PhaseContext>
           </LayerContext>
         </KeyboardAvoidingView>
@@ -325,6 +325,19 @@ function Room({ closing, scrim, onClose, onOutsidePress, children }: { closing: 
 
 /** Koyu temada panelin zemini nötr dolguyla aynı tondadır. Katmanın içinde her nötr ton bir basamak açılır ki basış ve seçim görünsün. */
 const lift = fromTokens((t) => overrideColors(t, { 'fill.neutral.default': t.fill.secondary.default, 'fill.neutral.pressed': t.fill.secondary.pressed, 'surface.selected': t.fill.secondary.default, 'surface.selectedPressed': t.surface.layerSelectedPressed, 'fill.disabled': t.surface.sunken }));
+
+/** Katmanın içi: tonları, yazı rengi ve dışarıdan geçmeyecek bağı. */
+function Lifted({ children }: { children: ReactNode }) {
+  const t = lift(useTokens());
+  return (
+    <TokensContext value={t}>
+      <InkContext value={t.text.default}>
+        {/* Dıştaki bir Tooltip'in bağı katmanın içindeki butonlara geçmesin. */}
+        <TriggerProvider value={null}>{children}</TriggerProvider>
+      </InkContext>
+    </TokensContext>
+  );
+}
 
 /** Panel buradan açılır, buraya döner. */
 const grow = fromTokens(({ overlay: { scale } }): Path => ({ away: [{ scale }], home: [{ scale: 1 }] }));
@@ -441,27 +454,31 @@ function BottomPanel({ drag = false, tallest, maxWidth, style, testID, ref, chil
   const way = useWay(drag ? t.motion.sheet : t.motion.open, climb, use(PhaseContext));
   return (
     // Üstteki çentik ve saat paya girmez: tam boy panel de onların altında kalır.
-    <Animated.View style={[styles.fill, styles.open, styles.end, { paddingTop: insets?.top ?? 0 }, follow]}>
-      <Panel
-        form="bottom"
-        testID={testID}
-        ref={ref}
-        onLayout={({ nativeEvent }) => {
-          height.value = nativeEvent.layout.height;
-        }}
-        style={[
-          { width: '100%', maxWidth, maxHeight: `${(tallest ?? t.overlay.tallest) * 100}%`, paddingBottom: insets?.bottom ?? 0 },
-          // Dar ekranda panel iki yandan ekrana yapışır, orada çizgi görünmez.
-          narrow && styles.flush,
-          way,
-          style,
-        ]}
-      >
-        <Frame {...frame} gesture={drag ? pan : undefined}>
-          {children}
-        </Frame>
-      </Panel>
-    </Animated.View>
+    <View style={[styles.fill, styles.open, styles.end, { paddingTop: insets?.top ?? 0 }]}>
+      {/* Parmağı izleyen kutu panel kadardır: panelin yanına dokunmak da dışarı dokunmaktır. */}
+      <Animated.View style={[{ width: '100%', maxWidth, maxHeight: `${(tallest ?? t.overlay.tallest) * 100}%` }, follow]}>
+        <Panel
+          form="bottom"
+          testID={testID}
+          ref={ref}
+          onLayout={({ nativeEvent }) => {
+            height.value = nativeEvent.layout.height;
+          }}
+          style={[
+            styles.shrink,
+            { paddingBottom: insets?.bottom ?? 0 },
+            // Dar ekranda panel iki yandan ekrana yapışır, orada çizgi görünmez.
+            narrow && styles.flush,
+            way,
+            style,
+          ]}
+        >
+          <Frame {...frame} gesture={drag ? pan : undefined}>
+            {children}
+          </Frame>
+        </Panel>
+      </Animated.View>
+    </View>
   );
 }
 
@@ -562,8 +579,11 @@ function Frame({ title, description, actions, fixed, onClose, padding, list, sta
   const pull = (t.size.icon.sm - t.size.touch) / 2;
   // İçerik, satırın altına taşan dokunma alanından en az bir dokunma aralığı uzakta başlar.
   const under = fixed ? gap : Math.max(gap, t.offset.touch - pull);
+  // Kayan içerik iki uçta da bir çizginin arkasına girer.
+  const scrolls = length > room + 1;
+  const line = { borderColor: t.border.divider, borderStyle: 'solid' } as const;
   const head = title !== undefined && (
-    <View collapsable={false} style={{ paddingHorizontal: space, paddingTop: drag ? gap : space }}>
+    <View collapsable={false} style={[{ paddingHorizontal: space, paddingTop: drag ? gap : space }, scrolls && { ...line, paddingBottom: gap, borderBottomWidth: t.lineWidth.divider }]}>
       {drag && <View style={[styles.handle, { width: t.overlay.handleWidth, height: t.overlay.handleHeight, marginBottom: gap, borderRadius: t.radius.full, backgroundColor: t.overlay.handle }]} />}
       <View style={[styles.row, { gap: t.space.xs }]}>
         <Heading level={2} size="card" ref={setFirst} style={styles.grow}>
@@ -573,7 +593,6 @@ function Frame({ title, description, actions, fixed, onClose, padding, list, sta
       </View>
     </View>
   );
-  const scrolls = length > room + 1;
   const roomy = useAtLeast('sm');
   const view = useRef<ScrollViewInstance>(null);
   // Panel yerini bulunca kısalır, o yüzden boyu değişince yeniden kaydırılır. Üstte bir satır kalır: öncesi olduğu anlaşılsın.
@@ -601,7 +620,7 @@ function Frame({ title, description, actions, fixed, onClose, padding, list, sta
         </ScrollView>
       )}
       {actions && (
-        <View style={[styles.actions, { gap, paddingHorizontal: space, paddingBottom: space, paddingTop: scrolls ? gap : 0, borderTopWidth: t.lineWidth.divider, borderTopColor: scrolls ? t.border.divider : 'transparent' }]}>
+        <View style={[styles.actions, { gap, paddingHorizontal: space, paddingBottom: space }, scrolls && { ...line, paddingTop: gap, borderTopWidth: t.lineWidth.divider }]}>
           {/* Dar panelde butonlar satırı doldurur, sığmayan alt satıra iner: başparmak ana butonu aramaz. */}
           <RowContext value={roomy || 'fill'}>{actions}</RowContext>
         </View>

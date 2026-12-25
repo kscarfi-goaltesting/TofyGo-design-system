@@ -67,15 +67,15 @@ describe('Stamp', () => {
     expect(StyleSheet.flatten(getByTestId('stamp').props.style)).toMatchObject({ width: 160, maxWidth: '100%' });
   });
 
-  it('dar kapta boş yerin amblemi de küçülür, çizgisi incelmez', async () => {
+  it.each([80, 320])('kap boş yeri %d px yapınca amblemi de uyar, çizgisi aynı kalınlıkta görünür', async (width) => {
     const { getByTestId, toJSON } = await render(<Stamp city="rio" state="empty" size="lg" testID="stamp" />);
     const drawn = () => {
       const json = JSON.stringify(toJSON());
       return { emblem: Number(json.match(/"bbWidth":"?(\d+)"?[,}]/)?.[1]), line: Number(json.match(/"strokeWidth":"?([\d.]+)/)?.[1]) };
     };
-    const wide = drawn();
-    expect(wide.emblem).toBe(64);
-    await fireEvent(getByTestId('stamp'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 80, height: 80 } } });
-    expect(drawn()).toEqual({ emblem: 32, line: wide.line * 2 });
+    const first = drawn();
+    expect(first.emblem).toBe(64);
+    await fireEvent(getByTestId('stamp'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: width } } });
+    expect(drawn()).toEqual({ emblem: width * 0.4, line: (first.line * 160) / width });
   });
 });

@@ -8,7 +8,7 @@ import { useTokens } from '../AppProvider/context.ts';
 import { RowContext, useRowItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { JointContext } from '../internal/press.tsx';
-import { useRoom } from '../internal/room.ts';
+import { PROBE, useRoom } from '../internal/room.tsx';
 
 export interface ButtonGroupProps extends CoreButtonGroupProps, NativeProps {}
 
@@ -60,8 +60,8 @@ export function ButtonGroup({ label, children, layout = 'joined', size: own, ori
   const shape = useShape(ownShape);
   const size = useGroupSize(own);
   const rowItem = useRowItem();
-  const { width: screen, fontScale } = useWindowDimensions();
-  const { room, onLayout } = useRoom();
+  const { fontScale } = useWindowDimensions();
+  const { room, probe } = useRoom();
   const [sizes, setSizes] = useState<Readonly<Record<string, { width: number; room: number }>>>({});
   /** Odaktaki butonun halkası komşusunun altında kalmaz. */
   const [focused, setFocused] = useState<string | null>(null);
@@ -104,8 +104,7 @@ export function ButtonGroup({ label, children, layout = 'joined', size: own, ori
   return (
     <ControlGroupContext value={{ shape, size }}>
       <View ref={ref} testID={testID} role="group" aria-label={label} style={[rowItem, fullWidth && styles.full, style]}>
-        {/* Yeri bu kutu ölçer ve pencerenin eni değişince yeniden doğar. Eni aynı kalan kutu ölçü bildirmez: sığmayan grup ikiye bölünmüş kalırdı. */}
-        <View key={screen} onLayout={onLayout} style={styles.probe} />
+        {probe}
         <View style={[styles.parts, { gap }, column ? styles.column : [styles.row, !(whole && known) && styles.wrap], fullWidth && styles.stretch, waiting && { opacity: t.opacity.hidden }]}>
           {parts.map((item, index) => {
             const { key, part, face, icon, side } = item;
@@ -138,7 +137,7 @@ export function ButtonGroup({ label, children, layout = 'joined', size: own, ori
                       const { width } = nativeEvent.layout;
                       setSizes((held) => (held[face]?.width === width && held[face].room === measuredIn ? held : { ...held, [face]: { width, room: measuredIn } }));
                     }}
-                    style={styles.probe}
+                    style={PROBE}
                   />
                 )}
               </View>
@@ -162,5 +161,4 @@ const styles = StyleSheet.create({
   // Taban `width` ile verilir: telefon ilk düzenden sonra değişen `flexBasis` değerini okumaz.
   share: { flexGrow: 1, flexShrink: 1, width: 0 },
   above: { zIndex: 1 },
-  probe: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
 });

@@ -84,6 +84,9 @@ export function Slide({ slide: { at, box, moving }, fill, border = 'transparent'
   const reduced = useReducedMotion();
   if (!box) return null;
   const [x, y, width, height] = [box.x + side, box.y + top, box.width - 2 * side, box.height - top - bottom];
+  // Uç en az çizgisi kadar geniştir, yoksa gövde çizgiyi örter. Köşesiz markada köşe sıfır ya da eksi gelir.
+  const corner = Math.max(0, radius);
+  const end = Math.max(corner, line + overlap);
   // Gövdenin ölçeklenmeden önceki eni. Hangi sayı olduğu görünüşü değiştirmez.
   const unit = t.size.touch;
   const down = { translateY: y };
@@ -92,10 +95,10 @@ export function Slide({ slide: { at, box, moving }, fill, border = 'transparent'
   return (
     // Azaltılmış harekette kaymaz; `key` ile yeniden doğar ve yeni yerinde belirir.
     <Animated.View key={reduced ? at : undefined} style={[styles.layer, reduced && moving && animate([fade, t.motion.reduced])]} aria-hidden>
-      <Animated.View style={[part, { width: radius, borderLeftWidth: line, borderTopLeftRadius: radius, borderBottomLeftRadius: radius, transform: [{ translateX: x }, down] }, motion]} />
-      <Animated.View style={[part, { width: radius, borderRightWidth: line, borderTopRightRadius: radius, borderBottomRightRadius: radius, transform: [{ translateX: x + width - radius }, down] }, motion]} />
+      <Animated.View style={[part, { width: end, borderLeftWidth: line, borderTopLeftRadius: corner, borderBottomLeftRadius: corner, transform: [{ translateX: x }, down] }, motion]} />
+      <Animated.View style={[part, { width: end, borderRightWidth: line, borderTopRightRadius: corner, borderBottomRightRadius: corner, transform: [{ translateX: x + width - end }, down] }, motion]} />
       {/* Gövde uçların üstündedir: Android yuvarlak ucun düz kenarına da kıl kadar ince bir kenarlık çizer. */}
-      <Animated.View style={[part, styles.body, { width: unit, transform: [{ translateX: x + radius - overlap }, down, { scaleX: (width - 2 * (radius - overlap)) / unit }] }, motion]} />
+      <Animated.View style={[part, styles.body, { width: unit, transform: [{ translateX: x + end - overlap }, down, { scaleX: (width - 2 * (end - overlap)) / unit }] }, motion]} />
     </Animated.View>
   );
 }
