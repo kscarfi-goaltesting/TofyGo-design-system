@@ -47,7 +47,8 @@ function Box({ errors, title, onSelect, testID, style, ref }: ErrorSummaryProps)
       style={[
         {
           gap: token.gap,
-          maxWidth: token.maxWidth,
+          // Formda alanlar kadar geniştir: kenarı onlarınkiyle aynı çizgidedir.
+          maxWidth: form ? undefined : token.maxWidth,
           padding: token.padding - line,
           // Son satırın basılı zemini kutunun üç kenarına eşit uzaklıkta durur.
           paddingBottom: token.padding - token.bleed - line,

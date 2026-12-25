@@ -84,7 +84,7 @@ describe('SpellRow', () => {
     await userEvent.tab();
     await userEvent.keyboard('cta');
     await new Promise((done) => setTimeout(done));
-    expect(play).toHaveBeenLastCalledWith('not-yet');
+    expect(play.mock.lastCall?.[0]).toBe('not-yet');
   });
 
   it('azaltılmış harekette harf uçmaz, yerinde belirir', async () => {

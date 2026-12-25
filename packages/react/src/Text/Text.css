@@ -63,7 +63,5 @@
 }
 
 .ds-text:where(span[data-size='body'][data-strong]) {
-  font: var(--ds-type-body-strong);
-  font-size: inherit;
-  line-height: inherit;
+  font-weight: bold;
 }

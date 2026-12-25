@@ -1,4 +1,4 @@
-import { capitalize, useLocale, type AvatarProps as CoreAvatarProps } from '@ds/core';
+import { capitalize, isDrawnCity, useLocale, type AvatarProps as CoreAvatarProps } from '@ds/core';
 import { loadStamp } from '@ds/art';
 import { EmblemIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
@@ -12,7 +12,8 @@ export function Avatar({ name, size = 'md', color = 1, city, item, decorative, t
   const { locale } = useLocale();
   const [initial] = capitalize(name.trim(), locale);
   const picture = item ?? (initial ? undefined : EmblemIcon);
-  const stamp = item ? undefined : city;
+  // Markanın çizmediği şehirde adın baş harfi durur.
+  const stamp = !item && city && isDrawnCity(city) ? city : undefined;
   return (
     <span
       ref={ref}

@@ -3,24 +3,24 @@ import { Card, Heading, List, ListItem, ScrollArea, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const words = ['apple', 'backpack', 'bicycle', 'bottle', 'bread', 'bridge', 'camera', 'clock', 'flower', 'key', 'map', 'orange', 'suitcase', 'ticket', 'umbrella'];
-/** Satır ile aralığı, alttaki satır yarıda kesilecek boydadır: devamı olduğu görünür. */
+/** Satırın boyu, alttaki kelime yarıda kesilecek gibi seçildi: devamı olduğu görünür. */
 const list = (
-  <Stack gap="xs">
+  <List>
     {words.map((word) => (
-      <Text key={word}>{word}</Text>
+      <ListItem key={word} size="md" title={word} />
     ))}
-  </Stack>
+  </List>
 );
 
 const trains = [
-  ['07:00', 'Istanbul'],
-  ['09:00', 'London'],
-  ['12:00', 'New York'],
-  ['15:00', 'Tokyo'],
-  ['17:00', 'Cairo'],
-  ['19:00', 'Lisbon'],
-  ['21:00', 'Rio'],
-  ['23:00', 'Seoul'],
+  ['07:00 to 08:40', 'Istanbul'],
+  ['09:00 to 10:20', 'London'],
+  ['11:00 to 12:50', 'New York'],
+  ['13:00 to 14:30', 'Tokyo'],
+  ['15:00 to 16:10', 'Cairo'],
+  ['17:00 to 18:30', 'Lisbon'],
+  ['19:00 to 20:20', 'Rio'],
+  ['21:00 to 22:40', 'Seoul'],
 ] as const;
 /** Telefona sığmayan geniş bir çizelge. Seçenekler böyle dizilmez, çocuk görmediğini aramaz. */
 const timetable = (

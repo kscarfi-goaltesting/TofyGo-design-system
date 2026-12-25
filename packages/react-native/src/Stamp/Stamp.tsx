@@ -1,9 +1,9 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Path, Text as SvgText } from 'react-native-svg';
 import { printedStampSources, stampSources } from '@ds/art/native';
-import { stampBox, stampOutline, StampTexts, stampTurn, useCityName, useMessages, useMoment, type StampProps as CoreStampProps } from '@ds/core';
+import { isDrawnCity, stampBox, stampFrame, stampOutline, StampTexts, stampTurn, stampWords, useCityName, useMessages, useMoment, type StampProps as CoreStampProps } from '@ds/core';
 import { useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { usePlaying } from '../internal/playing.ts';
@@ -66,7 +66,7 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
         style={[styles.square, { transform: [{ rotate: `${stampTurn(city, tilt) * t.tilt.stamp}deg` }] }]}
         {...(decorative ? { 'aria-hidden': true } : { role: 'img', accessible: true, 'aria-label': stamped ? messages.stamped(name) : messages.empty(name) })}
       >
-        {(!stamped || playing || (waited && opened !== art)) && (
+        {(!stamped || playing || (waited && isDrawnCity(city) && opened !== art)) && (
           // Damga inerken boş yer altında silinir, kesik çizgi kenardan taşmaz.
           <Animated.View style={[StyleSheet.absoluteFill, styles.center, playing && animate([fadeOut, stampPress])]}>
             <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={viewBox}>
@@ -84,11 +84,34 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
         )}
         {stamped && (
           <Animated.View style={[StyleSheet.absoluteFill, playing && animate([press(t), stampPress], [fade, t.motion.fade])]}>
-            <Image source={(size === 'xl' ? printedStampSources : stampSources)[city] as never} style={styles.fill} resizeMode="contain" accessible={false} onLoad={() => setOpened(art)} />
+            {isDrawnCity(city) ? (
+              <Image source={(size === 'xl' ? printedStampSources : stampSources)[city] as never} style={styles.fill} resizeMode="contain" accessible={false} onLoad={() => setOpened(art)} />
+            ) : (
+              <Plain name={name} />
+            )}
           </Animated.View>
         )}
       </View>
     </View>
+  );
+}
+
+/** Markanın çizmediği yer: damganın biçimi durur, içinde adı yazar. */
+function Plain({ name }: { name: string }) {
+  const t = useTokens();
+  const { plain, onPlain, frame } = t.stamp;
+  const { size, lines } = stampWords(name);
+  const { fontFamily, fontWeight } = t.type.title.narrow;
+  return (
+    <Svg width="100%" height="100%" viewBox={viewBox}>
+      <Path d={stampOutline} fill={plain} />
+      <Path d={stampOutline} fill="none" stroke={onPlain} strokeWidth={frame} transform={stampFrame} />
+      {lines.map(({ text, y }) => (
+        <SvgText key={y} x={stampBox / 2} y={y} fill={onPlain} fontFamily={fontFamily} fontWeight={fontWeight} fontSize={size} textAnchor="middle">
+          {text}
+        </SvgText>
+      ))}
+    </Svg>
   );
 }
 

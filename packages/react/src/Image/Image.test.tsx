@@ -2,6 +2,7 @@ import { flushSync } from 'react-dom';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { describe, expect, it, vi } from 'vitest';
 import { CityIcon } from '@ds/icons';
+import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Card } from '../Card/Card.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -78,6 +79,16 @@ describe('Image', () => {
     await update(<Narrow width={320} source="" alt={clock} />);
     expect(icon(container)).toBe(32);
   });
+
+  it.skipIf(!canForceColors)('sistemin yüksek karşıtlık renklerinde boş çerçeve çizgiyle görünür, görsel gelince çizgi gider', () =>
+    withForcedColors(async () => {
+      const { container, update } = await render(<Image source="" alt={apple} />);
+      const ground = () => getComputedStyle(frame(container), '::before');
+      expect([ground().borderTopStyle, ground().opacity]).toEqual(['solid', '1']);
+      await update(<Image source={scene} alt={apple} />);
+      await expect.poll(() => ground().opacity).toBe('0');
+    }),
+  );
 
   it('verilen parça alt metnin yerine görünür, görselin adı kaybolmaz', async () => {
     const { container, getByRole, getByText } = await render(<Image source={broken} alt={apple} fallback={<Icon icon={CityIcon} testID="own" />} />);

@@ -38,8 +38,8 @@ Basılı butonun yazısı da ölçülür: açıkta `#A31C2F`, koyuda `#FFB3B6`. 
 
 ## Kurallar
 
-1. **Renk yalnız kalmaz.** Kırmızının yanında ikon ve kelime vardır. İkonsuz `danger` buton, cümlesiz `danger` alan geliştiriciyi uyarır.
-2. **Buton ne sileceğini söyler:** "Delete class 4B". Yalnızca "Delete" yazan butonu lint yakalar.
+1. **Renk yalnız kalmaz.** Kırmızının yanında ikon ve kelime vardır. İkonsuz `danger` buton, cümlesiz `danger` alan geliştiriciyi uyarır. Yazısı görünmeyen `IconButton`'un `danger` görünüşü yoktur: çöp kutusu neyin sileceğini söylemez.
+2. **Buton ne sileceğini söyler:** "Delete class 4B". Yalnızca "Delete" yazan butonu lint yakalar. Kaydırınca çıkan iş ve menü satırı için de geçerlidir: "Delete report".
 3. **Onayda odak güvenli seçenektedir.** Enter'a basan yanlışlıkla silmez.
 4. **Geri alınabilen işte onay sorulmaz,** iş yapılır ve "Bring it back" sunulur.
 5. **Ekranda en çok bir dolu kırmızı buton durur.** Satırdaki silme işi menüdedir ya da yalnızca yazısı kırmızıdır.

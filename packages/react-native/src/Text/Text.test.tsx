@@ -3,6 +3,7 @@ import { textSizes } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { Heading } from '../Heading/Heading.tsx';
 import { Text } from './Text.tsx';
 
 const style = (element: { props: { style?: unknown } }) => StyleSheet.flatten(element.props.style as never) as { fontFamily: string; fontSize: number; lineHeight: number; maxWidth: number; textAlign: string };
@@ -69,5 +70,15 @@ describe('Text', () => {
     const { fontSize, lineHeight } = getTokens().type.helper;
     for (const part of ['red', 'umbrella']) expect(style(getByText(part))).toMatchObject({ fontSize, lineHeight });
     expect(style(getByText('umbrella')).fontFamily).toBe(getTokens().type.bodyStrong.fontFamily);
+  });
+
+  it('başlığın içindeki parça başlığın yazısında kalır', async () => {
+    const { getByText } = await render(
+      <Heading level={2}>
+        Where to <Text strong>today?</Text>
+      </Heading>,
+    );
+    const { fontFamily, fontSize } = getTokens().type.title.narrow;
+    expect(style(getByText('today?'))).toMatchObject({ fontFamily, fontSize });
   });
 });

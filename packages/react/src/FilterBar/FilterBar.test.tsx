@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
+import { FilterIcon } from '@ds/icons';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { FilterBar, type FilterBarProps } from './FilterBar.tsx';
 
@@ -70,6 +71,24 @@ describe('FilterBar', () => {
     await expect.element(getByRole('button', { name: 'Filters', exact: true })).toBeVisible();
     await update(bar());
     await expect.element(getByRole('button', { name: 'Week', exact: true })).toBeVisible();
+  });
+
+  it('liste butonundan geniş açılır, kelime bölünmez', async () => {
+    await page.viewport(1024, 800);
+    const skills = { id: 'skill', label: 'Skill', multiple: true, options: ['Listening', 'Speaking'].map((name) => ({ value: name, label: name, icon: FilterIcon })) };
+    const { getByRole } = await render(bar({ filters: [skills] }), adult);
+    await getByRole('button', { name: 'Skill', exact: true }).click();
+    // Açılırken büyüyen panelde de gerçek boy okunur.
+    expect([...document.querySelectorAll<HTMLElement>('.ds-option')].map((row) => row.offsetHeight)).toEqual([48, 48]);
+  });
+
+  it('sonuç alt satıra inince satırın başından başlar', async () => {
+    await page.viewport(1024, 800);
+    const names = ['A longer class name', 'Another long filter name'].map((label) => ({ id: label, label, options: filters[1]!.options }));
+    const { container } = await render(<div style={{ inlineSize: 640 }}>{bar({ filters: names, result: '1,204 reports from three schools' })}</div>, adult);
+    const start = (selector: string) => container.querySelector(selector)!.getBoundingClientRect();
+    expect(start('.ds-filter-bar__result').top).toBeGreaterThan(start('.ds-filter-bar__box').bottom);
+    expect(start('.ds-filter-bar__result').left).toBe(start('.ds-filter-bar').left);
   });
 
   it('kalan sonucu yalnızca seçimden sonra söyler', async () => {

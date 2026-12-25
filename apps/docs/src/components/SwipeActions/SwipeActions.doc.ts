@@ -5,7 +5,7 @@ export default {
   when: ['Öğretmen aynı işi art arda birçok satırda yapar.', 'İşler satırın kendisiyle ilgilidir: yazdır, sil.', 'Satıra dokunmak zaten başka bir şey açar.'],
   whenNot: [
     { text: 'İkiden çok iş varsa', use: 'DropdownMenu' },
-    { text: 'Silmeden önce onay gerekiyorsa menüden açılır', use: 'Dialog' },
+    { text: 'Silinen geri gelmeyecekse önce sorulur', use: 'AlertDialog' },
     { text: 'Çocuk ekranında. Gizli hareket orada kullanılmaz', use: 'Button' },
   ],
   anatomy: {
@@ -24,7 +24,7 @@ export default {
     { topic: 'Hızlı itiş', text: 'Yarıyı geçmese de açar ya da kapatır.' },
     { topic: 'Kapanmak', text: 'İş yapılınca, satıra dokununca ya da başka bir satır açılınca kapanır.' },
     { topic: 'Kaydırmak silmez', text: 'Satır sonuna kadar çekilse de iş kendiliğinden yapılmaz. Butonuna basmak gerekir.' },
-    { topic: 'Silme', text: '`danger` iş her zaman en dıştadır ve menüde en sondadır.' },
+    { topic: 'Silme', text: '`danger` iş her zaman en dıştadır ve menüde en sondadır. Silinen geri gelebiliyorsa `Toast` onu geri getirmeyi sunar.' },
     { topic: 'Dar kap', text: 'Satır kabını doldurur. Kaydırınca açılan butonlar yazılarının genişliğindedir.' },
     { topic: 'Uzun metin', text: 'Satırdaki yazı alt satıra iner, butonlar satırın yüksekliğini alır. İşlerin adını kısa tutun.' },
     { topic: 'Boş hâl', text: 'Yoktur: yapılacak iş yoksa satır `SwipeActions` içine konmaz.' },
@@ -37,8 +37,8 @@ export default {
     ],
   },
   writing: {
-    rules: ['İş tek kelimedir: "Print", "Delete".', 'Menünün adı satırı söyler: "Actions for Deniz".'],
-    examples: [{ audience: 'adult', good: 'Sil', bad: 'Bu raporu kalıcı olarak sil' }],
+    rules: ['İş bir ya da iki kelimedir: "Print", "Delete report". Silen iş neyi sildiğini söyler.', 'Menünün adı satırı söyler: "Actions for Deniz".'],
+    examples: [{ audience: 'adult', good: 'Raporu sil', bad: 'Bu raporu kalıcı olarak sil' }],
   },
   accessibility: {
     keyboard: [

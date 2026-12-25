@@ -93,7 +93,11 @@
   text-wrap: balance;
 }
 
-/* İkon yazının ilk satırıyla ortalanır. */
+/* İkon yazının ilk satırıyla ortalanır: kısa olan aşağı iner. */
+.ds-feedback-bar__title > .ds-icon {
+  margin-block-start: max(0px, (1lh - var(--ds-size-icon-md)) / 2);
+}
+
 .ds-feedback-bar__words {
   min-inline-size: 0;
   margin-block-start: max(0px, (var(--ds-size-icon-md) - 1lh) / 2);

@@ -1,4 +1,4 @@
-import { Keyboard, Platform, StyleSheet, TextInput } from 'react-native';
+import { AccessibilityInfo, Keyboard, Platform, StyleSheet, TextInput } from 'react-native';
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { Combobox } from './Combobox.tsx';
@@ -79,13 +79,16 @@ describe('Combobox', () => {
     jest.useRealTimers();
   });
 
-  it('temizleme butonu seçimi siler ve paneli açmaz', async () => {
+  it('temizleme butonu seçimi siler ve paneli açmaz; buton kalkınca okuyucunun imleci alana geçer', async () => {
     const onChange = jest.fn();
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
     const { getByRole, queryByRole } = await render(<Combobox label="City" options={options} defaultValue="Ankara" onChange={onChange} />);
     await user.press(getByRole('button', { name: 'Clear' }));
     expect(onChange).toHaveBeenCalledWith(null);
     expect(queryByRole('button', { name: 'Clear' })).toBeNull();
     expect(queryByRole('searchbox', hidden)).toBeNull();
+    expect((focus.mock.lastCall![0] as unknown as { props: { role?: string } }).props.role).toBe('combobox');
+    focus.mockRestore();
   });
 
   it('sonuç yokken ne yapılacağını söyler', async () => {

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type Ref } from 'react';
 import { StyleSheet, Text, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { FileUploadTexts, useMessages, useUploadText, type FileUploadProps as CoreFileUploadProps, type UploadItem } from '@ds/core';
@@ -50,6 +50,14 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
       setPicking(false);
     }
   };
+  // Kaldırma butonu satırıyla birlikte gider: okuyucunun imleci sıradaki satıra, satır kalmadıysa dosya yerine geçer.
+  const removes = useRef(new Map<string, HostInstance>());
+  const next = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const id = next.current;
+    next.current = null;
+    if (id !== null) moveFocus(removes.current.get(id) ?? control.current);
+  }, [files.length]);
   const late = useLate(files.map((file) => file.id));
   const ink = disabled ? token.disabledText : t.text.default;
   return (
@@ -72,7 +80,7 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
               padding: token.padding[size],
               borderWidth: t.lineWidth.control,
               borderColor: disabled ? token.disabledBorder : field.status === 'danger' ? token.dangerBorder : token.border,
-              backgroundColor: token.fill,
+              backgroundColor: disabled ? token.disabledFill : token.fill,
             },
           ]}
         >
@@ -90,10 +98,14 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
       )}
       {files.length > 0 && (
         <View role="list" aria-label={`${messages.list}: ${given.label}`} style={{ gap: token.rowGap }}>
-          {files.map((file) => (
+          {files.map((file, index) => (
             <Row
               key={file.id}
               file={file}
+              removeRef={(node) => {
+                if (node) removes.current.set(file.id, node);
+                else removes.current.delete(file.id);
+              }}
               late={late(file.id)}
               text={text.sizeOf(file)}
               disabled={disabled}
@@ -101,6 +113,7 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
               onRemove={
                 onRemove && !readOnly
                   ? () => {
+                      next.current = (files[index + 1] ?? files[index - 1])?.id ?? '';
                       text.clear();
                       onRemove(file.id);
                     }
@@ -119,6 +132,7 @@ const NAME = 6;
 
 interface RowProps {
   file: UploadItem;
+  removeRef: Ref<HostInstance>;
   /** Listeden sonra geldi. */
   late: boolean;
   text: string | undefined;
@@ -127,7 +141,7 @@ interface RowProps {
   onRemove: (() => void) | undefined;
 }
 
-function Row({ file: { name, state, progress, message }, late, text, disabled, onRetry, onRemove }: RowProps) {
+function Row({ file: { name, state, progress, message }, removeRef, late, text, disabled, onRetry, onRemove }: RowProps) {
   const messages = useMessages(FileUploadTexts);
   const t = useTokens();
   const token = t.fileUpload;
@@ -154,7 +168,7 @@ function Row({ file: { name, state, progress, message }, late, text, disabled, o
       {((failed && onRetry) || onRemove) && (
         <View style={[styles.acts, { gap: token.gap }]}>
           {failed && onRetry && <IconButton icon={RetryIcon} label={messages.retry(name)} size="sm" disabled={disabled} onPress={onRetry} />}
-          {onRemove && <IconButton icon={CloseIcon} label={messages.remove(name)} size="sm" disabled={disabled} onPress={onRemove} />}
+          {onRemove && <IconButton ref={removeRef} icon={CloseIcon} label={messages.remove(name)} size="sm" disabled={disabled} onPress={onRemove} />}
         </View>
       )}
     </Animated.View>

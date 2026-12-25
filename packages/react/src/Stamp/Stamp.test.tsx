@@ -1,5 +1,5 @@
 import { userEvent } from 'vitest/browser';
-import { cities, cityNames } from '@ds/art';
+import { cities, cityNames, type CityName } from '@ds/art';
 import { stampSizes } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -38,6 +38,25 @@ describe('Stamp', () => {
     for (const angle of angles.slice(0, cityNames.length)) expect(Math.abs(parseFloat(angle))).toBeGreaterThanOrEqual(4);
     expect(angles.at(-2)).toBe(angles[cityNames.indexOf('london')]);
     expect(angles.at(-1)).toBe('9deg');
+  });
+
+  it('markanın çizmediği yerin damgasında adı yazar, ad çerçeveye sığar', async () => {
+    const { container, getByRole, update } = await render(<Stamp city={'new-carthage' as CityName} size="xl" />);
+    await expect.element(getByRole('img', { name: 'New Carthage stamp' })).toBeVisible();
+    await document.fonts.ready;
+    for (const city of ['new-carthage', 'ankara', 'constantinople', 'san-pedro-de-atacama', 'llanfairpwllgwyngyll']) {
+      await update(<Stamp city={city as CityName} size="xl" />);
+      const frame = container.querySelector<SVGPathElement>('.ds-stamp__print path + path')!;
+      const lines = [...container.querySelectorAll<SVGTextElement>('.ds-stamp__print text')];
+      expect(lines.map(({ textContent }) => textContent).join(' ').toLowerCase()).toBe(city.replaceAll('-', ' '));
+      for (const { x, y, width, height } of lines.map((line) => line.getBBox()))
+        for (const [left, top] of [[x, y + height * 0.2], [x + width, y + height * 0.2], [x, y + height * 0.8], [x + width, y + height * 0.8]] as const)
+          expect(frame.isPointInFill(new DOMPoint(left, top).matrixTransform(frame.transform.baseVal.consolidate()!.matrix.inverse())), `${city}: ${left}, ${top}`).toBe(true);
+    }
+    await update(<Stamp city={'ankara' as CityName} animated />);
+    await expect.poll(() => container.querySelector('.ds-stamp__ring')).toBeNull();
+    expect(getComputedStyle(container.querySelector('.ds-stamp__place')!).opacity).toBe('0');
+    await expectNoAxeProblems(container);
   });
 
   it('basınca ses ve titreşim ister, şehri duyurur, halka kalkar', async () => {

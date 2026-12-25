@@ -37,15 +37,19 @@ export const Fixing: Story = {
 export const Overview: Story = {
   render: () => (
     <Grid itemWidth="md" gap="lg">
-      <ErrorSummary errors={errors} onSelect={() => {}} />
-      <ErrorSummary
-        title="Two rows of the list need another look"
-        errors={[
-          { name: 'row-4', label: 'Row 4', message: 'The email address has a space in it. Write it again without the space.' },
-          { name: 'row-9', label: 'Row 9', message: 'Two students have the same class number.' },
-        ]}
-        onSelect={() => {}}
-      />
+      <Stack align="stretch">
+        <ErrorSummary errors={errors} onSelect={() => {}} />
+      </Stack>
+      <Stack align="stretch">
+        <ErrorSummary
+          title="Two rows of the list need another look"
+          errors={[
+            { name: 'row-4', label: 'Row 4', message: 'The email address has a space in it. Write it again without the space.' },
+            { name: 'row-9', label: 'Row 9', message: 'Two students have the same class number.' },
+          ]}
+          onSelect={() => {}}
+        />
+      </Stack>
       <Stack align="stretch">
         <ErrorSummary errors={[{ name: 'seats', message: 'This class is full. Ask your school for more seats.' }]} />
       </Stack>

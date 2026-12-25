@@ -18,7 +18,9 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
   const sound = useWordAudio(audio);
   const token = t.wordCard;
   const upTo = useUpTo(token.maxWidth[size] * useTextScale(t.wordFace.type[size].fontSize));
-  const message = t.wordFace.message * useTextScale(t.audioButton.message.fontSize);
+  // Ses gelmeyince dinle butonunun altına iki kısa satır söz yazılır: kart onun boyu kadar uzar.
+  const { gap, message } = t.audioButton;
+  const said = gap + 2 * message.lineHeight * useTextScale(message.lineHeight);
   const { fill, border } = t.wordFace;
   const mark = status === 'idle' ? null : status;
   const line = onPress ? t.lineWidth.control : 0;
@@ -28,7 +30,7 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
     justifyContent: word === undefined && source === undefined ? ('center' as const) : ('flex-start' as const),
     padding: padding - line,
     // Dinle butonunun yeri: kartın içinde durur ama kartın butonunun dışındadır.
-    paddingBottom: padding - line + (sound.has ? t.audioButton.size.md + token.gap : 0) + (sound.failed ? message : 0),
+    paddingBottom: padding - line + (sound.has ? t.audioButton.size.md + token.gap : 0) + (sound.failed ? said : 0),
     borderWidth: line,
     borderColor: border.default,
     borderRadius: token.radius,

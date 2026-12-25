@@ -40,6 +40,7 @@
 
 .ds-file-upload__zone:where([data-disabled]) {
   border-color: var(--ds-file-upload-disabled-border);
+  background-color: var(--ds-file-upload-disabled-fill);
   color: var(--ds-file-upload-disabled-text);
 }
 

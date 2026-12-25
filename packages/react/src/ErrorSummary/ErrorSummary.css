@@ -19,6 +19,11 @@
   --_from: translateY(calc(-1 * var(--ds-offset-enter)));
 }
 
+/* Formda alanlar kadar geniştir: kenarı onlarınkiyle aynı çizgidedir. */
+:where(.ds-form) > .ds-error-summary {
+  max-inline-size: none;
+}
+
 .ds-error-summary__title {
   display: flex;
   gap: var(--ds-error-summary-gap);
@@ -67,6 +72,11 @@
 /* Satır yerinden oynamaz, tonu değişir. */
 .ds-error-summary__row:where(:active, [data-pressed]) {
   transform: none;
+}
+
+/* Halka satırın içindedir: kutunun kenarını ve alttaki satırı kesmez. */
+.ds-error-summary__row:focus-visible {
+  outline-offset: calc(-1 * var(--ds-line-width-focus));
 }
 
 /* Ad üstte, cümle altında: kısa ve uzun satır aynı düzende okunur. */

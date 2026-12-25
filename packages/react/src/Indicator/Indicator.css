@@ -62,7 +62,8 @@
   display: grid;
   place-items: center;
   inline-size: auto;
-  min-inline-size: calc(var(--_count) - 2 * var(--ds-indicator-padding));
+  /* Büyük yazıda satır sayının kutusunu uzatır. En de onunla büyür, tek haneli rozet yuvarlak kalır. */
+  min-inline-size: calc(max(var(--_count), 1lh) - 2 * var(--ds-indicator-padding));
   block-size: auto;
   min-block-size: var(--_count);
   padding-inline: var(--ds-indicator-padding);

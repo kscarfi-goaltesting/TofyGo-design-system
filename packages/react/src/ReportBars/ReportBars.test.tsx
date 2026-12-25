@@ -145,6 +145,8 @@ describe('ReportBars', () => {
       expect(table.scrollWidth).toBeLessThanOrEqual(width);
       expect(numbers[1]!.right).toBeLessThanOrEqual(table.getBoundingClientRect().right);
       expect(at('label')[1]!.width).toBe(width < 480 ? width : 200);
+      // Yan yana dizilince izler, çubuklar gibi adın 16 px yanında başlar.
+      if (width >= 480) expect(rows[0]!.left - at('label')[0]!.right).toBe(16);
       await screen.unmount();
     }
   });

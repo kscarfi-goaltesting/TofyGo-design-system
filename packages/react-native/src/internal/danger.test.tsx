@@ -7,7 +7,6 @@ import * as T from '../index.ts';
 /** Kırmızının durabildiği her yer. Web'deki listenin eşi. */
 const places: Record<string, ReactElement> = {
   Button: <T.Button variant="danger" icon={TrashIcon}>Delete the class</T.Button>,
-  IconButton: <T.IconButton variant="danger" icon={TrashIcon} label="Delete the class" />,
   Link: <T.Link tone="danger" icon={TrashIcon} onPress={() => {}}>Delete the class</T.Link>,
   Alert: <T.Alert tone="danger" title="The report was not saved" />,
   Banner: <T.Banner tone="danger" title="The payment did not go through" />,

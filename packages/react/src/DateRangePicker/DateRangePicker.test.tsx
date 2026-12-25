@@ -191,9 +191,13 @@ describe('DateRangePicker', () => {
   it('dar pencerede alttan tek ay açılır, "Tamam" kapatır; silmek paneli kapatmaz', async () => {
     await page.viewport(390, 800);
     const onChange = vi.fn();
-    const { container } = await render(picker({ onChange, presets }), adult);
+    const { container } = await render(picker({ onChange, presets: ['One', 'Two', 'Three', 'Four'].map((each) => ({ label: `Quick pick ${each}`, value: december })) }), adult);
     await userEvent.click(opener());
     expect(document.querySelectorAll('.ds-calendar__grid')).toHaveLength(1);
+    // Hazır aralıkların hepsi kaydırmadan görünür: sığmayan alt satıra iner.
+    const quick = page.getByRole('group', { name: 'Quick picks' }).element();
+    expect(new Set([...quick.children].map((chip) => chip.getBoundingClientRect().top)).size).toBeGreaterThan(1);
+    expect(Math.max(...[...quick.children].map((chip) => chip.getBoundingClientRect().right))).toBeLessThanOrEqual(quick.getBoundingClientRect().right + 1);
     expect(touchSize(cell('2026-12-10')).width).toBeGreaterThanOrEqual(48);
     await userEvent.click(page.getByRole('button', { name: 'Clear the dates' }));
     expect(onChange.mock.calls).toEqual([[null]]);
@@ -253,7 +257,26 @@ describe('DateRangePicker', () => {
     await expect.element(end('First day')).toBeDisabled();
   });
 
-  it('boylar alan yüksekliğindedir, dar kapta ikinci uç alta iner ve yana taşmaz', async () => {
+  it('dar kutuda iki uç boşken de doluyken de tek satırdadır, kutu öbür alanlardan yüksek durmaz', async () => {
+    const { container, update } = await render(<div />, adult);
+    for (const locale of ['en', 'tr'] as const)
+      for (const width of [272, 294, 342]) {
+        await update(
+          <AppProvider audience="adult" locale={locale}>
+            <div key={locale + width} style={{ inlineSize: width }}>
+              {picker()}
+              {picker({ defaultValue: null })}
+            </div>
+          </AppProvider>,
+        );
+        await document.fonts.ready;
+        expect([...container.querySelectorAll('.ds-field__box')].map((box) => box.getBoundingClientRect().height), `${locale} ${width}`).toEqual([48, 48]);
+        const [first, last] = [...container.querySelectorAll('.ds-date-range-picker__end')].map((each) => each.getBoundingClientRect()) as [DOMRect, DOMRect];
+        expect(last.top).toBe(first.top);
+      }
+  });
+
+  it('boylar alan yüksekliğindedir, çok dar kapta ikinci uç alta iner ve yana taşmaz', async () => {
     const { container, update } = await render(
       <>
         {datePickerSizes.map((size) => (

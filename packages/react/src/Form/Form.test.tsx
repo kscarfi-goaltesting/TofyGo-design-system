@@ -1,7 +1,7 @@
 import type { FormErrors } from '@ds/core';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Select } from '../Select/Select.tsx';
@@ -133,6 +133,15 @@ describe('Form', () => {
     await getByRole('button', { name: 'Save' }).click();
     await expect.element(getByRole('textbox', { name: 'Class name' })).toHaveAccessibleDescription('Fill this in.');
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('hata listesi geniş formda da alanlar kadar geniştir', async () => {
+    await page.viewport(1280, 900);
+    const { getByRole, container } = await render(<ClassForm />, adult);
+    await getByRole('button', { name: 'Save' }).click();
+    const width = (selector: string) => container.querySelector(selector)!.getBoundingClientRect().width;
+    expect(width('.ds-error-summary')).toBe(width('.ds-field'));
+    await page.viewport(390, 800);
   });
 
   it('erişilebilirlik kurallarına uyar', async () => {

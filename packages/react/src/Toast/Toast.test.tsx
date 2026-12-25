@@ -1,8 +1,9 @@
-import { createToastQueue, type ToastContent } from '@ds/core';
+import { createToastQueue, resetWarnings, type ToastContent } from '@ds/core';
 import { act } from 'react';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { AppProvider } from '../AppProvider/AppProvider.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Toast, ToastProvider, useToast } from './Toast.tsx';
 
@@ -105,6 +106,28 @@ describe('Toast', () => {
     await expect.element(getByText(failed.title, { exact: true })).toBeVisible();
     expect(pause).not.toHaveBeenCalled();
     await act(async () => queue.clear());
+  });
+
+  it('kitlesini çağıran ekrandan alır: çocuk ekranından gelen kırmızı haber uyarır, yetişkininki uyarmaz', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const failed = { title: 'The report was not saved', tone: 'danger' } as const;
+    for (const [root, screen, warned] of [['adult', 'child', 1], ['child', 'adult', 0]] as const) {
+      resetWarnings();
+      warn.mockClear();
+      const { getByRole, unmount } = await render(
+        <ToastProvider>
+          <AppProvider audience={screen}>
+            <Save content={failed} />
+          </AppProvider>
+        </ToastProvider>,
+        { audience: root },
+      );
+      await userEvent.click(getByRole('button', { name: 'Save' }));
+      expect(getByRole('region', { name: 'Messages' }).element()).toHaveAttribute('data-audience', screen);
+      expect(warn, `${root} uygulamada ${screen} ekranı`).toHaveBeenCalledTimes(warned);
+      await unmount();
+    }
+    warn.mockRestore();
   });
 
   it('yukarı itilince gider', async () => {

@@ -51,7 +51,7 @@ Web'de 137, native'de 139 bileşen var. Temel: 44, Birleşik: 55, Ürün: 41.
 | Bileşen | Katman | Web | Native | Kitle | Boylar | Biçim | Durumlar | Hareket | Not |
 |---|---|---|---|---|---|---|---|---|---|
 | **Button** | Temel | `button` | `Pressable` | Çocuk, Yetişkin | xs*, sm, md, lg, xl | rounded, pill | hover, focus, pressed, disabled, loading, danger | Basış 100 ms: 2 px iner, `settle` ile döner | Ana, ikincil, sessiz; `danger` yalnızca `adult`. Ekranda tek ana buton, en altta. |
-| **IconButton** | Temel | `button` | `Pressable` | Çocuk, Yetişkin | xs*, sm, md, lg, xl | rounded, pill | hover, focus, pressed, disabled, loading, selected, danger | Basış 100 ms | Erişilebilir ad zorunlu. Dokunma alanı her boyda 48 px. |
+| **IconButton** | Temel | `button` | `Pressable` | Çocuk, Yetişkin | xs*, sm, md, lg, xl | rounded, pill | hover, focus, pressed, disabled, loading, selected | Basış 100 ms | Erişilebilir ad zorunlu. Dokunma alanı her boyda 48 px. |
 | **Link** | Temel | `a` | `Text`, rol link | Çocuk, Yetişkin | - | - | hover, focus, pressed, visited, danger | Basınca yazının arkasında ton: 60 ms gelir, 180 ms silinir | Çocukta yalnızca uygulama içi. Dış bağlantı `adult` ve ParentGate arkasında. |
 | **Chip** | Temel | `button` ya da `span` | `Pressable` ya da `View` | Çocuk, Yetişkin | sm, md | - | hover, focus, pressed, disabled, selected | Basış 100 ms | Süzgeç ya da seçim. Tam yuvarlak. Seçim ikonla da belli olur. |
 | **Toolbar** | Birleşik | Davranış katmanı | `View`, rol toolbar | Yetişkin | xs, sm, md | - | focus | Butonların basışı 100 ms; sığmayan buton hareketsiz taşınır | Ok tuşlarıyla gezilir. Sığmayan eylem menüye geçer. |

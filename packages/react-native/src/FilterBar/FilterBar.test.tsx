@@ -1,5 +1,6 @@
-import { AccessibilityInfo, Dimensions } from 'react-native';
+import { AccessibilityInfo, Dimensions, StyleSheet, type ViewStyle } from 'react-native';
 import { fireEvent } from '@testing-library/react-native';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { FilterBar, type FilterBarProps } from './FilterBar.tsx';
 
@@ -9,6 +10,8 @@ const filters: FilterBarProps['filters'] = [
   { id: 'week', label: 'Week', options: [{ value: 'this', label: 'This week' }, { value: 'last', label: 'Last week' }] },
 ];
 const bar = (props: Partial<FilterBarProps> = {}) => <FilterBar label="Filter reports" filters={filters} testID="bar" {...props} />;
+const { filterBar } = getTokens({ audience: 'adult' });
+const flat = (node: { props: Record<string, unknown> }) => StyleSheet.flatten(node.props['style'] as ViewStyle) as ViewStyle;
 const wide = (width: number) => jest.spyOn(Dimensions, 'get').mockReturnValue({ width, height: 900, scale: 1, fontScale: 1 });
 
 describe('FilterBar', () => {
@@ -60,6 +63,13 @@ describe('FilterBar', () => {
     await fireEvent.press(getByRole('checkbox', { name: 'Class 3B' }));
     expect(onChange).toHaveBeenLastCalledWith({ week: ['last'], class: ['3B'] });
     expect(getAllByText('4 reports', { includeHiddenElements: true }).length).toBeGreaterThan(0);
+  });
+
+  it('sonuçtan önceki boşluğu sonuncu süzgeç taşır: sonuç alt satıra inince satırın başından başlar', async () => {
+    const { getByRole, getByText } = await render(bar({ result: '4 reports' }), adult);
+    expect(flat(getByRole('button', { name: 'Class' })).marginEnd).toBe(0);
+    expect(flat(getByRole('button', { name: 'Week' })).marginEnd).toBe(filterBar.resultGap - filterBar.gap);
+    expect(flat(getByText('4 reports').parent!)).not.toHaveProperty('paddingStart');
   });
 
   it('kalan sonucu yalnızca seçimden sonra söyler', async () => {

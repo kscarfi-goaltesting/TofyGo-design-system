@@ -1,7 +1,9 @@
 import { userEvent } from '@testing-library/react-native';
+import { Dimensions } from 'react-native';
 import { resetWarnings } from '@ds/core';
 import { PassportIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Indicator } from './Indicator.tsx';
 
@@ -35,6 +37,19 @@ describe('Indicator', () => {
     const { getByText, getByLabelText } = await render(<Indicator label="New messages" count={12} />, { audience: 'adult' });
     expect(getByText('9+')).toBeOnTheScreen();
     expect(getByLabelText('New messages: 12')).toBeOnTheScreen();
+  });
+
+  it('büyük yazıda rozetin eni de satırıyla büyür: tek haneli sayı yuvarlakta durur', async () => {
+    const sides = async (fontScale: number) => {
+      jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
+      const { getByLabelText, unmount } = await render(<Indicator label="New messages" count={3} />, { audience: 'adult' });
+      const { minWidth, minHeight } = styleOf(getByLabelText('New messages: 3'));
+      await unmount();
+      return [minWidth, minHeight];
+    };
+    expect(await sides(1)).toEqual([24, 24]);
+    // Satır 18 px'tir, iki katına çıkınca 36.
+    expect(await sides(2)).toEqual([36, 36]);
   });
 
   it('sayı sıfıra inince rozet son sayısıyla gider, "0" yazılmaz', async () => {

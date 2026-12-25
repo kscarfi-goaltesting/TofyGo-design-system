@@ -10,7 +10,10 @@ describe('AspectRatio', () => {
         <Text>Go</Text>
       </AspectRatio>,
     );
-    const [spacer] = getByTestId('box').children;
+    const box = getByTestId('box');
+    // Dıştaki kutu ızgarada komşusuyla uzayabilir; oran bu yüzden içteki çerçevededir.
+    const [frame] = box.children as (typeof box)[];
+    const [spacer] = frame!.children;
     expect(spacer).toHaveStyle({ paddingBottom: '56.25%' });
   });
 

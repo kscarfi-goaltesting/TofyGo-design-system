@@ -6,6 +6,7 @@ export * from './celebration.ts';
 export * from './celebration-timeline.ts';
 export * from './opening.ts';
 export * from './passport-opening.ts';
+export * from './city.ts';
 export * from './city-window.ts';
 export * from './clock.ts';
 export * from './confirm.ts';

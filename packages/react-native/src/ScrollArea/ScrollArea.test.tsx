@@ -1,4 +1,6 @@
 import { fireEvent } from '@testing-library/react-native';
+import { StyleSheet, type ViewStyle } from 'react-native';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { Text } from '../Text/Text.tsx';
 import { ScrollArea } from './ScrollArea.tsx';
@@ -29,5 +31,21 @@ describe('ScrollArea', () => {
     expect(opacities(area)).toEqual([0, 1]);
     await fireEvent(view, 'scroll', { nativeEvent: { contentOffset: { x: 0, y: 580 } } });
     expect(opacities(area)).toEqual([1, 0]);
+  });
+
+  it.each(['vertical', 'horizontal'] as const)('kenardaki parça kesilmez, içerik yerinden oynamaz: %s', async (orientation) => {
+    const { getByLabelText } = await render(
+      <ScrollArea label="Word list" orientation={orientation}>
+        <Text>Bridge</Text>
+      </ScrollArea>,
+    );
+    const [view] = getByLabelText('Word list').children as { props: object }[];
+    const { style, contentContainerStyle } = view!.props as Record<string, ViewStyle>;
+    const [box, inner] = [StyleSheet.flatten(style), StyleSheet.flatten(contentContainerStyle)] as Record<string, number>[];
+    const { offset, lineWidth, listItem } = getTokens();
+    const ring = offset.focus + lineWidth.focus;
+    // Satırın seçili zemini iki yana taşar, halkası onun da dışındadır.
+    expect(inner).toMatchObject({ paddingVertical: ring, paddingHorizontal: orientation === 'vertical' ? listItem.bleed + ring : ring });
+    expect([box!.marginVertical! + inner!.paddingVertical!, box!.marginLeft! + inner!.paddingHorizontal!]).toEqual([0, 0]);
   });
 });

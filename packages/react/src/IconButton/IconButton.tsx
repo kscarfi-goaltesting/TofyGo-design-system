@@ -32,7 +32,6 @@ export function IconButton({
   const disabled = useDisabled(off);
   const size = useGroupSize(own);
   useAdultOnly('xs', size === 'xs');
-  useAdultOnly('danger', variant === 'danger');
   const messages = useMessages(commonTexts);
   const { props, presses } = usePress({ onPress, inactive: disabled || loading, moment, ref, id });
   return (

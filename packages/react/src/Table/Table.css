@@ -101,8 +101,15 @@
 }
 
 .ds-table__row,
+.ds-table__cards,
 .ds-table__card {
   --_from: none;
+}
+
+/* Odak halkası alttaki satırın zemininin altında kalmaz. */
+.ds-table__sheet tr:where(:has(:focus-visible)) {
+  position: relative;
+  z-index: var(--ds-layer-raised);
 }
 
 .ds-table__row > * {
@@ -270,8 +277,9 @@
   overflow-wrap: break-word;
 }
 
-/* Beklenen yazının yeri, yazının kendi satırı kadar yüksektir: gelince kartın boyu değişmez. */
+/* Beklenen yazının yeri, yazının kendi satırı kadar yüksektir: gelince kartın boyu değişmez. Konumludur: kart solarken çizgi yerinde kalır. */
 .ds-table__blank {
+  position: relative;
   display: grid;
   align-content: center;
   inline-size: var(--_blank, 40%);

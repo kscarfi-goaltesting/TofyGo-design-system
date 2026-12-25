@@ -4,7 +4,7 @@ export default {
   summary: 'Geri alınamayan işten önce yetişkine bir kez soran, yalnızca iki çıkışı olan pencere.',
   when: ['Silinen şey geri gelmeyecekse: sınıf, hesap, kayıt.', 'İş hemen başkalarına ulaşacaksa ve geri çekilemeyecekse: raporu göndermek.'],
   whenNot: [
-    { text: 'İş geri alınabiliyorsa sorma: hemen yap, "Undo" butonunu göster', use: 'Toast' },
+    { text: 'İş geri alınabiliyorsa sorma: hemen yap, "Bring it back" butonunu göster', use: 'Toast' },
     { text: 'Form doldurulacaksa ya da ikiden çok seçenek varsa', use: 'Dialog' },
     { text: 'Çocuk bir ekrandan çıkıyorsa soru sorma, doğrudan çıksın', use: 'IconButton' },
     { text: 'Çocuk ayarlara ya da mağazaya gidiyorsa', use: 'ParentGate' },
@@ -22,7 +22,7 @@ export default {
     { id: 'say-what', audience: 'adult', do: 'Başlık ve buton işi adıyla söylüyor: "Delete Class 4B?", "Delete class".', dont: '"Are you sure?" ve altında "Yes", "Cancel".', why: 'Çoğu kişi yalnızca butonu okur. "Yes" neyin silineceğini söylemez.' },
     { id: 'name-the-loss', audience: 'adult', do: 'Neyin gideceği tek tek yazıyor.', dont: 'Yalnızca "This action cannot be undone." yazıyor.', why: 'Karar, kaybın ne olduğunu bilince verilir. Genel uyarı okunmadan geçilir.' },
     { id: 'red-means-gone', audience: 'adult', do: 'Rapor göndermek mor butonla onaylanıyor.', dont: 'Rapor göndermek kırmızı butonla onaylanıyor.', why: 'Kırmızı yalnızca silen iştedir. Her onay kırmızı olursa gerçek tehlike ayırt edilmez.' },
-    { id: 'undo-first', audience: 'adult', do: 'Arşivlenen sınıf hemen gidiyor, altta "Undo" duruyor.', dont: 'Arşivlemeden önce de pencere açılıp soruyor.', why: 'Her işe soran ekranda kişi okumadan basmaya alışır. Soruyu geri alınamayan işe sakla.' },
+    { id: 'undo-first', audience: 'adult', do: 'Arşivlenen sınıf hemen gidiyor, üstteki haber "Bring it back" sunuyor.', dont: 'Arşivlemeden önce de pencere açılıp soruyor.', why: 'Her işe soran ekranda kişi okumadan basmaya alışır. Soruyu geri alınamayan işe sakla.' },
   ],
   behavior: [
     { topic: 'İş sürerken', text: '`onConfirm` bir Promise dönerse onay butonu bekler. İkinci basış, vazgeç, Esc ve geri tuşu o sırada çalışmaz.' },

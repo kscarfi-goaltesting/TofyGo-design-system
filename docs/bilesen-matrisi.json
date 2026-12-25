@@ -415,8 +415,7 @@
         "pressed",
         "disabled",
         "loading",
-        "selected",
-        "danger"
+        "selected"
       ],
       "motion": "Basış 100 ms",
       "note": "Erişilebilir ad zorunlu. Dokunma alanı her boyda 48 px."

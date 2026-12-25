@@ -99,6 +99,9 @@
   z-index: 1;
   inset-block-end: var(--ds-flash-card-padding);
   inset-inline-start: 50%;
+  /* Eni içindekinden gelir: ortadan başlayan kutu yalnızca sağdaki yarıya sığar, ses gelmeyince söz üç satıra inerdi. */
+  inline-size: max-content;
+  max-inline-size: calc(100% - 2 * var(--ds-flash-card-padding));
   transform: translateX(-50%);
   transition: opacity var(--ds-motion-fade);
 }

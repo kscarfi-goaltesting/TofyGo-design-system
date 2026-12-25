@@ -13,9 +13,13 @@ export function ScrollArea({ children, label, orientation = 'vertical', maxHeigh
   const t = useTokens();
   const rowItem = useRowItem();
   const vertical = orientation === 'vertical';
-  const { before, after, scrolls, view } = useEdges(vertical);
   const { line, edge } = t.scrollArea;
+  // Görünen yer içeriğin biraz dışına taşar: odak halkası ve satırın iki yana taşan seçili zemini kenarda kesilmez. İçerik yerinden oynamaz.
+  const ring = t.offset.focus + t.lineWidth.focus;
+  const side = vertical ? t.listItem.bleed + ring : ring;
+  const { before, after, scrolls, view } = useEdges(vertical, ring);
   const fade = transition(t.motion.fade, 'opacity');
+  const place = vertical ? { top: -ring, bottom: -ring } : { left: -ring };
   return (
     // Çevre okunur, içindekiler tek tek gezilir.
     <View ref={ref} testID={testID} role="group" aria-label={label} style={[rowItem, style]}>
@@ -25,13 +29,14 @@ export function ScrollArea({ children, label, orientation = 'vertical', maxHeigh
         persistentScrollbar
         // Kayan alan klavyeyle de kayar. Sığan alanda boş bir durak olmaz.
         tabIndex={scrolls ? 0 : undefined}
-        style={vertical && { maxHeight: t.scrollArea.height[maxHeight] }}
+        style={[{ marginVertical: -ring, marginLeft: -side, marginRight: vertical ? -side : 0 }, vertical && { maxHeight: t.scrollArea.height[maxHeight] }]}
+        contentContainerStyle={{ paddingVertical: ring, paddingHorizontal: side }}
         {...view}
       >
         <RowContext value={false}>{children}</RowContext>
       </ScrollView>
-      <Animated.View style={[styles.edge, vertical ? { borderTopWidth: line } : { borderLeftWidth: line }, { borderColor: edge, opacity: before ? 1 : 0 }, fade]} aria-hidden />
-      <Animated.View style={[styles.edge, vertical ? { borderBottomWidth: line } : { borderRightWidth: line }, { borderColor: edge, opacity: after ? 1 : 0 }, fade]} aria-hidden />
+      <Animated.View style={[styles.edge, place, vertical ? { borderTopWidth: line } : { borderLeftWidth: line }, { borderColor: edge, opacity: before ? 1 : 0 }, fade]} aria-hidden />
+      <Animated.View style={[styles.edge, place, vertical ? { borderBottomWidth: line } : { borderRightWidth: line }, { borderColor: edge, opacity: after ? 1 : 0 }, fade]} aria-hidden />
     </View>
   );
 }

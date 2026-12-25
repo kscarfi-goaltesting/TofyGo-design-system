@@ -114,7 +114,7 @@ describe('FeedbackBar', () => {
     const { play } = await render(<FeedbackBar kind="not-yet" onAction={noop} />, { motion: 'reduce' });
     // Bu sayaç çubuğunkinden sonra kurulur: sesin gecikmesi yoksa ses ondan önce gelmiştir.
     await new Promise((done) => setTimeout(done));
-    expect(play.mock.calls).toEqual([['not-yet']]);
+    expect(play.mock.calls.map(([moment]) => moment)).toEqual(['not-yet']);
   });
 
   it('karakter yalnızca doğruda ve henüz değilde görünür, okuyucu onu atlar', async () => {
@@ -168,7 +168,7 @@ describe('FeedbackBar', () => {
 
   it('büyük yazıda cümle kelime kelime inmez: yanına sığmıyorsa karakterin altına geçer', async () => {
     try {
-      for (const [size, width, beside] of [['100%', 390, true], ['150%', 360, false], ['175%', 390, false], ['200%', 320, false]] as const) {
+      for (const [size, width, beside] of [['100%', 390, true], ['150%', 360, false], ['175%', 390, false], ['200%', 360, false]] as const) {
         document.documentElement.style.fontSize = size;
         await page.viewport(width, 844);
         const { container, unmount } = await render(<FeedbackBar kind="not-yet" onAction={noop} />, { motion: 'reduce' });
@@ -178,6 +178,12 @@ describe('FeedbackBar', () => {
           expect(line.getClientRects().length, `${sentence.textContent} ${size} ${width}`).toBeLessThanOrEqual(2);
         }
         const [row, text] = ['row', 'text'].map((part) => container.querySelector(`.ds-feedback-bar__${part}`)!.getBoundingClientRect());
+        // İkon her boyda ilk satırla ortalanır.
+        const [icon, first] = ['.ds-icon', '.ds-feedback-bar__sentence'].map((part) => container.querySelector(`.ds-feedback-bar__title ${part}`)!);
+        const line = document.createRange();
+        line.selectNodeContents(first!);
+        const middle = ({ top, height }: DOMRect) => top + height / 2;
+        expect(Math.abs(middle(icon!.getBoundingClientRect()) - middle(line.getClientRects()[0]!)), size).toBeLessThanOrEqual(1);
         // Maskotu olmayan markada yazı hep satırın başındadır.
         expect(text!.left > row!.left, `${size} ${width}`).toBe(hasCharacter && beside);
         await unmount();

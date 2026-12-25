@@ -29,7 +29,7 @@ export default {
     { topic: 'Satıra basınca', text: 'Odak alana gider, ekran alanı görünür yere getirir. `Form` içinde bunu form yapar; tek başına kullanınca `onSelect` alanın adını verir.' },
     { topic: 'Sıra', text: 'Satırlar alanların sayfadaki sırasındadır. Alanı olmayan hata başta durur.' },
     { topic: 'Bir alan düzelince', text: 'Satırı hemen kalkar, başlıktaki sayı azalır. Son hata da düzelince kutu gider.' },
-    { topic: 'Dar kap', text: 'Ad ile cümle sığmazsa cümle adın altına iner. Ok satırın sonunda kalır.' },
+    { topic: 'Dar kap', text: 'Düzen değişmez: ad üstte, cümle altında, ok satırın sonundadır.' },
     { topic: 'Uzun metin', text: 'Ad ve cümle alt satıra iner, kesilmez. Satırın dokunma yüksekliği 48 pikselden az olmaz.' },
     { topic: 'Boş hâl', text: '`errors` boşsa hiçbir şey çizilmez. Koşula bağlaman gerekmez.' },
     { topic: 'Hata hâli', text: 'Bileşenin kendisi hata hâlidir. Çocuk ekranında kullanılmaz: orada tek alan ve sarı `not-yet` vardır.' },

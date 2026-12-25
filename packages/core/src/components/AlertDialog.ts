@@ -7,7 +7,7 @@ export type AlertDialogTone = (typeof alertDialogTones)[number];
 
 /**
  * Geri alınamayan işten önceki son durak. Yalnızca iki çıkışı vardır: vazgeç ya da yap. Dışına dokununca kapanmaz, odak zararsız
- * butondadır. Geri alınabilen iş için kullanılmaz: iş hemen yapılır, Toast "Undo" der. @adult
+ * butondadır. Geri alınabilen iş için kullanılmaz: iş hemen yapılır, Toast "Bring it back" der. @adult
  */
 export interface AlertDialogProps extends CommonProps {
   /** Açık mı? Verilirse siz yönetirsiniz. */

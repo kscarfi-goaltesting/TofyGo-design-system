@@ -5,7 +5,7 @@ import type { RuleExamples } from '../../doc.ts';
 const go = () => {};
 const print = { id: 'print', label: 'Print', icon: PrinterIcon, onPress: go };
 const rename = { id: 'rename', label: 'Rename', icon: EditIcon, onPress: go };
-const remove = { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: go } as const;
+const remove = { id: 'delete', label: 'Delete report', icon: TrashIcon, tone: 'danger', onPress: go } as const;
 
 export default {
   'name-the-row': {

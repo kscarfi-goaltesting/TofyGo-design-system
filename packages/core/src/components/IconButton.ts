@@ -11,8 +11,8 @@ export interface IconButtonProps extends CommonProps, ShapedProps {
   label: string;
   /** Dokununca, Enter ya da boşlukla çalışır. Kapalıyken ve yüklenirken çalışmaz. */
   onPress?: (() => void) | undefined;
-  /** Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. */
-  variant?: ButtonVariant | undefined;
+  /** Görünüşü. Kırmızısı yoktur: silen iş neyi sildiğini yazıyla söyler, `Button` ya da menü satırı olur. */
+  variant?: Exclude<ButtonVariant, 'danger'> | undefined;
   /**
    * Yükseklik ve genişlik: 32, 40, 48, 56, 64 px. Dokunma alanı her boyda en az 48 px'tir.
    * @default child 'lg', adult 'md'

@@ -18,12 +18,15 @@ export function Indicator({ label, children, count: given, size = 'md', visible 
   const fitItem = useFitItem();
   const token = t.indicator;
   const grown = useTextScale(token.type.fontSize);
+  const line = token.type.lineHeight * useTextScale(token.type.lineHeight);
   const counted = count !== undefined && audience === 'adult';
   if (count !== undefined && !counted) warnOnce('indicator:count', `Çocuk ekranında sayı kullanılmaz, yalnızca nokta çizildi: ${label}.`);
   const shown = visible && count !== 0;
   const gap = children ? token.gap : 0;
-  const side = (counted ? token.count[size] : token.size[size]) + 2 * gap;
-  const reach = -(counted ? (side / 2 + token.padding) * grown : side / 2);
+  const own = counted ? token.count[size] : token.size[size];
+  // Büyük yazıda satır rozeti uzatır. En de onunla büyür, tek haneli rozet yuvarlak kalır.
+  const side = Math.max(own, counted ? line : 0) + 2 * gap;
+  const reach = -(counted ? (own / 2 + gap + token.padding) * grown : side / 2);
   // Rozet giderken son sayı durur, "0" yazılmaz.
   const [seen, setSeen] = useState(count);
   if (count && count !== seen) setSeen(count);

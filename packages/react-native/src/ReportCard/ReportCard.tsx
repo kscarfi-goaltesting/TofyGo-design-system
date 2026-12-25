@@ -48,7 +48,7 @@ export function ReportCard({ title, summary, children, nextStep, action, loading
             ) : empty ? (
               <EmptyState icon={ChartIcon} title={empty} />
             ) : (
-              children
+              children && <Animated.View style={[{ gap: token.gap }, loaded]}>{children}</Animated.View>
             )}
             {loading ? (
               // Her kart yapılacak işle biter: onun da yeri baştan ayrılır.

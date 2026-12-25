@@ -1,6 +1,6 @@
 import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 import { fireEvent } from '@testing-library/react-native';
-import { cityNames } from '@ds/art';
+import { cityNames, type CityName } from '@ds/art';
 import { render } from '../../test/render.tsx';
 import { Stamp } from './Stamp.tsx';
 
@@ -28,6 +28,17 @@ describe('Stamp', () => {
       expect(Math.abs(angle)).toBeGreaterThanOrEqual(4);
       expect(Math.abs(angle)).toBeLessThanOrEqual(9);
     }
+  });
+
+  it('markanın çizmediği yerin damgasında adı yazar; altında boş yer kalmaz', async () => {
+    const { getByRole, toJSON, update } = await render(<Stamp city={'new-carthage' as CityName} />);
+    expect(getByRole('img', { name: 'New Carthage stamp' })).toBeOnTheScreen();
+    const words = () => [...JSON.stringify(toJSON()).matchAll(/"content":"([^"]+)"/g)].map(([, text]) => text);
+    expect(words()).toEqual(['New', 'Carthage']);
+    await update(<Stamp city={'new-carthage' as CityName} state="empty" />);
+    expect(JSON.stringify(toJSON())).toContain('strokeDasharray');
+    await update(<Stamp city={'new-carthage' as CityName} />);
+    expect(JSON.stringify(toJSON())).not.toContain('strokeDasharray');
   });
 
   it('basınca ses ve titreşim ister, şehri duyurur; dokunuş keser', async () => {

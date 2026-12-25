@@ -48,9 +48,11 @@ describe('DateRangePicker', () => {
       { label: 'Last week', value: { start: '2026-12-14', end: '2026-12-20' } },
       { label: 'First term', value: { start: '2026-09-14', end: '2027-01-15' } },
     ];
-    const { getByRole, getByText, queryByText } = await render(picker({ onChange, presets, min: '2026-12-01' }), adult);
+    const { getByRole, getByLabelText, getByText, queryByText } = await render(picker({ onChange, presets, min: '2026-12-01' }), adult);
     await user.press(getByRole('combobox'));
     expect(getByRole('button', { name: 'First term', ...hidden })).toBeDisabled();
+    // Kaydırma yoktur: sığmayan alt satıra iner.
+    expect(StyleSheet.flatten(getByLabelText('Quick picks', hidden).props.style).flexWrap).toBe('wrap');
     await user.press(getByRole('button', { name: 'Last week', ...hidden }));
     expect(onChange.mock.calls).toEqual([[{ start: '2026-12-14', end: '2026-12-20' }]]);
     await waitFor(() => expect(queryByText('December 2026', hidden)).toBeNull());

@@ -68,6 +68,21 @@
       "$type": "color",
       "$description": "Basınca açılan mürekkep halkası",
       "$value": "{icon.reward}"
+    },
+    "plain": {
+      "$type": "color",
+      "$description": "Markanın çizmediği yerin damgası",
+      "$value": "{fill.primary.default}"
+    },
+    "on-plain": {
+      "$type": "color",
+      "$description": "O damganın üstündeki ad ve ince çerçeve",
+      "$value": "{text.on-primary}"
+    },
+    "frame": {
+      "$type": "number",
+      "$description": "İnce çerçevenin kalınlığı, 400 birimlik damga kutusunda",
+      "$value": 8
     }
   }
 }

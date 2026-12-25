@@ -1,4 +1,4 @@
-import { use, useEffect, useId, useRef, useState } from 'react';
+import { use, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Keyboard, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type ScrollViewInstance, type TextInputInstance } from 'react-native';
 import { ComboboxTexts, firstRows, SearchFieldTexts, searchItems, useControllableState, useLoadingDelay, useMessages, useMoment, type ChoiceOption, type ComboboxProps as CoreComboboxProps } from '@ds/core';
 import { CloseCircleIcon } from '@ds/icons';
@@ -38,7 +38,17 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
     moment('tap');
     setOpen(true);
   };
-  const clear = chosen !== null && !disabled && !field.readOnly && <FieldAction icon={CloseCircleIcon} at="middle" label={messages.clear} size={size} onPress={() => setChosen(null)} />;
+  // Temizleme butonu basılınca kalkar: okuyucunun imleci alana geçer ve boşalan değeri okur.
+  const cleared = useRef(false);
+  useLayoutEffect(() => {
+    if (cleared.current && chosen === null) moveFocus(control.current);
+    cleared.current = false;
+  }, [chosen]);
+  const wipe = () => {
+    cleared.current = true;
+    setChosen(null);
+  };
+  const clear = chosen !== null && !disabled && !field.readOnly && <FieldAction icon={CloseCircleIcon} at="middle" label={messages.clear} size={size} onPress={wipe} />;
   return (
     <FieldShell {...field} style={style}>
       <OptionField

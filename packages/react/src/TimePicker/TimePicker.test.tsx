@@ -47,9 +47,12 @@ describe('TimePicker', () => {
     await userEvent.keyboard('{Enter}');
     const selected = page.getByRole('option', { selected: true });
     await expect.element(selected).toHaveFocus();
-    const list = page.getByRole('listbox', { name: 'Reminder' }).element().getBoundingClientRect();
-    const row = selected.element().getBoundingClientRect();
-    expect(Math.abs(row.top + row.height / 2 - (list.top + list.height / 2))).toBeLessThan(2);
+    const list = page.getByRole('listbox', { name: 'Reminder' }).element();
+    const row = selected.element() as HTMLElement;
+    expect(Math.abs(row.offsetTop + row.offsetHeight / 2 - list.scrollTop - list.clientHeight / 2)).toBeLessThanOrEqual(row.offsetHeight / 2);
+    // Üst kenarda satır tamdır, alttaki yarım kalır: listenin devam ettiği görünür.
+    expect(list.scrollTop % row.offsetHeight).toBe(0);
+    expect((list.clientHeight / row.offsetHeight) % 1).toBeCloseTo(0.5);
     await userEvent.keyboard('{ArrowDown}{Enter}');
     expect(onChange).toHaveBeenCalledExactlyOnceWith('19:00');
     expect(play).toHaveBeenLastCalledWith('select');

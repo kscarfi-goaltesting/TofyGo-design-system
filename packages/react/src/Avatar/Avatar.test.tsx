@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { CityName } from '@ds/art';
 import { avatarColors } from '@ds/core';
 import { SuitcaseIcon } from '@ds/icons';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -15,6 +16,12 @@ describe('Avatar', () => {
   it('baş harfi dilin kuralıyla büyütür', async () => {
     const screen = await render(<Avatar name="irem" />, { locale: 'tr' });
     await expect.element(screen.getByRole('img', { name: 'irem' })).toHaveTextContent('İ');
+  });
+
+  it('markanın çizmediği şehirde baş harf durur', async () => {
+    const screen = await render(<Avatar name="Deniz" city={'new-carthage' as CityName} testID="avatar" />);
+    expect(screen.getByTestId('avatar').element().querySelector('.ds-avatar__stamp')).toBeNull();
+    await expect.element(screen.getByRole('img', { name: 'Deniz' })).toHaveTextContent('D');
   });
 
   it('adı yanında yazıyorsa susar', async () => {
@@ -36,6 +43,23 @@ describe('Avatar', () => {
     // Kırpılan kutu büyük harfin boyundadır. Satır kutusu yazının boyundan yüksektir.
     expect(letter!.height).toBeLessThan(parseFloat(getComputedStyle(avatar).fontSize));
     expect(Math.abs(letter!.top + letter!.bottom - frame!.top - frame!.bottom)).toBeLessThan(1);
+  });
+
+  it('büyük yazıda harf büyür ama iç halkaya değmez, damganın boyu değişmez', async () => {
+    document.documentElement.style.fontSize = '200%';
+    try {
+      const screen = await render((['sm', 'md', 'lg'] as const).map((size) => <Avatar key={size} name="Mira" size={size} testID={size} />));
+      for (const [size, side, ring] of [['sm', 32, 0], ['md', 48, 5], ['lg', 80, 6]] as const) {
+        const avatar = screen.getByTestId(size).element();
+        const letter = avatar.querySelector('.ds-avatar__initial')!;
+        expect(avatar.getBoundingClientRect().width).toBe(side);
+        // Harfin enini kutusu verir. İki yanında halkadan sonra da boşluk kalır.
+        expect(letter.getBoundingClientRect().width).toBeLessThan(side - 2 * ring - 4);
+        expect(parseFloat(getComputedStyle(letter).fontSize)).toBeGreaterThan(parseFloat(getComputedStyle(avatar).fontSize) / 2);
+      }
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
   });
 
   it('damga gelince renk çekilir, damganın yerine nesne de konabilir', async () => {

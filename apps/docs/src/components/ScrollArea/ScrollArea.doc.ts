@@ -7,6 +7,7 @@ export default {
     { text: 'Bütün ekran kayacaksa: sayfanın kendisi kayar', use: 'SafeAreaScreen' },
     { text: 'Kartlar tek tek gezilecekse', use: 'Carousel' },
     { text: 'Uzun metin istenince açılacaksa', use: 'Collapsible' },
+    { text: 'Çocuk çipler arasından seçecekse: sığmayan alt satıra iner', use: 'Stack' },
   ],
   anatomy: {
     story: 'Default',
@@ -24,6 +25,7 @@ export default {
     { topic: 'Yükseklik', text: '200, 320 ya da 480 px. İçerik kısaysa alan da kısadır.' },
     { topic: 'Boş hâl', text: 'İçerik yoksa ya da sığıyorsa alan kaymaz. Çizgi ve Tab durağı da olmaz.' },
     { topic: 'Yana kayma', text: 'İçerik doğal genişliğinde durur, sayfa taşmaz.' },
+    { topic: 'Kenardaki satır', text: 'Seçili satırın zemini ve odak halkası alanın kenarında kesilmez. İçerik yine başlıkla aynı hizada başlar.' },
     { topic: 'Kaydırma çubuğu', text: 'Sistemin çubuğudur. Yeniden çizilmez, yalnızca rengi uyar.' },
     { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Yazılar alt satıra iner, alan uzamaz ve içi kayar.' },
     { topic: 'Uzun metin', text: 'Alanın içinde kayar. Devamı olduğunu kenardaki çizgi gösterir.' },

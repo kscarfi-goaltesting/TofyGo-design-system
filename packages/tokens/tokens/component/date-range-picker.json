@@ -11,8 +11,8 @@
     },
     "end-width": {
       "$type": "number",
-      "$value": 5.2,
-      "$description": "Elle yazılan bir ucun eni, yazı boyunun katı: “23.12.2026” sığar. İki uç yan yana sığmayınca ikincisi alt satıra iner"
+      "$value": 4.7,
+      "$description": "Elle yazılan bir ucun en az eni, yazı boyunun katı: “23.12.2026” kadardır, yazarken aradaki söz oynamaz"
     },
     "panel-padding": {
       "$type": "dimension",

@@ -33,7 +33,8 @@ describe('QuestionHeader', () => {
     const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 2 });
     const { getByRole, getByTestId, update } = await render(<QuestionHeader onListen={() => {}} testID="question">Where is the cat?</QuestionHeader>);
     expect(getByTestId('question')).toHaveStyle({ flexDirection: 'row-reverse', flexWrap: 'wrap-reverse' });
-    expect(getByRole('heading')).toHaveStyle({ width: 2 * getTokens().questionHeader.textWidth, flexGrow: 1, flexShrink: 1 });
+    // Yoga satırı ancak küçülmeyen genişliğe bakıp böler.
+    expect(getByRole('heading')).toHaveStyle({ width: 2 * getTokens().questionHeader.textWidth, maxWidth: '100%', flexGrow: 1, flexShrink: 0 });
     // Eni içindekinden gelen dizide sınır yazılmaz: başlık ona kadar daralırdı.
     await update(
       <Stack align="center">

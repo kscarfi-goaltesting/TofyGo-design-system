@@ -22,7 +22,7 @@ export const NotYet: Story = { args: { tone: 'not-yet', title: 'One word to go' 
 export const Danger: Story = { args: { tone: 'danger', title: 'The report was not sent', description: 'The connection stopped halfway.', action: { label: 'Send again', onPress: () => {} } }, parameters: { audience: 'adult' } };
 export const WithDescription: Story = { args: { title: 'Report saved', description: 'Find it on the page of Class 4B.' }, parameters: { audience: 'adult' } };
 /** İçindeki iş ekranda da vardır. Haber giderse yol kapanmaz. */
-export const WithAction: Story = { args: { tone: 'neutral', title: 'Class 4B deleted', action: { label: 'Bring it back', onPress: () => {} } }, parameters: { audience: 'adult' } };
+export const WithAction: Story = { args: { tone: 'neutral', title: 'Class 4B is archived', action: { label: 'Bring it back', onPress: () => {} } }, parameters: { audience: 'adult' } };
 export const CustomIcon: Story = { args: { tone: 'neutral', icon: BookmarkIcon, title: 'Word kept for later' } };
 
 function Try() {

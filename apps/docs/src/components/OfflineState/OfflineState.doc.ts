@@ -28,6 +28,7 @@ export default {
     { topic: 'Kitle', text: 'Çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur.' },
     { topic: 'Çizim', text: 'Web’de sayfa yüklenince, bağlantı varken iner. İnmeden bağlantı kesildiyse yerinde bir ikon durur.' },
     { topic: 'Dar kap', text: 'Kabı doldurur. `full` boyda buton altta, başparmağın yanındadır.' },
+    { topic: 'Yatay telefon', text: '`full` boyda ekran 480 pikselden kısaysa çizim cümlenin yanına geçer. Buton ilk ekranda kalır.' },
     { topic: 'Uzun metin', text: 'Başlık ve açıklama alt satıra iner, alan içeriğiyle uzar.' },
     { topic: 'Boş hâl', text: 'Yoktur: bağlantı varsa bileşen çizilmez. Başlık verilmezse hazır cümlesi yazar.' },
     { topic: 'Hata hâli', text: 'Bileşenin işi budur. Yeniden denemek yine olmazsa aynı ekran sessizce kalır.' },

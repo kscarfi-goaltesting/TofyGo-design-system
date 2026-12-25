@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { filterBarSizes, type FilterValue } from '@ds/core';
-import { FilterBar, List, ListItem, OverlayPreview, Stack, Surface, Text } from '@ds/ui';
+import { Card, FilterBar, List, ListItem, OverlayPreview, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 import { byClass, bySkill, byWeek, chosen, filters } from './filters.ts';
 
@@ -60,7 +60,7 @@ export const OnReports: Story = {
   },
 };
 
-/** İki boy, seçimsiz ve seçimli; uzun ad kısalır, sayı görünür kalır. */
+/** İki boy, seçimsiz ve seçimli. Kartın içinde uzun ad kısalır, sayı görünür kalır. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="lg" align="stretch">
@@ -70,7 +70,7 @@ export const Overview: Story = {
           <FilterBar label={`Filter chosen reports, ${size}`} size={size} filters={filters} defaultValue={chosen} result="4 reports" />
         </Stack>
       ))}
-      <Surface padding="md">
+      <Card>
         <FilterBar
           label="Filter students"
           filters={[
@@ -87,7 +87,7 @@ export const Overview: Story = {
           ]}
           defaultValue={{ school: ['one', 'two'] }}
         />
-      </Surface>
+      </Card>
     </Stack>
   ),
 };

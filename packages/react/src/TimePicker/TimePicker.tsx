@@ -48,11 +48,12 @@ function Times({ label, value, onChange, times, size }: TimesProps) {
     const box = list.current;
     const row = box?.children[middle];
     if (!box || !(row instanceof HTMLElement)) return;
-    box.scrollTop = row.offsetTop - (box.clientHeight - row.offsetHeight) / 2;
+    // Üstten tam satırla başlar, alttaki satır yarım kalır: liste 20:00'de bitmiş görünmesin.
+    box.scrollTop = row.offsetTop - Math.round((box.clientHeight / row.offsetHeight - 1) / 2) * row.offsetHeight;
     if (!preview) row.focus({ preventScroll: true });
   }, [middle, preview]);
   return (
-    <div ref={list} role="listbox" aria-label={label} className="ds-options ds-time-picker__list" onKeyDown={roving.onKeyDown}>
+    <div ref={list} role="listbox" aria-label={label} className="ds-options ds-time-picker__list" data-size={optionSizes[size]} onKeyDown={roving.onKeyDown}>
       {times.map((time, index) => (
         <Time key={time} time={time} size={optionSizes[size]} selected={time === value} onPress={() => onChange(time)} {...roving.item(index)} />
       ))}

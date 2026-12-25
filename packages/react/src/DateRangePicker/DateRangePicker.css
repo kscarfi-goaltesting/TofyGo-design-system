@@ -28,11 +28,15 @@
   flex-grow: 1;
 }
 
-/* Boşken yazılacak biçim de sığsın diye giriş biraz geniştir. Yazıya göre daralabilen tarayıcıda aradaki söz tarihin hemen yanında durur. */
+/* Giriş bir tarihin, boşken biçim örneğinin enindedir. Yazıya göre daralabilen tarayıcıda aradaki söz tarihin hemen yanında durur. */
 .ds-date-range-picker__end > .ds-field__control {
   flex: 0 1 auto;
   align-self: stretch;
-  inline-size: calc(1.25em * var(--ds-date-range-picker-end-width)); /* token-dışı: yazının boyuyla büyür, katı token'dandır */
+  inline-size: calc(1.1em * var(--ds-date-range-picker-end-width)); /* token-dışı: yazının boyuyla büyür, katı token'dandır */
+}
+
+.ds-date-range-picker__end > .ds-field__control:where(:placeholder-shown) {
+  inline-size: calc(1.35em * var(--ds-date-range-picker-end-width)); /* token-dışı: yazının boyuyla büyür, katı token'dandır */
 }
 
 @supports (field-sizing: content) {
@@ -41,23 +45,29 @@
     inline-size: auto;
     min-inline-size: calc(1em * var(--ds-date-range-picker-end-width)); /* token-dışı: yazının boyuyla büyür, katı token'dandır */
   }
-
-  /* Boş son uç satırda kalan yere sığar: örneğin tamamı ilk uçta yazar, kutu dolunca boyu değişmez. */
-  .ds-date-range-picker__end:last-child > .ds-field__control:placeholder-shown {
-    field-sizing: fixed;
-    inline-size: 4em; /* token-dışı: yazının boyuyla büyür, bir tarihten dardır */
-    min-inline-size: 0;
-  }
 }
 
 .ds-date-range-picker__end > .ds-field__control:last-child {
   flex-grow: 1;
 }
 
-/* Dar kutuda sondaki söz ("… ile … arası") düşer: iki uç boşken de doluyken de tek satırda kalır. */
+/*
+ * Dar kutuda sondaki söz ("… ile … arası") düşer. Boş son uç satırda kalan yere sığar: örneğin tamamı ilk uçta yazar.
+ * Böylece kutu boşken de doluyken de tek satırdır.
+ */
 @container ds-ends (max-width: 16em) { /* token-dışı: iki tarihle iki sözün eni, yazının boyuyla büyür */
   .ds-date-range-picker__end:last-child > span {
     display: none;
+  }
+
+  .ds-date-range-picker__end:last-child > .ds-field__control {
+    flex-grow: 1;
+  }
+
+  .ds-date-range-picker__end:last-child > .ds-field__control:placeholder-shown {
+    field-sizing: fixed;
+    inline-size: 4em; /* token-dışı: yazının boyuyla büyür, bir tarihten dardır */
+    min-inline-size: 0;
   }
 }
 
@@ -123,8 +133,7 @@
 }
 
 .ds-date-range-picker__body:where([data-presets='column']) > .ds-date-range-picker__presets {
-  flex-direction: column;
-  flex-wrap: nowrap;
+  flex-flow: column nowrap;
 }
 
 .ds-date-range-picker__calendar {

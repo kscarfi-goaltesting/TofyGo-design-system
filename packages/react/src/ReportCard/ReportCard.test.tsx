@@ -35,10 +35,14 @@ describe('ReportCard', () => {
     const card = (loading: boolean) => <ReportCard title="Class 4B" nextStep={next} action={loading ? <Button>Open lesson</Button> : undefined} loading={loading} />;
     const screen = await render(card(true), { audience: 'adult' });
     const boxes = () => [...screen.container.querySelectorAll('.ds-report-card__next')];
+    const lines = () => [...screen.container.querySelectorAll('.ds-skeleton')].map((line) => line.getBoundingClientRect().top).sort((a, b) => a - b);
     const waiting = boxes()[0]!.getBoundingClientRect().height;
+    const places = lines();
     expect(boxes().map((box) => box.textContent)).toEqual(['']);
     expect(screen.getByRole('button').query()).toBeNull();
     await screen.update(card(false));
+    // Yer tutucu olduğu yerde solar: çizgileri kutusunda kalır. Görüntünün yeri tam piksele yuvarlanır.
+    expect(Math.max(...lines().map((top, index) => Math.abs(top - places[index]!)))).toBeLessThanOrEqual(1);
     await expect.element(screen.getByText(next)).toBeVisible();
     // Yer tutucu solunca tek kutu kalır.
     await expect.poll(() => boxes().length).toBe(1);

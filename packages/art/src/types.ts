@@ -12,7 +12,8 @@ import type {
   wordNames,
 } from '../generated/index.js';
 
-export type CityName = (typeof cityNames)[number];
+/** Hiç şehir çizmeyen markada her ad yazılabilir. */
+export type CityName = [(typeof cityNames)[number]] extends [never] ? string : (typeof cityNames)[number];
 export type SceneName = (typeof sceneNames)[number];
 export type WordName = (typeof wordNames)[number];
 export type LogoName = (typeof logoNames)[number];

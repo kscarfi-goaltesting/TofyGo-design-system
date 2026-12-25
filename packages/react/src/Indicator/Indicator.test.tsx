@@ -47,6 +47,20 @@ describe('Indicator', () => {
     await expect.element(getByText('New messages: 12')).toBeInTheDocument();
   });
 
+  it('büyük yazıda da tek haneli rozet yuvarlaktır', async () => {
+    document.documentElement.style.fontSize = '200%';
+    try {
+      const { container } = await render(indicatorSizes.map((size) => <Indicator key={size} label="New messages" count={3} size={size} />), { audience: 'adult' });
+      for (const dot of container.querySelectorAll('.ds-indicator__dot')) {
+        const { width, height } = dot.getBoundingClientRect();
+        expect(height).toBeGreaterThan(30);
+        expect(Math.abs(width - height)).toBeLessThan(1);
+      }
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
   it('sayı sıfıra inince rozet son sayısıyla gider, "0" yazılmaz', async () => {
     const { container, update, getByText } = await render(<Indicator label="New messages" count={2} />, { audience: 'adult' });
     await update(<Indicator label="New messages" count={0} />);

@@ -36,12 +36,6 @@
   --_text: var(--ds-button-accent-text);
 }
 
-.ds-icon-button:where([data-variant='danger']) {
-  --_fill: var(--ds-button-danger-fill);
-  --_pressed: var(--ds-button-danger-pressed);
-  --_text: var(--ds-button-danger-text);
-}
-
 .ds-icon-button:where([data-size='xs']) {
   --_height: var(--ds-button-height-xs);
   --_radius: var(--ds-button-radius-xs);

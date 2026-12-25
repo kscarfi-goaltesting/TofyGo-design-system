@@ -1,4 +1,4 @@
-import { Card, Heading, ScrollArea, Stack, Text } from '@ds/ui';
+import { Card, Heading, List, ListItem, ScrollArea, Stack } from '@ds/ui';
 
 const words = ['apple', 'backpack', 'bicycle', 'bottle', 'bread', 'bridge', 'camera', 'clock', 'flower', 'key', 'map', 'orange'];
 
@@ -8,13 +8,11 @@ export default function Example() {
       <Stack gap="sm">
         <Heading level={3}>Words</Heading>
         <ScrollArea label="Words" maxHeight="sm">
-          <Stack gap="xs">
+          <List>
             {words.map((word) => (
-              <Text key={word} size="label">
-                {word}
-              </Text>
+              <ListItem key={word} size="md" title={word} />
             ))}
-          </Stack>
+          </List>
         </ScrollArea>
       </Stack>
     </Card>

@@ -63,6 +63,23 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* Markanın çizmediği yer: dolu biçim, ince çerçeve ve ad. */
+.ds-stamp__print:where([data-plain]) {
+  fill: var(--ds-stamp-plain);
+}
+
+.ds-stamp__print:where([data-plain]) path + path {
+  fill: none;
+  stroke: var(--ds-stamp-on-plain);
+  stroke-width: var(--ds-stamp-frame);
+}
+
+.ds-stamp__print:where([data-plain]) text {
+  fill: var(--ds-stamp-on-plain);
+  font: var(--ds-type-title-narrow);
+  text-anchor: middle;
+}
+
 .ds-stamp__ring {
   z-index: -1;
   overflow: visible;

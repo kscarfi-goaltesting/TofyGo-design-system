@@ -133,7 +133,7 @@ const Panel = memo(
             </PlayerContext>
           )}
           {/* Sınır yazıyla birlikte büyür: büyük yazıda cümle kelime kelime inmez, karakterin altına geçer. */}
-          <View style={[styles.text, { width: token.textWidth * textScale(t.type.card.narrow.fontSize, window.fontScale) }]}>
+          <View style={[styles.text, !wide && styles.whole, { width: token.textWidth * textScale(t.type.card.narrow.fontSize, window.fontScale) }]}>
             {/* İkon yazının ilk satırıyla ortalanır. */}
             <View style={[styles.title, { gap: t.space.xs, minHeight: t.size.icon.md, paddingTop: Math.max(0, (t.size.icon.md - t.type.card.narrow.lineHeight * textScale(t.type.card.narrow.lineHeight, window.fontScale)) / 2) }]}>
               <BesideLine type={t.type.card.narrow}>
@@ -167,6 +167,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', alignSelf: 'center', width: '100%' },
   wrap: { flexWrap: 'wrap' },
   text: { flexGrow: 1, flexShrink: 1, maxWidth: '100%' },
+  // Küçülebilen sütunun enini Yoga satırı bölerken sıfır sayar, cümle alta inmez.
+  whole: { flexShrink: 0 },
   title: { flexDirection: 'row', alignItems: 'flex-start' },
   sentences: { flexDirection: 'row', flexWrap: 'wrap', flexShrink: 1 },
   sentence: { flexShrink: 1 },

@@ -9,9 +9,14 @@
 
 .ds-time-picker__list {
   position: relative;
-  max-block-size: var(--ds-time-picker-list-height);
+  max-block-size: calc(var(--ds-time-picker-list-rows) * max(var(--_row), var(--ds-size-touch)));
   overflow: hidden auto;
   overscroll-behavior: contain;
+  --_row: var(--ds-option-height-md);
+}
+
+.ds-time-picker__list:where([data-size='lg']) {
+  --_row: var(--ds-option-height-lg);
 }
 
 /* Esneyen dizide satırlar ezilmesin: liste kayar. */

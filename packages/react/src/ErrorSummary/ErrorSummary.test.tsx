@@ -48,6 +48,21 @@ describe('ErrorSummary', () => {
     expect(box.getBoundingClientRect().bottom - row.getBoundingClientRect().bottom).toBeCloseTo(outside, 0);
   });
 
+  it('cümle her satırda adın altındadır: kısa ve uzun satır aynı düzende okunur', async () => {
+    const long = { name: 'mail', label: 'Second teacher', message: 'Add the part after the sign, then send the invitation once more to the same address.' };
+    const { container } = await render(
+      <div style={{ inlineSize: 320 }}>
+        <ErrorSummary errors={[errors[0]!, long]} onSelect={() => {}} />
+      </div>,
+      adult,
+    );
+    const rows = [...container.querySelectorAll('.ds-error-summary__words')].map((words) => [...words.children].map((part) => part.getBoundingClientRect()) as [DOMRect, DOMRect]);
+    for (const [name, message] of rows) {
+      expect(message.top).toBeGreaterThanOrEqual(name.bottom);
+      expect(message.left).toBe(name.left);
+    }
+  });
+
   it('dar kapta ve uzun kelimede taşmaz', async () => {
     const { container } = await render(
       <div style={{ inlineSize: 200 }}>

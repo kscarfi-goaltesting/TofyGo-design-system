@@ -17,7 +17,6 @@ export function IconButton({ icon, label, onPress, variant = 'quiet', size: own,
   const disabled = useDisabled(off);
   const size = useGroupSize(own);
   useAdultOnly('xs', size === 'xs');
-  useAdultOnly('danger', variant === 'danger');
   const messages = useMessages(commonTexts);
   const t = useTokens();
   const key = size ?? 'default';

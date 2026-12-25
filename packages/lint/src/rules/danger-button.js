@@ -50,11 +50,12 @@ export default {
         const tag = tagOf(node);
         const red = buttons.test(tag) && written(node, 'variant') === 'danger';
         if ((!red && tag !== 'AlertDialog' && !(tag === 'Link' && written(node, 'tone') === 'danger')) || inCounterExample(node, counterExamples)) return;
-        const words = tag === 'AlertDialog' ? wordsOf(node, 'confirmLabel') : tag === 'IconButton' ? wordsOf(node, 'label') : childWords(node);
+        if (tag === 'IconButton') return say(node, 'A red icon does not say what goes away. Use a Button with words, or put the action in a menu with tone="danger".');
+        const words = tag === 'AlertDialog' ? wordsOf(node, 'confirmLabel') : childWords(node);
         const empty = words.find((text) => text && bare.test(text));
         if (empty) say(node, `"${empty}" does not say what ${tag === 'AlertDialog' ? 'happens' : 'goes away'}. Name it: "Delete class 4B".`);
         if (!red) return;
-        if (tag === 'Button' && !attribute(node, 'icon')) say(node, 'Red alone says nothing. Show an icon beside the words, such as icon={TrashIcon}.');
+        if (!attribute(node, 'icon')) say(node, 'Red alone says nothing. Show an icon beside the words, such as icon={TrashIcon}.');
         let screen = node;
         for (let parent = node.parent; parent; parent = parent.parent) {
           if (parent.type === 'JSXElement' || parent.type === 'JSXFragment') screen = parent;

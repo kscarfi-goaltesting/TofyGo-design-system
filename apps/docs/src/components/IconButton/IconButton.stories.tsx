@@ -1,5 +1,5 @@
 import { buttonVariants, controlSizes } from '@ds/core';
-import { ArrowLeftIcon, BookBookmarkIcon, BookmarkIcon, CloseIcon, ListenIcon, TrashIcon } from '@ds/icons';
+import { ArrowLeftIcon, BookBookmarkIcon, BookmarkIcon, CloseIcon, ListenIcon } from '@ds/icons';
 import { IconButton, Stack } from '@ds/ui';
 import { useState } from 'react';
 import { AdultOnly } from '../../adult-only.tsx';
@@ -51,10 +51,7 @@ export const Overview: Story = {
         <IconButton icon={CloseIcon} label="Disabled" disabled />
       </Stack>
       <AdultOnly>
-        <Stack direction="horizontal" gap="md" wrap>
-          <IconButton icon={TrashIcon} label="danger" variant="danger" />
-          <IconButton icon={ArrowLeftIcon} label="xs" size="xs" variant="secondary" />
-        </Stack>
+        <IconButton icon={ArrowLeftIcon} label="xs" size="xs" variant="secondary" />
       </AdultOnly>
     </Stack>
   ),

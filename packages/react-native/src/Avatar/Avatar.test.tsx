@@ -1,3 +1,4 @@
+import { Dimensions, StyleSheet, type TextStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Avatar } from './Avatar.tsx';
 
@@ -29,6 +30,14 @@ describe('Avatar', () => {
     const screen = await render(<Avatar name="Mira" city="istanbul" />);
     expect(images(screen)).toHaveLength(1);
     expect(screen.queryByText('M')).toBeNull();
+  });
+
+  it('büyük yazıda harf büyür ama iç halkaya değmeden durur', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 2 });
+    const screen = await render(<Avatar name="Mira" size="lg" />);
+    // Telefon yazıyı iki katına çıkarır: 24 px yazılan harf ekranda 48 px durur.
+    expect((StyleSheet.flatten(screen.getByText('M').props.style) as TextStyle).fontSize).toBe(24);
+    window.mockRestore();
   });
 
   it('boylar 32, 48 ve 80', async () => {

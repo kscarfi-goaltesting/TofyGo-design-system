@@ -4,6 +4,7 @@ import { fireEvent } from '@testing-library/react-native';
 import { resetWarnings } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
+import { Form } from '../Form/Form.tsx';
 import { ErrorSummary } from './ErrorSummary.tsx';
 
 const adult = { audience: 'adult' } as const;
@@ -54,6 +55,20 @@ describe('ErrorSummary', () => {
     const row = flat(getByRole('button', { name: /Pick a level/ }));
     expect(row.minHeight).toBe(size.touch);
     expect(row.borderRadius).toBe(Math.max(0, errorSummary.radius - errorSummary.padding + errorSummary.bleed));
+  });
+
+  it('cümle her satırda adın altındadır; formda kutu alanlar kadar geniştir', async () => {
+    const list = <ErrorSummary errors={errors} testID="list" />;
+    const { getByText, getByTestId, update } = await render(list, adult);
+    expect(getByText('Write a name.').parent).toBe(getByText('Class name').parent);
+    expect(flat(getByText('Class name').parent!).flexDirection).toBeUndefined();
+    expect(flat(getByTestId('list')).maxWidth).toBe(errorSummary.maxWidth);
+    await update(
+      <Form label="New class" onSubmit={() => {}}>
+        {list}
+      </Form>,
+    );
+    expect(flat(getByTestId('list')).maxWidth).toBeUndefined();
   });
 
   it('çocuk ekranında geliştiriciyi uyarır', async () => {

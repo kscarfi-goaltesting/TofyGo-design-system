@@ -27,7 +27,7 @@
     "max-width": {
       "$type": "dimension",
       "$value": "{size.content.default}",
-      "$description": "Geniş ekranda okuma sütununu aşmaz"
+      "$description": "Tek başınayken okuma sütununu aşmaz. Formda alanlar kadar geniştir"
     },
     "pressed": {
       "$type": "color",

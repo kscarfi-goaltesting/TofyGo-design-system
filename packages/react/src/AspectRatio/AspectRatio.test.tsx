@@ -2,6 +2,8 @@ import { imageRatios } from '@ds/core';
 import { describe, expect, it } from 'vitest';
 import { render } from '../../test/render.tsx';
 import { Card } from '../Card/Card.tsx';
+import { Grid } from '../Grid/Grid.tsx';
+import { Stack } from '../Stack/Stack.tsx';
 import { Text } from '../Text/Text.tsx';
 import { AspectRatio } from './AspectRatio.tsx';
 
@@ -18,6 +20,26 @@ describe('AspectRatio', () => {
   it('içindeki parça kabı doldurur', async () => {
     const { getByTestId } = await render(<AspectRatio testID="box"><Card testID="card">Go</Card></AspectRatio>);
     expect(getByTestId('card').element().getBoundingClientRect().height).toBeCloseTo(getByTestId('box').element().getBoundingClientRect().height, 0);
+  });
+
+  it('komşusu uzunken de oranını korur', async () => {
+    const tall = <div style={{ height: 600 }} />;
+    const { getByTestId } = await render(
+      <div style={{ width: 400 }}>
+        <Grid itemWidth="sm">
+          <AspectRatio ratio="16:9" testID="in-grid"><Card>Go</Card></AspectRatio>
+          {tall}
+        </Grid>
+        <Stack direction="horizontal" align="stretch">
+          <AspectRatio ratio="16:9" testID="in-row"><Card>Go</Card></AspectRatio>
+          {tall}
+        </Stack>
+      </div>,
+    );
+    for (const place of ['in-grid', 'in-row']) {
+      const { width, height } = getByTestId(place).element().getBoundingClientRect();
+      expect(width / height).toBeCloseTo(16 / 9, 1);
+    }
   });
 
   it('uzun yazı kesilmez, kap uzar', async () => {

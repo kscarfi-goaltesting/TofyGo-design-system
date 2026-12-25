@@ -1,6 +1,7 @@
 import { textSizes } from '@ds/core';
 import { describe, expect, it } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Heading } from '../Heading/Heading.tsx';
 import { Text } from './Text.tsx';
 
 const style = (element: Element) => getComputedStyle(element);
@@ -78,5 +79,17 @@ describe('Text', () => {
     expect([part!.fontSize, part!.lineHeight, part!.fontWeight]).toEqual([sentence!.fontSize, sentence!.lineHeight, sentence!.fontWeight]);
     expect([strong!.fontSize, strong!.lineHeight]).toEqual([sentence!.fontSize, sentence!.lineHeight]);
     expect(Number(strong!.fontWeight)).toBeGreaterThanOrEqual(700);
+  });
+
+  it('başlığın içindeki parça başlığın yazısında kalır', async () => {
+    const { getByRole, getByTestId } = await render(
+      <Heading level={1}>
+        Where to{' '}
+        <Text as="span" strong testID="part">
+          today?
+        </Text>
+      </Heading>,
+    );
+    expect(style(getByTestId('part').element()).font).toBe(style(getByRole('heading').element()).font);
   });
 });

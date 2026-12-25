@@ -11,18 +11,15 @@
     "list-width": {
       "$type": "dimension",
       "$value": {
-        "value": 200,
+        "value": 240,
         "unit": "px"
       },
-      "$description": "Geniş pencerede açılan listenin genişliği"
+      "$description": "Geniş pencerede açılan listenin genişliği: alanınkiyle aynıdır"
     },
-    "list-height": {
-      "$type": "dimension",
-      "$value": {
-        "value": 320,
-        "unit": "px"
-      },
-      "$description": "Son satır yarım görünür: liste devam ediyor"
+    "list-rows": {
+      "$type": "number",
+      "$value": 6.5,
+      "$description": "Listede bir arada görünen satır sayısı. Sonuncusu yarımdır: liste devam ediyor"
     }
   }
 }

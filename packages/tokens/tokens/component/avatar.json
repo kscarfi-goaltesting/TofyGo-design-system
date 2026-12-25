@@ -67,6 +67,28 @@
         "$value": "{type.word}"
       }
     },
+    "initial-most": {
+      "$type": "dimension",
+      "$description": "Büyük yazı ayarında baş harfin duracağı boy. Damganın boyu sabittir, harf bundan büyürse halkaya biner",
+      "sm": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      }
+    },
     "gap": {
       "$type": "dimension",
       "$description": "Gruptaki iki işaretin arası",

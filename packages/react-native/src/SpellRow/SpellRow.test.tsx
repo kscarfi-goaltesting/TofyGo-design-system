@@ -52,9 +52,9 @@ describe('SpellRow', () => {
     for (const [motion, wait] of [['auto', timing.answerColor], ['reduce', 0]] as const) {
       const { getByRole, play, unmount } = await render(<SpellRow word="cat" letters={letters} />, { motion });
       for (const letter of 'cta') await user.press(getByRole('button', { name: `Letter ${letter}` }));
-      if (wait) expect(play).not.toHaveBeenCalledWith('not-yet');
+      if (wait) expect(play.mock.lastCall?.[0]).not.toBe('not-yet');
       await act(() => jest.advanceTimersByTime(wait));
-      expect(play).toHaveBeenLastCalledWith('not-yet');
+      expect(play.mock.lastCall?.[0]).toBe('not-yet');
       await unmount();
     }
   });

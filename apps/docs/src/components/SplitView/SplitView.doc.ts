@@ -25,7 +25,7 @@ export default {
     { topic: 'Geri dönünce', text: 'Liste bıraktığı yerdedir. Web’de odak son basılan satıra döner.' },
     { topic: 'Android', text: 'Telefonun geri tuşu da ayrıntıdan listeye döner.' },
     { topic: 'Boş hâl', text: 'Hiçbir kayıt seçilmediyse ayrıntıya bir `EmptyState` konur.' },
-    { topic: 'Uzun metin', text: 'Liste ve ayrıntı ayrı ayrı kayar. Uzun ayrıntı listeyi yerinden oynatmaz.' },
+    { topic: 'Uzun metin', text: 'Yazı alt satıra iner, sütun uzar. İki sütun sayfayla birlikte kayar, kendi kaydırma çubukları yoktur.' },
     { topic: 'Hata hâli', text: 'Kendi hata hâli yoktur. Yüklenemeyen kaydın yerine ayrıntıya `Alert` konur, liste kullanılır kalır.' },
   ],
   motion: {

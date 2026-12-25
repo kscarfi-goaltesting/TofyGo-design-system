@@ -100,7 +100,8 @@
     },
     "$type": "color",
     "fill": {
-      "$value": "{fill.primary.subtlest}"
+      "$value": "{surface.raised}",
+      "$description": "Öbür alanların zemini: soluk zemin formda kapalı ya da salt okunur demektir"
     },
     "border": {
       "$value": "{border.placeholder}",
@@ -112,14 +113,18 @@
     "disabled-border": {
       "$value": "{border.disabled}"
     },
+    "disabled-fill": {
+      "$value": "{fill.disabled}"
+    },
     "disabled-text": {
       "$value": "{text.disabled}"
     },
     "pressed": {
-      "$value": "{fill.primary.subtle}"
+      "$value": "{fill.neutral.default}",
+      "$description": "İçindeki butonun zemininden açık: üstüne gelince buton kaybolmaz"
     },
     "place-fill": {
-      "$value": "{surface.default}"
+      "$value": "{surface.sunken}"
     },
     "choose-fill": {
       "$value": "{fill.secondary.default}"

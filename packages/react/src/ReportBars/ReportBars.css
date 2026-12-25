@@ -135,6 +135,11 @@
   .ds-report-bars__cell {
     grid-column: 2 / -1;
   }
+
+  /* İzler çubukların başladığı hizadadır: sayıya olan dar aralık adla aralarına geçmez. */
+  .ds-report-bars__prints {
+    margin-inline-start: calc(var(--ds-report-bars-space) - var(--_space));
+  }
 }
 
 @keyframes ds-report-bars-grow {

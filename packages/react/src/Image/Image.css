@@ -89,9 +89,10 @@
   overflow: hidden;
 }
 
+/* Sistem zemini siler: yer çizgiyle görünür. Çizgi zeminin üstündedir, çerçevede dursa zemin onu örterdi. */
 @media (forced-colors: active) {
-  .ds-image:where([data-state='empty']) {
-    outline: var(--ds-line-width-control) solid CanvasText;
-    outline-offset: calc(-1 * var(--ds-line-width-control));
+  .ds-image::before {
+    border: var(--ds-line-width-control) solid CanvasText;
+    border-radius: inherit;
   }
 }

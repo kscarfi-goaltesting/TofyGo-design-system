@@ -16,6 +16,10 @@ const typeOf = (t: Tokens, size: TextSize, strong: boolean | undefined): TypeSty
   return t.type[size];
 };
 
+/** Çevresi zaten kalınsa vurgu bir şey değiştirmez: başlığın içindeki parça başlığın yazısında kalır. */
+const partOf = (t: Tokens, around: TypeStyle, strong: boolean | undefined): TypeStyle =>
+  strong && around.fontFamily === t.type.body.fontFamily ? { ...around, fontFamily: t.type.bodyStrong.fontFamily } : around;
+
 interface WordProps extends Omit<NativeTextProps, 'style'>, NativeProps<TextStyle> {
   children: ReactNode;
   type: TypeStyle;
@@ -38,8 +42,7 @@ export function Text({ children, size = 'body', strong, tone = 'default', align 
   const rowItem = useRowItem();
   // Cümlenin içindeki parça boyunu çevresinden alır: sorudaki vurgu soru boyunda kalır.
   const around = use(InTextContext);
-  const own = typeOf(t, size, strong);
-  const type = !around || size !== 'body' ? own : strong ? { ...own, fontSize: around.fontSize, lineHeight: around.lineHeight } : around;
+  const type = around && size === 'body' ? partOf(t, around, strong) : typeOf(t, size, strong);
   const styleOf = (shown: TypeStyle): StyleProp<TextStyle> => [
     rowItem,
     shown,

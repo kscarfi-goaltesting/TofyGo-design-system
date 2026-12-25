@@ -32,7 +32,7 @@ export default {
     dont: draw(send),
   },
   'undo-first': {
-    do: <Toast title="Class 4B is archived" action={{ label: 'Undo', onPress: none }} onClose={none} />,
+    do: <Toast title="Class 4B is archived" action={{ label: 'Bring it back', onPress: none }} onClose={none} />,
     dont: draw({ tone: 'default', title: 'Archive Class 4B?', description: 'You can bring it back later.', confirmLabel: 'Archive class', confirmIcon: ArchiveIcon, cancelLabel: 'Cancel' }),
   },
 } satisfies RuleExamples;

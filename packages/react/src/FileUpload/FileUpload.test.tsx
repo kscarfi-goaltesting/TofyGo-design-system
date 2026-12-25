@@ -77,26 +77,25 @@ describe('FileUpload', () => {
       </SafeAreaScreen>,
       adult,
     );
-    const zone = inputOf(container).parentElement!;
+    const input = inputOf(container);
+    const zone = input.parentElement!;
     const box = () => zone.getBoundingClientRect();
     const bar = page.getByTestId('bar').element().getBoundingClientRect().top;
-    const { outlineOffset, outlineWidth } = await focused();
+    await userEvent.tab();
+    const { outlineOffset, outlineWidth } = getComputedStyle(zone);
     const ring = parseFloat(outlineOffset) + parseFloat(outlineWidth);
-    // Tarayıcı kutuları kesirli çizer: yarım piksele kadar pay bırakılır.
-    window.scrollBy(0, box().bottom - bar - 40);
-    await focused();
-    await expect.poll(() => bar - box().bottom).toBeGreaterThan(ring - 0.5);
-    window.scrollBy(0, box().top + 40);
-    await focused();
-    await expect.poll(() => box().top).toBeGreaterThan(ring - 0.5);
+    for (const [hide, shown] of [
+      [() => box().bottom - bar - 40, () => bar - box().bottom],
+      [() => box().top + 40, () => box().top],
+    ] as const) {
+      input.blur();
+      window.scrollBy(0, hide());
+      input.focus();
+      // Tarayıcı kutuları kesirli çizer: yarım piksele kadar pay bırakılır.
+      await expect.poll(shown).toBeGreaterThan(ring - 0.5);
+    }
     window.scrollTo(0, 0);
     await page.viewport(414, 896);
-
-    async function focused() {
-      inputOf(container).blur();
-      await userEvent.tab();
-      return getComputedStyle(zone);
-    }
   });
 
   it('tek dosyalık alana iki dosya bırakılınca ilki alınır, sınır söylenir', async () => {

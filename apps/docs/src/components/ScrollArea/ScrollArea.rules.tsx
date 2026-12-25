@@ -1,14 +1,14 @@
-import { AnswerGroup, Card, ScrollArea, Stack, Text } from '@ds/ui';
+import type { ListItemSize } from '@ds/core';
+import { AnswerGroup, Card, List, ListItem, ScrollArea, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
-const words = (count: number) => (
-  <Stack gap="xs">
-    {['apple', 'bicycle', 'bottle', 'bread', 'camera', 'clock', 'key', 'map', 'orange'].slice(0, count).map((word) => (
-      <Text key={word} size="label">
-        {word}
-      </Text>
+/** `md` satırda alanın sonu dördüncü kelimenin ortasına, `lg` satırda tam iki satırın arasına gelir. */
+const words = (size: ListItemSize = 'md') => (
+  <List>
+    {['apple', 'bicycle', 'bottle', 'bread', 'camera', 'clock', 'key', 'map', 'orange'].map((word) => (
+      <ListItem key={word} size={size} title={word} />
     ))}
-  </Stack>
+  </List>
 );
 const options = [
   { value: 'cat', label: 'A cat' },
@@ -20,30 +20,36 @@ const options = [
 export default {
   'cut-a-line': {
     do: (
-      <Card size="md">
+      <Card>
         <ScrollArea label="Words" maxHeight="sm">
-          {words(9)}
+          {words()}
         </ScrollArea>
       </Card>
     ),
-    dont: <Card size="md">{words(6)}</Card>,
+    dont: (
+      <Card>
+        <ScrollArea label="Words" maxHeight="sm">
+          {words('lg')}
+        </ScrollArea>
+      </Card>
+    ),
   },
   'one-scroll': {
     do: (
       <ScrollArea label="Words" maxHeight="sm">
-        {words(9)}
+        {words()}
       </ScrollArea>
     ),
     dont: (
       <Stack direction="horizontal" gap="sm">
         <Stack grow>
           <ScrollArea label="Words" maxHeight="sm">
-            {words(9)}
+            {words()}
           </ScrollArea>
         </Stack>
         <Stack grow>
           <ScrollArea label="More words" maxHeight="sm">
-            {words(9)}
+            {words()}
           </ScrollArea>
         </Stack>
       </Stack>
@@ -54,7 +60,7 @@ export default {
       <Stack gap="sm">
         <Text size="question">Read the words.</Text>
         <ScrollArea label="Words" maxHeight="sm">
-          {words(9)}
+          {words()}
         </ScrollArea>
       </Stack>
     ),

@@ -26,6 +26,7 @@ export function QuestionHeader({ children, audio, onListen, playing, position, t
   // Kalan yer bundan azsa soru dinle butonunun altına iner. Eni içindekinden gelen dizide sınır yazılmaz: dizi ona kadar daralırdı.
   const least = token.textWidth * useTextScale(token.type.narrow.fontSize);
   const wraps = listens && (row === false || row === 'cell');
+  const roomy = useAtLeast('sm');
   // Başlık yerindeyken gelen yeni soru alttan gelir. Ekranla birlikte gelen soru ayrıca oynamaz.
   const [key, fresh] = useFresh(children);
   const { arriving } = useMoves('rise');
@@ -41,8 +42,8 @@ export function QuestionHeader({ children, audio, onListen, playing, position, t
         textBreakStrategy="balanced"
         lineBreakStrategyIOS="push-out"
         onTextLayout={onTextLayout}
-        // Geniş ekranda soru tek uzun satıra yayılmaz, gözün bir kerede alacağı ende kalır.
-        style={[type, styles.text, wraps && { flexGrow: 1, width: least }, { color: ink, maxWidth: t.size.content.narrow }, fresh && arriving]}
+        // Geniş ekranda soru tek uzun satıra yayılmaz, gözün bir kerede alacağı ende kalır. Dar kapta sınırı kaptır.
+        style={[type, styles.text, wraps && [styles.rest, { width: least }], { color: ink, maxWidth: wraps && !roomy ? '100%' : t.size.content.narrow }, fresh && arriving]}
       >
         {children}
       </Animated.Text>
@@ -55,5 +56,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'flex-end' },
   wrap: { flexWrap: 'wrap-reverse' },
   text: { flexShrink: 1 },
+  // Küçülebilen yazının enini Yoga satırı bölerken sıfır sayar, soru alta inmez.
+  rest: { flexGrow: 1, flexShrink: 0 },
   middle: { alignSelf: 'center' },
 });

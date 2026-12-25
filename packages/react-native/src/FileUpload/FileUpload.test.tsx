@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { AccessibilityInfo } from 'react-native';
 import { userEvent, waitFor } from '@testing-library/react-native';
 import { resetWarnings, type PickedFile, type UploadItem } from '@ds/core';
 import { render } from '../../test/render.tsx';
@@ -50,6 +52,23 @@ describe('FileUpload', () => {
     expect(queryByRole('button', { name: /^Class list: Choose/ })).toBeNull();
     await update(<FileUpload label="Class list" files={[]} onPick={() => {}} openPicker={() => Promise.resolve([])} />);
     expect(queryByRole('button', { name: /^Class list: Choose/ })).toBeTruthy();
+  });
+
+  it('kaldırma butonu satırıyla gidince okuyucunun imleci sıradaki satıra, satır kalmayınca dosya yerine geçer', async () => {
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
+    const focused = () => (focus.mock.lastCall![0] as unknown as { props: { accessibilityLabel?: string } }).props.accessibilityLabel;
+    function Live() {
+      const [files, setFiles] = useState(items);
+      return <FileUpload label="Class list" multiple files={files} onPick={() => {}} openPicker={async () => []} onRemove={(id) => setFiles((held) => held.filter((file) => file.id !== id))} />;
+    }
+    const { getByRole } = await render(<Live />, adult);
+    await user.press(getByRole('button', { name: 'Remove grade-4.csv' }));
+    expect(focused()).toBe('Remove grade-5.csv');
+    await user.press(getByRole('button', { name: 'Remove grade-5.csv' }));
+    expect(focused()).toBe('Remove grade-3.csv');
+    await user.press(getByRole('button', { name: 'Remove grade-3.csv' }));
+    expect(focused()).toMatch(/^Class list: Choose files/);
+    focus.mockRestore();
   });
 
   it('çocuk ekranında durmaz: geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {

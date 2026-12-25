@@ -98,7 +98,8 @@ describe('WordCard', () => {
     const before = room();
     await user.press(getByRole('button', { name: 'Listen: hat' }));
     await audio.emit({ type: 'error' });
-    expect(room() - before).toBe(2 * getTokens().wordFace.message);
+    const { gap, message } = getTokens().audioButton;
+    expect(room() - before).toBe(gap + 2 * 2 * message.lineHeight);
     window.mockRestore();
   });
 

@@ -23,6 +23,14 @@ const columns: TableColumn<List>[] = [
 ];
 const base = { caption: 'Word lists', columns, rows: lists, rowId: (row: List) => row.id, rowLabel: (row: List) => row.name };
 
+/** Süren hareketleri bu paya getirip durdurur. */
+const stopAt = (share: number) => {
+  for (const animation of document.getAnimations()) {
+    animation.pause();
+    animation.currentTime = share * Number(animation.effect!.getComputedTiming().duration);
+  }
+};
+
 const App = () => {
   const [selected, setSelected] = useState<string[]>([]);
   const [sort, setSort] = useState<TableSort | null>({ column: 'name', direction: 'ascending' });
@@ -151,6 +159,31 @@ describe('Table', () => {
     await update(<Table {...props} rows={[0, 1, 2, 3].map((row) => ({ id: `${row}`, name: 'Animals', words: row }))} />);
     await expect.poll(() => document.getAnimations().length).toBe(0);
     expect(cards()).toEqual(waiting);
+  });
+
+  it('kartlar gelince yer tutucu olduğu yerde solar: küçülmez, çizgisi kaymaz', async () => {
+    await page.viewport(390, 800);
+    const { container, update } = await render(<Table {...base} rows={[]} loading />, adult);
+    const lines = () => [...container.querySelectorAll('.ds-skeleton')].map((line) => line.getBoundingClientRect()).flatMap(({ top, width }) => [top, width]);
+    const waiting = lines();
+    await update(<Table {...base} />);
+    expect(container.querySelector('[inert]')).not.toBeNull();
+    for (const share of [0, 0.9]) {
+      stopAt(share);
+      // Görüntünün yeri tam piksele yuvarlanır.
+      expect(Math.max(...lines().map((at, index) => Math.abs(at - waiting[index]!)))).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('odaklanan satır öne gelir: halkasını alttaki satır örtmez', async () => {
+    const { container } = await render(<App />, adult);
+    const [head, first, second] = container.querySelectorAll('tr');
+    const over = (row: Element) => getComputedStyle(row).zIndex;
+    await userEvent.tab();
+    expect(head!.contains(document.activeElement)).toBe(true);
+    expect([head!, first!, second!].map(over)).toEqual(['10', 'auto', 'auto']);
+    while (!first!.contains(document.activeElement)) await userEvent.tab();
+    expect([head!, first!, second!].map(over)).toEqual(['auto', '10', 'auto']);
   });
 
   it.each([1000, 390])('beklerken yer tutucu, boşken cümle görünür (%i px)', async (width) => {

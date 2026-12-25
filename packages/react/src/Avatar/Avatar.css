@@ -18,6 +18,7 @@
   --_radius: var(--ds-avatar-radius-md);
   --_ring: var(--ds-avatar-ring-md);
   --_type: var(--ds-avatar-type-md);
+  --_most: var(--ds-avatar-initial-most-md);
   --_fill: var(--ds-avatar-fill-1);
   --_text: var(--ds-avatar-text-1);
 }
@@ -35,8 +36,9 @@
   transition: opacity var(--ds-motion-fade);
 }
 
-/* Harfin kendisi ortalanır, satır kutusu değil: satırın payı altta ve üstte eşit değildir. */
+/* Büyük yazıda harf de büyür, halkaya değmeden durur. Ortalanan harfin kendisidir: satırın payı altta ve üstte eşit değildir. */
 .ds-avatar__initial {
+  font-size: min(100%, var(--_most));
   text-box: trim-both cap alphabetic;
 }
 
@@ -44,6 +46,7 @@
   --_size: var(--ds-avatar-size-sm);
   --_radius: var(--ds-avatar-radius-sm);
   --_type: var(--ds-avatar-type-sm);
+  --_most: var(--ds-avatar-initial-most-sm);
 }
 
 .ds-avatar:where([data-size='sm'])::before {
@@ -55,6 +58,7 @@
   --_radius: var(--ds-avatar-radius-lg);
   --_ring: var(--ds-avatar-ring-lg);
   --_type: var(--ds-avatar-type-lg);
+  --_most: var(--ds-avatar-initial-most-lg);
 }
 
 .ds-avatar:where([data-color='2']) {

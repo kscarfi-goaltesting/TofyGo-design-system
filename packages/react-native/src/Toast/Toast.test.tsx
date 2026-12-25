@@ -1,11 +1,13 @@
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
-import { createToastQueue, type ToastContent } from '@ds/core';
+import { createToastQueue, resetWarnings, type ToastContent } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import type { TestInstance } from 'test-renderer';
 import { escapeOf } from '../../test/escape-of.ts';
 import { render } from '../../test/render.tsx';
+import { AppProvider } from '../AppProvider/AppProvider.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Dialog } from '../Dialog/Dialog.tsx';
 import { pickStage, putLayer, type StageLayer } from '../internal/toast-stage.ts';
@@ -80,6 +82,28 @@ describe('Toast', () => {
     await act(async () => void queue.show(failed, { duration: 60_000 }));
     expect(getByText(failed.title)).toBeTruthy();
     expect(pause).not.toHaveBeenCalled();
+  });
+
+  it('kitlesini çağıran ekrandan alır: çocuk ekranından gelen kırmızı haber uyarır, yetişkininki uyarmaz', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const failed = { title: 'The report was not saved', tone: 'danger' } as const;
+    for (const [root, screen, warned] of [['adult', 'child', 1], ['child', 'adult', 0]] as const) {
+      resetWarnings();
+      warn.mockClear();
+      const { getByRole, getByText, unmount } = await render(
+        <ToastProvider>
+          <AppProvider audience={screen}>
+            <Save content={failed} />
+          </AppProvider>
+        </ToastProvider>,
+        { audience: root },
+      );
+      await user.press(getByRole('button', { name: 'Save' }));
+      expect(StyleSheet.flatten(getByText(failed.title).props.style).fontSize).toBe(getTokens({ audience: screen }).notice.type.title.fontSize);
+      expect([root, screen, warn.mock.calls.length]).toEqual([root, screen, warned]);
+      await unmount();
+    }
+    warn.mockRestore();
   });
 
   it('yukarı itilince gider', async () => {

@@ -104,8 +104,9 @@ function Times({ label, value, onChange, times, size }: TimesProps) {
     <ScrollView
       ref={list}
       nestedScrollEnabled
-      style={{ maxHeight: t.timePicker.listHeight }}
-      onLayout={({ nativeEvent }) => list.current?.scrollTo({ y: Math.max(0, middle * row - (nativeEvent.layout.height - row) / 2), animated: false })}
+      style={{ maxHeight: t.timePicker.listRows * row }}
+      // Üstten tam satırla başlar, alttaki satır yarım kalır: liste 20:00'de bitmiş görünmesin.
+      onLayout={({ nativeEvent }) => list.current?.scrollTo({ y: Math.max(0, middle - Math.round((nativeEvent.layout.height / row - 1) / 2)) * row, animated: false })}
     >
       <OptionList label={label} options={times.map((time) => ({ value: time, label: time }))} value={value} size={size} onChoose={onChange} />
     </ScrollView>

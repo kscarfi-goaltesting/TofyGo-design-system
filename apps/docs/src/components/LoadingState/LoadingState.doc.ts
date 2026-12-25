@@ -31,6 +31,7 @@ export default {
     { topic: 'Geri', text: '"You can wait or go back" yazıyorsa ekranda gerçekten bir geri yolu olmalı: `action` ya da üstteki geri butonu.' },
     { topic: '`phase`', text: 'Yalnızca belge ve görsel test içindir: saati beklemeden o anı çizer. Ürün ekranında verilmez.' },
     { topic: 'Dar kap', text: 'Ortalı durur, cümle kalan yere sarılır. Pati küçülmez.' },
+    { topic: 'Yatay telefon', text: 'Ekran 480 pikselden kısaysa çizim başlığın yanına geçer.' },
     { topic: 'Uzun metin', text: 'Başlık ve yardım cümlesi alt satıra iner, kesilmez.' },
   ],
   motion: {

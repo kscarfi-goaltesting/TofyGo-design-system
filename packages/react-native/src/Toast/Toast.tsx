@@ -5,7 +5,8 @@ import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from '
 import { scheduleOnRN } from 'react-native-worklets';
 import { createToastQueue, timing, usePresence, useToastQueue, useMoment, type ToastActions, type ToastContent, type ToastEntry, type ToastProps as CoreToastProps, type ToastProviderProps, type ToastQueue } from '@ds/core';
 import { Button } from '../Button/Button.tsx';
-import { TokensContext, useReducedMotion, useTokens } from '../AppProvider/context.ts';
+import { AppContext, resolveTokens, TokensContext, useApp, useReducedMotion, useTokens, type AppContextValue } from '../AppProvider/context.ts';
+import { useDevice } from '../AppProvider/device.ts';
 import { announce } from '../internal/announce.ts';
 import { ContainerProvider, RowContext, useFitItem } from '../internal/container.tsx';
 import { DisabledContext } from '../internal/disabled.ts';
@@ -58,7 +59,9 @@ const ToastContext = createContext<ToastActions | null>(null);
 export function useToast(): ToastActions {
   const toast = use(ToastContext);
   if (!toast) throw new Error('useToast: ekranın üstünde ToastProvider yok. Uygulamanın köküne, AppProvider’ın içine bir kez koy.');
-  return toast;
+  // Haberi kök çizer ama çağıran ekran söyler: boyunu, sözünü ve kırmızıya izni onun kitlesi belirler.
+  const { audience } = useApp();
+  return useMemo(() => ({ ...toast, show: (content, options) => toast.show({ audience, ...content }, options) }), [toast, audience]);
 }
 
 /**
@@ -87,15 +90,18 @@ export function ToastProvider({ children, queue: given }: ToastProviderProps) {
   const setLayer = useCallback((layer: StageLayer) => change((known) => putLayer(known, layer)), [change]);
   const dropLayer = useCallback((id: string) => change((known) => known.filter((layer) => layer.id !== id)), [change]);
 
-  const tokens = useTokens();
+  const app = useApp();
+  const audience = held?.content.audience ?? app.audience;
+  const scope = useMemo(() => ({ ...app, audience }), [app, audience]);
+  const tokens = resolveTokens(scope, useDevice(), useReducedMotion());
   const stage = useMemo<ToastStage>(() => {
     const region = held && (
-      <OwnScope tokens={tokens}>
+      <OwnScope app={scope} tokens={tokens}>
         <ToastSpot key={held.id} content={held.content} arrives={!isSeen} closing={closing} queue={queue} />
       </OwnScope>
     );
     return { place, region, setLayer, dropLayer };
-  }, [held, isSeen, closing, queue, tokens, place, setLayer, dropLayer]);
+  }, [held, isSeen, closing, queue, scope, tokens, place, setLayer, dropLayer]);
   return (
     <ToastContext value={actions}>
       <ToastStageContext value={stage}>{children}</ToastStageContext>
@@ -118,17 +124,19 @@ function useHeldToast(queue: ToastQueue<ToastContent>): { held: ToastEntry<Toast
 }
 
 /** Haber hangi pencerede çizilirse çizilsin kökteki görünüşünü korur: çevresindeki satır, mürekkep ve kapalı hâl ona geçmez. */
-function OwnScope({ tokens, children }: { tokens: ReturnType<typeof useTokens>; children: ReactNode }) {
+function OwnScope({ app, tokens, children }: { app: AppContextValue; tokens: ReturnType<typeof useTokens>; children: ReactNode }) {
   return (
-    <TokensContext value={tokens}>
-      <InkContext value={null}>
-        <RowContext value={false}>
-          <DisabledContext value={false}>
-            <TriggerProvider value={null}>{children}</TriggerProvider>
-          </DisabledContext>
-        </RowContext>
-      </InkContext>
-    </TokensContext>
+    <AppContext value={app}>
+      <TokensContext value={tokens}>
+        <InkContext value={null}>
+          <RowContext value={false}>
+            <DisabledContext value={false}>
+              <TriggerProvider value={null}>{children}</TriggerProvider>
+            </DisabledContext>
+          </RowContext>
+        </InkContext>
+      </TokensContext>
+    </AppContext>
   );
 }
 

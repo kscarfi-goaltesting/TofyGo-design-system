@@ -1,24 +1,48 @@
 .ds-scroll-area {
   position: relative;
+  /* İçerideki eksi pay dışarı sızmaz, çizgi görünen yerin tam ucunda kalır. */
+  display: flow-root;
   min-inline-size: 0;
   max-inline-size: 100%;
   --_height: var(--ds-scroll-area-height-md);
+  --_ring: calc(var(--ds-offset-focus) + var(--ds-line-width-focus));
 }
 
 .ds-scroll-area:where([data-height='sm']) { --_height: var(--ds-scroll-area-height-sm); }
 .ds-scroll-area:where([data-height='lg']) { --_height: var(--ds-scroll-area-height-lg); }
 
+/*
+ * Görünen yer içeriğin biraz dışına taşar: odak halkası ve satırın iki yana taşan seçili zemini kenarda kesilmez.
+ * İçerik yerinden oynamaz. Pay, ekranın kenarında kalan yerden büyük olmaz: sayfa yana kaymaz.
+ */
 .ds-scroll-area__view {
+  position: relative;
   max-block-size: var(--_height);
+  margin: calc(-1 * var(--_ring)) calc(-1 * var(--_side));
+  padding-inline: var(--_side);
   border-radius: var(--ds-scroll-area-radius);
   overflow: hidden auto;
   overscroll-behavior: contain;
+  scroll-padding: var(--_ring);
   scrollbar-color: var(--ds-scroll-area-thumb) transparent;
   scrollbar-width: thin;
+  --_side: clamp(0px, (100vw - 100%) / 2, var(--ds-list-item-bleed) + var(--_ring)); /* token-dışı: ekranın kenarında kalan yer */
+}
+
+/* Halka görünen yerin içindedir ve devam çizgisinin üstüne gelir. */
+.ds-scroll-area__view:focus-visible {
+  z-index: 1;
+  outline-offset: calc(-1 * var(--ds-line-width-focus));
+}
+
+.ds-scroll-area__content {
+  padding-block: var(--_ring);
 }
 
 .ds-scroll-area:where([data-orientation='horizontal']) .ds-scroll-area__view {
   max-block-size: none;
+  margin-inline: calc(-1 * var(--_ring)) 0;
+  padding-inline: 0;
   overflow: auto hidden;
 }
 
@@ -26,12 +50,13 @@
 .ds-scroll-area:where([data-orientation='horizontal']) .ds-scroll-area__content {
   inline-size: max-content;
   min-inline-size: 100%;
+  padding-inline: var(--_ring);
 }
 
 /* Bu uçta devamı var. Gölge ve solma yerine düz bir çizgi. */
 .ds-scroll-area__edge {
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--_ring)) 0;
   border: 0 solid var(--ds-scroll-area-edge);
   opacity: 0;
   transition: opacity var(--ds-motion-fade);
@@ -44,6 +69,11 @@
 
 .ds-scroll-area__edge:where([data-at='start']) { border-block-start-width: var(--ds-scroll-area-line); }
 .ds-scroll-area__edge:where([data-at='end']) { border-block-end-width: var(--ds-scroll-area-line); }
+
+.ds-scroll-area:where([data-orientation='horizontal']) .ds-scroll-area__edge {
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--_ring)) 0;
+}
 
 .ds-scroll-area:where([data-orientation='horizontal']) .ds-scroll-area__edge:where([data-at='start']) {
   border-block-start-width: 0;

@@ -5,6 +5,7 @@ import { characterMotions } from '@ds/motion';
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { Text } from '../Text/Text.tsx';
 import { Celebration } from './Celebration.tsx';
 
 /** Ekranın bir yerine dokunur: sahne son karesine gider. */
@@ -40,6 +41,14 @@ describe('Celebration', () => {
     await skip(getByText('We were here!'));
     expect(stop).toHaveBeenCalledTimes(1);
     expect(play).toHaveBeenCalledTimes(1);
+  });
+
+  it('azaltılmış harekette ezgi hemen başlar; kutlama ekrandan kalkınca susar', async () => {
+    const { play, stop, update } = await render(<Celebration kind="task" title="Task done!" stars={3} onAction={() => {}} />, { motion: 'reduce' });
+    expect(play.mock.calls).toEqual([['task-done', true]]);
+    expect(stop).not.toHaveBeenCalled();
+    await update(<Text>Next</Text>);
+    expect(stop).toHaveBeenCalledTimes(1);
   });
 
   it('okuyucunun imleci başlığa ancak başlık görününce geçer', async () => {
