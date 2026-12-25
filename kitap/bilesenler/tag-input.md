@@ -193,8 +193,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Etiket eklenince ya da geri gelince** | Yerine küçükten büyüyüp oturur. Sonrakiler ona yer açar. | `motion.place` `motion.fade` |
-| **Etiket kaldırılınca** | Yerini hemen boşaltır, küçülür ve solar. | `motion.close` |
-| **Etiketler yer değiştirince** | Kalan etiketler ve yazılan yer, eski yerinden yenisine kayar. Hızlı eklemede hareket yarıda kesilir, zıplamaz. | `motion.slide` |
+| **Etiket kaldırılınca** | Küçülür ve solar. Boşalan satır kayarak kapanır. | `motion.close` `motion.slide` |
+| **Etiketler yer değiştirince** | Aynı satırda kalan etiket yeni yerine kayar, satır değiştiren yeni yerinde belirir. Hızlı eklemede hareket yarıda kesilir, zıplamaz. | `motion.slide` `motion.fade` |
 | **Öneri çıkınca** | Web’de liste alandan büyüyerek açılır. | `motion.open` `motion.fade` |
 
 {% tabs %}
@@ -211,6 +211,11 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 }
 
 /* Etiket kaldırılınca */
+.tag-input__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
 .tag-input[data-closing] {
   opacity: 0;
   transform: translateY(var(--tg-offset-enter));
@@ -223,6 +228,10 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 .tag-input__marker {
   transform: translateX(var(--x));
   transition: transform var(--tg-motion-slide);
+}
+
+.tag-input__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
 /* Öneri çıkınca */
@@ -265,6 +274,13 @@ const t = useTokens(); // bileşenin içinde
 // Etiket kaldırılınca
 <Animated.View
   style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
     { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
     transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
   ]}
@@ -277,6 +293,8 @@ const t = useTokens(); // bileşenin içinde
     transition(t.motion.slide, 'transform'),
   ]}
 />
+
+<Animated.View style={animate([fade, t.motion.fade])} />
 
 // Öneri çıkınca
 <Animated.View

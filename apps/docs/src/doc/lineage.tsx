@@ -92,8 +92,10 @@ const patience = 8;
 /** Yazının ya da sınıfın butonu. Açık pencere varsa yalnızca onun içinde aranır. */
 function target(page: Document, step: string): HTMLElement | undefined {
   const scope = page.querySelector('dialog[open], [role="dialog"], [role="alertdialog"]') ?? page;
-  const all = [...scope.querySelectorAll<HTMLElement>(step.startsWith('.') ? step : 'button, label')];
-  return all.find((element) => element.checkVisibility() && !element.matches(':disabled, [aria-disabled="true"]') && (step.startsWith('.') || element.textContent!.includes(step)));
+  const isClass = step.startsWith('.');
+  const found = [...scope.querySelectorAll<HTMLElement>(isClass ? step : 'button, label')].find((element) => element.checkVisibility() && !element.matches(':disabled, [aria-disabled="true"]') && (isClass || element.textContent!.includes(step)));
+  // Etikete basılınca tarayıcı odağı alana taşır; alanın kendisine basılır.
+  return (found as HTMLLabelElement | undefined)?.control ?? found;
 }
 
 /**

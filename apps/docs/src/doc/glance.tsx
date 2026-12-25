@@ -4,7 +4,7 @@ import type { TypeApi } from './data.ts';
 import { isAdultOnly, looksOf, type Look } from './looks.ts';
 import { ShapeRule, shapeNames } from './shape.tsx';
 import { defaultText, sizeText, type SizeTable } from './sizes.ts';
-import { paneOf, StateView, statesOf } from './state-row.tsx';
+import { cellOf, StateView, statesOf } from './state-row.tsx';
 import { stateNames, stateRows, type StateName, type StateRow } from './states.ts';
 import { LiveView, type LiveStory } from './story.tsx';
 import { Dotted } from './tables.tsx';
@@ -147,7 +147,7 @@ function Looks({ caption, lines, columns, cell, room, row, story, audience, quie
           )}
         </fieldset>
       )}
-      <table className="doc-glance__table" ref={box} data-beside={beside || undefined} data-named={named || undefined} style={{ '--_across': choose ? parts[0]!.length : across, '--_name': `${label}px` } as React.CSSProperties}>
+      <table className="doc-glance__table" ref={box} data-beside={beside || undefined} data-named={named || undefined} data-stacked={stacked || undefined} style={{ '--_across': choose ? parts[0]!.length : across, '--_name': `${label}px` } as React.CSSProperties}>
         <caption className="ds-hidden">{caption}</caption>
         {parts.map((part, index) => (
           <tbody key={part[0]!.key}>
@@ -295,7 +295,7 @@ export function Glance({ name, part, stories, audience, audiences, sizes, shapes
   const small = (natural: (Natural & { still: boolean }) | undefined) => natural && natural.still && natural.height <= huge;
   const drawn = known && small(one) ? looks : [];
   // Çeşitlerin hepsi aynı hikâyeden ve alçaksa her çeşit her hâlde durur.
-  const crossed = known && drawn.length > 1 && drawn.length <= 8 && states.length > 0 && acting === primary && !row!.close && one.height <= tall;
+  const crossed = known && drawn.length > 1 && drawn.length <= 8 && states.length > 0 && acting === primary && !cellOf(row!) && one.height <= tall;
   const asColumns = (list: Look[]): Column[] => list.map((look) => ({ key: look.name, name: look.name, args: look.args, adult: look.adult, code: look.name !== 'varsayılan' }));
   const lead = sizes ? sizes.columns.findIndex(({ label }) => ['Yükseklik', 'Ölçü', 'Satır yüksekliği', 'Kutu', 'Daire', 'Pati'].includes(label)) : -1;
   const live = Boolean(web && sizes && lead >= 0 && !primary.fixed && !primary.bleed && sizes.rows.every(({ cells }) => Number.parseFloat(String(cells[lead]?.value)) <= sampled));
@@ -320,7 +320,7 @@ export function Glance({ name, part, stories, audience, audiences, sizes, shapes
         )}
         {crossed && <Looks caption={`${name}: çeşitler ve hâller`} lines={drawn} columns={states} cell={cell(one)} room={room} row={row} story={primary} audience={audience} quiet={quiet} />}
         {!crossed && drawn.length > 1 && <Looks caption={`${name}: çeşitler`} {...(turned ? { lines: drawn, columns: asColumns(second) } : { lines: second.length ? second : plain, columns: asColumns(drawn) })} cell={cell(one)} room={room} story={primary} audience={audience} quiet={quiet} />}
-        {!crossed && known && states.length > 0 && <Looks caption={`${name}: hâller`} lines={plain} columns={states} cell={row!.close ? Math.min(paneOf(row!.close), room) : acting.small ? Math.min(many.width, room) : wide} room={room} row={row} story={acting} audience={audience} quiet={quiet} />}
+        {!crossed && known && states.length > 0 && <Looks caption={`${name}: hâller`} lines={plain} columns={states} cell={Math.min(cellOf(row!) ?? (acting.small ? many.width : wide), room)} room={room} row={row} story={acting} audience={audience} quiet={quiet} />}
         {sizes && (!web || known) && <Sizes name={name} table={sizes} audiences={audiences} audience={audience} story={primary} cell={cell(big)} room={room} shapes={shapes} live={live} quiet={quiet} />}
         {shapes && <ShapeRule />}
       </div>

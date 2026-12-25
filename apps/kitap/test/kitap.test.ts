@@ -132,7 +132,7 @@ test('Başlarken sayfasında bölümün bütün sayfalarının kartı ve dört r
   const inside = pages.filter(({ path }) => /^baslangic\/(?!README)/.test(path)).map(({ path }) => path.slice('baslangic/'.length));
   assert.deepEqual(inside.filter((path) => !start.includes(`<td><a href="${path}">`)), []);
   // İlk sayfa ile Başlarken aynı kişiye aynı yolu gösterir.
-  const paths = (path: string, parts: RegExp) => Object.fromEntries([...byPath.get(path)!.source.matchAll(parts)].map(([, name, body]) => [name, [...body!.matchAll(/^\d\. \[[^\]]+\]\(([^)]+)\)/gm)].map(([, to]) => resolve(path, to!))]));
+  const paths = (path: string, parts: RegExp): Record<string, string[]> => Object.fromEntries([...byPath.get(path)!.source.matchAll(parts)].map(([, name, body]) => [name, [...body!.matchAll(/^\d\. \[[^\]]+\]\(([^)]+)\)/gm)].map(([, to]) => resolve(path, to!))]));
   const home = paths('README.md', /\{% tab title="([^"]+)" %\}([\s\S]*?)\{% endtab %\}/g);
   assert.deepEqual(paths('baslangic/README.md', /\n### ([^\n]+)\n([\s\S]*?)\{% endcolumn %\}/g), home);
   assert.deepEqual(Object.keys(home), ['Tasarımcı', 'Geliştirici', 'İçerik yazarı', 'Yönetici']);
@@ -173,9 +173,11 @@ test('ikon sayfası gerçek hareket sayısını söyler ve her hareketten bir ik
   const kinds = new Set(iconMeta.flatMap(({ motion }) => motion ?? []));
   assert.match(byPath.get('temeller/ikonlar.md')!.source, new RegExp(`\\n${kinds.size} hareket var`));
   const drawing = readFileSync(`${folder}.gitbook/assets/sema/ikonlar/hareket.svg`, 'utf8');
-  const delays = [...new Set([...drawing.matchAll(/\) (\d+)ms\b/g)].map(([, at]) => Number(at)))];
-  assert.equal(delays.length, kinds.size, 'aynı anda tek ikon oynar');
-  assert.ok(Math.max(...delays) + 420 < 5000, 'tur beş saniyeyi geçmez');
+  // Her turun son bir saniyesi dinlenmedir.
+  const turns = [...new Map([...drawing.matchAll(/animation:m\d+-(\d+) (\d+)ms [^;}]*\) (\d+)ms/g)].map(([, one, length, at]) => [one, { start: Number(at), end: Number(at) + Number(length) - 1000 }])).values()];
+  assert.equal(turns.length, kinds.size);
+  assert.ok(turns.every(({ start }, index) => start >= (turns[index - 1]?.end ?? 0)), 'aynı anda tek ikon oynar');
+  assert.ok(turns.at(-1)!.end < 5000, 'kendiliğinden oynayan sıra beş saniyeden önce biter (WCAG 2.2.2)');
 });
 
 test('görseller yerinde, alternatif metinleri yazılı', () => {

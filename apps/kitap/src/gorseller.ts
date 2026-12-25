@@ -2,6 +2,7 @@
 //   node apps/kitap/src/gorseller.ts                          hepsi
 //   node apps/kitap/src/gorseller.ts button temel-renk        yalnızca bunlar
 //   --site dist-site                                          derlenmiş site (önce: node scripts/build-site.ts)
+//   --onizleme                                                derleme yerine açık önizleme (6006 ve 6007): yeni hikâyenin kapağı derleme beklemez
 //   --yalniz kapak|kural|parca|sahne|marka                    yalnızca bir tür
 //   --eksik                                                   yalnızca dosyası olmayanlar
 // Gözle aynı kalan görsel yeniden yazılmaz: depo her çekimde büyümez. Hepsi çekilince artık yazılmayan eski görseller silinir.
@@ -25,12 +26,13 @@ const { values: options, positionals: only } = parseArgs({
   allowPositionals: true,
   options: {
     site: { type: 'string', default: 'dist-site' },
+    onizleme: { type: 'boolean', default: false },
     yalniz: { type: 'string' },
     eksik: { type: 'boolean', default: false },
   },
 });
 const served = await serve(resolve(root, options.site), 0, basePath);
-const books = { web: `${served.url}/storybook`, native: `${served.url}/native` };
+const books = options.onizleme ? { web: 'http://127.0.0.1:6006', native: 'http://127.0.0.1:6007' } : { web: `${served.url}/storybook`, native: `${served.url}/native` };
 const assets = `${root}kitap/.gitbook/assets/`;
 const themes = ['light', 'dark'] as const;
 type Theme = (typeof themes)[number];
@@ -126,9 +128,9 @@ async function settle(page: Page): Promise<void> {
   await page.waitForTimeout((await page.locator('[aria-busy="true"]').count()) ? 1400 : 500);
 }
 
-/** Hata ekranının görseli çekilmez. Belge sayfasıysa başlığı da bu bileşenin adıdır. */
+/** Hata ekranının ya da önizlemenin hata örtüsünün görseli çekilmez. Belge sayfasıysa başlığı da bu bileşenin adıdır. */
 async function healthy(page: Page, name: string): Promise<void> {
-  if (await page.evaluate(() => document.body.classList.contains('sb-show-errordisplay'))) throw new Error(`${name}: sayfa açılmadı`);
+  if (await page.evaluate(() => document.body.classList.contains('sb-show-errordisplay') || document.querySelector('vite-error-overlay') !== null)) throw new Error(`${name}: sayfa açılmadı`);
   const heading = name.includes('--') ? name : await page.locator('#storybook-docs h1').first().textContent();
   if (heading !== name) throw new Error(`${name} yerine ${heading} açıldı`);
 }
@@ -173,10 +175,11 @@ async function componentPage(page: Page, name: string, id: string, theme: Theme)
     await shoot(page, page.locator('.doc-anatomy__stage').first(), `bilesen/${id}/${named('parcalar', theme)}`);
   }
 }
+/** Kapağın eki ve genişliği. Telefon için çizilen ekranın geniş kapağı yoktur, site de onu telefon genişliğinde gösterir. */
+const coverSizes = (native: boolean, phone: boolean) => (native ? ([['-native', 358]] as const) : phone ? ([['-dar', 358]] as const) : ([['', 720], ['-dar', 358]] as const));
 /** Canlı örneğin kapağı: çerçeve yüklenene kadar tam onun yerinde durur. */
-async function poster(page: Page, story: string, theme: Theme, native: boolean, [min, max]: readonly [number, number]): Promise<void> {
-  const sizes = native ? ([['-native', 358]] as const) : ([['', 720], ['-dar', 358]] as const);
-  for (const [index, [ending, width]] of sizes.entries()) {
+async function poster(page: Page, story: string, theme: Theme, native: boolean, phone: boolean, [min, max]: readonly [number, number]): Promise<void> {
+  for (const [index, [ending, width]] of coverSizes(native, phone).entries()) {
     await page.setViewportSize({ width, height: min });
     if (index === 0) await open(page, native ? books.native : books.web, story, 'story', theme);
     await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount, null, { timeout: 30_000 });
@@ -257,8 +260,8 @@ type Job = { name: string; file: string; native?: boolean; run: (page: Page) => 
 const wanted = (id: string) => only.length === 0 || only.includes(id);
 const kind = (name: string) => !options.yalniz || options.yalniz === name;
 const jobs: Job[] = [];
-const cover = (story: string, native: boolean, theme: Theme, size: readonly [number, number]) =>
-  jobs.push({ name: `${story} ${native ? 'native ' : ''}${theme}`, file: `kapak/${named(`${story}${native ? '-native' : ''}`, theme)}`, native, run: (page) => poster(page, story, theme, native, size) });
+const cover = (story: string, native: boolean, theme: Theme, size: readonly [number, number], phone = false) =>
+  jobs.push({ name: `${story} ${native ? 'native ' : ''}${theme}`, file: `kapak/${named(`${story}${coverSizes(native, phone)[0][0]}`, theme)}`, native, run: (page) => poster(page, story, theme, native, phone, size) });
 for (const theme of themes) {
   for (const { name, id, web, native, audience } of components.filter((component) => wanted(component.id))) {
     if (web && (kind('kural') || kind('parca'))) jobs.push({ name: `${id} belge ${theme}`, file: `bilesen/${id}/${named('parcalar', theme)}`, run: (page) => componentPage(page, name, id, theme) });
@@ -276,7 +279,7 @@ for (const theme of themes) {
   if (kind('kapak'))
     for (const screen of screens().filter(({ id }) => wanted(id)))
       // Bütün ekranlar aynı telefon boyundadır: yan yana duran kapaklar tek hizada kalır. Uzun ekranın devamı alttaki çubuğun arkasındadır.
-      for (const { id: story } of screen.stories) for (const native of [false, true]) cover(story, native, theme, [760, 760]);
+      for (const { id: story } of screen.stories) for (const native of [false, true]) cover(story, native, theme, [760, 760], screen.phone);
 }
 if (options.eksik) jobs.splice(0, jobs.length, ...jobs.filter(({ file }) => !existsSync(assets + file) && !existsSync(assets + file.replace('-native', '').replace(/(-koyu)?\.png$/, '-dar$1.png'))));
 // Bir sekme web'de, öteki native'de başlar: Storybook'lar arasında gidip gelinmez.

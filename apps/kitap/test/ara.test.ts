@@ -58,11 +58,10 @@ test('renk kodu o rengi taşıyan token’ları verir', () => {
 });
 
 test('düz sözde token’lar bileşenin önüne geçmez', () => {
-  for (const [query, id] of [['button', 'button'], ['ikon', 'icon'], ['kart', 'card'], ['hareket', '']]) {
+  for (const [query, page] of [['button', 'bilesenler/button/'], ['takvim', 'bilesenler/calendar/'], ['ikon', 'temeller/ikonlar/'], ['hareket', 'temeller/hareket/']]) {
     const found = slugs(query!);
-    assert.ok(!found[0]!.startsWith(tokenPage), query);
+    assert.equal(found[0], page, query);
     assert.ok(found.filter((slug) => slug.startsWith(tokenPage)).length <= 4, query);
-    if (id) assert.equal(found[0], `bilesenler/${id}/`);
   }
 });
 

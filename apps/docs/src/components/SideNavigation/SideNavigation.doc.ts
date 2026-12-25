@@ -26,6 +26,7 @@ export default {
     { topic: 'Dar kap', text: 'Dar menüde kelimeler gizlenir, ikonlar yerinden oynamaz. Ad, üzerine gelince ya da odakla açılır; dokunmatik ekranda basılı tutulur.' },
     { topic: 'Alt bölüm', text: 'Dar menüde gizlenir. Her an gereken bir sayfa alt bölüme değil öğelere konur.' },
     { topic: 'Üst bölüm', text: 'Dar menüde de durur. Oradaki `Logo` uygulama simgesine kendiliğinden geçer.' },
+    { topic: 'Sayfa değişince', text: 'Web’de yeni sayfa başından açılır; `href` verilen öğede bunu yönlendirici yapar.' },
     { topic: 'Uzun liste', text: 'Ekrana sığmayan menü kendi içinde kayar, sayfa yerinde kalır.' },
     { topic: 'Uzun kelime', text: 'İki satıra iner, kesilmez.' },
     { topic: 'Boylar', text: 'Boy verilmezse çocukta `lg`, yetişkinde `md` olur.' },

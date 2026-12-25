@@ -396,7 +396,7 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
 
   // Süzülen sayfada her satırın kimliği adıdır: arama doğrudan o satıra götürür.
   const drawn = parse(page.source, page.path).map(node).join('');
-  const html = page.filter ? drawn.replace(/<tr>(?=<th scope="row"><code>([\w.-]+)<\/code>)/g, '<tr id="$1">') : drawn;
+  const html = page.filter ? drawn.replace(/<tr>(?=\s*<th scope="row"><code>([\w.-]+)<\/code>)/g, '<tr id="$1">') : drawn;
   // Her h2 kendi bölümünü açar.
   const [before, ...rest] = html.split(/(?=<h2 id=)/);
   return { html: before + (page.filter ? filterBox(page.filter) : '') + rest.map((part) => `<section class="bolum">${part}</section>`).join(''), headings, questions };

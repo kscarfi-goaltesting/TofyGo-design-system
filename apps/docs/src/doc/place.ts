@@ -40,6 +40,9 @@ function crosses(from: Point, to: Point, { x, y, width, height }: Box): boolean 
   return start <= end;
 }
 
+/** Grubun içinde öbür parça da var mı. */
+const holds = ({ group, box }: Spot, { box: other }: Spot) => !!group && other.x + other.width / 2 >= box.x && other.x + other.width / 2 <= box.x + box.width && other.y + other.height / 2 >= box.y && other.y + other.height / 2 <= box.y + box.height;
+
 /** İki çizgi kesişiyor mu. */
 function meet(a: Spot, b: Spot): boolean {
   const turn = (p: Point, q: Point, r: Point) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
@@ -81,7 +84,7 @@ export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: 
       const near = distance(spot.at, other.at) < apart ? 3000 : 0;
       const over = crosses(spot.at, spot.to, grown({ ...other.at, width: 0, height: 0 }, radius + 2)) || crosses(other.at, other.to, grown({ ...spot.at, width: 0, height: 0 }, radius + 2)) ? 1500 : 0;
       // Grubun numarası ile içindekinin numarası aynı kenardan çıkarsa ikisi aynı yeri gösterir sanılır.
-      const alike = spot.side === other.side && (spot.group || other.group) ? 250 : 0;
+      const alike = spot.side === other.side && (holds(spot, other) || holds(other, spot)) ? 250 : 0;
       return sum + near + over + alike + (meet(spot, other) ? 800 : 0);
     }, 0);
   // Her tur, öbürlerinin yerine bakıp her numaraya en iyi yeri yeniden arar.

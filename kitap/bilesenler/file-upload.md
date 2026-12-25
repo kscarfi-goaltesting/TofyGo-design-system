@@ -171,9 +171,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Dosya alanın üstüne gelince** | Yüzey tek renk olur ve "Drop to add" yazar. | `motion.state` |
-| **Dosya eklenince** | Satır alttan yerine oturur, altındakiler yer açar. | `motion.place` `motion.fade` |
-| **Dosya kaldırılınca** | Satır yerini hemen boşaltır ve aşağı doğru solar. | `motion.close` |
-| **Satırlar yer değiştirince** | Kalanlar eski yerinden yenisine kayar. | `motion.slide` |
+| **Dosya eklenince** | Yeri kayarak açılır, satır alttan yerine oturur. | `motion.slide` `motion.place` `motion.fade` |
+| **Dosya kaldırılınca** | Satır aşağı doğru solar, altındakiler kayarak yerini doldurur. | `motion.close` `motion.slide` |
 | **Yükleme ilerleyince** | Çubuk uzar, geri gitmez. | `motion.progress` |
 
 {% tabs %}
@@ -193,6 +192,12 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 }
 
 /* Dosya eklenince */
+.file-upload {
+  animation:
+    tg-slide-up var(--tg-motion-slide) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
 .file-upload__value {
   animation:
     tg-rise var(--tg-motion-place) backwards,
@@ -200,18 +205,17 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 }
 
 /* Dosya kaldırılınca */
+.file-upload__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
 .file-upload[data-closing] {
   opacity: 0;
   transform: translateY(var(--tg-offset-enter));
   transition:
     transform var(--tg-motion-close),
     opacity var(--tg-motion-close);
-}
-
-/* Satırlar yer değiştirince */
-.file-upload__marker {
-  transform: translateX(var(--x));
-  transition: transform var(--tg-motion-slide);
 }
 ```
 {% endcode %}
@@ -245,7 +249,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, transition, transitions, useTokens } from '@tofygo/react-native';
+import { animate, fade, rise, slideUp, transition, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -258,21 +262,22 @@ const t = useTokens(); // bileşenin içinde
 />
 
 // Dosya eklenince
+<Animated.View style={animate([slideUp, t.motion.slide], [fade, t.motion.fade])} />
+
 <Animated.View style={animate([rise(t.offset.enter), t.motion.place], [fade, t.motion.fade])} />
 
 // Dosya kaldırılınca
 <Animated.View
   style={[
-    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
-    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
   ]}
 />
 
-// Satırlar yer değiştirince
 <Animated.View
   style={[
-    { transform: [{ translateX: x }] },
-    transition(t.motion.slide, 'transform'),
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
   ]}
 />
 ```

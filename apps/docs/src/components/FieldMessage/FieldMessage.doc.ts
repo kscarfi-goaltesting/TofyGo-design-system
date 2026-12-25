@@ -34,9 +34,9 @@ export default {
   motion: {
     story: 'Checking',
     moments: [
-      { when: 'Cümle gelir', what: 'Kontrolün altından iner, ikonu küçükten bir kez oturur.', tokens: ['motion.place', 'motion.fade'] },
+      { when: 'Cümle gelir', what: 'Yeri kayarak açılır, cümle kontrolün altından iner, ikonu küçükten bir kez oturur.', tokens: ['motion.slide', 'motion.place', 'motion.fade'] },
       { when: 'Cümle değişir', what: 'Eskisi hemen kalkar, yenisi iner: iki yazı üst üste okunmaz.', tokens: ['motion.place', 'motion.fade'] },
-      { when: 'Alan düzelir', what: 'Yerini hemen boşaltır, geldiği yoldan döner.', tokens: ['motion.close'] },
+      { when: 'Alan düzelir', what: 'Geldiği yoldan döner, yeri kayarak kapanır. Altındaki buton parmağın altından kaçmaz.', tokens: ['motion.close', 'motion.slide'] },
     ],
   },
   writing: {

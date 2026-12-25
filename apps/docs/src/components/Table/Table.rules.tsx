@@ -40,8 +40,9 @@ export default {
         rowLabel={(row) => row.name}
         caption="Class ranking"
         columns={[
+          // Sıra başta durur: dar ekranda da ilk görünen odur.
+          { ...words, header: 'Place' },
           { ...name, header: 'Student' },
-          { ...words, header: 'Place', align: 'end' },
         ]}
       />
     ),

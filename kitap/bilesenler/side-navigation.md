@@ -157,6 +157,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dar kap** | Dar menüde kelimeler gizlenir, ikonlar yerinden oynamaz. Ad, üzerine gelince ya da odakla açılır; dokunmatik ekranda basılı tutulur. |
 | **Alt bölüm** | Dar menüde gizlenir. Her an gereken bir sayfa alt bölüme değil öğelere konur. |
 | **Üst bölüm** | Dar menüde de durur. Oradaki `Logo` uygulama simgesine kendiliğinden geçer. |
+| **Sayfa değişince** | Web’de yeni sayfa başından açılır; `href` verilen öğede bunu yönlendirici yapar. |
 | **Uzun liste** | Ekrana sığmayan menü kendi içinde kayar, sayfa yerinde kalır. |
 | **Uzun kelime** | İki satıra iner, kesilmez. |
 | **Boylar** | Boy verilmezse çocukta `lg`, yetişkinde `md` olur. |

@@ -4,6 +4,26 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25 Aralık)
 
+**Yardım eden kural, işi biten parçada zarar verdi.** Alttan gelen çubuk basılan şıkkı örtmesin diye ekran onu yukarı kaydırıyor. Aynı kural sözü bitmiş mikrofona da uygulandı ve konuşma ekranı 205 px kaydı, kapatma butonu ekrandan çıktı. Kural: basılan şey görünür kalır, işi biten şey için ekran oynamaz.
+
+**Ayrı ayrı doğru olan iki hareket üst üste bindi.** Sıralanan kartların her biri yeni yerine düzgün kayıyordu, ama yolun ortasında hepsi tek yığına giriyordu. Kural: listede hareket öğeye değil listeye bakılarak seçilir; birbirinin üstünden geçecek öğe kaymaz, yeni yerinde belirir.
+
+**Yeri birden açılan ileti butonu parmağın altından kaçırdı.** İletinin belirmesi yumuşaktı, açtığı yer değildi. Kendi testinde yalnızca iletiye bakmıştım. Kural: gelen parçanın yanında, altında kalanın kaç piksel ve kaç karede oynadığı da ölçülür.
+
+**Gizli çizim gerçek iş yapıyordu.** React Aria, kapalı listeyi de görünmeyen bir ağaçta bir kez çiziyor. Odağın döneceği yeri saklayan kod orada da çalıştı ve odağı sayfaya verdi. Kural: katmanın içindeki kod, katman açık değilse hiçbir şey saklamaz.
+
+**İki platformda aynı ad, ayrı soru.** `useAtLeast` web'de pencereyi, native'de kabı soruyor. Ekranın düzenini menünün içinde seçince web'de yazı bir harflik sütuna indi, native doğru durdu. Kural: ekranın düzeni menünün ve geçişin dışında seçilir, iki platformda sekiz boyda görüntüye bakılır.
+
+**Telefonda satır kendiliğinden daralmaz.** Şehir penceresi satırda kendi enini koruyor, yanındaki yazı sıfıra iniyordu. Tarayıcı bunu kendisi yaptığı için web'de görünmedi. Otuz sekiz parça aynı dar satırda ölçüldü, başka örneği çıkmadı. Kural: sabit enli her bileşen dar satırda, yanında uzun yazıyla ölçülür.
+
+**Kaydırma payı olmayan boyda ölçüm hiçbir şey kanıtlamadı.** Yeni sorunun başından açılıp açılmadığına 480 px yükseklikte baktım, sorun görünmedi: ekran zaten kaymıyordu. 360 px'te yeni soru öncekinin kaydığı yerde açıldı. Kural: ölçüm, kusurun çıkabileceği bir düzende yapılır.
+
+**`scrollIntoView` çerçevenin dışını da kaydırdı.** Haritadaki durağı ortaya getirirken belge sayfası da yerinden oynadı. Artık parça yalnızca kendi kayan kutusunda kaydırılır.
+
+**Test, ilk kare çizilmeden ekranı değiştiriyordu.** Dört hareket testi bir koşuda geçti, sonrakinde düştü. Kapla birlikte gelen parça ile sonradan gelen parçayı ilk kare ayırıyor; hızlı makinede o kare daha gelmemişti. Test yardımcısı artık ilk kareyi bekler, çünkü çocuk da görmediği ekranı değiştiremez.
+
+**Örneklerdeki butonlar süs olmuştu.** Belgede "Close", "Remove" ve "Bring it back" hiçbir şey yapmıyordu, çünkü örneğin durumu yoktu. Kural: canlı örnekteki her buton sonucunu gösterir; denetleyen kişi hepsine basar.
+
 **Safari'de bütün testler tek satır yüzünden düştü.** Testler, çizmeden önce markanın fontlarını yüklüyor. Yedek font yalnızca bilgisayarda varsa yüklenir, Safari'de yoktu ve bekleyen satır hepsini durdurdu. Kural: olmayabilen bir şey, hepsi birden beklenenlerin arasına konmaz.
 
 **Test tam sınırdaki sayıyı seçmişti.** Üç test burada geçti, GitHub'da öbür markalarda düştü. Aynı font orada 1 ile 2 piksel farklı ölçülüyor, kap da tam o kadar yer bırakıyordu. Kural: test sınırın iki yanında, uzağında durur ya da yazının enini kendisi ölçer.

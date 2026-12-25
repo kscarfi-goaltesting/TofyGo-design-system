@@ -11,7 +11,7 @@ import { forced } from '../../docs/src/doc/states.ts';
 import { subjects } from '../../docs/src/pages/screen-reader.ts';
 import { rootCode } from '../../../scripts/lib/ai-catalog.ts';
 import { components, root } from '../../../scripts/lib/components.ts';
-import { checkViews, missingTopics } from '../../../scripts/lib/docs-check.ts';
+import { checkViews, missingTopics, unknownNames } from '../../../scripts/lib/docs-check.ts';
 import { branded } from '../../../scripts/lib/site.ts';
 import { pages } from '../src/sayfalar.ts';
 
@@ -53,6 +53,13 @@ test('token’lar ve boylar küçükten büyüğe sıralanır', () => {
   assert.deepEqual(table.rows.map((row) => row.size), ['sm', 'md', 'lg']);
   const heights = table.rows.map(({ cells }) => Number.parseInt(sizeText(cells[0]!), 10));
   assert.deepEqual(heights, [...heights].sort((a, b) => a - b));
+});
+
+test('belgede kod biçiminde anılan bileşen gerçekten vardır', () => {
+  assert.equal(unknownNames(['Liste gelmezse `ErrorState` durur.']).length, 1);
+  // Bileşenin kendisi, etiketi, parçası, prop'uyla yazılışı ve dış kitaplığın bilinen adı geçer.
+  assert.deepEqual(unknownNames(['Yerine `Alert` konur.', '`<Button>` ve `Alert tone="info"`', '`Card.Header`', '`SafeAreaProvider` kökte durur.', 'ErrorState düz yazıda bir ad değildir.']), []);
+  for (const { doc } of docs) assert.deepEqual(unknownNames(JSON.stringify(doc).split('\\n')), []);
 });
 
 test('boyu olan her bileşenin tablosu, basılan her bileşenin hâl sırası var', () => collect(checkViews(components, meta)));

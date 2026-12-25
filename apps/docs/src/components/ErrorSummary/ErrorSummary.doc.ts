@@ -38,7 +38,7 @@ export default {
   motion: {
     story: 'Fixing',
     moments: [
-      { when: 'Liste gelir', what: 'Önce yeri açılır, sonra yukarıdan iner.', tokens: ['delay.answer', 'motion.open', 'motion.fade'] },
+      { when: 'Liste gelir', what: 'Önce yeri kayarak açılır, sonra kutu yukarıdan iner.', tokens: ['motion.slide', 'delay.answer', 'motion.open', 'motion.fade'] },
       { when: 'Bir alan düzelir', what: 'Satırın zemini yeşile döner, ok yerini tike bırakır. Hiçbir satır yer değiştirmez.', tokens: ['motion.state'] },
       { when: 'Satıra basılır', what: 'Satır yerinden oynamaz, zemini değişir.', tokens: ['motion.press-in', 'motion.press-out'] },
     ],

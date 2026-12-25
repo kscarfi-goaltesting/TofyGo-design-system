@@ -148,7 +148,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dar kap** | Dar kapta yol aşağı iner, duraklar bir sola bir sağa dizilir. |
 | **Geniş kap** | 600 px ve üstünde yol sıra sıra kıvrılır. Bir sırada en çok dört şehir durur, sıra bitince yol geri döner. Yana kaymaz. |
 | **Büyük yazı** | Harita adlarla birlikte uzar, son ad kesilmez. Uzun kelime bölünmez, sığana kadar küçülür. Yazı iki katıysa sıralı biçim 1200 px ister. |
-| **Uzun yol** | Harita aşağı uzar. Ekran açılınca bulunulan şehre siz kaydırırsınız. |
+| **Uzun yol** | Harita aşağı uzar. `scrollToCurrent` verilirse ekran açılınca bulunulan şehir ortaya gelir. Şehir zaten görünüyorsa sayfa oynamaz. |
 | **Eski şehre dönüş** | `reached` verilirse sonraki şehirler gezilmiş kalır. Tofy damganın yanında, yolun açıklığında durur. |
 | **Dokunma** | `onPressStop` verilirse gezilen ve bulunulan şehir buton olur. İleridekiler olmaz. |
 | **Boş hâl** | `city` verilmeyen durak düz bir damga yeri olarak görünür. Yol en az bir durak ister. |

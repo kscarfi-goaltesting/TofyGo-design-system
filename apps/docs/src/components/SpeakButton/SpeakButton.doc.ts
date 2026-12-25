@@ -30,6 +30,7 @@ export default {
     { topic: 'İkinci kez duyulmazsa', text: 'Örnek yavaş çalar ve `parts` verildiyse kelime parçalara ayrılır.' },
     { topic: 'Üçüncü kez duyulmazsa', text: '“Listen instead” mikrofonun altında belirir. Mikrofon açık kalır, isteyen yeniden dener.' },
     { topic: 'Hata hâli', text: 'İzin yoksa cümle suçlamaz ve öbür yolu gösterir. Butona dokununca izin yeniden istenir.' },
+    { topic: 'Söz bitince', text: 'İşi biten mikrofon için ekran kaymaz. Alttan gelen çubuk onu örterse mikrofon solarak çekilir.' },
     { topic: 'Gürültü', text: 'Ortam gürültülüyse “It’s loud here.” yazar. Yanlış sayılmaz, deneme artmaz.' },
     { topic: 'Bağlantı yoksa', text: 'Cümle internetin olmadığını söyler ve dinleyerek devam ettirir.' },
     { topic: 'Cihaz dinleyemiyorsa', text: 'Buton kapanır, "Listen instead" kalır.' },

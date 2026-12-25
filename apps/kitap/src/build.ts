@@ -21,6 +21,8 @@ import { marks, valueOf } from './sema.ts';
 import { prune } from './token.ts';
 
 const { values: options } = parseArgs({ options: { cikis: { type: 'string', default: `${root}apps/kitap/dist` }, taban: { type: 'string', default: new URL(address).pathname }, eksik: { type: 'boolean', default: false } } });
+/** Sitenin kökü. Sonundaki eğik çizgi unutulsa da 404 sayfası stilini bulur. */
+const base = options.taban.replace(/\/?$/, '/');
 missingPictures.allowed = options.eksik;
 const out = `${options.cikis.replace(/\/$/, '')}/`;
 const started = performance.now();
@@ -80,7 +82,7 @@ for (const [index, { page, up, html: body, headings }] of rendered.entries()) {
   write(page.path, readFileSync(`${root}kitap/${page.path}`, 'utf8').replaceAll('.gitbook/assets/', 'gorsel/'));
 }
 const lost: Page = missing();
-publish('404.html', shell({ page: lost, up: options.taban, body: `<p>Menüden bir bölüm seçin ya da arayın.</p><p><a class="git" data-ton="brand" href="${options.taban}"><span><strong>Kapağa dönün</strong><span>Bütün bölümler orada.</span></span>${icon('arrow-right')}</a></p><p class="kayip"><img src="${options.taban}gorsel/tofy/peek-in.svg" alt="Tofy kenardan merakla bakıyor." width="512" height="512" loading="lazy"></p>`, headings: [], pages, previous: undefined, next: undefined, css, js }));
+publish('404.html', shell({ page: lost, up: base, body: `<p>Menüden bir bölüm seçin ya da arayın.</p><p><a class="git" data-ton="brand" href="${base}"><span><strong>Kapağa dönün</strong><span>Bütün bölümler orada.</span></span>${icon('arrow-right')}</a></p><p class="kayip"><img src="${base}gorsel/tofy/peek-in.svg" alt="Tofy kenardan merakla bakıyor." width="512" height="512" loading="lazy"></p>`, headings: [], pages, previous: undefined, next: undefined, css, js }));
 
 // İlk aramada bir kez iner.
 const index = indexOf(rendered);

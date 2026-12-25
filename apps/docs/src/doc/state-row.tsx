@@ -35,19 +35,31 @@ function onStyles(place: () => void): () => void {
 
 /** Kesilen yanda parçanın çevresinde kalan pay: odak halkası da sığar. */
 const inset = 16;
-/** Kendi eni olan bileşenin penceresi, kenarı ve iç payıyla. `glance.css` ile aynıdır. */
-export const paneOf = (close: number) => close + 20;
+/** Penceresinin kenarı ve iç payıyla bileşenin eni. `glance.css` ile aynıdır. */
+const paneOf = (close: number) => close + 20;
+/** Bütün duran çizim en çok buraya kadar küçülür: üstündeki yazı okunur kalır. */
+const smallest = 0.7;
+/** Hücrenin istediği en. Kendi eni olmayan satırda `undefined`. */
+export const cellOf = ({ close, whole }: StateRow) => (close ? paneOf(close) : whole && whole * smallest);
 const focusable = 'button, a[href], input, textarea, [tabindex]';
 
 /** Bileşenin tek hâldeki kopyası: hareketsizdir, basılamaz. Hâl gerçekten yaşanmaz, bileşenin kendi stili çağrılır. */
-export function StateView({ state, row: { target = '.ds-press', narrow, focus, active, close }, children }: { state: StateName; row: StateRow; children: ReactNode }) {
+export function StateView({ state, row: { target = '.ds-press', narrow, focus, active, close, whole }, children }: { state: StateName; row: StateRow; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const window = box.current!;
+    let last: HTMLElement | undefined;
     const place = () => {
       openStates();
+      if (whole) {
+        const scale = window.clientWidth / whole;
+        window.querySelector<HTMLElement>('.doc-live')!.style.zoom = scale < 1 && scale >= smallest ? String(scale) : '';
+      }
       const part = [target, narrow].flatMap((selector) => (selector ? [...window.querySelectorAll<HTMLElement>(selector)] : [])).find((element) => element.getClientRects().length > 0);
       if (!part) return;
+      // Bileşen biçim değiştirince (dar hâli) hâl yeni parçaya geçer, eskisinde kalmaz.
+      if (last && last !== part) for (const element of window.querySelectorAll<HTMLElement>('[data-doc-state]')) for (const name of ['docState', 'pressed', 'held']) delete element.dataset[name];
+      last = part;
       if (close) {
         // Bileşen başından görünür: adı ve başlığı da okunur. Parça aşağıda kalıyorsa pencere yalnızca onu alacak kadar iner.
         const [outer, inner] = [window.getBoundingClientRect(), part.getBoundingClientRect()];
@@ -77,9 +89,10 @@ export function StateView({ state, row: { target = '.ds-press', narrow, focus, a
       forget();
       globalThis.clearTimeout(late);
     };
-  }, [state, target, narrow, focus, active, close]);
+  }, [state, target, narrow, focus, active, close, whole]);
+  const own = close ? paneOf(close) : whole;
   return (
-    <div className="doc-state" ref={box} inert data-close={close && ''} style={close ? ({ '--_own': `${paneOf(close)}px` } as CSSProperties) : undefined}>
+    <div className="doc-state" ref={box} inert data-close={close && ''} style={own ? ({ '--_own': `${own}px` } as CSSProperties) : undefined}>
       {children}
     </div>
   );

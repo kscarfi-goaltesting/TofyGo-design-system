@@ -135,6 +135,8 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 | `useSection`, `SectionArrow`, `ds-section__panel` | Açılıp kapanan bölüm. Kapalı içerik sayfada aranınca bulunur |
 | `useEdges(ref, yön)` | Kayan kutunun hangi yana devam ettiğini söyler |
 | `useDragAway` | Kutuyu iterek kapatma: Sheet ve Toast |
+| `moving(seçici, { opens, wraps })` | Sonradan gelen, giden ve yeri değişen öğenin hareketi. `opens`: kabın boyu da kayarak değişir, altındaki buton zıplamaz. `wraps`: satır değiştiren etiket öbürlerinin üstünden geçmez |
+| `toStart`, `showInMiddle` | Parçayı yalnızca kendi kayan kutusunda görünür yapar. `scrollIntoView` kullanma: çerçevenin durduğu sayfayı da kaydırır |
 | `SliderBox` | Slider ve RangeSlider'ın şeridi |
 | `Scrubber`, `PlayButton`, `JumpButton` | Ses ve video oynatıcısının ortak parçaları |
 | `WordFace`, `FaceBadge`, `Flip`, `LetterBox` | Oyunların kart yüzü, durum damgası, dönen kart, harf kutusu |
@@ -147,7 +149,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 | `ds-hidden` | Yalnızca ekran okuyucunun okuduğu yazı |
 | `ds-fade`, `ds-rise`, `ds-settle`, `ds-slide-up`, `ds-turn` | Ortak anahtar kareler |
 
-Native'de aynı adlı karşılıkları vardır. Ayrıca: `announce(text)`, `useAnnounceChange(text)` (butonun değiştirdiği değer okunur), `moveFocus`, `EmblemPrint`, `rise`, `settleFrom`, `slideUp`, `fade`.
+Native'de aynı adlı karşılıkları vardır. Ayrıca: `announce(text)`, `useAnnounceChange(text)` (butonun değiştirdiği değer okunur), `moveFocus`, `EmblemPrint`, `rise`, `settleFrom`, `slideUp`, `fade`. Gelen, giden ve kayan öğe `useMoves` ve `MovingGroup`, boyu kayarak değişen kap `Opening`, sırası değişen liste `useShuffle` alır. Kayan ekrandan bir yeri göstermesi `RevealContext` ile istenir: `reveal(parça)`, `reveal(parça, 'start')`, `reveal(parça, 'middle')`.
 
 Davranışı zor olanlar `react-aria-components` alt yolundan gelir: `import { Select } from 'react-aria-components/Select'`. Hangileri olduğu ve kendi eklememiz gerekenler: `docs/decisions/0004-web-davranis-katmani.md`. Denenmiş örnekler `docs/olcumler/davranis-katmani/src/` içinde. RAC'ın `className` ve `data-*` durumlarını bizim sınıf adlarımızla kullan. RAC kendi olay adını kullansa da bizim prop adımız `onPress` kalır. Yeni bir alt yol alırsan `packages/react/vitest.config.ts` içindeki `behaviors` listesinde olduğuna bak; yoksa test sırasında "Vite unexpectedly reloaded" hatası çıkar.
 
@@ -181,7 +183,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - **Dizinin içinde** kök öğe `useRowItem()` alır: yan yana dizide daralır, hizalı dizide kabını aşmaz. Yazısı kadar duran parça (çip, etiket, bağlantı) `useFitItem()`, yazılan kutu ve kaydırıcı `useWideItem()` alır. `fit-content` telefonda çalışmaz.
 - **Kendi sınırı olan parça** `useUpTo(sınır)` alır. `width: '100%'` ile sayı olan `maxWidth` birlikte yazılmaz: iç içe dizide parça ekrandan taşar.
 - **Satırda kalan yeri alan yazı** `restOfRow` alır, `flex: 1` almaz: hizalı kapta harfler alt alta iner. Sarılan satırda büyüyen yazıya `flexShrink: 0, maxWidth: '100%'` yazılır, yoksa satır bölünmez.
-- **Kap kırılımı** `useAtLeast('md')`. Kendi kabını ölçen bileşen `useContainer()` ve `ContainerScope` kullanır.
+- **Kap kırılımı** `useAtLeast('md')`. Kendi kabını ölçen bileşen `useContainer()` ve `ContainerScope` kullanır. Web'de aynı ad pencereye bakar: ekranın düzenini iki platformda aynı yerde seçmek için karar, menünün ve geçişin dışında verilir.
 - **Roller:** `role`, `aria-label`, `aria-selected`, `aria-checked`, `aria-expanded`, `aria-disabled`, `aria-busy`, `accessibilityHint`. Duyuru `announce(text)`, imleç taşıma `moveFocus(ref.current)`.
 - **Dokunma alanı** `hitSlop`: `PressBox touch={{ width, height }}` kendisi hesaplar.
 - **Hareket** Reanimated'in CSS motorunda, web'dekiyle aynı token'larla: durum değişince `transition(t.motion.state, 'opacity')`, ekrana girince `animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])`. Anahtar kareyi `fromTokens` içinde ya da modül düzeyinde kur; her çizimde yeni nesne hareketi baştan başlatır. `useSharedValue` yalnızca parmağı izleyen harekette. `setState` ile kare kare hareket yok.
@@ -231,7 +233,8 @@ Ağır kalkar, hızlı basar, iz bırakır.
 | Damga | `motion.stamp-lift`, `stamp-press`, `stamp-ring` |
 | Sırayla gelme | `delay.segment`, `pair`, `bar`, `letter`, `step` |
 
-- Yalnızca `transform` ve `opacity` canlanır. Yükseklik, genişlik, renk ve `clip-path` canlanmaz.
+- Yalnızca `transform` ve `opacity` canlanır. Yükseklik, genişlik, renk ve `clip-path` canlanmaz. İki yazılı istisna vardır, nedeni satırın üstüne yazılır: boyu içeriğiyle değişen kap (`opens`, `Opening`) ve yerinde duran parçanın boyası ([0011](decisions/0011-hareket-ve-tofy.md)).
+- Sonradan gelen parçanın altında başka bir şey duruyorsa yeri birden açılmaz: alttaki buton parmağın altından kaçar.
 - `settle` eğrisi yalnızca konum, dönme ve boyutta; `opacity` ile kullanılmaz.
 - Giren parça iki animasyonu birlikte alır: `animation: ds-rise var(--ds-motion-open), ds-fade var(--ds-motion-fade)`. Azaltılmış harekette ilki 0 ms olur, 150 ms'lik belirme kalır. `both` yazma: hareket bitmiş sayılmaz, testler ve denetim beklemede kalır. Gecikmeli hareket `backwards`, zincirin sonraki halkaları `forwards` alır.
 - Anahtar karenin içindeki eğri `token(ease.press)` diye yazılır. Chromium orada `var()` okumaz.

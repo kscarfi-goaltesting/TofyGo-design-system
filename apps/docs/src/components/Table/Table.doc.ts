@@ -40,8 +40,8 @@ export default {
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Sıralama değişince', what: 'Satırlar eski yerinden yenisine kayar. Hareket sürerken yeniden sıralanırsa bulunduğu yerden döner.', tokens: ['motion.slide'] },
-      { when: 'Satır eklenince', what: 'Yeni satır yerinde belirir, öbürleri ona yer açar.', tokens: ['motion.fade'] },
+      { when: 'Sıralama değişince', what: 'Yeri değişen satır yeni yerinde belirir, öbürleri durur. Satırlar birbirinin üstünden geçmez.', tokens: ['motion.fade'] },
+      { when: 'Satır eklenince', what: 'Yeni satır yerinde belirir, öbürleri kayarak ona yer açar.', tokens: ['motion.fade', 'motion.slide'] },
       { when: 'Yükleme bitince', what: 'Yer tutucu, gelen satırların üstünden solar.', tokens: ['motion.close'] },
     ],
   },

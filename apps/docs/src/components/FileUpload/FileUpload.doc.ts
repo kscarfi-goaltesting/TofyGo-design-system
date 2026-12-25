@@ -41,9 +41,8 @@ export default {
     story: 'Uploading',
     moments: [
       { when: 'Dosya alanın üstüne gelince', what: 'Yüzey tek renk olur ve "Drop to add" yazar.', tokens: ['motion.state'] },
-      { when: 'Dosya eklenince', what: 'Satır alttan yerine oturur, altındakiler yer açar.', tokens: ['motion.place', 'motion.fade'] },
-      { when: 'Dosya kaldırılınca', what: 'Satır yerini hemen boşaltır ve aşağı doğru solar.', tokens: ['motion.close'] },
-      { when: 'Satırlar yer değiştirince', what: 'Kalanlar eski yerinden yenisine kayar.', tokens: ['motion.slide'] },
+      { when: 'Dosya eklenince', what: 'Yeri kayarak açılır, satır alttan yerine oturur.', tokens: ['motion.slide', 'motion.place', 'motion.fade'] },
+      { when: 'Dosya kaldırılınca', what: 'Satır aşağı doğru solar, altındakiler kayarak yerini doldurur.', tokens: ['motion.close', 'motion.slide'] },
       { when: 'Yükleme ilerleyince', what: 'Çubuk uzar, geri gitmez.', tokens: ['motion.progress'] },
     ],
   },

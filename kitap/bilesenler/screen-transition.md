@@ -146,6 +146,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Dokunma** | Geçiş hiç bekletmez. Ekrana dokunulunca yeni ekran hemen yerindedir ve dokunuş ona gider. |
 | **Eski ekran** | Gözden çıkana kadar durur, basılamaz ve okunmaz. İçindeki yazı gittiği hâliyle gider. |
+| **Kaydırılmış sayfa** | Yeni ekran başından başlar. Çocuk aşağı kaydırıp cevap verdiyse sıradaki sorunun başı yine görünür. |
 | **Yön** | `back` geri dönüştür, sayfa öbür yana kayar. |
 | **Yeni şehir** | `kind="city"` dar kapta Tofy'yi 2,4 saniye yürütür. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir. |
 | **Boy** | Bulunduğu alanı doldurur. İçindeki ekran kendi zeminini getirir. |

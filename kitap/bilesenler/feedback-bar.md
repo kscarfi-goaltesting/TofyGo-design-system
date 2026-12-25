@@ -149,7 +149,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dokununca** | Ekrana dokunmak süren hareketi son hâline getirir. Sonraki soruya yalnızca buton geçirir. |
 | **Dar kap** | Buton sözün altına iner ve satırı doldurur. Geniş kapta sağda durur. |
 | **Yatay telefon** | Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır. |
-| **Örtmemek** | Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan yeri görünür tutar. |
+| **Örtmemek** | Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan şıkkı görünür tutar. İşi biten mikrofon için ekran kaymaz, örtülen mikrofon solar. |
 | **Büyük yazı** | Söz Tofy’nin yanına sığmazsa altına iner. Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar. |
 | **İpucu** | İki yol var. İpucu tek cümleyse `message` ile çubukta yazar, buton "Try again" olur. `message` verilmezse buton "Show a hint" der ve ekran HintButton’ı açar. |
 | **Sesi olmayan soru** | `hasAudio={false}` verilir. Çubuk "Not yet. Look once more." yazar, buton "Try again" olur. |

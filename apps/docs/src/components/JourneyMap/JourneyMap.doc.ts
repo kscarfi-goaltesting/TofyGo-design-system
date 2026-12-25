@@ -26,7 +26,7 @@ export default {
     { topic: 'Dar kap', text: 'Dar kapta yol aşağı iner, duraklar bir sola bir sağa dizilir.' },
     { topic: 'Geniş kap', text: '600 px ve üstünde yol sıra sıra kıvrılır. Bir sırada en çok dört şehir durur, sıra bitince yol geri döner. Yana kaymaz.' },
     { topic: 'Büyük yazı', text: 'Harita adlarla birlikte uzar, son ad kesilmez. Uzun kelime bölünmez, sığana kadar küçülür. Yazı iki katıysa sıralı biçim 1200 px ister.' },
-    { topic: 'Uzun yol', text: 'Harita aşağı uzar. Ekran açılınca bulunulan şehre siz kaydırırsınız.' },
+    { topic: 'Uzun yol', text: 'Harita aşağı uzar. `scrollToCurrent` verilirse ekran açılınca bulunulan şehir ortaya gelir. Şehir zaten görünüyorsa sayfa oynamaz.' },
     { topic: 'Eski şehre dönüş', text: '`reached` verilirse sonraki şehirler gezilmiş kalır. Tofy damganın yanında, yolun açıklığında durur.' },
     { topic: 'Dokunma', text: '`onPressStop` verilirse gezilen ve bulunulan şehir buton olur. İleridekiler olmaz.' },
     { topic: 'Boş hâl', text: '`city` verilmeyen durak düz bir damga yeri olarak görünür. Yol en az bir durak ister.' },

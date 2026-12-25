@@ -151,8 +151,9 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Alt parça** | `footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar. |
 | **İki alt çubuk** | Ana buton menünün üstünde duracaksa `footer` içine önce `ActionBar`, sonra `NavigationBar` yazılır. Alt alta durur, içerik kayarken yerlerinde kalırlar. |
 | **Kaydırma** | Telefonda `scroll` verilince içerik kayar, alt parça yerinde durur. Web’de sayfa zaten kayar. |
-| **Alttan çubuk gelince** | Telefonda içerik kısalır. Basılan yer dışarıda kalacaksa ekran onu çubuğun üstüne kaydırır. |
+| **Alttan çubuk gelince** | Telefonda içerik kısalır. Basılan şık dışarıda kalacaksa ekran onu çubuğun üstüne kaydırır. |
 | **Geniş ekran** | İçerik 680 pikselde durur ve ortalanır. Tablolu yetişkin ekranına `width="wide"` verilir, sınır 1280 olur. Alttaki çubuğun içi de içerikle aynı iki kenarda durur. |
+| **Tablet** | Eni ve boyu 600 pikseli geçen ekranda kenar boşluğu 32 piksel olur. Alttaki çubuğun içi de aynı kenarda başlar. |
 | **Dar kap** | Telefonda kenar boşluğu 24 pikseldir, içerik ekranı doldurur. Yatayda çentiğin payı da bırakılır. |
 | **Uzun metin** | İçerik uzayınca ekran kayar, alt parça yerinde kalır. |
 | **Boş hâl** | Zemin ekranı doldurur, içerik az olsa da altta başka renk görünmez. Boş ekranı `EmptyState` anlatır. |

@@ -158,9 +158,9 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Cümle gelir** | Kontrolün altından iner, ikonu küçükten bir kez oturur. | `motion.place` `motion.fade` |
+| **Cümle gelir** | Yeri kayarak açılır, cümle kontrolün altından iner, ikonu küçükten bir kez oturur. | `motion.slide` `motion.place` `motion.fade` |
 | **Cümle değişir** | Eskisi hemen kalkar, yenisi iner: iki yazı üst üste okunmaz. | `motion.place` `motion.fade` |
-| **Alan düzelir** | Yerini hemen boşaltır, geldiği yoldan döner. | `motion.close` |
+| **Alan düzelir** | Geldiği yoldan döner, yeri kayarak kapanır. Altındaki buton parmağın altından kaçmaz. | `motion.close` `motion.slide` |
 
 {% tabs %}
 
@@ -169,10 +169,18 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% code title="field-message.css" %}
 ```css
 /* Cümle gelir */
-.field-message__mark {
-  animation:
-    tg-settle var(--tg-motion-place) backwards,
-    tg-fade var(--tg-motion-fade) backwards;
+.field-message__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
+.field-message__item {
+  transform: translateY(var(--y));
+  transition: transform var(--tg-motion-place);
+}
+
+.field-message__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
 /* Cümle değişir */
@@ -183,6 +191,11 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 }
 
 /* Alan düzelir */
+.field-message__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
 .field-message[data-closing] {
   opacity: 0;
   transform: translateY(var(--tg-offset-enter));
@@ -200,17 +213,38 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, settleFrom, transitions, useTokens } from '@tofygo/react-native';
+import { animate, fade, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Cümle gelir
-<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { transform: [{ translateY: y }] },
+    transition(t.motion.place, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fade, t.motion.fade])} />
 
 // Cümle değişir
 <Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
 
 // Alan düzelir
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
 <Animated.View
   style={[
     { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },

@@ -755,11 +755,11 @@ async function measure({ stage, scene, moment, start, heard, signal, round }: Ru
       characters.set(motion, one);
       if (one.drawn || holder.dataset.playing === undefined || layers.children.length !== 1 || layers.firstElementChild === one.before) continue;
       one.drawn = true;
-      const { cues, duration } = characterMotions[motion];
+      const { cues, duration, loop } = characterMotions[motion];
       // Çizimi oynatan parça ilk seferde ağdan gelir. Gerçek kullanım hazır hâlidir: ölçü baştan alınır.
       if (clock.now() - one.began > late && round < 3) spoiled = true;
-      // Çizim ilk vuruşundan önce geldiyse hareket o kadar ileriden başlar: başı yine istendiği andır.
-      const from = clock.now() - one.began < cues[0]! ? one.began : clock.now();
+      // Bir kez oynayan hareketin çizimi ilk vuruşundan önce geldiyse hareket o kadar ileriden başlar: başı yine istendiği andır. Döngü hep baştan başlar.
+      const from = !loop && clock.now() - one.began < cues[0]! ? one.began : clock.now();
       const main = scene.strikes.some((strike) => 'motion' in strike && strike.motion === motion);
       bars.push({ from, to: from + duration, main });
       if (main) hits.push(...cues.map((cue) => from + cue));
@@ -940,6 +940,8 @@ interface Strip {
   /** Sesin ve titreşimin atlanan başı, ms. Yalnızca hareket azaltılınca vardır. */
   skip: number;
 }
+/** Ölçülmüş anlar: yeniden seçilen an beklemeden hazırdır. */
+const measured = new Map<MomentName, Strip>();
 type Place = CSSProperties & Partial<Record<`--_${string}`, number | string>>;
 /** Eksende bir yer. */
 const spot = (ms: number, more?: Place): Place => ({ '--_at': ms, ...more });
@@ -1197,9 +1199,12 @@ export function Studio({ sound }: { sound: StudioSound }) {
   const [phase, setPhase] = useState<Phase>('measure');
   /** Şeritlerin çizgisi yürüyor mu? Sahnenin ilk karesiyle aynı anda başlar. */
   const [going, setGoing] = useState(false);
+  const [strip, setStrip] = useState<Strip>();
   const change = (next: MomentName) => {
+    const known = measured.get(next);
     setMoment(next);
-    setPhase('measure');
+    setStrip(known);
+    setPhase(known ? 'ready' : 'measure');
     setGoing(false);
   };
   if (linked !== link) {
@@ -1213,7 +1218,6 @@ export function Studio({ sound }: { sound: StudioSound }) {
   }, []);
 
   const [shown, setShown] = useState<Shown>();
-  const [strip, setStrip] = useState<Strip>();
   const now = strip?.moment === moment ? strip : undefined;
   const heard = useRef<Run['heard']>({});
   const life = useRef<AbortController>(undefined);
@@ -1247,8 +1251,14 @@ export function Studio({ sound }: { sound: StudioSound }) {
       else flushSync(() => setShown({ ...next, on: true }));
     };
   };
+  /** Anın ölçüsü. Hareket ayarı o günden sonra değiştiyse geçmez. */
+  const known = () => {
+    const trace = measured.get(moment)?.trace;
+    return trace?.still === isStill(stage.current!) ? trace : undefined;
+  };
   const perform = async (mode: Mode, scene: Scene, wave: Wave | undefined, signal: AbortSignal) => {
-    let trace = mode === 'measure' ? undefined : now?.trace;
+    const old = known();
+    let trace = old;
     for (let round = 1; !trace; round++) {
       const release = keepSeen(stage.current!);
       try {
@@ -1261,10 +1271,14 @@ export function Studio({ sound }: { sound: StudioSound }) {
       }
     }
     const skip = trace.still ? firstOf(moment) : 0;
-    setStrip({ moment, scene, trace, wave: skip ? await waveOf(moment, sound.turn(moment), skip) : wave, skip });
-    if (mode === 'measure') return;
+    const next = { moment, scene, trace, wave: skip ? await waveOf(moment, sound.turn(moment), skip) : wave, skip };
+    measured.set(moment, next);
+    setStrip(next);
+    // Ölçü sahneyi oynatarak alınır. Bilinen anda da sahne boş durmaz: sessizce bir kez oynar.
+    if (mode === 'measure' && !old) return;
 
     const start = await set(scene, signal);
+    if (mode === 'measure') return void (signal.aborted || start());
     // Göz önce duran hâli görür.
     await pause(timing.characterBreath, signal);
     if (signal.aborted) return;
@@ -1284,7 +1298,7 @@ export function Studio({ sound }: { sound: StudioSound }) {
     life.current?.abort();
     const { signal } = (life.current = new AbortController());
     if (mode !== 'measure') sound.take(() => signal.aborted || halt());
-    setPhase(mode);
+    setPhase(mode === 'measure' && known() ? 'ready' : mode);
     setGoing(false);
     try {
       // Ses dokunuşun içinde açılır: tarayıcı sonrakine izin vermez. Ok tuşuyla hızla geçilen anlar inmez.

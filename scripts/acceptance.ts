@@ -13,6 +13,7 @@ import type { BrowserContext, Locator, Page } from 'playwright';
 import { PNG } from 'pngjs';
 import { Graph } from '../apps/docs/src/doc/graph.ts';
 import { readLinks } from '../apps/docs/src/doc/links.ts';
+import { unseen as undrawn, ways } from '../apps/docs/src/doc/screen-ways.ts';
 import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
 import { readApi } from './lib/api.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
@@ -484,9 +485,12 @@ const sections = ['ne-zaman', 'ornek', 'parcalar', 'olculer', 'cesitler', 'kural
 /**
  * Her bileşen sayfasında on üç bölüm sırayla vardır, kuralların iki yanı da çizilmiştir, canlı örneğin kodu zorunlu prop'u atlamaz.
  * Kod kutusu dosyanın aynısını kopyalar: 1280 px'te iki platform yan yana, 390 px'te sekmededir.
+ * Bağları bölümünde bileşen, geçtiği gerçek ekranda işaretlidir; örnek ekranların hiçbirinde görünmeyen bunu yazar.
  */
 async function pages(): Promise<Outcome> {
   const problems: string[] = [];
+  const graph = new Graph(Graph.ofPieces(await readLinks(process.env.DS_BRAND)));
+  let marked = 0;
   const api = readApi();
   let rules = 0;
   let copied = 0;
@@ -537,9 +541,14 @@ async function pages(): Promise<Outcome> {
         else copied++;
       }
     }
+    const isUsed = !undrawn.has(name) && graph.reach(name).some(({ layer }) => layer === 'screen');
+    const [sign, missing] = !isUsed ? [':scope > .doc-lineage__none', 'hiçbir ekranda görünmediği yazmıyor'] : ways[name]?.brief ? ['.doc-glimpse iframe', 'geçtiği ekran yok'] : ['.doc-glimpse .doc-ring', 'geçtiği gerçek ekranda işaretli değil'];
+    await page.locator('.doc-ties').scrollIntoViewIfNeeded();
+    if (!(await page.locator('.doc-ties').locator(sign).first().waitFor({ state: 'attached', timeout: 30_000 }).then(() => true, () => false))) problems.push(`${name}: ${missing}`);
+    else if (isUsed) marked++;
     // Sekmeler tek panoyu paylaşır; her sayfa kendi panosuna yazar.
   }, { viewport: { width: 1280, height: 900 } }, (context) => context.addInitScript(() => Object.defineProperty(Clipboard.prototype, 'writeText', { value: (text: string) => { (window as unknown as { copied: string }).copied = text; return Promise.resolve(); } })));
-  return { summary: `${items.length} bileşen sayfasının hepsinde on üç bölüm sırayla var; ${rules} doğru-yanlış çifti çizili; kod ${copied} kez kopyalandı, hepsi dosyanın aynısı; ${live} canlı örneğin kodunda zorunlu prop eksik değil`, problems };
+  return { summary: `${items.length} bileşen sayfasının hepsinde on üç bölüm sırayla var; ${rules} doğru-yanlış çifti çizili; kod ${copied} kez kopyalandı, hepsi dosyanın aynısı; ${live} canlı örneğin kodunda zorunlu prop eksik değil; ${marked} bileşen geçtiği gerçek ekranla duruyor, kalanı örnek ekranlarda görünmediğini yazıyor`, problems };
 }
 
 /** Bileşen sayfası açılınca, kaydırmadan: canlı örnek ve "ne zaman" görünür. Telefonda ve bilgisayarda. */
@@ -603,6 +612,27 @@ async function measures(): Promise<Outcome> {
   return { summary: `${items.length - explained} bileşenin gerçek çizimi ölçüldü: ${read} etiketin sayısı token'ının değeriyle aynı; ölçüsü olmayan ${explained} bileşen nedenini yazıyor`, problems };
 }
 
+/** Seçim çerçevesinin çizgisi ve dış halkası örneğin yazısının üstünden geçiyorsa o yazı. */
+const crossed = (page: Page) =>
+  page.evaluate(() => {
+    const ring = document.querySelector('.doc-trace__veil .doc-ring')!;
+    const [line, halo] = [parseFloat(getComputedStyle(ring).borderTopWidth), parseFloat(getComputedStyle(ring).outlineWidth)];
+    const box = ring.getBoundingClientRect();
+    const range = document.createRange();
+    const walker = document.createTreeWalker(ring.closest('.doc-trace__veil')!.parentElement!.querySelector('.doc-live')!, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const { currentNode: text } = walker;
+      if (!text.textContent!.trim() || text.parentElement!.closest('.ds-hidden')) continue;
+      range.selectNodeContents(text);
+      for (const { left, right, top, bottom } of range.getClientRects()) {
+        const meets = right > box.left - halo && left < box.right + halo && bottom > box.top - halo && top < box.bottom + halo;
+        const inside = left >= box.left + line && right <= box.right - line && top >= box.top + line && bottom <= box.bottom - line;
+        if (meets && !inside) return text.textContent!.trim();
+      }
+    }
+    return null;
+  });
+
 /** Canlı örnekte seçilen parçanın zinciri görünür, değerler temayla değişir. Tersine de gidilir: token'ın sayfası onu kullanan bileşeni gösterir. */
 async function trace(): Promise<Outcome> {
   const problems: string[] = [];
@@ -622,6 +652,8 @@ async function trace(): Promise<Outcome> {
       if (index) await page.keyboard.press('ArrowDown');
       const rows = await page.locator('.doc-chains__row').evaluateAll((all) => all.map((row) => ({ value: row.querySelector('.doc-now strong')!.textContent, path: [...row.querySelectorAll('.doc-token-link, .doc-chains__cell:first-child > code')].map((step) => step.textContent), where: row.querySelector('.doc-chains__end strong')!.textContent })));
       if (!rows.length) problems.push(`${theme}: ${index + 1}. parçanın token'ı yok`);
+      const over = await crossed(page);
+      if (over) problems.push(`${theme}: ${index + 1}. parçanın çerçevesi "${over}" yazısının üstünden geçiyor`);
       for (const { value, path, where } of rows) {
         const row = tokens.get(path.at(-1) ?? '');
         steps++;
@@ -668,7 +700,22 @@ async function atlas(): Promise<Outcome> {
     if (!next || picked !== next || next === chosen.at(-1)!.id) problems.push(`Ok ve Enter sıradaki parçayı seçmedi: ${picked}`);
     if ((await page.locator('.doc-map [tabindex="0"]').count()) !== 1) problems.push('Harita klavyede tek durak değil');
   });
-  return { summary: `Haritadaki ${graph.nodes.length} addan ${chosen.length} tanesinin bağları koddakiyle aynı, 1280 px'te çizimde ve 390 px'te listede; ok tuşu ve Enter ile seçiliyor`, problems };
+  // Storybook'un kendi penceresinde adresin sonu dıştadır ve geç yazılır. Kart yine dokunulan adı gösterir, bir öncekini değil.
+  await each([
+    { id: 'temel-harita', card: '.doc-map__name', list: '.doc-map [data-node]', wanted: ['Stamp', 'AudioButton', 'Celebration'] },
+    { id: 'temel-tokenlar', card: '.doc-token-detail__name', list: '.doc-tokens button', wanted: ['fill.accent.default', 'fill.danger.default', 'fill.correct.default'] },
+  ], async ({ id, card, list, wanted }, page) => {
+    await page.goto(`${at('storybook')}/?path=/docs/${id}--belge`);
+    const frame = (await (await page.waitForSelector('#storybook-preview-iframe', { timeout: 30_000 })).contentFrame())!;
+    await frame.locator(card).waitFor({ timeout: 30_000 });
+    for (const name of wanted) {
+      await frame.locator(list).filter({ hasText: name }).first().click();
+      const read = () => frame.locator(card).evaluate((own) => own.textContent!.replace(/\u200b/g, '').trim());
+      for (let waited = 0; waited < 10 && !(await read()).startsWith(name); waited++) await page.waitForTimeout(100);
+      if (!(await read()).startsWith(name)) problems.push(`Storybook penceresinde ${name} seçildi, kart ${await read()} gösteriyor`);
+    }
+  }, { viewport: { width: 1280, height: 900 } });
+  return { summary: `Haritadaki ${graph.nodes.length} addan ${chosen.length} tanesinin bağları koddakiyle aynı, 1280 px'te çizimde ve 390 px'te listede; ok tuşu ve Enter ile seçiliyor. Storybook'un penceresinde haritanın ve token gezgininin kartı dokunulan adı gösteriyor`, problems };
 }
 
 /** "Parçaları" çiziminde listedeki her parçanın numarası vardır; numaralar birbirine binmez ve çizimin dışına taşmaz. */
@@ -870,6 +917,13 @@ async function studio(): Promise<Outcome> {
     if (!(await reached(next, 'ready')) || !page.url().endsWith(`#studyo=${next}`)) say(last, `ok tuşu sıradaki anı (${next}) seçmedi`);
     await page.keyboard.press('Space');
     if (!(await reached(next, 'play'))) say(next, 'Boşluk oynatmadı');
+    const isReady = await page.evaluate(async (moment) => {
+      document.querySelector<HTMLElement>(`.doc-studio [role=option][data-moment="${moment}"]`)!.click();
+      await new Promise(requestAnimationFrame);
+      const { dataset } = document.querySelector<HTMLElement>('.doc-studio')!;
+      return dataset.moment === moment && dataset.phase === 'ready' && document.querySelector('.doc-studio__verdict') !== null;
+    }, own[0]!);
+    if (!isReady) say(own[0]!, 'bir kez ölçüldü, yeniden seçilince yine bekletiyor');
   }, {}, (context) => context.addInitScript(() => {
     const { prototype } = AudioBufferSourceNode;
     const { start } = prototype;
@@ -880,7 +934,16 @@ async function studio(): Promise<Outcome> {
       return start.apply(this, args);
     };
   }));
-  return { summary: `${played} an stüdyoda kendi bileşeniyle oynadı. Görüntü, ses ve titreşim iPhone, Android ve tarayıcıda en çok ${widest} ms arayla vuruyor, sınır ${near}. Ok tuşu, Boşluk, yavaş oynatma ve durdurma çalışıyor; 390 px'te taşma yok. Hareket azaltılınca da her şerit dolu ya da nedeni yazılı`, problems };
+  // Döngünün çizimi her açılışta başka bir anda iner; sesi yine adımın üstüne düşer.
+  await each([1, 2, 3, 4, 5, 6], async (turn, page) => {
+    await page.goto('about:blank');
+    await page.goto(`${docs('temel-ses')}#studyo=character-walk`);
+    await page.locator('.doc-studio[data-moment="character-walk"][data-phase="ready"]').waitFor({ timeout: 30_000 });
+    const gap = Number(await page.locator('.doc-studio__verdict').getAttribute('data-gap'));
+    widest = Math.max(widest, gap);
+    if (gap > near) problems.push(`character-walk, ${turn}. açılış: vuruşlar arasında ${gap} ms var, sınır ${near}`);
+  }, { viewport: { width: 1280, height: 900 } });
+  return { summary: `${played} an stüdyoda kendi bileşeniyle oynadı. Görüntü, ses ve titreşim iPhone, Android ve tarayıcıda en çok ${widest} ms arayla vuruyor, sınır ${near}. Ok tuşu, Boşluk, yavaş oynatma ve durdurma çalışıyor, ölçülmüş an yeniden seçilince hazır; 390 px'te taşma yok. Hareket azaltılınca da her şerit dolu ya da nedeni yazılı`, problems };
 }
 
 /** "Markalar" sayfası: örnek ekranların hepsi bütün markalarda, iki platformda, açıkta ve koyuda. Her çerçeve kendi markasının ekranını gerçekten çizer. */

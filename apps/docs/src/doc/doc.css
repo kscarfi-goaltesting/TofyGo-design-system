@@ -877,6 +877,11 @@
   transition: none !important;
 }
 
+/* Bileşene en aranırken sahne boş durur: örnek gözün önünde daralıp açılmaz. */
+.doc-anatomy__stage[data-measuring] > * {
+  opacity: 0;
+}
+
 .doc-anatomy__stage [data-doc-hidden] {
   display: none;
 }
@@ -1118,6 +1123,21 @@
 .doc-rule[data-wide] .doc-live {
   /* token-dışı: içi, bileşenlerin geniş hâle geçtiği 600 px'i aşar */
   min-inline-size: 42rem;
+}
+
+/* Kenardan kesilen çizim yarım sanılmasın: kaydığı üstünde yazar. Eşik, sahnenin eni ve iki kenarıdır. */
+@container doc not (min-width: 42.5rem) {
+  .doc-rule[data-wide] > .doc-rule__side {
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .doc-rule[data-wide] > .doc-rule__side::before {
+    content: 'Çizim yana kayar.';
+    padding: var(--ds-space-xs) var(--ds-space-sm) 0;
+    background-color: var(--ds-surface-canvas);
+    color: var(--ds-text-soft);
+    font: var(--ds-type-helper);
+  }
 }
 
 .doc-rule__stage .doc-live > * {

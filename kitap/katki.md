@@ -100,6 +100,7 @@ Açık, koyu, 390 px ve 1280 px. Testten geçmek yetmez.
 - Bileşen sayfaları üretilir. Metni düzeltmek için `X.doc.ts` dosyasını değiştirin.
 - Öteki sayfalar `kitap/` klasöründe düz Markdown’dır. Doğrudan düzeltin.
 - Bir sayfanın üretilip üretilmediği dosyanın başındaki `uretildi` satırında yazar.
+- Yeni hikâyenin kapağı önizleme açıkken çekilir: `node apps/kitap/src/gorseller.ts button --eksik --onizleme`.
 
 ## Göndermek
 

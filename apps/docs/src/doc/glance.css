@@ -166,18 +166,27 @@
   min-block-size: 0;
 }
 
-/* Çok parçalı bileşenin penceresi. Bileşen bütün eniyle durur, yalnızca boyu kesilir. İç pay odak halkasınındır. */
-.doc-state[data-close] {
-  max-block-size: var(--doc-w-lg);
-  overflow: hidden;
+/* Kendi eni olan bileşen hücrenin ortasında durur. */
+.doc-state[style] {
   inline-size: min(100%, var(--_own));
   margin-inline: auto;
+}
+
+/* Çok parçalı bileşenin penceresi. Bileşen bütün eniyle durur, yalnızca boyu kesilir. İç pay odak halkasınındır. */
+.doc-state[data-close] {
+  max-block-size: var(--doc-w-xl);
+  overflow: hidden;
   border: var(--ds-line-width-divider) solid var(--ds-border-divider);
   border-radius: var(--ds-radius-inner);
 }
 
 .doc-state[data-close] .doc-live {
   padding: var(--ds-space-xs);
+}
+
+/* Alt alta dizilen geniş bileşenin (tablo) hâlleri tek ekranda kalsın diye başı görünür. */
+.doc-glance__table[data-stacked] .doc-state[data-close] {
+  max-block-size: calc(2 * var(--doc-w-2xs));
 }
 
 /* Boylar. Dar yerde iki sütun: örnekler, altlarında ölçüler. */

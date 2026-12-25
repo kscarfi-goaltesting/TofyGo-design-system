@@ -1,4 +1,4 @@
-// Derlenmiş kitabı tarayıcıda denetler: kırık bağlantı, axe, yatay taşma, konsol hatası, küçük yazı ve küçük hedef.
+// Derlenmiş kitabı tarayıcıda denetler: kırık bağlantı, axe, yatay taşma, konsol hatası, küçük yazı, küçük hedef ve sayfa düzeni.
 //
 //   node apps/kitap/src/denetim.ts [--base http://… | --site dist-site] [--hepsi] [--resim <klasör>] [--jobs 4]
 //
@@ -12,13 +12,14 @@ import { chromium, chromiumOptions } from '../../../scripts/lib/browser.ts';
 import { serve } from '../../../scripts/lib/serve.ts';
 import { basePath, root } from '../../../scripts/lib/site.ts';
 import { read } from './kitap.ts';
+import { valueOf } from './sema.ts';
 
 const { values: options } = parseArgs({ options: { base: { type: 'string' }, site: { type: 'string', default: 'dist-site' }, resim: { type: 'string' }, hepsi: { type: 'boolean', default: false }, jobs: { type: 'string', default: '4' } } });
 const need = createRequire(`${root}/packages/react/package.json`);
 const axe = readFileSync(need.resolve('axe-core/axe.min.js'), 'utf8');
 
-/** Her sayfa türünden örnekler. */
-const samples = ['', 'baslangic/', 'baslangic/kurulum/', 'baslangic/ilk-ekran/', 'baslangic/sik-sorulanlar/', 'temeller/', 'temeller/ilkeler/', 'temeller/renk/', 'temeller/cizimler/', 'temeller/token-listesi/', 'temeller/tofy-hareketleri/', 'hareket/', 'hareket/damga/', 'bilesenler/', 'bilesenler/grup-soru/', 'bilesenler/button/', 'bilesenler/answer-group/', 'bilesenler/table/', 'ekranlar/', 'ekranlar/soru/', 'metin/yasak-sozler/', 'yapay-zeka/', 'katki/', 'surumler/', 'olmayan-sayfa/'];
+/** Her sayfa türünden örnekler. `alert` ve `button-group` ilk ekrana en zor sığan bileşen sayfalarıdır. */
+const samples = ['', 'baslangic/', 'baslangic/kurulum/', 'baslangic/ilk-ekran/', 'baslangic/sik-sorulanlar/', 'temeller/', 'temeller/ilkeler/', 'temeller/renk/', 'temeller/cizimler/', 'temeller/token-listesi/', 'temeller/tofy-hareketleri/', 'hareket/', 'hareket/damga/', 'bilesenler/', 'bilesenler/grup-soru/', 'bilesenler/button/', 'bilesenler/answer-group/', 'bilesenler/alert/', 'bilesenler/button-group/', 'bilesenler/table/', 'temeller/ikonlar/', 'ekranlar/', 'ekranlar/soru/', 'metin/yasak-sozler/', 'yapay-zeka/', 'katki/', 'surumler/', 'olmayan-sayfa/'];
 const paths = options.hepsi ? [...read().pages.map(({ slug }) => slug), 'olmayan-sayfa/'] : samples;
 
 const served = options.base ? undefined : await serve(resolve(root, options.site), 0, basePath);
@@ -54,6 +55,33 @@ const small = (page: Page) =>
     return [...new Set(found)].slice(0, 5);
   });
 
+/** Sayfa düzeninin sözleri: bileşen ilk ekranda tanınır, kod kutunun kenarında kesilmez, ekran kartı okunur, token listesi kısadır ve renk karesi kodundan ayrılmaz. */
+const layout = (page: Page) =>
+  page.evaluate(() => {
+    const found: string[] = [];
+    const seen = (element: Element) => element.checkVisibility();
+    const box = (element: Element | undefined) => element?.getBoundingClientRect();
+    if (document.querySelector('[data-bilesen]')) {
+      const when = box(document.querySelector('#ne-zaman-kullanilir ~ ul > li') ?? undefined);
+      const picture = box([...document.querySelectorAll('.canli__resim img')].find(seen));
+      if (!when || when.bottom > innerHeight) found.push('"Ne zaman kullanılır" ilk ekranda değil');
+      if (!picture || innerHeight - picture.top < 96) found.push('örneğin resmi ilk ekranda değil');
+    }
+    const cut = [...document.querySelectorAll('.kod pre')].filter((code) => seen(code) && code.scrollWidth > code.clientWidth + 1);
+    if (cut.length) found.push(`${cut.length} kod kutusunda satır kesiliyor`);
+    const narrow = [...document.querySelectorAll('.kart__resim img[src*="ekranlar-"]')].filter((image) => seen(image) && box(image)!.width < 240);
+    if (narrow.length) found.push(`${narrow.length} ekran kartında resim 240 px'ten dar`);
+    if (document.querySelector('.suzgec')) {
+      if (document.documentElement.scrollHeight > 8 * innerHeight) found.push(`liste ${document.documentElement.scrollHeight} px, sekiz ekrandan uzun`);
+      const families = [...document.querySelectorAll('details')];
+      for (const family of families) family.open = true;
+      const split = [...document.querySelectorAll('code:has(> .renk)')].filter((code) => code.getClientRects().length > 1);
+      if (split.length) found.push(`${split.length} renk karesi kodundan ayrı satırda`);
+      for (const family of families) family.open = false;
+    }
+    return found;
+  });
+
 /** Axe'ın bulduğu ihlaller. */
 async function rules(page: Page): Promise<string[]> {
   await page.evaluate(axe);
@@ -79,7 +107,7 @@ async function visit(browser: Browser, { path, theme, width, zoom = 1 }: Look): 
   if (over.length) problems.push(`${where}: yana taşıyor: ${over.join(', ')}`);
   checked++;
   if (zoom === 1 && width >= 390) {
-    for (const text of await small(page)) problems.push(`${where}: ${text}`);
+    for (const text of [...(await layout(page)), ...(await small(page))]) problems.push(`${where}: ${text}`);
     for (const text of await rules(page)) problems.push(`${where}: axe ${text}`);
     if (options.resim) await page.screenshot({ path: `${options.resim}/${(path || 'kapak').replaceAll('/', '_')}-${theme}-${width}.png` });
   }
@@ -146,7 +174,43 @@ for (const colorScheme of ['light', 'dark'] as const) {
   await page.keyboard.press('Escape');
   await page.locator('.icindekiler__ac').click();
   await look('bu sayfada');
+  // Yanlış yazılan söz çıkmaza girmez: en yakın adlar önerilir.
+  await page.goto(`${home}bilesenler/button/`);
+  await page.keyboard.press('/');
+  await page.keyboard.type('dialg');
+  await page.locator('#ara-0').waitFor();
+  if (!(await page.locator('.ara__soz').textContent())?.includes('En yakın adlar') || !(await page.locator('#ara-0').getAttribute('href'))?.endsWith('bilesenler/dialog/')) problems.push(`arama ${colorScheme}: "dialg" yazınca Dialog önerilmedi`);
+  await look('arama önerisi');
+  // Token adı kendi satırına götürür, satırın ailesi açılır.
+  await page.locator('.ara input').fill('fill.primary.default');
+  await page.waitForFunction(() => document.querySelector('#ara-0')?.getAttribute('href')?.endsWith('#fill.primary.default'));
+  await page.keyboard.press('Enter');
+  await page.waitForURL(/token-listesi\/#fill\.primary\.default$/);
+  await page.waitForTimeout(400);
+  if (!(await page.locator('[id="fill.primary.default"]').evaluate((row) => row.checkVisibility() && row.getBoundingClientRect().top >= 0 && row.getBoundingClientRect().bottom <= innerHeight))) problems.push(`arama ${colorScheme}: token satırı ekrana gelmedi`);
+  await look('token satırı');
   await page.close();
+}
+
+// Token listesi: süzgeç rengi taşıyan satırları bırakır. Betik yoksa süzgeç görünmez, aileler yine açılır.
+{
+  const color = valueOf('fill.primary.default', 'light');
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(`${home}temeller/token-listesi/`);
+  await page.locator('#suzgec').fill(color);
+  const rows = page.locator('details tbody tr:visible');
+  await rows.first().waitFor();
+  const kept = await rows.allTextContents();
+  if (kept.length > 40 || kept.some((text) => !text.includes(color))) problems.push(`süzgeç: ${color} yazınca ${kept.length} satır kaldı`);
+  if (!(await page.locator('#suzgec-soz').textContent())?.includes(String(kept.length))) problems.push('süzgeç: kalan token sayısı söylenmedi');
+  await page.locator('#suzgec').fill('');
+  if (await rows.count()) problems.push('süzgeç: boşalınca aileler kapanmadı');
+  await page.close();
+  const plain = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  await plain.goto(`${home}temeller/token-listesi/`);
+  await plain.locator('summary').first().click();
+  if (!(await plain.locator('details tbody tr').first().isVisible()) || (await plain.locator('#suzgec').isVisible())) problems.push('token listesi betiksiz okunmuyor');
+  await plain.close();
 }
 
 // Canlı örnek: görsel durur, istenince çerçeve gelir, temayla ve platformla değişir.

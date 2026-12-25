@@ -103,26 +103,27 @@ export function Contents({ strip }: { strip?: boolean | undefined }) {
   // Tanıtım balonu tarayıcının en üst katmanındadır, hiçbir katman sırası onu çubuğun altına almaz. Çubuğa değince gizlenir.
   useEffect(() => {
     const layers = new Set<HTMLElement>();
-    let frame = 0;
     const look = () => {
-      const bar = box.current!.getBoundingClientRect();
-      for (const layer of layers) {
+      const bar = box.current?.getBoundingClientRect();
+      for (const layer of bar ? layers : []) {
         const { left, right, top, bottom } = layer.getBoundingClientRect();
-        layer.toggleAttribute('data-doc-under', left < bar.right && right > bar.left && top < bar.bottom && bottom > bar.top);
+        layer.toggleAttribute('data-doc-under', left < bar!.right && right > bar!.left && top < bar!.bottom && bottom > bar!.top);
         if (!layer.matches(':popover-open')) layers.delete(layer);
       }
-      frame = layers.size ? requestAnimationFrame(look) : 0;
     };
+    // Balon kaydırılınca kendi karesinde yer değiştirir; ona o kareden sonra bakılır.
+    const follow = () => void (layers.size && requestAnimationFrame(look));
     const track = ({ target }: Event) => {
       if (!(target instanceof HTMLElement) || !target.matches('.doc-live :popover-open')) return;
       layers.add(target);
-      frame ||= requestAnimationFrame(look);
+      follow();
     };
     // `toggle` köpürmez, yakalanır.
     document.addEventListener('toggle', track, true);
+    document.addEventListener('scroll', follow, { passive: true });
     return () => {
       document.removeEventListener('toggle', track, true);
-      cancelAnimationFrame(frame);
+      document.removeEventListener('scroll', follow);
     };
   }, []);
   const at = items.findIndex(({ id }) => id === current);

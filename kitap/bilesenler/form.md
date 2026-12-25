@@ -187,7 +187,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Sonuç gelir** | Cümle butonun üstünden iner, ikonu bir kez oturur. | `motion.place` `motion.fade` |
+| **Sonuç gelir** | Yeri kayarak açılır, cümle butonun üstünden iner, ikonu bir kez oturur. | `motion.slide` `motion.place` `motion.fade` |
 | **Sonuç değişir** | Eskisi hemen kalkar, yenisi iner. | `motion.place` `motion.fade` |
 | **Yeniden yazılır** | "Saved" sözü çekilir: ekrandaki artık kaydedilen hâl değildir. | `motion.close` |
 
@@ -198,10 +198,18 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% code title="form.css" %}
 ```css
 /* Sonuç gelir */
-.form__mark {
-  animation:
-    tg-settle var(--tg-motion-place) backwards,
-    tg-fade var(--tg-motion-fade) backwards;
+.form__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
+.form__item {
+  transform: translateY(var(--y));
+  transition: transform var(--tg-motion-place);
+}
+
+.form__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
 /* Sonuç değişir */
@@ -229,12 +237,26 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, settleFrom, transitions, useTokens } from '@tofygo/react-native';
+import { animate, fade, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Sonuç gelir
-<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { transform: [{ translateY: y }] },
+    transition(t.motion.place, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fade, t.motion.fade])} />
 
 // Sonuç değişir
 <Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />

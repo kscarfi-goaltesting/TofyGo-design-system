@@ -159,6 +159,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **İkinci kez duyulmazsa** | Örnek yavaş çalar ve `parts` verildiyse kelime parçalara ayrılır. |
 | **Üçüncü kez duyulmazsa** | “Listen instead” mikrofonun altında belirir. Mikrofon açık kalır, isteyen yeniden dener. |
 | **Hata hâli** | İzin yoksa cümle suçlamaz ve öbür yolu gösterir. Butona dokununca izin yeniden istenir. |
+| **Söz bitince** | İşi biten mikrofon için ekran kaymaz. Alttan gelen çubuk onu örterse mikrofon solarak çekilir. |
 | **Gürültü** | Ortam gürültülüyse “It’s loud here.” yazar. Yanlış sayılmaz, deneme artmaz. |
 | **Bağlantı yoksa** | Cümle internetin olmadığını söyler ve dinleyerek devam ettirir. |
 | **Cihaz dinleyemiyorsa** | Buton kapanır, "Listen instead" kalır. |

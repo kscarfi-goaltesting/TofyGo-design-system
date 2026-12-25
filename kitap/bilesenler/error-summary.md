@@ -184,7 +184,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Liste gelir** | Önce yeri açılır, sonra yukarıdan iner. | `delay.answer` `motion.open` `motion.fade` |
+| **Liste gelir** | Önce yeri kayarak açılır, sonra kutu yukarıdan iner. | `motion.slide` `delay.answer` `motion.open` `motion.fade` |
 | **Bir alan düzelir** | Satırın zemini yeşile döner, ok yerini tike bırakır. Hiçbir satır yer değiştirmez. | `motion.state` |
 | **Satıra basılır** | Satır yerinden oynamaz, zemini değişir. | `motion.press-in` `motion.press-out` |
 
@@ -195,6 +195,11 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% code title="error-summary.css" %}
 ```css
 /* Liste gelir */
+.error-summary__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
 .error-summary__panel {
   transition:
     transform var(--tg-motion-open),
@@ -236,6 +241,13 @@ import { animate, fade, rise, transition, useTokens } from '@tofygo/react-native
 const t = useTokens(); // bileşenin içinde
 
 // Liste gelir
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
 <Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
 
 // Bir alan düzelir

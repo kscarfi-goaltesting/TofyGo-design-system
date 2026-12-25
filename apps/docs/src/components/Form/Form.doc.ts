@@ -40,7 +40,7 @@ export default {
   motion: {
     story: 'Saving',
     moments: [
-      { when: 'Sonuç gelir', what: 'Cümle butonun üstünden iner, ikonu bir kez oturur.', tokens: ['motion.place', 'motion.fade'] },
+      { when: 'Sonuç gelir', what: 'Yeri kayarak açılır, cümle butonun üstünden iner, ikonu bir kez oturur.', tokens: ['motion.slide', 'motion.place', 'motion.fade'] },
       { when: 'Sonuç değişir', what: 'Eskisi hemen kalkar, yenisi iner.', tokens: ['motion.place', 'motion.fade'] },
       { when: 'Yeniden yazılır', what: '"Saved" sözü çekilir: ekrandaki artık kaydedilen hâl değildir.', tokens: ['motion.close'] },
     ],

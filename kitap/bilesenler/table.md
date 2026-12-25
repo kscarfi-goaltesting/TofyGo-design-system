@@ -170,8 +170,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Sıralama değişince** | Satırlar eski yerinden yenisine kayar. Hareket sürerken yeniden sıralanırsa bulunduğu yerden döner. | `motion.slide` |
-| **Satır eklenince** | Yeni satır yerinde belirir, öbürleri ona yer açar. | `motion.fade` |
+| **Sıralama değişince** | Yeri değişen satır yeni yerinde belirir, öbürleri durur. Satırlar birbirinin üstünden geçmez. | `motion.fade` |
+| **Satır eklenince** | Yeni satır yerinde belirir, öbürleri kayarak ona yer açar. | `motion.fade` `motion.slide` |
 | **Yükleme bitince** | Yer tutucu, gelen satırların üstünden solar. | `motion.close` |
 
 {% tabs %}
@@ -181,13 +181,17 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% code title="table.css" %}
 ```css
 /* Sıralama değişince */
+.table {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Satır eklenince */
 .table__marker {
   transform: translateX(var(--x));
   transition: transform var(--tg-motion-slide);
 }
 
-/* Satır eklenince */
-.table {
+.table__content {
   animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
@@ -214,6 +218,9 @@ import { animate, fade, transition, transitions, useTokens } from '@tofygo/react
 const t = useTokens(); // bileşenin içinde
 
 // Sıralama değişince
+<Animated.View style={animate([fade, t.motion.fade])} />
+
+// Satır eklenince
 <Animated.View
   style={[
     { transform: [{ translateX: x }] },
@@ -221,7 +228,6 @@ const t = useTokens(); // bileşenin içinde
   ]}
 />
 
-// Satır eklenince
 <Animated.View style={animate([fade, t.motion.fade])} />
 
 // Yükleme bitince

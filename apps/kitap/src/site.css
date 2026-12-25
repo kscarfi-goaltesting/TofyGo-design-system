@@ -1264,9 +1264,11 @@ tr:target {
 
 /* Uzun satır kutunun kenarında kesilmez: alta iner ve kendi girintisinin iki harf içinden sürer. */
 .satir {
+  --girinti: calc((var(--g, 0) + 2) * 1ch); /* token-dışı: kodun harf genişliği */
+
   display: block;
-  padding-inline-start: calc((var(--g, 0) + 2) * 1ch);
-  text-indent: calc((var(--g, 0) + 2) * -1ch);
+  padding-inline-start: var(--girinti);
+  text-indent: calc(var(--girinti) * -1);
 }
 
 .kod code {
@@ -2340,6 +2342,11 @@ tr:target {
   opacity: 1;
 }
 
+/* Tarayıcının çarpısı temayı izlemez. Alan Escape ile boşalır. */
+[type='search']::-webkit-search-cancel-button {
+  display: none;
+}
+
 .ara__ust:has(input:focus-visible) {
   border-radius: var(--ds-radius-inner);
   background-color: var(--ds-surface-selected);
@@ -2449,12 +2456,18 @@ tr:target {
     break-after: avoid;
   }
 
+  /* Kâğıtta bölüm açılamaz. */
+  details::details-content {
+    content-visibility: visible;
+  }
+
   /* Koyu zemin basılmaz; kodun açık renkleri beyaz kâğıtta okunmaz. */
   .kod :is(code, span) {
     color: var(--ds-text-on-accent) !important;
   }
 
-  li::before {
+  li::before,
+  .renk {
     print-color-adjust: exact;
   }
 }

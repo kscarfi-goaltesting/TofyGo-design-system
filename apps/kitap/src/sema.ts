@@ -841,19 +841,21 @@ drawings['ikonlar/izgara'] = {
 
 /** Her hareketten bir ikon. Hareketi ikonun kendi dosyasından gelir: hareket değişince çizim de değişir. */
 const movers = [...new Map(iconMeta.flatMap(({ name, motion }) => (motion ? [[motion, name] as const] : []))).values()];
-/** Aynı anda tek ikon kıpırdar ve on birinin turu beş saniyeden önce biter (WCAG 2.2.2). En uzun hareket 420 ms'dir. */
-const turn = 430;
+/** Dosyadaki her tur, hareketin ardından bu kadar dinlenir. */
+const rest = 1000;
 drawings['ikonlar/hareket'] = {
   alt: `Küçük hareketi olan ikonlardan ${movers.length} örnek, sırayla bir kez oynar: ${movers.join(', ')}.`,
   draw: (width, narrow) => {
     const styles: string[] = [];
+    let start = 0;
     const drawn = movers.map((name, index) => {
       const file = readFileSync(`${root}packages/icons/generated/svg/live/${name}.svg`, 'utf8');
       const [, style = '', body = ''] = /<style>(.*?)<\/style>(.*)<\/svg>/s.exec(file)!;
       // Dosyadaki adlar her ikonda aynıdır; yan yana durunca karışmasınlar diye ikonun sırası eklenir. Yol verisindeki `m4` ad değildir.
       const own = (text: string) => text.replace(/(\.|@keyframes |animation:|class=")m(\d+)/g, `$1m$2-${index}`);
-      // Sırasını bekleyen ikon ilk karesinde değil, bütün hâliyle durur.
-      styles.push(own(style).replace(/svg:root\{[^}]*\}|@media[^{]*\{[^{}]*\{[^{}]*\}\}/g, '').replace(/\) 3 both/g, `) ${200 + index * turn}ms`));
+      // Aynı anda tek ikon kıpırdar; sırasını bekleyen ilk karesinde değil, bütün hâliyle durur.
+      styles.push(own(style).replace(/svg:root\{[^}]*\}|@media[^{]*\{[^{}]*\{[^{}]*\}\}/g, '').replace(/\) \d both/g, `) ${start}ms`));
+      start += Number(/ (\d+)ms cubic-bezier/.exec(style)![1]) - rest;
       return { name, body: own(body), box: Number(/viewBox="0 0 (\d+)/.exec(file)![1]) };
     });
     const { body, height } = grid(drawn, narrow ? 3 : 4, width, 12, 104, (one, x, y, w) => rect(x, y, w, 104, well, 16) + `<g transform="translate(${n(x + w / 2 - 20)} ${y + 18}) scale(${n(40 / one.box)})" fill="${ink}">${one.body}</g>` + text(x + w / 2, y + 88, one.name, { size: 15, anchor: 'middle' }));

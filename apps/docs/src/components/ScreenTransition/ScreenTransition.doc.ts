@@ -20,6 +20,7 @@ export default {
   behavior: [
     { topic: 'Dokunma', text: 'Geçiş hiç bekletmez. Ekrana dokunulunca yeni ekran hemen yerindedir ve dokunuş ona gider.' },
     { topic: 'Eski ekran', text: 'Gözden çıkana kadar durur, basılamaz ve okunmaz. İçindeki yazı gittiği hâliyle gider.' },
+    { topic: 'Kaydırılmış sayfa', text: 'Yeni ekran başından başlar. Çocuk aşağı kaydırıp cevap verdiyse sıradaki sorunun başı yine görünür.' },
     { topic: 'Yön', text: '`back` geri dönüştür, sayfa öbür yana kayar.' },
     { topic: 'Yeni şehir', text: '`kind="city"` dar kapta Tofy\'yi 2,4 saniye yürütür. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir.' },
     { topic: 'Boy', text: 'Bulunduğu alanı doldurur. İçindeki ekran kendi zeminini getirir.' },

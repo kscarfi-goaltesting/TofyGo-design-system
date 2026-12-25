@@ -13,6 +13,8 @@ export interface StateRow {
   story?: string;
   /** Çok parçalı bileşenin tanındığı en (px). Hücre bundan dar açılmaz: bileşen bütün eniyle durur, uzunsa yalnızca boyu kesilir. */
   close?: number;
+  /** Bütünüyle basılan büyük çizimin eni (px). Kesilmez: dar hücrede küçülür, telefonda bileşen kendi dar hâlini çizer. */
+  whole?: number;
   /** Odak gelince bileşenin kendisinin işaretlediği parça: imlecin durduğu kutu. */
   active?: string;
   /** Yazı alanı: basılı hâli yoktur. */
@@ -37,7 +39,7 @@ export const stateRows: Record<string, StateRow> = {
   CheckboxGroup: { close: 240 },
   ChildRow: {},
   Chip: {},
-  CityWindow: { close: 480 },
+  CityWindow: { whole: 480 },
   Collapsible: {},
   Combobox: field,
   CopyButton: {},

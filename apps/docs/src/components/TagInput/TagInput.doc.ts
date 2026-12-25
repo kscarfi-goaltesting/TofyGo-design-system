@@ -39,8 +39,8 @@ export default {
     story: 'Filled',
     moments: [
       { when: 'Etiket eklenince ya da geri gelince', what: 'Yerine küçükten büyüyüp oturur. Sonrakiler ona yer açar.', tokens: ['motion.place', 'motion.fade'] },
-      { when: 'Etiket kaldırılınca', what: 'Yerini hemen boşaltır, küçülür ve solar.', tokens: ['motion.close'] },
-      { when: 'Etiketler yer değiştirince', what: 'Kalan etiketler ve yazılan yer, eski yerinden yenisine kayar. Hızlı eklemede hareket yarıda kesilir, zıplamaz.', tokens: ['motion.slide'] },
+      { when: 'Etiket kaldırılınca', what: 'Küçülür ve solar. Boşalan satır kayarak kapanır.', tokens: ['motion.close', 'motion.slide'] },
+      { when: 'Etiketler yer değiştirince', what: 'Aynı satırda kalan etiket yeni yerine kayar, satır değiştiren yeni yerinde belirir. Hızlı eklemede hareket yarıda kesilir, zıplamaz.', tokens: ['motion.slide', 'motion.fade'] },
       { when: 'Öneri çıkınca', what: 'Web’de liste alandan büyüyerek açılır.', tokens: ['motion.open', 'motion.fade'] },
     ],
   },
