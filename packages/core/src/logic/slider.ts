@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { warnOnce } from './dev.ts';
-import { clampNumber, ratioOf, realLimit, realNumber, roundLike, type NumberLimits } from './number-input.ts';
+import { clampNumber, ratioOf, realLimit, realNumber, type NumberLimits } from './number.ts';
+import { roundLike } from './number-input.ts';
 
 /** Kaydırıcının sınırları. */
 export interface SliderLimits extends NumberLimits {

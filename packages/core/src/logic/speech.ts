@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createStore, useLatest, useMachine, type MachineSpec, type Store } from './machine.ts';
-import { ratioOf } from './number-input.ts';
+import { ratioOf } from './number.ts';
 import { soundGate, type SoundGate } from './sound-gate.ts';
 
 /** Mikrofonun bildirdikleri. `level` 0 ile 1 arası ses yüksekliğidir. */

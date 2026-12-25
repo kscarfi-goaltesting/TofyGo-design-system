@@ -1,12 +1,7 @@
 import { useEffect, useState } from 'react';
+import { skillNames, type Skill } from '../names/skills.ts';
 import { warnOnce } from './dev.ts';
 import { timing } from './timing.ts';
-
-/** Dört beceri. Sıra parçaların sırasıdır ve hiç değişmez. */
-export const skillNames = ['reading', 'listening', 'speaking', 'writing'] as const;
-
-/** Bir parçanın anlattığı beceri. */
-export type Skill = (typeof skillNames)[number];
 
 /** Biten beceriler. Yazılmayan beceri bitmemiş sayılır. */
 export type SkillSet = Partial<Record<Skill, boolean>>;

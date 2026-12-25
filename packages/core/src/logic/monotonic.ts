@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { warnOnce } from './dev.ts';
-import { clampNumber } from './number-input.ts';
+import { clampNumber } from './number.ts';
 
 /** `useHighest` ayarları. */
 export interface HighestOptions {

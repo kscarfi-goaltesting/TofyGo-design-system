@@ -1,5 +1,5 @@
 import { useControllableState } from './controllable.ts';
-import { clampNumber } from './number-input.ts';
+import { clampNumber } from './number.ts';
 
 /** Gösterilebilecek son başlangıç: aynı anda üç öğe görünüyorsa sondan üçüncü. */
 export function carouselLast(count: number, perView = 1): number {

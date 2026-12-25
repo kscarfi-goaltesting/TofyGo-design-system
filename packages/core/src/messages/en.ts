@@ -1,5 +1,5 @@
 import { capitalize, formatNumber, joinList, plural } from '../logic/locale.ts';
-import { skillNames, type Skill } from '../logic/skill-progress.ts';
+import { skillNames, type Skill } from '../names/skills.ts';
 
 const num = (value: number) => formatNumber(value, 'en');
 const counted = (count: number, one: string, many: string) => `${num(count)} ${plural(count, one, many)}`;

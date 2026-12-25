@@ -1,7 +1,7 @@
 import type { PickedFile, UploadItem } from '../components/FileUpload.ts';
 import { formatNumber, type Locale } from './locale.ts';
 import { useMachine, type MachineSpec } from './machine.ts';
-import { clampNumber, ratioOf } from './number-input.ts';
+import { clampNumber, ratioOf } from './number.ts';
 
 /** Dosyanın alınamama nedeni. */
 export type FileIssue = 'type' | 'size' | 'empty' | 'count';

@@ -1,5 +1,5 @@
 import { capitalize, formatNumber, joinList } from '../logic/locale.ts';
-import { skillNames, type Skill } from '../logic/skill-progress.ts';
+import { skillNames, type Skill } from '../names/skills.ts';
 import type { Messages } from './en.ts';
 
 const num = (value: number) => formatNumber(value, 'tr');

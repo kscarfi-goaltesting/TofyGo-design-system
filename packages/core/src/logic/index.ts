@@ -26,6 +26,7 @@ export * from './media-controls.ts';
 export * from './memory-game.ts';
 export * from './menu.ts';
 export * from './monotonic.ts';
+export * from './number.ts';
 export * from './number-input.ts';
 export * from './overflow.ts';
 export * from './pagination.ts';

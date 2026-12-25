@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25 Aralık)
 
+**Kurulum yalnızca temiz makinede düştü.** Marka üreticisi hazır metinleri çekirdekten okuyor. Çekirdeğin bir uyarı işlevi de marka adını, yani üreticinin kendi çıktısını okur olmuş. Burada her dosya önceden üretildiği için görünmedi, GitHub'da üç koşu birden düştü. Zincir iki yerden kesildi: beceri adları ve sayı yardımcıları artık hiçbir şey içe aktarmayan iki dosyada. Yeni test, üreticinin okuduğu bütün dosyaları izliyor; ilk koşusunda ikinci zinciri o buldu. Kural: üretici kendi çıktısını okumaz.
+
 **Yüz yirmi belge sayfası sessizce kayboldu.** Öbür markaların derlemesinde belge sayfası istemiyordum; koşulu Storybook'un `tags` satırına yazdım. Storybook o satırı çalıştırmaz, dosyadan okur. İfadeyi anlayamayınca bütün belgeyi bıraktı ve hiçbir hata vermedi. Yayından önce, başka bir şeyin görüntüsünü ararken gördüm. Koşul artık derleme ayarında duruyor. Kural: üretilen sitenin sayfa sayısı, bir önceki derlemeyle yan yana okunur.
 
 **Denetçi kendi açtığı satırı suçladı.** "Ekranda dört kırmızı buton var" dedi, ekran görüntüsünde hiç yoktu. Dokunma alanını ölçerken öğeleri ortaya kaydırıyor, kaydırınca kapalı satırlar açılıyordu. Renge artık kaydırmadan önce bakılıyor. Kural: ölçüm, ölçtüğü şeyi değiştirmeden önce okunur.

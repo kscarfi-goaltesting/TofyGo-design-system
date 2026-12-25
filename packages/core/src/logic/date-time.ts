@@ -1,6 +1,6 @@
 import type { Locale } from './locale.ts';
 import { localeTag } from './locale.ts';
-import { clampNumber, realLimit } from './number-input.ts';
+import { clampNumber, realLimit } from './number.ts';
 
 /** Gün: "2026-12-23". Saat dilimi taşımaz, iki platformda aynıdır. */
 export type DayString = string;

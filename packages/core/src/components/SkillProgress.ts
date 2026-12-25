@@ -1,4 +1,5 @@
-import type { Skill, SkillSet } from '../logic/skill-progress.ts';
+import type { SkillSet } from '../logic/skill-progress.ts';
+import type { Skill } from '../names/skills.ts';
 import type { CommonProps } from './shared.ts';
 
 export const skillProgressSizes = ['sm', 'md', 'lg', 'xl'] as const;
