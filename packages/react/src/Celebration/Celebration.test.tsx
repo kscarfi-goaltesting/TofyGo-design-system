@@ -118,6 +118,17 @@ describe('Celebration', () => {
     expect(pose()).toBeUndefined();
   });
 
+  it('damgadan sonra iz silinmez, pati çakmadan sonra sevinen kare kalır', async () => {
+    const task = (taskNumber: number) => <Celebration key={taskNumber} kind="task" taskNumber={taskNumber} title="Task done!" onAction={() => {}} />;
+    const { container, getByRole, update } = await render(task(1));
+    await userEvent.click(getByRole('heading', { level: 1 }));
+    await expect.poll(() => container.querySelector('.ds-character-stage:not([data-playing])') !== null).toBe(hasCharacter);
+    expect(character(container)).toBe(plays('stamp'));
+    await update(task(2));
+    await userEvent.click(getByRole('heading', { level: 1 }));
+    await expect.poll(() => character(container)).toBe(plays('correct'));
+  });
+
   it('yıldızı ve mürekkebi olmayan görevde yalnızca başlık vardır', async () => {
     const { container } = await render(<Celebration kind="task" title="Task done!" onAction={() => {}} />);
     expect(shown(container)).toHaveLength(1);

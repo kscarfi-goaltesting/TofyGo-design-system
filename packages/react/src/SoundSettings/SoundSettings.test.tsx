@@ -108,6 +108,18 @@ describe('SoundSettings', () => {
     await expect.element(getByText('Words always play when you tap Listen.')).toBeVisible();
   });
 
+  it.each([320, 600])('sözün üstünde çizgi yoktur, çizginin yeri de boş kalmaz: %i px', async (width) => {
+    const { container } = await render(within(width, storeOf()));
+    const rows = [...container.querySelectorAll('.ds-sound-settings__row')];
+    const above = (row: Element) => boxOf(row).top - boxOf(row.previousElementSibling!).bottom;
+    const [, haptics, music, words] = rows;
+    // İki ayarın arası: boşluk, çizgi, boşluk. Sözün üstünde tek boşluk.
+    const line = parseFloat(getComputedStyle(music!, '::before').blockSize);
+    expect(above(haptics!)).toBe(above(music!));
+    expect(above(words!)).toBe((above(music!) - line) / 2);
+    expect(getComputedStyle(words!, '::before').content).toBe('none');
+  });
+
   it('geniş kapta buton başta, anahtar sondadır; adlar alt alta aynı hizada başlar', async () => {
     const { getByRole, getByText, container } = await render(within(600, storeOf({}, ['effects', 'music'])));
     const button = boxOf(getByRole('button', { name: 'Try: Sound effects' }).element());

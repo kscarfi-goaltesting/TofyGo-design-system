@@ -11,6 +11,7 @@ import { Button } from '../Button/Button.tsx';
 import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
 import { NavigationBar } from '../NavigationBar/NavigationBar.tsx';
 import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
+import { TextField } from '../TextField/TextField.tsx';
 
 const pages = [
   { id: 'home', label: 'Home', icon: HomeIcon },
@@ -45,7 +46,8 @@ async function walk(keys: '{Tab}' | '{Shift>}{Tab}{/Shift}', steps: number) {
   return problems;
 }
 
-describe('alta yapışan çubuk', () => {
+// Kırk elli durak tek tek gezilir: yavaş makinede süre yetmeyebilir.
+describe('alta yapışan çubuk', { timeout: 30_000 }, () => {
   afterEach(async () => {
     window.scrollTo(0, 0);
     await page.viewport(390, 800);
@@ -72,6 +74,31 @@ describe('alta yapışan çubuk', () => {
     await userEvent.click(page.getByRole('button', { name: 'Row 1', exact: true }));
     expect(await walk('{Tab}', rows.length - 1 + own)).toEqual([]);
     expect(await walk('{Shift>}{Tab}{/Shift}', rows.length - 1 + own)).toEqual([]);
+  });
+
+  it('alana gelince kutusu da odak halkası da çubuğun üstünde görünür', async () => {
+    await page.viewport(390, 664);
+    const sizes = ['sm', 'md', 'xl'] as const;
+    const fields = Array.from({ length: 12 }, (_, index) => <TextField key={index} label={`Field ${index + 1}`} size={sizes[index % 3]!} />);
+    await render(<SafeAreaScreen footer={<NavigationBar items={pages} value="home" testID="bar" />}>{fields}</SafeAreaScreen>, { audience: 'adult' });
+    const hidden = async (keys: '{Tab}' | '{Shift>}{Tab}{/Shift}') => {
+      const problems: string[] = [];
+      for (let step = 1; step < fields.length; step++) {
+        await userEvent.keyboard(keys);
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        const field = document.activeElement!;
+        const box = field.closest('.ds-field__box')!;
+        const { outlineOffset, outlineWidth } = getComputedStyle(box);
+        const ring = Number.parseFloat(outlineOffset) + Number.parseFloat(outlineWidth);
+        const { top, bottom } = box.getBoundingClientRect();
+        const least = page.getByTestId('bar').element().getBoundingClientRect().top;
+        if (top - ring < -1 || bottom + ring > least + 1) problems.push(`${(field as HTMLInputElement).labels?.[0]?.textContent}: ${Math.round(top - ring)}…${Math.round(bottom + ring)}, çubuk ${Math.round(least)}`);
+      }
+      return problems;
+    };
+    await userEvent.click(page.getByRole('textbox', { name: 'Field 1', exact: true }));
+    expect(await hidden('{Tab}')).toEqual([]);
+    expect(await hidden('{Shift>}{Tab}{/Shift}')).toEqual([]);
   });
 
   it('yarısı çubuğun arkasında kalan öğe, odaklanınca tamamen görünür', async () => {

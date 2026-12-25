@@ -85,6 +85,11 @@
   padding-inline: var(--ds-option-padding-md);
 }
 
+/* Alttan açılan panelde buton, öbür panellerdeki gibi durur: ekranın kenarına yapışmaz. */
+.ds-overlay:where([data-form='sheet']) .ds-pick-list > .ds-panel-foot {
+  padding-block-end: calc(var(--ds-overlay-padding) - var(--ds-overlay-list-padding));
+}
+
 .ds-pick-list__limit {
   color: var(--ds-option-text-soft);
   font: var(--ds-option-description);

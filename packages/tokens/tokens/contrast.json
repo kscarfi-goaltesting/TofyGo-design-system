@@ -1,6 +1,6 @@
 {
   "$description": "Her modda ölçülen renk çiftleri. Sayı beklenenden farklıysa derleme durur: bir çift sessizce kaybolmasın.",
-  "expected": 1162,
+  "expected": 1170,
   "minimum": {
     "normal": {
       "text": 4.5,
@@ -617,6 +617,23 @@
       "only": [
         "light",
         "light-high"
+      ]
+    },
+    {
+      "what": "Şehir penceresinin küçük hâlinde dört parça zeminden ayrılır",
+      "kind": "ui",
+      "only": [
+        "dark",
+        "dark-high"
+      ],
+      "fg": [
+        "day.morning",
+        "day.noon",
+        "day.afternoon",
+        "day.evening"
+      ],
+      "on": [
+        "surface.canvas"
       ]
     },
     {

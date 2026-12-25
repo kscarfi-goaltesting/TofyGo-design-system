@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CatIcon, FishIcon, LeafIcon, RocketIcon } from '@ds/icons';
-import { Avatar, Button, Card, FieldMessage, Grid, Label, Stack } from '@ds/ui';
+import { Avatar, Button, Card, FieldMessage, Grid, Label, Stack, Text } from '@ds/ui';
 
 const badges = [
   { id: 'rocket', name: 'Rocket', icon: RocketIcon, color: 1 },
@@ -19,8 +19,11 @@ export default function Example() {
         {/* Kendi kontrolün. Web'de köküne role="group", aria-labelledby="badge-label" ve aria-describedby="badge-message" ver. */}
         <Grid itemWidth="xs" gap="xs">
           {badges.map(({ id, name, icon, color }) => (
-            <Card key={id} size="md" accessibilityLabel={name} selected={badge === id} onPress={() => setBadge(id)}>
-              <Avatar name={name} item={icon} color={color} decorative />
+            <Card key={id} size="md" selected={badge === id} onPress={() => setBadge(id)}>
+              <Stack gap="xs" align="start">
+                <Avatar name={name} item={icon} color={color} decorative />
+                <Text size="label">{name}</Text>
+              </Stack>
             </Card>
           ))}
         </Grid>

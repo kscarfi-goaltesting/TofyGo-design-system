@@ -208,6 +208,8 @@ Vermediğiniz parça ekranda boşluk bırakmaz. Bileşen onsuz da tamdır.
 
 On altı adın hepsi dolu olmalıdır ama aynı klip birkaç ada bağlanabilir. Pırpır dört klipten on altı hareket çıkarır.
 
+Maskot bir harekette öbürlerinden küçük ya da kayık duruyorsa farkını `stand` alanına yazın. Bileşen o sahnedeki bütün kareleri aynı boyda çizer.
+
 {% endtab %}
 
 {% tab title="Ses" %}

@@ -1,5 +1,5 @@
 import { CatIcon, FishIcon, LeafIcon, RocketIcon } from '@ds/icons';
-import { Avatar, Card, Grid } from '@ds/ui';
+import { Avatar, Card, Grid, Stack, Text } from '@ds/ui';
 import { createElement } from 'react';
 
 const badges = [
@@ -21,8 +21,11 @@ export function BadgePicker({ value, onChange, ...given }: BadgePickerProps) {
   const cards = (
     <Grid itemWidth="xs" gap="xs">
       {badges.map(({ id, name, icon, color }) => (
-        <Card key={id} size="md" accessibilityLabel={name} selected={value === id} onPress={() => onChange(id)}>
-          <Avatar name={name} item={icon} color={color} decorative />
+        <Card key={id} size="md" selected={value === id} onPress={() => onChange(id)}>
+          <Stack gap="xs" align="start">
+            <Avatar name={name} item={icon} color={color} decorative />
+            <Text size="label">{name}</Text>
+          </Stack>
         </Card>
       ))}
     </Grid>

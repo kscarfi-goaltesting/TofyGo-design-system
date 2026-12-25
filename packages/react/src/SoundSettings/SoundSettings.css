@@ -54,6 +54,11 @@
   font: var(--ds-type-helper);
 }
 
+/* Çizgisi olmayan sözün üstünde çizginin iki yanındaki boşluktan biri yeter: ayarlardan kopuk durmaz. */
+.ds-sound-settings__note:where(:last-child:not(:first-child)) {
+  margin-block-start: calc(-1 * (var(--ds-sound-settings-row-gap) + var(--ds-divider-thickness)));
+}
+
 .ds-sound-settings__name {
   grid-column: 1 / -1;
   font: var(--ds-choice-type-md);

@@ -1,4 +1,4 @@
-import { Button, FieldMessage, HintText, Label, Stack, TextField } from '@ds/ui';
+import { Button, FieldMessage, Grid, HintText, Label, Stack, TextField } from '@ds/ui';
 import { useId, useState } from 'react';
 import { AdultOnly, ChildOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -22,7 +22,7 @@ export const NotYet: Story = { render: () => <BadgeField label="Your badge" badg
 /** Yetişkinin alanı: kırmızı ikon, kırmızı yazı ve ne yapılacağı. */
 export const Danger: Story = { render: () => <BadgeField label="Class badge" hint="It stands next to the class name." badge={null} status="danger" message="Pick one badge." />, parameters: { audience: 'adult' } };
 
-/** Boş kaydedilince cümle kontrolün altından iner. Rozet seçilince kalkar, altındakiler yerine kayar. */
+/** Boş kaydedilince cümle kontrolün altından iner. Rozet seçilince yerini hemen boşaltır, geldiği yoldan döner. */
 export const Checking: Story = {
   render: function Render() {
     const id = useId();
@@ -48,7 +48,7 @@ export const Checking: Story = {
 /** Kendi kurulan alan ile hazır alan alt alta: sonuçları aynı ikonla, aynı yerde durur. Yetişkinde kırmızı, çocukta sarıdır. */
 export const Overview: Story = {
   render: () => (
-    <Stack gap="xl" align="stretch">
+    <Grid itemWidth="lg" gap="xl">
       <BadgeField label="Class badge" hint="It stands next to the class name." status="correct" message="No other class has this badge." />
       <AdultOnly>
         <Stack gap="lg" align="stretch">
@@ -60,6 +60,6 @@ export const Overview: Story = {
         <BadgeField label="Your badge" badge={null} status="not-yet" message="Not yet. Pick one badge first." />
       </ChildOnly>
       <BadgeField label="Second badge" optional message="Two classes can share a second badge." />
-    </Stack>
+    </Grid>
   ),
 };

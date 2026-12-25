@@ -106,5 +106,12 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 89 | Kayan pencere içeriği | Uzun içerikte başlık ve butonların nerede bittiği görünmüyordu; kapatma butonu uzun başlığa değiyordu | `dialog--long-content`, 390 px | düzeltildi, içerik kayarken iki kenarda çizgi belirir |
 | 90 | Bağlantı gidip gelince | Çizim inerken bağlantı kesilirse karakterin yeri bağlantı gelince de boş kalıyordu | Ağı kapatıp `offline-state--default` | düzeltildi, bağlantı gelince çizim yeniden iner |
 | 91 | `PassportPage`, telefon ve tablet | Damga satırlarının arası açılıyor, alt blok menünün altında kalıyordu | 820 × 1180 ve 360 × 800 px | düzeltildi, `PassportPage.test.tsx` |
+| 92 | Pırpır, başlıklar | Başlık fontunda Ş, ş, Ğ, ğ ve İ yoktu; tarayıcı bu harfleri yedek fontla ince çiziyordu | Türkçe başlık, "Şehirler" | düzeltildi, font değişti. Türkçe harfi eksik fontla marka derlenmez: `packages/brand/build/check.ts` |
+| 93 | Deneme markaları, telefon resimleri | Resmin üst ve alt kenarında saydam bir çizgi kalıyordu | `packages/art/test/native.test.ts` | düzeltildi, çizim kenara kadar dolar |
+| 94 | `DayDone`, maskotu olmayan marka | Gün sonunda karakterin yerinde dört yalın kare duruyordu | `day-done--default`, Kerte | düzeltildi, yerinde ay durur |
+| 95 | İlk yükleme | Yalnızca belgenin kullandığı ad çevirici her uygulamanın ilk yüküne giriyordu | `packages/art/test/loading.test.ts` | düzeltildi, belgeye taşındı: çizim listesi 9.067 bayttan 8.765 bayta indi |
+| 96 | Formlar, yapışkan alt çubuk | Klavyeyle gezerken alanın odak halkası çubuğun 20 px altına giriyordu | 390 × 664 px, Tab ve Shift + Tab | düzeltildi, `internal/pinned.test.tsx` |
+| 97 | Kapalı alan | Koyu temada boş alanın yer tutucusu dolu alanın yazısından parlaktı. Kapalı artırma butonunun zemini yalnızca iki yerde beliriyordu | `text-field--overview`, `number-input--overview` | düzeltildi, `internal/field-action.test.tsx` |
+| 98 | Tablodaki onay kutusu | Odak halkası yandaki ilk harfin üstünden geçiyordu | `table--overview`, klavyeyle | düzeltildi, halka yalnızca kutuyu sarar: `internal/choice.test.tsx` |
 
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.

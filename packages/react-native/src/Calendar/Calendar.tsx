@@ -57,6 +57,8 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   // Gün adı kısaltılmaz: büyük yazıda en geniş ad kutusuna sığana kadar yedisi birlikte küçülür.
   const { fontScale } = useWindowDimensions();
   const cell = (width + (narrow ? 0 : short) - gap * (columns - 1)) / columns;
+  // Dar kapta `lg` kutusunun eni `md` kadar iner. Boyu da onunla iner: yastık uzamaz, bütün boylarda aynı biçimdedir.
+  const height = narrow ? token.day[size] : Math.max(token.day.md, Math.min(token.day[size], cell));
   const name = fitType(token.weekday, fontScale, cell / (token.weekdayWidth * token.weekday.fontSize * textScale(token.weekday.fontSize, fontScale)));
   const rows = narrow ? rowsOf(weeks.flat().filter((day) => day !== undefined), columns) : weeks;
   return (
@@ -103,7 +105,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
           {part === 'day'
             ? rows.map((row, index) => (
                 <View key={index} style={[styles.row, { gap }]}>
-                  {row.map((day, column) => (day === undefined ? <View key={column} style={[styles.cell, { borderWidth: token.inset, borderColor: 'transparent' }]} /> : <Day key={day} day={day} size={size} view={view} weekday={narrow ? weekdays[weekdayIndex(day)] : undefined} name={name} />))}
+                  {row.map((day, column) => (day === undefined ? <View key={column} style={[styles.cell, { borderWidth: token.inset, borderColor: 'transparent' }]} /> : <Day key={day} day={day} size={size} height={height} view={view} weekday={narrow ? weekdays[weekdayIndex(day)] : undefined} name={name} />))}
                 </View>
               ))
             : rowsOf(view.choices, columns).map((row, index) => (
@@ -114,6 +116,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
                         <Face
                           key={each.key}
                           size={size}
+                          height={height}
                           name={each.name}
                           selected={each.selected}
                           closed={!each.open}
@@ -152,7 +155,7 @@ function PartName({ type: given, color, children }: { type: TypeStyle; color: st
   );
 }
 
-function Day({ day, size, view, weekday, name }: { day: DayString; size: CalendarSize; view: CalendarView; weekday: string | undefined; name: TypeStyle }) {
+function Day({ day, size, height, view, weekday, name }: { day: DayString; size: CalendarSize; height: number; view: CalendarView; weekday: string | undefined; name: TypeStyle }) {
   const common = useMessages(commonTexts);
   const messages = useMessages(CalendarTexts);
   const { locale } = useLocale();
@@ -164,6 +167,7 @@ function Day({ day, size, view, weekday, name }: { day: DayString; size: Calenda
   const face = (
     <Face
       size={size}
+      height={height}
       name={[formatDay(day, locale, 'full'), today && common.today].filter(Boolean).join(', ')}
       hint={unavailable ? messages.unavailable : undefined}
       selected={selected}
@@ -197,6 +201,8 @@ function Day({ day, size, view, weekday, name }: { day: DayString; size: Calenda
 
 interface FaceProps {
   size: CalendarSize;
+  /** Kutunun en az boyu. */
+  height: number;
   name: string;
   hint?: string | undefined;
   selected: boolean;
@@ -211,7 +217,7 @@ interface FaceProps {
 }
 
 /** Yastık kutu: gün, ay ya da yıl. */
-function Face({ size, name, hint, selected, today, closed, unavailable, onPress, children }: FaceProps) {
+function Face({ size, height, name, hint, selected, today, closed, unavailable, onPress, children }: FaceProps) {
   const t = useTokens();
   const { calendar: token } = t;
   const radius = token.radius[size];
@@ -229,7 +235,7 @@ function Face({ size, name, hint, selected, today, closed, unavailable, onPress,
       {...pressedState(selected)}
       {...(unavailable && { accessibilityState: { disabled: true, selected } })}
       // Yastık kutunun biraz içinde durur: komşu iki gün birbirine değmez.
-      style={[styles.cell, styles.face, { minHeight: token.day[size], borderWidth: inset, borderColor: 'transparent' }]}
+      style={[styles.cell, styles.face, { minHeight: height, borderWidth: inset, borderColor: 'transparent' }]}
     >
       <Animated.View style={[styles.ground, { borderRadius: radius, backgroundColor: token.selected, opacity: selected ? 1 : t.opacity.hidden }, transition(t.motion.state, 'opacity')]} />
       {today && (

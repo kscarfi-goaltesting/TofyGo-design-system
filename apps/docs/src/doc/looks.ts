@@ -35,7 +35,7 @@ export function looksOf({ props }: TypeApi): { main: Look[]; second: Look[] } {
           [name]: value,
           ...(name === 'status' && messages[value] && has('message') ? { message: messages[value] } : needed[value]),
           // Kırmızı iş ikonuyla birlikte çizilir: renk tek başına anlam taşımaz.
-          ...(name === 'variant' && value === 'danger' && has('icon') && { icon: TrashIcon }),
+          ...((name === 'variant' || name === 'tone') && value === 'danger' && has('icon') && { icon: TrashIcon }),
         },
         adult: isAdultOnly(value),
       })) ?? [];

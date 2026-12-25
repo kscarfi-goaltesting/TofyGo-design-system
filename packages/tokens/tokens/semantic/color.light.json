@@ -643,6 +643,28 @@
       }
     }
   },
+  "day": {
+    "morning": {
+      "$type": "color",
+      "$value": "{ref.accent.400}",
+      "$description": "Günün dört saati: sabah"
+    },
+    "noon": {
+      "$type": "color",
+      "$value": "{ref.soft.400}",
+      "$description": "Günün dört saati: öğle"
+    },
+    "afternoon": {
+      "$type": "color",
+      "$value": "{ref.play.200}",
+      "$description": "Günün dört saati: öğleden sonra"
+    },
+    "evening": {
+      "$type": "color",
+      "$value": "{ref.ink.600}",
+      "$description": "Günün dört saati: akşam. Koyu temada zeminden ayrılacak kadar açıktır"
+    }
+  },
   "person": {
     "1": {
       "fill": {

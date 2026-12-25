@@ -149,6 +149,16 @@
   outline-offset: var(--ds-offset-focus);
 }
 
+/* Yazısı gizliyken (tablo satırı) halka yalnızca kutuyu sarar: 48 px'lik alan yandaki yazının üstüne biner. */
+.ds-choice:where(:has(> .ds-choice__text.ds-hidden)):where(:has(.ds-choice__input:focus-visible)) {
+  outline: none;
+}
+
+.ds-choice:where(:has(> .ds-choice__text.ds-hidden)) .ds-choice__input:focus-visible ~ .ds-choice__control > .ds-choice-box {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
+}
+
 .ds-choice:where([data-readonly]) {
   cursor: default;
   --_box-fill: var(--ds-choice-fill-read-only);

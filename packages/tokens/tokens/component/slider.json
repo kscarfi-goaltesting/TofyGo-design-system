@@ -136,7 +136,8 @@
       },
       "full": {
         "$type": "color",
-        "$value": "{fill.knob}"
+        "$value": "{text.on-primary}",
+        "$description": "Dolu kısımdaki adım. Koyu temada dolgu açık renktir, nokta koyu olur"
       },
       "empty": {
         "$type": "color",

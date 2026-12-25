@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { crc32, gzipSync, inflateRawSync } from 'node:zlib';
+import { marginsOf } from '../../brand/build/margins.ts';
 import type { Brand } from '../../brand/build/read.ts';
 import { outputOf } from '../../brand/build/write.ts';
 import { characterMotionNames, momentNames, type CharacterMotion } from '../../brand/src/names.ts';
@@ -150,8 +151,10 @@ for (const { name: pack, brand, dir, manifest, motion, read, said } of packs) {
 
     test(`${pack}, ${name}: süre, boyut ve dosyalar listeyle aynı`, () => {
       const { file, use, avoid, ...info } = brand[folder]!.motions![name]!;
-      assert.deepEqual(entry, { ...info, use, avoid, ...(file && { brandFile: file }) });
-      assert.deepEqual((isCharacter ? motion.characterMotions : motion.emblemMotions)[name as never], { ...info, file: file ?? name });
+      // Karakterin kenar payı markanın listesinde yazmaz, paketteki duruş görüntüsünden ölçülür.
+      const measured = isCharacter ? { trim: marginsOf(bytes(`assets/${files.png}`)) } : {};
+      assert.deepEqual(entry, { ...info, ...measured, use, avoid, ...(file && { brandFile: file }) });
+      assert.deepEqual((isCharacter ? motion.characterMotions : motion.emblemMotions)[name as never], { ...info, ...measured, file: file ?? name });
       const clip = clipOf(folder, name);
       assert.deepEqual(files, { lottie: `lottie/${clip}.json`, dotLottie: `dotlottie/${clip}.lottie`, svg: `svg/${clip}.svg`, still: `still/${clip}.svg`, png: `still/${clip}.png` });
       for (const [path, source] of [[files.lottie, `lottie/${clip}.json`], [files.svg, `svg/${clip}.svg`], [files.still, `still/${clip}.svg`], [files.png, `still/${clip}.png`]] as const)

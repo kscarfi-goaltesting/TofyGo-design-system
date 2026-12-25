@@ -58,7 +58,7 @@ export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit
             onBlur?.(text);
           }}
           placeholder={placeholder}
-          placeholderTextColor={t.field.placeholder}
+          placeholderTextColor={disabled ? t.field.disabledText : t.field.placeholder}
           selectionColor={t.border.focus}
           // Çocuk ekranında klavye eski yanıtları önermesin.
           autoComplete={(autoComplete ?? (audience === 'child' ? 'off' : undefined)) as TextInputProps['autoComplete']}

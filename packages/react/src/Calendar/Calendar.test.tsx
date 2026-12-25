@@ -94,6 +94,21 @@ describe('Calendar', () => {
     expect(document.documentElement.scrollWidth).toBe(360);
   });
 
+  it('`lg` kutusu dar kapta eniyle birlikte kısalır, geniş kapta 56 px’tir', async () => {
+    await page.viewport(390, 900);
+    const { getByRole } = await render(
+      <div style={{ paddingInline: 24 }}>
+        <Calendar label="Report day" size="lg" defaultValue="2026-12-17" />
+      </div>,
+      adult,
+    );
+    const box = () => getByRole('button', { name: /December 17, 2026/ }).element().getBoundingClientRect();
+    expect(box().width).toBeLessThan(50);
+    expect(box().height).toBeCloseTo(box().width, 0);
+    await page.viewport(900, 900);
+    await expect.poll(() => [box().width, box().height].map(Math.round)).toEqual([56, 56]);
+  });
+
   it('yedi gün sığmayan kapta günün adı sayının altında yazar', async () => {
     await page.viewport(303, 900);
     const { container, getByRole } = await render(<Calendar label="Report day" defaultValue="2026-12-17" />, adult);

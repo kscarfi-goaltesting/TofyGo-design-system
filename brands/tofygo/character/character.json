@@ -176,6 +176,7 @@
       "cues": [
         320
       ],
+      "stand": { "scale": 0.9, "x": -0.077, "y": 0.04 },
       "alt": {
         "en": "Tofy presses a yellow paw print.",
         "tr": "Tofy sarı bir pati izi basıyor."
@@ -212,6 +213,7 @@
       "cues": [
         270
       ],
+      "stand": { "scale": 0.86, "x": 0, "y": 0.0557 },
       "alt": {
         "en": "Tofy jumps with both paws up.",
         "tr": "Tofy iki patisi havada zıplıyor."

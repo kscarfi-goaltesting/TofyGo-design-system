@@ -92,6 +92,24 @@ describe('DatePicker', () => {
     await expect.element(page.getByRole('button', { name: 'Thursday, December 17, 2026' })).toHaveFocus();
   });
 
+  it('iki kat yazıda istenen yazım kesilmez, alan yazıyla birlikte uzar', async () => {
+    document.documentElement.style.fontSize = '200%';
+    try {
+      for (const width of [1024, 390]) {
+        await page.viewport(width, 900);
+        const { getByLabelText, unmount } = await render(<DatePicker label="Report day" />, adult);
+        const input = getByLabelText('Report day', { exact: true }).element() as HTMLInputElement;
+        const { font, paddingLeft, paddingRight } = getComputedStyle(input);
+        const ink = document.createElement('canvas').getContext('2d')!;
+        ink.font = font;
+        expect(ink.measureText(input.placeholder).width, `${width} px`).toBeLessThanOrEqual(input.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight));
+        await unmount();
+      }
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
   it('dışarıdan yönetilir: uygulama değeri değiştirince yazılan yarım metin gider', async () => {
     const App = () => {
       const [day, setDay] = useState<string | null>('2026-12-17');

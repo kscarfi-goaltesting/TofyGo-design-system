@@ -79,6 +79,17 @@ describe('Celebration', () => {
     expect(stands('correct')).toBe(hasCharacter);
   });
 
+  it('damgadan sonra iz silinmez, pati çakmadan sonra sevinen kare kalır', async () => {
+    const task = (taskNumber: number) => <Celebration key={taskNumber} kind="task" taskNumber={taskNumber} title="Task done!" onAction={() => {}} />;
+    const { queryByLabelText, getByText, update } = await render(task(1));
+    const stands = (as: keyof typeof enMessages.CharacterStage) => queryByLabelText(enMessages.CharacterStage[as]) !== null;
+    await skip(getByText('Task done!'));
+    expect(stands('stamp')).toBe(hasCharacter);
+    await update(task(2));
+    await skip(getByText('Task done!'));
+    expect(stands('correct')).toBe(hasCharacter);
+  });
+
   it('şehirde damga vardır, yıldız yoktur', async () => {
     const { getByLabelText, queryByLabelText, getByRole } = await render(<Celebration kind="city" city="london" title="We were here!" actionLabel="Next city" onAction={() => {}} />);
     expect(getByLabelText(/London/)).toBeOnTheScreen();

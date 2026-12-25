@@ -64,11 +64,8 @@
 }
 
 .ds-field-action:where([data-disabled]) {
+  --_ground: transparent;
   --_ink: var(--ds-field-action-disabled-icon);
-}
-
-.ds-field-action:where([data-look='step'][data-disabled]) {
-  --_ground: var(--ds-field-action-disabled-fill);
 }
 
 @media (forced-colors: active) {

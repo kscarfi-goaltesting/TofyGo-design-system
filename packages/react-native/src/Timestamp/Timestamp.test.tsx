@@ -3,6 +3,7 @@ import { AppState, StyleSheet, type AppStateStatus } from 'react-native';
 import { resetWarnings } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
+import { DescriptionList } from '../DescriptionList/DescriptionList.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Timestamp } from './Timestamp.tsx';
 
@@ -82,6 +83,21 @@ describe('Timestamp', () => {
     expect(getByTestId('when')).toHaveStyle({ ...t.type.body, color: t.text.default });
     await update(<Timestamp value={ago(12)} testID="when" size="helper" tone="soft" />);
     expect(getByTestId('when')).toHaveStyle({ ...t.type.helper, color: t.text.soft });
+  });
+
+  it('küçük boy listenin içinde listenin yazısıyla çizilir; kendi boyu verilirse o geçerlidir', async () => {
+    const { getByTestId } = await render(
+      <DescriptionList
+        size="sm"
+        items={[
+          { id: 'last', term: 'Last lesson', description: <Timestamp value={now} format="full" testID="around" /> },
+          { id: 'next', term: 'Next lesson', description: <Timestamp value={now} format="full" size="body" testID="own" /> },
+        ]}
+      />,
+    );
+    const size = (id: string) => (StyleSheet.flatten(getByTestId(id).props.style) as { fontSize: number }).fontSize;
+    expect(size('around')).toBe(t.descriptionList.type.sm.fontSize);
+    expect(size('own')).toBe(t.type.body.fontSize);
   });
 
   it('cümlenin ortasında küçük harfle başlar, tam tarihi değişmez', async () => {

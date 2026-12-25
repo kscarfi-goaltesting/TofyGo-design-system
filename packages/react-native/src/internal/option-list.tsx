@@ -130,7 +130,8 @@ export function OptionField({ option, more, spoken: said, placeholder, size, sha
   // Hapın ucunda ok, alanların içindeki butonlarla aynı dikey çizgidedir: yarım dairenin merkezi.
   const pull = pill ? (t.field.height[size] - t.size.icon.sm) / 2 - padding : 0;
   const inactive = disabled === true || readOnly === true;
-  const mark = !readOnly && (icon ? <Icon icon={icon} tone={disabled ? 'inherit' : 'soft'} style={{ marginEnd: pull }} /> : <Arrow open={open} disabled={disabled} pull={pull} />);
+  // Salt okunurken açılacak liste yoktur, ok gider. Alanın ne tuttuğunu söyleyen ikon kalır.
+  const mark = icon ? <Icon icon={icon} tone={disabled ? 'inherit' : 'soft'} style={{ marginEnd: pull }} /> : !readOnly && <Arrow open={open} disabled={disabled} pull={pull} />;
   const text = option?.label ?? (readOnly ? '' : placeholder);
   const color = disabled ? t.field.disabledText : option ? t.field.text : t.field.placeholder;
   // Native değeri addan ayrı okur; web görünümü içindeki yazıyı değer sayar.

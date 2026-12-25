@@ -6,6 +6,7 @@ import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-nativ
 import { AppState, Text, type AppStateStatus } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
+import { SceneContext } from '../internal/scene.ts';
 import { CharacterStage } from './CharacterStage.tsx';
 
 /** Çizimin açılması sürer; test onu bekletebilir, sonra `animationLoaded` ile açar. */
@@ -155,5 +156,25 @@ const comesFromEdge = hasCharacter && characterMotions['pass-by'].trim.start ===
     expect(getByRole('img').props['aria-label']).toBe(enMessages.CharacterStage.rest);
     await update(<CharacterStage motion="rest" paused alt="" testID="character" />);
     expect(getByTestId('character', hidden)).toHaveProp('aria-hidden', true);
+  });
+
+  it('aynı sahnedeki nefes ve poz, asıl hareketteki karakterin boyundadır', async () => {
+    const { stand } = characterMotions.stamp;
+    const screen = await render(
+      <SceneContext value="stamp">
+        <CharacterStage motion="breathe" paused />
+      </SceneContext>,
+    );
+    const image = () => screen.container.queryAll((node) => node.type === 'Image').at(-1)!;
+    const scale = () => (styleOf(image()).transform as { scale?: number }[] | undefined)?.find((step) => step.scale !== undefined)?.scale;
+    expect(scale()).toBe(stand?.scale);
+    await screen.update(
+      <SceneContext value="stamp">
+        <CharacterStage pose="welcome" />
+      </SceneContext>,
+    );
+    expect(scale()).toBe(stand?.scale);
+    await screen.update(<CharacterStage motion="stamp" paused />);
+    expect(scale()).toBeUndefined();
   });
 });

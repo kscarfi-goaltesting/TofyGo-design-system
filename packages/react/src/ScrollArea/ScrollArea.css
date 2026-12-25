@@ -17,6 +17,7 @@
  */
 .ds-scroll-area__view {
   position: relative;
+  isolation: isolate;
   max-block-size: var(--_height);
   margin: calc(-1 * var(--_ring)) calc(-1 * var(--_side));
   padding-inline: var(--_side);
@@ -34,7 +35,10 @@
   outline-offset: calc(-1 * var(--ds-line-width-focus));
 }
 
+/* İçerik halkanın altında durur: kenara gelen seçili satır odak halkasını örterdi. */
 .ds-scroll-area__content {
+  position: relative;
+  z-index: -1;
   padding-block: var(--_ring);
 }
 
@@ -52,7 +56,7 @@
   padding-inline: var(--_ring);
 }
 
-/* Bu uçta devamı var. Gölge ve solma yerine düz bir çizgi. */
+/* Bu uçta devamı var. Gölge ve solma yerine düz bir çizgi: kutusu çizgi kadardır. */
 .ds-scroll-area__edge {
   position: absolute;
   inset: calc(-1 * var(--_ring)) 0;
@@ -71,8 +75,15 @@
   opacity: 0;
 }
 
-.ds-scroll-area__edge:where([data-at='start']) { border-block-start-width: var(--ds-scroll-area-line); }
-.ds-scroll-area__edge:where([data-at='end']) { border-block-end-width: var(--ds-scroll-area-line); }
+.ds-scroll-area__edge:where([data-at='start']) {
+  inset-block-end: auto;
+  border-block-start-width: var(--ds-scroll-area-line);
+}
+
+.ds-scroll-area__edge:where([data-at='end']) {
+  inset-block-start: auto;
+  border-block-end-width: var(--ds-scroll-area-line);
+}
 
 .ds-scroll-area:where([data-orientation='horizontal']) .ds-scroll-area__edge {
   inset-block: 0;
@@ -80,11 +91,13 @@
 }
 
 .ds-scroll-area:where([data-orientation='horizontal']) .ds-scroll-area__edge:where([data-at='start']) {
+  inset-inline-end: auto;
   border-block-start-width: 0;
   border-inline-start-width: var(--ds-scroll-area-line);
 }
 
 .ds-scroll-area:where([data-orientation='horizontal']) .ds-scroll-area__edge:where([data-at='end']) {
+  inset-inline-start: auto;
   border-block-end-width: 0;
   border-inline-end-width: var(--ds-scroll-area-line);
 }

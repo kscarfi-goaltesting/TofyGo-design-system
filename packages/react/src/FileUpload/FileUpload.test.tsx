@@ -151,7 +151,7 @@ describe('FileUpload', () => {
     expect(getByRole('listitem').elements()).toHaveLength(3);
     await expect.element(getByRole('progressbar', { name: 'Uploading grade-4.csv' })).toHaveAttribute('aria-valuenow', '0.5');
     await expect.element(getByText('2 / 4 KB')).toBeVisible();
-    await expect.element(getByText('grade-5.csv stopped halfway. Try again.')).toBeVisible();
+    await expect.element(getByText('Stopped halfway. Try again.')).toBeVisible();
     await userEvent.click(getByRole('button', { name: 'Try again: grade-5.csv' }));
     expect(onRetry).toHaveBeenCalledExactlyOnceWith('c');
     await userEvent.click(getByRole('button', { name: 'Remove grade-3.csv' }));

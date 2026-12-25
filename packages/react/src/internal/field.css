@@ -142,6 +142,9 @@
   text-align: start;
   text-overflow: ellipsis;
   appearance: none;
+  /* Halka kutunundur, giriş yalnızca yazının satırı kadardır: sayfa kayınca kutu halkasıyla birlikte görünür. */
+  --_ring: calc((var(--_height) - 1lh) / 2 + var(--ds-offset-focus) + var(--ds-line-width-focus));
+  scroll-margin-block: var(--_ring) var(--_pinned, var(--_ring));
 }
 
 .ds-field__control::placeholder {
@@ -153,6 +156,11 @@
   cursor: not-allowed;
   -webkit-text-fill-color: currentcolor;
   opacity: 1;
+}
+
+/* Boş kapalı alan da dolusu kadar soluktur. */
+.ds-field__control:disabled::placeholder {
+  color: inherit;
 }
 
 /* Tarayıcının doldurma rengi kutunun zeminini boyamasın: yalnızca harflerin arkasında kalır, orada da görünmez. */

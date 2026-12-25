@@ -63,7 +63,7 @@
     },
     "picture": {
       "$type": "color",
-      "$value": "{ref.ink.600}",
+      "$value": "{ref.soft.650}",
       "$description": "Kelime çiziminin arkasındaki leke. Krem kenar beyaz kartta silinmesin diye"
     },
     "scan": {
@@ -593,6 +593,28 @@
         "$type": "color",
         "$value": "{ref.accent.500}"
       }
+    }
+  },
+  "day": {
+    "morning": {
+      "$type": "color",
+      "$value": "{ref.accent.400}",
+      "$description": "Günün dört saati: sabah"
+    },
+    "noon": {
+      "$type": "color",
+      "$value": "{ref.soft.400}",
+      "$description": "Günün dört saati: öğle"
+    },
+    "afternoon": {
+      "$type": "color",
+      "$value": "{ref.play.200}",
+      "$description": "Günün dört saati: öğleden sonra"
+    },
+    "evening": {
+      "$type": "color",
+      "$value": "{ref.soft.600}",
+      "$description": "Günün dört saati: akşam. Koyu temada zeminden ayrılacak kadar açıktır"
     }
   },
   "person": {

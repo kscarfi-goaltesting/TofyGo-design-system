@@ -19,14 +19,6 @@
       },
       "$description": "Uzun seçim bundan sonra kısalır, sayı yine görünür"
     },
-    "list-width": {
-      "$type": "dimension",
-      "$value": {
-        "value": 240,
-        "unit": "px"
-      },
-      "$description": "Buton dardır, listesi kutu, ikon ve bir kelime sığacak kadar açılır"
-    },
     "type": {
       "$type": "typography",
       "$value": "{type.control.sm}",

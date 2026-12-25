@@ -25,7 +25,7 @@ export default {
     { topic: 'Bağ', text: 'Kontrol onu `aria-describedby` ile gösterir: odak kontrole dönünce cümle yeniden okunur.' },
     { topic: 'Sonuç', text: '`danger` yetişkinin, `not-yet` çocuğun alanındadır. `correct` ikisinde de aynıdır. `status` verilmezse cümle ikonsuz durur.' },
     { topic: 'Ne zaman kalkar', text: 'Alan düzelince cümleyi hemen kaldır. Yazarken yeni hata gösterme: kişi daha bitirmemiştir.' },
-    { topic: 'Aralık', text: 'Dizinin son parçası olarak konur: `Stack gap="xs"`. Boşken dizide yer açmaz.' },
+    { topic: 'Aralık', text: 'Dizinin son parçasıdır, kontrolle arasını dizi verir. Hazır alandaki aralık `Stack gap="xs"` ile gelir. Boşken yer açmaz.' },
     { topic: 'Dar kap', text: 'Kabıyla birlikte daralır, ikon cümlenin önünde kalır.' },
     { topic: 'Uzun metin', text: 'Cümle alt satıra iner, ikon ilk satırda durur. Bir cümleyi geçmez.' },
     { topic: 'Boş hâl', text: 'Bir şey görünmez. Web’de duyuru kutusu sayfada durur, o yüzden parçayı koşula bağlamadan hep çiz.' },

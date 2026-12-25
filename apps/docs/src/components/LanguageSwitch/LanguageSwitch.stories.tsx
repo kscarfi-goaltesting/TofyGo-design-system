@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { switcherSizes } from '@ds/core';
-import { LanguageSwitch, Stack, type LanguageSwitchProps } from '@ds/ui';
+import { Grid, LanguageSwitch, Stack, type LanguageSwitchProps } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const two = [
@@ -38,9 +38,11 @@ export const Overview: Story = {
         <Live key={size} size={size} label={`Size ${size}`} languages={two} />
       ))}
       <Live label="Three languages" languages={many.slice(0, 3)} />
-      {switcherSizes.map((size) => (
-        <Live key={size} size={size} label={`Many, size ${size}`} languages={many} />
-      ))}
+      <Grid itemWidth="md">
+        {switcherSizes.map((size) => (
+          <Live key={size} size={size} label={`Many, size ${size}`} languages={many} />
+        ))}
+      </Grid>
     </Stack>
   ),
 };

@@ -228,6 +228,7 @@ function character(brand: Brand, error: Say, note: Say): void {
     if (!motion) error(`character/character.json → motions.${name}`, 'hareket yok. Aynı klibi kullanacaksan `file` ile onu göster.');
     else {
       fits(motion, shapes.motion, `character/character.json → motions.${name}.`, error);
+      if (motion.stand !== undefined) fits(motion.stand, shapes.stand, `character/character.json → motions.${name}.stand.`, error);
       clips(brand, 'character', name, motion.file, error);
       if (motion.loop && !endless.includes(name)) error(`character/character.json → motions.${name}.loop`, 'bu hareketin bitmesi beklenir: şehir kapısı, kutlama ve cevap ondan sonra açılır. Döngü değil, bir kez oynayan bir klip göster.');
       if (!motion.alt?.en || !motion.alt.tr) error(`character/character.json → motions.${name}.alt`, 'duruşu bir cümleyle anlat, iki dilde. Ekran okuyucu bunu söyler.');

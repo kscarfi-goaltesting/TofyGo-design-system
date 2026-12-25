@@ -76,6 +76,15 @@ describe('CityWindow', () => {
     for (const tone of Object.values(day)) expect(drawn).toContain(`"payload":${processColor(tone) as number}`);
   });
 
+  it('dar pencerenin amblemi koyu temada temanın kendi renklerindedir', async () => {
+    const { toJSON } = await show(300, () => {}, { theme: 'dark' });
+    const [light, dark] = [getTokens({ theme: 'light' }).cityWindow.day, getTokens({ theme: 'dark' }).cityWindow.day];
+    const drawn = JSON.stringify(toJSON());
+    expect(dark.evening).not.toBe(light.evening);
+    expect(drawn).toContain(`"payload":${processColor(dark.evening) as number}`);
+    expect(drawn).not.toContain(`"payload":${processColor(light.evening) as number}`);
+  });
+
   it('gövdeye sığmayan ad amblemin altına iner', async () => {
     const { getAllByText } = await show(340, () => {});
     const names = () => getAllByText('London', { includeHiddenElements: true });

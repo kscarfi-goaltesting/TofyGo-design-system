@@ -147,7 +147,7 @@ function Row({ file: { name, state, progress, message }, removeRef, late, text, 
   const t = useTokens();
   const token = t.fileUpload;
   const failed = state === 'failed';
-  const note = failed ? (message ?? messages.stopped(name)) : text;
+  const note = failed ? (message ?? messages.stopped) : text;
   const grown = useTextScale(token.name.fontSize);
   const { arriving, ...stays } = useMoves('below');
   return (

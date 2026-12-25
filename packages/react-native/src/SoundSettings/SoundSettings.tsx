@@ -56,10 +56,8 @@ export function SoundSettings({ store: own, testID, style, ref }: SoundSettingsP
             ),
           ];
         })}
-        {/* Söz bir ayar değildir, çizgisi yoktur; satırlarla arası çizgi varmış gibi kalır. */}
-        <View style={{ marginTop: token.rowGap + t.divider.thickness }}>
-          <Note {...note} icon={ListenIcon} text={messages.words} />
-        </View>
+        {/* Söz bir ayar değildir, çizgisi yoktur. */}
+        <Note {...note} icon={ListenIcon} text={messages.words} />
       </ContainerScope>
     </View>
   );

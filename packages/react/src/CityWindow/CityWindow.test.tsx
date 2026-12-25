@@ -3,7 +3,9 @@ import type { ReactNode } from 'react';
 import { cities, dayTimes } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
 import { isDrawnCity, windowLabel } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it, vi } from 'vitest';
+import { rgbOf } from '../../test/color.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { CityWindow } from './CityWindow.tsx';
 
@@ -130,5 +132,25 @@ describe('CityWindow', () => {
     } finally {
       at(1);
     }
+  });
+
+  it('resimli pencere koyu temada da aydınlıktır, dar yerdeki amblem temanın renklerini alır', async () => {
+    const { container, update } = await render(
+      <Wide width={300}>
+        <CityWindow city="london" label="Open London" onEnter={() => {}} />
+      </Wide>,
+      { theme: 'dark' },
+    );
+    const { day } = getTokens({ theme: 'dark' }).cityWindow;
+    await expect.poll(() => container.querySelectorAll('.ds-city-window__day [data-segment]').length).toBe(4);
+    const fills = [...container.querySelectorAll('.ds-city-window__day [data-segment]')].map((toe) => getComputedStyle(toe).fill);
+    expect(fills).toEqual([day.morning, day.noon, day.afternoon, day.evening].map(rgbOf));
+    expect(container.querySelector('[data-lit]')).toBeNull();
+    await update(
+      <Wide>
+        <CityWindow city="london" label="Open London" onEnter={() => {}} />
+      </Wide>,
+    );
+    await expect.poll(() => container.querySelector('[data-lit]')).not.toBeNull();
   });
 });

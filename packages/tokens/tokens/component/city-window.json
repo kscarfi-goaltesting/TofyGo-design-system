@@ -38,16 +38,16 @@
       "$type": "color",
       "$description": "Dar yerde parçalar: bir günün dört saati",
       "morning": {
-        "$value": "{tone.accent.surface}"
+        "$value": "{day.morning}"
       },
       "noon": {
-        "$value": "{person.2.fill}"
+        "$value": "{day.noon}"
       },
       "afternoon": {
-        "$value": "{tone.play.emblem}"
+        "$value": "{day.afternoon}"
       },
       "evening": {
-        "$value": "{tone.finale.emblem}"
+        "$value": "{day.evening}"
       }
     },
     "frame": {

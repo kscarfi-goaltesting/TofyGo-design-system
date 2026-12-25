@@ -1,4 +1,4 @@
-import { createRef, useState } from 'react';
+import { createRef, useState, type ReactNode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
@@ -47,6 +47,27 @@ describe('FieldMessage', () => {
     const gap = (above: Element, words: Element) => words.getBoundingClientRect().top - above.getBoundingClientRect().bottom;
     await expect.poll(() => container.getAnimations({ subtree: true }).length).toBe(0);
     expect(gap(control, said(container)!)).toBeCloseTo(gap(container.querySelector('.ds-field__box')!, container.querySelector('.ds-field .ds-field__said')!), 1);
+  });
+
+  it('kontrolle arasını dizi verir, parçanın kendi dış boşluğu yoktur', async () => {
+    const away = async (ui: ReactNode) => {
+      const { container, getByTestId, unmount } = await render(ui, { audience: 'adult' });
+      const distance = said(container)!.getBoundingClientRect().top - getByTestId('own-control').element().getBoundingClientRect().bottom;
+      const gap = parseFloat(getComputedStyle(getByTestId('own-control').element().parentElement!).rowGap) || 0;
+      await unmount();
+      return [distance, gap];
+    };
+    const parts = (
+      <>
+        <div data-testid="own-control" style={{ blockSize: 48 }} />
+        <FieldMessage status="danger">Pick one badge.</FieldMessage>
+      </>
+    );
+    for (const gap of ['none', 'xs', 'md'] as const) {
+      const [distance, wanted] = await away(<Stack gap={gap}>{parts}</Stack>);
+      expect(distance).toBeCloseTo(wanted!, 1);
+    }
+    expect(await away(<div>{parts}</div>)).toEqual([0, 0]);
   });
 
   it('hazır alanın cümlesiyle aynı görünür: ikonu, yazısı ve rengi', async () => {

@@ -1,5 +1,4 @@
-import { use, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
-import { PopoverContext } from 'react-aria-components/Popover';
+import { use, useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { activeFilters, FilterBarTexts, filterWords, useAskedResult, useControllableState, useMessages, withFilter, type FilterBarProps as CoreFilterBarProps, type FilterOption, type FilterValue } from '@ds/core';
 import { FilterIcon } from '@ds/icons';
 import { breakpoints } from '@ds/tokens';
@@ -17,9 +16,6 @@ import { TriggerProvider } from '../internal/trigger.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface FilterBarProps extends CoreFilterBarProps, WebProps<HTMLDivElement> {}
-
-/** Listeler butonun eninden geniş açılır. Kutu, ikon ve kelime dar listeye sığmaz, kelime bölünürdü. */
-const roomy = { style: { '--ds-option-list-min-width': 'var(--ds-filter-bar-list-width)' } as CSSProperties };
 
 export function FilterBar({ label, filters, value: given, defaultValue = {}, onChange, result, size = 'md', testID, className, id, ref }: FilterBarProps) {
   useAdultOnly('FilterBar');
@@ -43,36 +39,34 @@ export function FilterBar({ label, filters, value: given, defaultValue = {}, onC
 
   return (
     <div ref={useMergedRef(root, ref)} id={id} role="group" aria-label={label} className={cx('ds-filter-bar', className)} data-size={size} data-testid={testID}>
-      <PopoverContext value={roomy}>
-        {folded ? (
-          <FilterMenu label={label} filters={filters} value={value} onPick={pick} onClear={() => change({})} result={result} size={size} />
-        ) : (
-          filters.map((filter, index) => {
-            const { id: key, label: name, options, multiple } = filter;
-            const picked = value[key] ?? [];
-            const words = filterWords(options, picked);
-            const isOpen = open?.id === key;
-            return (
-              <div key={key} className="ds-filter-bar__filter" data-chosen={words ? '' : undefined} data-open={isOpen || undefined} style={{ flexBasis: isOpen ? open.width : undefined }}>
-                <PickField
-                  box={{ size, className: 'ds-filter-bar__box ds-press' }}
-                  title={name}
-                  text={words ? withWord((choice) => messages.chosen(name, choice), words.first, options.find((option) => picked.includes(option.value))?.lang) : name}
-                  more={words?.more}
-                  spoken={words ? messages.chosen(name, words.more > 0 ? messages.more(words.first, words.more) : words.first) : name}
-                  options={options}
-                  picked={picked}
-                  onPick={(next) => pick(filter, next)}
-                  single={!multiple}
-                  searchable={isLong(options)}
-                  open={isOpen}
-                  onOpenChange={(next) => setOpen(next ? { id: key, width: (root.current?.children[index] as HTMLElement).offsetWidth } : null)}
-                />
-              </div>
-            );
-          })
-        )}
-      </PopoverContext>
+      {folded ? (
+        <FilterMenu label={label} filters={filters} value={value} onPick={pick} onClear={() => change({})} result={result} size={size} />
+      ) : (
+        filters.map((filter, index) => {
+          const { id: key, label: name, options, multiple } = filter;
+          const picked = value[key] ?? [];
+          const words = filterWords(options, picked);
+          const isOpen = open?.id === key;
+          return (
+            <div key={key} className="ds-filter-bar__filter" data-chosen={words ? '' : undefined} data-open={isOpen || undefined} style={{ flexBasis: isOpen ? open.width : undefined }}>
+              <PickField
+                box={{ size, className: 'ds-filter-bar__box ds-press' }}
+                title={name}
+                text={words ? withWord((choice) => messages.chosen(name, choice), words.first, options.find((option) => picked.includes(option.value))?.lang) : name}
+                more={words?.more}
+                spoken={words ? messages.chosen(name, words.more > 0 ? messages.more(words.first, words.more) : words.first) : name}
+                options={options}
+                picked={picked}
+                onPick={(next) => pick(filter, next)}
+                single={!multiple}
+                searchable={isLong(options)}
+                open={isOpen}
+                onOpenChange={(next) => setOpen(next ? { id: key, width: (root.current?.children[index] as HTMLElement).offsetWidth } : null)}
+              />
+            </div>
+          );
+        })
+      )}
       <div className="ds-filter-bar__outcome">
         {result && <span className="ds-filter-bar__result">{result}</span>}
         {!folded && (

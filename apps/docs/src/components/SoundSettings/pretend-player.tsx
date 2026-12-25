@@ -4,7 +4,7 @@ import { use, useState, type ReactNode } from 'react';
 
 type On = Partial<Record<SoundChannel, boolean>>;
 
-function createSettings(on: On, missing: readonly SoundChannel[], preview: SoundSettingsStore['preview']): SoundSettingsStore {
+function createSettings(on: On, missing: readonly SoundChannel[], absent: readonly SoundChannel[], preview: SoundSettingsStore['preview']): SoundSettingsStore {
   let values = { effects: false, haptics: false, music: false, ...on };
   const listeners = new Set<() => void>();
   return {
@@ -18,7 +18,7 @@ function createSettings(on: On, missing: readonly SoundChannel[], preview: Sound
       return () => listeners.delete(listener);
     },
     preview,
-    channels: soundChannels.filter((channel) => !missing.includes(channel)),
+    channels: soundChannels.filter((channel) => !missing.includes(channel) && !absent.includes(channel)),
     missing,
   };
 }
@@ -28,20 +28,19 @@ export interface PretendPlayerProps {
   on?: On | undefined;
   /** Bu cihazın yapamadığı kanallar. */
   missing?: readonly SoundChannel[] | undefined;
+  /** Bu uygulamada hiç olmayan kanallar. */
+  absent?: readonly SoundChannel[] | undefined;
   /** Örnek kendi butonuna basıyor: sayfada ses duyulmaz. */
   silent?: boolean | undefined;
   children: ReactNode;
 }
 
-/**
- * Hikâyenin oynatıcısı. Hangi kanalın açık olduğu hikâyenindir, duyulan ses sayfanın oynatıcısından gelir.
- * Native önizlemede sayfanın oynatıcısı yoktur: anahtarlar çalışır, ses duyulmaz.
- */
-export function PretendPlayer({ on, missing = [], silent = false, children }: PretendPlayerProps) {
+/** Hikâyenin oynatıcısı. Hangi kanalın açık olduğu hikâyenindir, duyulan ses sayfanın oynatıcısından gelir. */
+export function PretendPlayer({ on, missing = [], absent = [], silent = false, children }: PretendPlayerProps) {
   const page = use(PlayerContext);
   const [player] = useState<Player>(() => {
     const heard = silent ? null : page;
-    return { play: (moment) => heard?.play(moment) ?? 0, stop: () => heard?.stop?.(), settings: createSettings(on ?? {}, missing, (channel) => heard?.settings?.preview(channel) ?? 0) };
+    return { play: (moment) => heard?.play(moment) ?? 0, stop: () => heard?.stop?.(), settings: createSettings(on ?? {}, missing, absent, (channel) => heard?.settings?.preview(channel) ?? 0) };
   });
   if (!on && page?.settings) return children;
   return <AppProvider player={player}>{children}</AppProvider>;

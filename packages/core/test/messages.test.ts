@@ -60,7 +60,7 @@ const samples: Samples = {
     refusedCount: counts,
     loading: [['report.pdf'], ['report.pdf', '60%']],
     done: [['report.pdf']],
-    stopped: [['report.pdf']],
+    stoppedFile: [['report.pdf']],
     retry: [['report.pdf']],
     remove: [['report.pdf']],
   },

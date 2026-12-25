@@ -131,8 +131,9 @@
   animation: ds-pat var(--ds-motion-place) calc(var(--ds-delay-answer) + var(--_order, 0) * var(--ds-delay-letter));
 }
 
+/* Kesik çerçeve boş yuvanındır: harfi olan taşın kendi kenarı görünür. */
 @media (forced-colors: active) {
-  .ds-letter {
+  .ds-letter:where(:not(:has(> .ds-letter__face))) {
     border: var(--ds-line-width-control) dashed GrayText;
   }
 

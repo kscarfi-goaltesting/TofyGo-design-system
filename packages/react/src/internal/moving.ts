@@ -100,7 +100,8 @@ const part = (over: boolean) => (item: HTMLElement | null) => {
     parting.set(parent, { was, gone });
     queueMicrotask(() => {
       parting.delete(parent);
-      if (!parent.isConnected) return;
+      // Kap da gidiyorsa içindeki onunla solar, ayrıca kaymaz.
+      if (!parent.isConnected || parent.closest('[inert]')) return;
       const fresh = arrange(was, boxesOf(parent));
       for (const [child, stays] of gone) if (!child.isConnected && (stays || !fresh)) leave(child, parent, parent, was.get(child)!);
     });

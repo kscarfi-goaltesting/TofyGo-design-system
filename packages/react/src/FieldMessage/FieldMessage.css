@@ -1,10 +1,18 @@
-/* Cümlenin rengi, ikonu ve kendi üst payı `internal/field.css` içindedir. */
+/*
+ * Cümlenin rengi ve ikonu `internal/field.css` içindedir. Parçanın dış boşluğu yoktur, kontrolle arasını dizi verir.
+ * O boşluğu parça değil cümle taşır: boş duran parça dizide yer açmaz.
+ */
 .ds-field-message {
   display: block;
+  margin-block-start: calc(-1 * var(--_apart));
   font: var(--ds-type-helper);
+  --_apart: 0px;
 }
 
-/* Dizinin boşluğunu geri verir: boşken yer açılmaz, cümle gelince kontrolden hazır alandaki kadar uzak durur. */
 :where(.ds-stack[data-direction='vertical']:not([data-from])) > .ds-field-message {
-  margin-block-start: calc(-1 * var(--_gap));
+  --_apart: var(--_gap);
+}
+
+:where(.ds-field-message) > .ds-field__said {
+  margin-block-start: var(--_apart);
 }

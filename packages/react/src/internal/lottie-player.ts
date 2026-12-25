@@ -14,6 +14,8 @@ const loadPlayer = () =>
 
 export interface PlayOptions {
   loop: boolean;
+  /** Çizimin yeri ve boyu. Kapta önceki hareket dururken yenisininki değişmesin diye katmanın kendisine yazılır. */
+  place?: { translate?: string | number | undefined; scale?: string | number | undefined } | undefined;
   /** Çizim hazır olunca sorulur: hareket kaçıncı milisaniyesinden başlasın? */
   from?: (() => number) | undefined;
   /** İlk kare çizildi. */
@@ -29,6 +31,7 @@ export async function playLottie(box: HTMLElement, data: Promise<object>, option
   const [lottie, animationData] = await Promise.all([loadPlayer(), data]);
   if (signal.aborted) return;
   const layer = box.appendChild(document.createElement('div'));
+  Object.assign(layer.style, options.place);
   const item = lottie.loadAnimation({
     container: layer,
     renderer: 'svg',

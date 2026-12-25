@@ -16,7 +16,7 @@ export interface ReportCardProps extends CommonProps {
   nextStep: string;
   /** O işi başlatan buton. */
   action?: ReactNode | undefined;
-  /** Veri beklenirken `true`. Yeri baştan ayrılır, sayfa zıplamaz. */
+  /** Veri beklenirken `true`. Başlık yazar; özetin, içeriğin ve yapılacak işin yerini çizgiler tutar. */
   loading?: boolean | undefined;
   /** Bilgi yokken görünen cümle. Verilirse `children` yerine yazılır. */
   emptyText?: string | undefined;

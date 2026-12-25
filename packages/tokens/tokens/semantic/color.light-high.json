@@ -211,6 +211,13 @@
       }
     }
   },
+  "day": {
+    "noon": {
+      "$type": "color",
+      "$value": "{ref.soft.600}",
+      "$description": "Günün dört saati: öğle"
+    }
+  },
   "person": {
     "1": {
       "fill": {

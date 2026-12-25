@@ -101,7 +101,7 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
           </span>
           <span className="ds-file-upload__ways" aria-hidden="true">
             <span className="ds-file-upload__choose">{multiple ? messages.chooseMany : messages.choose}</span>
-            {!disabled && <span className="ds-file-upload__drop">{messages.drop}</span>}
+            {!disabled && <span className="ds-file-upload__drop">{multiple ? messages.dropMany : messages.drop}</span>}
           </span>
           {text.limits && (
             <span id={ids.suffix} className="ds-file-upload__limits">
@@ -160,7 +160,7 @@ function Row({ file: { name, state, progress, message }, text, disabled, onRetry
         {state === 'loading' ? (
           <ProgressBar label={messages.loading(name)} hideLabel size="sm" value={progress ?? null} max={1} valueLabel={text} />
         ) : (
-          <span className="ds-file-upload__note">{failed ? (message ?? messages.stopped(name)) : text}</span>
+          <span className="ds-file-upload__note">{failed ? (message ?? messages.stopped) : text}</span>
         )}
       </span>
       <span className="ds-file-upload__acts">

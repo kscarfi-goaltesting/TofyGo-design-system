@@ -52,7 +52,7 @@ describe('FileUpload', () => {
     const { getByRole, getByText } = await render(<FileUpload label="Class list" multiple files={items} onPick={() => {}} onRetry={onRetry} onRemove={onRemove} />, adult);
     expect(getByRole('progressbar', { name: 'Uploading grade-4.csv' })).toBeTruthy();
     expect(getByText('2 / 4 KB', hidden)).toBeTruthy();
-    expect(getByText('grade-5.csv stopped halfway. Try again.')).toBeTruthy();
+    expect(getByText('Stopped halfway. Try again.')).toBeTruthy();
     await user.press(getByRole('button', { name: 'Try again: grade-5.csv' }));
     expect(onRetry).toHaveBeenCalledWith('c');
     await user.press(getByRole('button', { name: 'Remove grade-3.csv' }));

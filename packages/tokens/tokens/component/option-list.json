@@ -4,10 +4,10 @@
     "min-width": {
       "$type": "dimension",
       "$value": {
-        "value": 200,
+        "value": 240,
         "unit": "px"
       },
-      "$description": "Liste alanla aynı genişliktedir; dar alanda bundan küçülmez"
+      "$description": "Liste alanla aynı genişliktedir; dar alanda bundan küçülmez: kutu, ikon ve bir kelime yan yana sığar"
     },
     "value-padding": {
       "$type": "dimension",

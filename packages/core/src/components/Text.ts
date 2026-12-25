@@ -10,7 +10,7 @@ export type TextTone = (typeof textTones)[number];
 export interface TextProps extends CommonProps {
   /** Metnin kendisi. Başlık için Heading, form alanının adı için alanın `label` değeri kullanılır. */
   children: ReactNode;
-  /** `word` öğretilen kelime, `question` soru cümlesi, `body` metin, `label` alan adı, `helper` yardımcı metin. */
+  /** `word` öğretilen kelime, `question` soru cümlesi, `body` metin, `label` alan adı, `helper` yardımcı metin. Cümlenin içinde verilmezse cümlenin boyunu alır. */
   size?: TextSize | undefined;
   /** Kalın yazar. `word`, `question` ve `label` zaten kalındır. */
   strong?: boolean | undefined;

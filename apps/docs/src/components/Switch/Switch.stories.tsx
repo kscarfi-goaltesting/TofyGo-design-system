@@ -1,5 +1,5 @@
 import { switchSizes } from '@ds/core';
-import { Card, Divider, Stack, Switch } from '@ds/ui';
+import { Card, Divider, Grid, Stack, Switch } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -17,20 +17,22 @@ export const Disabled: Story = { args: { disabled: true } };
 /** Boylar, açık, kapalı ve kullanılamayan hâller, ayar kartı. */
 export const Overview: Story = {
   render: () => (
-    <Stack gap="lg" horizontalFrom="md" align="start">
-      <Stack gap="xs" align="stretch" grow>
+    <Grid itemWidth="lg" gap="lg">
+      <Stack gap="xs">
         {switchSizes.map((size) => (
           <Switch key={size} size={size} label={`Size ${size}`} defaultChecked />
         ))}
+      </Stack>
+      <Stack gap="xs">
         {switchSizes.map((size) => (
           <Switch key={size} size={size} label={`Size ${size}, off`} />
         ))}
         <Switch label="Disabled" disabled />
         <Switch label="Disabled, on" disabled defaultChecked />
       </Stack>
-      <Stack grow align="stretch">
+      <Stack>
         <Card>
-          <Stack gap="xs" align="stretch">
+          <Stack gap="xs">
             <Switch label="Sound" description="Tofy talks out loud." defaultChecked />
             <Divider />
             <Switch label="Music" />
@@ -39,6 +41,6 @@ export const Overview: Story = {
           </Stack>
         </Card>
       </Stack>
-    </Stack>
+    </Grid>
   ),
 };

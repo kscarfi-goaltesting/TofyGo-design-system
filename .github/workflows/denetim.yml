@@ -46,7 +46,7 @@ jobs:
       - uses: ./.github/actions/hazirla
       - run: node scripts/verify.ts --only native
   markalar:
-    name: Bileşen testleri öbür markalarla (${{ matrix.parca }}/3)
+    name: Bileşen testleri öbür markalarla ve boş markayla (${{ matrix.parca }}/3)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -58,7 +58,7 @@ jobs:
       - uses: ./.github/actions/hazirla
         with:
           tarayici: chromium
-      - run: node scripts/verify.ts --only markalar --shard ${{ matrix.parca }}/3
+      - run: node scripts/verify.ts --only markalar,bos-marka --shard ${{ matrix.parca }}/3
   kurulum:
     name: Paket boyutu ve boş projeye kurulum
     runs-on: ubuntu-latest

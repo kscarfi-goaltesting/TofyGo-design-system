@@ -37,6 +37,16 @@ describe('Calendar', () => {
     expect(queryByRole('radio')).toBeNull();
   });
 
+  it.each([
+    [400, 56],
+    [342, 49],
+    [312, 48],
+  ])('`lg` kutusu dar kapta eniyle birlikte kısalır (%i px)', async (width, height) => {
+    const { getByRole } = await show(width, { size: 'lg' });
+    const { minHeight } = StyleSheet.flatten(getByRole('button', { name: 'Thursday, December 31, 2026' }).props.style);
+    expect(Math.round(minHeight as number)).toBe(height);
+  });
+
   it('iki kat yazıda gün adı kısaltılmaz, yedisi birlikte küçülür', async () => {
     jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 360, height: 800, scale: 3, fontScale: 2 });
     const { getByText } = await show(312);

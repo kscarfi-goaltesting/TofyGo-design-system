@@ -3,14 +3,10 @@ import { ListeningIcon, MailIcon, PassportStampIcon, SpeakingIcon, TrashIcon } f
 import { AppProvider, Button, Card, Heading, Stack, Timeline } from '@ds/ui';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '../../story.ts';
+import { daysAgo } from '../../when.ts';
 
-/** Bugünden `days` gün önce, o saatte. Sabah dokuzdan önce bakılırsa bir gün daha geri: örnek olay gelecekte durmaz. */
-const at = (days: number, hour: number, minute: number) => {
-  const date = new Date();
-  date.setDate(date.getDate() - days - (date.getHours() < 9 ? 1 : 0));
-  date.setHours(hour, minute, 0, 0);
-  return date.toISOString();
-};
+/** Sabah dokuzdan önce bakılırsa bir gün daha geri: örnek olay gelecekte durmaz. */
+const at = (days: number, hour: number, minute: number) => daysAgo(days + (new Date().getHours() < 9 ? 1 : 0), hour, minute);
 
 const week: TimelineEntry[] = [
   { id: 'stamp', title: 'London stamp earned', description: 'Ten words, all said out loud.', at: at(0, 8, 40), icon: PassportStampIcon, tone: 'correct' },

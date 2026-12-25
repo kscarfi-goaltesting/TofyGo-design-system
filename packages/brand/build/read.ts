@@ -76,6 +76,8 @@ export interface MotionEntry {
   /** Hareketle birlikte istenen an */
   moment?: string;
   cues: number[];
+  /** Karakter bu harekette öbürlerindekinden küçük ya da kayık duruyorsa farkı: boyun oranı ve kayması, karenin oranı olarak. Koluna ya da zıplamasına yer açan harekette olur. Verilmezse öbürleriyle aynıdır. */
+  stand?: { scale: number; x: number; y: number };
   alt: Text;
   use: string;
   avoid: string;

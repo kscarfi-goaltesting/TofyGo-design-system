@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { cx } from './cx.ts';
 
 export interface SvgArtProps {
@@ -8,13 +8,15 @@ export interface SvgArtProps {
   /** Çizim bilgi taşıyorsa anlatımı. Verilmezse süstür, ekran okuyucu atlar. */
   label?: string | undefined;
   className?: string | undefined;
+  /** Yalnızca çizimin yeri ve boyu: `translate`, `scale`. */
+  place?: Pick<CSSProperties, 'translate' | 'scale'> | undefined;
 }
 
 /**
  * Marka çizimi. Yeri baştan ayrılır, çizim gelince 150 ms'de belirir; ekran zıplamaz.
  * Boyunu kabı verir. Rengi ve oranı değişmez. İçerik yalnızca `@ds/art` paketindendir, dışarıdan gelmez.
  */
-export function SvgArt({ name, load, label, className }: SvgArtProps) {
+export function SvgArt({ name, load, label, className, place }: SvgArtProps) {
   const [art, setArt] = useState<{ name: string; svg: string } | null>(null);
   useEffect(() => {
     let live = true;
@@ -36,6 +38,7 @@ export function SvgArt({ name, load, label, className }: SvgArtProps) {
   return (
     <span
       className={cx('ds-art', className)}
+      style={place}
       data-ready={ready || undefined}
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
       dangerouslySetInnerHTML={{ __html: ready ? art.svg : '' }}

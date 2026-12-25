@@ -3,6 +3,7 @@ import { enMessages, type CharacterMotion } from '@ds/core';
 import { characterMotions, loadCharacterStill } from '@ds/motion';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { SceneContext } from '../internal/scene.ts';
 import { CharacterStage } from './CharacterStage.tsx';
 
 const network = vi.hoisted(() => ({ down: false }));
@@ -175,6 +176,25 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     const frame = stage.querySelector('.ds-character-stage__still')!.getBoundingClientRect();
     expect(frame.width).toBeGreaterThan(200);
     expect(frame.width).toBeCloseTo(frame.height, 0);
+  });
+
+  it('aynı sahnedeki nefes ve poz, asıl hareketteki karakterin boyundadır', async () => {
+    const { stand } = characterMotions.stamp;
+    const { container, update } = await render(
+      <SceneContext value="stamp">
+        <CharacterStage motion="breathe" paused />
+      </SceneContext>,
+    );
+    const scale = (part: string) => getComputedStyle(container.querySelector(`.ds-character-stage__${part}`)!).scale;
+    expect(scale('still')).toBe(stand ? `${stand.scale}` : 'none');
+    await update(
+      <SceneContext value="stamp">
+        <CharacterStage pose="welcome" />
+      </SceneContext>,
+    );
+    expect(scale('pose')).toBe(stand ? `${stand.scale}` : 'none');
+    await update(<CharacterStage motion="stamp" paused />);
+    expect(scale('still')).toBe('none');
   });
 
   it('anlatımı vardır; süs olunca okuyucu atlar', async () => {

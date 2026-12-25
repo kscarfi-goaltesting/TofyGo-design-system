@@ -23,6 +23,15 @@ export interface CharacterMotionInfo extends MotionInfo {
   moment?: MomentName;
   /** Duruşun karedeki saydam payı, karenin oranı olarak. Markanın çiziminden ölçülür; bileşen kırpar, ayaklar satıra basar. */
   trim: { top: number; end: number; bottom: number; start: number };
+  /** Karakter bu harekette öbürlerindekinden küçük ya da kayık duruyorsa farkı: boyun oranı ve kayması, karenin oranı olarak. Koluna ya da zıplamasına yer açan harekette olur. */
+  stand?: Stand;
+}
+
+/** Karakterin karedeki boyu ve yeri: 1 ve 0, öbür hareketlerdeki gibidir. */
+export interface Stand {
+  scale: number;
+  x: number;
+  y: number;
 }
 
 /** Amblemin hareketleri: dört parçanın dolması, bekleme, damganın basılması. Listeyi marka verir. */
@@ -41,6 +50,9 @@ export interface MotionManifestEntry extends MotionInfo {
   /** Markanın dosya adı */
   brandFile?: string;
   moment?: string;
+  /** Yalnızca karakterin hareketinde vardır. */
+  trim?: CharacterMotionInfo['trim'];
+  stand?: Stand;
   use: string;
   avoid: string;
   files: { lottie: string; dotLottie: string; svg: string; still: string; png: string };

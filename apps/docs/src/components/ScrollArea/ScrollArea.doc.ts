@@ -12,7 +12,7 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Alan', selector: '.ds-scroll-area__view', text: 'Yüksekliği sınırlıdır, içindeki kayar.' },
+      { name: 'Alan', selector: '.ds-scroll-area__view', text: 'Yüksekliği sınırlıdır, içindeki kayar.', frame: true },
       { name: 'Devam çizgisi', selector: '.ds-scroll-area__edge[data-at="end"]', text: 'O uçta devamı varsa görünür. Sona gelince silinir.' },
     ],
   },

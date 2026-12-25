@@ -2,6 +2,7 @@ import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { resetWarnings, soundChannels, timing, type SoundChannel } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { StyleSheet, type ViewStyle } from 'react-native';
+import type { TestInstance } from 'test-renderer';
 import { createRecorder } from '../../../player/src/recorder.ts';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
@@ -109,6 +110,17 @@ describe('SoundSettings', () => {
   it('kelimenin sesinin bunlara bağlı olmadığını yazar', async () => {
     const { getByText } = await render(<SoundSettings store={storeOf()} />);
     expect(getByText('Words always play when you tap Listen.')).toBeOnTheScreen();
+  });
+
+  it('sözün üstünde çizgi yoktur, çizginin yeri de boş kalmaz: arasını yalnızca dizinin boşluğu verir', async () => {
+    const { getByTestId } = await render(<SoundSettings testID="sounds" store={storeOf()} />);
+    const list = getByTestId('sounds');
+    const parts = list.children as TestInstance[];
+    // Üç ayar, aralarında iki çizgi, en altta söz.
+    expect(parts).toHaveLength(6);
+    expect(styleOf(list).gap).toBe(tokens.soundSettings.rowGap);
+    expect(parts.at(-1)).toHaveTextContent('Words always play when you tap Listen.');
+    expect(styleOf(parts.at(-1)!).marginTop).toBeUndefined();
   });
 
   it('dar kapta buton anahtarın altındadır; geniş kapta başa geçer ve olmayan kanalın ikonu onun enini alır', async () => {

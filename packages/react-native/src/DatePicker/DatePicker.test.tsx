@@ -1,4 +1,5 @@
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { DatePicker } from './DatePicker.tsx';
 
@@ -39,6 +40,17 @@ describe('DatePicker', () => {
     expect(onChange).toHaveBeenCalledWith('2026-12-21');
     await waitFor(() => expect(queryByText('December 2026', hidden)).toBeNull());
     expect(getByLabelText('Report day')).toHaveProp('value', '12/21/2026');
+  });
+
+  it.each([
+    [1, 280],
+    [2, 560],
+  ])('%s kat yazıda alan %s px ister, kabını aşmaz: tarih kesilmez', async (fontScale, wanted) => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
+    const { root } = await render(<DatePicker label="Report day" />, adult);
+    const [box] = root!.queryAll(({ props }) => StyleSheet.flatten(props.style)?.maxWidth === '100%');
+    expect(StyleSheet.flatten(box!.props.style).width).toBe(wanted);
+    jest.restoreAllMocks();
   });
 
   it('boş bırakılabilen alan panelden silinir, kapalı alan açılmaz', async () => {

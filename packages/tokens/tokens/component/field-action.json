@@ -45,9 +45,7 @@
     },
     "disabled": {
       "$type": "color",
-      "fill": {
-        "$value": "{fill.disabled}"
-      },
+      "$description": "Kapalı butonun zemini kalkar, ikonu soluklaşır",
       "icon": {
         "$value": "{icon.disabled}"
       }

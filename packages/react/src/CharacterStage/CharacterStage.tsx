@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
+import { use, useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
 import { loadPose } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
 import { loadCharacterMotion, loadCharacterStill, characterMotions, widePoses } from '@ds/motion';
@@ -10,6 +10,7 @@ import { playLottie } from '../internal/lottie-player.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import { SvgArt } from '../internal/SvgArt.tsx';
 import { useMergedRef } from '../internal/refs.ts';
+import { inScene, SceneContext } from '../internal/scene.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface CharacterStageProps extends CoreCharacterStageProps, WebProps<HTMLDivElement> {}
@@ -103,6 +104,8 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
   });
   const plays = stage.phase !== 'still';
   const now = stage.phase === 'breathing' && rested === turn ? played : stage.motion;
+  // Bütün çizimler sahnenin asıl hareketindeki boyda ve yerdedir.
+  const scene = use(SceneContext) ?? played;
   const { loop, moment: own, cues } = characterMotions[now];
   /** Ekranda çizili duran hareket. Yenisi çizilene kadar yerinde kalır: karakter iki hareket arasında kaybolmaz. */
   const shown = useRef<AbortController | null>(null);
@@ -139,6 +142,7 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
       loadCharacterMotion(now),
       {
         loop: goesOn,
+        place: inScene(scene, now),
         from,
         onStart: (at) => {
           shown.current?.abort();
@@ -156,7 +160,7 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
       timers.forEach(clearTimeout);
       if (shown.current !== run) run.abort();
     };
-  }, [plays, now, asked, greets, loop, cues]);
+  }, [plays, now, asked, greets, loop, cues, scene]);
   useEffect(() => {
     if (!plays) return;
     return () => {
@@ -199,8 +203,8 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
       {...(interactive ? {} : label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
     >
       {/* Hareket gelene kadar onun ilk duruşu, oynamayacaksa en anlamlı kare durur. */}
-      {!posed && still && <SvgArt className="ds-character-stage__still" name={still} load={() => loadCharacterStill(still)} />}
-      {pose && <SvgArt className="ds-character-stage__pose" name={pose} load={() => loadPose(pose)} />}
+      {!posed && still && <SvgArt className="ds-character-stage__still" name={still} load={() => loadCharacterStill(still)} place={inScene(scene, still)} />}
+      {pose && <SvgArt className="ds-character-stage__pose" name={pose} load={() => loadPose(pose)} place={inScene(scene)} />}
       <div ref={box} className="ds-character-stage__motion" aria-hidden="true" />
       {interactive && <button type="button" className="ds-character-stage__greet" aria-label={messages.greet} onClick={() => setGreeting({ asked, count: greets + 1 })} />}
     </div>

@@ -1,4 +1,4 @@
-import { HintText, Stack, TextField } from '@ds/ui';
+import { Grid, HintText, TextField } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 import { BadgeField } from '../Label/BadgeField.tsx';
 
@@ -22,10 +22,10 @@ export const LongText: Story = { render: () => <BadgeField label="Class badge" h
 /** Kendi kurulan alan hazır alanın üstünde: açıklamaları aynı yazıdır, aynı yerde durur. */
 export const Overview: Story = {
   render: () => (
-    <Stack gap="lg" align="stretch">
+    <Grid itemWidth="lg" gap="lg">
       <BadgeField label="Class badge" hint="It stands next to the class name." />
       <TextField label="Class name" description="Everyone in the class sees it." defaultValue="Blue Whales" />
       <BadgeField label="Class badge" hint={long} status="correct" message="No other class has this badge." />
-    </Stack>
+    </Grid>
   ),
 };

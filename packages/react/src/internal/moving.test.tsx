@@ -145,6 +145,30 @@ describe('leaving, dissolving ve arriving', () => {
     }
   });
 
+  it('giden yer tutucunun içindekiler onunla solar, ayrıca kaymaz', async () => {
+    const page = (on: boolean) => (
+      <Page>
+        <Words>head</Words>
+        {on ? (
+          <div key="wait" ref={dissolving}>
+            <Row part={dissolving}>line</Row>
+          </div>
+        ) : (
+          <Words key="here">new</Words>
+        )}
+      </Page>
+    );
+    const { container, update } = await render(page(true));
+    const line = () => [...container.querySelectorAll<HTMLElement>('[data-item]')].find((item) => item.textContent === 'line')!;
+    const before = line().getBoundingClientRect().top;
+    await update(page(false));
+    expect(line().closest('[inert]')).not.toBeNull();
+    expect(Math.abs(line().getBoundingClientRect().top - before)).toBeLessThan(1);
+    expect(line().getAnimations().filter(travels)).toEqual([]);
+    await still();
+    expect(container.textContent).toBe('headnew');
+  });
+
   it('sonradan gelen bileşene kalanlar kayarak yer açar', async () => {
     const page = (on: boolean) => (
       <Page>

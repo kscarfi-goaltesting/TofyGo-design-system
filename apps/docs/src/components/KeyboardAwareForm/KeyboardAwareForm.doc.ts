@@ -29,7 +29,7 @@ export default {
     { topic: 'Boş hâl', text: 'Yoktur: alanı olmayan ekranda gerekmez.' },
     { topic: 'Hata hâli', text: 'Kendi hata hâli yoktur. Eksik alanın mesajı alanın altındadır, uygulama odağı oraya taşır.' },
   ],
-  motion: { 
+  motion: {
     moments: [{ when: 'Klavye açılınca ve kapanınca', what: 'Alt parça ve alanlar klavyenin kendi hızıyla yol alır. Ayrı bir süre yoktur.', tokens: [] }],
   },
   writing: {

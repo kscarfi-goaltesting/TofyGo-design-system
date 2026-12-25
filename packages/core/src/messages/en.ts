@@ -136,6 +136,7 @@ export const FileUpload = {
   choose: 'Choose a file',
   chooseMany: 'Choose files',
   drop: 'or drop it here',
+  dropMany: 'or drop them here',
   dropActive: 'Drop to add',
   /** Kabul edilen türler: "PDF or CSV". */
   types: (types: readonly string[]) => joinList(types, 'en', 'or'),
@@ -147,7 +148,10 @@ export const FileUpload = {
   refusedCount: (max: number) => `You can add up to ${counted(max, 'file', 'files')}.`,
   loading: (name: string, percent?: string) => (percent === undefined ? `Uploading ${name}` : `Uploading ${name}, ${percent}`),
   done: (name: string) => `${name} is uploaded.`,
-  stopped: (name: string) => `${name} stopped halfway. Try again.`,
+  /** Dosyanın kendi satırında: ad hemen üstünde yazar. */
+  stopped: 'Stopped halfway. Try again.',
+  /** Ekran okuyucuya söylenen: hangi dosya olduğu duyulur. */
+  stoppedFile: (name: string) => `${name} stopped halfway. Try again.`,
   retry: (name: string) => `Try again: ${name}`,
   remove: (name: string) => `Remove ${name}`,
 };

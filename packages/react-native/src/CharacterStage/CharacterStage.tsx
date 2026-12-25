@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useState } from 'react';
+import { use, useEffect, useEffectEvent, useState } from 'react';
 import { AppState, Image, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import LottieView from 'lottie-react-native';
@@ -13,6 +13,7 @@ import { useAtLeast } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, settleFrom } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { inScene, SceneContext } from '../internal/scene.ts';
 
 export interface CharacterStageProps extends CoreCharacterStageProps, NativeProps {}
 
@@ -95,6 +96,8 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
   });
   const plays = stage.phase !== 'still';
   const now = stage.phase === 'breathing' && rested === turn ? played : stage.motion;
+  // Bütün çizimler sahnenin asıl hareketindeki boyda ve yerdedir.
+  const scene = use(SceneContext) ?? played;
   const { loop, moment: own, cues } = characterMotions[now];
   const run = `${now}|${turn}`;
   /** Çizimi açılıp ekrana gelen son hareket. Hareket değişince yenisi açılana kadar yerinde durur: karakter bir an bile kaybolmaz. */
@@ -151,7 +154,7 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
       <View style={{ width: '100%', aspectRatio: across / down }}>
         <View style={[styles.view, view]}>
           {/* Hareket gelene kadar onun ilk duruşu, oynamayacaksa en anlamlı kare durur. Belirerek gelmez: hareket yarı saydam bir karenin yerini almaz. */}
-          {!drawn && !posed && still && <Image source={characterStillSources[still] as never} fadeDuration={0} style={[styles.layer, frame]} resizeMode="contain" accessible={false} />}
+          {!drawn && !posed && still && <Image source={characterStillSources[still] as never} fadeDuration={0} style={[styles.layer, frame, inScene(scene, still)]} resizeMode="contain" accessible={false} />}
           {plays &&
             layers.map((layer) => (
               <LottieView
@@ -172,14 +175,14 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
                   if (stays.includes(now)) setRested(turn);
                   stage.end();
                 }}
-                style={[styles.layer, frame, layer.run !== drawn?.run && styles.waiting]}
+                style={[styles.layer, frame, inScene(scene, layer.motion), layer.run !== drawn?.run && styles.waiting]}
               />
             ))}
         </View>
         {pose && (
           // Çizim baştan hazır bekler: hareket bitince araya boşluk girmez.
           <Animated.View style={[place, !posed && styles.waiting, posed && moves && animate([settleFrom(t.scale.pressed), t.motion.place])]}>
-            <Image source={poseSources[pose] as never} style={styles.fill} resizeMode="contain" accessible={false} />
+            <Image source={poseSources[pose] as never} style={[styles.fill, inScene(scene)]} resizeMode="contain" accessible={false} />
           </Animated.View>
         )}
         {interactive && <Pressable android_disableSound role="button" aria-label={messages.greet} onPress={() => setGreeting({ asked, count: greets + 1 })} style={[styles.fill, { borderRadius: t.radius.card }]} />}

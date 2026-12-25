@@ -16,6 +16,7 @@ import { cx } from '../internal/cx.ts';
 import { usePlaying } from '../internal/playing.ts';
 import { EmblemGlyph } from '../internal/emblem.tsx';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
+import { SceneContext } from '../internal/scene.ts';
 import { StateScreen } from '../internal/state-screen.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 
@@ -35,6 +36,8 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   const isCity = kind === 'city';
   const size = isCity ? 'lg' : 'xl';
   const motion = celebrationMotion(kind, taskNumber);
+  // Kutlama bitince sevinçli kare kalır. Damgada bu onun kendi duran karesidir: bastığı iz silinmez.
+  const last = motion === 'stamp' ? motion : 'correct';
   // Son doğru cevabın sesi sürüyorsa sahne onun bitmesini bekler: hareket ezgisinden önce başlamaz.
   const held = useHeldMoment(isCity ? 'city-done' : 'task-done');
   const { playing: runs } = usePlaying(held ? null : 'show', celebrationDuration(kind));
@@ -51,8 +54,8 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
     if (isCity && city) void loadPrintedStamp(city);
     if (!hasCharacter) return;
     if (isCity) void loadCharacterMotion('jump');
-    void loadCharacterStill('correct');
-  }, [isCity, city]);
+    void loadCharacterStill(last);
+  }, [isCity, city, last]);
   const open = useEffectEvent(() => {
     const goal = heading.current?.querySelector('h1');
     if (!goal || goal.closest('section')?.contains(document.activeElement)) return;
@@ -89,8 +92,10 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
             {isCity && city && <Stamp city={city} size="xl" state={past('stamp') ? 'stamped' : 'empty'} animated={playing} />}
             {hasCharacter && (
               <div className="ds-celebration__character" style={frame}>
-                {/* Kutlama bitince sevinçli kare kalır. */}
-                {playing || reduced || held ? <CharacterStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} size={size} /> : <CharacterStage motion="correct" pose={souvenir} size={size} paused />}
+                {/* Nefes de sonda kalan kare de damgadaki ya da zıplamadaki karakterin boyundadır. */}
+                <SceneContext value={motion}>
+                  {playing || reduced || held ? <CharacterStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} size={size} /> : <CharacterStage motion={last} pose={souvenir} size={size} paused />}
+                </SceneContext>
               </div>
             )}
           </PlayerContext>

@@ -1,4 +1,4 @@
-import { Label, Stack, TextField } from '@ds/ui';
+import { Grid, Label, Stack, TextField } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 import { BadgeField } from './BadgeField.tsx';
@@ -23,7 +23,7 @@ export const LongName: Story = { args: { children: 'The badge parents and teache
 /** Kendi kurulan alan hazır alanın üstünde: ad, açıklama ve sonuç ikisinde de aynı yazıdır, aynı yerde durur. */
 export const Overview: Story = {
   render: () => (
-    <Stack gap="lg" align="stretch">
+    <Grid itemWidth="lg" gap="lg">
       <BadgeField label="Class badge" hint="It stands next to the class name." />
       <TextField label="Class name" description="Everyone in the class sees it." defaultValue="Blue Whales" />
       <BadgeField label="Second badge" optional />
@@ -34,6 +34,6 @@ export const Overview: Story = {
           <TextField label="Class name" description="Everyone in the class sees it." status="danger" message="Write the name the class uses." />
         </Stack>
       </AdultOnly>
-    </Stack>
+    </Grid>
   ),
 };

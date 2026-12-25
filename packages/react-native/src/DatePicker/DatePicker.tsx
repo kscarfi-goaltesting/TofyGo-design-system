@@ -12,6 +12,7 @@ import { FieldBox, FieldShell, useFieldLabel, useWrongStatus } from '../internal
 import { useFormProps } from '../internal/form-props.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { AnchoredLayer, PreviewContext } from '../internal/overlay.tsx';
+import { useTextScale } from '../internal/text-scale.ts';
 import { TriggerProvider } from '../internal/trigger.tsx';
 
 export interface DatePickerProps extends CoreDatePickerProps, Omit<NativeProps, 'ref'> {
@@ -51,12 +52,14 @@ export function DatePicker({ value, defaultValue, onChange, min, max, isUnavaila
     setOpen(false);
   };
   const { fontFamily, fontSize } = t.field.type[size];
+  // Büyük yazıda tarih kesilmesin diye alan da yazıyla uzar.
+  const grow = Math.max(1, useTextScale(fontSize));
   const { panelPadding } = t.datePicker;
   const width = 7 * t.calendar.day.md + 2 * (panelPadding + t.lineWidth.control);
   return (
     <>
       <FieldShell {...field} style={style}>
-        <View ref={box} style={{ width: t.datePicker.maxWidth, maxWidth: '100%' }}>
+        <View ref={box} style={{ width: t.datePicker.maxWidth * grow, maxWidth: '100%' }}>
           <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
             <TextInput
               {...input.props}

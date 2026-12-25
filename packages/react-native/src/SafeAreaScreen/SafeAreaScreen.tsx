@@ -26,7 +26,8 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, f
 
   const hasFooter = footer !== undefined && footer !== null && footer !== false;
   const safe = hasFooter ? 0 : kept.bottom;
-  const bottom = padding + safe;
+  // Sondaki pay alttaki çubuktan taşan karakterin başına da yer bırakır: son öğe onun arkasında kalmaz.
+  const bottom = padding + (hasFooter ? t.space.md : safe);
   const room = useMemo(() => ({ side: padding, bottom, safe }), [padding, bottom, safe]);
   const ground = tone && surfaceThemes[tone];
   const content = { flexGrow: 1, gap, paddingTop: padding, paddingHorizontal: padding, paddingBottom: bottom };
@@ -41,8 +42,7 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, f
           <View style={[styles.fill, { paddingTop: kept.top, paddingLeft: kept.left, paddingRight: kept.right }]}>
             <SafeAreaInsetsContext value={left}>
               {scroll ? (
-                // Sondaki pay alttaki çubuktan taşan karakterin başına da yer bırakır: son öğe onun arkasında kalmaz.
-                <Scroller content={[inside, content, hasFooter && { paddingBottom: bottom + t.space.md }]}>{children}</Scroller>
+                <Scroller content={[inside, content]}>{children}</Scroller>
               ) : (
                 <ScreenContext value={room}>
                   <View style={[inside, content, styles.fill]}>{children}</View>

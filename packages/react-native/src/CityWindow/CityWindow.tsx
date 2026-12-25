@@ -40,13 +40,13 @@ const reveal: Keyframes = { '0%': { opacity: 0 }, '65%': { opacity: 0 }, '85%': 
 
 export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, ref }: CityWindowProps) {
   const t = useTokens();
-  // Pencere her temada gündüz gibi parlaktır.
-  const token = useLitTokens(true).cityWindow;
   const reduced = useReducedMotion();
   const name = useCityName()(city);
   // Pencere yeterince geniş mi? Dar yerde şehirler seçilmez, düz amblem kalır. Ölçülene kadar hiçbiri çizilmez.
   const [width, setWidth] = useState(0);
   const isWide = width >= emblemWindow.minWidth;
+  // Resimli pencere her temada gündüz gibi parlaktır. Dar yerdeki düz amblem temanın renklerini alır: koyu zeminde kaybolmaz.
+  const token = useLitTokens(isWide).cityWindow;
   const nameType = useDisplayType(t.type.title[width >= t.breakpoint.md ? 'wide' : 'narrow']);
   const belowType = useDisplayType(t.type.title.narrow);
   // Kelime bölünmez: yazı büyüyünce amblemin gövdesine sığmayan ad alta iner. En uzun kelimenin eni ve adın boyu ayrı ölçülür.
@@ -94,7 +94,7 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
       <View aria-hidden style={[styles.scene, { borderRadius: token.radius }]} onLayout={({ nativeEvent }) => setWidth((last) => Math.round(nativeEvent.layout.width) || last)}>
         <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: origin }, isWide && phase === 'inside' && inside, isWide && entering && animate([zoom, motion])]}>
           {width > 0 && (
-            <Lit on>
+            <Lit on={isWide}>
               {isWide ? <EmblemWindow city={city} width={width} base={token.emblem} /> : <EmblemPrint size={width} color={token.emblem} segments={[token.day.morning, token.day.noon, token.day.afternoon, token.day.evening]} />}
             </Lit>
           )}

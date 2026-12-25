@@ -20,6 +20,7 @@ import { usePlaying } from '../internal/playing.ts';
 import { animate, fade, rise, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint } from '../internal/emblem.tsx';
+import { SceneContext } from '../internal/scene.ts';
 import { StateScreen } from '../internal/state-screen.tsx';
 import { fromTokens } from '../internal/styles.ts';
 import { stampIn } from '../internal/word-face.tsx';
@@ -50,6 +51,8 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   const size = isCity ? 'lg' : 'xl';
   const tone = isCity ? 'record' : 'brand';
   const motion = celebrationMotion(kind, taskNumber);
+  // Kutlama bitince sevinçli kare kalır. Damgada bu onun kendi duran karesidir: bastığı iz silinmez.
+  const last = motion === 'stamp' ? motion : 'correct';
   // Son doğru cevabın sesi sürüyorsa sahne onun bitmesini bekler: hareket ezgisinden önce başlamaz.
   const held = useHeldMoment(isCity ? 'city-done' : 'task-done');
   const { playing: runs } = usePlaying(held ? null : 'show', celebrationDuration(kind));
@@ -91,8 +94,10 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
               {isCity && city && <Stamp city={city} size="xl" state={past('stamp') ? 'stamped' : 'empty'} animated={playing} style={styles.stamp} />}
               {hasCharacter && (
                 <View style={isCity ? { position: 'absolute', width: percent(token.character), right: percent(-token.aside), bottom: percent((-characterFrame.bottom * token.character) / (1 + token.below)) } : undefined}>
-                  {/* Kutlama bitince sevinçli kare kalır. */}
-                  {playing || reduced || held ? <CharacterStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} size={size} /> : <CharacterStage motion="correct" pose={souvenir} size={size} paused />}
+                  {/* Nefes de sonda kalan kare de damgadaki ya da zıplamadaki karakterin boyundadır. */}
+                  <SceneContext value={motion}>
+                    {playing || reduced || held ? <CharacterStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} size={size} /> : <CharacterStage motion={last} pose={souvenir} size={size} paused />}
+                  </SceneContext>
                 </View>
               )}
             </PlayerContext>

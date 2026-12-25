@@ -108,6 +108,7 @@ export const FileUpload: Messages['FileUpload'] = {
   choose: 'Dosya seç',
   chooseMany: 'Dosyaları seç',
   drop: 'ya da buraya bırak',
+  dropMany: 'ya da buraya bırak',
   dropActive: 'Eklemek için bırak',
   types: (types) => joinList(types, 'tr', 'or'),
   maxSize: (size) => `En çok ${size}`,
@@ -118,7 +119,8 @@ export const FileUpload: Messages['FileUpload'] = {
   refusedCount: (max) => `En çok ${num(max)} dosya ekleyebilirsin.`,
   loading: (name, percent) => (percent === undefined ? `${name} yükleniyor` : `${name} yükleniyor, ${percent}`),
   done: (name) => `${name} yüklendi.`,
-  stopped: (name) => `${name} yarıda kaldı. Yeniden dene.`,
+  stopped: 'Yarıda kaldı. Yeniden dene.',
+  stoppedFile: (name) => `${name} yarıda kaldı. Yeniden dene.`,
   retry: (name) => `Yeniden dene: ${name}`,
   remove: (name) => `Kaldır: ${name}`,
 };

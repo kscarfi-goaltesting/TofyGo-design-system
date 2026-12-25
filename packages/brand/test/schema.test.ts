@@ -20,6 +20,7 @@ const at: Record<keyof typeof shapes, (brand: Brand) => Json> = {
   logo: ({ logo }) => logo as unknown as Json,
   segment: ({ emblem }) => emblem!.segments[0] as unknown as Json,
   motion: ({ character }) => character!.motions['correct'] as unknown as Json,
+  stand: ({ character }) => character!.motions['stamp']!.stand as unknown as Json,
   pose: ({ character }) => character!.poses['empty'] as unknown as Json,
   sound: ({ sounds }) => sounds!['tap'] as unknown as Json,
   city: ({ pictures }) => first(pictures.cities),

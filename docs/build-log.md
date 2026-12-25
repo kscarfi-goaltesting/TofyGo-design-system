@@ -4,6 +4,14 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25 Aralık)
 
+**Eksik harf gözle görünmüyordu.** Pırpır'ın başlık fontunda Ş, ğ ve İ yoktu. Tarayıcı bu harfleri başka bir fontla tamamladığı için ekranda bir boşluk kalmadı, yalnızca ince duruyorlardı. Derleme artık fontun taşıdığı harfleri okuyor ve Türkçe harfi eksik olanı kabul etmiyor. Kural: font, ekrana bakarak değil, içindeki harf listesiyle denetlenir.
+
+**Toplu test komutunun dışında kalan paket sessizce bozuldu.** Günlük test komutum çizim paketini koşmuyordu. Ayrıca denediğimde 23 test düştü. Bir kısmı gerçek kusurdu: telefon resimlerinde saydam çizgi, ilk yükte gereksiz kod. Kural: "bütün testler" diyen komut, depodaki test klasörlerini kendisi sayar.
+
+**Kutunun eni aynı kaldı, içindeki değişti.** Buton grubu, sığıp sığmadığını kutunun boyu değişince ölçüyordu. Butonun yazısı uzayınca kutu aynı ende kaldı ve ölçü hiç yenilenmedi. Kural: ölçüm, kabın değil içindekinin değişmesine de bağlanır.
+
+**Sıra bekleyen denetimler rastgele seçiliyordu.** Ağır komutlar aynı anda en çok üç tane koşuyor. Boşalan yeri kim kaparsa o giriyordu; kimi 38 dakika bekledi. Artık her bekleyen numara alıyor, sıra geliş sırasıyla işliyor.
+
 **README'deki örnek kimsede çalışmazdı.** Kısa örnekler, yalnızca bu deponun içinde bilinen bir paket adını yazıyordu. Tip denetimi depoda koştuğu için geçti. Kitabın elle yazılan kodu ise hiç denetlenmiyordu; kancalar sayfası kaldırılmış bir işlevi anlatıyordu. Şimdi README'nin kodu boş projede açılıyor, kitaptaki her parça kütüphanenin tipleriyle derleniyor. Kural: kopyalanacak kod, kopyalayanın durduğu yerde denenir.
 
 **Kılavuz eski sözcüklerle konuşuyordu.** Bileşenler "an" istemeye geçti, yazım kılavuzu hâlâ sesi ve titreşimi ayrı anlatıyordu. Denetim artık kılavuzun andığı her işlevi, bileşeni ve sınıfı kodda arıyor.

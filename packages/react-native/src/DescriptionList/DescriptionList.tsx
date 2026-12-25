@@ -2,6 +2,7 @@ import { Text, View } from 'react-native';
 import { DescriptionListTexts, useMessages, type DescriptionListProps as CoreDescriptionListProps } from '@ds/core';
 import { useTokens } from '../AppProvider/context.ts';
 import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
+import { TypeContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface DescriptionListProps extends CoreDescriptionListProps, NativeProps {}
@@ -33,7 +34,9 @@ export function DescriptionList({ items, emptyText, size = 'md', testID, style, 
               {plain ? (
                 <Text style={[list.type[size], { color: empty ? list.soft : list.text }, beside && { flex: 1 }]}>{empty ? (emptyText ?? messages.empty) : description}</Text>
               ) : (
-                <View style={beside && { flex: 1 }}>{description}</View>
+                <View style={beside && { flex: 1 }}>
+                  <TypeContext value={list.type[size]}>{description}</TypeContext>
+                </View>
               )}
             </View>
           );

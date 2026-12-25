@@ -188,6 +188,18 @@
       }
     }
   },
+  "day": {
+    "noon": {
+      "$type": "color",
+      "$value": "{ref.soft.200}",
+      "$description": "Günün dört saati: öğle"
+    },
+    "evening": {
+      "$type": "color",
+      "$value": "{ref.soft.500}",
+      "$description": "Günün dört saati: akşam. Koyu temada zeminden ayrılacak kadar açıktır"
+    }
+  },
   "person": {
     "1": {
       "fill": {

@@ -23,6 +23,8 @@ export const Default: Story = {};
 export const Checked: Story = { parameters: { sound: { on: { effects: true, haptics: true, music: true } } } };
 /** Cihazda titreşim yok. Satır durur, nedeni yazar. */
 export const Unavailable: Story = { parameters: { sound: { on: { effects: true }, missing: ['haptics'] } } };
+/** Uygulama müzik kurmadı: açılacak bir şey yoktur, satır da yoktur. */
+export const WithoutMusic: Story = { parameters: { sound: { on: { effects: true }, absent: ['music'] } } };
 /** Örnek çalarken butonun çevresinde izi açılır. */
 export const Playing: Story = {
   parameters: { sound: { on: {}, silent: true } },

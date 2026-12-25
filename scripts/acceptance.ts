@@ -20,7 +20,7 @@ import { components, kebab } from './lib/components.ts';
 import { meanings } from './lib/meanings.ts';
 import { showStory } from './lib/story.ts';
 import { serve } from './lib/serve.ts';
-import { defaultBrand } from '../packages/brand/build/read.ts';
+import { brandIds, defaultBrand } from '../packages/brand/build/read.ts';
 import { momentNames, type MomentName } from '../packages/brand/src/names.ts';
 import { branded, root } from './lib/site.ts';
 
@@ -883,7 +883,58 @@ async function studio(): Promise<Outcome> {
   return { summary: `${played} an stüdyoda kendi bileşeniyle oynadı. Görüntü, ses ve titreşim iPhone, Android ve tarayıcıda en çok ${widest} ms arayla vuruyor, sınır ${near}. Ok tuşu, Boşluk, yavaş oynatma ve durdurma çalışıyor; 390 px'te taşma yok. Hareket azaltılınca da her şerit dolu ya da nedeni yazılı`, problems };
 }
 
-const tests: Record<string, () => Promise<Outcome>> = { kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, studyo: studio, cubuk: toolbar, uzun: stress };
+/** "Markalar" sayfası: örnek ekranların hepsi bütün markalarda, iki platformda, açıkta ve koyuda. Her çerçeve kendi markasının ekranını gerçekten çizer. */
+async function brandsTogether(): Promise<Outcome> {
+  const problems: string[] = [];
+  const brands = brandIds();
+  const seen = { screens: 0, frames: 0 };
+  const views = (['Web', 'Native'] as const).flatMap((platform) => (['Açık', 'Koyu'] as const).map((theme) => ({ platform, theme, width: 1280 })));
+  await each([...views, { platform: 'Web' as const, theme: 'Koyu' as const, width: 390 }], async ({ platform, theme, width }, page) => {
+    const say = (what: string) => problems.push(`${width} px, ${platform}, ${theme}: ${what}`);
+    const failed = (error: Error) => say(error.message.split('\n')[0]!);
+    page.on('pageerror', failed);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('about:blank');
+    await page.goto(docs('temel-markalar'));
+    const stage = page.locator('.doc-stage', { has: page.locator('.doc-brands') });
+    await stage.locator('iframe').first().waitFor({ timeout: 30_000 });
+    for (const choice of [platform, theme]) await stage.locator('label', { hasText: choice }).click();
+    const pick = stage.getByRole('button', { name: /Ekran/ }).or(stage.getByRole('combobox', { name: /Ekran/ })).first();
+    await pick.click();
+    const screens = await page.getByRole('option').allTextContents();
+    seen.screens = Math.max(seen.screens, screens.length);
+    await page.keyboard.press('Escape');
+    // Telefonda sayfanın kendisi denenir: bir ekran yeter, üç marka parmakla kaydırılarak gelir.
+    for (const screen of width === 390 ? screens.slice(0, 1) : screens) {
+      await pick.click();
+      await page.getByRole('option', { name: screen, exact: true }).click();
+      const looks = new Map<string, string>();
+      for (const id of brands) {
+        const one = stage.locator(`[data-brand="${id}"]`);
+        await one.scrollIntoViewIfNeeded();
+        const frame = await (await one.locator('iframe').elementHandle())!.contentFrame();
+        const drawn = await frame!
+          .waitForFunction(() => {
+            const root = document.querySelector('#storybook-root');
+            if (!root?.childElementCount || !document.body.classList.contains('sb-show-main') || !root.textContent?.trim()) return null;
+            const shown = [...root.querySelectorAll<HTMLElement>('*')].map((element) => getComputedStyle(element));
+            return { fonts: [...new Set(shown.map(({ fontFamily }) => fontFamily.split(',')[0]))].sort().join(), fills: [...new Set(shown.map(({ backgroundColor }) => backgroundColor))].sort().join() };
+          }, null, { timeout: 20_000 })
+          .then((handle) => handle.jsonValue(), () => null);
+        if (!drawn) say(`${screen}: ${id} çizilmedi`);
+        else looks.set(id, `${drawn.fonts} ${drawn.fills}`);
+        seen.frames++;
+      }
+      if (new Set(looks.values()).size !== looks.size) say(`${screen}: iki marka aynı yazıyla ve aynı renklerle çizildi`);
+    }
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (over > 0) say(`sayfa ${over} px yana taşıyor`);
+    page.off('pageerror', failed);
+  });
+  return { summary: `${seen.screens} örnek ekran ${brands.length} markada yan yana çizildi: web ve native, açık ve koyu, ${seen.frames} canlı çerçeve. Her markanın yazısı ve rengi kendisinin`, problems };
+}
+
+const tests: Record<string, () => Promise<Outcome>> = { kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, markalar: brandsTogether, studyo: studio, cubuk: toolbar, uzun: stress };
 const left = values.haric?.split(',') ?? [];
 const chosen = (values.only?.split(',') ?? Object.keys(tests)).filter((id) => !left.includes(id));
 const results: Record<string, Outcome> = {};

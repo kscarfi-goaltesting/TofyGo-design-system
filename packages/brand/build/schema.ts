@@ -52,6 +52,12 @@ export const shapes = {
     stillFrame: number('hareket azaltılınca duracak karenin sırasını yaz.', 0),
     cues: rule(rising, 'görüntünün vurduğu anları ms olarak sırayla yaz. Vuruş yoksa boş liste: [].'),
   },
+  /** Yalnızca karakterin öbür hareketlerdekinden başka boyda durduğu harekette vardır. */
+  stand: {
+    scale: above('karakterin öbür hareketlerdeki boyuna oranını yaz: 0.9.'),
+    x: number('ne kadar yanda durduğunu yaz, karenin oranı olarak. Ortadaysa 0, soldaysa eksi.', -1, 1),
+    y: number('ne kadar aşağıda durduğunu yaz, karenin oranı olarak. Ayakları aynı çizgide tutar.', -1, 1),
+  },
   pose: { alt: text(inEnglish), altTr: text(inTurkish), aspectRatio: above('çizimin en boy oranını yaz: eni bölü boyu.') },
   sound: {
     files: rule((value) => Array.isArray(value) && value.length > 0 && value.every(filled), 'ses dosyalarının adını uzantısız yaz: ["tap"].'),

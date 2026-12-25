@@ -58,6 +58,11 @@ describe('FieldMessage', () => {
     }
   });
 
+  it('kontrolle arasını dizi verir, parçanın kendi dış boşluğu yoktur', async () => {
+    const { getByTestId } = await render(own('Pick one badge.'), { audience: 'adult' });
+    expect(Object.keys(styleOf(getByTestId('own-message'))).filter((name) => /^(margin|padding|top)/.test(name))).toEqual([]);
+  });
+
   it('gelirken kutunun altından iner, giderken döner; ekranla birlikte gelen durur', async () => {
     const { container, update } = await render(own('Pick one badge.'), { audience: 'adult' });
     expect(comes(container)).toEqual([]);

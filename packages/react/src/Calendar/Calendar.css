@@ -137,6 +137,11 @@
   --_state-fill: var(--ds-calendar-selected);
 }
 
+/* Dar kapta `lg` kutusunun eni `md` kadar iner. Boyu da onunla iner: yastık uzamaz, bütün boylarda aynı biçimdedir. */
+.ds-calendar__grid .ds-calendar__day {
+  min-block-size: clamp(var(--ds-calendar-day-md), 100cqi / 7, var(--_day));
+}
+
 /* Yastık kutunun biraz içinde durur: komşu iki gün birbirine değmez. */
 .ds-calendar__day::before,
 .ds-calendar__day > .ds-state,

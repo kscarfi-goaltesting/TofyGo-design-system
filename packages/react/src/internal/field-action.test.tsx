@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { render } from '../../test/render.tsx';
 import { Combobox } from '../Combobox/Combobox.tsx';
 import { DatePicker } from '../DatePicker/DatePicker.tsx';
+import { NumberInput } from '../NumberInput/NumberInput.tsx';
 import { PasswordField } from '../PasswordField/PasswordField.tsx';
 import { SearchField } from '../SearchField/SearchField.tsx';
 import { Select } from '../Select/Select.tsx';
@@ -29,5 +30,22 @@ describe.each(['rounded', 'pill'] as const)('alanın sonundaki ikon, %s', (shape
       return [field.querySelector('.ds-field__label')!.textContent, Math.round(field.querySelector('.ds-field__box')!.getBoundingClientRect().right - icon.x - icon.width / 2)];
     });
     expect(found).toEqual(['Select', 'Combobox', 'SearchField', 'PasswordField', 'DatePicker', 'TimePicker'].map((name) => [name, centers[shape][size]]));
+  });
+});
+
+describe('kapalı alan', () => {
+  it('artırıp azaltan buton zeminini bırakır, ikonu soluklaşır', async () => {
+    const { container, getByRole } = await render(<NumberInput label="Minutes" min={5} max={60} defaultValue={5} />, { audience: 'adult' });
+    const [less, more] = [...container.querySelectorAll('.ds-field-action')].map((button) => getComputedStyle(button));
+    expect(less!.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    expect(more!.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+    expect(less!.color).not.toBe(more!.color);
+    await expect.element(getByRole('spinbutton').or(getByRole('textbox')).first()).toBeVisible();
+  });
+
+  it.each(['light', 'dark'] as const)('boşken yer tutucusu, doluyken yazısı aynı soluklukta: %s', async (theme) => {
+    const { container } = await render(<SearchField label="Search" placeholder="Try “bus”" disabled />, { audience: 'adult', theme });
+    const control = container.querySelector('.ds-field__control')!;
+    expect(getComputedStyle(control, '::placeholder').color).toBe(getComputedStyle(control).color);
   });
 });
