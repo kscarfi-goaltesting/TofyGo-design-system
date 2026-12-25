@@ -23,6 +23,10 @@
         "$value": {
           "value": 320,
           "unit": "px"
+        },
+        "$description": "Yazıyla birlikte büyür: tek sütuna inen ızgarada da kart gözünü doldurur",
+        "$extensions": {
+          "ds.with-text": true
         }
       },
       "lg": {

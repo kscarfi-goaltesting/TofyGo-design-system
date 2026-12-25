@@ -98,8 +98,11 @@
   place-items: center;
 }
 
+/* Parça verildiyse üstündeki ara da baştan ayrılır. Yardımcı satır o alanın başında durur, cümlesinden uzaklaşmaz. */
 .ds-speak-button__line:where([data-parts]) {
+  align-items: start;
   min-block-size: var(--ds-speak-button-part-height);
+  margin-block-start: calc(var(--ds-speak-button-part-above) - var(--ds-speak-button-text-gap));
 }
 
 .ds-speak-button__parts {

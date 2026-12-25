@@ -1,7 +1,8 @@
 import { createRef } from 'react';
 import { act, userEvent, waitFor } from '@testing-library/react-native';
-import { AccessibilityInfo, type HostInstance } from 'react-native';
+import { AccessibilityInfo, StyleSheet, type HostInstance } from 'react-native';
 import { speakButtonSizes, useSpeech, type CreateSpeech, type SpeechAdapterEvent } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { PressedPartContext } from '../internal/screen.ts';
 import { SpeakButton } from './SpeakButton.tsx';
@@ -68,7 +69,11 @@ describe('SpeakButton', () => {
       const speech = useSpeech({ createSpeech: mic.createSpeech });
       return <SpeakButton text="umbrella" parts={['um', 'brel', 'la']} phase={speech.phase} misses={speech.misses} onSample={onSample} onStart={speech.start} onStop={speech.stop} onSkip={nothing} />;
     }
-    const { getByRole, getByText, queryByText, queryByRole } = await render(<Lesson />);
+    const { container, getByRole, getByText, queryByText, queryByRole } = await render(<Lesson />);
+    // Parçaların yeri ve üstündeki ara baştan ayrılır: renkli parçalar cümleye yapışmaz, altındaki kaymaz.
+    const { part, textGap } = getTokens().speakButton;
+    const reserved = () => container.queryAll((node) => (StyleSheet.flatten(node.props.style) as { marginTop?: number } | undefined)?.marginTop === part.above - textGap);
+    expect(reserved()).toHaveLength(1);
     const miss = async () => {
       await user.press(getByRole('button', { name: 'Tap and say: umbrella' }));
       await mic.send({ type: 'listening' });
@@ -81,6 +86,7 @@ describe('SpeakButton', () => {
     await miss();
     expect(getByText('Let’s say it slowly.')).toBeTruthy();
     expect(getByText('brel', { includeHiddenElements: true })).toBeTruthy();
+    expect(reserved()).toHaveLength(1);
     await waitFor(() => expect(onSample.mock.calls).toEqual([['normal'], ['slow']]));
     expect(queryByRole('button', { name: 'Listen instead' })).toBeNull();
     await miss();

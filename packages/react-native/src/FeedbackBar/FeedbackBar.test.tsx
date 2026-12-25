@@ -1,7 +1,9 @@
 import { hasCharacter } from '@ds/brand';
 import { userEvent, waitFor } from '@testing-library/react-native';
+import { getTokens } from '@ds/tokens/native';
 import { AccessibilityInfo, Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
 import { FeedbackBar } from './FeedbackBar.tsx';
 
 const user = userEvent.setup();
@@ -36,6 +38,25 @@ describe('FeedbackBar', () => {
     expect(minHeight + marginTop).toBe(empty);
   });
 
+  it('karakterin başına yer bırakır: son şık arkasında kalmaz; ekranın altında bu yeri ekran bırakır', async () => {
+    const { rise } = getTokens().feedbackBar.character;
+    type Box = { marginTop?: number; paddingTop?: number };
+    const bar = <FeedbackBar kind="correct" onAction={noop} />;
+    for (const [ui, room] of [[bar, getTokens().space.md], [<SafeAreaScreen key="screen" footer={bar}>{null}</SafeAreaScreen>, 0]] as const) {
+      const { container, unmount } = await render(ui);
+      const clip = container.queryAll((node) => typeof node.type === 'string').map((node) => StyleSheet.flatten(node.props.style) as Box | undefined).find((style) => style?.paddingTop === rise);
+      expect(clip && clip.marginTop! + clip.paddingTop!).toBe(hasCharacter ? room : undefined);
+      await unmount();
+    }
+  });
+
+  it('satır cümlenin sonunda bölünür, okuyucu iki cümleyi birlikte söyler', async () => {
+    const { getByText, getByLabelText } = await render(<FeedbackBar kind="not-yet" onAction={noop} />);
+    expect(getByText('Not yet.')).toBeOnTheScreen();
+    expect(getByText('Listen once more.')).toBeOnTheScreen();
+    expect(getByLabelText('Not yet. Listen once more.')).toHaveStyle({ flexDirection: 'row', flexWrap: 'wrap' });
+  });
+
   it('aynı sonuç ikinci kez gelince yeniden söyler', async () => {
     const { update } = await render(<FeedbackBar kind="not-yet" playKey={1} onAction={noop} />);
     await update(<FeedbackBar kind="not-yet" playKey={2} onAction={noop} />);
@@ -43,10 +64,10 @@ describe('FeedbackBar', () => {
   });
 
   it('kapanırken son yazısıyla kalır, sonra gider', async () => {
-    const { queryByText, update } = await render(<FeedbackBar kind="correct" onAction={noop} />);
+    const { queryByLabelText, update } = await render(<FeedbackBar kind="correct" onAction={noop} />);
     await update(<FeedbackBar kind={null} onAction={noop} />);
-    expect(queryByText('Yes! That’s the one.', { includeHiddenElements: true })).toBeTruthy();
-    await waitFor(() => expect(queryByText('Yes! That’s the one.', { includeHiddenElements: true })).toBeNull());
+    expect(queryByLabelText('Yes! That’s the one.', { includeHiddenElements: true })).toBeTruthy();
+    await waitFor(() => expect(queryByLabelText('Yes! That’s the one.', { includeHiddenElements: true })).toBeNull());
   });
 
   it('karakter yalnızca doğruda ve henüz değilde görünür', async () => {

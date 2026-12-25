@@ -148,6 +148,17 @@ describe('FeedbackBar', () => {
     expect(container.querySelector('.ds-feedback-bar__panel')!.textContent).toContain('Not yet. Listen once more.');
   });
 
+  it('satır cümlenin sonunda bölünür: iki cümle sığmıyorsa ikincisi bütün olarak alta iner', async () => {
+    await page.viewport(390, 844);
+    const { container } = await render(<FeedbackBar kind="not-yet" hasAudio={false} onAction={noop} />);
+    const parts = [...container.querySelectorAll('.ds-feedback-bar__sentence')];
+    expect(parts.map((part) => part.textContent)).toEqual(['Not yet.', 'Look once more.']);
+    const [first, second] = parts.map((part) => part.getBoundingClientRect());
+    // Maskotu olmayan markada yazıya yer çoktur: ikisi aynı satırda durur.
+    if (hasCharacter) expect(second!.top).toBeGreaterThanOrEqual(first!.bottom - 1);
+    for (const { height } of [first!, second!]) expect(height).toBeLessThan(40);
+  });
+
   it('karakter en az 96 px görünür, butonla aynı hizada başlar ve çubuğu büyütmez', async () => {
     const { container, update } = await render(<FeedbackBar kind="correct" onAction={noop} />, { motion: 'reduce' });
     const height = () => container.querySelector('.ds-feedback-bar__panel')!.getBoundingClientRect().height;

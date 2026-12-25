@@ -8,13 +8,14 @@ import { useAdultOnly, useDanger } from '../internal/adult-only.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
-import { animate, fade as fadeIn, transition } from '../internal/motion.ts';
+import { animate, fade } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { usePill } from '../internal/pill.ts';
 import { PressBox } from '../internal/press.tsx';
 import { useWholeWords } from '../internal/whole-words.ts';
 import { ButtonIcon } from './ButtonIcon.tsx';
 import { buttonColors } from './colors.ts';
+import { swapped } from './swap.ts';
 
 export interface ButtonProps extends CoreButtonProps, NativeProps {}
 
@@ -39,7 +40,6 @@ export function Button({ children, onPress, variant = 'primary', size: own, shap
   // Yan yana sıkışan butonda kelime ortadan bölünmez, yazı küçülür.
   const { type, onTextLayout } = useWholeWords(children, t.button.type[key], letterWidth);
   const label = [type, styles.label, { color: colors.text }];
-  const fade = transition(t.motion.fade, 'opacity');
   return (
     <PressBox
       ref={ref}
@@ -77,7 +77,7 @@ export function Button({ children, onPress, variant = 'primary', size: own, shap
         return (
           <InkContext value={colors.text}>
             {/* Sürerken yazı yerinde kalır, genişlik değişmez. Sürerken okunacak yazının yeri de baştan ayrılır. */}
-            <Animated.View style={[styles.content, styles.within, { gap: t.button.gap, opacity: busy ? t.opacity.hidden : 1 }, fade]} aria-hidden={busy && !!loadingLabel}>
+            <Animated.View style={[styles.content, styles.within, { gap: t.button.gap }, swapped(t, !busy)]} aria-hidden={busy && !!loadingLabel}>
               {iconPosition === 'start' && glyph}
               {/* Yanında ikon varken bölünen yazı ortaya toplanmaz, ikonun yanından başlar. */}
               <Text style={[label, !icon && styles.alone]} onTextLayout={onTextLayout}>
@@ -92,7 +92,7 @@ export function Button({ children, onPress, variant = 'primary', size: own, shap
               </View>
             )}
             {busy && (
-              <Animated.View style={[styles.content, styles.over, { gap: t.button.gap, paddingHorizontal: padding }, animate([fadeIn, t.motion.fade])]} aria-hidden>
+              <Animated.View style={[styles.content, styles.over, { gap: t.button.gap, paddingHorizontal: padding }, animate([fade, t.motion.fade])]} aria-hidden>
                 <Spinner size="sm" delayed={false} label="" tone="inherit" />
                 {loadingLabel && <Text style={label}>{loadingLabel}</Text>}
               </Animated.View>

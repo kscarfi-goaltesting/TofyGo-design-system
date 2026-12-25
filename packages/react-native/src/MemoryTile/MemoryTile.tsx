@@ -11,6 +11,7 @@ import { animate, fade } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
+import { useTextScale } from '../internal/text-scale.ts';
 import { FaceBadge, FaceEmblem, faceState, pat, WordFace } from '../internal/word-face.tsx';
 
 export interface MemoryTileProps extends CoreMemoryTileProps, NativeProps {}
@@ -20,7 +21,8 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
   const t = useTokens();
   const moment = useMoment();
   const token = t.memoryTile;
-  const upTo = useUpTo(token.maxWidth[size]);
+  const face = size === 'md' ? 'sm' : 'md';
+  const upTo = useUpTo(token.maxWidth[size] * useTextScale(t.wordFace.type[face].fontSize));
   const open = status !== 'hidden';
   // Sonradan açılan taş önce döner, sonra basar. Eşi o dönerken bekler: ikisi iki amblem gibi arka arkaya basar.
   const { turning, from, cut } = useTurn(status, t.motion.flipSmall, (before) => {
@@ -33,7 +35,7 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
   const name = status === 'matched' ? messages.matched(text) : status === 'flipped' ? messages.flipped(text, position) : messages.hidden(position);
   const line = t.lineWidth.control;
   const radius = token.radius[size];
-  const face = { flexGrow: 1, minHeight: token.height[size], padding: token.padding[size] - line, borderWidth: line, borderColor: wordFace.border.default, borderRadius: radius };
+  const side = { flexGrow: 1, minHeight: token.height[size], padding: token.padding[size] - line, borderWidth: line, borderColor: wordFace.border.default, borderRadius: radius };
 
   // Odak taşın üstünde kalır; değişen adını her okuyucu kendiliğinden söylemez. Çift bir kez duyurulur.
   const said = turning || !second || !open ? '' : status === 'matched' ? name : text;
@@ -59,19 +61,19 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
             turning={turning}
             motion={t.motion.flipSmall}
             front={
-              <View style={[face, { backgroundColor: token.back.fill }]}>
+              <View style={[side, { backgroundColor: token.back.fill }]}>
                 <FaceEmblem color={token.back.emblem} radius={radius - line} />
               </View>
             }
             back={
-              <View style={[face, styles.face, { backgroundColor: wordFace.fill.default }]}>
+              <View style={[side, styles.face, { backgroundColor: wordFace.fill.default }]}>
                 <Lit on={matched}>
                   {matched && (
                     <Animated.View style={[StyleSheet.absoluteFill, from !== 'matched' && !cut && animate([fade, t.motion.state, { delay }])]}>
                       <StateLayer {...faceState({ ...t, wordFace }, 'correct')} radius={radius} boxLine={line} settled />
                     </Animated.View>
                   )}
-                  <WordFace text={text} word={word} source={source} size={size === 'md' ? 'sm' : 'md'} caption={matched} spot={!matched} />
+                  <WordFace text={text} word={word} source={source} size={face} caption={matched} spot={!matched} />
                   <FaceBadge status={matched ? 'correct' : null} delay={delay} />
                 </Lit>
               </View>

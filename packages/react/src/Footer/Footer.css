@@ -111,8 +111,14 @@
     grid-column: -2;
   }
 
+  /* Hak satırı solda, seçim sağdadır. Sığmazlarsa seçim üst satıra çıkar ve sütunların hizasında başlar. */
   .ds-footer__end:where([data-beside]) {
-    flex-direction: row-reverse;
+    flex-wrap: wrap-reverse;
+    align-items: flex-start;
+  }
+
+  .ds-footer__end:where([data-beside]) > .ds-footer__legal {
+    order: -1;
   }
 
   .ds-footer__end:where([data-beside]:empty) {

@@ -47,6 +47,16 @@ describe('SideNavigation', () => {
     await expect.element(getByText('24 children')).toBeVisible();
   });
 
+  it('logo, ikonlar ve alt bölüm tek çizgide başlar', async () => {
+    for (const size of ['md', 'lg'] as const) {
+      const { container, getByText, unmount } = await render(<SideNavigation size={size} items={items} value="class" header={<Logo size="sm" />} footer={<p style={{ margin: 0 }}>24 children</p>} onCollapsedChange={() => {}} />);
+      const line = container.querySelector('.ds-icon')!.getBoundingClientRect().x;
+      expect(container.querySelector('.ds-logo')!.getBoundingClientRect().x, size).toBeCloseTo(line, 0);
+      expect(getByText('24 children').element().getBoundingClientRect().x, size).toBeCloseTo(line, 0);
+      await unmount();
+    }
+  });
+
   it('uzun sayfa kayınca yerinde kalır, zemini satırın sonuna kadar iner', async () => {
     const { getByRole, container } = await render(
       <div style={{ display: 'flex' }}>

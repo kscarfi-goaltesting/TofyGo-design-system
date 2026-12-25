@@ -1,7 +1,9 @@
-import { userEvent } from '@testing-library/react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
 import { getTokens } from '@ds/tokens/native';
 import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { Grid } from '../Grid/Grid.tsx';
+import { Stack } from '../Stack/Stack.tsx';
 import { LessonProgress } from './LessonProgress.tsx';
 
 describe('LessonProgress', () => {
@@ -35,6 +37,34 @@ describe('LessonProgress', () => {
     expect(prints.map(({ left }) => Math.round(parseFloat(left)))).toEqual([5, 15, 25, 35, 45, 55, 65, 75, 85, 95]);
     const { size } = getTokens().progress.print;
     for (const { width, marginLeft } of prints) expect([width, marginLeft]).toEqual([size, -size / 2]);
+  });
+
+  it('dar çubukta iz sorusunun payına sığacak kadar küçülür', async () => {
+    const { getByRole } = await render(<LessonProgress value={10} total={10} />);
+    const track = () => getByRole('progressbar').children[0] as unknown as Parameters<typeof fireEvent>[0] & { children: { props: { style: unknown } }[] };
+    await fireEvent(track(), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 100, height: 20 } } });
+    const print = StyleSheet.flatten(track().children[1]!.props.style as never) as { width: number; height: number; top: number };
+    expect([print.width, print.height, print.top]).toEqual([8, 8, 6]);
+  });
+
+  it('satırda kalan yeri alır, ızgarada gözünü, ortalanan dizide kabını doldurur; hiçbirinde kaybolmaz', async () => {
+    const { getByTestId, getAllByRole } = await render(
+      <>
+        <Stack direction="horizontal">
+          <LessonProgress value={6} total={10} testID="row" />
+        </Stack>
+        <Stack align="center">
+          <LessonProgress value={6} total={10} testID="center" />
+        </Stack>
+        <Grid itemWidth="xs">
+          <LessonProgress value={6} total={10} testID="cell" />
+        </Grid>
+      </>,
+    );
+    expect(getByTestId('row')).toHaveStyle({ flexGrow: 1, flexShrink: 0 });
+    expect(getByTestId('center')).toHaveStyle({ alignSelf: 'stretch' });
+    expect(getByTestId('cell')).toHaveStyle({ flex: 1 });
+    for (const bar of getAllByRole('progressbar')) expect(bar.children[0]).toHaveStyle({ minWidth: 48 });
   });
 
   it('kapatma butonu yalnızca kapatılacak ekranda çıkar; çubuğun dışındadır, okuyucu ikisini de bulur', async () => {

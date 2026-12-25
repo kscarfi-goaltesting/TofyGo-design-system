@@ -176,7 +176,8 @@
   border: var(--_line) solid var(--ds-hidden-object-item-border-default);
   border-radius: var(--_radius);
   background-color: var(--ds-hidden-object-item-fill-default);
-  color: inherit;
+  /* Dışarıdan gelen renk alınmaz: gösterilen ve bulunan nesnenin zemini koyu temada da açıktır. */
+  color: var(--ds-hidden-object-text);
   font: var(--ds-hidden-object-item-type);
   --_line: var(--ds-line-width-control);
   --_radius: var(--ds-hidden-object-item-radius);

@@ -34,7 +34,7 @@ export default {
     moments: [
       { when: 'Çekerken', what: 'Liste ve parmaklar parmağı izler. Süresi yoktur.', tokens: [] },
       { when: 'Bırakınca', what: 'Liste yenileme yerine ya da başa oturur.', tokens: ['motion.place'] },
-      { when: 'Yenilerken', what: 'Dört parmak sırayla dolar ve silinir.', tokens: ['motion.loading'] },
+      { when: 'Yenilerken', what: 'Amblem yerinde kalır. Dolu parmaklar solar, sonra sırayla dolar ve silinir.', tokens: ['motion.fade', 'motion.loading'] },
     ],
   },
   writing: {

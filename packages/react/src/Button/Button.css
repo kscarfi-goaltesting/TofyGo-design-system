@@ -66,6 +66,7 @@
 
 .ds-button__loading {
   opacity: 0;
+  transition: none;
 }
 
 .ds-button__spinner {
@@ -144,17 +145,19 @@
   inline-size: 100%;
 }
 
-/* Sürerken yazı yerinde kalır, genişlik değişmez. */
+/* Sürerken yazının yeri kalır, genişlik değişmez. Gelen söz belirir, giden beklemez: ikisi üst üste okunmaz. */
 .ds-button:where([data-loading]) {
   cursor: progress;
 }
 
 .ds-button:where([data-loading]) .ds-button__content {
   opacity: 0;
+  transition: none;
 }
 
 .ds-button:where([data-loading]) .ds-button__loading {
   opacity: 1;
+  transition: opacity var(--ds-motion-fade);
 }
 
 .ds-button:where([data-disabled]) {

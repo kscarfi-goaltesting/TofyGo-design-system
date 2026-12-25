@@ -46,4 +46,14 @@ describe('LearningImage', () => {
     );
     expect(width()).toBe(200);
   });
+
+  it('yanındaki daha uzun olsa da cümle görselin hemen altında durur', async () => {
+    const { container } = await render(
+      <div style={{ display: 'grid', gridTemplateRows: '600px', inlineSize: 280 }}>
+        <LearningImage size="md" source={dot} alt="A train" caption="The train is long." />
+      </div>,
+    );
+    const [picture, caption] = ['.ds-image', 'figcaption'].map((part) => container.querySelector(part)!.getBoundingClientRect());
+    expect(caption!.top - picture!.bottom).toBe(16);
+  });
 });

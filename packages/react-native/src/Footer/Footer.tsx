@@ -43,6 +43,17 @@ function Content({ groups = [], legal, children, logo }: CoreFooterProps) {
   const beside = wide && linked && (logo || print);
   const block = token.padding.block;
   const inline = token.padding.inline[wide ? 'wide' : 'narrow'];
+  const extra = children && (
+    <View key="extra" style={[styles.extra, { gap: t.space.sm }, !beside && styles.whole]}>
+      <RowContext value>{children}</RowContext>
+    </View>
+  );
+  // Hak satırı seçimlerin son yazısıyla aynı çizgide durur.
+  const words = legal && (
+    <Text key="legal" style={[token.legal.type, styles.legal, { color: t.text.default, flexBasis: least }, beside && children ? { marginBottom: (t.size.control.md - token.legal.type.lineHeight) / 2 } : undefined]}>
+      {legal}
+    </Text>
+  );
   return (
     <>
       {print && <Print left={Boolean(beside)} />}
@@ -68,17 +79,8 @@ function Content({ groups = [], legal, children, logo }: CoreFooterProps) {
           {/* Yazı verilmese de izin yeri ayrılır: son öbeğin bağlantıları izin üstüne gelmez. */}
           {(children || legal || (print && !beside)) && (
             <View style={[styles.end, { rowGap: t.space.md }, beside && styles.endBeside]}>
-              {children && (
-                <View style={[styles.extra, { gap: t.space.sm }, !beside && styles.whole]}>
-                  <RowContext value>{children}</RowContext>
-                </View>
-              )}
-              {legal && (
-                // Hak satırı seçimlerin son yazısıyla aynı çizgide durur.
-                <Text style={[token.legal.type, styles.legal, { color: t.text.default, flexBasis: least }, beside && children ? { marginBottom: (t.size.control.md - token.legal.type.lineHeight) / 2 } : undefined]}>
-                  {legal}
-                </Text>
-              )}
+              {/* Hak satırı solda, seçim sağdadır. Sığmazlarsa seçim üst satıra çıkar ve sütunların hizasında başlar. */}
+              {beside ? [words, extra] : [extra, words]}
               {/* İzin görünen yeri. Hak satırı yanında durur, sığmazsa üstüne çıkar: yazı izin üstüne binmez. */}
               {print && !beside && <View style={{ width: 0.8 * token.print.narrow - token.padding.inline.narrow, height: 0.57 * token.print.narrow - block }} />}
             </View>
@@ -134,7 +136,7 @@ const styles = StyleSheet.create({
   body: { width: '100%', alignSelf: 'center' },
   rest: { flexGrow: 1, flexShrink: 1, width: '0%', justifyContent: 'space-between' },
   end: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end' },
-  endBeside: { flexDirection: 'row-reverse' },
+  endBeside: { flexWrap: 'wrap-reverse', alignItems: 'flex-start' },
   extra: { flexDirection: 'row', flexWrap: 'wrap', maxWidth: '100%' },
   whole: { width: '100%' },
   // Daralabilseydi Yoga tabanını 0 sayar, yazı izin yanında tek harflik sütuna inerdi.

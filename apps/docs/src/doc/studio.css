@@ -1,0 +1,28 @@
+.doc-studio__stage {
+  block-size: 22rem;
+  overflow: clip;
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-surface-canvas);
+}
+
+.doc-studio__stage .doc-live {
+  display: grid;
+  place-items: center;
+  block-size: 22rem;
+  padding: var(--ds-space-md);
+}
+
+.doc-studio__scene[data-form='wide'] {
+  inline-size: min(100%, 30rem);
+}
+
+.doc-studio__scene[data-form='phone'] {
+  container: ds / inline-size;
+  zoom: 0.5;
+  inline-size: 22.5rem;
+  block-size: 40rem;
+  overflow: clip;
+  border-radius: 2rem;
+  background-color: var(--ds-surface-canvas);
+  --ds-screen-height: 40rem;
+}

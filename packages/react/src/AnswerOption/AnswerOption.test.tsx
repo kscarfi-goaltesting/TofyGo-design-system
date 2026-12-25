@@ -33,6 +33,18 @@ describe('AnswerOption', () => {
     for (const status of ['idle', 'selected']) expect(ink[status]).toBe(rgbOf(getTokens({ theme: 'dark' }).text.default));
   });
 
+  it('denenmiş şık iki temada da öbürlerinden ayrılır', async () => {
+    for (const theme of ['light', 'dark'] as const) {
+      const { container, unmount } = await render(
+        (['idle', 'disabled'] as const).map((status) => <AnswerOption key={status} value={status} label={status} status={status} />),
+        { theme },
+      );
+      const [idle, tried] = [...container.querySelectorAll('.ds-answer-option')].map((option) => getComputedStyle(option).backgroundColor);
+      expect(tried).not.toBe(idle);
+      await unmount();
+    }
+  });
+
   it('sonucu yalnızca renkle değil, kelimeyle de söyler', async () => {
     const said = { correct: 'an apple Yes', 'not-yet': 'an apple Not yet', revealed: 'an apple This one', selected: 'an apple Checking…', disabled: 'an apple Tried' } as const;
     for (const [status, name] of Object.entries(said)) {

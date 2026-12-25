@@ -1,4 +1,4 @@
-import { memo, useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
+import { Fragment, memo, useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
 import { hasCharacter } from '@ds/brand';
 import { answerTimeline, feedbackWords, FeedbackBarTexts, PlayerContext, timing, useMessages, usePresence, useMoment, type FeedbackBarProps as CoreFeedbackBarProps } from '@ds/core';
 import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@ds/icons';
@@ -23,6 +23,7 @@ const icons = {
   'not-yet': { icon: NotYetIcon, tone: 'not-yet' },
   hint: { icon: LightbulbIcon, tone: 'primary' },
 } as const satisfies Record<Kind, object>;
+const sentences = /\S.*?(?:[.!?…](?= |$)|$)/g;
 
 export function FeedbackBar({ keepSpace = false, testID, className, id, ref, ...content }: FeedbackBarProps) {
   const messages = useMessages(FeedbackBarTexts);
@@ -116,7 +117,14 @@ const Panel = memo(
           <div className="ds-feedback-bar__text">
             <div className="ds-feedback-bar__title">
               <Icon {...icons[kind]} size="md" />
-              <span className="ds-feedback-bar__words">{title}</span>
+              <span className="ds-feedback-bar__words">
+                {title.match(sentences)?.map((sentence, index) => (
+                  <Fragment key={sentence}>
+                    {index > 0 && ' '}
+                    <span className="ds-feedback-bar__sentence">{sentence}</span>
+                  </Fragment>
+                ))}
+              </span>
             </div>
             {content.message && <div className="ds-feedback-bar__message">{content.message}</div>}
           </div>

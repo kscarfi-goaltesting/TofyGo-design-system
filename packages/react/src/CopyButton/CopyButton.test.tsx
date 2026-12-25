@@ -56,7 +56,9 @@ describe('CopyButton', () => {
       // Görünen söz butonun içinde kalır.
       for (const words of button.element().querySelectorAll('.ds-button__label')) expect(words.scrollWidth).toBeLessThanOrEqual(words.clientWidth + 1);
     }
-    await expect.poll(() => getComputedStyle(container.querySelector('[data-copied] .ds-copy-button__label')!).opacity).toBe('0');
+    // Giden söz beklemez: iki söz üst üste okunmaz.
+    expect(getComputedStyle(container.querySelector('[data-copied] .ds-copy-button__label')!).opacity).toBe('0');
+    await expect.poll(() => getComputedStyle(container.querySelector('[data-copied] .ds-copy-button__copied')!).opacity).toBe('1');
   });
 
   it('sağlayıcı pano vermediyse tarayıcınınkini kullanır', async () => {

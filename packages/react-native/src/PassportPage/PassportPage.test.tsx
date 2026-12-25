@@ -1,3 +1,4 @@
+import { stampSpot } from '@ds/core';
 import { fireEvent, waitFor } from '@testing-library/react-native';
 import { getTokens } from '@ds/tokens/native';
 import { StyleSheet } from 'react-native';
@@ -49,20 +50,23 @@ describe('PassportPage', () => {
   });
 
   it.each([
-    [390, 2, 'md'],
-    [700, 2, 'xl'],
-    [1200, 4, 'xl'],
-  ] as const)('%i px sayfada %i damga yan yana durur', async (width, columns, step) => {
+    [390, 2, 'md', 'narrow'],
+    [700, 2, 'xl', 'narrow'],
+    [1200, 4, 'xl', 'wide'],
+  ] as const)('%i px sayfada %i damga yan yana durur; ikişerken basamak alçaktır', async (width, columns, step, drop) => {
     const { getByTestId, container } = await render(<PassportPage title="My passport" stamps={[...stamps, { city: 'cairo', stamped: false }]} testID="page" />);
-    const { gap, column } = getTokens().passportPage;
+    const { gap, column, drop: drops } = getTokens().passportPage;
     const inner = width - 2 * getTokens().surface.padding.lg;
     const byRole = (role: string) => container.queryAll((node) => node.props.role === role);
     await fireEvent(getByTestId('page').children[0] as Parameters<typeof fireEvent>[0], 'layout', layout(width));
     await fireEvent(byRole('list')[0]!, 'layout', layout(inner));
-    const cell = (StyleSheet.flatten(byRole('listitem')[0]!.props.style) as { width: number }).width;
+    const [first, second] = byRole('listitem').map((item) => StyleSheet.flatten(item.props.style) as { width: number; paddingTop: number });
+    const cell = first!.width;
     expect(cell).toBeGreaterThanOrEqual(column[step]);
     const between = columns === 2 && step === 'xl' ? gap.lg : gap[step];
     expect(Math.round((inner + between) / (cell + between))).toBe(columns);
+    // Telefonda damga `lg` boyundadır, sütununa sığacak kadar küçülür.
+    expect(second!.paddingTop).toBeCloseTo(stampSpot(1).drop * drops[drop] * getTokens().stamp.size[step === 'md' ? 'lg' : step], 3);
   });
 
   it('yeni damganın çevresinde mürekkep kalır', async () => {

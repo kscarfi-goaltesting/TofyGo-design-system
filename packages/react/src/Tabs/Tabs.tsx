@@ -76,14 +76,24 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, size = 'md', 
   const view = useRef<HTMLDivElement>(null);
   const edges = useEdges(view, 'horizontal');
 
-  // Seçilen sekme görünür yere kayar, komşuları da görünsün diye ortaya.
-  const shown = useRef<string>(undefined);
+  // Seçilen sekme görünür yere kayar, komşuları da görünsün diye ortaya. Ekran dönünce ve yazı tipi gelince yeri yeniden bulunur.
+  const placed = useRef(false);
   useEffect(() => {
     const box = view.current;
     const tab = box?.querySelector<HTMLElement>('[data-selected]');
     if (!box || !tab) return;
-    box.scrollTo({ left: tab.offsetLeft - (box.clientWidth - tab.offsetWidth) / 2, behavior: shown.current === undefined || reduced ? 'auto' : 'smooth' });
-    shown.current = active;
+    const center = (behavior: ScrollBehavior) => box.scrollTo({ left: tab.offsetLeft - (box.clientWidth - tab.offsetWidth) / 2, behavior });
+    center(placed.current && !reduced ? 'smooth' : 'auto');
+    placed.current = true;
+    // Gözlemci bağlanınca bir kez kendiliğinden çalışır: o ilk haber, başlayan kaymayı kesmesin.
+    let isTold = false;
+    const observer = new ResizeObserver(() => {
+      if (isTold) center('auto');
+      isTold = true;
+    });
+    observer.observe(box);
+    if (box.firstElementChild) observer.observe(box.firstElementChild);
+    return () => observer.disconnect();
   }, [active, reduced]);
 
   const choose = (tab: TabItem) => {

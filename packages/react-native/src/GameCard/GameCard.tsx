@@ -33,10 +33,10 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
   const lit = onPress !== undefined;
   const t = useLitTokens(lit);
   const token = t.gameCard;
-  const upTo = useUpTo(token.maxWidth[size]);
   const { type, onTextLayout } = useWholeWords(title, token.title[size]);
   const titleType = useDisplayType(type);
   const grown = useTextScale(token.title[size].fontSize);
+  const upTo = useUpTo(size === 'md' ? token.maxWidth.md * grown : token.maxWidth.lg);
   // Satırda yalnız kalan çizimin kutusu satırı doldurur: iz, adın altına indiğini bundan anlar.
   const [stage, setStage] = useState<number>();
   const large = size === 'lg';

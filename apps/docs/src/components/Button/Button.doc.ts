@@ -37,7 +37,7 @@ export default {
     moments: [
       { when: 'Basınca', what: '2 px iner, zemin bir ton koyulaşır.', tokens: ['motion.press-in', 'offset.press'] },
       { when: 'Bırakınca', what: 'Yerine döner. Koyu ton biraz geç silinir, iz bırakır.', tokens: ['motion.press-out', 'motion.trace'] },
-      { when: 'İş başlayınca', what: 'Yazı solar, dört parmak sırayla dolar.', tokens: ['motion.fade', 'motion.loading'] },
+      { when: 'İş başlayınca', what: 'Yazı yerini dört parmağa bırakır, parmaklar sırayla dolar.', tokens: ['motion.fade', 'motion.loading'] },
     ],
   },
   writing: {

@@ -4,6 +4,14 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25 Aralık)
 
+**README'deki örnek kimsede çalışmazdı.** Kısa örnekler, yalnızca bu deponun içinde bilinen bir paket adını yazıyordu. Tip denetimi depoda koştuğu için geçti. Kitabın elle yazılan kodu ise hiç denetlenmiyordu; kancalar sayfası kaldırılmış bir işlevi anlatıyordu. Şimdi README'nin kodu boş projede açılıyor, kitaptaki her parça kütüphanenin tipleriyle derleniyor. Kural: kopyalanacak kod, kopyalayanın durduğu yerde denenir.
+
+**Kılavuz eski sözcüklerle konuşuyordu.** Bileşenler "an" istemeye geçti, yazım kılavuzu hâlâ sesi ve titreşimi ayrı anlatıyordu. Denetim artık kılavuzun andığı her işlevi, bileşeni ve sınıfı kodda arıyor.
+
+**Yuvarlak köşeli markada onay kutusu radyoya dönüştü.** Köşe kutunun yarısını geçince kare kalmıyor. Çocuk, biri çok seçimli öbürü tek seçimli iki kontrolü ayıramazdı. Köşe artık kutunun üçte birinde duruyor. Test de markanın sayısını beklemiyor, iki kontrolün ayrı biçimde durduğunu ölçüyor. Kural: sınırı olan ölçü, sınırıyla birlikte token olur.
+
+**Hata cümlesi gelince buton kaydı.** Kopyalama başarısız olunca butonun yanına cümle geliyor. Buton satırın sonundaysa cümle onu itiyor, basılacak yer parmağın altından kaçıyor. Kelimeli butonda cümle alta indi; yalnızca ikonlu olanda sınır olarak yazıldı. Kural: sonradan gelen yazının yeri, basılan şeyi oynatmaz.
+
 **Uydurma marka, gerçek kusurları buldu.** Pırpır'ın geniş kollu maskotu yazının üstüne bindi, döngüye giren geçişi şehir penceresini kilitledi. Kerte'nin renklerinde "doğru" kutusu sayfadan ayrılmadı. Hepsi TofyGo'da görünmüyordu, çünkü kod TofyGo'nun çizimine ve renklerine göre ayarlanmıştı. Kural: bir bileşen en az iki ayrı markayla çizilmeden bitmiş sayılmaz.
 
 **Testler geçti, resim bozuktu.** Dar kartta çizimin arkasındaki daire elips oluyordu. Native'de resme `aspectRatio` verince bütün testler geçti ama daire upuzun bir hapa döndü: dosyanın kendi boyu öne geçiyor. Kare artık resmin kabındadır. Kural: boyuta dokunan değişikliğe testten sonra gözle bakılır.

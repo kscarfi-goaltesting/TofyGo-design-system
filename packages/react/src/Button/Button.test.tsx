@@ -80,6 +80,19 @@ describe('Button', () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
+  it('iş başlayınca ve bitince iki söz üst üste okunmaz: giden beklemez, gelen belirir', async () => {
+    const button = (loading: boolean) => <Button loading={loading} loadingLabel="Saving…">Save</Button>;
+    const { container, update } = await render(button(false));
+    const opacity = (part: string) => Number(getComputedStyle(container.querySelector(`.ds-button__${part}`)!).opacity);
+    expect([opacity('content'), opacity('loading')]).toEqual([1, 0]);
+    await update(button(true));
+    expect(opacity('content')).toBe(0);
+    await expect.poll(() => opacity('loading')).toBe(1);
+    await update(button(false));
+    expect(opacity('loading')).toBe(0);
+    await expect.poll(() => opacity('content')).toBe(1);
+  });
+
   it('beş boy tam yükseklikte, dokunma alanı en az 48 px', async () => {
     const { getByTestId } = await render(controlSizes.map((size) => <Button key={size} size={size} testID={size} icon={ListenIcon}>Go</Button>));
     for (const size of controlSizes) {

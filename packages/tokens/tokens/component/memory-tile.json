@@ -18,11 +18,16 @@
       }
     },
     "max-width": {
+      "$description": "Yazıyla birlikte büyür: tek sütuna inen ızgarada da taş gözünü doldurur",
       "md": {
         "$type": "dimension",
         "$value": {
-          "value": 160,
+          "value": 200,
           "unit": "px"
+        },
+        "$description": "Telefonda iki sütunlu ızgaranın gözü bundan geniş olmaz",
+        "$extensions": {
+          "ds.with-text": true
         }
       },
       "lg": {
@@ -30,6 +35,9 @@
         "$value": {
           "value": 240,
           "unit": "px"
+        },
+        "$extensions": {
+          "ds.with-text": true
         }
       }
     },

@@ -1,12 +1,22 @@
 import { hasCharacter } from '@ds/brand';
-import { enMessages } from '@ds/core';
+import { enMessages, type CharacterMotion } from '@ds/core';
+import { characterMotions } from '@ds/motion';
+import { characterStillSources } from '@ds/motion/native/stills';
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
-import { AppState, type AppStateStatus } from 'react-native';
+import { AppState, Text, type AppStateStatus } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { CharacterStage } from './CharacterStage.tsx';
 
 const user = userEvent.setup();
 const hidden = { includeHiddenElements: true };
+type Screen = Awaited<ReturnType<typeof render>>;
+
+/** Ekrandaki duran kareler. */
+const stills = (screen: Screen) => screen.container.queryAll((node) => node.type === 'Image').map((node) => node.props.source as unknown);
+const still = (motion: CharacterMotion) => characterStillSources[motion];
+
+/** Markanın çiziminde karakter kenardan mı geliyor? */
+const comesFromEdge = hasCharacter && characterMotions['pass-by'].trim.start === 0;
 
 // Maskotu olmayan markada sahne boştur; onu internal/bare-brand.test.tsx denetler.
 (hasCharacter ? describe : describe.skip)('CharacterStage', () => {
@@ -24,6 +34,50 @@ const hidden = { includeHiddenElements: true };
     expect(queryByTestId('lottie', hidden)).toBeNull();
     await waitFor(() => expect(onEnd.mock.calls).toEqual([['jump']]));
     expect(play).not.toHaveBeenCalled();
+  });
+
+  it('sırasını beklerken hareketin başladığı duruşta durur', async () => {
+    const screen = await render(<CharacterStage motion="stamp" delay={60_000} />);
+    expect(stills(screen)).toEqual([still('breathe')]);
+    await screen.update(<CharacterStage motion="listen" delay={60_000} />);
+    expect(stills(screen)).toEqual([still('listen')]);
+    await screen.update(<CharacterStage motion="pass-by" delay={60_000} />);
+    // Kenardan gelen karakter gelmeden görünmez.
+    expect(stills(screen)).toEqual(comesFromEdge ? [] : [still('breathe')]);
+  });
+
+  it('iz bırakan hareket bitince son karesinde kalır, öbürleri nefese döner', async () => {
+    const { getByRole, getByTestId, update } = await render(<CharacterStage motion="stamp" />);
+    await fireEvent(getByTestId('lottie', hidden), 'animationFinish', false);
+    expect(getByRole('img').props['aria-label']).toBe(enMessages.CharacterStage.stamp);
+    await update(<CharacterStage motion="correct" />);
+    await waitFor(() => expect(getByRole('img').props['aria-label']).toBe(enMessages.CharacterStage.correct));
+    await fireEvent(getByTestId('lottie', hidden), 'animationFinish', false);
+    expect(getByRole('img').props['aria-label']).toBe(enMessages.CharacterStage.breathe);
+  });
+
+  it('kenardan gelen karakter yarıda kesilince duran karesine geçer', async () => {
+    const onEnd = jest.fn();
+    const screen = await render(
+      <>
+        <CharacterStage motion="pass-by" onEnd={onEnd} />
+        <Text>Ekran</Text>
+      </>,
+    );
+    await fireEvent(screen.getByText('Ekran'), 'startShouldSetResponderCapture');
+    expect(onEnd.mock.calls).toEqual([['pass-by']]);
+    if (!comesFromEdge) return;
+    expect(screen.queryByTestId('lottie', hidden)).toBeNull();
+    expect(stills(screen)).toEqual([still('pass-by')]);
+  });
+
+  it('hareket açılmazsa duran karesinde kalır, uygulamayı bekletmez', async () => {
+    const onEnd = jest.fn();
+    const screen = await render(<CharacterStage motion="correct" onEnd={onEnd} />);
+    await fireEvent(screen.getByTestId('lottie', hidden), 'animationFailure', 'Çizim açılmadı.');
+    expect(onEnd.mock.calls).toEqual([['correct']]);
+    expect(screen.queryByTestId('lottie', hidden)).toBeNull();
+    expect(stills(screen)).toEqual([still('correct')]);
   });
 
   it('karaktere dokununca selam verir', async () => {

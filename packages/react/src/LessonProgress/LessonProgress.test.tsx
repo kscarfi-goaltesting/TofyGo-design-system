@@ -1,7 +1,18 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Grid } from '../Grid/Grid.tsx';
+import { Stack } from '../Stack/Stack.tsx';
+import { Text } from '../Text/Text.tsx';
 import { LessonProgress } from './LessonProgress.tsx';
+
+const box = (element: Element) => element.getBoundingClientRect();
+/** İzlerin görünen kısmı: çizimin saydam payı değil, gövdenin ve parçaların kapladığı yer. */
+const printsOf = (track: Element) =>
+  [...track.querySelectorAll('.ds-lesson-progress__print')].map((print) => {
+    const shapes = [...print.querySelectorAll('path, ellipse')].map(box);
+    return { left: Math.min(...shapes.map(({ left }) => left)), right: Math.max(...shapes.map(({ right }) => right)), top: Math.min(...shapes.map(({ top }) => top)), bottom: Math.max(...shapes.map(({ bottom }) => bottom)) };
+  });
 
 describe('LessonProgress', () => {
   afterEach(() => page.viewport(414, 896));
@@ -62,12 +73,8 @@ describe('LessonProgress', () => {
         <LessonProgress value={10} total={10} onClose={() => {}} />
       </div>,
     );
-    const track = container.querySelector('.ds-lesson-progress__track')!.getBoundingClientRect();
-    // Çizimin saydam payı değil, gövdenin ve parçaların kapladığı yer.
-    const prints = [...container.querySelectorAll('.ds-lesson-progress__print')].map((print) => {
-      const shapes = [...print.querySelectorAll('path, ellipse')].map((shape) => shape.getBoundingClientRect());
-      return { left: Math.min(...shapes.map(({ left }) => left)), right: Math.max(...shapes.map(({ right }) => right)), top: Math.min(...shapes.map(({ top }) => top)), bottom: Math.max(...shapes.map(({ bottom }) => bottom)) };
-    });
+    const track = box(container.querySelector('.ds-lesson-progress__track')!);
+    const prints = printsOf(container);
     expect(prints).toHaveLength(10);
     for (const [index, print] of prints.entries()) {
       expect(print.left).toBeGreaterThanOrEqual(track.left - 0.5);
@@ -78,6 +85,44 @@ describe('LessonProgress', () => {
     }
     const middle = prints.reduce((sum, { top, bottom }) => sum + (top + bottom) / 2, 0) / prints.length;
     expect(Math.abs(middle - (track.top + track.bottom) / 2)).toBeLessThan(0.5);
+  });
+
+  it('satırda, ızgarada ve ortalanan dizide de çubuk görünür; izler payına sığar, sayı yanındaki yazıya binmez', async () => {
+    await page.viewport(390, 844);
+    const bar = <LessonProgress value={9} total={10} />;
+    const { container } = await render(
+      <div style={{ width: 342 }}>
+        <Stack direction="horizontal">
+          {bar}
+          <Text>Ada</Text>
+        </Stack>
+        <Stack direction="horizontal">
+          {bar}
+          <Text>A long sentence stands next to this bar.</Text>
+        </Stack>
+        <Stack align="center">{bar}</Stack>
+        <Grid itemWidth="xs">
+          {bar}
+          {bar}
+        </Grid>
+      </div>,
+    );
+    const roots = [...container.querySelectorAll('.ds-lesson-progress')];
+    const tracks = roots.map((root) => root.querySelector('.ds-lesson-progress__track')!);
+    const [beside, squeezed, centered, ...cells] = tracks.map((track) => Math.round(box(track).width));
+    expect(beside).toBeGreaterThan(180);
+    expect(squeezed).toBe(48);
+    expect(centered).toBeGreaterThan(260);
+    for (const cell of cells) expect(cell).toBeGreaterThan(80);
+    for (const root of roots) {
+      const next = root.nextElementSibling;
+      if (next && box(next).top < box(root).bottom) expect(box(root.querySelector('.ds-lesson-progress__count')!).right).toBeLessThanOrEqual(box(next).left);
+    }
+    for (const track of tracks) {
+      const prints = printsOf(track);
+      for (const [index, print] of prints.entries()) if (index) expect(print.left).toBeGreaterThan(prints[index - 1]!.right);
+      expect(prints[0]!.left).toBeGreaterThan(box(track).left);
+    }
   });
 
   it('sayı uzayınca çubuk kısalmaz', async () => {

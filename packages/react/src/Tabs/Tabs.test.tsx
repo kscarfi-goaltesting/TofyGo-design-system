@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
 import { Tabs } from './Tabs.tsx';
@@ -58,6 +58,16 @@ describe('Tabs', () => {
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
     await update(<Tabs label="Cities" tabs={many} value="Rio" />);
     await expect.poll(() => getByRole('tab', { name: 'Rio' }).element().getBoundingClientRect().right, { timeout: 2500 }).toBeLessThanOrEqual(innerWidth + 1);
+  });
+
+  it('ekran daralınca seçilen sekme görünür yerde kalır', async () => {
+    const many = ['Istanbul', 'London', 'Tokyo', 'New York', 'Cairo', 'Lisbon', 'Seoul', 'Rio'].map((city) => ({ id: city, label: city, content: city }));
+    await page.viewport(1000, 600);
+    const { getByRole } = await render(<Tabs label="Cities" tabs={many} defaultValue="Rio" />);
+    const box = () => getByRole('tab', { name: 'Rio' }).element().getBoundingClientRect();
+    expect(box().left).toBeGreaterThan(390);
+    await page.viewport(390, 600);
+    await expect.poll(() => box().right).toBeLessThanOrEqual(391);
   });
 
   it('seçili sekme listeden çıkınca ilk açık sekme gösterilir', async () => {

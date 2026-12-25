@@ -41,17 +41,17 @@ describe('AnswerGroup', () => {
   });
 
   it('dokunuş cevaptır; doğru şık işaretlenir ve sonuç söylenir', async () => {
-    const { getByRole, getByText, play } = await render(<Question />);
+    const { getByRole, getByLabelText, play } = await render(<Question />);
     await user.press(getByRole('radio', { name: 'a cat' }));
     expect(getByRole('radio', { name: /a cat/ })).toBeChecked();
-    expect(getByText('Yes! That’s the one.')).toBeOnTheScreen();
+    expect(getByLabelText('Yes! That’s the one.')).toBeOnTheScreen();
     expect(play).toHaveBeenCalledWith('correct');
   });
 
   it('ilk yanlışta doğru şık açılmaz, denenmiş şık bir daha seçilmez', async () => {
-    const { getByRole, getByText } = await render(<Question />);
+    const { getByRole, getByLabelText } = await render(<Question />);
     await user.press(getByRole('radio', { name: 'a dog' }));
-    expect(getByText('Not yet. Listen once more.')).toBeOnTheScreen();
+    expect(getByLabelText('Not yet. Listen once more.')).toBeOnTheScreen();
     expect(getByRole('radio', { name: 'a cat' })).not.toBeChecked();
     expect(getByRole('radio', { name: /a dog/ })).toBeDisabled();
     expect(getByRole('radio', { name: 'a bird' })).toBeEnabled();

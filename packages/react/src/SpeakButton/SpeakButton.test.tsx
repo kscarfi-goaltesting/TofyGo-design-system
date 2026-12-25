@@ -136,6 +136,9 @@ describe('SpeakButton', () => {
     await expect.element(getByText('brel')).toBeVisible();
     await vi.waitFor(() => expect(onSample.mock.calls).toEqual([['normal'], ['slow']]));
     expect(height()).toBe(before);
+    // Renkli parçalar cümleye yapışmaz.
+    const box = (selector: string) => container.querySelector(selector)!.getBoundingClientRect();
+    expect(box('.ds-speak-button__parts').top - box('.ds-speak-button__label').bottom).toBe(parseFloat(getComputedStyle(container.querySelector('.ds-speak-button')!).getPropertyValue('--ds-speak-button-part-above')));
     expect(getByRole('button', { name: 'Listen instead' }).query()).toBeNull();
     // Parçalar konuşurken de önündedir.
     await getByRole('button', { name: 'Tap and say: umbrella' }).click();

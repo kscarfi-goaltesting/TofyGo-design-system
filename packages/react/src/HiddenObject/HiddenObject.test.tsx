@@ -1,7 +1,9 @@
 import { hasCharacter } from '@ds/brand';
 import type { HiddenObjectTarget } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
+import { rgbOf } from '../../test/color.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { HiddenObject } from './HiddenObject.tsx';
 
@@ -86,6 +88,16 @@ describe('HiddenObject', () => {
     const top = list.getBoundingClientRect().top;
     await touch(container, 0.45, 0.6);
     expect(list.getBoundingClientRect().top).toBe(top);
+  });
+
+  it('gösterilen ve bulunan nesnenin zemini koyu temada da açıktır, adı koyu yazılır', async () => {
+    const { container } = await render(game(), { theme: 'dark' });
+    const [cup] = container.querySelectorAll<HTMLElement>('.ds-hidden-object__item');
+    for (const status of ['hint', 'found']) {
+      cup!.click();
+      await vi.waitFor(() => expect(cup!.getAttribute('data-status')).toBe(status));
+      expect(getComputedStyle(cup!).color).toBe(rgbOf(getTokens({ theme: 'light' }).hiddenObject.text));
+    }
   });
 
   it('nesnenin adı İngilizce, cümle arayüzün dilinde okunur', async () => {

@@ -66,6 +66,8 @@ function Stamps({ stamps, newStamp, onPressStamp, size, settled, landing, room }
   // Dört damgaya kadar sayfa tablette de dolar: damgalar ikişer durur ve büyür.
   const pairs = size === 'lg' && stamps.length <= 4 && isWide && !isWidest;
   const step = isWidest || pairs ? 'xl' : isWide ? 'lg' : size;
+  // İkişer duran sayfada basamak yarıya iner: satırların arası açılıp altındakini ekranın dışına itmez.
+  const fall = token.drop[isWide && !pairs ? 'wide' : 'narrow'] * t.stamp.size[step];
 
   const gap = token.gap[pairs ? 'lg' : step];
   // Telefonda iki damga yan yana, geniş sayfada sığdığı kadar.
@@ -102,7 +104,7 @@ function Stamps({ stamps, newStamp, onPressStamp, size, settled, landing, room }
           </View>
         );
         return (
-          <View key={city} role="listitem" style={{ width: cell, paddingTop: drop * t.stamp.size[step], paddingLeft: (cell - side) * shift }}>
+          <View key={city} role="listitem" style={{ width: cell, paddingTop: drop * fall, paddingLeft: (cell - side) * shift }}>
             {stamped && onPressStamp ? (
               <PressBox onPress={() => onPressStamp(city)} aria-label={note ? `${nameOf(city)}, ${note}` : stampMessages.stamped(nameOf(city))} pressedFill={token.pressed} radius={token.radius} style={{ width: side }}>
                 {face}
@@ -115,13 +117,13 @@ function Stamps({ stamps, newStamp, onPressStamp, size, settled, landing, room }
   );
 }
 
-/** Şehrin adını damganın okunuşu zaten söyler. Sondaki boşluk adı günden ayırır: ikisi tek yazı sayılınca bitişmez. */
+/** Şehrin adını damganın okunuşu zaten söyler. */
 function Name({ type: given, children }: { type: TypeStyle; children: string }) {
   const t = useTokens();
   const { type, onTextLayout } = useWholeWords(children, given);
   return (
     <RNText aria-hidden onTextLayout={onTextLayout} style={[type, styles.text, { color: t.text.default }]}>
-      {`${children} `}
+      {children}
     </RNText>
   );
 }

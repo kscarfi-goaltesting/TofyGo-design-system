@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { commonTexts, LessonProgressTexts, mostPrints, useLessonProgress, useMessages, type LessonProgressProps as CoreLessonProgressProps } from '@ds/core';
 import { CloseIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useTokens } from '../AppProvider/context.ts';
+import { useWideItem } from '../internal/container.tsx';
 import { transition, transitions } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint } from '../internal/emblem.tsx';
@@ -17,9 +19,14 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, on
   const t = useTokens();
   const { value, total, ratio } = useLessonProgress({ value: asked, total: count, lessonId });
   const { closePull, height, notch, print, radius, empty, full, notchColor, printColor } = t.progress;
+  // Çubuğun kendi eni yoktur: satırda, ızgarada ve ortalanan dizide kalan yeri alır.
+  const wideItem = useWideItem();
+  const [width, setWidth] = useState(Infinity);
+  // İz sorusunun payını aşmaz: dar çubukta küçülür, yanındakine binmez.
+  const size = Math.min(print.size, (t.lessonProgress.printShare * width) / total);
   const number = [t.type.helperStrong, styles.number, { color: t.text.default }];
   return (
-    <View ref={ref} testID={testID} style={[styles.row, { gap: t.space.xs }, style]}>
+    <View ref={ref} testID={testID} style={[styles.row, { gap: t.space.xs }, wideItem, styles.whole, style]}>
       {/* Kapatma butonunun kutusu değil çarpısı içeriğin kenarına hizalanır, sayfa başlığındaki geri oku gibi. */}
       {onClose && (
         <View style={{ marginLeft: -closePull }}>
@@ -36,7 +43,7 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, on
         aria-valuetext={messages.value(value, total)}
         style={[styles.row, styles.bar, { gap: t.space.sm }]}
       >
-        <View style={[styles.track, { height: height.lg, borderRadius: radius, backgroundColor: empty }]}>
+        <View onLayout={({ nativeEvent: { layout } }) => setWidth(layout.width)} style={[styles.track, { minWidth: t.lessonProgress.least, height: height.lg, borderRadius: radius, backgroundColor: empty }]}>
           <Animated.View style={[StyleSheet.absoluteFill, { borderRadius: radius, backgroundColor: full, transform: [{ translateX: `${(ratio - 1) * 100}%` }] }, transition(t.motion.progress, 'transform')]} />
           {total <= mostPrints &&
             Array.from({ length: total }, (_, index) => {
@@ -49,19 +56,19 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, on
                   style={[
                     styles.print,
                     {
-                      width: print.size,
-                      height: print.size,
+                      width: size,
+                      height: size,
                       // İz her sorunun payının ortasına basar: dar çubukta da uçta kesilmez.
                       left: `${((index + 0.5) / total) * 100}%`,
-                      top: (height.lg - print.size) / 2,
-                      marginLeft: -print.size / 2,
+                      top: (height.lg - size) / 2,
+                      marginLeft: -size / 2,
                       opacity: done ? 1 : t.opacity.hidden,
                       transform: [...place, { scale: done ? 1 : t.scale.stamp }],
                     },
                     done && transitions([t.motion.notch, 'opacity'], [t.motion.notch, 'transform']),
                   ]}
                 >
-                  <EmblemPrint size={print.size} color={printColor} />
+                  <EmblemPrint size={size} color={printColor} />
                 </Animated.View>
               );
             })}
@@ -91,8 +98,10 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, on
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  bar: { flex: 1, minWidth: 0 },
-  track: { flex: 1, minWidth: 0, overflow: 'hidden' },
+  // İçindekinden dar olmaz: sayı yanındaki yazının üstüne binmez.
+  whole: { flexShrink: 0 },
+  bar: { flexGrow: 1, flexShrink: 1 },
+  track: { flex: 1, overflow: 'hidden' },
   notch: { position: 'absolute' },
   print: { position: 'absolute', justifyContent: 'center' },
   number: { fontVariant: ['tabular-nums'], textAlign: 'right' },

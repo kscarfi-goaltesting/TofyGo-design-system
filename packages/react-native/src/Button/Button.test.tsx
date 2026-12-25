@@ -3,6 +3,7 @@ import { ControlGroupContext, controlSizes, FormContext, resetWarnings, type For
 import { TrashIcon } from '@ds/icons';
 import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { Button } from './Button.tsx';
 
 const user = userEvent.setup();
@@ -69,6 +70,19 @@ describe('Button', () => {
       </Button>,
     );
     expect(getByRole('button', { name: 'Saving…' })).toBeBusy();
+  });
+
+  it('iş başlayınca iki söz üst üste okunmaz: giden söz beklemez, bitince belirerek döner', async () => {
+    const button = (loading: boolean) => (
+      <Button loading={loading} loadingLabel="Saving…">
+        Save
+      </Button>
+    );
+    const { getByText, update } = await render(button(false));
+    const word = () => styleOf(getByText('Save', { includeHiddenElements: true }).parent!);
+    expect(word()).toMatchObject({ opacity: 1, transitionDuration: 150 });
+    await update(button(true));
+    expect(word()).toMatchObject({ opacity: 0, transitionDuration: 0 });
   });
 
   it('yanında ikon varken bölünen yazı ikonun yanından başlar, ikonsuz yazı ortadadır', async () => {

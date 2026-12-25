@@ -1,8 +1,34 @@
 import { hasCharacter } from '@ds/brand';
-import { enMessages } from '@ds/core';
-import { describe, expect, it, vi } from 'vitest';
+import { enMessages, type CharacterMotion } from '@ds/core';
+import { characterMotions, loadCharacterStill } from '@ds/motion';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { CharacterStage } from './CharacterStage.tsx';
+
+const network = vi.hoisted(() => ({ down: false }));
+vi.mock('@ds/motion', async (original) => {
+  const real = await original<typeof import('@ds/motion')>();
+  return { ...real, loadCharacterMotion: (name: CharacterMotion) => (network.down ? Promise.reject(new Error('Çizim inmedi.')) : real.loadCharacterMotion(name)) };
+});
+afterEach(() => {
+  network.down = false;
+});
+
+const later = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Karakterin o anda görünen çizimleri: duran kare, poz ve hareketin katmanları. */
+const drawings = (container: Element) =>
+  [...container.querySelectorAll('.ds-character-stage :is(.ds-character-stage__still, .ds-character-stage__pose, .ds-character-stage__motion) svg')].filter((svg) => svg.checkVisibility({ visibilityProperty: true }));
+
+/** Ekrandaki duran kare o hareketin karesi mi? */
+async function expectStill(container: Element, motion: CharacterMotion) {
+  const wanted = document.createElement('span');
+  wanted.innerHTML = await loadCharacterStill(motion);
+  await expect.poll(() => container.querySelector('.ds-character-stage__still')?.innerHTML).toBe(wanted.innerHTML);
+}
+
+/** Markanın çiziminde karakter kenardan mı geliyor? */
+const comesFromEdge = hasCharacter && characterMotions['pass-by'].trim.start === 0;
 
 // Maskotu olmayan markada sahne boştur; onu internal/bare-brand.test.tsx denetler.
 describe.runIf(hasCharacter)('CharacterStage', () => {
@@ -29,6 +55,69 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     await expect.poll(() => container.querySelector('[data-playing]')).not.toBeNull();
     window.dispatchEvent(new PointerEvent('pointerdown'));
     await expect.poll(() => onEnd.mock.calls, { timeout: 400 }).toEqual([['high-five']]);
+  });
+
+  it('sırasını beklerken hareketin başladığı duruşta durur', async () => {
+    const { container, update } = await render(<CharacterStage motion="stamp" delay={60_000} />);
+    await expectStill(container, 'breathe');
+    await update(<CharacterStage motion="listen" delay={60_000} />);
+    await expectStill(container, 'listen');
+  });
+
+  it.runIf(comesFromEdge)('kenardan gelen karakter gelmeden görünmez', async () => {
+    const { container } = await render(<CharacterStage motion="pass-by" delay={60_000} />);
+    await later(300);
+    expect(drawings(container)).toHaveLength(0);
+  });
+
+  it('duran kare ve hareketler üst üste binmez', async () => {
+    const { container, update } = await render(<CharacterStage motion="listen" />);
+    const seen: number[] = [];
+    const watch = new MutationObserver(() => seen.push(drawings(container).length));
+    watch.observe(container, { childList: true, subtree: true, attributeFilter: ['data-playing', 'data-ready'] });
+    const name = () => container.querySelector('[data-playing]')?.getAttribute('data-motion-name');
+    await expect.poll(name).toBe('listen');
+    await update(<CharacterStage motion="hello" />);
+    await expect.poll(name).toBe('hello');
+    await later(300);
+    watch.disconnect();
+    expect(Math.max(...seen)).toBe(1);
+  });
+
+  it('iz bırakan hareket bitince son karesinde kalır, öbürleri nefese döner', async () => {
+    const onEnd = vi.fn();
+    const { container, update } = await render(<CharacterStage motion="stamp" onEnd={onEnd} />);
+    const name = () => container.querySelector('.ds-character-stage')!.getAttribute('data-motion-name');
+    await expect.poll(() => onEnd.mock.calls, { timeout: 5000 }).toEqual([['stamp']]);
+    await later(100);
+    expect(name()).toBe('stamp');
+    expect(drawings(container)).toHaveLength(1);
+    await update(<CharacterStage motion="correct" onEnd={onEnd} />);
+    await expect.poll(name).toBe('correct');
+    await expect.poll(name, { timeout: 3000 }).toBe('breathe');
+  });
+
+  it.runIf(comesFromEdge)('kenardan gelen karakter yarıda kesilince duran karesine geçer, adımları susar', async () => {
+    const onEnd = vi.fn();
+    const { container, play } = await render(<CharacterStage motion="pass-by" onEnd={onEnd} />);
+    await expect.poll(() => container.querySelector('[data-playing]')).not.toBeNull();
+    window.dispatchEvent(new PointerEvent('pointerdown'));
+    await expect.poll(() => onEnd.mock.calls).toEqual([['pass-by']]);
+    await expect.poll(() => container.querySelector('[data-playing]')).toBeNull();
+    await expectStill(container, 'pass-by');
+    const steps = play.mock.calls.length;
+    await later(600);
+    expect(play.mock.calls).toHaveLength(steps);
+  });
+
+  it('hareket inmezse duran karesinde kalır, uygulamayı bekletmez', async () => {
+    network.down = true;
+    const onEnd = vi.fn();
+    const { container, play } = await render(<CharacterStage motion="correct" onEnd={onEnd} />);
+    await expect.poll(() => onEnd.mock.calls).toEqual([['correct']]);
+    await expectStill(container, 'correct');
+    expect(container.querySelector('[data-playing]')).toBeNull();
+    expect(play).not.toHaveBeenCalled();
   });
 
   it('karaktere dokununca selam verir', async () => {

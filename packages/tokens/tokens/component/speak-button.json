@@ -79,6 +79,11 @@
         "$value": "{size.control.sm}",
         "$description": "Parça verildiyse satırın yeri baştan ayrılır"
       },
+      "above": {
+        "$type": "dimension",
+        "$value": "{inner.md}",
+        "$description": "Cümle ile parçalar arası: renkli parçalar cümleye yapışmaz"
+      },
       "padding": {
         "$type": "dimension",
         "$value": "{inner.sm}"

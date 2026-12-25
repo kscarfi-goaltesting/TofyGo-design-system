@@ -2,6 +2,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ds-learning-image-gap);
+  /* Yanındaki daha uzunsa kutu uzar, cümle yine görselin hemen altında kalır. */
+  align-content: start;
   inline-size: 100%;
   max-inline-size: var(--_width);
   margin: 0;

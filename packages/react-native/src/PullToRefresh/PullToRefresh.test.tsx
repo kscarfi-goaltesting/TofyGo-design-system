@@ -28,6 +28,17 @@ describe('PullToRefresh', () => {
     expect(play.mock.calls).toEqual([['step']]);
   });
 
+  it('bırakınca amblem yerinde kalır, gösterge onun üstünde belirir', async () => {
+    const { getByText } = await render(list(false), adult);
+    // Çizimin durduğu alan kelimesi değişse de aynıdır.
+    const area = getByText('Pull to refresh', { includeHiddenElements: true }).parent!;
+    const drawings = () => area.queryAll(({ type }) => type === 'RNSVGSvgView').length;
+    const emblem = drawings();
+    expect(emblem).toBeGreaterThan(0);
+    await pull(200);
+    expect(drawings()).toBe(emblem * 2);
+  });
+
   it('az çekince hiçbir şey olmaz', async () => {
     const onRefresh = jest.fn();
     const { play } = await render(list(false, onRefresh), adult);

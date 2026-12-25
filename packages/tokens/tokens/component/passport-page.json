@@ -21,6 +21,16 @@
       "$description": "Damga kendi yerinin en çok bu kadarını doldurur; kalanında elle basılmış gibi kayar",
       "$value": 0.9
     },
+    "drop": {
+      "$type": "number",
+      "$description": "Damganın kendi yerinde aşağı kayma payının ne kadarı kullanılır. İkişer duran sayfada (dar) yarısı: basamak satırların arasını açıp ekranın altındakini dışarı itmez",
+      "narrow": {
+        "$value": 0.5
+      },
+      "wide": {
+        "$value": 1
+      }
+    },
     "column": {
       "$type": "dimension",
       "$description": "Bir damganın en dar yeri. Sayfa genişledikçe damga büyür ve sayısı artar",

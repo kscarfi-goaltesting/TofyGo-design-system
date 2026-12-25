@@ -99,6 +99,11 @@
   margin-block-start: max(0px, (var(--ds-size-icon-md) - 1lh) / 2);
 }
 
+/* Satır cümlenin sonunda bölünür: "Not yet." üstte, "Listen once more." altta kalır. */
+.ds-feedback-bar__sentence {
+  display: inline-block;
+}
+
 .ds-feedback-bar__message {
   margin-block-start: var(--ds-space-xs);
   font: var(--ds-type-body);

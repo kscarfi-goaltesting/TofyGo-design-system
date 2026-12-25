@@ -30,12 +30,12 @@ const withMotion = (to: number, { duration, easing }: Motion) => {
   return withTiming(to, { duration, easing: Easing.bezier(...easing) });
 };
 
-/** Parça kendi payına düşen yolda dolar ve dolarken yerine basar. */
-function useSegment(pulled: SharedValue<number>, index: number, reach: number, rest: number) {
+/** Parça kendi payına düşen yolda dolar ve dolarken yerine basar. Yenileme başlayınca dolu parçalar solar, sırayı gösterge alır. */
+function useSegment(pulled: SharedValue<number>, index: number, { reach, rest, held, fade }: { reach: number; rest: number; held: boolean; fade: Motion }) {
   const part = useDerivedValue(() => Math.min(1, Math.max(0, (pulled.value / reach) * 4 - index)));
   return {
     segment: useAnimatedStyle(() => ({ transform: [{ scale: rest + (1 - rest) * part.value }] })),
-    full: useAnimatedStyle(() => ({ opacity: part.value })),
+    full: useAnimatedStyle(() => ({ opacity: held ? withMotion(0, fade) : part.value })),
   };
 }
 
@@ -130,8 +130,8 @@ export function PullToRefresh({ children, onRefresh, refreshing, testID, style, 
   const swap = reach / 3;
   const bar = useAnimatedStyle(() => ({ opacity: 1 - Math.min(1, pulled.value / swap) }));
   const area = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, pulled.value / swap - 1)) }));
-  const rest = t.scale.rest;
-  const segments = [useSegment(pulled, 0, reach, rest), useSegment(pulled, 1, reach, rest), useSegment(pulled, 2, reach, rest), useSegment(pulled, 3, reach, rest)];
+  const how = { reach, rest: t.scale.rest, held, fade: t.motion.fade };
+  const segments = [useSegment(pulled, 0, how), useSegment(pulled, 1, how), useSegment(pulled, 2, how), useSegment(pulled, 3, how)];
 
   const word = [token.type, { color: token.text }];
   // Butonun dokunma alanı satırın altına taşar; ilk satır ondan bir boşluk daha aşağıda başlar.
@@ -145,11 +145,11 @@ export function PullToRefresh({ children, onRefresh, refreshing, testID, style, 
             <Animated.ScrollView style={styles.fill} contentContainerStyle={inner} bounces={false} overScrollMode="never" scrollEventThrottle={16} onScroll={onScroll} keyboardShouldPersistTaps="handled">
               <Animated.View style={[styles.grow, page]}>
                 <Animated.View aria-hidden style={[styles.area, { top: token.bar - token.height, height: token.height, gap: token.gap }, area]}>
-                  {held ? (
-                    <Spinner size="md" delayed={false} label="" />
-                  ) : (
+                  {/* Çekerken dolan amblem yerinde kalır, gösterge onun üstünde belirir: bırakınca amblem bir an kaybolmaz. */}
+                  <View>
                     <EmblemGlyph size={token.emblem} empty={t.spinner.empty} full={t.spinner.full} segmentStyle={(index) => segments[index]!.segment} fullStyle={(index) => segments[index]!.full} />
-                  )}
+                    {held && <Spinner size="md" delayed={false} label="" style={styles.over} />}
+                  </View>
                   <Text style={word}>{held ? messages.loading : ready ? messages.release : messages.pull}</Text>
                 </Animated.View>
                 <Animated.View style={[styles.bar, { minHeight: token.bar, marginBottom: under, gap: token.gap }, bar]}>
@@ -181,6 +181,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   grow: { flexGrow: 1 },
   area: { position: 'absolute', left: 0, right: 0, alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' },
+  over: { position: 'absolute' },
   bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   done: { flexShrink: 1, flexDirection: 'row', alignItems: 'center' },
   middle: { alignSelf: 'center' },

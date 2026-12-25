@@ -16,11 +16,15 @@
       "$value": "{radius.card}"
     },
     "max-width": {
+      "$description": "Yazıyla birlikte büyür: tek sütuna inen ızgarada da kart gözünü doldurur",
       "md": {
         "$type": "dimension",
         "$value": {
           "value": 240,
           "unit": "px"
+        },
+        "$extensions": {
+          "ds.with-text": true
         }
       },
       "lg": {
@@ -28,6 +32,9 @@
         "$value": {
           "value": 400,
           "unit": "px"
+        },
+        "$extensions": {
+          "ds.with-text": true
         }
       }
     },

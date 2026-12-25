@@ -1,3 +1,4 @@
+import { stampSpot } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Surface } from '../Surface/Surface.tsx';
@@ -71,6 +72,23 @@ describe('PassportPage', () => {
     expect(getComputedStyle(list).gridTemplateColumns.split(' ')).toHaveLength(columns);
     const page = container.querySelector('.ds-surface')!;
     expect(page.scrollWidth).toBeLessThanOrEqual(page.clientWidth);
+  });
+
+  it.each([
+    [342, 4, 'narrow', 'lg'],
+    [600, 4, 'narrow', 'xl'],
+    [600, 5, 'wide', 'lg'],
+    [1100, 4, 'wide', 'xl'],
+  ] as const)('%i px sayfada %i damga: ikişer duruyorsa basamak alçaktır, alttaki sıra uzağa itilmez', async (width, many, drop, step) => {
+    const page = (['london', 'istanbul', 'tokyo', 'cairo', 'rio'] as const).slice(0, many).map((city) => ({ city, stamped: true }));
+    const { container } = await render(
+      <div style={{ inlineSize: width }}>
+        <PassportPage title="My passport" stamps={page} />
+      </div>,
+    );
+    const token = (name: string) => parseFloat(getComputedStyle(container.querySelector('ul')!).getPropertyValue(name));
+    const second = container.querySelectorAll('li')[1]!;
+    expect(parseFloat(getComputedStyle(second).marginTop)).toBeCloseTo(stampSpot(1).drop * token(`--ds-passport-page-drop-${drop}`) * token(`--ds-stamp-size-${step}`), 1);
   });
 
   it('yeni damganın çevresinde mürekkep kalır, ötekilerde yoktur', async () => {

@@ -1,9 +1,12 @@
 /* Çubuk "Next" ile ilerler, cevap anında kıpırdamaz. Biten her soru bir amblem bırakır; doğru ve henüz değil aynıdır. */
 .ds-lesson-progress {
   display: flex;
+  /* Çubuğun kendi eni yoktur: satırda ve ortalanan dizide kalan yeri alır, yanındaki parçayı daraltmaz. */
+  flex-shrink: 9999;
   gap: var(--ds-space-sm);
   align-items: center;
-  min-inline-size: 0;
+  inline-size: 100%;
+  min-inline-size: min-content;
 }
 
 /* Kapatma butonunun kutusu değil çarpısı içeriğin kenarına hizalanır, sayfa başlığındaki geri oku gibi. */
@@ -15,7 +18,7 @@
 .ds-lesson-progress__track {
   position: relative;
   flex: 1 1 auto;
-  min-inline-size: 0;
+  min-inline-size: var(--ds-lesson-progress-least);
   block-size: var(--ds-progress-height-lg);
   overflow: hidden;
   border-radius: var(--ds-progress-radius);
@@ -31,17 +34,17 @@
   transition: transform var(--ds-motion-progress);
 }
 
-/* İz her sorunun payının ortasına basar: dar çubukta da uçta kesilmez. */
+/* İz her sorunun payının ortasına basar ve o payı aşmaz: dar çubukta küçülür, uçta kesilmez, yanındakine binmez. */
 .ds-lesson-progress__print {
   position: absolute;
-  inset-block-start: calc(50% - var(--ds-progress-print-size) / 2);
-  inset-inline-start: calc(var(--_at) * 100% - var(--ds-progress-print-size) / 2);
+  inset-block: 0;
+  inset-inline-start: calc(var(--_at) * 100% - var(--_size) / 2);
   display: grid;
   align-items: center;
-  inline-size: var(--ds-progress-print-size);
-  block-size: var(--ds-progress-print-size);
+  inline-size: var(--_size);
   opacity: 0;
   transform: scale(var(--ds-scale-stamp));
+  --_size: min(var(--ds-progress-print-size), var(--ds-lesson-progress-print-share) * 100% / var(--_total));
   --_empty: var(--ds-progress-print-color);
 }
 
@@ -88,6 +91,7 @@
   font: var(--ds-type-helper-strong);
   font-variant-numeric: tabular-nums;
   text-align: end;
+  white-space: nowrap;
 }
 
 .ds-lesson-progress__count > * {

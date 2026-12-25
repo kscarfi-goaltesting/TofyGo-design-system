@@ -27,7 +27,7 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, on
         aria-valuemax={total}
         aria-valuenow={value}
         aria-valuetext={messages.value(value, total)}
-        style={{ '--_ratio': ratio } as CSSProperties}
+        style={{ '--_ratio': ratio, '--_total': total } as CSSProperties}
       >
         <span className="ds-lesson-progress__fill" />
         {total <= mostPrints

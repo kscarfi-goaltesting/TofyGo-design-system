@@ -66,6 +66,14 @@
   margin-block-start: auto;
 }
 
+/* Logo, ikonlar ve alt bölüm tek çizgide başlar; basılan satırın zemini yastıkla aynı yerde biter. */
+.ds-side-navigation__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-side-navigation-gap);
+  padding-inline: var(--_item-padding);
+}
+
 .ds-side-navigation__toggle {
   --_type: var(--ds-side-navigation-toggle-type);
 }

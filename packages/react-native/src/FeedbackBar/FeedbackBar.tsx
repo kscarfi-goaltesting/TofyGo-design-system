@@ -29,6 +29,7 @@ const icons = {
   'not-yet': { icon: NotYetIcon, tone: 'not-yet' },
   hint: { icon: LightbulbIcon, tone: 'primary' },
 } as const satisfies Record<Kind, object>;
+const sentences = /\S.*?(?:[.!?…](?= |$)|$)/g;
 
 export function FeedbackBar({ keepSpace = false, testID, style, ref, ...content }: FeedbackBarProps) {
   const t = useTokens();
@@ -41,12 +42,14 @@ export function FeedbackBar({ keepSpace = false, testID, style, ref, ...content 
   const { rise, room } = t.feedbackBar.character;
   const insets = use(SafeAreaInsetsContext);
   const { padding } = t.feedbackBar;
+  // Karakterin başına yer: ekranın altındaki yuvada SafeAreaScreen bırakır, başka yerde çubuğun kendisi. Son şık başın arkasında kalmaz.
+  const above = use(BarWidthContext) === null ? t.space.md : 0;
   // Kapalıyken de yerini tutar: tek satırlık çubuğun boyu kadar.
-  const space = keepSpace && { minHeight: padding + room + Math.max(padding, insets?.bottom ?? 0) + t.lineWidth.divider };
+  const space = keepSpace && { minHeight: above + padding + room + Math.max(padding, insets?.bottom ?? 0) + t.lineWidth.divider };
   if (!isMounted) return space ? <View style={[styles.space, space]} /> : null;
   return (
     // Alttan gelen çubuk ekranı uzatmasın diye taşan kısmı kesilir. Karakterin başı çubuğun üst kenarından taşar: kesilen kutu onun kadar yukarı uzanır, dokunuşu geçirir.
-    <ContainerProvider ref={ref} style={[styles.clip, roomy && { marginTop: -rise, paddingTop: rise }, space && { minHeight: space.minHeight + (roomy ? rise : 0), justifyContent: 'flex-end' }, style]}>
+    <ContainerProvider ref={ref} style={[styles.clip, roomy && { marginTop: above - rise, paddingTop: rise }, space && { minHeight: space.minHeight + (roomy ? rise - above : 0), justifyContent: 'flex-end' }, style]}>
       <Animated.View testID={testID} aria-hidden={phase === 'closing'} style={[phase === 'closing' && [styles.closing, animate([slideDown, t.motion.close], [fadeOut, t.motion.fade])]]}>
         <Panel key={playKey} {...content} />
       </Animated.View>
@@ -133,8 +136,13 @@ const Panel = memo(
               <BesideLine type={t.type.card.narrow}>
                 <Icon {...icons[kind]} size="md" />
               </BesideLine>
-              <View style={styles.shrink}>
-                <Text style={[titleType, { color: t.text.default }]}>{title}</Text>
+              {/* Satır cümlenin sonunda bölünür: "Not yet." üstte, "Listen once more." altta kalır. Okuyucu ikisini birlikte söyler. */}
+              <View accessible aria-label={title} style={[styles.sentences, { columnGap: t.inner.xs }]}>
+                {title.match(sentences)?.map((sentence) => (
+                  <Text key={sentence} textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" style={[titleType, styles.sentence, { color: t.text.default }]}>
+                    {sentence}
+                  </Text>
+                ))}
               </View>
             </View>
             {content.message && <Text style={[t.type.body, { marginTop: t.space.xs, color: t.text.default }]}>{content.message}</Text>}
@@ -157,7 +165,8 @@ const styles = StyleSheet.create({
   wrap: { flexWrap: 'wrap' },
   text: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
   title: { flexDirection: 'row', alignItems: 'flex-start' },
-  shrink: { flexShrink: 1 },
+  sentences: { flexDirection: 'row', flexWrap: 'wrap', flexShrink: 1 },
+  sentence: { flexShrink: 1 },
   line: { flexBasis: '100%' },
   centered: { alignSelf: 'center' },
 });

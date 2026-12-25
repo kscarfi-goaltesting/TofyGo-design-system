@@ -145,6 +145,16 @@ jobs:
         with:
           name: site
           path: dist-site
+      # Öneriler ana sisteme girmez. Kendi dalında durur, derlenmiş sayfası yalnızca yayına eklenir; dal yoksa adım boş geçer.
+      - name: Öneriler sayfası
+        env:
+          DEPO: https://github.com/${{ github.repository }}
+        run: |
+          if git ls-remote --exit-code --heads "$DEPO" oneriler > /dev/null; then
+            git clone --quiet --depth 1 --branch oneriler --filter=blob:none --sparse "$DEPO" oneriler-dali
+            git -C oneriler-dali sparse-checkout set oneriler/yayin
+            cp -r oneriler-dali/oneriler/yayin dist-site/oneriler
+          fi
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -5,6 +5,7 @@ import { ClipboardContext, CopyButtonTexts, letterWidth, useCopy, useFresh, useG
 import { CheckIcon, CopyIcon } from '@ds/icons';
 import { useTokens } from '../AppProvider/context.ts';
 import { buttonColors } from '../Button/colors.ts';
+import { swapped } from '../Button/swap.ts';
 import { Icon } from '../Icon/Icon.tsx';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { useAnnounce } from '../internal/announce.ts';
@@ -14,7 +15,6 @@ import { FieldMessage } from '../internal/field.tsx';
 import { IconSwap } from '../internal/icon-swap.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { Mark } from '../internal/Mark.tsx';
-import { transition } from '../internal/motion.ts';
 import { MovingGroup, Passing } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { usePill } from '../internal/pill.ts';
@@ -56,7 +56,6 @@ export function CopyButton({ value, label, iconOnly, variant = iconOnly ? 'quiet
   const { gap } = t.button;
   const words = useWholeWords(label, t.button.type[key], letterWidth);
   const done = useWholeWords(texts.copied, t.button.type[key], letterWidth);
-  const fade = transition(t.motion.fade, 'opacity');
   // Yazısız butonun yanında kod yazar. Yer darsa önce cümle daralır, kod bölünmez.
   const least = { minWidth: t.copyButton.message };
   const beside = iconOnly && fitItem?.flexShrink !== undefined && (failed ? [least, styles.first] : { flexShrink: 0 });
@@ -87,7 +86,7 @@ export function CopyButton({ value, label, iconOnly, variant = iconOnly ? 'quiet
               <IconSwap icon={CopyIcon} next={CheckIcon} swapped={copied} />
             ) : (
               <>
-                <Animated.View style={[styles.content, styles.within, { gap, opacity: copied ? t.opacity.hidden : 1 }, fade]}>
+                <Animated.View style={[styles.content, styles.within, { gap }, swapped(t, !copied)]}>
                   <Icon icon={CopyIcon} tone="inherit" />
                   <Text style={[words.type, styles.label, { color: ink }]} onTextLayout={words.onTextLayout}>
                     {label}
@@ -100,7 +99,7 @@ export function CopyButton({ value, label, iconOnly, variant = iconOnly ? 'quiet
                     {texts.copied}
                   </Text>
                 </View>
-                <Animated.View style={[styles.content, styles.over, { gap, paddingHorizontal: padding, opacity: copied ? 1 : t.opacity.hidden }, fade]} aria-hidden>
+                <Animated.View style={[styles.content, styles.over, { gap, paddingHorizontal: padding }, swapped(t, copied)]} aria-hidden>
                   <Mark icon={CheckIcon} visible={copied} />
                   <Text style={[done.type, styles.label, { color: ink }]}>{texts.copied}</Text>
                 </Animated.View>

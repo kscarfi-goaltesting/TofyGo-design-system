@@ -1,7 +1,8 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { ChartIcon, ClassIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { Text } from '../Text/Text.tsx';
 import { SideNavigation } from './SideNavigation.tsx';
 
@@ -50,6 +51,11 @@ describe('SideNavigation', () => {
     expect(view).toHaveProp('showsVerticalScrollIndicator', false);
     await fireEvent(view, 'contentSizeChange', 280, 900);
     expect(view).toHaveProp('showsVerticalScrollIndicator', true);
+  });
+
+  it('alt bölüm ikonlarla aynı çizgide başlar', async () => {
+    const { getByTestId, getByRole } = await render(<SideNavigation size="md" items={items} value="class" footer={<View testID="foot" />} />);
+    expect(StyleSheet.flatten(getByTestId('foot').parent!.props.style as never as { paddingHorizontal: number }).paddingHorizontal).toBe(styleOf(getByRole('tab', { name: 'Class 4B' })).paddingHorizontal);
   });
 
   it('öğelerin arasında 8 nokta kalır', async () => {

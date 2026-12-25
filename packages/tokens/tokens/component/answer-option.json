@@ -80,7 +80,8 @@
         "$value": "{fill.not-yet.subtle}"
       },
       "disabled": {
-        "$value": "{fill.disabled}"
+        "$value": "{surface.sunken}",
+        "$description": "Denenmiş şık iki temada da öbür şıklardan çukurda durur"
       }
     },
     "border": {

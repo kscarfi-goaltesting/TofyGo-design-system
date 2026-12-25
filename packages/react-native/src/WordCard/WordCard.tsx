@@ -5,6 +5,7 @@ import { Lit, useLitTokens } from '../internal/lit.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
+import { useTextScale } from '../internal/text-scale.ts';
 import { ListenButton, useWordAudio } from '../internal/word-audio.tsx';
 import { FaceBadge, faceState, WordFace } from '../internal/word-face.tsx';
 
@@ -16,7 +17,7 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
   const t = useLitTokens(lit);
   const sound = useWordAudio(audio);
   const token = t.wordCard;
-  const upTo = useUpTo(token.maxWidth[size]);
+  const upTo = useUpTo(token.maxWidth[size] * useTextScale(t.wordFace.type[size].fontSize));
   const { fill, border } = t.wordFace;
   const mark = status === 'idle' ? null : status;
   const line = onPress ? t.lineWidth.control : 0;

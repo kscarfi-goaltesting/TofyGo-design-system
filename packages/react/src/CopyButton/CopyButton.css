@@ -29,14 +29,16 @@
   margin-block-start: 0;
 }
 
-/* İki söz üst üste durur: genişlik baştan uzun olanınkidir, söz değişince komşular kaymaz. */
+/* İki söz aynı yerdedir: genişlik baştan uzun olanınkidir, söz değişince komşular kaymaz. Gelen belirir, giden beklemez. */
 .ds-copy-button__copied,
 .ds-button:where([data-copied]) .ds-copy-button__label {
   opacity: var(--ds-opacity-hidden);
+  transition: none;
 }
 
 .ds-button:where([data-copied]) .ds-copy-button__copied {
   opacity: 1;
+  transition: opacity var(--ds-motion-fade);
 }
 
 /* Kopyalanamayan metin. Bir dokunuş hepsini seçer. */

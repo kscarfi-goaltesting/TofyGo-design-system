@@ -93,7 +93,7 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
         <Text textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" style={[token.label, styles.text, { color: t.text.default }]}>{sentence}</Text>
         {/* Yeri baştan ayrılır: dinleme başlayınca ve kelime parçalanınca altındaki hiçbir şey kaymaz. */}
         {phase !== 'unavailable' && phase !== 'offline' && (
-          <View style={[styles.line, parts && { minHeight: token.part.height }]}>
+          <View style={[styles.line, parts && [styles.reserved, { minHeight: token.part.height, marginTop: token.part.above - token.textGap }]]}>
             {split ? (
               <View aria-hidden style={[styles.parts, { gap: token.part.gap }]}>
                 {parts.map((part, index) => (
@@ -105,7 +105,7 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
                 ))}
               </View>
             ) : (
-              <Text style={[token.hint, styles.text, { color: t.text.soft, opacity: hint ? 1 : t.opacity.hidden }]} aria-hidden={!hint}>
+              <Text textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" style={[token.hint, styles.text, { color: t.text.soft, opacity: hint ? 1 : t.opacity.hidden }]} aria-hidden={!hint}>
                 {phase === 'denied' ? messages.help : messages.stop}
               </Text>
             )}
@@ -118,7 +118,7 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
           {messages.skip}
         </Button>
       )}
-      {privacyNote && <Text style={[token.note, styles.text, { color: t.text.soft }]}>{privacyNote}</Text>}
+      {privacyNote && <Text textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" style={[token.note, styles.text, { color: t.text.soft }]}>{privacyNote}</Text>}
     </View>
   );
 }
@@ -131,6 +131,8 @@ const styles = StyleSheet.create({
   press: { alignItems: 'center', justifyContent: 'center' },
   words: { maxWidth: '100%' },
   line: { alignItems: 'center', justifyContent: 'center' },
+  // Yardımcı satır, parçalara ayrılan alanın başında durur: cümlesinden uzaklaşmaz.
+  reserved: { justifyContent: 'flex-start' },
   parts: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
   part: { alignItems: 'center', justifyContent: 'center' },
   text: { textAlign: 'center' },

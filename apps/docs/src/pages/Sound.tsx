@@ -7,7 +7,7 @@ import { IconButton } from '@ds/react';
 import { List, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
-import { Studio } from '../doc/studio.tsx';
+import { Studio, type StudioSound } from '../doc/studio.tsx';
 import { plainCode } from '../doc/tables.tsx';
 
 const kinds = [
@@ -23,35 +23,55 @@ const sounds = manifest.sounds;
 const feels = Object.entries(manifest.haptics.feels);
 const momentsOf = (feel: string) => Object.entries(manifest.haptics.moments).flatMap(([moment, wanted]) => (wanted === feel ? [moment] : []));
 
+/** Sayfanın tek oynatıcısı. Kanallar kapalı başlar; ilk oynat dokunuşu yalnızca bu sayfanınkini açar. */
 function useSample() {
   const [player] = useState(() => createPlayer());
   const [playing, setPlaying] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const wanted = useRef<string | null>(null);
-  useEffect(() => {
-    player.settings.set({ effects: true, haptics: true });
-    return () => {
+  const turns = useRef(new Map<string, number>());
+  useEffect(
+    () => () => {
       clearTimeout(timer.current);
       player.settings.set({ effects: false, haptics: false });
-    };
-  }, [player]);
-  const toggle = async (name: string) => {
+    },
+    [player],
+  );
+  const stop = () => {
     clearTimeout(timer.current);
+    wanted.current = null;
     player.stop();
-    wanted.current = playing === name ? null : name;
-    if (!wanted.current) return setPlaying(null);
-    // Sayfa yeni açıldıysa ses daha iniyordur; imza sesleri ancak istenince iner.
-    await player.load(name as MomentName);
+    setPlaying(null);
+  };
+  const sound: StudioSound = {
+    stop,
+    load(moment) {
+      stop();
+      player.settings.set({ effects: true, haptics: true });
+      return player.load(moment);
+    },
+    play(moment) {
+      const length = player.play(moment);
+      if (length) turns.current.set(moment, sound.turn(moment) + 1);
+      return length;
+    },
+    turn: (moment) => turns.current.get(moment) ?? 0,
+  };
+  const toggle = async (name: MomentName) => {
+    if (playing === name) return stop();
+    const ready = sound.load(name);
+    wanted.current = name;
+    await ready;
     if (wanted.current !== name) return;
-    const length = player.play(name as MomentName);
+    const length = sound.play(name);
     setPlaying(length ? name : null);
     if (length) timer.current = setTimeout(() => setPlaying(null), length);
   };
-  return { playing, toggle };
+  return { playing, toggle, sound };
 }
 
 export function SoundPage() {
-  const { playing, toggle } = useSample();
+  const { playing, toggle, sound } = useSample();
   return (
     <Page
       hero={
@@ -61,7 +81,7 @@ export function SoundPage() {
       }
     >
       <Section id="studyo" title="Stüdyo" lead="Her anın hareketi, sesi ve titreşimi aynı eksende." panel>
-        <Studio />
+        <Studio sound={sound} busy={playing !== null} />
       </Section>
 
       {kinds.map((kind) => (
@@ -70,7 +90,7 @@ export function SoundPage() {
             {sounds
               .filter((sound) => sound.kind === kind.id)
               .map((sound) => {
-                const { name } = sound;
+                const name = sound.name as MomentName;
                 return (
                   <li key={name}>
                     <IconButton icon={playing === name ? StopIcon : PlayIcon} label={playing === name ? `Durdur: ${name}` : `Dinle: ${name}`} variant="secondary" onPress={() => void toggle(name)} />
