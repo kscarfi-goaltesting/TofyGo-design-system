@@ -10,7 +10,7 @@ export default {
     { text: 'Liste süzülecekse', use: 'SearchField' },
   ],
   anatomy: {
-    story: 'NotYet',
+    story: 'Danger',
     parts: [
       { name: 'Etiket', selector: '.ds-field__label', text: 'Hep görünür. Ne yazılacağını söyler.' },
       { name: 'Kutu', selector: '.ds-field__box', text: 'Boyu, aynı boydaki butonla aynıdır.' },
