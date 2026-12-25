@@ -18,6 +18,7 @@ import { MovingGroup, Passing, useLate, useMoves } from '../internal/moving.tsx'
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { textScale } from '../internal/text-scale.ts';
+import { useWordWidth, wordOrBelow } from '../internal/word-width.ts';
 
 export interface TableProps<Row> extends CoreTableProps<Row>, NativeProps {}
 
@@ -194,6 +195,7 @@ function Cards<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, s
   const none = rows.length === 0;
   const toggleAll = () => table.toggleAll(!table.all);
   const facts = columns.filter((column) => column !== table.primary);
+  const word = useWordWidth();
   const card = (selected: boolean) => ({
     gap: token.cardGap,
     padding: token.padding,
@@ -272,10 +274,10 @@ function Cards<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, s
                     </View>
                   </View>
                   {facts.map((column) => (
-                    // Ad ve değer tek durakta okunur. Dar yerde ikisi birden daralır: yalnız değer daralsaydı kelimesi bölünürdü.
-                    <View key={column.id} accessible={isText(column.cell(row))} style={[styles.line, styles.apart, { gap: token.cellGap }]}>
-                      <Text style={[t.type.helper, styles.shrink, { color: token.soft }]}>{column.header}</Text>
-                      <View style={styles.shrink}>
+                    // Ad ve değer tek durakta okunur. Değer, adın en uzun kelimesinin yanına sığmıyorsa altına iner.
+                    <View key={column.id} accessible={isText(column.cell(row))} style={[styles.line, styles.fact, { columnGap: token.cellGap }]}>
+                      <Text style={[t.type.helper, wordOrBelow(word(column.header, t.type.helper)), { color: token.soft }]}>{column.header}</Text>
+                      <View style={styles.value}>
                         <Value style={[token.type[size], styles.end, { color: token.text }]}>{column.cell(row)}</Value>
                       </View>
                     </View>
@@ -301,6 +303,8 @@ const styles = StyleSheet.create({
   // Daralabilseydi Yoga tabanını 0 sayar, sıralama alta inmek yerine ezilirdi.
   order: { flexDirection: 'row', alignItems: 'center', flexGrow: 1, flexShrink: 0, maxWidth: '100%' },
   apart: { justifyContent: 'space-between' },
+  fact: { flexWrap: 'wrap' },
+  value: { flexShrink: 1, maxWidth: '100%', marginStart: 'auto' },
   shrink: { flexShrink: 1 },
   grow: { flex: 1 },
   end: { textAlign: 'right' },

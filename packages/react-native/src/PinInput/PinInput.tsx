@@ -6,6 +6,7 @@ import { useApp, useTokens } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldShell, statusBorder, useFieldLabel } from '../internal/field.tsx';
+import { focusRing } from '../internal/focus-ring.tsx';
 import { useFormProps } from '../internal/form-props.ts';
 import { animate, fade, settleFrom } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -41,12 +42,11 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
     borderRadius: radius,
     backgroundColor: disabled ? t.field.disabledFill : readOnly ? t.field.readOnlyFill : t.field.fill,
   };
-  const ring = { outlineWidth: t.lineWidth.focus, outlineOffset: t.offset.focus, outlineColor: t.border.focus, outlineStyle: 'solid' as const };
   return (
     <FieldShell {...field} hug style={style}>
       <View style={[styles.row, { gap: token.gap, width: length * width + (length - 1) * token.gap }]}>
         {pin.cells.map((character, index) => (
-          <View key={index} style={[styles.cell, cell, input.focused && index === pin.active && ring]} aria-hidden>
+          <View key={index} style={[styles.cell, cell, input.focused && index === pin.active && focusRing(t)]} aria-hidden>
             {character !== null && (
               // Yazılan karakter kutusuna oturur. Alan dolu açıldıysa hareket oynamaz.
               <Animated.View key={character} style={input.focused && animate([settleFrom(t.scale.mark), t.motion.check], [fade, t.motion.fade])}>

@@ -14,6 +14,13 @@ describe('Spinner', () => {
     await expectNoAxeProblems(container);
   });
 
+  it('bekleme bitince amblem birden değil solarak belirir', async () => {
+    const { container } = await render(<Spinner />);
+    const fades = () => container.getAnimations({ subtree: true }).filter((each) => (each as CSSAnimation).animationName === 'ds-fade');
+    expect(fades()).toEqual([]);
+    await expect.poll(() => fades().map(({ effect }) => (effect as KeyframeEffect).target?.classList[0]), { timeout: 2500, interval: 20 }).toEqual(['ds-emblem']);
+  });
+
   it('yanında yazısı varsa okuyucu göstergeyi atlar', async () => {
     const { container, getByRole } = await render(<Spinner delayed={false} label="" />);
     expect(container.querySelector('.ds-spinner')!.getAttribute('aria-hidden')).toBe('true');

@@ -41,6 +41,13 @@ interface Grab {
  * Slider ve RangeSlider'ın şeridi. Klavye, form ve ekran okuyucu görünmeyen gerçek `input type="range"` ile çalışır;
  * sürükleme burada yapılır: topuz parmağı izler, bırakınca en yakın adıma oturur.
  */
+/** Parmağın ya da farenin verdiği odak: halka çizilmez, sayfa yerinden oynamaz. Ardından tuşa basılırsa halka gelir (`data-keys`). */
+function focusByHand(input: HTMLInputElement | null | undefined): void {
+  if (!input) return;
+  delete input.dataset.keys;
+  input.focus({ preventScroll: true, focusVisible: false });
+}
+
 export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset, limits, format, text, size, disabled, name, form, testID, className, id, ref }: SliderBoxProps) {
   const root = useId();
   const moment = useMoment();
@@ -65,7 +72,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset
     if (now.thumb === null) {
       if (x === now.x) return;
       now.thumb = x < now.x ? 0 : 1;
-      inputs.current[now.thumb]?.focus({ preventScroll: true });
+      focusByHand(inputs.current[now.thumb]);
     }
     const { thumb } = now;
     const { from, length } = measure();
@@ -77,7 +84,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset
   const begin = (now: Grab, node: HTMLElement, x: number) => {
     now.active = true;
     node.setPointerCapture(now.pointer);
-    if (now.thumb !== null) inputs.current[now.thumb]?.focus({ preventScroll: true });
+    if (now.thumb !== null) focusByHand(inputs.current[now.thumb]);
     follow(now, x);
   };
   const settle = () => {
@@ -140,8 +147,13 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset
         onPointerCancel={(event) => release(event, true)}
       >
         <span className="ds-slider__track">
-          <span className="ds-slider__fill" />
-          {names && <span className="ds-slider__cover" />}
+          {names ? (
+            <span className="ds-slider__window">
+              <span className="ds-slider__fill" />
+            </span>
+          ) : (
+            <span className="ds-slider__fill" />
+          )}
         </span>
         {notches.map((at) => (
           <span key={at} className="ds-slider__notch" data-full={(at >= start && at <= end) || undefined} style={{ '--_at': at } as CSSProperties} />
@@ -226,11 +238,15 @@ function Thumb({ id, attach, name, form, label, value, text, limits: { min, max,
         aria-label={label}
         aria-valuetext={text}
         onChange={(event) => onMove(event.target.valueAsNumber)}
-        onKeyDown={() => {
+        onKeyDown={(event) => {
           typing.current = true;
+          event.currentTarget.dataset.keys = '';
         }}
         onKeyUp={release}
-        onBlur={release}
+        onBlur={(event) => {
+          delete event.currentTarget.dataset.keys;
+          release();
+        }}
       />
       <span className="ds-slider__rail" data-held={held || undefined} style={place}>
         <span className="ds-slider__thumb" />

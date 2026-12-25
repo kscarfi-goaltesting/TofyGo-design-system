@@ -1,8 +1,8 @@
-import { Children, Fragment, use, useState } from 'react';
-import { StyleSheet, Text as NativeText, useWindowDimensions, View } from 'react-native';
-import { letterWidth, longestWord, type ListItemProps as CoreListItemProps, type ListProps as CoreListProps } from '@ds/core';
+import { Children, Fragment, use } from 'react';
+import { StyleSheet, Text as NativeText, View } from 'react-native';
+import type { ListItemProps as CoreListItemProps, ListProps as CoreListProps } from '@ds/core';
 import { CheckCircleIcon, ChevronRightIcon } from '@ds/icons';
-import { overrideColors, type Tokens, type TypeStyle } from '@ds/tokens/native';
+import { overrideColors, type Tokens } from '@ds/tokens/native';
 import { Divider } from '../Divider/Divider.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { TokensContext, useTokens } from '../AppProvider/context.ts';
@@ -14,7 +14,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox, pressedState } from '../internal/press.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
 import { fromTokens } from '../internal/styles.ts';
-import { textScale } from '../internal/text-scale.ts';
+import { useTight, useWordWidth } from '../internal/word-width.ts';
 
 export interface ListProps extends CoreListProps, NativeProps {}
 export interface ListItemProps extends CoreListItemProps, NativeProps {}
@@ -50,8 +50,6 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
   const t = useTokens();
   const rowItem = useRowItem();
   const listed = use(ListContext);
-  const { fontScale } = useWindowDimensions();
-  const [tight, setTight] = useState(false);
   const key = size ?? 'default';
   const token = t.listItem;
   const selectable = selected !== undefined;
@@ -60,10 +58,10 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
   const words = typeof trailing === 'string' || typeof trailing === 'number';
   const hasTrailing = trailing !== undefined && trailing !== null && trailing !== false;
   const leads = onPress && !selectable && !disabled;
-  /** Yazının en uzun kelimesinin eni. */
-  const word = (text: unknown, { fontSize }: TypeStyle) => (typeof text === 'string' ? longestWord(text) * letterWidth * fontSize * textScale(fontSize, fontScale) : 0);
+  const word = useWordWidth();
   const end = selectable || leads ? token.gap[key] + t.size.icon.sm - (leads ? token.arrowPull : 0) : 0;
   const least = Math.max(word(title, token.title[key]), word(description, token.description[key]), word(trailing, token.trailing)) + end;
+  const { tight, onLayout } = useTight(least);
 
   const box = [
     styles.row,
@@ -88,7 +86,7 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
           <View style={[styles.center, { minWidth: token.tile[key] }, !leading && { height: token.tile[key], borderRadius: token.tileRadius, backgroundColor: size === 'sm' ? 'transparent' : token.fill.tile }]}>{leading ? <RowContext value="aligned">{leading}</RowContext> : <Icon icon={icon!} />}</View>
         )}
         {/* En uzun kelime ikonun yanına sığmıyorsa yazı ikonun altına iner; işaret ve ok yazının yanında kalır. */}
-        <View onLayout={({ nativeEvent: { layout } }) => layout.width > 0 && layout.width < least && setTight(true)} style={[styles.main, { gap: token.gap[key] }, tight && [styles.whole, { width: least }]]}>
+        <View onLayout={onLayout} style={[styles.main, { gap: token.gap[key] }, tight && [styles.whole, { width: least }]]}>
           {/* Başlık tek satırda kalırsa sondaki bilgi yanında durur, kalmazsa altına iner. Kural her boyda aynıdır; ok satırın sonunda kalır. */}
           <View style={[styles.body, { columnGap: token.gap[key], rowGap: token.wrapGap }]}>
             <View style={[styles.text, description ? { minWidth: token.textBasis } : undefined]}>

@@ -14,6 +14,7 @@ import { RowContext, useRowItem } from '../internal/container.tsx';
 import { animate, fade, fadeOut } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { RevealContext } from '../internal/screen.ts';
+import { useTight, useWordWidth, wordOrBelow } from '../internal/word-width.ts';
 
 export interface HintButtonProps extends CoreHintButtonProps, NativeProps {}
 
@@ -27,6 +28,9 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
   const side = t.characterStage.size.md;
   const trim = hasCharacter && characterMotions.think.trim;
   const closing = phase === 'closing';
+  const { type, paddingInline } = t.speechBubble;
+  const least = useWordWidth()(hint, type[size]) + 2 * paddingInline[size];
+  const { tight, onLayout } = useTight(least);
   const reveal = use(RevealContext);
   const bubble = useRef<HostInstance>(null);
   // Çubuktaki "Show a hint" ipucunu açık getirir: gelir gelmez de söylenir.
@@ -37,14 +41,17 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
         {isOpen ? messages.hide : messages.show}
       </Button>
       {isMounted && (
-        <Animated.View ref={bubble} onLayout={() => isOpen && reveal?.(bubble.current)} aria-hidden={closing} style={[styles.hint, animate(closing ? [fadeOut, t.motion.close] : [fade, t.motion.fade])]}>
+        <Animated.View ref={bubble} onLayout={() => isOpen && reveal?.(bubble.current)} aria-hidden={closing} style={[styles.hint, tight && styles.wrap, animate(closing ? [fadeOut, t.motion.close] : [fade, t.motion.fade])]}>
           {/* İpucunun sesi çalar, karakter susar. */}
           <PlayerContext value={null}>{trim && <CharacterStage motion="think" alt="" style={{ marginTop: -side * trim.top, marginBottom: -side * trim.bottom, marginLeft: -side * trim.start, marginRight: t.hintButton.beside - side * trim.end, flexShrink: 0 }} />}</PlayerContext>
-          <RowContext value>
-            <SpeechBubble size={size} lang="en">
-              {hint}
-            </SpeechBubble>
-          </RowContext>
+          {/* Uzun kelime karakterin yanına sığmıyorsa balon altına iner. */}
+          <View onLayout={onLayout} style={tight ? wordOrBelow(least) : styles.bubble}>
+            <RowContext value={false}>
+              <SpeechBubble size={size} lang="en">
+                {hint}
+              </SpeechBubble>
+            </RowContext>
+          </View>
         </Animated.View>
       )}
     </View>
@@ -54,4 +61,6 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
 const styles = StyleSheet.create({
   box: { alignItems: 'flex-start' },
   hint: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
+  wrap: { flexWrap: 'wrap', alignSelf: 'stretch' },
+  bubble: { flexShrink: 1 },
 });

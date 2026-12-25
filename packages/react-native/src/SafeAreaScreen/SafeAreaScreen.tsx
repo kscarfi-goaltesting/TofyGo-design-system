@@ -5,6 +5,7 @@ import { screenEdges, surfaceThemes, type SafeAreaScreenProps as CoreSafeAreaScr
 import { Surface } from '../Surface/Surface.tsx';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { useEdges } from '../internal/edges.ts';
+import { noRing, useScrollRing } from '../internal/focus-ring.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useReveal } from '../internal/reveal.ts';
 import { BarWidthContext, PressedPartContext, RevealContext, ScreenContext, useWindowInsets, WindowInsetsContext } from '../internal/screen.ts';
@@ -111,28 +112,33 @@ function useTouchedInView() {
 function Scroller({ content, children }: { content: StyleProp<ViewStyle>; children: ReactNode }) {
   const { scrolls, view } = useEdges(true);
   const { reveal, pressed, handlers: touched } = useTouchedInView();
+  const { focus, ring } = useScrollRing();
   return (
-    // Kayan ekran klavyeyle de kayar. Sığan ekranda boş bir durak olmaz.
-    <ScrollView
-      style={styles.fill}
-      contentContainerStyle={content}
-      keyboardShouldPersistTaps="handled"
-      tabIndex={scrolls ? 0 : undefined}
-      {...view}
-      {...touched}
-      onScroll={(event) => {
-        view.onScroll(event);
-        touched.onScroll(event);
-      }}
-      onLayout={(event) => {
-        view.onLayout(event);
-        touched.onLayout(event);
-      }}
-    >
-      <RevealContext value={reveal}>
-        <PressedPartContext value={pressed}>{children}</PressedPartContext>
-      </RevealContext>
-    </ScrollView>
+    <>
+      {/* Kayan ekran klavyeyle de kayar. Sığan ekranda boş bir durak olmaz. */}
+      <ScrollView
+        style={[styles.fill, noRing]}
+        {...focus}
+        contentContainerStyle={content}
+        keyboardShouldPersistTaps="handled"
+        tabIndex={scrolls ? 0 : undefined}
+        {...view}
+        {...touched}
+        onScroll={(event) => {
+          view.onScroll(event);
+          touched.onScroll(event);
+        }}
+        onLayout={(event) => {
+          view.onLayout(event);
+          touched.onLayout(event);
+        }}
+      >
+        <RevealContext value={reveal}>
+          <PressedPartContext value={pressed}>{children}</PressedPartContext>
+        </RevealContext>
+      </ScrollView>
+      {ring}
+    </>
   );
 }
 

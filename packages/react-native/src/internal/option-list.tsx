@@ -73,7 +73,8 @@ export function OptionList({ id, label, options, value, size: field, grouped, on
                 </View>
               )}
               <View style={styles.text}>
-                <Text style={[token.type[size], { color: option.disabled ? token.text.disabled : token.text.default }]}>{option.label}</Text>
+                {/* Arapça ad da öbür adların hizasında başlar. */}
+                <Text style={[token.type[size], styles.name, { color: option.disabled ? token.text.disabled : token.text.default }]}>{option.label}</Text>
                 {option.description && <Text style={[token.description, { color: option.disabled ? token.text.disabled : token.text.soft }]}>{option.description}</Text>}
               </View>
               {!boxes && !grouped && <Mark icon={CheckIcon} visible={selected} tone="primary" />}
@@ -200,6 +201,7 @@ export function Arrow({ open, disabled, pull = 0 }: { open: boolean; disabled?: 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   text: restOfRow,
+  name: { alignSelf: 'flex-start' },
   notice: { justifyContent: 'center' },
   // Halkayı kutu çizer, web görünümünde tarayıcı ikincisini eklemesin.
   control: { ...restOfRow, flexDirection: 'row', alignItems: 'center', outlineWidth: 0, outlineStyle: 'solid' },

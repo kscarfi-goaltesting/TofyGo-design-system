@@ -10,7 +10,8 @@ const drag = (from: number, to: number, end: State = State.END) =>
   act(async () =>
     fireGestureHandler(getByGestureTestId('slider-drag'), [
       { state: State.BEGAN, x: from },
-      { state: State.ACTIVE, x: from + Math.sign(to - from) * 4, translationX: Math.sign(to - from) * 4 },
+      // Sürükleme başlarken telefon da tarayıcı da `translationX` değerini sıfırdan başlatır.
+      { state: State.ACTIVE, x: from + Math.sign(to - from) * 4, translationX: 0 },
       { x: (from + to) / 2, translationX: (to - from) / 2 },
       { x: to, translationX: to - from },
       { state: end, x: to, translationX: to - from },

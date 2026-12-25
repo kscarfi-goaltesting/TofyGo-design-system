@@ -30,10 +30,12 @@ interface SegmentProps {
   selected: boolean;
   disabled: boolean | undefined;
   onChoose: () => void;
+  /** Yazının tek satırda sığdığı ölçüldü: daralmaz. */
+  whole: boolean;
   text: { key: string; onLayout: (event: LayoutChangeEvent) => void };
 }
 
-function Segment({ option, size, icons, padding, radius, selected, disabled, onChoose, text }: SegmentProps) {
+function Segment({ option, size, icons, padding, radius, selected, disabled, onChoose, whole, text }: SegmentProps) {
   const t = useTokens();
   const token = t.segmentedControl;
   const [picks, setPicks] = useState(0);
@@ -68,6 +70,7 @@ function Segment({ option, size, icons, padding, radius, selected, disabled, onC
         style={[
           token.type[size],
           styles.text,
+          whole && styles.natural,
           { color: ink },
           // Kapalı seçenek yalnızca renkle değil, ince yazıyla da ayrılır.
           disabled && !selected && { fontFamily: t.type.body.fontFamily },
@@ -93,7 +96,7 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
     <FieldShell label={label} hideLabel={hideLabel} group="radiogroup" hug style={style}>
       <View>
         {share.probe}
-        <View ref={ref} testID={testID} style={[styles.track, share.fills && styles.full, share.measuring && styles.measuring, { padding: token.inset, borderRadius: radius, backgroundColor: token.track }]}>
+        <View ref={ref} testID={testID} style={[styles.track, share.fills && styles.full, (share.measuring || share.single) && styles.measuring, { padding: token.inset, borderRadius: radius, backgroundColor: token.track }]}>
           {!share.measuring && (
             <Slide
               slide={slide}
@@ -114,6 +117,7 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
                 selected={option.value === value}
                 disabled={disabled || option.disabled}
                 onChoose={() => setValue(option.value)}
+                whole={share.single}
                 text={share.text(option)}
               />
             </View>
@@ -175,9 +179,11 @@ function useShares(options: readonly Option[], size: Size, side: number, fullWid
   return {
     ...form,
     /** Parçalar kabın enini bölüşür. Yan boşluğu daralan dizi de böyledir: büyük boy dar yerde küçüğünden kısa görünmez. */
-    fills: fullWidth || form.padding === snug,
+    fills: fullWidth || form.padding < comfortable,
     /** Hiçbir görünüş tek satıra sığmıyor. Yerler henüz yeniden ölçülmeden bilinir. */
     wraps: fitting === undefined,
+    /** Tek satıra sığdığı ölçüldü. Yuvarlamadan kalan onda bir piksel satırı ve yazıyı bölmesin. */
+    single: known && fitting !== undefined,
     /** İlk kare: yazılar tek satırda ölçülür. Zemin henüz çizilmez, yoksa yanlış yerde belirip atlardı. */
     measuring: !known && (fullWidth || options.some((option) => option.icon !== undefined)),
     probe,

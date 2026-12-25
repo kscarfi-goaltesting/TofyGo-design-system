@@ -2,8 +2,10 @@
  * Önizlemenin `react-native`'i: React Native Web ve telefonun yazı boyu ayarı. React Native Web yazıyı piksel çizer ve ölçeği hep 1 sayar;
  * telefonda ise yazı, satır ve harf aralığı ayarla büyür. Ölçek web'deki gibi sayfanın kökünden okunur (`<html style="font-size: 200%">`),
  * böylece araç çubuğu ve denetçiler iki önizlemede aynı yolu kullanır. Büyüme iOS'taki gibi doğrusaldır; Android büyük yazıyı daha az büyütür.
+ * Telefon yazıyı dizince satırları da söyler (`onTextLayout`), React Native Web söylemez. Satırlar burada sayfadan okunur:
+ * bölünen kelimeyi küçülten başlık ve buton önizlemede de telefondaki gibi davranır.
  */
-import { useMemo, useSyncExternalStore, type ComponentProps } from 'react';
+import { useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, useSyncExternalStore, type ComponentProps } from 'react';
 import * as web from 'react-native-web';
 
 export * from 'react-native-web';
@@ -26,8 +28,65 @@ function grow(style: Style, scale: number): Style {
   return { ...flat, ...Object.fromEntries(grown.flatMap((name) => (typeof flat[name] === 'number' ? [[name, flat[name] * scale]] : []))) };
 }
 
-export function Text({ style, allowFontScaling = true, ...props }: ComponentProps<typeof web.Text>) {
-  return <web.Text {...props} style={grow(style, useFontScale() * Number(allowFontScaling) || 1)} />;
+type TextProps = ComponentProps<typeof web.Text>;
+type Tell = NonNullable<TextProps['onTextLayout']>;
+type Line = Parameters<Tell>[0]['nativeEvent']['lines'][number];
+
+/**
+ * Aynı yükseklikte duran harfler bir satırdır. Satırın sonunda asılı kalan boşluk da o satırın yazısındadır, telefondaki gibi.
+ * Dönerken ya da büyürken gelen yazının harfleri eğik ölçülür; bu yüzden aynı enindeki duran bir eşi ölçülür.
+ */
+function linesOf(host: HTMLElement): Line[] {
+  const copy = host.cloneNode(true) as HTMLElement;
+  Object.assign(copy.style, { position: 'absolute', top: '0', left: '0', width: getComputedStyle(host).width, maxWidth: 'none', visibility: 'hidden', transform: 'none' });
+  document.body.append(copy);
+  const lines: Line[] = [];
+  const from = copy.getBoundingClientRect();
+  const letters = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let node = letters.nextNode(); node; node = letters.nextNode()) {
+    const text = node.textContent ?? '';
+    for (let index = 0; index < text.length; index++) {
+      range.setStart(node, index);
+      range.setEnd(node, index + 1);
+      const { left, right, top, height } = range.getBoundingClientRect();
+      const line = lines.at(-1);
+      const [x, y] = [left - from.left, top - from.top];
+      if (line && (height === 0 || y - line.y < height / 2)) {
+        line.text += text[index]!;
+        line.width = Math.max(line.width, right - from.left - line.x);
+      } else lines.push({ text: text[index]!, x, y, width: right - left, height, ascender: 0, descender: 0, capHeight: 0, xHeight: 0 });
+    }
+  }
+  copy.remove();
+  return lines;
+}
+
+function LinedText({ onTextLayout, ref, ...props }: TextProps & { onTextLayout: Tell }) {
+  const host = useRef<HTMLElement>(null);
+  const told = useRef('');
+  useImperativeHandle(ref, () => host.current as never);
+  const tell = useEffectEvent(() => {
+    if (!host.current?.offsetWidth) return;
+    const lines = linesOf(host.current);
+    // Telefon yalnızca satırlar değişince haber verir.
+    const key = JSON.stringify(lines);
+    if (key === told.current) return;
+    told.current = key;
+    onTextLayout({ nativeEvent: { lines } } as Parameters<Tell>[0]);
+  });
+  useLayoutEffect(() => tell());
+  useEffect(() => {
+    const observer = new ResizeObserver(() => tell());
+    observer.observe(host.current!);
+    return () => observer.disconnect();
+  }, []);
+  return <web.Text {...props} ref={host as never} />;
+}
+
+export function Text({ style, allowFontScaling = true, onTextLayout, ...props }: TextProps) {
+  const shown = grow(style, useFontScale() * Number(allowFontScaling) || 1);
+  return onTextLayout ? <LinedText {...props} style={shown} onTextLayout={onTextLayout} /> : <web.Text {...props} style={shown} />;
 }
 export function TextInput({ style, allowFontScaling = true, ...props }: ComponentProps<typeof web.TextInput>) {
   return <web.TextInput {...props} style={grow(style, useFontScale() * Number(allowFontScaling) || 1)} />;

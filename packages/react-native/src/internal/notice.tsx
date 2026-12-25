@@ -15,6 +15,7 @@ import { useLitTokens } from './lit.tsx';
 import { useMoves } from './moving.tsx';
 import { fromTokens } from './styles.ts';
 import { useTextScale } from './text-scale.ts';
+import { useTight, useWordWidth, wordOrBelow } from './word-width.ts';
 
 export type NoticeTone = MessageTone | 'neutral';
 
@@ -61,12 +62,17 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
   const parts = Children.toArray(children);
   const grow = hug ? styles.hug : styles.grow;
   const inline = parts.some((part) => typeof part === 'string' || typeof part === 'number');
+  // En uzun kelime ikonun yanına sığmıyorsa yazı ikonun altına iner. İçeriği kadar geniş olan satır bunu ancak yerini bulunca bilir.
+  const word = useWordWidth();
+  const least = Math.max(word(title, token.type.title), ...parts.map((part) => word(part, token.type.text)));
+  const { tight, onLayout } = useTight(least);
+  const wraps = icon !== undefined && (!hug || tight);
   return (
     <TokensContext value={inner}>
       <InkContext value={ink}>
         <View style={[styles.row, { gap: token.gap }, wide && styles.middle]}>
           <View style={[grow, { gap: token.gap }, wide && [styles.row, styles.middle]]}>
-            <View style={[styles.row, { gap: token.gap, minHeight: token.iconSize, paddingTop: lead }, wide && grow]}>
+            <View style={[styles.row, wraps && styles.wrap, { gap: token.gap, minHeight: token.iconSize, paddingTop: lead }, wide && grow]}>
               {icon && (
                 <BesideLine type={token.type.title}>
                   <Animated.View style={[styles.icon, { width: token.iconSize, height: token.iconSize, borderRadius: t.radius.full, backgroundColor: cushion[key] }, arrives && arriving]}>
@@ -76,7 +82,10 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
                   </Animated.View>
                 </BesideLine>
               )}
-              <View style={[grow, { gap: token.textGap, maxWidth: t.measure }]}>
+              <View
+                onLayout={hug ? onLayout : undefined}
+                style={[wraps ? wordOrBelow(least) : grow, { gap: token.textGap, maxWidth: t.measure }]}
+              >
                 <Text aria-label={tone === 'neutral' ? undefined : `${messages[tone]}: ${title}`} style={[token.type.title, { color: ink }]}>
                   {title}
                 </Text>
@@ -114,6 +123,7 @@ const textOf = (node: ReactNode): string => {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start' },
+  wrap: { flexWrap: 'wrap' },
   middle: { alignItems: 'center' },
   grow: restOfRow,
   hug: { flexShrink: 1 },

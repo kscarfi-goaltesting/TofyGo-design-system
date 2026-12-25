@@ -31,7 +31,7 @@ export default {
     { topic: 'Tam ekran', text: 'Web\'de çerçevenin tamamı büyür, altyazı bizim kalır. iPhone\'daki Safari buna izin vermez; orada buton görünmez.' },
     { topic: 'Native', text: 'Videoyu uygulama oynatır: `AppProvider`’a `createVideo` verilir. Tam ekran butonu yalnızca uygulama `fullScreen` verirse görünür.' },
     { topic: 'Dar kap', text: 'Çerçeve oranını koruyarak küçülür. Butonların dokunma alanı küçülmez.' },
-    { topic: 'Uzun metin', text: 'Altyazı kutusunda alt satıra iner, kesilmez. Uzun sözü altyazı dosyasında kısa parçalara bölün.' },
+    { topic: 'Uzun metin', text: 'Altyazı kutusunda alt satıra iner, kesilmez. Başlığın kelimesi bölünmez, sığana kadar küçülür. Uzun sözü altyazı dosyasında kısa parçalara bölün.' },
     { topic: 'Boş hâl', text: 'Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin ve pati izi durur.' },
   ],
   motion: {

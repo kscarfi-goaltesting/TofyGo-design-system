@@ -92,6 +92,8 @@ const jobs: Promise<Result>[] = [];
 if (!steps) jobs.push(Promise.resolve({ step: 'dosyalar', problems: missing }));
 if (wants('raw')) jobs.push(rawValues(names).then((problems) => ({ step: 'raw', problems })));
 if (wants('docs')) jobs.push(checkDocs(targets).then((problems) => ({ step: 'docs', problems })));
+// Ad verilince de kalkmış adlar aranır, yalnızca o bileşenin belgesinde.
+if (wants('docs') && positionals.length > 0) jobs.push(Promise.resolve({ step: 'eski adlar', problems: checkOldNames().filter((line) => names.some((name) => line.includes(`/${name}/`))) }));
 // Ad verilmeden koşunca örnek ekranlar ve yazım kılavuzu da denetlenir.
 if (wants('docs') && positionals.length === 0) jobs.push(checkScreens().then((problems) => ({ step: 'ekranlar', problems })), Promise.resolve({ step: 'kılavuz', problems: [...checkGuide(), ...checkPaths(), ...checkOldNames()] }));
 if (wants('types')) jobs.push(types());

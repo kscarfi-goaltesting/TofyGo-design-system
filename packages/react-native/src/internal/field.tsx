@@ -18,6 +18,7 @@ import type { NativeProps } from './native-props.ts';
 import { usePill } from './pill.ts';
 import { touchSlop } from './press.tsx';
 import { StateLayer } from './StateLayer.tsx';
+import { focusRing } from './focus-ring.tsx';
 
 type FieldText = Pick<FieldProps, 'label' | 'hideLabel' | 'description' | 'message' | 'status' | 'optional'>;
 
@@ -205,7 +206,7 @@ export function FieldBox({ size = 'md', shape, status = 'default', disabled, rea
           backgroundColor: disabled ? t.field.disabledFill : readOnly ? t.field.readOnlyFill : t.field.fill,
         },
         multiline && styles.top,
-        focused && { outlineWidth: t.lineWidth.focus, outlineOffset: t.offset.focus, outlineColor: t.border.focus, outlineStyle: 'solid' },
+        focused && focusRing(t),
       ]}
     >
       <StateLayer visible={!disabled && status !== 'default'} fill="transparent" border={statusBorder(t, result)} line={t.lineWidth.control} boxLine={t.lineWidth.control} radius={corner} />

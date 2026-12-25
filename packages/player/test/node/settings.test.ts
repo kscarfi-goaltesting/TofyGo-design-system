@@ -12,14 +12,24 @@ afterEach(() => void vi.useRealTimers());
 /** `loadTime` verilirse dosya istenince iner ve bu kadar sürer, ms. */
 function build(options?: PlayerOptions, loadTime?: number) {
   const ready = new Set<string>();
+  // Ses kapanınca yoldaki dosya da, inmiş olanlar da bırakılır.
+  let round = 0;
   const calls = { opened: [] as (readonly string[])[], closed: 0, loaded: [] as string[], heard: [] as string[], faded: [] as number[], felt: 0 };
   const gate = createSoundGate();
   const player = buildPlayer(
     {
       sound: {
         open: (files) => void calls.opened.push(files),
-        close: () => void calls.closed++,
-        load: (file) => (calls.loaded.push(file), loadTime === undefined ? Promise.resolve() : new Promise<void>((done) => setTimeout(() => (ready.add(file), done()), loadTime))),
+        close: () => {
+          calls.closed++;
+          round++;
+          ready.clear();
+        },
+        load: (file) => {
+          calls.loaded.push(file);
+          const mine = round;
+          return loadTime === undefined ? Promise.resolve() : new Promise<void>((done) => setTimeout(() => (mine === round && ready.add(file), done()), loadTime));
+        },
         play: (file) => (loadTime !== undefined && !ready.has(file) ? undefined : (calls.heard.push(file), { late: 0, fade: (ms) => void calls.faded.push(ms) })),
       },
       haptic: () => (calls.felt++, () => {}),
@@ -116,6 +126,18 @@ test('"Dene" kapalı kanalı duyurur ya da hissettirir, ayarı açmaz', async ()
   // Örnek bitince yüklenen dosya bırakılır.
   const closed = calls.closed;
   await vi.advanceTimersByTimeAsync(5000);
+  expect(calls.closed).toBeGreaterThan(closed);
+});
+
+test('ekran örneği beklerken kapanırsa ses de kapanır, örnek sonradan çalmaz', async () => {
+  const { player, calls } = build({}, 300);
+  const sample = player.settings.preview('effects');
+  await vi.advanceTimersByTimeAsync(100);
+  const closed = calls.closed;
+  player.stop();
+  await vi.advanceTimersByTimeAsync(5000);
+  await expect(sample).resolves.toBe(0);
+  expect(calls.heard).toEqual([]);
   expect(calls.closed).toBeGreaterThan(closed);
 });
 

@@ -3,6 +3,7 @@ import { Platform, Pressable, StyleSheet, type AccessibilityProps, type Role, ty
 import Animated from 'react-native-reanimated';
 import { useMoment, type MomentName } from '@ds/core';
 import { useTokens } from '../AppProvider/context.ts';
+import { focusRing, isKeyboardFocus } from './focus-ring.tsx';
 import { transition } from './motion.ts';
 import { OpenerContext, rememberPress } from './opener.ts';
 import { useMergedRef } from './refs.ts';
@@ -57,13 +58,6 @@ export function cornersOf(radius: number, joint: Joint | null, line = 0): ViewSt
   const end = inside(joint.last ? radius : joint.inner);
   return { borderTopStartRadius: start, borderTopEndRadius: joint.vertical ? start : end, borderBottomStartRadius: joint.vertical ? end : start, borderBottomEndRadius: end };
 }
-
-/** Klavyeyle gelen odakta halka. Dokunuşta native zaten odak vermez; web görünümünde tarayıcıya sorulur. */
-const isKeyboardFocus = (event: { target: unknown }): boolean => {
-  if (Platform.OS !== 'web') return true;
-  const target = event.target as { matches?: (selector: string) => boolean };
-  return target.matches?.(':focus-visible') ?? false;
-};
 
 /** Dokunma alanını 48 px'e tamamlayan pay. */
 export const touchSlop = (touch: number, size: number | undefined): number => (size === undefined ? 0 : Math.max(0, Math.ceil((touch - size) / 2)));
@@ -128,7 +122,7 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, mom
         cornersOf(radius, joint),
         style,
         !still && { transform: [{ translateY: down ? t.offset.press : 0 }], ...transition(down ? t.motion.pressIn : t.motion.pressOut, 'transform') },
-        focused && { outlineWidth: t.lineWidth.focus, outlineOffset: t.offset.focus, outlineColor: t.border.focus, outlineStyle: 'solid' },
+        focused && focusRing(t),
       ]}
     >
       <Animated.View

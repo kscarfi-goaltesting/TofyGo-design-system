@@ -5,10 +5,14 @@
   flex: none;
   inline-size: var(--_size);
   aspect-ratio: 5 / 4;
-  animation: ds-fade var(--ds-motion-fade) backwards;
   --_size: var(--ds-spinner-size-md);
   --_full: var(--ds-spinner-full);
   --_empty: var(--ds-spinner-empty);
+}
+
+/* İlk saniye kutu boştur: belirme kutunun değil amblemindir, bekleme bitince başlar. */
+.ds-spinner > .ds-emblem {
+  animation: ds-fade var(--ds-motion-fade) backwards;
 }
 
 .ds-spinner:where([data-size='sm']) {

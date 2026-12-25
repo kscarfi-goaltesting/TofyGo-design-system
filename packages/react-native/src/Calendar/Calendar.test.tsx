@@ -60,7 +60,7 @@ describe('Calendar', () => {
   it.each([
     [1, { top: 10, right: 3 }],
     [2, { top: 2, alignSelf: 'center' }],
-  ])('dar kapta sayı ve ad yastığın içindedir, nokta sayıya değmez (yazı %i kat)', async (fontScale, spot) => {
+  ] as const)('dar kapta sayı ve ad yastığın içindedir, nokta sayıya değmez (yazı %i kat)', async (fontScale, spot) => {
     jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 320, height: 800, scale: 3, fontScale });
     const { root, getByRole, getAllByText } = await show(272, { defaultValue: null });
     const shown = (text: string): number => StyleSheet.flatten(getAllByText(text, { includeHiddenElements: true })[0]!.props.style).fontSize * fontScale;

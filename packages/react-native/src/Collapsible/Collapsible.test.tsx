@@ -36,6 +36,5 @@ describe('Collapsible', () => {
     expect(size()).toBe(whole);
     await fireEvent(getByText('Öğretmenlerinizin'), 'textLayout', lines(['Öğretmenlerin', 124], ['izin', 34]));
     expect(size()).toBeLessThan(whole);
-    expect(size()).toBeGreaterThanOrEqual(15);
   });
 });

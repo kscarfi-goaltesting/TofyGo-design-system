@@ -27,7 +27,7 @@ export default {
     { topic: 'Arama', text: 'Kapalı yazı tarayıcının sayfada aramasıyla bulunur ve kendiliğinden açılır.' },
     { topic: 'Native', text: 'Kapalı içerik hiç çizilmez. Yeniden açılınca baştan kurulur; içindeki girişin değeri ekranda tutulur.' },
     { topic: 'Dar kap', text: 'Kabını doldurur. Butonun yazısı alt satıra iner, ok yerinde kalır.' },
-    { topic: 'Uzun metin', text: 'İçerik ne kadar uzunsa o kadar açılır, sayfa birlikte uzar.' },
+    { topic: 'Uzun metin', text: 'İçerik ne kadar uzunsa o kadar açılır, sayfa birlikte uzar. Butonun kelimesi bölünmez, sığana kadar küçülür.' },
     { topic: 'Boş hâl', text: 'Yoktur: devamı olmayan içeriğe buton konmaz.' },
     { topic: 'Hata hâli', text: 'Kendi hata hâli yoktur. Gelemeyen içeriğin yerine içine `Alert` konur.' },
   ],

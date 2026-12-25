@@ -43,8 +43,10 @@ export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'lg
         <Surface tone="record" padding="lg" rounded>
           {/* Sayfanın adı solda, damga sayısı sağda. Sığmazsa sayı alta iner. */}
           <View style={[styles.head, { gap: token.headGap }]}>
-            <Heading level={2}>{title}</Heading>
-            <Text tone="soft">{count === 0 ? messages.empty : messages.count(count)}</Text>
+            <Heading level={2} style={styles.within}>
+              {title}
+            </Heading>
+            <Text tone="soft" style={styles.within}>{count === 0 ? messages.empty : messages.count(count)}</Text>
           </View>
           <Stamps stamps={stamps} newStamp={newStamp} onPressStamp={onPressStamp} size={size} settled={settled} landing={playing} room={2 * padding} />
         </Surface>
@@ -132,6 +134,7 @@ function Name({ type: given, children }: { type: TypeStyle; children: string }) 
 
 const styles = StyleSheet.create({
   head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between' },
+  within: { maxWidth: '100%' },
   stamps: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' },
   print: { alignItems: 'center' },
   stamp: { width: '100%', alignItems: 'center' },

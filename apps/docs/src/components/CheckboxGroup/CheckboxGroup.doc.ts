@@ -7,6 +7,7 @@ export default {
     { text: 'Yalnızca biri seçilebiliyorsa', use: 'RadioGroup' },
     { text: 'Tek bir evet ya da hayır soruluyorsa', use: 'Checkbox' },
     { text: 'Seçenekler dokunulunca listeyi süzüyorsa', use: 'Chip' },
+    { text: 'Yediden çok seçenek varsa', use: 'MultiSelect' },
     { text: 'Bir sorunun şıklarıysa', use: 'AnswerGroup' },
   ],
   anatomy: {

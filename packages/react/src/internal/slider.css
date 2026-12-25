@@ -100,18 +100,24 @@
   background-color: var(--_empty);
 }
 
-/* Dolu kısım son topuzun ortasında biter. Baştaki topuza kadar olan yeri boş renkli ikinci katman örter. */
-.ds-slider__fill,
-.ds-slider__cover {
+/* Dolu kısım son topuzun ortasında biter. */
+.ds-slider__fill {
   position: absolute;
   inset: 0;
   background-color: var(--_full);
   transform: translateX(calc((var(--_end) - 1) * (100% - var(--_thumb)) - var(--_thumb) / 2));
 }
 
-.ds-slider__cover {
-  background-color: var(--_empty);
-  transform: translateX(calc((var(--_start) - 1) * (100% - var(--_thumb)) - var(--_thumb) / 2));
+/* İki topuzlu şeritte dolgu, ilk topuzdan başlayan bir pencerenin içinde kayar; pencere öncesini keser. İkisi aynı eğriyle gider, bu yüzden dolgunun ucu topuzdan ayrılmaz. */
+.ds-slider__window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translateX(calc(var(--_start) * (100% - var(--_thumb)) + var(--_thumb) / 2));
+}
+
+.ds-slider__window > .ds-slider__fill {
+  transform: translateX(calc((var(--_end) - var(--_start)) * (100% - var(--_thumb)) - 100%));
 }
 
 .ds-slider__notch {
@@ -140,18 +146,18 @@
 }
 
 .ds-slider__rail,
-.ds-slider__fill,
-.ds-slider__cover {
+.ds-slider__window,
+.ds-slider__fill {
   transition: transform var(--ds-motion-slide);
 }
 
 .ds-slider__lane:where([data-moving='drag']) > .ds-slider__rail,
-.ds-slider__lane:where([data-moving='drag']) > .ds-slider__track > * {
+.ds-slider__lane:where([data-moving='drag']) > .ds-slider__track :where(span) {
   transition: none;
 }
 
 .ds-slider__lane:where([data-moving='settle']) > .ds-slider__rail,
-.ds-slider__lane:where([data-moving='settle']) > .ds-slider__track > * {
+.ds-slider__lane:where([data-moving='settle']) > .ds-slider__track :where(span) {
   transition: transform var(--ds-motion-place);
 }
 
@@ -194,7 +200,7 @@
   pointer-events: none;
 }
 
-.ds-slider__input:focus-visible + .ds-slider__rail > .ds-slider__thumb {
+.ds-slider__input:is(:focus-visible, :focus[data-keys]) + .ds-slider__rail > .ds-slider__thumb {
   outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
   outline-offset: var(--ds-offset-focus);
 }
@@ -207,11 +213,6 @@
   .ds-slider__fill {
     forced-color-adjust: none;
     background-color: Highlight;
-  }
-
-  .ds-slider__cover {
-    forced-color-adjust: none;
-    background-color: Canvas;
   }
 
   .ds-slider__thumb {

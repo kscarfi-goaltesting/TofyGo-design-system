@@ -94,6 +94,13 @@ describe('SegmentedControl', () => {
     expect(grows()).toEqual([1, 1, 1]);
   });
 
+  it('en küçük boyun kendi payı da dardır; yeri varken kabını doldurmaz', async () => {
+    const { container, getByText, getByTestId } = await render(<SegmentedControl testID="track" size="xs" label="Level" options={levels} />, { audience: 'adult' });
+    for (const { label } of levels) await fireEvent(getByText(label), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 50, height: 18 } } });
+    await giveRoom(container, 400);
+    expect(getByTestId('track')).toHaveStyle({ alignSelf: 'flex-start' });
+  });
+
   it('sığmayınca ikonlar gider, yazının iki yanı ezilmez', async () => {
     const { container, getByText, getByRole } = await render(<SegmentedControl shape="rounded" label="Practice" options={levels.map((level) => ({ ...level, icon: BookIcon }))} />);
     const resize = (host: Host, width: number) => fireEvent(host, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 48 } } });
@@ -101,5 +108,16 @@ describe('SegmentedControl', () => {
     await giveRoom(container, 320);
     expect(container.queryAll((node) => node.type === 'RNSVGSvgView')).toHaveLength(0);
     expect(StyleSheet.flatten(getByRole('radio', { name: 'Medium' }).props.style)).toMatchObject({ paddingHorizontal: 16 });
+  });
+
+  it('tek satıra sığdığı ölçülen dizi ve yazısı onda bir piksel için bölünmez, sığmayan bölünür', async () => {
+    const { container, getByText, getByTestId } = await render(<SegmentedControl testID="track" shape="rounded" label="Practice" options={levels} />);
+    for (const { label } of levels) await fireEvent(getByText(label), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 60.4, height: 24 } } });
+    await giveRoom(container, 320);
+    expect(getByTestId('track')).toHaveStyle({ flexWrap: 'nowrap' });
+    expect(getByText('Medium')).toHaveStyle({ flexShrink: 0 });
+    await giveRoom(container, 180);
+    expect(getByTestId('track')).toHaveStyle({ flexWrap: 'wrap' });
+    expect(getByText('Medium')).toHaveStyle({ flexShrink: 1 });
   });
 });

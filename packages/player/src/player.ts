@@ -80,11 +80,11 @@ export function buildPlayer<How>(parts: Parts<How>, { settings: saved, onSetting
   const settings: SoundSettingsStore = {
     get: () => values,
     set(change) {
-      asked++;
       restMusic?.();
       const next = { ...values };
       for (const channel of soundChannels) next[channel] = change[channel] ?? values[channel];
       if (soundChannels.every((channel) => next[channel] === values[channel])) return;
+      asked++;
       if ((values.effects && !next.effects) || (values.haptics && !next.haptics)) stop();
       values = next;
       settle();
@@ -118,6 +118,8 @@ export function buildPlayer<How>(parts: Parts<How>, { settings: saved, onSetting
       const ready = start();
       const file = heard ? sounds[moment]?.files[0] : undefined;
       if (ready > 0 || !file || !parts.sound) return ready;
+      // Kapalı kanalın dosyası daha yoldadır: ses şimdi kapanırsa inen dosya atılır ve örnek hiç duyulmaz.
+      clock.clearTimeout(rest);
       return parts.sound.load(file).then(() => (mine === asked ? start() : 0));
     },
     get channels() {
@@ -139,6 +141,11 @@ export function buildPlayer<How>(parts: Parts<How>, { settings: saved, onSetting
       asked++;
       restMusic?.();
       stop();
+      // Örnek için açılmış ses de kapanır.
+      if (!values.effects) {
+        clock.clearTimeout(rest);
+        rest = clock.setTimeout(settle, stopFade);
+      }
     },
     load: async (moment) => void (values.effects && (await Promise.all(filesOf([moment]).map((file) => parts.sound?.load(file))))),
     settings,

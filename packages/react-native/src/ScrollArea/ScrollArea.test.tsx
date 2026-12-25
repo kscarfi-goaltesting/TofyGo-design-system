@@ -48,4 +48,24 @@ describe('ScrollArea', () => {
     expect(inner).toMatchObject({ paddingVertical: ring, paddingHorizontal: orientation === 'vertical' ? listItem.bleed + ring : ring });
     expect([box!.marginVertical! + inner!.paddingVertical!, box!.marginStart! + inner!.paddingHorizontal!]).toEqual([0, 0]);
   });
+
+  it('klavye odağında halkası içeriğin üstünde durur, devam çizgisi çekilir; içindekinin odağı sayılmaz', async () => {
+    const { getByLabelText } = await render(
+      <ScrollArea label="Word list">
+        <Text>Bridge</Text>
+      </ScrollArea>,
+    );
+    const area = getByLabelText('Word list');
+    const view = area.children[0] as Parameters<typeof fireEvent>[0];
+    await fireEvent(view, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 320 } } });
+    await fireEvent(view, 'contentSizeChange', 300, 900);
+    await fireEvent(view, 'focus', { target: 'word', currentTarget: 'list' });
+    expect(area.children).toHaveLength(3);
+    await fireEvent(view, 'focus', { target: 'list', currentTarget: 'list' });
+    expect(opacities(area).slice(0, 2)).toEqual([0, 0]);
+    const { border, lineWidth } = getTokens();
+    expect(area.children.at(-1)).toHaveStyle({ borderColor: border.focus, borderWidth: lineWidth.focus, pointerEvents: 'none' });
+    await fireEvent(view, 'blur');
+    expect(area.children).toHaveLength(3);
+  });
 });
