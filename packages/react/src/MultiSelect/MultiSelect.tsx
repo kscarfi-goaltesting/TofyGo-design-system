@@ -45,15 +45,22 @@ export function MultiSelect({
   const box = { size, shape: field.shape, status: field.status, disabled, readOnly };
 
   // Salt okunurken değer bir yazıdır: hepsi yan yana yazılır, seçilir ve kopyalanır.
-  if (readOnly && !disabled)
+  if (readOnly && !disabled) {
+    const all = options
+      .filter((option) => picked.includes(option.value))
+      .map((option) => option.label)
+      .join(', ');
     return (
       <FieldShell {...field} ids={ids} className={className}>
         <FieldBox {...box}>
-          <input {...aria} id={ids.control} ref={control as never} form={form} data-testid={testID} className="ds-field__control" value={options.filter((option) => picked.includes(option.value)).map((option) => option.label).join(', ')} readOnly />
+          <span className="ds-multi-select__all" data-text={all}>
+            <textarea {...aria} id={ids.control} ref={control as never} form={form} data-testid={testID} className="ds-field__control ds-multi-select__text" value={all} rows={1} readOnly />
+          </span>
           {name && picked.map((chosen) => <input key={chosen} type="hidden" name={name} form={form} value={chosen} />)}
         </FieldBox>
       </FieldShell>
     );
+  }
   return (
     <FieldShell {...field} ids={ids} className={className}>
       <PickField

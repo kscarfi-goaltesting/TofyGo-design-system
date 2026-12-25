@@ -1,23 +1,23 @@
 /* Elle değiştirilmez, yazan: pnpm marka:font. Yazı ailesi sırası:
-   "Fredoka", "Fredoka Fallback"
+   "Gabarito", "Gabarito Fallback"
    "Nunito", "Nunito Fallback"
    Yedek yüzler asıl fontla aynı yeri kaplar; font inince satırlar kaymaz. */
 @font-face {
-  font-family: "Fredoka";
+  font-family: "Gabarito";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("./Fredoka-Bold.woff2") format("woff2");
-  unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+178, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+20AC, U+2122, U+2212;
+  src: url("./Gabarito-Bold.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+11E-11F, U+130-131, U+152-153, U+15E-15F, U+178, U+1E9E, U+2009-200A, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F-2030, U+2039-203A, U+20AC, U+2122, U+2190-2194, U+2212, U+2248, U+2260, U+2264-2265;
 }
 
 @font-face {
-  font-family: "Fredoka";
+  font-family: "Gabarito";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("./Fredoka-Bold-ext.woff2") format("woff2");
-  unicode-range: U+141-142, U+160-161, U+17D-17E;
+  src: url("./Gabarito-Bold-ext.woff2") format("woff2");
+  unicode-range: U+100-107, U+10A-113, U+116-11B, U+120-123, U+126-127, U+12A-12B, U+12E-12F, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+160-161, U+164-165, U+16A-177, U+179-17E, U+218-21B;
 }
 
 @font-face {
@@ -57,13 +57,13 @@
 }
 
 @font-face {
-  font-family: "Fredoka Fallback";
+  font-family: "Gabarito Fallback";
   font-style: normal;
   font-weight: 700;
   src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Helvetica Neue Bold");
-  size-adjust: 93.65%;
-  ascent-override: 104.01%;
-  descent-override: 25.20%;
+  size-adjust: 94.09%;
+  ascent-override: 99.90%;
+  descent-override: 27.63%;
   line-gap-override: 0.00%;
 }
 

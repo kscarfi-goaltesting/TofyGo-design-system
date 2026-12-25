@@ -90,16 +90,21 @@ for (const id of brandIds()) {
     await page.goto(site);
     const rows = await page.evaluate(
       async ([list, texts]) => {
-        const box = (family: string, weight: number, text: string): { width: number; height: number; line: number } => {
+        const box = (family: string, weight: number, text: string): { width: number; line: number; lines: number[] } => {
           const [span, block] = [document.createElement('span'), document.createElement('p')];
           span.style.cssText = `font:${weight} 18px/normal "${family}";white-space:nowrap;display:inline-block`;
-          block.style.cssText = `font:${weight} 18px/normal "${family}";width:326px;margin:0`;
+          block.style.cssText = `font:${weight} 18px/normal "${family}";margin:0`;
           for (const element of [span, block]) element.textContent = text;
           document.body.append(span, block);
-          const [one, all] = [span.getBoundingClientRect(), block.getBoundingClientRect()];
+          const { width, height: line } = span.getBoundingClientRect();
+          // 240 ile 400 px arasındaki her sütunda kaç satır?
+          const lines = Array.from({ length: 21 }, (_, step) => {
+            block.style.width = `${240 + step * 8}px`;
+            return Math.round(block.getBoundingClientRect().height / line);
+          });
           span.remove();
           block.remove();
-          return { width: one.width, height: all.height, line: one.height };
+          return { width, line, lines };
         };
         const found = [];
         for (const { file, family, fallback, weight } of list) {
@@ -117,8 +122,10 @@ for (const id of brandIds()) {
       assert.ok(Math.abs(real.width / instead.width - 1) <= 0.04, `${file}: "${text}" ${real.width} / ${instead.width}`);
     }
     // Yedek font makineden makineye değişir (Arial, Liberation Sans, Roboto). Satır sonuna tam denk gelen
-    // bir cümle birinde kayabilir; ikincisi kayıyorsa ölçek yanlıştır.
-    const moved = rows.filter(({ real, instead }) => Math.abs(real.height - instead.height) > 2);
-    assert.ok(moved.length <= 1, moved.map(({ file, text }) => `${file}: ${text}`).join('\n'));
+    // cümle bir sütunda kayabilir; yirmide birden çoğu kayıyorsa ölçek yanlıştır.
+    const moved = rows.map(({ file, text, real, instead }) => ({ file, text, count: real.lines.filter((lines, step) => lines !== instead.lines[step]).length }));
+    const share = moved.reduce((sum, { count }) => sum + count, 0) / rows.reduce((sum, { real }) => sum + real.lines.length, 0);
+    t.diagnostic(`satırı kayan sütun: %${(share * 100).toFixed(1)}`);
+    assert.ok(share <= 0.05, `%${(share * 100).toFixed(1)}\n${moved.filter(({ count }) => count).map(({ file, text, count }) => `${count} sütun, ${file}: ${text}`).join('\n')}`);
   });
 }

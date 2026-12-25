@@ -69,8 +69,7 @@ function Box({ errors, title, onSelect, testID, style, ref }: ErrorSummaryProps)
             {heading}
           </Text>
         </View>
-        {/* Satırlar bitişiktir: her biri 48 px'ten alçak değildir, aralarındaki boşluk kendi paylarıdır. */}
-        <View role="list">
+        <View role="list" style={{ gap: token.gap }}>
           {errors.map(({ name, label, message, hasField }) => {
             const words = (
               // Ad üstte, cümle altında: kısa ve uzun satır aynı düzende okunur.

@@ -170,4 +170,10 @@
   .ds-surface__emblem {
     display: none;
   }
+
+  /* Kart gibi duran alanın sınırı kaybolmasın. */
+  .ds-surface:where([data-rounded]:not([data-plain])) {
+    outline: var(--ds-line-width-control) solid CanvasText;
+    outline-offset: calc(-1 * var(--ds-line-width-control));
+  }
 }

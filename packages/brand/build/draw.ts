@@ -130,7 +130,8 @@ async function phonePicture(page: Page, source: string, box: readonly [width: nu
   return toFlatWebp(page, sized(source, w, h), w, h);
 }
 
-const sized = (source: string, width: number, height: number): string => svgUri(source.replace('<svg ', `<svg width="${width}" height="${height}" `));
+/** Boy üçe bölünsün diye oran binde bir kayar; çizim kutuyu doldurur, kenarında saydam çizgi kalmaz. */
+const sized = (source: string, width: number, height: number): string => svgUri(source.replace('<svg ', `<svg width="${width}" height="${height}" preserveAspectRatio="none" `));
 
 async function png(page: Page, source: string, size: number): Promise<Buffer> {
   const data = await page.evaluate(async ([uri, side]) => (await art.draw(uri, side, side)).canvas.toDataURL('image/png'), [sized(source, size, size), size] as const);

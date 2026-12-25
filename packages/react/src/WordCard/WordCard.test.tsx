@@ -136,6 +136,22 @@ describe('WordCard', () => {
     expect(container.querySelector('button button')).toBeNull();
   });
 
+  it("Dinle'ye basınca kart basılı görünmez: yalnızca buton iner", async () => {
+    const { container, getByRole } = await render(<WordCard text="cat" word="hat" audio="hat.mp3" onPress={() => {}} />, { createAudio: fakeAudio().createAudio });
+    const card = container.querySelector('.ds-word-card')!;
+    const held = async (name: string) => {
+      const button = getByRole('button', { name, exact: true });
+      const click = userEvent.click(button, { delay: 600 });
+      const part = button.element().closest('.ds-press')!;
+      await vi.waitFor(() => expect(getComputedStyle(part, '::before').opacity).toBe('1'));
+      const look = [getComputedStyle(card).transform, getComputedStyle(card, '::before').opacity];
+      await click;
+      return look;
+    };
+    expect(await held('Listen: cat')).toEqual(['none', '0']);
+    expect((await held('cat'))[1]).toBe('1');
+  });
+
   it('ses gelmezse ne yapılacağını söyler', async () => {
     const audio = fakeAudio();
     const { getByRole, getByText } = await render(<WordCard text="hat" word="hat" audio="hat.mp3" />, { createAudio: audio.createAudio });

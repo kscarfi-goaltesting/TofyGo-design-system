@@ -1,5 +1,5 @@
 import { Fragment, useRef, type ReactNode } from 'react';
-import { branded } from '@ds/brand';
+import { branded } from './branded.ts';
 import { pageId, setHash } from './anchor.ts';
 import { defaultOf, type ComponentApi, type PropApi, type TokenMeta } from './data.ts';
 import { More } from './more.tsx';

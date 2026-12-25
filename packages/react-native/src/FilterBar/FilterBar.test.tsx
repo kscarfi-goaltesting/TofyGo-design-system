@@ -60,8 +60,8 @@ describe('FilterBar', () => {
     const { getByRole, getAllByText } = await render(bar({ onChange, defaultValue: { week: ['last'] }, result: '4 reports' }), adult);
     await fireEvent.press(getByRole('button', { name: 'Filters: 1' }));
     // İki süzgecin arasını bir çizgi ayırır.
-    expect(flat(getByRole('heading', { name: 'Class' }).parent!).borderTopWidth).toBeUndefined();
-    expect(flat(getByRole('heading', { name: 'Week' }).parent!).borderTopWidth).toBe(lineWidth.divider);
+    expect(getByRole('heading', { name: 'Class' }).parent).not.toHaveStyle({ borderTopWidth: lineWidth.divider });
+    expect(getByRole('heading', { name: 'Week' }).parent).toHaveStyle({ borderTopWidth: lineWidth.divider });
     await fireEvent.press(getByRole('checkbox', { name: 'Class 3B' }));
     expect(onChange).toHaveBeenLastCalledWith({ week: ['last'], class: ['3B'] });
     expect(getAllByText('4 reports', { includeHiddenElements: true }).length).toBeGreaterThan(0);

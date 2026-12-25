@@ -5,7 +5,7 @@
 //
 // Dosya verilince aile, ağırlık ve lisans fontun kendisinden okunur: fonts.json, tokens/type.json ve lisans listesi yazılır.
 // Web: önce yalnızca İngilizce, Türkçe ve Batı Avrupa harfleri iner; Lehçe, Çekçe, Rumence gibi dillerin harfleri ayrı
-// dosyadadır ve sayfada geçerse iner. Native: Latin harflerinin tamamı. Yedek yüzler asıl fontla aynı yeri kaplar.
+// dosyadadır ve sayfada geçerse iner. Native: iki dosyanın harfleri tek dosyada. Yedek yüzler asıl fontla aynı yeri kaplar.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import subsetFont from 'subset-font';
@@ -16,11 +16,18 @@ const between = (first: number, last: number): string => Array.from({ length: la
 
 /** Her sayfada inen harfler. */
 export const baseCharacters = [between(0x20, 0x7e), between(0xa0, 0xff), 'ĞğİıŞşŒœŸẞ', '‐–—‘’‚“”„†‡•…‰′″‹›€₺™←↑→↓↔−×÷≈≠≤≥', '\u2009\u200a\u202f'].join('');
+/** Hazır metinlerin harfleri. Fontta biri bile eksikse o harf cümlenin ortasında başka bir fontla yazılır. */
+export const neededCharacters = between(0x20, 0x7e) + 'ÇçĞğİıÖöŞşÜüÂâÎîÛûé’“”…–·×';
+/** Lehçe, Çekçe, Slovakça, Macarca, Rumence ve Letonca adların harfleri. Eksikse yalnızca o dillerdeki adlar başka fonta geçer. */
+export const europeanCharacters = 'ĄąĆćĘęŁłŃńŚśŹźŻżČčĎďĚěŇňŘřŠšŤťŮůŽžŐőŰűĂăȘșȚțĀāĒēĢģĪīĶķĻļŅņŪū';
 /** Yalnızca sayfada geçerse inen harfler. */
 export const extendedCharacters = [...between(0x100, 0x17f), ...'ȘșȚț'].filter((letter) => !baseCharacters.includes(letter)).join('');
 
-/** Hizalı rakam, kesir, Türkçe i ve harf aralığı kalır; kullanılmayan süs biçimleri atılır. */
-const features = ['kern', 'liga', 'ccmp', 'locl', 'mark', 'mkmk', 'tnum', 'pnum', 'frac', 'numr', 'dnom', 'case'];
+/** Harfin üstüne ve altına ayrı yazılan işaretler. */
+const marks = between(0x300, 0x36f);
+
+/** Bileşenlerin kullandıkları kalır: hizalı rakam, Türkçe i, harf aralığı, ayrı yazılan işaretler. Geri kalan her biçim telefona boşuna iner. */
+const features = ['kern', 'liga', 'ccmp', 'locl', 'mark', 'mkmk', 'tnum'];
 /** Telif ve lisans satırları dosyanın içinde kalır. */
 const licenceNames = [0, 13, 14];
 
@@ -37,15 +44,16 @@ export interface BuiltFont {
 }
 
 const present = (font: SfntFont, text: string): string => [...text].filter((letter) => font.codepoints.has(letter.codePointAt(0)!)).join('');
+/** Metnin fontta olmayan harfleri. */
+export const lackingCharacters = (font: SfntFont, text: string): string[] => [...text].filter((letter) => !font.codepoints.has(letter.codePointAt(0)!));
 
 export async function buildFont(face: FontFace, bytes: Uint8Array): Promise<BuiltFont> {
   const common = { keepFeatures: features, preserveNameIds: licenceNames, ...(face.axes && { variationAxes: face.axes }) } as const;
   // Değişken fontun ölçüsü ağırlıkla değişir: önce istenen ağırlık çıkarılır, ölçü ondan okunur.
   const all = readFont(bytes);
-  const latin = [...all.codepoints].filter((code) => code < 0x900 || (code >= 0x1e00 && code < 0xa000)).map((code) => String.fromCodePoint(code)).join('');
-  const native = await subsetFont(bytes, latin, { targetFormat: 'sfnt', ...common });
-  const source = face.axes ? readFont(native) : all;
   const [base, extended] = [present(all, baseCharacters), present(all, extendedCharacters)];
+  const native = await subsetFont(bytes, base + extended + present(all, marks), { targetFormat: 'sfnt', ...common });
+  const source = face.axes ? readFont(native) : all;
   const web = { targetFormat: 'woff2', ...common } as const;
   return { face, source, native, base: await subsetFont(bytes, base, web), extended: await subsetFont(bytes, extended, web), baseRange: unicodeRange(base), extendedRange: unicodeRange(extended) };
 }
@@ -157,6 +165,8 @@ function facesOf(paths: readonly string[], weights: readonly (400 | 700)[]): Giv
     const [found] = fonts.filter(({ font }) => font.weight === weight || (font.axes.has('wght') && weight >= font.axes.get('wght')![0] && weight <= font.axes.get('wght')![2]));
     if (!found) throw new Error(`${paths.map((path) => basename(path)).join(', ')}: ${weight} ağırlığı yok. ${weight === 400 ? 'Normal' : 'Kalın'} kesimi virgülle ekle.`);
     const { font, path } = found;
+    const lacking = lackingCharacters(font, neededCharacters);
+    if (lacking.length) throw new Error(`${basename(path)}: fontta şu harfler yok: ${lacking.join(' ')}. Metinler bu harflerde başka bir fonta geçer. Türkçe harfleri tam bir font ver.`);
     const family = font.about.family.trim();
     if (!family) throw new Error(`${basename(path)} ailesinin adını taşımıyor. fonts/fonts.json dosyasını elle yaz.`);
     // Genişlik gibi öbür eksenler tasarımcının varsayılan duruşunda sabitlenir.

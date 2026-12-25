@@ -14,12 +14,12 @@
       },
       "title": {
         "$value": [
-          "Fredoka",
-          "Fredoka Fallback",
+          "Gabarito",
+          "Gabarito Fallback",
           "system-ui",
           "sans-serif"
         ],
-        "$description": "Başlık: yuvarlak ve kalın"
+        "$description": "Başlık: geometrik ve kalın"
       }
     },
     "font-weight": {

@@ -149,7 +149,8 @@ async function drawAll(): Promise<void> {
     write(`character/still/${clip.name}.svg`, still);
     write(`character/still/${clip.name}.png`, await picture(still, SIZE, SIZE, 'png'));
   }
-  const standing = toStill(figure, clips[0]!, 'Fırıl stands and smiles.');
+  // Pozun adını bileşen okutur: çizimin içinde ikinci bir ad durmaz.
+  const standing = toStill(figure, clips[0]!, '').replace(' role="img"><title></title>', '>');
   write('character/pose/standing.svg', standing);
   write('character/pose/standing.webp', await picture(standing, 768, 768, 'webp'));
   const motions = Object.fromEntries(

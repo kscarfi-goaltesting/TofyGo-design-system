@@ -3,6 +3,7 @@ import { surfaceTones } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it } from 'vitest';
 import { rgbOf } from '../../test/color.ts';
+import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Card } from '../Card/Card.tsx';
@@ -27,6 +28,20 @@ describe('Surface', () => {
       { theme },
     );
     await expectNoAxeProblems(container);
+  });
+
+  it.skipIf(!canForceColors)('sistemin yüksek karşıtlık renklerinde kart gibi duran alanın sınırı çizgiyle görünür', async () => {
+    const { getByTestId } = await render(
+      <>
+        <Surface tone="notice" rounded testID="card">The train leaves at nine.</Surface>
+        <Surface tone="notice" testID="screen">The train leaves at nine.</Surface>
+      </>,
+    );
+    const lines = () => ['card', 'screen'].map((id) => getComputedStyle(getByTestId(id).element()).outlineStyle);
+    expect(lines()).toEqual(['none', 'none']);
+    await withForcedColors(async () => {
+      expect(lines()).toEqual(['solid', 'none']);
+    });
   });
 
   it('en yakın yüzey kazanır: koyu yüzeydeki açık yüzey açık temadadır', async () => {

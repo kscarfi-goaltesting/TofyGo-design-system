@@ -50,10 +50,12 @@ describe('ErrorSummary', () => {
     expect(queryByTestId('list')).toBeNull();
   });
 
-  it('dokunma satırı 48 px, basılı köşe kutunun köşesiyle eş merkezlidir', async () => {
+  it('dokunma satırı 48 px, komşusuna 8 px, basılı köşe kutunun köşesiyle eş merkezlidir', async () => {
     const { getByRole } = await render(<ErrorSummary errors={errors} onSelect={() => {}} />, adult);
-    const row = flat(getByRole('button', { name: /Pick a level/ }));
+    const button = getByRole('button', { name: /Pick a level/ });
+    const row = flat(button);
     expect(row.minHeight).toBe(size.touch);
+    expect(flat(button.parent!.parent!).gap).toBeGreaterThanOrEqual(8);
     expect(row.borderRadius).toBe(Math.max(0, errorSummary.radius - errorSummary.padding + errorSummary.bleed));
   });
 

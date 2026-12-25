@@ -35,6 +35,14 @@ describe('ScrollArea', () => {
     await expect.poll(() => edge('end').hasAttribute('data-visible')).toBe(false);
   });
 
+  it('odakta devam çizgisinin yerini halka alır', async () => {
+    const { container } = await render(<ScrollArea label="Word list">{lines(40)}</ScrollArea>);
+    const line = () => getComputedStyle(container.querySelector(`[data-at='end']`)!).opacity;
+    await expect.poll(line).toBe('1');
+    await userEvent.tab();
+    await expect.poll(line).toBe('0');
+  });
+
   it('yana kayan alan sayfayı taşırmaz', async () => {
     const { container } = await render(
       <ScrollArea label="Cities" orientation="horizontal">

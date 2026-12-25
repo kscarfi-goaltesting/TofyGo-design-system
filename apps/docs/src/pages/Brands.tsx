@@ -75,11 +75,11 @@ export function BrandsPage() {
     <Page
       hero={
         <Hero compact tone="calm" group="Temeller" title="Markalar">
-          <p>Bileşen kodu tektir. Marka klasörü değişince renk, yazı, köşe, maskot, ses ve titreşim değişir.</p>
+          <p>Bileşen kodu tektir. Marka klasörü değişince renk, yazı, köşe, maskot, ses ve titreşim değişir. Bir ekran seçin, üçünü de deneyin.</p>
         </Hero>
       }
     >
-      <Section id="yan-yana" title="Aynı ekran, üç marka" short="Yan yana" lead="Ekranı seçin. Üçü de canlıdır: basın, gezin, koyu temaya geçin.">
+      <Section id="yan-yana" title="Aynı ekran, üç marka" short="Yan yana">
         <Together />
       </Section>
       <Section id="klasor" title="Klasörde ne var" lead="Sayılar marka klasörlerinden okunur. Olmayan parça ekranda boşluk bırakmaz." panel>

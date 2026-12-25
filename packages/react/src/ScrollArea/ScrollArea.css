@@ -29,9 +29,8 @@
   --_side: clamp(0px, (100vw - 100%) / 2, var(--ds-list-item-bleed) + var(--_ring)); /* token-dışı: ekranın kenarında kalan yer */
 }
 
-/* Halka görünen yerin içindedir ve devam çizgisinin üstüne gelir. */
+/* Halka görünen yerin içindedir. */
 .ds-scroll-area__view:focus-visible {
-  z-index: 1;
   outline-offset: calc(-1 * var(--ds-line-width-focus));
 }
 
@@ -65,6 +64,11 @@
 
 .ds-scroll-area__edge:where([data-visible]) {
   opacity: 1;
+}
+
+/* Odakta çizginin yerini halka alır: düz çizginin uçları halkanın yuvarlak köşesinden taşardı. */
+:where(.ds-scroll-area__view:focus-visible) ~ .ds-scroll-area__edge {
+  opacity: 0;
 }
 
 .ds-scroll-area__edge:where([data-at='start']) { border-block-start-width: var(--ds-scroll-area-line); }

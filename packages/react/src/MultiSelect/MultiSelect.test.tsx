@@ -229,6 +229,27 @@ describe('MultiSelect', () => {
     await expect.element(page.getByRole('textbox', { name: 'Skills' })).toHaveValue('Reading, Writing');
   });
 
+  it('salt okunur alan tek satırda kontrol yüksekliğindedir; sığmayan seçim kesilmez, alt satıra iner', async () => {
+    const at = (value: string[]) => (
+      <div style={{ inlineSize: 200 }}>
+        {controlSizes.map((size) => (
+          <MultiSelect key={size} label={size} hideLabel size={size} options={options} readOnly value={value} />
+        ))}
+      </div>
+    );
+    const { container, update } = await render(at(['reading']), { audience: 'adult' });
+    const heights = () => [...container.querySelectorAll('.ds-field__box')].map((box) => box.getBoundingClientRect().height);
+    expect(heights()).toEqual([32, 40, 48, 56, 64]);
+    const before = heights();
+    await update(at(options.map((option) => option.value)));
+    heights().forEach((height, index) => expect(height).toBeGreaterThan(before[index]!));
+    for (const text of container.querySelectorAll('textarea')) {
+      expect(text.value).toBe('Reading, Listening, Speaking, Writing');
+      expect(text.scrollHeight).toBeLessThanOrEqual(text.clientHeight);
+      expect(text.scrollWidth).toBeLessThanOrEqual(text.clientWidth);
+    }
+  });
+
   it('formda her seçim adıyla gönderilir, form sıfırlanınca ilk seçime döner', async () => {
     const { container } = await render(
       <form>

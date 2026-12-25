@@ -81,6 +81,15 @@
   z-index: 2;
 }
 
+/* Dinle'ye basınca yalnızca Dinle iner. Kart da inseydi çocuk onu seçtiğini sanırdı. */
+.ds-word-card:where(:has(.ds-word-card__audio :is(:hover, :active))) {
+  transform: none;
+}
+
+.ds-word-card:where(:has(.ds-word-card__audio :is(:hover, :active)))::before {
+  opacity: 0;
+}
+
 @media (forced-colors: active) {
   .ds-word-card {
     border: var(--ds-line-width-control) solid CanvasText;

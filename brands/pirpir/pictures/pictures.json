@@ -5,7 +5,7 @@
       "nameTr": "Kahire",
       "country": "Egypt",
       "countryTr": "Mısır",
-      "alt": "A sunny row of houses in Cairo.",
+      "alt": "Sunny houses in Cairo.",
       "altTr": "Kahire: güneşli bir sokak.",
       "time": "noon",
       "ground": "welcome",
@@ -20,7 +20,7 @@
       "nameTr": "İstanbul",
       "country": "Türkiye",
       "countryTr": "Türkiye",
-      "alt": "A sunny row of houses in Istanbul.",
+      "alt": "Sunny houses in Istanbul.",
       "altTr": "İstanbul: güneşli bir sokak.",
       "time": "morning",
       "ground": "accent",
@@ -35,7 +35,7 @@
       "nameTr": "Lizbon",
       "country": "Portugal",
       "countryTr": "Portekiz",
-      "alt": "A sunny row of houses in Lisbon.",
+      "alt": "Sunny houses in Lisbon.",
       "altTr": "Lizbon: güneşli bir sokak.",
       "time": "morning",
       "ground": "accent",
@@ -50,7 +50,7 @@
       "nameTr": "Londra",
       "country": "United Kingdom",
       "countryTr": "Birleşik Krallık",
-      "alt": "A sunny row of houses in London.",
+      "alt": "Sunny houses in London.",
       "altTr": "Londra: güneşli bir sokak.",
       "time": "noon",
       "ground": "welcome",
@@ -65,7 +65,7 @@
       "nameTr": "New York",
       "country": "United States",
       "countryTr": "Amerika Birleşik Devletleri",
-      "alt": "A sunny row of houses in New York.",
+      "alt": "Sunny houses in New York.",
       "altTr": "New York: güneşli bir sokak.",
       "time": "afternoon",
       "ground": "record",
@@ -80,7 +80,7 @@
       "nameTr": "Rio de Janeiro",
       "country": "Brazil",
       "countryTr": "Brezilya",
-      "alt": "A sunny row of houses in Rio de Janeiro.",
+      "alt": "Sunny houses in Rio de Janeiro.",
       "altTr": "Rio de Janeiro: güneşli bir sokak.",
       "time": "afternoon",
       "ground": "record",
@@ -95,7 +95,7 @@
       "nameTr": "Seul",
       "country": "South Korea",
       "countryTr": "Güney Kore",
-      "alt": "A sunny row of houses in Seoul.",
+      "alt": "Sunny houses in Seoul.",
       "altTr": "Seul: güneşli bir sokak.",
       "time": "evening",
       "ground": "finale",
@@ -110,7 +110,7 @@
       "nameTr": "Tokyo",
       "country": "Japan",
       "countryTr": "Japonya",
-      "alt": "A sunny row of houses in Tokyo.",
+      "alt": "Sunny houses in Tokyo.",
       "altTr": "Tokyo: güneşli bir sokak.",
       "time": "evening",
       "ground": "finale",
@@ -135,35 +135,35 @@
   ],
   "scenes": {
     "cairo": {
-      "alt": "A sunny row of houses in Cairo.",
+      "alt": "Sunny houses in Cairo.",
       "altTr": "Kahire: güneşli bir sokak."
     },
     "istanbul": {
-      "alt": "A sunny row of houses in Istanbul.",
+      "alt": "Sunny houses in Istanbul.",
       "altTr": "İstanbul: güneşli bir sokak."
     },
     "lisbon": {
-      "alt": "A sunny row of houses in Lisbon.",
+      "alt": "Sunny houses in Lisbon.",
       "altTr": "Lizbon: güneşli bir sokak."
     },
     "london": {
-      "alt": "A sunny row of houses in London.",
+      "alt": "Sunny houses in London.",
       "altTr": "Londra: güneşli bir sokak."
     },
     "new-york": {
-      "alt": "A sunny row of houses in New York.",
+      "alt": "Sunny houses in New York.",
       "altTr": "New York: güneşli bir sokak."
     },
     "rio": {
-      "alt": "A sunny row of houses in Rio de Janeiro.",
+      "alt": "Sunny houses in Rio de Janeiro.",
       "altTr": "Rio de Janeiro: güneşli bir sokak."
     },
     "seoul": {
-      "alt": "A sunny row of houses in Seoul.",
+      "alt": "Sunny houses in Seoul.",
       "altTr": "Seul: güneşli bir sokak."
     },
     "tokyo": {
-      "alt": "A sunny row of houses in Tokyo.",
+      "alt": "Sunny houses in Tokyo.",
       "altTr": "Tokyo: güneşli bir sokak."
     }
   },

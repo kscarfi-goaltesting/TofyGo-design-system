@@ -33,11 +33,11 @@
   font: var(--ds-type-card-narrow);
 }
 
-/* Satırlar bitişiktir: her biri 48 px'ten alçak değildir, aralarındaki boşluk kendi paylarıdır. */
 .ds-error-summary__list {
   position: relative;
   display: flex;
   flex-direction: column;
+  gap: var(--ds-error-summary-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -74,7 +74,7 @@
   transform: none;
 }
 
-/* Halka satırın içindedir: kutunun kenarını ve alttaki satırı kesmez. */
+/* Halka satırın içindedir: kutunun kenarını kesmez. */
 .ds-error-summary__row:focus-visible {
   outline-offset: calc(-1 * var(--ds-line-width-focus));
 }

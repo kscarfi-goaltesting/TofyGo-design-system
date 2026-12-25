@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { branded } from '@ds/brand';
 import { Button, SegmentedControl } from '@ds/react';
 import { CheckCircleIcon, CopyIcon } from '@ds/icons';
+import { branded } from './branded.ts';
 import type { ExampleCode } from './data.ts';
 import { usePlatform } from './scope.tsx';
 import { useWide } from './wide.ts';

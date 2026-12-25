@@ -12,16 +12,16 @@
     "gap": {
       "$type": "dimension",
       "$value": "{space.xs}",
-      "$description": "Başlık ile liste, ikon ile yazı arası"
+      "$description": "Başlık ile liste, ikon ile yazı, iki satır arası: parmak komşu satıra basmaz"
     },
     "row-padding": {
       "$type": "dimension",
-      "$value": "{inner.sm}",
-      "$description": "Satırın üstü ve altı: iki satırın arası adla cümlesinin arasından geniştir"
+      "$value": "{inner.xs}",
+      "$description": "Satırın üstü ve altı"
     },
     "bleed": {
       "$type": "dimension",
-      "$value": "{inner.md}",
+      "$value": "{inner.sm}",
       "$description": "Basılı zemin yazının iki yanına bu kadar taşar"
     },
     "max-width": {

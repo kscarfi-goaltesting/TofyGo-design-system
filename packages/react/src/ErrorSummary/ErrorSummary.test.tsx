@@ -38,10 +38,11 @@ describe('ErrorSummary', () => {
     await expect.poll(() => container.querySelector('.ds-error-summary')).toBeNull();
   });
 
-  it('dokunma satırı 48 px, basılı köşe kutunun köşesiyle eş merkezlidir', async () => {
+  it('dokunma satırı 48 px, komşusuna 8 px, basılı köşe kutunun köşesiyle eş merkezlidir', async () => {
     const { container, getByRole } = await render(<ErrorSummary errors={errors} onSelect={() => {}} />, adult);
     const [box, row] = [container.querySelector('.ds-error-summary')!, getByRole('button', { name: 'Pick a level.' }).element()];
     expect(row.getBoundingClientRect().height).toBeGreaterThanOrEqual(48);
+    expect(row.getBoundingClientRect().top - getByRole('button', { name: 'Class name Write a name.' }).element().getBoundingClientRect().bottom).toBeGreaterThanOrEqual(8);
     const outside = row.getBoundingClientRect().left - box.getBoundingClientRect().left;
     const [big, small] = [box, row].map((element) => parseFloat(getComputedStyle(element).borderTopLeftRadius)) as [number, number];
     expect(small).toBeCloseTo(Math.max(0, big - outside), 0);

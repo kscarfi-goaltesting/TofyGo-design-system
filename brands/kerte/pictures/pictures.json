@@ -5,7 +5,7 @@
       "nameTr": "Kahire",
       "country": "Egypt",
       "countryTr": "Mısır",
-      "alt": "Cairo: a row of buildings by the street.",
+      "alt": "Cairo: buildings by the street.",
       "altTr": "Kahire: cadde boyunca yapılar.",
       "time": "noon",
       "ground": "welcome",
@@ -20,7 +20,7 @@
       "nameTr": "İstanbul",
       "country": "Türkiye",
       "countryTr": "Türkiye",
-      "alt": "Istanbul: a row of buildings by the street.",
+      "alt": "Istanbul: buildings by the street.",
       "altTr": "İstanbul: cadde boyunca yapılar.",
       "time": "morning",
       "ground": "accent",
@@ -35,7 +35,7 @@
       "nameTr": "Lizbon",
       "country": "Portugal",
       "countryTr": "Portekiz",
-      "alt": "Lisbon: a row of buildings by the street.",
+      "alt": "Lisbon: buildings by the street.",
       "altTr": "Lizbon: cadde boyunca yapılar.",
       "time": "morning",
       "ground": "accent",
@@ -50,7 +50,7 @@
       "nameTr": "Londra",
       "country": "United Kingdom",
       "countryTr": "Birleşik Krallık",
-      "alt": "London: a row of buildings by the street.",
+      "alt": "London: buildings by the street.",
       "altTr": "Londra: cadde boyunca yapılar.",
       "time": "noon",
       "ground": "welcome",
@@ -65,7 +65,7 @@
       "nameTr": "New York",
       "country": "United States",
       "countryTr": "Amerika Birleşik Devletleri",
-      "alt": "New York: a row of buildings by the street.",
+      "alt": "New York: buildings by the street.",
       "altTr": "New York: cadde boyunca yapılar.",
       "time": "afternoon",
       "ground": "record",
@@ -80,7 +80,7 @@
       "nameTr": "Rio de Janeiro",
       "country": "Brazil",
       "countryTr": "Brezilya",
-      "alt": "Rio de Janeiro: a row of buildings by the street.",
+      "alt": "Rio de Janeiro: buildings by the street.",
       "altTr": "Rio de Janeiro: cadde boyunca yapılar.",
       "time": "afternoon",
       "ground": "record",
@@ -95,7 +95,7 @@
       "nameTr": "Seul",
       "country": "South Korea",
       "countryTr": "Güney Kore",
-      "alt": "Seoul: a row of buildings by the street.",
+      "alt": "Seoul: buildings by the street.",
       "altTr": "Seul: cadde boyunca yapılar.",
       "time": "evening",
       "ground": "finale",
@@ -110,7 +110,7 @@
       "nameTr": "Tokyo",
       "country": "Japan",
       "countryTr": "Japonya",
-      "alt": "Tokyo: a row of buildings by the street.",
+      "alt": "Tokyo: buildings by the street.",
       "altTr": "Tokyo: cadde boyunca yapılar.",
       "time": "evening",
       "ground": "finale",
@@ -135,35 +135,35 @@
   ],
   "scenes": {
     "cairo": {
-      "alt": "Cairo: a row of buildings by the street.",
+      "alt": "Cairo: buildings by the street.",
       "altTr": "Kahire: cadde boyunca yapılar."
     },
     "istanbul": {
-      "alt": "Istanbul: a row of buildings by the street.",
+      "alt": "Istanbul: buildings by the street.",
       "altTr": "İstanbul: cadde boyunca yapılar."
     },
     "lisbon": {
-      "alt": "Lisbon: a row of buildings by the street.",
+      "alt": "Lisbon: buildings by the street.",
       "altTr": "Lizbon: cadde boyunca yapılar."
     },
     "london": {
-      "alt": "London: a row of buildings by the street.",
+      "alt": "London: buildings by the street.",
       "altTr": "Londra: cadde boyunca yapılar."
     },
     "new-york": {
-      "alt": "New York: a row of buildings by the street.",
+      "alt": "New York: buildings by the street.",
       "altTr": "New York: cadde boyunca yapılar."
     },
     "rio": {
-      "alt": "Rio de Janeiro: a row of buildings by the street.",
+      "alt": "Rio de Janeiro: buildings by the street.",
       "altTr": "Rio de Janeiro: cadde boyunca yapılar."
     },
     "seoul": {
-      "alt": "Seoul: a row of buildings by the street.",
+      "alt": "Seoul: buildings by the street.",
       "altTr": "Seul: cadde boyunca yapılar."
     },
     "tokyo": {
-      "alt": "Tokyo: a row of buildings by the street.",
+      "alt": "Tokyo: buildings by the street.",
       "altTr": "Tokyo: cadde boyunca yapılar."
     }
   },

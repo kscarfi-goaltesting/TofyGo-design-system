@@ -92,16 +92,15 @@ describe('ListItem', () => {
   ])('ikonun yanına %s kelime bölünmez: sığmazsa yazı ikonun altına iner', async (_, fontScale) => {
     jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
     const { getByRole } = await render(<ListItem title="Değerlendirmeler" icon={ListenIcon} onPress={noop} />);
-    const row = () => StyleSheet.flatten(getByRole('button').props.style as ViewStyle);
+    const styleOf = (host: Host) => StyleSheet.flatten(host.props.style) as ViewStyle;
     const main = () => getByRole('button').children.at(-1) as Host;
     // Yerleşmemiş satırın eni sıfırdır, dar sayılmaz.
     for (const width of [0, 280]) await fireEvent(main(), 'layout', { nativeEvent: { layout: { width } } });
-    if (fontScale === 1) return expect(row().flexWrap).toBeUndefined();
-    expect(row().flexWrap).toBe('wrap');
+    if (fontScale === 1) return expect(styleOf(getByRole('button')).flexWrap).toBeUndefined();
+    expect(styleOf(getByRole('button')).flexWrap).toBe('wrap');
     // Yoga'nın karşılaştırdığı en, kelimenin ve okun enidir; satırdan geniş olamaz.
-    const style = StyleSheet.flatten(main().props.style as ViewStyle);
-    expect(style).toMatchObject({ flexShrink: 0, maxWidth: '100%' });
-    expect(style.width).toBeGreaterThan(280);
+    expect(styleOf(main())).toMatchObject({ flexShrink: 0, maxWidth: '100%' });
+    expect(styleOf(main()).width).toBeGreaterThan(280);
   });
 
   it('basılan satır en az 48 px yüksek: aralıksız dizide de komşuya basılmaz', async () => {

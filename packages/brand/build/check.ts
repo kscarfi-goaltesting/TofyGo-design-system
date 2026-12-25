@@ -6,8 +6,10 @@ import { characterMotionNames, characterPlaces, silentMoments, soundNames } from
 import { appIcons, familiesOf } from './art.ts';
 import { draftMark } from './city.ts';
 import { beatTolerance, checkHaptics } from './feel.ts';
+import { europeanCharacters, lackingCharacters, neededCharacters } from './fonts.ts';
 import { brandIds, readBrand, root, type Brand } from './read.ts';
 import { fits, shapes } from './schema.ts';
+import { readFont } from './sfnt.ts';
 import { settleTouchOf, strikesOf } from './strike.ts';
 
 export interface Problem {
@@ -58,7 +60,7 @@ export function checkBrand(id: string, brand: Brand = readBrand(id)): Problem[] 
   const note = say('note');
   identity(brand, error);
   tokens(brand, error);
-  fonts(brand, error);
+  fonts(brand, error, note);
   logo(brand, error, note);
   pictures(brand, error, note);
   emblem(brand, error, note);
@@ -132,7 +134,7 @@ function corners(json: Json, error: Say): void {
 /** Token'ların değil dosyaların okuduğu değerler: dört eğri ikon hareketlerine, karakterin ve çizimlerin rengi denetime girer. */
 const brandOnly = /^ref\.(easing|character|drawing)\b/;
 
-function fonts(brand: Brand, error: Say): void {
+function fonts(brand: Brand, error: Say, note: Say): void {
   const { faces, licence } = brand.fonts;
   if (!faces.length) return error('fonts/fonts.json → faces', 'yazı yüzlerini yaz: dosya adı, aile, ağırlık. En az biri normal (400), biri kalın (700).');
   if (faces.map((face, index) => fits(face, shapes.face, `fonts/fonts.json → faces[${index}].`, error)).includes(false)) return;
@@ -145,6 +147,12 @@ function fonts(brand: Brand, error: Say): void {
   }
   const unmade = faces.filter(({ file }) => !brand.has('fonts', `${file}.woff2`) || !brand.has('fonts', `${file}.ttf`)).map(({ file }) => file);
   if (unmade.length || !brand.has('fonts/fonts.css')) error('fonts/', `web ve telefon dosyası yok: ${(unmade.length ? unmade : ['fonts.css']).join(', ')}. Özgün fontu fonts.json içindeki \`source\` ile göster, sonra: pnpm marka:font ${brand.id}`);
+  for (const { file } of faces.filter((face) => brand.has('fonts', `${face.file}.ttf`))) {
+    const font = readFont(readFileSync(brand.path('fonts', `${file}.ttf`)));
+    const [lacking, others] = [lackingCharacters(font, neededCharacters), lackingCharacters(font, europeanCharacters)];
+    if (lacking.length) error(`fonts/${file}.ttf`, `fontta şu harfler yok: ${lacking.join(' ')}. Metinler bu harflerde başka bir fonta geçer. Türkçe harfleri tam bir font seç: pnpm marka:font ${brand.id}`);
+    else if (others.length) note(`fonts/${file}.ttf`, `Lehçe, Çekçe, Rumence gibi dillerin ${others.length} harfi yok: ${others.slice(0, 8).join(' ')}. Bu dillerdeki bir ad başka bir fontla yazılır.`);
+  }
   if (!licence?.trim()) error('fonts/fonts.json → licence', 'fontların lisansını yaz.');
   if (!brand.has('LICENSE-THIRD-PARTY.md')) error('LICENSE-THIRD-PARTY.md', 'fontların ve alınan çizimlerin lisans metinleri burada durur.');
 }

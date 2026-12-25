@@ -1,13 +1,9 @@
 import * as own from '../generated/index.js';
-import { brandedWith } from './branded.ts';
 import type { Brand, Character, EmblemShape, EmblemWindow, LetterShape, LogoShape, Segment } from './types.ts';
 
 export type { Brand, Character, EmblemShape, EmblemWindow, LetterShape, LogoShape, Segment } from './types.ts';
 
 export const brand = own.brand as Brand;
-
-/** Koddaki tarafsız adları yayımlanan paketteki adlarla yazar. Belge ve araçlar içindir, bileşen kullanmaz. */
-export const branded = /* @__PURE__ */ brandedWith(brand);
 
 /** İmza biçim. Amblemi olmayan markada dört parçalı yalın bir işarettir (`own: false`). */
 export const emblemShape = own.emblem as EmblemShape;

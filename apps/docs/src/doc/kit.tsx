@@ -1,7 +1,7 @@
-import { branded } from '@ds/brand';
 import { useState, type ReactNode } from 'react';
 import { CheckCircleIcon } from '@ds/icons';
 import { Icon } from '@ds/react';
+import { branded } from './branded.ts';
 import type { RuleExamples } from '../doc.ts';
 import { Rules } from './page.tsx';
 

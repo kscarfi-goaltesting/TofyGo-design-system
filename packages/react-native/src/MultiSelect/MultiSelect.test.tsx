@@ -92,7 +92,7 @@ describe('MultiSelect', () => {
   });
 
   it('kapalıyken ve seçeneği yokken açılmaz; salt okunurken seçimlerin hepsi yazar', async () => {
-    const { getByRole, queryByRole, update } = await render(pick({ disabled: true, defaultValue: ['reading'] }));
+    const { getByRole, getByText, queryByRole, update } = await render(pick({ disabled: true, defaultValue: ['reading'] }));
     expect(getByRole('combobox')).toBeDisabled();
     await user.press(getByRole('combobox'));
     expect(queryByRole('checkbox', hidden)).toBeNull();
@@ -100,6 +100,8 @@ describe('MultiSelect', () => {
     expect(getByRole('combobox')).toBeDisabled();
     await update(pick({ readOnly: true, value: ['reading', 'writing'] }));
     expect(getByRole('combobox')).toHaveAccessibilityValue({ text: 'Reading, Writing' });
+    // Liste açılmadığı için sığmayan seçim kesilmez, alt satıra iner.
+    expect(getByText('Reading, Writing').props['numberOfLines']).toBeUndefined();
   });
 
   it('ref ve testID alandadır; Türkçede metinler çevrilidir', async () => {

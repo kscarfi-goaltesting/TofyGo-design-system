@@ -97,6 +97,7 @@
 @import './Logo/Logo.css';
 @import './MatchPair/MatchPair.css';
 @import './MemoryTile/MemoryTile.css';
+@import './MultiSelect/MultiSelect.css';
 @import './NavigationBar/NavigationBar.css';
 @import './NumberInput/NumberInput.css';
 @import './NumberPad/NumberPad.css';

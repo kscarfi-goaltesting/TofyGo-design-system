@@ -75,5 +75,6 @@
 
   .ds-card:where([data-disabled]) {
     border-color: GrayText;
+    color: GrayText;
   }
 }

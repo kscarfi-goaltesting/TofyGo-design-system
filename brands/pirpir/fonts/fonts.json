@@ -2,13 +2,12 @@
   "$description": "Yazı yüzleri. `source` özgün dosyayı gösterir (fonts/ klasörüne göre), `axes` değişken fontta sabitlenen eksendir.",
   "faces": [
     {
-      "file": "Fredoka-Bold",
-      "family": "Fredoka",
+      "file": "Gabarito-Bold",
+      "family": "Gabarito",
       "weight": 700,
-      "source": "source/Fredoka.ttf",
+      "source": "source/Gabarito.ttf",
       "axes": {
-        "wght": 700,
-        "wdth": 100
+        "wght": 800
       }
     },
     {
@@ -30,5 +29,5 @@
       }
     }
   ],
-  "licence": "SIL Open Font License 1.1. Metinler LICENSE-THIRD-PARTY.md içinde."
+  "licence": "Gabarito: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL\nNunito: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL"
 }

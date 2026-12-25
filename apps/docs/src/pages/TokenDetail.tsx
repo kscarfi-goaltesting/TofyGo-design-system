@@ -1,5 +1,5 @@
 import { useMemo, type Ref } from 'react';
-import { branded } from '@ds/brand';
+import { branded } from '../doc/branded.ts';
 import { ValueNow } from '../doc/chain.tsx';
 import { Graph, groupId, order, type Node } from '../doc/graph.ts';
 import { CopyTile } from '../doc/kit.tsx';
