@@ -13,16 +13,25 @@
         "$value": "{inner.xs}"
       },
       "sm": {
-        "$value": "{inner.sm}"
+        "$value": "{inner.sm}",
+        "$extensions": {
+          "ds.platform": "native"
+        }
       },
       "md": {
         "$value": "{inner.sm}"
       },
       "lg": {
-        "$value": "{inner.sm}"
+        "$value": "{inner.sm}",
+        "$extensions": {
+          "ds.platform": "native"
+        }
       },
       "xl": {
-        "$value": "{inner.sm}"
+        "$value": "{inner.sm}",
+        "$extensions": {
+          "ds.platform": "native"
+        }
       }
     }
   }

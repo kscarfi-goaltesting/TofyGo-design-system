@@ -11,11 +11,14 @@ const devices = ['web', 'ios', 'android'] as const;
 type Beats = [number, unknown][];
 interface Generated extends Record<(typeof devices)[number], Record<string, Beats>> {
   feelOf: Record<string, string>;
-  sounds: Record<string, { files: string[] }>;
+  sounds: Record<string, { files?: string[] }>;
 }
 
 const temp = mkdtempSync(join(tmpdir(), 'ds-reach-'));
 after(() => rmSync(temp, { recursive: true, force: true }));
+
+/** Dosyası anın adını taşıyan ses adını yazmaz. */
+const filesOf = (moment: string, own: { files?: string[] }) => own.files ?? [moment];
 
 /** Uygulamaya giden dosyalardan, her anın bir cihazda ne duyurduğu ve ne hissettirdiği. */
 async function heard(brand: Brand) {
@@ -24,8 +27,8 @@ async function heard(brand: Brand) {
   const bytes = (path: string) => Buffer.from(files.get(path) as Uint8Array).toString('base64');
   const feel = Object.fromEntries(devices.map((device) => [device, new Map(Object.entries(code.feelOf).map(([moment, name]) => [moment, JSON.stringify(code[device][name])]))]));
   const sound = {
-    web: new Map(Object.entries(code.sounds).map(([moment, own]) => [moment, own.files.map((file) => files.get(`data/sound/${file}.js`)).join()])),
-    native: new Map(Object.entries(code.sounds).map(([moment, own]) => [moment, own.files.map((file) => bytes(`assets/sound/${file}.m4a`)).join()])),
+    web: new Map(Object.entries(code.sounds).map(([moment, own]) => [moment, filesOf(moment, own).map((file) => files.get(`data/sound/${file}.js`)).join()])),
+    native: new Map(Object.entries(code.sounds).map(([moment, own]) => [moment, filesOf(moment, own).map((file) => bytes(`assets/sound/${file}.m4a`)).join()])),
   };
   return { feel, sound };
 }

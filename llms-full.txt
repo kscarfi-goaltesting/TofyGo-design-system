@@ -20916,7 +20916,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
 - motion.close: 180 ms lift. CSS var(--tg-motion-close), native t.motion.close. Panel kapanır
 - motion.emblem-lift: 120 ms lift. CSS var(--tg-motion-emblem-lift), native t.motion.emblemLift. Amblemin parçası basmadan önce kalkar
 - motion.emblem-press: 80 ms press, 120 ms sonra. CSS var(--tg-motion-emblem-press), native t.motion.emblemPress. Amblemin parçası basar. Kalkışın ardından başlar
-- motion.emblem-settle: 140 ms settle, 200 ms sonra. CSS var(--tg-motion-emblem-settle), native t.motion.emblemSettle. settle alt sınırının tek istisnası (karar 0011)
+- motion.emblem-settle: 140 ms settle, 200 ms sonra. not in CSS, native t.motion.emblemSettle. settle alt sınırının tek istisnası (karar 0011)
 - motion.enter: 3000 ms flow. CSS var(--tg-motion-enter), native t.motion.enter. Parmağın içinden şehre girilir
 - motion.fade: 150 ms lift. CSS var(--tg-motion-fade), native t.motion.fade. Belirme, görsel yüklenmesi
 - motion.flip: 360 ms flow. CSS var(--tg-motion-flip), native t.motion.flip. Kelime kartı döner

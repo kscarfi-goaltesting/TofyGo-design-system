@@ -30,7 +30,10 @@
     "bar": {
       "height": {
         "$type": "dimension",
-        "$value": "{size.touch}"
+        "$value": "{size.touch}",
+        "$extensions": {
+          "ds.platform": "native"
+        }
       },
       "padding": {
         "$type": "dimension",

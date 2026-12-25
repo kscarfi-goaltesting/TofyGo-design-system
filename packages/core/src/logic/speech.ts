@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { systemClock, type Clock, type TimerHandle } from './clock.ts';
 import { useMoment } from './effects.ts';
-import { createStore, useLatest, useMachine, type MachineSpec, type Store } from './machine.ts';
+import { useLatest, useMachine, type MachineSpec } from './machine.ts';
+import { createStore, type Store } from './store.ts';
 import { ratioOf } from './number.ts';
 import { soundGate, type SoundGate } from './sound-gate.ts';
 import { timing } from './timing.ts';

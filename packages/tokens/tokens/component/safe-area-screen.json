@@ -25,7 +25,10 @@
     "room": {
       "$type": "dimension",
       "$value": "{ref.size.12}",
-      "$description": "Kendi kayan kutunun kenarında odak halkasına ve satırın basılı tonuna kalan yer"
+      "$description": "Kendi kayan kutunun kenarında odak halkasına ve satırın basılı tonuna kalan yer",
+      "$extensions": {
+        "ds.platform": "native"
+      }
     }
   }
 }

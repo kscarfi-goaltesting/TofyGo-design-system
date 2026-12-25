@@ -31,5 +31,3 @@ export const beatHold = 50;
 
 /** Yalnızca reklam ve videoda çalan sesler. Önceden yüklenmez, istenince iner. */
 export const rare: readonly MomentName[] = ['signature', 'signature-short'];
-/** "Dene" butonunun örnekleri. Markanın açılış sesi yoksa doğru cevabınki çalar. */
-export const samples = { effects: ['app-open', 'correct'], haptics: ['correct', 'press'] } as const satisfies Record<string, readonly MomentName[]>;

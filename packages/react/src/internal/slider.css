@@ -200,7 +200,7 @@
   pointer-events: none;
 }
 
-.ds-slider__input:is(:focus-visible, :focus[data-keys]) + .ds-slider__rail > .ds-slider__thumb {
+.ds-slider__input:is(:focus-visible:not([data-by='hand']), :focus[data-by='keys']) + .ds-slider__rail > .ds-slider__thumb {
   outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
   outline-offset: var(--ds-offset-focus);
 }

@@ -107,4 +107,4 @@ export const silentMoments = ['step', 'hold', 'listen', 'danger'] as const satis
 
 /** Sesi olabilecek anlar: markanın ses listesinin anahtarları. */
 export type SoundName = Exclude<MomentName, (typeof silentMoments)[number]>;
-export const soundNames = momentNames.filter((name): name is SoundName => !(silentMoments as readonly string[]).includes(name));
+export const soundNames = /* @__PURE__ */ momentNames.filter((name): name is SoundName => !(silentMoments as readonly string[]).includes(name));

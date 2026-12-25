@@ -2,10 +2,11 @@
 //   node tour/report.ts KLASÖR ÖNCEKİ
 // Klasörde `android/`, `android-dar/` ve `ios/` görüntüleri ile `sonuc-*.json` dosyaları hazır durur.
 // ÖNCEKİ, görüntü dalının eski hâlidir: bu çalışmada gezilmeyen telefon orada nasılsa öyle kalır.
-import { appendFileSync, cpSync, existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, globSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium, type Browser } from 'playwright';
+import { webp } from '../../../scripts/lib/browser.ts';
 import type { Hello } from './protocol.ts';
 import { known, type Result } from './known.ts';
 import type { Node } from './tree.ts';
@@ -101,8 +102,9 @@ const fileName = (text: string) => text.toLocaleLowerCase('tr').replace(/ı/g, '
 const escape = (text: string) => text.replace(/[&<]/g, (sign) => (sign === '&' ? '&amp;' : '&lt;'));
 async function collage(browser: Browser, name: string, width: number, shown: readonly Result[]) {
   const cells = shown.map(({ platform, id, theme, result }) => {
-    const file = join(folder, platform, `${id}-${theme}.png`);
-    const picture = existsSync(file) ? `<img src="${pathToFileURL(file)}">` : '<p>görüntü yok</p>';
+    // Bu çalışmanın görüntüsü PNG'dir, daldan gelen eskisi WebP.
+    const file = ['png', 'webp'].map((type) => join(folder, platform, `${id}-${theme}.${type}`)).find(existsSync);
+    const picture = file ? `<img src="${pathToFileURL(file)}">` : '<p>görüntü yok</p>';
     return `<figure><figcaption>${escape(id)}${theme === 'dark' ? ' (koyu)' : ''}${result === 'drawn' ? '' : ` [${result}]`}</figcaption>${picture}</figure>`;
   });
   const html = `<!doctype html><meta charset="utf-8"><style>
@@ -114,7 +116,7 @@ async function collage(browser: Browser, name: string, width: number, shown: rea
   const source = join(folder, 'kolaj.html');
   writeFileSync(source, html);
   await page.goto(pathToFileURL(source).href, { waitUntil: 'load' });
-  await page.screenshot({ path: join(folder, 'kolaj', `${name}.jpg`), type: 'jpeg', quality: 82, fullPage: true });
+  await page.screenshot({ path: join(folder, 'kolaj', `${name}.jpg`), type: 'jpeg', quality: 70, fullPage: true });
   await page.close();
   rmSync(source);
 }
@@ -132,4 +134,22 @@ for (const platform of Object.keys(report.summary)) {
     if (rest.length) await collage(browser, name, 248, rest);
   }
 }
+/** Depoyu kopyalayan herkes bu dalı da indirir: görüntüler küçülerek girer. WebP'nin alamayacağı kadar uzun olan PNG kalır. */
+const tallest = 16_383;
+const page = await browser.newPage();
+const pictures = globSync(Object.keys(places).map((platform) => `${platform}/*.png`), { cwd: folder }).map((name) => join(folder, name));
+const weight = (paths: readonly string[]) => paths.reduce((total, path) => total + statSync(path).size, 0) / 1e6;
+const before = weight(pictures);
+const stored = [];
+for (const file of pictures) {
+  const png = readFileSync(file);
+  const fits = png.readUInt32BE(20) <= tallest;
+  const next = fits ? file.replace(/png$/, 'webp') : file;
+  if (fits) {
+    writeFileSync(next, await webp(page, png, 0.82));
+    rmSync(file);
+  }
+  stored.push(next);
+}
+console.log(`${pictures.length} görüntü küçüldü: ${before.toFixed(1)} → ${weight(stored).toFixed(1)} MB`);
 await browser.close();

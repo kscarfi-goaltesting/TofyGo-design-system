@@ -25,6 +25,8 @@ const { values: options, positionals: wanted } = parseArgs({
 });
 const base = await previewOf(options.native ?? false, options.base);
 const platform = options.native ? 'native' : 'web';
+/** Öbür markaların önizlemesi. Markanın vermediği parçayı çizen bileşen (karakter, ses) orada bilerek hiçbir şey çizmez; varsayılan marka hepsini verir. */
+const otherBrand = base.includes('/marka/');
 
 /** Kapalı duran katman: açmadan bakılırsa deneme yalnızca butonu görür. */
 const openers: Record<string, 'press' | 'right' | 'hover' | 'field'> = {
@@ -276,6 +278,11 @@ const trials: Record<string, { says: string; run: Trial }> = {
       }, [shown.story, platform === 'web'] as const);
       const broken = await openLayer(page, shown);
       if (broken) return [broken];
+      const blank = await page.evaluate(() => {
+        const root = document.querySelector<HTMLElement>('#storybook-root')!;
+        return !root.innerText.trim() && !root.querySelector('svg:not(.ds-hidden), img, canvas, button, input');
+      });
+      if (otherBrand && blank) return [];
       return page.evaluate((web) => {
         const own = (window as unknown as { __ref?: unknown }).__ref;
         const named = document.querySelector('[data-testid="deneme"]');

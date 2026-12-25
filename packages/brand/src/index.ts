@@ -17,10 +17,10 @@ export const hasCharacter: boolean = own.character !== null;
 
 export const logoShape = own.logo as LogoShape;
 
-/** Logonun harfleri, soldan sağa. Derleme her harfi `M` ile, içindeki deliği `m` ile başlatır. */
-export const logoGlyphs: readonly { readonly part: 'first' | 'second'; readonly d: string }[] = (['first', 'second'] as const).flatMap((part) =>
-  (logoShape.letters[part]?.match(/M[^M]*/g) ?? []).map((d) => ({ part, d })),
-);
+const glyphsOf = (logo: LogoShape) => (['first', 'second'] as const).flatMap((part) => (logo.letters[part]?.match(/M[^M]*/g) ?? []).map((d) => ({ part, d })));
+
+/** Logonun harfleri, soldan sağa. Derleme her harfi `M` ile, içindeki deliği `m` ile başlatır. İşaretli çağrı: logoyu çizmeyen uygulamaya logonun yolu girmez. */
+export const logoGlyphs: readonly { readonly part: 'first' | 'second'; readonly d: string }[] = /* @__PURE__ */ glyphsOf(logoShape);
 
 /** Yerine oturan parça hedefine sürenin neresinde değer (0-1)? Vuruş anı bununla hesaplanır: ses o karede duyulur. */
 export const settleTouch = own.settleTouch as number;

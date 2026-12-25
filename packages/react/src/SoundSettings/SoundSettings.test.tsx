@@ -157,7 +157,8 @@ describe('SoundSettings', () => {
     }
   });
 
-  it('klavye gözün gördüğü sırayla gezer: geniş kapta önce buton, dar kapta önce anahtar', async () => {
+  // Safari ve Firefox `reading-flow`u tanımaz: orada kaynaktaki sıra kalır.
+  it.skipIf(!CSS.supports('reading-flow', 'grid-rows'))('klavye gözün gördüğü sırayla gezer: geniş kapta önce buton, dar kapta önce anahtar', async () => {
     for (const width of [600, 320]) {
       const { getByRole, unmount } = await render(within(width, storeOf()));
       const button = getByRole('button', { name: 'Try: Sound effects' });

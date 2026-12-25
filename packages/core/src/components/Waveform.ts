@@ -1,4 +1,4 @@
-import type { Store } from '../logic/machine.ts';
+import type { Store } from '../logic/store.ts';
 import type { CommonProps } from './shared.ts';
 
 export const waveformSizes = ['md', 'lg'] as const;

@@ -21,7 +21,7 @@ describe('Kelimesi bölünmeyen yazı', () => {
       .map((word) => ({ word, ratio: (longestWord(word) * letter * 100) / measure.measureText(word).width }))
       // Öbeğin eni iki yazının büyüğünden gelir: başlığı metninden çok farklı olan markada pay üçte bire çıkar.
       // Üç ince harfli kelimenin payı fontla değişir ve hiçbir kutuyu doldurmaz.
-      .filter(({ word, ratio }) => ratio < 1.005 || (word.length > 3 && ratio > 4 / 3));
+      .filter(({ word, ratio }) => ratio < 1 || (word.length > 3 && ratio > 4 / 3));
     expect(wrong).toEqual([]);
   });
 

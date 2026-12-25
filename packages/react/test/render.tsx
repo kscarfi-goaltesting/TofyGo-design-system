@@ -21,6 +21,10 @@ async function takeKeyboard() {
   if (!holds()) throw new Error('Testin sayfası klavyeyi alamadı: Tab dıştaki sayfaya gider.');
 }
 
+let fonts: Promise<unknown> | undefined;
+/** Markanın yazı tipleri ilk çizimden önce iner: yavaş makinede ölçüler yedek yazı tipiyle alınmaz. */
+const loadFonts = () => (fonts ??= Promise.all([...document.fonts].map((face) => face.load())));
+
 /** Bileşeni sağlayıcının içinde çizer. İstenen anlar `play` içinde toplanır; hiçbiri çalmaz, süre 0 döner. Yarıda kesilen an `stop` ister. */
 export async function render(ui: ReactNode, provider: Omit<AppProviderProps, 'children'> = {}) {
   const play = vi.fn((_moment: MomentName) => 0);
@@ -31,6 +35,7 @@ export async function render(ui: ReactNode, provider: Omit<AppProviderProps, 'ch
       {children}
     </AppProvider>
   );
+  await loadFonts();
   const screen = await renderPlain(wrap(ui));
   await takeKeyboard();
   return { ...screen, play, stop, update: (next: ReactNode) => screen.rerender(wrap(next)) };

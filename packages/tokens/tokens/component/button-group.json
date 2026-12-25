@@ -24,10 +24,16 @@
         "$value": "{offset.touch}"
       },
       "lg": {
-        "$value": "{offset.touch}"
+        "$value": "{offset.touch}",
+        "$extensions": {
+          "ds.platform": "native"
+        }
       },
       "xl": {
-        "$value": "{offset.touch}"
+        "$value": "{offset.touch}",
+        "$extensions": {
+          "ds.platform": "native"
+        }
       }
     }
   }

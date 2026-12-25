@@ -41,10 +41,13 @@ interface Grab {
  * Slider ve RangeSlider'ın şeridi. Klavye, form ve ekran okuyucu görünmeyen gerçek `input type="range"` ile çalışır;
  * sürükleme burada yapılır: topuz parmağı izler, bırakınca en yakın adıma oturur.
  */
-/** Parmağın ya da farenin verdiği odak: halka çizilmez, sayfa yerinden oynamaz. Ardından tuşa basılırsa halka gelir (`data-keys`). */
+/**
+ * Parmağın ya da farenin verdiği odak: halka çizilmez, sayfa yerinden oynamaz. Ardından tuşa basılırsa halka gelir.
+ * Kimin verdiği `data-by` ile yazılır: Safari tuştan sonra fareyle tutulan topuzu hâlâ klavyenin sanır.
+ */
 function focusByHand(input: HTMLInputElement | null | undefined): void {
   if (!input) return;
-  delete input.dataset.keys;
+  input.dataset.by = 'hand';
   input.focus({ preventScroll: true, focusVisible: false });
 }
 
@@ -240,11 +243,11 @@ function Thumb({ id, attach, name, form, label, value, text, limits: { min, max,
         onChange={(event) => onMove(event.target.valueAsNumber)}
         onKeyDown={(event) => {
           typing.current = true;
-          event.currentTarget.dataset.keys = '';
+          event.currentTarget.dataset.by = 'keys';
         }}
         onKeyUp={release}
         onBlur={(event) => {
-          delete event.currentTarget.dataset.keys;
+          delete event.currentTarget.dataset.by;
           release();
         }}
       />

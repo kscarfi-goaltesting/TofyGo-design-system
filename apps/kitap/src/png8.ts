@@ -25,6 +25,10 @@ function palette(counts: readonly (readonly [pixel: number, count: number])[], t
 /** Palet boyları. Küçüğünde sapma `enough` değerini aşarsa sıradaki denenir; resim gibi çok renkli görsel sonuncuya gider. */
 const sizes = [48, 64, 128, 255] as const;
 const enough = 0.15;
+/** Komşusundan bu kadar az ayrılan piksel komşusunun rengini alır (0-255): göz görmez, dosya küçülür. */
+const close = 3;
+/** Görselin bu kadarını kaplayan renk zemindir, hiç değişmez. */
+const wide = 1 / 50;
 
 const chunk = (type: string, data: Uint8Array): Buffer => {
   const out = Buffer.alloc(12 + data.length);
@@ -70,8 +74,21 @@ export function png8(pixels: Uint32Array, width: number, height: number, clear =
     }
     if (error < enough) break;
   }
-  const rows = Buffer.alloc((width + 1) * height);
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) rows[y * (width + 1) + 1 + x] = nearest.get(pixels[y * width + x]!)!;
+  const used = new Uint32Array(colors.length);
+  for (const [pixel, count] of counts) used[nearest.get(pixel)!]! += count;
+  const line = width + 1;
+  const rows = Buffer.alloc(line * height);
+  // Sıfır hem köşenin rengi hem satır başındaki imdir: ondan renk alınmaz.
+  const same = (from: number, index: number) => from > 0 && apart(colors[from]!, colors[index]!) <= 9 * close ** 2;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const at = y * line + 1 + x;
+      const index = nearest.get(pixels[y * width + x]!)!;
+      const [above, left] = [y ? rows[at - line]! : 0, rows[at - 1]!];
+      const ground = index === 0 || used[index]! > pixels.length * wide;
+      rows[at] = ground ? index : same(above, index) ? above : same(left, index) ? left : index;
+    }
+  }
   const head = Buffer.alloc(13);
   head.writeUInt32BE(width);
   head.writeUInt32BE(height, 4);

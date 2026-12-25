@@ -36,7 +36,9 @@ const timingOf = (animation: Animation) => animation.effect!.getComputedTiming()
 const endOf = (animation: Animation) => Number(timingOf(animation).endTime);
 
 /** Öğenin hareketleri hangi anda basar, hangi anda yerine varır? Çizilen boyundan ölçülür. */
-function measure(element: Element, animations: readonly Animation[]): Beats {
+function measure(element: Element, all: readonly Animation[]): Beats {
+  // Safari'de henüz başlamamış hareketin yeri boştur, boş yer geri yazılamaz.
+  const animations = all.filter(({ currentTime }) => currentTime !== null);
   const end = Math.max(...animations.map(endOf));
   if (!Number.isFinite(end)) return {};
   const held = animations.map((animation) => animation.currentTime);

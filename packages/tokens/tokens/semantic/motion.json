@@ -176,7 +176,10 @@
         "delay": "{ref.duration.200}",
         "timingFunction": "{ref.easing.settle}"
       },
-      "$description": "settle alt sınırının tek istisnası (karar 0011)"
+      "$description": "settle alt sınırının tek istisnası (karar 0011)",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "lift": {
       "$value": {

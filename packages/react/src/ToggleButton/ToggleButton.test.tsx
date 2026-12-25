@@ -105,7 +105,9 @@ describe('ToggleButton', () => {
     for (const size of controlSizes)
       for (const shape of ['rounded', 'pill']) {
         const [button, toggle] = [getByTestId(`b-${size}-${shape}`).element(), getByTestId(`t-${size}-${shape}`).element()];
-        expect([box(toggle).width, box(toggle).height]).toEqual([box(button).width, box(button).height]);
+        // Firefox aynı yazıyı iki yerde yüz binde bir piksel ayrı ölçer.
+        expect(box(toggle).width).toBeCloseTo(box(button).width, 2);
+        expect(box(toggle).height).toBeCloseTo(box(button).height, 2);
         expect(getComputedStyle(toggle).borderRadius).toBe(getComputedStyle(button).borderRadius);
         expect(touchSize(toggle).height).toBeGreaterThanOrEqual(48);
       }

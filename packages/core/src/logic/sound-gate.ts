@@ -1,4 +1,9 @@
-import { createStore, useStore, type Store } from './machine.ts';
+import { useStore } from './machine.ts';
+import { createStore, type Store } from './store.ts';
+
+/** Ayrı ayrı açılıp kapanan üç kanal. Öğretilen kelimenin sesi hiçbirine bağlı değildir. */
+export const soundChannels = ['effects', 'haptics', 'music'] as const;
+export type SoundChannel = (typeof soundChannels)[number];
 
 /** Kapıyı tutan ses: öğretilen kelime ya da çocuğun konuşması. İkisi de her efektten önce gelir. */
 export type SoundTurn = 'word' | 'recording';

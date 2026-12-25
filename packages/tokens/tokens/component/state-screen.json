@@ -26,6 +26,11 @@
       "$value": "{space.lg}",
       "$description": "Yazı ile buton arası"
     },
+    "action-gap-short": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Yatay telefonda yazı ile buton arası: iki satırlık açıklamada da buton ilk ekranda kalır"
+    },
     "action-width": {
       "$type": "dimension",
       "$description": "Butonun yeri. Dar kapta satırı doldurur, geniş kapta bu kadarla kalır",

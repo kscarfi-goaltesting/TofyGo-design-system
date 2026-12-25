@@ -53,7 +53,7 @@ function Body({ art, children, action, width = 'narrow' }: Pick<StateScreenProps
             <TokensContext value={short ? beside(t) : t}>{art}</TokensContext>
           </View>
         )}
-        <View style={[styles.side, { gap: token.actionGap }, short ? { flexBasis: t.size.content.narrow } : styles.wide, low && styles.grow]}>
+        <View style={[styles.side, { gap: short ? token.actionGapShort : token.actionGap }, short ? { flexBasis: t.size.content.narrow } : styles.wide, low && styles.grow]}>
           <View style={[styles.main, most, { gap: token.gap }]}>{children}</View>
           {action && <View style={[styles.action, { maxWidth: token.actionWidth }]}>{action}</View>}
         </View>

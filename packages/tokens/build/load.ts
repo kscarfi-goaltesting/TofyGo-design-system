@@ -20,7 +20,7 @@ export type ModeKey = `${ColorMode}|${Audience}`;
 const SIZES_EXTENSION = 'ds.default-size';
 /** Yazının sığacağı en küçük genişlik: CSS'e `rem` yazılır, okurun yazı boyuyla birlikte büyür. */
 const TEXT_EXTENSION = 'ds.with-text';
-/** CSS'e yazılmayan token: `"native"` grubun bileşeni yalnızca telefonda var, `"script"` değeri yalnızca kod okur. Web uygulaması kullanmadığı değeri indirmez. */
+/** CSS'e yazılmayan token: `"native"` değeri yalnızca telefonda kullanılır, `"script"` değeri yalnızca kod okur. Web uygulaması kullanmadığı değeri indirmez. */
 const PLATFORM_EXTENSION = 'ds.platform';
 
 export type TokenLayer = 'ref' | 'semantic' | 'component';
@@ -269,7 +269,7 @@ export async function loadTokens({ brand = defaultBrand, overrides = {}, writeRe
     const description = source?.$description as string | undefined;
     const withText = isObject(source?.$extensions) && source.$extensions[TEXT_EXTENSION] === true;
     if (withText && first.$type !== 'dimension') throw new TokenError(`"${id}": "${TEXT_EXTENSION}" yalnızca ölçüde kullanılır.`);
-    tokens.push({ id, type: first.$type, layer, ...(description ? { description } : {}), file, alias, values, dependsOn: byColor ? 'color' : byAudience ? 'audience' : 'none', ...(withText ? { withText } : {}), ...(nativeFiles.has(file) || (isObject(source?.$extensions) && source.$extensions[PLATFORM_EXTENSION] === 'script') ? { outOfCss: true } : {}) });
+    tokens.push({ id, type: first.$type, layer, ...(description ? { description } : {}), file, alias, values, dependsOn: byColor ? 'color' : byAudience ? 'audience' : 'none', ...(withText ? { withText } : {}), ...(nativeFiles.has(file) || (isObject(source?.$extensions) && source.$extensions[PLATFORM_EXTENSION] !== undefined) ? { outOfCss: true } : {}) });
   }
   const byId = new Map(tokens.map((t) => [t.id, t]));
   checkLayers(tokens, byId, rawOf);

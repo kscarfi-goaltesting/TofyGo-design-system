@@ -1,5 +1,6 @@
 import { systemClock, type Clock, type TimerHandle } from './clock.ts';
-import { createStore, useStore, type Store } from './machine.ts';
+import { useStore } from './machine.ts';
+import { createStore, type Store } from './store.ts';
 import { timing } from './timing.ts';
 
 /** Sıradaki bir haber. */

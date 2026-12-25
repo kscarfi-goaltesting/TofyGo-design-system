@@ -16,7 +16,8 @@ export type Beat<How> = readonly [at: number, how: How];
 /** His adı → vuruşları. */
 export type Feels<How> = Readonly<Record<string, readonly Beat<How>[]>>;
 
-export const sounds = own.sounds as Readonly<Partial<Record<MomentName, Sound>>>;
+/** Dosyası anın adını taşıyan sesin üretilen satırında `files` yazmaz. */
+export const sounds = /* @__PURE__ */ Object.fromEntries(Object.entries(own.sounds as Record<string, Sound>).map(([name, sound]) => [name, { ...sound, files: sound.files ?? [name] }])) as Readonly<Partial<Record<MomentName, Sound>>>;
 /** Sesin vuruşları, ms. Yalnızca kayıtçı okur. */
 export const soundBeats = own.beats as Readonly<Partial<Record<MomentName, readonly number[]>>>;
 export const feelOf = own.feelOf as Readonly<Partial<Record<MomentName, string>>>;

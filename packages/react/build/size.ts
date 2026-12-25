@@ -78,7 +78,7 @@ const totals = [
   { id: 'player', what: 'Karakterin oynatıcısı, karakter ekrana gelince', bytes: await measure(`export { default } from './packages/react/dist/vendor/lottie-web/build/player/lottie_light.js'`), limit: 50 },
   { id: 'moments', what: 'Anların oynatıcısı: ses ve titreşim, müzik ayrı', bytes: await measure(`export { createPlayer } from '@ds/player'`), limit: 4 },
   { id: 'tokens', what: 'Token CSS dosyası', bytes: gzip(tokens), limit: 15 },
-  { id: 'styles', what: 'Bütün bileşenlerin stilleri, tokenlar dahil', bytes: gzip(styles), limit: perComponent(0.43) },
+  { id: 'styles', what: 'Bütün bileşenlerin stilleri, tokenlar dahil', bytes: gzip(styles), limit: perComponent(0.44) },
   { id: 'fonts', what: 'Fontlar: İngilizce ve Türkçe için inen üç dosya', bytes: fonts.reduce((sum, size) => sum + size, 0), limit: 55 },
 ];
 

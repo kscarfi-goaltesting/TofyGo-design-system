@@ -16,6 +16,16 @@ export const flat = (text: string) => text.replace(/[İIı]/g, 'i').toLowerCase(
 /** Çift harf teke iner: `buton` yazan da Button'ı bulur. */
 const thin = (text: string) => text.replace(/(.)\1/g, '$1');
 
+/** Söz metnin neresinde: `whole` başlı başına bir kelime, `start` bir kelimenin başı, `middle` ortası. `şık` arayan önce "şık"ı görür, sonra "birleşik"i. */
+function placeOf(word: string, text: string): 'whole' | 'start' | 'middle' | undefined {
+  const words = text.split(/[^a-z0-9#-]+/);
+  if (words.includes(word)) return 'whole';
+  if (words.some((other) => other.startsWith(word))) return 'start';
+  return text.includes(word) ? 'middle' : undefined;
+}
+const keywordScore = { whole: 26, start: 20, middle: 12 } as const;
+const sectionScore = { whole: 20, start: 20, middle: 12 } as const;
+
 /** Boş aramada okumaya başlanacak yerler. */
 const starters = ['baslangic/kurulum/', 'baslangic/ilk-ekran/', 'temeller/ilkeler/', 'temeller/renk/', 'bilesenler/', 'metin/yasak-sozler/'];
 
@@ -35,18 +45,21 @@ export function search(rows: Row[], query: string, limit = 12): Hit[] {
     const name = flat(title);
     const joined = name.replaceAll(' ', '');
     const about = flat(description);
+    const known = flat(keywords);
     let score = 0;
     let missed = false;
     for (const word of words) {
       const place = name.indexOf(word);
       const at = place >= 0 && exact(word, title.slice(place, place + word.length)) ? place : -1;
+      // Harfi tutmayan başlık (`Sık`) kısaltılmış hâliyle de aranmaz.
+      const near = place < 0;
       if (at === 0 && name === word || at !== -1 && joined === word) score += 100;
       else if (at === 0) score += 60;
       else if (at > 0) score += /[^a-z0-9]/.test(name[at - 1]!) || /[A-Z]/.test(title[at]!) ? 45 : 25;
-      else if (joined.includes(word)) score += 30;
-      else if (thin(joined) === thin(word)) score += 90;
-      else if (thin(joined).includes(thin(word))) score += 28;
-      else if (flat(keywords).includes(word)) score += 18;
+      else if (near && joined.includes(word)) score += 30;
+      else if (near && thin(joined) === thin(word)) score += 90;
+      else if (near && thin(joined).includes(thin(word))) score += 28;
+      else if (known.includes(word)) score += keywordScore[placeOf(word, known)!];
       else if (flat(group).includes(word)) score += 8;
       else if (about.includes(word)) score += 10;
       else missed = true;
@@ -58,7 +71,8 @@ export function search(rows: Row[], query: string, limit = 12): Hit[] {
     if (!slug.startsWith('bilesenler/'))
       for (const [id, section] of sections) {
         const head = flat(section);
-        if (words.every((word) => head.includes(word))) found.push({ title: [section], slug: `${slug}#${id}`, line: title, tone, score: 20 - section.length / 10 });
+        const places = words.map((word) => placeOf(word, head));
+        if (places.every((place) => place !== undefined)) found.push({ title: [section], slug: `${slug}#${id}`, line: title, tone, score: Math.min(...places.map((place) => sectionScore[place])) - section.length / 10 });
       }
   }
   return found.sort((a, b) => b.score - a.score).slice(0, limit);

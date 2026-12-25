@@ -110,6 +110,7 @@
 
     .ds-state-screen__side {
       flex: 0 1 var(--ds-size-content-narrow);
+      gap: var(--ds-state-screen-action-gap-short);
       min-inline-size: 0;
     }
   }

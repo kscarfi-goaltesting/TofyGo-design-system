@@ -4,6 +4,22 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25 Aralık)
 
+**Tek başına Button büyümüştü, ben toplama bakıyordum.** Marka paketi ayrılınca logonun yolu, modülün başında çalışan bir hesap yüzünden her uygulamaya girdi. Kütüphanenin toplamı sınırın altındaydı, Button'ınki değildi. Kural: boyut değişince bütün sınırlar koşulur, yalnızca şüpheli olan değil.
+
+**Yazı tipi inmeden ölçen testler yavaş makinede düştü.** Aynı üç test burada geçiyor, GitHub'da düşüyordu. Yazı önce yedek fontla çiziliyor, ölçü ondan alınıyordu. Artık test ekranı markanın fontları inince çizer.
+
+**Hızlı makinede geçen hareket testi, yavaşında zamanı kaçırdı.** Test, hareketi durdurmadan önce odağı bekliyordu; o sırada hareket bitiyordu. Kural: önce hareket durdurulur, sonra beklenir.
+
+**İlk ölçü kalıcı sanılmıştı.** Telefon ekranı açılırken ya da dönerken kap bir an sıfır ene iniyor. O an ölçülen yazı hep dar kaldı: "Mon" ortadan bölündü, buton yazısı yarı boyda durdu. Üç ayrı bileşende çıktı. Kural: ölçü ya eni sınırsız bir yerde alınır ya da kap değişince yeniden alınır; test önce dar, sonra geniş kapla koşar.
+
+**%200 yazı denetimi yazıyı büyütmüyordu.** Native önizlemede ayar sayfa açılırken siliniyordu, denetim 821 hikâyede "sorun yok" dedi. Ayar düzelince gerçek kusurlar çıktı. Kural: denetçi neyi değiştirdiğini kendisi doğrular; yazı hiçbir hikâyede büyümezse düşer.
+
+**Sayıyı sabit yazan test eskidi.** Üretilen dosyadaki süre ve renk sayısını elle yazmıştım, bir token eklenince test düştü. Belgede de "44 renk" yazıyordu. Kural: sayılan şey sabit yazılmaz; sayı gerekiyorsa kaynaktan okunur.
+
+**Kısa nottan yazılan bulgu yanlış çıktı.** Üç bulgu satırını kendi özetimden yazdım, rapordaki ölçümle uyuşmuyordu. Kural: sayı, ölçümün kendisinden alınır.
+
+**Kuru sandığım komut gerçekten çalıştı.** `--yaz` bayrağı olmayan bir betiği deneme diye koşturdum, dosyaları değiştirdi. Kaybolan iş olmadı. Kural: betiğin başı okunmadan "kuru koşu" denmez.
+
 **Geçen denetim hiçbir şeyi ölçmüyormuş.** Native örnekler "yüzde 200 yazıda taşmıyor" diye geçiyordu. Oysa ayar sayfanın kök yazı boyunu değiştiriyor, native önizleme pikselle çiziyordu: ekranda tek harf büyümüyordu. Önizlemeye telefonun yazı boyunu verince 28 örnekte bölünen kelime ve taşan satır çıktı. Kural: bir denetim ilk kez geçince, ölçtüğü şeyin ekranda gerçekten değiştiğini gözle gör.
 
 **Tek sütunda ölçülen kayma yanılttı.** Yeni başlık fontunun satır kaymasını ekranın tek bir sütununda ölçtüm; harfin eğik kenarına denk gelen sütun yanlış sayı verdi. Kural: hiza, yazının birçok yerinde ölçülür ve ortancası alınır.

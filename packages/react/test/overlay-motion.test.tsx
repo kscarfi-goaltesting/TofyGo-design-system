@@ -46,12 +46,22 @@ const layers: Layer[] = [
 ];
 
 const middle = (ui: ReactNode) => <div style={{ display: 'grid', placeContent: 'center', inlineSize: 360, marginInline: 'auto', minBlockSize: 420 }}>{ui}</div>;
-/** Sayfa değişir değişmez bakar. Bir kare beklenseydi yavaş makinede kısa hareket çoktan bitmiş olurdu. */
+/**
+ * Sayfa değişir değişmez bakar: bir kare beklenseydi yavaş makinede kısa hareket çoktan bitmiş olurdu.
+ * Her karede de bakar: Firefox'ta hareket, sayfayı değiştiren son satırdan sonra başlayabilir.
+ */
 const until = (check: () => boolean) =>
   new Promise<void>((done) => {
-    const watch = new MutationObserver(() => check() && (watch.disconnect(), done()));
-    if (check()) return done();
+    let frame = 0;
+    const look = () => {
+      cancelAnimationFrame(frame);
+      if (!check()) return void (frame = requestAnimationFrame(look));
+      watch.disconnect();
+      done();
+    };
+    const watch = new MutationObserver(look);
     watch.observe(document, { subtree: true, childList: true, attributes: true });
+    look();
   });
 const layerOf = () => document.querySelector<HTMLElement>('.ds-overlay');
 const panelOf = () => document.querySelector<HTMLElement>('.ds-overlay__panel')!;
@@ -94,10 +104,8 @@ describe('açılan katman', () => {
       expect(halfway.opacity).toBeGreaterThan(0.1);
       expect(halfway.opacity).toBeLessThan(0.95);
       expect(halfway.scale !== 1 || halfway.down !== 0).toBe(true);
-      go();
-      // Odak katmana geçince basılır: React Aria tuşu içeriden dinler.
+      // Odak katmana geçince basılır: React Aria tuşu içeriden dinler. Hareket o sırada durur, yavaş makinede bitip gitmez.
       if (name !== 'Combobox') await expect.poll(() => layerOf()!.contains(document.activeElement)).toBe(true);
-      await freeze(80);
       escape();
       await until(() => layerOf()!.hasAttribute('data-exiting'));
       await freeze(0);

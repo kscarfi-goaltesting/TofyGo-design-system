@@ -31,6 +31,7 @@ export * from './lesson-progress.ts';
 export * from './loading-delay.ts';
 export * from './locale.ts';
 export * from './machine.ts';
+export * from './store.ts';
 export * from './match-pairs.ts';
 export * from './media-controls.ts';
 export * from './memory-game.ts';

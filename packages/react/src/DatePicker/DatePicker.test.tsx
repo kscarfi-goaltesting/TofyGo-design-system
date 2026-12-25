@@ -79,6 +79,8 @@ describe('DatePicker', () => {
     await userEvent.keyboard('{Escape}');
     await expect.element(dialog).not.toBeInTheDocument();
     await userEvent.click(button);
+    // Panel hâlâ kayarken basılan yer, bırakılınca başka yerdedir.
+    await expect.poll(() => dialog.element().getAnimations({ subtree: true }).length).toBe(0);
     await userEvent.click(page.getByRole('button', { name: 'Clear the date' }));
     expect(onChange).toHaveBeenCalledExactlyOnceWith(null);
     await expect.element(dialog).not.toBeInTheDocument();

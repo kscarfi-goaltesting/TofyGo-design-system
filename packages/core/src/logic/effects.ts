@@ -1,11 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore } from 'react';
 import type { MomentName } from '../names/moments.ts';
 import type { CreateAudio } from './audio-player.ts';
-import { soundGate, type SoundGate } from './sound-gate.ts';
-
-/** Ayrı ayrı açılıp kapanan üç kanal. Öğretilen kelimenin sesi hiçbirine bağlı değildir. */
-export const soundChannels = ['effects', 'haptics', 'music'] as const;
-export type SoundChannel = (typeof soundChannels)[number];
+import { soundGate, type SoundChannel, type SoundGate } from './sound-gate.ts';
 
 /** Kanalların durumu. Üçü de kapalı başlar; kullanıcı açar. */
 export interface SoundSettingsStore {

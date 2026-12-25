@@ -20,12 +20,36 @@ Kütüphanenin toplamı 190 KB'ta, stillerin toplamı 50 KB'ta donmuştu. İki s
 
 Donan şey toplam değil, bileşen başına paydır:
 
-| Ölçü | Pay | 117 bileşende |
-|---|---|---|
-| Kütüphanenin tamamı | Bileşen başına 1,63 KB | 190,7 KB |
-| Bütün stiller, token'lar dahil | Bileşen başına 0,43 KB | 50,3 KB |
+| Ölçü | Pay | 117 bileşende | 137 bileşende |
+|---|---|---|---|
+| Kütüphanenin tamamı | Bileşen başına 1,63 KB | 190,7 KB | 223,3 KB |
+| Bütün stiller, token'lar dahil | Bileşen başına 0,44 KB | 51,5 KB | 60,3 KB |
 
-Paylar eski sınırların 117'ye bölünmüş hâlidir. Yeni bileşen kendi payını getirir. Var olan bileşen büyürse sınır yine düşer.
+Kütüphanenin payı eski sınırın 117'ye bölünmüş hâlidir. Yeni bileşen kendi payını getirir. Var olan bileşen büyürse sınır yine düşer.
+
+## Stil payı neden 0,43 değil 0,44
+
+Pay önce 0,43'tü: 137 bileşende 58,9 KB. Son turun sonunda stiller 60,2 KB geldi ve sınır düştü. Ölçüm (gzip 9):
+
+| Parça | Sınır donduğunda | Son turda |
+|---|---|---|
+| Token'lar | 12,0 KB | 13,2 KB |
+| Yeni bileşenlerin ve yeni ortak parçaların kuralları | yok | 6,3 KB |
+| Eskiden beri olan kurallar | 37,6 KB | 40,7 KB |
+
+Eski kuralların büyümesi dört yerden geliyor: geniş ekran düzeni, %200 yazıda bölünmeyen kelime, klavye odak halkası, yüksek karşıtlık. Dördü de erişilebilirlik için gerekli.
+
+**Önce küçültmeye bakıldı:**
+
+| Denenen | Sonuç |
+|---|---|
+| CSS'in hiç okumadığı 10 token'ı çıkarmak | Uygulandı. Kazanç gzip'te 0,05 KB'ın altında |
+| Token'ı kullanan kuralın yanına taşımak | 1,2 KB büyüttü |
+| Dosyaları en iyi sıkışan sıraya koymak | En çok 0,8 KB. Kuralların basamağını bozabilir, alınmadı |
+| Yüksek karşıtlık kurallarını tek yerde toplamak | 28 bayt |
+| Kullanılmayan sınıf, özel değişken ve hareket aramak | Yok |
+
+Bu yüzden pay 0,01 KB arttı. Dosya bir kez iner ve önbellekte kalır.
 
 **Çocuğun cihazına inen sınırlar değişmedi:** Button 6 KB, tek ikon 1 KB, soru ekranı 55 KB, karakterin oynatıcısı 50 KB, marka başına token CSS'i 15 KB, fontlar 55 KB. Kütüphanenin tamamını hiçbir uygulama indirmez, kullanılmayan bileşen pakete girmez.
 

@@ -2,7 +2,8 @@ import { useEffect, useId, useState } from 'react';
 import type { CharacterMotion } from '../names/character.ts';
 import { systemClock, type Clock } from './clock.ts';
 import { warnOnce } from './dev.ts';
-import { createStore, useMachine, useStore, type MachineSpec, type Store } from './machine.ts';
+import { useMachine, useStore, type MachineSpec } from './machine.ts';
+import { createStore, type Store } from './store.ts';
 import { timing } from './timing.ts';
 
 /** Sayfadaki sahnelerin defteri. Son açılan sahne oynar, öbürleri durur. */

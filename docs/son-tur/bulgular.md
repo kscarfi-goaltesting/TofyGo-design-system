@@ -148,5 +148,9 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 131 | `WordCard`, web | "Dinle"ye basınca kart da 2 piksel iniyor, seçilmiş gibi duruyordu | `word-card--overview`, Dinle butonuna bas | düzeltildi, yalnızca buton iner: `WordCard.test.tsx` |
 | 132 | `FeedbackBar`, `SpellRow`, azaltılmış hareket | "Henüz değil" sesi işaretten 101 ms sonra geliyordu | `motion: reduce`, yanlış cevap | düzeltildi, ses işaretle aynı anda başlar: iki platformda `FeedbackBar.test.tsx`, `SpellRow.test.tsx` |
 | 133 | `Alert`, `Banner`, `Toast`, `HintButton`, native | Pencere bir an daralınca buton yazısı yarı boyda kalıyordu. Telefon yan dönünce alta inmiş balon yerine çıkmıyordu | `toast--overview`, yazı %200; telefonu döndürmek | düzeltildi, `Heading.test.tsx` ve `internal/word-width.test.tsx` |
+| 134 | `Slider`, `RangeSlider` | Safari'de ok tuşundan sonra topuz fareyle tutulunca odak halkası sönmüyordu | `range-slider--overview`, WebKit; ok tuşu, sonra fare | düzeltildi, `RangeSlider.test.tsx` WebKit'te |
+| 135 | `LoadingState`, iki platform | Yatay telefonda açıklama iki satıra inince buton ekranın 12 px altında kalıyordu | `loading-state--long`, 667×375, Pırpır markası | düzeltildi, `internal/state-screen.test.tsx` |
+| 136 | `@ds/brand` | Tek bir `Button` kullanan uygulama markanın kelime logosunu da indiriyordu: 6,8 KB, sınır 6 | `pnpm size` | düzeltildi, 5,4 KB |
+| 137 | Kitabın görselleri | Toplam 28,6 MB'a çıkmıştı, sınır 28 | `node apps/kitap/src/gorseller.ts` | düzeltildi, 27,3 MB; gözle fark yok |
 
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.

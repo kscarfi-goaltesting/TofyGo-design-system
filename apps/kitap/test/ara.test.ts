@@ -44,6 +44,14 @@ test('geliştiricinin yazacağı söz ilk üç sonuçta doğru sayfaya götürü
   assert.deepEqual(lost, []);
 });
 
+test('başlı başına kelime, başka kelimenin içindekinden önce gelir', () => {
+  const slugs = search(rows, 'şık').map(({ slug }) => slug);
+  assert.equal(slugs[0], 'bilesenler/answer-option/');
+  assert.ok(!slugs.includes('baslangic/sik-sorulanlar/'), 'şık arayan Sık sorulanları istemez');
+  // Türkçe klavyesi olmayan ikisini de görür.
+  assert.ok(search(rows, 'sik').some(({ slug }) => slug === 'baslangic/sik-sorulanlar/'));
+});
+
 test('elle yazılan sayfada bölüme götürür', () => assert.ok(search(rows, 'kurallar çatışırsa').some(({ slug }) => slug === 'temeller/ilkeler/#kurallar-catisirsa')));
 test('boş aramada başlanacak yerleri, olmayan sözde boş liste verir', () => {
   assert.equal(search(rows, '').length, 6);

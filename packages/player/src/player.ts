@@ -1,6 +1,6 @@
 import { soundChannels, soundGate, systemClock, type Clock, type MomentName, type Player, type SoundChannel, type SoundGate, type SoundSettingsStore } from '@ds/core';
 import { sounds } from './data.ts';
-import { rare, samples, stopFade } from './rules.ts';
+import { rare, stopFade } from './rules.ts';
 import { createTimeline, type Parts } from './timeline.ts';
 
 /** Üç kanal ayrı ayrı açılır. Öğretilen kelimenin sesi hiçbirine bağlı değildir. */
@@ -48,7 +48,8 @@ export function buildPlayer<How>(parts: Parts<How>, { settings: saved, onSetting
   const { play, stop, wait } = createTimeline(parts, clock, gate);
   const listeners = new Set<() => void>();
   const turns = new Set<(length: number) => void>();
-  let values = Object.fromEntries(soundChannels.map((channel) => [channel, saved?.[channel] === true])) as PlayerSettings;
+  const each = (of: (channel: SoundChannel) => boolean) => Object.fromEntries(soundChannels.map((channel) => [channel, of(channel)])) as PlayerSettings;
+  let values = each((channel) => saved?.[channel] === true);
   let previewMusic: (() => number | Promise<number>) | undefined;
   let restMusic: (() => void) | undefined;
   /** Son istenen örnek. Geç inen dosya, vazgeçilen örneği çalmaz. */
@@ -61,7 +62,7 @@ export function buildPlayer<How>(parts: Parts<How>, { settings: saved, onSetting
   const tell = () => listeners.forEach((listener) => listener());
   const count = () => {
     const has = { effects: Object.keys(sounds).length > 0, haptics: Object.keys(parts.feels).length > 0, music: previewMusic !== undefined };
-    const works = { effects: parts.sound !== undefined, haptics: parts.haptic !== undefined, music: true };
+    const works = { effects: parts.sound, haptics: parts.haptic, music: true };
     channels = soundChannels.filter((channel) => has[channel] && works[channel]);
     missing = soundChannels.filter((channel) => has[channel] && !works[channel]);
   };
@@ -81,8 +82,7 @@ export function buildPlayer<How>(parts: Parts<How>, { settings: saved, onSetting
     get: () => values,
     set(change) {
       restMusic?.();
-      const next = { ...values };
-      for (const channel of soundChannels) next[channel] = change[channel] ?? values[channel];
+      const next = each((channel) => change[channel] ?? values[channel]);
       if (soundChannels.every((channel) => next[channel] === values[channel])) return;
       asked++;
       if ((values.effects && !next.effects) || (values.haptics && !next.haptics)) stop();
@@ -107,7 +107,8 @@ export function buildPlayer<How>(parts: Parts<How>, { settings: saved, onSetting
       if (channel === 'music') return previewMusic?.() ?? 0;
       restMusic?.();
       const heard = channel === 'effects';
-      const moment = samples[channel].find((name) => !heard || sounds[name]) ?? samples[channel][0];
+      // Örnek: markanın açılış sesi. Açılış sesi olmayan markada ve titreşimde doğru cevabınki.
+      const moment = heard && sounds['app-open'] ? 'app-open' : 'correct';
       const start = () => {
         listen();
         const length = play(moment, { effects: heard, haptics: !heard });

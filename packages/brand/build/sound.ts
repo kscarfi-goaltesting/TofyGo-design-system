@@ -24,7 +24,11 @@ export function playerFiles(brand: Brand): Files {
   };
 
   const sounds = inOrder(brand.sounds, soundNames, 'sounds/sounds.json').filter(([, sound]) => sound.files.length > 0);
-  const recordings = new Map([...new Set(sounds.flatMap(([, sound]) => sound.files))].map((file) => [file, bytesOf('sounds', file)]));
+  // Paketteki dosya anın adını taşır, markanın kendi dosya adı marka klasöründe kalır. Çeşitleri olan sesin adına sırası eklenir.
+  const packed = new Map<string, string>();
+  for (const [name, { files: own }] of sounds) own.forEach((file, index) => packed.has(file) || packed.set(file, own.length > 1 ? `${name}-${index + 1}` : name));
+  const filesOf = (sound: SoundEntry): string[] => sound.files.map((file) => packed.get(file)!);
+  const recordings = new Map([...packed].map(([file, name]) => [name, bytesOf('sounds', file)]));
   const moments = inOrder(brand.haptics?.moments, momentNames, 'haptics/haptics.json');
   const feels = Object.entries(brand.haptics?.feels ?? {}).filter(([feel]) => moments.some(([, wanted]) => wanted === feel));
   for (const [moment, feel] of moments) if (!brand.haptics?.feels[feel]) throw new BrandError(`brands/${brand.id}/haptics/haptics.json: "${moment}" anı "${feel}" hissini istiyor, öyle bir his yok.`);
@@ -39,11 +43,13 @@ export function playerFiles(brand: Brand): Files {
 
   const list = (name: string, entries: [string, unknown][]): string => `export const ${name} = ${literal(Object.fromEntries(entries))};\n`;
   const declare = (names: readonly string[]): string => names.map((name) => `export declare const ${name}: unknown;\n`).join('');
+  /** Dosyası anın adını taşıyan ses adını yinelemez: liste her sayfayla iner. */
+  const own = (name: string, sound: SoundEntry) => (filesOf(sound).join() === name ? {} : { files: filesOf(sound) });
   // Her liste ayrı dışa açılır: web telefonun, telefon web'in titreşimini taşımaz.
   files.set(
     'index.js',
     source +
-      list('sounds', sounds.map(([name, sound]) => [name, { files: sound.files, ends: endOf(sound), ...(sound.beats?.[0] && { first: sound.beats[0] }), ...(sound.gain !== 1 && { gain: sound.gain }) }])) +
+      list('sounds', sounds.map(([name, sound]) => [name, { ...own(name, sound), ends: endOf(sound), ...(sound.beats?.[0] && { first: sound.beats[0] }), ...(sound.gain !== 1 && { gain: sound.gain }) }])) +
       list('beats', sounds.flatMap(([name, { beats }]): [string, unknown][] => (beats ? [[name, beats]] : []))) +
       list('feelOf', moments) +
       (['web', 'ios', 'android'] as const).map((device) => list(device, feels.map(([feel, own]) => [feel, own[device]]))).join(''),
@@ -71,7 +77,7 @@ export function playerFiles(brand: Brand): Files {
     'manifest.json',
     `${JSON.stringify(
       {
-        sounds: sounds.map(([name, sound]) => ({ name, ...sound, files: sound.files.map((file) => `sound/${file}.m4a`), size: sound.files.reduce((sum, file) => sum + recordings.get(file)!.length, 0) })),
+        sounds: sounds.map(([name, sound]) => ({ name, ...sound, files: filesOf(sound).map((file) => `sound/${file}.m4a`), size: filesOf(sound).reduce((sum, file) => sum + recordings.get(file)!.length, 0) })),
         haptics: { feels: Object.fromEntries(feels), moments: Object.fromEntries(moments) },
         music: music.map(([name, { file, ...track }]) => ({ name, file: `music/${file}.m4a`, ...track, size: tracks.get(file)!.length })),
       },

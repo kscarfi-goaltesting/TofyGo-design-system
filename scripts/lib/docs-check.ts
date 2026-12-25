@@ -1,4 +1,5 @@
 // Belge verisini denetler: 11 bölüm dolu mu, dil kurallarına uyuyor mu, adı geçen token ve bileşen var mı?
+import { spawnSync } from 'node:child_process';
 import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { brandSpelling, childWords, countWords, longDash, sentences, wordLimits } from '@ds/lint/words';
@@ -38,12 +39,15 @@ const history = /^docs\/(?:arastirma|olcumler)\/|^docs\/(?:BRIEF|SON-TUR|build-l
 /** Kılavuzlardaki örnek adlar: `packages/react/src/X/X.tsx`, `brands/acme`. */
 const placeholder = /[*{}<>]|(?:^|\/)(?:X|x\.json|acme)(?:[/.]|$)/;
 
+/** Derlemenin ürettiği yol (`dist`, `sheets`): Git'in yok saydığıdır, yeni kopyada henüz yoktur. Eğik çizgili hâli klasör kuralı için sorulur. */
+const isOutput = (path: string) => spawnSync('git', ['check-ignore', '--no-index', path, `${path}/`], { cwd: root }).status === 0;
+
 /** Güncel belgelerin andığı dosya ve klasörler depoda durmalı. */
 export function checkPaths(): string[] {
   const documents = globSync(['*.md', 'docs/**/*.md', 'packages/*/README.md', 'apps/*/README.md', 'brands/**/*.md', 'kitap/**/*.md'], { cwd: root, exclude: ['**/node_modules/**', '**/dist/**'] });
   return documents.filter((file) => !history.test(file)).flatMap((file) => {
     const paths = readFileSync(root + file, 'utf8').matchAll(/(?<![\w./@-])((?:packages|apps|scripts|docs|brands|kitap)\/[\w./@*{}<>,-]*\w)/g);
-    return [...new Set([...paths].map(([, path]) => path!))].filter((path) => !placeholder.test(path) && !existsSync(root + path) && !existsSync(`${root}${path}.md`)).map((path) => `${file}: "${path}" depoda yok`);
+    return [...new Set([...paths].map(([, path]) => path!))].filter((path) => !placeholder.test(path) && !existsSync(root + path) && !existsSync(`${root}${path}.md`) && !isOutput(path)).map((path) => `${file}: "${path}" depoda yok`);
   });
 }
 
