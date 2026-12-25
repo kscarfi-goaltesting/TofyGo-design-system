@@ -236,6 +236,18 @@
           "hex": "#10181b"
         },
         "$description": "Okuyan: surface.canvas, surface.sunken, surface.media, tone.page.surface ve 1 token daha"
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0314,
+            0.0627,
+            0.0745
+          ],
+          "hex": "#081013"
+        },
+        "$description": "Koyu modda sayfanın dev izi. Zeminden koyudur: üstüne gelen kart kaybolmaz"
       }
     },
     "page": {

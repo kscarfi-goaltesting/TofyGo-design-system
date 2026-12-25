@@ -144,4 +144,32 @@ describe('Carousel', () => {
     expect(container.querySelector('.ds-carousel__dot')).toBeNull();
     await expectNoAxeProblems(container);
   });
+
+  it('yazısı kısa olan kart en uzununun boyundadır', async () => {
+    const words = ['Istanbul', 'London is a long way from here, take the train and look out of the window.'];
+    const { container } = await render(<Carousel label="Cities" items={words.map((text) => ({ id: text, label: text, content: <p>{text}</p> }))} />);
+    const [short, long] = [...container.querySelectorAll('.ds-carousel__slide > p')].map((card) => card.getBoundingClientRect().height);
+    expect(short).toBe(long);
+  });
+
+  it('noktaların arası hep eşittir, seçilen nokta değişince sıra uzamaz', async () => {
+    const { container, getByRole } = await render(<Carousel label="Cities" items={items} defaultValue={1} />);
+    const dots = container.querySelector<HTMLElement>('.ds-carousel__dots')!;
+    const { width } = dots.getBoundingClientRect();
+    /** Komşu iki noktanın arasındaki boşluklar. Bulunulan nokta genişler. */
+    const gaps = () => {
+      const wide = 24;
+      const edges = [...dots.children].map((dot) => {
+        const { left, right } = dot.getBoundingClientRect();
+        const aside = dot.hasAttribute('data-current') ? (wide - (right - left)) / 2 : 0;
+        return { left: left - aside, right: right + aside };
+      });
+      return edges.slice(1).map(({ left }, index) => Math.round(left - edges[index]!.right));
+    };
+    await expect.poll(gaps).toEqual([8, 8, 8, 8]);
+    await userEvent.click(getByRole('button', { name: 'Next' }));
+    await expect.poll(gaps).toEqual([8, 8, 8, 8]);
+    expect(currentDot(container)).toBe(2);
+    expect(dots.getBoundingClientRect().width).toBe(width);
+  });
 });

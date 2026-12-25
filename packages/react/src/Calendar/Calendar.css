@@ -174,10 +174,10 @@
   content: '';
 }
 
-/* Dar biçimde altta günün adı vardır, nokta köşeye geçer. */
+/* Dar biçimde altta günün adı vardır, nokta sayının yanına geçer. */
 .ds-calendar__parts .ds-calendar__today::after {
-  inset-block: var(--ds-calendar-gap) auto;
-  inset-inline: auto var(--ds-calendar-dot-gap);
+  inset-block: calc(var(--ds-calendar-gap) + var(--ds-calendar-inset)) auto;
+  inset-inline: auto var(--ds-calendar-dot-beside);
 }
 
 .ds-calendar__day:where([data-selected]) > .ds-calendar__today {
@@ -186,6 +186,15 @@
 
 .ds-calendar__day:where([data-selected]) > .ds-calendar__today::after {
   background-color: var(--ds-calendar-text-selected);
+}
+
+/* Sayı yastığın içinde kalır: büyük yazıda iki hanesi sığana kadar küçülür. */
+.ds-calendar__number {
+  font-size: min(1em, 100cqi / 7 / var(--ds-calendar-number-width)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
+}
+
+.ds-calendar__parts .ds-calendar__number {
+  font-size: min(1em, 100cqi / var(--ds-calendar-number-width)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
 }
 
 /* Hafta satırı olmayan dar biçimde günün adı sayının altındadır. */
@@ -201,9 +210,27 @@
   --ds-inset: 0px;
 }
 
+/* Seçilemeyen günde çizgi sayınındır: satır içi kutuya inmez, ad okunur kalır. */
 .ds-calendar__name::before {
-  font-size: min(1em, 100cqi / var(--ds-calendar-weekday-width)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
+  display: inline-block;
+  font-size: min(1em, (100cqi - 2 * (var(--ds-calendar-inset) + var(--ds-line-width-control))) / var(--ds-calendar-weekday-width)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
   content: attr(data-word);
+}
+
+/* Büyük yazıda sayının yanında noktaya yer kalmaz: nokta sayının üstüne çıkar, yazı üstten ve alttan o kadar içeride durur. */
+@container (max-width: 2.6em) { /* token-dışı: iki haneli sayı ile iki yanında nokta kadar yer, yazının boyuyla büyür */
+  .ds-calendar__parts .ds-calendar__number {
+    padding-block-start: calc(var(--ds-calendar-dot) + var(--ds-calendar-dot-gap));
+  }
+
+  .ds-calendar__parts .ds-calendar__name {
+    padding-block-end: calc(var(--ds-calendar-dot) + var(--ds-calendar-dot-gap));
+  }
+
+  .ds-calendar__parts .ds-calendar__today::after {
+    inset-block-start: var(--ds-calendar-inset);
+    inset-inline-end: calc(50% - var(--ds-calendar-dot) / 2);
+  }
 }
 
 .ds-calendar__day:where([data-selected]) {

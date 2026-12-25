@@ -65,6 +65,8 @@ describe('QRCode', () => {
     const { queryByRole, getByText } = await render(<QRCode value={'a'.repeat(700)} label={label} caption="RIVER 27" />, adult);
     expect(queryByRole('img', { name: label })).toBeNull();
     expect(getByText(enMessages.QRCode.tooLong)).toBeOnTheScreen();
+    // Son satırda tek kelime kalmaz.
+    expect(getByText(enMessages.QRCode.tooLong).props.textBreakStrategy).toBe('balanced');
     expect(getByText('RIVER 27')).toBeOnTheScreen();
     expect(warn).toHaveBeenCalledTimes(1);
   });

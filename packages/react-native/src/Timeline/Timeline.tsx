@@ -9,7 +9,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Timestamp } from '../Timestamp/Timestamp.tsx';
 import { useAdultOnly } from '../internal/adult-only.ts';
-import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
+import { ContainerScope, useBasisItem, useContainer } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { useLitTokens } from '../internal/lit.tsx';
 import { animate, fade, rise } from '../internal/motion.ts';
@@ -49,7 +49,7 @@ export function Timeline({ label, entries, empty, size = 'md', testID, style, re
   const tones = useMessages(AlertTexts);
   const { locale } = useLocale();
   const now = useReaderNow();
-  const rowItem = useRowItem();
+  const place = useBasisItem(t.size.content.narrow);
   const { reached, width, onLayout } = useContainer();
   const title = token.title[size];
   const grown = useTextScale(title.lineHeight);
@@ -114,7 +114,7 @@ export function Timeline({ label, entries, empty, size = 'md', testID, style, re
 
   const none = order.length === 0;
   return (
-    <View ref={ref} testID={testID} role={none ? undefined : 'list'} aria-label={label} onLayout={onLayout} style={[{ maxWidth: t.measure }, rowItem, style]}>
+    <View ref={ref} testID={testID} role={none ? undefined : 'list'} aria-label={label} onLayout={onLayout} style={[{ maxWidth: t.measure }, place, style]}>
       <ContainerScope reached={reached}>
         {none && (
           <View style={[styles.row, { columnGap: token.inset }]}>

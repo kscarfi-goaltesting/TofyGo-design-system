@@ -10,7 +10,7 @@ import { DocContainer, Globals, useDocGlobals, type DocGlobals } from '../src/do
 import { AutoPage } from '../src/doc/page.tsx';
 import { OtherBrand, Phone } from '../src/doc/stage.tsx';
 import { visionModes, VisionFilters } from '../src/doc/vision.tsx';
-import { choice, shared, sharedValues } from './toolbar.ts';
+import { applyText, choice, shared, sharedValues } from './toolbar.ts';
 import '../src/quiet-focus.ts';
 import '@ds/art/fonts.css';
 import '@ds/react/styles.css';
@@ -20,9 +20,8 @@ import '../src/doc/pages.css';
 
 /** Sayfanın kökündeki ayarlar: benzetim ve yazı boyu bütün örnekleri birlikte etkiler. */
 function applyToPage({ sight, text }: { sight?: string; text?: string }): void {
-  const root = document.documentElement;
-  root.dataset.vision = sight ?? 'none';
-  root.style.fontSize = text && text !== '100' ? `${text}%` : '';
+  document.documentElement.dataset.vision = sight ?? 'none';
+  applyText(text);
 }
 
 const PageSound = () => <Sound value={useDocGlobals().sound} />;
@@ -48,12 +47,12 @@ const preview: Preview = {
     audience: shared.audience,
     contrast: shared.contrast,
     sight: choice('Renk görüşü', 'eye', Object.fromEntries(visionModes.map(({ value, title }) => [value, value === 'none' ? 'Tam renk' : title]))),
+    text: shared.text,
     motion: shared.motion,
-    text: choice('Yazı boyu', 'zoom', { 100: '%100', 125: '%125', 150: '%150', 200: '%200' }),
     locale: shared.locale,
     sound: shared.sound,
   },
-  initialGlobals: { ...sharedValues, platform: 'web', sight: 'none', text: '100' },
+  initialGlobals: { ...sharedValues, platform: 'web', sight: 'none' },
   parameters: {
     layout: 'fullscreen',
     controls: { expanded: true },

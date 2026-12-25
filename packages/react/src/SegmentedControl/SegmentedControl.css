@@ -50,7 +50,8 @@
   --_type: var(--ds-segmented-control-type-xl);
 }
 
-.ds-segmented-control__track:where([data-full-width]) {
+/* Yan boşluğu daralan parçalar da kabın enini bölüşür: büyük boy dar yerde küçüğünden kısa görünmez. */
+.ds-segmented-control__track:where([data-full-width], [data-fit='close']) {
   align-self: stretch;
 }
 

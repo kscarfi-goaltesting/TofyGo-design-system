@@ -29,6 +29,9 @@ const slides = fromTokens((t) => ({ before: from(-t.calendar.slide), after: from
 /** Dar biçimde yıl üç, ay iki sütundur: uzun ay adı kutusuna sığar. */
 const choiceColumns = { year: 3, month: 2 };
 
+/** Kutu yazının bu katından darsa sayının yanında noktaya yer kalmaz. Web'deki ölçüyle aynı. */
+const CROWDED = 2.6;
+
 const rowsOf = <T,>(items: readonly T[], columns: number): (T | undefined)[][] =>
   Array.from({ length: Math.ceil(items.length / columns) }, (_, row) => Array.from({ length: columns }, (_, column) => items[row * columns + column]));
 
@@ -59,7 +62,12 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   const cell = (width + (narrow ? 0 : short) - gap * (columns - 1)) / columns;
   // Dar kapta `lg` kutusunun eni `md` kadar iner. Boyu da onunla iner: yastık uzamaz, bütün boylarda aynı biçimdedir.
   const height = narrow ? token.day[size] : Math.max(token.day.md, Math.min(token.day[size], cell));
-  const name = fitType(token.weekday, fontScale, cell / (token.weekdayWidth * token.weekday.fontSize * textScale(token.weekday.fontSize, fontScale)));
+  const shown = ({ fontSize }: TypeStyle) => fontSize * textScale(fontSize, fontScale);
+  // Dar biçimde ad da bugünün çerçevesinin içindedir.
+  const name = fitType(token.weekday, fontScale, (cell - (narrow ? 2 * (token.inset + t.lineWidth.control) : 0)) / (token.weekdayWidth * shown(token.weekday)));
+  // Sayı yastığın içinde kalır: büyük yazıda iki hanesi sığana kadar küçülür.
+  const number = (type: TypeStyle) => fitType(type, fontScale, cell / (token.numberWidth * shown(type)));
+  const look: DayLook = { size, height, name, type: number(token.type[size]), strong: number(token.strong[size]), crowded: narrow && cell <= CROWDED * shown(token.type[size]) };
   const rows = narrow ? rowsOf(weeks.flat().filter((day) => day !== undefined), columns) : weeks;
   return (
     <View
@@ -105,7 +113,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
           {part === 'day'
             ? rows.map((row, index) => (
                 <View key={index} style={[styles.row, { gap }]}>
-                  {row.map((day, column) => (day === undefined ? <View key={column} style={[styles.cell, { borderWidth: token.inset, borderColor: 'transparent' }]} /> : <Day key={day} day={day} size={size} height={height} view={view} weekday={narrow ? weekdays[weekdayIndex(day)] : undefined} name={name} />))}
+                  {row.map((day, column) => (day === undefined ? <View key={column} style={[styles.cell, { borderWidth: token.inset, borderColor: 'transparent' }]} /> : <Day key={day} day={day} view={view} weekday={narrow ? weekdays[weekdayIndex(day)] : undefined} look={look} />))}
                 </View>
               ))
             : rowsOf(view.choices, columns).map((row, index) => (
@@ -155,23 +163,38 @@ function PartName({ type: given, color, children }: { type: TypeStyle; color: st
   );
 }
 
-function Day({ day, size, height, view, weekday, name }: { day: DayString; size: CalendarSize; height: number; view: CalendarView; weekday: string | undefined; name: TypeStyle }) {
+/** Bir ayın bütün günlerinde aynı olan görünüş. */
+interface DayLook {
+  size: CalendarSize;
+  /** Kutunun en az boyu. */
+  height: number;
+  /** Günün adı. */
+  name: TypeStyle;
+  type: TypeStyle;
+  /** Seçili gün. */
+  strong: TypeStyle;
+  /** Büyük yazıda sayının yanında noktaya yer kalmaz: nokta sayının üstüne çıkar, yazı üstten ve alttan o kadar içeride durur. */
+  crowded: boolean;
+}
+
+function Day({ day, view, weekday, look }: { day: DayString; view: CalendarView; weekday: string | undefined; look: DayLook }) {
   const common = useMessages(commonTexts);
   const messages = useMessages(CalendarTexts);
   const { locale } = useLocale();
   const { calendar: token } = useTokens();
   const { inRange, unavailable, selected, today } = view.stateOf(day);
   const ink = selected ? token.text.selected : inRange && !unavailable ? token.text.default : token.text.disabled;
-  const type = selected ? token.strong[size] : token.type[size];
-  const below = { ...name, lineHeight: name.fontSize };
+  const type = selected ? look.strong : look.type;
+  const below = { ...look.name, lineHeight: look.name.fontSize };
   const face = (
     <Face
-      size={size}
-      height={height}
+      size={look.size}
+      height={look.height}
+      padding={look.crowded ? token.dot + token.dotGap : 0}
       name={[formatDay(day, locale, 'full'), today && common.today].filter(Boolean).join(', ')}
       hint={unavailable ? messages.unavailable : undefined}
       selected={selected}
-      today={today && (weekday ? 'corner' : 'below')}
+      today={today && (look.crowded ? 'above' : weekday ? 'beside' : 'below')}
       closed={!inRange}
       unavailable={unavailable}
       onPress={() => {
@@ -203,11 +226,13 @@ interface FaceProps {
   size: CalendarSize;
   /** Kutunun en az boyu. */
   height: number;
+  /** Yazının üstündeki ve altındaki boşluk. */
+  padding?: number;
   name: string;
   hint?: string | undefined;
   selected: boolean;
-  /** Bugün: çerçeve ve bir nokta. Nokta sayının altındadır, altta günün adı varsa köşede. */
-  today?: 'below' | 'corner' | false | undefined;
+  /** Bugün: çerçeve ve bir nokta. Nokta sayının altındadır, altta günün adı varsa yanında ya da üstünde. */
+  today?: 'below' | 'beside' | 'above' | false | undefined;
   /** Sınırın dışında: basılmaz. */
   closed: boolean;
   /** Basılınca nedeni yazılır, seçilmez. */
@@ -217,11 +242,16 @@ interface FaceProps {
 }
 
 /** Yastık kutu: gün, ay ya da yıl. */
-function Face({ size, height, name, hint, selected, today, closed, unavailable, onPress, children }: FaceProps) {
+function Face({ size, height, padding = 0, name, hint, selected, today, closed, unavailable, onPress, children }: FaceProps) {
   const t = useTokens();
   const { calendar: token } = t;
   const radius = token.radius[size];
   const { inset } = token;
+  const spot = {
+    below: { bottom: token.dotGap, alignSelf: 'center' },
+    beside: { top: token.gap + inset, right: token.dotBeside },
+    above: { top: inset, alignSelf: 'center' },
+  } as const;
   return (
     <PressBox
       aria-label={name}
@@ -235,12 +265,12 @@ function Face({ size, height, name, hint, selected, today, closed, unavailable, 
       {...pressedState(selected)}
       {...(unavailable && { accessibilityState: { disabled: true, selected } })}
       // Yastık kutunun biraz içinde durur: komşu iki gün birbirine değmez.
-      style={[styles.cell, styles.face, { minHeight: height, borderWidth: inset, borderColor: 'transparent' }]}
+      style={[styles.cell, styles.face, { minHeight: height, paddingVertical: padding, borderWidth: inset, borderColor: 'transparent' }]}
     >
       <Animated.View style={[styles.ground, { borderRadius: radius, backgroundColor: token.selected, opacity: selected ? 1 : t.opacity.hidden }, transition(t.motion.state, 'opacity')]} />
       {today && (
         <View style={[styles.ground, { borderWidth: t.lineWidth.control, borderRadius: radius, borderColor: selected ? 'transparent' : token.today }]}>
-          <View style={[styles.dot, { width: token.dot, height: token.dot, borderRadius: t.radius.full, backgroundColor: selected ? token.text.selected : token.today }, today === 'corner' ? { top: token.gap, right: token.dotGap } : { bottom: token.dotGap, alignSelf: 'center' }]} />
+          <View style={[styles.dot, { width: token.dot, height: token.dot, borderRadius: t.radius.full, backgroundColor: selected ? token.text.selected : token.today }, spot[today]]} />
         </View>
       )}
       {children}

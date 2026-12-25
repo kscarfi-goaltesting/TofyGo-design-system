@@ -1,7 +1,7 @@
 import { Text } from '@ds/react-native';
 import { previewFolder } from '../../docs/src/doc/preview-folder.ts';
 
-const carried = ['theme', 'audience', 'contrast', 'motion', 'locale', 'sound'];
+const carried = ['theme', 'audience', 'contrast', 'motion', 'locale', 'text', 'sound'];
 
 /** Başka markanın aynı örneği: kendi derlemesinden, çerçevede gelir. */
 export function OtherBrand({ id, globals }: { id: string; globals: Record<string, string> }) {

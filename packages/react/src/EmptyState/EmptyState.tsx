@@ -1,11 +1,12 @@
 import { useId } from 'react';
 import { hasCharacter } from '@ds/brand';
-import { isCharacterPose, warnOnce, type EmptyStateProps as CoreEmptyStateProps } from '@ds/core';
+import { isCharacterPose, titleLetterWidth, warnOnce, type EmptyStateProps as CoreEmptyStateProps } from '@ds/core';
 import { EmblemIcon } from '@ds/icons';
 import { useApp } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { EmptyArt } from '../internal/empty-art.tsx';
 import type { WebProps } from '../internal/web-props.ts';
+import { Whole } from '../internal/whole.tsx';
 
 export interface EmptyStateProps extends CoreEmptyStateProps, WebProps<HTMLElement> {}
 
@@ -20,7 +21,7 @@ export function EmptyState({ title, description, action, icon = EmblemIcon, char
       <EmptyArt icon={icon} character={drawn} size={size} />
       <div className="ds-empty-state__text">
         <p id={titleId} className="ds-heading" data-size={size === 'lg' ? 'title' : 'card'}>
-          {title}
+          <Whole letter={titleLetterWidth}>{title}</Whole>
         </p>
         {description && <p className="ds-text">{description}</p>}
       </div>

@@ -9,7 +9,7 @@ import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { Text } from '../Text/Text.tsx';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
-import { useAtLeast, useUpTo } from '../internal/container.tsx';
+import { RowContext, useAtLeast, useUpTo } from '../internal/container.tsx';
 import { usePlaying } from '../internal/playing.ts';
 import { animate, fade, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -39,14 +39,16 @@ export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'lg
   const { playing } = usePlaying(lands ? newStamp : null, stampRing.delay + stampRing.duration);
   return (
     <Animated.View ref={ref as never} testID={testID} role="region" aria-label={title} style={[upTo, playing && animate([sink(t), stampRing]), style]}>
-      <Surface tone="record" padding="lg" rounded>
-        {/* Sayfanın adı solda, damga sayısı sağda. Sığmazsa sayı alta iner. */}
-        <View style={[styles.head, { gap: token.headGap }]}>
-          <Heading level={2}>{title}</Heading>
-          <Text tone="soft">{count === 0 ? messages.empty : messages.count(count)}</Text>
-        </View>
-        <Stamps stamps={stamps} newStamp={newStamp} onPressStamp={onPressStamp} size={size} settled={settled} landing={playing} room={2 * padding} />
-      </Surface>
+      <RowContext value={false}>
+        <Surface tone="record" padding="lg" rounded>
+          {/* Sayfanın adı solda, damga sayısı sağda. Sığmazsa sayı alta iner. */}
+          <View style={[styles.head, { gap: token.headGap }]}>
+            <Heading level={2}>{title}</Heading>
+            <Text tone="soft">{count === 0 ? messages.empty : messages.count(count)}</Text>
+          </View>
+          <Stamps stamps={stamps} newStamp={newStamp} onPressStamp={onPressStamp} size={size} settled={settled} landing={playing} room={2 * padding} />
+        </Surface>
+      </RowContext>
     </Animated.View>
   );
 }

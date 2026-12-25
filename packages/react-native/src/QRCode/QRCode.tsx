@@ -5,7 +5,6 @@ import { letterWidth, qrCode, QRCodeTexts, qrCorners, qrPath, qrView, useMessage
 import { QrCodeIcon } from '@ds/icons';
 import { useTokens } from '../AppProvider/context.ts';
 import { Icon } from '../Icon/Icon.tsx';
-import { Text } from '../Text/Text.tsx';
 import { useUpTo } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -23,7 +22,7 @@ function Caption({ children, size, color }: { children: string; size: QRCodeSize
   const padding = token.padding[size];
   // Son harfin arkasındaki aralık başa da konur: yazı kodun tam ortasında durur.
   return (
-    <NativeText selectable onTextLayout={onTextLayout} style={[type, styles.caption, { color, letterSpacing: token.tracking, paddingBottom: padding, paddingStart: padding + token.tracking, paddingEnd: padding }]}>
+    <NativeText selectable onTextLayout={onTextLayout} style={[type, styles.center, { color, letterSpacing: token.tracking, paddingBottom: padding, paddingStart: padding + token.tracking, paddingEnd: padding }]}>
       {children}
     </NativeText>
   );
@@ -52,9 +51,9 @@ export function QRCode({ value, label, caption, size = 'md', level = 'M', testID
           <View style={[styles.words, { padding: token.padding[size] }]}>
             <InkContext value={token.place.text}>
               {code === null ? (
-                <Text size="helper" align="center">
+                <NativeText textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" style={[t.type.helper, styles.center, { color: token.place.text }]}>
                   {texts.tooLong}
-                </Text>
+                </NativeText>
               ) : (
                 <Icon icon={QrCodeIcon} size="lg" tone="soft" />
               )}
@@ -77,5 +76,5 @@ const styles = StyleSheet.create({
   // Oran bir en küçük yüksekliktir. `aspectRatio` uzamaya izin vermezdi.
   least: { paddingBottom: '100%' },
   words: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  caption: { textAlign: 'center' },
+  center: { textAlign: 'center' },
 });

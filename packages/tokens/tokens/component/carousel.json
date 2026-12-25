@@ -46,7 +46,7 @@
         "value": 24,
         "unit": "px"
       },
-      "$description": "Bulunulan nokta. Her noktanın yeri de bu kadardır, komşusu kaymaz"
+      "$description": "Bulunulan nokta. Öbürleri iki yana açılıp ona yer verir"
     },
     "dot-scale": {
       "$type": "number",

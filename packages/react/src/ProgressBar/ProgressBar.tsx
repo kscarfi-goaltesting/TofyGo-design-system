@@ -19,6 +19,7 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
   const messageId = useId();
   const stopped = status === 'danger';
   useAdultOnly('danger', stopped);
+  warnOnce(stopped && !message && 'progress-bar:message', `Duran işin nedeni yazmıyor: "${label}". Renk tek başına anlatmaz, \`message\` ile ne olduğunu ve ne yapılacağını yaz.`);
   // Boş ders ya da daha gelmemiş sayı: çubuk boş durur.
   const max = clampNumber(whole, { min: 0 });
   const number = value === null ? null : clampNumber(value, { min: 0, max });

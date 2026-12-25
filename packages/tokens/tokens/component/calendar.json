@@ -3,7 +3,7 @@
   "calendar": {
     "day": {
       "$type": "dimension",
-      "$description": "Gün kutusunun yüksekliği ve en çok genişliği. Dar kapta `lg` da `md` kadar daralır; `md` kutusu yedi kez sığmıyorsa dar biçime geçilir",
+      "$description": "Gün kutusunun en çok eni ve boyu. Dar kapta `lg` ikisinde de `md` kadar küçülür; `md` kutusu yedi kez sığmıyorsa dar biçime geçilir",
       "md": {
         "$value": "{size.control.md}"
       },
@@ -55,6 +55,14 @@
       },
       "$description": "Nokta ile çerçeve arası"
     },
+    "dot-beside": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Dar biçimde nokta sayının yanındadır: çerçeveye bu kadar uzak durur, sayıya da çerçeveye de değmez"
+    },
     "section-gap": {
       "$type": "dimension",
       "$value": "{space.sm}",
@@ -79,12 +87,12 @@
     },
     "strong": {
       "$type": "typography",
-      "$description": "Seçili gün",
+      "$description": "Seçili gün: öbür günlerle aynı boyda, kalın",
       "md": {
         "$value": "{type.control.md}"
       },
       "lg": {
-        "$value": "{type.control.lg}"
+        "$value": "{type.control.md}"
       }
     },
     "part": {
@@ -101,10 +109,15 @@
       "$value": "{type.helper}",
       "$description": "Gün adı: ızgaranın başında, dar biçimde sayının altında"
     },
+    "number-width": {
+      "$type": "number",
+      "$value": 1.65,
+      "$description": "İki haneli kalın sayının istediği kutu, yazı boyunun katı. Üç markanın fontunda ölçüldü: sayı yuvarlak yastığın da içinde kalır. Büyük yazıda sayı bu ölçüye göre küçülür"
+    },
     "weekday-width": {
       "$type": "number",
-      "$value": 2.1,
-      "$description": "En geniş kısa gün adı (\"Cum\"), yazı boyunun katı. İki dilin on dört adı ölçüldü, küçük bir pay eklendi. Büyük yazıda yedi ad birlikte bu ölçüye göre küçülür"
+      "$value": 2.2,
+      "$description": "En geniş kısa gün adı (\"Cum\", \"Wed\"), yazı boyunun katı. Üç markanın fontunda iki dilin on dört adı ölçüldü, küçük bir pay eklendi. Büyük yazıda yedi ad birlikte bu ölçüye göre küçülür"
     },
     "text": {
       "$type": "color",

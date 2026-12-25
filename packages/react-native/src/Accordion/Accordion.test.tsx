@@ -1,4 +1,5 @@
-import { userEvent } from '@testing-library/react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Accordion } from './Accordion.tsx';
 
@@ -28,5 +29,17 @@ describe('Accordion', () => {
     expect(getByRole('button', { name: 'What does it cost?' })).toBeDisabled();
     await user.press(getByRole('button', { name: 'What does it cost?' }));
     expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  it('kelimenin ortasında biten satırda yazı küçülür', async () => {
+    const lines = (...parts: [string, number][]) => ({ nativeEvent: { lines: parts.map(([text, width]) => ({ text, width })) } });
+    const { getByText } = await render(<Accordion items={[{ id: 'notes', title: 'Öğretmenlerinizin', content: 'Not' }]} />);
+    const size = () => Number(StyleSheet.flatten(getByText('Öğretmenlerinizin').props.style).fontSize);
+    const whole = size();
+    await fireEvent(getByText('Öğretmenlerinizin'), 'textLayout', lines(['Öğretmenlerinizin', 160]));
+    expect(size()).toBe(whole);
+    await fireEvent(getByText('Öğretmenlerinizin'), 'textLayout', lines(['Öğretmenlerin', 124], ['izin', 34]));
+    expect(size()).toBeLessThan(whole);
+    expect(size()).toBeGreaterThanOrEqual(15);
   });
 });

@@ -1,5 +1,6 @@
 .ds-collapsible {
   min-inline-size: 0;
+  --_outer: var(--ds-inset, 0px);
 }
 
 /* Yazı kabın öbür içeriğiyle hizalıdır; basılı zemin iki yana taşar. */
@@ -22,9 +23,11 @@
   --_pressed: var(--ds-collapsible-pressed);
 }
 
+/* Yazıya kalan yer: kabın içinden ok çıkar. */
 .ds-collapsible__label {
   min-inline-size: 0;
   overflow-wrap: break-word;
+  --ds-inset: calc(var(--_outer) + var(--ds-size-icon-sm) + var(--ds-collapsible-gap));
 }
 
 .ds-collapsible__content {

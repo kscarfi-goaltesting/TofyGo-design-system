@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import { usePresence, type BannerProps as CoreBannerProps } from '@ds/core';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
-import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
+import { ContainerScope, useBasisItem, useContainer } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, fadeOut, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -19,7 +19,7 @@ export function Banner({ title, description, tone = 'info', icon, action, onClos
   const token = t.banner;
   const still = useReducedMotion();
   const { reached, onLayout } = useContainer();
-  const rowItem = useRowItem();
+  const place = useBasisItem(token.basis);
   const [open, setOpen] = useState(true);
   const { phase, isMounted, finish } = usePresence(open, still ? t.motion.reduced.duration : t.motion.open.duration);
   const closing = phase === 'closing';
@@ -37,7 +37,7 @@ export function Banner({ title, description, tone = 'info', icon, action, onClos
 
   if (!isMounted) return null;
   return (
-    <View ref={ref} testID={testID} onLayout={onLayout} style={[closing && styles.over, rowItem, style]}>
+    <View ref={ref} testID={testID} onLayout={onLayout} style={[closing && styles.over, place, style]}>
       {/* Kapanırken yeri hemen boşalır: sayfa yukarı gelir, şerit onun üstünden kayıp çekilir. */}
       <View style={closing && styles.clip} aria-hidden={closing}>
         <Animated.View

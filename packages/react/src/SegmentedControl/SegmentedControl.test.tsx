@@ -65,6 +65,23 @@ describe('SegmentedControl', () => {
     expect(track.getBoundingClientRect().width).toBeLessThanOrEqual(200);
   });
 
+  it('yan boşluğu daralan parçalar kabın enini bölüşür, dizi kısalmaz', async () => {
+    const box = (width: number) => (
+      <div style={{ width }}>
+        <SegmentedControl label="Level" size="xl" options={levels} />
+      </div>
+    );
+    const { getByRole, update } = await render(box(600));
+    const track = getByRole('radiogroup').element().querySelector<HTMLElement>('.ds-segmented-control__track') ?? (getByRole('radiogroup').element() as HTMLElement);
+    const natural = Math.floor(track.getBoundingClientRect().width);
+    expect(natural).toBeLessThan(600);
+    await update(box(natural - 20));
+    await expect.poll(() => track.dataset.fit).toBe('close');
+    expect(track.getBoundingClientRect().width).toBe(natural - 20);
+    const parts = [...track.querySelectorAll('label')].map((part) => part.getBoundingClientRect());
+    expect(new Set(parts.map(({ top }) => top)).size).toBe(1);
+  });
+
   it('form içinde adıyla gönderilir', async () => {
     const { container } = await render(
       <form>

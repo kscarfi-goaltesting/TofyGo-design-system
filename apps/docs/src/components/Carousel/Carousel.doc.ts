@@ -31,7 +31,7 @@ export default {
     { topic: 'Çok kart', text: 'Sekizden çok durakta noktalar yerine "3 / 12" yazar.' },
     { topic: 'Değer', text: '`onChange` kart durunca bir kez gelir, geçerken önünden geçilenler söylenmez.' },
     { topic: 'Ses', text: 'Butonlar dokunma sesi verir, kaydırma sessizdir.' },
-    { topic: 'Uzun metin', text: 'Kart içindeki yazıyla uzar. Sıra en uzun kartın yüksekliğini alır.' },
+    { topic: 'Uzun metin', text: 'Kart içindeki yazıyla uzar. Yazısı kısa olan da en uzununun boyunu alır, sıranın altı düz durur.' },
     { topic: 'Boş hâl', text: 'Yoktur: gösterilecek kart yoksa sıra konmaz. Tek kartta butonlar görünmez.' },
     { topic: 'Hata hâli', text: 'Kendi hata hâli yoktur. Gelemeyen görsel yerine kartın içindeki `Image` alt metni yazar.' },
   ],
@@ -39,7 +39,7 @@ export default {
     story: 'Default',
     moments: [
       { when: 'Parmak kaydırırken', what: 'Kart parmağı izler, bırakınca en yakın durağa oturur.', tokens: ['motion.open'] },
-      { when: 'Durak değişince', what: 'Bulunulan nokta genişler, öncekiler küçülür.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Durak değişince', what: 'Bulunulan nokta genişler, öbürleri iki yana açılıp yer verir. Aralık hep aynıdır.', tokens: ['motion.open', 'motion.fade'] },
       { when: 'Azaltılmış harekette', what: 'Buton kartı kaydırmadan yerine koyar.', tokens: ['motion.reduced'] },
     ],
   },

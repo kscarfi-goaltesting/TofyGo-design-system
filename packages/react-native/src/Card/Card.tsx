@@ -1,10 +1,9 @@
-import { use } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { CardProps as CoreCardProps } from '@ds/core';
 import { CheckCircleIcon } from '@ds/icons';
 import { overrideColors, type Tokens } from '@ds/tokens/native';
 import { TokensContext, useTokens } from '../AppProvider/context.ts';
-import { ContainerScope, RowContext, useContainer, useRowItem } from '../internal/container.tsx';
+import { ContainerScope, useBasisItem, useContainer } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { Mark } from '../internal/Mark.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -28,10 +27,7 @@ const inactiveTokens = fromTokens((t: Tokens) => {
 export function Card({ children, size = 'lg', onPress, selected, disabled, accessibilityLabel, testID, style, ref }: CardProps) {
   const t = useTokens();
   const { reached, onLayout } = useContainer(t.card.padding[size] * 2);
-  const row = use(RowContext);
-  const rowItem = useRowItem();
-  // Kart genişliğini yazısından almaz: tek harfli kart da komşusu kadardır. Yer dar gelirse küçülür.
-  const place: StyleProp<ViewStyle> = row === true || row === 'aligned' ? [{ width: t.card.basis + 2 * t.card.padding[size], maxWidth: '100%' }, rowItem] : rowItem;
+  const place = useBasisItem(t.card.basis + 2 * t.card.padding[size]);
   const selectable = selected !== undefined;
   const line = onPress && !disabled ? t.lineWidth.control : 0;
   const box = {

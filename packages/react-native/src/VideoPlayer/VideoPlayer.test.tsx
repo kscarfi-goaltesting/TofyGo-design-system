@@ -144,4 +144,18 @@ describe('VideoPlayer', () => {
     await userEvent.setup().press(getByRole('button', { name: 'Play' }));
     expect(getByText('No video right now. Try again.')).toBeTruthy();
   });
+
+  it('kartın koyusu görüntünün köşesinden görünmez', async () => {
+    const { getByTestId, getByRole, send } = await setUp({ poster: 'kapak.webp' });
+    const picture = () => getByTestId('ratio').parent!;
+    const card = () => getByTestId('video').children[0] as ReturnType<typeof picture>;
+    const corner = (node: ReturnType<typeof picture>) => Number(StyleSheet.flatten(node.props.style).borderTopLeftRadius);
+    // Köşesiz markada ikisi de düzdür.
+    const isUnder = () => corner(card()) > corner(picture()) || corner(picture()) === 0;
+    expect(isUnder()).toBe(true);
+    expect(picture()).not.toHaveStyle({ backgroundColor: expect.any(String) });
+    await fireEvent.press(getByRole('button', { name: 'Play' }));
+    await send(...begin);
+    expect(isUnder()).toBe(true);
+  });
 });

@@ -6,7 +6,7 @@ import { Divider } from '../Divider/Divider.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { Switch } from '../Switch/Switch.tsx';
 import { useTokens } from '../AppProvider/context.ts';
-import { ContainerScope, restOfRow, useContainer, useRowItem } from '../internal/container.tsx';
+import { ContainerScope, restOfRow, useBasisItem, useContainer } from '../internal/container.tsx';
 import { BesideLine } from '../internal/line-box.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useSample } from '../internal/sample.ts';
@@ -22,7 +22,7 @@ export function SoundSettings({ store: own, testID, style, ref }: SoundSettingsP
   const sample = useSample(store);
   const shown = soundChannels.filter((channel) => !store || store.channels.includes(channel) || store.missing?.includes(channel));
   const t = useTokens();
-  const rowItem = useRowItem();
+  const place = useBasisItem(t.size.content.narrow);
   const { reached, onLayout } = useContainer();
   const [column, setColumn] = useState(0);
   const token = t.soundSettings;
@@ -32,7 +32,7 @@ export function SoundSettings({ store: own, testID, style, ref }: SoundSettingsP
   if (!store) warnOnce('sound-settings:store', 'SoundSettings bir oynatıcı bulamadı, anahtarlar kapalı duruyor. AppProvider\'a `player` ya da SoundSettings\'e `store` ver.');
   const note = { wide, column };
   return (
-    <View ref={ref} testID={testID} onLayout={onLayout} style={[{ gap: token.rowGap, maxWidth: token.maxWidth }, rowItem, style]}>
+    <View ref={ref} testID={testID} onLayout={onLayout} style={[{ gap: token.rowGap, maxWidth: token.maxWidth }, place, style]}>
       <ContainerScope reached={reached}>
         {shown.map((channel, index) => {
           const name = messages[channel];

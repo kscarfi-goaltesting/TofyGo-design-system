@@ -8,7 +8,7 @@ import { Heading } from '../Heading/Heading.tsx';
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { Text } from '../Text/Text.tsx';
 import { useTokens } from '../AppProvider/context.ts';
-import { ContainerScope, RowContext, useContainer, useRowItem } from '../internal/container.tsx';
+import { ContainerScope, RowContext, useBasisItem, useContainer } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { MovingGroup, Passing, useMoves } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -20,7 +20,7 @@ export function ReportCard({ title, summary, children, nextStep, action, loading
   const t = useTokens();
   const token = t.reportCard;
   const { reached, onLayout } = useContainer(token.padding[size] * 2);
-  const rowItem = useRowItem();
+  const place = useBasisItem(t.card.basis + 2 * token.padding[size]);
   const empty = emptyText ?? (summary || children ? undefined : messages.empty);
   // Başlık yerinde durur. Yüklenen özet, çubuklar ve sonraki adım birlikte belirir, yer tutucu onların üstünden solar.
   const turn = useFresh(Boolean(loading));
@@ -28,7 +28,7 @@ export function ReportCard({ title, summary, children, nextStep, action, loading
   const loaded = turn[1] && arrives;
   return (
     <MovingGroup>
-      <View ref={ref} testID={testID} onLayout={onLayout} style={[{ gap: token.gap, padding: token.padding[size], borderRadius: token.radius, backgroundColor: token.fill }, rowItem, style]}>
+      <View ref={ref} testID={testID} onLayout={onLayout} style={[{ gap: token.gap, padding: token.padding[size], borderRadius: token.radius, backgroundColor: token.fill }, place, style]}>
         <ContainerScope reached={reached}>
           <InkContext value={t.text.default}>
             <View style={{ gap: token.textGap }}>

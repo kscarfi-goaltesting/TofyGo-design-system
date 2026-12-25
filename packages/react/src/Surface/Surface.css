@@ -50,6 +50,27 @@
   --ds-logo-second: var(--ds-text-default);
 }
 
+/* Zeminin kendisi koyu ya da canlıysa durum renkleri de okunmaz: hata, doğru ve seçim ana metnin rengindedir. Anlamı ikon ve kelime taşır. */
+.ds-surface__content:where([data-solid='dense']) {
+  --ds-text-danger: var(--ds-text-default);
+  --ds-icon-danger: var(--ds-text-default);
+  --ds-icon-not-yet: var(--ds-text-default);
+  --ds-icon-correct: var(--ds-text-default);
+  --ds-icon-info: var(--ds-text-default);
+  --ds-icon-reward: var(--ds-text-default);
+  --ds-border-danger: var(--ds-text-default);
+  --ds-border-not-yet: var(--ds-text-default);
+  --ds-border-correct: var(--ds-text-default);
+  --ds-border-info: var(--ds-text-default);
+  --ds-border-selected: var(--ds-text-default);
+  --ds-border-placeholder: var(--ds-text-default);
+}
+
+/* Sakin zemin açık temada ikincil butonla aynı renktedir: buton burada zeminden ayrılan dolgusunu alır. */
+.ds-surface:where([data-tone='calm']) > .ds-surface__content {
+  --ds-fill-secondary-default: var(--ds-fill-secondary-on-calm);
+}
+
 /* Koyu temanın ana butonu marka zemininde kapalı buton gibi durur. Burada ana dolgu zeminin tersidir. */
 .ds-surface:where([data-tone='brand']) > .ds-surface__content {
   --ds-fill-primary-default: var(--ds-fill-inverse-default);

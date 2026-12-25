@@ -8,7 +8,7 @@ import { audienceFor } from '../../docs/src/audience.ts';
 import { nestedModes } from '../../docs/src/nested.ts';
 import { pretendVideo } from '../../docs/src/media/demo-video.tsx';
 import { previewPlayer, Sound } from '../../docs/src/preview-player.tsx';
-import { shared, sharedValues } from '../../docs/.storybook/toolbar.ts';
+import { applyText, shared, sharedValues } from '../../docs/.storybook/toolbar.ts';
 import { OtherBrand } from './OtherBrand.tsx';
 import '../../docs/src/quiet-focus.ts';
 import './frame.css';
@@ -44,6 +44,7 @@ const preview: Preview = {
   loaders: [fonts],
   decorators: [
     (Story, { id, globals, parameters }) => {
+      applyText(globals.text);
       if (globals.brand !== __BRAND__) return <OtherBrand id={id} globals={globals} />;
       const { outer, inner } = nestedModes(globals.nested, { theme: globals.theme, audience: parameters.audience ?? audienceFor(id, globals.audience), contrast: globals.contrast, motion: globals.motion });
       const shown = (

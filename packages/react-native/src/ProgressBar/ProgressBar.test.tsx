@@ -24,4 +24,19 @@ describe('ProgressBar', () => {
     expect(warn).toHaveBeenCalledTimes(1);
     warn.mockRestore();
   });
+
+  it('duran işin nedeni yazılmazsa geliştiriciyi uyarır', async () => {
+    resetWarnings();
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    await render(<ProgressBar label="Class list" value={6} max={10} status="danger" message="The upload stopped. Try again." />, { audience: 'adult' });
+    expect(warn).not.toHaveBeenCalled();
+    await render(<ProgressBar label="Class list" value={6} max={10} status="danger" />, { audience: 'adult' });
+    expect(warn.mock.calls).toEqual([[expect.stringContaining('message')]]);
+    warn.mockRestore();
+  });
+
+  it('cümle iki satıra inince ikon ilk satırın yanında kalır', async () => {
+    const { getByText } = await render(<ProgressBar label="Class list" value={6} max={10} status="danger" message="The upload stopped. Try again." />, { audience: 'adult' });
+    expect(getByText('The upload stopped. Try again.').parent).toHaveStyle({ flexDirection: 'row', alignItems: 'flex-start' });
+  });
 });

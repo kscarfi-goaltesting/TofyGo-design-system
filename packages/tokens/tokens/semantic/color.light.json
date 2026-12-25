@@ -233,6 +233,11 @@
         "$value": "{ref.soft.200}",
         "$description": "İkincil buton"
       },
+      "on-calm": {
+        "$type": "color",
+        "$value": "{ref.white}",
+        "$description": "İkincil butonun sakin zemindeki dolgusu. Açık temada zemin butonla aynı renktedir, buton orada beyazdır"
+      },
       "pressed": {
         "$type": "color",
         "$value": "{ref.soft.300}",

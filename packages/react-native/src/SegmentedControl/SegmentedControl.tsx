@@ -93,7 +93,7 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
     <FieldShell label={label} hideLabel={hideLabel} group="radiogroup" hug style={style}>
       <View>
         {share.probe}
-        <View ref={ref} testID={testID} style={[styles.track, fullWidth && styles.full, share.measuring && styles.measuring, { padding: token.inset, borderRadius: radius, backgroundColor: token.track }]}>
+        <View ref={ref} testID={testID} style={[styles.track, share.fills && styles.full, share.measuring && styles.measuring, { padding: token.inset, borderRadius: radius, backgroundColor: token.track }]}>
           {!share.measuring && (
             <Slide
               slide={slide}
@@ -104,7 +104,7 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
             />
           )}
           {options.map((option) => (
-            <View key={option.value} onLayout={slide.measure(option.value)} style={[styles.share, { minWidth: t.size.touch }, (fullWidth || share.wraps || slide.wraps) && styles.grow, share.measuring && styles.natural, share.style(option)]}>
+            <View key={option.value} onLayout={slide.measure(option.value)} style={[styles.share, { minWidth: t.size.touch }, (share.fills || share.wraps || slide.wraps) && styles.grow, share.measuring && styles.natural, share.style(option)]}>
               <Segment
                 option={option}
                 size={size}
@@ -174,6 +174,8 @@ function useShares(options: readonly Option[], size: Size, side: number, fullWid
   const share = known ? equalShare(options.map(need), room) : undefined;
   return {
     ...form,
+    /** Parçalar kabın enini bölüşür. Yan boşluğu daralan dizi de böyledir: büyük boy dar yerde küçüğünden kısa görünmez. */
+    fills: fullWidth || form.padding === snug,
     /** Hiçbir görünüş tek satıra sığmıyor. Yerler henüz yeniden ölçülmeden bilinir. */
     wraps: fitting === undefined,
     /** İlk kare: yazılar tek satırda ölçülür. Zemin henüz çizilmez, yoksa yanlış yerde belirip atlardı. */

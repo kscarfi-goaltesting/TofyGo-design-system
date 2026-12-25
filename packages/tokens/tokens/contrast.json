@@ -1,6 +1,6 @@
 {
   "$description": "Her modda ölçülen renk çiftleri. Sayı beklenenden farklıysa derleme durur: bir çift sessizce kaybolmasın.",
-  "expected": 1170,
+  "expected": 1426,
   "minimum": {
     "normal": {
       "text": 4.5,
@@ -179,7 +179,74 @@
       ],
       "on": [
         "fill.secondary.default",
-        "fill.secondary.pressed"
+        "fill.secondary.pressed",
+        "fill.secondary.on-calm"
+      ]
+    },
+    {
+      "what": "Hata cümlesi büyük zeminde. Karşılama, marka ve vurgu zemininde Surface onu ana metnin rengine çevirir",
+      "kind": "text",
+      "fg": [
+        "text.danger"
+      ],
+      "on": [
+        "tone.page.surface",
+        "tone.calm.surface",
+        "tone.record.surface",
+        "tone.notice.surface",
+        "tone.success.surface",
+        "tone.play.surface"
+      ]
+    },
+    {
+      "what": "Hata cümlesi gece zemininde",
+      "kind": "text",
+      "scope": "dark",
+      "fg": [
+        "text.danger"
+      ],
+      "on": [
+        "tone.finale.surface"
+      ]
+    },
+    {
+      "what": "Durum işareti büyük zeminde. Karşılama, marka ve vurgu zemininde Surface onu ana metnin rengine çevirir",
+      "kind": "ui",
+      "fg": [
+        "icon.danger",
+        "icon.not-yet",
+        "icon.correct",
+        "icon.info",
+        "border.danger",
+        "border.not-yet",
+        "border.correct",
+        "border.selected"
+      ],
+      "on": [
+        "tone.page.surface",
+        "tone.calm.surface",
+        "tone.record.surface",
+        "tone.notice.surface",
+        "tone.success.surface",
+        "tone.play.surface"
+      ]
+    },
+    {
+      "what": "Durum işareti gece zemininde",
+      "kind": "ui",
+      "scope": "dark",
+      "fg": [
+        "icon.danger",
+        "icon.not-yet",
+        "icon.correct",
+        "icon.info",
+        "border.danger",
+        "border.not-yet",
+        "border.correct",
+        "border.selected"
+      ],
+      "on": [
+        "tone.finale.surface"
       ]
     },
     {

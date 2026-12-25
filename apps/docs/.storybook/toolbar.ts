@@ -13,7 +13,12 @@ export const shared = {
   audience: choice('Kitle', 'user', { child: 'Çocuk', adult: 'Yetişkin' }),
   contrast: choice('Kontrast', 'contrast', { normal: 'Normal', high: 'Yüksek' }),
   motion: choice('Hareket', 'play', { auto: 'Hareketli', reduce: 'Az hareket' }),
+  text: choice('Yazı boyu', 'zoom', { 100: '%100', 125: '%125', 150: '%150', 200: '%200' }),
   locale: choice('Dil', 'globe', { en: 'English', tr: 'Türkçe' }),
   sound: choice('Ses ve titreşim', 'speaker', { off: 'Sessiz', on: 'Sesli' }),
 };
-export const sharedValues = { brand: __BRAND__, theme: 'light', audience: 'child', contrast: 'normal', motion: 'auto', locale: 'en', sound: 'off', nested: 'none' };
+/** Kullanıcının yazı boyu. Sayfanın kökündedir: web `rem` ile, native önizleme `react-native.tsx` ile okur. */
+export function applyText(text: string | undefined): void {
+  document.documentElement.style.fontSize = text && text !== '100' ? `${text}%` : '';
+}
+export const sharedValues = { brand: __BRAND__, theme: 'light', audience: 'child', contrast: 'normal', motion: 'auto', text: '100', locale: 'en', sound: 'off', nested: 'none' };

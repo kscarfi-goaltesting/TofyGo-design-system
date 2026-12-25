@@ -29,6 +29,7 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
   const rowItem = useRowItem();
   const stopped = status === 'danger';
   useAdultOnly('danger', stopped);
+  warnOnce(stopped && !message && 'progress-bar:message', `Duran işin nedeni yazmıyor: "${label}". Renk tek başına anlatmaz, \`message\` ile ne olduğunu ve ne yapılacağını yaz.`);
   const shown = useRef(false);
   useAnnounce(message, shown);
   // Boş ders ya da daha gelmemiş sayı: çubuk boş durur.
@@ -106,7 +107,8 @@ const styles = StyleSheet.create({
   value: { flexDirection: 'row', alignItems: 'center', maxWidth: '60%' },
   under: { maxWidth: '100%', marginStart: 'auto' },
   number: { flexShrink: 1, fontVariant: ['tabular-nums'] },
-  message: { flexDirection: 'row' },
+  // İkon ilk satırın hizasında durur: gerilirse iki satırlık cümlenin ortasına iner.
+  message: { flexDirection: 'row', alignItems: 'flex-start' },
   whole: { width: '100%' },
   track: { overflow: 'hidden' },
   grow: { flexGrow: 1, flexShrink: 1 },

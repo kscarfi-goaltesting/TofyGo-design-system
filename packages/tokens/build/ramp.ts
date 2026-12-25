@@ -20,7 +20,7 @@ const ladder = {
 /** Ana renkten çıkan aileler: yumuşak eş, metin ve koyu zemin, sayfa. */
 const fromBrand = {
   soft: { 100: [0.942, 0.13], 200: [0.912, 0.21], 300: [0.866, 0.3], 400: [0.732, 0.6], 450: [0.696, 0.63], 500: [0.667, 0.52], 550: [0.594, 0.58], 600: [0.569, 0.6], 650: [0.498, 0.57], 700: [0.441, 0.54] },
-  ink: { 500: [0.469, 0.38], 600: [0.378, 0.52], 700: [0.315, 0.48], 800: [0.278, 0.43], 900: [0.238, 0.36] },
+  ink: { 500: [0.469, 0.38], 600: [0.378, 0.52], 700: [0.315, 0.48], 800: [0.278, 0.43], 900: [0.238, 0.36], 950: [0.205, 0.32] },
   page: { 100: [0.976, 0.06] },
 } as const satisfies Record<string, Record<number, Step>>;
 
@@ -96,7 +96,7 @@ async function rulesOf(colors: ReadonlyMap<string, string>, others: Record<strin
 }
 
 /** Zemin yerinde durur, üstündeki oynar. Beyaz hiç oynamaz: beyaz yazının zemini koyulaşır. */
-const still = (name: string): number => (name === 'white' ? 3 : /^(page|record|play)\.|\.[123]00$|^ink\.[789]00$/.test(name) ? 2 : 1);
+const still = (name: string): number => (name === 'white' ? 3 : /^(page|record|play)\.|\.[123]00$|^ink\.([789]00|950)$/.test(name) ? 2 : 1);
 
 /** Karışan iki zeminden hangisi yerinde kalır? Kullanıcının verdiği renk, sonra ana renkten çıkanlar, sonra anlamı olan yeşil, sarı ve kırmızı. */
 const firm = (name: string, given: ReadonlySet<string>): number => (given.has(name) || name === 'white' ? 9 : /^(soft|ink|page|brand)\./.test(name) ? 5 : /^(green|accent|red)\./.test(name) ? 3 : 1);

@@ -31,7 +31,7 @@ export default {
     { topic: 'Kelimenin sesi', text: 'Bu ayarlara bağlı değildir. Üç kanal kapalıyken de `AudioButton` çalışır.' },
     { topic: 'Oynatıcı', text: 'Ayarları `AppProvider`\'a verilen `player` tutar. Uygulama seçimi `onSettingsChange` içinde saklar.' },
     { topic: 'Müzik', text: 'Uygulama `createMusic` çağırınca satırı gelir. Çağırmazsa satır hiç çizilmez: açılacak bir müzik yoktur.' },
-    { topic: 'Boş hâl', text: 'Markanın sesi ya da titreşimi yoksa o satır da çizilmez. Üçü de yoksa yalnızca kelimenin sözü kalır.' },
+    { topic: 'Boş hâl', text: 'Markanın sesi, titreşimi ya da müziği yoksa o satır da çizilmez. Üçü de yoksa yalnızca kelimenin sözü kalır.' },
     { topic: 'Hata hâli', text: 'Oynatıcı verilmediyse anahtarlar kapalıdır ve basılmaz. Konsol geliştiriciye ne vereceğini söyler.' },
   ],
   motion: {

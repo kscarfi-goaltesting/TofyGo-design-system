@@ -216,6 +216,11 @@
         "$value": "{ref.soft.700}",
         "$description": "İkincil buton"
       },
+      "on-calm": {
+        "$type": "color",
+        "$value": "{ref.soft.700}",
+        "$description": "İkincil butonun sakin zemindeki dolgusu. Açık temada zemin butonla aynı renktedir, buton orada beyazdır"
+      },
       "pressed": {
         "$type": "color",
         "$value": "{ref.soft.650}"
@@ -491,8 +496,8 @@
       },
       "emblem": {
         "$type": "color",
-        "$value": "{ref.ink.800}",
-        "$description": "Yüzeyin dev izi: zeminin bir ton yanı"
+        "$value": "{ref.ink.950}",
+        "$description": "Yüzeyin dev izi: zeminden bir ton koyu. Kart onun üstünde kaybolmaz"
       }
     },
     "calm": {

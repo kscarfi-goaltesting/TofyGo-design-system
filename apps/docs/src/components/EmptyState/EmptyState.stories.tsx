@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 /** Çocuğun boş ekranı: Tofy oturup bekler. */
 export const WithCharacter: Story = { args: { icon: undefined, character: 'empty', size: 'lg' } };
-/** Kartın içinde. Tofy bir kez bakar ve durur. */
+/** Boş kelime defteri: Tofy bir kez bakar ve durur. */
 export const PeekIn: Story = { args: { title: 'No words here yet', icon: undefined, character: 'peek-in', action: <Button>Play a game</Button> } };
 /** Kartın içinde ve bütün ekranda. */
 export const Overview: Story = {

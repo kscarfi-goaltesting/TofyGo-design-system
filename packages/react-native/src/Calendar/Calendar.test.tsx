@@ -52,8 +52,26 @@ describe('Calendar', () => {
     const { getByText } = await show(312);
     const sizes = ['Mon', 'Tue', 'Wed', 'Sun'].map((name): number => StyleSheet.flatten(getByText(name, { includeHiddenElements: true }).props.style).fontSize);
     expect(new Set(sizes).size).toBe(1);
-    // Kutu 48 px, en geniş ad yazı boyunun 2,1 katı.
-    expect(sizes[0]! * 2 * 2.1).toBeCloseTo(48);
+    // Kutu 48 px, en geniş ad yazı boyunun 2,2 katı.
+    expect(sizes[0]! * 2 * 2.2).toBeCloseTo(48);
+    jest.restoreAllMocks();
+  });
+
+  it.each([
+    [1, { top: 10, right: 3 }],
+    [2, { top: 2, alignSelf: 'center' }],
+  ])('dar kapta sayı ve ad yastığın içindedir, nokta sayıya değmez (yazı %i kat)', async (fontScale, spot) => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 320, height: 800, scale: 3, fontScale });
+    const { root, getByRole, getAllByText } = await show(272, { defaultValue: null });
+    const shown = (text: string): number => StyleSheet.flatten(getAllByText(text, { includeHiddenElements: true })[0]!.props.style).fontSize * fontScale;
+    // Kutu 48 px. İki haneli sayı yazı boyunun 1,65, en geniş ad 2,2 katı yer ister; ad bugünün çerçevesinin de içindedir.
+    expect(Math.round(shown('30') * 1.65)).toBeLessThanOrEqual(48);
+    expect(Math.round(shown('Wed') * 2.2)).toBeLessThanOrEqual(40);
+    const dots = root!.queryAll(({ props }) => StyleSheet.flatten(props.style)?.width === 4);
+    expect(dots).toHaveLength(1);
+    expect(dots[0]).toHaveStyle(spot);
+    // Nokta üste çıkınca yazı da o kadar iner, kutu onunla uzar.
+    expect(getByRole('button', { name: /, Today$/ })).toHaveStyle({ paddingVertical: fontScale === 2 ? 8 : 0 });
     jest.restoreAllMocks();
   });
 

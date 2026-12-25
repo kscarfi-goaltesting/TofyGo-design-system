@@ -1,6 +1,8 @@
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { FlatList, Text } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
+import { Card } from '../Card/Card.tsx';
 import { Carousel } from './Carousel.tsx';
 
 const items = ['Istanbul', 'London', 'Tokyo', 'Cairo'].map((city) => ({ id: city, label: city, content: <Text>{city}</Text> }));
@@ -61,5 +63,21 @@ describe('Carousel', () => {
     await act(async () => jest.advanceTimersByTime(200));
     expect(onChange).toHaveBeenCalledWith(2);
     expect(getByRole('button', { name: 'Next' })).toBeDisabled();
+  });
+
+  it('yazısı kısa olan kart en uzununun boyuna uzar', async () => {
+    const cards = items.map((item) => ({ ...item, content: <Card testID={item.id}>{item.content}</Card> }));
+    const { getByTestId } = await render(<Carousel testID="cities" label="Cities" items={cards} />);
+    await fireEvent(getByTestId('cities').children[0] as never, 'layout', measure);
+    // Kartı saran kutuyu dizi en uzun karta göre gerer, kart da o kutuyu doldurur.
+    expect(getByTestId('Istanbul')).toHaveStyle({ flex: 1 });
+  });
+
+  it('noktaların arası hep eşittir: bulunulan genişler, öbürleri iki yana açılır', async () => {
+    const { getByTestId } = await render(<Carousel testID="cities" label="Cities" items={items} defaultValue={1} />);
+    await fireEvent(getByTestId('cities').children[0] as never, 'layout', measure);
+    const dots = getByTestId('cities').queryAll((node) => styleOf(node).width === 8 && styleOf(node).height === 8);
+    expect(dots.map((dot) => styleOf(dot).transform)).toEqual([[{ translateX: -8 }], [{ translateX: 0 }], [{ translateX: 8 }], [{ translateX: 8 }]]);
+    expect(styleOf(dots[1]!.children[0] as typeof dots[0])).toMatchObject({ left: -8, right: -8, opacity: 1 });
   });
 });

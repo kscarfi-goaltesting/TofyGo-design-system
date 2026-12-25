@@ -81,6 +81,19 @@ describe('SegmentedControl', () => {
     expect(container.queryAll((node) => node.type === 'RNSVGSvgView')).toHaveLength(3);
   });
 
+  it('yan boşluğu daralan parçalar kabın enini bölüşür, dizi kısalmaz', async () => {
+    const { container, getByText, getByTestId, getByRole } = await render(<SegmentedControl testID="track" shape="rounded" size="xl" label="Level" options={levels} />);
+    for (const { label } of levels) await fireEvent(getByText(label), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 60, height: 24 } } });
+    const grows = () => (getByTestId('track').children.slice(-levels.length) as Host[]).map(({ props }) => StyleSheet.flatten(props.style).flexGrow);
+    await giveRoom(container, 400);
+    expect(getByTestId('track')).toHaveStyle({ alignSelf: 'flex-start' });
+    expect(grows()).toEqual([undefined, undefined, undefined]);
+    await giveRoom(container, 300);
+    expect(getByRole('radio', { name: 'Medium' })).toHaveStyle({ paddingHorizontal: 12 });
+    expect(getByTestId('track')).toHaveStyle({ alignSelf: 'stretch' });
+    expect(grows()).toEqual([1, 1, 1]);
+  });
+
   it('sığmayınca ikonlar gider, yazının iki yanı ezilmez', async () => {
     const { container, getByText, getByRole } = await render(<SegmentedControl shape="rounded" label="Practice" options={levels.map((level) => ({ ...level, icon: BookIcon }))} />);
     const resize = (host: Host, width: number) => fireEvent(host, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 48 } } });

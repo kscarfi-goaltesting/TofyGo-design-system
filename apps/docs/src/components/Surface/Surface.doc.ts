@@ -34,7 +34,8 @@ export default {
     { topic: 'Tam ekran', text: '`fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir.' },
     { topic: 'Uzun metin', text: 'Yazı izin üstüne gelse de okunur, çünkü iz zeminin yalnızca bir ton farklısıdır. Yüzey içerikle uzar.' },
     { topic: 'Boş hâl', text: 'Yoktur: boş yüzey yalnızca renkli bir alandır. İçinde her zaman bir söz ya da iş durur.' },
-    { topic: 'Hata hâli', text: 'Yoktur: yüzeyin rengi sonuç anlatmaz.' },
+    { topic: 'Hata hâli', text: 'Yüzeyin rengi sonuç anlatmaz. İçindeki formun hata cümlesi `welcome`, `brand` ve `accent` üstünde yazının rengine geçer, çünkü kırmızı orada okunmaz. Hatayı ikon ve cümle söyler.' },
+    { topic: '`calm` üstünde ikincil buton', text: 'Açık temada beyaz dolguya geçer. Kendi lila dolgusu zeminle aynı renktir ve buton kaybolurdu.' },
   ],
   motion: { moments: [] },
   writing: {

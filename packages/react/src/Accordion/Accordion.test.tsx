@@ -1,5 +1,6 @@
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
+import { ClockIcon } from '@ds/icons';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
 import { Accordion } from './Accordion.tsx';
 
@@ -43,5 +44,20 @@ describe('Accordion', () => {
     await userEvent.tab();
     await userEvent.tab();
     await expect.element(getByRole('button', { name: 'Second' })).toHaveFocus();
+  });
+
+  it('uzun kelime dar yerde ortadan bölünmez, yazı küçülür', async () => {
+    const { container } = await render(
+      <div style={{ containerType: 'inline-size', width: 240 }}>
+        <Accordion items={[{ id: 'notes', icon: ClockIcon, title: 'Öğretmenlerinizin notları', content: 'Not' }]} size="lg" />
+      </div>,
+    );
+    await document.fonts.ready;
+    const words = container.querySelector('.ds-accordion__title .ds-whole')!.firstChild!;
+    const range = document.createRange();
+    range.selectNodeContents(words);
+    range.setEnd(words, 'Öğretmenlerinizin'.length);
+    expect(range.getClientRects()).toHaveLength(1);
+    expect(Number.parseFloat(getComputedStyle(words.parentElement!).fontSize)).toBeGreaterThanOrEqual(15);
   });
 });

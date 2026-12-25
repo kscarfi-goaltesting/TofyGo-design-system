@@ -1,11 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { useDisclosure, type CollapsibleProps as CoreCollapsibleProps } from '@ds/core';
+import { letterWidth, useDisclosure, type CollapsibleProps as CoreCollapsibleProps } from '@ds/core';
 import { useTokens } from '../AppProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { SectionArrow, SectionBody } from '../internal/section.tsx';
+import { useWholeWords } from '../internal/whole-words.ts';
 
 export interface CollapsibleProps extends CoreCollapsibleProps, NativeProps {}
 
@@ -14,6 +15,8 @@ export function Collapsible({ label, openLabel = label, children, open, defaultO
   const t = useTokens();
   const rowItem = useRowItem();
   const token = t.collapsible;
+  const words = isOpen ? openLabel : label;
+  const { type, onTextLayout } = useWholeWords(words, token.type, letterWidth);
   return (
     <View ref={ref} testID={testID} style={[rowItem, style]}>
       {/* Yazı kabın öbür içeriğiyle hizalıdır; basılı zemin iki yana taşar. */}
@@ -26,7 +29,9 @@ export function Collapsible({ label, openLabel = label, children, open, defaultO
         style={[styles.trigger, { gap: token.gap, minHeight: token.height, marginHorizontal: -token.bleed, paddingHorizontal: token.bleed }]}
       >
         <InkContext value={token.text}>
-          <Text style={[token.type, styles.label, { color: token.text }]}>{isOpen ? openLabel : label}</Text>
+          <Text onTextLayout={onTextLayout} style={[type, styles.label, { color: token.text }]}>
+            {words}
+          </Text>
           <SectionArrow isOpen={isOpen} />
         </InkContext>
       </PressBox>

@@ -26,8 +26,11 @@
   outline-offset: calc(-1 * var(--ds-line-width-focus));
 }
 
+/* Kısa yazılı kart da en uzununun boyundadır: sıranın altı düz durur. */
 .ds-carousel__slide {
+  display: grid;
   flex: none;
+  grid-template-columns: minmax(0, 1fr);
   inline-size: min(var(--ds-carousel-item), 100% - var(--ds-carousel-peek));
   scroll-snap-align: start;
   /* Hızlı çekiş tek kart geçirir. */
@@ -45,30 +48,42 @@
   justify-content: center;
 }
 
+/* Aralık hep bir nokta kadardır. Bulunulan nokta genişler, öbürleri iki yana açılıp ona yer verir: sıranın boyu değişmez. */
 .ds-carousel__dots {
   display: flex;
+  gap: var(--ds-carousel-dot);
+  padding-inline: var(--_aside);
+  --_aside: calc((var(--ds-carousel-dot-wide) - var(--ds-carousel-dot)) / 2);
+  --_before: calc(-1 * var(--_aside));
+  --_after: var(--_aside);
+}
+
+.ds-carousel__dots:where(:dir(rtl)) {
+  --_before: var(--_aside);
+  --_after: calc(-1 * var(--_aside));
 }
 
 .ds-carousel__dot {
   position: relative;
-  display: grid;
-  place-items: center;
-  inline-size: var(--ds-carousel-dot-wide);
-  block-size: var(--ds-carousel-dot);
-}
-
-.ds-carousel__dot::before {
   inline-size: var(--ds-carousel-dot);
   block-size: var(--ds-carousel-dot);
   border-radius: var(--ds-radius-full);
   background-color: var(--ds-carousel-dot-fill);
-  content: '';
+  transform: translateX(var(--_place, var(--_before)));
+  transition: transform var(--ds-motion-open);
 }
 
-/* Bulunulan nokta genişler: yeri baştan ayrılmıştır, komşusu kaymaz. */
+.ds-carousel__dot:where([data-current]) {
+  --_place: 0;
+}
+
+.ds-carousel__dot:where([data-current] ~ *) {
+  --_place: var(--_after);
+}
+
 .ds-carousel__dot::after {
   position: absolute;
-  inset: 0;
+  inset: 0 calc(-1 * var(--_aside));
   border-radius: var(--ds-radius-full);
   background-color: var(--ds-carousel-dot-current);
   opacity: 0;
@@ -90,7 +105,7 @@
 }
 
 @media (forced-colors: active) {
-  .ds-carousel__dot::before {
+  .ds-carousel__dot {
     background-color: CanvasText;
     forced-color-adjust: none;
   }

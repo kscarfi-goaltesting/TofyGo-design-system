@@ -1,5 +1,5 @@
 import { surfaceTones } from '@ds/core';
-import { AspectRatio, Button, Grid, Heading, Stack, Surface, Text } from '@ds/ui';
+import { AspectRatio, Button, Grid, Heading, Stack, Surface, Text, TextField } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -53,6 +53,28 @@ export const Corners: Story = {
             </Stack>
           </Surface>
         </AspectRatio>
+      ))}
+    </Grid>
+  ),
+};
+
+/** Yetişkinin formu renkli zeminde. Koyu ve canlı zeminde kırmızı okunmaz: hata cümlesi yazının rengine geçer, ikonu kalır. */
+export const WithForm: Story = {
+  parameters: { audience: 'adult' },
+  render: () => (
+    <Grid itemWidth="md">
+      {(['brand', 'welcome', 'accent', 'calm'] as const).map((tone) => (
+        <Surface key={tone} tone={tone} rounded>
+          <Stack gap="sm">
+            <TextField label="Class name" status="danger" message="Write a class name." optional />
+            <Stack direction="horizontal" gap="sm" wrap>
+              <Button size="sm">Save class</Button>
+              <Button size="sm" variant="secondary">
+                Cancel
+              </Button>
+            </Stack>
+          </Stack>
+        </Surface>
       ))}
     </Grid>
   ),

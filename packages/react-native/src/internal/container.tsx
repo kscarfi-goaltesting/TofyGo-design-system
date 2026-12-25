@@ -43,6 +43,16 @@ export function useWideItem(): ViewStyle | undefined {
 const wideItem: ViewStyle = { alignSelf: 'stretch' };
 
 /**
+ * Genişliğini içindekinden almayan kap: kart, yüzey, duyuru, liste. Web'de `contain-intrinsic-inline-size` ona bir taban verir;
+ * burada da yan yana ve hizalı dizide yazısı kadar değil tabanı kadar yer ister. Yer dar gelirse küçülür.
+ */
+export function useBasisItem(basis: number): StyleProp<ViewStyle> {
+  const row = use(RowContext);
+  const item = useRowItem();
+  return row === true || row === 'aligned' ? [{ width: basis, maxWidth: '100%' }, item] : item;
+}
+
+/**
  * En çok `most` kadar geniş, dar kapta kabı kadar. `width: '100%'` ile sayı olan `maxWidth` alt alta dizide birlikte yazılmaz:
  * kabın eni içindekinden geliyorsa Yoga parçayı kaba göre değil o sayıya göre ölçer ve parça ekrandan taşar.
  */

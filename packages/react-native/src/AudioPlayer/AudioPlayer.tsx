@@ -10,7 +10,7 @@ import { Surface } from '../Surface/Surface.tsx';
 import { useApp, useTokens } from '../AppProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
 import { missingAudio } from '../internal/audio.ts';
-import { useUpTo } from '../internal/container.tsx';
+import { RowContext, useUpTo } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { useLitTokens } from '../internal/lit.tsx';
 import { animate, fade, fadeOut, rise, transition } from '../internal/motion.ts';
@@ -42,59 +42,61 @@ export function AudioPlayer({ title, source, transcript, speeds = audioRates, on
   const sayRate = useAnnounceChange(messages.rate(rate));
   return (
     <View ref={ref} testID={testID} role="group" aria-label={title} style={[upTo, style]}>
-      <Surface tone="record" emblem="top-right" rounded padding={size}>
-        <View style={{ gap: token.gap }}>
-          <Heading level={3} size={size === 'lg' ? 'title' : 'card'}>
-            {title}
-          </Heading>
-          <Scrubber label={messages.position} position={position} duration={duration} describe={messages.time} onSeek={player.seek} />
-          <View style={[styles.controls, { gap: token.gap }]}>
-            <JumpButton seconds={-JUMP} label={messages.backward(JUMP)} disabled={position === 0} onPress={() => player.seek(position - JUMP)} />
-            <PlayButton
-              phase={phase}
-              words={messages}
-              size={size}
-              onPress={() => {
-                sayState();
-                player.toggle();
-              }}
-            />
-            <JumpButton seconds={JUMP} label={messages.forward(JUMP)} disabled={duration === null || position >= duration} onPress={() => player.seek(position + JUMP)} />
-          </View>
-          {phase === 'error' && <Animated.Text style={[token.message, styles.message, { color: t.text.default }, animate([fade, t.motion.fade])]}>{messages.error}</Animated.Text>}
-          <View style={[styles.extras, { gap: token.chip.gap }]}>
-            {speeds.length > 1 && (
-              <Chip
-                aria-label={`${messages.speed}, ${messages.rate(rate)}`}
+      <RowContext value={false}>
+        <Surface tone="record" emblem="top-right" rounded padding={size}>
+          <View style={{ gap: token.gap }}>
+            <Heading level={3} size={size === 'lg' ? 'title' : 'card'}>
+              {title}
+            </Heading>
+            <Scrubber label={messages.position} position={position} duration={duration} describe={messages.time} onSeek={player.seek} />
+            <View style={[styles.controls, { gap: token.gap }]}>
+              <JumpButton seconds={-JUMP} label={messages.backward(JUMP)} disabled={position === 0} onPress={() => player.seek(position - JUMP)} />
+              <PlayButton
+                phase={phase}
+                words={messages}
+                size={size}
                 onPress={() => {
-                  sayRate();
-                  player.setRate(speeds[(speeds.indexOf(rate) + 1) % speeds.length] ?? 1);
+                  sayState();
+                  player.toggle();
                 }}
-              >
-                <Icon icon={SpeedIcon} tone="inherit" />
-                <Text style={[token.chip.type, styles.number, { color: token.chip.text }]}>{messages.rate(rate)}</Text>
+              />
+              <JumpButton seconds={JUMP} label={messages.forward(JUMP)} disabled={duration === null || position >= duration} onPress={() => player.seek(position + JUMP)} />
+            </View>
+            {phase === 'error' && <Animated.Text style={[token.message, styles.message, { color: t.text.default }, animate([fade, t.motion.fade])]}>{messages.error}</Animated.Text>}
+            <View style={[styles.extras, { gap: token.chip.gap }]}>
+              {speeds.length > 1 && (
+                <Chip
+                  aria-label={`${messages.speed}, ${messages.rate(rate)}`}
+                  onPress={() => {
+                    sayRate();
+                    player.setRate(speeds[(speeds.indexOf(rate) + 1) % speeds.length] ?? 1);
+                  }}
+                >
+                  <Icon icon={SpeedIcon} tone="inherit" />
+                  <Text style={[token.chip.type, styles.number, { color: token.chip.text }]}>{messages.rate(rate)}</Text>
+                </Chip>
+              )}
+              <Chip aria-expanded={open} onPress={() => setOpen(!open)}>
+                <Text style={[token.chip.type, styles.shrink, { color: token.chip.text }]}>{open ? messages.hideText : messages.showText}</Text>
+                <Animated.View style={[{ transform: [{ rotate: open ? '180deg' : '0deg' }] }, transition(t.motion.toggle, 'transform')]}>
+                  <Icon icon={ChevronDownIcon} tone="inherit" />
+                </Animated.View>
               </Chip>
-            )}
-            <Chip aria-expanded={open} onPress={() => setOpen(!open)}>
-              <Text style={[token.chip.type, styles.shrink, { color: token.chip.text }]}>{open ? messages.hideText : messages.showText}</Text>
-              <Animated.View style={[{ transform: [{ rotate: open ? '180deg' : '0deg' }] }, transition(t.motion.toggle, 'transform')]}>
-                <Icon icon={ChevronDownIcon} tone="inherit" />
+            </View>
+            {words.isMounted && (
+              <Animated.View
+                key={words.phase}
+                style={[
+                  { padding: token.words.padding, borderRadius: token.words.radius, backgroundColor: token.words.fill },
+                  words.phase === 'closing' ? animate([fadeOut, t.motion.fade]) : animate([enter(t), t.motion.open], [fade, t.motion.fade]),
+                ]}
+              >
+                <Text style={[token.words.type, { color: token.words.text }]}>{transcript}</Text>
               </Animated.View>
-            </Chip>
+            )}
           </View>
-          {words.isMounted && (
-            <Animated.View
-              key={words.phase}
-              style={[
-                { padding: token.words.padding, borderRadius: token.words.radius, backgroundColor: token.words.fill },
-                words.phase === 'closing' ? animate([fadeOut, t.motion.fade]) : animate([enter(t), t.motion.open], [fade, t.motion.fade]),
-              ]}
-            >
-              <Text style={[token.words.type, { color: token.words.text }]}>{transcript}</Text>
-            </Animated.View>
-          )}
-        </View>
-      </Surface>
+        </Surface>
+      </RowContext>
     </View>
   );
 }

@@ -10,6 +10,8 @@ export const litTones: readonly SurfaceTone[] = ['record', 'notice', 'success', 
 export const surfaceThemes: Partial<Record<SurfaceTone, 'light' | 'dark'>> = { brand: 'dark', finale: 'dark', accent: 'light' };
 /** Yoğun tonlar: ikinci yazı tonu ve ince kenar bu zeminlerde okunmaz, ana metnin rengine geçer. */
 export const solidTones: readonly SurfaceTone[] = ['calm', 'welcome', 'success', 'play', 'brand', 'accent'];
+/** Zeminin kendisi koyu ya da canlı olan yoğun tonlar: durum renkleri de okunmaz. Orada hata, doğru ve seçim ana metnin rengindedir; anlamı ikon ve kelime taşır. */
+export const denseTones: readonly SurfaceTone[] = ['welcome', 'brand', 'accent'];
 export const surfaceEmblems = ['none', 'top-left', 'top-right', 'bottom-left', 'bottom-right'] as const;
 export type SurfaceEmblem = (typeof surfaceEmblems)[number];
 

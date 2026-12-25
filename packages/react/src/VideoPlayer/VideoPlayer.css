@@ -13,6 +13,13 @@
   --_corner: 0px;
 }
 
+/* Görüntü ile kart aynı yayı çizerse köşede kartın koyusu ince bir çizgi gibi görünür. Kartın köşesi biraz daha yuvarlaktır, görüntünün altında kalır. */
+.ds-video-player > .ds-video-player__under {
+  border-start-start-radius: var(--_under);
+  border-start-end-radius: var(--_under);
+  --_under: calc(var(--_corner, var(--ds-surface-radius)) * 1.2);
+}
+
 .ds-video-player__picture {
   position: relative;
   flex: 1 0 auto;
@@ -24,7 +31,7 @@
   border-start-end-radius: var(--_corner, var(--ds-surface-radius));
 }
 
-.ds-video-player__picture:where([data-poster], [data-started]) {
+.ds-video-player__picture:where([data-started]) {
   background-color: var(--ds-video-player-media);
 }
 
@@ -101,6 +108,7 @@
   padding: var(--ds-video-player-words-padding);
   font: var(--ds-video-player-words-type);
   text-align: center;
+  --ds-inset: calc(2 * var(--ds-video-player-words-padding));
 }
 
 .ds-video-player__words :where(p) {

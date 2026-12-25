@@ -4,6 +4,7 @@
   --_height: var(--ds-accordion-height-md);
   --_gap: var(--ds-accordion-gap-md);
   --_title: var(--ds-accordion-title-md);
+  --_outer: var(--ds-inset, 0px);
 }
 
 .ds-accordion:where([data-size='lg']) {
@@ -57,10 +58,16 @@
   color: var(--ds-accordion-arrow);
 }
 
+/* Başlığa kalan yer: kabın içinden ok ve varsa ikon çıkar. */
 .ds-accordion__title {
   flex: 1 1 0%;
   min-inline-size: 0;
   overflow-wrap: break-word;
+  --ds-inset: calc(var(--_outer) + var(--_beside, 1) * (var(--ds-size-icon-sm) + var(--_gap)));
+}
+
+.ds-accordion__icon + .ds-accordion__title {
+  --_beside: 2;
 }
 
 .ds-accordion__content {

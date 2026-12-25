@@ -55,4 +55,14 @@ describe('ProgressBar', () => {
     expect(warn).toHaveBeenCalledOnce();
     warn.mockRestore();
   });
+
+  it('duran işin nedeni yazılmazsa geliştiriciyi uyarır', async () => {
+    resetWarnings();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await render(<ProgressBar label="Class list" value={6} max={10} status="danger" message="The upload stopped. Try again." />, { audience: 'adult' });
+    expect(warn).not.toHaveBeenCalled();
+    await render(<ProgressBar label="Class list" value={6} max={10} status="danger" />, { audience: 'adult' });
+    expect(warn).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('message'));
+    warn.mockRestore();
+  });
 });

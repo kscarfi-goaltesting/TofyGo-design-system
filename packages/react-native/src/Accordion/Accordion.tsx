@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { useSections, type AccordionProps as CoreAccordionProps } from '@ds/core';
+import { letterWidth, useSections, type AccordionProps as CoreAccordionProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { restOfRow, useRowItem } from '../internal/container.tsx';
@@ -8,6 +8,7 @@ import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { SectionArrow, SectionBody } from '../internal/section.tsx';
+import { useWholeWords } from '../internal/whole-words.ts';
 
 export interface AccordionProps extends CoreAccordionProps, NativeProps {}
 
@@ -23,6 +24,7 @@ function Section({ item: { title, content, icon, disabled: off }, size, isOpen, 
   const t = useTokens();
   const token = t.accordion;
   const ink = disabled ? token.text.disabled : token.text.default;
+  const { type, onTextLayout } = useWholeWords(title, token.title[size], letterWidth);
   return (
     <>
       <PressBox
@@ -45,7 +47,9 @@ function Section({ item: { title, content, icon, disabled: off }, size, isOpen, 
                 <Icon icon={icon} tone="inherit" playKey={presses} />
               </InkContext>
             )}
-            <Text style={[token.title[size], styles.title, { color: ink }]}>{title}</Text>
+            <Text onTextLayout={onTextLayout} style={[type, styles.title, { color: ink }]}>
+              {title}
+            </Text>
             <InkContext value={disabled ? ink : token.arrow}>
               <SectionArrow isOpen={isOpen} />
             </InkContext>

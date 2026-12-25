@@ -1,12 +1,13 @@
 import { fireEvent } from '@testing-library/react-native';
 import { emblemShape } from '@ds/brand';
-import { surfaceTones } from '@ds/core';
+import { denseTones, surfaceTones } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Card } from '../Card/Card.tsx';
 import { Text } from '../Text/Text.tsx';
+import { TextField } from '../TextField/TextField.tsx';
 import { Surface } from './Surface.tsx';
 
 const layout = (width: number, height: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width, height } } });
@@ -42,6 +43,35 @@ describe('Surface', () => {
     );
     expect([flat(getByTestId('card')).backgroundColor, flat(getByText('card')).color]).toEqual([light.tone.success.surface, light.text.default]);
     expect([flat(getByTestId('screen')).backgroundColor, flat(getByText('screen')).color]).toEqual([dark.tone.success.surface, dark.text.default]);
+  });
+
+  it('yetişkin alanının hata cümlesi koyu ve canlı zeminde ana metnin rengindedir, öbürlerinde kırmızıdır', async () => {
+    const { getByText } = await render(
+      <>
+        {surfaceTones.map((tone) => (
+          <Surface key={tone} tone={tone}>
+            <Text>{`words on ${tone}`}</Text>
+            <TextField label={`Class name on ${tone}`} status="danger" message={`Write a name on ${tone}.`} />
+          </Surface>
+        ))}
+      </>,
+      { audience: 'adult' },
+    );
+    for (const tone of surfaceTones) {
+      const same = flat(getByText(`Write a name on ${tone}.`, { includeHiddenElements: true })).color === flat(getByText(`words on ${tone}`)).color;
+      expect([tone, same]).toEqual([tone, denseTones.includes(tone)]);
+    }
+  });
+
+  it('sakin zeminde ikincil buton zeminle aynı renkte kalmaz', async () => {
+    const t = getTokens();
+    const { getByRole } = await render(
+      <Surface tone="calm">
+        <Button variant="secondary">Listen</Button>
+      </Surface>,
+    );
+    expect(flat(getByRole('button', { name: 'Listen' })).backgroundColor).toBe(t.fill.secondary.onCalm);
+    expect(t.fill.secondary.onCalm).not.toBe(t.tone.calm.surface);
   });
 
   it('dev iz ölçü gelince çizilir, okuyucu onu atlar', async () => {

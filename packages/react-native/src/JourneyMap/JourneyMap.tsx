@@ -26,7 +26,7 @@ import { Surface } from '../Surface/Surface.tsx';
 import { TokensContext, useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { announce } from '../internal/announce.ts';
-import { useAtLeast } from '../internal/container.tsx';
+import { RowContext, useAtLeast, useBasisItem } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, fade, settleFrom, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -43,13 +43,16 @@ const roadTokens = fromTokens((t: Tokens) => overrideColors(t, { 'border.placeho
 const settle = fromTokens((t) => settleFrom(t.scale.mark));
 
 export function JourneyMap({ testID, style, ref, ...map }: JourneyMapProps) {
+  const place = useBasisItem(useTokens().size.content.narrow);
   return (
-    <View ref={ref} testID={testID} style={style}>
-      <Surface tone="brand" padding="md" rounded>
-        <RoadScope>
-          <Road {...map} />
-        </RoadScope>
-      </Surface>
+    <View ref={ref} testID={testID} style={[place, style]}>
+      <RowContext value={false}>
+        <Surface tone="brand" padding="md" rounded>
+          <RoadScope>
+            <Road {...map} />
+          </RoadScope>
+        </Surface>
+      </RowContext>
     </View>
   );
 }

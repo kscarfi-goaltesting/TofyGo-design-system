@@ -16,7 +16,7 @@ function argsText(args: Record<string, unknown>): string {
   return pairs.length ? `&args=${pairs.map(([key, value]) => `${key}:${encode(value)}`).join(';')}` : '';
 }
 export const nativeUrl = (id: string, globals: DocGlobals, args: Record<string, unknown> = {}): string =>
-  `${previewFolder('native', globals.brand ?? __BRAND__)}iframe.html?id=${id}&viewMode=story&example=1&globals=${globalsText(['theme', 'audience', 'contrast', 'motion', 'locale', 'sound'], globals)}${argsText(args)}`;
+  `${previewFolder('native', globals.brand ?? __BRAND__)}iframe.html?id=${id}&viewMode=story&example=1&globals=${globalsText(['theme', 'audience', 'contrast', 'motion', 'locale', 'text', 'sound'], globals)}${argsText(args)}`;
 
 /** Başka markanın canlı örneği: kendi derlemesinden gelir, boyu içeriğine uyar. */
 export function OtherBrand({ id, args, theme, audience, title }: { id: string; args?: Record<string, unknown> | undefined; theme?: DocGlobals['theme'] | undefined; audience?: DocGlobals['audience'] | undefined; title: string }) {

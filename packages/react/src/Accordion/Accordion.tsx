@@ -7,6 +7,7 @@ import { useDisabled } from '../internal/disabled.ts';
 import { usePress } from '../internal/press.ts';
 import { SectionArrow, useSection } from '../internal/section.tsx';
 import type { WebProps } from '../internal/web-props.ts';
+import { Whole } from '../internal/whole.tsx';
 
 export interface AccordionProps extends CoreAccordionProps, WebProps<HTMLDivElement> {}
 
@@ -28,7 +29,9 @@ function Section({ item: { title, content, icon, disabled: off }, level, isOpen,
         { className: 'ds-accordion__heading' },
         <button {...props} {...trigger} className="ds-accordion__trigger ds-press" aria-disabled={disabled || undefined} data-disabled={disabled || undefined}>
           {icon && <Icon icon={icon} tone="inherit" playKey={presses} className="ds-accordion__icon" />}
-          <span className="ds-accordion__title">{title}</span>
+          <span className="ds-accordion__title">
+            <Whole>{title}</Whole>
+          </span>
           <SectionArrow />
         </button>,
       )}

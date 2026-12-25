@@ -1,5 +1,5 @@
 import { emblemShape } from '@ds/brand';
-import { surfaceTones } from '@ds/core';
+import { denseTones, surfaceTones } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it } from 'vitest';
 import { rgbOf } from '../../test/color.ts';
@@ -9,6 +9,7 @@ import { Button } from '../Button/Button.tsx';
 import { Card } from '../Card/Card.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { Text } from '../Text/Text.tsx';
+import { TextField } from '../TextField/TextField.tsx';
 import { Surface } from './Surface.tsx';
 
 const [light, dark] = [getTokens({ theme: 'light' }), getTokens({ theme: 'dark' })];
@@ -28,6 +29,42 @@ describe('Surface', () => {
       { theme },
     );
     await expectNoAxeProblems(container);
+  });
+
+  it.each(['light', 'dark'] as const)('%s temada yetişkin alanının hata cümlesi on tonun hepsinde okunur', async (theme) => {
+    const { container } = await render(
+      surfaceTones.map((tone) => (
+        <Surface key={tone} tone={tone}>
+          <TextField label={`Class name on ${tone}`} status="danger" message="Write a class name." />
+        </Surface>
+      )),
+      { theme, audience: 'adult' },
+    );
+    await expectNoAxeProblems(container);
+    // Kendisi koyu ya da canlı zeminde hata cümlesi ana metnin rengindedir; anlamı ikon ve cümle taşır.
+    const words = [...container.querySelectorAll('.ds-field-message__text, .ds-field__message')].map((message) => getComputedStyle(message).color);
+    expect(words.length).toBeGreaterThanOrEqual(surfaceTones.length);
+    for (const [index, tone] of surfaceTones.entries()) {
+      const surface = container.querySelector(`.ds-surface[data-tone="${tone}"] > .ds-surface__content`)!;
+      const style = getComputedStyle(surface);
+      expect([index, style.getPropertyValue('--ds-text-danger') === style.getPropertyValue('--ds-text-default')]).toEqual([index, denseTones.includes(tone)]);
+    }
+  });
+
+  it('sakin zeminde ikincil buton zeminle aynı renkte kalmaz', async () => {
+    const { getByRole } = await render(
+      <>
+        <Surface tone="calm">
+          <Button variant="secondary">Listen</Button>
+        </Surface>
+        <Button variant="secondary">Repeat</Button>
+      </>,
+      { theme: 'light' },
+    );
+    const fill = (name: string) => getComputedStyle(getByRole('button', { name }).element()).backgroundColor;
+    expect(fill('Listen')).toBe(rgbOf(light.fill.secondary.onCalm));
+    expect(fill('Repeat')).toBe(rgbOf(light.fill.secondary.default));
+    expect(light.fill.secondary.onCalm).not.toBe(light.tone.calm.surface);
   });
 
   it.skipIf(!canForceColors)('sistemin yüksek karşıtlık renklerinde kart gibi duran alanın sınırı çizgiyle görünür', async () => {

@@ -120,7 +120,7 @@ function DayFace({ day, view, weekday }: { day: DayString; view: View; weekday?:
     <>
       <span className="ds-state" data-visible={selected || undefined} />
       {today && <span className="ds-calendar__today" />}
-      {Number(day.slice(8))}
+      <span className="ds-calendar__number">{Number(day.slice(8))}</span>
       {/* Butonun adında zaten vardır; yazı CSS'ten gelir, iki kez okunmaz. */}
       {weekday && <span className="ds-calendar__name" data-word={weekday} />}
     </>
