@@ -92,6 +92,14 @@ describe('AnswerOption', () => {
     expect(seen).toEqual([96, 139, 160]);
   });
 
+  it('aynı sıradaki çizimler hizalı dursun diye resimli kart üstten başlar, resimsiz kart ortalanır', async () => {
+    for (const [word, place] of [['apple', 'flex-start'], [undefined, 'center']] as const) {
+      const { getByRole, unmount } = await render(<AnswerOption value="apple" label="an apple" word={word} layout="grid" />);
+      expect(getByRole('radio')).toHaveStyle({ justifyContent: place });
+      await unmount();
+    }
+  });
+
   it('uygulamanın açtığı cevap seçili sayılmaz, sözü iki dizilişte de okunur', async () => {
     for (const layout of ['list', 'grid'] as const) {
       const { getByRole, unmount } = await render(<AnswerOption value="apple" label="an apple" layout={layout} status="revealed" />);

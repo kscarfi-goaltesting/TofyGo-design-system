@@ -32,7 +32,8 @@ export function QuestionHeader({ children, audio, onListen, playing, position, t
         aria-label={position ? `${position}. ${children}` : undefined}
         textBreakStrategy="balanced"
         lineBreakStrategyIOS="push-out"
-        style={[type, styles.text, { color: ink }, fresh && arriving]}
+        // Geniş ekranda soru tek uzun satıra yayılmaz, gözün bir kerede alacağı ende kalır.
+        style={[type, styles.text, { color: ink, maxWidth: t.size.content.narrow }, fresh && arriving]}
       >
         {children}
       </Animated.Text>

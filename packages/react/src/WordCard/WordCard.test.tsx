@@ -86,6 +86,31 @@ describe('WordCard', () => {
     expect(widths).toEqual([342, 342]);
   });
 
+  it('kelimesi alt satıra inen kartın yanında çizimler de Dinle butonları da hizalı kalır', async () => {
+    const { container } = await render(
+      <div style={{ inlineSize: 342 }}>
+        <Grid itemWidth="xs">
+          <WordCard text="tea" word="tea" audio="tea.mp3" />
+          <WordCard text="a big yellow umbrella" word="umbrella" audio="umbrella.mp3" />
+        </Grid>
+      </div>,
+    );
+    for (const part of ['.ds-word-face__art', '.ds-word-card__audio']) {
+      const [short, long] = [...container.querySelectorAll(part)].map((element) => element.getBoundingClientRect().top);
+      expect(short, part).toBe(long);
+    }
+  });
+
+  it('çizimsiz kelime uzayan kartın ortasında durur', async () => {
+    const { container } = await render(
+      <div style={{ display: 'grid', blockSize: 300, inlineSize: 160 }}>
+        <WordCard text="tea" />
+      </div>,
+    );
+    const [card, face] = ['.ds-word-card', '.ds-word-face'].map((part) => container.querySelector(part)!.getBoundingClientRect());
+    expect(face!.top + face!.height / 2).toBeCloseTo(card!.top + card!.height / 2, 0);
+  });
+
   it('durum yazıyla da görünür ve kartın adında okunur', async () => {
     const { container, getByRole, update } = await render(<WordCard text="key" word="key" status="selected" onPress={() => {}} />);
     await expect.element(getByRole('button', { name: 'key Picked', exact: true })).toBeVisible();

@@ -113,6 +113,21 @@ describe('AnswerGroup', () => {
     ]);
   });
 
+  it('yazısı alt satıra inen kartın yanında çizimler hizalı kalır', async () => {
+    const pictures = [
+      { value: 'hat', label: 'a hat', word: 'hat' },
+      { value: 'umbrella', label: 'a big yellow umbrella', word: 'umbrella' },
+    ] as const;
+    const { container } = await render(
+      <div style={{ width: 342 }}>
+        <AnswerGroup label="Which one keeps you dry?" options={pictures} answer="umbrella" layout="grid" />
+      </div>,
+    );
+    const [labels, arts] = ['label', 'art'].map((part) => [...container.querySelectorAll(`.ds-answer-option__${part}`)].map((element) => element.getBoundingClientRect()));
+    expect(labels![1]!.height).toBeGreaterThan(labels![0]!.height * 1.5);
+    expect(arts![0]!.top).toBe(arts![1]!.top);
+  });
+
   it('erişilebilirlik sorunu yok', async () => {
     const { container, getByRole } = await render(<Question />);
     await expectNoAxeProblems(container);

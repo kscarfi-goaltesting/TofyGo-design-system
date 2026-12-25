@@ -800,10 +800,16 @@ async function studio(): Promise<Outcome> {
   const sounds = new Set((JSON.parse(readFileSync(join(root, 'packages/player/generated/manifest.json'), 'utf8')) as { sounds: { name: string }[] }).sounds.map(({ name }) => name));
   let widest = 0;
   let played = 0;
-  const jobs = [1280, 390].flatMap((width) => [0, 1].map((half) => ({ width, own: momentNames.filter((_, index) => index % 2 === half) })));
-  await each(jobs, async ({ width, own }, page) => {
-    const wide = width === 1280;
-    const say = (moment: string, text: string) => problems.push(`${moment}, ${width} px: ${text}`);
+  // Son tur azaltılmış hareketledir: son hâl yerinde belirir, karakter oynamaz, vuruşlar karşılaştırılmaz.
+  const rounds = [{ width: 1280, still: false }, { width: 390, still: false }, { width: 1280, still: true }];
+  const jobs = rounds.flatMap((round) => [0, 1].map((half) => ({ ...round, own: momentNames.filter((_, index) => index % 2 === half) })));
+  await each(jobs, async ({ width, still, own }, page) => {
+    const wide = width === 1280 && !still;
+    const say = (moment: string, text: string) => problems.push(`${moment}, ${width} px${still ? ', hareket azaltılmış' : ''}: ${text}`);
+    // Sekme önceki turdan kalmış olabilir.
+    page.removeAllListeners();
+    await page.goto('about:blank');
+    await page.emulateMedia({ reducedMotion: still ? 'reduce' : 'no-preference' });
     let current: string = own[0]!;
     const note = (text: string) => say(current, `konsolda hata: ${text.split('\n')[0]!.slice(0, 200)}`);
     page.on('pageerror', (error) => note(error.message));
@@ -830,9 +836,10 @@ async function studio(): Promise<Outcome> {
         };
       });
       if (empty.length) say(moment, `${empty.join(', ')} şeridi boş, nedeni yazmıyor`);
+      if (spill > 0) say(moment, `sayfa ${spill} px taşıyor`);
+      if (still) continue;
       if (!drawn.strike && !unseen.includes(moment)) say(moment, 'görüntünün vuruşu bulunamadı');
       if (drawn.wave !== sounds.has(moment)) say(moment, drawn.wave ? 'sesi yok ama dalgası çizili' : 'dalgası çizilmedi');
-      if (spill > 0) say(moment, `sayfa ${spill} px taşıyor`);
       for (const device of ['Android', 'Tarayıcı', 'iPhone']) {
         await page.locator('.doc-studio__device label', { hasText: device }).click();
         const gap = Number((await page.locator('.doc-studio__verdict').getAttribute('data-gap')) ?? 0);
@@ -874,7 +881,7 @@ async function studio(): Promise<Outcome> {
       return start.apply(this, args);
     };
   }));
-  return { summary: `${played} an stüdyoda kendi bileşeniyle oynadı. Görüntü, ses ve titreşim iPhone, Android ve tarayıcıda en çok ${widest} ms arayla vuruyor, sınır ${near}. Ok tuşu, Boşluk, yavaş oynatma ve durdurma çalışıyor; 390 px'te taşma yok`, problems };
+  return { summary: `${played} an stüdyoda kendi bileşeniyle oynadı. Görüntü, ses ve titreşim iPhone, Android ve tarayıcıda en çok ${widest} ms arayla vuruyor, sınır ${near}. Ok tuşu, Boşluk, yavaş oynatma ve durdurma çalışıyor; 390 px'te taşma yok. Hareket azaltılınca da her şerit dolu ya da nedeni yazılı`, problems };
 }
 
 const tests: Record<string, () => Promise<Outcome>> = { kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, studyo: studio, cubuk: toolbar, uzun: stress };

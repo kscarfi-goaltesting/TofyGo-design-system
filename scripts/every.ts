@@ -16,13 +16,14 @@ import { chromium, chromiumOptions } from './lib/browser.ts';
 import { components, type Component } from './lib/components.ts';
 import { inspect, known, settle } from './lib/inspect.ts';
 import { joined } from './lib/joined.ts';
+import { previewOf } from './lib/preview.ts';
 import { showStory } from './lib/story.ts';
 
 const { values: options, positionals: wanted } = parseArgs({
   allowPositionals: true,
   options: { base: { type: 'string' }, native: { type: 'boolean' }, jobs: { type: 'string', default: '4' }, only: { type: 'string' }, json: { type: 'string' } },
 });
-const base = options.base ?? `http://127.0.0.1:${options.native ? 6007 : 6006}`;
+const base = await previewOf(options.native ?? false, options.base);
 const platform = options.native ? 'native' : 'web';
 
 /** Kapalı duran katman: açmadan bakılırsa deneme yalnızca butonu görür. */

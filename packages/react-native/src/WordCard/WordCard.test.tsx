@@ -31,6 +31,14 @@ describe('WordCard', () => {
     window.mockRestore();
   });
 
+  it('aynı sıradaki çizimler hizalı dursun diye resimli kart üstten başlar, çizimsiz kelime ortalanır', async () => {
+    for (const [word, place] of [['key', 'flex-start'], [undefined, 'center']] as const) {
+      const { getByRole, unmount } = await render(<WordCard text="key" word={word} onPress={() => {}} />);
+      expect(getByRole('button')).toHaveStyle({ justifyContent: place, flexGrow: 1 });
+      await unmount();
+    }
+  });
+
   it('renksiz kartta çizim lekenin üstündedir, sonuçlanan kartta leke yoktur', async () => {
     const { surface } = getTokens();
     const { toJSON, update } = await render(<WordCard text="key" word="key" />);

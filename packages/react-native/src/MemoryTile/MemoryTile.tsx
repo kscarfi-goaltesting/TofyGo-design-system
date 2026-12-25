@@ -45,7 +45,8 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
 
   return (
     <View style={[upTo, style]}>
-      <Animated.View style={matched && from !== 'matched' && !cut && animate([pat(t), t.motion.place, { delay }])}>
+      {/* Sırasında daha uzun bir taş varsa onun boyuna uzar. */}
+      <Animated.View style={[styles.grow, matched && from !== 'matched' && !cut && animate([pat(t), t.motion.place, { delay }])]}>
         <PressBox
           ref={ref}
           testID={testID}
@@ -55,6 +56,7 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
           pressedFill="transparent"
           radius={radius}
           aria-label={name}
+          style={styles.grow}
         >
           <Flip
             open={open}
@@ -87,4 +89,5 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
 
 const styles = StyleSheet.create({
   face: { justifyContent: 'center' },
+  grow: { flexGrow: 1 },
 });

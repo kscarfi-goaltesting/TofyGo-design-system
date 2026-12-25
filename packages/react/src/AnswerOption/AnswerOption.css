@@ -120,6 +120,11 @@
   text-align: center;
 }
 
+/* Aynı sıradaki çizimler hizalı durur: yazısı kısa kartta boşluk altta kalır. */
+.ds-answer-option:where([data-layout='grid']:has(.ds-answer-option__art)) {
+  justify-content: start;
+}
+
 .ds-answer-option:where([data-layout='grid']) .ds-answer-option__art {
   inline-size: min(100%, var(--_picture));
   block-size: var(--_picture);

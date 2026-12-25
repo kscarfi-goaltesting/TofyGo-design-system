@@ -1,6 +1,10 @@
+import type { ReactElement } from 'react';
 import { userEvent } from '@testing-library/react-native';
+import type { TestInstance } from 'test-renderer';
 import { PrinterIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
+import { Button } from '../Button/Button.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { PageHeader } from './PageHeader.tsx';
 
@@ -22,5 +26,16 @@ describe('PageHeader', () => {
     expect(queryByRole('button')).toBeNull();
     await update(<PageHeader title="Hi, Deniz!" onBack={() => {}} />);
     expect(getByRole('button', { name: 'Back' })).toBeTruthy();
+  });
+
+  it('zeminsiz yan ikon alt satıra inse de sağ kenarda durur; yazılı buton başlığın altından başlar', async () => {
+    const side = async (action: ReactElement) => {
+      const { getByTestId, unmount } = await render(<PageHeader title="Deniz" action={action} testID="header" />);
+      const { marginLeft, marginRight } = styleOf(getByTestId('header').children.at(-1) as TestInstance);
+      await unmount();
+      return { marginLeft, marginRight };
+    };
+    expect(await side(<IconButton icon={PrinterIcon} label="Print" />)).toEqual({ marginLeft: 'auto', marginRight: expect.any(Number) });
+    expect(await side(<Button size="md">Print all</Button>)).toEqual({ marginLeft: undefined, marginRight: undefined });
   });
 });

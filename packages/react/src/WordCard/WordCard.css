@@ -5,7 +5,6 @@
   flex-direction: column;
   gap: var(--ds-word-card-gap);
   align-items: center;
-  justify-content: center;
   inline-size: 100%;
   max-inline-size: var(--_max);
   min-inline-size: 0;
@@ -48,8 +47,17 @@
 }
 
 .ds-word-card__content {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: center;
   inline-size: 100%;
   min-inline-size: 0;
+}
+
+/* Aynı sıradaki çizimler hizalı durur: kelimesi kısa kartta boşluk altta kalır. */
+.ds-word-card__content:where(:has(.ds-word-face__art)) {
+  justify-content: start;
 }
 
 .ds-word-card__press {

@@ -13,14 +13,16 @@ import { readLinks } from '../apps/docs/src/doc/links.ts';
 import { mapPage, tokensPage } from '../apps/docs/src/doc/urls.ts';
 import { readApi } from './lib/api.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
+import { previewOf } from './lib/preview.ts';
 import { repository, root } from './lib/site.ts';
 
 const require = createRequire(new URL('../packages/react/package.json', import.meta.url));
 const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
-const { values: options, positionals: wanted } = parseArgs({ allowPositionals: true, options: { base: { type: 'string', default: 'http://127.0.0.1:6006' }, jobs: { type: 'string', default: '4' } } });
+const { values: options, positionals: wanted } = parseArgs({ allowPositionals: true, options: { base: { type: 'string' }, jobs: { type: 'string', default: '4' } } });
+const base = await previewOf(false, options.base);
 interface Entry { id: string; type: string }
-const index = (await (await fetch(`${options.base}/index.json`)).json()) as { entries: Record<string, Entry> };
+const index = (await (await fetch(`${base}/index.json`)).json()) as { entries: Record<string, Entry> };
 const pages = Object.values(index.entries).filter(({ type, id }) => type === 'docs' && (wanted.length === 0 || wanted.some((name) => id === name || id === `${name}--belge`)));
 if (pages.length === 0) throw new Error(`Belge sayfası bulunamadı: ${wanted.join(', ')}`);
 
@@ -49,11 +51,11 @@ async function broken(href: string, from: string): Promise<string | null> {
     return null;
   }
   const story = searchParams.get('id');
-  if (story && href.startsWith(options.base)) return index.entries[story] ? null : `Storybook'ta "${story}" hikâyesi yok`;
+  if (story && href.startsWith(base)) return index.entries[story] ? null : `Storybook'ta "${story}" hikâyesi yok`;
   // Kaynak bağlantısı bu depodadır: dosya burada var mı?
   const source = address.match(/\/(?:blob|tree)\/main\/(.*)$/)?.[1];
   if (address.startsWith(repository) && source) return existsSync(join(root, decodeURIComponent(source))) ? null : `depoda "${source}" yok`;
-  if (address.startsWith(new URL(options.base).origin)) return (await reachable(href.split('#')[0]!)) ? null : 'dosya açılmıyor';
+  if (address.startsWith(new URL(base).origin)) return (await reachable(href.split('#')[0]!)) ? null : 'dosya açılmıyor';
   return null;
 }
 
@@ -149,7 +151,7 @@ await Promise.all(
       page.on('console', (message) => message.type() === 'error' && add('', `konsol: ${message.text().slice(0, 300)}`));
       page.on('response', (response) => response.status() >= 400 && add('', `${response.status()} ${response.url()}`));
       await page.setViewportSize({ width: 1280, height: 900 });
-      await page.goto(`${options.base}/iframe.html?viewMode=docs&id=${entry.id}&globals=theme:light`, { waitUntil: 'load' });
+      await page.goto(`${base}/iframe.html?viewMode=docs&id=${entry.id}&globals=theme:light`, { waitUntil: 'load' });
       if (!(await page.waitForSelector('.doc h1', { timeout: 30_000 }).catch(() => null))) add('', 'sayfa çizilmedi');
       else {
         await page.evaluate(async () => {

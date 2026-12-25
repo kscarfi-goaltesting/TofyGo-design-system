@@ -77,7 +77,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
           borderColor: status === 'disabled' ? token.border.disabled : token.border.default,
           backgroundColor: status === 'disabled' ? token.fill.disabled : token.fill.default,
         },
-        grid && styles.tile,
+        grid && [styles.tile, image && styles.top],
         wideItem,
         style,
       ]}
@@ -127,6 +127,8 @@ const styles = StyleSheet.create({
   box: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', alignContent: 'center' },
   // Çizim ve kelime ortada durur, sonuç gelince ikisi de kıpırdamaz.
   tile: { flexDirection: 'column', flexWrap: 'nowrap', justifyContent: 'center' },
+  // Aynı sıradaki çizimler hizalı durur: yazısı kısa kartta boşluk altta kalır.
+  top: { justifyContent: 'flex-start' },
   // Daralabilseydi Yoga tabanını 0 sayar, sonuç alta inmek yerine yazıyı ezerdi.
   label: { flexGrow: 1, flexShrink: 0, maxWidth: '100%' },
   caption: { alignSelf: 'stretch', flexShrink: 1 },

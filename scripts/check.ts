@@ -1,12 +1,13 @@
 // Bir bileşenin bütün denetimi, tek komut:
 //   node scripts/check.ts Button Card            iki platform, bütün adımlar
 //   node scripts/check.ts Button --only types,web    yalnızca bu adımlar: types, raw, docs, web, native, audit, audit-native
-// Storybook'lar açık olmalı (6006 ve 6007). Ağır adımlar sıraya girer, aynı anda en fazla üçü koşar.
+// Storybook açık değilse (6006, 6007) önizleme bu koşu için derlenir. Ağır adımlar sıraya girer, aynı anda en fazla üçü koşar.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { checkDocs, checkGuide, checkOldNames, checkPaths, checkScreens } from './lib/docs-check.ts';
 import { pick, root, type Component } from './lib/components.ts';
+import { previewOf } from './lib/preview.ts';
 import { rawValues } from './lib/raw-values.ts';
 import { writeIndexes } from './index.ts';
 
@@ -71,9 +72,10 @@ async function audit(step: 'audit' | 'audit-native'): Promise<Result> {
   const native = step === 'audit-native';
   const ids = targets.filter((c) => (native ? c.native : c.web)).map((c) => c.id);
   if (ids.length === 0) return { step, problems: [], note: 'bu platformda yok' };
+  const base = await previewOf(native);
   // Başkasının yarım hikâyesi listeyi kısa süre bozabilir: birkaç kez denenir.
   for (let attempt = 1; ; attempt++) {
-    const { code, output } = await run('node', ['scripts/audit.ts', ...ids, '--jobs', '2', ...(native ? ['--native'] : [])]);
+    const { code, output } = await run('node', ['scripts/audit.ts', ...ids, '--jobs', '2', '--base', base, ...(native ? ['--native'] : [])]);
     const transient = /index\.json|Unexpected token|Unable to index|Hikâye bulunamadı|Failed to fetch dynamically imported module|does not provide an export/.test(output);
     if (transient && attempt < 4) {
       await new Promise((resolve) => setTimeout(resolve, 8000));

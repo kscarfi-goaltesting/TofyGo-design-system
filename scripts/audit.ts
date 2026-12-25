@@ -20,6 +20,7 @@ import { chromiumOptions } from './lib/browser.ts';
 import { inspect, known, reds, settle, type Found } from './lib/inspect.ts';
 import { joined } from './lib/joined.ts';
 import { showStory } from './lib/story.ts';
+import { previewOf } from './lib/preview.ts';
 
 const require = createRequire(new URL('../packages/react/package.json', import.meta.url));
 const playwright = require('playwright') as typeof import('playwright');
@@ -29,7 +30,7 @@ const { values: options, positionals: wanted } = parseArgs({
   allowPositionals: true,
   options: { base: { type: 'string' }, native: { type: 'boolean' }, jobs: { type: 'string', default: '4' }, json: { type: 'string' }, 'self-test': { type: 'boolean' }, rules: { type: 'string' }, 'every-mode': { type: 'boolean' }, browser: { type: 'string', default: 'chromium' } },
 });
-const base = options.base ?? `http://127.0.0.1:${options.native ? 6007 : 6006}`;
+const base = options['self-test'] ? '' : await previewOf(options.native ?? false, options.base);
 const widths = [320, 360, 390, 600, 840, 1280, 1920];
 const { components } = await import('./lib/components.ts');
 /** Durum adları matristen gelir: `text-field--not-yet`, `checkbox--checked`. Duran ekran görüntüsünde bulunmayanlar (üstüne gelme, odak, basma) sayılmaz. */

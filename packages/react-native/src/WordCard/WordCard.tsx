@@ -23,6 +23,8 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
   const line = onPress ? t.lineWidth.control : 0;
   const padding = token.padding[size];
   const box = {
+    // Aynı sıradaki çizimler hizalı durur: kelimesi kısa kartta boşluk altta kalır. Çizimsiz kelime ortadadır.
+    justifyContent: word === undefined && source === undefined ? ('center' as const) : ('flex-start' as const),
     padding: padding - line,
     // Dinle butonunun yeri: kartın içinde durur ama kartın butonunun dışındadır.
     paddingBottom: padding - line + (sound.has ? t.audioButton.size.md + token.gap : 0) + (sound.failed ? t.wordFace.message : 0),
@@ -63,6 +65,6 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
 }
 
 const styles = StyleSheet.create({
-  box: { flexGrow: 1, justifyContent: 'center' },
+  box: { flexGrow: 1 },
   audio: { position: 'absolute', alignSelf: 'center' },
 });

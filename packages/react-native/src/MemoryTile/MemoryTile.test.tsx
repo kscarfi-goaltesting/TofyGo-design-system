@@ -21,6 +21,12 @@ describe('MemoryTile', () => {
     window.mockRestore();
   });
 
+  it('sırasında daha uzun bir taş varsa onun boyuna uzar', async () => {
+    const { getByRole } = await render(tile({}));
+    const card = getByRole('button');
+    for (const part of [card, card.parent!]) expect(part).toHaveStyle({ flexGrow: 1 });
+  });
+
   it('dokununca açılmak ister, açık taş yeniden basılmaz', async () => {
     const onPress = jest.fn();
     const { getByRole, play, update } = await render(tile({ onPress }));
