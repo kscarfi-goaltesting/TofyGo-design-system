@@ -132,12 +132,14 @@ test('koyu temada sarı, yeşil, mercan ve kâğıt kart ışıklı kalır; öte
   const tones = (path: string, name: 'kart' | 'git') =>
     [...render(byPath.get(path)!, byPath, '/').html.matchAll(new RegExp(`<a class="${name}"[^>]*>`, 'g'))].map(([tag]) => `${/data-ton="([^"]+)"/.exec(tag)![1]}${/ data-lit[ >]/.test(tag) ? ' ışıklı' : ''}`);
   const all = (name: 'kart' | 'git', paths: string[]) => [...new Set(paths.flatMap((path) => tones(path, name)))].sort();
-  const lit = ['coral ışıklı', 'mint ışıklı', 'paper ışıklı', 'sun ışıklı'];
-  assert.deepEqual(all('kart', ['README.md']).filter((tone) => tone.endsWith('ışıklı')), ['coral ışıklı', 'mint ışıklı']);
-  assert.deepEqual(all('kart', ['temeller/README.md', 'bilesenler/README.md', 'metin/README.md']).filter((tone) => /^(coral|mint|paper|sun)/.test(tone)), lit);
+  const lit = ['notice ışıklı', 'play ışıklı', 'record ışıklı', 'success ışıklı'];
+  const isLit = (tone: string) => /^(notice|play|record|success)/.test(tone);
+  assert.deepEqual(all('kart', ['README.md']).filter((tone) => tone.endsWith('ışıklı')), ['play ışıklı', 'success ışıklı']);
+  assert.deepEqual(all('kart', ['temeller/README.md', 'bilesenler/README.md', 'metin/README.md']).filter(isLit), lit);
   const links = all('git', pages.map(({ path }) => path));
-  assert.deepEqual(links.filter((tone) => /^(coral|mint|paper|sun)/.test(tone)), lit);
-  assert.ok(links.filter((tone) => /^(passport|night|dusk|lilac|morning)/.test(tone)).every((tone) => !tone.endsWith('ışıklı')));
+  assert.deepEqual(links.filter(isLit), lit);
+  const themed = links.filter((tone) => /^(brand|calm|finale|page|welcome)/.test(tone));
+  assert.ok(themed.length > 1 && themed.every((tone) => !tone.endsWith('ışıklı')), themed.join(', '));
   // Zemini renkli olmayan kart: tonu yalnızca küçük işaretindedir, kendisi sayfanın temasında kalır.
   const plain = pages.flatMap(({ path }) => (path === 'README.md' ? [] : [...render(byPath.get(path)!, byPath, '/').html.matchAll(/<a class="kart" data-tur="(?:yazi|resim)"[^>]*>/g)].map(([tag]) => tag)));
   assert.ok(plain.length > 0);
