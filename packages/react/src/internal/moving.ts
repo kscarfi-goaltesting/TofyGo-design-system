@@ -62,8 +62,24 @@ function roomOf(root: HTMLElement) {
   };
 }
 
+/**
+ * Öğenin altındaki kaç piksel kaydı? Öğe onunla birlikte açılır ve kapanır: kayan alan yazının üstünden geçmez.
+ * `clip-path` bu yüzden oynar. Yalnızca çizilen kısmı değiştirir, sayfa yeniden dizilmez.
+ */
+function pathUnder({ x, y, width, height }: Box, was: Boxes, now: Boxes) {
+  let [nearest, path] = [Infinity, 0];
+  for (const [item, box] of now) {
+    const from = was.get(item);
+    if (!from || from.x !== box.x || box.x >= x + width || box.x + box.width <= x) continue;
+    const top = Math.max(from.y, box.y);
+    if (top >= y + height && top < nearest) [nearest, path] = [top, Math.abs(from.y - box.y)];
+  }
+  return path;
+}
+const covered = (path: number) => ({ clipPath: `inset(0 -100vw ${path}px)` });
+
 /** Gidenin görüntüsü: yerini hemen boşaltır, geldiği yoldan döner ve kalkar. Basılmaz, odaklanmaz, okunmaz. */
-function leave(item: HTMLElement, parent: Element, root: Element, { x, y, width, height }: Box) {
+function leave(item: HTMLElement, parent: Element, root: Element, { x, y, width, height }: Box, path: number) {
   item.inert = true;
   item.ariaHidden = 'true';
   // Ölçü tam sayıya yuvarlanır; bir piksel pay olmazsa son harf alt satıra iner.
@@ -73,6 +89,7 @@ function leave(item: HTMLElement, parent: Element, root: Element, { x, y, width,
   for (const own of item.getAnimations({ subtree: true })) own.cancel();
   const at = boxIn(root, item);
   item.style.translate = `${x - at.x}px ${y - at.y}px`;
+  if (path) play(item, [covered(0), covered(path)], 'slide');
   play(item, [{ opacity: 1 }, away], 'close').onfinish = () => item.remove();
 }
 
@@ -103,7 +120,7 @@ export const moving = (items: string, { opens, wraps }: { opens?: boolean; wraps
     // Yerine yenisi gelen öğenin görüntüsü kalmaz: iki yazı üst üste okunmasın. Tablo satırı da tek başına çizilemez.
     for (const { target, removedNodes } of arrange(last, now, { settle: true, wraps }) ? [] : records)
       for (const node of removedNodes)
-        for (const [item, box] of last) if (!now.has(item) && node.contains(item) && !item.matches(`tr, :is(${items}) *`)) leave(item, target as Element, root, box);
+        for (const [item, box] of last) if (!now.has(item) && node.contains(item) && !item.matches(`tr, :is(${items}) *`)) leave(item, target as Element, root, box, pathUnder(box, last, now));
     if (room) room(true);
     changes.takeRecords();
     last = now;
@@ -144,8 +161,9 @@ const part = (over: boolean) => (item: HTMLElement | null) => {
       parting.delete(parent);
       // Kap da gidiyorsa içindeki onunla solar, ayrıca kaymaz.
       if (!parent.isConnected || parent.closest('[inert]')) return;
-      const fresh = arrange(was, boxesOf(parent));
-      for (const [child, stays] of gone) if (!child.isConnected && (stays || !fresh)) leave(child, parent, parent, was.get(child)!);
+      const now = boxesOf(parent);
+      const fresh = arrange(was, now);
+      for (const [child, stays] of gone) if (!child.isConnected && (stays || !fresh)) leave(child, parent, parent, was.get(child)!, pathUnder(was.get(child)!, was, now));
     });
   };
 };
@@ -168,11 +186,14 @@ export const arriving = (item: HTMLElement | null) => {
     arrived.add(item);
     const parent = item.parentElement!;
     const now = boxesOf(parent);
+    const own = now.get(item)!;
     item.style.display = 'none';
     const was = boxesOf(parent);
     item.style.display = '';
     now.delete(item);
     arrange(was, now);
+    const path = pathUnder(own, was, now);
+    if (path) play(item, [covered(path), covered(0)], 'slide');
   }
   return end;
 };

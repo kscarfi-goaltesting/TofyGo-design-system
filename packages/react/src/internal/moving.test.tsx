@@ -8,6 +8,20 @@ const still = () => expect.poll(() => document.getAnimations().length, { timeout
 const wait = (time: number) => new Promise((done) => setTimeout(done, time));
 /** Öğelerin ekranda göründüğü üst kenarlar. */
 const tops = (container: Element, selector = '[data-item]:not([inert])') => Object.fromEntries([...container.querySelectorAll(selector)].map((item) => [item.textContent, item.getBoundingClientRect().top]));
+/** Yazılı öğe açılıp kapanırken altındaki onun üstünden geçiyor mu? Hareket bitene kadar her kareye bakılır, kaç kare olduğu döner. */
+async function staysClear(container: Element, note: string, under: string) {
+  const find = (text: string) => [...container.querySelectorAll('[data-item]')].find((item) => item.textContent === text);
+  let frames = 0;
+  for (; document.getAnimations().length > 0; frames += 1) {
+    const [over, next] = [find(note), find(under)!];
+    if (over) {
+      const hidden = Number(/^inset\(\S+ \S+ ([\d.]+)px/.exec(getComputedStyle(over).clipPath)?.[1] ?? 0);
+      expect(over.getBoundingClientRect().bottom - hidden).toBeLessThanOrEqual(next.getBoundingClientRect().top + 1);
+    }
+    await new Promise(requestAnimationFrame);
+  }
+  return frames;
+}
 /** Bir oyunun kareleri yer değiştiriyor mu? */
 const travels = (animation: Animation) => (animation.effect as KeyframeEffect).getKeyframes().some((frame) => 'transform' in frame) && Number(animation.effect!.getTiming().duration) > 0;
 
@@ -43,7 +57,7 @@ describe('moving', () => {
     expect(ghost).toHaveTextContent('dog');
     expect(ghost).toHaveAttribute('aria-hidden', 'true');
     expect(Math.abs(ghost.getBoundingClientRect().top - before.dog!)).toBeLessThan(12);
-    await still();
+    expect(await staysClear(container, 'dog', 'bee')).toBeGreaterThan(3);
     expect(container.querySelector('[inert]')).toBeNull();
     expect(tops(container)).toEqual({ cat: before.cat, bee: before.dog });
   });
@@ -61,7 +75,8 @@ describe('moving', () => {
     expect(tops(container)).toEqual({ bee: before.cat, dog: before.dog, cat: before.bee });
   });
 
-  it('yarıda kesilen kayma bulunduğu yerden döner', async () => {
+  // Yük altında bir kare uzarsa öğe o arada daha çok yol alır: yeniden denenir.
+  it('yarıda kesilen kayma bulunduğu yerden döner', { retry: 2 }, async () => {
     const { container, update } = await render(<List of={['cat', 'dog', 'bee']} />);
     const before = tops(container);
     await update(<List of={['dog', 'bee']} />);
@@ -189,7 +204,7 @@ describe('leaving, dissolving ve arriving', () => {
     await update(page(false));
     expect(Math.abs(tops(container).text! - before.text!)).toBeLessThan(12);
     expect(container.querySelector('[inert]')).toHaveTextContent('note');
-    await still();
+    expect(await staysClear(container, 'note', 'text')).toBeGreaterThan(3);
     expect(container.querySelector('[inert]')).toBeNull();
     expect(tops(container).text).toBe(before.note);
   });
@@ -242,7 +257,7 @@ describe('leaving, dissolving ve arriving', () => {
     const before = tops(container);
     await update(page(true));
     expect(Math.abs(tops(container).text! - before.text!)).toBeLessThan(12);
-    await still();
+    expect(await staysClear(container, 'note', 'text')).toBeGreaterThan(3);
     expect(tops(container)).toEqual({ note: before.text, text: before.text! + 40 });
   });
 

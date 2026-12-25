@@ -283,7 +283,8 @@ const drawings = (page: Page) =>
         for (const other of boxes.slice(index + 1)) {
           if (one.el.contains(other.el) || other.el.contains(one.el)) continue;
           const across = Math.min(one.at.right, other.at.right) - Math.max(one.at.left, other.at.left);
-          if (across > 3 && Math.min(one.at.bottom, other.at.bottom) - Math.max(one.at.top, other.at.top) > 6) return `yazı yazının üstünde: "${one.text}" ve "${other.text}", ${Math.round(across)} px`;
+          // Başlık yazısının kutusu satırından yüksektir: alt alta iki satırın kutuları birbirine biraz girer.
+          if (across > 3 && Math.min(one.at.bottom, other.at.bottom) - Math.max(one.at.top, other.at.top) > Math.min(one.box.height, other.box.height) / 2) return `yazı yazının üstünde: "${one.text}" ve "${other.text}", ${Math.round(across)} px`;
         }
       return null;
     };
@@ -446,9 +447,9 @@ await Promise.all(
           await page.setViewportSize({ width: size, height: 900 });
           await page.evaluate((percent) => { document.documentElement.style.fontSize = `${percent}%`; }, scale);
           await page.waitForTimeout(120);
-          // Canlı örnekler kabını ölçüp yerleşir: sorun görülürse bir kez daha bakılır.
+          // Canlı örnekler ve çizimler kabını ölçüp yerleşir: sorun görülürse yeniden bakılır.
           const examples = size >= 390 && scale === 100;
-          if ((await fits(page, examples)).some(Boolean)) await page.waitForTimeout(500);
+          for (let looked = 0; looked < 6 && (await fits(page, examples)).some(Boolean); looked++) await page.waitForTimeout(500);
           for (const found of await fits(page, examples)) add(`${size}${scale === 200 ? ', yazı %200' : ''}`, found);
           if (scale === 100) {
             // Çizim yeni enini birkaç denemede bulur.

@@ -702,17 +702,17 @@ async function atlas(): Promise<Outcome> {
   });
   // Storybook'un kendi penceresinde adresin sonu dıştadır ve geç yazılır. Kart yine dokunulan adı gösterir, bir öncekini değil.
   await each([
-    { id: 'temel-harita', card: '.doc-map__name', list: '.doc-map [data-node]', wanted: ['Stamp', 'AudioButton', 'Celebration'] },
-    { id: 'temel-tokenlar', card: '.doc-token-detail__name', list: '.doc-tokens button', wanted: ['fill.accent.default', 'fill.danger.default', 'fill.correct.default'] },
-  ], async ({ id, card, list, wanted }, page) => {
+    { id: 'temel-harita', card: '.doc-map__name', item: (name: string) => `.doc-map [data-node="${name}"]`, wanted: ['Stamp', 'AudioButton', 'Celebration'] },
+    { id: 'temel-tokenlar', card: '.doc-token-detail__name', item: (name: string) => `.doc-tokens button:has-text("${name}")`, wanted: ['fill.accent.default', 'fill.danger.default', 'fill.correct.default'] },
+  ], async ({ id, card, item, wanted }, page) => {
     await page.goto(`${at('storybook')}/?path=/docs/${id}--belge`);
     const frame = (await (await page.waitForSelector('#storybook-preview-iframe', { timeout: 30_000 })).contentFrame())!;
     await frame.locator(card).waitFor({ timeout: 30_000 });
     for (const name of wanted) {
-      await frame.locator(list).filter({ hasText: name }).first().click();
+      await frame.locator(item(name)).first().click();
       const read = () => frame.locator(card).evaluate((own) => own.textContent!.replace(/\u200b/g, '').trim());
-      for (let waited = 0; waited < 10 && !(await read()).startsWith(name); waited++) await page.waitForTimeout(100);
-      if (!(await read()).startsWith(name)) problems.push(`Storybook penceresinde ${name} seçildi, kart ${await read()} gösteriyor`);
+      for (let waited = 0; waited < 10 && (await read()) !== name; waited++) await page.waitForTimeout(100);
+      if ((await read()) !== name) problems.push(`Storybook penceresinde ${name} seçildi, kart ${await read()} gösteriyor`);
     }
   }, { viewport: { width: 1280, height: 900 } });
   return { summary: `Haritadaki ${graph.nodes.length} addan ${chosen.length} tanesinin bağları koddakiyle aynı, 1280 px'te çizimde ve 390 px'te listede; ok tuşu ve Enter ile seçiliyor. Storybook'un penceresinde haritanın ve token gezgininin kartı dokunulan adı gösteriyor`, problems };

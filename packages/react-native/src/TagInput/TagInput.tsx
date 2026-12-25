@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, TextInput, View, type HostInstance, type TextInputInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { searchItems, TagInputTexts, useMessages, useTagInput, useMoment, type TagInputProps as CoreTagInputProps } from '@ds/core';
@@ -36,7 +36,8 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   const { tags, text, news, isFull, write, add, remove, back } = useTagInput({ tags: value, defaultTags: defaultValue, onChange: (next) => field.onChange?.([...next]), max });
   const fixed = disabled || readOnly;
   const late = useLate(tags);
-  const { arriving, exiting } = useMoves('settle');
+  const { arriving, exiting, layout } = useMoves('settle');
+  const [inOneRow, setInOneRow] = useState(true);
 
   // Eklenmeyen etiketin nedeni herkese yazar. Yeni yazmaya başlayınca kalkar.
   const wrong = useWrongStatus();
@@ -83,11 +84,12 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
       <FieldBox size={size} status={shell.status} disabled={disabled} readOnly={readOnly} multiline focused={input.focused} onPress={input.focus}>
         {/* Salt okunurken yazılacak yer yoktur; `ref` ve `testID` etiketlerin kabına geçer. */}
         <Opening of={tags.join('\n')} style={[styles.room, { marginStart: tags.length > 0 ? inset + line - t.field.padding[size] : 0 }]}>
-          <View {...(readOnly && { ref: input.props.ref as never, testID })} style={[styles.row, { columnGap: token.gap, rowGap: between, paddingVertical: inset }]}>
+          <View {...(readOnly && { ref: input.props.ref as never, testID })} onLayout={({ nativeEvent }) => setInOneRow(nativeEvent.layout.height < 2 * height)} style={[styles.row, { columnGap: token.gap, rowGap: between, paddingVertical: inset }]}>
             {tags.map((tag) => (
               <Animated.View
                 key={tag}
-                layout={hop(t)}
+                // Tek satırda kimse kimsenin üstünden geçmez: etiket kayar.
+                layout={inOneRow ? layout : hop(t)}
                 exiting={exiting}
                 style={[
                   late(tag) && arriving,

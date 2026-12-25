@@ -72,14 +72,16 @@ const lookOf = () => {
   return { opacity: Number(getComputedStyle(layerOf()!).opacity), scale, down };
 };
 
-/** Katmanın hareketi başlayınca hepsini `time` anında durdurur. Firefox duran kareyi ekrana çizene kadar hareketi sürüyor sayar. */
+/**
+ * Katmanın hareketi başlayınca hepsini `time` anında durdurur. Önce duraklatmanın bitmesi beklenir: an daha erken verilirse Firefox
+ * hareketi sürüyor sayar ve geri dönüşü duran yerden değil, geçen gerçek süreden başlatır.
+ */
 async function freeze(time: number, layer = layerOf) {
   await until(() => Boolean(layer() && motionsOf(layer()!).length));
-  for (const motion of motionsOf(layer()!)) {
-    motion.pause();
-    motion.currentTime = time;
-  }
-  for (let frame = 0; frame < 2; frame++) await new Promise(requestAnimationFrame);
+  const motions = motionsOf(layer()!);
+  for (const motion of motions) motion.pause();
+  await Promise.all(motions.map((motion) => motion.ready));
+  for (const motion of motions) motion.currentTime = time;
 }
 const go = () => motionsOf(layerOf()!).forEach((motion) => motion.play());
 const escape = () => document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));

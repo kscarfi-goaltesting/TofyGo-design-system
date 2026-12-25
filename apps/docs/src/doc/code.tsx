@@ -35,11 +35,15 @@ export function CodeText({ text }: { text: string }) {
       <code>
         {branded(text)
           .split(/(?<=\n)/)
-          .map((line, index) => (
-            <span key={index} className="line" style={{ '--doc-code-indent': Math.max(0, line.search(/\S/)) } as CSSProperties}>
-              {line}
-            </span>
-          ))}
+          .map((line, index) => {
+            const indent = Math.max(0, line.search(/\S/));
+            return (
+              <span key={index} className="line" style={{ '--doc-code-indent': indent } as CSSProperties}>
+                <span className="doc-indent">{line.slice(0, indent)}</span>
+                {line.slice(indent)}
+              </span>
+            );
+          })}
       </code>
     </pre>
   );
@@ -54,9 +58,9 @@ const ownLines = (text: string, other: string): ReadonlySet<number> => {
 function lined(html: string, text: string, own: ReadonlySet<number> | undefined): string {
   const lines = text.split('\n');
   let at = -1;
-  return html.replaceAll('</span>\n<span class="line">', '</span><span class="line">').replaceAll('<span class="line">', () => {
+  return html.replaceAll('</span>\n<span class="line">', '</span><span class="line">').replace(/<span class="line">(<span[^>]*>)?( *)/g, (_, token: string = '', space: string) => {
     const indent = lines[++at]?.search(/\S/) ?? 0;
-    return `<span class="line" style="--doc-code-indent:${Math.max(0, indent)}"${own?.has(at) ? ' data-own' : ''}>`;
+    return `<span class="line" style="--doc-code-indent:${Math.max(0, indent)}"${own?.has(at) ? ' data-own' : ''}><span class="doc-indent">${space}</span>${token}`;
   });
 }
 

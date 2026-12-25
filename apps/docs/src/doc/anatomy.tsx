@@ -27,10 +27,11 @@ const readable = 15;
 /** Dar sahneye sığmayan bileşende sırayla denenen enler: en dar telefon, sonra geniş biçimlerin açıldığı eşikler. */
 const steps = [320, ...Object.values(breakpoints)];
 
+/** Zemini ya da çerçevesi var mı? Yalnızca üstünde çizgi olan satır kutu değildir. */
 const filled = (element: Element) => {
-  const { backgroundColor, borderTopWidth, borderTopColor } = getComputedStyle(element);
+  const { backgroundColor, borderTopWidth, borderLeftWidth, borderTopColor } = getComputedStyle(element);
   const clear = /, 0\)$/;
-  return !clear.test(backgroundColor) || (parseFloat(borderTopWidth) > 0 && !clear.test(borderTopColor));
+  return !clear.test(backgroundColor) || (parseFloat(borderTopWidth) > 0 && parseFloat(borderLeftWidth) > 0 && !clear.test(borderTopColor));
 };
 
 const textual = 'input:not([type=range], [type=checkbox], [type=radio], [type=hidden]), textarea';
@@ -53,11 +54,17 @@ function writtenIn(field: HTMLInputElement | HTMLTextAreaElement): DOMRect {
   return width > 1 ? new DOMRect(x, y, width, height) : box;
 }
 
+/** Yalnızca ekran okuyucuya duran yazı bir piksellik kutunun içindedir. */
+function isSpoken(element: Element, root: Element): boolean {
+  for (let up = element; up !== root && up.parentElement; up = up.parentElement) if (up.getBoundingClientRect().width < 3 && getComputedStyle(up).overflowX !== 'visible') return true;
+  return false;
+}
+
 /** Görünen yazılar ve çizimler. */
 export function inkOf(root: Element): { element: Element; box: DOMRect }[] {
   const ink: { element: Element; box: DOMRect }[] = [];
   const add = (element: Element, boxes: Iterable<DOMRect>) => {
-    if (element.closest('.ds-hidden')) return;
+    if (isSpoken(element, root)) return;
     for (const box of boxes) if (box.width > 1 && box.height > 1) ink.push({ element, box });
   };
   // Kutunun, anahtarın ve dosya alanının gerçek `input`u saydamdır, bütün satırı kaplar.
@@ -128,7 +135,7 @@ const settled = (root: Element) =>
     requestAnimationFrame(() => requestAnimationFrame(wait));
   });
 
-/** Kesilen ya da bileşenden taşan yazı sayısı. Kendi içinde kayan sıranın (kart dizisi) kenarı ve okuyucuya ayrılan görünmez yazı sayılmaz. */
+/** Kesilen ya da bileşenden taşan yazı sayısı. Kendi içinde kayan sıranın (kart dizisi) kenarı sayılmaz. */
 function brokenIn(root: Element): number {
   const own = root.getBoundingClientRect();
   return inkOf(root).filter(({ element, box }) => {
@@ -136,7 +143,7 @@ function brokenIn(root: Element): number {
     for (let up = element; up !== root && up.parentElement; up = up.parentElement) {
       const { overflowX } = getComputedStyle(up);
       const edge = up.getBoundingClientRect();
-      if (/auto|scroll/.test(overflowX) || edge.width < 3) return false;
+      if (/auto|scroll/.test(overflowX)) return false;
       if (/hidden|clip/.test(overflowX) && (box.left < edge.left - 2 || box.right > edge.right + 2)) return true;
     }
     return box.left < own.left - 2 || box.right > own.right + 2;

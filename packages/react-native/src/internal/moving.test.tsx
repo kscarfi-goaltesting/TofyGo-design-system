@@ -1,5 +1,6 @@
 import type { ReactElement, ReactNode } from 'react';
 import { View } from 'react-native';
+import { FadingTransition, LinearTransition } from 'react-native-reanimated';
 import { act, fireEvent } from '@testing-library/react-native';
 import type { TestInstance } from 'test-renderer';
 import { getTokens, type Motion } from '@ds/tokens/native';
@@ -123,6 +124,15 @@ describe('sonradan gelen parça', () => {
       const { container } = await render(list, { audience: 'adult' });
       expect(having(container, 'layout').map((node) => (node.props.layout as { durationV: number }).durationV)).toEqual([motion.slide.duration, motion.slide.duration]);
     }
+  });
+
+  it('tek satırdaki etiket kayar; satır satır dizilen yol almaz, öbürlerinin üstünden geçmez', async () => {
+    const { container } = await render(tags(['cat', 'dog']), { audience: 'adult' });
+    const paths = () => having(container, 'layout').map((node) => node.props.layout as object);
+    for (const path of paths()) expect(path).toBeInstanceOf(LinearTransition);
+    await fireEvent(having(container, 'layout')[0]!, 'layout', { nativeEvent: { layout: { width: 300, height: 120 } } });
+    expect(paths()).toHaveLength(2);
+    for (const path of paths()) expect(path).toBeInstanceOf(FadingTransition);
   });
 
   it('sıralanan tabloda satırlar birbirinin üstünden geçmez: hepsi yeni yerinde belirir', async () => {

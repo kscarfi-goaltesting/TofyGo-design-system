@@ -1,8 +1,8 @@
-/* Tek bakışta: çeşit, hâl, boy ve biçim aynı kartta */
+/* Tek bakışta: çeşit, hâl, boy ve biçim aynı kartta. `clip` değil `hidden`: yapışkan çubuk sayfaya değil karta tutunur, hücresinden kaymaz. */
 .doc-glance {
   container: glance / inline-size;
   position: relative;
-  overflow: clip;
+  overflow: hidden;
   border: var(--ds-line-width-divider) solid var(--ds-border-divider);
   border-radius: var(--ds-radius-card);
   background-color: var(--ds-surface-canvas);
@@ -159,8 +159,9 @@
   min-inline-size: 0;
 }
 
+/* Kutusu kabından taşan bileşene hücre kendi içinde yer açar. */
 .doc-state .doc-live {
-  padding: 0;
+  padding: 0 var(--_bleed);
 }
 
 .doc-state .doc-live[data-center] {

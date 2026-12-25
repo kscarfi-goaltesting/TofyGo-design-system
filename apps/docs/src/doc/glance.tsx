@@ -35,12 +35,18 @@ const measureOf = ({ label, token }: SizeTable['columns'][number]) => Math.max(8
 /** Satırda duran boy örneğinin en yüksek hâli. */
 const sampled = 96;
 
-interface Natural { width: number; height: number }
+interface Natural { width: number; height: number; still: boolean; bleed: number }
 
 interface View { args: Args; audience: Audience }
 
+/** Bileşenin kabından yana taştığı pay. Satırın yazısı sayfayla hizalansın diye kutusu dışarı açılır (ListItem); yan yana hücrelerde komşusuna biner. */
+const bleedOf = (live: HTMLElement) => {
+  const lefts = [...live.querySelectorAll('*')].map((part) => part.getBoundingClientRect()).filter(({ width }) => width > 3).map(({ left }) => left);
+  return Math.max(0, Math.ceil(live.getBoundingClientRect().left - Math.min(...lefts)));
+};
+
 /** Sahnenin dışında, ölçülmek için duran kopyalar. Hücrelerin eni en genişinden gelir: bileşen ezilmez, kelimesi bölünmez. */
-function Probe({ story, views, onSize }: { story: LiveStory; views: View[]; onSize: (size: Natural & { still: boolean }) => void }) {
+function Probe({ story, views, onSize }: { story: LiveStory; views: View[]; onSize: (size: Natural) => void }) {
   const box = useRef<HTMLDivElement>(null);
   const shown = views.map(({ args, audience }) => [audience, ...Object.keys(args)].join(' ')).join();
   useEffect(() => {
@@ -51,7 +57,7 @@ function Probe({ story, views, onSize }: { story: LiveStory; views: View[]; onSi
         return parts.length ? [{ width: Math.ceil(Math.max(...parts.map(({ right }) => right)) - Math.min(...parts.map(({ left }) => left))), height: Math.ceil(live.getBoundingClientRect().height) }] : [];
       });
       if (!sizes.length) return;
-      onSize({ width: story.small ? Math.max(...sizes.map(({ width }) => width)) : wide, height: Math.max(...sizes.map(({ height }) => height)), still: !box.current!.querySelector('.ds-character') });
+      onSize({ width: story.small ? Math.max(...sizes.map(({ width }) => width)) : wide, height: Math.max(...sizes.map(({ height }) => height)), still: !box.current!.querySelector('.ds-character'), bleed: Math.max(...lives.map(bleedOf)) });
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -67,10 +73,10 @@ function Probe({ story, views, onSize }: { story: LiveStory; views: View[]; onSi
   );
 }
 
-function useNatural(): [Natural & { still: boolean } | undefined, (size: Natural & { still: boolean }) => void] {
-  const [size, setSize] = useState<Natural & { still: boolean }>();
+function useNatural(): [Natural | undefined, (size: Natural) => void] {
+  const [size, setSize] = useState<Natural>();
   // Aynı ölçü yeniden çizdirmez.
-  const [keep] = useState(() => (next: Natural & { still: boolean }) => setSize((now) => (now && now.width === next.width && now.height === next.height && now.still === next.still ? now : next)));
+  const [keep] = useState(() => (next: Natural) => setSize((now) => (now && now.width === next.width && now.height === next.height && now.still === next.still && now.bleed === next.bleed ? now : next)));
   return [size, keep];
 }
 
@@ -292,7 +298,7 @@ export function Glance({ name, part, stories, audience, audiences, sizes, shapes
   const known = one && many && big && room > 0;
   const cell = (natural: Natural | undefined) => (primary.small && natural ? Math.min(natural.width, room) : wide);
   const states: Column[] = row ? statesOf(row, (prop) => part.props.some((one) => one.name === prop)).filter((state) => !(touch && state === 'hover')).map((state) => ({ key: state, name: stateNames[state], state, args: state === 'disabled' || state === 'loading' ? { [state]: true } : {} })) : [];
-  const small = (natural: (Natural & { still: boolean }) | undefined) => natural && natural.still && natural.height <= huge;
+  const small = (natural: Natural | undefined) => natural && natural.still && natural.height <= huge;
   const drawn = known && small(one) ? looks : [];
   // Çeşitlerin hepsi aynı hikâyeden ve alçaksa her çeşit her hâlde durur.
   const crossed = known && drawn.length > 1 && drawn.length <= 8 && states.length > 0 && acting === primary && !cellOf(row!) && one.height <= tall;
@@ -310,7 +316,7 @@ export function Glance({ name, part, stories, audience, audiences, sizes, shapes
   const turned = second.length > 0 && height(drawn, second) < height(second, drawn);
   return (
     <>
-      <div className="doc-glance" ref={box}>
+      <div className="doc-glance" ref={box} style={{ '--_bleed': `${Math.max(one?.bleed ?? 0, many?.bleed ?? 0)}px` } as React.CSSProperties}>
         {web && (
           <>
             <Probe story={primary} views={[{ args: quiet, audience }, ...withIcon]} onSize={setOne} />

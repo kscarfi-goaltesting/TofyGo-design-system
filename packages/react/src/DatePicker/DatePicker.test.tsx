@@ -166,6 +166,7 @@ describe('DatePicker', () => {
     await userEvent.fill(input, '12/23/2026');
     // Cümle kalkarken altındaki buton yukarı kayar; ona, yerine oturunca basılır.
     await expect.poll(() => document.querySelector('.ds-field__said')).toBeNull();
+    await expect.poll(() => document.getAnimations().length).toBe(0);
     await userEvent.click(getByRole('button', { name: 'Save' }));
     expect(control.validationMessage).toBe('');
     expect(onSubmit).toHaveBeenCalledOnce();
