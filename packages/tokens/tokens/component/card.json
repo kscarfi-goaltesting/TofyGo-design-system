@@ -16,10 +16,7 @@
     },
     "basis": {
       "$type": "dimension",
-      "$value": {
-        "value": 280,
-        "unit": "px"
-      },
+      "$value": "{ref.size.280}",
       "$description": "Yan yana dizide kartın istediği genişlik. Yer dar gelirse küçülür"
     },
     "$type": "color",

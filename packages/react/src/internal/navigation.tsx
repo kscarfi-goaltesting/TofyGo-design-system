@@ -1,5 +1,5 @@
 import type { Ref } from 'react';
-import { LinkTexts, useMessages, warnOnce, type IconSize, type NavigationBarSize, type NavigationItem } from '@ds/core';
+import { defaultSize, LinkTexts, useMessages, warnOnce, type IconSize, type NavigationBarSize, type NavigationItem } from '@ds/core';
 import type { IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Indicator } from '../Indicator/Indicator.tsx';
@@ -12,7 +12,7 @@ import { usePress } from './press.ts';
 /** Boy verilmezse kitle belirler: çocuğun ikonu ve dokunma yeri daha büyüktür. */
 export function useNavigationSize(size: NavigationBarSize | undefined): NavigationBarSize {
   const { audience } = useApp();
-  return size ?? (audience === 'child' ? 'lg' : 'md');
+  return size ?? defaultSize.navigation[audience];
 }
 
 interface NavigationButtonProps {

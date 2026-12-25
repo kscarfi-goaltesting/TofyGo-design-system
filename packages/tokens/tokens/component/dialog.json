@@ -4,22 +4,13 @@
     "width": {
       "$type": "dimension",
       "sm": {
-        "$value": {
-          "value": 400,
-          "unit": "px"
-        }
+        "$value": "{ref.size.400}"
       },
       "md": {
-        "$value": {
-          "value": 560,
-          "unit": "px"
-        }
+        "$value": "{ref.size.560}"
       },
       "lg": {
-        "$value": {
-          "value": 720,
-          "unit": "px"
-        }
+        "$value": "{ref.size.720}"
       }
     }
   }

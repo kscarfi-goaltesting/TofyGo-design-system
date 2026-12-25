@@ -68,13 +68,13 @@
       "$value": "md",
       "$description": "`size` verilmeyen Button ve IconButton"
     },
-    "field": {
-      "$value": "md",
-      "$description": "`size` verilmeyen form alanı"
-    },
     "row": {
       "$value": "md",
       "$description": "`size` verilmeyen liste satırı"
+    },
+    "navigation": {
+      "$value": "md",
+      "$description": "`size` verilmeyen NavigationBar ve SideNavigation"
     }
   },
   "tilt": {

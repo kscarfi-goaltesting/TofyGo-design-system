@@ -1,7 +1,7 @@
 import type { Ref } from 'react';
 import { StyleSheet, Text, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import type { IconSize, NavigationBarSize } from '@ds/core';
+import { defaultSize, type IconSize, type NavigationBarSize } from '@ds/core';
 import type { IconData } from '@ds/icons';
 import { overrideColors, type Tokens, type TypeStyle } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
@@ -16,7 +16,7 @@ import { fromTokens } from './styles.ts';
 /** Boy verilmezse kitle belirler: çocuğun ikonu ve dokunma yeri daha büyüktür. */
 export function useNavigationSize(size: NavigationBarSize | undefined): NavigationBarSize {
   const { audience } = useApp();
-  return size ?? (audience === 'child' ? 'lg' : 'md');
+  return size ?? defaultSize.navigation[audience];
 }
 
 export interface NavigationButtonProps {

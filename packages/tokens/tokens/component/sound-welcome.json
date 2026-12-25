@@ -28,10 +28,7 @@
     },
     "answer": {
       "$type": "dimension",
-      "$value": {
-        "value": 160,
-        "unit": "px"
-      },
+      "$value": "{ref.size.160}",
       "$description": "Yatay telefonda bir cevabın en dar hâli: ikisi yan yana sığmazsa alt alta durur. Yazıyla birlikte büyür",
       "$extensions": {
         "ds.with-text": true
@@ -39,10 +36,7 @@
     },
     "column": {
       "$type": "dimension",
-      "$value": {
-        "value": 360,
-        "unit": "px"
-      },
+      "$value": "{ref.size.360}",
       "$description": "Sorunun ve cevapların sütunu"
     },
     "column-short": {

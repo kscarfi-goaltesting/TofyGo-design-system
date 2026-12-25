@@ -61,8 +61,8 @@ export function ButtonGroup({ label, children, layout = 'joined', size: own, ori
   const size = useGroupSize(own);
   const rowItem = useRowItem();
   const { fontScale } = useWindowDimensions();
-  const { room, now, probe } = useRoom();
-  const widths = useNaturalWidths(now);
+  const { room, seen, probe } = useRoom();
+  const widths = useNaturalWidths(seen);
   /** Odaktaki butonun halkası komşusunun altında kalmaz. */
   const [focused, setFocused] = useState<string | null>(null);
 

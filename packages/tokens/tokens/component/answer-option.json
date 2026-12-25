@@ -34,18 +34,12 @@
     },
     "picture-size": {
       "$type": "dimension",
-      "$value": {
-        "value": 96,
-        "unit": "px"
-      },
+      "$value": "{ref.size.96}",
       "$description": "Yan yana duran şıkta yazının üstündeki çizimin en küçük hâli"
     },
     "picture-wide": {
       "$type": "dimension",
-      "$value": {
-        "value": 160,
-        "unit": "px"
-      },
+      "$value": "{ref.size.160}",
       "$description": "O çizimin geniş karttaki en büyük hâli"
     },
     "picture-share": {
@@ -107,10 +101,7 @@
     },
     "tile-min": {
       "$type": "dimension",
-      "$value": {
-        "value": 128,
-        "unit": "px"
-      },
+      "$value": "{ref.size.128}",
       "$description": "Yan yana duran şıkkın en dar hâli. Kap daralınca alt satıra iner",
       "$extensions": {
         "ds.with-text": true

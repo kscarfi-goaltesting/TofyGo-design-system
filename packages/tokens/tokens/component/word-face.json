@@ -4,25 +4,16 @@
     "art": {
       "sm": {
         "$type": "dimension",
-        "$value": {
-          "value": 64,
-          "unit": "px"
-        },
+        "$value": "{ref.size.64}",
         "$description": "Eşleme satırı ve küçük taş"
       },
       "md": {
         "$type": "dimension",
-        "$value": {
-          "value": 96,
-          "unit": "px"
-        }
+        "$value": "{ref.size.96}"
       },
       "lg": {
         "$type": "dimension",
-        "$value": {
-          "value": 200,
-          "unit": "px"
-        },
+        "$value": "{ref.size.200}",
         "$description": "Tek başına duran büyük kart"
       }
     },
@@ -46,10 +37,7 @@
     },
     "message": {
       "$type": "dimension",
-      "$value": {
-        "value": 56,
-        "unit": "px"
-      },
+      "$value": "{ref.size.56}",
       "$description": "Ses gelmeyince dinle butonunun altına yazılan cümlenin yeri",
       "$extensions": {
         "ds.with-text": true
@@ -57,28 +45,19 @@
     },
     "lift": {
       "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      },
+      "$value": "{ref.size.8}",
       "$description": "Kelime çalarken çizimin kalktığı yol"
     },
     "badge": {
       "height": {
         "sm": {
           "$type": "dimension",
-          "$value": {
-            "value": 24,
-            "unit": "px"
-          },
+          "$value": "{ref.size.24}",
           "$description": "Harf taşının işareti"
         },
         "md": {
           "$type": "dimension",
-          "$value": {
-            "value": 32,
-            "unit": "px"
-          }
+          "$value": "{ref.size.32}"
         }
       },
       "padding": {
@@ -95,27 +74,18 @@
       },
       "center": {
         "$type": "dimension",
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        },
+        "$value": "{ref.size.4}",
         "$description": "İşaretin ortası kartın üst kenarından bu kadar içeride durur; gerisi dışarı taşar"
       },
       "end": {
         "sm": {
           "$type": "dimension",
-          "$value": {
-            "value": 8,
-            "unit": "px"
-          },
+          "$value": "{ref.size.8}",
           "$description": "Harf taşından yana taşan pay: yandaki taşa değmez"
         },
         "md": {
           "$type": "dimension",
-          "$value": {
-            "value": 4,
-            "unit": "px"
-          },
+          "$value": "{ref.size.4}",
           "$description": "Kartın köşesinden yana taşan pay"
         }
       },
@@ -163,10 +133,7 @@
       "icon": {
         "sm": {
           "$type": "dimension",
-          "$value": {
-            "value": 16,
-            "unit": "px"
-          },
+          "$value": "{ref.size.16}",
           "$description": "24 piksellik işarette ikonun çevresinde boşluk kalsın diye"
         }
       }
@@ -215,18 +182,12 @@
     "emblem": {
       "top": {
         "$type": "dimension",
-        "$value": {
-          "value": 128,
-          "unit": "px"
-        },
+        "$value": "{ref.size.128}",
         "$description": "Küçük kartın üst köşesi: iki satırlı başlıkta da tek satırlıda da iz aynı boydadır"
       },
       "bottom": {
         "$type": "dimension",
-        "$value": {
-          "value": 240,
-          "unit": "px"
-        },
+        "$value": "{ref.size.240}",
         "$description": "Köşeden taşan izin en büyük eni. Yarısı kadarı görünür"
       }
     }

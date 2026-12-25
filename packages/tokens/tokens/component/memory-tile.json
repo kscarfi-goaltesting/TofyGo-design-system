@@ -4,27 +4,18 @@
     "height": {
       "md": {
         "$type": "dimension",
-        "$value": {
-          "value": 128,
-          "unit": "px"
-        }
+        "$value": "{ref.size.128}"
       },
       "lg": {
         "$type": "dimension",
-        "$value": {
-          "value": 192,
-          "unit": "px"
-        }
+        "$value": "{ref.size.192}"
       }
     },
     "max-width": {
       "$description": "Yazıyla birlikte büyür: tek sütuna inen ızgarada da taş gözünü doldurur",
       "md": {
         "$type": "dimension",
-        "$value": {
-          "value": 200,
-          "unit": "px"
-        },
+        "$value": "{ref.size.200}",
         "$description": "Telefonda iki sütunlu ızgaranın gözü bundan geniş olmaz",
         "$extensions": {
           "ds.with-text": true
@@ -32,10 +23,7 @@
       },
       "lg": {
         "$type": "dimension",
-        "$value": {
-          "value": 240,
-          "unit": "px"
-        },
+        "$value": "{ref.size.240}",
         "$extensions": {
           "ds.with-text": true
         }

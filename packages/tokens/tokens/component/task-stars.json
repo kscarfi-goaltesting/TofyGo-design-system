@@ -10,10 +10,7 @@
         "$value": "{size.icon.md}"
       },
       "lg": {
-        "$value": {
-          "value": 56,
-          "unit": "px"
-        }
+        "$value": "{ref.size.56}"
       }
     },
     "gap": {
@@ -32,22 +29,13 @@
       "$type": "dimension",
       "$description": "Büyük boyda ortadaki iki yıldız kalkar: amblemin parçaları gibi",
       "sm": {
-        "$value": {
-          "value": 0,
-          "unit": "px"
-        }
+        "$value": "{space.none}"
       },
       "md": {
-        "$value": {
-          "value": 0,
-          "unit": "px"
-        }
+        "$value": "{space.none}"
       },
       "lg": {
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{ref.size.16}"
       }
     },
     "full": {

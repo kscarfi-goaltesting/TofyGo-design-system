@@ -214,7 +214,7 @@
   inline-size: var(--ds-overlay-handle-width);
   block-size: var(--ds-overlay-handle-height);
   margin-block-end: var(--ds-overlay-gap);
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   background-color: var(--ds-overlay-handle);
 }
 

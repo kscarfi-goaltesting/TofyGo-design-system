@@ -26,7 +26,7 @@ export default {
     { topic: 'Sınır', text: 'Değer `max` sayısını aşarsa çubuk dolu kalır, taşmaz.' },
     { topic: 'Süresi bilinmeyen', text: 'Sayı yerine "In progress" yazar, parça gidip gelir.' },
     { topic: 'Uzun ad', text: 'Alt satıra iner, sayı sağ altta kalır.' },
-    { topic: 'Gizli ad', text: '`hideLabel` ile sayı çubuğun yanına geçer. Ekran okuyucu adı yine söyler.' },
+    { topic: 'Gizli ad', text: '`hideLabel` ile sayı çubuğun yanına geçer, onay işareti çizilmez: dolu çubuk ve sayı yeter. Ekran okuyucu adı yine söyler.' },
     { topic: 'Dar kap', text: 'Çubuk kapla kısalır, sayı bölünmez. Adın ya da çubuğun yanında yer yoksa sayı alta iner.' },
     { topic: 'Boş hâl', text: 'Sıfırda çubuk boş görünür ve sayı yazar. Süresi bilinmeyen işte `value={null}` verilir. `max` henüz gelmediyse çubuk boş durur.' },
     { topic: 'Hata hâli', text: '`status="danger"` ile çubuk geldiği yerde durur ve kırmızıya döner, `message` ne yapılacağını söyler. `message` verilmezse geliştirme modunda uyarır: renk tek başına kalmaz. Yalnızca yetişkin ekranında. Çocuk ekranında çubuk yerinde kalır, nedenini `Alert` söyler.' },

@@ -3,10 +3,7 @@
   "flip": {
     "depth": {
       "$type": "dimension",
-      "$value": {
-        "value": 960,
-        "unit": "px"
-      },
+      "$value": "{ref.size.960}",
       "$description": "Bakış uzaklığı: küçüldükçe dönüş daha derin görünür"
     }
   }

@@ -364,7 +364,7 @@ function recipePage({ id, title, text, when, alt }: (typeof recipes)[number]): s
 function tokenList(): string {
   const semantic = tokens.filter((token) => token.layer === 'semantic');
   const families = [...new Set(semantic.map((token) => token.id.split('.')[0]!))];
-  const names: Record<string, string> = { text: 'Yazı rengi', fill: 'Dolgu', surface: 'Yüzey', border: 'Kenar rengi', icon: 'İkon rengi', tone: 'Marka tonu', type: 'Yazı stili', space: 'Boşluk', size: 'Boy', radius: 'Köşe', motion: 'Hareket', ease: 'Eğri', budget: 'Süre bütçesi', delay: 'Bekleme', layer: 'Katman sırası', breakpoint: 'Kırılım', sound: 'Ses düzeyi', offset: 'Kayma', scale: 'Ölçek', tilt: 'Eğim', opacity: 'Opaklık', 'line-width': 'Çizgi kalınlığı' };
+  const names: Record<string, string> = { text: 'Yazı rengi', fill: 'Dolgu', surface: 'Yüzey', border: 'Kenar rengi', icon: 'İkon rengi', tone: 'Marka tonu', type: 'Yazı stili', space: 'Boşluk', size: 'Boy', radius: 'Köşe', motion: 'Hareket', ease: 'Eğri', budget: 'Süre bütçesi', delay: 'Bekleme', layer: 'Katman sırası', breakpoint: 'Kırılım', offset: 'Kayma', scale: 'Ölçek', tilt: 'Eğim', opacity: 'Opaklık', 'line-width': 'Çizgi kalınlığı' };
   const order = Object.keys(names);
   const rank = (name: string) => (order.includes(name) ? order.indexOf(name) : order.length);
   return page(

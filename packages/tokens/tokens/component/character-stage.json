@@ -4,29 +4,17 @@
     "size": {
       "$type": "dimension",
       "sm": {
-        "$value": {
-          "value": 96,
-          "unit": "px"
-        },
+        "$value": "{ref.size.96}",
         "$description": "Tam figürün en küçük boyu"
       },
       "md": {
-        "$value": {
-          "value": 160,
-          "unit": "px"
-        }
+        "$value": "{ref.size.160}"
       },
       "lg": {
-        "$value": {
-          "value": 280,
-          "unit": "px"
-        }
+        "$value": "{ref.size.280}"
       },
       "xl": {
-        "$value": {
-          "value": 480,
-          "unit": "px"
-        },
+        "$value": "{ref.size.480}",
         "$description": "Tam ekran anları. Kısa ekranda küçülür"
       }
     },

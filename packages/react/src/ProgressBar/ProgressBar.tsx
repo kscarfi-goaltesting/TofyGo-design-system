@@ -33,7 +33,8 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
         {label}
       </span>
       <span className="ds-progress-bar__value" aria-hidden="true">
-        <Mark icon={CheckCircleIcon} visible={done} tone="correct" />
+        {/* İşaretin yeri baştan ayrılır. Çubuğun yanında o yer boşluk gibi görünürdü; dolu çubukla sayı orada yeter. */}
+        {!hideLabel && <Mark icon={CheckCircleIcon} visible={done} tone="correct" />}
         {text}
       </span>
       <div

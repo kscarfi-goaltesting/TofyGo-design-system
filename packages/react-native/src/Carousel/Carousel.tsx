@@ -168,7 +168,7 @@ function Slide({ label, width, hidden, children }: { label: string; width: numbe
 function Dot({ side }: { side: number }) {
   const t = useTokens();
   const token = t.carousel;
-  const radius = t.radius.full;
+  const radius = t.radius.bar;
   const aside = (token.dotWide - token.dot) / 2;
   const current = side === 0;
   return (

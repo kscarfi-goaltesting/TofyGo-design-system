@@ -3,18 +3,12 @@
   "carousel": {
     "item": {
       "$type": "dimension",
-      "$value": {
-        "value": 320,
-        "unit": "px"
-      },
+      "$value": "{ref.size.320}",
       "$description": "Kartın en çok genişliği"
     },
     "peek": {
       "$type": "dimension",
-      "$value": {
-        "value": 40,
-        "unit": "px"
-      },
+      "$value": "{ref.size.40}",
       "$description": "Dar kapta sıradaki kartın görünen ucu: devamı olduğu buradan anlaşılır"
     },
     "gap": {
@@ -23,10 +17,7 @@
     },
     "bleed": {
       "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      },
+      "$value": "{ref.size.8}",
       "$description": "Odak çizgisi kesilmesin diye kayan alanın dört yanına taşan pay"
     },
     "controls-gap": {
@@ -35,17 +26,11 @@
     },
     "dot": {
       "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      }
+      "$value": "{ref.size.8}"
     },
     "dot-wide": {
       "$type": "dimension",
-      "$value": {
-        "value": 24,
-        "unit": "px"
-      },
+      "$value": "{ref.size.24}",
       "$description": "Bulunulan nokta. Öbürleri iki yana açılıp ona yer verir"
     },
     "dot-scale": {

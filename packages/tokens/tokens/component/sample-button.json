@@ -3,10 +3,7 @@
   "sample-button": {
     "halo": {
       "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      },
+      "$value": "{ref.size.8}",
       "$description": "Örnek çalınca butonun çevresinde açılan izin payı"
     },
     "trace": {

@@ -3,10 +3,7 @@
   "celebration": {
     "stamp": {
       "$type": "dimension",
-      "$value": {
-        "value": 320,
-        "unit": "px"
-      },
+      "$value": "{ref.size.320}",
       "$description": "Şehir damgasının en büyük boyu"
     },
     "tallest": {

@@ -82,7 +82,7 @@
   block-size: var(--ds-stepper-line);
   margin-inline: var(--ds-stepper-gap);
   overflow: hidden;
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   background-color: var(--ds-stepper-line-color-empty);
 }
 

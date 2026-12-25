@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { resetWarnings } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { ProgressBar } from './ProgressBar.tsx';
 
@@ -43,7 +44,8 @@ describe('ProgressBar', () => {
   it('ad gizliyse sayı çubuğun yanına geçer, ad yine okunur', async () => {
     const screen = await render(<ProgressBar label="Words" hideLabel value={2} max={4} />);
     const bar = screen.getByRole('progressbar', { name: 'Words' }).element().getBoundingClientRect();
-    expect(screen.getByText('2 / 4').element().getBoundingClientRect().left).toBeGreaterThan(bar.right);
+    // Arada yalnızca bir boşluk vardır: gelmemiş işaretin yeri ayrılmaz.
+    expect(screen.getByText('2 / 4').element().getBoundingClientRect().left - bar.right).toBeCloseTo(getTokens().progressBar.space, 0);
   });
 
   it('çocuk ekranında yüzde yazılınca geliştiriciyi uyarır', async () => {

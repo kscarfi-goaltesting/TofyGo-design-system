@@ -5,16 +5,10 @@
       "$type": "dimension",
       "$description": "Çubuğun kalınlığı",
       "md": {
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        }
+        "$value": "{ref.size.20}"
       },
       "lg": {
-        "$value": {
-          "value": 28,
-          "unit": "px"
-        }
+        "$value": "{ref.size.28}"
       }
     },
     "bar-radius": {
@@ -28,10 +22,7 @@
     },
     "least": {
       "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      },
+      "$value": "{ref.size.8}",
       "$description": "Sıfırdan büyük en küçük değerin eni: çubuk seçilir, köşesi yuvarlak kalır"
     },
     "print": {
@@ -39,16 +30,10 @@
       "size": {
         "$type": "dimension",
         "md": {
-          "$value": {
-            "value": 24,
-            "unit": "px"
-          }
+          "$value": "{ref.size.24}"
         },
         "lg": {
-          "$value": {
-            "value": 32,
-            "unit": "px"
-          }
+          "$value": "{ref.size.32}"
         }
       },
       "gap": {
@@ -71,10 +56,7 @@
     },
     "name": {
       "$type": "dimension",
-      "$value": {
-        "value": 200,
-        "unit": "px"
-      },
+      "$value": "{ref.size.200}",
       "$description": "Yan yana dizilince adın sütunu. Kap genişledikçe uzayan çubuktur, adla çubuğun arası açılmaz"
     },
     "row-gap": {

@@ -30,7 +30,7 @@ export function Skeleton({ kind = 'text', shape, count: rows = kind === 'text' ?
   // Satırın boyu yazının satır yüksekliğidir ve telefonun yazı ayarıyla büyür, çizgi ortasında durur.
   const line = (type: TypeStyle, width: DimensionValue, key: number | string, height = t.skeleton.line) => (
     <LineBox key={key} type={type}>
-      <View style={{ width, height, borderRadius: t.radius.full, backgroundColor: fill }} />
+      <View style={{ width, height, borderRadius: t.radius.bar, backgroundColor: fill }} />
     </LineBox>
   );
   const block = (width: number, height: number, borderRadius: number) => <View style={[styles.block, { width, height, borderRadius, backgroundColor: fill }]} />;

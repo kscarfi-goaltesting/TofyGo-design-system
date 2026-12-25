@@ -3,17 +3,11 @@
   "flash-card": {
     "height": {
       "$type": "dimension",
-      "$value": {
-        "value": 400,
-        "unit": "px"
-      }
+      "$value": "{ref.size.400}"
     },
     "max-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 400,
-        "unit": "px"
-      }
+      "$value": "{ref.size.400}"
     },
     "padding": {
       "$type": "dimension",

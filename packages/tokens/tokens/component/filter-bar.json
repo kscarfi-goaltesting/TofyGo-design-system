@@ -13,10 +13,7 @@
     },
     "max-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 320,
-        "unit": "px"
-      },
+      "$value": "{ref.size.320}",
       "$description": "Uzun seçim bundan sonra kısalır, sayı yine görünür"
     },
     "type": {

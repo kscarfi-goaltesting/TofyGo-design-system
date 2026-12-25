@@ -10,7 +10,7 @@ Tek kaynak iki kütüphaneyi, Storybook'u ve Figma'yı besleyecek. Üç mod ekse
 
 **Biçim** DTCG 2025.10, önek `--tg-`. Marka dosyası (`TofyGo-degerler.json`) eski biçimde: renk hex yazısı, süre "180ms". Bir betik onu yeni biçime çevirir ve geldiği commit'i yanına yazar. Marka deposuna dokunulmaz.
 
-**Üç katman.** Ham (`ref.passport.500`) → anlamsal (`fill.primary.default`) → bileşen (`button.height.lg`). Ham katmanı yalnızca anlamsal katman okur.
+**Üç katman.** Ham (`ref.passport.500`) → anlamsal (`fill.primary.default`) → bileşen (`button.height.lg`). Ham katmanı yalnızca anlamsal katman okur. Tek istisna ölçüdür (25 Aralık'ta eklendi): yalnızca bir bileşenin olan boy, ham ölçeğe bağlanır (`{ref.size.280}`). Elle yazılmış ölçü derlemeyi durdurur.
 
 **Her token tek eksene bağlıdır.**
 
@@ -23,13 +23,13 @@ Böylece sekiz ayrı set yerine dört renk ve iki ölçü seti yeter. Bir token 
 
 **Kitle bileşenin boyunu küçültmez.** `xs`-`xl` tablosu ve boşluklar iki kitlede aynıdır. `size` verilmeyen bileşen `default` takımını okur; onu kitle belirler ([0006](0006-yazi-ve-boyut.md)). Bileşen kodu hangi kitlede olduğunu bilmez.
 
-**İki uzantı, DTCG'nin bilmediğini söyler** (24 Aralık'ta eklendi). İkisi de grubun ya da token'ın `$extensions` alanında durur.
+**Üç uzantı, DTCG'nin bilmediğini söyler** (24 Aralık'ta eklendi). Üçü de grubun ya da token'ın `$extensions` alanında durur.
 
 | Uzantı | Ne der | Sonucu |
 |---|---|---|
-| `com.tofygo.default-size` | Bu grupta `size` verilmezse geçerli boy vardır | Derleme bir `default` takımı daha yazar; değerini kitle seçer |
-| `com.tofygo.with-text` | İçinde yazı duran bir genişliktir, yazıyla büyür | CSS'e `rem` yazılır. Native'de düz sayı kalır, bileşen `fontScale` ile çarpar |
-| `com.tofygo.platform` | Grup yalnızca native'dedir: `PullToRefresh`, `SwipeActions`, `KeyboardAwareForm` | CSS'e yazılmaz, web hiç kullanmadığı değişkeni indirmez |
+| `ds.default-size` | Bu grupta `size` verilmezse geçerli boy vardır. Değeri `default-size` altındaki addır: `"button"`, `"row"`, `"navigation"` | Derleme bir `default` takımı daha yazar; boyunu iki kitlenin `default-size.<ad>` token'ı söyler |
+| `ds.with-text` | İçinde yazı duran bir genişliktir, yazıyla büyür | CSS'e `rem` yazılır. Native'de düz sayı kalır, bileşen `fontScale` ile çarpar |
+| `ds.platform` | Grup yalnızca native'dedir: `PullToRefresh`, `SwipeActions`, `KeyboardAwareForm` | CSS'e yazılmaz, web hiç kullanmadığı değişkeni indirmez |
 
 `with-text` yalnızca yazının sığması gereken en ve en küçük en içindir. Boşluk, köşe ve ikon yazıyla büyümez.
 

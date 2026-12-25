@@ -6,10 +6,7 @@
     },
     "width": {
       "$type": "dimension",
-      "$value": {
-        "value": 80,
-        "unit": "px"
-      },
+      "$value": "{ref.size.80}",
       "$description": "Bir işin genişliği"
     },
     "gap": {

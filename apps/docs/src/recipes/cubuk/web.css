@@ -2,7 +2,7 @@
   overflow: clip;
   inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
   block-size: 20px; /* token-dışı: örneğin ölçüsü */
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   background-color: var(--ds-fill-progress-empty);
 }
 

@@ -9,10 +9,7 @@
     "least": {
       "$type": "dimension",
       "$description": "Bir kartın en dar yeri. Yazıyla birlikte büyür",
-      "$value": {
-        "value": 128,
-        "unit": "px"
-      },
+      "$value": "{ref.size.128}",
       "$extensions": {
         "ds.with-text": true
       }
@@ -33,27 +30,18 @@
     },
     "badge-room": {
       "$type": "dimension",
-      "$value": {
-        "value": 16,
-        "unit": "px"
-      },
+      "$value": "{ref.size.16}",
       "$description": "Alt alta dizilen kartta taşıma butonlarının üstünde, köşedeki işarete kalan yer"
     },
     "picture": {
       "md": {
         "$type": "dimension",
-        "$value": {
-          "value": 96,
-          "unit": "px"
-        },
+        "$value": "{ref.size.96}",
         "$description": "Alt alta dizilen kartta görselin eni"
       },
       "lg": {
         "$type": "dimension",
-        "$value": {
-          "value": 120,
-          "unit": "px"
-        }
+        "$value": "{ref.size.120}"
       }
     },
     "caption": {
@@ -85,10 +73,7 @@
       },
       "lg": {
         "$type": "dimension",
-        "$value": {
-          "value": 960,
-          "unit": "px"
-        }
+        "$value": "{ref.size.960}"
       }
     }
   }

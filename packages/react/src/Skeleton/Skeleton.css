@@ -30,7 +30,7 @@
 .ds-skeleton__line::before {
   inline-size: var(--_width, 100%);
   block-size: var(--_line);
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   background-color: var(--ds-skeleton-fill);
   content: '';
 }

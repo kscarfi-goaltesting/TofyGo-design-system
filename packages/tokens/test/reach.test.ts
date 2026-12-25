@@ -1,4 +1,4 @@
-// Token bağı: bir ham değer değişince yalnızca onu okuyanlar değişir. Renk, boşluk, köşe, yazı, süre ve eğri burada denenir; ses ile titreşimin eşi packages/brand/test/feel-reach.test.ts.
+// Token bağı: bir ham değer değişince yalnızca onu okuyanlar değişir. Renk, boşluk, ölçü, köşe, yazı, süre ve eğri burada denenir; ses ile titreşimin eşi packages/brand/test/feel-reach.test.ts.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -52,6 +52,7 @@ const cases: [what: string, file: string, raw: string, value: unknown][] = [
   ['yazı ağırlığı', 'brand/type.json', 'ref.font-weight.regular', 700],
   ['eğri', 'brand/motion.json', 'ref.easing.lift', [0, 0, 1, 1]],
   ['boşluk', 'ref/dimension.json', 'ref.space.4', { value: 17, unit: 'px' }],
+  ['ölçü', 'ref/dimension.json', 'ref.size.48', { value: 50, unit: 'px' }],
   ['süre', 'ref/motion.json', 'ref.duration.280', { value: 281, unit: 'ms' }],
   ['yazı boyu', 'ref/type.json', 'ref.font-size.18', { value: 19, unit: 'px' }],
 ];

@@ -1,5 +1,5 @@
 {
-  "$description": "Köşe ölçeği, keskinden yumuşağa on basamak. Hepsi 0 olabilir.",
+  "$description": "Köşe ölçeği, keskinden yumuşağa on basamak. Hepsi 0 olabilir. Etiketin ve çubuğun köşesi ayrıca yazılır, 9999 tam yuvarlaktır.",
   "ref": {
     "radius": {
       "1": {
@@ -63,7 +63,21 @@
         }
       },
       "$type": "dimension",
-      "$description": "Bol yuvarlak köşeler."
+      "$description": "Bol yuvarlak köşeler.",
+      "tag": {
+        "$value": {
+          "value": 9999,
+          "unit": "px"
+        },
+        "$description": "Çip, sayaç ve durum etiketi"
+      },
+      "bar": {
+        "$value": {
+          "value": 9999,
+          "unit": "px"
+        },
+        "$description": "İlerleme ve kaydırıcı çubuğu, ayıraç, iskelet satırı"
+      }
     }
   }
 }

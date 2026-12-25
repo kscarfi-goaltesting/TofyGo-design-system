@@ -13,7 +13,7 @@
   inset-block-start: calc((var(--ds-list-item-row-gap) + var(--ds-line-width-divider)) / -2);
   inset-inline: 0;
   block-size: var(--ds-line-width-divider);
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   background-color: var(--ds-list-item-border-divider);
   content: '';
 }

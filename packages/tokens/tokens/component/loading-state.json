@@ -3,10 +3,7 @@
   "loading-state": {
     "size": {
       "$type": "dimension",
-      "$value": {
-        "value": 128,
-        "unit": "px"
-      },
+      "$value": "{ref.size.128}",
       "$description": "Tam ekranda amblemin genişliği. Spinner'ın en büyük boyundan geniştir: ekranda başka bir şey yoktur"
     },
     "gap": {

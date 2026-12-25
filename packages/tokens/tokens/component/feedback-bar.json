@@ -26,19 +26,13 @@
       },
       "rise": {
         "$type": "dimension",
-        "$value": {
-          "value": 56,
-          "unit": "px"
-        },
+        "$value": "{ref.size.56}",
         "$description": "Çubuğun üstünde karaktere ayrılan yer"
       }
     },
     "text-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 160,
-        "unit": "px"
-      },
+      "$value": "{ref.size.160}",
       "$description": "İkonun ve cümlenin en dar yeri. Kalan yer bundan azsa karakterin altına iner",
       "$extensions": {
         "ds.with-text": true

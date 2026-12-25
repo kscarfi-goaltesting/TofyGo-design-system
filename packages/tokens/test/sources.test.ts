@@ -72,9 +72,14 @@ test('bir token hem renge hem kitleye bağlanamaz', async () => {
   await assert.rejects(loadTokens({ overrides }), /"tint" hem renk hem kitle/);
 });
 
-test('bileşen ham rengi okuyamaz, ölçekte olmayan sayı yazamaz', async () => {
+test('bileşen ham rengi okuyamaz; ölçüsünü elle yazamaz, ölçekten okur', async () => {
   await assert.rejects(loadTokens({ overrides: edit('component/card.json', 'card.fill.$value', '{ref.brand.500}') }), /card\.fill ham renk okuyor/);
-  await assert.rejects(loadTokens({ overrides: edit('component/card.json', 'card.basis.$value', { value: 13, unit: 'px' }) }), /13 px ölçekte yok/);
+  const basis = (value: unknown) => loadTokens({ overrides: edit('component/card.json', 'card.basis.$value', value) });
+  await assert.rejects(basis({ value: 280, unit: 'px' }), /card\.basis: 280 px elle yazılmış .*\{ref\.size\.280\}/);
+  await assert.rejects(basis('{ref.size.13}'), /ref\.size\.13/);
+  await assert.rejects(basis('{ref.space.4}'), /card\.basis ham katmanı okuyor/);
+  // Köşeyi marka verir, ölçek vermez.
+  await assert.rejects(loadTokens({ overrides: edit('component/card.json', 'card.radius.$value', '{ref.size.24}') }), /card\.radius ham katmanı okuyor.*Köşeyi marka verir/);
 });
 
 test('bir temada unutulan renk derlemeyi durdurur', async () => {

@@ -19,20 +19,14 @@
       "$description": "Yazıyla birlikte büyür: tek sütuna inen ızgarada da kart gözünü doldurur",
       "md": {
         "$type": "dimension",
-        "$value": {
-          "value": 240,
-          "unit": "px"
-        },
+        "$value": "{ref.size.240}",
         "$extensions": {
           "ds.with-text": true
         }
       },
       "lg": {
         "$type": "dimension",
-        "$value": {
-          "value": 400,
-          "unit": "px"
-        },
+        "$value": "{ref.size.400}",
         "$extensions": {
           "ds.with-text": true
         }

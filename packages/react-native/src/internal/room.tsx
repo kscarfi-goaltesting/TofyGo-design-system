@@ -1,4 +1,4 @@
-import { use, useState } from 'react';
+import { use, useRef, useState, type RefObject } from 'react';
 import { StyleSheet, useWindowDimensions, View, type LayoutChangeEvent, type ViewStyle } from 'react-native';
 import { RowContext } from './container.tsx';
 
@@ -11,12 +11,20 @@ export const PROBE: ViewStyle = { ...StyleSheet.absoluteFill, pointerEvents: 'no
  * Pencerenin eni değişince yeniden doğar. Eni aynı kalan kutu yeni ölçü bildirmez, dizi eski kararında takılırdı.
  * Kabını doldurmayan dizi sıkışık görünüşe geçince kutusu da küçülür: orada pencere değişene kadar en geniş ölçü geçerlidir.
  */
+/** Ölçü kutusunun eni: son çizimde bilinen ve son bildirilen. İkincisi henüz çizilmemiş olabilir. */
+interface Seen {
+  now: number;
+  latest: RefObject<number>;
+}
+
 export function useRoom() {
+  const latest = useRef(0);
   const { width: screen } = useWindowDimensions();
   const fills = use(RowContext) === false;
   const [seen, setSeen] = useState({ screen, width: 0, now: 0 });
   const measure = ({ nativeEvent }: LayoutChangeEvent) => {
     const now = nativeEvent.layout.width;
+    latest.current = now;
     setSeen((held) => {
       const width = fills || held.screen !== screen ? now : Math.max(now, held.width);
       return held.screen === screen && held.width === width && held.now === now ? held : { screen, width, now };
@@ -24,15 +32,17 @@ export function useRoom() {
   };
   return {
     room: seen.screen === screen || fills ? seen.width : 0,
-    /** Kutunun son bildirdiği en. `room` ondan geniş olabilir. */
-    now: seen.now,
+    /** Kutunun son bildirdiği en. `room` ondan geniş olabilir. `useNaturalWidths`'e verilir. */
+    seen: { now: seen.now, latest },
     probe: <View key={screen} onLayout={measure} style={PROBE} />,
   };
 }
 
 interface Held {
   width: number;
-  /** Ölçüldüğü anda dizinin eni. İki ölçü aynı düzenden gelir, bu bir sonraki çizimde yazılır. */
+  /** Ölçü geldiğinde dizinin bilinen eni; 0 ise dizi daha ölçülmemişti. */
+  known: number;
+  /** Ölçüldüğü anda dizinin eni. Dizinin kendi ölçüsü biraz önce ya da biraz sonra gelir: bir sonraki çizimde, ikisinin dar olanı yazılır. */
   within?: number;
   /** Ölçen kutunun sırası. */
   round: number;
@@ -41,12 +51,12 @@ interface Held {
 /**
  * Dizideki parçaların doğal enleri, ada göre: ad yazıyı, boyu ve yazı ölçeğini içerir. Dizi bir an dar durmuşken alınan ölçü kesilmiş olabilir
  * (sayfa açılırken, telefon dönerken). Satırı dolduran ölçüye bu yüzden güvenilmez: dizi genişleyince parça yeniden doğar ve yeniden ölçülür.
- * `now`: `useRoom`'un son ölçüsü. `around`: satırda ölçülen kutunun çevresinde kalan pay.
+ * `around`: satırda ölçülen kutunun çevresinde kalan pay.
  */
-export function useNaturalWidths(now: number) {
+export function useNaturalWidths({ now, latest }: Seen) {
   const [held, setHeld] = useState<Readonly<Record<string, Held>>>({});
   const fresh = Object.entries(held).filter(([, each]) => each.within === undefined);
-  if (now > 0 && fresh.length > 0) setHeld({ ...held, ...Object.fromEntries(fresh.map(([name, each]) => [name, { ...each, within: now }])) });
+  if (now > 0 && fresh.length > 0) setHeld({ ...held, ...Object.fromEntries(fresh.map(([name, each]) => [name, { ...each, within: Math.min(each.known || now, now) }])) });
   /** Ölçülmediyse ya da ölçüsüne güvenilmiyorsa `undefined`. */
   const of = (name: string, around = 0): number | undefined => {
     const own = held[name];
@@ -63,8 +73,9 @@ export function useNaturalWidths(now: number) {
         key: `${name}|${round}`,
         onLayout: ({ nativeEvent }: LayoutChangeEvent) => {
           const { width } = nativeEvent.layout;
+          const known = latest.current;
           // Aynı kutunun sonraki ölçüsü sayılmaz: daralan parçada alt satıra inen yazının eni doğal eni değildir.
-          setHeld((known) => (known[name]?.round === round ? known : { ...known, [name]: { width, round } }));
+          setHeld((all) => (all[name]?.round === round ? all : { ...all, [name]: { width, round, known } }));
         },
       };
     },

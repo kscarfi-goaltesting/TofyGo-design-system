@@ -7,22 +7,13 @@
         "$type": "dimension",
         "$description": "xs ve sm alanda sm, md alanda md, lg ve xl alanda lg. Kutunun içine payla sığar, seçim çoğalınca alan uzamaz",
         "sm": {
-          "$value": {
-            "value": 24,
-            "unit": "px"
-          }
+          "$value": "{ref.size.24}"
         },
         "md": {
-          "$value": {
-            "value": 28,
-            "unit": "px"
-          }
+          "$value": "{ref.size.28}"
         },
         "lg": {
-          "$value": {
-            "value": 32,
-            "unit": "px"
-          }
+          "$value": "{ref.size.32}"
         }
       },
       "padding": {
@@ -32,7 +23,7 @@
       },
       "radius": {
         "$type": "dimension",
-        "$value": "{radius.full}"
+        "$value": "{radius.tag}"
       },
       "type": {
         "$type": "typography",

@@ -22,10 +22,7 @@
     },
     "icon-from": {
       "$type": "dimension",
-      "$value": {
-        "value": 120,
-        "unit": "px"
-      },
+      "$value": "{ref.size.120}",
       "$description": "İkon ancak bundan yüksek çerçevede çizilir: altına iki satır yazı sığar. Alçakta yer yazıya kalır"
     },
     "$type": "color",

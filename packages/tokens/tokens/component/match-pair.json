@@ -3,10 +3,7 @@
   "match-pair": {
     "height": {
       "$type": "dimension",
-      "$value": {
-        "value": 96,
-        "unit": "px"
-      }
+      "$value": "{ref.size.96}"
     },
     "padding": {
       "$type": "dimension",

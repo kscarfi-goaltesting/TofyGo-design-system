@@ -160,7 +160,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, limits,
       <GestureHandlerRootView style={styles.root}>
         <GestureDetector gesture={gesture}>
           <View testID={testID && `${testID}-lane`} onLayout={({ nativeEvent }) => lane.set(Math.max(0, nativeEvent.layout.width - thumb))} hitSlop={{ top: (t.size.touch - height) / 2, bottom: (t.size.touch - height) / 2 }} style={[styles.lane, { height }]}>
-            <View style={[styles.track, { height: track, borderRadius: t.radius.full, backgroundColor: token.empty[state] }]}>
+            <View style={[styles.track, { height: track, borderRadius: t.radius.bar, backgroundColor: token.empty[state] }]}>
               {pair ? <Animated.View style={[StyleSheet.absoluteFill, styles.track, windowAt]}>{fill}</Animated.View> : fill}
             </View>
             {notches.length > 0 && (

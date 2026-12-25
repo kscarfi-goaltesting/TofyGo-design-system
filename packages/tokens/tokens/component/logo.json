@@ -5,30 +5,18 @@
       "$type": "dimension",
       "$description": "marka yazısının yüksekliği. Simge buna göre büyür",
       "sm": {
-        "$value": {
-          "value": 32,
-          "unit": "px"
-        }
+        "$value": "{ref.size.32}"
       },
       "md": {
-        "$value": {
-          "value": 48,
-          "unit": "px"
-        }
+        "$value": "{ref.size.48}"
       },
       "lg": {
-        "$value": {
-          "value": 96,
-          "unit": "px"
-        }
+        "$value": "{ref.size.96}"
       }
     },
     "narrow": {
       "$type": "dimension",
-      "$value": {
-        "value": 64,
-        "unit": "px"
-      },
+      "$value": "{ref.size.64}",
       "$description": "Yazı bundan dar bir yere düşerse okunmaz, yerine uygulama simgesi gelir"
     },
     "color": {

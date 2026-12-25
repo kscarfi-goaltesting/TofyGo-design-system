@@ -151,8 +151,8 @@ function useShares(options: readonly Option[], size: Size, side: number, fullWid
   const t = useTokens();
   const token = t.segmentedControl;
   const { fontScale } = useWindowDimensions();
-  const { room: track, now, probe } = useRoom();
-  const widths = useNaturalWidths(now);
+  const { room: track, seen, probe } = useRoom();
+  const widths = useNaturalWidths(seen);
   const [comfortable, snug] = [token.padding[size] + side, token.paddingSnug];
   /** Yazının iki yanında duranlar. Ölçülürken ikon vardır, boşluk rahattır. */
   const beside = (option: Option, { icons, padding }: Form) => (icons && option.icon ? t.size.icon.sm + token.gap : 0) + 2 * padding;

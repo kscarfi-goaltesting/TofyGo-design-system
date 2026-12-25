@@ -33,34 +33,22 @@
     },
     "inset": {
       "$type": "dimension",
-      "$value": {
-        "value": 2,
-        "unit": "px"
-      },
+      "$value": "{ref.size.2}",
       "$description": "Yastık 48 px’lik kutunun bu kadar içinde durur"
     },
     "dot": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{ref.size.4}",
       "$description": "Bugünün noktası"
     },
     "dot-gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{ref.size.4}",
       "$description": "Nokta ile çerçeve arası"
     },
     "dot-beside": {
       "$type": "dimension",
-      "$value": {
-        "value": 3,
-        "unit": "px"
-      },
+      "$value": "{ref.size.3}",
       "$description": "Dar biçimde nokta sayının yanındadır: çerçeveye bu kadar uzak durur, sayıya da çerçeveye de değmez"
     },
     "section-gap": {
@@ -70,10 +58,7 @@
     },
     "slide": {
       "$type": "dimension",
-      "$value": {
-        "value": 48,
-        "unit": "px"
-      },
+      "$value": "{ref.size.48}",
       "$description": "Yeni ay bu kadar yandan gelir"
     },
     "type": {

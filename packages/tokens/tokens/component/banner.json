@@ -22,10 +22,7 @@
     },
     "basis": {
       "$type": "dimension",
-      "$value": {
-        "value": 280,
-        "unit": "px"
-      },
+      "$value": "{ref.size.280}",
       "$description": "Kap genişlik vermiyorsa istediği genişlik"
     },
     "fill": {

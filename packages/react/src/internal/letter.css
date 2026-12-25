@@ -40,7 +40,7 @@
   z-index: 0;
   inline-size: var(--ds-letter-tile-well-line);
   block-size: var(--ds-letter-tile-well-line-height);
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   background-color: var(--ds-letter-tile-well-ink);
   opacity: 1;
   transform: translateX(-50%);

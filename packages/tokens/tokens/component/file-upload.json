@@ -26,16 +26,10 @@
       "$type": "dimension",
       "$description": "İkonun yastığı",
       "md": {
-        "$value": {
-          "value": 48,
-          "unit": "px"
-        }
+        "$value": "{ref.size.48}"
       },
       "lg": {
-        "$value": {
-          "value": 64,
-          "unit": "px"
-        }
+        "$value": "{ref.size.64}"
       }
     },
     "place-radius": {

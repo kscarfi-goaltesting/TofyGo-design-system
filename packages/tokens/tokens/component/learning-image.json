@@ -4,17 +4,11 @@
     "width": {
       "md": {
         "$type": "dimension",
-        "$value": {
-          "value": 280,
-          "unit": "px"
-        }
+        "$value": "{ref.size.280}"
       },
       "lg": {
         "$type": "dimension",
-        "$value": {
-          "value": 560,
-          "unit": "px"
-        }
+        "$value": "{ref.size.560}"
       }
     },
     "gap": {

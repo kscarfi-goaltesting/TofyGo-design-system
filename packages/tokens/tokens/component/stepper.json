@@ -12,10 +12,7 @@
     },
     "line": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{ref.size.4}",
       "$description": "İki daireyi bağlayan çizginin kalınlığı"
     },
     "gap": {
@@ -25,10 +22,7 @@
     },
     "text-gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 2,
-        "unit": "px"
-      }
+      "$value": "{ref.size.2}"
     },
     "number": {
       "$type": "typography",

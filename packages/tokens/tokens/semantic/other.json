@@ -35,7 +35,7 @@
     },
     "header": {
       "$value": "{ref.layer.200}",
-      "$description": "Sayfanın üst çubuğu"
+      "$description": "Uygulamanın kendi üst çubuğu"
     },
     "overlay": {
       "$value": "{ref.layer.1000}",
@@ -103,42 +103,6 @@
       "$type": "number",
       "$value": 0.125,
       "$description": "Hap biçimde iki yana eklenen pay, kontrol boyunun oranı: yuvarlak uç yazıya yaklaşmaz"
-    }
-  },
-  "sound": {
-    "$type": "number",
-    "$description": "Ses düzeyi, LUFS. Varsayılan kapalıdır, İngilizce kelime çalarken efekt çalmaz.",
-    "voice": {
-      "$value": "{ref.loudness.minus-16}",
-      "$description": "Kelime sesi. Ölçünün başlangıcı"
-    },
-    "city-done": {
-      "$value": "{ref.loudness.minus-15}",
-      "$description": "Şehir bitti"
-    },
-    "task-done": {
-      "$value": "{ref.loudness.minus-18}",
-      "$description": "Görev bitti"
-    },
-    "music": {
-      "$value": "{ref.loudness.minus-20}",
-      "$description": "Kelime çalarken 12 dB iner"
-    },
-    "correct": {
-      "$value": "{ref.loudness.minus-22}",
-      "$description": "Doğru cevap"
-    },
-    "not-yet": {
-      "$value": "{ref.loudness.minus-28}",
-      "$description": "\"Henüz değil\""
-    },
-    "button": {
-      "$value": "{ref.loudness.minus-30}",
-      "$description": "Buton basışı"
-    },
-    "tap": {
-      "$value": "{ref.loudness.minus-38}",
-      "$description": "Küçük dokunuş"
     }
   }
 }

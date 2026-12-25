@@ -61,7 +61,7 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
   // Boş yerde bir yazı çizgisi durur: kaç harf gerektiği renge bakmadan sayılır.
   const blank = letter === null && (
     <View
-      style={[styles.line, { width: token.well.line, height: token.well.lineHeight, bottom: token.well.lineInset - (next ? line : 0), borderRadius: t.radius.full, backgroundColor: token.well.ink }]}
+      style={[styles.line, { width: token.well.line, height: token.well.lineHeight, bottom: token.well.lineInset - (next ? line : 0), borderRadius: t.radius.bar, backgroundColor: token.well.ink }]}
     />
   );
   const face = !away && (

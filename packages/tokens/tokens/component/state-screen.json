@@ -3,10 +3,7 @@
   "state-screen": {
     "min-height": {
       "$type": "dimension",
-      "$value": {
-        "value": 400,
-        "unit": "px"
-      },
+      "$value": "{ref.size.400}",
       "$description": "Kabın yüksekliği verilmemişse de bir ekran gibi durur"
     },
     "gap": {
@@ -32,10 +29,7 @@
     "action-width": {
       "$type": "dimension",
       "$description": "Butonun yeri. Dar kapta satırı doldurur, geniş kapta bu kadarla kalır",
-      "$value": {
-        "value": 360,
-        "unit": "px"
-      }
+      "$value": "{ref.size.360}"
     },
     "tallest-short": {
       "$type": "number",

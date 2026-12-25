@@ -5,32 +5,20 @@
       "$type": "dimension",
       "$description": "Noktanın çapı",
       "sm": {
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
+        "$value": "{ref.size.12}"
       },
       "md": {
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{ref.size.16}"
       }
     },
     "count": {
       "$type": "dimension",
       "$description": "Sayı taşıyan noktanın yüksekliği ve en dar hâli",
       "sm": {
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        }
+        "$value": "{ref.size.20}"
       },
       "md": {
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        }
+        "$value": "{ref.size.24}"
       }
     },
     "padding": {
@@ -40,15 +28,12 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": {
-        "value": 2,
-        "unit": "px"
-      },
+      "$value": "{ref.size.2}",
       "$description": "Nokta ile üstünde durduğu parça arasındaki kâğıt boşluğu"
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.full}"
+      "$value": "{radius.tag}"
     },
     "type": {
       "$type": "typography",

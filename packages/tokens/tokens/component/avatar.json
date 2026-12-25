@@ -4,22 +4,13 @@
     "size": {
       "$type": "dimension",
       "sm": {
-        "$value": {
-          "value": 32,
-          "unit": "px"
-        }
+        "$value": "{ref.size.32}"
       },
       "md": {
-        "$value": {
-          "value": 48,
-          "unit": "px"
-        }
+        "$value": "{ref.size.48}"
       },
       "lg": {
-        "$value": {
-          "value": 80,
-          "unit": "px"
-        }
+        "$value": "{ref.size.80}"
       }
     },
     "radius": {
@@ -39,16 +30,10 @@
       "$type": "dimension",
       "$description": "İçteki halkanın kenardan payı. Küçük boyda halka çizilmez",
       "md": {
-        "$value": {
-          "value": 3,
-          "unit": "px"
-        }
+        "$value": "{ref.size.3}"
       },
       "lg": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{ref.size.4}"
       }
     },
     "ring-line": {
@@ -71,22 +56,13 @@
       "$type": "dimension",
       "$description": "Büyük yazı ayarında baş harfin duracağı boy. Damganın boyu sabittir, harf bundan büyürse halkaya biner",
       "sm": {
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        }
+        "$value": "{ref.size.20}"
       },
       "md": {
-        "$value": {
-          "value": 28,
-          "unit": "px"
-        }
+        "$value": "{ref.size.28}"
       },
       "lg": {
-        "$value": {
-          "value": 48,
-          "unit": "px"
-        }
+        "$value": "{ref.size.48}"
       }
     },
     "gap": {

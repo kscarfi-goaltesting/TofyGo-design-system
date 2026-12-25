@@ -3,10 +3,7 @@
   "lesson-progress": {
     "least": {
       "$type": "dimension",
-      "$value": {
-        "value": 48,
-        "unit": "px"
-      },
+      "$value": "{ref.size.48}",
       "$description": "Çubuğun en kısa boyu: yanında uzun yazı dursa da kaybolmaz"
     },
     "print-share": {

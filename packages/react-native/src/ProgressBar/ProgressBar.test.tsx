@@ -18,6 +18,13 @@ describe('ProgressBar', () => {
     expect(screen.getByRole('progressbar')).not.toHaveProp('aria-valuenow');
   });
 
+  it('ad gizliyse sayı çubuğun yanındadır, gelmemiş işaretin yeri ayrılmaz', async () => {
+    const { getByText, update } = await render(<ProgressBar label="Words" hideLabel value={2} max={4} />);
+    expect(getByText('2 / 4').parent!.children).toHaveLength(1);
+    await update(<ProgressBar label="Words" value={2} max={4} />);
+    expect(getByText('2 / 4').parent!.children).toHaveLength(2);
+  });
+
   it('çocuk ekranında yüzde yazılınca geliştiriciyi uyarır', async () => {
     resetWarnings();
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});

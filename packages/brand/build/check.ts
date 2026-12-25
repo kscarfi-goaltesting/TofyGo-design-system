@@ -130,6 +130,10 @@ function corners(json: Json, error: Say): void {
     else if (px < last) error(`tokens/shape.json → ref.radius.${name}`, `${px} px, bir önceki basamak ${last} px. Basamaklar keskinden yumuşağa sıralanır.`);
     last = Math.max(last, px);
   }
+  for (const name of ['tag', 'bar']) {
+    const step = steps[name];
+    if (isObject(step) && isObject(step.$value) && Number(step.$value.value) < 0) error(`tokens/shape.json → ref.radius.${name}`, `${step.$value.value} px yazıyor. Köşe sıfırdan küçük olmaz.`);
+  }
 }
 /** Token'ların değil dosyaların okuduğu değerler: dört eğri ikon hareketlerine, karakterin ve çizimlerin rengi denetime girer. */
 const brandOnly = /^ref\.(easing|character|drawing)\b/;

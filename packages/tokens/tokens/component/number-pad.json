@@ -24,16 +24,10 @@
       "$type": "dimension",
       "$description": "Tuşlar başparmağın yetiştiği yerde kalır",
       "md": {
-        "$value": {
-          "value": 280,
-          "unit": "px"
-        }
+        "$value": "{ref.size.280}"
       },
       "lg": {
-        "$value": {
-          "value": 320,
-          "unit": "px"
-        }
+        "$value": "{ref.size.320}"
       }
     },
     "gap": {

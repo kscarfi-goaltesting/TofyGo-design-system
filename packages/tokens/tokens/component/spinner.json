@@ -7,16 +7,10 @@
         "$value": "{size.icon.sm}"
       },
       "md": {
-        "$value": {
-          "value": 48,
-          "unit": "px"
-        }
+        "$value": "{ref.size.48}"
       },
       "lg": {
-        "$value": {
-          "value": 96,
-          "unit": "px"
-        }
+        "$value": "{ref.size.96}"
       }
     },
     "$type": "color",

@@ -36,10 +36,7 @@
     },
     "mark-height": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{ref.size.4}",
       "$description": "Seçili sekmenin altındaki işaret"
     },
     "mark-inset": {

@@ -15,16 +15,10 @@
       "$type": "dimension",
       "$description": "İkonsuz nokta. Hiçbir olayda ikon yoksa yol bu kadar daralır",
       "sm": {
-        "$value": {
-          "value": 8,
-          "unit": "px"
-        }
+        "$value": "{ref.size.8}"
       },
       "md": {
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
+        "$value": "{ref.size.12}"
       }
     },
     "title": {

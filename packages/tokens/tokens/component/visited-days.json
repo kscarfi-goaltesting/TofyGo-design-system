@@ -5,25 +5,16 @@
       "$type": "dimension",
       "$description": "Bir günün yeri. Dar kapta yedisi birlikte daralır",
       "md": {
-        "$value": {
-          "value": 40,
-          "unit": "px"
-        }
+        "$value": "{ref.size.40}"
       },
       "lg": {
-        "$value": {
-          "value": 56,
-          "unit": "px"
-        }
+        "$value": "{ref.size.56}"
       }
     },
     "least": {
       "$type": "dimension",
       "$description": "Bir günün en dar yeri: üç harflik ad buraya sığar",
-      "$value": {
-        "value": 28,
-        "unit": "px"
-      },
+      "$value": "{ref.size.28}",
       "$extensions": {
         "ds.with-text": true
       }
@@ -31,16 +22,10 @@
     "emblem": {
       "$type": "dimension",
       "md": {
-        "$value": {
-          "value": 28,
-          "unit": "px"
-        }
+        "$value": "{ref.size.28}"
       },
       "lg": {
-        "$value": {
-          "value": 40,
-          "unit": "px"
-        }
+        "$value": "{ref.size.40}"
       }
     },
     "gap": {
@@ -55,16 +40,10 @@
       "$type": "dimension",
       "$description": "İzler sırayla aşağı ve yukarı basar: yürüyen bir yol",
       "md": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{ref.size.4}"
       },
       "lg": {
-        "$value": {
-          "value": 8,
-          "unit": "px"
-        }
+        "$value": "{ref.size.8}"
       }
     },
     "full": {

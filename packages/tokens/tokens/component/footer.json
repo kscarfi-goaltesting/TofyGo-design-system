@@ -24,10 +24,7 @@
       "$description": "Logo, öbekler ve hak satırı arası"
     },
     "group": {
-      "$value": {
-        "value": 200,
-        "unit": "px"
-      },
+      "$value": "{ref.size.200}",
       "$description": "Bir öbeğin en küçük genişliği. Yazıyla birlikte büyür: yirmi harfli Türkçe kelime ortadan bölünmez",
       "$extensions": {
         "ds.with-text": true
@@ -42,25 +39,16 @@
       "$description": "Alt alta duran iki dokunma alanının arası"
     },
     "side": {
-      "$value": {
-        "value": 240,
-        "unit": "px"
-      },
+      "$value": "{ref.size.240}",
       "$description": "Geniş kapta logonun ve izin durduğu yan sütun"
     },
     "print": {
       "narrow": {
-        "$value": {
-          "value": 240,
-          "unit": "px"
-        },
+        "$value": "{ref.size.240}",
         "$description": "Köşeden taşan izin genişliği. Hak satırının yanında durur"
       },
       "wide": {
-        "$value": {
-          "value": 400,
-          "unit": "px"
-        },
+        "$value": "{ref.size.400}",
         "$description": "Logonun altındaki izin genişliği"
       },
       "color": {
@@ -79,10 +67,7 @@
         "$value": "{type.helper}"
       },
       "basis": {
-        "$value": {
-          "value": 128,
-          "unit": "px"
-        },
+        "$value": "{ref.size.128}",
         "$description": "Hak satırının istediği en dar yer. İzin yanına sığmazsa üstüne çıkar",
         "$extensions": {
           "ds.with-text": true

@@ -21,8 +21,8 @@ export interface ChoiceListProps<Option> {
 export function ChoiceList<Option extends Pick<ChoiceOption, 'value' | 'label' | 'description'>>({ options, size, orientation, status, testID, ref, children }: ChoiceListProps<Option>) {
   const t = useTokens();
   const { fontScale } = useWindowDimensions();
-  const { room, now, probe } = useRoom();
-  const widths = useNaturalWidths(now);
+  const { room, seen, probe } = useRoom();
+  const widths = useNaturalWidths(seen);
   const { bleed, spacing } = t.choice;
   const wrong = status === 'not-yet' ? t.choice.border.notYet : status === 'danger' ? t.choice.border.danger : null;
   const horizontal = orientation === 'horizontal';

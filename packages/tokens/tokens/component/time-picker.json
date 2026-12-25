@@ -3,17 +3,11 @@
   "time-picker": {
     "max-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 240,
-        "unit": "px"
-      }
+      "$value": "{ref.size.240}"
     },
     "list-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 240,
-        "unit": "px"
-      },
+      "$value": "{ref.size.240}",
       "$description": "Geniş pencerede açılan listenin genişliği: alanınkiyle aynıdır"
     },
     "list-rows": {

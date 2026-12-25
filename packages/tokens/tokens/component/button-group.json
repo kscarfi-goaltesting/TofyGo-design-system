@@ -3,10 +3,7 @@
   "button-group": {
     "seam": {
       "$type": "dimension",
-      "$value": {
-        "value": 2,
-        "unit": "px"
-      },
+      "$value": "{ref.size.2}",
       "$description": "Bitişik iki butonun arası: arkadaki zemin görünür, çizgi değildir"
     },
     "radius": {

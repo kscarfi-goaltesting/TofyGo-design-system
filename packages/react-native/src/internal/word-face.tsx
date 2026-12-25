@@ -110,7 +110,7 @@ export function FaceBadge({ status, label, plain, size = 'md', delay = 0 }: Face
         key={status}
         style={[
           styles.pill,
-          { gap: badge.gap, minWidth: badge.height[size], minHeight: badge.height[size], borderRadius: t.radius.full, backgroundColor: badge.fill[faceKey(status)] },
+          { gap: badge.gap, minWidth: badge.height[size], minHeight: badge.height[size], borderRadius: t.radius.tag, backgroundColor: badge.fill[faceKey(status)] },
           worded && { paddingStart: plain ? badge.padding : badge.paddingIcon, paddingEnd: badge.padding },
           !settled && animate([stampIn(t), t.motion.check, { delay }], [fade, t.motion.fade, { delay }]),
         ]}

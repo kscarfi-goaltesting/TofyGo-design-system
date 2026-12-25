@@ -3,10 +3,7 @@
   "copy-button": {
     "message": {
       "$type": "dimension",
-      "$value": {
-        "value": 120,
-        "unit": "px"
-      },
+      "$value": "{ref.size.120}",
       "$description": "Yazısız butonun cümlesi ikonun yanında en az bu kadar yer ister, bulamazsa alta iner. Altta da bundan dar olmaz"
     },
     "value": {

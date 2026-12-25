@@ -126,7 +126,7 @@
   justify-content: center;
   min-inline-size: var(--_size);
   min-block-size: var(--_size);
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-tag);
   background-color: var(--_fill);
   color: var(--_text);
   white-space: nowrap;

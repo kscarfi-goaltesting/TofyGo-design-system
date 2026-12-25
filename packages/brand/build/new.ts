@@ -10,7 +10,7 @@ type Node = { [key: string]: unknown };
 const kinds = {
   color: ['color', 'Ham renkler. Komutla yazılır: `pnpm marka:renk <marka> brand=<#rrggbb>` hepsini bir renkten çıkarır. `brand` ana renk, `soft` yumuşak eşi, `ink` metin ve koyu zemin, `accent` vurgu, `green` doğru cevap.'],
   type: ['fontFamily', 'Başlığın ve metnin yazı ailesi, iki ağırlık.'],
-  shape: ['dimension', 'Köşe ölçeği, keskinden yumuşağa on basamak. Hepsi 0 olabilir.'],
+  shape: ['dimension', 'Köşe ölçeği, keskinden yumuşağa on basamak. Hepsi 0 olabilir. Etiketin ve çubuğun köşesi ayrıca yazılır, 9999 tam yuvarlaktır.'],
   motion: ['cubicBezier', 'Dört eğri: kalkış, basış, yerine oturma, akış.'],
 } as const;
 

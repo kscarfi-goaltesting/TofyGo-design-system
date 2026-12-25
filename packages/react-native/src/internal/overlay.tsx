@@ -584,7 +584,7 @@ function Frame({ title, description, actions, fixed, onClose, padding, list, sta
   const line = { borderColor: t.border.divider, borderStyle: 'solid' } as const;
   const head = title !== undefined && (
     <View collapsable={false} style={[{ paddingHorizontal: space, paddingTop: drag ? gap : space }, scrolls && { ...line, paddingBottom: gap, borderBottomWidth: t.lineWidth.divider }]}>
-      {drag && <View style={[styles.handle, { width: t.overlay.handleWidth, height: t.overlay.handleHeight, marginBottom: gap, borderRadius: t.radius.full, backgroundColor: t.overlay.handle }]} />}
+      {drag && <View style={[styles.handle, { width: t.overlay.handleWidth, height: t.overlay.handleHeight, marginBottom: gap, borderRadius: t.radius.bar, backgroundColor: t.overlay.handle }]} />}
       <View style={[styles.row, { gap: t.space.xs }]}>
         <Heading level={2} size="card" ref={setFirst} style={styles.grow}>
           {title}

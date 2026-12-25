@@ -28,10 +28,7 @@
     },
     "input-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 80,
-        "unit": "px"
-      },
+      "$value": "{ref.size.80}",
       "$description": "Yazılan yer bundan darsa alt satıra iner"
     }
   }

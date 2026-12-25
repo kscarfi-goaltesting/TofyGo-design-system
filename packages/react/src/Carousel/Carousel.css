@@ -70,7 +70,7 @@
   position: relative;
   inline-size: var(--ds-carousel-dot);
   block-size: var(--ds-carousel-dot);
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   background-color: var(--ds-carousel-dot-fill);
   transform: translateX(var(--_place, var(--_before)));
   transition: transform var(--ds-motion-open);
@@ -87,7 +87,7 @@
 .ds-carousel__dot::after {
   position: absolute;
   inset: 0 calc(-1 * var(--_aside));
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   background-color: var(--ds-carousel-dot-current);
   opacity: 0;
   transform: scaleX(var(--ds-carousel-dot-scale));

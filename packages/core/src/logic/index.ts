@@ -68,6 +68,7 @@ export * from './stopwatch.ts';
 export * from './table.ts';
 export * from './tabs.ts';
 export * from './tag-input.ts';
+export * from './default-size.ts';
 export * from './timing.ts';
 export * from './toast-queue.ts';
 export * from './character-stage.ts';

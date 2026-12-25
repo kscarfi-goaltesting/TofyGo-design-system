@@ -41,27 +41,18 @@
     },
     "handle-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 48,
-        "unit": "px"
-      },
+      "$value": "{ref.size.48}",
       "$description": "Alttan gelen panelin tutamağı"
     },
     "handle-height": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      }
+      "$value": "{ref.size.4}"
     },
     "preview": {
       "$description": "Belgede alttan gelen panelin durduğu alçak telefon",
       "width": {
         "$type": "dimension",
-        "$value": {
-          "value": 400,
-          "unit": "px"
-        }
+        "$value": "{ref.size.400}"
       },
       "page": {
         "$type": "dimension",

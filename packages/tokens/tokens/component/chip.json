@@ -52,15 +52,12 @@
     },
     "remove-size": {
       "$type": "dimension",
-      "$value": {
-        "value": 32,
-        "unit": "px"
-      },
+      "$value": "{ref.size.32}",
       "$description": "Kaldırma butonunun görünen yuvarlağı. Dokunma alanı 48 px"
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.full}"
+      "$value": "{radius.tag}"
     },
     "type": {
       "$type": "typography",

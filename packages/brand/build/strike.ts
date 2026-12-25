@@ -1,5 +1,6 @@
 // Görüntü nerede vurur? Marka sesini ve eğrisini kendi seçer; vuruş anı ortaktır, ses ona göre kesilir.
 import { readFileSync } from 'node:fs';
+import { ms } from '../../tokens/build/duration.ts';
 import type { MomentName } from '../src/names.ts';
 import type { Brand } from './read.ts';
 
@@ -22,26 +23,26 @@ export function settleTouchOf(brand: Brand): number {
 
 /** Görüntünün vurduğu anlar, an istendikten sonra (ms). `touch`: markanın yerine oturma eğrisinin hedefe değdiği yer. */
 export function strikesOf(touch: number): Partial<Record<MomentName, number[]>> {
-  const skill = [200];
-  const toggle = [Math.round(240 * touch)];
+  const skill = [ms('beat.skill')];
+  const toggle = [Math.round(ms('motion.toggle') * touch)];
   return {
     // Amblem basar, ilk harf ve son harf yerine değer.
-    'app-open': [200, 400, 860],
+    'app-open': [ms('beat.launch'), ms('beat.launch-word'), ms('beat.launch-end')],
     // İşaret, cevabın renginden sonra belirir.
-    correct: [100],
-    // Halka hemen, işaret 100 ms sonra gelir; ikisi de yerine oturunca vurur.
-    'object-found': [240 * touch, 100 + 180 * touch].map(Math.round),
+    correct: [ms('delay.answer')],
+    // Halka hemen, işaret ondan sonra gelir; ikisi de yerine oturunca vurur.
+    'object-found': [ms('motion.place') * touch, ms('delay.answer') + ms('motion.check') * touch].map(Math.round),
     // Topuz karşı uca varır.
     'switch-on': toggle,
     'switch-off': toggle,
-    // Damla sayaca değer.
-    ink: [168],
+    // Damla sayaca değer: ikon hareketinin yolunda, beşte ikisinde.
+    ink: [Math.round(ms('motion.icon') * 0.4)],
     'skill-reading': skill,
     'skill-listening': skill,
     'skill-speaking': skill,
     'skill-writing': skill,
     // Damga ya da çakılan el; şehirde damga, kalkış ve yere basış.
-    'task-done': [320],
-    'city-done': [760, 1080, 1700],
+    'task-done': [ms('beat.task')],
+    'city-done': [ms('beat.city'), ms('beat.city-rise'), ms('beat.city-land')],
   };
 }

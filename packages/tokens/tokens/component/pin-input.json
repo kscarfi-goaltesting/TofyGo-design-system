@@ -35,10 +35,7 @@
     },
     "dot": {
       "$type": "dimension",
-      "$value": {
-        "value": 12,
-        "unit": "px"
-      },
+      "$value": "{ref.size.12}",
       "$description": "Gizli karakterin noktası"
     },
     "type": {

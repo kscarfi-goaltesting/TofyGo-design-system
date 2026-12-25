@@ -5,7 +5,7 @@
       "$type": "dimension",
       "$description": "Tek satır yazıda. Açıklama varsa uzar",
       "$extensions": {
-        "ds.default-size": true
+        "ds.default-size": "row"
       },
       "sm": {
         "$value": "{size.control.sm}"
@@ -21,7 +21,7 @@
       "$type": "dimension",
       "$description": "Açıklaması olan satırda üst ve alt boşluk",
       "$extensions": {
-        "ds.default-size": true
+        "ds.default-size": "row"
       },
       "sm": {
         "$value": "{inner.sm}"
@@ -37,7 +37,7 @@
       "$type": "dimension",
       "$description": "İkon kutusu ile yazı arası",
       "$extensions": {
-        "ds.default-size": true
+        "ds.default-size": "row"
       },
       "sm": {
         "$value": "{inner.md}"
@@ -53,31 +53,22 @@
       "$type": "dimension",
       "$description": "İkonun altındaki yastık. Satırdan 8 px içeridedir; sm boyunda zemini yoktur",
       "$extensions": {
-        "ds.default-size": true
+        "ds.default-size": "row"
       },
       "sm": {
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        }
+        "$value": "{ref.size.24}"
       },
       "md": {
-        "$value": {
-          "value": 32,
-          "unit": "px"
-        }
+        "$value": "{ref.size.32}"
       },
       "lg": {
-        "$value": {
-          "value": 40,
-          "unit": "px"
-        }
+        "$value": "{ref.size.40}"
       }
     },
     "title": {
       "$type": "typography",
       "$extensions": {
-        "ds.default-size": true
+        "ds.default-size": "row"
       },
       "sm": {
         "$value": "{type.control.sm}"
@@ -93,7 +84,7 @@
       "$type": "typography",
       "$description": "Çocuk açıklamayı metin boyunda okur",
       "$extensions": {
-        "ds.default-size": true
+        "ds.default-size": "row"
       },
       "sm": {
         "$value": "{type.helper}"
@@ -126,10 +117,7 @@
       "$value": "{radius.inner}"
     },
     "text-basis": {
-      "$value": {
-        "value": 120,
-        "unit": "px"
-      },
+      "$value": "{ref.size.120}",
       "$description": "Kısa adın altındaki açıklamaya kalan en dar yer. Sığmazsa sondaki bilgi alt satıra iner"
     },
     "wrap-gap": {
@@ -137,10 +125,7 @@
       "$description": "Alt satıra inen bilgi ile yazı arası"
     },
     "arrow-pull": {
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      },
+      "$value": "{ref.size.8}",
       "$description": "Okun kendi kutusundaki boşluk: bu kadar dışarı çekilince ucu öbür içeriğin sağ kenarıyla hizalanır"
     },
     "row-gap": {

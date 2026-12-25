@@ -51,6 +51,14 @@ describe('AudioPlayer', () => {
     expect(audio.calls.slice(-2)).toEqual(['seek 40', 'seek 30']);
   });
 
+  it('atlama butonu yazıyla büyür: boyu en azdır, payı 56 px içinde kalır', async () => {
+    const { getByRole } = await setUp();
+    const { player, size } = getTokens();
+    const { size: side, padding, number } = player.jump;
+    expect(getByRole('button', { name: 'Back 10 seconds' })).toHaveStyle({ minWidth: side, minHeight: side, padding });
+    expect(size.icon.sm + number.lineHeight + 2 * padding).toBeLessThanOrEqual(side);
+  });
+
   it('çubuk ekran okuyucunun kaydırışıyla beşer saniye gider ve yerini söyler', async () => {
     const { audio, getByRole } = await setUp();
     await user.press(getByRole('button', { name: 'Play' }));

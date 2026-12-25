@@ -203,7 +203,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 
 - Bileşenin ölçüsü, köşesi, boşluğu, zemini, kenarı ve yazısı burada adlanır. Böylece tek satır değişince iki platform birlikte değişir.
 - **Renk** yalnızca anlamsal ada bağlanır: `{fill.primary.default}`. Ham renk yazılmaz, her modda aynı ad kullanılır.
-- **Ölçü** anlamsal ada bağlanır: `{space.sm}`, `{size.control.md}`, `{radius.card}`. Karşılığı yoksa ölçekten sayı: 0, 2, 3, 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 72, 80, 96, 120, 128, 160, 192, 200, 240, 280, 320, 360, 400, 480, 560, 600, 640, 680, 720, 840, 960, 1280.
+- **Ölçü** anlamsal ada bağlanır: `{space.sm}`, `{size.control.md}`, `{radius.card}`. Karşılığı yoksa ham ölçeğe: `{ref.size.280}`. Sayı elle yazılmaz. Basamaklar: 2, 3, 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 72, 80, 96, 120, 128, 160, 192, 200, 240, 280, 320, 360, 400, 480, 560, 600, 640, 680, 720, 840, 960, 1280.
 - Süre, eğri, geçiş ve yazı stili yalnızca takma addır. Çoğu bileşen `motion.*` adını doğrudan kullanır, kendi token'ını açmaz.
 - Aynı ad iki dosyada geçemez, kullanılmayan token açılmaz.
 - Metin ve zemin çiftleri `packages/tokens/tokens/contrast.json` içinde ölçülür. Yeni bir çift açtıysan istek olarak yaz.

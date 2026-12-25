@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { root } from './lib/components.ts';
 import { soundTable } from './lib/sound-table.ts';
-import { timingFile } from './lib/timing.ts';
+import { defaultSizeFile, timingFile } from './lib/timing.ts';
 
 const note = 'scripts/index.ts yazar, elle değiştirme.';
 /** Ekranı kuranın kullandığı kancalar ve tipler. İki kütüphaneden de gelir; `@ds/core` ayrıca kurulmaz. */
@@ -44,7 +44,7 @@ const folders = (pkg: string, file: (name: string) => string) =>
     .sort();
 
 export function buildIndexes(): Record<string, string> {
-  const files: Record<string, string> = { 'packages/core/src/logic/timing.ts': timingFile(), 'docs/son-tur/ses-eslesmesi.md': soundTable(present) };
+  const files: Record<string, string> = { 'packages/core/src/logic/timing.ts': timingFile(), 'packages/core/src/logic/default-size.ts': defaultSizeFile(), 'docs/son-tur/ses-eslesmesi.md': soundTable(present) };
   for (const [pkg, head] of Object.entries(heads)) {
     const names = folders(pkg, (name) => `${name}.tsx`);
     files[`packages/${pkg}/src/index.ts`] = [`// ${note}`, ...kit, ...head, ...names.map((name) => `export * from './${name}/${name}.tsx';`), ''].join('\n');

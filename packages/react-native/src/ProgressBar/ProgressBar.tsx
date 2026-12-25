@@ -62,7 +62,8 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
   );
   const count = (
     <View style={[styles.value, { gap: t.space.xs }]}>
-      <Mark icon={CheckCircleIcon} visible={max > 0 && number === max} tone="correct" />
+      {/* İşaretin yeri baştan ayrılır. Çubuğun yanında o yer boşluk gibi görünürdü; dolu çubukla sayı orada yeter. */}
+      {!hideLabel && <Mark icon={CheckCircleIcon} visible={max > 0 && number === max} tone="correct" />}
       <Text style={[sizes.value, styles.number, { color: t.text.soft }]}>{text}</Text>
     </View>
   );

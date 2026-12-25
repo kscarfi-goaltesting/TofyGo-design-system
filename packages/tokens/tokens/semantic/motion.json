@@ -259,7 +259,7 @@
     },
     "flow": {
       "$value": "{ref.easing.flow}",
-      "$description": "Akar"
+      "$description": "Akar. Bileşen eğriyi hareketin içinden okur; bu ad uygulamanın kendi hareketi içindir"
     }
   },
   "delay": {
@@ -452,15 +452,24 @@
     },
     "launch": {
       "$value": "{ref.duration.200}",
-      "$description": "Uygulama açılışında amblemin bastığı an"
+      "$description": "Uygulama açılışında amblemin bastığı an",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "launch-word": {
       "$value": "{ref.duration.400}",
-      "$description": "İlk harfin yerine oturduğu an"
+      "$description": "İlk harfin yerine oturduğu an",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "launch-end": {
       "$value": "{ref.duration.860}",
-      "$description": "Son harfin yerine oturduğu an, açılış sesinin son notası"
+      "$description": "Son harfin yerine oturduğu an, açılış sesinin son notası",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     }
   },
   "budget": {
@@ -517,7 +526,10 @@
     },
     "launch": {
       "$value": "{ref.duration.1200}",
-      "$description": "Uygulamanın açılışı"
+      "$description": "Uygulamanın açılışı",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     }
   }
 }

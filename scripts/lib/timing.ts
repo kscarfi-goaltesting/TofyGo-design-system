@@ -1,20 +1,7 @@
 // Mantığın beklediği süreler. Çekirdek token paketine bağlı değildir, o yüzden değerleri dosyaya yazılır: süre yine tek yerden, token'dan değişir.
 import { readFileSync } from 'node:fs';
+import { ms } from '../../packages/tokens/build/duration.ts';
 import { root } from './components.ts';
-
-type Group = 'motion' | 'delay' | 'budget' | 'beat';
-const groups = JSON.parse(readFileSync(`${root}packages/tokens/tokens/semantic/motion.json`, 'utf8')) as Record<Group, Record<string, { $value: string | { duration: string; delay: string } }>>;
-const raw = JSON.parse(readFileSync(`${root}packages/tokens/tokens/ref/motion.json`, 'utf8')) as { ref: { duration: Record<string, { $value?: { value: number } }> } };
-
-/** Token'ın milisaniyesi: `delay.spinner`, `motion.open`, hareketin beklemesi `motion.open.delay`. */
-function ms(path: string): number {
-  const [group, name, part = 'duration'] = path.split('.') as [Group, string, ('duration' | 'delay')?];
-  const value = groups[group][name!]?.$value;
-  const step = /^\{ref\.duration\.(\d+)\}$/.exec((typeof value === 'object' ? value[part] : value) ?? '')?.[1];
-  const found = step && raw.ref.duration[step]?.$value?.value;
-  if (typeof found !== 'number') throw new Error(`Süre okunamadı: ${path}`);
-  return found;
-}
 
 /** Ad, token'ı (birden çoksa toplanır) ve mantığın onu ne için beklediği. */
 const rows: readonly [name: string, tokens: string, text: string][] = [
@@ -72,3 +59,20 @@ export const timingFile = (): string =>
     '} as const;',
     '',
   ].join('\n');
+
+type Sizes = Record<string, { $value: string; $description: string }>;
+const sizesOf = (audience: string) => (JSON.parse(readFileSync(`${root}packages/tokens/tokens/semantic/audience.${audience}.json`, 'utf8')) as { 'default-size': Sizes })['default-size'];
+
+/** `size` verilmeyince geçerli boyu CSS ve native tema kendi okur. Boya göre ikon ya da biçim seçen bileşen buradan sorar. */
+export const defaultSizeFile = (): string => {
+  const [child, adult] = [sizesOf('child').navigation!, sizesOf('adult').navigation!];
+  return [
+    "// scripts/index.ts yazar, elle değiştirme. Boyu değiştirmek için packages/tokens/tokens/semantic/audience.{child,adult}.json.",
+    '/** Boy verilmezse kitle belirler. */',
+    'export const defaultSize = {',
+    `  /** ${child.$description}. \`default-size.navigation\` */`,
+    `  navigation: { child: '${child.$value}', adult: '${adult.$value}' },`,
+    '} as const;',
+    '',
+  ].join('\n');
+};

@@ -161,13 +161,13 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-tag);
   background: none;
   color: inherit;
   /* Odak halkası dairenin içinde çizilir: dışında dursa yazının son harfini örter. */
   outline-offset: calc(-1 * var(--ds-line-width-focus));
   --_line: 0px;
-  --_radius: var(--ds-radius-full);
+  --_radius: var(--ds-radius-tag);
 }
 
 .ds-chip:where(:not([data-pressable])) .ds-chip__remove {

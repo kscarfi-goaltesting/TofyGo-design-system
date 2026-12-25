@@ -9,17 +9,11 @@
       },
       "track": {
         "$type": "dimension",
-        "$value": {
-          "value": 8,
-          "unit": "px"
-        }
+        "$value": "{ref.size.8}"
       },
       "thumb": {
         "$type": "dimension",
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        }
+        "$value": "{ref.size.24}"
       },
       "full": {
         "$type": "color",
@@ -41,10 +35,7 @@
           "$value": "{size.control.xl}"
         },
         "lg": {
-          "$value": {
-            "value": 80,
-            "unit": "px"
-          }
+          "$value": "{ref.size.80}"
         }
       },
       "fill": {
@@ -80,7 +71,7 @@
       },
       "padding": {
         "$type": "dimension",
-        "$value": "{space.xs}",
+        "$value": "{inner.xs}",
         "$description": "Büyük yazıda ikonla sayının kenara payı"
       },
       "radius": {

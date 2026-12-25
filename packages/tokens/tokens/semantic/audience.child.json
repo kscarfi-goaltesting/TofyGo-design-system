@@ -70,13 +70,13 @@
       "$value": "lg",
       "$description": "`size` verilmeyen Button ve IconButton"
     },
-    "field": {
-      "$value": "md",
-      "$description": "`size` verilmeyen form alanı"
-    },
     "row": {
       "$value": "lg",
       "$description": "`size` verilmeyen liste satırı"
+    },
+    "navigation": {
+      "$value": "lg",
+      "$description": "`size` verilmeyen NavigationBar ve SideNavigation"
     }
   },
   "tilt": {

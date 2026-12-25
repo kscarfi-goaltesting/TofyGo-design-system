@@ -21,43 +21,25 @@
     "track": {
       "$type": "dimension",
       "sm": {
-        "$value": {
-          "value": 8,
-          "unit": "px"
-        }
+        "$value": "{ref.size.8}"
       },
       "md": {
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
+        "$value": "{ref.size.12}"
       },
       "lg": {
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
+        "$value": "{ref.size.16}"
       }
     },
     "thumb": {
       "$type": "dimension",
       "sm": {
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        }
+        "$value": "{ref.size.24}"
       },
       "md": {
-        "$value": {
-          "value": 28,
-          "unit": "px"
-        }
+        "$value": "{ref.size.28}"
       },
       "lg": {
-        "$value": {
-          "value": 32,
-          "unit": "px"
-        }
+        "$value": "{ref.size.32}"
       }
     },
     "line": {
@@ -129,10 +111,7 @@
     "notch": {
       "size": {
         "$type": "dimension",
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{ref.size.4}"
       },
       "full": {
         "$type": "color",

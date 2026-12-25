@@ -16,8 +16,7 @@ export type ColorMode = (typeof colorModes)[number];
 export type Audience = (typeof audiences)[number];
 export type ModeKey = `${ColorMode}|${Audience}`;
 
-/** Button gibi `size` almadığında kitleye bakan grupların boyu (karar 0006). */
-const defaultSizes: Record<Audience, string> = { child: 'lg', adult: 'md' };
+/** Button gibi `size` almadığında kitleye bakan gruplar. Uzantının değeri `default-size` altındaki addır, boyu o token söyler (karar 0006). */
 const SIZES_EXTENSION = 'ds.default-size';
 /** Yazının sığacağı en küçük genişlik: CSS'e `rem` yazılır, okurun yazı boyuyla birlikte büyür. */
 const TEXT_EXTENSION = 'ds.with-text';
@@ -89,19 +88,19 @@ function flatten(node: Json, path: string[] = [], out = new Map<string, Json>())
 }
 
 /** `$extensions` işaretli gruplara kitleye bağlı `default` basamağını ekler. */
-function defaultSizeTokens(node: Json, audience: Audience, inheritedType?: unknown): Json | undefined {
+function defaultSizeTokens(node: Json, sizeOf: (name: string) => string, inheritedType?: unknown): Json | undefined {
   const type = node.$type ?? inheritedType;
   const result: Json = {};
-  const flagged = isObject(node.$extensions) && node.$extensions[SIZES_EXTENSION] === true;
-  if (flagged) {
-    const wanted = defaultSizes[audience];
+  const name = isObject(node.$extensions) ? node.$extensions[SIZES_EXTENSION] : undefined;
+  if (name !== undefined) {
+    const wanted = sizeOf(String(name));
     const child = node[wanted];
     if (!isObject(child)) throw new TokenError(`"${SIZES_EXTENSION}" işaretli grupta "${wanted}" boyu yok.`);
     result.default = { $type: child.$type ?? type, $value: `{@.${wanted}}`, $description: '`size` verilmeyince: kitle belirler' };
   }
   for (const [key, child] of Object.entries(node)) {
     if (key.startsWith('$') || !isObject(child) || '$value' in child) continue;
-    const nested = defaultSizeTokens(child, audience, type);
+    const nested = defaultSizeTokens(child, sizeOf, type);
     if (nested) result[key] = nested;
   }
   return Object.keys(result).length > 0 ? result : undefined;
@@ -194,8 +193,14 @@ export async function loadTokens({ brand = defaultBrand, overrides = {}, writeRe
   const generated = Object.fromEntries(
     audiences.map((audience) => {
       const merged: Json = {};
+      const sizes = flatten(get(`semantic/audience.${audience}.json`));
+      const sizeOf = (name: string): string => {
+        const own = sizes.get(`default-size.${name}`)?.$value;
+        if (typeof own !== 'string') throw new TokenError(`"${SIZES_EXTENSION}": "${name}" için \`default-size.${name}\` token'ı yok.`);
+        return own;
+      };
       for (const file of sizeSources) {
-        const extra = defaultSizeTokens(get(file), audience);
+        const extra = defaultSizeTokens(get(file), sizeOf);
         if (extra) for (const [key, value] of Object.entries(resolveSelf(extra))) merged[key] = mergeDeep(merged[key], value);
       }
       return [audience, merged];
@@ -287,10 +292,12 @@ function mergeDeep(a: unknown, b: unknown): unknown {
   return out;
 }
 
-/** Bağ hep aşağı gider: bileşen anlamsalı, anlamsal hamı okur, ham katman kimseyi okumaz. Bileşen katmanı ham değer ve ham token taşıyamaz. */
+/**
+ * Bağ hep aşağı gider: bileşen anlamsalı, anlamsal hamı okur, ham katman kimseyi okumaz. Bileşen katmanı ham değer taşımaz.
+ * Tek istisna ölçüdür: yalnızca bir bileşenin olan boy, ham ölçekten (`ref.size`) okunur. Anlamsal bir ad ona anlam katmazdı.
+ */
 function checkLayers(tokens: TokenRecord[], byId: Map<string, TokenRecord>, rawOf: (id: string, c: ColorMode, a: Audience) => Json | undefined): void {
   const problems: string[] = [];
-  const scale = new Set(tokens.filter((t) => t.layer === 'ref' && t.type === 'dimension' && !t.id.startsWith('ref.radius.')).map((t) => (t.values['light|child'] as { value: number }).value));
   const references = (v: unknown): string[] =>
     typeof v === 'string' ? [...v.matchAll(/\{([^{}]+)\}/g)].map((m) => m[1]!) : Array.isArray(v) ? v.flatMap(references) : isObject(v) ? Object.values(v).flatMap(references) : [];
   for (const token of tokens) {
@@ -311,11 +318,14 @@ function checkLayers(tokens: TokenRecord[], byId: Map<string, TokenRecord>, rawO
         for (const target of refs) if (target.startsWith('ref.') && token.type === 'color') problems.push(`${token.id} ham renk okuyor: ${target}. Anlamsal bir renk seç (${token.file}).`);
         if (token.type === 'color' && refs.length === 0) problems.push(`${token.id} ham renk taşıyor (${token.file}).`);
         if (['duration', 'cubicBezier', 'transition', 'typography', 'fontFamily'].includes(token.type) && refs.length === 0) problems.push(`${token.id} elle yazılmış ${token.type} taşıyor (${token.file}).`);
-        for (const target of refs) if (target.startsWith('ref.') && token.type !== 'color') problems.push(`${token.id} ham katmanı okuyor: ${target}. Anlamsal bir token seç ya da ölçeğe uyan sayıyı yaz (${token.file}).`);
+        const corner = /(^|[.-])radius([.-]|$)/.test(token.id);
+        const sized = token.type === 'dimension' && !corner;
+        for (const target of refs)
+          if (target.startsWith('ref.') && token.type !== 'color' && !(sized && target.startsWith('ref.size.')))
+            problems.push(`${token.id} ham katmanı okuyor: ${target}. ${corner ? 'Köşeyi marka verir: radius.* içinden seç' : 'Anlamsal bir token seç'} (${token.file}).`);
         if (token.type === 'dimension' && refs.length === 0) {
           const px = (token.values['light|child'] as { value: number }).value;
-          if (/(^|[.-])radius([.-]|$)/.test(token.id) && px > 0) problems.push(`${token.id}: ${px} px köşe elle yazılmış (${token.file}). Köşeyi marka verir: radius.* içinden seç.`);
-          else if (!scale.has(px)) problems.push(`${token.id}: ${px} px ölçekte yok (${token.file}). Ölçek: ref.space, ref.size, ref.line-width.`);
+          problems.push(`${token.id}: ${px} px elle yazılmış (${token.file}). ${corner ? 'Köşeyi marka verir: radius.* içinden seç' : `Anlamsal bir ölçü seç ya da ölçeğe bağla: {ref.size.${px}}`}.`);
         }
       } else if (['color', 'dimension', 'duration', 'cubicBezier', 'fontFamily', 'fontWeight'].includes(token.type) && refs.length === 0) {
         problems.push(`${token.id} ham değer taşıyor; ham katmandan okumalı (${token.file}).`);

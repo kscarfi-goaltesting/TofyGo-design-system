@@ -3,17 +3,11 @@
   "video-player": {
     "max-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 640,
-        "unit": "px"
-      }
+      "$value": "{ref.size.640}"
     },
     "min-height": {
       "$type": "dimension",
-      "$value": {
-        "value": 192,
-        "unit": "px"
-      },
+      "$value": "{ref.size.192}",
       "$description": "Dar ekranda da üst üste binmeden üç sıra kontrol sığar"
     },
     "media": {
@@ -31,10 +25,7 @@
     },
     "ring": {
       "$type": "dimension",
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      }
+      "$value": "{ref.size.4}"
     },
     "bar": {
       "height": {

@@ -35,22 +35,13 @@
       "$type": "dimension",
       "$description": "Bir damganın en dar yeri. Sayfa genişledikçe damga büyür ve sayısı artar",
       "md": {
-        "$value": {
-          "value": 128,
-          "unit": "px"
-        }
+        "$value": "{ref.size.128}"
       },
       "lg": {
-        "$value": {
-          "value": 160,
-          "unit": "px"
-        }
+        "$value": "{ref.size.160}"
       },
       "xl": {
-        "$value": {
-          "value": 200,
-          "unit": "px"
-        }
+        "$value": "{ref.size.200}"
       }
     },
     "gap": {
@@ -63,10 +54,7 @@
         "$value": "{space.md}"
       },
       "xl": {
-        "$value": {
-          "value": 40,
-          "unit": "px"
-        }
+        "$value": "{ref.size.40}"
       }
     },
     "row-gap": {

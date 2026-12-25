@@ -5,10 +5,7 @@
       "$type": "dimension",
       "$description": "Butonun kutunun kenarına uzaklığı. Köşesi de bu kadar küçülür, iki köşe eşmerkezli kalır",
       "xs": {
-        "$value": {
-          "value": 2,
-          "unit": "px"
-        }
+        "$value": "{ref.size.2}"
       },
       "sm": {
         "$value": "{inner.xs}"

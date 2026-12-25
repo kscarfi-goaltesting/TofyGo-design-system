@@ -27,7 +27,7 @@ Aynı bileşenler başka bir ürünün rengi, yazısı ve sesiyle açılır. Bir
 | **Ad ve bir cümle** | Markanın kime ne hissettirdiği | Evet |
 | **Ana renk** | Tek renk kodu. Kalan 44 renk ondan çıkar | Evet |
 | **Yazı** | TTF ya da OTF, normal ve kalın | Evet |
-| **Köşe ve hareket** | 10 köşe, 4 eğri. Var olan bir markadan kopyalanır | Evet |
+| **Köşe ve hareket** | 12 köşe, 4 eğri. Var olan bir markadan kopyalanır | Evet |
 | **Logo ve uygulama simgesi** | SVG. Vermezseniz yazıdan yalın bir taslak çizilir | Hayır |
 | **İmza biçim** | Dört parçalı tek renk SVG | Hayır |
 | **Maskot** | 16 hareket ve 4 poz | Hayır |
@@ -106,7 +106,7 @@ Aile adı, ağırlık ve lisans fontun içinden okunur. Web ve telefon dosyalar�
 cp brands/tofygo/tokens/shape.json brands/tofygo/tokens/motion.json brands/acme/tokens/
 ```
 
-Köşe on basamaktır, keskinden yumuşağa. Hepsi sıfır olabilir; Kerte öyledir. Dört eğri hareketin karakteridir: kalkış, basış, yerine oturma, akış.
+Köşe on basamaktır, keskinden yumuşağa. Hepsi sıfır olabilir; Kerte öyledir. İki değer daha var: `tag` çip ve etiketin, `bar` ilerleme çubuğunun köşesidir. Yuvarlak kalsın isterseniz 9999 yazın. Dört eğri hareketin karakteridir: kalkış, basış, yerine oturma, akış.
 
 {% endstep %}
 

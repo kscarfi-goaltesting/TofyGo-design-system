@@ -92,7 +92,7 @@
   background: none;
   color: inherit;
   --_line: 0px;
-  --_radius: var(--ds-radius-full);
+  --_radius: var(--ds-radius-tag);
   --_pressed: var(--ds-chip-fill-plain-pressed);
 }
 

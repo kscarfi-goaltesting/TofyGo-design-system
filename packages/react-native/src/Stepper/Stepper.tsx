@@ -62,8 +62,8 @@ export function Stepper({ label, steps, current, done, size = 'md', testID, styl
     );
   };
   const line = (filled: boolean) => (
-    <View style={[styles.line, { height: token.line, marginHorizontal: token.gap, borderRadius: t.radius.full, backgroundColor: token.lineColor.empty }]}>
-      <Animated.View style={[styles.fill, { borderRadius: t.radius.full, backgroundColor: token.lineColor.full, transform: [{ translateX: filled ? '0%' : '-100%' }] }, transition(t.motion.progress, 'transform')]} />
+    <View style={[styles.line, { height: token.line, marginHorizontal: token.gap, borderRadius: t.radius.bar, backgroundColor: token.lineColor.empty }]}>
+      <Animated.View style={[styles.fill, { borderRadius: t.radius.bar, backgroundColor: token.lineColor.full, transform: [{ translateX: filled ? '0%' : '-100%' }] }, transition(t.motion.progress, 'transform')]} />
     </View>
   );
   return (

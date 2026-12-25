@@ -17,10 +17,7 @@
     },
     "term": {
       "$type": "dimension",
-      "$value": {
-        "value": 200,
-        "unit": "px"
-      },
+      "$value": "{ref.size.200}",
       "$description": "Yan yana dizilince adın sütunu"
     },
     "term-type": {

@@ -88,7 +88,7 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, size = 'md', 
     <View ref={ref} testID={testID} style={[rowItem, style]}>
       <View>
         {/* Sekmelerin durduğu çizgi. İşaret bunun üstünde kayar. Hap biçimde çizgi yoktur: seçilenin arkasına dolu hap kayar. */}
-        {!pill && <View style={[styles.line, { height: token.line, borderRadius: t.radius.full, backgroundColor: token.lineColor }]} />}
+        {!pill && <View style={[styles.line, { height: token.line, borderRadius: t.radius.bar, backgroundColor: token.lineColor }]} />}
         <ScrollView ref={scroller} style={{ marginTop: -reach }} contentContainerStyle={{ paddingTop: reach }} horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" {...view}>
           <View role="tablist" aria-label={label} style={styles.list}>
             {pill ? <Slide slide={slide} fill={token.pill.fill} radius={radius} /> : <Slide slide={slide} fill={token.mark} radius={token.markHeight / 2} inset={{ top: box ? box.height - token.markHeight : 0, side: token.markInset }} />}

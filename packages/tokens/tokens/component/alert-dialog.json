@@ -3,10 +3,7 @@
   "alert-dialog": {
     "width": {
       "$type": "dimension",
-      "$value": {
-        "value": 400,
-        "unit": "px"
-      },
+      "$value": "{ref.size.400}",
       "$description": "Bir soru ve iki buton: Dialog'un küçük boyu"
     },
     "gap": {

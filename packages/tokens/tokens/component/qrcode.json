@@ -5,22 +5,13 @@
       "$type": "dimension",
       "$description": "Kartın kenarı. Kodun çevresindeki dört karelik pay bunun içindedir",
       "sm": {
-        "$value": {
-          "value": 128,
-          "unit": "px"
-        }
+        "$value": "{ref.size.128}"
       },
       "md": {
-        "$value": {
-          "value": 192,
-          "unit": "px"
-        }
+        "$value": "{ref.size.192}"
       },
       "lg": {
-        "$value": {
-          "value": 240,
-          "unit": "px"
-        }
+        "$value": "{ref.size.240}"
       }
     },
     "padding": {
@@ -51,10 +42,7 @@
     },
     "tracking": {
       "$type": "dimension",
-      "$value": {
-        "value": 2,
-        "unit": "px"
-      },
+      "$value": "{ref.size.2}",
       "$description": "Alt yazının harf arası: kod tek tek okunur"
     },
     "fill": {
