@@ -289,7 +289,7 @@ describe('DateRangePicker', () => {
     expect(single, '390 piksellik telefonda iki dilde de tek satır').toBeGreaterThanOrEqual(2);
   });
 
-  it.each([100, 200])('en geniş tarih de biçim örneği de kesilmez, alan boşken ve doluyken aynı boydadır (%%%i yazı)', async (text) => {
+  it.each([100, 200])('en geniş tarih de biçim örneği de kesilmez, alan boşken ve doluyken aynı boydadır (yazı %i)', async (text) => {
     const pen = document.createElement('canvas').getContext('2d')!;
     const widest = { start: '2030-04-04', end: '2030-04-14' };
     document.documentElement.style.fontSize = `${text}%`;

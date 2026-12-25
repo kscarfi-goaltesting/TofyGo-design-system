@@ -616,7 +616,7 @@ async function measures(): Promise<Outcome> {
 const crossed = (page: Page) =>
   page.evaluate(() => {
     const ring = document.querySelector('.doc-trace__veil .doc-ring')!;
-    const [line, halo] = [parseFloat(getComputedStyle(ring).borderTopWidth), parseFloat(getComputedStyle(ring).outlineWidth)];
+    const [line, halo] = [parseFloat(getComputedStyle(ring, '::after').borderTopWidth), parseFloat(getComputedStyle(ring).outlineWidth)];
     const box = ring.getBoundingClientRect();
     const range = document.createRange();
     const walker = document.createTreeWalker(ring.closest('.doc-trace__veil')!.parentElement!.querySelector('.doc-live')!, NodeFilter.SHOW_TEXT);

@@ -98,13 +98,7 @@
 /* Önceki yüz yenisinin altında söner. Hareket oynamıyorsa hiç görünmez. */
 .ds-speak-button__face:where([data-last]) {
   opacity: 0;
-  animation: ds-speak-button-leave var(--ds-motion-fade);
-}
-
-@keyframes ds-speak-button-leave {
-  from {
-    opacity: 1;
-  }
+  animation: ds-leave var(--ds-motion-fade);
 }
 
 .ds-speak-button__text {

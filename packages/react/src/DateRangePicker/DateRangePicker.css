@@ -21,6 +21,9 @@
   align-items: center;
   min-inline-size: 0;
   min-block-size: calc(var(--_height) - 2 * var(--ds-line-width-control));
+  /* Bir satıra sığması gereken en: tarihlerin ve biçim örneklerinin katı. */
+  --_dates: var(--ds-date-range-picker-dates-width);
+  --_formats: var(--ds-date-range-picker-formats-width);
 }
 
 /* Kutunun sağında kalan boşluk son ucundur: oraya basan son günü yazar. */
@@ -33,12 +36,14 @@
   flex: 0 1 auto;
   align-self: stretch;
   inline-size: calc(1em * var(--ds-date-range-picker-date-width)); /* token-dışı: yazının boyuyla büyür, katı token'dandır */
-  font-size: min(1em, 100cqi / var(--ds-date-range-picker-dates-width)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
+  /* Örneğin satırını font belirler; boş kutu dolusundan uzun durmasın. */
+  max-block-size: max(1lh, var(--_height) - 2 * var(--ds-line-width-control));
+  font-size: min(1em, 100cqi / var(--_dates)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
 }
 
 /* Biçim örneği tarihten geniştir, dar kutuda ondan biraz küçük yazılır. */
 .ds-date-range-picker__end > .ds-field__control::placeholder {
-  font-size: min(1em, 100cqi / var(--ds-date-range-picker-formats-width)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
+  font-size: min(1em, 100cqi / var(--_formats)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
 }
 
 @supports (field-sizing: content) {
@@ -68,14 +73,8 @@
 @container ds-ends (max-width: 11.59em) { /* token-dışı: iki tarihin en küçük yazıyla eni, yazının boyuyla büyür */
   .ds-date-range-picker__end {
     flex-basis: 100%;
-  }
-
-  .ds-date-range-picker__end > .ds-field__control {
-    font-size: 1em; /* token-dışı: yazı token'dan gelir */
-  }
-
-  .ds-date-range-picker__end > .ds-field__control::placeholder {
-    font-size: min(1em, 100cqi / var(--ds-date-range-picker-format-width)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
+    --_dates: var(--ds-date-range-picker-date-width);
+    --_formats: var(--ds-date-range-picker-format-width);
   }
 }
 
@@ -88,7 +87,6 @@
   .ds-date-range-picker__end > .ds-field__control {
     flex-grow: 1;
     min-inline-size: 0;
-    font-size: min(1em, 100cqi / var(--ds-date-range-picker-date-width)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
   }
 }
 

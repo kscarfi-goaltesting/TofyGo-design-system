@@ -43,6 +43,7 @@ Eski kuralların büyümesi dört yerden geliyor: geniş ekran düzeni, %200 yaz
 
 | Denenen | Sonuç |
 |---|---|
+| Stil dosyasının yalnızca kendi içinde kullandığı adları (`--_…`) derlemede kısaltmak | Uygulandı. Kazanç 825 bayt |
 | CSS'in hiç okumadığı 8 token'ı çıkarmak | Uygulandı. Kazanç 54 bayt |
 | Token'ı kullanan kuralın yanına taşımak | 1,2 KB büyüttü |
 | Dosyaları en iyi sıkışan sıraya koymak | En çok 0,8 KB. Kuralların basamağını bozabilir, alınmadı |
@@ -50,6 +51,8 @@ Eski kuralların büyümesi dört yerden geliyor: geniş ekran düzeni, %200 yaz
 | Kullanılmayan sınıf, özel değişken ve hareket aramak | Yok |
 
 Bu yüzden pay 0,01 KB arttı. Dosya bir kez iner ve önbellekte kalır.
+
+**Ad kısaltma son düzeltmelerden sonra geldi.** Jüri gezisinin düzeltmeleri stilleri 60,5 KB'a çıkarınca sınır yeniden düştü. Sınır gevşetilmedi: kısaltmayla dosya 59,7 KB'a indi. JavaScript küçültücü yerel değişkenlere aynı şeyi yapar. Kodun `style` ile verdiği adlar kısalmaz, derleme de sonucu geri açıp aslıyla karşılaştırır (`packages/react/build/css.ts`). Bedeli: tarayıcının geliştirici araçlarında bu iç adlar kısa görünür. Dışa açık `--tg-…` token'larına dokunulmaz.
 
 **Çocuğun cihazına inen sınırlar değişmedi:** Button 6 KB, tek ikon 1 KB, soru ekranı 55 KB, karakterin oynatıcısı 50 KB, marka başına token CSS'i 15 KB, fontlar 55 KB. Kütüphanenin tamamını hiçbir uygulama indirmez, kullanılmayan bileşen pakete girmez.
 

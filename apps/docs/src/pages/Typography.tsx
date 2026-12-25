@@ -118,7 +118,7 @@ export function TypographyPage() {
                 <Stack gap="sm">
                   <Heading level={3}>Pick a city</Heading>
                   <Text>You can visit the others later.</Text>
-                  <Button>Open passport</Button>
+                  <Button>Open map</Button>
                 </Stack>
               </div>
             </Live>

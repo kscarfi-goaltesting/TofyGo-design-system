@@ -84,7 +84,8 @@ describe('CopyButton', () => {
     expect(said.querySelector('.ds-icon')).toHaveAttribute('data-tone', 'danger');
     await expect.element(button).toHaveAccessibleDescription(failed);
     expect(getSelection()?.toString()).toBe(link);
-    expect(container.querySelector('.ds-copy-button__value')!.getBoundingClientRect().top).toBeGreaterThan(button.element().getBoundingClientRect().bottom);
+    // Cümlenin yeri kayarak açılır, metin onunla birlikte iner.
+    await expect.poll(() => container.querySelector('.ds-copy-button__value')!.getBoundingClientRect().top).toBeGreaterThan(button.element().getBoundingClientRect().bottom);
     expect(onCopied).not.toHaveBeenCalled();
     expect(error).toHaveBeenCalledOnce();
     await expectNoAxeProblems(container);

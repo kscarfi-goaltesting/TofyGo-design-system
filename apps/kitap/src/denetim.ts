@@ -69,7 +69,12 @@ const layout = (page: Page) =>
     }
     const cut = [...document.querySelectorAll('.kod pre')].filter((code) => seen(code) && code.scrollWidth > code.clientWidth + 1);
     if (cut.length) found.push(`${cut.length} kod kutusunda satır kesiliyor`);
-    const narrow = [...document.querySelectorAll('.kart__resim img[src*="ekranlar-"]')].filter((image) => seen(image) && box(image)!.width < 240);
+    /** Resmin kutusu değil, içinde çizilen genişliği: sığdırılan dikey resim geniş kutuda ince bir şerit kalır. */
+    const drawn = (image: Element) => {
+      const { width, height } = box(image)!;
+      return getComputedStyle(image).objectFit === 'cover' ? width : Math.min(width, (height * Number(image.getAttribute('width'))) / Number(image.getAttribute('height')));
+    };
+    const narrow = [...document.querySelectorAll('.kart__resim img[src*="ekranlar-"]')].filter((image) => seen(image) && drawn(image) < 240);
     if (narrow.length) found.push(`${narrow.length} ekran kartında resim 240 px'ten dar`);
     if (document.querySelector('.suzgec')) {
       if (document.documentElement.scrollHeight > 8 * innerHeight) found.push(`liste ${document.documentElement.scrollHeight} px, sekiz ekrandan uzun`);

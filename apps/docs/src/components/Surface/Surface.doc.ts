@@ -24,7 +24,7 @@ export default {
   ],
   behavior: [
     { topic: 'Dar kap', text: 'İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür.' },
-    { topic: 'Şehir penceresi', text: '`city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır.' },
+    { topic: 'Şehir penceresi', text: '`city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır. Dik ekranda alt yarıda kalır, ortadaki içeriğin altına girmez.' },
     { topic: 'Koyu ve açık yüzey', text: '`brand` ve `finale` içindeki her bileşen koyu moda, `accent` içindeki açık moda geçer.' },
     { topic: 'Koyu temada kart', text: '`record`, `notice`, `success` ve `play` kart ışıklı kalır: zemini, yazısı ve butonu açık temanındır. Karartılmış sarı ve yeşil çamura döner.' },
     { topic: 'Koyu temada tam ekran', text: 'Aynı ton `fill` ile bütün ekranı kaplayınca geceye döner. Geniş ve parlak alan gözü yorar.' },

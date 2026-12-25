@@ -56,17 +56,11 @@
   inset-block-start: 0;
   inset-inline-start: 0;
   opacity: 0;
-  animation: ds-ink-counter-leave var(--ds-motion-fade);
+  animation: ds-leave var(--ds-motion-fade);
 }
 
 .ds-ink-counter__shown:where([data-last]) .ds-ink-counter__value {
   animation: ds-ink-counter-away var(--ds-motion-place);
-}
-
-@keyframes ds-ink-counter-leave {
-  from {
-    opacity: 1;
-  }
 }
 
 @keyframes ds-ink-counter-away {

@@ -1566,7 +1566,7 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
-- Boş hâl: Görsel beklenirken yeri ayrılmıştır. Gelince hiçbir şey kaymaz.
+- Boş hâl: Görsel beklenirken yeri ayrılmıştır, durduğu zeminin tonundadır. Gelince hiçbir şey kaymaz.
 - Hata hâli: Görsel gelmezse çerçevede alt metin görünür. Uzunsa çerçeve uzar, yazı kesilmez.
 - Süs görseli: `alt=""` verilir. Okunmaz, gelmezse yerine bir şey yazılmaz.
 - Yükleme: Ekrana yaklaşınca yüklenir. İlk ekranda görünen görsele `priority` verilir.
@@ -2720,8 +2720,9 @@ Also takes: testID, className, id, ref, style.
 - Alt parça: `footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar.
 - İki alt çubuk: Ana buton menünün üstünde duracaksa `footer` içine önce `ActionBar`, sonra `NavigationBar` yazılır. Alt alta durur, içerik kayarken yerlerinde kalırlar.
 - Kaydırma: Telefonda `scroll` verilince içerik kayar, alt parça yerinde durur. Web’de sayfa zaten kayar.
-- Alttan çubuk gelince: Telefonda içerik kısalır. Basılan yer dışarıda kalacaksa ekran onu çubuğun üstüne kaydırır.
+- Alttan çubuk gelince: Telefonda içerik kısalır. Basılan şık dışarıda kalacaksa ekran onu çubuğun üstüne kaydırır.
 - Geniş ekran: İçerik 680 pikselde durur ve ortalanır. Tablolu yetişkin ekranına `width="wide"` verilir, sınır 1280 olur. Alttaki çubuğun içi de içerikle aynı iki kenarda durur.
+- Tablet: Eni ve boyu 600 pikseli geçen ekranda kenar boşluğu 32 piksel olur. Alttaki çubuğun içi de aynı kenarda başlar.
 - Dar kap: Telefonda kenar boşluğu 24 pikseldir, içerik ekranı doldurur. Yatayda çentiğin payı da bırakılır.
 - Uzun metin: İçerik uzayınca ekran kayar, alt parça yerinde kalır.
 - Boş hâl: Zemin ekranı doldurur, içerik az olsa da altta başka renk görünmez. Boş ekranı `EmptyState` anlatır.
@@ -7692,7 +7693,7 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
-- Ne zaman denetler: Gönderince. Yazarken hata göstermez; daha önce gösterdiği hata, alan düzelir düzelmez kalkar.
+- Ne zaman denetler: Gönderince. Yazarken hata göstermez; daha önce gösterdiği hata, alan düzelir düzelmez kalkar ve listedeki satırı yeşile döner.
 - Odak: Tek hatada odak alana gider. Birden çok hatada listeye gider ve kaç şeyin düzeltileceği okunur.
 - Alanın bağı: Alana `name` ver, gerisini form yapar: hata cümlesi, sonuç rengi ve odak o adla bulunur.
 - Kendi kurduğun alan: `useFormError(name, focus, label)` hatayı verir, odağı ve listedeki adı bağlar.
@@ -7817,8 +7818,8 @@ Related: Form, FieldMessage, TextField, Alert
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| errors (required) | `readonly FormProblem[]` |  | Hatalar, formdaki sırayla. `message` alanın altındaki cümleyle aynıdır. |
-| title | `string` |  | Başlık. Verilmezse kaç şeyin düzeltileceğini yazar: "2 things to fix". |
+| errors (required) | `readonly FormProblem[]` |  | Hatalar, formdaki sırayla. `message` alanın altındaki cümleyle aynıdır. `fixed` yazılan satır yerinde kalır ve tik alır. |
+| title | `string` |  | Başlık. Verilmezse kaç şeyin kaldığını yazar: "2 things to fix". Hepsi düzelince her zaman "All fixed" yazar. |
 | onSelect | `(name: string) => void` |  | Satıra basılınca alanın adıyla çalışır. `Form` içinde verilmez, odağı form taşır. |
 
 #### FormProblem
@@ -7831,6 +7832,7 @@ Düzeltilecek tek şey: alanın `name` değeri ve altında yazan cümle.
 | message (required) | `string` |  |  |
 | label | `string` |  | Alanın ekrandaki adı. Listede cümlenin önünde durur: iki boş alan aynı cümleyle karışmaz. |
 | hasField | `boolean` |  | Sayfada bu adla bir alan var mı? Form kendisi yazar. Alanı olmayan hatanın satırı basılmaz, yalnızca okunur. |
+| fixed | `boolean` |  | Düzeldi: satırı listede kalır ve tik alır. Listeden çıkarılsaydı yazılan alan parmağın altında yukarı kayardı. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -7845,7 +7847,8 @@ Also takes: testID, className, id, ref, style.
 
 - Satıra basınca: Odak alana gider, ekran alanı görünür yere getirir. `Form` içinde bunu form yapar; tek başına kullanınca `onSelect` alanın adını verir.
 - Sıra: Satırlar alanların sayfadaki sırasındadır. Alanı olmayan hata başta durur.
-- Bir alan düzelince: Satırı hemen kalkar, başlıktaki sayı azalır. Son hata da düzelince kutu gider.
+- Bir alan düzelince: Satırı yerinde kalır, yeşile döner ve tik alır; başlıktaki sayı azalır. Alttaki alanlar yazarken yerinden oynamaz.
+- Hepsi düzelince: Kutu aynı boyda yeşile döner ve "All fixed" der. Form kabul edilince kalkar.
 - Dar kap: Düzen değişmez: ad üstte, cümle altında, ok satırın sonundadır.
 - Uzun metin: Ad ve cümle alt satıra iner, kesilmez. Satırın dokunma yüksekliği 48 pikselden az olmaz.
 - Boş hâl: `errors` boşsa hiçbir şey çizilmez. Koşula bağlaman gerekmez.
@@ -7864,6 +7867,8 @@ Also takes: testID, className, id, ref, style.
 
 - Screen reader says: "3 things to fix, group"
 - Screen reader says: "Class name Write a name., button"
+- Screen reader says: "Class name Write a name. Fixed, button"
+- Screen reader says: "All fixed"
 - Tab: Satırları sırayla gezer. Basılmayan satırda durmaz.
 - Enter ya da Boşluk: Satırın alanına götürür.
 - `Form` içinde gönderince odak kutuya taşınır ve adı okunur. Tek başına çizilen listede başlık bir kez duyurulur.
@@ -8383,7 +8388,7 @@ Also takes: testID, className, id, ref, style.
 - Uzun metin: Seçilenin adı 320 pikselden sonra kısalır, sayı görünür kalır. Tam adı listede yazar ve okunur. Liste, butonu dar olsa da en az 240 pikseldir: kelime bölünmez.
 - Çok süzgeç: Geniş kapta da iki satırı aşacaksa tek butona iner.
 - Boş hâl: Kayıt kalmazsa listenin yerine ne yapılacağını yazan bir cümle koy. Süzgeçler yerinde kalır.
-- Hata hâli: Kendisinin hatası yoktur. Liste yüklenemediyse listenin yerinde `ErrorState` durur, seçim silinmez.
+- Hata hâli: Kendisinin hatası yoktur. Liste yüklenemediyse yerine `Alert` konur, seçim silinmez.
 
 ### Writing
 
@@ -9134,7 +9139,8 @@ Also takes: testID, className, id, ref, style.
 - Aradaki boşluk: Dokunma alanları arasında 8 piksel kalır; küçük parmak yandaki sayfayı açmaz.
 - Geniş ekran: Öğeler 680 pikselden fazla açılmaz, ortada toplanır.
 - Güvenli alan: Telefonun alt çizgisi ve yan çentiği için pay çubuğun içindedir. Ekranın kendisi ayrıca pay bırakmaz.
-- Bulunulan sayfaya basınca: `onChange` yine çağrılır. Uygulama sayfayı başına kaydırır ya da ilk ekranına döner.
+- Sayfa değişince: Web’de yeni sayfa başından açılır; `href` verilen öğede bunu yönlendirici yapar. Native’de her sayfa kendi ekranıyla gelir.
+- Bulunulan sayfaya basınca: `onChange` yine çağrılır, uygulama ilk ekranına dönebilir. Web’de sayfa başına kayar, native’de bunu uygulama yapar.
 - Boylar: Boy verilmezse çocukta `lg`, yetişkinde `md` olur.
 - İki platformun farkı: Web’de `href` verilen öğe gerçek bağlantıdır ve yeni sekmede açılabilir. Native’de `href` okunmaz.
 - Uzun metin: Büyük yazıda öğeler yan yana sığmazsa ikinci satıra iner, çubuk uzar. Tek kelime yeğlenir.
@@ -9969,6 +9975,7 @@ Also takes: testID, className, id, ref, style.
 - Dar kap: Dar menüde kelimeler gizlenir, ikonlar yerinden oynamaz. Ad, üzerine gelince ya da odakla açılır; dokunmatik ekranda basılı tutulur.
 - Alt bölüm: Dar menüde gizlenir. Her an gereken bir sayfa alt bölüme değil öğelere konur.
 - Üst bölüm: Dar menüde de durur. Oradaki `Logo` uygulama simgesine kendiliğinden geçer.
+- Sayfa değişince: Web’de yeni sayfa başından açılır; `href` verilen öğede bunu yönlendirici yapar.
 - Uzun liste: Ekrana sığmayan menü kendi içinde kayar, sayfa yerinde kalır.
 - Uzun kelime: İki satıra iner, kesilmez.
 - Boylar: Boy verilmezse çocukta `lg`, yetişkinde `md` olur.
@@ -11707,6 +11714,7 @@ Also takes: testID, className, id, ref, style.
 - Enter: Açılır açılmaz basılırsa vazgeçer: ilk odak zararsız butondadır.
 - Tab: Vazgeç ile onay arasında gezer, pencereden çıkmaz.
 - Escape: Vazgeçer. Odak pencereyi açan butona döner.
+- Onaydan sonra pencereyi açan buton da silindiyse odak onun durduğu yerde kalır: okuyucu orada yazan sonucu okur, sonraki Tab oradan sürer.
 - Onay sürerken okuyucu "Loading" der. İş yapılamazsa hata cümlesi araya girer ve her denemede yeniden okunur.
 - Native’de ekran okuyucu başlıktan başlar. Android geri tuşu ve iOS’ta iki parmakla Z çizmek vazgeçer.
 - Onayda yetişkinin telefonu kısaca titreyebilir. Ses çıkmaz.
@@ -12119,6 +12127,7 @@ Related: DescriptionList, ListItem, Pagination, EmptyState, Checkbox
 | align | `'start' \| 'end'` |  | Sayı sütunu sona yaslanır. |
 | primary | `boolean` |  | Dar kapta kartın başlığı olan sütun. Bir tane. |
 | sortable | `boolean` |  | Başlığına basınca sıralansın mı? |
+| share | `number` |  | Geniş kapta sütunun payı. Verilmezse satırın adı olan sütun iki, öbürleri bir pay alır. Satırlar gelince sütunlar yerinden oynamaz. |
 
 #### TableSort
 
@@ -12138,6 +12147,7 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Dar kap: 600 px altında her satır bir karttır. Başlığı `primary` sütunudur, öbür sütunların adı değerin yanında yazar. Seçme ve sıralama kartların üstünde tek satırdır.
+- Sütunların eni: `primary` sütunu iki, öbürleri birer pay alır. Başka bir oran için sütuna `share` ver. En, içerikten gelmediği için satırlar yüklenince başlıklar kaymaz.
 - Boylar: Satır 40, 48 ya da 56 px’tir. İçine konan bir Badge satırı uzatmaz.
 - Sıralama: Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Büyük yazıda bu ikisi alt satıra iner. Satırları uygulama sıralar.
 - Seçme: `selected` verilince kutular gelir. Hepsini seçen kutu, satırların kutularıyla aynı sütunda en üsttedir. Başka sayfada seçilen satırlar korunur.
@@ -14500,7 +14510,7 @@ Also takes: testID, className, id, ref, style.
 - Dokununca: Ekrana dokunmak süren hareketi son hâline getirir. Sonraki soruya yalnızca buton geçirir.
 - Dar kap: Buton sözün altına iner ve satırı doldurur. Geniş kapta sağda durur.
 - Yatay telefon: Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır.
-- Örtmemek: Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan yeri görünür tutar.
+- Örtmemek: Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan şıkkı görünür tutar. İşi biten mikrofon için ekran kaymaz, örtülen mikrofon solar.
 - Büyük yazı: Söz Tofy’nin yanına sığmazsa altına iner. Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar.
 - İpucu: İki yol var. İpucu tek cümleyse `message` ile çubukta yazar, buton "Try again" olur. `message` verilmezse buton "Show a hint" der ve ekran HintButton’ı açar.
 - Sesi olmayan soru: `hasAudio={false}` verilir. Çubuk "Not yet. Look once more." yazar, buton "Try again" olur.
@@ -14993,6 +15003,7 @@ Also takes: testID, className, id, ref, style.
 - İkinci kez duyulmazsa: Örnek yavaş çalar ve `parts` verildiyse kelime parçalara ayrılır.
 - Üçüncü kez duyulmazsa: “Listen instead” mikrofonun altında belirir. Mikrofon açık kalır, isteyen yeniden dener.
 - Hata hâli: İzin yoksa cümle suçlamaz ve öbür yolu gösterir. Butona dokununca izin yeniden istenir.
+- Söz bitince: İşi biten mikrofon için ekran kaymaz. Alttan gelen çubuk onu örterse mikrofon solarak çekilir.
 - Gürültü: Ortam gürültülüyse “It’s loud here.” yazar. Yanlış sayılmaz, deneme artmaz.
 - Bağlantı yoksa: Cümle internetin olmadığını söyler ve dinleyerek devam ettirir.
 - Cihaz dinleyemiyorsa: Buton kapanır, "Listen instead" kalır.
@@ -16693,6 +16704,7 @@ Related: PassportPage, Stamp, CityWindow, SkillProgress
 | current (required) | `string` |  | Çocuğun bulunduğu durak. Değişince karakter oraya yürür. |
 | reached | `string` |  | Gidilen en uzak durak. Çocuk eski bir şehre dönmüşken verilir; sonraki şehirler gezilmiş kalır. |
 | onPressStop | `(id: string) => void` |  | Gidilmiş ya da bulunulan durağa dokununca. Kilit simgesi yoktur. |
+| scrollToCurrent | `boolean` | `false` | Harita ekrana sığmıyorsa açılınca bulunulan durağa kayar: çocuk nerede olduğunu aramaz. Harita ekranın kendisiyse verilir. Native'de kayan `SafeAreaScreen` içinde çalışır. |
 | onArrive | `(id: string) => void` |  | Karakter durağa varınca kimliğiyle çalışır. |
 
 #### JourneyMapStop
@@ -16715,7 +16727,7 @@ Also takes: testID, className, id, ref, style.
 - Dar kap: Dar kapta yol aşağı iner, duraklar bir sola bir sağa dizilir.
 - Geniş kap: 600 px ve üstünde yol sıra sıra kıvrılır. Bir sırada en çok dört şehir durur, sıra bitince yol geri döner. Yana kaymaz.
 - Büyük yazı: Harita adlarla birlikte uzar, son ad kesilmez. Uzun kelime bölünmez, sığana kadar küçülür. Yazı iki katıysa sıralı biçim 1200 px ister.
-- Uzun yol: Harita aşağı uzar. Ekran açılınca bulunulan şehre siz kaydırırsınız.
+- Uzun yol: Harita aşağı uzar. `scrollToCurrent` verilirse ekran açılınca bulunulan şehir ortaya gelir. Şehir zaten görünüyorsa sayfa oynamaz.
 - Eski şehre dönüş: `reached` verilirse sonraki şehirler gezilmiş kalır. Tofy damganın yanında, yolun açıklığında durur.
 - Dokunma: `onPressStop` verilirse gezilen ve bulunulan şehir buton olur. İleridekiler olmaz.
 - Boş hâl: `city` verilmeyen durak düz bir damga yeri olarak görünür. Yol en az bir durak ister.
@@ -17582,6 +17594,7 @@ Also takes: testID, className, id, ref, style.
 
 - Dokunma: Geçiş hiç bekletmez. Ekrana dokunulunca yeni ekran hemen yerindedir ve dokunuş ona gider.
 - Eski ekran: Gözden çıkana kadar durur, basılamaz ve okunmaz. İçindeki yazı gittiği hâliyle gider.
+- Kaydırılmış sayfa: Yeni ekran başından başlar. Çocuk aşağı kaydırıp cevap verdiyse sıradaki sorunun başı yine görünür.
 - Yön: `back` geri dönüştür, sayfa öbür yana kayar.
 - Yeni şehir: `kind="city"` dar kapta Tofy'yi 2,4 saniye yürütür. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir.
 - Boy: Bulunduğu alanı doldurur. İçindeki ekran kendi zeminini getirir.
@@ -18161,7 +18174,7 @@ Also takes: testID, className, id, ref, style.
 - Amblemsiz marka: İlk harf amblemin yerine 200 ms'de iner. Boş bir an kalmaz.
 - Boş hâl: Yoktur: ad her zaman çizilir.
 - Uzun metin: Yazı yoktur, ad bir çizimdir. Metin boyu ayarı onu büyütmez.
-- Hata hâli: Uygulama açılamıyorsa hatayı `ErrorState` gösterir. Açılış kendi başına hata söylemez.
+- Hata hâli: Açılış hata söylemez. Bağlantı yoksa yerine `OfflineState` gelir ve yeniden denetir.
 
 ### Writing
 
@@ -19807,7 +19820,7 @@ export function ClassForm({ levels, topics, terms, onSave, onDelete, onBack }: C
 
 Günün izi ve veda. Kapatmak ödüldür.
 
-Uses: Heading, Text, Stack, SafeAreaScreen, Button, SkillProgress, Stamp, VisitedDays, InkCounter, DayDone.
+Uses: Heading, Text, Stack, SafeAreaScreen, Button, SkillProgress, Stamp, VisitedDays, InkCounter, ScreenTransition, DayDone.
 
 - Bir tane daha denmez: Ekranda devam butonu yoktur. Tek ana buton günü bitirir, ikincisi uygulamayı kapatır.
 - Yalnızca olan söylenir: Bugün bitenler tek cümledir. Bitmeyen görev ve gelinmeyen gün anılmaz.
@@ -19816,7 +19829,7 @@ Uses: Heading, Text, Stack, SafeAreaScreen, Button, SkillProgress, Stamp, Visite
 
 ```tsx
 import { useState } from 'react';
-import { Button, DayDone, Heading, InkCounter, SafeAreaScreen, SkillProgress, Stack, Stamp, Text, useAtLeast, VisitedDays, type CityName, type DayString, type Skill } from '@tofygo/react';
+import { Button, DayDone, Heading, InkCounter, SafeAreaScreen, ScreenTransition, SkillProgress, Stack, Stamp, Text, useAtLeast, VisitedDays, type CityName, type DayString, type Skill } from '@tofygo/react';
 
 export interface DayEndProps {
   city: { id: CityName; name: string };
@@ -19840,8 +19853,6 @@ export function DayEnd({ city, summary, skills, stamped = false, ink, days, toda
   // Telefonda bugünün izi ortada durur. Geniş ekranda söz soldadır, dev izin parmakları şehrin penceresi olur.
   const wide = useAtLeast('lg');
 
-  if (isLeaving) return <DayDone description="Your steps stay on the map." onClose={onClose} />;
-
   const words = (
     <Stack gap="xs">
       <Heading level={1} size="display">
@@ -19858,29 +19869,35 @@ export function DayEnd({ city, summary, skills, stamped = false, ink, days, toda
     </Stack>
   );
   const finish = (
-    <Button fullWidth={!wide} onPress={() => setLeaving(true)}>
+    <Button size="xl" fullWidth={!wide} onPress={() => setLeaving(true)}>
       Finish the day
     </Button>
   );
 
   return (
-    <SafeAreaScreen tone="record" emblem={wide ? 'bottom-right' : 'top-right'} city={wide ? city.id : undefined} width={wide ? 'wide' : 'default'} scroll>
-      {wide ? (
-        <Stack grow justify="center" align="start" gap="lg">
-          {words}
-          {mark}
-          {kept}
-          {finish}
-        </Stack>
+    <ScreenTransition screenKey={isLeaving ? 'done' : 'day'}>
+      {isLeaving ? (
+        <DayDone description="Your steps stay on the map." onClose={onClose} />
       ) : (
-        <Stack grow justify="between" gap="lg">
-          {words}
-          <Stack align="center">{mark}</Stack>
-          {kept}
-          {finish}
-        </Stack>
+        <SafeAreaScreen tone="record" emblem={wide ? 'bottom-right' : 'top-right'} city={wide ? city.id : undefined} width={wide ? 'wide' : 'default'} scroll>
+          {wide ? (
+            <Stack grow justify="center" align="start" gap="lg">
+              {words}
+              {mark}
+              {kept}
+              {finish}
+            </Stack>
+          ) : (
+            <Stack grow justify="between" gap="lg">
+              {words}
+              <Stack align="center">{mark}</Stack>
+              {kept}
+              {finish}
+            </Stack>
+          )}
+        </SafeAreaScreen>
       )}
-    </SafeAreaScreen>
+    </ScreenTransition>
   );
 }
 ```
@@ -19894,6 +19911,7 @@ Uses: Heading, Text, Stack, Card, Image, Grid, SafeAreaScreen, Surface, Chip, Se
 - Kıyas yok: Yüzde, sıralama ve düşen ok bulunmaz. Pati izleri yalnızca biten görevleri sayar.
 - Kısa sonuç: Satırın sonunda bir iki kelime yazar. Ayrıntısı satıra basınca açılır.
 - Tek işle biter: Raporun sonunda yapılacak tek iş vardır. Ebeveyn uzun bir listeyle baş başa kalmaz.
+- Sessiz hafta: Görev yapılmayan haftada sıfır yazılmaz, boş kart çizilmez. Tek cümle ve evde yapılacak iş kalır.
 - Evde, ekransız: Sarı kart uygulama istemeyen küçük bir iş önerir. Ekrandaki tek vurgu odur.
 - Raporda Tofy yok: Rapor yetişkinle yetişkin gibi konuşur. Ev kartını kelimelerin kendi çizimleri anlatır.
 
@@ -19928,6 +19946,8 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
   const wide = useAtLeast('lg');
   const week = weeks.find(({ id }) => id === weekId)!;
   const task = week.tasks.find(({ id }) => id === taskId);
+  // Görevsiz haftada sıfırlar sayılmaz, boş kart çizilmez: özet cümlesi ve evdeki iş kalır.
+  const quiet = week.tasks.length === 0;
 
   return (
     <SafeAreaScreen width="wide" scroll>
@@ -19938,34 +19958,36 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
           <Card size="lg">
             <Stack gap="sm">
               <Heading level={2} size="card">
-                Tasks finished
+                {quiet ? 'A quiet week' : 'Tasks finished'}
               </Heading>
               <Text>{week.summary}</Text>
-              <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />
+              {!quiet && <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />}
             </Stack>
           </Card>
-          <Card size="lg">
-            <Stack gap="sm">
-              <Heading level={2} size="card">
-                What {name} did
-              </Heading>
-              <List label={`What ${name} did`} divided>
-                {week.tasks.map(({ id, title, time, result, icon }) => (
-                  <ActivityRow
-                    key={id}
-                    title={title}
-                    time={time}
-                    result={result}
-                    icon={icon}
-                    onPress={() => {
-                      setTaskId(id);
-                      setOpen(true);
-                    }}
-                  />
-                ))}
-              </List>
-            </Stack>
-          </Card>
+          {!quiet && (
+            <Card size="lg">
+              <Stack gap="sm">
+                <Heading level={2} size="card">
+                  Newest tasks
+                </Heading>
+                <List label="Newest tasks" divided>
+                  {week.tasks.map(({ id, title, time, result, icon }) => (
+                    <ActivityRow
+                      key={id}
+                      title={title}
+                      time={time}
+                      result={result}
+                      icon={icon}
+                      onPress={() => {
+                        setTaskId(id);
+                        setOpen(true);
+                      }}
+                    />
+                  ))}
+                </List>
+              </Stack>
+            </Card>
+          )}
         </Stack>
         {/* Rapor tek işle biter. Raporda Tofy durmaz (karar 0011); kartı çizimler ve iz taşır. */}
         <Stack grow>
@@ -20005,19 +20027,20 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
 
 Çocuğun üç sayfası: bugünkü şehir, pasaport ve yolculuk.
 
-Uses: Heading, Text, Stack, Card, SafeAreaScreen, Logo, Button, NavigationBar, PageHeader, SideNavigation, LearningImage, SkillProgress, PassportPage, JourneyMap, CityWindow, VisitedDays, CharacterStage.
+Uses: Heading, Text, Stack, Card, SafeAreaScreen, Logo, Button, NavigationBar, PageHeader, SideNavigation, LearningImage, SkillProgress, PassportPage, JourneyMap, CityWindow, VisitedDays, CharacterStage, ScreenTransition.
 
-- Damgalar önce gelir: Telefonda dört damga ve “Open Tokyo” butonu ilk ekrana sığar. Gelinen günler altta durur, çocuk ne yapacağını aramaz.
+- Damgalar önce gelir: Telefonda dört damga ve “Go to Tokyo” butonu ilk ekrana sığar. Gelinen günler altta durur, çocuk ne yapacağını aramaz.
 - Kazanılan silinmez: Damga, gün ve yol geri alınmaz. Boş yer “eksik” diye adlandırılmaz, sıradaki şehirdir.
 - Günler seri değildir: “23 days on the road” yalnızca artar. Gelinmeyen gün bir şey kaybettirmez ve söylenmez.
 - Dört parmak, dört beceri: Sıra değişmez: reading, listening, speaking, writing. Sıradaki parmak kesik kenarla bekler, çocuk ne yapacağını oradan bulur.
-- Telefonda şehrin sahnesi: Pati penceresi 480 px altında şehir gösteremez. Telefonda yerine şehrin sahnesi, geniş ekranda pencerenin kendisi durur.
+- Yer yoksa şehrin sahnesi: Pati penceresi 480 px altında şehir gösteremez. Telefonda ve yatay tablette yerine şehrin sahnesi, geniş ekranda pencerenin kendisi durur.
+- Şehre yol gidilir: Menüde sayfa yerinde değişir. Şehre gidiş ise bir yolculuktur: telefonda Tofy yürür, dokununca beklemeden biter.
 - Tek içerik, iki düzen: Gezinme aynı veriyi kullanır. Pencere 840 px’ten darsa altta, genişse yanda durur.
 
 ```tsx
 import { useState, type ReactNode } from 'react';
 import { HomeIcon, MyJourneyIcon, PassportIcon } from '@tofygo/icons';
-import { Button, Card, CityWindow, Heading, JourneyMap, LearningImage, Logo, NavigationBar, PageHeader, PassportPage, SkillProgress, SafeAreaScreen, SideNavigation, Stack, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type Skill } from '@tofygo/react';
+import { Button, Card, CityWindow, Heading, JourneyMap, LearningImage, Logo, NavigationBar, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type Skill } from '@tofygo/react';
 
 const pages = [
   { id: 'today', label: 'Today', icon: HomeIcon },
@@ -20044,14 +20067,15 @@ export interface PassportProps {
 }
 
 /** Çocuğun üç sayfası: bugünkü şehir, pasaport ve yol. Kazanılan hiçbir şey eksilmez. */
-export function Passport({ stops, current, view, skills, next, newStamp, days, today, totalDays, onStart }: PassportProps) {
+export function Passport({ stops, current, view, skills, next, newStamp, days, today: day, totalDays, onStart }: PassportProps) {
   const wide = useAtLeast('lg');
-  // Pencere 480 px altında şehir göstermez. Telefonda onun yerine şehrin sahnesi durur.
-  const hasWindow = useAtLeast('md');
+  const today = useTodayLayout();
   const [page, setPage] = useState('passport');
   const [stop, setStop] = useState<string>(current);
   const [isInside, setInside] = useState(false);
   const [isFresh, setFresh] = useState(true);
+  /** Kaçıncı kez şehre gidildi. Menüde sayfa yerinde değişir; şehre ise yol gidilir: dar ekranda Tofy yürür. */
+  const [trip, setTrip] = useState(0);
   const city = stops.find(({ id }) => id === current)!;
   const reached = stops.indexOf(city);
   const enter = () => setInside(true);
@@ -20059,106 +20083,138 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
     setPage(id);
     setFresh(false);
   };
+  const travel = () => {
+    open('today');
+    setInside(false);
+    setTrip(trip + 1);
+  };
   const menu = { items: pages, value: page, onChange: open };
   const screen = { scroll: true, footer: wide ? undefined : <NavigationBar {...menu} /> };
 
   return (
     <Stack direction="horizontal" align="stretch" gap="none" grow>
       {wide && <SideNavigation {...menu} header={<Logo size="sm" />} />}
-      {page === 'today' && (
-        <SafeAreaScreen key="today" width="wide" {...screen}>
-          {isInside ? (
-            <Moment
-              wide={wide}
-              title={next.title}
-              art={
-                <Stack grow align="center" justify="center">
-                  <SkillProgress size="xl" skills={skills} current={next.skill} city={city.name} showLabels />
-                </Stack>
-              }
-              action={
-                <Button fullWidth={!wide} onPress={onStart}>
-                  {next.action}
-                </Button>
-              }
+      <ScreenTransition screenKey={String(trip)} kind="city">
+        {page === 'today' && (
+          <SafeAreaScreen key="today" width="wide" {...screen}>
+            <Today {...today} city={city} view={view} skills={skills} next={next} isInside={isInside} onEnter={enter} onStart={onStart} />
+          </SafeAreaScreen>
+        )}
+        {page === 'passport' && (
+          <SafeAreaScreen key="passport" tone="record" width="wide" {...screen}>
+            <PageHeader size={wide ? 'lg' : 'md'} title="My passport" />
+            <PassportPage
+              title="First trip"
+              stamps={stops.slice(0, 4).map(({ id, stampedOn }, index) => ({ city: id, stamped: index < reached, note: stampedOn }))}
+              newStamp={isFresh ? newStamp : undefined}
+              onPressStamp={(pressed) => {
+                setStop(pressed);
+                open('journey');
+              }}
             />
-          ) : (
-            <Moment
-              wide={wide}
-              title={`You are in ${city.name}.`}
-              art={hasWindow ? <CityWindow city={current} label={`Open ${city.name}`} size="xl" onEnter={enter} /> : <LearningImage scene={current} alt={view} />}
-              note={
-                hasWindow ? (
-                  <Stack direction="horizontal" align="center" gap="sm">
-                    <SkillProgress skills={skills} current={next.skill} />
-                    <Text size="question">{next.title}</Text>
-                  </Stack>
-                ) : (
-                  <Card size="md">
-                    <Stack gap="xs">
-                      <Text size="question">{next.title}</Text>
-                      <Stack direction="horizontal" align="center" justify="between" gap="xs">
-                        <SkillProgress size="lg" skills={skills} current={next.skill} />
-                        <CharacterStage motion="breathe" size="md" alt="" />
-                      </Stack>
-                    </Stack>
-                  </Card>
-                )
-              }
-              action={
-                <Button fullWidth={!wide} onPress={enter}>
-                  {`Open ${city.name}`}
-                </Button>
-              }
-            />
-          )}
-        </SafeAreaScreen>
-      )}
-      {page === 'passport' && (
-        <SafeAreaScreen key="passport" tone="record" width="wide" {...screen}>
-          <PageHeader size={wide ? 'lg' : 'md'} title="My passport" />
-          <PassportPage
-            title="First trip"
-            stamps={stops.slice(0, 4).map(({ id, stampedOn }, index) => ({ city: id, stamped: index < reached, note: stampedOn }))}
-            newStamp={isFresh ? newStamp : undefined}
-            onPressStamp={(pressed) => {
-              setStop(pressed);
-              open('journey');
-            }}
-          />
-          {/* Boş yer sıradaki şehirdir. Tek ana buton onun altındadır ve oraya götürür. */}
-          <Button fullWidth={!wide} onPress={() => open('today')}>
-            {`Open ${city.name}`}
-          </Button>
-          <VisitedDays days={days} today={today} total={totalDays} size={wide ? 'lg' : 'md'} />
-        </SafeAreaScreen>
-      )}
-      {page === 'journey' && (
-        <SafeAreaScreen key="journey" tone="brand" width="wide" {...screen}>
-          <PageHeader size={wide ? 'lg' : 'md'} title="My journey" />
-          <JourneyMap label="My journey" stops={stops.map(({ id, name }) => ({ id, name, city: id }))} current={stop} reached={current} onPressStop={setStop} />
-        </SafeAreaScreen>
-      )}
+            {/* Boş yer sıradaki şehirdir. Tek ana buton onun altındadır ve oraya götürür. */}
+            <Button fullWidth={!wide} onPress={travel}>
+              {`Go to ${city.name}`}
+            </Button>
+            <VisitedDays days={days} today={day} total={totalDays} size={wide ? 'lg' : 'md'} />
+          </SafeAreaScreen>
+        )}
+        {page === 'journey' && (
+          <SafeAreaScreen key="journey" tone="brand" width="wide" {...screen}>
+            <PageHeader size={wide ? 'lg' : 'md'} title="My journey" />
+            <JourneyMap label="My journey" stops={stops.map(({ id, name }) => ({ id, name, city: id }))} current={stop} reached={current} onPressStop={setStop} scrollToCurrent />
+          </SafeAreaScreen>
+        )}
+      </ScreenTransition>
     </Stack>
   );
 }
 
-/** Başlık boş köşede, şehir altında, tek ana buton en altta. Geniş ekranda söz solda, şehir sağdadır. */
-function Moment({ wide, title, art, note, action }: { wide: boolean; title: string; art: ReactNode; note?: ReactNode; action: ReactNode }) {
+interface TodayLayout {
+  /** Söz solda, şehir sağda. Değilse alt alta dururlar. */
+  beside: boolean;
+  /** Şehrin penceresine yer var mı? 480 px altında pencere şehir göstermez, yerine şehrin sahnesi durur. */
+  roomy: boolean;
+}
+
+/** Geniş ekranda, yatay telefonda ve yatay tablette yan yana; dikey ekranda alt alta. */
+function useTodayLayout(): TodayLayout {
+  const [small, medium, large] = [useAtLeast('sm'), useAtLeast('md'), useAtLeast('xl')];
+  const tall = useAtLeast('lg', 'height');
+  const beside = large || (small && !tall);
+  return { beside, roomy: beside ? large : medium };
+}
+
+type TodayProps = TodayLayout & Pick<PassportProps, 'view' | 'skills' | 'next' | 'onStart'> & { city: { id: CityName; name: string }; isInside: boolean; onEnter: () => void };
+
+/** Bugünkü şehir: önce kapısı, sonra içi. */
+function Today({ city, view, skills, next, isInside, onEnter, onStart, ...layout }: TodayProps) {
+  return (
+    <ScreenTransition screenKey={isInside ? 'inside' : 'front'}>
+      {isInside ? (
+        <Moment
+          {...layout}
+          title={next.title}
+          art={
+            <Stack grow align="center" justify="center">
+              <SkillProgress size="xl" skills={skills} current={next.skill} city={city.name} showLabels />
+            </Stack>
+          }
+          action={{ children: next.action, onPress: onStart }}
+        />
+      ) : (
+        <Moment
+          {...layout}
+          title={`You are in ${city.name}.`}
+          art={layout.roomy ? <CityWindow city={city.id} label={`Open ${city.name}`} size="xl" onEnter={onEnter} /> : <LearningImage scene={city.id} alt={view} />}
+          note={
+            layout.beside || layout.roomy ? (
+              <Stack direction="horizontal" align="center" gap="sm">
+                <SkillProgress skills={skills} current={next.skill} />
+                <Text size="question">{next.title}</Text>
+              </Stack>
+            ) : (
+              <Card size="md">
+                <Stack gap="xs">
+                  <Text size="question">{next.title}</Text>
+                  <Stack direction="horizontal" align="center" justify="between" gap="xs">
+                    <SkillProgress size="lg" skills={skills} current={next.skill} />
+                    <CharacterStage motion="breathe" size="md" alt="" />
+                  </Stack>
+                </Stack>
+              </Card>
+            )
+          }
+          action={{ children: `Open ${city.name}`, onPress: onEnter }}
+        />
+      )}
+    </ScreenTransition>
+  );
+}
+
+interface MomentProps extends TodayLayout {
+  title: string;
+  art: ReactNode;
+  note?: ReactNode;
+  action: { children: string; onPress: () => void };
+}
+
+/** Başlık boş köşede, şehir altında, tek ana buton en altta. Yan yana dururken söz solda, şehir sağdadır. */
+function Moment({ beside, roomy, title, art, note, action }: MomentProps) {
   const heading = (
     <Heading level={1} size="display">
       {title}
     </Heading>
   );
-  if (wide)
+  if (beside)
     return (
-      <Stack grow direction="horizontal" align="center" justify="between" gap="xl">
-        <Stack gap="lg" align="start">
+      <Stack grow direction="horizontal" align="center" justify="between" gap={roomy ? 'xl' : 'lg'}>
+        <Stack gap="lg" align="start" grow={!roomy}>
           {heading}
           {note}
-          {action}
+          <Button {...action} />
         </Stack>
-        {art}
+        {roomy ? art : <Stack grow>{art}</Stack>}
       </Stack>
     );
   return (
@@ -20168,7 +20224,7 @@ function Moment({ wide, title, art, note, action }: { wide: boolean; title: stri
         {art}
         {note}
       </Stack>
-      {action}
+      <Button fullWidth {...action} />
     </Stack>
   );
 }
@@ -20289,7 +20345,7 @@ export function Question({ questions, city, onClose }: QuestionProps) {
 
 Ebeveynin ayarları. Sesler kapalı başlar, silme en sonda durur.
 
-Uses: Heading, Text, Stack, Card, SafeAreaScreen, Button, Switch, SegmentedControl, TimePicker, SoundSettings, PageHeader, AlertDialog.
+Uses: Heading, Text, Stack, Card, SafeAreaScreen, Button, Switch, SegmentedControl, TimePicker, SoundSettings, PageHeader, Alert, AlertDialog.
 
 - Önce duyar, sonra seçer: Efekt, müzik ve titreşimin yanında dene butonu vardır. Üçü de kapalı başlar.
 - Kelimenin sesi burada yoktur: Öğretilen kelime ders içeriğidir. Efektler kapalıyken de çalar.
@@ -20299,10 +20355,10 @@ Uses: Heading, Text, Stack, Card, SafeAreaScreen, Button, Switch, SegmentedContr
 ```tsx
 import { useState } from 'react';
 import { TrashIcon } from '@tofygo/icons';
-import { AlertDialog, AppProvider, Button, Card, Heading, PageHeader, SafeAreaScreen, SegmentedControl, SoundSettings, Stack, Switch, Text, TimePicker } from '@tofygo/react';
+import { Alert, AlertDialog, AppProvider, Button, Card, Heading, PageHeader, SafeAreaScreen, SegmentedControl, SoundSettings, Stack, Switch, Text, TimePicker, useAtLeast } from '@tofygo/react';
 
 const looks = [
-  { value: 'phone', label: 'Same as phone' },
+  { value: 'auto', label: 'Automatic' },
   { value: 'light', label: 'Light' },
   { value: 'dark', label: 'Dark' },
 ];
@@ -20317,13 +20373,15 @@ export interface SettingsProps {
 /** Ebeveynin ayarları: ses, hatırlatma, görünüm ve silme. Çocuk buraya ParentGate'ten geçmeden gelmez. */
 export function Settings({ name, onDelete, onBack }: SettingsProps) {
   const [reminder, setReminder] = useState(false);
-  const [look, setLook] = useState('phone');
+  const [look, setLook] = useState('auto');
   const [asking, setAsking] = useState(false);
   const [deleted, setDeleted] = useState(false);
+  // Tek sütunda kartlar okuma sütunu kadardır: anahtar adından uzağa düşmez, satırlar aynı kenarda biter.
+  const wide = useAtLeast('lg');
 
   return (
     <AppProvider theme={look === 'light' || look === 'dark' ? look : undefined}>
-      <SafeAreaScreen width="wide" scroll>
+      <SafeAreaScreen width={wide ? 'wide' : 'default'} scroll>
         <PageHeader title="Settings" onBack={onBack} />
         <Stack gap="md" horizontalFrom="lg">
           <Stack gap="md" grow>
@@ -20357,19 +20415,21 @@ export function Settings({ name, onDelete, onBack }: SettingsProps) {
             </Card>
             {/* Silme en sonda durur. Buton neyi sileceğini söyler, kırmızı dolgu yalnızca onay penceresindedir. */}
             <Card size="lg">
-              <Stack gap="sm" align="start">
+              <Stack gap="sm">
                 <Heading level={2} size="card">
                   {name}’s map
                 </Heading>
                 {deleted ? (
-                  <Text>The map is deleted. {name} starts a new one next time.</Text>
+                  <Alert live tone="correct" title="The map is deleted.">
+                    {name} starts a new one next time.
+                  </Alert>
                 ) : (
-                  <>
+                  <Stack gap="sm" align="start">
                     <Text>The map keeps stamps, words and reports.</Text>
                     <Button variant="secondary" icon={TrashIcon} onPress={() => setAsking(true)}>
                       Delete the map
                     </Button>
-                  </>
+                  </Stack>
                 )}
               </Stack>
             </Card>
@@ -20488,17 +20548,19 @@ export function Speaking({ words, createSpeech, onDone, onClose }: SpeakingProps
 
 Öğretmenin paneli: sınıf listesi, sınıfın ortak ihtiyacı ve görev verme.
 
-Uses: Heading, Text, Stack, Card, Grid, SafeAreaScreen, Surface, Logo, Button, Select, NavigationBar, PageHeader, SideNavigation, ActionBar, Dialog, ListItem, Table, ReportCard, ReportBars.
+Uses: Heading, Text, Stack, Card, Grid, SafeAreaScreen, Surface, Logo, Button, Select, NavigationBar, PageHeader, SideNavigation, ActionBar, Dialog, ListItem, Table, EmptyState, ReportCard, ReportBars.
 
 - Yalnızca ada göre dizilir: Puan sütunu ve puana göre sıralama yoktur. Çocuklar birbiriyle karşılaştırılmaz.
 - Buton ne yapacağını söyler: “Give a task to 3 children” kimi etkileyeceğini açıkça yazar. Telefonda ekranın dibinde durur, liste kayarken de görünür.
 - Rapor derse dönüşür: En çok yardım istenen soru türü önce gelir. Altında tek öneri ve tek buton durur.
+- Yeni sınıf: Henüz kimse katılmadıysa görev butonu görünmez. Ekran çocukların nasıl katılacağını söyler.
+- Her basışın cevabı var: Yazdır butonuna basınca sayfanın yola çıktığı söylenir. Kişi ikinci kez basmaz.
 - İyi haber de rapordur: Yeşil kart, sınıfta iyi giden şeyi söyler. Rapor yalnızca eksikleri saymaz.
 
 ```tsx
 import { useState } from 'react';
 import { ChartIcon, ClassIcon, PrinterIcon } from '@tofygo/icons';
-import { ActionBar, Button, Card, Dialog, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@tofygo/react';
+import { ActionBar, Button, Card, Dialog, EmptyState, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@tofygo/react';
 
 export interface ClassChild {
   id: string;
@@ -20530,7 +20592,7 @@ const pages = [
 ];
 
 const columns: TableColumn<ClassChild>[] = [
-  { id: 'name', header: 'Child', cell: (child) => child.name, primary: true, sortable: true },
+  { id: 'name', header: 'Child', cell: (child) => child.name, primary: true, sortable: true, share: 1 },
   { id: 'last', header: 'Last task', cell: (child) => child.lastTask },
   { id: 'words', header: 'Words to look at again', cell: (child) => child.words },
 ];
@@ -20545,17 +20607,23 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
   const [isGiving, setGiving] = useState(false);
   const [task, setTask] = useState(tasks[0]!.id);
   const turn = sort.direction === 'ascending' ? 1 : -1;
+  const isEmpty = children.length === 0;
   const count = selected.length || children.length;
   const who = `${count} ${count === 1 ? 'child' : 'children'}`;
   const menu = { items: pages, value: page, onChange: setPage };
   // Telefonda ekranın dibinde durur: çocuk seçildikçe sayısı değişir, liste kayarken de görünür.
-  const giveTask = <Button size="md" onPress={() => setGiving(true)}>{`Give a task to ${who}`}</Button>;
+  const giveTask = !isEmpty && <Button size="md" onPress={() => setGiving(true)}>{`Give a task to ${who}`}</Button>;
 
   const give = () => {
     setGiving(false);
     setSelected([]);
     onGiveTask(task, selected.length > 0 ? selected : children.map(({ id }) => id));
     toast.show({ title: `The task is on its way to ${who}.`, tone: 'correct' });
+  };
+
+  const print = (id: string, title: string) => {
+    onPrint(id);
+    toast.show({ title: `${title} is on its way to the printer.`, tone: 'correct' });
   };
 
   return (
@@ -20568,7 +20636,7 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
         footer={
           !wide && (
             <>
-              {page === 'class' && <ActionBar>{giveTask}</ActionBar>}
+              {page === 'class' && giveTask && <ActionBar>{giveTask}</ActionBar>}
               <NavigationBar {...menu} />
             </>
           )
@@ -20576,18 +20644,22 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
       >
         {page === 'class' && (
           <>
-            <PageHeader title={className} description={`${children.length} children · ${subject}`} action={wide && giveTask} />
-            <Table
-              caption="Children"
-              columns={columns}
-              rows={[...children].sort((a, b) => turn * a.name.localeCompare(b.name))}
-              rowId={(child) => child.id}
-              rowLabel={(child) => child.name}
-              sort={sort}
-              onSortChange={setSort}
-              selected={selected}
-              onSelectedChange={setSelected}
-            />
+            <PageHeader title={className} description={isEmpty ? subject : `${children.length} children · ${subject}`} action={wide && giveTask} />
+            {isEmpty ? (
+              <EmptyState icon={ClassIcon} title="No children in this class yet." description="They join with the class code. Their names come here." />
+            ) : (
+              <Table
+                caption="Children"
+                columns={columns}
+                rows={[...children].sort((a, b) => turn * a.name.localeCompare(b.name))}
+                rowId={(child) => child.id}
+                rowLabel={(child) => child.name}
+                sort={sort}
+                onSortChange={setSort}
+                selected={selected}
+                onSelectedChange={setSelected}
+              />
+            )}
           </>
         )}
         {page === 'report' && (
@@ -20599,9 +20671,11 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
                 summary="How many children asked to listen or read once more."
                 nextStep={nextLesson}
                 action={
-                  <Button size="md" onPress={() => setGiving(true)}>
-                    Give a task
-                  </Button>
+                  !isEmpty && (
+                    <Button size="md" onPress={() => setGiving(true)}>
+                      Give a task
+                    </Button>
+                  )
                 }
               >
                 <ReportBars caption="Children" items={questionTypes} />
@@ -20623,7 +20697,16 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
             <Card>
               <List label="To print" divided>
                 {worksheets.map(({ id, title, pages: length }) => (
-                  <ListItem key={id} title={title} description={length} icon={PrinterIcon} onPress={() => onPrint(id)} />
+                  <ListItem
+                    key={id}
+                    title={title}
+                    description={length}
+                    trailing={
+                      <Button size="sm" variant="secondary" accessibilityLabel={`Print ${title}`} onPress={() => print(id, title)}>
+                        Print
+                      </Button>
+                    }
+                  />
                 ))}
               </List>
             </Card>
@@ -20755,7 +20838,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
         <Stack direction="horizontal" align="center" gap="xl" padding={tall ? 'xl' : 'none'} grow>
           <Stack align="start" gap="lg" grow>
             {words}
-            <Button {...action} />
+            <Button size="xl" {...action} />
           </Stack>
           <Stack direction={tall ? 'vertical' : 'horizontal'} align="center" justify="center" grow>
             {children}
@@ -20767,7 +20850,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
           <Stack align="center" justify="end" grow>
             {children}
           </Stack>
-          <Button {...action} fullWidth />
+          <Button size="xl" {...action} fullWidth />
         </Stack>
       )}
     </SafeAreaScreen>

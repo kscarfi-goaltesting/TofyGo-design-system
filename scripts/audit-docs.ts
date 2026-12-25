@@ -2,6 +2,7 @@
 // Bağlantının ucundaki yere de bakılır: `#kod` o sayfada var mı, `#fill.primary.default` bir token mı, `#Button` haritada mı?
 // Prop açıklaması adını tekrar ediyorsa o da sorundur: `align`, "Yazının hizası." okura bir şey söylemez.
 // Okunan ad kurulan paketin adıdır. Kod satırı kesilmez, buton yazısı kelimenin ortasından bölünmez.
+// Tek bakışta ve Parçaları çizimlerinde parça hücresinden taşmaz, yazı kesilmez, odak halkası bütündür, numaralar görünür.
 // Örnekler sayfanın yapışkan çubuğunun altından geçer. Bölüm bağlantısıyla açılan sayfada canlı örnek aynı boydadır.
 // Sayfadaki canlı örnekler `audit.ts` ile hikâye olarak denetlenir; burada atlanır, çünkü "yanlış" örnekler bilerek bozuktur.
 //   node scripts/audit-docs.ts [kimlik…] --base http://127.0.0.1:6020/storybook [--jobs 4]
@@ -201,26 +202,165 @@ const cutCode = (page: Page) =>
     return cut.length ? `${cut.length} kod kutusunda satır kesiliyor: "${cut[0]!.textContent.trim().slice(0, 60)}"` : null;
   });
 
-/** Butonda kelime ortasından bölünmez. Yanlış örnek bilerek bozuktur, ona bakılmaz. */
-const splitWords = (page: Page) =>
-  page.evaluate(() => {
+/** Butonda kelime ortasından bölünmez. Canlı örneğe telefon eninden başlayarak bakılır: daha darını ve büyük yazıyı `audit.ts` hikâyede ölçer. Yanlış örnek bilerek bozuktur. */
+const splitWords = (page: Page, examples: boolean) =>
+  page.evaluate((skipped) => {
     const range = document.createRange();
     const split = new Set<string>();
     for (const label of document.querySelectorAll('.doc .ds-button__label')) {
-      if (label.closest('[data-side="dont"]')) continue;
+      // Ölçü almak için duran gizli kopya okunmaz.
+      if (label.closest(skipped) || !label.checkVisibility({ visibilityProperty: true })) continue;
       const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const text = walker.currentNode as Text;
-        for (const { 0: word, index } of text.data.matchAll(/[\p{L}\p{N}]+/gu)) {
+        for (const { 0: word, index } of text.data.matchAll(/[\p{L}\p{N}]{2,}/gu)) {
           range.setStart(text, index);
           range.setEnd(text, index + word.length);
-          if (new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size > 1) split.add(word);
+          if (new Set([...range.getClientRects()].filter(({ width }) => width > 0).map(({ top }) => Math.round(top))).size > 1) split.add(word);
         }
       }
     }
     return split.size ? `butonda bölünen kelime: ${[...split].join(', ')}` : null;
+  }, examples ? '[data-side="dont"]' : '.doc-live');
+/**
+ * Tek bakışta ve Parçaları çizimleri. Parça hücresinden taşmaz, yazısı kesilmez, başka yazının üstüne binmez, odak halkası bütündür.
+ * Her numara görünür ya da çizimin yana kaydığı yazar; numaranın çizgisi boşlukta bitmez. Belgenin stili canlı örneğin içine girmez.
+ */
+const drawings = (page: Page) =>
+  page.evaluate(() => {
+    interface Line { el: Element; text: string; box: DOMRect }
+    const found: string[] = [];
+    const nameOf = (el: Element) => `.${(el.getAttribute('class') ?? el.tagName.toLowerCase()).split(' ')[0]!}`;
+    const seen = (el: Element) => el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+    const clear = (color: string) => color === 'transparent' || /[,/] ?0\)$/.test(color);
+    const filled = (el: Element) => {
+      const { backgroundColor, borderTopWidth, borderTopColor, borderLeftWidth, borderLeftColor } = getComputedStyle(el);
+      return el.matches('svg, img, textarea, input') || !clear(backgroundColor) || (parseFloat(borderTopWidth) > 0 && !clear(borderTopColor)) || (parseFloat(borderLeftWidth) > 0 && !clear(borderLeftColor));
+    };
+    /** Bileşenin görünen parçaları. Belgenin kendi kutuları (`doc-…`) sayılmaz. */
+    const partsOf = (root: Element) => [...root.querySelectorAll('*:not([class^="doc-"])')].filter((el) => !el.closest('svg *, .ds-hidden') && filled(el) && seen(el));
+    /** Kaplarının kestiği yer çıkınca kalan kısım. `slides`: kalanı kaydırınca gelir. `hidden`: yalnızca ekran okuyucu içindir. */
+    const shownIn = (root: Element, el: Element, { left, right, top, bottom }: DOMRect) => {
+      let [slides, hidden] = [false, false];
+      for (let up: Element | null = el; up && up !== root.parentElement; up = up.parentElement) {
+        const { overflowX, overflowY } = getComputedStyle(up);
+        if (overflowX === 'visible' && overflowY === 'visible') continue;
+        const own = up.getBoundingClientRect();
+        if (overflowX !== 'visible') [left, right] = [Math.max(left, own.left), Math.min(right, own.right)];
+        if (overflowY !== 'visible') [top, bottom] = [Math.max(top, own.top), Math.min(bottom, own.bottom)];
+        hidden ||= own.width < 3 || own.height < 3;
+        slides ||= (/auto|scroll/.test(overflowX) && up.scrollWidth > up.clientWidth + 1) || (/auto|scroll/.test(overflowY) && up.scrollHeight > up.clientHeight + 1);
+      }
+      return { left, right, top, bottom, slides, hidden };
+    };
+    /** Görünen yazılar, satır satır. */
+    const linesOf = (root: Element) => {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const lines: Line[] = [];
+      while (walker.nextNode()) {
+        const el = walker.currentNode.parentElement!;
+        const text = walker.currentNode.textContent!.trim().slice(0, 24);
+        if (!text || el.closest('.ds-hidden, .doc-glance__probe') || !seen(el)) continue;
+        const range = document.createRange();
+        range.selectNodeContents(walker.currentNode);
+        for (const box of range.getClientRects()) if (box.width > 2 && box.height > 2 && !shownIn(root, el, box).hidden) lines.push({ el, text, box });
+      }
+      return lines;
+    };
+    /** Pencerenin (`data-close`) boyu bilerek kısadır, eni değil. */
+    const cut = (root: Element, lines: Line[]) => {
+      for (const { el, text, box } of lines) {
+        const { left, right, top, bottom, slides } = shownIn(root, el, box);
+        const across = Math.max(left - box.left, box.right - right);
+        const down = el.closest('.doc-state[data-close]') ? 0 : Math.max(top - box.top, box.bottom - bottom) - 6;
+        if (!slides && Math.max(across, down) > 2) return `${Math.round(Math.max(across, down))} px kesik yazı: ${nameOf(el)} "${text}"`;
+      }
+      return null;
+    };
+    const overlap = (root: Element, lines: Line[]) => {
+      const boxes = lines.map((line) => ({ ...line, at: shownIn(root, line.el, line.box) }));
+      for (const [index, one] of boxes.entries())
+        for (const other of boxes.slice(index + 1)) {
+          if (one.el.contains(other.el) || other.el.contains(one.el)) continue;
+          const across = Math.min(one.at.right, other.at.right) - Math.max(one.at.left, other.at.left);
+          if (across > 3 && Math.min(one.at.bottom, other.at.bottom) - Math.max(one.at.top, other.at.top) > 6) return `yazı yazının üstünde: "${one.text}" ve "${other.text}", ${Math.round(across)} px`;
+        }
+      return null;
+    };
+    const say = (where: string, detail: string | null) => detail && found.push(`${where}: ${detail}`);
+
+    for (const glance of document.querySelectorAll('.doc-glance')) {
+      const copy = glance.querySelector('.doc-glance__probe');
+      const loose = copy && [...partsOf(copy)][0];
+      if (loose) say('Tek bakışta', `ölçülen kopyadan görünen parça: ${nameOf(loose)}`);
+      say('Tek bakışta', overlap(glance, linesOf(glance)));
+      const card = glance.getBoundingClientRect();
+      const cells = [...glance.querySelectorAll('.doc-glance__table > * > tr > *')].filter((cell) => seen(cell) && !shownIn(glance, cell, cell.getBoundingClientRect()).hidden).map((cell) => {
+        const lines = linesOf(cell);
+        const parts = [...lines, ...partsOf(cell).map((el) => ({ el, box: el.getBoundingClientRect() }))].map(({ el, box }) => ({ el, ...shownIn(cell, el, box) }));
+        return { cell, lines, parts: parts.filter(({ left, right, top, bottom, hidden }) => !hidden && right - left > 1 && bottom - top > 1) };
+      });
+      for (const { cell, lines, parts } of cells) {
+        say('Tek bakışta', cut(cell, lines));
+        const out = parts.find(({ left, right, top, bottom }) => left < card.left || right > card.right || top < card.top || bottom > card.bottom);
+        if (out) say('Tek bakışta', `karttan taşan parça: ${nameOf(out.el)}`);
+        const others = cells.filter((other) => other.cell !== cell).flatMap((other) => other.parts);
+        const over = parts.find((part) => others.some((other) => Math.min(part.right, other.right) - Math.max(part.left, other.left) > 2 && Math.min(part.bottom, other.bottom) - Math.max(part.top, other.top) > 2));
+        if (over) say('Tek bakışta', `başka hücreye binen parça: ${nameOf(over.el)}`);
+        const field = [...cell.querySelectorAll<HTMLInputElement>('input:not([type=range], [type=checkbox], [type=radio]), textarea')].find((el) => el.value && seen(el) && el.scrollWidth > el.clientWidth + 1);
+        if (field) say('Tek bakışta', `alanda kesik yazı: "${field.value}", ${field.scrollWidth} yerine ${field.clientWidth} px`);
+        // Halkanın çevresinde kesen bir kenar olmaz.
+        const focused = cell.querySelector('.doc-state [data-doc-state="focused"]');
+        if (!focused || !seen(focused)) continue;
+        const ringed = [...cell.querySelectorAll('.doc-state *')].find((el) => { const { outlineStyle, outlineWidth, outlineColor } = getComputedStyle(el); return outlineStyle !== 'none' && parseFloat(outlineWidth) > 0 && !clear(outlineColor) && seen(el); });
+        if (!ringed) { say('Tek bakışta', `odak halkası görünmüyor: ${nameOf(focused)}`); continue; }
+        const { outlineWidth, outlineOffset } = getComputedStyle(ringed);
+        const by = parseFloat(outlineWidth) + parseFloat(outlineOffset);
+        const { x, y, width, height } = ringed.getBoundingClientRect();
+        const ring = new DOMRect(x - by, y - by, width + by * 2, height + by * 2);
+        const { left, right, top, bottom } = shownIn(glance, ringed.parentElement!, ring);
+        const lost = Math.max(left - ring.left, ring.right - right, top - ring.top, ring.bottom - bottom);
+        if (lost > 0.5) say('Tek bakışta', `odak halkası ${Math.round(lost)} px kesik: ${nameOf(ringed)}`);
+      }
+    }
+
+    for (const anatomy of document.querySelectorAll('.doc-anatomy')) {
+      const [stage, scroller] = [anatomy.querySelector('.doc-anatomy__stage')!, anatomy.querySelector('.doc-anatomy__scroll')!];
+      const live = stage.querySelector('.doc-live');
+      // Telefonun içi başka bir sayfadır, numaraları orada ölçülür.
+      if (!live) continue;
+      const lines = linesOf(live);
+      say('Parçaları', cut(stage, lines));
+      say('Parçaları', overlap(stage, lines));
+      const numbers = [...stage.querySelectorAll('.doc-anatomy__number')];
+      const listed = anatomy.querySelectorAll('.doc-anatomy__item').length;
+      if (numbers.length !== listed) say('Parçaları', `listede ${listed} numara var, çizimde ${numbers.length}`);
+      const [view, box] = [scroller.getBoundingClientRect(), stage.getBoundingClientRect()];
+      const hint = scroller.scrollWidth > scroller.clientWidth + 1 && !!anatomy.querySelector('.doc-anatomy__hint');
+      const far = numbers.filter((number) => { const at = number.getBoundingClientRect(); return at.top < box.top - 1 || at.bottom > box.bottom + 1 || at.left < box.left - 1 || at.right > box.right + 1 || (!hint && (at.left < view.left - 1 || at.right > view.right + 1)); });
+      if (far.length) say('Parçaları', `görünmeyen numara: ${far.map(({ textContent }) => textContent).join(', ')}`);
+      const frames = [...stage.querySelectorAll('.doc-anatomy__part[data-group]')].map((el) => el.getBoundingClientRect());
+      const drawn = [...lines.map(({ box: own }) => own), ...partsOf(live).map((el) => el.getBoundingClientRect())];
+      for (const [index, line] of stage.querySelectorAll('.doc-anatomy__lines path:not([data-halo])').entries()) {
+        const [x = 0, y = 0] = (line.getAttribute('d')!.split('L')[1] ?? '').split(' ').map(Number);
+        const end = { x: box.left + stage.clientLeft + x, y: box.top + stage.clientTop + y };
+        const gap = (own: DOMRect) => Math.hypot(Math.max(own.left - end.x, 0, end.x - own.right), Math.max(own.top - end.y, 0, end.y - own.bottom));
+        const left = Math.min(...frames.map(gap), ...drawn.map(gap));
+        if (left > 8) say('Parçaları', `${numbers[index]?.textContent} numaranın çizgisi boşlukta bitiyor, parçaya ${Math.round(left)} px kala`);
+      }
+    }
+
+    const leaks = (group: { cssRules: CSSRuleList }): string[] =>
+      [...group.cssRules].flatMap((rule) => {
+        const inner = 'cssRules' in rule ? leaks(rule as CSSGroupingRule) : [];
+        if (!(rule instanceof CSSStyleRule) || !rule.selectorText.includes('.doc-') || /\.doc-live|\[data-doc-|\[data-measuring/.test(rule.selectorText)) return inner;
+        return document.querySelector(`.doc-live :is(${rule.selectorText})`) ? [rule.selectorText, ...inner] : inner;
+      });
+    for (const selector of new Set([...document.styleSheets].flatMap(leaks))) found.push(`belgenin stili örneğin içine giriyor: ${selector.slice(0, 120)}`);
+    return [...new Set(found)];
   });
-const fits = async (page: Page) => [await overflow(page), await cutCode(page), await splitWords(page)];
+
+const fits = async (page: Page, examples: boolean) => [await overflow(page), await cutCode(page), await splitWords(page, examples)];
 
 /** Sayfanın yapışkan çubuğu her örneğin üstünde kalır: örneklerin başı, ortası ve sonu çubuğun altından geçirilir. */
 const underBar = (page: Page) =>
@@ -307,8 +447,14 @@ await Promise.all(
           await page.evaluate((percent) => { document.documentElement.style.fontSize = `${percent}%`; }, scale);
           await page.waitForTimeout(120);
           // Canlı örnekler kabını ölçüp yerleşir: sorun görülürse bir kez daha bakılır.
-          if ((await fits(page)).some(Boolean)) await page.waitForTimeout(500);
-          for (const found of await fits(page)) add(`${size}${scale === 200 ? ', yazı %200' : ''}`, found);
+          const examples = size >= 390 && scale === 100;
+          if ((await fits(page, examples)).some(Boolean)) await page.waitForTimeout(500);
+          for (const found of await fits(page, examples)) add(`${size}${scale === 200 ? ', yazı %200' : ''}`, found);
+          if (scale === 100) {
+            // Çizim yeni enini birkaç denemede bulur.
+            for (let looked = 0; looked < 6 && (await drawings(page)).length; looked++) await page.waitForTimeout(500);
+            for (const found of await drawings(page)) add(String(size), found);
+          }
           if (scale === 100 && (size === 390 || size === 1280)) add(String(size), await underBar(page));
         }
         await page.evaluate(() => {

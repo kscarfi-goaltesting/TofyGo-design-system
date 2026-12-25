@@ -85,6 +85,13 @@
   }
 }
 
+/* Görünmezken durduğu yerde söner. */
+@keyframes ds-leave {
+  from {
+    opacity: 1;
+  }
+}
+
 @keyframes ds-rise {
   from {
     transform: var(--_from, translateY(var(--ds-offset-enter)));

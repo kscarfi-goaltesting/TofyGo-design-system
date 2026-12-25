@@ -6,6 +6,7 @@
 .doc-trace__veil {
   position: absolute;
   inset: 0;
+  isolation: isolate;
   overflow: clip;
   cursor: crosshair;
 }

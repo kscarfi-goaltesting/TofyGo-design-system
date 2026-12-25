@@ -30,8 +30,8 @@ const strong = 8.2;
 const long = (names: string[]) => Math.ceil(Math.max(0, ...names.map((name) => name.length)) * letter);
 /** Boy tablosunda satır adının sütunu. */
 const sizeName = 96;
-/** Bir ölçünün sütunu, başlığından ve token adının en uzun parçasından dar olmaz: ad yalnızca noktalarından bölünür. */
-const measureOf = ({ label, token }: SizeTable['columns'][number]) => Math.max(88, Math.ceil(label.length * strong), long(token.split(/(?<=\.)/)));
+/** Bir ölçünün sütunu, başlığından ve token adının en uzun parçasından dar olmaz: ad yalnızca noktalarından bölünür, sondaki yıldız tek başına alt satıra inmez. */
+const measureOf = ({ label, token }: SizeTable['columns'][number]) => Math.max(88, Math.ceil(label.length * strong), long(token.split(/(?<=\.)(?!\*)/)));
 /** Satırda duran boy örneğinin en yüksek hâli. */
 const sampled = 96;
 
@@ -230,7 +230,7 @@ function Sizes({ name, table, audiences, audience, story, cell, room, shapes, li
           ))}
         </fieldset>
       )}
-      <table className="doc-glance__table doc-glance__sizes" data-flat={flat || undefined} data-beside={beside || undefined} style={{ '--_across': samples.length || 1, '--_measures': measures.map((width) => `minmax(${width}px, 1fr)`).join(' '), '--_cell': `${cell}px` } as React.CSSProperties}>
+      <table className="doc-glance__table doc-glance__sizes" data-flat={flat || undefined} data-beside={beside || undefined} style={{ '--_across': samples.length || 1, '--_flat': [...samples.map(() => cell), ...measures].map((width) => `minmax(${width}px, 1fr)`).join(' ') } as React.CSSProperties}>
         <caption className="ds-hidden">{name} boyları</caption>
         <thead>
           <tr className="doc-glance__head">
@@ -241,7 +241,7 @@ function Sizes({ name, table, audiences, audience, story, cell, room, shapes, li
               </th>
             ))}
             {table.columns.map(({ label, token }) => (
-              <th key={label} scope="col" className="doc-glance__measure">
+              <th key={label} scope="col" className="doc-glance__measure" data-any={token.endsWith('.*') || undefined}>
                 {label}
                 <Dotted id={token} />
               </th>

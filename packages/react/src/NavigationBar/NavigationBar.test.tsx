@@ -41,12 +41,14 @@ describe('NavigationBar', () => {
     );
     const { getByTestId, getByRole, update } = await render(page());
     const scroller = getByTestId('scroller').element();
+    // Doğrudan basılır: Safari'yi süren araç, yapışkan öğeye basmadan önce kutuyu kendisi kaydırıyor.
+    const press = (role: 'button' | 'link') => (getByRole(role, { name: 'Games' }).element() as HTMLElement).click();
     scroller.scrollTop = 200;
-    await userEvent.click(getByRole('button', { name: 'Games' }));
+    press('button');
     expect(scroller.scrollTop).toBe(0);
     await update(page('#games'));
     scroller.scrollTop = 200;
-    await userEvent.click(getByRole('link', { name: 'Games' }));
+    press('link');
     expect(scroller.scrollTop).toBe(200);
   });
 

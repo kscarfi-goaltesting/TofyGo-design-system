@@ -144,6 +144,17 @@ describe('Surface', () => {
     expect(container.querySelector('.ds-surface__emblem svg') !== null).toBe(emblemShape.own);
   });
 
+  it.skipIf(!isDrawnCity('london')).each([[600, 800, 506.88], [834, 844, 534.76], [1024, 768, 737.28], [390, 844, 480]])('şehir penceresi ekrana göre büyür, dik ekranda alt yarıda kalır (%i × %i)', async (width, height, size) => {
+    const { container } = await render(
+      <div style={{ display: 'grid', inlineSize: width, blockSize: height }}>
+        <Surface fill emblem="bottom-right" city="london">
+          We were here!
+        </Surface>
+      </div>,
+    );
+    expect(Number.parseFloat(getComputedStyle(container.querySelector('.ds-emblem-window')!).inlineSize)).toBeCloseTo(size, 0);
+  });
+
   it('aynı tonun içindeki kart çizilmez: girintisi, köşesi ve izi kalkar', async () => {
     const { getByTestId } = await render(
       <Surface tone="record" padding="none">

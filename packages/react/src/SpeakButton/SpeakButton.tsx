@@ -66,7 +66,7 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
               className="ds-speak-button__face"
               data-last={shown === last || undefined}
               onAnimationEnd={({ animationName }) => {
-                if (animationName === 'ds-speak-button-leave') setShown({ now: face });
+                if (animationName === 'ds-leave') setShown({ now: face });
               }}
             >
               {shown === 'wait' ? (

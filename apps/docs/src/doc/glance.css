@@ -72,13 +72,14 @@
   gap: var(--ds-space-md) var(--ds-space-sm);
 }
 
-/* Dar kartta hücreler yaklaşır, satırın adı örneğine yapışır. */
+/* Dar kartta hücreler yaklaşır, satırın adı örneğine yapışır. Çeşitlerin arası açık kalır: odak halkası ve köşeden taşan işaret üsttekine binmez. */
 @container glance not (min-width: token(breakpoint.md)) {
-  .doc-glance__table {
+  .doc-glance__table,
+  .doc-glance__table > :is(thead, tbody) {
     gap: var(--ds-space-sm) var(--ds-space-xs);
   }
 
-  .doc-glance__table > :is(thead, tbody),
+  .doc-glance__sizes > :is(thead, tbody),
   .doc-glance__table > :where(thead, tbody) > tr {
     gap: var(--ds-space-xs);
   }
@@ -252,7 +253,7 @@
 }
 
 .doc-glance__sizes[data-flat] {
-  grid-template-columns: 6rem repeat(var(--_across), minmax(var(--_cell), 1fr)) var(--_measures); /* token-dışı: ad sütunu, `glance.tsx` ile aynı */
+  grid-template-columns: 6rem var(--_flat); /* token-dışı: ad sütunu, `glance.tsx` ile aynı */
 }
 
 .doc-glance__sizes[data-flat] .doc-glance__head {
@@ -261,6 +262,10 @@
 
 .doc-glance__sizes[data-flat] .doc-glance__head > :is(:first-child, .doc-glance__measure) {
   text-align: start;
+}
+
+.doc-glance__measure[data-any] .doc-dotted > wbr:has(+ :last-child) {
+  display: none;
 }
 
 .doc-glance__sizes .doc-glance__head .doc-dotted {

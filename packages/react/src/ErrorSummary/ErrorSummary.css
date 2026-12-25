@@ -13,22 +13,10 @@
   background-color: var(--ds-fill-danger-subtle);
   color: var(--ds-text-on-danger-subtle);
   scroll-margin-block: var(--ds-space-md);
-  /* stylelint-disable-next-line ds/motion-properties -- Son satır düzelince kutu kırmızıdan yeşile bir anda atlamasın. Yer değiştirmez, yalnızca boyanır. */
-  transition:
-    background-color var(--ds-motion-state),
-    border-color var(--ds-motion-state),
-    color var(--ds-motion-state);
   animation:
     ds-rise var(--ds-motion-open) var(--ds-delay-answer) backwards,
     ds-fade var(--ds-motion-fade) var(--ds-delay-answer) backwards;
   --_from: translateY(calc(-1 * var(--ds-offset-enter)));
-}
-
-/* Hepsi düzelince kutu yerinde kalır, rengi döner. Form kabul edilince kalkar. */
-.ds-error-summary:where([data-done]) {
-  border-color: var(--ds-border-correct);
-  background-color: var(--ds-fill-correct-subtle);
-  color: var(--ds-text-on-correct-subtle);
 }
 
 /* Formda alanlar kadar geniştir: kenarı onlarınkiyle aynı çizgidedir. */
@@ -76,17 +64,24 @@
   color: inherit;
   text-align: start;
   font: var(--ds-type-helper);
-  /* stylelint-disable-next-line ds/motion-properties -- Düzelen satır yerinde yeşile döner. Yer değiştirmez, yalnızca boyanır. */
-  transition:
-    background-color var(--ds-motion-state),
-    color var(--ds-motion-state);
   --_pressed: var(--ds-error-summary-pressed);
   /* Satırın köşesi kutununkiyle eş merkezlidir. */
   --_radius: max(0px, var(--ds-error-summary-radius) - var(--ds-error-summary-padding) + var(--ds-error-summary-bleed));
 }
 
-/* Düzelen satır yerinde ve aynı boyda kalır: yazılan alan hiç kımıldamaz. */
+/* Düzelen satır yerinde ve aynı boyda kalır, yeşile döner: yazılan alan hiç kımıldamaz. Hepsi düzelince kutunun kendisi de döner. */
+.ds-error-summary,
+.ds-error-summary__row {
+  /* stylelint-disable-next-line ds/motion-properties -- Kırmızıdan yeşile bir anda atlamasın. Yer değiştirmez, yalnızca boyanır. */
+  transition:
+    background-color var(--ds-motion-state),
+    border-color var(--ds-motion-state),
+    color var(--ds-motion-state);
+}
+
+.ds-error-summary:where([data-done]),
 .ds-error-summary__row:where([data-fixed]) {
+  border-color: var(--ds-border-correct);
   background-color: var(--ds-fill-correct-subtle);
   color: var(--ds-text-on-correct-subtle);
 }

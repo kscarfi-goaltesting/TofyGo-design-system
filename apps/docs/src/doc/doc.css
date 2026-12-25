@@ -789,13 +789,18 @@
 
 .doc-snippet__head {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--ds-space-xs);
   align-items: center;
   justify-content: space-between;
   font: var(--ds-type-label);
 }
 
-/* Yanındaki uzun başlık alta iner, "Kopyala" ortasından bölünmez. */
+/* Başlık önce kendi içinde alta iner. En uzun kelimesi de sığmazsa "Kopyala" altına geçer, ortasından bölünmez. */
+.doc-snippet__head > :first-child {
+  flex: 1 1 min-content;
+}
+
 .doc-copy {
   flex: none;
 }
@@ -1867,12 +1872,21 @@
     max(var(--_width), 100% - var(--_right) - var(--_out))
     max(var(--_width), 100% - var(--_bottom) - var(--_out))
     max(var(--_width), var(--_left) - var(--_out));
-  border: var(--_width) solid var(--ds-border-focus);
   border-radius: calc(var(--ds-radius-control-xs) / 2);
   outline: var(--_width) solid var(--ds-surface-raised);
 }
 
-.doc-ring[data-dashed] {
+/* Yan yana duran iki çerçevede birinin açık kenarı ötekinin çizgisini silmez: çizgiler hep üsttedir. */
+.doc-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: var(--_width) solid var(--ds-border-focus);
+  border-radius: inherit;
+}
+
+.doc-ring[data-dashed]::after {
   border-style: dashed;
 }
 

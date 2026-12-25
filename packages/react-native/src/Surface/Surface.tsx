@@ -62,6 +62,8 @@ export function Surface({ children, tone = 'page', emblem = 'none', city, paddin
   // Markanın amblemi yoksa köşeye iz basılmaz; şehir penceresi yine açılır.
   const hasEmblem = emblem !== 'none' && !plain && (city !== undefined || emblemShape.own);
   const radius = rounded && !plain ? outerTokens.surface.radius : 0;
+  // Dik ekranda pencereler alt yarıda kalır, ortada duran şıkların altına girmez.
+  const side = Math.min(box.width, box.height, city && box.height > box.width ? box.height * 0.66 : Infinity);
   return (
     <View
       ref={ref}
@@ -75,7 +77,7 @@ export function Surface({ children, tone = 'page', emblem = 'none', city, paddin
     >
       {hasEmblem && box.width > 0 && (
         <View style={[StyleSheet.absoluteFill, styles.clip, { borderRadius: radius }]} aria-hidden>
-          <Print corner={emblem} city={city} side={Math.min(box.width, box.height)} tilt={outerTokens.tilt.emblem} color={colors.emblem} base={tone === 'page' ? outerTokens.tone.calm.emblem : colors.emblem} least={outerTokens.cityWindow.width.lg} />
+          <Print corner={emblem} city={city} side={side} tilt={outerTokens.tilt.emblem} color={colors.emblem} base={tone === 'page' ? outerTokens.tone.calm.emblem : colors.emblem} least={outerTokens.cityWindow.width.lg} />
         </View>
       )}
       <AppContext value={inner}>
