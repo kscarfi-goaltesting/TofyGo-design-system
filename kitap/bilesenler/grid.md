@@ -285,10 +285,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `grid.item.xs` | 128 px |  |
-| `grid.item.sm` | 160 px |  |
-| `grid.item.md` | 240 px |  |
-| `grid.item.lg` | 320 px |  |
+| `grid.item.xs` | 128 px | `ref.size.128` |
+| `grid.item.sm` | 160 px | `ref.size.160` |
+| `grid.item.md` | 240 px | `ref.size.240` |
+| `grid.item.lg` | 320 px | `ref.size.320` |
 
 </details>
 

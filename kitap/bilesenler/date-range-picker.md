@@ -574,16 +574,16 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `calendar.day.md` | 48 px | `size.control.md` |
-| `calendar.inset` | 2 px |  |
+| `calendar.inset` | 2 px | `ref.size.2` |
 | `calendar.section-gap` | 16 px | `space.sm` |
 | `calendar.text.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `calendar.today` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `date-range-picker.band` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `date-range-picker.end-width` | 4.7 |  |
 | `date-range-picker.gap` | 24 px | `space.md` |
-| `date-range-picker.max-width` | 400 px |  |
+| `date-range-picker.max-width` | 400 px | `ref.size.400` |
 | `date-range-picker.panel-padding` | 16 px | `space.sm` |
-| `date-range-picker.presets-width` | 160 px |  |
+| `date-range-picker.presets-width` | 160 px | `ref.size.160` |
 | `field.type.sm` | Atkinson Hyperlegible Next 400, 16/1.2 | `type.field.sm` |
 | `overlay.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.overlay` |
 

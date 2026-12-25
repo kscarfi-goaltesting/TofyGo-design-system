@@ -355,8 +355,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `spinner.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `spinner.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `spinner.size.sm` | 24 px | `size.icon.sm` |
-| `spinner.size.md` | 48 px |  |
-| `spinner.size.lg` | 96 px |  |
+| `spinner.size.md` | 48 px | `ref.size.48` |
+| `spinner.size.lg` | 96 px | `ref.size.96` |
 
 </details>
 

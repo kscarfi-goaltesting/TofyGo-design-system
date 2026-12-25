@@ -169,7 +169,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | Sığmayınca önce ikonlar gider, sonra yan boşluk 12 px’e iner. Yine sığmayan parça alt satıra geçer. |
+| **Dar kap** | Sığmayınca önce ikonlar gider. Sonra parçalar kabın enini bölüşür, yan boşluk en çok 12 px’e iner. Yine sığmayan parça alt satıra geçer. |
 | **Bütün genişlik** | `fullWidth` ile parçalar eşitlenir. Yazısı sığmayan parça kendi yazısı kadar yer alır. |
 | **Başlangıç** | Seçim hiç boş kalmaz. Değer verilmezse açık olan ilk seçenek seçilidir. |
 | **Boylar** | Beş boyun hepsi Button ile aynı yüksekliktedir. `xs` yalnızca yetişkin ekranındadır. |
@@ -268,6 +268,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Ok tuşları</kbd> | Komşu parçayı seçer, kapalı olanı atlar. |
 
 - Web’de gerçek radyo düğmeleridir, formla birlikte gönderilir.
+- Native’de ok tuşu yoktur: okuyucu parçaları sırayla gezer, çift dokununca seçer.
 - Kapalı parça ince yazıyla da ayrılır.
 
 ## Kod

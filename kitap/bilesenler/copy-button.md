@@ -420,7 +420,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `copy-button.message` | 120 px |  |
+| `copy-button.message` | 120 px | `ref.size.120` |
 | `copy-button.selection.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `copy-button.selection.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `copy-button.value.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |

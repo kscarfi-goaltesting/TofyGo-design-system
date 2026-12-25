@@ -409,10 +409,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `skill-progress.dash.sm` | 2 px |  |
-| `skill-progress.dash.md` | 3 px |  |
-| `skill-progress.dash.lg` | 4 px |  |
-| `skill-progress.dash.xl` | 8 px |  |
+| `skill-progress.dash.sm` | 2 px | `ref.size.2` |
+| `skill-progress.dash.md` | 3 px | `ref.size.3` |
+| `skill-progress.dash.lg` | 4 px | `ref.size.4` |
+| `skill-progress.dash.xl` | 8 px | `ref.size.8` |
 | `skill-progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `skill-progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `skill-progress.gap` | 16 px | `space.sm` |
@@ -423,10 +423,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `skill-progress.line.xl` | 3 px | `line-width.selected` |
 | `skill-progress.names-gap` | 12 px | `inner.md` |
 | `skill-progress.next` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
-| `skill-progress.size.sm` | 48 px |  |
-| `skill-progress.size.md` | 96 px |  |
-| `skill-progress.size.lg` | 160 px |  |
-| `skill-progress.size.xl` | 280 px |  |
+| `skill-progress.size.sm` | 48 px | `ref.size.48` |
+| `skill-progress.size.md` | 96 px | `ref.size.96` |
+| `skill-progress.size.lg` | 160 px | `ref.size.160` |
+| `skill-progress.size.xl` | 280 px | `ref.size.280` |
 
 </details>
 

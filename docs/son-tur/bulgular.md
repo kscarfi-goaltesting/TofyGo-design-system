@@ -131,7 +131,7 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 114 | Kayan alanlar, native önizleme | Klavye odağında tarayıcının siyah halkası çıkıyordu | `scroll-area--rows`, Tab | düzeltildi, ortak halka: `internal/focus-ring.tsx` |
 | 115 | `JourneyMap`, yüksek karşıtlık | Gidilen yol ile kalan yol aynı görünüyordu | Zorunlu renk kipi | düzeltildi, iki ayrı sistem rengi |
 | 116 | `SegmentedControl`, native | Sayfa açılırken ya da telefon dönerken kap bir an dar durursa ölçülen yazı hep dar kalıyordu, "Mon" ve "Easy" ortadan bölünüyordu | `segmented-control--overview`, 360 px, yazı %200 | düzeltildi, yazılar görünmeyen ve eni sınırsız bir cetvelde ölçülür: `internal/room.tsx`, `useRuler` |
-| 117 | Küçülen başlık ve cümleler, native | Dar yerde küçülen yazı, kap genişleyince eski boyuna dönmüyordu | 390 pikselden 840 piksele geniş | düzeltildi, `internal/whole-words.ts` testleri |
+| 117 | Küçülen başlık ve cümleler, native | Dar yerde küçülen yazı, kap genişleyince eski boyuna dönmüyordu | 390 pikselden 840 piksele geniş | düzeltildi, `Heading.test.tsx` |
 | 118 | Uyarı, ipucu ve liste satırı, native | İki satırlık cümlenin ikonu cümlenin ortasına iniyordu | `alert--in-card`, 390 px | düzeltildi, ikon ilk satırda durur: `internal/line-box.tsx` |
 | 119 | `AudioPlayer` | %200 yazıda "10" sayısı atlama butonunun kenarına değiyordu | `audio-player--overview`, yazı %200 | düzeltildi, buton yazıyla büyür: `player.jump.padding` |
 | 120 | Şehir sahneleri | İstanbul ve Londra çizimlerinin en alt satırı ile en sağ sütunu başka renkteydi, kenarda ince bir çizgi görünüyordu | `city-window--overview`, 2 kat yakın | düzeltildi, kaynak çizim kırpılır: `brands/tofygo/tools/art/kit.ts` |
@@ -147,5 +147,6 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 130 | `SegmentedControl`, Pırpır | 390 pikselde en büyük boy bir küçüğünden kısaydı, yazıları sıkışıktı | `segmented-control--overview`, 390 px, Pırpır | düzeltildi, sıkışan dizi kabın enini doldurur: `SegmentedControl.test.tsx` |
 | 131 | `WordCard`, web | "Dinle"ye basınca kart da 2 piksel iniyor, seçilmiş gibi duruyordu | `word-card--overview`, Dinle butonuna bas | düzeltildi, yalnızca buton iner: `WordCard.test.tsx` |
 | 132 | `FeedbackBar`, `SpellRow`, azaltılmış hareket | "Henüz değil" sesi işaretten 101 ms sonra geliyordu | `motion: reduce`, yanlış cevap | düzeltildi, ses işaretle aynı anda başlar: iki platformda `FeedbackBar.test.tsx`, `SpellRow.test.tsx` |
+| 133 | `Alert`, `Banner`, `Toast`, `HintButton`, native | Pencere bir an daralınca buton yazısı yarı boyda kalıyordu. Telefon yan dönünce alta inmiş balon yerine çıkmıyordu | `toast--overview`, yazı %200; telefonu döndürmek | düzeltildi, `Heading.test.tsx` ve `internal/word-width.test.tsx` |
 
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.

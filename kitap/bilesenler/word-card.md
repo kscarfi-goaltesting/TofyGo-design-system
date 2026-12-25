@@ -420,8 +420,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `word-card.gap` | 16 px | `space.sm` |
-| `word-card.max-width.md` | 240 px |  |
-| `word-card.max-width.lg` | 400 px |  |
+| `word-card.max-width.md` | 240 px | `ref.size.240` |
+| `word-card.max-width.lg` | 400 px | `ref.size.400` |
 | `word-card.padding.md` | 20 px | `inner.xl` |
 | `word-card.padding.lg` | 32 px | `space.lg` |
 | `word-card.radius` | 24 px | `radius.card` |

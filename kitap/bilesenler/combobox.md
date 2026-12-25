@@ -425,6 +425,7 @@ export default function Panel() {
 
 - Yazarken imleç alandan ayrılmaz; gezilen satır yine okunur.
 - Liste açıkken dışarı dokunmak yalnızca listeyi kapatır, alttaki butona basmaz.
+- Native’de ok tuşu yoktur: okuyucu satırları sırayla gezer, panel kapatma butonuyla da kapanır.
 
 ## Kod
 

@@ -466,8 +466,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `dialog.width.sm` | 400 px |  |
-| `number-pad.max-width.md` | 280 px |  |
+| `dialog.width.sm` | 400 px | `ref.size.400` |
+| `number-pad.max-width.md` | 280 px | `ref.size.280` |
 | `parent-gate.gap` | 16 px | `space.sm` |
 | `parent-gate.note` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `parent-gate.note-gap` | 8 px | `space.xs` |

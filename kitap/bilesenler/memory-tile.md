@@ -453,10 +453,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `memory-tile.back.emblem` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
 | `memory-tile.back.fill` | açık `#b596e9`, koyu `#4a3175` | `tone.welcome.surface` |
 | `memory-tile.back.pressed` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
-| `memory-tile.height.md` | 128 px |  |
-| `memory-tile.height.lg` | 192 px |  |
-| `memory-tile.max-width.md` | 200 px |  |
-| `memory-tile.max-width.lg` | 240 px |  |
+| `memory-tile.height.md` | 128 px | `ref.size.128` |
+| `memory-tile.height.lg` | 192 px | `ref.size.192` |
+| `memory-tile.max-width.md` | 200 px | `ref.size.200` |
+| `memory-tile.max-width.lg` | 240 px | `ref.size.240` |
 | `memory-tile.padding.md` | 12 px | `inner.md` |
 | `memory-tile.padding.lg` | 16 px | `space.sm` |
 | `memory-tile.radius.md` | 16 px | `radius.inner` |

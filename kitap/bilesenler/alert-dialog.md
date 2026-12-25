@@ -434,7 +434,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `alert-dialog.gap` | 8 px | `inner.sm` |
-| `alert-dialog.width` | 400 px |  |
+| `alert-dialog.width` | 400 px | `ref.size.400` |
 | `overlay.gap` | 16 px | `space.sm` |
 
 </details>

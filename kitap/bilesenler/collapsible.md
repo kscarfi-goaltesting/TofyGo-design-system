@@ -161,7 +161,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Arama** | Kapalı yazı tarayıcının sayfada aramasıyla bulunur ve kendiliğinden açılır. |
 | **Native** | Kapalı içerik hiç çizilmez. Yeniden açılınca baştan kurulur; içindeki girişin değeri ekranda tutulur. |
 | **Dar kap** | Kabını doldurur. Butonun yazısı alt satıra iner, ok yerinde kalır. |
-| **Uzun metin** | İçerik ne kadar uzunsa o kadar açılır, sayfa birlikte uzar. |
+| **Uzun metin** | İçerik ne kadar uzunsa o kadar açılır, sayfa birlikte uzar. Butonun kelimesi bölünmez, sığana kadar küçülür. |
 | **Boş hâl** | Yoktur: devamı olmayan içeriğe buton konmaz. |
 | **Hata hâli** | Kendi hata hâli yoktur. Gelemeyen içeriğin yerine içine `Alert` konur. |
 
@@ -355,7 +355,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `space.xs`
+Doğrudan okuduğu anlamsal değerler: `size.icon.sm` `space.xs`
 
 ## Yakın bileşenler
 

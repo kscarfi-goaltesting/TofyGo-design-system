@@ -429,9 +429,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `table.caption` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `table.card-gap` | 8 px | `space.xs` |
-| `table.cell-block.xs` | 4 px |  |
-| `table.cell-block.sm` | 8 px |  |
-| `table.cell-block.md` | 12 px |  |
+| `table.cell-block.xs` | 4 px | `ref.size.4` |
+| `table.cell-block.sm` | 8 px | `ref.size.8` |
+| `table.cell-block.md` | 12 px | `ref.size.12` |
 | `table.cell-gap` | 16 px | `space.sm` |
 | `table.divider` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `table.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
@@ -441,15 +441,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `table.padding` | 16 px | `space.sm` |
 | `table.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `table.radius` | 24 px | `radius.card` |
-| `table.row.xs` | 40 px |  |
-| `table.row.sm` | 48 px |  |
-| `table.row.md` | 56 px |  |
+| `table.row.xs` | 40 px | `ref.size.40` |
+| `table.row.sm` | 48 px | `ref.size.48` |
+| `table.row.md` | 56 px | `ref.size.56` |
 | `table.select` | 48 px | `size.touch` |
 | `table.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `table.selected-border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `table.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `table.sort-gap` | 4 px | `inner.xs` |
-| `table.sort-pad` | 8 px |  |
+| `table.sort-pad` | 8 px | `ref.size.8` |
 | `table.sort-radius` | 12 px | `radius.control.xs` |
 | `table.sorted` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
 | `table.strong.xs` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |

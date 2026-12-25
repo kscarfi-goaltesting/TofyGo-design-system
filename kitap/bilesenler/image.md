@@ -320,7 +320,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `image.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `image.gap` | 8 px | `space.xs` |
-| `image.icon-from` | 120 px |  |
+| `image.icon-from` | 120 px | `ref.size.120` |
 | `image.padding` | 16 px | `space.sm` |
 | `image.radius.card` | 24 px | `radius.card` |
 | `image.radius.inner` | 16 px | `radius.inner` |

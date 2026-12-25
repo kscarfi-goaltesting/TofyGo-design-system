@@ -178,7 +178,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | Yatay çizgi kabın genişliği kadardır, taşmaz. |
+| **Dar kap** | Yatay çizgi kabın genişliği kadardır, taşmaz. Dikey çizginin iki yanına kısa değer konur: dizi alt satıra inmez. |
 | **Uzun metin** | Dikey çizgi dizinin yüksekliğini alır. Yazı iki satıra inince birlikte uzar. |
 | **Yönü değişen dizi** | `Stack` geniş kapta yan yana geçse de çizgi dönmez. Böyle bir dizide yalnızca boşluk kullan. |
 | **Koyu yüzey** | Rengi durduğu yüzeyin temasına uyar, ayrıca renk verilmez. |
@@ -301,7 +301,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `divider.fill` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `divider.radius` | 9999 px | `radius.full` |
+| `divider.radius` | 9999 px | `radius.bar` |
 | `divider.thickness` | 2 px | `line-width.divider` |
 
 </details>

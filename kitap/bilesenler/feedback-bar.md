@@ -367,16 +367,16 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `character-stage.size.md` | 160 px |  |
+| `character-stage.size.md` | 160 px | `ref.size.160` |
 | `feedback-bar.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `feedback-bar.character.rise` | 56 px |  |
+| `feedback-bar.character.rise` | 56 px | `ref.size.56` |
 | `feedback-bar.character.room` | 56 px | `size.control.lg` |
 | `feedback-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `feedback-bar.gap` | 16 px | `space.sm` |
 | `feedback-bar.padding` | 24 px | `space.md` |
 | `feedback-bar.padding-short` | 16 px | `space.sm` |
 | `feedback-bar.radius` | 24 px | `radius.card` |
-| `feedback-bar.text-width` | 160 px |  |
+| `feedback-bar.text-width` | 160 px | `ref.size.160` |
 
 </details>
 

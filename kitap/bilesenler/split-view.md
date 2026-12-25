@@ -410,8 +410,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `split-view.back-gap` | 16 px | `space.sm` |
 | `split-view.gap` | 24 px | `space.md` |
-| `split-view.list.sm` | 280 px |  |
-| `split-view.list.md` | 360 px |  |
+| `split-view.list.sm` | 280 px | `ref.size.280` |
+| `split-view.list.md` | 360 px | `ref.size.360` |
 
 </details>
 

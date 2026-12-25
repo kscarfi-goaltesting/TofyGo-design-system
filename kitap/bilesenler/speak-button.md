@@ -464,10 +464,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `speak-button.ring` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `speak-button.ring-full` | 1.4 |  |
 | `speak-button.ring-rest` | 1.12 |  |
-| `speak-button.size.lg` | 96 px |  |
-| `speak-button.size.xl` | 120 px |  |
+| `speak-button.size.lg` | 96 px | `ref.size.96` |
+| `speak-button.size.xl` | 120 px | `ref.size.120` |
 | `speak-button.text-gap` | 4 px | `inner.xs` |
-| `speak-button.width` | 320 px |  |
+| `speak-button.width` | 320 px | `ref.size.320` |
 
 </details>
 

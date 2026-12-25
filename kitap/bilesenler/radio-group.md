@@ -168,6 +168,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Dokunma** | Satırın tamamı basılır ve en az 48 px yüksektir. |
 | **Boş hâl** | `value={null}` hiçbirini seçmez. Seçildikten sonra kişi boşaltamaz. |
+| **Salt okunur** | Seçim görünür ve okunur, dokunuş değiştirmez. |
 | **Dar kap** | Yatay dizi sığarsa tek satırdır, sığmazsa hepsi alt alta iner. Bir satırda iki, altında bir seçenek kalmaz. |
 | **Uzun metin** | Alt satıra iner. Yuvarlak ilk satırın hizasında kalır. |
 | **Hata hâli** | `message` grubun altına gelir. `not-yet` ve `danger` seçimin tamamını çerçeveler, `correct` yalnızca seçileni yeşile boyar. Seçim silinmez. |
@@ -178,6 +179,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Seçilince** | Yuvarlak dolar, nokta küçükten büyüğe gelip oturur. | `motion.state` `motion.check` |
 | **Basınca** | Satır 2 px iner. | `motion.press-in` `motion.press-out` |
+| **Sonuç gelince** | Cümle seçeneklerin altından iner ve belirir. Düzelince geldiği yere döner. | `motion.place` `motion.fade` |
 
 {% tabs %}
 
@@ -208,6 +210,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
   transform: translateY(var(--tg-offset-press));
   transition: transform var(--tg-motion-press-in);
 }
+
+/* Sonuç gelince */
+.radio-group__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
 ```
 {% endcode %}
 
@@ -218,7 +227,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, settleFrom, transition, useTokens } from '@tofygo/react-native';
+import { animate, fade, settleFrom, transition, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -239,6 +248,9 @@ const t = useTokens(); // bileşenin içinde
     transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
   ]}
 />
+
+// Sonuç gelince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
 ```
 {% endcode %}
 
@@ -269,6 +281,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Boşluk</kbd> | Üzerinde durulan seçeneği seçer. |
 
 - Seçili olan renkle değil, içindeki noktayla ayrılır.
+- Native’de ok tuşu yoktur: okuyucu seçenekleri sırayla gezer, çift dokununca seçer.
 - iOS grubun adını söylemez. Orada soru ayrı bir yazı olarak okunur.
 
 ## Kod

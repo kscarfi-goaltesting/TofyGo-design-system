@@ -468,8 +468,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `popover.padding` | 20 px | `inner.xl` |
-| `popover.width.sm` | 280 px |  |
-| `popover.width.md` | 360 px |  |
+| `popover.width.sm` | 280 px | `ref.size.280` |
+| `popover.width.md` | 360 px | `ref.size.360` |
 
 </details>
 

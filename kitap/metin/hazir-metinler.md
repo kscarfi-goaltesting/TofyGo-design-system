@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Hazır metinler
 
-Bileşenler 393 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `AppProvider` bileşenine `messages` verin.
+Bileşenler 396 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `AppProvider` bileşenine `messages` verin.
 
 ## Kendi butonunuzda
 
@@ -68,6 +68,7 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `retry` | Try again | Yeniden dene |
 | `loading` | Loading | Yükleniyor |
 | `optional` | optional | isteğe bağlı |
+| `readOnly` | Read-only. | Salt okunur. |
 | `selected` | selected | seçili |
 | `today` | Today | Bugün |
 | `position` | 3 of 10 | 10 içinden 3. |
@@ -211,6 +212,7 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `choose` | Choose a file | Dosya seç |
 | `chooseMany` | Choose files | Dosyaları seç |
 | `drop` | or drop it here | ya da buraya bırak |
+| `dropMany` | or drop them here | ya da buraya bırak |
 | `dropActive` | Drop to add | Eklemek için bırak |
 | `types` | PDF or CSV | PDF ya da CSV |
 | `maxSize` | Up to 3 | En çok 3 |
@@ -221,7 +223,8 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `refusedCount` | You can add up to 3 files. | En çok 3 dosya ekleyebilirsin. |
 | `loading` | Uploading 3, 10 | 3 yükleniyor, 10 |
 | `done` | 3 is uploaded. | 3 yüklendi. |
-| `stopped` | 3 stopped halfway. Try again. | 3 yarıda kaldı. Yeniden dene. |
+| `stopped` | Stopped halfway. Try again. | Yarıda kaldı. Yeniden dene. |
+| `stoppedFile` | 3 stopped halfway. Try again. | 3 yarıda kaldı. Yeniden dene. |
 | `retry` | Try again: 3 | Yeniden dene: 3 |
 | `remove` | Remove 3 | Kaldır: 3 |
 

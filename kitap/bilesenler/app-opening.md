@@ -286,7 +286,7 @@ export default function Toes() {
 
 - Odak almaz. Açılış bitince odağı ilk ekranın başlığına uygulama verir.
 - Azaltılmış harekette parçalar oynamaz: son kare 150 ms'de belirir ve uygulama hazırsa hemen biter.
-- Ses kapalı başlar. Açık olsa da telefon sessizdeyse duyulmaz.
+- Ses kapalı başlar. Açık olsa da telefon sessizdeyse duyulmaz. Web'de tarayıcı, sayfaya ilk dokunuştan önce ses çalmaz.
 
 ## Kod
 
@@ -360,11 +360,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `app-opening.emblem` | 160 px |  |
-| `app-opening.print` | 720 px |  |
+| `app-opening.emblem` | 160 px | `ref.size.160` |
+| `app-opening.print` | 720 px | `ref.size.720` |
 | `app-opening.print-from` | 0.24 |  |
 | `app-opening.wait-gap` | 48 px | `space.xl` |
-| `app-opening.word` | 280 px |  |
+| `app-opening.word` | 280 px | `ref.size.280` |
 
 </details>
 

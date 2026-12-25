@@ -329,16 +329,16 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `visited-days.emblem.md` | 28 px |  |
-| `visited-days.emblem.lg` | 40 px |  |
+| `visited-days.emblem.md` | 28 px | `ref.size.28` |
+| `visited-days.emblem.lg` | 40 px | `ref.size.40` |
 | `visited-days.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `visited-days.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `visited-days.gap` | 4 px | `inner.xs` |
-| `visited-days.least` | 28 px |  |
-| `visited-days.spot.md` | 40 px |  |
-| `visited-days.spot.lg` | 56 px |  |
-| `visited-days.sway.md` | 4 px |  |
-| `visited-days.sway.lg` | 8 px |  |
+| `visited-days.least` | 28 px | `ref.size.28` |
+| `visited-days.spot.md` | 40 px | `ref.size.40` |
+| `visited-days.spot.lg` | 56 px | `ref.size.56` |
+| `visited-days.sway.md` | 4 px | `ref.size.4` |
+| `visited-days.sway.lg` | 8 px | `ref.size.8` |
 | `visited-days.text-gap` | 8 px | `space.xs` |
 | `visited-days.today` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 

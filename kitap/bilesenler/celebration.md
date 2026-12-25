@@ -513,11 +513,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `celebration.aside` | 0.23 |  |
 | `celebration.below` | 0.04 |  |
 | `celebration.character` | 0.78 |  |
-| `celebration.stamp` | 320 px |  |
+| `celebration.stamp` | 320 px | `ref.size.320` |
 | `celebration.tallest` | 0.38 |  |
 | `celebration.tallest-short` | 0.66 |  |
-| `character-stage.size.lg` | 280 px |  |
-| `stamp.size.xl` | 240 px |  |
+| `character-stage.size.lg` | 280 px | `ref.size.280` |
+| `stamp.size.xl` | 240 px | `ref.size.240` |
 
 </details>
 

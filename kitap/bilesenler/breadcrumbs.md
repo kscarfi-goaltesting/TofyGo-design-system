@@ -358,7 +358,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `breadcrumbs.arrow` | açık `#5f5180`, koyu `#d7cbf7` | `icon.soft` |
-| `breadcrumbs.arrow-size` | 16 px |  |
+| `breadcrumbs.arrow-size` | 16 px | `ref.size.16` |
 | `breadcrumbs.current.sm` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 | `breadcrumbs.current.md` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
 | `breadcrumbs.gap` | 4 px | `inner.xs` |
@@ -371,8 +371,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `breadcrumbs.text.link` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
 | `breadcrumbs.type.sm` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `breadcrumbs.type.md` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
-| `link.underline.default` | 2 px |  |
-| `link.underline.offset` | 4 px |  |
+| `link.underline.default` | 2 px | `ref.size.2` |
+| `link.underline.offset` | 4 px | `ref.size.4` |
 
 </details>
 

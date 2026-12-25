@@ -372,7 +372,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `question-header.gap` | 16 px | `space.sm` |
-| `question-header.text-width` | 120 px |  |
+| `question-header.text-width` | 120 px | `ref.size.120` |
 | `question-header.type.narrow` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `question-header.type.wide` | çocuk Atkinson Hyperlegible Next 700, 28/1.2, yetişkin Atkinson Hyperlegible Next 700, 22/1.2 | `type.question-wide` |
 

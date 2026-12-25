@@ -167,7 +167,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Çizim** | İkon verilmezse pati izi durur. `character` verilirse çocuk ekranında ikonun yerine Tofy gelir: bir hareket ya da bir poz. |
 | **Butonsuz** | İçerik kendiliğinden gelecekse buton konmaz, ne zaman geleceği yazılır. |
 | **Dar kap** | Ortalı durur, yazı kalan yere sarılır. Buton yazısı uzunsa iki satıra iner. |
-| **Uzun metin** | Başlık ve açıklama alt satıra iner, kesilmez. Açıklama iki cümleyi geçmez. |
+| **Uzun metin** | Başlık ve açıklama alt satıra iner, kesilmez. Başlığın kelimesi bölünmez, sığana kadar küçülür. Açıklama iki cümleyi geçmez. |
 | **Boş hâl** | Bileşenin işi budur: henüz içerik yokken ilk adımı gösterir. |
 | **Hata hâli** | Hata için kullanılmaz. Gelemeyen içeriği `Alert`, kopan bağlantıyı `OfflineState` anlatır. |
 
@@ -327,8 +327,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `empty-state.gap` | 24 px | `space.md` |
 | `empty-state.padding.md` | 24 px | `space.md` |
 | `empty-state.padding.lg` | 48 px | `space.xl` |
-| `empty-state.place.md` | 72 px |  |
-| `empty-state.place.lg` | 96 px |  |
+| `empty-state.place.md` | 72 px | `ref.size.72` |
+| `empty-state.place.lg` | 96 px | `ref.size.96` |
 | `empty-state.radius.md` | 28 px | `radius.place.lg` |
 | `empty-state.radius.lg` | 40 px | `radius.place.2xl` |
 | `empty-state.text-gap` | 8 px | `space.xs` |

@@ -289,7 +289,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `description-list.padding-block.sm` | 8 px | `inner.sm` |
 | `description-list.padding-block.md` | 12 px | `inner.md` |
 | `description-list.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `description-list.term` | 200 px |  |
+| `description-list.term` | 200 px | `ref.size.200` |
 | `description-list.term-type.sm` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `description-list.term-type.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `description-list.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |

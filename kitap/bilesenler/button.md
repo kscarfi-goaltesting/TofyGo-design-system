@@ -471,7 +471,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `button.padding.xs` | 12 px | `inner.md` |
 | `button.padding.sm` | 16 px | `inner.lg` |
 | `button.padding.md` | 20 px | `inner.xl` |
-| `button.padding.lg` | 28 px |  |
+| `button.padding.lg` | 28 px | `ref.size.28` |
 | `button.padding.xl` | 32 px | `space.lg` |
 | `button.padding-block.default` | 8 px | `button.padding-block.lg` |
 | `button.padding-block.xs` | 4 px | `inner.xs` |

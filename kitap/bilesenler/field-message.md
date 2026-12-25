@@ -159,7 +159,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Bağ** | Kontrol onu `aria-describedby` ile gösterir: odak kontrole dönünce cümle yeniden okunur. |
 | **Sonuç** | `danger` yetişkinin, `not-yet` çocuğun alanındadır. `correct` ikisinde de aynıdır. `status` verilmezse cümle ikonsuz durur. |
 | **Ne zaman kalkar** | Alan düzelince cümleyi hemen kaldır. Yazarken yeni hata gösterme: kişi daha bitirmemiştir. |
-| **Aralık** | Dizinin son parçası olarak konur: `Stack gap="xs"`. Boşken dizide yer açmaz. |
+| **Aralık** | Dizinin son parçasıdır, kontrolle arasını dizi verir. Hazır alandaki aralık `Stack gap="xs"` ile gelir. Boşken yer açmaz. |
 | **Dar kap** | Kabıyla birlikte daralır, ikon cümlenin önünde kalır. |
 | **Uzun metin** | Cümle alt satıra iner, ikon ilk satırda durur. Bir cümleyi geçmez. |
 | **Boş hâl** | Bir şey görünmez. Web’de duyuru kutusu sayfada durur, o yüzden parçayı koşula bağlamadan hep çiz. |
@@ -268,7 +268,7 @@ Olduğu gibi çalışır. Her derlemede denenir.
 ```tsx
 import { useState } from 'react';
 import { CatIcon, FishIcon, LeafIcon, RocketIcon } from '@tofygo/icons';
-import { Avatar, Button, Card, FieldMessage, Grid, Label, Stack } from '@tofygo/react';
+import { Avatar, Button, Card, FieldMessage, Grid, Label, Stack, Text } from '@tofygo/react';
 
 const badges = [
   { id: 'rocket', name: 'Rocket', icon: RocketIcon, color: 1 },
@@ -287,8 +287,11 @@ export default function Example() {
         {/* Kendi kontrolün. Web'de köküne role="group", aria-labelledby="badge-label" ve aria-describedby="badge-message" ver. */}
         <Grid itemWidth="xs" gap="xs">
           {badges.map(({ id, name, icon, color }) => (
-            <Card key={id} size="md" accessibilityLabel={name} selected={badge === id} onPress={() => setBadge(id)}>
-              <Avatar name={name} item={icon} color={color} decorative />
+            <Card key={id} size="md" selected={badge === id} onPress={() => setBadge(id)}>
+              <Stack gap="xs" align="start">
+                <Avatar name={name} item={icon} color={color} decorative />
+                <Text size="label">{name}</Text>
+              </Stack>
             </Card>
           ))}
         </Grid>
@@ -312,7 +315,7 @@ export default function Example() {
 ```tsx
 import { useState } from 'react';
 import { CatIcon, FishIcon, LeafIcon, RocketIcon } from '@tofygo/icons';
-import { Avatar, Button, Card, FieldMessage, Grid, Label, Stack } from '@tofygo/react-native';
+import { Avatar, Button, Card, FieldMessage, Grid, Label, Stack, Text } from '@tofygo/react-native';
 
 const badges = [
   { id: 'rocket', name: 'Rocket', icon: RocketIcon, color: 1 },
@@ -331,8 +334,11 @@ export default function Example() {
         {/* Kendi kontrolün. Web'de köküne role="group", aria-labelledby="badge-label" ve aria-describedby="badge-message" ver. */}
         <Grid itemWidth="xs" gap="xs">
           {badges.map(({ id, name, icon, color }) => (
-            <Card key={id} size="md" accessibilityLabel={name} selected={badge === id} onPress={() => setBadge(id)}>
-              <Avatar name={name} item={icon} color={color} decorative />
+            <Card key={id} size="md" selected={badge === id} onPress={() => setBadge(id)}>
+              <Stack gap="xs" align="start">
+                <Avatar name={name} item={icon} color={color} decorative />
+                <Text size="label">{name}</Text>
+              </Stack>
             </Card>
           ))}
         </Grid>

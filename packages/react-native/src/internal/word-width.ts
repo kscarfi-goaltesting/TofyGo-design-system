@@ -18,9 +18,11 @@ export const wordOrBelow = (least: number): ViewStyle => ({ flexGrow: 1, flexShr
 
 /**
  * Eni içindekinden gelen satırda aynı kural: taban yazılırsa satır ona kadar daralırdı. Yazı doğal eninde başlar; ilk düzende en uzun
- * kelimesinden dar kaldıysa `tight` olur, satır o zaman bölünür ve kutu `wordOrBelow` ile durur.
+ * kelimesinden dar kaldıysa `tight` olur, satır o zaman bölünür ve kutu `wordOrBelow` ile durur. Telefon dönünce yeniden bakılır.
  */
 export function useTight(least: number) {
-  const [tight, setTight] = useState(false);
-  return { tight, onLayout: ({ nativeEvent: { layout } }: LayoutChangeEvent) => layout.width > 0 && layout.width < Math.floor(least) && setTight(true) };
+  const { width } = useWindowDimensions();
+  const key = `${width}|${least}`;
+  const [held, setHeld] = useState('');
+  return { tight: held === key, onLayout: ({ nativeEvent: { layout } }: LayoutChangeEvent) => layout.width > 0 && layout.width < Math.floor(least) && setHeld(key) };
 }

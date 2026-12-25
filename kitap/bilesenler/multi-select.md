@@ -198,7 +198,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun metin** | Kutuda ilk ad tek satırda kısalır, alan uzamaz. Listede hiçbir ad kesilmez, alt satıra iner. |
 | **Arama** | On ikiden çok seçenekte üstte arama alanı gelir; `searchable` bunu açar ya da kapatır. Arama yalnızca listeyi süzer, seçilenlere dokunmaz. |
 | **Sınır** | `max` verilince cümle listenin altında baştan yazar. Dolunca kalan satırlar kapanır, cümle okunur; seçilenler yine bırakılabilir. |
-| **Salt okunur** | Seçimlerin hepsi yan yana yazılır: seçilir ve kopyalanır. Ok kalkar, liste açılmaz. |
+| **Salt okunur** | Seçimlerin hepsi yan yana yazılır, sığmayan alt satıra iner. Yazı seçilir ve kopyalanır. Ok kalkar, liste açılmaz. |
 | **Listede olmayan seçim** | `value` içindeki bir değer o an listede yoksa atılmaz ve başta kalır. “Temizle” onu da siler. Seçili ama kapalı bir seçenek silinmez. |
 | **Boş hâl** | Seçim yokken `placeholder` görünür. Aramadan sonuç çıkmazsa ne yapılacağı yazar. Hiç seçenek yoksa alan açılmaz; nedenini `description` ile söyle. |
 | **Hata hâli** | Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kenar, ikon ve `message` birlikte gelir. Seçim silinmez. |
@@ -555,7 +555,18 @@ Seçenekli alanlarda bir seçenek.
 
 ## Token'lar
 
-Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>MultiSelect okur: 2 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `option-list.value-padding.xs` | 4 px | `inner.xs` |
+| `option-list.value-padding.md` | 8 px | `inner.sm` |
+
+</details>
 
 ## Yakın bileşenler
 

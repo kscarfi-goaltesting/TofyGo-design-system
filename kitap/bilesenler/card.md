@@ -414,7 +414,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `card.basis` | 280 px |  |
+| `card.basis` | 280 px | `ref.size.280` |
 | `card.border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `card.disabled-fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `card.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |

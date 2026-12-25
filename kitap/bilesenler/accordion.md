@@ -167,7 +167,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Kaç bölüm** | Bir bölüm açılınca öbürü kapanır. `multiple` ile hepsi açık kalabilir. |
-| **Uzun başlık** | Kesilmez, ok yerinde kalır ve yazı alt satıra iner. |
+| **Uzun başlık** | Kesilmez, ok yerinde kalır ve yazı alt satıra iner. Kelime bölünmez, sığana kadar küçülür. |
 | **Arama** | Kapalı yazı tarayıcının sayfada aramasıyla bulunur ve bölümü kendiliğinden açılır. |
 | **Başlık düzeyi** | Bölüm adları web’de gerçek başlıktır. `level` sayfanın başlık sırasına göre verilir. |
 | **Boylar** | Çocuk ekranında `lg`, yetişkin ekranında `md`. Satır yüksekliği aynı boydaki butonla aynıdır. |
@@ -398,7 +398,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.divider`
+Doğrudan okuduğu anlamsal değerler: `line-width.divider` `size.icon.sm`
 
 ## Yakın bileşenler
 

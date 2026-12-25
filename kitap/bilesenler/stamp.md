@@ -411,8 +411,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `stamp.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
-| `stamp.dash` | 8 px |  |
-| `stamp.dash-gap` | 8 px |  |
+| `stamp.dash` | 8 px | `ref.size.8` |
+| `stamp.dash-gap` | 8 px | `ref.size.8` |
 | `stamp.emblem` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `stamp.frame` | 8 |  |
 | `stamp.ink` | açık `#8350da`, koyu `#b596e9` | `icon.reward` |
@@ -422,9 +422,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `stamp.on-plain` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `stamp.plain` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `stamp.ring` | 24 |  |
-| `stamp.size.md` | 96 px |  |
-| `stamp.size.lg` | 160 px |  |
-| `stamp.size.xl` | 240 px |  |
+| `stamp.size.md` | 96 px | `ref.size.96` |
+| `stamp.size.lg` | 160 px | `ref.size.160` |
+| `stamp.size.xl` | 240 px | `ref.size.240` |
 
 </details>
 

@@ -197,7 +197,9 @@ Corners and lines:
 | `radius.inner` | 16 px | A part inside a card |
 | `radius.control.md` | 16 px | Corner of a medium control |
 | `radius.control.lg` | 20 px | Corner of a large control |
-| `radius.full` | 9999 px | Badge, chip, progress bar |
+| `radius.tag` | 9999 px | Chip, count, status tag |
+| `radius.bar` | 9999 px | Progress bar, slider track, divider |
+| `radius.full` | 9999 px | A part that stays a circle in every brand |
 | `line-width.control` | 2 px | Input, answer option, quiet button |
 | `line-width.selected` | 3 px | Selected, or with a result |
 | `line-width.focus` | 4 px | Focus ring |
@@ -337,7 +339,7 @@ He does not stand: next to a question before it is answered, in reports, in erro
 <!-- ds:begin sound -->
 Names of the moments: `tap`, `press`, `select`, `back`, `switch-on`, `switch-off`, `step`, `hold`, `listen`, `danger`, `screen-change`, `notice`, `correct`, `not-yet`, `hint`, `your-turn`, `recorded`, `skill-reading`, `skill-listening`, `skill-speaking`, `skill-writing`, `ink`, `stamp`, `task-done`, `city-done`, `passport-open`, `card-flip`, `match`, `letter`, `object-found`, `character-hello`, `character-correct`, `character-not-yet`, `character-found`, `character-think`, `character-rest`, `character-jump`, `character-high-five`, `character-walk`, `app-open`, `signature`, `signature-short`.
 
-The ones that can also be felt: `tap`, `press`, `select`, `back`, `switch-on`, `switch-off`, `step`, `hold`, `danger`, `correct`, `not-yet`, `your-turn`, `recorded`, `skill-reading`, `skill-listening`, `skill-speaking`, `skill-writing`, `stamp`, `task-done`, `city-done`, `card-flip`, `match`, `letter`, `object-found`, `character-high-five`.
+The ones that can also be felt: `tap`, `press`, `select`, `back`, `switch-on`, `switch-off`, `step`, `hold`, `danger`, `correct`, `not-yet`, `your-turn`, `recorded`, `skill-reading`, `skill-listening`, `skill-speaking`, `skill-writing`, `stamp`, `task-done`, `city-done`, `card-flip`, `match`, `letter`, `object-found`.
 
 The ones that have no sound: `step`, `hold`, `listen`, `danger`.
 <!-- ds:end -->

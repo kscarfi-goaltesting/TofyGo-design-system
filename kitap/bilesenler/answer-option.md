@@ -383,8 +383,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `answer-option.padding-block` | 8 px | `inner.sm` |
 | `answer-option.picture-padding` | 20 px | `inner.xl` |
 | `answer-option.picture-share` | 0.6 |  |
-| `answer-option.picture-size` | 96 px |  |
-| `answer-option.picture-wide` | 160 px |  |
+| `answer-option.picture-size` | 96 px | `ref.size.96` |
+| `answer-option.picture-wide` | 160 px | `ref.size.160` |
 | `answer-option.radius` | 16 px | `radius.field.lg` |
 | `answer-option.type` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 

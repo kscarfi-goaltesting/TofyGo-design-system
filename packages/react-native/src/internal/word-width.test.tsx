@@ -1,5 +1,5 @@
-import { fireEvent, type RenderResult } from '@testing-library/react-native';
-import { StyleSheet, type ViewStyle } from 'react-native';
+import { act, fireEvent, type RenderResult } from '@testing-library/react-native';
+import { Dimensions, StyleSheet, type ViewStyle } from 'react-native';
 import { letterWidth, longestWord } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
@@ -32,6 +32,17 @@ describe('en uzun kelime yanına sığmıyorsa alta iner', () => {
     await laid(least - 20);
     expect(styleOf(holder()).width).toBe(least);
     expect(styleOf(up(holder(), 1))).toMatchObject({ flexWrap: 'wrap', alignSelf: 'stretch' });
+  });
+
+  it('HintButton: telefon dönünce balon yeniden karakterin yanına çıkar', async () => {
+    const [window, screen] = [Dimensions.get('window'), Dimensions.get('screen')];
+    const { getByLabelText } = await render(<HintButton hint="He says it after because" defaultOpen />);
+    const holder = () => up(getByLabelText(/He says it after because/), 1);
+    await fireEvent(holder(), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 60, height: 90 } } });
+    expect(styleOf(holder()).width).toBeGreaterThan(60);
+    await act(async () => Dimensions.set({ window: { ...window, width: 844 }, screen }));
+    expect(styleOf(holder())).toEqual({ flexShrink: 1 });
+    await act(async () => Dimensions.set({ window, screen }));
   });
 
   it('Table: dar kapta değer adın yanına sığmazsa alta iner, sağda kalır', async () => {

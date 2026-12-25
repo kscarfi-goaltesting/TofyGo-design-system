@@ -56,6 +56,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 - Yalnızca biri seçilebiliyorsa: [RadioGroup](radio-group.md)
 - Tek bir evet ya da hayır soruluyorsa: [Checkbox](checkbox.md)
 - Seçenekler dokunulunca listeyi süzüyorsa: [Chip](chip.md)
+- Yediden çok seçenek varsa: [MultiSelect](multi-select.md)
 - Bir sorunun şıklarıysa: [AnswerGroup](answer-group.md)
 
 {% endcolumn %}

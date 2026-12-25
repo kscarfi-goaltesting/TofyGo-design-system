@@ -419,7 +419,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `side-navigation.toggle-type` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `side-navigation.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `side-navigation.type.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
-| `side-navigation.width` | 280 px |  |
+| `side-navigation.width` | 280 px | `ref.size.280` |
 
 </details>
 

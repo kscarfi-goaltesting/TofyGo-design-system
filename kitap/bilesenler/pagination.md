@@ -394,7 +394,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `pagination.radius.xs` | 12 px | `radius.control.xs` |
 | `pagination.radius.sm` | 14 px | `radius.control.sm` |
 | `pagination.radius.md` | 16 px | `radius.control.md` |
-| `pagination.short-width` | 80 px |  |
+| `pagination.short-width` | 80 px | `ref.size.80` |
 | `pagination.size.xs` | 32 px | `size.control.xs` |
 | `pagination.size.sm` | 40 px | `size.control.sm` |
 | `pagination.size.md` | 48 px | `size.control.md` |

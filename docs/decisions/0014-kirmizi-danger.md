@@ -44,6 +44,7 @@ Basılı butonun yazısı da ölçülür: açıkta `#A31C2F`, koyuda `#FFB3B6`. 
 4. **Geri alınabilen işte onay sorulmaz,** iş yapılır ve "Bring it back" sunulur.
 5. **Ekranda en çok bir dolu kırmızı buton durur.** Satırdaki silme işi menüdedir ya da yalnızca yazısı kırmızıdır.
 6. **Titreme ve parlama yok.** Hata yerinde belirir.
+7. **Koyu ve canlı zeminde hata, yazının rengindedir.** Kırmızı mor ve turuncu zeminde okunmaz. Orada sözü ikon ile cümle taşır.
 
 ## Değerlendirilen seçenekler
 

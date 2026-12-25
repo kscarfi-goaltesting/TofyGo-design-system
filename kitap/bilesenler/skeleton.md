@@ -348,7 +348,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `avatar.radius.md` | 20 px | `radius.place.md` |
-| `avatar.size.md` | 48 px |  |
+| `avatar.size.md` | 48 px | `ref.size.48` |
 | `list-item.description.default` | çocuk Atkinson Hyperlegible Next 400, 18/1.5, yetişkin Atkinson Hyperlegible Next 400, 15/1.4 | `list-item.description.lg` |
 | `list-item.gap.default` | çocuk 16 px, yetişkin 12 px | `list-item.gap.lg` |
 | `list-item.padding-block.default` | 12 px | `list-item.padding-block.lg` |
@@ -359,14 +359,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `skeleton.breath` | 0.6 | `opacity.waiting` |
 | `skeleton.button.default` | çocuk 56 px, yetişkin 48 px | `skeleton.button.lg` |
 | `skeleton.button-radius.default` | çocuk 20 px, yetişkin 16 px | `skeleton.button-radius.lg` |
-| `skeleton.button-width` | 160 px |  |
+| `skeleton.button-width` | 160 px | `ref.size.160` |
 | `skeleton.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
-| `skeleton.heading` | 20 px |  |
-| `skeleton.line` | 12 px |  |
+| `skeleton.heading` | 20 px | `ref.size.20` |
+| `skeleton.line` | 12 px | `ref.size.12` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.loading` `radius.full` `radius.inner` `type.body` `type.card.narrow`
+Doğrudan okuduğu anlamsal değerler: `motion.loading` `radius.bar` `radius.inner` `type.body` `type.card.narrow`
 
 ## Yakın bileşenler
 

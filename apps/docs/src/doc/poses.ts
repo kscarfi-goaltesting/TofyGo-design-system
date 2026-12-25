@@ -3,8 +3,8 @@ import type { CharacterPose } from '@ds/core';
 /** Her pozun yeri. Storybook'un Tofy sayfası ve kitap aynı listeyi okur; bu dosya bu yüzden React ve tarayıcı istemez. */
 export const poseUses: Readonly<Record<CharacterPose, string>> = {
   welcome: 'Karşılamada, selamın ardından.',
-  loading: 'Uzun süren yüklemede: `LoadingState` kendisi çizer.',
-  offline: 'Bağlantı kesilince: `OfflineState` kendisi çizer.',
+  loading: 'Uzun süren yüklemede. Yükleme göstergesi kendisi çizer.',
+  offline: 'Bağlantı kesilince. Çevrimdışı ekranı kendisi çizer.',
   empty: 'Boş ekranda: daha bir şey eklenmemişken.',
   reading: 'Hikâye rafında ve okuma becerisini anlatırken.',
   writing: 'Boş defterde ve yazma becerisini anlatırken.',

@@ -353,19 +353,19 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `waveform.bar.md` | 4 px |  |
-| `waveform.bar.lg` | 8 px |  |
+| `waveform.bar.md` | 4 px | `ref.size.4` |
+| `waveform.bar.lg` | 8 px | `ref.size.8` |
 | `waveform.dip` | 0.35 |  |
 | `waveform.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `waveform.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
-| `waveform.gap.md` | 4 px |  |
-| `waveform.gap.lg` | 4 px |  |
-| `waveform.height.md` | 32 px |  |
-| `waveform.height.lg` | 56 px |  |
+| `waveform.gap.md` | 4 px | `ref.size.4` |
+| `waveform.gap.lg` | 4 px | `ref.size.4` |
+| `waveform.height.md` | 32 px | `ref.size.32` |
+| `waveform.height.lg` | 56 px | `ref.size.56` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.step` `motion.icon` `motion.place` `motion.state` `radius.full` `scale.mark`
+Doğrudan okuduğu anlamsal değerler: `delay.step` `motion.icon` `motion.place` `motion.state` `radius.bar` `scale.mark`
 
 ## Yakın bileşenler
 

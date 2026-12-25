@@ -344,8 +344,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `footer.gap` | 48 px | `space.xl` |
-| `footer.group` | 200 px |  |
-| `footer.legal.basis` | 128 px |  |
+| `footer.group` | 200 px | `ref.size.200` |
+| `footer.legal.basis` | 128 px | `ref.size.128` |
 | `footer.legal.type` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `footer.link` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `footer.link-gap` | 8 px | `offset.touch` |
@@ -353,14 +353,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `footer.padding.inline.narrow` | 24 px | `space.md` |
 | `footer.padding.inline.wide` | 32 px | `space.lg` |
 | `footer.print.color` | açık `#d7cbf7`, koyu `#3a2462` | `tone.calm.emblem` |
-| `footer.print.narrow` | 240 px |  |
-| `footer.print.wide` | 400 px |  |
-| `footer.side` | 240 px |  |
+| `footer.print.narrow` | 240 px | `ref.size.240` |
+| `footer.print.wide` | 400 px | `ref.size.400` |
+| `footer.side` | 240 px | `ref.size.240` |
 | `footer.title-gap` | 4 px | `inner.xs` |
 | `footer.width` | 1280 px | `size.content.wide` |
-| `grid.item.sm` | 160 px |  |
+| `grid.item.sm` | 160 px | `ref.size.160` |
 | `link.type` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `logo.height.md` | 48 px |  |
+| `logo.height.md` | 48 px | `ref.size.48` |
 
 </details>
 

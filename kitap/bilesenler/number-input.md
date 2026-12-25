@@ -261,6 +261,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Tab</kbd> | Alana gelir, sonra çıkar. Butonlara uğramaz: aynı işi ok tuşları yapar. |
 
 - Butona basınca yeni değer okunur.
+- Native’de ok tuşu yoktur: azalt ve artır butonları okuyucunun sırasında durur.
 
 ## Kod
 
@@ -353,7 +354,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `number-input.gap` | 4 px | `inner.xs` |
-| `number-input.max-width` | 240 px |  |
+| `number-input.max-width` | 240 px | `ref.size.240` |
 
 </details>
 

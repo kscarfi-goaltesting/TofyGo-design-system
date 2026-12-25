@@ -129,7 +129,7 @@ export function TokensPage() {
             <strong>Ham</strong>
             <code>ref.brand.500</code>
             <span className="doc-flow__chip" style={{ backgroundColor: tokens.find((token) => token.id === 'ref.brand.500')?.value as string }} aria-hidden="true" />
-            <p>Paletin kendisi. Kimse doğrudan kullanmaz.</p>
+            <p>Paletin ve ölçeğin kendisi. Uygulama kodu doğrudan kullanmaz.</p>
           </li>
           <li>
             <strong>Anlamsal</strong>

@@ -333,10 +333,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `qrcode.padding.lg` | 24 px | `space.md` |
 | `qrcode.place.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `qrcode.place.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
-| `qrcode.size.sm` | 128 px |  |
-| `qrcode.size.md` | 192 px |  |
-| `qrcode.size.lg` | 240 px |  |
-| `qrcode.tracking` | 2 px |  |
+| `qrcode.size.sm` | 128 px | `ref.size.128` |
+| `qrcode.size.md` | 192 px | `ref.size.192` |
+| `qrcode.size.lg` | 240 px | `ref.size.240` |
+| `qrcode.tracking` | 2 px | `ref.size.2` |
 | `qrcode.type.sm` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `qrcode.type.md` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
 | `qrcode.type.lg` | Atkinson Hyperlegible Next 700, 36/1.2 | `type.word` |

@@ -428,9 +428,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `dialog.width.sm` | 400 px |  |
-| `dialog.width.md` | 560 px |  |
-| `dialog.width.lg` | 720 px |  |
+| `dialog.width.sm` | 400 px | `ref.size.400` |
+| `dialog.width.md` | 560 px | `ref.size.560` |
+| `dialog.width.lg` | 720 px | `ref.size.720` |
 
 </details>
 

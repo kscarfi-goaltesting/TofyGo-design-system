@@ -394,8 +394,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `audio-player.chip.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `audio-player.chip.type` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `audio-player.gap` | 16 px | `space.sm` |
-| `audio-player.max-width.md` | 480 px |  |
-| `audio-player.max-width.lg` | 640 px |  |
+| `audio-player.max-width.md` | 480 px | `ref.size.480` |
+| `audio-player.max-width.lg` | 640 px | `ref.size.640` |
 | `audio-player.message` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
 | `audio-player.words.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `audio-player.words.padding` | 24 px | `space.md` |

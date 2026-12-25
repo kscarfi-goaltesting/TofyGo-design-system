@@ -381,7 +381,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `character-stage.size.sm` | 96 px |  |
+| `character-stage.size.sm` | 96 px | `ref.size.96` |
 | `hidden-object.gap` | 16 px | `space.sm` |
 | `hidden-object.item.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `hidden-object.item.border.found` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
@@ -400,23 +400,23 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `hidden-object.item.type` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `hidden-object.mark.fill` | `#57b269` | `fill.correct.default` |
 | `hidden-object.mark.icon` | `#3a2462` | `text.on-correct` |
-| `hidden-object.mark.offset` | 8 px |  |
-| `hidden-object.mark.size` | 28 px |  |
+| `hidden-object.mark.offset` | 8 px | `ref.size.8` |
+| `hidden-object.mark.size` | 28 px | `ref.size.28` |
 | `hidden-object.max-width` | 680 px | `size.content.default` |
 | `hidden-object.prompt` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `hidden-object.radius` | 24 px | `radius.card` |
 | `hidden-object.remaining` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 | `hidden-object.ring.found` | `#57b269` | `fill.correct.default` |
-| `hidden-object.ring.gap` | 4 px |  |
+| `hidden-object.ring.gap` | 4 px | `ref.size.4` |
 | `hidden-object.ring.hint` | `#ffd966` | `fill.accent.default` |
-| `hidden-object.ring.line` | 4 px |  |
+| `hidden-object.ring.line` | 4 px | `ref.size.4` |
 | `hidden-object.ring.outline` | `#241640` | `surface.media` |
 | `hidden-object.ring.radius` | 16 px | `radius.control.md` |
 | `hidden-object.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `hidden-object.trace.emblem` | 24 px |  |
+| `hidden-object.trace.emblem` | 24 px | `ref.size.24` |
 | `hidden-object.trace.fill` | `#241640` | `surface.media` |
 | `hidden-object.trace.ink` | `#ffffff` | `text.on-media` |
-| `hidden-object.trace.size` | 40 px |  |
+| `hidden-object.trace.size` | 40 px | `ref.size.40` |
 
 </details>
 

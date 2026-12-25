@@ -372,8 +372,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `toolbar.gap.md` | 8 px | `offset.touch` |
 | `toolbar.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `toolbar.separator` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `toolbar.separator-height` | 24 px |  |
-| `toolbar.separator-room` | 8 px |  |
+| `toolbar.separator-height` | 24 px | `ref.size.24` |
+| `toolbar.separator-room` | 8 px | `ref.size.8` |
 
 </details>
 

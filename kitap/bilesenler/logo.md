@@ -282,9 +282,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `logo.color.first` | açık `#3a2462`, koyu `#ffffff` | `logo.first` |
 | `logo.color.second` | açık `#8350da`, koyu `#b596e9` | `logo.second` |
-| `logo.height.sm` | 32 px |  |
-| `logo.height.md` | 48 px |  |
-| `logo.height.lg` | 96 px |  |
+| `logo.height.sm` | 32 px | `ref.size.32` |
+| `logo.height.md` | 48 px | `ref.size.48` |
+| `logo.height.lg` | 96 px | `ref.size.96` |
 
 </details>
 

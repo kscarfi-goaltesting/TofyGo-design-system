@@ -206,7 +206,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
   overflow: clip;
   inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
   block-size: 20px; /* token-dışı: örneğin ölçüsü */
-  border-radius: var(--tg-radius-full);
+  border-radius: var(--tg-radius-bar);
   background-color: var(--tg-fill-progress-empty);
 }
 
@@ -286,12 +286,12 @@ export default function Bar() {
         accessibilityLabel="Lesson"
         accessibilityValue={{ min: 0, max: 10, now: done }}
         // token-dışı: örneğin ölçüsü
-        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.empty }}
       >
         <Animated.View
           style={[
             // Genişlik değil konum canlanır: ekran yeniden dizilmez.
-            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            { height: '100%', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
             transition(t.motion.progress, 'transform'),
           ]}
         />
@@ -456,8 +456,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `report-bars.bar.md` | 20 px |  |
-| `report-bars.bar.lg` | 28 px |  |
+| `report-bars.bar.md` | 20 px | `ref.size.20` |
+| `report-bars.bar.lg` | 28 px | `ref.size.28` |
 | `report-bars.bar-radius.md` | 8 px | `radius.mark` |
 | `report-bars.bar-radius.lg` | 12 px | `radius.control.xs` |
 | `report-bars.caption` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
@@ -466,13 +466,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `report-bars.fill.rest` | açık `#9c86cc`, koyu `#876eba` | `chart.rest` |
 | `report-bars.label` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `report-bars.label-gap` | 4 px | `inner.xs` |
-| `report-bars.least` | 8 px |  |
-| `report-bars.name` | 200 px |  |
+| `report-bars.least` | 8 px | `ref.size.8` |
+| `report-bars.name` | 200 px | `ref.size.200` |
 | `report-bars.print.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `report-bars.print.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `report-bars.print.gap` | 4 px | `inner.xs` |
-| `report-bars.print.size.md` | 24 px |  |
-| `report-bars.print.size.lg` | 32 px |  |
+| `report-bars.print.size.md` | 24 px | `ref.size.24` |
+| `report-bars.print.size.lg` | 32 px | `ref.size.32` |
 | `report-bars.print.value-gap` | 12 px | `inner.md` |
 | `report-bars.row-gap.md` | 16 px | `space.sm` |
 | `report-bars.row-gap.lg` | 20 px | `inner.xl` |

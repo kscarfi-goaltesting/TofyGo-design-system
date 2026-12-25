@@ -401,7 +401,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `character-stage.size.md` | 160 px |  |
+| `character-stage.size.md` | 160 px | `ref.size.160` |
 | `hint-button.beside` | 24 px | `space.md` |
 | `hint-button.gap` | 16 px | `space.sm` |
 

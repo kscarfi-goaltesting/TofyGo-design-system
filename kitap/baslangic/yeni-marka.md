@@ -20,12 +20,14 @@ Aynı bileşenler başka bir ürünün rengi, yazısı ve sesiyle açılır. Bir
 
 <figure><img src="../.gitbook/assets/marka/uc-marka.png" alt="Aynı cevap ekranı üç markada: TofyGo mor ve yuvarlak, Kerte petrol yeşili ve keskin köşeli, Pırpır mavi ve hap biçimli"><figcaption><p>Soldan sağa TofyGo, Kerte ve Pırpır. Son ikisi deneme için uydurduğumuz markalardır.</p></figcaption></figure>
 
+[On ekranı üç markada yan yana açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-markalar--belge)
+
 ## Sizden istenenler
 
 | Ne | Biçimi | Gerekli mi |
 | --- | --- | --- |
 | **Ad ve bir cümle** | Markanın kime ne hissettirdiği | Evet |
-| **Ana renk** | Tek renk kodu. Kalan 44 renk ondan çıkar | Evet |
+| **Ana renk** | Tek renk kodu. Öbür bütün renkler ondan çıkar | Evet |
 | **Yazı** | TTF ya da OTF, normal ve kalın | Evet |
 | **Köşe ve hareket** | 12 köşe, 4 eğri. Var olan bir markadan kopyalanır | Evet |
 | **Logo ve uygulama simgesi** | SVG. Vermezseniz yazıdan yalın bir taslak çizilir | Hayır |
@@ -76,7 +78,7 @@ Komut `brands/acme` klasörünü açar ve eksikleri sırayla söyler. Markayı i
 pnpm marka:renk acme brand=#0b7a5b
 ```
 
-Bir renkten 45 renk çıkar: yumuşak eşi, metin, koyu zemin, sayfa, doğru, henüz değil ve danger. Her çift dört modda ölçülür.
+Bir renkten bütün palet çıkar: yumuşak eşi, metin, koyu zemin, sayfa, doğru, henüz değil ve danger. Her çift dört modda ölçülür.
 
 {% hint style="info" %}
 **Rengim değişti mi?** Beyaz yazıyı taşımayan renk koyulaşır ve komut bunu söyler. Sarı gibi açık bir renginiz varsa onu vurgu yapın: `accent=#ffcc00`.

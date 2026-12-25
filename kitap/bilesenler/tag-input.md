@@ -449,14 +449,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `chip.fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `chip.fill.plain` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
 | `chip.fill.plain-pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `chip.radius` | 9999 px | `radius.full` |
+| `chip.radius` | 9999 px | `radius.tag` |
 | `chip.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `chip.text.plain` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `chip.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `chip.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `field.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
 | `tag-input.gap` | 8 px | `inner.sm` |
-| `tag-input.input-width` | 80 px |  |
+| `tag-input.input-width` | 80 px | `ref.size.80` |
 | `tag-input.tag-height.md` | 32 px | `size.control.xs` |
 | `tag-input.tag-height.lg` | 40 px | `size.control.sm` |
 | `tag-input.tag-padding` | 12 px | `inner.md` |
@@ -464,7 +464,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.focus` `line-width.control` `line-width.focus` `offset.touch` `radius.full` `size.touch`
+Doğrudan okuduğu anlamsal değerler: `border.focus` `line-width.control` `line-width.focus` `offset.touch` `radius.tag` `size.touch`
 
 ## Yakın bileşenler
 

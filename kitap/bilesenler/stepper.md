@@ -209,7 +209,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
   overflow: clip;
   inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
   block-size: 20px; /* token-dışı: örneğin ölçüsü */
-  border-radius: var(--tg-radius-full);
+  border-radius: var(--tg-radius-bar);
   background-color: var(--tg-fill-progress-empty);
 }
 
@@ -266,12 +266,12 @@ export default function Bar() {
         accessibilityLabel="Lesson"
         accessibilityValue={{ min: 0, max: 10, now: done }}
         // token-dışı: örneğin ölçüsü
-        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.empty }}
       >
         <Animated.View
           style={[
             // Genişlik değil konum canlanır: ekran yeniden dizilmez.
-            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            { height: '100%', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
             transition(t.motion.progress, 'transform'),
           ]}
         />
@@ -438,7 +438,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `stepper.ink.current` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `stepper.label.md` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `stepper.label.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
-| `stepper.line` | 4 px |  |
+| `stepper.line` | 4 px | `ref.size.4` |
 | `stepper.line-color.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `stepper.line-color.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `stepper.mark` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
@@ -448,11 +448,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `stepper.text.ahead` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `stepper.text.description` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `stepper.text.label` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `stepper.text-gap` | 2 px |  |
+| `stepper.text-gap` | 2 px | `ref.size.2` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected` `motion.progress` `radius.full` `space.sm`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected` `motion.progress` `radius.bar` `radius.full` `space.sm`
 
 ## Yakın bileşenler
 

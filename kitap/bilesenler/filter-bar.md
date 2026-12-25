@@ -506,7 +506,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `filter-bar.chosen.fill` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `filter-bar.chosen.pressed` | açık `#e3ddfc`, koyu `#3a2462` | `surface.selected-pressed` |
 | `filter-bar.gap` | 8 px | `space.xs` |
-| `filter-bar.max-width` | 320 px |  |
+| `filter-bar.max-width` | 320 px | `ref.size.320` |
 | `filter-bar.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `filter-bar.result-gap` | 16 px | `space.sm` |
 | `filter-bar.type` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |

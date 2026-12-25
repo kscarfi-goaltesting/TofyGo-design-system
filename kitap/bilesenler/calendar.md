@@ -54,6 +54,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ### Başkasını seçin
 
 - Formda tek bir tarih isteniyorsa: [DatePicker](date-picker.md)
+- İki gün arasındaki aralık seçilecekse: [DateRangePicker](date-range-picker.md)
 - Çocuğun yola çıktığı günler gösterilecekse: [VisitedDays](visited-days.md)
 - Günün saati seçilecekse: [TimePicker](time-picker.md)
 - "Bu hafta" ve "geçen hafta" gibi birkaç hazır seçenek yetiyorsa: [SegmentedControl](segmented-control.md)
@@ -166,7 +167,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | Yedi gün 336 px ister. Kap 304 px olunca da sığar: kutular iki yandaki boşluğa en çok 16 px taşar. |
+| **Dar kap** | Yedi gün 336 px ister. Kap 304 px olunca da sığar: kutular iki yandaki boşluğa en çok 16 px taşar. `lg` kutusu dar yerde `md` kadar küçülür. |
 | **Daha dar kap** | Gün, ay ve yıl ayrı ayrı seçilir. Her sayının altında günün adı yazar. Yıl seçilince aya, ay seçilince güne geçilir. |
 | **Telefonda** | Takvimi karta koyma, doğrudan ekrana koy. Kartın içine yedi gün sığmaz. |
 | **Alttaki cümle** | Gün seçilemiyorsa nedeni yazar. Dar kapta seçilen günün tam adı da burada durur. |
@@ -175,7 +176,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Boş hâl** | Gün seçilmemişse takvim bugünün ayında açılır. Bugün sınırın dışındaysa en yakın güne gider. |
 | **Hafta** | Her dilde pazartesi başlar. |
 | **Saat dilimi** | Gün `2026-12-23` yazısıyla taşınır. Başka ülkede açılınca bir gün kaymaz. |
-| **Uzun metin** | Yoktur: gün sayıdır, ay adı iki satıra bölünmeden sığar. |
+| **Uzun metin** | Yoktur: gün sayıdır, ay adı tek satıra sığar. |
+| **Büyük yazı** | Sayılar ve gün adları kutularına sığdıkları kadar büyür, üst üste binmez. Ay adı iki satıra inebilir. |
 | **Hata hâli** | Yoktur: seçilemeyen gün basılmaz. Nedeni takvimin altında yazar. |
 
 ## Hareket
@@ -273,6 +275,7 @@ const t = useTokens(); // bileşenin içinde
 
 - "Bugün" kelimesi hücrede yazmaz, günün adında okunur.
 - Her gün haftanın günüyle birlikte okunur.
+- Native’de ok tuşu yoktur: okuyucu günleri sırayla gezer, çift dokununca seçer.
 - Seçilemeyen günün üstü çizilidir; yalnızca renkle anlatılmaz.
 
 ## Kod
@@ -365,16 +368,18 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Calendar okur: 25 bileşen token'ı</summary>
+<summary>Calendar okur: 27 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `calendar.day.md` | 48 px | `size.control.md` |
 | `calendar.day.lg` | 56 px | `size.control.lg` |
-| `calendar.dot` | 4 px |  |
-| `calendar.dot-gap` | 4 px |  |
+| `calendar.dot` | 4 px | `ref.size.4` |
+| `calendar.dot-beside` | 3 px | `ref.size.3` |
+| `calendar.dot-gap` | 4 px | `ref.size.4` |
 | `calendar.gap` | 8 px | `space.xs` |
-| `calendar.inset` | 2 px |  |
+| `calendar.inset` | 2 px | `ref.size.2` |
+| `calendar.number-width` | 1.65 |  |
 | `calendar.part` | Atkinson Hyperlegible Next 400, 16/1.2 | `type.field.sm` |
 | `calendar.part-strong` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `calendar.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
@@ -382,9 +387,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `calendar.radius.lg` | 20 px | `radius.control.lg` |
 | `calendar.section-gap` | 16 px | `space.sm` |
 | `calendar.selected` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `calendar.slide` | 48 px |  |
+| `calendar.slide` | 48 px | `ref.size.48` |
 | `calendar.strong.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
-| `calendar.strong.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
+| `calendar.strong.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `calendar.text.default` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `calendar.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `calendar.text.selected` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
@@ -393,7 +398,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `calendar.type.md` | Atkinson Hyperlegible Next 400, 18/1.2 | `type.field.md` |
 | `calendar.type.lg` | Atkinson Hyperlegible Next 400, 18/1.2 | `type.field.lg` |
 | `calendar.weekday` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
-| `calendar.weekday-width` | 2.1 |  |
+| `calendar.weekday-width` | 2.2 |  |
 
 </details>
 

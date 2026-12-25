@@ -426,8 +426,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `chip.padding-icon.md` | 12 px | `inner.md` |
 | `chip.padding-remove.sm` | 4 px | `inner.xs` |
 | `chip.padding-remove.md` | 8 px | `inner.sm` |
-| `chip.radius` | 9999 px | `radius.full` |
-| `chip.remove-size` | 32 px |  |
+| `chip.radius` | 9999 px | `radius.tag` |
+| `chip.remove-size` | 32 px | `ref.size.32` |
 | `chip.text.default` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `chip.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `chip.text.plain` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
@@ -436,7 +436,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.focus` `motion.fade` `motion.state` `opacity.hidden` `radius.full` `size.icon.sm` `size.touch`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.focus` `motion.fade` `motion.state` `opacity.hidden` `radius.tag` `size.icon.sm` `size.touch`
 
 ## Yakın bileşenler
 

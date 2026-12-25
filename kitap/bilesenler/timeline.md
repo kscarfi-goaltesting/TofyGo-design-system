@@ -403,8 +403,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `timeline.circle.sm` | 32 px | `size.control.xs` |
 | `timeline.circle.md` | 40 px | `size.control.sm` |
 | `timeline.day` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
-| `timeline.dot.sm` | 8 px |  |
-| `timeline.dot.md` | 12 px |  |
+| `timeline.dot.sm` | 8 px | `ref.size.8` |
+| `timeline.dot.md` | 12 px | `ref.size.12` |
 | `timeline.dot-color` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `timeline.gap.sm` | 8 px | `inner.sm` |
 | `timeline.gap.md` | 16 px | `inner.lg` |

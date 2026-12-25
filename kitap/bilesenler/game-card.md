@@ -409,8 +409,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `game-card.art.md` | 80 px |  |
-| `game-card.art.lg` | 96 px |  |
+| `game-card.art.md` | 80 px | `ref.size.80` |
+| `game-card.art.lg` | 96 px | `ref.size.96` |
 | `game-card.description.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `game-card.description.lg` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `game-card.emblem.1` | açık `#ffe292`, koyu `#3a2462` | `tone.notice.emblem` |
@@ -424,9 +424,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `game-card.fill.4` | açık `#e3ddfc`, koyu `#3a2462` | `game.4` |
 | `game-card.fill.waiting` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `game-card.gap` | 16 px | `space.sm` |
-| `game-card.height.md` | 192 px |  |
-| `game-card.height.lg` | 200 px |  |
-| `game-card.max-width.md` | 320 px |  |
+| `game-card.height.md` | 192 px | `ref.size.192` |
+| `game-card.height.lg` | 200 px | `ref.size.200` |
+| `game-card.max-width.md` | 320 px | `ref.size.320` |
 | `game-card.max-width.lg` | 680 px | `size.content.default` |
 | `game-card.padding.md` | 20 px | `inner.xl` |
 | `game-card.padding.lg` | 24 px | `space.md` |
@@ -434,7 +434,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `game-card.text-gap` | 4 px | `inner.xs` |
 | `game-card.title.md` | Baloo 2 700, 22/1.2 | `type.card.narrow` |
 | `game-card.title.lg` | Baloo 2 700, 28/1.1 | `type.title.narrow` |
-| `word-face.lift` | 8 px |  |
+| `word-face.lift` | 8 px | `ref.size.8` |
 
 </details>
 

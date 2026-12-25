@@ -414,6 +414,7 @@ export default function Panel() {
 | <kbd>Esc</kbd> | Değiştirmeden kapatır. |
 
 - Liste açıkken arkadaki sayfa okunmaz. Kapanınca imleç alana döner.
+- Native’de ok tuşu yoktur: okuyucu satırları sırayla gezer, çift dokununca seçer.
 - Web’de `name` verilirse değer formla birlikte gönderilir.
 
 ## Kod

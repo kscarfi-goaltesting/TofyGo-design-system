@@ -345,17 +345,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `city-window.day.afternoon` | açık `#ffc2b7`, koyu `#3a2462` | `tone.play.emblem` |
-| `city-window.day.evening` | `#4a3175` | `tone.finale.emblem` |
-| `city-window.day.morning` | `#ffd966` | `tone.accent.surface` |
-| `city-window.day.noon` | `#b596e9` | `person.2.fill` |
+| `city-window.day.afternoon` | `#ffc2b7` | `day.afternoon` |
+| `city-window.day.evening` | açık `#4a3175`, koyu `#8066b4` | `day.evening` |
+| `city-window.day.morning` | `#ffd966` | `day.morning` |
+| `city-window.day.noon` | `#b596e9` | `day.noon` |
 | `city-window.emblem` | `#8350da` | `person.1.fill` |
-| `city-window.lift` | 8 px |  |
+| `city-window.lift` | 8 px | `ref.size.8` |
 | `city-window.radius` | 24 px | `radius.card` |
 | `city-window.text` | `#ffffff` | `person.1.text` |
 | `city-window.text-gap` | 8 px | `space.xs` |
-| `city-window.width.lg` | 480 px |  |
-| `city-window.width.xl` | 720 px |  |
+| `city-window.width.lg` | 480 px | `ref.size.480` |
+| `city-window.width.xl` | 720 px | `ref.size.720` |
 
 </details>
 

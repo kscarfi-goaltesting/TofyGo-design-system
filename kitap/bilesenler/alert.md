@@ -435,7 +435,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `alert.basis` | 280 px |  |
+| `alert.basis` | 280 px | `ref.size.280` |
 | `alert.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
 | `alert.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
 | `alert.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |

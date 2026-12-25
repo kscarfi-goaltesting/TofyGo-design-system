@@ -359,12 +359,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `task-stars.gap.sm` | 4 px | `inner.xs` |
 | `task-stars.gap.md` | 4 px | `inner.xs` |
 | `task-stars.gap.lg` | 8 px | `inner.sm` |
-| `task-stars.rise.sm` | 0 px |  |
-| `task-stars.rise.md` | 0 px |  |
-| `task-stars.rise.lg` | 16 px |  |
+| `task-stars.rise.sm` | 0 px | `space.none` |
+| `task-stars.rise.md` | 0 px | `space.none` |
+| `task-stars.rise.lg` | 16 px | `ref.size.16` |
 | `task-stars.size.sm` | 24 px | `size.icon.sm` |
 | `task-stars.size.md` | 32 px | `size.icon.md` |
-| `task-stars.size.lg` | 56 px |  |
+| `task-stars.size.lg` | 56 px | `ref.size.56` |
 
 </details>
 

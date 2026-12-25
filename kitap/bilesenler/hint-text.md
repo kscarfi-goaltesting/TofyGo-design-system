@@ -197,7 +197,7 @@ Olduğu gibi çalışır. Her derlemede denenir.
 ```tsx
 import { useState } from 'react';
 import { CatIcon, FishIcon, LeafIcon, RocketIcon } from '@tofygo/icons';
-import { Avatar, Card, Grid, HintText, Label, Stack } from '@tofygo/react';
+import { Avatar, Card, Grid, HintText, Label, Stack, Text } from '@tofygo/react';
 
 const badges = [
   { id: 'rocket', name: 'Rocket', icon: RocketIcon, color: 1 },
@@ -212,8 +212,11 @@ function BadgePicker() {
   return (
     <Grid itemWidth="xs" gap="xs">
       {badges.map(({ id, name, icon, color }) => (
-        <Card key={id} size="md" accessibilityLabel={name} selected={badge === id} onPress={() => setBadge(id)}>
-          <Avatar name={name} item={icon} color={color} decorative />
+        <Card key={id} size="md" selected={badge === id} onPress={() => setBadge(id)}>
+          <Stack gap="xs" align="start">
+            <Avatar name={name} item={icon} color={color} decorative />
+            <Text size="label">{name}</Text>
+          </Stack>
         </Card>
       ))}
     </Grid>
@@ -240,7 +243,7 @@ export default function Example() {
 ```tsx
 import { useState } from 'react';
 import { CatIcon, FishIcon, LeafIcon, RocketIcon } from '@tofygo/icons';
-import { Avatar, Card, Grid, HintText, Label, Stack } from '@tofygo/react-native';
+import { Avatar, Card, Grid, HintText, Label, Stack, Text } from '@tofygo/react-native';
 
 const badges = [
   { id: 'rocket', name: 'Rocket', icon: RocketIcon, color: 1 },
@@ -255,8 +258,11 @@ function BadgePicker() {
   return (
     <Grid itemWidth="xs" gap="xs">
       {badges.map(({ id, name, icon, color }) => (
-        <Card key={id} size="md" accessibilityLabel={name} selected={badge === id} onPress={() => setBadge(id)}>
-          <Avatar name={name} item={icon} color={color} decorative />
+        <Card key={id} size="md" selected={badge === id} onPress={() => setBadge(id)}>
+          <Stack gap="xs" align="start">
+            <Avatar name={name} item={icon} color={color} decorative />
+            <Text size="label">{name}</Text>
+          </Stack>
         </Card>
       ))}
     </Grid>

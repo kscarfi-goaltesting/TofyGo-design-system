@@ -363,7 +363,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `field.not-yet-border` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
 | `field.read-only-fill` | açık `#efe8fb`, koyu `#241640` | `surface.sunken` |
 | `field.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `pin-input.dot` | 12 px |  |
+| `pin-input.dot` | 12 px | `ref.size.12` |
 | `pin-input.gap` | 8 px | `space.xs` |
 | `pin-input.height.lg` | 56 px | `size.control.lg` |
 | `pin-input.height.xl` | 64 px | `size.control.xl` |

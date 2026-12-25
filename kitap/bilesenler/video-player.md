@@ -166,7 +166,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Tam ekran** | Web'de çerçevenin tamamı büyür, altyazı bizim kalır. iPhone'daki Safari buna izin vermez; orada buton görünmez. |
 | **Native** | Videoyu uygulama oynatır: `AppProvider`’a `createVideo` verilir. Tam ekran butonu yalnızca uygulama `fullScreen` verirse görünür. |
 | **Dar kap** | Çerçeve oranını koruyarak küçülür. Butonların dokunma alanı küçülmez. |
-| **Uzun metin** | Altyazı kutusunda alt satıra iner, kesilmez. Uzun sözü altyazı dosyasında kısa parçalara bölün. |
+| **Uzun metin** | Altyazı kutusunda alt satıra iner, kesilmez. Başlığın kelimesi bölünmez, sığana kadar küçülür. Uzun sözü altyazı dosyasında kısa parçalara bölün. |
 | **Boş hâl** | Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin ve pati izi durur. |
 
 ## Hareket
@@ -366,10 +366,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `video-player.bar.padding` | 16 px | `inner.lg` |
 | `video-player.bar.radius` | 20 px | `radius.control.lg` |
 | `video-player.gap` | 8 px | `inner.sm` |
-| `video-player.max-width` | 640 px |  |
+| `video-player.max-width` | 640 px | `ref.size.640` |
 | `video-player.media` | `#241640` | `surface.media` |
-| `video-player.min-height` | 192 px |  |
-| `video-player.ring` | 4 px |  |
+| `video-player.min-height` | 192 px | `ref.size.192` |
+| `video-player.ring` | 4 px | `ref.size.4` |
 | `video-player.scrim` | açık `#241640a3`, koyu `#241640cc` | `scrim` |
 | `video-player.words.padding` | 16 px | `inner.lg` |
 | `video-player.words.type` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |

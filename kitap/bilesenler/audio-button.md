@@ -411,9 +411,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `audio-button.disabled.icon` | açık `#5f5180`, koyu `#b596e9` | `icon.disabled` |
 | `audio-button.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `audio-button.gap` | 8 px | `space.xs` |
-| `audio-button.halo.md` | 8 px |  |
-| `audio-button.halo.lg` | 8 px |  |
-| `audio-button.halo.xl` | 12 px |  |
+| `audio-button.halo.md` | 8 px | `ref.size.8` |
+| `audio-button.halo.lg` | 8 px | `ref.size.8` |
+| `audio-button.halo.xl` | 12 px | `ref.size.12` |
 | `audio-button.icon` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `audio-button.message` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `audio-button.message-width` | 7 |  |
@@ -422,8 +422,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `audio-button.radius.lg` | 28 px | `radius.place.lg` |
 | `audio-button.radius.xl` | 32 px | `radius.place.xl` |
 | `audio-button.size.md` | 56 px | `size.control.lg` |
-| `audio-button.size.lg` | 80 px |  |
-| `audio-button.size.xl` | 96 px |  |
+| `audio-button.size.lg` | 80 px | `ref.size.80` |
+| `audio-button.size.xl` | 96 px | `ref.size.96` |
 | `audio-button.slow.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
 | `audio-button.slow.icon` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `audio-button.slow.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |

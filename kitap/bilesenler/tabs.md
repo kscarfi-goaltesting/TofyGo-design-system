@@ -389,7 +389,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `tabs.line` | 2 px | `line-width.divider` |
 | `tabs.line-color` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `tabs.mark` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `tabs.mark-height` | 4 px |  |
+| `tabs.mark-height` | 4 px | `ref.size.4` |
 | `tabs.mark-inset` | 8 px | `inner.sm` |
 | `tabs.padding.sm` | 12 px | `inner.md` |
 | `tabs.padding.md` | 16 px | `space.sm` |
@@ -408,7 +408,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.control` `line-width.focus` `line-width.selected` `motion.fade` `radius.full` `size.touch`
+Doğrudan okuduğu anlamsal değerler: `border.control` `line-width.focus` `line-width.selected` `motion.fade` `radius.bar` `size.touch`
 
 ## Yakın bileşenler
 

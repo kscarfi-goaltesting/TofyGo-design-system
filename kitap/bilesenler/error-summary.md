@@ -441,13 +441,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `error-summary.bleed` | 12 px | `inner.md` |
+| `error-summary.bleed` | 8 px | `inner.sm` |
 | `error-summary.gap` | 8 px | `space.xs` |
 | `error-summary.max-width` | 680 px | `size.content.default` |
 | `error-summary.padding` | 16 px | `space.sm` |
 | `error-summary.pressed` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `error-summary.radius` | 16 px | `radius.inner` |
-| `error-summary.row-padding` | 8 px | `inner.sm` |
+| `error-summary.row-padding` | 4 px | `inner.xs` |
 
 </details>
 

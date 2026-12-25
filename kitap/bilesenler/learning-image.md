@@ -331,8 +331,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `learning-image.caption` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `learning-image.gap` | 16 px | `space.sm` |
-| `learning-image.width.md` | 280 px |  |
-| `learning-image.width.lg` | 560 px |  |
+| `learning-image.width.md` | 280 px | `ref.size.280` |
+| `learning-image.width.lg` | 560 px | `ref.size.560` |
 
 </details>
 

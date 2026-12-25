@@ -359,7 +359,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `field.gap` | 8 px | `space.xs` |
-| `password-field.ring` | 20 px |  |
+| `password-field.ring` | 20 px | `ref.size.20` |
 | `password-field.ring-border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `password-field.rule-gap` | 4 px | `inner.xs` |
 

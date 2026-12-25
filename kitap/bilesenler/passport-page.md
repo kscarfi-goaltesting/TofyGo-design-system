@@ -427,15 +427,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `passport-page.column.md` | 128 px |  |
-| `passport-page.column.lg` | 160 px |  |
-| `passport-page.column.xl` | 200 px |  |
+| `passport-page.column.md` | 128 px | `ref.size.128` |
+| `passport-page.column.lg` | 160 px | `ref.size.160` |
+| `passport-page.column.xl` | 200 px | `ref.size.200` |
 | `passport-page.drop.narrow` | 0.5 |  |
 | `passport-page.drop.wide` | 1 |  |
 | `passport-page.fill` | 0.9 |  |
 | `passport-page.gap.md` | 16 px | `space.sm` |
 | `passport-page.gap.lg` | 24 px | `space.md` |
-| `passport-page.gap.xl` | 40 px |  |
+| `passport-page.gap.xl` | 40 px | `ref.size.40` |
 | `passport-page.head-gap` | 8 px | `space.xs` |
 | `passport-page.max-width` | 1280 px | `size.content.wide` |
 | `passport-page.name.md` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
@@ -455,9 +455,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `stamp.line.md` | 2 px | `line-width.control` |
 | `stamp.line.lg` | 3 px | `line-width.selected` |
 | `stamp.line.xl` | 3 px | `line-width.selected` |
-| `stamp.size.md` | 96 px |  |
-| `stamp.size.lg` | 160 px |  |
-| `stamp.size.xl` | 240 px |  |
+| `stamp.size.md` | 96 px | `ref.size.96` |
+| `stamp.size.lg` | 160 px | `ref.size.160` |
+| `stamp.size.xl` | 240 px | `ref.size.240` |
 
 </details>
 

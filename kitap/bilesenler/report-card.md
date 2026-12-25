@@ -202,7 +202,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
   overflow: clip;
   inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
   block-size: 20px; /* token-dışı: örneğin ölçüsü */
-  border-radius: var(--tg-radius-full);
+  border-radius: var(--tg-radius-bar);
   background-color: var(--tg-fill-progress-empty);
 }
 
@@ -257,12 +257,12 @@ export default function Bar() {
         accessibilityLabel="Lesson"
         accessibilityValue={{ min: 0, max: 10, now: done }}
         // token-dışı: örneğin ölçüsü
-        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.empty }}
       >
         <Animated.View
           style={[
             // Genişlik değil konum canlanır: ekran yeniden dizilmez.
-            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            { height: '100%', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
             transition(t.motion.progress, 'transform'),
           ]}
         />
@@ -392,7 +392,7 @@ export default function Example({ loading, onOpenLesson }: { loading?: boolean; 
 | `summary` | `string` |  | Ne öğrenildiği, bir cümle. |
 | `children` | `ReactNode` |  | ReportBars, SkillProgress ya da liste. |
 | `action` | `ReactNode` |  | O işi başlatan buton. |
-| `loading` | `boolean` |  | Veri beklenirken `true`. Yeri baştan ayrılır, sayfa zıplamaz. |
+| `loading` | `boolean` |  | Veri beklenirken `true`. Başlık yazar; özetin, içeriğin ve yapılacak işin yerini çizgiler tutar. |
 | `emptyText` | `string` |  | Bilgi yokken görünen cümle. Verilirse `children` yerine yazılır. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -421,7 +421,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `card.basis` | 280 px |  |
+| `card.basis` | 280 px | `ref.size.280` |
 | `report-card.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `report-card.gap` | 24 px | `space.md` |
 | `report-card.next.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
@@ -430,7 +430,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `report-card.next.padding` | 16 px | `space.sm` |
 | `report-card.next.radius` | 16 px | `radius.inner` |
 | `report-card.next.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
-| `report-card.next.text-basis` | 240 px |  |
+| `report-card.next.text-basis` | 240 px | `ref.size.240` |
 | `report-card.next.text-gap` | 4 px | `inner.xs` |
 | `report-card.next.type` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
 | `report-card.padding.md` | 24 px | `space.md` |

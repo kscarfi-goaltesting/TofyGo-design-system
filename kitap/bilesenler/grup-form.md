@@ -38,6 +38,7 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [CheckboxGroup](checkbox-group.md) | Yalnızca biri seçilebiliyorsa | [RadioGroup](radio-group.md) |
 | [CheckboxGroup](checkbox-group.md) | Tek bir evet ya da hayır soruluyorsa | [Checkbox](checkbox.md) |
 | [CheckboxGroup](checkbox-group.md) | Seçenekler dokunulunca listeyi süzüyorsa | [Chip](chip.md) |
+| [CheckboxGroup](checkbox-group.md) | Yediden çok seçenek varsa | [MultiSelect](multi-select.md) |
 | [CheckboxGroup](checkbox-group.md) | Bir sorunun şıklarıysa | [AnswerGroup](answer-group.md) |
 | [RadioGroup](radio-group.md) | Birden çok cevap verilebiliyorsa | [CheckboxGroup](checkbox-group.md) |
 | [RadioGroup](radio-group.md) | Bir sorunun şıklarıysa | [AnswerGroup](answer-group.md) |
@@ -63,10 +64,12 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [Combobox](combobox.md) | Birkaç şey birden seçilecekse | [TagInput](tag-input.md) |
 | [Combobox](combobox.md) | Sayfadaki bir liste süzülecekse | [SearchField](search-field.md) |
 | [Calendar](calendar.md) | Formda tek bir tarih isteniyorsa | [DatePicker](date-picker.md) |
+| [Calendar](calendar.md) | İki gün arasındaki aralık seçilecekse | [DateRangePicker](date-range-picker.md) |
 | [Calendar](calendar.md) | Çocuğun yola çıktığı günler gösterilecekse | [VisitedDays](visited-days.md) |
 | [Calendar](calendar.md) | Günün saati seçilecekse | [TimePicker](time-picker.md) |
 | [Calendar](calendar.md) | "Bu hafta" ve "geçen hafta" gibi birkaç hazır seçenek yetiyorsa | [SegmentedControl](segmented-control.md) |
 | [DatePicker](date-picker.md) | Takvim hep açık duracaksa | [Calendar](calendar.md) |
+| [DatePicker](date-picker.md) | İki gün arasındaki aralık sorulacaksa | [DateRangePicker](date-range-picker.md) |
 | [DatePicker](date-picker.md) | Günün saati sorulacaksa | [TimePicker](time-picker.md) |
 | [DatePicker](date-picker.md) | "Bu hafta" ve "geçen hafta" gibi hazır seçenekler yetiyorsa | [SegmentedControl](segmented-control.md) |
 | [DatePicker](date-picker.md) | Çocuğun gezdiği günler gösterilecekse | [VisitedDays](visited-days.md) |

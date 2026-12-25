@@ -359,7 +359,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `banner.basis` | 280 px |  |
+| `banner.basis` | 280 px | `ref.size.280` |
 | `banner.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
 | `banner.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
 | `banner.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |

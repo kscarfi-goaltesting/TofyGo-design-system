@@ -394,7 +394,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `match-pair.column-gap` | 24 px | `space.md` |
 | `match-pair.gap` | 16 px | `space.sm` |
-| `match-pair.height` | 96 px |  |
+| `match-pair.height` | 96 px | `ref.size.96` |
 | `match-pair.max-width` | 480 px | `size.content.narrow` |
 | `match-pair.message` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
 | `match-pair.padding` | 8 px | `inner.sm` |

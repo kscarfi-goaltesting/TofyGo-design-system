@@ -54,6 +54,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ### Başkasını seçin
 
 - Takvim hep açık duracaksa: [Calendar](calendar.md)
+- İki gün arasındaki aralık sorulacaksa: [DateRangePicker](date-range-picker.md)
 - Günün saati sorulacaksa: [TimePicker](time-picker.md)
 - "Bu hafta" ve "geçen hafta" gibi hazır seçenekler yetiyorsa: [SegmentedControl](segmented-control.md)
 - Çocuğun gezdiği günler gösterilecekse: [VisitedDays](visited-days.md)
@@ -198,7 +199,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dil** | Türkçede gün önce yazılır: 23.12.2026. İngilizcede ay önce yazılır: 12/23/2026. |
 | **Dar pencere** | Takvim alttan gelen panelde açılır. Haftanın yedi günü 360 px telefonda da yan yanadır. 336 px altında gün, ay ve yıl ayrı seçilir. |
 | **Sınırlar** | `min` ve `max` hem yazılan tarihte hem takvimde geçerlidir. |
-| **Genişlik** | En çok 280 px olur. Tarih kısadır, uzun alan başka bir şey bekletir. |
+| **Genişlik** | En çok 280 px olur, büyük yazıda yazıyla uzar. Tarih kısadır, uzun alan başka bir şey bekletir. |
 | **Çocuk bilgisi** | Çocuğun doğum tarihi çocuktan istenmez. |
 | **Uzun metin** | Yazılan tarih kısadır, tek satırda kalır. Etiket ve mesaj alt satıra iner. |
 | **Boş hâl** | Alanda örnek biçim görünür: MM/DD/YYYY. Uygulamaya `null` gider. |
@@ -533,7 +534,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `calendar.day.md` | 48 px | `size.control.md` |
-| `date-picker.max-width` | 280 px |  |
+| `date-picker.max-width` | 280 px | `ref.size.280` |
 | `date-picker.panel-padding` | 16 px | `space.sm` |
 
 </details>

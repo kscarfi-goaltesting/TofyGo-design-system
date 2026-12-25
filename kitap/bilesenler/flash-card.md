@@ -466,11 +466,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `flash-card.front.emblem` | açık `#ffe292`, koyu `#3a2462` | `tone.notice.emblem` |
 | `flash-card.front.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.notice.surface` |
 | `flash-card.gap` | 16 px | `space.sm` |
-| `flash-card.height` | 400 px |  |
-| `flash-card.max-width` | 400 px |  |
+| `flash-card.height` | 400 px | `ref.size.400` |
+| `flash-card.max-width` | 400 px | `ref.size.400` |
 | `flash-card.padding` | 32 px | `space.lg` |
 | `flash-card.radius` | 24 px | `radius.card` |
-| `word-face.message` | 56 px |  |
+| `word-face.message` | 56 px | `ref.size.56` |
 
 </details>
 

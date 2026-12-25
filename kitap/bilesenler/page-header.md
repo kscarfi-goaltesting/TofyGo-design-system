@@ -308,9 +308,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `page-header.description` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `page-header.description-gap` | 8 px | `space.xs` |
 | `page-header.gap` | 4 px | `inner.xs` |
-| `page-header.pull` | 12 px |  |
+| `page-header.pull` | 12 px | `ref.size.12` |
 | `page-header.text` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `page-header.text-basis` | 160 px |  |
+| `page-header.text-basis` | 160 px | `ref.size.160` |
 
 </details>
 

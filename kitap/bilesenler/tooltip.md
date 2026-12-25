@@ -338,7 +338,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `tooltip.radius` | 12 px | `radius.control.xs` |
 | `tooltip.text` | açık `#ffffff`, koyu `#3a2462` | `text.inverse` |
 | `tooltip.type` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
-| `tooltip.width` | 280 px |  |
+| `tooltip.width` | 280 px | `ref.size.280` |
 
 </details>
 

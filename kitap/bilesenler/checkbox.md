@@ -505,9 +505,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `choice.bleed` | 8 px | `space.xs` |
-| `choice.box.sm` | 24 px |  |
-| `choice.box.md` | 28 px |  |
-| `choice.box.lg` | 32 px |  |
+| `choice.box.sm` | 24 px | `ref.size.24` |
+| `choice.box.md` | 28 px | `ref.size.28` |
+| `choice.box.lg` | 32 px | `ref.size.32` |
 | `choice.gap` | 12 px | `inner.md` |
 | `choice.radius` | 16 px | `radius.inner` |
 

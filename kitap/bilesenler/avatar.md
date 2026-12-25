@@ -319,18 +319,18 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `avatar.fill.3` | `#57b269` | `person.3.fill` |
 | `avatar.fill.4` | `#ffd966` | `person.4.fill` |
 | `avatar.fill.5` | `#3a2462` | `person.5.fill` |
-| `avatar.initial-most.sm` | 20 px |  |
-| `avatar.initial-most.md` | 28 px |  |
-| `avatar.initial-most.lg` | 48 px |  |
+| `avatar.initial-most.sm` | 20 px | `ref.size.20` |
+| `avatar.initial-most.md` | 28 px | `ref.size.28` |
+| `avatar.initial-most.lg` | 48 px | `ref.size.48` |
 | `avatar.radius.sm` | 12 px | `radius.place.sm` |
 | `avatar.radius.md` | 20 px | `radius.place.md` |
 | `avatar.radius.lg` | 32 px | `radius.place.xl` |
-| `avatar.ring.md` | 3 px |  |
-| `avatar.ring.lg` | 4 px |  |
+| `avatar.ring.md` | 3 px | `ref.size.3` |
+| `avatar.ring.lg` | 4 px | `ref.size.4` |
 | `avatar.ring-line` | 2 px | `line-width.control` |
-| `avatar.size.sm` | 32 px |  |
-| `avatar.size.md` | 48 px |  |
-| `avatar.size.lg` | 80 px |  |
+| `avatar.size.sm` | 32 px | `ref.size.32` |
+| `avatar.size.md` | 48 px | `ref.size.48` |
+| `avatar.size.lg` | 80 px | `ref.size.80` |
 | `avatar.text.1` | `#ffffff` | `person.1.text` |
 | `avatar.text.2` | `#3a2462` | `person.2.text` |
 | `avatar.text.3` | `#3a2462` | `person.3.text` |

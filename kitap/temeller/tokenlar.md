@@ -20,7 +20,7 @@ Bir katman yalnızca altındakini okur.
 
 <figure><img src="../.gitbook/assets/sema/tokenlar/katman.svg" alt="Ham, anlamsal ve bileşen katmanları, soldan sağa"></figure>
 
-- **Ham:** paletin kendisi. Kimse doğrudan kullanmaz.
+- **Ham:** paletin ve ölçeğin kendisi. Uygulama kodu doğrudan kullanmaz. Yalnızca bileşenin kendi ölçüsü ham ölçeğe bağlanır.
 - **Anlamsal:** işin adı. Açık, koyu ve yüksek kontrastta değeri burada değişir.
 - **Bileşen:** yalnızca o bileşenin kararı. Öteki bileşenler etkilenmez.
 

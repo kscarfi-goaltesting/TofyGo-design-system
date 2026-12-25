@@ -53,7 +53,7 @@ Paketlerin sırası da sabittir: `brand`, `tokens`, `icons` → `art`, `motion` 
 
 ## Marka tek renk verir
 
-Ham katmanda 45 renk var. Onları tek tek istemek, yeni markayı günlerce süren bir işe çevirirdi. `pnpm marka:renk acme brand=#0b7a5b` ana renkten kalan 44'ünü çıkarır: her ailenin açıklık merdiveni sabittir, tonu ve doygunluğu tohumdan gelir.
+Ham katmanda kırktan çok renk var. Onları tek tek istemek, yeni markayı günlerce süren bir işe çevirirdi. `pnpm marka:renk acme brand=#0b7a5b` ana renkten kalan 44'ünü çıkarır: her ailenin açıklık merdiveni sabittir, tonu ve doygunluğu tohumdan gelir.
 
 Sonra bütün çiftler dört modda ölçülür. Geçmeyen çiftte basamak, geçene kadar oynar; zemin ve beyaz yerinde durur. Oynayan rengi komut söyler, sessizce değişmez. 840 tohum renkle denendi, hepsi geçti. Marka isterse vurgu, doğru, danger ve kayıt renklerini de kendisi verir.
 

@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/surface--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/surface--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -192,7 +192,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Tam ekran** | `fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir. |
 | **Uzun metin** | Yazı izin üstüne gelse de okunur, çünkü iz zeminin yalnızca bir ton farklısıdır. Yüzey içerikle uzar. |
 | **Boş hâl** | Yoktur: boş yüzey yalnızca renkli bir alandır. İçinde her zaman bir söz ya da iş durur. |
-| **Hata hâli** | Yoktur: yüzeyin rengi sonuç anlatmaz. |
+| **Hata hâli** | Yüzeyin rengi sonuç anlatmaz. İçindeki formun hata cümlesi `welcome`, `brand` ve `accent` üstünde yazının rengine geçer, çünkü kırmızı orada okunmaz. Hatayı ikon ve cümle söyler. |
+| **`calm` üstünde ikincil buton** | Açık temada beyaz dolguya geçer. Kendi lila dolgusu zeminle aynı renktir ve buton kaybolurdu. |
 
 ## Hareket
 
@@ -314,14 +315,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `city-window.width.lg` | 480 px |  |
+| `city-window.width.lg` | 480 px | `ref.size.480` |
 | `surface.padding.md` | 24 px | `space.md` |
 | `surface.padding.lg` | 32 px | `space.lg` |
 | `surface.radius` | 24 px | `radius.card` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.control` `fill.inverse.default` `fill.inverse.pressed` `fill.primary.default` `fill.primary.pressed` `icon.primary` `icon.soft` `logo.first` `logo.second` `size.content.narrow` `text.default` `text.link` `text.soft` `tilt.emblem` `tone.accent.emblem` `tone.accent.surface` `tone.brand.emblem` `tone.brand.surface` `tone.calm.emblem` `tone.calm.surface` `tone.finale.emblem` `tone.finale.surface` `tone.notice.emblem` `tone.notice.surface` `tone.page.emblem` `tone.page.surface` `tone.play.emblem` `tone.play.surface` `tone.record.emblem` `tone.record.surface` `tone.success.emblem` `tone.success.surface` `tone.welcome.emblem` `tone.welcome.surface`
+Doğrudan okuduğu anlamsal değerler: `border.control` `border.correct` `border.danger` `border.info` `border.not-yet` `border.placeholder` `border.selected` `fill.inverse.default` `fill.inverse.pressed` `fill.primary.default` `fill.primary.pressed` `fill.secondary.default` `fill.secondary.on-calm` `icon.correct` `icon.danger` `icon.info` `icon.not-yet` `icon.primary` `icon.reward` `icon.soft` `line-width.control` `logo.first` `logo.second` `size.content.narrow` `text.danger` `text.default` `text.link` `text.soft` `tilt.emblem` `tone.accent.emblem` `tone.accent.surface` `tone.brand.emblem` `tone.brand.surface` `tone.calm.emblem` `tone.calm.surface` `tone.finale.emblem` `tone.finale.surface` `tone.notice.emblem` `tone.notice.surface` `tone.page.emblem` `tone.page.surface` `tone.play.emblem` `tone.play.surface` `tone.record.emblem` `tone.record.surface` `tone.success.emblem` `tone.success.surface` `tone.welcome.emblem` `tone.welcome.surface`
 
 ## Yakın bileşenler
 

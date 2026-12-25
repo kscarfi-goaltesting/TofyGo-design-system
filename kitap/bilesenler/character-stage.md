@@ -357,10 +357,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `character-stage.size.sm` | 96 px |  |
-| `character-stage.size.md` | 160 px |  |
-| `character-stage.size.lg` | 280 px |  |
-| `character-stage.size.xl` | 480 px |  |
+| `character-stage.size.sm` | 96 px | `ref.size.96` |
+| `character-stage.size.md` | 160 px | `ref.size.160` |
+| `character-stage.size.lg` | 280 px | `ref.size.280` |
+| `character-stage.size.xl` | 480 px | `ref.size.480` |
 | `character-stage.tallest.narrow` | 0.6 |  |
 | `character-stage.tallest.wide` | 0.5 |  |
 

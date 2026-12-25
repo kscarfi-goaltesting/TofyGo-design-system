@@ -331,8 +331,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `speech-bubble.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `speech-bubble.type.md` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `speech-bubble.type.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
-| `speech-bubble.width.md` | 280 px |  |
-| `speech-bubble.width.lg` | 360 px |  |
+| `speech-bubble.width.md` | 280 px | `ref.size.280` |
+| `speech-bubble.width.lg` | 360 px | `ref.size.360` |
 
 </details>
 

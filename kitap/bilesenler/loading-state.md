@@ -360,8 +360,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `loading-state.gap` | 24 px | `space.md` |
 | `loading-state.padding` | 32 px | `space.lg` |
-| `loading-state.size` | 128 px |  |
-| `spinner.size.lg` | 96 px |  |
+| `loading-state.size` | 128 px | `ref.size.128` |
+| `spinner.size.lg` | 96 px | `ref.size.96` |
 
 </details>
 

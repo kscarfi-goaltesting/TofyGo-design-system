@@ -1,5 +1,5 @@
 ---
-description: "Kodda ve tasarımda kullanılan 321 anlamsal değer, adı ve karşılığıyla."
+description: "Kodda ve tasarımda kullanılan 320 anlamsal değer, adı ve karşılığıyla."
 icon: list
 tone: calm
 keywords:
@@ -74,6 +74,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `fill.progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | Çubuğun boş kısmı, kapalı anahtar, boş parça |
 | `fill.progress.full` | açık `#8350da`, koyu `#b596e9` | Dolan çubuk, açık anahtar, dolu parça |
 | `fill.secondary.default` | açık `#e3ddfc`, koyu `#5b4386` | İkincil buton |
+| `fill.secondary.on-calm` | açık `#ffffff`, koyu `#5b4386` | İkincil butonun sakin zemindeki dolgusu. Açık temada zemin butonla aynı renktedir, buton orada beyazdır |
 | `fill.secondary.pressed` | açık `#d7cbf7`, koyu `#6b529b` | Basılı ikincil buton ve basılı çip |
 | `fill.star.empty` | açık `#d7cbf7`, koyu `#5b4386` | Boş yıldız: gri değil, açık marka tonu |
 | `fill.star.full` | açık `#3a2462`, koyu `#ffd966` | Dolu yıldız |
@@ -89,7 +90,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `surface.lifted` | açık `#ffffff`, koyu `#4a3175` | Oyuğun içinde kalkan parça: SegmentedControl'ün seçimi. Her modda oyuktan açık |
 | `surface.media` | `#241640` | Videonun arkası |
 | `surface.overlay` | açık `#ffffff`, koyu `#3a2462` | Açılır katman: Dialog, Sheet, Popover, Toast |
-| `surface.picture` | açık `#d7cbf7`, koyu `#4a3175` | Kelime çiziminin arkasındaki leke. Krem kenar beyaz kartta silinmesin diye |
+| `surface.picture` | açık `#d7cbf7`, koyu `#6b529b` | Kelime çiziminin arkasındaki leke. Krem kenar beyaz kartta silinmesin diye |
 | `surface.raised` | açık `#ffffff`, koyu `#3a2462` | Kartın üstünde duran parça: şık, giriş alanı, geri bildirim çubuğu |
 | `surface.record` | açık `#fff4e0`, koyu `#3a2462` | Pasaport sayfası ve konuşma balonu |
 | `surface.scan` | `#ffffff` | Kameranın okuduğu kart: kare kod. Temayla değişmez, ters kodu bazı telefonlar okumaz |
@@ -142,7 +143,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `tone.finale.surface` | `#3a2462` | İlk damga ve gün bitti ekranı. İçi koyu mod sayılır |
 | `tone.notice.emblem` | açık `#ffe292`, koyu `#3a2462` | Sarı zeminin dev izi |
 | `tone.notice.surface` | açık `#ffecb3`, koyu `#2f1d52` | Ebeveyn kapısı ve bağlantı yok ekranı |
-| `tone.page.emblem` | açık `#efe8fb`, koyu `#2f1d52` | Yüzeyin dev izi: zeminin bir ton yanı |
+| `tone.page.emblem` | açık `#efe8fb`, koyu `#1c0d36` | Yüzeyin dev izi: zeminin bir ton yanı |
 | `tone.page.surface` | açık `#f7f5ff`, koyu `#241640` | Marka yüzeyi |
 | `tone.play.emblem` | açık `#ffc2b7`, koyu `#3a2462` | Mercan zeminin dev izi |
 | `tone.play.surface` | açık `#ffd4cc`, koyu `#2f1d52` | Mercan zemin |
@@ -216,6 +217,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
+| `radius.bar` | 9999 px | İlerleme, kaydırıcının izi, ayıraç, iskelet satırı |
 | `radius.card` | 24 px | Kart, pencere ve panel |
 | `radius.control.xs` | 12 px | 32 px yüksek kontrol |
 | `radius.control.sm` | 14 px | 40 px yüksek kontrol |
@@ -227,7 +229,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `radius.field.md` | 16 px | 48 px yüksek alan |
 | `radius.field.lg` | 16 px | 56 px yüksek alan ve şık |
 | `radius.field.xl` | 16 px | 64 px yüksek alan ve şık |
-| `radius.full` | 9999 px | Etiket, çip, ilerleme |
+| `radius.full` | 9999 px | Her markada daire kalan parça: radyo, avatar, nokta, mikrofon |
 | `radius.inline` | 4 px | Satır içi bağlantının odak zemini |
 | `radius.inner` | 16 px | Kartın içindeki parça |
 | `radius.label` | 16 px | Rozet gibi küçük, dolu etiketin köşesi |
@@ -237,6 +239,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `radius.place.md` | 20 px | 64 px’e kadar |
 | `radius.place.lg` | 28 px | 96 px’e kadar |
 | `radius.place.xl` | 32 px | 120 px’e kadar |
+| `radius.tag` | 9999 px | Çip, sayaç ve "Not yet" gibi durum etiketi |
 
 ## Hareket
 
@@ -277,7 +280,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `ease.flow` | 0.45, 0, 0.2, 1 | Akar |
+| `ease.flow` | 0.45, 0, 0.2, 1 | Akar. Bileşen eğriyi hareketin içinden okur; bu ad uygulamanın kendi hareketi içindir |
 | `ease.lift` | 0.3, 0, 0.2, 1 | Ağır kalkar |
 | `ease.press` | 0.6, 0, 1, 0.6 | Hızlı basar |
 | `ease.settle` | 0.2, 1.4, 0.4, 1 | Yerine oturur |
@@ -328,7 +331,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `layer.header` | 200 | Sayfanın üst çubuğu |
+| `layer.header` | 200 | Uygulamanın kendi üst çubuğu |
 | `layer.overlay` | 1000 | Pencere, alttan gelen panel ve menü |
 | `layer.raised` | 10 | Komşusunun üstüne taşan parça |
 | `layer.skip-link` | 1400 | İçeriğe atla bağlantısı: her şeyin üstünde |
@@ -344,19 +347,6 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `breakpoint.md` | 600 px | Küçük tablet |
 | `breakpoint.lg` | 840 px | Tablet ve pencere |
 | `breakpoint.xl` | 1280 px | Masaüstü |
-
-## Ses düzeyi
-
-| Token | Değer | Ne için |
-| --- | --- | --- |
-| `sound.button` | -30 | Buton basışı |
-| `sound.city-done` | -15.5 | Şehir bitti |
-| `sound.correct` | -22 | Doğru cevap |
-| `sound.music` | -20 | Kelime çalarken 12 dB iner |
-| `sound.not-yet` | -28 | "Henüz değil" |
-| `sound.tap` | -38 | Küçük dokunuş |
-| `sound.task-done` | -18 | Görev bitti |
-| `sound.voice` | -16 | Kelime sesi. Ölçünün başlangıcı |
 
 ## Kayma
 
@@ -426,12 +416,21 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `chart.first` | açık `#8350da`, koyu `#b596e9` | Rapordaki en uzun çubuk |
 | `chart.rest` | açık `#9c86cc`, koyu `#876eba` | Kalan çubuklar |
 
+## day
+
+| Token | Değer | Ne için |
+| --- | --- | --- |
+| `day.afternoon` | `#ffc2b7` | Günün dört saati: öğleden sonra |
+| `day.evening` | açık `#4a3175`, koyu `#8066b4` | Günün dört saati: akşam. Koyu temada zeminden ayrılacak kadar açıktır |
+| `day.morning` | `#ffd966` | Günün dört saati: sabah |
+| `day.noon` | `#b596e9` | Günün dört saati: öğle |
+
 ## default-size
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
 | `default-size.button` | çocuk lg, yetişkin md | `size` verilmeyen Button ve IconButton |
-| `default-size.field` | md | `size` verilmeyen form alanı |
+| `default-size.navigation` | çocuk lg, yetişkin md | `size` verilmeyen NavigationBar ve SideNavigation |
 | `default-size.row` | çocuk lg, yetişkin md | `size` verilmeyen liste satırı |
 
 ## game
@@ -495,4 +494,4 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 ## Bileşen token’ları
 
-1609 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
+1610 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.

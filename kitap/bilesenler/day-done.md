@@ -163,6 +163,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Alanı doldurur, buton altta kalır. |
 | **Yatay telefon** | Ekran 480 pikselden kısaysa karakter cümlenin yanına geçer. Buton ilk ekranda kalır. |
 | **Uzun metin** | Cümle alt satıra iner, alan içeriğiyle uzar. |
+| **Maskotu olmayan marka** | Maskotun yerinde bir ay durur. Düzen aynıdır. |
 | **Boş hâl** | Başlık verilmezse `reason` değerine göre hazır cümlesi yazar. |
 | **Hata hâli** | Yoktur: gün her zaman iyi biter. Bitmeyen görev eksik diye anılmaz. |
 

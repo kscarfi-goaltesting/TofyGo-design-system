@@ -338,15 +338,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `indicator.count.sm` | 20 px |  |
-| `indicator.count.md` | 24 px |  |
+| `indicator.count.sm` | 20 px | `ref.size.20` |
+| `indicator.count.md` | 24 px | `ref.size.24` |
 | `indicator.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `indicator.gap` | 2 px |  |
+| `indicator.gap` | 2 px | `ref.size.2` |
 | `indicator.padding` | 4 px | `inner.xs` |
 | `indicator.paper` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
-| `indicator.radius` | 9999 px | `radius.full` |
-| `indicator.size.sm` | 12 px |  |
-| `indicator.size.md` | 16 px |  |
+| `indicator.radius` | 9999 px | `radius.tag` |
+| `indicator.size.sm` | 12 px | `ref.size.12` |
+| `indicator.size.md` | 16 px | `ref.size.16` |
 | `indicator.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `indicator.type` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
 

@@ -367,11 +367,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `character-stage.size.xl` | 480 px |  |
+| `character-stage.size.xl` | 480 px | `ref.size.480` |
 | `character-stage.tallest.narrow` | 0.6 |  |
-| `sound-welcome.answer` | 160 px |  |
+| `sound-welcome.answer` | 160 px | `ref.size.160` |
 | `sound-welcome.answer-gap` | 16 px | `space.sm` |
-| `sound-welcome.column` | 360 px |  |
+| `sound-welcome.column` | 360 px | `ref.size.360` |
 | `sound-welcome.column-short` | 480 px | `size.content.narrow` |
 | `sound-welcome.gap` | 32 px | `space.lg` |
 | `sound-welcome.gap-short` | 24 px | `space.md` |

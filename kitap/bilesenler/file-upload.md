@@ -233,7 +233,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
   overflow: clip;
   inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
   block-size: 20px; /* token-dışı: örneğin ölçüsü */
-  border-radius: var(--tg-radius-full);
+  border-radius: var(--tg-radius-bar);
   background-color: var(--tg-fill-progress-empty);
 }
 
@@ -307,12 +307,12 @@ export default function Bar() {
         accessibilityLabel="Lesson"
         accessibilityValue={{ min: 0, max: 10, now: done }}
         // token-dışı: örneğin ölçüsü
-        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.empty }}
       >
         <Animated.View
           style={[
             // Genişlik değil konum canlanır: ekran yeniden dizilmez.
-            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            { height: '100%', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
             transition(t.motion.progress, 'transform'),
           ]}
         />
@@ -528,8 +528,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `file-upload.name` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `file-upload.padding.md` | 24 px | `space.md` |
 | `file-upload.padding.lg` | 32 px | `space.lg` |
-| `file-upload.place.md` | 48 px |  |
-| `file-upload.place.lg` | 64 px |  |
+| `file-upload.place.md` | 48 px | `ref.size.48` |
+| `file-upload.place.lg` | 64 px | `ref.size.64` |
 | `file-upload.place-fill` | açık `#efe8fb`, koyu `#241640` | `surface.sunken` |
 | `file-upload.place-radius.md` | 16 px | `radius.inner` |
 | `file-upload.place-radius.lg` | 24 px | `radius.card` |

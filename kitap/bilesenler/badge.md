@@ -380,11 +380,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `badge.gap` | 4 px | `inner.xs` |
-| `badge.height.sm` | 28 px |  |
-| `badge.height.md` | 32 px |  |
+| `badge.height.sm` | 28 px | `ref.size.28` |
+| `badge.height.md` | 32 px | `ref.size.32` |
 | `badge.padding.sm` | 12 px | `inner.md` |
 | `badge.padding.md` | 12 px | `inner.md` |
-| `badge.padding-block.sm` | 2 px |  |
+| `badge.padding-block.sm` | 2 px | `ref.size.2` |
 | `badge.padding-block.md` | 4 px | `inner.xs` |
 | `badge.padding-icon.sm` | 4 px | `inner.xs` |
 | `badge.padding-icon.md` | 4 px | `inner.xs` |

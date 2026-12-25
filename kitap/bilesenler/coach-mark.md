@@ -412,7 +412,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `character-stage.size.sm` | 96 px |  |
+| `character-stage.size.sm` | 96 px | `ref.size.96` |
 | `coach-mark.border` | açık `#8066b4`, koyu `#9c86cc` | `overlay.border` |
 | `coach-mark.fill` | açık `#fff4e0`, koyu `#3a2462` | `surface.record` |
 | `coach-mark.gap` | 12 px | `inner.md` |
@@ -423,11 +423,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `coach-mark.radius` | 20 px | `radius.control.lg` |
 | `coach-mark.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `coach-mark.step-type` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
-| `coach-mark.tail` | 32 px |  |
+| `coach-mark.tail` | 32 px | `ref.size.32` |
 | `coach-mark.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `coach-mark.type` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `coach-mark.width` | 320 px |  |
-| `coach-mark.words-width` | 120 px |  |
+| `coach-mark.width` | 320 px | `ref.size.320` |
+| `coach-mark.words-width` | 120 px | `ref.size.120` |
 | `overlay.edge` | 12 px | `inner.md` |
 | `overlay.scale` | 0.96 | `scale.layer` |
 

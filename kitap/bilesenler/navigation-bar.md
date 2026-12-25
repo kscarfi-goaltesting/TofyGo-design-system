@@ -433,13 +433,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `navigation.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `navigation-bar.edge` | 8 px | `inner.sm` |
 | `navigation-bar.gap` | 8 px | `offset.touch` |
-| `navigation-bar.height.md` | 64 px |  |
-| `navigation-bar.height.lg` | 80 px |  |
+| `navigation-bar.height.md` | 64 px | `ref.size.64` |
+| `navigation-bar.height.lg` | 80 px | `ref.size.80` |
 | `navigation-bar.icon-gap` | 4 px | `inner.xs` |
 | `navigation-bar.item-inset.md` | 8 px | `inner.sm` |
 | `navigation-bar.item-inset.lg` | 12 px | `inner.md` |
-| `navigation-bar.item-padding` | 0 px |  |
-| `navigation-bar.narrow` | 320 px |  |
+| `navigation-bar.item-padding` | 0 px | `space.none` |
+| `navigation-bar.narrow` | 320 px | `ref.size.320` |
 | `navigation-bar.padding` | 8 px | `inner.sm` |
 | `navigation-bar.type.md` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
 | `navigation-bar.type.lg` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |

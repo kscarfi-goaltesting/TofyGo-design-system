@@ -449,7 +449,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `list-item.arrow-pull` | 8 px |  |
+| `list-item.arrow-pull` | 8 px | `ref.size.8` |
 | `list-item.bleed` | 12 px | `inner.md` |
 | `list-item.border.divider` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `list-item.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
@@ -479,11 +479,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `list-item.text.description` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `list-item.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `list-item.text.title` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `list-item.text-basis` | 120 px |  |
+| `list-item.text-basis` | 120 px | `ref.size.120` |
 | `list-item.tile.default` | çocuk 40 px, yetişkin 32 px | `list-item.tile.lg` |
-| `list-item.tile.sm` | 24 px |  |
-| `list-item.tile.md` | 32 px |  |
-| `list-item.tile.lg` | 40 px |  |
+| `list-item.tile.sm` | 24 px | `ref.size.24` |
+| `list-item.tile.md` | 32 px | `ref.size.32` |
+| `list-item.tile.lg` | 40 px | `ref.size.40` |
 | `list-item.tile-radius` | 12 px | `radius.control.xs` |
 | `list-item.title.default` | Atkinson Hyperlegible Next 700, 18/1.3 | `list-item.title.lg` |
 | `list-item.title.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
@@ -494,7 +494,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.primary` `icon.reward` `icon.soft` `line-width.divider` `line-width.selected` `radius.full` `size.touch` `text.soft`
+Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.primary` `icon.reward` `icon.soft` `line-width.divider` `line-width.selected` `radius.bar` `size.touch` `text.soft`
 
 ## Yakın bileşenler
 

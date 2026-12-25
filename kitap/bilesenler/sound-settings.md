@@ -35,7 +35,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/sound-settings--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/sound-settings--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
 ## Ne zaman kullanılır
 
@@ -187,8 +187,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Olmayan kanal** | Tablet titremez, bazı tarayıcılar da titremez. Satır gizlenmez, "Not on this device." yazar. |
 | **Kelimenin sesi** | Bu ayarlara bağlı değildir. Üç kanal kapalıyken de `AudioButton` çalışır. |
 | **Oynatıcı** | Ayarları `AppProvider`'a verilen `player` tutar. Uygulama seçimi `onSettingsChange` içinde saklar. |
-| **Müzik** | Uygulama `createMusic` çağırınca satır kendiliğinden açılır. Çağırmazsa satırda "Not on this device." yazar. |
-| **Boş hâl** | Yoktur: üç satır her zaman durur. |
+| **Müzik** | Uygulama `createMusic` çağırınca satırı gelir. Çağırmazsa satır hiç çizilmez: açılacak bir müzik yoktur. |
+| **Boş hâl** | Markanın sesi, titreşimi ya da müziği yoksa o satır da çizilmez. Üçü de yoksa yalnızca kelimenin sözü kalır. |
 | **Hata hâli** | Oynatıcı verilmediyse anahtarlar kapalıdır ve basılmaz. Konsol geliştiriciye ne vereceğini söyler. |
 
 ## Hareket
@@ -411,10 +411,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `choice.padding-block` | 8 px | `inner.sm` |
-| `choice.text-gap` | 2 px |  |
+| `choice.text-gap` | 2 px | `ref.size.2` |
 | `choice.type.md` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `divider.fill` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `divider.radius` | 9999 px | `radius.full` |
+| `divider.radius` | 9999 px | `radius.bar` |
 | `divider.thickness` | 2 px | `line-width.divider` |
 | `sound-settings.column-gap` | 24 px | `space.md` |
 | `sound-settings.gap` | 8 px | `space.xs` |

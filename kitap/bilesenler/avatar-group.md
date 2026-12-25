@@ -298,9 +298,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `avatar.radius.sm` | 12 px | `radius.place.sm` |
 | `avatar.radius.md` | 20 px | `radius.place.md` |
 | `avatar.radius.lg` | 32 px | `radius.place.xl` |
-| `avatar.size.sm` | 32 px |  |
-| `avatar.size.md` | 48 px |  |
-| `avatar.size.lg` | 80 px |  |
+| `avatar.size.sm` | 32 px | `ref.size.32` |
+| `avatar.size.md` | 48 px | `ref.size.48` |
+| `avatar.size.lg` | 80 px | `ref.size.80` |
 
 </details>
 

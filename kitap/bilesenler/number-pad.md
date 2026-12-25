@@ -350,8 +350,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `number-pad.gap` | 8 px | `space.xs` |
 | `number-pad.key.md` | 56 px | `size.control.lg` |
 | `number-pad.key.lg` | 64 px | `size.control.xl` |
-| `number-pad.max-width.md` | 280 px |  |
-| `number-pad.max-width.lg` | 320 px |  |
+| `number-pad.max-width.md` | 280 px | `ref.size.280` |
+| `number-pad.max-width.lg` | 320 px | `ref.size.320` |
 | `number-pad.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `number-pad.radius.md` | 20 px | `radius.control.lg` |
 | `number-pad.radius.lg` | 24 px | `radius.control.xl` |

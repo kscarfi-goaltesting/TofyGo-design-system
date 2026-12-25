@@ -382,7 +382,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `answer-option.row` | 840 px | `breakpoint.lg` |
-| `answer-option.tile-min` | 128 px |  |
+| `answer-option.tile-min` | 128 px | `ref.size.128` |
 
 </details>
 

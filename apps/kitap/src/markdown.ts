@@ -110,7 +110,7 @@ export const emblemSymbol = `<svg class="gizli" aria-hidden="true"><symbol id="p
 export function sizeOf(file: string): [number, number] {
   const data = readFileSync(file);
   if (file.endsWith('.svg')) {
-    const box = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(data.toString('utf8'));
+    const box = /viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/.exec(data.toString('utf8'));
     if (!box) throw new Error(`${file}: viewBox yok`);
     return [Math.round(Number(box[1])), Math.round(Number(box[2]))];
   }

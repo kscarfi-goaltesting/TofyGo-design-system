@@ -264,7 +264,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `children` (zorunlu) | `ReactNode` |  | Metnin kendisi. Başlık için Heading, form alanının adı için alanın `label` değeri kullanılır. |
-| `size` | `'word' \| 'question' \| 'body' \| 'label' \| 'helper'` | `'body'` | `word` öğretilen kelime, `question` soru cümlesi, `body` metin, `label` alan adı, `helper` yardımcı metin. |
+| `size` | `'word' \| 'question' \| 'body' \| 'label' \| 'helper'` | `'body'` | `word` öğretilen kelime, `question` soru cümlesi, `body` metin, `label` alan adı, `helper` yardımcı metin. Cümlenin içinde verilmezse cümlenin boyunu alır. |
 | `strong` | `boolean` |  | Kalın yazar. `word`, `question` ve `label` zaten kalındır. |
 | `tone` | `'default' \| 'soft'` | `'default'` | `soft` yardımcı bilgidir. Önemli bilgi `soft` yazılmaz. |
 | `align` | `'start' \| 'center' \| 'end'` | `'start'` | `start` okunan metin, `center` tek başına duran kısa söz, `end` alt alta duran sayılar içindir. |

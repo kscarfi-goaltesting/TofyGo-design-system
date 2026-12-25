@@ -1,5 +1,6 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { JourneyMap } from './JourneyMap.tsx';
 
@@ -24,6 +25,18 @@ describe('JourneyMap', () => {
     expect(container.querySelector('button')).toBeNull();
     await expectNoAxeProblems(container);
   });
+
+  it.skipIf(!canForceColors)('yüksek karşıtlıkta gidilen yol kalandan ayrılır', () =>
+    withForcedColors(async () => {
+      const { container } = await render(<JourneyMap label="Your journey" stops={stops} current="london" />);
+      const ink = (print: Element) => getComputedStyle(print.querySelector('svg :is(path, ellipse, use)')!).fill;
+      const prints = [...container.querySelectorAll('.ds-journey-map__print')];
+      const [done, left] = [prints.filter((print) => print.matches('[data-walked]')), prints.filter((print) => !print.matches('[data-walked]'))].map((part) => new Set(part.map(ink)));
+      expect([done!.size, left!.size]).toEqual([1, 1]);
+      expect(done).not.toEqual(left);
+      expect(new Set(prints.map((print) => getComputedStyle(print).opacity))).toEqual(new Set(['1']));
+    }),
+  );
 
   it('yalnızca yeni yolu adım adım yürür, varınca bir kez haber verir', async () => {
     const arrive = vi.fn();

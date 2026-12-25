@@ -381,18 +381,18 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `character-stage.size.sm` | 96 px |  |
-| `journey-map.column` | 280 px |  |
+| `character-stage.size.sm` | 96 px | `ref.size.96` |
+| `journey-map.column` | 280 px | `ref.size.280` |
 | `journey-map.here` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `journey-map.max-width` | 360 px |  |
+| `journey-map.max-width` | 360 px | `ref.size.360` |
 | `journey-map.place` | açık `#7345c4`, koyu `#633da4` | `tone.brand.emblem` |
 | `journey-map.text-gap` | 8 px | `space.xs` |
 | `journey-map.walked` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `stamp.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
-| `stamp.dash` | 8 px |  |
-| `stamp.dash-gap` | 8 px |  |
+| `stamp.dash` | 8 px | `ref.size.8` |
+| `stamp.dash-gap` | 8 px | `ref.size.8` |
 | `stamp.line.md` | 2 px | `line-width.control` |
-| `stamp.size.md` | 96 px |  |
+| `stamp.size.md` | 96 px | `ref.size.96` |
 
 </details>
 

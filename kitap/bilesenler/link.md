@@ -407,8 +407,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `link.gap` | 4 px | `inner.xs` |
 | `link.height` | 48 px | `size.touch` |
-| `link.icon-drop` | 4 px |  |
-| `link.icon-size` | 20 px |  |
+| `link.icon-drop` | 4 px | `ref.size.4` |
+| `link.icon-size` | 20 px | `ref.size.20` |
 | `link.padding` | 8 px | `space.xs` |
 | `link.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `link.radius.inline` | 4 px | `radius.inline` |
@@ -418,9 +418,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `link.text.pressed` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `link.text.visited` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `link.type` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `link.underline.default` | 2 px |  |
-| `link.underline.hover` | 3 px |  |
-| `link.underline.offset` | 4 px |  |
+| `link.underline.default` | 2 px | `ref.size.2` |
+| `link.underline.hover` | 3 px | `ref.size.3` |
+| `link.underline.offset` | 4 px | `ref.size.4` |
 
 </details>
 

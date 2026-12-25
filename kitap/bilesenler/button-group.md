@@ -346,7 +346,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `button-group.gap.sm` | 16 px | `inner.lg` |
 | `button-group.gap.md` | 8 px | `offset.touch` |
 | `button-group.radius` | 4 px | `radius.inline` |
-| `button-group.seam` | 2 px |  |
+| `button-group.seam` | 2 px | `ref.size.2` |
 
 </details>
 

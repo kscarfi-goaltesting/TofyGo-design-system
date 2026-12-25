@@ -478,8 +478,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `option.height.md` | 48 px | `size.control.md` |
 | `option.height.lg` | 56 px | `size.control.lg` |
 | `time-picker.list-rows` | 6.5 |  |
-| `time-picker.list-width` | 240 px |  |
-| `time-picker.max-width` | 240 px |  |
+| `time-picker.list-width` | 240 px | `ref.size.240` |
+| `time-picker.max-width` | 240 px | `ref.size.240` |
 
 </details>
 

@@ -349,10 +349,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `screen-transition.steps.bottom` | 96 px |  |
+| `screen-transition.steps.bottom` | 96 px | `ref.size.96` |
 | `screen-transition.steps.fill` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
 | `screen-transition.steps.gap` | 16 px | `inner.lg` |
-| `screen-transition.steps.size` | 32 px |  |
+| `screen-transition.steps.size` | 32 px | `ref.size.32` |
 | `screen-transition.walk` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
 
 </details>

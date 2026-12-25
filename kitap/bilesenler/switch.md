@@ -383,12 +383,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `switch.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `switch.border.disabled` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
 | `switch.border.hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
-| `switch.height.sm` | 24 px |  |
-| `switch.height.md` | 28 px |  |
-| `switch.height.lg` | 32 px |  |
-| `switch.knob.sm` | 16 px |  |
-| `switch.knob.md` | 20 px |  |
-| `switch.knob.lg` | 24 px |  |
+| `switch.height.sm` | 24 px | `ref.size.24` |
+| `switch.height.md` | 28 px | `ref.size.28` |
+| `switch.height.lg` | 32 px | `ref.size.32` |
+| `switch.knob.sm` | 16 px | `ref.size.16` |
+| `switch.knob.md` | 20 px | `ref.size.20` |
+| `switch.knob.lg` | 24 px | `ref.size.24` |
 | `switch.knob-fill.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `switch.knob-fill.off` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `switch.knob-fill.on` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
@@ -399,9 +399,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `switch.track.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `switch.track.off` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `switch.track.on` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `switch.width.sm` | 40 px |  |
-| `switch.width.md` | 48 px |  |
-| `switch.width.lg` | 56 px |  |
+| `switch.width.sm` | 40 px | `ref.size.40` |
+| `switch.width.md` | 48 px | `ref.size.48` |
+| `switch.width.lg` | 56 px | `ref.size.56` |
 
 </details>
 

@@ -279,7 +279,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Home ve End</kbd> | En küçük ve en büyük değere gider. |
 
 - Web’de gerçek bir `input type="range"` alanıdır, formla birlikte gönderilir.
-- Telefonda ekran okuyucu yukarı ve aşağı kaydırarak değiştirir. Çok adımlı şeritte her kaydırış yolun yirmide biridir.
+- Native’de ok tuşu yoktur: ekran okuyucu yukarı ve aşağı kaydırarak değiştirir. Çok adımlı şeritte her kaydırış yolun yirmide biridir.
 
 ## Kod
 
