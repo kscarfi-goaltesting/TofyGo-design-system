@@ -21,6 +21,7 @@ export const spared: { component: string; prop: string; why: string }[] = [
   { component: 'Badge', prop: 'tone', why: 'Rozet hep bir kelime taşır, anlamı o söyler' },
   { component: 'Button', prop: 'variant', why: 'Ne yapacağını butonun kelimesi söyler' },
   { component: 'IconButton', prop: 'variant', why: 'Ne yapacağını ikonun biçimi söyler' },
+  { component: 'Link', prop: 'tone', why: 'Silmeye götüren bağlantının ikonu zorunludur: ikonsuzu geliştirme modunda uyarır (`useDanger`). Ne olacağını yazısı söyler' },
   { component: 'IconButton', prop: 'selected', why: 'Seçilince ikonu `selectedIcon` değiştirir; belgede ikonsuz seçim yanlış örnektir' },
   { component: 'Icon', prop: 'tone', why: 'Anlam ikonun biçimindedir, rengi seçen yanındaki bileşendir' },
   { component: 'EmptyState', prop: 'character', why: 'Karakterin hareketinin adıdır, bir durum söylemez' },

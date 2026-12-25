@@ -18,7 +18,7 @@ import { meanings } from './lib/meanings.ts';
 import { showStory } from './lib/story.ts';
 import { serve } from './lib/serve.ts';
 import { defaultBrand } from '../packages/brand/build/read.ts';
-import { root } from './lib/site.ts';
+import { branded, root } from './lib/site.ts';
 
 
 const { values } = parseArgs({ options: { base: { type: 'string' }, only: { type: 'string' }, haric: { type: 'string' }, yalniz: { type: 'string' }, json: { type: 'string' }, jobs: { type: 'string', default: '4' } } });
@@ -466,7 +466,7 @@ async function pages(): Promise<Outcome> {
       await box.getByRole('button', { name: /Kopyala/ }).first().click();
       await page.waitForFunction(() => 'copied' in window);
       const text = await page.evaluate(() => { const { copied } = window as unknown as { copied: string }; delete (window as { copied?: string }).copied; return copied; });
-      if (text.trim() !== platformCode(example, platform)) problems.push(`${name}: kopyalanan ${tab} kodu dosyadakiyle aynı değil`);
+      if (text.trim() !== branded(platformCode(example, platform))) problems.push(`${name}: kopyalanan ${tab} kodu dosyadakiyle aynı değil`);
       else copied++;
       await box.getByRole('button', { name: /Kopyala/ }).first().waitFor({ timeout: 6000 });
     }
@@ -596,7 +596,8 @@ const chosen = (values.only?.split(',') ?? Object.keys(tests)).filter((id) => !l
 const results: Record<string, Outcome> = {};
 for (const id of chosen) {
   const started = performance.now();
-  const outcome = await tests[id]!().catch((error: Error) => ({ summary: '', problems: [`deneme yarıda kaldı: ${error.message.slice(0, 400)}`] }));
+  // Alt komutun hatası iletinin başında değil sonundadır.
+  const outcome = await tests[id]!().catch((error: Error & { stdout?: Buffer; stderr?: Buffer }) => ({ summary: '', problems: [`deneme yarıda kaldı: ${error.message.slice(0, 300)}\n${`${error.stdout ?? ''}${error.stderr ?? ''}`.trim().slice(-1500)}`] }));
   results[id] = outcome;
   const seconds = ((performance.now() - started) / 1000).toFixed(0);
   console.log(outcome.problems.length ? `✗ ${id} (${seconds} sn)\n${outcome.problems.map((problem) => `    ${problem}`).join('\n')}` : `✓ ${id}: ${outcome.summary} (${seconds} sn)`);

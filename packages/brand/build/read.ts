@@ -5,6 +5,8 @@ import { join, resolve } from 'node:path';
 export const root = resolve(import.meta.dirname, '../../..');
 /** Markaların klasörü. Başka yerde duran marka da kurulabilir: `DS_BRANDS=/yol pnpm marka acme`. */
 export const brandsDir = resolve(process.env['DS_BRANDS'] ?? join(root, 'brands'));
+/** Bu deponun kendi markaları. Hikâyelerin ve belgelerin sözü bunların varsayılanınındır. */
+export const homeDir = join(root, 'brands');
 const list = join(brandsDir, 'brands.json');
 /** Üretilen dosyaları doğrudan paketlerin içine yazılan marka. Öbürleri `brands/<id>/dist` içine yazılır. */
 export const defaultBrand = existsSync(list) ? (JSON.parse(readFileSync(list, 'utf8')) as { default: string }).default : '';
@@ -164,8 +166,8 @@ export class BrandError extends Error {
   override name = 'BrandError';
 }
 
-export function readBrand(id: string): Brand {
-  const dir = join(brandsDir, id);
+export function readBrand(id: string, folder = brandsDir): Brand {
+  const dir = join(folder, id);
   const path = (...parts: string[]) => join(dir, ...parts);
   const has = (...parts: string[]) => existsSync(path(...parts));
   const read = <T>(file: string): T | undefined => {

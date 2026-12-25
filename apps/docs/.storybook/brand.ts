@@ -1,15 +1,18 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Alias, AliasOptions, Plugin } from 'vite';
-import { defaultBrand, readBrand } from '../../../packages/brand/build/read.ts';
+import { homeDir, readBrand } from '../../../packages/brand/build/read.ts';
 
 /** Vite takma adları iki biçimde alır: nesne ya da liste. Sıra önemli olduğunda liste gerekir. */
 export const aliasList = (alias: AliasOptions | undefined): Alias[] => (Array.isArray(alias) ? [...(alias as Alias[])] : Object.entries(alias ?? {}).map(([find, replacement]) => ({ find, replacement: String(replacement) })));
 
 /**
- * Örnek ekranların ve hikâyelerin sözü varsayılan markanındır: "Tofy is waiting at the station."
+ * Örnek ekranların ve hikâyelerin sözü bu deponun varsayılan markasınındır: "Tofy is waiting at the station."
  * Başka markanın derlemesinde uygulamanın, maskotun ve amblemin adı o markanınkiyle değişir; maskotu yoksa uygulamanın adı geçer.
  */
 export function brandWords(id: string): Plugin {
-  const from = readBrand(defaultBrand);
+  // Derlenen marka başka bir klasörde durabilir (`DS_BRANDS`); hikâyeler hep burada yazılıdır.
+  const from = readBrand((JSON.parse(readFileSync(join(homeDir, 'brands.json'), 'utf8')) as { default: string }).default, homeDir);
   const to = readBrand(id);
   const words: [RegExp, string][] = [
     [new RegExp(`\\b${from.json.name}\\b`, 'g'), to.json.name],
@@ -20,7 +23,7 @@ export function brandWords(id: string): Plugin {
     name: 'ds-brand-words',
     enforce: 'pre',
     transform(code, file) {
-      if (id === defaultBrand || !/\/apps\/docs(-native)?\/src\/.*\.tsx?(\?|$)/.test(file)) return null;
+      if (from.json.name === to.json.name || !/\/apps\/docs(-native)?\/src\/.*\.tsx?(\?|$)/.test(file)) return null;
       return { code: words.reduce((text, [word, own]) => text.replace(word, own), code), map: null };
     },
   };

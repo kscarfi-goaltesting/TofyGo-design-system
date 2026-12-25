@@ -8,6 +8,7 @@ import * as T from '../index.ts';
 const places: Record<string, ReactElement> = {
   Button: <T.Button variant="danger" icon={TrashIcon}>Delete the class</T.Button>,
   IconButton: <T.IconButton variant="danger" icon={TrashIcon} label="Delete the class" />,
+  Link: <T.Link tone="danger" icon={TrashIcon} onPress={() => {}}>Delete the class</T.Link>,
   Alert: <T.Alert tone="danger" title="The report was not saved" />,
   Banner: <T.Banner tone="danger" title="The payment did not go through" />,
   Badge: <T.Badge tone="danger">Closed</T.Badge>,
@@ -45,15 +46,12 @@ describe('kırmızı yalnızca yetişkinindir', () => {
     expect(said()).toContain('status="danger"');
   });
 
-  it('kırmızı tek başına bir şey söylemez: ikonsuz işi ve cümlesiz alanı uyarır', async () => {
-    await render(
-      <>
-        <T.Button variant="danger">Delete the class</T.Button>
-        <T.TextField label="Email" status="danger" />
-      </>,
-      { audience: 'adult' },
-    );
-    expect(said()).toContain('icon={TrashIcon}');
-    expect(said()).toContain('`message` ile ne yapılacağını yaz');
+  it.each([
+    ['Button', <T.Button key="b" variant="danger">Delete the class</T.Button>, 'icon={TrashIcon}'],
+    ['Link', <T.Link key="l" tone="danger" onPress={() => {}}>Delete the class</T.Link>, 'icon={TrashIcon}'],
+    ['TextField', <T.TextField key="t" label="Email" status="danger" />, '`message` ile ne yapılacağını yaz'],
+  ])('kırmızı tek başına bir şey söylemez: ikonsuz %s ya da cümlesiz alan uyarır', async (_name, ui, advice) => {
+    await render(ui, { audience: 'adult' });
+    expect(said()).toContain(advice);
   });
 });
