@@ -140,7 +140,7 @@ export function isWalked({ at, to, ratio, reached }: Trip, road: number, print: 
 export const isStamped = ({ at, to, reached }: Trip, index: number): boolean => index < reached || (index === at && to !== null && to > at);
 
 /** Karakterin yeri: yürürken sıradaki izin üstünde, dururken durağın üstünde. Damgalı durakta damganın yanında durur. */
-export function characterSpot({ stops, prints, beside }: Road, trip: Trip, steps: number): { x: number; y: number; faces: 1 | -1 } {
+export function characterSpot({ stops, prints, beside, print }: Road, trip: Trip, steps: number): { x: number; y: number; faces: 1 | -1 } {
   const { at, to } = trip;
   const here = stops[at] ?? { x: 0, y: 0, turn: 0 };
   if (to === null) {
@@ -150,7 +150,13 @@ export function characterSpot({ stops, prints, beside }: Road, trip: Trip, steps
   }
   const road = prints.slice(Math.min(at, to), Math.max(at, to)).flat();
   const way = to > at ? road : [...road].reverse();
-  const next = way[Math.min(way.length, Math.ceil((trip.step + 1) * (way.length / steps))) - 1] ?? here;
-  const goal = stops[to] ?? here;
-  return { x: next.x, y: next.y, faces: goal.x < here.x ? -1 : 1 };
+  // Yüzü attığı adıma dönüktür: birden çok durak geçerken yol bir sağa bir sola kıvrılır. Yana bir iz kadar bile gitmeyen adımda yönü değişmez.
+  let last: Pick<Spot, 'x' | 'y'> = here;
+  let faces: 1 | -1 = (stops[to] ?? here).x < here.x ? -1 : 1;
+  for (let step = 0; step <= trip.step; step += 1) {
+    const next = way[Math.min(way.length, Math.ceil((step + 1) * (way.length / steps))) - 1] ?? last;
+    if (Math.abs(next.x - last.x) > print) faces = next.x < last.x ? -1 : 1;
+    last = next;
+  }
+  return { x: last.x, y: last.y, faces };
 }

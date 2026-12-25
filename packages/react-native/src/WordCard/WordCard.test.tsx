@@ -1,7 +1,7 @@
 import { act, userEvent } from '@testing-library/react-native';
 import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
-import { Dimensions } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { WordCard } from './WordCard.tsx';
 
@@ -88,6 +88,18 @@ describe('WordCard', () => {
     await user.press(getByRole('button', { name: 'Listen: hat' }));
     await audio.emit({ type: 'error' });
     expect(getByText('No sound right now. Try again.')).toBeTruthy();
+  });
+
+  it('sözün yeri yazıyla birlikte büyür: ses gelmeyince buton kelimenin üstüne binmez', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 2 });
+    const audio = fakeAudio();
+    const { getByRole } = await render(<WordCard text="hat" word="hat" audio="hat.mp3" />, { createAudio: audio.createAudio });
+    const room = () => (StyleSheet.flatten(getByRole('article').props.style) as { paddingBottom: number }).paddingBottom;
+    const before = room();
+    await user.press(getByRole('button', { name: 'Listen: hat' }));
+    await audio.emit({ type: 'error' });
+    expect(room() - before).toBe(2 * getTokens().wordFace.message);
+    window.mockRestore();
   });
 
   it('adı yalnızca kelimeyse İngilizce okunur', async () => {

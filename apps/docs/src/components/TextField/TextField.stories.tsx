@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { controlSizes } from '@ds/core';
 import { MailIcon, SearchIcon } from '@ds/icons';
-import { Button, Stack, TextField } from '@ds/ui';
+import { Button, Grid, Stack, TextField } from '@ds/ui';
 import { AdultOnly, ChildOnly } from '../../adult-only.tsx';
 import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -46,9 +46,10 @@ export const Checking: Story = {
   },
 };
 
+/** Boylar, sonuçlar, sınır, salt okunur ve kapalı hâller. */
 export const Overview: Story = {
   render: () => (
-    <Stack gap="md">
+    <Grid itemWidth="md" gap="lg">
       {controlSizes.filter((size) => size !== 'xs').map((size) => (
         <TextField key={size} size={size} label={`Size ${size}`} placeholder="Example" icon={size === 'md' ? SearchIcon : undefined} suffix={size === 'lg' ? 'words' : undefined} />
       ))}
@@ -63,7 +64,7 @@ export const Overview: Story = {
       <ChildOnly>
         <TextField label="The word you hear" status="not-yet" message="Not yet. One letter is missing." defaultValue="brige" />
       </ChildOnly>
-    </Stack>
+    </Grid>
   ),
 };
 

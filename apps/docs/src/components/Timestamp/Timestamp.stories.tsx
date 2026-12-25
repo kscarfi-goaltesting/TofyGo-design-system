@@ -38,8 +38,16 @@ export const InText: Story = {
     );
   },
 };
+/** Cümlenin ortasında söz küçük harfle başlar. */
+export const Lowercase: Story = {
+  render: () => (
+    <Text>
+      Deniz had a lesson <Timestamp value={on(-1, 17, 40)} lowercase />. The next report comes <Timestamp value={on(1, 18, 0)} lowercase />.
+    </Text>
+  ),
+};
 
-/** Uzaklaştıkça değişen yazı, dört yazılış, üç boy ve sakin ton. */
+/** Uzaklaştıkça değişen yazı, dört yazılış, üç boy, sakin ton ve cümlenin içi. */
 export const Overview: Story = {
   render: function Render() {
     const opened = useOpened();
@@ -78,6 +86,9 @@ export const Overview: Story = {
               <Timestamp key={size} size={size} value={opened - 12 * MINUTE} />
             ))}
             <Timestamp value={opened - 12 * MINUTE} size="helper" tone="soft" />
+            <Text>
+              Deniz had a lesson <Timestamp value={on(-1, 17, 40)} lowercase />.
+            </Text>
           </Stack>
         </Card>
       </Stack>

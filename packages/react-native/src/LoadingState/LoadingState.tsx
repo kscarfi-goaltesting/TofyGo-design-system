@@ -47,8 +47,6 @@ export function LoadingState({ title, longMessage, action, size = 'lg', phase: f
   );
   const emblems = (
     <>
-      {/* Çocuk ekranında valizi karakter hazırlar. Poz durur; tek hareket parçalarındır. */}
-      {hasCharacter && size === 'lg' && audience === 'child' && <CharacterStage pose="suitcase" size="xl" alt="" />}
       <LargeSpinner size={size} />
       <Heading level={2} size={size === 'lg' ? 'title' : 'card'} align="center">
         {name}
@@ -59,7 +57,8 @@ export function LoadingState({ title, longMessage, action, size = 'lg', phase: f
     <Animated.View ref={ref} testID={testID} style={[size === 'lg' && styles.fill, rowItem, style, shown && animate([fade, t.motion.fade])]}>
       {shown &&
         (size === 'lg' ? (
-          <StateScreen tone="calm" action={more}>
+          // Çocuk ekranında valizi karakter hazırlar. Poz durur; tek hareket parçalarındır.
+          <StateScreen tone="calm" art={hasCharacter && audience === 'child' && <CharacterStage pose="suitcase" size="xl" alt="" />} action={more}>
             {emblems}
           </StateScreen>
         ) : (

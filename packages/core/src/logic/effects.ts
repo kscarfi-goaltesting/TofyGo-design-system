@@ -65,6 +65,30 @@ export function useMoment(gate: Pick<SoundGate, 'get'> = soundGate): (moment: Mo
   );
 }
 
+/** Yeni açılan sesin dosyası en çok bu kadar beklenir, ms. Daha geç duyulan ses başka bir dokunuşun cevabı sanılır. */
+const soon = 1000;
+
+/**
+ * Anı sesi yüklenince ister. Ayarı şimdi açan kişinin cevabı böyle duyulur: dosyalar açılınca inmeye başlar.
+ * Bir saniyede yüklenmezse hiç istenmez. Bileşen ekrandan kalksa da sürer.
+ */
+export function useMomentWhenLoaded(): (moment: MomentName) => void {
+  const player = useContext(PlayerContext);
+  const ask = useMoment();
+  return (moment) => {
+    if (!player?.load) return void ask(moment);
+    let late = false;
+    const timer = setTimeout(() => (late = true), soon);
+    void player.load(moment).then(
+      () => {
+        clearTimeout(timer);
+        if (!late) ask(moment);
+      },
+      () => clearTimeout(timer),
+    );
+  };
+}
+
 /**
  * Bu an, süren daha önemli bir anı bekliyor mu? Son doğru cevabın sesi bitmeden açılan kutlama onu bekler:
  * hemen istenen ezgi hiç çalmazdı. Bekleyen bileşen görüntüsünü de başlatmaz, ikisi birlikte başlar.

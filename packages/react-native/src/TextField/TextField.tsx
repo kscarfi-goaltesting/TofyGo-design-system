@@ -72,7 +72,7 @@ export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit
         />
         {suffix && (
           // Birim yazıldığı kadar yer alır, daralan giriştir. Yalnızca kutunun yarısını aşan birim alt satıra iner.
-          <Text style={[t.field.type[size], styles.suffix, { color: t.text.soft }]} aria-hidden>
+          <Text style={[t.field.type[size], styles.suffix, { color: disabled ? t.field.disabledText : t.text.soft }]} aria-hidden>
             {suffix}
           </Text>
         )}

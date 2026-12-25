@@ -1,5 +1,5 @@
 import { searchFieldSizes } from '@ds/core';
-import { SearchField, Stack } from '@ds/ui';
+import { Grid, SearchField, Stack, Text } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
 import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -28,12 +28,17 @@ export const Disabled: Story = { args: { disabled: true, defaultValue: 'bridge' 
 /** Boylar ve durumlar. */
 export const Overview: Story = {
   render: () => (
-    <Stack gap="md">
+    <Grid itemWidth="md" gap="lg">
       {searchFieldSizes.filter((size) => size !== 'xs').map((size) => (
         <SearchField key={size} size={size} label={`Size ${size}`} defaultValue="bridge" />
       ))}
       <SearchField label="Nothing typed yet" placeholder="Type a word" />
-      <SearchField label="Hidden label" hideLabel placeholder="Type a word" />
+      <Stack gap="xs">
+        <Text size="helper" tone="soft">
+          The label is hidden
+        </Text>
+        <SearchField label="Hidden label" hideLabel placeholder="Type a word" />
+      </Stack>
       <SearchField label="Searching" defaultValue="bridge" loading />
       <SearchField label="No match" defaultValue="brdige" resultCount={0} />
       <SearchField label="Disabled" disabled defaultValue="bridge" />
@@ -41,7 +46,7 @@ export const Overview: Story = {
       <AdultOnly>
         <SearchField size="xs" label="Size xs" defaultValue="bridge" />
       </AdultOnly>
-    </Stack>
+    </Grid>
   ),
 };
 

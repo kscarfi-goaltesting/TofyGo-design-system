@@ -20,12 +20,17 @@ describe('OfflineState', () => {
   it('tam ekranda payı ekran verir, kartta boş durumun kendisi', async () => {
     const pad = async (size: (typeof offlineStateSizes)[number]) => {
       const screen = await render(<OfflineState size={size} onRetry={() => {}} />);
-      const { paddingVertical } = styleOf(screen.getByRole('heading').parent!.parent!);
+      let up = screen.getByRole('heading').parent;
+      const pads = [];
+      while (up && up !== screen.container) {
+        pads.push(styleOf(up).paddingVertical);
+        up = up.parent;
+      }
       await screen.unmount();
-      return paddingVertical;
+      return pads.filter((value) => value !== undefined);
     };
-    expect(await pad('full')).toBe(0);
-    expect(await pad('md')).toBeGreaterThan(0);
+    expect(await pad('full')).toEqual([]);
+    expect(await pad('md')).toEqual([expect.any(Number)]);
   });
 
   it('denerken ikinci dokunuşu saymaz; deneme sonuçsuz bitince cümle yeniden söylenir', async () => {

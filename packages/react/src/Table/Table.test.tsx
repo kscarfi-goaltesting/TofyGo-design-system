@@ -138,6 +138,21 @@ describe('Table', () => {
     expect(getByText('Select all rows').element().getBoundingClientRect().width).toBeGreaterThan(48);
   });
 
+  it.each([false, true])('dar kapta beklerken kartların ve üstteki satırın yeri ayrılır: satırlar gelince hiçbir şey kaymaz (seçme: %s)', async (selects) => {
+    await page.viewport(390, 800);
+    const props = { ...base, sort: { column: 'name', direction: 'ascending' } as const, onSortChange: () => {}, ...(selects && { selected: [], onSelectedChange: () => {} }) };
+    const { container, getByRole, update } = await render(<Table {...props} rows={[]} loading />, adult);
+    const cards = () => [...container.querySelectorAll('.ds-table__card')].map((card) => card.getBoundingClientRect()).map(({ top, height }) => ({ top, height }));
+    const waiting = cards();
+    expect(waiting).toHaveLength(4);
+    await expect.element(getByRole('button', { name: 'Word list, ascending order' })).toBeVisible();
+    if (selects) await expect.element(getByRole('checkbox', { name: 'Select all rows' })).toBeDisabled();
+    await expectNoAxeProblems(container);
+    await update(<Table {...props} rows={[0, 1, 2, 3].map((row) => ({ id: `${row}`, name: 'Animals', words: row }))} />);
+    await expect.poll(() => document.getAnimations().length).toBe(0);
+    expect(cards()).toEqual(waiting);
+  });
+
   it.each([1000, 390])('beklerken yer tutucu, boşken cümle görünür (%i px)', async (width) => {
     await page.viewport(width, 800);
     const { getByText, getByRole, update } = await render(<Table {...base} rows={[]} loading />, adult);

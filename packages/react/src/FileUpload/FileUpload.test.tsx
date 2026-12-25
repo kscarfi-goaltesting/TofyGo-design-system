@@ -3,6 +3,9 @@ import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { resetWarnings, type UploadItem } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { ActionBar } from '../ActionBar/ActionBar.tsx';
+import { Button } from '../Button/Button.tsx';
+import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
 import { FileUpload } from './FileUpload.tsx';
 
 const adult = { audience: 'adult' } as const;
@@ -53,6 +56,47 @@ describe('FileUpload', () => {
     drop(container, [csv()]).drop();
     expect(onPick).toHaveBeenCalledOnce();
     expect(inputOf(container).disabled).toBe(true);
+    // Kapalı alan dosyayı buraya bırakmayı önermez.
+    expect(container.querySelector('.ds-file-upload__drop')).toBeNull();
+  });
+
+  it('odaklanınca kenarı ve halkası da görünür: üstte ekranın ucunda, altta yapışkan çubuğun önünde', async () => {
+    await page.viewport(390, 664);
+    const far = <div style={{ blockSize: 900 }} />;
+    const { container } = await render(
+      <SafeAreaScreen
+        footer={
+          <ActionBar testID="bar">
+            <Button>Save</Button>
+          </ActionBar>
+        }
+      >
+        {far}
+        <FileUpload label="Class list" onPick={() => {}} />
+        {far}
+      </SafeAreaScreen>,
+      adult,
+    );
+    const zone = inputOf(container).parentElement!;
+    const box = () => zone.getBoundingClientRect();
+    const bar = page.getByTestId('bar').element().getBoundingClientRect().top;
+    const { outlineOffset, outlineWidth } = await focused();
+    const ring = parseFloat(outlineOffset) + parseFloat(outlineWidth);
+    // Tarayıcı kutuları kesirli çizer: yarım piksele kadar pay bırakılır.
+    window.scrollBy(0, box().bottom - bar - 40);
+    await focused();
+    await expect.poll(() => bar - box().bottom).toBeGreaterThan(ring - 0.5);
+    window.scrollBy(0, box().top + 40);
+    await focused();
+    await expect.poll(() => box().top).toBeGreaterThan(ring - 0.5);
+    window.scrollTo(0, 0);
+    await page.viewport(414, 896);
+
+    async function focused() {
+      inputOf(container).blur();
+      await userEvent.tab();
+      return getComputedStyle(zone);
+    }
   });
 
   it('tek dosyalık alana iki dosya bırakılınca ilki alınır, sınır söylenir', async () => {

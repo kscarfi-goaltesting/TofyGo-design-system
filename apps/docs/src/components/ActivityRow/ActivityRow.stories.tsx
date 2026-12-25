@@ -1,13 +1,24 @@
 import { listItemSizes } from '@ds/core';
 import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@ds/icons';
-import { ActivityRow, Card, List, Stack } from '@ds/ui';
+import { ActivityRow, AppProvider, Card, List, Stack, Timestamp } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
+
+const MINUTE = 60_000;
+/** `minutes` dakika önce. Dakikaya yuvarlanan ISO metni, kopyalanan kodda okunur. */
+const ago = (minutes: number) => new Date((Math.floor(Date.now() / MINUTE) - minutes) * MINUTE).toISOString();
+/** `days` gün önce, o saatte. */
+const before = (days: number, hour: number, minute: number) => {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  date.setHours(hour, minute, 0, 0);
+  return date.toISOString();
+};
 
 const meta = {
   id: 'activity-row',
   title: 'Bileşenler/Rapor/ActivityRow',
   component: ActivityRow,
-  args: { title: 'Listening in London', time: 'Today, 17:40', result: '8 of 10 words', icon: ListeningIcon },
+  args: { title: 'Listening in London', time: <Timestamp value={ago(12)} />, result: '8 of 10 words', icon: ListeningIcon },
   parameters: { audience: 'adult' },
   decorators: [
     (Story) => (
@@ -27,26 +38,31 @@ export const Pressable: Story = { args: { onPress: () => {} } };
 export const Day: Story = {
   render: () => (
     <List label="Deniz today">
-      <ActivityRow title="Listening in London" time="Today, 17:40" result="8 of 10 words" icon={ListeningIcon} onPress={() => {}} />
-      <ActivityRow title="Speaking in London" time="Today, 17:25" result="Said it twice" icon={SpeakingIcon} onPress={() => {}} />
-      <ActivityRow title="Reading in Istanbul" time="Yesterday, 18:05" result="Finished" icon={ReadingIcon} onPress={() => {}} />
+      <ActivityRow title="Listening in London" time={<Timestamp value={ago(12)} />} result="8 of 10 words" icon={ListeningIcon} onPress={() => {}} />
+      <ActivityRow title="Speaking in London" time={<Timestamp value={ago(27)} />} result="Said it twice" icon={SpeakingIcon} onPress={() => {}} />
+      <ActivityRow title="Reading in Istanbul" time={<Timestamp value={ago(45)} />} result="Finished" icon={ReadingIcon} onPress={() => {}} />
     </List>
   ),
 };
 
-/** Üç boy, dokunulan ve yalnızca okunan satır, uzun metin. */
+/** Üç boy, dokunulan ve yalnızca okunan satır, hazır yazıyla verilen zaman, uzun metin. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="md" align="stretch">
       <List label="Sizes">
         {listItemSizes.map((size) => (
-          <ActivityRow key={size} size={size} title="Listening in London" time="Today, 17:40" result="8 of 10 words" icon={ListeningIcon} onPress={() => {}} />
+          <ActivityRow key={size} size={size} title="Listening in London" time={<Timestamp value={ago(12)} />} result="8 of 10 words" icon={ListeningIcon} onPress={() => {}} />
         ))}
       </List>
       <List label="Kinds">
-        <ActivityRow title="Reading in Istanbul" time="Yesterday, 18:05" result="Finished" icon={ReadingIcon} />
-        <ActivityRow title="İstanbul’da kısa bir mektup yazma görevi" time="21 Aralık Pazartesi, 18:05" result="Üç cümleyi kendisi yazdı" icon={WritingIcon} onPress={() => {}} />
+        <ActivityRow title="Reading in Istanbul" time={<Timestamp value={before(1, 18, 5)} />} result="Finished" icon={ReadingIcon} />
+        <ActivityRow title="Speaking in London" time="Week 3" result="Said it twice" icon={SpeakingIcon} />
       </List>
+      <AppProvider locale="tr">
+        <List label="Uzun metin">
+          <ActivityRow title="İstanbul’da kısa bir mektup yazma görevi" time={<Timestamp value={before(3, 18, 5)} />} result="Üç cümleyi kendisi yazdı" icon={WritingIcon} onPress={() => {}} />
+        </List>
+      </AppProvider>
     </Stack>
   ),
 };

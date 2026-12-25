@@ -68,15 +68,17 @@ function Box({ errors, title, onSelect, testID, style, ref }: ErrorSummaryProps)
             {heading}
           </Text>
         </View>
-        <View role="list" style={{ gap: token.gap }}>
+        {/* Satırlar bitişiktir: her biri 48 px'ten alçak değildir, aralarındaki boşluk kendi paylarıdır. */}
+        <View role="list">
           {errors.map(({ name, label, message, hasField }) => {
             const words = (
-              <View style={[styles.words, styles.row, styles.wrap, { columnGap: token.gap }]}>
-                {label && <Text style={[t.type.label, ink, styles.shrink]}>{label}</Text>}
-                <Text style={[label ? t.type.helper : t.type.label, ink, styles.shrink]}>{message}</Text>
+              // Ad üstte, cümle altında: kısa ve uzun satır aynı düzende okunur.
+              <View style={styles.words}>
+                {label && <Text style={[t.type.label, ink]}>{label}</Text>}
+                <Text style={[label ? t.type.helper : t.type.label, ink]}>{message}</Text>
               </View>
             );
-            const box = [styles.row, { gap: token.gap, minHeight: t.size.touch, marginHorizontal: -token.bleed, padding: token.bleed }];
+            const box = [styles.row, { gap: token.gap, minHeight: t.size.touch, marginHorizontal: -token.bleed, paddingHorizontal: token.bleed, paddingVertical: token.rowPadding }];
             return (
               <Animated.View key={name} role="listitem" layout={row.layout} exiting={row.exiting} style={isLate(name) && row.arriving}>
                 {(hasField ?? onSelect) ? (
@@ -110,7 +112,5 @@ function Box({ errors, title, onSelect, testID, style, ref }: ErrorSummaryProps)
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   top: { alignItems: 'flex-start' },
-  wrap: { flexWrap: 'wrap', alignItems: 'baseline' },
   words: { ...restOfRow },
-  shrink: { flexShrink: 1 },
 });

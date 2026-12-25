@@ -29,7 +29,7 @@ export default {
     { topic: 'Dar kap', text: 'Buton sözün altına iner ve satırı doldurur. Geniş kapta sağda durur.' },
     { topic: 'Yatay telefon', text: 'Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır.' },
     { topic: 'Örtmemek', text: 'Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan yeri görünür tutar.' },
-    { topic: 'Büyük yazı', text: 'Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar.' },
+    { topic: 'Büyük yazı', text: 'Söz Tofy’nin yanına sığmazsa altına iner. Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar.' },
     { topic: 'İpucu', text: 'İki yol var. İpucu tek cümleyse `message` ile çubukta yazar, buton "Try again" olur. `message` verilmezse buton "Show a hint" der ve ekran HintButton’ı açar.' },
     { topic: 'Sesi olmayan soru', text: '`hasAudio={false}` verilir. Çubuk "Not yet. Look once more." yazar, buton "Try again" olur.' },
     { topic: 'Aynı sonuç', text: 'Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar.' },
@@ -44,7 +44,7 @@ export default {
       { when: 'Gelirken', what: 'Çubuk alttan kayar.', tokens: ['delay.answer', 'motion.slide', 'motion.fade'] },
       { when: 'Çubuk durunca', what: 'Tofy başını sallar ya da patisini uzatır. Bir kez.', tokens: ['budget.correct', 'budget.not-yet'] },
       { when: 'Kapanırken', what: 'Belirdiğinden hızlı çekilir.', tokens: ['motion.close'] },
-      { when: 'Azaltılmış harekette', what: 'Çubuk kaymadan belirir, Tofy tek karede durur.', tokens: ['motion.reduced'] },
+      { when: 'Azaltılmış harekette', what: 'Çubuk kaymadan belirir, Tofy tek karede durur. Ses onlarla birlikte başlar.', tokens: ['motion.reduced'] },
     ],
   },
   writing: {

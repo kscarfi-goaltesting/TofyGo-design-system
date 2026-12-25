@@ -226,6 +226,11 @@
   align-items: center;
 }
 
+/* Kutunun yeri, kutu gelmeden de onun boyundadır. */
+.ds-table__card-head > .ds-table__select {
+  min-block-size: var(--ds-table-select);
+}
+
 .ds-table__name {
   flex: 1;
   min-inline-size: 0;
@@ -246,6 +251,8 @@
   flex-wrap: wrap;
   gap: 0 var(--ds-table-cell-gap);
   align-items: center;
+  justify-content: space-between;
+  --_blank: 20%;
 }
 
 .ds-table__fact > dt {
@@ -261,6 +268,14 @@
   margin-inline-start: auto;
   text-align: end;
   overflow-wrap: break-word;
+}
+
+/* Beklenen yazının yeri, yazının kendi satırı kadar yüksektir: gelince kartın boyu değişmez. */
+.ds-table__blank {
+  display: grid;
+  align-content: center;
+  inline-size: var(--_blank, 40%);
+  block-size: 1lh;
 }
 
 .ds-table__empty {

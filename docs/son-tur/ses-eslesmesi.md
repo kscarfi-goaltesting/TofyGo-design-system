@@ -14,9 +14,9 @@ Oynatıcının kuralları: [0016](../decisions/0016-an-ve-oynatici.md).
 | --- | --- | --- | --- | --- | --- | --- |
 | dokun.m4a | `tap` | Accordion, AudioPlayer, Breadcrumbs (web), Button, Card, Chip, Collapsible, Combobox, ContextMenu, CopyButton, DatePicker, DateRangePicker, DropdownMenu, ErrorSummary, FileUpload, FilterBar, GameCard, HintButton, IconButton, JourneyMap, Link, ListItem, MultiSelect, NavigationBar, NumberInput, NumberPad, Pagination, PassportPage, PasswordField, SearchField, Select, SideNavigation, SwipeActions (native), Table, TagInput, TimePicker, Toolbar (web), VideoPlayer | Her dokunuş | `tick` | çalar | çalar |
 | buton.m4a | `press` | Button, CityWindow, NumberPad | Ana buton | `press` | çalar | çalar |
-| secim.m4a | `select` | AnswerOption, Calendar, Card, Checkbox, CheckboxGroup (native), Chip, Combobox, ContextMenu, DateRangePicker, DropdownMenu, FilterBar, HiddenObject, ListItem, MatchPair, MultiSelect, ProcessFrames, RadioGroup (native), RangeSlider, SegmentedControl, Select, Slider, SoundWelcome, Table (native), Tabs, TagInput, TimePicker, ToggleButton, WordCard | Şık ya da kart seçimi | `tick` | çalar | çalar |
+| secim.m4a | `select` | AnswerOption, Calendar, Card, Checkbox, CheckboxGroup (native), Chip, Combobox, ContextMenu, DateRangePicker, DropdownMenu, FilterBar, HiddenObject, ListItem, MatchPair, MultiSelect, ProcessFrames, RadioGroup (native), RangeSlider, SegmentedControl, Select, Slider, Table (native), Tabs, TagInput, TimePicker, ToggleButton, WordCard | Şık ya da kart seçimi | `tick` | çalar | çalar |
 | geri.m4a | `back` | Breadcrumbs (native), PageHeader | Bir önceki ekran | `tick` | çalar | çalar |
-| anahtar-acik.m4a | `switch-on` | Switch | Ayar açıldı | `toggle-on` | çalar | çalar |
+| anahtar-acik.m4a | `switch-on` | SoundWelcome, Switch | Ayar açıldı | `toggle-on` | çalar | çalar |
 | anahtar-kapali.m4a | `switch-off` | Switch | Ayar kapandı | `toggle-off` | çalar | çalar |
 | gecis.m4a | `screen-change` | ScreenTransition | Ekran geçişi | yok | çalar | çalar |
 | bildirim.m4a | `notice` | Toast | Ebeveynin açtığı bildirim | yok | çalar | çalar |

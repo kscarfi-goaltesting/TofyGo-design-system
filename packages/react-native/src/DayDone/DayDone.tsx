@@ -21,13 +21,13 @@ export function DayDone({ reason = 'day', title, description, actionLabel, onClo
       style={style}
       tone="finale"
       emblem="top-right"
+      art={hasCharacter && <CharacterStage motion="rest" size="xl" />}
       action={
         <Button variant="accent" fullWidth onPress={onClose}>
           {actionLabel ?? messages.action}
         </Button>
       }
     >
-      {hasCharacter && <CharacterStage motion="rest" size="xl" />}
       <View style={{ gap: t.stateScreen.textGap, maxWidth: '100%' }}>
         <Heading level={1} align="center">
           {title ?? messages[reason]}

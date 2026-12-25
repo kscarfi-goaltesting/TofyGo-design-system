@@ -1,8 +1,8 @@
 import { useEffect, useEffectEvent, useId, useRef } from 'react';
 import { loadPrintedStamp } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
-import { loadCharacterMotion, characterMotions } from '@ds/motion';
-import { celebrationDuration, celebrationTimeline, celebrationMotion, CelebrationTexts, isCharacterPose, PlayerContext, useCelebrationTimeline, useMessages, useMoment, type CelebrationProps as CoreCelebrationProps } from '@ds/core';
+import { characterMotions, loadCharacterMotion, loadCharacterStill } from '@ds/motion';
+import { celebrationDuration, celebrationTimeline, celebrationMotion, CelebrationTexts, isCharacterPose, PlayerContext, useCelebrationTimeline, useHeldMoment, useMessages, useMoment, type CelebrationProps as CoreCelebrationProps } from '@ds/core';
 import { InkIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { Heading } from '../Heading/Heading.tsx';
@@ -35,34 +35,43 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   const isCity = kind === 'city';
   const size = isCity ? 'lg' : 'xl';
   const motion = celebrationMotion(kind, taskNumber);
-  const { playing } = usePlaying(reduced ? null : 'show', celebrationDuration(kind));
+  // Son doğru cevabın sesi sürüyorsa sahne onun bitmesini bekler: hareket ezgisinden önce başlamaz.
+  const held = useHeldMoment(isCity ? 'city-done' : 'task-done');
+  const { playing: runs } = usePlaying(held ? null : 'show', celebrationDuration(kind));
+  const playing = runs && !reduced;
   const cheer = () => moment(isCity ? 'city-done' : 'task-done');
-  const past = useCelebrationTimeline(celebrationTimeline(motion, hasCharacter ? characterMotions[motion].cues[0] : undefined, stars ?? 0), playing, cheer);
-  // Damga basılana kadar karakter nefes alır. Zıplar, sonra şehrin eşyasıyla durur.
-  const waits = isCity && !past('first');
+  const arrived = useCelebrationTimeline(celebrationTimeline(motion, hasCharacter ? characterMotions[motion].cues[0] : undefined, stars ?? 0), playing, cheer);
+  const past = (step: Parameters<typeof arrived>[0]) => !held && arrived(step);
+  // Sırası gelene ve damga basılana kadar karakter nefes alır. Zıplar, sonra şehrin eşyasıyla durur.
+  const waits = held || (isCity && !past('first'));
   const souvenir = isCity && city && isCharacterPose(city) ? city : undefined;
 
-  // Damga da zıplama da ezginin vuruşunu bekler: çizimleri önden gelir.
+  // Damga, zıplama ve sonda kalan kare vaktini bekler: çizimleri önden gelir.
   useEffect(() => {
-    if (!isCity) return;
-    if (city) void loadPrintedStamp(city);
-    if (hasCharacter) void loadCharacterMotion('jump');
+    if (isCity && city) void loadPrintedStamp(city);
+    if (!hasCharacter) return;
+    if (isCity) void loadCharacterMotion('jump');
+    void loadCharacterStill('correct');
   }, [isCity, city]);
   const open = useEffectEvent(() => {
-    if (reduced) cheer();
     const goal = heading.current?.querySelector('h1');
     if (!goal || goal.closest('section')?.contains(document.activeElement)) return;
     goal.setAttribute('tabindex', '-1');
     goal.focus({ preventScroll: true });
   });
   useEffect(() => open(), []);
-  // Atlanan kutlamanın ezgisi de susar.
+  // Azaltılmış harekette sahne baştan tamamdır, ezgi hemen başlar. Atlanan ya da ekrandan kalkan kutlamanın ezgisi de susar.
+  const begin = useEffectEvent(() => {
+    if (reduced) cheer();
+  });
   const hush = useEffectEvent(() => {
-    if (!reduced) moment(null);
+    moment(null);
   });
   useEffect(() => {
-    if (!playing) hush();
-  }, [playing]);
+    if (!runs) return;
+    begin();
+    return () => hush();
+  }, [runs]);
 
   return (
     <StateScreen
@@ -73,6 +82,20 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
       tone={isCity ? 'record' : 'brand'}
       width="default"
       labelledBy={titleId}
+      art={
+        <div className="ds-celebration__scene" data-kind={kind}>
+          {/* Damganın tok sesi de karakterin ıslığı da ezginin içindedir: ikisi ayrıca ses istemez. */}
+          <PlayerContext value={null}>
+            {isCity && city && <Stamp city={city} size="xl" state={past('stamp') ? 'stamped' : 'empty'} animated={playing} />}
+            {hasCharacter && (
+              <div className="ds-celebration__character" style={frame}>
+                {/* Kutlama bitince sevinçli kare kalır. */}
+                {playing || reduced || held ? <CharacterStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} size={size} /> : <CharacterStage motion="correct" pose={souvenir} size={size} paused />}
+              </div>
+            )}
+          </PlayerContext>
+        </div>
+      }
       action={
         // Yıldızlar sarıdır; ikinci bir sarı alan olmasın diye buton ana rengindedir.
         <Button fullWidth onPress={onAction}>
@@ -82,18 +105,6 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
     >
       <div className="ds-celebration__emblem" data-kind={kind} data-playing={playing || undefined} aria-hidden="true">
         <EmblemGlyph flat />
-      </div>
-      <div className="ds-celebration__scene" data-kind={kind}>
-        {/* Damganın tok sesi de karakterin ıslığı da ezginin içindedir: ikisi ayrıca ses istemez. */}
-        <PlayerContext value={null}>
-          {isCity && city && <Stamp city={city} size="xl" state={past('stamp') ? 'stamped' : 'empty'} animated={playing} />}
-          {hasCharacter && (
-            <div className="ds-celebration__character" style={frame}>
-              {/* Şehirde karakter damgayı bekler, sonra zıplar. Kutlama bitince sevinçli kare kalır. */}
-              {playing || reduced ? <CharacterStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} size={size} /> : <CharacterStage motion="correct" pose={souvenir} size={size} paused />}
-            </div>
-          )}
-        </PlayerContext>
       </div>
       {!isCity && stars && (
         <div className="ds-celebration__part" data-shown={past('first') || undefined}>

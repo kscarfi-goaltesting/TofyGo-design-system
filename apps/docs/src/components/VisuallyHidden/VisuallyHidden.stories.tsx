@@ -29,15 +29,15 @@ export const Live: Story = {
     const [found, setFound] = useState(0);
     return (
       <Stack gap="sm" align="start">
+        <Button size="md" disabled={found === 5} onPress={() => setFound(found + 1)}>
+          Find a word
+        </Button>
         <Stack direction="horizontal" gap="xs">
           {Array.from({ length: found }, (_, index) => (
             <Icon key={index} icon={StarIcon} tone="primary" />
           ))}
         </Stack>
-        <Button size="md" disabled={found === 5} onPress={() => setFound(found + 1)}>
-          Find a word
-        </Button>
-        <VisuallyHidden live="polite">{found > 0 ? `${found} words found` : ''}</VisuallyHidden>
+        <VisuallyHidden live="polite">{found === 0 ? '' : found === 1 ? '1 word found' : `${found} words found`}</VisuallyHidden>
       </Stack>
     );
   },
@@ -49,7 +49,7 @@ export const Overview: Story = {
       <Stack direction="horizontal" gap="xs">
         <Icon icon={StarIcon} tone="primary" />
         <Icon icon={StarIcon} tone="primary" />
-        <VisuallyHidden>2 stars out of 3</VisuallyHidden>
+        <VisuallyHidden>2 stars</VisuallyHidden>
         <Text>Today</Text>
       </Stack>
       <Text tone="soft">The hidden words take no space.</Text>

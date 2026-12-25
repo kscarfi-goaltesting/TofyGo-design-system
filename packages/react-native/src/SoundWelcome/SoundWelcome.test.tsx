@@ -1,7 +1,7 @@
-import { fireEvent } from '@testing-library/react-native';
+import { fireEvent, waitFor } from '@testing-library/react-native';
 import { Dimensions, StyleSheet } from 'react-native';
 import { hasCharacter } from '@ds/brand';
-import { soundChannels, type SoundChannel } from '@ds/core';
+import { resetWarnings, soundChannels, type SoundChannel } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { createRecorder } from '../../../player/src/recorder.ts';
 import { render } from '../../test/render.tsx';
@@ -21,7 +21,19 @@ describe('SoundWelcome', () => {
     await fireEvent.press(getByRole('button', { name: 'Turn sounds on' }));
     expect(store.get()).toEqual({ effects: true, haptics: true, music: false });
     expect(onDone.mock.calls).toEqual([[true]]);
-    expect(play.mock.calls.at(-1)).toEqual(['select']);
+    // Sesin dosyası ayar açılınca iner; cevap o gelince duyulur.
+    await waitFor(() => expect(play.mock.calls.at(-1)).toEqual(['switch-on']));
+  });
+
+  it('efekt sesi olmayan uygulamada soru çizilmez, akış takılmaz', async () => {
+    const onDone = jest.fn();
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    resetWarnings();
+    const { queryByRole } = await render(<SoundWelcome store={{ ...storeOf(), channels: ['haptics'] }} onDone={onDone} />);
+    await waitFor(() => expect(onDone.mock.calls).toEqual([[false]]));
+    expect(queryByRole('heading')).toBeNull();
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
   });
 
   it('"Not now" hepsini kapatır', async () => {

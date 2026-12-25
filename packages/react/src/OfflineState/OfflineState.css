@@ -1,4 +1,7 @@
-/* Payı ekran verir. Boş durumun kendi payı da eklenirse buton yazıdan kopar ve kısa telefonda ilk ekrana sığmaz. */
-.ds-offline-state {
-  --ds-empty-state-padding-lg: 0px;
+/* Çizim ve cümle birlikte gelir, `EmptyState` gibi. */
+.ds-offline-state :where(.ds-state-screen__art, .ds-state-screen__main) {
+  animation:
+    ds-rise var(--ds-motion-open),
+    ds-fade var(--ds-motion-fade);
+  --_from: translateY(var(--ds-offset-enter));
 }

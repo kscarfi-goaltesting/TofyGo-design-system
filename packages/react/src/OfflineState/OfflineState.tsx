@@ -1,13 +1,15 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { loadPose } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
 import { OfflineStateTexts, useMessages, type OfflineStateProps as CoreOfflineStateProps } from '@ds/core';
 import { WifiOffIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { EmptyState } from '../EmptyState/EmptyState.tsx';
+import { Text } from '../Text/Text.tsx';
 import { useApp } from '../AppProvider/context.ts';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
+import { EmptyArt } from '../internal/empty-art.tsx';
 import { leaving } from '../internal/moving.ts';
 import { useMergedRef } from '../internal/refs.ts';
 import { StateScreen } from '../internal/state-screen.tsx';
@@ -35,6 +37,7 @@ if (hasCharacter && globalThis.document) {
 export function OfflineState({ title, description, onRetry, retrying = false, size = 'md', testID, className, id, ref }: OfflineStateProps) {
   const messages = useMessages(OfflineStateTexts);
   const { audience } = useApp();
+  const titleId = useId();
   const name = title ?? messages.title;
   const full = size === 'full';
   // Çizim inmeden bağlantı kesildiyse yeri boş kalmaz, ikon durur. Karar baştan verilir: açık ekranda hiçbir şey yerinden oynamaz.
@@ -49,8 +52,21 @@ export function OfflineState({ title, description, onRetry, retrying = false, si
   return (
     <>
       {full ? (
-        <StateScreen {...root} className={cx('ds-offline-state', className)} tone={audience === 'child' ? 'notice' : 'page'} emblem="top-right" action={retry}>
-          <EmptyState size="lg" icon={WifiOffIcon} character={audience === 'child' && drawn ? 'map' : undefined} title={name} description={description} />
+        <StateScreen
+          {...root}
+          className={cx('ds-offline-state', className)}
+          tone={audience === 'child' ? 'notice' : 'page'}
+          emblem="top-right"
+          labelledBy={titleId}
+          art={<EmptyArt size="lg" icon={WifiOffIcon} character={hasCharacter && audience === 'child' && drawn ? 'map' : undefined} />}
+          action={retry}
+        >
+          <div className="ds-state-screen__text">
+            <p id={titleId} className="ds-heading" data-size="title">
+              {name}
+            </p>
+            {description && <Text align="center">{description}</Text>}
+          </div>
         </StateScreen>
       ) : (
         <EmptyState {...root} icon={WifiOffIcon} title={name} description={description} action={retry} />

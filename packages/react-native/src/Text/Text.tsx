@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { use, type ReactNode } from 'react';
 import { Text as NativeText, type StyleProp, type TextProps as NativeTextProps, type TextStyle } from 'react-native';
 import { letterWidth, realLimit, type TextProps as CoreTextProps, type TextSize } from '@ds/core';
 import type { Tokens, TypeStyle } from '@ds/tokens/native';
@@ -36,7 +36,10 @@ export function Text({ children, size = 'body', strong, tone = 'default', align 
   const t = useTokens();
   const ink = useInk();
   const rowItem = useRowItem();
-  const type = typeOf(t, size, strong);
+  // Cümlenin içindeki parça boyunu çevresinden alır: sorudaki vurgu soru boyunda kalır.
+  const around = use(InTextContext);
+  const own = typeOf(t, size, strong);
+  const type = !around || size !== 'body' ? own : strong ? { ...own, fontSize: around.fontSize, lineHeight: around.lineHeight } : around;
   const styleOf = (shown: TypeStyle): StyleProp<TextStyle> => [
     rowItem,
     shown,

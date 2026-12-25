@@ -26,7 +26,7 @@
   --_gap: var(--ds-avatar-gap-lg);
   --_size: var(--ds-avatar-size-lg);
   --_radius: var(--ds-avatar-radius-lg);
-  --_type: var(--ds-type-question);
+  --_type: var(--ds-type-number);
 }
 
 .ds-avatar-group__more {

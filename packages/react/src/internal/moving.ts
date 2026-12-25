@@ -74,7 +74,12 @@ export const moving = (items: string) => (root: HTMLElement | null) => {
   // Kap daralınca kayılmaz: yeni yerler yalnızca ölçülür.
   const sizes = new ResizeObserver(() => (last = measure()));
   sizes.observe(root);
+  // Geç gelen yazı tipi de yerleri değiştirir, kabın boyu aynı kalsa bile.
+  const { fonts } = root.ownerDocument;
+  const seen = () => (last = measure());
+  fonts?.addEventListener('loadingdone', seen);
   return () => {
+    fonts?.removeEventListener('loadingdone', seen);
     changes.disconnect();
     sizes.disconnect();
   };

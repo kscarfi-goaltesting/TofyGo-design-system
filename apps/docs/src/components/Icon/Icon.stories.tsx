@@ -1,5 +1,5 @@
 import { iconSizes, iconTones } from '@ds/core';
-import { type IconData, BellIcon, CheckCircleIcon, FlashcardsIcon, HomeIcon, InkIcon, ListenIcon, ListeningIcon, MemoryGameIcon, MyJourneyIcon, NotYetIcon, PassportIcon, EmblemIcon, ReadingIcon, RetryIcon, SettingsIcon, SpeakingIcon, StarIcon, TrashIcon, WordDetectiveIcon, WritingIcon } from '@ds/icons';
+import { type IconData, BellIcon, CalendarIcon, CheckCircleIcon, FlashcardsIcon, HomeIcon, InkIcon, ListenIcon, ListeningIcon, MemoryGameIcon, MyJourneyIcon, NotYetIcon, PassportIcon, EmblemIcon, ReadingIcon, SettingsIcon, SpeakingIcon, StarIcon, TrashIcon, WordDetectiveIcon, WritingIcon } from '@ds/icons';
 import { Icon, Stack, Text } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -18,7 +18,7 @@ export const Default: Story = {};
 export const Playing: Story = { args: { playing: true, tone: 'primary' } };
 export const WithLabel: Story = { args: { icon: StarIcon, label: 'Favourite' } };
 
-const set = [ReadingIcon, ListeningIcon, SpeakingIcon, WritingIcon, FlashcardsIcon, MemoryGameIcon, WordDetectiveIcon, MyJourneyIcon, PassportIcon, InkIcon, EmblemIcon, HomeIcon, BellIcon, SettingsIcon, CheckCircleIcon, NotYetIcon, RetryIcon, ListenIcon];
+const set = [ReadingIcon, ListeningIcon, SpeakingIcon, WritingIcon, FlashcardsIcon, MemoryGameIcon, WordDetectiveIcon, MyJourneyIcon, PassportIcon, InkIcon, EmblemIcon, HomeIcon, BellIcon, SettingsIcon, CheckCircleIcon, NotYetIcon, CalendarIcon, ListenIcon];
 
 const Tone = ({ tone, icon }: { tone: (typeof iconTones)[number]; icon: IconData }) => (
   <Stack gap="xs" align="center">
@@ -43,10 +43,12 @@ export const Overview: Story = {
           .map((tone) => (
             <Tone key={tone} tone={tone} icon={PassportIcon} />
           ))}
-        <AdultOnly>
-          <Tone tone="danger" icon={TrashIcon} />
-        </AdultOnly>
       </Stack>
+      <AdultOnly>
+        <Stack direction="horizontal">
+          <Tone tone="danger" icon={TrashIcon} />
+        </Stack>
+      </AdultOnly>
     </Stack>
   ),
 };

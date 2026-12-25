@@ -8,7 +8,7 @@ import { Select } from '../Select/Select.tsx';
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
-import { moving } from '../internal/moving.ts';
+import { dissolving, moving } from '../internal/moving.ts';
 import { useNarrowBox } from '../internal/narrow.ts';
 import { usePress } from '../internal/press.ts';
 import { useMergedRef } from '../internal/refs.ts';
@@ -17,7 +17,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface TableProps<Row> extends CoreTableProps<Row>, WebProps<HTMLDivElement> {}
 
 /** Sıralanınca satırlar yeni yerlerine kayar, gelen satır yerinde belirir. */
-const rows = moving('.ds-table__row, .ds-table__card');
+const rows = moving('.ds-table__row, .ds-table__card:not([data-waiting])');
 
 /** Beklerken çizilen satır sayısı. */
 const WAITING = [0, 1, 2, 3];
@@ -126,13 +126,20 @@ function SortButton({ label, direction, onPress }: { label: string; direction: R
   );
 }
 
+/** Beklenen yazının yeri: yazının kendi satırı kadar yüksek. */
+const Blank = ({ label }: { label?: string | undefined }) => (
+  <div className="ds-table__blank">
+    <Skeleton count={1} label={label} />
+  </div>
+);
+
 /** Dar kap: her satır bir kart. Sütun adı değerin yanında yazar. Tümünü seçme ve sıralama, tablonun başlığındaki gibi üstte tek satırdır. */
 function Cards<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId }: FormProps<Row>) {
   const messages = useMessages(TableTexts);
   const sorts = table.sortOptions.length > 0;
   const { sorted } = table;
-  if (table.isWaiting) return <Skeleton kind="row" count={WAITING.length} label={messages.loading} />;
-  const all = <Checkbox hideLabel={sorts} label={messages.selectAll} checked={table.all} indeterminate={table.some} onChange={() => table.toggleAll(!table.all)} />;
+  const facts = columns.filter((column) => column !== table.primary);
+  const all = <Checkbox hideLabel={sorts} label={messages.selectAll} checked={table.all} indeterminate={table.some} disabled={rows.length === 0} onChange={() => table.toggleAll(!table.all)} />;
   return (
     <>
       {(sorts || table.selects) && (
@@ -148,34 +155,56 @@ function Cards<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId 
           )}
         </div>
       )}
-      <ul className="ds-table__cards" aria-labelledby={captionId} aria-busy={loading || undefined}>
-        {rows.map((row) => {
-          const key = rowId(row);
-          const selected = table.isSelected(key);
-          return (
-            <li key={key} className="ds-table__card" data-selected={selected || undefined}>
+      {table.isWaiting ? (
+        // Gelecek kartın kutusu ve satırları: kart aynı yere gelir, sayfa zıplamaz.
+        <div ref={dissolving} className="ds-table__cards">
+          {WAITING.map((line) => (
+            <div key={line} className="ds-table__card" data-waiting>
               <div className="ds-table__card-head">
-                {table.selects && (
-                  <span className="ds-table__select">
-                    <Checkbox hideLabel label={messages.select(rowLabel(row))} checked={selected} onChange={(on) => table.toggle(key, on)} />
-                  </span>
-                )}
-                <span className="ds-table__name">{table.primary?.cell(row)}</span>
+                {table.selects && <span className="ds-table__select" />}
+                <div className="ds-table__name">
+                  <Blank label={line === 0 ? messages.loading : undefined} />
+                </div>
               </div>
-              <dl className="ds-table__facts">
-                {columns
-                  .filter((column) => column !== table.primary)
-                  .map((column) => (
+              <div className="ds-table__facts">
+                {facts.map((column) => (
+                  <div key={column.id} className="ds-table__fact">
+                    <Blank />
+                    <Blank />
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <ul className="ds-table__cards" aria-labelledby={captionId} aria-busy={loading || undefined}>
+          {rows.map((row) => {
+            const key = rowId(row);
+            const selected = table.isSelected(key);
+            return (
+              <li key={key} className="ds-table__card" data-selected={selected || undefined}>
+                <div className="ds-table__card-head">
+                  {table.selects && (
+                    <span className="ds-table__select">
+                      <Checkbox hideLabel label={messages.select(rowLabel(row))} checked={selected} onChange={(on) => table.toggle(key, on)} />
+                    </span>
+                  )}
+                  <span className="ds-table__name">{table.primary?.cell(row)}</span>
+                </div>
+                <dl className="ds-table__facts">
+                  {facts.map((column) => (
                     <div key={column.id} className="ds-table__fact">
                       <dt>{column.header}</dt>
                       <dd>{column.cell(row)}</dd>
                     </div>
                   ))}
-              </dl>
-            </li>
-          );
-        })}
-      </ul>
+                </dl>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </>
   );
 }

@@ -12,7 +12,7 @@ export default {
     story: 'Default',
     parts: [
       { name: 'Tofy', selector: '.ds-character-stage', text: 'Haritasına bakar, kıpırdamaz. Kartta ve yetişkin ekranında yerine bir ikon durur.' },
-      { name: 'Cümle', selector: '.ds-empty-state__text', text: 'Ne olduğu ve bağlantısız neyin hâlâ durduğu.' },
+      { name: 'Cümle', selector: '.ds-state-screen__text', text: 'Ne olduğu ve bağlantısız neyin hâlâ durduğu.' },
       { name: 'Buton', selector: '.ds-button', text: '"Try again". Denerken bekler ve ne yaptığını yazar.' },
     ],
   },

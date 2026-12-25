@@ -27,7 +27,7 @@ export default {
     { topic: 'Dar kap', text: 'Buton yazısını bölmeden cümlenin yanına sığıyorsa orada durur. Sığmıyorsa alt satıra iner.' },
     { topic: 'Buton', text: 'Sayfada tek rapor kartı varsa butonu ana butondur. Yan yana birkaç kart varsa yalnızca birinde buton olur.' },
     { topic: 'Yan yana kartlar', text: 'Boyları eşitlenirse yapılacak işler hep en altta, aynı hizada kalır.' },
-    { topic: 'Yüklenirken', text: 'Başlık yazar, içeriğin yerini sabit çizgiler tutar. Yapılacak iş veri gelince görünür.' },
+    { topic: 'Yüklenirken', text: 'Başlık yazar; özetin, içeriğin ve yapılacak işin yerini sabit çizgiler tutar. İçerik uzunsa kart veri gelince uzar.' },
     { topic: 'Boş hâl', text: 'Özet ve içerik verilmezse raporun ne zaman başlayacağı yazar. Yapılacak iş yine görünür.' },
     { topic: 'Uzun metin', text: 'Başlık, özet ve yapılacak iş alt satıra iner. Kart uzar, hiçbir şey kesilmez.' },
     { topic: 'Hata hâli', text: 'Kartın hata hâli yoktur. Rapor gelemezse kartın içine `Alert` konur.' },
@@ -36,7 +36,7 @@ export default {
     story: 'Default',
     moments: [
       { when: 'İlk görünüşte', what: 'Çubuklar ya da izler 60 ms arayla bir kez dolar. Sayılar baştan yazılıdır, saymaz.', tokens: ['motion.progress', 'delay.bar'] },
-      { when: 'Rapor yüklenince', what: 'Özet yerinde belirir. Kartın başlığı ve boyu değişmez.', tokens: ['motion.fade'] },
+      { when: 'Rapor yüklenince', what: 'Özet, içerik ve yapılacak iş belirir, yer tutucu üstlerinden solar. Başlık yerinden oynamaz.', tokens: ['motion.fade', 'motion.close'] },
     ],
   },
   writing: {

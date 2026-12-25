@@ -240,6 +240,8 @@ export function inspect({ checks, joined, reds, home, theme }: { checks: string[
       }
     }
   }
+  // `scrollIntoView` gizli taşan kutuyu da kaydırır: SwipeActions'ın kapalı butonları açık kalır, sıradaki temanın denetimi onları ekranda sanır. Parmak o kutuyu kaydıramaz, yerine konur.
+  for (const el of all) if (el.scrollLeft && getComputedStyle(el).overflowX === 'hidden') el.scrollLeft = 0;
   if (checks.includes('motion')) {
     for (const animation of document.getAnimations()) {
       const timing = animation.effect?.getComputedTiming();

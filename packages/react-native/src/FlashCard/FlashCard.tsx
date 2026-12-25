@@ -11,6 +11,7 @@ import { Lit, useLitTokens } from '../internal/lit.tsx';
 import { transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
+import { useTextScale } from '../internal/text-scale.ts';
 import { ListenButton, useWordAudio } from '../internal/word-audio.tsx';
 import { FaceEmblem, WordFace } from '../internal/word-face.tsx';
 
@@ -25,6 +26,7 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
   const side = open ? 'back' : 'front';
   const { turning, from } = useTurn(side, t.motion.flip);
   const sound = useWordAudio(audio);
+  const message = t.wordFace.message * useTextScale(t.audioButton.message.fontSize);
   const said = !turning && from !== side ? (open ? back : text) : '';
   useEffect(() => {
     if (said) announce(said);
@@ -35,7 +37,7 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
     minHeight: token.height,
     padding: token.padding,
     // Dinle butonunun yeri iki yüzde de hazır bekler. Ses gelmeyince altına yazılan cümleye de yer açılır.
-    paddingBottom: token.padding + (sound.has ? t.audioButton.size.md + token.gap : 0) + (sound.failed ? t.wordFace.message : 0),
+    paddingBottom: token.padding + (sound.has ? t.audioButton.size.md + token.gap : 0) + (sound.failed ? message : 0),
     borderRadius: token.radius,
   };
   // Kartın arkası olduğunu gösteren işaret.

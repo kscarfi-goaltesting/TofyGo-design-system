@@ -1,6 +1,4 @@
-import type { ReactNode } from 'react';
-import { ListeningIcon, ReadingIcon, type IconData } from '@ds/icons';
-import { Card, Divider, Heading, Icon, Stack, Surface, Text } from '@ds/ui';
+import { Card, Divider, Grid, Heading, Stack, Surface, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -11,12 +9,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const Row = ({ icon, children }: { icon: IconData; children: ReactNode }) => (
-  <Stack direction="horizontal" gap="xs">
-    <Icon icon={icon} tone="primary" />
-    <Text>{children}</Text>
-  </Stack>
-);
 const Fact = ({ name, value }: { name: string; value: string }) => (
   <Stack gap="none">
     <Text size="helper" tone="soft">
@@ -52,35 +44,31 @@ export const Vertical: Story = {
   ),
 };
 
+const Book = ({ name, about, city, pages }: { name: string; about: string; city: string; pages: string }) => (
+  <Stack gap="md">
+    <Stack gap="xs">
+      <Heading level={3}>{name}</Heading>
+      <Text>{about}</Text>
+    </Stack>
+    <Divider />
+    <Stack direction="horizontal" gap="md">
+      <Fact name="City" value={city} />
+      <Divider orientation="vertical" />
+      <Fact name="Pages" value={pages} />
+    </Stack>
+  </Stack>
+);
+
 /** İki yön, kartta ve koyu yüzeyde. */
 export const Overview: Story = {
   render: () => (
-    <Stack gap="sm" horizontalFrom="md">
-      <Stack gap="sm" grow>
-        <Card>
-          <Stack gap="md">
-            <Stack gap="xs">
-              <Heading level={3}>The night bus</Heading>
-              <Text>A bus takes a new road home.</Text>
-            </Stack>
-            <Divider />
-            <Stack direction="horizontal" gap="md">
-              <Fact name="City" value="Cairo" />
-              <Divider orientation="vertical" />
-              <Fact name="Pages" value="12" />
-            </Stack>
-          </Stack>
-        </Card>
-      </Stack>
-      <Stack gap="sm" grow>
-        <Surface tone="finale" rounded>
-          <Stack gap="md">
-            <Row icon={ReadingIcon}>Read the first page.</Row>
-            <Divider />
-            <Row icon={ListeningIcon}>Listen to the last page.</Row>
-          </Stack>
-        </Surface>
-      </Stack>
-    </Stack>
+    <Grid itemWidth="lg" maxColumns={2}>
+      <Card>
+        <Book name="The night bus" about="A bus takes a new road home." city="Cairo" pages="12" />
+      </Card>
+      <Surface tone="finale" rounded padding="md">
+        <Book name="The morning ferry" about="A ferry meets the sun at sea." city="Istanbul" pages="16" />
+      </Surface>
+    </Grid>
   ),
 };

@@ -112,3 +112,13 @@
     inline-size: 90cqmin;
   }
 }
+
+/* Yatay telefonda damga cümlenin yanındadır: enini satırdan değil ekranın boyundan alır. */
+/* stylelint-disable-next-line media-query-no-invalid -- `token(...)` derlemede değerine döner, kural çözülmeden okur. */
+@media (max-height: token(breakpoint.sm)) {
+  @container (min-width: token(breakpoint.sm)) {
+    .ds-celebration__scene:where([data-kind='city']) {
+      inline-size: min(var(--ds-celebration-stamp), var(--ds-celebration-tallest-short) * 100dvh); /* token-dışı: ekranın kendi boyu */
+    }
+  }
+}

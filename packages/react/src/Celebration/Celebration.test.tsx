@@ -2,7 +2,7 @@ import { cityNames, type CityName } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
 import { enMessages, isCharacterPose } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Celebration, type CelebrationProps } from './Celebration.tsx';
 
@@ -64,14 +64,41 @@ describe('Celebration', () => {
   it('ezgi bir kez istenir; içindeki damga ve karakter ayrıca ses istemez', async () => {
     const { container, play, stop, update } = await render(<Celebration {...base} taskNumber={1} />);
     await expect.poll(() => play.mock.calls).toEqual([['task-done']]);
+    expect(stop).not.toHaveBeenCalled();
+    // Yeni kutlama gelince eskisinin ezgisi susar.
     await update(<Celebration kind="city" city="london" title="We were here!" onAction={() => {}} />);
+    expect(stop).toHaveBeenCalledOnce();
     await expect.poll(() => play.mock.calls).toEqual([['task-done'], ['city-done']]);
     await expect.poll(() => character(container), { timeout: 2000 }).toBe(plays('jump'));
     expect(play).toHaveBeenCalledTimes(2);
-    expect(stop).not.toHaveBeenCalled();
+    expect(stop).toHaveBeenCalledOnce();
     // Dokunup geçen çocuğa ezginin kalanı çalınmaz.
     window.dispatchEvent(new PointerEvent('pointerdown'));
-    await expect.poll(() => stop.mock.calls.length).toBe(1);
+    await expect.poll(() => stop.mock.calls.length).toBe(2);
+  });
+
+  it('azaltılmış harekette ezgi hemen başlar, ekran kalkınca susar', async () => {
+    const { play, stop, update } = await render(<Celebration {...base} />, { motion: 'reduce' });
+    await expect.poll(() => play.mock.calls).toEqual([['task-done', true]]);
+    expect(stop).not.toHaveBeenCalled();
+    await update(<p>Next</p>);
+    expect(stop).toHaveBeenCalledOnce();
+  });
+
+  it('yatay telefonda çizim cümlenin yanına geçer, buton ilk ekranda kalır', async () => {
+    const { width, height } = { width: innerWidth, height: innerHeight };
+    await page.viewport(844, 390);
+    for (const props of [base, { ...base, kind: 'city', city: 'london', stars: undefined } satisfies CelebrationProps]) {
+      const { container, unmount } = await render(<Celebration {...props} />);
+      const box = (selector: string) => container.querySelector(selector)!.getBoundingClientRect();
+      await expect.poll(() => box('.ds-button').bottom).toBeLessThanOrEqual(390);
+      if (hasCharacter || props.kind === 'city') {
+        expect(box('.ds-state-screen__art').left).toBeGreaterThanOrEqual(box('.ds-button').right);
+        expect(box('.ds-state-screen__art').height).toBeGreaterThan(150);
+      }
+      await unmount();
+    }
+    await page.viewport(width, height);
   });
 
   it('sonunda karakter şehrin eşyasıyla durur; eşyası çizilmemiş şehirde sevinen karesiyle', async () => {

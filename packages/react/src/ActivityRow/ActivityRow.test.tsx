@@ -4,6 +4,7 @@ import { listItemSizes } from '@ds/core';
 import { ListeningIcon } from '@ds/icons';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { List } from '../ListItem/ListItem.tsx';
+import { Timestamp } from '../Timestamp/Timestamp.tsx';
 import { ActivityRow } from './ActivityRow.tsx';
 
 const adult = { audience: 'adult' } as const;
@@ -20,6 +21,14 @@ describe('ActivityRow', () => {
     expect(row.textContent).toBe('Listening in LondonToday, 17:408 of 10 words');
     expect(row.querySelector('button, a, [tabindex]')).toBeNull();
     await expectNoAxeProblems(screen.container);
+  });
+
+  it.each(listItemSizes)('%s boyunda `Timestamp` ile verilen zaman satırın sakin yazısıyla çizilir ve adıyla birlikte okunur', async (size) => {
+    const screen = await render(<ActivityRow size={size} title="Listening in London" time={<Timestamp value={Date.now() - 12 * 60_000} />} result="8 of 10 words" onPress={() => {}} />, adult);
+    const look = (selector: string) => (({ color, fontSize, fontWeight, lineHeight }) => ({ color, fontSize, fontWeight, lineHeight }))(getComputedStyle(screen.container.querySelector(selector)!));
+    expect(look('time')).toEqual(look('.ds-list-item__description'));
+    expect(look('time').color).not.toBe(look('.ds-list-item__title').color);
+    await expect.element(screen.getByRole('button', { name: 'Listening in London 12 minutes ago 8 of 10 words' })).toBeVisible();
   });
 
   it('dokunulan satır klavyeyle de basılır, adresi olan satır bağlantıdır', async () => {

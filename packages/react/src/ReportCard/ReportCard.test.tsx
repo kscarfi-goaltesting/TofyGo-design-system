@@ -31,6 +31,20 @@ describe('ReportCard', () => {
     await expect.poll(() => screen.getByRole('status').element().textContent, { timeout: 2500 }).toBe('Loading the report');
   });
 
+  it('yapılacak işin yeri beklerken de ayrılır: kutusu tek satırlık cümleyle aynı boydadır, yazısı ve butonu veriyle gelir', async () => {
+    const card = (loading: boolean) => <ReportCard title="Class 4B" nextStep={next} action={loading ? <Button>Open lesson</Button> : undefined} loading={loading} />;
+    const screen = await render(card(true), { audience: 'adult' });
+    const boxes = () => [...screen.container.querySelectorAll('.ds-report-card__next')];
+    const waiting = boxes()[0]!.getBoundingClientRect().height;
+    expect(boxes().map((box) => box.textContent)).toEqual(['']);
+    expect(screen.getByRole('button').query()).toBeNull();
+    await screen.update(card(false));
+    await expect.element(screen.getByText(next)).toBeVisible();
+    // Yer tutucu solunca tek kutu kalır.
+    await expect.poll(() => boxes().length).toBe(1);
+    expect(Math.abs(boxes()[0]!.getBoundingClientRect().height - waiting)).toBeLessThanOrEqual(2);
+  });
+
   it('bilgi yokken cümle içeriğin yerine geçer, yapılacak iş yine yazar', async () => {
     const screen = await render(<ReportCard title="Class 4B" nextStep={next} />, { audience: 'adult' });
     await expect.element(screen.getByText('The report starts after the first lesson.')).toBeVisible();

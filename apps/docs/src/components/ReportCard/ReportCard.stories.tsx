@@ -35,7 +35,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-/** Yer tutucu özetin yerindedir, kartın boyu değişmez. */
+/** Başlık yazar; özetin, içeriğin ve yapılacak işin yerini sabit çizgiler tutar. */
 export const Loading: Story = { args: { loading: true } };
 /** İlk dersten önce: rapor yoktur ama yapılacak iş yazar. */
 export const Empty: Story = { args: { summary: undefined, children: undefined, nextStep: 'The first lesson: listening, 10 minutes.' } };
@@ -48,7 +48,7 @@ export const Overview: Story = {
         <ReportBars size="lg" caption="Questions to look at again" items={questions} />
       </ReportCard>
       <ReportCard {...args} action={undefined} />
-      <Grid itemWidth="md">
+      <Grid itemWidth="md" maxColumns={2}>
         <ReportCard title="Class 4B, reading" nextStep="Open the first reading lesson." loading />
         <ReportCard title="Class 4B, writing" nextStep="Open the first writing lesson." />
       </Grid>

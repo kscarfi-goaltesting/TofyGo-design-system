@@ -23,7 +23,7 @@ export function TextField({ defaultValue = '', kind = 'text', autoComplete, icon
   return (
     <FieldShell {...field} ids={ids} className={className} aside={<CharactersLeft id={ids.extra} left={left} />}>
       <FieldBox size={size} shape={field.shape} status={field.status} disabled={disabled} readOnly={field.readOnly}>
-        {icon && <Icon icon={icon} tone="soft" />}
+        {icon && <Icon icon={icon} tone={disabled ? 'inherit' : 'soft'} />}
         <input
           {...kinds[kind]}
           {...aria}

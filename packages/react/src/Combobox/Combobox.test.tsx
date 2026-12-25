@@ -154,6 +154,15 @@ describe('Combobox', () => {
     expect(container.querySelector('button')).toBeNull();
   });
 
+  it('kapalı alanın oku açık alandakiyle aynı hizadadır, hapta da', async () => {
+    const { container } = await render(
+      (['rounded', 'pill'] as const).flatMap((shape) => [false, true].map((disabled) => <Combobox key={`${shape} ${disabled}`} label="City" options={options} shape={shape} disabled={disabled} />)),
+    );
+    const ends = [...container.querySelectorAll('.ds-field__box')].map((box) => Math.round(box.getBoundingClientRect().right - box.querySelector('svg')!.getBoundingClientRect().right));
+    expect(ends[1]).toBe(ends[0]);
+    expect(ends[3]).toBe(ends[2]);
+  });
+
   it('formda seçilenin değeri gönderilir', async () => {
     const { container } = await render(<form>{combobox({ name: 'city', options: [{ value: '06', label: 'Ankara' }], defaultValue: '06' })}</form>);
     expect(new FormData(container.querySelector('form')!).get('city')).toBe('06');

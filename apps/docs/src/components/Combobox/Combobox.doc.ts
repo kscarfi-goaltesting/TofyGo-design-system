@@ -39,7 +39,7 @@ export default {
     story: 'Default',
     moments: [
       { when: 'Liste açılınca', what: 'Alandan büyüyerek açılır, ok yukarı döner. Native’de panel alttan gelir.', tokens: ['motion.open', 'motion.sheet', 'motion.fade'] },
-      { when: 'Bekleme bir saniyeyi geçince', what: 'Okun yerine dolan bir pati gelir.', tokens: ['motion.fade'] },
+      { when: 'Bekleme bir saniyeyi geçince', what: 'Web’de okun yerine dolan bir pati gelir. Native’de yazı panelde yazılır, pati de oradaki aramanın başındadır.', tokens: ['motion.fade'] },
       { when: 'Seçince', what: 'Tik satıra basılır, liste geri çekilir.', tokens: ['motion.check', 'motion.close'] },
     ],
   },

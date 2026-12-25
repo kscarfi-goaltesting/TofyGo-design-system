@@ -7,7 +7,6 @@ import { Chip } from '../Chip/Chip.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { ScrollArea } from '../ScrollArea/ScrollArea.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { announce, moveFocus } from '../internal/announce.ts';
@@ -121,24 +120,23 @@ export function DateRangePicker({ value, defaultValue, onChange, min, max, isUna
         >
           <View id={panelId} style={{ gap: t.calendar.sectionGap }}>
             {presets.length > 0 && (
-              <ScrollArea label={messages.presets} orientation="horizontal">
-                <View style={[styles.row, { gap: t.space.xs }]}>
-                  {presets.map((preset) => (
-                    <Chip
-                      key={preset.label}
-                      size="sm"
-                      disabled={closed(preset.value.start) || closed(preset.value.end)}
-                      selected={same(range, preset.value)}
-                      onChange={() => {
-                        choose(preset.value);
-                        close();
-                      }}
-                    >
-                      {preset.label}
-                    </Chip>
-                  ))}
-                </View>
-              </ScrollArea>
+              // Sığmayan alt satıra iner: hepsi kaydırmadan görünür.
+              <View role="group" aria-label={messages.presets} style={[styles.row, styles.wrap, { gap: t.space.xs }]}>
+                {presets.map((preset) => (
+                  <Chip
+                    key={preset.label}
+                    size="sm"
+                    disabled={closed(preset.value.start) || closed(preset.value.end)}
+                    selected={same(range, preset.value)}
+                    onChange={() => {
+                      choose(preset.value);
+                      close();
+                    }}
+                  >
+                    {preset.label}
+                  </Chip>
+                ))}
+              </View>
             )}
             <Months count={months} look={look} onLook={setLook} range={look.from ? { start: look.from, end: look.from } : range} onDay={press} min={min} max={max} isUnavailable={isUnavailable} />
           </View>
@@ -329,6 +327,7 @@ function Day({ day, range, opens, closes, inRange, unavailable, weekday, name, o
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
+  wrap: { flexWrap: 'wrap' },
   months: { flexDirection: 'row', justifyContent: 'center' },
   cell: { flex: 1, minWidth: 0 },
   center: { textAlign: 'center' },

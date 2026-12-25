@@ -79,6 +79,14 @@ describe('SpellRow', () => {
     expect(rows.filter((top) => top === rows[0]).length).toBe(4);
   });
 
+  it('azaltılmış harekette henüz değilin sesi beklemez: işaret ilk karede durur', async () => {
+    const { play } = await render(<SpellRow word="cat" letters={letters} />, { motion: 'reduce' });
+    await userEvent.tab();
+    await userEvent.keyboard('cta');
+    await new Promise((done) => setTimeout(done));
+    expect(play).toHaveBeenLastCalledWith('not-yet');
+  });
+
   it('azaltılmış harekette harf uçmaz, yerinde belirir', async () => {
     const { container, getByRole } = await render(<SpellRow word="cat" letters={letters} />, { motion: 'reduce' });
     await userEvent.click(getByRole('button', { name: 'Letter c' }));

@@ -3,30 +3,24 @@
   max-inline-size: var(--ds-date-range-picker-max-width);
 }
 
-/* İki uç yan yanadır; sığmazsa ikincisi alt satıra iner ve kutu uzar. */
+/* İki uç tek satırda okunur, aradaki söz bir kelime boşluğu kadar uzaktır. Küçük yazıyla da sığmazsa ikincisi alt satıra iner ve kutu uzar. */
 .ds-date-range-picker__ends {
   container: ds-ends / inline-size;
   display: flex;
   flex: 1 1 0%;
   flex-wrap: wrap;
-  gap: calc(2 * var(--ds-line-width-control)) var(--ds-field-gap);
+  gap: calc(2 * var(--ds-line-width-control)) var(--_space);
   min-inline-size: 0;
+  --_space: 0.25em; /* token-dışı: kelime boşluğu, yazının boyuyla büyür */
 }
 
 .ds-date-range-picker__end {
   display: flex;
   flex: 0 1 auto;
-  gap: var(--ds-field-gap);
+  gap: var(--_space);
   align-items: center;
   min-inline-size: 0;
   min-block-size: calc(var(--_height) - 2 * var(--ds-line-width-control));
-}
-
-/* Dar kutuda sondaki söz ("… ile … arası") düşer: iki uç boşken de doluyken de tek satırda kalır. */
-@container ds-ends (max-width: 16em) { /* token-dışı: iki tarihle iki sözün eni, yazının boyuyla büyür */
-  .ds-date-range-picker__end:last-child > span {
-    display: none;
-  }
 }
 
 /* Kutunun sağında kalan boşluk son ucundur: oraya basan son günü yazar. */
@@ -47,10 +41,37 @@
     inline-size: auto;
     min-inline-size: calc(1em * var(--ds-date-range-picker-end-width)); /* token-dışı: yazının boyuyla büyür, katı token'dandır */
   }
+
+  /* Boş son uç satırda kalan yere sığar: örneğin tamamı ilk uçta yazar, kutu dolunca boyu değişmez. */
+  .ds-date-range-picker__end:last-child > .ds-field__control:placeholder-shown {
+    field-sizing: fixed;
+    inline-size: 4em; /* token-dışı: yazının boyuyla büyür, bir tarihten dardır */
+    min-inline-size: 0;
+  }
 }
 
 .ds-date-range-picker__end > .ds-field__control:last-child {
   flex-grow: 1;
+}
+
+/* Dar kutuda sondaki söz ("… ile … arası") düşer: iki uç boşken de doluyken de tek satırda kalır. */
+@container ds-ends (max-width: 16em) { /* token-dışı: iki tarihle iki sözün eni, yazının boyuyla büyür */
+  .ds-date-range-picker__end:last-child > span {
+    display: none;
+  }
+}
+
+/* Biçim örneği tarihten geniştir: kutu daralınca önce o küçük yazıya iner. */
+@container ds-ends (min-width: 10.5em) and (max-width: 14em) { /* token-dışı: iki örnekle aradaki sözün eni */
+  .ds-date-range-picker__end > .ds-field__control:placeholder-shown {
+    font: var(--ds-field-type-sm);
+  }
+}
+
+@container ds-ends (min-width: 10.5em) and (max-width: 12em) { /* token-dışı: iki tarihle aradaki sözün eni; alt sınırda küçük yazı da sığmaz */
+  .ds-date-range-picker__end {
+    font: var(--ds-field-type-sm);
+  }
 }
 
 /* Panel iki ayı ve soldaki hazır aralıkları alacak kadardır. Gün kutusunun kendi payı vardır, panelinki küçülür. */
@@ -93,22 +114,17 @@
   background-color: var(--ds-overlay-fill);
 }
 
+/* Dar pencerede yan yanadır, sığmayan alt satıra iner: hepsi kaydırmadan görünür. */
 .ds-date-range-picker__presets {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: var(--ds-space-xs);
   align-items: flex-start;
 }
 
-/* Kayan satır, içindeki çipin odak halkasını kesmesin; ilk çip yine başlıkla aynı hizada başlar. */
-.ds-date-range-picker__body > .ds-scroll-area {
-  margin-inline-start: calc(-1 * var(--_ring));
-  --_ring: calc(var(--ds-offset-focus) + var(--ds-line-width-focus));
-}
-
-.ds-scroll-area .ds-date-range-picker__presets {
-  flex-direction: row;
-  padding: var(--_ring);
+.ds-date-range-picker__body:where([data-presets='column']) > .ds-date-range-picker__presets {
+  flex-direction: column;
+  flex-wrap: nowrap;
 }
 
 .ds-date-range-picker__calendar {

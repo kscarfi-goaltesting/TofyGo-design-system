@@ -6,6 +6,17 @@
       "$value": "{space.sm}",
       "$description": "Dinle butonu ile cümlenin arası"
     },
+    "text-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 120,
+        "unit": "px"
+      },
+      "$description": "Sorunun en dar yeri. Kalan yer bundan azsa soru dinle butonunun altına iner",
+      "$extensions": {
+        "ds.with-text": true
+      }
+    },
     "type": {
       "$type": "typography",
       "narrow": {

@@ -82,10 +82,10 @@
   animation: ds-fade var(--ds-motion-fade) backwards;
 }
 
-/* Kap sorgusu bileşenin token'ını okuyamaz. Çerçeve `icon-from`dan darsa bu hesap sıfıra iner, ikonun yeri yazıya kalır. */
+/* Kap sorgusu bileşenin token'ını okuyamaz. Çerçeve `icon-from`dan alçaksa bu hesap sıfıra iner, ikonun yeri yazıya kalır. */
 .ds-image__icon {
   flex: none;
-  block-size: clamp(0px, (100cqi - var(--ds-image-icon-from)) * 99, var(--ds-size-icon-sm) + var(--ds-image-gap));
+  block-size: clamp(0px, (100cqi / (var(--_ratio)) - var(--ds-image-icon-from)) * 99, var(--ds-size-icon-sm) + var(--ds-image-gap));
   overflow: hidden;
 }
 

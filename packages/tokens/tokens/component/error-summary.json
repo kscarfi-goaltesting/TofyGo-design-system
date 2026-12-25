@@ -12,7 +12,12 @@
     "gap": {
       "$type": "dimension",
       "$value": "{space.xs}",
-      "$description": "Başlık ile liste ve satırlar arası"
+      "$description": "Başlık ile liste, ikon ile yazı arası"
+    },
+    "row-padding": {
+      "$type": "dimension",
+      "$value": "{inner.sm}",
+      "$description": "Satırın üstü ve altı: iki satırın arası adla cümlesinin arasından geniştir"
     },
     "bleed": {
       "$type": "dimension",

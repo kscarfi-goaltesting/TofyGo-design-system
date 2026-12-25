@@ -50,7 +50,14 @@ export function ReportCard({ title, summary, children, nextStep, action, loading
             ) : (
               children
             )}
-            {!loading && (
+            {loading ? (
+              // Her kart yapılacak işle biter: onun da yeri baştan ayrılır.
+              <Passing turn={turn} way="still" box={styles.last}>
+                <Next>
+                  <Skeleton count={2} />
+                </Next>
+              </Passing>
+            ) : (
               <Animated.View style={[styles.last, loaded]}>
                 <Next name={messages.nextStep} sentence={nextStep} action={action} />
               </Animated.View>
@@ -63,14 +70,18 @@ export function ReportCard({ title, summary, children, nextStep, action, loading
 }
 
 /** Kart yapılacak tek işle biter. Buton yazısını bölmeden cümlenin yanına sığıyorsa orada durur, sığmıyorsa altına iner. */
-function Next({ name, sentence, action }: { name: string; sentence: string; action: ReactNode }) {
+function Next({ name, sentence, action, children }: { name?: string; sentence?: string; action?: ReactNode; children?: ReactNode }) {
   const token = useTokens().reportCard.next;
   const ink = { color: token.text };
   return (
     <View testID="next" style={[styles.next, { gap: token.gap, padding: token.padding, borderRadius: token.radius, backgroundColor: token.fill }]}>
-      <View accessible style={[styles.step, { gap: token.textGap, flexBasis: token.textBasis }]}>
-        <NativeText style={[token.name, ink]}>{name}</NativeText>
-        <NativeText style={[token.type, ink]}>{sentence}</NativeText>
+      <View accessible={!children} style={[styles.step, { gap: token.textGap, flexBasis: token.textBasis }]}>
+        {children ?? (
+          <>
+            <NativeText style={[token.name, ink]}>{name}</NativeText>
+            <NativeText style={[token.type, ink]}>{sentence}</NativeText>
+          </>
+        )}
       </View>
       <RowContext value="aligned">{action}</RowContext>
     </View>

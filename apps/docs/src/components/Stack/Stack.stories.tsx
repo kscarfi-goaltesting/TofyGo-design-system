@@ -1,5 +1,5 @@
 import { spaceNames } from '@ds/core';
-import { Card, Heading, Stack, Text } from '@ds/ui';
+import { Card, Chip, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const Box = ({ children }: { children: string }) => (
@@ -17,7 +17,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Vertical: Story = {};
-export const Horizontal: Story = { args: { direction: 'horizontal', gap: 'xs', wrap: true } };
+/** Parçalar yazıları kadar yer tutar, sığmayan alt satıra iner. */
+export const Horizontal: Story = {
+  args: { direction: 'horizontal', gap: 'xs', wrap: true, children: ['Reading', 'Listening', 'Speaking', 'Writing'].map((name) => <Chip key={name}>{name}</Chip>) },
+};
 /** Kap 600 px olunca yan yana geçer. */
 export const HorizontalFrom: Story = { args: { horizontalFrom: 'md' } };
 
@@ -36,11 +39,15 @@ export const Overview: Story = {
           </Stack>
         </Stack>
       ))}
-      <Heading level={2}>horizontalFrom</Heading>
-      <Stack horizontalFrom="md" gap="sm">
-        <Box>Reading</Box>
-        <Box>Listening</Box>
-        <Box>Speaking</Box>
+      <Stack gap="xs">
+        <Text size="helper" tone="soft">
+          horizontalFrom: md
+        </Text>
+        <Stack horizontalFrom="md" gap="sm">
+          <Box>Reading</Box>
+          <Box>Listening</Box>
+          <Box>Speaking</Box>
+        </Stack>
       </Stack>
     </Stack>
   ),

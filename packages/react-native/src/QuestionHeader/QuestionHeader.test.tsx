@@ -1,9 +1,10 @@
 import { act, userEvent } from '@testing-library/react-native';
 import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
-import { Pressable } from 'react-native';
+import { Dimensions, Pressable } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { useAudio } from '../internal/use-audio.ts';
+import { Stack } from '../Stack/Stack.tsx';
 import { QuestionHeader } from './QuestionHeader.tsx';
 
 /** Basınca hemen çalan, gerçek bir çalıcı gibi durabilen ses. */
@@ -26,6 +27,21 @@ describe('QuestionHeader', () => {
   it('geniş ekranda soru tek uzun satıra yayılmaz', async () => {
     const { getByRole } = await render(<QuestionHeader>What will the girl do after her music lesson?</QuestionHeader>);
     expect(getByRole('heading')).toHaveStyle({ maxWidth: getTokens().size.content.narrow });
+  });
+
+  it('sorunun en dar yeri yazıyla birlikte büyür: kalan yer ondan azsa dinle butonunun altına iner', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 2 });
+    const { getByRole, getByTestId, update } = await render(<QuestionHeader onListen={() => {}} testID="question">Where is the cat?</QuestionHeader>);
+    expect(getByTestId('question')).toHaveStyle({ flexDirection: 'row-reverse', flexWrap: 'wrap-reverse' });
+    expect(getByRole('heading')).toHaveStyle({ width: 2 * getTokens().questionHeader.textWidth, flexGrow: 1, flexShrink: 1 });
+    // Eni içindekinden gelen dizide sınır yazılmaz: başlık ona kadar daralırdı.
+    await update(
+      <Stack align="center">
+        <QuestionHeader onListen={() => {}}>Where is the cat?</QuestionHeader>
+      </Stack>,
+    );
+    expect(getByRole('heading')).not.toHaveStyle({ flexGrow: 1 });
+    window.mockRestore();
   });
 
   it('ses yoksa dinle butonu da yoktur', async () => {

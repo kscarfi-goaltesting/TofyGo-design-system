@@ -27,6 +27,8 @@ export default {
   behavior: [
     { topic: 'İlk hâl', text: 'Üç kanal da kapalıdır. Hiçbir ses kendiliğinden çalmaz; ilk ses çocuğun dokunuşuyladır.' },
     { topic: 'Seçim', text: '"Turn sounds on" efektleri ve titreşimi açar, müziğe dokunmaz. "Not now" üçünü de kapatır. İkisi de `onDone` çalıştırır.' },
+    { topic: 'İlk ses', text: 'Sesi açan çocuk anahtarın açılma sesini duyar. Dosyası o anda iner; bir saniyede gelmezse hiç çalmaz.' },
+    { topic: 'Sesi olmayan uygulama', text: 'Oynatıcıda efekt sesi yoksa soru çizilmez, `onDone(false)` hemen çalışır ve geliştirici uyarılır.' },
     { topic: 'Örnek', text: 'Efekt kapalıyken de bir kez çalar ve ayarı değiştirmez. Yeniden basınca baştan başlar.' },
     { topic: 'Dar ekran', text: 'Çizim üstte, cevaplar altta, başparmağın yanında durur. 375 × 667 pikselde hepsi ilk ekrandadır.' },
     { topic: 'Geniş ekran', text: '840 pikselden sonra karakter sorunun yanına geçer ve büyür. Kart hâli bunu 600 pikselde yapar.' },
@@ -41,7 +43,7 @@ export default {
     moments: [
       { when: 'Ekran açılır', what: 'Karakter bir kez selam verir, sonra nefes alır.', tokens: [] },
       { when: 'Örnek çalar', what: 'Karakter kulağını uzatır. Butonun çevresinde izi açılır, ses bitince silinir.', tokens: ['motion.fade', 'motion.place'] },
-      { when: 'Cevaba basılır', what: 'Buton hafif iner. Sesi açan çocuk seçimini o anda duyar.', tokens: ['motion.press-in', 'motion.press-out'] },
+      { when: 'Cevaba basılır', what: 'Buton hafif iner. Sesi açan çocuk açılma sesini duyar.', tokens: ['motion.press-in', 'motion.press-out'] },
     ],
   },
   writing: {

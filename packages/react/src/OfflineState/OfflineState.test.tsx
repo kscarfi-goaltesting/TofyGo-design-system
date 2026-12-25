@@ -89,9 +89,9 @@ describe('OfflineState', () => {
     await page.viewport(320, 568);
     expect(box('.ds-button').bottom).toBeLessThanOrEqual(568);
     await page.viewport(1280, 800);
-    const gap = parseFloat(getComputedStyle(screen.container.querySelector('.ds-state-screen__body')!).rowGap);
+    const gap = parseFloat(getComputedStyle(screen.container.querySelector('.ds-state-screen__side')!).rowGap);
     // Yazı alttan gelerek yerine oturur.
-    await expect.poll(() => box('.ds-button').top - box('.ds-empty-state__text').bottom).toBeCloseTo(gap, 0);
+    await expect.poll(() => box('.ds-button').top - box('.ds-state-screen__text').bottom).toBeCloseTo(gap, 0);
   });
 
   it('haritalı karakter yalnızca çocuğun tam ekranında durur', async () => {

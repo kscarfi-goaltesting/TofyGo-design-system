@@ -10,6 +10,7 @@ import { animate, fade, settleFrom, type Keyframes } from '../internal/motion.ts
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint } from '../internal/emblem.tsx';
 import { fromTokens } from '../internal/styles.ts';
+import { useTextScale } from '../internal/text-scale.ts';
 
 export interface ReportBarsProps extends CoreReportBarsProps, NativeProps {}
 
@@ -27,6 +28,8 @@ export function ReportBars({ caption, items: given, max, marks = 'bar', loading,
   const [widths, setWidths] = useState<Readonly<Record<string, number>>>({});
   const column = Math.max(0, ...items.map((item) => widths[item.id] ?? 0));
   const token = t.reportBars;
+  // Adın sütunu kapla büyümez: çubuk geniş ekranda da adının yanında başlar. Büyük yazıyla açılır, satırın beşte ikisini geçmez.
+  const name = { width: token.name * useTextScale(token.label.fontSize), maxWidth: '40%' } as const;
   const longest = Math.max(...items.map((item) => item.value));
   const scale = max ?? longest;
   const prints =
@@ -54,7 +57,7 @@ export function ReportBars({ caption, items: given, max, marks = 'bar', loading,
             const first = value === longest;
             return (
               <View key={id} accessible aria-label={`${label}, ${text}`} style={wide ? [styles.row, { gap: token.space }] : { gap: token.labelGap }}>
-                <NativeText style={[token.label, ink, wide && styles.label]}>{label}</NativeText>
+                <NativeText style={[token.label, ink, wide && name]}>{label}</NativeText>
                 <View
                   testID="cell"
                   onLayout={({ nativeEvent }) => setRoom(nativeEvent.layout.width)}
@@ -115,8 +118,7 @@ export function ReportBars({ caption, items: given, max, marks = 'bar', loading,
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  label: { flex: 2, minWidth: 0 },
-  cell: { flex: 3, minWidth: 0 },
+  cell: { flex: 1, minWidth: 0 },
   track: { flex: 1, minWidth: 0, overflow: 'hidden' },
   bar: { height: '100%' },
   value: { alignItems: 'flex-end' },

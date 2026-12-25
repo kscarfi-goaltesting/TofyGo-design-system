@@ -76,21 +76,30 @@ export const InCard: Story = {
 export const Overview: Story = {
   parameters: { audit: { ignore: ['word'], why: 'İki kat yazıda il adı alandan uzun: bölünmeden sığmaz.' } },
   render: () => (
-    <Stack>
-      {controlSizes.filter((size) => size !== 'xs').map((size) => (
-        <Select key={size} size={size} label={`Size ${size}`} options={places} defaultValue="home" />
-      ))}
-      <Select label="Nothing picked yet" options={cities} placeholder="Pick a city" />
-      <Select label="Home city" optional description="We use it for the map." options={cities} placeholder="Pick a city" />
-      <Select label="Hidden label" hideLabel options={cities} defaultValue="Cairo" />
-      <Select label="Not yet" status="not-yet" message="Pick a city to go on." options={cities} />
-      <Select label="Correct" status="correct" message="Your next stop is ready." options={cities} defaultValue="London" />
-      <Select label="Read only" readOnly options={cities} defaultValue="London" />
-      <Select label="Disabled" disabled options={cities} defaultValue="London" />
-      <Select label="Long value" options={[{ value: 'long', label: 'Kahramanmaraş ile Diyarbakır arasındaki bütün duraklar ve öğrencileri' }]} defaultValue="long" />
+    <Stack gap="lg">
+      <Grid itemWidth="md" gap="lg">
+        {controlSizes.filter((size) => size !== 'xs').map((size) => (
+          <Select key={size} size={size} label={`Size ${size}`} options={places} defaultValue="home" />
+        ))}
+        <Select label="Nothing picked yet" options={cities} placeholder="Pick a city" />
+        <Select label="Home city" optional description="We use it for the map." options={cities} placeholder="Pick a city" />
+        <Stack gap="xs">
+          <Text size="helper" tone="soft">
+            The label is hidden
+          </Text>
+          <Select label="Hidden label" hideLabel options={cities} defaultValue="Cairo" />
+        </Stack>
+        <Select label="Not yet" status="not-yet" message="Pick a city to go on." options={cities} />
+        <Select label="Correct" status="correct" message="Your next stop is ready." options={cities} defaultValue="London" />
+        <Select label="Read only" readOnly options={cities} defaultValue="London" />
+        <Select label="Disabled" disabled options={cities} defaultValue="London" />
+        <Select label="Long value" options={[{ value: 'long', label: 'Kahramanmaraş ile Diyarbakır arasındaki bütün duraklar ve öğrencileri' }]} defaultValue="long" />
+      </Grid>
       <AdultOnly>
-        <Select size="xs" label="Size xs" options={places} defaultValue="home" />
-        <Select label="School" placeholder="Pick a school" status="danger" message="Pick a school to go on." options={cities} />
+        <Grid itemWidth="md" gap="lg">
+          <Select size="xs" label="Size xs" options={places} defaultValue="home" />
+          <Select label="City of the school" placeholder="Pick a city" status="danger" message="Pick a city to go on." options={cities} />
+        </Grid>
       </AdultOnly>
     </Stack>
   ),

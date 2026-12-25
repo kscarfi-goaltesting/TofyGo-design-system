@@ -101,7 +101,7 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
           </span>
           <span className="ds-file-upload__ways" aria-hidden="true">
             <span className="ds-file-upload__choose">{multiple ? messages.chooseMany : messages.choose}</span>
-            <span className="ds-file-upload__drop">{messages.drop}</span>
+            {!disabled && <span className="ds-file-upload__drop">{messages.drop}</span>}
           </span>
           {text.limits && (
             <span id={ids.suffix} className="ds-file-upload__limits">

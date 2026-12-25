@@ -1,6 +1,6 @@
 import { timelineSizes, type TimelineEntry } from '@ds/core';
 import { ListeningIcon, MailIcon, PassportStampIcon, SpeakingIcon, TrashIcon } from '@ds/icons';
-import { Button, Card, Heading, Stack, Timeline } from '@ds/ui';
+import { AppProvider, Button, Card, Heading, Stack, Timeline } from '@ds/ui';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '../../story.ts';
 
@@ -64,7 +64,7 @@ export const Live: Story = {
   },
 };
 
-/** İki boy, dört ton, ikonsuz hâl, boş hâl ve uzun metin. */
+/** İki boy, dört ton, ikonsuz hâl, boş hâl, uzun metin ve Türkçe gün adları. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="md" align="stretch">
@@ -76,18 +76,20 @@ export const Overview: Story = {
           </Stack>
         </Card>
       ))}
-      <Card>
-        <Stack gap="md">
-          <Heading level={3}>Sınıfın geçmişi</Heading>
-          <Timeline
-            label="Sınıfın geçmişi"
-            entries={[
-              { id: 'delete', title: 'Bir öğrencinin kaydı silindi', description: 'Damgaları ve raporları da silindi. Bu iş geri alınamaz.', at: at(0, 7, 30), icon: TrashIcon, tone: 'danger' },
-              { id: 'join', title: 'Yeni bir öğrenci sınıf koduyla katıldı ve ilk dersine başladı', at: at(400, 9, 5) },
-            ]}
-          />
-        </Stack>
-      </Card>
+      <AppProvider locale="tr">
+        <Card>
+          <Stack gap="md">
+            <Heading level={3}>Sınıfın geçmişi</Heading>
+            <Timeline
+              label="Sınıfın geçmişi"
+              entries={[
+                { id: 'delete', title: 'Bir öğrencinin kaydı silindi', description: 'Damgaları ve raporları da silindi. Bu iş geri alınamaz.', at: at(0, 7, 30), icon: TrashIcon, tone: 'danger' },
+                { id: 'join', title: 'Yeni bir öğrenci sınıf koduyla katıldı ve ilk dersine başladı', at: at(400, 9, 5) },
+              ]}
+            />
+          </Stack>
+        </Card>
+      </AppProvider>
       <Card>
         <Timeline label="Class 4B" entries={[]} />
       </Card>

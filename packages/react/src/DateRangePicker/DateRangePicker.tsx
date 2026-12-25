@@ -9,7 +9,6 @@ import { Chip } from '../Chip/Chip.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { ScrollArea } from '../ScrollArea/ScrollArea.tsx';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { useAtLeast } from '../internal/at-least.ts';
 import { useNarrowBox } from '../internal/narrow.ts';
@@ -130,16 +129,11 @@ function Panel({ label, value, min, max, isUnavailable, presets, onChoose, onDon
   ));
   return (
     <div className="ds-date-range-picker__body" data-months={months} data-presets={chips.length === 0 ? undefined : inRow ? 'row' : 'column'}>
-      {chips.length > 0 &&
-        (inRow ? (
-          <ScrollArea label={messages.presets} orientation="horizontal">
-            <div className="ds-date-range-picker__presets">{chips}</div>
-          </ScrollArea>
-        ) : (
-          <div role="group" aria-label={messages.presets} className="ds-date-range-picker__presets">
-            {chips}
-          </div>
-        ))}
+      {chips.length > 0 && (
+        <div role="group" aria-label={messages.presets} className="ds-date-range-picker__presets">
+          {chips}
+        </div>
+      )}
       <I18nProvider locale={tag}>
         <RangeCalendar
           ref={calendar}

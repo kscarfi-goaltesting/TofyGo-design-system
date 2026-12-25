@@ -8,9 +8,11 @@ export default function Example() {
       <Stack gap="sm">
         <Heading level={3}>Words</Heading>
         <ScrollArea label="Words" maxHeight="sm">
-          <Stack gap="sm">
+          <Stack gap="xs">
             {words.map((word) => (
-              <Text key={word}>{word}</Text>
+              <Text key={word} size="label">
+                {word}
+              </Text>
             ))}
           </Stack>
         </ScrollArea>

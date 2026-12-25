@@ -31,7 +31,7 @@ export default {
     { topic: 'Boylar', text: 'Satır 40, 48 ya da 56 px’tir. İçine konan bir Badge satırı uzatmaz.' },
     { topic: 'Sıralama', text: 'Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Büyük yazıda bu ikisi alt satıra iner. Satırları uygulama sıralar.' },
     { topic: 'Seçme', text: '`selected` verilince kutular gelir. Hepsini seçen kutu, satırların kutularıyla aynı sütunda en üsttedir. Başka sayfada seçilen satırlar korunur.' },
-    { topic: 'Yüklenirken', text: 'Satır yoksa dört yer tutucu durur. Satır varsa yenisi gelene kadar yerinde kalır.' },
+    { topic: 'Yüklenirken', text: 'Satır yoksa dört yer tutucu durur, gelecek satır ya da kartla aynı boyda. Satır varsa yenisi gelene kadar yerinde kalır.' },
     { topic: 'Boş hâl', text: 'Kayıt yoksa `empty` görünür. Verilmezse “No rows yet.” yazar.' },
     { topic: 'Uzun metin', text: 'Hücredeki yazı alt satıra iner, kesilmez. Tablo yana kaymaz.' },
     { topic: 'Hata hâli', text: 'Tablonun hata hâli yoktur. Kayıtlar gelemezse tablonun yerine `Alert` ve yeniden deneme butonu konur.' },

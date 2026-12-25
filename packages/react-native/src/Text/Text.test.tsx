@@ -1,10 +1,11 @@
 import { fireEvent } from '@testing-library/react-native';
 import { textSizes } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Text } from './Text.tsx';
 
-const style = (element: { props: { style?: unknown } }) => StyleSheet.flatten(element.props.style as never) as { fontSize: number; lineHeight: number; maxWidth: number; textAlign: string };
+const style = (element: { props: { style?: unknown } }) => StyleSheet.flatten(element.props.style as never) as { fontFamily: string; fontSize: number; lineHeight: number; maxWidth: number; textAlign: string };
 
 describe('Text', () => {
   it('hiçbir yazı 15 px’in, gövde 18 px’in altına inmez', async () => {
@@ -57,5 +58,16 @@ describe('Text', () => {
     );
     expect(style(getByText('strong')).fontSize).toBe(style(getByText('plain')).fontSize);
     expect(getByText('strong').props.style).not.toEqual(getByText('plain').props.style);
+  });
+
+  it('cümlenin içindeki parça cümlenin boyundadır, vurgu kalındır', async () => {
+    const { getByText } = await render(
+      <Text size="helper" testID="sentence">
+        Pick the <Text>red</Text> <Text strong>umbrella</Text>
+      </Text>,
+    );
+    const { fontSize, lineHeight } = getTokens().type.helper;
+    for (const part of ['red', 'umbrella']) expect(style(getByText(part))).toMatchObject({ fontSize, lineHeight });
+    expect(style(getByText('umbrella')).fontFamily).toBe(getTokens().type.bodyStrong.fontFamily);
   });
 });

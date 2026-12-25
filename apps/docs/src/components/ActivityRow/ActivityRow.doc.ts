@@ -13,7 +13,7 @@ export default {
     parts: [
       { name: 'Beceri ikonu', selector: '.ds-list-item__leading', text: 'Okuma, dinleme, konuşma ya da yazma. İsteğe bağlıdır.' },
       { name: 'Ne yapıldı', selector: '.ds-list-item__title', text: 'Beceri ve şehir: "Listening in London".' },
-      { name: 'Ne zaman', selector: '.ds-list-item__description', text: 'Gün ve saat.' },
+      { name: 'Ne zaman', selector: '.ds-list-item__description', text: 'Yakın an sözle, eski gün tarihle yazar.' },
       { name: 'Sonuç', selector: '.ds-list-item__trailing', text: 'Kelimeyle yazılır. Sığmazsa yazının altına iner.' },
     ],
   },
@@ -24,7 +24,7 @@ export default {
   ],
   behavior: [
     { topic: 'Dokunma', text: '`onPress` verilirse satırın tamamı basılır ve sonda ok görünür. Verilmezse satır yalnızca okunur.' },
-    { topic: 'Zaman', text: '`time` içine `Timestamp` konur: yakın günlerde "Today" ve "Yesterday" yazar, eski günü ekranın diliyle.' },
+    { topic: 'Zaman', text: '`time` içine `Timestamp` konur: “12 minutes ago”, “Yesterday, 18:05”, sonra ekranın diliyle tarih. Hazır yazı da verilebilir: “Week 3”.' },
     { topic: 'Uzun metin', text: 'Kesilmez, alt satıra iner. Başlık ile sonuç tek satıra sığmazsa sonuç her boyda alta geçer.' },
     { topic: 'Boy', text: '`sm` sık listelerdedir ve ikonunun zemini yoktur. Verilmezse kitle belirler.' },
     { topic: 'İkonsuz', text: 'Bir listede ya bütün satırların ikonu olur ya hiçbirinin. Karışırsa yazılar hizadan çıkar.' },
@@ -45,7 +45,7 @@ export default {
   },
   accessibility: {
     keyboard: [{ keys: 'Tab', does: 'Basılan satıra gelir, yalnızca okunanı atlar.' }, { keys: 'Enter, Boşluk', does: 'Basar. Bağlantı olan satırda yalnızca Enter.' }],
-    says: ['Deniz today, list, 3 items', 'Listening in London Today, 17:40 8 of 10 words, button'],
+    says: ['Deniz today, list, 3 items', 'Listening in London 12 minutes ago 8 of 10 words, button'],
     notes: ['İkon süstür, okunmaz. Beceri başlıkta da yazmalı.', 'Satırları `List` içine koy ve listeye `label` ver.'],
   },
   related: ['ListItem', 'Timestamp', 'ChildRow', 'ReportCard', 'ReportBars'],

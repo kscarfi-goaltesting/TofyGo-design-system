@@ -75,9 +75,11 @@ const Panel = memo(
       moment(now === 'revealed' ? 'hint' : now);
     });
     // Doğrunun iki notası vardır: ilki renkle, güçlü olanı işaretle duyulur. Ötekiler tek vuruştur, işaretle aynı karededir.
+    // Azaltılmış harekette işaret beklemez, ses de beklemez.
+    const wait = useEffectEvent((now: Kind) => (reduced || now === 'correct' ? 0 : timing.answerColor));
     useEffect(() => {
       if (!kind) return;
-      const timer = setTimeout(sound, kind === 'correct' ? 0 : timing.answerColor, kind);
+      const timer = setTimeout(sound, wait(kind), kind);
       return () => clearTimeout(timer);
     }, [kind]);
     /** Basılan şık çubuğun üstünde kalır. Yapışmayan çubuk ise sayfanın sonundadır, sayfa ona iner. */

@@ -5,7 +5,7 @@ import { AudioButtonTexts, formatDuration, LetterTileTexts, spellGroups, SpellRo
 import { ClockIcon } from '@ds/icons';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../AppProvider/context.ts';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { LetterBox, type Flight } from '../internal/letter.tsx';
@@ -38,6 +38,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   const audioButtonMessages = useMessages(AudioButtonTexts);
   const t = useTokens();
   const moment = useMoment();
+  const reduced = useReducedMotion();
   const token = t.spellRow;
   const upTo = useUpTo(token.maxWidth);
   const spell = useSpell({ word, letters, onCorrect, onNotYet });
@@ -90,11 +91,13 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
     moment(now);
   });
   const send = useEffectEvent(settle);
+  // İşaret renkten sonra belirir. "Henüz değil"in tek notası onu bekler; "doğru"nun ikinci notası zaten ona düşer.
+  // Azaltılmış harekette işaret beklemez, ses de beklemez.
+  const wait = useEffectEvent(() => (reduced ? 0 : timing.answerColor));
   useEffect(() => {
     if (phase === 'filling') return;
     if (phase === 'correct') return answered(phase);
-    // İşaret renkten sonra belirir. "Henüz değil"in tek notası onu bekler; "doğru"nun ikinci notası zaten ona düşer.
-    const timers = [setTimeout(answered, timing.answerColor, phase), setTimeout(send, timing.memoryHold)];
+    const timers = [setTimeout(answered, wait(), phase), setTimeout(send, timing.memoryHold)];
     return () => timers.forEach(clearTimeout);
   }, [phase]);
 

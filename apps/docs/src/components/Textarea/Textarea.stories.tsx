@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { textareaSizes } from '@ds/core';
-import { Button, Stack, Textarea } from '@ds/ui';
+import { Button, Grid, Stack, Textarea } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
@@ -54,20 +54,20 @@ export const Checking: Story = {
 /** Boylar ve durumlar. */
 export const Overview: Story = {
   render: () => (
-    <Stack gap="md">
+    <Grid itemWidth="md" gap="lg">
       {textareaSizes.map((size) => (
         <Textarea key={size} size={size} label={`Size ${size}`} placeholder="I saw a…" />
       ))}
       <Textarea label="One row, then it grows" minRows={1} placeholder="I saw a…" />
       <Textarea label="Filled" description="Two sentences are enough." defaultValue={story} />
       <Textarea label="Not yet" status="not-yet" message="Add one more sentence." defaultValue="I saw a tower." />
-      <AdultOnly>
-        <Textarea label="Note to the class" status="danger" message="Write the note before you send it." />
-      </AdultOnly>
       <Textarea label="Correct" status="correct" message="Your story has two sentences." defaultValue={story} />
       <Textarea label="With a limit" optional maxLength={80} defaultValue="I saw a tall tower." />
       <Textarea label="Read only" readOnly defaultValue={story} />
       <Textarea label="Disabled" disabled defaultValue={story} />
-    </Stack>
+      <AdultOnly>
+        <Textarea label="Note to the class" status="danger" message="Write the note before you send it." />
+      </AdultOnly>
+    </Grid>
   ),
 };

@@ -39,12 +39,14 @@ export const Overview: Story = {
         <Image source="" alt="A bicycle" ratio="1:1" />
         <Image source="" alt="A clock on a station wall" ratio="1:1" />
       </Grid>
-      <Card size="md">
-        <Stack gap="sm">
-          <Image source={scenes.london} alt="London and its bridge" ratio="16:9" />
-          <Heading level={3}>London</Heading>
-        </Stack>
-      </Card>
+      <Grid itemWidth="lg">
+        <Card size="md">
+          <Stack gap="sm">
+            <Image source={scenes.london} alt="London and its bridge" ratio="16:9" />
+            <Heading level={3}>London</Heading>
+          </Stack>
+        </Card>
+      </Grid>
     </Stack>
   ),
 };

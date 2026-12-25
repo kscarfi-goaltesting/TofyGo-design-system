@@ -79,10 +79,10 @@
   --_side: var(--ds-character-stage-size-md);
 }
 
+/* Sınır yazıyla birlikte büyür: büyük yazıda cümle kelime kelime inmez, karakterin altına geçer. */
 .ds-feedback-bar__text {
   flex: 1 1 0%;
-  /* token-dışı: sınır yazıyla birlikte büyür, büyük yazıda cümle harf harf inmez, karakterin altına geçer */
-  min-inline-size: min(100%, max(var(--ds-feedback-bar-text-width), 7em));
+  min-inline-size: min(100%, var(--ds-feedback-bar-text-width));
 }
 
 .ds-feedback-bar__title {

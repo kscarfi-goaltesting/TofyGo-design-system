@@ -9,8 +9,7 @@
   --_row-gap: var(--ds-report-bars-row-gap-md);
   --_print: var(--ds-report-bars-print-size-md);
   --_space: var(--ds-report-bars-space);
-  --_name: minmax(0, 2fr);
-  --_columns: minmax(0, 3fr) auto;
+  --_columns: minmax(0, 1fr) auto;
   --_align: end;
 }
 
@@ -24,7 +23,6 @@
 /* İzler kendi boyları kadar yer tutar, sayı son izin yanındadır. Bütün satırlarda iz sayısı aynıdır, sayılar alt alta gelir. */
 .ds-report-bars:where([data-emblems]) {
   --_space: var(--ds-report-bars-print-value-gap);
-  --_name: 40%; /* token-dışı: adın payı çubuklu satırdaki gibi beşte ikidir, izler onu daraltmaz */
   --_columns: minmax(0, max-content) 1fr;
   --_align: start;
 }
@@ -126,7 +124,8 @@
 
 @container (min-width: token(breakpoint.sm)) {
   .ds-report-bars__rows {
-    grid-template-columns: var(--_name) var(--_columns);
+    /* Adın sütunu kapla büyümez: çubuk geniş ekranda da adının yanında başlar. Büyük yazıda en uzun kelimesi kadar açılır. */
+    grid-template-columns: minmax(min-content, var(--ds-report-bars-name)) var(--_columns);
   }
 
   .ds-report-bars__label {

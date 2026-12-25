@@ -1,12 +1,15 @@
+import { use } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { QuestionHeaderTexts, useFresh, useMessages, type QuestionHeaderProps as CoreQuestionHeaderProps } from '@ds/core';
+import { letterWidth, QuestionHeaderTexts, useFresh, useMessages, type QuestionHeaderProps as CoreQuestionHeaderProps } from '@ds/core';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { useTokens } from '../AppProvider/context.ts';
-import { useAtLeast, useRowItem } from '../internal/container.tsx';
+import { RowContext, useAtLeast, useRowItem } from '../internal/container.tsx';
 import { useInk } from '../internal/ink.ts';
 import { useMoves } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
+import { useTextScale } from '../internal/text-scale.ts';
+import { useWholeWords } from '../internal/whole-words.ts';
 
 export interface QuestionHeaderProps extends CoreQuestionHeaderProps, NativeProps {}
 
@@ -14,16 +17,21 @@ export function QuestionHeader({ children, audio, onListen, playing, position, t
   const messages = useMessages(QuestionHeaderTexts);
   const t = useTokens();
   const ink = useInk();
+  const row = use(RowContext);
   const rowItem = useRowItem();
+  const token = t.questionHeader;
   // Uzaktan bakılan geniş ekranda soru da büyür.
-  const type = t.questionHeader.type[useAtLeast('md') ? 'wide' : 'narrow'];
+  const { type, onTextLayout } = useWholeWords(children, token.type[useAtLeast('md') ? 'wide' : 'narrow'], letterWidth);
   const listens = audio !== undefined || onListen !== undefined;
+  // Kalan yer bundan azsa soru dinle butonunun altına iner. Eni içindekinden gelen dizide sınır yazılmaz: dizi ona kadar daralırdı.
+  const least = token.textWidth * useTextScale(token.type.narrow.fontSize);
+  const wraps = listens && (row === false || row === 'cell');
   // Başlık yerindeyken gelen yeni soru alttan gelir. Ekranla birlikte gelen soru ayrıca oynamaz.
   const [key, fresh] = useFresh(children);
   const { arriving } = useMoves('rise');
   return (
-    // Okuyucu önce soruyu söyler: yazı önde yazılır, buton `row-reverse` ile solda durur.
-    <View ref={ref} testID={testID} style={[styles.row, { gap: t.questionHeader.gap }, rowItem, style]}>
+    // Okuyucu önce soruyu söyler: yazı önde yazılır, buton `row-reverse` ile solda, `wrap-reverse` ile üstte durur.
+    <View ref={ref} testID={testID} style={[styles.row, wraps && styles.wrap, { gap: token.gap }, rowItem, style]}>
       <Animated.Text
         key={key}
         role="heading"
@@ -32,8 +40,9 @@ export function QuestionHeader({ children, audio, onListen, playing, position, t
         aria-label={position ? `${position}. ${children}` : undefined}
         textBreakStrategy="balanced"
         lineBreakStrategyIOS="push-out"
+        onTextLayout={onTextLayout}
         // Geniş ekranda soru tek uzun satıra yayılmaz, gözün bir kerede alacağı ende kalır.
-        style={[type, styles.text, { color: ink, maxWidth: t.size.content.narrow }, fresh && arriving]}
+        style={[type, styles.text, wraps && { flexGrow: 1, width: least }, { color: ink, maxWidth: t.size.content.narrow }, fresh && arriving]}
       >
         {children}
       </Animated.Text>
@@ -44,6 +53,7 @@ export function QuestionHeader({ children, audio, onListen, playing, position, t
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'flex-end' },
+  wrap: { flexWrap: 'wrap-reverse' },
   text: { flexShrink: 1 },
   middle: { alignSelf: 'center' },
 });

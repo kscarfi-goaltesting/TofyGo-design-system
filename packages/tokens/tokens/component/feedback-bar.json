@@ -36,10 +36,13 @@
     "text-width": {
       "$type": "dimension",
       "$value": {
-        "value": 120,
+        "value": 160,
         "unit": "px"
       },
-      "$description": "Cümle bundan dar kalacaksa karakterin altına iner"
+      "$description": "İkonun ve cümlenin en dar yeri. Kalan yer bundan azsa karakterin altına iner",
+      "$extensions": {
+        "ds.with-text": true
+      }
     },
     "$type": "color",
     "fill": {

@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import { hasCharacter } from '@ds/brand';
-import { timing } from '@ds/core';
+import { celebrationTimeline, timing } from '@ds/core';
 import { characterMotions } from '@ds/motion';
 import { describe, expect, it } from 'vitest';
 import { apart, beatsOf, near, problemsIn } from '../../../player/test/flow-rules.ts';
-import { Celebration, Stamp } from '../../src/index.ts';
+import { Celebration, FeedbackBar, Stamp } from '../../src/index.ts';
 import { feels, hears, play } from './flow.tsx';
 
 const nothing = () => {};
@@ -47,6 +48,27 @@ describe.runIf(hears)('Kutlama: tek ezgi, her vuruşu görünür ve hissedilir',
     await show.tap('h1');
     await show.until(4000);
     expect(show.events).toEqual([expect.objectContaining({ moment: 'city-done', cut: 900 })]);
+  });
+
+  it.each([250, 380])('son doğru cevaptan %i ms sonra açılınca cevabın sesi yerini verene kadar bekler: ezgi duyulur, görüntü onunla birlikte başlar', async (after) => {
+    function Lesson() {
+      const [done, setDone] = useState(false);
+      return done ? <Celebration kind="task" taskNumber={1} title="Task done!" stars={3} onAction={nothing} /> : <FeedbackBar kind="correct" onAction={() => setDone(true)} />;
+    }
+    const show = await play(<Lesson />);
+    await show.until(after);
+    await show.tap('.ds-button');
+    // Beklerken ekranda yalnızca zemin ve buton vardır; hiçbir parça ezgiden önce belirmez.
+    expect(show.container.querySelectorAll('.ds-celebration__part[data-shown]')).toHaveLength(0);
+    await show.until(5000);
+    expect(problemsIn(show.flow)).toEqual([]);
+    expect(show.events.map(({ moment }) => moment)).toEqual(['correct', 'task-done']);
+    expect(show.events[1]!.cut).toBeUndefined();
+    // Cevabın bütün vuruşları duyulmuştur.
+    expect(show.events[1]!.at).toBeGreaterThanOrEqual(Math.max(after, ...beatsOf(show.events[0], 'sound')));
+    const { melody, title } = celebrationTimeline('stamp', hasCharacter ? characterMotions.stamp.cues[0] : undefined, 3);
+    const [word] = show.strips('.ds-celebration__title', after);
+    expect(Math.abs(word!.starts - show.events[1]!.at - (title - melody))).toBeLessThanOrEqual(near);
   });
 
   it('azaltılmış hareket sesi kapatmaz', async () => {

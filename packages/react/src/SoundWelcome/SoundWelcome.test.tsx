@@ -1,5 +1,5 @@
 import { hasCharacter } from '@ds/brand';
-import { soundChannels, type SoundChannel } from '@ds/core';
+import { resetWarnings, soundChannels, type SoundChannel } from '@ds/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { createRecorder } from '../../../player/src/recorder.ts';
@@ -22,7 +22,19 @@ describe('SoundWelcome', () => {
     await getByRole('button', { name: 'Turn sounds on' }).click();
     expect(store.get()).toEqual({ effects: true, haptics: true, music: false });
     expect(onDone.mock.calls).toEqual([[true]]);
-    expect(play.mock.calls.at(-1)).toEqual(['select']);
+    // Sesin dosyası ayar açılınca iner; cevap o gelince duyulur.
+    await expect.poll(() => play.mock.calls.at(-1)).toEqual(['switch-on']);
+  });
+
+  it('efekt sesi olmayan uygulamada soru çizilmez, akış takılmaz', async () => {
+    const onDone = vi.fn();
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    resetWarnings();
+    const { container } = await render(<SoundWelcome store={{ ...storeOf(), channels: ['haptics'] }} onDone={onDone} />);
+    await expect.poll(() => onDone.mock.calls).toEqual([[false]]);
+    expect(container.textContent).toBe('');
+    expect(warn).toHaveBeenCalledOnce();
+    warn.mockRestore();
   });
 
   it('"Not now" hepsini kapatır', async () => {

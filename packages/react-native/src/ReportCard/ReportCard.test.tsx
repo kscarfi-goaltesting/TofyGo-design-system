@@ -34,9 +34,17 @@ describe('ReportCard', () => {
     expect(button).not.toHaveProperty('flexShrink');
   });
 
-  it('yüklenirken yapılacak iş yazmaz, bilgi yokken cümle içeriğin yerine geçer', async () => {
+  it('yapılacak işin yeri beklerken de ayrılır, yazısı ve butonu veriyle gelir', async () => {
+    const card = (loading: boolean) => <ReportCard title="Class 4B" nextStep={next} action={<Button>Open lesson</Button>} loading={loading} />;
+    const screen = await render(card(true), adult);
+    expect(screen.getByTestId('next')).toBeOnTheScreen();
+    for (const missing of ['Next step', next, 'Open lesson']) expect(screen.queryByText(missing, { includeHiddenElements: true })).toBeNull();
+    await screen.update(card(false));
+    for (const text of ['Next step', next, 'Open lesson']) expect(screen.getByText(text)).toBeOnTheScreen();
+  });
+
+  it('bilgi yokken cümle içeriğin yerine geçer', async () => {
     const screen = await render(<ReportCard title="Class 4B" nextStep={next} loading />, adult);
-    expect(screen.queryByText(next)).toBeNull();
     await screen.update(
       <ReportCard title="Class 4B" nextStep={next} emptyText="The first report comes on Monday.">
         <Text>Old numbers</Text>

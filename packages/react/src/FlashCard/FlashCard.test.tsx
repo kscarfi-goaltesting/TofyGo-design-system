@@ -1,4 +1,4 @@
-import type { CreateAudio } from '@ds/core';
+import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { emblemHits, expectEmblem } from '../../test/emblem.ts';
@@ -89,6 +89,33 @@ describe('FlashCard', () => {
       expect(line.getClientRects()).toHaveLength(1);
       expect(parseFloat(getComputedStyle(word).fontSize)).toBeGreaterThan(36);
       expect(container.scrollWidth).toBeLessThanOrEqual(container.clientWidth);
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
+  it('ses gelmeyince sözün yeri yazıyla birlikte büyür: buton kelimenin üstüne binmez', async () => {
+    let emit: (event: AudioAdapterEvent) => void = () => {};
+    const createAudio: CreateAudio = (_source, send) => {
+      emit = send;
+      return { play: vi.fn(), pause: vi.fn(), seek: vi.fn(), setRate: vi.fn(), dispose: vi.fn() };
+    };
+    try {
+      for (const size of ['100%', '200%']) {
+        document.documentElement.style.fontSize = size;
+        const { container, getByRole, getByText, unmount } = await render(
+          <div style={{ width: 342 }}>
+            <FlashCard text="umbrella" word="umbrella" back="It keeps you dry." audio="umbrella.mp3" />
+          </div>,
+          { createAudio },
+        );
+        await userEvent.click(getByRole('button', { name: 'Listen: umbrella' }));
+        emit({ type: 'error' });
+        await expect.element(getByText('No sound right now. Try again.')).toBeVisible();
+        const [word, listen] = ['.ds-word-face__text', '.ds-flash-card__audio'].map((part) => container.querySelector(part)!.getBoundingClientRect());
+        expect(word!.bottom, size).toBeLessThanOrEqual(listen!.top);
+        await unmount();
+      }
     } finally {
       document.documentElement.style.fontSize = '';
     }

@@ -72,11 +72,13 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
     moment(now);
   });
   const send = useEffectEvent(settle);
+  // İşaret renkten sonra belirir. "Henüz değil"in tek notası onu bekler; "doğru"nun ikinci notası zaten ona düşer.
+  // Azaltılmış harekette işaret beklemez, ses de beklemez.
+  const wait = useEffectEvent(() => (reduced ? 0 : timing.answerColor));
   useEffect(() => {
     if (phase === 'filling') return;
     if (phase === 'correct') return answered(phase);
-    // İşaret renkten sonra belirir. "Henüz değil"in tek notası onu bekler; "doğru"nun ikinci notası zaten ona düşer.
-    const timers = [setTimeout(answered, timing.answerColor, phase), setTimeout(send, timing.memoryHold)];
+    const timers = [setTimeout(answered, wait(), phase), setTimeout(send, timing.memoryHold)];
     return () => timers.forEach(clearTimeout);
   }, [phase]);
 

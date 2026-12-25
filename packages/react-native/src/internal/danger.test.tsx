@@ -11,7 +11,8 @@ const places: Record<string, ReactElement> = {
   Link: <T.Link tone="danger" icon={TrashIcon} onPress={() => {}}>Delete the class</T.Link>,
   Alert: <T.Alert tone="danger" title="The report was not saved" />,
   Banner: <T.Banner tone="danger" title="The payment did not go through" />,
-  Badge: <T.Badge tone="danger">Closed</T.Badge>,
+  Badge: <T.Badge tone="danger" icon={TrashIcon}>Closed</T.Badge>,
+  Icon: <T.Icon tone="danger" icon={TrashIcon} />,
   ProgressBar: <T.ProgressBar label="Class list" value={4} max={10} status="danger" message="The upload stopped. Try again." />,
   FieldMessage: <T.FieldMessage status="danger">Pick one badge.</T.FieldMessage>,
   ErrorSummary: <T.ErrorSummary errors={[{ name: 'name', label: 'Class name', message: 'Write a name.' }]} />,
@@ -51,6 +52,7 @@ describe('kırmızı yalnızca yetişkinindir', () => {
   it.each([
     ['Button', <T.Button key="b" variant="danger">Delete the class</T.Button>, 'icon={TrashIcon}'],
     ['Link', <T.Link key="l" tone="danger" onPress={() => {}}>Delete the class</T.Link>, 'icon={TrashIcon}'],
+    ['Badge', <T.Badge key="r" tone="danger">Closed</T.Badge>, 'icon={TrashIcon}'],
     ['TextField', <T.TextField key="t" label="Email" status="danger" />, '`message` ile ne yapılacağını yaz'],
   ])('kırmızı tek başına bir şey söylemez: ikonsuz %s ya da cümlesiz alan uyarır', async (_name, ui, advice) => {
     await render(ui, { audience: 'adult' });

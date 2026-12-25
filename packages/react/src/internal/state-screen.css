@@ -12,28 +12,47 @@
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
-  gap: var(--ds-state-screen-action-gap);
-  align-items: center;
-  justify-content: center;
-  min-block-size: var(--ds-state-screen-min-height);
-}
-
-/* Dar kapta buton altta, başparmağın yanında durur. Geniş kapta yazının hemen altındadır. */
-.ds-state-screen__main {
-  display: flex;
-  flex: 1 0 auto;
-  flex-direction: column;
   gap: var(--ds-state-screen-gap);
   align-items: center;
   justify-content: center;
-  /* Boyu başlığın uzunluğu değil kap belirler: damga kısa başlıkta küçülmez. */
-  inline-size: 100%;
-  max-inline-size: min(100%, var(--ds-size-content-narrow));
-  text-align: center;
+  min-block-size: var(--ds-state-screen-min-height);
+  --_width: min(100%, var(--ds-size-content-narrow));
 }
 
-.ds-state-screen__main:where([data-width='default']) {
-  max-inline-size: min(100%, var(--ds-size-content-default));
+.ds-state-screen__body:where([data-width='default']) {
+  --_width: min(100%, var(--ds-size-content-default));
+}
+
+/* Dar kapta buton altta, başparmağın yanındadır; çizim ve cümle üstte kalan yerin ortasında durur. */
+.ds-state-screen__body::before {
+  flex: 1 0 0;
+  margin-block-end: calc(var(--ds-state-screen-gap) * -1);
+  content: '';
+}
+
+/* Boyu başlığın uzunluğu değil kap belirler: damga kısa başlıkta küçülmez. */
+.ds-state-screen__art,
+.ds-state-screen__main {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  inline-size: 100%;
+  max-inline-size: var(--_width);
+}
+
+.ds-state-screen__side {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--ds-state-screen-action-gap);
+  align-items: center;
+  inline-size: 100%;
+}
+
+.ds-state-screen__main {
+  gap: var(--ds-state-screen-gap);
+  text-align: center;
 }
 
 .ds-state-screen__main > * {
@@ -58,10 +77,40 @@
   align-items: center;
   inline-size: 100%;
   max-inline-size: var(--ds-state-screen-action-width);
+  margin-block-start: auto;
 }
 
+/* Geniş kapta buton yazının hemen altındadır. */
 @container (min-width: token(breakpoint.md)) {
-  .ds-state-screen__main {
+  .ds-state-screen__body::before,
+  .ds-state-screen__side {
     flex-grow: 0;
+  }
+}
+
+/* Yatay telefon: çizim cümlenin yanına geçer, buton ilk ekranda kalır. */
+/* stylelint-disable-next-line media-query-no-invalid -- `token(...)` derlemede değerine döner, kural çözülmeden okur. */
+@media (max-height: token(breakpoint.sm)) {
+  @container (min-width: token(breakpoint.sm)) {
+    .ds-state-screen__body {
+      flex-direction: row-reverse;
+      gap: var(--ds-state-screen-gap-short);
+      min-block-size: 0;
+    }
+
+    .ds-state-screen__body::before {
+      content: none;
+    }
+
+    .ds-state-screen__art {
+      inline-size: auto;
+      --ds-character-stage-tallest-narrow: var(--ds-state-screen-tallest-short);
+      --ds-character-stage-tallest-wide: var(--ds-state-screen-tallest-short);
+    }
+
+    .ds-state-screen__side {
+      flex: 0 1 var(--ds-size-content-narrow);
+      min-inline-size: 0;
+    }
   }
 }

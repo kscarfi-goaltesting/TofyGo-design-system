@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { ReportBars, type ReportBarsProps } from './ReportBars.tsx';
 
@@ -12,6 +12,10 @@ const settled = (container: Element) => expect.poll(() => container.getAnimation
 const bars = (container: Element) => [...container.querySelectorAll('.ds-report-bars__bar')].map((bar) => ({ width: bar.getBoundingClientRect().width, first: bar.hasAttribute('data-first') }));
 
 describe('ReportBars', () => {
+  afterEach(() => {
+    document.documentElement.style.fontSize = '';
+  });
+
   it('ekran okuyucu için bir tablodur: adı, satır başlıkları ve sayıları okunur', async () => {
     const screen = await render(<ReportBars caption="Minutes this week" items={items} />, adult);
     await expect.element(screen.getByRole('table', { name: 'Minutes this week' })).toBeVisible();
@@ -82,6 +86,29 @@ describe('ReportBars', () => {
     }
   });
 
+  it('yan yana dizilince ad 200 px’tir, kap genişledikçe yalnızca çubuk uzar; büyük yazıda ad kelimesi kadar açılır', async () => {
+    const place = async (width: number, text = '100%') => {
+      document.documentElement.style.fontSize = text;
+      const screen = await render(
+        <div style={{ width, containerType: 'inline-size', containerName: 'ds' }}>
+          <ReportBars caption="Sınıf 4B" items={[{ id: 'long', label: 'Değerlendirebilme', value: 9 }]} />
+        </div>,
+        adult,
+      );
+      await settled(screen.container);
+      const box = (part: string) => screen.container.querySelector(`.ds-report-bars__${part}`)!.getBoundingClientRect();
+      const name = screen.container.querySelector('.ds-report-bars__label')!;
+      const seen = { name: box('label').width, gap: box('track').left - box('label').right, lines: Math.round(box('label').height / parseFloat(getComputedStyle(name).lineHeight)) };
+      await screen.unmount();
+      return seen;
+    };
+    expect(await place(480)).toEqual({ name: 200, gap: 16, lines: 1 });
+    expect(await place(1200)).toEqual({ name: 200, gap: 16, lines: 1 });
+    const big = await place(640, '200%');
+    expect(big).toMatchObject({ gap: 16, lines: 1 });
+    expect(big.name).toBeGreaterThan(200);
+  });
+
   it('küçük sayıda her iş bir amblem izidir; dar kapta izler tek sırada kalır', async () => {
     const screen = await render(
       <div style={{ width: 272 }}>
@@ -117,7 +144,7 @@ describe('ReportBars', () => {
       const table = screen.getByRole('table').element();
       expect(table.scrollWidth).toBeLessThanOrEqual(width);
       expect(numbers[1]!.right).toBeLessThanOrEqual(table.getBoundingClientRect().right);
-      expect(at('label')[1]!.width).toBeGreaterThanOrEqual(width < 480 ? width : width * 0.4);
+      expect(at('label')[1]!.width).toBe(width < 480 ? width : 200);
       await screen.unmount();
     }
   });

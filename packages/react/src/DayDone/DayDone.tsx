@@ -22,13 +22,13 @@ export function DayDone({ reason = 'day', title, description, actionLabel, onClo
       tone="finale"
       emblem="top-right"
       labelledBy={titleId}
+      art={hasCharacter && <CharacterStage motion="rest" size="xl" />}
       action={
         <Button variant="accent" fullWidth onPress={onClose}>
           {actionLabel ?? messages.action}
         </Button>
       }
     >
-      {hasCharacter && <CharacterStage motion="rest" size="xl" />}
       <div className="ds-state-screen__text">
         <Heading level={1} align="center" id={titleId}>
           {title ?? messages[reason]}

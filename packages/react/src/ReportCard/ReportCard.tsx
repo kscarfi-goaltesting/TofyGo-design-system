@@ -6,6 +6,7 @@ import { Heading } from '../Heading/Heading.tsx';
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { Text } from '../Text/Text.tsx';
 import { cx } from '../internal/cx.ts';
+import { dissolving } from '../internal/moving.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface ReportCardProps extends CoreReportCardProps, WebProps<HTMLElement> {}
@@ -24,8 +25,15 @@ export function ReportCard({ title, summary, children, nextStep, action, loading
         {summary && !loading && <Text>{summary}</Text>}
       </div>
       {loading ? <Skeleton label={messages.loading} /> : empty ? <EmptyState icon={ChartIcon} title={empty} /> : children}
-      {!loading && (
-        <div className="ds-report-card__next">
+      {loading ? (
+        // Her kart yapılacak işle biter: onun da yeri baştan ayrılır.
+        <div key="waiting" ref={dissolving} className="ds-report-card__next">
+          <div className="ds-report-card__step">
+            <Skeleton count={2} />
+          </div>
+        </div>
+      ) : (
+        <div key="next" className="ds-report-card__next">
           <div className="ds-report-card__step">
             <p className="ds-report-card__name">{messages.nextStep}</p>
             <p className="ds-report-card__sentence">{nextStep}</p>

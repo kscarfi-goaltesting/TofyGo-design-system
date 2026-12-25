@@ -1,4 +1,4 @@
-import { AccessibilityInfo, StyleSheet } from 'react-native';
+import { AccessibilityInfo, StyleSheet, type TextStyle } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { TextField } from './TextField.tsx';
@@ -38,6 +38,12 @@ describe('TextField', () => {
   it('doğru klavyeyi açar, çocukta eski yanıt önermez', async () => {
     const { getByLabelText } = await render(<TextField label="Email" kind="email" />);
     expect(getByLabelText('Email').props).toMatchObject({ inputMode: 'email', autoCapitalize: 'none', autoComplete: 'off' });
+  });
+
+  it('kapalıyken birim yazıyla birlikte solar', async () => {
+    const { getByLabelText, getByText } = await render(<TextField label="Goal" suffix="words" defaultValue="20" disabled />, { theme: 'dark' });
+    const inkOf = (part: { props: { style?: unknown } }) => StyleSheet.flatten(part.props.style as TextStyle).color;
+    expect(inkOf(getByText('words', { includeHiddenElements: true }))).toBe(inkOf(getByLabelText('Goal')));
   });
 
   it('girişin kendi eni vardır, dar kutuda daralır', async () => {

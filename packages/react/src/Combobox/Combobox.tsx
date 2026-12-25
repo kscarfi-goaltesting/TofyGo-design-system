@@ -98,13 +98,11 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
               }}
             />
           )}
-          {readOnly ? null : waiting ? (
-            // Amblem butonun yerini tutar: gelince ve gidince temizleme butonu kaymaz.
-            <span className="ds-field-action" data-size={size} data-at="end">
-              <Spinner size="sm" delayed={false} label="" />
+          {readOnly ? null : waiting || disabled ? (
+            // Basılmayan işaret de butonun yerini tutar: bekleme gelip gidince hiçbir şey kaymaz, hapın ucunda ok aynı hizadadır.
+            <span className="ds-field-action" data-size={size} data-at="end" data-disabled={disabled || undefined}>
+              {waiting ? <Spinner size="sm" delayed={false} label="" /> : <Icon icon={ChevronDownIcon} tone="inherit" />}
             </span>
-          ) : disabled ? (
-            <Icon icon={ChevronDownIcon} tone="inherit" />
           ) : (
             <Button className="ds-field-action ds-combobox__open ds-press" data-size={size} data-look="quiet" data-at="end" data-shown={preview || undefined} aria-label={messages.open}>
               <Icon icon={ChevronDownIcon} tone="inherit" className="ds-combobox__arrow" />

@@ -50,7 +50,10 @@
         "value": 56,
         "unit": "px"
       },
-      "$description": "Ses gelmeyince dinle butonunun altına yazılan cümlenin yeri"
+      "$description": "Ses gelmeyince dinle butonunun altına yazılan cümlenin yeri",
+      "$extensions": {
+        "ds.with-text": true
+      }
     },
     "lift": {
       "$type": "dimension",

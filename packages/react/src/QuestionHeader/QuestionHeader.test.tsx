@@ -99,6 +99,35 @@ describe('QuestionHeader', () => {
     expect(calls).toEqual(['play']);
   });
 
+  it('büyük yazıda ses gelmeyince soru dinle butonunun altına iner, kelimesi bölünmez', async () => {
+    const { createAudio, say } = fakeAudio();
+    document.documentElement.style.fontSize = '200%';
+    try {
+      const { container, getByRole, getByText } = await render(
+        <div style={{ width: 342 }}>
+          <QuestionHeader audio="talk.mp3">What is the talk about?</QuestionHeader>
+        </div>,
+        { createAudio },
+      );
+      const box = (part: string) => container.querySelector(`.ds-question-header__${part}`)!.getBoundingClientRect();
+      expect(box('text').left).toBeGreaterThan(box('listen').right);
+      await userEvent.click(getByRole('button'));
+      say({ type: 'error' });
+      await expect.element(getByText('No sound right now. Try again.')).toBeVisible();
+      expect(box('text').top).toBeGreaterThanOrEqual(box('listen').bottom);
+      expect(box('text').left).toBe(box('listen').left);
+      const sentence = container.querySelector('.ds-question-header__sentence')!.firstChild!;
+      for (const { index, 0: word } of sentence.textContent!.matchAll(/\S+/g)) {
+        const letters = document.createRange();
+        letters.setStart(sentence, index);
+        letters.setEnd(sentence, index + word.length);
+        expect(letters.getClientRects(), word).toHaveLength(1);
+      }
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
   it('uzun soru dar kapta alt satıra iner, taşmaz', async () => {
     const { getByTestId } = await render(
       <div style={{ width: 280 }}>

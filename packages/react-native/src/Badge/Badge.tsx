@@ -3,7 +3,7 @@ import Animated from 'react-native-reanimated';
 import { useFresh, type BadgeProps as CoreBadgeProps, type BadgeTone, type IconTone } from '@ds/core';
 import type { Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
-import { useAdultOnly } from '../internal/adult-only.ts';
+import { useDanger } from '../internal/adult-only.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { Lit, useLitTokens } from '../internal/lit.tsx';
@@ -25,7 +25,7 @@ function colorsOf(t: Tokens, tone: BadgeTone, subtle: boolean): { fill: string; 
 }
 
 export function Badge({ children, tone = 'neutral', emphasis = 'subtle', icon, size = 'md', testID, style, ref }: BadgeProps) {
-  useAdultOnly('danger', tone === 'danger');
+  useDanger(tone === 'danger', icon);
   const subtle = emphasis === 'subtle';
   const on = subtle && lit.includes(tone);
   const t = useLitTokens(on);

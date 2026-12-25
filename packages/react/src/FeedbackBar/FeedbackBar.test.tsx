@@ -110,6 +110,13 @@ describe('FeedbackBar', () => {
     expect(at.map(([moment]) => moment)).toEqual(['not-yet', 'correct']);
   });
 
+  it('azaltılmış harekette ses beklemez: işaret ilk karede durur', async () => {
+    const { play } = await render(<FeedbackBar kind="not-yet" onAction={noop} />, { motion: 'reduce' });
+    // Bu sayaç çubuğunkinden sonra kurulur: sesin gecikmesi yoksa ses ondan önce gelmiştir.
+    await new Promise((done) => setTimeout(done));
+    expect(play.mock.calls).toEqual([['not-yet']]);
+  });
+
   it('karakter yalnızca doğruda ve henüz değilde görünür, okuyucu onu atlar', async () => {
     const { container, update } = await render(<FeedbackBar kind="hint" message="It says “meow”." onAction={noop} />);
     expect(container.querySelector('.ds-character-stage')).toBeNull();
@@ -157,6 +164,28 @@ describe('FeedbackBar', () => {
     // Maskotu olmayan markada yazıya yer çoktur: ikisi aynı satırda durur.
     if (hasCharacter) expect(second!.top).toBeGreaterThanOrEqual(first!.bottom - 1);
     for (const { height } of [first!, second!]) expect(height).toBeLessThan(40);
+  });
+
+  it('büyük yazıda cümle kelime kelime inmez: yanına sığmıyorsa karakterin altına geçer', async () => {
+    try {
+      for (const [size, width, beside] of [['100%', 390, true], ['150%', 360, false], ['175%', 390, false], ['200%', 320, false]] as const) {
+        document.documentElement.style.fontSize = size;
+        await page.viewport(width, 844);
+        const { container, unmount } = await render(<FeedbackBar kind="not-yet" onAction={noop} />, { motion: 'reduce' });
+        for (const sentence of container.querySelectorAll('.ds-feedback-bar__sentence')) {
+          const line = document.createRange();
+          line.selectNodeContents(sentence);
+          expect(line.getClientRects().length, `${sentence.textContent} ${size} ${width}`).toBeLessThanOrEqual(2);
+        }
+        const [row, text] = ['row', 'text'].map((part) => container.querySelector(`.ds-feedback-bar__${part}`)!.getBoundingClientRect());
+        // Maskotu olmayan markada yazı hep satırın başındadır.
+        expect(text!.left > row!.left, `${size} ${width}`).toBe(hasCharacter && beside);
+        await unmount();
+      }
+    } finally {
+      document.documentElement.style.fontSize = '';
+      await page.viewport(390, 844);
+    }
   });
 
   it('karakter en az 96 px görünür, butonla aynı hizada başlar ve çubuğu büyütmez', async () => {

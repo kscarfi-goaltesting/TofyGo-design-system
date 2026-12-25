@@ -7,8 +7,6 @@
   text-align: center;
   animation: ds-fade var(--ds-motion-fade);
   --_padding: var(--ds-empty-state-padding-md);
-  --_place: var(--ds-empty-state-place-md);
-  --_radius: var(--ds-empty-state-radius-md);
 }
 
 /* Çizim ve yazı tek parça gelir. Karakterin kendi hareketi varsa yalnızca o yol alır. */
@@ -21,8 +19,6 @@
 
 .ds-empty-state:where([data-size='lg']) {
   --_padding: var(--ds-empty-state-padding-lg);
-  --_place: var(--ds-empty-state-place-lg);
-  --_radius: var(--ds-empty-state-radius-lg);
 }
 
 /* Boş damga yeri: kesik çizgi "burası dolacak" der. Çocuk ekranında elle basılacakmış gibi eğik durur. */
@@ -34,6 +30,13 @@
   border: var(--ds-line-width-control) dashed var(--ds-empty-state-border);
   border-radius: var(--_radius);
   transform: rotate(calc(var(--ds-tilt-mark) * -1deg));
+  --_place: var(--ds-empty-state-place-md);
+  --_radius: var(--ds-empty-state-radius-md);
+}
+
+.ds-empty-state__place:where([data-size='lg']) {
+  --_place: var(--ds-empty-state-place-lg);
+  --_radius: var(--ds-empty-state-radius-lg);
 }
 
 .ds-empty-state__text {

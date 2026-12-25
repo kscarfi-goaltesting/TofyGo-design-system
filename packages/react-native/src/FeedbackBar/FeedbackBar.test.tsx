@@ -27,6 +27,21 @@ describe('FeedbackBar', () => {
     await waitFor(() => expect(play.mock.calls).toEqual([['not-yet']]));
   });
 
+  it('azaltılmış harekette ses beklemez: işaret ilk karede durur', async () => {
+    const { play } = await render(<FeedbackBar kind="not-yet" onAction={noop} />, { motion: 'reduce' });
+    // Bu sayaç çubuğunkinden sonra kurulur: sesin gecikmesi yoksa ses ondan önce gelmiştir.
+    await new Promise((done) => setTimeout(done));
+    expect(play.mock.calls).toEqual([['not-yet']]);
+  });
+
+  it('cümlenin en dar yeri yazıyla birlikte büyür: büyük yazıda karakterin yanına sığmaz, altına iner', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 2 });
+    const { getByLabelText } = await render(<FeedbackBar kind="not-yet" onAction={noop} />);
+    // Cümleden dışa doğru: ikonlu satır, yazının sütunu. Taban genişliktir: Yoga satırı ancak ona bakıp böler.
+    expect(getByLabelText('Not yet. Listen once more.').parent!.parent!).toHaveStyle({ width: 2 * getTokens().feedbackBar.textWidth, maxWidth: '100%', flexGrow: 1 });
+    window.mockRestore();
+  });
+
   it('yerini tutan çubuk kapalıyken de aynı boydadır', async () => {
     const { container, update } = await render(<FeedbackBar kind={null} onAction={noop} keepSpace />);
     type Box = { minHeight?: number; marginTop?: number };

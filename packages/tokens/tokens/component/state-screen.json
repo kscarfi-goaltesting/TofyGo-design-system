@@ -1,5 +1,5 @@
 {
-  "$description": "Tam ekran durumların ortak düzeni: LoadingState, OfflineState ve DayDone. Çizim ve cümle ortada, buton altta",
+  "$description": "Tam ekran durumların ortak düzeni: Celebration, LoadingState, OfflineState ve DayDone. Çizim ve cümle ortada, buton altta. Yatay telefonda çizim yana geçer",
   "state-screen": {
     "min-height": {
       "$type": "dimension",
@@ -13,6 +13,11 @@
       "$type": "dimension",
       "$value": "{space.md}",
       "$description": "Çizim ile yazı arası"
+    },
+    "gap-short": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Yatay telefonda çizim ile cümlenin arası: yan yana dururlar"
     },
     "text-gap": {
       "$type": "dimension",
@@ -31,6 +36,11 @@
         "value": 360,
         "unit": "px"
       }
+    },
+    "tallest-short": {
+      "$type": "number",
+      "$value": 0.72,
+      "$description": "Yatay telefonda karakterin boyu, ekran boyunun en çok bu kadarı"
     }
   }
 }

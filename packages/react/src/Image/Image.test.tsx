@@ -66,11 +66,16 @@ describe('Image', () => {
     expect(text.bottom).toBeLessThanOrEqual(box.bottom);
   });
 
-  it('dar çerçevede ikon yer kaplamaz, geniş çerçevede yazının üstündedir', async () => {
+  it('alçak çerçevede ikon yer kaplamaz: iki satır yazı çerçeveyi uzatmaz; yüksek çerçevede ikon yazının üstündedir', async () => {
     const icon = (container: Element) => container.querySelector('.ds-image__icon')!.getBoundingClientRect().height;
-    const { container, update } = await render(<Narrow width={120} source="" alt={apple} />);
+    const clock = 'A clock on a station wall';
+    const { container, update } = await render(<Narrow width={176} source="" alt={clock} ratio="16:9" />);
     expect(icon(container)).toBe(0);
-    await update(<Narrow width={320} source="" alt={apple} />);
+    expect(frame(container).getBoundingClientRect().height).toBe(99);
+    await update(<Narrow width={140} source="" alt={clock} ratio="1:1" />);
+    expect(icon(container)).toBe(32);
+    expect(frame(container).getBoundingClientRect().height).toBe(140);
+    await update(<Narrow width={320} source="" alt={clock} />);
     expect(icon(container)).toBe(32);
   });
 

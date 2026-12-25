@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useEffect, useEffectEvent, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { hasCharacter } from '@ds/brand';
-import { SoundWelcomeTexts, useMessages, useMoment, useSoundSettings, warnOnce, type SoundWelcomeProps as CoreSoundWelcomeProps } from '@ds/core';
+import { SoundWelcomeTexts, useMessages, useMomentWhenLoaded, useSoundSettings, warnOnce, type SoundWelcomeProps as CoreSoundWelcomeProps } from '@ds/core';
 import { SpeakerIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
@@ -10,7 +10,7 @@ import { Surface } from '../Surface/Surface.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Waveform } from '../Waveform/Waveform.tsx';
 import { TokensContext, useTokens } from '../AppProvider/context.ts';
-import { RowContext, useAtLeast } from '../internal/container.tsx';
+import { RowContext, useAtLeast, useShort } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useSample } from '../internal/sample.ts';
 import { SampleButton } from '../internal/sample-button.tsx';
@@ -19,19 +19,31 @@ import { useTextScale } from '../internal/text-scale.ts';
 export interface SoundWelcomeProps extends CoreSoundWelcomeProps, NativeProps {}
 
 export function SoundWelcome({ testID, style, ref, ...props }: SoundWelcomeProps) {
+  const { store } = useSoundSettings(props.store);
   const full = props.size !== 'md';
+  if (store && !store.channels.includes('effects')) return <Nothing onDone={props.onDone} />;
   return (
     <Surface ref={ref} testID={testID} tone="welcome" fill={full} rounded={!full} style={style}>
-      <Body {...props} />
+      <Body {...props} store={store} />
     </Surface>
   );
 }
 
+/** Efekt sesi olmayan uygulamada sorulacak bir şey yoktur. Soru atlanır, akış takılmaz. */
+function Nothing({ onDone }: Pick<SoundWelcomeProps, 'onDone'>) {
+  warnOnce('sound-welcome:silent', 'SoundWelcome çizilmedi: oynatıcıda efekt sesi yok, sorulacak bir şey de yok. `onDone(false)` çalıştı; bu ekranı akıştan çıkarabilirsin.');
+  const skip = useEffectEvent(() => onDone(false));
+  useEffect(() => {
+    const timer = setTimeout(skip);
+    return () => clearTimeout(timer);
+  }, []);
+  return null;
+}
+
 /** Kırılım yüzeyin genişliğine bakar, bu yüzden yüzeyin içindedir. */
-function Body({ onDone, size = 'full', store: own }: CoreSoundWelcomeProps) {
+function Body({ onDone, size = 'full', store }: CoreSoundWelcomeProps) {
   const messages = useMessages(SoundWelcomeTexts);
-  const moment = useMoment();
-  const { store } = useSoundSettings(own);
+  const moment = useMomentWhenLoaded();
   const sample = useSample(store);
   const [heard, setHeard] = useState(false);
   const t = useTokens();
@@ -39,8 +51,7 @@ function Body({ onDone, size = 'full', store: own }: CoreSoundWelcomeProps) {
   const full = size === 'full';
   const roomy = useAtLeast('md');
   // Yatay telefon: karakter sorunun yanına geçer, soru küçülür, iki cevap yan yana gelir. Hepsi ilk ekrandadır.
-  const { height } = useWindowDimensions();
-  const short = useAtLeast('sm') && height <= t.breakpoint.sm;
+  const short = useShort();
   // Geniş ekranda karakter sorunun yanına geçer ve büyür.
   const beside = useAtLeast(full ? 'lg' : 'md') || short;
   const gap = short ? token.gapShort : token.gap;
@@ -54,7 +65,7 @@ function Body({ onDone, size = 'full', store: own }: CoreSoundWelcomeProps) {
     // Soru müziği sormaz: açarken ona dokunulmaz, kapatırken o da susar.
     store?.set(on ? { effects: true, haptics: true } : { effects: false, haptics: false, music: false });
     // Ayar yazıldıktan sonra istenir: açan çocuk cevabını duyar.
-    moment('select');
+    if (on) moment('switch-on');
     onDone(on);
   };
   const align = beside ? 'start' : 'center';

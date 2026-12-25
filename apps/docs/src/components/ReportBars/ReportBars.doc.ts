@@ -32,6 +32,7 @@ export default {
     { topic: 'Uzun ad', text: 'Alt satıra iner, kesilmez. Çubuklar yine aynı yerden başlar ve aynı ölçekte kalır.' },
     { topic: 'Boylar', text: '`md` kartın içindir. `lg` çubukları ve aralarını büyütür, sayfanın ana raporunda kullanılır.' },
     { topic: 'Dar kap', text: 'Çubuklar kapla kısalır, oranları korunur. Pati izleri birlikte küçülür. Sayı bölünmez.' },
+    { topic: 'Geniş kap', text: '480 px’ten sonra ad 200 px’lik sütunda, çubuk hemen yanında durur. Kap genişledikçe yalnızca çubuk uzar.' },
     { topic: 'Hata hâli', text: 'Yoktur: yalnızca okunur. Sayılar gelemezse çubukların yerine `Alert` konur.' },
   ],
   motion: {

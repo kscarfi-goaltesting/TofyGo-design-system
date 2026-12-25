@@ -60,4 +60,23 @@ describe('Text', () => {
     expect(container.querySelectorAll('p')).toHaveLength(1);
     await expectNoAxeProblems(container);
   });
+
+  it.each(['question', 'helper'] as const)('%s içindeki parça cümlenin boyundadır, vurgu kalındır', async (size) => {
+    const { getByTestId } = await render(
+      <Text size={size} testID="sentence">
+        Pick the{' '}
+        <Text as="span" testID="part">
+          red
+        </Text>{' '}
+        <Text as="span" strong testID="strong">
+          umbrella
+        </Text>
+        .
+      </Text>,
+    );
+    const [sentence, part, strong] = ['sentence', 'part', 'strong'].map((id) => style(getByTestId(id).element()));
+    expect([part!.fontSize, part!.lineHeight, part!.fontWeight]).toEqual([sentence!.fontSize, sentence!.lineHeight, sentence!.fontWeight]);
+    expect([strong!.fontSize, strong!.lineHeight]).toEqual([sentence!.fontSize, sentence!.lineHeight]);
+    expect(Number(strong!.fontWeight)).toBeGreaterThanOrEqual(700);
+  });
 });

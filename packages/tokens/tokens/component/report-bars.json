@@ -69,6 +69,14 @@
         "$value": "{fill.progress.full}"
       }
     },
+    "name": {
+      "$type": "dimension",
+      "$value": {
+        "value": 200,
+        "unit": "px"
+      },
+      "$description": "Yan yana dizilince adın sütunu. Kap genişledikçe uzayan çubuktur, adla çubuğun arası açılmaz"
+    },
     "row-gap": {
       "$type": "dimension",
       "$description": "İki satır arası",

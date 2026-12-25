@@ -105,6 +105,13 @@ export function useAtLeast(name: BreakpointName | undefined, side: 'width' | 'he
   return reached ? reached.includes(name) : window.width >= breakpoint[name];
 }
 
+/** Yatay telefon: kap geniş, ekran kısa. Tam ekran çizim cümlenin yanına geçer, buton ilk ekranda kalır. */
+export function useShort(): boolean {
+  const { height } = useWindowDimensions();
+  const { breakpoint } = useTokens();
+  return useAtLeast('sm') && height <= breakpoint.sm;
+}
+
 export interface ContainerProviderProps {
   children: ReactNode;
   style?: StyleProp<ViewStyle>;

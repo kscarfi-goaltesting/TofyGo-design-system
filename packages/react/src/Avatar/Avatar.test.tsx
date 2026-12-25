@@ -29,7 +29,16 @@ describe('Avatar', () => {
     expect(screen.getByRole('img').elements()).toHaveLength(0);
   });
 
-  it('damga gelince mürekkep çekilir, damganın yerine nesne de konabilir', async () => {
+  it.skipIf(!CSS.supports('text-box', 'trim-both cap alphabetic'))('harfin kendisi ortalanır, satır kutusu değil', async () => {
+    const screen = await render(<Avatar name="Deniz" size="lg" testID="lg" />);
+    const avatar = screen.getByTestId('lg').element();
+    const [frame, letter] = [avatar, avatar.querySelector('.ds-avatar__initial')!].map((element) => element.getBoundingClientRect());
+    // Kırpılan kutu büyük harfin boyundadır. Satır kutusu yazının boyundan yüksektir.
+    expect(letter!.height).toBeLessThan(parseFloat(getComputedStyle(avatar).fontSize));
+    expect(Math.abs(letter!.top + letter!.bottom - frame!.top - frame!.bottom)).toBeLessThan(1);
+  });
+
+  it('damga gelince renk çekilir, damganın yerine nesne de konabilir', async () => {
     const screen = await render(
       <>
         <Avatar name="Mira" city="istanbul" testID="stamp" />
@@ -43,7 +52,7 @@ describe('Avatar', () => {
     expect(screen.getByTestId('item').element().querySelector('.ds-art')).toBeNull();
   });
 
-  it('boylar 32, 48 ve 80 px, her mürekkebin rengi ayrı', async () => {
+  it('boylar 32, 48 ve 80 px, beş kişi rengi birbirinden ayrı', async () => {
     const screen = await render(
       <>
         {(['sm', 'md', 'lg'] as const).map((size) => (

@@ -72,7 +72,7 @@ export function FilterBar({ label, filters, value: given, defaultValue = {}, onC
   const left = result !== undefined && result !== '' && <Text style={[token.type, styles.shrink, { color: t.text.default }]}>{result}</Text>;
 
   return (
-    <View ref={ref} testID={testID} role="group" aria-label={label} onLayout={measure} style={[styles.bar, preview && styles.top, { columnGap: token.gap, rowGap }, wideItem, style]}>
+    <View ref={ref} testID={testID} role="group" aria-label={label} onLayout={measure} style={[styles.bar, preview && styles.top, { columnGap: folded ? token.resultGap : token.gap, rowGap }, wideItem, style]}>
       <RowContext value={true}>
         {folded ? (
           <FilterMenu label={label} filters={filters} value={value} onPick={pick} onClear={() => change({})} result={result} size={size} start={preview} />
@@ -87,11 +87,13 @@ export function FilterBar({ label, filters, value: given, defaultValue = {}, onC
               size={size}
               open={open === filter.id}
               onOpenChange={(next) => setOpen(next ? filter.id : null)}
+              // Fazladan boşluk sonuncu süzgecindir: sonuç alt satıra inince satırın başından başlar.
+              after={left && index === filters.length - 1 ? token.resultGap - token.gap : 0}
             />
           ))
         )}
         {(left || !folded) && (
-          <View style={[styles.bar, styles.shrink, { columnGap: token.resultGap, paddingStart: left ? token.resultGap - token.gap : 0 }]}>
+          <View style={[styles.bar, styles.shrink, { columnGap: token.resultGap }]}>
             {left}
             {!folded && (
               // Yeri baştan ayrılır: ilk seçimde altındaki liste kaymaz.
@@ -123,10 +125,12 @@ interface FilterButtonProps extends Pick<NativeProps, 'ref'> {
   size: NonNullable<FilterBarProps['size']>;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Sonuna eklenen boşluk. */
+  after: number;
 }
 
 /** Tek süzgeç: seçimi üstünde yazar, basınca listesi alttan açılır. */
-function FilterButton({ filter: { label, options, multiple }, picked, onPick, size, open, onOpenChange, ref }: FilterButtonProps) {
+function FilterButton({ filter: { label, options, multiple }, picked, onPick, size, open, onOpenChange, after, ref }: FilterButtonProps) {
   const t = useTokens();
   const token = t.filterBar;
   const messages = useMessages(FilterBarTexts);
@@ -148,7 +152,7 @@ function FilterButton({ filter: { label, options, multiple }, picked, onPick, si
         touch={{ height }}
         style={[
           styles.box,
-          { gap: t.field.gap, minHeight: height, maxWidth: token.maxWidth, paddingHorizontal: t.field.padding[size] + room - line, borderWidth: line, borderColor: t.field.border, borderRadius: radius, backgroundColor: t.field.fill },
+          { gap: t.field.gap, marginEnd: after, minHeight: height, maxWidth: token.maxWidth, paddingHorizontal: t.field.padding[size] + room - line, borderWidth: line, borderColor: t.field.border, borderRadius: radius, backgroundColor: t.field.fill },
         ]}
       >
         <StateLayer under visible={words !== null} fill={token.chosen.fill} border={token.chosen.border} line={line} radius={radius} boxLine={line} />

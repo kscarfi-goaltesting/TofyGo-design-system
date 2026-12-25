@@ -96,9 +96,9 @@ export async function play(ui: ReactNode, { device, ...provider }: PlayOptions =
   });
   const player = {
     ...recorder,
-    play(moment: MomentName) {
+    play(moment: MomentName, still?: boolean) {
       const at = now();
-      const length = recorder.play(moment);
+      const length = recorder.play(moment, still);
       asked.push({ at, moment, length });
       return length;
     },

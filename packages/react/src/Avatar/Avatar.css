@@ -35,6 +35,11 @@
   transition: opacity var(--ds-motion-fade);
 }
 
+/* Harfin kendisi ortalanır, satır kutusu değil: satırın payı altta ve üstte eşit değildir. */
+.ds-avatar__initial {
+  text-box: trim-both cap alphabetic;
+}
+
 .ds-avatar:where([data-size='sm']) {
   --_size: var(--ds-avatar-size-sm);
   --_radius: var(--ds-avatar-radius-sm);

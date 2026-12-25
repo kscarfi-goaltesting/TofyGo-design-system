@@ -53,7 +53,17 @@
   -webkit-line-clamp: var(--_lines);
 }
 
-/* Cümle içindeki parça: çevresinin boyunu ve satır uzunluğunu bozmaz. */
+/* Cümlenin içindeki parça boyunu da satır uzunluğunu da çevresinden alır: sorudaki vurgu soru boyunda kalır. */
 .ds-text:where(span) {
   max-inline-size: none;
+}
+
+.ds-text:where(span[data-size='body']) {
+  font: inherit;
+}
+
+.ds-text:where(span[data-size='body'][data-strong]) {
+  font: var(--ds-type-body-strong);
+  font-size: inherit;
+  line-height: inherit;
 }

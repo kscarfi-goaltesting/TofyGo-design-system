@@ -2,7 +2,7 @@ import type { ComponentDoc } from '../../doc.ts';
 
 export default {
   summary: 'Kişinin damga biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası.',
-  when: ['Bir satırda ya da başlıkta kimin olduğunu göstermek için.', 'Çocuk profilini kendine göre süslesin istendiğinde: şehir, eşya ve mürekkep rengi seçer.'],
+  when: ['Bir satırda ya da başlıkta kimin olduğunu göstermek için.', 'Çocuk profilini kendine göre süslesin istendiğinde: şehir, eşya ve renk seçer.'],
   whenNot: [
     { text: 'Birden çok kişi yan yana duracaksa', use: 'AvatarGroup' },
     { text: 'Kazanılan bir damga gösterilecekse', use: 'Stamp' },
@@ -11,7 +11,7 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Damga çerçevesi', selector: '.ds-avatar', text: 'Rengi `ink` verir. İçindeki ince halka 48 px ve üstünde çizilir.' },
+      { name: 'Damga çerçevesi', selector: '.ds-avatar', text: 'Rengini `color` verir: markanın beş kişi renginden biri. İçindeki ince halka 48 px ve üstünde çizilir.' },
       { name: 'Baş harf', selector: '.ds-avatar__initial', text: 'Şehir ya da eşya seçilmediyse görünür.' },
     ],
   },
@@ -45,7 +45,7 @@ export default {
   accessibility: {
     keyboard: [],
     says: ['Deniz, image'],
-    notes: ['Beş mürekkebin üstündeki harf her temada en az 4,5:1 kontrasttadır.', 'Renk tek başına kişiyi anlatmaz, yanında ad bulunur.'],
+    notes: ['Beş kişi renginin üstündeki harf her temada en az 4,5:1 kontrasttadır.', 'Renk tek başına kişiyi anlatmaz, yanında ad bulunur.'],
   },
   related: ['AvatarGroup', 'ChildRow', 'Stamp', 'ListItem'],
 } satisfies ComponentDoc;

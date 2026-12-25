@@ -2,7 +2,15 @@ import type { LottiePlayer } from 'lottie-web';
 
 /** Oynatıcının hafif sürümü yalnızca gerektiğinde iner: ayrı bir parça olarak derlenir, ana pakete girmez. */
 let player: Promise<LottiePlayer> | undefined;
-const loadPlayer = () => (player ??= import('lottie-web/build/player/lottie_light.js').then((m) => m.default as LottiePlayer));
+const loadPlayer = () =>
+  (player ??= import('lottie-web/build/player/lottie_light.js').then(
+    (m) => m.default as LottiePlayer,
+    (error: unknown) => {
+      // İnmeyen oynatıcı saklanmaz: bağlantı gelince sıradaki hareket yeniden ister.
+      player = undefined;
+      throw error;
+    },
+  ));
 
 export interface PlayOptions {
   loop: boolean;

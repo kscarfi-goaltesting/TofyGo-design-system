@@ -1,5 +1,6 @@
 import { act, userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
+import { timing } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { SpellRow } from './SpellRow.tsx';
 
@@ -45,6 +46,17 @@ describe('SpellRow', () => {
     expect(getByRole('button', { name: 'Letter c, in place' })).toBeTruthy();
     expect(getByRole('button', { name: 'Letter t' })).toBeTruthy();
     expect(getByText('Not yet. The right letters stay.')).toBeTruthy();
+  });
+
+  it('henüz değilin sesi işaretle gelir: azaltılmış harekette ikisi de beklemez', async () => {
+    for (const [motion, wait] of [['auto', timing.answerColor], ['reduce', 0]] as const) {
+      const { getByRole, play, unmount } = await render(<SpellRow word="cat" letters={letters} />, { motion });
+      for (const letter of 'cta') await user.press(getByRole('button', { name: `Letter ${letter}` }));
+      if (wait) expect(play).not.toHaveBeenCalledWith('not-yet');
+      await act(() => jest.advanceTimersByTime(wait));
+      expect(play).toHaveBeenLastCalledWith('not-yet');
+      await unmount();
+    }
   });
 
   it('dinle butonunun adı kelimeyi söylemez', async () => {

@@ -13,6 +13,7 @@ import { useAnnounce, useLiveRegion } from '../internal/announce.ts';
 import { ChoiceBox } from '../internal/choice.tsx';
 import { RowContext, useContainer } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
+import { LineBox } from '../internal/line-box.tsx';
 import { MovingGroup, Passing, useLate, useMoves } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
@@ -84,7 +85,10 @@ const shareOf = <Row,>(column: TableColumn<Row>, primary: TableColumn<Row> | und
 /** Geniş kap: satırlar ve sütunlar. */
 function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, size }: FormProps<Row>) {
   const messages = useMessages(TableTexts);
-  const token = useTokens().table;
+  const t = useTokens();
+  const token = t.table;
+  // Seçme sütunu kutusu kadardır, beklerken de.
+  const box = t.choice.box.sm;
   const { stays, arrive } = useRowMoves({ rows, rowId });
   const line = [styles.line, { minHeight: token.row[size], gap: token.cellGap, paddingHorizontal: token.padding, paddingVertical: token.cellBlock[size] }];
   // Çizgi satırın payından yer alır, yüksekliğine eklenmez.
@@ -111,6 +115,7 @@ function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, si
         {table.isWaiting
           ? WAITING.map((index) => (
               <View key={index} style={[line, divider]}>
+                {table.selects && <View style={{ width: box }} />}
                 {columns.map((column, at) => (
                   <View key={column.id} style={{ flex: column === table.primary ? 2 : 1 }}>
                     <Skeleton count={1} label={index + at === 0 ? messages.loading : undefined} />
@@ -186,85 +191,99 @@ function Cards<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, s
   const { stays, arrive } = useRowMoves({ rows, rowId });
   const turn = useFresh(table.isWaiting);
   const box = [styles.line, { width: token.select, height: token.select }];
+  const none = rows.length === 0;
   const toggleAll = () => table.toggleAll(!table.all);
+  const facts = columns.filter((column) => column !== table.primary);
+  const card = (selected: boolean) => ({
+    gap: token.cardGap,
+    padding: token.padding,
+    borderWidth: t.lineWidth.control,
+    borderColor: selected ? token.selectedBorder : 'transparent',
+    borderRadius: token.radius,
+    backgroundColor: selected ? token.selected : token.fill,
+  });
   return (
     <MovingGroup>
       <View style={{ gap: token.gap }}>
-        {table.isWaiting ? (
-          <Passing turn={turn} way="still">
-            <Skeleton kind="row" count={WAITING.length} label={messages.loading} />
-          </Passing>
-        ) : (
-          <>
-            {(sorts || table.selects) && (
-              <View testID="tools" style={[styles.tools, { columnGap: token.gap, rowGap: token.cardGap }]}>
-                {table.selects &&
-                  (sorts ? (
-                    // Hepsini seçen kutu kartların kutularıyla aynı sütundadır.
-                    <View style={[box, { marginStart: token.padding + t.lineWidth.control }]}>
-                      <SelectBox size="md" label={messages.selectAll} checked={table.some ? 'mixed' : table.all} onPress={toggleAll} />
-                    </View>
-                  ) : (
-                    <Checkbox label={messages.selectAll} checked={table.all} indeterminate={table.some} onChange={toggleAll} />
-                  ))}
-                {sorts && (
-                  // Büyük yazıda kutunun yanına sığmaz, alt satıra iner.
-                  <View style={[styles.order, { width: token.orderBasis * fontSize * textScale(fontSize, fontScale), gap: token.cardGap }]}>
-                    <View style={styles.grow}>
-                      <Select hideLabel label={messages.sort} size="md" options={table.sortOptions} value={sorted?.id ?? null} onChange={table.chooseSort} />
-                    </View>
-                    {sorted && <IconButton icon={table.directionOf(sorted) === 'descending' ? ArrowDownIcon : ArrowUpIcon} label={table.written} variant="secondary" size="md" onPress={() => table.sortBy(sorted)} />}
-                  </View>
-                )}
+        {(sorts || table.selects) && (
+          <View testID="tools" style={[styles.tools, { columnGap: token.gap, rowGap: token.cardGap }]}>
+            {table.selects &&
+              (sorts ? (
+                // Hepsini seçen kutu kartların kutularıyla aynı sütundadır.
+                <View style={[box, { marginStart: token.padding + t.lineWidth.control }]}>
+                  <SelectBox size="md" label={messages.selectAll} checked={table.some ? 'mixed' : table.all} disabled={none} onPress={toggleAll} />
+                </View>
+              ) : (
+                <Checkbox label={messages.selectAll} checked={table.all} indeterminate={table.some} disabled={none} onChange={toggleAll} />
+              ))}
+            {sorts && (
+              // Büyük yazıda kutunun yanına sığmaz, alt satıra iner.
+              <View style={[styles.order, { width: token.orderBasis * fontSize * textScale(fontSize, fontScale), gap: token.cardGap }]}>
+                <View style={styles.grow}>
+                  <Select hideLabel label={messages.sort} size="md" options={table.sortOptions} value={sorted?.id ?? null} onChange={table.chooseSort} />
+                </View>
+                {sorted && <IconButton icon={table.directionOf(sorted) === 'descending' ? ArrowDownIcon : ArrowUpIcon} label={table.written} variant="secondary" size="md" onPress={() => table.sortBy(sorted)} />}
               </View>
             )}
-            <View role="list" aria-label={caption} aria-busy={loading} style={{ gap: token.cardGap }}>
-              {rows.map((row) => {
-                const key = rowId(row);
-                const selected = table.isSelected(key);
-                return (
-                  <Animated.View
-                    key={key}
-                    {...stays}
-                    role="listitem"
-                    style={[
-                      {
-                        gap: token.cardGap,
-                        padding: token.padding,
-                        borderWidth: t.lineWidth.control,
-                        borderColor: selected ? token.selectedBorder : 'transparent',
-                        borderRadius: token.radius,
-                        backgroundColor: selected ? token.selected : token.fill,
-                      },
-                      arrive(key),
-                    ]}
-                  >
-                    <View style={styles.line}>
-                      {table.selects && (
-                        <View style={box}>
-                          <SelectBox size="md" label={messages.select(rowLabel(row))} checked={selected} onPress={() => table.toggle(key, !selected)} />
-                        </View>
-                      )}
-                      <View style={styles.grow}>
-                        <Value style={[token.strong[size], { color: token.text }]}>{table.primary?.cell(row)}</Value>
+          </View>
+        )}
+        {table.isWaiting ? (
+          // Gelecek kartın kutusu ve satırları: kart aynı yere gelir, sayfa zıplamaz.
+          <Passing turn={turn} way="still" style={{ gap: token.cardGap }}>
+            {WAITING.map((index) => (
+              <View key={index} testID="waiting" style={card(false)}>
+                <View style={styles.line}>
+                  {table.selects && <View style={box} />}
+                  <View style={styles.name}>
+                    <LineBox type={token.strong[size]}>
+                      <Skeleton count={1} label={index === 0 ? messages.loading : undefined} />
+                    </LineBox>
+                  </View>
+                </View>
+                {facts.map((column) => (
+                  <View key={column.id} style={[styles.line, styles.apart, { gap: token.cellGap }]}>
+                    {[0, 1].map((side) => (
+                      <View key={side} style={styles.word}>
+                        <LineBox type={token.type[size]}>
+                          <Skeleton count={1} />
+                        </LineBox>
+                      </View>
+                    ))}
+                  </View>
+                ))}
+              </View>
+            ))}
+          </Passing>
+        ) : (
+          <View role="list" aria-label={caption} aria-busy={loading} style={{ gap: token.cardGap }}>
+            {rows.map((row) => {
+              const key = rowId(row);
+              const selected = table.isSelected(key);
+              return (
+                <Animated.View key={key} {...stays} role="listitem" style={[card(selected), arrive(key)]}>
+                  <View style={styles.line}>
+                    {table.selects && (
+                      <View style={box}>
+                        <SelectBox size="md" label={messages.select(rowLabel(row))} checked={selected} onPress={() => table.toggle(key, !selected)} />
+                      </View>
+                    )}
+                    <View style={styles.grow}>
+                      <Value style={[token.strong[size], { color: token.text }]}>{table.primary?.cell(row)}</Value>
+                    </View>
+                  </View>
+                  {facts.map((column) => (
+                    // Ad ve değer tek durakta okunur. Dar yerde ikisi birden daralır: yalnız değer daralsaydı kelimesi bölünürdü.
+                    <View key={column.id} accessible={isText(column.cell(row))} style={[styles.line, styles.apart, { gap: token.cellGap }]}>
+                      <Text style={[t.type.helper, styles.shrink, { color: token.soft }]}>{column.header}</Text>
+                      <View style={styles.shrink}>
+                        <Value style={[token.type[size], styles.end, { color: token.text }]}>{column.cell(row)}</Value>
                       </View>
                     </View>
-                    {columns
-                      .filter((column) => column !== table.primary)
-                      .map((column) => (
-                        // Ad ve değer tek durakta okunur. Dar yerde ikisi birden daralır: yalnız değer daralsaydı kelimesi bölünürdü.
-                        <View key={column.id} accessible={isText(column.cell(row))} style={[styles.line, styles.apart, { gap: token.cellGap }]}>
-                          <Text style={[t.type.helper, styles.shrink, { color: token.soft }]}>{column.header}</Text>
-                          <View style={styles.shrink}>
-                            <Value style={[token.type[size], styles.end, { color: token.text }]}>{column.cell(row)}</Value>
-                          </View>
-                        </View>
-                      ))}
-                  </Animated.View>
-                );
-              })}
-            </View>
-          </>
+                  ))}
+                </Animated.View>
+              );
+            })}
+          </View>
         )}
       </View>
     </MovingGroup>
@@ -285,4 +304,7 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   grow: { flex: 1 },
   end: { textAlign: 'right' },
+  // Beklerken kartın adı ve altındaki yazılar.
+  name: { width: '40%' },
+  word: { width: '20%' },
 });

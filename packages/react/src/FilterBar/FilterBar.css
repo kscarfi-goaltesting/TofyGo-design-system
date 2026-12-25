@@ -17,6 +17,11 @@
   min-inline-size: 0;
 }
 
+/* Fazladan boşluk sonuncu süzgecindir: sonuç alt satıra inince satırın başından başlar. */
+.ds-filter-bar__filter:where(:has(+ .ds-filter-bar__outcome > .ds-filter-bar__result)) {
+  margin-inline-end: calc(var(--ds-filter-bar-result-gap) - var(--ds-filter-bar-gap));
+}
+
 /* Belgedeki açık hâl: panel sayfanın içindedir, satırı kendine alır. */
 .ds-filter-bar:has([data-preview]) {
   align-items: flex-start;
@@ -55,7 +60,6 @@
 }
 
 .ds-filter-bar__result {
-  margin-inline-start: calc(var(--ds-filter-bar-result-gap) - var(--ds-filter-bar-gap));
   color: var(--ds-text-default);
   font: var(--ds-filter-bar-type);
 }

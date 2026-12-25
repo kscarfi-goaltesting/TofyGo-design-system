@@ -23,10 +23,10 @@
     "icon-from": {
       "$type": "dimension",
       "$value": {
-        "value": 160,
+        "value": 120,
         "unit": "px"
       },
-      "$description": "Bundan dar çerçevede ikon çizilmez, yer yazıya kalır"
+      "$description": "İkon ancak bundan yüksek çerçevede çizilir: altına iki satır yazı sığar. Alçakta yer yazıya kalır"
     },
     "$type": "color",
     "fill": {

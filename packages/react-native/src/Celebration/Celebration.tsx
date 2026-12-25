@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'rea
 import { StyleSheet, useWindowDimensions, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { hasCharacter } from '@ds/brand';
-import { celebrationDuration, celebrationTimeline, celebrationMotion, CelebrationTexts, isCharacterPose, PlayerContext, useCelebrationTimeline, useMessages, useMoment, type CelebrationProps as CoreCelebrationProps } from '@ds/core';
+import { celebrationDuration, celebrationTimeline, celebrationMotion, CelebrationTexts, isCharacterPose, PlayerContext, useCelebrationTimeline, useHeldMoment, useMessages, useMoment, type CelebrationProps as CoreCelebrationProps } from '@ds/core';
 import { InkIcon } from '@ds/icons';
 import { characterFrame, characterMotions } from '@ds/motion';
 import type { Tokens } from '@ds/tokens/native';
@@ -15,7 +15,7 @@ import { Text } from '../Text/Text.tsx';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { useFocusWhenSeen } from '../internal/announce.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { useRowItem, useShort } from '../internal/container.tsx';
 import { usePlaying } from '../internal/playing.ts';
 import { animate, fade, rise, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -40,7 +40,9 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   const t = useTokens();
   const token = t.celebration;
   const { height: screen } = useWindowDimensions();
-  const side = Math.min(token.stamp, token.tallest * screen);
+  const short = useShort();
+  // Yatay telefonda damga cümlenin yanındadır: enini satırdan değil ekranın boyundan alır.
+  const side = Math.min(token.stamp, (short ? token.tallestShort : token.tallest) * screen);
   const reduced = useReducedMotion();
   const rowItem = useRowItem();
   const heading = useRef<HostInstance>(null);
@@ -48,24 +50,29 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   const size = isCity ? 'lg' : 'xl';
   const tone = isCity ? 'record' : 'brand';
   const motion = celebrationMotion(kind, taskNumber);
-  const { playing } = usePlaying(reduced ? null : 'show', celebrationDuration(kind));
+  // Son doğru cevabın sesi sürüyorsa sahne onun bitmesini bekler: hareket ezgisinden önce başlamaz.
+  const held = useHeldMoment(isCity ? 'city-done' : 'task-done');
+  const { playing: runs } = usePlaying(held ? null : 'show', celebrationDuration(kind));
+  const playing = runs && !reduced;
   const cheer = () => moment(isCity ? 'city-done' : 'task-done');
-  const past = useCelebrationTimeline(celebrationTimeline(motion, hasCharacter ? characterMotions[motion].cues[0] : undefined, stars ?? 0), playing, cheer);
-  // Damga basılana kadar karakter nefes alır. Zıplar, sonra şehrin eşyasıyla durur.
-  const waits = isCity && !past('first');
+  const arrived = useCelebrationTimeline(celebrationTimeline(motion, hasCharacter ? characterMotions[motion].cues[0] : undefined, stars ?? 0), playing, cheer);
+  const past = (step: Parameters<typeof arrived>[0]) => !held && arrived(step);
+  // Sırası gelene ve damga basılana kadar karakter nefes alır. Zıplar, sonra şehrin eşyasıyla durur.
+  const waits = held || (isCity && !past('first'));
   const souvenir = isCity && city && isCharacterPose(city) ? city : undefined;
 
-  const open = useEffectEvent(() => {
+  // Azaltılmış harekette sahne baştan tamamdır, ezgi hemen başlar. Atlanan ya da ekrandan kalkan kutlamanın ezgisi de susar.
+  const begin = useEffectEvent(() => {
     if (reduced) cheer();
   });
-  useEffect(() => open(), []);
-  // Atlanan kutlamanın ezgisi de susar.
   const hush = useEffectEvent(() => {
-    if (!reduced) moment(null);
+    moment(null);
   });
   useEffect(() => {
-    if (!playing) hush();
-  }, [playing]);
+    if (!runs) return;
+    begin();
+    return () => hush();
+  }, [runs]);
   // Başlık sırası gelene kadar saydamdır. İmleç ona belirince geçer; bir dokunuş sahneyi atlarsa o an.
   useFocusWhenSeen(heading, past('title'), t.motion.fade.duration);
 
@@ -76,6 +83,21 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
         tone={tone}
         width="default"
         style={styles.clear}
+        art={
+          // Şehirde damga sahnenin tamamıdır. Karakter bir adım önünde, köşesinde durur ve onunla birlikte küçülür.
+          <View style={isCity ? { ...(short ? { width: side } : { width: '100%', maxWidth: side }), paddingBottom: percent(token.below) } : styles.scene}>
+            {/* Damganın tok sesi de karakterin ıslığı da ezginin içindedir: ikisi ayrıca ses istemez. */}
+            <PlayerContext value={null}>
+              {isCity && city && <Stamp city={city} size="xl" state={past('stamp') ? 'stamped' : 'empty'} animated={playing} style={styles.stamp} />}
+              {hasCharacter && (
+                <View style={isCity ? { position: 'absolute', width: percent(token.character), right: percent(-token.aside), bottom: percent((-characterFrame.bottom * token.character) / (1 + token.below)) } : undefined}>
+                  {/* Kutlama bitince sevinçli kare kalır. */}
+                  {playing || reduced || held ? <CharacterStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} size={size} /> : <CharacterStage motion="correct" pose={souvenir} size={size} paused />}
+                </View>
+              )}
+            </PlayerContext>
+          </View>
+        }
         action={
           // Yıldızlar sarıdır; ikinci bir sarı alan olmasın diye buton ana rengindedir.
           <Button fullWidth onPress={onAction}>
@@ -83,19 +105,6 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
           </Button>
         }
       >
-        {/* Şehirde damga sahnenin tamamıdır. Karakter bir adım önünde, köşesinde durur ve onunla birlikte küçülür. */}
-        <View style={isCity ? { width: '100%', maxWidth: side, paddingBottom: percent(token.below) } : styles.scene}>
-          {/* Damganın tok sesi de karakterin ıslığı da ezginin içindedir: ikisi ayrıca ses istemez. */}
-          <PlayerContext value={null}>
-            {isCity && city && <Stamp city={city} size="xl" state={past('stamp') ? 'stamped' : 'empty'} animated={playing} style={styles.stamp} />}
-            {hasCharacter && (
-              <View style={isCity ? { position: 'absolute', width: percent(token.character), right: percent(-token.aside), bottom: percent((-characterFrame.bottom * token.character) / (1 + token.below)) } : undefined}>
-                {/* Şehirde karakter damgayı bekler, sonra zıplar. Kutlama bitince sevinçli kare kalır. */}
-                {playing || reduced ? <CharacterStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} size={size} /> : <CharacterStage motion="correct" pose={souvenir} size={size} paused />}
-              </View>
-            )}
-          </PlayerContext>
-        </View>
         {!isCity && stars && (
           <Part shown={past('first')}>
             <TaskStars key={past('first') ? 'shown' : 'wait'} value={stars} size="lg" animated={playing && past('first')} />

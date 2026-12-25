@@ -5,7 +5,7 @@ import type { WebProps } from '../internal/web-props.ts';
 import { Whole } from '../internal/whole.tsx';
 
 export interface TextProps extends CoreTextProps, WebProps {
-  /** HTML öğesi. Cümlenin içindeki parça için `span`, form etiketi için `label`. */
+  /** HTML öğesi. Cümlenin içindeki parça için `span`: boyunu cümleden alır. */
   as?: 'p' | 'span' | 'div' | 'strong' | 'em' | undefined;
 }
 

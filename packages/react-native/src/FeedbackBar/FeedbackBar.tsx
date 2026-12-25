@@ -8,7 +8,7 @@ import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@ds/icons';
 import { characterMotions } from '@ds/motion';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../AppProvider/context.ts';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { announce, moveFocus } from '../internal/announce.ts';
 import { ContainerProvider, useAtLeast } from '../internal/container.tsx';
@@ -62,6 +62,7 @@ const Panel = memo(
   function Panel({ kind, onAction, character = true, ...content }: Omit<FeedbackBarProps, 'keepSpace' | 'testID' | 'style' | 'ref'>) {
     const messages = useMessages(FeedbackBarTexts);
     const moment = useMoment();
+    const reduced = useReducedMotion();
     const t = useTokens();
     const titleType = useDisplayType(t.type.card.narrow);
     const window = useWindowDimensions();
@@ -77,9 +78,11 @@ const Panel = memo(
       moment(now === 'revealed' ? 'hint' : now);
     });
     // Doğrunun iki notası vardır: ilki renkle, güçlü olanı işaretle duyulur. Ötekiler tek vuruştur, işaretle aynı karededir.
+    // Azaltılmış harekette işaret beklemez, ses de beklemez.
+    const wait = useEffectEvent((now: Kind) => (reduced || now === 'correct' ? 0 : timing.answerColor));
     useEffect(() => {
       if (!kind) return;
-      const timer = setTimeout(sound, kind === 'correct' ? 0 : timing.answerColor, kind);
+      const timer = setTimeout(sound, wait(kind), kind);
       return () => clearTimeout(timer);
     }, [kind]);
     const speak = useEffectEvent((now: Kind) => {
@@ -129,8 +132,8 @@ const Panel = memo(
               <CharacterStage motion={motion} delay={turn.start} alt="" style={{ alignSelf: 'flex-end', marginTop: room - side * (1 - trim.bottom), marginBottom: -side * trim.bottom, marginLeft: -side * trim.start, marginRight: -side * trim.end, flexShrink: 0 }} />
             </PlayerContext>
           )}
-          {/* Sınır yazıyla birlikte büyür: büyük yazıda cümle harf harf inmez, karakterin altına geçer. */}
-          <View style={[styles.text, { minWidth: token.textWidth * textScale(t.type.body.fontSize, window.fontScale) }]}>
+          {/* Sınır yazıyla birlikte büyür: büyük yazıda cümle kelime kelime inmez, karakterin altına geçer. */}
+          <View style={[styles.text, { width: token.textWidth * textScale(t.type.card.narrow.fontSize, window.fontScale) }]}>
             {/* İkon yazının ilk satırıyla ortalanır. */}
             <View style={[styles.title, { gap: t.space.xs, minHeight: t.size.icon.md, paddingTop: Math.max(0, (t.size.icon.md - t.type.card.narrow.lineHeight * textScale(t.type.card.narrow.lineHeight, window.fontScale)) / 2) }]}>
               <BesideLine type={t.type.card.narrow}>
@@ -163,7 +166,7 @@ const styles = StyleSheet.create({
   space: { pointerEvents: 'none' },
   row: { flexDirection: 'row', alignItems: 'center', alignSelf: 'center', width: '100%' },
   wrap: { flexWrap: 'wrap' },
-  text: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
+  text: { flexGrow: 1, flexShrink: 1, maxWidth: '100%' },
   title: { flexDirection: 'row', alignItems: 'flex-start' },
   sentences: { flexDirection: 'row', flexWrap: 'wrap', flexShrink: 1 },
   sentence: { flexShrink: 1 },

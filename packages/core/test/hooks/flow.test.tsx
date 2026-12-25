@@ -7,6 +7,7 @@ import {
   celebrationTimeline,
   createCharacterStageRegistry,
   PlayerContext,
+  type Player,
   resetWarnings,
   timing,
   useAnswerFlow,
@@ -20,6 +21,7 @@ import {
   useJourney,
   useLessonProgress,
   useLoadingDelay,
+  useMomentWhenLoaded,
   useSkillProgress,
   useScreens,
   useStopwatch,
@@ -414,6 +416,38 @@ describe('sıralama, ekran geçişi ve kutlamanın anları', () => {
     expect(result.current).toBe(false);
     const alone = await renderHook(() => useHeldMoment('task-done'));
     expect(alone.result.current).toBe(false);
+    vi.useRealTimers();
+  });
+
+  it('sesi yeni açılan an dosyası gelince istenir; bir saniyede gelmezse istenmez', async () => {
+    vi.useFakeTimers();
+    const play = vi.fn(() => 200);
+    let land = () => {};
+    const load = () => new Promise<void>((done) => (land = done));
+    const ask = async (player: Player) => {
+      play.mockClear();
+      const { result, act, unmount } = await renderHook(() => useMomentWhenLoaded(), { wrapper: ({ children }: { children: ReactNode }) => <PlayerContext value={player}>{children}</PlayerContext> });
+      await act(() => result.current('switch-on'));
+      // Cevaptan sonra ekran değişir.
+      await unmount();
+    };
+    await ask({ play, load });
+    await vi.advanceTimersByTimeAsync(300);
+    expect(play).not.toHaveBeenCalled();
+    land();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(play.mock.calls).toEqual([['switch-on']]);
+    await ask({ play, load });
+    await vi.advanceTimersByTimeAsync(1000);
+    land();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(play).not.toHaveBeenCalled();
+    await ask({ play, load: () => Promise.reject(new Error('inmedi')) });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(play).not.toHaveBeenCalled();
+    // Yüklemeyi bilmeyen oynatıcıdan hemen istenir.
+    await ask({ play });
+    expect(play.mock.calls).toEqual([['switch-on']]);
     vi.useRealTimers();
   });
 
