@@ -46,7 +46,7 @@ node scripts/shot.ts x--overview --out KLASÖR --native --widths 390
 node scripts/shot.ts x--default --out KLASÖR --press 'button' --one     # basılı an; --hover, --focus da var
 ```
 
-- İki Storybook zaten açık: web 6006, native 6007. Yenisini başlatma, durdurma.
+- Denetim betikleri önizlemeyi kendileri derler ve iş bitince kapatır. Açık bir Storybook varsa onu kullanır: web 6006, native 6007.
 - Bir komutun çıktısı uzunsa dosyaya yaz ve yalnızca `✗`, `FAIL`, `error` satırlarına bak.
 - `check` ağır adımları sıraya koyar. Elle ağır komut koşacaksan başına `scripts/slot.sh` yaz.
 - Görüntüler scratchpad'e yazılır, depoya değil.

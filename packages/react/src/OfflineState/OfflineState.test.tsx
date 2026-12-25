@@ -9,7 +9,7 @@ import { OfflineState } from './OfflineState.tsx';
 const network = vi.hoisted(() => {
   let open = () => {};
   const opened = new Promise<void>((resolve) => (open = resolve));
-  return { asked: [] as string[], open, opened };
+  return { asked: [] as string[], open, opened: opened as Promise<unknown> };
 });
 vi.mock('@ds/art', async (original) => {
   const art = await original<typeof import('@ds/art')>();
@@ -35,6 +35,17 @@ describe('OfflineState', () => {
     expect(await drawn()).toEqual({ character: false, icon: true });
     network.open();
     await expect.poll(drawn).toEqual({ character: hasCharacter, icon: !hasCharacter });
+  });
+
+  it('kablosuz ağ var ama internet yoksa inemeyen çizimin yeri boş kalmaz', async () => {
+    network.opened = Promise.reject(new Error('internet yok'));
+    network.opened.catch(() => {});
+    // Dosyanın ikinci kopyası: çizimi baştan ister.
+    const copy = './OfflineState.tsx?ikinci';
+    const { OfflineState: Second } = (await import(/* @vite-ignore */ copy)) as typeof import('./OfflineState.tsx');
+    expect(navigator.onLine).toBe(true);
+    const { container } = await render(<Second size="full" onRetry={() => {}} />);
+    expect(container.querySelector('.ds-empty-state__place')).not.toBeNull();
   });
 
   it.each(offlineStateSizes)('%s boyunda ne olduğunu yazar, buton yeniden dener', async (size) => {

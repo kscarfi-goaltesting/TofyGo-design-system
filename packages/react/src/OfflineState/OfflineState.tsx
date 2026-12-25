@@ -15,14 +15,16 @@ import type { WebProps } from '../internal/web-props.ts';
 
 export interface OfflineStateProps extends CoreOfflineStateProps, WebProps<HTMLElement> {}
 
-/** Bu ekran açıldığında bağlantı yoktur: çizimi önceden, sayfa yüklenince iner. */
-let landed = false;
+/** Bu ekran açıldığında bağlantı yoktur: çizimi önceden, sayfa yüklenince iner. `false`: inemedi. */
+let landed: boolean | undefined;
 const fetchDrawing = () => {
   loadPose('map').then(
     () => {
       landed = true;
     },
-    () => {},
+    () => {
+      landed = false;
+    },
   );
 };
 if (hasCharacter && globalThis.document) {
@@ -36,7 +38,7 @@ export function OfflineState({ title, description, onRetry, retrying = false, si
   const name = title ?? messages.title;
   const full = size === 'full';
   // Çizim inmeden bağlantı kesildiyse yeri boş kalmaz, ikon durur. Karar baştan verilir: açık ekranda hiçbir şey yerinden oynamaz.
-  const [drawn] = useState(() => landed || globalThis.navigator?.onLine !== false);
+  const [drawn] = useState(() => landed ?? globalThis.navigator?.onLine !== false);
   const retry = (
     // Kartın içinde beklerken okunan uzun yazı da tek satırda kalsın diye buton bir boy küçüktür.
     <Button onPress={onRetry} loading={retrying} loadingLabel={messages.retrying} fullWidth={full} size={full ? undefined : 'md'}>

@@ -21,6 +21,15 @@ describe('TaskStars', () => {
     await expect.poll(() => container.querySelector('[data-playing]')).toBeNull();
   });
 
+  it.each(['full', 'reduce'] as const)('son yıldızın hareketi de yarıda kesilmez (%s)', async (motion) => {
+    const { container } = await render(<TaskStars value={2} animated />, { motion });
+    const cut: string[] = [];
+    container.addEventListener('animationcancel', ({ animationName }) => cut.push(animationName));
+    await expect.poll(() => container.querySelector('[data-playing]')).toBeNull();
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(cut).toEqual([]);
+  });
+
   it('dokunuş yıldızları hemen oturtur', async () => {
     const { container } = await render(<TaskStars value={4} animated />);
     await userEvent.click(document.body);

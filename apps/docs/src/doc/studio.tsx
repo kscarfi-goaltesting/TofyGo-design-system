@@ -731,8 +731,9 @@ async function measure({ stage, scene, moment, start, heard, signal, round }: Ru
   const [bars, hits, asks]: [Bar[], number[], number[]] = [[], [], []];
   const still = isStill(stage);
   const left = scene.strikes.map((strike) => ('part' in strike ? (strike.count ?? 1) : 0));
-  let last = scene.least ?? 400;
-  /** Anın sesi ve titreşimi biter. Sonra başlayan hareket başka bir işindir: konuşurken oynayan ses çubukları. */
+  const least = scene.least ?? 400;
+  let last = least;
+  /** Anın sesi ve titreşimi biter, ikisi de yoksa en az süresi dolar. Sonra başlayan hareket başka bir işindir: konuşurken oynayan ses çubukları. */
   let over = Infinity;
   let spoiled = false;
 
@@ -791,7 +792,7 @@ async function measure({ stage, scene, moment, start, heard, signal, round }: Ru
   heard.on = (name, length) => {
     if (name !== moment) return;
     asks.push(clock.now());
-    if (length) over = Math.max(over === Infinity ? 0 : over, clock.now() + length + near);
+    over = Math.max(over === Infinity ? 0 : over, clock.now() + (length || least) + near);
     last = Math.max(last, clock.now() + length);
   };
   const isDrawn = () => !hasCharacter || !scene.strikes.some((strike) => 'motion' in strike) || [...characters.values()].some(({ drawn }) => drawn);
