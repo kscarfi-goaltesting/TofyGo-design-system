@@ -259,6 +259,16 @@ describe('DateRangePicker', () => {
 
   it('dar kutuda iki uç boşken de doluyken de tek satırdadır, kutu öbür alanlardan yüksek durmaz', async () => {
     const { container, update } = await render(<div />, adult);
+    const pen = document.createElement('canvas').getContext('2d')!;
+    /** İki tarih ve aradaki söz bu kutuya sığar mı? Eni markanın fontu belirler; sığmazsa ikincisi alta iner, sıradaki test ona bakar. */
+    const fits = () => {
+      const ends = container.querySelector('.ds-date-range-picker__ends')!;
+      const dates = [...ends.querySelectorAll('input')];
+      pen.font = getComputedStyle(dates[0]!).font;
+      const words = [...dates.map((date) => date.value), ends.querySelector('span')!.textContent, '  '];
+      return words.reduce((sum, word) => sum + pen.measureText(word).width, 0) < ends.clientWidth - 6;
+    };
+    let single = 0;
     for (const locale of ['en', 'tr'] as const)
       for (const width of [272, 294, 342]) {
         await update(
@@ -270,10 +280,13 @@ describe('DateRangePicker', () => {
           </AppProvider>,
         );
         await document.fonts.ready;
+        if (!fits()) continue;
+        single++;
         expect([...container.querySelectorAll('.ds-field__box')].map((box) => box.getBoundingClientRect().height), `${locale} ${width}`).toEqual([48, 48]);
         const [first, last] = [...container.querySelectorAll('.ds-date-range-picker__end')].map((each) => each.getBoundingClientRect()) as [DOMRect, DOMRect];
         expect(last.top).toBe(first.top);
       }
+    expect(single, '390 piksellik telefonda iki dilde de tek satır').toBeGreaterThanOrEqual(2);
   });
 
   it('boylar alan yüksekliğindedir, çok dar kapta ikinci uç alta iner ve yana taşmaz', async () => {

@@ -457,7 +457,7 @@ function performance(): string {
     ),
     '## Ağır ekranı ayrı yükleyin',
     'Takvim, tablo ve uzun listeli seçim yetişkin ekranındadır. Çocuğun indirdiği dosyaya girmesin.',
-    "{% tabs %}\n\n{% tab title=\"React\" %}\n\n```tsx\nconst Report = lazy(() => import('./Report.tsx'));\n\n<Suspense fallback={<LoadingState />}>\n  <Report />\n</Suspense>;\n```\n\n{% endtab %}\n\n{% tab title=\"Expo Router\" %}\n\n```tsx\n// app/family/report.tsx: her rota kendi dosyasıdır, ekran açılınca yüklenir.\nexport { Report as default } from '../../screens/Report';\n```\n\n{% endtab %}\n\n{% endtabs %}",
+    "{% tabs %}\n\n{% tab title=\"React\" %}\n\n```tsx\nconst Report = lazy(() => import('./Report.tsx'));\n\n<Suspense fallback={<LoadingState />}>\n  <Report />\n</Suspense>;\n```\n\n{% endtab %}\n\n{% tab title=\"Expo Router\" %}\n\n```tsx\n// app/family/report.tsx: her rota kendi dosyasıdır, ekran açılınca yüklenir.\nexport { Report as default } from '@/screens/Report';\n```\n\n{% endtab %}\n\n{% endtabs %}",
     '## Hareket neden takılmaz',
     list(['Yalnızca `transform` ve `opacity` canlanır. Tarayıcı sayfayı yeniden dizmez.', 'React Native’de hareket arayüz iş parçacığında koşar. JavaScript meşgulken de akar.', 'Ekrandan çıkan ya da arka sekmede kalan Tofy durur.', 'Ekranda aynı anda tek Tofy ve tek hareket vardır.']),
     '## En ağır on bileşen',

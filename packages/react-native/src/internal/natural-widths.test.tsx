@@ -76,6 +76,21 @@ describe('useNaturalWidths', () => {
     expect(row.width()).toBe('88');
   });
 
+  it('dizinin dar eni, yazının kesilen ölçüsünden birkaç çizim sonra gelirse ölçü yine dar ene aittir', async () => {
+    const row = await start();
+    await row.both(90, 300);
+    await row.say('Speak');
+    // Telefon dönerken yazı da büyüdü: yazı dar yerde ölçüldü, dizinin yeni eni daha bildirilmedi.
+    await row.measure(60);
+    expect(row.width()).toBe('60');
+    await row.give(80);
+    expect(row.width()).toBe('60');
+    await row.give(600);
+    expect(row.width()).toBe('ölçülüyor');
+    await row.measure(88);
+    expect(row.width()).toBe('88');
+  });
+
   it('yazı değişince ölçü yeniden alınır, eski yazıya dönünce eldeki kullanılır', async () => {
     const row = await start();
     await row.both(90, 300);

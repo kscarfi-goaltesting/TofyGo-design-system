@@ -109,7 +109,7 @@ export function PerformancePage() {
       <Section id="ayir" title="Ağır ekranı ayrı yükleyin" lead="Takvim, tablo ve uzun listeli seçim yetişkin ekranındadır. Çocuğun indirdiği dosyaya girmesin.">
         <div className="doc-pair">
           <Snippet title="Web" text={"const Report = lazy(() => import('./Report.tsx'));\n\n<Suspense fallback={<LoadingState />}>\n  <Report />\n</Suspense>"} />
-          <Snippet title="Expo Router" text={"// app/family/report.tsx\n// Her rota kendi dosyasıdır; ekran açılınca yüklenir.\nexport { Report as default } from '../../screens/Report';"} />
+          <Snippet title="Expo Router" text={"// app/family/report.tsx\n// Her rota kendi dosyasıdır; ekran açılınca yüklenir.\nexport { Report as default } from '@/screens/Report';"} />
         </div>
       </Section>
 

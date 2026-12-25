@@ -7,6 +7,7 @@ import { useRowItem } from '../internal/container.tsx';
 import { animate, fade, settleFrom } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint, emblemRatio } from '../internal/emblem.tsx';
+import { shareOf, useRuler } from '../internal/room.tsx';
 import { fromTokens } from '../internal/styles.ts';
 import { useTextScale } from '../internal/text-scale.ts';
 
@@ -27,17 +28,25 @@ export function VisitedDays({ days, today, total, size = 'md', testID, style, re
   const names = weekdayNames(locale);
   const short = weekdayNames(locale, 'short');
   const { gap } = token;
-  // Yer yazıyla birlikte büyür: yazı iki katına çıkınca gün adları sığmaz, sıra alta iner.
+  // Adın eni fonta, dile ve yazı boyuna bağlıdır. Dar kapta uzun ad kendi yerini genişletir; büyük yazıda yedisi sığmaz, hafta dört ve üç gün olarak iki satıra iner.
   const grown = useTextScale(t.type.helper.fontSize);
+  const nameOf = (text: string) => [text, grown].join();
+  const { of, ruler } = useRuler(short.map((text) => ({ name: nameOf(text), text, style: t.type.helperStrong })));
+  // Ölçü aşağı yuvarlanmış olabilir. Bir piksellik pay olmazsa son harf kesilir.
+  const least = short.map((text) => Math.ceil(of(nameOf(text)) ?? 0) + 1); // token-dışı: yuvarlama payı
   const week = 7 * token.spot[size] + 6 * gap;
   const room = width === 0 ? week : Math.min(width, week);
-  const columns = Math.max(1, Math.min(7, Math.floor((room + gap) / (token.least * grown + gap))));
-  const spot = Math.floor((room - (columns - 1) * gap) / columns);
+  const inRow = least.reduce((sum, each) => sum + each, 6 * gap) <= room ? 7 : 4;
+  /** Sütunun istediği en: alt satırda duran gün de sayılır. */
+  const needs = least.slice(0, inRow).map((_, column) => Math.max(...least.filter((_, index) => index % inRow === column)));
+  const share = Math.floor(shareOf(needs, room - (inRow - 1) * gap));
+  const spot = Math.min(share, token.spot[size]);
   const inner = spot - 2 * t.lineWidth.control;
   const sway = token.sway[size];
   return (
     <View ref={ref} testID={testID} style={[{ gap: t.space.sm }, rowItem, style]}>
       <Text style={[t.type.bodyStrong, { color: t.text.default }]}>{messages.total(total ?? totalVisitedDays(days))}</Text>
+      {ruler}
       <View role="list" aria-label={messages.week} style={[styles.week, { gap }]} onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}>
         {visitedWeek(days, today).map(({ day, weekday, visited, isToday }) => {
           const name = names[weekday]!;
@@ -46,7 +55,7 @@ export function VisitedDays({ days, today, total, size = 'md', testID, style, re
           const emblem = waiting ? inner * 0.6 : Math.min(inner, token.emblem[size]);
           const isNew = visited && !known.includes(day);
           return (
-            <View key={day} role="listitem" accessible aria-label={said} style={[styles.day, { width: spot, gap: token.textGap }]}>
+            <View key={day} role="listitem" accessible aria-label={said} style={[styles.day, { width: Math.max(share, needs[weekday % inRow]!), gap: token.textGap }]}>
               {/* Bugünün boş yeri, basılmamış damga gibi kesik çizgiyle bekler. */}
               <View style={[styles.spot, { width: spot, height: spot, borderRadius: spot / 2, borderWidth: t.lineWidth.control, borderColor: waiting ? token.today : 'transparent' }]}>
                 {/* Sol ayak, sağ ayak: izler yürüyen bir yol gibi dizilir. */}

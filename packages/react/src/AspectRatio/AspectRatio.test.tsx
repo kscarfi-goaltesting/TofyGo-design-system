@@ -46,7 +46,7 @@ describe('AspectRatio', () => {
     const { getByTestId } = await render(
       <div style={{ width: 160 }}>
         <AspectRatio ratio="16:9" testID="box">
-          <Text testID="text">You put your clothes in it when you go on a long trip by train.</Text>
+          <Text testID="text">You put your clothes in it when you go on a long trip by train, by boat or by plane, and you take it home again.</Text>
         </AspectRatio>
       </div>,
     );

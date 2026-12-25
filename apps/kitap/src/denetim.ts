@@ -87,11 +87,11 @@ async function visit(browser: Browser, { path, theme, width, zoom = 1 }: Look): 
   await context.close();
 }
 
-/** Sayfanın siteye giden bütün adresleri: bağlantılar, görseller ve istenince açılan canlı örnekler. */
+/** Sayfanın siteye giden bütün adresleri: bağlantılar, görseller ve istenince açılan canlı örnekler. `data-ad` tablo sütununun adıdır ("2.0.0" gibi), adres değildir. */
 const linked = new Map<string, Set<string>>();
 const addresses = (page: Page) =>
   page.evaluate((start) => {
-    const found = [...document.querySelectorAll('*')].flatMap((element) => [...element.attributes].filter(({ name, value }) => /^(href|src|srcset|data-)/.test(name) && /^(\.|https?:|#|\/|[\w-]+\/|[\w-]+\.\w+)/.test(value)).map(({ value }) => value));
+    const found = [...document.querySelectorAll('*')].flatMap((element) => [...element.attributes].filter(({ name, value }) => /^(href|src|srcset|data-(?!ad$))/.test(name) && /^(\.|https?:|#|\/|[\w-]+\/|[\w-]+\.\w+)/.test(value)).map(({ value }) => value));
     return [...new Set(found.filter((value) => !/\s|^#$/.test(value)).map((value) => new URL(value, location.href).href))].filter((address) => address.startsWith(start));
   }, home);
 

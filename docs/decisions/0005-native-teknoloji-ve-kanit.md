@@ -65,7 +65,7 @@ Android'de dördüncü bir parça `overview` hikâyelerini ve örnek ekranları 
 
 **Mac sırası.** GitHub'ın Mac makineleri ara ara tükeniyor; 15 dakikada makine çıkmazsa GitHub işi iptal eder. Çalışmanın sayfasındaki "Re-run failed jobs" yalnızca iptal olanları yeniden sıraya koyar: biten işler yeniden koşmaz, iPhone görüntüleri Android'inkilerin yanına eklenir.
 
-**Ekran görüntüleri depoda ayrı bir dala konur** (`native-goruntuler`). Actions'ın çıktı dosyaları `*.blob.core.windows.net` adresinden iner ve bu ortamın ağ ayarı orayı kapatıyor. Ayrı dal, ağ izni istemez. Dal `main` ile birleşmez, her çalışmada tek commit olarak baştan yazılır; depo büyümez. Yalnızca bir telefon gezildiyse öbürünün son görüntüleri yerinde kalır; hangi koddan geldiği `sonuc.json` içindeki özette yazar.
+**Ekran görüntüleri depoda ayrı bir dala konur** (`native-goruntuler`). Actions'ın çıktı dosyaları `*.blob.core.windows.net` adresinden iner ve bu ortamın ağ ayarı orayı kapatıyor. Ayrı dal, ağ izni istemez. Dal `main` ile birleşmez, her çalışmada tek commit olarak baştan yazılır; depo büyümez. Yalnızca bir telefon gezildiyse öbürünün son görüntüleri yerinde kalır; hangi koddan geldiği `sonuc.json` içindeki özette yazar. Görüntüler WebP olarak girer: depoyu kopyalayan herkes bu dalı da indirir. Dal 150 MB'ı geçerse iş düşer.
 
 **Ücret riski.** Hesapta kart kayıtlıysa pay aşılınca ücret kesilir. Bunu durdurmak için GitHub'da bir bütçe açıp "Stop usage when budget limit is reached" seçeneği işaretlenir.
 

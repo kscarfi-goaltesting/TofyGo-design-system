@@ -57,7 +57,7 @@ const Report = lazy(() => import('./Report.tsx'));
 
 ```tsx
 // app/family/report.tsx: her rota kendi dosyasıdır, ekran açılınca yüklenir.
-export { Report as default } from '../../screens/Report';
+export { Report as default } from '@/screens/Report';
 ```
 
 {% endtab %}

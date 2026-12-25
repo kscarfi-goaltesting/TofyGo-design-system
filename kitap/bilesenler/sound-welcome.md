@@ -158,7 +158,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Boy | Karakter | Varsayılan |
 | --- | --- | --- |
 | **md** | 160 px |  |
-| **full** | 480 px |  |
+| **full** | 480 px | Çocuk |
 
 ## Davranış
 
@@ -326,7 +326,7 @@ export default function Example({ onStart = () => {} }: { onStart?: () => void }
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `onDone` (zorunlu) | `(on: boolean) => void` |  | Seçimden sonra çalışır. Açıldıysa `true`. |
-| `size` | `'md' \| 'full'` |  | Yer. `full` bütün ekranı kaplar, `md` başka bir ekranın içinde kart olarak durur. Verilmezse `full`. |
+| `size` | `'md' \| 'full'` | `'full'` | Yer. `full` bütün ekranı kaplar, `md` başka bir ekranın içinde kart olarak durur. |
 | `store` | `SoundSettingsStore` |  | Ayarları tutan yer. Verilmezse `AppProvider`'ın oynatıcısındaki kullanılır. |
 
 ### SoundSettingsStore

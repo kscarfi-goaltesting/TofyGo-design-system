@@ -2,6 +2,7 @@ import { Dimensions, StyleSheet } from 'react-native';
 import { enMessages } from '@ds/core';
 import { fireEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
+import { measureWord } from '../../test/room.ts';
 import { VisitedDays } from './VisitedDays.tsx';
 
 // 23 Aralık 2026 çarşambadır.
@@ -31,12 +32,27 @@ describe('VisitedDays', () => {
     expect(getByText('Ready for day one.')).toBeOnTheScreen();
   });
 
-  it.each([1, 2])('gün adına yer kalır: yazı %s kat büyüyünce günün yeri de büyür, sığmayan gün alta iner', async (fontScale) => {
+  it.each([
+    // En dar kapta uzun ad kendi yerini genişletir, öbürleri biraz daralır.
+    [1, 220, 7],
+    [1, 312, 7],
+    // Yazı iki katına çıkınca yedisi sığmaz: dört gün, üç gün.
+    [2, 312, 4],
+    [2, 252, 4],
+  ])('gün adına yer kalır: %s kat yazı, %s px kap, satırda %s gün', async (fontScale, width, inRow) => {
     jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 360, height: 800, scale: 3, fontScale });
-    const { getByLabelText, getAllByRole } = await render(<VisitedDays days={[today]} today={today} />);
-    await fireEvent(getByLabelText('This week'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 312, height: 80 } } });
-    // En uzun kısa ad ("Wed") 15 px yazıda 28 px ister.
-    for (const day of getAllByRole('listitem')) expect(StyleSheet.flatten(day.props.style).width).toBeGreaterThanOrEqual(28 * fontScale);
+    const { container, getByLabelText, getAllByRole } = await render(<VisitedDays days={[today]} today={today} />);
+    await fireEvent(getByLabelText('This week'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 80 } } });
+    const names = Object.entries({ Mon: 28.8, Tue: 24, Wed: 29.9, Thu: 24.7, Fri: 17.8, Sat: 21.5, Sun: 25.2 });
+    for (const [name, own] of names) await measureWord(container, name, own * fontScale);
+    const days = getAllByRole('listitem').map((day) => (StyleSheet.flatten(day.props.style) as { width: number }).width);
+    for (const [index, day] of days.entries()) expect(day).toBeGreaterThanOrEqual(names[index]![1] * fontScale);
+    const { gap } = StyleSheet.flatten(getByLabelText('This week').props.style) as { gap: number };
+    const taken = (count: number) => days.slice(0, count).reduce((sum, day) => sum + day, (count - 1) * gap);
+    expect(taken(inRow)).toBeLessThanOrEqual(width);
+    if (inRow < 7) expect(taken(inRow + 1)).toBeGreaterThan(width);
+    // Alt satırdaki gün, üstündekiyle aynı sütunda durur.
+    for (const [index, day] of days.entries()) if (index >= inRow) expect(day).toBe(days[index - inRow]);
     jest.restoreAllMocks();
   });
 });

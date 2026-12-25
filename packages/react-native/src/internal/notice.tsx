@@ -13,9 +13,10 @@ import { InkContext } from './ink.ts';
 import { BesideLine } from './line-box.tsx';
 import { useLitTokens } from './lit.tsx';
 import { useMoves } from './moving.tsx';
+import { useTight } from './room.tsx';
 import { fromTokens } from './styles.ts';
 import { useTextScale } from './text-scale.ts';
-import { useTight, useWordWidth, wordOrBelow } from './word-width.ts';
+import { useWordWidth, wordOrBelow } from './word-width.ts';
 
 export type NoticeTone = MessageTone | 'neutral';
 
@@ -65,7 +66,7 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
   // En uzun kelime ikonun yanına sığmıyorsa yazı ikonun altına iner. İçeriği kadar geniş olan satır bunu ancak yerini bulunca bilir.
   const word = useWordWidth();
   const least = Math.max(word(title, token.type.title), ...parts.map((part) => word(part, token.type.text)));
-  const { tight, onLayout } = useTight(least);
+  const { tight, probe } = useTight(least);
   const wraps = icon !== undefined && (!hug || tight);
   return (
     <TokensContext value={inner}>
@@ -82,10 +83,8 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
                   </Animated.View>
                 </BesideLine>
               )}
-              <View
-                onLayout={hug ? onLayout : undefined}
-                style={[wraps ? wordOrBelow(least) : grow, { gap: token.textGap, maxWidth: t.measure }]}
-              >
+              <View style={[wraps ? wordOrBelow(least) : grow, { gap: token.textGap, maxWidth: t.measure }]}>
+                {hug && probe}
                 <Text aria-label={tone === 'neutral' ? undefined : `${messages[tone]}: ${title}`} style={[token.type.title, { color: ink }]}>
                   {title}
                 </Text>

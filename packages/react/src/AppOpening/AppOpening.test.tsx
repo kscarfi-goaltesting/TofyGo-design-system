@@ -36,13 +36,14 @@ describe('AppOpening', () => {
   });
 
   it('dokununca ve her tuşta son kareye geçer', async () => {
-    for (const act of [(root: Element) => userEvent.click(root), () => userEvent.keyboard('a')]) {
+    // Olay doğrudan gönderilir: yavaş makinede farenin yolu açılıştan uzun sürebilir, o zaman açılış zaten kendisi biter.
+    const touch = (root: Element) => root.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch', isPrimary: true }));
+    for (const act of [touch, () => document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', bubbles: true }))]) {
       const onFinish = vi.fn();
       const { container, unmount } = await render(<AppOpening onFinish={onFinish} />);
-      const started = performance.now();
-      await act(container.querySelector('.ds-app-opening')!);
-      expect(onFinish).toHaveBeenCalledTimes(1);
-      expect(performance.now() - started).toBeLessThan(timing.launch);
+      expect(onFinish).not.toHaveBeenCalled();
+      act(container.querySelector('.ds-app-opening')!);
+      await expect.poll(() => onFinish.mock.calls.length, { timeout: timing.launch / 2 }).toBe(1);
       expect(container.querySelector('.ds-app-opening__letter')!.getAnimations()).toHaveLength(0);
       await unmount();
     }

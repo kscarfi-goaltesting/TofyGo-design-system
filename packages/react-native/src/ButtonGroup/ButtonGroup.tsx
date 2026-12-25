@@ -8,7 +8,7 @@ import { useTokens } from '../AppProvider/context.ts';
 import { RowContext, useRowItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { JointContext } from '../internal/press.tsx';
-import { PROBE, useNaturalWidths, useRoom } from '../internal/room.tsx';
+import { PROBE, shareOf, useNaturalWidths, useRoom } from '../internal/room.tsx';
 
 export interface ButtonGroupProps extends CoreButtonGroupProps, NativeProps {}
 
@@ -45,14 +45,6 @@ function faceOf(value: unknown): string {
   if (Array.isArray(value)) return value.map(faceOf).join('');
   if (isValidElement<object>(value)) return faceOf(Object.values(value.props));
   return value && typeof value === 'object' ? '+' : '';
-}
-
-/** Eşit pay: ihtiyacı paydan büyük olan kendi enini alır, kalanı öbürleri bölüşür. */
-function shareOf(needs: readonly number[], room: number): number {
-  const share = room / needs.length;
-  const small = needs.filter((need) => need <= share);
-  if (small.length === needs.length || small.length === 0) return share;
-  return shareOf(small, needs.reduce((left, need) => (need > share ? left - need : left), room));
 }
 
 export function ButtonGroup({ label, children, layout = 'joined', size: own, orientation = 'horizontal', fullWidth = false, shape: ownShape, testID, style, ref }: ButtonGroupProps) {

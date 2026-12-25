@@ -58,6 +58,29 @@ describe('VisitedDays', () => {
     expect(new Set([...week.children].map((day) => Math.round(day.getBoundingClientRect().width))).size).toBe(1);
   });
 
+  // En dar kapta uzun ad kendi yerini genişletir. Yazı iki katına çıkınca yedisi sığmaz: dört gün, üç gün.
+  it.each([
+    ['100%', 220, [7]],
+    ['200%', 312, [4, 3]],
+  ])('gün adı hiçbir yazı boyunda komşusuna değmez: %s yazı, %s px kap', async (fontSize, inlineSize, rows) => {
+    document.documentElement.style.fontSize = fontSize;
+    try {
+      const { container } = await render(
+        <div style={{ inlineSize }}>
+          <VisitedDays days={[today]} today={today} />
+        </div>,
+      );
+      const days = [...container.querySelectorAll('li')].map((day) => day.getBoundingClientRect());
+      const tops = [...new Set(days.map(({ top }) => Math.round(top)))];
+      expect(tops.map((top) => days.filter((day) => Math.round(day.top) === top).length)).toEqual(rows);
+      expect(Math.max(...days.map(({ right }) => right))).toBeLessThanOrEqual(container.querySelector('ol')!.getBoundingClientRect().right + 0.1);
+      const names = [...container.querySelectorAll('.ds-visited-days__name')].map((name) => name.getBoundingClientRect());
+      for (const [index, name] of names.entries()) expect(name.width).toBeLessThanOrEqual(days[index]!.width + 0.1);
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
   it('kesik halka yalnızca daha gelinmemiş bugündedir, yüksek karşıtlıkta da', async () => {
     const rings = (container: Element) => [...container.querySelectorAll('.ds-visited-days__spot')].map((spot) => getComputedStyle(spot).borderTopStyle === 'dashed');
     const { container } = await render(<VisitedDays days={['2026-12-21']} today={today} />);

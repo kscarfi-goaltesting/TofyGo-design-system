@@ -166,7 +166,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Hafta** | Pazartesiden pazara yedi gün. Yeni haftada izler baştan başlar, toplam kalır. |
 | **Toplam verilmezse** | `days` içindeki farklı günler sayılır. |
-| **Dar kap** | Yedi yer birlikte daralır. Yalnızca çok büyük yazıda gün adları sığmaz ve hafta iki satıra iner. |
+| **Dar kap** | Yedi yer birlikte daralır, adlar birbirine değmez. Çok büyük yazıda hafta iki satıra iner: dört gün, üç gün. |
 | **Boş hâl** | Hiç gün yokken “Ready for day one.” yazar. |
 | **Uzun metin** | Toplam cümlesi alt satıra iner. Gün adları birkaç harftir, bölünmez. |
 | **Hata hâli** | Yoktur: gelinmeyen gün boş kalır, eksik diye işaretlenmez. Seri ve ceza yoktur. |
@@ -325,7 +325,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>VisitedDays okur: 12 bileşen token'ı</summary>
+<summary>VisitedDays okur: 11 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -334,7 +334,6 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `visited-days.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `visited-days.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `visited-days.gap` | 4 px | `inner.xs` |
-| `visited-days.least` | 28 px | `ref.size.28` |
 | `visited-days.spot.md` | 40 px | `ref.size.40` |
 | `visited-days.spot.lg` | 56 px | `ref.size.56` |
 | `visited-days.sway.md` | 4 px | `ref.size.4` |

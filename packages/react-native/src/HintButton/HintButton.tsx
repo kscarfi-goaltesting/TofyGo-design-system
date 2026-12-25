@@ -13,8 +13,9 @@ import { useAnnounce } from '../internal/announce.ts';
 import { RowContext, useRowItem } from '../internal/container.tsx';
 import { animate, fade, fadeOut } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { useTight } from '../internal/room.tsx';
 import { RevealContext } from '../internal/screen.ts';
-import { useTight, useWordWidth, wordOrBelow } from '../internal/word-width.ts';
+import { useWordWidth, wordOrBelow } from '../internal/word-width.ts';
 
 export interface HintButtonProps extends CoreHintButtonProps, NativeProps {}
 
@@ -30,7 +31,7 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
   const closing = phase === 'closing';
   const { type, paddingInline } = t.speechBubble;
   const least = useWordWidth()(hint, type[size]) + 2 * paddingInline[size];
-  const { tight, onLayout } = useTight(least);
+  const { tight, probe } = useTight(least);
   const reveal = use(RevealContext);
   const bubble = useRef<HostInstance>(null);
   // Çubuktaki "Show a hint" ipucunu açık getirir: gelir gelmez de söylenir.
@@ -45,7 +46,8 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
           {/* İpucunun sesi çalar, karakter susar. */}
           <PlayerContext value={null}>{trim && <CharacterStage motion="think" alt="" style={{ marginTop: -side * trim.top, marginBottom: -side * trim.bottom, marginLeft: -side * trim.start, marginRight: t.hintButton.beside - side * trim.end, flexShrink: 0 }} />}</PlayerContext>
           {/* Uzun kelime karakterin yanına sığmıyorsa balon altına iner. */}
-          <View onLayout={onLayout} style={tight ? wordOrBelow(least) : styles.bubble}>
+          <View style={tight ? wordOrBelow(least) : styles.bubble}>
+            {probe}
             <RowContext value={false}>
               <SpeechBubble size={size} lang="en">
                 {hint}

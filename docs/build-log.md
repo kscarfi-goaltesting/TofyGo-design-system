@@ -4,6 +4,14 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25 Aralık)
 
+**Safari'de bütün testler tek satır yüzünden düştü.** Testler, çizmeden önce markanın fontlarını yüklüyor. Yedek font yalnızca bilgisayarda varsa yüklenir, Safari'de yoktu ve bekleyen satır hepsini durdurdu. Kural: olmayabilen bir şey, hepsi birden beklenenlerin arasına konmaz.
+
+**Test tam sınırdaki sayıyı seçmişti.** Üç test burada geçti, GitHub'da öbür markalarda düştü. Aynı font orada 1 ile 2 piksel farklı ölçülüyor, kap da tam o kadar yer bırakıyordu. Kural: test sınırın iki yanında, uzağında durur ya da yazının enini kendisi ölçer.
+
+**Ses adları değişti, kurulum denemesi eskisini aradı.** Paketteki dosyalara yeni ad verince yalnızca kodu taradım. Denemenin içinde elle yazılmış bir dosya yolu kalmıştı. Kural: ad değişince betiklerin içindeki yollar da aranır.
+
+**İki ölçü aynı anda gelir sanmıştım.** Telefon önizlemesinde dizinin yeni eni, butonun ölçüsünden 11 ms sonra geliyor. Arada yapılan çizim dar ölçüyü eski geniş ekrana yazdı ve buton bir daha ölçülmedi. Yalnızca yük altında, beş denemede bir çıkıyordu. Denetçinin adımlarını aynı sırayla yineleyip her ölçümü yazdırınca göründü. Kural: ara sıra çıkan kusur "geçici" sayılmaz, sırası yakalanana kadar yinelenir.
+
 **Tek başına Button büyümüştü, ben toplama bakıyordum.** Marka paketi ayrılınca logonun yolu, modülün başında çalışan bir hesap yüzünden her uygulamaya girdi. Kütüphanenin toplamı sınırın altındaydı, Button'ınki değildi. Kural: boyut değişince bütün sınırlar koşulur, yalnızca şüpheli olan değil.
 
 **Yazı tipi inmeden ölçen testler yavaş makinede düştü.** Aynı üç test burada geçiyor, GitHub'da düşüyordu. Yazı önce yedek fontla çiziliyor, ölçü ondan alınıyordu. Artık test ekranı markanın fontları inince çizer.

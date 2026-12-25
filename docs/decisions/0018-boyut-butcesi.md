@@ -43,7 +43,7 @@ Eski kuralların büyümesi dört yerden geliyor: geniş ekran düzeni, %200 yaz
 
 | Denenen | Sonuç |
 |---|---|
-| CSS'in hiç okumadığı 10 token'ı çıkarmak | Uygulandı. Kazanç gzip'te 0,05 KB'ın altında |
+| CSS'in hiç okumadığı 8 token'ı çıkarmak | Uygulandı. Kazanç 54 bayt |
 | Token'ı kullanan kuralın yanına taşımak | 1,2 KB büyüttü |
 | Dosyaları en iyi sıkışan sıraya koymak | En çok 0,8 KB. Kuralların basamağını bozabilir, alınmadı |
 | Yüksek karşıtlık kurallarını tek yerde toplamak | 28 bayt |
@@ -53,4 +53,4 @@ Bu yüzden pay 0,01 KB arttı. Dosya bir kez iner ve önbellekte kalır.
 
 **Çocuğun cihazına inen sınırlar değişmedi:** Button 6 KB, tek ikon 1 KB, soru ekranı 55 KB, karakterin oynatıcısı 50 KB, marka başına token CSS'i 15 KB, fontlar 55 KB. Kütüphanenin tamamını hiçbir uygulama indirmez, kullanılmayan bileşen pakete girmez.
 
-**Kitabın görselleri de aynı kurala uyar.** 120 bileşende hepsinin sınırı 24 MB'tı, yani bileşen başına 200 KB. Pay aynı kaldı (`apps/kitap/src/gorsel-siniri.ts`). Küçültme önce denendi: görseller zaten 48 renkli paletle yazılıyor. Rastgele 160 görselde öbür sıkıştırma ayarları yalnızca %0,5 kazandırdı. Bir sayfa yalnızca kendi görsellerini indirir.
+**Kitabın görselleri de aynı kurala uyar.** 120 bileşende hepsinin sınırı 24 MB'tı, yani bileşen başına 200 KB. Pay aynı kaldı (`apps/kitap/src/gorsel-siniri.ts`). Küçültme önce denendi: görseller zaten 48 renkli paletle yazılıyor. Rastgele 160 görselde öbür sıkıştırma ayarları yalnızca %0,5 kazandırdı. Rengi komşusuna çok yakın piksel komşusunun rengini alınca 28,6 MB 27,3 MB'a indi. Bir sayfa yalnızca kendi görsellerini indirir.

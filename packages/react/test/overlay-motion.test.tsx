@@ -84,13 +84,18 @@ const go = () => motionsOf(layerOf()!).forEach((motion) => motion.play());
 const escape = () => document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
 
 function expectSame(now: ReturnType<typeof lookOf>, then: ReturnType<typeof lookOf>) {
-  expect(now.opacity).toBeCloseTo(then.opacity, 1);
+  const motions = motionsOf(layerOf()!).map((motion) => `${(motion as CSSTransition).transitionProperty} ${motion.playState} ${motion.currentTime}/${motion.effect!.getComputedTiming().endTime} ${JSON.stringify((motion.effect as KeyframeEffect).getKeyframes().map(({ opacity, transform }) => opacity ?? transform))}`);
+  expect(now.opacity, `${layerOf()!.dataset.form ?? ''} ${window.innerWidth} ${motions.join('; ')}`).toBeCloseTo(then.opacity, 1);
   expect(now.scale).toBeCloseTo(then.scale, 2);
   expect(Math.abs(now.down - then.down)).toBeLessThan(2);
 }
 
 describe('açılan katman', () => {
-  beforeAll(() => page.viewport(1000, 800));
+  beforeAll(async () => {
+    await page.viewport(1000, 800);
+    // Firefox'ta ekran sözden sonra büyüyebilir: o anda açık olan pencere biçim değiştirir, hareketi baştan başlar.
+    while (window.innerWidth !== 1000) await new Promise(requestAnimationFrame);
+  });
   afterAll(() => page.viewport(390, 800));
 
   for (const { name, ui, trigger = 'button', returnsTo = trigger } of layers) {

@@ -45,9 +45,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ### Kullanın
 
 - Karşılamada, boş ekranda, ipucunda ve gün sonunda.
-- Cevaptan sonra, FeedbackBar içinde kendiliğinden.
-- Görev ve şehir kutlamasında, Celebration içinde kendiliğinden.
-- Tam ekran anlarda bir pozla: elinde pasaport, valiz ya da harita.
+- Cevapta ve kutlamada: FeedbackBar ile Celebration onu kendisi getirir.
+- Tam ekran anda bir pozla: elinde valiz ya da harita.
 
 {% endcolumn %}
 

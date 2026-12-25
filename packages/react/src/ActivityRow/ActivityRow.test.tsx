@@ -45,7 +45,7 @@ describe('ActivityRow', () => {
     await expect.element(screen.getByRole('link', { name: /Reading in Istanbul/ })).toHaveAttribute('href', '#reading');
   });
 
-  it.each(listItemSizes.flatMap((size) => [318, 460].map((width) => [size, width] as const)))('%s boyunda %i px kapta başlık bölünmez: sonuç ya yanındadır ya altında', async (size, width) => {
+  it.each(listItemSizes.flatMap((size) => [260, 318, 460].map((width) => [size, width] as const)))('%s boyunda %i px kapta başlık bölünmez: sonuç ya yanındadır ya altında', async (size, width) => {
     const screen = await render(
       <div style={{ width, padding: 12 }}>
         <ActivityRow size={size} title="Listening in London" time="Today, 17:40, in the car on the way home" result="8 of 10 words" icon={ListeningIcon} onPress={() => {}} />
@@ -54,8 +54,10 @@ describe('ActivityRow', () => {
     );
     const at = (part: string) => screen.container.querySelector(`.ds-list-item__${part}`)!.getBoundingClientRect();
     expect(at('title').height).toBeLessThan(2 * parseFloat(getComputedStyle(screen.container.querySelector('.ds-list-item__title')!).fontSize));
-    if (width === 318) expect(at('trailing').top).toBeGreaterThanOrEqual(at('description').bottom);
-    else expect(at('trailing').left).toBeGreaterThan(at('title').right);
+    const below = at('trailing').top >= at('description').bottom;
+    const beside = at('trailing').left > at('title').right;
+    // Aradaki ende hangisi olacağını markanın fontu belirler, ikisinin arası bir yer olmaz.
+    expect([below, beside]).toEqual(width === 260 ? [true, false] : width === 460 ? [false, true] : [below, !below]);
   });
 
   it('uzun sonuç dar kapta yazının altına iner, taşmaz', async () => {

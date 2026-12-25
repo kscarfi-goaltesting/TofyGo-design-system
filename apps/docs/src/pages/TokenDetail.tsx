@@ -80,7 +80,7 @@ export function TokenDetail({ token, table, title }: { token: TokenMeta; table: 
         <TokenValue token={token} />
         {token.description && <p>{plainCode(token.description)}</p>}
         {token.css && (
-          <CopyTile text={`var(${token.css})`} label={branded(token.css)} className="doc-token-detail__copy">
+          <CopyTile text={`var(${token.css})`} label={branded(`var(${token.css})`)} className="doc-token-detail__copy">
             <code>{branded(`var(${token.css})`)}</code>
           </CopyTile>
         )}

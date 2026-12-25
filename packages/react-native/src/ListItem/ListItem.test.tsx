@@ -3,6 +3,7 @@ import { listItemSizes } from '@ds/core';
 import { ListenIcon } from '@ds/icons';
 import { Dimensions, StyleSheet, View, type ViewStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { giveRoom } from '../../test/room.ts';
 import { Timestamp } from '../Timestamp/Timestamp.tsx';
 import { List, ListItem } from './ListItem.tsx';
 
@@ -95,7 +96,7 @@ describe('ListItem', () => {
     const styleOf = (host: Host) => StyleSheet.flatten(host.props.style) as ViewStyle;
     const main = () => getByRole('button').children.at(-1) as Host;
     // Yerleşmemiş satırın eni sıfırdır, dar sayılmaz.
-    for (const width of [0, 280]) await fireEvent(main(), 'layout', { nativeEvent: { layout: { width } } });
+    for (const width of [0, 280]) await giveRoom(main(), width);
     if (fontScale === 1) return expect(styleOf(getByRole('button')).flexWrap).toBeUndefined();
     expect(styleOf(getByRole('button')).flexWrap).toBe('wrap');
     // Yoga'nın karşılaştırdığı en, kelimenin ve okun enidir; satırdan geniş olamaz.

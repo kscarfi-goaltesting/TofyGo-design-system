@@ -24,7 +24,7 @@ export default {
   behavior: [
     { topic: 'Hafta', text: 'Pazartesiden pazara yedi gün. Yeni haftada izler baştan başlar, toplam kalır.' },
     { topic: 'Toplam verilmezse', text: '`days` içindeki farklı günler sayılır.' },
-    { topic: 'Dar kap', text: 'Yedi yer birlikte daralır. Yalnızca çok büyük yazıda gün adları sığmaz ve hafta iki satıra iner.' },
+    { topic: 'Dar kap', text: 'Yedi yer birlikte daralır, adlar birbirine değmez. Çok büyük yazıda hafta iki satıra iner: dört gün, üç gün.' },
     { topic: 'Boş hâl', text: 'Hiç gün yokken “Ready for day one.” yazar.' },
     { topic: 'Uzun metin', text: 'Toplam cümlesi alt satıra iner. Gün adları birkaç harftir, bölünmez.' },
     { topic: 'Hata hâli', text: 'Yoktur: gelinmeyen gün boş kalır, eksik diye işaretlenmez. Seri ve ceza yoktur.' },

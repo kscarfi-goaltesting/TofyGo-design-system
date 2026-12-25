@@ -12,9 +12,10 @@ import { ListContext } from '../internal/list.ts';
 import { Mark } from '../internal/Mark.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox, pressedState } from '../internal/press.tsx';
+import { useTight } from '../internal/room.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
 import { fromTokens } from '../internal/styles.ts';
-import { useTight, useWordWidth } from '../internal/word-width.ts';
+import { useWordWidth } from '../internal/word-width.ts';
 
 export interface ListProps extends CoreListProps, NativeProps {}
 export interface ListItemProps extends CoreListItemProps, NativeProps {}
@@ -61,7 +62,7 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
   const word = useWordWidth();
   const end = selectable || leads ? token.gap[key] + t.size.icon.sm - (leads ? token.arrowPull : 0) : 0;
   const least = Math.max(word(title, token.title[key]), word(description, token.description[key]), word(trailing, token.trailing)) + end;
-  const { tight, onLayout } = useTight(least);
+  const { tight, probe } = useTight(least);
 
   const box = [
     styles.row,
@@ -86,7 +87,8 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
           <View style={[styles.center, { minWidth: token.tile[key] }, !leading && { height: token.tile[key], borderRadius: token.tileRadius, backgroundColor: size === 'sm' ? 'transparent' : token.fill.tile }]}>{leading ? <RowContext value="aligned">{leading}</RowContext> : <Icon icon={icon!} />}</View>
         )}
         {/* En uzun kelime ikonun yanına sığmıyorsa yazı ikonun altına iner; işaret ve ok yazının yanında kalır. */}
-        <View onLayout={onLayout} style={[styles.main, { gap: token.gap[key] }, tight && [styles.whole, { width: least }]]}>
+        <View style={[styles.main, { gap: token.gap[key] }, tight && [styles.whole, { width: least }]]}>
+          {(leading || icon) && probe}
           {/* Başlık tek satırda kalırsa sondaki bilgi yanında durur, kalmazsa altına iner. Kural her boyda aynıdır; ok satırın sonunda kalır. */}
           <View style={[styles.body, { columnGap: token.gap[key], rowGap: token.wrapGap }]}>
             <View style={[styles.text, description ? { minWidth: token.textBasis } : undefined]}>

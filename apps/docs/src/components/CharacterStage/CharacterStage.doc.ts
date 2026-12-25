@@ -2,7 +2,7 @@ import type { ComponentDoc } from '../../doc.ts';
 
 export default {
   summary: 'Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.',
-  when: ['Karşılamada, boş ekranda, ipucunda ve gün sonunda.', 'Cevaptan sonra, FeedbackBar içinde kendiliğinden.', 'Görev ve şehir kutlamasında, Celebration içinde kendiliğinden.', 'Tam ekran anlarda bir pozla: elinde pasaport, valiz ya da harita.'],
+  when: ['Karşılamada, boş ekranda, ipucunda ve gün sonunda.', 'Cevapta ve kutlamada: FeedbackBar ile Celebration onu kendisi getirir.', 'Tam ekran anda bir pozla: elinde valiz ya da harita.'],
   whenNot: [
     { text: 'Bir şey bekleniyorsa', use: 'Spinner' },
     { text: 'Bağlantı koptuysa: haritalı Tofy onun içindedir', use: 'OfflineState' },

@@ -290,6 +290,12 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
     if (outside) token.attrSet('data-disari', '');
     return self.renderToken(tokens, index, options);
   };
+  // Uzun bileşen adı dar ekranda büyük harfinden bölünür: "KeyboardAwareForm" iki kelimedir.
+  const words = md.renderer.rules.text!;
+  md.renderer.rules.text = (tokens, index, options, env, self) => {
+    const text = words(tokens, index, options, env, self);
+    return tokens[index - 1]?.type === 'link_open' ? text.replace(/(?<=[a-z])(?=[A-Z])/g, '<wbr>') : text;
+  };
   md.renderer.rules.code_inline = (tokens, index) => {
     const { content } = tokens[index]!;
     // Renk değeri yanında kendi kutusuyla durur. Değer token listesinden gelir.

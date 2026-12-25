@@ -631,6 +631,7 @@ h3 {
 
 :is(.govde, .not, .cift) :is(ul, ol):not([class]) {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* Uzun bileşen adı maddeyi sayfadan geniş yapmaz. */
   gap: var(--ds-space-xs);
   padding-inline-start: 1.4em; /* token-dışı: yazının boyuyla büyür */
 }

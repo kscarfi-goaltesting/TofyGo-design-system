@@ -152,5 +152,11 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 135 | `LoadingState`, iki platform | Yatay telefonda açıklama iki satıra inince buton ekranın 12 px altında kalıyordu | `loading-state--long`, 667×375, Pırpır markası | düzeltildi, `internal/state-screen.test.tsx` |
 | 136 | `@ds/brand` | Tek bir `Button` kullanan uygulama markanın kelime logosunu da indiriyordu: 6,8 KB, sınır 6 | `pnpm size` | düzeltildi, 5,4 KB |
 | 137 | Kitabın görselleri | Toplam 28,6 MB'a çıkmıştı, sınır 28 | `node apps/kitap/src/gorseller.ts` | düzeltildi, 27,3 MB; gözle fark yok |
+| 138 | `HintButton`, `ListItem`, `Alert`, `Toast`, native | Ekran daralırken yazı da büyüyünce kelime ortadan bölünmüş kalıyordu | `hint-button--large`, 390 px'ten 360 px'e, yazı %200; on geçişin ikisi | düzeltildi, `internal/word-width.test.tsx`; on geçişin onu temiz |
+| 139 | `Timeline` native, `FilterBar` web | 47 harflik tek kelime 320 px'te satırdan taşıyordu | `node scripts/acceptance.ts --only uzun` | düzeltildi, aynı deneme 588 örnekte temiz |
+| 140 | Kitap | %200 yazıda bileşen adı listeyi 409 px'e genişletiyordu, ekran 390 px | `/bilesenler/form/`, 390 px, yazı %200 | düzeltildi, `apps/kitap/src/denetim.ts` |
+| 141 | `VisitedDays`, iki platform | Yazı %200 olunca telefonda "Mon" ve "Wed" kesiliyordu. Gün için ayrılan 28 px üç markada da dardı: en geniş ad 32 ile 33 px | `visited-days--default`, 360 px, yazı %200, Kerte ve Pırpır | düzeltildi, ad ölçülür; iki platformda `VisitedDays.test.tsx` |
+| 142 | `ButtonGroup`, `RadioGroup`, `CheckboxGroup`, native | Ekran değişirken alınan dar ölçü geniş ekranda da geçerli sayılıyordu; üç buton 1280 px'te 27 px taştı | `button-group--narrow`, 390 px'ten 1280 px'e, yazı %200 | düzeltildi, `internal/natural-widths.test.tsx` |
+| 143 | `CopyButton` örneği | Belgedeki "Copied" örneği kendi butonuna her saniye yeniden basıyordu: söz sönüp beliriyor, ekran okuyucuya her saniye okunuyordu | `copy-button--done` | düzeltildi, örnek bir kez basar |
 
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.

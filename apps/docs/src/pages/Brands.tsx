@@ -75,7 +75,7 @@ export function BrandsPage() {
     <Page
       hero={
         <Hero compact tone="calm" group="Temeller" title="Markalar">
-          <p>Bileşen kodu tektir. Marka klasörü değişince renk, yazı, köşe, maskot, ses ve titreşim değişir. Bir ekran seçin, üçünü de deneyin.</p>
+          <p>Bileşen kodu tektir. Marka klasörü değişince renk, yazı, köşe, maskot, ses ve titreşim değişir. Elma gibi örnek resimler uygulamanın içeriğidir, üçünde de aynıdır. Bir ekran seçin, üçünü de deneyin.</p>
         </Hero>
       }
     >

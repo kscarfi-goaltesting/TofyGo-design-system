@@ -60,8 +60,10 @@
 }
 
 .ds-filter-bar__result {
+  min-inline-size: 0;
   color: var(--ds-text-default);
   font: var(--ds-filter-bar-type);
+  overflow-wrap: anywhere;
 }
 
 .ds-filter-bar__clear {

@@ -22,8 +22,8 @@ async function takeKeyboard() {
 }
 
 let fonts: Promise<unknown> | undefined;
-/** Markanın yazı tipleri ilk çizimden önce iner: yavaş makinede ölçüler yedek yazı tipiyle alınmaz. */
-const loadFonts = () => (fonts ??= Promise.all([...document.fonts].map((face) => face.load())));
+/** Markanın yazı tipleri ilk çizimden önce iner: yavaş makinede ölçüler yedek yazı tipiyle alınmaz. Ölçüsü ayarlı yedek (`local`) her makinede bulunmaz, WebKit onu yükleyemeyince söz bozulur. */
+const loadFonts = () => (fonts ??= Promise.allSettled([...document.fonts].map((face) => face.load())));
 
 /** Bileşeni sağlayıcının içinde çizer. İstenen anlar `play` içinde toplanır; hiçbiri çalmaz, süre 0 döner. Yarıda kesilen an `stop` ister. */
 export async function render(ui: ReactNode, provider: Omit<AppProviderProps, 'children'> = {}) {

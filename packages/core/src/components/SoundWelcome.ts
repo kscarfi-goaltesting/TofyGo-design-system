@@ -11,7 +11,10 @@ export type SoundWelcomeSize = (typeof soundWelcomeSizes)[number];
 export interface SoundWelcomeProps extends CommonProps {
   /** Seçimden sonra çalışır. Açıldıysa `true`. */
   onDone: (on: boolean) => void;
-  /** Yer. `full` bütün ekranı kaplar, `md` başka bir ekranın içinde kart olarak durur. Verilmezse `full`. */
+  /**
+   * Yer. `full` bütün ekranı kaplar, `md` başka bir ekranın içinde kart olarak durur.
+   * @default 'full'
+   */
   size?: SoundWelcomeSize | undefined;
   /** Ayarları tutan yer. Verilmezse `AppProvider`'ın oynatıcısındaki kullanılır. */
   store?: SoundSettingsStore | undefined;

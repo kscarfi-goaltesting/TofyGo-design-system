@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text as NativeText, View, type ViewStyle } from 'react-native';
 import Animated, { Easing, LinearTransition } from 'react-native-reanimated';
-import { AlertTexts, isInstant, letterWidth, longestWord, timelineDays, TimelineTexts, TimestampTexts, timeText, timeWords, useLocale, useMessages, type MessageTone, type TimelineEntry, type TimelineProps as CoreTimelineProps } from '@ds/core';
+import { AlertTexts, isInstant, timelineDays, TimelineTexts, TimestampTexts, timeText, timeWords, useLocale, useMessages, type MessageTone, type TimelineEntry, type TimelineProps as CoreTimelineProps } from '@ds/core';
 import { CheckCircleIcon, InfoIcon, NotYetIcon, WarningIcon, type IconData } from '@ds/icons';
 import type { Tokens } from '@ds/tokens/native';
 import { useTokens } from '../AppProvider/context.ts';
@@ -17,6 +17,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 import { useReaderNow } from '../internal/reader-now.ts';
 import { fromTokens } from '../internal/styles.ts';
 import { useTextScale } from '../internal/text-scale.ts';
+import { useWordWidth, wordOrBelow } from '../internal/word-width.ts';
 
 export interface TimelineProps extends CoreTimelineProps, NativeProps {}
 
@@ -53,6 +54,7 @@ export function Timeline({ label, entries, empty, size = 'md', testID, style, re
   const { reached, width, onLayout } = useContainer();
   const title = token.title[size];
   const grown = useTextScale(title.lineHeight);
+  const word = useWordWidth();
   // Açılışta duran olaylar kıpırdamaz, yalnızca gözün önünde gelen olay oynar.
   const [known] = useState(() => new Set(entries.map(({ id }) => id)));
   useAdultOnly('danger', entries.some(({ tone }) => tone === 'danger'));
@@ -99,7 +101,7 @@ export function Timeline({ label, entries, empty, size = 'md', testID, style, re
         <View style={[styles.rest, body, { paddingBottom: last ? 0 : token.gap[size] }]}>
           {/* Saat başlığın karşısındadır, saatler bir sütun olur. Başlığın en uzun kelimesi sığmazsa altına iner. */}
           <View style={[styles.head, { columnGap: t.space.sm, rowGap: t.inner.xs }]}>
-            <NativeText style={[title, styles.name, { color: t.text.default, minWidth: longestWord(name) * letterWidth * title.fontSize * grown }]}>{name}</NativeText>
+            <NativeText style={[title, styles.name, wordOrBelow(word(name, title)), { color: t.text.default }]}>{name}</NativeText>
             {time}
           </View>
           {description && (
@@ -145,7 +147,7 @@ const styles = StyleSheet.create({
   rest: { flex: 1 },
   cushion: { alignItems: 'center', justifyContent: 'center' },
   head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline' },
-  name: { flex: 1, maxWidth: '100%' },
+  name: { maxWidth: '100%' },
   time: { fontVariant: ['tabular-nums'] },
   under: { flexBasis: '100%' },
 });

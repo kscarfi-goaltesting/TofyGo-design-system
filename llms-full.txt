@@ -16933,7 +16933,7 @@ Also takes: testID, className, id, ref, style.
 
 - Hafta: Pazartesiden pazara yedi gün. Yeni haftada izler baştan başlar, toplam kalır.
 - Toplam verilmezse: `days` içindeki farklı günler sayılır.
-- Dar kap: Yedi yer birlikte daralır. Yalnızca çok büyük yazıda gün adları sığmaz ve hafta iki satıra iner.
+- Dar kap: Yedi yer birlikte daralır, adlar birbirine değmez. Çok büyük yazıda hafta iki satıra iner: dört gün, üç gün.
 - Boş hâl: Hiç gün yokken “Ready for day one.” yazar.
 - Uzun metin: Toplam cümlesi alt satıra iner. Gün adları birkaç harftir, bölünmez.
 - Hata hâli: Yoktur: gelinmeyen gün boş kalır, eksik diye işaretlenmez. Seri ve ceza yoktur.
@@ -17208,9 +17208,8 @@ Group: Tofy. Platforms: React, React Native. Audience: child, adult. Sizes: sm, 
 ### When to use
 
 - Karşılamada, boş ekranda, ipucunda ve gün sonunda.
-- Cevaptan sonra, FeedbackBar içinde kendiliğinden.
-- Görev ve şehir kutlamasında, Celebration içinde kendiliğinden.
-- Tam ekran anlarda bir pozla: elinde pasaport, valiz ya da harita.
+- Cevapta ve kutlamada: FeedbackBar ile Celebration onu kendisi getirir.
+- Tam ekran anda bir pozla: elinde valiz ya da harita.
 
 ### When not to use
 
@@ -18231,7 +18230,7 @@ Related: SoundSettings, AudioButton, SpeakButton, CharacterStage
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | onDone (required) | `(on: boolean) => void` |  | Seçimden sonra çalışır. Açıldıysa `true`. |
-| size | `'md' \| 'full'` |  | Yer. `full` bütün ekranı kaplar, `md` başka bir ekranın içinde kart olarak durur. Verilmezse `full`. |
+| size | `'md' \| 'full'` | `'full'` | Yer. `full` bütün ekranı kaplar, `md` başka bir ekranın içinde kart olarak durur. |
 | store | `SoundSettingsStore` |  | Ayarları tutan yer. Verilmezse `AppProvider`'ın oynatıcısındaki kullanılır. |
 
 #### SoundSettingsStore

@@ -99,7 +99,8 @@ function check(platform: Platform): string[] {
       const name = /Cannot find name '(\w+)'|No value exists in scope for the shorthand property '(\w+)'/.exec(message)?.slice(1).find(Boolean);
       // Uygulamanın kendi değeri küçük harfle başlar. Büyük harfli ad ya da kanca kütüphanede yoksa kusurdur; `App` uygulamanın köküdür.
       if (name && (name === 'App' || !/^(?:[A-Z]|use[A-Z])/.test(name))) continue;
-      if (/Cannot find module (?:'\.{1,2}\/|or type declarations for side-effect import of '[^']+\.css')/.test(message)) continue;
+      // Uygulamanın kendi dosyaları: `./` ya da `@/`.
+      if (/Cannot find module (?:'(?:\.{1,2}|@)\/|or type declarations for side-effect import of '[^']+\.css')/.test(message)) continue;
       problems.push(`${own[i]!.at} (${source.getLineAndCharacterOfPosition(start).line}. satır) TS${code}: ${message.slice(0, 260)}`);
     }
   }

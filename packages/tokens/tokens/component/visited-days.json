@@ -3,20 +3,12 @@
   "visited-days": {
     "spot": {
       "$type": "dimension",
-      "$description": "Bir günün yeri. Dar kapta yedisi birlikte daralır",
+      "$description": "Bir günün izinin en geniş yeri. Dar kapta yedisi birlikte daralır",
       "md": {
         "$value": "{ref.size.40}"
       },
       "lg": {
         "$value": "{ref.size.56}"
-      }
-    },
-    "least": {
-      "$type": "dimension",
-      "$description": "Bir günün en dar yeri: üç harflik ad buraya sığar",
-      "$value": "{ref.size.28}",
-      "$extensions": {
-        "ds.with-text": true
       }
     },
     "emblem": {
