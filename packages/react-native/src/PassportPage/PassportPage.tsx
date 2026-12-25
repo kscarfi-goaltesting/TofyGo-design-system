@@ -117,13 +117,13 @@ function Stamps({ stamps, newStamp, onPressStamp, size, settled, landing, room }
   );
 }
 
-/** Şehrin adını damganın okunuşu zaten söyler. */
+/** Şehrin adını damganın okunuşu zaten söyler. Sondaki boşluk adı günden ayırır: ikisi tek yazı sayılınca bitişmez. */
 function Name({ type: given, children }: { type: TypeStyle; children: string }) {
   const t = useTokens();
   const { type, onTextLayout } = useWholeWords(children, given);
   return (
     <RNText aria-hidden onTextLayout={onTextLayout} style={[type, styles.text, { color: t.text.default }]}>
-      {children}
+      {`${children} `}
     </RNText>
   );
 }

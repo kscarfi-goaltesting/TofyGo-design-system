@@ -105,8 +105,9 @@
 }
 
 .ds-process-frames__grip :where(.ds-process-frames__text) {
-  /* token-dışı: ölçü yazının kendisidir. Görselin yanına en uzun kelime ya da yedi rakamlık yer sığmazsa cümle altına iner */
+  /* En uzun kelime görselin yanına sığmazsa cümle altına iner, kelime bölünmez. */
   flex: 1 1 min-content;
+  /* token-dışı: ölçü yazının kendisidir, görselin yanında en az yedi rakamlık yer kalır */
   min-inline-size: 7ch;
   padding: 0;
 }

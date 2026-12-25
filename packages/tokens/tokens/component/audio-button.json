@@ -60,8 +60,8 @@
     },
     "message-width": {
       "$type": "number",
-      "$value": 5,
-      "$description": "Butonun altındaki sözün en dar hâli, yazı boyunun katı: söz üç kısa satıra iner. Büyük butonlarda söz butondan geniş olmaz, buton yerinden kaymaz"
+      "$value": 7,
+      "$description": "Butonun altındaki sözün eni, yazı boyunun katı. Söz iki dilde de iki kısa satırdır: buton yeniden dokunacak parmağın altında kalır, yanındaki soru sıkışmaz"
     },
     "message": {
       "$type": "typography",

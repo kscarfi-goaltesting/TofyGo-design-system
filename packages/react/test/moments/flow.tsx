@@ -154,7 +154,7 @@ export async function play(ui: ReactNode, { device, ...provider }: PlayOptions =
     events: recorder.events,
     /** Kuralların okuduğu kayıt. */
     get flow(): Flow {
-      return { asked, events: recorder.events, gates: gates.map((gate) => ({ ...gate, to: Math.min(gate.to, now()) })) };
+      return { asked, events: recorder.events, gates };
     },
     /** Saati verilen ana götürür. Her zamanlayıcıda ve her hareketin sonunda durur. */
     until,

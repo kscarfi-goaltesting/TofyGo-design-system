@@ -103,24 +103,26 @@ describe('AudioButton', () => {
     expect(audio.calls.filter((call) => call.startsWith('create'))).toHaveLength(2);
   });
 
-  it('ses gelmeyince buton yerinden kaymaz: söz altına sarılır', async () => {
+  it.each(['en', 'tr'] as const)('ses gelmeyince söz iki satırdır (%s): buton parmağın altında kalır, yanındaki soru sıkışmaz', async (locale) => {
     const audio = fakeAudio();
     const { container, getByRole } = await render(
       <div style={{ display: 'flex', alignItems: 'center' }}>
         <AudioButton text="cat" source="cat.mp3" />
-        <p>Where is the cat?</p>
+        <p style={{ flex: 1 }}>Where is the cat?</p>
       </div>,
-      { createAudio: audio.createAudio },
+      { createAudio: audio.createAudio, locale },
     );
-    const place = (element: Element) => element.getBoundingClientRect();
-    const [button, question] = [getByRole('button').element(), container.querySelector('p')!];
-    const before = [place(button).left, place(button).top, place(question).left, place(question).width];
+    const question = container.querySelector('p')!;
+    const button = getByRole('button').element();
+    const { left, top, width, height } = button.getBoundingClientRect();
+    const before = question.offsetWidth;
     await getByRole('button').click();
     await audio.send({ type: 'error' });
-    await expect.element(getByRole('status')).toBeVisible();
-    expect([place(button).left, place(button).top, place(question).left, place(question).width]).toEqual(before);
-    const message = place(getByRole('status').element());
-    expect(message.left + message.width / 2).toBeCloseTo(place(button).left + place(button).width / 2, 0);
+    await expect.element(getByRole('status')).toHaveTextContent(/./);
+    const message = getByRole('status').element() as HTMLElement;
+    expect(message.offsetHeight / parseFloat(getComputedStyle(message).lineHeight)).toBe(2);
+    expect(button.contains(document.elementFromPoint(left + width / 4, top + height / 2))).toBe(true);
+    expect(before - question.offsetWidth).toBeLessThan(width / 2);
   });
 
   it('sesi uygulama çalıyorsa haber verir ve o sürede efektleri susturur', async () => {

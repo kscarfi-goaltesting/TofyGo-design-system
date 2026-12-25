@@ -8,7 +8,7 @@ export interface Flow {
   asked: readonly { at: number; moment: MomentName; length: number }[];
   /** Duyulan ve hissedilen anlar. */
   events: readonly RecordedEvent[];
-  /** Kapının tutulduğu aralıklar. */
+  /** Kapının tutulduğu aralıklar. Hâlâ tutuluyorsa `to` sonsuzdur. */
   gates: readonly { by: SoundTurn; from: number; to: number }[];
 }
 
@@ -25,7 +25,10 @@ const phrase = (first: MomentName, second: MomentName) => first.startsWith('skil
 const endOf = ({ at, length, cut }: RecordedEvent) => cut ?? at + length;
 const lastBeatOf = ({ at, sound, haptic }: RecordedEvent) => at + Math.max(0, ...(sound?.beats ?? []), ...(haptic?.beats ?? []));
 
-/** Akışın bozuk yerleri, cümle olarak. Boş liste: aynı anda tek an, kelimede ve kayıtta sessizlik, konuşmada doğru sıra. */
+/**
+ * Akışın bozuk yerleri, cümle olarak. Boş liste: aynı anda tek an, kelimede ve kayıtta sessizlik, konuşmada doğru sıra.
+ * Her kaydın önünde biten bir "sıra sende", ardında hemen gelen bir "kayıt bitti" vardır. Ses de titreşim de kapalıysa sıra aranmaz.
+ */
 export function problemsIn({ asked, events, gates }: Flow): string[] {
   const problems: string[] = [];
   for (const event of events) {
@@ -40,8 +43,12 @@ export function problemsIn({ asked, events, gates }: Flow): string[] {
   }
   for (const { by, from, to } of gates) {
     for (const event of events) if (event.at < to && endOf(event) > from) problems.push(`${by} (${from}-${to}) sürerken ${event.moment} (${event.at}-${endOf(event)}) sürdü`);
-    const turn = events.filter(({ at, moment }) => moment === 'your-turn' && at <= from).at(-1);
-    if (by === 'recording' && turn?.cut === from) problems.push(`your-turn (${turn.at}) bitmeden kayıt (${from}) açıldı`);
+    if (by !== 'recording' || events.length === 0) continue;
+    const before = gates.filter((gate) => gate.by === 'recording' && gate.from < from).at(-1)?.to ?? 0;
+    const turn = events.filter(({ at, moment }) => moment === 'your-turn' && at >= before && at <= from).at(-1);
+    if (!turn) problems.push(`kayıt (${from}) "sıra sende" duyulmadan açıldı`);
+    else if (turn.cut === from) problems.push(`your-turn (${turn.at}) bitmeden kayıt (${from}) açıldı`);
+    if (to !== Infinity && !events.some(({ at, moment }) => moment === 'recorded' && at >= to && at <= to + near)) problems.push(`kayıt (${to}) kapandı, "kayıt bitti" duyulmadı`);
   }
   return problems;
 }

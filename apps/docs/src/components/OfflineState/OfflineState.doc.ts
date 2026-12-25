@@ -26,6 +26,7 @@ export default {
     { topic: 'Denerken', text: '`retrying` verilince buton bekler, ikinci dokunuş sayılmaz. Ekranda başka hiçbir şey yerinden oynamaz.' },
     { topic: 'Bağlantı gelince', text: 'Ekranı uygulama değiştirir. Çocuğun butona basmasını beklemeden içerik açılmalı.' },
     { topic: 'Kitle', text: 'Çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur.' },
+    { topic: 'Çizim', text: 'Web’de sayfa yüklenince, bağlantı varken iner. İnmeden bağlantı kesildiyse yerinde bir ikon durur.' },
     { topic: 'Dar kap', text: 'Kabı doldurur. `full` boyda buton altta, başparmağın yanındadır.' },
     { topic: 'Uzun metin', text: 'Başlık ve açıklama alt satıra iner, alan içeriğiyle uzar.' },
     { topic: 'Boş hâl', text: 'Yoktur: bağlantı varsa bileşen çizilmez. Başlık verilmezse hazır cümlesi yazar.' },

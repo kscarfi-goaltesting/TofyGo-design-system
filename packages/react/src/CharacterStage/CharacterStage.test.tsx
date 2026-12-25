@@ -16,6 +16,9 @@ afterEach(() => {
 
 const later = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/** Çizim ayrı dosyadan iner; yüklü bilgisayarda bu bir saniyeyi aşar. */
+const arrives = { timeout: 5000 };
+
 /** Karakterin o anda görünen çizimleri: duran kare, poz ve hareketin katmanları. */
 const drawings = (container: Element) =>
   [...container.querySelectorAll('.ds-character-stage :is(.ds-character-stage__still, .ds-character-stage__pose, .ds-character-stage__motion) svg')].filter((svg) => svg.checkVisibility({ visibilityProperty: true }));
@@ -24,7 +27,7 @@ const drawings = (container: Element) =>
 async function expectStill(container: Element, motion: CharacterMotion) {
   const wanted = document.createElement('span');
   wanted.innerHTML = await loadCharacterStill(motion);
-  await expect.poll(() => container.querySelector('.ds-character-stage__still')?.innerHTML).toBe(wanted.innerHTML);
+  await expect.poll(() => container.querySelector('.ds-character-stage__still')?.innerHTML, arrives).toBe(wanted.innerHTML);
 }
 
 /** Markanın çiziminde karakter kenardan mı geliyor? */
@@ -35,8 +38,8 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
   it('hareket oynar, sesi tam yerinde ister, bitince haber verir', async () => {
     const onEnd = vi.fn();
     const { container, play } = await render(<CharacterStage motion="stamp" onEnd={onEnd} />);
-    await expect.poll(() => container.querySelector('[data-playing] svg')).not.toBeNull();
-    await expect.poll(() => onEnd.mock.calls, { timeout: 5000 }).toEqual([['stamp']]);
+    await expect.poll(() => container.querySelector('[data-playing] svg'), arrives).not.toBeNull();
+    await expect.poll(() => onEnd.mock.calls, arrives).toEqual([['stamp']]);
     expect(play).toHaveBeenCalledExactlyOnceWith('stamp');
   });
 
@@ -46,13 +49,13 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     await expect.poll(() => onEnd.mock.calls).toEqual([['jump']]);
     expect(container.querySelector('[data-playing]')).toBeNull();
     expect(play).not.toHaveBeenCalled();
-    await expect.poll(() => container.querySelector('.ds-character-stage__still svg')).not.toBeNull();
+    await expect.poll(() => container.querySelector('.ds-character-stage__still svg'), arrives).not.toBeNull();
   });
 
   it('dokunuş hareketi keser, sıradaki iş beklemez', async () => {
     const onEnd = vi.fn();
     const { container } = await render(<CharacterStage motion="high-five" onEnd={onEnd} />);
-    await expect.poll(() => container.querySelector('[data-playing]')).not.toBeNull();
+    await expect.poll(() => container.querySelector('[data-playing]'), arrives).not.toBeNull();
     window.dispatchEvent(new PointerEvent('pointerdown'));
     await expect.poll(() => onEnd.mock.calls, { timeout: 400 }).toEqual([['high-five']]);
   });
@@ -76,9 +79,9 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     const watch = new MutationObserver(() => seen.push(drawings(container).length));
     watch.observe(container, { childList: true, subtree: true, attributeFilter: ['data-playing', 'data-ready'] });
     const name = () => container.querySelector('[data-playing]')?.getAttribute('data-motion-name');
-    await expect.poll(name).toBe('listen');
+    await expect.poll(name, arrives).toBe('listen');
     await update(<CharacterStage motion="hello" />);
-    await expect.poll(name).toBe('hello');
+    await expect.poll(name, arrives).toBe('hello');
     await later(300);
     watch.disconnect();
     expect(Math.max(...seen)).toBe(1);
@@ -88,19 +91,19 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     const onEnd = vi.fn();
     const { container, update } = await render(<CharacterStage motion="stamp" onEnd={onEnd} />);
     const name = () => container.querySelector('.ds-character-stage')!.getAttribute('data-motion-name');
-    await expect.poll(() => onEnd.mock.calls, { timeout: 5000 }).toEqual([['stamp']]);
+    await expect.poll(() => onEnd.mock.calls, arrives).toEqual([['stamp']]);
     await later(100);
     expect(name()).toBe('stamp');
     expect(drawings(container)).toHaveLength(1);
     await update(<CharacterStage motion="correct" onEnd={onEnd} />);
-    await expect.poll(name).toBe('correct');
-    await expect.poll(name, { timeout: 3000 }).toBe('breathe');
+    await expect.poll(name, arrives).toBe('correct');
+    await expect.poll(name, arrives).toBe('breathe');
   });
 
   it.runIf(comesFromEdge)('kenardan gelen karakter yarıda kesilince duran karesine geçer, adımları susar', async () => {
     const onEnd = vi.fn();
     const { container, play } = await render(<CharacterStage motion="pass-by" onEnd={onEnd} />);
-    await expect.poll(() => container.querySelector('[data-playing]')).not.toBeNull();
+    await expect.poll(() => container.querySelector('[data-playing]'), arrives).not.toBeNull();
     window.dispatchEvent(new PointerEvent('pointerdown'));
     await expect.poll(() => onEnd.mock.calls).toEqual([['pass-by']]);
     await expect.poll(() => container.querySelector('[data-playing]')).toBeNull();
@@ -134,7 +137,7 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
         <CharacterStage motion="speak" testID="second" />
       </>,
     );
-    await expect.poll(() => container.querySelectorAll('[data-playing]').length).toBe(1);
+    await expect.poll(() => container.querySelectorAll('[data-playing]').length, arrives).toBe(1);
     await new Promise((resolve) => setTimeout(resolve, 300));
     expect(container.querySelectorAll('[data-playing]').length).toBe(1);
   });
@@ -142,12 +145,12 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
   it('önce hareketi oynar, sonra pozunda kalır', async () => {
     const { container, getByRole } = await render(<CharacterStage motion="high-five" pose="passport" size="xl" />);
     const stage = container.querySelector('.ds-character-stage')!;
-    await expect.poll(() => stage.hasAttribute('data-playing')).toBe(true);
+    await expect.poll(() => stage.hasAttribute('data-playing'), arrives).toBe(true);
     expect(stage.hasAttribute('data-posed')).toBe(false);
     await expect.element(getByRole('img')).toHaveAccessibleName(enMessages.CharacterStage.passport);
     window.dispatchEvent(new PointerEvent('pointerdown'));
     await expect.poll(() => stage.hasAttribute('data-posed')).toBe(true);
-    await expect.poll(() => container.querySelector('.ds-character-stage__pose svg')).not.toBeNull();
+    await expect.poll(() => container.querySelector('.ds-character-stage__pose svg'), arrives).not.toBeNull();
     await expect.poll(() => stage.hasAttribute('data-playing')).toBe(false);
   });
 

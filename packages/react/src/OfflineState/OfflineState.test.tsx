@@ -1,11 +1,42 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { hasCharacter } from '@ds/brand';
 import { offlineStateSizes } from '@ds/core';
 import { page, userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { OfflineState } from './OfflineState.tsx';
 
+/** Karakterin çizimi ağdan gelir: test ne istendiğini yazar, ne zaman ineceğine de o karar verir. */
+const network = vi.hoisted(() => {
+  let open = () => {};
+  const opened = new Promise<void>((resolve) => (open = resolve));
+  return { asked: [] as string[], open, opened };
+});
+vi.mock('@ds/art', async (original) => {
+  const art = await original<typeof import('@ds/art')>();
+  const loadPose: typeof art.loadPose = (pose) => {
+    network.asked.push(pose);
+    return network.opened.then(() => art.loadPose(pose));
+  };
+  return { ...art, loadPose };
+});
+
 describe('OfflineState', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('çizimi ekran açılmadan iner; inmeden bağlantı kesildiyse yerinde ikon durur', async () => {
+    await expect.poll(() => network.asked).toEqual(hasCharacter ? ['map'] : []);
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    const drawn = async () => {
+      const { container, unmount } = await render(<OfflineState size="full" onRetry={() => {}} />);
+      const found = { character: container.querySelector('[data-pose="map"]') !== null, icon: container.querySelector('.ds-empty-state__place') !== null };
+      await unmount();
+      return found;
+    };
+    expect(await drawn()).toEqual({ character: false, icon: true });
+    network.open();
+    await expect.poll(drawn).toEqual({ character: hasCharacter, icon: !hasCharacter });
+  });
+
   it.each(offlineStateSizes)('%s boyunda ne olduğunu yazar, buton yeniden dener', async (size) => {
     const onRetry = vi.fn();
     const screen = await render(<OfflineState size={size} description="Your stamps are still here." onRetry={onRetry} />);

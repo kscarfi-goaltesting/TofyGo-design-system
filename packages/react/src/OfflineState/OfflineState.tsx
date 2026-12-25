@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { loadPose } from '@ds/art';
+import { hasCharacter } from '@ds/brand';
 import { OfflineStateTexts, useMessages, type OfflineStateProps as CoreOfflineStateProps } from '@ds/core';
 import { WifiOffIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
@@ -12,11 +15,28 @@ import type { WebProps } from '../internal/web-props.ts';
 
 export interface OfflineStateProps extends CoreOfflineStateProps, WebProps<HTMLElement> {}
 
+/** Bu ekran açıldığında bağlantı yoktur: çizimi önceden, sayfa yüklenince iner. */
+let landed = false;
+const fetchDrawing = () => {
+  loadPose('map').then(
+    () => {
+      landed = true;
+    },
+    () => {},
+  );
+};
+if (hasCharacter && !globalThis.document) {
+  if (document.readyState === 'complete') fetchDrawing();
+  else addEventListener('load', fetchDrawing, { once: true });
+}
+
 export function OfflineState({ title, description, onRetry, retrying = false, size = 'md', testID, className, id, ref }: OfflineStateProps) {
   const messages = useMessages(OfflineStateTexts);
   const { audience } = useApp();
   const name = title ?? messages.title;
   const full = size === 'full';
+  // Çizim inmeden bağlantı kesildiyse yeri boş kalmaz, ikon durur. Karar baştan verilir: açık ekranda hiçbir şey yerinden oynamaz.
+  const [drawn] = useState(() => landed || globalThis.navigator?.onLine !== false);
   const retry = (
     // Kartın içinde beklerken okunan uzun yazı da tek satırda kalsın diye buton bir boy küçüktür.
     <Button onPress={onRetry} loading={retrying} loadingLabel={messages.retrying} fullWidth={full} size={full ? undefined : 'md'}>
@@ -28,7 +48,7 @@ export function OfflineState({ title, description, onRetry, retrying = false, si
     <>
       {full ? (
         <StateScreen {...root} className={cx('ds-offline-state', className)} tone={audience === 'child' ? 'notice' : 'page'} emblem="top-right" action={retry}>
-          <EmptyState size="lg" icon={WifiOffIcon} character={audience === 'child' ? 'map' : undefined} title={name} description={description} />
+          <EmptyState size="lg" icon={WifiOffIcon} character={audience === 'child' && drawn ? 'map' : undefined} title={name} description={description} />
         </StateScreen>
       ) : (
         <EmptyState {...root} icon={WifiOffIcon} title={name} description={description} action={retry} />

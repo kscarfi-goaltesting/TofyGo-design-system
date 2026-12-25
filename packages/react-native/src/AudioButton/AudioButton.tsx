@@ -55,8 +55,8 @@ export function AudioButton({ text, label, source, onPress, playing: given, load
   const { radius } = usePill(undefined, side, token.radius[size]);
   const halo = token.halo[size];
   const colors = slow ? token.slow : token;
-  // Söz butonun enine sarılır: ses gelmeyince buton yeniden dokunacak parmağın altından kaymaz.
-  const across = Math.max(side, token.messageWidth * token.message.fontSize * useTextScale(token.message.fontSize));
+  // Söz iki kısa satırdır: ses gelmeyince buton parmağın altında kalır, yanındaki soru sıkışmaz.
+  const across = token.messageWidth * token.message.fontSize * useTextScale(token.message.fontSize);
   return (
     <View style={[fitItem, styles.root, { gap: token.gap }, style]}>
       <View>

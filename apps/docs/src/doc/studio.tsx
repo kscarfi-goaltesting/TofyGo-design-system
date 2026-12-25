@@ -227,13 +227,13 @@ function takeClock({ owns, speed = 1, exact = false, onStart }: ClockOptions): S
 /* ---------- Görüntü ---------- */
 
 /**
- * Görüntünün vurduğu yer. `appears`: parça sayfaya gelir. `starts`: kıpırdar. `lands`: yerine varır. `presses`: dibe basar.
+ * Görüntünün vurduğu yer. `starts`: parça kıpırdar. `lands`: yerine varır. `presses`: dibe basar.
  * Karakterin vuruşu hareketinin kendi dosyasında yazılıdır.
  */
 type Strike =
   | {
       part: string;
-      at: 'appears' | 'starts' | 'lands' | 'presses';
+      at: 'starts' | 'lands' | 'presses';
       count?: number;
     }
   | { motion: CharacterMotion };
@@ -290,6 +290,8 @@ interface Trace {
   /** Dokunuştan ilk kıpırtıya. */
   lead: number;
   end: number;
+  /** Hareket azaltılmış: görüntü yerinde belirir. */
+  still: boolean;
 }
 
 /* ---------- Sahneler ---------- */
@@ -727,6 +729,7 @@ interface Run {
 /** Anı sessizce oynatır, izini okur. Yarıda kesildiyse boş döner. */
 async function measure({ stage, scene, moment, start, heard, signal, round }: Run): Promise<Trace | undefined> {
   const [bars, hits, asks]: [Bar[], number[], number[]] = [[], [], []];
+  const still = isStill(stage);
   const left = scene.strikes.map((strike) => ('part' in strike ? (strike.count ?? 1) : 0));
   let last = scene.least ?? 400;
   /** Anın sesi ve titreşimi biter. Sonra başlayan hareket başka bir işindir: konuşurken oynayan ses çubukları. */
@@ -772,13 +775,11 @@ async function measure({ stage, scene, moment, start, heard, signal, round }: Ru
     }
     scene.strikes.forEach((strike, index) => {
       if (!('part' in strike)) return;
-      const parts = strike.at === 'appears' ? stage.querySelectorAll(strike.part) : [...moving.keys()].filter((element) => element.matches(strike.part));
-      for (const element of parts) {
+      for (const [element, animations] of moving) {
         if (left[index]! <= 0) return;
+        if (!element.matches(strike.part)) continue;
         left[index]! -= 1;
-        const animations = moving.get(element) ?? [];
-        const beat = strike.at === 'appears' ? 0 : strike.at === 'starts' ? Math.min(...animations.map(delayOf)) : poseBeat(element, animations, strike.at);
-        hits.push(at + beat);
+        hits.push(at + (strike.at === 'starts' ? Math.min(...animations.map(delayOf)) : poseBeat(element, animations, strike.at)));
       }
     });
   };
@@ -793,12 +794,12 @@ async function measure({ stage, scene, moment, start, heard, signal, round }: Ru
     if (length) over = Math.max(over === Infinity ? 0 : over, clock.now() + length + near);
     last = Math.max(last, clock.now() + length);
   };
-  const waits = hasCharacter && !isStill(stage) && scene.strikes.some((strike) => 'motion' in strike);
-  const isDrawn = () => [...characters.values()].some(({ drawn }) => drawn);
+  const isDrawn = () => !hasCharacter || !scene.strikes.some((strike) => 'motion' in strike) || [...characters.values()].some(({ drawn }) => drawn);
+  // Bileşen anı istemeden ve karakter çizilmeden bitmez: ikisi de ağdan gelen bir çizimi bekliyor olabilir. Hareket azaltılınca karakter oynamaz, beklenmez.
+  const waits = () => !still && (!asks.length || !isDrawn()) && clock.now() < longestWait;
   try {
     start();
-    // Bileşen anı istemeden ve karakter çizilmeden bitmez: ikisi de ağdan gelen bir çizimi bekliyor olabilir.
-    while (!signal.aborted && !spoiled && (clock.now() < last || ((!asks.length || (waits && !isDrawn())) && clock.now() < longestWait))) await frame();
+    while (!signal.aborted && !spoiled && (clock.now() < last || waits())) await frame();
   } finally {
     heard.on = undefined;
     life.abort();
@@ -806,13 +807,20 @@ async function measure({ stage, scene, moment, start, heard, signal, round }: Ru
   }
   if (signal.aborted || spoiled) return undefined;
 
+  // Hareket azaltılınca basan ya da inen parça kalmaz: görüntünün vuruşu, son hâlin belirmeye başladığı yerdir.
+  if (still && bars.length) {
+    const first = Math.min(...bars.map(({ from }) => from));
+    for (const bar of bars) bar.main = bar.from === first;
+    hits.splice(0, hits.length, first);
+  }
   const lead = Math.min(...bars.map(({ from }) => from), ...asks);
   const from = (at: number) => Math.round(at - lead);
+  const places = (list: readonly number[]) => [...new Set(list.map(from))].sort((a, b) => a - b);
   const ringing = lastOf(sounds.get(moment));
   const main = bars.filter((bar) => bar.main);
   // Şerit vuruşu veren parçayla ve sesle biter. Ondan uzun süren sakin hareketler kenardan taşar.
   const end = Math.max(...(main.length ? main : bars).map(({ to }) => from(to)), ...asks.map((at) => from(at) + ringing), 1);
-  return { bars: bars.map((bar) => ({ ...bar, from: from(bar.from), to: from(bar.to) })), hits: hits.map(from).sort((a, b) => a - b), asks: asks.map(from), lead, end };
+  return { bars: bars.map((bar) => ({ ...bar, from: from(bar.from), to: from(bar.to) })), hits: places(hits), asks: places(asks), lead, end, still };
 }
 
 /* ---------- Ses ---------- */
@@ -919,8 +927,6 @@ interface Strip {
   scene: Scene;
   trace: Trace;
   wave: Wave | undefined;
-  /** Hareket azaltılmış: görüntü yerinde belirir. */
-  still: boolean;
 }
 type Place = CSSProperties & Partial<Record<`--_${string}`, number | string>>;
 /** Eksende bir yer. */
@@ -970,8 +976,16 @@ const beatsIn = ({ asks }: Trace, beats: readonly Beat[]) => asks.flatMap((ask) 
 const axisOf = (trace: Trace, beats: readonly Beat[]) => Math.max(shortest, trace.end, ...beatsIn(trace, beats).map(({ at }) => at + longest));
 const shortest = 100;
 
-const has = (list: object) => Object.keys(list).length > 0;
-const missing = { image: 'Bu anın hareketi yok', sound: sounds.size > 0 ? 'Bu anın sesi yok' : 'Bu markanın sesi yok', haptic: has(feels) ? 'Bu anın titreşimi yok' : 'Bu markanın titreşimi yok' };
+/** Boş kalan şeridin nedeni. */
+function emptyOf({ moment, trace: { still, bars, asks } }: Strip, beats: readonly Beat[]) {
+  const unasked = (what: string) => (asks.length ? undefined : still ? `Hareket azaltılınca ${what} gelmez` : 'Bileşen bu anı istemedi');
+  const sound = moment === 'listen' ? 'Efekt yok, kelimenin kendisi çalar' : 'Bu anın sesi yok';
+  return {
+    image: bars.length ? undefined : still ? 'Hareket azaltılınca kıpırtı yok' : 'Bu anın hareketi yok',
+    sound: !sounds.size ? 'Bu markanın sesi yok' : sounds.has(moment) ? unasked('sesi') : sound,
+    haptic: !Object.keys(feels).length ? 'Bu markanın titreşimi yok' : beats.length ? unasked('titreşimi') : 'Bu anın titreşimi yok',
+  };
+}
 
 interface StripsProps {
   ref: Ref<HTMLDivElement>;
@@ -992,11 +1006,12 @@ function Strips({ ref, strip, meeting, beats, going }: StripsProps) {
   const lead = trace?.lead ?? 0;
   const bars = packed(trace?.bars ?? []);
   const long = moment ? lastOf(sounds.get(moment)) : 0;
+  const empty = strip && emptyOf(strip, beats);
   const notes = trace && wave ? trace.asks.flatMap((ask) => wave.notes.map((note) => ask + note)) : [];
   const lanes = [
-    { name: 'Görüntü', marks: trace?.hits.map((at) => ({ at, force: 1 })) ?? [], met: meeting?.image, none: trace && !bars.length && missing.image },
-    { name: 'Ses', marks: notes.map((at) => ({ at, force: 1 })), met: meeting?.sound, none: trace && !long && (moment === 'listen' ? 'Efekt yok, kelimenin kendisi çalar' : missing.sound) },
-    { name: 'Titreşim', marks: felt, met: meeting?.haptic, none: trace && !beats.length && missing.haptic },
+    { name: 'Görüntü', marks: trace?.hits.map((at) => ({ at, force: 1 })) ?? [], met: meeting?.image, none: empty?.image },
+    { name: 'Ses', marks: notes.map((at) => ({ at, force: 1 })), met: meeting?.sound, none: empty?.sound },
+    { name: 'Titreşim', marks: felt, met: meeting?.haptic, none: empty?.haptic },
   ];
   // Sönük çizim altta durur. Dolusu, çizgiyle birlikte açılan pencerenin içindedir.
   const drawing = (
@@ -1017,7 +1032,7 @@ function Strips({ ref, strip, meeting, beats, going }: StripsProps) {
     </>
   );
   return (
-    <div ref={ref} className="doc-studio__strips" data-going={going || undefined} data-still={strip?.still || undefined} style={{ '--_end': end, '--_lead': lead } as Place} aria-hidden="true">
+    <div ref={ref} className="doc-studio__strips" data-going={going || undefined} data-still={trace?.still || undefined} style={{ '--_end': end, '--_lead': lead } as Place} aria-hidden="true">
       <div ref={axis} className="doc-studio__tracks">
         {trace?.hits.map((hit) => (
           <i key={hit} className="doc-studio__near" style={spot(Math.max(0, hit - near), { '--_long': Math.min(end, hit + near) - Math.max(0, hit - near) })} />
@@ -1046,7 +1061,9 @@ function Strips({ ref, strip, meeting, beats, going }: StripsProps) {
       {lanes.map(({ name }, index) => (
         <span key={name} className="doc-studio__label" style={{ '--_lane': index } as Place}>
           {name}
-          {name === 'Titreşim' && beats.length > 0 && <i className="doc-studio__phone" style={{ '--_taps': felt.map(({ at }) => `doc-studio-tap var(--ds-motion-place) ${lead + at}ms`).join() } as Place} />}
+          {name === 'Titreşim' && beats.length > 0 && !empty?.haptic && (
+            <i className="doc-studio__phone" style={{ '--_taps': felt.map(({ at }) => `doc-studio-tap var(--ds-motion-place) ${lead + at}ms`).join() } as Place} />
+          )}
         </span>
       ))}
     </div>
@@ -1065,23 +1082,23 @@ function Verdict({ phase, strip, meeting, beats, device }: VerdictProps) {
   if (phase === 'failed') return <p role="status">Sahne açılamadı. Başka bir an seç, sonra buna dön.</p>;
   if (!strip || !meeting) return <p role="status">Ölçülüyor</p>;
   const { image, sound, haptic, gap } = meeting;
-  const channels = [
-    { name: 'görüntü', at: image, none: !strip.trace.bars.length && missing.image },
-    { name: 'ses', at: sound, none: !strip.wave && missing.sound },
-    { name: 'titreşim', at: haptic, none: !beats.length && missing.haptic },
-  ];
-  const struck = channels.filter(({ at }) => at.length);
+  const empty = emptyOf(strip, beats);
+  const struck = [
+    { name: 'görüntü', at: image },
+    { name: 'ses', at: sound },
+    { name: 'titreşim', at: haptic },
+  ].filter(({ at }) => at.length);
   const strikes = struck.map(({ name, at }) => `${name} ${listed(at)}`).join(struck.some(({ at }) => at.length > 1) ? '; ' : ', ');
   // Şeritte görünen, cümlede geçmeyen: ekran okuyucuya söylenir.
   const spoken = [
-    ...channels.map(({ none }) => none && `${none}.`),
-    beats.length > 0 && `${devices.find(({ value }) => value === device)!.label} titreşimi: ${beats.map(([at, how]) => `${at} ms ${typeof how === 'number' ? `${how} ms uzun` : how}`).join(', ')}.`,
+    ...Object.values(empty).map((none) => none && `${none}.`),
+    !empty.haptic && `${devices.find(({ value }) => value === device)!.label} titreşimi: ${beats.map(([at, how]) => `${at} ms ${typeof how === 'number' ? `${how} ms uzun` : how}`).join(', ')}.`,
   ];
   return (
     <p role="status" className="doc-studio__verdict" data-gap={gap}>
       {gap !== undefined && gap <= near && <Icon icon={CheckCircleIcon} tone="correct" />}
       <span>
-        {strip.still && 'Hareket azaltıldı: son hâl yerinde belirir. '}
+        {strip.trace.still && 'Hareket azaltıldı: son hâl yerinde belirir. '}
         {struck.length > 0 && `${strikes.charAt(0).toLocaleUpperCase('tr')}${strikes.slice(1)}\u00a0ms. `}
         <strong>{gap === undefined ? 'Karşılaştıracak ikinci vuruş yok.' : `Aralarındaki en büyük fark ${gap}\u00a0ms, sınır ${near}\u00a0ms.`}</strong>
         <span className="ds-hidden"> {spoken.filter(Boolean).join(' ')}</span>
@@ -1228,7 +1245,7 @@ export function Studio({ sound }: { sound: StudioSound }) {
         release();
       }
     }
-    setStrip({ moment, scene, trace, wave, still: isStill(stage.current!) });
+    setStrip({ moment, scene, trace, wave });
     if (mode === 'measure') return;
 
     const start = await set(scene, signal);

@@ -1,8 +1,15 @@
+import { loadPose } from '@ds/art';
+import { hasCharacter } from '@ds/brand';
 import { enMessages } from '@ds/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { LoadingState } from './LoadingState.tsx';
+
+vi.mock('@ds/art', async (original) => {
+  const art = await original<typeof import('@ds/art')>();
+  return { ...art, loadPose: vi.fn(art.loadPose) };
+});
 
 const { title, long } = enMessages.LoadingState;
 const back = <Button>Go back</Button>;
@@ -16,6 +23,13 @@ describe('LoadingState', () => {
     expect(screen.getByRole('status').element()).toHaveTextContent('');
     await expect.poll(() => screen.getByRole('status').element().textContent?.trim(), { timeout: 2500 }).toBe(title);
     expect(screen.getByTestId('emblems').element().querySelector('.ds-spinner')).not.toBeNull();
+  });
+
+  it('çizimi ekran daha boşken iner: karakter yazıdan sonra belirmez', async () => {
+    vi.mocked(loadPose).mockClear();
+    const screen = await render(<LoadingState testID="emblems" />);
+    await expect.poll(() => vi.mocked(loadPose).mock.calls.flat()).toEqual(hasCharacter ? ['suitcase'] : []);
+    expect(screen.getByTestId('emblems').element().querySelector('.ds-state-screen')).toBeNull();
   });
 
   it('sekizinci saniyede ne yapılabileceğini yazar ve söyler', async () => {

@@ -1,11 +1,12 @@
 import { AccessibilityInfo, StyleSheet, Text as NativeText } from 'react-native';
-import { act } from '@testing-library/react-native';
+import { act, render as renderAlone } from '@testing-library/react-native';
+import type { CreateAudio } from '@ds/core';
 import { getTokens, overrideColors } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { Text } from '../Text/Text.tsx';
 import { AppProvider } from './AppProvider.tsx';
-import { useReducedMotion, useTokens } from './context.ts';
+import { useApp, useReducedMotion, useTokens } from './context.ts';
 
 const [light, dark] = [getTokens({ theme: 'light' }).text.default, getTokens({ theme: 'dark' }).text.default];
 const colorOf = (element: { props: { style?: unknown } }) => (StyleSheet.flatten(element.props.style as never) as { color?: string }).color;
@@ -74,13 +75,21 @@ describe('AppProvider', () => {
     const [first, second] = [player(stops[0]), player(stops[1])];
     let given: CreateAudio | undefined;
     const Probe = () => {
-      given = useAudio();
+      given = useApp().createAudio;
       return null;
     };
-    const { rerender } = await rnRender(<AppProvider createAudio={word} player={first}><Probe /></AppProvider>);
+    const { rerender } = await renderAlone(
+      <AppProvider createAudio={word} player={first}>
+        <Probe />
+      </AppProvider>,
+    );
     expect(first.aloud).toHaveBeenCalledWith(word);
     expect(given).toBe(heard);
-    await rerender(<AppProvider createAudio={word} player={second}><Probe /></AppProvider>);
+    await rerender(
+      <AppProvider createAudio={word} player={second}>
+        <Probe />
+      </AppProvider>,
+    );
     expect([stops[0].mock.calls.length, stops[1].mock.calls.length]).toEqual([1, 0]);
   });
 

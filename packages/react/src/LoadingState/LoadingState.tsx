@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { loadPose } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
 import { LoadingStateTexts, useLoadingDelay, useMessages, type LoadingStateProps as CoreLoadingStateProps } from '@ds/core';
 import { Spinner } from '../Spinner/Spinner.tsx';
@@ -19,6 +21,11 @@ export function LoadingState({ title, longMessage, action, size = 'lg', phase: f
   const help = longMessage ?? messages.long;
   const long = phase === 'long';
   const shown = long || phase === 'loading';
+  const drawn = hasCharacter && size === 'lg' && audience === 'child';
+  // Çizim sessiz geçen ilk saniyede iner: ekran belirince yeri boş durmaz.
+  useEffect(() => {
+    if (drawn) loadPose('suitcase').catch(() => {});
+  }, [drawn]);
 
   // Yardımın yeri baştan ayrılır: sekizinci saniyede parçalar yerinden oynamaz.
   const more = (
@@ -32,7 +39,7 @@ export function LoadingState({ title, longMessage, action, size = 'lg', phase: f
   const emblems = (
     <>
       {/* Çocuk ekranında valizi karakter hazırlar. Poz durur; tek hareket parçalarındır. */}
-      {hasCharacter && size === 'lg' && audience === 'child' && <CharacterStage pose="suitcase" size="xl" alt="" />}
+      {drawn && <CharacterStage pose="suitcase" size="xl" alt="" />}
       <Spinner size={size} delayed={false} label="" />
       <p className="ds-heading" data-size={size === 'lg' ? 'title' : 'card'} aria-hidden="true">
         {name}
