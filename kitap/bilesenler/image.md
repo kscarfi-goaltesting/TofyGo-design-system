@@ -1,7 +1,7 @@
 ---
 description: "Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Image"
   - "görsel resim fotoğraf"
@@ -55,7 +55,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 - Görsel sorunun kendisiyse: [LearningImage](learning-image.md)
 - Yan yana dört adım anlatılacaksa: [ProcessFrames](process-frames.md)
-- Tofy gösterilecekse: [TofyStage](tofy-stage.md)
+- Tofy gösterilecekse: [CharacterStage](character-stage.md)
 - Küçük bir işaretse: [Icon](icon.md)
 
 {% endcolumn %}

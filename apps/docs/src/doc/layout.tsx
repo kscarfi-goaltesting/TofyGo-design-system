@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import type { SurfaceTone } from '@tofygo/core';
-import { ChevronDownIcon } from '@tofygo/icons';
-import { Icon, Surface } from '@tofygo/react';
+import type { SurfaceTone } from '@ds/core';
+import { ChevronDownIcon } from '@ds/icons';
+import { Icon, Surface } from '@ds/react';
 import { plainCode } from './tables.tsx';
 
 /** Uzun bileşen adı dar ekranda büyük harften önce bölünür: KeyboardAware / Form. */
@@ -10,7 +10,7 @@ const breakable = (title: string) => title.split(/(?<=[a-z])(?=[A-Z])/).flatMap(
 /** Sayfanın büyük renkli başı: tek ton, köşeden taşan dev pati, kalın başlık. */
 export function Hero({ tone, group, title, children, aside }: { tone: SurfaceTone; group?: string | undefined; title: string; children?: ReactNode; aside?: ReactNode }) {
   return (
-    <Surface tone={tone} paw="bottom-right" padding="none" className="doc-hero">
+    <Surface tone={tone} emblem="bottom-right" padding="none" className="doc-hero">
       <header className="doc-hero__in">
         <div className="doc-hero__text">
           {group && <p className="doc-hero__group">{group}</p>}

@@ -1,5 +1,5 @@
-import { AlertIcon, CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
-import { Badge, Card, Heading, Stack, Text } from '@tofygo/ui';
+import { AlertIcon, CheckCircleIcon, NotYetIcon } from '@ds/icons';
+import { Badge, Card, Heading, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {
@@ -64,7 +64,7 @@ export default {
       </Badge>
     ),
     dont: (
-      <Badge tone="critical" icon={AlertIcon}>
+      <Badge tone="danger" icon={AlertIcon}>
         Incomplete
       </Badge>
     ),

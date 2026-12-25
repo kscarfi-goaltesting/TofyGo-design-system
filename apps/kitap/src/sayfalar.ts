@@ -1,19 +1,18 @@
 // Üretilen sayfalar: bileşenler, gruplar, örnek ekranlar, hareket tarifleri ve listeler. Kaynak kodun yanındaki belgedir.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { iconCategories, iconMeta } from '@tofygo/icons/meta';
-import { sounds } from '@tofygo/motion';
+import { poses } from '@ds/art';
+import { iconCategories, iconMeta } from '@ds/icons/meta';
+import { sounds } from '@ds/motion';
 import type { ComponentDoc } from '../../docs/src/doc.ts';
 import { momentCode, nativeSetup, recipeNames, split } from '../../docs/src/doc/motion-code.ts';
 import { poseUses } from '../../docs/src/doc/poses.ts';
 import { gestures, resultText, sayEnglish, sayTurkish, subjects } from '../../docs/src/pages/screen-reader.ts';
 import { byScale, defaultText, sizeTable, sizeText } from '../../docs/src/doc/sizes.ts';
 // Paketin girişinde bileşen de var; Node .tsx dosyasını çalıştırmaz.
-/* eslint-disable tofygo/no-deep-import */
-import { enMessages } from '../../../packages/core/src/messages/en.ts';
-import { trMessages } from '../../../packages/core/src/messages/tr.ts';
-import { poses } from '../../../packages/art/src/poses.ts';
+/* eslint-disable ds/no-deep-import */
+import { enMessages, trMessages } from '../../../packages/core/src/messages/all.ts';
 import { platformCode } from '../../../packages/mcp-server/src/platform-code.ts';
-/* eslint-enable tofygo/no-deep-import */
+/* eslint-enable ds/no-deep-import */
 import { rootCode, turkishWords } from '../../../scripts/lib/ai-catalog.ts';
 import { readApi, type ComponentApi, type PropApi, type TypeApi } from '../../../scripts/lib/api.ts';
 import { components, kebab, root, type Component } from '../../../scripts/lib/components.ts';
@@ -22,7 +21,7 @@ import { drawings, kb, manifest, tokens, weightNames, weights, type TokenRow } f
 
 /** Sitenin yayınlandığı adres. GitBook içindeki canlı örnekler de buradan açılır. */
 export const address = `${site}/`;
-export type Tone = 'morning' | 'lilac' | 'dusk' | 'paper' | 'sun' | 'mint' | 'coral' | 'passport' | 'night' | 'street-light';
+export type Tone = 'page' | 'calm' | 'welcome' | 'record' | 'notice' | 'success' | 'play' | 'brand' | 'finale' | 'accent';
 
 interface Group {
   name: string;
@@ -33,19 +32,19 @@ interface Group {
   text: string;
 }
 export const groups: Group[] = [
-  { name: 'Yazı ve düzen', tone: 'paper', icon: 'align-left', mark: 'text', text: 'Ekranın iskeleti: başlık, metin, kutu, yüzey ve boşluk.' },
-  { name: 'Eylem', tone: 'street-light', icon: 'hand-pointer', mark: 'hand', text: 'Dokununca bir iş yapan parçalar. Ekranda tek ana iş vardır.' },
-  { name: 'Form', tone: 'lilac', icon: 'pen-to-square', mark: 'edit', text: 'Yazma, seçme ve ayarlama. Alanın adı hep görünür.' },
-  { name: 'Gezinme', tone: 'mint', icon: 'compass', mark: 'compass', text: 'Nerede olduğunu gösterir, başka yere götürür.' },
-  { name: 'Açılır katman', tone: 'dusk', icon: 'layer-group', mark: 'full-screen', text: 'Ekranın üstünde açılan parçalar. Kapanınca kaldığınız yere dönersiniz.' },
-  { name: 'Veri ve içerik', tone: 'sun', icon: 'table', mark: 'table', text: 'Liste, tablo, görsel ve kart. Bilgiyi okunur hâle getirir.' },
-  { name: 'Soru', tone: 'passport', icon: 'circle-question', mark: 'chat-question', text: 'Sorunun kendisi, şıkları, ipucu ve cevap anı.' },
-  { name: 'Ses ve konuşma', tone: 'coral', icon: 'volume-high', mark: 'listen', text: 'Dinleme ve konuşma. Her sesin yanında görünen bir işaret vardır.' },
-  { name: 'Oyun', tone: 'mint', icon: 'gamepad', mark: 'gamepad', text: 'Kelime oyunlarının parçaları.' },
-  { name: 'Yolculuk', tone: 'night', icon: 'passport', mark: 'passport', text: 'Harita, pasaport, damga ve pati. Kazanılan hiçbir şey eksilmez.' },
-  { name: 'Tofy', tone: 'morning', icon: 'paw', mark: 'paw', text: 'Yol arkadaşının sahnesi ve sözleri.' },
-  { name: 'Durum', tone: 'paper', icon: 'hourglass-half', mark: 'clock', text: 'Beklerken, boşken ve bağlantı yokken ekranda duranlar.' },
-  { name: 'Rapor', tone: 'sun', icon: 'chart-simple', mark: 'chart', text: 'Ebeveyn ve öğretmen için sakin özetler. Sıralama ve kıyas yoktur.' },
+  { name: 'Yazı ve düzen', tone: 'record', icon: 'align-left', mark: 'text', text: 'Ekranın iskeleti: başlık, metin, kutu, yüzey ve boşluk.' },
+  { name: 'Eylem', tone: 'accent', icon: 'hand-pointer', mark: 'hand', text: 'Dokununca bir iş yapan parçalar. Ekranda tek ana iş vardır.' },
+  { name: 'Form', tone: 'calm', icon: 'pen-to-square', mark: 'edit', text: 'Yazma, seçme ve ayarlama. Alanın adı hep görünür.' },
+  { name: 'Gezinme', tone: 'success', icon: 'compass', mark: 'compass', text: 'Nerede olduğunu gösterir, başka yere götürür.' },
+  { name: 'Açılır katman', tone: 'welcome', icon: 'layer-group', mark: 'full-screen', text: 'Ekranın üstünde açılan parçalar. Kapanınca kaldığınız yere dönersiniz.' },
+  { name: 'Veri ve içerik', tone: 'notice', icon: 'table', mark: 'table', text: 'Liste, tablo, görsel ve kart. Bilgiyi okunur hâle getirir.' },
+  { name: 'Soru', tone: 'brand', icon: 'circle-question', mark: 'chat-question', text: 'Sorunun kendisi, şıkları, ipucu ve cevap anı.' },
+  { name: 'Ses ve konuşma', tone: 'play', icon: 'volume-high', mark: 'listen', text: 'Dinleme ve konuşma. Her sesin yanında görünen bir işaret vardır.' },
+  { name: 'Oyun', tone: 'success', icon: 'gamepad', mark: 'gamepad', text: 'Kelime oyunlarının parçaları.' },
+  { name: 'Yolculuk', tone: 'finale', icon: 'passport', mark: 'passport', text: 'Harita, pasaport, damga ve pati. Kazanılan hiçbir şey eksilmez.' },
+  { name: 'Tofy', tone: 'page', icon: 'emblem', mark: 'emblem', text: 'Yol arkadaşının sahnesi ve sözleri.' },
+  { name: 'Durum', tone: 'record', icon: 'hourglass-half', mark: 'clock', text: 'Beklerken, boşken ve bağlantı yokken ekranda duranlar.' },
+  { name: 'Rapor', tone: 'notice', icon: 'chart-simple', mark: 'chart', text: 'Ebeveyn ve öğretmen için sakin özetler. Sıralama ve kıyas yoktur.' },
 ];
 export const groupPath = (name: string) =>
   `bilesenler/grup-${name.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i').replace(/\W+/g, '-')}.md`;
@@ -181,7 +180,7 @@ function componentPage(component: Component, doc: ComponentDoc, api: ComponentAp
     `[Storybook'ta ${stories.length} hâlini açın](${address}storybook/?path=/docs/${id}--belge)${native && web ? '. React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.' : native ? '. Önizleme tarayıcıdadır, cihazdaki görünüm değildir.' : ''}`,
 
     '## Ne zaman kullanılır',
-    `{% columns %}\n{% column width="50%" %}\n\n### Kullanın\n\n${list(doc.when)}\n\n{% endcolumn %}\n\n{% column width="50%" %}\n\n### Başkasını seçin\n\n${list(doc.whenNot.map(({ text, use }) => (use ? `${text}: ${use === 'TofyProvider' ? '`TofyProvider`' : link(path, use)}` : text)))}\n\n{% endcolumn %}\n{% endcolumns %}`,
+    `{% columns %}\n{% column width="50%" %}\n\n### Kullanın\n\n${list(doc.when)}\n\n{% endcolumn %}\n\n{% column width="50%" %}\n\n### Başkasını seçin\n\n${list(doc.whenNot.map(({ text, use }) => (use ? `${text}: ${use === 'AppProvider' ? '`AppProvider`' : link(path, use)}` : text)))}\n\n{% endcolumn %}\n{% endcolumns %}`,
 
     '## Doğru ve yanlış',
     ...doc.rules.map(
@@ -234,7 +233,7 @@ function componentPage(component: Component, doc: ComponentDoc, api: ComponentAp
     '## Yakın bileşenler',
     cards(path, [
       ...(playersOf[name] ? [{ title: 'Telefonda sesi bağlamak', text: playersOf[name], to: 'baslangic/ses-ve-video.md' }] : []),
-      ...doc.related.map((other) => (other === 'TofyProvider' ? { title: other, text: 'Tema, dil, kitle, ses ve hareket ayarı', to: 'baslangic/kurulum.md' } : { title: other, text: summaries.get(other) ?? '', to: `bilesenler/${kebab(other)}.md` })),
+      ...doc.related.map((other) => (other === 'AppProvider' ? { title: other, text: 'Tema, dil, kitle, ses ve hareket ayarı', to: 'baslangic/kurulum.md' } : { title: other, text: summaries.get(other) ?? '', to: `bilesenler/${kebab(other)}.md` })),
     ]),
   );
 }
@@ -251,7 +250,7 @@ const summaries = new Map<string, string>();
 function groupPage(group: Group, docs: Map<string, ComponentDoc>): string {
   const path = groupPath(group.name);
   const members = components.filter((component) => component.group === group.name);
-  const choices = members.flatMap(({ name }) => docs.get(name)!.whenNot.filter(({ use }) => use && use !== 'TofyProvider').map(({ text, use }) => [link(path, name), text, link(path, use!)]));
+  const choices = members.flatMap(({ name }) => docs.get(name)!.whenNot.filter(({ use }) => use && use !== 'AppProvider').map(({ text, use }) => [link(path, name), text, link(path, use!)]));
   return page(
     front({ description: group.text, icon: group.icon, tone: group.tone }) + `\n# ${group.name}`,
     `Bu grupta ${members.length} bileşen var. Birini seçin, örneğini ve kurallarını görün.`,
@@ -276,12 +275,12 @@ interface Screen {
   stories: { id: string; name: string; text: string }[];
 }
 const screenLook: Record<string, { tone: Tone; icon: string; rules: string[] }> = {
-  karsilama: { tone: 'dusk', icon: 'hand', rules: ['Çocuktan ad, okul ya da adres istenmez.', 'Her adımda tek ana buton vardır.', 'İlk damga hemen basılır; çocuk yolculuğun nereye gittiğini görür.'] },
-  soru: { tone: 'passport', icon: 'circle-question', rules: ['Tofy, cevap verilmeden önce ekranda durmaz.', 'İlk yanlışta doğru şık açılmaz.', 'Çocuk çıkarken soru sorulmaz.'] },
-  cevap: { tone: 'mint', icon: 'check', rules: ['Sonuç renk, işaret ve cümleyle birlikte anlatılır.', 'Şıklar yerinden oynamaz.', 'Dokunuş hareketi sonuna götürür; çocuk beklemez.'] },
-  pasaport: { tone: 'night', icon: 'passport', rules: ['Basılan damga hiç silinmez.', 'Gidilmeyen şehir kilitli görünmez.', 'Gelinmeyen gün boş kalır, eksik sayılmaz.'] },
-  'ebeveyn-raporu': { tone: 'sun', icon: 'house', rules: ['Yüzde, sıralama ve kıyas yoktur.', 'Rapor yapılacak tek işle biter.', 'Tofy bu ekranda durmaz.'] },
-  'ogretmen-paneli': { tone: 'paper', icon: 'chalkboard-user', rules: ['Çocuklar ada göre dizilir; puan sütunu yoktur.', 'Her bölüm sıradaki adımı söyler.', 'Tofy bu ekranda durmaz.'] },
+  karsilama: { tone: 'welcome', icon: 'hand', rules: ['Çocuktan ad, okul ya da adres istenmez.', 'Her adımda tek ana buton vardır.', 'İlk damga hemen basılır; çocuk yolculuğun nereye gittiğini görür.'] },
+  soru: { tone: 'brand', icon: 'circle-question', rules: ['Tofy, cevap verilmeden önce ekranda durmaz.', 'İlk yanlışta doğru şık açılmaz.', 'Çocuk çıkarken soru sorulmaz.'] },
+  cevap: { tone: 'success', icon: 'check', rules: ['Sonuç renk, işaret ve cümleyle birlikte anlatılır.', 'Şıklar yerinden oynamaz.', 'Dokunuş hareketi sonuna götürür; çocuk beklemez.'] },
+  pasaport: { tone: 'finale', icon: 'passport', rules: ['Basılan damga hiç silinmez.', 'Gidilmeyen şehir kilitli görünmez.', 'Gelinmeyen gün boş kalır, eksik sayılmaz.'] },
+  'ebeveyn-raporu': { tone: 'notice', icon: 'house', rules: ['Yüzde, sıralama ve kıyas yoktur.', 'Rapor yapılacak tek işle biter.', 'Tofy bu ekranda durmaz.'] },
+  'ogretmen-paneli': { tone: 'record', icon: 'chalkboard-user', rules: ['Çocuklar ada göre dizilir; puan sütunu yoktur.', 'Her bölüm sıradaki adımı söyler.', 'Tofy bu ekranda durmaz.'] },
 };
 export function screens(): Screen[] {
   const base = `${root}apps/docs/src/screens/`;
@@ -304,7 +303,7 @@ const storyNames: Record<string, string> = { Default: 'İlk hâli', Correct: 'Do
 function screenPage(screen: Screen): string {
   const path = `ekranlar/${screen.id}.md`;
   const code = readFileSync(screen.file, 'utf8');
-  const used = [...new Set([...code.matchAll(/import (?:type )?\{([^}]*)\} from '@tofygo\/ui'/g)].flatMap(([, names]) => names!.split(',').map((name) => name.trim())))].filter((name) => byName.has(name));
+  const used = [...new Set([...code.matchAll(/import (?:type )?\{([^}]*)\} from '@ds\/ui'/g)].flatMap(([, names]) => names!.split(',').map((name) => name.trim())))].filter((name) => byName.has(name));
   const look = screenLook[screen.id]!;
   const platforms = { web: true, native: true };
   return page(
@@ -339,10 +338,10 @@ export const recipes = [
 function recipePage({ id, title, text, when, alt }: (typeof recipes)[number]): string {
   const read = (file: string) => (existsSync(`${root}apps/docs/src/recipes/${id}/${file}`) ? readFileSync(`${root}apps/docs/src/recipes/${id}/${file}`, 'utf8') : undefined);
   const [web, css, native] = [read('web.tsx')!, read('web.css'), read('native.tsx')!];
-  const names = [...new Set([...`${css ?? ''}${web}`.matchAll(/--tg-((?:motion|delay|offset|scale|tilt|opacity)-[\w-]+)/g)].map(([, name]) => name!))];
-  const used = names.map((name) => tokens.find((token) => token.css === `--tg-${name}`)).filter((token): token is TokenRow => Boolean(token));
+  const names = [...new Set([...`${css ?? ''}${web}`.matchAll(/--ds-((?:motion|delay|offset|scale|tilt|opacity)-[\w-]+)/g)].map(([, name]) => name!))];
+  const used = names.map((name) => tokens.find((token) => token.css === `--ds-${name}`)).filter((token): token is TokenRow => Boolean(token));
   return page(
-    front({ description: text, icon: 'wand-magic-sparkles', tone: 'dusk', keywords: ['hareket', 'animasyon', title] }) + `\n# ${title}`,
+    front({ description: text, icon: 'wand-magic-sparkles', tone: 'welcome', keywords: ['hareket', 'animasyon', title] }) + `\n# ${title}`,
     `<figure><img src="../.gitbook/assets/sema/hareket/${id}.svg" alt="${alt}"></figure>`,
     `**Yeri:** ${when}`,
     used.length > 0 && `## Token'lar\n\nSüre ve eğri elle yazılmaz. İki platform da aynı adı okur.\n\n${table(['Token', 'Değer', 'Ne için'], used.map((token) => [`\`${token.id}\``, tokenText(token), token.description ?? '']))}`,
@@ -366,8 +365,8 @@ function tokenList(): string {
   const order = Object.keys(names);
   const rank = (name: string) => (order.includes(name) ? order.indexOf(name) : order.length);
   return page(
-    front({ description: `Kodda ve tasarımda kullanılan ${semantic.length} anlamsal değer, adı ve karşılığıyla.`, icon: 'list', tone: 'lilac', keywords: ['token listesi', 'css değişkeni'] }) + '\n# Token listesi',
-    'Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-space-md`. React Native’de `useTokens()` aynı adı verir: `t.space.md`.',
+    front({ description: `Kodda ve tasarımda kullanılan ${semantic.length} anlamsal değer, adı ve karşılığıyla.`, icon: 'list', tone: 'calm', keywords: ['token listesi', 'css değişkeni'] }) + '\n# Token listesi',
+    'Web’de adın başına `--ds-` gelir, nokta tire olur: `space.md` için `--ds-space-md`. React Native’de `useTokens()` aynı adı verir: `t.space.md`.',
     ...families
       .sort((a, b) => rank(a) - rank(b))
       .flatMap((family) => [`## ${names[family] ?? family}`, table(['Token', 'Değer', 'Ne için'], byScale(semantic.filter((token) => token.id.split('.')[0] === family)).map((token) => [`\`${token.id}\``, tokenText(token), token.description ?? '']))]),
@@ -377,7 +376,7 @@ function tokenList(): string {
 }
 function iconList(): string {
   return page(
-    front({ description: `Pakette bulunan ${iconMeta.length} ikon, kategorilere göre.`, icon: 'icons', tone: 'mint', keywords: ['ikon listesi'] }) + '\n# İkon listesi',
+    front({ description: `Pakette bulunan ${iconMeta.length} ikon, kategorilere göre.`, icon: 'icons', tone: 'success', keywords: ['ikon listesi'] }) + '\n# İkon listesi',
     'Altındaki ad dosyanın adıdır. Koddaki adı büyük harfle başlar ve `Icon` ile biter: `listen` için `ListenIcon`.',
     ...iconCategories.flatMap(({ id, label }) => {
       const members = iconMeta.filter((meta) => meta.category === id);
@@ -389,29 +388,29 @@ function iconList(): string {
     }),
   );
 }
-const isPaw = (name: string) => ['paw-fill', 'paw-loading', 'stamp-press'].includes(name);
+const isEmblem = (name: string) => ['emblem-fill', 'emblem-loading', 'stamp-press'].includes(name);
 function motionList(): string {
   const path = 'temeller/tofy-hareketleri.md';
-  const bears = manifest.motions.filter(({ name }) => !isPaw(name));
+  const bears = manifest.motions.filter(({ name }) => !isEmblem(name));
   const row = ({ name, duration, loop, use, avoid }: (typeof bears)[number]) => [`\`${name}\``, `${duration} ms${loop ? ', döner' : ''}`, use, avoid];
   return page(
-    front({ description: `Tofy’nin ${bears.length} hareketi. Her birinin tek bir yeri vardır.`, icon: 'person-walking', tone: 'morning', keywords: ['Tofy', 'Lottie', 'hareket'] }) + '\n# Tofy’nin hareketleri',
-    cards(path, bears.map(({ name, alt, use }) => ({ title: name, text: `${alt.tr} ${use}`, to: 'bilesenler/tofy-stage.md', cover: `tofy/${name}.svg` }))),
+    front({ description: `Tofy’nin ${bears.length} hareketi. Her birinin tek bir yeri vardır.`, icon: 'person-walking', tone: 'page', keywords: ['Tofy', 'Lottie', 'hareket'] }) + '\n# Tofy’nin hareketleri',
+    cards(path, bears.map(({ name, alt, use }) => ({ title: name, text: `${alt.tr} ${use}`, to: 'bilesenler/character-stage.md', cover: `tofy/${name}.svg` }))),
     '## Yeri ve durmadığı yer',
     table(['Hareket', 'Süre', 'Yeri', 'Durmadığı yer'], bears.map(row)),
     '## Duran pozları',
-    'Hareketin ardından ya da hareketsiz ekranda durur. `TofyStage`’e `pose` verilir: `<TofyStage motion="hello" pose="passport" />`.',
-    cards(path, Object.entries(poseUses).map(([name, use]) => ({ title: name, text: `${poses[name as keyof typeof poseUses].altTr} ${use}`, to: 'bilesenler/tofy-stage.md', cover: `tofy/poz/${name}.svg` }))),
+    'Hareketin ardından ya da hareketsiz ekranda durur. `CharacterStage`’e `pose` verilir: `<CharacterStage motion="hello" pose="passport" />`.',
+    cards(path, Object.entries(poseUses).map(([name, use]) => ({ title: name, text: `${poses[name as keyof typeof poseUses].altTr} ${use}`, to: 'bilesenler/character-stage.md', cover: `tofy/poz/${name}.svg` }))),
     '## Pati ve damga',
     'Uygulamada bunları bileşenler çizer. Dosyalar tanıtım, video ve başka ekipler içindir.',
-    table(['Hareket', 'Süre', 'Yeri', 'Durmadığı yer'], manifest.motions.filter(({ name }) => isPaw(name)).map(row)),
+    table(['Hareket', 'Süre', 'Yeri', 'Durmadığı yer'], manifest.motions.filter(({ name }) => isEmblem(name)).map(row)),
   );
 }
 function soundList(): string {
   const kinds = [['wood', 'Tahta', 'Sonuç. Tok ve kısa: bir şey tamamlandı.'], ['paper', 'Kâğıt', 'Hareket. Sayfa, kart, adım.'], ['ink', 'Mürekkep', 'Kazanım. Damla ve seçim.'], ['voice', 'Islık', 'Tofy. Kelime söylemez, sesini duyurur.']] as const;
   const all = Object.entries(sounds);
   return page(
-    front({ description: `${all.length} ses, ne zaman çaldığı ve ne kadar sürdüğü.`, icon: 'music', tone: 'sun', keywords: ['efekt', 'ses listesi'] }) + '\n# Ses listesi',
+    front({ description: `${all.length} ses, ne zaman çaldığı ve ne kadar sürdüğü.`, icon: 'music', tone: 'notice', keywords: ['efekt', 'ses listesi'] }) + '\n# Ses listesi',
     '<figure><img src="../.gitbook/assets/sema/ses/aileler.svg" alt="Dört ses ailesi: tahta, kâğıt, mürekkep, ıslık"></figure>',
     'Çizgideki her nokta bir sestir; sağa gittikçe ses yükselir.',
     ...kinds.flatMap(([kind, name, text]) => [`## ${name}`, text, table(['Ne zaman', 'Kodda', 'Duyulan süre', 'Düzey'], all.filter(([, sound]) => sound.kind === kind).map(([id, sound]) => [sound.when, `\`${id}\``, `${sound.audible} ms`, `${String(sound.level).replace('.', ',')} LUFS`]))]),
@@ -422,7 +421,7 @@ function soundList(): string {
 function screenReader(): string {
   const path = 'temeller/ekran-okuyucu.md';
   return page(
-    front({ description: 'VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur.', icon: 'ear-listen', tone: 'mint', keywords: ['voiceover', 'talkback', 'elle denetim'] }) + '\n# Ekran okuyucu denetimi',
+    front({ description: 'VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur.', icon: 'ear-listen', tone: 'success', keywords: ['voiceover', 'talkback', 'elle denetim'] }) + '\n# Ekran okuyucu denetimi',
     'Gerçek telefonda, gözünüz kapalı deneyin. Dili bir kez İngilizce, bir kez Türkçe yapın. Denenmeyen satır “Denenmedi” kalır.',
     '## Hareketler',
     table(['Listedeki adı', 'VoiceOver', 'TalkBack', 'Ne yapar'], gestures.map(({ name, ios, android, does }) => [name, ios, android, does])),
@@ -437,10 +436,10 @@ function screenReader(): string {
 /** Hazır metin bir işlevse örnek değerle okunur. */
 function performance(): string {
   const heavy = Object.entries(weights.components).sort(([, a], [, b]) => b - a);
-  const motions = manifest.motions.filter(({ name }) => !isPaw(name)).map(({ size }) => size.lottie.gzip / 1024);
+  const motions = manifest.motions.filter(({ name }) => !isEmblem(name)).map(({ size }) => size.lottie.gzip / 1024);
   const path = 'temeller/performans.md';
   return page(
-    front({ description: 'Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.', icon: 'gauge-high', tone: 'mint', keywords: ['boyut', 'yükleme', 'hız'] }) + '\n# Performans',
+    front({ description: 'Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.', icon: 'gauge-high', tone: 'success', keywords: ['boyut', 'yükleme', 'hız'] }) + '\n# Performans',
     '## Bütçe',
     `Çocuğun soru ekranı bütün koduyla ${kb(weights.totals.question!.kb)}. Her sayının bir sınırı var, aşılırsa yayın durur.`,
     `<figure><img src="../.gitbook/assets/sema/performans/butce.svg" alt="${drawings['performans/butce']!.alt}"></figure>`,
@@ -456,7 +455,7 @@ function performance(): string {
     ),
     '## Ağır ekranı ayrı yükleyin',
     'Takvim, tablo ve uzun listeli seçim yetişkin ekranındadır. Çocuğun indirdiği dosyaya girmesin.',
-    "{% tabs %}\n\n{% tab title=\"React\" %}\n\n```tsx\nconst Report = lazy(() => import('./Report.tsx'));\n\n<Suspense fallback={<LoadingPaws />}>\n  <Report />\n</Suspense>;\n```\n\n{% endtab %}\n\n{% tab title=\"Expo Router\" %}\n\n```tsx\n// app/family/report.tsx: her rota kendi dosyasıdır, ekran açılınca yüklenir.\nexport { Report as default } from '../../screens/Report';\n```\n\n{% endtab %}\n\n{% endtabs %}",
+    "{% tabs %}\n\n{% tab title=\"React\" %}\n\n```tsx\nconst Report = lazy(() => import('./Report.tsx'));\n\n<Suspense fallback={<LoadingState />}>\n  <Report />\n</Suspense>;\n```\n\n{% endtab %}\n\n{% tab title=\"Expo Router\" %}\n\n```tsx\n// app/family/report.tsx: her rota kendi dosyasıdır, ekran açılınca yüklenir.\nexport { Report as default } from '../../screens/Report';\n```\n\n{% endtab %}\n\n{% endtabs %}",
     '## Hareket neden takılmaz',
     list(['Yalnızca `transform` ve `opacity` canlanır. Tarayıcı sayfayı yeniden dizmez.', 'React Native’de hareket arayüz iş parçacığında koşar. JavaScript meşgulken de akar.', 'Ekrandan çıkan ya da arka sekmede kalan Tofy durur.', 'Ekranda aynı anda tek Tofy ve tek hareket vardır.']),
     '## En ağır on bileşen',
@@ -484,11 +483,11 @@ function messageList(): string {
     .map(([group, texts]) => ({ group, rows: Object.entries(texts).map(([key, value]) => [`\`${key}\``, sample(value), sample(turkish[group]?.[key])]).filter(([, text]) => text) }))
     .filter(({ rows }) => rows.length > 0);
   return page(
-    front({ description: 'Bileşenlerin içinde duran bütün sözler, İngilizce ve Türkçe.', icon: 'language', tone: 'passport', keywords: ['çeviri', 'messages', 'locale'] }) + '\n# Hazır metinler',
-    `Bileşenler ${sets.reduce((sum, { rows }) => sum + rows.length, 0)} sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için \`TofyProvider\` bileşenine \`messages\` verin.`,
+    front({ description: 'Bileşenlerin içinde duran bütün sözler, İngilizce ve Türkçe.', icon: 'language', tone: 'brand', keywords: ['çeviri', 'messages', 'locale'] }) + '\n# Hazır metinler',
+    `Bileşenler ${sets.reduce((sum, { rows }) => sum + rows.length, 0)} sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için \`AppProvider\` bileşenine \`messages\` verin.`,
     '## Kendi butonunuzda',
     'Ortak sözler uygulamanın kendi parçalarında da kullanılır. Sağlayıcının dili değişince söz de değişir.',
-    both("import { CloseIcon } from '@tofygo/icons';\nimport { commonTexts, IconButton, useMessages } from '@tofygo/ui';\n\nexport function CloseButton({ onClose }: { onClose: () => void }) {\n  const { close } = useMessages(commonTexts);\n  return <IconButton icon={CloseIcon} label={close} onPress={onClose} />;\n}", 'CloseButton.tsx', { web: true, native: true }),
+    both("import { CloseIcon } from '@ds/icons';\nimport { commonTexts, IconButton, useMessages } from '@ds/ui';\n\nexport function CloseButton({ onClose }: { onClose: () => void }) {\n  const { close } = useMessages(commonTexts);\n  return <IconButton icon={CloseIcon} label={close} onPress={onClose} />;\n}", 'CloseButton.tsx', { web: true, native: true }),
     ...sets.flatMap(({ group, rows }) => [`## ${group === 'common' ? 'Ortak sözler' : group}`, table(['Anahtar', 'English', 'Türkçe'], rows as string[][])]),
   );
 }
@@ -506,7 +505,7 @@ export async function pages(): Promise<Map<string, string>> {
   files.set(
     'bilesenler/README.md',
     page(
-      front({ description: `React ve React Native için aynı ad ve aynı prop'larla ${components.length} bileşen.`, icon: 'cubes', tone: 'mint' }) + '\n# Bileşenler',
+      front({ description: `React ve React Native için aynı ad ve aynı prop'larla ${components.length} bileşen.`, icon: 'cubes', tone: 'success' }) + '\n# Bileşenler',
       `Her sayfa aynı sırayla gider. Önce ne işe yaradığı ve kuralları gelir, sonra kodu. Tasarımcı ilk yarıyı, geliştirici ikinci yarıyı okur.`,
       cards('bilesenler/README.md', groups.map(({ name, text }) => ({ title: name, text: `${components.filter(({ group }) => group === name).length} bileşen. ${text}`, to: groupPath(name), cover: `sema/kapak/${groupPath(name).slice(11, -3)}.svg` }))),
       '## Hepsi bir arada',
@@ -518,7 +517,7 @@ export async function pages(): Promise<Map<string, string>> {
   files.set(
     'ekranlar/README.md',
     page(
-      front({ description: 'Bileşenlerin bir araya gelmiş hâli. Kopyalayın, kendi verinizi koyun.', icon: 'mobile-screen', tone: 'night' }) + '\n# Örnek ekranlar',
+      front({ description: 'Bileşenlerin bir araya gelmiş hâli. Kopyalayın, kendi verinizi koyun.', icon: 'mobile-screen', tone: 'finale' }) + '\n# Örnek ekranlar',
       'Bir bileşenin nasıl durduğunu en iyi ekran anlatır. Buradaki ekranlar iki platformda da aynı koddan çizilir.',
       cards('ekranlar/README.md', ready.map(({ id, title, text, story }) => ({ title, text, to: `ekranlar/${id}.md`, cover: `kapak/${story}-dar.png` }))),
       '## Ekranların ortak kuralları',

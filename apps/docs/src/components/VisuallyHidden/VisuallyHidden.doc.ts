@@ -8,7 +8,7 @@ export default {
     { text: 'İkonun adıysa: ikonun kendi `label` prop’u vardır', use: 'Icon' },
     { text: 'Butonun adıysa: `label` prop’u vardır', use: 'IconButton' },
   ],
-  anatomy: { story: 'Overview', parts: [{ name: 'Yazı', selector: '.tg-hidden', text: '1 px yer tutar ve kırpılır. Komşusunu itmez, sayfayı taşırmaz.' }] },
+  anatomy: { story: 'Overview', parts: [{ name: 'Yazı', selector: '.ds-hidden', text: '1 px yer tutar ve kırpılır. Komşusunu itmez, sayfayı taşırmaz.' }] },
   rules: [
     { id: 'same-news', do: 'Gören de duyan da üç yıldızı biliyor.', dont: 'Bilgi yalnızca ekran okuyucuya veriliyor.', why: 'Gizli yazı görünenin karşılığıdır. Gören çocuğun bilmediği bir şeyi söylüyorsa o yazı ekranda olmalıdır.' },
     { id: 'no-repeat', do: 'Ekranda yazanı yinelemiyor.', dont: 'Ekrandaki yazı bir kez de gizli yazılmış.', why: 'Ekran okuyucu aynı cümleyi iki kez okur ve çocuk ikinci bir şey var sanır.' },

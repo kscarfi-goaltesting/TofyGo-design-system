@@ -1,5 +1,5 @@
 import type { InputHTMLAttributes } from 'react';
-import type { TextFieldKind, TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
+import type { TextFieldKind, TextFieldProps as CoreTextFieldProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { CharactersLeft, FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { useTextEntry } from '../internal/form-field.ts';
@@ -30,7 +30,7 @@ export function TextField({ defaultValue = '', kind = 'text', autoComplete, icon
           autoComplete={autoComplete ?? props.autoComplete}
         />
         {suffix && (
-          <span id={ids.suffix} className="tg-field__suffix">
+          <span id={ids.suffix} className="ds-field__suffix">
             {suffix}
           </span>
         )}

@@ -1,5 +1,5 @@
-import { imageRatios } from '@tofygo/core';
-import { Card, Grid, Heading, Image, Stack, Text } from '@tofygo/ui';
+import { imageRatios } from '@ds/core';
+import { Card, Grid, Heading, Image, Stack, Text } from '@ds/ui';
 import { pictures, scenes, words } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 

@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { getTokens } from '@tofygo/tokens/native';
+import { getTokens } from '@ds/tokens/native';
 import type { RuleExamples } from '../../docs/src/doc.ts';
 import type { Meta, StoryObj } from '../../docs/src/story.ts';
 

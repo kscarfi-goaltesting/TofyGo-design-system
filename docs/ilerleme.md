@@ -25,7 +25,7 @@ Yeni oturum buradan devam eder.
 ## Bir sonraki oturum için
 
 - Bileşen nasıl yazılır: [yazım kılavuzu](bilesen-yazimi.md). Bir bileşeni denetleyen komut: `node scripts/check.ts Button`.
-- Kurulum: `pnpm install && pnpm tokens`. Token çıktıları depoda durmaz, kurulumdan sonra üretilir.
+- Kurulum: `pnpm install`. Üretilen dosyalar depoda durmaz, kurulum onları kendisi üretir. Markayı ya da tokenları değiştirince `pnpm marka`.
 - Kalite kapısı: `pnpm verify`. Tek adım için `pnpm verify --only lint,tip`, adımların listesi için `pnpm verify --list`.
 - Adresler ve ortak sürüm tek yerde: `docs/yayin.json`.
 - `node scripts/index.ts` dizin dosyalarını yeniler; bitmemiş bileşen dışa aktarılmaz.

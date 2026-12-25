@@ -1,5 +1,5 @@
-import { controlSizes, resetWarnings } from '@tofygo/core';
-import { CloseIcon, ListenIcon, StarIcon } from '@tofygo/icons';
+import { controlSizes, resetWarnings } from '@ds/core';
+import { CloseIcon, ListenIcon, StarIcon } from '@ds/icons';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
 import { IconButton } from './IconButton.tsx';
@@ -37,13 +37,13 @@ describe('IconButton', () => {
     await expectNoAxeProblems(container);
   });
 
-  it('çocuk ekranında "xs" ve "critical" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
+  it('çocuk ekranında "xs" ve "danger" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
     resetWarnings();
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const both = (
       <>
         <IconButton icon={CloseIcon} label="Close" size="xs" />
-        <IconButton icon={CloseIcon} label="Delete" variant="critical" />
+        <IconButton icon={CloseIcon} label="Delete" variant="danger" />
       </>
     );
     await render(both, { audience: 'adult' });

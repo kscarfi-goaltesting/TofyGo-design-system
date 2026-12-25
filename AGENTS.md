@@ -12,9 +12,9 @@ When rules conflict, this order decides: child safety and accessibility, brand, 
 
 ## Setup
 
-The packages are not on a registry. They install from the GitHub release page of this repository: every package is a file named `tofygo-<name>-<version>.tgz`. Then put `TofyProvider` once at the root. With pnpm, add `blockExoticSubdeps: false` to `pnpm-workspace.yaml`.
+The packages are not on a registry. They install from the GitHub release page of this repository: every package is a file named `tofygo-<name>-<version>.tgz`. Then put `AppProvider` once at the root. With pnpm, add `blockExoticSubdeps: false` to `pnpm-workspace.yaml`.
 
-<!-- tg:begin root -->
+<!-- ds:begin root -->
 React:
 
 ```bash
@@ -25,14 +25,14 @@ npm install $R/tofygo-react-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo-art-1.
 ```tsx
 import '@tofygo/react/styles.css';
 import '@tofygo/art/fonts.css';
-import { TofyProvider } from '@tofygo/react';
+import { AppProvider } from '@tofygo/react';
 import App from './App';
 
 export default function Root() {
   return (
-    <TofyProvider>
+    <AppProvider>
       <App />
-    </TofyProvider>
+    </AppProvider>
   );
 }
 ```
@@ -48,7 +48,7 @@ npm install $R/tofygo-react-native-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo
 import { useFonts } from 'expo-font';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { fontSources } from '@tofygo/art/native';
-import { TofyProvider } from '@tofygo/react-native';
+import { AppProvider } from '@tofygo/react-native';
 import App from './App';
 
 export default function Root() {
@@ -57,26 +57,26 @@ export default function Root() {
 
   return (
     <SafeAreaProvider>
-      <TofyProvider>
+      <AppProvider>
         <App />
-      </TofyProvider>
+      </AppProvider>
     </SafeAreaProvider>
   );
 }
 ```
 
-If the app shows messages with `useToast`, put `<ToastProvider>` right inside `TofyProvider`.
-<!-- tg:end -->
+If the app shows messages with `useToast`, put `<ToastProvider>` right inside `AppProvider`.
+<!-- ds:end -->
 
-<!-- tg:begin peers -->
+<!-- ds:begin peers -->
 The app also installs these native modules: `lottie-react-native` ^7.5.0, `react` ^19.0.0, `react-native` 0.88.x, `react-native-gesture-handler` ^3.3.0, `react-native-keyboard-controller` ^1.22.0, `react-native-reanimated` ~4.7.0, `react-native-safe-area-context` ^5.11.0, `react-native-svg` ^15.16.0, `react-native-worklets` 0.13.x.
-<!-- tg:end -->
+<!-- ds:end -->
 
 Two settings that are easy to miss in React Native. Without `"userInterfaceStyle": "automatic"` in `app.json` the dark theme never comes. Import icons one by one, `import { ListenIcon } from '@tofygo/icons/icons/Listen'`: Metro keeps all of them when you import from the root.
 
-Metro must know the `.lottie` files of Tofy: `module.exports = withTofyMotion(getDefaultConfig(__dirname))` in `metro.config.js`, with `withTofyMotion` from `@tofygo/motion/metro`.
+Metro must know the `.lottie` files of Tofy: `module.exports = withCharacterMotion(getDefaultConfig(__dirname))` in `metro.config.js`, with `withCharacterMotion` from `@tofygo/motion/metro`.
 
-What `TofyProvider` decides:
+What `AppProvider` decides:
 
 | Prop | Value |
 | --- | --- |
@@ -88,7 +88,7 @@ What `TofyProvider` decides:
 | `createAudio`, `createVideo` | The players. Web uses the player of the browser; in React Native the app gives them |
 | `createSpeech` | The microphone. Needed for `SpeakButton` |
 
-Wrap adult screens in `<TofyProvider audience="adult">`. The nearest provider wins. Never write code that asks which theme is on; tokens already know.
+Wrap adult screens in `<AppProvider audience="adult">`. The nearest provider wins. Never write code that asks which theme is on; tokens already know.
 
 ## Write a screen
 
@@ -102,7 +102,7 @@ Wrap adult screens in `<TofyProvider audience="adult">`. The nearest provider wi
 
 A complete question screen. `useAnswerFlow` keeps the order of listen again, hint, answer:
 
-<!-- tg:begin first-screen -->
+<!-- ds:begin first-screen -->
 ```tsx
 import { useState } from 'react';
 import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, useAnswerFlow } from '@tofygo/react';
@@ -145,7 +145,7 @@ export default function QuestionScreen() {
   );
 }
 ```
-<!-- tg:end -->
+<!-- ds:end -->
 
 When the question has a sound, `useAudio` plays it. Give the result to `QuestionHeader`, so its button and "Listen" in the bar share one player. The hint opens under the options after "Show a hint":
 
@@ -170,7 +170,7 @@ const next = () => {
 
 Sentences come from the component list. For props, rules and examples use `get_component`, or `apps/docs/src/components/<Name>/<Name>.doc.ts`.
 
-<!-- tg:begin components -->
+<!-- ds:begin components -->
 The system has 120 components.
 
 ### Text and layout
@@ -302,7 +302,7 @@ The system has 120 components.
 
 ### Journey
 
-- `PawProgress`: Shows the four skills of a city with the four fingers of the paw.
+- `SkillProgress`: Shows the four skills of a city with the four fingers of the paw.
 - `Stamp`: The stamp of a finished city, or the place of a stamp not pressed yet.
 - `PassportPage`: A page of the passport: pressed stamps and the places of the next cities.
 - `JourneyMap`: The road between cities: visited cities, where the child is, and the next stop.
@@ -313,14 +313,14 @@ The system has 120 components.
 
 ### Tofy
 
-- `TofyStage`: The stage of Tofy: plays one of his motions once, in the right place.
+- `CharacterStage`: The stage of Tofy: plays one of his motions once, in the right place.
 - `SpeechBubble`: The warm box, without a tail, that carries what Tofy says.
 - `Celebration`: A full-screen moment that plays once when a task or a city is finished.
 - `ScreenTransition`: Brings the new screen by sliding it like a passport page.
 
 ### States
 
-- `LoadingPaws`: Four fingers that fill in turn while a whole screen is on its way.
+- `LoadingState`: Four fingers that fill in turn while a whole screen is on its way.
 - `OfflineState`: Says that there is no connection, blames no one and offers to try again.
 - `DayDone`: The night screen at the end of the day that makes closing the app a good ending.
 - `ParentGate`: Asks a short multiplication before entering a place for adults.
@@ -331,24 +331,24 @@ The system has 120 components.
 - `ReportBars`: Horizontal bars that compare a few numbers and bring out the largest. Adult screens only.
 - `ChildRow`: The row of one child in a list: name and the last thing they did. Adult screens only.
 - `ActivityRow`: The row of one finished job: what, when and its result in words. Adult screens only.
-<!-- tg:end -->
+<!-- ds:end -->
 
 Pairs that are often mixed up:
 
 - Answer to a question: `AnswerGroup`, not `RadioGroup`. `RadioGroup` is for settings and forms.
 - After an answer: `FeedbackBar`, not `Toast` or `Alert`. End of a task: `Celebration`. End of the day: `DayDone`.
-- Whole screen is loading: `LoadingPaws`. One part is loading: `Spinner`. Layout is known: `Skeleton`.
-- Progress in a lesson: `LessonProgress`. The four skills of a city: `PawProgress`. A file: `ProgressBar`.
+- Whole screen is loading: `LoadingState`. One part is loading: `Spinner`. Layout is known: `Skeleton`.
+- Progress in a lesson: `LessonProgress`. The four skills of a city: `SkillProgress`. A file: `ProgressBar`.
 - A word: `AudioButton`. A story: `AudioPlayer`.
 - Applies at once: `Switch`. Applies when saved: `Checkbox`.
 - News that something is done: `Toast`. A situation inside the page: `Alert`. Something about the whole screen: `Banner`.
 - A decision: `Dialog`. A list or a choice tied to this screen: `Sheet`.
 
-Hooks with the logic already written, exported by both libraries. Also `useAudio`, `useAtLeast`, `useEffects`, `useReducedMotion` and `useTofy`; `useScope` only in React, `useTokens` only in React Native:
+Hooks with the logic already written, exported by both libraries. Also `useAudio`, `useAtLeast`, `useEffects`, `useReducedMotion` and `useApp`; `useScope` only in React, `useTokens` only in React Native:
 
-<!-- tg:begin hooks -->
-`useAnswerFlow`, `useAudioPlayer`, `useCelebration`, `useDayDone`, `useDisclosure`, `useFileUpload`, `useHiddenObjects`, `useJourney`, `useLoadingDelay`, `useMatchPairs`, `useMemoryGame`, `useMessages`, `usePagination`, `usePawProgress`, `useReorder`, `useSelection`, `useSpeaking`, `useSpeech`, `useSpell`, `useStepper`, `useStopwatch`.
-<!-- tg:end -->
+<!-- ds:begin hooks -->
+`useAnswerFlow`, `useAudioPlayer`, `useCelebration`, `useDayDone`, `useDisclosure`, `useFileUpload`, `useHiddenObjects`, `useJourney`, `useLoadingDelay`, `useMatchPairs`, `useMemoryGame`, `useMessages`, `usePagination`, `useSkillProgress`, `useReorder`, `useSelection`, `useSpeaking`, `useSpeech`, `useSpell`, `useStepper`, `useStopwatch`.
+<!-- ds:end -->
 
 ## Never
 
@@ -364,7 +364,7 @@ Look:
 
 - No gradient, shadow, glow, glass, blur, outlined drawing or puffy button. Show height with surface color.
 - No raw color, size, duration, easing or font. Everything comes from tokens.
-- No red. A miss is `not-yet`; deleting is `critical`. The coral tone is not an error color.
+- No red. A miss is `not-yet`; deleting is `danger`. The coral tone is not an error color.
 - White text only on passport purple and night train. Never on green or yellow.
 - At most one bright yellow area and one primary button on a screen.
 - Do not redraw or recolor Tofy, the logo, stamps or scenes.
@@ -431,23 +431,28 @@ Documents are Turkish; code, props and file names are English. Read [CLAUDE.md](
 
 | Path | What it holds |
 | --- | --- |
-| `packages/tokens` | The only source of color, size, type, motion and sound values |
+| `brands/tofygo` | Everything that is TofyGo: raw colors, fonts, corners, curves, logo, paw print, Tofy, stamps, sounds, own sentences |
+| `packages/brand` | Reads and checks a brand folder, writes the generated half of the packages |
+| `packages/tokens` | The only source of color, size, type, motion and sound values; raw values come from the brand |
 | `packages/core` | Prop types, state machines and built-in messages; no interface |
 | `packages/react`, `packages/react-native` | The two libraries, same names and props |
-| `packages/icons`, `packages/motion`, `packages/art` | Icons, Tofy motions, brand artwork |
+| `packages/icons`, `packages/motion`, `packages/art` | Icons, character motions and sounds, artwork; files come from the brand |
 | `packages/lint` | ESLint, Stylelint and copy rules |
 | `packages/mcp-server` | This system as an MCP server |
 | `apps/docs`, `apps/docs-native` | Storybook for web, and for React Native in the browser |
 | `docs/bilesen-matrisi.json` | The list of components: platforms, audience, sizes |
 
 ```bash
-pnpm install && pnpm tokens         # once; everything reads packages/tokens/dist
+pnpm install                        # also builds every brand into the packages
+pnpm marka                          # again after a change in brands/ or in the tokens
 node scripts/check.ts Button Card   # every check for these components
 pnpm lint                           # ESLint and Stylelint, no warnings allowed
 pnpm ai                             # rewrites the generated parts below; --check only looks
 ```
 
-- `pnpm ai` writes the blocks between `tg:begin` and `tg:end` in this file and in DESIGN.md, all of `llms.txt` and `llms-full.txt`, and `packages/mcp-server/data/tofygo.json`. Do not edit those by hand.
+- `pnpm ai` writes the blocks between `ds:begin` and `ds:end` in this file and in DESIGN.md, all of `llms.txt` and `llms-full.txt`, and `packages/mcp-server/generated/data.json`. Do not edit those by hand.
+- Code in `packages/` is brand-free: names are `@ds/…`, `ds-…` and `--ds-…`, and no brand word appears there, not even in a comment. `scripts/pack.ts` writes the brand's own names into the published packages.
+- `pnpm marka:yeni <name>` opens an empty brand and lists what is missing, in order.
 - A new component needs one English line in `scripts/lib/ai-catalog.ts`.
 - A component is one commit: code for both platforms, tests, stories and document together.
 - Never write that a test passed if you did not run it.

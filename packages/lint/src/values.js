@@ -1,4 +1,5 @@
 // Ham renk, ölçü, süre, eğri ve yazı arayan tek yer. CSS'i Stylelint kuralı, TypeScript'i ESLint kuralı buradan denetler.
+import { language } from './brand.js';
 
 /** CSS'in adlı renkleri. Sistem renkleri (CanvasText) yüksek kontrast içindir, serbesttir. */
 const colorNames =
@@ -24,7 +25,7 @@ export function rawParts(property, value) {
   // Yasak görünüşün kendi kuralı var; içindeki renk ve ölçü ayrıca söylenmez.
   if (forbiddenStyle(property, value)) return [];
   // Token adları ve adresler değer değildir; yerleri boşlukla tutulur ki sıra numarası kaymasın.
-  const text = value.replace(/--[\w-]+|(?<![\w-])tg\([^)]*\)|url\([^)]*\)|(["']).*?\1/g, (part) => (isFont(property) ? part : ' '.repeat(part.length)));
+  const text = value.replace(/--[\w-]+|(?<![\w-])token\([^)]*\)|url\([^)]*\)|(["']).*?\1/g, (part) => (isFont(property) ? part : ' '.repeat(part.length)));
   if (isFont(property)) return /^\s*(?:var\(|inherit|initial|unset)/.test(text) ? [] : [{ index: 0, match: value.trim(), kind: 'font' }];
   /** @type {[RegExp, 'color' | 'measure' | 'easing'][]} */
   const patterns = [[hex, 'color'], [colorFunction, 'color'], [measure, 'measure'], [easing, 'easing'], ...(takesColor(property) ? /** @type {[[RegExp, 'color']]} */ ([[named, 'color']]) : [])];
@@ -47,11 +48,11 @@ const gradient = /\b(?:repeating-)?(?:linear|radial|conic)-gradient\(/i;
  * @param {string} value
  */
 export function forbiddenStyle(property, value) {
-  if (gradient.test(value)) return 'Gradients are not part of TofyGo. Use one flat surface: a surface.* or tone.* token, or <Surface tone="lilac">.';
+  if (gradient.test(value)) return `Gradients are not part of ${language.name}. Use one flat surface: a surface.* or tone.* token, or <Surface tone="calm">.`;
   if (!effects.test(property) || /^(?:none|normal|0|unset|initial|transparent)$/i.test(value.trim())) return null;
-  if (/stroke/i.test(property)) return 'Outlined text is not part of TofyGo. Use a text.* color that reads on the surface.';
-  if (/filter|blend/i.test(property)) return `"${property}" (blur, glass and image effects) is not part of TofyGo. Use a solid surface.* color; behind a layer use the scrim token.`;
-  return `"${property}" is not allowed: TofyGo has no shadows. Show height with surface color: surface.canvas, surface.default, surface.raised, surface.overlay.`;
+  if (/stroke/i.test(property)) return `Outlined text is not part of ${language.name}. Use a text.* color that reads on the surface.`;
+  if (/filter|blend/i.test(property)) return `"${property}" (blur, glass and image effects) is not part of ${language.name}. Use a solid surface.* color; behind a layer use the scrim token.`;
+  return `"${property}" is not allowed: ${language.name} has no shadows. Show height with surface color: surface.canvas, surface.default, surface.raised, surface.overlay.`;
 }
 
 /**

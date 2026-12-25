@@ -1,4 +1,4 @@
-import { Checkbox, CheckboxGroup, Stack } from '@tofygo/ui';
+import { Checkbox, CheckboxGroup, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const likes = [

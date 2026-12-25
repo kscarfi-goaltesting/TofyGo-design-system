@@ -36,7 +36,7 @@ describe('FeedbackBar', () => {
     await waitFor(() => expect(queryByText('Yes! That’s the one.', { includeHiddenElements: true })).toBeNull());
   });
 
-  it('Tofy yalnızca doğruda ve henüz değilde görünür', async () => {
+  it('karakter yalnızca doğruda ve henüz değilde görünür', async () => {
     const { queryByTestId, update } = await render(<FeedbackBar kind="hint" message="It says “meow”." onAction={noop} />);
     expect(queryByTestId('lottie', { includeHiddenElements: true })).toBeNull();
     await update(<FeedbackBar kind="correct" onAction={noop} />);

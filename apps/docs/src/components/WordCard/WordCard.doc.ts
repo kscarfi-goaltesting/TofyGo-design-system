@@ -11,10 +11,10 @@ export default {
   anatomy: {
     story: 'WithAudio',
     parts: [
-      { name: 'Kart', selector: '.tg-word-card', text: 'Sade beyaz zemin. Çizim lila bir lekenin üstünde durur, krem parçaları beyazda silinmez. Kenar yalnızca dokunulan kartta vardır.' },
-      { name: 'Çizim', selector: '.tg-word-face__art', text: 'TofyGo’nun kelime çizimi ya da uygulamanın görseli.' },
-      { name: 'Kelime', selector: '.tg-word-face__text', text: 'Atkinson ile yazılır. Çizimin üstüne binmez.' },
-      { name: 'Dinle butonu', selector: '.tg-word-card__audio', text: '`audio` verilince çıkar. Kartı seçmez, yalnızca kelimeyi çalar.' },
+      { name: 'Kart', selector: '.ds-word-card', text: 'Sade beyaz zemin. Çizim lila bir lekenin üstünde durur, krem parçaları beyazda silinmez. Kenar yalnızca dokunulan kartta vardır.' },
+      { name: 'Çizim', selector: '.ds-word-face__art', text: 'TofyGo’nun kelime çizimi ya da uygulamanın görseli.' },
+      { name: 'Kelime', selector: '.ds-word-face__text', text: 'Atkinson ile yazılır. Çizimin üstüne binmez.' },
+      { name: 'Dinle butonu', selector: '.ds-word-card__audio', text: '`audio` verilince çıkar. Kartı seçmez, yalnızca kelimeyi çalar.' },
     ],
   },
   rules: [
@@ -50,7 +50,7 @@ export default {
       { keys: 'Enter ya da Boşluk', does: 'Kartı seçer ya da kelimeyi çalar.' },
     ],
     says: ['umbrella, button', 'umbrella Picked, button', 'Listen: umbrella, button'],
-    notes: ['Çizim ayrıca okunmaz: kelime zaten altında yazar.', 'Basılan kartta kelimeyi yalnızca buton söyler, kartın içi ikinci kez okunmaz.', 'Durum renkten başka işaret ve kelimeyle de söylenir.', 'Native’de çalıcıyı uygulama verir: `TofyProvider` içindeki `createAudio`.'],
+    notes: ['Çizim ayrıca okunmaz: kelime zaten altında yazar.', 'Basılan kartta kelimeyi yalnızca buton söyler, kartın içi ikinci kez okunmaz.', 'Durum renkten başka işaret ve kelimeyle de söylenir.', 'Native’de çalıcıyı uygulama verir: `AppProvider` içindeki `createAudio`.'],
   },
   related: ['FlashCard', 'MemoryTile', 'MatchPair', 'AnswerGroup'],
 } satisfies ComponentDoc;

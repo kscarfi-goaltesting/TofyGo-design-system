@@ -1,7 +1,7 @@
 import { createContext, use, useCallback, useMemo, useState, type ReactNode, type Ref } from 'react';
 import { useWindowDimensions, View, type HostInstance, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
-import { breakpointNames, type BreakpointName } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import { breakpointNames, type BreakpointName } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 
 type Reached = readonly BreakpointName[];
 const ContainerContext = createContext<Reached | null>(null);

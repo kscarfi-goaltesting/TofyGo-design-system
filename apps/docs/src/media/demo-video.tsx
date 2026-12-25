@@ -1,4 +1,4 @@
-import type { AudioAdapterEvent } from '@tofygo/core';
+import type { AudioAdapterEvent } from '@ds/core';
 import { silentAudio } from './demo-sound.ts';
 import { pictures, scenes } from './index.ts';
 
@@ -13,7 +13,7 @@ export const demoCaptions = [
 
 const stills: [name: string, picture: string][] = [['london', scenes.london], ['ants', pictures.antNest]];
 
-/** Native'de videoyu uygulama oynatır; önizleme `TofyProvider`'a bu örneği verir. Görüntü tek karedir, yalnızca süre ilerler. */
+/** Native'de videoyu uygulama oynatır; önizleme `AppProvider`'a bu örneği verir. Görüntü tek karedir, yalnızca süre ilerler. */
 export const pretendVideo = (source: string, emit: (event: AudioAdapterEvent) => void) => ({
   ...silentAudio(12)(source, emit),
   setMuted: () => {},

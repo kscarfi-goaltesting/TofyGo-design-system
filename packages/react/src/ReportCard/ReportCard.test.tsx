@@ -26,7 +26,7 @@ describe('ReportCard', () => {
 
   it('yüklenirken yalnızca adı ve yer tutucu durur, sonra okuyucuya söylenir', async () => {
     const screen = await render(<ReportCard title="Class 4B" summary="Ready." nextStep={next} loading />, { audience: 'adult' });
-    expect(screen.container.querySelector('.tg-skeleton')).not.toBeNull();
+    expect(screen.container.querySelector('.ds-skeleton')).not.toBeNull();
     expect(screen.getByText(next).query()).toBeNull();
     await expect.poll(() => screen.getByRole('status').element().textContent, { timeout: 2500 }).toBe('Loading the report');
   });
@@ -53,7 +53,7 @@ describe('ReportCard', () => {
         { audience: 'adult' },
       );
       const box = (selector: string) => screen.container.querySelector(selector)!.getBoundingClientRect();
-      const [button, sentence, next] = [screen.getByRole('button').element().getBoundingClientRect(), box('.tg-report-card__step'), box('.tg-report-card__next')];
+      const [button, sentence, next] = [screen.getByRole('button').element().getBoundingClientRect(), box('.ds-report-card__step'), box('.ds-report-card__next')];
       await screen.unmount();
       // Firefox konumu kayan noktayla verir: 600 yerine 600,00002.
       expect(button.right, `${width} px`).toBeLessThanOrEqual(next.right - 16 + 0.5);

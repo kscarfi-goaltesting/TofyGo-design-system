@@ -1,4 +1,4 @@
-import { Card, Heading, Stack, TaskStars, Text } from '@tofygo/ui';
+import { Card, Heading, Stack, TaskStars, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

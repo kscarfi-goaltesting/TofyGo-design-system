@@ -1,4 +1,4 @@
-import { AudioButton, AudioPlayer, Stack, Text } from '@tofygo/ui';
+import { AudioButton, AudioPlayer, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const base = { title: 'The little seal', source: 'the-little-seal.mp3', transcript: 'Deniz has a small blue boat.', speeds: [1] };

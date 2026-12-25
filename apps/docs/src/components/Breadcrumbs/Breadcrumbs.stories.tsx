@@ -1,5 +1,5 @@
-import { breadcrumbsSizes } from '@tofygo/core';
-import { Breadcrumbs, PageHeader, Stack } from '@tofygo/ui';
+import { breadcrumbsSizes } from '@ds/core';
+import { Breadcrumbs, PageHeader, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const items = [

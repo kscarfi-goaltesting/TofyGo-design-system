@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Card, Spinner, Stack, Text } from '@tofygo/ui';
+import { Card, Spinner, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   const [words, setWords] = useState<string[] | null>(null);

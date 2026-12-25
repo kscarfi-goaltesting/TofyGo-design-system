@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { View } from 'react-native';
-import type { AlertProps as CoreAlertProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { AlertProps as CoreAlertProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { ContainerScope, useContainer, useWideItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';

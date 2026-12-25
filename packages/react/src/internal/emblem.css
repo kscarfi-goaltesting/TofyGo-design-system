@@ -1,0 +1,36 @@
+/* Boş biçim altta, dolusu üstte: parça dolarken yalnızca üsttekinin `opacity` değeri değişir. */
+.ds-emblem {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+  fill: var(--_empty);
+}
+
+.ds-emblem__full {
+  fill: var(--_full);
+  opacity: 0;
+}
+
+.ds-emblem__segment,
+.ds-emblem__base {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Zorunlu renkte dolu parça yazının rengiyle dolar, boş parça yalnızca kenardır. */
+@media (forced-colors: active) {
+  .ds-emblem:where(:not([data-flat])) {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: var(--ds-line-width-control);
+  }
+
+  .ds-emblem:where(:not([data-flat])) :where(path, ellipse) {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ds-emblem__full {
+    fill: currentcolor;
+  }
+}

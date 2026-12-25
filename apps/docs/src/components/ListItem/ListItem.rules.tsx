@@ -1,5 +1,5 @@
-import { BellIcon, FlashcardsIcon, GlobeIcon, MemoryGameIcon, UserCircleIcon } from '@tofygo/icons';
-import { Button, List, ListItem } from '@tofygo/ui';
+import { BellIcon, FlashcardsIcon, GlobeIcon, MemoryGameIcon, UserCircleIcon } from '@ds/icons';
+import { Button, List, ListItem } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const go = () => {};

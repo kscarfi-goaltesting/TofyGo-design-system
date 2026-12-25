@@ -1,6 +1,6 @@
 import { userEvent } from 'vitest/browser';
-import { listItemSizes } from '@tofygo/core';
-import { ListenIcon } from '@tofygo/icons';
+import { listItemSizes } from '@ds/core';
+import { ListenIcon } from '@ds/icons';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Stack } from '../Stack/Stack.tsx';
@@ -101,8 +101,8 @@ describe('ListItem', () => {
     expect(onSound).toHaveBeenCalledExactlyOnceWith('select');
     await update(<ListItem title="Memory Game" selected onPress={noop} />);
     await expect.element(getByRole('button')).toHaveAttribute('aria-pressed', 'true');
-    expect(container.querySelector('.tg-mark')?.hasAttribute('data-visible')).toBe(true);
-    expect(container.querySelector('.tg-list-item__arrow')).toBeNull();
+    expect(container.querySelector('.ds-mark')?.hasAttribute('data-visible')).toBe(true);
+    expect(container.querySelector('.ds-list-item__arrow')).toBeNull();
     await update(<ListItem title="Memory Game" selected href="/memory" />);
     await expect.element(getByRole('link')).toHaveAttribute('aria-current', 'true');
     await update(<ListItem title="Memory Game" selected />);
@@ -112,7 +112,7 @@ describe('ListItem', () => {
 
   it('yalnızca okunan satır kontrol değildir, oku yoktur', async () => {
     const { container } = await render(<ListItem title="Students" trailing={12} />);
-    expect(container.querySelector('button, a, .tg-press, .tg-list-item__arrow')).toBeNull();
+    expect(container.querySelector('button, a, .ds-press, .ds-list-item__arrow')).toBeNull();
   });
 
   it('dışarı çıkan satır yeni sekmede açılır; çocuk ekranında basılmaz', async () => {

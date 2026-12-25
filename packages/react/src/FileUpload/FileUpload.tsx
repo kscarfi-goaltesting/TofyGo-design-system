@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
-import { FileUploadTexts, useMessages, useUploadText, type FileUploadProps as CoreFileUploadProps, type UploadItem } from '@tofygo/core';
-import { CheckCircleIcon, CloseIcon, FileIcon, FileTableIcon, FileTextIcon, FileUploadIcon, NotYetIcon, RetryIcon, type IconData } from '@tofygo/icons';
+import { FileUploadTexts, useMessages, useUploadText, type FileUploadProps as CoreFileUploadProps, type UploadItem } from '@ds/core';
+import { CheckCircleIcon, CloseIcon, FileIcon, FileTableIcon, FileTextIcon, FileUploadIcon, NotYetIcon, RetryIcon, type IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { ProgressBar } from '../ProgressBar/ProgressBar.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
+import { useEffects } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
@@ -54,10 +54,10 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
     else setOver(true);
   };
   return (
-    <FieldShell {...field} ids={ids} group={!open} className={cx('tg-file-upload', className)}>
+    <FieldShell {...field} ids={ids} group={!open} className={cx('ds-file-upload', className)}>
       {open && (
         <span
-          className="tg-file-upload__zone tg-press"
+          className="ds-file-upload__zone ds-press"
           data-size={size}
           data-status={field.status}
           data-disabled={disabled || undefined}
@@ -77,7 +77,7 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
             {...aria}
             ref={mergedRef}
             id={ids.control}
-            className="tg-file-upload__input"
+            className="ds-file-upload__input"
             type="file"
             accept={accept?.join(',')}
             multiple={multiple}
@@ -95,26 +95,26 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
               text.pick(chosen);
             }}
           />
-          <span className="tg-file-upload__place">
+          <span className="ds-file-upload__place">
             <Icon icon={FileUploadIcon} size={size} tone={disabled ? 'inherit' : 'primary'} />
           </span>
-          <span className="tg-file-upload__ways" aria-hidden="true">
-            <span className="tg-file-upload__choose">{multiple ? messages.chooseMany : messages.choose}</span>
-            <span className="tg-file-upload__drop">{messages.drop}</span>
+          <span className="ds-file-upload__ways" aria-hidden="true">
+            <span className="ds-file-upload__choose">{multiple ? messages.chooseMany : messages.choose}</span>
+            <span className="ds-file-upload__drop">{messages.drop}</span>
           </span>
           {text.limits && (
-            <span id={ids.suffix} className="tg-file-upload__limits">
+            <span id={ids.suffix} className="ds-file-upload__limits">
               {text.limits}
             </span>
           )}
-          <span className="tg-file-upload__over" data-visible={isOver || undefined} aria-hidden="true">
+          <span className="ds-file-upload__over" data-visible={isOver || undefined} aria-hidden="true">
             <Icon icon={FileUploadIcon} size={size} tone="inherit" />
             {messages.dropActive}
           </span>
         </span>
       )}
       {files.length > 0 && (
-        <ul ref={list} className="tg-file-upload__list" aria-label={`${messages.list}: ${given.label}`}>
+        <ul ref={list} className="ds-file-upload__list" aria-label={`${messages.list}: ${given.label}`}>
           {files.map((file, index) => (
             <Row
               key={file.id}
@@ -151,18 +151,18 @@ interface RowProps {
 function Row({ file: { name, state, progress, message }, text, disabled, onRetry, onRemove }: RowProps) {
   const messages = useMessages(FileUploadTexts);
   return (
-    <li className="tg-file-upload__row" data-state={state}>
+    <li className="ds-file-upload__row" data-state={state}>
       {/* Yeniden dene butonu NotYet ile aynı oku taşır; ikisi yan yana durmaz. */}
       <Icon icon={state === 'done' ? CheckCircleIcon : state === 'not-yet' && !onRetry ? NotYetIcon : iconOf(name)} tone={state === 'done' ? 'correct' : state === 'not-yet' ? 'not-yet' : 'primary'} />
-      <span className="tg-file-upload__about">
-        <span className="tg-file-upload__name">{name}</span>
+      <span className="ds-file-upload__about">
+        <span className="ds-file-upload__name">{name}</span>
         {state === 'loading' ? (
           <ProgressBar label={messages.loading(name)} hideLabel size="sm" value={progress ?? null} max={1} valueLabel={text} />
         ) : (
-          <span className="tg-file-upload__note">{state === 'not-yet' ? (message ?? messages.stopped(name)) : text}</span>
+          <span className="ds-file-upload__note">{state === 'not-yet' ? (message ?? messages.stopped(name)) : text}</span>
         )}
       </span>
-      <span className="tg-file-upload__acts">
+      <span className="ds-file-upload__acts">
         {state === 'not-yet' && onRetry && <IconButton icon={RetryIcon} label={messages.retry(name)} size="sm" disabled={disabled} onPress={onRetry} />}
         {onRemove && <IconButton icon={CloseIcon} label={messages.remove(name)} size="sm" disabled={disabled} onPress={onRemove} />}
       </span>

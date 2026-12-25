@@ -58,6 +58,12 @@ export function measureContrast(table: TokenTable): { results: PairResult[]; exp
   return { results, expected: file.expected };
 }
 
+/** Token'ın o modda okuduğu ham renk: değişecek değer odur. `ref.accent.400` */
+function rawOf(table: TokenTable, id: string, mode: ColorMode): string {
+  for (let next: string | undefined = id; next; next = table.byId.get(next)?.alias[`${mode}|child`]) if (next.startsWith('ref.')) return ` (${next})`;
+  return '';
+}
+
 export function assertContrast(table: TokenTable): PairResult[] {
   const { results, expected } = measureContrast(table);
   const failed = results.filter((r) => !r.ok);
@@ -65,7 +71,7 @@ export function assertContrast(table: TokenTable): PairResult[] {
   if (failed.length > 0)
     throw new Error(
       `Kontrast: ${results.length} ölçümün ${failed.length} tanesi düştü.\n${failed
-        .map((f) => `  ${f.mode.padEnd(10)} ${f.fg} ${f.fgHex} / ${f.bg} ${f.bgHex}: ${f.ratio.toFixed(2)}, gereken ${f.minimum}. Öneri: ${f.suggestion ?? 'bu tonla olmaz, zemini değiştir'}`)
+        .map((f) => `  ${f.mode.padEnd(10)} ${f.fg} ${f.fgHex}${rawOf(table, f.fg, f.mode)} / ${f.bg} ${f.bgHex}${rawOf(table, f.bg, f.mode)}: ${f.ratio.toFixed(2)}, gereken ${f.minimum}. Öneri: ${f.suggestion ?? 'bu tonla olmaz, zemini değiştir'}`)
         .join('\n')}`,
     );
   return results;

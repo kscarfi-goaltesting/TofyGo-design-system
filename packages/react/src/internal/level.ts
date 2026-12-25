@@ -1,5 +1,5 @@
 import { useLayoutEffect, type RefObject } from 'react';
-import type { SoundLevel } from '@tofygo/core';
+import type { SoundLevel } from '@ds/core';
 
 /** Ses yüksekliğini öğenin `--_level` değişkenine yazar; büyümeyi CSS yapar. */
 export function useLevel(element: RefObject<HTMLElement | null>, level: SoundLevel): void {

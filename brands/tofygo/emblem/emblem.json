@@ -1,0 +1,111 @@
+{
+  "name": {
+    "en": "paw",
+    "tr": "pati"
+  },
+  "viewBox": "0 0 480 384",
+  "box": {
+    "x": 30,
+    "y": 20,
+    "width": 420,
+    "height": 342
+  },
+  "base": "M240 167c96 0 160 58 160 122 0 48-36 73-84 73-28 0-48-12-76-12s-48 12-76 12c-48 0-84-25-84-73 0-64 64-122 160-122z",
+  "segments": [
+    {
+      "cx": 76,
+      "cy": 152,
+      "rx": 46,
+      "ry": 54,
+      "rotate": -24
+    },
+    {
+      "cx": 182,
+      "cy": 78,
+      "rx": 44,
+      "ry": 58,
+      "rotate": -6
+    },
+    {
+      "cx": 298,
+      "cy": 78,
+      "rx": 44,
+      "ry": 58,
+      "rotate": 6
+    },
+    {
+      "cx": 404,
+      "cy": 152,
+      "rx": 46,
+      "ry": 54,
+      "rotate": 24
+    }
+  ],
+  "window": {
+    "segmentScale": 1.08,
+    "frame": 5.76,
+    "minWidth": 480,
+    "label": {
+      "x": 0.5,
+      "y": 0.71,
+      "width": 0.6,
+      "height": 0.32
+    }
+  },
+  "view": {
+    "width": 1600,
+    "height": 1880
+  },
+  "motions": {
+    "emblem-fill": {
+      "duration": 1400,
+      "loop": false,
+      "fps": 60,
+      "frames": 84,
+      "stillFrame": 84,
+      "cues": [
+        200,
+        310,
+        420,
+        530,
+        1150
+      ],
+      "use": "Dört beceri birlikte dolarken: tanıtım, video, kutlama.",
+      "avoid": "Tek beceri bitince. Orada SkillProgress yalnızca o parmağı doldurur.",
+      "alt": {
+        "en": "A full paw print.",
+        "tr": "Dört parmağı da dolu pati izi."
+      }
+    },
+    "emblem-loading": {
+      "duration": 2400,
+      "loop": true,
+      "fps": 60,
+      "frames": 144,
+      "stillFrame": 114,
+      "cues": [],
+      "use": "Bekleme bir saniyeyi aşınca.",
+      "avoid": "Bir saniyeden kısa beklemede. Yüzde ve halka eklenmez.",
+      "alt": {
+        "en": "A paw print fills toe by toe.",
+        "tr": "Pati izi parmak parmak doluyor."
+      }
+    },
+    "stamp-press": {
+      "duration": 900,
+      "loop": false,
+      "fps": 60,
+      "frames": 54,
+      "stillFrame": 54,
+      "cues": [
+        280
+      ],
+      "use": "Şehri olmayan bir damga basılırken.",
+      "avoid": "Şehir bitince. Orada o şehrin damgası basılır.",
+      "alt": {
+        "en": "A yellow stamp with a paw print.",
+        "tr": "Üstünde pati izi olan sarı damga."
+      }
+    }
+  }
+}

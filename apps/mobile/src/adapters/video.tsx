@@ -1,7 +1,7 @@
 import { createRef } from 'react';
 import { StyleSheet } from 'react-native';
 import { createVideoPlayer, VideoView } from 'expo-video';
-import type { CreateVideo } from '@tofygo/react-native';
+import type { CreateVideo } from '@ds/react-native';
 
 /** Videoyu çalan parça. Kontrolleri `VideoPlayer` çizer, burada yalnızca görüntü durur. */
 export const createVideo: CreateVideo = (source, emit) => {

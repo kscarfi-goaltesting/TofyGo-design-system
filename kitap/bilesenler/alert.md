@@ -1,7 +1,7 @@
 ---
 description: "Sayfanın içinde durur ve bir durumu, onunla birlikte ne yapılacağını anlatır."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "Alert"
   - "uyarı hata mesajı bilgi kutusu bildirim"
@@ -140,20 +140,20 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/critical-rare-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/critical-rare-yap.png" alt="Yap: `critical` yalnızca geri dönüşü olmayan işte."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/danger-rare-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/danger-rare-yap.png" alt="Yap: `danger` yalnızca geri dönüşü olmayan işte."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** `critical` yalnızca geri dönüşü olmayan işte.
+**Yap.** `danger` yalnızca geri dönüşü olmayan işte.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/critical-rare-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/critical-rare-yapma.png" alt="Yapma: Sıradan bir uyarı da `critical`."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/alert/danger-rare-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/alert/danger-rare-yapma.png" alt="Yapma: Sıradan bir uyarı da `danger`."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Sıradan bir uyarı da `critical`.
+**Yapma.** Sıradan bir uyarı da `danger`.
 {% endhint %}
 
 {% endcolumn %}
@@ -191,7 +191,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Sonradan gelen bilgi** | `live` verilir ve ekran okuyucu bilgiyi hemen söyler. Sayfayla birlikte gelende gerekmez. |
 | **Kapatma** | Kapatma butonu yoktur. Durum düzelince uygulama kutuyu kaldırır. |
 | **Boş hâl** | Yoktur: söylenecek durum yoksa kutu çizilmez, yeri de ayrılmaz. |
-| **Hata hâli** | Hatayı anlatmanın yolu budur: `not-yet` ya da `critical` tonu, bir cümle ve bir iş. |
+| **Hata hâli** | Hatayı anlatmanın yolu budur: `not-yet` ya da `danger` tonu, bir cümle ve bir iş. |
 
 ## Hareket
 
@@ -226,7 +226,7 @@ Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
 | <kbd>Tab</kbd> | İçindeki eyleme gelir. Kutunun kendisi odak almaz. |
 
 - Tonun kelimesi başlıktan önce okunur, ekranda yazmaz. Renk ve ikon görülmese de haberin türü anlaşılır.
-- Web'de `live` ve `critical` birlikteyse okuyucu sözünü keser. Öbür tonlar ve native, okuyucunun susmasını bekler.
+- Web'de `live` ve `danger` birlikteyse okuyucu sözünü keser. Öbür tonlar ve native, okuyucunun susmasını bekler.
 
 ## Kod
 
@@ -320,7 +320,7 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `title` (zorunlu) | `string` |  | Ne olduğu. İkonla birlikte anlamı taşır. |
 | `children` | `ReactNode` |  | Ne yapılacağı, bir ya da iki cümle. |
-| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'critical'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
 | `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
 | `action` | `ReactNode` |  | Yapılacak iş. |
 | `live` | `boolean` |  | Sonradan ortaya çıkıyorsa `true`: ekran okuyucu söyler. |

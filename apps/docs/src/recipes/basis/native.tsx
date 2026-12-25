@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, Text } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { transition, useTokens } from '@tofygo/react-native';
+import { transition, useTokens } from '@ds/react-native';
 
 export default function Press() {
   const t = useTokens();

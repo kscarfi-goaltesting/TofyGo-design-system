@@ -1,7 +1,7 @@
 ---
 description: "Tek bir evet ya da hayır sorar: kutu işaretliyse evet, boşsa hayır."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "Checkbox"
   - "onay kutusu işaret kutusu"

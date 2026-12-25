@@ -1,7 +1,7 @@
 ---
 description: "Hikâye gibi uzun bir sesi çalar ve yazılı hâlini gösterir."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "AudioPlayer"
   - "ses oynatıcı ses çalar hikâye dinleme"
@@ -171,7 +171,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Başka bir ses başlayınca** | Hikâye durur, yeri kaybolmaz. |
 | **Hata hâli** | Ses gelmezse ne olduğu yazar. Oynat butonu kaldığı yerden yeniden dener, metin yine okunur. |
 | **Dar kap** | Alt butonlar alt satıra iner. Geniş yerde `md` en çok 480, `lg` en çok 640 px olur. |
-| **Native** | Sesi çalan parçayı uygulama `TofyProvider` ile verir. Sürükleme için uygulamanın kökünde Gesture Handler bulunur. |
+| **Native** | Sesi çalan parçayı uygulama `AppProvider` ile verir. Sürükleme için uygulamanın kökünde Gesture Handler bulunur. |
 | **Uzun metin** | Başlık alt satıra iner. Hikâyenin yazısı butonla açılır ve oynatıcının altında uzar. |
 
 ## Hareket

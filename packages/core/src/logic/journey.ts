@@ -8,7 +8,7 @@ export type JourneyStopStatus = 'done' | 'current' | 'next' | 'ahead';
 
 /** Yolculuğun durumu. */
 export interface JourneyState {
-  /** Tofy'nin ve çocuğun bulunduğu durak. */
+  /** Karakterin ve çocuğun bulunduğu durak. */
   at: number;
   /** Yürünen durak. Durulunca `null`. */
   to: number | null;
@@ -57,7 +57,7 @@ export function journeyStop(at: number, index: number, reached: number = at): Jo
 /** `useJourney` ayarları. */
 export interface JourneyOptions {
   stopCount: number;
-  /** Çocuğun bulunduğu durak. Değişince Tofy oraya yürür. */
+  /** Çocuğun bulunduğu durak. Değişince karakter oraya yürür. */
   current: number;
   /** Daha önce varılan en uzak durak; uygulamanın kaydından gelir. Verilmezse `current`. */
   reached?: number | undefined;

@@ -4,13 +4,13 @@ import type { CommonProps } from './shared.ts';
 export const reportCardSizes = ['md', 'lg'] as const;
 export type ReportCardSize = (typeof reportCardSizes)[number];
 
-/** Raporun bir kartı. Yapılacak tek işle biter. Kayıp dili, düşen ok ve Tofy yoktur. @adult */
+/** Raporun bir kartı. Yapılacak tek işle biter. Kayıp dili, düşen ok ve karakter yoktur. @adult */
 export interface ReportCardProps extends CommonProps {
   /** Raporun adı. */
   title: string;
   /** Ne öğrenildiği, bir cümle. */
   summary?: string | undefined;
-  /** ReportBars, PawProgress ya da liste. */
+  /** ReportBars, SkillProgress ya da liste. */
   children?: ReactNode | undefined;
   /** Yapılacak tek iş: "Next lesson: listening, 10 minutes." */
   nextStep: string;

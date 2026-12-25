@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Text as NativeText, type StyleProp, type TextProps as NativeTextProps, type TextStyle } from 'react-native';
-import { letterWidth, realLimit, type TextProps as CoreTextProps, type TextSize } from '@tofygo/core';
-import type { Tokens, TypeStyle } from '@tofygo/tokens/native';
-import { useTokens } from '../TofyProvider/context.ts';
+import { letterWidth, realLimit, type TextProps as CoreTextProps, type TextSize } from '@ds/core';
+import type { Tokens, TypeStyle } from '@ds/tokens/native';
+import { useTokens } from '../AppProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
 import { InTextContext, useInk } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';

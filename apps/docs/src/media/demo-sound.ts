@@ -1,4 +1,4 @@
-import type { AudioAdapterEvent, CreateAudio, CreateSpeech, SpeechAdapterEvent } from '@tofygo/core';
+import type { AudioAdapterEvent, CreateAudio, CreateSpeech, SpeechAdapterEvent } from '@ds/core';
 
 /** Hikâyelerin sessiz çalıcısı: zamanı ilerletir, ses çıkarmaz. Gerçek uygulama telaffuz listesinden gelen dosyayı çalar. */
 export const silentAudio =

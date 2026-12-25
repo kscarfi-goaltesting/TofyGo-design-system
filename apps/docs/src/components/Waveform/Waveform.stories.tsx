@@ -1,5 +1,5 @@
-import { waveformSizes } from '@tofygo/core';
-import { Card, Stack, Surface, Text, Waveform } from '@tofygo/ui';
+import { waveformSizes } from '@ds/core';
+import { Card, Stack, Surface, Text, Waveform } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -48,7 +48,7 @@ export const Overview: Story = {
           <Waveform progress={0.5} size="lg" />
         </Stack>
       </Card>
-      <Surface tone="passport" rounded padding="md">
+      <Surface tone="brand" rounded padding="md">
         <Waveform size="lg" tone="inherit" />
       </Surface>
     </Stack>

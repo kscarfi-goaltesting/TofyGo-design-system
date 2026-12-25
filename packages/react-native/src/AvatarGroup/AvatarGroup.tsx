@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { AvatarGroupTexts, joinList, realLimit, useLocale, useMessages, type AvatarGroupProps as CoreAvatarGroupProps } from '@tofygo/core';
+import { AvatarGroupTexts, joinList, realLimit, useLocale, useMessages, type AvatarGroupProps as CoreAvatarGroupProps } from '@ds/core';
 import { Avatar } from '../Avatar/Avatar.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface AvatarGroupProps extends CoreAvatarGroupProps, NativeProps {}

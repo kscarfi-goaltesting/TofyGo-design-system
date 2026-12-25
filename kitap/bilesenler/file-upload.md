@@ -1,7 +1,7 @@
 ---
 description: "Yetişkinin dosya verdiği alan: seçer ya da bırakır, her dosya bir satır olur."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "FileUpload"
   - "dosya yükleme dosya yükle belge ekle"
@@ -471,7 +471,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `file-upload.border` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
+| `file-upload.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 | `file-upload.choose-fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
 | `file-upload.choose-height.md` | 40 px | `size.control.sm` |
 | `file-upload.choose-height.lg` | 48 px | `size.control.md` |
@@ -495,8 +495,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `file-upload.place.md` | 48 px |  |
 | `file-upload.place.lg` | 64 px |  |
 | `file-upload.place-fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
-| `file-upload.place-radius.md` | 16 px |  |
-| `file-upload.place-radius.lg` | 24 px |  |
+| `file-upload.place-radius.md` | 16 px | `radius.inner` |
+| `file-upload.place-radius.lg` | 24 px | `radius.card` |
 | `file-upload.pressed` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
 | `file-upload.radius` | 24 px | `radius.card` |
 | `file-upload.row-fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |

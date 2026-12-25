@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Stack, Textarea } from '@tofygo/ui';
+import { Button, Stack, Textarea } from '@ds/ui';
 
 const sentences = (text: string) => text.split(/[.!?]+/).filter((part) => part.trim() !== '').length;
 

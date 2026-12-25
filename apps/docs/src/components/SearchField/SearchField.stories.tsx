@@ -1,5 +1,5 @@
-import { searchFieldSizes } from '@tofygo/core';
-import { SearchField, Stack } from '@tofygo/ui';
+import { searchFieldSizes } from '@ds/core';
+import { SearchField, Stack } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 

@@ -1,5 +1,5 @@
-import { loadScene, loadWord, type SceneName, type WordName } from '@tofygo/art';
-import type { ImageRatio, ImageSource } from '@tofygo/core';
+import { loadScene, loadWord, type SceneName, type WordName } from '@ds/art';
+import type { ImageRatio, ImageSource } from '@ds/core';
 import type { CSSProperties } from 'react';
 import { Image } from '../Image/Image.tsx';
 import { SvgArt } from './SvgArt.tsx';
@@ -18,8 +18,8 @@ export interface PictureProps {
 export function Picture({ source, word, scene, alt, ratio, corner }: PictureProps) {
   if (source !== undefined || !(word ?? scene)) return <Image source={source ?? ''} alt={alt} ratio={ratio} corner={corner} />;
   return (
-    <span className="tg-picture" data-corner={corner} data-kind={word ? 'word' : 'scene'} style={{ '--_ratio': ratio.replace(':', '/') } as CSSProperties}>
-      <SvgArt className="tg-picture__art" name={word ?? scene!} load={() => (word ? loadWord(word) : loadScene(scene!))} label={alt} />
+    <span className="ds-picture" data-corner={corner} data-kind={word ? 'word' : 'scene'} style={{ '--_ratio': ratio.replace(':', '/') } as CSSProperties}>
+      <SvgArt className="ds-picture__art" name={word ?? scene!} load={() => (word ? loadWord(word) : loadScene(scene!))} label={alt} />
     </span>
   );
 }

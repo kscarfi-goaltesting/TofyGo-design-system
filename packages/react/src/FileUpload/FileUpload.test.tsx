@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
-import { resetWarnings, type UploadItem } from '@tofygo/core';
+import { resetWarnings, type UploadItem } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { FileUpload } from './FileUpload.tsx';
 
@@ -11,7 +11,7 @@ const inputOf = (container: Element) => container.querySelector<HTMLInputElement
 const drop = (container: Element, files: File[]) => {
   const dataTransfer = new DataTransfer();
   for (const file of files) dataTransfer.items.add(file);
-  const zone = container.querySelector('.tg-file-upload__zone')!;
+  const zone = container.querySelector('.ds-file-upload__zone')!;
   for (const type of ['dragenter', 'dragover']) zone.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer }));
   return { over: zone, drop: () => zone.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer })) };
 };

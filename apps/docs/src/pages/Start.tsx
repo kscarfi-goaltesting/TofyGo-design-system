@@ -1,8 +1,9 @@
-import { iconMeta } from '@tofygo/icons/meta';
-import manifest from '@tofygo/motion/manifest.json';
+import { brand } from '@ds/brand';
+import { iconMeta } from '@ds/icons/meta';
+import manifest from '@ds/motion/manifest.json';
 import { repository, version } from '../../../../docs/yayin.json';
-import { ArrowRightIcon } from '@tofygo/icons';
-import { Icon, Surface, TofyStage } from '@tofygo/react';
+import { ArrowRightIcon } from '@ds/icons';
+import { Icon, Surface, CharacterStage } from '@ds/react';
 import { kebab, rows, useTokenMeta } from '../doc/data.ts';
 import { Facts, List } from '../doc/kit.tsx';
 import { DocLink, Hero, Page, Section } from '../doc/layout.tsx';
@@ -13,7 +14,7 @@ import metro from '../doc/first-screen/metro.config.cjs?raw';
 import nativeRoot from '../doc/first-screen/native-root.tsx?highlight';
 import webRoot from '../doc/first-screen/web-root.tsx?highlight';
 
-const from = (...names: string[]) => names.map((name) => `${repository}/releases/download/v${version}/tofygo-${name}-${version}.tgz`).join(' \\\n  ');
+const from = (...names: string[]) => names.map((name) => `${repository}/releases/download/v${version}/${brand.scope.slice(1)}-${name}-${version}.tgz`).join(' \\\n  ');
 /** Paketler bir kayıt deposunda değil, GitHub sürüm sayfasında durur. `scripts/install-test.ts` bu yolu dener. */
 const install = {
   web: `npm install ${from('react', 'icons', 'art')}`,
@@ -57,11 +58,11 @@ export function StartPage() {
     <Page
       hero={
         <Hero
-          tone="lilac"
+          tone="calm"
           title="TofyGo Design System"
           aside={
             <div className="doc-hero__bear">
-              <TofyStage motion="hello" size="lg" />
+              <CharacterStage motion="hello" size="lg" />
             </div>
           }
         >
@@ -84,7 +85,7 @@ export function StartPage() {
         <ul className="doc-paths">
           {paths.map((path, index) => (
             <li key={path.title}>
-              <Surface tone={(['sun', 'mint', 'coral'] as const)[index]!} paw="bottom-right" rounded>
+              <Surface tone={(['notice', 'success', 'play'] as const)[index]!} emblem="bottom-right" rounded>
                 <div className="doc-paths__card">
                   <h3 className="doc-h3">{path.title}</h3>
                   <p>{path.text}</p>
@@ -131,7 +132,7 @@ export function StartPage() {
       <Section id="bilesenler" title="Bütün bileşenler">
         <div className="doc-index">
           {groups.map((group) => (
-            <Surface key={group} tone={groupTones[group] ?? 'paper'} rounded padding="md">
+            <Surface key={group} tone={groupTones[group] ?? 'record'} rounded padding="md">
               <h3 className="doc-h4">{group}</h3>
               <ul>
                 {rows

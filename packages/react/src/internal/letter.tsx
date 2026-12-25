@@ -1,5 +1,5 @@
 import { useId, type CSSProperties, type ReactNode, type Ref } from 'react';
-import type { LetterTileSize, LetterTileStatus } from '@tofygo/core';
+import type { LetterTileSize, LetterTileStatus } from '@ds/core';
 import { cx } from './cx.ts';
 import { usePress } from './press.ts';
 import { FaceBadge } from './word-face.tsx';
@@ -38,8 +38,8 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
         {name}
       </span>
       {!away && (
-        <span className="tg-letter__face" data-lit={mark ? true : undefined} lang="en">
-          <span className="tg-state" data-visible={mark ? true : undefined} />
+        <span className="ds-letter__face" data-lit={mark ? true : undefined} lang="en">
+          <span className="ds-state" data-visible={mark ? true : undefined} />
           {letter}
           {/* Taşın köşesinden dışarı taşar: harfin hiçbir parçasını örtmez. */}
           <FaceBadge status={mark} size="sm" />
@@ -48,7 +48,7 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
     </>
   );
   const box = {
-    className: cx('tg-letter', onPress && 'tg-press', className),
+    className: cx('ds-letter', onPress && 'ds-press', className),
     'data-size': size,
     'data-status': letter === null ? 'empty' : status,
     'data-next': next || undefined,

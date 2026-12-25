@@ -1,7 +1,7 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import { GamepadIcon, HomeIcon, PassportIcon } from '@tofygo/icons';
+import { GamepadIcon, HomeIcon, PassportIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { NavigationBar } from './NavigationBar.tsx';
 

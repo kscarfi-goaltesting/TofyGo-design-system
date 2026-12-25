@@ -31,10 +31,10 @@ jobs:
         if: matrix.parca == 1
         run: node --test packages/tokens/test/nested-modes.test.ts
         env:
-          TOFYGO_BROWSERS: ${{ matrix.tarayici }}
+          DS_BROWSERS: ${{ matrix.tarayici }}
       - run: node scripts/verify.ts --only web --shard ${{ matrix.parca }}/2
         env:
-          TOFYGO_BROWSERS: ${{ matrix.tarayici }}
+          DS_BROWSERS: ${{ matrix.tarayici }}
       - name: Günlük
         if: failure()
         run: tail -n 400 .gorsel/gunluk/web.txt

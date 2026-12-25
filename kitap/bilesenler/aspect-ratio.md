@@ -1,7 +1,7 @@
 ---
 description: "İçindekini belli bir en boy oranında tutan boş çerçeve."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "AspectRatio"
   - "en boy oranı"
@@ -196,7 +196,7 @@ export default function Example() {
   return (
     <Stack gap="xs">
       <AspectRatio ratio="16:9">
-        <Surface tone="lilac" paw="bottom-right" rounded>
+        <Surface tone="calm" emblem="bottom-right" rounded>
           <Text size="word">Istanbul</Text>
         </Surface>
       </AspectRatio>
@@ -219,7 +219,7 @@ export default function Example() {
   return (
     <Stack gap="xs">
       <AspectRatio ratio="16:9">
-        <Surface tone="lilac" paw="bottom-right" rounded>
+        <Surface tone="calm" emblem="bottom-right" rounded>
           <Text size="word">Istanbul</Text>
         </Surface>
       </AspectRatio>

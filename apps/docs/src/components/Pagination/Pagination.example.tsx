@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, Heading, Pagination, Stack, Text } from '@tofygo/ui';
+import { Card, Heading, Pagination, Stack, Text } from '@ds/ui';
 
 const weeks = ['December 14 to 20', 'December 7 to 13', 'November 30 to December 6', 'November 23 to 29'];
 

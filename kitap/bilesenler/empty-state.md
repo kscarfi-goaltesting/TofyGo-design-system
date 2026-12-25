@@ -1,7 +1,7 @@
 ---
 description: "Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "EmptyState"
   - "boş durum sonuç yok veri yok"
@@ -164,7 +164,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Boylar** | `md` kartın içindir. `lg` bütün ekran boşken kullanılır. |
-| **Çizim** | İkon verilmezse pati izi durur. `tofy` verilirse çocuk ekranında ikonun yerine Tofy gelir: bir hareket ya da bir poz. |
+| **Çizim** | İkon verilmezse pati izi durur. `character` verilirse çocuk ekranında ikonun yerine Tofy gelir: bir hareket ya da bir poz. |
 | **Butonsuz** | İçerik kendiliğinden gelecekse buton konmaz, ne zaman geleceği yazılır. |
 | **Dar kap** | Ortalı durur, yazı kalan yere sarılır. Buton yazısı uzunsa iki satıra iner. |
 | **Uzun metin** | Başlık ve açıklama alt satıra iner, kesilmez. Açıklama iki cümleyi geçmez. |
@@ -245,7 +245,7 @@ import { Button, EmptyState, Surface } from '@tofygo/react';
 
 export default function Example({ onPickCity }: { onPickCity?: () => void }) {
   return (
-    <Surface tone="paper" paw="bottom-right" rounded>
+    <Surface tone="record" emblem="bottom-right" rounded>
       <EmptyState size="lg" icon={PassportIcon} title="No stamps yet. Where first?" action={<Button onPress={onPickCity}>Pick a city</Button>} />
     </Surface>
   );
@@ -264,7 +264,7 @@ import { Button, EmptyState, Surface } from '@tofygo/react-native';
 
 export default function Example({ onPickCity }: { onPickCity?: () => void }) {
   return (
-    <Surface tone="paper" paw="bottom-right" rounded>
+    <Surface tone="record" emblem="bottom-right" rounded>
       <EmptyState size="lg" icon={PassportIcon} title="No stamps yet. Where first?" action={<Button onPress={onPickCity}>Pick a city</Button>} />
     </Surface>
   );
@@ -283,8 +283,8 @@ export default function Example({ onPickCity }: { onPickCity?: () => void }) {
 | `title` (zorunlu) | `string` |  | Bir cümle: "No stamps yet. Where first?" |
 | `description` | `string` |  | Başlığın yetmediği yerde ikinci bir cümle. |
 | `action` | `ReactNode` |  | Bir sonraki adım. Bir buton. |
-| `icon` | `IconData` | `PawIcon` | Boş damga yerinin içindeki ikon. Verilmezse pati izi. |
-| `tofy` | `'correct' \| 'hello' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'think' \| 'found' \| 'stamp' \| 'jump' \| 'walk' \| 'rest' \| 'peek-in' \| 'not-yet' \| 'high-five' \| 'pass-by' \| 'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign' \| 'istanbul' \| 'london' \| 'new-york' \| 'tokyo'` |  | Yalnızca çocuk ekranında: ikonun yerine Tofy. Bir hareket ya da bir poz; boş ekranda çoğu zaman `waiting`. |
+| `icon` | `IconData` | `EmblemIcon` | Boş damga yerinin içindeki ikon. Verilmezse amblem. |
+| `character` | `'istanbul' \| 'london' \| 'new-york' \| 'tokyo' \| 'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign' \| 'hello' \| 'peek-in' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'correct' \| 'not-yet' \| 'think' \| 'found' \| 'stamp' \| 'high-five' \| 'jump' \| 'walk' \| 'pass-by' \| 'rest'` |  | Yalnızca çocuk ekranında: ikonun yerine karakter. Bir hareket ya da bir poz; boş ekranda çoğu zaman `waiting`. |
 | `size` | `'md' \| 'lg'` | `'md'` | `lg` bütün ekran boşken. |
 
 <details>
@@ -312,14 +312,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `empty-state.border` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
+| `empty-state.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 | `empty-state.gap` | 24 px | `space.md` |
 | `empty-state.padding.md` | 24 px | `space.md` |
 | `empty-state.padding.lg` | 48 px | `space.xl` |
 | `empty-state.place.md` | 72 px |  |
 | `empty-state.place.lg` | 96 px |  |
-| `empty-state.radius.md` | 28 px |  |
-| `empty-state.radius.lg` | 40 px |  |
+| `empty-state.radius.md` | 28 px | `radius.place.lg` |
+| `empty-state.radius.lg` | 40 px | `radius.place.2xl` |
 | `empty-state.text-gap` | 8 px | `space.xs` |
 
 </details>
@@ -328,4 +328,4 @@ Doğrudan okuduğu anlamsal değerler: `line-width.control` `size.content.narrow
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>OfflineState</strong></td><td>Bağlantı olmadığını kimseyi suçlamadan söyler ve yeniden denetir.</td><td><a href="offline-state.md">offline-state.md</a></td><td></td></tr><tr><td><strong>Skeleton</strong></td><td>İçerik gelene kadar yerini tutan, kıpırdamayan açık lila biçim.</td><td><a href="skeleton.md">skeleton.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="passport-page.md">passport-page.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>OfflineState</strong></td><td>Bağlantı olmadığını kimseyi suçlamadan söyler ve yeniden denetir.</td><td><a href="offline-state.md">offline-state.md</a></td><td></td></tr><tr><td><strong>Skeleton</strong></td><td>İçerik gelene kadar yerini tutan, kıpırdamayan açık lila biçim.</td><td><a href="skeleton.md">skeleton.md</a></td><td></td></tr><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="passport-page.md">passport-page.md</a></td><td></td></tr></tbody></table>

@@ -1,4 +1,4 @@
-import { Stack, VideoPlayer } from '@tofygo/ui';
+import { Stack, VideoPlayer } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 import { demoCaptions } from '../../media/demo-video.tsx';
 import { pictures, scenes } from '../../media/index.ts';

@@ -1,7 +1,7 @@
 ---
 description: "Aynı içerik üstünde çalışan ikonlu işler, yalnızca yetişkin ekranında."
 icon: hand-pointer
-tone: street-light
+tone: accent
 keywords:
   - "Toolbar"
   - "araç çubuğu"

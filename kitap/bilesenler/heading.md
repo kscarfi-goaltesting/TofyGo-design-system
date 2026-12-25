@@ -1,7 +1,7 @@
 ---
 description: "Ekranın, bölümün ya da kartın adı."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Heading"
   - "başlık manşet"

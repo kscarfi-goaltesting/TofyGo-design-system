@@ -1,9 +1,9 @@
 {
-  "$description": "CityWindow: pati biçimli şehir penceresi",
+  "$description": "CityWindow: amblem biçimli şehir penceresi",
   "city-window": {
     "width": {
       "$type": "dimension",
-      "$description": "480 px altında şehirler görünmez, düz pati kalır",
+      "$description": "480 px altında şehirler görünmez, düz amblem kalır",
       "lg": {
         "$value": {
           "value": 480,
@@ -23,46 +23,46 @@
     },
     "text-gap": {
       "$type": "dimension",
-      "$description": "Yastığa sığmayan ad ile patinin arası",
+      "$description": "Yastığa sığmayan ad ile amblemin arası",
       "$value": "{space.xs}"
     },
-    "paw": {
+    "emblem": {
       "$type": "color",
-      "$value": "{ink.passport.fill}"
+      "$value": "{person.1.fill}"
     },
     "text": {
       "$type": "color",
-      "$value": "{ink.passport.text}"
+      "$value": "{person.1.text}"
     },
     "day": {
       "$type": "color",
-      "$description": "Dar yerde parmaklar: bir günün dört saati",
+      "$description": "Dar yerde parçalar: bir günün dört saati",
       "morning": {
-        "$value": "{tone.street-light.surface}"
+        "$value": "{tone.accent.surface}"
       },
       "noon": {
-        "$value": "{ink.dusk.fill}"
+        "$value": "{person.2.fill}"
       },
       "afternoon": {
-        "$value": "{tone.coral.paw}"
+        "$value": "{tone.play.emblem}"
       },
       "evening": {
-        "$value": "{tone.night.paw}"
+        "$value": "{tone.finale.emblem}"
       }
     },
     "frame": {
       "$type": "color",
       "$description": "Parmağın çerçevesi",
-      "$value": "{ink.night-train.fill}"
+      "$value": "{person.5.fill}"
     },
     "wait": {
       "$type": "color",
-      "$description": "Şehrin çizimi gelene kadar parmağın içi",
+      "$description": "Şehrin çizimi gelene kadar parçanın içi",
       "$value": "{fill.primary.subtle}"
     },
     "lift": {
       "$type": "dimension",
-      "$description": "Fare gelince şehrin parmağı bu kadar kalkar",
+      "$description": "Fare gelince şehrin parçası bu kadar kalkar",
       "$value": {
         "value": 8,
         "unit": "px"

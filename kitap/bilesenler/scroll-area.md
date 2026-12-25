@@ -1,7 +1,7 @@
 ---
 description: "Uzun içeriği ekranın bir bölümünde kaydıran, devamı olduğunu gösteren alan."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "ScrollArea"
   - "kaydırma alanı"

@@ -13,11 +13,11 @@ export default {
   anatomy: {
     story: 'Settings',
     parts: [
-      { name: 'Satır', selector: '.tg-list-item__row', text: 'Tamamı dokunulur. Basılı ton yazının iki yanından 12 px taşar.' },
-      { name: 'İkon', selector: '.tg-list-item__leading', text: 'İsteğe bağlı. Yumuşak bir yastığın üstünde durur.' },
-      { name: 'Ad', selector: '.tg-list-item__title', text: 'Satırın adı. Altına kısa bir açıklama gelebilir.' },
-      { name: 'Sondaki bilgi', selector: '.tg-list-item__trailing', text: 'Şu anki değer ya da sayı. Dokunulmaz.' },
-      { name: 'Ok', selector: '.tg-list-item__arrow', text: 'Dokunulan satırda kendiliğinden gelir. Seçilen satırda yerini onay işareti alır.' },
+      { name: 'Satır', selector: '.ds-list-item__row', text: 'Tamamı dokunulur. Basılı ton yazının iki yanından 12 px taşar.' },
+      { name: 'İkon', selector: '.ds-list-item__leading', text: 'İsteğe bağlı. Yumuşak bir yastığın üstünde durur.' },
+      { name: 'Ad', selector: '.ds-list-item__title', text: 'Satırın adı. Altına kısa bir açıklama gelebilir.' },
+      { name: 'Sondaki bilgi', selector: '.ds-list-item__trailing', text: 'Şu anki değer ya da sayı. Dokunulmaz.' },
+      { name: 'Ok', selector: '.ds-list-item__arrow', text: 'Dokunulan satırda kendiliğinden gelir. Seçilen satırda yerini onay işareti alır.' },
     ],
   },
   rules: [

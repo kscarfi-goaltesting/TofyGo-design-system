@@ -1,7 +1,7 @@
 import { createContext, use } from 'react';
 import type { HostInstance, ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 
 /** SafeAreaScreen bıraktığı payı içeridekine sıfır gösterir. Pencerenin gerçek payı burada kalır. */
 export const WindowInsetsContext = createContext<EdgeInsets | null>(null);

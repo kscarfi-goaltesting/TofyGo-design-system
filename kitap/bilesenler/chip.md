@@ -1,7 +1,7 @@
 ---
 description: "Bir iki kelimelik, tam yuvarlak seçenek: süzgeç, konu seçimi ya da kaldırılabilen etiket."
 icon: hand-pointer
-tone: street-light
+tone: accent
 keywords:
   - "Chip"
   - "süzgeç filtre seçilebilir etiket"

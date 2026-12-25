@@ -1,7 +1,7 @@
 ---
 description: "Ebeveyne ya da öğretmene bir konuyu anlatan ve yapılacak tek işle biten rapor kartı."
 icon: chart-simple
-tone: sun
+tone: notice
 keywords:
   - "ReportCard"
   - "rapor kartı özet"
@@ -286,7 +286,7 @@ export default function Example({ loading, onOpenLesson }: { loading?: boolean; 
 | `title` (zorunlu) | `string` |  | Raporun adı. |
 | `nextStep` (zorunlu) | `string` |  | Yapılacak tek iş: "Next lesson: listening, 10 minutes." |
 | `summary` | `string` |  | Ne öğrenildiği, bir cümle. |
-| `children` | `ReactNode` |  | ReportBars, PawProgress ya da liste. |
+| `children` | `ReactNode` |  | ReportBars, SkillProgress ya da liste. |
 | `action` | `ReactNode` |  | O işi başlatan buton. |
 | `loading` | `boolean` |  | Veri beklenirken `true`. Yeri baştan ayrılır, sayfa zıplamaz. |
 | `emptyText` | `string` |  | Bilgi yokken görünen cümle. Verilirse `children` yerine yazılır. |
@@ -340,4 +340,4 @@ Doğrudan okuduğu anlamsal değerler: `line-width.control` `measure`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>ReportBars</strong></td><td>Birkaç sayıyı yan yana koyup en büyüğünü öne çıkaran yatay çubuklar.</td><td><a href="report-bars.md">report-bars.md</a></td><td></td></tr><tr><td><strong>PawProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="paw-progress.md">paw-progress.md</a></td><td></td></tr><tr><td><strong>ActivityRow</strong></td><td>Yapılmış tek bir işin satırı: ne, ne zaman ve sonucu kelimeyle.</td><td><a href="activity-row.md">activity-row.md</a></td><td></td></tr><tr><td><strong>DescriptionList</strong></td><td>Bir kaydın bilgilerini ad ve değer çiftleri olarak dizer.</td><td><a href="description-list.md">description-list.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="card.md">card.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>ReportBars</strong></td><td>Birkaç sayıyı yan yana koyup en büyüğünü öne çıkaran yatay çubuklar.</td><td><a href="report-bars.md">report-bars.md</a></td><td></td></tr><tr><td><strong>SkillProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="skill-progress.md">skill-progress.md</a></td><td></td></tr><tr><td><strong>ActivityRow</strong></td><td>Yapılmış tek bir işin satırı: ne, ne zaman ve sonucu kelimeyle.</td><td><a href="activity-row.md">activity-row.md</a></td><td></td></tr><tr><td><strong>DescriptionList</strong></td><td>Bir kaydın bilgilerini ad ve değer çiftleri olarak dizer.</td><td><a href="description-list.md">description-list.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="card.md">card.md</a></td><td></td></tr></tbody></table>

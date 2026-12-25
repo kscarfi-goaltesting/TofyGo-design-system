@@ -1,9 +1,9 @@
 import { useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { useControllableState, type CheckboxProps as CoreCheckboxProps } from '@tofygo/core';
-import { CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
+import { useControllableState, type CheckboxProps as CoreCheckboxProps } from '@ds/core';
+import { CheckCircleIcon, NotYetIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { Choice, ChoiceBox } from '../internal/choice.tsx';
 import { useRowItem } from '../internal/container.tsx';

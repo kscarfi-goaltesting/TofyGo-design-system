@@ -1,5 +1,5 @@
-import { BookIcon } from '@tofygo/icons';
-import { Chip, Stack } from '@tofygo/ui';
+import { BookIcon } from '@ds/icons';
+import { Chip, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

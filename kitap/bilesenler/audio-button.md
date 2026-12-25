@@ -1,7 +1,7 @@
 ---
 description: "Bir kelimeyi ya da cümleyi çalan büyük buton."
 icon: volume-high
-tone: coral
+tone: play
 keywords:
   - "AudioButton"
   - "dinle ses butonu kelimeyi çal hoparlör"
@@ -171,7 +171,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Hata hâli** | Ses gelmezse ikon değişir ve altında “No sound right now. Try again.” yazar. Yeniden dokununca yeniden dener. |
 | **Paylaşılan ses** | Aynı sesi ekrandaki başka bir buton da çalacaksa `source` olarak `useAudio` sonucu verilir. |
 | **Sesi uygulama çalıyorsa** | `source` verilmez. `onPress`, `playing` ve `loading` kullanılır. |
-| **Native** | Sesi çalan parçayı uygulama `TofyProvider` ile verir. Web'de verilmezse tarayıcı çalar. |
+| **Native** | Sesi çalan parçayı uygulama `AppProvider` ile verir. Web'de verilmezse tarayıcı çalar. |
 | **Dar kap** | Butonun boyu değişmez. Altındaki söz kalan yere sarılır. |
 | **Uzun metin** | Kelime butonda görünmez, ekran okuyucu tamamını söyler. Altındaki söz alt satıra iner. |
 
@@ -418,8 +418,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `audio-button.message-width` | 200 px |  |
 | `audio-button.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
 | `audio-button.radius.md` | 20 px | `radius.control.lg` |
-| `audio-button.radius.lg` | 28 px |  |
-| `audio-button.radius.xl` | 32 px |  |
+| `audio-button.radius.lg` | 28 px | `radius.place.lg` |
+| `audio-button.radius.xl` | 32 px | `radius.place.xl` |
 | `audio-button.size.md` | 56 px | `size.control.lg` |
 | `audio-button.size.lg` | 80 px |  |
 | `audio-button.size.xl` | 96 px |  |

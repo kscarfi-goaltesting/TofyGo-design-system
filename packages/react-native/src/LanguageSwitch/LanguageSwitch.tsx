@@ -1,4 +1,4 @@
-import { LanguageSwitchTexts, useMessages, type LanguageSwitchProps as CoreLanguageSwitchProps } from '@tofygo/core';
+import { LanguageSwitchTexts, useMessages, type LanguageSwitchProps as CoreLanguageSwitchProps } from '@ds/core';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl.tsx';
 import { Select } from '../Select/Select.tsx';
 import type { NativeProps } from '../internal/native-props.ts';

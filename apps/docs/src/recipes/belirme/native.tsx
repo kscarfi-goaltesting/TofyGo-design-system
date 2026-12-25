@@ -1,5 +1,5 @@
 import Animated from 'react-native-reanimated';
-import { Text, animate, fade, rise, useTokens } from '@tofygo/react-native';
+import { Text, animate, fade, rise, useTokens } from '@ds/react-native';
 
 export default function Arrive() {
   const t = useTokens();

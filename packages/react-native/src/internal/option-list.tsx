@@ -1,10 +1,10 @@
 import { useState, type ReactNode, type Ref } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, type AccessibilityProps, type HostInstance, type LayoutChangeEvent, type Role } from 'react-native';
 import Animated from 'react-native-reanimated';
-import type { ChoiceOption, ControlSize, FieldProps } from '@tofygo/core';
-import { CheckIcon, ChevronDownIcon } from '@tofygo/icons';
+import type { ChoiceOption, ControlSize, FieldProps } from '@ds/core';
+import { CheckIcon, ChevronDownIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { restOfRow } from './container.tsx';
 import { FieldBox, useFieldLabel } from './field.tsx';
 import { InkContext } from './ink.ts';

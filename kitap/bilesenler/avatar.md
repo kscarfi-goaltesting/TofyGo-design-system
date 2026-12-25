@@ -1,7 +1,7 @@
 ---
 description: "Kişinin damga biçimindeki küçük işareti: baş harfi, şehir damgası ya da eşyası."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Avatar"
   - "profil resmi kullanıcı resmi"
@@ -55,7 +55,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 - Birden çok kişi yan yana duracaksa: [AvatarGroup](avatar-group.md)
 - Kazanılan bir damga gösterilecekse: [Stamp](stamp.md)
-- Tofy gösterilecekse: [TofyStage](tofy-stage.md)
+- Tofy gösterilecekse: [CharacterStage](character-stage.md)
 
 {% endcolumn %}
 {% endcolumns %}
@@ -210,7 +210,7 @@ import { Avatar, Heading, Stack } from '@tofygo/react';
 export default function Example() {
   return (
     <Stack direction="horizontal" gap="sm" align="center">
-      <Avatar name="Deniz" item={SuitcaseIcon} ink="street-light" size="lg" decorative />
+      <Avatar name="Deniz" item={SuitcaseIcon} color={4} size="lg" decorative />
       <Heading level={2}>Deniz</Heading>
     </Stack>
   );
@@ -230,7 +230,7 @@ import { Avatar, Heading, Stack } from '@tofygo/react-native';
 export default function Example() {
   return (
     <Stack direction="horizontal" gap="sm" align="center">
-      <Avatar name="Deniz" item={SuitcaseIcon} ink="street-light" size="lg" decorative />
+      <Avatar name="Deniz" item={SuitcaseIcon} color={4} size="lg" decorative />
       <Heading level={2}>Deniz</Heading>
     </Stack>
   );
@@ -248,7 +248,7 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `name` (zorunlu) | `string` |  | Kişinin adı. Ekran okuyucu bunu söyler, `item` ve `city` yoksa baş harfi görünür. Çocuktan istenmez, ebeveyn yazar. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
-| `ink` | `'passport' \| 'dusk' \| 'city-park' \| 'street-light' \| 'night-train'` | `'passport'` | Mürekkep rengi. Yanında ad bulunduğu için renk tek başına kişiyi anlatmaz. |
+| `color` | `1 \| 2 \| 3 \| 4 \| 5` | `1` | Markanın beş kişi renginden biri. Yanında ad bulunduğu için renk tek başına kişiyi anlatmaz. |
 | `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Çerçevedeki şehir damgası. |
 | `item` | `IconData` |  | Damganın yerine duran nesne. |
 | `decorative` | `boolean` |  | Adı yanında yazıyorsa `true`: ekran okuyucu iki kez okumaz. |
@@ -278,25 +278,25 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `avatar.fill.city-park` | `#57b269` | `ink.city-park.fill` |
-| `avatar.fill.dusk` | `#b596e9` | `ink.dusk.fill` |
-| `avatar.fill.night-train` | `#3a2462` | `ink.night-train.fill` |
-| `avatar.fill.passport` | `#8350da` | `ink.passport.fill` |
-| `avatar.fill.street-light` | `#ffd966` | `ink.street-light.fill` |
-| `avatar.radius.sm` | 12 px |  |
-| `avatar.radius.md` | 20 px |  |
-| `avatar.radius.lg` | 32 px |  |
+| `avatar.fill.1` | `#8350da` | `person.1.fill` |
+| `avatar.fill.2` | `#b596e9` | `person.2.fill` |
+| `avatar.fill.3` | `#57b269` | `person.3.fill` |
+| `avatar.fill.4` | `#ffd966` | `person.4.fill` |
+| `avatar.fill.5` | `#3a2462` | `person.5.fill` |
+| `avatar.radius.sm` | 12 px | `radius.place.sm` |
+| `avatar.radius.md` | 20 px | `radius.place.md` |
+| `avatar.radius.lg` | 32 px | `radius.place.xl` |
 | `avatar.ring.md` | 3 px |  |
 | `avatar.ring.lg` | 4 px |  |
 | `avatar.ring-line` | 2 px | `line-width.control` |
 | `avatar.size.sm` | 32 px |  |
 | `avatar.size.md` | 48 px |  |
 | `avatar.size.lg` | 80 px |  |
-| `avatar.text.city-park` | `#3a2462` | `ink.city-park.text` |
-| `avatar.text.dusk` | `#3a2462` | `ink.dusk.text` |
-| `avatar.text.night-train` | `#ffffff` | `ink.night-train.text` |
-| `avatar.text.passport` | `#ffffff` | `ink.passport.text` |
-| `avatar.text.street-light` | `#3a2462` | `ink.street-light.text` |
+| `avatar.text.1` | `#ffffff` | `person.1.text` |
+| `avatar.text.2` | `#3a2462` | `person.2.text` |
+| `avatar.text.3` | `#3a2462` | `person.3.text` |
+| `avatar.text.4` | `#3a2462` | `person.4.text` |
+| `avatar.text.5` | `#ffffff` | `person.5.text` |
 | `avatar.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `avatar.type.md` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `avatar.type.lg` | Atkinson Hyperlegible Next 700, 36/1.2 | `type.word` |

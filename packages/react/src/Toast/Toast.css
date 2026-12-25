@@ -1,64 +1,64 @@
-.tg-toast {
+.ds-toast {
   inline-size: fit-content;
   min-inline-size: 0;
-  max-inline-size: min(100%, var(--tg-toast-width));
-  padding: var(--tg-toast-padding);
-  border: var(--tg-line-width-control) solid var(--tg-toast-border);
-  border-radius: var(--tg-toast-radius);
-  background-color: var(--tg-toast-fill);
+  max-inline-size: min(100%, var(--ds-toast-width));
+  padding: var(--ds-toast-padding);
+  border: var(--ds-line-width-control) solid var(--ds-toast-border);
+  border-radius: var(--ds-toast-radius);
+  background-color: var(--ds-toast-fill);
 }
 
 /* Haberin yeri: ekranın üstü, ortası. Altındaki sayfa basılmayı sürdürür. */
-.tg-toasts {
+.ds-toasts {
   position: fixed;
-  z-index: var(--tg-layer-toast);
-  container: tg / inline-size;
+  z-index: var(--ds-layer-toast);
+  container: ds / inline-size;
   inset-block-start: 0;
   inset-inline: 0;
   display: grid;
   justify-items: center;
-  padding: max(var(--tg-toast-margin), env(safe-area-inset-top, 0px)) var(--tg-toast-margin) 0;
+  padding: max(var(--ds-toast-margin), env(safe-area-inset-top, 0px)) var(--ds-toast-margin) 0;
   pointer-events: none;
 }
 
-.tg-toasts__hold {
+.ds-toasts__hold {
   display: grid;
   justify-items: center;
   min-inline-size: 0;
   max-inline-size: 100%;
-  transition: transform var(--tg-motion-open);
+  transition: transform var(--ds-motion-open);
 }
 
-.tg-toasts__hold:where([data-dragging]) {
+.ds-toasts__hold:where([data-dragging]) {
   transition: none;
 }
 
 /* Yukarı itilince gider: parmak haberin üstündeyken sayfa kaymaz. */
-.tg-toasts .tg-toast {
+.ds-toasts .ds-toast {
   pointer-events: auto;
   touch-action: none;
   user-select: none;
-  animation: tg-toast-in var(--tg-motion-open), tg-fade var(--tg-motion-fade);
+  animation: ds-toast-in var(--ds-motion-open), ds-fade var(--ds-motion-fade);
 }
 
-.tg-toasts:where([data-exiting]) .tg-toast {
-  animation: tg-toast-out var(--tg-motion-close) both, tg-fade-out var(--tg-motion-fade) both;
+.ds-toasts:where([data-exiting]) .ds-toast {
+  animation: ds-toast-out var(--ds-motion-close) both, ds-fade-out var(--ds-motion-fade) both;
 }
 
-@keyframes tg-toast-in {
+@keyframes ds-toast-in {
   from {
     transform: translateY(-100%);
   }
 }
 
-@keyframes tg-toast-out {
+@keyframes ds-toast-out {
   to {
     transform: translateY(-100%);
   }
 }
 
 @media (forced-colors: active) {
-  .tg-toast {
+  .ds-toast {
     border-color: CanvasText;
   }
 }

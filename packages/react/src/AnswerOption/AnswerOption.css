@@ -1,136 +1,136 @@
 /* Sıra: renk 0-100 ms, işaret ve kelime 100 ms'den sonra. */
-.tg-answer-option {
+.ds-answer-option {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--tg-answer-option-gap);
+  gap: var(--ds-answer-option-gap);
   align-items: center;
   inline-size: 100%;
   min-inline-size: 0;
   min-block-size: var(--_height);
   margin: 0;
-  padding: calc(var(--tg-answer-option-padding-block) - var(--_line)) calc(var(--tg-answer-option-padding) - var(--_line));
+  padding: calc(var(--ds-answer-option-padding-block) - var(--_line)) calc(var(--ds-answer-option-padding) - var(--_line));
   border: var(--_line) solid var(--_border);
   border-radius: var(--_radius);
   background-color: var(--_fill);
-  color: var(--tg-text-default);
-  font: var(--tg-answer-option-type);
+  color: var(--ds-text-default);
+  font: var(--ds-answer-option-type);
   text-align: start;
-  --_height: var(--tg-answer-option-height-lg);
-  --_radius: var(--tg-answer-option-radius);
-  --_line: var(--tg-line-width-control);
-  --_fill: var(--tg-answer-option-fill-default);
-  --_border: var(--tg-answer-option-border-default);
-  --_pressed: var(--tg-answer-option-fill-pressed);
-  --_delay: var(--tg-delay-answer);
+  --_height: var(--ds-answer-option-height-lg);
+  --_radius: var(--ds-answer-option-radius);
+  --_line: var(--ds-line-width-control);
+  --_fill: var(--ds-answer-option-fill-default);
+  --_border: var(--ds-answer-option-border-default);
+  --_pressed: var(--ds-answer-option-fill-pressed);
+  --_delay: var(--ds-delay-answer);
 }
 
-.tg-answer-option:where([data-size='xl']) {
-  --_height: var(--tg-answer-option-height-xl);
+.ds-answer-option:where([data-size='xl']) {
+  --_height: var(--ds-answer-option-height-xl);
 }
 
 @media (hover: hover) {
-  .tg-answer-option:where(:hover:not([data-inert])) {
-    --_border: var(--tg-answer-option-border-hover);
+  .ds-answer-option:where(:hover:not([data-inert])) {
+    --_border: var(--ds-answer-option-border-hover);
   }
 }
 
-.tg-answer-option:where([data-status='selected']) {
-  --_state-fill: var(--tg-answer-option-fill-selected);
-  --_state-border: var(--tg-answer-option-border-selected);
-  --_state-line: var(--tg-line-width-selected);
+.ds-answer-option:where([data-status='selected']) {
+  --_state-fill: var(--ds-answer-option-fill-selected);
+  --_state-border: var(--ds-answer-option-border-selected);
+  --_state-line: var(--ds-line-width-selected);
 }
 
-.tg-answer-option:where([data-status='correct'], [data-status='revealed']) {
-  --_state-fill: var(--tg-answer-option-fill-correct);
-  --_state-border: var(--tg-answer-option-border-correct);
+.ds-answer-option:where([data-status='correct'], [data-status='revealed']) {
+  --_state-fill: var(--ds-answer-option-fill-correct);
+  --_state-border: var(--ds-answer-option-border-correct);
 }
 
-.tg-answer-option:where([data-status='not-yet']) {
-  --_state-fill: var(--tg-answer-option-fill-not-yet);
-  --_state-border: var(--tg-answer-option-border-not-yet);
+.ds-answer-option:where([data-status='not-yet']) {
+  --_state-fill: var(--ds-answer-option-fill-not-yet);
+  --_state-border: var(--ds-answer-option-border-not-yet);
 }
 
-.tg-answer-option:where([data-status='disabled']) {
-  --_fill: var(--tg-answer-option-fill-disabled);
-  --_border: var(--tg-answer-option-border-disabled);
+.ds-answer-option:where([data-status='disabled']) {
+  --_fill: var(--ds-answer-option-fill-disabled);
+  --_border: var(--ds-answer-option-border-disabled);
 }
 
 /* Artık seçilemeyen şık basılmaz, ama okunur ve odaklanabilir kalır. */
-.tg-answer-option:where([data-inert]) {
+.ds-answer-option:where([data-inert]) {
   cursor: default;
   transform: none;
 }
 
-.tg-answer-option:where([data-inert])::before {
+.ds-answer-option:where([data-inert])::before {
   display: none;
 }
 
-.tg-answer-option__art {
+.ds-answer-option__art {
   flex: none;
-  inline-size: var(--tg-answer-option-art-size);
-  block-size: var(--tg-answer-option-art-size);
+  inline-size: var(--ds-answer-option-art-size);
+  block-size: var(--ds-answer-option-art-size);
   object-fit: contain;
 }
 
-.tg-answer-option__label {
+.ds-answer-option__label {
   /* token-dışı: ölçü yazının kendisidir, ikonun yanında en az beş harf kalır */
   flex: 1 1 5ch;
   max-inline-size: 100%;
   overflow-wrap: break-word;
 }
 
-.tg-answer-option__result {
+.ds-answer-option__result {
   display: flex;
   flex: none;
-  gap: var(--tg-answer-option-gap);
+  gap: var(--ds-answer-option-gap);
   align-items: center;
   max-inline-size: 50%;
-  font: var(--tg-type-helper-strong);
+  font: var(--ds-type-helper-strong);
   overflow-wrap: anywhere;
 }
 
-.tg-answer-option__word {
-  animation: tg-fade var(--tg-motion-fade) var(--_delay) backwards;
+.ds-answer-option__word {
+  animation: ds-fade var(--ds-motion-fade) var(--_delay) backwards;
 }
 
 /* Cevap yokken sonucun yeri de yoktur: dar kapta boş bir satır açıp yazıyı yukarı itmez. */
-.tg-answer-option:where([data-status='idle']) .tg-answer-option__result {
+.ds-answer-option:where([data-status='idle']) .ds-answer-option__result {
   display: none;
 }
 
 /* İki işaret aynı yerdedir, hangisi gerekirse o görünür. */
-.tg-answer-option__marks {
+.ds-answer-option__marks {
   display: grid;
 }
 
-.tg-answer-option__marks > * {
+.ds-answer-option__marks > * {
   grid-area: 1 / 1;
 }
 
-.tg-answer-option:where([data-status='disabled'], [data-status='selected']) .tg-answer-option__marks {
+.ds-answer-option:where([data-status='disabled'], [data-status='selected']) .ds-answer-option__marks {
   display: none;
 }
 
 /* Kart biçimi: çizim ve kelime ortada durur, sonuç gelince ikisi de kıpırdamaz. */
-.tg-answer-option:where([data-layout='grid']) {
+.ds-answer-option:where([data-layout='grid']) {
   flex-flow: column nowrap;
   justify-content: center;
-  padding-block: calc(var(--tg-answer-option-picture-padding) - var(--_line));
+  padding-block: calc(var(--ds-answer-option-picture-padding) - var(--_line));
   text-align: center;
 }
 
-.tg-answer-option:where([data-layout='grid']) .tg-answer-option__art {
-  inline-size: min(100%, var(--tg-answer-option-picture-size));
-  block-size: var(--tg-answer-option-picture-size);
+.ds-answer-option:where([data-layout='grid']) .ds-answer-option__art {
+  inline-size: min(100%, var(--ds-answer-option-picture-size));
+  block-size: var(--ds-answer-option-picture-size);
 }
 
-.tg-answer-option:where([data-layout='grid']) .tg-answer-option__label {
+.ds-answer-option:where([data-layout='grid']) .ds-answer-option__label {
   flex: 0 1 auto;
   max-inline-size: 100%;
 }
 
 @media (forced-colors: active) {
-  .tg-answer-option:where([data-status='disabled']) {
+  .ds-answer-option:where([data-status='disabled']) {
     border-color: GrayText;
     color: GrayText;
   }

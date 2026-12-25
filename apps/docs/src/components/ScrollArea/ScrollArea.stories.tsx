@@ -1,4 +1,4 @@
-import { Card, Chip, Heading, ScrollArea, Stack, Text } from '@tofygo/ui';
+import { Card, Chip, Heading, ScrollArea, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const words = ['apple', 'backpack', 'bicycle', 'bottle', 'bread', 'bridge', 'camera', 'clock', 'flower', 'key', 'map', 'orange', 'suitcase', 'ticket', 'umbrella'];

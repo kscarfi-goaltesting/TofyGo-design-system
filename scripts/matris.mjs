@@ -32,11 +32,13 @@ for (const [list, wanted] of Object.entries(brief)) {
 
 // 2. Satır kuralları
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'];
+const LAYERS = { base: 'Temel', composite: 'Birleşik', product: 'Ürün' };
 const seen = new Set();
 for (const c of components) {
   if (seen.has(c.name)) problems.push(`${c.name}: iki kez yazılmış`);
   seen.add(c.name);
-  for (const f of ['list', 'group', 'phase', 'audience', 'sizes', 'states', 'motion', 'note']) if (c[f] === undefined || c[f] === '') problems.push(`${c.name}: ${f} boş`);
+  for (const f of ['list', 'group', 'layer', 'audience', 'sizes', 'states', 'motion', 'note']) if (c[f] === undefined || c[f] === '') problems.push(`${c.name}: ${f} boş`);
+  if (!LAYERS[c.layer]) problems.push(`${c.name}: "${c.layer}" diye bir katman yok`);
   if (!c.audience.length || c.audience.some((x) => !['child', 'adult'].includes(x))) problems.push(`${c.name}: kitle hatalı`);
   if (c.sizes.includes('xs') && !c.audience.includes('adult')) problems.push(`${c.name}: xs yalnızca adult içindir`);
   const order = c.sizes.filter((s) => SIZES.includes(s)).map((s) => SIZES.indexOf(s));
@@ -52,7 +54,6 @@ const aud = (c) => c.audience.map((x) => AUD[x]).join(', ');
 const size = (c) => c.sizes.map((s) => (s === 'xs' && c.audience.includes('child') ? 'xs*' : s)).join(', ') || '-';
 const count = (f) => components.filter(f).length;
 const groups = [...new Set(components.map((c) => c.group))];
-const phases = [...new Set(components.map((c) => c.phase))].sort();
 const md = `# Bileşen matrisi
 
 > Bu tablo \`docs/bilesen-matrisi.json\` dosyasından üretilir. Elle değiştirme: JSON'u düzenle, sonra \`node scripts/matris.mjs\` çalıştır.
@@ -66,25 +67,25 @@ const md = `# Bileşen matrisi
 | E. Ekranlar için eklediklerimiz | ${extra.length} |
 | **Toplam** | **${components.length}** |
 
-Web'de ${count((c) => c.web)}, native'de ${count((c) => c.native)} bileşen var. ${phases.map((p) => `Faz ${p}: ${count((c) => c.phase === p)}`).join(', ')}.
+Web'de ${count((c) => c.web)}, native'de ${count((c) => c.native)} bileşen var. ${Object.entries(LAYERS).map(([layer, name]) => `${name}: ${count((c) => c.layer === layer)}`).join(', ')}.
 
 **Nasıl okunur**
 
+- **Katman** kimin kimi kullanabileceğini söyler: birleşik bileşen temelden, ürün bileşeni ikisinden kurulur. Ters yönde içe aktarma testte düşer.
 - **Web ve Native** sütunu bileşenin neyin üstüne kurulduğunu söyler. "Davranış katmanı" [karar 0004](decisions/0004-web-davranis-katmani.md) ile seçilen kütüphanedir.
 - **xs*** yalnızca yetişkin modunda, masaüstü tablo ve araç çubuğunda kullanılır.
 - **Durumlar** varsayılan hâlin dışındakilerdir. \`not-yet\`, başka sistemlerdeki hata durumunun yerini tutar.
 - **Hareket** sütunundaki eğriler ve bütçeler [görev dosyasının](BRIEF.md) 10. ve 11. bölümünden gelir. Parmak, yol, bekleme ve pencere süreleri (340, 110, 170, 480 ve 3000 ms) marka belgelerindendir. "Yok" yazan bileşen kıpırdamaz.
-- **Faz 1'in soru ekranında** şık grubu, soru başlığı ve dinle butonu geçici koddur. Bileşenleri Faz 4'te gelir.
 
 ${groups
   .map(
     (g) => `## ${g}
 
-| Bileşen | Faz | Web | Native | Kitle | Boylar | Durumlar | Hareket | Not |
+| Bileşen | Katman | Web | Native | Kitle | Boylar | Durumlar | Hareket | Not |
 |---|---|---|---|---|---|---|---|---|
 ${components
   .filter((c) => c.group === g)
-  .map((c) => `| **${c.name}** | ${c.phase} | ${c.web ?? 'Yok'} | ${c.native ?? 'Yok'} | ${aud(c)} | ${size(c)} | ${c.states.join(', ') || '-'} | ${c.motion} | ${c.note} |`)
+  .map((c) => `| **${c.name}** | ${LAYERS[c.layer]} | ${c.web ?? 'Yok'} | ${c.native ?? 'Yok'} | ${aud(c)} | ${size(c)} | ${c.states.join(', ') || '-'} | ${c.motion} | ${c.note} |`)
   .join('\n')}
 `,
   )

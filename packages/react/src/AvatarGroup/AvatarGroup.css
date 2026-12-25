@@ -1,50 +1,50 @@
-.tg-avatar-group {
+.ds-avatar-group {
   display: flex;
   flex-wrap: wrap;
   gap: var(--_gap);
   margin: 0;
   padding: 0;
   list-style: none;
-  --_gap: var(--tg-avatar-gap-md);
-  --_size: var(--tg-avatar-size-md);
-  --_radius: var(--tg-avatar-radius-md);
-  --_type: var(--tg-type-label);
+  --_gap: var(--ds-avatar-gap-md);
+  --_size: var(--ds-avatar-size-md);
+  --_radius: var(--ds-avatar-radius-md);
+  --_type: var(--ds-type-label);
 }
 
-.tg-avatar-group > :where(li) {
+.ds-avatar-group > :where(li) {
   display: flex;
 }
 
-.tg-avatar-group:where([data-size='sm']) {
-  --_gap: var(--tg-avatar-gap-sm);
-  --_size: var(--tg-avatar-size-sm);
-  --_radius: var(--tg-avatar-radius-sm);
-  --_type: var(--tg-type-helper-strong);
+.ds-avatar-group:where([data-size='sm']) {
+  --_gap: var(--ds-avatar-gap-sm);
+  --_size: var(--ds-avatar-size-sm);
+  --_radius: var(--ds-avatar-radius-sm);
+  --_type: var(--ds-type-helper-strong);
 }
 
-.tg-avatar-group:where([data-size='lg']) {
-  --_gap: var(--tg-avatar-gap-lg);
-  --_size: var(--tg-avatar-size-lg);
-  --_radius: var(--tg-avatar-radius-lg);
-  --_type: var(--tg-type-question);
+.ds-avatar-group:where([data-size='lg']) {
+  --_gap: var(--ds-avatar-gap-lg);
+  --_size: var(--ds-avatar-size-lg);
+  --_radius: var(--ds-avatar-radius-lg);
+  --_type: var(--ds-type-question);
 }
 
-.tg-avatar-group__more {
+.ds-avatar-group__more {
   align-items: center;
   justify-content: center;
   min-inline-size: var(--_size);
   block-size: var(--_size);
   padding-inline: var(--_gap);
   border-radius: var(--_radius);
-  background-color: var(--tg-avatar-more-fill);
-  color: var(--tg-avatar-more-text);
+  background-color: var(--ds-avatar-more-fill);
+  color: var(--ds-avatar-more-text);
   font: var(--_type);
   font-variant-numeric: tabular-nums;
 }
 
 @media (forced-colors: active) {
-  .tg-avatar-group__more {
-    outline: var(--tg-line-width-control) solid CanvasText;
-    outline-offset: calc(var(--tg-line-width-control) * -1);
+  .ds-avatar-group__more {
+    outline: var(--ds-line-width-control) solid CanvasText;
+    outline-offset: calc(var(--ds-line-width-control) * -1);
   }
 }

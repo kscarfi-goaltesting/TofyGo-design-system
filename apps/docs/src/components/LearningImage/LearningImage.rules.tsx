@@ -1,4 +1,4 @@
-import { LearningImage, Stack, Text, TofyStage } from '@tofygo/ui';
+import { LearningImage, Stack, Text, CharacterStage } from '@ds/ui';
 import { pictures } from '../../media/index.ts';
 import type { RuleExamples } from '../../doc.ts';
 
@@ -33,7 +33,7 @@ export default {
     dont: (
       <Stack direction="horizontal" gap="xs">
         <LearningImage size="md" source={pictures.telescope} alt="A big white tube points at the sky" caption="It helps us see far away." />
-        <TofyStage motion="point" size="sm" alt="" paused />
+        <CharacterStage motion="point" size="sm" alt="" paused />
       </Stack>
     ),
   },

@@ -1,5 +1,5 @@
 import { fireEvent } from '@testing-library/react-native';
-import { getTokens } from '@tofygo/tokens/native';
+import { getTokens } from '@ds/tokens/native';
 import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { PassportPage } from './PassportPage.tsx';

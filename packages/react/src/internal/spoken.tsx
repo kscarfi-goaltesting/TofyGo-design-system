@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import type { ContentLanguage } from '@tofygo/core';
+import type { ContentLanguage } from '@ds/core';
 
 /** Kelimenin cümledeki yeri. Hiçbir dilde yazılmayan bir işarettir, cümledeki başka bir harfle karışmaz. */
 const GAP = '\uE000';

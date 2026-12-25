@@ -2,12 +2,13 @@ import { memo, use, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import { answerMoment, feedbackWords, FeedbackBarTexts, timing, useMessages, usePresence, type FeedbackBarProps as CoreFeedbackBarProps } from '@tofygo/core';
-import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@tofygo/icons';
+import { hasCharacter } from '@ds/brand';
+import { answerMoment, feedbackWords, FeedbackBarTexts, timing, useMessages, usePresence, type FeedbackBarProps as CoreFeedbackBarProps } from '@ds/core';
+import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
-import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import { useEffects, useTokens } from '../AppProvider/context.ts';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { announce, moveFocus } from '../internal/announce.ts';
 import { ContainerProvider, useAtLeast } from '../internal/container.tsx';
 import { useDisplayType } from '../internal/font-line.ts';
@@ -31,14 +32,14 @@ export function FeedbackBar({ testID, style, ref, ...content }: FeedbackBarProps
   const t = useTokens();
   const { kind, playKey } = content;
   const { isMounted, phase } = usePresence(kind !== null, timing.close);
-  // Kapanırken son içeriğiyle kalır, Tofy'nin yeri de.
-  const showsTofy = content.tofy !== false && (kind === 'correct' || kind === 'not-yet');
-  const [roomy, setRoomy] = useState(showsTofy);
-  if (kind !== null && roomy !== showsTofy) setRoomy(showsTofy);
-  const { rise } = t.feedbackBar.tofy;
+  // Kapanırken son içeriğiyle kalır, karakterin yeri de.
+  const showsCharacter = hasCharacter && content.character !== false && (kind === 'correct' || kind === 'not-yet');
+  const [roomy, setRoomy] = useState(showsCharacter);
+  if (kind !== null && roomy !== showsCharacter) setRoomy(showsCharacter);
+  const { rise } = t.feedbackBar.character;
   if (!isMounted) return null;
   return (
-    // Alttan gelen çubuk ekranı uzatmasın diye taşan kısmı kesilir. Tofy'nin başı çubuğun üst kenarından taşar: kesilen kutu onun kadar yukarı uzanır, dokunuşu geçirir.
+    // Alttan gelen çubuk ekranı uzatmasın diye taşan kısmı kesilir. Karakterin başı çubuğun üst kenarından taşar: kesilen kutu onun kadar yukarı uzanır, dokunuşu geçirir.
     <ContainerProvider ref={ref} style={[styles.clip, roomy && { marginTop: -rise, paddingTop: rise }, style]}>
       <Animated.View testID={testID} aria-hidden={phase === 'closing'} style={[phase === 'closing' && [styles.closing, animate([slideDown, t.motion.close], [fadeOut, t.motion.fade])]]}>
         <Panel key={playKey} {...content} />
@@ -49,7 +50,7 @@ export function FeedbackBar({ testID, style, ref, ...content }: FeedbackBarProps
 
 /** Kapanırken son içeriğiyle kalır: `kind` boşalınca yeniden çizilmez. */
 const Panel = memo(
-  function Panel({ kind, onAction, tofy = true, ...content }: Omit<FeedbackBarProps, 'testID' | 'style' | 'ref'>) {
+  function Panel({ kind, onAction, character = true, ...content }: Omit<FeedbackBarProps, 'testID' | 'style' | 'ref'>) {
     const messages = useMessages(FeedbackBarTexts);
     const effects = useEffects();
     const t = useTokens();
@@ -78,11 +79,11 @@ const Panel = memo(
     if (!kind) return null;
     const { title, action: label } = feedbackWords(messages, { ...content, kind });
     const token = t.feedbackBar;
-    const moment = answerMoment(kind).steps.find((step) => step.part === 'tofy');
+    const moment = answerMoment(kind).steps.find((step) => step.part === 'character');
     const delay = t.delay.answer;
     const padding = short ? token.paddingShort : token.padding;
-    const side = t.tofyStage.size.md;
-    const { room, trim } = token.tofy;
+    const side = t.characterStage.size.md;
+    const { room, trim } = token.character;
     return (
       // Renk geldikten 100 ms sonra başlar.
       <Animated.View
@@ -102,11 +103,11 @@ const Panel = memo(
         ]}
       >
         <View style={[styles.row, { gap: token.gap, maxWidth: t.size.content.default }, !wide && styles.wrap]}>
-          {tofy && moment && (kind === 'correct' || kind === 'not-yet') && (
+          {hasCharacter && character && moment && (kind === 'correct' || kind === 'not-yet') && (
             // Karenin saydam payı kırpılır: ayaklar satıra basar, gövde butonla aynı hizada başlar. Kalan boy yukarı taşar.
-            <TofyStage motion={kind} delay={moment.start} alt="" style={{ alignSelf: 'flex-end', marginTop: room - side * (1 - trim.bottom), marginBottom: -side * trim.bottom, marginLeft: -side * trim.start, marginRight: -side * trim.end, flexShrink: 0 }} />
+            <CharacterStage motion={kind} delay={moment.start} alt="" style={{ alignSelf: 'flex-end', marginTop: room - side * (1 - trim.bottom), marginBottom: -side * trim.bottom, marginLeft: -side * trim.start, marginRight: -side * trim.end, flexShrink: 0 }} />
           )}
-          {/* Sınır yazıyla birlikte büyür: büyük yazıda cümle harf harf inmez, Tofy'nin altına geçer. */}
+          {/* Sınır yazıyla birlikte büyür: büyük yazıda cümle harf harf inmez, karakterin altına geçer. */}
           <View style={[styles.text, { minWidth: token.textWidth * textScale(t.type.body.fontSize, window.fontScale) }]}>
             {/* İkon yazının ilk satırıyla ortalanır. */}
             <View style={[styles.title, { gap: t.space.xs, minHeight: t.size.icon.md, paddingTop: Math.max(0, (t.size.icon.md - t.type.card.narrow.lineHeight * textScale(t.type.card.narrow.lineHeight, window.fontScale)) / 2) }]}>

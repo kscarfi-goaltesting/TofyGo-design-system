@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, Stack, today, VisitedDays, type DayString } from '@tofygo/ui';
+import { Button, Card, Stack, today, VisitedDays, type DayString } from '@ds/ui';
 
 export default function Example() {
   const day = today();

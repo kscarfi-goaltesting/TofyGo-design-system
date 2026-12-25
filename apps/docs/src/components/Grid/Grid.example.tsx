@@ -1,4 +1,4 @@
-import { Card, Grid, Heading, Stack, Text } from '@tofygo/ui';
+import { Card, Grid, Heading, Stack, Text } from '@ds/ui';
 
 const words = ['apple', 'bridge', 'camera', 'key', 'map', 'suitcase'];
 

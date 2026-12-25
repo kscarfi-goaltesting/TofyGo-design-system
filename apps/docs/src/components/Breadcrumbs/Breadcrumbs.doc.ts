@@ -10,8 +10,8 @@ export default {
   ],
   anatomy: {
     parts: [
-      { name: 'Üst sayfa', selector: '.tg-breadcrumbs__item:nth-last-child(2) .tg-breadcrumbs__page', text: 'Dokununca o sayfaya döner.' },
-      { name: 'Yol', selector: '.tg-breadcrumbs__list', text: 'Dar kapta yalnızca bir üst sayfa görünür.' },
+      { name: 'Üst sayfa', selector: '.ds-breadcrumbs__item:nth-last-child(2) .ds-breadcrumbs__page', text: 'Dokununca o sayfaya döner.' },
+      { name: 'Yol', selector: '.ds-breadcrumbs__list', text: 'Dar kapta yalnızca bir üst sayfa görünür.' },
     ],
   },
   rules: [

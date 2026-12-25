@@ -122,23 +122,23 @@
       "$type": "dimension",
       "$description": "Buton köşesi: yüksekliğin yaklaşık %36’sı.",
       "xs": {
-        "$value": "{ref.radius.12}",
+        "$value": "{ref.radius.3}",
         "$description": "32 px yüksek kontrol"
       },
       "sm": {
-        "$value": "{ref.radius.14}",
+        "$value": "{ref.radius.4}",
         "$description": "40 px yüksek kontrol"
       },
       "md": {
-        "$value": "{ref.radius.16}",
+        "$value": "{ref.radius.5}",
         "$description": "48 px yüksek kontrol"
       },
       "lg": {
-        "$value": "{ref.radius.20}",
+        "$value": "{ref.radius.6}",
         "$description": "56 px yüksek kontrol"
       },
       "xl": {
-        "$value": "{ref.radius.24}",
+        "$value": "{ref.radius.7}",
         "$description": "64 px yüksek kontrol"
       }
     },
@@ -146,40 +146,79 @@
       "$type": "dimension",
       "$description": "Giriş alanı ve şık köşesi: 16 px’i geçmez.",
       "xs": {
-        "$value": "{ref.radius.12}",
+        "$value": "{ref.radius.3}",
         "$description": "32 px yüksek alan"
       },
       "sm": {
-        "$value": "{ref.radius.14}",
+        "$value": "{ref.radius.4}",
         "$description": "40 px yüksek alan"
       },
       "md": {
-        "$value": "{ref.radius.16}",
+        "$value": "{ref.radius.5}",
         "$description": "48 px yüksek alan"
       },
       "lg": {
-        "$value": "{ref.radius.16}",
+        "$value": "{ref.radius.5}",
         "$description": "56 px yüksek alan ve şık"
       },
       "xl": {
-        "$value": "{ref.radius.16}",
+        "$value": "{ref.radius.5}",
         "$description": "64 px yüksek alan ve şık"
       }
     },
     "card": {
       "$type": "dimension",
-      "$value": "{ref.radius.24}",
+      "$value": "{ref.radius.7}",
       "$description": "Kart, pencere ve panel"
     },
     "inner": {
       "$type": "dimension",
-      "$value": "{ref.radius.16}",
+      "$value": "{ref.radius.5}",
       "$description": "Kartın içindeki parça"
     },
     "full": {
       "$type": "dimension",
       "$value": "{ref.radius-full}",
       "$description": "Etiket, çip, ilerleme"
+    },
+    "label": {
+      "$type": "dimension",
+      "$value": "{ref.radius.5}",
+      "$description": "Rozet gibi küçük, dolu etiketin köşesi"
+    },
+    "mark": {
+      "$type": "dimension",
+      "$value": "{ref.radius.2}",
+      "$description": "Onay kutusu ve grafik çubuğu gibi küçük işaretin köşesi"
+    },
+    "inline": {
+      "$type": "dimension",
+      "$value": "{ref.radius.1}",
+      "$description": "Satır içi bağlantının odak zemini"
+    },
+    "place": {
+      "$type": "dimension",
+      "$description": "Resim, ses butonu ve ikon zemini: boyuna göre köşe.",
+      "sm": {
+        "$value": "{ref.radius.3}",
+        "$description": "40 px’e kadar"
+      },
+      "md": {
+        "$value": "{ref.radius.6}",
+        "$description": "64 px’e kadar"
+      },
+      "lg": {
+        "$value": "{ref.radius.8}",
+        "$description": "96 px’e kadar"
+      },
+      "xl": {
+        "$value": "{ref.radius.9}",
+        "$description": "120 px’e kadar"
+      },
+      "2xl": {
+        "$value": "{ref.radius.10}",
+        "$description": "Daha büyüğü"
+      }
     }
   },
   "line-width": {

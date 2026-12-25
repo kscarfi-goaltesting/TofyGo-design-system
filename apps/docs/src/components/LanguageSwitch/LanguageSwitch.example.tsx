@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LanguageSwitch } from '@tofygo/ui';
+import { LanguageSwitch } from '@ds/ui';
 
 const languages = [
   { code: 'en', name: 'English' },
@@ -7,7 +7,7 @@ const languages = [
 ];
 
 export default function Example() {
-  // Seçilen kodu TofyProvider'a `locale` olarak ver ve sakla: bir sonraki açılışta aynı dil gelsin.
+  // Seçilen kodu AppProvider'a `locale` olarak ver ve sakla: bir sonraki açılışta aynı dil gelsin.
   const [language, setLanguage] = useState('en');
   return <LanguageSwitch languages={languages} value={language} onChange={setLanguage} />;
 }

@@ -9,7 +9,7 @@ export interface ScreenTransitionProps extends CommonProps {
   children: ReactNode;
   /** İleri mi, geri mi gidiliyor? */
   direction?: 'forward' | 'back' | undefined;
-  /** `city`: yeni şehre geçerken Tofy geçer, 2,4 saniye. */
+  /** `city`: yeni şehre geçerken karakter geçer, 2,4 saniye. */
   kind?: 'page' | 'city' | undefined;
   /** Geçiş bitince çalışır. */
   onEnd?: (() => void) | undefined;

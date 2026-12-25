@@ -2,7 +2,7 @@ import type { ScreenDoc } from '../../doc.ts';
 
 export default {
   summary: 'Öğretmenin paneli: sınıf listesi, sınıfın ortak ihtiyacı ve görev verme.',
-  tone: 'lilac',
+  tone: 'calm',
   device: 'desktop',
   tryIt: ['Birkaç çocuk seçin. Butondaki sayı değişir.', 'Görevi verin. Sonuç bildirimle söylenir, liste yerinde kalır.', '“Report” sayfasını açın. Rapor tek bir ders önerisiyle biter.', 'Cihazı telefona alın. Tablo kartlara dönüşür, görev butonu ve menü alta iner.'],
   why: [

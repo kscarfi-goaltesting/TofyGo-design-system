@@ -1,4 +1,4 @@
-import { SegmentedControl } from '@tofygo/ui';
+import { SegmentedControl } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const pick = (...labels: string[]) => labels.map((label) => ({ value: label, label }));

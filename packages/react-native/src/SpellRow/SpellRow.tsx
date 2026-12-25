@@ -1,11 +1,11 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AudioButtonTexts, formatDuration, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, type SpellRowProps as CoreSpellRowProps } from '@tofygo/core';
-import { ClockIcon } from '@tofygo/icons';
+import { AudioButtonTexts, formatDuration, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, type SpellRowProps as CoreSpellRowProps } from '@ds/core';
+import { ClockIcon } from '@ds/icons';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { useEffects, useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { LetterBox, type Flight } from '../internal/letter.tsx';

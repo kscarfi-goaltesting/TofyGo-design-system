@@ -1,7 +1,7 @@
 ---
 description: "Solda kayıtların listesi, sağda seçilen kaydın ayrıntısı."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "SplitView"
   - "bölünmüş görünüm iki sütun liste ayrıntı"

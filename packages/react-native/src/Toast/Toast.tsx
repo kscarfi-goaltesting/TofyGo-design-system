@@ -3,9 +3,9 @@ import { StyleSheet, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { createToastQueue, timing, usePresence, useToastQueue, type ToastActions, type ToastContent, type ToastEntry, type ToastProps as CoreToastProps, type ToastProviderProps, type ToastQueue } from '@tofygo/core';
+import { createToastQueue, timing, usePresence, useToastQueue, type ToastActions, type ToastContent, type ToastEntry, type ToastProps as CoreToastProps, type ToastProviderProps, type ToastQueue } from '@ds/core';
 import { Button } from '../Button/Button.tsx';
-import { TokensContext, useEffects, useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { TokensContext, useEffects, useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { ContainerProvider, RowContext, useFitItem } from '../internal/container.tsx';
 import { DisabledContext } from '../internal/disabled.ts';
@@ -19,7 +19,7 @@ import { useWindowInsets } from '../internal/screen.ts';
 import { pickStage, putLayer, ToastStageContext, type StageLayer, type ToastStage } from '../internal/toast-stage.ts';
 import { TriggerProvider } from '../internal/trigger.tsx';
 
-export type { ToastActions, ToastContent, ToastProviderProps } from '@tofygo/core';
+export type { ToastActions, ToastContent, ToastProviderProps } from '@ds/core';
 export interface ToastProps extends CoreToastProps, NativeProps {}
 
 /** Haberin kutusu. Uygulamada `useToast` çizer; belgede ve görsel testte tek başına durur. */
@@ -56,12 +56,12 @@ const ToastContext = createContext<ToastActions | null>(null);
 /** Haber gösterir: `const toast = useToast(); toast.show({ title: 'Report saved' })`. */
 export function useToast(): ToastActions {
   const toast = use(ToastContext);
-  if (!toast) throw new Error('useToast: ekranın üstünde ToastProvider yok. Uygulamanın köküne, TofyProvider’ın içine bir kez koy.');
+  if (!toast) throw new Error('useToast: ekranın üstünde ToastProvider yok. Uygulamanın köküne, AppProvider’ın içine bir kez koy.');
   return toast;
 }
 
 /**
- * Haberlerin sahibi. Uygulamanın kökünde, TofyProvider'ın içinde bir kez durur.
+ * Haberlerin sahibi. Uygulamanın kökünde, AppProvider'ın içinde bir kez durur.
  * Haberi kök çizer; açık bir katman varsa o katman kendi penceresinde çizer. Süre, ses ve okuyucuya söylenen cümle burada
  * kaldığı için haber yer değiştirince hiçbiri baştan başlamaz.
  */

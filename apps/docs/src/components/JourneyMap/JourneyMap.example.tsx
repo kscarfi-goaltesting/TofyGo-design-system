@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Heading, JourneyMap, Stack } from '@tofygo/ui';
+import { Button, Heading, JourneyMap, Stack } from '@ds/ui';
 
 const stops = [
   { id: 'istanbul', name: 'Istanbul', city: 'istanbul' },

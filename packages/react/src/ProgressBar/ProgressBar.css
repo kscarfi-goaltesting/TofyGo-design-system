@@ -1,93 +1,93 @@
 /* Ad ve sayı üstte, çubuk altta. Ad gizliyse sayı çubuğun yanına geçer. */
-.tg-progress-bar {
+.ds-progress-bar {
   position: relative;
   display: flex;
   /* Sayı adın en uzun kelimesinin yanına sığmıyorsa altına iner. */
   flex-wrap: wrap;
-  gap: var(--tg-progress-bar-gap) var(--tg-progress-bar-space);
+  gap: var(--ds-progress-bar-gap) var(--ds-progress-bar-space);
   align-items: flex-end;
   min-inline-size: 0;
-  --_height: var(--tg-progress-height-md);
+  --_height: var(--ds-progress-height-md);
 }
 
-.tg-progress-bar:where([data-beside]) {
+.ds-progress-bar:where([data-beside]) {
   align-items: center;
 }
 
-.tg-progress-bar:where([data-size='sm']) {
-  --_height: var(--tg-progress-height-sm);
+.ds-progress-bar:where([data-size='sm']) {
+  --_height: var(--ds-progress-height-sm);
 }
 
-.tg-progress-bar:where([data-size='lg']) {
-  --_height: var(--tg-progress-height-lg);
+.ds-progress-bar:where([data-size='lg']) {
+  --_height: var(--ds-progress-height-lg);
 }
 
-.tg-progress-bar__label {
+.ds-progress-bar__label {
   flex: 1 1 0%;
   max-inline-size: 100%;
-  color: var(--tg-text-default);
-  font: var(--tg-progress-bar-label);
+  color: var(--ds-text-default);
+  font: var(--ds-progress-bar-label);
   overflow-wrap: break-word;
 }
 
-.tg-progress-bar__value {
+.ds-progress-bar__value {
   display: inline-flex;
   flex: 0 1 auto;
-  gap: var(--tg-space-xs);
+  gap: var(--ds-space-xs);
   align-items: center;
   max-inline-size: 100%;
   margin-inline-start: auto;
-  color: var(--tg-text-soft);
-  font: var(--tg-progress-bar-value);
+  color: var(--ds-text-soft);
+  font: var(--ds-progress-bar-value);
   font-variant-numeric: tabular-nums;
 }
 
-.tg-progress-bar__track {
+.ds-progress-bar__track {
   flex: 1 0 100%;
   block-size: var(--_height);
   overflow: hidden;
-  border-radius: var(--tg-progress-radius);
-  background-color: var(--tg-progress-empty);
+  border-radius: var(--ds-progress-radius);
+  background-color: var(--ds-progress-empty);
 }
 
 /* Ad gizliyse sayı çubuğun yanında durur; çubuğa yer kalmazsa altına iner. */
-.tg-progress-bar:where([data-beside]) > .tg-progress-bar__track {
-  flex: 1 1 var(--tg-progress-bar-least);
+.ds-progress-bar:where([data-beside]) > .ds-progress-bar__track {
+  flex: 1 1 var(--ds-progress-bar-least);
 }
 
-.tg-progress-bar:where([data-beside]) > .tg-progress-bar__value {
+.ds-progress-bar:where([data-beside]) > .ds-progress-bar__value {
   order: 1;
 }
 
-.tg-progress-bar__fill {
+.ds-progress-bar__fill {
   display: block;
   block-size: 100%;
   border-radius: inherit;
-  background-color: var(--tg-progress-full);
+  background-color: var(--ds-progress-full);
   transform: translateX(calc((var(--_ratio) - 1) * 100%));
-  transition: transform var(--tg-motion-progress);
+  transition: transform var(--ds-motion-progress);
 }
 
 /* Süresi bilinmeyen iş: parça gidip gelir. Azaltılmış harekette başta durur, ne olduğunu yazı söyler. */
-.tg-progress-bar__fill:where([data-waiting]) {
-  inline-size: calc(var(--tg-progress-bar-wait-width) * 100%);
+.ds-progress-bar__fill:where([data-waiting]) {
+  inline-size: calc(var(--ds-progress-bar-wait-width) * 100%);
   transform: none;
   transition: none;
-  animation: tg-progress-bar-wait var(--tg-motion-loading) infinite;
+  animation: ds-progress-bar-wait var(--ds-motion-loading) infinite;
 }
 
-@keyframes tg-progress-bar-wait {
+@keyframes ds-progress-bar-wait {
   50% {
-    transform: translateX(calc((1 / var(--tg-progress-bar-wait-width) - 1) * 100%));
+    transform: translateX(calc((1 / var(--ds-progress-bar-wait-width) - 1) * 100%));
   }
 }
 
 @media (forced-colors: active) {
-  .tg-progress-bar__track {
-    border: var(--tg-line-width-control) solid CanvasText;
+  .ds-progress-bar__track {
+    border: var(--ds-line-width-control) solid CanvasText;
   }
 
-  .tg-progress-bar__fill {
+  .ds-progress-bar__fill {
     forced-color-adjust: none;
     background-color: Highlight;
   }

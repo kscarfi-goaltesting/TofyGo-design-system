@@ -1,14 +1,15 @@
 import { use, useMemo, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent, type ViewStyle } from 'react-native';
-import { litTones, solidTones, surfaceThemes, type SurfacePaw, type SurfaceProps as CoreSurfaceProps, type SurfaceTone } from '@tofygo/core';
-import { overrideColors, type Tokens } from '@tofygo/tokens/native';
-import { resolveTokens, TofyContext, TokensContext, useReducedMotion, useTofy, useTokens } from '../TofyProvider/context.ts';
-import { useDevice } from '../TofyProvider/device.ts';
+import { emblemShape } from '@ds/brand';
+import { litTones, solidTones, surfaceThemes, type SurfaceEmblem, type SurfaceProps as CoreSurfaceProps } from '@ds/core';
+import { overrideColors, type Tokens } from '@ds/tokens/native';
+import { resolveTokens, AppContext, TokensContext, useReducedMotion, useApp, useTokens } from '../AppProvider/context.ts';
+import { useDevice } from '../AppProvider/device.ts';
 import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { PawPrint } from '../internal/paw.tsx';
-import { PawWindow } from '../internal/paw-window.tsx';
+import { EmblemPrint } from '../internal/emblem.tsx';
+import { EmblemWindow } from '../internal/emblem-window.tsx';
 import { fromTokens } from '../internal/styles.ts';
 import { SurfaceContext } from '../internal/surface.ts';
 
@@ -17,16 +18,14 @@ export interface SurfaceProps extends CoreSurfaceProps, NativeProps {}
 /** Yoğun zeminde ikinci yazı tonu ve ince kenar okunmaz: ikisi de ana metnin rengine geçer. Logo da tek renk olur. */
 const solidTokens = fromTokens((t: Tokens) => {
   const ink = t.text.default;
-  return overrideColors(t, { 'text.soft': ink, 'text.link': ink, 'icon.soft': ink, 'icon.primary': ink, 'border.control': ink, 'logo.tofy': ink, 'logo.go': ink });
+  return overrideColors(t, { 'text.soft': ink, 'text.link': ink, 'icon.soft': ink, 'icon.primary': ink, 'border.control': ink, 'logo.first': ink, 'logo.second': ink });
 });
 
-/** Koyu temanın lila butonu mor zemine 2,11 kalır ve kapalı buton gibi durur. Passport yüzeyde ana dolgu zeminin tersidir. */
-const passportTokens = fromTokens((t: Tokens) => overrideColors(solidTokens(t), { 'fill.primary.default': t.fill.inverse.default, 'fill.primary.pressed': t.fill.inverse.pressed }));
+/** Koyu temanın ana butonu marka zemininde kapalı buton gibi durur. Orada ana dolgu zeminin tersidir. */
+const brandTokens = fromTokens((t: Tokens) => overrideColors(solidTokens(t), { 'fill.primary.default': t.fill.inverse.default, 'fill.primary.pressed': t.fill.inverse.pressed }));
 
-const toneKey = (tone: SurfaceTone) => (tone === 'street-light' ? 'streetLight' : tone);
-
-export function Surface({ children, tone = 'morning', paw = 'none', city, padding = 'lg', rounded, fill, testID, style, ref }: SurfaceProps) {
-  const outer = useTofy();
+export function Surface({ children, tone = 'page', emblem = 'none', city, padding = 'lg', rounded, fill, testID, style, ref }: SurfaceProps) {
+  const outer = useApp();
   const outerTokens = useTokens();
   const device = useDevice();
   const still = useReducedMotion();
@@ -41,9 +40,10 @@ export function Surface({ children, tone = 'morning', paw = 'none', city, paddin
   const solid = solidTones.includes(tone);
   // Yoğun yüzey kendi renklerini baştan kurar: dıştaki yüzeyin mürekkebi ve ana dolgusu içeri taşınmaz.
   const themed = theme || solid ? resolveTokens(inner, device, still) : outerTokens;
-  const tokens = tone === 'passport' ? passportTokens(themed) : solid ? solidTokens(themed) : themed;
-  const colors = (lit ? tokens : outerTokens).tone[toneKey(tone)];
-  const hasPaw = paw !== 'none' && !plain;
+  const tokens = tone === 'brand' ? brandTokens(themed) : solid ? solidTokens(themed) : themed;
+  const colors = (lit ? tokens : outerTokens).tone[tone];
+  // Markanın amblemi yoksa köşeye iz basılmaz; şehir penceresi yine açılır.
+  const hasEmblem = emblem !== 'none' && !plain && (city !== undefined || emblemShape.own);
   const radius = rounded && !plain ? outerTokens.surface.radius : 0;
   return (
     <View
@@ -52,16 +52,16 @@ export function Surface({ children, tone = 'morning', paw = 'none', city, paddin
       onLayout={(event: LayoutChangeEvent) => {
         onLayout(event);
         const { width, height } = event.nativeEvent.layout;
-        if (hasPaw) setBox({ width, height });
+        if (hasEmblem) setBox({ width, height });
       }}
       style={[{ backgroundColor: plain ? 'transparent' : colors.surface, borderRadius: radius }, fill && styles.fill, rowItem, style]}
     >
-      {hasPaw && box.width > 0 && (
+      {hasEmblem && box.width > 0 && (
         <View style={[StyleSheet.absoluteFill, styles.clip, { borderRadius: radius }]} aria-hidden>
-          <Print corner={paw} city={city} side={Math.min(box.width, box.height)} tilt={outerTokens.tilt.paw} color={colors.paw} pad={tone === 'morning' ? outerTokens.tone.lilac.paw : colors.paw} least={outerTokens.cityWindow.width.lg} />
+          <Print corner={emblem} city={city} side={Math.min(box.width, box.height)} tilt={outerTokens.tilt.emblem} color={colors.emblem} base={tone === 'page' ? outerTokens.tone.calm.emblem : colors.emblem} least={outerTokens.cityWindow.width.lg} />
         </View>
       )}
-      <TofyContext value={inner}>
+      <AppContext value={inner}>
         <TokensContext value={tokens}>
           <InkContext value={tokens.text.default}>
             <ContainerScope reached={reached}>
@@ -71,19 +71,19 @@ export function Surface({ children, tone = 'morning', paw = 'none', city, paddin
             </ContainerScope>
           </InkContext>
         </TokensContext>
-      </TofyContext>
+      </AppContext>
     </View>
   );
 }
 
-/** Dev pati izi: kısa kenarın 1,2 katı. Köşeden taşar; en az iki parmak ve yastığın yarısı görünür. */
-function Print({ corner, city, side, tilt, color, pad, least }: { corner: Exclude<SurfacePaw, 'none'>; city: SurfaceProps['city']; side: number; tilt: number; color: string; pad: string; least: number }) {
+/** Dev amblem: kısa kenarın 1,2 katı. Köşeden taşar; en az iki parça ve gövdenin yarısı görünür. */
+function Print({ corner, city, side, tilt, color, base, least }: { corner: Exclude<SurfaceEmblem, 'none'>; city: SurfaceProps['city']; side: number; tilt: number; color: string; base: string; least: number }) {
   const left = corner.endsWith('left');
   const place: ViewStyle = { [left ? 'left' : 'right']: side * -0.34, ...(corner.startsWith('top') ? { top: side * -0.22 } : { bottom: side * -0.28 }) };
   return (
     <View style={[styles.print, place, { transform: [{ rotate: `${left ? tilt : -tilt}deg` }] }]}>
-      {/* Parmaklarında şehir olan iz biraz küçüktür, yastığı bir ton koyudur. `least` genişlikten dar patide şehirler seçilmez. */}
-      {city ? <PawWindow city={city} width={Math.max(side * 0.96, least)} pad={pad} /> : <PawPrint size={side * 1.2} color={color} />}
+      {/* Parçalarında şehir olan iz biraz küçüktür, gövdesi bir ton koyudur. `least` genişlikten dar amblemde şehirler seçilmez. */}
+      {city ? <EmblemWindow city={city} width={Math.max(side * 0.96, least)} base={base} /> : <EmblemPrint size={side * 1.2} color={color} />}
     </View>
   );
 }

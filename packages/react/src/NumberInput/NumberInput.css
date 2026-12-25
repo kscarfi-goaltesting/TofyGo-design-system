@@ -1,24 +1,24 @@
-.tg-number-input {
-  max-inline-size: var(--tg-number-input-max-width);
+.ds-number-input {
+  max-inline-size: var(--ds-number-input-max-width);
 }
 
 /* Sayı ve birimi birlikte ortada durur. Sayı hiç kesilmez; yan yana sığmazlarsa birim alt satıra iner. */
-.tg-number-input__value {
+.ds-number-input__value {
   display: flex;
   flex: 1 1 0%;
   flex-wrap: wrap;
-  gap: var(--tg-number-input-gap);
+  gap: var(--ds-number-input-gap);
   align-items: baseline;
   justify-content: center;
   min-inline-size: 0;
 }
 
-.tg-number-input__value > .tg-field__suffix {
+.ds-number-input__value > .ds-field__suffix {
   max-inline-size: 100%;
 }
 
 /* Giriş yazdığı sayı kadar yer tutar: görünmeyen aynı yazı genişliği verir. */
-.tg-number-input__size {
+.ds-number-input__size {
   display: inline-grid;
 
   /* token-dışı: ölçü yazının kendisidir, boş girişte bir rakamlık yer kalır */
@@ -27,7 +27,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.tg-number-input__size::after {
+.ds-number-input__size::after {
   grid-area: 1 / 1;
   overflow: hidden;
   visibility: hidden;
@@ -37,7 +37,7 @@
   content: attr(data-value);
 }
 
-.tg-number-input__size :where(input) {
+.ds-number-input__size :where(input) {
   grid-area: 1 / 1;
   inline-size: 0;
   min-inline-size: 100%;

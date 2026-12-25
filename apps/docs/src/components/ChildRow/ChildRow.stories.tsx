@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { listItemSizes } from '@tofygo/core';
-import { BackpackIcon } from '@tofygo/icons';
-import { Card, ChildRow, List, Stack } from '@tofygo/ui';
+import { listItemSizes } from '@ds/core';
+import { BackpackIcon } from '@ds/icons';
+import { Card, ChildRow, List, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -28,7 +28,7 @@ export const ClassList: Story = {
     <List label="Class 4B">
       <ChildRow name="Ada" activity="Listening in Tokyo, today" avatar={{ city: 'tokyo' }} onPress={() => {}} />
       <ChildRow name="Deniz" activity="Finished London, yesterday" avatar={{ city: 'london' }} onPress={() => {}} />
-      <ChildRow name="Mira" activity="Starts with Istanbul" avatar={{ ink: 'dusk' }} onPress={() => {}} />
+      <ChildRow name="Mira" activity="Starts with Istanbul" avatar={{ color: 2 }} onPress={() => {}} />
     </List>
   ),
 };
@@ -56,9 +56,9 @@ export const Overview: Story = {
         ))}
       </List>
       <List label="States">
-        <ChildRow name="Mira" activity="Writing in Seoul, today" avatar={{ item: BackpackIcon, ink: 'city-park' }} selected onPress={() => {}} />
-        <ChildRow name="Ada" activity="Joins the class on Monday" avatar={{ ink: 'dusk' }} disabled onPress={() => {}} />
-        <ChildRow name="Zeynep Nur" activity="Istanbul’da okuma görevini bitirdi ve Londra yolculuğuna başladı, dün" avatar={{ ink: 'night-train' }} />
+        <ChildRow name="Mira" activity="Writing in Seoul, today" avatar={{ item: BackpackIcon, color: 3 }} selected onPress={() => {}} />
+        <ChildRow name="Ada" activity="Joins the class on Monday" avatar={{ color: 2 }} disabled onPress={() => {}} />
+        <ChildRow name="Zeynep Nur" activity="Istanbul’da okuma görevini bitirdi ve Londra yolculuğuna başladı, dün" avatar={{ color: 5 }} />
       </List>
     </Stack>
   ),

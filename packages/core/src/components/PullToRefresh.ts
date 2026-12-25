@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { CommonProps } from './shared.ts';
 
-/** Yalnızca native. Aşağı çekince yeniler: dört parmak çekildikçe dolar. @adult */
+/** Yalnızca native. Aşağı çekince yeniler: dört parça çekildikçe dolar. @adult */
 export interface PullToRefreshProps extends CommonProps {
   /** Çekilerek yenilenen içerik. */
   children: ReactNode;

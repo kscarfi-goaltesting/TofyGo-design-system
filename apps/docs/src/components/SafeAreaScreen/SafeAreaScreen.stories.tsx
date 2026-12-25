@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { GamepadIcon, HomeIcon, MyJourneyIcon, PassportIcon } from '@tofygo/icons';
-import { ActionBar, Button, Card, Heading, NavigationBar, PageHeader, SafeAreaScreen, Stack, Text } from '@tofygo/ui';
+import { GamepadIcon, HomeIcon, MyJourneyIcon, PassportIcon } from '@ds/icons';
+import { ActionBar, Button, Card, Heading, NavigationBar, PageHeader, SafeAreaScreen, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const items = [
@@ -38,8 +38,8 @@ export const Default: Story = {};
 /** Markanın büyük yüzeyi ekranın tamamını kaplar; pay yüzeyin içindedir. */
 export const BrandScreen: Story = {
   args: {
-    tone: 'passport',
-    paw: 'bottom-right',
+    tone: 'brand',
+    emblem: 'bottom-right',
     children: (
       <Stack gap="lg" align="stretch">
         <Heading level={1} size="display">Welcome to Istanbul!</Heading>
@@ -50,9 +50,9 @@ export const BrandScreen: Story = {
   },
 };
 /** Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. */
-export const CityPaw: Story = {
+export const CityEmblem: Story = {
   args: {
-    paw: 'bottom-right',
+    emblem: 'bottom-right',
     city: 'istanbul',
     children: (
       <>
@@ -67,7 +67,7 @@ export const CityPaw: Story = {
 /** Alt menü ekranın kenarına kadar uzanır, güvenli payı kendi bırakır. */
 export const Overview: Story = {
   args: {
-    paw: 'top-right',
+    emblem: 'top-right',
     footer: <Tabs />,
     children: (
       <>

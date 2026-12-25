@@ -1,7 +1,7 @@
 ---
 description: "Çocuğun konuşmasını dinleyen büyük mikrofon butonu."
 icon: volume-high
-tone: coral
+tone: play
 keywords:
   - "SpeakButton"
   - "konuş mikrofon söyle"

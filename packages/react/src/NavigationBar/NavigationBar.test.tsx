@@ -1,7 +1,7 @@
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
-import { navigationBarSizes } from '@tofygo/core';
-import { GamepadIcon, HomeIcon, PassportIcon, PassportStampIcon } from '@tofygo/icons';
+import { navigationBarSizes } from '@ds/core';
+import { GamepadIcon, HomeIcon, PassportIcon, PassportStampIcon } from '@ds/icons';
 import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
 import { NavigationBar } from './NavigationBar.tsx';
 
@@ -42,7 +42,7 @@ describe('NavigationBar', () => {
 
   it('seçilince hiçbir öğe yerinden oynamaz ve genişlemez', async () => {
     const { container, update } = await render(<NavigationBar items={items} value="home" />);
-    const boxes = () => [...container.querySelectorAll('.tg-navigation__label')].map((label) => JSON.stringify(label.getBoundingClientRect()));
+    const boxes = () => [...container.querySelectorAll('.ds-navigation__label')].map((label) => JSON.stringify(label.getBoundingClientRect()));
     const before = boxes();
     await update(<NavigationBar items={items} value="passport" />);
     await settled(container);
@@ -74,7 +74,7 @@ describe('NavigationBar', () => {
     const long = ['Ana sayfa', 'Yolculuk', 'Oyunlar', 'Pasaport', 'Kelimeler'].map((label) => ({ id: label, label, icon: HomeIcon }));
     for (const size of navigationBarSizes) {
       const { container, unmount } = await render(<NavigationBar items={long} value="Oyunlar" size={size} />);
-      for (const item of container.querySelectorAll<HTMLElement>('.tg-navigation__item')) {
+      for (const item of container.querySelectorAll<HTMLElement>('.ds-navigation__item')) {
         expect(touchSize(item).height).toBeGreaterThanOrEqual(size === 'lg' ? 80 : 64);
         // WebKit kesirli genişliğin birini yukarı, öbürünü aşağı yuvarlar.
         expect(item.scrollWidth).toBeLessThanOrEqual(item.clientWidth + 1);
@@ -95,9 +95,9 @@ describe('NavigationBar', () => {
     const rows = async (width: number, text: string) => {
       document.documentElement.style.fontSize = text;
       const { container, unmount } = await render(bar(width));
-      const list = container.querySelector('.tg-navigation-bar__list')!;
+      const list = container.querySelector('.ds-navigation-bar__list')!;
       expect(list.scrollWidth, `${width} px, ${text}`).toBeLessThanOrEqual(list.clientWidth);
-      for (const label of container.querySelectorAll('.tg-navigation__label')) {
+      for (const label of container.querySelectorAll('.ds-navigation__label')) {
         const words = document.createRange();
         words.selectNodeContents(label);
         // En çok kelime sayısı kadar satır: fazlası bölünmüş kelimedir.

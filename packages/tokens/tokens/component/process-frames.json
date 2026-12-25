@@ -14,7 +14,7 @@
         "unit": "px"
       },
       "$extensions": {
-        "com.tofygo.with-text": true
+        "ds.with-text": true
       }
     },
     "padding": {
@@ -74,7 +74,7 @@
     },
     "slot": {
       "$type": "color",
-      "$value": "{border.empty-stamp}",
+      "$value": "{border.placeholder}",
       "$description": "Taşınan kartın bekleyen yeri"
     },
     "width": {

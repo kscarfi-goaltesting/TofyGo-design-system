@@ -1,26 +1,31 @@
-// `pnpm tokens`: kaynak → CSS, TypeScript, React Native, Figma, belge listesi.
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+// Yalnız token çıktısı: kaynak → CSS, TypeScript, React Native, Figma, belge listesi. Her marka için ayrı çıktı.
+//   node build/build.ts            bütün markalar
+//   node build/build.ts <marka>    tek marka
+import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { loadTokens, packageDir, TokenError } from './load.ts';
+import { brandIds, defaultBrand, readBrand } from '../../brand/build/read.ts';
+import { fontLine } from '../../brand/build/sfnt.ts';
+import { outputOf, writeFiles } from '../../brand/build/write.ts';
 import { assertBrand } from './brand.ts';
 import { assertContrast } from './contrast.ts';
 import { buildCss } from './css.ts';
 import { buildModes, buildNative, buildWeb } from './js.ts';
+import { loadTokens, TokenError } from './load.ts';
 import { buildFigma, buildMeta } from './meta.ts';
 
-const dist = new URL('dist/', packageDir);
-/** Token CSS'i için sınır, gzip düzey 9 (karar 0004). */
+/** Token CSS'i için sınır, gzip düzey 9 (karar 0004). Her marka kendi başına bu sınırın altındadır. */
 const LIMIT = 15 * 1024;
 
-export async function outputs(): Promise<{ files: Record<string, string>; summary: string }> {
-  const table = await loadTokens({ writeResolver: true });
-  assertBrand(table);
+export async function outputs(brand = defaultBrand): Promise<{ files: Record<string, string>; summary: string }> {
+  const table = await loadTokens({ brand, writeResolver: true });
+  assertBrand(table, brand);
   const pairs = assertContrast(table);
   const css = buildCss(table);
   const size = gzipSync(css, { level: 9 }).length;
   if (size > LIMIT) throw new TokenError(`tokens.css ${size} bayt. Sınır ${LIMIT}.`);
   const web = buildWeb(table);
-  const native = buildNative(table);
+  const { fonts, path } = readBrand(brand);
+  const native = buildNative(table, fonts.faces, Object.fromEntries(fonts.faces.map(({ file }) => [file, fontLine(readFileSync(path('fonts', `${file}.ttf`)))])));
   const modes = buildModes();
   return {
     files: {
@@ -39,24 +44,20 @@ export async function outputs(): Promise<{ files: Record<string, string>; summar
   };
 }
 
-/** Önce geçici dosyaya yazar, sonra adını değiştirir: aynı anda okuyan bir araç yarım dosya görmez. */
-function write(name: string, content: string): boolean {
-  const target = new URL(name, dist);
-  if (existsSync(target) && readFileSync(target, 'utf8') === content) return false;
-  const temp = new URL(`${name}.${process.pid}.tmp`, dist);
-  writeFileSync(temp, content);
-  renameSync(temp, target);
-  return true;
+export async function buildTokens(brand: string): Promise<string> {
+  const { files, summary } = await outputs(brand);
+  const changed = writeFiles(outputOf(brand, 'tokens'), new Map(Object.entries(files)));
+  return `${summary}. ${changed ? `${changed} dosya yazıldı.` : 'Değişen dosya yok.'}`;
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
-  try {
-    mkdirSync(dist, { recursive: true });
-    const { files, summary } = await outputs();
-    const changed = Object.entries(files).filter(([name, content]) => write(name, content)).map(([name]) => name);
-    console.log(`${summary}. ${changed.length > 0 ? `Yazıldı: ${changed.join(', ')}` : 'Değişen dosya yok.'}`);
-  } catch (error) {
-    console.error(`Token derlemesi durdu.\n${(error as Error).message}`);
-    process.exit(1);
-  }
+if (import.meta.main) {
+  const wanted = process.argv.slice(2);
+  for (const brand of wanted.length ? wanted : brandIds())
+    await buildTokens(brand).then(
+      (summary) => console.log(`${brand}: ${summary}`),
+      (error: Error) => {
+        console.error(`${brand}: token derlemesi durdu.\n${error.message}`);
+        process.exitCode = 1;
+      },
+    );
 }

@@ -1,4 +1,4 @@
-import { Heading, QuestionHeader, Stack, Text, TofyStage } from '@tofygo/ui';
+import { Heading, QuestionHeader, Stack, Text, CharacterStage } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const listen = () => {};
@@ -8,11 +8,11 @@ export default {
     do: <QuestionHeader onListen={listen}>Where is the cat?</QuestionHeader>,
     dont: <QuestionHeader onListen={listen}>Look at the picture carefully and choose the place where you can see the cat</QuestionHeader>,
   },
-  'no-tofy': {
+  'no-character': {
     do: <QuestionHeader onListen={listen}>What is the talk about?</QuestionHeader>,
     dont: (
       <Stack direction="horizontal" gap="sm" align="center">
-        <TofyStage motion="point" size="sm" alt="" paused />
+        <CharacterStage motion="point" size="sm" alt="" paused />
         <QuestionHeader>What is the talk about?</QuestionHeader>
       </Stack>
     ),

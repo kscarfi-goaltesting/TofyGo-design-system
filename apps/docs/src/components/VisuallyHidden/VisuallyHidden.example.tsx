@@ -1,5 +1,5 @@
-import { StarIcon } from '@tofygo/icons';
-import { Icon, Stack, VisuallyHidden } from '@tofygo/ui';
+import { StarIcon } from '@ds/icons';
+import { Icon, Stack, VisuallyHidden } from '@ds/ui';
 
 export default function Example({ stars = 3 }: { stars?: number }) {
   return (

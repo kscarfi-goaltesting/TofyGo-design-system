@@ -2,15 +2,15 @@
 
 TofyGo, 8 yaş ve üstü çocuklar için ücretsiz bir İngilizce uygulaması. Bu depo onun tasarım sistemi: tek token kaynağı, React ve React Native için aynı ad ve prop'larla iki kütüphane, tek Storybook, Tofy'nin hareketleri.
 
-Bu dosya özettir. Kuralların tamamı `docs/BRIEF.md` içindedir; ikisi çelişirse `docs/BRIEF.md` geçerlidir. Onaylanmış bir karar, görev dosyasındaki ilgili satırın yerine geçer.
+Bu dosya özettir. Kuralların tamamı `docs/BRIEF.md` içindedir; ikisi çelişirse `docs/BRIEF.md` geçerlidir. `docs/decisions/` içindeki daha yeni bir karar, ilgili satırın yerine geçer.
 
 ## Her oturumun başında
 
 1. `docs/BRIEF.md` dosyasının tamamını oku.
-2. `docs/ilerleme.md` dosyasına bak: biten, sıradaki, beklenen onay.
-3. `docs/decisions/` içindeki kararları oku. Onaylanmış bir kararı yeniden tartışma.
+2. `docs/ilerleme.md` dosyasına bak: biten, sıradaki, bilinen eksik.
+3. `docs/decisions/` içindeki kararları oku. Verilmiş bir kararı yeniden tartışma.
 
-DUR 1, DUR 2 ve DUR 3'te ekran görüntüleriyle göster ve bekle. Onay gelmeden sonraki faza geçme. Aralarda her adımda izin isteme.
+Ana dala doğrudan yazılır, belge ve Storybook her gönderimde canlıya çıkar. Takılınca seçimi yap, nedenini `docs/decisions/` içine yaz.
 
 ## Kurallar çatışırsa
 
@@ -90,7 +90,7 @@ WCAG 2.2 AA. Ek olarak dokunma 48 × 48 px, hedefler arası 8 px, en küçük ya
 - Kalite kapısı tek komuttur: `pnpm verify`. Komutlar `;` ile değil `&&` ile bağlanır.
 - Testten geçmek yetmez: ekran görüntüsünü açıp bak (açık, koyu, 390 px, 1280 px).
 - Çalıştırmadığın testi geçti diye yazma. Yapamadığını ayrı başlıkta söyle.
-- Onaysız yayın, herkese açık depo ya da dış servise dosya yükleme yok.
+- npm'e yayın, başka depoya yazma ve dış servise dosya yükleme yok. Bu depo, GitHub Pages ve GitHub sürümü serbesttir.
 
 Leeward'da yaşanmış ve burada testle yakalanacak hatalar: ölçülerin iki kez dönüştürülmesi, referanssız geçen görsel test, birbirini ezen aynı adlı token grupları, iç içe temada dıştakinin kazanması, eski derlemeyi sunan port, 360 px'te taşma yaratan gizli metin.
 

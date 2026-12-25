@@ -1,4 +1,4 @@
-import { Celebration, Heading, Stack, Surface, Text } from '@tofygo/ui';
+import { Celebration, Heading, Stack, Surface, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const nothing = () => {};
@@ -15,7 +15,7 @@ export default {
   'one-moment': {
     do: <Celebration kind="city" city="london" title="We were here!" onAction={nothing} />,
     dont: (
-      <Surface tone="passport" rounded>
+      <Surface tone="brand" rounded>
         <Stack gap="xs">
           <Heading level={3}>Correct! Question 3</Heading>
           <Text>A full screen after every answer</Text>

@@ -1,17 +1,17 @@
-import { avatarSizes } from '@tofygo/core';
-import { SuitcaseIcon } from '@tofygo/icons';
-import { AvatarGroup, Stack } from '@tofygo/ui';
+import { avatarSizes } from '@ds/core';
+import { SuitcaseIcon } from '@ds/icons';
+import { AvatarGroup, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const people = [
-  { id: '1', name: 'Deniz', ink: 'passport' },
-  { id: '2', name: 'Mira', ink: 'street-light' },
-  { id: '3', name: 'Ada', ink: 'city-park', item: SuitcaseIcon },
-  { id: '4', name: 'Emre', ink: 'dusk' },
-  { id: '5', name: 'Lina', ink: 'night-train' },
-  { id: '6', name: 'Kaan', ink: 'passport' },
-  { id: '7', name: 'Ece', ink: 'street-light' },
-  { id: '8', name: 'Bora', ink: 'city-park' },
+  { id: '1', name: 'Deniz', color: 1 },
+  { id: '2', name: 'Mira', color: 4 },
+  { id: '3', name: 'Ada', color: 3, item: SuitcaseIcon },
+  { id: '4', name: 'Emre', color: 2 },
+  { id: '5', name: 'Lina', color: 5 },
+  { id: '6', name: 'Kaan', color: 1 },
+  { id: '7', name: 'Ece', color: 4 },
+  { id: '8', name: 'Bora', color: 3 },
 ] as const;
 
 const meta = {

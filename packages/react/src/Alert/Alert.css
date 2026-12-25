@@ -1,17 +1,17 @@
 /* Zemin her tonda aynıdır: anlamı ikonun yastığı ve başlık taşır. */
-.tg-alert {
+.ds-alert {
   position: relative;
-  container: tg / inline-size;
-  contain-intrinsic-inline-size: var(--tg-alert-basis);
+  container: ds / inline-size;
+  contain-intrinsic-inline-size: var(--ds-alert-basis);
   min-inline-size: 0;
-  max-inline-size: var(--tg-alert-max-width);
-  padding: var(--tg-alert-padding);
-  border-radius: var(--tg-alert-radius);
-  background-color: var(--tg-alert-fill);
+  max-inline-size: var(--ds-alert-max-width);
+  padding: var(--ds-alert-padding);
+  border-radius: var(--ds-alert-radius);
+  background-color: var(--ds-alert-fill);
 }
 
 @media (forced-colors: active) {
-  .tg-alert {
-    border: var(--tg-line-width-control) solid CanvasText;
+  .ds-alert {
+    border: var(--ds-line-width-control) solid CanvasText;
   }
 }

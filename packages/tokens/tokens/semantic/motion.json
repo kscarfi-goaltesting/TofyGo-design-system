@@ -154,7 +154,7 @@
       },
       "$description": "Azaltılmış harekette tek geçiş"
     },
-    "paw-lift": {
+    "emblem-lift": {
       "$value": {
         "duration": "{ref.duration.120}",
         "delay": "{ref.duration.0}",
@@ -162,7 +162,7 @@
       },
       "$description": "Parmak basmadan önce kalkar"
     },
-    "paw-press": {
+    "emblem-press": {
       "$value": {
         "duration": "{ref.duration.80}",
         "delay": "{ref.duration.120}",
@@ -170,7 +170,7 @@
       },
       "$description": "Parmak basar. Kalkışın ardından başlar"
     },
-    "paw-settle": {
+    "emblem-settle": {
       "$value": {
         "duration": "{ref.duration.140}",
         "delay": "{ref.duration.200}",
@@ -216,7 +216,7 @@
         "delay": "{ref.duration.0}",
         "timingFunction": "{ref.easing.flow}"
       },
-      "$description": "Dört parmak dolar, birlikte silinir, baştan başlar"
+      "$description": "Dört parça dolar, birlikte silinir, baştan başlar"
     },
     "notch": {
       "$value": {
@@ -270,15 +270,15 @@
     },
     "breath": {
       "$value": "{ref.duration.400}",
-      "$description": "Tofy’nin iki hareketi arası"
+      "$description": "karakterin iki hareketi arası"
     },
-    "toe": {
+    "segment": {
       "$value": "{ref.duration.110}",
-      "$description": "İki parmak arası"
+      "$description": "İki parça arası"
     },
     "pair": {
       "$value": "{ref.duration.80}",
-      "$description": "Eşleşen iki kart arası: iki pati arka arkaya basar"
+      "$description": "Eşleşen iki kart arası: iki amblem arka arkaya basar"
     },
     "bar": {
       "$value": "{ref.duration.60}",
@@ -292,9 +292,9 @@
       "$value": "{ref.duration.170}",
       "$description": "Haritada iki adım arası"
     },
-    "loading-toe": {
+    "loading-segment": {
       "$value": "{ref.duration.480}",
-      "$description": "Beklemede parmak başına"
+      "$description": "Beklemede parça başına"
     },
     "toast-action": {
       "$value": "{ref.duration.10000}",
@@ -334,7 +334,7 @@
     },
     "not-yet": {
       "$value": "{ref.duration.1500}",
-      "$description": "\"Henüz değil\": ok döner, Tofy düşünür"
+      "$description": "\"Henüz değil\": ok döner, karakter düşünür"
     },
     "task-done": {
       "$value": "{ref.duration.1900}",

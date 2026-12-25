@@ -2,7 +2,7 @@
   "$description": "PullToRefresh. Yalnızca native",
   "pull-to-refresh": {
     "$extensions": {
-      "com.tofygo.platform": "native"
+      "ds.platform": "native"
     },
     "reach": {
       "$type": "dimension",
@@ -10,7 +10,7 @@
         "value": 80,
         "unit": "px"
       },
-      "$description": "Sayfa bu kadar inince dördüncü parmak dolar ve bırakınca yenilenir"
+      "$description": "Sayfa bu kadar inince dördüncü parça dolar ve bırakınca yenilenir"
     },
     "most": {
       "$type": "dimension",
@@ -26,9 +26,9 @@
         "value": 120,
         "unit": "px"
       },
-      "$description": "Patinin ve kelimenin durduğu alan. Yenileme satırının üstüne kadar uzanır"
+      "$description": "amblemin ve kelimenin durduğu alan. Yenileme satırının üstüne kadar uzanır"
     },
-    "paw": {
+    "emblem": {
       "$type": "dimension",
       "$value": {
         "value": 48,
@@ -38,7 +38,7 @@
     "gap": {
       "$type": "dimension",
       "$value": "{inner.sm}",
-      "$description": "Pati ile kelime arası"
+      "$description": "amblem ile kelime arası"
     },
     "bar": {
       "$type": "dimension",

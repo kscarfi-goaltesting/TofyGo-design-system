@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { NumberInputTexts, useLocale, useMessages, useNumberInput, type NumberInputProps as CoreNumberInputProps } from '@tofygo/core';
-import { MinusIcon, PlusIcon } from '@tofygo/icons';
+import { NumberInputTexts, useLocale, useMessages, useNumberInput, type NumberInputProps as CoreNumberInputProps } from '@ds/core';
+import { MinusIcon, PlusIcon } from '@ds/icons';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
@@ -42,20 +42,20 @@ export function NumberInput({ value, defaultValue, onChange, min: least, max: mo
       className={className}
       aside={
         // Odak butondayken alanın değişen değerini okuyucu kendiliğinden söylemez.
-        <span className="tg-hidden" role="status">
+        <span className="ds-hidden" role="status">
           {said > 0 ? spoken : ''}
         </span>
       }
     >
-      <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} className="tg-number-input">
+      <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} className="ds-number-input">
         {action('start')}
-        <span className="tg-number-input__value">
-          <span className="tg-number-input__size" data-value={number.text}>
+        <span className="ds-number-input__value">
+          <span className="ds-number-input__size" data-value={number.text}>
             <input
               {...aria}
               ref={useFormField(number.reset, [ref])}
               id={ids.control}
-              className="tg-field__control"
+              className="ds-field__control"
               role="spinbutton"
               inputMode={step === undefined || Number.isInteger(step) ? 'numeric' : 'decimal'}
               autoComplete="off"
@@ -87,7 +87,7 @@ export function NumberInput({ value, defaultValue, onChange, min: least, max: mo
             />
           </span>
           {unit && (
-            <span className="tg-field__suffix" aria-hidden="true">
+            <span className="ds-field__suffix" aria-hidden="true">
               {unit}
             </span>
           )}

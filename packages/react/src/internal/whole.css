@@ -1,6 +1,6 @@
-/* Kelime ortadan bölünmez: en uzun kelime kaba sığmıyorsa yazı o kadar küçülür. Kap, iç payını `--tg-inset` ile söyler. */
-.tg-whole {
+/* Kelime ortadan bölünmez: en uzun kelime kaba sığmıyorsa yazı o kadar küçülür. Kap, iç payını `--ds-inset` ile söyler. */
+.ds-whole {
   display: block;
   /* token-dışı: yazı kendi boyunun yarısından ve en küçük yazıdan (15 px) küçük olmaz; yanındakini alta indirebilen kap sınırı yükseltir */
-  font-size: clamp(max(var(--_least, 0.5em), 15px), (100cqi - var(--tg-inset, 0px)) / var(--_longest), 1em);
+  font-size: clamp(max(var(--_least, 0.5em), 15px), (100cqi - var(--ds-inset, 0px)) / var(--_longest), 1em);
 }

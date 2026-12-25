@@ -1,10 +1,10 @@
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { ButtonVariant } from './Button.ts';
 import type { CommonProps, ControlSize } from './shared.ts';
 
 /** Yazısız buton. Çocuk ekranında yalnızca kapat, geri ve dinle içindir. */
 export interface IconButtonProps extends CommonProps {
-  /** `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. */
+  /** `@ds/icons` içinden bir ikon: `icon={ListenIcon}`. */
   icon: IconData;
   /** Butonun adı. Görünmez, ekran okuyucu ve sesle kullanım için zorunludur. */
   label: string;

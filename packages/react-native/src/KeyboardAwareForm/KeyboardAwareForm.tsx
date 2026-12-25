@@ -2,8 +2,8 @@ import { use, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView, KeyboardProvider, KeyboardStickyView } from 'react-native-keyboard-controller';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import type { KeyboardAwareFormProps as CoreKeyboardAwareFormProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { KeyboardAwareFormProps as CoreKeyboardAwareFormProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useScroller } from '../internal/screen.ts';
 

@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { transition } from './motion.ts';
 
 export interface StateLayerProps {

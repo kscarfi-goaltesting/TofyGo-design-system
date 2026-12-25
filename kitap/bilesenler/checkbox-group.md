@@ -1,7 +1,7 @@
 ---
 description: "Aynı soruya birden çok cevap verilebilen kutular."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "CheckboxGroup"
   - "onay kutuları çoklu seçim"

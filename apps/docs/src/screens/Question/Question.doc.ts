@@ -2,7 +2,7 @@ import type { ScreenDoc } from '../../doc.ts';
 
 export default {
   summary: 'Bir görevin soruları: dinle, seç, gerekirse ipucu al, sürdür.',
-  tone: 'passport',
+  tone: 'brand',
   device: 'phone',
   tryIt: ['Yanlış bir şıkka basın. Doğru şık açılmaz, çubuk yeniden dinlemeyi önerir.', 'Yanlış basmayı sürdürün: “Show a hint” ipucunu açar, en son cevap gelir.', 'Klavyeyle gezin: Tab ile gruba girin, oklarla dolaşın, Enter ile seçin.', 'Üç soruyu bitirin ve kutlamaya dokunun. Hareket sonuna gider, çocuk beklemez.'],
   why: [

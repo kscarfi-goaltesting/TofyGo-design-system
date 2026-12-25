@@ -1,101 +1,101 @@
-.tg-carousel {
+.ds-carousel {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--tg-carousel-controls-gap) - var(--tg-carousel-bleed));
+  gap: calc(var(--ds-carousel-controls-gap) - var(--ds-carousel-bleed));
   inline-size: 100%;
   min-inline-size: 0;
 }
 
-.tg-carousel__track {
+.ds-carousel__track {
   position: relative;
   display: flex;
-  gap: var(--tg-carousel-gap);
-  margin: calc(-1 * var(--tg-carousel-bleed));
+  gap: var(--ds-carousel-gap);
+  margin: calc(-1 * var(--ds-carousel-bleed));
   margin-block-end: 0;
-  padding: var(--tg-carousel-bleed);
+  padding: var(--ds-carousel-bleed);
   overflow: auto hidden;
   overscroll-behavior-inline: contain;
-  scroll-padding-inline: var(--tg-carousel-bleed);
+  scroll-padding-inline: var(--ds-carousel-bleed);
   scroll-snap-type: inline mandatory;
   scrollbar-width: none;
 }
 
-.tg-carousel__track:focus-visible {
-  border-radius: var(--tg-radius-card);
-  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
-  outline-offset: calc(-1 * var(--tg-line-width-focus));
+.ds-carousel__track:focus-visible {
+  border-radius: var(--ds-radius-card);
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: calc(-1 * var(--ds-line-width-focus));
 }
 
-.tg-carousel__slide {
+.ds-carousel__slide {
   flex: none;
-  inline-size: min(var(--tg-carousel-item), 100% - var(--tg-carousel-peek));
+  inline-size: min(var(--ds-carousel-item), 100% - var(--ds-carousel-peek));
   scroll-snap-align: start;
   /* Hızlı çekiş tek kart geçirir. */
   scroll-snap-stop: always;
 }
 
-.tg-carousel__slide:only-child {
-  inline-size: min(var(--tg-carousel-item), 100%);
+.ds-carousel__slide:only-child {
+  inline-size: min(var(--ds-carousel-item), 100%);
 }
 
-.tg-carousel__controls {
+.ds-carousel__controls {
   display: flex;
-  gap: var(--tg-carousel-controls-gap);
+  gap: var(--ds-carousel-controls-gap);
   align-items: center;
   justify-content: center;
 }
 
-.tg-carousel__dots {
+.ds-carousel__dots {
   display: flex;
 }
 
-.tg-carousel__dot {
+.ds-carousel__dot {
   position: relative;
   display: grid;
   place-items: center;
-  inline-size: var(--tg-carousel-dot-wide);
-  block-size: var(--tg-carousel-dot);
+  inline-size: var(--ds-carousel-dot-wide);
+  block-size: var(--ds-carousel-dot);
 }
 
-.tg-carousel__dot::before {
-  inline-size: var(--tg-carousel-dot);
-  block-size: var(--tg-carousel-dot);
-  border-radius: var(--tg-radius-full);
-  background-color: var(--tg-carousel-dot-fill);
+.ds-carousel__dot::before {
+  inline-size: var(--ds-carousel-dot);
+  block-size: var(--ds-carousel-dot);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-carousel-dot-fill);
   content: '';
 }
 
 /* Bulunulan nokta genişler: yeri baştan ayrılmıştır, komşusu kaymaz. */
-.tg-carousel__dot::after {
+.ds-carousel__dot::after {
   position: absolute;
   inset: 0;
-  border-radius: var(--tg-radius-full);
-  background-color: var(--tg-carousel-dot-current);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-carousel-dot-current);
   opacity: 0;
-  transform: scaleX(var(--tg-carousel-dot-scale));
+  transform: scaleX(var(--ds-carousel-dot-scale));
   content: '';
   transition:
-    transform var(--tg-motion-open),
-    opacity var(--tg-motion-fade);
+    transform var(--ds-motion-open),
+    opacity var(--ds-motion-fade);
 }
 
-.tg-carousel__dot[data-current]::after {
+.ds-carousel__dot[data-current]::after {
   opacity: 1;
   transform: none;
 }
 
-.tg-carousel__count {
-  color: var(--tg-carousel-count-text);
-  font: var(--tg-carousel-count);
+.ds-carousel__count {
+  color: var(--ds-carousel-count-text);
+  font: var(--ds-carousel-count);
 }
 
 @media (forced-colors: active) {
-  .tg-carousel__dot::before {
+  .ds-carousel__dot::before {
     background-color: CanvasText;
     forced-color-adjust: none;
   }
 
-  .tg-carousel__dot[data-current]::after {
+  .ds-carousel__dot[data-current]::after {
     background-color: Highlight;
     forced-color-adjust: none;
   }

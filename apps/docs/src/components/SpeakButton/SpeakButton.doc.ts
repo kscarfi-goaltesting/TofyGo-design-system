@@ -11,10 +11,10 @@ export default {
   anatomy: {
     story: 'Listening',
     parts: [
-      { name: 'Buton', selector: '.tg-speak-button__press', text: '96 ya da 120 px. Bir dokunuş başlatır, bir dokunuş bitirir.' },
-      { name: 'Zemin', selector: '.tg-speak-button__ring', text: 'Dinlerken görünür, sesle birlikte büyür.' },
-      { name: 'Cümle', selector: '.tg-speak-button__label', text: 'Şu an ne olduğunu söyler.' },
-      { name: 'Yardımcı satır', selector: '.tg-speak-button__hint', text: 'Ne zaman dokunulacağını ya da kimin yardım edeceğini söyler.' },
+      { name: 'Buton', selector: '.ds-speak-button__press', text: '96 ya da 120 px. Bir dokunuş başlatır, bir dokunuş bitirir.' },
+      { name: 'Zemin', selector: '.ds-speak-button__ring', text: 'Dinlerken görünür, sesle birlikte büyür.' },
+      { name: 'Cümle', selector: '.ds-speak-button__label', text: 'Şu an ne olduğunu söyler.' },
+      { name: 'Yardımcı satır', selector: '.ds-speak-button__hint', text: 'Ne zaman dokunulacağını ya da kimin yardım edeceğini söyler.' },
     ],
   },
   rules: [

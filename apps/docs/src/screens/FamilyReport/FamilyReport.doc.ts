@@ -2,7 +2,7 @@ import type { ScreenDoc } from '../../doc.ts';
 
 export default {
   summary: 'Ebeveynin haftalık raporu: çocuk ne yaptı, evde ne yapılabilir.',
-  tone: 'sun',
+  tone: 'notice',
   device: 'phone',
   tryIt: ['Geçen haftayı seçin. Kartlar yerinde kalır, içleri değişir.', 'Aşağıdaki bir göreve basın. Ayrıntısı alttan açılır.', 'Paneli Escape ile, dışına basarak ya da aşağı çekerek kapatın.'],
   why: [

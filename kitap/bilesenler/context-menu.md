@@ -1,7 +1,7 @@
 ---
 description: "Bir satır ya da kart için sağ tıkla, uzun basarak veya üç noktayla açılan menü."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "ContextMenu"
   - "sağ tık menüsü uzun basma menüsü"
@@ -281,7 +281,7 @@ export default function Example() {
             label={`More for ${name}`}
             items={[
               { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast(`Rename ${name}`) },
-              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setClasses(classes.filter((other) => other !== name)) },
+              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
             ]}
           >
             <ListItem title={name} icon={ClassIcon} onPress={() => setLast(`Open ${name}`)} />
@@ -317,7 +317,7 @@ export default function Example() {
             label={`More for ${name}`}
             items={[
               { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast(`Rename ${name}`) },
-              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setClasses(classes.filter((other) => other !== name)) },
+              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
             ]}
           >
             <ListItem title={name} icon={ClassIcon} onPress={() => setLast(`Open ${name}`)} />

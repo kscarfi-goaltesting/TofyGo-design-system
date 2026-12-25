@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useAnswerFlow, type FeedbackBarProps } from '@tofygo/core';
+import { useAnswerFlow, type FeedbackBarProps } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -70,7 +70,7 @@ describe('FeedbackBar', () => {
     // Kapanış kısa sürer: gerçek tıklama yavaş makinede çubuk gittikten sonra döner.
     (listen.element() as HTMLElement).click();
     await expect.poll(() => container.querySelector('[data-phase="closing"]')?.textContent, { interval: 10 }).toContain('Not yet. Listen once more.');
-    await expect.poll(() => container.querySelector('.tg-feedback-bar__panel')).toBeNull();
+    await expect.poll(() => container.querySelector('.ds-feedback-bar__panel')).toBeNull();
     await expect.element(getByRole('button', { name: 'answer' })).toHaveFocus();
   });
 
@@ -80,11 +80,11 @@ describe('FeedbackBar', () => {
     expect(onSound.mock.calls).toEqual([['not-yet'], ['not-yet']]);
   });
 
-  it('Tofy yalnızca doğruda ve henüz değilde görünür, okuyucu onu atlar', async () => {
+  it('karakter yalnızca doğruda ve henüz değilde görünür, okuyucu onu atlar', async () => {
     const { container, update } = await render(<FeedbackBar kind="hint" message="It says “meow”." onAction={noop} />);
-    expect(container.querySelector('.tg-tofy-stage')).toBeNull();
+    expect(container.querySelector('.ds-character-stage')).toBeNull();
     await update(<FeedbackBar kind="correct" onAction={noop} />);
-    await expect.poll(() => container.querySelector('.tg-tofy-stage')?.getAttribute('aria-hidden')).toBe('true');
+    await expect.poll(() => container.querySelector('.ds-character-stage')?.getAttribute('aria-hidden')).toBe('true');
   });
 
   it('işlem yalnızca uygulamanındır', async () => {
@@ -115,22 +115,22 @@ describe('FeedbackBar', () => {
     await expect.element(getByRole('status')).toHaveTextContent('Not yet. Listen once more.');
     expect(container.querySelector('[role="group"], [aria-labelledby]')).toBeNull();
     await expect.poll(() => getByRole('status').element().textContent, { timeout: 7000 }).toBe('');
-    expect(container.querySelector('.tg-feedback-bar__panel')!.textContent).toContain('Not yet. Listen once more.');
+    expect(container.querySelector('.ds-feedback-bar__panel')!.textContent).toContain('Not yet. Listen once more.');
   });
 
-  it('Tofy en az 96 px görünür, butonla aynı hizada başlar ve çubuğu büyütmez', async () => {
+  it('karakter en az 96 px görünür, butonla aynı hizada başlar ve çubuğu büyütmez', async () => {
     const { container, update } = await render(<FeedbackBar kind="correct" onAction={noop} />, { motion: 'reduce' });
-    const height = () => container.querySelector('.tg-feedback-bar__panel')!.getBoundingClientRect().height;
-    await expect.poll(() => container.querySelector('.tg-tofy-stage__still svg')).not.toBeNull();
-    const shapes = [...container.querySelectorAll('.tg-tofy-stage__still path')].map((shape) => shape.getBoundingClientRect()).filter((box) => box.width > 0);
+    const height = () => container.querySelector('.ds-feedback-bar__panel')!.getBoundingClientRect().height;
+    await expect.poll(() => container.querySelector('.ds-character-stage__still svg')).not.toBeNull();
+    const shapes = [...container.querySelectorAll('.ds-character-stage__still path')].map((shape) => shape.getBoundingClientRect()).filter((box) => box.width > 0);
     const [left, top, bottom] = [Math.min(...shapes.map((box) => box.left)), Math.min(...shapes.map((box) => box.top)), Math.max(...shapes.map((box) => box.bottom))];
     expect(bottom - top).toBeGreaterThanOrEqual(96);
     // Firefox çizimin kutusunu 2-3 px geniş verir; kutu orada da aynı yerdedir.
-    expect(Math.abs(left - container.querySelector('.tg-button')!.getBoundingClientRect().left)).toBeLessThanOrEqual(3);
-    expect(top).toBeLessThan(container.querySelector('.tg-feedback-bar__panel')!.getBoundingClientRect().top);
-    const withTofy = height();
-    await update(<FeedbackBar kind="correct" tofy={false} onAction={noop} />);
-    // Tofy'siz çubuktan en çok, tek satırlık yazı ile buton boyu arasındaki fark kadar yüksektir.
-    expect(withTofy - height()).toBeLessThanOrEqual(24);
+    expect(Math.abs(left - container.querySelector('.ds-button')!.getBoundingClientRect().left)).toBeLessThanOrEqual(3);
+    expect(top).toBeLessThan(container.querySelector('.ds-feedback-bar__panel')!.getBoundingClientRect().top);
+    const withCharacter = height();
+    await update(<FeedbackBar kind="correct" character={false} onAction={noop} />);
+    // Karaktersiz çubuktan en çok, tek satırlık yazı ile buton boyu arasındaki fark kadar yüksektir.
+    expect(withCharacter - height()).toBeLessThanOrEqual(24);
   });
 });

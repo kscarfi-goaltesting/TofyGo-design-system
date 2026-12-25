@@ -44,7 +44,7 @@ function writtenIn(field: HTMLInputElement | HTMLTextAreaElement): DOMRect {
 function inkOf(root: Element): { element: Element; box: DOMRect }[] {
   const ink: { element: Element; box: DOMRect }[] = [];
   const add = (element: Element, boxes: Iterable<DOMRect>) => {
-    if (element.closest('.tg-hidden')) return;
+    if (element.closest('.ds-hidden')) return;
     for (const box of boxes) if (box.width > 1 && box.height > 1) ink.push({ element, box });
   };
   for (const element of root.querySelectorAll('svg, img, input, textarea')) add(element, [element.matches(textual) ? writtenIn(element as HTMLInputElement) : element.getBoundingClientRect()]);

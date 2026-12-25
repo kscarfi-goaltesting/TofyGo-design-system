@@ -34,7 +34,7 @@
     "place": {
       "$type": "color",
       "$description": "Şehri henüz çizilmemiş durak",
-      "$value": "{tone.passport.paw}"
+      "$value": "{tone.brand.emblem}"
     }
   }
 }

@@ -1,9 +1,9 @@
 import { Image as NativeImage, StyleSheet, View } from 'react-native';
-import type { SceneName, WordName } from '@tofygo/art';
-import { sceneSources, wordSources } from '@tofygo/art/native';
-import type { ImageRatio, ImageSource } from '@tofygo/core';
+import type { SceneName, WordName } from '@ds/art';
+import { sceneSources, wordSources } from '@ds/art/native';
+import type { ImageRatio, ImageSource } from '@ds/core';
 import { Image } from '../Image/Image.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 
 export interface PictureProps {
   /** Uygulamanın görseli. Öbür ikisinden önce gelir. */

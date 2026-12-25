@@ -1,6 +1,6 @@
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
-import type { MenuEntry } from '@tofygo/core';
-import { EditIcon, SendIcon, TrashIcon } from '@tofygo/icons';
+import type { MenuEntry } from '@ds/core';
+import { EditIcon, SendIcon, TrashIcon } from '@ds/icons';
 import { escapeOf } from '../../test/escape-of.ts';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
@@ -12,7 +12,7 @@ const items: MenuEntry[] = [
   { id: 'rename', label: 'Rename', icon: EditIcon, onPress: press.rename },
   { id: 'send', label: 'Send to parents', icon: SendIcon, onPress: press.send, disabled: true },
   { id: 'names', label: 'Show names', selected: true, onPress: press.names },
-  { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: press.remove },
+  { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: press.remove },
 ];
 const hidden = { includeHiddenElements: true };
 

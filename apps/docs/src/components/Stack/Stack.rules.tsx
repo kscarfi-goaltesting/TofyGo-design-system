@@ -1,4 +1,4 @@
-import { Button, Stack, Text } from '@tofygo/ui';
+import { Button, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

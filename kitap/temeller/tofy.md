@@ -1,7 +1,7 @@
 ---
 description: "Yol arkadaşı. Öğretmez, yargılamaz; yanında yürür."
 icon: paw
-tone: morning
+tone: page
 keywords:
   - "karakter"
   - "maskot"
@@ -82,9 +82,9 @@ keywords:
 
 {% code title="Hello.tsx" %}
 ```tsx
-import { TofyStage } from '@tofygo/react';
+import { CharacterStage } from '@tofygo/react';
 
-<TofyStage motion="hello" size="lg" />;
+<CharacterStage motion="hello" size="lg" />;
 ```
 {% endcode %}
 
@@ -94,9 +94,9 @@ import { TofyStage } from '@tofygo/react';
 
 {% code title="Hello.tsx" %}
 ```tsx
-import { TofyStage } from '@tofygo/react-native';
+import { CharacterStage } from '@tofygo/react-native';
 
-<TofyStage motion="hello" size="lg" />;
+<CharacterStage motion="hello" size="lg" />;
 ```
 {% endcode %}
 

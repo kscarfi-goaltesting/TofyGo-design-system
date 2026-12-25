@@ -1,5 +1,5 @@
-import { timePickerSizes } from '@tofygo/core';
-import { TimePicker, Grid, OverlayPreview, Stack } from '@tofygo/ui';
+import { timePickerSizes } from '@ds/core';
+import { TimePicker, Grid, OverlayPreview, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

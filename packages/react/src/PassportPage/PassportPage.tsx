@@ -1,5 +1,5 @@
 import { useId, useRef, type CSSProperties, type ReactNode } from 'react';
-import { PassportPageTexts, stampBox, stampOutline, stampSpot, stampTurn, useCityName, useMessages, type PassportPageProps as CorePassportPageProps } from '@tofygo/core';
+import { PassportPageTexts, stampBox, stampOutline, stampSpot, stampTurn, useCityName, useMessages, type PassportPageProps as CorePassportPageProps } from '@ds/core';
 import { Heading } from '../Heading/Heading.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
@@ -19,38 +19,38 @@ export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'lg
   const heading = useId();
   const page = useRef<HTMLElement>(null);
   // Boyu CSS verir. Burada yalnızca çizim seçilir: en büyük boyda baskının dokusu görünür.
-  const art = useNarrowBox(page, '--tg-passport-page-wide') ? size : 'xl';
+  const art = useNarrowBox(page, '--ds-passport-page-wide') ? size : 'xl';
   const count = stamps.filter(({ stamped }) => stamped).length;
   return (
-    <section ref={useMergedRef(page, ref)} id={id} className={cx('tg-passport-page', className)} data-size={size} data-testid={testID} aria-labelledby={heading}>
-      <Surface tone="paper" padding="lg" rounded>
-        <div className="tg-passport-page__head">
+    <section ref={useMergedRef(page, ref)} id={id} className={cx('ds-passport-page', className)} data-size={size} data-testid={testID} aria-labelledby={heading}>
+      <Surface tone="record" padding="lg" rounded>
+        <div className="ds-passport-page__head">
           <Heading level={2} id={heading}>
             {title}
           </Heading>
           <Text tone="soft">{count === 0 ? messages.empty : messages.count(count)}</Text>
         </div>
-        <ul className="tg-passport-page__stamps">
+        <ul className="ds-passport-page__stamps">
           {stamps.map(({ city, stamped, note }, index) => {
             const { drop, shift } = stampSpot(index);
             const isNew = stamped && city === newStamp;
             const face = (
               <>
-                <span className="tg-passport-page__stamp" style={{ '--_turn': stampTurn(city) } as CSSProperties}>
+                <span className="ds-passport-page__stamp" style={{ '--_turn': stampTurn(city) } as CSSProperties}>
                   {isNew && (
-                    <svg className="tg-passport-page__ink" viewBox={`0 0 ${stampBox} ${stampBox}`} aria-hidden="true" focusable="false">
+                    <svg className="ds-passport-page__ink" viewBox={`0 0 ${stampBox} ${stampBox}`} aria-hidden="true" focusable="false">
                       <path d={stampOutline} />
                     </svg>
                   )}
                   <Stamp city={city} state={stamped ? 'stamped' : 'empty'} size={art} animated={isNew} />
                 </span>
-                <span className="tg-passport-page__label">
+                <span className="ds-passport-page__label">
                   {/* Şehrin adını damganın okunuşu zaten söyler. */}
-                  <span className="tg-passport-page__name" aria-hidden="true">
+                  <span className="ds-passport-page__name" aria-hidden="true">
                     <Whole>{nameOf(city)}</Whole>
                   </span>
                   {stamped && note && (
-                    <span className="tg-passport-page__note">
+                    <span className="ds-passport-page__note">
                       <Whole>{note}</Whole>
                     </span>
                   )}
@@ -58,8 +58,8 @@ export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'lg
               </>
             );
             return (
-              <li key={city} className="tg-passport-page__spot" style={{ '--_drop': drop, '--_shift': shift } as CSSProperties}>
-                {stamped && onPressStamp ? <Press onPress={() => onPressStamp(city)}>{face}</Press> : <div className="tg-passport-page__print">{face}</div>}
+              <li key={city} className="ds-passport-page__spot" style={{ '--_drop': drop, '--_shift': shift } as CSSProperties}>
+                {stamped && onPressStamp ? <Press onPress={() => onPressStamp(city)}>{face}</Press> : <div className="ds-passport-page__print">{face}</div>}
               </li>
             );
           })}
@@ -72,7 +72,7 @@ export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'lg
 function Press({ onPress, children }: { onPress: () => void; children: ReactNode }) {
   const { props } = usePress({ onPress });
   return (
-    <button {...props} type="button" className="tg-press tg-passport-page__print">
+    <button {...props} type="button" className="ds-press ds-passport-page__print">
       {children}
     </button>
   );

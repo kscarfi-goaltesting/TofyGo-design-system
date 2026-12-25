@@ -209,7 +209,7 @@
         "$value": "{border.not-yet}"
       }
     },
-    "paw": {
+    "emblem": {
       "top": {
         "$type": "dimension",
         "$value": {

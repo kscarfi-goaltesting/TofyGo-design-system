@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LetterTile, Stack, Text } from '@tofygo/ui';
+import { LetterTile, Stack, Text } from '@ds/ui';
 
 const letters = ['h', 'a', 't'];
 

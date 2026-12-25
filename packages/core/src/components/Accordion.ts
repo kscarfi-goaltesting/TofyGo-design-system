@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { HeadingLevel } from './Heading.ts';
 import type { CommonProps } from './shared.ts';
 

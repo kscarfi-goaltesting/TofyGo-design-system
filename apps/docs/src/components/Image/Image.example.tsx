@@ -1,4 +1,4 @@
-import { Card, Heading, Image, Stack, Text } from '@tofygo/ui';
+import { Card, Heading, Image, Stack, Text } from '@ds/ui';
 
 /** Görselin adresi uygulamanızdan gelir. */
 const picture = 'https://cdn.example.com/greenhouse.webp';

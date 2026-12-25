@@ -1,4 +1,4 @@
-import { memoryTileSizes } from '@tofygo/core';
+import { memoryTileSizes } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -12,7 +12,7 @@ describe('MemoryTile', () => {
   it('kapalı taş kelimesini söylemez, yalnızca yerini söyler', async () => {
     const { container, getByRole } = await render(tile({}));
     await expect.element(getByRole('button', { name: 'Card 3 of 8, closed', exact: true })).toBeVisible();
-    expect(container.querySelector('.tg-word-face')!.closest('[aria-hidden]')).not.toBeNull();
+    expect(container.querySelector('.ds-word-face')!.closest('[aria-hidden]')).not.toBeNull();
     await expectNoAxeProblems(container);
   });
 
@@ -41,7 +41,7 @@ describe('MemoryTile', () => {
   it('dönerken ekrana dokununca taş son hâline geçer', async () => {
     const { container, update } = await render(tile({}));
     await update(tile({ status: 'flipped' }));
-    const flip = container.querySelector('.tg-flip')!;
+    const flip = container.querySelector('.ds-flip')!;
     expect(flip.hasAttribute('data-turning')).toBe(true);
     window.dispatchEvent(new PointerEvent('pointerdown'));
     await vi.waitFor(() => expect(flip.hasAttribute('data-turning')).toBe(false));
@@ -51,7 +51,7 @@ describe('MemoryTile', () => {
   it('eşleşen çift yeşile döner, işaret alır, sesi ve duyurusu bir kez gelir', async () => {
     const { container, getByRole, onSound, update } = await render(tile({}));
     await update(tile({ status: 'matched' }));
-    await vi.waitFor(() => expect(container.querySelector('.tg-face-badge')).not.toBeNull());
+    await vi.waitFor(() => expect(container.querySelector('.ds-face-badge')).not.toBeNull());
     expect(getByRole('button', { name: 'key, pair found' }).element()).toBeTruthy();
     expect(onSound.mock.calls).toEqual([['match']]);
     expect(said(container)).toBe('key, pair found');
@@ -61,7 +61,7 @@ describe('MemoryTile', () => {
   it('önce açılmış olan eş sessizce basar: ses ve duyuru ikinci taştandır', async () => {
     const { container, onSound, update } = await render(tile({ status: 'flipped' }));
     await update(tile({ status: 'matched' }));
-    await vi.waitFor(() => expect(container.querySelector('.tg-face-badge')).not.toBeNull());
+    await vi.waitFor(() => expect(container.querySelector('.ds-face-badge')).not.toBeNull());
     expect(onSound).not.toHaveBeenCalled();
     expect(said(container)).toBe('');
   });
@@ -69,7 +69,7 @@ describe('MemoryTile', () => {
   it('azaltılmış harekette dönmez, yüz değişir', async () => {
     const { container, update } = await render(tile({}), { motion: 'reduce' });
     await update(tile({ status: 'flipped' }));
-    const back = container.querySelector('.tg-flip__side--back')!;
+    const back = container.querySelector('.ds-flip__side--back')!;
     expect(getComputedStyle(back).transform).toBe('none');
     await vi.waitFor(() => expect(getComputedStyle(back).opacity).toBe('1'));
   });

@@ -1,10 +1,12 @@
 import { createContext, use, useEffect, useState, type ReactNode } from 'react';
 import { DocsContext } from '@storybook/addon-docs/blocks';
 import { addons } from 'storybook/preview-api';
-import { TofyProvider } from '@tofygo/react';
+import { AppProvider } from '@ds/react';
 import { VisionFilters } from './vision.tsx';
 
 export interface DocGlobals {
+  /** Hangi marka? Belge varsayılan markanındır; öbür markada yalnızca canlı örnekler değişir. */
+  brand?: string;
   platform: 'web' | 'native';
   theme: 'light' | 'dark';
   audience: 'child' | 'adult';
@@ -17,8 +19,16 @@ export interface DocGlobals {
 }
 
 const GlobalsContext = createContext<DocGlobals>({ platform: 'web', theme: 'light', audience: 'child', contrast: 'normal', motion: 'auto', locale: 'en' });
+/** Tek başına açılan hikâyede de araç çubuğu geçerlidir: çerçevedeki önizleme aynı ayarları alır. */
+export const Globals = GlobalsContext.Provider;
 /** Araç çubuğunda seçilenler. Canlı örnekler bunu izler. */
 export const useDocGlobals = () => use(GlobalsContext);
+
+/** Araç çubuğunda başka bir marka seçiliyse onun kimliği. O markanın örnekleri kendi derlemesinden, çerçeve içinde gelir. */
+export function useOtherBrand(): { id: string; name: string } | undefined {
+  const { brand = __BRAND__ } = useDocGlobals();
+  return brand === __BRAND__ ? undefined : __BRANDS__.find(({ id }) => id === brand);
+}
 
 /** Araç çubuğundaki platform. Sayfadaki sekme onu yalnızca kendi örneğinde değiştirir. */
 export function usePlatform({ web = true, native = true, first }: { web?: boolean | undefined; native?: boolean | undefined; first?: string | undefined } = {}) {
@@ -31,7 +41,7 @@ export function usePlatform({ web = true, native = true, first }: { web?: boolea
 type ContainerContext = React.ContextType<typeof DocsContext>;
 const globalsOf = (context: ContainerContext) => (context as unknown as { store: { userGlobals: { globals: DocGlobals } } }).store.userGlobals.globals;
 
-/** Bütün belge sayfalarının kabı: TofyGo'nun kendi teması. Storybook'un varsayılan belge görünümü kullanılmaz. */
+/** Bütün belge sayfalarının kabı: markanın kendi teması. Storybook'un varsayılan belge görünümü kullanılmaz. */
 export function DocContainer({ context, children }: { context: ContainerContext; children: ReactNode }) {
   const [globals, setGlobals] = useState(() => globalsOf(context));
   useEffect(() => {
@@ -49,12 +59,12 @@ export function DocContainer({ context, children }: { context: ContainerContext;
   return (
     <DocsContext.Provider value={context}>
       <GlobalsContext value={globals}>
-        <TofyProvider theme={globals.theme} contrast={globals.contrast} motion={globals.motion} audience="adult" locale="tr">
+        <AppProvider theme={globals.theme} contrast={globals.contrast} motion={globals.motion} audience="adult" locale="tr">
           <VisionFilters />
           <div className="doc" lang="tr">
             {children}
           </div>
-        </TofyProvider>
+        </AppProvider>
       </GlobalsContext>
     </DocsContext.Provider>
   );

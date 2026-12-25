@@ -1,5 +1,7 @@
-import { surfaceTones } from '@tofygo/core';
+import { surfaceTones } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it } from 'vitest';
+import { rgbOf } from '../../test/color.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Card } from '../Card/Card.tsx';
@@ -7,11 +9,13 @@ import { Heading } from '../Heading/Heading.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Surface } from './Surface.tsx';
 
+const [light, dark] = [getTokens({ theme: 'light' }), getTokens({ theme: 'dark' })];
+
 describe('Surface', () => {
   it.each(['light', 'dark'] as const)('%s temada on tonun hepsinde yazı ve buton okunur', async (theme) => {
     const { container } = await render(
       surfaceTones.map((tone) => (
-        <Surface key={tone} tone={tone} paw="top-right">
+        <Surface key={tone} tone={tone} emblem="top-right">
           <Heading level={2}>{tone}</Heading>
           <Text>Twenty-three days on the road.</Text>
           <Text tone="soft">You can change it later.</Text>
@@ -26,80 +30,80 @@ describe('Surface', () => {
 
   it('en yakın yüzey kazanır: koyu yüzeydeki açık yüzey açık temadadır', async () => {
     const { getByTestId } = await render(
-      <Surface tone="night">
-        <Text testID="on-night">night</Text>
-        <Surface tone="street-light">
-          <Text testID="on-yellow">yellow</Text>
+      <Surface tone="finale">
+        <Text testID="outer">Outer</Text>
+        <Surface tone="accent">
+          <Text testID="inner">Inner</Text>
         </Surface>
       </Surface>,
     );
-    expect(getComputedStyle(getByTestId('on-night').element()).color).toBe('rgb(247, 245, 255)');
-    expect(getComputedStyle(getByTestId('on-yellow').element()).color).toBe('rgb(58, 36, 98)');
+    expect(getComputedStyle(getByTestId('outer').element()).color).toBe(rgbOf(dark.text.default));
+    expect(getComputedStyle(getByTestId('inner').element()).color).toBe(rgbOf(light.text.default));
   });
 
-  it('koyu temada renkli kart ışıklı kalır, aynı ton tam ekranda geceye döner', async () => {
+  it('koyu temada renkli kart ışıklı kalır, aynı ton tam ekranda koyuya döner', async () => {
     const { getByTestId } = await render(
       <>
-        <Surface tone="mint" testID="card">
-          <Text testID="on-card">mint</Text>
+        <Surface tone="success" testID="card">
+          <Text testID="on-card">Yes!</Text>
         </Surface>
-        <Surface tone="mint" fill testID="screen">
-          <Text testID="on-screen">mint</Text>
+        <Surface tone="success" fill testID="screen">
+          <Text testID="on-screen">Yes!</Text>
         </Surface>
       </>,
       { theme: 'dark' },
     );
     const style = (id: string) => getComputedStyle(getByTestId(id).element());
-    expect([style('card').backgroundColor, style('on-card').color]).toEqual(['rgb(200, 240, 208)', 'rgb(58, 36, 98)']);
-    expect([style('screen').backgroundColor, style('on-screen').color]).toEqual(['rgb(47, 29, 82)', 'rgb(247, 245, 255)']);
+    expect([style('card').backgroundColor, style('on-card').color]).toEqual([light.tone.success.surface, light.text.default].map(rgbOf));
+    expect([style('screen').backgroundColor, style('on-screen').color]).toEqual([dark.tone.success.surface, dark.text.default].map(rgbOf));
   });
 
-  it.each(['light', 'dark'] as const)('%s temada Passport yüzeyin ana butonu zeminin tersidir; içindeki başka yüzey kendi butonuna döner', async (theme) => {
+  it.each(['light', 'dark'] as const)('%s temada marka yüzeyinin ana butonu zeminin tersidir; içindeki başka yüzey kendi butonuna döner', async (theme) => {
     const { getByRole } = await render(
-      <Surface tone="passport">
+      <Surface tone="brand">
         <Button>Continue</Button>
-        <Surface tone="night">
+        <Surface tone="finale">
           <Button>Start</Button>
         </Surface>
       </Surface>,
       { theme },
     );
     const colors = (name: string) => { const { backgroundColor, color } = getComputedStyle(getByRole('button', { name }).element()); return [backgroundColor, color]; };
-    expect(colors('Continue')).toEqual(['rgb(247, 245, 255)', 'rgb(58, 36, 98)']);
-    expect(colors('Start')).toEqual(['rgb(181, 150, 233)', 'rgb(58, 36, 98)']);
+    expect(colors('Continue')).toEqual([dark.fill.inverse.default, dark.text.onPrimary].map(rgbOf));
+    expect(colors('Start')).toEqual([dark.fill.primary.default, dark.text.onPrimary].map(rgbOf));
   });
 
-  it('şehir verilince dev izin parmakları dört ayrı pencere olur, okuyucu onları atlar', async () => {
+  it('şehir verilince dev izin parçaları dört ayrı pencere olur, okuyucu onları atlar', async () => {
     const { container, rerender } = await render(
-      <Surface paw="bottom-right" city="london">
+      <Surface emblem="bottom-right" city="london">
         We were here!
       </Surface>,
     );
-    const paw = container.querySelector('.tg-surface__paw')!;
-    expect(paw.querySelectorAll('.tg-paw-window__toe')).toHaveLength(4);
-    expect(paw.querySelectorAll('.tg-paw-window__toe[data-own]')).toHaveLength(1);
-    expect(paw.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
-    // Şehirler 480 pikselden dar patide seçilmez.
-    expect(paw.querySelector('svg')!.getBoundingClientRect().width).toBeGreaterThanOrEqual(480);
-    await expect.poll(() => new Set([...paw.querySelectorAll('image')].map((image) => image.getAttribute('href'))).size).toBe(4);
-    await rerender(<Surface paw="bottom-right">We were here!</Surface>);
-    expect(container.querySelector('.tg-paw-window')).toBeNull();
-    expect(container.querySelector('.tg-surface__paw svg')).not.toBeNull();
+    const emblem = container.querySelector('.ds-surface__emblem')!;
+    expect(emblem.querySelectorAll('.ds-emblem-window__segment')).toHaveLength(4);
+    expect(emblem.querySelectorAll('.ds-emblem-window__segment[data-own]')).toHaveLength(1);
+    expect(emblem.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    // Şehirler 480 pikselden dar amblemde seçilmez.
+    expect(emblem.querySelector('svg')!.getBoundingClientRect().width).toBeGreaterThanOrEqual(480);
+    await expect.poll(() => new Set([...emblem.querySelectorAll('image')].map((image) => image.getAttribute('href'))).size).toBe(4);
+    await rerender(<Surface emblem="bottom-right">We were here!</Surface>);
+    expect(container.querySelector('.ds-emblem-window')).toBeNull();
+    expect(container.querySelector('.ds-surface__emblem svg')).not.toBeNull();
   });
 
   it('aynı tonun içindeki kart çizilmez: girintisi, köşesi ve izi kalkar', async () => {
     const { getByTestId } = await render(
-      <Surface tone="paper" padding="none">
-        <Surface tone="paper" rounded paw="top-right" testID="same">
+      <Surface tone="record" padding="none">
+        <Surface tone="record" rounded emblem="top-right" testID="same">
           We were here!
         </Surface>
-        <Surface tone="sun" rounded testID="other">
-          <Surface tone="paper" rounded testID="again">
+        <Surface tone="notice" rounded testID="other">
+          <Surface tone="record" rounded testID="again">
             Tokyo is next.
           </Surface>
         </Surface>
         <Card>
-          <Surface tone="paper" rounded testID="card">
+          <Surface tone="record" rounded testID="card">
             London is next.
           </Surface>
         </Card>
@@ -108,11 +112,11 @@ describe('Surface', () => {
     const look = (id: string) => {
       const surface = getByTestId(id).element();
       const { backgroundColor, borderTopLeftRadius } = getComputedStyle(surface);
-      const { paddingLeft } = getComputedStyle(surface.querySelector(':scope > .tg-surface__content')!);
+      const { paddingLeft } = getComputedStyle(surface.querySelector(':scope > .ds-surface__content')!);
       return { ground: backgroundColor !== 'rgba(0, 0, 0, 0)', padding: paddingLeft !== '0px', radius: borderTopLeftRadius !== '0px' };
     };
     expect(look('same')).toEqual({ ground: false, padding: false, radius: false });
-    expect(getByTestId('same').element().querySelector('.tg-surface__paw')).toBeNull();
+    expect(getByTestId('same').element().querySelector('.ds-surface__emblem')).toBeNull();
     expect(look('other')).toEqual({ ground: true, padding: true, radius: true });
     expect(look('again')).toEqual({ ground: true, padding: true, radius: true });
     // Card kendi zeminini çizer: içindeki yüzey yine karttır.

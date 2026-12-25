@@ -1,11 +1,11 @@
-import { indicatorSizes, resetWarnings } from '@tofygo/core';
-import { PassportIcon } from '@tofygo/icons';
+import { indicatorSizes, resetWarnings } from '@ds/core';
+import { PassportIcon } from '@ds/icons';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Indicator } from './Indicator.tsx';
 
-const dotOf = (container: Element) => container.querySelector('.tg-indicator__dot')!;
+const dotOf = (container: Element) => container.querySelector('.ds-indicator__dot')!;
 const middle = (element: Element) => {
   const box = element.getBoundingClientRect();
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
@@ -34,11 +34,11 @@ describe('Indicator', () => {
 
   it('yeni bir şey yoksa ne görünür ne okunur, ama yeri kalır', async () => {
     const { container, getByText, update } = await render(<Indicator label="New" testID="dot" />);
-    const before = container.querySelector('.tg-indicator')!.getBoundingClientRect();
+    const before = container.querySelector('.ds-indicator')!.getBoundingClientRect();
     await update(<Indicator label="New" testID="dot" visible={false} />);
     await expect.element(getByText('New')).not.toBeInTheDocument();
     expect(getComputedStyle(dotOf(container)).visibility).toBe('hidden');
-    expect(container.querySelector('.tg-indicator')!.getBoundingClientRect().width).toBe(before.width);
+    expect(container.querySelector('.ds-indicator')!.getBoundingClientRect().width).toBe(before.width);
   });
 
   it('yetişkinde 9’dan fazlası "9+" yazılır, ekran okuyucu tam sayıyı duyar', async () => {

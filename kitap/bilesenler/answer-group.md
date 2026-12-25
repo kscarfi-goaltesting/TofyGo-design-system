@@ -1,7 +1,7 @@
 ---
 description: "Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap."
 icon: circle-question
-tone: passport
+tone: brand
 keywords:
   - "AnswerGroup"
   - "şıklar çoktan seçmeli soru cevaplar"

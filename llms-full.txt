@@ -14,7 +14,7 @@ When rules conflict, this order decides: child safety and accessibility, brand, 
 
 ## Setup
 
-The packages are not on a registry. They install from the GitHub release page of this repository: every package is a file named `tofygo-<name>-<version>.tgz`. Then put `TofyProvider` once at the root. With pnpm, add `blockExoticSubdeps: false` to `pnpm-workspace.yaml`.
+The packages are not on a registry. They install from the GitHub release page of this repository: every package is a file named `tofygo-<name>-<version>.tgz`. Then put `AppProvider` once at the root. With pnpm, add `blockExoticSubdeps: false` to `pnpm-workspace.yaml`.
 
 React:
 
@@ -26,14 +26,14 @@ npm install $R/tofygo-react-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo-art-1.
 ```tsx
 import '@tofygo/react/styles.css';
 import '@tofygo/art/fonts.css';
-import { TofyProvider } from '@tofygo/react';
+import { AppProvider } from '@tofygo/react';
 import App from './App';
 
 export default function Root() {
   return (
-    <TofyProvider>
+    <AppProvider>
       <App />
-    </TofyProvider>
+    </AppProvider>
   );
 }
 ```
@@ -49,7 +49,7 @@ npm install $R/tofygo-react-native-1.0.0.tgz $R/tofygo-icons-1.0.0.tgz $R/tofygo
 import { useFonts } from 'expo-font';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { fontSources } from '@tofygo/art/native';
-import { TofyProvider } from '@tofygo/react-native';
+import { AppProvider } from '@tofygo/react-native';
 import App from './App';
 
 export default function Root() {
@@ -58,23 +58,23 @@ export default function Root() {
 
   return (
     <SafeAreaProvider>
-      <TofyProvider>
+      <AppProvider>
         <App />
-      </TofyProvider>
+      </AppProvider>
     </SafeAreaProvider>
   );
 }
 ```
 
-If the app shows messages with `useToast`, put `<ToastProvider>` right inside `TofyProvider`.
+If the app shows messages with `useToast`, put `<ToastProvider>` right inside `AppProvider`.
 
 The app also installs these native modules: `lottie-react-native` ^7.5.0, `react` ^19.0.0, `react-native` 0.88.x, `react-native-gesture-handler` ^3.3.0, `react-native-keyboard-controller` ^1.22.0, `react-native-reanimated` ~4.7.0, `react-native-safe-area-context` ^5.11.0, `react-native-svg` ^15.16.0, `react-native-worklets` 0.13.x.
 
 Two settings that are easy to miss in React Native. Without `"userInterfaceStyle": "automatic"` in `app.json` the dark theme never comes. Import icons one by one, `import { ListenIcon } from '@tofygo/icons/icons/Listen'`: Metro keeps all of them when you import from the root.
 
-Metro must know the `.lottie` files of Tofy: `module.exports = withTofyMotion(getDefaultConfig(__dirname))` in `metro.config.js`, with `withTofyMotion` from `@tofygo/motion/metro`.
+Metro must know the `.lottie` files of Tofy: `module.exports = withCharacterMotion(getDefaultConfig(__dirname))` in `metro.config.js`, with `withCharacterMotion` from `@tofygo/motion/metro`.
 
-What `TofyProvider` decides:
+What `AppProvider` decides:
 
 | Prop | Value |
 | --- | --- |
@@ -86,7 +86,7 @@ What `TofyProvider` decides:
 | `createAudio`, `createVideo` | The players. Web uses the player of the browser; in React Native the app gives them |
 | `createSpeech` | The microphone. Needed for `SpeakButton` |
 
-Wrap adult screens in `<TofyProvider audience="adult">`. The nearest provider wins. Never write code that asks which theme is on; tokens already know.
+Wrap adult screens in `<AppProvider audience="adult">`. The nearest provider wins. Never write code that asks which theme is on; tokens already know.
 
 ## Write a screen
 
@@ -297,7 +297,7 @@ The system has 120 components.
 
 ### Journey
 
-- `PawProgress`: Shows the four skills of a city with the four fingers of the paw.
+- `SkillProgress`: Shows the four skills of a city with the four fingers of the paw.
 - `Stamp`: The stamp of a finished city, or the place of a stamp not pressed yet.
 - `PassportPage`: A page of the passport: pressed stamps and the places of the next cities.
 - `JourneyMap`: The road between cities: visited cities, where the child is, and the next stop.
@@ -308,14 +308,14 @@ The system has 120 components.
 
 ### Tofy
 
-- `TofyStage`: The stage of Tofy: plays one of his motions once, in the right place.
+- `CharacterStage`: The stage of Tofy: plays one of his motions once, in the right place.
 - `SpeechBubble`: The warm box, without a tail, that carries what Tofy says.
 - `Celebration`: A full-screen moment that plays once when a task or a city is finished.
 - `ScreenTransition`: Brings the new screen by sliding it like a passport page.
 
 ### States
 
-- `LoadingPaws`: Four fingers that fill in turn while a whole screen is on its way.
+- `LoadingState`: Four fingers that fill in turn while a whole screen is on its way.
 - `OfflineState`: Says that there is no connection, blames no one and offers to try again.
 - `DayDone`: The night screen at the end of the day that makes closing the app a good ending.
 - `ParentGate`: Asks a short multiplication before entering a place for adults.
@@ -331,16 +331,16 @@ Pairs that are often mixed up:
 
 - Answer to a question: `AnswerGroup`, not `RadioGroup`. `RadioGroup` is for settings and forms.
 - After an answer: `FeedbackBar`, not `Toast` or `Alert`. End of a task: `Celebration`. End of the day: `DayDone`.
-- Whole screen is loading: `LoadingPaws`. One part is loading: `Spinner`. Layout is known: `Skeleton`.
-- Progress in a lesson: `LessonProgress`. The four skills of a city: `PawProgress`. A file: `ProgressBar`.
+- Whole screen is loading: `LoadingState`. One part is loading: `Spinner`. Layout is known: `Skeleton`.
+- Progress in a lesson: `LessonProgress`. The four skills of a city: `SkillProgress`. A file: `ProgressBar`.
 - A word: `AudioButton`. A story: `AudioPlayer`.
 - Applies at once: `Switch`. Applies when saved: `Checkbox`.
 - News that something is done: `Toast`. A situation inside the page: `Alert`. Something about the whole screen: `Banner`.
 - A decision: `Dialog`. A list or a choice tied to this screen: `Sheet`.
 
-Hooks with the logic already written, exported by both libraries. Also `useAudio`, `useAtLeast`, `useEffects`, `useReducedMotion` and `useTofy`; `useScope` only in React, `useTokens` only in React Native:
+Hooks with the logic already written, exported by both libraries. Also `useAudio`, `useAtLeast`, `useEffects`, `useReducedMotion` and `useApp`; `useScope` only in React, `useTokens` only in React Native:
 
-`useAnswerFlow`, `useAudioPlayer`, `useCelebration`, `useDayDone`, `useDisclosure`, `useFileUpload`, `useHiddenObjects`, `useJourney`, `useLoadingDelay`, `useMatchPairs`, `useMemoryGame`, `useMessages`, `usePagination`, `usePawProgress`, `useReorder`, `useSelection`, `useSpeaking`, `useSpeech`, `useSpell`, `useStepper`, `useStopwatch`.
+`useAnswerFlow`, `useAudioPlayer`, `useCelebration`, `useDayDone`, `useDisclosure`, `useFileUpload`, `useHiddenObjects`, `useJourney`, `useLoadingDelay`, `useMatchPairs`, `useMemoryGame`, `useMessages`, `usePagination`, `useSkillProgress`, `useReorder`, `useSelection`, `useSpeaking`, `useSpeech`, `useSpell`, `useStepper`, `useStopwatch`.
 
 ## Never
 
@@ -356,7 +356,7 @@ Look:
 
 - No gradient, shadow, glow, glass, blur, outlined drawing or puffy button. Show height with surface color.
 - No raw color, size, duration, easing or font. Everything comes from tokens.
-- No red. A miss is `not-yet`; deleting is `critical`. The coral tone is not an error color.
+- No red. A miss is `not-yet`; deleting is `danger`. The coral tone is not an error color.
 - White text only on passport purple and night train. Never on green or yellow.
 - At most one bright yellow area and one primary button on a screen.
 - Do not redraw or recolor Tofy, the logo, stamps or scenes.
@@ -417,7 +417,7 @@ The same rules run in the MCP server: `check_code` for a file, `check_copy` for 
 
 # TofyGo design language
 
-For tools that draw or write interfaces. Tables between `tg:begin` and `tg:end` come from the design tokens; do not copy values from anywhere else. How to write the code is in [AGENTS.md](AGENTS.md).
+For tools that draw or write interfaces. Tables between `ds:begin` and `ds:end` come from the design tokens; do not copy values from anywhere else. How to write the code is in [AGENTS.md](AGENTS.md).
 
 ## Feel
 
@@ -445,7 +445,7 @@ Surfaces:
 | `surface.sunken` | `#efe8fb` | `#241640` | A sunken area inside a card |
 | `surface.selected` | `#efe8fb` | `#4a3175` | Selected row or option |
 | `surface.overlay` | `#ffffff` | `#3a2462` | Dialog, Sheet, Popover, Toast |
-| `surface.paper` | `#fff4e0` | `#3a2462` | Passport page and speech bubble |
+| `surface.record` | `#fff4e0` | `#3a2462` | Passport page and speech bubble |
 | `surface.inverse` | `#3a2462` | `#f7f5ff` | Inverse background: Tooltip |
 | `surface.media` | `#241640` | `#241640` | Behind a video |
 | `scrim` | `#241640a3` | `#241640cc` | The cover behind an overlay |
@@ -463,8 +463,8 @@ Text:
 | `text.on-secondary` | `#3a2462` | `#f7f5ff` | On the secondary button |
 | `text.on-accent` | `#3a2462` | `#3a2462` | On the accent button |
 | `text.on-correct` | `#3a2462` | `#3a2462` | On correct green; never white |
-| `text.on-not-yet` | `#3a2462` | `#3a2462` | On not-yet yellow; never white |
-| `text.on-critical` | `#ffffff` | `#3a2462` | On the delete button |
+| `text.on-not-yet` | `#3a2462` | `#3a2462` | On the not-yet fill; never white |
+| `text.on-danger` | `#ffffff` | `#3a2462` | On the delete button |
 | `text.on-media` | `#ffffff` | `#ffffff` | Controls on video and pictures |
 
 Fills:
@@ -474,14 +474,14 @@ Fills:
 | `fill.primary.default` | `#8350da` | `#b596e9` | Primary button; one on a screen |
 | `fill.primary.pressed` | `#7345c4` | `#a98ae0` | Primary button while pressed |
 | `fill.secondary.default` | `#e3ddfc` | `#5b4386` | Secondary button |
-| `fill.accent.default` | `#ffd966` | `#ffd966` | Accent button, only on passport and night surfaces |
+| `fill.accent.default` | `#ffd966` | `#ffd966` | Accent button, only on the `brand` and `finale` tones |
 | `fill.neutral.default` | `#efe8fb` | `#4a3175` | Badge, chip and icon button background |
 | `fill.correct.default` | `#57b269` | `#57b269` | Correct answer and confirmation |
 | `fill.correct.subtle` | `#c8f0d0` | `#c8f0d0` | Background of the correct option |
 | `fill.not-yet.default` | `#ffd966` | `#ffd966` | Not yet; at most one area on a screen |
 | `fill.not-yet.subtle` | `#ffecb3` | `#ffecb3` | Background of the not-yet option |
 | `fill.info.default` | `#8350da` | `#b596e9` | Information |
-| `fill.critical.default` | `#3a2462` | `#f7f5ff` | Delete; adult screens only, with a trash icon and a verb |
+| `fill.danger.default` | `#3a2462` | `#f7f5ff` | Delete; adult screens only, with a trash icon and a verb |
 | `fill.disabled` | `#efe8fb` | `#3a2462` | Disabled control |
 | `fill.progress.full` | `#8350da` | `#b596e9` | Filled bar, switch that is on, filled finger |
 | `fill.progress.empty` | `#d7cbf7` | `#5b4386` | Empty part of a bar, switch that is off, empty finger |
@@ -509,21 +509,21 @@ Brand surfaces, used through `<Surface tone="…">` and `<SafeAreaScreen tone="�
 
 | Tone | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `morning` | `#f7f5ff` | `#241640` | Brand surface, very light |
-| `lilac` | `#e3ddfc` | `#2f1d52` | Loading screen |
-| `dusk` | `#b596e9` | `#4a3175` | Welcome screen |
-| `paper` | `#fff4e0` | `#2f1d52` | Passport and empty screen |
-| `sun` | `#ffecb3` | `#2f1d52` | Parent gate and offline screen |
-| `mint` | `#c8f0d0` | `#2f1d52` | Green surface |
-| `coral` | `#ffd4cc` | `#2f1d52` | Coral surface; decoration, never an error |
-| `passport` | `#8350da` | `#7345c4` | Journey screen; parts inside it use dark mode |
-| `night` | `#3a2462` | `#3a2462` | First stamp and end of the day; parts inside it use dark mode |
-| `street-light` | `#ffd966` | `#ffd966` | The one highlighted area; parts inside it use light mode |
+| `page` | `#f7f5ff` | `#241640` | Brand surface, very light |
+| `calm` | `#e3ddfc` | `#2f1d52` | Loading screen |
+| `welcome` | `#b596e9` | `#4a3175` | Welcome screen |
+| `record` | `#fff4e0` | `#2f1d52` | Passport and empty screen |
+| `notice` | `#ffecb3` | `#2f1d52` | Parent gate and offline screen |
+| `success` | `#c8f0d0` | `#2f1d52` | Green surface |
+| `play` | `#ffd4cc` | `#2f1d52` | Coral surface; decoration, never an error |
+| `brand` | `#8350da` | `#7345c4` | Journey screen; parts inside it use dark mode |
+| `finale` | `#3a2462` | `#3a2462` | First stamp and end of the day; parts inside it use dark mode |
+| `accent` | `#ffd966` | `#ffd966` | The one highlighted area; parts inside it use light mode |
 
 - White text stands only on passport purple and night train. On green and yellow the text is dark.
-- There is no red and no gray or black. A miss is `not-yet`, deleting is `critical`.
+- There is no red and no gray or black. A miss is `not-yet`, deleting is `danger`.
 - Coral is decoration. It never means an error.
-- Bright yellow (`fill.not-yet.default`, `fill.accent.default`, the `street-light` tone) fills at most one area on a screen.
+- Bright yellow (`fill.not-yet.default`, `fill.accent.default`, the `accent` tone) fills at most one area on a screen.
 - Color never carries meaning alone. A state has an icon or a shape, a word and a color.
 - `#CF8B5C` belongs to Tofy only.
 - Drawings, stamps and Tofy keep their colors in dark mode; only the surface behind them changes.
@@ -621,8 +621,8 @@ Corners and lines:
 
 - Height is told with color: `surface.canvas`, then `surface.default`, then `surface.raised`. In dark mode a higher surface is lighter.
 - No shadow, elevation, gradient, glow, glass or blur.
-- One giant paw print on a surface at most. It runs off one corner and never goes under text: `<SafeAreaScreen tone="dusk" paw="top-right">`.
-- Inside `passport` and `night` every part turns to dark mode by itself; inside `street-light`, to light mode.
+- One giant paw print on a surface at most. It runs off one corner and never goes under text: `<SafeAreaScreen tone="welcome" paw="top-right">`.
+- Inside `brand` and `finale` every part turns to dark mode by itself; inside `accent`, to light mode.
 - Cards are plain and flat. Do not put a card inside a card; use a `Divider` or a gap.
 
 ## Icons
@@ -685,7 +685,7 @@ Longest time for a moment:
 
 ## Tofy
 
-Tofy is a bear who travels with the child. He comes only through `TofyStage` and the components that already show him: `FeedbackBar`, `HintButton`, `EmptyState`, `Celebration`, `DayDone`. Never draw him, stretch him or change his colors.
+Tofy is a bear who travels with the child. He comes only through `CharacterStage` and the components that already show him: `FeedbackBar`, `HintButton`, `EmptyState`, `Celebration`, `DayDone`. Never draw him, stretch him or change his colors.
 
 He stands: on the welcome screen, on an empty screen, in a hint, after an answer, at the end of a task or a city, at the end of the day.
 
@@ -720,7 +720,7 @@ He does not stand: next to a question before it is answered, in reports, in erro
 - No effect plays while an English word is playing.
 - Every sound also has something to see.
 
-Names given to `onSound`: `tap`, `button`, `select`, `back`, `screen-change`, `switch-on`, `switch-off`, `mic-on`, `mic-off`, `correct`, `not-yet`, `hint`, `paw-reading`, `paw-listening`, `paw-speaking`, `paw-writing`, `ink`, `stamp`, `task-done`, `city-done`, `passport-open`, `card-flip`, `match`, `letter`, `object-found`, `tofy-hello`, `tofy-correct`, `tofy-not-yet`, `tofy-found`, `tofy-think`, `tofy-rest`, `tofy-jump`, `tofy-high-five`, `tofy-walk`, `signature`, `signature-short`, `app-open`, `notification`.
+Names given to `onSound`: `tap`, `button`, `select`, `back`, `screen-change`, `switch-on`, `switch-off`, `mic-on`, `mic-off`, `correct`, `not-yet`, `hint`, `skill-reading`, `skill-listening`, `skill-speaking`, `skill-writing`, `ink`, `stamp`, `task-done`, `city-done`, `passport-open`, `card-flip`, `match`, `letter`, `object-found`, `character-hello`, `character-correct`, `character-not-yet`, `character-found`, `character-think`, `character-rest`, `character-jump`, `character-high-five`, `character-walk`, `signature`, `signature-short`, `app-open`, `notification`.
 
 Names given to `onHaptic`: `celebrate`, `correct`, `not-yet`, `press`, `stamp`, `tap`.
 
@@ -783,13 +783,13 @@ Ready requests for tools that build interfaces. Each one names the surface, the 
 
 **Question screen.** Build a listening question for a child on a phone with TofyGo. Use `SafeAreaScreen`. At the top a close button and `LessonProgress` at 3 of 10. Then `QuestionHeader` with "Which one is a dog?" and three options in `AnswerGroup`, run by `useAnswerFlow`. `FeedbackBar` goes into the footer. No Tofy before the answer.
 
-**Welcome screen.** Build the first screen on the `dusk` surface with a paw print at the top right. Tofy waves with `<TofyStage motion="hello" />`. Heading: "Hello! I am Tofy." One primary button at the bottom: "Start".
+**Welcome screen.** Build the first screen on the `welcome` tone with a paw print at the top right. Tofy waves with `<CharacterStage motion="hello" />`. Heading: "Hello! I am Tofy." One primary button at the bottom: "Start".
 
-**Empty passport.** Build a passport with no stamps on the `paper` surface with `EmptyState`. Say "Your first stamp comes here." One button: "Open Istanbul".
+**Empty passport.** Build a passport with no stamps on the `record` tone with `EmptyState`. Say "Your first stamp comes here." One button: "Open Istanbul".
 
-**Parent report.** Build a weekly report inside `<TofyProvider audience="adult">`. Use `PageHeader`, one `ReportCard` with a plain sentence, `ReportBars` for the four skills and one next step to do at home. No Tofy, no stars, no comparison with other children. Mark the numbers as sample data.
+**Parent report.** Build a weekly report inside `<AppProvider audience="adult">`. Use `PageHeader`, one `ReportCard` with a plain sentence, `ReportBars` for the four skills and one next step to do at home. No Tofy, no stars, no comparison with other children. Mark the numbers as sample data.
 
-**Class list.** Build a teacher screen for desktop with `SideNavigation`, `SearchField` and a `Table` of the class. In a narrow container the rows become cards. Deleting uses the `critical` variant and a `Dialog` that names the class.
+**Class list.** Build a teacher screen for desktop with `SideNavigation`, `SearchField` and a `Table` of the class. In a narrow container the rows become cards. Deleting uses the `danger` variant and a `Dialog` that names the class.
 
 # Components
 
@@ -1037,7 +1037,7 @@ Group: Text and layout. Platforms: React, React Native. Audience: child, adult. 
 - Dokununca bir iş yapacaksa: use IconButton
 - Yeni bir şey olduğunu haber verecekse: use Indicator
 - Öğretilen bir nesneyi gösterecekse: use WordCard
-- Tofy gösterilecekse: use TofyStage
+- Tofy gösterilecekse: use CharacterStage
 
 Related: IconButton, Indicator, Badge, Logo
 
@@ -1047,7 +1047,7 @@ Related: IconButton, Indicator, Badge, Logo
 | --- | --- | --- | --- |
 | icon (required) | `IconData` |  | İkonun kendisi: `import { ListenIcon } from '@tofygo/icons'`. Yalnızca kullandığın ikon indirilir. |
 | size | `'sm' \| 'md' \| 'lg'` | `'sm'` | 24, 32 ya da 48 px. 24'ten küçük ikon yoktur. |
-| tone | `'default' \| 'soft' \| 'primary' \| 'correct' \| 'not-yet' \| 'info' \| 'ink' \| 'inherit'` | `'default'` | `inherit` yanındaki yazının rengini alır. |
+| tone | `'default' \| 'soft' \| 'primary' \| 'correct' \| 'not-yet' \| 'info' \| 'reward' \| 'inherit'` | `'default'` | `inherit` yanındaki yazının rengini alır. |
 | label | `string` |  | İkon tek başına anlam taşıyorsa adı. Verilmezse ikon süstür ve ekran okuyucu onu atlar. |
 | playing | `boolean` | `false` | Sürerken ikonun kendi hareketi döner. Örnek: ses çalarken dinleme dalgası. |
 | playKey | `string \| number` |  | Her değiştiğinde ikonun hareketi bir kez oynar, en çok 420 ms. |
@@ -1494,7 +1494,7 @@ Group: Text and layout. Platforms: React, React Native. Audience: child, adult.
 
 - Görsel sorunun kendisiyse: use LearningImage
 - Yan yana dört adım anlatılacaksa: use ProcessFrames
-- Tofy gösterilecekse: use TofyStage
+- Tofy gösterilecekse: use CharacterStage
 - Küçük bir işaretse: use Icon
 
 Related: LearningImage, AspectRatio, Icon, Card
@@ -1605,7 +1605,7 @@ Group: Text and layout. Platforms: React, React Native. Audience: child, adult. 
 
 - Birden çok kişi yan yana duracaksa: use AvatarGroup
 - Kazanılan bir damga gösterilecekse: use Stamp
-- Tofy gösterilecekse: use TofyStage
+- Tofy gösterilecekse: use CharacterStage
 
 Related: AvatarGroup, ChildRow, Stamp, ListItem
 
@@ -1615,7 +1615,7 @@ Related: AvatarGroup, ChildRow, Stamp, ListItem
 | --- | --- | --- | --- |
 | name (required) | `string` |  | Kişinin adı. Ekran okuyucu bunu söyler, `item` ve `city` yoksa baş harfi görünür. Çocuktan istenmez, ebeveyn yazar. |
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
-| ink | `'passport' \| 'dusk' \| 'city-park' \| 'street-light' \| 'night-train'` | `'passport'` | Mürekkep rengi. Yanında ad bulunduğu için renk tek başına kişiyi anlatmaz. |
+| color | `1 \| 2 \| 3 \| 4 \| 5` | `1` | Markanın beş kişi renginden biri. Yanında ad bulunduğu için renk tek başına kişiyi anlatmaz. |
 | city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Çerçevedeki şehir damgası. |
 | item | `IconData` |  | Damganın yerine duran nesne. |
 | decorative | `boolean` |  | Adı yanında yazıyorsa `true`: ekran okuyucu iki kez okumaz. |
@@ -1662,7 +1662,7 @@ import { Avatar, Heading, Stack } from '@tofygo/react';
 export default function Example() {
   return (
     <Stack direction="horizontal" gap="sm" align="center">
-      <Avatar name="Deniz" item={SuitcaseIcon} ink="street-light" size="lg" decorative />
+      <Avatar name="Deniz" item={SuitcaseIcon} color={4} size="lg" decorative />
       <Heading level={2}>Deniz</Heading>
     </Stack>
   );
@@ -1678,7 +1678,7 @@ import { Avatar, Heading, Stack } from '@tofygo/react-native';
 export default function Example() {
   return (
     <Stack direction="horizontal" gap="sm" align="center">
-      <Avatar name="Deniz" item={SuitcaseIcon} ink="street-light" size="lg" decorative />
+      <Avatar name="Deniz" item={SuitcaseIcon} color={4} size="lg" decorative />
       <Heading level={2}>Deniz</Heading>
     </Stack>
   );
@@ -1711,7 +1711,7 @@ Related: Avatar, ChildRow, Card
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | label (required) | `string` |  | Grubun adı: "Class 4A". Ekran okuyucu söyler. |
-| avatars (required) | `readonly (Pick<AvatarProps, 'name' \| 'ink' \| 'city' \| 'item'> & { id: string })[]` |  | Gösterilecek kişiler. `id` benzersizdir. |
+| avatars (required) | `readonly (Pick<AvatarProps, 'name' \| 'color' \| 'city' \| 'item'> & { id: string })[]` |  | Gösterilecek kişiler. `id` benzersizdir. |
 | max | `number` | `Infinity` | Bu sayıdan fazlası "+3" diye yazılır. |
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -1751,10 +1751,10 @@ React:
 import { AvatarGroup, Card, Heading, Stack } from '@tofygo/react';
 
 const children = [
-  { id: 'a', name: 'Ada', ink: 'city-park' },
-  { id: 'b', name: 'Deniz', ink: 'passport' },
-  { id: 'c', name: 'Emre', ink: 'dusk' },
-  { id: 'd', name: 'Lina', ink: 'street-light' },
+  { id: 'a', name: 'Ada', color: 3 },
+  { id: 'b', name: 'Deniz', color: 1 },
+  { id: 'c', name: 'Emre', color: 2 },
+  { id: 'd', name: 'Lina', color: 4 },
 ] as const;
 
 export default function Example() {
@@ -1775,10 +1775,10 @@ React Native:
 import { AvatarGroup, Card, Heading, Stack } from '@tofygo/react-native';
 
 const children = [
-  { id: 'a', name: 'Ada', ink: 'city-park' },
-  { id: 'b', name: 'Deniz', ink: 'passport' },
-  { id: 'c', name: 'Emre', ink: 'dusk' },
-  { id: 'd', name: 'Lina', ink: 'street-light' },
+  { id: 'a', name: 'Ada', color: 3 },
+  { id: 'b', name: 'Deniz', color: 1 },
+  { id: 'c', name: 'Emre', color: 2 },
+  { id: 'd', name: 'Lina', color: 4 },
 ] as const;
 
 export default function Example() {
@@ -1821,7 +1821,7 @@ Related: Chip, Indicator, Alert, ListItem
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | children (required) | `TextContent` |  | Bir ya da iki kelime. |
-| tone | `'neutral' \| 'primary' \| 'secondary' \| 'correct' \| 'not-yet' \| 'info' \| 'accent' \| 'critical' \| 'inverse'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| tone | `'neutral' \| 'primary' \| 'secondary' \| 'correct' \| 'not-yet' \| 'info' \| 'accent' \| 'danger' \| 'inverse'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
 | emphasis | `'subtle' \| 'strong'` | `'subtle'` | `strong` dolu zemindir; bir ekranda bir tane yeter. |
 | icon | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | size | `'sm' \| 'md'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
@@ -2221,7 +2221,7 @@ export default function Example() {
   return (
     <Stack gap="xs">
       <AspectRatio ratio="16:9">
-        <Surface tone="lilac" paw="bottom-right" rounded>
+        <Surface tone="calm" emblem="bottom-right" rounded>
           <Text size="word">Istanbul</Text>
         </Surface>
       </AspectRatio>
@@ -2240,7 +2240,7 @@ export default function Example() {
   return (
     <Stack gap="xs">
       <AspectRatio ratio="16:9">
-        <Surface tone="lilac" paw="bottom-right" rounded>
+        <Surface tone="calm" emblem="bottom-right" rounded>
           <Text size="word">Istanbul</Text>
         </Surface>
       </AspectRatio>
@@ -2649,9 +2649,9 @@ Related: Surface, PageHeader, NavigationBar, KeyboardAwareForm
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | children (required) | `ReactNode` |  | Ekranın içeriği. |
-| tone | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` |  | Ekranın zemini. |
-| paw | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` |  | Köşeden taşan dev pati izi. Ekranda bir tane bulunur. |
-| city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. `paw` ile birlikte verilir. |
+| tone | `'page' \| 'calm' \| 'welcome' \| 'record' \| 'notice' \| 'success' \| 'play' \| 'brand' \| 'finale' \| 'accent'` |  | Ekranın zemini. |
+| emblem | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` |  | Köşeden taşan dev amblem. Ekranda bir tane bulunur. |
+| city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. `emblem` ile birlikte verilir. |
 | scroll | `boolean` | `false` | Yalnızca native'de etkilidir: içerik uzunsa kayar. Web'de sayfa zaten kayar. |
 | footer | `ReactNode` |  | Altta sabit duran parça, çoğunlukla ActionBar. |
 | width | `'default' \| 'wide'` | `'default'` | İçeriğin en çok genişliği: okunan ekran 680, tablolu yetişkin ekranı 1280 piksel. |
@@ -2669,7 +2669,7 @@ Also takes: testID, className, id, ref, style.
 
 - Güvenli alan: Çentik, alt çubuk ve yatay telefonun yan payı bırakılır. `edges` ile kenar seçilir.
 - Pay bir kez bırakılır: İçerideki bileşenler bırakılmış payı sıfır görür. Bırakılmayan kenarı kendileri öğrenir.
-- Şehir penceresi: `paw` ile birlikte `city` verilince dev izin parmaklarından şehirler görünür. İçeriğin yarım bıraktığı ekrana dersin şehrini getirir.
+- Şehir penceresi: `emblem` ile birlikte `city` verilince dev izin parmaklarından şehirler görünür. İçeriğin yarım bıraktığı ekrana dersin şehrini getirir.
 - Alt parça: `footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar.
 - İki alt çubuk: Ana buton menünün üstünde duracaksa `footer` içine önce `ActionBar`, sonra `NavigationBar` yazılır. Alt alta durur, içerik kayarken yerlerinde kalırlar.
 - Kaydırma: Telefonda `scroll` verilince içerik kayar, alt parça yerinde durur. Web’de sayfa zaten kayar.
@@ -2704,7 +2704,7 @@ import { Button, Card, PageHeader, SafeAreaScreen, Text } from '@tofygo/react';
 
 export default function Example() {
   return (
-    <SafeAreaScreen paw="top-right" scroll>
+    <SafeAreaScreen emblem="top-right" scroll>
       <PageHeader title="My passport" onBack={() => {}} />
       <Card>
         <Text>Three stamps so far.</Text>
@@ -2722,7 +2722,7 @@ import { Button, Card, PageHeader, SafeAreaScreen, Text } from '@tofygo/react-na
 
 export default function Example() {
   return (
-    <SafeAreaScreen paw="top-right" scroll>
+    <SafeAreaScreen emblem="top-right" scroll>
       <PageHeader title="My passport" onBack={() => {}} />
       <Card>
         <Text>Three stamps so far.</Text>
@@ -2760,9 +2760,9 @@ Related: Card, Celebration, DayDone, EmptyState
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | children (required) | `ReactNode` |  | İçerik. |
-| tone | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` | `'morning'` | `passport` ve `night` içindeki her bileşen kendiliğinden koyu moda geçer. `paper`, `sun`, `mint` ve `coral` kart koyu temada da ışıklı kalır. |
-| paw | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'none'` | Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. |
-| city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. Tam ekranda, `paw` ile birlikte verilir. |
+| tone | `'page' \| 'calm' \| 'welcome' \| 'record' \| 'notice' \| 'success' \| 'play' \| 'brand' \| 'finale' \| 'accent'` | `'page'` | Yüzeyin işi: `page` sayfa zemini, `calm` bekleme, `welcome` karşılama, `record` kalıcı kayıt, `notice` haber, `success` başarı, `play` oyun, `brand` markanın kendisi, `finale` kapanış, `accent` tek vurgu. `brand` ve `finale` içindeki her bileşen kendiliğinden koyu moda geçer. |
+| emblem | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'none'` | Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. Amblemi olmayan markada iz çizilmez. |
+| city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. Tam ekranda, `emblem` ile birlikte verilir. |
 | padding | `'none' \| 'md' \| 'lg'` | `'lg'` | İç boşluk. |
 | rounded | `boolean` |  | Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. |
 | fill | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar. Tam ekran zemin koyu temada gecedir. |
@@ -2813,7 +2813,7 @@ import { Button, Heading, Stack, Surface, Text } from '@tofygo/react';
 
 export default function Example() {
   return (
-    <Surface tone="passport" paw="bottom-right" rounded>
+    <Surface tone="brand" emblem="bottom-right" rounded>
       <Stack gap="md">
         <Stack gap="xs">
           <Heading level={2}>Istanbul is in your passport.</Heading>
@@ -2835,7 +2835,7 @@ import { Button, Heading, Stack, Surface, Text } from '@tofygo/react-native';
 
 export default function Example() {
   return (
-    <Surface tone="passport" paw="bottom-right" rounded>
+    <Surface tone="brand" emblem="bottom-right" rounded>
       <Stack gap="md">
         <Stack gap="xs">
           <Heading level={2}>Istanbul is in your passport.</Heading>
@@ -2866,10 +2866,10 @@ Group: Text and layout. Platforms: React, React Native. Audience: child, adult. 
 ### When not to use
 
 - Çocuk zaten uygulamanın içindeyse: her ekranda logo durmaz: use PageHeader
-- Tofy bir şey anlatacaksa: use TofyStage
+- Tofy bir şey anlatacaksa: use CharacterStage
 - Yalnızca bir süs gerekiyorsa: dev pati izi: use Surface
 
-Related: Surface, PageHeader, TofyStage
+Related: Surface, PageHeader, CharacterStage
 
 ### Props
 
@@ -2920,7 +2920,7 @@ import { Button, Logo, Stack, Surface, Text } from '@tofygo/react';
 
 export default function Example() {
   return (
-    <Surface tone="morning" paw="top-right" rounded>
+    <Surface tone="page" emblem="top-right" rounded>
       <Stack gap="lg" align="start">
         <Logo kind="horizontal" />
         <Text>Pack your bag. The first city is waiting.</Text>
@@ -2938,7 +2938,7 @@ import { Button, Logo, Stack, Surface, Text } from '@tofygo/react-native';
 
 export default function Example() {
   return (
-    <Surface tone="morning" paw="top-right" rounded>
+    <Surface tone="page" emblem="top-right" rounded>
       <Stack gap="lg" align="start">
         <Logo kind="horizontal" />
         <Text>Pack your bag. The first city is waiting.</Text>
@@ -2978,7 +2978,7 @@ Related: IconButton, Link, ActionBar, AnswerOption
 | --- | --- | --- | --- |
 | children (required) | `TextContent` |  | Fiille başlar, en fazla üç kelime: "Continue", "Pick a city". |
 | onPress | `() => void` |  | Basılınca çalışır. |
-| variant | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'critical'` | `'primary'` | `primary` ekranda bir tane. `accent` yalnızca Passport ve Night Train yüzeyde. `critical` silme içindir ve yalnızca `adult`. |
+| variant | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'danger'` | `'primary'` | `primary` ekranda bir tane. `accent` yalnızca `brand` ve `finale` yüzeyinde. `danger` silme içindir ve yalnızca `adult`. |
 | size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `child 'lg', adult 'md'` | Yükseklik: 32, 40, 48, 56, 64 px. `xs` yalnızca yetişkin ekranında. |
 | icon | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | iconPosition | `'start' \| 'end'` | `'start'` | İkon yazının başında mı, sonunda mı? Sonda yalnızca yön gösteren ok durur. |
@@ -3003,7 +3003,7 @@ Also takes: testID, accessibilityLabel, className, id, ref, style.
 - Uzun metin: Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar. Yan yana iki butonun dizisine `wrap` verin: büyük yazıda alt alta geçerler.
 - İş sürerken: Yazının yerine dört parmak gelir. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz.
 - Kapalıyken: Yazı okunur kalır. Klavyeyle gelinir ama basılmaz.
-- Boy: Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. `xs` ve `critical` çocuk ekranında geliştiriciyi uyarır.
+- Boy: Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. `xs` ve `danger` çocuk ekranında geliştiriciyi uyarır.
 - Boş hâl: Yoktur: yazısız buton olmaz. Yalnızca ikon görünecekse `IconButton` kullanılır.
 - Hata hâli: Buton hatayı göstermez, iş yarıda kalınca yeniden basılır hâle döner. Nedenini `Alert` ya da `Toast` söyler.
 
@@ -3120,7 +3120,7 @@ Related: Button, AudioButton, Tooltip, DropdownMenu
 | icon (required) | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | label (required) | `string` |  | Butonun adı. Görünmez, ekran okuyucu ve sesle kullanım için zorunludur. |
 | onPress | `() => void` |  | Basılınca çalışır. |
-| variant | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'critical'` | `'quiet'` | Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. |
+| variant | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'danger'` | `'quiet'` | Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. |
 | size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `child 'lg', adult 'md'` | Yükseklik ve genişlik: 32, 40, 48, 56, 64 px. Dokunma alanı her boyda en az 48 px'tir. |
 | round | `boolean` |  | Köşe yerine tam yuvarlak. |
 | selected | `boolean` |  | Verilirse buton açılıp kapanan bir seçim olur. |
@@ -3144,7 +3144,7 @@ Also takes: testID, className, id, ref, style.
 - Dokunma alanı: Görünen boy 32 px bile olsa dokunma alanı 48 × 48 px’tir.
 - İş sürerken: `loading` ikonun yerine dört parmağı koyar. Buton küçülmez, ikinci dokunuş sayılmaz.
 - Kapalıyken: Klavyeyle gelinir ama basılmaz. Nedeni yakınında yazar.
-- Boy: Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. `xs` ve `critical` yalnızca yetişkin ekranındadır, çocuk ekranında geliştiriciyi uyarır.
+- Boy: Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. `xs` ve `danger` yalnızca yetişkin ekranındadır, çocuk ekranında geliştiriciyi uyarır.
 - Dar kap: Boyu değişmez, dar satırda ezilmez.
 - Uzun metin: Yoktur: adı görünmez, ekran okuyucu söyler. Uzun ad gerekiyorsa yazılı `Button` kullanılır.
 - Boş hâl: Yoktur: ikon ve ad her zaman verilir.
@@ -3661,7 +3661,7 @@ Related: DropdownMenu, ListItem, PullToRefresh, ContextMenu
 | label (required) | `string` |  | Butonun yazısı. |
 | icon (required) | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | onPress (required) | `() => void` |  | Butona basılınca çalışır. Kaydırmak tek başına iş yapmaz. |
-| tone | `'default' \| 'critical'` |  | `critical` silme içindir. |
+| tone | `'default' \| 'danger'` |  | `danger` silme içindir. |
 
 Also takes: testID, ref, style.
 
@@ -3677,7 +3677,7 @@ Also takes: testID, ref, style.
 - Hızlı itiş: Yarıyı geçmese de açar ya da kapatır.
 - Kapanmak: İş yapılınca, satıra dokununca ya da başka bir satır açılınca kapanır.
 - Kaydırmak silmez: Satır sonuna kadar çekilse de iş kendiliğinden yapılmaz. Butonuna basmak gerekir.
-- Silme: `critical` iş her zaman en dıştadır ve menüde en sondadır.
+- Silme: `danger` iş her zaman en dıştadır ve menüde en sondadır.
 - Dar kap: Satır kabını doldurur. Kaydırınca açılan butonlar yazılarının genişliğindedir.
 - Uzun metin: Satırdaki yazı alt satıra iner, butonlar satırın yüksekliğini alır. İşlerin adını kısa tutun.
 - Boş hâl: Yoktur: yapılacak iş yoksa satır `SwipeActions` içine konmaz.
@@ -3716,7 +3716,7 @@ export default function Example() {
           menuLabel={`Actions for ${name}`}
           actions={[
             { id: 'print', label: 'Print', icon: PrinterIcon, onPress: () => {} },
-            { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setNames(names.filter((other) => other !== name)) },
+            { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setNames(names.filter((other) => other !== name)) },
           ]}
         >
           <ListItem title={name} />
@@ -6800,7 +6800,7 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Kaç dil: İki ve üç dil SegmentedControl, dört ve fazlası Select olur. Karar kendiliğinden verilir.
-- Değer: Seçimi saklamaz ve uygulamanın dilini kendi değiştirmez. Kodu alıp TofyProvider’a `locale` olarak sen verirsin.
+- Değer: Seçimi saklamaz ve uygulamanın dilini kendi değiştirmez. Kodu alıp AppProvider’a `locale` olarak sen verirsin.
 - Çocuk ekranı: Çocuk ekranında ParentGate’in arkasında durur.
 - Dar kap: İki ya da üç dil yan yana sığmazsa alt alta iner. Yazı kesilmez.
 - Uzun metin: Dilin kendi adı yazılır ve kısadır. Uzun ad alt satıra iner.
@@ -6821,7 +6821,7 @@ Also takes: testID, className, id, ref, style.
 - Tab: Seçili dile gelir. Hepsi tek Tab durağıdır.
 - Ok tuşları: Yandaki dili seçer.
 - Enter, Boşluk ya da aşağı ok: Dört ve üstünde listeyi açar.
-- Dil değişince sayfanın dili de değişmelidir: TofyProvider `lang` değerini kendisi yazar.
+- Dil değişince sayfanın dili de değişmelidir: AppProvider `lang` değerini kendisi yazar.
 
 ### Example
 
@@ -6837,7 +6837,7 @@ const languages = [
 ];
 
 export default function Example() {
-  // Seçilen kodu TofyProvider'a `locale` olarak ver ve sakla: bir sonraki açılışta aynı dil gelsin.
+  // Seçilen kodu AppProvider'a `locale` olarak ver ve sakla: bir sonraki açılışta aynı dil gelsin.
   const [language, setLanguage] = useState('en');
   return <LanguageSwitch languages={languages} value={language} onChange={setLanguage} />;
 }
@@ -6855,7 +6855,7 @@ const languages = [
 ];
 
 export default function Example() {
-  // Seçilen kodu TofyProvider'a `locale` olarak ver ve sakla: bir sonraki açılışta aynı dil gelsin.
+  // Seçilen kodu AppProvider'a `locale` olarak ver ve sakla: bir sonraki açılışta aynı dil gelsin.
   const [language, setLanguage] = useState('en');
   return <LanguageSwitch languages={languages} value={language} onChange={setLanguage} />;
 }
@@ -6904,7 +6904,7 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
-- Değer: Temayı kendi değiştirmez ve saklamaz. Seçimi TofyProvider’a `theme` olarak sen verirsin.
+- Değer: Temayı kendi değiştirmez ve saklamaz. Seçimi AppProvider’a `theme` olarak sen verirsin.
 - Başlangıç: İlk açılışta `auto` ver. Kişi seçene kadar cihazın ayarı geçerlidir.
 - Dar kap: Tek satıra sığmazsa ikonlar gider, yazının iki yanındaki boşluk aynı kalır. Boşluk ancak 320 px telefonda 12 px’e iner.
 - Uzun metin: Yoktur: üç kısa sözü bileşenin kendisindedir.
@@ -6934,7 +6934,7 @@ import { useState } from 'react';
 import { ThemeSwitch, type ThemeChoice } from '@tofygo/react';
 
 export default function Example() {
-  // Seçimi TofyProvider'a `theme` olarak ver ve sakla: bir sonraki açılışta aynı tema gelsin.
+  // Seçimi AppProvider'a `theme` olarak ver ve sakla: bir sonraki açılışta aynı tema gelsin.
   const [theme, setTheme] = useState<ThemeChoice>('auto');
   return <ThemeSwitch value={theme} onChange={setTheme} />;
 }
@@ -6947,7 +6947,7 @@ import { useState } from 'react';
 import { ThemeSwitch, type ThemeChoice } from '@tofygo/react-native';
 
 export default function Example() {
-  // Seçimi TofyProvider'a `theme` olarak ver ve sakla: bir sonraki açılışta aynı tema gelsin.
+  // Seçimi AppProvider'a `theme` olarak ver ve sakla: bir sonraki açılışta aynı tema gelsin.
   const [theme, setTheme] = useState<ThemeChoice>('auto');
   return <ThemeSwitch value={theme} onChange={setTheme} />;
 }
@@ -7247,7 +7247,7 @@ export default function Example() {
   const items = pages.map((item) => (item.id === page ? { ...item, notice: undefined } : item));
   return (
     <Stack gap="none" align="stretch">
-      <Surface tone="lilac" paw="bottom-right">
+      <Surface tone="calm" emblem="bottom-right">
         <Heading level={1}>{pages.find((item) => item.id === page)?.label}</Heading>
       </Surface>
       <NavigationBar items={items} value={page} onChange={setPage} />
@@ -7275,7 +7275,7 @@ export default function Example() {
   const items = pages.map((item) => (item.id === page ? { ...item, notice: undefined } : item));
   return (
     <Stack gap="none" align="stretch">
-      <Surface tone="lilac" paw="bottom-right">
+      <Surface tone="calm" emblem="bottom-right">
         <Heading level={1}>{pages.find((item) => item.id === page)?.label}</Heading>
       </Surface>
       <NavigationBar items={items} value={page} onChange={setPage} />
@@ -7786,9 +7786,9 @@ Group: Navigation. Platforms: React, React Native. Audience: child, adult. Sizes
 - Bir dersin soruları ilerliyorsa: use LessonProgress
 - Yalnızca bir oran gösterilecekse: use ProgressBar
 - Bölümler arasında serbestçe geçilecekse: use Tabs
-- Dört becerinin ilerlemesiyse: use PawProgress
+- Dört becerinin ilerlemesiyse: use SkillProgress
 
-Related: LessonProgress, ProgressBar, PawProgress, Tabs
+Related: LessonProgress, ProgressBar, SkillProgress, Tabs
 
 ### Props
 
@@ -8324,7 +8324,7 @@ export default function Example() {
             <Button variant="secondary" size="md" onPress={() => setOpen(false)}>
               Keep class
             </Button>
-            <Button variant="critical" size="md" icon={TrashIcon} onPress={() => setDeleted(true)}>
+            <Button variant="danger" size="md" icon={TrashIcon} onPress={() => setDeleted(true)}>
               Delete class
             </Button>
           </>
@@ -8362,7 +8362,7 @@ export default function Example() {
             <Button variant="secondary" size="md" onPress={() => setOpen(false)}>
               Keep class
             </Button>
-            <Button variant="critical" size="md" icon={TrashIcon} onPress={() => setDeleted(true)}>
+            <Button variant="danger" size="md" icon={TrashIcon} onPress={() => setDeleted(true)}>
               Delete class
             </Button>
           </>
@@ -8727,7 +8727,7 @@ export default function Example() {
           { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast('Rename') },
           { id: 'send', label: 'Send to parents', icon: SendIcon, onPress: () => setLast('Send to parents') },
           { id: 'names', label: 'Show names', selected: names, onPress: () => setNames(!names) },
-          { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setLast('Delete') },
+          { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setLast('Delete') },
         ]}
       />
       <Text tone="soft">Last action: {last}</Text>
@@ -8759,7 +8759,7 @@ export default function Example() {
           { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast('Rename') },
           { id: 'send', label: 'Send to parents', icon: SendIcon, onPress: () => setLast('Send to parents') },
           { id: 'names', label: 'Show names', selected: names, onPress: () => setNames(!names) },
-          { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setLast('Delete') },
+          { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setLast('Delete') },
         ]}
       />
       <Text tone="soft">Last action: {last}</Text>
@@ -8915,11 +8915,11 @@ Related: Alert, Banner, Dialog, FeedbackBar
 
 #### ToastProvider
 
-Haberlerin çizildiği yer. Uygulamanın kökünde, TofyProvider'ın içinde bir kez durur.
+Haberlerin çizildiği yer. Uygulamanın kökünde, AppProvider'ın içinde bir kez durur.
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| children (required) | `ReactNode` |  | Uygulamanın tamamı. Kökte bir kez, `TofyProvider` içinde durur. |
+| children (required) | `ReactNode` |  | Uygulamanın tamamı. Kökte bir kez, `AppProvider` içinde durur. |
 | queue | `ToastQueue<ToastContent>` |  | React dışından da haber göstermek için: `const toasts = createToastQueue<ToastContent>()`. |
 
 #### ToastQueue
@@ -9045,7 +9045,7 @@ function SaveReport() {
   );
 }
 
-// ToastProvider uygulamanın kökünde, TofyProvider'ın içinde bir kez durur.
+// ToastProvider uygulamanın kökünde, AppProvider'ın içinde bir kez durur.
 export default function Example() {
   return (
     <ToastProvider>
@@ -9070,7 +9070,7 @@ function SaveReport() {
   );
 }
 
-// ToastProvider uygulamanın kökünde, TofyProvider'ın içinde bir kez durur.
+// ToastProvider uygulamanın kökünde, AppProvider'ın içinde bir kez durur.
 export default function Example() {
   return (
     <ToastProvider>
@@ -9110,7 +9110,7 @@ Related: Banner, Toast, FeedbackBar, Dialog
 | --- | --- | --- | --- |
 | title (required) | `string` |  | Ne olduğu. İkonla birlikte anlamı taşır. |
 | children | `ReactNode` |  | Ne yapılacağı, bir ya da iki cümle. |
-| tone | `'info' \| 'correct' \| 'not-yet' \| 'critical'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| tone | `'info' \| 'correct' \| 'not-yet' \| 'danger'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
 | icon | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
 | action | `ReactNode` |  | Yapılacak iş. |
 | live | `boolean` |  | Sonradan ortaya çıkıyorsa `true`: ekran okuyucu söyler. |
@@ -9122,7 +9122,7 @@ Also takes: testID, className, id, ref, style.
 - Do: Ne olduğu ve ne yapılabileceği yazıyor. Don't: Yalnızca sorun yazıyor. Why: Yolu yazılmayan sorun çocuğu durdurur. Çocuk uygulamanın bozulduğunu sanır ve çıkar.
 - Do: İçindeki eylem sessiz buton. Don't: İçindeki eylem dolu mor buton. Why: Ekranın ana butonu zaten altta duruyor. İkinci mor buton, asıl işi bölen bir seçim yaratır.
 - Do: Aynı konudaki bilgiler tek kutuda. Don't: Her cümle kendi kutusunda. Why: Üst üste duran kutular birbirini bastırır. Göz hepsini birden atlar, önemli olan da okunmaz.
-- Do: `critical` yalnızca geri dönüşü olmayan işte. Don't: Sıradan bir uyarı da `critical`. Why: Koyu yastık sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.
+- Do: `danger` yalnızca geri dönüşü olmayan işte. Don't: Sıradan bir uyarı da `danger`. Why: Koyu yastık sık görülürse ağırlığı kalmaz. Gerçekten önemli olan gün kimse durup okumaz.
 
 ### Behavior
 
@@ -9132,7 +9132,7 @@ Also takes: testID, className, id, ref, style.
 - Sonradan gelen bilgi: `live` verilir ve ekran okuyucu bilgiyi hemen söyler. Sayfayla birlikte gelende gerekmez.
 - Kapatma: Kapatma butonu yoktur. Durum düzelince uygulama kutuyu kaldırır.
 - Boş hâl: Yoktur: söylenecek durum yoksa kutu çizilmez, yeri de ayrılmaz.
-- Hata hâli: Hatayı anlatmanın yolu budur: `not-yet` ya da `critical` tonu, bir cümle ve bir iş.
+- Hata hâli: Hatayı anlatmanın yolu budur: `not-yet` ya da `danger` tonu, bir cümle ve bir iş.
 
 ### Writing
 
@@ -9152,7 +9152,7 @@ Also takes: testID, className, id, ref, style.
 - Screen reader says: "Important: Deleting is permanent"
 - Tab: İçindeki eyleme gelir. Kutunun kendisi odak almaz.
 - Tonun kelimesi başlıktan önce okunur, ekranda yazmaz. Renk ve ikon görülmese de haberin türü anlaşılır.
-- Web'de `live` ve `critical` birlikteyse okuyucu sözünü keser. Öbür tonlar ve native, okuyucunun susmasını bekler.
+- Web'de `live` ve `danger` birlikteyse okuyucu sözünü keser. Öbür tonlar ve native, okuyucunun susmasını bekler.
 
 ### Example
 
@@ -9254,7 +9254,7 @@ Related: Alert, Toast, PageHeader
 | --- | --- | --- | --- |
 | title (required) | `string` |  | Haber, tek cümle. |
 | description | `string` |  | İkinci cümle: ne yapılacağı. |
-| tone | `'info' \| 'correct' \| 'not-yet' \| 'critical'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| tone | `'info' \| 'correct' \| 'not-yet' \| 'danger'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
 | icon | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | action | `ReactNode` |  | Tek buton ya da bağlantı. |
 | onClose | `() => void` |  | Verilirse kapatma butonu çıkar. |
@@ -9294,7 +9294,7 @@ Also takes: testID, className, id, ref, style.
 - Screen reader says: "Close, button"
 - Tab: Önce eyleme, sonra kapatma butonuna gelir.
 - Enter ya da Boşluk: Odaktaki butona basar. Şerit kapanınca odak geldiği yere döner.
-- Şerit gelince ekran okuyucu onu kendiliğinden söyler. `critical` olan web'de beklemeden, öbürleri sırası gelince okunur.
+- Şerit gelince ekran okuyucu onu kendiliğinden söyler. `danger` olan web'de beklemeden, öbürleri sırası gelince okunur.
 - Web'de adını başlığından alan bir bölgedir, ekran okuyucuyla bölgeler arasında gezerken bulunur.
 
 ### Example
@@ -9447,7 +9447,7 @@ export default function Example() {
             label={`More for ${name}`}
             items={[
               { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast(`Rename ${name}`) },
-              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setClasses(classes.filter((other) => other !== name)) },
+              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
             ]}
           >
             <ListItem title={name} icon={ClassIcon} onPress={() => setLast(`Open ${name}`)} />
@@ -9479,7 +9479,7 @@ export default function Example() {
             label={`More for ${name}`}
             items={[
               { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast(`Rename ${name}`) },
-              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setClasses(classes.filter((other) => other !== name)) },
+              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
             ]}
           >
             <ListItem title={name} icon={ClassIcon} onPress={() => setLast(`Open ${name}`)} />
@@ -9949,11 +9949,11 @@ Group: Data and content. Platforms: React, React Native. Audience: child, adult.
 ### When not to use
 
 - Görevin içindeki soru sayısı gösterilecekse: use LessonProgress
-- Okuma, dinleme, konuşma ve yazma gösterilecekse: use PawProgress
+- Okuma, dinleme, konuşma ve yazma gösterilecekse: use SkillProgress
 - Bekleme kısaysa: use Spinner
 - Kurulumun adımları gösterilecekse: use Stepper
 
-Related: LessonProgress, PawProgress, Spinner, Stepper
+Related: LessonProgress, SkillProgress, Spinner, Stepper
 
 ### Props
 
@@ -10058,12 +10058,12 @@ Group: Data and content. Platforms: React, React Native. Audience: child, adult.
 
 ### When not to use
 
-- Bütün ekran beklenecekse: use LoadingPaws
+- Bütün ekran beklenecekse: use LoadingState
 - Gelecek içeriğin yeri belliyse: use Skeleton
 - Ne kadarının bittiği biliniyorsa: use ProgressBar
 - Bir butonun işi sürüyorsa: use Button
 
-Related: LoadingPaws, Skeleton, ProgressBar, Button
+Related: LoadingState, Skeleton, ProgressBar, Button
 
 ### Props
 
@@ -10089,7 +10089,7 @@ Also takes: testID, className, id, ref, style.
 - Renk: Butonun içinde yazının rengini alır, boş parmaklar aynı rengin soluğudur.
 - Boylar: 24, 48 ve 96 px. En küçüğü buton ve satır içindir.
 - Dar kap: Boyu değişmez, dar kapta ezilmez.
-- Uzun metin: Yoktur: sözü görünmez, ekran okuyucu söyler. Görünen bir cümle için `LoadingPaws` kullanılır.
+- Uzun metin: Yoktur: sözü görünmez, ekran okuyucu söyler. Görünen bir cümle için `LoadingState` kullanılır.
 - Boş hâl: Yoktur: beklenen bir şey yoksa konmaz.
 - Hata hâli: Kendisi durmaz: iş yarıda kalınca uygulama onu kaldırır. Yerine `Alert` ya da `OfflineState` gelir.
 
@@ -10182,12 +10182,12 @@ Group: Data and content. Platforms: React, React Native. Audience: child, adult.
 
 ### When not to use
 
-- Bütün ekran yükleniyorsa: use LoadingPaws
+- Bütün ekran yükleniyorsa: use LoadingState
 - Beklenen şey butona basınca başladıysa: butonun kendi `loading` hâli vardır: use Button
 - Ne kadarının bittiği biliniyorsa: use ProgressBar
 - Hiç içerik yoksa: use EmptyState
 
-Related: LoadingPaws, Spinner, ProgressBar, EmptyState
+Related: LoadingState, Spinner, ProgressBar, EmptyState
 
 ### Props
 
@@ -10304,7 +10304,7 @@ Group: Data and content. Platforms: React, React Native. Audience: child, adult.
 - Bağlantı yoksa: use OfflineState
 - Günün işi bittiyse: use DayDone
 
-Related: OfflineState, Skeleton, TofyStage, PassportPage
+Related: OfflineState, Skeleton, CharacterStage, PassportPage
 
 ### Props
 
@@ -10313,8 +10313,8 @@ Related: OfflineState, Skeleton, TofyStage, PassportPage
 | title (required) | `string` |  | Bir cümle: "No stamps yet. Where first?" |
 | description | `string` |  | Başlığın yetmediği yerde ikinci bir cümle. |
 | action | `ReactNode` |  | Bir sonraki adım. Bir buton. |
-| icon | `IconData` | `PawIcon` | Boş damga yerinin içindeki ikon. Verilmezse pati izi. |
-| tofy | `'correct' \| 'hello' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'think' \| 'found' \| 'stamp' \| 'jump' \| 'walk' \| 'rest' \| 'peek-in' \| 'not-yet' \| 'high-five' \| 'pass-by' \| 'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign' \| 'istanbul' \| 'london' \| 'new-york' \| 'tokyo'` |  | Yalnızca çocuk ekranında: ikonun yerine Tofy. Bir hareket ya da bir poz; boş ekranda çoğu zaman `waiting`. |
+| icon | `IconData` | `EmblemIcon` | Boş damga yerinin içindeki ikon. Verilmezse amblem. |
+| character | `'istanbul' \| 'london' \| 'new-york' \| 'tokyo' \| 'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign' \| 'hello' \| 'peek-in' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'correct' \| 'not-yet' \| 'think' \| 'found' \| 'stamp' \| 'high-five' \| 'jump' \| 'walk' \| 'pass-by' \| 'rest'` |  | Yalnızca çocuk ekranında: ikonun yerine karakter. Bir hareket ya da bir poz; boş ekranda çoğu zaman `waiting`. |
 | size | `'md' \| 'lg'` | `'md'` | `lg` bütün ekran boşken. |
 
 Also takes: testID, className, id, ref, style.
@@ -10328,7 +10328,7 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Boylar: `md` kartın içindir. `lg` bütün ekran boşken kullanılır.
-- Çizim: İkon verilmezse pati izi durur. `tofy` verilirse çocuk ekranında ikonun yerine Tofy gelir: bir hareket ya da bir poz.
+- Çizim: İkon verilmezse pati izi durur. `character` verilirse çocuk ekranında ikonun yerine Tofy gelir: bir hareket ya da bir poz.
 - Butonsuz: İçerik kendiliğinden gelecekse buton konmaz, ne zaman geleceği yazılır.
 - Dar kap: Ortalı durur, yazı kalan yere sarılır. Buton yazısı uzunsa iki satıra iner.
 - Uzun metin: Başlık ve açıklama alt satıra iner, kesilmez. Açıklama iki cümleyi geçmez.
@@ -10358,7 +10358,7 @@ import { Button, EmptyState, Surface } from '@tofygo/react';
 
 export default function Example({ onPickCity }: { onPickCity?: () => void }) {
   return (
-    <Surface tone="paper" paw="bottom-right" rounded>
+    <Surface tone="record" emblem="bottom-right" rounded>
       <EmptyState size="lg" icon={PassportIcon} title="No stamps yet. Where first?" action={<Button onPress={onPickCity}>Pick a city</Button>} />
     </Surface>
   );
@@ -10373,7 +10373,7 @@ import { Button, EmptyState, Surface } from '@tofygo/react-native';
 
 export default function Example({ onPickCity }: { onPickCity?: () => void }) {
   return (
-    <Surface tone="paper" paw="bottom-right" rounded>
+    <Surface tone="record" emblem="bottom-right" rounded>
       <EmptyState size="lg" icon={PassportIcon} title="No stamps yet. Where first?" action={<Button onPress={onPickCity}>Pick a city</Button>} />
     </Surface>
   );
@@ -10567,9 +10567,9 @@ import { useState } from 'react';
 import { Button, Carousel, Heading, Stack, Stamp, Surface, type CityName, type SurfaceTone } from '@tofygo/react';
 
 const cities: { id: CityName; name: string; tone: SurfaceTone }[] = [
-  { id: 'istanbul', name: 'Istanbul', tone: 'sun' },
-  { id: 'london', name: 'London', tone: 'lilac' },
-  { id: 'tokyo', name: 'Tokyo', tone: 'coral' },
+  { id: 'istanbul', name: 'Istanbul', tone: 'notice' },
+  { id: 'london', name: 'London', tone: 'calm' },
+  { id: 'tokyo', name: 'Tokyo', tone: 'play' },
 ];
 
 export default function Example() {
@@ -10587,7 +10587,7 @@ export default function Example() {
           id,
           label: name,
           content: (
-            <Surface tone={tone} paw="bottom-right" rounded>
+            <Surface tone={tone} emblem="bottom-right" rounded>
               <Stack gap="sm" align="start">
                 <Stamp city={id} size="lg" decorative />
                 <Heading level={2} size="title">
@@ -10611,9 +10611,9 @@ import { useState } from 'react';
 import { Button, Carousel, Heading, Stack, Stamp, Surface, type CityName, type SurfaceTone } from '@tofygo/react-native';
 
 const cities: { id: CityName; name: string; tone: SurfaceTone }[] = [
-  { id: 'istanbul', name: 'Istanbul', tone: 'sun' },
-  { id: 'london', name: 'London', tone: 'lilac' },
-  { id: 'tokyo', name: 'Tokyo', tone: 'coral' },
+  { id: 'istanbul', name: 'Istanbul', tone: 'notice' },
+  { id: 'london', name: 'London', tone: 'calm' },
+  { id: 'tokyo', name: 'Tokyo', tone: 'play' },
 ];
 
 export default function Example() {
@@ -10631,7 +10631,7 @@ export default function Example() {
           id,
           label: name,
           content: (
-            <Surface tone={tone} paw="bottom-right" rounded>
+            <Surface tone={tone} emblem="bottom-right" rounded>
               <Stack gap="sm" align="start">
                 <Stamp city={id} size="lg" decorative />
                 <Heading level={2} size="title">
@@ -10800,7 +10800,7 @@ Also takes: testID, className, id, ref, style.
 - Başka bir ses başlayınca: Hikâye durur, yeri kaybolmaz.
 - Hata hâli: Ses gelmezse ne olduğu yazar. Oynat butonu kaldığı yerden yeniden dener, metin yine okunur.
 - Dar kap: Alt butonlar alt satıra iner. Geniş yerde `md` en çok 480, `lg` en çok 640 px olur.
-- Native: Sesi çalan parçayı uygulama `TofyProvider` ile verir. Sürükleme için uygulamanın kökünde Gesture Handler bulunur.
+- Native: Sesi çalan parçayı uygulama `AppProvider` ile verir. Sürükleme için uygulamanın kökünde Gesture Handler bulunur.
 - Uzun metin: Başlık alt satıra iner. Hikâyenin yazısı butonla açılır ve oynatıcının altında uzar.
 
 ### Writing
@@ -10886,10 +10886,10 @@ Group: Data and content. Platforms: React, React Native. Audience: child, adult.
 
 - Yalnızca ses varsa: use AudioPlayer
 - Tek kare yetiyorsa: use LearningImage
-- Tofy bir şeye tepki verecekse: use TofyStage
+- Tofy bir şeye tepki verecekse: use CharacterStage
 - Ekran boş kalmasın diye, süs olarak
 
-Related: AudioPlayer, LearningImage, Image, TofyStage
+Related: AudioPlayer, LearningImage, Image, CharacterStage
 
 ### Props
 
@@ -10919,7 +10919,7 @@ Also takes: testID, className, id, ref, style.
 - Hata hâli: Video gelmezse şeritte ne olduğu yazar. Oynat butonu yeniden dener.
 - `full`: Kabını doldurur. Kabın yüksekliğini sen verirsin.
 - Tam ekran: Web'de çerçevenin tamamı büyür, altyazı bizim kalır. iPhone'daki Safari buna izin vermez; orada buton görünmez.
-- Native: Videoyu uygulama oynatır: `TofyProvider`’a `createVideo` verilir. Tam ekran butonu yalnızca uygulama `fullScreen` verirse görünür.
+- Native: Videoyu uygulama oynatır: `AppProvider`’a `createVideo` verilir. Tam ekran butonu yalnızca uygulama `fullScreen` verirse görünür.
 - Dar kap: Çerçeve oranını koruyarak küçülür. Butonların dokunma alanı küçülmez.
 - Uzun metin: Altyazı kutusunda alt satıra iner, kesilmez. Uzun sözü altyazı dosyasında kısa parçalara bölün.
 - Boş hâl: Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin ve pati izi durur.
@@ -11158,8 +11158,8 @@ Related: QuestionHeader, ProcessFrames, Image, WordCard
 | --- | --- | --- | --- |
 | alt (required) | `string` |  | Görselde ne olduğu. Cevabı söylemez. |
 | source | `ImageSource` |  | Uygulamanın görseli. |
-| word | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo'nun kelime çizimi. |
-| scene | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | TofyGo'nun sahne çizimi. |
+| word | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
+| scene | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | Markanın sahne çizimi. |
 | caption | `string` |  | Görselin altındaki cümle. |
 | ratio | `'1:1' \| '4:3' \| '3:2' \| '16:9'` | `scene ? '16:9' : '4:3'` | Görselin oranı. Yeri baştan ayrılır. |
 | size | `'md' \| 'lg'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
@@ -11281,8 +11281,8 @@ Related: LearningImage, QuestionHeader, MatchPair, FeedbackBar
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | source | `ImageSource` |  | Kendi görseliniz. |
-| word | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo’nun kelime çizimi. |
-| scene | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | TofyGo’nun şehir sahnesi. |
+| word | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
+| scene | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | Markanın şehir sahnesi. |
 | alt (required) | `string` |  | Kareyi anlatan cümle. |
 | caption | `string` |  | Karenin altındaki cümle. |
 
@@ -11410,7 +11410,7 @@ Related: AnswerGroup, FeedbackBar, QuestionHeader, RadioGroup
 | label (required) | `string` |  | Şıkkın yazısı. Görselli şıkta da yazılır. |
 | status | `'idle' \| 'selected' \| 'correct' \| 'not-yet' \| 'revealed' \| 'disabled'` | `'idle'` | Durum kenar, ikon ve kelimeyle birlikte görünür. `revealed`: cevap sakince gösterildi. |
 | onChoose | `(value: string) => void` |  | Şıkka basılınca değeriyle çalışır. |
-| word | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo'nun kelime çizimi. |
+| word | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
 | source | `ImageSource` |  | Uygulamanın görseli. |
 | size | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | layout | `'list' \| 'grid'` | `'list'` | `grid` içinde çizim üstte, yazı altta durur. `AnswerGroup` kendisi verir. |
@@ -11673,7 +11673,7 @@ Group: Questions. Platforms: React, React Native. Audience: child. Sizes: lg.
 - Kısa bir haber verilecekse: use Toast
 - Bağlantı koptuysa: use OfflineState
 
-Related: AnswerGroup, HintButton, Celebration, TofyStage
+Related: AnswerGroup, HintButton, Celebration, CharacterStage
 
 ### Props
 
@@ -11686,7 +11686,7 @@ Related: AnswerGroup, HintButton, Celebration, TofyStage
 | actionLabel | `string` |  | Butonun yazısı. Verilmezse duruma göre "Next", "Listen", "Show a hint" ya da "Try again". |
 | hasAudio | `boolean` | `true` | Sorunun sesi var mı? `false` ise "Not yet. Look once more." yazar ve buton "Try again" olur. |
 | playKey | `string \| number` |  | Aynı sonuç arka arkaya gelirse değişir: `flow.attempts`. Çubuk ve ses baştan başlar. |
-| tofy | `boolean` | `true` | Tofy görünmesin istenirse `false`. |
+| character | `boolean` | `true` | Karakter görünmesin istenirse `false`. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -11794,7 +11794,7 @@ Group: Questions. Platforms: React, React Native. Audience: child. Sizes: md, lg
 - Bir alanın ne istediği anlatılacaksa: use Tooltip
 - Konu anlatılacaksa: use LearningImage
 
-Related: SpeechBubble, FeedbackBar, AnswerGroup, TofyStage
+Related: SpeechBubble, FeedbackBar, AnswerGroup, CharacterStage
 
 ### Props
 
@@ -11914,12 +11914,12 @@ Group: Questions. Platforms: React, React Native. Audience: child. Sizes: lg.
 
 ### When not to use
 
-- Dört becerinin ilerlemesi gösterilecekse: use PawProgress
+- Dört becerinin ilerlemesi gösterilecekse: use SkillProgress
 - Bir dosya ya da indirme beklenecekse: use ProgressBar
 - Adımların adı varsa: use Stepper
 - Yıldızlar gösterilecekse: use TaskStars
 
-Related: PawProgress, ProgressBar, Stepper
+Related: SkillProgress, ProgressBar, Stepper
 
 ### Props
 
@@ -12069,7 +12069,7 @@ Also takes: testID, className, id, ref, style.
 - Hata hâli: Ses gelmezse ikon değişir ve altında “No sound right now. Try again.” yazar. Yeniden dokununca yeniden dener.
 - Paylaşılan ses: Aynı sesi ekrandaki başka bir buton da çalacaksa `source` olarak `useAudio` sonucu verilir.
 - Sesi uygulama çalıyorsa: `source` verilmez. `onPress`, `playing` ve `loading` kullanılır.
-- Native: Sesi çalan parçayı uygulama `TofyProvider` ile verir. Web'de verilmezse tarayıcı çalar.
+- Native: Sesi çalan parçayı uygulama `AppProvider` ile verir. Web'de verilmezse tarayıcı çalar.
 - Dar kap: Butonun boyu değişmez. Altındaki söz kalan yere sarılır.
 - Uzun metin: Kelime butonda görünmez, ekran okuyucu tamamını söyler. Altındaki söz alt satıra iner.
 
@@ -12384,7 +12384,7 @@ Related: FlashCard, MemoryTile, MatchPair, AnswerGroup
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | text (required) | `string` |  | İngilizce kelime. |
-| word | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo'nun kelime çizimi. |
+| word | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
 | source | `ImageSource` |  | Uygulamanın görseli. |
 | onPress | `() => void` |  | Verilirse kartın tamamı dokunulur. |
 | status | `'idle' \| 'selected' \| 'correct' \| 'not-yet'` | `'idle'` | Kartın durumu: seçili, doğru ya da henüz değil. |
@@ -12425,7 +12425,7 @@ Also takes: testID, className, id, ref, style.
 - Çizim ayrıca okunmaz: kelime zaten altında yazar.
 - Basılan kartta kelimeyi yalnızca buton söyler, kartın içi ikinci kez okunmaz.
 - Durum renkten başka işaret ve kelimeyle de söylenir.
-- Native’de çalıcıyı uygulama verir: `TofyProvider` içindeki `createAudio`.
+- Native’de çalıcıyı uygulama verir: `AppProvider` içindeki `createAudio`.
 
 ### Example
 
@@ -12507,7 +12507,7 @@ Related: WordCard, MemoryTile, GameCard
 | --- | --- | --- | --- |
 | text (required) | `string` |  | Ön yüzdeki kelime. |
 | back (required) | `string` |  | Arka yüz: anlam ya da örnek cümle. |
-| word | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo’nun kelime çizimi. |
+| word | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
 | source | `ImageSource` |  | Kendi görseliniz. |
 | backLang | `'en' \| 'tr'` | `'en'` | Arka yüz Türkçeyse `tr`. |
 | audio | `AudioSource` |  | Kelimenin sesi. Verilirse kartta dinle butonu çıkar. |
@@ -12650,7 +12650,7 @@ Related: MatchPair, FlashCard, WordCard, GameCard
 | position (required) | `string` |  | Taşın yeri: "Card 3 of 8". |
 | status (required) | `'hidden' \| 'flipped' \| 'matched'` |  | Kapalı, açık ya da eşi bulunmuş. |
 | onPress (required) | `() => void` |  | Basılınca çalışır. |
-| word | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Verilirse yüzünde kelime yerine çizim durur. |
+| word | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Verilirse yüzünde kelime yerine çizim durur. |
 | source | `ImageSource` |  | Yüzünde duran kendi görseliniz. |
 | size | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -12795,7 +12795,7 @@ Related: MemoryTile, WordCard, SpellRow, GameCard
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | text (required) | `string` |  | Yazı. Çizimli parçada da ekran okuyucu bunu söyler. |
-| word | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo’nun kelime çizimi. |
+| word | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
 | source | `ImageSource` |  | Kendi görseliniz. |
 | pairId (required) | `string` |  |  |
 
@@ -13178,7 +13178,7 @@ Group: Games. Platforms: React, React Native. Audience: child. Sizes: full.
 - Kelime çizimiyle eşleştirilecekse: use MatchPair
 - Sahne yalnızca gösterilecekse: use Image
 
-Related: TofyStage, MatchPair, GameCard, Image
+Related: CharacterStage, MatchPair, GameCard, Image
 
 ### Props
 
@@ -13187,7 +13187,7 @@ Related: TofyStage, MatchPair, GameCard, Image
 | label (required) | `string` |  | Oyunun adı: "Find the objects". |
 | alt (required) | `string` |  | Sahneyi anlatan cümle. |
 | objects (required) | `readonly HiddenObjectTarget[]` |  | Aranan nesneler ve yerleri. |
-| scene | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | TofyGo'nun sahnesi. |
+| scene | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | Markanın sahnesi. |
 | source | `ImageSource` |  | Sahne yerine kendi görseliniz. |
 | onFound | `(id: string) => void` |  | Bir nesne bulununca kimliğiyle çalışır. |
 | onDone | `() => void` |  | Hepsi bulununca çalışır. |
@@ -13327,7 +13327,7 @@ Related: WordCard, Card, ListItem, MemoryTile
 | title (required) | `string` |  | Oyunun adı: "Flashcards". |
 | description | `string` |  | Kısa açıklama, en fazla sekiz kelime. |
 | icon | `IconData` |  | Oyunun ikonu: `MemoryGameIcon`. |
-| word | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | İkonun yerine duran kelime çizimi. |
+| word | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | İkonun yerine duran kelime çizimi. |
 | color | `1 \| 2 \| 3 \| 4` | `1` | Sırayla dönen dört süs rengi. |
 | done | `boolean` |  | Bugün oynandı. Yanında onay işareti ve "Done" yazar. |
 | onPress | `() => void` |  | Karta basılınca çalışır. |
@@ -13451,7 +13451,7 @@ export default function Example() {
 }
 ```
 
-## PawProgress
+## SkillProgress
 
 Shows the four skills of a city with the four fingers of the paw.
 
@@ -13468,23 +13468,23 @@ Group: Journey. Platforms: React, React Native. Audience: child, adult. Sizes: s
 ### When not to use
 
 - Dersteki soru sayısı gösterilecekse: use LessonProgress
-- Bekleme gösterilecekse: use LoadingPaws
+- Bekleme gösterilecekse: use LoadingState
 - Şehir bittiyse ve pasaportta duracaksa: use Stamp
 
-Related: Stamp, LessonProgress, LoadingPaws, CityWindow
+Related: Stamp, LessonProgress, LoadingState, CityWindow
 
 ### Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| skills (required) | `PawSkillSet` |  | Biten beceriler: `{ reading: true }`. Dolan parmak boşalmaz. |
-| current | `'reading' \| 'listening' \| 'speaking' \| 'writing'` |  | Sıradaki beceri. Parmağının kenarı kesik çizilir, adı kalın yazılır. Verilmezse biri öne çıkmaz. |
+| skills (required) | `SkillSet` |  | Biten beceriler: `{ reading: true }`. Dolan parça boşalmaz. |
+| current | `'reading' \| 'listening' \| 'speaking' \| 'writing'` |  | Sıradaki beceri. Parçasının kenarı kesik çizilir, adı kalın yazılır. Verilmezse biri öne çıkmaz. |
 | size | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 48, 96, 160 ya da 280 px. |
 | city | `string` |  | Şehrin adı. Ekran okuyucu "London: reading and listening done" der. |
-| cityId | `string \| number` |  | Yeni şehre geçince değişir; pati baştan başlar. |
-| showLabels | `boolean` |  | Parmakların altına beceri adlarını yazar. |
+| cityId | `string \| number` |  | Yeni şehre geçince değişir; amblem baştan başlar. |
+| showLabels | `boolean` |  | Parçaların altına beceri adlarını yazar. |
 
-#### PawSkillSet
+#### SkillSet
 
 Biten beceriler. Yazılmayan beceri bitmemiş sayılır.
 
@@ -13535,18 +13535,18 @@ React:
 
 ```tsx
 import { useState } from 'react';
-import { Button, Heading, PawProgress, Stack, type PawSkill } from '@tofygo/react';
+import { Button, Heading, SkillProgress, Stack, type Skill } from '@tofygo/react';
 
-const order: PawSkill[] = ['reading', 'listening', 'speaking', 'writing'];
+const order: Skill[] = ['reading', 'listening', 'speaking', 'writing'];
 
 export default function Example() {
-  const [done, setDone] = useState<PawSkill[]>(['reading']);
+  const [done, setDone] = useState<Skill[]>(['reading']);
   const next = order.find((skill) => !done.includes(skill));
   const skills = Object.fromEntries(done.map((skill) => [skill, true]));
   return (
     <Stack gap="lg" align="center">
       <Heading level={2}>London</Heading>
-      <PawProgress city="London" cityId="london" skills={skills} current={next} size="xl" showLabels />
+      <SkillProgress city="London" cityId="london" skills={skills} current={next} size="xl" showLabels />
       {next && <Button onPress={() => setDone([...done, next])}>Start {next}</Button>}
     </Stack>
   );
@@ -13557,18 +13557,18 @@ React Native:
 
 ```tsx
 import { useState } from 'react';
-import { Button, Heading, PawProgress, Stack, type PawSkill } from '@tofygo/react-native';
+import { Button, Heading, SkillProgress, Stack, type Skill } from '@tofygo/react-native';
 
-const order: PawSkill[] = ['reading', 'listening', 'speaking', 'writing'];
+const order: Skill[] = ['reading', 'listening', 'speaking', 'writing'];
 
 export default function Example() {
-  const [done, setDone] = useState<PawSkill[]>(['reading']);
+  const [done, setDone] = useState<Skill[]>(['reading']);
   const next = order.find((skill) => !done.includes(skill));
   const skills = Object.fromEntries(done.map((skill) => [skill, true]));
   return (
     <Stack gap="lg" align="center">
       <Heading level={2}>London</Heading>
-      <PawProgress city="London" cityId="london" skills={skills} current={next} size="xl" showLabels />
+      <SkillProgress city="London" cityId="london" skills={skills} current={next} size="xl" showLabels />
       {next && <Button onPress={() => setDone([...done, next])}>Start {next}</Button>}
     </Stack>
   );
@@ -13591,10 +13591,10 @@ Group: Journey. Platforms: React, React Native. Audience: child, adult. Sizes: m
 ### When not to use
 
 - Damgaların tamamı gösterilecekse: use PassportPage
-- Şehir daha bitmediyse ve ilerleme gösterilecekse: use PawProgress
+- Şehir daha bitmediyse ve ilerleme gösterilecekse: use SkillProgress
 - Şehrin büyük resmi gerekiyorsa: use CityWindow
 
-Related: PassportPage, JourneyMap, PawProgress, Celebration
+Related: PassportPage, JourneyMap, SkillProgress, Celebration
 
 ### Props
 
@@ -13821,10 +13821,10 @@ Group: Journey. Platforms: React, React Native. Audience: child. Sizes: full.
 ### When not to use
 
 - Toplanan damgalar gösterilecekse: use PassportPage
-- Bir şehrin içindeki beceriler gösterilecekse: use PawProgress
+- Bir şehrin içindeki beceriler gösterilecekse: use SkillProgress
 - Dersin adımları gösterilecekse: use LessonProgress
 
-Related: PassportPage, Stamp, CityWindow, PawProgress
+Related: PassportPage, Stamp, CityWindow, SkillProgress
 
 ### Props
 
@@ -13832,17 +13832,17 @@ Related: PassportPage, Stamp, CityWindow, PawProgress
 | --- | --- | --- | --- |
 | label (required) | `string` |  | Haritanın adı: "Your journey". |
 | stops (required) | `readonly JourneyMapStop[]` |  | Duraklar, gezilme sırasıyla. |
-| current (required) | `string` |  | Çocuğun bulunduğu durak. Değişince Tofy oraya yürür. |
+| current (required) | `string` |  | Çocuğun bulunduğu durak. Değişince karakter oraya yürür. |
 | reached | `string` |  | Gidilen en uzak durak. Çocuk eski bir şehre dönmüşken verilir; sonraki şehirler gezilmiş kalır. |
 | onPressStop | `(id: string) => void` |  | Gidilmiş ya da bulunulan durağa dokununca. Kilit simgesi yoktur. |
-| onArrive | `(id: string) => void` |  | Tofy durağa varınca kimliğiyle çalışır. |
+| onArrive | `(id: string) => void` |  | Karakter durağa varınca kimliğiyle çalışır. |
 
 #### JourneyMapStop
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | name (required) | `string` |  | Şehrin adı. Ülke adı, sınır ve bayrak yazılmaz. |
-| city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Damgası çizilen şehir. Verilmezse durak düz pati izidir. |
+| city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Damgası çizilen şehir. Verilmezse durak düz amblem izidir. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -13948,9 +13948,9 @@ Group: Journey. Platforms: React, React Native. Audience: child. Sizes: lg, xl.
 
 - Şehirler arasından seçim yapılacaksa: use JourneyMap
 - Biten şehir gösterilecekse: use Stamp
-- Becerilerin ilerlemesi gösterilecekse: use PawProgress
+- Becerilerin ilerlemesi gösterilecekse: use SkillProgress
 
-Related: JourneyMap, Stamp, PawProgress, TofyStage
+Related: JourneyMap, Stamp, SkillProgress, CharacterStage
 
 ### Props
 
@@ -14049,7 +14049,7 @@ Group: Journey. Platforms: React, React Native. Audience: child, adult. Sizes: m
 ### When not to use
 
 - Tarih seçtirilecekse: use Calendar
-- Şehrin ilerlemesi gösterilecekse: use PawProgress
+- Şehrin ilerlemesi gösterilecekse: use SkillProgress
 - Toplanan ödül gösterilecekse: use InkCounter
 
 Related: DayDone, PassportPage, InkCounter, ReportBars
@@ -14257,11 +14257,11 @@ Group: Journey. Platforms: React, React Native. Audience: child, adult. Sizes: s
 
 ### When not to use
 
-- Şehrin becerileri gösterilecekse: use PawProgress
+- Şehrin becerileri gösterilecekse: use SkillProgress
 - Toplanan bir sayı gösterilecekse: use InkCounter
 - Dersin neresinde olunduğu gösterilecekse: use LessonProgress
 
-Related: PawProgress, InkCounter, Celebration, ReportCard
+Related: SkillProgress, InkCounter, Celebration, ReportCard
 
 ### Props
 
@@ -14339,7 +14339,7 @@ export default function Example({ stars = 3, onNext }: { stars?: 1 | 2 | 3 | 4; 
 }
 ```
 
-## TofyStage
+## CharacterStage
 
 The stage of Tofy: plays one of his motions once, in the right place.
 
@@ -14367,15 +14367,15 @@ Related: SpeechBubble, FeedbackBar, Celebration, HintButton
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| motion | `'correct' \| 'hello' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'think' \| 'found' \| 'stamp' \| 'jump' \| 'walk' \| 'rest' \| 'peek-in' \| 'not-yet' \| 'high-five' \| 'pass-by'` |  | On altı hareketten biri. Hangisinin nerede kullanıldığı hareket sayfasında yazar. Yalnızca `pose` verilirse gerekmez. |
-| pose | `'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign' \| 'istanbul' \| 'london' \| 'new-york' \| 'tokyo'` |  | Elinde pasaport, valiz ya da haritayla, ya da oturup beklerken. `motion` da verilirse önce hareket oynar, sonra Tofy bu pozda kalır. |
-| size | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 96, 160, 280 ya da 480 px. `xl` tam ekran içindir: saydam pay yer tutmaz, kısa ekranda küçülür. 96 px'ten küçük Tofy yoktur. |
+| motion | `'hello' \| 'peek-in' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'correct' \| 'not-yet' \| 'think' \| 'found' \| 'stamp' \| 'high-five' \| 'jump' \| 'walk' \| 'pass-by' \| 'rest'` |  | On altı hareketten biri. Hangisinin nerede kullanıldığı hareket sayfasında yazar. Yalnızca `pose` verilirse gerekmez. |
+| pose | `'istanbul' \| 'london' \| 'new-york' \| 'tokyo' \| 'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign'` |  | Elinde pasaport, valiz ya da haritayla, ya da oturup beklerken. `motion` da verilirse önce hareket oynar, sonra karakter bu pozda kalır. |
+| size | `'sm' \| 'md' \| 'lg' \| 'xl'` |  | 96, 160, 280 ya da 480 px. `xl` tam ekran içindir: saydam pay yer tutmaz, kısa ekranda küçülür. 96 px'ten küçük karakter yoktur. |
 | playKey | `string \| number` |  | Aynı hareketi yeniden oynatmak için değiştirilir. |
 | paused | `boolean` |  | Çocuk okurken `true`: duran kare görünür. |
-| delay | `number` | `0` | Hareketten önce arayüzün bitmesi beklenir, milisaniye. |
+| delay | `number` |  | Hareketten önce arayüzün bitmesi beklenir, milisaniye. |
 | alt | `string` |  | Duruşu anlatan bir cümle. Verilmezse hazır cümle okunur. Süsse boş dizgi verilir. |
-| interactive | `boolean` |  | Tofy'ye dokununca selam verir. Yalnızca soru ve şık olmayan ekranda. Ödülü ve sayacı yoktur. |
-| onEnd | `(motion: TofyMotion) => void` |  | Hareket bitince adıyla çalışır. |
+| interactive | `boolean` |  | Karaktere dokununca selam verir. Yalnızca soru ve şık olmayan ekranda. Ödülü ve sayacı yoktur. |
+| onEnd | `(motion: CharacterMotion) => void` |  | Hareket bitince adıyla çalışır. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -14421,14 +14421,14 @@ React:
 
 ```tsx
 import { useState } from 'react';
-import { Button, Heading, Stack, Surface, TofyStage } from '@tofygo/react';
+import { Button, Heading, Stack, Surface, CharacterStage } from '@tofygo/react';
 
 export default function Example() {
   const [greeted, setGreeted] = useState(false);
   return (
-    <Surface tone="dusk" paw="top-right" rounded>
+    <Surface tone="welcome" emblem="top-right" rounded>
       <Stack align="center" gap="sm">
-        <TofyStage motion="hello" onEnd={() => setGreeted(true)} />
+        <CharacterStage motion="hello" onEnd={() => setGreeted(true)} />
         <Heading level={2}>Hi! I’m Tofy.</Heading>
         <Button>{greeted ? 'Open it' : 'Hi, Tofy!'}</Button>
       </Stack>
@@ -14441,14 +14441,14 @@ React Native:
 
 ```tsx
 import { useState } from 'react';
-import { Button, Heading, Stack, Surface, TofyStage } from '@tofygo/react-native';
+import { Button, Heading, Stack, Surface, CharacterStage } from '@tofygo/react-native';
 
 export default function Example() {
   const [greeted, setGreeted] = useState(false);
   return (
-    <Surface tone="dusk" paw="top-right" rounded>
+    <Surface tone="welcome" emblem="top-right" rounded>
       <Stack align="center" gap="sm">
-        <TofyStage motion="hello" onEnd={() => setGreeted(true)} />
+        <CharacterStage motion="hello" onEnd={() => setGreeted(true)} />
         <Heading level={2}>Hi! I’m Tofy.</Heading>
         <Button>{greeted ? 'Open it' : 'Hi, Tofy!'}</Button>
       </Stack>
@@ -14476,14 +14476,14 @@ Group: Tofy. Platforms: React, React Native. Audience: child, adult. Sizes: md, 
 - Bir haber ya da uyarı verilecekse: use Banner
 - Sözü Tofy söylemiyorsa: use Text
 
-Related: TofyStage, HintButton, FeedbackBar
+Related: CharacterStage, HintButton, FeedbackBar
 
 ### Props
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | children (required) | `string` |  | En fazla iki cümle, cümle başına sekiz kelime. |
-| side | `'start' \| 'end' \| 'bottom'` | `'start'` | Tofy'nin durduğu taraf. Balon o yandan belirir. |
+| side | `'start' \| 'end' \| 'bottom'` | `'start'` | Karakterin durduğu taraf. Balon o yandan belirir. |
 | lang | `'en' \| 'tr'` |  | Cümlenin dili. Ekran okuyucu doğru sesle okur. |
 | size | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -14499,7 +14499,7 @@ Also takes: testID, className, id, ref, style.
 
 - Boylar: `md` en çok 280 px, `lg` en çok 360 px. Kısa sözde kutu yazı kadar kalır.
 - Tofy'nin yeri: `side` Tofy'nin durduğu yandır: solda, sağda ya da altta. Balon o yandan çıkar.
-- Aradaki boşluk: `TofyStage` karesinin yanlarında saydam pay vardır. `sm` Tofy yanında `Stack` boşluksuz yazılır, göze 16 px kalır.
+- Aradaki boşluk: `CharacterStage` karesinin yanlarında saydam pay vardır. `sm` Tofy yanında `Stack` boşluksuz yazılır, göze 16 px kalır.
 - Dar kap: Söz alt satıra iner. Tofy küçülmez, balon daralır.
 - Yetişkin ekranı: Yalnızca karşılama ve kurulumda kullanılır. Ayarlarda ve raporda kullanılmaz.
 - Uzun metin: Söz alt satıra iner ve balon uzar. Tofy en fazla iki kısa cümle söyler.
@@ -14525,13 +14525,13 @@ Also takes: testID, className, id, ref, style.
 React:
 
 ```tsx
-import { Button, SpeechBubble, Stack, TofyStage } from '@tofygo/react';
+import { Button, SpeechBubble, Stack, CharacterStage } from '@tofygo/react';
 
 export default function Example({ onStart }: { onStart?: () => void }) {
   return (
     <Stack gap="lg" align="stretch">
       <Stack direction="horizontal" gap="none" align="center">
-        <TofyStage motion="hello" size="sm" alt="" />
+        <CharacterStage motion="hello" size="sm" alt="" />
         <SpeechBubble size="lg">Ready for Istanbul?</SpeechBubble>
       </Stack>
       <Button onPress={onStart}>Continue</Button>
@@ -14543,13 +14543,13 @@ export default function Example({ onStart }: { onStart?: () => void }) {
 React Native:
 
 ```tsx
-import { Button, SpeechBubble, Stack, TofyStage } from '@tofygo/react-native';
+import { Button, SpeechBubble, Stack, CharacterStage } from '@tofygo/react-native';
 
 export default function Example({ onStart }: { onStart?: () => void }) {
   return (
     <Stack gap="lg" align="stretch">
       <Stack direction="horizontal" gap="none" align="center">
-        <TofyStage motion="hello" size="sm" alt="" />
+        <CharacterStage motion="hello" size="sm" alt="" />
         <SpeechBubble size="lg">Ready for Istanbul?</SpeechBubble>
       </Stack>
       <Button onPress={onStart}>Continue</Button>
@@ -14577,7 +14577,7 @@ Group: Tofy. Platforms: React, React Native. Audience: child. Sizes: full.
 - Gün bitince ya da mola önerilirken: use DayDone
 - Kazanılan damgalar gezilirken: use PassportPage
 
-Related: TofyStage, Stamp, TaskStars, InkCounter, DayDone
+Related: CharacterStage, Stamp, TaskStars, InkCounter, DayDone
 
 ### Props
 
@@ -14589,7 +14589,7 @@ Related: TofyStage, Stamp, TaskStars, InkCounter, DayDone
 | stars | `1 \| 2 \| 3 \| 4` |  | Görevin yıldızları. |
 | city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Basılan damga. `city` için zorunludur. |
 | ink | `number` |  | Kazanılan mürekkep damlası. |
-| taskNumber | `number` |  | Kaçıncı görev. Damga ile pati çak bununla dönüşümlü gelir. |
+| taskNumber | `number` |  | Kaçıncı görev. Damga ile amblem çak bununla dönüşümlü gelir. |
 | actionLabel | `string` |  | Butonun yazısı. Verilmezse "Continue". |
 
 Also takes: testID, className, id, ref, style.
@@ -14698,7 +14698,7 @@ Group: Tofy. Platforms: React, React Native. Audience: child, adult.
 - Bir seçim ya da onay isteniyorsa: use Sheet
 - Bir parça açılıp kapanıyorsa: use Collapsible
 
-Related: QuestionHeader, CityWindow, Celebration, TofyStage
+Related: QuestionHeader, CityWindow, Celebration, CharacterStage
 
 ### Props
 
@@ -14707,7 +14707,7 @@ Related: QuestionHeader, CityWindow, Celebration, TofyStage
 | screenKey (required) | `string` |  | Değişince geçiş oynar. |
 | children (required) | `ReactNode` |  | Şimdiki ekran. |
 | direction | `'forward' \| 'back'` |  | İleri mi, geri mi gidiliyor? |
-| kind | `'page' \| 'city'` |  | `city`: yeni şehre geçerken Tofy geçer, 2,4 saniye. |
+| kind | `'page' \| 'city'` |  | `city`: yeni şehre geçerken karakter geçer, 2,4 saniye. |
 | onEnd | `() => void` |  | Geçiş bitince çalışır. |
 
 Also takes: testID, className, id, ref, style.
@@ -14761,7 +14761,7 @@ export default function Example() {
   return (
     // Anahtar değişince sayfa kayar. Odak yeni başlığa kendiliğinden gider.
     <ScreenTransition screenKey={String(step)}>
-      <Surface tone="lilac" rounded>
+      <Surface tone="calm" rounded>
         <Stack gap="md">
           <Heading level={2}>{screens[step]}</Heading>
           <Button onPress={() => setStep((step + 1) % screens.length)}>Next</Button>
@@ -14785,7 +14785,7 @@ export default function Example() {
   return (
     // Anahtar değişince sayfa kayar. Odak yeni başlığa kendiliğinden gider.
     <ScreenTransition screenKey={String(step)}>
-      <Surface tone="lilac" rounded>
+      <Surface tone="calm" rounded>
         <Stack gap="md">
           <Heading level={2}>{screens[step]}</Heading>
           <Button onPress={() => setStep((step + 1) % screens.length)}>Next</Button>
@@ -14796,7 +14796,7 @@ export default function Example() {
 }
 ```
 
-## LoadingPaws
+## LoadingState
 
 Four fingers that fill in turn while a whole screen is on its way.
 
@@ -14869,7 +14869,7 @@ React:
 
 ```tsx
 import { useEffect, useState } from 'react';
-import { Button, Heading, LoadingPaws, Stack } from '@tofygo/react';
+import { Button, Heading, LoadingState, Stack } from '@tofygo/react';
 
 export default function Example() {
   const [city, setCity] = useState<string>();
@@ -14879,7 +14879,7 @@ export default function Example() {
     return () => clearTimeout(timer);
   }, [city]);
 
-  if (!city) return <LoadingPaws action={<Button variant="quiet">Go back</Button>} />;
+  if (!city) return <LoadingState action={<Button variant="quiet">Go back</Button>} />;
   return (
     <Stack gap="md" align="start">
       <Heading level={1}>{city}</Heading>
@@ -14893,7 +14893,7 @@ React Native:
 
 ```tsx
 import { useEffect, useState } from 'react';
-import { Button, Heading, LoadingPaws, Stack } from '@tofygo/react-native';
+import { Button, Heading, LoadingState, Stack } from '@tofygo/react-native';
 
 export default function Example() {
   const [city, setCity] = useState<string>();
@@ -14903,7 +14903,7 @@ export default function Example() {
     return () => clearTimeout(timer);
   }, [city]);
 
-  if (!city) return <LoadingPaws action={<Button variant="quiet">Go back</Button>} />;
+  if (!city) return <LoadingState action={<Button variant="quiet">Go back</Button>} />;
   return (
     <Stack gap="md" align="start">
       <Heading level={1}>{city}</Heading>
@@ -14930,9 +14930,9 @@ Group: States. Platforms: React, React Native. Audience: child, adult. Sizes: md
 
 - Ekran çalışıyor, yalnızca bağlantı zayıfsa: use Banner
 - İçerik henüz hiç yoksa: use EmptyState
-- Cevap hâlâ bekleniyorsa: use LoadingPaws
+- Cevap hâlâ bekleniyorsa: use LoadingState
 
-Related: EmptyState, LoadingPaws, Banner, Toast
+Related: EmptyState, LoadingState, Banner, Toast
 
 ### Props
 
@@ -15038,7 +15038,7 @@ Group: States. Platforms: React, React Native. Audience: child. Sizes: full.
 - Şehir bitip damga basılıyorsa: use Stamp
 - Henüz hiçbir şey yapılmadıysa: use EmptyState
 
-Related: Celebration, TofyStage, Surface, EmptyState
+Related: Celebration, CharacterStage, Surface, EmptyState
 
 ### Props
 
@@ -15048,7 +15048,7 @@ Related: Celebration, TofyStage, Surface, EmptyState
 | reason | `'day' \| 'break'` | `'day'` | `day`: günün işi bitti. `break`: mola önerisi. |
 | title | `string` |  | Verilmezse "That's all for today!" ya da "Time for a break." |
 | description | `string` |  | Başlığın altındaki cümle. |
-| actionLabel | `string` |  | Verilmezse "Bye, Tofy". |
+| actionLabel | `string` |  | Verilmezse "Bye, karakter". |
 
 Also takes: testID, className, id, ref, style.
 
@@ -15268,7 +15268,7 @@ Group: Reports. Platforms: React, React Native. Audience: adult. Sizes: md, lg.
 - Çocuğun gördüğü bir ekransa: use PassportPage
 - Satırlar sütun sütun okunuyorsa: use Table
 
-Related: ReportBars, PawProgress, ActivityRow, DescriptionList, Card
+Related: ReportBars, SkillProgress, ActivityRow, DescriptionList, Card
 
 ### Props
 
@@ -15277,7 +15277,7 @@ Related: ReportBars, PawProgress, ActivityRow, DescriptionList, Card
 | title (required) | `string` |  | Raporun adı. |
 | nextStep (required) | `string` |  | Yapılacak tek iş: "Next lesson: listening, 10 minutes." |
 | summary | `string` |  | Ne öğrenildiği, bir cümle. |
-| children | `ReactNode` |  | ReportBars, PawProgress ya da liste. |
+| children | `ReactNode` |  | ReportBars, SkillProgress ya da liste. |
 | action | `ReactNode` |  | O işi başlatan buton. |
 | loading | `boolean` |  | Veri beklenirken `true`. Yeri baştan ayrılır, sayfa zıplamaz. |
 | emptyText | `string` |  | Bilgi yokken görünen cümle. Verilirse `children` yerine yazılır. |
@@ -15395,11 +15395,11 @@ Group: Reports. Platforms: React, React Native. Audience: adult. Sizes: md, lg.
 
 ### When not to use
 
-- Çocuğun dört becerisi gösteriliyorsa: use PawProgress
+- Çocuğun dört becerisi gösteriliyorsa: use SkillProgress
 - Tek bir işin ne kadarı bittiği gösteriliyorsa: use ProgressBar
 - Sekizden çok satır varsa: use Table
 
-Related: ReportCard, PawProgress, ProgressBar, DescriptionList
+Related: ReportCard, SkillProgress, ProgressBar, DescriptionList
 
 ### Props
 
@@ -15408,7 +15408,7 @@ Related: ReportCard, PawProgress, ProgressBar, DescriptionList
 | caption (required) | `string` |  | Neyin sayısı: "Minutes this week". |
 | items (required) | `readonly { id: string; label: string; value: number; valueLabel?: string \| undefined }[]` |  | Çubuklar: kimlik, ad ve değer. |
 | max | `number` |  | Çubukların ölçeği. Verilmezse en büyük değer. |
-| marks | `'bar' \| 'paw'` | `'bar'` | Sayının çizimi. `paw`: her biri bir pati izi. Ölçek ondan büyükse ya da sayı kesirliyse yine çubuk çizilir. |
+| marks | `'bar' \| 'emblem'` | `'bar'` | Sayının çizimi. `emblem`: her biri bir amblem. Ölçek ondan büyükse ya da sayı kesirliyse yine çubuk çizilir. |
 | loading | `boolean` |  | Veri beklenirken `true`. Yeri baştan ayrılır, sayfa zıplamaz. |
 | emptyText | `string` |  | Veri yokken görünen cümle. |
 | size | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
@@ -15424,7 +15424,7 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Ölçek: En büyük sayı bütün yeri kaplar. `max` verilirse çubuklar ona göre uzar.
-- Pati izi: `marks="paw"` her işi bir izle gösterir, sayı son izin hemen yanındadır. Ölçek ondan büyükse ya da sayı kesirliyse satır yine çubukla çizilir.
+- Pati izi: `marks="emblem"` her işi bir izle gösterir, sayı son izin hemen yanındadır. Ölçek ondan büyükse ya da sayı kesirliyse satır yine çubukla çizilir.
 - Eşitlik: En büyük sayı iki satırda varsa ikisi de koyu olur.
 - Boş hâl: Satır yoksa “The bars start after the first lesson.” yazar. Sıfır olan satırda çubuk çizilmez, yalnızca 0 yazar.
 - Küçük değer: Sıfırdan büyük en küçük sayının çubuğu 8 px olur. Sıfırla karışmaz.
@@ -15516,7 +15516,7 @@ Related: ListItem, ActivityRow, Avatar, ReportCard
 | --- | --- | --- | --- |
 | name (required) | `string` |  | Ebeveynin ya da öğretmenin yazdığı ad. |
 | activity (required) | `string` |  | Son yapılan iş: "Finished London, yesterday". |
-| avatar | `Pick<AvatarProps, 'ink' \| 'city' \| 'item'>` |  | Çocuğun pasaport resmi: mürekkep, şehir ya da eşya. Fotoğraf kullanılmaz. |
+| avatar | `Pick<AvatarProps, 'color' \| 'city' \| 'item'>` |  | Çocuğun küçük resmi: renk, şehir ya da eşya. Fotoğraf kullanılmaz. |
 | onPress | `() => void` |  | Verilirse satır buton olur. |
 | href | `string` |  | Yalnızca web: satır bağlantı olur. |
 | selected | `boolean` |  | Seçili mi? |
@@ -15750,7 +15750,7 @@ export default function Example({ onOpen }: { onOpen?: (id: string) => void }) {
 - `useMemoryGame(options: MemoryGameOptions)`: Hafıza oyununu yürütür.
 - `useMessages(texts: Texts<Group>)`: Hazır metinler, sağlayıcının dilinde: `useMessages(commonTexts).close`.
 - `usePagination(options: PaginationOptions)`: Sayfalar arasında gezinme.
-- `usePawProgress(options: { skills: PawSkillSet; cityId?: string | number | undefined })`: Şehrin dört parmağı.
+- `useSkillProgress(options: { skills: SkillSet; cityId?: string | number | undefined })`: Şehrin dört parçası.
 - `useReorder(options: ReorderOptions)`: Sıralamayı yürütür.
 - `useSelection(options: SelectionOptions = {})`: Tekli ya da çoklu seçim, kontrollü ya da kontrolsüz.
 - `useSpeaking(gate: SoundGate = soundGate)`: Şu an kelime çalıyor mu ya da çocuk konuşuyor mu?
@@ -15926,23 +15926,23 @@ Parmak arası 110 ms, harf arası 40 ms, çubuk arası 60 ms.
 web.css:
 
 ```css
-.toes {
+.segments {
   display: flex;
   gap: var(--tg-space-xs);
 }
 
-.toe {
+.segment {
   inline-size: var(--tg-size-icon-md);
   aspect-ratio: 3 / 4;
   border-radius: 50%;
   background-color: var(--tg-fill-progress-full);
-  animation: toe-land var(--tg-motion-place) both;
+  animation: segment-land var(--tg-motion-place) both;
 
   /* Her parmak bir öncekinden biraz sonra basar. */
-  animation-delay: calc(var(--toe) * var(--tg-delay-toe));
+  animation-delay: calc(var(--segment) * var(--tg-delay-segment));
 }
 
-@keyframes toe-land {
+@keyframes segment-land {
   from {
     opacity: 0;
     transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted));
@@ -15958,9 +15958,9 @@ import './web.css';
 
 export default function Toes() {
   return (
-    <div className="toes">
-      {[0, 1, 2, 3].map((toe) => (
-        <span key={toe} className="toe" style={{ '--toe': toe } as CSSProperties} />
+    <div className="segments">
+      {[0, 1, 2, 3].map((segment) => (
+        <span key={segment} className="segment" style={{ '--segment': segment } as CSSProperties} />
       ))}
     </div>
   );
@@ -15983,12 +15983,12 @@ export default function Toes() {
 
   return (
     <View style={{ flexDirection: 'row', gap: t.space.xs }}>
-      {[0, 1, 2, 3].map((toe) => {
+      {[0, 1, 2, 3].map((segment) => {
         // Her parmak bir öncekinden biraz sonra basar.
-        const delay = toe * t.delay.toe;
+        const delay = segment * t.delay.segment;
         return (
           <Animated.View
-            key={toe}
+            key={segment}
             style={[
               { width: t.size.icon.md, aspectRatio: 3 / 4, borderRadius: t.radius.full, backgroundColor: t.fill.progress.full },
               animate([land, t.motion.place, { delay }], [fade, t.motion.fade, { delay }]),
@@ -16291,7 +16291,7 @@ web.css:
 .stamp__ring {
   inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
   aspect-ratio: 1;
-  border: var(--tg-line-width-focus) solid var(--tg-tone-paper-paw);
+  border: var(--tg-line-width-focus) solid var(--tg-tone-record-emblem);
   border-radius: 50%;
 
   /* Bastıktan sonra mürekkep halkası açılır ve söner: iz bırakır. */
@@ -16377,7 +16377,7 @@ export default function StampPress() {
       <Animated.View
         style={[
           // token-dışı: örnek damganın ölçüsü
-          { position: 'absolute', width: 128, height: 128, borderRadius: t.radius.full, borderWidth: t.lineWidth.focus, borderColor: t.tone.paper.paw },
+          { position: 'absolute', width: 128, height: 128, borderRadius: t.radius.full, borderWidth: t.lineWidth.focus, borderColor: t.tone.record.emblem },
           animate([ring, t.motion.stampRing]),
         ]}
       />
@@ -16538,22 +16538,22 @@ export default function MyScene() {
 
 # Tofy motions
 
-- hello: Tofy smiles and waves. 2200 ms, plays once, sound tofy-hello. Where: Karşılama ekranında ve uygulama açılırken. Not: Her ekran açılışında yinelenmez.
+- hello: Tofy smiles and waves. 2200 ms, plays once, sound character-hello. Where: Karşılama ekranında ve uygulama açılırken. Not: Her ekran açılışında yinelenmez.
 - peek-in: Tofy peeks over the edge. 2000 ms, plays once. Where: Kartın, hikâyenin ya da boş ekranın kenarında. Not: Cevap verilmeden önce soru ve şıkların yanında.
-- breathe: Tofy stands and smiles. 4000 ms, loops. Where: TofyStage içinde, iki hareketin arasında. Not: Okunan ekranda 4 saniyeden uzun sürmez.
+- breathe: Tofy stands and smiles. 4000 ms, loops. Where: CharacterStage içinde, iki hareketin arasında. Not: Okunan ekranda 4 saniyeden uzun sürmez.
 - listen: Tofy holds a paw to one ear. 2400 ms, loops. Where: Ses çalarken, ekranda soru ve şık yokken. Not: Cevap verilmeden önce soru ve şıkların yanında.
 - speak: Tofy is talking, paws open. 2400 ms, loops. Where: Kayıtlı bir İngilizce cümle çalarken. Not: Sessiz ekranda ya da soru ve şık görünürken.
 - point: Tofy points to one side. 1900 ms, plays once. Where: Sıradaki adımı ya da ilk kez görülen butonu gösterirken. Not: Soru ve şık görünürken: cevabı gösterdiği sanılır.
-- correct: Tofy smiles with joy. 900 ms, plays once, sound tofy-correct. Where: Yalnızca FeedbackBar içinde, doğru cevaptan sonra. Not: Görev ya da şehir bitince. Orada damga, pati çakma ve zıplama var.
-- not-yet: Tofy holds out a paw, smiling. 1500 ms, plays once, sound tofy-not-yet. Where: Yalnızca FeedbackBar içinde, “henüz değil” cevabından sonra. Not: Hata mesajında ve silme uyarısında.
-- think: Tofy thinks, paw on the chin. 3200 ms, loops, sound tofy-think. Where: HintButton içinde, ipucu açılırken. Not: Yükleme ekranında.
-- found: Tofy looks surprised and happy. 1500 ms, plays once, sound tofy-found. Where: Yalnızca Hidden Objects oyununda, nesne bulununca. Not: Sıradan bir doğru cevapta.
+- correct: Tofy smiles with joy. 900 ms, plays once, sound character-correct. Where: Yalnızca FeedbackBar içinde, doğru cevaptan sonra. Not: Görev ya da şehir bitince. Orada damga, pati çakma ve zıplama var.
+- not-yet: Tofy holds out a paw, smiling. 1500 ms, plays once, sound character-not-yet. Where: Yalnızca FeedbackBar içinde, “henüz değil” cevabından sonra. Not: Hata mesajında ve silme uyarısında.
+- think: Tofy thinks, paw on the chin. 3200 ms, loops, sound character-think. Where: HintButton içinde, ipucu açılırken. Not: Yükleme ekranında.
+- found: Tofy looks surprised and happy. 1500 ms, plays once, sound character-found. Where: Yalnızca Hidden Objects oyununda, nesne bulununca. Not: Sıradan bir doğru cevapta.
 - stamp: Tofy presses a yellow paw print. 1900 ms, plays once, sound stamp. Where: Celebration içinde, görev bitince. Pati çakmayla dönüşümlü. Not: Her soruda.
-- high-five: Tofy holds up a paw to high-five. 1900 ms, plays once, sound tofy-high-five. Where: Celebration içinde, görev bitince. Damgayla dönüşümlü. Not: Her soruda.
-- jump: Tofy jumps with both paws up. 2200 ms, plays once, sound tofy-jump. Where: Yalnızca şehir bitince. Not: Görev ya da soru bitince.
-- walk: Tofy is walking. 960 ms, loops, sound tofy-walk. Where: JourneyMap üstünde, yeni şehre yürürken. Not: Yüklemede. Orada dolan pati var.
-- pass-by: Tofy walks past, leaving paw prints. 2400 ms, plays once, sound tofy-walk. Where: 480 px’ten dar ekranda, yeni şehre geçerken. Not: Sıradan ekran geçişinde.
-- rest: Tofy sits and rests, eyes closed. 4000 ms, loops, sound tofy-rest. Where: DayDone ekranında: gün sonu ve 20 dakikalık mola. Not: Çocuk çıkarken. Tofy geri çağırmaz.
+- high-five: Tofy holds up a paw to high-five. 1900 ms, plays once, sound character-high-five. Where: Celebration içinde, görev bitince. Damgayla dönüşümlü. Not: Her soruda.
+- jump: Tofy jumps with both paws up. 2200 ms, plays once, sound character-jump. Where: Yalnızca şehir bitince. Not: Görev ya da soru bitince.
+- walk: Tofy is walking. 960 ms, loops, sound character-walk. Where: JourneyMap üstünde, yeni şehre yürürken. Not: Yüklemede. Orada dolan pati var.
+- pass-by: Tofy walks past, leaving paw prints. 2400 ms, plays once, sound character-walk. Where: 480 px’ten dar ekranda, yeni şehre geçerken. Not: Sıradan ekran geçişinde.
+- rest: Tofy sits and rests, eyes closed. 4000 ms, loops, sound character-rest. Where: DayDone ekranında: gün sonu ve 20 dakikalık mola. Not: Çocuk çıkarken. Tofy geri çağırmaz.
 
 # Example screens
 
@@ -16603,7 +16603,7 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
   };
 
   return (
-    <SafeAreaScreen paw="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
+    <SafeAreaScreen emblem="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
       <LessonProgress value={progress.done + (flow.isFinished ? 1 : 0)} total={progress.total} onClose={onClose} />
       <Stack gap="md" grow>
         <QuestionHeader audio={talk}>{title}</QuestionHeader>
@@ -16670,7 +16670,7 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
                 Tasks finished
               </Heading>
               <Text>{week.summary}</Text>
-              <ReportBars marks="paw" caption="Tasks by skill" items={week.skills} />
+              <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />
             </Stack>
           </Card>
           <Card size="lg">
@@ -16698,7 +16698,7 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
         </Stack>
         {/* Rapor tek işle biter. Raporda Tofy durmaz (karar 0011); kartı çizimler ve iz taşır. */}
         <Stack grow>
-          <Surface tone="sun" paw="bottom-right" padding="md" rounded>
+          <Surface tone="notice" emblem="bottom-right" padding="md" rounded>
             <Stack gap="md">
               <Stack gap="xs">
                 <Heading level={2} size="title">
@@ -16734,7 +16734,7 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
 
 Çocuğun üç sayfası: bugünkü şehir, pasaport ve yolculuk.
 
-Uses: Heading, Text, Stack, Card, SafeAreaScreen, Logo, Button, NavigationBar, PageHeader, SideNavigation, LearningImage, PawProgress, PassportPage, JourneyMap, CityWindow, VisitedDays, TofyStage.
+Uses: Heading, Text, Stack, Card, SafeAreaScreen, Logo, Button, NavigationBar, PageHeader, SideNavigation, LearningImage, SkillProgress, PassportPage, JourneyMap, CityWindow, VisitedDays, CharacterStage.
 
 - Damgalar önce gelir: Telefonda dört damga ve “Open Tokyo” butonu ilk ekrana sığar. Gelinen günler altta durur, çocuk ne yapacağını aramaz.
 - Kazanılan silinmez: Damga, gün ve yol geri alınmaz. Boş yer “eksik” diye adlandırılmaz, sıradaki şehirdir.
@@ -16746,7 +16746,7 @@ Uses: Heading, Text, Stack, Card, SafeAreaScreen, Logo, Button, NavigationBar, P
 ```tsx
 import { useState, type ReactNode } from 'react';
 import { HomeIcon, MyJourneyIcon, PassportIcon } from '@tofygo/icons';
-import { Button, Card, CityWindow, Heading, JourneyMap, LearningImage, Logo, NavigationBar, PageHeader, PassportPage, PawProgress, SafeAreaScreen, SideNavigation, Stack, Text, TofyStage, useAtLeast, VisitedDays, type CityName, type DayString, type PawSkill } from '@tofygo/react';
+import { Button, Card, CityWindow, Heading, JourneyMap, LearningImage, Logo, NavigationBar, PageHeader, PassportPage, SkillProgress, SafeAreaScreen, SideNavigation, Stack, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type Skill } from '@tofygo/react';
 
 const pages = [
   { id: 'today', label: 'Today', icon: HomeIcon },
@@ -16763,7 +16763,7 @@ export interface PassportProps {
   view: string;
   /** Bu şehirde biten beceriler ve sıradaki. */
   skills: { reading?: boolean; listening?: boolean; speaking?: boolean; writing?: boolean };
-  next: { skill: PawSkill; title: string; action: string };
+  next: { skill: Skill; title: string; action: string };
   /** Son girişten sonra kazanılan damga. Pasaport ilk açılınca gözün önünde basılır. */
   newStamp?: CityName;
   days: DayString[];
@@ -16802,7 +16802,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
               title={next.title}
               art={
                 <Stack grow align="center" justify="center">
-                  <PawProgress size="xl" skills={skills} current={next.skill} city={city.name} showLabels />
+                  <SkillProgress size="xl" skills={skills} current={next.skill} city={city.name} showLabels />
                 </Stack>
               }
               action={
@@ -16819,7 +16819,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
               note={
                 hasWindow ? (
                   <Stack direction="horizontal" align="center" gap="sm">
-                    <PawProgress skills={skills} current={next.skill} />
+                    <SkillProgress skills={skills} current={next.skill} />
                     <Text size="question">{next.title}</Text>
                   </Stack>
                 ) : (
@@ -16827,8 +16827,8 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
                     <Stack gap="xs">
                       <Text size="question">{next.title}</Text>
                       <Stack direction="horizontal" align="center" justify="between" gap="xs">
-                        <PawProgress size="lg" skills={skills} current={next.skill} />
-                        <TofyStage motion="breathe" size="md" alt="" />
+                        <SkillProgress size="lg" skills={skills} current={next.skill} />
+                        <CharacterStage motion="breathe" size="md" alt="" />
                       </Stack>
                     </Stack>
                   </Card>
@@ -16844,7 +16844,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
         </SafeAreaScreen>
       )}
       {page === 'passport' && (
-        <SafeAreaScreen key="passport" tone="paper" width="wide" {...screen}>
+        <SafeAreaScreen key="passport" tone="record" width="wide" {...screen}>
           <PageHeader size={wide ? 'lg' : 'md'} title="My passport" />
           <PassportPage
             title="First trip"
@@ -16863,7 +16863,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
         </SafeAreaScreen>
       )}
       {page === 'journey' && (
-        <SafeAreaScreen key="journey" tone="passport" width="wide" {...screen}>
+        <SafeAreaScreen key="journey" tone="brand" width="wide" {...screen}>
           <PageHeader size={wide ? 'lg' : 'md'} title="My journey" />
           <JourneyMap label="My journey" stops={stops.map(({ id, name }) => ({ id, name, city: id }))} current={stop} reached={current} onPressStop={setStop} />
         </SafeAreaScreen>
@@ -16970,7 +16970,7 @@ export function Question({ questions, city, onClose }: QuestionProps) {
   };
 
   return (
-    <SafeAreaScreen paw="bottom-right" city={tall && !hinting ? city : undefined} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
+    <SafeAreaScreen emblem="bottom-right" city={tall && !hinting ? city : undefined} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
       <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} onClose={onClose} />
       <ScreenTransition screenKey={question.id}>
         <Stack gap="md" grow>
@@ -17108,7 +17108,7 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
               >
                 <ReportBars caption="Children" items={questionTypes} />
               </ReportCard>
-              <Surface tone="mint" paw="bottom-right" padding="lg" rounded>
+              <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
                 <Stack gap="xs">
                   <Text strong>Good news</Text>
                   <Heading level={2} size="title">
@@ -17154,7 +17154,7 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
 
 Uygulamanın ilk iki dakikası: Tofy pasaportu verir, çocuk bir şehir seçer ve ilk damgasını basar.
 
-Uses: Heading, Text, Stack, Card, Grid, SafeAreaScreen, Button, Stamp, TofyStage, ScreenTransition.
+Uses: Heading, Text, Stack, Card, Grid, SafeAreaScreen, Button, Stamp, CharacterStage, ScreenTransition.
 
 - Önce kazanç: İlk dakikada pasaportta bir damga vardır. Çocuktan ad, okul ya da hesap istenmez.
 - Adımda tek iş: Her adımda bir cümle ve bir ana buton bulunur. Çocuk iki saniyede ne yapacağını görür.
@@ -17164,7 +17164,7 @@ Uses: Heading, Text, Stack, Card, Grid, SafeAreaScreen, Button, Stamp, TofyStage
 
 ```tsx
 import { useState, type ReactNode } from 'react';
-import { Button, Card, Grid, Heading, SafeAreaScreen, ScreenTransition, Stack, Stamp, Text, TofyStage, useAtLeast, type ButtonProps, type CityName } from '@tofygo/react';
+import { Button, Card, Grid, Heading, SafeAreaScreen, ScreenTransition, Stack, Stamp, Text, CharacterStage, hasCharacter, useAtLeast, type ButtonProps, type CityName } from '@tofygo/react';
 
 const cities = [
   { id: 'istanbul', name: 'Istanbul' },
@@ -17190,13 +17190,13 @@ export function Welcome({ onDone }: WelcomeProps) {
   return (
     <ScreenTransition screenKey={step}>
       {step === 'hello' && (
-        <Scene tone="dusk" title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
+        <Scene tone="welcome" title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
           {/* Önce el sallar, sonra pasaportu uzatır. Söz ikisinde de doğrudur: pasaport henüz görünmüyorken “This is” denmez. */}
-          <TofyStage motion="hello" pose="passport" size="xl" />
+          <CharacterStage motion="hello" pose="passport" size="xl" />
         </Scene>
       )}
       {step === 'where' && (
-        <SafeAreaScreen paw="bottom-right" scroll>
+        <SafeAreaScreen emblem="bottom-right" scroll>
           <Stack grow justify={wide ? 'center' : 'start'} gap="lg">
             <Heading level={1} size="display">
               Where first?
@@ -17225,13 +17225,13 @@ export function Welcome({ onDone }: WelcomeProps) {
       )}
       {step === 'stamp' && (
         <Scene
-          tone="night"
+          tone="finale"
           title={stamped ? `${city.name} is in your passport.` : 'Press your first stamp!'}
           action={stamped ? { children: 'Open passport', onPress: () => onDone(city.id) } : { children: 'Press', variant: 'accent', onPress: () => setStamped(true) }}
         >
           <Stamp city={city.id} size={tall ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
           {/* Damga oturur, Tofy zıplar, sonra şehrin eşyasıyla durur: simit, şemsiye, top, öğle yemeği. */}
-          <TofyStage motion={stamped ? 'jump' : 'breathe'} pose={stamped ? city.id : undefined} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
+          <CharacterStage motion={stamped ? 'jump' : 'breathe'} pose={stamped ? city.id : undefined} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
         </Scene>
       )}
     </ScreenTransition>
@@ -17239,7 +17239,7 @@ export function Welcome({ onDone }: WelcomeProps) {
 }
 
 /** Tek renk ekran: söz üstte, Tofy dev pati izinin üstünde, tek buton altta. Geniş ekranda söz ile buton solda durur, yatay telefonda çizimler yan yana gelir. */
-function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'; title: string; text?: string; action: ButtonProps; children: ReactNode }) {
+function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'finale'; title: string; text?: string; action: ButtonProps; children: ReactNode }) {
   const wide = useAtLeast('lg');
   const tall = useAtLeast('md', 'height');
   const words = (
@@ -17251,7 +17251,8 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
     </Stack>
   );
   return (
-    <SafeAreaScreen tone={tone} paw="bottom-right" width="wide" scroll>
+    // Maskotu olmayan markada sahneyi şehir penceresi doldurur.
+    <SafeAreaScreen tone={tone} emblem="bottom-right" city={hasCharacter ? undefined : 'istanbul'} width="wide" scroll>
       {wide ? (
         <Stack direction="horizontal" align="center" gap="xl" padding={tall ? 'xl' : 'none'} grow>
           <Stack align="start" gap="lg" grow>
@@ -17281,23 +17282,23 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - border.control: light #8066b4, dark #9c86cc, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-control), native t.border.control. Şık, giriş alanı, sessiz buton
 - border.control-hover: light #7345c4, dark #b596e9, light-high #3a2462, dark-high #e3ddfc. CSS var(--tg-border-control-hover), native t.border.controlHover. Fare kontrolün üstündeyken
 - border.correct: light #2f6b3b, dark #57b269, light-high #1d502e, dark-high #c8f0d0. CSS var(--tg-border-correct), native t.border.correct. Doğru şık ve onaylanan alan
-- border.critical: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-border-critical), native t.border.critical. Silme etiketi
+- border.danger: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-border-danger), native t.border.danger. Silme etiketi
 - border.disabled: light #d7cbf7, dark #5b4386, light-high #8066b4, dark-high #9c86cc. CSS var(--tg-border-disabled), native t.border.disabled. Kapalı kontrol
 - border.divider: light #d7cbf7, dark #5b4386, light-high #8066b4, dark-high #9c86cc. CSS var(--tg-border-divider), native t.border.divider. Yalnızca süs çizgisi
-- border.empty-stamp: light #8066b4, dark #9c86cc, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-empty-stamp), native t.border.emptyStamp. Boş damga yerinin kesik çizgisi
 - border.focus: light #3a2462, dark #ffd966, light-high #3a2462, dark-high #ffd966. CSS var(--tg-border-focus), native t.border.focus. Odak halkası, 4 px
 - border.info: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-border-info), native t.border.info. Bilgi kutusu. Uygulamanın kendi parçası için
 - border.not-yet: light #765e04, dark #ffd966, light-high #594112, dark-high #ffd966. CSS var(--tg-border-not-yet), native t.border.notYet. Henüz doğru olmayan şık, düzeltilecek alan
 - border.overlay: light #8066b4, dark #9c86cc, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-overlay), native t.border.overlay. Açılır katmanın kenarı
+- border.placeholder: light #8066b4, dark #9c86cc, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-border-placeholder), native t.border.placeholder. Boş damga yerinin kesik çizgisi
 - border.selected: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-border-selected), native t.border.selected. Seçili olan
-- breakpoint.lg: 840 px. CSS @container (min-width: tg(breakpoint.lg)), native t.breakpoint.lg. Tablet ve pencere
-- breakpoint.md: 600 px. CSS @container (min-width: tg(breakpoint.md)), native t.breakpoint.md. Küçük tablet
-- breakpoint.sm: 480 px. CSS @container (min-width: tg(breakpoint.sm)), native t.breakpoint.sm. Büyük telefon, yatay telefon
-- breakpoint.xl: 1280 px. CSS @container (min-width: tg(breakpoint.xl)), native t.breakpoint.xl. Masaüstü
+- breakpoint.lg: 840 px. CSS @container (min-width: token(breakpoint.lg)), native t.breakpoint.lg. Tablet ve pencere
+- breakpoint.md: 600 px. CSS @container (min-width: token(breakpoint.md)), native t.breakpoint.md. Küçük tablet
+- breakpoint.sm: 480 px. CSS @container (min-width: token(breakpoint.sm)), native t.breakpoint.sm. Büyük telefon, yatay telefon
+- breakpoint.xl: 1280 px. CSS @container (min-width: token(breakpoint.xl)), native t.breakpoint.xl. Masaüstü
 - budget.city-done: 2800 ms. CSS var(--tg-budget-city-done), native t.budget.cityDone. Şehir bitti kutlaması
 - budget.correct: 900 ms. CSS var(--tg-budget-correct), native t.budget.correct. Doğru cevap
 - budget.icon: 420 ms. CSS var(--tg-budget-icon), native t.budget.icon. Bir ikonun kendi hareketi
-- budget.not-yet: 1500 ms. CSS var(--tg-budget-not-yet), native t.budget.notYet. "Henüz değil": ok döner, Tofy düşünür
+- budget.not-yet: 1500 ms. CSS var(--tg-budget-not-yet), native t.budget.notYet. "Henüz değil": ok döner, karakter düşünür
 - budget.press: 100 ms. CSS var(--tg-budget-press), native t.budget.press. Basış: dokununca hemen görülür
 - budget.screen: 280 ms. CSS var(--tg-budget-screen), native t.budget.screen. Ekran değişimi
 - budget.task-done: 1900 ms. CSS var(--tg-budget-task-done), native t.budget.taskDone. Görev bitti kutlaması
@@ -17308,18 +17309,18 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - default-size.row: child lg, adult md. not in CSS, native t.defaultSize.row. `size` verilmeyen liste satırı
 - delay.answer: 100 ms. CSS var(--tg-delay-answer), native t.delay.answer. Şıkkın rengi gelir, işaret ve çubuk ondan sonra başlar
 - delay.bar: 60 ms. CSS var(--tg-delay-bar), native t.delay.bar. Raporda iki çubuk arası
-- delay.breath: 400 ms. CSS var(--tg-delay-breath), native t.delay.breath. Tofy’nin iki hareketi arası
+- delay.breath: 400 ms. CSS var(--tg-delay-breath), native t.delay.breath. karakterin iki hareketi arası
 - delay.ink: 600 ms. CSS var(--tg-delay-ink), native t.delay.ink. Arka arkaya gelen damlalar tek sayımda toplanır
 - delay.letter: 40 ms. CSS var(--tg-delay-letter), native t.delay.letter. Biten kelimede iki harf arası
-- delay.loading-toe: 480 ms. CSS var(--tg-delay-loading-toe), native t.delay.loadingToe. Beklemede parmak başına
+- delay.loading-segment: 480 ms. CSS var(--tg-delay-loading-segment), native t.delay.loadingSegment. Beklemede parça başına
 - delay.long: 8000 ms. CSS var(--tg-delay-long), native t.delay.long. Uzun beklemede ne yapılabileceği söylenir
 - delay.memory: 1200 ms. CSS var(--tg-delay-memory), native t.delay.memory. Eşleşmeyen iki kart bu kadar açık kalır
-- delay.pair: 80 ms. CSS var(--tg-delay-pair), native t.delay.pair. Eşleşen iki kart arası: iki pati arka arkaya basar
+- delay.pair: 80 ms. CSS var(--tg-delay-pair), native t.delay.pair. Eşleşen iki kart arası: iki amblem arka arkaya basar
+- delay.segment: 110 ms. CSS var(--tg-delay-segment), native t.delay.segment. İki parça arası
 - delay.spinner: 1000 ms. CSS var(--tg-delay-spinner), native t.delay.spinner. İlk saniyede bekleme göstergesi çıkmaz
 - delay.step: 170 ms. CSS var(--tg-delay-step), native t.delay.step. Haritada iki adım arası
 - delay.toast: 6000 ms. CSS var(--tg-delay-toast), native t.delay.toast. Haberin ekranda kaldığı süre
 - delay.toast-action: 10000 ms. CSS var(--tg-delay-toast-action), native t.delay.toastAction. Butonu olan haberin ekranda kaldığı süre
-- delay.toe: 110 ms. CSS var(--tg-delay-toe), native t.delay.toe. İki parmak arası
 - delay.tooltip: 500 ms. CSS var(--tg-delay-tooltip), native t.delay.tooltip. Fare durduktan sonra açıklamanın açılması
 - delay.typeahead: 1000 ms. CSS var(--tg-delay-typeahead), native t.delay.typeahead. Listede yazarak aramada harfler bu süre içinde birleşir
 - delay.video-controls: 3000 ms. CSS var(--tg-delay-video-controls), native t.delay.videoControls. Oynayan videonun kontrolleri dokunulmazsa çekilir
@@ -17327,14 +17328,14 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - ease.lift: 0.3, 0, 0.2, 1. CSS var(--tg-ease-lift), native t.ease.lift. Ağır kalkar
 - ease.press: 0.6, 0, 1, 0.6. CSS var(--tg-ease-press), native t.ease.press. Hızlı basar
 - ease.settle: 0.2, 1.4, 0.4, 1. CSS var(--tg-ease-settle), native t.ease.settle. Yerine oturur
-- fill.accent.default: #ffd966. CSS var(--tg-fill-accent-default), native t.fill.accent.default. Vurgu butonu: yalnızca Passport ve Night Train yüzeyde
+- fill.accent.default: #ffd966. CSS var(--tg-fill-accent-default), native t.fill.accent.default. Vurgu butonu: yalnızca marka ve kapanış yüzeyinde
 - fill.accent.pressed: #f5c94a. CSS var(--tg-fill-accent-pressed), native t.fill.accent.pressed. Basılı vurgu butonu
 - fill.correct.default: light #57b269, dark #57b269, light-high #c8f0d0, dark-high #c8f0d0. CSS var(--tg-fill-correct-default), native t.fill.correct.default. Doğru cevap ve onay
 - fill.correct.strong: light #2f6b3b, dark #c8f0d0, light-high #1d502e, dark-high #c8f0d0. CSS var(--tg-fill-correct-strong), native t.fill.correct.strong. Doğru işaretlenen kutu ve yuvarlak
-- fill.correct.subtle: #c8f0d0. CSS var(--tg-fill-correct-subtle), native t.fill.correct.subtle. Doğru şıkkın zemini. Her temada açıktır, yazısı Night Train
-- fill.critical.default: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-fill-critical-default), native t.fill.critical.default. Silme. Yalnızca adult, çöp kutusu ikonu ve fiille
-- fill.critical.pressed: light #241640, dark #d7cbf7, light-high #241640, dark-high #d7cbf7. CSS var(--tg-fill-critical-pressed), native t.fill.critical.pressed. Basılı silme butonu
-- fill.critical.subtle: light #efe8fb, dark #4a3175, light-high #efe8fb, dark-high #4a3175. CSS var(--tg-fill-critical-subtle), native t.fill.critical.subtle. Silme etiketinin sakin zemini
+- fill.correct.subtle: #c8f0d0. CSS var(--tg-fill-correct-subtle), native t.fill.correct.subtle. Doğru şıkkın zemini. Her temada açıktır, yazısı koyu metin
+- fill.danger.default: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-fill-danger-default), native t.fill.danger.default. Silme. Yalnızca adult, çöp kutusu ikonu ve fiille
+- fill.danger.pressed: light #241640, dark #d7cbf7, light-high #241640, dark-high #d7cbf7. CSS var(--tg-fill-danger-pressed), native t.fill.danger.pressed. Basılı silme butonu
+- fill.danger.subtle: light #efe8fb, dark #4a3175, light-high #efe8fb, dark-high #4a3175. CSS var(--tg-fill-danger-subtle), native t.fill.danger.subtle. Silme etiketinin sakin zemini
 - fill.disabled: light #efe8fb, dark #3a2462, light-high #efe8fb, dark-high #3a2462. CSS var(--tg-fill-disabled), native t.fill.disabled. Pasif kontrol
 - fill.info.default: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-fill-info-default), native t.fill.info.default. Bilgi etiketi
 - fill.info.subtle: light #e3ddfc, dark #4a3175, light-high #e3ddfc, dark-high #4a3175. CSS var(--tg-fill-info-subtle), native t.fill.info.subtle. Bilgi ikonunun yuvarlağı ve sakin etiket
@@ -17346,17 +17347,17 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - fill.neutral.strong: light #5f5180, dark #d7cbf7, light-high #4a3175, dark-high #e3ddfc. CSS var(--tg-fill-neutral-strong), native t.fill.neutral.strong. Koyu nötr etiket
 - fill.not-yet.default: #ffd966. CSS var(--tg-fill-not-yet-default), native t.fill.notYet.default. Henüz değil. Ekranda en fazla bir alan
 - fill.not-yet.strong: light #765e04, dark #ffecb3, light-high #594112, dark-high #ffecb3. CSS var(--tg-fill-not-yet-strong), native t.fill.notYet.strong. "Henüz değil" için koyu dolgu. Uygulamanın kendi parçası için
-- fill.not-yet.subtle: #ffecb3. CSS var(--tg-fill-not-yet-subtle), native t.fill.notYet.subtle. Henüz değil şıkkının zemini. Her temada açıktır, yazısı Night Train
+- fill.not-yet.subtle: #ffecb3. CSS var(--tg-fill-not-yet-subtle), native t.fill.notYet.subtle. Henüz değil şıkkının zemini. Her temada açıktır, yazısı koyu metin
 - fill.primary.default: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-fill-primary-default), native t.fill.primary.default. Ana buton. Ekranda bir tane
 - fill.primary.pressed: light #7345c4, dark #a98ae0, light-high #4a3175, dark-high #e3ddfc. CSS var(--tg-fill-primary-pressed), native t.fill.primary.pressed. Basılan ana buton: bir ton koyu
 - fill.primary.strong: light #633da4, dark #d7cbf7, light-high #3a2462, dark-high #e3ddfc. CSS var(--tg-fill-primary-strong), native t.fill.primary.strong. En koyu ana dolgu. Uygulamanın kendi parçası için
 - fill.primary.subtle: light #e3ddfc, dark #4a3175, light-high #e3ddfc, dark-high #4a3175. CSS var(--tg-fill-primary-subtle), native t.fill.primary.subtle. Gezinmede bulunulan yerin yastığı ve sakin etiket
-- fill.primary.subtlest: light #efe8fb, dark #3a2462, light-high #efe8fb, dark-high #3a2462. CSS var(--tg-fill-primary-subtlest), native t.fill.primary.subtlest. En açık mor zemin: dosya alanı, bölmeli seçim rayı
-- fill.progress.empty: light #d7cbf7, dark #5b4386, light-high #d7cbf7, dark-high #5b4386. CSS var(--tg-fill-progress-empty), native t.fill.progress.empty. Çubuğun boş kısmı, kapalı anahtar, boş parmak
-- fill.progress.full: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-fill-progress-full), native t.fill.progress.full. Dolan çubuk, açık anahtar, dolu parmak
+- fill.primary.subtlest: light #efe8fb, dark #3a2462, light-high #efe8fb, dark-high #3a2462. CSS var(--tg-fill-primary-subtlest), native t.fill.primary.subtlest. Ana rengin en açık zemini: dosya alanı, bölmeli seçim rayı
+- fill.progress.empty: light #d7cbf7, dark #5b4386, light-high #d7cbf7, dark-high #5b4386. CSS var(--tg-fill-progress-empty), native t.fill.progress.empty. Çubuğun boş kısmı, kapalı anahtar, boş parça
+- fill.progress.full: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-fill-progress-full), native t.fill.progress.full. Dolan çubuk, açık anahtar, dolu parça
 - fill.secondary.default: light #e3ddfc, dark #5b4386, light-high #e3ddfc, dark-high #5b4386. CSS var(--tg-fill-secondary-default), native t.fill.secondary.default. İkincil buton
 - fill.secondary.pressed: light #d7cbf7, dark #6b529b, light-high #d7cbf7, dark-high #4a3175. CSS var(--tg-fill-secondary-pressed), native t.fill.secondary.pressed. Basılı ikincil buton ve basılı çip
-- fill.star.empty: light #d7cbf7, dark #5b4386, light-high #d7cbf7, dark-high #5b4386. CSS var(--tg-fill-star-empty), native t.fill.star.empty. Boş yıldız: gri değil, açık lila
+- fill.star.empty: light #d7cbf7, dark #5b4386, light-high #d7cbf7, dark-high #5b4386. CSS var(--tg-fill-star-empty), native t.fill.star.empty. Boş yıldız: gri değil, açık marka tonu
 - fill.star.full: light #3a2462, dark #ffd966, light-high #3a2462, dark-high #ffd966. CSS var(--tg-fill-star-full), native t.fill.star.full. Dolu yıldız
 - game.1: light #ffecb3, dark #3a2462, light-high #ffecb3, dark-high #3a2462. CSS var(--tg-game-1), native t.game[1]. Oyun kartı, yalnızca süs
 - game.2: light #c8f0d0, dark #3a2462, light-high #c8f0d0, dark-high #3a2462. CSS var(--tg-game-2), native t.game[2]. Oyun kartı, yalnızca süs
@@ -17372,20 +17373,10 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - icon.default: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-icon-default), native t.icon.default. Yazıyla aynı ağırlıktaki ikon
 - icon.disabled: light #5f5180, dark #b596e9, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-icon-disabled), native t.icon.disabled. Kapalı kontrolün ikonu
 - icon.info: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-icon-info), native t.icon.info. Bilgi ikonu
-- icon.ink: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-icon-ink), native t.icon.ink. Mürekkep damlası
 - icon.not-yet: light #765e04, dark #ffd966, light-high #594112, dark-high #ffd966. CSS var(--tg-icon-not-yet), native t.icon.notYet. "Henüz değil" oku
 - icon.primary: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-icon-primary), native t.icon.primary. Vurgulanan ikon: seçili sekme, menü satırı
+- icon.reward: light #8350da, dark #b596e9, light-high #633da4, dark-high #d7cbf7. CSS var(--tg-icon-reward), native t.icon.reward. Mürekkep damlası
 - icon.soft: light #5f5180, dark #d7cbf7, light-high #4a3175, dark-high #e3ddfc. CSS var(--tg-icon-soft), native t.icon.soft. Geri planda kalan ikon: ok, kapalı sekme
-- ink.city-park.fill: light #57b269, dark #57b269, light-high #c8f0d0, dark-high #c8f0d0. CSS var(--tg-ink-city-park-fill), native t.ink.cityPark.fill. Kişinin mürekkep rengi. İki temada aynıdır
-- ink.city-park.text: #3a2462. CSS var(--tg-ink-city-park-text), native t.ink.cityPark.text. City Park mürekkebinin üstündeki yazı
-- ink.dusk.fill: light #b596e9, dark #b596e9, light-high #e3ddfc, dark-high #e3ddfc. CSS var(--tg-ink-dusk-fill), native t.ink.dusk.fill. Kişinin mürekkep rengi. İki temada aynıdır
-- ink.dusk.text: #3a2462. CSS var(--tg-ink-dusk-text), native t.ink.dusk.text. Dusk mürekkebinin üstündeki yazı
-- ink.night-train.fill: #3a2462. CSS var(--tg-ink-night-train-fill), native t.ink.nightTrain.fill. Kişinin mürekkep rengi. İki temada aynıdır
-- ink.night-train.text: #ffffff. CSS var(--tg-ink-night-train-text), native t.ink.nightTrain.text. Night Train mürekkebinin üstündeki yazı
-- ink.passport.fill: light #8350da, dark #8350da, light-high #633da4, dark-high #633da4. CSS var(--tg-ink-passport-fill), native t.ink.passport.fill. Kişinin mürekkep rengi. İki temada aynıdır
-- ink.passport.text: #ffffff. CSS var(--tg-ink-passport-text), native t.ink.passport.text. Passport mürekkebinin üstündeki yazı
-- ink.street-light.fill: #ffd966. CSS var(--tg-ink-street-light-fill), native t.ink.streetLight.fill. Kişinin mürekkep rengi. İki temada aynıdır
-- ink.street-light.text: #3a2462. CSS var(--tg-ink-street-light-text), native t.ink.streetLight.text. Street Light mürekkebinin üstündeki yazı
 - inner.lg: 16 px. CSS var(--tg-inner-lg), native t.inner.lg. Alanın ve orta kontrolün yan payı
 - inner.md: 12 px. CSS var(--tg-inner-md), native t.inner.md. Satırın ve küçük kontrolün yan payı
 - inner.sm: 8 px. CSS var(--tg-inner-sm), native t.inner.sm. Üst ve alt pay, küçük parçalar arası
@@ -17402,24 +17393,24 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - line-width.divider: 2 px. CSS var(--tg-line-width-divider), native t.lineWidth.divider. Süs çizgisi
 - line-width.focus: 4 px. CSS var(--tg-line-width-focus), native t.lineWidth.focus. Odak halkası
 - line-width.selected: 3 px. CSS var(--tg-line-width-selected), native t.lineWidth.selected. Seçili ve sonucu belli olan
-- logo.go: light #8350da, dark #b596e9, light-high #8350da, dark-high #b596e9. CSS var(--tg-logo-go), native t.logo.go. Logonun ikinci hecesi
-- logo.tofy: light #3a2462, dark #ffffff, light-high #3a2462, dark-high #ffffff. CSS var(--tg-logo-tofy), native t.logo.tofy. Logonun ilk hecesi. Marka dosyasındaki renktir, yüksek kontrastta da değişmez
+- logo.first: light #3a2462, dark #ffffff, light-high #3a2462, dark-high #ffffff. CSS var(--tg-logo-first), native t.logo.first. Logonun ilk hecesi. Marka dosyasındaki renktir, yüksek kontrastta da değişmez
+- logo.second: light #8350da, dark #b596e9, light-high #8350da, dark-high #b596e9. CSS var(--tg-logo-second), native t.logo.second. Logonun ikinci hecesi
 - measure: child 400 px, adult 680 px. CSS var(--tg-measure), native t.measure. Satır uzunluğu: 18 px’te yaklaşık 45 karakter
 - motion.appear: 280 ms flow. CSS var(--tg-motion-appear), native t.motion.appear. Balon, ipucu ve kart yerine kayar
 - motion.check: 180 ms settle. CSS var(--tg-motion-check), native t.motion.check. Onay işareti, radyo noktası
 - motion.close: 180 ms lift. CSS var(--tg-motion-close), native t.motion.close. Panel kapanır
+- motion.emblem-lift: 120 ms lift. CSS var(--tg-motion-emblem-lift), native t.motion.emblemLift. Parmak basmadan önce kalkar
+- motion.emblem-press: 80 ms press, 120 ms sonra. CSS var(--tg-motion-emblem-press), native t.motion.emblemPress. Parmak basar. Kalkışın ardından başlar
+- motion.emblem-settle: 140 ms settle, 200 ms sonra. CSS var(--tg-motion-emblem-settle), native t.motion.emblemSettle. settle alt sınırının tek istisnası (karar 0011)
 - motion.enter: 3000 ms flow. CSS var(--tg-motion-enter), native t.motion.enter. Parmağın içinden şehre girilir
 - motion.fade: 150 ms lift. CSS var(--tg-motion-fade), native t.motion.fade. Belirme, görsel yüklenmesi
 - motion.flip: 360 ms flow. CSS var(--tg-motion-flip), native t.motion.flip. Kelime kartı döner
 - motion.flip-small: 280 ms flow. CSS var(--tg-motion-flip-small), native t.motion.flipSmall. Hafıza taşı döner
 - motion.icon: 420 ms flow. CSS var(--tg-motion-icon), native t.motion.icon. İkonun tek turu. Üst sınır
 - motion.lift: 160 ms lift. CSS var(--tg-motion-lift), native t.motion.lift. Çizim, damla ya da nesne yerinden kalkar
-- motion.loading: 2400 ms flow. CSS var(--tg-motion-loading), native t.motion.loading. Dört parmak dolar, birlikte silinir, baştan başlar
+- motion.loading: 2400 ms flow. CSS var(--tg-motion-loading), native t.motion.loading. Dört parça dolar, birlikte silinir, baştan başlar
 - motion.notch: 150 ms lift, 360 ms sonra. CSS var(--tg-motion-notch), native t.motion.notch. Çubuk ilerledikten sonra çentik belirir
 - motion.open: 280 ms flow. CSS var(--tg-motion-open), native t.motion.open. Panel, liste, çubuk açılır
-- motion.paw-lift: 120 ms lift. CSS var(--tg-motion-paw-lift), native t.motion.pawLift. Parmak basmadan önce kalkar
-- motion.paw-press: 80 ms press, 120 ms sonra. CSS var(--tg-motion-paw-press), native t.motion.pawPress. Parmak basar. Kalkışın ardından başlar
-- motion.paw-settle: 140 ms settle, 200 ms sonra. CSS var(--tg-motion-paw-settle), native t.motion.pawSettle. settle alt sınırının tek istisnası (karar 0011)
 - motion.place: 240 ms settle. CSS var(--tg-motion-place), native t.motion.place. Kart ya da harf yerine oturur
 - motion.press-in: 60 ms press. CSS var(--tg-motion-press-in), native t.motion.pressIn. Buton iner, bir ton koyulaşır
 - motion.press-out: 180 ms settle. CSS var(--tg-motion-press-out), native t.motion.pressOut. Buton geri döner
@@ -17440,8 +17431,18 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - opacity.hidden: 0. CSS var(--tg-opacity-hidden), native t.opacity.hidden. Görünmez, yerini korur
 - opacity.hover: 0.5. CSS var(--tg-opacity-hover), native t.opacity.hover. Üzerine gelince basılı tonun yarısı görünür
 - opacity.pressed: 1. CSS var(--tg-opacity-pressed), native t.opacity.pressed. Basılı katmanın görünmesi
-- opacity.rest: 0.4. CSS var(--tg-opacity-rest), native t.opacity.rest. Dolmamış parmak: yazının renginde, soluk
+- opacity.rest: 0.4. CSS var(--tg-opacity-rest), native t.opacity.rest. Dolmamış parça: yazının renginde, soluk
 - opacity.waiting: 0.6. CSS var(--tg-opacity-waiting), native t.opacity.waiting. Sırası gelmemiş süs
+- person.1.fill: light #8350da, dark #8350da, light-high #633da4, dark-high #633da4. CSS var(--tg-person-1-fill), native t.person[1].fill. Kişinin mürekkep rengi. İki temada aynıdır
+- person.1.text: #ffffff. CSS var(--tg-person-1-text), native t.person[1].text. Birinci kişinin üstündeki yazı
+- person.2.fill: light #b596e9, dark #b596e9, light-high #e3ddfc, dark-high #e3ddfc. CSS var(--tg-person-2-fill), native t.person[2].fill. Kişinin mürekkep rengi. İki temada aynıdır
+- person.2.text: #3a2462. CSS var(--tg-person-2-text), native t.person[2].text. İkinci kişinin üstündeki yazı
+- person.3.fill: light #57b269, dark #57b269, light-high #c8f0d0, dark-high #c8f0d0. CSS var(--tg-person-3-fill), native t.person[3].fill. Kişinin mürekkep rengi. İki temada aynıdır
+- person.3.text: #3a2462. CSS var(--tg-person-3-text), native t.person[3].text. Üçüncü kişinin üstündeki yazı
+- person.4.fill: #ffd966. CSS var(--tg-person-4-fill), native t.person[4].fill. Kişinin mürekkep rengi. İki temada aynıdır
+- person.4.text: #3a2462. CSS var(--tg-person-4-text), native t.person[4].text. Dördüncü kişinin üstündeki yazı
+- person.5.fill: #3a2462. CSS var(--tg-person-5-fill), native t.person[5].fill. Kişinin mürekkep rengi. İki temada aynıdır
+- person.5.text: #ffffff. CSS var(--tg-person-5-text), native t.person[5].text. Beşinci kişinin üstündeki yazı
 - radius.card: 24 px. CSS var(--tg-radius-card), native t.radius.card. Kart, pencere ve panel
 - radius.control.lg: 20 px. CSS var(--tg-radius-control-lg), native t.radius.control.lg. 56 px yüksek kontrol
 - radius.control.md: 16 px. CSS var(--tg-radius-control-md), native t.radius.control.md. 48 px yüksek kontrol
@@ -17454,12 +17455,20 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - radius.field.xl: 16 px. CSS var(--tg-radius-field-xl), native t.radius.field.xl. 64 px yüksek alan ve şık
 - radius.field.xs: 12 px. CSS var(--tg-radius-field-xs), native t.radius.field.xs. 32 px yüksek alan
 - radius.full: 9999 px. CSS var(--tg-radius-full), native t.radius.full. Etiket, çip, ilerleme
+- radius.inline: 4 px. CSS var(--tg-radius-inline), native t.radius.inline. Satır içi bağlantının odak zemini
 - radius.inner: 16 px. CSS var(--tg-radius-inner), native t.radius.inner. Kartın içindeki parça
+- radius.label: 16 px. CSS var(--tg-radius-label), native t.radius.label. Rozet gibi küçük, dolu etiketin köşesi
+- radius.mark: 8 px. CSS var(--tg-radius-mark), native t.radius.mark. Onay kutusu ve grafik çubuğu gibi küçük işaretin köşesi
+- radius.place.2xl: 40 px. CSS var(--tg-radius-place-2xl), native t.radius.place['2xl']. Daha büyüğü
+- radius.place.lg: 28 px. CSS var(--tg-radius-place-lg), native t.radius.place.lg. 96 px’e kadar
+- radius.place.md: 20 px. CSS var(--tg-radius-place-md), native t.radius.place.md. 64 px’e kadar
+- radius.place.sm: 12 px. CSS var(--tg-radius-place-sm), native t.radius.place.sm. 40 px’e kadar
+- radius.place.xl: 32 px. CSS var(--tg-radius-place-xl), native t.radius.place.xl. 120 px’e kadar
 - scale.lifted: 1.12. CSS var(--tg-scale-lifted), native t.scale.lifted. Parmak, damla ya da çizim kalkınca
 - scale.mark: 0.6. CSS var(--tg-scale-mark), native t.scale.mark. İşaret küçük gelir, yerine oturur
 - scale.page: 0.96. CSS var(--tg-scale-page), native t.scale.page. Damga basınca sayfa birlikte esner
 - scale.pressed: 0.92. CSS var(--tg-scale-pressed), native t.scale.pressed. Parmak basınca
-- scale.rest: 0.8. CSS var(--tg-scale-rest), native t.scale.rest. Dolmamış parmak bekler
+- scale.rest: 0.8. CSS var(--tg-scale-rest), native t.scale.rest. Dolmamış parça bekler
 - scale.stamp: 1.4. CSS var(--tg-scale-stamp), native t.scale.stamp. Damga yukarıdan iner
 - scrim: light #241640a3, dark #241640cc, light-high #241640a3, dark-high #241640cc. CSS var(--tg-scrim), native t.scrim. Açılır katmanın arkasındaki örtü
 - size.content.default: 680 px. CSS var(--tg-size-content-default), native t.size.content.default. Okuma sütunu
@@ -17495,57 +17504,57 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - surface.lifted: light #ffffff, dark #4a3175, light-high #ffffff, dark-high #4a3175. CSS var(--tg-surface-lifted), native t.surface.lifted. Oyuğun içinde kalkan parça: SegmentedControl'ün seçimi. Her modda oyuktan açık
 - surface.media: #241640. CSS var(--tg-surface-media), native t.surface.media. Videonun arkası
 - surface.overlay: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-surface-overlay), native t.surface.overlay. Açılır katman: Dialog, Sheet, Popover, Toast
-- surface.paper: light #fff4e0, dark #3a2462, light-high #fff4e0, dark-high #3a2462. CSS var(--tg-surface-paper), native t.surface.paper. Pasaport sayfası ve konuşma balonu
 - surface.picture: light #d7cbf7, dark #4a3175, light-high #d7cbf7, dark-high #4a3175. CSS var(--tg-surface-picture), native t.surface.picture. Kelime çiziminin arkasındaki leke. Krem kenar beyaz kartta silinmesin diye
 - surface.raised: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-surface-raised), native t.surface.raised. Kartın üstünde duran parça: şık, giriş alanı, geri bildirim çubuğu
+- surface.record: light #fff4e0, dark #3a2462, light-high #fff4e0, dark-high #3a2462. CSS var(--tg-surface-record), native t.surface.record. Pasaport sayfası ve konuşma balonu
 - surface.selected: light #efe8fb, dark #4a3175, light-high #efe8fb, dark-high #4a3175. CSS var(--tg-surface-selected), native t.surface.selected. Seçili satır ve şık zemini
 - surface.sunken: light #efe8fb, dark #241640, light-high #efe8fb, dark-high #241640. CSS var(--tg-surface-sunken), native t.surface.sunken. Kartın içindeki çukur zemin, seçilebilir satır alanı
 - text.default: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-default), native t.text.default. Bütün metin
 - text.disabled: light #5f5180, dark #b596e9, light-high #4a3175, dark-high #d7cbf7. CSS var(--tg-text-disabled), native t.text.disabled. Pasif kontrolün yazısı. Okunur kalır
 - text.inverse: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-inverse), native t.text.inverse. Ters zeminde metin
 - text.link: light #7345c4, dark #d7cbf7, light-high #3a2462, dark-high #e3ddfc. CSS var(--tg-text-link), native t.text.link. Bağlantı ve sessiz buton. Bağlantının altı çizilidir
-- text.on-accent: #3a2462. CSS var(--tg-text-on-accent), native t.text.onAccent. Street Light dolgunun üstünde
-- text.on-correct: #3a2462. CSS var(--tg-text-on-correct), native t.text.onCorrect. City Park üstünde. Beyaz yazılmaz
+- text.on-accent: #3a2462. CSS var(--tg-text-on-accent), native t.text.onAccent. Vurgu dolgusunun üstünde
+- text.on-correct: #3a2462. CSS var(--tg-text-on-correct), native t.text.onCorrect. Doğru dolgusunun üstünde. Beyaz yazılmaz
 - text.on-correct-strong: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-correct-strong), native t.text.onCorrectStrong. Koyu yeşil dolgunun üstünde
 - text.on-correct-subtle: #3a2462. CSS var(--tg-text-on-correct-subtle), native t.text.onCorrectSubtle. Açık yeşil zeminde
-- text.on-critical: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-critical), native t.text.onCritical. Silme butonunun üstünde
-- text.on-critical-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-critical-subtle), native t.text.onCriticalSubtle. Sakin silme etiketinde
+- text.on-danger: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-danger), native t.text.onDanger. Silme butonunun üstünde
+- text.on-danger-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-danger-subtle), native t.text.onDangerSubtle. Sakin silme etiketinde
 - text.on-info: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-info), native t.text.onInfo. Bilgi dolgusunun üstünde
 - text.on-info-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-info-subtle), native t.text.onInfoSubtle. Sakin bilgi etiketinde
 - text.on-inverse: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-inverse), native t.text.onInverse. Ters etikette
 - text.on-media: #ffffff. CSS var(--tg-text-on-media), native t.text.onMedia. Video ve görsel üstündeki kontrol
 - text.on-neutral: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-neutral), native t.text.onNeutral. Nötr zeminde: rozet, resim yeri, sayı
 - text.on-neutral-strong: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-neutral-strong), native t.text.onNeutralStrong. Koyu nötr etikette
-- text.on-not-yet: #3a2462. CSS var(--tg-text-on-not-yet), native t.text.onNotYet. Street Light üstünde. Beyaz yazılmaz
+- text.on-not-yet: #3a2462. CSS var(--tg-text-on-not-yet), native t.text.onNotYet. Vurgu dolgusunun üstünde. Beyaz yazılmaz
 - text.on-not-yet-strong: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-not-yet-strong), native t.text.onNotYetStrong. Koyu "henüz değil" dolgusunun üstünde. Uygulamanın kendi parçası için
 - text.on-not-yet-subtle: #3a2462. CSS var(--tg-text-on-not-yet-subtle), native t.text.onNotYetSubtle. Sarı "henüz değil" zemininde
 - text.on-primary: light #ffffff, dark #3a2462, light-high #ffffff, dark-high #3a2462. CSS var(--tg-text-on-primary), native t.text.onPrimary. Ana buton üstünde
-- text.on-primary-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-primary-subtle), native t.text.onPrimarySubtle. Açık mor yastığın üstünde
+- text.on-primary-subtle: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-primary-subtle), native t.text.onPrimarySubtle. Açık ana renk yastığın üstünde
 - text.on-secondary: light #3a2462, dark #f7f5ff, light-high #3a2462, dark-high #f7f5ff. CSS var(--tg-text-on-secondary), native t.text.onSecondary. İkincil butonun ve çipin üstünde
 - text.soft: light #5f5180, dark #d7cbf7, light-high #4a3175, dark-high #e3ddfc. CSS var(--tg-text-soft), native t.text.soft. Yardımcı metin
+- tilt.emblem: 16. CSS var(--tg-tilt-emblem), native t.tilt.emblem. Dev amblemin duruşu
 - tilt.mark: child 8, adult 0. CSS var(--tg-tilt-mark), native t.tilt.mark. İşaret damga gibi eğik gelir, düz oturur
-- tilt.paw: 16. CSS var(--tg-tilt-paw), native t.tilt.paw. Dev pati izinin duruşu
 - tilt.stamp: 9. CSS var(--tg-tilt-stamp), native t.tilt.stamp. Damganın en çok döndüğü açı, iki yöne
-- tone.coral.paw: light #ffc2b7, dark #3a2462, light-high #ffc2b7, dark-high #3a2462. CSS var(--tg-tone-coral-paw), native t.tone.coral.paw. Mercan zeminin dev izi
-- tone.coral.surface: light #ffd4cc, dark #2f1d52, light-high #ffd4cc, dark-high #2f1d52. CSS var(--tg-tone-coral-surface), native t.tone.coral.surface. Mercan zemin
-- tone.dusk.paw: light #a98ae0, dark #5b4386, light-high #b596e9, dark-high #5b4386. CSS var(--tg-tone-dusk-paw), native t.tone.dusk.paw. Dusk zeminin dev izi
-- tone.dusk.surface: light #b596e9, dark #4a3175, light-high #d7cbf7, dark-high #4a3175. CSS var(--tg-tone-dusk-surface), native t.tone.dusk.surface. Karşılama ekranı
-- tone.lilac.paw: light #d7cbf7, dark #3a2462, light-high #d7cbf7, dark-high #3a2462. CSS var(--tg-tone-lilac-paw), native t.tone.lilac.paw. Lila zeminin dev izi
-- tone.lilac.surface: light #e3ddfc, dark #2f1d52, light-high #e3ddfc, dark-high #2f1d52. CSS var(--tg-tone-lilac-surface), native t.tone.lilac.surface. Yükleniyor ekranı
-- tone.mint.paw: light #b0e4bb, dark #3a2462, light-high #b0e4bb, dark-high #3a2462. CSS var(--tg-tone-mint-paw), native t.tone.mint.paw. Yeşil zeminin dev izi
-- tone.mint.surface: light #c8f0d0, dark #2f1d52, light-high #c8f0d0, dark-high #2f1d52. CSS var(--tg-tone-mint-surface), native t.tone.mint.surface. Yeşil zemin
-- tone.morning.paw: light #efe8fb, dark #2f1d52, light-high #efe8fb, dark-high #2f1d52. CSS var(--tg-tone-morning-paw), native t.tone.morning.paw. Yüzeyin dev izi: zeminin bir ton yanı
-- tone.morning.surface: light #f7f5ff, dark #241640, light-high #f7f5ff, dark-high #241640. CSS var(--tg-tone-morning-surface), native t.tone.morning.surface. Marka yüzeyi
-- tone.night.paw: #4a3175. CSS var(--tg-tone-night-paw), native t.tone.night.paw. Gece zemininin dev izi
-- tone.night.surface: #3a2462. CSS var(--tg-tone-night-surface), native t.tone.night.surface. İlk damga ve gün bitti ekranı. İçi koyu mod sayılır
-- tone.paper.paw: light #ffe7bf, dark #3a2462, light-high #ffe7bf, dark-high #3a2462. CSS var(--tg-tone-paper-paw), native t.tone.paper.paw. Pasaport kâğıdının dev izi
-- tone.paper.surface: light #fff4e0, dark #2f1d52, light-high #fff4e0, dark-high #2f1d52. CSS var(--tg-tone-paper-surface), native t.tone.paper.surface. Pasaport ve boş ekran
-- tone.passport.paw: light #7345c4, dark #633da4, light-high #4a3175, dark-high #4a3175. CSS var(--tg-tone-passport-paw), native t.tone.passport.paw. Passport zeminin dev izi
-- tone.passport.surface: light #8350da, dark #7345c4, light-high #633da4, dark-high #633da4. CSS var(--tg-tone-passport-surface), native t.tone.passport.surface. Yolculuk ekranı. İçi koyu mod sayılır
-- tone.street-light.paw: #f5c94a. CSS var(--tg-tone-street-light-paw), native t.tone.streetLight.paw. Street Light zeminin dev izi
-- tone.street-light.surface: #ffd966. CSS var(--tg-tone-street-light-surface), native t.tone.streetLight.surface. Tek vurgu alanı. İçi açık mod sayılır
-- tone.sun.paw: light #ffe292, dark #3a2462, light-high #ffe292, dark-high #3a2462. CSS var(--tg-tone-sun-paw), native t.tone.sun.paw. Sarı zeminin dev izi
-- tone.sun.surface: light #ffecb3, dark #2f1d52, light-high #ffecb3, dark-high #2f1d52. CSS var(--tg-tone-sun-surface), native t.tone.sun.surface. Ebeveyn kapısı ve bağlantı yok ekranı
+- tone.accent.emblem: #f5c94a. CSS var(--tg-tone-accent-emblem), native t.tone.accent.emblem. Vurgu zemininin dev izi
+- tone.accent.surface: #ffd966. CSS var(--tg-tone-accent-surface), native t.tone.accent.surface. Tek vurgu alanı. İçi açık mod sayılır
+- tone.brand.emblem: light #7345c4, dark #633da4, light-high #4a3175, dark-high #4a3175. CSS var(--tg-tone-brand-emblem), native t.tone.brand.emblem. Marka zemininin dev izi
+- tone.brand.surface: light #8350da, dark #7345c4, light-high #633da4, dark-high #633da4. CSS var(--tg-tone-brand-surface), native t.tone.brand.surface. Yolculuk ekranı. İçi koyu mod sayılır
+- tone.calm.emblem: light #d7cbf7, dark #3a2462, light-high #d7cbf7, dark-high #3a2462. CSS var(--tg-tone-calm-emblem), native t.tone.calm.emblem. Lila zeminin dev izi
+- tone.calm.surface: light #e3ddfc, dark #2f1d52, light-high #e3ddfc, dark-high #2f1d52. CSS var(--tg-tone-calm-surface), native t.tone.calm.surface. Yükleniyor ekranı
+- tone.finale.emblem: #4a3175. CSS var(--tg-tone-finale-emblem), native t.tone.finale.emblem. Gece zemininin dev izi
+- tone.finale.surface: #3a2462. CSS var(--tg-tone-finale-surface), native t.tone.finale.surface. İlk damga ve gün bitti ekranı. İçi koyu mod sayılır
+- tone.notice.emblem: light #ffe292, dark #3a2462, light-high #ffe292, dark-high #3a2462. CSS var(--tg-tone-notice-emblem), native t.tone.notice.emblem. Sarı zeminin dev izi
+- tone.notice.surface: light #ffecb3, dark #2f1d52, light-high #ffecb3, dark-high #2f1d52. CSS var(--tg-tone-notice-surface), native t.tone.notice.surface. Ebeveyn kapısı ve bağlantı yok ekranı
+- tone.page.emblem: light #efe8fb, dark #2f1d52, light-high #efe8fb, dark-high #2f1d52. CSS var(--tg-tone-page-emblem), native t.tone.page.emblem. Yüzeyin dev izi: zeminin bir ton yanı
+- tone.page.surface: light #f7f5ff, dark #241640, light-high #f7f5ff, dark-high #241640. CSS var(--tg-tone-page-surface), native t.tone.page.surface. Marka yüzeyi
+- tone.play.emblem: light #ffc2b7, dark #3a2462, light-high #ffc2b7, dark-high #3a2462. CSS var(--tg-tone-play-emblem), native t.tone.play.emblem. Mercan zeminin dev izi
+- tone.play.surface: light #ffd4cc, dark #2f1d52, light-high #ffd4cc, dark-high #2f1d52. CSS var(--tg-tone-play-surface), native t.tone.play.surface. Mercan zemin
+- tone.record.emblem: light #ffe7bf, dark #3a2462, light-high #ffe7bf, dark-high #3a2462. CSS var(--tg-tone-record-emblem), native t.tone.record.emblem. Pasaport kâğıdının dev izi
+- tone.record.surface: light #fff4e0, dark #2f1d52, light-high #fff4e0, dark-high #2f1d52. CSS var(--tg-tone-record-surface), native t.tone.record.surface. Pasaport ve boş ekran
+- tone.success.emblem: light #b0e4bb, dark #3a2462, light-high #b0e4bb, dark-high #3a2462. CSS var(--tg-tone-success-emblem), native t.tone.success.emblem. Yeşil zeminin dev izi
+- tone.success.surface: light #c8f0d0, dark #2f1d52, light-high #c8f0d0, dark-high #2f1d52. CSS var(--tg-tone-success-surface), native t.tone.success.surface. Yeşil zemin
+- tone.welcome.emblem: light #a98ae0, dark #5b4386, light-high #b596e9, dark-high #5b4386. CSS var(--tg-tone-welcome-emblem), native t.tone.welcome.emblem. Karşılama zemininin dev izi
+- tone.welcome.surface: light #b596e9, dark #4a3175, light-high #d7cbf7, dark-high #4a3175. CSS var(--tg-tone-welcome-surface), native t.tone.welcome.surface. Karşılama ekranı
 - type.body: Atkinson Hyperlegible Next 400, 18/1.5. CSS var(--tg-type-body), native t.type.body. Metin
 - type.body-strong: Atkinson Hyperlegible Next 700, 18/1.5. CSS var(--tg-type-body-strong), native t.type.bodyStrong. Metin içinde vurgu
 - type.card.narrow: Baloo 2 700, 22/1.2. CSS var(--tg-type-card-narrow), native t.type.card.narrow. Kart adı
@@ -17642,6 +17651,8 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - DragHandleIcon (marks)
 - EarthIcon (travel, moves: select)
 - EditIcon (action)
+- EmblemIcon (status, moves: correct)
+- EmblemTrailIcon (travel, moves: select)
 - EraserIcon (learning)
 - ExitFullScreenIcon (media)
 - ExternalLinkIcon (navigation, adult screens only)
@@ -17720,8 +17731,6 @@ function Scene({ tone, title, text, action, children }: { tone: 'dusk' | 'night'
 - PasswordIcon (device, adult screens only)
 - PauseIcon (media, moves: select)
 - PauseCircleIcon (media)
-- PawIcon (status, moves: correct)
-- PawTrailIcon (travel, moves: select)
 - PieChartIcon (report, adult screens only)
 - PinIcon (action, adult screens only)
 - PizzaIcon (topic)

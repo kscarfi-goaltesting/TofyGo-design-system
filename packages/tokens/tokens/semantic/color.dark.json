@@ -3,156 +3,156 @@
   "surface": {
     "canvas": {
       "$type": "color",
-      "$value": "{ref.night-train.900}",
+      "$value": "{ref.ink.900}",
       "$description": "Sayfanın zemini"
     },
     "default": {
       "$type": "color",
-      "$value": "{ref.night-train.800}",
+      "$value": "{ref.ink.800}",
       "$description": "Kart ve bölüm"
     },
     "raised": {
       "$type": "color",
-      "$value": "{ref.night-train.700}",
+      "$value": "{ref.ink.700}",
       "$description": "Kartın üstünde duran parça: şık, giriş alanı, geri bildirim çubuğu"
     },
     "overlay": {
       "$type": "color",
-      "$value": "{ref.night-train.700}",
+      "$value": "{ref.ink.700}",
       "$description": "Açılır katman: Dialog, Sheet, Popover, Toast. Kartla aynı ton: basılı ve seçili satır üstünde görünür kalır, katmanı kenarı ayırır"
     },
     "lifted": {
       "$type": "color",
-      "$value": "{ref.night-train.600}",
+      "$value": "{ref.ink.600}",
       "$description": "Oyuğun içinde kalkan parça: SegmentedControl'ün seçimi. Her modda oyuktan açık"
     },
     "sunken": {
       "$type": "color",
-      "$value": "{ref.night-train.900}",
+      "$value": "{ref.ink.900}",
       "$description": "Kartın içindeki çukur zemin, seçilebilir satır alanı"
     },
     "selected": {
       "$type": "color",
-      "$value": "{ref.night-train.600}",
+      "$value": "{ref.ink.600}",
       "$description": "Seçili satır ve şık zemini"
     },
-    "paper": {
+    "record": {
       "$type": "color",
-      "$value": "{ref.night-train.700}",
-      "$description": "Tofy’nin sözü koyu temada da ışıklıdır; bu değer yalnız kendi zeminini kuran parça içindir"
+      "$value": "{ref.ink.700}",
+      "$description": "karakterin sözü koyu temada da ışıklıdır; bu değer yalnız kendi zeminini kuran parça içindir"
     },
     "inverse": {
       "$type": "color",
-      "$value": "{ref.morning.100}",
+      "$value": "{ref.page.100}",
       "$description": "Ters zemin: Tooltip"
     },
     "media": {
       "$type": "color",
-      "$value": "{ref.night-train.900}",
+      "$value": "{ref.ink.900}",
       "$description": "Videonun arkası"
     },
     "picture": {
       "$type": "color",
-      "$value": "{ref.night-train.600}",
+      "$value": "{ref.ink.600}",
       "$description": "Kelime çiziminin arkasındaki leke. Krem kenar beyaz kartta silinmesin diye"
     }
   },
   "text": {
     "default": {
       "$type": "color",
-      "$value": "{ref.morning.100}",
+      "$value": "{ref.page.100}",
       "$description": "Bütün metin"
     },
     "soft": {
       "$type": "color",
-      "$value": "{ref.dusk.300}",
+      "$value": "{ref.soft.300}",
       "$description": "Yardımcı metin"
     },
     "disabled": {
       "$type": "color",
-      "$value": "{ref.dusk.400}",
+      "$value": "{ref.soft.400}",
       "$description": "Pasif kontrolün yazısı. Okunur kalır"
     },
     "link": {
       "$type": "color",
-      "$value": "{ref.dusk.300}",
+      "$value": "{ref.soft.300}",
       "$description": "Bağlantı ve sessiz buton. Bağlantının altı çizilidir"
     },
     "inverse": {
       "$type": "color",
-      "$value": "{ref.night-train.700}",
+      "$value": "{ref.ink.700}",
       "$description": "Ters zeminde metin"
     },
     "on-primary": {
       "$type": "color",
-      "$value": "{ref.night-train.700}",
+      "$value": "{ref.ink.700}",
       "$description": "Ana buton üstünde"
     },
     "on-primary-subtle": {
       "$type": "color",
-      "$value": "{ref.morning.100}"
+      "$value": "{ref.page.100}"
     },
     "on-secondary": {
       "$type": "color",
-      "$value": "{ref.morning.100}"
+      "$value": "{ref.page.100}"
     },
     "on-neutral": {
       "$type": "color",
-      "$value": "{ref.morning.100}"
+      "$value": "{ref.page.100}"
     },
     "on-neutral-strong": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.ink.700}"
     },
     "on-correct": {
       "$type": "color",
-      "$value": "{ref.night-train.700}",
-      "$description": "City Park üstünde. Beyaz yazılmaz"
+      "$value": "{ref.ink.700}",
+      "$description": "Doğru dolgusunun üstünde. Beyaz yazılmaz"
     },
     "on-correct-strong": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.ink.700}"
     },
     "on-correct-subtle": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.ink.700}"
     },
     "on-not-yet": {
       "$type": "color",
-      "$value": "{ref.night-train.700}",
-      "$description": "Street Light üstünde. Beyaz yazılmaz"
+      "$value": "{ref.ink.700}",
+      "$description": "Vurgu dolgusunun üstünde. Beyaz yazılmaz"
     },
     "on-not-yet-strong": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.ink.700}"
     },
     "on-not-yet-subtle": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.ink.700}"
     },
     "on-info": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.ink.700}"
     },
     "on-info-subtle": {
       "$type": "color",
-      "$value": "{ref.morning.100}"
+      "$value": "{ref.page.100}"
     },
     "on-accent": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.ink.700}"
     },
-    "on-critical": {
+    "on-danger": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.ink.700}"
     },
-    "on-critical-subtle": {
+    "on-danger-subtle": {
       "$type": "color",
-      "$value": "{ref.morning.100}"
+      "$value": "{ref.page.100}"
     },
     "on-inverse": {
       "$type": "color",
-      "$value": "{ref.night-train.700}"
+      "$value": "{ref.ink.700}"
     },
     "on-media": {
       "$type": "color",
@@ -164,410 +164,410 @@
     "primary": {
       "default": {
         "$type": "color",
-        "$value": "{ref.dusk.400}",
+        "$value": "{ref.soft.400}",
         "$description": "Ana buton. Ekranda bir tane"
       },
       "pressed": {
         "$type": "color",
-        "$value": "{ref.dusk.450}",
+        "$value": "{ref.soft.450}",
         "$description": "Basılan ana buton: bir ton koyu"
       },
       "strong": {
         "$type": "color",
-        "$value": "{ref.dusk.300}"
+        "$value": "{ref.soft.300}"
       },
       "subtle": {
         "$type": "color",
-        "$value": "{ref.night-train.600}"
+        "$value": "{ref.ink.600}"
       },
       "subtlest": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.ink.700}"
       }
     },
     "secondary": {
       "default": {
         "$type": "color",
-        "$value": "{ref.dusk.700}",
+        "$value": "{ref.soft.700}",
         "$description": "İkincil buton"
       },
       "pressed": {
         "$type": "color",
-        "$value": "{ref.dusk.650}"
+        "$value": "{ref.soft.650}"
       }
     },
     "neutral": {
       "default": {
         "$type": "color",
-        "$value": "{ref.night-train.600}",
+        "$value": "{ref.ink.600}",
         "$description": "Etiket, çip, ikon butonu zemini"
       },
       "pressed": {
         "$type": "color",
-        "$value": "{ref.dusk.700}"
+        "$value": "{ref.soft.700}"
       },
       "strong": {
         "$type": "color",
-        "$value": "{ref.dusk.300}"
+        "$value": "{ref.soft.300}"
       }
     },
     "correct": {
       "default": {
         "$type": "color",
-        "$value": "{ref.city-park.500}",
+        "$value": "{ref.green.500}",
         "$description": "Doğru cevap ve onay"
       },
       "strong": {
         "$type": "color",
-        "$value": "{ref.city-park.100}"
+        "$value": "{ref.green.100}"
       },
       "subtle": {
         "$type": "color",
-        "$value": "{ref.city-park.100}",
-        "$description": "Doğru şıkkın zemini. Her temada açıktır, yazısı Night Train"
+        "$value": "{ref.green.100}",
+        "$description": "Doğru şıkkın zemini. Her temada açıktır, yazısı koyu metin"
       }
     },
     "not-yet": {
       "default": {
         "$type": "color",
-        "$value": "{ref.street-light.400}",
+        "$value": "{ref.accent.400}",
         "$description": "Henüz değil. Ekranda en fazla bir alan"
       },
       "strong": {
         "$type": "color",
-        "$value": "{ref.street-light.100}"
+        "$value": "{ref.accent.100}"
       },
       "subtle": {
         "$type": "color",
-        "$value": "{ref.street-light.100}",
-        "$description": "Henüz değil şıkkının zemini. Her temada açıktır, yazısı Night Train"
+        "$value": "{ref.accent.100}",
+        "$description": "Henüz değil şıkkının zemini. Her temada açıktır, yazısı koyu metin"
       }
     },
     "info": {
       "default": {
         "$type": "color",
-        "$value": "{ref.dusk.400}"
+        "$value": "{ref.soft.400}"
       },
       "subtle": {
         "$type": "color",
-        "$value": "{ref.night-train.600}"
+        "$value": "{ref.ink.600}"
       }
     },
     "accent": {
       "default": {
         "$type": "color",
-        "$value": "{ref.street-light.400}",
-        "$description": "Vurgu butonu: yalnızca Passport ve Night Train yüzeyde"
+        "$value": "{ref.accent.400}",
+        "$description": "Vurgu butonu: yalnızca marka ve kapanış yüzeyinde"
       },
       "pressed": {
         "$type": "color",
-        "$value": "{ref.street-light.500}"
+        "$value": "{ref.accent.500}"
       }
     },
-    "critical": {
+    "danger": {
       "default": {
         "$type": "color",
-        "$value": "{ref.morning.100}",
+        "$value": "{ref.page.100}",
         "$description": "Silme. Yalnızca adult, çöp kutusu ikonu ve fiille"
       },
       "pressed": {
         "$type": "color",
-        "$value": "{ref.dusk.300}"
+        "$value": "{ref.soft.300}"
       },
       "subtle": {
         "$type": "color",
-        "$value": "{ref.night-train.600}"
+        "$value": "{ref.ink.600}"
       }
     },
     "inverse": {
       "default": {
         "$type": "color",
-        "$value": "{ref.morning.100}",
-        "$description": "Zeminin tersi olan etiket. Passport yüzeyde ana buton"
+        "$value": "{ref.page.100}",
+        "$description": "Zeminin tersi olan etiket. Marka yüzeyinde ana buton"
       },
       "pressed": {
         "$type": "color",
-        "$value": "{ref.dusk.200}",
+        "$value": "{ref.soft.200}",
         "$description": "Basılan ters dolgu"
       }
     },
     "disabled": {
       "$type": "color",
-      "$value": "{ref.night-train.700}",
+      "$value": "{ref.ink.700}",
       "$description": "Pasif kontrol"
     },
     "progress": {
       "full": {
         "$type": "color",
-        "$value": "{ref.dusk.400}",
-        "$description": "Dolan çubuk, açık anahtar, dolu parmak"
+        "$value": "{ref.soft.400}",
+        "$description": "Dolan çubuk, açık anahtar, dolu parça"
       },
       "empty": {
         "$type": "color",
-        "$value": "{ref.dusk.700}",
-        "$description": "Çubuğun boş kısmı, kapalı anahtar, boş parmak"
+        "$value": "{ref.soft.700}",
+        "$description": "Çubuğun boş kısmı, kapalı anahtar, boş parça"
       }
     },
     "knob": {
       "$type": "color",
-      "$value": "{ref.morning.100}",
+      "$value": "{ref.page.100}",
       "$description": "Anahtar ve sürgü topuzu"
     },
     "star": {
       "full": {
         "$type": "color",
-        "$value": "{ref.street-light.400}",
+        "$value": "{ref.accent.400}",
         "$description": "Dolu yıldız"
       },
       "empty": {
         "$type": "color",
-        "$value": "{ref.dusk.700}",
-        "$description": "Boş yıldız: gri değil, açık lila"
+        "$value": "{ref.soft.700}",
+        "$description": "Boş yıldız: gri değil, açık marka tonu"
       }
     }
   },
   "border": {
     "control": {
       "$type": "color",
-      "$value": "{ref.dusk.500}",
+      "$value": "{ref.soft.500}",
       "$description": "Şık, giriş alanı, sessiz buton"
     },
     "control-hover": {
       "$type": "color",
-      "$value": "{ref.dusk.400}"
+      "$value": "{ref.soft.400}"
     },
     "disabled": {
       "$type": "color",
-      "$value": "{ref.dusk.700}"
+      "$value": "{ref.soft.700}"
     },
     "divider": {
       "$type": "color",
-      "$value": "{ref.dusk.700}",
+      "$value": "{ref.soft.700}",
       "$description": "Yalnızca süs çizgisi"
     },
     "overlay": {
       "$type": "color",
-      "$value": "{ref.dusk.500}",
+      "$value": "{ref.soft.500}",
       "$description": "Açılır katmanın kenarı"
     },
     "selected": {
       "$type": "color",
-      "$value": "{ref.dusk.400}"
+      "$value": "{ref.soft.400}"
     },
     "correct": {
       "$type": "color",
-      "$value": "{ref.city-park.500}"
+      "$value": "{ref.green.500}"
     },
     "not-yet": {
       "$type": "color",
-      "$value": "{ref.street-light.400}"
+      "$value": "{ref.accent.400}"
     },
     "info": {
       "$type": "color",
-      "$value": "{ref.dusk.400}"
+      "$value": "{ref.soft.400}"
     },
-    "critical": {
+    "danger": {
       "$type": "color",
-      "$value": "{ref.morning.100}"
+      "$value": "{ref.page.100}"
     },
-    "empty-stamp": {
+    "placeholder": {
       "$type": "color",
-      "$value": "{ref.dusk.500}",
+      "$value": "{ref.soft.500}",
       "$description": "Boş damga yerinin kesik çizgisi"
     },
     "focus": {
       "$type": "color",
-      "$value": "{ref.street-light.400}",
+      "$value": "{ref.accent.400}",
       "$description": "Odak halkası, 4 px"
     }
   },
   "icon": {
     "default": {
       "$type": "color",
-      "$value": "{ref.morning.100}"
+      "$value": "{ref.page.100}"
     },
     "soft": {
       "$type": "color",
-      "$value": "{ref.dusk.300}"
+      "$value": "{ref.soft.300}"
     },
     "primary": {
       "$type": "color",
-      "$value": "{ref.dusk.400}"
+      "$value": "{ref.soft.400}"
     },
     "correct": {
       "$type": "color",
-      "$value": "{ref.city-park.500}"
+      "$value": "{ref.green.500}"
     },
     "not-yet": {
       "$type": "color",
-      "$value": "{ref.street-light.400}"
+      "$value": "{ref.accent.400}"
     },
     "info": {
       "$type": "color",
-      "$value": "{ref.dusk.400}"
+      "$value": "{ref.soft.400}"
     },
-    "ink": {
+    "reward": {
       "$type": "color",
-      "$value": "{ref.dusk.400}",
+      "$value": "{ref.soft.400}",
       "$description": "Mürekkep damlası"
     },
     "disabled": {
       "$type": "color",
-      "$value": "{ref.dusk.400}"
+      "$value": "{ref.soft.400}"
     }
   },
   "chart": {
     "first": {
       "$type": "color",
-      "$value": "{ref.dusk.400}",
+      "$value": "{ref.soft.400}",
       "$description": "Rapordaki en uzun çubuk"
     },
     "rest": {
       "$type": "color",
-      "$value": "{ref.dusk.550}",
+      "$value": "{ref.soft.550}",
       "$description": "Kalan çubuklar"
     }
   },
   "game": {
     "1": {
       "$type": "color",
-      "$value": "{ref.night-train.700}",
+      "$value": "{ref.ink.700}",
       "$description": "Oyun kartı koyu temada da ışıklıdır; bu değer yalnız kendi zeminini kuran parça içindir"
     },
     "2": {
       "$type": "color",
-      "$value": "{ref.night-train.700}",
+      "$value": "{ref.ink.700}",
       "$description": "Oyun kartı koyu temada da ışıklıdır; bu değer yalnız kendi zeminini kuran parça içindir"
     },
     "3": {
       "$type": "color",
-      "$value": "{ref.night-train.700}",
+      "$value": "{ref.ink.700}",
       "$description": "Oyun kartı koyu temada da ışıklıdır; bu değer yalnız kendi zeminini kuran parça içindir"
     },
     "4": {
       "$type": "color",
-      "$value": "{ref.night-train.700}",
+      "$value": "{ref.ink.700}",
       "$description": "Oyun kartı koyu temada da ışıklıdır; bu değer yalnız kendi zeminini kuran parça içindir"
     }
   },
   "tone": {
-    "morning": {
+    "page": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.night-train.900}",
+        "$value": "{ref.ink.900}",
         "$description": "Marka yüzeyi"
       },
-      "paw": {
+      "emblem": {
         "$type": "color",
-        "$value": "{ref.night-train.800}",
+        "$value": "{ref.ink.800}",
         "$description": "Yüzeyin dev izi: zeminin bir ton yanı"
       }
     },
-    "lilac": {
+    "calm": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.night-train.800}",
+        "$value": "{ref.ink.800}",
         "$description": "Yükleniyor ekranı"
       },
-      "paw": {
+      "emblem": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.ink.700}"
       }
     },
-    "dusk": {
+    "welcome": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.night-train.600}",
+        "$value": "{ref.ink.600}",
         "$description": "Karşılama ekranı"
       },
-      "paw": {
+      "emblem": {
         "$type": "color",
-        "$value": "{ref.dusk.700}"
+        "$value": "{ref.soft.700}"
       }
     },
-    "paper": {
+    "record": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.night-train.800}",
+        "$value": "{ref.ink.800}",
         "$description": "Tam ekran zemin koyu temada gecedir. Kart olarak ışıklı kalır"
       },
-      "paw": {
+      "emblem": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.ink.700}"
       }
     },
-    "sun": {
+    "notice": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.night-train.800}",
+        "$value": "{ref.ink.800}",
         "$description": "Tam ekran zemin koyu temada gecedir. Kart olarak ışıklı kalır"
       },
-      "paw": {
+      "emblem": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.ink.700}"
       }
     },
-    "mint": {
+    "success": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.night-train.800}",
+        "$value": "{ref.ink.800}",
         "$description": "Tam ekran zemin koyu temada gecedir. Kart olarak ışıklı kalır"
       },
-      "paw": {
+      "emblem": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.ink.700}"
       }
     },
-    "coral": {
+    "play": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.night-train.800}",
+        "$value": "{ref.ink.800}",
         "$description": "Tam ekran zemin koyu temada gecedir. Kart olarak ışıklı kalır"
       },
-      "paw": {
+      "emblem": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.ink.700}"
       }
     },
-    "passport": {
+    "brand": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.passport.600}",
+        "$value": "{ref.brand.600}",
         "$description": "Yolculuk ekranı. İçi koyu mod sayılır"
       },
-      "paw": {
+      "emblem": {
         "$type": "color",
-        "$value": "{ref.passport.700}"
+        "$value": "{ref.brand.700}"
       }
     },
-    "night": {
+    "finale": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.night-train.700}",
+        "$value": "{ref.ink.700}",
         "$description": "İlk damga ve gün bitti ekranı. İçi koyu mod sayılır"
       },
-      "paw": {
+      "emblem": {
         "$type": "color",
-        "$value": "{ref.night-train.600}"
+        "$value": "{ref.ink.600}"
       }
     },
-    "street-light": {
+    "accent": {
       "surface": {
         "$type": "color",
-        "$value": "{ref.street-light.400}",
+        "$value": "{ref.accent.400}",
         "$description": "Tek vurgu alanı. İçi açık mod sayılır"
       },
-      "paw": {
+      "emblem": {
         "$type": "color",
-        "$value": "{ref.street-light.500}"
+        "$value": "{ref.accent.500}"
       }
     }
   },
-  "ink": {
-    "passport": {
+  "person": {
+    "1": {
       "fill": {
         "$type": "color",
-        "$value": "{ref.passport.500}",
+        "$value": "{ref.brand.500}",
         "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
       },
       "text": {
@@ -575,43 +575,43 @@
         "$value": "{ref.white}"
       }
     },
-    "dusk": {
+    "2": {
       "fill": {
         "$type": "color",
-        "$value": "{ref.dusk.400}",
+        "$value": "{ref.soft.400}",
         "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
       },
       "text": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.ink.700}"
       }
     },
-    "city-park": {
+    "3": {
       "fill": {
         "$type": "color",
-        "$value": "{ref.city-park.500}",
+        "$value": "{ref.green.500}",
         "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
       },
       "text": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.ink.700}"
       }
     },
-    "street-light": {
+    "4": {
       "fill": {
         "$type": "color",
-        "$value": "{ref.street-light.400}",
+        "$value": "{ref.accent.400}",
         "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
       },
       "text": {
         "$type": "color",
-        "$value": "{ref.night-train.700}"
+        "$value": "{ref.ink.700}"
       }
     },
-    "night-train": {
+    "5": {
       "fill": {
         "$type": "color",
-        "$value": "{ref.night-train.700}",
+        "$value": "{ref.ink.700}",
         "$description": "Kişinin mürekkep rengi. İki temada aynıdır"
       },
       "text": {
@@ -621,29 +621,20 @@
     }
   },
   "logo": {
-    "tofy": {
+    "first": {
       "$type": "color",
       "$value": "{ref.white}",
       "$description": "Logonun ilk hecesi. Marka dosyasındaki renktir, yüksek kontrastta da değişmez"
     },
-    "go": {
+    "second": {
       "$type": "color",
-      "$value": "{ref.dusk.400}",
+      "$value": "{ref.soft.400}",
       "$description": "Logonun ikinci hecesi"
     }
   },
   "scrim": {
     "$type": "color",
-    "$value": {
-      "colorSpace": "srgb",
-      "components": [
-        0.1412,
-        0.0863,
-        0.251
-      ],
-      "alpha": 0.8,
-      "hex": "#241640"
-    },
+    "$value": "{ref.scrim.dark}",
     "$description": "Açılır katmanın arkasındaki örtü"
   }
 }

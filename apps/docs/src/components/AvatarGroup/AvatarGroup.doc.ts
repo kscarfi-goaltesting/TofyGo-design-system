@@ -11,8 +11,8 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Kişi', selector: '.tg-avatar', text: 'Her kişi bir `Avatar`. Üst üste binmezler, harfleri okunur.' },
-      { name: 'Kalanlar', selector: '.tg-avatar-group__more', text: '`max` sayısını aşan kişiler. Rengi sakindir, bir kişi sanılmaz.' },
+      { name: 'Kişi', selector: '.ds-avatar', text: 'Her kişi bir `Avatar`. Üst üste binmezler, harfleri okunur.' },
+      { name: 'Kalanlar', selector: '.ds-avatar-group__more', text: '`max` sayısını aşan kişiler. Rengi sakindir, bir kişi sanılmaz.' },
     ],
   },
   rules: [

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Stack, TextField } from '@tofygo/ui';
+import { Button, Stack, TextField } from '@ds/ui';
 
 export default function Example() {
   const [name, setName] = useState('');

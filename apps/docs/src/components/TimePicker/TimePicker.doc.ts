@@ -11,11 +11,11 @@ export default {
   anatomy: {
     story: 'Open',
     parts: [
-      { name: 'Ad', selector: '.tg-field__label', text: 'Saatin neyin saati olduğunu söyler.' },
-      { name: 'Alan', selector: '.tg-time-picker__box .tg-field__control', text: 'Saat buraya yazılır.' },
-      { name: 'Saat butonu', selector: '.tg-time-picker__box .tg-field-action', text: 'Listeyi açar.' },
-      { name: 'Liste', selector: '.tg-time-picker__list', text: 'Seçili saat ortada durur ve onay işareti taşır.' },
-      { name: 'Sil', selector: '.tg-time-picker__panel .tg-button', text: 'Yalnızca boş bırakılabilen alanda.' },
+      { name: 'Ad', selector: '.ds-field__label', text: 'Saatin neyin saati olduğunu söyler.' },
+      { name: 'Alan', selector: '.ds-time-picker__box .ds-field__control', text: 'Saat buraya yazılır.' },
+      { name: 'Saat butonu', selector: '.ds-time-picker__box .ds-field-action', text: 'Listeyi açar.' },
+      { name: 'Liste', selector: '.ds-time-picker__list', text: 'Seçili saat ortada durur ve onay işareti taşır.' },
+      { name: 'Sil', selector: '.ds-time-picker__panel .ds-button', text: 'Yalnızca boş bırakılabilen alanda.' },
     ],
   },
   rules: [

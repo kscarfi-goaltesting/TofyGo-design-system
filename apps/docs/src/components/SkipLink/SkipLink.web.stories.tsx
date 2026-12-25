@@ -1,4 +1,4 @@
-import { Button, OverlayPreview, SkipLink, Stack, Text } from '@tofygo/ui';
+import { Button, OverlayPreview, SkipLink, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

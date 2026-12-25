@@ -1,5 +1,5 @@
-import { PrinterIcon } from '@tofygo/icons';
-import { IconButton, Stack, Text, Tooltip } from '@tofygo/ui';
+import { PrinterIcon } from '@ds/icons';
+import { IconButton, Stack, Text, Tooltip } from '@ds/ui';
 
 export default function Example() {
   return (

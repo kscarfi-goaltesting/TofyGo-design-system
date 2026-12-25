@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { CommonProps, MessageTone } from './shared.ts';
 
-/** Sayfanın içinde duran bilgi. Tofy burada görünmez. */
+/** Sayfanın içinde duran bilgi. Karakter burada görünmez. */
 export interface AlertProps extends CommonProps {
   /** Ne olduğu. İkonla birlikte anlamı taşır. */
   title: string;

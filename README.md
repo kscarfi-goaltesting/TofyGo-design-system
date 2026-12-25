@@ -51,13 +51,13 @@ Sonra sağlayıcıyı bir kez koyun:
 import '@tofygo/react/styles.css';
 import '@tofygo/art/fonts.css';
 import { ListenIcon } from '@tofygo/icons';
-import { Button, TofyProvider } from '@tofygo/react';
+import { Button, AppProvider } from '@tofygo/react';
 
 export default function App() {
   return (
-    <TofyProvider>
+    <AppProvider>
       <Button icon={ListenIcon}>Listen</Button>
-    </TofyProvider>
+    </AppProvider>
   );
 }
 ```
@@ -69,8 +69,10 @@ pnpm ayarı, Metro ayarı ve telefon paketleri [kurulum sayfasında](https://ksc
 Node 22.18 ya da yenisi ve pnpm 12 gerekir.
 
 ```bash
-pnpm install && pnpm tokens
+pnpm install
 ```
+
+Kurulum markanın token, çizim ve ikon çıktılarını da üretir.
 
 Web Storybook'u açar:
 

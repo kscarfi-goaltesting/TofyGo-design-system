@@ -1,7 +1,7 @@
 ---
 description: "Liste, tablo, görsel ve kart. Bilgiyi okunur hâle getirir."
 icon: table
-tone: sun
+tone: notice
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 
@@ -30,14 +30,14 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [Accordion](accordion.md) | Herkes hepsini okuyacaksa | [Heading](heading.md) |
 | [Accordion](accordion.md) | Satıra basınca başka ekrana gidilecekse | [ListItem](list-item.md) |
 | [ProgressBar](progress-bar.md) | Görevin içindeki soru sayısı gösterilecekse | [LessonProgress](lesson-progress.md) |
-| [ProgressBar](progress-bar.md) | Okuma, dinleme, konuşma ve yazma gösterilecekse | [PawProgress](paw-progress.md) |
+| [ProgressBar](progress-bar.md) | Okuma, dinleme, konuşma ve yazma gösterilecekse | [SkillProgress](skill-progress.md) |
 | [ProgressBar](progress-bar.md) | Bekleme kısaysa | [Spinner](spinner.md) |
 | [ProgressBar](progress-bar.md) | Kurulumun adımları gösterilecekse | [Stepper](stepper.md) |
-| [Spinner](spinner.md) | Bütün ekran beklenecekse | [LoadingPaws](loading-paws.md) |
+| [Spinner](spinner.md) | Bütün ekran beklenecekse | [LoadingState](loading-state.md) |
 | [Spinner](spinner.md) | Gelecek içeriğin yeri belliyse | [Skeleton](skeleton.md) |
 | [Spinner](spinner.md) | Ne kadarının bittiği biliniyorsa | [ProgressBar](progress-bar.md) |
 | [Spinner](spinner.md) | Bir butonun işi sürüyorsa | [Button](button.md) |
-| [Skeleton](skeleton.md) | Bütün ekran yükleniyorsa | [LoadingPaws](loading-paws.md) |
+| [Skeleton](skeleton.md) | Bütün ekran yükleniyorsa | [LoadingState](loading-state.md) |
 | [Skeleton](skeleton.md) | Beklenen şey butona basınca başladıysa: butonun kendi `loading` hâli vardır | [Button](button.md) |
 | [Skeleton](skeleton.md) | Ne kadarının bittiği biliniyorsa | [ProgressBar](progress-bar.md) |
 | [Skeleton](skeleton.md) | Hiç içerik yoksa | [EmptyState](empty-state.md) |
@@ -60,7 +60,7 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [AudioPlayer](audio-player.md) | Yalnızca ne kadar kaldığı gösterilecekse | [ProgressBar](progress-bar.md) |
 | [VideoPlayer](video-player.md) | Yalnızca ses varsa | [AudioPlayer](audio-player.md) |
 | [VideoPlayer](video-player.md) | Tek kare yetiyorsa | [LearningImage](learning-image.md) |
-| [VideoPlayer](video-player.md) | Tofy bir şeye tepki verecekse | [TofyStage](tofy-stage.md) |
+| [VideoPlayer](video-player.md) | Tofy bir şeye tepki verecekse | [CharacterStage](character-stage.md) |
 
 ## Kim için, nerede
 

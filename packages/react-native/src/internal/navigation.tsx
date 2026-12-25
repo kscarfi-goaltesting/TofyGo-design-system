@@ -1,13 +1,13 @@
 import type { Ref } from 'react';
 import { StyleSheet, Text, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import type { IconSize, NavigationBarSize } from '@tofygo/core';
-import type { IconData } from '@tofygo/icons';
-import { overrideColors, type Tokens, type TypeStyle } from '@tofygo/tokens/native';
+import type { IconSize, NavigationBarSize } from '@ds/core';
+import type { IconData } from '@ds/icons';
+import { overrideColors, type Tokens, type TypeStyle } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { Indicator } from '../Indicator/Indicator.tsx';
 import { Tooltip } from '../Tooltip/Tooltip.tsx';
-import { TokensContext, useTofy, useTokens } from '../TofyProvider/context.ts';
+import { TokensContext, useApp, useTokens } from '../AppProvider/context.ts';
 import { InkContext } from './ink.ts';
 import { animate, curve, fade, type Keyframes, transitions } from './motion.ts';
 import { PressBox } from './press.tsx';
@@ -15,7 +15,7 @@ import { fromTokens } from './styles.ts';
 
 /** Boy verilmezse kitle belirler: çocuğun ikonu ve dokunma yeri daha büyüktür. */
 export function useNavigationSize(size: NavigationBarSize | undefined): NavigationBarSize {
-  const { audience } = useTofy();
+  const { audience } = useApp();
   return size ?? (audience === 'child' ? 'lg' : 'md');
 }
 

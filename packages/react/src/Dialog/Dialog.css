@@ -1,12 +1,12 @@
 /* Kabı, perdesi ve hareketi `internal/overlay.css` içindedir. Dar pencerede genişlik ekranındır. */
-.tg-dialog {
-  --_width: var(--tg-dialog-width-md);
+.ds-dialog {
+  --_width: var(--ds-dialog-width-md);
 }
 
-.tg-dialog:where([data-size='sm']) {
-  --_width: var(--tg-dialog-width-sm);
+.ds-dialog:where([data-size='sm']) {
+  --_width: var(--ds-dialog-width-sm);
 }
 
-.tg-dialog:where([data-size='lg']) {
-  --_width: var(--tg-dialog-width-lg);
+.ds-dialog:where([data-size='lg']) {
+  --_width: var(--ds-dialog-width-lg);
 }

@@ -4,7 +4,7 @@ import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { SpellRow } from './SpellRow.tsx';
 
 const letters = [...'tac'].map((letter) => ({ id: letter, letter }));
-const texts = (container: Element) => [...container.querySelectorAll('.tg-spell-row__word .tg-letter')].map((slot) => slot.querySelector('.tg-letter__face')?.textContent ?? '').join('|');
+const texts = (container: Element) => [...container.querySelectorAll('.ds-spell-row__word .ds-letter')].map((slot) => slot.querySelector('.ds-letter__face')?.textContent ?? '').join('|');
 
 describe('SpellRow', () => {
   it('dokunulan harf ilk boş yere oturur, yerdeki harf geri döner', async () => {
@@ -74,16 +74,16 @@ describe('SpellRow', () => {
         <SpellRow word="umbrella" letters={[...'umbrella'].map((letter, index) => ({ id: String(index), letter }))} />
       </div>,
     );
-    expect(container.querySelector('.tg-spell-row')!.scrollWidth).toBeLessThanOrEqual(300);
-    const rows = [...container.querySelectorAll<HTMLElement>('.tg-spell-row__word .tg-letter')].map((slot) => slot.getBoundingClientRect().top);
+    expect(container.querySelector('.ds-spell-row')!.scrollWidth).toBeLessThanOrEqual(300);
+    const rows = [...container.querySelectorAll<HTMLElement>('.ds-spell-row__word .ds-letter')].map((slot) => slot.getBoundingClientRect().top);
     expect(rows.filter((top) => top === rows[0]).length).toBe(4);
   });
 
   it('azaltılmış harekette harf uçmaz, yerinde belirir', async () => {
     const { container, getByRole } = await render(<SpellRow word="cat" letters={letters} />, { motion: 'reduce' });
     await userEvent.click(getByRole('button', { name: 'Letter c' }));
-    const slot = container.querySelector<HTMLElement>('.tg-spell-row__word .tg-letter')!;
+    const slot = container.querySelector<HTMLElement>('.ds-spell-row__word .ds-letter')!;
     expect(slot.dataset['flying']).not.toBe('move');
-    expect(slot.querySelector('.tg-letter__face')!.textContent).toBe('c');
+    expect(slot.querySelector('.ds-letter__face')!.textContent).toBe('c');
   });
 });

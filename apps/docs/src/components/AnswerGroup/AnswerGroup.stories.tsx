@@ -1,5 +1,5 @@
-import { answerOptionSizes, useAnswerFlow } from '@tofygo/core';
-import { AnswerGroup, FeedbackBar, Stack, Text } from '@tofygo/ui';
+import { answerOptionSizes, useAnswerFlow } from '@ds/core';
+import { AnswerGroup, FeedbackBar, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const words = [

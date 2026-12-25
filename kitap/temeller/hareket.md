@@ -1,7 +1,7 @@
 ---
 description: "Ağır kalkar, hızlı basar, iz bırakır."
 icon: wave-square
-tone: dusk
+tone: welcome
 keywords:
   - "animasyon"
   - "animation"

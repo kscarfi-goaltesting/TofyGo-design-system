@@ -1,10 +1,12 @@
+import { language } from '../brand.js';
 import { checkCopy } from '../words.js';
 import { inCounterExample, leaves, meta, nameOf, tagOf, textOf, written } from './shared.js';
 
 /** Ekranda görünen ya da ekran okuyucunun söylediği prop'lar. */
 const copyProp = /^(?:label|title|subtitle|description|message|hint|helper|placeholder|caption|alt|question|sentence|children|aria-(?:label|description|valuetext|roledescription)|\w+(?:Label|Title|Text|Message|Hint))$/;
 const notCopy = /^(?:code|pre|kbd|samp|style|script)$/;
-const exam = /toefl/i;
+/** Kodda, rotada ve dosya adında geçmeyen söz: `TOEFL` gibi. Markanın dil dosyasında yazılıdır. */
+const codeWord = (/** @type {string} */ text) => language.code?.find(({ word }) => new RegExp(word, 'i').test(text));
 
 /** @type {import('eslint').Rule.RuleModule} */
 export default {
@@ -12,7 +14,7 @@ export default {
     {
       type: 'object',
       properties: {
-        /** Ekranı okuyan. Dosyada `<TofyProvider audience="adult">` varsa içi yetişkindir. */
+        /** Ekranı okuyan. Dosyada `<AppProvider audience="adult">` varsa içi yetişkindir. */
         audience: { enum: ['child', 'parent', 'teacher', 'adult'] },
         counterExamples: { type: 'array', items: { type: 'string' } },
         /** Aranmayan denetimler: `length` taşma denenen uzun metinde kapatılır. */
@@ -26,7 +28,7 @@ export default {
     const say = (/** @type {any} */ node, /** @type {string} */ message) => context.report({ node, messageId: 'found', data: { message } });
     const audienceAt = (/** @type {any} */ node) => {
       for (let parent = node; parent; parent = parent.parent) {
-        const value = tagOf(parent) === 'TofyProvider' && written(parent, 'audience');
+        const value = tagOf(parent) === 'AppProvider' && written(parent, 'audience');
         if (value === 'child') return value;
         if (value === 'adult') return audience === 'child' ? 'adult' : audience;
       }
@@ -54,13 +56,16 @@ export default {
         if (copyProp.test(nameOf(node.key))) for (const leaf of leaves(node.value)) check(leaf, textOf(leaf));
       },
       Identifier(/** @type {any} */ node) {
-        if (exam.test(node.name)) say(node, `Do not use "TOEFL" in code names. Name what the child does: "ListeningTask".`);
+        const found = codeWord(node.name);
+        if (found) say(node, `Do not use "${found.word}" in code names. ${found.say}: "${found.name}".`);
       },
       Literal(/** @type {any} */ node) {
-        if (typeof node.value === 'string' && /^\.{0,2}\//.test(node.value) && exam.test(node.value)) say(node, `Do not use "TOEFL" in routes and file names. Name what the child does: "/listening".`);
+        const found = typeof node.value === 'string' && /^\.{0,2}\//.test(node.value) && codeWord(node.value);
+        if (found) say(node, `Do not use "${found.word}" in routes and file names. ${found.say}: "${found.route}".`);
       },
       Program(/** @type {any} */ node) {
-        if (exam.test(context.filename.split(/[\\/]/).at(-1) ?? '')) say(node, 'Do not use "TOEFL" in file names. Name what the child does: "ListeningTask.tsx".');
+        const found = codeWord(context.filename.split(/[\\/]/).at(-1) ?? '');
+        if (found) say(node, `Do not use "${found.word}" in file names. ${found.say}: "${found.file}".`);
       },
     };
   },

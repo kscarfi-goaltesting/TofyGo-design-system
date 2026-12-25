@@ -1,17 +1,17 @@
 {
-  "name": "@tofygo/art",
+  "name": "@ds/art",
   "version": "1.0.0",
   "private": true,
-  "description": "Marka çizimleri, değiştirilmeden: logo, şehir damgaları, şehir sahneleri, kelime çizimleri ve fontlar.",
+  "description": "Markanın çizimleri, değiştirilmeden: logo, şehir damgaları ve sahneleri, kelime çizimleri, fontlar. Dosyalar markadan üretilir.",
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": ["*.css"],
   "exports": {
     ".": { "react-native": "./src/index.native.ts", "default": "./src/index.ts" },
-    "./native": { "types": "./native/index.d.ts", "react-native": "./native/index.js", "default": "./native/web.js" },
-    "./native/extra": { "types": "./native/extra.d.ts", "react-native": "./native/extra.js", "default": "./native/extra.web.js" },
-    "./fonts.css": "./assets/font/fonts.css",
-    "./assets/*": "./assets/*",
+    "./native": { "types": "./generated/native/index.d.ts", "react-native": "./generated/native/index.js", "default": "./generated/native/web.js" },
+    "./native/extra": { "types": "./generated/native/extra.d.ts", "react-native": "./generated/native/extra.js", "default": "./generated/native/extra.web.js" },
+    "./fonts.css": "./generated/assets/font/fonts.css",
+    "./assets/*": "./generated/assets/*",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -21,28 +21,24 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       },
-      "./native": { "types": "./native/index.d.ts", "react-native": "./native/index.js", "default": "./native/web.js" },
-      "./native/extra": { "types": "./native/extra.d.ts", "react-native": "./native/extra.js", "default": "./native/extra.web.js" },
-      "./fonts.css": "./assets/font/fonts.css",
-      "./assets/*": "./assets/*",
+      "./native": { "types": "./generated/native/index.d.ts", "react-native": "./generated/native/index.js", "default": "./generated/native/web.js" },
+      "./native/extra": { "types": "./generated/native/extra.d.ts", "react-native": "./generated/native/extra.js", "default": "./generated/native/extra.web.js" },
+      "./fonts.css": "./generated/assets/font/fonts.css",
+      "./assets/*": "./generated/assets/*",
       "./package.json": "./package.json"
     }
   },
-  "files": ["dist", "assets", "native", "LICENSE-THIRD-PARTY.md"],
+  "files": ["dist", "generated"],
   "scripts": {
-    "generate": "node build/generate.ts",
-    "preview": "node build/contact-sheet.ts",
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"test/*.test.ts\""
   },
+  "dependencies": {
+    "@ds/brand": "workspace:*"
+  },
   "devDependencies": {
     "@types/node": "catalog:",
-    "@types/pngjs": "catalog:",
-    "playwright": "catalog:",
-    "pngjs": "catalog:",
-    "subset-font": "catalog:",
-    "svgo": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:"
   }

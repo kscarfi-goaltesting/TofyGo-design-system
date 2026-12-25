@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { listItemSizes } from '@tofygo/core';
+import { listItemSizes } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { List } from '../ListItem/ListItem.tsx';
 import { ChildRow } from './ChildRow.tsx';

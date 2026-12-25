@@ -1,9 +1,9 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef } from 'react';
 import { StyleSheet, Text, TextInput, View, type HostInstance, type TextInputInstance } from 'react-native';
-import { searchItems, TagInputTexts, useMessages, useTagInput, type TagInputProps as CoreTagInputProps } from '@tofygo/core';
-import { CloseIcon } from '@tofygo/icons';
+import { searchItems, TagInputTexts, useMessages, useTagInput, type TagInputProps as CoreTagInputProps } from '@ds/core';
+import { CloseIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { useEffects, useTokens } from '../AppProvider/context.ts';
 import { announce, moveFocus } from '../internal/announce.ts';
 import { restOfRow } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';

@@ -1,12 +1,12 @@
-.tg-art {
+.ds-art {
   display: block;
 }
 
-.tg-art:where([data-ready]) {
-  animation: tg-fade var(--tg-motion-fade) backwards;
+.ds-art:where([data-ready]) {
+  animation: ds-fade var(--ds-motion-fade) backwards;
 }
 
-.tg-art > :where(svg) {
+.ds-art > :where(svg) {
   display: block;
   inline-size: 100%;
   block-size: 100%;

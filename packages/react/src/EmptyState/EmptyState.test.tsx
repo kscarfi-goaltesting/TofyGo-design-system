@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { resetWarnings } from '@tofygo/core';
+import { resetWarnings } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { EmptyState } from './EmptyState.tsx';
@@ -12,14 +12,14 @@ describe('EmptyState', () => {
     await expectNoAxeProblems(screen.container);
   });
 
-  it('Tofy yalnızca çocuk ekranında durur', async () => {
+  it('karakter yalnızca çocuk ekranında durur', async () => {
     resetWarnings();
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const child = await render(<EmptyState title="No friends yet" tofy="peek-in" />);
-    expect(child.container.querySelector('.tg-tofy-stage')).not.toBeNull();
+    const child = await render(<EmptyState title="No friends yet" character="peek-in" />);
+    expect(child.container.querySelector('.ds-character-stage')).not.toBeNull();
     await child.unmount();
-    const adult = await render(<EmptyState title="No reports yet" tofy="peek-in" />, { audience: 'adult' });
-    expect(adult.container.querySelector('.tg-tofy-stage')).toBeNull();
+    const adult = await render(<EmptyState title="No reports yet" character="peek-in" />, { audience: 'adult' });
+    expect(adult.container.querySelector('.ds-character-stage')).toBeNull();
     expect(warn).toHaveBeenCalledOnce();
     warn.mockRestore();
   });

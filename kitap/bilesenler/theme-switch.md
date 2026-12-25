@@ -1,7 +1,7 @@
 ---
 description: "Açık, koyu ya da cihazın ayarı; yetişkinin ayarlar ekranında durur."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "ThemeSwitch"
   - "tema seçimi koyu mod karanlık mod"
@@ -163,7 +163,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Değer** | Temayı kendi değiştirmez ve saklamaz. Seçimi TofyProvider’a `theme` olarak sen verirsin. |
+| **Değer** | Temayı kendi değiştirmez ve saklamaz. Seçimi AppProvider’a `theme` olarak sen verirsin. |
 | **Başlangıç** | İlk açılışta `auto` ver. Kişi seçene kadar cihazın ayarı geçerlidir. |
 | **Dar kap** | Tek satıra sığmazsa ikonlar gider, yazının iki yanındaki boşluk aynı kalır. Boşluk ancak 320 px telefonda 12 px’e iner. |
 | **Uzun metin** | Yoktur: üç kısa sözü bileşenin kendisindedir. |
@@ -252,7 +252,7 @@ import { useState } from 'react';
 import { ThemeSwitch, type ThemeChoice } from '@tofygo/react';
 
 export default function Example() {
-  // Seçimi TofyProvider'a `theme` olarak ver ve sakla: bir sonraki açılışta aynı tema gelsin.
+  // Seçimi AppProvider'a `theme` olarak ver ve sakla: bir sonraki açılışta aynı tema gelsin.
   const [theme, setTheme] = useState<ThemeChoice>('auto');
   return <ThemeSwitch value={theme} onChange={setTheme} />;
 }
@@ -269,7 +269,7 @@ import { useState } from 'react';
 import { ThemeSwitch, type ThemeChoice } from '@tofygo/react-native';
 
 export default function Example() {
-  // Seçimi TofyProvider'a `theme` olarak ver ve sakla: bir sonraki açılışta aynı tema gelsin.
+  // Seçimi AppProvider'a `theme` olarak ver ve sakla: bir sonraki açılışta aynı tema gelsin.
   const [theme, setTheme] = useState<ThemeChoice>('auto');
   return <ThemeSwitch value={theme} onChange={setTheme} />;
 }

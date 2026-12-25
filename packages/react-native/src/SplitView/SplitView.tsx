@@ -1,10 +1,10 @@
 import { useEffect, useEffectEvent, useRef } from 'react';
 import { BackHandler, Platform, StyleSheet, View, type HostInstance } from 'react-native';
-import { SplitViewTexts, useMessages, type SplitViewProps as CoreSplitViewProps } from '@tofygo/core';
-import { ArrowLeftIcon } from '@tofygo/icons';
+import { SplitViewTexts, useMessages, type SplitViewProps as CoreSplitViewProps } from '@ds/core';
+import { ArrowLeftIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { Divider } from '../Divider/Divider.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { moveFocus } from '../internal/announce.ts';
 import { ContainerProvider, RowContext, useContainer } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';

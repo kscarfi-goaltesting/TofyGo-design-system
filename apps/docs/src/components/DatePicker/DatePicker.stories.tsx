@@ -1,5 +1,5 @@
-import { datePickerSizes } from '@tofygo/core';
-import { DatePicker, Grid, OverlayPreview, Stack } from '@tofygo/ui';
+import { datePickerSizes } from '@ds/core';
+import { DatePicker, Grid, OverlayPreview, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

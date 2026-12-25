@@ -13,9 +13,9 @@ export default {
   anatomy: {
     story: 'WithAction',
     parts: [
-      { name: 'Haber', selector: '.tg-notice__title', text: 'Ne olduğunu bir cümleyle söyler.' },
-      { name: 'Eylem', selector: '.tg-notice__action', text: 'İsteğe bağlı tek iş. Aynı iş ekranda da bulunur.' },
-      { name: 'Kapat', selector: '.tg-icon-button', text: 'Süreyi beklemeden kapatır.' },
+      { name: 'Haber', selector: '.ds-notice__title', text: 'Ne olduğunu bir cümleyle söyler.' },
+      { name: 'Eylem', selector: '.ds-notice__action', text: 'İsteğe bağlı tek iş. Aynı iş ekranda da bulunur.' },
+      { name: 'Kapat', selector: '.ds-icon-button', text: 'Süreyi beklemeden kapatır.' },
     ],
   },
   rules: [

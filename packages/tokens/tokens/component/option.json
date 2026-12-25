@@ -103,7 +103,7 @@
       "default": {
         "$value": "{icon.primary}"
       },
-      "critical": {
+      "danger": {
         "$value": "{icon.default}"
       },
       "disabled": {

@@ -1,7 +1,7 @@
 ---
 description: "Çocuğa ne demeyiz, yerine ne deriz."
 icon: ban
-tone: coral
+tone: play
 keywords:
   - "kelime"
 ---

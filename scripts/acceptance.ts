@@ -5,11 +5,11 @@
 // Öbür denetimlerden farkı: tek tek parçalara değil, sistemin verdiği söze bakar. Aynı boydaki kontroller gerçekten eşit mi,
 // tek bir ham renk her çıktıyı değiştiriyor mu, renk görmeyen biri durumları ayırıyor mu, ekranlar baştan sona oynanıyor mu?
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { BrowserContext, Locator, Page } from 'playwright';
+import { PNG } from 'pngjs';
 import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
 import { readApi } from './lib/api.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
@@ -17,9 +17,9 @@ import { components, kebab } from './lib/components.ts';
 import { meanings } from './lib/meanings.ts';
 import { showStory } from './lib/story.ts';
 import { serve } from './lib/serve.ts';
+import { defaultBrand } from '../packages/brand/build/read.ts';
 import { root } from './lib/site.ts';
 
-const { PNG } = createRequire(join(root, 'packages/motion/package.json'))('pngjs') as { PNG: { sync: { read(data: Buffer): { width: number; height: number; data: Uint8Array } } } };
 
 const { values } = parseArgs({ options: { base: { type: 'string' }, only: { type: 'string' }, haric: { type: 'string' }, yalniz: { type: 'string' }, json: { type: 'string' }, jobs: { type: 'string', default: '4' } } });
 if (!values.base) throw new Error('Derlenmiş sitenin adresi gerekli: --base http://127.0.0.1:…');
@@ -79,31 +79,18 @@ async function sizes(): Promise<Outcome> {
   return { summary: `${controls.length} kontrol, iki platform, ${measured} ölçüm: aynı boy aynı yükseklikte (32, 40, 48, 56, 64 px)`, problems };
 }
 
-/** Storybook'u değişen tokenlarla gerçekten derler. Yalnızca Button hikâyeleri alınır, gerisi yayındaki ayarın aynısıdır. */
-function buildStorybook(copy: string) {
+/** Storybook'u değişen markayla gerçekten derler. Yalnızca Button hikâyeleri alınır, gerisi yayındaki ayarın aynısıdır. */
+function buildStorybook(copy: string, env: Record<string, string>) {
   const folder = join(copy, '.storybook');
   mkdirSync(folder);
   writeFileSync(join(folder, 'preview.ts'), "export { default } from '../../../apps/docs/.storybook/preview.tsx';\n");
-  writeFileSync(join(folder, 'main.ts'), `import base from '../../../apps/docs/.storybook/main.ts';
-
-export default {
-  ...base,
-  stories: ['../../../apps/docs/src/components/Button/Button.stories.tsx'],
-  staticDirs: [],
-  viteFinal: async (config, options) => {
-    const next = await base.viteFinal(config, options);
-    const others = Object.entries(next.resolve.alias).map(([find, replacement]) => ({ find, replacement }));
-    next.resolve.alias = [{ find: /^@tofygo\\/tokens\\/(tokens\\.css|css)$/, replacement: ${JSON.stringify(join(copy, 'dist/tokens.css'))} }, ...others];
-    return next;
-  },
-};
-`);
-  execFileSync('pnpm', ['exec', 'storybook', 'build', '-c', folder, '-o', join(copy, 'site'), '--quiet'], { cwd: join(root, 'apps/docs'), stdio: 'pipe', env: { ...process.env, STORYBOOK_DISABLE_TELEMETRY: '1' }, maxBuffer: 1 << 28 });
+  writeFileSync(join(folder, 'main.ts'), "import base from '../../../apps/docs/.storybook/main.ts';\n\nexport default { ...base, stories: ['../../../apps/docs/src/components/Button/Button.stories.tsx'] };\n");
+  execFileSync('pnpm', ['exec', 'storybook', 'build', '-c', folder, '-o', join(copy, 'site'), '--quiet'], { cwd: join(root, 'apps/docs'), stdio: 'pipe', env: { ...process.env, ...env, STORYBOOK_DISABLE_TELEMETRY: '1' }, maxBuffer: 1 << 28 });
 }
 const buttonColor = async (storybook: string) => {
   const page = await browser.newPage();
   await open(page, `${storybook}/iframe.html?id=button--primary&viewMode=story`);
-  const color = await page.locator('.tg-button').first().evaluate((el) => getComputedStyle(el).backgroundColor);
+  const color = await page.locator('.ds-button').first().evaluate((el) => getComputedStyle(el).backgroundColor);
   await page.close();
   return color;
 };
@@ -111,38 +98,40 @@ const rgb = (hex: string) => `rgb(${[1, 3, 5].map((at) => parseInt(hex.slice(at,
 /** Tek bir ham renk değişince web, React Native ve Figma çıktısı birlikte değişir; derlenen Storybook'ta Button yeni renkle boyanır. Marka rengi ise sessizce değişmez. */
 async function token(): Promise<Outcome> {
   const problems: string[] = [];
-  const source = join(root, 'packages/tokens');
   // Yeni kopyalanan depoda bu klasör yoktur.
   mkdirSync(join(root, '.gorsel'), { recursive: true });
   const copy = mkdtempSync(join(root, '.gorsel/token-'));
   const next = '#7f4dd6';
-  const run = (...args: string[]) => execFileSync('node', args, { cwd: copy, stdio: 'pipe' }).toString();
+  // Marka klasörü depo dışında da durabilir: kopyada `brands.json` olmadığı için çıktı kopyanın içine yazılır.
+  const env = { DS_BRANDS: join(copy, 'brands'), BRAND: defaultBrand };
+  const own = join(env.DS_BRANDS, defaultBrand);
+  const run = (...args: string[]) => execFileSync('node', args, { cwd: root, stdio: 'pipe', env: { ...process.env, ...env } }).toString();
   try {
-    for (const part of ['build', 'tokens', 'package.json', 'tsconfig.json']) cpSync(join(source, part), join(copy, part), { recursive: true });
-    symlinkSync(join(source, 'node_modules'), join(copy, 'node_modules'));
-    run('build/set-color.ts', 'passport.500', next);
+    cpSync(join(root, 'brands', defaultBrand), own, { recursive: true, filter: (file) => !/\/(?:tools|node_modules)(?:\/|$)/.test(file.slice(root.length)) });
+    run('packages/brand/build/color.ts', defaultBrand, `brand.500=${next}`);
     let guarded = false;
     try {
-      run('build/build.ts');
+      run('packages/brand/build/cli.ts', defaultBrand);
     } catch (error) {
       guarded = /8350da/i.test(String((error as { stderr: Buffer }).stderr));
     }
     if (!guarded) problems.push('Marka rengi değişti ve derleme durmadı');
     // Marka kendi değerini değiştirirse: onun yayımladığı dosya ve ham renk birlikte yenilenir.
-    const brand = join(copy, 'tokens/brand-source.json');
-    writeFileSync(brand, readFileSync(brand, 'utf8').replaceAll(/#8350da/gi, next));
-    run('build/build.ts');
+    const published = join(own, 'tokens/source.json');
+    writeFileSync(published, readFileSync(published, 'utf8').replaceAll(/#8350da/gi, next));
+    run('packages/brand/build/cli.ts', defaultBrand);
+    const [was, now] = [join(root, 'packages/tokens/dist'), join(own, 'dist/tokens')];
     const outputs = ['tokens.css', 'native.js', 'index.js', 'figma.json', 'meta.json'];
-    const count = (folder: string, file: string, color: string) => readFileSync(join(folder, 'dist', file), 'utf8').toLowerCase().split(color).length - 1;
-    const before = outputs.map((file) => count(source, file, '#8350da'));
+    const count = (folder: string, file: string, color: string) => readFileSync(join(folder, file), 'utf8').toLowerCase().split(color).length - 1;
+    const before = outputs.map((file) => count(was, file, '#8350da'));
     for (const [i, file] of outputs.entries()) {
       if (before[i] === 0) continue;
-      if (count(copy, file, '#8350da') > 0) problems.push(`${file} içinde eski renk kaldı`);
-      if (count(copy, file, next) < before[i]!) problems.push(`${file} yeni rengi ${count(copy, file, next)} yerde taşıyor, ${before[i]} yerde olmalı`);
+      if (count(now, file, '#8350da') > 0) problems.push(`${file} içinde eski renk kaldı`);
+      if (count(now, file, next) < before[i]!) problems.push(`${file} yeni rengi ${count(now, file, next)} yerde taşıyor, ${before[i]} yerde olmalı`);
     }
     const old = await buttonColor(`${base}/storybook`);
     if (old !== rgb('#8350da')) problems.push(`Yayındaki Storybook'ta Button ${old}, ${rgb('#8350da')} olmalı`);
-    buildStorybook(copy);
+    buildStorybook(copy, env);
     const served = await serve(join(copy, 'site'));
     const painted = await buttonColor(served.url).finally(served.close);
     if (painted !== rgb(next)) problems.push(`Yeni tokenlarla derlenen Storybook'ta Button ${painted}, ${rgb(next)} olmalı`);
@@ -159,7 +148,7 @@ const sights: Record<string, number[]> = {
   döteranopi: [0.367322, 0.860646, -0.227968, 0.280085, 0.672501, 0.047413, -0.01182, 0.04294, 0.968881],
   tritanopi: [1.255528, -0.076749, -0.178779, -0.078411, 0.930809, 0.147602, 0.004733, 0.691367, 0.3039],
 };
-type Shot = ReturnType<typeof PNG.sync.read>;
+interface Shot { width: number; height: number; data: Uint8Array }
 /** Görüntülerin birbirinden ayrıldığı dikdörtgen. Ölçüm yalnızca burada yapılır: ekranın kalanı zaten aynıdır. */
 function changed(shots: Shot[]): { left: number; top: number; width: number; height: number } | null {
   const [first, ...rest] = shots.map((shot) => new Uint32Array(shot.data.buffer, shot.data.byteOffset, shot.width * shot.height));
@@ -281,7 +270,7 @@ async function sight(): Promise<Outcome> {
 }
 
 /** Tofy'nin duran karelerinin adları. React Native önizlemesinde sınıf adı yoktur, Tofy çizdiği dosyadan tanınır. */
-const poses = (JSON.parse(readFileSync(join(root, 'packages/motion/manifest.json'), 'utf8')) as { motions: { name: string }[] }).motions.map(({ name }) => name);
+const poses = (JSON.parse(readFileSync(join(root, 'packages/motion/generated/manifest.json'), 'utf8')) as { motions: { name: string }[] }).motions.map(({ name }) => name);
 /** Akış boyunca her kareye bakılır: hareketin ortasında sayfa yana kaymaz, görünen Tofy bir taneyi geçmez. Beşte birinden soluk kare görünmez sayılır. */
 const watch = (page: Page) => page.evaluate((names) => {
   const still = new RegExp(`/(${names.join('|')})(-[\\w-]{8})?\\.png`);
@@ -296,9 +285,9 @@ const watch = (page: Page) => page.evaluate((names) => {
   };
   const frame = () => {
     seen.wide = Math.max(seen.wide, document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    const found = new Set<Element>(document.querySelectorAll('.tg-tofy-stage'));
+    const found = new Set<Element>(document.querySelectorAll('.ds-character-stage'));
     for (const image of document.querySelectorAll('img')) if (still.test(image.src)) found.add(image.parentElement!.parentElement!);
-    for (const group of document.querySelectorAll('svg > g[clip-path*="__lottie_element"]')) if (!group.closest('.tg-tofy-stage')) found.add(group.closest('svg')!.parentElement!.parentElement!);
+    for (const group of document.querySelectorAll('svg > g[clip-path*="__lottie_element"]')) if (!group.closest('.ds-character-stage')) found.add(group.closest('svg')!.parentElement!.parentElement!);
     const now = [...found].map((el) => ({ el, opacity: visible(el) })).filter(({ opacity }) => opacity >= 0.2);
     if (now.length > seen.most) Object.assign(seen, { most: now.length, where: now.map(({ el, opacity }) => `${el.getAttribute('data-motion-name') ?? 'Tofy'} %${Math.round(opacity * 100)}`).join(' ve ') });
     requestAnimationFrame(frame);
@@ -369,7 +358,7 @@ async function screens(): Promise<Outcome> {
       ['baştan başlar', async (p) => { await press(p, 'Go on'); await see(p, 'What is the talk about?'); }],
     ],
     cevap: [
-      ['Tofy cevaptan önce ekranda değil', async (p) => { await see(p, 'It is raining. What do you need?'); if (await p.locator('.tg-tofy-stage').count()) throw new Error('Tofy cevap verilmeden ekranda'); }],
+      ['Tofy cevaptan önce ekranda değil', async (p) => { await see(p, 'It is raining. What do you need?'); if (await p.locator('.ds-character-stage').count()) throw new Error('Tofy cevap verilmeden ekranda'); }],
       ['doğru şık', async (p) => { await press(p, 'umbrella'); await p.getByRole('button', { name: 'Next', exact: true }).waitFor(); }],
       ['geçilir', (p) => press(p, 'Next')],
     ],
@@ -573,8 +562,8 @@ async function coverage(): Promise<Outcome> {
   const [web, native] = [exported('react'), exported('react-native')];
   for (const name of leeward) if (!components.some((component) => component.name === name)) problems.push(`Leeward'daki ${name} yok`);
   for (const { name, ...on } of components) {
-    if (on.web && !new RegExp(`/${name}\\.tsx'`).test(web)) problems.push(`${name} @tofygo/react içinde yok`);
-    if (on.native && !new RegExp(`/${name}\\.tsx'`).test(native)) problems.push(`${name} @tofygo/react-native içinde yok`);
+    if (on.web && !new RegExp(`/${name}\\.tsx'`).test(web)) problems.push(`${name} @ds/react içinde yok`);
+    if (on.native && !new RegExp(`/${name}\\.tsx'`).test(native)) problems.push(`${name} @ds/react-native içinde yok`);
   }
   return { summary: `Leeward'ın ${leeward.length} genel bileşeninin hepsi var. ${components.length} bileşenin ${components.filter((c) => c.web).length} tanesi web'de, ${components.filter((c) => c.native).length} tanesi React Native'de`, problems };
 }
@@ -584,11 +573,11 @@ async function toolbar(): Promise<Outcome> {
   const problems: string[] = [];
   const checks: [string, (page: Page) => Promise<boolean>][] = [
     ['theme:dark', (p) => p.locator('.doc-live').first().evaluate((el) => el.closest('[data-theme]')!.getAttribute('data-theme') === 'dark')],
-    ['audience:adult', async (p) => (await p.locator('.doc-stage .tg-button').first().boundingBox())!.height === 48],
+    ['audience:adult', async (p) => (await p.locator('.doc-stage .ds-button').first().boundingBox())!.height === 48],
     ['contrast:high', (p) => p.locator('.doc-live').first().evaluate((el) => el.closest('[data-contrast]')!.getAttribute('data-contrast') === 'high')],
     ['sight:deuteranopia', (p) => p.evaluate(() => document.documentElement.dataset.vision === 'deuteranopia')],
     ['motion:reduce', (p) => p.locator('.doc-live').first().evaluate((el) => !!el.closest('[data-motion=reduce]'))],
-    ['text:200', async (p) => (await p.locator('.doc-stage .tg-button__label').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize))) >= 40],
+    ['text:200', async (p) => (await p.locator('.doc-stage .ds-button__label').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize))) >= 40],
     ['locale:tr', (p) => p.locator('.doc-live').first().evaluate((el) => el.getAttribute('lang') === 'tr')],
     ['platform:native', (p) => p.locator('.doc-stage iframe').first().waitFor({ timeout: 8000 }).then(() => true)],
   ];

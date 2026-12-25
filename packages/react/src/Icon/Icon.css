@@ -1,4 +1,4 @@
-.tg-icon {
+.ds-icon {
   display: inline-block;
   flex: none;
   inline-size: var(--_size);
@@ -6,57 +6,57 @@
   color: var(--_color);
   fill: currentcolor;
   overflow: visible;
-  --_size: var(--tg-size-icon-sm);
-  --_color: var(--tg-icon-default);
+  --_size: var(--ds-size-icon-sm);
+  --_color: var(--ds-icon-default);
 }
 
-.tg-icon:where([data-size='md']) {
-  --_size: var(--tg-size-icon-md);
+.ds-icon:where([data-size='md']) {
+  --_size: var(--ds-size-icon-md);
 }
 
-.tg-icon:where([data-size='lg']) {
-  --_size: var(--tg-size-icon-lg);
+.ds-icon:where([data-size='lg']) {
+  --_size: var(--ds-size-icon-lg);
 }
 
-.tg-icon:where([data-tone='soft']) {
-  --_color: var(--tg-icon-soft);
+.ds-icon:where([data-tone='soft']) {
+  --_color: var(--ds-icon-soft);
 }
 
-.tg-icon:where([data-tone='primary']) {
-  --_color: var(--tg-icon-primary);
+.ds-icon:where([data-tone='primary']) {
+  --_color: var(--ds-icon-primary);
 }
 
-.tg-icon:where([data-tone='correct']) {
-  --_color: var(--tg-icon-correct);
+.ds-icon:where([data-tone='correct']) {
+  --_color: var(--ds-icon-correct);
 }
 
-.tg-icon:where([data-tone='not-yet']) {
-  --_color: var(--tg-icon-not-yet);
+.ds-icon:where([data-tone='not-yet']) {
+  --_color: var(--ds-icon-not-yet);
 }
 
-.tg-icon:where([data-tone='info']) {
-  --_color: var(--tg-icon-info);
+.ds-icon:where([data-tone='info']) {
+  --_color: var(--ds-icon-info);
 }
 
-.tg-icon:where([data-tone='ink']) {
-  --_color: var(--tg-icon-ink);
+.ds-icon:where([data-tone='reward']) {
+  --_color: var(--ds-icon-reward);
 }
 
-.tg-icon:where([data-tone='inherit']) {
+.ds-icon:where([data-tone='inherit']) {
   --_color: currentcolor;
 }
 
-.tg-icon :where(path[data-tone='ink']) {
-  fill: var(--tg-icon-ink);
+.ds-icon :where(path[data-tone='reward']) {
+  fill: var(--ds-icon-reward);
 }
 
 /* Koyu ya da açık sistem temasında ikon yanındaki yazının rengini alır: marka renkleri orada zeminle birlikte değişmez. */
 @media (forced-colors: active) {
-  .tg-icon {
+  .ds-icon {
     color: inherit;
   }
 
-  .tg-icon :where(path[data-tone='ink']) {
+  .ds-icon :where(path[data-tone='reward']) {
     fill: currentcolor;
   }
 }

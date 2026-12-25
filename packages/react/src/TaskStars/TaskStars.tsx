@@ -1,5 +1,5 @@
-import { TaskStarsTexts, useMessages, type TaskStarsProps as CoreTaskStarsProps } from '@tofygo/core';
-import { StarIcon } from '@tofygo/icons';
+import { TaskStarsTexts, useMessages, type TaskStarsProps as CoreTaskStarsProps } from '@ds/core';
+import { StarIcon } from '@ds/icons';
 import { cx } from '../internal/cx.ts';
 import { useMoment } from '../internal/moment.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
@@ -18,7 +18,7 @@ export function TaskStars({ value, size = 'md', animated, testID, className, id,
     <span
       ref={ref}
       id={id}
-      className={cx('tg-task-stars', className)}
+      className={cx('ds-task-stars', className)}
       data-size={size}
       data-playing={playing ? (reduced ? 'fade' : 'settle') : undefined}
       data-testid={testID}
@@ -29,9 +29,9 @@ export function TaskStars({ value, size = 'md', animated, testID, className, id,
       }}
     >
       {stars.map((star) => (
-        <svg key={star} className="tg-task-stars__star" viewBox={`0 0 ${StarIcon.grid} ${StarIcon.grid}`} data-place={star} aria-hidden="true" focusable="false">
+        <svg key={star} className="ds-task-stars__star" viewBox={`0 0 ${StarIcon.grid} ${StarIcon.grid}`} data-place={star} aria-hidden="true" focusable="false">
           <path d={shape} />
-          {star <= value && <path className="tg-task-stars__full" data-star={star} d={shape} />}
+          {star <= value && <path className="ds-task-stars__full" data-star={star} d={shape} />}
         </svg>
       ))}
     </span>

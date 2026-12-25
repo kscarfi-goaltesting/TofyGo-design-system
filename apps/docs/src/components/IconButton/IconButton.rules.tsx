@@ -1,5 +1,5 @@
-import { BookmarkIcon, ListenIcon, StarIcon, TuningIcon } from '@tofygo/icons';
-import { IconButton, Stack, Text } from '@tofygo/ui';
+import { BookmarkIcon, ListenIcon, StarIcon, TuningIcon } from '@ds/icons';
+import { IconButton, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

@@ -1,9 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { commonTexts, letterWidth, useMessages, type ButtonProps as CoreButtonProps } from '@tofygo/core';
+import { commonTexts, letterWidth, useMessages, type ButtonProps as CoreButtonProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
@@ -19,7 +19,7 @@ export interface ButtonProps extends CoreButtonProps, NativeProps {}
 export function Button({ children, onPress, variant = 'primary', size, icon, iconPosition = 'start', loading, loadingLabel, disabled: off, fullWidth, accessibilityLabel, testID, style, ref }: ButtonProps) {
   const disabled = useDisabled(off);
   useAdultOnly('xs', size === 'xs');
-  useAdultOnly('critical', variant === 'critical');
+  useAdultOnly('danger', variant === 'danger');
   const messages = useMessages(commonTexts);
   const t = useTokens();
   const fitItem = useFitItem();

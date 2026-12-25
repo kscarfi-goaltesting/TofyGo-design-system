@@ -1,6 +1,6 @@
 import { fireEvent } from '@testing-library/react-native';
-import { surfaceTones } from '@tofygo/core';
-import { getTokens } from '@tofygo/tokens/native';
+import { surfaceTones } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
@@ -23,29 +23,29 @@ describe('Surface', () => {
         ))}
       </>,
     );
-    for (const name of surfaceTones) expect(flat(getByTestId(name)).backgroundColor).toBe(tone[name === 'street-light' ? 'streetLight' : name].surface);
+    for (const name of surfaceTones) expect(flat(getByTestId(name)).backgroundColor).toBe(tone[name].surface);
   });
 
   it('koyu temada renkli kart ışıklı kalır, aynı ton tam ekranda geceye döner', async () => {
     const [light, dark] = [getTokens(), getTokens({ theme: 'dark' })];
     const { getByTestId, getByText } = await render(
       <>
-        <Surface tone="mint" testID="card">
+        <Surface tone="success" testID="card">
           <Text>card</Text>
         </Surface>
-        <Surface tone="mint" fill testID="screen">
+        <Surface tone="success" fill testID="screen">
           <Text>screen</Text>
         </Surface>
       </>,
       { theme: 'dark' },
     );
-    expect([flat(getByTestId('card')).backgroundColor, flat(getByText('card')).color]).toEqual([light.tone.mint.surface, light.text.default]);
-    expect([flat(getByTestId('screen')).backgroundColor, flat(getByText('screen')).color]).toEqual([dark.tone.mint.surface, dark.text.default]);
+    expect([flat(getByTestId('card')).backgroundColor, flat(getByText('card')).color]).toEqual([light.tone.success.surface, light.text.default]);
+    expect([flat(getByTestId('screen')).backgroundColor, flat(getByText('screen')).color]).toEqual([dark.tone.success.surface, dark.text.default]);
   });
 
   it('dev iz ölçü gelince çizilir, okuyucu onu atlar', async () => {
     const { getByTestId, toJSON } = await render(
-      <Surface paw="bottom-right" testID="surface">
+      <Surface emblem="bottom-right" testID="surface">
         <Text>We were here!</Text>
       </Surface>,
     );
@@ -55,9 +55,9 @@ describe('Surface', () => {
     expect(JSON.stringify(toJSON())).toContain('"aria-hidden":true');
   });
 
-  it('şehir verilince dev izin parmaklarında dört ayrı şehir görünür, iz en az 480 olur', async () => {
+  it('şehir verilince dev izin parçalarında dört ayrı şehir görünür, iz en az 480 olur', async () => {
     const { getByTestId, toJSON } = await render(
-      <Surface paw="bottom-right" city="london" testID="surface">
+      <Surface emblem="bottom-right" city="london" testID="surface">
         <Text>We were here!</Text>
       </Surface>,
     );
@@ -82,46 +82,46 @@ describe('Surface', () => {
     expect(flat(getByTestId('card')).borderRadius).toBeGreaterThan(0);
   });
 
-  it('Passport yüzeyin ana butonu zeminin tersidir; içindeki başka yüzey kendi butonuna döner', async () => {
+  it('marka yüzeyinin ana butonu zeminin tersidir; içindeki başka yüzey kendi butonuna döner', async () => {
     const { getByTestId } = await render(
-      <Surface tone="passport">
-        <Button testID="on-passport">Continue</Button>
-        <Surface tone="night">
-          <Button testID="on-night">Start</Button>
+      <Surface tone="brand">
+        <Button testID="on-brand">Continue</Button>
+        <Surface tone="finale">
+          <Button testID="on-finale">Start</Button>
         </Surface>
-        <Surface tone="dusk">
-          <Button testID="on-dusk">Listen</Button>
+        <Surface tone="welcome">
+          <Button testID="on-welcome">Listen</Button>
         </Surface>
       </Surface>,
     );
     const { fill } = getTokens({ theme: 'dark' });
     const drawn = (id: string) => JSON.stringify(getByTestId(id).toJSON());
-    expect(drawn('on-passport')).toContain(`"backgroundColor":"${fill.inverse.default}"`);
-    for (const id of ['on-night', 'on-dusk']) expect(drawn(id)).toContain(`"backgroundColor":"${fill.primary.default}"`);
+    expect(drawn('on-brand')).toContain(`"backgroundColor":"${fill.inverse.default}"`);
+    for (const id of ['on-finale', 'on-welcome']) expect(drawn(id)).toContain(`"backgroundColor":"${fill.primary.default}"`);
   });
 
   it('aynı tonun içindeki kart çizilmez: girintisi, köşesi ve zemini kalkar', async () => {
     const { getByTestId } = await render(
-      <Surface tone="paper" padding="none">
-        <Surface tone="paper" rounded testID="same">
+      <Surface tone="record" padding="none">
+        <Surface tone="record" rounded testID="same">
           {null}
         </Surface>
-        <Surface tone="sun" rounded>
-          <Surface tone="paper" rounded testID="again">
+        <Surface tone="notice" rounded>
+          <Surface tone="record" rounded testID="again">
             {null}
           </Surface>
         </Surface>
         <Card>
-          <Surface tone="paper" rounded testID="card">
+          <Surface tone="record" rounded testID="card">
             {null}
           </Surface>
         </Card>
       </Surface>,
     );
     // Card kendi zeminini çizer: içindeki yüzey yine karttır.
-    expect(flat(getByTestId('card')).backgroundColor).toBe(getTokens().tone.paper.surface);
+    expect(flat(getByTestId('card')).backgroundColor).toBe(getTokens().tone.record.surface);
     expect(flat(getByTestId('same'))).toMatchObject({ backgroundColor: 'transparent', borderRadius: 0 });
-    expect(flat(getByTestId('again')).backgroundColor).toBe(getTokens().tone.paper.surface);
+    expect(flat(getByTestId('again')).backgroundColor).toBe(getTokens().tone.record.surface);
     expect(flat(getByTestId('again')).borderRadius).toBeGreaterThan(0);
   });
 });

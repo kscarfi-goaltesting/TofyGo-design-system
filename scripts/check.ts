@@ -15,7 +15,7 @@ const targets = pick(positionals);
 const steps = values.only?.split(',');
 const names = targets.map((c) => c.name);
 const wants = (step: string) => !steps || steps.includes(step);
-const cache = '/tmp/tofygo-cache';
+const cache = '/tmp/ds-cache';
 mkdirSync(cache, { recursive: true });
 
 interface Result { step: string; problems: string[]; note?: string }

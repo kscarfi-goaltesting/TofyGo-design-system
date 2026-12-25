@@ -56,16 +56,16 @@
     "back": {
       "fill": {
         "$type": "color",
-        "$value": "{tone.dusk.surface}",
+        "$value": "{tone.welcome.surface}",
         "$description": "Kapalı taşın yüzü"
       },
-      "paw": {
+      "emblem": {
         "$type": "color",
-        "$value": "{tone.dusk.paw}"
+        "$value": "{tone.welcome.emblem}"
       },
       "pressed": {
         "$type": "color",
-        "$value": "{tone.dusk.paw}"
+        "$value": "{tone.welcome.emblem}"
       }
     }
   }

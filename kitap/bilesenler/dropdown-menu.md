@@ -1,7 +1,7 @@
 ---
 description: "Bir butondan açılan işler listesi."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "DropdownMenu"
   - "açılır menü üç nokta"
@@ -66,7 +66,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/critical-last-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/critical-last-yap.png" alt="Yap: Silme en sonda, ayrı bölümde ve ikonuyla duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/danger-last-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/danger-last-yap.png" alt="Yap: Silme en sonda, ayrı bölümde ve ikonuyla duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Silme en sonda, ayrı bölümde ve ikonuyla duruyor.
@@ -76,7 +76,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/critical-last-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/critical-last-yapma.png" alt="Yapma: Silme, öbür satırların arasında."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dropdown-menu/danger-last-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dropdown-menu/danger-last-yapma.png" alt="Yapma: Silme, öbür satırların arasında."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Silme, öbür satırların arasında.
@@ -299,7 +299,7 @@ export default function Example() {
           { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast('Rename') },
           { id: 'send', label: 'Send to parents', icon: SendIcon, onPress: () => setLast('Send to parents') },
           { id: 'names', label: 'Show names', selected: names, onPress: () => setNames(!names) },
-          { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setLast('Delete') },
+          { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setLast('Delete') },
         ]}
       />
       <Text tone="soft">Last action: {last}</Text>
@@ -335,7 +335,7 @@ export default function Example() {
           { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast('Rename') },
           { id: 'send', label: 'Send to parents', icon: SendIcon, onPress: () => setLast('Send to parents') },
           { id: 'names', label: 'Show names', selected: names, onPress: () => setNames(!names) },
-          { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setLast('Delete') },
+          { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setLast('Delete') },
         ]}
       />
       <Text tone="soft">Last action: {last}</Text>

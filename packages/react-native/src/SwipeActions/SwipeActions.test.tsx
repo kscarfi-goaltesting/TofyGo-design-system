@@ -2,7 +2,7 @@ import { act, fireEvent, userEvent, within } from '@testing-library/react-native
 import { Dimensions, StyleSheet } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
-import { PrinterIcon, TrashIcon } from '@tofygo/icons';
+import { PrinterIcon, TrashIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { ListItem } from '../ListItem/ListItem.tsx';
 import { SwipeActions } from './SwipeActions.tsx';
@@ -17,7 +17,7 @@ const row = (onPrint: () => void, onDelete: () => void, onOpen = () => {}) => (
   <SwipeActions
     menuLabel="Actions for Deniz"
     actions={[
-      { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: onDelete },
+      { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: onDelete },
       { id: 'print', label: 'Print', icon: PrinterIcon, onPress: onPrint },
     ]}
   >

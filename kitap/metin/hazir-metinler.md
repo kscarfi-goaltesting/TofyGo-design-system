@@ -1,7 +1,7 @@
 ---
 description: "Bileşenlerin içinde duran bütün sözler, İngilizce ve Türkçe."
 icon: language
-tone: passport
+tone: brand
 keywords:
   - "çeviri"
   - "messages"
@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Hazır metinler
 
-Bileşenler 332 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `TofyProvider` bileşenine `messages` verin.
+Bileşenler 332 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `AppProvider` bileşenine `messages` verin.
 
 ## Kendi butonunuzda
 
@@ -338,7 +338,7 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `info` | Note | Bilgi |
 | `correct` | Done | Tamam |
 | `not-yet` | Not yet | Henüz değil |
-| `critical` | Important | Önemli |
+| `danger` | Important | Önemli |
 
 ## Tooltip
 
@@ -593,7 +593,7 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | --- | --- | --- |
 | `done` | Done | Tamam |
 
-## PawProgress
+## SkillProgress
 
 | Anahtar | English | Türkçe |
 | --- | --- | --- |
@@ -651,7 +651,7 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `value` | 3 ink drops | 3 mürekkep damlası |
 | `gained` | 3 more ink drops. 10 in all. | 3 damla daha. Toplam 10. |
 
-## TofyStage
+## CharacterStage
 
 | Anahtar | English | Türkçe |
 | --- | --- | --- |
@@ -697,7 +697,7 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `action` | Continue | Devam et |
 | `ink` | 3 more ink drops | 3 mürekkep damlası daha |
 
-## LoadingPaws
+## LoadingState
 
 | Anahtar | English | Türkçe |
 | --- | --- | --- |

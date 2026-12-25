@@ -29,7 +29,7 @@ function report(scroller: HTMLElement, bar: HTMLElement, covered: number) {
   pinned.set(scroller, known);
   // Hepsi aynı dibe yapışır, üst üste binen çubuklardan en yükseği örter. Yapışmayan kabın içindeki çubuk örtmez. Odak halkasına da yer kalır.
   const most = Math.max(...[...known.bars].map(([own, height]) => (own.closest('[data-loose]') ? 0 : height)));
-  const room = `(${known.base === 'auto' ? '0px' : known.base} + ${most}px + var(--tg-offset-focus) + var(--tg-line-width-focus))`;
+  const room = `(${known.base === 'auto' ? '0px' : known.base} + ${most}px + var(--ds-offset-focus) + var(--ds-line-width-focus))`;
   scroller.style.scrollPaddingBlockEnd = `calc${room}`;
   // Çubuğun kendi butonu o payın içindedir. Payı geri vermezse tarayıcı ona odaklanınca sayfayı boşuna kaydırır (`base.css`).
   for (const own of known.bars.keys()) own.style.setProperty('--_pinned', `calc(-1 * ${room})`);

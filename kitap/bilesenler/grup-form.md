@@ -1,7 +1,7 @@
 ---
 description: "Yazma, seçme ve ayarlama. Alanın adı hep görünür."
 icon: pen-to-square
-tone: lilac
+tone: calm
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 

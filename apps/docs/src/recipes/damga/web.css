@@ -9,27 +9,27 @@
 
 .stamp__art {
   inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
-  rotate: calc(var(--tg-tilt-stamp) * 1deg);
+  rotate: calc(var(--ds-tilt-stamp) * 1deg);
 
   /* Yukarıda bekler, hızlı basar. Bekleme token'ın içindedir. */
   animation:
-    stamp-press var(--tg-motion-stamp-press) both,
-    stamp-fade var(--tg-motion-fade) both;
+    stamp-press var(--ds-motion-stamp-press) both,
+    stamp-fade var(--ds-motion-fade) both;
 }
 
 .stamp__ring {
   inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
   aspect-ratio: 1;
-  border: var(--tg-line-width-focus) solid var(--tg-tone-paper-paw);
+  border: var(--ds-line-width-focus) solid var(--ds-tone-record-emblem);
   border-radius: 50%;
 
   /* Bastıktan sonra mürekkep halkası açılır ve söner: iz bırakır. */
-  animation: stamp-ring var(--tg-motion-stamp-ring) both;
+  animation: stamp-ring var(--ds-motion-stamp-ring) both;
 }
 
 @keyframes stamp-press {
   from {
-    transform: scale(var(--tg-scale-stamp));
+    transform: scale(var(--ds-scale-stamp));
   }
 }
 
@@ -51,6 +51,6 @@
 
   100% {
     opacity: 0;
-    transform: scale(var(--tg-scale-stamp));
+    transform: scale(var(--ds-scale-stamp));
   }
 }

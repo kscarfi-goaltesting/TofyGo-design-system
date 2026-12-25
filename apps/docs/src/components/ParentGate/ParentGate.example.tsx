@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { SettingsIcon } from '@tofygo/icons';
-import { Button, Heading, ParentGate, Stack } from '@tofygo/ui';
+import { SettingsIcon } from '@ds/icons';
+import { Button, Heading, ParentGate, Stack } from '@ds/ui';
 
 export default function Example() {
   const [asking, setAsking] = useState(false);

@@ -1,7 +1,7 @@
 ---
 description: "Bir kelimenin her oyunda aynı duran kartı: çizim üstte ve büyük, kelime altında."
 icon: gamepad
-tone: mint
+tone: success
 keywords:
   - "WordCard"
   - "kelime kartı"
@@ -314,7 +314,7 @@ const press: Keyframes = {
 - Çizim ayrıca okunmaz: kelime zaten altında yazar.
 - Basılan kartta kelimeyi yalnızca buton söyler, kartın içi ikinci kez okunmaz.
 - Durum renkten başka işaret ve kelimeyle de söylenir.
-- Native’de çalıcıyı uygulama verir: `TofyProvider` içindeki `createAudio`.
+- Native’de çalıcıyı uygulama verir: `AppProvider` içindeki `createAudio`.
 
 ## Kod
 
@@ -387,7 +387,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `text` (zorunlu) | `string` |  | İngilizce kelime. |
-| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo'nun kelime çizimi. |
+| `word` | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
 | `source` | `ImageSource` |  | Uygulamanın görseli. |
 | `onPress` | `() => void` |  | Verilirse kartın tamamı dokunulur. |
 | `status` | `'idle' \| 'selected' \| 'correct' \| 'not-yet'` | `'idle'` | Kartın durumu: seçili, doğru ya da henüz değil. |

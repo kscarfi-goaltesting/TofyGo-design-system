@@ -1,4 +1,4 @@
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { ContentLanguage, ControlSize, FieldProps } from './shared.ts';
 
 export const textFieldKinds = ['text', 'email', 'phone', 'url'] as const;

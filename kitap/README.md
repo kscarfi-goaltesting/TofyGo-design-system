@@ -1,7 +1,7 @@
 ---
 description: "Sekiz yaş ve üstü çocukların İngilizce yolculuğu için tek tasarım dili."
 icon: paw
-tone: passport
+tone: brand
 layout: landing
 ---
 

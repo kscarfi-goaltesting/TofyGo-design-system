@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import type { CardProps as CoreCardProps } from '@tofygo/core';
-import { CheckCircleIcon } from '@tofygo/icons';
-import { overrideColors, type Tokens } from '@tofygo/tokens/native';
-import { TokensContext, useTokens } from '../TofyProvider/context.ts';
+import type { CardProps as CoreCardProps } from '@ds/core';
+import { CheckCircleIcon } from '@ds/icons';
+import { overrideColors, type Tokens } from '@ds/tokens/native';
+import { TokensContext, useTokens } from '../AppProvider/context.ts';
 import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { Mark } from '../internal/Mark.tsx';
@@ -17,7 +17,7 @@ export interface CardProps extends CoreCardProps, NativeProps {}
 /** Pasif kartta ikonlar da yazının rengindedir. */
 const inactiveTokens = fromTokens((t: Tokens) => {
   const ink = t.card.disabledText;
-  return overrideColors(t, { 'icon.default': ink, 'icon.primary': ink, 'icon.ink': ink });
+  return overrideColors(t, { 'icon.default': ink, 'icon.primary': ink, 'icon.reward': ink });
 });
 
 /**

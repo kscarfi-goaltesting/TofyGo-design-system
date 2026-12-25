@@ -1,7 +1,7 @@
 ---
 description: "İçerik gelene kadar yerini tutan, kıpırdamayan açık lila biçim."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "Skeleton"
   - "iskelet yükleniyor yer tutucu"
@@ -53,7 +53,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ### Başkasını seçin
 
-- Bütün ekran yükleniyorsa: [LoadingPaws](loading-paws.md)
+- Bütün ekran yükleniyorsa: [LoadingState](loading-state.md)
 - Beklenen şey butona basınca başladıysa: butonun kendi `loading` hâli vardır: [Button](button.md)
 - Ne kadarının bittiği biliniyorsa: [ProgressBar](progress-bar.md)
 - Hiç içerik yoksa: [EmptyState](empty-state.md)
@@ -291,7 +291,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `avatar.radius.md` | 20 px |  |
+| `avatar.radius.md` | 20 px | `radius.place.md` |
 | `avatar.size.md` | 48 px |  |
 | `list-item.description.default` | çocuk Atkinson Hyperlegible Next 400, 18/1.5, yetişkin Atkinson Hyperlegible Next 400, 15/1.4 | `list-item.description.lg` |
 | `list-item.gap.default` | çocuk 16 px, yetişkin 12 px | `list-item.gap.lg` |
@@ -313,4 +313,4 @@ Doğrudan okuduğu anlamsal değerler: `radius.full` `radius.inner` `type.body` 
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>LoadingPaws</strong></td><td>Ekran gelene kadar sırayla dolan dört parmakla beklendiğini söyler.</td><td><a href="loading-paws.md">loading-paws.md</a></td><td></td></tr><tr><td><strong>Spinner</strong></td><td>Bir şey beklenirken pati izinin dört parmağını sırayla doldurur.</td><td><a href="spinner.md">spinner.md</a></td><td></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="empty-state.md">empty-state.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>LoadingState</strong></td><td>Ekran gelene kadar sırayla dolan dört parmakla beklendiğini söyler.</td><td><a href="loading-state.md">loading-state.md</a></td><td></td></tr><tr><td><strong>Spinner</strong></td><td>Bir şey beklenirken pati izinin dört parmağını sırayla doldurur.</td><td><a href="spinner.md">spinner.md</a></td><td></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="empty-state.md">empty-state.md</a></td><td></td></tr></tbody></table>

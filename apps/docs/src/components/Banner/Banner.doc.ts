@@ -12,12 +12,12 @@ export default {
   anatomy: {
     story: 'WithAction',
     parts: [
-      { name: 'Şerit', selector: '.tg-banner__panel', text: 'Kenardan kenara tek renk zemin. Köşesi yoktur, sayfadan renk farkıyla ayrılır.' },
-      { name: 'İkon yastığı', selector: '.tg-notice__icon', text: 'Tonu yalnızca bu küçük daire taşır.' },
-      { name: 'Başlık', selector: '.tg-notice__title', text: 'Ne olduğunu tek cümleyle söyler.' },
-      { name: 'Açıklama', selector: '.tg-notice__description', text: 'Neyin hâlâ çalıştığını ya da ne yapılacağını söyler.' },
-      { name: 'Eylem', selector: '.tg-notice__action', text: 'İsteğe bağlı tek iş, sessiz ve küçük buton.' },
-      { name: 'Kapatma', selector: '.tg-icon-button', text: '`onClose` verilince çıkar. Verilmezse şerit durum düzelene kadar kalır.' },
+      { name: 'Şerit', selector: '.ds-banner__panel', text: 'Kenardan kenara tek renk zemin. Köşesi yoktur, sayfadan renk farkıyla ayrılır.' },
+      { name: 'İkon yastığı', selector: '.ds-notice__icon', text: 'Tonu yalnızca bu küçük daire taşır.' },
+      { name: 'Başlık', selector: '.ds-notice__title', text: 'Ne olduğunu tek cümleyle söyler.' },
+      { name: 'Açıklama', selector: '.ds-notice__description', text: 'Neyin hâlâ çalıştığını ya da ne yapılacağını söyler.' },
+      { name: 'Eylem', selector: '.ds-notice__action', text: 'İsteğe bağlı tek iş, sessiz ve küçük buton.' },
+      { name: 'Kapatma', selector: '.ds-icon-button', text: '`onClose` verilince çıkar. Verilmezse şerit durum düzelene kadar kalır.' },
     ],
   },
   rules: [
@@ -58,7 +58,7 @@ export default {
       { keys: 'Enter ya da Boşluk', does: 'Odaktaki butona basar. Şerit kapanınca odak geldiği yere döner.' },
     ],
     says: ['Note: No internet right now. Lessons on this phone still work.', 'Close, button'],
-    notes: ['Şerit gelince ekran okuyucu onu kendiliğinden söyler. `critical` olan web\'de beklemeden, öbürleri sırası gelince okunur.', 'Web\'de adını başlığından alan bir bölgedir, ekran okuyucuyla bölgeler arasında gezerken bulunur.'],
+    notes: ['Şerit gelince ekran okuyucu onu kendiliğinden söyler. `danger` olan web\'de beklemeden, öbürleri sırası gelince okunur.', 'Web\'de adını başlığından alan bir bölgedir, ekran okuyucuyla bölgeler arasında gezerken bulunur.'],
   },
   related: ['Alert', 'Toast', 'PageHeader'],
 } satisfies ComponentDoc;

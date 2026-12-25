@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { CommonProps, NamedProps } from './shared.ts';
 
 export const listItemSizes = ['sm', 'md', 'lg'] as const;

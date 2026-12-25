@@ -6,7 +6,7 @@ export interface AvatarGroupProps extends CommonProps {
   /** Grubun adı: "Class 4A". Ekran okuyucu söyler. */
   label: string;
   /** Gösterilecek kişiler. `id` benzersizdir. */
-  avatars: readonly (Pick<AvatarProps, 'name' | 'ink' | 'city' | 'item'> & { id: string })[];
+  avatars: readonly (Pick<AvatarProps, 'name' | 'color' | 'city' | 'item'> & { id: string })[];
   /** Bu sayıdan fazlası "+3" diye yazılır. */
   max?: number | undefined;
   /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */

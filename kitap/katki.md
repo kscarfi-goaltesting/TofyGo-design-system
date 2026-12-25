@@ -1,7 +1,7 @@
 ---
 description: "Yeni bir ize yer var. Önce var olana bakın, sonra ekleyin."
 icon: code-branch
-tone: paper
+tone: record
 keywords:
   - "yeni bileşen"
   - "commit"
@@ -41,7 +41,7 @@ Prop tipi `packages/core/src/components` içinde bir kez yazılır. İki kütüp
 
 ### Token’ını açın
 
-Kendi dosyasını `packages/tokens/tokens/component` içine koyun, `pnpm tokens` çalıştırın.
+Kendi dosyasını `packages/tokens/tokens/component` içine koyun, `pnpm marka` çalıştırın.
 
 {% endstep %}
 
@@ -86,10 +86,10 @@ Açık, koyu, 390 px ve 1280 px. Testten geçmek yetmez.
 
 | Komut | Ne yapar |
 | --- | --- |
-| `pnpm install && pnpm tokens` | Depoyu ilk indirince: bağımlılıkları kurar, token dosyalarını üretir |
+| `pnpm install` | Depoyu ilk indirince: bağımlılıkları kurar, markanın çıktılarını üretir |
 | `pnpm storybook` | Bileşenleri yerelde açar |
 | `pnpm storybook:native` | React Native bileşenlerinin tarayıcı önizlemesini açar |
-| `pnpm tokens` | CSS, TypeScript, native ve Figma dosyalarını üretir |
+| `pnpm marka` | Marka ya da token değişince CSS, TypeScript, native ve Figma dosyalarını, çizimleri ve sesleri yeniden üretir |
 | `pnpm kitap` | Bu kitabın üretilen sayfalarını yazar ve siteyi derler |
 | `pnpm verify` | Bütün kalite kapılarını koşar. Göndermeden önce yeşil olmalı |
 

@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { getTokens } from '@tofygo/tokens/native';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { CheckboxGroup } from './CheckboxGroup.tsx';
 

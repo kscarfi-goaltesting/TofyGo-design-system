@@ -1,5 +1,5 @@
 import { userEvent } from '@testing-library/react-native';
-import { FlashcardsIcon } from '@tofygo/icons';
+import { FlashcardsIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';

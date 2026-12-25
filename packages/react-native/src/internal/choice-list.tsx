@@ -1,7 +1,7 @@
 import { useState, type ReactNode, type Ref } from 'react';
 import { StyleSheet, useWindowDimensions, View, type HostInstance, type LayoutChangeEvent } from 'react-native';
-import type { ChoiceOption } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { ChoiceOption } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import type { ChoiceSize } from './choice.tsx';
 import { useRoom } from './room.ts';
 

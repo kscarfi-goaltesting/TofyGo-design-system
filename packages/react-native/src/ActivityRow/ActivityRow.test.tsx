@@ -1,5 +1,5 @@
 import { userEvent } from '@testing-library/react-native';
-import { ListeningIcon } from '@tofygo/icons';
+import { ListeningIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { ActivityRow } from './ActivityRow.tsx';
 

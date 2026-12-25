@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { SettingsIcon } from '@tofygo/icons';
-import { Button, OverlayPreview, ParentGate, Stack, Text } from '@tofygo/ui';
+import { SettingsIcon } from '@ds/icons';
+import { Button, OverlayPreview, ParentGate, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const question = () => ({ a: 14, b: 6 });

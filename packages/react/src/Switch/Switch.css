@@ -1,39 +1,39 @@
 /* Açık ve kapalı yalnızca renkle değil, topuzun yeriyle ve içindeki onayla da ayrılır. */
-.tg-switch {
+.ds-switch {
   position: relative;
   isolation: isolate;
   display: block;
   flex: none;
   inline-size: var(--_width);
   block-size: var(--_height);
-  border: var(--_line) solid var(--_switch-border, var(--tg-switch-border-default));
+  border: var(--_line) solid var(--_switch-border, var(--ds-switch-border-default));
   border-radius: var(--_radius);
-  background-color: var(--tg-switch-track-off);
-  --_width: var(--tg-switch-width-md);
-  --_height: var(--tg-switch-height-md);
-  --_knob: var(--tg-switch-knob-md);
-  --_scale: var(--tg-switch-mark-scale-md);
-  --_line: var(--tg-line-width-control);
-  --_radius: var(--tg-radius-full);
-  --_state-fill: var(--tg-switch-track-on);
-  --_state-border: var(--tg-switch-track-on);
+  background-color: var(--ds-switch-track-off);
+  --_width: var(--ds-switch-width-md);
+  --_height: var(--ds-switch-height-md);
+  --_knob: var(--ds-switch-knob-md);
+  --_scale: var(--ds-switch-mark-scale-md);
+  --_line: var(--ds-line-width-control);
+  --_radius: var(--ds-radius-full);
+  --_state-fill: var(--ds-switch-track-on);
+  --_state-border: var(--ds-switch-track-on);
 }
 
-.tg-switch:where([data-size='sm']) {
-  --_width: var(--tg-switch-width-sm);
-  --_height: var(--tg-switch-height-sm);
-  --_knob: var(--tg-switch-knob-sm);
-  --_scale: var(--tg-switch-mark-scale-sm);
+.ds-switch:where([data-size='sm']) {
+  --_width: var(--ds-switch-width-sm);
+  --_height: var(--ds-switch-height-sm);
+  --_knob: var(--ds-switch-knob-sm);
+  --_scale: var(--ds-switch-mark-scale-sm);
 }
 
-.tg-switch:where([data-size='lg']) {
-  --_width: var(--tg-switch-width-lg);
-  --_height: var(--tg-switch-height-lg);
-  --_knob: var(--tg-switch-knob-lg);
-  --_scale: var(--tg-switch-mark-scale-lg);
+.ds-switch:where([data-size='lg']) {
+  --_width: var(--ds-switch-width-lg);
+  --_height: var(--ds-switch-height-lg);
+  --_knob: var(--ds-switch-knob-lg);
+  --_scale: var(--ds-switch-mark-scale-lg);
 }
 
-.tg-switch__knob {
+.ds-switch__knob {
   position: absolute;
   isolation: isolate;
   inset-block-start: var(--_inset);
@@ -45,64 +45,64 @@
   inline-size: var(--_knob);
   block-size: var(--_knob);
   border-radius: var(--_radius);
-  background-color: var(--tg-switch-knob-fill-off);
-  color: var(--tg-switch-mark);
-  transition: transform var(--tg-motion-toggle);
+  background-color: var(--ds-switch-knob-fill-off);
+  color: var(--ds-switch-mark);
+  transition: transform var(--ds-motion-toggle);
   --_inset: calc((var(--_height) - var(--_knob)) / 2 - var(--_line));
 }
 
-.tg-switch__knob::before {
+.ds-switch__knob::before {
   position: absolute;
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  background-color: var(--tg-switch-knob-fill-on);
+  background-color: var(--ds-switch-knob-fill-on);
   opacity: 0;
   content: '';
-  transition: opacity var(--tg-motion-state);
+  transition: opacity var(--ds-motion-state);
 }
 
-.tg-switch:where([data-on]) .tg-switch__knob {
+.ds-switch:where([data-on]) .ds-switch__knob {
   transform: translateX(calc(var(--_width) - var(--_height)));
 }
 
-.tg-switch:where([data-on]) .tg-switch__knob::before {
+.ds-switch:where([data-on]) .ds-switch__knob::before {
   opacity: 1;
 }
 
-.tg-switch__mark {
+.ds-switch__mark {
   display: grid;
   transform: scale(var(--_scale));
 }
 
 @media (hover: hover) {
-  .tg-choice:where(:hover) .tg-switch {
-    --_switch-border: var(--tg-switch-border-hover);
+  .ds-choice:where(:hover) .ds-switch {
+    --_switch-border: var(--ds-switch-border-hover);
   }
 }
 
-.tg-choice:where(:has(:disabled)) .tg-switch {
-  background-color: var(--tg-switch-track-disabled);
-  --_switch-border: var(--tg-switch-border-disabled);
-  --_state-fill: var(--tg-switch-track-disabled);
-  --_state-border: var(--tg-switch-border-disabled);
-  --tg-switch-knob-fill-off: var(--tg-switch-knob-fill-disabled);
-  --tg-switch-knob-fill-on: var(--tg-switch-knob-fill-disabled);
-  --tg-switch-mark: var(--tg-switch-track-disabled);
+.ds-choice:where(:has(:disabled)) .ds-switch {
+  background-color: var(--ds-switch-track-disabled);
+  --_switch-border: var(--ds-switch-border-disabled);
+  --_state-fill: var(--ds-switch-track-disabled);
+  --_state-border: var(--ds-switch-border-disabled);
+  --ds-switch-knob-fill-off: var(--ds-switch-knob-fill-disabled);
+  --ds-switch-knob-fill-on: var(--ds-switch-knob-fill-disabled);
+  --ds-switch-mark: var(--ds-switch-track-disabled);
 }
 
 @media (forced-colors: active) {
-  .tg-switch__knob {
+  .ds-switch__knob {
     forced-color-adjust: none;
     background-color: ButtonText;
     color: ButtonFace;
   }
 
-  .tg-switch__knob::before {
+  .ds-switch__knob::before {
     display: none;
   }
 
-  .tg-choice:where(:has(:disabled)) .tg-switch__knob {
+  .ds-choice:where(:has(:disabled)) .ds-switch__knob {
     background-color: GrayText;
   }
 }

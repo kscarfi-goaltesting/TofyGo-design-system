@@ -1,7 +1,7 @@
 ---
 description: "Dinleme ve konuşma. Her sesin yanında görünen bir işaret vardır."
 icon: volume-high
-tone: coral
+tone: play
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 

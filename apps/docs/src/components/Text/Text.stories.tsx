@@ -1,5 +1,5 @@
-import { textSizes } from '@tofygo/core';
-import { Stack, Text } from '@tofygo/ui';
+import { textSizes } from '@ds/core';
+import { Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

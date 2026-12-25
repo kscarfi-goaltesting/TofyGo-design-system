@@ -64,17 +64,17 @@ describe('SafeAreaScreen', () => {
 
   it('saat ve pil marka zemininde okunan renge geçer, öteki zeminde uygulamanın verdiği renk kalır', async () => {
     const colored = jest.spyOn(StatusBar, 'pushStackEntry');
-    const screen = (tone?: 'passport' | 'street-light' | 'lilac') => (
+    const screen = (tone?: 'brand' | 'accent' | 'calm') => (
       <SafeAreaScreen tone={tone}>
         <Text>Istanbul</Text>
       </SafeAreaScreen>
     );
     await render(screen());
-    await render(screen('lilac'));
+    await render(screen('calm'));
     expect(colored).not.toHaveBeenCalled();
-    await render(screen('passport'));
+    await render(screen('brand'));
     expect(colored).toHaveBeenLastCalledWith(expect.objectContaining({ barStyle: 'light-content' }));
-    await render(screen('street-light'));
+    await render(screen('accent'));
     expect(colored).toHaveBeenLastCalledWith(expect.objectContaining({ barStyle: 'dark-content' }));
     colored.mockRestore();
   });
@@ -100,7 +100,7 @@ describe('SafeAreaScreen', () => {
     await height(370);
     await touch(320);
     await height(260);
-    // Basılan yer 300, altında şıkkın kalanına ve Tofy'nin başına 80 yer: 380 - 260.
+    // Basılan yer 300, altında şıkkın kalanına ve karakterin başına 80 yer: 380 - 260.
     expect(scrollTo).toHaveBeenLastCalledWith({ y: 120, animated: true });
     scrollTo.mockClear();
     // Kaydıran dokunuş basış sayılmaz.
@@ -113,7 +113,7 @@ describe('SafeAreaScreen', () => {
     measure.mockRestore();
   });
 
-  it('kayan ekranda alttaki çubuktan taşan Tofy son öğeyi örtmez: içeriğin sonunda ona da yer vardır', async () => {
+  it('kayan ekranda alttaki çubuktan taşan karakter son öğeyi örtmez: içeriğin sonunda ona da yer vardır', async () => {
     const screen = await render(
       <SafeAreaScreen scroll footer={<Text>Bar</Text>}>
         <Text>Istanbul</Text>

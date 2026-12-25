@@ -1,4 +1,4 @@
-import { StarIcon } from '@tofygo/icons';
+import { StarIcon } from '@ds/icons';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';

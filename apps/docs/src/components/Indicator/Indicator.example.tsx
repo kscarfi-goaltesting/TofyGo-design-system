@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { PassportIcon } from '@tofygo/icons';
-import { IconButton, Indicator, Stack, Text } from '@tofygo/ui';
+import { PassportIcon } from '@ds/icons';
+import { IconButton, Indicator, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   const [fresh, setFresh] = useState(true);

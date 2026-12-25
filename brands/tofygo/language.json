@@ -1,0 +1,19 @@
+{
+  "$description": "Markanın dil kuralları. Çocuğa denmeyen genel sözler @ds/lint içindedir; burada yalnızca bu markaya özgü olanlar durur.",
+  "spelling": {
+    "wrong": "TOFYGO|TOFY Go|Tofygo\\b|tofygo'|(?<!@|`)\\btofygo\\b",
+    "right": "TofyGo (the app) or Tofy (the bear)"
+  },
+  "child": {
+    "TOEFL": "what the child will do: \"Listen and choose.\""
+  },
+  "code": [
+    {
+      "word": "TOEFL",
+      "say": "Name what the child does",
+      "name": "ListeningTask",
+      "route": "/listening",
+      "file": "ListeningTask.tsx"
+    }
+  ]
+}

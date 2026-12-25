@@ -1,6 +1,6 @@
-import { AnswerOptionTexts, useLocale, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
-import { loadWord } from '@tofygo/art';
-import { CheckIcon, NotYetIcon } from '@tofygo/icons';
+import { AnswerOptionTexts, useLocale, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@ds/core';
+import { loadWord } from '@ds/art';
+import { CheckIcon, NotYetIcon } from '@ds/icons';
 import { cx } from '../internal/cx.ts';
 import { Mark } from '../internal/Mark.tsx';
 import { usePress } from '../internal/press.ts';
@@ -28,7 +28,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       {...props}
       type="button"
       role="radio"
-      className={cx('tg-answer-option', 'tg-press', className)}
+      className={cx('ds-answer-option', 'ds-press', className)}
       data-size={size}
       data-layout={layout}
       data-status={status}
@@ -42,30 +42,30 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       tabIndex={tabIndex}
       onFocus={onFocus}
     >
-      <span className="tg-state" data-visible={(status !== 'idle' && status !== 'disabled') || undefined} />
-      {source !== undefined && <img className="tg-answer-option__art" src={String(source)} alt="" />}
-      {source === undefined && word && <SvgArt className={cx('tg-answer-option__art', !found && !missed && 'tg-spot')} name={word} load={() => loadWord(word)} />}
-      <span className="tg-answer-option__label">
+      <span className="ds-state" data-visible={(status !== 'idle' && status !== 'disabled') || undefined} />
+      {source !== undefined && <img className="ds-answer-option__art" src={String(source)} alt="" />}
+      {source === undefined && word && <SvgArt className={cx('ds-answer-option__art', !found && !missed && 'ds-spot')} name={word} load={() => loadWord(word)} />}
+      <span className="ds-answer-option__label">
         {label}
       </span>
       {grid ? (
         // Resim ve kelime yerinden oynamaz: sonuç öbür kartlardaki gibi köşeye basılır.
         status !== 'idle' && (
           <>
-            <span className="tg-hidden" lang={tag}>
+            <span className="ds-hidden" lang={tag}>
               {messages[status]}
             </span>
             <FaceBadge status={status === 'revealed' ? 'correct' : status} label={messages[status]} plain={status === 'selected' || status === 'disabled'} />
           </>
         )
       ) : (
-        <span className="tg-answer-option__result" lang={tag}>
+        <span className="ds-answer-option__result" lang={tag}>
           {status !== 'idle' && (
-            <span key={status} className="tg-answer-option__word">
+            <span key={status} className="ds-answer-option__word">
               {messages[status]}
             </span>
           )}
-          <span className="tg-answer-option__marks">
+          <span className="ds-answer-option__marks">
             <Mark icon={CheckIcon} visible={found} tone="correct" />
             <Mark icon={NotYetIcon} visible={missed} tone="not-yet" turn />
           </span>

@@ -1,8 +1,8 @@
 import { type Ref } from 'react';
 import { StyleSheet, Text, View, type HostInstance, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
-import type { LetterTileSize, LetterTileStatus } from '@tofygo/core';
-import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import type { LetterTileSize, LetterTileStatus } from '@ds/core';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { Lit, useLitTokens } from './lit.tsx';
 import { animate, fade, type Keyframes } from './motion.ts';
 import { PressBox } from './press.tsx';

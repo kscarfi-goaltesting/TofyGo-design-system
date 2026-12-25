@@ -1,7 +1,7 @@
 ---
 description: "Token okuyan her hareket kendiliğinden azalır. Kendi oynatıcınız varsa sorun."
 icon: wand-magic-sparkles
-tone: dusk
+tone: welcome
 keywords:
   - "hareket"
   - "animasyon"

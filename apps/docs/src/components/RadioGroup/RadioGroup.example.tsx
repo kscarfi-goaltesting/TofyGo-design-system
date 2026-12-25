@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RadioGroup } from '@tofygo/ui';
+import { RadioGroup } from '@ds/ui';
 
 const levels = [
   { value: 'easy', label: 'Easy', description: 'Short words.' },

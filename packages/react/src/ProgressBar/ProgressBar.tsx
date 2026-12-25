@@ -1,7 +1,7 @@
 import { useId, type CSSProperties } from 'react';
-import { clampNumber, formatNumber, ProgressBarTexts, ratioOf, useLocale, useMessages, warnOnce, type ProgressBarProps as CoreProgressBarProps } from '@tofygo/core';
-import { CheckCircleIcon } from '@tofygo/icons';
-import { useTofy } from '../TofyProvider/context.ts';
+import { clampNumber, formatNumber, ProgressBarTexts, ratioOf, useLocale, useMessages, warnOnce, type ProgressBarProps as CoreProgressBarProps } from '@ds/core';
+import { CheckCircleIcon } from '@ds/icons';
+import { useApp } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { Mark } from '../internal/Mark.tsx';
 import type { WebProps } from '../internal/web-props.ts';
@@ -11,7 +11,7 @@ export interface ProgressBarProps extends CoreProgressBarProps, WebProps<HTMLDiv
 export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLabel, size = 'md', testID, className, id, ref }: ProgressBarProps) {
   const messages = useMessages(ProgressBarTexts);
   const { locale } = useLocale();
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const labelId = useId();
   // Boş ders ya da daha gelmemiş sayı: çubuk boş durur.
   const max = clampNumber(whole, { min: 0 });
@@ -21,16 +21,16 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
   const done = max > 0 && number === max;
   warnOnce(audience === 'child' && !!valueLabel?.includes('%') && 'progress-bar:percent', `Çocuk ekranında yüzde yazılmaz: "${valueLabel}". "6 / 10" gibi sayılabilen bir şey yaz.`);
   return (
-    <div ref={ref} id={id} className={cx('tg-progress-bar', className)} data-size={size} data-beside={hideLabel || undefined} data-testid={testID}>
-      <span id={labelId} className={hideLabel ? 'tg-hidden' : 'tg-progress-bar__label'}>
+    <div ref={ref} id={id} className={cx('ds-progress-bar', className)} data-size={size} data-beside={hideLabel || undefined} data-testid={testID}>
+      <span id={labelId} className={hideLabel ? 'ds-hidden' : 'ds-progress-bar__label'}>
         {label}
       </span>
-      <span className="tg-progress-bar__value" aria-hidden="true">
+      <span className="ds-progress-bar__value" aria-hidden="true">
         <Mark icon={CheckCircleIcon} visible={done} tone="correct" />
         {text}
       </span>
       <div
-        className="tg-progress-bar__track"
+        className="ds-progress-bar__track"
         role="progressbar"
         aria-labelledby={labelId}
         aria-valuemin={0}
@@ -38,7 +38,7 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
         aria-valuenow={number ?? undefined}
         aria-valuetext={number === null ? messages.unknown : (valueLabel ?? messages.value(...written))}
       >
-        <span className="tg-progress-bar__fill" data-waiting={number === null || undefined} style={{ '--_ratio': ratioOf(number ?? 0, max) } as CSSProperties} />
+        <span className="ds-progress-bar__fill" data-waiting={number === null || undefined} style={{ '--_ratio': ratioOf(number ?? 0, max) } as CSSProperties} />
       </div>
     </div>
   );

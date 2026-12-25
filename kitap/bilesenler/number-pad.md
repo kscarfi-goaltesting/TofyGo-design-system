@@ -1,7 +1,7 @@
 ---
 description: "Sayıyı büyük tuşlarla yazdırır, telefonun klavyesini açmaz."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "NumberPad"
   - "sayı tuşları tuş takımı rakam"

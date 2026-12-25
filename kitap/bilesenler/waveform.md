@@ -1,7 +1,7 @@
 ---
 description: "Sesin sürdüğünü gösteren çubuklar."
 icon: volume-high
-tone: coral
+tone: play
 keywords:
   - "Waveform"
   - "ses dalgası"

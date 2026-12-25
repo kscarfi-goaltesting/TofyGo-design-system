@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ClassIcon, EditIcon, TrashIcon } from '@tofygo/icons';
-import { Card, ContextMenu, List, ListItem, Text } from '@tofygo/ui';
+import { ClassIcon, EditIcon, TrashIcon } from '@ds/icons';
+import { Card, ContextMenu, List, ListItem, Text } from '@ds/ui';
 
 export default function Example() {
   const [classes, setClasses] = useState(['Class 4A', 'Class 4B', 'Class 5A']);
@@ -14,7 +14,7 @@ export default function Example() {
             label={`More for ${name}`}
             items={[
               { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast(`Rename ${name}`) },
-              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setClasses(classes.filter((other) => other !== name)) },
+              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
             ]}
           >
             <ListItem title={name} icon={ClassIcon} onPress={() => setLast(`Open ${name}`)} />

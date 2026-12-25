@@ -1,11 +1,12 @@
 import { useEffect, useEffectEvent, useRef, useState, type CSSProperties } from 'react';
-import { useScreens, type ScreenTransitionProps as CoreScreenTransitionProps } from '@tofygo/core';
-import { breakpoints } from '@tofygo/tokens';
-import { TofyStage } from '../TofyStage/TofyStage.tsx';
-import { useEffects, useTofy } from '../TofyProvider/context.ts';
+import { hasCharacter } from '@ds/brand';
+import { useScreens, type ScreenTransitionProps as CoreScreenTransitionProps } from '@ds/core';
+import { breakpoints } from '@ds/tokens';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
+import { useEffects, useApp } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { useInterrupt } from '../internal/interrupt.ts';
-import { PawGlyph } from '../internal/paw.tsx';
+import { EmblemGlyph } from '../internal/emblem.tsx';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import { useMergedRef } from '../internal/refs.ts';
 import type { WebProps } from '../internal/web-props.ts';
@@ -17,7 +18,7 @@ const steps = [0, 1, 2];
 
 export function ScreenTransition({ screenKey, children, direction, kind, onEnd, testID, className, id, ref }: ScreenTransitionProps) {
   const effects = useEffects();
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const reduced = useReducedMotion();
   const { now, leaving, run, playing, ...way } = useScreens({ screenKey, children, direction, kind });
   const box = useRef<HTMLDivElement>(null);
@@ -29,8 +30,8 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
     observer.observe(box.current);
     return () => observer.disconnect();
   }, []);
-  /** Dar kapta Tofy geçer. Geniş kapta şehre CityWindow girer; burada yalnızca sayfa kayar. */
-  const isWalk = playing && way.kind === 'city' && !isWide && !reduced;
+  /** Dar kapta karakter geçer. Geniş kapta şehre CityWindow girer; burada yalnızca sayfa kayar. */
+  const isWalk = hasCharacter && playing && way.kind === 'city' && !isWide && !reduced;
 
   const end = () => {
     way.end();
@@ -54,20 +55,20 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
     <div
       ref={useMergedRef(box, ref)}
       id={id}
-      className={cx('tg-screen-transition', className)}
+      className={cx('ds-screen-transition', className)}
       data-direction={way.direction}
       data-playing={playing ? (isWalk ? 'walk' : 'page') : undefined}
       data-testid={testID}
     >
       {leaving && (
-        <div key={leaving.key} className="tg-screen-transition__screen" data-leaving="" inert aria-hidden="true">
+        <div key={leaving.key} className="ds-screen-transition__screen" data-leaving="" inert aria-hidden="true">
           {leaving.children}
         </div>
       )}
       <div
         key={now.key}
         ref={screen}
-        className="tg-screen-transition__screen"
+        className="ds-screen-transition__screen"
         onAnimationEnd={({ target, currentTarget }) => {
           if (playing && !isWalk && target === currentTarget && currentTarget.getAnimations().length === 0) end();
         }}
@@ -75,17 +76,17 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
         {now.children}
       </div>
       {playing && !isWalk && audience === 'child' && (
-        <div className="tg-screen-transition__steps" aria-hidden="true">
+        <div className="ds-screen-transition__steps" aria-hidden="true">
           {steps.map((step) => (
-            <span key={step} className="tg-screen-transition__step" style={{ '--_turn': step } as CSSProperties}>
-              <PawGlyph flat />
+            <span key={step} className="ds-screen-transition__step" style={{ '--_turn': step } as CSSProperties}>
+              <EmblemGlyph flat />
             </span>
           ))}
         </div>
       )}
       {isWalk && (
-        <div className="tg-screen-transition__walk" aria-hidden="true">
-          <TofyStage key={run} motion="pass-by" size="lg" alt="" onEnd={end} />
+        <div className="ds-screen-transition__walk" aria-hidden="true">
+          <CharacterStage key={run} motion="pass-by" size="lg" alt="" onEnd={end} />
         </div>
       )}
     </div>

@@ -12,10 +12,10 @@ export default {
   anatomy: {
     story: 'Steps',
     parts: [
-      { name: 'Etiket', selector: '.tg-slider__label', text: 'Neyin ayarlandığı.' },
-      { name: 'Değer', selector: '.tg-slider__value', text: 'Birimiyle birlikte yazar. Parmak şeridi örtse de görünür.' },
-      { name: 'Topuz', selector: '.tg-slider__thumb', text: 'Parmağı izler, bırakınca en yakın adıma oturur.' },
-      { name: 'Adım', selector: '.tg-slider__notch', text: 'On ya da daha az adımda her birinin yeri görünür.' },
+      { name: 'Etiket', selector: '.ds-slider__label', text: 'Neyin ayarlandığı.' },
+      { name: 'Değer', selector: '.ds-slider__value', text: 'Birimiyle birlikte yazar. Parmak şeridi örtse de görünür.' },
+      { name: 'Topuz', selector: '.ds-slider__thumb', text: 'Parmağı izler, bırakınca en yakın adıma oturur.' },
+      { name: 'Adım', selector: '.ds-slider__notch', text: 'On ya da daha az adımda her birinin yeri görünür.' },
     ],
   },
   rules: [

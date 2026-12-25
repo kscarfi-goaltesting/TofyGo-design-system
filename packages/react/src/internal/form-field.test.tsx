@@ -18,12 +18,12 @@ const reset = () => userEvent.click(page.getByRole('button', { name: 'Reset' }))
 /** Kişinin ekranda gördüğü: girişin değeri değil, çizilen işaret ve yazı. */
 const seen = () => ({
   texts: ['text', 'area', 'search', 'password', 'number', 'pin', 'combo', 'date', 'time', 'pad'].map((name) => input(name).value),
-  cells: [...document.querySelectorAll('.tg-pin-input__cell')].map((cell) => cell.textContent).join(''),
-  tags: [...document.querySelectorAll('.tg-tag-input__text')].map((tag) => tag.textContent),
+  cells: [...document.querySelectorAll('.ds-pin-input__cell')].map((cell) => cell.textContent).join(''),
+  tags: [...document.querySelectorAll('.ds-tag-input__text')].map((tag) => tag.textContent),
   select: input('select').textContent,
-  marks: [...document.querySelectorAll('.tg-choice')].filter((choice) => choice.querySelector('.tg-state')!.hasAttribute('data-visible')).map((choice) => choice.querySelector('.tg-choice__label')!.textContent),
-  segment: document.querySelector('.tg-segmented-control__segment[data-selected]')!.textContent,
-  sliders: [...document.querySelectorAll('.tg-slider__value')].map((value) => value.textContent),
+  marks: [...document.querySelectorAll('.ds-choice')].filter((choice) => choice.querySelector('.ds-state')!.hasAttribute('data-visible')).map((choice) => choice.querySelector('.ds-choice__label')!.textContent),
+  segment: document.querySelector('.ds-segmented-control__segment[data-selected]')!.textContent,
+  sliders: [...document.querySelectorAll('.ds-slider__value')].map((value) => value.textContent),
 });
 
 it('Reset bütün alanları ilk değerine döndürür; ekran ile form aynı şeyi söyler', async () => {
@@ -62,12 +62,12 @@ it('Reset bütün alanları ilk değerine döndürür; ekran ile form aynı şey
   await userEvent.keyboard('{ArrowDown}{Enter}');
   await userEvent.type(input('tags'), 'Food{Enter}');
   for (const name of ['Check', 'Switch', 'Box X', 'Box Y', 'Radio Q']) await userEvent.click(page.getByLabelText(name, { exact: true }).first());
-  await userEvent.click(document.querySelectorAll('.tg-segmented-control__segment')[1]!);
+  await userEvent.click(document.querySelectorAll('.ds-segmented-control__segment')[1]!);
   input('select').focus();
   await userEvent.keyboard('b');
-  document.querySelectorAll<HTMLInputElement>('.tg-slider__input')[0]!.focus();
+  document.querySelectorAll<HTMLInputElement>('.ds-slider__input')[0]!.focus();
   await userEvent.keyboard('{ArrowRight}{ArrowRight}');
-  document.querySelectorAll<HTMLInputElement>('.tg-slider__input')[2]!.focus();
+  document.querySelectorAll<HTMLInputElement>('.ds-slider__input')[2]!.focus();
   await userEvent.keyboard('{ArrowLeft}');
   await expect.poll(() => sent()).toMatchObject({ text: 'Ada', number: '9', check: 'on', boxes: 'y', radio: 'q', segment: 'b', select: 'b', combo: 'b', date: '', time: '12:00', tags: 'Art+Food', slider: '5', range: '2+7' });
 
@@ -118,7 +118,7 @@ it('dışarıdan yönetilen alan ilk değerini uygulamadan ister; uygulama verme
   await userEvent.click(page.getByRole('button', { name: 'Reset' }).last());
   const stubborn = [...document.forms].at(-1)!;
   await expect.poll(() => new FormData(stubborn).get('locked')).toBe('on');
-  expect(stubborn.querySelector('.tg-switch')).toHaveAttribute('data-on');
+  expect(stubborn.querySelector('.ds-switch')).toHaveAttribute('data-on');
 });
 
 it('uygulama sıfırlamayı durdurduysa ve başka bir form sıfırlandıysa alan değişmez; dışarıda duran alan kendi formunu izler', async () => {

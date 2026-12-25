@@ -1,7 +1,7 @@
 ---
 description: "Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir."
 icon: circle-question
-tone: passport
+tone: brand
 keywords:
   - "LessonProgress"
   - "ders ilerlemesi soru sayısı"
@@ -52,7 +52,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ### Başkasını seçin
 
-- Dört becerinin ilerlemesi gösterilecekse: [PawProgress](paw-progress.md)
+- Dört becerinin ilerlemesi gösterilecekse: [SkillProgress](skill-progress.md)
 - Bir dosya ya da indirme beklenecekse: [ProgressBar](progress-bar.md)
 - Adımların adı varsa: [Stepper](stepper.md)
 - Yıldızlar gösterilecekse: [TaskStars](task-stars.md)
@@ -395,4 +395,4 @@ Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.notch` `moti
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>PawProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="paw-progress.md">paw-progress.md</a></td><td></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>Stepper</strong></td><td>Kısa bir kurulumun adımlarını, bulunulan yeri ve kalanını gösteren sıra.</td><td><a href="stepper.md">stepper.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>SkillProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="skill-progress.md">skill-progress.md</a></td><td></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>Stepper</strong></td><td>Kısa bir kurulumun adımlarını, bulunulan yeri ve kalanını gösteren sıra.</td><td><a href="stepper.md">stepper.md</a></td><td></td></tr></tbody></table>

@@ -10,8 +10,8 @@ export default {
   ],
   anatomy: {
     parts: [
-      { name: 'Liste', selector: '.tg-split-view__list', text: 'Seçili satır işaretlidir. Dar kapta önce bu görünür.' },
-      { name: 'Satır', selector: '.tg-split-view__list [data-visible]', text: 'Hangi kaydın açık olduğunu gösterir.' },
+      { name: 'Liste', selector: '.ds-split-view__list', text: 'Seçili satır işaretlidir. Dar kapta önce bu görünür.' },
+      { name: 'Satır', selector: '.ds-split-view__list [data-visible]', text: 'Hangi kaydın açık olduğunu gösterir.' },
     ],
   },
   rules: [

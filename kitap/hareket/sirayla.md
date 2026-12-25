@@ -1,7 +1,7 @@
 ---
 description: "Parmak arası 110 ms, harf arası 40 ms, çubuk arası 60 ms."
 icon: wand-magic-sparkles
-tone: dusk
+tone: welcome
 keywords:
   - "hareket"
   - "animasyon"
@@ -22,7 +22,7 @@ Süre ve eğri elle yazılmaz. İki platform da aynı adı okur.
 | Token | Değer | Ne için |
 | --- | --- | --- |
 | `motion.place` | 240 ms settle | Kart ya da harf yerine oturur |
-| `delay.toe` | 110 ms | İki parmak arası |
+| `delay.segment` | 110 ms | İki parça arası |
 | `offset.enter` | 16 px | Yerine kayan parçanın yolu |
 | `scale.lifted` | 1.12 | Parmak, damla ya da çizim kalkınca |
 
@@ -41,9 +41,9 @@ import './web.css';
 
 export default function Toes() {
   return (
-    <div className="toes">
-      {[0, 1, 2, 3].map((toe) => (
-        <span key={toe} className="toe" style={{ '--toe': toe } as CSSProperties} />
+    <div className="segments">
+      {[0, 1, 2, 3].map((segment) => (
+        <span key={segment} className="segment" style={{ '--segment': segment } as CSSProperties} />
       ))}
     </div>
   );
@@ -53,23 +53,23 @@ export default function Toes() {
 
 {% code title="web.css" %}
 ```css
-.toes {
+.segments {
   display: flex;
   gap: var(--tg-space-xs);
 }
 
-.toe {
+.segment {
   inline-size: var(--tg-size-icon-md);
   aspect-ratio: 3 / 4;
   border-radius: 50%;
   background-color: var(--tg-fill-progress-full);
-  animation: toe-land var(--tg-motion-place) both;
+  animation: segment-land var(--tg-motion-place) both;
 
   /* Her parmak bir öncekinden biraz sonra basar. */
-  animation-delay: calc(var(--toe) * var(--tg-delay-toe));
+  animation-delay: calc(var(--segment) * var(--tg-delay-segment));
 }
 
-@keyframes toe-land {
+@keyframes segment-land {
   from {
     opacity: 0;
     transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted));
@@ -97,12 +97,12 @@ export default function Toes() {
 
   return (
     <View style={{ flexDirection: 'row', gap: t.space.xs }}>
-      {[0, 1, 2, 3].map((toe) => {
+      {[0, 1, 2, 3].map((segment) => {
         // Her parmak bir öncekinden biraz sonra basar.
-        const delay = toe * t.delay.toe;
+        const delay = segment * t.delay.segment;
         return (
           <Animated.View
-            key={toe}
+            key={segment}
             style={[
               { width: t.size.icon.md, aspectRatio: 3 / 4, borderRadius: t.radius.full, backgroundColor: t.fill.progress.full },
               animate([land, t.motion.place, { delay }], [fade, t.motion.fade, { delay }]),

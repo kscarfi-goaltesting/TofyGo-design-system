@@ -8,7 +8,7 @@ export default {
     { text: 'Liste ile ayrıntısı yan yana duracaksa', use: 'SplitView' },
     { text: 'Ekranın altındaki ana iş dizilecekse', use: 'ActionBar' },
   ],
-  anatomy: { story: 'Vertical', parts: [{ name: 'Dizi', selector: '.tg-stack', text: 'Kendisi görünmez. Yalnızca yönü, boşluğu ve hizayı verir.' }] },
+  anatomy: { story: 'Vertical', parts: [{ name: 'Dizi', selector: '.ds-stack', text: 'Kendisi görünmez. Yalnızca yönü, boşluğu ve hizayı verir.' }] },
   rules: [
     { id: 'near-means-related', do: 'Ad ile açıklaması yakın, iki grup uzak.', dont: 'Bütün satırların arası aynı.', why: 'Boşluk neyin neye ait olduğunu söyler. Hepsi eşitse okuyan satırları kendisi eşleştirir.' },
     { id: 'wrap-buttons', do: 'Sığmayan buton alt satıra iniyor: `wrap`.', dont: 'Butonlar sıkışmış, yazıları bölünmüş.', why: 'Türkçe yazı çoğu zaman İngilizcesinden uzundur. Dar telefonda buton okunur kalmalı.' },

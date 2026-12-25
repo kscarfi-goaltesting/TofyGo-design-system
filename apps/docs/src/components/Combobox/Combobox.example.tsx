@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Combobox } from '@tofygo/ui';
+import { Combobox } from '@ds/ui';
 
 const schools = [
   { value: 'hill', label: 'Hill School', description: 'Ankara' },

@@ -6,13 +6,13 @@ export default {
   whenNot: [
     { text: 'Birden çok kişi yan yana duracaksa', use: 'AvatarGroup' },
     { text: 'Kazanılan bir damga gösterilecekse', use: 'Stamp' },
-    { text: 'Tofy gösterilecekse', use: 'TofyStage' },
+    { text: 'Tofy gösterilecekse', use: 'CharacterStage' },
   ],
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Damga çerçevesi', selector: '.tg-avatar', text: 'Rengi `ink` verir. İçindeki ince halka 48 px ve üstünde çizilir.' },
-      { name: 'Baş harf', selector: '.tg-avatar__initial', text: 'Şehir ya da eşya seçilmediyse görünür.' },
+      { name: 'Damga çerçevesi', selector: '.ds-avatar', text: 'Rengi `ink` verir. İçindeki ince halka 48 px ve üstünde çizilir.' },
+      { name: 'Baş harf', selector: '.ds-avatar__initial', text: 'Şehir ya da eşya seçilmediyse görünür.' },
     ],
   },
   rules: [

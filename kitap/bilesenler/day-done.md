@@ -1,7 +1,7 @@
 ---
 description: "Günün işi bitince gelen, uygulamayı kapatmayı güzel bir son yapan gece ekranı."
 icon: hourglass-half
-tone: paper
+tone: record
 keywords:
   - "DayDone"
   - "gün bitti günlük iş"
@@ -291,7 +291,7 @@ export default function Example() {
 | `reason` | `'day' \| 'break'` | `'day'` | `day`: günün işi bitti. `break`: mola önerisi. |
 | `title` | `string` |  | Verilmezse "That's all for today!" ya da "Time for a break." |
 | `description` | `string` |  | Başlığın altındaki cümle. |
-| `actionLabel` | `string` |  | Verilmezse "Bye, Tofy". |
+| `actionLabel` | `string` |  | Verilmezse "Bye, karakter". |
 
 <details>
 
@@ -314,4 +314,4 @@ Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi.</td><td><a href="surface.md">surface.md</a></td><td></td></tr><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="empty-state.md">empty-state.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi.</td><td><a href="surface.md">surface.md</a></td><td></td></tr><tr><td><strong>EmptyState</strong></td><td>Henüz içerik yokken ne olacağını ve ilk adımı gösteren boş ekran.</td><td><a href="empty-state.md">empty-state.md</a></td><td></td></tr></tbody></table>

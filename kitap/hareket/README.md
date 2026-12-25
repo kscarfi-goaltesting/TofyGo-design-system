@@ -1,7 +1,7 @@
 ---
 description: "Kopyalanacak dokuz hareket. Süre ve eğri token’dan gelir."
 icon: wand-magic-sparkles
-tone: dusk
+tone: welcome
 ---
 
 # Hareket tarifleri

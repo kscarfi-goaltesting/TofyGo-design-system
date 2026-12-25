@@ -1,7 +1,7 @@
 ---
 description: "Çocuğun görevlerden topladığı mürekkep damlalarını sayar."
 icon: passport
-tone: night
+tone: finale
 keywords:
   - "InkCounter"
   - "mürekkep sayacı puan"
@@ -341,7 +341,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.icon` `motion.place` `offset.enter` `scale.lifted` `scale.rest`
+Doğrudan okuduğu anlamsal değerler: `ease.lift` `ease.press` `ease.settle` `motion.fade` `motion.icon` `motion.place` `offset.enter` `scale.lifted` `scale.rest`
 
 ## Yakın bileşenler
 

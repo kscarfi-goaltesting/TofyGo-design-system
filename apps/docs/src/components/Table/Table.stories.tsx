@@ -1,5 +1,5 @@
-import { tableSizes, type TableColumn, type TableProps, type TableSort } from '@tofygo/core';
-import { Badge, Button, EmptyState, Stack, Table } from '@tofygo/ui';
+import { tableSizes, type TableColumn, type TableProps, type TableSort } from '@ds/core';
+import { Badge, Button, EmptyState, Stack, Table } from '@ds/ui';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '../../story.ts';
 

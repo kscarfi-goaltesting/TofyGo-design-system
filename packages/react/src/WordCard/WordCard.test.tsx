@@ -1,6 +1,8 @@
-import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@tofygo/core';
+import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
+import { rgbOf } from '../../test/color.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { WordCard } from './WordCard.tsx';
 
@@ -26,7 +28,7 @@ describe('WordCard', () => {
   it('kartın her yerine basılır, klavye aynı işi yapar', async () => {
     const onPress = vi.fn();
     const { container, getByRole, onSound } = await render(<WordCard text="key" word="key" onPress={onPress} />);
-    const card = container.querySelector('.tg-word-card')!.getBoundingClientRect();
+    const card = container.querySelector('.ds-word-card')!.getBoundingClientRect();
     const button = getByRole('button', { name: 'key' });
     expect(button.element().getBoundingClientRect().height).toBeCloseTo(card.height, 0);
     await userEvent.click(button);
@@ -37,8 +39,8 @@ describe('WordCard', () => {
 
   it('renksiz kartta çizim lekenin üstündedir, sonuçlanan kartta leke yoktur', async () => {
     const { container, update } = await render(<WordCard text="key" word="key" />);
-    const ground = () => getComputedStyle(container.querySelector('.tg-word-face__art')!).backgroundColor;
-    expect(ground()).toBe('rgb(215, 203, 247)');
+    const ground = () => getComputedStyle(container.querySelector('.ds-word-face__art')!).backgroundColor;
+    expect(ground()).toBe(rgbOf(getTokens().surface.picture));
     await update(<WordCard text="key" word="key" status="correct" />);
     expect(ground()).toBe('rgba(0, 0, 0, 0)');
   });
@@ -47,9 +49,9 @@ describe('WordCard', () => {
     const { container, getByRole, update } = await render(<WordCard text="key" word="key" status="selected" onPress={() => {}} />);
     await expect.element(getByRole('button', { name: 'key Picked', exact: true })).toBeVisible();
     await update(<WordCard text="key" word="key" status="not-yet" onPress={() => {}} />);
-    expect(container.querySelector('.tg-face-badge')!.textContent).toBe('Not yet');
+    expect(container.querySelector('.ds-face-badge')!.textContent).toBe('Not yet');
     await update(<WordCard text="key" word="key" status="correct" onPress={() => {}} />);
-    expect(container.querySelector('.tg-face-badge')!.textContent).toBe('Yes');
+    expect(container.querySelector('.ds-face-badge')!.textContent).toBe('Yes');
     await vi.waitFor(() => expectNoAxeProblems(container));
   });
 
@@ -57,7 +59,7 @@ describe('WordCard', () => {
     const onPress = vi.fn();
     const audio = fakeAudio();
     const { container, getByRole } = await render(<WordCard text="cat" word="hat" audio="hat.mp3" onPress={onPress} />, { createAudio: audio.createAudio });
-    const face = container.querySelector('.tg-word-face')!;
+    const face = container.querySelector('.ds-word-face')!;
     await userEvent.click(getByRole('button', { name: 'Listen: cat' }));
     expect(audio.play).toHaveBeenCalledOnce();
     audio.emit({ type: 'playing' });
@@ -82,7 +84,7 @@ describe('WordCard', () => {
         <WordCard text="extraordinarily" />
       </div>,
     );
-    const card = container.querySelector('.tg-word-card')!;
+    const card = container.querySelector('.ds-word-card')!;
     expect(card.scrollWidth).toBeLessThanOrEqual(128);
   });
 
@@ -91,7 +93,7 @@ describe('WordCard', () => {
     await expect.element(getByRole('button', { name: 'key', exact: true })).toBeVisible();
     expect(getByRole('button').element().querySelector('[lang=en]')!.textContent).toBe('key');
     // Kartın içindeki her yazı ya butonun adıdır ya da okuyucuya kapalıdır.
-    const heard = () => [...container.querySelectorAll('.tg-word-card *')].filter((node) => node.childNodes.length > 0 && node.firstChild!.nodeType === Node.TEXT_NODE && !node.closest('[aria-hidden], button'));
+    const heard = () => [...container.querySelectorAll('.ds-word-card *')].filter((node) => node.childNodes.length > 0 && node.firstChild!.nodeType === Node.TEXT_NODE && !node.closest('[aria-hidden], button'));
     expect(heard()).toEqual([]);
     await update(<WordCard text="key" word="key" status="correct" onPress={() => {}} />);
     await expect.element(getByRole('button', { name: 'key Evet', exact: true })).toBeVisible();
@@ -127,7 +129,7 @@ describe('WordCard', () => {
     const { container, getByRole, update } = await render(<WordCard text="key" word="key" audio="cat.mp3" />, { createAudio });
     await userEvent.click(getByRole('button'));
     expect(calls).toContain('play');
-    const card = container.querySelector('.tg-word-card')!;
+    const card = container.querySelector('.ds-word-card')!;
     const lifted = () => container.querySelectorAll('[data-speaking]').length;
     send({ type: 'ready', duration: 1 });
     send({ type: 'playing' });

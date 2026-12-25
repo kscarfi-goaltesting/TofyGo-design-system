@@ -6,12 +6,12 @@ export default {
   whenNot: [
     { text: 'Görsel sorunun kendisiyse', use: 'LearningImage' },
     { text: 'Yan yana dört adım anlatılacaksa', use: 'ProcessFrames' },
-    { text: 'Tofy gösterilecekse', use: 'TofyStage' },
+    { text: 'Tofy gösterilecekse', use: 'CharacterStage' },
     { text: 'Küçük bir işaretse', use: 'Icon' },
   ],
   anatomy: {
     story: 'Default',
-    parts: [{ name: 'Çerçeve', selector: '.tg-image', text: 'Oranı baştan bellidir. Beklerken düz bir yüzey, görsel gelince yalnızca görsel.' }],
+    parts: [{ name: 'Çerçeve', selector: '.ds-image', text: 'Oranı baştan bellidir. Beklerken düz bir yüzey, görsel gelince yalnızca görsel.' }],
   },
   rules: [
     { id: 'alt', do: 'Alt metin görünen şeyi söylüyor.', dont: 'Alt metin dosyanın adı.', why: 'Görsel gelmezse ekranda bu yazı durur. Görmeyen çocuk da yalnızca bunu duyar.' },

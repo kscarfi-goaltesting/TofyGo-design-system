@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { progressBarSizes } from '@tofygo/core';
-import { Button, ProgressBar, Stack } from '@tofygo/ui';
+import { progressBarSizes } from '@ds/core';
+import { Button, ProgressBar, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

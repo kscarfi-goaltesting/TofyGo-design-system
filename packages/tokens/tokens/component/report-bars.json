@@ -1,5 +1,5 @@
 {
-  "$description": "ReportBars: yatay çubuklar ya da pati izleri. En uzun çubuk Passport, kalanı ondan ayrılan bir ton",
+  "$description": "ReportBars: yatay çubuklar ya da amblemler. En uzun çubuk ana renkte, kalanı ondan ayrılan bir ton",
   "report-bars": {
     "bar": {
       "$type": "dimension",
@@ -20,16 +20,10 @@
     "bar-radius": {
       "$type": "dimension",
       "md": {
-        "$value": {
-          "value": 8,
-          "unit": "px"
-        }
+        "$value": "{radius.mark}"
       },
       "lg": {
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
+        "$value": "{radius.control.xs}"
       }
     },
     "least": {
@@ -41,7 +35,7 @@
       "$description": "Sıfırdan büyük en küçük değerin eni: çubuk seçilir, köşesi yuvarlak kalır"
     },
     "print": {
-      "$description": "`marks=\"paw\"`: her sayı bir pati izi. Dar kapta izler birlikte küçülür",
+      "$description": "`marks=\"emblem\"`: her sayı bir amblem. Dar kapta izler birlikte küçülür",
       "size": {
         "$type": "dimension",
         "md": {

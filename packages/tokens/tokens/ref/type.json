@@ -1,35 +1,5 @@
 {
   "ref": {
-    "font-family": {
-      "$type": "fontFamily",
-      "title": {
-        "$value": [
-          "Baloo 2",
-          "Baloo 2 Fallback",
-          "system-ui",
-          "sans-serif"
-        ],
-        "$description": "Yalnızca başlık"
-      },
-      "text": {
-        "$value": [
-          "Atkinson Hyperlegible Next",
-          "Atkinson Hyperlegible Next Fallback",
-          "system-ui",
-          "sans-serif"
-        ],
-        "$description": "Başlık dışında her şey"
-      }
-    },
-    "font-weight": {
-      "$type": "fontWeight",
-      "regular": {
-        "$value": 400
-      },
-      "bold": {
-        "$value": 700
-      }
-    },
     "font-size": {
       "15": {
         "$value": {

@@ -10,7 +10,7 @@
           "unit": "px"
         },
         "$extensions": {
-          "com.tofygo.with-text": true
+          "ds.with-text": true
         }
       },
       "sm": {
@@ -19,7 +19,7 @@
           "unit": "px"
         },
         "$extensions": {
-          "com.tofygo.with-text": true
+          "ds.with-text": true
         }
       },
       "md": {
@@ -28,7 +28,7 @@
           "unit": "px"
         },
         "$extensions": {
-          "com.tofygo.with-text": true
+          "ds.with-text": true
         }
       },
       "lg": {
@@ -37,7 +37,7 @@
           "unit": "px"
         },
         "$extensions": {
-          "com.tofygo.with-text": true
+          "ds.with-text": true
         }
       }
     }

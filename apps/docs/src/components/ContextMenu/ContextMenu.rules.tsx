@@ -1,12 +1,12 @@
-import type { MenuEntry } from '@tofygo/core';
-import { ClassIcon, EditIcon, MoreVerticalIcon, SendIcon, TrashIcon } from '@tofygo/icons';
-import { Card, ContextMenu, DropdownMenu, IconButton, ListItem, OverlayPreview, Stack, Text } from '@tofygo/ui';
+import type { MenuEntry } from '@ds/core';
+import { ClassIcon, EditIcon, MoreVerticalIcon, SendIcon, TrashIcon } from '@ds/icons';
+import { Card, ContextMenu, DropdownMenu, IconButton, ListItem, OverlayPreview, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const onPress = () => {};
 const rename: MenuEntry = { id: 'rename', label: 'Rename', icon: EditIcon, onPress };
 const send: MenuEntry = { id: 'send', label: 'Send report', icon: SendIcon, onPress };
-const remove: MenuEntry = { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress };
+const remove: MenuEntry = { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress };
 const row = (name: string, label: string, note: string) => (
   <Stack key={name} gap="none">
     <ContextMenu label={label} items={[rename, remove]}>

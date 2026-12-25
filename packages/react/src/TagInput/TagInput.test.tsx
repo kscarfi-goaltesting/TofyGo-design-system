@@ -5,9 +5,9 @@ import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/ren
 import { TagInput, type TagInputProps } from './TagInput.tsx';
 
 const tagInput = (props: Partial<TagInputProps> = {}) => <TagInput label="Subjects" placeholder="Type a subject" {...props} />;
-const field = () => page.getByLabelText('Subjects', { exact: true }).and(page.elementLocator(document.querySelector('.tg-field__control')!));
-const tags = () => [...document.querySelectorAll('.tg-tag-input__text')].map((tag) => tag.textContent);
-const said = () => document.querySelector('.tg-field__foot [role="status"]')!.textContent;
+const field = () => page.getByLabelText('Subjects', { exact: true }).and(page.elementLocator(document.querySelector('.ds-field__control')!));
+const tags = () => [...document.querySelectorAll('.ds-tag-input__text')].map((tag) => tag.textContent);
+const said = () => document.querySelector('.ds-field__foot [role="status"]')!.textContent;
 const paste = (text: string) => {
   const clipboardData = new DataTransfer();
   clipboardData.setData('text', text);
@@ -154,7 +154,7 @@ describe('TagInput', () => {
         <TagInput label="e" defaultValue={['Animals', 'Weather', 'Science', 'Music']} />
       </div>,
     );
-    const heights = [...container.querySelectorAll('.tg-field__box')].map((box) => box.getBoundingClientRect().height);
+    const heights = [...container.querySelectorAll('.ds-field__box')].map((box) => box.getBoundingClientRect().height);
     expect(heights.slice(0, 4)).toEqual([48, 48, 56, 56]);
     expect(heights[4]).toBeGreaterThan(48);
     expect(touchSize(container.querySelector('button')!)).toMatchObject({ width: 48, height: 48 });
@@ -197,7 +197,7 @@ describe('TagInput', () => {
         <TagInput label="Subjects" defaultValue={['Animals', 'Weather']} />
       </div>,
     );
-    const box = container.querySelector('.tg-field__box')!;
+    const box = container.querySelector('.ds-field__box')!;
     expect(box.getBoundingClientRect().height).toBe(48);
     await userEvent.click(box);
     expect(box.getBoundingClientRect().height).toBeGreaterThan(48);
@@ -213,7 +213,7 @@ describe('TagInput', () => {
         <TagInput label="b" size="lg" defaultValue={['Animals', 'Weather', 'Science', 'Music', 'Art']} />
       </div>,
     );
-    for (const box of container.querySelectorAll('.tg-field__box')) expect(touchGap([...box.querySelectorAll('button')])).toBeGreaterThanOrEqual(8);
+    for (const box of container.querySelectorAll('.ds-field__box')) expect(touchGap([...box.querySelectorAll('button')])).toBeGreaterThanOrEqual(8);
   });
 
   it('salt okunurken de ref, id ve testID aynı öğededir', async () => {

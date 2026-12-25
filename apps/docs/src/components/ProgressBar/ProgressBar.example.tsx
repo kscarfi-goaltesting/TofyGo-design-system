@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, ProgressBar, Stack } from '@tofygo/ui';
+import { Button, Card, ProgressBar, Stack } from '@ds/ui';
 
 export default function Example() {
   const [learned, setLearned] = useState(6);

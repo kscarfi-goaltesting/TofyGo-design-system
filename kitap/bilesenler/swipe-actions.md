@@ -1,7 +1,7 @@
 ---
 description: "iOS ve Android’de satırı kaydırınca çıkan ve satırdaki menüde de duran en fazla iki iş."
 icon: hand-pointer
-tone: street-light
+tone: accent
 keywords:
   - "SwipeActions"
   - "satırı kaydırma kaydırarak silme"
@@ -141,7 +141,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Hızlı itiş** | Yarıyı geçmese de açar ya da kapatır. |
 | **Kapanmak** | İş yapılınca, satıra dokununca ya da başka bir satır açılınca kapanır. |
 | **Kaydırmak silmez** | Satır sonuna kadar çekilse de iş kendiliğinden yapılmaz. Butonuna basmak gerekir. |
-| **Silme** | `critical` iş her zaman en dıştadır ve menüde en sondadır. |
+| **Silme** | `danger` iş her zaman en dıştadır ve menüde en sondadır. |
 | **Dar kap** | Satır kabını doldurur. Kaydırınca açılan butonlar yazılarının genişliğindedir. |
 | **Uzun metin** | Satırdaki yazı alt satıra iner, butonlar satırın yüksekliğini alır. İşlerin adını kısa tutun. |
 | **Boş hâl** | Yoktur: yapılacak iş yoksa satır `SwipeActions` içine konmaz. |
@@ -229,7 +229,7 @@ export default function Example() {
           menuLabel={`Actions for ${name}`}
           actions={[
             { id: 'print', label: 'Print', icon: PrinterIcon, onPress: () => {} },
-            { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setNames(names.filter((other) => other !== name)) },
+            { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setNames(names.filter((other) => other !== name)) },
           ]}
         >
           <ListItem title={name} />
@@ -260,7 +260,7 @@ export default function Example() {
 | `label` (zorunlu) | `string` |  | Butonun yazısı. |
 | `icon` (zorunlu) | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | `onPress` (zorunlu) | `() => void` |  | Butona basılınca çalışır. Kaydırmak tek başına iş yapmaz. |
-| `tone` | `'default' \| 'critical'` |  | `critical` silme içindir. |
+| `tone` | `'default' \| 'danger'` |  | `danger` silme içindir. |
 
 <details>
 

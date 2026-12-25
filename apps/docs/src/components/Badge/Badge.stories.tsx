@@ -1,6 +1,6 @@
-import { badgeTones } from '@tofygo/core';
-import { BookIcon, CheckCircleIcon, InfoIcon, ListeningIcon, NotYetIcon, ReadingIcon, StarIcon, TrashIcon, WifiOffIcon } from '@tofygo/icons';
-import { Badge, Card, Heading, Stack, Surface, Text } from '@tofygo/ui';
+import { badgeTones } from '@ds/core';
+import { BookIcon, CheckCircleIcon, InfoIcon, ListeningIcon, NotYetIcon, ReadingIcon, StarIcon, TrashIcon, WifiOffIcon } from '@ds/icons';
+import { Badge, Card, Heading, Stack, Surface, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -18,11 +18,11 @@ export const WithIcon: Story = { args: { tone: 'correct', icon: CheckCircleIcon,
 export const NotYet: Story = { args: { tone: 'not-yet', icon: NotYetIcon, children: 'Not yet' } };
 export const Strong: Story = { args: { tone: 'primary', emphasis: 'strong', children: 'New' } };
 export const Small: Story = { args: { size: 'sm', icon: BookIcon, children: '12 pages' } };
-export const Critical: Story = { args: { tone: 'critical', icon: TrashIcon, children: 'Deleted' }, parameters: { audience: 'adult' } };
+export const Danger: Story = { args: { tone: 'danger', icon: TrashIcon, children: 'Deleted' }, parameters: { audience: 'adult' } };
 /** Renkli yüzeyde etiket yüzeyin temasını alır. */
 export const OnSurface: Story = {
   render: () => (
-    <Surface tone="passport" rounded>
+    <Surface tone="brand" rounded>
       <Stack direction="horizontal" gap="xs" wrap>
         <Badge tone="correct" icon={CheckCircleIcon}>
           Done

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
-import { PinInputTexts, useMessages, usePinInput, type PinInputProps as CorePinInputProps } from '@tofygo/core';
-import { useTofy } from '../TofyProvider/context.ts';
+import { PinInputTexts, useMessages, usePinInput, type PinInputProps as CorePinInputProps } from '@ds/core';
+import { useApp } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell, useField } from '../internal/field.tsx';
 import { useFormField } from '../internal/form-field.ts';
@@ -11,7 +11,7 @@ export interface PinInputProps extends CorePinInputProps, WebProps<HTMLInputElem
 /** Tek gerçek giriş kutuların üstünde durur ve görünmez. Yapıştırma, tek kullanımlık kod ve ekran okuyucu bu yüzden çalışır. */
 export function PinInput({ length = 4, value, defaultValue, onChange, onComplete, kind = 'digits', secret, size = 'lg', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: PinInputProps) {
   const messages = useMessages(PinInputTexts);
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const disabled = useDisabled(off);
   const pin = usePinInput({ length, value, defaultValue, onChange, onComplete, kind });
   const { ids, aria } = useField({ ...field, id }, { extra: true });
@@ -21,17 +21,17 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
       ids={ids}
       className={className}
       aside={
-        <span id={ids.extra} className="tg-hidden">
+        <span id={ids.extra} className="ds-hidden">
           {messages[kind](length)}
         </span>
       }
     >
-      <span className="tg-pin-input" style={{ '--_count': length } as CSSProperties} data-size={size} data-status={field.status} data-disabled={disabled || undefined} data-readonly={readOnly || undefined}>
+      <span className="ds-pin-input" style={{ '--_count': length } as CSSProperties} data-size={size} data-status={field.status} data-disabled={disabled || undefined} data-readonly={readOnly || undefined}>
         <input
           {...aria}
           ref={useFormField(pin.reset, [ref])}
           id={ids.control}
-          className="tg-pin-input__control"
+          className="ds-pin-input__control"
           type={secret ? 'password' : 'text'}
           inputMode={kind === 'digits' ? 'numeric' : 'text'}
           // Telefon mesajla gelen kodu yalnızca yetişkine önerir.
@@ -54,10 +54,10 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
           data-testid={testID}
         />
         {pin.cells.map((character, index) => (
-          <span key={index} className="tg-pin-input__cell" data-active={index === pin.active || undefined} aria-hidden="true">
+          <span key={index} className="ds-pin-input__cell" data-active={index === pin.active || undefined} aria-hidden="true">
             {character !== null && (
-              <span key={character} className="tg-pin-input__character">
-                {secret ? <span className="tg-pin-input__dot" /> : character}
+              <span key={character} className="ds-pin-input__character">
+                {secret ? <span className="ds-pin-input__dot" /> : character}
               </span>
             )}
           </span>

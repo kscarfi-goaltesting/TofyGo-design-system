@@ -1,7 +1,7 @@
 ---
 description: "Aynı türden kayıtları sütunlarla yan yana gösterir; dar kapta her satır bir kart olur."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "Table"
   - "tablo sütunlar kayıtlar"

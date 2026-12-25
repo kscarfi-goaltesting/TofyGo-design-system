@@ -1,0 +1,12 @@
+/* Parçalarında şehirler görünen amblem. Gövdenin rengi bulunduğu yerin `--_empty` değeridir. */
+.ds-emblem-window__frame {
+  fill: var(--ds-city-window-frame);
+}
+
+.ds-emblem-window__wait {
+  fill: var(--ds-city-window-wait);
+}
+
+.ds-emblem-window__city {
+  animation: ds-fade var(--ds-motion-fade);
+}

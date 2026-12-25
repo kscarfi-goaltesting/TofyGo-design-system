@@ -1,6 +1,6 @@
 import { Text as NativeText, type TextStyle } from 'react-native';
-import type { HeadingLevel, HeadingProps as CoreHeadingProps, HeadingSize } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { HeadingLevel, HeadingProps as CoreHeadingProps, HeadingSize } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAtLeast, useRowItem } from '../internal/container.tsx';
 import { useDisplayType } from '../internal/font-line.ts';
 import { InTextContext, useInk } from '../internal/ink.ts';

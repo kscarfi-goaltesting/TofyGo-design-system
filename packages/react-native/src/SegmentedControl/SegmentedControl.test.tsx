@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { BookIcon } from '@tofygo/icons';
+import { BookIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { SegmentedControl } from './SegmentedControl.tsx';
 

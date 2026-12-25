@@ -4,7 +4,7 @@ import { render, renderHook } from 'vitest-browser-react';
 import { configure } from 'vitest-browser-react/pure';
 import {
   celebrationMoments,
-  createTofyStageRegistry,
+  createCharacterStageRegistry,
   resetWarnings,
   useAnswerFlow,
   useBreathLimit,
@@ -16,13 +16,13 @@ import {
   useJourney,
   useLessonProgress,
   useLoadingDelay,
-  usePawProgress,
+  useSkillProgress,
   useScreens,
   useStopwatch,
-  useTofyStage,
-  type PawSkillSet,
-  type TofyStageOptions,
-  type TofyStageView,
+  useCharacterStage,
+  type SkillSet,
+  type CharacterStageOptions,
+  type CharacterStageView,
 } from '../../src/logic/index.ts';
 import { fakeClock } from '../helpers.ts';
 
@@ -129,9 +129,9 @@ describe('geri gitmeyen değerler', () => {
     expect(result.current.value).toBe(1);
   });
 
-  it('pati dolu kalır, yeni parmaklar arayla dolar, yeni şehirde boşalır', async () => {
-    const initialProps: { skills: PawSkillSet; cityId: string } = { skills: { reading: true }, cityId: 'london' };
-    const { result, rerender } = await renderHook((props?: typeof initialProps) => usePawProgress(props ?? initialProps), { initialProps });
+  it('amblem dolu kalır, yeni parçalar arayla dolar, yeni şehirde boşalır', async () => {
+    const initialProps: { skills: SkillSet; cityId: string } = { skills: { reading: true }, cityId: 'london' };
+    const { result, rerender } = await renderHook((props?: typeof initialProps) => useSkillProgress(props ?? initialProps), { initialProps });
     expect(result.current.filling).toEqual([]);
     await rerender({ skills: { reading: true, speaking: true, writing: true }, cityId: 'london' });
     expect(result.current.filling.map((fill) => fill.delay)).toEqual([0, 110]);
@@ -220,7 +220,7 @@ describe('süre ve bekleme', () => {
 });
 
 describe('useJourney ve useCelebration', () => {
-  it('Tofy yeni durağa yürür ve bir kez varır', async () => {
+  it('karakter yeni durağa yürür ve bir kez varır', async () => {
     const clock = fakeClock();
     const onArrive = vi.fn();
     const { result, rerender, act } = await renderHook((current?: number) => useJourney({ stopCount: 4, current: current ?? 0, onArrive, clock }), { initialProps: 0 });
@@ -261,19 +261,19 @@ describe('useJourney ve useCelebration', () => {
   });
 });
 
-describe('useTofyStage', () => {
-  const views: Record<string, TofyStageView> = {};
-  function Stage({ name, ...options }: { name: string } & TofyStageOptions) {
-    views[name] = useTofyStage(options);
+describe('useCharacterStage', () => {
+  const views: Record<string, CharacterStageView> = {};
+  function Stage({ name, ...options }: { name: string } & CharacterStageOptions) {
+    views[name] = useCharacterStage(options);
     return null;
   }
 
   it('istenen hareketi oynatır, aralara en az 400 ms nefes koyar', async () => {
     const clock = fakeClock();
-    const registry = createTofyStageRegistry();
+    const registry = createCharacterStageRegistry();
     const onEnd = vi.fn();
     const { result, rerender, act } = await renderHook(
-      (motion?: TofyStageOptions['motion']) => useTofyStage({ motion: motion ?? 'breathe', registry, clock, onEnd }),
+      (motion?: CharacterStageOptions['motion']) => useCharacterStage({ motion: motion ?? 'breathe', registry, clock, onEnd }),
       { initialProps: 'hello' },
     );
     expect(result.current).toMatchObject({ phase: 'playing', motion: 'hello', isActive: true });
@@ -292,8 +292,8 @@ describe('useTofyStage', () => {
 
   it('arayüz durana kadar bekler, bekleme bitmeden durdurulursa hiç oynamaz', async () => {
     const clock = fakeClock();
-    const registry = createTofyStageRegistry();
-    const { result, rerender, act } = await renderHook((paused?: boolean) => useTofyStage({ motion: 'correct', delay: 380, paused: paused ?? false, registry, clock }), {
+    const registry = createCharacterStageRegistry();
+    const { result, rerender, act } = await renderHook((paused?: boolean) => useCharacterStage({ motion: 'correct', delay: 380, paused: paused ?? false, registry, clock }), {
       initialProps: false,
     });
     expect(result.current).toMatchObject({ phase: 'still', motion: 'correct' });
@@ -307,8 +307,8 @@ describe('useTofyStage', () => {
 
   it('aynı hareket playKey ile yeniden oynar', async () => {
     const clock = fakeClock();
-    const registry = createTofyStageRegistry();
-    const { result, rerender, act } = await renderHook((playKey?: number) => useTofyStage({ motion: 'correct', playKey, registry, clock }), { initialProps: 1 });
+    const registry = createCharacterStageRegistry();
+    const { result, rerender, act } = await renderHook((playKey?: number) => useCharacterStage({ motion: 'correct', playKey, registry, clock }), { initialProps: 1 });
     await act(() => result.current.end());
     await act(() => clock.advance(5000));
     expect(result.current.phase).toBe('breathing');
@@ -318,7 +318,7 @@ describe('useTofyStage', () => {
 
   it('ikinci sahne açılınca ilki durur, kapanınca ilki sürer', async () => {
     const clock = fakeClock();
-    const registry = createTofyStageRegistry();
+    const registry = createCharacterStageRegistry();
     const both = (second: boolean) => (
       <>
         <Stage name="first" motion="hello" registry={registry} clock={clock} />

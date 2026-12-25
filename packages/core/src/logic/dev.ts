@@ -18,7 +18,7 @@ const warned = new Set<string>();
 export function warnOnce(key: string | false, message: string): void {
   if (!key || warned.has(key) || !isDevelopment()) return;
   warned.add(key);
-  console.warn(`[TofyGo] ${message}`);
+  console.warn(`[marka] ${message}`);
 }
 
 /** Yazılmış uyarıları unutur. Yalnızca testler için. */

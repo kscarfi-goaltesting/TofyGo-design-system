@@ -1,7 +1,7 @@
 ---
 description: "Bir işin adımlarını kare kare gösterir, istenirse çocuk kareleri sıraya koyar."
 icon: circle-question
-tone: passport
+tone: brand
 keywords:
   - "ProcessFrames"
   - "sıralı kareler resimli adımlar"
@@ -179,7 +179,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Kare yer değiştirince** | İki kare birbirinin yerine kayar ve oturur. | `motion.place` |
 | **Kare tutulunca** | Kart hafifçe büyür. Boşalan yer kesik çizgiyle bekler. | `motion.lift` |
-| **Sıra tamamlanınca** | Kareler soldan sağa birer kez basar, süreç oynamış gibi olur. | `motion.place` `delay.toe` |
+| **Sıra tamamlanınca** | Kareler soldan sağa birer kez basar, süreç oynamış gibi olur. | `motion.place` `delay.segment` |
 
 {% tabs %}
 
@@ -207,23 +207,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% code title="Sırayla gelme" %}
 ```css
-.toes {
+.segments {
   display: flex;
   gap: var(--tg-space-xs);
 }
 
-.toe {
+.segment {
   inline-size: var(--tg-size-icon-md);
   aspect-ratio: 3 / 4;
   border-radius: 50%;
   background-color: var(--tg-fill-progress-full);
-  animation: toe-land var(--tg-motion-place) both;
+  animation: segment-land var(--tg-motion-place) both;
 
   /* Her parmak bir öncekinden biraz sonra basar. */
-  animation-delay: calc(var(--toe) * var(--tg-delay-toe));
+  animation-delay: calc(var(--segment) * var(--tg-delay-segment));
 }
 
-@keyframes toe-land {
+@keyframes segment-land {
   from {
     opacity: 0;
     transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted));
@@ -276,12 +276,12 @@ export default function Toes() {
 
   return (
     <View style={{ flexDirection: 'row', gap: t.space.xs }}>
-      {[0, 1, 2, 3].map((toe) => {
+      {[0, 1, 2, 3].map((segment) => {
         // Her parmak bir öncekinden biraz sonra basar.
-        const delay = toe * t.delay.toe;
+        const delay = segment * t.delay.segment;
         return (
           <Animated.View
-            key={toe}
+            key={segment}
             style={[
               { width: t.size.icon.md, aspectRatio: 3 / 4, borderRadius: t.radius.full, backgroundColor: t.fill.progress.full },
               animate([land, t.motion.place, { delay }], [fade, t.motion.fade, { delay }]),
@@ -415,8 +415,8 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `source` | `ImageSource` |  | Kendi görseliniz. |
-| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo’nun kelime çizimi. |
-| `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | TofyGo’nun şehir sahnesi. |
+| `word` | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
+| `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | Markanın şehir sahnesi. |
 | `alt` (zorunlu) | `string` |  | Kareyi anlatan cümle. |
 | `caption` | `string` |  | Karenin altındaki cümle. |
 
@@ -457,7 +457,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `process-frames.picture.md` | 96 px |  |
 | `process-frames.picture.lg` | 120 px |  |
 | `process-frames.radius` | 24 px | `radius.card` |
-| `process-frames.slot` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
+| `process-frames.slot` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 | `process-frames.width.md` | 680 px | `size.content.default` |
 | `process-frames.width.lg` | 960 px |  |
 | `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
@@ -469,7 +469,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.toe` `layer.raised` `line-width.control` `line-width.selected` `motion.lift` `motion.place` `scale.page` `size.content.narrow` `size.control.md` `space.xs` `text.default`
+Doğrudan okuduğu anlamsal değerler: `delay.segment` `layer.raised` `line-width.control` `line-width.selected` `motion.lift` `motion.place` `scale.page` `size.content.narrow` `size.control.md` `space.xs` `text.default`
 
 ## Yakın bileşenler
 

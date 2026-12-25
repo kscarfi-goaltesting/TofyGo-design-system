@@ -38,7 +38,7 @@ describe('Combobox', () => {
     expect(rows.filter((row) => options.some((option) => option.label === row))).toEqual([name]);
   });
 
-  it.each(['xs', 'sm', 'md', 'lg'] as const)('oka dokunan parmak temizlemez: %s boyda iki dokunma yeri arasında 8 dp var', async (size) => {
+  it.each(['xs', 'sm', 'md', 'lg'] as const)('oka dokunmak temizlemez: %s boyda iki dokunma yeri arasında 8 dp var', async (size) => {
     const { getByRole } = await render(<Combobox label="City" options={options} defaultValue="Ankara" size={size} />);
     const clear = getByRole('button', { name: 'Clear' });
     const holder = clear.parent!;

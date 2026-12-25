@@ -1,6 +1,6 @@
-import { controlSizes } from '@tofygo/core';
-import { MailIcon, SearchIcon } from '@tofygo/icons';
-import { Stack, TextField } from '@tofygo/ui';
+import { controlSizes } from '@ds/core';
+import { MailIcon, SearchIcon } from '@ds/icons';
+import { Stack, TextField } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 

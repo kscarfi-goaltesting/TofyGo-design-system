@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
-import { NumberInputTexts, useLocale, useMessages, useNumberInput, type NumberInputProps as CoreNumberInputProps } from '@tofygo/core';
-import { MinusIcon, PlusIcon } from '@tofygo/icons';
-import { useTokens } from '../TofyProvider/context.ts';
+import { NumberInputTexts, useLocale, useMessages, useNumberInput, type NumberInputProps as CoreNumberInputProps } from '@ds/core';
+import { MinusIcon, PlusIcon } from '@ds/icons';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
 import { restOfRow } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';

@@ -2,14 +2,14 @@ import { useEffect, useEffectEvent, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import { printedStampSources, stampSources } from '@tofygo/art/native';
-import { stampBox, stampOutline, StampTexts, stampTurn, useCityName, useMessages, type StampProps as CoreStampProps } from '@tofygo/core';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { printedStampSources, stampSources } from '@ds/art/native';
+import { stampBox, stampOutline, StampTexts, stampTurn, useCityName, useMessages, type StampProps as CoreStampProps } from '@ds/core';
+import { useEffects, useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useMoment } from '../internal/moment.ts';
 import { animate, fade, fadeOut, settleFrom, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { PawPrint } from '../internal/paw.tsx';
+import { EmblemPrint } from '../internal/emblem.tsx';
 import { fromTokens } from '../internal/styles.ts';
 
 export interface StampProps extends CoreStampProps, NativeProps {}
@@ -45,7 +45,7 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
   }, [playing, landsAt]);
 
   const side = token.size[size];
-  // Dar kapta damga boyundan küçük durur; içindeki pati ve çizgi görünen boya göre çizilir.
+  // Dar kapta damga boyundan küçük durur; içindeki amblem ve çizgi görünen boya göre çizilir.
   const [seen, setSeen] = useState(side);
   const drawn = Math.min(seen, side);
   // Çizgi ve kesik çizimin biriminde yazılır: ekranda her boyda aynı kalınlıkta görünür.
@@ -67,7 +67,7 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
             <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={viewBox}>
               <Path d={stampOutline} fill="none" stroke={token.border} strokeWidth={token.line[size] * unit} strokeDasharray={[token.dash * unit, token.dashGap * unit]} />
             </Svg>
-            <PawPrint size={drawn * 0.4} color={token.paw} />
+            <EmblemPrint size={drawn * 0.4} color={token.emblem} />
           </Animated.View>
         )}
         {playing && (

@@ -1,7 +1,7 @@
 ---
 description: "İlgili alanları tek başlık altında toplar ve hepsini birlikte kapatabilir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "Fieldset"
   - "alan grubu form bölümü"

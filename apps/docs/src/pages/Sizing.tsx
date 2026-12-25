@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { CloseIcon, ListenIcon } from '@tofygo/icons';
-import { Button, IconButton, TextField } from '@tofygo/react';
+import { CloseIcon, ListenIcon } from '@ds/icons';
+import { Button, IconButton, TextField } from '@ds/react';
 import { useTokenMeta } from '../doc/data.ts';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
@@ -18,7 +18,7 @@ export function SizingPage() {
   return (
     <Page
       hero={
-        <Hero tone="lilac" group="Temeller" title="Boşluk ve boyut">
+        <Hero tone="calm" group="Temeller" title="Boşluk ve boyut">
           <p>Boşluklar 8'in katıdır. Kontrolün kendi içinde 4, 12 ve 20 de olur.</p>
         </Hero>
       }

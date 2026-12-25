@@ -1,5 +1,5 @@
 import { act, userEvent } from '@testing-library/react-native';
-import type { AudioAdapterEvent, CreateAudio } from '@tofygo/core';
+import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
 import { Pressable } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { useAudio } from '../internal/use-audio.ts';

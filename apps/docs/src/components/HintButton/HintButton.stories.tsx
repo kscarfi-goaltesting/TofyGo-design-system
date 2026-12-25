@@ -1,5 +1,5 @@
-import { hintButtonSizes } from '@tofygo/core';
-import { AnswerGroup, HintButton, QuestionHeader, Stack } from '@tofygo/ui';
+import { hintButtonSizes } from '@ds/core';
+import { AnswerGroup, HintButton, QuestionHeader, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

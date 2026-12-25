@@ -1,5 +1,5 @@
-import type { ControlSize } from '@tofygo/core';
-import type { IconData } from '@tofygo/icons';
+import type { ControlSize } from '@ds/core';
+import type { IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { usePress } from './press.ts';
 
@@ -25,7 +25,7 @@ export function FieldAction({ icon, label, onPress, size, look = 'quiet', at = '
     <button
       {...props}
       type="button"
-      className="tg-field-action tg-press"
+      className="ds-field-action ds-press"
       data-size={size}
       data-look={look}
       data-at={at}

@@ -1,4 +1,4 @@
-import type { HiddenObjectTarget } from '@tofygo/core';
+import type { HiddenObjectTarget } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -15,33 +15,33 @@ const game = (props: Partial<React.ComponentProps<typeof HiddenObject>> = {}) =>
 );
 /** Sahnede bir yere dokunur; yer 0 ile 1 arası. */
 const touch = (container: Element, x: number, y: number) => {
-  const scene = container.querySelector<HTMLElement>('.tg-hidden-object__scene')!;
+  const scene = container.querySelector<HTMLElement>('.ds-hidden-object__scene')!;
   return userEvent.click(scene, { position: { x: scene.offsetWidth * x, y: scene.offsetHeight * y } });
 };
 const said = (container: Element) => container.querySelector('[role=status]')!.textContent;
 
 describe('HiddenObject', () => {
-  it('sahnede bulunan nesne halka alır, listede işaretlenir, Tofy o zaman gelir', async () => {
+  it('sahnede bulunan nesne halka alır, listede işaretlenir, karakter o zaman gelir', async () => {
     const onFound = vi.fn();
     const { container, getByRole, onSound } = await render(game({ onFound }));
     await vi.waitFor(() => expectNoAxeProblems(container));
     expect(said(container)).toBe('Find the cup.');
-    expect(container.querySelector('.tg-tofy-stage')).toBeNull();
+    expect(container.querySelector('.ds-character-stage')).toBeNull();
     // Sıra beklenmez: aranan bardak ama bulunan vapur.
     await touch(container, 0.45, 0.6);
     expect(onFound).toHaveBeenCalledExactlyOnceWith('boat');
     expect(onSound).toHaveBeenCalledWith('object-found');
     expect(said(container)).toBe('You found the boat.');
-    expect(container.querySelector('.tg-hidden-object__spot')!.getAttribute('data-status')).toBe('found');
+    expect(container.querySelector('.ds-hidden-object__spot')!.getAttribute('data-status')).toBe('found');
     await expect.element(getByRole('button', { name: 'You found the boat.' })).toHaveAttribute('aria-disabled', 'true');
-    const tofy = container.querySelector('.tg-tofy-stage')!;
-    expect(tofy.closest('.tg-hidden-object__scene')).toBeNull();
+    const character = container.querySelector('.ds-character-stage')!;
+    expect(character.closest('.ds-hidden-object__scene')).toBeNull();
   });
 
   it('küçük nesne 48 px’lik alandan bulunur ve büyüğün önünde sayılır', async () => {
     const onFound = vi.fn();
     const { container } = await render(game({ onFound }));
-    const scene = container.querySelector<HTMLElement>('.tg-hidden-object__scene')!;
+    const scene = container.querySelector<HTMLElement>('.ds-hidden-object__scene')!;
     await userEvent.click(scene, { position: { x: scene.offsetWidth * 0.105 + 20, y: scene.offsetHeight * 0.505 + 20 } });
     expect(onFound).toHaveBeenCalledExactlyOnceWith('cup');
   });
@@ -49,12 +49,12 @@ describe('HiddenObject', () => {
   it('boş yere dokunmak ceza değildir: iz kalır, dördüncüde yeri gösterilir', async () => {
     const { container, onSound } = await render(game());
     await touch(container, 0.9, 0.1);
-    expect(container.querySelector('.tg-hidden-object__trace')).not.toBeNull();
+    expect(container.querySelector('.ds-hidden-object__trace')).not.toBeNull();
     expect(onSound).not.toHaveBeenCalled();
     expect(said(container)).toBe('Find the cup.');
     for (let count = 0; count < 3; count++) await touch(container, 0.9, 0.1);
     expect(said(container)).toBe('Look here for the cup.');
-    expect(container.querySelector('.tg-hidden-object__spot')!.getAttribute('data-status')).toBe('hint');
+    expect(container.querySelector('.ds-hidden-object__spot')!.getAttribute('data-status')).toBe('hint');
   });
 
   it('klavyeyle aynı iş yapılır: seç, yerini gör, bul', async () => {
@@ -79,9 +79,9 @@ describe('HiddenObject', () => {
     await expect.element(getByRole('button', { name: 'boat' })).toHaveAttribute('aria-current', 'true');
   });
 
-  it('Tofy gelince alttaki liste kaymaz', async () => {
+  it('karakter gelince alttaki liste kaymaz', async () => {
     const { container } = await render(game());
-    const list = container.querySelector<HTMLElement>('.tg-hidden-object__list')!;
+    const list = container.querySelector<HTMLElement>('.ds-hidden-object__list')!;
     const top = list.getBoundingClientRect().top;
     await touch(container, 0.45, 0.6);
     expect(list.getBoundingClientRect().top).toBe(top);
@@ -89,7 +89,7 @@ describe('HiddenObject', () => {
 
   it('nesnenin adı İngilizce, cümle arayüzün dilinde okunur', async () => {
     const { container } = await render(game(), { locale: 'tr' });
-    const item = container.querySelector('.tg-hidden-object__item')!;
+    const item = container.querySelector('.ds-hidden-object__item')!;
     expect(item.getAttribute('lang')).toBe('en');
     const line = container.querySelector('[role=status]')!;
     expect([...line.querySelectorAll('[lang=en]')].map((node) => node.textContent)).toEqual(['cup']);

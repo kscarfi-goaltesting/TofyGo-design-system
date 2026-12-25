@@ -1,5 +1,5 @@
-import type { IconButtonProps as CoreIconButtonProps } from '@tofygo/core';
-import { commonTexts, useMessages } from '@tofygo/core';
+import type { IconButtonProps as CoreIconButtonProps } from '@ds/core';
+import { commonTexts, useMessages } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useAdultOnly } from '../internal/adult-only.ts';
@@ -34,7 +34,7 @@ export function IconButton({
 }: IconButtonProps) {
   const disabled = useDisabled(off);
   useAdultOnly('xs', size === 'xs');
-  useAdultOnly('critical', variant === 'critical');
+  useAdultOnly('danger', variant === 'danger');
   const messages = useMessages(commonTexts);
   const { props, presses } = usePress({ onPress, inactive: disabled || loading, sound, ref, id });
   return (
@@ -42,7 +42,7 @@ export function IconButton({
       <button
         {...props}
         type={type}
-        className={cx('tg-icon-button tg-press', className)}
+        className={cx('ds-icon-button ds-press', className)}
         data-variant={variant}
         data-size={size}
         data-round={round || undefined}
@@ -57,7 +57,7 @@ export function IconButton({
         {loading ? <Spinner size="sm" delayed={false} label="" tone="inherit" /> : <Icon icon={(selected && selectedIcon) || icon} tone="inherit" playing={playing} playKey={presses} />}
       </button>
       {loading !== undefined && (
-        <span className="tg-hidden" role="status">
+        <span className="ds-hidden" role="status">
           {loading ? messages.loading : ''}
         </span>
       )}

@@ -1,7 +1,7 @@
 ---
 description: "Bir sayıyı yazarak ya da iki butonla değiştirten alan."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "NumberInput"
   - "sayı alanı adet artır azalt"

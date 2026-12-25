@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ChartIcon, ClassIcon, PrinterIcon } from '@tofygo/icons';
-import { ActionBar, Button, Card, Dialog, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@tofygo/ui';
+import { ChartIcon, ClassIcon, PrinterIcon } from '@ds/icons';
+import { ActionBar, Button, Card, Dialog, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@ds/ui';
 
 export interface ClassChild {
   id: string;
@@ -108,7 +108,7 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
               >
                 <ReportBars caption="Children" items={questionTypes} />
               </ReportCard>
-              <Surface tone="mint" paw="bottom-right" padding="lg" rounded>
+              <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
                 <Stack gap="xs">
                   <Text strong>Good news</Text>
                   <Heading level={2} size="title">

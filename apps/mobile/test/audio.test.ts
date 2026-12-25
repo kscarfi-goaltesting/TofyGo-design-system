@@ -3,7 +3,7 @@
 // Android: biten sesin `isLoaded` özelliği yanlıştır (haberi doğru der), duraklatılmayan ses yer değişince kendiliğinden sürer.
 import assert from 'node:assert/strict';
 import { mock, test } from 'node:test';
-import type { AudioAdapterEvent } from '@tofygo/react-native';
+import type { AudioAdapterEvent } from '@ds/react-native';
 
 type Status = { isLoaded: boolean; duration: number; playing: boolean; isBuffering: boolean; didJustFinish: boolean; currentTime: number; error?: string };
 

@@ -1,7 +1,7 @@
 ---
 description: "Bir parçanın köşesinde duran ve orada yeni bir şey olduğunu söyleyen küçük nokta."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Indicator"
   - "nokta bildirim noktası yeni işareti"

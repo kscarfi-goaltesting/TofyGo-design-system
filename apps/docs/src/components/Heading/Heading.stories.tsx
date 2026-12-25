@@ -1,5 +1,5 @@
-import { headingSizes } from '@tofygo/core';
-import { Card, Heading, Stack } from '@tofygo/ui';
+import { headingSizes } from '@ds/core';
+import { Card, Heading, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

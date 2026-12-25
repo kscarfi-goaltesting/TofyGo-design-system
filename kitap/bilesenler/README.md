@@ -1,7 +1,7 @@
 ---
 description: "React ve React Native için aynı ad ve aynı prop'larla 120 bileşen."
 icon: cubes
-tone: mint
+tone: success
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 
@@ -34,6 +34,7 @@ Her sayfa aynı sırayla gider. Önce ne işe yaradığı ve kuralları gelir, s
 | [Card](card.md) | İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur. | Çocuk ve Yetişkin |
 | [Carousel](carousel.md) | Aynı türden birkaç kartı yana dizer; parmakla ya da butonla tek tek gezilir. | Çocuk ve Yetişkin |
 | [Celebration](celebration.md) | Görev ya da şehir bitince bir kez oynayan tam ekran an. | Çocuk |
+| [CharacterStage](character-stage.md) | Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar. | Çocuk ve Yetişkin |
 | [Checkbox](checkbox.md) | Tek bir evet ya da hayır sorar: kutu işaretliyse evet, boşsa hayır. | Çocuk ve Yetişkin |
 | [CheckboxGroup](checkbox-group.md) | Aynı soruya birden çok cevap verilebilen kutular. | Çocuk ve Yetişkin |
 | [ChildRow](child-row.md) | Listede bir çocuğun satırı: adı ve son yaptığı iş. | Yetişkin |
@@ -71,7 +72,7 @@ Her sayfa aynı sırayla gider. Önce ne işe yaradığı ve kuralları gelir, s
 | [LetterTile](letter-tile.md) | Tek harflik taş: dokununca kelimedeki yerine gider, geride yuvası kalır. | Çocuk |
 | [Link](link.md) | Başka bir sayfaya ya da belgeye götürür. | Çocuk ve Yetişkin |
 | [ListItem](list-item.md) | Alt alta duran satırlardan biri: adı var, dokununca tek bir iş yapar. | Çocuk ve Yetişkin |
-| [LoadingPaws](loading-paws.md) | Ekran gelene kadar sırayla dolan dört parmakla beklendiğini söyler. | Çocuk ve Yetişkin |
+| [LoadingState](loading-state.md) | Ekran gelene kadar sırayla dolan dört parmakla beklendiğini söyler. | Çocuk ve Yetişkin |
 | [Logo](logo.md) | TofyGo logosu: biçimi marka dosyasından, rengi bulunduğu yüzeyden gelir. | Çocuk ve Yetişkin |
 | [MatchPair](match-pair.md) | Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur. | Çocuk |
 | [MemoryTile](memory-tile.md) | Hafıza oyununun taşı: kapalı durur, dokununca döner, eşini bulunca yeşil kalır. | Çocuk |
@@ -84,7 +85,6 @@ Her sayfa aynı sırayla gider. Önce ne işe yaradığı ve kuralları gelir, s
 | [ParentGate](parent-gate.md) | Yetişkine ait bir yere girmeden önce kısa bir çarpma sorusu soran pencere. | Çocuk ve Yetişkin |
 | [PassportPage](passport-page.md) | Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri. | Çocuk |
 | [PasswordField](password-field.md) | Şifreyi gizli yazdırır, istenince gösterir. | Yetişkin |
-| [PawProgress](paw-progress.md) | Bir şehrin dört becerisini patinin dört parmağıyla gösterir. | Çocuk ve Yetişkin |
 | [PinInput](pin-input.md) | Kısa bir kodu karakter karakter gösteren tek alan. | Çocuk ve Yetişkin |
 | [Popover](popover.md) | Bir butonun yanında açılan, ekranı kapatmayan küçük bilgi paneli. | Çocuk ve Yetişkin |
 | [ProcessFrames](process-frames.md) | Bir işin adımlarını kare kare gösterir, istenirse çocuk kareleri sıraya koyar. | Çocuk |
@@ -104,6 +104,7 @@ Her sayfa aynı sırayla gider. Önce ne işe yaradığı ve kuralları gelir, s
 | [Sheet](sheet.md) | Ekranın altından gelen, parmakla aşağı çekilerek kapanan panel. | Çocuk ve Yetişkin |
 | [SideNavigation](side-navigation.md) | iPad ve masaüstünde ekranın solunda duran, ana sayfalar arasında geçiş yapan menü. | Çocuk ve Yetişkin |
 | [Skeleton](skeleton.md) | İçerik gelene kadar yerini tutan, kıpırdamayan açık lila biçim. | Çocuk ve Yetişkin |
+| [SkillProgress](skill-progress.md) | Bir şehrin dört becerisini patinin dört parmağıyla gösterir. | Çocuk ve Yetişkin |
 | [SkipLink](skip-link.md) | Klavyeyle gelen kişiyi menüyü atlayıp doğrudan içeriğe götüren, yalnızca web’de bulunan bağlantı. | Çocuk ve Yetişkin |
 | [Slider](slider.md) | Bir aralıktan yaklaşık bir değeri kaydırarak seçtiren şerit. | Çocuk ve Yetişkin |
 | [SpeakButton](speak-button.md) | Çocuğun konuşmasını dinleyen büyük mikrofon butonu. | Çocuk |
@@ -127,7 +128,6 @@ Her sayfa aynı sırayla gider. Önce ne işe yaradığı ve kuralları gelir, s
 | [ThemeSwitch](theme-switch.md) | Açık, koyu ya da cihazın ayarı; yetişkinin ayarlar ekranında durur. | Yetişkin |
 | [TimePicker](time-picker.md) | Günün bir saati: elle yazılır ya da listeden seçilir. | Yetişkin |
 | [Toast](toast.md) | Yapılan işin olduğunu söyleyip kendiliğinden giden kısa haber. | Çocuk ve Yetişkin |
-| [TofyStage](tofy-stage.md) | Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar. | Çocuk ve Yetişkin |
 | [Toolbar](toolbar.md) | Aynı içerik üstünde çalışan ikonlu işler, yalnızca yetişkin ekranında. | Yetişkin |
 | [Tooltip](tooltip.md) | Bir butona bağlı, bir cümlelik açıklama. | Çocuk ve Yetişkin |
 | [VideoPlayer](video-player.md) | Kısa bir anlatım videosunu altyazısıyla oynatır. | Çocuk ve Yetişkin |

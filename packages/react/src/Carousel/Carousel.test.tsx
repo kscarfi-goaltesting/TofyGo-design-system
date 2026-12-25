@@ -7,8 +7,8 @@ import { Carousel } from './Carousel.tsx';
 
 const cities = ['Istanbul', 'London', 'Tokyo', 'Cairo', 'New York'];
 const items = cities.map((city) => ({ id: city, label: city, content: <Button>{`Open ${city}`}</Button> }));
-const trackOf = (container: Element) => container.querySelector<HTMLElement>('.tg-carousel__track')!;
-const currentDot = (container: Element) => [...container.querySelectorAll('.tg-carousel__dot')].findIndex((dot) => dot.hasAttribute('data-current'));
+const trackOf = (container: Element) => container.querySelector<HTMLElement>('.ds-carousel__track')!;
+const currentDot = (container: Element) => [...container.querySelectorAll('.ds-carousel__dot')].findIndex((dot) => dot.hasAttribute('data-current'));
 
 describe('Carousel', () => {
   afterEach(() => page.viewport(390, 800));
@@ -112,8 +112,8 @@ describe('Carousel', () => {
   it('geniş kapta birkaç kart birden açıktır; hepsi sığarsa buton kalmaz', async () => {
     await page.viewport(1100, 800);
     const { getByRole, container, update } = await render(<Carousel label="Cities" items={items} />);
-    await expect.poll(() => container.querySelectorAll('.tg-carousel__slide:not([inert])').length).toBe(3);
-    expect(container.querySelectorAll('.tg-carousel__dot')).toHaveLength(3);
+    await expect.poll(() => container.querySelectorAll('.ds-carousel__slide:not([inert])').length).toBe(3);
+    expect(container.querySelectorAll('.ds-carousel__dot')).toHaveLength(3);
     await update(<Carousel label="Cities" items={items.slice(0, 2)} />);
     await expect.element(getByRole('button', { name: 'Next' })).not.toBeInTheDocument();
     expect(container.querySelectorAll('[inert]')).toHaveLength(0);
@@ -124,7 +124,7 @@ describe('Carousel', () => {
     await page.viewport(1250, 800);
     const onChange = vi.fn();
     const { container } = await render(<Carousel label="Cities" items={items} onChange={onChange} />);
-    await expect.poll(() => container.querySelectorAll('.tg-carousel__slide:not([inert])').length).toBe(3);
+    await expect.poll(() => container.querySelectorAll('.ds-carousel__slide:not([inert])').length).toBe(3);
     // Pencere yeni boyunu bir kare sonra bildirir; o sırada kart yerine konur ve kaydırma geri alınır.
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
     const track = trackOf(container);
@@ -141,7 +141,7 @@ describe('Carousel', () => {
     const many = Array.from({ length: 12 }, (_, index) => ({ id: `${index}`, label: `Card ${index + 1}`, content: <p>{index + 1}</p> }));
     const { getByText, container } = await render(<Carousel label="Cards" items={many} defaultValue={2} />);
     await expect.element(getByText('3 / 12')).toBeVisible();
-    expect(container.querySelector('.tg-carousel__dot')).toBeNull();
+    expect(container.querySelector('.ds-carousel__dot')).toBeNull();
     await expectNoAxeProblems(container);
   });
 });

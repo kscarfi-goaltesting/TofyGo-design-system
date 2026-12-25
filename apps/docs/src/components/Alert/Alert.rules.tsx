@@ -1,5 +1,5 @@
-import { MicrophoneOffIcon } from '@tofygo/icons';
-import { Alert, Button, Stack } from '@tofygo/ui';
+import { MicrophoneOffIcon } from '@ds/icons';
+import { Alert, Button, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {
@@ -39,14 +39,14 @@ export default {
       </Stack>
     ),
   },
-  'critical-rare': {
+  'danger-rare': {
     do: (
-      <Alert tone="critical" title="Deleting is permanent">
+      <Alert tone="danger" title="Deleting is permanent">
         Stamps and reports go with the account.
       </Alert>
     ),
     dont: (
-      <Alert tone="critical" title="This file is over 10 MB">
+      <Alert tone="danger" title="This file is over 10 MB">
         Pick a smaller one to add it.
       </Alert>
     ),

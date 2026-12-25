@@ -1,7 +1,7 @@
 ---
 description: "Günün bir saati: elle yazılır ya da listeden seçilir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "TimePicker"
   - "saat seçici saat alanı"

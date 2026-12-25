@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { offlineStateSizes } from '@tofygo/core';
+import { offlineStateSizes } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { OfflineState } from './OfflineState.tsx';
@@ -38,7 +38,7 @@ describe('OfflineState', () => {
     await expect.poll(said).toBe('No internet right now.');
   });
 
-  it('haritalı Tofy yalnızca çocuğun tam ekranında durur', async () => {
+  it('haritalı karakter yalnızca çocuğun tam ekranında durur', async () => {
     for (const [audience, size, shown] of [['child', 'full', true], ['child', 'md', false], ['adult', 'full', false]] as const) {
       const screen = await render(<OfflineState size={size} onRetry={() => {}} />, { audience });
       expect(screen.container.querySelector('[data-pose="map"]') !== null, `${audience} ${size}`).toBe(shown);

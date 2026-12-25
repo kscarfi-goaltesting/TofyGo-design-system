@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, Stack, Switch, TimePicker } from '@tofygo/ui';
+import { Card, Stack, Switch, TimePicker } from '@ds/ui';
 
 export default function Example() {
   const [isOn, setOn] = useState(true);

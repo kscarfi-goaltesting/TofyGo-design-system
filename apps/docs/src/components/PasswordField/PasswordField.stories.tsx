@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { passwordFieldSizes } from '@tofygo/core';
-import { Grid, PasswordField } from '@tofygo/ui';
+import { passwordFieldSizes } from '@ds/core';
+import { Grid, PasswordField } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const rulesOf = (text: string) => [

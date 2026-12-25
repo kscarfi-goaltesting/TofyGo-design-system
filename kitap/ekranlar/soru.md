@@ -1,7 +1,7 @@
 ---
 description: "Dinleme görevi. Yanlışta önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir."
 icon: circle-question
-tone: passport
+tone: brand
 keywords:
   - "Soru"
   - "örnek ekran"
@@ -103,7 +103,7 @@ export function Question({ questions, city, onClose }: QuestionProps) {
   };
 
   return (
-    <SafeAreaScreen paw="bottom-right" city={tall && !hinting ? city : undefined} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
+    <SafeAreaScreen emblem="bottom-right" city={tall && !hinting ? city : undefined} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
       <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} onClose={onClose} />
       <ScreenTransition screenKey={question.id}>
         <Stack gap="md" grow>
@@ -177,7 +177,7 @@ export function Question({ questions, city, onClose }: QuestionProps) {
   };
 
   return (
-    <SafeAreaScreen paw="bottom-right" city={tall && !hinting ? city : undefined} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
+    <SafeAreaScreen emblem="bottom-right" city={tall && !hinting ? city : undefined} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
       <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} onClose={onClose} />
       <ScreenTransition screenKey={question.id}>
         <Stack gap="md" grow>

@@ -1,7 +1,7 @@
 ---
 description: "Biten bir şehrin damgası ve henüz basılmamış damganın yeri."
 icon: passport
-tone: night
+tone: finale
 keywords:
   - "Stamp"
   - "damga şehir damgası"
@@ -54,7 +54,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ### Başkasını seçin
 
 - Damgaların tamamı gösterilecekse: [PassportPage](passport-page.md)
-- Şehir daha bitmediyse ve ilerleme gösterilecekse: [PawProgress](paw-progress.md)
+- Şehir daha bitmediyse ve ilerleme gösterilecekse: [SkillProgress](skill-progress.md)
 - Şehrin büyük resmi gerekiyorsa: [CityWindow](city-window.md)
 
 {% endcolumn %}
@@ -208,7 +208,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 .stamp__ring {
   inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
   aspect-ratio: 1;
-  border: var(--tg-line-width-focus) solid var(--tg-tone-paper-paw);
+  border: var(--tg-line-width-focus) solid var(--tg-tone-record-emblem);
   border-radius: 50%;
 
   /* Bastıktan sonra mürekkep halkası açılır ve söner: iz bırakır. */
@@ -275,7 +275,7 @@ export default function StampPress() {
       <Animated.View
         style={[
           // token-dışı: örnek damganın ölçüsü
-          { position: 'absolute', width: 128, height: 128, borderRadius: t.radius.full, borderWidth: t.lineWidth.focus, borderColor: t.tone.paper.paw },
+          { position: 'absolute', width: 128, height: 128, borderRadius: t.radius.full, borderWidth: t.lineWidth.focus, borderColor: t.tone.record.emblem },
           animate([ring, t.motion.stampRing]),
         ]}
       />
@@ -408,14 +408,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `stamp.border` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
+| `stamp.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 | `stamp.dash` | 8 px |  |
 | `stamp.dash-gap` | 8 px |  |
-| `stamp.ink` | açık `#8350da`, koyu `#b596e9` | `icon.ink` |
+| `stamp.emblem` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `stamp.ink` | açık `#8350da`, koyu `#b596e9` | `icon.reward` |
 | `stamp.line.md` | 2 px | `line-width.control` |
 | `stamp.line.lg` | 3 px | `line-width.selected` |
 | `stamp.line.xl` | 3 px | `line-width.selected` |
-| `stamp.paw` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `stamp.ring` | 24 |  |
 | `stamp.size.md` | 96 px |  |
 | `stamp.size.lg` | 160 px |  |
@@ -427,4 +427,4 @@ Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.stamp-press` `motio
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="passport-page.md">passport-page.md</a></td><td></td></tr><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="journey-map.md">journey-map.md</a></td><td></td></tr><tr><td><strong>PawProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="paw-progress.md">paw-progress.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="passport-page.md">passport-page.md</a></td><td></td></tr><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="journey-map.md">journey-map.md</a></td><td></td></tr><tr><td><strong>SkillProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="skill-progress.md">skill-progress.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr></tbody></table>

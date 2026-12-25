@@ -1,4 +1,4 @@
-import { SpeakButton, Stack, Text, useSpeech, type CreateSpeech } from '@tofygo/ui';
+import { SpeakButton, Stack, Text, useSpeech, type CreateSpeech } from '@ds/ui';
 
 /** `createSpeech` mikrofonu dinleyen parçadır; izni o ister. `onSkip` konuşmadan devam eden yoldur. */
 export default function Example({ createSpeech, onHeard, onSkip }: { createSpeech: CreateSpeech; onHeard?: (text: string) => void; onSkip?: () => void }) {

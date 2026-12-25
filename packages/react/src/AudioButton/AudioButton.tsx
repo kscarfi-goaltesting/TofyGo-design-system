@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { AudioButtonTexts, audioRates, soundGate, toSharedAudio, useAudioPlayer, useLoadingDelay, useMessages, type AudioButtonProps as CoreAudioButtonProps } from '@tofygo/core';
-import { ListenIcon, SlowIcon, SoundOffIcon } from '@tofygo/icons';
+import { AudioButtonTexts, audioRates, soundGate, toSharedAudio, useAudioPlayer, useLoadingDelay, useMessages, type AudioButtonProps as CoreAudioButtonProps } from '@ds/core';
+import { ListenIcon, SlowIcon, SoundOffIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
-import { useTofy } from '../TofyProvider/context.ts';
+import { useApp } from '../AppProvider/context.ts';
 import { browserAudio } from '../internal/audio.ts';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
@@ -16,7 +16,7 @@ export interface AudioButtonProps extends CoreAudioButtonProps, WebProps<HTMLBut
 export function AudioButton({ text, label, source, onPress, playing: given, loading: waiting, onEnd, slow, size = slow ? 'md' : 'lg', disabled: off, testID, className, id, ref }: AudioButtonProps) {
   const messages = useMessages(AudioButtonTexts);
   const disabled = useDisabled(off);
-  const { createAudio = browserAudio } = useTofy();
+  const { createAudio = browserAudio } = useApp();
   const [shared, file] = typeof source === 'object' ? [source] : [undefined, source];
   const own = useAudioPlayer({ source: file ?? '', createAudio, rate: slow ? audioRates[0] : 1, onPhaseChange: (phase) => phase === 'ended' && onEnd?.() });
   const audio = shared ?? toSharedAudio(own);
@@ -49,30 +49,30 @@ export function AudioButton({ text, label, source, onPress, playing: given, load
   });
   const quiet = size === 'md' ? 'md' : 'lg';
   return (
-    <span className={cx('tg-audio-button', className)} data-size={size} data-slow={slow || undefined} data-playing={playing || undefined} data-disabled={disabled || undefined}>
-      <span className="tg-audio-button__body">
-        <span className="tg-audio-button__halo" />
+    <span className={cx('ds-audio-button', className)} data-size={size} data-slow={slow || undefined} data-playing={playing || undefined} data-disabled={disabled || undefined}>
+      <span className="ds-audio-button__body">
+        <span className="ds-audio-button__halo" />
         <button
           {...props}
           type="button"
-          className="tg-audio-button__press tg-press"
+          className="ds-audio-button__press ds-press"
           data-disabled={disabled || undefined}
           data-testid={testID}
           aria-busy={loading || undefined}
           aria-disabled={disabled || undefined}
         >
-          <span className="tg-hidden">{label ?? withWord(slow ? messages.slowText : messages.playText, text)}</span>
-          <span className="tg-audio-button__icon" data-hidden={late || undefined}>
+          <span className="ds-hidden">{label ?? withWord(slow ? messages.slowText : messages.playText, text)}</span>
+          <span className="ds-audio-button__icon" data-hidden={late || undefined}>
             <Icon icon={failed ? SoundOffIcon : slow ? SlowIcon : ListenIcon} size={quiet} tone="inherit" playKey={wave.count} />
           </span>
           {late && (
-            <span className="tg-audio-button__wait">
+            <span className="ds-audio-button__wait">
               <Spinner size={size === 'md' ? 'sm' : 'md'} delayed={false} label="" tone="inherit" />
             </span>
           )}
         </button>
       </span>
-      <span role="status" className={failed ? 'tg-audio-button__message' : 'tg-hidden'}>
+      <span role="status" className={failed ? 'ds-audio-button__message' : 'ds-hidden'}>
         {failed ? messages.error : late ? messages.loading : ''}
       </span>
     </span>

@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Soru', selector: '.tg-field__label', text: 'Grubun adıdır. Ekran okuyucu ilk kutudan önce onu söyler.' },
-      { name: 'Kutu', selector: '.tg-choice-box', text: 'Seçilince onay gelir.' },
-      { name: 'Seçenek', selector: '.tg-choice__label', text: 'Satırın tamamı basılır.' },
+      { name: 'Soru', selector: '.ds-field__label', text: 'Grubun adıdır. Ekran okuyucu ilk kutudan önce onu söyler.' },
+      { name: 'Kutu', selector: '.ds-choice-box', text: 'Seçilince onay gelir.' },
+      { name: 'Seçenek', selector: '.ds-choice__label', text: 'Satırın tamamı basılır.' },
     ],
   },
   rules: [

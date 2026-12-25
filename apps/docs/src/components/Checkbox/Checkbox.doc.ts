@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'WithDescription',
     parts: [
-      { name: 'Kutu', selector: '.tg-choice-box', text: 'Boşken yalnızca kenarı var. İşaretlenince dolar ve onay gelir.' },
-      { name: 'Ad', selector: '.tg-choice__label', text: 'İşaretlenince ne olacağını söyler.' },
-      { name: 'Açıklama', selector: '.tg-choice__description', text: 'İsteğe bağlı. Nedeni ya da sonucu anlatır.' },
+      { name: 'Kutu', selector: '.ds-choice-box', text: 'Boşken yalnızca kenarı var. İşaretlenince dolar ve onay gelir.' },
+      { name: 'Ad', selector: '.ds-choice__label', text: 'İşaretlenince ne olacağını söyler.' },
+      { name: 'Açıklama', selector: '.ds-choice__description', text: 'İsteğe bağlı. Nedeni ya da sonucu anlatır.' },
     ],
   },
   rules: [

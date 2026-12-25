@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, ListItem, RangeSlider, Stack } from '@tofygo/ui';
+import { Card, ListItem, RangeSlider, Stack } from '@ds/ui';
 
 const classes = [
   { id: '3a', name: 'Class 3A', age: 8 },

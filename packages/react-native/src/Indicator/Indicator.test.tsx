@@ -1,6 +1,6 @@
 import { userEvent } from '@testing-library/react-native';
-import { resetWarnings } from '@tofygo/core';
-import { PassportIcon } from '@tofygo/icons';
+import { resetWarnings } from '@ds/core';
+import { PassportIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Indicator } from './Indicator.tsx';

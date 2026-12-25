@@ -25,7 +25,10 @@ const containers: Record<string, ReactNode> = {
 
 const fits = (box: Element) => {
   const edge = box.getBoundingClientRect().left + 360;
-  return [...box.querySelectorAll('[class^="tg-"]')].filter((child) => child.getBoundingClientRect().right > edge + 0.5).map((child) => child.className);
+  const parts = [...box.querySelectorAll('[class^="ds-"]')];
+  // Bakılacak öğe yoksa denetim boşa geçer.
+  expect(parts.length).toBeGreaterThan(0);
+  return parts.filter((child) => child.getBoundingClientRect().right > edge + 0.5).map((child) => child.className);
 };
 
 it.each(Object.keys(containers))('%s ızgarada ve satırda yerine sığar', async (name) => {

@@ -10,13 +10,13 @@ export default {
   ],
   anatomy: {
     parts: [
-      { name: 'Dinle butonu', selector: '.tg-audio-button', text: 'Cümleyi okur. Çalarken çevresinde izi açılır. Ses verilmezse çizilmez.' },
-      { name: 'Soru', selector: '.tg-question-header__text', text: 'Ekranın başlığıdır. 20 px, kalın ve Atkinson.' },
+      { name: 'Dinle butonu', selector: '.ds-audio-button', text: 'Cümleyi okur. Çalarken çevresinde izi açılır. Ses verilmezse çizilmez.' },
+      { name: 'Soru', selector: '.ds-question-header__text', text: 'Ekranın başlığıdır. 20 px, kalın ve Atkinson.' },
     ],
   },
   rules: [
     { id: 'short', do: 'Dört kelimelik soru.', dont: 'İki satırı aşan yönerge.', why: 'Çocuk okurken başını unutmaz. Uzun cümle dil değil sabır ölçer.' },
-    { id: 'no-tofy', do: 'Soru tek başına duruyor.', dont: 'Sorunun yanında Tofy var.', why: 'Tofy cevaptan önce görünürse çocuk şıkka değil ona bakar.' },
+    { id: 'no-character', do: 'Soru tek başına duruyor.', dont: 'Sorunun yanında Tofy var.', why: 'Tofy cevaptan önce görünürse çocuk şıkka değil ona bakar.' },
     { id: 'font', do: 'Soru Atkinson ile yazılmış.', dont: 'Soru başlık yazısıyla yazılmış.', why: 'Atkinson birbirine benzeyen harfleri ayırır. Okumayı öğrenen çocuk soruyu bu yazıyla okur.' },
     { id: 'listen-again', do: 'Çocuk istediği kadar dinler.', dont: 'Kalan dinleme sayısı yazıyor.', why: 'Sayaç dinlemeyi pahalı gösterir. Yeniden dinlemek öğrenmenin kendisidir.' },
   ],

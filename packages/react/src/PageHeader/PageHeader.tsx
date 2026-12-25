@@ -1,6 +1,6 @@
 import { isValidElement } from 'react';
-import { commonTexts, useMessages, type PageHeaderProps as CorePageHeaderProps } from '@tofygo/core';
-import { ArrowLeftIcon } from '@tofygo/icons';
+import { commonTexts, useMessages, type PageHeaderProps as CorePageHeaderProps } from '@ds/core';
+import { ArrowLeftIcon } from '@ds/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { IconButton, type IconButtonProps } from '../IconButton/IconButton.tsx';
 import { cx } from '../internal/cx.ts';
@@ -13,19 +13,19 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
   // Zeminsiz ikon butonunun kutusu değil ikonu sayfanın kenarıyla hizalanır, geri okundaki gibi.
   const bare = isValidElement<IconButtonProps>(action) && action.type === IconButton && (action.props.variant ?? 'quiet') === 'quiet';
   return (
-    <header ref={ref} id={id} className={cx('tg-page-header', className)} data-size={size} data-testid={testID}>
+    <header ref={ref} id={id} className={cx('ds-page-header', className)} data-size={size} data-testid={testID}>
       {onBack && (
-        <span className="tg-page-header__back">
+        <span className="ds-page-header__back">
           <IconButton icon={ArrowLeftIcon} label={backLabel ?? messages.back} size="md" sound="back" onPress={onBack} />
         </span>
       )}
-      <div className="tg-page-header__text">
+      <div className="ds-page-header__text">
         <Heading level={1} size={size === 'lg' ? 'display' : 'title'}>
           {title}
         </Heading>
-        {description && <p className="tg-page-header__description">{description}</p>}
+        {description && <p className="ds-page-header__description">{description}</p>}
       </div>
-      {action && <div className="tg-page-header__action" data-bare={bare || undefined}>{action}</div>}
+      {action && <div className="ds-page-header__action" data-bare={bare || undefined}>{action}</div>}
     </header>
   );
 }

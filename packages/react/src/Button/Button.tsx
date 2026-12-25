@@ -1,4 +1,4 @@
-import { commonTexts, useMessages, type ButtonProps as CoreButtonProps } from '@tofygo/core';
+import { commonTexts, useMessages, type ButtonProps as CoreButtonProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useAdultOnly } from '../internal/adult-only.ts';
@@ -32,7 +32,7 @@ export function Button({
 }: ButtonProps) {
   const disabled = useDisabled(off);
   useAdultOnly('xs', size === 'xs');
-  useAdultOnly('critical', variant === 'critical');
+  useAdultOnly('danger', variant === 'danger');
   const messages = useMessages(commonTexts);
   const main = variant === 'primary' || variant === 'accent';
   const { props, presses } = usePress({ onPress, inactive: disabled || loading, sound: main ? 'button' : 'tap', haptic: main ? 'press' : 'tap', ref, id });
@@ -42,7 +42,7 @@ export function Button({
       <button
         {...props}
         type={type}
-        className={cx('tg-button tg-press', className)}
+        className={cx('ds-button ds-press', className)}
         data-variant={variant}
         data-size={size}
         data-full-width={fullWidth || undefined}
@@ -52,21 +52,21 @@ export function Button({
         aria-label={accessibilityLabel}
         aria-disabled={disabled || loading || undefined}
       >
-        <span className="tg-button__content" aria-hidden={(loading && !!loadingLabel) || undefined}>
+        <span className="ds-button__content" aria-hidden={(loading && !!loadingLabel) || undefined}>
           {iconPosition === 'start' && glyph}
-          <span className="tg-button__label">{children}</span>
+          <span className="ds-button__label">{children}</span>
           {iconPosition === 'end' && glyph}
         </span>
         {/* Sürerken okunacak yazı varsa yeri baştan ayrılır; buton genişlemez. */}
         {(loading || loadingLabel) && (
-          <span className="tg-button__loading" aria-hidden={!(loading && loadingLabel) || undefined}>
-            <span className="tg-button__spinner">{loading && <Spinner size="sm" delayed={false} label="" tone="inherit" />}</span>
-            {loadingLabel && <span className="tg-button__label">{loadingLabel}</span>}
+          <span className="ds-button__loading" aria-hidden={!(loading && loadingLabel) || undefined}>
+            <span className="ds-button__spinner">{loading && <Spinner size="sm" delayed={false} label="" tone="inherit" />}</span>
+            {loadingLabel && <span className="ds-button__label">{loadingLabel}</span>}
           </span>
         )}
       </button>
       {loading !== undefined && (
-        <span className="tg-hidden" role="status">
+        <span className="ds-hidden" role="status">
           {loading ? (loadingLabel ?? messages.loading) : ''}
         </span>
       )}

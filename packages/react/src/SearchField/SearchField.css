@@ -1,14 +1,14 @@
-/* Büyüteç ile bekleme patisi aynı yerde durur: biri gidip öbürü gelince yazı kaymaz. */
-.tg-search-field__lead {
+/* Büyüteç ile bekleme amblemi aynı yerde durur: biri gidip öbürü gelince yazı kaymaz. */
+.ds-search-field__lead {
   display: inline-grid;
   flex: none;
   place-items: center;
-  inline-size: var(--tg-size-icon-sm);
-  block-size: var(--tg-size-icon-sm);
+  inline-size: var(--ds-size-icon-sm);
+  block-size: var(--ds-size-icon-sm);
 }
 
 /* Tarayıcının kendi silme düğmesi ve büyüteci: yerlerine bizimkiler durur. */
-.tg-search-field__control::-webkit-search-cancel-button,
-.tg-search-field__control::-webkit-search-decoration {
+.ds-search-field__control::-webkit-search-cancel-button,
+.ds-search-field__control::-webkit-search-decoration {
   display: none;
 }

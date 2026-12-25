@@ -54,7 +54,7 @@ describe('Heading', () => {
           </Surface>
         </div>,
       );
-      const text = getByRole('heading').element().querySelector('.tg-whole')!;
+      const text = getByRole('heading').element().querySelector('.ds-whole')!;
       const word = document.createRange();
       word.setStart(text.firstChild!, 'My '.length);
       word.setEnd(text.firstChild!, 'My passport'.length);

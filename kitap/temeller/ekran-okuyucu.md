@@ -1,7 +1,7 @@
 ---
 description: "VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur."
 icon: ear-listen
-tone: mint
+tone: success
 keywords:
   - "voiceover"
   - "talkback"

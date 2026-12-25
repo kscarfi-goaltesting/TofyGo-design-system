@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AudioPlayer, Button, Stack } from '@tofygo/ui';
+import { AudioPlayer, Button, Stack } from '@ds/ui';
 
 const words = 'Deniz has a small blue boat. Every morning she sails to the island.';
 

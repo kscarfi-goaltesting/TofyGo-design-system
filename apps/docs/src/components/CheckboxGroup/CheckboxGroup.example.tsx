@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, CheckboxGroup, Stack } from '@tofygo/ui';
+import { Button, CheckboxGroup, Stack } from '@ds/ui';
 
 const days = [
   { value: 'mon', label: 'Monday' },

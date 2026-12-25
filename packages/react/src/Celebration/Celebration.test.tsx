@@ -1,11 +1,12 @@
+import { enMessages } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Celebration, type CelebrationProps } from './Celebration.tsx';
 
 const base: CelebrationProps = { kind: 'task', title: 'Task done!', stars: 3, ink: 2, onAction: () => {} };
-const shown = (container: Element) => [...container.querySelectorAll('.tg-celebration__part')].map((part) => part.hasAttribute('data-shown'));
-const tofy = (container: Element) => container.querySelector('.tg-tofy-stage')!.getAttribute('data-motion-name');
+const shown = (container: Element) => [...container.querySelectorAll('.ds-celebration__part')].map((part) => part.hasAttribute('data-shown'));
+const character = (container: Element) => container.querySelector('.ds-character-stage')!.getAttribute('data-motion-name');
 
 describe('Celebration', () => {
   it('buton ilk andan çalışır, odak başlıktadır, her şey baştan okunur', async () => {
@@ -35,33 +36,33 @@ describe('Celebration', () => {
     expect(container.querySelector('[data-playing="settle"]')).toBeNull();
   });
 
-  it('damga ile pati çak dönüşümlüdür; yeni görev baştan oynar', async () => {
+  it('damga ile çakma dönüşümlüdür; yeni görev baştan oynar', async () => {
     const { container, update } = await render(<Celebration {...base} taskNumber={1} />);
-    await expect.poll(() => tofy(container)).toBe('stamp');
+    await expect.poll(() => character(container)).toBe('stamp');
     await update(<Celebration {...base} taskNumber={2} />);
     expect(shown(container)).toEqual([false, false, false]);
-    await expect.poll(() => tofy(container)).toBe('high-five');
+    await expect.poll(() => character(container)).toBe('high-five');
   });
 
-  it('şehirde damga basılır, ardından Tofy zıplar', async () => {
+  it('şehirde damga basılır, ardından karakter zıplar', async () => {
     const { container, getByRole } = await render(<Celebration kind="city" city="london" title="We were here!" actionLabel="Next city" onAction={() => {}} />);
     await expect.element(getByRole('button', { name: 'Next city' })).toBeVisible();
-    expect(container.querySelector('.tg-stamp')!.hasAttribute('data-playing')).toBe(true);
-    expect(tofy(container)).toBe('breathe');
-    await expect.poll(() => tofy(container), { timeout: 2000 }).toBe('jump');
+    expect(container.querySelector('.ds-stamp')!.hasAttribute('data-playing')).toBe(true);
+    expect(character(container)).toBe('breathe');
+    await expect.poll(() => character(container), { timeout: 2000 }).toBe('jump');
     await expectNoAxeProblems(container);
   });
 
-  it('sonunda Tofy şehrin eşyasıyla durur; eşyası çizilmemiş şehirde sevinen karesiyle', async () => {
+  it('sonunda karakter şehrin eşyasıyla durur; eşyası çizilmemiş şehirde sevinen karesiyle', async () => {
     const { container, getByRole, update } = await render(<Celebration kind="city" city="london" title="We were here!" onAction={() => {}} />);
-    const pose = () => container.querySelector('.tg-tofy-stage[data-posed]')?.getAttribute('data-pose');
+    const pose = () => container.querySelector('.ds-character-stage[data-posed]')?.getAttribute('data-pose');
     expect(pose()).toBeUndefined();
     await userEvent.click(getByRole('heading', { level: 1 }));
     await expect.poll(pose).toBe('london');
-    await expect.element(getByRole('img', { name: 'Tofy holds a purple umbrella.' })).toBeInTheDocument();
+    await expect.element(getByRole('img', { name: enMessages.CharacterStage.london })).toBeInTheDocument();
     await update(<Celebration kind="city" city="cairo" title="We were here!" onAction={() => {}} />);
     await userEvent.click(getByRole('heading', { level: 1 }));
-    await expect.poll(() => tofy(container)).toBe('correct');
+    await expect.poll(() => character(container)).toBe('correct');
     expect(pose()).toBeUndefined();
   });
 

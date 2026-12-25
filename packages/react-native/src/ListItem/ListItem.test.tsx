@@ -1,6 +1,6 @@
 import { userEvent } from '@testing-library/react-native';
-import { listItemSizes } from '@tofygo/core';
-import { ListenIcon } from '@tofygo/icons';
+import { listItemSizes } from '@ds/core';
+import { ListenIcon } from '@ds/icons';
 import { StyleSheet, View } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { List, ListItem } from './ListItem.tsx';

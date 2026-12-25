@@ -1,7 +1,7 @@
 ---
 description: "En çok yirmi iki kelime. Sayı ve sonraki adım verir."
 icon: chalkboard-user
-tone: paper
+tone: record
 ---
 
 # Öğretmene yazmak

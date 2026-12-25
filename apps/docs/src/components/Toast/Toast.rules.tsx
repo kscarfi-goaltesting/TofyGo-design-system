@@ -1,4 +1,4 @@
-import { FeedbackBar, Stack, TextField, Toast } from '@tofygo/ui';
+import { FeedbackBar, Stack, TextField, Toast } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const close = () => {};

@@ -1,7 +1,7 @@
 ---
 description: "Kısa cevaplar ve gidilecek sayfa."
 icon: circle-question
-tone: lilac
+tone: calm
 keywords:
   - "sss"
   - "faq"
@@ -29,7 +29,7 @@ Hayır. Kodda renk değeri yazılmaz. Uygun bir rol yoksa önce [token](../temel
 
 <summary>Hata için neden kırmızı yok?</summary>
 
-Kırmızı çocuğa ceza gibi okunur. Yanlış cevap `not-yet`, silme işlemi `critical` rolünü kullanır. Ayrıntısı [Renk](../temeller/renk.md) sayfasında.
+Kırmızı çocuğa ceza gibi okunur. Yanlış cevap `not-yet`, silme işlemi `danger` rolünü kullanır. Ayrıntısı [Renk](../temeller/renk.md) sayfasında.
 
 </details>
 

@@ -3,7 +3,7 @@
   "logo": {
     "height": {
       "$type": "dimension",
-      "$description": "TofyGo yazısının yüksekliği. Simge buna göre büyür",
+      "$description": "marka yazısının yüksekliği. Simge buna göre büyür",
       "sm": {
         "$value": {
           "value": 32,
@@ -32,13 +32,13 @@
       "$description": "Yazı bundan dar bir yere düşerse okunmaz, yerine uygulama simgesi gelir"
     },
     "color": {
-      "tofy": {
+      "first": {
         "$type": "color",
-        "$value": "{logo.tofy}"
+        "$value": "{logo.first}"
       },
-      "go": {
+      "second": {
         "$type": "color",
-        "$value": "{logo.go}"
+        "$value": "{logo.second}"
       }
     }
   }

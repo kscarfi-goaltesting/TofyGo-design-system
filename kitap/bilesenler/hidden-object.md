@@ -1,7 +1,7 @@
 ---
 description: "Gizli nesne oyunu: çocuk adını okuduğu nesneyi şehrin sahnesinde bulur."
 icon: gamepad
-tone: mint
+tone: success
 keywords:
   - "HiddenObject"
   - "gizli nesne bulma"
@@ -341,7 +341,7 @@ export default function Example() {
 | `label` (zorunlu) | `string` |  | Oyunun adı: "Find the objects". |
 | `alt` (zorunlu) | `string` |  | Sahneyi anlatan cümle. |
 | `objects` (zorunlu) | `readonly HiddenObjectTarget[]` |  | Aranan nesneler ve yerleri. |
-| `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | TofyGo'nun sahnesi. |
+| `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | Markanın sahnesi. |
 | `source` | `ImageSource` |  | Sahne yerine kendi görseliniz. |
 | `onFound` | `(id: string) => void` |  | Bir nesne bulununca kimliğiyle çalışır. |
 | `onDone` | `() => void` |  | Hepsi bulununca çalışır. |
@@ -413,9 +413,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `hidden-object.ring.radius` | 16 px | `radius.control.md` |
 | `hidden-object.stage-height` | 96 px |  |
 | `hidden-object.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `hidden-object.trace.emblem` | 24 px |  |
 | `hidden-object.trace.fill` | `#241640` | `surface.media` |
 | `hidden-object.trace.ink` | `#ffffff` | `text.on-media` |
-| `hidden-object.trace.paw` | 24 px |  |
 | `hidden-object.trace.size` | 40 px |  |
 
 </details>
@@ -424,4 +424,4 @@ Doğrudan okuduğu anlamsal değerler: `delay.answer` `line-width.control` `line
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>MatchPair</strong></td><td>Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur.</td><td><a href="match-pair.md">match-pair.md</a></td><td></td></tr><tr><td><strong>GameCard</strong></td><td>Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı.</td><td><a href="game-card.md">game-card.md</a></td><td></td></tr><tr><td><strong>Image</strong></td><td>Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel.</td><td><a href="image.md">image.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr><tr><td><strong>MatchPair</strong></td><td>Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur.</td><td><a href="match-pair.md">match-pair.md</a></td><td></td></tr><tr><td><strong>GameCard</strong></td><td>Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı.</td><td><a href="game-card.md">game-card.md</a></td><td></td></tr><tr><td><strong>Image</strong></td><td>Yerini baştan ayıran, gelmezse yerine ne olduğunu yazan görsel.</td><td><a href="image.md">image.md</a></td><td></td></tr></tbody></table>

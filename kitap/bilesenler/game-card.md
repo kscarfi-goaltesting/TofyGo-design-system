@@ -1,7 +1,7 @@
 ---
 description: "Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı."
 icon: gamepad
-tone: mint
+tone: success
 keywords:
   - "GameCard"
   - "oyun kartı oyun seçimi"
@@ -377,7 +377,7 @@ export default function Example() {
 | `title` (zorunlu) | `string` |  | Oyunun adı: "Flashcards". |
 | `description` | `string` |  | Kısa açıklama, en fazla sekiz kelime. |
 | `icon` | `IconData` |  | Oyunun ikonu: `MemoryGameIcon`. |
-| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | İkonun yerine duran kelime çizimi. |
+| `word` | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | İkonun yerine duran kelime çizimi. |
 | `color` | `1 \| 2 \| 3 \| 4` | `1` | Sırayla dönen dört süs rengi. |
 | `done` | `boolean` |  | Bugün oynandı. Yanında onay işareti ve "Done" yazar. |
 | `onPress` | `() => void` |  | Karta basılınca çalışır. |
@@ -413,6 +413,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `game-card.art.lg` | 96 px |  |
 | `game-card.description.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `game-card.description.lg` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
+| `game-card.emblem.1` | açık `#ffe292`, koyu `#3a2462` | `tone.notice.emblem` |
+| `game-card.emblem.2` | açık `#b0e4bb`, koyu `#3a2462` | `tone.success.emblem` |
+| `game-card.emblem.3` | açık `#ffc2b7`, koyu `#3a2462` | `tone.play.emblem` |
+| `game-card.emblem.4` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `game-card.emblem.waiting` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
 | `game-card.fill.1` | açık `#ffecb3`, koyu `#3a2462` | `game.1` |
 | `game-card.fill.2` | açık `#c8f0d0`, koyu `#3a2462` | `game.2` |
 | `game-card.fill.3` | açık `#ffd4cc`, koyu `#3a2462` | `game.3` |
@@ -425,11 +430,6 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `game-card.max-width.lg` | 680 px | `size.content.default` |
 | `game-card.padding.md` | 20 px | `inner.xl` |
 | `game-card.padding.lg` | 24 px | `space.md` |
-| `game-card.paw.1` | açık `#ffe292`, koyu `#3a2462` | `tone.sun.paw` |
-| `game-card.paw.2` | açık `#b0e4bb`, koyu `#3a2462` | `tone.mint.paw` |
-| `game-card.paw.3` | açık `#ffc2b7`, koyu `#3a2462` | `tone.coral.paw` |
-| `game-card.paw.4` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `game-card.paw.waiting` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
 | `game-card.radius` | 24 px | `radius.card` |
 | `game-card.text-gap` | 4 px | `inner.xs` |
 | `game-card.title.md` | Baloo 2 700, 22/1.2 | `type.card.narrow` |

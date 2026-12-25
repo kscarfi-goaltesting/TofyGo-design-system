@@ -1,7 +1,7 @@
 ---
 description: "Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Surface"
   - "yüzey zemin renkli alan arka plan"
@@ -231,7 +231,7 @@ import { Button, Heading, Stack, Surface, Text } from '@tofygo/react';
 
 export default function Example() {
   return (
-    <Surface tone="passport" paw="bottom-right" rounded>
+    <Surface tone="brand" emblem="bottom-right" rounded>
       <Stack gap="md">
         <Stack gap="xs">
           <Heading level={2}>Istanbul is in your passport.</Heading>
@@ -257,7 +257,7 @@ import { Button, Heading, Stack, Surface, Text } from '@tofygo/react-native';
 
 export default function Example() {
   return (
-    <Surface tone="passport" paw="bottom-right" rounded>
+    <Surface tone="brand" emblem="bottom-right" rounded>
       <Stack gap="md">
         <Stack gap="xs">
           <Heading level={2}>Istanbul is in your passport.</Heading>
@@ -282,9 +282,9 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `children` (zorunlu) | `ReactNode` |  | İçerik. |
-| `tone` | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` | `'morning'` | `passport` ve `night` içindeki her bileşen kendiliğinden koyu moda geçer. `paper`, `sun`, `mint` ve `coral` kart koyu temada da ışıklı kalır. |
-| `paw` | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'none'` | Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. |
-| `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. Tam ekranda, `paw` ile birlikte verilir. |
+| `tone` | `'page' \| 'calm' \| 'welcome' \| 'record' \| 'notice' \| 'success' \| 'play' \| 'brand' \| 'finale' \| 'accent'` | `'page'` | Yüzeyin işi: `page` sayfa zemini, `calm` bekleme, `welcome` karşılama, `record` kalıcı kayıt, `notice` haber, `success` başarı, `play` oyun, `brand` markanın kendisi, `finale` kapanış, `accent` tek vurgu. `brand` ve `finale` içindeki her bileşen kendiliğinden koyu moda geçer. |
+| `emblem` | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` | `'none'` | Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. Amblemi olmayan markada iz çizilmez. |
+| `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. Tam ekranda, `emblem` ile birlikte verilir. |
 | `padding` | `'none' \| 'md' \| 'lg'` | `'lg'` | İç boşluk. |
 | `rounded` | `boolean` |  | Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. |
 | `fill` | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar. Tam ekran zemin koyu temada gecedir. |
@@ -321,7 +321,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.control` `fill.inverse.default` `fill.inverse.pressed` `fill.primary.default` `fill.primary.pressed` `icon.primary` `icon.soft` `logo.go` `logo.tofy` `size.content.narrow` `text.default` `text.link` `text.soft` `tilt.paw` `tone.coral.paw` `tone.coral.surface` `tone.dusk.paw` `tone.dusk.surface` `tone.lilac.paw` `tone.lilac.surface` `tone.mint.paw` `tone.mint.surface` `tone.morning.paw` `tone.morning.surface` `tone.night.paw` `tone.night.surface` `tone.paper.paw` `tone.paper.surface` `tone.passport.paw` `tone.passport.surface` `tone.street-light.paw` `tone.street-light.surface` `tone.sun.paw` `tone.sun.surface`
+Doğrudan okuduğu anlamsal değerler: `border.control` `fill.inverse.default` `fill.inverse.pressed` `fill.primary.default` `fill.primary.pressed` `icon.primary` `icon.soft` `logo.first` `logo.second` `size.content.narrow` `text.default` `text.link` `text.soft` `tilt.emblem` `tone.accent.emblem` `tone.accent.surface` `tone.brand.emblem` `tone.brand.surface` `tone.calm.emblem` `tone.calm.surface` `tone.finale.emblem` `tone.finale.surface` `tone.notice.emblem` `tone.notice.surface` `tone.page.emblem` `tone.page.surface` `tone.play.emblem` `tone.play.surface` `tone.record.emblem` `tone.record.surface` `tone.success.emblem` `tone.success.surface` `tone.welcome.emblem` `tone.welcome.surface`
 
 ## Yakın bileşenler
 

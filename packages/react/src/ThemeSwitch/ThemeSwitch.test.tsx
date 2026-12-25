@@ -41,7 +41,7 @@ describe('ThemeSwitch', () => {
         expect([parseFloat(style.paddingLeft), parseFloat(style.paddingRight)]).toEqual([padding, padding]);
       }
       expect(new Set(parts.map((part) => part.getBoundingClientRect().top)).size).toBe(1);
-      expect(parts.filter((part) => part.querySelector('.tg-icon')?.checkVisibility())).toEqual([]);
+      expect(parts.filter((part) => part.querySelector('.ds-icon')?.checkVisibility())).toEqual([]);
       await unmount();
     }
   });
@@ -53,7 +53,7 @@ describe('ThemeSwitch', () => {
         <ThemeSwitch label="Look" value="light" onChange={() => {}} size="lg" />
       </div>,
     );
-    for (const track of container.querySelectorAll('.tg-segmented-control__track')) expect(new Set([...track.querySelectorAll('label')].map((part) => part.getBoundingClientRect().top)).size).toBe(1);
+    for (const track of container.querySelectorAll('.ds-segmented-control__track')) expect(new Set([...track.querySelectorAll('label')].map((part) => part.getBoundingClientRect().top)).size).toBe(1);
   });
 
   it('yer varsa ikonlar görünür', async () => {
@@ -62,6 +62,6 @@ describe('ThemeSwitch', () => {
         <ThemeSwitch label="Look" value="light" onChange={() => {}} />
       </div>,
     );
-    expect([...container.querySelectorAll('.tg-icon')].filter((icon) => icon.checkVisibility())).toHaveLength(3);
+    expect([...container.querySelectorAll('.ds-icon')].filter((icon) => icon.checkVisibility())).toHaveLength(3);
   });
 });

@@ -1,4 +1,4 @@
-import { Card, Collapsible, Heading, Stack, Text } from '@tofygo/ui';
+import { Card, Collapsible, Heading, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   return (

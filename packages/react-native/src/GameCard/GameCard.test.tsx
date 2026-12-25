@@ -1,7 +1,7 @@
 import { Dimensions, StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { longestWord, titleLetterWidth } from '@tofygo/core';
-import { FlashcardsIcon } from '@tofygo/icons';
+import { longestWord, titleLetterWidth } from '@ds/core';
+import { FlashcardsIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { GameCard } from './GameCard.tsx';
 

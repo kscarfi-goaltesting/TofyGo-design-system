@@ -1,7 +1,7 @@
 ---
 description: "İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Card"
   - "kart kutu"
@@ -427,7 +427,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.ink` `icon.primary` `line-width.control` `line-width.selected` `size.icon.sm` `space.xs` `space.sm`
+Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.primary` `icon.reward` `line-width.control` `line-width.selected` `size.icon.sm` `space.xs` `space.sm`
 
 ## Yakın bileşenler
 

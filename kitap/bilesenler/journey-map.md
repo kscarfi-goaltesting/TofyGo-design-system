@@ -1,7 +1,7 @@
 ---
 description: "Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak."
 icon: passport
-tone: night
+tone: finale
 keywords:
   - "JourneyMap"
   - "yolculuk haritası"
@@ -53,7 +53,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ### Başkasını seçin
 
 - Toplanan damgalar gösterilecekse: [PassportPage](passport-page.md)
-- Bir şehrin içindeki beceriler gösterilecekse: [PawProgress](paw-progress.md)
+- Bir şehrin içindeki beceriler gösterilecekse: [SkillProgress](skill-progress.md)
 - Dersin adımları gösterilecekse: [LessonProgress](lesson-progress.md)
 
 {% endcolumn %}
@@ -344,17 +344,17 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `label` (zorunlu) | `string` |  | Haritanın adı: "Your journey". |
 | `stops` (zorunlu) | `readonly JourneyMapStop[]` |  | Duraklar, gezilme sırasıyla. |
-| `current` (zorunlu) | `string` |  | Çocuğun bulunduğu durak. Değişince Tofy oraya yürür. |
+| `current` (zorunlu) | `string` |  | Çocuğun bulunduğu durak. Değişince karakter oraya yürür. |
 | `reached` | `string` |  | Gidilen en uzak durak. Çocuk eski bir şehre dönmüşken verilir; sonraki şehirler gezilmiş kalır. |
 | `onPressStop` | `(id: string) => void` |  | Gidilmiş ya da bulunulan durağa dokununca. Kilit simgesi yoktur. |
-| `onArrive` | `(id: string) => void` |  | Tofy durağa varınca kimliğiyle çalışır. |
+| `onArrive` | `(id: string) => void` |  | Karakter durağa varınca kimliğiyle çalışır. |
 
 ### JourneyMapStop
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `name` (zorunlu) | `string` |  | Şehrin adı. Ülke adı, sınır ve bayrak yazılmaz. |
-| `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Damgası çizilen şehir. Verilmezse durak düz pati izidir. |
+| `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Damgası çizilen şehir. Verilmezse durak düz amblem izidir. |
 
 <details>
 
@@ -381,23 +381,23 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `character-stage.size.sm` | 96 px |  |
 | `journey-map.column` | 280 px |  |
 | `journey-map.here` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `journey-map.max-width` | 360 px |  |
-| `journey-map.place` | açık `#7345c4`, koyu `#633da4` | `tone.passport.paw` |
+| `journey-map.place` | açık `#7345c4`, koyu `#633da4` | `tone.brand.emblem` |
 | `journey-map.text-gap` | 8 px | `space.xs` |
 | `journey-map.walked` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `stamp.border` | açık `#8066b4`, koyu `#9c86cc` | `border.empty-stamp` |
+| `stamp.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 | `stamp.dash` | 8 px |  |
 | `stamp.dash-gap` | 8 px |  |
 | `stamp.line.md` | 2 px | `line-width.control` |
 | `stamp.size.md` | 96 px |  |
-| `tofy-stage.size.sm` | 96 px |  |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.empty-stamp` `fill.progress.empty` `motion.fade` `motion.place` `motion.trace` `opacity.rest` `opacity.waiting` `radius.card` `text.default` `tone.passport.paw` `type.body-strong`
+Doğrudan okuduğu anlamsal değerler: `border.placeholder` `fill.progress.empty` `motion.fade` `motion.place` `motion.trace` `opacity.rest` `opacity.waiting` `radius.card` `text.default` `tone.brand.emblem` `type.body-strong`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="passport-page.md">passport-page.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td></td></tr><tr><td><strong>CityWindow</strong></td><td>Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere.</td><td><a href="city-window.md">city-window.md</a></td><td></td></tr><tr><td><strong>PawProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="paw-progress.md">paw-progress.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>PassportPage</strong></td><td>Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.</td><td><a href="passport-page.md">passport-page.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td></td></tr><tr><td><strong>CityWindow</strong></td><td>Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere.</td><td><a href="city-window.md">city-window.md</a></td><td></td></tr><tr><td><strong>SkillProgress</strong></td><td>Bir şehrin dört becerisini patinin dört parmağıyla gösterir.</td><td><a href="skill-progress.md">skill-progress.md</a></td><td></td></tr></tbody></table>

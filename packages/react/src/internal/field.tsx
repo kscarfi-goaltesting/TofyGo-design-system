@@ -1,8 +1,8 @@
 import { useId, type ReactNode } from 'react';
-import { commonTexts, TextFieldTexts, useMessages, type ControlSize, type FieldProps } from '@tofygo/core';
-import { CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
+import { commonTexts, TextFieldTexts, useMessages, type ControlSize, type FieldProps } from '@ds/core';
+import { CheckCircleIcon, NotYetIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTofy } from '../TofyProvider/context.ts';
+import { useApp } from '../AppProvider/context.ts';
 import { useAdultOnly } from './adult-only.ts';
 import { cx } from './cx.ts';
 
@@ -14,7 +14,7 @@ type FieldText = Pick<FieldProps, 'label' | 'hideLabel' | 'description' | 'messa
  */
 export function useField(props: FieldText & { id?: string | undefined }, also: { suffix?: boolean; extra?: boolean } = {}) {
   const auto = useId();
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const id = props.id ?? auto;
   const ids = { control: id, label: `${id}-label`, description: `${id}-description`, suffix: `${id}-suffix`, message: `${id}-message`, extra: `${id}-extra` };
   const describedBy = [props.description && ids.description, also.suffix && ids.suffix, props.message && ids.message, also.extra && ids.extra].filter(Boolean).join(' ');
@@ -45,7 +45,7 @@ export function StatusIcon({ status = 'default' }: Pick<FieldProps, 'status'>) {
 /** Sonuç cümlesi ve ikonu. Boşken de sayfada durur; sonra gelen cümle ancak böyle duyurulur. */
 export function FieldMessage({ id, message, status }: Pick<FieldProps, 'message' | 'status'> & { id: string }) {
   return (
-    <span id={id} className="tg-field__message" aria-live="polite">
+    <span id={id} className="ds-field__message" aria-live="polite">
       {message && <StatusIcon status={status} />}
       {message}
     </span>
@@ -57,18 +57,18 @@ export function FieldShell({ ids, group, label, hideLabel, description, message,
   const messages = useMessages(commonTexts);
   const Label = group ? 'span' : 'label';
   return (
-    <div className={cx('tg-field', className)}>
-      <Label id={ids.label} htmlFor={group ? undefined : ids.control} className={hideLabel ? 'tg-hidden' : 'tg-field__label'}>
+    <div className={cx('ds-field', className)}>
+      <Label id={ids.label} htmlFor={group ? undefined : ids.control} className={hideLabel ? 'ds-hidden' : 'ds-field__label'}>
         {label}
-        {optional && <span className="tg-field__optional"> {messages.optional}</span>}
+        {optional && <span className="ds-field__optional"> {messages.optional}</span>}
       </Label>
       {description && (
-        <span id={ids.description} className="tg-field__description">
+        <span id={ids.description} className="ds-field__description">
           {description}
         </span>
       )}
       {children}
-      <span className="tg-field__foot">
+      <span className="ds-field__foot">
         <FieldMessage id={ids.message} message={message} status={status} />
         {aside}
       </span>
@@ -83,11 +83,11 @@ export function CharactersLeft({ id, left }: { id: string; left: number | undefi
   const text = messages.charactersLeft(left);
   return (
     <>
-      <span id={id} className="tg-field__aside">
+      <span id={id} className="ds-field__aside">
         {text}
       </span>
       {/* Her harfte değil, yalnızca alan dolunca söylenir: yazılan harfin neden gelmediği anlaşılsın. */}
-      <span className="tg-hidden" role="status">
+      <span className="ds-hidden" role="status">
         {left === 0 && text}
       </span>
     </>
@@ -110,7 +110,7 @@ export function FieldBox({ size = 'md', status = 'default', disabled, readOnly, 
   useAdultOnly('xs', size === 'xs');
   return (
     <span
-      className={cx('tg-field__box', className)}
+      className={cx('ds-field__box', className)}
       data-size={size}
       data-status={status}
       data-disabled={disabled || undefined}
@@ -119,7 +119,7 @@ export function FieldBox({ size = 'md', status = 'default', disabled, readOnly, 
       data-target=""
       onMouseDown={(event) => {
         if (event.target instanceof Element && event.target.closest('input, textarea, button, a, [role="button"]')) return;
-        const control = event.currentTarget.querySelector<HTMLElement>('.tg-field__control');
+        const control = event.currentTarget.querySelector<HTMLElement>('.ds-field__control');
         if (!control) return;
         event.preventDefault();
         control.focus();

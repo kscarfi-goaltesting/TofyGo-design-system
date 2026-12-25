@@ -12,10 +12,10 @@ export default {
   anatomy: {
     story: 'WithIcons',
     parts: [
-      { name: 'Sekme', selector: '[data-selected] .tg-tabs__label', text: 'Bir ya da iki kelimelik ad.' },
-      { name: 'İkon', selector: '.tg-tabs__icon', text: 'İsteğe bağlı. Varsa bütün sekmelerde vardır.' },
-      { name: 'İşaret', selector: '.tg-tabs__mark', text: 'Seçili sekmenin altına kayar.' },
-      { name: 'Panel', selector: '.tg-tabs__panel', text: 'Seçili bölümün içeriği.' },
+      { name: 'Sekme', selector: '[data-selected] .ds-tabs__label', text: 'Bir ya da iki kelimelik ad.' },
+      { name: 'İkon', selector: '.ds-tabs__icon', text: 'İsteğe bağlı. Varsa bütün sekmelerde vardır.' },
+      { name: 'İşaret', selector: '.ds-tabs__mark', text: 'Seçili sekmenin altına kayar.' },
+      { name: 'Panel', selector: '.ds-tabs__panel', text: 'Seçili bölümün içeriği.' },
     ],
   },
   rules: [

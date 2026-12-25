@@ -1,7 +1,7 @@
 ---
 description: "Klavyeyle gelen kişiyi menüyü atlayıp doğrudan içeriğe götüren, yalnızca web’de bulunan bağlantı."
 icon: compass
-tone: mint
+tone: success
 keywords:
   - "SkipLink"
   - "içeriğe geç atlama bağlantısı"

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { useMessages, WordCardTexts, type WordCardProps as CoreWordCardProps } from '@tofygo/core';
+import { useMessages, WordCardTexts, type WordCardProps as CoreWordCardProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import { usePress } from '../internal/press.ts';
 import type { WebProps } from '../internal/web-props.ts';
@@ -21,35 +21,35 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
     <Tag
       ref={ref as React.Ref<HTMLDivElement>}
       id={id}
-      className={cx('tg-word-card', onPress && 'tg-press', className)}
+      className={cx('ds-word-card', onPress && 'ds-press', className)}
       data-size={size}
       data-status={status}
       data-lit={mark === 'correct' || mark === 'not-yet' || undefined}
       data-testid={testID}
       aria-labelledby={onPress ? undefined : name}
     >
-      <span className="tg-state" data-visible={mark ? true : undefined} />
+      <span className="ds-state" data-visible={mark ? true : undefined} />
       {/* Basılan kartta kelimeyi buton söyler. Aynı yazı okuyucuya ikinci kez gelmez. */}
-      <span id={wordId} className="tg-word-card__content" lang="en" aria-hidden={onPress ? true : undefined}>
+      <span id={wordId} className="ds-word-card__content" lang="en" aria-hidden={onPress ? true : undefined}>
         <WordFace text={text} word={word} source={source} size={size} speaking={sound.speaking} spot={mark !== 'correct' && mark !== 'not-yet'} />
       </span>
       {mark && !onPress && (
-        <span id={stateId} className="tg-hidden">
+        <span id={stateId} className="ds-hidden">
           {messages[mark]}
         </span>
       )}
       <FaceBadge status={mark} label={mark ? messages[mark] : undefined} />
       {/* Buton kartın üstünü kaplar. Dinle butonu onun içinde değil üstünde durur: iki iş karışmaz. */}
       {onPress && (
-        <button {...props} type="button" className="tg-word-card__press">
-          <span className="tg-hidden">
+        <button {...props} type="button" className="ds-word-card__press">
+          <span className="ds-hidden">
             <span lang="en">{text}</span>
             {mark && ` ${messages[mark]}`}
           </span>
         </button>
       )}
       {sound.has && (
-        <span className="tg-word-card__audio">
+        <span className="ds-word-card__audio">
           <ListenButton audio={sound} text={text} />
         </span>
       )}

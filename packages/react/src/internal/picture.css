@@ -1,29 +1,29 @@
 /* Marka çiziminin çerçevesi. Yer baştan ayrılır; çizim gelince hiçbir şey kaymaz. */
-.tg-picture {
+.ds-picture {
   position: relative;
   display: block;
   inline-size: 100%;
   aspect-ratio: var(--_ratio);
   overflow: hidden;
   border-radius: var(--_radius);
-  background-color: var(--tg-surface-default);
-  --_radius: var(--tg-image-radius-inner);
+  background-color: var(--ds-surface-default);
+  --_radius: var(--ds-image-radius-inner);
 }
 
-.tg-picture:where([data-corner='card']) {
-  --_radius: var(--tg-image-radius-card);
+.ds-picture:where([data-corner='card']) {
+  --_radius: var(--ds-image-radius-card);
 }
 
-.tg-picture__art {
+.ds-picture__art {
   position: absolute;
   inset: 0;
 }
 
-/* Kelime çizimi lila zeminin ortasında durur, kırpılmaz: krem kenarı beyazda silinirdi. */
-.tg-picture:where([data-kind='word']) {
-  background-color: var(--tg-surface-picture);
+/* Kelime çizimi renkli zeminin ortasında durur, kırpılmaz: krem kenarı beyazda silinirdi. */
+.ds-picture:where([data-kind='word']) {
+  background-color: var(--ds-surface-picture);
 }
 
-.tg-picture:where([data-kind='word']) .tg-picture__art {
+.ds-picture:where([data-kind='word']) .ds-picture__art {
   inset: 8%;
 }

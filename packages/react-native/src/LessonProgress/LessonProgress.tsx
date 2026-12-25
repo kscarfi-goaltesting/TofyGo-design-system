@@ -1,16 +1,16 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { commonTexts, LessonProgressTexts, mostPrints, useLessonProgress, useMessages, type LessonProgressProps as CoreLessonProgressProps } from '@tofygo/core';
-import { CloseIcon } from '@tofygo/icons';
+import { commonTexts, LessonProgressTexts, mostPrints, useLessonProgress, useMessages, type LessonProgressProps as CoreLessonProgressProps } from '@ds/core';
+import { CloseIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { transition, transitions } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { PawPrint } from '../internal/paw.tsx';
+import { EmblemPrint } from '../internal/emblem.tsx';
 
 export interface LessonProgressProps extends CoreLessonProgressProps, NativeProps {}
 
-/** Çubuk "Next" ile ilerler, cevap anında kıpırdamaz. Biten her soru bir pati izi bırakır; doğru ve henüz değil aynıdır. */
+/** Çubuk "Next" ile ilerler, cevap anında kıpırdamaz. Biten her soru bir amblem bırakır; doğru ve henüz değil aynıdır. */
 export function LessonProgress({ value: asked, total: count, label, lessonId, onClose, testID, style, ref }: LessonProgressProps) {
   const messages = useMessages(LessonProgressTexts);
   const { close } = useMessages(commonTexts);
@@ -41,7 +41,7 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, on
           {total <= mostPrints &&
             Array.from({ length: total }, (_, index) => {
               const done = index < value;
-              // Yolun yönüne basar: parmaklar ileri bakar. İzler bir yukarı bir aşağı durur.
+              // Yolun yönüne basar: parçalar ileri bakar. İzler bir yukarı bir aşağı durur.
               const place = [{ translateY: index % 2 ? print.sway : -print.sway }, { rotate: '90deg' }];
               return (
                 <Animated.View
@@ -61,7 +61,7 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, on
                     done && transitions([t.motion.notch, 'opacity'], [t.motion.notch, 'transform']),
                   ]}
                 >
-                  <PawPrint size={print.size} color={printColor} />
+                  <EmblemPrint size={print.size} color={printColor} />
                 </Animated.View>
               );
             })}

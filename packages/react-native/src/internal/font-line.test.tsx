@@ -1,7 +1,7 @@
 import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Heading } from '../Heading/Heading.tsx';
-import { fontLines } from './font-line.ts';
+import { fontLines, getTokens } from '@ds/tokens/native';
 
 const { readFileSync } = jest.requireActual<{ readFileSync: (path: string) => Uint8Array }>('node:fs');
 
@@ -17,7 +17,7 @@ function linesOf(file: string) {
 
 describe('Font satırı', () => {
   it.each(Object.keys(fontLines))('%s ölçüsü font dosyasındakiyle aynıdır', (name) => {
-    const { line, below } = linesOf(`../art/assets/font/native/${name}.ttf`);
+    const { line, below } = linesOf(`../art/generated/assets/font/native/${name}.ttf`);
     expect(line).toBeCloseTo(fontLines[name]!.line, 3);
     expect(below).toBeCloseTo(fontLines[name]!.below, 3);
   });
@@ -26,7 +26,7 @@ describe('Font satırı', () => {
     const { getByText } = await render(<Heading level={2}>İstanbul’da ilk durak</Heading>);
     const { fontSize, lineHeight, paddingTop, marginTop, marginBottom, top } = StyleSheet.flatten(getByText('İstanbul’da ilk durak').props.style) as Record<string, number>;
     // Yazı telefonun yazı ölçeğiyle kendisi büyür, pay büyümez: burada ölçekle çarpılmıştır.
-    expect(lineHeight! + paddingTop! / Dimensions.get('window').fontScale).toBeCloseTo(fontLines['Baloo2-Bold']!.line * fontSize!, 3);
+    expect(lineHeight! + paddingTop! / Dimensions.get('window').fontScale).toBeCloseTo(fontLines[getTokens().type.title.narrow.fontFamily]!.line * fontSize!, 3);
     expect(paddingTop! + marginTop! + marginBottom!).toBeCloseTo(0, 3);
     // Pay üstle alt arasında yarı yarıyadır: kutu, satırının payın yarısı kadar üstünde başlar.
     expect(marginTop! + top!).toBeCloseTo(-paddingTop! / 2, 3);

@@ -1,5 +1,5 @@
-import { StarIcon } from '@tofygo/icons';
-import { Icon, Stack, Text } from '@tofygo/ui';
+import { StarIcon } from '@ds/icons';
+import { Icon, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 /** Görünmeyeni göstermek için: ekran okuyucunun duyduğu cümle altta yazılıdır. */

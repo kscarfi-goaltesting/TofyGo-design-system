@@ -38,8 +38,8 @@ export interface FeedbackBarProps extends CommonProps {
   /** Aynı sonuç arka arkaya gelirse değişir: `flow.attempts`. Çubuk ve ses baştan başlar. */
   playKey?: string | number | undefined;
   /**
-   * Tofy görünmesin istenirse `false`.
+   * Karakter görünmesin istenirse `false`.
    * @default true
    */
-  tofy?: boolean | undefined;
+  character?: boolean | undefined;
 }

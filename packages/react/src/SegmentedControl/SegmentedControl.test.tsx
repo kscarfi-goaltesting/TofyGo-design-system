@@ -1,4 +1,4 @@
-import { controlSizes } from '@tofygo/core';
+import { controlSizes } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
@@ -10,7 +10,7 @@ const levels = [
   { value: 'hard', label: 'Hard' },
 ];
 
-/** Parmağın değdiği yer: yazının bulunduğu bütün parça. */
+/** Dokunulan yer: yazının bulunduğu bütün parça. */
 const segment = (input: { element(): Element }) => input.element().closest('label')!;
 
 describe('SegmentedControl', () => {

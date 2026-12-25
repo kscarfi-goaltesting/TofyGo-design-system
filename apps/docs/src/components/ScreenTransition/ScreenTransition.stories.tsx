@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Heading, QuestionHeader, ScreenTransition, Stack, Stamp, Surface, Text } from '@tofygo/ui';
+import { Button, Heading, QuestionHeader, ScreenTransition, Stack, Stamp, Surface, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const questions = ['Where is the red bus?', 'What does Mia buy?', 'Who is at the station?'];
@@ -9,7 +9,7 @@ function Questions() {
   const go = (by: 1 | -1) => setPlace({ at: at + by, direction: by > 0 ? 'forward' : 'back' });
   return (
     <ScreenTransition screenKey={String(at)} direction={direction}>
-      <Surface tone={at % 2 ? 'lilac' : 'morning'} fill>
+      <Surface tone={at % 2 ? 'calm' : 'page'} fill>
         <Stack gap="lg" align="stretch">
           <QuestionHeader position={`Question ${at + 1} of 3`}>{questions[at]!}</QuestionHeader>
           <Stack direction="horizontal" gap="sm" wrap>
@@ -32,7 +32,7 @@ function Cities() {
   const [city, setCity] = useState<keyof typeof names>('london');
   return (
     <ScreenTransition screenKey={city} kind="city">
-      <Surface tone={city === 'london' ? 'morning' : 'sun'} fill>
+      <Surface tone={city === 'london' ? 'page' : 'notice'} fill>
         <Stack gap="lg" align="center">
           <Heading level={1} lang="en">
             {names[city]}

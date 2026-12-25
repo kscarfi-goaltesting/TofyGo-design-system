@@ -1,7 +1,7 @@
 ---
 description: "Sorunun ya da metnin büyük görseli ve altındaki tek cümle."
 icon: circle-question
-tone: passport
+tone: brand
 keywords:
   - "LearningImage"
   - "soru görseli soru resmi"
@@ -298,8 +298,8 @@ export default function Example({ onChoose }: { onChoose?: (value: string) => vo
 | --- | --- | --- | --- |
 | `alt` (zorunlu) | `string` |  | Görselde ne olduğu. Cevabı söylemez. |
 | `source` | `ImageSource` |  | Uygulamanın görseli. |
-| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo'nun kelime çizimi. |
-| `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | TofyGo'nun sahne çizimi. |
+| `word` | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
+| `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | Markanın sahne çizimi. |
 | `caption` | `string` |  | Görselin altındaki cümle. |
 | `ratio` | `'1:1' \| '4:3' \| '3:2' \| '16:9'` | `scene ? '16:9' : '4:3'` | Görselin oranı. Yeri baştan ayrılır. |
 | `size` | `'md' \| 'lg'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |

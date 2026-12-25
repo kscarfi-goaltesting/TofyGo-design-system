@@ -1,8 +1,8 @@
 import { use, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Platform, Pressable, StyleSheet, type AccessibilityProps, type Role, type HostInstance, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
-import type { HapticName, SoundName } from '@tofygo/core';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import type { HapticName, SoundName } from '@ds/core';
+import { useEffects, useTokens } from '../AppProvider/context.ts';
 import { transition } from './motion.ts';
 import { OpenerContext, rememberPress } from './opener.ts';
 import { useMergedRef } from './refs.ts';

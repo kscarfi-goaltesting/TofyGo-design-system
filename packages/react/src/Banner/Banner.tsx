@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
-import { timing, usePresence, type BannerProps as CoreBannerProps } from '@tofygo/core';
+import { timing, usePresence, type BannerProps as CoreBannerProps } from '@ds/core';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
 import { useInterrupt } from '../internal/interrupt.ts';
@@ -35,7 +35,7 @@ export function Banner({ title, description, tone = 'info', icon, action, onClos
     <section
       ref={ref}
       id={id}
-      className={cx('tg-banner', className)}
+      className={cx('ds-banner', className)}
       data-phase={phase}
       data-still={still || undefined}
       data-testid={testID}
@@ -45,10 +45,10 @@ export function Banner({ title, description, tone = 'info', icon, action, onClos
         if (!event.currentTarget.contains(event.relatedTarget)) from.current = event.relatedTarget;
       }}
     >
-      <Announce text={text} urgent={tone === 'critical'} />
-      <div className="tg-banner__clip">
-        <div className="tg-banner__panel" onAnimationEnd={(event) => event.target === event.currentTarget && finish()}>
-          <div className="tg-banner__content">
+      <Announce text={text} urgent={tone === 'danger'} />
+      <div className="ds-banner__clip">
+        <div className="ds-banner__panel" onAnimationEnd={(event) => event.target === event.currentTarget && finish()}>
+          <div className="ds-banner__content">
             <Notice tone={tone} icon={icon} title={title} titleId={titleId} action={action} onClose={onClose && close}>
               {description}
             </Notice>

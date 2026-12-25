@@ -1,5 +1,5 @@
-import { ListeningIcon, ReadingIcon } from '@tofygo/icons';
-import { ActivityRow, Card, List } from '@tofygo/ui';
+import { ListeningIcon, ReadingIcon } from '@ds/icons';
+import { ActivityRow, Card, List } from '@ds/ui';
 
 const done = [
   { id: 'a', title: 'Listening in London', time: 'Today, 17:40', result: '8 of 10 words', icon: ListeningIcon },

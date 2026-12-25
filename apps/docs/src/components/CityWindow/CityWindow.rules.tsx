@@ -1,4 +1,4 @@
-import { Card, CityWindow, Stack, Text } from '@tofygo/ui';
+import { Card, CityWindow, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const window = <CityWindow city="london" label="Open London" onEnter={() => {}} />;

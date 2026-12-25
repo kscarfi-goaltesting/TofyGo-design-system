@@ -1,7 +1,7 @@
 ---
 description: "Sorunun bir şıkkı; dokunmak cevap vermektir."
 icon: circle-question
-tone: passport
+tone: brand
 keywords:
   - "AnswerOption"
   - "şık seçenek cevap"
@@ -330,7 +330,7 @@ export default function Example() {
 | `label` (zorunlu) | `string` |  | Şıkkın yazısı. Görselli şıkta da yazılır. |
 | `status` | `'idle' \| 'selected' \| 'correct' \| 'not-yet' \| 'revealed' \| 'disabled'` | `'idle'` | Durum kenar, ikon ve kelimeyle birlikte görünür. `revealed`: cevap sakince gösterildi. |
 | `onChoose` | `(value: string) => void` |  | Şıkka basılınca değeriyle çalışır. |
-| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo'nun kelime çizimi. |
+| `word` | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
 | `source` | `ImageSource` |  | Uygulamanın görseli. |
 | `size` | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `layout` | `'list' \| 'grid'` | `'list'` | `grid` içinde çizim üstte, yazı altta durur. `AnswerGroup` kendisi verir. |

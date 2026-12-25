@@ -11,8 +11,8 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Damla', selector: '.tg-ink-counter__drop', text: 'Mürekkep ikonu. Yeni damla gelince sayacın üstüne düşer.' },
-      { name: 'Sayı', selector: '.tg-ink-counter__value', text: 'Toplam. Yalnızca artar.' },
+      { name: 'Damla', selector: '.ds-ink-counter__drop', text: 'Mürekkep ikonu. Yeni damla gelince sayacın üstüne düşer.' },
+      { name: 'Sayı', selector: '.ds-ink-counter__value', text: 'Toplam. Yalnızca artar.' },
     ],
   },
   rules: [

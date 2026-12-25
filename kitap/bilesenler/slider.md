@@ -1,7 +1,7 @@
 ---
 description: "Bir aralıktan yaklaşık bir değeri kaydırarak seçtiren şerit."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "Slider"
   - "kaydırıcı sürgü"

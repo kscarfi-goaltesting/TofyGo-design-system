@@ -1,5 +1,5 @@
 {
-  "name": "@tofygo/core",
+  "name": "@ds/core",
   "version": "1.0.0",
   "private": true,
   "description": "İki kütüphanenin ortak çekirdeği: prop tipleri, durum makineleri, metinler, hareket ve ses adları.",
@@ -38,7 +38,8 @@
     "vitest": "catalog:"
   },
   "dependencies": {
-    "@tofygo/art": "workspace:*",
-    "@tofygo/icons": "workspace:*"
+    "@ds/art": "workspace:*",
+    "@ds/brand": "workspace:*",
+    "@ds/icons": "workspace:*"
   }
 }

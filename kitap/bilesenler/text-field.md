@@ -1,7 +1,7 @@
 ---
 description: "Kısa bir yazının girildiği alan: etiketi, yardımı ve sonucu hep birlikte durur."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "TextField"
   - "yazı alanı metin kutusu giriş alanı"

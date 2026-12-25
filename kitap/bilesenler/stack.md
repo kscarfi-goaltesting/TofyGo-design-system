@@ -1,7 +1,7 @@
 ---
 description: "Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Stack"
   - "dizi sütun satır aralık boşluk yerleşim"

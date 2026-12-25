@@ -1,9 +1,9 @@
 import { use, useCallback, useMemo, useRef, type ReactNode } from 'react';
 import { ScrollView, StatusBar, StyleSheet, View, type GestureResponderEvent, type HostInstance, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
-import { screenEdges, surfaceThemes, type SafeAreaScreenProps as CoreSafeAreaScreenProps } from '@tofygo/core';
+import { screenEdges, surfaceThemes, type SafeAreaScreenProps as CoreSafeAreaScreenProps } from '@ds/core';
 import { Surface } from '../Surface/Surface.tsx';
-import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { useEdges } from '../internal/edges.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { RevealContext, ScreenContext, useWindowInsets, WindowInsetsContext } from '../internal/screen.ts';
@@ -14,7 +14,7 @@ const none: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
 /** Saat ve pil, temasını kendi seçen zeminde okunan renktedir. Öteki zeminlerde rengi uygulama verir. */
 const statusBar = { light: 'dark-content', dark: 'light-content' } as const;
 
-export function SafeAreaScreen({ children, tone, paw, city, scroll = false, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
+export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
   const t = useTokens();
   const { padding, gap, width: widths } = t.safeAreaScreen;
   const insets = use(SafeAreaInsetsContext) ?? none;
@@ -34,13 +34,13 @@ export function SafeAreaScreen({ children, tone, paw, city, scroll = false, foot
   return (
     <WindowInsetsContext value={windowInsets}>
       {ground && <StatusBar barStyle={statusBar[ground]} />}
-      <Surface ref={ref} testID={testID} tone={tone} paw={paw} city={city} padding="none" fill style={[styles.screen, style]}>
+      <Surface ref={ref} testID={testID} tone={tone} emblem={emblem} city={city} padding="none" fill style={[styles.screen, style]}>
         {/* Mutlak durur: Surface'in içi içeriğiyle uzar, burada boyu ekrandır ve uzun içerik kayar. */}
         <View style={StyleSheet.absoluteFill}>
           <View style={[styles.fill, { paddingTop: kept.top, paddingLeft: kept.left, paddingRight: kept.right }]}>
             <SafeAreaInsetsContext value={left}>
               {scroll ? (
-                // Sondaki pay alttaki çubuktan taşan Tofy'nin başına da yer bırakır: son öğe onun arkasında kalmaz.
+                // Sondaki pay alttaki çubuktan taşan karakterin başına da yer bırakır: son öğe onun arkasında kalmaz.
                 <Scroller content={[inside, content, hasFooter && { paddingBottom: bottom + t.space.md }]}>{children}</Scroller>
               ) : (
                 <ScreenContext value={room}>

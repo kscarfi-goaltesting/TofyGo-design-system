@@ -1,0 +1,43 @@
+{
+  "ref": {
+    "easing": {
+      "$type": "cubicBezier",
+      "lift": {
+        "$value": [
+          0.3,
+          0,
+          0.2,
+          1
+        ],
+        "$description": "Ağır kalkar. 120-240 ms"
+      },
+      "press": {
+        "$value": [
+          0.6,
+          0,
+          1,
+          0.6
+        ],
+        "$description": "Hızlı basar. 60-100 ms"
+      },
+      "settle": {
+        "$value": [
+          0.2,
+          1.4,
+          0.4,
+          1
+        ],
+        "$description": "Yerine oturur. Yalnızca konum, dönme ve boyut. 180-320 ms"
+      },
+      "flow": {
+        "$value": [
+          0.45,
+          0,
+          0.2,
+          1
+        ],
+        "$description": "Akar. 280-450 ms"
+      }
+    }
+  }
+}

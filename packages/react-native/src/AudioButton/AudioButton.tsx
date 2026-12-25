@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AudioButtonTexts, audioRates, soundGate, toSharedAudio, useAudioPlayer, useLoadingDelay, useMessages, type AudioButtonProps as CoreAudioButtonProps } from '@tofygo/core';
-import { ListenIcon, SlowIcon, SoundOffIcon } from '@tofygo/icons';
+import { AudioButtonTexts, audioRates, soundGate, toSharedAudio, useAudioPlayer, useLoadingDelay, useMessages, type AudioButtonProps as CoreAudioButtonProps } from '@ds/core';
+import { ListenIcon, SlowIcon, SoundOffIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
-import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { useApp, useTokens } from '../AppProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
 import { missingAudio } from '../internal/audio.ts';
 import { useFitItem } from '../internal/container.tsx';
@@ -23,7 +23,7 @@ export function AudioButton({ text, label, source, onPress, playing: given, load
   const t = useTokens();
   const fitItem = useFitItem();
   const token = t.audioButton;
-  const { createAudio = missingAudio } = useTofy();
+  const { createAudio = missingAudio } = useApp();
   const [shared, file] = typeof source === 'object' ? [source] : [undefined, source];
   const own = useAudioPlayer({ source: file ?? '', createAudio, rate: slow ? audioRates[0] : 1, onPhaseChange: (phase) => phase === 'ended' && onEnd?.() });
   const audio = shared ?? toSharedAudio(own);

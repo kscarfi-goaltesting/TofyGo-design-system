@@ -1,7 +1,7 @@
 ---
 description: "Formda bir gün: elle yazılır ya da takvimden seçilir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "DatePicker"
   - "tarih seçici tarih alanı takvim"

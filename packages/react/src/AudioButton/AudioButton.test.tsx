@@ -1,6 +1,6 @@
 import { userEvent } from 'vitest/browser';
 import { act } from 'react';
-import { audioButtonSizes, soundGate, type AudioAdapterEvent, type CreateAudio } from '@tofygo/core';
+import { audioButtonSizes, soundGate, type AudioAdapterEvent, type CreateAudio } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';

@@ -1,7 +1,7 @@
 ---
 description: "Kelime oyunlarının parçaları."
 icon: gamepad
-tone: mint
+tone: success
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 

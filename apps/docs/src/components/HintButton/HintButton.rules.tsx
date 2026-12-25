@@ -1,4 +1,4 @@
-import { Badge, Button, HintButton, Stack } from '@tofygo/ui';
+import { Badge, Button, HintButton, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

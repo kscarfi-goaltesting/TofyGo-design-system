@@ -1,7 +1,7 @@
 ---
 description: "Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "SafeAreaScreen"
   - "ekran güvenli alan çentik ekran iskeleti"
@@ -114,7 +114,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yap.png" alt="Yap: Ekranda tek büyük pati izi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yap.png" alt="Yap: Ekranda tek büyük pati izi."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Ekranda tek büyük pati izi.
@@ -124,7 +124,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-paw-yapma.png" alt="Yapma: Ekranda ve içindeki yüzeyde iki iz."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yapma.png" alt="Yapma: Ekranda ve içindeki yüzeyde iki iz."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Ekranda ve içindeki yüzeyde iki iz.
@@ -158,7 +158,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Güvenli alan** | Çentik, alt çubuk ve yatay telefonun yan payı bırakılır. `edges` ile kenar seçilir. |
 | **Pay bir kez bırakılır** | İçerideki bileşenler bırakılmış payı sıfır görür. Bırakılmayan kenarı kendileri öğrenir. |
-| **Şehir penceresi** | `paw` ile birlikte `city` verilince dev izin parmaklarından şehirler görünür. İçeriğin yarım bıraktığı ekrana dersin şehrini getirir. |
+| **Şehir penceresi** | `emblem` ile birlikte `city` verilince dev izin parmaklarından şehirler görünür. İçeriğin yarım bıraktığı ekrana dersin şehrini getirir. |
 | **Alt parça** | `footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar. |
 | **İki alt çubuk** | Ana buton menünün üstünde duracaksa `footer` içine önce `ActionBar`, sonra `NavigationBar` yazılır. Alt alta durur, içerik kayarken yerlerinde kalırlar. |
 | **Kaydırma** | Telefonda `scroll` verilince içerik kayar, alt parça yerinde durur. Web’de sayfa zaten kayar. |
@@ -208,7 +208,7 @@ import { Button, Card, PageHeader, SafeAreaScreen, Text } from '@tofygo/react';
 
 export default function Example() {
   return (
-    <SafeAreaScreen paw="top-right" scroll>
+    <SafeAreaScreen emblem="top-right" scroll>
       <PageHeader title="My passport" onBack={() => {}} />
       <Card>
         <Text>Three stamps so far.</Text>
@@ -230,7 +230,7 @@ import { Button, Card, PageHeader, SafeAreaScreen, Text } from '@tofygo/react-na
 
 export default function Example() {
   return (
-    <SafeAreaScreen paw="top-right" scroll>
+    <SafeAreaScreen emblem="top-right" scroll>
       <PageHeader title="My passport" onBack={() => {}} />
       <Card>
         <Text>Three stamps so far.</Text>
@@ -251,9 +251,9 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `children` (zorunlu) | `ReactNode` |  | Ekranın içeriği. |
-| `tone` | `'morning' \| 'lilac' \| 'dusk' \| 'paper' \| 'sun' \| 'mint' \| 'coral' \| 'passport' \| 'night' \| 'street-light'` |  | Ekranın zemini. |
-| `paw` | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` |  | Köşeden taşan dev pati izi. Ekranda bir tane bulunur. |
-| `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. `paw` ile birlikte verilir. |
+| `tone` | `'page' \| 'calm' \| 'welcome' \| 'record' \| 'notice' \| 'success' \| 'play' \| 'brand' \| 'finale' \| 'accent'` |  | Ekranın zemini. |
+| `emblem` | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` |  | Köşeden taşan dev amblem. Ekranda bir tane bulunur. |
+| `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. `emblem` ile birlikte verilir. |
 | `scroll` | `boolean` | `false` | Yalnızca native'de etkilidir: içerik uzunsa kayar. Web'de sayfa zaten kayar. |
 | `footer` | `ReactNode` |  | Altta sabit duran parça, çoğunlukla ActionBar. |
 | `width` | `'default' \| 'wide'` | `'default'` | İçeriğin en çok genişliği: okunan ekran 680, tablolu yetişkin ekranı 1280 piksel. |

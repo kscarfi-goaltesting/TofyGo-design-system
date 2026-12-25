@@ -1,10 +1,14 @@
 // Token kaynaklarını okur, denetler ve her mod için çözer.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { defineConfig, parse } from '@terrazzo/parser';
+import { brandsDir, defaultBrand } from '../../brand/build/read.ts';
 
 export const packageDir = new URL('../', import.meta.url);
 export const tokensDir = new URL('tokens/', packageDir);
+/** Markanın ham değerleri: renk, yazı ailesi, köşe ölçeği, eğri. */
+export const brandTokensDir = (brand: string): URL => pathToFileURL(`${join(brandsDir, brand, 'tokens')}/`);
 
 export const colorModes = ['light', 'dark', 'light-high', 'dark-high'] as const;
 export const audiences = ['child', 'adult'] as const;
@@ -14,11 +18,11 @@ export type ModeKey = `${ColorMode}|${Audience}`;
 
 /** Button gibi `size` almadığında kitleye bakan grupların boyu (karar 0006). */
 const defaultSizes: Record<Audience, string> = { child: 'lg', adult: 'md' };
-const SIZES_EXTENSION = 'com.tofygo.default-size';
+const SIZES_EXTENSION = 'ds.default-size';
 /** Yazının sığacağı en küçük genişlik: CSS'e `rem` yazılır, okurun yazı boyuyla birlikte büyür. */
-const TEXT_EXTENSION = 'com.tofygo.with-text';
+const TEXT_EXTENSION = 'ds.with-text';
 /** `"native"`: bileşen yalnızca telefonda var. Token'ları CSS'e yazılmaz, web uygulaması kullanmadığı değeri indirmez. */
-const PLATFORM_EXTENSION = 'com.tofygo.platform';
+const PLATFORM_EXTENSION = 'ds.platform';
 
 export type TokenLayer = 'ref' | 'semantic' | 'component';
 export interface TokenRecord {
@@ -110,27 +114,37 @@ const resolveSelf = (node: Json, path: string[] = []): Json =>
     ]),
   );
 
-const read = (file: string) => readFileSync(new URL(file, tokensDir), 'utf8');
+/** `brand/…` markanın klasöründen, kalanı ortak kaynaktan okunur. */
+const read = (file: string, brand = defaultBrand) => {
+  const own = file.startsWith('brand/');
+  try {
+    return readFileSync(own ? new URL(file.slice(6), brandTokensDir(brand)) : new URL(file, tokensDir), 'utf8');
+  } catch {
+    throw new TokenError(`${own ? `brands/${brand}/tokens/${file.slice(6)}` : file} yok.`);
+  }
+};
 
 /** Bileşen dosyalarını mod dosyasına yazar: yeni dosya eklemek yeter, liste elle tutulmaz. */
 export function syncResolver(write: boolean): { resolver: Json; components: string[] } {
   const components = readdirSync(new URL('component/', tokensDir)).filter((f) => f.endsWith('.json')).sort().map((f) => `component/${f}`);
-  const before = read('tofygo.resolver.json');
+  const before = read('tokens.resolver.json');
   const resolver = JSON.parse(before) as Json & { sets: Record<string, Json>; resolutionOrder: Json[] };
   resolver.sets.component = { description: 'Bileşen değerleri. Her dosyayı yalnızca o bileşen okur', sources: components.map((f) => ({ $ref: `./${f}` })) };
   if (!resolver.resolutionOrder.some((r) => r.$ref === '#/sets/component')) resolver.resolutionOrder.push({ $ref: '#/sets/component' });
   const after = `${JSON.stringify(resolver, null, 2)}\n`;
-  if (write && after !== before) writeFileSync(new URL('tofygo.resolver.json', tokensDir), after);
+  if (write && after !== before) writeFileSync(new URL('tokens.resolver.json', tokensDir), after);
   return { resolver, components };
 }
 
 export interface LoadOptions {
+  /** `brands/` altındaki klasör adı. Verilmezse varsayılan marka. */
+  brand?: string;
   /** Test için: dosya içeriğini değiştirir (yol → yeni içerik) */
   overrides?: Record<string, string>;
   writeResolver?: boolean;
 }
 
-export async function loadTokens({ overrides = {}, writeResolver = false }: LoadOptions = {}): Promise<TokenTable> {
+export async function loadTokens({ brand = defaultBrand, overrides = {}, writeResolver = false }: LoadOptions = {}): Promise<TokenTable> {
   const { resolver } = syncResolver(writeResolver);
   const spec = resolver as unknown as {
     sets: Record<string, { sources: { $ref: string }[] }>;
@@ -140,7 +154,7 @@ export async function loadTokens({ overrides = {}, writeResolver = false }: Load
   const get = (file: string): Json => {
     const cached = files.get(file);
     if (cached) return cached;
-    const source = overrides[file] ?? read(file);
+    const source = overrides[file] ?? read(file, brand);
     assertNoDuplicateKeys(source, file);
     let json: Json;
     try {
@@ -203,7 +217,7 @@ export async function loadTokens({ overrides = {}, writeResolver = false }: Load
     },
   };
   const config = defineConfig({}, { cwd: packageDir });
-  const { resolver: resolved } = await parse([{ filename: pathToFileURL('/tofygo.resolver.json'), src: JSON.stringify(document) }], { config }).catch((error: Error) => {
+  const { resolver: resolved } = await parse([{ filename: pathToFileURL('/tokens.resolver.json'), src: JSON.stringify(document) }], { config }).catch((error: Error) => {
     // Okuyucu hatayla birlikte bütün kaynağı basar; yalnızca nedeni göster.
     throw new TokenError(error.message.split('\n').filter((line) => !/^\s*>?\s*\d+ \|/.test(line)).join('\n').slice(0, 1200));
   });
@@ -276,7 +290,7 @@ function mergeDeep(a: unknown, b: unknown): unknown {
 /** Ham katmanı yalnızca anlamsal katman okur. Bileşen katmanı ham değer ve ham token taşıyamaz. */
 function checkLayers(tokens: TokenRecord[], byId: Map<string, TokenRecord>, rawOf: (id: string, c: ColorMode, a: Audience) => Json | undefined): void {
   const problems: string[] = [];
-  const scale = new Set(tokens.filter((t) => t.layer === 'ref' && t.type === 'dimension').map((t) => (t.values['light|child'] as { value: number }).value));
+  const scale = new Set(tokens.filter((t) => t.layer === 'ref' && t.type === 'dimension' && !t.id.startsWith('ref.radius.')).map((t) => (t.values['light|child'] as { value: number }).value));
   const references = (v: unknown): string[] =>
     typeof v === 'string' ? [...v.matchAll(/\{([^{}]+)\}/g)].map((m) => m[1]!) : Array.isArray(v) ? v.flatMap(references) : isObject(v) ? Object.values(v).flatMap(references) : [];
   for (const token of tokens) {
@@ -293,9 +307,10 @@ function checkLayers(tokens: TokenRecord[], byId: Map<string, TokenRecord>, rawO
         for (const target of refs) if (target.startsWith('ref.') && token.type !== 'color') problems.push(`${token.id} ham katmanı okuyor: ${target}. Anlamsal bir token seç ya da ölçeğe uyan sayıyı yaz (${token.file}).`);
         if (token.type === 'dimension' && refs.length === 0) {
           const px = (token.values['light|child'] as { value: number }).value;
-          if (!scale.has(px)) problems.push(`${token.id}: ${px} px ölçekte yok (${token.file}). Ölçek: ref.space, ref.size, ref.radius, ref.line-width.`);
+          if (/(^|[.-])radius([.-]|$)/.test(token.id) && px > 0) problems.push(`${token.id}: ${px} px köşe elle yazılmış (${token.file}). Köşeyi marka verir: radius.* içinden seç.`);
+          else if (!scale.has(px)) problems.push(`${token.id}: ${px} px ölçekte yok (${token.file}). Ölçek: ref.space, ref.size, ref.line-width.`);
         }
-      } else if (['color', 'dimension', 'duration', 'cubicBezier', 'fontFamily', 'fontWeight'].includes(token.type) && refs.length === 0 && token.id !== 'scrim') {
+      } else if (['color', 'dimension', 'duration', 'cubicBezier', 'fontFamily', 'fontWeight'].includes(token.type) && refs.length === 0) {
         problems.push(`${token.id} ham değer taşıyor; ham katmandan okumalı (${token.file}).`);
       }
     }

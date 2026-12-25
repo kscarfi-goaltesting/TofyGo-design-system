@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Checkbox, Stack } from '@tofygo/ui';
+import { Button, Checkbox, Stack } from '@ds/ui';
 
 export default function Example() {
   const [agreed, setAgreed] = useState(false);

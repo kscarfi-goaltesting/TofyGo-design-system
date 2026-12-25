@@ -18,7 +18,7 @@ export interface Road {
   stops: Spot[];
   /** İki durak arasındaki izler: `prints[0]` ilk duraktan ikinciye gider. Alt sıraya dönen yolda iki katıdır. */
   prints: Spot[][];
-  /** Damgalı durakta Tofy'nin durduğu yer: yolun boş bıraktığı yan. */
+  /** Damgalı durakta karakterin durduğu yer: yolun boş bıraktığı yan. */
   beside: Pick<Spot, 'x' | 'y'>[];
 }
 
@@ -30,7 +30,7 @@ export const roadColumn = 280;
 
 type Point = readonly [number, number];
 
-/** Durağın adı durağının en çok bu katı kadar genişler; Tofy bu payın dışında durur. */
+/** Durağın adı durağının en çok bu katı kadar genişler; karakter bu payın dışında durur. */
 export const stopNameRoom = 1.75;
 
 /** Eğri üstünde eşit aralıkla basılan izler. Sol ve sağ ayak yolun iki yanındadır, her iz gidilen yöne bakar. */
@@ -56,8 +56,8 @@ function printsAlong([from, first, second, to]: readonly [Point, Point, Point, P
 }
 
 /**
- * Telefonda duraklar iki yana sırayla dizilir, yol dışarıdan dolanıp aşağı iner. Kıvrımın içinde Tofy'nin yeri kalır:
- * adın en geniş hâlinin yanında, yolun iç tarafında. Yazı ne kadar büyürse büyüsün adla Tofy yan yanadır.
+ * Telefonda duraklar iki yana sırayla dizilir, yol dışarıdan dolanıp aşağı iner. Kıvrımın içinde karakterin yeri kalır:
+ * adın en geniş hâlinin yanında, yolun iç tarafında. Yazı ne kadar büyürse büyüsün adla karakter yan yanadır.
  */
 function tallRoad(count: number): Road {
   const width = 320;
@@ -78,7 +78,7 @@ function tallRoad(count: number): Road {
       const corner: Point = [next.x + way * 44, from.y];
       return printsAlong([[from.x + way * reach, from.y], corner, corner, [next.x + way * 28, next.y - reach + 1]], 8 * way);
     }),
-    // Son duraktan yol çıkmaz: Tofy yukarıda, damganın hizasında durur ve haritanın altına taşmaz.
+    // Son duraktan yol çıkmaz: karakter yukarıda, damganın hizasında durur ve haritanın altına taşmaz.
     beside: stops.map(({ x, y }, index) => ({ x: x + (index % 2 ? -122 : 122), y: y + (index === count - 1 ? 41 : 80) })),
   };
 }
@@ -90,13 +90,13 @@ const columnsOf = (count: number) => (count <= 4 ? Math.max(2, count) : count <=
 function wideRoad(count: number): Road {
   const stop = 160;
   const reach = stop / 2 + 22;
-  // Üstteki duraktan yol omuz hizasının altından çıkar, alttakine üstünden varır: Tofy'nin ayağı ve başı ize değmez.
+  // Üstteki duraktan yol omuz hizasının altından çıkar, alttakine üstünden varır: karakterin ayağı ve başı ize değmez.
   const shoulder = 18;
   const foot = 11;
   const columns = columnsOf(count);
   const side = count > columns ? 88 : 0;
   const width = columns * roadColumn + side * 2;
-  // Üstte 40 birim boştur: ilk sıradaki Tofy damgadan yüksek durur.
+  // Üstte 40 birim boştur: ilk sıradaki karakter damgadan yüksek durur.
   const places = Array.from({ length: count }, (_, index) => {
     const line = Math.floor(index / columns);
     const way = line % 2 ? -1 : 1;
@@ -121,7 +121,7 @@ function wideRoad(count: number): Road {
       const end: Point = [next.x - from.way * reach, landing];
       return printsAlong([start, [end[0], start[1]], [start[0], end[1]], end], foot * from.way);
     }),
-    // Üstteki durağın üst köşesi, alttakinin yolun geldiği yandaki alt köşesi hep boştur. Altta Tofy uzun adın da dışında kalır.
+    // Üstteki durağın üst köşesi, alttakinin yolun geldiği yandaki alt köşesi hep boştur. Altta karakter uzun adın da dışında kalır.
     beside: places.map(({ x, y, way, low }) => (low ? { x: x - way * 148, y: y + 66 } : { x: x + way * 118, y: y - 72 })),
   };
 }
@@ -139,8 +139,8 @@ export function isWalked({ at, to, ratio, reached }: Trip, road: number, print: 
 /** Durağın damgası basılı mı? Yola çıkılan şehir bitmiştir. */
 export const isStamped = ({ at, to, reached }: Trip, index: number): boolean => index < reached || (index === at && to !== null && to > at);
 
-/** Tofy'nin yeri: yürürken sıradaki izin üstünde, dururken durağın üstünde. Damgalı durakta damganın yanında durur. */
-export function tofySpot({ stops, prints, beside }: Road, trip: Trip, steps: number): { x: number; y: number; faces: 1 | -1 } {
+/** Karakterin yeri: yürürken sıradaki izin üstünde, dururken durağın üstünde. Damgalı durakta damganın yanında durur. */
+export function characterSpot({ stops, prints, beside }: Road, trip: Trip, steps: number): { x: number; y: number; faces: 1 | -1 } {
   const { at, to } = trip;
   const here = stops[at] ?? { x: 0, y: 0, turn: 0 };
   if (to === null) {

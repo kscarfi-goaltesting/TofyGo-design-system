@@ -1,6 +1,6 @@
 import { View } from 'react-native';
-import type { DividerProps as CoreDividerProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { DividerProps as CoreDividerProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface DividerProps extends CoreDividerProps, NativeProps {}

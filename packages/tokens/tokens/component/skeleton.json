@@ -4,7 +4,7 @@
     "fill": {
       "$type": "color",
       "$value": "{fill.neutral.pressed}",
-      "$description": "Sabit açık lila. Parlamaz"
+      "$description": "Sabit açık marka tonu. Parlamaz"
     },
     "line": {
       "$type": "dimension",
@@ -25,7 +25,7 @@
     "button": {
       "$type": "dimension",
       "$extensions": {
-        "com.tofygo.default-size": true
+        "ds.default-size": true
       },
       "md": {
         "$value": "{size.control.md}"
@@ -44,7 +44,7 @@
     "button-radius": {
       "$type": "dimension",
       "$extensions": {
-        "com.tofygo.default-size": true
+        "ds.default-size": true
       },
       "md": {
         "$value": "{radius.control.md}"

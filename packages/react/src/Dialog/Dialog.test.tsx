@@ -56,7 +56,7 @@ describe('Dialog', () => {
       await userEvent.keyboard('{Tab}');
       expect(document.activeElement?.closest('[role=dialog]')).not.toBeNull();
     }
-    const root = dialog().element().closest('.tg-overlay')!;
+    const root = dialog().element().closest('.ds-overlay')!;
     await expect.poll(() => root.getAnimations({ subtree: true }).length).toBe(0);
     await expectNoAxeProblems(document.body);
   });
@@ -79,13 +79,13 @@ describe('Dialog', () => {
 
   it('boylar genişliği değiştirir, dar pencerede alta yaslanır', async () => {
     const { update } = await render(<Report open size="sm" />, { audience: 'adult' });
-    const width = () => dialog().element().closest('.tg-overlay__panel')!.getBoundingClientRect().width;
+    const width = () => dialog().element().closest('.ds-overlay__panel')!.getBoundingClientRect().width;
     await expect.poll(width).toBe(400);
     await update(<Report open size="lg" />);
     await expect.poll(width).toBe(720);
     await page.viewport(390, 700);
     await expect.poll(width).toBe(390);
-    await expect.poll(() => dialog().element().closest('.tg-overlay__panel')!.getBoundingClientRect().bottom).toBeCloseTo(700, 0);
+    await expect.poll(() => dialog().element().closest('.ds-overlay__panel')!.getBoundingClientRect().bottom).toBeCloseTo(700, 0);
   });
 
   it.each([
@@ -95,7 +95,7 @@ describe('Dialog', () => {
     await render(<Report />, { audience: 'adult' });
     await open();
     await expect.element(dialog()).toBeVisible();
-    expect(getComputedStyle(document.querySelector('.tg-overlay__panel')!).outlineStyle).toBe(ring);
+    expect(getComputedStyle(document.querySelector('.ds-overlay__panel')!).outlineStyle).toBe(ring);
   });
 
   it('silme penceresinde ilk odak zararsız butondadır: hemen basılan Enter silmez', async () => {
@@ -105,7 +105,7 @@ describe('Dialog', () => {
         actions={
           <>
             <Button variant="secondary" onPress={() => {}}>Keep class</Button>
-            <Button variant="critical" onPress={remove}>Delete it</Button>
+            <Button variant="danger" onPress={remove}>Delete it</Button>
           </>
         }
       />,

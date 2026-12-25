@@ -1,6 +1,6 @@
 import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { userEvent } from '@testing-library/react-native';
-import { checkboxSizes } from '@tofygo/core';
+import { checkboxSizes } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { Checkbox } from './Checkbox.tsx';
 

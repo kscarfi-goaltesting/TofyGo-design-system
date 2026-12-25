@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'Secondary',
     parts: [
-      { name: 'Zemin', selector: '.tg-button', text: 'Rengi önemi anlatır. Köşesi yüksekliğin üçte biri kadardır.' },
-      { name: 'İkon', selector: '.tg-icon', text: 'İsteğe bağlı. Yazıyı destekler, yerine geçmez.' },
-      { name: 'Yazı', selector: '.tg-button__label', text: 'Fiille başlar. En fazla üç kelime.' },
+      { name: 'Zemin', selector: '.ds-button', text: 'Rengi önemi anlatır. Köşesi yüksekliğin üçte biri kadardır.' },
+      { name: 'İkon', selector: '.ds-icon', text: 'İsteğe bağlı. Yazıyı destekler, yerine geçmez.' },
+      { name: 'Yazı', selector: '.ds-button__label', text: 'Fiille başlar. En fazla üç kelime.' },
     ],
   },
   rules: [
@@ -28,7 +28,7 @@ export default {
     { topic: 'Uzun metin', text: 'Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar. Yan yana iki butonun dizisine `wrap` verin: büyük yazıda alt alta geçerler.' },
     { topic: 'İş sürerken', text: 'Yazının yerine dört parmak gelir. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz.' },
     { topic: 'Kapalıyken', text: 'Yazı okunur kalır. Klavyeyle gelinir ama basılmaz.' },
-    { topic: 'Boy', text: 'Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. `xs` ve `critical` çocuk ekranında geliştiriciyi uyarır.' },
+    { topic: 'Boy', text: 'Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. `xs` ve `danger` çocuk ekranında geliştiriciyi uyarır.' },
     { topic: 'Boş hâl', text: 'Yoktur: yazısız buton olmaz. Yalnızca ikon görünecekse `IconButton` kullanılır.' },
     { topic: 'Hata hâli', text: 'Buton hatayı göstermez, iş yarıda kalınca yeniden basılır hâle döner. Nedenini `Alert` ya da `Toast` söyler.' },
   ],

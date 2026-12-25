@@ -1,7 +1,7 @@
 ---
 description: "Ekranın adı, geri butonu ve en fazla bir yan iş."
 icon: compass
-tone: mint
+tone: success
 keywords:
   - "PageHeader"
   - "sayfa başlığı üst çubuk geri"

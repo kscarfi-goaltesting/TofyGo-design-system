@@ -1,10 +1,10 @@
 import { useRef } from 'react';
 import { StyleSheet, TextInput, View, type TextInputInstance } from 'react-native';
-import { SearchFieldTexts, useControllableState, useLoadingDelay, useMessages, type SearchFieldProps as CoreSearchFieldProps } from '@tofygo/core';
-import { CloseCircleIcon, SearchIcon } from '@tofygo/icons';
+import { SearchFieldTexts, useControllableState, useLoadingDelay, useMessages, type SearchFieldProps as CoreSearchFieldProps } from '@ds/core';
+import { CloseCircleIcon, SearchIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
@@ -33,7 +33,7 @@ export function SearchField({ label, hideLabel, value, defaultValue = '', onChan
   return (
     <FieldShell label={label} hideLabel={hideLabel} message={message} style={style}>
       <FieldBox size={size} disabled={disabled} focused={input.focused} onPress={input.focus}>
-        {/* Büyüteç ile bekleme patisi aynı yerde durur: biri gidip öbürü gelince yazı kaymaz. */}
+        {/* Büyüteç ile bekleme amblemi aynı yerde durur: biri gidip öbürü gelince yazı kaymaz. */}
         <View style={[styles.lead, lead]}>{searching ? <Spinner size="sm" delayed={false} label="" /> : <Icon icon={SearchIcon} tone={disabled ? 'inherit' : 'soft'} />}</View>
         <TextInput
           {...input.props}

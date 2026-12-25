@@ -106,14 +106,14 @@ describe('cevap anının süresi', () => {
     expect(answerMoment('not-yet').total).toBe(2020);
   });
 
-  it('Tofy ancak arayüz durunca başlar, ipucunda ve cevapta oynamaz', () => {
+  it('karakter ancak arayüz durunca başlar, ipucunda ve cevapta oynamaz', () => {
     for (const kind of ['correct', 'not-yet'] as const) {
       const { steps } = answerMoment(kind);
-      const tofy = steps.find((step) => step.part === 'tofy');
-      const others = steps.filter((step) => step.part !== 'tofy');
-      expect(tofy?.start).toBe(Math.max(...others.map((step) => step.start + step.duration)));
+      const character = steps.find((step) => step.part === 'character');
+      const others = steps.filter((step) => step.part !== 'character');
+      expect(character?.start).toBe(Math.max(...others.map((step) => step.start + step.duration)));
     }
-    expect(answerMoment('hint').steps.some((step) => step.part === 'tofy')).toBe(false);
-    expect(answerMoment('revealed').steps.some((step) => step.part === 'tofy')).toBe(false);
+    expect(answerMoment('hint').steps.some((step) => step.part === 'character')).toBe(false);
+    expect(answerMoment('revealed').steps.some((step) => step.part === 'character')).toBe(false);
   });
 });

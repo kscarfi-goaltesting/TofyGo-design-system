@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { PrinterIcon, TrashIcon } from '@tofygo/icons';
-import { List, ListItem, SwipeActions } from '@tofygo/ui';
+import { PrinterIcon, TrashIcon } from '@ds/icons';
+import { List, ListItem, SwipeActions } from '@ds/ui';
 
 export default function Example() {
   const [names, setNames] = useState(['Deniz', 'Ada', 'Can']);
@@ -12,7 +12,7 @@ export default function Example() {
           menuLabel={`Actions for ${name}`}
           actions={[
             { id: 'print', label: 'Print', icon: PrinterIcon, onPress: () => {} },
-            { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: () => setNames(names.filter((other) => other !== name)) },
+            { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setNames(names.filter((other) => other !== name)) },
           ]}
         >
           <ListItem title={name} />

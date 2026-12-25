@@ -1,4 +1,4 @@
-import { resetWarnings } from '@tofygo/core';
+import { resetWarnings } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { EmptyState } from './EmptyState.tsx';
@@ -10,10 +10,10 @@ describe('EmptyState', () => {
     expect(screen.getByRole('button', { name: 'Pick a city' })).toBeOnTheScreen();
   });
 
-  it('yetişkin ekranında Tofy yerine ikon çizer ve uyarır', async () => {
+  it('yetişkin ekranında karakter yerine ikon çizer ve uyarır', async () => {
     resetWarnings();
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
-    await render(<EmptyState title="No reports yet" tofy="peek-in" />, { audience: 'adult' });
+    await render(<EmptyState title="No reports yet" character="peek-in" />, { audience: 'adult' });
     expect(warn).toHaveBeenCalledTimes(1);
     warn.mockRestore();
   });

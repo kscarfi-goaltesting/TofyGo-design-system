@@ -1,17 +1,17 @@
 import type { Ref } from 'react';
-import { LinkTexts, useMessages, warnOnce, type IconSize, type NavigationBarSize, type NavigationItem } from '@tofygo/core';
-import type { IconData } from '@tofygo/icons';
+import { LinkTexts, useMessages, warnOnce, type IconSize, type NavigationBarSize, type NavigationItem } from '@ds/core';
+import type { IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Indicator } from '../Indicator/Indicator.tsx';
 import { Tooltip } from '../Tooltip/Tooltip.tsx';
-import { useTofy } from '../TofyProvider/context.ts';
+import { useApp } from '../AppProvider/context.ts';
 import { cx } from './cx.ts';
 import { isOutside, linkClick } from './link.ts';
 import { usePress } from './press.ts';
 
 /** Boy verilmezse kitle belirler: çocuğun ikonu ve dokunma yeri daha büyüktür. */
 export function useNavigationSize(size: NavigationBarSize | undefined): NavigationBarSize {
-  const { audience } = useTofy();
+  const { audience } = useApp();
   return size ?? (audience === 'child' ? 'lg' : 'md');
 }
 
@@ -37,7 +37,7 @@ interface NavigationButtonProps {
  */
 export function NavigationButton({ icon, label, iconSize, onPress, selected, notice, href, collapsed = false, entering, className, ref }: NavigationButtonProps) {
   const messages = useMessages(LinkTexts);
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const outside = isOutside(href);
   const blocked = outside && audience === 'child';
   if (blocked) warnOnce(`link:${href}`, `Çocuk ekranında dış bağlantı açılmaz, menü öğesi buton olarak çizildi: ${href}.`);
@@ -57,7 +57,7 @@ function Row({ icon, label, iconSize, onPress, selected = false, notice, href, o
   const { props, presses } = usePress<HTMLElement>({ onPress, ref });
   const shared = {
     ...props,
-    className: cx('tg-navigation__item tg-press', className),
+    className: cx('ds-navigation__item ds-press', className),
     'data-selected': selected || undefined,
     'aria-current': selected ? ('page' as const) : undefined,
     // Açıklama adın aynısıdır; okuyucu iki kez söylemesin.
@@ -66,17 +66,17 @@ function Row({ icon, label, iconSize, onPress, selected = false, notice, href, o
   const spoken = [notice, outside].filter(Boolean).join(', ');
   const inside = (
     <>
-      <span className="tg-navigation__pillow" />
+      <span className="ds-navigation__pillow" />
       {/* Noktanın sözü kelimeden sonra okunur: "Passport (New stamp)". */}
-      <span className="tg-navigation__icon" aria-hidden="true">
+      <span className="ds-navigation__icon" aria-hidden="true">
         <Indicator label={notice ?? ''} size="sm" visible={notice !== undefined}>
           <Icon icon={icon} size={iconSize} tone="inherit" playKey={presses} />
         </Indicator>
       </span>
-      <span className={collapsed ? 'tg-hidden' : 'tg-navigation__label'} data-entering={entering || undefined}>
+      <span className={collapsed ? 'ds-hidden' : 'ds-navigation__label'} data-entering={entering || undefined}>
         {label}
       </span>
-      {spoken && <span className="tg-hidden">({spoken})</span>}
+      {spoken && <span className="ds-hidden">({spoken})</span>}
     </>
   );
   return href === undefined ? (
@@ -104,9 +104,9 @@ export interface NavigationListProps {
 export function NavigationList({ items, value, onChange, className, ...row }: NavigationListProps) {
   return (
     // Safari işareti kaldırılmış listeyi liste saymaz; rol bu yüzden açıkça yazılır.
-    <ul role="list" className={cx('tg-navigation', className)}>
+    <ul role="list" className={cx('ds-navigation', className)}>
       {items.map(({ id, icon, selectedIcon, ...item }) => (
-        <li key={id} className="tg-navigation__cell">
+        <li key={id} className="ds-navigation__cell">
           <NavigationButton {...item} {...row} icon={(id === value && selectedIcon) || icon} selected={id === value} onPress={onChange && (() => onChange(id))} />
         </li>
       ))}

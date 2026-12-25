@@ -1,145 +1,145 @@
-.tg-table {
-  --_row: var(--tg-table-row-md);
-  --_type: var(--tg-table-type-md);
-  --_strong: var(--tg-table-strong-md);
-  --_block: var(--tg-table-cell-block-md);
+.ds-table {
+  --_row: var(--ds-table-row-md);
+  --_type: var(--ds-table-type-md);
+  --_strong: var(--ds-table-strong-md);
+  --_block: var(--ds-table-cell-block-md);
 
   display: flex;
   flex-direction: column;
-  gap: var(--tg-table-gap);
+  gap: var(--ds-table-gap);
   inline-size: 100%;
   min-inline-size: 0;
-  color: var(--tg-table-text);
+  color: var(--ds-table-text);
   font: var(--_type);
 }
 
-.tg-table:where([data-size='sm']) {
-  --_row: var(--tg-table-row-sm);
-  --_type: var(--tg-table-type-sm);
-  --_strong: var(--tg-table-strong-sm);
-  --_block: var(--tg-table-cell-block-sm);
+.ds-table:where([data-size='sm']) {
+  --_row: var(--ds-table-row-sm);
+  --_type: var(--ds-table-type-sm);
+  --_strong: var(--ds-table-strong-sm);
+  --_block: var(--ds-table-cell-block-sm);
 }
 
-.tg-table:where([data-size='xs']) {
-  --_row: var(--tg-table-row-xs);
-  --_type: var(--tg-table-type-xs);
-  --_strong: var(--tg-table-strong-xs);
-  --_block: var(--tg-table-cell-block-xs);
+.ds-table:where([data-size='xs']) {
+  --_row: var(--ds-table-row-xs);
+  --_type: var(--ds-table-type-xs);
+  --_strong: var(--ds-table-strong-xs);
+  --_block: var(--ds-table-cell-block-xs);
 }
 
-.tg-table__top {
+.ds-table__top {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--tg-table-gap);
+  gap: var(--ds-table-gap);
   align-items: baseline;
   justify-content: space-between;
 }
 
-.tg-table__top:where([data-quiet]) {
+.ds-table__top:where([data-quiet]) {
   display: contents;
 }
 
-.tg-table__caption,
-.tg-table__count {
+.ds-table__caption,
+.ds-table__count {
   min-inline-size: 0;
 }
 
-.tg-table__caption {
-  font: var(--tg-table-caption);
+.ds-table__caption {
+  font: var(--ds-table-caption);
 }
 
-.tg-table__count {
-  color: var(--tg-table-soft);
-  font: var(--tg-type-helper);
+.ds-table__count {
+  color: var(--ds-table-soft);
+  font: var(--ds-type-helper);
 }
 
-.tg-table__sheet {
+.ds-table__sheet {
   inline-size: 100%;
   border-spacing: 0;
-  border-radius: var(--tg-table-radius);
-  background-color: var(--tg-table-fill);
+  border-radius: var(--ds-table-radius);
+  background-color: var(--ds-table-fill);
   text-align: start;
 }
 
-.tg-table__header,
-.tg-table__cell {
+.ds-table__header,
+.ds-table__cell {
   block-size: var(--_row);
-  padding: var(--_block) calc(var(--tg-table-cell-gap) / 2);
+  padding: var(--_block) calc(var(--ds-table-cell-gap) / 2);
   text-align: start;
   overflow-wrap: anywhere;
 }
 
 /* Kenar sütunlar köşenin eğrisinden uzak durur. */
-.tg-table__sheet :where(th, td):first-child {
-  padding-inline-start: var(--tg-table-padding);
+.ds-table__sheet :where(th, td):first-child {
+  padding-inline-start: var(--ds-table-padding);
 }
 
-.tg-table__sheet :where(th, td):last-child {
-  padding-inline-end: var(--tg-table-padding);
+.ds-table__sheet :where(th, td):last-child {
+  padding-inline-end: var(--ds-table-padding);
 }
 
-.tg-table__header {
-  color: var(--tg-table-soft);
-  font: var(--tg-table-header);
+.ds-table__header {
+  color: var(--ds-table-soft);
+  font: var(--ds-table-header);
   overflow-wrap: normal;
 }
 
-.tg-table__cell--name {
+.ds-table__cell--name {
   font: var(--_strong);
 }
 
-.tg-table__header:where([data-align='end']),
-.tg-table__cell:where([data-align='end']) {
+.ds-table__header:where([data-align='end']),
+.ds-table__cell:where([data-align='end']) {
   text-align: end;
 }
 
-.tg-table__row > * {
+.ds-table__row > * {
   /* Çizgi satırın payından yer alır, yüksekliğine eklenmez. */
   padding-block-start: calc(var(--_block) - 1px);
-  border-block-start: 1px solid var(--tg-table-divider);
+  border-block-start: 1px solid var(--ds-table-divider);
 }
 
-.tg-table__row:where([data-selected]) {
-  background-color: var(--tg-table-selected);
+.ds-table__row:where([data-selected]) {
+  background-color: var(--ds-table-selected);
 }
 
 /* Son satırın zemini kabın köşesine uyar. */
-.tg-table__row:last-child > :first-child {
-  border-end-start-radius: var(--tg-table-radius);
+.ds-table__row:last-child > :first-child {
+  border-end-start-radius: var(--ds-table-radius);
 }
 
-.tg-table__row:last-child > :last-child {
-  border-end-end-radius: var(--tg-table-radius);
+.ds-table__row:last-child > :last-child {
+  border-end-end-radius: var(--ds-table-radius);
 }
 
-.tg-table__row:last-child {
-  border-end-start-radius: var(--tg-table-radius);
-  border-end-end-radius: var(--tg-table-radius);
+.ds-table__row:last-child {
+  border-end-start-radius: var(--ds-table-radius);
+  border-end-end-radius: var(--ds-table-radius);
 }
 
-.tg-table__select {
+.ds-table__select {
   position: relative;
   flex: none;
-  inline-size: var(--tg-table-select);
+  inline-size: var(--ds-table-select);
 }
 
 /* Kutu satırın ortasında durur; dokunma alanı satırdan uzun olsa da onu uzatmaz. */
-.tg-table__sheet .tg-table__select > * {
+.ds-table__sheet .ds-table__select > * {
   position: absolute;
   inset-block-start: 50%;
   transform: translateY(-50%);
 }
 
-.tg-table__sort {
-  --_pressed: var(--tg-table-pressed);
-  --_radius: var(--tg-table-sort-radius);
+.ds-table__sort {
+  --_pressed: var(--ds-table-pressed);
+  --_radius: var(--ds-table-sort-radius);
 
   display: inline-flex;
-  gap: var(--tg-table-sort-gap);
+  gap: var(--ds-table-sort-gap);
   align-items: center;
-  min-block-size: var(--tg-size-control-xs);
-  margin-inline: calc(-1 * var(--tg-table-sort-pad));
-  padding: 0 var(--tg-table-sort-pad);
+  min-block-size: var(--ds-size-control-xs);
+  margin-inline: calc(-1 * var(--ds-table-sort-pad));
+  padding: 0 var(--ds-table-sort-pad);
   border: 0;
   border-radius: var(--_radius);
   background: none;
@@ -148,102 +148,102 @@
   text-align: start;
 }
 
-.tg-table__header:where([data-align='end']) .tg-table__sort {
+.ds-table__header:where([data-align='end']) .ds-table__sort {
   flex-direction: row-reverse;
 }
 
-.tg-table__sort:where([data-sorted]) {
-  color: var(--tg-table-text);
+.ds-table__sort:where([data-sorted]) {
+  color: var(--ds-table-text);
 }
 
-.tg-table__sort:where([data-sorted]) > .tg-icon {
-  color: var(--tg-table-sorted);
+.ds-table__sort:where([data-sorted]) > .ds-icon {
+  color: var(--ds-table-sorted);
 }
 
-.tg-table__tools {
+.ds-table__tools {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--tg-table-card-gap) var(--tg-table-gap);
+  gap: var(--ds-table-card-gap) var(--ds-table-gap);
   align-items: center;
 }
 
 /* Hepsini seçen kutu kartların kutularıyla aynı sütundadır. */
-.tg-table__tools > .tg-table__select {
-  margin-inline-start: calc(var(--tg-table-padding) + var(--tg-line-width-control));
+.ds-table__tools > .ds-table__select {
+  margin-inline-start: calc(var(--ds-table-padding) + var(--ds-line-width-control));
 }
 
-.tg-table__order {
+.ds-table__order {
   display: flex;
-  flex: 1 1 calc(var(--tg-table-order-basis) * 1em); /* token-dışı: ölçü yazının kendisidir, sayısı token'dandır */
-  gap: var(--tg-table-card-gap);
+  flex: 1 1 calc(var(--ds-table-order-basis) * 1em); /* token-dışı: ölçü yazının kendisidir, sayısı token'dandır */
+  gap: var(--ds-table-card-gap);
   align-items: center;
   min-inline-size: 0;
 }
 
-.tg-table__by {
+.ds-table__by {
   flex: 1;
   min-inline-size: 0;
 }
 
-.tg-table__cards {
+.ds-table__cards {
   display: flex;
   flex-direction: column;
-  gap: var(--tg-table-card-gap);
+  gap: var(--ds-table-card-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.tg-table__card {
+.ds-table__card {
   display: flex;
   flex-direction: column;
-  gap: var(--tg-table-card-gap);
-  padding: var(--tg-table-padding);
-  border: var(--tg-line-width-control) solid transparent;
-  border-radius: var(--tg-table-radius);
-  background-color: var(--tg-table-fill);
+  gap: var(--ds-table-card-gap);
+  padding: var(--ds-table-padding);
+  border: var(--ds-line-width-control) solid transparent;
+  border-radius: var(--ds-table-radius);
+  background-color: var(--ds-table-fill);
 }
 
-.tg-table__card:where([data-selected]) {
-  border-color: var(--tg-table-selected-border);
-  background-color: var(--tg-table-selected);
+.ds-table__card:where([data-selected]) {
+  border-color: var(--ds-table-selected-border);
+  background-color: var(--ds-table-selected);
 }
 
-.tg-table__card-head {
+.ds-table__card-head {
   display: flex;
   align-items: center;
 }
 
-.tg-table__name {
+.ds-table__name {
   flex: 1;
   min-inline-size: 0;
   font: var(--_strong);
   overflow-wrap: anywhere;
 }
 
-.tg-table__facts {
+.ds-table__facts {
   display: flex;
   flex-direction: column;
-  gap: var(--tg-table-card-gap);
+  gap: var(--ds-table-card-gap);
   margin: 0;
 }
 
-.tg-table__fact {
+.ds-table__fact {
   display: flex;
   /* Değer, adın en uzun kelimesinin yanına sığmıyorsa altına iner. */
   flex-wrap: wrap;
-  gap: 0 var(--tg-table-cell-gap);
+  gap: 0 var(--ds-table-cell-gap);
   align-items: center;
 }
 
-.tg-table__fact > dt {
+.ds-table__fact > dt {
   flex: 1 1 0%;
   max-inline-size: 100%;
-  color: var(--tg-table-soft);
-  font: var(--tg-type-helper);
+  color: var(--ds-table-soft);
+  font: var(--ds-type-helper);
 }
 
-.tg-table__fact > dd {
+.ds-table__fact > dd {
   max-inline-size: 100%;
   margin: 0;
   margin-inline-start: auto;
@@ -251,21 +251,21 @@
   overflow-wrap: break-word;
 }
 
-.tg-table__empty {
-  padding: var(--tg-table-padding);
-  border-radius: var(--tg-table-radius);
-  background-color: var(--tg-table-fill);
+.ds-table__empty {
+  padding: var(--ds-table-padding);
+  border-radius: var(--ds-table-radius);
+  background-color: var(--ds-table-fill);
 }
 
 @media (forced-colors: active) {
-  .tg-table__card,
-  .tg-table__empty {
-    border: var(--tg-line-width-control) solid CanvasText;
+  .ds-table__card,
+  .ds-table__empty {
+    border: var(--ds-line-width-control) solid CanvasText;
   }
 
-  .tg-table__row:where([data-selected]),
-  .tg-table__card:where([data-selected]) {
-    outline: var(--tg-line-width-selected) solid Highlight;
-    outline-offset: calc(-1 * var(--tg-line-width-selected));
+  .ds-table__row:where([data-selected]),
+  .ds-table__card:where([data-selected]) {
+    outline: var(--ds-line-width-selected) solid Highlight;
+    outline-offset: calc(-1 * var(--ds-line-width-selected));
   }
 }

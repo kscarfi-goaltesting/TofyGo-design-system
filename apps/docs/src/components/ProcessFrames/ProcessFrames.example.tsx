@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, ProcessFrames, QuestionHeader, Stack } from '@tofygo/ui';
+import { Button, ProcessFrames, QuestionHeader, Stack } from '@ds/ui';
 
 const frames = [
   { id: 'bus', word: 'bus', alt: 'A big car for many people', caption: 'We get on the bus.' },

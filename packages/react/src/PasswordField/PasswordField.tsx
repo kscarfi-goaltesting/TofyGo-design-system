@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { PasswordFieldTexts, useMessages, type PasswordFieldProps as CorePasswordFieldProps } from '@tofygo/core';
-import { CheckCircleIcon, EyeIcon, EyeOffIcon } from '@tofygo/icons';
+import { PasswordFieldTexts, useMessages, type PasswordFieldProps as CorePasswordFieldProps } from '@ds/core';
+import { CheckCircleIcon, EyeIcon, EyeOffIcon } from '@ds/icons';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { Mark } from '../internal/Mark.tsx';
@@ -20,7 +20,7 @@ export function PasswordField({ defaultValue = '', purpose = 'current', rules, s
         {...field}
         ids={ids}
         aside={
-          <span className="tg-hidden" role="status">
+          <span className="ds-hidden" role="status">
             {shown === undefined ? '' : shown ? messages.shown : messages.hidden}
           </span>
         }
@@ -41,14 +41,14 @@ export function PasswordField({ defaultValue = '', purpose = 'current', rules, s
         </FieldBox>
       </FieldShell>
       {rules && (
-        <ul id={ids.extra} role="list" className="tg-password-field__rules">
+        <ul id={ids.extra} role="list" className="ds-password-field__rules">
           {rules.map((rule) => (
-            <li key={rule.id} className="tg-password-field__rule" data-met={rule.met || undefined}>
-              <span className="tg-password-field__mark">
+            <li key={rule.id} className="ds-password-field__rule" data-met={rule.met || undefined}>
+              <span className="ds-password-field__mark">
                 <Mark icon={CheckCircleIcon} visible={rule.met} tone="correct" />
               </span>
               {rule.label}
-              <span className="tg-hidden">, {rule.met ? messages.ruleMet : messages.ruleNotMet}.</span>
+              <span className="ds-hidden">, {rule.met ? messages.ruleMet : messages.ruleNotMet}.</span>
             </li>
           ))}
         </ul>

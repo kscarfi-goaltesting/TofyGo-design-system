@@ -6,7 +6,7 @@ import { Button } from '../Button/Button.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { NavigationBar } from '../NavigationBar/NavigationBar.tsx';
 import { Text } from '../Text/Text.tsx';
-import { HomeIcon, PassportIcon } from '@tofygo/icons';
+import { HomeIcon, PassportIcon } from '@ds/icons';
 import { SafeAreaScreen } from './SafeAreaScreen.tsx';
 
 const items = [

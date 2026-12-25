@@ -1,4 +1,4 @@
-import type { WordName } from '@tofygo/art';
+import type { WordName } from '@ds/art';
 import type { MemoryCardStatus } from '../logic/memory-game.ts';
 import type { CommonProps, ImageSource } from './shared.ts';
 

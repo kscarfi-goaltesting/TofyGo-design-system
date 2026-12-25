@@ -1,11 +1,11 @@
 import { userEvent } from 'vitest/browser';
-import { cities, cityNames } from '@tofygo/art';
-import { stampSizes } from '@tofygo/core';
+import { cities, cityNames } from '@ds/art';
+import { stampSizes } from '@ds/core';
 import { describe, expect, it } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Stamp } from './Stamp.tsx';
 
-const angleOf = (element: Element) => getComputedStyle(element.querySelector('.tg-stamp__body')!).rotate;
+const angleOf = (element: Element) => getComputedStyle(element.querySelector('.ds-stamp__body')!).rotate;
 
 describe('Stamp', () => {
   it('şehrin adıyla okunur, boş yer "eksik" demez', async () => {
@@ -26,7 +26,7 @@ describe('Stamp', () => {
         <Stamp city="london" tilt={40} />
       </>,
     );
-    const angles = [...container.querySelectorAll('.tg-stamp')].map(angleOf);
+    const angles = [...container.querySelectorAll('.ds-stamp')].map(angleOf);
     for (const angle of angles) expect(Math.abs(parseFloat(angle))).toBeLessThanOrEqual(9);
     for (const angle of angles.slice(0, cityNames.length)) expect(Math.abs(parseFloat(angle))).toBeGreaterThanOrEqual(4);
     expect(angles.at(-2)).toBe(angles[cityNames.indexOf('london')]);
@@ -38,7 +38,7 @@ describe('Stamp', () => {
     await expect.poll(() => onSound.mock.calls).toEqual([['stamp']]);
     expect(onHaptic).toHaveBeenCalledExactlyOnceWith('stamp');
     await expect.element(getByRole('status')).toHaveTextContent('London is in your passport.');
-    await expect.poll(() => container.querySelector('.tg-stamp__ring')).toBeNull();
+    await expect.poll(() => container.querySelector('.ds-stamp__ring')).toBeNull();
   });
 
   it('dokunuş basışı son hâline getirir, aynı şehirde bir daha oynamaz', async () => {

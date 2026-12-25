@@ -1,9 +1,9 @@
 import { use, useRef, useState } from 'react';
 import { Text, View, type HostInstance } from 'react-native';
-import { TooltipTexts, useMessages, type TooltipProps as CoreTooltipProps } from '@tofygo/core';
-import { InfoIcon } from '@tofygo/icons';
+import { TooltipTexts, useMessages, type TooltipProps as CoreTooltipProps } from '@ds/core';
+import { InfoIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { AnchoredLayer, PreviewContext } from '../internal/overlay.tsx';
 import { TriggerProvider } from '../internal/trigger.tsx';

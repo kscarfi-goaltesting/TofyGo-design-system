@@ -1,9 +1,9 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import { commonTexts, useMessages, type ControlSize, type FieldProps } from '@tofygo/core';
-import { CheckCircleIcon, NotYetIcon } from '@tofygo/icons';
+import { commonTexts, useMessages, type ControlSize, type FieldProps } from '@ds/core';
+import { CheckCircleIcon, NotYetIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
 import { useAdultOnly } from './adult-only.ts';
 import { useAnnounce } from './announce.ts';

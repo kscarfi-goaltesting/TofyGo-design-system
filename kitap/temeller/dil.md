@@ -1,7 +1,7 @@
 ---
 description: "Kısa, sıcak, dürüst. Sekiz yaşındaki çocuk da anlar."
 icon: comment
-tone: passport
+tone: brand
 keywords:
   - "çeviri"
   - "locale"
@@ -99,9 +99,9 @@ Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.
 ## Dili seçmek
 
 ```tsx
-<TofyProvider locale="tr">
+<AppProvider locale="tr">
   <App />
-</TofyProvider>
+</AppProvider>
 ```
 
 - Soru, şık ve öğretilen kelime İngilizce kalır; onları siz yazarsınız.

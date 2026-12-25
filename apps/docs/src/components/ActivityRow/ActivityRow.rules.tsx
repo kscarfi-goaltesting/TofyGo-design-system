@@ -1,6 +1,6 @@
-import type { IconData } from '@tofygo/icons';
-import { CheckCircleIcon, CloseCircleIcon, ListeningIcon, ReadingIcon } from '@tofygo/icons';
-import { ActivityRow, Card, List } from '@tofygo/ui';
+import type { IconData } from '@ds/icons';
+import { CheckCircleIcon, CloseCircleIcon, ListeningIcon, ReadingIcon } from '@ds/icons';
+import { ActivityRow, Card, List } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const row = (title: string, time: string, result: string, icon: IconData = ListeningIcon) => (

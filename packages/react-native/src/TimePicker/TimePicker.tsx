@@ -1,9 +1,9 @@
 import { use, useRef, useState } from 'react';
 import { ScrollView, TextInput, View, type HostInstance, type ScrollViewInstance, type TextInputInstance } from 'react-native';
-import { minutesOf, parseTypedTime, timeOptions, TimePickerTexts, timeString, useMessages, useTypedValue, type TimePickerProps as CoreTimePickerProps, type TimePickerSize, type TimeString } from '@tofygo/core';
-import { ClockIcon } from '@tofygo/icons';
+import { minutesOf, parseTypedTime, timeOptions, TimePickerTexts, timeString, useMessages, useTypedValue, type TimePickerProps as CoreTimePickerProps, type TimePickerSize, type TimeString } from '@ds/core';
+import { ClockIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldAction } from '../internal/field-action.tsx';

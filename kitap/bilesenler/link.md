@@ -1,7 +1,7 @@
 ---
 description: "Başka bir sayfaya ya da belgeye götürür."
 icon: hand-pointer
-tone: street-light
+tone: accent
 keywords:
   - "Link"
   - "bağlantı"
@@ -408,7 +408,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `link.icon-size` | 20 px |  |
 | `link.padding` | 8 px | `space.xs` |
 | `link.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `link.radius.inline` | 4 px |  |
+| `link.radius.inline` | 4 px | `radius.inline` |
 | `link.radius.standalone` | 14 px | `radius.control.sm` |
 | `link.text.default` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
 | `link.text.pressed` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |

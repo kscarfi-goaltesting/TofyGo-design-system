@@ -1,4 +1,4 @@
-import { Card, Heading, List, ListItem, Skeleton, Stack } from '@tofygo/ui';
+import { Card, Heading, List, ListItem, Skeleton, Stack } from '@ds/ui';
 
 type Book = { id: string; title: string; pages: string };
 

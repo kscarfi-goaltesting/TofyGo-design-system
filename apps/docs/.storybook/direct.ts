@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 
 /**
- * Hikâyelerdeki `import { Button } from '@tofygo/ui'` satırını bileşenin kendi dosyasına çevirir.
+ * Hikâyelerdeki `import { Button } from '@ds/ui'` satırını bileşenin kendi dosyasına çevirir.
  * Sayfa yalnızca kullandığı bileşeni yükler, yarım kalmış başka bir bileşen onu bozmaz. Uygulamalar bunu kullanmaz.
  */
 export default function directImports(library: 'react' | 'react-native'): Plugin {
@@ -25,9 +25,9 @@ export default function directImports(library: 'react' | 'react-native'): Plugin
   };
   // Yalnızca dosyanın başındaki içe aktarmalar çevrilir: aşağıdaki bir kod kutusunun metni olduğu gibi kalır.
   const head = /^(?:\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/|import\b[^;]*;)*/;
-  const pattern = new RegExp(`^import \\{([^}]*)\\} from '(?:@tofygo/ui|@tofygo/${library})';`, 'gm');
+  const pattern = new RegExp(`^import \\{([^}]*)\\} from '(?:@ds/ui|@ds/${library})';`, 'gm');
   return {
-    name: 'tofygo-direct-imports',
+    name: 'ds-direct-imports',
     enforce: 'pre',
     transform(code, id) {
       if (!/\/apps\/docs(-native)?\//.test(id) || !/\.tsx?(\?|$)/.test(id) || /[?&]raw/.test(id) || !pattern.test(code)) return null;
@@ -39,7 +39,7 @@ export default function directImports(library: 'react' | 'react-native'): Plugin
           const names = list.split(',').map((name) => name.trim()).filter((name) => name && !name.startsWith('type '));
           const rest = names.filter((name) => !files.has(name.split(' as ')[0]!));
           const lines = names.filter((name) => !rest.includes(name)).map((name) => `import { ${name} } from '${files.get(name.split(' as ')[0]!)}';`);
-          if (rest.length) lines.push(`import { ${rest.join(', ')} } from '@tofygo/${library}';`);
+          if (rest.length) lines.push(`import { ${rest.join(', ')} } from '@ds/${library}';`);
           return lines.join(' ');
         })}${code.slice(top.length)}`,
         map: null,

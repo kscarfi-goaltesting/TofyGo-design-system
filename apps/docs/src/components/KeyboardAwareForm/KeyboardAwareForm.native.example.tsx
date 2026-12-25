@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActionBar, Button, KeyboardAwareForm, PageHeader, SafeAreaScreen, TextField } from '@tofygo/ui';
+import { ActionBar, Button, KeyboardAwareForm, PageHeader, SafeAreaScreen, TextField } from '@ds/ui';
 
 export default function Example() {
   const [name, setName] = useState('');

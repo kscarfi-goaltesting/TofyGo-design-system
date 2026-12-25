@@ -1,4 +1,4 @@
-import { Button, PinInput, Stack } from '@tofygo/ui';
+import { Button, PinInput, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

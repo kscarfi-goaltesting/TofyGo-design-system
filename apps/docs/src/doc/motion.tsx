@@ -1,7 +1,7 @@
 import { Suspense, useMemo, useRef, useState } from 'react';
-import { Button, SegmentedControl } from '@tofygo/react';
-import { RetryIcon } from '@tofygo/icons';
-import { getTokens, type Bezier, type Motion } from '@tofygo/tokens/native';
+import { Button, SegmentedControl } from '@ds/react';
+import { RetryIcon } from '@ds/icons';
+import { getTokens, type Bezier, type Motion } from '@ds/tokens/native';
 import type { ComponentDoc } from '../doc.ts';
 import { CodeText, CopyButton } from './code.tsx';
 import type { TokenMeta } from './data.ts';

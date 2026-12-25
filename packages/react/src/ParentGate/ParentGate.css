@@ -1,38 +1,38 @@
 /* Kabı, perdesi ve hareketi `internal/overlay.css` içindedir. */
-.tg-parent-gate {
-  --_width: var(--tg-dialog-width-sm);
+.ds-parent-gate {
+  --_width: var(--ds-dialog-width-sm);
 }
 
-.tg-parent-gate__body {
+.ds-parent-gate__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--tg-parent-gate-gap);
+  gap: var(--ds-parent-gate-gap);
 }
 
-.tg-parent-gate__pad {
+.ds-parent-gate__pad {
   inline-size: 100%;
-  max-inline-size: var(--tg-number-pad-max-width-md);
+  max-inline-size: var(--ds-number-pad-max-width-md);
   justify-self: center;
 }
 
-.tg-parent-gate__ask {
+.ds-parent-gate__ask {
   display: grid;
-  gap: var(--tg-parent-gate-note-gap);
+  gap: var(--ds-parent-gate-note-gap);
 }
 
-.tg-parent-gate__question {
+.ds-parent-gate__question {
   margin: 0;
-  font: var(--tg-parent-gate-question);
+  font: var(--ds-parent-gate-question);
   text-align: center;
 }
 
 /* Satırının yeri baştan ayrılır: cümle gelince tuşlar yerinden oynamaz. */
-.tg-parent-gate__note {
+.ds-parent-gate__note {
   display: flex;
-  gap: var(--tg-parent-gate-note-gap);
+  gap: var(--ds-parent-gate-note-gap);
   align-items: center;
   justify-content: center;
-  min-block-size: var(--tg-size-icon-sm);
+  min-block-size: var(--ds-size-icon-sm);
   margin: 0;
-  font: var(--tg-parent-gate-note);
+  font: var(--ds-parent-gate-note);
 }

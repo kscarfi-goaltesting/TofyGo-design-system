@@ -1,8 +1,8 @@
 import { useId, useRef, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
-import type { CheckboxGroupProps, FieldStatus, SoundName } from '@tofygo/core';
-import { CheckIcon, MinusIcon, type IconData } from '@tofygo/icons';
+import type { CheckboxGroupProps, FieldStatus, SoundName } from '@ds/core';
+import { CheckIcon, MinusIcon, type IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
+import { useEffects } from '../AppProvider/context.ts';
 import { cx } from './cx.ts';
 import { useDisabled } from './disabled.ts';
 import { FieldShell, useField } from './field.tsx';
@@ -26,12 +26,12 @@ export interface ChoiceBoxProps {
 export function ChoiceBox({ kind = 'checkbox', checked, indeterminate = false, size = 'md' }: ChoiceBoxProps) {
   const filled = checked || indeterminate;
   return (
-    <span className="tg-choice-box" data-kind={kind} data-size={size} aria-hidden="true">
-      <span className="tg-state" data-visible={filled || undefined} />
+    <span className="ds-choice-box" data-kind={kind} data-size={size} aria-hidden="true">
+      <span className="ds-state" data-visible={filled || undefined} />
       {kind === 'radio' ? (
-        <span className="tg-mark tg-choice-box__dot" data-visible={filled || undefined} />
+        <span className="ds-mark ds-choice-box__dot" data-visible={filled || undefined} />
       ) : (
-        <span className="tg-choice-box__marks">
+        <span className="ds-choice-box__marks">
           <Mark icon={CheckIcon} visible={checked && !indeterminate} size={size === 'lg' ? 'md' : 'sm'} />
           <Mark icon={MinusIcon} visible={indeterminate} size={size === 'lg' ? 'md' : 'sm'} />
         </span>
@@ -68,18 +68,18 @@ export function Choice({ type, label, hideLabel, description, icon, size = 'md',
   const labelId = `${own}-label`;
   const descriptionId = `${own}-description`;
   const side = (
-    <span className="tg-choice__control">
+    <span className="ds-choice__control">
       {control}
       {icon && <Icon icon={icon} tone="primary" />}
     </span>
   );
   return (
-    <label className={cx('tg-choice', 'tg-press', className)} data-size={size} data-status={status} data-control-at={controlAt} data-readonly={readOnly || undefined}>
+    <label className={cx('ds-choice', 'ds-press', className)} data-size={size} data-status={status} data-control-at={controlAt} data-readonly={readOnly || undefined}>
       <input
         {...input}
         type={type}
         id={own}
-        className="tg-choice__input"
+        className="ds-choice__input"
         checked={checked}
         onChange={(event) => {
           // Salt okunur kutu tarayıcıda yoktur: değer verilmeyince React işareti yerine koyar.
@@ -93,12 +93,12 @@ export function Choice({ type, label, hideLabel, description, icon, size = 'md',
         aria-readonly={(readOnly && type === 'checkbox') || undefined}
       />
       {controlAt === 'start' && side}
-      <span className={cx('tg-choice__text', hideLabel && 'tg-hidden')}>
-        <span id={labelId} className="tg-choice__label">
+      <span className={cx('ds-choice__text', hideLabel && 'ds-hidden')}>
+        <span id={labelId} className="ds-choice__label">
           {label}
         </span>
         {description && (
-          <span id={descriptionId} className="tg-choice__description">
+          <span id={descriptionId} className="ds-choice__description">
             {description}
           </span>
         )}
@@ -133,7 +133,7 @@ export function ChoiceGroup({ type, options, isPicked, onPick, onReset, children
         ref={useFormField(onReset, [row, ref])}
         form={form}
         id={ids.control}
-        className="tg-choices"
+        className="ds-choices"
         aria-labelledby={ids.label}
         aria-describedby={aria['aria-describedby']}
         {...(radio && { ...invalid, role: 'radiogroup', 'aria-readonly': readOnly || undefined, 'aria-required': required || undefined })}

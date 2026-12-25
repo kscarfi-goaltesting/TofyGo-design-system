@@ -1,5 +1,5 @@
-import type { ImageRatio } from '@tofygo/core';
-import { AspectRatio, Image, Stack, Surface, Text } from '@tofygo/ui';
+import type { ImageRatio } from '@ds/core';
+import { AspectRatio, Image, Stack, Surface, Text } from '@ds/ui';
 import { words } from '../../media/index.ts';
 import type { RuleExamples } from '../../doc.ts';
 
@@ -8,7 +8,7 @@ const pair = (first: ImageRatio, second: ImageRatio) => (
     {[first, second].map((ratio, index) => (
       <Stack key={index} gap="xs" grow>
         <AspectRatio ratio={ratio}>
-          <Surface tone={index ? 'sun' : 'lilac'} rounded>
+          <Surface tone={index ? 'notice' : 'calm'} rounded>
             {null}
           </Surface>
         </AspectRatio>
@@ -26,13 +26,13 @@ export default {
   },
   'not-text': {
     do: (
-      <Surface tone="lilac" rounded>
+      <Surface tone="calm" rounded>
         <Text>Deniz has a small suitcase.</Text>
       </Surface>
     ),
     dont: (
       <AspectRatio ratio="1:1">
-        <Surface tone="lilac" rounded>
+        <Surface tone="calm" rounded>
           <Text>Deniz has a small suitcase.</Text>
         </Surface>
       </AspectRatio>

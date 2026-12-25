@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Platform, StyleSheet, Text, TextInput, type TextInputInstance, type TextStyle } from 'react-native';
-import { realLimit, TextFieldTexts, useControllableState, useMessages, type TextareaProps as CoreTextareaProps } from '@tofygo/core';
-import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { realLimit, TextFieldTexts, useControllableState, useMessages, type TextareaProps as CoreTextareaProps } from '@ds/core';
+import { useApp, useTokens } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { useFieldInput, useRoomyInput } from '../internal/field-input.ts';
@@ -19,7 +19,7 @@ export function Textarea({ value, defaultValue = '', onChange, onBlur, placehold
   const maxLength = realLimit(most);
   const least = realLimit(minRows) ?? 3;
   const messages = useMessages(TextFieldTexts);
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const t = useTokens();
   const grown = useTextScale(t.textarea.type.lineHeight);
   const input = useFieldInput({ ref, disabled, readOnly });

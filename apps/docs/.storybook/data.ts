@@ -2,31 +2,31 @@ import { readFileSync } from 'node:fs';
 import { createCssVariablesTheme, createHighlighter } from 'shiki';
 import type { Plugin } from 'vite';
 // Kitap ve yapay zekâ sunucusu da aynı işlevi okur; sunucu paketi kendi klasörünün dışından alamaz.
-// eslint-disable-next-line tofygo/no-deep-import
+// eslint-disable-next-line ds/no-deep-import
 import { platformCode } from '../../../packages/mcp-server/src/platform-code.ts';
 import { readApi } from '../../../scripts/lib/api.ts';
 
-const api = 'virtual:tofygo/api';
+const api = 'virtual:ds/api';
 /** Dosyanın kendi uzantısı adın sonunda kalırsa Vite onu gerçek bir stil dosyası sanar. */
-const shown = '\0tofygo-kod:';
-const theme = createCssVariablesTheme({ name: 'tofygo', variablePrefix: '--doc-code-' });
+const shown = '\0ds-kod:';
+const theme = createCssVariablesTheme({ name: 'ds', variablePrefix: '--doc-code-' });
 let highlighter: ReturnType<typeof createHighlighter> | undefined;
 
 /** Kod renklendirme derleme sırasında yapılır; sayfaya renklendirici inmez. */
 export async function highlight(code: string, lang: 'tsx' | 'css' | 'bash' | 'json' = 'tsx'): Promise<string> {
   highlighter ??= createHighlighter({ themes: [theme], langs: ['tsx', 'css', 'bash', 'json'] });
-  return (await highlighter).codeToHtml(code.trim(), { lang, theme: 'tofygo' });
+  return (await highlighter).codeToHtml(code.trim(), { lang, theme: 'ds' });
 }
 
 /**
  * Belge sayfalarının verisi.
- * - `virtual:tofygo/api`: prop tabloları, tiplerden okunur.
+ * - `virtual:ds/api`: prop tabloları, tiplerden okunur.
  * - `./X.example.tsx?code`: örneğin iki platformdaki hâli, renklendirilmiş.
  * - `./herhangi.css?highlight`: dosyanın kendisi, renklendirilmiş.
  */
-export default function tofygoData(): Plugin {
+export default function dsData(): Plugin {
   return {
-    name: 'tofygo-data',
+    name: 'ds-data',
     enforce: 'pre',
     async resolveId(id, importer) {
       if (id === api) return `\0${api}`;

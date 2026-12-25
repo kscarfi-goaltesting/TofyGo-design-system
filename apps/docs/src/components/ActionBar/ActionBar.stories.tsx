@@ -1,4 +1,4 @@
-import { ActionBar, Button, Card, Heading, Stack, Text } from '@tofygo/ui';
+import { ActionBar, Button, Card, Heading, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

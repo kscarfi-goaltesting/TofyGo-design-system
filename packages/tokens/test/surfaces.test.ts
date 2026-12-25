@@ -1,28 +1,29 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import Color from 'colorjs.io';
+import { brandIds } from '../../brand/build/read.ts';
 import { hexOf } from '../build/css.ts';
 import { colorModes, loadTokens, type ColorMode } from '../build/load.ts';
 
 /**
- * Aynı modda iki farklı yüzey tonu birbirinden ayrılır. Koyu modda mint ile lila aynı mora düşünce kart da, durum da kayboluyordu.
+ * Aynı modda iki farklı yüzey tonu birbirinden ayrılır. Koyu modda başarı ile sakin yüzey aynı renge düşünce kart da, durum da kayboluyordu.
  * OKLab farkı 0,03: yan yana duran iki büyük yüzeyin arası bu değerin altında zor seçilir. Bugünkü en yakın ayrı çift 0,0346.
  */
 const enough = 0.03;
 
 /** Bilerek aynı renge bağlananlar. Yeni satır ancak iki ad gerçekten aynı şeyi anlatıyorsa eklenir. */
 const same: { ids: string[]; modes: readonly ColorMode[]; why: string }[] = [
-  { ids: ['fill.correct.subtle', 'tone.mint.surface'], modes: ['light', 'light-high'], why: 'Doğru cevabın zemini nane yüzeyidir' },
-  { ids: ['fill.not-yet.subtle', 'tone.sun.surface'], modes: ['light', 'light-high'], why: '"Henüz değil" zemini güneş yüzeyidir' },
+  { ids: ['fill.correct.subtle', 'tone.success.surface'], modes: ['light', 'light-high'], why: 'Doğru cevabın zemini başarı yüzeyidir' },
+  { ids: ['fill.not-yet.subtle', 'tone.notice.surface'], modes: ['light', 'light-high'], why: '"Henüz değil" zemini uyarı yüzeyidir' },
   {
-    ids: ['tone.lilac.surface', 'tone.paper.surface', 'tone.sun.surface', 'tone.mint.surface', 'tone.coral.surface'],
+    ids: ['tone.calm.surface', 'tone.record.surface', 'tone.notice.surface', 'tone.success.surface', 'tone.play.surface'],
     modes: ['dark', 'dark-high'],
     why: 'Koyu temada tam ekran zemin tek gecedir. Tonun rengini ışıklı kart taşır',
   },
   { ids: ['fill.primary.subtle', 'fill.info.subtle'], modes: colorModes, why: 'Bilgi ayrı bir renk değildir, ana rengin açık tonudur' },
-  { ids: ['fill.primary.subtle', 'fill.info.subtle', 'tone.lilac.surface'], modes: ['light', 'light-high'], why: 'Açık modda ana rengin açık tonu lila yüzeydir' },
+  { ids: ['fill.primary.subtle', 'fill.info.subtle', 'tone.calm.surface'], modes: ['light', 'light-high'], why: 'Açık modda ana rengin açık tonu sakin yüzeydir' },
   {
-    ids: ['fill.primary.subtle', 'fill.info.subtle', 'fill.critical.subtle', 'tone.dusk.surface'],
+    ids: ['fill.primary.subtle', 'fill.info.subtle', 'fill.danger.subtle', 'tone.welcome.surface'],
     modes: ['dark', 'dark-high'],
     why: 'Koyu modda sakin zemin tektir. Kırmızı yoktur: silme işini ikon ve kelime anlatır',
   },
@@ -30,8 +31,8 @@ const same: { ids: string[]; modes: readonly ColorMode[]; why: string }[] = [
 
 const surface = /^(tone\..+\.surface|fill\..+\.subtle)$/;
 
-test('aynı modda iki farklı yüzey tonu birbirinden ayrılır', async () => {
-  const table = await loadTokens();
+for (const brand of brandIds()) test(`${brand}: aynı modda iki farklı yüzey tonu birbirinden ayrılır`, async () => {
+  const table = await loadTokens({ brand });
   const surfaces = table.tokens.filter((token) => surface.test(token.id));
   assert.ok(surfaces.length >= 15, `yalnızca ${surfaces.length} yüzey bulundu`);
   const used = new Set<string>();
@@ -55,19 +56,19 @@ test('aynı modda iki farklı yüzey tonu birbirinden ayrılır', async () => {
   );
 });
 
-test('haber kutusunda ikonun yastığı kutunun zemininden ayrılır', async () => {
-  const table = await loadTokens();
+for (const brand of brandIds()) test(`${brand}: haber kutusunda ikonun yastığı kutunun zemininden ayrılır`, async () => {
+  const table = await loadTokens({ brand });
   const at = (id: string, mode: ColorMode) => {
     const token = table.tokens.find((one) => one.id === id);
     assert.ok(token, `${id} yok`);
     return new Color(hexOf(token.values[`${mode}|child`] as Parameters<typeof hexOf>[0]));
   };
-  // Hangi tonun hangi kutuda durabildiği tiplerden gelir: `neutral` yalnızca Toast'ta, `critical` yalnızca Alert ve Banner'dadır.
+  // Hangi tonun hangi kutuda durabildiği tiplerden gelir: `neutral` yalnızca Toast'ta, `danger` yalnızca Alert ve Banner'dadır.
   const boxes: Record<string, string[]> = {
     info: ['alert.fill', 'banner.fill', 'toast.fill'],
     correct: ['alert.fill', 'banner.fill', 'toast.fill'],
     'not-yet': ['alert.fill', 'banner.fill', 'toast.fill'],
-    critical: ['alert.fill', 'banner.fill'],
+    danger: ['alert.fill', 'banner.fill'],
     neutral: ['toast.fill'],
   };
   const problems = colorModes.flatMap((mode) =>

@@ -1,7 +1,7 @@
 ---
 description: "Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur."
 icon: gamepad
-tone: mint
+tone: success
 keywords:
   - "MatchPair"
   - "eşleştirme eşleştir"
@@ -363,7 +363,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `text` (zorunlu) | `string` |  | Yazı. Çizimli parçada da ekran okuyucu bunu söyler. |
-| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo’nun kelime çizimi. |
+| `word` | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
 | `source` | `ImageSource` |  | Kendi görseliniz. |
 | `pairId` (zorunlu) | `string` |  |  |
 

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { TextProps as CoreTextProps } from '@tofygo/core';
+import type { TextProps as CoreTextProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import type { WebProps } from '../internal/web-props.ts';
 import { Whole } from '../internal/whole.tsx';
@@ -15,7 +15,7 @@ export function Text({ children, size = 'body', strong, tone, align, lang, maxLi
       ref={ref as never}
       id={id}
       lang={lang}
-      className={cx('tg-text', className)}
+      className={cx('ds-text', className)}
       data-size={size}
       data-strong={strong || undefined}
       data-tone={tone}

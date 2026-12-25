@@ -1,7 +1,7 @@
 ---
 description: "Bir özelliği açar ya da kapatır ve hemen uygular."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "Switch"
   - "anahtar aç kapat"

@@ -1,7 +1,7 @@
 ---
 description: "Ekranın üstünde açılan parçalar. Kapanınca kaldığınız yere dönersiniz."
 icon: layer-group
-tone: dusk
+tone: welcome
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 

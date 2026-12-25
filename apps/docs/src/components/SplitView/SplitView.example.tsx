@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, Heading, List, ListItem, SplitView, Text } from '@tofygo/ui';
+import { Card, Heading, List, ListItem, SplitView, Text } from '@ds/ui';
 
 const reports = [
   { id: 'deniz', name: 'Deniz', note: 'Twelve new words this week.' },

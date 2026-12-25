@@ -1,7 +1,7 @@
 ---
 description: "Ayın günlerini gösterir ve bir gün seçtirir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "Calendar"
   - "takvim ay gün"

@@ -1,7 +1,7 @@
 ---
 description: "Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Grid"
   - "ızgara sütun kart düzeni"

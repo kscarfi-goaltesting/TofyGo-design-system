@@ -1,7 +1,7 @@
 ---
 description: "Uzun bir listede yazarak seçim, yalnızca yetişkin ekranında."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "Combobox"
   - "yazarak seçme aramalı liste otomatik tamamlama"

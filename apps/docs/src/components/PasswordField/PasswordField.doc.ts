@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'NewPassword',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Hangi şifre olduğunu söyler.' },
-      { name: 'Göster', selector: '.tg-field-action', text: 'Yazılanı açar ve kapatır. Odak yerinde kalır.' },
-      { name: 'Kurallar', selector: '.tg-password-field__rules', text: 'Baştan görünür, yazdıkça işaretlenir.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Hangi şifre olduğunu söyler.' },
+      { name: 'Göster', selector: '.ds-field-action', text: 'Yazılanı açar ve kapatır. Odak yerinde kalır.' },
+      { name: 'Kurallar', selector: '.ds-password-field__rules', text: 'Baştan görünür, yazdıkça işaretlenir.' },
     ],
   },
   rules: [

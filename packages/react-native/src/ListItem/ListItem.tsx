@@ -1,11 +1,11 @@
 import { Children, Fragment, use } from 'react';
 import { StyleSheet, Text as NativeText, View } from 'react-native';
-import type { ListItemProps as CoreListItemProps, ListProps as CoreListProps } from '@tofygo/core';
-import { CheckCircleIcon, ChevronRightIcon } from '@tofygo/icons';
-import { overrideColors, type Tokens } from '@tofygo/tokens/native';
+import type { ListItemProps as CoreListItemProps, ListProps as CoreListProps } from '@ds/core';
+import { CheckCircleIcon, ChevronRightIcon } from '@ds/icons';
+import { overrideColors, type Tokens } from '@ds/tokens/native';
 import { Divider } from '../Divider/Divider.tsx';
 import { Icon } from '../Icon/Icon.tsx';
-import { TokensContext, useTokens } from '../TofyProvider/context.ts';
+import { TokensContext, useTokens } from '../AppProvider/context.ts';
 import { restOfRow, RowContext, useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { ListContext } from '../internal/list.ts';
@@ -21,7 +21,7 @@ export interface ListItemProps extends CoreListItemProps, NativeProps {}
 /** Kapalı satırda ikonlar ve verilen parçalar da yazının rengindedir. */
 const disabledTokens = fromTokens((t: Tokens) => {
   const ink = t.listItem.text.disabled;
-  return overrideColors(t, { 'text.soft': ink, 'icon.default': ink, 'icon.soft': ink, 'icon.primary': ink, 'icon.ink': ink });
+  return overrideColors(t, { 'text.soft': ink, 'icon.default': ink, 'icon.soft': ink, 'icon.primary': ink, 'icon.reward': ink });
 });
 
 export function List({ children, label, divided, testID, style, ref }: ListProps) {

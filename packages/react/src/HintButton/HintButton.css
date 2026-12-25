@@ -1,32 +1,32 @@
-.tg-hint-button {
+.ds-hint-button {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--tg-hint-button-gap);
+  gap: var(--ds-hint-button-gap);
   align-items: flex-start;
   min-inline-size: 0;
 }
 
-.tg-hint-button__hint {
+.ds-hint-button__hint {
   display: flex;
-  /* Uzun kelime Tofy'nin yanına sığmıyorsa balon altına iner. */
+  /* Uzun kelime karakterin yanına sığmıyorsa balon altına iner. */
   flex-wrap: wrap;
   align-items: center;
   max-inline-size: 100%;
-  animation: tg-fade var(--tg-motion-fade);
+  animation: ds-fade var(--ds-motion-fade);
 }
 
-.tg-hint-button__bubble {
+.ds-hint-button__bubble {
   flex: 1 1 0%;
   max-inline-size: 100%;
 }
 
-.tg-hint-button__tofy {
+.ds-hint-button__character {
   flex: none;
-  margin-block: calc(var(--tg-hint-button-trim-block) * -1);
-  margin-inline: calc(var(--tg-hint-button-trim-inline) * -1);
+  margin-block: calc(var(--ds-hint-button-trim-block) * -1);
+  margin-inline: calc(var(--ds-hint-button-trim-inline) * -1);
 }
 
-.tg-hint-button__hint:where([data-phase='closing']) {
-  animation: tg-fade-out var(--tg-motion-close) forwards;
+.ds-hint-button__hint:where([data-phase='closing']) {
+  animation: ds-fade-out var(--ds-motion-close) forwards;
 }

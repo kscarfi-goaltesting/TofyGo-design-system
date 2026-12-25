@@ -1,4 +1,4 @@
-import type { BadgeProps as CoreBadgeProps, BadgeTone, IconTone } from '@tofygo/core';
+import type { BadgeProps as CoreBadgeProps, BadgeTone, IconTone } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { cx } from '../internal/cx.ts';
 import type { WebProps } from '../internal/web-props.ts';
@@ -12,9 +12,9 @@ const iconTones: Partial<Record<BadgeTone, IconTone>> = { primary: 'primary', co
 
 export function Badge({ children, tone = 'neutral', emphasis = 'subtle', icon, size = 'md', testID, className, id, ref }: BadgeProps) {
   return (
-    <span ref={ref} id={id} className={cx('tg-badge', className)} data-tone={tone} data-emphasis={emphasis} data-lit={(emphasis === 'subtle' && lit.includes(tone)) || undefined} data-size={size} data-icon={icon ? '' : undefined} data-testid={testID}>
+    <span ref={ref} id={id} className={cx('ds-badge', className)} data-tone={tone} data-emphasis={emphasis} data-lit={(emphasis === 'subtle' && lit.includes(tone)) || undefined} data-size={size} data-icon={icon ? '' : undefined} data-testid={testID}>
       {icon && <Icon icon={icon} tone={(emphasis === 'subtle' && iconTones[tone]) || 'inherit'} />}
-      <span className="tg-badge__label">{children}</span>
+      <span className="ds-badge__label">{children}</span>
     </span>
   );
 }

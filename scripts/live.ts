@@ -24,7 +24,7 @@ do {
   if (home || seen) await wait(10_000);
   const found = await get('').catch((error: Error) => ({ status: 0, type: '', body: Buffer.from(error.message) }));
   home = found.status === 200 ? found.body.toString() : '';
-  seen = /<meta name="tofygo-build" content="([0-9a-f]+)">/.exec(home)?.[1] ?? `kimlik yok (yanıt ${found.status})`;
+  seen = /<meta name="ds-build" content="([0-9a-f]+)">/.exec(home)?.[1] ?? `kimlik yok (yanıt ${found.status})`;
 } while (seen !== values.commit && Date.now() < until);
 
 const problems = seen === values.commit ? [] : [`Ana sayfa bu gönderim değil. Beklenen ${values.commit}, sayfadaki ${seen}`];

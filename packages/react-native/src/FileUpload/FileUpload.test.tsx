@@ -1,5 +1,5 @@
 import { userEvent, waitFor } from '@testing-library/react-native';
-import { resetWarnings, type PickedFile, type UploadItem } from '@tofygo/core';
+import { resetWarnings, type PickedFile, type UploadItem } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { FileUpload } from './FileUpload.tsx';
 

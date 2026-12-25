@@ -1,4 +1,4 @@
-import { Card, ReportBars, Stack } from '@tofygo/ui';
+import { Card, ReportBars, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const looksAgain = [
@@ -51,10 +51,10 @@ export const LongLabels: Story = {
   },
 };
 /** Her iş bir pati izi: sayı küçükken saymak, çubuğu ölçmekten kolaydır. */
-export const Paws: Story = {
+export const Emblems: Story = {
   args: {
     caption: 'Tasks finished this week, Deniz',
-    marks: 'paw',
+    marks: 'emblem',
     max: 5,
     items: [
       { id: 'reading', label: 'Reading', value: 5 },
@@ -73,8 +73,8 @@ export const Overview: Story = {
     <Stack gap="xl" align="stretch">
       <ReportBars {...args} />
       <ReportBars {...args} {...Equal.args} size="lg" />
-      <ReportBars {...args} {...Paws.args} />
-      <ReportBars {...args} {...Paws.args} size="lg" />
+      <ReportBars {...args} {...Emblems.args} />
+      <ReportBars {...args} {...Emblems.args} size="lg" />
       <ReportBars caption="Class 4B, speaking" items={[]} loading />
       <ReportBars caption="Class 4B, writing" items={[]} />
     </Stack>

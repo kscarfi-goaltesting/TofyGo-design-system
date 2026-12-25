@@ -1,9 +1,9 @@
-import { StarIcon } from '@tofygo/icons';
-import { AvatarGroup, Badge, Stack, Text } from '@tofygo/ui';
+import { StarIcon } from '@ds/icons';
+import { AvatarGroup, Badge, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
-const inks = ['passport', 'street-light', 'city-park', 'dusk', 'night-train'] as const;
-const named = (names: string[]) => names.map((name, index) => ({ id: `${name}-${index}`, name, ink: inks[index % 5]! }));
+const colors = [1, 4, 3, 2, 5] as const;
+const named = (names: string[]) => names.map((name, index) => ({ id: `${name}-${index}`, name, color: colors[index % 5]! }));
 const five = named(['Ada', 'Deniz', 'Emre', 'Lina', 'Mira']);
 const many = named(Array.from({ length: 24 }, (_, index) => 'ADELMBCKSTNO'[index % 12]!));
 

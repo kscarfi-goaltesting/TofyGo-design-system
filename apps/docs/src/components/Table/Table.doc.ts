@@ -13,12 +13,12 @@ export default {
     story: 'Selecting',
     width: 680,
     parts: [
-      { name: 'Ad', selector: '.tg-table__caption', text: 'Tablonun neyi gösterdiği.' },
-      { name: 'Seçilen sayısı', selector: '.tg-table__count', text: 'Seçim varken görünür ve duyurulur.' },
-      { name: 'Sütun başlığı', selector: '.tg-table__header:not([aria-sort])', text: 'Değerlerin ne olduğu. Sayı sütununda değer gibi sona yaslanır.' },
-      { name: 'Sıralama', selector: '.tg-table__header[data-align="end"] .tg-table__sort', text: 'Basınca satırlar o sütuna göre dizilir. Sıralı sütunun oku mordur.' },
-      { name: 'Seçme kutusu', selector: '.tg-table__row .tg-table__select', text: 'Satırın adıyla okunur.' },
-      { name: 'Satır', selector: '.tg-table__row[data-selected]', text: 'Bir kayıt. Adı kalın yazılan `primary` sütunudur. Seçilince zemini mora döner.' },
+      { name: 'Ad', selector: '.ds-table__caption', text: 'Tablonun neyi gösterdiği.' },
+      { name: 'Seçilen sayısı', selector: '.ds-table__count', text: 'Seçim varken görünür ve duyurulur.' },
+      { name: 'Sütun başlığı', selector: '.ds-table__header:not([aria-sort])', text: 'Değerlerin ne olduğu. Sayı sütununda değer gibi sona yaslanır.' },
+      { name: 'Sıralama', selector: '.ds-table__header[data-align="end"] .ds-table__sort', text: 'Basınca satırlar o sütuna göre dizilir. Sıralı sütunun oku mordur.' },
+      { name: 'Seçme kutusu', selector: '.ds-table__row .ds-table__select', text: 'Satırın adıyla okunur.' },
+      { name: 'Satır', selector: '.ds-table__row[data-selected]', text: 'Bir kayıt. Adı kalın yazılan `primary` sütunudur. Seçilince zemini mora döner.' },
     ],
   },
   rules: [

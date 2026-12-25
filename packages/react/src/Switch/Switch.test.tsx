@@ -1,5 +1,5 @@
 import { userEvent } from 'vitest/browser';
-import { switchSizes } from '@tofygo/core';
+import { switchSizes } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Switch } from './Switch.tsx';
@@ -8,7 +8,7 @@ describe('Switch', () => {
   it('anahtar olarak okunur, açıklaması bağlıdır', async () => {
     const { getByRole, container } = await render(
       <>
-        <Switch label="Sound" description="Tofy talks out loud." defaultChecked />
+        <Switch label="Sound" description="Stories are read out loud." defaultChecked />
         <Switch label="Music" />
         <Switch label="Reminders" disabled />
         <Switch label="Report" disabled defaultChecked />
@@ -16,7 +16,7 @@ describe('Switch', () => {
     );
     const sound = getByRole('switch', { name: 'Sound' });
     await expect.element(sound).toBeChecked();
-    await expect.element(sound).toHaveAccessibleDescription('Tofy talks out loud.');
+    await expect.element(sound).toHaveAccessibleDescription('Stories are read out loud.');
     await expectNoAxeProblems(container);
   });
 
@@ -49,15 +49,15 @@ describe('Switch', () => {
       </>,
     );
     for (const row of container.querySelectorAll('[data-row]')) {
-      const [off, on] = [...row.querySelectorAll('.tg-switch')].map((track) => {
-        const [box, knob] = [track, track.querySelector('.tg-switch__knob')!].map((node) => node.getBoundingClientRect());
+      const [off, on] = [...row.querySelectorAll('.ds-switch')].map((track) => {
+        const [box, knob] = [track, track.querySelector('.ds-switch__knob')!].map((node) => node.getBoundingClientRect());
         return { start: knob!.left - box!.left, end: box!.right - knob!.right, top: knob!.top - box!.top };
       });
       expect(off!.start).toBeCloseTo(off!.top, 1);
       expect(on!.end).toBeCloseTo(off!.start, 1);
     }
-    for (const knob of container.querySelectorAll('.tg-switch__knob')) {
-      const [outer, inner] = [knob, knob.querySelector('.tg-icon')!].map((node) => node.getBoundingClientRect());
+    for (const knob of container.querySelectorAll('.ds-switch__knob')) {
+      const [outer, inner] = [knob, knob.querySelector('.ds-icon')!].map((node) => node.getBoundingClientRect());
       expect(inner!.left + inner!.width / 2).toBeCloseTo(outer!.left + outer!.width / 2, 1);
       expect(inner!.top + inner!.height / 2).toBeCloseTo(outer!.top + outer!.height / 2, 1);
     }

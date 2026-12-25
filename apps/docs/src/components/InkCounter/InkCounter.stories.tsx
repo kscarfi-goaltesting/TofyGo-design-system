@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { inkCounterSizes } from '@tofygo/core';
-import { Button, Card, InkCounter, Stack } from '@tofygo/ui';
+import { inkCounterSizes } from '@ds/core';
+import { Button, Card, InkCounter, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

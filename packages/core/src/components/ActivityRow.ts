@@ -1,4 +1,4 @@
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { ListItemSize } from './ListItem.ts';
 import type { CommonProps } from './shared.ts';
 

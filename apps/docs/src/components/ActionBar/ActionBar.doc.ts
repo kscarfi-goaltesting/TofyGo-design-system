@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'WithSecondary',
     parts: [
-      { name: 'Çubuk', selector: '.tg-action-bar', text: 'Ekranın iki kenarına kadar uzanır.' },
-      { name: 'İkincil buton', selector: '.tg-action-bar__secondary', text: 'En çok bir tane. Ana butondan önce gelir.' },
-      { name: 'Ana buton', selector: '.tg-action-bar__main', text: 'Ekranın tek dolu butonu.' },
+      { name: 'Çubuk', selector: '.ds-action-bar', text: 'Ekranın iki kenarına kadar uzanır.' },
+      { name: 'İkincil buton', selector: '.ds-action-bar__secondary', text: 'En çok bir tane. Ana butondan önce gelir.' },
+      { name: 'Ana buton', selector: '.ds-action-bar__main', text: 'Ekranın tek dolu butonu.' },
     ],
   },
   rules: [

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, DescriptionList, Heading, List, ListItem, SplitView, Stack, type SplitViewProps } from '@tofygo/ui';
+import { Card, DescriptionList, Heading, List, ListItem, SplitView, Stack, type SplitViewProps } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const children = [

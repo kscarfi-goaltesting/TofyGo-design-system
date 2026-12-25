@@ -1,4 +1,4 @@
-import { FileUpload } from '@tofygo/ui';
+import { FileUpload } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const MB = 1024 * 1024;

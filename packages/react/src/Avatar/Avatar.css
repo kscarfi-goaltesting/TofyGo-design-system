@@ -1,5 +1,5 @@
 /* Damganın biçimi: yuvarlatılmış kare ve içinde ince halka. */
-.tg-avatar {
+.ds-avatar {
   position: relative;
   display: inline-grid;
   flex: none;
@@ -12,81 +12,81 @@
   font: var(--_type);
   vertical-align: middle;
   user-select: none;
-  --_size: var(--tg-avatar-size-md);
-  --_radius: var(--tg-avatar-radius-md);
-  --_ring: var(--tg-avatar-ring-md);
-  --_type: var(--tg-avatar-type-md);
-  --_fill: var(--tg-avatar-fill-passport);
-  --_text: var(--tg-avatar-text-passport);
+  --_size: var(--ds-avatar-size-md);
+  --_radius: var(--ds-avatar-radius-md);
+  --_ring: var(--ds-avatar-ring-md);
+  --_type: var(--ds-avatar-type-md);
+  --_fill: var(--ds-avatar-fill-1);
+  --_text: var(--ds-avatar-text-1);
 }
 
-.tg-avatar::before {
+.ds-avatar::before {
   position: absolute;
   inset: var(--_ring);
-  border: var(--tg-avatar-ring-line) solid currentcolor;
+  border: var(--ds-avatar-ring-line) solid currentcolor;
   border-radius: calc(var(--_radius) - var(--_ring));
   content: '';
 }
 
-.tg-avatar:where([data-size='sm']) {
-  --_size: var(--tg-avatar-size-sm);
-  --_radius: var(--tg-avatar-radius-sm);
-  --_type: var(--tg-avatar-type-sm);
+.ds-avatar:where([data-size='sm']) {
+  --_size: var(--ds-avatar-size-sm);
+  --_radius: var(--ds-avatar-radius-sm);
+  --_type: var(--ds-avatar-type-sm);
 }
 
-.tg-avatar:where([data-size='sm'])::before {
+.ds-avatar:where([data-size='sm'])::before {
   content: none;
 }
 
-.tg-avatar:where([data-size='lg']) {
-  --_size: var(--tg-avatar-size-lg);
-  --_radius: var(--tg-avatar-radius-lg);
-  --_ring: var(--tg-avatar-ring-lg);
-  --_type: var(--tg-avatar-type-lg);
+.ds-avatar:where([data-size='lg']) {
+  --_size: var(--ds-avatar-size-lg);
+  --_radius: var(--ds-avatar-radius-lg);
+  --_ring: var(--ds-avatar-ring-lg);
+  --_type: var(--ds-avatar-type-lg);
 }
 
-.tg-avatar:where([data-ink='dusk']) {
-  --_fill: var(--tg-avatar-fill-dusk);
-  --_text: var(--tg-avatar-text-dusk);
+.ds-avatar:where([data-color='2']) {
+  --_fill: var(--ds-avatar-fill-2);
+  --_text: var(--ds-avatar-text-2);
 }
 
-.tg-avatar:where([data-ink='city-park']) {
-  --_fill: var(--tg-avatar-fill-city-park);
-  --_text: var(--tg-avatar-text-city-park);
+.ds-avatar:where([data-color='3']) {
+  --_fill: var(--ds-avatar-fill-3);
+  --_text: var(--ds-avatar-text-3);
 }
 
-.tg-avatar:where([data-ink='street-light']) {
-  --_fill: var(--tg-avatar-fill-street-light);
-  --_text: var(--tg-avatar-text-street-light);
+.ds-avatar:where([data-color='4']) {
+  --_fill: var(--ds-avatar-fill-4);
+  --_text: var(--ds-avatar-text-4);
 }
 
-.tg-avatar:where([data-ink='night-train']) {
-  --_fill: var(--tg-avatar-fill-night-train);
-  --_text: var(--tg-avatar-text-night-train);
+.ds-avatar:where([data-color='5']) {
+  --_fill: var(--ds-avatar-fill-5);
+  --_text: var(--ds-avatar-text-5);
 }
 
-.tg-avatar__stamp {
+.ds-avatar__stamp {
   position: absolute;
   inset: 0;
 }
 
-/* Damga gelene kadar baş harf durur. Damganın kendi çerçevesi vardır, gelince mürekkep çekilir. */
-.tg-avatar:has(> .tg-avatar__stamp[data-ready]) {
+/* Damga gelene kadar baş harf durur. Damganın kendi çerçevesi vardır, gelince renk çekilir. */
+.ds-avatar:has(> .ds-avatar__stamp[data-ready]) {
   background-color: transparent;
 }
 
-.tg-avatar:has(> .tg-avatar__stamp[data-ready])::before,
-.tg-avatar:has(> .tg-avatar__stamp[data-ready]) > .tg-avatar__initial {
+.ds-avatar:has(> .ds-avatar__stamp[data-ready])::before,
+.ds-avatar:has(> .ds-avatar__stamp[data-ready]) > .ds-avatar__initial {
   visibility: hidden;
 }
 
 @media (forced-colors: active) {
-  .tg-avatar {
-    outline: var(--tg-line-width-control) solid CanvasText;
-    outline-offset: calc(var(--tg-line-width-control) * -1);
+  .ds-avatar {
+    outline: var(--ds-line-width-control) solid CanvasText;
+    outline-offset: calc(var(--ds-line-width-control) * -1);
   }
 
-  .tg-avatar::before {
+  .ds-avatar::before {
     content: none;
   }
 }

@@ -1,7 +1,7 @@
 import { use, useId, useRef, useState } from 'react';
 import { StyleSheet, type HostInstance } from 'react-native';
-import { SelectTexts, useControllableState, useMessages, warnOnce, type SelectProps as CoreSelectProps } from '@tofygo/core';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { SelectTexts, useControllableState, useMessages, warnOnce, type SelectProps as CoreSelectProps } from '@ds/core';
+import { useEffects, useTokens } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell } from '../internal/field.tsx';
 import type { NativeProps } from '../internal/native-props.ts';

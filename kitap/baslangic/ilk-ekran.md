@@ -1,7 +1,7 @@
 ---
 description: "Çalışan bir soru ekranını adım adım kurun. İki platformda da aynı kod."
 icon: stopwatch
-tone: passport
+tone: brand
 keywords:
   - "quick start"
   - "örnek ekran"

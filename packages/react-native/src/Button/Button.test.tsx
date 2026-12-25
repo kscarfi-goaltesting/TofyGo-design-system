@@ -1,5 +1,5 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { controlSizes, resetWarnings } from '@tofygo/core';
+import { controlSizes, resetWarnings } from '@ds/core';
 import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Button } from './Button.tsx';
@@ -80,14 +80,14 @@ describe('Button', () => {
     expect(adult.getByTestId('adult')).toHaveStyle({ minHeight: 48 });
   });
 
-  it('çocuk ekranında "xs" ve "critical" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
+  it('çocuk ekranında "xs" ve "danger" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
     resetWarnings();
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
     const parts = (
       <>
         <Button size="xs">Edit</Button>
         <Button size="xs">Copy</Button>
-        <Button variant="critical">Delete</Button>
+        <Button variant="danger">Delete</Button>
       </>
     );
     await render(parts, { audience: 'adult' });

@@ -11,8 +11,8 @@ export default {
   anatomy: {
     story: 'External',
     parts: [
-      { name: 'Yazı', selector: '.tg-link', text: 'Nereye gittiğini söyler. Altı hep çizilidir.' },
-      { name: 'Dışarı oku', selector: '.tg-link__icon', text: 'Yalnızca uygulamanın dışına çıkan bağlantıda görünür.' },
+      { name: 'Yazı', selector: '.ds-link', text: 'Nereye gittiğini söyler. Altı hep çizilidir.' },
+      { name: 'Dışarı oku', selector: '.ds-link__icon', text: 'Yalnızca uygulamanın dışına çıkan bağlantıda görünür.' },
     ],
   },
   rules: [

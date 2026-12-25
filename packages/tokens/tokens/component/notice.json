@@ -39,8 +39,8 @@
       "not-yet": {
         "$value": "{fill.not-yet.subtle}"
       },
-      "critical": {
-        "$value": "{fill.critical.default}",
+      "danger": {
+        "$value": "{fill.danger.default}",
         "$description": "Kırmızı yok: önemli olan, koyu yastıkla ayrılır"
       }
     },
@@ -58,8 +58,8 @@
       "not-yet": {
         "$value": "{icon.not-yet}"
       },
-      "critical": {
-        "$value": "{text.on-critical}"
+      "danger": {
+        "$value": "{text.on-danger}"
       }
     }
   }

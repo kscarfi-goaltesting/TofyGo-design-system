@@ -1,7 +1,7 @@
 ---
 description: "Bir işi, bir nesneyi ya da bir durumu tek bakışta anlatan küçük çizim."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Icon"
   - "ikon simge sembol"
@@ -57,7 +57,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 - Dokununca bir iş yapacaksa: [IconButton](icon-button.md)
 - Yeni bir şey olduğunu haber verecekse: [Indicator](indicator.md)
 - Öğretilen bir nesneyi gösterecekse: [WordCard](word-card.md)
-- Tofy gösterilecekse: [TofyStage](tofy-stage.md)
+- Tofy gösterilecekse: [CharacterStage](character-stage.md)
 
 {% endcolumn %}
 {% endcolumns %}
@@ -301,7 +301,7 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `icon` (zorunlu) | `IconData` |  | İkonun kendisi: `import { ListenIcon } from '@tofygo/icons'`. Yalnızca kullandığın ikon indirilir. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'sm'` | 24, 32 ya da 48 px. 24'ten küçük ikon yoktur. |
-| `tone` | `'default' \| 'soft' \| 'primary' \| 'correct' \| 'not-yet' \| 'info' \| 'ink' \| 'inherit'` | `'default'` | `inherit` yanındaki yazının rengini alır. |
+| `tone` | `'default' \| 'soft' \| 'primary' \| 'correct' \| 'not-yet' \| 'info' \| 'reward' \| 'inherit'` | `'default'` | `inherit` yanındaki yazının rengini alır. |
 | `label` | `string` |  | İkon tek başına anlam taşıyorsa adı. Verilmezse ikon süstür ve ekran okuyucu onu atlar. |
 | `playing` | `boolean` | `false` | Sürerken ikonun kendi hareketi döner. Örnek: ses çalarken dinleme dalgası. |
 | `playKey` | `string \| number` |  | Her değiştiğinde ikonun hareketi bir kez oynar, en çok 420 ms. |
@@ -325,7 +325,7 @@ export default function Example() {
 
 Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
 
-Doğrudan okuduğu anlamsal değerler: `icon.correct` `icon.default` `icon.info` `icon.ink` `icon.not-yet` `icon.primary` `icon.soft` `size.icon.sm` `size.icon.md` `size.icon.lg`
+Doğrudan okuduğu anlamsal değerler: `icon.correct` `icon.default` `icon.info` `icon.not-yet` `icon.primary` `icon.reward` `icon.soft` `size.icon.sm` `size.icon.md` `size.icon.lg`
 
 ## Yakın bileşenler
 

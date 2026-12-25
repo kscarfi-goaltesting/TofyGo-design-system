@@ -48,7 +48,7 @@ Yavaş ağda (1,6 Mbit/sn, 150 ms gecikme) ilk kare: Lottie 0,9-1,3 sn, iskelet 
 
 ## Dosyalar nasıl küçüldü
 
-Marka dosyaları her karede her noktayı yazıyor. `packages/motion/build` aynı hareketi markanın iskelet kodundan yeniden üretir. Yalnızca gereken anahtar kareleri bırakır ve aradaki hareketi tek eğriyle anlatır.
+Marka dosyaları her karede her noktayı yazıyor. `brands/tofygo/tools/motion` aynı hareketi markanın iskelet kodundan yeniden üretir. Yalnızca gereken anahtar kareleri bırakır ve aradaki hareketi tek eğriyle anlatır.
 
 | | Marka | Bizim |
 |---|---|---|
@@ -56,7 +56,7 @@ Marka dosyaları her karede her noktayı yazıyor. `packages/motion/build` aynı
 | En büyük dosya (`jump`) | 241 KB | 53 KB |
 | En küçük dosya (`rest`) | 23 KB | 6 KB |
 
-**Çizim aynı mı?** Üretilen her dosya, markanın iskelet kodunun çizdiği kareyle piksel piksel karşılaştırılır. Kısa denetim her testte seçilmiş karelere bakar. Uzun denetim her karenin dört anına bakar: `pnpm --filter @tofygo/motion compare`.
+**Çizim aynı mı?** Üretilen her dosya, markanın iskelet kodunun çizdiği kareyle piksel piksel karşılaştırılır. Kısa denetim her testte seçilmiş karelere bakar. Uzun denetim her karenin dört anına bakar: `pnpm --filter @brand/tofygo-tools compare:motion`.
 
 24 Aralık 2026 denetimi (512 × 512 piksel, kenar yumuşatması sayılmadan):
 
@@ -72,5 +72,5 @@ Karede 262.144 piksel var. 80 pikseli aşan yalnızca iki an çıktı: `stamp` 1
 - Her hareket ayrı parçadır; istenmeden hiçbiri inmez.
 - Dosyalarda gradyan, efekt, görsel, ifade ya da kod yoktur. Yalnızca marka renkleri geçer. İkisi de testle denetlenir.
 - `#CF8B5C` yalnızca Tofy dosyalarında bulunur.
-- Marka iskeleti değişirse `packages/motion/rig` yeniden kopyalanır ve `pnpm --filter @tofygo/motion generate` çalışır.
-- Native oynatıcı `.lottie` dosyasını okur. Metro'nun bu uzantıyı tanıması için `metro.config.js` içinde `withTofyMotion` kullanılır.
+- Marka iskeleti değişirse `brands/tofygo/tools/motion/rig` yeniden kopyalanır, ardından `pnpm --filter @brand/tofygo-tools generate:motion && pnpm marka` çalışır.
+- Native oynatıcı `.lottie` dosyasını okur. Metro'nun bu uzantıyı tanıması için `metro.config.js` içinde `withCharacterMotion` kullanılır.

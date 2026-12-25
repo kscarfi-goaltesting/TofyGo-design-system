@@ -1,7 +1,7 @@
 ---
 description: "Cevap anı. Sıra değişmez: önce renk, sonra işaret ve cümle, en son Tofy. Şıklar yerinden oynamaz."
 icon: check
-tone: mint
+tone: success
 keywords:
   - "Doğru ve henüz değil"
   - "örnek ekran"
@@ -127,7 +127,7 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
   };
 
   return (
-    <SafeAreaScreen paw="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
+    <SafeAreaScreen emblem="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
       <LessonProgress value={progress.done + (flow.isFinished ? 1 : 0)} total={progress.total} onClose={onClose} />
       <Stack gap="md" grow>
         <QuestionHeader audio={talk}>{title}</QuestionHeader>
@@ -178,7 +178,7 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
   };
 
   return (
-    <SafeAreaScreen paw="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
+    <SafeAreaScreen emblem="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
       <LessonProgress value={progress.done + (flow.isFinished ? 1 : 0)} total={progress.total} onClose={onClose} />
       <Stack gap="md" grow>
         <QuestionHeader audio={talk}>{title}</QuestionHeader>

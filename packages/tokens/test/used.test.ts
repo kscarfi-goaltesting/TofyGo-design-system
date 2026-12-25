@@ -30,9 +30,9 @@ function readsNative(files: string[], [top = '', first = '', ...rest]: string[])
 test('her bileşen token’ını bir bileşen okur: değişince bir şey değişir', () => {
   const meta = JSON.parse(readFileSync(new URL('../dist/meta.json', import.meta.url), 'utf8')) as TokenMeta[];
   const web = [...sources('react/src', /\.(css|tsx?)$/), ...sources('core/src', /\.tsx?$/)].join('\n');
-  const used = new Set(web.match(/--tg-[\w-]+/g));
+  const used = new Set(web.match(/--ds-[\w-]+/g));
   const native = sources('react-native/src', /\.tsx?$/);
-  // `default` boyunu derleme bu ikisinden üretir (`com.tofygo.default-size`).
+  // `default` boyunu derleme bu ikisinden üretir (`ds.default-size`).
   const defaults = new Set(meta.filter(({ id }) => id.endsWith('.default')).flatMap(({ id }) => ['md', 'lg'].map((size) => id.replace(/default$/, size))));
   const unused = meta.filter(({ id, layer, css }) => layer === 'component' && !(css && used.has(css)) && !defaults.has(id) && !readsNative(native, id.split('.').map(camel)));
   assert.deepEqual(unused.map(({ id }) => id), [], 'hiçbir bileşen okumuyor');

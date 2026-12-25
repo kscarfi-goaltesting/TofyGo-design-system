@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { QuestionHeaderTexts, useMessages, type QuestionHeaderProps as CoreQuestionHeaderProps } from '@tofygo/core';
+import { QuestionHeaderTexts, useMessages, type QuestionHeaderProps as CoreQuestionHeaderProps } from '@ds/core';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
 import { useInk } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';

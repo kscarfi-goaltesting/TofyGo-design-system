@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Başlık', selector: '.tg-fieldset__legend', text: 'Grubun adı. Ekran okuyucu her alandan önce onu söyler.' },
-      { name: 'Açıklama', selector: '.tg-fieldset__description', text: 'İsteğe bağlı tek cümle.' },
-      { name: 'Alanlar', selector: '.tg-fieldset__fields', text: 'Aralarında 24 px boşluk vardır.' },
+      { name: 'Başlık', selector: '.ds-fieldset__legend', text: 'Grubun adı. Ekran okuyucu her alandan önce onu söyler.' },
+      { name: 'Açıklama', selector: '.ds-fieldset__description', text: 'İsteğe bağlı tek cümle.' },
+      { name: 'Alanlar', selector: '.ds-fieldset__fields', text: 'Aralarında 24 px boşluk vardır.' },
     ],
   },
   rules: [

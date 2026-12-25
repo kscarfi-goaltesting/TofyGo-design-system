@@ -1,20 +1,20 @@
-import { SuitcaseIcon, UserIcon } from '@tofygo/icons';
-import { Avatar, Button, Stack, Text } from '@tofygo/ui';
+import { SuitcaseIcon, UserIcon } from '@ds/icons';
+import { Avatar, Button, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
-const Person = ({ name, ink, shown = true }: { name: string; ink: 'passport' | 'city-park'; shown?: boolean }) => (
+const Person = ({ name, color, shown = true }: { name: string; color: 1 | 3; shown?: boolean }) => (
   <Stack direction="horizontal" gap="xs" align="center">
-    <Avatar name={name} ink={ink} decorative={shown} />
+    <Avatar name={name} color={color} decorative={shown} />
     {shown && <Text size="label">{name}</Text>}
   </Stack>
 );
 
 export default {
   'no-photo': {
-    do: <Avatar name="Ada" item={SuitcaseIcon} ink="street-light" size="lg" />,
+    do: <Avatar name="Ada" item={SuitcaseIcon} color={4} size="lg" />,
     dont: (
       <Stack gap="sm" align="start">
-        <Avatar name="Ada" item={UserIcon} ink="dusk" size="lg" />
+        <Avatar name="Ada" item={UserIcon} color={2} size="lg" />
         <Button size="sm" variant="secondary">
           Upload a photo
         </Button>
@@ -24,21 +24,21 @@ export default {
   'name-near': {
     do: (
       <Stack gap="xs">
-        <Person name="Deniz" ink="passport" />
-        <Person name="Defne" ink="city-park" />
+        <Person name="Deniz" color={1} />
+        <Person name="Defne" color={3} />
       </Stack>
     ),
     dont: (
       <Stack gap="xs">
-        <Person name="Deniz" ink="passport" shown={false} />
-        <Person name="Defne" ink="city-park" shown={false} />
+        <Person name="Deniz" color={1} shown={false} />
+        <Person name="Defne" color={3} shown={false} />
       </Stack>
     ),
   },
   'say-once': {
     do: (
       <Stack gap="xs">
-        <Person name="Deniz" ink="passport" />
+        <Person name="Deniz" color={1} />
         <Text size="helper" tone="soft">
           Heard: Deniz
         </Text>
@@ -46,7 +46,7 @@ export default {
     ),
     dont: (
       <Stack gap="xs">
-        <Person name="Deniz" ink="passport" />
+        <Person name="Deniz" color={1} />
         <Text size="helper" tone="soft">
           Heard: Deniz, image, Deniz
         </Text>

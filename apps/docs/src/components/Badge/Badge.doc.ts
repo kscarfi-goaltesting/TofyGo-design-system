@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'WithIcon',
     parts: [
-      { name: 'Zemin', selector: '.tg-badge', text: 'Yumuşak bir renk ve bir ton koyu kenar. Tek satırda uçları tam yuvarlaktır.' },
-      { name: 'İkon', selector: '.tg-icon', text: 'İsteğe bağlı. Durumu renge bakmadan da ayırt ettirir.' },
-      { name: 'Yazı', selector: '.tg-badge__label', text: 'Bir ya da iki kelime. Anlamı hep o taşır.' },
+      { name: 'Zemin', selector: '.ds-badge', text: 'Yumuşak bir renk ve bir ton koyu kenar. Tek satırda uçları tam yuvarlaktır.' },
+      { name: 'İkon', selector: '.ds-icon', text: 'İsteğe bağlı. Durumu renge bakmadan da ayırt ettirir.' },
+      { name: 'Yazı', selector: '.ds-badge__label', text: 'Bir ya da iki kelime. Anlamı hep o taşır.' },
     ],
   },
   rules: [

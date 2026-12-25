@@ -1,9 +1,9 @@
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { CommonProps, TextContent } from './shared.ts';
 
 export const badgeSizes = ['sm', 'md'] as const;
 export type BadgeSize = (typeof badgeSizes)[number];
-export const badgeTones = ['neutral', 'primary', 'secondary', 'correct', 'not-yet', 'info', 'accent', 'critical', 'inverse'] as const;
+export const badgeTones = ['neutral', 'primary', 'secondary', 'correct', 'not-yet', 'info', 'accent', 'danger', 'inverse'] as const;
 export type BadgeTone = (typeof badgeTones)[number];
 
 /** Kısa durum etiketi. Dokunulmaz. */
@@ -14,7 +14,7 @@ export interface BadgeProps extends CommonProps {
   tone?: BadgeTone | undefined;
   /** `strong` dolu zemindir; bir ekranda bir tane yeter. */
   emphasis?: 'subtle' | 'strong' | undefined;
-  /** `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. */
+  /** `@ds/icons` içinden bir ikon: `icon={ListenIcon}`. */
   icon?: IconData | undefined;
   /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: BadgeSize | undefined;

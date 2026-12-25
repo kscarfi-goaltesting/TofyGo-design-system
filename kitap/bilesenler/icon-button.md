@@ -1,7 +1,7 @@
 ---
 description: "Yalnızca ikonu görünen buton; adı ekran okuyucuya söylenir."
 icon: hand-pointer
-tone: street-light
+tone: accent
 keywords:
   - "IconButton"
   - "ikon butonu ikonlu düğme"
@@ -170,7 +170,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dokunma alanı** | Görünen boy 32 px bile olsa dokunma alanı 48 × 48 px’tir. |
 | **İş sürerken** | `loading` ikonun yerine dört parmağı koyar. Buton küçülmez, ikinci dokunuş sayılmaz. |
 | **Kapalıyken** | Klavyeyle gelinir ama basılmaz. Nedeni yakınında yazar. |
-| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. `xs` ve `critical` yalnızca yetişkin ekranındadır, çocuk ekranında geliştiriciyi uyarır. |
+| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. `xs` ve `danger` yalnızca yetişkin ekranındadır, çocuk ekranında geliştiriciyi uyarır. |
 | **Dar kap** | Boyu değişmez, dar satırda ezilmez. |
 | **Uzun metin** | Yoktur: adı görünmez, ekran okuyucu söyler. Uzun ad gerekiyorsa yazılı `Button` kullanılır. |
 | **Boş hâl** | Yoktur: ikon ve ad her zaman verilir. |
@@ -362,7 +362,7 @@ export default function Example() {
 | `icon` (zorunlu) | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | `label` (zorunlu) | `string` |  | Butonun adı. Görünmez, ekran okuyucu ve sesle kullanım için zorunludur. |
 | `onPress` | `() => void` |  | Basılınca çalışır. |
-| `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'critical'` | `'quiet'` | Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. |
+| `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'danger'` | `'quiet'` | Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `child 'lg', adult 'md'` | Yükseklik ve genişlik: 32, 40, 48, 56, 64 px. Dokunma alanı her boyda en az 48 px'tir. |
 | `round` | `boolean` |  | Köşe yerine tam yuvarlak. |
 | `selected` | `boolean` |  | Verilirse buton açılıp kapanan bir seçim olur. |
@@ -401,9 +401,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `button.accent.fill` | `#ffd966` | `fill.accent.default` |
 | `button.accent.pressed` | `#f5c94a` | `fill.accent.pressed` |
 | `button.accent.text` | `#3a2462` | `text.on-accent` |
-| `button.critical.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.critical.default` |
-| `button.critical.pressed` | açık `#241640`, koyu `#d7cbf7` | `fill.critical.pressed` |
-| `button.critical.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-critical` |
+| `button.danger.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.danger.default` |
+| `button.danger.pressed` | açık `#241640`, koyu `#d7cbf7` | `fill.danger.pressed` |
+| `button.danger.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-danger` |
 | `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
 | `button.height.default` | çocuk 56 px, yetişkin 48 px | `button.height.lg` |
 | `button.height.xs` | 32 px | `size.control.xs` |

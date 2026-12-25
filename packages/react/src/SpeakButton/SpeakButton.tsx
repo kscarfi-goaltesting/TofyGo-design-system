@@ -1,6 +1,6 @@
 import { useRef } from 'react';
-import { SpeakButtonTexts, useLoadingDelay, useMessages, type SpeakButtonProps as CoreSpeakButtonProps } from '@tofygo/core';
-import { ListenIcon, MicrophoneIcon, MicrophoneOffIcon, SpeakingIcon } from '@tofygo/icons';
+import { SpeakButtonTexts, useLoadingDelay, useMessages, type SpeakButtonProps as CoreSpeakButtonProps } from '@ds/core';
+import { ListenIcon, MicrophoneIcon, MicrophoneOffIcon, SpeakingIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
@@ -36,20 +36,20 @@ export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, s
   const inactive = disabled || phase === 'unavailable';
   const face = late ? 'wait' : listening || phase === 'processing' ? 'wave' : shut ? 'off' : phase === 'heard' ? 'heard' : 'mic';
   return (
-    <div ref={root} className={cx('tg-speak-button', className)} data-size={size} data-phase={phase} data-disabled={disabled || undefined}>
-      <span className="tg-speak-button__stage">
-        <span className="tg-speak-button__ring" />
+    <div ref={root} className={cx('ds-speak-button', className)} data-size={size} data-phase={phase} data-disabled={disabled || undefined}>
+      <span className="ds-speak-button__stage">
+        <span className="ds-speak-button__ring" />
         <button
           {...props}
           type="button"
-          className="tg-speak-button__press tg-press"
+          className="ds-speak-button__press ds-press"
           data-disabled={inactive || undefined}
           data-testid={testID}
           aria-busy={waiting || undefined}
           aria-disabled={inactive || phase === 'processing' || undefined}
         >
-          <span className="tg-hidden">{listening ? messages.stop : withWord(messages.start, text)}</span>
-          <span key={face} className="tg-speak-button__face">
+          <span className="ds-hidden">{listening ? messages.stop : withWord(messages.start, text)}</span>
+          <span key={face} className="ds-speak-button__face">
             {face === 'wait' ? (
               <Spinner size="md" delayed={false} label="" tone="inherit" />
             ) : face === 'wave' ? (
@@ -60,23 +60,23 @@ export function SpeakButton({ text, phase, onStart, onStop, level = 0, onSkip, s
           </span>
         </button>
       </span>
-      <span className="tg-speak-button__text">
-        <span role="status" className="tg-speak-button__label">
+      <span className="ds-speak-button__text">
+        <span role="status" className="ds-speak-button__label">
           {messages[phase]}
         </span>
         {/* Yeri baştan ayrılır: dinleme başlayınca altındaki hiçbir şey kaymaz. */}
         {phase !== 'unavailable' && (
-          <span className="tg-speak-button__hint" data-hidden={!(listening || phase === 'denied') || undefined}>
+          <span className="ds-speak-button__hint" data-hidden={!(listening || phase === 'denied') || undefined}>
             {phase === 'denied' ? messages.help : messages.stop}
           </span>
         )}
       </span>
       {shut && onSkip && (
-        <Button icon={ListenIcon} onPress={onSkip} className="tg-speak-button__skip">
+        <Button icon={ListenIcon} onPress={onSkip} className="ds-speak-button__skip">
           {messages.skip}
         </Button>
       )}
-      {privacyNote && <span className="tg-speak-button__note">{privacyNote}</span>}
+      {privacyNote && <span className="ds-speak-button__note">{privacyNote}</span>}
     </div>
   );
 }

@@ -1,52 +1,52 @@
-.tg-text {
+.ds-text {
   min-inline-size: 0;
   margin: 0;
-  max-inline-size: min(100%, var(--tg-measure));
+  max-inline-size: min(100%, var(--ds-measure));
   color: inherit;
   text-wrap: pretty;
   overflow-wrap: break-word;
-  font: var(--tg-type-body);
+  font: var(--ds-type-body);
 }
 
-.tg-text:where([data-size='word']) {
-  font: var(--tg-type-word);
+.ds-text:where([data-size='word']) {
+  font: var(--ds-type-word);
 }
 
-.tg-text:where([data-size='question']) {
-  font: var(--tg-type-question);
+.ds-text:where([data-size='question']) {
+  font: var(--ds-type-question);
 }
 
-.tg-text:where([data-size='label']) {
-  font: var(--tg-type-label);
+.ds-text:where([data-size='label']) {
+  font: var(--ds-type-label);
 }
 
-.tg-text:where([data-size='helper']) {
-  font: var(--tg-type-helper);
+.ds-text:where([data-size='helper']) {
+  font: var(--ds-type-helper);
 }
 
-.tg-text:where([data-size='body'][data-strong]) {
-  font: var(--tg-type-body-strong);
+.ds-text:where([data-size='body'][data-strong]) {
+  font: var(--ds-type-body-strong);
 }
 
-.tg-text:where([data-size='helper'][data-strong]) {
-  font: var(--tg-type-helper-strong);
+.ds-text:where([data-size='helper'][data-strong]) {
+  font: var(--ds-type-helper-strong);
 }
 
-.tg-text:where([data-tone='soft']) {
-  color: var(--tg-text-soft);
+.ds-text:where([data-tone='soft']) {
+  color: var(--ds-text-soft);
 }
 
-.tg-text:where([data-align='center']) {
+.ds-text:where([data-align='center']) {
   margin-inline: auto;
   text-align: center;
 }
 
-.tg-text:where([data-align='end']) {
+.ds-text:where([data-align='end']) {
   margin-inline-start: auto;
   text-align: end;
 }
 
-.tg-text:where([data-clamp]) {
+.ds-text:where([data-clamp]) {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
@@ -54,6 +54,6 @@
 }
 
 /* Cümle içindeki parça: çevresinin boyunu ve satır uzunluğunu bozmaz. */
-.tg-text:where(span) {
+.ds-text:where(span) {
   max-inline-size: none;
 }

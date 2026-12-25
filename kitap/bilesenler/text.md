@@ -1,7 +1,7 @@
 ---
 description: "Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Text"
   - "yazı metin paragraf gövde"

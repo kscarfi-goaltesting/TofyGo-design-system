@@ -3,11 +3,11 @@ import { StyleSheet, Text, View, type LayoutRectangle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, LinearTransition, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { ProcessFramesTexts, useFrameOrder, useMessages, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps, type ProcessFramesSize } from '@tofygo/core';
-import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon } from '@tofygo/icons';
-import type { Tokens } from '@tofygo/tokens/native';
+import { ProcessFramesTexts, useFrameOrder, useMessages, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps, type ProcessFramesSize } from '@ds/core';
+import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon } from '@ds/icons';
+import type { Tokens } from '@ds/tokens/native';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { useEffects, useTokens } from '../AppProvider/context.ts';
 import { announce, useAnnounce } from '../internal/announce.ts';
 import { ContainerScope, useContainer, useUpTo } from '../internal/container.tsx';
 import { Lit } from '../internal/lit.tsx';
@@ -239,7 +239,7 @@ function Order({ label, frames, answer, onOrder, checked, size, strip, column }:
                           !strip && styles.beside,
                           { transform: [{ scale: isHeld ? 1 / t.scale.page : 1 }] },
                           // Sıra tamamlanınca kareler soldan sağa birer kez basar: süreç oynamış gibi.
-                          game.isDone ? animate([pat(t), t.motion.place, { delay: t.delay.toe * index }]) : transition(isHeld ? t.motion.lift : t.motion.place, 'transform'),
+                          game.isDone ? animate([pat(t), t.motion.place, { delay: t.delay.segment * index }]) : transition(isHeld ? t.motion.lift : t.motion.place, 'transform'),
                         ]}
                       >
                         <StateLayer {...faceState(t, isHeld ? 'selected' : status)} radius={token.radius} />

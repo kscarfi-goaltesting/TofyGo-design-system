@@ -1,7 +1,7 @@
 ---
 description: "Boşluklar 8’in katıdır. Kontrolün kendi içinde 4, 12 ve 20 de olur."
 icon: ruler
-tone: lilac
+tone: calm
 keywords:
   - "spacing"
   - "breakpoint"

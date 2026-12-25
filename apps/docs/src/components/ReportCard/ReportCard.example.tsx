@@ -1,4 +1,4 @@
-import { Button, ReportBars, ReportCard } from '@tofygo/ui';
+import { Button, ReportBars, ReportCard } from '@ds/ui';
 
 const minutes = [
   { id: 'reading', label: 'Reading', value: 25, valueLabel: '25 min' },

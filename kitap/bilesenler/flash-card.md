@@ -1,7 +1,7 @@
 ---
 description: "Dokununca dönen büyük kelime kartı: önünde çizim ve kelime, arkasında anlamı ya da örnek cümlesi."
 icon: gamepad
-tone: mint
+tone: success
 keywords:
   - "FlashCard"
   - "dönen kart ezber kartı"
@@ -426,7 +426,7 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `text` (zorunlu) | `string` |  | Ön yüzdeki kelime. |
 | `back` (zorunlu) | `string` |  | Arka yüz: anlam ya da örnek cümle. |
-| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | TofyGo’nun kelime çizimi. |
+| `word` | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
 | `source` | `ImageSource` |  | Kendi görseliniz. |
 | `backLang` | `'en' \| 'tr'` | `'en'` | Arka yüz Türkçeyse `tr`. |
 | `audio` | `AudioSource` |  | Kelimenin sesi. Verilirse kartta dinle butonu çıkar. |
@@ -460,11 +460,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `audio-button.size.md` | 56 px | `size.control.lg` |
-| `flash-card.back.fill` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.lilac.surface` |
-| `flash-card.back.paw` | açık `#d7cbf7`, koyu `#3a2462` | `tone.lilac.paw` |
+| `flash-card.back.emblem` | açık `#d7cbf7`, koyu `#3a2462` | `tone.calm.emblem` |
+| `flash-card.back.fill` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
 | `flash-card.back-type` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
-| `flash-card.front.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.sun.surface` |
-| `flash-card.front.paw` | açık `#ffe292`, koyu `#3a2462` | `tone.sun.paw` |
+| `flash-card.front.emblem` | açık `#ffe292`, koyu `#3a2462` | `tone.notice.emblem` |
+| `flash-card.front.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.notice.surface` |
 | `flash-card.gap` | 16 px | `space.sm` |
 | `flash-card.height` | 400 px |  |
 | `flash-card.max-width` | 400 px |  |

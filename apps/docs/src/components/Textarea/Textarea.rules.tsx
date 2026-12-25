@@ -1,4 +1,4 @@
-import { Textarea, TextField } from '@tofygo/ui';
+import { Textarea, TextField } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

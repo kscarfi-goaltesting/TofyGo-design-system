@@ -1,5 +1,5 @@
 import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
-import type { CreateAudio } from '@tofygo/react-native';
+import type { CreateAudio } from '@ds/react-native';
 
 // Telefon sessizdeyken de kelime duyulur: çocuk dinlemek için kendisi bastı.
 void setAudioModeAsync({ playsInSilentMode: true });

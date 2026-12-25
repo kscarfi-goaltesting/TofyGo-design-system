@@ -1,11 +1,11 @@
 import { use, useState } from 'react';
 import { Linking, StyleSheet, Text as NativeText, View, type TextStyle } from 'react-native';
-import { LinkTexts, useMessages, warnOnce, type LinkProps as CoreLinkProps } from '@tofygo/core';
-import { ExternalLinkIcon } from '@tofygo/icons';
-import type { Tokens } from '@tofygo/tokens/native';
+import { LinkTexts, useMessages, warnOnce, type LinkProps as CoreLinkProps } from '@ds/core';
+import { ExternalLinkIcon } from '@ds/icons';
+import type { Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { Text } from '../Text/Text.tsx';
-import { TokensContext, useEffects, useTofy, useTokens } from '../TofyProvider/context.ts';
+import { TokensContext, useEffects, useApp, useTokens } from '../AppProvider/context.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { useSunkenBy } from '../internal/font-line.ts';
 import { InkContext, InTextContext } from '../internal/ink.ts';
@@ -31,7 +31,7 @@ export function Link({ children, href, onPress, external = isOutside(href), stan
   const t = useTokens();
   const messages = useMessages(LinkTexts);
   const effects = useEffects();
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const fitItem = useFitItem();
   const [pressed, setPressed] = useState(false);
   // Yazının dışında duran bağlantı boyunu ve rengini kimseden alamaz: istenmese de tek başına duran hâliyle çizilir.

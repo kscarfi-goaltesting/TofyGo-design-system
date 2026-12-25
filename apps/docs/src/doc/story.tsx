@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from 'react';
 import { composeStory } from '@storybook/react-vite';
-import { TofyProvider } from '@tofygo/react';
+import { AppProvider } from '@ds/react';
 import { kebab } from '../kebab.ts';
 import { useDocGlobals, type DocGlobals } from './scope.tsx';
 
@@ -84,11 +84,11 @@ export interface LiveProps {
 export function Live({ theme, audience, bleed, center, bare, children }: LiveProps) {
   const globals = useDocGlobals();
   return (
-    <TofyProvider theme={theme ?? globals.theme} audience={audience ?? globals.audience} contrast={globals.contrast} motion={globals.motion} locale={globals.locale}>
+    <AppProvider theme={theme ?? globals.theme} audience={audience ?? globals.audience} contrast={globals.contrast} motion={globals.motion} locale={globals.locale}>
       <div className="doc-live" data-bleed={bleed || undefined} data-center={center || undefined} data-bare={bare || undefined} lang={globals.locale}>
         {children}
       </div>
-    </TofyProvider>
+    </AppProvider>
   );
 }
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, FeedbackBar, Stack } from '@tofygo/ui';
+import { Button, FeedbackBar, Stack } from '@ds/ui';
 
 export default function Example() {
   const [answered, setAnswered] = useState(false);

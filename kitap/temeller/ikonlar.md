@@ -1,7 +1,7 @@
 ---
 description: "Dolu, yuvarlak, tek renk. Uzaktan bakınca bile tanınır."
 icon: icons
-tone: mint
+tone: success
 keywords:
   - "solar"
   - "icon"

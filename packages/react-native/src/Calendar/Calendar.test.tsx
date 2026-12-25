@@ -1,6 +1,6 @@
 import { Dimensions, StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { today } from '@tofygo/core';
+import { today } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { Calendar, type CalendarProps } from './Calendar.tsx';
 

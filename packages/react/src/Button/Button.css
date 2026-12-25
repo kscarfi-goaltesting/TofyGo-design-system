@@ -1,5 +1,5 @@
 /* Basış ve basılı ton `internal/press.css` içindedir. */
-.tg-button {
+.ds-button {
   display: inline-grid;
   grid-template-areas: 'content';
   place-items: center;
@@ -18,140 +18,140 @@
   text-align: center;
   text-decoration: none;
   overflow-wrap: break-word;
-  --_height: var(--tg-button-height-default);
-  --_radius: var(--tg-button-radius-default);
-  --_padding: var(--tg-button-padding-default);
-  --_padding-block: var(--tg-button-padding-block-default);
-  --_type: var(--tg-button-type-default);
+  --_height: var(--ds-button-height-default);
+  --_radius: var(--ds-button-radius-default);
+  --_padding: var(--ds-button-padding-default);
+  --_padding-block: var(--ds-button-padding-block-default);
+  --_type: var(--ds-button-type-default);
   --_line: 0px;
   --_border: transparent;
-  --_fill: var(--tg-button-primary-fill);
-  --_pressed: var(--tg-button-primary-pressed);
-  --_text: var(--tg-button-primary-text);
+  --_fill: var(--ds-button-primary-fill);
+  --_pressed: var(--ds-button-primary-pressed);
+  --_text: var(--ds-button-primary-text);
 }
 
-.tg-button__content,
-.tg-button__loading {
+.ds-button__content,
+.ds-button__loading {
   display: inline-flex;
   grid-area: content;
-  gap: var(--tg-button-gap);
+  gap: var(--ds-button-gap);
   align-items: center;
   justify-content: center;
   min-inline-size: max(0px, var(--_height) - 2 * var(--_padding));
   max-inline-size: 100%;
-  transition: opacity var(--tg-motion-fade);
+  transition: opacity var(--ds-motion-fade);
 }
 
-.tg-button__label {
+.ds-button__label {
   min-inline-size: 0;
   text-wrap: balance;
 }
 
-.tg-button__loading {
+.ds-button__loading {
   opacity: 0;
 }
 
-.tg-button__spinner {
+.ds-button__spinner {
   flex: none;
-  inline-size: var(--tg-spinner-size-sm);
+  inline-size: var(--ds-spinner-size-sm);
 }
 
-.tg-button:where([data-variant='secondary']) {
-  --_fill: var(--tg-button-secondary-fill);
-  --_pressed: var(--tg-button-secondary-pressed);
-  --_text: var(--tg-button-secondary-text);
+.ds-button:where([data-variant='secondary']) {
+  --_fill: var(--ds-button-secondary-fill);
+  --_pressed: var(--ds-button-secondary-pressed);
+  --_text: var(--ds-button-secondary-text);
 }
 
-.tg-button:where([data-variant='quiet']) {
-  --_line: var(--tg-line-width-control);
-  --_border: var(--tg-button-quiet-border);
+.ds-button:where([data-variant='quiet']) {
+  --_line: var(--ds-line-width-control);
+  --_border: var(--ds-button-quiet-border);
   --_fill: transparent;
-  --_pressed: var(--tg-button-quiet-pressed);
-  --_text: var(--tg-button-quiet-text);
+  --_pressed: var(--ds-button-quiet-pressed);
+  --_text: var(--ds-button-quiet-text);
 }
 
-.tg-button:where([data-variant='accent']) {
-  --_fill: var(--tg-button-accent-fill);
-  --_pressed: var(--tg-button-accent-pressed);
-  --_text: var(--tg-button-accent-text);
+.ds-button:where([data-variant='accent']) {
+  --_fill: var(--ds-button-accent-fill);
+  --_pressed: var(--ds-button-accent-pressed);
+  --_text: var(--ds-button-accent-text);
 }
 
-.tg-button:where([data-variant='critical']) {
-  --_fill: var(--tg-button-critical-fill);
-  --_pressed: var(--tg-button-critical-pressed);
-  --_text: var(--tg-button-critical-text);
+.ds-button:where([data-variant='danger']) {
+  --_fill: var(--ds-button-danger-fill);
+  --_pressed: var(--ds-button-danger-pressed);
+  --_text: var(--ds-button-danger-text);
 }
 
-.tg-button:where([data-size='xs']) {
-  --_height: var(--tg-button-height-xs);
-  --_radius: var(--tg-button-radius-xs);
-  --_padding: var(--tg-button-padding-xs);
-  --_padding-block: var(--tg-button-padding-block-xs);
-  --_type: var(--tg-button-type-xs);
+.ds-button:where([data-size='xs']) {
+  --_height: var(--ds-button-height-xs);
+  --_radius: var(--ds-button-radius-xs);
+  --_padding: var(--ds-button-padding-xs);
+  --_padding-block: var(--ds-button-padding-block-xs);
+  --_type: var(--ds-button-type-xs);
 }
 
-.tg-button:where([data-size='sm']) {
-  --_height: var(--tg-button-height-sm);
-  --_radius: var(--tg-button-radius-sm);
-  --_padding: var(--tg-button-padding-sm);
-  --_padding-block: var(--tg-button-padding-block-sm);
-  --_type: var(--tg-button-type-sm);
+.ds-button:where([data-size='sm']) {
+  --_height: var(--ds-button-height-sm);
+  --_radius: var(--ds-button-radius-sm);
+  --_padding: var(--ds-button-padding-sm);
+  --_padding-block: var(--ds-button-padding-block-sm);
+  --_type: var(--ds-button-type-sm);
 }
 
-.tg-button:where([data-size='md']) {
-  --_height: var(--tg-button-height-md);
-  --_radius: var(--tg-button-radius-md);
-  --_padding: var(--tg-button-padding-md);
-  --_padding-block: var(--tg-button-padding-block-md);
-  --_type: var(--tg-button-type-md);
+.ds-button:where([data-size='md']) {
+  --_height: var(--ds-button-height-md);
+  --_radius: var(--ds-button-radius-md);
+  --_padding: var(--ds-button-padding-md);
+  --_padding-block: var(--ds-button-padding-block-md);
+  --_type: var(--ds-button-type-md);
 }
 
-.tg-button:where([data-size='lg']) {
-  --_height: var(--tg-button-height-lg);
-  --_radius: var(--tg-button-radius-lg);
-  --_padding: var(--tg-button-padding-lg);
-  --_padding-block: var(--tg-button-padding-block-lg);
-  --_type: var(--tg-button-type-lg);
+.ds-button:where([data-size='lg']) {
+  --_height: var(--ds-button-height-lg);
+  --_radius: var(--ds-button-radius-lg);
+  --_padding: var(--ds-button-padding-lg);
+  --_padding-block: var(--ds-button-padding-block-lg);
+  --_type: var(--ds-button-type-lg);
 }
 
-.tg-button:where([data-size='xl']) {
-  --_height: var(--tg-button-height-xl);
-  --_radius: var(--tg-button-radius-xl);
-  --_padding: var(--tg-button-padding-xl);
-  --_padding-block: var(--tg-button-padding-block-xl);
-  --_type: var(--tg-button-type-xl);
+.ds-button:where([data-size='xl']) {
+  --_height: var(--ds-button-height-xl);
+  --_radius: var(--ds-button-radius-xl);
+  --_padding: var(--ds-button-padding-xl);
+  --_padding-block: var(--ds-button-padding-block-xl);
+  --_type: var(--ds-button-type-xl);
 }
 
-.tg-button:where([data-full-width]) {
+.ds-button:where([data-full-width]) {
   display: grid;
   inline-size: 100%;
 }
 
 /* Sürerken yazı yerinde kalır, genişlik değişmez. */
-.tg-button:where([data-loading]) {
+.ds-button:where([data-loading]) {
   cursor: progress;
 }
 
-.tg-button:where([data-loading]) .tg-button__content {
+.ds-button:where([data-loading]) .ds-button__content {
   opacity: 0;
 }
 
-.tg-button:where([data-loading]) .tg-button__loading {
+.ds-button:where([data-loading]) .ds-button__loading {
   opacity: 1;
 }
 
-.tg-button:where([data-disabled]) {
+.ds-button:where([data-disabled]) {
   --_line: 0px;
-  --_fill: var(--tg-button-disabled-fill);
-  --_text: var(--tg-button-disabled-text);
+  --_fill: var(--ds-button-disabled-fill);
+  --_text: var(--ds-button-disabled-text);
 }
 
 @media (forced-colors: active) {
-  .tg-button {
-    border: var(--tg-line-width-control) solid ButtonText;
+  .ds-button {
+    border: var(--ds-line-width-control) solid ButtonText;
   }
 
-  .tg-button:where([data-disabled]) {
+  .ds-button:where([data-disabled]) {
     border-color: GrayText;
     color: GrayText;
   }

@@ -1,7 +1,7 @@
 ---
 description: "Tek harflik taş: dokununca kelimedeki yerine gider, geride yuvası kalır."
 icon: gamepad
-tone: mint
+tone: success
 keywords:
   - "LetterTile"
   - "harf taşı"

@@ -1,7 +1,7 @@
 ---
 description: "Bütün kararlar tek yerde. Bir değer değişir, iki platform birlikte değişir."
 icon: sliders
-tone: lilac
+tone: calm
 keywords:
   - "variable"
   - "değişken"
@@ -79,7 +79,7 @@ Dört eksen birbirinden bağımsızdır. En yakın ayar geçerlidir.
 
 {% code title="React ve React Native" %}
 ```tsx
-<TofyProvider theme="dark" audience="adult" contrast="high" motion="reduce">
+<AppProvider theme="dark" audience="adult" contrast="high" motion="reduce">
 ```
 {% endcode %}
 
@@ -96,7 +96,7 @@ Dört eksen birbirinden bağımsızdır. En yakın ayar geçerlidir.
 
 ### Kaynağı değiştirin
 
-Değerler `packages/tokens/tokens` klasöründedir. Biçimi DTCG 2025.10, bütün araçların ortak dilidir.
+Ham renk, yazı, köşe ve eğri `brands/tofygo/tokens`, rol ve bileşen değerleri `packages/tokens/tokens` klasöründedir. Biçimleri DTCG 2025.10, bütün araçların ortak dilidir.
 
 {% endstep %}
 
@@ -104,7 +104,7 @@ Değerler `packages/tokens/tokens` klasöründedir. Biçimi DTCG 2025.10, bütü
 
 ### Üretin
 
-`pnpm tokens` CSS, TypeScript, React Native ve Figma dosyalarını, bir de bileşenlerin bekleme sürelerini birlikte yazar.
+`pnpm marka` CSS, TypeScript, React Native ve Figma dosyalarını, bir de bileşenlerin bekleme sürelerini birlikte yazar.
 
 {% endstep %}
 
@@ -112,7 +112,7 @@ Değerler `packages/tokens/tokens` klasöründedir. Biçimi DTCG 2025.10, bütü
 
 ### Sonucu okuyun
 
-Bir kontrast sınırın altına düşerse komut durur ve hangi çift olduğunu söyler.
+Bir kontrast sınırın altına düşerse komut durur. Hangi çiftin, hangi ham rengin düştüğünü ve geçen en yakın tonu söyler.
 
 {% endstep %}
 {% endstepper %}
@@ -132,13 +132,13 @@ Bir bileşene özgü ölçü kendi dosyasında durur, ortak ölçüyü izlemez. 
 
 {% code title="Üç komut" %}
 ```bash
-pnpm --filter @tofygo/tokens color passport.500 #8350DA
-pnpm tokens
+pnpm marka:renk tofygo brand.500=#8350DA
+pnpm marka tofygo
 pnpm verify --only taze,token
 ```
 {% endcode %}
 
-İlk komut rengi yazar. Aynı değeri `packages/tokens/tokens/brand-source.json` dosyasına da yazın: derleme ikisini karşılaştırır. Kontrast düşerse `pnpm tokens` durur ve çifti söyler.
+İlk komut rengi yazar. Aynı değeri `brands/tofygo/tokens/source.json` dosyasına da yazın: derleme ikisini karşılaştırır. Kontrast düşerse ikinci komut durur; hangi çiftin, hangi ham rengin düştüğünü söyler ve geçen en yakın tonu önerir.
 
 {% hint style="warning" %}
 Tek bir ekran için elle değer yazılmaz. Gerekiyorsa yeni bir token açılır; böylece sonra gelen de onu bulur.

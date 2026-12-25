@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { cities, cityNames, logoNames, lockupNames, neighbourNames, sceneNames, wordNames } from '@tofygo/art';
-import { DownloadIcon } from '@tofygo/icons';
-import { Icon } from '@tofygo/react';
+import { cities, cityNames, logoNames, lockupNames, neighbourNames, sceneNames, wordNames } from '@ds/art';
+import { DownloadIcon } from '@ds/icons';
+import { Icon } from '@ds/react';
 import { CopyTile, List, PageRules } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
@@ -48,7 +48,7 @@ export function ArtworkPage() {
   return (
     <Page
       hero={
-        <Hero tone="coral" group="Temeller" title="Çizimler">
+        <Hero tone="play" group="Temeller" title="Çizimler">
           <p>Sekiz şehir, yirmi dört kelime, sekiz komşu. Hepsi aynı elden.</p>
         </Hero>
       }
@@ -94,8 +94,8 @@ export function ArtworkPage() {
       </Section>
       <Section id="kod" title="Kod" lead="Hiçbir çizim ilk yüklemeye girmez. İstenen çizim ayrı parça olarak iner.">
         <div className="doc-pair">
-          <Snippet title="React" text={`import { loadStamp, svgToUrl } from '@tofygo/art';\n\nconst url = svgToUrl(await loadStamp('istanbul'));`} />
-          <Snippet title="React Native" text={`import { stampSources } from '@tofygo/art/native';\n\n<Image source={stampSources.istanbul} />`} />
+          <Snippet title="React" text={`import { loadStamp, svgToUrl } from '@ds/art';\n\nconst url = svgToUrl(await loadStamp('istanbul'));`} />
+          <Snippet title="React Native" text={`import { stampSources } from '@ds/art/native';\n\n<Image source={stampSources.istanbul} />`} />
         </div>
       </Section>
       <Section id="kurallar" title="Kurallar">
@@ -111,7 +111,7 @@ export function ArtworkPage() {
           ]}
         />
         <List
-          items={['Çizim yeniden çizilmez, rengi ve oranı değişmez.', 'Konturlu, gölgeli ya da gradyanlı çizim eklenmez.', 'Yeni çizim marka kitinden gelir, sonra `packages/art` içine alınır.', 'Şehirler ülkeye göre ayrılmaz, sayısı yazılmaz.'].map((text) => plainCode(text))}
+          items={['Çizim yeniden çizilmez, rengi ve oranı değişmez.', 'Konturlu, gölgeli ya da gradyanlı çizim eklenmez.', 'Yeni çizim marka kitinden gelir, `brands/tofygo/pictures` klasörüne konur.', 'Şehirler ülkeye göre ayrılmaz, sayısı yazılmaz.'].map((text) => plainCode(text))}
         />
       </Section>
     </Page>

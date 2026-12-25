@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { ToastQueue, ToastShowOptions } from '../logic/toast-queue.ts';
 import type { CommonProps, MessageTone } from './shared.ts';
 
@@ -10,7 +10,7 @@ export interface ToastContent {
   /** İkinci cümle: ne yapılacağı. */
   description?: string | undefined;
   /** Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. */
-  tone?: Exclude<MessageTone, 'critical'> | 'neutral' | undefined;
+  tone?: Exclude<MessageTone, 'danger'> | 'neutral' | undefined;
   /** Verilmezse tonun kendi ikonu kullanılır. */
   icon?: IconData | undefined;
   /** Haberin içindeki iş. Aynı iş ekranda da bulunur. */
@@ -31,9 +31,9 @@ export interface ToastActions {
   dismiss: (id?: string) => void;
 }
 
-/** Haberlerin çizildiği yer. Uygulamanın kökünde, TofyProvider'ın içinde bir kez durur. */
+/** Haberlerin çizildiği yer. Uygulamanın kökünde, AppProvider'ın içinde bir kez durur. */
 export interface ToastProviderProps {
-  /** Uygulamanın tamamı. Kökte bir kez, `TofyProvider` içinde durur. */
+  /** Uygulamanın tamamı. Kökte bir kez, `AppProvider` içinde durur. */
   children: ReactNode;
   /** React dışından da haber göstermek için: `const toasts = createToastQueue<ToastContent>()`. */
   queue?: ToastQueue<ToastContent> | undefined;

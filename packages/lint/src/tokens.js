@@ -6,10 +6,10 @@ import { nearest } from './nearest.js';
 /** @typedef {{ id: string, type: string, layer: 'ref' | 'semantic' | 'component', css?: string, js: string, value: string | Record<string, string>, description?: string }} Token */
 
 /** @type {Token[]} */
-export const tokens = JSON.parse(readFileSync(createRequire(import.meta.url).resolve('@tofygo/tokens/meta.json'), 'utf8'));
+export const tokens = JSON.parse(readFileSync(createRequire(import.meta.url).resolve('@ds/tokens/meta.json'), 'utf8'));
 
 /** Bileşenlerin okuduğu, token olmayan değişkenler. Uygulama bunlara değer verebilir. */
-const settings = ['--tg-screen-height', '--tg-inset'];
+const settings = ['--ds-screen-height', '--ds-inset'];
 const variables = new Set([...tokens.flatMap((token) => (token.css ? [token.css] : [])), ...settings]);
 const ids = new Set(tokens.map((token) => token.id));
 
@@ -18,22 +18,22 @@ const nativePath = (/** @type {string} */ js) => `t.${js}`.replace(/\.(\d\w*)/g,
 const suggest = (/** @type {string[]} */ names) => (names.length ? ` Closest: ${names.join(', ')}.` : '');
 
 /**
- * Metindeki bilinmeyen token adları: `var(--tg-…)` ve derleme sırasında okunan `tg(…)`.
+ * Metindeki bilinmeyen token adları: `var(--ds-…)` ve derleme sırasında okunan `token(…)`.
  * @param {string} text
  * @returns {{ index: number, match: string, message: string }[]}
  */
 export function unknownTokens(text) {
   const found = [];
-  for (const { 0: match, index } of text.matchAll(/--tg-[\w-]*/g)) {
+  for (const { 0: match, index } of text.matchAll(/--ds-[\w-]*/g)) {
     if (variables.has(match)) continue;
-    // `--tg-type-${size}`: ad derlenirken bilinmez, başı doğruysa yeter.
+    // `--ds-type-${size}`: ad derlenirken bilinmez, başı doğruysa yeter.
     if (match.endsWith('-') && [...variables].some((name) => name.startsWith(match))) continue;
-    const message = match.startsWith('--tg-ref-')
-      ? `"${match}" is a raw token and is not in the CSS. Use a semantic token instead, such as var(--tg-text-default) or var(--tg-space-md).`
-      : `"${match}" is not a TofyGo token.${suggest(nearest(match, variables))}`;
+    const message = match.startsWith('--ds-ref-')
+      ? `"${match}" is a raw token and is not in the CSS. Use a semantic token instead, such as var(--ds-text-default) or var(--ds-space-md).`
+      : `"${match}" is not a design token.${suggest(nearest(match, variables))}`;
     found.push({ index, match, message });
   }
-  for (const { 0: match, 1: id, index } of text.matchAll(/(?<![\w-])tg\(([\w.-]+)\)/g)) if (!ids.has(id)) found.push({ index, match, message: `"${id}" is not a TofyGo token.${suggest(nearest(id, ids))}` });
+  for (const { 0: match, 1: id, index } of text.matchAll(/(?<![\w-])token\(([\w.-]+)\)/g)) if (!ids.has(id)) found.push({ index, match, message: `"${id}" is not a design token.${suggest(nearest(id, ids))}` });
   return found;
 }
 
@@ -62,7 +62,7 @@ const cssNames = /** @type {Record<string, string>} */ ({ white: '#ffffff' });
 export function tokenFor(property, value, kind, css = false) {
   const both = (/** @type {Token | undefined} */ token) => `var(${token?.css})${css ? '' : ` on web, ${nativePath(token?.js ?? '')} in React Native`}`;
   const named = (/** @type {string} */ id) => both(tokens.find((token) => token.id === id));
-  if (kind === 'font' || /^(?:font$|font-?size|line-?height)/i.test(property)) return `Use a whole type token, as ${css ? '"font: var(--tg-type-body)"' : 'font: var(--tg-type-body) on web, t.type.body in React Native'}, or the Text and Heading components.`;
+  if (kind === 'font' || /^(?:font$|font-?size|line-?height)/i.test(property)) return `Use a whole type token, as ${css ? '"font: var(--ds-type-body)"' : 'font: var(--ds-type-body) on web, t.type.body in React Native'}, or the Text and Heading components.`;
   if (kind === 'easing') return `Use a motion token, which carries its own curve: ${named('motion.open')}.`;
   const prefixes = (families.find(([pattern]) => pattern.test(property))?.[1] ?? (kind === 'color' ? 'fill.|surface.|text.' : 'space.|size.')).split('|');
   const lower = value.toLowerCase();

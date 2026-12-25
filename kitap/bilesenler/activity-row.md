@@ -1,7 +1,7 @@
 ---
 description: "Yapılmış tek bir işin satırı: ne, ne zaman ve sonucu kelimeyle."
 icon: chart-simple
-tone: sun
+tone: notice
 keywords:
   - "ActivityRow"
   - "etkinlik satırı geçmiş"

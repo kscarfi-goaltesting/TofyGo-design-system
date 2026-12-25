@@ -30,7 +30,7 @@ const setUp = async (props: Partial<Parameters<typeof VideoPlayer>[0]> = {}) => 
       Object.defineProperty(track, 'activeCues', { configurable: true, value: lines.map((line) => new VTTCue(0, 1, line)) });
       track.dispatchEvent(new Event('cuechange'));
     });
-  const controls = view.container.querySelector<HTMLElement>('.tg-video-player__controls')!;
+  const controls = view.container.querySelector<HTMLElement>('.ds-video-player__controls')!;
   return { ...view, video, say, start, cue, controls };
 };
 
@@ -74,7 +74,7 @@ describe('VideoPlayer', () => {
     await start();
     await cue(0, 'This is <i>Istanbul</i>.');
     await expect.element(getByText('This is Istanbul.')).toBeVisible();
-    expect(container.querySelector('.tg-heading')!.classList.contains('tg-hidden')).toBe(true);
+    expect(container.querySelector('.ds-heading')!.classList.contains('ds-hidden')).toBe(true);
     await getByRole('button', { name: 'Captions: English' }).click();
     await cue(1, 'Burası İstanbul.');
     await expect.element(getByText('Burası İstanbul.')).toHaveAttribute('lang', 'tr');
@@ -82,7 +82,7 @@ describe('VideoPlayer', () => {
     await getByRole('button', { name: 'Captions: Türkçe' }).click();
     await expect.element(getByRole('button', { name: 'Captions: Off' })).toBeVisible();
     expect([...video.textTracks].map(({ mode }) => mode)).toEqual(['disabled', 'disabled']);
-    expect(container.querySelector('.tg-heading')!.classList.contains('tg-hidden')).toBe(false);
+    expect(container.querySelector('.ds-heading')!.classList.contains('ds-hidden')).toBe(false);
   });
 
   it('oynarken kontroller çekilir; dokununca döner, durunca kalır', async () => {
@@ -92,7 +92,7 @@ describe('VideoPlayer', () => {
     expect(controls.dataset.hidden).toBeUndefined();
     await act(() => vi.advanceTimersByTime(3000));
     expect(controls.dataset.hidden).toBe('true');
-    await act(() => container.querySelector('.tg-video-player')!.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
+    await act(() => container.querySelector('.ds-video-player')!.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
     expect(controls.dataset.hidden).toBeUndefined();
     await getByRole('button', { name: 'Pause' }).click();
     await act(() => vi.advanceTimersByTime(9000));
@@ -132,14 +132,14 @@ describe('VideoPlayer', () => {
     const { container, getByRole, start } = await setUp();
     await start();
     await getByRole('button', { name: 'Full screen' }).click();
-    expect(ask.mock.contexts[0]).toBe(container.querySelector('.tg-video-player'));
+    expect(ask.mock.contexts[0]).toBe(container.querySelector('.ds-video-player'));
   });
 
   it('video gelmezse söyler ve yeniden denenir', async () => {
     const { container, getByRole, say } = await setUp();
     await getByRole('button', { name: 'Play' }).click();
     await say('error');
-    expect(container.querySelector('.tg-video-player__words p')!.textContent).toBe('No video right now. Try again.');
+    expect(container.querySelector('.ds-video-player__words p')!.textContent).toBe('No video right now. Try again.');
     await getByRole('button', { name: 'Play' }).click();
     expect(play).toHaveBeenCalledTimes(2);
   });

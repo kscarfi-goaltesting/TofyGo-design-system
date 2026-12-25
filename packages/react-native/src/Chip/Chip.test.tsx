@@ -1,6 +1,6 @@
 import { userEvent } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
-import { StarIcon } from '@tofygo/icons';
+import { StarIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { Chip } from './Chip.tsx';
 

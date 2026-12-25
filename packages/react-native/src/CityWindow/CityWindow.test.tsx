@@ -1,5 +1,5 @@
 import { act, fireEvent } from '@testing-library/react-native';
-import { getTokens } from '@tofygo/tokens/native';
+import { getTokens } from '@ds/tokens/native';
 import { processColor } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { CityWindow } from './CityWindow.tsx';
@@ -17,7 +17,7 @@ async function show(width: number, enter: () => void, options?: Parameters<typeo
 describe('CityWindow', () => {
   afterEach(() => jest.useRealTimers());
 
-  it('dokununca 3000 ms içinde parmağın içine girilir', async () => {
+  it('dokununca 3000 ms içinde parçanın içine girilir', async () => {
     jest.useFakeTimers();
     const enter = jest.fn();
     const { button } = await show(600, enter);
@@ -36,7 +36,7 @@ describe('CityWindow', () => {
     expect(enter).toHaveBeenCalledTimes(1);
   });
 
-  it('dar yerde düz pati kalır, şehrin adı yazar', async () => {
+  it('dar yerde düz amblem kalır, şehrin adı yazar', async () => {
     const { getAllByText } = await show(340, () => {});
     expect(getAllByText('London', { includeHiddenElements: true }).length).toBeGreaterThan(0);
   });
@@ -48,7 +48,7 @@ describe('CityWindow', () => {
     expect(JSON.stringify(toJSON())).toBe(before);
   });
 
-  it('dar yerde dört parmak dört ayrı tondadır', async () => {
+  it('dar yerde dört parça dört ayrı tondadır', async () => {
     const { toJSON } = await show(340, () => {});
     const { day } = getTokens().cityWindow;
     const drawn = JSON.stringify(toJSON());
@@ -56,7 +56,7 @@ describe('CityWindow', () => {
     for (const tone of Object.values(day)) expect(drawn).toContain(`"payload":${processColor(tone) as number}`);
   });
 
-  it('yastığa sığmayan ad patinin altına iner', async () => {
+  it('gövdeye sığmayan ad amblemin altına iner', async () => {
     const { getAllByText } = await show(340, () => {});
     const names = () => getAllByText('London', { includeHiddenElements: true });
     const before = names().length;

@@ -1,7 +1,7 @@
 ---
 description: "iOS ve Android’de listeyi aşağı çekerek ya da butona basarak yenileme."
 icon: hand-pointer
-tone: street-light
+tone: accent
 keywords:
   - "PullToRefresh"
   - "aşağı çek yenile yenileme"

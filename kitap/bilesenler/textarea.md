@@ -1,7 +1,7 @@
 ---
 description: "Birkaç cümlelik yazı alır ve yazı geldikçe uzar."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "Textarea"
   - "çok satırlı yazı alanı not mesaj"

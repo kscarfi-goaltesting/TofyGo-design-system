@@ -1,5 +1,5 @@
 {
-  "name": "@tofygo/mobile",
+  "name": "@ds/mobile",
   "version": "0.0.0",
   "private": true,
   "description": "Native bileşenleri telefonda gösteren uygulama: Storybook ve görüntü turu. Mağazaya çıkmaz.",
@@ -17,9 +17,9 @@
   "dependencies": {
     "@gorhom/bottom-sheet": "catalog:",
     "@storybook/react-native": "catalog:",
-    "@tofygo/art": "workspace:*",
-    "@tofygo/motion": "workspace:*",
-    "@tofygo/react-native": "workspace:*",
+    "@ds/art": "workspace:*",
+    "@ds/motion": "workspace:*",
+    "@ds/react-native": "workspace:*",
     "expo": "catalog:",
     "expo-audio": "catalog:",
     "expo-font": "catalog:",

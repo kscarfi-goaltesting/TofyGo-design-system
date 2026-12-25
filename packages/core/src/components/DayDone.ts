@@ -8,7 +8,7 @@ export interface DayDoneProps extends CommonProps {
   title?: string | undefined;
   /** Başlığın altındaki cümle. */
   description?: string | undefined;
-  /** Verilmezse "Bye, Tofy". */
+  /** Verilmezse "Bye, karakter". */
   actionLabel?: string | undefined;
   /** Çocuk kapatınca çalışır. */
   onClose: () => void;

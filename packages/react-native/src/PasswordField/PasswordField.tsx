@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { PasswordFieldTexts, useControllableState, useMessages, type PasswordFieldProps as CorePasswordFieldProps } from '@tofygo/core';
-import { CheckCircleIcon, EyeIcon, EyeOffIcon } from '@tofygo/icons';
-import { useTokens } from '../TofyProvider/context.ts';
+import { PasswordFieldTexts, useControllableState, useMessages, type PasswordFieldProps as CorePasswordFieldProps } from '@ds/core';
+import { CheckCircleIcon, EyeIcon, EyeOffIcon } from '@ds/icons';
+import { useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useWideItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';

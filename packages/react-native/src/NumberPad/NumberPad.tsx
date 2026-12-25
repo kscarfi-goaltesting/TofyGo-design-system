@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
-import { NumberPadTexts, realLimit, useControllableState, useMessages, type NumberPadProps as CoreNumberPadProps, type NumberPadSize } from '@tofygo/core';
-import { BackspaceIcon, CheckIcon } from '@tofygo/icons';
+import { NumberPadTexts, realLimit, useControllableState, useMessages, type NumberPadProps as CoreNumberPadProps, type NumberPadSize } from '@ds/core';
+import { BackspaceIcon, CheckIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';

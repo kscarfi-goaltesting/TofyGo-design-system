@@ -2,16 +2,16 @@
   overflow: clip;
   inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
   block-size: 20px; /* token-dışı: örneğin ölçüsü */
-  border-radius: var(--tg-radius-full);
-  background-color: var(--tg-fill-progress-empty);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-fill-progress-empty);
 }
 
 .bar__fill {
   block-size: 100%;
   border-radius: inherit;
-  background-color: var(--tg-fill-progress-full);
+  background-color: var(--ds-fill-progress-full);
 
   /* Genişlik değil konum canlanır: sayfa yeniden dizilmez. */
   transform: translateX(calc((var(--ratio) - 1) * 100%));
-  transition: transform var(--tg-motion-progress);
+  transition: transform var(--ds-motion-progress);
 }

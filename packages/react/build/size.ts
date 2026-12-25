@@ -5,7 +5,7 @@ import { build, type Plugin } from 'esbuild';
 
 /**
  * Paketin boyu, uygulamanın göreceği hâliyle: derlenmiş dosyalar esbuild ile küçültülür, gzip 9 ile sıkıştırılır.
- * React, ekrana gelince yüklenen parçalar (Tofy, çizimler) ve öbür dillerin ek font dosyaları sayılmaz.
+ * React, ekrana gelince yüklenen parçalar (karakter, çizimler) ve öbür dillerin ek font dosyaları sayılmaz.
  * Bütçe aşılırsa betik düşer.
  */
 const packages = resolve(dirname(new URL(import.meta.url).pathname), '../..');
@@ -16,11 +16,11 @@ const gzip = (bytes: Uint8Array | string) => gzipSync(bytes, { level: 9 }).lengt
 type Target = string | { [condition: string]: Target };
 const pick = (target: Target): string => typeof target === 'string' ? target : pick((target.default ?? target.import) as Target);
 
-/** `@tofygo/…` adını, paket kurulunca çözüleceği dosyaya götürür: `publishConfig.exports`. */
+/** `@ds/…` adını, paket kurulunca çözüleceği dosyaya götürür: `publishConfig.exports`. */
 const published: Plugin = {
   name: 'yayin',
   setup(api) {
-    api.onResolve({ filter: /^@tofygo\// }, ({ path }) => {
+    api.onResolve({ filter: /^@ds\// }, ({ path }) => {
       const [, name = '', ...rest] = path.split('/');
       const dir = join(packages, name === 'ui' ? 'react' : name);
       const json = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as { exports: Record<string, Target>; publishConfig?: { exports?: Record<string, Target> } };
@@ -59,20 +59,20 @@ const names = matrix.components.filter(({ web }) => web).map(({ name }) => name 
 const components: Record<string, number> = {};
 for (let at = 0; at < names.length; at += 8) {
   await Promise.all(names.slice(at, at + 8).map(async (name) => {
-    components[name === 'ToastProvider' ? 'Toast' : name] = await measure(`export { ${name} } from '@tofygo/react'`);
+    components[name === 'ToastProvider' ? 'Toast' : name] = await measure(`export { ${name} } from '@ds/react'`);
   }));
 }
 const tokens = readFileSync(join(packages, 'tokens/dist/tokens.css'), 'utf8');
 const styles = readFileSync(join(packages, 'react/dist/styles.css'), 'utf8');
-const fonts = [...readFileSync(join(packages, 'art/assets/font/fonts.css'), 'utf8').matchAll(/url\(['"]?\.?\/?([^'")]+\.woff2)/g)].filter(([, file]) => !file?.endsWith('-ext.woff2')).map(([, file]) => readFileSync(join(packages, 'art/assets/font', file ?? '')).length);
+const fonts = [...readFileSync(join(packages, 'art/generated/assets/font/fonts.css'), 'utf8').matchAll(/url\(['"]?\.?\/?([^'")]+\.woff2)/g)].filter(([, file]) => !file?.endsWith('-ext.woff2')).map(([, file]) => readFileSync(join(packages, 'art/generated/assets/font', file ?? '')).length);
 
 /** Sınırlar: docs/decisions/0004 ve docs/BRIEF.md, KB. */
 const totals = [
   { id: 'button', what: 'Yalnızca Button', bytes: components.Button ?? Infinity, limit: 6 },
-  { id: 'icon', what: 'Tek ikon', bytes: await measure(`export { ListenIcon } from '@tofygo/icons'`), limit: 1 },
-  { id: 'question', what: 'Soru ekranının tamamı', bytes: await measure(`import { TofyProvider } from '@tofygo/react'; import { Question } from './apps/docs/src/screens/Question/Question.tsx'; export { TofyProvider, Question }`), limit: 55 },
-  { id: 'library', what: 'Kütüphanenin tamamı', bytes: await measure(`export * from '@tofygo/react'`), limit: 190 },
-  { id: 'player', what: 'Tofy\'nin oynatıcısı, Tofy ekrana gelince', bytes: await measure(`export { default } from './packages/react/dist/vendor/lottie-web/build/player/lottie_light.js'`), limit: 50 },
+  { id: 'icon', what: 'Tek ikon', bytes: await measure(`export { ListenIcon } from '@ds/icons'`), limit: 1 },
+  { id: 'question', what: 'Soru ekranının tamamı', bytes: await measure(`import { AppProvider } from '@ds/react'; import { Question } from './apps/docs/src/screens/Question/Question.tsx'; export { AppProvider, Question }`), limit: 55 },
+  { id: 'library', what: 'Kütüphanenin tamamı', bytes: await measure(`export * from '@ds/react'`), limit: 190 },
+  { id: 'player', what: 'Karakterin oynatıcısı, karakter ekrana gelince', bytes: await measure(`export { default } from './packages/react/dist/vendor/lottie-web/build/player/lottie_light.js'`), limit: 50 },
   { id: 'tokens', what: 'Token CSS dosyası', bytes: gzip(tokens), limit: 15 },
   { id: 'styles', what: 'Bütün bileşenlerin stilleri, tokenlar dahil', bytes: gzip(styles), limit: 50 },
   { id: 'fonts', what: 'Fontlar: İngilizce ve Türkçe için inen üç dosya', bytes: fonts.reduce((sum, size) => sum + size, 0), limit: 55 },

@@ -1,9 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { ChipTexts, useControllableState, useMessages, type ChipProps as CoreChipProps } from '@tofygo/core';
-import { CheckIcon, CloseIcon } from '@tofygo/icons';
+import { ChipTexts, useControllableState, useMessages, type ChipProps as CoreChipProps } from '@ds/core';
+import { CheckIcon, CloseIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';

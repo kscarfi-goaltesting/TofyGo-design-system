@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { CommonProps } from './shared.ts';
 
 export interface SwipeAction {
@@ -7,12 +7,12 @@ export interface SwipeAction {
   id: string;
   /** Butonun yazısı. */
   label: string;
-  /** `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. */
+  /** `@ds/icons` içinden bir ikon: `icon={ListenIcon}`. */
   icon: IconData;
   /** Butona basılınca çalışır. Kaydırmak tek başına iş yapmaz. */
   onPress: () => void;
-  /** `critical` silme içindir. */
-  tone?: 'default' | 'critical' | undefined;
+  /** `danger` silme içindir. */
+  tone?: 'default' | 'danger' | undefined;
 }
 
 /** Yalnızca native. Satırı kaydırınca çıkan işler. Aynı işler satırdaki menü butonunda da bulunur. @adult */

@@ -13,11 +13,11 @@ export default {
     story: 'Default',
     width: 440,
     parts: [
-      { name: 'Ay adı', selector: '.tg-calendar__title', text: 'Gösterilen ay ve yıl.' },
-      { name: 'Oklar', selector: '.tg-calendar__head .tg-icon-button', text: 'Önceki ve sonraki ay. Sınıra gelince kapanır.' },
-      { name: 'Hafta günü', selector: '.tg-calendar__weekday', text: 'Her sütunun başında durur. Hafta pazartesi başlar.' },
-      { name: 'Seçili gün', selector: '.tg-calendar__day[data-selected]', text: 'Dolu Passport yastık.' },
-      { name: 'Bugün', selector: '.tg-calendar__today', text: 'İnce bir çerçevesi ve sayının altında bir noktası vardır.' },
+      { name: 'Ay adı', selector: '.ds-calendar__title', text: 'Gösterilen ay ve yıl.' },
+      { name: 'Oklar', selector: '.ds-calendar__head .ds-icon-button', text: 'Önceki ve sonraki ay. Sınıra gelince kapanır.' },
+      { name: 'Hafta günü', selector: '.ds-calendar__weekday', text: 'Her sütunun başında durur. Hafta pazartesi başlar.' },
+      { name: 'Seçili gün', selector: '.ds-calendar__day[data-selected]', text: 'Dolu Passport yastık.' },
+      { name: 'Bugün', selector: '.ds-calendar__today', text: 'İnce bir çerçevesi ve sayının altında bir noktası vardır.' },
     ],
   },
   rules: [

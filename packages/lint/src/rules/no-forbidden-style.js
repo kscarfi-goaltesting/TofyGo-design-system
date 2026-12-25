@@ -1,3 +1,4 @@
+import { language } from '../brand.js';
 import { forbiddenStyle, hasReason } from '../values.js';
 import { inCounterExample, inStyle, leaves, meta, nameOf, numberOf, textOf } from './shared.js';
 
@@ -30,11 +31,11 @@ export default {
         }
       },
       ImportDeclaration(/** @type {any} */ node) {
-        if (packages.test(node.source.value)) say(node, `"${node.source.value}" draws an effect TofyGo does not use. Use one flat surface color: <Surface tone="lilac"> or a surface.* token.`);
+        if (packages.test(node.source.value)) say(node, `"${node.source.value}" draws an effect ${language.name} does not use. Use one flat surface color: <Surface tone="calm"> or a surface.* token.`);
       },
       JSXOpeningElement(/** @type {any} */ node) {
         const name = nameOf(node.name);
-        if (elements.test(name)) say(node, `<${name}> is not allowed: no gradients, shadows or blur. Use one flat surface color: <Surface tone="lilac"> or a surface.* token.`);
+        if (elements.test(name)) say(node, `<${name}> is not allowed: no gradients, shadows or blur. Use one flat surface color: <Surface tone="calm"> or a surface.* token.`);
       },
       JSXAttribute(/** @type {any} */ node) {
         if (!/^class(?:Name)?$/.test(nameOf(node.name))) return;

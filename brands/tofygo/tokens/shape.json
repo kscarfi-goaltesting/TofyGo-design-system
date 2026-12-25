@@ -1,0 +1,68 @@
+{
+  "ref": {
+    "radius": {
+      "$type": "dimension",
+      "$description": "Markanın köşe ölçeği, keskinden yumuşağa on basamak. Basamak bir ölçü değil sıradır: başka bir marka hepsini 0 yapabilir.",
+      "1": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "2": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "3": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "4": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "5": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "6": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "7": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "8": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "9": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "10": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

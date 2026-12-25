@@ -1,18 +1,18 @@
 import { McpServer } from '@modelcontextprotocol/server';
-import type { Finding } from '@tofygo/lint/check';
-import { nearest } from '@tofygo/lint/nearest';
-import { checkCopy } from '@tofygo/lint/words';
+import type { Finding } from '@ds/lint/check';
+import { nearest } from '@ds/lint/nearest';
+import { checkCopy } from '@ds/lint/words';
 import { z } from 'zod';
 import { platformNames, readData, type Data } from './data.ts';
 import { componentLine, componentPage, iconLine, motionLine, nativePath, recipePage, screenPage, sections, tokenLine, valueText } from './render.ts';
 import { find, type Entry } from './search.ts';
 
-const instructions = `TofyGo is a free English app for children aged 8 and up. This server answers from its design system.
+const instructions = ({ name, about }: Data['brand']) => `${name} is ${about}. This server answers from its design system.
 Before writing a screen: get_guide("setup"), then list_screens for a similar screen, then get_component for each part.
 Never write a raw color, size, duration or shadow; ask find_token. After writing, run check_code and fix every error.
 Component details are written in Turkish; names, props, tokens and on-screen copy are English.`;
 
-const platform = z.enum(['web', 'native']).optional().describe('web = @tofygo/react, native = @tofygo/react-native. Leave out for both.');
+const platform = z.enum(['web', 'native']).optional().describe('web = @ds/react, native = @ds/react-native. Leave out for both.');
 const audience = z.enum(['child', 'parent', 'teacher', 'adult']).default('child').describe('Who reads the screen. Children have the strictest rules.');
 const reply = (text: string) => ({ content: [{ type: 'text' as const, text }] });
 const fail = (text: string) => ({ ...reply(text), isError: true });
@@ -27,13 +27,13 @@ const unknown = (what: string, asked: string, names: string[], next: string) => 
 const same = (a: string, b: string) => a.toLowerCase().replace(/[^a-z\d]/g, '') === b.toLowerCase().replace(/[^a-z\d]/g, '');
 
 /** Aramanın baktığı her şey, tek liste. */
-const everything = ({ components, hooks, tokens, icons, motions, recipes, guides, screens }: Data): Entry<string>[] => [
+const everything = ({ brand, components, hooks, tokens, icons, motions, recipes, guides, screens }: Data): Entry<string>[] => [
   ...components.map((component) => ({ item: `Component ${componentLine(component)}`, name: component.name, words: `${component.words} ${component.text} ${component.summary}`, text: component.when.join(' '), first: true })),
   ...hooks.map(({ name, text, signature }) => ({ item: `Hook ${signature}: ${text}`, name, words: text })),
   ...screens.map(({ name, summary }) => ({ item: `Screen ${name}: ${summary} (get_screen)`, name, words: `screen example page ${summary}` })),
   ...guides.map(({ topic, title, words, body }) => ({ item: `Guide ${topic}: ${title} (get_guide)`, name: topic, words: `${title} ${words}`, text: body })),
   ...recipes.map(({ id, title, text, words }) => ({ item: `Motion recipe ${id}: ${title}. ${text} (get_motion)`, name: id, words: `animation motion ${title} ${words}`, text })),
-  ...motions.map(({ name, alt, use }) => ({ item: `Tofy motion ${name}: ${alt} (get_motion)`, name, words: `tofy bear animation ${alt}`, text: use })),
+  ...motions.map(({ name, alt, use }) => ({ item: `Character motion ${name}: ${alt} (get_motion)`, name, words: `character mascot ${brand.character ?? ''} animation ${alt}`, text: use })),
   ...tokens.filter(({ layer }) => layer === 'semantic').map((token) => ({ item: `Token ${tokenLine(token)}`, name: token.id, words: token.text ?? '' })),
   ...icons.map((icon) => ({ item: `Icon ${icon.exportName} (find_icon)`, name: icon.name, words: icon.words })),
 ];
@@ -46,15 +46,15 @@ const report = (findings: Finding[]) => {
 
 /** Sunucuyu kurar. Veri verilmezse paketin içindeki dosya okunur. */
 export function createServer(data: Data = readData()): McpServer {
-  const server = new McpServer({ name: 'tofygo', version: '1.0.0' }, { instructions });
-  const { components, tokens, icons, motions, recipes, guides, screens } = data;
+  const server = new McpServer({ name: data.brand.id, version: '1.0.0' }, { instructions: instructions(data.brand) });
+  const { brand, components, tokens, icons, motions, recipes, guides, screens } = data;
   const all = everything(data);
   const annotations = { readOnlyHint: true, openWorldHint: false };
 
   server.registerTool(
     'search',
     {
-      description: 'Search the whole TofyGo design system: components, hooks, tokens, icons, motions, guides and example screens. Start here when you do not know the name. English and Turkish both work.',
+      description: 'Search the whole design system: components, hooks, tokens, icons, motions, guides and example screens. Start here when you do not know the name. English and Turkish both work.',
       inputSchema: z.object({ query: z.string().describe('What you need, for example "play a word" or "card corner".'), limit: z.number().int().min(1).max(30).default(10) }),
       annotations,
     },
@@ -68,7 +68,7 @@ export function createServer(data: Data = readData()): McpServer {
   server.registerTool(
     'list_components',
     {
-      description: 'List TofyGo components with one sentence each, by group. Filter by group, platform or audience.',
+      description: 'List the components with one sentence each, by group. Filter by group, platform or audience.',
       inputSchema: z.object({ group: z.string().optional().describe(`One of: ${groups.join(', ')}.`), platform, audience: z.enum(['child', 'adult']).optional() }),
       annotations,
     },
@@ -86,7 +86,7 @@ export function createServer(data: Data = readData()): McpServer {
   server.registerTool(
     'get_component',
     {
-      description: 'Everything about one TofyGo component: when to use it and when not, props for both platforms, rules, behavior, accessibility, example copy, a working example and its tokens. Ask for some sections to keep the answer short.',
+      description: 'Everything about one component: when to use it and when not, props for both platforms, rules, behavior, accessibility, example copy, a working example and its tokens. Ask for some sections to keep the answer short.',
       inputSchema: z.object({ name: z.string().describe('For example "Button" or "answer-group".'), platform, sections: z.array(z.enum(sections)).optional().describe('Leave out for all sections.') }),
       annotations,
     },
@@ -105,13 +105,13 @@ export function createServer(data: Data = readData()): McpServer {
   server.registerTool(
     'find_token',
     {
-      description: 'Find a design token by name, by purpose or by raw value (for example "#8350DA" or "16px"). Returns the CSS variable, the React Native path and the value in every mode. Component tokens are included only when you name the component or the token.',
+      description: 'Find a design token by name, by purpose or by raw value (for example "#1F6FEB" or "16px"). Returns the CSS variable, the React Native path and the value in every mode. Component tokens are included only when you name the component or the token.',
       inputSchema: z.object({ query: z.string(), limit: z.number().int().min(1).max(40).default(8) }),
       annotations,
     },
     ({ query, limit }) => {
       const asked = query.trim();
-      if (/shadow|elevation|gradient|blur/i.test(asked)) return fail(`TofyGo has no shadow, gradient or blur. Tell height with surface color:\n${lines(tokens.filter(({ id }) => ['surface.default', 'surface.raised', 'surface.overlay'].includes(id)).map(tokenLine))}`);
+      if (/shadow|elevation|gradient|blur/i.test(asked)) return fail(`${brand.name} has no shadow, gradient or blur. Tell height with surface color:\n${lines(tokens.filter(({ id }) => ['surface.default', 'surface.raised', 'surface.overlay'].includes(id)).map(tokenLine))}`);
       const exact = tokens.filter((token) => [token.id, token.css, token.js, `var(${token.css})`, nativePath(token)].includes(asked));
       if (exact.length) return reply(lines(exact.map(tokenLine)));
       const raw = asked.toLowerCase().replace(/^(-?[\d.]+)(px|ms)$/, '$1 $2');
@@ -119,7 +119,7 @@ export function createServer(data: Data = readData()): McpServer {
         const equal = tokens.filter((token) => token.layer === 'semantic' && valueText(token).split(/[, ]*(?:light|dark|light-high|dark-high|child|adult) |, /).some((value) => value === raw || value.startsWith(`${raw} `)));
         return equal.length ? reply(lines(equal.slice(0, limit).map(tokenLine))) : fail(`No token has the value ${asked}. Do not write it raw: search by purpose, for example "card background" or "gap between fields".`);
       }
-      if (/^(--tg-|t\.|var\()/.test(asked)) return unknown('token', asked, tokens.flatMap(({ css, js }) => (asked.startsWith('t.') ? [`t.${js}`] : css ? [css] : [])), 'Or search by purpose, for example "card background".');
+      if (/^(--ds-|t\.|var\()/.test(asked)) return unknown('token', asked, tokens.flatMap(({ css, js }) => (asked.startsWith('t.') ? [`t.${js}`] : css ? [css] : [])), 'Or search by purpose, for example "card background".');
       const family = tokens.filter((token) => token.id.startsWith(`${asked}.`) || token.css?.startsWith(`${asked}-`));
       const named = components.some((component) => same(component.name, asked.split(/[ .]/)[0]!));
       const entries = tokens.filter(({ layer }) => named || layer === 'semantic').map((token) => ({ item: token, name: token.id, words: `${token.words ?? ''} ${token.text ?? ''}` }));
@@ -133,7 +133,7 @@ export function createServer(data: Data = readData()): McpServer {
   server.registerTool(
     'find_icon',
     {
-      description: 'Find a TofyGo icon by name or meaning. Returns the import line for web and React Native, its category, whether children may see it, and its motion.',
+      description: 'Find an icon by name or meaning. Returns the import line for web and React Native, its category, whether children may see it, and its motion.',
       inputSchema: z.object({ query: z.string().describe('For example "listen", "home" or "trash".'), limit: z.number().int().min(1).max(30).default(6) }),
       annotations,
     },
@@ -146,14 +146,14 @@ export function createServer(data: Data = readData()): McpServer {
   server.registerTool(
     'get_motion',
     {
-      description: 'Tofy motions (played by TofyStage) and motion recipes with working code. Without a name it lists both.',
-      inputSchema: z.object({ name: z.string().optional().describe('A Tofy motion such as "hello", or a recipe id from the list.'), platform }),
+      description: `${brand.character ? 'Character motions (played by CharacterStage) and motion' : 'Motion'} recipes with working code. Without a name it lists everything.`,
+      inputSchema: z.object({ name: z.string().optional().describe('A character motion such as "hello", or a recipe id from the list.'), platform }),
       annotations,
     },
     ({ name, platform: on }) => {
-      if (!name) return reply(`## Tofy motions: <TofyStage motion="${motions[0]!.name}" />\n${lines(motions.map(motionLine))}\n\n## Recipes\n${lines(recipes.map(({ id, title, text }) => `${id}: ${title}. ${text}`))}`);
+      if (!name) return reply(`${motions.length ? `## Motions of ${brand.character}: <CharacterStage motion="${motions[0]!.name}" />\n${lines(motions.map(motionLine))}\n\n` : ''}## Recipes\n${lines(recipes.map(({ id, title, text }) => `${id}: ${title}. ${text}`))}`);
       const motion = motions.find((each) => same(each.name, name));
-      if (motion) return reply(`${motionLine(motion)}\n\nShow it with <TofyStage motion="${motion.name}" />. One Tofy and one motion on a screen at a time.`);
+      if (motion) return reply(`${motionLine(motion)}\n\nShow it with <CharacterStage motion="${motion.name}" />. One character and one motion on a screen at a time.`);
       const recipe = recipes.find((each) => same(each.id, name) || same(each.title, name)) ?? find(recipes.map((each) => ({ item: each, name: each.id, words: `${each.title} ${each.words}` })), name, 1)[0];
       return recipe ? reply(recipePage(recipe, on)) : unknown('motion', name, [...motions.map((each) => each.name), ...recipes.map(({ id }) => id)], 'Call get_motion without a name to see all.');
     },
@@ -162,7 +162,7 @@ export function createServer(data: Data = readData()): McpServer {
   server.registerTool(
     'get_guide',
     {
-      description: `The rules of TofyGo by topic. Topics: ${guides.map(({ topic }) => topic).join(', ')}.`,
+      description: `The rules of ${brand.name} by topic. Topics: ${guides.map(({ topic }) => topic).join(', ')}.`,
       inputSchema: z.object({ topic: z.string().optional().describe('Leave out to see the topics.') }),
       annotations,
     },
@@ -175,7 +175,7 @@ export function createServer(data: Data = readData()): McpServer {
 
   server.registerTool(
     'list_screens',
-    { description: 'List the example screens: complete, working screens built only from TofyGo components. Copy the closest one before writing your own.', inputSchema: z.object({}), annotations },
+    { description: 'List the example screens: complete, working screens built only from these components. Copy the closest one before writing your own.', inputSchema: z.object({}), annotations },
     () => reply(screens.length ? lines(screens.map(({ name, summary, components: used }) => `${name}: ${summary} Uses ${used.join(', ')}.`)) : 'There are no example screens yet. Use the example in get_component.'),
   );
 
@@ -191,13 +191,13 @@ export function createServer(data: Data = readData()): McpServer {
   server.registerTool(
     'check_code',
     {
-      description: 'Check TSX, TS, JS or CSS against the TofyGo rules: raw values, unknown tokens, shadows and gradients, motion, forbidden copy, deep imports, two primary buttons, bare HTML. Each finding says how to fix it. Run it on every file you write.',
+      description: 'Check TSX, TS, JS or CSS against the rules of the system: raw values, unknown tokens, shadows and gradients, motion, forbidden copy, deep imports, two primary buttons, bare HTML. Each finding says how to fix it. Run it on every file you write.',
       inputSchema: z.object({ code: z.string(), filename: z.string().default('Screen.tsx').describe('The extension chooses the rules: .tsx or .css.'), audience }),
       annotations,
     },
     async ({ code, filename, audience: reader }) => {
       // ESLint ve Stylelint yalnızca burada gerekir: açılışı yavaşlatmasınlar.
-      const { checkCode } = await import('@tofygo/lint/check');
+      const { checkCode } = await import('@ds/lint/check');
       return reply(report(await checkCode(code, { filename, audience: reader })));
     },
   );
@@ -205,7 +205,7 @@ export function createServer(data: Data = readData()): McpServer {
   server.registerTool(
     'check_copy',
     {
-      description: 'Check on-screen text against the TofyGo writing rules: words children never read, spelling of the name, long dash, exclamation marks, emoji and sentence length.',
+      description: 'Check on-screen text against the writing rules: words children never read, spelling of the name, long dash, exclamation marks, emoji and sentence length.',
       inputSchema: z.object({ text: z.string(), audience }),
       annotations,
     },

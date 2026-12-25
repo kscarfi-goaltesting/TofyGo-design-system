@@ -2,108 +2,108 @@
  * Açılan listelerin satırı: menü, Select, Combobox, TagInput önerileri.
  * Satırlar aralıksız dizilir: dokunma alanı komşuya taşamaz, bu yüzden satırın kendisi en az 48 px'tir.
  */
-.tg-options {
+.ds-options {
   display: flex;
   flex-direction: column;
   outline: none;
 }
 
-.tg-options__group {
+.ds-options__group {
   display: flex;
   flex-direction: column;
 }
 
-.tg-options__group + .tg-options__group {
-  margin-block-start: var(--tg-option-group-gap);
-  padding-block-start: var(--tg-option-group-gap);
-  border-block-start: var(--tg-line-width-divider) solid var(--tg-option-line);
+.ds-options__group + .ds-options__group {
+  margin-block-start: var(--ds-option-group-gap);
+  padding-block-start: var(--ds-option-group-gap);
+  border-block-start: var(--ds-line-width-divider) solid var(--ds-option-line);
 }
 
-.tg-options__heading {
-  padding: var(--tg-option-padding-block) var(--tg-option-padding-md);
-  color: var(--tg-option-text-soft);
-  font: var(--tg-option-heading);
+.ds-options__heading {
+  padding: var(--ds-option-padding-block) var(--ds-option-padding-md);
+  color: var(--ds-option-text-soft);
+  font: var(--ds-option-heading);
 }
 
-.tg-option {
+.ds-option {
   display: flex;
   gap: var(--_gap);
   align-items: center;
   min-inline-size: 0;
-  min-block-size: max(var(--_height), var(--tg-size-touch));
-  padding: var(--tg-option-padding-block) var(--_padding);
+  min-block-size: max(var(--_height), var(--ds-size-touch));
+  padding: var(--ds-option-padding-block) var(--_padding);
   border-radius: var(--_radius);
-  color: var(--tg-option-text-default);
+  color: var(--ds-option-text-default);
   font: var(--_type);
   text-align: start;
   text-decoration: none;
   transform: none;
-  --_height: var(--tg-option-height-md);
-  --_padding: var(--tg-option-padding-md);
-  --_gap: var(--tg-option-gap-md);
-  --_type: var(--tg-option-type-md);
-  --_strong: var(--tg-option-strong-md);
-  --_icon: var(--tg-option-icon-default);
-  --_radius: var(--tg-option-radius);
-  --_pressed: var(--tg-option-pressed);
+  --_height: var(--ds-option-height-md);
+  --_padding: var(--ds-option-padding-md);
+  --_gap: var(--ds-option-gap-md);
+  --_type: var(--ds-option-type-md);
+  --_strong: var(--ds-option-strong-md);
+  --_icon: var(--ds-option-icon-default);
+  --_radius: var(--ds-option-radius);
+  --_pressed: var(--ds-option-pressed);
 }
 
-.tg-option:where([data-size='sm']) {
-  --_height: var(--tg-option-height-sm);
-  --_padding: var(--tg-option-padding-sm);
-  --_gap: var(--tg-option-gap-sm);
-  --_type: var(--tg-option-type-sm);
-  --_strong: var(--tg-option-strong-sm);
+.ds-option:where([data-size='sm']) {
+  --_height: var(--ds-option-height-sm);
+  --_padding: var(--ds-option-padding-sm);
+  --_gap: var(--ds-option-gap-sm);
+  --_type: var(--ds-option-type-sm);
+  --_strong: var(--ds-option-strong-sm);
 }
 
-.tg-option:where([data-size='lg']) {
-  --_height: var(--tg-option-height-lg);
-  --_padding: var(--tg-option-padding-lg);
-  --_gap: var(--tg-option-gap-lg);
-  --_type: var(--tg-option-type-lg);
-  --_strong: var(--tg-option-strong-lg);
+.ds-option:where([data-size='lg']) {
+  --_height: var(--ds-option-height-lg);
+  --_padding: var(--ds-option-padding-lg);
+  --_gap: var(--ds-option-gap-lg);
+  --_type: var(--ds-option-type-lg);
+  --_strong: var(--ds-option-strong-lg);
 }
 
-.tg-option:where([data-tone='critical']) {
+.ds-option:where([data-tone='danger']) {
   --_type: var(--_strong);
-  --_icon: var(--tg-option-icon-critical);
+  --_icon: var(--ds-option-icon-danger);
 }
 
-.tg-option:where([data-disabled]) {
-  color: var(--tg-option-text-disabled);
-  --_icon: var(--tg-option-icon-disabled);
+.ds-option:where([data-disabled]) {
+  color: var(--ds-option-text-disabled);
+  --_icon: var(--ds-option-icon-disabled);
 }
 
 /* Klavyeyle gezilen satır. Halka satırın içindedir: komşusunun üstüne binmez. Combobox'ta odak alanda kalır, satırı `data-` söyler. */
-.tg-option:focus-visible,
-.tg-option:where([data-focus-visible]) {
-  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
-  outline-offset: calc(-1 * var(--tg-line-width-focus));
+.ds-option:focus-visible,
+.ds-option:where([data-focus-visible]) {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: calc(-1 * var(--ds-line-width-focus));
 }
 
-.tg-option:where([data-focus-visible])::before {
-  opacity: var(--tg-opacity-hover);
+.ds-option:where([data-focus-visible])::before {
+  opacity: var(--ds-opacity-hover);
 }
 
-.tg-option__icon {
+.ds-option__icon {
   display: grid;
   flex: none;
-  min-inline-size: var(--tg-size-icon-sm);
+  min-inline-size: var(--ds-size-icon-sm);
   color: var(--_icon);
 }
 
-.tg-option__text {
+.ds-option__text {
   display: grid;
   flex: 1 1 0%;
   min-inline-size: 0;
   overflow-wrap: break-word;
 }
 
-.tg-option__description {
-  color: var(--tg-option-text-soft);
-  font: var(--tg-option-description);
+.ds-option__description {
+  color: var(--ds-option-text-soft);
+  font: var(--ds-option-description);
 }
 
-.tg-option:where([data-disabled]) .tg-option__description {
+.ds-option:where([data-disabled]) .ds-option__description {
   color: inherit;
 }

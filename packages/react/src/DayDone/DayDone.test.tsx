@@ -1,3 +1,4 @@
+import { enMessages } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -16,10 +17,10 @@ describe('DayDone', () => {
     await expectNoAxeProblems(screen.container);
   });
 
-  it('buton hareketi beklemez: Tofy oynarken de kapatır', async () => {
+  it('buton hareketi beklemez: karakter oynarken de kapatır', async () => {
     const onClose = vi.fn();
     const screen = await render(<DayDone onClose={onClose} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Bye, Tofy' }));
+    await userEvent.click(screen.getByRole('button', { name: enMessages.DayDone.action }));
     expect(onClose).toHaveBeenCalledOnce();
   });
 

@@ -1,9 +1,9 @@
 import type { Ref, RefObject } from 'react';
 import { Platform, StyleSheet, Text, View, type AccessibilityProps, type HostInstance, type Role, type StyleProp, type ViewStyle } from 'react-native';
-import { menuGroups, type MenuAction, type MenuEntry, type MenuSize } from '@tofygo/core';
-import { CheckIcon } from '@tofygo/icons';
+import { menuGroups, type MenuAction, type MenuEntry, type MenuSize } from '@ds/core';
+import { CheckIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { InkContext } from './ink.ts';
 import { Mark } from './Mark.tsx';
 import { AnchoredLayer } from './overlay.tsx';
@@ -43,7 +43,7 @@ export function MenuLayer({ button, label, items, size, open, onOpenChange, alig
           <View key={group.id} role="group" aria-label={group.heading} style={index > 0 && { marginTop: t.option.groupGap, paddingTop: t.option.groupGap, borderTopWidth: t.lineWidth.divider, borderTopColor: t.option.line }}>
             {group.heading && <Text style={[t.option.heading, { color: t.option.text.soft, paddingHorizontal: t.option.padding[size], paddingVertical: t.option.paddingBlock }]}>{group.heading}</Text>}
             {group.items.map((item) => {
-              const critical = item.tone === 'critical';
+              const danger = item.tone === 'danger';
               const state: AccessibilityProps = group.isChoice ? { 'aria-checked': item.selected === true } : {};
               return (
                 <PressBox
@@ -62,13 +62,13 @@ export function MenuLayer({ button, label, items, size, open, onOpenChange, alig
                   {hasIcons && (
                     <View style={{ width: t.size.icon.sm }}>
                       {item.icon && (
-                        <InkContext value={item.disabled ? t.option.icon.disabled : critical ? t.option.icon.critical : t.option.icon.default}>
+                        <InkContext value={item.disabled ? t.option.icon.disabled : danger ? t.option.icon.danger : t.option.icon.default}>
                           <Icon icon={item.icon} tone="inherit" />
                         </InkContext>
                       )}
                     </View>
                   )}
-                  <Text style={[critical ? t.option.strong[size] : t.option.type[size], styles.text, { color: item.disabled ? t.option.text.disabled : t.option.text.default }]}>{item.label}</Text>
+                  <Text style={[danger ? t.option.strong[size] : t.option.type[size], styles.text, { color: item.disabled ? t.option.text.disabled : t.option.text.default }]}>{item.label}</Text>
                   {group.isChoice && <Mark icon={CheckIcon} visible={item.selected === true} tone="primary" />}
                 </PressBox>
               );

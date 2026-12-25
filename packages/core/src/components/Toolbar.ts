@@ -1,4 +1,4 @@
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { CommonProps } from './shared.ts';
 
 export const toolbarSizes = ['xs', 'sm', 'md'] as const;

@@ -1,32 +1,33 @@
 import { useId } from 'react';
-import { isTofyPose, warnOnce, type EmptyStateProps as CoreEmptyStateProps } from '@tofygo/core';
-import { PawIcon } from '@tofygo/icons';
+import { hasCharacter } from '@ds/brand';
+import { isCharacterPose, warnOnce, type EmptyStateProps as CoreEmptyStateProps } from '@ds/core';
+import { EmblemIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { TofyStage } from '../TofyStage/TofyStage.tsx';
-import { useTofy } from '../TofyProvider/context.ts';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
+import { useApp } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface EmptyStateProps extends CoreEmptyStateProps, WebProps<HTMLElement> {}
 
-export function EmptyState({ title, description, action, icon = PawIcon, tofy, size = 'md', testID, className, id, ref }: EmptyStateProps) {
-  const { audience } = useTofy();
+export function EmptyState({ title, description, action, icon = EmblemIcon, character, size = 'md', testID, className, id, ref }: EmptyStateProps) {
+  const { audience } = useApp();
   const titleId = useId();
-  warnOnce(!!tofy && audience === 'adult' && 'empty-state:tofy', `Yetişkin ekranında Tofy durmaz, yerine ikon çizildi: "${title}".`);
+  warnOnce(!!character && audience === 'adult' && 'empty-state:character', `Yetişkin ekranında karakter durmaz, yerine ikon çizildi: "${title}".`);
   return (
-    <section ref={ref} id={id} className={cx('tg-empty-state', className)} data-size={size} data-testid={testID} aria-labelledby={titleId}>
-      {tofy && audience === 'child' ? (
-        <TofyStage {...(isTofyPose(tofy) ? { pose: tofy } : { motion: tofy })} size={size === 'lg' ? 'xl' : size} alt="" />
+    <section ref={ref} id={id} className={cx('ds-empty-state', className)} data-size={size} data-testid={testID} aria-labelledby={titleId}>
+      {character && hasCharacter && audience === 'child' ? (
+        <CharacterStage {...(isCharacterPose(character) ? { pose: character } : { motion: character })} size={size === 'lg' ? 'xl' : size} alt="" />
       ) : (
-        <span className="tg-empty-state__place">
+        <span className="ds-empty-state__place">
           <Icon icon={icon} size={size} tone="primary" />
         </span>
       )}
-      <div className="tg-empty-state__text">
-        <p id={titleId} className="tg-heading" data-size={size === 'lg' ? 'title' : 'card'}>
+      <div className="ds-empty-state__text">
+        <p id={titleId} className="ds-heading" data-size={size === 'lg' ? 'title' : 'card'}>
           {title}
         </p>
-        {description && <p className="tg-text">{description}</p>}
+        {description && <p className="ds-text">{description}</p>}
       </div>
       {action}
     </section>

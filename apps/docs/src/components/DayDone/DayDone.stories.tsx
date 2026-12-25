@@ -1,4 +1,4 @@
-import { DayDone, Stack } from '@tofygo/ui';
+import { DayDone, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

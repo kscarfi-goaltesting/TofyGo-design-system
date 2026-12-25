@@ -1,4 +1,4 @@
-import type { SceneName } from '@tofygo/art';
+import type { SceneName } from '@ds/art';
 import type { CommonProps, ImageSource } from './shared.ts';
 
 export interface HiddenObjectTarget {
@@ -20,7 +20,7 @@ export interface HiddenObjectTarget {
 export interface HiddenObjectProps extends CommonProps {
   /** Oyunun adı: "Find the objects". */
   label: string;
-  /** TofyGo'nun sahnesi. */
+  /** Markanın sahnesi. */
   scene?: SceneName | undefined;
   /** Sahne yerine kendi görseliniz. */
   source?: ImageSource | undefined;

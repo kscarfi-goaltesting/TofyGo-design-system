@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Stack, VideoPlayer } from '@tofygo/ui';
+import { Button, Stack, VideoPlayer } from '@ds/ui';
 
 const captions = [
   { source: '/videos/ants.en.vtt', lang: 'en', label: 'English' },

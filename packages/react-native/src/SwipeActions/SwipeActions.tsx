@@ -3,13 +3,13 @@ import { Pressable, StyleSheet, Text, View, type AccessibilityActionEvent } from
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { warnOnce, type SwipeActionsProps as CoreSwipeActionsProps } from '@tofygo/core';
-import { MoreHorizontalIcon } from '@tofygo/icons';
-import type { Motion } from '@tofygo/tokens/native';
+import { warnOnce, type SwipeActionsProps as CoreSwipeActionsProps } from '@ds/core';
+import { MoreHorizontalIcon } from '@ds/icons';
+import type { Motion } from '@ds/tokens/native';
 import { DropdownMenu } from '../DropdownMenu/DropdownMenu.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { useEffects, useTokens } from '../AppProvider/context.ts';
 import { restOfRow } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { ListContext } from '../internal/list.ts';
@@ -46,7 +46,7 @@ export function SwipeActions({ children, actions: all, menuLabel, testID, style,
   const listed = use(ListContext);
   if (all.length > 2) warnOnce(`swipe-actions:${menuLabel}`, `SwipeActions en fazla iki işi kaydırınca gösterir (${menuLabel}). Öbürleri yalnızca menüdedir.`);
   // Silme her zaman en dıştadır.
-  const actions = [...all].sort((a, b) => Number(a.tone === 'critical') - Number(b.tone === 'critical'));
+  const actions = [...all].sort((a, b) => Number(a.tone === 'danger') - Number(b.tone === 'danger'));
   const shown = actions.slice(-2);
   /** Kapalıyken işler satırın taşma payının da dışındadır; açılınca son işin kenarı içeriğin kenarındadır. */
   const start = token.bleed + token.gap;

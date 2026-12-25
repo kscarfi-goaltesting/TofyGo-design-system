@@ -1,4 +1,4 @@
-import { Button, Checkbox, Stack } from '@tofygo/ui';
+import { Button, Checkbox, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

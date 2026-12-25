@@ -12,10 +12,10 @@ export default {
     story: 'NotYet',
     args: { message: 'Listen to the first sound.' },
     parts: [
-      { name: 'Tofy', selector: '.tg-feedback-bar__tofy', text: 'Cevaptan önce görünmez. Başı çubuğun üst kenarından taşar, böylece büyür ama çubuğu büyütmez.' },
-      { name: 'Sonuç', selector: '.tg-feedback-bar__title', text: 'Bir ikon ve bir cümle. Zemin beyaz kalır, renk ikondadır.' },
-      { name: 'Açıklama', selector: '.tg-feedback-bar__message', text: 'İsteğe bağlı. Kısa ipucu burada yazar.' },
-      { name: 'Ana buton', selector: '.tg-feedback-bar__action', text: 'İlk andan çalışır. Odak kendiliğinden buraya gelir.' },
+      { name: 'Tofy', selector: '.ds-feedback-bar__character', text: 'Cevaptan önce görünmez. Başı çubuğun üst kenarından taşar, böylece büyür ama çubuğu büyütmez.' },
+      { name: 'Sonuç', selector: '.ds-feedback-bar__title', text: 'Bir ikon ve bir cümle. Zemin beyaz kalır, renk ikondadır.' },
+      { name: 'Açıklama', selector: '.ds-feedback-bar__message', text: 'İsteğe bağlı. Kısa ipucu burada yazar.' },
+      { name: 'Ana buton', selector: '.ds-feedback-bar__action', text: 'İlk andan çalışır. Odak kendiliğinden buraya gelir.' },
     ],
   },
   rules: [
@@ -62,5 +62,5 @@ export default {
     says: ['Not yet. Listen once more.', 'Listen, button'],
     notes: ['Sonuç bir kez duyurulur. Duyuru söylendikten sonra silinir, gezinirken aynı cümle ikinci kez okunmaz.', 'Şıkta basılı tutulan Enter çubuğun butonuna basmaz.', 'Tofy süstür, okuyucu atlar. Söylediği her şey yazıda da vardır.', 'Sesin karşılığı ekranda hep görünür.'],
   },
-  related: ['AnswerGroup', 'HintButton', 'Celebration', 'TofyStage'],
+  related: ['AnswerGroup', 'HintButton', 'Celebration', 'CharacterStage'],
 } satisfies ComponentDoc;

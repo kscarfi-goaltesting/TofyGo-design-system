@@ -1,5 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
-import { rovingIndex } from '@tofygo/core';
+import { rovingIndex } from '@ds/core';
 
 export interface RovingGroupOptions {
   count: number;

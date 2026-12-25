@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
-import { useControllableState, type SegmentedControlProps as CoreSegmentedControlProps } from '@tofygo/core';
+import { useControllableState, type SegmentedControlProps as CoreSegmentedControlProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell } from '../internal/field.tsx';

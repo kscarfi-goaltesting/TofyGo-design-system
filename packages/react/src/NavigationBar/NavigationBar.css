@@ -1,44 +1,44 @@
 /* Kenardan kenara altta durur. Telefonun alt çizgisi ve yan çentiği için pay kendisindedir. */
-.tg-navigation-bar {
+.ds-navigation-bar {
   position: sticky;
-  z-index: var(--tg-layer-sticky);
+  z-index: var(--ds-layer-sticky);
   inset-block-end: 0;
-  padding-block: var(--tg-navigation-bar-padding) max(var(--tg-navigation-bar-padding), env(safe-area-inset-bottom));
+  padding-block: var(--ds-navigation-bar-padding) max(var(--ds-navigation-bar-padding), env(safe-area-inset-bottom));
   padding-inline: max(var(--_edge), env(safe-area-inset-left)) max(var(--_edge), env(safe-area-inset-right));
-  border-block-start: var(--tg-line-width-divider) solid var(--tg-navigation-border);
-  background-color: var(--tg-navigation-fill);
+  border-block-start: var(--ds-line-width-divider) solid var(--ds-navigation-border);
+  background-color: var(--ds-navigation-fill);
   /* Yan pay telefon daraldıkça kelimelere yer bırakır. */
-  --_edge: clamp(0px, (100% - var(--tg-navigation-bar-narrow)) / 2, var(--tg-navigation-bar-edge));
-  --_height: var(--tg-navigation-bar-height-md);
-  --_type: var(--tg-navigation-bar-type-md);
-  --_item-padding: var(--tg-navigation-bar-item-padding);
-  --_item-inset: var(--tg-navigation-bar-item-inset-md);
-  --_icon-gap: var(--tg-navigation-bar-icon-gap);
+  --_edge: clamp(0px, (100% - var(--ds-navigation-bar-narrow)) / 2, var(--ds-navigation-bar-edge));
+  --_height: var(--ds-navigation-bar-height-md);
+  --_type: var(--ds-navigation-bar-type-md);
+  --_item-padding: var(--ds-navigation-bar-item-padding);
+  --_item-inset: var(--ds-navigation-bar-item-inset-md);
+  --_icon-gap: var(--ds-navigation-bar-icon-gap);
   --_direction: column;
   --_align: flex-start;
 }
 
-.tg-navigation-bar:where([data-size='lg']) {
-  --_height: var(--tg-navigation-bar-height-lg);
-  --_type: var(--tg-navigation-bar-type-lg);
-  --_item-inset: var(--tg-navigation-bar-item-inset-lg);
+.ds-navigation-bar:where([data-size='lg']) {
+  --_height: var(--ds-navigation-bar-height-lg);
+  --_type: var(--ds-navigation-bar-type-lg);
+  --_item-inset: var(--ds-navigation-bar-item-inset-lg);
 }
 
 /* Büyük yazıda ekranın yarısını geçen çubuk yapışmaz, sayfanın sonunda durur. */
-.tg-navigation-bar:where([data-loose]) {
+.ds-navigation-bar:where([data-loose]) {
   position: static;
 }
 
 /* Geniş ekranda öğeler birbirinden kopmaz, ortada toplanır. */
 /* Kelime hiçbir telefonda ortadan bölünmez: uzun kelime yanındakilerden yer alır, büyük yazıda öğeler ikinci satıra iner. */
-.tg-navigation-bar__list {
+.ds-navigation-bar__list {
   flex-wrap: wrap;
-  gap: var(--tg-navigation-bar-gap);
-  max-inline-size: var(--tg-size-content-default);
+  gap: var(--ds-navigation-bar-gap);
+  max-inline-size: var(--ds-size-content-default);
   margin-inline: auto;
 }
 
-.tg-navigation-bar__list > :where(li) {
+.ds-navigation-bar__list > :where(li) {
   flex: 1 1 0%;
   /* `auto`: en uzun kelimesinden dar olmaz, ama çubuktan geniş de olmaz. */
   min-inline-size: auto;
@@ -46,10 +46,10 @@
 }
 
 /* Kısa kelimeli öğe de parmak kadar geniştir; yerini komşusuna ondan öteye vermez. */
-.tg-navigation-bar__list :where(.tg-navigation__item) {
-  min-inline-size: var(--tg-size-touch);
+.ds-navigation-bar__list :where(.ds-navigation__item) {
+  min-inline-size: var(--ds-size-touch);
 }
 
-.tg-navigation-bar__list :where(.tg-navigation__label) {
+.ds-navigation-bar__list :where(.ds-navigation__label) {
   text-align: center;
 }

@@ -1,4 +1,4 @@
-import { Button, ReportCard } from '@tofygo/ui';
+import { Button, ReportCard } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const next = 'Speaking with one word at a time, 10 minutes.';

@@ -28,7 +28,7 @@
         "surface.overlay",
         "surface.sunken",
         "surface.selected",
-        "surface.paper",
+        "surface.record",
         "fill.info.subtle",
         "fill.primary.subtle",
         "fill.primary.subtlest",
@@ -37,18 +37,18 @@
         "game.2",
         "game.3",
         "game.4",
-        "tone.morning.surface",
-        "tone.morning.paw",
-        "tone.lilac.surface",
-        "tone.lilac.paw",
-        "tone.paper.surface",
-        "tone.paper.paw",
-        "tone.sun.surface",
-        "tone.sun.paw",
-        "tone.mint.surface",
-        "tone.mint.paw",
-        "tone.coral.surface",
-        "tone.coral.paw"
+        "tone.page.surface",
+        "tone.page.emblem",
+        "tone.calm.surface",
+        "tone.calm.emblem",
+        "tone.record.surface",
+        "tone.record.emblem",
+        "tone.notice.surface",
+        "tone.notice.emblem",
+        "tone.success.surface",
+        "tone.success.emblem",
+        "tone.play.surface",
+        "tone.play.emblem"
       ]
     },
     {
@@ -64,23 +64,23 @@
       ]
     },
     {
-      "what": "Dusk yüzeyde ana metin. Dev iz üstüne yalnızca büyük yazı gelir",
+      "what": "Karşılama yüzeyinde ana metin. Dev iz üstüne yalnızca büyük yazı gelir",
       "kind": "text",
       "fg": [
         "text.default"
       ],
       "on": [
-        "tone.dusk.surface"
+        "tone.welcome.surface"
       ]
     },
     {
-      "what": "Dusk yüzeyin izi üstünde başlık",
+      "what": "Karşılama yüzeyinin izi üstünde başlık",
       "kind": "large",
       "fg": [
         "text.default"
       ],
       "on": [
-        "tone.dusk.paw"
+        "tone.welcome.emblem"
       ]
     },
     {
@@ -96,15 +96,15 @@
         "surface.overlay",
         "surface.sunken",
         "surface.selected",
-        "surface.paper",
+        "surface.record",
         "fill.info.subtle",
-        "tone.morning.surface",
-        "tone.morning.paw",
-        "tone.paper.surface",
-        "tone.paper.paw",
-        "tone.sun.surface",
-        "tone.sun.paw",
-        "tone.lilac.surface"
+        "tone.page.surface",
+        "tone.page.emblem",
+        "tone.record.surface",
+        "tone.record.emblem",
+        "tone.notice.surface",
+        "tone.notice.emblem",
+        "tone.calm.surface"
       ]
     },
     {
@@ -120,7 +120,7 @@
         "surface.overlay",
         "surface.sunken",
         "surface.selected",
-        "surface.paper"
+        "surface.record"
       ]
     },
     {
@@ -290,24 +290,24 @@
       ]
     },
     {
-      "what": "critical zeminin yazısı",
+      "what": "danger zeminin yazısı",
       "kind": "text",
       "fg": [
-        "text.on-critical"
+        "text.on-danger"
       ],
       "on": [
-        "fill.critical.default",
-        "fill.critical.pressed"
+        "fill.danger.default",
+        "fill.danger.pressed"
       ]
     },
     {
-      "what": "critical-subtle zeminin yazısı",
+      "what": "danger-subtle zeminin yazısı",
       "kind": "text",
       "fg": [
-        "text.on-critical-subtle"
+        "text.on-danger-subtle"
       ],
       "on": [
-        "fill.critical.subtle"
+        "fill.danger.subtle"
       ]
     },
     {
@@ -344,13 +344,13 @@
         "surface.overlay",
         "surface.sunken",
         "surface.selected",
-        "surface.paper",
-        "tone.morning.surface",
-        "tone.lilac.surface",
-        "tone.paper.surface",
-        "tone.sun.surface",
-        "tone.mint.surface",
-        "tone.coral.surface"
+        "surface.record",
+        "tone.page.surface",
+        "tone.calm.surface",
+        "tone.record.surface",
+        "tone.notice.surface",
+        "tone.success.surface",
+        "tone.play.surface"
       ]
     },
     {
@@ -442,15 +442,15 @@
       "fg": [
         "fill.correct.subtle",
         "fill.not-yet.subtle",
-        "surface.paper",
+        "surface.record",
         "game.1",
         "game.2",
         "game.3",
         "game.4",
-        "tone.paper.surface",
-        "tone.sun.surface",
-        "tone.mint.surface",
-        "tone.coral.surface"
+        "tone.record.surface",
+        "tone.notice.surface",
+        "tone.success.surface",
+        "tone.play.surface"
       ],
       "on": [
         "surface.canvas",
@@ -476,7 +476,7 @@
       "what": "Silme",
       "kind": "ui",
       "fg": [
-        "border.critical"
+        "border.danger"
       ],
       "on": [
         "surface.default",
@@ -491,7 +491,7 @@
         "icon.default",
         "icon.soft",
         "icon.primary",
-        "icon.ink"
+        "icon.reward"
       ],
       "on": [
         "surface.canvas",
@@ -499,7 +499,7 @@
         "surface.raised",
         "surface.overlay",
         "surface.sunken",
-        "surface.paper"
+        "surface.record"
       ]
     },
     {
@@ -527,10 +527,10 @@
       "what": "Boş damga yeri",
       "kind": "ui",
       "fg": [
-        "border.empty-stamp"
+        "border.placeholder"
       ],
       "on": [
-        "surface.paper",
+        "surface.record",
         "surface.default"
       ]
     },
@@ -598,24 +598,24 @@
         "surface.overlay",
         "surface.sunken",
         "surface.selected",
-        "surface.paper",
-        "tone.morning.surface",
-        "tone.morning.paw",
-        "tone.lilac.surface",
-        "tone.lilac.paw",
-        "tone.paper.surface",
-        "tone.paper.paw",
-        "tone.sun.surface",
-        "tone.sun.paw",
-        "tone.mint.surface",
-        "tone.mint.paw",
-        "tone.coral.surface",
-        "tone.coral.paw",
-        "tone.dusk.surface"
+        "surface.record",
+        "tone.page.surface",
+        "tone.page.emblem",
+        "tone.calm.surface",
+        "tone.calm.emblem",
+        "tone.record.surface",
+        "tone.record.emblem",
+        "tone.notice.surface",
+        "tone.notice.emblem",
+        "tone.success.surface",
+        "tone.success.emblem",
+        "tone.play.surface",
+        "tone.play.emblem",
+        "tone.welcome.surface"
       ]
     },
     {
-      "what": "Passport ve Night Train yüzeyin içi koyu mod sayılır",
+      "what": "Marka ve kapanış yüzeyinin içi koyu mod sayılır",
       "kind": "text",
       "scope": "dark",
       "fg": [
@@ -623,24 +623,24 @@
         "text.soft"
       ],
       "on": [
-        "tone.night.surface",
-        "tone.night.paw"
+        "tone.finale.surface",
+        "tone.finale.emblem"
       ]
     },
     {
-      "what": "Passport yüzeyde metin",
+      "what": "Marka yüzeyinde metin",
       "kind": "text",
       "scope": "dark",
       "fg": [
         "text.default"
       ],
       "on": [
-        "tone.passport.surface",
-        "tone.passport.paw"
+        "tone.brand.surface",
+        "tone.brand.emblem"
       ]
     },
     {
-      "what": "Passport yüzeyde ana buton",
+      "what": "Marka yüzeyinde ana buton",
       "kind": "ui",
       "scope": "dark",
       "fg": [
@@ -648,12 +648,12 @@
         "fill.inverse.pressed"
       ],
       "on": [
-        "tone.passport.surface",
-        "tone.passport.paw"
+        "tone.brand.surface",
+        "tone.brand.emblem"
       ]
     },
     {
-      "what": "Passport yüzeyde ana butonun yazısı",
+      "what": "Marka yüzeyinde ana butonun yazısı",
       "kind": "text",
       "fg": [
         "text.on-primary"
@@ -671,98 +671,98 @@
         "border.focus"
       ],
       "on": [
-        "tone.passport.surface",
-        "tone.passport.paw",
-        "tone.night.surface",
-        "tone.night.paw"
+        "tone.brand.surface",
+        "tone.brand.emblem",
+        "tone.finale.surface",
+        "tone.finale.emblem"
       ]
     },
     {
-      "what": "Street Light yüzeyin içi açık mod sayılır",
+      "what": "Vurgu yüzeyinin içi açık mod sayılır",
       "kind": "text",
       "scope": "light",
       "fg": [
         "text.default"
       ],
       "on": [
-        "tone.street-light.surface",
-        "tone.street-light.paw"
+        "tone.accent.surface",
+        "tone.accent.emblem"
       ]
     },
     {
-      "what": "Street Light yüzeyde odak",
+      "what": "Vurgu yüzeyinde odak",
       "kind": "ui",
       "scope": "light",
       "fg": [
         "border.focus"
       ],
       "on": [
-        "tone.street-light.surface",
-        "tone.street-light.paw"
+        "tone.accent.surface",
+        "tone.accent.emblem"
       ]
     },
     {
-      "what": "Mürekkep: passport",
+      "what": "Kişi rengi 1",
       "kind": "text",
       "fg": [
-        "ink.passport.text"
+        "person.1.text"
       ],
       "on": [
-        "ink.passport.fill"
+        "person.1.fill"
       ]
     },
     {
-      "what": "Mürekkep: dusk",
+      "what": "Kişi rengi 2",
       "kind": "text",
       "fg": [
-        "ink.dusk.text"
+        "person.2.text"
       ],
       "on": [
-        "ink.dusk.fill"
+        "person.2.fill"
       ]
     },
     {
-      "what": "Mürekkep: city-park",
+      "what": "Kişi rengi 3",
       "kind": "text",
       "fg": [
-        "ink.city-park.text"
+        "person.3.text"
       ],
       "on": [
-        "ink.city-park.fill"
+        "person.3.fill"
       ]
     },
     {
-      "what": "Mürekkep: street-light",
+      "what": "Kişi rengi 4",
       "kind": "text",
       "fg": [
-        "ink.street-light.text"
+        "person.4.text"
       ],
       "on": [
-        "ink.street-light.fill"
+        "person.4.fill"
       ]
     },
     {
-      "what": "Mürekkep: night-train",
+      "what": "Kişi rengi 5",
       "kind": "text",
       "fg": [
-        "ink.night-train.text"
+        "person.5.text"
       ],
       "on": [
-        "ink.night-train.fill"
+        "person.5.fill"
       ]
     },
     {
       "what": "Logo",
       "kind": "ui",
       "fg": [
-        "logo.tofy",
-        "logo.go"
+        "logo.first",
+        "logo.second"
       ],
       "on": [
         "surface.canvas",
         "surface.default",
         "surface.raised",
-        "tone.morning.surface"
+        "tone.page.surface"
       ]
     }
   ]

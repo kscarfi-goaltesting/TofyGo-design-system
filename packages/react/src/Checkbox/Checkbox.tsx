@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useControllableState, type CheckboxProps as CoreCheckboxProps } from '@tofygo/core';
+import { useControllableState, type CheckboxProps as CoreCheckboxProps } from '@ds/core';
 import { Choice, ChoiceBox } from '../internal/choice.tsx';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
@@ -23,7 +23,7 @@ export function Checkbox({ label, hideLabel, description, checked, defaultChecke
   };
   useEffect(syncIndeterminate);
   return (
-    <div className={cx('tg-checkbox', className)} data-size={size}>
+    <div className={cx('ds-checkbox', className)} data-size={size}>
       <Choice
         {...aria}
         ref={useFormField(reset, [input, ref])}
@@ -48,9 +48,9 @@ export function Checkbox({ label, hideLabel, description, checked, defaultChecke
         data-testid={testID}
       />
       {/* Boşken de sayfada durur; sonra gelen cümle ancak böyle duyurulur. */}
-      <span id={ids.message} className="tg-checkbox__message" aria-live="polite">
+      <span id={ids.message} className="ds-checkbox__message" aria-live="polite">
         {message && <StatusIcon status={status} />}
-        {message && <span className="tg-checkbox__text">{message}</span>}
+        {message && <span className="ds-checkbox__text">{message}</span>}
       </span>
     </div>
   );

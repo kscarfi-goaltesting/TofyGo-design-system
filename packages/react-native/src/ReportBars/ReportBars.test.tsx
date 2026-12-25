@@ -31,23 +31,23 @@ describe('ReportBars', () => {
     for (const bar of screen.getAllByTestId('bar', { includeHiddenElements: true })) expect(StyleSheet.flatten(bar.props.style)).not.toHaveProperty('borderWidth');
   });
 
-  it('küçük sayıda her iş bir pati izidir, büyük sayıda çubuk çizilir', async () => {
+  it('küçük sayıda her iş bir amblem izidir, büyük sayıda çubuk çizilir', async () => {
     const hidden = { includeHiddenElements: true };
     const tasks = [
       { id: 'reading', label: 'Reading', value: 5 },
       { id: 'writing', label: 'Writing', value: 0 },
     ];
-    const screen = await render(<ReportBars caption="Tasks" marks="paw" items={tasks} />, adult);
+    const screen = await render(<ReportBars caption="Tasks" marks="emblem" items={tasks} />, adult);
     expect(screen.getAllByTestId('print', hidden)).toHaveLength(5);
     expect(screen.getByLabelText('Writing, 0')).toBeOnTheScreen();
-    await screen.update(<ReportBars caption="Minutes" marks="paw" items={items} />);
+    await screen.update(<ReportBars caption="Minutes" marks="emblem" items={items} />);
     expect(screen.queryAllByTestId('print', hidden)).toHaveLength(0);
     expect(screen.getAllByTestId('bar', hidden)).toHaveLength(2);
   });
 
   it('izlerde sayı son izin 12 px yanındadır; dar kapta izler küçülür, sayının yeri kalır', async () => {
     const hidden = { includeHiddenElements: true };
-    const screen = await render(<ReportBars caption="Tasks" marks="paw" max={10} items={[{ id: 'reading', label: 'Reading', value: 10 }]} />, adult);
+    const screen = await render(<ReportBars caption="Tasks" marks="emblem" max={10} items={[{ id: 'reading', label: 'Reading', value: 10 }]} />, adult);
     const size = () => (screen.getAllByTestId('print', hidden)[0]!.children[0] as TestInstance).props.width;
     const measure = async (width: number) => fireEvent(screen.getByTestId('cell', hidden), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 24 } } });
     const [prints, number] = screen.getByTestId('cell', hidden).children as TestInstance[];

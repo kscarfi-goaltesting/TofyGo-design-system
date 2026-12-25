@@ -1,7 +1,7 @@
 ---
 description: "Birkaç seçenekten yalnızca birini seçtirir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "RadioGroup"
   - "radyo düğmesi tek seçim seçenekler"

@@ -1,7 +1,7 @@
 ---
 description: "Sorunun kendisi, şıkları, ipucu ve cevap anı."
 icon: circle-question
-tone: passport
+tone: brand
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 
@@ -41,7 +41,7 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [HintButton](hint-button.md) | Cevaptan hemen sonra tek cümle söylenecekse | [FeedbackBar](feedback-bar.md) |
 | [HintButton](hint-button.md) | Bir alanın ne istediği anlatılacaksa | [Tooltip](tooltip.md) |
 | [HintButton](hint-button.md) | Konu anlatılacaksa | [LearningImage](learning-image.md) |
-| [LessonProgress](lesson-progress.md) | Dört becerinin ilerlemesi gösterilecekse | [PawProgress](paw-progress.md) |
+| [LessonProgress](lesson-progress.md) | Dört becerinin ilerlemesi gösterilecekse | [SkillProgress](skill-progress.md) |
 | [LessonProgress](lesson-progress.md) | Bir dosya ya da indirme beklenecekse | [ProgressBar](progress-bar.md) |
 | [LessonProgress](lesson-progress.md) | Adımların adı varsa | [Stepper](stepper.md) |
 | [LessonProgress](lesson-progress.md) | Yıldızlar gösterilecekse | [TaskStars](task-stars.md) |

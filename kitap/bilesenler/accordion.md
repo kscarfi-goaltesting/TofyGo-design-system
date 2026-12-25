@@ -1,7 +1,7 @@
 ---
 description: "Başlıkları alt alta duran, istenen bölümü yerinde açılan içerik."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "Accordion"
   - "akordeon açılır bölümler sorular ve cevaplar"

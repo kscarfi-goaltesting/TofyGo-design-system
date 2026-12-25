@@ -1,7 +1,7 @@
-import type { MenuEntry } from '@tofygo/core';
-import { menuSizes } from '@tofygo/core';
-import { ChevronDownIcon, DownloadIcon, EditIcon, PrinterIcon, SendIcon, TrashIcon } from '@tofygo/icons';
-import { Button, DropdownMenu, Grid, OverlayPreview, Stack } from '@tofygo/ui';
+import type { MenuEntry } from '@ds/core';
+import { menuSizes } from '@ds/core';
+import { ChevronDownIcon, DownloadIcon, EditIcon, PrinterIcon, SendIcon, TrashIcon } from '@ds/icons';
+import { Button, DropdownMenu, Grid, OverlayPreview, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const onPress = () => {};
@@ -9,7 +9,7 @@ const items: MenuEntry[] = [
   { id: 'rename', label: 'Rename', icon: EditIcon, onPress },
   { id: 'send', label: 'Send to parents', icon: SendIcon, onPress },
   { id: 'print', label: 'Print', icon: PrinterIcon, onPress, disabled: true },
-  { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress },
+  { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress },
 ];
 const view: MenuEntry[] = [
   { type: 'heading', id: 'show', label: 'Show' },

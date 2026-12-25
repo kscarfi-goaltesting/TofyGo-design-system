@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import type { SoundName } from '@tofygo/core';
-import { PlayIcon, StopIcon } from '@tofygo/icons';
-import { loadSound, sounds } from '@tofygo/motion';
-import { IconButton } from '@tofygo/react';
+import type { SoundName } from '@ds/core';
+import { PlayIcon, StopIcon } from '@ds/icons';
+import { loadSound, sounds } from '@ds/motion';
+import { IconButton } from '@ds/react';
 import { useTokenMeta } from '../doc/data.ts';
 import { List, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
@@ -41,7 +41,7 @@ export function SoundPage() {
   return (
     <Page
       hero={
-        <Hero tone="sun" group="Temeller" title="Ses ve titreşim">
+        <Hero tone="notice" group="Temeller" title="Ses ve titreşim">
           <p>Önce kelime duyulur. Efekt onun arkasında kalır.</p>
         </Hero>
       }
@@ -92,22 +92,22 @@ export function SoundPage() {
         <div className="doc-pair">
           <Snippet
             title="React"
-            text={`import { loadSound } from '@tofygo/motion';
-import { TofyProvider } from '@tofygo/react';
+            text={`import { loadSound } from '@ds/motion';
+import { AppProvider } from '@ds/react';
 
-<TofyProvider
+<AppProvider
   onSound={async (name) => {
     await new Audio(await loadSound(name)).play();
   }}
 >
   <App />
-</TofyProvider>`}
+</AppProvider>`}
           />
           <Snippet
             title="React Native"
             text={`import { createAudioPlayer } from 'expo-audio';
-import { soundSources } from '@tofygo/motion/native/sounds';
-import { TofyProvider, type SoundName } from '@tofygo/react-native';
+import { soundSources } from '@ds/motion/native/sounds';
+import { AppProvider, type SoundName } from '@ds/react-native';
 
 /** Efekti çalar, bitince çalıcıyı bırakır. Bırakılmayan çalıcılar bellekte birikir. */
 const playSound = (name: SoundName) => {
@@ -118,9 +118,9 @@ const playSound = (name: SoundName) => {
   player.play();
 };
 
-<TofyProvider onSound={playSound}>
+<AppProvider onSound={playSound}>
   <App />
-</TofyProvider>`}
+</AppProvider>`}
           />
         </div>
         <p>{plainCode('Titreşim için `onHaptic` aynı yolla verilir.')}</p>

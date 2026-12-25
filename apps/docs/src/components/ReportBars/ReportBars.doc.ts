@@ -4,17 +4,17 @@ export default {
   summary: 'Birkaç sayıyı yan yana koyup en büyüğünü öne çıkaran yatay çubuklar.',
   when: ['Beceriler, soru türleri ya da günler gibi birkaç şeyin sayısı karşılaştırılırken.', 'Raporda en çok neye bakılacağı bir bakışta görünsün diye.'],
   whenNot: [
-    { text: 'Çocuğun dört becerisi gösteriliyorsa', use: 'PawProgress' },
+    { text: 'Çocuğun dört becerisi gösteriliyorsa', use: 'SkillProgress' },
     { text: 'Tek bir işin ne kadarı bittiği gösteriliyorsa', use: 'ProgressBar' },
     { text: 'Sekizden çok satır varsa', use: 'Table' },
   ],
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Neyin sayısı', selector: '.tg-report-bars__caption', text: 'Çubukların neyi saydığını söyler. Birim burada yazar.' },
-      { name: 'Ad', selector: '.tg-report-bars__label', text: 'Dar kapta çubuğun üstünde, geniş kapta solundadır.' },
-      { name: 'Çubuk', selector: '.tg-report-bars__bar', text: 'En uzunu belirgin mor, kalanı daha sakin bir tondadır.' },
-      { name: 'Sayı', selector: '.tg-report-bars__value', text: 'Çubuğun ya da son izin yanında yazar. Bu yüzden eksen ve ızgara gerekmez.' },
+      { name: 'Neyin sayısı', selector: '.ds-report-bars__caption', text: 'Çubukların neyi saydığını söyler. Birim burada yazar.' },
+      { name: 'Ad', selector: '.ds-report-bars__label', text: 'Dar kapta çubuğun üstünde, geniş kapta solundadır.' },
+      { name: 'Çubuk', selector: '.ds-report-bars__bar', text: 'En uzunu belirgin mor, kalanı daha sakin bir tondadır.' },
+      { name: 'Sayı', selector: '.ds-report-bars__value', text: 'Çubuğun ya da son izin yanında yazar. Bu yüzden eksen ve ızgara gerekmez.' },
     ],
   },
   rules: [
@@ -24,7 +24,7 @@ export default {
   ],
   behavior: [
     { topic: 'Ölçek', text: 'En büyük sayı bütün yeri kaplar. `max` verilirse çubuklar ona göre uzar.' },
-    { topic: 'Pati izi', text: '`marks="paw"` her işi bir izle gösterir, sayı son izin hemen yanındadır. Ölçek ondan büyükse ya da sayı kesirliyse satır yine çubukla çizilir.' },
+    { topic: 'Pati izi', text: '`marks="emblem"` her işi bir izle gösterir, sayı son izin hemen yanındadır. Ölçek ondan büyükse ya da sayı kesirliyse satır yine çubukla çizilir.' },
     { topic: 'Eşitlik', text: 'En büyük sayı iki satırda varsa ikisi de koyu olur.' },
     { topic: 'Boş hâl', text: 'Satır yoksa “The bars start after the first lesson.” yazar. Sıfır olan satırda çubuk çizilmez, yalnızca 0 yazar.' },
     { topic: 'Küçük değer', text: 'Sıfırdan büyük en küçük sayının çubuğu 8 px olur. Sıfırla karışmaz.' },
@@ -38,7 +38,7 @@ export default {
     story: 'Default',
     moments: [
       { when: 'İlk açılışta', what: 'Çubuklar 60 ms arayla soldan kayarak bir kez uzar. Azaltılmış harekette yerinde belirir.', tokens: ['motion.progress', 'motion.fade', 'delay.bar'] },
-      { when: '`marks="paw"` ile açılışta', what: 'İzler soldan sağa birer birer basılır.', tokens: ['motion.place', 'motion.fade', 'delay.bar'] },
+      { when: '`marks="emblem"` ile açılışta', what: 'İzler soldan sağa birer birer basılır.', tokens: ['motion.place', 'motion.fade', 'delay.bar'] },
     ],
   },
   writing: {
@@ -53,5 +53,5 @@ export default {
     says: ['Minutes this week, table', 'Reading, 25 min'],
     notes: ['Web\'de gerçek bir tablodur: ekran okuyucu satır satır gezer. Çubuklar ve izler süstür, okunmaz.', 'iOS ve Android\'de her satır tek seferde okunur.', 'Renk tek işaret değildir: çubuğun boyu ve yanındaki sayı aynı şeyi söyler.'],
   },
-  related: ['ReportCard', 'PawProgress', 'ProgressBar', 'DescriptionList'],
+  related: ['ReportCard', 'SkillProgress', 'ProgressBar', 'DescriptionList'],
 } satisfies ComponentDoc;

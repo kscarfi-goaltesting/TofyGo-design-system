@@ -1,5 +1,5 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import type { HiddenObjectTarget } from '@tofygo/core';
+import type { HiddenObjectTarget } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { HiddenObject } from './HiddenObject.tsx';
 
@@ -9,7 +9,7 @@ const objects: HiddenObjectTarget[] = [
   { id: 'boat', text: 'boat', x: 0.05, y: 0.4, width: 0.5, height: 0.4 },
 ];
 
-/** Parmak değer ve kalkar; yer değdiği andan alınır. */
+/** Dokunur ve bırakır; yer dokunduğu andan alınır. */
 const touch = async (scene: Parameters<typeof fireEvent.press>[0], event: { nativeEvent: { locationX: number; locationY: number } }) => {
   await fireEvent(scene, 'pressIn', event);
   await fireEvent.press(scene);

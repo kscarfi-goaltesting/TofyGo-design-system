@@ -1,5 +1,5 @@
-import { fileUploadSizes, useFileUpload, type UploadItem } from '@tofygo/core';
-import { FileUpload, Grid, Stack } from '@tofygo/ui';
+import { fileUploadSizes, useFileUpload, type UploadItem } from '@ds/core';
+import { FileUpload, Grid, Stack } from '@ds/ui';
 import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '../../story.ts';
 

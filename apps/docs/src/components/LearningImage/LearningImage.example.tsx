@@ -1,4 +1,4 @@
-import { AnswerGroup, LearningImage, QuestionHeader, Stack } from '@tofygo/ui';
+import { AnswerGroup, LearningImage, QuestionHeader, Stack } from '@ds/ui';
 
 export default function Example({ onChoose }: { onChoose?: (value: string) => void }) {
   return (

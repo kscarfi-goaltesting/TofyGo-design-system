@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Heading, Stack, Stamp } from '@tofygo/ui';
+import { Button, Heading, Stack, Stamp } from '@ds/ui';
 
 export default function Example() {
   const [earned, setEarned] = useState(false);

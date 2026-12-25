@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'WithLimit',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Ne yazılacağını söyler. Yazmaya başlayınca da yerinde durur.' },
-      { name: 'Kutu', selector: '.tg-field__box', text: 'Üç satırla başlar, yazıyla uzar. Sekiz satırdan sonrası içeride kayar.' },
-      { name: 'Kalan harf', selector: '.tg-field__aside', text: 'Yalnızca sınır varsa görünür. Kalanı yazıyla söyler.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Ne yazılacağını söyler. Yazmaya başlayınca da yerinde durur.' },
+      { name: 'Kutu', selector: '.ds-field__box', text: 'Üç satırla başlar, yazıyla uzar. Sekiz satırdan sonrası içeride kayar.' },
+      { name: 'Kalan harf', selector: '.ds-field__aside', text: 'Yalnızca sınır varsa görünür. Kalanı yazıyla söyler.' },
     ],
   },
   rules: [

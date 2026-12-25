@@ -1,10 +1,10 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { FlatList, Platform, StyleSheet, Text, View, type HostInstance, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { carouselIndexAt, CarouselTexts, commonTexts, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@tofygo/core';
-import { ChevronLeftIcon, ChevronRightIcon } from '@tofygo/icons';
+import { carouselIndexAt, CarouselTexts, commonTexts, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@ds/core';
+import { ChevronLeftIcon, ChevronRightIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { transitions } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';

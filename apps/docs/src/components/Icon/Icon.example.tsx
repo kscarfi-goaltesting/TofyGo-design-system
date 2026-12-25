@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { StarIcon } from '@tofygo/icons';
-import { Button, Icon, Stack, Text } from '@tofygo/ui';
+import { StarIcon } from '@ds/icons';
+import { Button, Icon, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   const [stars, setStars] = useState(2);

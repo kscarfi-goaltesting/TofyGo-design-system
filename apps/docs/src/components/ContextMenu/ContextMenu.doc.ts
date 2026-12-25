@@ -12,8 +12,8 @@ export default {
   anatomy: {
     story: 'Overview',
     parts: [
-      { name: 'İçerik', selector: '.tg-context-menu__content', text: 'Sağ tıklanan ya da uzun basılan alan.' },
-      { name: 'Menü butonu', selector: '.tg-icon-button', text: 'Aynı menüyü açar. Kaldırılamaz: gizli hareketi bilmeyen de işi bulur.' },
+      { name: 'İçerik', selector: '.ds-context-menu__content', text: 'Sağ tıklanan ya da uzun basılan alan.' },
+      { name: 'Menü butonu', selector: '.ds-icon-button', text: 'Aynı menüyü açar. Kaldırılamaz: gizli hareketi bilmeyen de işi bulur.' },
     ],
   },
   rules: [

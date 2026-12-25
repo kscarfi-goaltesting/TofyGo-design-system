@@ -2,5 +2,5 @@ interface Config {
   resolver: { assetExts: readonly string[] };
 }
 
-/** Metro'ya `.lottie` uzantısını tanıtır: `module.exports = withTofyMotion(getDefaultConfig(__dirname))`. */
-export declare const withTofyMotion: <T extends object>(config: T & Partial<Config>) => T;
+/** Metro'ya `.lottie` uzantısını tanıtır: `module.exports = withCharacterMotion(getDefaultConfig(__dirname))`. */
+export declare const withCharacterMotion: <T extends object>(config: T & Partial<Config>) => T;

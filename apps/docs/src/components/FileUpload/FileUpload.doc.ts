@@ -11,12 +11,12 @@ export default {
   anatomy: {
     story: 'WithFiles',
     parts: [
-      { name: 'Ad', selector: '.tg-field__label', text: 'Hangi dosyanın istendiğini söyler.' },
-      { name: 'Dosya yeri', selector: '.tg-file-upload__zone', text: 'Bütün alan basılır ve dosya bırakılır. Kesik çizgi doldurulacak yer demektir.' },
-      { name: 'Sınırlar', selector: '.tg-file-upload__limits', text: 'Alınan türler ve en büyük boy.' },
-      { name: 'Dosya satırı', selector: '.tg-file-upload__row', text: 'Ad, boy ve durum.' },
-      { name: 'İlerleme', selector: '.tg-file-upload__row .tg-progress-bar', text: 'Yükleme sürerken çubuk ve giden boy.' },
-      { name: 'Kaldır', selector: '.tg-file-upload__row .tg-icon-button', text: 'Sorusuz kaldırır. Yarıda kalanda yanında yeniden dene durur.' },
+      { name: 'Ad', selector: '.ds-field__label', text: 'Hangi dosyanın istendiğini söyler.' },
+      { name: 'Dosya yeri', selector: '.ds-file-upload__zone', text: 'Bütün alan basılır ve dosya bırakılır. Kesik çizgi doldurulacak yer demektir.' },
+      { name: 'Sınırlar', selector: '.ds-file-upload__limits', text: 'Alınan türler ve en büyük boy.' },
+      { name: 'Dosya satırı', selector: '.ds-file-upload__row', text: 'Ad, boy ve durum.' },
+      { name: 'İlerleme', selector: '.ds-file-upload__row .ds-progress-bar', text: 'Yükleme sürerken çubuk ve giden boy.' },
+      { name: 'Kaldır', selector: '.ds-file-upload__row .ds-icon-button', text: 'Sorusuz kaldırır. Yarıda kalanda yanında yeniden dene durur.' },
     ],
   },
   rules: [

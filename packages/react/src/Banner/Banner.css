@@ -1,57 +1,57 @@
 /* Kenardan kenara şerit. Zemin her tonda aynıdır: anlamı ikonun yastığı ve başlık taşır. */
-.tg-banner {
+.ds-banner {
   position: relative;
-  container: tg / inline-size;
-  contain-intrinsic-inline-size: var(--tg-banner-basis);
+  container: ds / inline-size;
+  contain-intrinsic-inline-size: var(--ds-banner-basis);
   min-inline-size: 0;
 }
 
-.tg-banner__panel {
-  padding: var(--tg-banner-padding-block) var(--_side);
-  background-color: var(--tg-banner-fill);
-  --_side: var(--tg-banner-padding-narrow);
+.ds-banner__panel {
+  padding: var(--ds-banner-padding-block) var(--_side);
+  background-color: var(--ds-banner-fill);
+  --_side: var(--ds-banner-padding-narrow);
 }
 
-.tg-banner__content {
-  max-inline-size: var(--tg-banner-max-width);
+.ds-banner__content {
+  max-inline-size: var(--ds-banner-max-width);
   margin-inline: auto;
 }
 
-@container (min-width: tg(breakpoint.lg)) {
-  .tg-banner__panel {
-    --_side: var(--tg-banner-padding-wide);
+@container (min-width: token(breakpoint.lg)) {
+  .ds-banner__panel {
+    --_side: var(--ds-banner-padding-wide);
   }
 }
 
 /* Kapanırken yeri hemen boşalır: sayfa yukarı gelir, şerit onun üstünden kayıp çekilir. */
-.tg-banner:where([data-phase='closing']) {
+.ds-banner:where([data-phase='closing']) {
   z-index: 1;
 }
 
-.tg-banner:where([data-phase='closing']) .tg-banner__clip {
+.ds-banner:where([data-phase='closing']) .ds-banner__clip {
   position: absolute;
   inset-block-start: 0;
   inset-inline: 0;
   overflow: clip;
 }
 
-.tg-banner:where([data-phase='closing']) .tg-banner__panel {
-  animation: tg-banner-out var(--tg-motion-open) both;
+.ds-banner:where([data-phase='closing']) .ds-banner__panel {
+  animation: ds-banner-out var(--ds-motion-open) both;
 }
 
 /* Azaltılmış harekette kaymaz, yerinde solar. */
-.tg-banner:where([data-phase='closing'][data-still]) .tg-banner__panel {
-  animation: tg-fade-out var(--tg-motion-reduced) both;
+.ds-banner:where([data-phase='closing'][data-still]) .ds-banner__panel {
+  animation: ds-fade-out var(--ds-motion-reduced) both;
 }
 
-@keyframes tg-banner-out {
+@keyframes ds-banner-out {
   to {
     transform: translateY(-100%);
   }
 }
 
 @media (forced-colors: active) {
-  .tg-banner__panel {
-    border-block-end: var(--tg-line-width-control) solid CanvasText;
+  .ds-banner__panel {
+    border-block-end: var(--ds-line-width-control) solid CanvasText;
   }
 }

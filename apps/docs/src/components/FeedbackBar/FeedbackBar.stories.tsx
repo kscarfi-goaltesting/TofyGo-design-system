@@ -1,5 +1,5 @@
-import { feedbackKinds } from '@tofygo/core';
-import { FeedbackBar, Stack } from '@tofygo/ui';
+import { feedbackKinds } from '@ds/core';
+import { FeedbackBar, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

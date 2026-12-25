@@ -1,7 +1,7 @@
 ---
 description: "iOS ve Android’de klavye açılınca odaktaki alanı ve ana butonu görünür tutan form kabı."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "KeyboardAwareForm"
   - "klavye açılınca form"

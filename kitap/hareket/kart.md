@@ -1,7 +1,7 @@
 ---
 description: "Kart ortasından döner. Yarıda dokunulursa oradan geri döner."
 icon: wand-magic-sparkles
-tone: dusk
+tone: welcome
 keywords:
   - "hareket"
   - "animasyon"

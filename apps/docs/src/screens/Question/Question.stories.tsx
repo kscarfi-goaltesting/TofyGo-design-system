@@ -1,4 +1,4 @@
-import { TofyProvider } from '@tofygo/ui';
+import { AppProvider } from '@ds/ui';
 import { useState } from 'react';
 import { silentAudio } from '../../media/demo-sound.ts';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -60,7 +60,7 @@ export default meta;
 function Loop(props: QuestionProps) {
   const [round, setRound] = useState(0);
   return (
-    <TofyProvider createAudio={talk}>
+    <AppProvider createAudio={talk}>
       <Question
         {...props}
         key={round}
@@ -69,7 +69,7 @@ function Loop(props: QuestionProps) {
           setRound(round + 1);
         }}
       />
-    </TofyProvider>
+    </AppProvider>
   );
 }
 

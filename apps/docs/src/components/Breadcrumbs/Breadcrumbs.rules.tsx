@@ -1,4 +1,4 @@
-import { Breadcrumbs, PageHeader, Stack, Text } from '@tofygo/ui';
+import { Breadcrumbs, PageHeader, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const go = () => {};

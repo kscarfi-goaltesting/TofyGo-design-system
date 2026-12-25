@@ -22,14 +22,14 @@ describe('LessonProgress', () => {
     await expect.element(getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1');
   });
 
-  it('biten her soru bir pati izi bırakır; on sorudan uzunsa çubuk çentiklere bölünür', async () => {
+  it('biten her soru bir amblem izi bırakır; on sorudan uzunsa çubuk çentiklere bölünür', async () => {
     const { container, update } = await render(<LessonProgress value={6} total={10} lessonId="a" />);
-    const seen = (part: string) => container.querySelectorAll(`.tg-lesson-progress__${part}[data-visible]`).length;
-    expect(container.querySelectorAll('.tg-lesson-progress__print')).toHaveLength(10);
+    const seen = (part: string) => container.querySelectorAll(`.ds-lesson-progress__${part}[data-visible]`).length;
+    expect(container.querySelectorAll('.ds-lesson-progress__print')).toHaveLength(10);
     expect(seen('print')).toBe(6);
     await update(<LessonProgress value={6} total={12} lessonId="b" />);
-    expect(container.querySelectorAll('.tg-lesson-progress__print')).toHaveLength(0);
-    expect(container.querySelectorAll('.tg-lesson-progress__notch')).toHaveLength(11);
+    expect(container.querySelectorAll('.ds-lesson-progress__print')).toHaveLength(0);
+    expect(container.querySelectorAll('.ds-lesson-progress__notch')).toHaveLength(11);
     expect(seen('notch')).toBe(5);
   });
 
@@ -62,9 +62,9 @@ describe('LessonProgress', () => {
         <LessonProgress value={10} total={10} onClose={() => {}} />
       </div>,
     );
-    const track = container.querySelector('.tg-lesson-progress__track')!.getBoundingClientRect();
-    // Çizimin saydam payı değil, yastığın ve parmakların kapladığı yer.
-    const prints = [...container.querySelectorAll('.tg-lesson-progress__print')].map((print) => {
+    const track = container.querySelector('.ds-lesson-progress__track')!.getBoundingClientRect();
+    // Çizimin saydam payı değil, gövdenin ve parçaların kapladığı yer.
+    const prints = [...container.querySelectorAll('.ds-lesson-progress__print')].map((print) => {
       const shapes = [...print.querySelectorAll('path, ellipse')].map((shape) => shape.getBoundingClientRect());
       return { left: Math.min(...shapes.map(({ left }) => left)), right: Math.max(...shapes.map(({ right }) => right)), top: Math.min(...shapes.map(({ top }) => top)), bottom: Math.max(...shapes.map(({ bottom }) => bottom)) };
     });
@@ -82,7 +82,7 @@ describe('LessonProgress', () => {
 
   it('sayı uzayınca çubuk kısalmaz', async () => {
     const { container, update } = await render(<LessonProgress value={9} total={10} />);
-    const width = () => container.querySelector('.tg-lesson-progress__track')!.getBoundingClientRect().width;
+    const width = () => container.querySelector('.ds-lesson-progress__track')!.getBoundingClientRect().width;
     const before = width();
     await update(<LessonProgress value={10} total={10} />);
     expect(width()).toBe(before);

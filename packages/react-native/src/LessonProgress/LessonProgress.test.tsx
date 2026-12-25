@@ -1,5 +1,5 @@
 import { userEvent } from '@testing-library/react-native';
-import { getTokens } from '@tofygo/tokens/native';
+import { getTokens } from '@ds/tokens/native';
 import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { LessonProgress } from './LessonProgress.tsx';
@@ -18,7 +18,7 @@ describe('LessonProgress', () => {
     expect(getByRole('progressbar')).toHaveAccessibilityValue({ now: 1 });
   });
 
-  it('biten her soru bir pati izi bırakır; on sorudan uzunsa çubuk çentiklere bölünür', async () => {
+  it('biten her soru bir amblem izi bırakır; on sorudan uzunsa çubuk çentiklere bölünür', async () => {
     const { getByRole, update } = await render(<LessonProgress value={6} total={10} lessonId="a" />);
     // İlk parça dolan kısımdır, kalanı izler ya da çentiklerdir.
     const marks = () => (getByRole('progressbar').children[0] as unknown as { children: { props: { style: unknown } }[] }).children.slice(1).map(({ props }) => StyleSheet.flatten(props.style as never) as { opacity: number });

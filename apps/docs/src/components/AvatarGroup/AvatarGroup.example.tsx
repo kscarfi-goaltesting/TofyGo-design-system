@@ -1,10 +1,10 @@
-import { AvatarGroup, Card, Heading, Stack } from '@tofygo/ui';
+import { AvatarGroup, Card, Heading, Stack } from '@ds/ui';
 
 const children = [
-  { id: 'a', name: 'Ada', ink: 'city-park' },
-  { id: 'b', name: 'Deniz', ink: 'passport' },
-  { id: 'c', name: 'Emre', ink: 'dusk' },
-  { id: 'd', name: 'Lina', ink: 'street-light' },
+  { id: 'a', name: 'Ada', color: 3 },
+  { id: 'b', name: 'Deniz', color: 1 },
+  { id: 'c', name: 'Emre', color: 2 },
+  { id: 'd', name: 'Lina', color: 4 },
 ] as const;
 
 export default function Example() {

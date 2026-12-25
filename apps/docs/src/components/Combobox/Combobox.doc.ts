@@ -12,10 +12,10 @@ export default {
   anatomy: {
     story: 'Chosen',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Neyin seçildiği. Hep görünür.' },
-      { name: 'Alan', selector: '.tg-field__control', text: 'Yazdıkça liste süzülür. Seçince adı burada durur.' },
-      { name: 'Temizle', selector: '.tg-field-action', text: 'Yalnızca doluyken görünür. İmleç alanda kalır.' },
-      { name: 'Aç', selector: '.tg-combobox__arrow', text: 'Yazmadan bütün listeyi gösterir.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Neyin seçildiği. Hep görünür.' },
+      { name: 'Alan', selector: '.ds-field__control', text: 'Yazdıkça liste süzülür. Seçince adı burada durur.' },
+      { name: 'Temizle', selector: '.ds-field-action', text: 'Yalnızca doluyken görünür. İmleç alanda kalır.' },
+      { name: 'Aç', selector: '.ds-combobox__arrow', text: 'Yazmadan bütün listeyi gösterir.' },
     ],
   },
   rules: [

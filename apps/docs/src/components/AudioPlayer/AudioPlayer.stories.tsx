@@ -1,5 +1,5 @@
-import { audioPlayerSizes, type AudioPlayerProps, type CreateAudio } from '@tofygo/core';
-import { AudioPlayer, Grid, TofyProvider } from '@tofygo/ui';
+import { audioPlayerSizes, type AudioPlayerProps, type CreateAudio } from '@ds/core';
+import { AudioPlayer, Grid, AppProvider } from '@ds/ui';
 import { useEffect, useRef, useState } from 'react';
 import { silentAudio } from '../../media/demo-sound.ts';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -63,9 +63,9 @@ function Listening({ playing = false, open = false, ...props }: ListeningProps) 
     return () => clearTimeout(next);
   }, [step, open, playing]);
   return (
-    <TofyProvider createAudio={createAudio}>
+    <AppProvider createAudio={createAudio}>
       <AudioPlayer {...props} ref={root as never} />
-    </TofyProvider>
+    </AppProvider>
   );
 }
 
@@ -84,9 +84,9 @@ export const Default: Story = {};
 /** Daha dokunulmamış: süre bilinmez, çubuk ve atlama butonları kapalıdır. */
 export const BeforeSound: Story = {
   render: (args) => (
-    <TofyProvider createAudio={silentAudio(length)}>
+    <AppProvider createAudio={silentAudio(length)}>
       <AudioPlayer {...args} />
-    </TofyProvider>
+    </AppProvider>
   ),
 };
 export const Large: Story = { args: { size: 'lg' } };
@@ -95,9 +95,9 @@ export const OneSpeed: Story = { args: { speeds: [1] } };
 /** Ses gelmezse çubuk değil cümle söyler; yazılı metin yine okunur. */
 export const NoSound: Story = {
   render: () => (
-    <TofyProvider createAudio={(_source, emit) => ({ play: () => emit({ type: 'error' }), pause: () => {}, seek: () => {}, setRate: () => {}, dispose: () => {} })}>
+    <AppProvider createAudio={(_source, emit) => ({ play: () => emit({ type: 'error' }), pause: () => {}, seek: () => {}, setRate: () => {}, dispose: () => {} })}>
       <AudioPlayer title="The little seal" source="the-little-seal.mp3" transcript={transcript} />
-    </TofyProvider>
+    </AppProvider>
   ),
 };
 /** İki boy, yazısı açık, daha dokunulmamış ve çalan hâl. */
@@ -108,9 +108,9 @@ export const Overview: Story = {
         <Listening key={size} size={size} title={`Size ${size}`} source={`${size}.mp3`} transcript={transcript} />
       ))}
       <Listening title="With the words" source="words.mp3" transcript={transcript} open />
-      <TofyProvider createAudio={silentAudio(length)}>
+      <AppProvider createAudio={silentAudio(length)}>
         <AudioPlayer title="Not touched yet" source="new.mp3" transcript={transcript} />
-      </TofyProvider>
+      </AppProvider>
       <Listening title="Playing" source="playing.mp3" transcript={transcript} playing />
     </Grid>
   ),

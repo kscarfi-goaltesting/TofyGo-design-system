@@ -1,7 +1,7 @@
 import { Children, useState, type ReactNode } from 'react';
 import { useWindowDimensions, type TextLayoutEvent } from 'react-native';
-import { smallestText, titleLetterWidth, wordScale } from '@tofygo/core';
-import type { TypeStyle } from '@tofygo/tokens/native';
+import { smallestText, titleLetterWidth, wordScale } from '@ds/core';
+import type { TypeStyle } from '@ds/tokens/native';
 import { shrinkText, textScale } from './text-scale.ts';
 
 /** Yazı kendi boyunun yarısından ve en küçük yazıdan küçük olmaz. */

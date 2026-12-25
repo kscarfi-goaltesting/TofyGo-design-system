@@ -1,7 +1,7 @@
-import type { TofyPose } from '@tofygo/core';
+import type { CharacterPose } from '@ds/core';
 
 /** Her pozun yeri. Storybook'un Tofy sayfası ve kitap aynı listeyi okur; bu dosya bu yüzden React ve tarayıcı istemez. */
-export const poseUses: Readonly<Record<TofyPose, string>> = {
+export const poseUses: Readonly<Record<CharacterPose, string>> = {
   passport: 'Karşılamada, selamın ardından.',
   suitcase: 'Yola çıkarken: yeni şehir ya da yeni bölüm açılınca.',
   map: 'Sıradaki şehir seçilirken ve boş haritada.',

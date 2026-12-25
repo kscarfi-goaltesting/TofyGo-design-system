@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { tableSizes, type TableColumn, type TableSort } from '@tofygo/core';
+import { tableSizes, type TableColumn, type TableSort } from '@ds/core';
 import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
 import { Badge } from '../Badge/Badge.tsx';
 import { Table } from './Table.tsx';
@@ -47,7 +47,7 @@ describe('Table', () => {
   it.each(tableSizes.flatMap((size) => [false, true].map((selects) => [size, selects] as const)))('%s boyunda satır, rozet varken de token’daki yüksekliktedir (seçme: %s)', async (size, selects) => {
     const withBadge = columns.map((column) => (column.id === 'level' ? { ...column, cell: () => <Badge tone="correct">Easy</Badge> } : column));
     const { container } = await render(<Table {...base} size={size} columns={withBadge} {...(selects && { selected: [], onSelectedChange: () => {} })} />, adult);
-    const wanted = parseFloat(getComputedStyle(container.querySelector('.tg-table')!).getPropertyValue(`--tg-table-row-${size}`));
+    const wanted = parseFloat(getComputedStyle(container.querySelector('.ds-table')!).getPropertyValue(`--ds-table-row-${size}`));
     expect(wanted).toBe({ xs: 40, sm: 48, md: 56 }[size]);
     expect([...container.querySelectorAll('tr')].map((row) => row.getBoundingClientRect().height)).toEqual([wanted, wanted, wanted]);
   });
@@ -126,7 +126,7 @@ describe('Table', () => {
     expect(touchGap(tools)).toBeGreaterThanOrEqual(8);
     // Kutu, kartların kutusuyla aynı sütundadır.
     expect(all.getBoundingClientRect().left).toBe(getByRole('checkbox', { name: 'Select Food' }).element().getBoundingClientRect().left);
-    const table = container.querySelector('.tg-table')!;
+    const table = container.querySelector('.ds-table')!;
     expect(table.scrollWidth).toBeLessThanOrEqual(width);
     expect(tools[2]!.getBoundingClientRect().right).toBeLessThanOrEqual(table.getBoundingClientRect().right + 0.5);
   });

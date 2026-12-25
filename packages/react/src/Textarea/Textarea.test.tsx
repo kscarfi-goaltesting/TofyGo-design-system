@@ -1,11 +1,11 @@
 import { userEvent } from 'vitest/browser';
-import { textareaSizes } from '@tofygo/core';
+import { textareaSizes } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { TextField } from '../TextField/TextField.tsx';
 import { Textarea } from './Textarea.tsx';
 
-const heights = (container: Element) => [...container.querySelectorAll('.tg-field__box')].map((box) => Math.round(box.getBoundingClientRect().height));
+const heights = (container: Element) => [...container.querySelectorAll('.ds-field__box')].map((box) => Math.round(box.getBoundingClientRect().height));
 const lines = (count: number) => Array.from({ length: count }, (_, index) => `Line ${index + 1}`).join('\n');
 
 describe('Textarea', () => {
@@ -47,7 +47,7 @@ describe('Textarea', () => {
 
   it('boşluğuna basınca da yazmaya başlanır', async () => {
     const { container, getByLabelText } = await render(<Textarea label="Story" size="lg" />);
-    await userEvent.click(container.querySelector('.tg-field__box')!, { position: { x: 4, y: 20 } });
+    await userEvent.click(container.querySelector('.ds-field__box')!, { position: { x: 4, y: 20 } });
     await expect.element(getByLabelText('Story')).toHaveFocus();
   });
 
@@ -57,7 +57,7 @@ describe('Textarea', () => {
     const status = container.querySelector('[role="status"]')!;
     expect(status.textContent).toBe('');
     await userEvent.click(getByLabelText('Note'));
-    await userEvent.keyboard('{End}o Tofy');
+    await userEvent.keyboard('{End}o Ada');
     await expect.element(getByLabelText('Note')).toHaveValue('Hello ');
     expect(status.textContent).toBe('The field is full.');
   });
@@ -81,7 +81,7 @@ describe('Textarea', () => {
         <Textarea label="Default" placeholder="I saw a…" />
         <Textarea label="Not yet" status="not-yet" message="Add one more sentence." />
         <Textarea label="Correct" status="correct" message="Your story has two sentences." />
-        <Textarea label="Limit" maxLength={4} defaultValue="Tofy" />
+        <Textarea label="Limit" maxLength={4} defaultValue="Moon" />
         <Textarea label="Read only" readOnly value="A cat." />
         <Textarea label="Disabled" disabled value="A cat." />
       </>,

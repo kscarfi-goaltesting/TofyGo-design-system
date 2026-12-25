@@ -9,7 +9,7 @@
 export interface Joined { what: string; why: string; inside?: string; each?: string; painted?: true; pair?: 'field' | 'companion' }
 
 export const joined: Joined[] = [
-  { what: 'SegmentedControl, LanguageSwitch, ThemeSwitch', inside: '.tg-segmented-control, [role=radiogroup]', painted: true, why: 'Tek şerit, içinde kayan tek seçim. Araya boşluk girince ayrı düğmeler gibi görünür; yanlış parça bir dokunuşla düzelir' },
+  { what: 'SegmentedControl, LanguageSwitch, ThemeSwitch', inside: '.ds-segmented-control, [role=radiogroup]', painted: true, why: 'Tek şerit, içinde kayan tek seçim. Araya boşluk girince ayrı düğmeler gibi görünür; yanlış parça bir dokunuşla düzelir' },
   { what: 'Tabs', inside: '[role=tablist]', why: 'Sekmeler tek satırdır, seçim çizgisi birinden öbürüne kayar. Yanlış sekme bir dokunuşla düzelir' },
   { what: 'Açılan listeler: Select, Combobox, TimePicker, DropdownMenu, ContextMenu', inside: '[role=listbox], [role=menu]', why: 'Liste tek kontroldür, satırları en az 48 px yüksektir. Boşluk, listenin ortasında basılmayan şeritler bırakır' },
   { what: 'Table başlığı', inside: 'thead, [role=row]:has(> [role=columnheader])', why: 'Sütun başlığı hücresinin tamamından basılır, hücreler bitişiktir. Yanlış sıralama bir dokunuşla geri döner' },

@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text as NativeText, View } from 'react-native';
-import { ReportCardTexts, useMessages, type ReportCardProps as CoreReportCardProps } from '@tofygo/core';
-import { ChartIcon } from '@tofygo/icons';
+import { ReportCardTexts, useMessages, type ReportCardProps as CoreReportCardProps } from '@ds/core';
+import { ChartIcon } from '@ds/icons';
 import { EmptyState } from '../EmptyState/EmptyState.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { Text } from '../Text/Text.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { ContainerScope, RowContext, useContainer, useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';

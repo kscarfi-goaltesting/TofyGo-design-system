@@ -1,7 +1,7 @@
 ---
 description: "İner ve koyulaşır. Bırakınca döner, koyu ton biraz geç silinir."
 icon: wand-magic-sparkles
-tone: dusk
+tone: welcome
 keywords:
   - "hareket"
   - "animasyon"

@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { useMessages, WordCardTexts, type WordCardProps as CoreWordCardProps } from '@tofygo/core';
+import { useMessages, WordCardTexts, type WordCardProps as CoreWordCardProps } from '@ds/core';
 import { useUpTo } from '../internal/container.tsx';
 import { Lit, useLitTokens } from '../internal/lit.tsx';
 import type { NativeProps } from '../internal/native-props.ts';

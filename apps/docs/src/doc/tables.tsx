@@ -51,7 +51,7 @@ function TypeTable({ type }: { type: TypeApi }) {
         <caption>
           <code className="doc-code">{type.name}</code> {type.text}
         </caption>
-        <thead className="tg-hidden">
+        <thead className="ds-hidden">
           <tr>
             <th scope="col">Ad</th>
             <th scope="col">Anlamı ve değerleri</th>
@@ -118,8 +118,8 @@ export function TokenTable({ tokens, title }: { tokens: TokenMeta[]; title: stri
   return (
     <div className="doc-table doc-table--tokens" tabIndex={0} role="region" aria-label={title}>
       <table>
-        <caption className="tg-hidden">{title}</caption>
-        <thead className="tg-hidden">
+        <caption className="ds-hidden">{title}</caption>
+        <thead className="ds-hidden">
           <tr>
             <th scope="col">Token</th>
             <th scope="col">Değer ve kaynak</th>
@@ -192,7 +192,7 @@ export function SizesTable({ name, table, audience, audiences, story }: { name: 
       <h3 className="doc-h3">Boylar</h3>
       <div className="doc-table doc-table--sizes" tabIndex={0} role="region" aria-label={`${name} boyları`} data-below={below || undefined} ref={box}>
         <table>
-          <caption className="tg-hidden">{name} boyları</caption>
+          <caption className="ds-hidden">{name} boyları</caption>
           <thead>
             <tr>
               <th scope="col">Boy</th>

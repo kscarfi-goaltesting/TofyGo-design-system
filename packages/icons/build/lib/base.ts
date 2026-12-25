@@ -1,9 +1,9 @@
-// Tariflerin üzerine kurulabileceği hazır çizimler: pakete alınmış Solar ve marka ikonları.
+// Tariflerin üzerine kurulabileceği hazır çizimler.
 import { readFileSync } from 'node:fs';
 import { flatten, parsePath, subpaths, transformSegments, type Point, type Polygon, type Segment } from './path.ts';
 import { reverse, signedArea } from './shapes.ts';
 
-const root = new URL('../../source/', import.meta.url);
+const source = new URL('../../source/', import.meta.url);
 
 export interface SourcePath {
   d: string;
@@ -57,8 +57,10 @@ function toNonZero(segments: Segment[]): Segment[] {
   });
 }
 
-function load(folder: string, name: string, scale: number): Segment[][] {
-  const { paths } = readSvg(readFileSync(new URL(`${folder}/${name}.svg`, root), 'utf8'), name);
+/** Dosyadaki yollar, 24'lük ızgarada. */
+export function drawingOf(file: URL | string, name: string): Segment[][] {
+  const { size, paths } = readSvg(readFileSync(file, 'utf8'), name);
+  const scale = 24 / size;
   return paths.map((p) => {
     const s = transformSegments(parsePath(p.d), [scale, 0, 0, scale, 0, 0]);
     return p.evenOdd ? toNonZero(s) : s;
@@ -66,7 +68,4 @@ function load(folder: string, name: string, scale: number): Segment[][] {
 }
 
 /** Pakete alınmış bir Solar ikonunun yolları (`source/solar`). */
-export const solar = (name: string): Segment[][] => load('solar', name, 1);
-
-/** Bir marka ikonunun alt yolları, 24'lük ızgarada (`source/tofygo`). */
-export const brand = (name: string): Segment[][] => load('tofygo', name, 0.25).flatMap((s) => subpaths(s));
+export const solar = (name: string): Segment[][] => drawingOf(new URL(`solar/${name}.svg`, source), name);

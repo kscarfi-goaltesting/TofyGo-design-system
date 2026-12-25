@@ -1,11 +1,11 @@
 import type { ReactNode, Ref } from 'react';
 import { StyleSheet, Text, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import type { FieldStatus, SoundName } from '@tofygo/core';
-import { CheckIcon, MinusIcon, type IconData } from '@tofygo/icons';
-import { overrideColors, type Tokens } from '@tofygo/tokens/native';
+import type { FieldStatus, SoundName } from '@ds/core';
+import { CheckIcon, MinusIcon, type IconData } from '@ds/icons';
+import { overrideColors, type Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
-import { TokensContext, useTokens } from '../TofyProvider/context.ts';
+import { TokensContext, useTokens } from '../AppProvider/context.ts';
 import { restOfRow } from './container.tsx';
 import { InkContext } from './ink.ts';
 import { BesideLine } from './line-box.tsx';

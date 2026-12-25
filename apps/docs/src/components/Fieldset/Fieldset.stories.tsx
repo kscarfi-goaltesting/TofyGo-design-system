@@ -1,4 +1,4 @@
-import { Card, CheckboxGroup, Fieldset, Grid, RadioGroup, Stack, Switch, TextField } from '@tofygo/ui';
+import { Card, CheckboxGroup, Fieldset, Grid, RadioGroup, Stack, Switch, TextField } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'Open',
     parts: [
-      { name: 'Buton', selector: '.tg-button', text: 'İpucunu açar ve kapatır. Ana butondan sakindir.' },
-      { name: 'Tofy', selector: '.tg-tofy-stage', text: 'Elini çenesine koyup düşünür. Çocukla birlikte düşündüğünü gösterir.' },
-      { name: 'Söz', selector: '.tg-speech-bubble', text: 'En çok iki cümle. Nereye bakılacağını söyler.' },
+      { name: 'Buton', selector: '.ds-button', text: 'İpucunu açar ve kapatır. Ana butondan sakindir.' },
+      { name: 'Tofy', selector: '.ds-character-stage', text: 'Elini çenesine koyup düşünür. Çocukla birlikte düşündüğünü gösterir.' },
+      { name: 'Söz', selector: '.ds-speech-bubble', text: 'En çok iki cümle. Nereye bakılacağını söyler.' },
     ],
   },
   rules: [
@@ -52,5 +52,5 @@ export default {
     says: ['Show a hint, button', 'Tofy says: Look at the sky in the picture.', 'Hide the hint, button'],
     notes: ['Bir basışla açılınca ipucu kendiliğinden bir kez okunur.', 'Tofy süstür, okunmaz.'],
   },
-  related: ['SpeechBubble', 'FeedbackBar', 'AnswerGroup', 'TofyStage'],
+  related: ['SpeechBubble', 'FeedbackBar', 'AnswerGroup', 'CharacterStage'],
 } satisfies ComponentDoc;

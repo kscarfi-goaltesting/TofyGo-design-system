@@ -1,7 +1,7 @@
 ---
 description: "Öğretmenin paneli. Çocuklar yalnızca ada göre dizilir; puan sütunu ve kıyas yoktur."
 icon: chalkboard-user
-tone: paper
+tone: record
 keywords:
   - "Öğretmen paneli"
   - "örnek ekran"
@@ -162,7 +162,7 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
               >
                 <ReportBars caption="Children" items={questionTypes} />
               </ReportCard>
-              <Surface tone="mint" paw="bottom-right" padding="lg" rounded>
+              <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
                 <Stack gap="xs">
                   <Text strong>Good news</Text>
                   <Heading level={2} size="title">
@@ -321,7 +321,7 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
               >
                 <ReportBars caption="Children" items={questionTypes} />
               </ReportCard>
-              <Surface tone="mint" paw="bottom-right" padding="lg" rounded>
+              <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
                 <Stack gap="xs">
                   <Text strong>Good news</Text>
                   <Heading level={2} size="title">

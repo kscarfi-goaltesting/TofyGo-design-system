@@ -1,4 +1,4 @@
-import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@tofygo/icons';
+import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@ds/icons';
 import { words } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 import { FamilyReport } from './FamilyReport.tsx';

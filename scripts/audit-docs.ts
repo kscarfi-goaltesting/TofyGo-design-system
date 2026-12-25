@@ -59,9 +59,9 @@ const headings = (page: Page) =>
 /** Prop panelinde her satırın bir seçilisi olmalı: örneğin o an neyle çizildiği panelden okunur. */
 const unset = (page: Page) =>
   page.evaluate(() => {
-    const rows = [...document.querySelectorAll('.doc-play__props [role="radiogroup"], .doc-play__props .tg-option-value')];
+    const rows = [...document.querySelectorAll('.doc-play__props [role="radiogroup"], .doc-play__props .ds-option-value')];
     const empty = rows.filter((row) => (row.matches('[role="radiogroup"]') ? !row.querySelector('input:checked, [aria-checked="true"]') : row.hasAttribute('data-empty')));
-    const nameOf = (row: Element) => row.closest('.tg-field')?.querySelector('.tg-field__label')?.textContent ?? row.outerHTML.slice(0, 80);
+    const nameOf = (row: Element) => row.closest('.ds-field')?.querySelector('.ds-field__label')?.textContent ?? row.outerHTML.slice(0, 80);
     return empty.length ? `panelde seçilisi olmayan satır: ${empty.map(nameOf).join(', ')}` : null;
   });
 

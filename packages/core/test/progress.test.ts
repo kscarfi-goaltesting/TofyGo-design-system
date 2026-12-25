@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
-  fillPaw,
+  fillEmblem,
   inkGain,
-  isPawDone,
+  isEmblemDone,
   journey,
   journeyStop,
   lessonProgress,
   orderSkills,
-  pawProgress,
+  skillProgress,
   readWatch,
   runMachine,
   startWatch,
@@ -26,34 +26,34 @@ describe('ders ilerlemesi', () => {
   });
 });
 
-describe('pati ilerlemesi', () => {
-  it('parmak sırası gelen verinin sırasından etkilenmez', () => {
+describe('beceri ilerlemesi', () => {
+  it('parçaların sırası gelen verinin sırasından etkilenmez', () => {
     expect(orderSkills({ writing: true, reading: true, speaking: false })).toEqual(['reading', 'writing']);
   });
 
   it('ilk çizimde dolum canlandırılmaz', () => {
-    expect(pawProgress({ reading: true })).toEqual({ done: ['reading'], filling: [], duration: 0 });
+    expect(skillProgress({ reading: true })).toEqual({ done: ['reading'], filling: [], duration: 0 });
   });
 
-  it('birden çok parmak 110 ms arayla dolar', () => {
-    const paw = fillPaw(pawProgress({ listening: true }), { reading: true, listening: true, writing: true });
-    expect(paw.done).toEqual(['reading', 'listening', 'writing']);
-    expect(paw.filling).toEqual([
+  it('birden çok parça 110 ms arayla dolar', () => {
+    const emblem = fillEmblem(skillProgress({ listening: true }), { reading: true, listening: true, writing: true });
+    expect(emblem.done).toEqual(['reading', 'listening', 'writing']);
+    expect(emblem.filling).toEqual([
       { skill: 'reading', delay: 0 },
       { skill: 'writing', delay: 110 },
     ]);
-    expect(paw.duration).toBe(450);
-    expect(isPawDone(paw)).toBe(false);
+    expect(emblem.duration).toBe(450);
+    expect(isEmblemDone(emblem)).toBe(false);
   });
 
-  it('dolu parmak boşalmaz, veri değişmediyse durum da değişmez', () => {
-    const paw = pawProgress({ reading: true, listening: true });
-    expect(fillPaw(paw, { reading: true })).toBe(paw);
-    expect(fillPaw(paw, {})).toBe(paw);
+  it('dolu parça boşalmaz, veri değişmediyse durum da değişmez', () => {
+    const emblem = skillProgress({ reading: true, listening: true });
+    expect(fillEmblem(emblem, { reading: true })).toBe(emblem);
+    expect(fillEmblem(emblem, {})).toBe(emblem);
   });
 
   it('dördü de dolunca şehir biter', () => {
-    expect(isPawDone(pawProgress({ reading: true, listening: true, speaking: true, writing: true }))).toBe(true);
+    expect(isEmblemDone(skillProgress({ reading: true, listening: true, speaking: true, writing: true }))).toBe(true);
   });
 });
 

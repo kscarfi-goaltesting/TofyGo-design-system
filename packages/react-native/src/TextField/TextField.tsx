@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { StyleSheet, Text, TextInput, type TextInputInstance, type TextInputProps } from 'react-native';
-import { realLimit, TextFieldTexts, useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@tofygo/core';
+import { realLimit, TextFieldTexts, useControllableState, useMessages, type TextFieldKind, type TextFieldProps as CoreTextFieldProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { useApp, useTokens } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { useRoomyInput } from '../internal/field-input.ts';
@@ -27,7 +27,7 @@ export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit
   const disabled = useDisabled(off);
   const maxLength = realLimit(most);
   const messages = useMessages(TextFieldTexts);
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const t = useTokens();
   const input = useRef<TextInputInstance>(null);
   const [focused, setFocused] = useState(false);

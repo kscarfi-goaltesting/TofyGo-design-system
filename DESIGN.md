@@ -1,6 +1,6 @@
 # TofyGo design language
 
-For tools that draw or write interfaces. Tables between `tg:begin` and `tg:end` come from the design tokens; do not copy values from anywhere else. How to write the code is in [AGENTS.md](AGENTS.md).
+For tools that draw or write interfaces. Tables between `ds:begin` and `ds:end` come from the design tokens; do not copy values from anywhere else. How to write the code is in [AGENTS.md](AGENTS.md).
 
 ## Feel
 
@@ -19,7 +19,7 @@ Use roles, not color names. Each role changes by itself in dark mode and in high
 
 Surfaces:
 
-<!-- tg:begin color-surface -->
+<!-- ds:begin color-surface -->
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
 | `surface.canvas` | `#f7f5ff` | `#241640` | Page background |
@@ -29,15 +29,15 @@ Surfaces:
 | `surface.sunken` | `#efe8fb` | `#241640` | A sunken area inside a card |
 | `surface.selected` | `#efe8fb` | `#4a3175` | Selected row or option |
 | `surface.overlay` | `#ffffff` | `#3a2462` | Dialog, Sheet, Popover, Toast |
-| `surface.paper` | `#fff4e0` | `#3a2462` | Passport page and speech bubble |
+| `surface.record` | `#fff4e0` | `#3a2462` | Passport page and speech bubble |
 | `surface.inverse` | `#3a2462` | `#f7f5ff` | Inverse background: Tooltip |
 | `surface.media` | `#241640` | `#241640` | Behind a video |
 | `scrim` | `#241640a3` | `#241640cc` | The cover behind an overlay |
-<!-- tg:end -->
+<!-- ds:end -->
 
 Text:
 
-<!-- tg:begin color-text -->
+<!-- ds:begin color-text -->
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
 | `text.default` | `#3a2462` | `#f7f5ff` | All text |
@@ -49,37 +49,37 @@ Text:
 | `text.on-secondary` | `#3a2462` | `#f7f5ff` | On the secondary button |
 | `text.on-accent` | `#3a2462` | `#3a2462` | On the accent button |
 | `text.on-correct` | `#3a2462` | `#3a2462` | On correct green; never white |
-| `text.on-not-yet` | `#3a2462` | `#3a2462` | On not-yet yellow; never white |
-| `text.on-critical` | `#ffffff` | `#3a2462` | On the delete button |
+| `text.on-not-yet` | `#3a2462` | `#3a2462` | On the not-yet fill; never white |
+| `text.on-danger` | `#ffffff` | `#3a2462` | On the delete button |
 | `text.on-media` | `#ffffff` | `#ffffff` | Controls on video and pictures |
-<!-- tg:end -->
+<!-- ds:end -->
 
 Fills:
 
-<!-- tg:begin color-fill -->
+<!-- ds:begin color-fill -->
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
 | `fill.primary.default` | `#8350da` | `#b596e9` | Primary button; one on a screen |
 | `fill.primary.pressed` | `#7345c4` | `#a98ae0` | Primary button while pressed |
 | `fill.secondary.default` | `#e3ddfc` | `#5b4386` | Secondary button |
-| `fill.accent.default` | `#ffd966` | `#ffd966` | Accent button, only on passport and night surfaces |
+| `fill.accent.default` | `#ffd966` | `#ffd966` | Accent button, only on the `brand` and `finale` tones |
 | `fill.neutral.default` | `#efe8fb` | `#4a3175` | Badge, chip and icon button background |
 | `fill.correct.default` | `#57b269` | `#57b269` | Correct answer and confirmation |
 | `fill.correct.subtle` | `#c8f0d0` | `#c8f0d0` | Background of the correct option |
 | `fill.not-yet.default` | `#ffd966` | `#ffd966` | Not yet; at most one area on a screen |
 | `fill.not-yet.subtle` | `#ffecb3` | `#ffecb3` | Background of the not-yet option |
 | `fill.info.default` | `#8350da` | `#b596e9` | Information |
-| `fill.critical.default` | `#3a2462` | `#f7f5ff` | Delete; adult screens only, with a trash icon and a verb |
+| `fill.danger.default` | `#3a2462` | `#f7f5ff` | Delete; adult screens only, with a trash icon and a verb |
 | `fill.disabled` | `#efe8fb` | `#3a2462` | Disabled control |
 | `fill.progress.full` | `#8350da` | `#b596e9` | Filled bar, switch that is on, filled finger |
 | `fill.progress.empty` | `#d7cbf7` | `#5b4386` | Empty part of a bar, switch that is off, empty finger |
 | `fill.star.full` | `#3a2462` | `#ffd966` | Full star |
 | `fill.star.empty` | `#d7cbf7` | `#5b4386` | Empty star: light lilac, not gray |
-<!-- tg:end -->
+<!-- ds:end -->
 
 Borders and icons:
 
-<!-- tg:begin color-border -->
+<!-- ds:begin color-border -->
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
 | `border.control` | `#8066b4` | `#9c86cc` | Answer option, input, quiet button |
@@ -94,29 +94,29 @@ Borders and icons:
 | `icon.primary` | `#8350da` | `#b596e9` | Brand purple icon |
 | `icon.correct` | `#2f6b3b` | `#57b269` | Correct mark |
 | `icon.not-yet` | `#765e04` | `#ffd966` | Not-yet mark |
-<!-- tg:end -->
+<!-- ds:end -->
 
 Brand surfaces, used through `<Surface tone="…">` and `<SafeAreaScreen tone="…">`:
 
-<!-- tg:begin color-tone -->
+<!-- ds:begin color-tone -->
 | Tone | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `morning` | `#f7f5ff` | `#241640` | Brand surface, very light |
-| `lilac` | `#e3ddfc` | `#2f1d52` | Loading screen |
-| `dusk` | `#b596e9` | `#4a3175` | Welcome screen |
-| `paper` | `#fff4e0` | `#2f1d52` | Passport and empty screen |
-| `sun` | `#ffecb3` | `#2f1d52` | Parent gate and offline screen |
-| `mint` | `#c8f0d0` | `#2f1d52` | Green surface |
-| `coral` | `#ffd4cc` | `#2f1d52` | Coral surface; decoration, never an error |
-| `passport` | `#8350da` | `#7345c4` | Journey screen; parts inside it use dark mode |
-| `night` | `#3a2462` | `#3a2462` | First stamp and end of the day; parts inside it use dark mode |
-| `street-light` | `#ffd966` | `#ffd966` | The one highlighted area; parts inside it use light mode |
-<!-- tg:end -->
+| `page` | `#f7f5ff` | `#241640` | Brand surface, very light |
+| `calm` | `#e3ddfc` | `#2f1d52` | Loading screen |
+| `welcome` | `#b596e9` | `#4a3175` | Welcome screen |
+| `record` | `#fff4e0` | `#2f1d52` | Passport and empty screen |
+| `notice` | `#ffecb3` | `#2f1d52` | Parent gate and offline screen |
+| `success` | `#c8f0d0` | `#2f1d52` | Green surface |
+| `play` | `#ffd4cc` | `#2f1d52` | Coral surface; decoration, never an error |
+| `brand` | `#8350da` | `#7345c4` | Journey screen; parts inside it use dark mode |
+| `finale` | `#3a2462` | `#3a2462` | First stamp and end of the day; parts inside it use dark mode |
+| `accent` | `#ffd966` | `#ffd966` | The one highlighted area; parts inside it use light mode |
+<!-- ds:end -->
 
 - White text stands only on passport purple and night train. On green and yellow the text is dark.
-- There is no red and no gray or black. A miss is `not-yet`, deleting is `critical`.
+- There is no red and no gray or black. A miss is `not-yet`, deleting is `danger`.
 - Coral is decoration. It never means an error.
-- Bright yellow (`fill.not-yet.default`, `fill.accent.default`, the `street-light` tone) fills at most one area on a screen.
+- Bright yellow (`fill.not-yet.default`, `fill.accent.default`, the `accent` tone) fills at most one area on a screen.
 - Color never carries meaning alone. A state has an icon or a shape, a word and a color.
 - `#CF8B5C` belongs to Tofy only.
 - Drawings, stamps and Tofy keep their colors in dark mode; only the surface behind them changes.
@@ -125,7 +125,7 @@ Brand surfaces, used through `<Surface tone="…">` and `<SafeAreaScreen tone="�
 
 Two typefaces. Baloo 2 is for screen titles, section titles and card names. Atkinson Hyperlegible Next is for everything else: questions, buttons, the word being taught, numbers.
 
-<!-- tg:begin type -->
+<!-- ds:begin type -->
 | Token | Child | Adult | Use |
 | --- | --- | --- | --- |
 | `type.display.narrow` | Baloo 2 700, 36/1.1 | Baloo 2 700, 36/1.1 | Screen title in a container narrower than `breakpoint.lg` |
@@ -144,7 +144,7 @@ Two typefaces. Baloo 2 is for screen titles, section titles and card names. Atki
 | `type.number` | Atkinson Hyperlegible Next 700, 28/1.2 | Atkinson Hyperlegible Next 700, 28/1.2 | Large number: keypad, report, counter |
 | `type.control.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | Atkinson Hyperlegible Next 700, 20/1.2 | Text on a large button |
 | `type.control.md` | Atkinson Hyperlegible Next 700, 18/1.2 | Atkinson Hyperlegible Next 700, 18/1.2 | Text on a medium button |
-<!-- tg:end -->
+<!-- ds:end -->
 
 - Use `Heading` and `Text`; they choose the style. A value reads: typeface, weight, size in px, line height. In CSS a type token is a whole `font` value: `font: var(--tg-type-body)`.
 - A heading is at most two lines. Text is never all capitals, and only links are underlined.
@@ -152,7 +152,7 @@ Two typefaces. Baloo 2 is for screen titles, section titles and card names. Atki
 
 ## Spacing and size
 
-<!-- tg:begin space -->
+<!-- ds:begin space -->
 | Token | Value | Use |
 | --- | --- | --- |
 | `space.none` | 0 px | No gap |
@@ -162,11 +162,11 @@ Two typefaces. Baloo 2 is for screen titles, section titles and card names. Atki
 | `space.lg` | 32 px | Between cards, screen edge on a tablet |
 | `space.xl` | 48 px | Between sections |
 | `space.2xl` | 64 px | Between sections on a wide screen |
-<!-- tg:end -->
+<!-- ds:end -->
 
 Controls share one height scale. A button, a field and a select of the same size are exactly equally tall.
 
-<!-- tg:begin size -->
+<!-- ds:begin size -->
 | Token | Value | Use |
 | --- | --- | --- |
 | `measure` | child 400 px, adult 680 px | Longest line of reading text |
@@ -182,7 +182,7 @@ Controls share one height scale. A button, a field and a select of the same size
 | `size.content.narrow` | 480 px | One-column form and question |
 | `size.content.default` | 680 px | Reading column |
 | `size.content.wide` | 1280 px | Panel |
-<!-- tg:end -->
+<!-- ds:end -->
 
 - A child screen uses `lg` for its main button. `xs` exists only on adult screens.
 - `xs` and `sm` look small, but their touch area is still `size.touch`. Two touch targets stand at least `offset.touch` apart.
@@ -190,7 +190,7 @@ Controls share one height scale. A button, a field and a select of the same size
 
 Corners and lines:
 
-<!-- tg:begin shape -->
+<!-- ds:begin shape -->
 | Token | Value | Use |
 | --- | --- | --- |
 | `radius.card` | 24 px | Card corner |
@@ -202,18 +202,18 @@ Corners and lines:
 | `line-width.selected` | 3 px | Selected, or with a result |
 | `line-width.focus` | 4 px | Focus ring |
 | `line-width.divider` | 2 px | Decorative line |
-<!-- tg:end -->
+<!-- ds:end -->
 
 ## Layout and breakpoints
 
-<!-- tg:begin breakpoint -->
+<!-- ds:begin breakpoint -->
 | Token | Value | Use |
 | --- | --- | --- |
 | `breakpoint.sm` | 480 px | Large phone, or phone on its side |
 | `breakpoint.md` | 600 px | Small tablet |
 | `breakpoint.lg` | 840 px | Tablet and window |
 | `breakpoint.xl` | 1280 px | Desktop |
-<!-- tg:end -->
+<!-- ds:end -->
 
 - A component looks at its container, not at the screen.
 - Phone: one column, main action at the bottom. From `breakpoint.lg`: `SideNavigation` in place of `NavigationBar`.
@@ -224,15 +224,15 @@ Corners and lines:
 
 - Height is told with color: `surface.canvas`, then `surface.default`, then `surface.raised`. In dark mode a higher surface is lighter.
 - No shadow, elevation, gradient, glow, glass or blur.
-- One giant paw print on a surface at most. It runs off one corner and never goes under text: `<SafeAreaScreen tone="dusk" paw="top-right">`.
-- Inside `passport` and `night` every part turns to dark mode by itself; inside `street-light`, to light mode.
+- One giant paw print on a surface at most. It runs off one corner and never goes under text: `<SafeAreaScreen tone="welcome" paw="top-right">`.
+- Inside `brand` and `finale` every part turns to dark mode by itself; inside `accent`, to light mode.
 - Cards are plain and flat. Do not put a card inside a card; use a `Divider` or a gap.
 
 ## Icons
 
-<!-- tg:begin icons -->
+<!-- ds:begin icons -->
 There are 225 icons in `@tofygo/icons`. Pass the icon itself, not its name: `<Icon icon={ListenIcon} />`.
-<!-- tg:end -->
+<!-- ds:end -->
 
 - Icons are solid shapes in one color, never smaller than `size.icon.sm`. No thin outline icons, no emoji.
 - On a child screen an icon stands alone only for close, back and listen. Everything else has a word.
@@ -242,18 +242,18 @@ There are 225 icons in `@tofygo/icons`. Pass the icon itself, not its name: `<Ic
 
 Everything lifts slowly, presses fast and leaves a trace, like a paw. Four curves:
 
-<!-- tg:begin ease -->
+<!-- ds:begin ease -->
 | Token | Value | Use |
 | --- | --- | --- |
 | `ease.lift` | 0.3, 0, 0.2, 1 | Leaves the ground slowly |
 | `ease.press` | 0.6, 0, 1, 0.6 | Presses fast |
 | `ease.settle` | 0.2, 1.4, 0.4, 1 | Settles into place; position, rotation and size only |
 | `ease.flow` | 0.45, 0, 0.2, 1 | Flows |
-<!-- tg:end -->
+<!-- ds:end -->
 
 Motion tokens carry their duration and curve together:
 
-<!-- tg:begin motion -->
+<!-- ds:begin motion -->
 | Token | Value | Use |
 | --- | --- | --- |
 | `motion.press-in` | 60 ms press | A button goes down and gets one tone darker |
@@ -272,11 +272,11 @@ Motion tokens carry their duration and curve together:
 | `motion.progress` | 360 ms flow | A bar fills |
 | `motion.flip` | 360 ms flow | A word card turns |
 | `motion.reduced` | 150 ms lift | The one transition left when motion is reduced |
-<!-- tg:end -->
+<!-- ds:end -->
 
 Longest time for a moment:
 
-<!-- tg:begin budget -->
+<!-- ds:begin budget -->
 | Token | Value | Use |
 | --- | --- | --- |
 | `budget.press` | 100 ms | A press |
@@ -286,7 +286,7 @@ Longest time for a moment:
 | `budget.not-yet` | 1500 ms | The not-yet moment |
 | `budget.task-done` | 1900 ms | The end of a task |
 | `budget.city-done` | 2800 ms | The end of a city |
-<!-- tg:end -->
+<!-- ds:end -->
 
 - Only `transform` and `opacity` move. `settle` overshoots, so it is never used for opacity.
 - A touch cuts the motion short. The child never waits for an animation.
@@ -296,13 +296,13 @@ Longest time for a moment:
 
 ## Tofy
 
-Tofy is a bear who travels with the child. He comes only through `TofyStage` and the components that already show him: `FeedbackBar`, `HintButton`, `EmptyState`, `Celebration`, `DayDone`. Never draw him, stretch him or change his colors.
+Tofy is a bear who travels with the child. He comes only through `CharacterStage` and the components that already show him: `FeedbackBar`, `HintButton`, `EmptyState`, `Celebration`, `DayDone`. Never draw him, stretch him or change his colors.
 
 He stands: on the welcome screen, on an empty screen, in a hint, after an answer, at the end of a task or a city, at the end of the day.
 
 He does not stand: next to a question before it is answered, in reports, in errors and delete warnings, on the offline screen, in legal text.
 
-<!-- tg:begin tofy -->
+<!-- ds:begin character -->
 | Motion | Length | What he does |
 | --- | --- | --- |
 | `hello` | 2200 ms | Tofy smiles and waves. |
@@ -321,7 +321,7 @@ He does not stand: next to a question before it is answered, in reports, in erro
 | `walk` | 960 ms, loops | Tofy is walking. |
 | `pass-by` | 2400 ms | Tofy walks past, leaving paw prints. |
 | `rest` | 4000 ms, loops | Tofy sits and rests, eyes closed. |
-<!-- tg:end -->
+<!-- ds:end -->
 
 - One Tofy on a screen, never smaller than 96 px.
 - Tofy never looks sad or angry. A child must not read their miss in his face.
@@ -333,23 +333,23 @@ He does not stand: next to a question before it is answered, in reports, in erro
 - No effect plays while an English word is playing.
 - Every sound also has something to see.
 
-<!-- tg:begin sound -->
-Names given to `onSound`: `tap`, `button`, `select`, `back`, `screen-change`, `switch-on`, `switch-off`, `mic-on`, `mic-off`, `correct`, `not-yet`, `hint`, `paw-reading`, `paw-listening`, `paw-speaking`, `paw-writing`, `ink`, `stamp`, `task-done`, `city-done`, `passport-open`, `card-flip`, `match`, `letter`, `object-found`, `tofy-hello`, `tofy-correct`, `tofy-not-yet`, `tofy-found`, `tofy-think`, `tofy-rest`, `tofy-jump`, `tofy-high-five`, `tofy-walk`, `signature`, `signature-short`, `app-open`, `notification`.
+<!-- ds:begin sound -->
+Names given to `onSound`: `tap`, `button`, `select`, `back`, `screen-change`, `switch-on`, `switch-off`, `mic-on`, `mic-off`, `correct`, `not-yet`, `hint`, `skill-reading`, `skill-listening`, `skill-speaking`, `skill-writing`, `ink`, `stamp`, `task-done`, `city-done`, `passport-open`, `card-flip`, `match`, `letter`, `object-found`, `character-hello`, `character-correct`, `character-not-yet`, `character-found`, `character-think`, `character-rest`, `character-jump`, `character-high-five`, `character-walk`, `signature`, `signature-short`, `app-open`, `notification`.
 
 Names given to `onHaptic`: `celebrate`, `correct`, `not-yet`, `press`, `stamp`, `tap`.
-<!-- tg:end -->
+<!-- ds:end -->
 
 ## Writing
 
 Child screens are in English. Parent and teacher screens are in Turkish or English.
 
-<!-- tg:begin writing -->
+<!-- ds:begin writing -->
 | Reader | Longest sentence | Tone |
 | --- | --- | --- |
 | child | 8 words | A friend who shows the next step |
 | parent | 18 words | Plain and calm: what happened, what to do |
 | teacher | 22 words | Short and exact: a number and the next step |
-<!-- tg:end -->
+<!-- ds:end -->
 
 - After a miss say: "Not yet. Listen once more."
 - A button names what will happen: "Listen again", "Next city". Not "OK" or "Submit".
@@ -400,10 +400,10 @@ Ready requests for tools that build interfaces. Each one names the surface, the 
 
 **Question screen.** Build a listening question for a child on a phone with TofyGo. Use `SafeAreaScreen`. At the top a close button and `LessonProgress` at 3 of 10. Then `QuestionHeader` with "Which one is a dog?" and three options in `AnswerGroup`, run by `useAnswerFlow`. `FeedbackBar` goes into the footer. No Tofy before the answer.
 
-**Welcome screen.** Build the first screen on the `dusk` surface with a paw print at the top right. Tofy waves with `<TofyStage motion="hello" />`. Heading: "Hello! I am Tofy." One primary button at the bottom: "Start".
+**Welcome screen.** Build the first screen on the `welcome` tone with a paw print at the top right. Tofy waves with `<CharacterStage motion="hello" />`. Heading: "Hello! I am Tofy." One primary button at the bottom: "Start".
 
-**Empty passport.** Build a passport with no stamps on the `paper` surface with `EmptyState`. Say "Your first stamp comes here." One button: "Open Istanbul".
+**Empty passport.** Build a passport with no stamps on the `record` tone with `EmptyState`. Say "Your first stamp comes here." One button: "Open Istanbul".
 
-**Parent report.** Build a weekly report inside `<TofyProvider audience="adult">`. Use `PageHeader`, one `ReportCard` with a plain sentence, `ReportBars` for the four skills and one next step to do at home. No Tofy, no stars, no comparison with other children. Mark the numbers as sample data.
+**Parent report.** Build a weekly report inside `<AppProvider audience="adult">`. Use `PageHeader`, one `ReportCard` with a plain sentence, `ReportBars` for the four skills and one next step to do at home. No Tofy, no stars, no comparison with other children. Mark the numbers as sample data.
 
-**Class list.** Build a teacher screen for desktop with `SideNavigation`, `SearchField` and a `Table` of the class. In a narrow container the rows become cards. Deleting uses the `critical` variant and a `Dialog` that names the class.
+**Class list.** Build a teacher screen for desktop with `SideNavigation`, `SearchField` and a `Table` of the class. In a narrow container the rows become cards. Deleting uses the `danger` variant and a `Dialog` that names the class.

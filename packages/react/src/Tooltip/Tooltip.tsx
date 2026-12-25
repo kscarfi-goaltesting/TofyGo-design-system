@@ -2,8 +2,8 @@ import { use, useCallback, useEffect, useEffectEvent, useId, useRef } from 'reac
 import { I18nProvider } from 'react-aria-components/I18nProvider';
 import { Tooltip as AriaTooltip, TooltipTriggerStateContext } from 'react-aria-components/Tooltip';
 import { useTooltipTriggerState } from 'react-stately/useTooltipTriggerState';
-import { timing, TooltipTexts, useLatest, useMessages, warnOnce, type TooltipProps as CoreTooltipProps } from '@tofygo/core';
-import { InfoIcon } from '@tofygo/icons';
+import { timing, TooltipTexts, useLatest, useMessages, warnOnce, type TooltipProps as CoreTooltipProps } from '@ds/core';
+import { InfoIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { cx } from '../internal/cx.ts';
 import { listenAll } from '../internal/interrupt.ts';
@@ -79,7 +79,7 @@ export function Tooltip({ content, children, label, placement = 'top', testID, c
     [listen],
   );
   useEffect(() => {
-    if (!button.current) warnOnce('Tooltip', 'Tooltip bir butona ya da bağlantıya bağlanır. İçinde odaklanabilen bir TofyGo öğesi yok.');
+    if (!button.current) warnOnce('Tooltip', 'Tooltip bir butona ya da bağlantıya bağlanır. İçinde odaklanabilen bir marka öğesi yok.');
   }, []);
 
   const onDocument = useEffectEvent((event: Event) => {
@@ -97,13 +97,13 @@ export function Tooltip({ content, children, label, placement = 'top', testID, c
 
   /** Bilgi butonunun tek işi açıklamadır. Fare zaten açmışsa basınca kapanmaz. */
   const toggle = () => (state.isOpen && !button.current?.matches(':hover') ? state.close(true) : state.open(true));
-  const box = { ...layer.root, id, 'data-testid': testID, className: cx('tg-tooltip tg-scope', className) };
+  const box = { ...layer.root, id, 'data-testid': testID, className: cx('ds-tooltip ds-scope', className) };
   const bubbleRef = useMergedRef(layer.ref, ref);
   const trigger = (
     <>
       <TriggerProvider value={{ ref: attach, onPress: children ? undefined : toggle, props: { 'aria-describedby': descriptionId } }}>{children ?? <IconButton icon={InfoIcon} label={label ?? messages.label} size="sm" />}</TriggerProvider>
       {/* Açıklama ekran okuyucuya her zaman bağlıdır; görünmesini beklemez. */}
-      <span id={descriptionId} className="tg-hidden">
+      <span id={descriptionId} className="ds-hidden">
         {content}
       </span>
     </>
@@ -127,7 +127,7 @@ export function Tooltip({ content, children, label, placement = 'top', testID, c
       {trigger}
       <I18nProvider locale={layer.locale}>
         <TooltipTriggerStateContext value={state}>
-          <AriaTooltip {...box} ref={bubbleRef} triggerRef={button} placement={placement} style={{ zIndex: 'var(--tg-layer-tooltip)' }}>
+          <AriaTooltip {...box} ref={bubbleRef} triggerRef={button} placement={placement} style={{ zIndex: 'var(--ds-layer-tooltip)' }}>
             {content}
           </AriaTooltip>
         </TooltipTriggerStateContext>

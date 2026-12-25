@@ -1,4 +1,4 @@
-import { PasswordField, Stack } from '@tofygo/ui';
+import { PasswordField, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const two = [

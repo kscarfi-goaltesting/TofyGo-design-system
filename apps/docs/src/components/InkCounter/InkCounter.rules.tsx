@@ -1,4 +1,4 @@
-import { Button, InkCounter, Stack, TaskStars, Text } from '@tofygo/ui';
+import { Button, InkCounter, Stack, TaskStars, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

@@ -1,4 +1,4 @@
-import { cities, type CityName } from '@tofygo/art';
+import { cities, type CityName } from '@ds/art';
 import { useLocale } from '../messages/provider.tsx';
 
 /** Şehrin ekranda ve okunuşta kullanılan adı. */
@@ -7,8 +7,8 @@ export function useCityName(): (city: CityName) => string {
   return (city) => (locale === 'tr' ? cities[city].nameTr : cities[city].name);
 }
 
-/** Damganın dış biçimi, `0 0 400 400` içinde. Boş yer ve mürekkep halkası aynı kenarı izler. */
-export const stampOutline = 'M200 6C332 6 394 68 394 200C394 332 332 394 200 394C68 394 6 332 6 200C6 68 68 6 200 6Z';
+/** Damganın dış biçimi markadan gelir, `0 0 400 400` içinde. */
+export { stampOutline } from '@ds/art';
 export const stampBox = 400;
 
 /** Eğimin üst sınırı, derece. */

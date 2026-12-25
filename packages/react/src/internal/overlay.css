@@ -3,53 +3,53 @@
  * Görünen iki parça vardır: perde ve panel. Biçim `data-form` ile gelir:
  *   anchored  öğesinin yanında     sheet  alttan gelir     window  ortada, dar pencerede alta yaslanır
  */
-.tg-overlay {
-  z-index: var(--tg-layer-overlay);
+.ds-overlay {
+  z-index: var(--ds-layer-overlay);
   outline: none;
   --_width: 100%;
-  --_tallest: var(--tg-overlay-tallest);
-  --_padding: var(--tg-overlay-padding);
-  --_enter: var(--tg-motion-open);
+  --_tallest: var(--ds-overlay-tallest);
+  --_padding: var(--ds-overlay-padding);
+  --_enter: var(--ds-motion-open);
   --_x: 0px;
-  --_y: calc(-1 * var(--tg-offset-enter));
-  --_ring: var(--tg-offset-focus);
+  --_y: calc(-1 * var(--ds-offset-enter));
+  --_ring: var(--ds-offset-focus);
 
   /* Koyu temada panelin zemini nötr dolguyla aynı tondadır. Katmanın içinde her nötr ton bir basamak açılır ki basış ve seçim görünsün. */
-  --tg-fill-neutral-default: var(--tg-fill-secondary-default);
-  --tg-fill-neutral-pressed: var(--tg-fill-secondary-pressed);
-  --tg-surface-selected: var(--tg-fill-secondary-default);
+  --ds-fill-neutral-default: var(--ds-fill-secondary-default);
+  --ds-fill-neutral-pressed: var(--ds-fill-secondary-pressed);
+  --ds-surface-selected: var(--ds-fill-secondary-default);
 }
 
 /* Dokunuş perdeden geçer: dışarıya dokunulduğunu React Aria anlar. */
-.tg-overlay__scrim {
+.ds-overlay__scrim {
   position: fixed;
   inset: 0;
-  background-color: var(--tg-overlay-scrim);
+  background-color: var(--ds-overlay-scrim);
   pointer-events: none;
 }
 
-.tg-overlay__panel {
+.ds-overlay__panel {
   position: relative;
   display: flex;
   flex-direction: column;
-  container: tg / inline-size;
+  container: ds / inline-size;
   inline-size: var(--_width);
   max-inline-size: 100%;
   max-block-size: inherit;
-  border: var(--tg-line-width-control) solid var(--tg-overlay-border);
-  border-radius: var(--tg-overlay-radius);
-  background-color: var(--tg-overlay-fill);
-  color: var(--tg-text-default);
+  border: var(--ds-line-width-control) solid var(--ds-overlay-border);
+  border-radius: var(--ds-overlay-radius);
+  background-color: var(--ds-overlay-fill);
+  color: var(--ds-text-default);
   overflow: clip;
-  transition: transform var(--tg-motion-open);
-  --tg-inset: calc(2 * var(--_padding));
+  transition: transform var(--ds-motion-open);
+  --ds-inset: calc(2 * var(--_padding));
 }
 
-.tg-overlay__panel:where([data-dragging]) {
+.ds-overlay__panel:where([data-dragging]) {
   transition: none;
 }
 
-.tg-overlay__dialog {
+.ds-overlay__dialog {
   display: flex;
   flex-direction: column;
   min-block-size: 0;
@@ -60,265 +60,265 @@
  * Klavyeyle açılınca odak pencerenin kendisindedir: halka panelin çevresinde görünür.
  * Alta yaslanan panelde dışarıda yer yoktur, halka kenarın içine çizilir.
  */
-.tg-overlay:where(:focus-visible) .tg-overlay__panel,
-.tg-overlay__panel:where(:has(> .tg-overlay__dialog:focus-visible)) {
-  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
+.ds-overlay:where(:focus-visible) .ds-overlay__panel,
+.ds-overlay__panel:where(:has(> .ds-overlay__dialog:focus-visible)) {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
   outline-offset: var(--_ring);
 }
 
 /* Kapatma butonunun boşluğu dokunma alanıdır: ikonu yazıyla aynı hizada dursun diye kutusu kenara taşar. */
-.tg-overlay__head {
+.ds-overlay__head {
   display: grid;
   flex: none;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0 var(--tg-space-xs);
+  gap: 0 var(--ds-space-xs);
   padding: var(--_padding) var(--_padding) 0;
 }
 
-.tg-overlay__close {
-  margin: calc((var(--tg-size-icon-sm) - var(--tg-size-touch)) / 2);
+.ds-overlay__close {
+  margin: calc((var(--ds-size-icon-sm) - var(--ds-size-touch)) / 2);
   margin-inline-start: 0;
 }
 
-.tg-overlay__body {
+.ds-overlay__body {
   display: flex;
   flex: 0 1 auto;
   flex-direction: column;
-  gap: var(--tg-overlay-gap);
+  gap: var(--ds-overlay-gap);
   min-block-size: 0;
   padding: var(--_padding);
   overflow: hidden auto;
   overscroll-behavior: contain;
 }
 
-.tg-overlay__body:where([data-titled]) {
+.ds-overlay__body:where([data-titled]) {
   /* Kapatma butonunun dokunma alanı satırın altına taşar; içerik ondan en az bir dokunma aralığı uzakta başlar. */
-  padding-block-start: max(var(--tg-overlay-gap), calc((var(--tg-size-touch) - var(--tg-size-icon-sm)) / 2 + var(--tg-offset-touch)));
+  padding-block-start: max(var(--ds-overlay-gap), calc((var(--ds-size-touch) - var(--ds-size-icon-sm)) / 2 + var(--ds-offset-touch)));
 }
 
 /* Satır listesi: yazı başlıkla aynı hizada başlar, çünkü satırın kendi iç boşluğu vardır. */
-.tg-overlay:where([data-list]) .tg-overlay__body {
-  padding: var(--tg-overlay-list-padding);
+.ds-overlay:where([data-list]) .ds-overlay__body {
+  padding: var(--ds-overlay-list-padding);
 }
 
-.tg-overlay__actions {
+.ds-overlay__actions {
   display: flex;
   flex: none;
   flex-wrap: wrap;
-  gap: var(--tg-overlay-gap);
+  gap: var(--ds-overlay-gap);
   align-items: center;
   justify-content: flex-end;
   padding: 0 var(--_padding) var(--_padding);
-  border-block-start: var(--tg-line-width-divider) solid transparent;
+  border-block-start: var(--ds-line-width-divider) solid transparent;
 }
 
 /* Dar panelde butonlar satırı doldurur, sığmayan alt satıra iner: başparmak ana butonu aramaz. */
-.tg-overlay__actions > * {
+.ds-overlay__actions > * {
   flex: 1 1 auto;
 }
 
-@container (min-width: tg(breakpoint.sm)) {
-  .tg-overlay__actions > * {
+@container (min-width: token(breakpoint.sm)) {
+  .ds-overlay__actions > * {
     flex: 0 1 auto;
   }
 }
 
-.tg-overlay__actions:where([data-scrolls]) {
-  padding-block-start: var(--tg-overlay-gap);
-  border-block-start-color: var(--tg-border-divider);
+.ds-overlay__actions:where([data-scrolls]) {
+  padding-block-start: var(--ds-overlay-gap);
+  border-block-start-color: var(--ds-border-divider);
 }
 
 /* Perdeli pencerenin kökü ekranı kaplar ve içindeki panelin kabıdır. */
-.tg-overlay:where([data-modal]) {
+.ds-overlay:where([data-modal]) {
   position: fixed;
   inset: 0;
-  container: tg / inline-size;
+  container: ds / inline-size;
 }
 
 /*
  * Alta yaslanan panel: Sheet, dar pencerede Dialog ve menüler. Ekranın kenarına yapışır, altında ve yanlarında çizgi görünmez.
  * `--visual-viewport-height` React Aria'dan gelir: ekran klavyesi açılınca panel onun üstüne çıkar.
  */
-.tg-overlay:where([data-form='sheet'], [data-form='window']) .tg-overlay__panel {
+.ds-overlay:where([data-form='sheet'], [data-form='window']) .ds-overlay__panel {
   position: fixed;
   inset-inline: 0;
   inset-block-end: calc(100% - var(--visual-viewport-height, 100%));
   inline-size: 100%;
-  max-inline-size: var(--tg-size-content-default);
+  max-inline-size: var(--ds-size-content-default);
   max-block-size: min(calc(var(--visual-viewport-height, 100%) * var(--_tallest)), calc(var(--visual-viewport-height, 100%) - env(safe-area-inset-top)));
   margin-inline: auto;
   padding-block-end: env(safe-area-inset-bottom);
-  border-width: var(--tg-line-width-control) 0 0;
+  border-width: var(--ds-line-width-control) 0 0;
   border-end-start-radius: 0;
   border-end-end-radius: 0;
   --_y: 100%;
-  --_ring: calc(-1 * var(--tg-line-width-focus));
+  --_ring: calc(-1 * var(--ds-line-width-focus));
 }
 
-.tg-overlay:where([data-form='sheet']) .tg-overlay__panel {
-  --_enter: var(--tg-motion-sheet);
+.ds-overlay:where([data-form='sheet']) .ds-overlay__panel {
+  --_enter: var(--ds-motion-sheet);
 }
 
-@container (min-width: tg(breakpoint.md)) {
-  .tg-overlay:where([data-form='sheet']) .tg-overlay__panel {
-    border-inline-width: var(--tg-line-width-control);
+@container (min-width: token(breakpoint.md)) {
+  .ds-overlay:where([data-form='sheet']) .ds-overlay__panel {
+    border-inline-width: var(--ds-line-width-control);
   }
 
-  .tg-overlay:where([data-form='window']) .tg-overlay__panel {
+  .ds-overlay:where([data-form='window']) .ds-overlay__panel {
     inset-block-start: 0;
     inline-size: var(--_width);
-    max-inline-size: calc(100% - 2 * var(--tg-overlay-margin));
+    max-inline-size: calc(100% - 2 * var(--ds-overlay-margin));
     block-size: fit-content;
-    max-block-size: calc(var(--visual-viewport-height, 100%) - 2 * var(--tg-overlay-margin));
+    max-block-size: calc(var(--visual-viewport-height, 100%) - 2 * var(--ds-overlay-margin));
     margin-block: auto;
     padding-block-end: 0;
-    border-width: var(--tg-line-width-control);
-    border-radius: var(--tg-overlay-radius);
-    --_y: var(--tg-offset-enter);
-    --_ring: var(--tg-offset-focus);
+    border-width: var(--ds-line-width-control);
+    border-radius: var(--ds-overlay-radius);
+    --_y: var(--ds-offset-enter);
+    --_ring: var(--ds-offset-focus);
   }
 }
 
 /* Sürüklenen panelin tutamağı. Bütün başlık satırı tutulabilir. */
-.tg-overlay:where([data-form='sheet']) .tg-overlay__head {
-  padding-block-start: var(--tg-overlay-gap);
+.ds-overlay:where([data-form='sheet']) .ds-overlay__head {
+  padding-block-start: var(--ds-overlay-gap);
   cursor: grab;
   touch-action: none;
   user-select: none;
 }
 
-.tg-overlay__panel:where([data-dragging]) .tg-overlay__head {
+.ds-overlay__panel:where([data-dragging]) .ds-overlay__head {
   cursor: grabbing;
 }
 
-.tg-overlay__handle {
+.ds-overlay__handle {
   grid-column: 1 / -1;
   justify-self: center;
-  inline-size: var(--tg-overlay-handle-width);
-  block-size: var(--tg-overlay-handle-height);
-  margin-block-end: var(--tg-overlay-gap);
-  border-radius: var(--tg-radius-full);
-  background-color: var(--tg-overlay-handle);
+  inline-size: var(--ds-overlay-handle-width);
+  block-size: var(--ds-overlay-handle-height);
+  margin-block-end: var(--ds-overlay-gap);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-overlay-handle);
 }
 
 /* Yön: panel bağlı olduğu öğenin tarafından gelir ve oraya döner. */
-.tg-overlay:where([data-form='anchored'][data-placement='top']) {
-  --_y: var(--tg-offset-enter);
+.ds-overlay:where([data-form='anchored'][data-placement='top']) {
+  --_y: var(--ds-offset-enter);
 }
 
-.tg-overlay:where([data-form='anchored'][data-placement='left']) {
-  --_x: var(--tg-offset-enter);
+.ds-overlay:where([data-form='anchored'][data-placement='left']) {
+  --_x: var(--ds-offset-enter);
   --_y: 0px;
 }
 
-.tg-overlay:where([data-form='anchored'][data-placement='right']) {
-  --_x: calc(-1 * var(--tg-offset-enter));
+.ds-overlay:where([data-form='anchored'][data-placement='right']) {
+  --_x: calc(-1 * var(--ds-offset-enter));
   --_y: 0px;
 }
 
 /* React Aria kökün hareketine bakıp bekler. Görünen hareket içerideki iki parçadadır; kök yalnızca süreyi tutar. */
-@keyframes tg-overlay-hold {
+@keyframes ds-overlay-hold {
   to {
     opacity: 1;
   }
 }
 
-@keyframes tg-overlay-enter {
+@keyframes ds-overlay-enter {
   from {
     transform: translate(var(--_x), var(--_y));
   }
 }
 
-@keyframes tg-overlay-leave {
+@keyframes ds-overlay-leave {
   to {
     transform: translate(var(--_x), var(--_y));
   }
 }
 
-.tg-overlay:where([data-entering]) {
+.ds-overlay:where([data-entering]) {
   animation:
-    tg-overlay-hold var(--tg-motion-sheet),
-    tg-overlay-hold var(--tg-motion-fade);
+    ds-overlay-hold var(--ds-motion-sheet),
+    ds-overlay-hold var(--ds-motion-fade);
 }
 
-.tg-overlay:where([data-entering]) .tg-overlay__scrim {
-  animation: tg-fade var(--tg-motion-fade) backwards;
+.ds-overlay:where([data-entering]) .ds-overlay__scrim {
+  animation: ds-fade var(--ds-motion-fade) backwards;
 }
 
-.tg-overlay:where([data-entering]) .tg-overlay__panel {
+.ds-overlay:where([data-entering]) .ds-overlay__panel {
   animation:
-    tg-overlay-enter var(--_enter) both,
-    tg-fade var(--tg-motion-fade) both;
+    ds-overlay-enter var(--_enter) both,
+    ds-fade var(--ds-motion-fade) both;
 }
 
 /* Kapanan katman dokunuşu almaz. Yol dolgusuzdur: azaltılmış harekette panel yerinde silinir. */
-.tg-overlay:where([data-exiting]) {
+.ds-overlay:where([data-exiting]) {
   animation:
-    tg-overlay-hold var(--tg-motion-close),
-    tg-overlay-hold var(--tg-motion-fade);
+    ds-overlay-hold var(--ds-motion-close),
+    ds-overlay-hold var(--ds-motion-fade);
   pointer-events: none;
 }
 
-.tg-overlay:where([data-exiting]) .tg-overlay__scrim {
-  animation: tg-fade-out var(--tg-motion-fade) both;
+.ds-overlay:where([data-exiting]) .ds-overlay__scrim {
+  animation: ds-fade-out var(--ds-motion-fade) both;
 }
 
-.tg-overlay:where([data-exiting]) .tg-overlay__panel {
+.ds-overlay:where([data-exiting]) .ds-overlay__panel {
   animation:
-    tg-overlay-leave var(--tg-motion-close),
-    tg-fade-out var(--tg-motion-fade) both;
+    ds-overlay-leave var(--ds-motion-close),
+    ds-fade-out var(--ds-motion-fade) both;
 }
 
 /* React Aria'nın yalnızca ekran okuyucu için koyduğu kapatma düğmesi. Zaten kırpılmıştır, görünen bir hedef sayılmasın. */
-.tg-overlay > div:has(> button[tabindex='-1']),
-.tg-overlay__panel > div:has(> button[tabindex='-1']) {
-  opacity: var(--tg-opacity-hidden);
+.ds-overlay > div:has(> button[tabindex='-1']),
+.ds-overlay__panel > div:has(> button[tabindex='-1']) {
+  opacity: var(--ds-opacity-hidden);
 }
 
 /* Bulunduğu yere çizilen katman: belge ve görsel test. */
-.tg-overlay:where([data-preview]) {
+.ds-overlay:where([data-preview]) {
   position: relative;
   inset: auto;
   z-index: auto;
   inline-size: 100%;
 }
 
-.tg-overlay:where([data-preview]) .tg-overlay__panel {
+.ds-overlay:where([data-preview]) .ds-overlay__panel {
   position: relative;
   inset: auto;
   max-block-size: none;
-  border-width: var(--tg-line-width-control);
-  border-radius: var(--tg-overlay-radius);
-  --_ring: var(--tg-offset-focus);
+  border-width: var(--ds-line-width-control);
+  border-radius: var(--ds-overlay-radius);
+  --_ring: var(--ds-offset-focus);
 }
 
 /* Alttan gelen panel havada durmaz: perdesi inmiş bir ekranın dibine yaslı çizilir. */
-.tg-overlay:where([data-preview][data-form='sheet']) {
-  max-inline-size: var(--tg-overlay-preview-width);
+.ds-overlay:where([data-preview][data-form='sheet']) {
+  max-inline-size: var(--ds-overlay-preview-width);
   margin-inline: auto;
-  padding-block-start: var(--tg-overlay-preview-page);
-  border: var(--tg-line-width-control) solid var(--tg-overlay-border);
-  border-radius: var(--tg-overlay-radius);
-  background-color: var(--tg-surface-canvas);
+  padding-block-start: var(--ds-overlay-preview-page);
+  border: var(--ds-line-width-control) solid var(--ds-overlay-border);
+  border-radius: var(--ds-overlay-radius);
+  background-color: var(--ds-surface-canvas);
   overflow: clip;
 }
 
-.tg-overlay:where([data-preview]) > .tg-overlay__scrim {
+.ds-overlay:where([data-preview]) > .ds-overlay__scrim {
   position: absolute;
 }
 
-.tg-overlay:where([data-preview][data-form='sheet']) .tg-overlay__panel {
-  border-width: var(--tg-line-width-control) 0 0;
+.ds-overlay:where([data-preview][data-form='sheet']) .ds-overlay__panel {
+  border-width: var(--ds-line-width-control) 0 0;
   border-end-start-radius: 0;
   border-end-end-radius: 0;
 }
 
 @media (forced-colors: active) {
-  .tg-overlay__panel {
+  .ds-overlay__panel {
     border-color: CanvasText;
   }
 
-  .tg-overlay__handle {
+  .ds-overlay__handle {
     background-color: CanvasText;
   }
 }

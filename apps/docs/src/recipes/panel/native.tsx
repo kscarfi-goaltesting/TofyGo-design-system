@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Button, Stack, Text, animate, slideUp, useTokens } from '@tofygo/react-native';
+import { Button, Stack, Text, animate, slideUp, useTokens } from '@ds/react-native';
 
 export default function Panel() {
   const t = useTokens();

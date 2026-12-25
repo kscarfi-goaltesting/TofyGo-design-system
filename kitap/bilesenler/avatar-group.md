@@ -1,7 +1,7 @@
 ---
 description: "Bir sınıfı ya da aileyi yan yana duran işaretlerle gösterir, sığmayanı sayıyla yazar."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "AvatarGroup"
   - "profil resimleri sınıf"
@@ -205,10 +205,10 @@ Olduğu gibi çalışır. Her derlemede denenir.
 import { AvatarGroup, Card, Heading, Stack } from '@tofygo/react';
 
 const children = [
-  { id: 'a', name: 'Ada', ink: 'city-park' },
-  { id: 'b', name: 'Deniz', ink: 'passport' },
-  { id: 'c', name: 'Emre', ink: 'dusk' },
-  { id: 'd', name: 'Lina', ink: 'street-light' },
+  { id: 'a', name: 'Ada', color: 3 },
+  { id: 'b', name: 'Deniz', color: 1 },
+  { id: 'c', name: 'Emre', color: 2 },
+  { id: 'd', name: 'Lina', color: 4 },
 ] as const;
 
 export default function Example() {
@@ -233,10 +233,10 @@ export default function Example() {
 import { AvatarGroup, Card, Heading, Stack } from '@tofygo/react-native';
 
 const children = [
-  { id: 'a', name: 'Ada', ink: 'city-park' },
-  { id: 'b', name: 'Deniz', ink: 'passport' },
-  { id: 'c', name: 'Emre', ink: 'dusk' },
-  { id: 'd', name: 'Lina', ink: 'street-light' },
+  { id: 'a', name: 'Ada', color: 3 },
+  { id: 'b', name: 'Deniz', color: 1 },
+  { id: 'c', name: 'Emre', color: 2 },
+  { id: 'd', name: 'Lina', color: 4 },
 ] as const;
 
 export default function Example() {
@@ -261,7 +261,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `label` (zorunlu) | `string` |  | Grubun adı: "Class 4A". Ekran okuyucu söyler. |
-| `avatars` (zorunlu) | `readonly (Pick<AvatarProps, 'name' \| 'ink' \| 'city' \| 'item'> & { id: string })[]` |  | Gösterilecek kişiler. `id` benzersizdir. |
+| `avatars` (zorunlu) | `readonly (Pick<AvatarProps, 'name' \| 'color' \| 'city' \| 'item'> & { id: string })[]` |  | Gösterilecek kişiler. `id` benzersizdir. |
 | `max` | `number` | `Infinity` | Bu sayıdan fazlası "+3" diye yazılır. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -295,9 +295,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `avatar.gap.lg` | 8 px | `inner.sm` |
 | `avatar.more.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `avatar.more.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
-| `avatar.radius.sm` | 12 px |  |
-| `avatar.radius.md` | 20 px |  |
-| `avatar.radius.lg` | 32 px |  |
+| `avatar.radius.sm` | 12 px | `radius.place.sm` |
+| `avatar.radius.md` | 20 px | `radius.place.md` |
+| `avatar.radius.lg` | 32 px | `radius.place.xl` |
 | `avatar.size.sm` | 32 px |  |
 | `avatar.size.md` | 48 px |  |
 | `avatar.size.lg` | 80 px |  |

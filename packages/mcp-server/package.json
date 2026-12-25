@@ -1,12 +1,12 @@
 {
-  "name": "@tofygo/mcp-server",
+  "name": "@ds/mcp-server",
   "version": "1.0.0",
   "private": true,
-  "description": "Yapay zekâ araçlarına TofyGo bileşen, token ve kural bilgisini veren MCP sunucusu.",
+  "description": "Yapay zekâ araçlarına bileşen, token ve kural bilgisini veren MCP sunucusu.",
   "license": "UNLICENSED",
   "type": "module",
   "bin": {
-    "tofygo-mcp": "./src/server.ts"
+    "ds-mcp": "./src/server.ts"
   },
   "exports": {
     ".": "./src/index.ts",
@@ -14,7 +14,7 @@
   },
   "publishConfig": {
     "bin": {
-      "tofygo-mcp": "./dist/server.js"
+      "ds-mcp": "./dist/server.js"
     },
     "exports": {
       ".": {
@@ -26,7 +26,7 @@
   },
   "files": [
     "dist",
-    "data"
+    "generated"
   ],
   "scripts": {
     "start": "node src/server.ts",
@@ -36,7 +36,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "catalog:",
-    "@tofygo/lint": "workspace:*",
+    "@ds/lint": "workspace:*",
     "eslint": "catalog:",
     "stylelint": "catalog:",
     "typescript-eslint": "catalog:",

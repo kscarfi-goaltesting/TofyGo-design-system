@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { BookBookmarkIcon, BookmarkIcon } from '@tofygo/icons';
-import { Card, IconButton, Stack, Text } from '@tofygo/ui';
+import { BookBookmarkIcon, BookmarkIcon } from '@ds/icons';
+import { Card, IconButton, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   const [saved, setSaved] = useState(false);

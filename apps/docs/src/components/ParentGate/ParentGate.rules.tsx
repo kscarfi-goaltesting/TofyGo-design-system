@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { LockIcon } from '@tofygo/icons';
-import { Dialog, EmptyState, NumberPad, OverlayPreview, ParentGate, Stack, Text, TofyStage } from '@tofygo/ui';
+import { LockIcon } from '@ds/icons';
+import { Dialog, EmptyState, NumberPad, OverlayPreview, ParentGate, Stack, Text, CharacterStage } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const nothing = () => {};
@@ -43,7 +43,7 @@ export default {
     dont: fake(
       'Can you open the gate?',
       <Stack gap="sm" align="center">
-        <TofyStage motion="think" size="sm" alt="" paused />
+        <CharacterStage motion="think" size="sm" alt="" paused />
         <NumberPad label="What is 14 × 6?" onSubmit={nothing} />
       </Stack>,
     ),

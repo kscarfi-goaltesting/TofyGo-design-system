@@ -1,7 +1,7 @@
-import type { CityName } from '@tofygo/art';
+import type { CityName } from '@ds/art';
 import type { ReactNode } from 'react';
 import type { CommonProps } from './shared.ts';
-import type { SurfacePaw, SurfaceTone } from './Surface.ts';
+import type { SurfaceEmblem, SurfaceTone } from './Surface.ts';
 
 export const screenEdges = ['top', 'right', 'bottom', 'left'] as const;
 export type ScreenEdge = (typeof screenEdges)[number];
@@ -15,9 +15,9 @@ export interface SafeAreaScreenProps extends CommonProps {
   children: ReactNode;
   /** Ekranın zemini. */
   tone?: SurfaceTone | undefined;
-  /** Köşeden taşan dev pati izi. Ekranda bir tane bulunur. */
-  paw?: SurfacePaw | undefined;
-  /** Dev izin parmakları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parmağındadır. `paw` ile birlikte verilir. */
+  /** Köşeden taşan dev amblem. Ekranda bir tane bulunur. */
+  emblem?: SurfaceEmblem | undefined;
+  /** Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. `emblem` ile birlikte verilir. */
   city?: CityName | undefined;
   /** Yalnızca native'de etkilidir: içerik uzunsa kayar. Web'de sayfa zaten kayar. */
   scroll?: boolean | undefined;

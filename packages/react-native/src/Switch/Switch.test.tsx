@@ -7,10 +7,10 @@ const user = userEvent.setup();
 describe('Switch', () => {
   it('anahtar olarak okunur, dokununca döner, sesleri ayrıdır', async () => {
     const onChange = jest.fn();
-    const { getByRole, onSound } = await render(<Switch label="Sound" description="Tofy talks out loud." onChange={onChange} />);
+    const { getByRole, onSound } = await render(<Switch label="Sound" description="Stories are read out loud." onChange={onChange} />);
     const row = getByRole('switch', { name: 'Sound' });
     expect(row).not.toBeChecked();
-    expect(row.props.accessibilityHint).toBe('Tofy talks out loud.');
+    expect(row.props.accessibilityHint).toBe('Stories are read out loud.');
     await user.press(row);
     expect(getByRole('switch')).toBeChecked();
     await user.press(row);

@@ -52,11 +52,11 @@
     },
     "border": {
       "$type": "color",
-      "$value": "{border.empty-stamp}"
+      "$value": "{border.placeholder}"
     },
-    "paw": {
+    "emblem": {
       "$type": "color",
-      "$description": "Boş yerde bekleyen soluk pati",
+      "$description": "Boş yerde bekleyen soluk amblem",
       "$value": "{fill.progress.empty}"
     },
     "ring": {
@@ -67,7 +67,7 @@
     "ink": {
       "$type": "color",
       "$description": "Basınca açılan mürekkep halkası",
-      "$value": "{icon.ink}"
+      "$value": "{icon.reward}"
     }
   }
 }

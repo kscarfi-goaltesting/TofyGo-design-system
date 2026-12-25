@@ -4,7 +4,7 @@ export default {
   summary: 'Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir.',
   when: ['Soru ekranının en üstünde, dersin başından sonuna kadar.', 'Kaç soru olduğu baştan belliyse.'],
   whenNot: [
-    { text: 'Dört becerinin ilerlemesi gösterilecekse', use: 'PawProgress' },
+    { text: 'Dört becerinin ilerlemesi gösterilecekse', use: 'SkillProgress' },
     { text: 'Bir dosya ya da indirme beklenecekse', use: 'ProgressBar' },
     { text: 'Adımların adı varsa', use: 'Stepper' },
     { text: 'Yıldızlar gösterilecekse', use: 'TaskStars' },
@@ -12,11 +12,11 @@ export default {
   anatomy: {
     story: 'WithClose',
     parts: [
-      { name: 'Kapatma', selector: '.tg-lesson-progress__close .tg-icon-button', text: '`onClose` verilince çıkar. Soru ekranından buradan çıkılır.' },
-      { name: 'Çubuk', selector: '.tg-lesson-progress__track', text: '20 px yüksekliğinde. Boyu görevdeki soru sayısına bölünür.' },
-      { name: 'Dolan kısım', selector: '.tg-lesson-progress__fill', text: 'Yalnızca ileri gider.' },
-      { name: 'Pati izi', selector: '.tg-lesson-progress__print', text: 'Biten her soru bir iz bırakır. Ondan çok soruda izin yerini ince bir çentik alır.' },
-      { name: 'Sayı', selector: '.tg-lesson-progress__count', text: '"6 / 10" gibi. Yüzde yazılmaz.' },
+      { name: 'Kapatma', selector: '.ds-lesson-progress__close .ds-icon-button', text: '`onClose` verilince çıkar. Soru ekranından buradan çıkılır.' },
+      { name: 'Çubuk', selector: '.ds-lesson-progress__track', text: '20 px yüksekliğinde. Boyu görevdeki soru sayısına bölünür.' },
+      { name: 'Dolan kısım', selector: '.ds-lesson-progress__fill', text: 'Yalnızca ileri gider.' },
+      { name: 'Pati izi', selector: '.ds-lesson-progress__print', text: 'Biten her soru bir iz bırakır. Ondan çok soruda izin yerini ince bir çentik alır.' },
+      { name: 'Sayı', selector: '.ds-lesson-progress__count', text: '"6 / 10" gibi. Yüzde yazılmaz.' },
     ],
   },
   rules: [
@@ -54,5 +54,5 @@ export default {
     says: ['Close, button', 'Questions, 6 of 10, progress bar'],
     notes: ['Yan yana duran sayı okuyucuya ikinci kez okunmaz.', 'Her soruda ayrıca duyurulmaz; çocuk istediğinde bakar.'],
   },
-  related: ['PawProgress', 'ProgressBar', 'Stepper'],
+  related: ['SkillProgress', 'ProgressBar', 'Stepper'],
 } satisfies ComponentDoc;

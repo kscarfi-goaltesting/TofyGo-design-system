@@ -1,4 +1,4 @@
-import { AnswerGroup, OverlayPreview, RadioGroup, Select, Stack } from '@tofygo/ui';
+import { AnswerGroup, OverlayPreview, RadioGroup, Select, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const list = (...labels: string[]) => labels.map((label) => ({ value: label, label }));

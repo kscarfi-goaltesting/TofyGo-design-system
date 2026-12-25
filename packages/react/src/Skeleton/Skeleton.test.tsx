@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { skeletonShapes } from '@tofygo/core';
+import { skeletonShapes } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { ListItem } from '../ListItem/ListItem.tsx';
 import { Text } from '../Text/Text.tsx';

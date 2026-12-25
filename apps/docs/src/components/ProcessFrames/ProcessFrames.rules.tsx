@@ -1,5 +1,5 @@
-import type { ProcessFrame } from '@tofygo/core';
-import { ProcessFrames, Stack, Text } from '@tofygo/ui';
+import type { ProcessFrame } from '@ds/core';
+import { ProcessFrames, Stack, Text } from '@ds/ui';
 import { lakeVan } from '../../media/index.ts';
 import type { RuleExamples } from '../../doc.ts';
 

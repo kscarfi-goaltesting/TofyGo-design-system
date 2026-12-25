@@ -39,5 +39,5 @@ if (errors.length) {
 for (const f of findings) console.log(`Uyarı: ${f.message}`);
 writeManifest({ ...manifest, icons: [...manifest.icons, entry] });
 await guard(write());
-console.log(`Eklendi: import { ${exportNameOf(name)} } from '@tofygo/icons'`);
+console.log(`Eklendi: import { ${exportNameOf(name)} } from '@ds/icons'`);
 if (entry.tags.tr[0] === 'TODO') console.log('Arama kelimelerini source/icons.json içine yaz; yazılana kadar denetim geçmez.');

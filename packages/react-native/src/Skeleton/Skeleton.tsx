@@ -1,7 +1,7 @@
 import { StyleSheet, View, type DimensionValue } from 'react-native';
-import { clampNumber, useLoadingDelay, type SkeletonProps as CoreSkeletonProps } from '@tofygo/core';
-import type { TypeStyle } from '@tofygo/tokens/native';
-import { useTokens } from '../TofyProvider/context.ts';
+import { clampNumber, useLoadingDelay, type SkeletonProps as CoreSkeletonProps } from '@ds/core';
+import type { TypeStyle } from '@ds/tokens/native';
+import { useTokens } from '../AppProvider/context.ts';
 import { useLiveRegion } from '../internal/announce.ts';
 import { useRowItem } from '../internal/container.tsx';
 import { LineBox } from '../internal/line-box.tsx';

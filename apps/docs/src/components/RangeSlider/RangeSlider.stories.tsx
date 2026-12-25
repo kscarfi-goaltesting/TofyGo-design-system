@@ -1,5 +1,5 @@
-import { sliderSizes } from '@tofygo/core';
-import { Card, Grid, RangeSlider, Stack } from '@tofygo/ui';
+import { sliderSizes } from '@ds/core';
+import { Card, Grid, RangeSlider, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const minutes = (value: number) => `${value} min`;

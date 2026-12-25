@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ArrowRightIcon, ListenIcon } from '@tofygo/icons';
-import { Button, Stack, Text } from '@tofygo/ui';
+import { ArrowRightIcon, ListenIcon } from '@ds/icons';
+import { Button, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   const [saving, setSaving] = useState(false);

@@ -12,10 +12,10 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Sayının ne olduğunu söyler.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Sayının ne olduğunu söyler.' },
       { name: 'Azalt', selector: '[data-at="start"]', text: 'Bir adım geri. Alt sınırda kapanır.' },
-      { name: 'Sayı', selector: '.tg-number-input__size', text: 'Elle de yazılır.' },
-      { name: 'Birim', selector: '.tg-field__suffix', text: 'İsteğe bağlı. Sayıyla birlikte ortada durur.' },
+      { name: 'Sayı', selector: '.ds-number-input__size', text: 'Elle de yazılır.' },
+      { name: 'Birim', selector: '.ds-field__suffix', text: 'İsteğe bağlı. Sayıyla birlikte ortada durur.' },
       { name: 'Artır', selector: '[data-at="end"]', text: 'Bir adım ileri. Üst sınırda kapanır.' },
     ],
   },

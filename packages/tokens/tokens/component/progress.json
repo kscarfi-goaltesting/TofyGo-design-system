@@ -56,13 +56,13 @@
     },
     "print": {
       "$type": "dimension",
-      "$description": "Biten sorunun dolu kısımda bıraktığı pati izi",
+      "$description": "Biten sorunun dolu kısımda bıraktığı amblem",
       "size": {
         "$value": {
           "value": 16,
           "unit": "px"
         },
-        "$description": "Patinin görünen eni 14 px kadardır, kalanı çizimin kendi payıdır"
+        "$description": "amblemin görünen eni 14 px kadardır, kalanı çizimin kendi payıdır"
       },
       "sway": {
         "$value": {
@@ -74,7 +74,7 @@
     },
     "print-color": {
       "$value": "{text.on-primary}",
-      "$description": "Pati izi. Süstür, bilgiyi sayı taşır"
+      "$description": "amblem. Süstür, bilgiyi sayı taşır"
     },
     "close-pull": {
       "$type": "dimension",

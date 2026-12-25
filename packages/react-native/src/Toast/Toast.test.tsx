@@ -2,7 +2,7 @@ import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-nativ
 import { AccessibilityInfo } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
-import { createToastQueue, type ToastContent } from '@tofygo/core';
+import { createToastQueue, type ToastContent } from '@ds/core';
 import type { TestInstance } from 'test-renderer';
 import { escapeOf } from '../../test/escape-of.ts';
 import { render } from '../../test/render.tsx';

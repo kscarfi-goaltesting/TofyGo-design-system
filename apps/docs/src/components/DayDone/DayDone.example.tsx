@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, DayDone, Heading, Stack } from '@tofygo/ui';
+import { Button, DayDone, Heading, Stack } from '@ds/ui';
 
 export default function Example() {
   const [done, setDone] = useState(false);

@@ -1,31 +1,31 @@
 /* Tarayıcının çerçevesi yoktur: grubu başlık ve boşluk ayırır. */
-.tg-fieldset {
+.ds-fieldset {
   min-inline-size: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
 
-.tg-fieldset__legend {
+.ds-fieldset__legend {
   max-inline-size: 100%;
-  margin-block-end: var(--tg-field-gap);
+  margin-block-end: var(--ds-field-gap);
   padding: 0;
-  color: var(--tg-text-default);
-  font: var(--tg-fieldset-legend);
+  color: var(--ds-text-default);
+  font: var(--ds-fieldset-legend);
 }
 
-.tg-fieldset__description {
+.ds-fieldset__description {
   display: block;
-  margin-block-end: var(--tg-field-gap);
-  color: var(--tg-text-soft);
-  font: var(--tg-type-helper);
+  margin-block-end: var(--ds-field-gap);
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
 }
 
-.tg-fieldset__fields {
+.ds-fieldset__fields {
   display: flex;
   flex-direction: column;
-  gap: var(--tg-fieldset-gap);
+  gap: var(--ds-fieldset-gap);
   min-inline-size: 0;
   /* `margin` olsaydı açıklamanın boşluğuyla birleşirdi. */
-  padding-block-start: calc(var(--tg-fieldset-head-gap) - var(--tg-field-gap));
+  padding-block-start: calc(var(--ds-fieldset-head-gap) - var(--ds-field-gap));
 }

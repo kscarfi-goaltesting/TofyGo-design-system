@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, JourneyMap, Stack } from '@tofygo/ui';
+import { Button, JourneyMap, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const stops = [

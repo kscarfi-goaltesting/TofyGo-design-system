@@ -1,7 +1,7 @@
 ---
 description: "Görev ya da şehir bitince bir kez oynayan tam ekran an."
-icon: paw
-tone: morning
+icon: emblem
+tone: page
 keywords:
   - "Celebration"
   - "kutlama görev bitti tebrik"
@@ -173,7 +173,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Ekran açılınca** | Dev iz birkaç derece dönerek köşesine yerleşir. Tofy aynı anda başlar. | `motion.place` |
-| **Görev bitince, 1900 ms** | Tofy vurunca yıldızlar sırayla oturur. Başlık son yıldızla birlikte eğik basılır. | `delay.toe` `motion.place` |
+| **Görev bitince, 1900 ms** | Tofy vurunca yıldızlar sırayla oturur. Başlık son yıldızla birlikte eğik basılır. | `delay.segment` `motion.place` |
 | **Şehir bitince, 2800 ms** | Damga iner, mürekkep halkası açılır. Tofy zıplar ve başlık basılır. | `motion.stamp-press` `motion.stamp-ring` `motion.place` |
 | **En son** | Kazanılan mürekkep yükselerek gelir. | `motion.open` |
 
@@ -197,23 +197,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% code title="Sırayla gelme" %}
 ```css
-.toes {
+.segments {
   display: flex;
   gap: var(--tg-space-xs);
 }
 
-.toe {
+.segment {
   inline-size: var(--tg-size-icon-md);
   aspect-ratio: 3 / 4;
   border-radius: 50%;
   background-color: var(--tg-fill-progress-full);
-  animation: toe-land var(--tg-motion-place) both;
+  animation: segment-land var(--tg-motion-place) both;
 
   /* Her parmak bir öncekinden biraz sonra basar. */
-  animation-delay: calc(var(--toe) * var(--tg-delay-toe));
+  animation-delay: calc(var(--segment) * var(--tg-delay-segment));
 }
 
-@keyframes toe-land {
+@keyframes segment-land {
   from {
     opacity: 0;
     transform: translateY(calc(var(--tg-offset-enter) * -1)) scale(var(--tg-scale-lifted));
@@ -246,7 +246,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 .stamp__ring {
   inline-size: 8rem; /* token-dışı: örneğin ölçüsü */
   aspect-ratio: 1;
-  border: var(--tg-line-width-focus) solid var(--tg-tone-paper-paw);
+  border: var(--tg-line-width-focus) solid var(--tg-tone-record-emblem);
   border-radius: 50%;
 
   /* Bastıktan sonra mürekkep halkası açılır ve söner: iz bırakır. */
@@ -317,12 +317,12 @@ export default function Toes() {
 
   return (
     <View style={{ flexDirection: 'row', gap: t.space.xs }}>
-      {[0, 1, 2, 3].map((toe) => {
+      {[0, 1, 2, 3].map((segment) => {
         // Her parmak bir öncekinden biraz sonra basar.
-        const delay = toe * t.delay.toe;
+        const delay = segment * t.delay.segment;
         return (
           <Animated.View
-            key={toe}
+            key={segment}
             style={[
               { width: t.size.icon.md, aspectRatio: 3 / 4, borderRadius: t.radius.full, backgroundColor: t.fill.progress.full },
               animate([land, t.motion.place, { delay }], [fade, t.motion.fade, { delay }]),
@@ -362,7 +362,7 @@ export default function StampPress() {
       <Animated.View
         style={[
           // token-dışı: örnek damganın ölçüsü
-          { position: 'absolute', width: 128, height: 128, borderRadius: t.radius.full, borderWidth: t.lineWidth.focus, borderColor: t.tone.paper.paw },
+          { position: 'absolute', width: 128, height: 128, borderRadius: t.radius.full, borderWidth: t.lineWidth.focus, borderColor: t.tone.record.emblem },
           animate([ring, t.motion.stampRing]),
         ]}
       />
@@ -481,7 +481,7 @@ export default function Example() {
 | `stars` | `1 \| 2 \| 3 \| 4` |  | Görevin yıldızları. |
 | `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Basılan damga. `city` için zorunludur. |
 | `ink` | `number` |  | Kazanılan mürekkep damlası. |
-| `taskNumber` | `number` |  | Kaçıncı görev. Damga ile pati çak bununla dönüşümlü gelir. |
+| `taskNumber` | `number` |  | Kaçıncı görev. Damga ile amblem çak bununla dönüşümlü gelir. |
 | `actionLabel` | `string` |  | Butonun yazısı. Verilmezse "Continue". |
 
 <details>
@@ -511,17 +511,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `celebration.aside` | 0.23 |  |
 | `celebration.below` | 0.04 |  |
+| `celebration.character` | 0.78 |  |
 | `celebration.stamp` | 320 px |  |
 | `celebration.tallest` | 0.38 |  |
-| `celebration.tofy` | 0.78 |  |
+| `character-stage.size.lg` | 280 px |  |
+| `character-stage.trim.bottom` | 0.08 |  |
 | `stamp.size.xl` | 240 px |  |
-| `tofy-stage.size.lg` | 280 px |  |
-| `tofy-stage.trim.bottom` | 0.08 |  |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.open` `motion.place` `motion.reduced` `scale.pressed` `space.xs` `tilt.paw`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.open` `motion.place` `motion.reduced` `scale.pressed` `space.xs` `tilt.emblem`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td></td></tr><tr><td><strong>TaskStars</strong></td><td>Biten bir görevin dört üzerinden kaç yıldız aldığını gösterir.</td><td><a href="task-stars.md">task-stars.md</a></td><td></td></tr><tr><td><strong>InkCounter</strong></td><td>Çocuğun görevlerden topladığı mürekkep damlalarını sayar.</td><td><a href="ink-counter.md">ink-counter.md</a></td><td></td></tr><tr><td><strong>DayDone</strong></td><td>Günün işi bitince gelen, uygulamayı kapatmayı güzel bir son yapan gece ekranı.</td><td><a href="day-done.md">day-done.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td></td></tr><tr><td><strong>TaskStars</strong></td><td>Biten bir görevin dört üzerinden kaç yıldız aldığını gösterir.</td><td><a href="task-stars.md">task-stars.md</a></td><td></td></tr><tr><td><strong>InkCounter</strong></td><td>Çocuğun görevlerden topladığı mürekkep damlalarını sayar.</td><td><a href="ink-counter.md">ink-counter.md</a></td><td></td></tr><tr><td><strong>DayDone</strong></td><td>Günün işi bitince gelen, uygulamayı kapatmayı güzel bir son yapan gece ekranı.</td><td><a href="day-done.md">day-done.md</a></td><td></td></tr></tbody></table>

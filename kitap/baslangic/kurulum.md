@@ -1,7 +1,7 @@
 ---
 description: "React ve React Native için paketleri ekleme ve ilk ayar."
 icon: download
-tone: lilac
+tone: calm
 keywords:
   - "expo"
   - "vite"
@@ -81,14 +81,14 @@ blockExoticSubdeps: false
 ```tsx
 import '@tofygo/react/styles.css';
 import '@tofygo/art/fonts.css';
-import { TofyProvider } from '@tofygo/react';
+import { AppProvider } from '@tofygo/react';
 import App from './App';
 
 export default function Root() {
   return (
-    <TofyProvider>
+    <AppProvider>
       <App />
-    </TofyProvider>
+    </AppProvider>
   );
 }
 ```
@@ -103,7 +103,7 @@ export default function Root() {
 import { useFonts } from 'expo-font';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { fontSources } from '@tofygo/art/native';
-import { TofyProvider } from '@tofygo/react-native';
+import { AppProvider } from '@tofygo/react-native';
 import App from './App';
 
 export default function Root() {
@@ -112,9 +112,9 @@ export default function Root() {
 
   return (
     <SafeAreaProvider>
-      <TofyProvider>
+      <AppProvider>
         <App />
-      </TofyProvider>
+      </AppProvider>
     </SafeAreaProvider>
   );
 }
@@ -236,9 +236,9 @@ Tofy’nin hareket dosyaları `.lottie` uzantılıdır. Metro’ya bunu bir kez 
 {% code title="metro.config.js" %}
 ```js
 const { getDefaultConfig } = require('expo/metro-config');
-const { withTofyMotion } = require('@tofygo/motion/metro');
+const { withCharacterMotion } = require('@tofygo/motion/metro');
 
-module.exports = withTofyMotion(getDefaultConfig(__dirname));
+module.exports = withCharacterMotion(getDefaultConfig(__dirname));
 ```
 {% endcode %}
 

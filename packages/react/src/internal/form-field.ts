@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useReducer, useRef, type KeyboardEvent, type Ref } from 'react';
-import { realLimit, useControllableState } from '@tofygo/core';
-import { useTofy } from '../TofyProvider/context.ts';
+import { realLimit, useControllableState } from '@ds/core';
+import { useApp } from '../AppProvider/context.ts';
 import { useDisabled } from './disabled.ts';
 import { listenAll } from './interrupt.ts';
 import { useMergedRef } from './refs.ts';
@@ -76,7 +76,7 @@ export interface TextEntryOptions extends WebFieldProps {
 
 /** Yazı alanlarının ortak yanı: değer, kalan harf, form bağı ve girişe verilen prop'lar. */
 export function useTextEntry<T extends HTMLElement>({ value, defaultValue, onChange, onBlur, onSubmit, placeholder, maxLength: most, disabled: off, readOnly, lang, name, form, required, testID }: TextEntryOptions, refs: (Ref<T> | undefined)[]) {
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const disabled = useDisabled(off);
   const maxLength = realLimit(most);
   const afterPress = useAfterPress();
@@ -89,7 +89,7 @@ export function useTextEntry<T extends HTMLElement>({ value, defaultValue, onCha
     left: maxLength && Math.max(0, maxLength - text.length),
     props: {
       ref: useFormField(reset, refs),
-      className: 'tg-field__control',
+      className: 'ds-field__control',
       value: text,
       onChange: (event: { target: { value: string } }) => setText(event.target.value),
       onBlur: () => onBlur && afterPress(() => onBlur(text)),

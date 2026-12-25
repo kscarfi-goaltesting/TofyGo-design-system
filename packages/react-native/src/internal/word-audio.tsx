@@ -1,11 +1,11 @@
-import { useWatchedAudio, type AudioSource } from '@tofygo/core';
+import { useWatchedAudio, type AudioSource } from '@ds/core';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
-import { TofyContext, useTofy } from '../TofyProvider/context.ts';
+import { AppContext, useApp } from '../AppProvider/context.ts';
 import { missingAudio } from './audio.ts';
 
 /** Kartın kelime sesi. Sesi AudioButton çalar; kart yalnızca ne zaman başlayıp bittiğini izler ki çizim onunla kalkıp insin. */
 export function useWordAudio(source: AudioSource | undefined) {
-  const { createAudio = missingAudio } = useTofy();
+  const { createAudio = missingAudio } = useApp();
   return { source, has: source !== undefined, ...useWatchedAudio(createAudio) };
 }
 
@@ -18,10 +18,10 @@ export interface ListenButtonProps {
 
 /** Kelime kartlarındaki dinle butonu. Kartın dokunma alanının üstünde ayrı bir butondur. */
 export function ListenButton({ audio, text, label }: ListenButtonProps) {
-  const tofy = useTofy();
+  const character = useApp();
   return (
-    <TofyContext value={{ ...tofy, createAudio: audio.createAudio }}>
+    <AppContext value={{ ...character, createAudio: audio.createAudio }}>
       <AudioButton text={text} label={label} source={audio.source} size="md" />
-    </TofyContext>
+    </AppContext>
   );
 }

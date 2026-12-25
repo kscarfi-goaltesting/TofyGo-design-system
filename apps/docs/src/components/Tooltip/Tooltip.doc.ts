@@ -11,8 +11,8 @@ export default {
   anatomy: {
     story: 'Overview',
     parts: [
-      { name: 'Balon', selector: '.tg-tooltip', text: 'Ters renkli zemin ve en çok bir cümle. En geniş hâli 280 px.' },
-      { name: 'Buton', selector: '.tg-icon-button', text: 'Açıklamanın bağlı olduğu buton. Verilmezse bilgi butonu çizilir.' },
+      { name: 'Balon', selector: '.ds-tooltip', text: 'Ters renkli zemin ve en çok bir cümle. En geniş hâli 280 px.' },
+      { name: 'Buton', selector: '.ds-icon-button', text: 'Açıklamanın bağlı olduğu buton. Verilmezse bilgi butonu çizilir.' },
     ],
   },
   rules: [

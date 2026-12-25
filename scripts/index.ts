@@ -8,13 +8,14 @@ import { root } from './lib/components.ts';
 import { timingFile } from './lib/timing.ts';
 
 const note = 'scripts/index.ts yazar, elle değiştirme.';
-/** Ekranı kuranın kullandığı kancalar ve tipler. İki kütüphaneden de gelir; `@tofygo/core` ayrıca kurulmaz. */
+/** Ekranı kuranın kullandığı kancalar ve tipler. İki kütüphaneden de gelir; `@ds/core` ayrıca kurulmaz. */
 const kit = [
-  `export { acceptNames, answerMoment, commonTexts, createToastQueue, dealLetters, dealMemoryCards, enMessages, formatDay, formatDuration, formatFileSize, formatNumber, formatPercent, searchItems, shuffle, sortPickedFiles, today, trMessages, useAnswerFlow, useAudioPlayer, useCelebration, useDayDone, useDisclosure, useFileUpload, useHiddenObjects, useJourney, useLoadingDelay, useMatchPairs, useMemoryGame, useMessages, usePagination, usePawProgress, useReorder, useSelection, useSpeaking, useSpeech, useSpell, useStepper, useStopwatch } from '@tofygo/core';`,
-  `export type { AnswerFlow, AnswerFlowOptions, AudioAdapter, AudioAdapterEvent, CreateAudio, CreateSpeech, CreateVideo, DayString, HapticName, Locale, MemoryCard, MessageOverrides, Messages, PawSkill, SoundName, SpeechAdapter, SpeechAdapterEvent, TimeString, ToastQueue, ToastShowOptions, TofyMotion, VideoAdapter } from '@tofygo/core';`,
+  `export { acceptNames, answerMoment, commonTexts, createToastQueue, dealLetters, dealMemoryCards, enMessages, formatDay, formatDuration, formatFileSize, formatNumber, formatPercent, searchItems, shuffle, sortPickedFiles, today, trMessages, useAnswerFlow, useAudioPlayer, useCelebration, useDayDone, useDisclosure, useFileUpload, useHiddenObjects, useJourney, useLoadingDelay, useMatchPairs, useMemoryGame, useMessages, usePagination, useSkillProgress, useReorder, useSelection, useSpeaking, useSpeech, useSpell, useStepper, useStopwatch } from '@ds/core';`,
+  `export type { AnswerFlow, AnswerFlowOptions, AudioAdapter, AudioAdapterEvent, CreateAudio, CreateSpeech, CreateVideo, DayString, HapticName, Locale, MemoryCard, MessageOverrides, Messages, Skill, SoundName, SpeechAdapter, SpeechAdapterEvent, TimeString, ToastQueue, ToastShowOptions, CharacterMotion, VideoAdapter } from '@ds/core';`,
   // Prop'larda geçen yardımcı tipler: TableColumn, NavigationItem, ButtonVariant… `XProps` kütüphanenin kendi tipidir.
-  `export type { ${helperTypes().join(', ')} } from '@tofygo/core';`,
-  `export type { CityName, WordName } from '@tofygo/art';`,
+  `export type { ${helperTypes().join(', ')} } from '@ds/core';`,
+  `export type { CityName, WordName } from '@ds/art';`,
+  `export { hasCharacter } from '@ds/brand';`,
 ];
 function helperTypes(): string[] {
   const folder = `${root}packages/core/src/components/`;
@@ -22,11 +23,11 @@ function helperTypes(): string[] {
   return names.filter((name) => !name.endsWith('Props')).sort();
 }
 const heads = {
-  react: [`export { useTofy, useScope, useEffects, type TofyContextValue } from './TofyProvider/context.ts';`, `export { useReducedMotion } from './internal/reduced-motion.ts';`, `export { useAtLeast } from './internal/at-least.ts';`, `export { useAudio } from './internal/use-audio.ts';`],
-  'react-native': [`export { useTofy, useTokens, useReducedMotion, useEffects, type TofyContextValue } from './TofyProvider/context.ts';`, `export { useAtLeast } from './internal/container.tsx';`, `export { useAudio } from './internal/use-audio.ts';`, `export { createStyles } from './internal/styles.ts';`, `export * from './internal/motion.ts';`],
+  react: [`export { useApp, useScope, useEffects, type AppContextValue } from './AppProvider/context.ts';`, `export { useReducedMotion } from './internal/reduced-motion.ts';`, `export { useAtLeast } from './internal/at-least.ts';`, `export { useAudio } from './internal/use-audio.ts';`],
+  'react-native': [`export { useApp, useTokens, useReducedMotion, useEffects, type AppContextValue } from './AppProvider/context.ts';`, `export { useAtLeast } from './internal/container.tsx';`, `export { useAudio } from './internal/use-audio.ts';`, `export { createStyles } from './internal/styles.ts';`, `export * from './internal/motion.ts';`],
 };
 /** Ortak parçaların stilleri bileşenlerden önce gelir. */
-const internals = ['base', 'press', 'mark', 'paw', 'art', 'field', 'overlay'];
+const internals = ['base', 'press', 'mark', 'emblem', 'art', 'field', 'overlay'];
 
 const staging = process.argv.includes('--stage');
 const git = (args: string[], input?: string) => execFileSync('git', args, { cwd: root, encoding: 'utf8', input }).trim();
@@ -48,7 +49,7 @@ export function buildIndexes(): Record<string, string> {
   const shared = readdirSync(`${root}packages/react/src/internal`).filter((file) => file.endsWith('.css') && present(`packages/react/src/internal/${file}`)).map((file) => file.slice(0, -4));
   const rest = shared.filter((name) => !internals.includes(name)).sort();
   const styles = folders('react', (name) => `${name}.css`);
-  files['packages/react/src/styles.css'] = [`/* ${note} */`, `@import '@tofygo/tokens/tokens.css';`, ...[...internals, ...rest].map((name) => `@import './internal/${name}.css';`), ...styles.map((name) => `@import './${name}/${name}.css';`), ''].join('\n');
+  files['packages/react/src/styles.css'] = [`/* ${note} */`, `@import '@ds/tokens/tokens.css';`, ...[...internals, ...rest].map((name) => `@import './internal/${name}.css';`), ...styles.map((name) => `@import './${name}/${name}.css';`), ''].join('\n');
   return files;
 }
 

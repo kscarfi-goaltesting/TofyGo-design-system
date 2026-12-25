@@ -1,7 +1,7 @@
 ---
 description: "En çok sekiz kelime. Fiille başlar, ne yapacağını söyler."
 icon: child
-tone: passport
+tone: brand
 ---
 
 # Çocuğa yazmak

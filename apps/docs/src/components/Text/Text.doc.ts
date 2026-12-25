@@ -9,7 +9,7 @@ export default {
     { text: 'Ad ve değer eşleşecekse', use: 'DescriptionList' },
     { text: 'Tofy söylüyorsa', use: 'SpeechBubble' },
   ],
-  anatomy: { story: 'Body', parts: [{ name: 'Yazı', selector: '.tg-text', text: 'Atkinson Hyperlegible Next. Harfleri birbirine benzemez: l, I ve 1 ayırt edilir.' }] },
+  anatomy: { story: 'Body', parts: [{ name: 'Yazı', selector: '.ds-text', text: 'Atkinson Hyperlegible Next. Harfleri birbirine benzemez: l, I ve 1 ayırt edilir.' }] },
   rules: [
     { id: 'soft-is-extra', do: 'Yapılacak iş koyu, ek bilgi soluk.', dont: 'Yapılacak iş soluk yazılmış.', why: 'Soluk yazı "istersen oku" der. Önemli cümle orada kaybolur.' },
     { id: 'word-stands-out', do: 'Öğretilen kelime büyük, örneği altında.', dont: 'Öğretilen kelime cümlenin içinde kaybolmuş.', why: 'Çocuk o ekranda bir kelime öğrenir. Onu aramadan bulmalı.' },

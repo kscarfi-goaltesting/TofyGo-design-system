@@ -1,5 +1,5 @@
-import { FlashcardsIcon, HiddenObjectsIcon, MemoryGameIcon, SpellSprintIcon } from '@tofygo/icons';
-import { GameCard, Grid } from '@tofygo/ui';
+import { FlashcardsIcon, HiddenObjectsIcon, MemoryGameIcon, SpellSprintIcon } from '@ds/icons';
+import { GameCard, Grid } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

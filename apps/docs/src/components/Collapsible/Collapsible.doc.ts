@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'Open',
     parts: [
-      { name: 'Buton', selector: '.tg-collapsible__label', text: 'Ne olacağını söyler: "Show the text", açıkken "Hide the text".' },
-      { name: 'Ok', selector: '.tg-section__arrow', text: 'Kapalıyken aşağıyı, açıkken yukarıyı gösterir.' },
-      { name: 'İçerik', selector: '.tg-collapsible__content', text: 'Butonun hemen altında açılır, altındakileri aşağı iter.' },
+      { name: 'Buton', selector: '.ds-collapsible__label', text: 'Ne olacağını söyler: "Show the text", açıkken "Hide the text".' },
+      { name: 'Ok', selector: '.ds-section__arrow', text: 'Kapalıyken aşağıyı, açıkken yukarıyı gösterir.' },
+      { name: 'İçerik', selector: '.ds-collapsible__content', text: 'Butonun hemen altında açılır, altındakileri aşağı iter.' },
     ],
   },
   rules: [

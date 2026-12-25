@@ -10,8 +10,8 @@ export default {
   ],
   anatomy: {
     parts: [
-      { name: 'Parça', selector: '.tg-icon-button', text: 'Noktanın üstünde durduğu buton, ikon ya da Avatar.' },
-      { name: 'Nokta', selector: '.tg-indicator__dot', text: 'Passport renginde. Parçayla arasında ince bir kâğıt boşluğu kalır.' },
+      { name: 'Parça', selector: '.ds-icon-button', text: 'Noktanın üstünde durduğu buton, ikon ya da Avatar.' },
+      { name: 'Nokta', selector: '.ds-indicator__dot', text: 'Passport renginde. Parçayla arasında ince bir kâğıt boşluğu kalır.' },
     ],
   },
   rules: [

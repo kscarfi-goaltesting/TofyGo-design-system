@@ -1,5 +1,5 @@
-import { themeChoices, ThemeSwitchTexts, useMessages, type ThemeChoice, type ThemeSwitchProps as CoreThemeSwitchProps } from '@tofygo/core';
-import { DevicesIcon, MoonIcon, SunIcon } from '@tofygo/icons';
+import { themeChoices, ThemeSwitchTexts, useMessages, type ThemeChoice, type ThemeSwitchProps as CoreThemeSwitchProps } from '@ds/core';
+import { DevicesIcon, MoonIcon, SunIcon } from '@ds/icons';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 

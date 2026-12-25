@@ -13,8 +13,8 @@ export default {
     story: 'Default',
     width: 360,
     parts: [
-      { name: 'Önceki', selector: '.tg-pagination .tg-icon-button', text: 'İlk sayfada kapalıdır, yerinde durur.' },
-      { name: 'Yer', selector: '.tg-pagination__short', text: 'Dar kapta bulunulan sayfa ve toplam. Geniş kapta yerine numaralar gelir.' },
+      { name: 'Önceki', selector: '.ds-pagination .ds-icon-button', text: 'İlk sayfada kapalıdır, yerinde durur.' },
+      { name: 'Yer', selector: '.ds-pagination__short', text: 'Dar kapta bulunulan sayfa ve toplam. Geniş kapta yerine numaralar gelir.' },
     ],
   },
   rules: [

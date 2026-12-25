@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { RangeSlider } from './RangeSlider.tsx';
 
-const lane = () => document.querySelector<HTMLElement>('.tg-slider__lane')!;
+const lane = () => document.querySelector<HTMLElement>('.ds-slider__lane')!;
 const pointer = (type: string, x: number) =>
   lane().dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 7, pointerType: 'touch', button: type === 'pointermove' ? -1 : 0, clientX: x, clientY: lane().getBoundingClientRect().top + 10 }));
 
@@ -51,7 +51,7 @@ describe('RangeSlider', () => {
   });
 
   it.each(['light', 'dark'] as const)('kapalıyken seçilen kısım şeritten ayrılır, topuz soluklaşır (%s)', async (theme) => {
-    const colors = (name: string) => getComputedStyle(document.querySelector(`.tg-slider__${name}`)!).backgroundColor;
+    const colors = (name: string) => getComputedStyle(document.querySelector(`.ds-slider__${name}`)!).backgroundColor;
     const { update } = await render(<RangeSlider label="Ages" min={8} max={15} defaultValue={[9, 12]} />, { theme });
     const open = colors('thumb');
     await update(<RangeSlider label="Ages" min={8} max={15} defaultValue={[9, 12]} disabled />);

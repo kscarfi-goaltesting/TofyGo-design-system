@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { List, ListItem, PageHeader, PullToRefresh, SafeAreaScreen } from '@tofygo/ui';
+import { List, ListItem, PageHeader, PullToRefresh, SafeAreaScreen } from '@ds/ui';
 
 export default function Example() {
   const [refreshing, setRefreshing] = useState(false);

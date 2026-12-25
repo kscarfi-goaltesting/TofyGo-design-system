@@ -1,11 +1,13 @@
 import { defineConfig } from 'tsdown';
 
-/** Her hareket, duruş ve ses kendi parçasında kalır. `native/` derlenmez: Metro dosyayı düz `require` satırından tanır. */
+/** `generated/` derlenmez: başka bir markanın paketi aynı `dist` ile başka bir `generated` demektir. */
 export default defineConfig({
   entry: ['src/index.ts', 'src/index.native.ts'],
   format: 'esm',
   platform: 'neutral',
   target: 'es2022',
+  deps: { neverBundle: [/\/generated\//] },
+  unbundle: true,
   dts: true,
   clean: true,
 });

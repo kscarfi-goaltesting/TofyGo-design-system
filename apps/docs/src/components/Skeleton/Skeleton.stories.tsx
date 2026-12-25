@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { BookIcon } from '@tofygo/icons';
-import { Button, Card, Grid, List, ListItem, Skeleton, Stack, Text } from '@tofygo/ui';
+import { BookIcon } from '@ds/icons';
+import { Button, Card, Grid, List, ListItem, Skeleton, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

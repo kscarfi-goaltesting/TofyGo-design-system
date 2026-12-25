@@ -1,4 +1,4 @@
-import { toggleOption, useControllableState, type CheckboxGroupProps as CoreCheckboxGroupProps } from '@tofygo/core';
+import { toggleOption, useControllableState, type CheckboxGroupProps as CoreCheckboxGroupProps } from '@ds/core';
 import { Choice, ChoiceBox } from '../internal/choice.tsx';
 import { ChoiceList } from '../internal/choice-list.tsx';
 import { useDisabled } from '../internal/disabled.ts';

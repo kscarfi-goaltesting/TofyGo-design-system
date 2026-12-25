@@ -1,4 +1,4 @@
-import type { StackProps as CoreStackProps } from '@tofygo/core';
+import type { StackProps as CoreStackProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
@@ -12,7 +12,7 @@ export function Stack({ children, direction = 'vertical', gap = 'sm', align, jus
     <Tag
       ref={ref as never}
       id={id}
-      className={cx('tg-stack', className)}
+      className={cx('ds-stack', className)}
       data-direction={direction}
       data-gap={gap}
       data-padding={padding === 'none' ? undefined : padding}

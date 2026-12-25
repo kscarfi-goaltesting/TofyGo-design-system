@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NumberInput } from '@tofygo/ui';
+import { NumberInput } from '@ds/ui';
 
 export default function Example() {
   const [minutes, setMinutes] = useState<number | null>(20);

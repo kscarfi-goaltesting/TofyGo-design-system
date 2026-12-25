@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TagInput } from '@tofygo/ui';
+import { TagInput } from '@ds/ui';
 
 export default function Example() {
   const [subjects, setSubjects] = useState(['Animals', 'Food']);

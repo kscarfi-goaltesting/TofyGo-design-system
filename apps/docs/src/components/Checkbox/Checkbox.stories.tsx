@@ -1,5 +1,5 @@
-import { checkboxSizes } from '@tofygo/core';
-import { Checkbox, Stack } from '@tofygo/ui';
+import { checkboxSizes } from '@ds/core';
+import { Checkbox, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

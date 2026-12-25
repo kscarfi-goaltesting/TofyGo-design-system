@@ -1,64 +1,64 @@
 /* Parçalar bir oyukta yan yana durur, seçilenin altına zemin kayar (`internal/slide.css`). */
-.tg-segmented-control__track {
+.ds-segmented-control__track {
   position: relative;
   isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   align-self: flex-start;
   max-inline-size: 100%;
-  padding: var(--tg-segmented-control-inset);
+  padding: var(--ds-segmented-control-inset);
   border-radius: var(--_track-radius);
-  background-color: var(--tg-segmented-control-track);
+  background-color: var(--ds-segmented-control-track);
   font: var(--_type);
-  --_height: var(--tg-segmented-control-height-md);
-  --_track-radius: var(--tg-segmented-control-radius-md);
-  --_padding: var(--tg-segmented-control-padding-md);
-  --_type: var(--tg-segmented-control-type-md);
-  --_ground: var(--tg-segmented-control-ground);
-  --_ground-line: var(--tg-line-width-selected);
-  --_ground-border: var(--tg-segmented-control-ground-border);
-  --_ground-radius: calc(var(--_track-radius) - var(--tg-segmented-control-inset));
+  --_height: var(--ds-segmented-control-height-md);
+  --_track-radius: var(--ds-segmented-control-radius-md);
+  --_padding: var(--ds-segmented-control-padding-md);
+  --_type: var(--ds-segmented-control-type-md);
+  --_ground: var(--ds-segmented-control-ground);
+  --_ground-line: var(--ds-line-width-selected);
+  --_ground-border: var(--ds-segmented-control-ground-border);
+  --_ground-radius: calc(var(--_track-radius) - var(--ds-segmented-control-inset));
 }
 
-.tg-segmented-control__track:where([data-size='xs']) {
-  --_height: var(--tg-segmented-control-height-xs);
-  --_track-radius: var(--tg-segmented-control-radius-xs);
-  --_padding: var(--tg-segmented-control-padding-xs);
-  --_type: var(--tg-segmented-control-type-xs);
-  --_ground-line: var(--tg-line-width-control);
+.ds-segmented-control__track:where([data-size='xs']) {
+  --_height: var(--ds-segmented-control-height-xs);
+  --_track-radius: var(--ds-segmented-control-radius-xs);
+  --_padding: var(--ds-segmented-control-padding-xs);
+  --_type: var(--ds-segmented-control-type-xs);
+  --_ground-line: var(--ds-line-width-control);
 }
 
-.tg-segmented-control__track:where([data-size='sm']) {
-  --_height: var(--tg-segmented-control-height-sm);
-  --_track-radius: var(--tg-segmented-control-radius-sm);
-  --_padding: var(--tg-segmented-control-padding-sm);
-  --_type: var(--tg-segmented-control-type-sm);
+.ds-segmented-control__track:where([data-size='sm']) {
+  --_height: var(--ds-segmented-control-height-sm);
+  --_track-radius: var(--ds-segmented-control-radius-sm);
+  --_padding: var(--ds-segmented-control-padding-sm);
+  --_type: var(--ds-segmented-control-type-sm);
 }
 
-.tg-segmented-control__track:where([data-size='lg']) {
-  --_height: var(--tg-segmented-control-height-lg);
-  --_track-radius: var(--tg-segmented-control-radius-lg);
-  --_padding: var(--tg-segmented-control-padding-lg);
-  --_type: var(--tg-segmented-control-type-lg);
+.ds-segmented-control__track:where([data-size='lg']) {
+  --_height: var(--ds-segmented-control-height-lg);
+  --_track-radius: var(--ds-segmented-control-radius-lg);
+  --_padding: var(--ds-segmented-control-padding-lg);
+  --_type: var(--ds-segmented-control-type-lg);
 }
 
-.tg-segmented-control__track:where([data-size='xl']) {
-  --_height: var(--tg-segmented-control-height-xl);
-  --_track-radius: var(--tg-segmented-control-radius-xl);
-  --_padding: var(--tg-segmented-control-padding-xl);
-  --_type: var(--tg-segmented-control-type-xl);
+.ds-segmented-control__track:where([data-size='xl']) {
+  --_height: var(--ds-segmented-control-height-xl);
+  --_track-radius: var(--ds-segmented-control-radius-xl);
+  --_padding: var(--ds-segmented-control-padding-xl);
+  --_type: var(--ds-segmented-control-type-xl);
 }
 
-.tg-segmented-control__track:where([data-full-width]) {
+.ds-segmented-control__track:where([data-full-width]) {
   align-self: stretch;
 }
 
-.tg-segmented-control__track:where([data-disabled]) {
+.ds-segmented-control__track:where([data-disabled]) {
   --_ground: transparent;
-  --_ground-border: var(--tg-segmented-control-ground-border-disabled);
+  --_ground-border: var(--ds-segmented-control-ground-border-disabled);
 }
 
-.tg-segmented-control__ground {
+.ds-segmented-control__ground {
   --_slide-fill: var(--_ground);
   --_slide-border: var(--_ground-border);
   --_slide-line: var(--_ground-line);
@@ -66,79 +66,79 @@
 }
 
 /* Sığmayan parça alt satıra iner, yazısı kesilmez. */
-.tg-segmented-control__segment {
+.ds-segmented-control__segment {
   display: flex;
   flex: 1 1 auto;
-  gap: var(--tg-segmented-control-gap);
+  gap: var(--ds-segmented-control-gap);
   align-items: center;
   justify-content: center;
-  min-inline-size: var(--tg-size-touch);
+  min-inline-size: var(--ds-size-touch);
   max-inline-size: 100%;
-  min-block-size: calc(var(--_height) - 2 * var(--tg-segmented-control-inset));
+  min-block-size: calc(var(--_height) - 2 * var(--ds-segmented-control-inset));
   padding-inline: var(--_padding);
   border-radius: var(--_radius);
-  color: var(--tg-segmented-control-text);
+  color: var(--ds-segmented-control-text);
   text-align: center;
   --_radius: var(--_ground-radius);
-  --_pressed: var(--tg-segmented-control-pressed);
+  --_pressed: var(--ds-segmented-control-pressed);
 }
 
 /* Parçalar eşittir; yazısı sığmayan parça kendi yazısı kadar yer alır. Yazı ortada durduğu için yan boşluk alt sınırdır. */
-.tg-segmented-control__track:where([data-full-width]) .tg-segmented-control__segment {
+.ds-segmented-control__track:where([data-full-width]) .ds-segmented-control__segment {
   flex-basis: 0;
   min-inline-size: fit-content;
 }
 
 /* Tek harf de parmağa sığar: `fit-content` bir alt sınırla birlikte yazılamadığı için pay yazıya verilir. */
-.tg-segmented-control__track:where([data-full-width]) :where(.tg-segmented-control__input) + .tg-segmented-control__text {
-  min-inline-size: calc(var(--tg-size-touch) - 2 * var(--_padding));
+.ds-segmented-control__track:where([data-full-width]) :where(.ds-segmented-control__input) + .ds-segmented-control__text {
+  min-inline-size: calc(var(--ds-size-touch) - 2 * var(--_padding));
 }
 
 /* Tek satıra sığmayınca ikonlar gider (`internal/fit.ts`): anlamı yazı taşır, yazının iki yanı ezilmez. */
-.tg-segmented-control__track:where([data-fit='plain'], [data-fit='close'], [data-fit='tight']) .tg-segmented-control__segment > .tg-icon {
+.ds-segmented-control__track:where([data-fit='plain'], [data-fit='close'], [data-fit='tight']) .ds-segmented-control__segment > .ds-icon {
   display: none;
 }
 
-.tg-segmented-control__track:where([data-fit='snug'], [data-fit='close']) {
-  --_padding: var(--tg-segmented-control-padding-snug);
+.ds-segmented-control__track:where([data-fit='snug'], [data-fit='close']) {
+  --_padding: var(--ds-segmented-control-padding-snug);
 }
 
-.tg-segmented-control__track:where([data-fit='tight']) {
-  --_padding: var(--tg-space-xs);
+.ds-segmented-control__track:where([data-fit='tight']) {
+  --_padding: var(--ds-space-xs);
 }
 
-.tg-segmented-control__track:where([data-measure]) {
+.ds-segmented-control__track:where([data-measure]) {
   flex-wrap: nowrap;
 }
 
-.tg-segmented-control__track:where([data-measure]) .tg-segmented-control__segment {
+.ds-segmented-control__track:where([data-measure]) .ds-segmented-control__segment {
   flex: none;
   max-inline-size: none;
 }
 
-.tg-segmented-control__segment:where([data-selected]) {
+.ds-segmented-control__segment:where([data-selected]) {
   transform: none;
-  color: var(--tg-segmented-control-text-selected);
+  color: var(--ds-segmented-control-text-selected);
   cursor: default;
   --_pressed: transparent;
 }
 
 /* Kapalı seçenek yalnızca renkle değil, ince yazıyla da ayrılır. */
-.tg-segmented-control__segment:where([data-disabled]) {
-  color: var(--tg-segmented-control-text-disabled);
+.ds-segmented-control__segment:where([data-disabled]) {
+  color: var(--ds-segmented-control-text-disabled);
   cursor: not-allowed;
 }
 
-.tg-segmented-control__segment:where([data-disabled]:not([data-selected])) {
+.ds-segmented-control__segment:where([data-disabled]:not([data-selected])) {
   font-weight: normal;
 }
 
-.tg-segmented-control__segment:where(:has(:focus-visible)) {
-  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
-  outline-offset: var(--tg-offset-focus);
+.ds-segmented-control__segment:where(:has(:focus-visible)) {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
 }
 
-.tg-segmented-control__input {
+.ds-segmented-control__input {
   position: absolute;
   inset: 0;
   inline-size: 100%;
@@ -148,18 +148,18 @@
   cursor: inherit;
 }
 
-.tg-segmented-control__text {
+.ds-segmented-control__text {
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
 
 @media (forced-colors: active) {
-  .tg-segmented-control__track {
-    outline: var(--tg-line-width-control) solid ButtonText;
-    outline-offset: calc(-1 * var(--tg-line-width-control));
+  .ds-segmented-control__track {
+    outline: var(--ds-line-width-control) solid ButtonText;
+    outline-offset: calc(-1 * var(--ds-line-width-control));
   }
 
-  .tg-segmented-control__segment:where([data-disabled]) {
+  .ds-segmented-control__segment:where([data-disabled]) {
     color: GrayText;
   }
 }

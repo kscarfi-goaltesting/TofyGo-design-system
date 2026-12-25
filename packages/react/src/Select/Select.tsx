@@ -2,10 +2,10 @@ import { use, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'reac
 import { ListBox } from 'react-aria-components/ListBox';
 import { setInteractionModality } from 'react-aria/useFocusVisible';
 import { Button, Select as AriaSelect } from 'react-aria-components/Select';
-import { SelectTexts, timing, useControllableState, useMessages, useTypeahead, warnOnce, type SelectProps as CoreSelectProps } from '@tofygo/core';
-import { ChevronDownIcon } from '@tofygo/icons';
+import { SelectTexts, timing, useControllableState, useMessages, useTypeahead, warnOnce, type SelectProps as CoreSelectProps } from '@ds/core';
+import { ChevronDownIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
+import { useEffects } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { useFormField } from '../internal/form-field.ts';
@@ -71,13 +71,13 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
   };
 
   const face = (
-    <span id={valueId} className="tg-option-value" data-empty={(!option && !disabled) || undefined}>
+    <span id={valueId} className="ds-option-value" data-empty={(!option && !disabled) || undefined}>
       {option?.icon && <Icon icon={option.icon} tone={disabled ? 'inherit' : 'soft'} />}
-      <span className="tg-option-value__text" lang={option?.lang}>{option?.label ?? placeholder ?? messages.placeholder}</span>
+      <span className="ds-option-value__text" lang={option?.lang}>{option?.label ?? placeholder ?? messages.placeholder}</span>
     </span>
   );
-  const arrow = <Icon icon={ChevronDownIcon} tone="inherit" className="tg-select__arrow" />;
-  const control = { ref: buttonRef, id: ids.control, form, 'data-testid': testID, 'aria-labelledby': `${ids.label} ${valueId}`, className: 'tg-field__control tg-select__button' };
+  const arrow = <Icon icon={ChevronDownIcon} tone="inherit" className="ds-select__arrow" />;
+  const control = { ref: buttonRef, id: ids.control, form, 'data-testid': testID, 'aria-labelledby': `${ids.label} ${valueId}`, className: 'ds-field__control ds-select__button' };
   const box = { size, status: field.status, disabled, readOnly };
 
   // Açılmayan alan React Aria'ya hiç girmez. Salt okunurken değer bir yazıdır: seçilir ve kopyalanır.
@@ -93,7 +93,7 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
           ) : (
             <>
               {option?.icon && <Icon icon={option.icon} tone="soft" />}
-              <input {...aria} {...control} ref={buttonRef as never} aria-labelledby={ids.label} className="tg-field__control" value={option?.label ?? ''} readOnly />
+              <input {...aria} {...control} ref={buttonRef as never} aria-labelledby={ids.label} className="ds-field__control" value={option?.label ?? ''} readOnly />
               {name && <input type="hidden" name={name} form={form} value={chosen ?? ''} />}
             </>
           )}
@@ -111,8 +111,8 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
             </Button>
           </FieldBox>
         </FieldShell>
-        <AnchoredLayer list className="tg-option-list" size={optionSizes[size]} title={field.label} placement="bottom start" anchor={{ ref: button, isOpen, onOpenChange: setOpen }}>
-          <ListBox ref={list} className="tg-options" {...(preview && { autoFocus: false })}>
+        <AnchoredLayer list className="ds-option-list" size={optionSizes[size]} title={field.label} placement="bottom start" anchor={{ ref: button, isOpen, onOpenChange: setOpen }}>
+          <ListBox ref={list} className="ds-options" {...(preview && { autoFocus: false })}>
             {optionRows(options, size)}
           </ListBox>
         </AnchoredLayer>

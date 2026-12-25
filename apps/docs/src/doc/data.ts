@@ -49,7 +49,7 @@ export type MatrixRow = (typeof matrix.components)[number];
 export const rows = matrix.components;
 
 let tokens: Promise<TokenMeta[]> | undefined;
-export const loadTokens = () => (tokens ??= import('@tofygo/tokens/meta.json').then((m) => m.default as unknown as TokenMeta[]));
+export const loadTokens = () => (tokens ??= import('@ds/tokens/meta.json').then((m) => m.default as unknown as TokenMeta[]));
 
 const cache = new Map<string, Promise<ComponentData | null>>();
 /** Bir bileşenin belgesi için gereken her şey. Belgesi henüz yazılmamışsa `null`. */
@@ -60,7 +60,7 @@ function loadComponent(name: string): Promise<ComponentData | null> {
     const doc = docs[name];
     const row = rows.find((component) => component.name === name);
     if (!doc || !row) return null;
-    const [docData, ruleData, example, api, allTokens] = await Promise.all([doc(), rules[name]?.() ?? {}, examples[name]?.(), import('virtual:tofygo/api').then((m) => m.default), loadTokens()]);
+    const [docData, ruleData, example, api, allTokens] = await Promise.all([doc(), rules[name]?.() ?? {}, examples[name]?.(), import('virtual:ds/api').then((m) => m.default), loadTokens()]);
     return { doc: docData, rules: ruleData, example, api: api[name]!, tokens: allTokens, row };
   })();
   cache.set(name, load);

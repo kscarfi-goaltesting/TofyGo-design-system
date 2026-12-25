@@ -1,5 +1,5 @@
-import { learningImageSizes } from '@tofygo/core';
-import { Grid, LearningImage, Stack } from '@tofygo/ui';
+import { learningImageSizes } from '@ds/core';
+import { Grid, LearningImage, Stack } from '@ds/ui';
 import { lakeVan, pictures } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 

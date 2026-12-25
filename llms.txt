@@ -1,6 +1,6 @@
 # TofyGo Design System
 
-> The design system of TofyGo, a free English app for children aged 8 and up. 120 components with the same names and props for React and React Native, 292 semantic design tokens, 225 icons and 16 motions of Tofy the bear.
+> The design system of TofyGo, a free English app for children aged 8 and up. 120 components with the same names and props for React and React Native, 300 semantic design tokens, 225 icons and 16 motions of Tofy the bear.
 
 The book is written in Turkish; code, props, tokens and child-facing copy are English. Every page below is raw Markdown.
 
@@ -148,7 +148,7 @@ Rules to know before writing anything:
 
 ## Components: Journey
 
-- [PawProgress](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/paw-progress.md): Shows the four skills of a city with the four fingers of the paw.
+- [SkillProgress](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/skill-progress.md): Shows the four skills of a city with the four fingers of the paw.
 - [Stamp](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/stamp.md): The stamp of a finished city, or the place of a stamp not pressed yet.
 - [PassportPage](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/passport-page.md): A page of the passport: pressed stamps and the places of the next cities.
 - [JourneyMap](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/journey-map.md): The road between cities: visited cities, where the child is, and the next stop.
@@ -159,14 +159,14 @@ Rules to know before writing anything:
 
 ## Components: Tofy
 
-- [TofyStage](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/tofy-stage.md): The stage of Tofy: plays one of his motions once, in the right place.
+- [CharacterStage](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/character-stage.md): The stage of Tofy: plays one of his motions once, in the right place.
 - [SpeechBubble](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/speech-bubble.md): The warm box, without a tail, that carries what Tofy says.
 - [Celebration](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/celebration.md): A full-screen moment that plays once when a task or a city is finished.
 - [ScreenTransition](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/screen-transition.md): Brings the new screen by sliding it like a passport page.
 
 ## Components: States
 
-- [LoadingPaws](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/loading-paws.md): Four fingers that fill in turn while a whole screen is on its way.
+- [LoadingState](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/loading-state.md): Four fingers that fill in turn while a whole screen is on its way.
 - [OfflineState](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/offline-state.md): Says that there is no connection, blames no one and offers to try again.
 - [DayDone](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/day-done.md): The night screen at the end of the day that makes closing the app a good ending.
 - [ParentGate](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/parent-gate.md): Asks a short multiplication before entering a place for adults.
@@ -208,7 +208,7 @@ Rules to know before writing anything:
 - [Ekran okuyucu denetimi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ekran-okuyucu.md): VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur.
 - [Performans](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/performans.md): Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.
 - [Tokenlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/tokenlar.md): Bütün kararlar tek yerde. Bir değer değişir, iki platform birlikte değişir.
-- [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 292 anlamsal değer, adı ve karşılığıyla.
+- [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 300 anlamsal değer, adı ve karşılığıyla.
 
 ## Hareket tarifleri
 

@@ -19,7 +19,7 @@
     },
     "rest": {
       "$value": "{ref.opacity.40}",
-      "$description": "Dolmamış parmak: yazının renginde, soluk"
+      "$description": "Dolmamış parça: yazının renginde, soluk"
     }
   },
   "layer": {
@@ -56,14 +56,14 @@
   },
   "tilt": {
     "$type": "number",
-    "$description": "Eğim, derece. CSS'te `calc(var(--tg-tilt-mark) * 1deg)`.",
+    "$description": "Eğim, derece. CSS'te `calc(var(--ds-tilt-mark) * 1deg)`.",
     "stamp": {
       "$value": "{ref.angle.9}",
       "$description": "Damganın en çok döndüğü açı, iki yöne"
     },
-    "paw": {
+    "emblem": {
       "$value": "{ref.angle.16}",
-      "$description": "Dev pati izinin duruşu"
+      "$description": "Dev amblemin duruşu"
     }
   },
   "scale": {
@@ -91,7 +91,7 @@
     },
     "rest": {
       "$value": "{ref.scale.80}",
-      "$description": "Dolmamış parmak bekler"
+      "$description": "Dolmamış parça bekler"
     }
   },
   "sound": {

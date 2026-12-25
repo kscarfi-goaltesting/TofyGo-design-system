@@ -1,7 +1,7 @@
 ---
 description: "Dokununca bir iş yapan parçalar. Ekranda tek ana iş vardır."
 icon: hand-pointer
-tone: street-light
+tone: accent
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 

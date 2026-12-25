@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Heading, MatchPair, Stack, type WordName } from '@tofygo/ui';
+import { Button, Heading, MatchPair, Stack, type WordName } from '@ds/ui';
 
 const words: readonly WordName[] = ['key', 'bread', 'camera', 'boots'];
 const pictures = words.map((word) => ({ id: `${word}-picture`, pairId: word, text: word, word }));

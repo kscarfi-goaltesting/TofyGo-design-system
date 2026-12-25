@@ -1,4 +1,4 @@
-import { NumberInput, TimePicker } from '@tofygo/ui';
+import { NumberInput, TimePicker } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

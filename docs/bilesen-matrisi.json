@@ -1,125 +1,2721 @@
 {
   "$aciklama": "Bileşen matrisinin tek kaynağı. Değiştirdikten sonra: node scripts/matris.mjs",
   "components": [
-    {"name":"Heading","list":"A","group":"Yazı ve düzen","phase":1,"web":"`h1`-`h6`","native":"`Text`, rol header","audience":["child","adult"],"sizes":["display","title","card"],"states":[],"motion":"Yok","note":"Baloo 2, yalnızca ekran başlığı ve kart adı. En fazla iki satır, 60 karakter. Boyu kabın genişliği belirler. Görünen boy ile başlık düzeyi ayrı prop."},
-    {"name":"Text","list":"A","group":"Yazı ve düzen","phase":1,"web":"`p`, `span`","native":"`Text`","audience":["child","adult"],"sizes":["question","word","body","helper"],"states":[],"motion":"Yok","note":"Atkinson Next. En küçük 15 px. Satır `child` için en fazla 45 karakter, `adult` için 680 px. Öğretilen kelime `word` boyuyla yazılır."},
-    {"name":"Icon","list":"A","group":"Yazı ve düzen","phase":1,"web":"SVG","native":"`react-native-svg`","audience":["child","adult"],"sizes":["24","32","48"],"states":[],"motion":"Yalnızca durum anlatan ikonlar, en çok 420 ms","note":"Solar Bold ve TofyGo ikonları tek listede. Anlam taşıyorsa ad ister, süsse gizlenir."},
-    {"name":"Stack","list":"A","group":"Yazı ve düzen","phase":1,"web":"`div`, flex","native":"`View`","audience":["child","adult"],"sizes":[],"states":[],"motion":"Yok","note":"Boşluk yalnızca token adıyla verilir. Yön, kabın genişliğine göre değişebilir."},
-    {"name":"Card","list":"A","group":"Yazı ve düzen","phase":1,"web":"`article`, `div` ya da `button`","native":"`View` ya da `Pressable`","audience":["child","adult"],"sizes":["md","lg"],"states":["hover","focus","pressed","selected","disabled"],"motion":"Dokunulan kartta basış: 2 px iner","note":"Köşe 24, iç boşluk 24, tek ikon, tek cümle. Gölge yok, ayrım zemin rengiyle."},
-    {"name":"Divider","list":"A","group":"Yazı ve düzen","phase":3,"web":"`hr`","native":"`View`","audience":["child","adult"],"sizes":[],"states":[],"motion":"Yok","note":"`#D7CBF7` yalnızca burada, süs çizgisinde ve ilerlemenin boş kısmında kalır."},
-    {"name":"Image","list":"A","group":"Yazı ve düzen","phase":3,"web":"`img`","native":"`Image`","audience":["child","adult"],"sizes":[],"states":["loading","empty"],"motion":"Yüklenince 150 ms `opacity`","note":"Alt metin zorunlu. Soru görseli için LearningImage kullanılır."},
-    {"name":"Avatar","list":"A","group":"Yazı ve düzen","phase":3,"web":"`img` ya da SVG","native":"`Image` ya da SVG","audience":["child","adult"],"sizes":["sm","md","lg"],"states":["empty"],"motion":"Yok","note":"Fotoğraf yok. Çocuk damga çerçevesi, eldeki nesne ve mürekkep rengiyle kişiselleşir; Tofy değişmez."},
-    {"name":"AvatarGroup","list":"A","group":"Yazı ve düzen","phase":3,"web":"`ul`","native":"`View`","audience":["adult"],"sizes":["sm","md","lg"],"states":[],"motion":"Yok","note":"Sınıf ya da aile. Sıralama anlamı taşımaz, taşan kişi sayıyla yazılır."},
-    {"name":"Badge","list":"A","group":"Yazı ve düzen","phase":3,"web":"`span`","native":"`Text`","audience":["child","adult"],"sizes":["sm","md"],"states":[],"motion":"Yok","note":"Kısa durum etiketi. İkon ya da kelimeyle, yalnızca renkle değil."},
-    {"name":"Indicator","list":"A","group":"Yazı ve düzen","phase":3,"web":"`span`","native":"`View`","audience":["child","adult"],"sizes":["sm","md"],"states":[],"motion":"Yok","note":"Yeni bir şey var noktası. Anlamı ekran okuyucuya da söylenir, kırmızı değildir."},
-    {"name":"Grid","list":"C","group":"Yazı ve düzen","phase":3,"web":"`div`, CSS grid","native":"`View`, flex-wrap","audience":["child","adult"],"sizes":[],"states":[],"motion":"Yok","note":"Sütun sayısı kabın genişliğinden çıkar."},
-    {"name":"AspectRatio","list":"C","group":"Yazı ve düzen","phase":3,"web":"CSS `aspect-ratio`","native":"`View`, `aspectRatio`","audience":["child","adult"],"sizes":[],"states":[],"motion":"Yok","note":"Soru görselinde varsayılan 4:3."},
-    {"name":"ScrollArea","list":"C","group":"Yazı ve düzen","phase":3,"web":"Yerli kaydırma","native":"`ScrollView`","audience":["child","adult"],"sizes":[],"states":["focus"],"motion":"Yok","note":"Kaydırma çubuğu yeniden çizilmez. Klavyeyle kaydırılır."},
-    {"name":"SplitView","list":"C","group":"Yazı ve düzen","phase":3,"web":"`div`, container query","native":"`View`, `onLayout`","audience":["adult"],"sizes":[],"states":["hover","focus","pressed"],"motion":"Yok","note":"Liste ve ayrıntı. Dar kapta tek sütuna iner."},
-    {"name":"VisuallyHidden","list":"C","group":"Yazı ve düzen","phase":3,"web":"`span`","native":"`Text`, görünmez","audience":["child","adult"],"sizes":[],"states":[],"motion":"Yok","note":"Yalnızca ekran okuyucu metni. Taşma yaratmadığı 320 px'te test edilir."},
-    {"name":"SafeAreaScreen","list":"C-native","group":"Yazı ve düzen","phase":3,"web":"`div`, `env(safe-area-inset-*)`","native":"Güvenli alan boşlukları","audience":["child","adult"],"sizes":[],"states":[],"motion":"Yok","note":"Çentik, alt çubuk ve yatay telefon payı. Ekranın dış kabı. Görev dosyasında yalnızca native; aynı ekran kodu iki platformda çalışsın diye web'e de yazıldı."},
-    {"name":"Surface","list":"E","group":"Yazı ve düzen","phase":3,"web":"`div`, container query","native":"`View`, `onLayout`","audience":["child","adult"],"sizes":[],"states":[],"motion":"Yok","note":"Markanın tek renkli büyük yüzeyi. Köşeden taşan dev pati izi yüzeyde bir tane olur, metnin altına gelmez. Koyu tonların içi kendiliğinden koyu moda geçer."},
-    {"name":"Logo","list":"E","group":"Yazı ve düzen","phase":3,"web":"SVG","native":"`react-native-svg`","audience":["child","adult"],"sizes":["sm","md","lg"],"states":[],"motion":"Yok","note":"Dosyadan gelir; rengi, oranı ve yazısı değişmez. Koyu zemine uygun olanı tema seçer."},
-    {"name":"Button","list":"A","group":"Eylem","phase":1,"web":"`button`","native":"`Pressable`","audience":["child","adult"],"sizes":["xs","sm","md","lg","xl"],"states":["hover","focus","pressed","disabled","loading"],"motion":"Basış 100 ms: 2 px iner, `settle` ile döner","note":"Ana, ikincil, sessiz; `critical` yalnızca `adult`. Ekranda tek ana buton, en altta."},
-    {"name":"IconButton","list":"A","group":"Eylem","phase":1,"web":"`button`","native":"`Pressable`","audience":["child","adult"],"sizes":["xs","sm","md","lg","xl"],"states":["hover","focus","pressed","disabled","loading","selected"],"motion":"Basış 100 ms","note":"Erişilebilir ad zorunlu. Dokunma alanı her boyda 48 px."},
-    {"name":"Link","list":"A","group":"Eylem","phase":3,"web":"`a`","native":"`Text`, rol link","audience":["child","adult"],"sizes":[],"states":["hover","focus","pressed","visited"],"motion":"Yok","note":"Çocukta yalnızca uygulama içi. Dış bağlantı `adult` ve ParentGate arkasında."},
-    {"name":"Chip","list":"A","group":"Eylem","phase":3,"web":"`button` ya da `span`","native":"`Pressable` ya da `View`","audience":["child","adult"],"sizes":["sm","md"],"states":["hover","focus","pressed","disabled","selected"],"motion":"Basış 100 ms","note":"Süzgeç ya da seçim. Tam yuvarlak. Seçim ikonla da belli olur."},
-    {"name":"Toolbar","list":"C","group":"Eylem","phase":3,"web":"Davranış katmanı","native":"`View`, rol toolbar","audience":["adult"],"sizes":["xs","sm","md"],"states":["focus"],"motion":"Yok","note":"Ok tuşlarıyla gezilir. Sığmayan eylem menüye geçer."},
-    {"name":"SwipeActions","list":"C-native","group":"Eylem","phase":3,"web":null,"native":"Gesture Handler + Reanimated","audience":["adult"],"sizes":[],"states":["pressed","open"],"motion":"`flow` 280 ms, parmağı izler","note":"Aynı eylem görünen bir butonla da yapılabilir; kaydırma tek yol değildir."},
-    {"name":"PullToRefresh","list":"C-native","group":"Eylem","phase":3,"web":null,"native":"`ScrollView` + Gesture Handler + Reanimated, içinde Spinner","audience":["adult"],"sizes":[],"states":["pulling","loading"],"motion":"Parmaklar çekildikçe dolar","note":"Sistemin dönen halkası gösterilmez. Yenileme butonu da bulunur."},
-    {"name":"TextField","list":"A","group":"Form","phase":1,"web":"`input`","native":"`TextInput`","audience":["child","adult"],"sizes":["xs","sm","md","lg","xl"],"states":["hover","focus","filled","not-yet","correct","read-only","disabled"],"motion":"Yok; odak halkası anında gelir","note":"Etiket hep görünür. Yazı 16 px altına inmez, yoksa iOS Safari sayfayı büyütür."},
-    {"name":"Textarea","list":"A","group":"Form","phase":3,"web":"`textarea`","native":"`TextInput`, çok satır","audience":["child","adult"],"sizes":["md","lg"],"states":["hover","focus","filled","not-yet","correct","read-only","disabled"],"motion":"Yok","note":"İçerikle uzar. Sınır varsa kalan karakter yazıyla."},
-    {"name":"SearchField","list":"A","group":"Form","phase":3,"web":"`input type=search`","native":"`TextInput`","audience":["child","adult"],"sizes":["xs","sm","md","lg"],"states":["hover","focus","filled","loading","empty","disabled"],"motion":"Yok","note":"Sonuç yoksa bir sonraki adımı önerir. Arama Türkçe harfleri tanır."},
-    {"name":"NumberInput","list":"A","group":"Form","phase":3,"web":"`input` + iki buton","native":"`TextInput` + iki `Pressable`","audience":["adult"],"sizes":["xs","sm","md","lg"],"states":["hover","focus","pressed","filled","not-yet","correct","read-only","disabled"],"motion":"Basış 100 ms","note":"Azalt ve artır butonları 48 px dokunma alanlı."},
-    {"name":"Checkbox","list":"A","group":"Form","phase":3,"web":"`input type=checkbox`","native":"`Pressable`, rol checkbox","audience":["child","adult"],"sizes":["sm","md","lg"],"states":["hover","focus","pressed","disabled","checked","indeterminate","not-yet"],"motion":"İşaret `settle` 180 ms","note":"Satırın tamamı dokunulur."},
-    {"name":"CheckboxGroup","list":"A","group":"Form","phase":3,"web":"`fieldset`","native":"`View`, grup adı","audience":["child","adult"],"sizes":["sm","md","lg"],"states":["not-yet","disabled"],"motion":"Yok","note":"Soru başlığı grubun adıdır."},
-    {"name":"RadioGroup","list":"A","group":"Form","phase":3,"web":"`input type=radio`","native":"`Pressable`, rol radio","audience":["child","adult"],"sizes":["sm","md","lg"],"states":["hover","focus","pressed","disabled","checked","not-yet"],"motion":"Nokta `settle` 180 ms","note":"Ok tuşları çalışır. Soru şıkkı için AnswerGroup kullanılır."},
-    {"name":"Switch","list":"A","group":"Form","phase":3,"web":"`input`, rol switch","native":"`Pressable`, rol switch","audience":["child","adult"],"sizes":["sm","md","lg"],"states":["hover","focus","pressed","disabled","checked"],"motion":"Topuz `settle` 240 ms","note":"Hemen uygulanır. Açık ve kapalı, renkten başka biçimle de ayrılır."},
-    {"name":"Slider","list":"A","group":"Form","phase":3,"web":"Davranış katmanı","native":"Gesture Handler","audience":["child","adult"],"sizes":["sm","md","lg"],"states":["hover","focus","pressed","disabled","dragging"],"motion":"Topuz parmağı izler, bırakınca `settle`","note":"Değer yazıyla görünür. Artır ve azalt eylemi ekran okuyucuda da var."},
-    {"name":"SegmentedControl","list":"A","group":"Form","phase":3,"web":"`input type=radio` grubu","native":"`Pressable` grubu","audience":["child","adult"],"sizes":["xs","sm","md","lg","xl"],"states":["hover","focus","pressed","disabled","selected"],"motion":"Zemin kayar, `flow` 280 ms","note":"İki ile beş seçenek, rolü radiogroup. Fazlası için Select."},
-    {"name":"Select","list":"A","group":"Form","phase":3,"web":"Davranış katmanı","native":"`Pressable` + Sheet","audience":["child","adult"],"sizes":["xs","sm","md","lg","xl"],"states":["hover","focus","filled","not-yet","correct","read-only","disabled","open"],"motion":"Liste `flow` 280 ms","note":"Dar kapta liste Sheet olur. Türkçe harfle yazarak arama çalışır."},
-    {"name":"Combobox","list":"A","group":"Form","phase":3,"web":"Davranış katmanı","native":"Sheet + SearchField","audience":["adult"],"sizes":["xs","sm","md","lg"],"states":["hover","focus","filled","not-yet","correct","read-only","disabled","open","loading","empty"],"motion":"Liste `flow` 280 ms","note":"Uzun listede yazarak seçim. \"ışık\" ve \"İstanbul\" doğru eşleşir. Web'de liste dar pencerede de alanın yanında durur: alttan panel, yazılan harfi ve klavyeyi örterdi."},
-    {"name":"Calendar","list":"A","group":"Form","phase":3,"web":"Davranış katmanı","native":"`Pressable` ızgarası","audience":["adult"],"sizes":["md","lg"],"states":["hover","focus","pressed","disabled","selected","today"],"motion":"Ay geçişi `flow` 280 ms","note":"Hafta pazartesi başlar. Yedi gün 48 px ile 384 px ister; daha dar kapta gün, ay ve yıl ayrı seçilir. Çocuğun günleri için VisitedDays kullanılır."},
-    {"name":"DatePicker","list":"A","group":"Form","phase":3,"web":"Davranış katmanı","native":"Sheet + Calendar","audience":["adult"],"sizes":["xs","sm","md","lg"],"states":["hover","focus","filled","not-yet","correct","read-only","disabled","open"],"motion":"Panel `flow` 280 ms","note":"Elle de yazılır. Çocuğun doğum tarihi çocuktan istenmez."},
-    {"name":"Fieldset","list":"A","group":"Form","phase":3,"web":"`fieldset`, `legend`","native":"`View`, grup adı","audience":["child","adult"],"sizes":[],"states":["not-yet","disabled"],"motion":"Yok","note":"İlgili alanları tek başlıkta toplar."},
-    {"name":"FileUpload","list":"A","group":"Form","phase":3,"web":"`input type=file`","native":"Sistem dosya seçicisi","audience":["adult"],"sizes":["md","lg"],"states":["hover","focus","pressed","disabled","dragging","loading","not-yet","filled"],"motion":"İlerleme `flow`","note":"Yalnızca `adult`. Çocuk fotoğrafı yüklemek için kullanılmaz."},
-    {"name":"PasswordField","list":"C","group":"Form","phase":3,"web":"`input type=password`","native":"`TextInput`, gizli","audience":["adult"],"sizes":["sm","md","lg"],"states":["hover","focus","filled","not-yet","correct","read-only","disabled","revealed"],"motion":"Kural onayı `settle` 180 ms","note":"Göster ve gizle butonu var. Yapıştırma ve şifre yöneticisi engellenmez."},
-    {"name":"PinInput","list":"C","group":"Form","phase":3,"web":"`input`, tek alan","native":"`TextInput`, tek alan","audience":["child","adult"],"sizes":["lg","xl"],"states":["hover","focus","filled","not-yet","correct","read-only","disabled"],"motion":"Karakter `settle` 180 ms","note":"Sınıf ya da ebeveyn kodu. Tek gerçek alan, kutular yalnızca görünüş; kod yapıştırılabilir."},
-    {"name":"TimePicker","list":"C","group":"Form","phase":3,"web":"Davranış katmanı","native":"Sheet + liste","audience":["adult"],"sizes":["xs","sm","md","lg"],"states":["hover","focus","filled","not-yet","correct","read-only","disabled","open"],"motion":"Panel `flow` 280 ms","note":"Bildirim saati. 24 saat biçimi. Mola süresi dakikadır, NumberInput ile seçilir."},
-    {"name":"TagInput","list":"C","group":"Form","phase":3,"web":"Davranış katmanı","native":"`TextInput` + Chip","audience":["adult"],"sizes":["md","lg"],"states":["hover","focus","filled","not-yet","correct","read-only","disabled","open"],"motion":"Yok","note":"Geri tuşu son etiketi siler, silinen duyurulur. Web'de öneriler dar pencerede de alanın yanında durur."},
-    {"name":"RangeSlider","list":"C","group":"Form","phase":3,"web":"Davranış katmanı","native":"Gesture Handler","audience":["adult"],"sizes":["sm","md","lg"],"states":["hover","focus","pressed","disabled","dragging"],"motion":"Topuz parmağı izler, bırakınca `settle`","note":"İki topuz da ayrı adla okunur, birbirini geçmez."},
-    {"name":"LanguageSwitch","list":"C","group":"Form","phase":3,"web":"SegmentedControl ya da Select","native":"SegmentedControl ya da Sheet","audience":["adult"],"sizes":["sm","md","lg"],"states":["hover","focus","pressed","disabled","selected","open"],"motion":"SegmentedControl gibi","note":"Dil adı kendi dilinde yazılır, bayrak kullanılmaz."},
-    {"name":"ThemeSwitch","list":"C","group":"Form","phase":3,"web":"SegmentedControl","native":"SegmentedControl","audience":["adult"],"sizes":["sm","md","lg"],"states":["hover","focus","pressed","disabled","selected"],"motion":"SegmentedControl gibi","note":"Açık, koyu, otomatik. Çocukta ayarların içinde, ParentGate arkasında."},
-    {"name":"KeyboardAwareForm","list":"C-native","group":"Form","phase":3,"web":null,"native":"`react-native-keyboard-controller` + kaydırma","audience":["child","adult"],"sizes":[],"states":[],"motion":"Klavyeyi izler","note":"Odaktaki alan ve ana buton klavyenin altında kalmaz."},
-    {"name":"NumberPad","list":"E","group":"Form","phase":3,"web":"`button` ızgarası","native":"`Pressable` ızgarası","audience":["child","adult"],"sizes":["md","lg"],"states":["hover","focus","pressed","filled","disabled"],"motion":"Basış 100 ms","note":"Büyük rakam tuşları ve yazılan sayı. ParentGate bunu kullanır. Klavyeden rakam da yazılır."},
-    {"name":"NavigationBar","list":"A","group":"Gezinme","phase":3,"web":"`nav`","native":"`View`, rol tablist","audience":["child","adult"],"sizes":["md","lg"],"states":["hover","focus","pressed","selected"],"motion":"Seçilen ikon en çok 420 ms","note":"Altta üç ile beş öğe, hepsinde kelime var. Geniş kapta SideNavigation olur."},
-    {"name":"PageHeader","list":"A","group":"Gezinme","phase":3,"web":"`header`","native":"`View`","audience":["child","adult"],"sizes":["md","lg"],"states":[],"motion":"Yok","note":"Başlık, geri ve en fazla bir ikincil eylem."},
-    {"name":"Tabs","list":"A","group":"Gezinme","phase":3,"web":"Davranış katmanı","native":"`Pressable`, rol tab","audience":["child","adult"],"sizes":["sm","md","lg"],"states":["hover","focus","pressed","disabled","selected"],"motion":"İşaret kayar, `flow` 280 ms","note":"Sığmazsa kayar, gizlenmez. Panel değişimi odağı çalmaz."},
-    {"name":"Breadcrumbs","list":"A","group":"Gezinme","phase":3,"web":"`nav`, `ol`","native":"Geri başlığı","audience":["adult"],"sizes":["sm","md"],"states":["hover","focus","pressed"],"motion":"Yok","note":"Native'de bir üst sayfaya dönen başlık."},
-    {"name":"Pagination","list":"A","group":"Gezinme","phase":3,"web":"`nav`","native":"`View`","audience":["adult"],"sizes":["xs","sm","md"],"states":["hover","focus","pressed","disabled","selected"],"motion":"Yok","note":"Dar kapta \"3 / 12\" ve iki ok."},
-    {"name":"Stepper","list":"A","group":"Gezinme","phase":3,"web":"`ol`","native":"`View`","audience":["child","adult"],"sizes":["md","lg"],"states":["current","done"],"motion":"Biten adım `settle` 240 ms","note":"Kurulum adımları. Soru ilerlemesi için LessonProgress kullanılır."},
-    {"name":"SkipLink","list":"A","group":"Gezinme","phase":3,"web":"`a`","native":null,"audience":["child","adult"],"sizes":[],"states":["focus"],"motion":"Yok","note":"Yalnızca web. Klavyeyle ilk durak."},
-    {"name":"SideNavigation","list":"C","group":"Gezinme","phase":3,"web":"`nav`","native":"`View`","audience":["child","adult"],"sizes":["md","lg"],"states":["hover","focus","pressed","selected","collapsed"],"motion":"Açılma `flow` 280 ms","note":"iPad ve masaüstü. NavigationBar ile aynı öğe listesini kullanır."},
-    {"name":"ActionBar","list":"E","group":"Gezinme","phase":3,"web":"`div`","native":"`View`, güvenli alan payı","audience":["child","adult"],"sizes":[],"states":[],"motion":"Yok","note":"Ekranın altındaki tek ana iş. Yanında en fazla bir ikincil buton durur."},
-    {"name":"Dialog","list":"A","group":"Açılır katman","phase":3,"web":"Davranış katmanı","native":"`Modal`","audience":["child","adult"],"sizes":["sm","md","lg"],"states":["open","closing"],"motion":"`flow` 280 ms, dokunuş keser","note":"Odak içeride kalır, kapanınca geri döner. Çocukta \"Emin misin?\" için kullanılmaz."},
-    {"name":"Sheet","list":"A","group":"Açılır katman","phase":3,"web":"Davranış katmanı","native":"`Modal` + Gesture Handler","audience":["child","adult"],"sizes":["md","lg","full"],"states":["open","dragging","closing"],"motion":"`flow` 360 ms, parmağı izler","note":"Sürükleyerek de, butonla da kapanır."},
-    {"name":"Popover","list":"A","group":"Açılır katman","phase":3,"web":"Davranış katmanı","native":"`Modal`, küçük panel","audience":["child","adult"],"sizes":["sm","md"],"states":["open","closing"],"motion":"`flow` 280 ms","note":"Dar kapta Sheet olur."},
-    {"name":"DropdownMenu","list":"A","group":"Açılır katman","phase":3,"web":"Davranış katmanı","native":"Sheet","audience":["adult"],"sizes":["sm","md"],"states":["hover","open","focus","pressed","disabled"],"motion":"`flow` 280 ms","note":"Silme maddesi en sonda, `critical` ve ikonlu."},
-    {"name":"Tooltip","list":"A","group":"Açılır katman","phase":3,"web":"Davranış katmanı","native":"Bilgi butonu + küçük panel","audience":["child","adult"],"sizes":["md"],"states":["open"],"motion":"150 ms `opacity`","note":"Bilgi yalnızca üzerine gelince açılmaz: dokunma ve odakla da açılır."},
-    {"name":"Toast","list":"A","group":"Açılır katman","phase":3,"web":"Davranış katmanı","native":"`View`, canlı bölge","audience":["child","adult"],"sizes":["md"],"states":["open","closing"],"motion":"`flow` 280 ms","note":"Kısa haber. Tek yol olamaz: içindeki eylem ekranda da bulunur. Dokunulurken kapanmaz."},
-    {"name":"Alert","list":"A","group":"Açılır katman","phase":3,"web":"`div`, rol status ya da alert","native":"`View`, canlı bölge","audience":["child","adult"],"sizes":["md"],"states":[],"motion":"Yok","note":"Sayfanın içindeki bilgi. İkon ve başlık birlikte. Tofy burada görünmez."},
-    {"name":"Banner","list":"A","group":"Açılır katman","phase":3,"web":"`section`","native":"`View`","audience":["child","adult"],"sizes":["md"],"states":["closing"],"motion":"Kapanınca `flow` 280 ms","note":"Ekranın üstünde, bütün ekranı ilgilendiren haber. Satış için kullanılmaz."},
-    {"name":"ContextMenu","list":"C","group":"Açılır katman","phase":3,"web":"Davranış katmanı","native":"Uzun basma + Sheet","audience":["adult"],"sizes":["sm","md"],"states":["hover","open","focus","pressed","disabled"],"motion":"`flow` 280 ms","note":"Aynı eylemler görünen bir menü butonunda da bulunur."},
-    {"name":"ListItem","list":"A","group":"Veri ve içerik","phase":3,"web":"`li`, `a` ya da `button`","native":"`Pressable`","audience":["child","adult"],"sizes":["sm","md","lg"],"states":["hover","focus","pressed","disabled","selected"],"motion":"Basış 100 ms","note":"Tek satır, tek iş. Satırın tamamı dokunulur."},
-    {"name":"Table","list":"A","group":"Veri ve içerik","phase":3,"web":"`table`","native":"Kart listesi","audience":["adult"],"sizes":["xs","sm","md"],"states":["hover","focus","selected","loading","empty"],"motion":"Yok","note":"Dar kapta kart listesi. Çocuk adıyla başarı sıralaması yapılmaz."},
-    {"name":"Accordion","list":"A","group":"Veri ve içerik","phase":3,"web":"`details` ya da davranış katmanı","native":"`Pressable` + ölçülen yükseklik","audience":["child","adult"],"sizes":["md","lg"],"states":["hover","focus","pressed","disabled","open"],"motion":"İçerik `opacity`, ok döner: 280 ms","note":"Yükseklik canlanmaz, içerik belirir."},
-    {"name":"ProgressBar","list":"A","group":"Veri ve içerik","phase":3,"web":"`progress` ya da rol progressbar","native":"`View`, rol progressbar","audience":["child","adult"],"sizes":["sm","md","lg"],"states":["indeterminate","done"],"motion":"`translateX`, `flow` 360 ms","note":"Yanında sayı durur. Yüzde yalnızca `adult` ekranında."},
-    {"name":"Spinner","list":"A","group":"Veri ve içerik","phase":1,"web":"SVG","native":"SVG + Reanimated","audience":["child","adult"],"sizes":["sm","md","lg"],"states":["loading"],"motion":"Dört parmak sırayla dolar, parmak başına 480 ms","note":"İlk 1 saniye hiçbir şey göstermez. Dönen halka yok."},
-    {"name":"Skeleton","list":"A","group":"Veri ve içerik","phase":3,"web":"`div`","native":"`View`","audience":["child","adult"],"sizes":[],"states":["loading"],"motion":"Yok","note":"Sabit açık lila. Parlama yok."},
-    {"name":"EmptyState","list":"A","group":"Veri ve içerik","phase":3,"web":"`section`","native":"`View`","audience":["child","adult"],"sizes":["md","lg"],"states":[],"motion":"Yok; `child` için isteğe bağlı `giris`","note":"Eksik değil, başlangıç: tek cümle ve bir sonraki adım. \"No data\" yazılmaz."},
-    {"name":"Collapsible","list":"C","group":"Veri ve içerik","phase":3,"web":"Davranış katmanı","native":"`Pressable` + ölçülen yükseklik","audience":["child","adult"],"sizes":[],"states":["open","closing"],"motion":"Accordion gibi","note":"Accordion'un tek parçası. Tek başına \"devamını göster\" için."},
-    {"name":"Carousel","list":"C","group":"Veri ve içerik","phase":3,"web":"Yerli kaydırma + `scroll-snap`","native":"`FlatList`, sayfalı","audience":["child","adult"],"sizes":[],"states":["focus","dragging"],"motion":"Parmağı izler, `flow` ile oturur","note":"Kendiliğinden ilerlemez. Önceki ve sonraki butonu var."},
-    {"name":"DescriptionList","list":"C","group":"Veri ve içerik","phase":3,"web":"`dl`","native":"`View`","audience":["adult"],"sizes":["sm","md"],"states":["empty"],"motion":"Yok","note":"Ad ve değer çiftleri. Dar kapta alt alta."},
-    {"name":"AudioPlayer","list":"C","group":"Veri ve içerik","phase":3,"web":"Kendi kontrolleri + uygulamanın çalıcısı","native":"Kendi kontrolleri + uygulamanın çalıcısı","audience":["child","adult"],"sizes":["md","lg"],"states":["hover","focus","pressed","playing","paused","loading","disabled"],"motion":"Oynat ve durdur ikonu en çok 420 ms","note":"Uzun ses ve hikâye için; tek kelimede AudioButton. Metni ekranda bulunur. Hız ayarı var."},
-    {"name":"VideoPlayer","list":"C","group":"Veri ve içerik","phase":3,"web":"Kendi kontrolleri + `video`","native":"Kendi kontrolleri + uygulamanın video katmanı","audience":["child","adult"],"sizes":["md","full"],"states":["hover","focus","pressed","playing","paused","loading","ended"],"motion":"Kontroller `opacity` 150 ms","note":"Altyazı zorunlu. Kendiliğinden başlamaz."},
-    {"name":"QuestionHeader","list":"D","group":"Soru","phase":4,"web":"`header`","native":"`View`","audience":["child"],"sizes":["lg"],"states":[],"motion":"Yok","note":"Soru cümlesi ve dinle butonu. Soru 20 px, en fazla 8 kelime."},
-    {"name":"LearningImage","list":"D","group":"Soru","phase":4,"web":"`figure`","native":"`Image` + `Text`","audience":["child"],"sizes":["md","lg"],"states":["loading","empty"],"motion":"Yüklenince 150 ms `opacity`","note":"Cümle görselin altında metin olarak durur. Alt metin cevabı söylemez. Görselde Tofy bulunmaz."},
-    {"name":"ProcessFrames","list":"D","group":"Soru","phase":4,"web":"`ol`","native":"`FlatList` ya da `View`","audience":["child"],"sizes":["md","lg"],"states":["hover","selected","focus","pressed","dragging","correct","not-yet"],"motion":"Kart yerine `settle` 240 ms","note":"Süreç kareleri. Sıralama sorusunda numara gösterilmez, sürüklemenin buton karşılığı var."},
-    {"name":"AnswerOption","list":"D","group":"Soru","phase":1,"web":"`input type=radio` + `label`","native":"`Pressable`, rol radio","audience":["child"],"sizes":["lg","xl"],"states":["hover","focus","pressed","selected","correct","not-yet","revealed","disabled"],"motion":"Renk 100 ms içinde, sonra işaret; henüz değilde ok bir tur, 420 ms","note":"Dokunuş, Boşluk ve Enter cevaptır; ok tuşu yalnızca odağı taşır. İlk yanlışta doğru şık açılmaz. Durum ikon, kelime ve en az 3:1 kenarla okunur. Kart sallanmaz."},
-    {"name":"AnswerGroup","list":"D","group":"Soru","phase":4,"web":"`fieldset`, rol radiogroup","native":"`View`, rol radiogroup","audience":["child"],"sizes":["lg","xl"],"states":["idle","correct","not-yet","hint","revealed"],"motion":"Yok","note":"Deneme sayısını ve sırayı yönetir: yeniden dinle, ipucu, cevap."},
-    {"name":"FeedbackBar","list":"D","group":"Soru","phase":1,"web":"`section`, canlı bölge","native":"`View`, canlı bölge","audience":["child"],"sizes":["lg"],"states":["correct","not-yet","hint","revealed"],"motion":"Alttan `flow` 280 ms. Tofy arayüz durunca başlar: doğruda çubuktan, henüz değilde okun turundan sonra. Doğru 900, henüz değil 1500 ms","note":"Zemin beyaz, renk ikonda. Odak butona geçer, sonuç duyurulur. Buton ilk andan dokunulur."},
-    {"name":"HintButton","list":"D","group":"Soru","phase":4,"web":"`button`","native":"`Pressable`","audience":["child"],"sizes":["md","lg"],"states":["hover","focus","pressed","disabled","revealed"],"motion":"Basış 100 ms; ipucu açılırken `dusun`","note":"İkinci yanlıştan sonra görünür. Hak saymaz, bedeli yoktur."},
-    {"name":"LessonProgress","list":"D","group":"Soru","phase":1,"web":"rol progressbar","native":"`View`, rol progressbar","audience":["child"],"sizes":["lg"],"states":["done"],"motion":"`translateX`, `flow` 360 ms","note":"20 px çubuk ve \"6 / 10\". Geri gitmez, yüzde yazmaz."},
-    {"name":"AudioButton","list":"D","group":"Ses ve konuşma","phase":4,"web":"`button` + uygulamanın çalıcısı","native":"`Pressable` + uygulamanın çalıcısı","audience":["child"],"sizes":["md","lg","xl"],"states":["hover","focus","pressed","loading","playing","disabled"],"motion":"Çalarken ikonun dalgası, en çok 420 ms","note":"Kelimeyi çalar. Çalarken bütün efektler susar. Web'de çalıcı verilmezse `audio` kullanılır."},
-    {"name":"SpeakButton","list":"D","group":"Ses ve konuşma","phase":4,"web":"`button` + mikrofon","native":"`Pressable` + mikrofon","audience":["child"],"sizes":["lg","xl"],"states":["hover","focus","pressed","listening","loading","denied","disabled"],"motion":"Ses düzeyini izler, `scale`","note":"Dokun ve konuş; basılı tutmak şart değil. İzin yoksa suçlamadan başka yol önerir. Kaydın saklanıp saklanmadığı ebeveyne yazılır."},
-    {"name":"Waveform","list":"D","group":"Ses ve konuşma","phase":4,"web":"SVG","native":"SVG + Reanimated","audience":["child","adult"],"sizes":["md","lg"],"states":["idle","playing","listening"],"motion":"Çubuklar `scaleY`","note":"Süstür, ekran okuyucudan gizlenir. Azaltılmış harekette sabit durur."},
-    {"name":"WordCard","list":"D","group":"Oyun","phase":4,"web":"`article` ya da `button`","native":"`View` ya da `Pressable`","audience":["child"],"sizes":["md","lg"],"states":["hover","focus","pressed","selected","correct","not-yet"],"motion":"Basış 100 ms","note":"Çizim üstte, kelime altında ve Atkinson ile. Her oyunda aynı çizim."},
-    {"name":"FlashCard","list":"D","group":"Oyun","phase":4,"web":"`button`","native":"`Pressable`","audience":["child"],"sizes":["lg"],"states":["hover","focus","pressed","flipped"],"motion":"Dönme `flow` 360 ms","note":"Azaltılmış harekette yüz değişir, dönmez. Arka yüz okunur."},
-    {"name":"MemoryTile","list":"D","group":"Oyun","phase":4,"web":"`button`","native":"`Pressable`","audience":["child"],"sizes":["md","lg"],"states":["hover","focus","pressed","flipped","matched"],"motion":"Dönme `flow` 280 ms","note":"Eşleşen çift yeşile döner, işaret alır ve yerinde kalır."},
-    {"name":"MatchPair","list":"D","group":"Oyun","phase":4,"web":"`button` çifti","native":"`Pressable` çifti","audience":["child"],"sizes":["lg"],"states":["hover","focus","pressed","selected","correct","not-yet"],"motion":"Eşleşince `settle` 240 ms","note":"Dokun ve eşle. Sürükleme isteğe bağlı, tek yol değil."},
-    {"name":"LetterTile","list":"D","group":"Oyun","phase":4,"web":"`button`","native":"`Pressable`","audience":["child"],"sizes":["lg","xl"],"states":["hover","focus","pressed","placed","disabled"],"motion":"Yerine `settle` 240 ms","note":"Harf Atkinson ile: büyük I ve küçük l ayrılır. Harf dokunarak yerleşir, sürüklemek gerekmez."},
-    {"name":"SpellRow","list":"D","group":"Oyun","phase":4,"web":"rol group","native":"`View`","audience":["child"],"sizes":["lg"],"states":["empty","filled","correct","not-yet"],"motion":"Harfler sırayla","note":"Süre ileri sayar, geri sayım yok. Doğru harfler yerinde kalır."},
-    {"name":"HiddenObject","list":"D","group":"Oyun","phase":4,"web":"`button` katmanı","native":"`Pressable` katmanı","audience":["child"],"sizes":["full"],"states":["hover","focus","pressed","hint","found"],"motion":"Bulununca `sasir` hareketi","note":"Hedef en az 48 px. Klavye ve ekran okuyucu için nesne listesi var."},
-    {"name":"GameCard","list":"D","group":"Oyun","phase":4,"web":"`a` ya da `button`","native":"`Pressable`","audience":["child"],"sizes":["md","lg"],"states":["hover","focus","pressed","done"],"motion":"Basış 100 ms","note":"Renkler dönüşümlü ve yalnızca süs. Kilit simgesi yok."},
-    {"name":"PawProgress","list":"D","group":"Yolculuk","phase":4,"web":"SVG, rol img","native":"`react-native-svg`","audience":["child","adult"],"sizes":["sm","md","lg","xl"],"states":["0-4 parmak","done"],"motion":"Parmak 340 ms: kaldır 120, bas 80, otur 140. Birden çok parmak 110 ms arayla","note":"Sıra hep reading, listening, speaking, writing. Geri gitmez, yüzde yazmaz."},
-    {"name":"Stamp","list":"D","group":"Yolculuk","phase":4,"web":"SVG","native":"`react-native-svg`","audience":["child","adult"],"sizes":["md","lg","xl"],"states":["empty","stamped"],"motion":"Damga: kaldır, bas, iz kalsın","note":"Çizim marka dosyasından gelir. -9° ile 9° arası döner. Boş yer kesik çizgiyle bekler."},
-    {"name":"PassportPage","list":"D","group":"Yolculuk","phase":4,"web":"`section`, `ul`","native":"`View`","audience":["child"],"sizes":["md","lg"],"states":["empty","stamped"],"motion":"Damga basılır, en çok 2800 ms","note":"Zemin Paper. Damga silinmez. Ülke, şehirlerinin damgalarını toplar."},
-    {"name":"JourneyMap","list":"D","group":"Yolculuk","phase":4,"web":"SVG + `ol`","native":"SVG + `View`","audience":["child"],"sizes":["full"],"states":["done","current","next"],"motion":"Adım başına 170 ms; Tofy yürürken `yuru`","note":"Üç soru: neredeydim, neredeyim, sırada ne var. Tofy çocuğun bulunduğu yerde durur. Ülke adı, sınır ve bayrak yok."},
-    {"name":"CityWindow","list":"D","group":"Yolculuk","phase":4,"web":"`button` + SVG maske","native":"`Pressable` + SVG maske","audience":["child"],"sizes":["lg","xl"],"states":["hover","focus","pressed"],"motion":"Parmağın içine girilir, 3000 ms, dokununca biter","note":"480 px altında düz pati kullanılır: dik telefonda şehirler görünmez, yerine `gecis` oynar. Soldan sağa sabah, öğle, öğleden sonra, akşam."},
-    {"name":"VisitedDays","list":"D","group":"Yolculuk","phase":4,"web":"`ol`","native":"`View`","audience":["child","adult"],"sizes":["md","lg"],"states":["visited","empty","today"],"motion":"Yeni iz `settle` 240 ms","note":"Pazartesiden pazara yedi iz. Toplam gün sayılır, zincir değil. Gelinmeyen gün boş kalır, adlandırılmaz."},
-    {"name":"InkCounter","list":"D","group":"Yolculuk","phase":4,"web":"`span`, canlı bölge","native":"`Text`","audience":["child","adult"],"sizes":["sm","md","lg"],"states":["increasing"],"motion":"Damla `lift` + `settle`","note":"Yalnızca artar. Sayı değişimi bir kez duyurulur."},
-    {"name":"TaskStars","list":"E","group":"Yolculuk","phase":4,"web":"SVG, rol img","native":"`react-native-svg`","audience":["child","adult"],"sizes":["sm","md","lg"],"states":["1-4 yıldız"],"motion":"Görev biterken yıldızlar 110 ms arayla `settle` ile oturur","note":"Görevin yıldızları. Boş yıldız açık liladır, eksik diye adlandırılmaz."},
-    {"name":"TofyStage","list":"D","group":"Tofy","phase":1,"web":"Lottie; iskelet kodu Faz 2'de ölçülür","native":"Lottie","audience":["child","adult"],"sizes":["sm","md","lg"],"states":["idle","loading","playing","still"],"motion":"16 hareket, dokunuş keser","note":"Ekranda tek Tofy, tek hareket; arada en az 400 ms nefes. Tam figür en az 96 px, altında yalnızca baş. Çocuk okurken ve ekran dışında durur. Alt metin duruşu tek cümleyle anlatır."},
-    {"name":"SpeechBubble","list":"D","group":"Tofy","phase":4,"web":"`p`","native":"`View` + `Text`","audience":["child","adult"],"sizes":["md","lg"],"states":[],"motion":"`flow` 280 ms","note":"Paper renginde, kuyruksuz, Tofy'nin 16 px yanında. En fazla iki cümle."},
-    {"name":"Celebration","list":"D","group":"Tofy","phase":4,"web":"Lottie + Stamp","native":"Lottie + Stamp","audience":["child"],"sizes":["full"],"states":["task","city","skipped"],"motion":"Görev 1900, şehir 2800 ms, bir kez, atlanır","note":"Görevde `damga` ile `cak` dönüşümlü, 1-4 yıldızla; boş yıldız açık lila. Şehirde damga, ardından `zipla`. Her doğru cevapta çalışmaz."},
-    {"name":"ScreenTransition","list":"D","group":"Tofy","phase":4,"web":"View Transitions ya da CSS","native":"Reanimated","audience":["child","adult"],"sizes":[],"states":["entering","leaving"],"motion":"`flow` 280 ms, pasaport sayfası gibi yana. Dar ekranda yeni şehre geçerken `gecis`, 2,4 sn","note":"Dokunuş beklemez, hareketi bitirir. Azaltılmış harekette 150 ms `opacity`."},
-    {"name":"LoadingPaws","list":"D","group":"Durum","phase":4,"web":"SVG","native":"SVG + Reanimated","audience":["child","adult"],"sizes":["md","lg"],"states":["waiting","loading","long"],"motion":"Parmak başına 480 ms","note":"Tam ekran bekleme: Spinner'ın metinli hâli. Önce \"Packing…\" yazar, 8 saniyeden sonra ne yapılabileceğini söyler. Tofy yok, yalnızca parmaklar."},
-    {"name":"OfflineState","list":"D","group":"Durum","phase":4,"web":"`section`","native":"`View`","audience":["child","adult"],"sizes":["md","full"],"states":["offline","retrying"],"motion":"Yok","note":"\"No internet right now.\" ve \"Try again\". Suçlu ve teknik kelime yok. Tofy görünmez."},
-    {"name":"DayDone","list":"D","group":"Durum","phase":4,"web":"`section`","native":"`View`","audience":["child"],"sizes":["full"],"states":[],"motion":"`mola` hareketi","note":"Kapatmak ödüldür. \"Bir tane daha\" denmez. 20 dakikalık mola önerisi de bu ekranla gelir; süreyi ebeveyn değiştirir."},
-    {"name":"ParentGate","list":"D","group":"Durum","phase":4,"web":"Dialog","native":"`Modal`","audience":["child","adult"],"sizes":["full"],"states":["open","not-yet","passed"],"motion":"`flow` 280 ms","note":"Çocuk ekranında açılır, yetişkin geçer. Mağaza, dış bağlantı ve ayarların önünde."},
-    {"name":"ReportCard","list":"D","group":"Rapor","phase":4,"web":"`article`","native":"`View`","audience":["adult"],"sizes":["md","lg"],"states":["loading","empty"],"motion":"Yok","note":"Yapılacak tek işle biter. Kayıp dili, düşen ok ve Tofy yok."},
-    {"name":"ReportBars","list":"D","group":"Rapor","phase":4,"web":"`table` + SVG","native":"`View` + erişilebilir özet","audience":["adult"],"sizes":["md","lg"],"states":["loading","empty"],"motion":"`translateX`, `flow` 360 ms, bir kez","note":"En uzun çubuk Passport, kalanı koyu Dusk. Sayı yanında, eksen ve ızgara yok. Sıfırda çubuk çizilmez."},
-    {"name":"ChildRow","list":"D","group":"Rapor","phase":4,"web":"`li` içinde `a` ya da `button`","native":"`Pressable`","audience":["adult"],"sizes":["sm","md","lg"],"states":["hover","focus","pressed","disabled","selected"],"motion":"Basış 100 ms","note":"Ad ve son yapılan iş. Sıralama ve karşılaştırma yok."},
-    {"name":"ActivityRow","list":"D","group":"Rapor","phase":4,"web":"`li` içinde `a` ya da `button`","native":"`View` ya da `Pressable`","audience":["adult"],"sizes":["sm","md","lg"],"states":["hover","focus","pressed"],"motion":"Basış 100 ms","note":"Ne yapıldı, ne zaman. Sonuç kelimeyle yazılır."}
+    {
+      "name": "Heading",
+      "list": "A",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "`h1`-`h6`",
+      "native": "`Text`, rol header",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "display",
+        "title",
+        "card"
+      ],
+      "states": [],
+      "motion": "Yok",
+      "note": "Baloo 2, yalnızca ekran başlığı ve kart adı. En fazla iki satır, 60 karakter. Boyu kabın genişliği belirler. Görünen boy ile başlık düzeyi ayrı prop."
+    },
+    {
+      "name": "Text",
+      "list": "A",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "`p`, `span`",
+      "native": "`Text`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "question",
+        "word",
+        "body",
+        "helper"
+      ],
+      "states": [],
+      "motion": "Yok",
+      "note": "Atkinson Next. En küçük 15 px. Satır `child` için en fazla 45 karakter, `adult` için 680 px. Öğretilen kelime `word` boyuyla yazılır."
+    },
+    {
+      "name": "Icon",
+      "list": "A",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "SVG",
+      "native": "`react-native-svg`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "24",
+        "32",
+        "48"
+      ],
+      "states": [],
+      "motion": "Yalnızca durum anlatan ikonlar, en çok 420 ms",
+      "note": "Solar Bold ve TofyGo ikonları tek listede. Anlam taşıyorsa ad ister, süsse gizlenir."
+    },
+    {
+      "name": "Stack",
+      "list": "A",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "`div`, flex",
+      "native": "`View`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [],
+      "motion": "Yok",
+      "note": "Boşluk yalnızca token adıyla verilir. Yön, kabın genişliğine göre değişebilir."
+    },
+    {
+      "name": "Card",
+      "list": "A",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "`article`, `div` ya da `button`",
+      "native": "`View` ya da `Pressable`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "selected",
+        "disabled"
+      ],
+      "motion": "Dokunulan kartta basış: 2 px iner",
+      "note": "Köşe 24, iç boşluk 24, tek ikon, tek cümle. Gölge yok, ayrım zemin rengiyle."
+    },
+    {
+      "name": "Divider",
+      "list": "A",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "`hr`",
+      "native": "`View`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [],
+      "motion": "Yok",
+      "note": "`#D7CBF7` yalnızca burada, süs çizgisinde ve ilerlemenin boş kısmında kalır."
+    },
+    {
+      "name": "Image",
+      "list": "A",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "`img`",
+      "native": "`Image`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "loading",
+        "empty"
+      ],
+      "motion": "Yüklenince 150 ms `opacity`",
+      "note": "Alt metin zorunlu. Soru görseli için LearningImage kullanılır."
+    },
+    {
+      "name": "Avatar",
+      "list": "A",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "`img` ya da SVG",
+      "native": "`Image` ya da SVG",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "empty"
+      ],
+      "motion": "Yok",
+      "note": "Fotoğraf yok. Çocuk damga çerçevesi, eldeki nesne ve mürekkep rengiyle kişiselleşir; Tofy değişmez."
+    },
+    {
+      "name": "AvatarGroup",
+      "list": "A",
+      "group": "Yazı ve düzen",
+      "layer": "composite",
+      "web": "`ul`",
+      "native": "`View`",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [],
+      "motion": "Yok",
+      "note": "Sınıf ya da aile. Sıralama anlamı taşımaz, taşan kişi sayıyla yazılır."
+    },
+    {
+      "name": "Badge",
+      "list": "A",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "`span`",
+      "native": "`Text`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "states": [],
+      "motion": "Yok",
+      "note": "Kısa durum etiketi. İkon ya da kelimeyle, yalnızca renkle değil."
+    },
+    {
+      "name": "Indicator",
+      "list": "A",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "`span`",
+      "native": "`View`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "states": [],
+      "motion": "Yok",
+      "note": "Yeni bir şey var noktası. Anlamı ekran okuyucuya da söylenir, kırmızı değildir."
+    },
+    {
+      "name": "Grid",
+      "list": "C",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "`div`, CSS grid",
+      "native": "`View`, flex-wrap",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [],
+      "motion": "Yok",
+      "note": "Sütun sayısı kabın genişliğinden çıkar."
+    },
+    {
+      "name": "AspectRatio",
+      "list": "C",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "CSS `aspect-ratio`",
+      "native": "`View`, `aspectRatio`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [],
+      "motion": "Yok",
+      "note": "Soru görselinde varsayılan 4:3."
+    },
+    {
+      "name": "ScrollArea",
+      "list": "C",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "Yerli kaydırma",
+      "native": "`ScrollView`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "focus"
+      ],
+      "motion": "Yok",
+      "note": "Kaydırma çubuğu yeniden çizilmez. Klavyeyle kaydırılır."
+    },
+    {
+      "name": "SplitView",
+      "list": "C",
+      "group": "Yazı ve düzen",
+      "layer": "composite",
+      "web": "`div`, container query",
+      "native": "`View`, `onLayout`",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "hover",
+        "focus",
+        "pressed"
+      ],
+      "motion": "Yok",
+      "note": "Liste ve ayrıntı. Dar kapta tek sütuna iner."
+    },
+    {
+      "name": "VisuallyHidden",
+      "list": "C",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "`span`",
+      "native": "`Text`, görünmez",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [],
+      "motion": "Yok",
+      "note": "Yalnızca ekran okuyucu metni. Taşma yaratmadığı 320 px'te test edilir."
+    },
+    {
+      "name": "SafeAreaScreen",
+      "list": "C-native",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "`div`, `env(safe-area-inset-*)`",
+      "native": "Güvenli alan boşlukları",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [],
+      "motion": "Yok",
+      "note": "Çentik, alt çubuk ve yatay telefon payı. Ekranın dış kabı. Görev dosyasında yalnızca native; aynı ekran kodu iki platformda çalışsın diye web'e de yazıldı."
+    },
+    {
+      "name": "Surface",
+      "list": "E",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "`div`, container query",
+      "native": "`View`, `onLayout`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [],
+      "motion": "Yok",
+      "note": "Markanın tek renkli büyük yüzeyi. Köşeden taşan dev pati izi yüzeyde bir tane olur, metnin altına gelmez. Koyu tonların içi kendiliğinden koyu moda geçer."
+    },
+    {
+      "name": "Logo",
+      "list": "E",
+      "group": "Yazı ve düzen",
+      "layer": "base",
+      "web": "SVG",
+      "native": "`react-native-svg`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [],
+      "motion": "Yok",
+      "note": "Dosyadan gelir; rengi, oranı ve yazısı değişmez. Koyu zemine uygun olanı tema seçer."
+    },
+    {
+      "name": "Button",
+      "list": "A",
+      "group": "Eylem",
+      "layer": "base",
+      "web": "`button`",
+      "native": "`Pressable`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "loading"
+      ],
+      "motion": "Basış 100 ms: 2 px iner, `settle` ile döner",
+      "note": "Ana, ikincil, sessiz; `danger` yalnızca `adult`. Ekranda tek ana buton, en altta."
+    },
+    {
+      "name": "IconButton",
+      "list": "A",
+      "group": "Eylem",
+      "layer": "base",
+      "web": "`button`",
+      "native": "`Pressable`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "loading",
+        "selected"
+      ],
+      "motion": "Basış 100 ms",
+      "note": "Erişilebilir ad zorunlu. Dokunma alanı her boyda 48 px."
+    },
+    {
+      "name": "Link",
+      "list": "A",
+      "group": "Eylem",
+      "layer": "base",
+      "web": "`a`",
+      "native": "`Text`, rol link",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "visited"
+      ],
+      "motion": "Yok",
+      "note": "Çocukta yalnızca uygulama içi. Dış bağlantı `adult` ve ParentGate arkasında."
+    },
+    {
+      "name": "Chip",
+      "list": "A",
+      "group": "Eylem",
+      "layer": "base",
+      "web": "`button` ya da `span`",
+      "native": "`Pressable` ya da `View`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "selected"
+      ],
+      "motion": "Basış 100 ms",
+      "note": "Süzgeç ya da seçim. Tam yuvarlak. Seçim ikonla da belli olur."
+    },
+    {
+      "name": "Toolbar",
+      "list": "C",
+      "group": "Eylem",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "`View`, rol toolbar",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md"
+      ],
+      "states": [
+        "focus"
+      ],
+      "motion": "Yok",
+      "note": "Ok tuşlarıyla gezilir. Sığmayan eylem menüye geçer."
+    },
+    {
+      "name": "SwipeActions",
+      "list": "C-native",
+      "group": "Eylem",
+      "layer": "composite",
+      "web": null,
+      "native": "Gesture Handler + Reanimated",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "pressed",
+        "open"
+      ],
+      "motion": "`flow` 280 ms, parmağı izler",
+      "note": "Aynı eylem görünen bir butonla da yapılabilir; kaydırma tek yol değildir."
+    },
+    {
+      "name": "PullToRefresh",
+      "list": "C-native",
+      "group": "Eylem",
+      "layer": "composite",
+      "web": null,
+      "native": "`ScrollView` + Gesture Handler + Reanimated, içinde Spinner",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "pulling",
+        "loading"
+      ],
+      "motion": "Parmaklar çekildikçe dolar",
+      "note": "Sistemin dönen halkası gösterilmez. Yenileme butonu da bulunur."
+    },
+    {
+      "name": "TextField",
+      "list": "A",
+      "group": "Form",
+      "layer": "base",
+      "web": "`input`",
+      "native": "`TextInput`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "filled",
+        "not-yet",
+        "correct",
+        "read-only",
+        "disabled"
+      ],
+      "motion": "Yok; odak halkası anında gelir",
+      "note": "Etiket hep görünür. Yazı 16 px altına inmez, yoksa iOS Safari sayfayı büyütür."
+    },
+    {
+      "name": "Textarea",
+      "list": "A",
+      "group": "Form",
+      "layer": "base",
+      "web": "`textarea`",
+      "native": "`TextInput`, çok satır",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "filled",
+        "not-yet",
+        "correct",
+        "read-only",
+        "disabled"
+      ],
+      "motion": "Yok",
+      "note": "İçerikle uzar. Sınır varsa kalan karakter yazıyla."
+    },
+    {
+      "name": "SearchField",
+      "list": "A",
+      "group": "Form",
+      "layer": "base",
+      "web": "`input type=search`",
+      "native": "`TextInput`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "filled",
+        "loading",
+        "empty",
+        "disabled"
+      ],
+      "motion": "Yok",
+      "note": "Sonuç yoksa bir sonraki adımı önerir. Arama Türkçe harfleri tanır."
+    },
+    {
+      "name": "NumberInput",
+      "list": "A",
+      "group": "Form",
+      "layer": "base",
+      "web": "`input` + iki buton",
+      "native": "`TextInput` + iki `Pressable`",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "filled",
+        "not-yet",
+        "correct",
+        "read-only",
+        "disabled"
+      ],
+      "motion": "Basış 100 ms",
+      "note": "Azalt ve artır butonları 48 px dokunma alanlı."
+    },
+    {
+      "name": "Checkbox",
+      "list": "A",
+      "group": "Form",
+      "layer": "base",
+      "web": "`input type=checkbox`",
+      "native": "`Pressable`, rol checkbox",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "checked",
+        "indeterminate",
+        "not-yet"
+      ],
+      "motion": "İşaret `settle` 180 ms",
+      "note": "Satırın tamamı dokunulur."
+    },
+    {
+      "name": "CheckboxGroup",
+      "list": "A",
+      "group": "Form",
+      "layer": "composite",
+      "web": "`fieldset`",
+      "native": "`View`, grup adı",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "not-yet",
+        "disabled"
+      ],
+      "motion": "Yok",
+      "note": "Soru başlığı grubun adıdır."
+    },
+    {
+      "name": "RadioGroup",
+      "list": "A",
+      "group": "Form",
+      "layer": "composite",
+      "web": "`input type=radio`",
+      "native": "`Pressable`, rol radio",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "checked",
+        "not-yet"
+      ],
+      "motion": "Nokta `settle` 180 ms",
+      "note": "Ok tuşları çalışır. Soru şıkkı için AnswerGroup kullanılır."
+    },
+    {
+      "name": "Switch",
+      "list": "A",
+      "group": "Form",
+      "layer": "base",
+      "web": "`input`, rol switch",
+      "native": "`Pressable`, rol switch",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "checked"
+      ],
+      "motion": "Topuz `settle` 240 ms",
+      "note": "Hemen uygulanır. Açık ve kapalı, renkten başka biçimle de ayrılır."
+    },
+    {
+      "name": "Slider",
+      "list": "A",
+      "group": "Form",
+      "layer": "base",
+      "web": "Davranış katmanı",
+      "native": "Gesture Handler",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "dragging"
+      ],
+      "motion": "Topuz parmağı izler, bırakınca `settle`",
+      "note": "Değer yazıyla görünür. Artır ve azalt eylemi ekran okuyucuda da var."
+    },
+    {
+      "name": "SegmentedControl",
+      "list": "A",
+      "group": "Form",
+      "layer": "base",
+      "web": "`input type=radio` grubu",
+      "native": "`Pressable` grubu",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "selected"
+      ],
+      "motion": "Zemin kayar, `flow` 280 ms",
+      "note": "İki ile beş seçenek, rolü radiogroup. Fazlası için Select."
+    },
+    {
+      "name": "Select",
+      "list": "A",
+      "group": "Form",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "`Pressable` + Sheet",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "filled",
+        "not-yet",
+        "correct",
+        "read-only",
+        "disabled",
+        "open"
+      ],
+      "motion": "Liste `flow` 280 ms",
+      "note": "Dar kapta liste Sheet olur. Türkçe harfle yazarak arama çalışır."
+    },
+    {
+      "name": "Combobox",
+      "list": "A",
+      "group": "Form",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "Sheet + SearchField",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "filled",
+        "not-yet",
+        "correct",
+        "read-only",
+        "disabled",
+        "open",
+        "loading",
+        "empty"
+      ],
+      "motion": "Liste `flow` 280 ms",
+      "note": "Uzun listede yazarak seçim. \"ışık\" ve \"İstanbul\" doğru eşleşir. Web'de liste dar pencerede de alanın yanında durur: alttan panel, yazılan harfi ve klavyeyi örterdi."
+    },
+    {
+      "name": "Calendar",
+      "list": "A",
+      "group": "Form",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "`Pressable` ızgarası",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "selected",
+        "today"
+      ],
+      "motion": "Ay geçişi `flow` 280 ms",
+      "note": "Hafta pazartesi başlar. Yedi gün 48 px ile 384 px ister; daha dar kapta gün, ay ve yıl ayrı seçilir. Çocuğun günleri için VisitedDays kullanılır."
+    },
+    {
+      "name": "DatePicker",
+      "list": "A",
+      "group": "Form",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "Sheet + Calendar",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "filled",
+        "not-yet",
+        "correct",
+        "read-only",
+        "disabled",
+        "open"
+      ],
+      "motion": "Panel `flow` 280 ms",
+      "note": "Elle de yazılır. Çocuğun doğum tarihi çocuktan istenmez."
+    },
+    {
+      "name": "Fieldset",
+      "list": "A",
+      "group": "Form",
+      "layer": "composite",
+      "web": "`fieldset`, `legend`",
+      "native": "`View`, grup adı",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "not-yet",
+        "disabled"
+      ],
+      "motion": "Yok",
+      "note": "İlgili alanları tek başlıkta toplar."
+    },
+    {
+      "name": "FileUpload",
+      "list": "A",
+      "group": "Form",
+      "layer": "composite",
+      "web": "`input type=file`",
+      "native": "Sistem dosya seçicisi",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "dragging",
+        "loading",
+        "not-yet",
+        "filled"
+      ],
+      "motion": "İlerleme `flow`",
+      "note": "Yalnızca `adult`. Çocuk fotoğrafı yüklemek için kullanılmaz."
+    },
+    {
+      "name": "PasswordField",
+      "list": "C",
+      "group": "Form",
+      "layer": "base",
+      "web": "`input type=password`",
+      "native": "`TextInput`, gizli",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "filled",
+        "not-yet",
+        "correct",
+        "read-only",
+        "disabled",
+        "revealed"
+      ],
+      "motion": "Kural onayı `settle` 180 ms",
+      "note": "Göster ve gizle butonu var. Yapıştırma ve şifre yöneticisi engellenmez."
+    },
+    {
+      "name": "PinInput",
+      "list": "C",
+      "group": "Form",
+      "layer": "base",
+      "web": "`input`, tek alan",
+      "native": "`TextInput`, tek alan",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "lg",
+        "xl"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "filled",
+        "not-yet",
+        "correct",
+        "read-only",
+        "disabled"
+      ],
+      "motion": "Karakter `settle` 180 ms",
+      "note": "Sınıf ya da ebeveyn kodu. Tek gerçek alan, kutular yalnızca görünüş; kod yapıştırılabilir."
+    },
+    {
+      "name": "TimePicker",
+      "list": "C",
+      "group": "Form",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "Sheet + liste",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "filled",
+        "not-yet",
+        "correct",
+        "read-only",
+        "disabled",
+        "open"
+      ],
+      "motion": "Panel `flow` 280 ms",
+      "note": "Bildirim saati. 24 saat biçimi. Mola süresi dakikadır, NumberInput ile seçilir."
+    },
+    {
+      "name": "TagInput",
+      "list": "C",
+      "group": "Form",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "`TextInput` + Chip",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "filled",
+        "not-yet",
+        "correct",
+        "read-only",
+        "disabled",
+        "open"
+      ],
+      "motion": "Yok",
+      "note": "Geri tuşu son etiketi siler, silinen duyurulur. Web'de öneriler dar pencerede de alanın yanında durur."
+    },
+    {
+      "name": "RangeSlider",
+      "list": "C",
+      "group": "Form",
+      "layer": "base",
+      "web": "Davranış katmanı",
+      "native": "Gesture Handler",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "dragging"
+      ],
+      "motion": "Topuz parmağı izler, bırakınca `settle`",
+      "note": "İki topuz da ayrı adla okunur, birbirini geçmez."
+    },
+    {
+      "name": "LanguageSwitch",
+      "list": "C",
+      "group": "Form",
+      "layer": "composite",
+      "web": "SegmentedControl ya da Select",
+      "native": "SegmentedControl ya da Sheet",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "selected",
+        "open"
+      ],
+      "motion": "SegmentedControl gibi",
+      "note": "Dil adı kendi dilinde yazılır, bayrak kullanılmaz."
+    },
+    {
+      "name": "ThemeSwitch",
+      "list": "C",
+      "group": "Form",
+      "layer": "composite",
+      "web": "SegmentedControl",
+      "native": "SegmentedControl",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "selected"
+      ],
+      "motion": "SegmentedControl gibi",
+      "note": "Açık, koyu, otomatik. Çocukta ayarların içinde, ParentGate arkasında."
+    },
+    {
+      "name": "KeyboardAwareForm",
+      "list": "C-native",
+      "group": "Form",
+      "layer": "composite",
+      "web": null,
+      "native": "`react-native-keyboard-controller` + kaydırma",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [],
+      "motion": "Klavyeyi izler",
+      "note": "Odaktaki alan ve ana buton klavyenin altında kalmaz."
+    },
+    {
+      "name": "NumberPad",
+      "list": "E",
+      "group": "Form",
+      "layer": "composite",
+      "web": "`button` ızgarası",
+      "native": "`Pressable` ızgarası",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "filled",
+        "disabled"
+      ],
+      "motion": "Basış 100 ms",
+      "note": "Büyük rakam tuşları ve yazılan sayı. ParentGate bunu kullanır. Klavyeden rakam da yazılır."
+    },
+    {
+      "name": "NavigationBar",
+      "list": "A",
+      "group": "Gezinme",
+      "layer": "composite",
+      "web": "`nav`",
+      "native": "`View`, rol tablist",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "selected"
+      ],
+      "motion": "Seçilen ikon en çok 420 ms",
+      "note": "Altta üç ile beş öğe, hepsinde kelime var. Geniş kapta SideNavigation olur."
+    },
+    {
+      "name": "PageHeader",
+      "list": "A",
+      "group": "Gezinme",
+      "layer": "composite",
+      "web": "`header`",
+      "native": "`View`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [],
+      "motion": "Yok",
+      "note": "Başlık, geri ve en fazla bir ikincil eylem."
+    },
+    {
+      "name": "Tabs",
+      "list": "A",
+      "group": "Gezinme",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "`Pressable`, rol tab",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "selected"
+      ],
+      "motion": "İşaret kayar, `flow` 280 ms",
+      "note": "Sığmazsa kayar, gizlenmez. Panel değişimi odağı çalmaz."
+    },
+    {
+      "name": "Breadcrumbs",
+      "list": "A",
+      "group": "Gezinme",
+      "layer": "composite",
+      "web": "`nav`, `ol`",
+      "native": "Geri başlığı",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed"
+      ],
+      "motion": "Yok",
+      "note": "Native'de bir üst sayfaya dönen başlık."
+    },
+    {
+      "name": "Pagination",
+      "list": "A",
+      "group": "Gezinme",
+      "layer": "composite",
+      "web": "`nav`",
+      "native": "`View`",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "selected"
+      ],
+      "motion": "Yok",
+      "note": "Dar kapta \"3 / 12\" ve iki ok."
+    },
+    {
+      "name": "Stepper",
+      "list": "A",
+      "group": "Gezinme",
+      "layer": "composite",
+      "web": "`ol`",
+      "native": "`View`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "current",
+        "done"
+      ],
+      "motion": "Biten adım `settle` 240 ms",
+      "note": "Kurulum adımları. Soru ilerlemesi için LessonProgress kullanılır."
+    },
+    {
+      "name": "SkipLink",
+      "list": "A",
+      "group": "Gezinme",
+      "layer": "base",
+      "web": "`a`",
+      "native": null,
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "focus"
+      ],
+      "motion": "Yok",
+      "note": "Yalnızca web. Klavyeyle ilk durak."
+    },
+    {
+      "name": "SideNavigation",
+      "list": "C",
+      "group": "Gezinme",
+      "layer": "composite",
+      "web": "`nav`",
+      "native": "`View`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "selected",
+        "collapsed"
+      ],
+      "motion": "Açılma `flow` 280 ms",
+      "note": "iPad ve masaüstü. NavigationBar ile aynı öğe listesini kullanır."
+    },
+    {
+      "name": "ActionBar",
+      "list": "E",
+      "group": "Gezinme",
+      "layer": "composite",
+      "web": "`div`",
+      "native": "`View`, güvenli alan payı",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [],
+      "motion": "Yok",
+      "note": "Ekranın altındaki tek ana iş. Yanında en fazla bir ikincil buton durur."
+    },
+    {
+      "name": "Dialog",
+      "list": "A",
+      "group": "Açılır katman",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "`Modal`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "open",
+        "closing"
+      ],
+      "motion": "`flow` 280 ms, dokunuş keser",
+      "note": "Odak içeride kalır, kapanınca geri döner. Çocukta \"Emin misin?\" için kullanılmaz."
+    },
+    {
+      "name": "Sheet",
+      "list": "A",
+      "group": "Açılır katman",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "`Modal` + Gesture Handler",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg",
+        "full"
+      ],
+      "states": [
+        "open",
+        "dragging",
+        "closing"
+      ],
+      "motion": "`flow` 360 ms, parmağı izler",
+      "note": "Sürükleyerek de, butonla da kapanır."
+    },
+    {
+      "name": "Popover",
+      "list": "A",
+      "group": "Açılır katman",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "`Modal`, küçük panel",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "states": [
+        "open",
+        "closing"
+      ],
+      "motion": "`flow` 280 ms",
+      "note": "Dar kapta Sheet olur."
+    },
+    {
+      "name": "DropdownMenu",
+      "list": "A",
+      "group": "Açılır katman",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "Sheet",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "states": [
+        "hover",
+        "open",
+        "focus",
+        "pressed",
+        "disabled"
+      ],
+      "motion": "`flow` 280 ms",
+      "note": "Silme maddesi en sonda, `danger` ve ikonlu."
+    },
+    {
+      "name": "Tooltip",
+      "list": "A",
+      "group": "Açılır katman",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "Bilgi butonu + küçük panel",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [
+        "open"
+      ],
+      "motion": "150 ms `opacity`",
+      "note": "Bilgi yalnızca üzerine gelince açılmaz: dokunma ve odakla da açılır."
+    },
+    {
+      "name": "Toast",
+      "list": "A",
+      "group": "Açılır katman",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "`View`, canlı bölge",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [
+        "open",
+        "closing"
+      ],
+      "motion": "`flow` 280 ms",
+      "note": "Kısa haber. Tek yol olamaz: içindeki eylem ekranda da bulunur. Dokunulurken kapanmaz."
+    },
+    {
+      "name": "Alert",
+      "list": "A",
+      "group": "Açılır katman",
+      "layer": "composite",
+      "web": "`div`, rol status ya da alert",
+      "native": "`View`, canlı bölge",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [],
+      "motion": "Yok",
+      "note": "Sayfanın içindeki bilgi. İkon ve başlık birlikte. Tofy burada görünmez."
+    },
+    {
+      "name": "Banner",
+      "list": "A",
+      "group": "Açılır katman",
+      "layer": "composite",
+      "web": "`section`",
+      "native": "`View`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [
+        "closing"
+      ],
+      "motion": "Kapanınca `flow` 280 ms",
+      "note": "Ekranın üstünde, bütün ekranı ilgilendiren haber. Satış için kullanılmaz."
+    },
+    {
+      "name": "ContextMenu",
+      "list": "C",
+      "group": "Açılır katman",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "Uzun basma + Sheet",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "states": [
+        "hover",
+        "open",
+        "focus",
+        "pressed",
+        "disabled"
+      ],
+      "motion": "`flow` 280 ms",
+      "note": "Aynı eylemler görünen bir menü butonunda da bulunur."
+    },
+    {
+      "name": "ListItem",
+      "list": "A",
+      "group": "Veri ve içerik",
+      "layer": "composite",
+      "web": "`li`, `a` ya da `button`",
+      "native": "`Pressable`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "selected"
+      ],
+      "motion": "Basış 100 ms",
+      "note": "Tek satır, tek iş. Satırın tamamı dokunulur."
+    },
+    {
+      "name": "Table",
+      "list": "A",
+      "group": "Veri ve içerik",
+      "layer": "composite",
+      "web": "`table`",
+      "native": "Kart listesi",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "selected",
+        "loading",
+        "empty"
+      ],
+      "motion": "Yok",
+      "note": "Dar kapta kart listesi. Çocuk adıyla başarı sıralaması yapılmaz."
+    },
+    {
+      "name": "Accordion",
+      "list": "A",
+      "group": "Veri ve içerik",
+      "layer": "composite",
+      "web": "`details` ya da davranış katmanı",
+      "native": "`Pressable` + ölçülen yükseklik",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "open"
+      ],
+      "motion": "İçerik `opacity`, ok döner: 280 ms",
+      "note": "Yükseklik canlanmaz, içerik belirir."
+    },
+    {
+      "name": "ProgressBar",
+      "list": "A",
+      "group": "Veri ve içerik",
+      "layer": "base",
+      "web": "`progress` ya da rol progressbar",
+      "native": "`View`, rol progressbar",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "indeterminate",
+        "done"
+      ],
+      "motion": "`translateX`, `flow` 360 ms",
+      "note": "Yanında sayı durur. Yüzde yalnızca `adult` ekranında."
+    },
+    {
+      "name": "Spinner",
+      "list": "A",
+      "group": "Veri ve içerik",
+      "layer": "base",
+      "web": "SVG",
+      "native": "SVG + Reanimated",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "loading"
+      ],
+      "motion": "Dört parmak sırayla dolar, parmak başına 480 ms",
+      "note": "İlk 1 saniye hiçbir şey göstermez. Dönen halka yok."
+    },
+    {
+      "name": "Skeleton",
+      "list": "A",
+      "group": "Veri ve içerik",
+      "layer": "base",
+      "web": "`div`",
+      "native": "`View`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "loading"
+      ],
+      "motion": "Yok",
+      "note": "Sabit açık lila. Parlama yok."
+    },
+    {
+      "name": "EmptyState",
+      "list": "A",
+      "group": "Veri ve içerik",
+      "layer": "composite",
+      "web": "`section`",
+      "native": "`View`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [],
+      "motion": "Yok; `child` için isteğe bağlı `giris`",
+      "note": "Eksik değil, başlangıç: tek cümle ve bir sonraki adım. \"No data\" yazılmaz."
+    },
+    {
+      "name": "Collapsible",
+      "list": "C",
+      "group": "Veri ve içerik",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "`Pressable` + ölçülen yükseklik",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "open",
+        "closing"
+      ],
+      "motion": "Accordion gibi",
+      "note": "Accordion'un tek parçası. Tek başına \"devamını göster\" için."
+    },
+    {
+      "name": "Carousel",
+      "list": "C",
+      "group": "Veri ve içerik",
+      "layer": "composite",
+      "web": "Yerli kaydırma + `scroll-snap`",
+      "native": "`FlatList`, sayfalı",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "focus",
+        "dragging"
+      ],
+      "motion": "Parmağı izler, `flow` ile oturur",
+      "note": "Kendiliğinden ilerlemez. Önceki ve sonraki butonu var."
+    },
+    {
+      "name": "DescriptionList",
+      "list": "C",
+      "group": "Veri ve içerik",
+      "layer": "composite",
+      "web": "`dl`",
+      "native": "`View`",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "states": [
+        "empty"
+      ],
+      "motion": "Yok",
+      "note": "Ad ve değer çiftleri. Dar kapta alt alta."
+    },
+    {
+      "name": "AudioPlayer",
+      "list": "C",
+      "group": "Veri ve içerik",
+      "layer": "composite",
+      "web": "Kendi kontrolleri + uygulamanın çalıcısı",
+      "native": "Kendi kontrolleri + uygulamanın çalıcısı",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "playing",
+        "paused",
+        "loading",
+        "disabled"
+      ],
+      "motion": "Oynat ve durdur ikonu en çok 420 ms",
+      "note": "Uzun ses ve hikâye için; tek kelimede AudioButton. Metni ekranda bulunur. Hız ayarı var."
+    },
+    {
+      "name": "VideoPlayer",
+      "list": "C",
+      "group": "Veri ve içerik",
+      "layer": "composite",
+      "web": "Kendi kontrolleri + `video`",
+      "native": "Kendi kontrolleri + uygulamanın video katmanı",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "full"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "playing",
+        "paused",
+        "loading",
+        "ended"
+      ],
+      "motion": "Kontroller `opacity` 150 ms",
+      "note": "Altyazı zorunlu. Kendiliğinden başlamaz."
+    },
+    {
+      "name": "QuestionHeader",
+      "list": "D",
+      "group": "Soru",
+      "layer": "product",
+      "web": "`header`",
+      "native": "`View`",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "lg"
+      ],
+      "states": [],
+      "motion": "Yok",
+      "note": "Soru cümlesi ve dinle butonu. Soru 20 px, en fazla 8 kelime."
+    },
+    {
+      "name": "LearningImage",
+      "list": "D",
+      "group": "Soru",
+      "layer": "product",
+      "web": "`figure`",
+      "native": "`Image` + `Text`",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "loading",
+        "empty"
+      ],
+      "motion": "Yüklenince 150 ms `opacity`",
+      "note": "Cümle görselin altında metin olarak durur. Alt metin cevabı söylemez. Görselde Tofy bulunmaz."
+    },
+    {
+      "name": "ProcessFrames",
+      "list": "D",
+      "group": "Soru",
+      "layer": "product",
+      "web": "`ol`",
+      "native": "`FlatList` ya da `View`",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "selected",
+        "focus",
+        "pressed",
+        "dragging",
+        "correct",
+        "not-yet"
+      ],
+      "motion": "Kart yerine `settle` 240 ms",
+      "note": "Süreç kareleri. Sıralama sorusunda numara gösterilmez, sürüklemenin buton karşılığı var."
+    },
+    {
+      "name": "AnswerOption",
+      "list": "D",
+      "group": "Soru",
+      "layer": "product",
+      "web": "`input type=radio` + `label`",
+      "native": "`Pressable`, rol radio",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "lg",
+        "xl"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "selected",
+        "correct",
+        "not-yet",
+        "revealed",
+        "disabled"
+      ],
+      "motion": "Renk 100 ms içinde, sonra işaret; henüz değilde ok bir tur, 420 ms",
+      "note": "Dokunuş, Boşluk ve Enter cevaptır; ok tuşu yalnızca odağı taşır. İlk yanlışta doğru şık açılmaz. Durum ikon, kelime ve en az 3:1 kenarla okunur. Kart sallanmaz."
+    },
+    {
+      "name": "AnswerGroup",
+      "list": "D",
+      "group": "Soru",
+      "layer": "product",
+      "web": "`fieldset`, rol radiogroup",
+      "native": "`View`, rol radiogroup",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "lg",
+        "xl"
+      ],
+      "states": [
+        "idle",
+        "correct",
+        "not-yet",
+        "hint",
+        "revealed"
+      ],
+      "motion": "Yok",
+      "note": "Deneme sayısını ve sırayı yönetir: yeniden dinle, ipucu, cevap."
+    },
+    {
+      "name": "FeedbackBar",
+      "list": "D",
+      "group": "Soru",
+      "layer": "product",
+      "web": "`section`, canlı bölge",
+      "native": "`View`, canlı bölge",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "lg"
+      ],
+      "states": [
+        "correct",
+        "not-yet",
+        "hint",
+        "revealed"
+      ],
+      "motion": "Alttan `flow` 280 ms. Tofy arayüz durunca başlar: doğruda çubuktan, henüz değilde okun turundan sonra. Doğru 900, henüz değil 1500 ms",
+      "note": "Zemin beyaz, renk ikonda. Odak butona geçer, sonuç duyurulur. Buton ilk andan dokunulur."
+    },
+    {
+      "name": "HintButton",
+      "list": "D",
+      "group": "Soru",
+      "layer": "product",
+      "web": "`button`",
+      "native": "`Pressable`",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "revealed"
+      ],
+      "motion": "Basış 100 ms; ipucu açılırken `dusun`",
+      "note": "İkinci yanlıştan sonra görünür. Hak saymaz, bedeli yoktur."
+    },
+    {
+      "name": "LessonProgress",
+      "list": "D",
+      "group": "Soru",
+      "layer": "product",
+      "web": "rol progressbar",
+      "native": "`View`, rol progressbar",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "lg"
+      ],
+      "states": [
+        "done"
+      ],
+      "motion": "`translateX`, `flow` 360 ms",
+      "note": "20 px çubuk ve \"6 / 10\". Geri gitmez, yüzde yazmaz."
+    },
+    {
+      "name": "AudioButton",
+      "list": "D",
+      "group": "Ses ve konuşma",
+      "layer": "product",
+      "web": "`button` + uygulamanın çalıcısı",
+      "native": "`Pressable` + uygulamanın çalıcısı",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "md",
+        "lg",
+        "xl"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "loading",
+        "playing",
+        "disabled"
+      ],
+      "motion": "Çalarken ikonun dalgası, en çok 420 ms",
+      "note": "Kelimeyi çalar. Çalarken bütün efektler susar. Web'de çalıcı verilmezse `audio` kullanılır."
+    },
+    {
+      "name": "SpeakButton",
+      "list": "D",
+      "group": "Ses ve konuşma",
+      "layer": "product",
+      "web": "`button` + mikrofon",
+      "native": "`Pressable` + mikrofon",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "lg",
+        "xl"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "listening",
+        "loading",
+        "denied",
+        "disabled"
+      ],
+      "motion": "Ses düzeyini izler, `scale`",
+      "note": "Dokun ve konuş; basılı tutmak şart değil. İzin yoksa suçlamadan başka yol önerir. Kaydın saklanıp saklanmadığı ebeveyne yazılır."
+    },
+    {
+      "name": "Waveform",
+      "list": "D",
+      "group": "Ses ve konuşma",
+      "layer": "product",
+      "web": "SVG",
+      "native": "SVG + Reanimated",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "idle",
+        "playing",
+        "listening"
+      ],
+      "motion": "Çubuklar `scaleY`",
+      "note": "Süstür, ekran okuyucudan gizlenir. Azaltılmış harekette sabit durur."
+    },
+    {
+      "name": "WordCard",
+      "list": "D",
+      "group": "Oyun",
+      "layer": "product",
+      "web": "`article` ya da `button`",
+      "native": "`View` ya da `Pressable`",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "selected",
+        "correct",
+        "not-yet"
+      ],
+      "motion": "Basış 100 ms",
+      "note": "Çizim üstte, kelime altında ve Atkinson ile. Her oyunda aynı çizim."
+    },
+    {
+      "name": "FlashCard",
+      "list": "D",
+      "group": "Oyun",
+      "layer": "product",
+      "web": "`button`",
+      "native": "`Pressable`",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "flipped"
+      ],
+      "motion": "Dönme `flow` 360 ms",
+      "note": "Azaltılmış harekette yüz değişir, dönmez. Arka yüz okunur."
+    },
+    {
+      "name": "MemoryTile",
+      "list": "D",
+      "group": "Oyun",
+      "layer": "product",
+      "web": "`button`",
+      "native": "`Pressable`",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "flipped",
+        "matched"
+      ],
+      "motion": "Dönme `flow` 280 ms",
+      "note": "Eşleşen çift yeşile döner, işaret alır ve yerinde kalır."
+    },
+    {
+      "name": "MatchPair",
+      "list": "D",
+      "group": "Oyun",
+      "layer": "product",
+      "web": "`button` çifti",
+      "native": "`Pressable` çifti",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "selected",
+        "correct",
+        "not-yet"
+      ],
+      "motion": "Eşleşince `settle` 240 ms",
+      "note": "Dokun ve eşle. Sürükleme isteğe bağlı, tek yol değil."
+    },
+    {
+      "name": "LetterTile",
+      "list": "D",
+      "group": "Oyun",
+      "layer": "product",
+      "web": "`button`",
+      "native": "`Pressable`",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "lg",
+        "xl"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "placed",
+        "disabled"
+      ],
+      "motion": "Yerine `settle` 240 ms",
+      "note": "Harf Atkinson ile: büyük I ve küçük l ayrılır. Harf dokunarak yerleşir, sürüklemek gerekmez."
+    },
+    {
+      "name": "SpellRow",
+      "list": "D",
+      "group": "Oyun",
+      "layer": "product",
+      "web": "rol group",
+      "native": "`View`",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "lg"
+      ],
+      "states": [
+        "empty",
+        "filled",
+        "correct",
+        "not-yet"
+      ],
+      "motion": "Harfler sırayla",
+      "note": "Süre ileri sayar, geri sayım yok. Doğru harfler yerinde kalır."
+    },
+    {
+      "name": "HiddenObject",
+      "list": "D",
+      "group": "Oyun",
+      "layer": "product",
+      "web": "`button` katmanı",
+      "native": "`Pressable` katmanı",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "full"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "hint",
+        "found"
+      ],
+      "motion": "Bulununca `sasir` hareketi",
+      "note": "Hedef en az 48 px. Klavye ve ekran okuyucu için nesne listesi var."
+    },
+    {
+      "name": "GameCard",
+      "list": "D",
+      "group": "Oyun",
+      "layer": "product",
+      "web": "`a` ya da `button`",
+      "native": "`Pressable`",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "done"
+      ],
+      "motion": "Basış 100 ms",
+      "note": "Renkler dönüşümlü ve yalnızca süs. Kilit simgesi yok."
+    },
+    {
+      "name": "SkillProgress",
+      "list": "D",
+      "group": "Yolculuk",
+      "layer": "product",
+      "web": "SVG, rol img",
+      "native": "`react-native-svg`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "states": [
+        "0-4 parmak",
+        "done"
+      ],
+      "motion": "Parmak 340 ms: kaldır 120, bas 80, otur 140. Birden çok parmak 110 ms arayla",
+      "note": "Sıra hep reading, listening, speaking, writing. Geri gitmez, yüzde yazmaz."
+    },
+    {
+      "name": "Stamp",
+      "list": "D",
+      "group": "Yolculuk",
+      "layer": "product",
+      "web": "SVG",
+      "native": "`react-native-svg`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg",
+        "xl"
+      ],
+      "states": [
+        "empty",
+        "stamped"
+      ],
+      "motion": "Damga: kaldır, bas, iz kalsın",
+      "note": "Çizim marka dosyasından gelir. -9° ile 9° arası döner. Boş yer kesik çizgiyle bekler."
+    },
+    {
+      "name": "PassportPage",
+      "list": "D",
+      "group": "Yolculuk",
+      "layer": "product",
+      "web": "`section`, `ul`",
+      "native": "`View`",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "empty",
+        "stamped"
+      ],
+      "motion": "Damga basılır, en çok 2800 ms",
+      "note": "Zemin Paper. Damga silinmez. Ülke, şehirlerinin damgalarını toplar."
+    },
+    {
+      "name": "JourneyMap",
+      "list": "D",
+      "group": "Yolculuk",
+      "layer": "product",
+      "web": "SVG + `ol`",
+      "native": "SVG + `View`",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "full"
+      ],
+      "states": [
+        "done",
+        "current",
+        "next"
+      ],
+      "motion": "Adım başına 170 ms; Tofy yürürken `yuru`",
+      "note": "Üç soru: neredeydim, neredeyim, sırada ne var. Tofy çocuğun bulunduğu yerde durur. Ülke adı, sınır ve bayrak yok."
+    },
+    {
+      "name": "CityWindow",
+      "list": "D",
+      "group": "Yolculuk",
+      "layer": "product",
+      "web": "`button` + SVG maske",
+      "native": "`Pressable` + SVG maske",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "lg",
+        "xl"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed"
+      ],
+      "motion": "Parmağın içine girilir, 3000 ms, dokununca biter",
+      "note": "480 px altında düz pati kullanılır: dik telefonda şehirler görünmez, yerine `gecis` oynar. Soldan sağa sabah, öğle, öğleden sonra, akşam."
+    },
+    {
+      "name": "VisitedDays",
+      "list": "D",
+      "group": "Yolculuk",
+      "layer": "product",
+      "web": "`ol`",
+      "native": "`View`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "visited",
+        "empty",
+        "today"
+      ],
+      "motion": "Yeni iz `settle` 240 ms",
+      "note": "Pazartesiden pazara yedi iz. Toplam gün sayılır, zincir değil. Gelinmeyen gün boş kalır, adlandırılmaz."
+    },
+    {
+      "name": "InkCounter",
+      "list": "D",
+      "group": "Yolculuk",
+      "layer": "product",
+      "web": "`span`, canlı bölge",
+      "native": "`Text`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "increasing"
+      ],
+      "motion": "Damla `lift` + `settle`",
+      "note": "Yalnızca artar. Sayı değişimi bir kez duyurulur."
+    },
+    {
+      "name": "TaskStars",
+      "list": "E",
+      "group": "Yolculuk",
+      "layer": "product",
+      "web": "SVG, rol img",
+      "native": "`react-native-svg`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "1-4 yıldız"
+      ],
+      "motion": "Görev biterken yıldızlar 110 ms arayla `settle` ile oturur",
+      "note": "Görevin yıldızları. Boş yıldız açık liladır, eksik diye adlandırılmaz."
+    },
+    {
+      "name": "CharacterStage",
+      "list": "D",
+      "group": "Tofy",
+      "layer": "base",
+      "web": "Lottie; iskelet kodu Faz 2'de ölçülür",
+      "native": "Lottie",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "idle",
+        "loading",
+        "playing",
+        "still"
+      ],
+      "motion": "16 hareket, dokunuş keser",
+      "note": "Ekranda tek Tofy, tek hareket; arada en az 400 ms nefes. Tam figür en az 96 px, altında yalnızca baş. Çocuk okurken ve ekran dışında durur. Alt metin duruşu tek cümleyle anlatır."
+    },
+    {
+      "name": "SpeechBubble",
+      "list": "D",
+      "group": "Tofy",
+      "layer": "product",
+      "web": "`p`",
+      "native": "`View` + `Text`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [],
+      "motion": "`flow` 280 ms",
+      "note": "Paper renginde, kuyruksuz, Tofy'nin 16 px yanında. En fazla iki cümle."
+    },
+    {
+      "name": "Celebration",
+      "list": "D",
+      "group": "Tofy",
+      "layer": "product",
+      "web": "Lottie + Stamp",
+      "native": "Lottie + Stamp",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "full"
+      ],
+      "states": [
+        "task",
+        "city",
+        "skipped"
+      ],
+      "motion": "Görev 1900, şehir 2800 ms, bir kez, atlanır",
+      "note": "Görevde `damga` ile `cak` dönüşümlü, 1-4 yıldızla; boş yıldız açık lila. Şehirde damga, ardından `zipla`. Her doğru cevapta çalışmaz."
+    },
+    {
+      "name": "ScreenTransition",
+      "list": "D",
+      "group": "Tofy",
+      "layer": "product",
+      "web": "View Transitions ya da CSS",
+      "native": "Reanimated",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "entering",
+        "leaving"
+      ],
+      "motion": "`flow` 280 ms, pasaport sayfası gibi yana. Dar ekranda yeni şehre geçerken `gecis`, 2,4 sn",
+      "note": "Dokunuş beklemez, hareketi bitirir. Azaltılmış harekette 150 ms `opacity`."
+    },
+    {
+      "name": "LoadingState",
+      "list": "D",
+      "group": "Durum",
+      "layer": "product",
+      "web": "SVG",
+      "native": "SVG + Reanimated",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "waiting",
+        "loading",
+        "long"
+      ],
+      "motion": "Parmak başına 480 ms",
+      "note": "Tam ekran bekleme: Spinner'ın metinli hâli. Önce \"Packing…\" yazar, 8 saniyeden sonra ne yapılabileceğini söyler. Tofy yok, yalnızca parmaklar."
+    },
+    {
+      "name": "OfflineState",
+      "list": "D",
+      "group": "Durum",
+      "layer": "product",
+      "web": "`section`",
+      "native": "`View`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "full"
+      ],
+      "states": [
+        "offline",
+        "retrying"
+      ],
+      "motion": "Yok",
+      "note": "\"No internet right now.\" ve \"Try again\". Suçlu ve teknik kelime yok. Tofy görünmez."
+    },
+    {
+      "name": "DayDone",
+      "list": "D",
+      "group": "Durum",
+      "layer": "product",
+      "web": "`section`",
+      "native": "`View`",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "full"
+      ],
+      "states": [],
+      "motion": "`mola` hareketi",
+      "note": "Kapatmak ödüldür. \"Bir tane daha\" denmez. 20 dakikalık mola önerisi de bu ekranla gelir; süreyi ebeveyn değiştirir."
+    },
+    {
+      "name": "ParentGate",
+      "list": "D",
+      "group": "Durum",
+      "layer": "product",
+      "web": "Dialog",
+      "native": "`Modal`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "full"
+      ],
+      "states": [
+        "open",
+        "not-yet",
+        "passed"
+      ],
+      "motion": "`flow` 280 ms",
+      "note": "Çocuk ekranında açılır, yetişkin geçer. Mağaza, dış bağlantı ve ayarların önünde."
+    },
+    {
+      "name": "ReportCard",
+      "list": "D",
+      "group": "Rapor",
+      "layer": "product",
+      "web": "`article`",
+      "native": "`View`",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "loading",
+        "empty"
+      ],
+      "motion": "Yok",
+      "note": "Yapılacak tek işle biter. Kayıp dili, düşen ok ve Tofy yok."
+    },
+    {
+      "name": "ReportBars",
+      "list": "D",
+      "group": "Rapor",
+      "layer": "product",
+      "web": "`table` + SVG",
+      "native": "`View` + erişilebilir özet",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "loading",
+        "empty"
+      ],
+      "motion": "`translateX`, `flow` 360 ms, bir kez",
+      "note": "En uzun çubuk Passport, kalanı koyu Dusk. Sayı yanında, eksen ve ızgara yok. Sıfırda çubuk çizilmez."
+    },
+    {
+      "name": "ChildRow",
+      "list": "D",
+      "group": "Rapor",
+      "layer": "product",
+      "web": "`li` içinde `a` ya da `button`",
+      "native": "`Pressable`",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled",
+        "selected"
+      ],
+      "motion": "Basış 100 ms",
+      "note": "Ad ve son yapılan iş. Sıralama ve karşılaştırma yok."
+    },
+    {
+      "name": "ActivityRow",
+      "list": "D",
+      "group": "Rapor",
+      "layer": "product",
+      "web": "`li` içinde `a` ya da `button`",
+      "native": "`View` ya da `Pressable`",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed"
+      ],
+      "motion": "Basış 100 ms",
+      "note": "Ne yapıldı, ne zaman. Sonuç kelimeyle yazılır."
+    }
   ]
 }

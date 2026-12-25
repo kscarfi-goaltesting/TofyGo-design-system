@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
-import type { ControlSize } from '@tofygo/core';
-import type { IconData } from '@tofygo/icons';
+import type { ControlSize } from '@ds/core';
+import type { IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { InkContext } from './ink.ts';
 import { PressBox } from './press.tsx';
 

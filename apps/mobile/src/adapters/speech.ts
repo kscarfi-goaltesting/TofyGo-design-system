@@ -1,4 +1,4 @@
-import type { CreateSpeech } from '@tofygo/react-native';
+import type { CreateSpeech } from '@ds/react-native';
 
 /** Çocuk izni vermediyse `listen` bunu fırlatır. */
 export class NotAllowed extends Error {}

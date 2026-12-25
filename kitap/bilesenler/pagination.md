@@ -1,7 +1,7 @@
 ---
 description: "Uzun bir listeyi sayfalara böler ve sayfalar arasında gezdirir."
 icon: compass
-tone: mint
+tone: success
 keywords:
   - "Pagination"
   - "sayfalama sayfa numarası"

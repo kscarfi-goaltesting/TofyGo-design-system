@@ -1,7 +1,7 @@
 ---
 description: "Kelime, video ve mikrofon telefonda nasıl bağlanır. Web’de bir şey yapmanız gerekmez."
 icon: volume-high
-tone: mint
+tone: success
 keywords:
   - "expo-audio"
   - "expo-video"
@@ -196,7 +196,7 @@ export const createVideo: CreateVideo = (source, emit) => {
 
 {% code title="Root.tsx, sağlayıcının satırı" %}
 ```tsx
-<TofyProvider createAudio={createAudio} createVideo={createVideo}>
+<AppProvider createAudio={createAudio} createVideo={createVideo}>
 ```
 {% endcode %}
 

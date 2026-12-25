@@ -25,16 +25,10 @@
         "$value": "{radius.control.lg}"
       },
       "lg": {
-        "$value": {
-          "value": 28,
-          "unit": "px"
-        }
+        "$value": "{radius.place.lg}"
       },
       "xl": {
-        "$value": {
-          "value": 32,
-          "unit": "px"
-        }
+        "$value": "{radius.place.xl}"
       }
     },
     "halo": {

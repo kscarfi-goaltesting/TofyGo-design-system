@@ -1,7 +1,7 @@
 ---
 description: "Bir şey beklenirken pati izinin dört parmağını sırayla doldurur."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "Spinner"
   - "yükleniyor bekleme dönen halka"
@@ -54,7 +54,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ### Başkasını seçin
 
-- Bütün ekran beklenecekse: [LoadingPaws](loading-paws.md)
+- Bütün ekran beklenecekse: [LoadingState](loading-state.md)
 - Gelecek içeriğin yeri belliyse: [Skeleton](skeleton.md)
 - Ne kadarının bittiği biliniyorsa: [ProgressBar](progress-bar.md)
 - Bir butonun işi sürüyorsa: [Button](button.md)
@@ -168,7 +168,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Renk** | Butonun içinde yazının rengini alır, boş parmaklar aynı rengin soluğudur. |
 | **Boylar** | 24, 48 ve 96 px. En küçüğü buton ve satır içindir. |
 | **Dar kap** | Boyu değişmez, dar kapta ezilmez. |
-| **Uzun metin** | Yoktur: sözü görünmez, ekran okuyucu söyler. Görünen bir cümle için `LoadingPaws` kullanılır. |
+| **Uzun metin** | Yoktur: sözü görünmez, ekran okuyucu söyler. Görünen bir cümle için `LoadingState` kullanılır. |
 | **Boş hâl** | Yoktur: beklenen bir şey yoksa konmaz. |
 | **Hata hâli** | Kendisi durmaz: iş yarıda kalınca uygulama onu kaldırır. Yerine `Alert` ya da `OfflineState` gelir. |
 
@@ -176,7 +176,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Beklerken** | Parmaklar yarım saniye arayla kalkar, basar ve dolar. Dördü dolunca birlikte boşalır. | `motion.loading` `delay.loading-toe` |
+| **Beklerken** | Parmaklar yarım saniye arayla kalkar, basar ve dolar. Dördü dolunca birlikte boşalır. | `motion.loading` `delay.loading-segment` |
 | **Belirirken** | 150 ms’de görünür. | `motion.fade` |
 | **Azaltılmış harekette** | Dolu pati durur, yanındaki yazı beklendiğini söyler. | `motion.reduced` |
 
@@ -360,8 +360,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.loading-toe` `motion.fade` `motion.loading` `opacity.rest` `scale.lifted` `scale.pressed`
+Doğrudan okuduğu anlamsal değerler: `delay.loading-segment` `ease.lift` `ease.press` `ease.settle` `motion.fade` `motion.loading` `opacity.rest` `scale.lifted` `scale.pressed`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>LoadingPaws</strong></td><td>Ekran gelene kadar sırayla dolan dört parmakla beklendiğini söyler.</td><td><a href="loading-paws.md">loading-paws.md</a></td><td></td></tr><tr><td><strong>Skeleton</strong></td><td>İçerik gelene kadar yerini tutan, kıpırdamayan açık lila biçim.</td><td><a href="skeleton.md">skeleton.md</a></td><td></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="button.md">button.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>LoadingState</strong></td><td>Ekran gelene kadar sırayla dolan dört parmakla beklendiğini söyler.</td><td><a href="loading-state.md">loading-state.md</a></td><td></td></tr><tr><td><strong>Skeleton</strong></td><td>İçerik gelene kadar yerini tutan, kıpırdamayan açık lila biçim.</td><td><a href="skeleton.md">skeleton.md</a></td><td></td></tr><tr><td><strong>ProgressBar</strong></td><td>Süren bir işin ne kadarının bittiğini çubuk ve sayıyla gösterir.</td><td><a href="progress-bar.md">progress-bar.md</a></td><td></td></tr><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="button.md">button.md</a></td><td></td></tr></tbody></table>

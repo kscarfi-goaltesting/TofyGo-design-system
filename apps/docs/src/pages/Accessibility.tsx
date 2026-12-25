@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { CloseIcon } from '@tofygo/icons';
-import { AnswerOption, Button, IconButton, Stack, TextField } from '@tofygo/react';
+import { CloseIcon } from '@ds/icons';
+import { AnswerOption, Button, IconButton, Stack, TextField } from '@ds/react';
 import { useTokenMeta } from '../doc/data.ts';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { DocLink, Hero, Page, Section } from '../doc/layout.tsx';
@@ -13,7 +13,7 @@ export function AccessibilityPage() {
   return (
     <Page
       hero={
-        <Hero tone="mint" group="Temeller" title="Erişilebilirlik">
+        <Hero tone="success" group="Temeller" title="Erişilebilirlik">
           <p>Görmeyen, duymayan, eli titreyen, yavaş okuyan çocuk da aynı yolculukta.</p>
         </Hero>
       }

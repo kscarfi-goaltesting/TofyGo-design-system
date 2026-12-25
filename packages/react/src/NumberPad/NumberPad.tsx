@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { NumberPadTexts, useMessages, type NumberPadProps as CoreNumberPadProps } from '@tofygo/core';
-import { BackspaceIcon, CheckIcon } from '@tofygo/icons';
+import { NumberPadTexts, useMessages, type NumberPadProps as CoreNumberPadProps } from '@ds/core';
+import { BackspaceIcon, CheckIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { useTextEntry } from '../internal/form-field.ts';
@@ -39,17 +39,17 @@ export function NumberPad({ label, defaultValue = '', onSubmit, size = 'md', cla
       ids={ids}
       className={className}
       aside={
-        <span className="tg-hidden" role="status">
+        <span className="ds-hidden" role="status">
           {said ? typed || messages.empty : ''}
         </span>
       }
     >
-      <span className="tg-number-pad" data-size={size}>
+      <span className="ds-number-pad" data-size={size}>
         <FieldBox size={size === 'lg' ? 'xl' : 'lg'} disabled={disabled}>
           <input
             {...props}
             id={ids.control}
-            className="tg-field__control tg-number-pad__value"
+            className="ds-field__control ds-number-pad__value"
             // Telefonun kendi klavyesi açılmaz: tuşlar zaten ekranda.
             inputMode="none"
             autoComplete="off"
@@ -62,7 +62,7 @@ export function NumberPad({ label, defaultValue = '', onSubmit, size = 'md', cla
           />
         </FieldBox>
         <span
-          className="tg-number-pad__keys"
+          className="ds-number-pad__keys"
           onKeyDown={(event) => {
             // Odak bir tuştayken de klavyeden rakam yazılır.
             if (disabled || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -98,7 +98,7 @@ interface KeyProps {
 function Key({ label, look, inactive, onPress, children }: KeyProps) {
   const { props, presses } = usePress({ onPress, inactive, sound: look ? 'button' : 'tap', haptic: look ? 'press' : 'tap' });
   return (
-    <button {...props} type="button" className="tg-number-pad__key tg-press" data-look={look} data-disabled={inactive || undefined} aria-label={label} aria-disabled={inactive || undefined}>
+    <button {...props} type="button" className="ds-number-pad__key ds-press" data-look={look} data-disabled={inactive || undefined} aria-label={label} aria-disabled={inactive || undefined}>
       {typeof children === 'function' ? children(presses) : children}
     </button>
   );

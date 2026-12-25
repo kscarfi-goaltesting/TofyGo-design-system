@@ -1,6 +1,6 @@
 import { Dimensions, StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { useAnswerFlow } from '@tofygo/core';
+import { useAnswerFlow } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
 import { AnswerGroup } from './AnswerGroup.tsx';

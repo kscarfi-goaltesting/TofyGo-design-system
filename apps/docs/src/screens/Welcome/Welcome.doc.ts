@@ -2,7 +2,7 @@ import type { ScreenDoc } from '../../doc.ts';
 
 export default {
   summary: 'Uygulamanın ilk iki dakikası: Tofy pasaportu verir, çocuk bir şehir seçer ve ilk damgasını basar.',
-  tone: 'dusk',
+  tone: 'welcome',
   device: 'phone',
   tryIt: ['“Open it” butonuna basın.', 'Bir şehir seçin. Kartın tamamı butondur.', '“Press” ile damgayı basın: kalkar, hızla iner, mürekkebi yayılır.'],
   why: [

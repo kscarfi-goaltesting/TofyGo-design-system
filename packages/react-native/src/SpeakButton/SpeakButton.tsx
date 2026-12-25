@@ -1,12 +1,12 @@
 import { useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
-import { SpeakButtonTexts, useLoadingDelay, useMessages, type SpeakButtonProps as CoreSpeakButtonProps } from '@tofygo/core';
-import { ListenIcon, MicrophoneIcon, MicrophoneOffIcon, SpeakingIcon } from '@tofygo/icons';
+import { SpeakButtonTexts, useLoadingDelay, useMessages, type SpeakButtonProps as CoreSpeakButtonProps } from '@ds/core';
+import { ListenIcon, MicrophoneIcon, MicrophoneOffIcon, SpeakingIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
-import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { Waveform } from '../Waveform/Waveform.tsx';
 import { useAnnounce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';

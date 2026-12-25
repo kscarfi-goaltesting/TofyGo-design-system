@@ -1,6 +1,6 @@
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import { useState } from 'react';
-import { ActivityRow, Card, Chip, Grid, Heading, Image, type ImageSource, List, PageHeader, ReportBars, SafeAreaScreen, SegmentedControl, Sheet, Stack, Surface, Text, useAtLeast } from '@tofygo/ui';
+import { ActivityRow, Card, Chip, Grid, Heading, Image, type ImageSource, List, PageHeader, ReportBars, SafeAreaScreen, SegmentedControl, Sheet, Stack, Surface, Text, useAtLeast } from '@ds/ui';
 
 export interface FamilyWeek {
   id: string;
@@ -41,7 +41,7 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
                 Tasks finished
               </Heading>
               <Text>{week.summary}</Text>
-              <ReportBars marks="paw" caption="Tasks by skill" items={week.skills} />
+              <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />
             </Stack>
           </Card>
           <Card size="lg">
@@ -69,7 +69,7 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
         </Stack>
         {/* Rapor tek işle biter. Raporda Tofy durmaz (karar 0011); kartı çizimler ve iz taşır. */}
         <Stack grow>
-          <Surface tone="sun" paw="bottom-right" padding="md" rounded>
+          <Surface tone="notice" emblem="bottom-right" padding="md" rounded>
             <Stack gap="md">
               <Stack gap="xs">
                 <Heading level={2} size="title">

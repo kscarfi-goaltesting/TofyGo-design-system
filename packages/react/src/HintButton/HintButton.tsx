@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { HintButtonTexts, SpeechBubbleTexts, timing, useDisclosure, useMessages, usePresence, type HintButtonProps as CoreHintButtonProps } from '@tofygo/core';
-import { LightbulbIcon } from '@tofygo/icons';
+import { hasCharacter } from '@ds/brand';
+import { HintButtonTexts, SpeechBubbleTexts, timing, useDisclosure, useMessages, usePresence, type HintButtonProps as CoreHintButtonProps } from '@ds/core';
+import { LightbulbIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { SpeechBubble } from '../SpeechBubble/SpeechBubble.tsx';
-import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
@@ -25,16 +26,18 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
     if (isOpen && !quiet) bubble.current?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
   }, [isOpen, quiet, reduced]);
   return (
-    <div className={cx('tg-hint-button', className)} data-size={size}>
+    <div className={cx('ds-hint-button', className)} data-size={size}>
       <Button ref={ref} id={id} testID={testID} variant="secondary" size={size} icon={LightbulbIcon} onPress={toggle} disabled={disabled}>
         {isOpen ? messages.hide : messages.show}
       </Button>
       {isMounted && (
-        <div ref={bubble} className="tg-hint-button__hint" data-phase={phase} inert={phase === 'closing'}>
-          <div className="tg-hint-button__tofy">
-            <TofyStage motion="think" alt="" />
-          </div>
-          <div className="tg-hint-button__bubble">
+        <div ref={bubble} className="ds-hint-button__hint" data-phase={phase} inert={phase === 'closing'}>
+          {hasCharacter && (
+            <div className="ds-hint-button__character">
+              <CharacterStage motion="think" alt="" />
+            </div>
+          )}
+          <div className="ds-hint-button__bubble">
             <SpeechBubble size={size} lang="en">
               {hint}
             </SpeechBubble>

@@ -1,10 +1,10 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { formatNumber, InkCounterTexts, useInkCounter, useLocale, useMessages, type InkCounterProps as CoreInkCounterProps } from '@tofygo/core';
-import { InkIcon } from '@tofygo/icons';
+import { formatNumber, InkCounterTexts, useInkCounter, useLocale, useMessages, type InkCounterProps as CoreInkCounterProps } from '@ds/core';
+import { InkIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { useEffects, useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { animate, curve, fade, rise, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';

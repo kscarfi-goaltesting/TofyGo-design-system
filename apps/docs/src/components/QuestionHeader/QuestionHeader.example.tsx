@@ -1,4 +1,4 @@
-import { AnswerGroup, QuestionHeader, Stack } from '@tofygo/ui';
+import { AnswerGroup, QuestionHeader, Stack } from '@ds/ui';
 
 export default function Example({ onResult }: { onResult?: (isCorrect: boolean) => void }) {
   return (

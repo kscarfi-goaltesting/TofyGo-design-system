@@ -2,10 +2,10 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type Clip
 import { ComboBox as AriaCombobox, Input } from 'react-aria-components/ComboBox';
 import { ListBox } from 'react-aria-components/ListBox';
 import { Button, Tag, TagGroup, TagList } from 'react-aria-components/TagGroup';
-import { searchItems, TagInputTexts, useMessages, useTagInput, type TagInputProps as CoreTagInputProps } from '@tofygo/core';
-import { CloseIcon } from '@tofygo/icons';
+import { searchItems, TagInputTexts, useMessages, useTagInput, type TagInputProps as CoreTagInputProps } from '@ds/core';
+import { CloseIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
+import { useEffects } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { useAfterPress, useFormField } from '../internal/form-field.ts';
@@ -62,7 +62,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
     ...aria,
     ref: inputRef,
     id: ids.control,
-    className: 'tg-field__control',
+    className: 'ds-field__control',
     placeholder: filled ? undefined : placeholder,
     autoComplete: 'off',
     autoCapitalize: 'none',
@@ -95,7 +95,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
       afterPress(() => setWriting(document.activeElement === input.current));
     },
   };
-  const row = { className: 'tg-tag-input', 'data-size': size, 'data-filled': filled || undefined, 'data-removable': (filled && !disabled && !readOnly) || undefined, 'data-resting': (filled && !writing && text === '') || undefined };
+  const row = { className: 'ds-tag-input', 'data-size': size, 'data-filled': filled || undefined, 'data-removable': (filled && !disabled && !readOnly) || undefined, 'data-resting': (filled && !writing && text === '') || undefined };
   const values = name && !disabled && tags.map((tag) => <input key={tag} type="hidden" name={name} form={form} value={tag} />);
 
   if (readOnly)
@@ -104,8 +104,8 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
         <FieldBox size={size} status={field.status} disabled={disabled} readOnly multiline>
           <ul {...row} ref={inputRef as never} id={ids.control} data-testid={testID} tabIndex={-1} role="list" aria-labelledby={ids.label} aria-describedby={aria['aria-describedby']}>
             {tags.map((tag) => (
-              <li key={tag} className="tg-tag-input__tag" data-fixed="">
-                <span className="tg-tag-input__text">{tag}</span>
+              <li key={tag} className="ds-tag-input__tag" data-fixed="">
+                <span className="ds-tag-input__text">{tag}</span>
               </li>
             ))}
           </ul>
@@ -125,11 +125,11 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
       className={className}
       aside={
         <>
-          <span className="tg-hidden" role="status">
+          <span className="ds-hidden" role="status">
             {news?.type === 'added' ? messages.added(news.tags) : news?.type === 'removed' ? messages.removed(news.tags) : ''}
           </span>
           {field.description !== undefined && (
-            <span id={ids.extra} className="tg-hidden">
+            <span id={ids.extra} className="ds-hidden">
               {messages.hint}
             </span>
           )}
@@ -139,13 +139,13 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
       <FieldBox size={size} status={shell.status} disabled={disabled} multiline>
         <div {...row}>
           {filled && (
-            <TagGroup aria-label={field.label} className="tg-tag-input__tags" onRemove={(keys) => [...keys].forEach((key) => !disabled && drop(String(key)))}>
-              <TagList className="tg-tag-input__tags">
+            <TagGroup aria-label={field.label} className="ds-tag-input__tags" onRemove={(keys) => [...keys].forEach((key) => !disabled && drop(String(key)))}>
+              <TagList className="ds-tag-input__tags">
                 {tags.map((tag) => (
-                  <Tag key={tag} id={tag} textValue={tag} className="tg-tag-input__tag" isDisabled={disabled} data-fixed={disabled ? '' : undefined}>
-                    <span className="tg-tag-input__text">{tag}</span>
+                  <Tag key={tag} id={tag} textValue={tag} className="ds-tag-input__tag" isDisabled={disabled} data-fixed={disabled ? '' : undefined}>
+                    <span className="ds-tag-input__text">{tag}</span>
                     {!disabled && (
-                      <Button slot="remove" excludeFromTabOrder aria-label={messages.remove(tag)} aria-labelledby="" className="tg-tag-input__remove tg-press">
+                      <Button slot="remove" excludeFromTabOrder aria-label={messages.remove(tag)} aria-labelledby="" className="ds-tag-input__remove ds-press">
                         <Icon icon={CloseIcon} tone="inherit" />
                       </Button>
                     )}
@@ -156,7 +156,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
           )}
           {suggestions ? (
             <AriaCombobox
-              className="tg-tag-input__entry"
+              className="ds-tag-input__entry"
               aria-labelledby={ids.label}
               isDisabled={disabled}
               value={null}
@@ -169,11 +169,11 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
               <Input {...control} onChange={(event) => write(event.target.value)} />
               <OptionStatus field={box} empty="" />
               <OptionLayer box={box} title={field.label} size={size}>
-                <ListBox className="tg-options">{optionRows(rows, size)}</ListBox>
+                <ListBox className="ds-options">{optionRows(rows, size)}</ListBox>
               </OptionLayer>
             </AriaCombobox>
           ) : (
-            <span className="tg-tag-input__entry">
+            <span className="ds-tag-input__entry">
               <input {...control} type="text" value={text} onChange={(event) => write(event.target.value)} />
             </span>
           )}

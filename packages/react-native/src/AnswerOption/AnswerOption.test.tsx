@@ -1,7 +1,7 @@
 import { userEvent } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
-import { answerOptionStatuses } from '@tofygo/core';
-import { getTokens } from '@tofygo/tokens/native';
+import { answerOptionStatuses } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { AnswerOption } from './AnswerOption.tsx';
 

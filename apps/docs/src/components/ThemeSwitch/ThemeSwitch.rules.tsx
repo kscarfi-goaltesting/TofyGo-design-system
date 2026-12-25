@@ -1,4 +1,4 @@
-import { Card, Heading, SegmentedControl, Stack, Switch, ThemeSwitch } from '@tofygo/ui';
+import { Card, Heading, SegmentedControl, Stack, Switch, ThemeSwitch } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const still = () => {};

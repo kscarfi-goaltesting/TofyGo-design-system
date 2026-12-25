@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState } from 'react';
-import { CheckCircleIcon, CloseCircleIcon, ListenIcon } from '@tofygo/icons';
-import { AnswerOption, Button, Icon, Select, Stack, Surface, Text, TextField } from '@tofygo/react';
+import { CheckCircleIcon, CloseCircleIcon, ListenIcon } from '@ds/icons';
+import { AnswerOption, Button, Icon, Select, Stack, Surface, Text, TextField } from '@ds/react';
 import { useTokenMeta, type TokenMeta } from '../doc/data.ts';
 import { CopyTile, List, PageRules, Table } from '../doc/kit.tsx';
 import { plainCode } from '../doc/tables.tsx';
@@ -10,14 +10,14 @@ import { Live } from '../doc/story.tsx';
 import { visionModes } from '../doc/vision.tsx';
 
 const families = [
-  { id: 'passport', name: 'Passport', text: 'Markanın kendisi. Ana buton, seçili olan, bağlantı.' },
-  { id: 'night-train', name: 'Night Train', text: 'Bütün yazı ve koyu zemin. Siyahın yerine geçer.' },
-  { id: 'dusk', name: 'Dusk', text: 'İkincil yüzey, kenar ve boş kalan yol.' },
-  { id: 'street-light', name: 'Street Light', text: 'Tek vurgu. Ekranda en fazla bir alan.' },
-  { id: 'city-park', name: 'City Park', text: 'Doğru cevap ve biten iş.' },
-  { id: 'reef', name: 'Reef', text: 'Küçük sıcak dokunuş. Hata rengi değildir.' },
-  { id: 'paper', name: 'Paper', text: 'Damganın ve pasaportun kâğıdı.' },
-  { id: 'morning', name: 'Morning', text: 'Her ekranın sessiz zemini.' },
+  { id: 'brand', name: 'Passport', text: 'Markanın kendisi. Ana buton, seçili olan, bağlantı.' },
+  { id: 'ink', name: 'Night Train', text: 'Bütün yazı ve koyu zemin. Siyahın yerine geçer.' },
+  { id: 'soft', name: 'Dusk', text: 'İkincil yüzey, kenar ve boş kalan yol.' },
+  { id: 'accent', name: 'Street Light', text: 'Tek vurgu. Ekranda en fazla bir alan.' },
+  { id: 'green', name: 'City Park', text: 'Doğru cevap ve biten iş.' },
+  { id: 'play', name: 'Reef', text: 'Küçük sıcak dokunuş. Hata rengi değildir.' },
+  { id: 'record', name: 'Paper', text: 'Damganın ve pasaportun kâğıdı.' },
+  { id: 'page', name: 'Morning', text: 'Her ekranın sessiz zemini.' },
 ];
 const roles = [
   { id: 'primary', name: 'Ana', use: 'Ekrandaki tek ana iş', on: 'text.on-primary' },
@@ -27,7 +27,7 @@ const roles = [
   { id: 'correct', name: 'Doğru', use: 'Doğru cevap, biten iş', on: 'text.on-correct' },
   { id: 'not-yet', name: 'Henüz değil', use: 'Yanlış cevap, eksik alan', on: 'text.on-not-yet' },
   { id: 'info', name: 'Bilgi', use: 'Not ve ipucu', on: 'text.on-info' },
-  { id: 'critical', name: 'Önemli', use: 'Silme, yalnızca yetişkin', on: 'text.on-critical' },
+  { id: 'danger', name: 'Önemli', use: 'Silme, yalnızca yetişkin', on: 'text.on-danger' },
   { id: 'inverse', name: 'Ters', use: 'Açık ekranda koyu parça', on: 'text.on-inverse' },
 ];
 /** Yoğunluklar: rolün aynı renginin güçlüsü ve sakini. */
@@ -47,10 +47,10 @@ const missing: Record<string, string> = {
   correct: 'Sonuçtur, buton değildir: basılmaz.',
   'not-yet': 'Sonuçtur, buton değildir: basılmaz.',
   info: 'Sakin bir nottur. Güçlenirse doğru cevapla yarışır.',
-  critical: 'Kendisi en güçlü tondur, bir üstü yoktur.',
+  danger: 'Kendisi en güçlü tondur, bir üstü yoktur.',
   inverse: 'Açık ekrandaki tek koyu parçadır. Basılmaz, sakinleşince ters olmaz.',
 };
-const variable = (id: string) => `var(--tg-${id.replaceAll('.', '-')})`;
+const variable = (id: string) => `var(--ds-${id.replaceAll('.', '-')})`;
 
 /** WCAG 2.2 kontrast oranı. */
 function contrast(a: string, b: string): number {
@@ -122,7 +122,7 @@ export function ColorPage() {
   return (
     <Page
       hero={
-        <Hero tone="passport" group="Temeller" title="Renk">
+        <Hero tone="brand" group="Temeller" title="Renk">
           <p>Bir ekranda tek renk konuşur, ötekiler susar.</p>
         </Hero>
       }
@@ -252,12 +252,12 @@ export function ColorPage() {
               dont: 'Sarı zeminde beyaz yazı.',
               why: 'Beyaz yazı sarıda 1,4 : 1 kalır. Okumak için 4,5 gerekir.',
               good: (
-                <Surface tone="street-light" rounded>
+                <Surface tone="accent" rounded>
                   <Text size="question">Press your stamp</Text>
                 </Surface>
               ),
               bad: (
-                <Surface tone="street-light" rounded>
+                <Surface tone="accent" rounded>
                   <span className="doc-bad-white">Press your stamp</span>
                 </Surface>
               ),
@@ -270,7 +270,7 @@ export function ColorPage() {
         <List
           items={[
             'Gradyan, gölge, parlama ve cam efekti yok. Yükseklik yalnızca zemin rengiyle anlatılır.',
-            'Kırmızı yok. Yanlış cevap `not-yet`, silme `critical` rolüdür.',
+            'Kırmızı yok. Yanlış cevap `not-yet`, silme `danger` rolüdür.',
             'Beyaz yazı yalnızca Passport ve Night Train üstünde durur.',
             'Tofy’nin kahverengisi arayüzde kullanılmaz.',
             'Kodda renk değeri yazılmaz. Token yoksa önce token açılır.',
@@ -283,9 +283,9 @@ export function ColorPage() {
           title="Aynı renk, iki platform"
           head={['İş', 'Web', 'React Native']}
           rows={[
-            ['Metin', <code key="w" className="doc-code">color: var(--tg-text-default)</code>, <code key="n" className="doc-code">color: t.text.default</code>],
-            ['Kart zemini', <code key="w" className="doc-code">background: var(--tg-surface-raised)</code>, <code key="n" className="doc-code">backgroundColor: t.surface.raised</code>],
-            ['Doğru kenarı', <code key="w" className="doc-code">border-color: var(--tg-border-correct)</code>, <code key="n" className="doc-code">borderColor: t.border.correct</code>],
+            ['Metin', <code key="w" className="doc-code">color: var(--ds-text-default)</code>, <code key="n" className="doc-code">color: t.text.default</code>],
+            ['Kart zemini', <code key="w" className="doc-code">background: var(--ds-surface-raised)</code>, <code key="n" className="doc-code">backgroundColor: t.surface.raised</code>],
+            ['Doğru kenarı', <code key="w" className="doc-code">border-color: var(--ds-border-correct)</code>, <code key="n" className="doc-code">borderColor: t.border.correct</code>],
           ]}
         />
         <p>{plainCode('Bir rengi değiştirmek için `packages/tokens/tokens` içindeki değeri değiştirin. İki platform birlikte değişir.')}</p>

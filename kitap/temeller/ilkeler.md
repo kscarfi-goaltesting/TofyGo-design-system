@@ -1,7 +1,7 @@
 ---
 description: "Karar veremediğinizde buraya bakın."
 icon: compass
-tone: street-light
+tone: accent
 keywords:
   - "marka"
   - "çocuk güvenliği"

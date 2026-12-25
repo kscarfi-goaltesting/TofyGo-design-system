@@ -66,14 +66,14 @@ describe('CheckboxGroup', () => {
     );
     // Önceki testin faresi bir satırın üstünde kalmış olabilir: üstüne gelinen kutunun çizgisi zaten farklıdır.
     await userEvent.hover(getByText('Mouse'));
-    const colors = (box: Element) => [getComputedStyle(box).borderTopColor, getComputedStyle(box.querySelector('.tg-state')!).backgroundColor, getComputedStyle(box).color].join();
-    const [plain, correct, notYet] = [...container.querySelectorAll('.tg-choices')].map((group) => [...group.querySelectorAll('.tg-choice-box')].map(colors));
+    const colors = (box: Element) => [getComputedStyle(box).borderTopColor, getComputedStyle(box.querySelector('.ds-state')!).backgroundColor, getComputedStyle(box).color].join();
+    const [plain, correct, notYet] = [...container.querySelectorAll('.ds-choices')].map((group) => [...group.querySelectorAll('.ds-choice-box')].map(colors));
     expect(correct![0]).not.toBe(plain![0]);
     // Boş kutunun dolgusu görünmez, çizgisi karşılaştırılır.
     const line = (color: string) => color.split(',rgb')[0];
     expect(correct!.slice(1).map(line)).toEqual(plain!.slice(1).map(line));
     expect(notYet).toEqual(plain);
-    expect(getComputedStyle(container.querySelector('.tg-choices[data-status="not-yet"]')!, '::before').borderTopStyle).toBe('solid');
+    expect(getComputedStyle(container.querySelector('.ds-choices[data-status="not-yet"]')!, '::before').borderTopStyle).toBe('solid');
   });
 
   it('yan yana seçenekler ya tek satırdadır ya alt alta', async () => {
@@ -84,7 +84,7 @@ describe('CheckboxGroup', () => {
           <CheckboxGroup label="Pick" orientation="horizontal" options={three} />
         </div>,
       );
-      expect(new Set([...container.querySelectorAll('.tg-choice')].map((row) => row.getBoundingClientRect().top)).size).toBe(rows);
+      expect(new Set([...container.querySelectorAll('.ds-choice')].map((row) => row.getBoundingClientRect().top)).size).toBe(rows);
       await unmount();
     }
   });

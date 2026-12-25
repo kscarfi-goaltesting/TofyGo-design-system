@@ -1,11 +1,11 @@
 import { use, useRef, useState } from 'react';
 import { Button, ComboBox as AriaCombobox, ComboBoxStateContext, Input } from 'react-aria-components/ComboBox';
 import { ListBox } from 'react-aria-components/ListBox';
-import { ComboboxTexts, firstRows, searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps, type ComboboxSize } from '@tofygo/core';
-import { ChevronDownIcon, CloseCircleIcon } from '@tofygo/icons';
+import { ComboboxTexts, firstRows, searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps, type ComboboxSize } from '@ds/core';
+import { ChevronDownIcon, CloseCircleIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
+import { useEffects } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
@@ -84,7 +84,7 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
             {...aria}
             ref={useFormField(reset, [input, ref, attachBox])}
             id={ids.control}
-            className="tg-field__control"
+            className="ds-field__control"
             onChange={(event) => search(event.target.value)}
             placeholder={placeholder}
             data-testid={testID}
@@ -100,21 +100,21 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
             />
           )}
           {readOnly ? null : waiting ? (
-            // Pati butonun yerini tutar: gelince ve gidince temizleme butonu kaymaz.
-            <span className="tg-field-action" data-size={size} data-at="end">
+            // Amblem butonun yerini tutar: gelince ve gidince temizleme butonu kaymaz.
+            <span className="ds-field-action" data-size={size} data-at="end">
               <Spinner size="sm" delayed={false} label="" />
             </span>
           ) : disabled ? (
             <Icon icon={ChevronDownIcon} tone="inherit" />
           ) : (
-            <Button className="tg-field-action tg-combobox__open tg-press" data-size={size} data-look="quiet" data-at="end" data-shown={preview || undefined} aria-label={messages.open}>
-              <Icon icon={ChevronDownIcon} tone="inherit" className="tg-combobox__arrow" />
+            <Button className="ds-field-action ds-combobox__open ds-press" data-size={size} data-look="quiet" data-at="end" data-shown={preview || undefined} aria-label={messages.open}>
+              <Icon icon={ChevronDownIcon} tone="inherit" className="ds-combobox__arrow" />
             </Button>
           )}
         </FieldBox>
       </FieldShell>
       <OptionLayer box={box} title={field.label} size={size} more={more}>
-        <ListBox className="tg-options" {...(preview && { 'aria-label': field.label, selectionMode: 'single', selectedKeys: chosen === null ? [] : [chosen] })} renderEmptyState={() => <span className="tg-option-list__notice">{loading ? <span className={waiting ? undefined : 'tg-hidden'}>{messages.loading}</span> : empty}</span>}>
+        <ListBox className="ds-options" {...(preview && { 'aria-label': field.label, selectionMode: 'single', selectedKeys: chosen === null ? [] : [chosen] })} renderEmptyState={() => <span className="ds-option-list__notice">{loading ? <span className={waiting ? undefined : 'ds-hidden'}>{messages.loading}</span> : empty}</span>}>
           {optionRows([...rows, ...hidden], size)}
         </ListBox>
       </OptionLayer>

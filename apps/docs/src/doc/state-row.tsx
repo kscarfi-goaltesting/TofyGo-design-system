@@ -102,7 +102,7 @@ export function StateStrip({ name, part, stories, audience }: { name: string; pa
       {row.close && <p>Pencere, hâli değişen parçaya yakından bakar.</p>}
       <ul className="doc-states__row" data-size={row.close ? 'close' : story.small ? 'small' : 'wide'}>
         {states.map((state) => (
-          <Cell key={state} state={state} target={row.target ?? '.tg-press'} focus={row.focus} active={row.active} close={row.close}>
+          <Cell key={state} state={state} target={row.target ?? '.ds-press'} focus={row.focus} active={row.active} close={row.close}>
             <LiveView story={story} args={state === 'disabled' || state === 'loading' ? { [state]: true } : {}} audience={audience} />
           </Cell>
         ))}

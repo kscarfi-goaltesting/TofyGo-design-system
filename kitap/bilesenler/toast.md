@@ -1,7 +1,7 @@
 ---
 description: "Yapılan işin olduğunu söyleyip kendiliğinden giden kısa haber."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "Toast"
   - "kısa bildirim geçici mesaj"
@@ -315,7 +315,7 @@ function SaveReport() {
   );
 }
 
-// ToastProvider uygulamanın kökünde, TofyProvider'ın içinde bir kez durur.
+// ToastProvider uygulamanın kökünde, AppProvider'ın içinde bir kez durur.
 export default function Example() {
   return (
     <ToastProvider>
@@ -344,7 +344,7 @@ function SaveReport() {
   );
 }
 
-// ToastProvider uygulamanın kökünde, TofyProvider'ın içinde bir kez durur.
+// ToastProvider uygulamanın kökünde, AppProvider'ın içinde bir kez durur.
 export default function Example() {
   return (
     <ToastProvider>
@@ -376,11 +376,11 @@ Kısa haber. Aynı anda bir tane görünür; dokunulurken kapanmaz.
 
 ### ToastProvider
 
-Haberlerin çizildiği yer. Uygulamanın kökünde, TofyProvider'ın içinde bir kez durur.
+Haberlerin çizildiği yer. Uygulamanın kökünde, AppProvider'ın içinde bir kez durur.
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `children` (zorunlu) | `ReactNode` |  | Uygulamanın tamamı. Kökte bir kez, `TofyProvider` içinde durur. |
+| `children` (zorunlu) | `ReactNode` |  | Uygulamanın tamamı. Kökte bir kez, `AppProvider` içinde durur. |
 | `queue` | `ToastQueue<ToastContent>` |  | React dışından da haber göstermek için: `const toasts = createToastQueue<ToastContent>()`. |
 
 ### ToastQueue

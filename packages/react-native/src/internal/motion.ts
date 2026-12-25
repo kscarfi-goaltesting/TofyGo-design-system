@@ -1,6 +1,6 @@
 import type { ViewStyle } from 'react-native';
 import { cubicBezier, type CSSAnimationKeyframes, type CSSAnimationProperties, type CSSTransitionProperties } from 'react-native-reanimated';
-import type { Bezier, Motion } from '@tofygo/tokens/native';
+import type { Bezier, Motion } from '@ds/tokens/native';
 
 /**
  * Native hareket web'dekiyle aynı kurallarla yazılır: durum değişince `transition`, ekrana girince `animate`.

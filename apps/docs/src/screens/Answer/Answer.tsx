@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent } from 'react';
-import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type WordName } from '@tofygo/ui';
+import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type WordName } from '@ds/ui';
 
 export interface AnswerProps {
   title: string;
@@ -31,7 +31,7 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
   };
 
   return (
-    <SafeAreaScreen paw="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
+    <SafeAreaScreen emblem="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
       <LessonProgress value={progress.done + (flow.isFinished ? 1 : 0)} total={progress.total} onClose={onClose} />
       <Stack gap="md" grow>
         <QuestionHeader audio={talk}>{title}</QuestionHeader>

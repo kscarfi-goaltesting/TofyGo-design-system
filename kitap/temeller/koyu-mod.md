@@ -1,7 +1,7 @@
 ---
 description: "Gece treninde de aynı ekran: aynı yer, aynı anlam, dinlenen göz."
 icon: moon
-tone: night
+tone: finale
 keywords:
   - "dark mode"
   - "koyu tema"
@@ -94,9 +94,9 @@ Ayar tek yerde durur. Aynı prop iki platformda da çalışır.
 
 {% code title="React ve React Native" %}
 ```tsx
-<TofyProvider theme="auto" contrast="auto">
+<AppProvider theme="auto" contrast="auto">
   <App />
-</TofyProvider>
+</AppProvider>
 ```
 {% endcode %}
 

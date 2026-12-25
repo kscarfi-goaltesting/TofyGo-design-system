@@ -1,9 +1,9 @@
 import { use, useEffect, useId, useRef, useState } from 'react';
 import { Keyboard, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
-import { ComboboxTexts, firstRows, SearchFieldTexts, searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps } from '@tofygo/core';
-import { CloseCircleIcon } from '@tofygo/icons';
+import { ComboboxTexts, firstRows, SearchFieldTexts, searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps } from '@ds/core';
+import { CloseCircleIcon } from '@ds/icons';
 import { SearchField } from '../SearchField/SearchField.tsx';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { useEffects, useTokens } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldShell } from '../internal/field.tsx';

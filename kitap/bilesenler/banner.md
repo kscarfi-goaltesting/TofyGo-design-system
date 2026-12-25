@@ -1,7 +1,7 @@
 ---
 description: "Ekranın en üstünde, kenardan kenara durur ve bütün ekranı ilgilendiren bir haberi verir."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "Banner"
   - "duyuru şeridi bildirim"
@@ -242,7 +242,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Tab</kbd> | Önce eyleme, sonra kapatma butonuna gelir. |
 | <kbd>Enter ya da Boşluk</kbd> | Odaktaki butona basar. Şerit kapanınca odak geldiği yere döner. |
 
-- Şerit gelince ekran okuyucu onu kendiliğinden söyler. `critical` olan web'de beklemeden, öbürleri sırası gelince okunur.
+- Şerit gelince ekran okuyucu onu kendiliğinden söyler. `danger` olan web'de beklemeden, öbürleri sırası gelince okunur.
 - Web'de adını başlığından alan bir bölgedir, ekran okuyucuyla bölgeler arasında gezerken bulunur.
 
 ## Kod
@@ -329,7 +329,7 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `title` (zorunlu) | `string` |  | Haber, tek cümle. |
 | `description` | `string` |  | İkinci cümle: ne yapılacağı. |
-| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'critical'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
 | `icon` | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | `action` | `ReactNode` |  | Tek buton ya da bağlantı. |
 | `onClose` | `() => void` |  | Verilirse kapatma butonu çıkar. |

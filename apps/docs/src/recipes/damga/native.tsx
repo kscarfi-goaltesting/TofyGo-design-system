@@ -1,7 +1,7 @@
 import { Image, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { stampSources } from '@tofygo/art/native';
-import { animate, fade, useTokens, type Keyframes } from '@tofygo/react-native';
+import { stampSources } from '@ds/art/native';
+import { animate, fade, useTokens, type Keyframes } from '@ds/react-native';
 
 export default function StampPress() {
   const t = useTokens();
@@ -22,7 +22,7 @@ export default function StampPress() {
       <Animated.View
         style={[
           // token-dışı: örnek damganın ölçüsü
-          { position: 'absolute', width: 128, height: 128, borderRadius: t.radius.full, borderWidth: t.lineWidth.focus, borderColor: t.tone.paper.paw },
+          { position: 'absolute', width: 128, height: 128, borderRadius: t.radius.full, borderWidth: t.lineWidth.focus, borderColor: t.tone.record.emblem },
           animate([ring, t.motion.stampRing]),
         ]}
       />

@@ -7,7 +7,7 @@
 - **Alındığı paket:** `@iconify-json/solar`
 - **Lisans:** Creative Commons Attribution 4.0 International, kısaca CC BY 4.0. Metni: https://creativecommons.org/licenses/by/4.0/ Lisans bilgisi bu paketin kaydından alındı.
 
-**Neler alındı:** Setin yalnızca Bold stilinden seçilmiş çizimler. Listesi `src/meta.ts` içinde; `source: 'solar'` olan her kaydın `solarId` alanı özgün adı verir.
+**Neler alındı:** Setin yalnızca Bold stilinden seçilmiş çizimler. Listesi `@ds/icons/meta` içinde; `source: 'solar'` olan her kaydın `solarId` alanı özgün adı verir.
 
 **Neler değişti:**
 
@@ -17,6 +17,6 @@
 
 480 Design'ın bu ürünle bir bağı yoktur ve ürünü onaylamış sayılmaz.
 
-## TofyGo ikonları
+## Bu sistemin ve markanın ikonları
 
-`source: 'tofygo'` ve `source: 'new'` olan ikonlar TofyGo için çizildi ve bu lisansın dışındadır. `bell-off` yukarıdaki lisansla kullanılır.
+`source: 'new'` ve `source: 'brand'` olan ikonlar bu sistem ve marka için çizildi, yukarıdaki lisansın dışındadır. `bell-off` yukarıdaki lisansla kullanılır.

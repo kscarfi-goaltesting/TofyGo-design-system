@@ -1,7 +1,7 @@
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { createGestureController } from 'react-native-gesture-handler/jest-utils';
-import type { AudioAdapterEvent, CreateAudio } from '@tofygo/core';
-import { getTokens } from '@tofygo/tokens/native';
+import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { AudioPlayer } from './AudioPlayer.tsx';
 
@@ -62,7 +62,7 @@ describe('AudioPlayer', () => {
     expect(audio.calls.slice(-2)).toEqual(['seek 17', 'seek 12']);
   });
 
-  it('sürüklerken saat oynar, ses ancak parmak kalkınca gider', async () => {
+  it('sürüklerken saat oynar, ses ancak bırakınca gider', async () => {
     const { audio, getByRole, getByText } = await setUp();
     await user.press(getByRole('button', { name: 'Play' }));
     await audio.send({ type: 'ready', duration: 100 }, { type: 'playing' });

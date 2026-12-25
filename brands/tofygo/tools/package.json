@@ -1,0 +1,26 @@
+{
+  "name": "@brand/tofygo-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "TofyGo marka kitinden bu klasörün dosyalarını çıkaran araçlar. Yayımlanmaz, uygulama kullanmaz.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "generate:art": "node art/generate.ts",
+    "generate:motion": "node motion/generate.ts",
+    "compare:motion": "node motion/compare.ts",
+    "sheet": "node art/contact-sheet.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"test/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/pngjs": "catalog:",
+    "lottie-web": "catalog:",
+    "pixelmatch": "catalog:",
+    "playwright": "catalog:",
+    "pngjs": "catalog:",
+    "svgo": "catalog:",
+    "typescript": "catalog:"
+  }
+}

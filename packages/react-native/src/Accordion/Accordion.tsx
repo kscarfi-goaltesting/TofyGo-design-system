@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { useSections, type AccordionProps as CoreAccordionProps } from '@tofygo/core';
+import { useSections, type AccordionProps as CoreAccordionProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { restOfRow, useRowItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';

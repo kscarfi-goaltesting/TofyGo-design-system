@@ -1,5 +1,5 @@
-import { speakPhases } from '@tofygo/core';
-import { AudioButton, Card, Grid, SpeakButton, Stack, Surface, Text, TofyProvider, useSpeech } from '@tofygo/ui';
+import { speakPhases } from '@ds/core';
+import { AudioButton, Card, Grid, SpeakButton, Stack, Surface, Text, AppProvider, useSpeech } from '@ds/ui';
 import { pretendSpeech, silentAudio } from '../../media/demo-sound.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 
@@ -25,8 +25,8 @@ const word = silentAudio(1.6);
 function Try() {
   const speech = useSpeech({ createSpeech: pretendSpeech });
   return (
-    <TofyProvider createAudio={word}>
-      <Surface tone="paper" paw="top-right" rounded>
+    <AppProvider createAudio={word}>
+      <Surface tone="record" emblem="top-right" rounded>
         <Stack gap="lg" align="center">
           <Stack direction="horizontal" gap="sm" align="center">
             <AudioButton text="I like cats." source="i-like-cats.mp3" size="md" />
@@ -35,7 +35,7 @@ function Try() {
           <SpeakButton text="I like cats." phase={speech.phase} onStart={speech.start} onStop={speech.stop} level={speech.level} />
         </Stack>
       </Surface>
-    </TofyProvider>
+    </AppProvider>
   );
 }
 /** Dokun, konuş, yeniden dokun. Örnek mikrofon gerçek değildir, ses yüksekliğini kendisi üretir. */

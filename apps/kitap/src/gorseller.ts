@@ -182,7 +182,7 @@ async function poster(page: Page, story: string, theme: Theme, native: boolean, 
 /** Temel sayfalardan alınan gerçek bileşenli çizimler. Boş adın çizimi kitapta kullanılmaz. Ölçek ve palet gibi şemalar SVG'dir, onları scripts/kitap.ts çizer. */
 const foundations: Record<string, { selector: string; names: string[]; width: number; press?: string }[]> = {
   // Ekran cevaplanmış hâliyle durur: ilerleme, doğru şık ve çubuktaki Tofy birlikte görünür.
-  baslangic: [{ selector: '.doc-steplist .doc-recipe__stage .tg-safe-area-screen', names: ['ilk-ekran'], width: 390, press: '.doc-steplist .doc-recipe__stage .tg-answer-option:nth-of-type(2)' }],
+  baslangic: [{ selector: '.doc-steplist .doc-recipe__stage .ds-safe-area-screen', names: ['ilk-ekran'], width: 390, press: '.doc-steplist .doc-recipe__stage .ds-answer-option:nth-of-type(2)' }],
   ilkeler: [{ selector: '.doc-rule__stage', names: ['cikis-yap', 'cikis-yapma', 'henuz-degil-yap', 'henuz-degil-yapma', 'damga-yap', 'damga-yapma'], width: 800 }],
   renk: [
     { selector: '.doc-rule__stage', names: ['tek-buton-yap', 'tek-buton-yapma', 'kelime-yap', 'kelime-yapma', 'sari-yap', 'sari-yapma'], width: 800 },

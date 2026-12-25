@@ -8,7 +8,7 @@
 
 .flip__card {
   display: grid;
-  transition: transform var(--tg-motion-flip);
+  transition: transform var(--ds-motion-flip);
   transform-style: preserve-3d;
 }
 
@@ -21,15 +21,15 @@
   grid-area: 1 / 1;
   place-items: center;
   min-block-size: 8rem; /* token-dışı: örneğin ölçüsü */
-  border-radius: var(--tg-radius-card);
-  background-color: var(--tg-surface-selected);
-  color: var(--tg-text-default);
-  font: var(--tg-type-card-narrow);
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-surface-selected);
+  color: var(--ds-text-default);
+  font: var(--ds-type-card-narrow);
   backface-visibility: hidden;
 }
 
 .flip__side:last-child {
-  background-color: var(--tg-fill-correct-subtle);
-  color: var(--tg-text-on-correct-subtle);
+  background-color: var(--ds-fill-correct-subtle);
+  color: var(--ds-text-on-correct-subtle);
   transform: rotateY(180deg);
 }

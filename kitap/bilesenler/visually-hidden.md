@@ -1,7 +1,7 @@
 ---
 description: "Ekranda görünmeyen, yalnızca ekran okuyucunun okuduğu yazı."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "VisuallyHidden"
   - "gizli yazı ekran okuyucu"

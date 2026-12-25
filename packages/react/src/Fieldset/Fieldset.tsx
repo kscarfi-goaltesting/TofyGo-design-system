@@ -1,4 +1,4 @@
-import type { FieldsetProps as CoreFieldsetProps } from '@tofygo/core';
+import type { FieldsetProps as CoreFieldsetProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import { DisabledContext, useDisabled } from '../internal/disabled.ts';
 import { FieldMessage, useField } from '../internal/field.tsx';
@@ -10,17 +10,17 @@ export function Fieldset({ legend, description, children, status, message, disab
   const disabled = useDisabled(off);
   const { ids, aria } = useField({ label: legend, description, message, id });
   return (
-    <fieldset ref={ref} id={ids.control} className={cx('tg-fieldset', className)} aria-describedby={aria['aria-describedby']} disabled={disabled} name={name} form={form} data-testid={testID}>
-      <legend className="tg-fieldset__legend">{legend}</legend>
+    <fieldset ref={ref} id={ids.control} className={cx('ds-fieldset', className)} aria-describedby={aria['aria-describedby']} disabled={disabled} name={name} form={form} data-testid={testID}>
+      <legend className="ds-fieldset__legend">{legend}</legend>
       {description && (
-        <span id={ids.description} className="tg-fieldset__description">
+        <span id={ids.description} className="ds-fieldset__description">
           {description}
         </span>
       )}
-      <div className="tg-fieldset__fields">
+      <div className="ds-fieldset__fields">
         <DisabledContext value={disabled}>{children}</DisabledContext>
       </div>
-      <span className="tg-field__foot">
+      <span className="ds-field__foot">
         <FieldMessage id={ids.message} message={message} status={status} />
       </span>
     </fieldset>

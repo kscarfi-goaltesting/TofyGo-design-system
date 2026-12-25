@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { sceneAspectRatio } from '@tofygo/art';
-import { sceneSources } from '@tofygo/art/native';
-import { HiddenObjectTexts, sceneBox, sceneHit, useHiddenObjects, useMessages, type HiddenObjectProps as CoreHiddenObjectProps } from '@tofygo/core';
-import { CheckIcon, LightbulbIcon, SearchIcon } from '@tofygo/icons';
-import type { Tokens } from '@tofygo/tokens/native';
+import { sceneAspectRatio } from '@ds/art';
+import { sceneSources } from '@ds/art/native';
+import { hasCharacter } from '@ds/brand';
+import { HiddenObjectTexts, sceneBox, sceneHit, useHiddenObjects, useMessages, type HiddenObjectProps as CoreHiddenObjectProps } from '@ds/core';
+import { CheckIcon, LightbulbIcon, SearchIcon } from '@ds/icons';
+import type { Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
-import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import { useEffects, useTokens } from '../AppProvider/context.ts';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { imageSource } from '../internal/image-source.ts';
@@ -16,7 +17,7 @@ import { InkContext } from '../internal/ink.ts';
 import { useLitTokens } from '../internal/lit.tsx';
 import { animate, fade, settleFrom, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { PawPrint } from '../internal/paw.tsx';
+import { EmblemPrint } from '../internal/emblem.tsx';
 import { PressBox, pressedState } from '../internal/press.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
 import { fromTokens } from '../internal/styles.ts';
@@ -77,7 +78,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
   const { ring, mark } = token;
   const effects = useEffects();
   const [size, setSize] = useState({ width: 0, height: 0 });
-  /** Az önce bulunan nesne: cümlesi ve Tofy o bitene kadar durur. */
+  /** Az önce bulunan nesne: cümlesi ve karakter o bitene kadar durur. */
   const [cheer, setCheer] = useState<string | null>(null);
   const [trace, setTrace] = useState<{ key: number; x: number; y: number } | null>(null);
   const textOf = (object: string | null) => objects.find((item) => item.id === object)?.text ?? '';
@@ -166,12 +167,12 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
                 animate([footprint(t), t.motion.icon]),
               ]}
             >
-              <PawPrint size={token.trace.paw} color={token.trace.ink} />
+              <EmblemPrint size={token.trace.emblem} color={token.trace.ink} />
             </Animated.View>
           )}
         </View>
       </Pressable>
-      {/* Tofy'nin yeri baştan ayrılmıştır: gelince ekran kaymaz. */}
+      {/* Karakterin yeri baştan ayrılmıştır: gelince ekran kaymaz. */}
       <View style={[styles.stage, { gap: token.gap, minHeight: token.stageHeight }]}>
         <View style={styles.words}>
           <Animated.Text key={line} style={[token.prompt, { color: token.text }, animate([fade, t.motion.fade])]}>
@@ -179,7 +180,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
           </Animated.Text>
           {!done && <Text style={[token.remaining, { color: token.text }]}>{messages.remaining(game.remaining)}</Text>}
         </View>
-        {(cheer !== null || done) && <TofyStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setCheer(null)} />}
+        {hasCharacter && (cheer !== null || done) && <CharacterStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setCheer(null)} />}
       </View>
       <View role="list" aria-label={messages.list} style={[styles.list, { gap: token.item.gap }]}>
         {objects.map((object) => {

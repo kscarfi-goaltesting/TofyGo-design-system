@@ -1,8 +1,8 @@
 {
-  "name": "@tofygo/tokens",
+  "name": "@ds/tokens",
   "version": "1.0.0",
   "private": true,
-  "description": "TofyGo token'ları: DTCG kaynak; CSS, TypeScript, React Native ve Figma çıktısı.",
+  "description": "Token'lar: DTCG kaynak; CSS, TypeScript, React Native ve Figma çıktısı. Ham değerler markadan gelir.",
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": [
@@ -35,7 +35,6 @@
   ],
   "scripts": {
     "build": "node build/build.ts",
-    "color": "node build/set-color.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"test/*.test.ts\""
   },

@@ -1,4 +1,4 @@
-import { Accordion, Stack, Text } from '@tofygo/ui';
+import { Accordion, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

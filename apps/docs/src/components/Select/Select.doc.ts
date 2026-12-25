@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'Chosen',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Neyin seçildiği. Hep görünür.' },
-      { name: 'Değer', selector: '.tg-option-value', text: 'Seçili olan ya da ne yapılacağını söyleyen yer tutucu.' },
-      { name: 'Ok', selector: '.tg-select__arrow', text: 'Bir liste açılacağını anlatır, açıkken yukarı döner.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Neyin seçildiği. Hep görünür.' },
+      { name: 'Değer', selector: '.ds-option-value', text: 'Seçili olan ya da ne yapılacağını söyleyen yer tutucu.' },
+      { name: 'Ok', selector: '.ds-select__arrow', text: 'Bir liste açılacağını anlatır, açıkken yukarı döner.' },
     ],
   },
   rules: [

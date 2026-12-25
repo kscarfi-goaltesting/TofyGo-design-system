@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
-import type { BadgeProps as CoreBadgeProps, BadgeTone, IconTone } from '@tofygo/core';
-import type { Tokens } from '@tofygo/tokens/native';
+import type { BadgeProps as CoreBadgeProps, BadgeTone, IconTone } from '@ds/core';
+import type { Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { useFitItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AspectRatio, Button, Card, Heading, PageHeader, SafeAreaScreen, Surface, Text } from '@tofygo/ui';
+import { AspectRatio, Button, Card, Heading, PageHeader, SafeAreaScreen, Surface, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const Phone = ({ children }: { children: ReactNode }) => <AspectRatio ratio="1:1">{children}</AspectRatio>;
@@ -32,7 +32,7 @@ export default {
   'color-to-the-edge': {
     do: (
       <Phone>
-        <SafeAreaScreen tone="passport" paw="bottom-right">
+        <SafeAreaScreen tone="brand" emblem="bottom-right">
           <Heading level={1} size="title">Istanbul</Heading>
           <Button>Start</Button>
         </SafeAreaScreen>
@@ -41,7 +41,7 @@ export default {
     dont: (
       <Phone>
         <SafeAreaScreen>
-          <Surface tone="passport" rounded>
+          <Surface tone="brand" rounded>
             <Heading level={1} size="title">Istanbul</Heading>
             <Button>Start</Button>
           </Surface>
@@ -49,19 +49,19 @@ export default {
       </Phone>
     ),
   },
-  'one-paw': {
+  'one-emblem': {
     do: (
       <Phone>
-        <SafeAreaScreen paw="top-right">
+        <SafeAreaScreen emblem="top-right">
           <PageHeader title="Hi, Deniz!" />
         </SafeAreaScreen>
       </Phone>
     ),
     dont: (
       <Phone>
-        <SafeAreaScreen paw="top-right">
+        <SafeAreaScreen emblem="top-right">
           <PageHeader title="Hi, Deniz!" />
-          <Surface tone="lilac" paw="bottom-right" rounded>
+          <Surface tone="calm" emblem="bottom-right" rounded>
             <Text>Four words.</Text>
           </Surface>
         </SafeAreaScreen>

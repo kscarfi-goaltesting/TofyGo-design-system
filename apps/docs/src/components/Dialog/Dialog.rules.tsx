@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { CloseIcon, TrashIcon } from '@tofygo/icons';
-import { Button, Dialog, Heading, IconButton, OverlayPreview, Stack, Surface, Text } from '@tofygo/ui';
+import { CloseIcon, TrashIcon } from '@ds/icons';
+import { Button, Dialog, Heading, IconButton, OverlayPreview, Stack, Surface, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const draw = (title: string, description: string, actions: ReactNode) => (
@@ -14,7 +14,7 @@ const keep = (
   </Button>
 );
 const remove = (
-  <Button key="remove" variant="critical" size="md" icon={TrashIcon}>
+  <Button key="remove" variant="danger" size="md" icon={TrashIcon}>
     Delete class
   </Button>
 );
@@ -43,14 +43,14 @@ export default {
       <Button key="copy" variant="secondary" size="md">
         Copy
       </Button>,
-      <Button key="delete" variant="critical" size="md">
+      <Button key="delete" variant="danger" size="md">
         Delete
       </Button>,
     ]),
   },
   'child-leaves': {
     do: (
-      <Surface tone="paper" padding="md" rounded>
+      <Surface tone="record" padding="md" rounded>
         <Stack gap="md">
           <IconButton icon={CloseIcon} label="Back to the map" />
           <Heading level={3} size="card">

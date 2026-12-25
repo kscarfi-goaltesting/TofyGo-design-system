@@ -14,13 +14,13 @@ import { Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView,
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type AnimatedProps } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { commonTexts, timing, useMessages, usePresence, type Placement } from '@tofygo/core';
-import { CloseIcon } from '@tofygo/icons';
-import { overrideColors } from '@tofygo/tokens/native';
+import { commonTexts, timing, useMessages, usePresence, type Placement } from '@ds/core';
+import { CloseIcon } from '@ds/icons';
+import { overrideColors } from '@ds/tokens/native';
 import { Heading } from '../Heading/Heading.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Text } from '../Text/Text.tsx';
-import { TokensContext, useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { TokensContext, useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { moveFocus, useFocusWhenSeen } from './announce.ts';
 import { ContainerProvider, RowContext, useAtLeast } from './container.tsx';
 import { InkContext } from './ink.ts';

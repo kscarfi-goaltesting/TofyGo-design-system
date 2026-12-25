@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react';
-import { useDisclosure, type DropdownMenuProps as CoreDropdownMenuProps } from '@tofygo/core';
+import { useDisclosure, type DropdownMenuProps as CoreDropdownMenuProps } from '@ds/core';
 import { MenuLayer, type MenuLayerProps } from '../internal/menu.tsx';
 import { TriggerProvider } from '../internal/trigger.tsx';
 import type { WebProps } from '../internal/web-props.ts';

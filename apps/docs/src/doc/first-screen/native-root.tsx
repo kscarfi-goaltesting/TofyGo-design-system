@@ -1,7 +1,7 @@
 import { useFonts } from 'expo-font';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { fontSources } from '@tofygo/art/native';
-import { TofyProvider } from '@tofygo/react-native';
+import { fontSources } from '@ds/art/native';
+import { AppProvider } from '@ds/react-native';
 import App from './App';
 
 export default function Root() {
@@ -10,9 +10,9 @@ export default function Root() {
 
   return (
     <SafeAreaProvider>
-      <TofyProvider>
+      <AppProvider>
         <App />
-      </TofyProvider>
+      </AppProvider>
     </SafeAreaProvider>
   );
 }

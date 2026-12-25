@@ -1,4 +1,4 @@
-import type { ActivityRowProps as CoreActivityRowProps } from '@tofygo/core';
+import type { ActivityRowProps as CoreActivityRowProps } from '@ds/core';
 import { ListItem } from '../ListItem/ListItem.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 

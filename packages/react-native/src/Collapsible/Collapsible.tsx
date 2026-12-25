@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { useDisclosure, type CollapsibleProps as CoreCollapsibleProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useDisclosure, type CollapsibleProps as CoreCollapsibleProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';

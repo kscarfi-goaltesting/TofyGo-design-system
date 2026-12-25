@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { comboboxSizes, searchItems, type ChoiceOption } from '@tofygo/core';
-import { Combobox, Grid, OverlayPreview, Stack } from '@tofygo/ui';
+import { comboboxSizes, searchItems, type ChoiceOption } from '@ds/core';
+import { Combobox, Grid, OverlayPreview, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const provinces: ChoiceOption[] = ['Adana', 'Ankara', 'Çanakkale', 'Diyarbakır', 'Eskişehir', 'Gaziantep', 'Iğdır', 'Isparta', 'İstanbul', 'İzmir', 'Kahramanmaraş', 'Muğla', 'Nevşehir', 'Rize', 'Sivas', 'Şanlıurfa', 'Trabzon', 'Van'].map((label) => ({ value: label, label }));

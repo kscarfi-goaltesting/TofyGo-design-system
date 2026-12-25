@@ -3,10 +3,10 @@
  * Satır, basılı tonu yazının hizasından taşırır: kutu öbür alanlarla aynı hizada kalır.
  * `contain: layout` bu taşmayı kaydırma çubuğuna çevirmez.
  */
-.tg-choices {
+.ds-choices {
   display: flex;
   flex-direction: column;
-  gap: var(--tg-choice-spacing);
+  gap: var(--ds-choice-spacing);
   min-inline-size: 0;
   margin: 0;
   padding: 0;
@@ -15,59 +15,59 @@
 }
 
 /* İki basılı tonun arasında da dokunma boşluğu kalır. */
-.tg-choices:where([data-orientation='horizontal']) {
+.ds-choices:where([data-orientation='horizontal']) {
   flex-flow: row wrap;
-  column-gap: calc(2 * var(--tg-choice-bleed) + var(--tg-choice-spacing));
+  column-gap: calc(2 * var(--ds-choice-bleed) + var(--ds-choice-spacing));
 }
 
 /* Ya hepsi yan yanadır ya hepsi alt alta: bir satırda iki, altında bir seçenek kalmaz (`internal/fit.ts`). */
-.tg-choices:where([data-fit='stack']) {
+.ds-choices:where([data-fit='stack']) {
   flex-flow: column;
 }
 
-.tg-choices:where([data-measure]) {
+.ds-choices:where([data-measure]) {
   flex-wrap: nowrap;
 }
 
-.tg-choices:where([data-measure]) .tg-choice {
+.ds-choices:where([data-measure]) .ds-choice {
   flex: none;
 }
 
-.tg-choice {
+.ds-choice {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  column-gap: var(--tg-choice-gap);
+  column-gap: var(--ds-choice-gap);
   align-content: center;
-  max-inline-size: calc(var(--tg-choice-max-width) + 2 * var(--tg-choice-bleed));
+  max-inline-size: calc(var(--ds-choice-max-width) + 2 * var(--ds-choice-bleed));
   min-block-size: var(--_height);
-  margin-inline: calc(-1 * var(--tg-choice-bleed));
-  padding: var(--tg-choice-padding-block) var(--tg-choice-bleed);
+  margin-inline: calc(-1 * var(--ds-choice-bleed));
+  padding: var(--ds-choice-padding-block) var(--ds-choice-bleed);
   border-radius: var(--_radius);
-  color: var(--tg-text-default);
+  color: var(--ds-text-default);
   font: var(--_type);
   text-align: start;
-  --_height: var(--tg-choice-height-md);
-  --_type: var(--tg-choice-type-md);
-  --_radius: var(--tg-choice-radius);
-  --_pressed: var(--tg-choice-pressed);
+  --_height: var(--ds-choice-height-md);
+  --_type: var(--ds-choice-type-md);
+  --_radius: var(--ds-choice-radius);
+  --_pressed: var(--ds-choice-pressed);
 }
 
-.tg-choice:where([data-control-at='end']) {
+.ds-choice:where([data-control-at='end']) {
   grid-template-columns: minmax(0, 1fr) auto;
 }
 
-.tg-choice:where([data-size='sm']) {
-  --_height: var(--tg-choice-height-sm);
-  --_type: var(--tg-choice-type-sm);
+.ds-choice:where([data-size='sm']) {
+  --_height: var(--ds-choice-height-sm);
+  --_type: var(--ds-choice-type-sm);
 }
 
-.tg-choice:where([data-size='lg']) {
-  --_height: var(--tg-choice-height-lg);
-  --_type: var(--tg-choice-type-lg);
+.ds-choice:where([data-size='lg']) {
+  --_height: var(--ds-choice-height-lg);
+  --_type: var(--ds-choice-type-lg);
 }
 
 /* Giriş bütün satırı kaplar: nereye dokunulsa o çalışır, ekran okuyucunun çerçevesi de satırdır. */
-.tg-choice__input {
+.ds-choice__input {
   position: absolute;
   z-index: 1;
   inset: 0;
@@ -79,96 +79,96 @@
 }
 
 /* Kutu yazının ilk satırıyla ortalanır; yazı uzayınca kutu aşağı kaymaz. */
-.tg-choice__control {
+.ds-choice__control {
   display: flex;
-  gap: var(--tg-choice-gap);
+  gap: var(--ds-choice-gap);
   align-items: center;
   block-size: 1lh;
 }
 
-.tg-choice__text {
+.ds-choice__text {
   display: grid;
-  gap: var(--tg-choice-text-gap);
-  max-inline-size: var(--tg-measure);
+  gap: var(--ds-choice-text-gap);
+  max-inline-size: var(--ds-measure);
   overflow-wrap: anywhere;
 }
 
-.tg-choice__description {
-  color: var(--tg-text-soft);
-  font: var(--tg-type-helper);
+.ds-choice__description {
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
 }
 
 @media (hover: hover) {
-  .tg-choice:where(:hover) {
-    --_box-border: var(--tg-choice-border-hover);
+  .ds-choice:where(:hover) {
+    --_box-border: var(--ds-choice-border-hover);
   }
 }
 
 /* Doğru rengi yalnızca seçilendedir: boş kutu yeşil olsaydı yanlış şık doğru görünürdü. */
-.tg-choice:where([data-status='correct']) {
-  --_box-selected: var(--tg-choice-fill-correct);
-  --_box-mark: var(--tg-choice-mark-correct);
+.ds-choice:where([data-status='correct']) {
+  --_box-selected: var(--ds-choice-fill-correct);
+  --_box-mark: var(--ds-choice-mark-correct);
 }
 
 /* Tek kutuda düzeltilecek yer kutunun kendisidir. Grupta ise tek tek kutular değil, seçimin tamamıdır: çerçeveyi grup taşır. */
-.tg-choice:where([data-status='not-yet']:not(.tg-choices *)) {
-  --_box-border: var(--tg-choice-border-not-yet);
+.ds-choice:where([data-status='not-yet']:not(.ds-choices *)) {
+  --_box-border: var(--ds-choice-border-not-yet);
 }
 
-.tg-choices:where([data-status='not-yet'])::before {
+.ds-choices:where([data-status='not-yet'])::before {
   position: absolute;
   inset-block: 0;
-  inset-inline: calc(-1 * var(--tg-choice-bleed));
-  border: var(--tg-line-width-control) solid var(--tg-choice-border-not-yet);
-  border-radius: var(--tg-choice-radius);
+  inset-inline: calc(-1 * var(--ds-choice-bleed));
+  border: var(--ds-line-width-control) solid var(--ds-choice-border-not-yet);
+  border-radius: var(--ds-choice-radius);
   content: '';
   pointer-events: none;
 }
 
 /* Boşluk tuşu girişi basılı sayar ama satırı saymaz; klavyede de aynı his olsun. */
-.tg-choice:where(:has(.tg-choice__input:active)) {
-  transform: translateY(var(--tg-offset-press));
-  transition: transform var(--tg-motion-press-in);
+.ds-choice:where(:has(.ds-choice__input:active)) {
+  transform: translateY(var(--ds-offset-press));
+  transition: transform var(--ds-motion-press-in);
 }
 
-.tg-choice:where(:has(.tg-choice__input:active))::before {
-  opacity: var(--tg-opacity-pressed);
-  transition: opacity var(--tg-motion-press-in);
+.ds-choice:where(:has(.ds-choice__input:active))::before {
+  opacity: var(--ds-opacity-pressed);
+  transition: opacity var(--ds-motion-press-in);
 }
 
-.tg-choice:where(:has(.tg-choice__input:focus-visible)) {
-  outline: var(--tg-line-width-focus) solid var(--tg-border-focus);
-  outline-offset: var(--tg-offset-focus);
+.ds-choice:where(:has(.ds-choice__input:focus-visible)) {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
 }
 
-.tg-choice:where([data-readonly]) {
+.ds-choice:where([data-readonly]) {
   cursor: default;
-  --_box-fill: var(--tg-choice-fill-read-only);
+  --_box-fill: var(--ds-choice-fill-read-only);
 }
 
 /* `:disabled`: kapalı bir Fieldset'in içindeki satır da kapalı görünür. */
-.tg-choice:where(:has(.tg-choice__input:disabled)) {
-  color: var(--tg-text-disabled);
+.ds-choice:where(:has(.ds-choice__input:disabled)) {
+  color: var(--ds-text-disabled);
   cursor: not-allowed;
-  --tg-text-soft: var(--tg-text-disabled);
-  --tg-icon-primary: var(--tg-text-disabled);
-  --_box-fill: var(--tg-choice-fill-disabled);
-  --_box-border: var(--tg-choice-border-disabled);
-  --_box-selected: var(--tg-choice-fill-disabled);
-  --_box-selected-border: var(--tg-choice-border-disabled);
-  --_box-mark: var(--tg-choice-mark-disabled);
+  --ds-text-soft: var(--ds-text-disabled);
+  --ds-icon-primary: var(--ds-text-disabled);
+  --_box-fill: var(--ds-choice-fill-disabled);
+  --_box-border: var(--ds-choice-border-disabled);
+  --_box-selected: var(--ds-choice-fill-disabled);
+  --_box-selected-border: var(--ds-choice-border-disabled);
+  --_box-mark: var(--ds-choice-mark-disabled);
 }
 
-.tg-choice:where([data-readonly], :has(.tg-choice__input:disabled)) {
+.ds-choice:where([data-readonly], :has(.ds-choice__input:disabled)) {
   transform: none;
 }
 
-.tg-choice:where([data-readonly], :has(.tg-choice__input:disabled))::before {
+.ds-choice:where([data-readonly], :has(.ds-choice__input:disabled))::before {
   display: none;
 }
 
 /* Kutunun kendisi. Satırın dışında, örneğin bir tablo hücresinde de tek başına durur. */
-.tg-choice-box {
+.ds-choice-box {
   position: relative;
   isolation: isolate;
   display: grid;
@@ -177,59 +177,59 @@
   place-items: center;
   inline-size: var(--_size);
   block-size: var(--_size);
-  border: var(--_line) solid var(--_box-border, var(--tg-choice-border-default));
+  border: var(--_line) solid var(--_box-border, var(--ds-choice-border-default));
   border-radius: var(--_radius);
-  background-color: var(--_box-fill, var(--tg-choice-fill-default));
-  color: var(--_box-mark, var(--tg-choice-mark-default));
-  --_size: var(--tg-choice-box-md);
-  --_dot: var(--tg-choice-dot-md);
-  --_scale: var(--tg-choice-mark-scale-md);
-  --_radius: var(--tg-choice-box-radius);
-  --_line: var(--tg-line-width-control);
-  --_state-fill: var(--_box-selected, var(--tg-choice-fill-selected));
+  background-color: var(--_box-fill, var(--ds-choice-fill-default));
+  color: var(--_box-mark, var(--ds-choice-mark-default));
+  --_size: var(--ds-choice-box-md);
+  --_dot: var(--ds-choice-dot-md);
+  --_scale: var(--ds-choice-mark-scale-md);
+  --_radius: var(--ds-choice-box-radius);
+  --_line: var(--ds-line-width-control);
+  --_state-fill: var(--_box-selected, var(--ds-choice-fill-selected));
   --_state-border: var(--_box-selected-border, transparent);
 }
 
-.tg-choice-box:where([data-size='sm']) {
-  --_size: var(--tg-choice-box-sm);
-  --_dot: var(--tg-choice-dot-sm);
-  --_scale: var(--tg-choice-mark-scale-sm);
+.ds-choice-box:where([data-size='sm']) {
+  --_size: var(--ds-choice-box-sm);
+  --_dot: var(--ds-choice-dot-sm);
+  --_scale: var(--ds-choice-mark-scale-sm);
 }
 
-.tg-choice-box:where([data-size='lg']) {
-  --_size: var(--tg-choice-box-lg);
-  --_dot: var(--tg-choice-dot-lg);
-  --_scale: var(--tg-choice-mark-scale-lg);
+.ds-choice-box:where([data-size='lg']) {
+  --_size: var(--ds-choice-box-lg);
+  --_dot: var(--ds-choice-dot-lg);
+  --_scale: var(--ds-choice-mark-scale-lg);
 }
 
-.tg-choice-box:where([data-kind='radio']) {
-  --_radius: var(--tg-radius-full);
+.ds-choice-box:where([data-kind='radio']) {
+  --_radius: var(--ds-radius-full);
 }
 
 /* Onay ve çizgi aynı yerdedir, hangisi gerekirse o görünür. */
-.tg-choice-box__marks {
+.ds-choice-box__marks {
   display: grid;
   transform: scale(var(--_scale));
 }
 
-.tg-choice-box__marks > * {
+.ds-choice-box__marks > * {
   grid-area: 1 / 1;
 }
 
-.tg-choice-box__dot {
+.ds-choice-box__dot {
   inline-size: var(--_dot);
   block-size: var(--_dot);
-  border-radius: var(--tg-radius-full);
+  border-radius: var(--ds-radius-full);
   background-color: currentcolor;
 }
 
 @media (forced-colors: active) {
-  .tg-choice:where(:has(.tg-choice__input:disabled)) {
+  .ds-choice:where(:has(.ds-choice__input:disabled)) {
     color: GrayText;
     --_box-border: GrayText;
   }
 
-  .tg-choice-box__dot {
+  .ds-choice-box__dot {
     forced-color-adjust: none;
     background-color: CanvasText;
   }

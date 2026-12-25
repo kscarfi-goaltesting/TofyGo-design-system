@@ -1,4 +1,4 @@
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 
 /** Bütün kontrollerin ortak boyları: 32, 40, 48, 56, 64 px. `xs` yalnızca `adult` ekranında kullanılır. */
 export const controlSizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
@@ -13,7 +13,7 @@ export const breakpointNames = ['sm', 'md', 'lg', 'xl'] as const;
 export type BreakpointName = (typeof breakpointNames)[number];
 
 /** Anlam taşıyan renkler. Renk tek başına anlam taşımaz: yanında ikon ya da kelime durur. */
-export const messageTones = ['info', 'correct', 'not-yet', 'critical'] as const;
+export const messageTones = ['info', 'correct', 'not-yet', 'danger'] as const;
 export type MessageTone = (typeof messageTones)[number];
 
 /** İçeriğin dili. Ekran okuyucu doğru sesle okur. */
@@ -125,8 +125,8 @@ export type MenuEntry =
       label: string;
       icon?: IconData | undefined;
       onPress: () => void;
-      /** `critical` silme içindir: en sonda durur, ikonu vardır. */
-      tone?: 'default' | 'critical' | undefined;
+      /** `danger` silme içindir: en sonda durur, ikonu vardır. */
+      tone?: 'default' | 'danger' | undefined;
       /** Verilirse satır açılıp kapanan bir seçim olur. */
       selected?: boolean | undefined;
       disabled?: boolean | undefined;

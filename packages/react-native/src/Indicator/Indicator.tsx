@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { clampNumber, warnOnce, type IndicatorProps as CoreIndicatorProps } from '@tofygo/core';
-import { useTofy, useTokens } from '../TofyProvider/context.ts';
+import { clampNumber, warnOnce, type IndicatorProps as CoreIndicatorProps } from '@ds/core';
+import { useApp, useTokens } from '../AppProvider/context.ts';
 import { useFitItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useTextScale } from '../internal/text-scale.ts';
@@ -9,7 +9,7 @@ export interface IndicatorProps extends CoreIndicatorProps, NativeProps {}
 
 export function Indicator({ label, children, count: given, size = 'md', visible = true, testID, style, ref }: IndicatorProps) {
   const t = useTokens();
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const count = given === undefined ? undefined : clampNumber(given, { min: 0 });
   const fitItem = useFitItem();
   const token = t.indicator;

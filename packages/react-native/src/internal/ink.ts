@@ -1,6 +1,6 @@
 import { createContext, use } from 'react';
-import type { TypeStyle } from '@tofygo/tokens/native';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { TypeStyle } from '@ds/tokens/native';
+import { useTokens } from '../AppProvider/context.ts';
 
 /** Kabın yazı rengi. Web'de bunu CSS mirası yapar: butonun, pasif kartın ve koyu yüzeyin içi kendi rengini alır. */
 export const InkContext = createContext<string | null>(null);

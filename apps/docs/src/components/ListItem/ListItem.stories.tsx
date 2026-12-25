@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { listItemSizes } from '@tofygo/core';
-import { BellIcon, FlashcardsIcon, GlobeIcon, HelpIcon, ListenIcon, MemoryGameIcon, MyJourneyIcon, PassportIcon, SpellSprintIcon, UsersIcon } from '@tofygo/icons';
-import { Card, Heading, List, ListItem, Stack } from '@tofygo/ui';
+import { listItemSizes } from '@ds/core';
+import { BellIcon, FlashcardsIcon, GlobeIcon, HelpIcon, ListenIcon, MemoryGameIcon, MyJourneyIcon, PassportIcon, SpellSprintIcon, UsersIcon } from '@ds/icons';
+import { Card, Heading, List, ListItem, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const go = () => {};

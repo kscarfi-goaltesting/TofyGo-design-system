@@ -1,4 +1,4 @@
-import { Button, Stack, Tabs } from '@tofygo/ui';
+import { Button, Stack, Tabs } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const make = (...labels: string[]) => labels.map((label) => ({ id: label, label, content: 'Istanbul and London.' }));

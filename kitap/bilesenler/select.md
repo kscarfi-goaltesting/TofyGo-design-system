@@ -1,7 +1,7 @@
 ---
 description: "Bir listeden tek seçim; liste ancak dokununca açılır, ekranda az yer kaplar."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "Select"
   - "açılır liste seçim kutusu"

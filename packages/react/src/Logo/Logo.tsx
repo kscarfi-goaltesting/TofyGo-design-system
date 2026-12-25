@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { LogoTexts, useMessages, type LogoProps as CoreLogoProps } from '@tofygo/core';
-import { loadLockup, logoShape } from '@tofygo/art';
+import { LogoTexts, useMessages, type LogoProps as CoreLogoProps } from '@ds/core';
+import { loadLockup } from '@ds/art';
+import { logoShape } from '@ds/brand';
 import { cx } from '../internal/cx.ts';
 import { SvgArt } from '../internal/SvgArt.tsx';
 import { useMergedRef } from '../internal/refs.ts';
@@ -17,7 +18,7 @@ export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, 
   useLayoutEffect(() => {
     const element = box.current;
     if (!element) return;
-    const least = Number.parseFloat(getComputedStyle(element).getPropertyValue('--tg-logo-narrow'));
+    const least = Number.parseFloat(getComputedStyle(element).getPropertyValue('--ds-logo-narrow'));
     const measure = () => setNarrow(element.offsetWidth > 0 && element.offsetWidth < least);
     measure();
     const observer = new ResizeObserver(measure);
@@ -32,7 +33,7 @@ export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, 
     <span
       ref={useMergedRef(box, ref)}
       id={id}
-      className={cx('tg-logo', className)}
+      className={cx('ds-logo', className)}
       data-kind={shape}
       data-narrow={small || undefined}
       data-mono={mono || undefined}
@@ -40,11 +41,11 @@ export function Logo({ kind: asked = 'wordmark', mono, size = 'md', decorative, 
       data-testid={testID}
       {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': messages.alt })}
     >
-      {kind !== 'wordmark' && <SvgArt name="app-icon" load={() => loadLockup('app-icon')} className="tg-logo__icon" />}
+      {kind !== 'wordmark' && <SvgArt name="app-icon" load={() => loadLockup('app-icon')} className="ds-logo__icon" />}
       {kind !== 'app-icon' && (
-        <svg className="tg-logo__word" viewBox={logoShape.viewBox} aria-hidden="true" focusable="false" fillRule="evenodd">
-          <path className="tg-logo__tofy" d={logoShape.letters.tofy} />
-          <path className="tg-logo__go" d={logoShape.letters.go} />
+        <svg className="ds-logo__word" viewBox={logoShape.viewBox} aria-hidden="true" focusable="false" fillRule={logoShape.fillRule}>
+          <path className="ds-logo__first" d={logoShape.letters.first} />
+          {logoShape.letters.second && <path className="ds-logo__second" d={logoShape.letters.second} />}
         </svg>
       )}
     </span>

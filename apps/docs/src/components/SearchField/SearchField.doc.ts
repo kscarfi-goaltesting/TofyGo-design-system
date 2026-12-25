@@ -11,10 +11,10 @@ export default {
   anatomy: {
     story: 'Filled',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Neyin arandığını söyler. Yeri belliyse `hideLabel` ile gizlenir.' },
-      { name: 'Büyüteç', selector: '.tg-search-field__lead', text: 'Alanın arama olduğunu anlatır. Uzun aramada yerine pati gelir.' },
-      { name: 'Yazı', selector: '.tg-search-field__control', text: 'Yazıldıkça `onChange` haber verir.' },
-      { name: 'Sil', selector: '.tg-field-action', text: 'Yalnızca yazı varken durur. Basınca imleç alanda kalır.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Neyin arandığını söyler. Yeri belliyse `hideLabel` ile gizlenir.' },
+      { name: 'Büyüteç', selector: '.ds-search-field__lead', text: 'Alanın arama olduğunu anlatır. Uzun aramada yerine pati gelir.' },
+      { name: 'Yazı', selector: '.ds-search-field__control', text: 'Yazıldıkça `onChange` haber verir.' },
+      { name: 'Sil', selector: '.ds-field-action', text: 'Yalnızca yazı varken durur. Basınca imleç alanda kalır.' },
     ],
   },
   rules: [

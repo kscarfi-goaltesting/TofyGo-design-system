@@ -1,6 +1,6 @@
 import type { Ref } from 'react';
-import { ChipTexts, useControllableState, useMessages, type ChipProps as CoreChipProps } from '@tofygo/core';
-import { CheckIcon, CloseIcon } from '@tofygo/icons';
+import { ChipTexts, useControllableState, useMessages, type ChipProps as CoreChipProps } from '@ds/core';
+import { CheckIcon, CloseIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
@@ -30,7 +30,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
 
   const button = { ...props, type: 'button', 'aria-pressed': selectable ? on : undefined, 'aria-disabled': disabled || undefined } as const;
   const root = {
-    className: cx('tg-chip', pressable && !split && 'tg-press', className),
+    className: cx('ds-chip', pressable && !split && 'ds-press', className),
     'data-size': size,
     'data-pressable': pressable || undefined,
     'data-selectable': selectable || undefined,
@@ -40,20 +40,20 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
     'data-disabled': disabled || undefined,
     'data-testid': testID,
   };
-  const state = selectable && <span className="tg-state tg-chip__state" data-visible={(on && !disabled) || undefined} />;
+  const state = selectable && <span className="ds-state ds-chip__state" data-visible={(on && !disabled) || undefined} />;
   const content = (
     <>
       {(icon || selectable) && (
-        <span className="tg-chip__slot">
+        <span className="ds-chip__slot">
           {icon && (
-            <span className="tg-chip__icon">
+            <span className="ds-chip__icon">
               <Icon icon={icon} tone="inherit" />
             </span>
           )}
           {selectable && <Mark icon={CheckIcon} visible={on} tone={disabled ? 'inherit' : 'primary'} />}
         </span>
       )}
-      <span className="tg-chip__label">{children}</span>
+      <span className="ds-chip__label">{children}</span>
     </>
   );
 
@@ -68,14 +68,14 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
     <span {...root} ref={ref as Ref<HTMLSpanElement>} id={id}>
       {state}
       {split ? (
-        <button {...button} ref={button.ref as Ref<HTMLButtonElement>} className="tg-chip__main tg-press" data-disabled={disabled || undefined}>
+        <button {...button} ref={button.ref as Ref<HTMLButtonElement>} className="ds-chip__main ds-press" data-disabled={disabled || undefined}>
           {content}
         </button>
       ) : (
         content
       )}
       {onRemove && (
-        <button {...remove.props} type="button" className="tg-chip__remove tg-press" aria-label={messages.remove([children].flat().join(''))} aria-disabled={disabled || undefined} data-disabled={disabled || undefined}>
+        <button {...remove.props} type="button" className="ds-chip__remove ds-press" aria-label={messages.remove([children].flat().join(''))} aria-disabled={disabled || undefined} data-disabled={disabled || undefined}>
           <Icon icon={CloseIcon} tone="inherit" />
         </button>
       )}

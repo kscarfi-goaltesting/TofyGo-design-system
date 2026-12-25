@@ -1,5 +1,5 @@
 import { userEvent } from '@testing-library/react-native';
-import type { CreateAudio } from '@tofygo/core';
+import type { CreateAudio } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { FlashCard } from './FlashCard.tsx';
 

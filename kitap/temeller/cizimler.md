@@ -1,7 +1,7 @@
 ---
 description: "Şehirler, kelimeler ve komşular. Hepsi aynı elden."
 icon: image
-tone: coral
+tone: play
 keywords:
   - "illustration"
   - "damga"

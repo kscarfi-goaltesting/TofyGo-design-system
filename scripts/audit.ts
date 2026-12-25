@@ -31,7 +31,7 @@ const base = options.base ?? `http://127.0.0.1:${options.native ? 6007 : 6006}`;
 const widths = [320, 360, 390, 600, 840, 1280, 1920];
 const { components } = await import('./lib/components.ts');
 /** Durum adları matristen gelir: `text-field--not-yet`, `checkbox--checked`. Duran ekran görüntüsünde bulunmayanlar (üstüne gelme, odak, basma) sayılmaz. */
-const states = new Set([...components.flatMap((component) => component.states).filter((state) => /^[a-z-]+$/.test(state) && !['hover', 'focus', 'pressed'].includes(state)), 'critical', 'chosen', 'selecting', 'unavailable']);
+const states = new Set([...components.flatMap((component) => component.states).filter((state) => /^[a-z-]+$/.test(state) && !['hover', 'focus', 'pressed'].includes(state)), 'danger', 'chosen', 'selecting', 'unavailable']);
 /** Bu hikâyeler dört renk modunda ve iki kitlede denetlenir: bütün görünümler, durumlar ve örnek ekranlar. */
 const everyMode = ({ id }: StoryEntry) => options['every-mode'] || id.endsWith('--overview') || id.startsWith('ekranlar-') || [...states].some((state) => `-${id.split('--')[1]}-`.includes(`-${state}-`));
 const audienceOf = (story: string) => components.find((c) => story.startsWith(`${c.id}--`))?.audience ?? [];
@@ -59,14 +59,14 @@ function inspect({ checks, joined }: { checks: string[]; joined: Joined[] }): Fo
     for (const el of all) {
       const style = getComputedStyle(el);
       if (!/hidden|clip/.test(style.overflowY + style.overflowX) || style.webkitLineClamp !== 'none' || !visible(el)) continue;
-      if (el.closest('.tg-hidden, [aria-hidden="true"], [data-clip]') || ![...el.childNodes].some((node) => node.nodeType === 3 && node.textContent!.trim())) continue;
+      if (el.closest('.ds-hidden, [aria-hidden="true"], [data-clip]') || ![...el.childNodes].some((node) => node.nodeType === 3 && node.textContent!.trim())) continue;
       if (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2) found.push({ rule: 'clipped', detail: `metin kesiliyor: ${name(el)}` });
     }
   }
   if (checks.includes('word')) {
     const range = document.createRange();
     for (const el of all) {
-      if (!visible(el) || el.closest('.tg-hidden, svg')) continue;
+      if (!visible(el) || el.closest('.ds-hidden, svg')) continue;
       const broken = [...el.childNodes].flatMap((node) =>
         node.nodeType !== 3
           ? []
@@ -83,7 +83,7 @@ function inspect({ checks, joined }: { checks: string[]; joined: Joined[] }): Fo
   }
   if (checks.includes('small-text')) {
     for (const el of all) {
-      if (!visible(el) || el.closest('.tg-hidden, svg')) continue;
+      if (!visible(el) || el.closest('.ds-hidden, svg')) continue;
       if (![...el.childNodes].some((node) => node.nodeType === 3 && node.textContent!.trim())) continue;
       const size = parseFloat(getComputedStyle(el).fontSize);
       if (size < 14.99) found.push({ rule: 'small-text', detail: `${size} px yazı: ${name(el)}` });
@@ -117,7 +117,7 @@ function inspect({ checks, joined }: { checks: string[]; joined: Joined[] }): Fo
       const mine = (x: number, y: number) => {
         if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return true;
         const hit = document.elementFromPoint(x, y);
-        return !!hit && (el.contains(hit) || hit.contains(el) && !!hit.closest('button, label, .tg-press, [role=slider], [data-target]') || !!owner?.contains(hit) || !!hit.closest('[data-target]')?.contains(el));
+        return !!hit && (el.contains(hit) || hit.contains(el) && !!hit.closest('button, label, .ds-press, [role=slider], [data-target]') || !!owner?.contains(hit) || !!hit.closest('[data-target]')?.contains(el));
       };
       // Ortadan bir yöne kaç piksel hâlâ bu hedefe ait? Alan yalnızca bir yana da uzayabilir; toplamına bakılır.
       const reach = (dx: number, dy: number) => {

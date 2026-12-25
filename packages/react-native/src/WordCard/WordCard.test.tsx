@@ -1,6 +1,6 @@
 import { act, userEvent } from '@testing-library/react-native';
-import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@tofygo/core';
-import { getTokens } from '@tofygo/tokens/native';
+import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { WordCard } from './WordCard.tsx';
 

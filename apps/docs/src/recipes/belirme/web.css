@@ -1,15 +1,15 @@
 .arrive {
-  padding: var(--tg-space-md);
-  border-radius: var(--tg-radius-card);
-  background-color: var(--tg-surface-raised);
+  padding: var(--ds-space-md);
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-surface-raised);
 
   /* Yazı hemen okunur olur, kart yerine kayar. */
   transition:
-    opacity var(--tg-motion-fade),
-    transform var(--tg-motion-appear);
+    opacity var(--ds-motion-fade),
+    transform var(--ds-motion-appear);
 
   @starting-style {
     opacity: 0;
-    transform: translateY(var(--tg-offset-enter));
+    transform: translateY(var(--ds-offset-enter));
   }
 }

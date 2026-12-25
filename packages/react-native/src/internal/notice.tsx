@@ -1,11 +1,11 @@
 import { Children, isValidElement, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { AlertTexts, commonTexts, useMessages, type MessageTone } from '@tofygo/core';
-import { CheckCircleIcon, CloseIcon, InfoIcon, NotYetIcon, WarningIcon, type IconData } from '@tofygo/icons';
-import { overrideColors, type Tokens } from '@tofygo/tokens/native';
+import { AlertTexts, commonTexts, useMessages, type MessageTone } from '@ds/core';
+import { CheckCircleIcon, CloseIcon, InfoIcon, NotYetIcon, WarningIcon, type IconData } from '@ds/icons';
+import { overrideColors, type Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { TokensContext, useTokens } from '../TofyProvider/context.ts';
+import { TokensContext, useTokens } from '../AppProvider/context.ts';
 import { restOfRow, useAtLeast } from './container.tsx';
 import { InkContext } from './ink.ts';
 import { BesideLine } from './line-box.tsx';
@@ -15,7 +15,7 @@ import { useTextScale } from './text-scale.ts';
 
 export type NoticeTone = MessageTone | 'neutral';
 
-const icons: Partial<Record<NoticeTone, IconData>> = { info: InfoIcon, correct: CheckCircleIcon, 'not-yet': NotYetIcon, critical: WarningIcon };
+const icons: Partial<Record<NoticeTone, IconData>> = { info: InfoIcon, correct: CheckCircleIcon, 'not-yet': NotYetIcon, danger: WarningIcon };
 
 /** Kutunun zemini sessiz butonun basılı tonuyla aynıdır; içindeki buton bir ton koyusuna basar. */
 const insideTokens = fromTokens((t: Tokens) => overrideColors(t, { 'fill.neutral.default': t.fill.neutral.pressed }));

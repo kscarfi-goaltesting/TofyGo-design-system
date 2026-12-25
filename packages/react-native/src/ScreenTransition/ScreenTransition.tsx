@@ -1,15 +1,16 @@
 import { useEffect, useEffectEvent, useRef } from 'react';
 import { StyleSheet, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useScreens, type ScreenTransitionProps as CoreScreenTransitionProps } from '@tofygo/core';
-import { TofyStage } from '../TofyStage/TofyStage.tsx';
-import { useEffects, useReducedMotion, useTofy, useTokens } from '../TofyProvider/context.ts';
+import { hasCharacter } from '@ds/brand';
+import { useScreens, type ScreenTransitionProps as CoreScreenTransitionProps } from '@ds/core';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
+import { useEffects, useReducedMotion, useApp, useTokens } from '../AppProvider/context.ts';
 import { useFocusWhenSeen } from '../internal/announce.ts';
 import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, fade, fadeOut, transition, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { PawPrint } from '../internal/paw.tsx';
+import { EmblemPrint } from '../internal/emblem.tsx';
 
 export interface ScreenTransitionProps extends CoreScreenTransitionProps, NativeProps {}
 
@@ -24,14 +25,14 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
   const t = useTokens();
   const token = t.screenTransition;
   const effects = useEffects();
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const reduced = useReducedMotion();
   const rowItem = useRowItem();
   const { reached, onLayout } = useContainer();
   const { now, leaving, run, playing, ...way } = useScreens({ screenKey, children, direction, kind });
   const screen = useRef<HostInstance>(null);
-  /** Dar kapta Tofy geçer. Geniş kapta şehre CityWindow girer; burada yalnızca sayfa kayar. */
-  const isWalk = playing && way.kind === 'city' && !reached.includes('md') && !reduced;
+  /** Dar kapta karakter geçer. Geniş kapta şehre CityWindow girer; burada yalnızca sayfa kayar. */
+  const isWalk = hasCharacter && playing && way.kind === 'city' && !reached.includes('md') && !reduced;
   const isPage = playing && !isWalk;
 
   const finish = () => {
@@ -52,7 +53,7 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
   useEffect(() => {
     if (run > 0) arrive();
   }, [run]);
-  // Yeni ekran geçiş bitince görünür: Tofy yürürken altında saydam bekler.
+  // Yeni ekran geçiş bitince görünür: karakter yürürken altında saydam bekler.
   useFocusWhenSeen(screen, run > 0 && !playing, t.motion.fade.duration);
 
   const page = pages[way.direction];
@@ -75,16 +76,16 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
             {steps.map((turn) => (
               <Animated.View key={turn} style={[{ opacity: 0 }, animate([step, t.motion.fade, { delay: t.delay.pair * turn * 0.8 }])]}>
                 <View style={{ transform: [{ translateY: turn % 2 ? token.steps.size * -0.6 : 0 }, { rotate: '90deg' }] }}>
-                  <PawPrint size={token.steps.size} color={token.steps.fill} />
+                  <EmblemPrint size={token.steps.size} color={token.steps.fill} />
                 </View>
               </Animated.View>
             ))}
           </View>
         )}
         {isWalk && (
-          // Yeni şehre geçiş: Tofy tek renk zeminde yürür, bitince yeni ekran altında hazırdır.
+          // Yeni şehre geçiş: karakter tek renk zeminde yürür, bitince yeni ekran altında hazırdır.
           <Animated.View aria-hidden style={[styles.walk, { zIndex: t.layer.raised, backgroundColor: token.walk }, animate([fade, t.motion.fade])]}>
-            <TofyStage key={run} motion="pass-by" size="lg" alt="" onEnd={finish} style={styles.across} />
+            <CharacterStage key={run} motion="pass-by" size="lg" alt="" onEnd={finish} style={styles.across} />
           </Animated.View>
         )}
       </ContainerScope>
@@ -98,7 +99,7 @@ const styles = StyleSheet.create({
   screen: { flexGrow: 1 },
   /** Web önizlemesinde odak çizgisi görünmesin: ekran basılacak bir yer değildir. */
   plain: { outlineWidth: 0 },
-  /** Tofy kabın bir ucundan girer, öbür ucundan çıkar. */
+  /** Karakter kabın bir ucundan girer, öbür ucundan çıkar. */
   across: { width: '100%', maxWidth: '100%', height: 'auto', aspectRatio: 1 },
   leaving: { ...StyleSheet.absoluteFill, overflow: 'hidden', pointerEvents: 'none' },
   steps: { position: 'absolute', left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', pointerEvents: 'none' },

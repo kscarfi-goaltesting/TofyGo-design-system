@@ -1,16 +1,17 @@
 import { use, useMemo } from 'react';
-import { litTones, solidTones, surfaceThemes, type SurfaceProps as CoreSurfaceProps } from '@tofygo/core';
-import { TofyContext, useTofy } from '../TofyProvider/context.ts';
+import { emblemShape } from '@ds/brand';
+import { litTones, solidTones, surfaceThemes, type SurfaceProps as CoreSurfaceProps } from '@ds/core';
+import { AppContext, useApp } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
-import { PawGlyph } from '../internal/paw.tsx';
-import { PawWindow } from '../internal/paw-window.tsx';
+import { EmblemGlyph } from '../internal/emblem.tsx';
+import { EmblemWindow } from '../internal/emblem-window.tsx';
 import { SurfaceContext } from '../internal/surface.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface SurfaceProps extends CoreSurfaceProps, WebProps<HTMLDivElement> {}
 
-export function Surface({ children, tone = 'morning', paw = 'none', city, padding = 'lg', rounded, fill, testID, className, id, ref }: SurfaceProps) {
-  const outer = useTofy();
+export function Surface({ children, tone = 'page', emblem = 'none', city, padding = 'lg', rounded, fill, testID, className, id, ref }: SurfaceProps) {
+  const outer = useApp();
   const solid = solidTones.includes(tone);
   // Aynı tondaki yüzeyin içinde kart görünmez, yalnızca açıklanamayan bir girinti bırakır: zemin, köşe, iç boşluk ve iz dıştakinindir.
   const plain = use(SurfaceContext) === tone && padding !== 'none';
@@ -21,7 +22,7 @@ export function Surface({ children, tone = 'morning', paw = 'none', city, paddin
     <div
       ref={ref}
       id={id}
-      className={cx('tg-surface', className)}
+      className={cx('ds-surface', className)}
       data-tone={tone}
       data-lit={lit || undefined}
       data-plain={plain || undefined}
@@ -30,16 +31,17 @@ export function Surface({ children, tone = 'morning', paw = 'none', city, paddin
       data-fill={fill || undefined}
       data-testid={testID}
     >
-      {paw !== 'none' && !plain && (
-        <div className="tg-surface__paw" data-corner={paw}>
-          {city ? <PawWindow city={city} /> : <PawGlyph flat />}
+      {/* Amblemi olmayan markada köşeye iz basılmaz. Şehir penceresi iş görür, her markada durur. */}
+      {emblem !== 'none' && !plain && (city !== undefined || emblemShape.own) && (
+        <div className="ds-surface__emblem" data-corner={emblem}>
+          {city ? <EmblemWindow city={city} /> : <EmblemGlyph flat />}
         </div>
       )}
-      <TofyContext value={inner}>
-        <div className="tg-surface__content tg-scope" data-solid={solid || undefined} data-theme={theme ?? (solid ? outer.theme : undefined)}>
+      <AppContext value={inner}>
+        <div className="ds-surface__content ds-scope" data-solid={solid || undefined} data-theme={theme ?? (solid ? outer.theme : undefined)}>
           <SurfaceContext value={tone}>{children}</SurfaceContext>
         </div>
-      </TofyContext>
+      </AppContext>
     </div>
   );
 }

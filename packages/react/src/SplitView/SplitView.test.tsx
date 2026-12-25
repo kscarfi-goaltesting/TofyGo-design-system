@@ -54,7 +54,7 @@ describe('SplitView', () => {
     await expect.element(getByRole('button', { name: 'Print Can' })).toBeVisible();
     await expect.element(getByRole('button', { name: 'Can', exact: true })).toHaveFocus();
     expect(getByRole('button', { name: 'Back to Reports' }).elements()).toHaveLength(0);
-    expect(container.querySelector('.tg-split-view__list')!.getBoundingClientRect().width).toBe(280);
+    expect(container.querySelector('.ds-split-view__list')!.getBoundingClientRect().width).toBe(280);
     await expectNoAxeProblems(container);
   });
 

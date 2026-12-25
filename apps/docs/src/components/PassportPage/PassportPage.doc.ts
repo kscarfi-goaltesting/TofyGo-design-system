@@ -12,11 +12,11 @@ export default {
     story: 'Default',
     args: { newStamp: 'new-york' },
     parts: [
-      { name: 'Başlık', selector: '.tg-passport-page__head', text: 'Sayfanın adı ve damga sayısı.' },
-      { name: 'Damga', selector: '.tg-stamp[data-state="stamped"]', text: 'Bitirilen şehir. Elle basılmış gibi eğik ve biraz kaymış durur.' },
-      { name: 'Ad ve tarih', selector: '.tg-passport-page__label', text: 'Şehrin adı kalın, altında damganın günü.' },
-      { name: 'Yeni damga', selector: '.tg-passport-page__ink', text: 'Az önce kazanılan damganın çevresinde ıslak mürekkep kalır.' },
-      { name: 'Boş yer', selector: '.tg-stamp[data-state="empty"]', text: 'Sıradaki şehrin yeri. Altında şehrin adı yazar.' },
+      { name: 'Başlık', selector: '.ds-passport-page__head', text: 'Sayfanın adı ve damga sayısı.' },
+      { name: 'Damga', selector: '.ds-stamp[data-state="stamped"]', text: 'Bitirilen şehir. Elle basılmış gibi eğik ve biraz kaymış durur.' },
+      { name: 'Ad ve tarih', selector: '.ds-passport-page__label', text: 'Şehrin adı kalın, altında damganın günü.' },
+      { name: 'Yeni damga', selector: '.ds-passport-page__ink', text: 'Az önce kazanılan damganın çevresinde ıslak mürekkep kalır.' },
+      { name: 'Boş yer', selector: '.ds-stamp[data-state="empty"]', text: 'Sıradaki şehrin yeri. Altında şehrin adı yazar.' },
     ],
   },
   rules: [

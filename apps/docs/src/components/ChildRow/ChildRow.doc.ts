@@ -11,10 +11,10 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'İşaret', selector: '.tg-avatar', text: 'Şehir damgası, nesne ya da adın baş harfi. Fotoğraf yoktur.' },
-      { name: 'Ad', selector: '.tg-list-item__title', text: 'Ebeveynin ya da öğretmenin yazdığı ad.' },
-      { name: 'Son iş', selector: '.tg-list-item__description', text: 'Ne yaptı ve ne zaman.' },
-      { name: 'Ok', selector: '.tg-list-item__arrow', text: 'Satır bir sayfaya gidiyorsa kendiliğinden gelir.' },
+      { name: 'İşaret', selector: '.ds-avatar', text: 'Şehir damgası, nesne ya da adın baş harfi. Fotoğraf yoktur.' },
+      { name: 'Ad', selector: '.ds-list-item__title', text: 'Ebeveynin ya da öğretmenin yazdığı ad.' },
+      { name: 'Son iş', selector: '.ds-list-item__description', text: 'Ne yaptı ve ne zaman.' },
+      { name: 'Ok', selector: '.ds-list-item__arrow', text: 'Satır bir sayfaya gidiyorsa kendiliğinden gelir.' },
     ],
   },
   rules: [

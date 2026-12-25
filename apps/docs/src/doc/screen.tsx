@@ -1,6 +1,6 @@
 import { useOf } from '@storybook/addon-docs/blocks';
-import { RetryIcon } from '@tofygo/icons';
-import { Button, SegmentedControl } from '@tofygo/react';
+import { RetryIcon } from '@ds/icons';
+import { Button, SegmentedControl } from '@ds/react';
 import { Suspense, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { CodeTabs } from './code.tsx';
 import { kebab, useScreenData } from './data.ts';

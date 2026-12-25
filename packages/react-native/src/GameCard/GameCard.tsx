@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { wordSources } from '@tofygo/art/native';
-import { GameCardTexts, longestWord, titleLetterWidth, useMessages, type GameCardProps as CoreGameCardProps } from '@tofygo/core';
-import type { Tokens } from '@tofygo/tokens/native';
+import { wordSources } from '@ds/art/native';
+import { GameCardTexts, longestWord, titleLetterWidth, useMessages, type GameCardProps as CoreGameCardProps } from '@ds/core';
+import type { Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
 import { useUpTo } from '../internal/container.tsx';
@@ -15,7 +15,7 @@ import { PressBox } from '../internal/press.tsx';
 import { fromTokens } from '../internal/styles.ts';
 import { useTextScale } from '../internal/text-scale.ts';
 import { useWholeWords } from '../internal/whole-words.ts';
-import { FaceBadge, FacePaw } from '../internal/word-face.tsx';
+import { FaceBadge, FaceEmblem } from '../internal/word-face.tsx';
 
 export interface GameCardProps extends CoreGameCardProps, NativeProps {}
 
@@ -45,7 +45,7 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
   const under = large && stage !== undefined && Math.abs(stage - side) > 1;
   const ink = t.text.default;
   // İz kendi zemininin bir ton yanıdır. Kart basılınca zemin de bu tona gelir.
-  const paw = token.paw[onPress ? color : 'waiting'];
+  const emblem = token.emblem[onPress ? color : 'waiting'];
   const art: ReactNode = word ? <Image source={wordSources[word]} style={{ width: side, height: side }} resizeMode="contain" accessible={false} /> : icon && <Icon icon={icon} size="lg" tone="inherit" />;
   const box = [
     upTo,
@@ -65,9 +65,9 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
     <Lit on={lit}>
       {/* Çizimin yeri: iz de buradadır, yazı buraya hiç girmez. Küçük kartta yazının üstü, geniş kartta sağıdır. */}
       <View style={large ? [styles.beside, { flexBasis: side }] : styles.above} onLayout={large ? ({ nativeEvent: { layout } }) => setStage(layout.width) : undefined}>
-        <FacePaw
+        <FaceEmblem
           corner={large ? 'bottom' : 'top'}
-          color={paw}
+          color={emblem}
           radius={token.radius}
           style={[
             { top: -padding, bottom: large && !under ? -padding : 0, end: -padding },
@@ -97,7 +97,7 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
       </View>
     );
   return (
-    <PressBox ref={ref} testID={testID} onPress={onPress} pressedFill={paw} radius={token.radius} style={box}>
+    <PressBox ref={ref} testID={testID} onPress={onPress} pressedFill={emblem} radius={token.radius} style={box}>
       {inside}
     </PressBox>
   );

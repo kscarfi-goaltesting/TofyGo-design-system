@@ -1,7 +1,7 @@
 ---
 description: "İki ile beş seçenekten birini seçtiren, bütün seçenekleri yan yana gösteren tek satır."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "SegmentedControl"
   - "parçalı seçim görünüm değiştirme"

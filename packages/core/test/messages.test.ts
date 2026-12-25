@@ -1,14 +1,29 @@
+import * as defaultOwn from '@ds/brand/messages';
 import { describe, expect, it } from 'vitest';
 import matrix from '../../../docs/bilesen-matrisi.json';
+import { brandIds, readBrand } from '../../brand/build/read.ts';
+import { runtimeFiles } from '../../brand/build/runtime.ts';
 import { feedbackKinds, feedbackWords } from '../src/components/FeedbackBar.ts';
 import { messageTones } from '../src/components/shared.ts';
 import { speakPhases } from '../src/components/SpeakButton.ts';
-import { localeTag, pawSkills, type Locale, type PawSkill } from '../src/logic/index.ts';
+import { localeTag, skillNames, type Locale, type Skill } from '../src/logic/index.ts';
+import { english } from '../src/messages/en.ts';
 import * as messageExports from '../src/messages/index.ts';
-import { commonTexts, defaultLocale, enMessages, nestLocale, textsFor, ToastTexts, trMessages, type Messages } from '../src/messages/index.ts';
-import { tofyMotionNames } from '../src/names/index.ts';
+import { brandTexts, commonTexts, defaultLocale, enMessages, nestLocale, textsFor, ToastTexts, trMessages, type Messages, type Texts } from '../src/messages/index.ts';
+import { turkish } from '../src/messages/tr.ts';
+import { characterMotionNames } from '../src/names/index.ts';
 
-const builtInMessages: Readonly<Record<Locale, Messages>> = { en: enMessages, tr: trMessages };
+const groups = Object.keys(english) as (keyof Messages)[];
+
+/** Markanın uygulamada görünen metinleri. Ortak metin her marka için kopyalanır: `brandTexts` sonucu o nesneye bağlı saklar. */
+async function textsOfBrand(id: string) {
+  const brand = readBrand(id);
+  const own = (await import(`data:text/javascript,${encodeURIComponent(String(runtimeFiles(brand).get('messages.js')))}`)) as Record<string, Texts['own']>;
+  const all = (locale: Locale) =>
+    Object.fromEntries(groups.map((group) => [group, brandTexts({ group, en: { ...english[group] }, tr: { ...turkish[group] }, own: own[group] } as Texts, locale)])) as Messages;
+  return { id, brand, own, messages: { en: all('en'), tr: all('tr') } satisfies Record<Locale, Messages> };
+}
+const brands = await Promise.all(brandIds().map(textsOfBrand));
 
 type FunctionKeys<Group> = { [Key in keyof Group]: Group[Key] extends string ? never : Key }[keyof Group];
 /** Değişkenli her metin için denenecek değerler. Yeni metin eklenip buraya yazılmazsa derlenmez. */
@@ -21,7 +36,7 @@ type Samples = {
 const counts: [number][] = [[1], [2], [1200]];
 /** En kısa ve en uzun şehir adı. */
 const city: [string][] = [['Cairo'], ['Rio de Janeiro']];
-const everyPaw = Array.from({ length: 16 }, (_, bits) => pawSkills.filter((_skill, index) => bits & (1 << index)));
+const everyEmblem = Array.from({ length: 16 }, (_, bits) => skillNames.filter((_skill, index) => bits & (1 << index)));
 
 const samples: Samples = {
   common: { position: [[2, 5]] },
@@ -68,7 +83,7 @@ const samples: Samples = {
   LetterTile: { letter: [['q']], position: [[2, 5]] },
   SpellRow: { takeBackLetter: [['q']], time: [['1:05']] },
   HiddenObject: { find: [['umbrella']], found: [['umbrella']], hint: [['umbrella']], remaining: [[1], [3]] },
-  PawProgress: { summary: everyPaw.flatMap((done): [PawSkill[], string?][] => [[done], [done, 'Rio de Janeiro']]) },
+  SkillProgress: { summary: everyEmblem.flatMap((done): [Skill[], string?][] => [[done], [done, 'Rio de Janeiro']]) },
   TaskStars: { stars: [[1], [4]] },
   Stamp: { stamped: city, empty: city, pressed: city },
   PassportPage: { count: counts },
@@ -87,8 +102,8 @@ interface Line {
 }
 
 /** Bir dilin bütün metinleri; değişkenli olanlar örnek değerlerle yazılır. */
-function linesOf(locale: Locale): Line[] {
-  return Object.entries(builtInMessages[locale]).flatMap(([group, texts]) =>
+function linesOf(messages: Messages, locale: Locale): Line[] {
+  return Object.entries(messages).flatMap(([group, texts]) =>
     Object.entries(texts as Record<string, unknown>).flatMap(([key, text]): Line[] => {
       const id = `${locale}.${group}.${key}`;
       if (typeof text === 'string') return [{ id, group, text, values: [] }];
@@ -99,40 +114,45 @@ function linesOf(locale: Locale): Line[] {
   );
 }
 
-const lines = [...linesOf('en'), ...linesOf('tr')];
 /** Yalnızca yetişkinin gördüğü bileşenler. Kalanların hepsine çocuk sınırı uygulanır. */
 const adultOnly = new Set(matrix.components.filter((item) => !item.audience.includes('child')).map((item) => item.name));
 const sentences = (text: string) => text.split(/(?<=[.!?…])\s+/);
 const words = (text: string) => text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
-const failing = (test: (line: Line) => boolean) => lines.filter(test).map((line) => `${line.id}: ${line.text}`);
 
-describe('iki dil', () => {
-  it('aynı anahtarları aynı türde taşır', () => {
-    const shape = (messages: Messages) => Object.entries(messages).flatMap(([group, texts]) => Object.entries(texts).map(([key, text]) => `${group}.${key}:${typeof text}`));
-    expect(shape(trMessages).sort()).toEqual(shape(enMessages).sort());
+describe.each(brands)('$id: iki dil', ({ messages }) => {
+  const en = linesOf(messages.en, 'en');
+  const tr = linesOf(messages.tr, 'tr');
+
+  it('aynı anahtarları aynı türde taşır, marka yenisini eklemez', () => {
+    const shape = (texts: Messages) => Object.entries(texts).flatMap(([group, words]) => Object.entries(words).map(([key, text]) => `${group}.${key}:${typeof text}`)).sort();
+    expect(shape(messages.en)).toEqual(shape(english));
+    expect(shape(messages.tr)).toEqual(shape(english));
   });
 
   it('Türkçede İngilizce söz kalmaz', () => {
     // Ad, işaret ya da yalnızca verilen değerlerden kurulan metinler.
-    const shared = new Set(['Logo.alt', 'Pagination.short', 'ProgressBar.short', 'Carousel.short', 'LessonProgress.short', 'AudioPlayer.rate', 'MemoryTile.flipped']);
-    const english = new Map(linesOf('en').map((line) => [`${line.id.slice(3)}|${JSON.stringify(line.values)}`, line.text]));
-    const same = linesOf('tr').filter((line) => !shared.has(line.id.slice(3)) && english.get(`${line.id.slice(3)}|${JSON.stringify(line.values)}`) === line.text);
+    const alike = new Set(['Logo.alt', 'Pagination.short', 'ProgressBar.short', 'Carousel.short', 'LessonProgress.short', 'AudioPlayer.rate', 'MemoryTile.flipped']);
+    const words = new Map(en.map((line) => [`${line.id.slice(3)}|${JSON.stringify(line.values)}`, line.text]));
+    const same = tr.filter((line) => !alike.has(line.id.slice(3)) && words.get(`${line.id.slice(3)}|${JSON.stringify(line.values)}`) === line.text);
     expect(same.map((line) => line.id)).toEqual([]);
   });
 
   it('Türkçede değişen ada ek getirilmez', () => {
-    const suffixed = linesOf('tr').filter((line) => line.values.some((value) => typeof value === 'string' && /\p{L}$/u.test(value) && new RegExp(`(?<!\\p{L})${value}['’\\p{L}]`, 'u').test(line.text)));
+    const suffixed = tr.filter((line) => line.values.some((value) => typeof value === 'string' && /\p{L}$/u.test(value) && new RegExp(`(?<!\\p{L})${value}['’\\p{L}]`, 'u').test(line.text)));
     expect(suffixed.map((line) => line.text)).toEqual([]);
-  });
-
-  it('öbek adları bileşen adlarıdır', () => {
-    const extra = ['common', 'Logo', 'NumberPad', 'TaskStars'];
-    const known = new Set([...matrix.components.map((item) => item.name), ...extra]);
-    expect(Object.keys(enMessages).filter((group) => !known.has(group))).toEqual([]);
   });
 });
 
-describe('metin kuralları', () => {
+it('öbek adları bileşen adlarıdır', () => {
+  const extra = ['common', 'Logo', 'NumberPad', 'TaskStars'];
+  const known = new Set([...matrix.components.map((item) => item.name), ...extra]);
+  expect(groups.filter((group) => !known.has(group))).toEqual([]);
+});
+
+describe.each(brands)('$id: metin kuralları', ({ brand, messages }) => {
+  const lines = [...linesOf(messages.en, 'en'), ...linesOf(messages.tr, 'tr')];
+  const failing = (test: (line: Line) => boolean) => lines.filter(test).map((line) => `${line.id}: ${line.text}`);
+
   it('hiçbir metin boş değildir', () => {
     expect(failing((line) => line.text.trim() === '' || line.text !== line.text.trim() || /\s{2}|undefined|NaN/.test(line.text))).toEqual([]);
   });
@@ -149,16 +169,28 @@ describe('metin kuralları', () => {
     const banned = [
       ...['wrong', 'incorrect', 'mistake', 'lost', 'lose', 'fail', 'failed', 'failure', 'hurry', 'last chance', 'miss you', 'misses you', 'are you sure', 'try harder'],
       ...['genius', 'perfect', 'champion', 'best', 'guarantee', 'beat', 'nothing here', 'no data', 'incomplete', 'missing', 'one more', 'error', 'invalid', 'locked'],
-      ...['streak', 'lives', 'hearts', 'score', 'rank', 'free', 'toefl'],
+      ...['streak', 'lives', 'hearts', 'score', 'rank', 'free'],
       ...['yanlış', 'hata', 'hatalı', 'kaybettin', 'kaybettiniz', 'başarısız', 'geçersiz', 'acele', 'eksik', 'emin misin', 'bir tane daha', 'son şans', 'kilitli'],
       ...['mükemmel', 'dahi', 'dahisin', 'şampiyon', 'en iyi', 'garanti', 'üzgünüz', 'maalesef', 'seri', 'sıralaman', 'puan'],
+      // Yalnızca bu markada çocuğa söylenmeyen sözler
+      ...Object.keys(brand.language.child ?? {}),
     ];
     const pattern = new RegExp(`(?<![\\p{L}])(?:${banned.join('|')})(?![\\p{L}])|#1`, 'iu');
     expect(failing((line) => pattern.test(line.text))).toEqual([]);
   });
 
-  it('yalnızca TofyGo ve Tofy diye yazılır', () => {
-    expect(failing((line) => (line.text.match(/tofy\s?go|tofy/giu) ?? []).some((name) => name !== 'TofyGo' && name !== 'Tofy'))).toEqual([]);
+  it('markanın ve karakterinin adı hep aynı biçimde yazılır', () => {
+    const names = [brand.json.name, brand.character?.name ?? ''].filter(Boolean).sort((a, b) => b.length - a.length);
+    // Bitişik adın ayrı yazılışı da yakalanır: "AbCd" için "ab cd".
+    const spelled = new RegExp(`(?<!\\p{L})(?:${names.map((name) => name.replace(/\s+|(?<=\p{Ll})(?=\p{Lu})/gu, '\\s?')).join('|')})`, 'giu');
+    expect(failing((line) => (line.text.match(spelled) ?? []).some((name) => !names.includes(name)))).toEqual([]);
+    const { wrong } = brand.language.spelling ?? {};
+    if (wrong) expect(failing((line) => new RegExp(wrong).test(line.text))).toEqual([]);
+  });
+
+  it('ekranda "karakter" denmez: maskotun adı yazılır, maskotu olmayan marka ondan söz etmez', () => {
+    // Duruş cümleleri aşağıda denetlenir. "12 karakter kaldı" harf sayar.
+    expect(failing((line) => line.group !== 'CharacterStage' && /\bthe character\b|(?<!\d )\bkarakter/i.test(line.text))).toEqual([]);
   });
 
   it('kesme ve tırnak tipografiktir, emoji yoktur', () => {
@@ -170,24 +202,33 @@ describe('metin kuralları', () => {
   });
 });
 
-describe('duruma bağlı metinler', () => {
-  it.each(Object.entries(builtInMessages))('%s: her durumun bir sözü vardır', (_locale, messages) => {
+describe.each(brands)('$id: duruma bağlı metinler', ({ brand, own, messages }) => {
+  it.each(['en', 'tr'] as const)('%s: her durumun bir sözü vardır', (locale) => {
+    const { FeedbackBar, SpeakButton, Alert, SkillProgress } = messages[locale];
     for (const kind of feedbackKinds) {
-      expect(messages.FeedbackBar[kind]).toBeTruthy();
-      expect(messages.FeedbackBar[`${kind}-action` as const]).toBeTruthy();
+      expect(FeedbackBar[kind]).toBeTruthy();
+      expect(FeedbackBar[`${kind}-action` as const]).toBeTruthy();
     }
-    for (const phase of speakPhases) expect(messages.SpeakButton[phase]).toBeTruthy();
-    for (const tone of messageTones) expect(messages.Alert[tone]).toBeTruthy();
-    for (const motion of tofyMotionNames) expect(messages.TofyStage[motion]).toContain('Tofy');
-    for (const skill of pawSkills) expect(messages.PawProgress[skill]).toBeTruthy();
+    for (const phase of speakPhases) expect(SpeakButton[phase]).toBeTruthy();
+    for (const tone of messageTones) expect(Alert[tone]).toBeTruthy();
+    for (const skill of skillNames) expect(SkillProgress[skill]).toBeTruthy();
   });
 
-  it('cevap anının sözleri markanındır', () => {
-    expect(enMessages.FeedbackBar).toMatchObject({ correct: 'Yes! That’s the one.', 'not-yet': 'Not yet. Listen once more.', hint: 'Let’s look at it together.' });
+  it.each(['en', 'tr'] as const)('%s: karakterin her hareketi ve pozu onun adıyla anlatılır, karakteri olmayan marka duruş cümlesi yazmaz', (locale) => {
+    const { character } = brand;
+    const stage: Record<string, string> = messages[locale].CharacterStage;
+    if (character) for (const name of [...characterMotionNames, ...Object.keys(character.poses)]) expect(stage[name], name).toContain(character.name);
+    else expect(own.CharacterStage).toBeUndefined();
+  });
+});
+
+describe('ortak metin', () => {
+  it('cevap anının sözleri değişmez', () => {
+    expect(english.FeedbackBar).toMatchObject({ correct: 'Yes! That’s the one.', 'not-yet': 'Not yet. Listen once more.', hint: 'Let’s look at it together.' });
   });
 
   it('çubuk sesi olmayan soruda dinletmez, yazdığı ipucunu ikinci kez önermez', () => {
-    const say = (words: Parameters<typeof feedbackWords>[1]) => Object.values(feedbackWords(enMessages.FeedbackBar, words));
+    const say = (words: Parameters<typeof feedbackWords>[1]) => Object.values(feedbackWords(english.FeedbackBar, words));
     expect(say({ kind: 'not-yet' })).toEqual(['Not yet. Listen once more.', 'Listen']);
     expect(say({ kind: 'not-yet', hasAudio: false })).toEqual(['Not yet. Look once more.', 'Try again']);
     expect(say({ kind: 'hint' })).toEqual(['Let’s look at it together.', 'Show a hint']);
@@ -196,20 +237,20 @@ describe('duruma bağlı metinler', () => {
     expect(say({ kind: 'hint', message: 'It says woof.', title: 'Look here.', actionLabel: 'OK' })).toEqual(['Look here.', 'OK']);
   });
 
-  it('pati dört beceriyi tek cümlede okur', () => {
-    const { summary } = enMessages.PawProgress;
+  it('amblem dört beceriyi tek cümlede okur', () => {
+    const { summary } = english.SkillProgress;
     expect(summary(['reading', 'listening'])).toBe('Reading and listening done, speaking and writing next.');
     expect(summary([])).toBe('Reading, listening, speaking and writing next.');
-    expect(summary([...pawSkills], 'London')).toBe('London. Reading, listening, speaking and writing done.');
-    expect(trMessages.PawProgress.summary(['listening'], 'Londra')).toBe('Londra. Dinleme tamam, sırada okuma, konuşma ve yazma.');
-    expect(trMessages.PawProgress.summary([])).toBe('Sırada okuma, dinleme, konuşma ve yazma.');
+    expect(summary([...skillNames], 'London')).toBe('London. Reading, listening, speaking and writing done.');
+    expect(turkish.SkillProgress.summary(['listening'], 'Londra')).toBe('Londra. Dinleme tamam, sırada okuma, konuşma ve yazma.');
+    expect(turkish.SkillProgress.summary([])).toBe('Sırada okuma, dinleme, konuşma ve yazma.');
   });
 
   it('gelinmeyen gün sayılmaz, tekil ve çoğul doğrudur', () => {
-    expect([0, 1, 23].map(enMessages.VisitedDays.total)).toEqual(['Ready for day one.', '1 day on the road', '23 days on the road']);
-    expect([0, 1, 23].map(trMessages.VisitedDays.total)).toEqual(['İlk güne hazırız.', 'Yolda 1 gün', 'Yolda 23 gün']);
-    expect(enMessages.InkCounter.gained(10, 1200)).toBe('10 more ink drops. 1,200 in all.');
-    expect(trMessages.InkCounter.gained(10, 1200)).toBe('10 damla daha. Toplam 1.200.');
+    expect([0, 1, 23].map(english.VisitedDays.total)).toEqual(['Ready for day one.', '1 day on the road', '23 days on the road']);
+    expect([0, 1, 23].map(turkish.VisitedDays.total)).toEqual(['İlk güne hazırız.', 'Yolda 1 gün', 'Yolda 23 gün']);
+    expect(english.InkCounter.gained(10, 1200)).toBe('10 more ink drops. 1,200 in all.');
+    expect(turkish.InkCounter.gained(10, 1200)).toBe('10 damla daha. Toplam 1.200.');
   });
 });
 
@@ -222,7 +263,7 @@ describe('sağlayıcı', () => {
   it('Türkçe ekranın içindeki İngilizce bölüme Türkçe söz karışmaz', () => {
     const page = nestLocale(defaultLocale, 'tr', { common: { close: 'Bitti' } });
     expect(page).toMatchObject({ locale: 'tr', tag: localeTag.tr });
-    expect(textsFor(commonTexts, page)).toMatchObject({ close: 'Bitti', back: 'Geri' });
+    expect(textsFor(commonTexts, page)).toEqual({ ...trMessages.common, close: 'Bitti' });
     const child = nestLocale(page, 'en');
     expect(textsFor(commonTexts, child)).toBe(enMessages.common);
     expect(textsFor(commonTexts, nestLocale(child, 'tr'))).toBe(trMessages.common);
@@ -231,15 +272,16 @@ describe('sağlayıcı', () => {
   it('aynı dilde en yakın değişiklik kazanır, dıştaki kalanlar sürer', () => {
     const outer = nestLocale(defaultLocale, 'en', { common: { close: 'Done', back: 'Go back' } });
     const inner = nestLocale(outer, undefined, { common: { close: 'Bye' } });
-    expect(textsFor(commonTexts, inner)).toMatchObject({ close: 'Bye', back: 'Go back', next: 'Next' });
+    expect(textsFor(commonTexts, inner)).toEqual({ ...enMessages.common, close: 'Bye', back: 'Go back' });
     expect(nestLocale(outer)).toBe(outer);
   });
 
   it('boş bırakılan anahtar hazır metni silmez, hazır metin değişmez', () => {
+    const before = { ...enMessages.common };
     const page = nestLocale(defaultLocale, 'en', { common: { close: undefined, next: 'Go on' }, Toast: undefined });
-    expect(textsFor(commonTexts, page)).toMatchObject({ close: 'Close', next: 'Go on' });
+    expect(textsFor(commonTexts, page)).toEqual({ ...before, next: 'Go on' });
     expect(textsFor(ToastTexts, page)).toBe(enMessages.Toast);
-    expect(enMessages.common.next).toBe('Next');
+    expect(enMessages.common).toEqual(before);
   });
 
   it('değişiklik aynı kaldıkça metin de aynı nesnedir', () => {
@@ -248,9 +290,12 @@ describe('sağlayıcı', () => {
     expect(textsFor(commonTexts, nestLocale(page, 'tr'))).toBe(textsFor(commonTexts, page));
   });
 
-  it('her öbek kendi adıyla ayrıca dışa verilir', () => {
-    for (const group of Object.keys(enMessages) as (keyof Messages)[]) {
-      expect((messageExports as Record<string, unknown>)[`${group}Texts`], group).toEqual({ group, en: enMessages[group], tr: trMessages[group] });
+  it('her öbek kendi adıyla ayrıca dışa verilir; ortak metni ve markanın sözünü taşır, bileşen ikisinin birleşimini okur', () => {
+    for (const group of groups) {
+      const texts = (messageExports as unknown as Record<string, Texts>)[`${group}Texts`]!;
+      expect(texts, group).toStrictEqual({ group, en: english[group], tr: turkish[group], own: defaultOwn[group] });
+      expect(textsFor(texts, defaultLocale), group).toBe(enMessages[group]);
+      expect(textsFor(texts, nestLocale(defaultLocale, 'tr')), group).toBe(trMessages[group]);
     }
   });
 });

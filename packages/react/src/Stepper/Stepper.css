@@ -2,47 +2,47 @@
  * Daireler üstte bir sırada, adları altta. Dar kapta yalnızca bulunulan adımın adı yazar; öbürlerini ekran okuyucu okur.
  * Satırlar kutu çizmez (`display: contents`): daire ile ad aynı sütunda durur.
  */
-.tg-stepper {
+.ds-stepper {
   display: grid;
   grid-template-columns: repeat(var(--_lines), minmax(0, 1fr)) auto;
-  row-gap: var(--tg-stepper-gap);
+  row-gap: var(--ds-stepper-gap);
   margin: 0;
   padding: 0;
   list-style: none;
-  --_circle: var(--tg-stepper-circle-md);
-  --_number: var(--tg-stepper-number-md);
-  --_label: var(--tg-stepper-label-md);
+  --_circle: var(--ds-stepper-circle-md);
+  --_number: var(--ds-stepper-number-md);
+  --_label: var(--ds-stepper-label-md);
 }
 
-.tg-stepper:where([data-size='lg']) {
-  --_circle: var(--tg-stepper-circle-lg);
-  --_number: var(--tg-stepper-number-lg);
-  --_label: var(--tg-stepper-label-lg);
+.ds-stepper:where([data-size='lg']) {
+  --_circle: var(--ds-stepper-circle-lg);
+  --_number: var(--ds-stepper-number-lg);
+  --_label: var(--ds-stepper-label-lg);
 }
 
-.tg-stepper__step {
+.ds-stepper__step {
   display: contents;
-  --_fill: var(--tg-stepper-fill-ahead);
-  --_border: var(--tg-stepper-border-ahead);
-  --_ink: var(--tg-stepper-ink-ahead);
-  --_line: var(--tg-line-width-control);
+  --_fill: var(--ds-stepper-fill-ahead);
+  --_border: var(--ds-stepper-border-ahead);
+  --_ink: var(--ds-stepper-ink-ahead);
+  --_line: var(--ds-line-width-control);
 }
 
-.tg-stepper__step:where([data-state='current']) {
-  --_fill: var(--tg-stepper-fill-current);
-  --_border: var(--tg-stepper-border-current);
-  --_ink: var(--tg-stepper-ink-current);
-  --_line: var(--tg-line-width-selected);
+.ds-stepper__step:where([data-state='current']) {
+  --_fill: var(--ds-stepper-fill-current);
+  --_border: var(--ds-stepper-border-current);
+  --_ink: var(--ds-stepper-ink-current);
+  --_line: var(--ds-line-width-selected);
 }
 
-.tg-stepper__rail {
+.ds-stepper__rail {
   display: flex;
   grid-row: 1;
   grid-column: var(--_at);
   align-items: center;
 }
 
-.tg-stepper__circle {
+.ds-stepper__circle {
   position: relative;
   isolation: isolate;
   display: grid;
@@ -56,59 +56,59 @@
   color: var(--_ink);
   font: var(--_number);
   font-variant-numeric: tabular-nums;
-  --_radius: var(--tg-radius-full);
-  --_state-fill: var(--tg-stepper-fill-done);
-  --_state-border: var(--tg-stepper-fill-done);
+  --_radius: var(--ds-radius-full);
+  --_state-fill: var(--ds-stepper-fill-done);
+  --_state-border: var(--ds-stepper-fill-done);
 }
 
-.tg-stepper__circle > * {
+.ds-stepper__circle > * {
   grid-area: 1 / 1;
 }
 
 /* Biten adımda sayının üstünü dolgu örter. */
-.tg-stepper__done {
+.ds-stepper__done {
   z-index: 0;
 }
 
-.tg-stepper__mark {
+.ds-stepper__mark {
   z-index: 1;
-  color: var(--tg-stepper-mark);
+  color: var(--ds-stepper-mark);
 }
 
-.tg-stepper__line {
+.ds-stepper__line {
   flex: 1 1 0%;
-  block-size: var(--tg-stepper-line);
-  margin-inline: var(--tg-stepper-gap);
+  block-size: var(--ds-stepper-line);
+  margin-inline: var(--ds-stepper-gap);
   overflow: hidden;
-  border-radius: var(--tg-radius-full);
-  background-color: var(--tg-stepper-line-color-empty);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-stepper-line-color-empty);
 }
 
-.tg-stepper__fill {
+.ds-stepper__fill {
   display: block;
   block-size: 100%;
   border-radius: inherit;
-  background-color: var(--tg-stepper-line-color-full);
+  background-color: var(--ds-stepper-line-color-full);
   transform: translateX(-100%);
-  transition: transform var(--tg-motion-progress);
+  transition: transform var(--ds-motion-progress);
 }
 
-.tg-stepper__fill:where([data-visible]) {
+.ds-stepper__fill:where([data-visible]) {
   transform: none;
 }
 
-.tg-stepper__text {
+.ds-stepper__text {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-row: 2;
   grid-column: 1 / -1;
-  gap: var(--tg-stepper-text-gap);
+  gap: var(--ds-stepper-text-gap);
   align-content: start;
   min-inline-size: 0;
   overflow-wrap: break-word;
 }
 
-.tg-stepper__step:where(:not([data-shown])) .tg-stepper__text {
+.ds-stepper__step:where(:not([data-shown])) .ds-stepper__text {
   position: absolute;
   inline-size: 1px; /* token-dışı: gizli yazı */
   block-size: 1px; /* token-dışı: gizli yazı */
@@ -116,38 +116,38 @@
   clip-path: inset(50%);
 }
 
-.tg-stepper__position {
-  color: var(--tg-stepper-text-description);
-  font: var(--tg-stepper-position);
+.ds-stepper__position {
+  color: var(--ds-stepper-text-description);
+  font: var(--ds-stepper-position);
 }
 
-.tg-stepper__label {
-  color: var(--tg-stepper-text-label);
+.ds-stepper__label {
+  color: var(--ds-stepper-text-label);
   font: var(--_label);
 }
 
-.tg-stepper__description {
-  color: var(--tg-stepper-text-description);
-  font: var(--tg-stepper-description);
+.ds-stepper__description {
+  color: var(--ds-stepper-text-description);
+  font: var(--ds-stepper-description);
 }
 
-@container (min-width: tg(breakpoint.md)) {
-  .tg-stepper {
+@container (min-width: token(breakpoint.md)) {
+  .ds-stepper {
     grid-template-columns: repeat(var(--_count), minmax(0, 1fr));
   }
 
-  .tg-stepper__text,
-  .tg-stepper__step:where(:not([data-shown])) .tg-stepper__text {
+  .ds-stepper__text,
+  .ds-stepper__step:where(:not([data-shown])) .ds-stepper__text {
     position: static;
     grid-column: var(--_at);
     inline-size: auto;
     block-size: auto;
-    padding-inline-end: var(--tg-space-sm);
+    padding-inline-end: var(--ds-space-sm);
     overflow: visible;
     clip-path: none;
   }
 
-  .tg-stepper__position {
+  .ds-stepper__position {
     position: absolute;
     inline-size: 1px; /* token-dışı: gizli yazı */
     block-size: 1px; /* token-dışı: gizli yazı */
@@ -155,28 +155,28 @@
     clip-path: inset(50%);
   }
 
-  .tg-stepper__step:where([data-state='ahead']) .tg-stepper__label {
-    color: var(--tg-stepper-text-ahead);
+  .ds-stepper__step:where([data-state='ahead']) .ds-stepper__label {
+    color: var(--ds-stepper-text-ahead);
   }
 }
 
 @media (forced-colors: active) {
-  .tg-stepper__line {
+  .ds-stepper__line {
     background-color: GrayText;
   }
 
-  .tg-stepper__fill {
+  .ds-stepper__fill {
     forced-color-adjust: none;
     background-color: Highlight;
   }
 
-  .tg-stepper__done:where([data-visible]) {
+  .ds-stepper__done:where([data-visible]) {
     forced-color-adjust: none;
     border-color: Highlight;
     background-color: Highlight;
   }
 
-  .tg-stepper__mark {
+  .ds-stepper__mark {
     forced-color-adjust: none;
     color: HighlightText;
   }

@@ -1,7 +1,7 @@
 import { forbiddenMotion, unknownKeyframe } from '../motion.js';
 import { inCounterExample, leaves, meta, nameOf, numberOf, textOf } from './shared.js';
 
-const inReanimated = 'Use react-native-reanimated, which runs on the UI thread: animate([rise(t.offset.enter), t.motion.open]) or transition(t.motion.state, "opacity") from @tofygo/react-native.';
+const inReanimated = 'Use react-native-reanimated, which runs on the UI thread: animate([rise(t.offset.enter), t.motion.open]) or transition(t.motion.state, "opacity") from @ds/react-native.';
 
 /** @type {import('eslint').Rule.RuleModule} */
 export default {
@@ -51,12 +51,12 @@ export default {
           const body = first.body.type === 'BlockStatement' ? first.body.body.find((/** @type {any} */ line) => line.type === 'ReturnStatement')?.argument : first.body;
           keyframes(body, false);
         }
-        if (/^(?:window\.)?setInterval$/.test(callee) && numberOf(second) !== null && /** @type {number} */ (numberOf(second)) < 100) say(node, `A timer this fast moves things from the JavaScript thread. On web use a CSS transition with var(--tg-motion-…). In React Native: ${inReanimated}`);
+        if (/^(?:window\.)?setInterval$/.test(callee) && numberOf(second) !== null && /** @type {number} */ (numberOf(second)) < 100) say(node, `A timer this fast moves things from the JavaScript thread. On web use a CSS transition with var(--ds-motion-…). In React Native: ${inReanimated}`);
         // Kendini yeniden çağıran kare döngüsü.
         if (/^(?:window\.)?requestAnimationFrame$/.test(callee) && first?.type === 'Identifier') {
           for (let parent = node.parent; parent; parent = parent.parent) {
             const own = parent.type === 'FunctionDeclaration' ? nameOf(parent.id) : /Function/.test(parent.type) && parent.parent.type === 'VariableDeclarator' ? nameOf(parent.parent.id) : '';
-            if (own === first.name) return say(node, `This loop moves things frame by frame from JavaScript. On web use a CSS transition or keyframes with var(--tg-motion-…). In React Native: ${inReanimated}`);
+            if (own === first.name) return say(node, `This loop moves things frame by frame from JavaScript. On web use a CSS transition or keyframes with var(--ds-motion-…). In React Native: ${inReanimated}`);
           }
         }
       },

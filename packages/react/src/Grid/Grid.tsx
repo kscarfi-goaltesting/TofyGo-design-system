@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { realLimit, type GridProps as CoreGridProps } from '@tofygo/core';
+import { realLimit, type GridProps as CoreGridProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
@@ -15,7 +15,7 @@ export function Grid({ children, itemWidth = 'md', maxColumns, gap = 'sm', as: T
     <Tag
       ref={ref as never}
       id={id}
-      className={cx('tg-grid', className)}
+      className={cx('ds-grid', className)}
       style={most ? ({ '--_most': most } as CSSProperties) : undefined}
       data-item={itemWidth}
       data-gap={gap}

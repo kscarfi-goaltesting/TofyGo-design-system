@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { soundSources } from '@tofygo/motion/native';
-import { AudioPlayer, SafeAreaScreen, Stack, Text, TofyProvider, type CreateAudio } from '@tofygo/react-native';
+import { soundSources } from '@ds/motion/native';
+import { AudioPlayer, SafeAreaScreen, Stack, Text, AppProvider, type CreateAudio } from '@ds/react-native';
 import { createAudio } from './adapters/audio.ts';
 
 /** Telefonda `require` dosyanın numarasını verir. */
@@ -21,13 +21,13 @@ export function Sound() {
     [],
   );
   return (
-    <TofyProvider createAudio={counted}>
+    <AppProvider createAudio={counted}>
       <SafeAreaScreen>
         <Stack gap="md" padding="md">
           <AudioPlayer title="City finished" source={cityDone} transcript="Three stamps and a drum." />
           <Text>{`Played ${ends}`}</Text>
         </Stack>
       </SafeAreaScreen>
-    </TofyProvider>
+    </AppProvider>
   );
 }

@@ -7,7 +7,7 @@ export default {
     { text: 'Uygulamada: ekran okuyucu başlıktan başlığa kendisi atlar', use: 'PageHeader' },
     { text: 'Sayfanın içinde bir bölüme gidilecekse', use: 'Link' },
   ],
-  anatomy: { story: 'Overview', parts: [{ name: 'Bağlantı', selector: '.tg-skip-link', text: 'Ekranın üstünde saklı durur, yalnızca klavyeyle gelince görünür.' }] },
+  anatomy: { story: 'Overview', parts: [{ name: 'Bağlantı', selector: '.ds-skip-link', text: 'Ekranın üstünde saklı durur, yalnızca klavyeyle gelince görünür.' }] },
   rules: [
     { id: 'first', do: 'Sayfadaki ilk Tab durağı.', dont: 'Menüden sonra geliyor.', why: 'Menüden sonra gelen bağlantı atlanacak hiçbir şey bırakmaz.' },
     { id: 'visible', do: 'Odak gelince görünüyor.', dont: 'Odak gelse de görünmüyor.', why: 'Klavye kullanan herkes görmüyor değildir. Görünmeyen durak, odak kayboldu sandırır.' },

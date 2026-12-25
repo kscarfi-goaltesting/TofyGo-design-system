@@ -1,7 +1,7 @@
 ---
 description: "Bir kaydın bilgilerini ad ve değer çiftleri olarak dizer."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "DescriptionList"
   - "bilgi listesi ad ve değer ayrıntılar"

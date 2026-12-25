@@ -56,10 +56,7 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": {
-        "value": 16,
-        "unit": "px"
-      },
+      "$value": "{radius.label}",
       "$description": "Tek satırda tam yuvarlak uç. Yazı iki satıra inince köşe harfe binmez"
     },
     "type": {
@@ -142,7 +139,7 @@
       },
       "accent": {
         "fill": {
-          "$value": "{tone.sun.surface}"
+          "$value": "{tone.notice.surface}"
         },
         "border": {
           "$value": "{fill.accent.default}"
@@ -151,15 +148,15 @@
           "$value": "{text.default}"
         }
       },
-      "critical": {
+      "danger": {
         "fill": {
-          "$value": "{fill.critical.subtle}"
+          "$value": "{fill.danger.subtle}"
         },
         "border": {
-          "$value": "{border.critical}"
+          "$value": "{border.danger}"
         },
         "text": {
-          "$value": "{text.on-critical-subtle}"
+          "$value": "{text.on-danger-subtle}"
         }
       }
     },
@@ -222,12 +219,12 @@
           "$value": "{text.on-accent}"
         }
       },
-      "critical": {
+      "danger": {
         "fill": {
-          "$value": "{fill.critical.default}"
+          "$value": "{fill.danger.default}"
         },
         "text": {
-          "$value": "{text.on-critical}"
+          "$value": "{text.on-danger}"
         }
       },
       "inverse": {

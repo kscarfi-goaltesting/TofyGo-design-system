@@ -1,7 +1,7 @@
 ---
 description: "Ekranın altından gelen, parmakla aşağı çekilerek kapanan panel."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "Sheet"
   - "alttan panel alt panel çekmece"

@@ -1,7 +1,7 @@
 ---
 description: "Nerede olduğunu gösterir, başka yere götürür."
 icon: compass
-tone: mint
+tone: success
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 
@@ -36,7 +36,7 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [Stepper](stepper.md) | Bir dersin soruları ilerliyorsa | [LessonProgress](lesson-progress.md) |
 | [Stepper](stepper.md) | Yalnızca bir oran gösterilecekse | [ProgressBar](progress-bar.md) |
 | [Stepper](stepper.md) | Bölümler arasında serbestçe geçilecekse | [Tabs](tabs.md) |
-| [Stepper](stepper.md) | Dört becerinin ilerlemesiyse | [PawProgress](paw-progress.md) |
+| [Stepper](stepper.md) | Dört becerinin ilerlemesiyse | [SkillProgress](skill-progress.md) |
 | [SkipLink](skip-link.md) | Uygulamada: ekran okuyucu başlıktan başlığa kendisi atlar | [PageHeader](page-header.md) |
 | [SkipLink](skip-link.md) | Sayfanın içinde bir bölüme gidilecekse | [Link](link.md) |
 | [SideNavigation](side-navigation.md) | Telefonda. Aynı öğe listesi alttaki menüye verilir | [NavigationBar](navigation-bar.md) |

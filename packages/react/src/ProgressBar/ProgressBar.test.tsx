@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { resetWarnings } from '@tofygo/core';
+import { resetWarnings } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { ProgressBar } from './ProgressBar.tsx';
 
 const scaleOf = (root: Element) => {
-  const [track, fill] = [root.querySelector('.tg-progress-bar__track')!, root.querySelector('.tg-progress-bar__fill')!].map((node) => node.getBoundingClientRect());
+  const [track, fill] = [root.querySelector('.ds-progress-bar__track')!, root.querySelector('.ds-progress-bar__fill')!].map((node) => node.getBoundingClientRect());
   return (fill!.right - track!.left) / track!.width;
 };
 

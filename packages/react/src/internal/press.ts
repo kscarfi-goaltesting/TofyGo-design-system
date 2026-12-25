@@ -1,6 +1,6 @@
 import { useState, type FocusEvent, type KeyboardEvent, type MouseEvent, type Ref } from 'react';
-import type { HapticName, SoundName } from '@tofygo/core';
-import { useEffects } from '../TofyProvider/context.ts';
+import type { HapticName, SoundName } from '@ds/core';
+import { useEffects } from '../AppProvider/context.ts';
 import { chain } from './chain.ts';
 import { useMergedRef } from './refs.ts';
 import { useTrigger } from './trigger.tsx';
@@ -16,10 +16,10 @@ export interface PressOptions<T extends HTMLElement> {
 }
 
 const mark = (event: { currentTarget: HTMLElement }, pressed: boolean) =>
-  event.currentTarget.closest('.tg-press')?.toggleAttribute('data-pressed', pressed);
+  event.currentTarget.closest('.ds-press')?.toggleAttribute('data-pressed', pressed);
 
 /**
- * Basılan her öğenin olayları. `tg-press` sınıfıyla birlikte kullanılır.
+ * Basılan her öğenin olayları. `ds-press` sınıfıyla birlikte kullanılır.
  * Tarayıcı Boşluk'ta `:active` verir, Enter'da vermez; klavyede de aynı his olsun diye Enter burada işaretlenir.
  * Öğe bir Popover ya da menünün içindeyse onun tetikleyicisi olur.
  */

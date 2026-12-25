@@ -1,7 +1,7 @@
 ---
 description: "iPad ve masaüstünde ekranın solunda duran, ana sayfalar arasında geçiş yapan menü."
 icon: compass
-tone: mint
+tone: success
 keywords:
   - "SideNavigation"
   - "yan menü kenar çubuğu sol menü"

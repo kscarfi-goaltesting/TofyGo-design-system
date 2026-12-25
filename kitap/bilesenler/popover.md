@@ -1,7 +1,7 @@
 ---
 description: "Bir butonun yanında açılan, ekranı kapatmayan küçük bilgi paneli."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "Popover"
   - "açılır kutu küçük panel"

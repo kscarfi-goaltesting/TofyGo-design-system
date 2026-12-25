@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { listItemSizes } from '@tofygo/core';
-import { ListeningIcon } from '@tofygo/icons';
+import { listItemSizes } from '@ds/core';
+import { ListeningIcon } from '@ds/icons';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { List } from '../ListItem/ListItem.tsx';
 import { ActivityRow } from './ActivityRow.tsx';
@@ -43,8 +43,8 @@ describe('ActivityRow', () => {
       </div>,
       adult,
     );
-    const at = (part: string) => screen.container.querySelector(`.tg-list-item__${part}`)!.getBoundingClientRect();
-    expect(at('title').height).toBeLessThan(2 * parseFloat(getComputedStyle(screen.container.querySelector('.tg-list-item__title')!).fontSize));
+    const at = (part: string) => screen.container.querySelector(`.ds-list-item__${part}`)!.getBoundingClientRect();
+    expect(at('title').height).toBeLessThan(2 * parseFloat(getComputedStyle(screen.container.querySelector('.ds-list-item__title')!).fontSize));
     if (width === 318) expect(at('trailing').top).toBeGreaterThanOrEqual(at('description').bottom);
     else expect(at('trailing').left).toBeGreaterThan(at('title').right);
   });
@@ -57,8 +57,8 @@ describe('ActivityRow', () => {
       adult,
     );
     const row = screen.getByTestId('row').element();
-    const trailing = row.querySelector('.tg-list-item__trailing')!.getBoundingClientRect();
-    expect(trailing.top).toBeGreaterThanOrEqual(row.querySelector('.tg-list-item__text')!.getBoundingClientRect().bottom);
+    const trailing = row.querySelector('.ds-list-item__trailing')!.getBoundingClientRect();
+    expect(trailing.top).toBeGreaterThanOrEqual(row.querySelector('.ds-list-item__text')!.getBoundingClientRect().bottom);
     expect(trailing.right).toBeLessThanOrEqual(row.getBoundingClientRect().right);
   });
 });

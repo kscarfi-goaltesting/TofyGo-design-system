@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Easing, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
-import type { SoundLevel } from '@tofygo/core';
-import type { Motion } from '@tofygo/tokens/native';
+import type { SoundLevel } from '@ds/core';
+import type { Motion } from '@ds/tokens/native';
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 

@@ -12,10 +12,10 @@ export default {
   anatomy: {
     story: 'WithDescriptions',
     parts: [
-      { name: 'Soru', selector: '.tg-field__label', text: 'Grubun adıdır.' },
-      { name: 'Yuvarlak', selector: '.tg-choice-box', text: 'Seçilince dolar ve içine nokta gelir.' },
-      { name: 'Seçenek', selector: '.tg-choice__label', text: 'Satırın tamamı basılır.' },
-      { name: 'Açıklama', selector: '.tg-choice__description', text: 'İsteğe bağlı. İki seçeneğin farkını söyler.' },
+      { name: 'Soru', selector: '.ds-field__label', text: 'Grubun adıdır.' },
+      { name: 'Yuvarlak', selector: '.ds-choice-box', text: 'Seçilince dolar ve içine nokta gelir.' },
+      { name: 'Seçenek', selector: '.ds-choice__label', text: 'Satırın tamamı basılır.' },
+      { name: 'Açıklama', selector: '.ds-choice__description', text: 'İsteğe bağlı. İki seçeneğin farkını söyler.' },
     ],
   },
   rules: [

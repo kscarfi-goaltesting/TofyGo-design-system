@@ -1,13 +1,13 @@
-import type { MenuEntry } from '@tofygo/core';
-import { ClassIcon, EditIcon, SendIcon, TrashIcon } from '@tofygo/icons';
-import { Card, ContextMenu, List, ListItem, Stack, Text } from '@tofygo/ui';
+import type { MenuEntry } from '@ds/core';
+import { ClassIcon, EditIcon, SendIcon, TrashIcon } from '@ds/icons';
+import { Card, ContextMenu, List, ListItem, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const onPress = () => {};
 const items: MenuEntry[] = [
   { id: 'rename', label: 'Rename', icon: EditIcon, onPress },
   { id: 'send', label: 'Send report', icon: SendIcon, onPress },
-  { id: 'delete', label: 'Delete class', icon: TrashIcon, tone: 'critical', onPress },
+  { id: 'delete', label: 'Delete class', icon: TrashIcon, tone: 'danger', onPress },
 ];
 
 const meta = {

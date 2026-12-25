@@ -12,10 +12,10 @@ export default {
   anatomy: {
     story: 'Overview',
     parts: [
-      { name: 'Başlık', selector: '.tg-overlay__title', text: 'Ne olacağını söyler. Açılınca ekran okuyucu önce bunu okur.' },
-      { name: 'Kapatma', selector: '.tg-overlay__close', text: 'Her zaman vardır ve çalışır.' },
-      { name: 'İçerik', selector: '.tg-overlay__body', text: 'Bir iki cümle ya da kısa bir form. Uzarsa kendi içinde kayar.' },
-      { name: 'Butonlar', selector: '.tg-overlay__actions', text: 'En çok iki tanedir. Ana buton sonda durur, uzun içerikte de görünür kalır.' },
+      { name: 'Başlık', selector: '.ds-overlay__title', text: 'Ne olacağını söyler. Açılınca ekran okuyucu önce bunu okur.' },
+      { name: 'Kapatma', selector: '.ds-overlay__close', text: 'Her zaman vardır ve çalışır.' },
+      { name: 'İçerik', selector: '.ds-overlay__body', text: 'Bir iki cümle ya da kısa bir form. Uzarsa kendi içinde kayar.' },
+      { name: 'Butonlar', selector: '.ds-overlay__actions', text: 'En çok iki tanedir. Ana buton sonda durur, uzun içerikte de görünür kalır.' },
     ],
   },
   rules: [

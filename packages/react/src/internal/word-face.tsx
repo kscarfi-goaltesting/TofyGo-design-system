@@ -1,9 +1,10 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { loadWord, type WordName } from '@tofygo/art';
-import { letterWidth, longestWord, type ImageSource } from '@tofygo/core';
-import { CheckIcon, NotYetIcon } from '@tofygo/icons';
+import { loadWord, type WordName } from '@ds/art';
+import { emblemShape } from '@ds/brand';
+import { letterWidth, longestWord, type ImageSource } from '@ds/core';
+import { CheckIcon, NotYetIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { PawGlyph } from './paw.tsx';
+import { EmblemGlyph } from './emblem.tsx';
 import { SvgArt } from './SvgArt.tsx';
 
 export type WordFaceSize = 'sm' | 'md' | 'lg';
@@ -17,7 +18,7 @@ export interface WordFaceProps {
   caption?: boolean | undefined;
   /** Kelime çalıyor: çizim kalkar, susunca yerine basar. */
   speaking?: boolean | undefined;
-  /** Kart renksizdir: çizim lila bir lekenin üstünde durur, krem parçaları silinmez. Renkli kartta gerekmez. */
+  /** Kart renksizdir: çizim renkli bir lekenin üstünde durur, krem parçaları silinmez. Renkli kartta gerekmez. */
   spot?: boolean | undefined;
 }
 
@@ -25,11 +26,11 @@ export interface WordFaceProps {
 export function WordFace({ text, word, source, size, caption = true, speaking, spot }: WordFaceProps) {
   const picture = source !== undefined || word !== undefined;
   return (
-    <span className="tg-word-face" data-size={size} data-quiet={(picture && !caption) || undefined} data-speaking={speaking || undefined}>
-      {source !== undefined && <img className="tg-word-face__art" src={String(source)} alt="" draggable={false} />}
-      {source === undefined && word && <SvgArt className={spot ? 'tg-word-face__art tg-spot' : 'tg-word-face__art'} name={word} load={() => loadWord(word)} />}
+    <span className="ds-word-face" data-size={size} data-quiet={(picture && !caption) || undefined} data-speaking={speaking || undefined}>
+      {source !== undefined && <img className="ds-word-face__art" src={String(source)} alt="" draggable={false} />}
+      {source === undefined && word && <SvgArt className={spot ? 'ds-word-face__art ds-spot' : 'ds-word-face__art'} name={word} load={() => loadWord(word)} />}
       {/* Öğretilen kelime ortadan bölünmez: kart en uzun kelimeye dar gelirse yazı o kadar küçülür. */}
-      <span className="tg-word-face__text" lang="en" style={{ '--_longest': longestWord(text) * letterWidth } as CSSProperties}>
+      <span className="ds-word-face__text" lang="en" style={{ '--_longest': longestWord(text) * letterWidth } as CSSProperties}>
         {text}
       </span>
     </span>
@@ -56,27 +57,28 @@ export interface FaceBadgeProps {
 export function FaceBadge({ status, label, plain, size = 'md' }: FaceBadgeProps) {
   if (!status) return null;
   return (
-    <span className="tg-face-badge" data-status={status} data-size={size} aria-hidden="true">
-      <span key={status} className="tg-face-badge__pill">
+    <span className="ds-face-badge" data-status={status} data-size={size} aria-hidden="true">
+      <span key={status} className="ds-face-badge__pill">
         {!plain && (
-          <span className="tg-face-badge__icon">
+          <span className="ds-face-badge__icon">
             <Icon icon={status === 'not-yet' ? NotYetIcon : CheckIcon} size={size === 'sm' ? 'sm' : undefined} tone="inherit" />
           </span>
         )}
-        {label !== undefined && <span className="tg-face-badge__word">{label}</span>}
+        {label !== undefined && <span className="ds-face-badge__word">{label}</span>}
       </span>
     </span>
   );
 }
 
-export interface FacePawProps {
+export interface FaceEmblemProps {
   /** Yazılı kartta izin durduğu köşe. İz, kabının (`position: relative`) içinde kalır; kap kartın boş yeridir. Verilmezse yazısız yüzün dev izidir. */
   corner?: 'top' | 'bottom' | undefined;
 }
 
-/** Renkli kart yüzünün pati izi. Rengi `--_empty` verir. */
-export const FacePaw = ({ corner }: FacePawProps) => (
-  <span className="tg-face-paw" data-corner={corner}>
-    <PawGlyph flat />
-  </span>
-);
+/** Renkli kart yüzünün amblemi. Rengi `--_empty` verir. Amblemi olmayan markada köşeye iz basılmaz; yazısız yüz yalın işareti taşır. */
+export const FaceEmblem = ({ corner }: FaceEmblemProps) =>
+  corner && !emblemShape.own ? null : (
+    <span className="ds-face-emblem" data-corner={corner}>
+      <EmblemGlyph flat />
+    </span>
+  );

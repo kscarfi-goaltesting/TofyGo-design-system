@@ -1,4 +1,4 @@
-import { ActionBar, Button } from '@tofygo/ui';
+import { ActionBar, Button } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const skip = (

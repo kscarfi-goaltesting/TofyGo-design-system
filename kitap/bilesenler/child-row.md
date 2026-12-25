@@ -1,7 +1,7 @@
 ---
 description: "Listede bir çocuğun satırı: adı ve son yaptığı iş."
 icon: chart-simple
-tone: sun
+tone: notice
 keywords:
   - "ChildRow"
   - "çocuk satırı öğrenci satırı"
@@ -338,7 +338,7 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `name` (zorunlu) | `string` |  | Ebeveynin ya da öğretmenin yazdığı ad. |
 | `activity` (zorunlu) | `string` |  | Son yapılan iş: "Finished London, yesterday". |
-| `avatar` | `Pick<AvatarProps, 'ink' \| 'city' \| 'item'>` |  | Çocuğun pasaport resmi: mürekkep, şehir ya da eşya. Fotoğraf kullanılmaz. |
+| `avatar` | `Pick<AvatarProps, 'color' \| 'city' \| 'item'>` |  | Çocuğun küçük resmi: renk, şehir ya da eşya. Fotoğraf kullanılmaz. |
 | `onPress` | `() => void` |  | Verilirse satır buton olur. |
 | `href` | `string` |  | Yalnızca web: satır bağlantı olur. |
 | `selected` | `boolean` |  | Seçili mi? |

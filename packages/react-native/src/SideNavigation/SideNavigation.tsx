@@ -1,9 +1,9 @@
 import { use, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View, type HostInstance } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import { NavigationBarTexts, SideNavigationTexts, useControllableState, useMessages, type SideNavigationProps as CoreSideNavigationProps } from '@tofygo/core';
-import { SidebarCloseIcon, SidebarOpenIcon } from '@tofygo/icons';
-import { useTokens } from '../TofyProvider/context.ts';
+import { NavigationBarTexts, SideNavigationTexts, useControllableState, useMessages, type SideNavigationProps as CoreSideNavigationProps } from '@ds/core';
+import { SidebarCloseIcon, SidebarOpenIcon } from '@ds/icons';
+import { useTokens } from '../AppProvider/context.ts';
 import { moveFocus } from '../internal/announce.ts';
 import { RowContext } from '../internal/container.tsx';
 import { useEdges } from '../internal/edges.ts';

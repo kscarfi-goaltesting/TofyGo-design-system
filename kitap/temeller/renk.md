@@ -1,7 +1,7 @@
 ---
 description: "Bir ekranda tek renk konuşur, ötekiler susar."
 icon: palette
-tone: passport
+tone: brand
 keywords:
   - "color"
   - "palet"
@@ -31,7 +31,7 @@ Bileşene renk adı değil iş verilir. Rol, açık ve koyu temada doğru rengi 
 | Doğru | `fill.correct.default` | Doğru cevap, biten iş |
 | Henüz değil | `fill.not-yet.default` | Yanlış cevap, eksik alan |
 | Bilgi | `fill.info.default` | Not ve ipucu |
-| Önemli | `fill.critical.default` | Silme, yalnızca yetişkin |
+| Önemli | `fill.danger.default` | Silme, yalnızca yetişkin |
 | Ters | `fill.inverse.default` | Açık ekranda koyu parça |
 
 ## Okunuyor mu?
@@ -145,7 +145,7 @@ Aynı üç şık, üç farklı gözle. Biçim, ikon ve kelime ne olduğunu renk 
 ## Hiç yapmadıklarımız
 
 - Gradyan, gölge, parlama ve cam efekti yok. Yükseklik yalnızca zemin rengiyle anlatılır.
-- Kırmızı yok. Yanlış cevap `not-yet`, silme `critical` rolüdür.
+- Kırmızı yok. Yanlış cevap `not-yet`, silme `danger` rolüdür.
 - Beyaz yazı yalnızca Passport ve Night Train üstünde durur.
 - Tofy’nin kahverengisi arayüzde kullanılmaz.
 - Kodda renk değeri yazılmaz. Token yoksa önce token açılır.

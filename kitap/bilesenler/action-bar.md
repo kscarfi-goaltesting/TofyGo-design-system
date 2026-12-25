@@ -1,7 +1,7 @@
 ---
 description: "Ekranın altındaki tek ana iş; içerik kayarken yerinde kalır."
 icon: compass
-tone: mint
+tone: success
 keywords:
   - "ActionBar"
   - "yapışan çubuk alttaki ana buton"

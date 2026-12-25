@@ -1,7 +1,7 @@
 ---
 description: "Yazarak eklenen kısa etiketler, yalnızca yetişkin ekranında."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "TagInput"
   - "etiket ekleme etiket girişi"

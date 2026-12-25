@@ -1,6 +1,6 @@
 import Animated from 'react-native-reanimated';
-import { CheckCircleIcon } from '@tofygo/icons';
-import { Icon, animate, fade, useTokens, type Keyframes } from '@tofygo/react-native';
+import { CheckCircleIcon } from '@ds/icons';
+import { Icon, animate, fade, useTokens, type Keyframes } from '@ds/react-native';
 
 export default function Mark() {
   const t = useTokens();

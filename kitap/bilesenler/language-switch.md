@@ -1,7 +1,7 @@
 ---
 description: "Arayüzün dilini değiştirir; üç dile kadar hepsi görünür, fazlası listededir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "LanguageSwitch"
   - "dil seçimi dil değiştirme"
@@ -189,7 +189,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Kaç dil** | İki ve üç dil SegmentedControl, dört ve fazlası Select olur. Karar kendiliğinden verilir. |
-| **Değer** | Seçimi saklamaz ve uygulamanın dilini kendi değiştirmez. Kodu alıp TofyProvider’a `locale` olarak sen verirsin. |
+| **Değer** | Seçimi saklamaz ve uygulamanın dilini kendi değiştirmez. Kodu alıp AppProvider’a `locale` olarak sen verirsin. |
 | **Çocuk ekranı** | Çocuk ekranında ParentGate’in arkasında durur. |
 | **Dar kap** | İki ya da üç dil yan yana sığmazsa alt alta iner. Yazı kesilmez. |
 | **Uzun metin** | Dilin kendi adı yazılır ve kısadır. Uzun ad alt satıra iner. |
@@ -276,7 +276,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Ok tuşları</kbd> | Yandaki dili seçer. |
 | <kbd>Enter</kbd> <kbd>Boşluk ya da aşağı ok</kbd> | Dört ve üstünde listeyi açar. |
 
-- Dil değişince sayfanın dili de değişmelidir: TofyProvider `lang` değerini kendisi yazar.
+- Dil değişince sayfanın dili de değişmelidir: AppProvider `lang` değerini kendisi yazar.
 
 ## Kod
 
@@ -297,7 +297,7 @@ const languages = [
 ];
 
 export default function Example() {
-  // Seçilen kodu TofyProvider'a `locale` olarak ver ve sakla: bir sonraki açılışta aynı dil gelsin.
+  // Seçilen kodu AppProvider'a `locale` olarak ver ve sakla: bir sonraki açılışta aynı dil gelsin.
   const [language, setLanguage] = useState('en');
   return <LanguageSwitch languages={languages} value={language} onChange={setLanguage} />;
 }
@@ -319,7 +319,7 @@ const languages = [
 ];
 
 export default function Example() {
-  // Seçilen kodu TofyProvider'a `locale` olarak ver ve sakla: bir sonraki açılışta aynı dil gelsin.
+  // Seçilen kodu AppProvider'a `locale` olarak ver ve sakla: bir sonraki açılışta aynı dil gelsin.
   const [language, setLanguage] = useState('en');
   return <LanguageSwitch languages={languages} value={language} onChange={setLanguage} />;
 }

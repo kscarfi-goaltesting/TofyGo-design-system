@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, PageHeader, Stack, Text } from '@tofygo/ui';
+import { Button, PageHeader, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   const [city, setCity] = useState<string | null>('Istanbul');

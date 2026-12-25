@@ -4,21 +4,21 @@ body {
 }
 
 /* Tuval görünümü: kök bütün pencereyi doldurur ki kap sorguları gerçek genişliği görsün. */
-.sb-show-main .tg-root {
+.sb-show-main .ds-root {
   min-block-size: 100dvh; /* token-dışı: pencerenin kendi boyu */
 }
 
-/* Kelimesi bölünmeyen yazı kendine kalan yeri buradan bilir: `--tg-inset` iki yandaki boşluğun toplamıdır. */
+/* Kelimesi bölünmeyen yazı kendine kalan yeri buradan bilir: `--ds-inset` iki yandaki boşluğun toplamıdır. */
 .story-frame {
-  padding: var(--tg-space-md);
-  --tg-inset: calc(2 * var(--tg-space-md));
+  padding: var(--ds-space-md);
+  --ds-inset: calc(2 * var(--ds-space-md));
 }
 
 .docs-story .story-frame {
-  padding: var(--tg-space-lg) var(--tg-space-md);
+  padding: var(--ds-space-lg) var(--ds-space-md);
 }
 
-/* stylelint-disable tofygo/no-forbidden-style -- renk körlüğü benzetimi bir araçtır, bileşenlerde süzgeç kullanılmaz */
+/* stylelint-disable ds/no-forbidden-style -- renk körlüğü benzetimi bir araçtır, bileşenlerde süzgeç kullanılmaz */
 html[data-vision='protanopia'] {
   filter: url('#vision-protanopia');
 }

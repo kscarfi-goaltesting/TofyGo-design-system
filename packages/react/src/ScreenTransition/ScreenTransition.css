@@ -1,125 +1,125 @@
 /* İki ekran kısa süre yan yana durur ve pasaport sayfası gibi birlikte kayar. Yalnızca `transform` ve `opacity` oynar. */
-.tg-screen-transition {
+.ds-screen-transition {
   position: relative;
   display: grid;
   flex: 1 0 auto;
   grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
-  /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--tg-screen-height: 100%` verilir */
-  min-block-size: var(--tg-screen-height, 100dvh);
+  /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--ds-screen-height: 100%` verilir */
+  min-block-size: var(--ds-screen-height, 100dvh);
   --_way: 1;
 }
 
-.tg-screen-transition:where([data-direction='back']) {
+.ds-screen-transition:where([data-direction='back']) {
   --_way: -1;
 }
 
-.tg-screen-transition:where([data-playing]) {
+.ds-screen-transition:where([data-playing]) {
   overflow: clip;
 }
 
-.tg-screen-transition__screen {
+.ds-screen-transition__screen {
   display: flex;
   flex-direction: column;
   min-inline-size: 0;
-  transition: opacity var(--tg-motion-fade);
+  transition: opacity var(--ds-motion-fade);
 }
 
 /* Başlık yalnızca okuyucu için odaklanır, basılacak bir yer değildir. */
-.tg-screen-transition__screen:focus,
-.tg-screen-transition__screen :where(h1, h2, h3, h4, h5, h6)[tabindex='-1']:focus {
+.ds-screen-transition__screen:focus,
+.ds-screen-transition__screen :where(h1, h2, h3, h4, h5, h6)[tabindex='-1']:focus {
   outline: none;
 }
 
-.tg-screen-transition__screen:where([data-leaving]) {
+.ds-screen-transition__screen:where([data-leaving]) {
   position: absolute;
   inset: 0;
   overflow: clip;
 }
 
-.tg-screen-transition:where([data-playing='page']) .tg-screen-transition__screen {
+.ds-screen-transition:where([data-playing='page']) .ds-screen-transition__screen {
   animation:
-    tg-screen-transition-in var(--tg-motion-screen),
-    tg-fade var(--tg-motion-fade);
+    ds-screen-transition-in var(--ds-motion-screen),
+    ds-fade var(--ds-motion-fade);
 }
 
-.tg-screen-transition:where([data-playing='page']) .tg-screen-transition__screen:where([data-leaving]) {
+.ds-screen-transition:where([data-playing='page']) .ds-screen-transition__screen:where([data-leaving]) {
   animation:
-    tg-screen-transition-out var(--tg-motion-screen) both,
-    tg-fade-out var(--tg-motion-screen) both;
+    ds-screen-transition-out var(--ds-motion-screen) both,
+    ds-fade-out var(--ds-motion-screen) both;
 }
 
 /* Sağdan sola yazılan dilde sayfa öbür yana kayar. */
-.tg-screen-transition:where(:dir(rtl)) {
+.ds-screen-transition:where(:dir(rtl)) {
   --_way: -1;
 }
 
-.tg-screen-transition:where(:dir(rtl)[data-direction='back']) {
+.ds-screen-transition:where(:dir(rtl)[data-direction='back']) {
   --_way: 1;
 }
 
-@keyframes tg-screen-transition-in {
+@keyframes ds-screen-transition-in {
   from {
     transform: translateX(calc(100% * var(--_way)));
   }
 }
 
-@keyframes tg-screen-transition-out {
+@keyframes ds-screen-transition-out {
   to {
     transform: translateX(calc(-100% * var(--_way)));
   }
 }
 
 /* Yolun izleri: gidilen yöne üç adım, geçişle birlikte silinir. */
-.tg-screen-transition__steps {
+.ds-screen-transition__steps {
   position: absolute;
-  inset-block-end: var(--tg-screen-transition-steps-bottom);
+  inset-block-end: var(--ds-screen-transition-steps-bottom);
   inset-inline: 0;
   display: flex;
-  gap: var(--tg-screen-transition-steps-gap);
+  gap: var(--ds-screen-transition-steps-gap);
   align-items: center;
   justify-content: center;
   pointer-events: none;
   scale: var(--_way) 1;
-  --_empty: var(--tg-screen-transition-steps-fill);
+  --_empty: var(--ds-screen-transition-steps-fill);
 }
 
-.tg-screen-transition__step {
-  inline-size: var(--tg-screen-transition-steps-size);
+.ds-screen-transition__step {
+  inline-size: var(--ds-screen-transition-steps-size);
   opacity: 0;
   rotate: 90deg;
-  animation: tg-screen-transition-step var(--tg-motion-fade) calc(var(--tg-delay-pair) * var(--_turn) * 0.8);
+  animation: ds-screen-transition-step var(--ds-motion-fade) calc(var(--ds-delay-pair) * var(--_turn) * 0.8);
 }
 
-.tg-screen-transition__step:nth-child(even) {
-  translate: 0 calc(var(--tg-screen-transition-steps-size) * -0.6);
+.ds-screen-transition__step:nth-child(even) {
+  translate: 0 calc(var(--ds-screen-transition-steps-size) * -0.6);
 }
 
-@keyframes tg-screen-transition-step {
+@keyframes ds-screen-transition-step {
   40% {
     opacity: 1;
   }
 }
 
-/* Yeni şehre geçiş: Tofy tek renk zeminde yürür, bitince yeni ekran altında hazırdır. */
-.tg-screen-transition__walk {
+/* Yeni şehre geçiş: karakter tek renk zeminde yürür, bitince yeni ekran altında hazırdır. */
+.ds-screen-transition__walk {
   position: absolute;
-  z-index: var(--tg-layer-raised);
+  z-index: var(--ds-layer-raised);
   inset: 0;
   display: grid;
   place-items: center;
   overflow: clip;
-  background-color: var(--tg-screen-transition-walk);
-  animation: tg-fade var(--tg-motion-fade);
+  background-color: var(--ds-screen-transition-walk);
+  animation: ds-fade var(--ds-motion-fade);
 }
 
-/* Tofy kabın bir ucundan girer, öbür ucundan çıkar. */
-.tg-screen-transition__walk > .tg-tofy-stage {
+/* Karakter kabın bir ucundan girer, öbür ucundan çıkar. */
+.ds-screen-transition__walk > .ds-character-stage {
   inline-size: 100%;
 }
 
-/* Yeni şehir, Tofy geçene kadar görünmez; odağı alır ve okunur. */
-.tg-screen-transition:where([data-playing='walk']) .tg-screen-transition__screen:where(:not([data-leaving])) {
+/* Yeni şehir, karakter geçene kadar görünmez; odağı alır ve okunur. */
+.ds-screen-transition:where([data-playing='walk']) .ds-screen-transition__screen:where(:not([data-leaving])) {
   opacity: 0;
   transition: none;
 }

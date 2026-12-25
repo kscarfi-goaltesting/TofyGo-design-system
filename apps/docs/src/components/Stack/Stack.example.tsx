@@ -1,5 +1,5 @@
-import { ListenIcon } from '@tofygo/icons';
-import { Button, Stack, Text } from '@tofygo/ui';
+import { ListenIcon } from '@ds/icons';
+import { Button, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   return (

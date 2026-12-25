@@ -1,9 +1,9 @@
 import bytes from '../../../../docs/boyutlar.json';
 import { repository } from '../../../../docs/yayin.json';
 import { Suspense, use } from 'react';
-import type { SurfaceTone } from '@tofygo/core';
-import { ArrowRightIcon, CheckCircleIcon, CloseCircleIcon } from '@tofygo/icons';
-import { Icon } from '@tofygo/react';
+import type { SurfaceTone } from '@ds/core';
+import { ArrowRightIcon, CheckCircleIcon, CloseCircleIcon } from '@ds/icons';
+import { Icon } from '@ds/react';
 import { DocsContext, useOf } from '@storybook/addon-docs/blocks';
 import { Anatomy } from './anatomy.tsx';
 import { CodeTabs } from './code.tsx';
@@ -21,19 +21,19 @@ import { plainCode, PropTables, SizesTable, TokenList } from './tables.tsx';
 
 /** Her grubun bir rengi var: sayfa açılınca nerede olduğunuz renginden anlaşılır. */
 export const groupTones: Record<string, SurfaceTone> = {
-  'Yazı ve düzen': 'paper',
-  Eylem: 'street-light',
-  Form: 'lilac',
-  Gezinme: 'mint',
-  'Açılır katman': 'dusk',
-  'Veri ve içerik': 'sun',
-  Soru: 'passport',
-  'Ses ve konuşma': 'coral',
-  Oyun: 'mint',
-  Yolculuk: 'night',
-  Tofy: 'lilac',
-  Durum: 'paper',
-  Rapor: 'sun',
+  'Yazı ve düzen': 'record',
+  Eylem: 'accent',
+  Form: 'calm',
+  Gezinme: 'success',
+  'Açılır katman': 'welcome',
+  'Veri ve içerik': 'notice',
+  Soru: 'brand',
+  'Ses ve konuşma': 'play',
+  Oyun: 'success',
+  Yolculuk: 'finale',
+  Tofy: 'calm',
+  Durum: 'record',
+  Rapor: 'notice',
 };
 export const audienceNames = { child: 'Çocuk', adult: 'Yetişkin' } as const;
 const sourceUrl = `${repository}/tree/main/packages`;
@@ -68,7 +68,7 @@ export function PhonePage({ name }: { name: string }) {
 
 function Loaded({ name, stories }: { name: string; stories: LiveStory[] }) {
   const data = useComponentData(name);
-  if (!data) return <Hero tone="paper" title={name} />;
+  if (!data) return <Hero tone="record" title={name} />;
   return <Component name={name} data={data} stories={stories} />;
 }
 
@@ -92,7 +92,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
   return (
     <Page
       hero={
-        <Hero tone={groupTones[row.group] ?? 'paper'} group={row.group} title={name}>
+        <Hero tone={groupTones[row.group] ?? 'record'} group={row.group} title={name}>
           <p>{plainCode(doc.summary)}</p>
           <ul className="doc-facts">
             {audiences.map((value) => (

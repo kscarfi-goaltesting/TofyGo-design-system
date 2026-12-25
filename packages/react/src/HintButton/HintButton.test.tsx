@@ -1,23 +1,24 @@
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { hintButtonSizes, useAnswerFlow } from '@tofygo/core';
+import { enMessages, hintButtonSizes, useAnswerFlow } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
 import { HintButton } from './HintButton.tsx';
 
 const hint = 'Look at the sky in the picture.';
+const said = `${enMessages.SpeechBubble.says} ${hint}`;
 
 describe('HintButton', () => {
-  it('basınca ipucu Tofy ile gelir ve bir kez duyurulur, yeniden basınca gider', async () => {
+  it('basınca ipucu karakterle gelir ve bir kez duyurulur, yeniden basınca gider', async () => {
     const onOpenChange = vi.fn();
     const { getByRole, getByText, container } = await render(<HintButton hint={hint} onOpenChange={onOpenChange} />);
-    expect(container.querySelector('.tg-speech-bubble')).toBeNull();
+    expect(container.querySelector('.ds-speech-bubble')).toBeNull();
     await userEvent.click(getByRole('button', { name: 'Show a hint' }));
     await expect.element(getByText(hint, { exact: true })).toBeVisible();
-    expect(container.querySelector('.tg-tofy-stage')).not.toBeNull();
-    await expect.element(getByRole('status')).toHaveTextContent(`Tofy says: ${hint}`);
+    expect(container.querySelector('.ds-character-stage')).not.toBeNull();
+    await expect.element(getByRole('status')).toHaveTextContent(said);
     await userEvent.click(getByRole('button', { name: 'Hide the hint' }));
-    await expect.poll(() => container.querySelector('.tg-speech-bubble')).toBeNull();
+    await expect.poll(() => container.querySelector('.ds-speech-bubble')).toBeNull();
     expect(onOpenChange.mock.calls).toEqual([[true], [false]]);
   });
 
@@ -43,15 +44,15 @@ describe('HintButton', () => {
   it('dışarıdan yönetilince uygulamanın dediğini gösterir', async () => {
     const { getByRole, container, update } = await render(<HintButton hint={hint} open={false} />);
     await userEvent.click(getByRole('button'));
-    expect(container.querySelector('.tg-speech-bubble')).toBeNull();
+    expect(container.querySelector('.ds-speech-bubble')).toBeNull();
     await update(<HintButton hint={hint} open />);
-    expect(container.querySelector('.tg-speech-bubble')).not.toBeNull();
+    expect(container.querySelector('.ds-speech-bubble')).not.toBeNull();
   });
 
   it('kapalıyken açılmaz', async () => {
     const { getByRole, container } = await render(<HintButton hint={hint} disabled />);
     await getByRole('button').click({ force: true });
-    expect(container.querySelector('.tg-speech-bubble')).toBeNull();
+    expect(container.querySelector('.ds-speech-bubble')).toBeNull();
   });
 
   it('boyu ölçekle aynıdır', async () => {
@@ -87,11 +88,11 @@ describe('HintButton', () => {
     await userEvent.click(getByRole('button', { name: 'sunny' }));
     await userEvent.click(getByRole('button', { name: 'Try again' }));
     await userEvent.click(getByRole('button', { name: 'snowy' }));
-    expect(container.querySelector('.tg-hint-button')).toBeNull();
+    expect(container.querySelector('.ds-hint-button')).toBeNull();
     await userEvent.click(getByRole('button', { name: 'Show a hint' }));
     const words = getByText(hint, { exact: true });
     await expect.element(words).toBeVisible();
-    await expect.element(getByText(`Tofy says: ${hint}`)).toBeInTheDocument();
+    await expect.element(getByText(said)).toBeInTheDocument();
     const bottom = () => getByTestId('screen').element().getBoundingClientRect().bottom - words.element().getBoundingClientRect().bottom;
     await expect.poll(bottom).toBeGreaterThanOrEqual(0);
   });

@@ -29,7 +29,7 @@ describe('menü bölümleri', () => {
         { id: 'rename', label: 'Rename', onPress },
         { id: 'names', label: 'Show names', selected: true, onPress },
         { id: 'photos', label: 'Show stamps', selected: false, onPress },
-        { id: 'delete', label: 'Delete', tone: 'critical', onPress },
+        { id: 'delete', label: 'Delete', tone: 'danger', onPress },
       ]),
     ).toEqual([
       ['', false, 'rename'],

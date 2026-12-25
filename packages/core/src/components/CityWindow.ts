@@ -1,10 +1,10 @@
-import type { CityName } from '@tofygo/art';
+import type { CityName } from '@ds/art';
 import type { CommonProps } from './shared.ts';
 
 export const cityWindowSizes = ['lg', 'xl'] as const;
 export type CityWindowSize = (typeof cityWindowSizes)[number];
 
-/** Pati biçimli pencere: dört parmakta dört şehir, soldan sağa sabahtan akşama. Verilen şehir kendi saatinin parmağındadır. */
+/** Amblem biçimli pencere: dört parçada dört şehir, soldan sağa sabahtan akşama. Verilen şehir kendi saatinin parçasındadır. */
 export interface CityWindowProps extends CommonProps {
   /** Girilecek şehir. */
   city: CityName;

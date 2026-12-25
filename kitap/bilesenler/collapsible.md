@@ -1,7 +1,7 @@
 ---
 description: "İçeriğin devamını yerinde açan tek buton."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "Collapsible"
   - "açılıp kapanan bölüm daha fazla göster"

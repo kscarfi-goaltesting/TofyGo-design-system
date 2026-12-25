@@ -12,11 +12,11 @@ export default {
   anatomy: {
     story: 'Filled',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Ne yazılacağı. Hep görünür.' },
-      { name: 'İpucu', selector: '.tg-field__description', text: 'Enter ile eklendiğini söyler. Kendi açıklaman varsa yerini ona bırakır, okuyucu yine duyar.' },
-      { name: 'Eklenen', selector: '.tg-tag-input__tag', text: 'Yazılanın eklenmiş hâli.' },
-      { name: 'Kaldır', selector: '.tg-tag-input__remove', text: 'Yalnızca o etiketi kaldırır.' },
-      { name: 'Alan', selector: '.tg-field__control', text: 'Sıradaki etiket burada yazılır.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Ne yazılacağı. Hep görünür.' },
+      { name: 'İpucu', selector: '.ds-field__description', text: 'Enter ile eklendiğini söyler. Kendi açıklaman varsa yerini ona bırakır, okuyucu yine duyar.' },
+      { name: 'Eklenen', selector: '.ds-tag-input__tag', text: 'Yazılanın eklenmiş hâli.' },
+      { name: 'Kaldır', selector: '.ds-tag-input__remove', text: 'Yalnızca o etiketi kaldırır.' },
+      { name: 'Alan', selector: '.ds-field__control', text: 'Sıradaki etiket burada yazılır.' },
     ],
   },
   rules: [

@@ -1,6 +1,6 @@
 import { useId, useRef } from 'react';
-import { TableTexts, useMessages, useTable, type TableProps as CoreTableProps } from '@tofygo/core';
-import { ArrowDownIcon, ArrowUpIcon, SortIcon } from '@tofygo/icons';
+import { TableTexts, useMessages, useTable, type TableProps as CoreTableProps } from '@ds/core';
+import { ArrowDownIcon, ArrowUpIcon, SortIcon } from '@ds/icons';
 import { Checkbox } from '../Checkbox/Checkbox.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
@@ -22,22 +22,22 @@ export function Table<Row>({ caption, hideCaption, empty, size = 'md', testID, c
   const messages = useMessages(TableTexts);
   const root = useRef<HTMLDivElement>(null);
   const captionId = useId();
-  const narrow = useNarrowBox(root, '--tg-table-narrow');
+  const narrow = useNarrowBox(root, '--ds-table-narrow');
   const table = useTable(data);
   const form = { ...data, table, captionId };
   return (
-    <div ref={useMergedRef(root, ref)} id={id} className={cx('tg-table', className)} data-size={size} data-narrow={narrow || undefined} data-testid={testID}>
-      <div className="tg-table__top" data-quiet={(hideCaption && !table.selects) || undefined}>
-        <span id={captionId} className={hideCaption ? 'tg-hidden' : 'tg-table__caption'}>
+    <div ref={useMergedRef(root, ref)} id={id} className={cx('ds-table', className)} data-size={size} data-narrow={narrow || undefined} data-testid={testID}>
+      <div className="ds-table__top" data-quiet={(hideCaption && !table.selects) || undefined}>
+        <span id={captionId} className={hideCaption ? 'ds-hidden' : 'ds-table__caption'}>
           {caption}
         </span>
         {table.selects && (
-          <span className="tg-table__count" role="status">
+          <span className="ds-table__count" role="status">
             {table.count > 0 && messages.selected(table.count)}
           </span>
         )}
       </div>
-      {table.isEmpty ? <div className="tg-table__empty">{empty ?? messages.empty}</div> : narrow ? <Cards {...form} /> : <Rows {...form} />}
+      {table.isEmpty ? <div className="ds-table__empty">{empty ?? messages.empty}</div> : narrow ? <Cards {...form} /> : <Rows {...form} />}
       <Announce text={table.news} />
     </div>
   );
@@ -52,18 +52,18 @@ interface FormProps<Row> extends Omit<CoreTableProps<Row>, 'caption'> {
 function Rows<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId }: FormProps<Row>) {
   const messages = useMessages(TableTexts);
   return (
-    <table className="tg-table__sheet" aria-labelledby={captionId} aria-busy={loading || undefined}>
+    <table className="ds-table__sheet" aria-labelledby={captionId} aria-busy={loading || undefined}>
       <thead>
-        <tr className="tg-table__head">
+        <tr className="ds-table__head">
           {table.selects && (
-            <th scope="col" className="tg-table__select">
+            <th scope="col" className="ds-table__select">
               <Checkbox size="sm" hideLabel label={messages.selectAll} checked={table.all} indeterminate={table.some} disabled={rows.length === 0} onChange={() => table.toggleAll(!table.all)} />
             </th>
           )}
           {columns.map((column) => {
             const direction = table.directionOf(column);
             return (
-              <th key={column.id} scope="col" className="tg-table__header" data-align={column.align} aria-sort={table.isSortable(column) ? (direction ?? 'none') : undefined}>
+              <th key={column.id} scope="col" className="ds-table__header" data-align={column.align} aria-sort={table.isSortable(column) ? (direction ?? 'none') : undefined}>
                 {table.isSortable(column) ? <SortButton label={column.header} direction={direction} onPress={() => table.sortBy(column)} /> : column.header}
               </th>
             );
@@ -73,10 +73,10 @@ function Rows<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId }
       <tbody>
         {table.isWaiting
           ? WAITING.map((line) => (
-              <tr key={line} className="tg-table__row">
-                {table.selects && <td className="tg-table__select" />}
+              <tr key={line} className="ds-table__row">
+                {table.selects && <td className="ds-table__select" />}
                 {columns.map((column, index) => (
-                  <td key={column.id} className="tg-table__cell">
+                  <td key={column.id} className="ds-table__cell">
                     <Skeleton count={1} label={line + index === 0 ? messages.loading : undefined} />
                   </td>
                 ))}
@@ -86,19 +86,19 @@ function Rows<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId }
               const key = rowId(row);
               const selected = table.isSelected(key);
               return (
-                <tr key={key} className="tg-table__row" data-selected={selected || undefined}>
+                <tr key={key} className="ds-table__row" data-selected={selected || undefined}>
                   {table.selects && (
-                    <td className="tg-table__select">
+                    <td className="ds-table__select">
                       <Checkbox size="sm" hideLabel label={messages.select(rowLabel(row))} checked={selected} onChange={(on) => table.toggle(key, on)} />
                     </td>
                   )}
                   {columns.map((column) =>
                     column === table.primary ? (
-                      <th key={column.id} scope="row" className="tg-table__cell tg-table__cell--name" data-align={column.align}>
+                      <th key={column.id} scope="row" className="ds-table__cell ds-table__cell--name" data-align={column.align}>
                         {column.cell(row)}
                       </th>
                     ) : (
-                      <td key={column.id} className="tg-table__cell" data-align={column.align}>
+                      <td key={column.id} className="ds-table__cell" data-align={column.align}>
                         {column.cell(row)}
                       </td>
                     ),
@@ -115,7 +115,7 @@ function SortButton({ label, direction, onPress }: { label: string; direction: R
   const messages = useMessages(TableTexts);
   const { props } = usePress({ onPress });
   return (
-    <button {...props} type="button" className="tg-table__sort tg-press" aria-label={messages.sortBy(label)} data-sorted={direction !== undefined || undefined}>
+    <button {...props} type="button" className="ds-table__sort ds-press" aria-label={messages.sortBy(label)} data-sorted={direction !== undefined || undefined}>
       {label}
       <Icon icon={direction === undefined ? SortIcon : direction === 'ascending' ? ArrowUpIcon : ArrowDownIcon} tone="inherit" />
     </button>
@@ -132,11 +132,11 @@ function Cards<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId 
   return (
     <>
       {(sorts || table.selects) && (
-        <div className="tg-table__tools">
-          {table.selects && (sorts ? <span className="tg-table__select">{all}</span> : all)}
+        <div className="ds-table__tools">
+          {table.selects && (sorts ? <span className="ds-table__select">{all}</span> : all)}
           {sorts && (
-            <div className="tg-table__order">
-              <div className="tg-table__by">
+            <div className="ds-table__order">
+              <div className="ds-table__by">
                 <Select hideLabel label={messages.sort} size="md" options={table.sortOptions} value={sorted?.id ?? null} onChange={table.chooseSort} />
               </div>
               {sorted && <IconButton icon={table.directionOf(sorted) === 'descending' ? ArrowDownIcon : ArrowUpIcon} label={table.written} variant="secondary" size="md" onPress={() => table.sortBy(sorted)} />}
@@ -144,25 +144,25 @@ function Cards<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId 
           )}
         </div>
       )}
-      <ul className="tg-table__cards" aria-labelledby={captionId} aria-busy={loading || undefined}>
+      <ul className="ds-table__cards" aria-labelledby={captionId} aria-busy={loading || undefined}>
         {rows.map((row) => {
           const key = rowId(row);
           const selected = table.isSelected(key);
           return (
-            <li key={key} className="tg-table__card" data-selected={selected || undefined}>
-              <div className="tg-table__card-head">
+            <li key={key} className="ds-table__card" data-selected={selected || undefined}>
+              <div className="ds-table__card-head">
                 {table.selects && (
-                  <span className="tg-table__select">
+                  <span className="ds-table__select">
                     <Checkbox hideLabel label={messages.select(rowLabel(row))} checked={selected} onChange={(on) => table.toggle(key, on)} />
                   </span>
                 )}
-                <span className="tg-table__name">{table.primary?.cell(row)}</span>
+                <span className="ds-table__name">{table.primary?.cell(row)}</span>
               </div>
-              <dl className="tg-table__facts">
+              <dl className="ds-table__facts">
                 {columns
                   .filter((column) => column !== table.primary)
                   .map((column) => (
-                    <div key={column.id} className="tg-table__fact">
+                    <div key={column.id} className="ds-table__fact">
                       <dt>{column.header}</dt>
                       <dd>{column.cell(row)}</dd>
                     </div>

@@ -1,5 +1,5 @@
 import { userEvent } from 'vitest/browser';
-import { checkboxSizes } from '@tofygo/core';
+import { checkboxSizes } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Checkbox } from './Checkbox.tsx';
@@ -20,7 +20,7 @@ describe('Checkbox', () => {
   it('satırın neresine dokunulsa işaretlenir, ikinci dokunuş geri alır', async () => {
     const onChange = vi.fn();
     const { getByRole, container } = await render(<Checkbox label="Show the words too" onChange={onChange} />);
-    const row = container.querySelector('.tg-choice')!;
+    const row = container.querySelector('.ds-choice')!;
     const { width, height } = row.getBoundingClientRect();
     await userEvent.click(row, { position: { x: width - 24, y: 2 } });
     await expect.element(getByRole('checkbox')).toBeChecked();
@@ -69,7 +69,7 @@ describe('Checkbox', () => {
   it('kapalıyken işaretlenmez, ses çıkarmaz ve Tab onu atlar', async () => {
     const onChange = vi.fn();
     const { getByRole, onSound, container } = await render(<Checkbox label="Show the words too" disabled onChange={onChange} />);
-    await userEvent.click(container.querySelector('.tg-choice')!, { force: true });
+    await userEvent.click(container.querySelector('.ds-choice')!, { force: true });
     await userEvent.tab();
     await expect.element(getByRole('checkbox')).toBeDisabled();
     await expect.element(getByRole('checkbox')).not.toHaveFocus();
@@ -93,14 +93,14 @@ describe('Checkbox', () => {
 
   it('her boyda satır en az 48 px, kutu ölçekteki boydadır', async () => {
     const { container } = await render(checkboxSizes.map((size) => <Checkbox key={size} size={size} label={size} />));
-    expect([...container.querySelectorAll('.tg-choice')].map((row) => row.getBoundingClientRect().height)).toEqual([48, 48, 56]);
-    expect([...container.querySelectorAll('.tg-choice-box')].map((box) => box.getBoundingClientRect().width)).toEqual([24, 28, 32]);
+    expect([...container.querySelectorAll('.ds-choice')].map((row) => row.getBoundingClientRect().height)).toEqual([48, 48, 56]);
+    expect([...container.querySelectorAll('.ds-choice-box')].map((box) => box.getBoundingClientRect().width)).toEqual([24, 28, 32]);
   });
 
   it('kutu öbür alanlarla aynı hizada durur, basılı ton taşınca sayfa kaymaz', async () => {
     const { container } = await render(<Checkbox label="Show the words too" />);
     const left = (selector: string) => container.querySelector(selector)!.getBoundingClientRect().left;
-    expect(left('.tg-choice-box')).toBe(left('.tg-checkbox'));
+    expect(left('.ds-choice-box')).toBe(left('.ds-checkbox'));
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(document.documentElement.clientWidth);
   });
 
@@ -124,5 +124,5 @@ it('gizli ad ekranda yer kaplamaz ama okunur', async () => {
   const screen = await render(<Checkbox label="Select Deniz" hideLabel />);
   const box = screen.getByRole('checkbox', { name: 'Select Deniz' });
   await expect.element(box).toBeInTheDocument();
-  expect(screen.container.querySelector('.tg-choice__text')!.getBoundingClientRect().width).toBeLessThanOrEqual(1);
+  expect(screen.container.querySelector('.ds-choice__text')!.getBoundingClientRect().width).toBeLessThanOrEqual(1);
 });

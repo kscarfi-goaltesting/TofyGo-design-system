@@ -1,7 +1,7 @@
 ---
 description: "Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir."
-icon: paw
-tone: morning
+icon: emblem
+tone: page
 keywords:
   - "ScreenTransition"
   - "ekran geçişi sayfa geçişi"
@@ -270,7 +270,7 @@ export default function Example() {
   return (
     // Anahtar değişince sayfa kayar. Odak yeni başlığa kendiliğinden gider.
     <ScreenTransition screenKey={String(step)}>
-      <Surface tone="lilac" rounded>
+      <Surface tone="calm" rounded>
         <Stack gap="md">
           <Heading level={2}>{screens[step]}</Heading>
           <Button onPress={() => setStep((step + 1) % screens.length)}>Next</Button>
@@ -298,7 +298,7 @@ export default function Example() {
   return (
     // Anahtar değişince sayfa kayar. Odak yeni başlığa kendiliğinden gider.
     <ScreenTransition screenKey={String(step)}>
-      <Surface tone="lilac" rounded>
+      <Surface tone="calm" rounded>
         <Stack gap="md">
           <Heading level={2}>{screens[step]}</Heading>
           <Button onPress={() => setStep((step + 1) % screens.length)}>Next</Button>
@@ -321,7 +321,7 @@ export default function Example() {
 | `screenKey` (zorunlu) | `string` |  | Değişince geçiş oynar. |
 | `children` (zorunlu) | `ReactNode` |  | Şimdiki ekran. |
 | `direction` | `'forward' \| 'back'` |  | İleri mi, geri mi gidiliyor? |
-| `kind` | `'page' \| 'city'` |  | `city`: yeni şehre geçerken Tofy geçer, 2,4 saniye. |
+| `kind` | `'page' \| 'city'` |  | `city`: yeni şehre geçerken karakter geçer, 2,4 saniye. |
 | `onEnd` | `() => void` |  | Geçiş bitince çalışır. |
 
 <details>
@@ -353,7 +353,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `screen-transition.steps.fill` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
 | `screen-transition.steps.gap` | 16 px | `inner.lg` |
 | `screen-transition.steps.size` | 32 px |  |
-| `screen-transition.walk` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.lilac.surface` |
+| `screen-transition.walk` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
 
 </details>
 
@@ -361,4 +361,4 @@ Doğrudan okuduğu anlamsal değerler: `delay.pair` `layer.raised` `motion.fade`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>QuestionHeader</strong></td><td>Soru cümlesi ve onu okuyan dinle butonu.</td><td><a href="question-header.md">question-header.md</a></td><td></td></tr><tr><td><strong>CityWindow</strong></td><td>Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere.</td><td><a href="city-window.md">city-window.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>QuestionHeader</strong></td><td>Soru cümlesi ve onu okuyan dinle butonu.</td><td><a href="question-header.md">question-header.md</a></td><td></td></tr><tr><td><strong>CityWindow</strong></td><td>Dev patinin dört parmağından dört şehrin göründüğü, dokununca içine girilen pencere.</td><td><a href="city-window.md">city-window.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr></tbody></table>

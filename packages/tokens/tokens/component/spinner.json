@@ -1,5 +1,5 @@
 {
-  "$description": "Spinner: sırayla dolan dört parmak",
+  "$description": "Spinner: sırayla dolan dört parça",
   "spinner": {
     "size": {
       "$type": "dimension",

@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Sol sütun', selector: '.tg-match-pair__column', text: 'Çizimler. Kelimesi çift bulununca altında belirir.' },
-      { name: 'Parça', selector: '.tg-match-pair__piece', text: 'Büyük bir dokunma alanı. İki sütunun satırları hizadadır.' },
-      { name: 'Cümle', selector: '.tg-match-pair__message', text: 'Sıradaki işi ve sonucu söyler. Yeri baştan ayrılmıştır.' },
+      { name: 'Sol sütun', selector: '.ds-match-pair__column', text: 'Çizimler. Kelimesi çift bulununca altında belirir.' },
+      { name: 'Parça', selector: '.ds-match-pair__piece', text: 'Büyük bir dokunma alanı. İki sütunun satırları hizadadır.' },
+      { name: 'Cümle', selector: '.ds-match-pair__message', text: 'Sıradaki işi ve sonucu söyler. Yeri baştan ayrılmıştır.' },
     ],
   },
   rules: [

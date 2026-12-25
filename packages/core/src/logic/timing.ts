@@ -5,14 +5,14 @@ export const timing = {
   loadingShow: 1000,
   /** Bekleme bu süreyi geçince ne yapılabileceği yazılır. `delay.long` */
   loadingLong: 8000,
-  /** Birden çok parmak bu arayla dolar. `delay.toe` */
-  pawStagger: 110,
-  /** Bir parmağın dolması: kalkar, basar, oturur. `motion.paw-lift + motion.paw-press + motion.paw-settle` */
-  pawFill: 340,
-  /** Dördüncü parmaktan sonra şehir kutlamasına kadar geçen süre. `delay.breath` */
+  /** Birden çok parça bu arayla dolar. `delay.segment` */
+  emblemStagger: 110,
+  /** Bir parçanın dolması: kalkar, basar, oturur. `motion.emblem-lift + motion.emblem-press + motion.emblem-settle` */
+  emblemFill: 340,
+  /** Dördüncü parçadan sonra şehir kutlamasına kadar geçen süre. `delay.breath` */
   cityWait: 400,
-  /** Tofy'nin iki hareketi arasındaki en kısa nefes. `delay.breath` */
-  tofyBreath: 400,
+  /** Karakterin iki hareketi arasındaki en kısa nefes. `delay.breath` */
+  characterBreath: 400,
   /** Cevaptan sonra rengin geldiği süre. `motion.state` */
   answerColor: 100,
   /** Geri bildirim çubuğunun gelişi. `motion.open` */
@@ -23,10 +23,10 @@ export const timing = {
   reduced: 150,
   /** "Henüz değil" okunun bir turu. `budget.icon` */
   answerRetryTurn: 420,
-  /** Tofy'nin doğru cevap hareketi. `budget.correct` */
-  tofyCorrect: 900,
-  /** Tofy'nin "henüz değil" hareketi. `budget.not-yet` */
-  tofyNotYet: 1500,
+  /** Karakterin doğru cevap hareketi. `budget.correct` */
+  characterCorrect: 900,
+  /** Karakterin "henüz değil" hareketi. `budget.not-yet` */
+  characterNotYet: 1500,
   /** Görev bitti kutlaması. `budget.task-done` */
   taskCelebration: 1900,
   /** Şehir bitti kutlaması. `budget.city-done` */

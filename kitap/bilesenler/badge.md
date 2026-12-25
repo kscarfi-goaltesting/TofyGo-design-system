@@ -1,7 +1,7 @@
 ---
 description: "Bir şeyin durumunu ya da türünü bir iki kelimeyle söyleyen, dokunulmayan küçük etiket."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Badge"
   - "rozet etiket durum"
@@ -314,7 +314,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `children` (zorunlu) | `TextContent` |  | Bir ya da iki kelime. |
-| `tone` | `'neutral' \| 'primary' \| 'secondary' \| 'correct' \| 'not-yet' \| 'info' \| 'accent' \| 'critical' \| 'inverse'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
+| `tone` | `'neutral' \| 'primary' \| 'secondary' \| 'correct' \| 'not-yet' \| 'info' \| 'accent' \| 'danger' \| 'inverse'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
 | `emphasis` | `'subtle' \| 'strong'` | `'subtle'` | `strong` dolu zemindir; bir ekranda bir tane yeter. |
 | `icon` | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | `size` | `'sm' \| 'md'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
@@ -353,13 +353,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `badge.padding-block.md` | 4 px | `inner.xs` |
 | `badge.padding-icon.sm` | 4 px | `inner.xs` |
 | `badge.padding-icon.md` | 4 px | `inner.xs` |
-| `badge.radius` | 16 px |  |
+| `badge.radius` | 16 px | `radius.label` |
 | `badge.strong.accent.fill` | `#ffd966` | `fill.accent.default` |
 | `badge.strong.accent.text` | `#3a2462` | `text.on-accent` |
 | `badge.strong.correct.fill` | `#57b269` | `fill.correct.default` |
 | `badge.strong.correct.text` | `#3a2462` | `text.on-correct` |
-| `badge.strong.critical.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.critical.default` |
-| `badge.strong.critical.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-critical` |
+| `badge.strong.danger.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.danger.default` |
+| `badge.strong.danger.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-danger` |
 | `badge.strong.info.fill` | açık `#8350da`, koyu `#b596e9` | `fill.info.default` |
 | `badge.strong.info.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-info` |
 | `badge.strong.inverse.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.inverse.default` |
@@ -373,14 +373,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `badge.strong.secondary.fill` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `badge.strong.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `badge.subtle.accent.border` | `#ffd966` | `fill.accent.default` |
-| `badge.subtle.accent.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.sun.surface` |
+| `badge.subtle.accent.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.notice.surface` |
 | `badge.subtle.accent.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `badge.subtle.correct.border` | `#57b269` | `fill.correct.default` |
 | `badge.subtle.correct.fill` | `#c8f0d0` | `fill.correct.subtle` |
 | `badge.subtle.correct.text` | `#3a2462` | `text.on-correct-subtle` |
-| `badge.subtle.critical.border` | açık `#3a2462`, koyu `#f7f5ff` | `border.critical` |
-| `badge.subtle.critical.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.critical.subtle` |
-| `badge.subtle.critical.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-critical-subtle` |
+| `badge.subtle.danger.border` | açık `#3a2462`, koyu `#f7f5ff` | `border.danger` |
+| `badge.subtle.danger.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.danger.subtle` |
+| `badge.subtle.danger.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-danger-subtle` |
 | `badge.subtle.info.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `badge.subtle.info.fill` | açık `#e3ddfc`, koyu `#4a3175` | `fill.info.subtle` |
 | `badge.subtle.info.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-info-subtle` |

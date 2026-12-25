@@ -1,4 +1,4 @@
-import type { MatchPairItem } from '@tofygo/core';
+import type { MatchPairItem } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -22,7 +22,7 @@ describe('MatchPair', () => {
     expect(onSound.mock.calls.map(([sound]) => sound)).toEqual(['select', 'match']);
     expect(said(container)).toBe('key: pair found.');
     for (const side of [l, r]) await expect.element(side.getByRole('button', { name: 'key Yes', exact: true })).toHaveAttribute('aria-disabled', 'true');
-    expect(container.querySelectorAll('.tg-face-badge').length).toBe(2);
+    expect(container.querySelectorAll('.ds-face-badge').length).toBe(2);
     await vi.waitFor(() => expectNoAxeProblems(container));
   });
 
@@ -39,9 +39,9 @@ describe('MatchPair', () => {
     const { container, getByRole, onSound } = await render(<MatchPair label="Match the words" left={left} right={right} />);
     await userEvent.click(getByRole('group', { name: 'Left side' }).getByRole('button', { name: 'key' }));
     await userEvent.click(getByRole('group', { name: 'Right side' }).getByRole('button', { name: 'tea' }));
-    expect(container.querySelectorAll('[data-status=not-yet].tg-match-pair__piece').length).toBe(2);
+    expect(container.querySelectorAll('[data-status=not-yet].ds-match-pair__piece').length).toBe(2);
     expect(onSound.mock.calls).toEqual([['select']]);
-    await vi.waitFor(() => expect(container.querySelectorAll('[data-status=not-yet].tg-match-pair__piece').length).toBe(0), { timeout: 3000 });
+    await vi.waitFor(() => expect(container.querySelectorAll('[data-status=not-yet].ds-match-pair__piece').length).toBe(0), { timeout: 3000 });
     expect(said(container)).toBe('Not a pair yet.');
   });
 
@@ -71,7 +71,7 @@ describe('MatchPair', () => {
         <MatchPair label="Match the words" left={left} right={long} />
       </div>,
     );
-    expect(container.querySelector('.tg-match-pair')!.scrollWidth).toBeLessThanOrEqual(280);
+    expect(container.querySelector('.ds-match-pair')!.scrollWidth).toBeLessThanOrEqual(280);
     const tops = (side: string) => [...container.querySelectorAll(`[aria-label="${side}"] button`)].map((node) => Math.round(node.getBoundingClientRect().top));
     expect(tops('Left side')).toEqual(tops('Right side'));
   });

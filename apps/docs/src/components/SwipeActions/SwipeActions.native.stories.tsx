@@ -1,10 +1,10 @@
-import { EditIcon, PrinterIcon, TrashIcon } from '@tofygo/icons';
-import { Card, List, ListItem, Stack, SwipeActions, Text } from '@tofygo/ui';
+import { EditIcon, PrinterIcon, TrashIcon } from '@ds/icons';
+import { Card, List, ListItem, Stack, SwipeActions, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const go = () => {};
 const print = { id: 'print', label: 'Print', icon: PrinterIcon, onPress: go };
-const remove = { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'critical', onPress: go } as const;
+const remove = { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: go } as const;
 
 const meta = {
   id: 'swipe-actions',
@@ -36,7 +36,7 @@ export const Overview: Story = {
         menuLabel="İşlemler: Deniz’in okuma raporu"
         actions={[
           { id: 'rename', label: 'Yeniden adlandır', icon: EditIcon, onPress: go },
-          { id: 'delete', label: 'Sil', icon: TrashIcon, tone: 'critical', onPress: go },
+          { id: 'delete', label: 'Sil', icon: TrashIcon, tone: 'danger', onPress: go },
         ]}
       >
         <ListItem title="Deniz’in bu haftaki okuma ve dinleme raporu" description="Üç şehir, on iki kelime" />

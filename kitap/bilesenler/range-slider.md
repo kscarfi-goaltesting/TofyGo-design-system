@@ -1,7 +1,7 @@
 ---
 description: "Bir aralığın iki ucunu aynı şeritte seçtiren yetişkin alanı."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "RangeSlider"
   - "aralık kaydırıcı en az en çok"

@@ -1,7 +1,7 @@
 ---
 description: "Bir butona bağlı, bir cümlelik açıklama."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "Tooltip"
   - "bilgi balonu açıklama balonu"
@@ -331,7 +331,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `tooltip.gap` | 8 px | `space.xs` |
 | `tooltip.padding` | 12 px | `inner.md` |
 | `tooltip.padding-block` | 8 px | `inner.sm` |
-| `tooltip.radius` | 12 px |  |
+| `tooltip.radius` | 12 px | `radius.control.xs` |
 | `tooltip.text` | açık `#ffffff`, koyu `#3a2462` | `text.inverse` |
 | `tooltip.type` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `tooltip.width` | 280 px |  |

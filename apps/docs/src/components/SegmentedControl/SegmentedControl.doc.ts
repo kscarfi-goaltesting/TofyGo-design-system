@@ -12,10 +12,10 @@ export default {
   anatomy: {
     story: 'WithIcons',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Ne seçildiğini söyler. Ekrandan belliyse gizlenebilir, okunmayı sürdürür.' },
-      { name: 'Oyuk', selector: '.tg-segmented-control__track', text: 'Parçaların durduğu açık mor yatak.' },
-      { name: 'Kayan zemin', selector: '.tg-segmented-control__ground', text: 'Seçilenin altına kayar. Kenarı seçimi renkten başka biçimle de gösterir.' },
-      { name: 'Parça', selector: '.tg-segmented-control__text', text: 'Bir ya da iki kelime, istenirse ikonla.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Ne seçildiğini söyler. Ekrandan belliyse gizlenebilir, okunmayı sürdürür.' },
+      { name: 'Oyuk', selector: '.ds-segmented-control__track', text: 'Parçaların durduğu açık mor yatak.' },
+      { name: 'Kayan zemin', selector: '.ds-segmented-control__ground', text: 'Seçilenin altına kayar. Kenarı seçimi renkten başka biçimle de gösterir.' },
+      { name: 'Parça', selector: '.ds-segmented-control__text', text: 'Bir ya da iki kelime, istenirse ikonla.' },
     ],
   },
   rules: [

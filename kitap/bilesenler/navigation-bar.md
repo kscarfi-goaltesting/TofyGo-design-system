@@ -1,7 +1,7 @@
 ---
 description: "Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü."
 icon: compass
-tone: mint
+tone: success
 keywords:
   - "NavigationBar"
   - "alt menü alt çubuk gezinme"
@@ -336,7 +336,7 @@ export default function Example() {
   const items = pages.map((item) => (item.id === page ? { ...item, notice: undefined } : item));
   return (
     <Stack gap="none" align="stretch">
-      <Surface tone="lilac" paw="bottom-right">
+      <Surface tone="calm" emblem="bottom-right">
         <Heading level={1}>{pages.find((item) => item.id === page)?.label}</Heading>
       </Surface>
       <NavigationBar items={items} value={page} onChange={setPage} />
@@ -368,7 +368,7 @@ export default function Example() {
   const items = pages.map((item) => (item.id === page ? { ...item, notice: undefined } : item));
   return (
     <Stack gap="none" align="stretch">
-      <Surface tone="lilac" paw="bottom-right">
+      <Surface tone="calm" emblem="bottom-right">
         <Heading level={1}>{pages.find((item) => item.id === page)?.label}</Heading>
       </Surface>
       <NavigationBar items={items} value={page} onChange={setPage} />

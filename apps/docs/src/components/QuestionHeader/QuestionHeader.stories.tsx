@@ -1,4 +1,4 @@
-import { AnswerGroup, Card, LearningImage, QuestionHeader, Stack, TofyProvider } from '@tofygo/ui';
+import { AnswerGroup, Card, LearningImage, QuestionHeader, Stack, AppProvider } from '@ds/ui';
 import { silentAudio } from '../../media/demo-sound.ts';
 import { pictures } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -12,9 +12,9 @@ const meta = {
   args: { children: 'What is the talk about?', audio: 'talk.mp3', position: 'Question 6 of 10' },
   decorators: [
     (Story) => (
-      <TofyProvider createAudio={sentence}>
+      <AppProvider createAudio={sentence}>
         <Story />
-      </TofyProvider>
+      </AppProvider>
     ),
   ],
 } satisfies Meta<typeof QuestionHeader>;

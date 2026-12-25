@@ -62,7 +62,7 @@ Aralık 2026. Rakamlar Duolingo'nun ya da iş ortağının kendi beyanıdır; ba
 
 - **Onlar:** Çoğu alıştırmada cümleyi bir karakter söylüyor. Doğru cevapta her karakterin kendi hareketi var; art arda doğruda ders ortasında da görünüyorlar [B16]. Soru sürerken göz kırpıyor, cevaptan sonra tepki veriyorlar [B3]. Aynı kişiler bütün uygulamada karşınıza çıkıyor [A].
 - **Neden işe yarıyor:** Kendi kişiliği olan karakter ilgiyi canlı tutuyor [R, s. 7].
-- **Bizde:** Tek karakter var: Tofy. Cevaptan sonra, kutlamada, yol haritasında ve boş ekranda görünür. Sırayı `TofyStage` tutar.
+- **Bizde:** Tek karakter var: Tofy. Cevaptan sonra, kutlamada, yol haritasında ve boş ekranda görünür. Sırayı `CharacterStage` tutar.
 - **Almadık:** Sorunun yanında duran karakter. Yüzü ipucu verebilir ve dikkati sorudan alır. Tofy kelime de söylemez; kelimeyi çocuk söyler.
 
 ### Hareket düzeni: Rive ve Lottie
@@ -78,7 +78,7 @@ Aralık 2026. Rakamlar Duolingo'nun ya da iş ortağının kendi beyanıdır; ba
 |---|---|---|---|
 | Buton | Alt kenarı koyu ve kabarık; basınca dibine iniyor [Ü3]. Nedenini anlatan resmî yazı yok | `Button` düzdür: 2 px iner, ton koyulaşır, iz yavaş silinir | Kabarık kenar |
 | Şık | Çocuk uygulamasında sonucu ses, renk ve hareket birlikte anlatıyor [R, s. 10]. Bileşen kuralı için kaynak yok | `AnswerOption`: dokunuş cevaptır, renk 100 ms içinde gelir | Yeşil parlama [R, s. 13]. Bizde renk gelir ve kalır |
-| İlerleme | Yol üstünde ilerleme sürekli görünüyor [R, s. 6] | `LessonProgress` "6 / 10" yazar, `PawProgress` dört parmağı doldurur | Yüzde |
+| İlerleme | Yol üstünde ilerleme sürekli görünüyor [R, s. 6] | `LessonProgress` "6 / 10" yazar, `SkillProgress` dört parmağı doldurur | Yüzde |
 | Geri bildirim çubuğu | Ekran kataloğuna göre altta yeşil çubuk ve "Continue" [Ü4]. Resmî anlatım yok | `FeedbackBar` beyazdır, renk yalnızca ikonda | Bütün çubuğu boyamak |
 | Kart | Sekme yenilemesindeki ayrıntı iki aramada farklı özetlendi, bu yüzden yazmadık | `Card`: köşe 24, tek ikon, tek cümle, gölgesiz | – |
 | Sekme | Ortak çerçeve, az yazı stili, sabit başlık yeri [B13] | `NavigationBar` ve `Tabs`: her öğede kelime, seçim biçimle de belli | – |
@@ -189,7 +189,7 @@ Bunlar Duolingo'nun tanınan izleri. TofyGo'da hiçbiri bulunmaz:
 | Boşluk | Kutu yerine boşluk, sabit başlık | 8'in katı, sabit başlık yeri | İlke alındı |
 | Çizim ve ikon | Sade leke, güçlü siluet | Solar Bold ve 19 TofyGo ikonu | İlke alındı |
 | Karakter | Kalabalık kadro, soruda da var | Tek Tofy, cevaptan sonra | Uyarlandı |
-| Hareket aracı | Rive, durum şeması | Lottie ve SVG, sırayı `TofyStage` tutar | Uyarlandı |
+| Hareket aracı | Rive, durum şeması | Lottie ve SVG, sırayı `CharacterStage` tutar | Uyarlandı |
 | Buton | Kabarık, dibine iner | Düz, 2 px iner, iz bırakır | Uyarlandı |
 | Cevap anı | Ses, renk ve hareket birlikte | Renk, işaret, çubuk, sonra Tofy | Uyarlandı |
 | Kutlama | Sık ve büyüyen | İşin büyüklüğü kadar: görev ve şehir | Uyarlandı |
@@ -228,11 +228,11 @@ TofyGo'nun eğlencesi kendi dünyasından gelir: dev pati izi, damga, parmaktan 
 | `AnswerGroup` | Şıklar birlikte belirir, teker teker gelmez. Denenen şık işaretli kalır, öbürleri açıktır | Giriş `opacity` 150 | Sırayla gelen şık çocuğu bekletir ve sırası ipucu sanılır |
 | `FeedbackBar` | Cümle aynı kalır, doğru sesinin dört hâli sırayla çalar. "Henüz değil" sesi yarım kalır; sonraki doğru onu tamamlar | Çubuk `flow` 280, ardından Tofy 900 ya da 1500 | Dört hâl markanındır, sıra rastgele değildir. Uygulama kendi cümlesini verebilir; işi över, çocuğu değil |
 | `LessonProgress` | Geçilen her soru çubukta küçük bir çentik bırakır. Doğru ile "henüz değil" aynı çentiği bırakır | "Next" ile birlikte `flow` 360, sonra çentik `opacity` 150 | Cevap anında kıpırdamaz; göz tek yere gider |
-| `PawProgress` | Dolan parmak kendi notasını çalar. Dolu parmağa dokununca yeniden basar; dördü sırayla markanın ezgisini verir | Parmak 340 (120 + 80 + 140), arada 110 | İsteğe bağlı prop; açıkken parmaklar gerçek buton olur, kapalıyken görsel. Ödül vermez, sayı tutmaz |
+| `SkillProgress` | Dolan parmak kendi notasını çalar. Dolu parmağa dokununca yeniden basar; dördü sırayla markanın ezgisini verir | Parmak 340 (120 + 80 + 140), arada 110 | İsteğe bağlı prop; açıkken parmaklar gerçek buton olur, kapalıyken görsel. Ödül vermez, sayı tutmaz |
 | `Stamp`, `PassportPage` | Damga yukarıdan iner, sayfa 2 px birlikte basılır, mürekkep halkası açılır, damga eğik kalır. Eski damgaya dokununca kalkar, şehri ve günü söyler | `lift` 240, `press` 80, halka 380. Bütün sahne en çok 2800 | Çocuk toplamayı seviyor [R, s. 11]. Boş yer kesik çizgidir, "eksik" denmez |
 | `ScreenTransition` | Sayfa yana kayarken gidilen yöne doğru birkaç adım izi görünür ve silinir | `flow` 280, izler aynı sürenin içinde `opacity` | İz burada "yol"dur. Yalnızca `child`, hiç bekletmez |
 | `AudioButton`, `QuestionHeader`, `LearningImage`, `SpeechBubble` | Okunan kelimenin altı çizilir, ses ilerledikçe çizgi sonraki kelimeye geçer | Kelime başına `opacity` 100. İkon dalgası başlangıçta bir kez, 420 | Anlatılan kelimeyi göstermek onların da yöntemi [R, s. 3]. Kelime zamanlaması verilmemişse çizgi hiç çıkmaz |
-| `TofyStage` | Soru olmayan ekranda Tofy'ye dokununca selam verir. Ödülü ve sayacı yoktur | `merhaba` 2,2 sn, arada en az 400 ms nefes | Gerçek butondur, adı "Say hi to Tofy". Ses çalarken cevap vermez. `merhaba` bugün yalnızca karşılamada; karar 0011 güncellenmeli |
+| `CharacterStage` | Soru olmayan ekranda Tofy'ye dokununca selam verir. Ödülü ve sayacı yoktur | `merhaba` 2,2 sn, arada en az 400 ms nefes | Gerçek butondur, adı "Say hi to Tofy". Ses çalarken cevap vermez. `merhaba` bugün yalnızca karşılamada; karar 0011 güncellenmeli |
 
 ### Oyun ve yolculuk
 
@@ -253,7 +253,7 @@ TofyGo'nun eğlencesi kendi dünyasından gelir: dev pati izi, damga, parmaktan 
 | `InkCounter` | Mürekkep damlası biten görevden kalkar, sayaca düşer, rakam yukarı kayar | `lift` 160 ve `settle` 240 | Yalnızca artar. Ekran okuyucu bir kez duyurur |
 | `Celebration` | "Pati çak" çocuğun dokunmasını bekler; çocuk çakınca yıldızlar sırayla basılır. Cümle yapılan işi söyler. Zeminde tek dev iz birkaç derece dönerek yerleşir | Görev 1900, şehir 2800. Yıldız `press` 80 ve `settle` 180, arada 110. Bir kez | Çocuk dokunmazsa da biter. Ağdan veri beklemez [B1] |
 | `NavigationBar` | Seçilen ikon basar, altında yastık biçimli bir işaret belirir | İkon en çok 420, işaret `settle` 240 | Bir kez oynar. Kelime koyulaşır; kalınlaşırsa genişlik değişir |
-| `LoadingPaws` | 8 saniyeden uzun beklemede çocuk patiyi çalabilir: "Tap the paw while we pack." | Parmak 480. İlk 1 saniye boş | Dokunuş yüklemeyi etkilemez. Tofy yok. Azaltılmış harekette parmaklar sabit, yazı değişir |
+| `LoadingState` | 8 saniyeden uzun beklemede çocuk patiyi çalabilir: "Tap the paw while we pack." | Parmak 480. İlk 1 saniye boş | Dokunuş yüklemeyi etkilemez. Tofy yok. Azaltılmış harekette parmaklar sabit, yazı değişir |
 | `DayDone` | Zeminde dev iz, önünde dinlenen Tofy. Tek buton kapatır; yeni ders butonu yok | `mola` bir tur, sonra durur | Mola da kutlanır [R, s. 11] |
 
 ### Genel bileşenler

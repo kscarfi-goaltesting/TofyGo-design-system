@@ -1,22 +1,22 @@
-.tg-keyboard-hint {
+.ds-keyboard-hint {
   position: absolute;
-  z-index: var(--tg-layer-raised);
-  inset-block-start: calc(100% + var(--tg-space-sm));
+  z-index: var(--ds-layer-raised);
+  inset-block-start: calc(100% + var(--ds-space-sm));
   inset-inline: 0;
   inline-size: fit-content;
   max-inline-size: 100%;
   margin-inline: auto;
-  padding: var(--tg-space-xs) var(--tg-space-sm);
-  border-radius: var(--tg-radius-control-sm);
-  background-color: var(--tg-surface-inverse);
-  color: var(--tg-text-inverse);
-  font: var(--tg-type-helper-strong);
+  padding: var(--ds-space-xs) var(--ds-space-sm);
+  border-radius: var(--ds-radius-control-sm);
+  background-color: var(--ds-surface-inverse);
+  color: var(--ds-text-inverse);
+  font: var(--ds-type-helper-strong);
   text-align: center;
   pointer-events: none;
-  animation: tg-fade var(--tg-motion-fade) backwards;
+  animation: ds-fade var(--ds-motion-fade) backwards;
 }
 
 /* Klavye bu grupta değilken yalnızca okuyucu içindir. `visibility` alan bırakırdı ve kayan kutuyu uzatırdı. */
-.tg-keyboard-hint:where([data-quiet], :not(:has(:focus-visible) > *)) {
+.ds-keyboard-hint:where([data-quiet], :not(:has(:focus-visible) > *)) {
   display: none;
 }

@@ -1,7 +1,7 @@
 ---
 description: "Önce kelime duyulur. Efekt onun arkasında kalır."
 icon: volume-high
-tone: sun
+tone: notice
 keywords:
   - "efekt"
   - "haptic"
@@ -60,15 +60,15 @@ npm install https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases
 {% code title="Root.tsx" %}
 ```tsx
 import { loadSound } from '@tofygo/motion';
-import { TofyProvider } from '@tofygo/react';
+import { AppProvider } from '@tofygo/react';
 
-<TofyProvider
+<AppProvider
   onSound={async (name) => {
     await new Audio(await loadSound(name)).play();
   }}
 >
   <App />
-</TofyProvider>;
+</AppProvider>;
 ```
 {% endcode %}
 
@@ -80,7 +80,7 @@ import { TofyProvider } from '@tofygo/react';
 ```tsx
 import { createAudioPlayer } from 'expo-audio';
 import { soundSources } from '@tofygo/motion/native';
-import { TofyProvider, type SoundName } from '@tofygo/react-native';
+import { AppProvider, type SoundName } from '@tofygo/react-native';
 
 /** Efekti çalar, bitince çalıcıyı bırakır. Bırakılmayan çalıcılar bellekte birikir. */
 const playSound = (name: SoundName) => {
@@ -91,9 +91,9 @@ const playSound = (name: SoundName) => {
   player.play();
 };
 
-<TofyProvider onSound={playSound}>
+<AppProvider onSound={playSound}>
   <App />
-</TofyProvider>;
+</AppProvider>;
 ```
 {% endcode %}
 

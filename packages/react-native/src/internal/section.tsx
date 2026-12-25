@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { ChevronDownIcon } from '@tofygo/icons';
+import { ChevronDownIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Text } from '../Text/Text.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { animate, fade, transition } from './motion.ts';
 
 /** Kapalıyken aşağıyı, açıkken yukarıyı gösteren ok: Accordion ve Collapsible. */

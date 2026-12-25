@@ -1,4 +1,4 @@
-import { Button, Card, DescriptionList, Pagination, Stack } from '@tofygo/ui';
+import { Button, Card, DescriptionList, Pagination, Stack } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const none = () => {};

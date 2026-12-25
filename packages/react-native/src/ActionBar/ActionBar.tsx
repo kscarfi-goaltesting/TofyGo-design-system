@@ -1,8 +1,8 @@
 import { use } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import type { ActionBarProps as CoreActionBarProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { ActionBarProps as CoreActionBarProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { ContainerScope, RowContext, useContainer } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 

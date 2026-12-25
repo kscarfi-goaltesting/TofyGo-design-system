@@ -1,7 +1,7 @@
 ---
 description: "Bir listede ad ya da kelime aratır; yazdıkça sonuç gelir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "SearchField"
   - "arama kutusu arama alanı ara"

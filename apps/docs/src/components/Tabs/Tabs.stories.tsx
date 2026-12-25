@@ -1,6 +1,6 @@
-import { tabsSizes } from '@tofygo/core';
-import { BookIcon, CityIcon, PassportStampIcon } from '@tofygo/icons';
-import { Card, Grid, ListItem, Stack, Tabs, Text } from '@tofygo/ui';
+import { tabsSizes } from '@ds/core';
+import { BookIcon, CityIcon, PassportStampIcon } from '@ds/icons';
+import { Card, Grid, ListItem, Stack, Tabs, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const tabs = [

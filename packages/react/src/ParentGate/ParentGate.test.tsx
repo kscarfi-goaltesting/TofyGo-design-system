@@ -53,7 +53,7 @@ describe('ParentGate', () => {
   it('tutmayan cevapta suçlamaz ve kilitlenmez: yeni soru gelir ve söylenir, tuşlar yerinden oynamaz', async () => {
     await openGate();
     const top = () => answer().element().getBoundingClientRect().top;
-    await expect.poll(() => gate().element().closest('.tg-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
+    await expect.poll(() => gate().element().closest('.ds-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
     const before = top();
     for (const next of ['What is 15 × 4?', 'What is 16 × 5?']) {
       await userEvent.type(answer(), '11{Enter}');
@@ -83,7 +83,7 @@ describe('ParentGate', () => {
   it('açıkken erişilebilirlik sorunu yok', async () => {
     await openGate();
     await userEvent.type(answer(), '11{Enter}');
-    await expect.poll(() => gate().element().closest('.tg-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
+    await expect.poll(() => gate().element().closest('.ds-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
     await expectNoAxeProblems(document.body);
   });
 

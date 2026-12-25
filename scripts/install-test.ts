@@ -7,7 +7,7 @@ import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
 import { packAll } from './pack.ts';
 import { serve } from './lib/serve.ts';
-import { catalog, root, tarball, type PackageName } from './lib/site.ts';
+import { branded, catalog, defaultBrand, root, tarball, type PackageName } from './lib/site.ts';
 
 /**
  * Paketleri boş bir web ve boş bir telefon projesine kurar: `node scripts/install-test.ts [--web] [--native] [--lint] [--dir klasör]`.
@@ -16,7 +16,7 @@ import { catalog, root, tarball, type PackageName } from './lib/site.ts';
  */
 const args = process.argv.slice(2);
 const at = args.indexOf('--dir');
-const work = at >= 0 && args[at + 1] ? resolve(args[at + 1]!) : mkdtempSync(join(tmpdir(), 'tofygo-kurulum-'));
+const work = at >= 0 && args[at + 1] ? resolve(args[at + 1]!) : mkdtempSync(join(tmpdir(), 'kurulum-'));
 const wants = (name: string) => args.includes(`--${name}`) || !['--web', '--native', '--lint'].some((each) => args.includes(each));
 const env = { ...process.env, CI: '1', EXPO_NO_TELEMETRY: '1', EXPO_OFFLINE: '1', NEXT_TELEMETRY_DISABLED: '1' };
 
@@ -52,18 +52,18 @@ const versions = (...names: string[]) => Object.fromEntries(names.map((name) => 
 interface Row { name: string; web: boolean; native: boolean; audience: string[] }
 const { components } = JSON.parse(readFileSync(join(root, 'docs/bilesen-matrisi.json'), 'utf8')) as { components: Row[] };
 
-/** Belgedeki örnekler ve soru ekranı, `@tofygo/ui` yerine kurulan paketin adıyla. */
+/** Belgedeki örnekler ve soru ekranı, `@ds/ui` yerine kurulan paketin adıyla. */
 function copyExamples(dir: string, platform: 'web' | 'native', library: string): Row[] {
   mkdirSync(join(dir, 'examples'), { recursive: true });
   const rows = components.filter((row) => row[platform]);
   const adapt = (from: string, to: string) => {
     const code = platformCode(readFileSync(from, 'utf8'), platform);
-    writeFileSync(join(dir, to), code);
+    writeFileSync(join(dir, to), branded(code));
     // Örneğin çağırdığı ses, video ve resim: geliştiricinin kendi dosyasının yerini tutar.
     for (const [, file] of code.matchAll(/require\('\.\/([^']+)'\)/g)) {
       const asset = join(dir, dirname(to), file!);
       mkdirSync(dirname(asset), { recursive: true });
-      cpSync(join(root, file!.endsWith('.webp') ? 'packages/art/assets/teaching/greenhouse.webp' : 'packages/motion/assets/sound/gecis.m4a'), asset);
+      cpSync(join(root, file!.endsWith('.webp') ? 'packages/art/generated/assets/teaching/greenhouse.webp' : 'packages/motion/generated/assets/sound/gecis.m4a'), asset);
     }
   };
   for (const { name } of rows) {
@@ -73,7 +73,7 @@ function copyExamples(dir: string, platform: 'web' | 'native', library: string):
     adapt(file, `examples/${name}.tsx`);
   }
   adapt(join(root, 'apps/docs/src/screens/Question/Question.tsx'), 'Question.tsx');
-  writeFileSync(join(dir, 'examples.ts'), `${rows.map(({ name }, index) => `import E${index} from './examples/${name}.tsx';`).join('\n')}\nimport type { ComponentType } from 'react';\nimport type { CreateSpeech } from '${library}';\n\n/** Mikrofonu olmayan cihaz: SpeakButton örneği bunu ister. */\nexport const createSpeech: CreateSpeech = () => ({ start: () => {}, stop: () => {}, cancel: () => {}, dispose: () => {} });\n\nexport const examples: { name: string; audience: 'child' | 'adult'; Example: ComponentType<never> }[] = [\n${rows.map(({ name, audience }, index) => `  { name: '${name}', audience: '${audience.includes('child') ? 'child' : 'adult'}', Example: E${index} },`).join('\n')}\n];\n`);
+  writeFileSync(join(dir, 'examples.ts'), branded(`${rows.map(({ name }, index) => `import E${index} from './examples/${name}.tsx';`).join('\n')}\nimport type { ComponentType } from 'react';\nimport type { CreateSpeech } from '${library}';\n\n/** Mikrofonu olmayan cihaz: SpeakButton örneği bunu ister. */\nexport const createSpeech: CreateSpeech = () => ({ start: () => {}, stop: () => {}, cancel: () => {}, dispose: () => {} });\n\nexport const examples: { name: string; audience: 'child' | 'adult'; Example: ComponentType<never> }[] = [\n${rows.map(({ name, audience }, index) => `  { name: '${name}', audience: '${audience.includes('child') ? 'child' : 'adult'}', Example: E${index} },`).join('\n')}\n];\n`));
   writeFileSync(join(dir, 'questions.ts'), `export const questions = [
   { id: 'trip', title: 'What is the talk about?', audio: 'talk.mp3', options: [{ value: 'trip', label: 'A school trip' }, { value: 'fair', label: 'A science fair' }], answer: 'trip', hint: 'Listen for the word “bus”.' },
 ];
@@ -82,10 +82,10 @@ function copyExamples(dir: string, platform: 'web' | 'native', library: string):
 }
 
 /** Başlangıç sayfasında, kitapta ve AGENTS.md içinde duran kök kodu. */
-const copyRoot = (dir: string, platform: 'web' | 'native') => cpSync(join(root, `apps/docs/src/doc/first-screen/${platform}-root.tsx`), join(dir, 'Root.tsx'));
+const copyRoot = (dir: string, platform: 'web' | 'native') => writeFileSync(join(dir, 'Root.tsx'), branded(readFileSync(join(root, `apps/docs/src/doc/first-screen/${platform}-root.tsx`), 'utf8')));
 
 /** İki telefon projesinin ortak yarısı: soru ekranı ve bütün örnekler tek ekranda. Kökü ayrı yazılır. */
-const phoneApp = `import { ToastProvider, TofyProvider, type CreateSpeech } from '@tofygo/react-native';
+const phoneApp = `import { ToastProvider, AppProvider, type CreateSpeech } from '@ds/react-native';
 import type { ComponentType } from 'react';
 import { ScrollView } from 'react-native';
 import { createSpeech, examples } from './examples.ts';
@@ -94,7 +94,7 @@ import { questions } from './questions.ts';
 
 function Shown({ audience, Example }: { audience: 'child' | 'adult'; Example: ComponentType<never> }) {
   const View = Example as ComponentType<{ createSpeech: CreateSpeech }>;
-  return <TofyProvider audience={audience}><View createSpeech={createSpeech} /></TofyProvider>;
+  return <AppProvider audience={audience}><View createSpeech={createSpeech} /></AppProvider>;
 }
 
 export default function App() {
@@ -107,7 +107,8 @@ export default function App() {
 }
 `;
 const peers = Object.keys((JSON.parse(readFileSync(join(root, 'packages/react-native/package.json'), 'utf8')) as { peerDependencies: Record<string, string> }).peerDependencies);
-const phonePackages = () => ({ '@tofygo/react-native': url('react-native'), '@tofygo/icons': url('icons'), '@tofygo/art': url('art'), '@tofygo/motion': url('motion'), ...versions(...peers) });
+const own = (...names: PackageName[]) => Object.fromEntries(names.map((name) => [`${defaultBrand.scope}/${name}`, url(name)]));
+const phonePackages = () => ({ ...own('react-native', 'icons', 'art', 'motion'), ...versions(...peers) });
 
 const packages = join(work, 'paket');
 const store = await serve((mkdirSync(packages, { recursive: true }), packages));
@@ -127,9 +128,9 @@ process.exit(failures.length ? 1 : 0);
 
 async function web(dir: string) {
   mkdirSync(join(dir, 'src'), { recursive: true });
-  const rows = copyExamples(join(dir, 'src'), 'web', '@tofygo/react');
-  const write = (path: string, text: string) => writeFileSync(join(dir, path), text);
-  write('package.json', JSON.stringify({ name: 'deneme-web', private: true, type: 'module', dependencies: { '@tofygo/react': url('react'), '@tofygo/icons': url('icons'), '@tofygo/art': url('art'), ...versions('react', 'react-dom') }, devDependencies: versions('vite', '@vitejs/plugin-react', 'typescript', '@types/react', '@types/react-dom') }, null, 2));
+  const rows = copyExamples(join(dir, 'src'), 'web', '@ds/react');
+  const write = (path: string, text: string) => writeFileSync(join(dir, path), branded(text));
+  write('package.json', JSON.stringify({ name: 'deneme-web', private: true, type: 'module', dependencies: { ...own('react', 'icons', 'art'), ...versions('react', 'react-dom') }, devDependencies: versions('vite', '@vitejs/plugin-react', 'typescript', '@types/react', '@types/react-dom') }, null, 2));
   write('tsconfig.json', JSON.stringify({ compilerOptions: { target: 'es2022', lib: ['es2023', 'dom', 'dom.iterable'], module: 'esnext', moduleResolution: 'bundler', jsx: 'react-jsx', strict: true, noEmit: true, allowImportingTsExtensions: true, skipLibCheck: false, types: ['vite/client'] }, include: ['src'] }));
   write('vite.config.js', `import react from '@vitejs/plugin-react';\nexport default { plugins: [react()], build: { rollupOptions: { input: process.env.SSR ? undefined : ['index.html', 'examples.html'] } } };\n`);
   write('index.html', '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Question</title><div id="root"></div><script type="module" src="/src/main.tsx"></script></html>');
@@ -146,14 +147,14 @@ import Root from './Root.tsx';
 
 createRoot(document.getElementById('root')!).render(<Root />);
 `);
-  write('src/page.tsx', `import { ToastProvider, TofyProvider } from '@tofygo/react';
-import type { CreateSpeech } from '@tofygo/react';
+  write('src/page.tsx', `import { ToastProvider, AppProvider } from '@ds/react';
+import type { CreateSpeech } from '@ds/react';
 import type { ComponentType } from 'react';
 import { createSpeech } from './examples.ts';
 
 export function Page({ audience, Example }: { audience: 'child' | 'adult'; Example: ComponentType<never> }) {
   const View = Example as ComponentType<{ createSpeech: CreateSpeech }>;
-  return <TofyProvider audience={audience} theme="light"><ToastProvider><View createSpeech={createSpeech} /></ToastProvider></TofyProvider>;
+  return <AppProvider audience={audience} theme="light"><ToastProvider><View createSpeech={createSpeech} /></ToastProvider></AppProvider>;
 }
 `);
   write('src/server.tsx', `import { renderToString } from 'react-dom/server';
@@ -162,8 +163,8 @@ import { Page } from './page.tsx';
 
 export const render = () => examples.map(({ name, audience, Example }) => ({ name, html: renderToString(<Page audience={audience} Example={Example} />) }));
 `);
-  write('src/hydrate.tsx', `import '@tofygo/react/styles.css';
-import '@tofygo/art/fonts.css';
+  write('src/hydrate.tsx', `import '@ds/react/styles.css';
+import '@ds/art/fonts.css';
 import { hydrateRoot } from 'react-dom/client';
 import { examples } from './examples.ts';
 import { Page } from './page.tsx';
@@ -223,11 +224,11 @@ document.documentElement.dataset.ready = 'true';
 
 async function native(dir: string) {
   mkdirSync(join(dir, 'src'), { recursive: true });
-  const rows = copyExamples(join(dir, 'src'), 'native', '@tofygo/react-native');
-  const write = (path: string, text: string) => writeFileSync(join(dir, path), text);
+  const rows = copyExamples(join(dir, 'src'), 'native', '@ds/react-native');
+  const write = (path: string, text: string) => writeFileSync(join(dir, path), branded(text));
   write('package.json', JSON.stringify({ name: 'deneme-telefon', private: true, main: 'index.js', dependencies: { ...phonePackages(), expo: version('expo'), 'expo-font': catalog['expo-font'] ?? '~58.0.12' }, devDependencies: versions('typescript', '@types/react') }, null, 2));
   write('app.json', JSON.stringify({ expo: { name: 'Deneme', slug: 'deneme' } }));
-  write('metro.config.js', `const { getDefaultConfig } = require('expo/metro-config');\nconst { withTofyMotion } = require('@tofygo/motion/metro');\n\nmodule.exports = withTofyMotion(getDefaultConfig(__dirname));\n`);
+  write('metro.config.js', `const { getDefaultConfig } = require('expo/metro-config');\nconst { withCharacterMotion } = require('@ds/motion/metro');\n\nmodule.exports = withCharacterMotion(getDefaultConfig(__dirname));\n`);
   write('tsconfig.json', JSON.stringify({ extends: 'expo/tsconfig.base', compilerOptions: { strict: true, noEmit: true, allowImportingTsExtensions: true }, include: ['src'] }));
   copyRoot(join(dir, 'src'), 'native');
   write('src/App.tsx', phoneApp);
@@ -244,18 +245,18 @@ async function native(dir: string) {
 /** Belgedeki kod denetçisi: iki ayar dosyası sayfadan olduğu gibi kopyalanır. Bozuk ekranı yakalamalı, doğrusuna dokunmamalıdır. */
 async function lint(dir: string) {
   mkdirSync(join(dir, 'src'), { recursive: true });
-  const write = (path: string, text: string) => writeFileSync(join(dir, path), text);
+  const write = (path: string, text: string) => writeFileSync(join(dir, path), branded(text));
   const shown = (page: string, start: RegExp) => {
     const [, code] = start.exec(readFileSync(join(root, page), 'utf8')) ?? [];
     if (!code) throw new Error(`${page} içinde ayar dosyası yok`);
     return code;
   };
-  write('package.json', JSON.stringify({ name: 'deneme-denetci', private: true, devDependencies: { '@tofygo/lint': url('lint'), ...versions('eslint', 'typescript-eslint', 'stylelint', 'typescript') } }));
+  write('package.json', JSON.stringify({ name: 'deneme-denetci', private: true, devDependencies: { ...own('lint'), ...versions('eslint', 'typescript-eslint', 'stylelint', 'typescript') } }));
   write('eslint.config.mjs', shown('kitap/baslangic/kurulum.md', /title="eslint\.config\.mjs" %\}\n```js\n([\s\S]*?)\n```/));
   write('stylelint.config.mjs', shown('AGENTS.md', /\/\/ stylelint\.config\.mjs\n([\s\S]*?)\n```/));
-  write('src/good.tsx', `export const Good = () => <p style={{ color: 'var(--tg-text-default)' }}>Not yet.</p>;\n`);
+  write('src/good.tsx', `export const Good = () => <p style={{ color: 'var(--ds-text-default)' }}>Not yet.</p>;\n`);
   write('src/bad.tsx', `export const Bad = () => <p style={{ color: '#ff0000' }}>You lost!</p>;\n`);
-  write('src/good.css', '.good { color: var(--tg-text-default); }\n');
+  write('src/good.css', '.good { color: var(--ds-text-default); }\n');
   write('src/bad.css', '.bad { color: #ff0000; }\n');
   await step('Kod denetçisi: boş projeye npm ile kuruldu', () => install(dir));
   await step('Kod denetçisi: belgedeki ayarla bozuk ekranı yakaladı, doğrusuna dokunmadı', async () => {
@@ -263,21 +264,21 @@ async function lint(dir: string) {
     await run(dir, 'npx', 'stylelint', 'src/good.css');
     const caught = async (...command: string[]) => run(dir, 'npx', ...command).then(() => '', (error: { stdout?: string; stderr?: string }) => `${error.stdout}${error.stderr}`);
     const said = (await caught('eslint', 'src/bad.tsx')) + (await caught('stylelint', 'src/bad.css'));
-    for (const rule of ['tofygo/no-raw-value', 'tofygo/no-forbidden-copy', 'bad.css']) if (!said.includes(rule)) throw new Error(`${rule} yakalanmadı\n${said}`);
+    for (const rule of [branded('ds/no-raw-value'), branded('ds/no-forbidden-copy'), 'bad.css']) if (!said.includes(rule)) throw new Error(`${rule} yakalanmadı\n${said}`);
   });
 }
 
 /** Expo'suz React Native (karar 0005): kütüphane Expo'ya ait bir paket istemez. Metro'nun kendisi iki platform için paketler; Gradle ve Xcode koşmaz. */
 async function bare(dir: string) {
   mkdirSync(join(dir, 'src'), { recursive: true });
-  const rows = copyExamples(join(dir, 'src'), 'native', '@tofygo/react-native');
-  const write = (path: string, text: string) => writeFileSync(join(dir, path), text);
+  const rows = copyExamples(join(dir, 'src'), 'native', '@ds/react-native');
+  const write = (path: string, text: string) => writeFileSync(join(dir, path), branded(text));
   write('package.json', JSON.stringify({ name: 'deneme-duz', private: true, main: 'index.js', dependencies: phonePackages(), devDependencies: versions('typescript', '@types/react', '@babel/core', '@babel/runtime', '@react-native/babel-preset', '@react-native/metro-config') }, null, 2));
   write('babel.config.js', `module.exports = { presets: ['module:@react-native/babel-preset'], plugins: ['react-native-worklets/plugin'] };\n`);
-  write('metro.config.js', `const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');\nconst { withTofyMotion } = require('@tofygo/motion/metro');\n\nmodule.exports = withTofyMotion(mergeConfig(getDefaultConfig(__dirname), {}));\n`);
+  write('metro.config.js', `const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');\nconst { withCharacterMotion } = require('@ds/motion/metro');\n\nmodule.exports = withCharacterMotion(mergeConfig(getDefaultConfig(__dirname), {}));\n`);
   write('tsconfig.json', JSON.stringify({ compilerOptions: { target: 'esnext', lib: ['esnext'], module: 'esnext', moduleResolution: 'bundler', customConditions: ['react-native'], jsx: 'react-jsx', strict: true, noEmit: true, allowImportingTsExtensions: true, skipLibCheck: true, types: ['react-native'] }, include: ['src'] }));
   // `useFonts` Expo'nundur. Düz projede üç font uygulamanın içine konur, kök yalnızca iki sağlayıcıdır.
-  write('src/Root.tsx', `import { SafeAreaProvider } from 'react-native-safe-area-context';\nimport { TofyProvider } from '@tofygo/react-native';\nimport App from './App';\n\nexport default function Root() {\n  return (\n    <SafeAreaProvider>\n      <TofyProvider>\n        <App />\n      </TofyProvider>\n    </SafeAreaProvider>\n  );\n}\n`);
+  write('src/Root.tsx', `import { SafeAreaProvider } from 'react-native-safe-area-context';\nimport { AppProvider } from '@ds/react-native';\nimport App from './App';\n\nexport default function Root() {\n  return (\n    <SafeAreaProvider>\n      <AppProvider>\n        <App />\n      </AppProvider>\n    </SafeAreaProvider>\n  );\n}\n`);
   write('src/App.tsx', phoneApp);
   write('index.js', `import { AppRegistry } from 'react-native';\nimport Root from './src/Root.tsx';\n\nAppRegistry.registerComponent('Deneme', () => Root);\n`);
   write('paketle.cjs', `const Metro = require('metro');\nconst [platform] = process.argv.slice(2);\nMetro.loadConfig({ config: require.resolve('./metro.config.js') })\n  .then((config) => Metro.runBuild(config, { entry: 'index.js', platform, dev: false, minify: true, out: \`dist-\${platform}.js\` }))\n  .catch((error) => { console.error(error); process.exit(1); });\n`);

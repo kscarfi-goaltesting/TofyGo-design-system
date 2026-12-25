@@ -1,7 +1,7 @@
 ---
 description: "Soru cümlesi ve onu okuyan dinle butonu."
 icon: circle-question
-tone: passport
+tone: brand
 keywords:
   - "QuestionHeader"
   - "soru başlığı soru cümlesi"
@@ -88,7 +88,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-tofy-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-tofy-yap.png" alt="Yap: Soru tek başına duruyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-character-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-character-yap.png" alt="Yap: Soru tek başına duruyor."></picture></figure>
 
 {% hint style="success" %}
 **Yap.** Soru tek başına duruyor.
@@ -98,7 +98,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-tofy-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-tofy-yapma.png" alt="Yapma: Sorunun yanında Tofy var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/question-header/no-character-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/question-header/no-character-yapma.png" alt="Yapma: Sorunun yanında Tofy var."></picture></figure>
 
 {% hint style="danger" %}
 **Yapma.** Sorunun yanında Tofy var.

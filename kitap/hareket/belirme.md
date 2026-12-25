@@ -1,7 +1,7 @@
 ---
 description: "Balon, ipucu ve kart 16 px alttan gelir. Yazı beklemeden okunur."
 icon: wand-magic-sparkles
-tone: dusk
+tone: welcome
 keywords:
   - "hareket"
   - "animasyon"

@@ -1,5 +1,5 @@
 import { act, userEvent, within } from '@testing-library/react-native';
-import type { MatchPairItem } from '@tofygo/core';
+import type { MatchPairItem } from '@ds/core';
 import { AccessibilityInfo } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { MatchPair } from './MatchPair.tsx';

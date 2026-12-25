@@ -12,10 +12,10 @@ export default {
   anatomy: {
     story: 'NotYet',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Hep görünür. Ne yazılacağını söyler.' },
-      { name: 'Kutu', selector: '.tg-field__box', text: 'Boyu, aynı boydaki butonla aynıdır.' },
-      { name: 'Yazı', selector: '.tg-field__control', text: 'En az 16 px. Küçük olsa iPhone sayfayı büyütürdü.' },
-      { name: 'Mesaj', selector: '.tg-field__message', text: 'İkonu ve cümlesi vardır, yalnızca renkle anlatmaz.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Hep görünür. Ne yazılacağını söyler.' },
+      { name: 'Kutu', selector: '.ds-field__box', text: 'Boyu, aynı boydaki butonla aynıdır.' },
+      { name: 'Yazı', selector: '.ds-field__control', text: 'En az 16 px. Küçük olsa iPhone sayfayı büyütürdü.' },
+      { name: 'Mesaj', selector: '.ds-field__message', text: 'İkonu ve cümlesi vardır, yalnızca renkle anlatmaz.' },
     ],
   },
   rules: [

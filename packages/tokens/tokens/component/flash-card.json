@@ -35,21 +35,21 @@
     "front": {
       "fill": {
         "$type": "color",
-        "$value": "{tone.sun.surface}"
+        "$value": "{tone.notice.surface}"
       },
-      "paw": {
+      "emblem": {
         "$type": "color",
-        "$value": "{tone.sun.paw}"
+        "$value": "{tone.notice.emblem}"
       }
     },
     "back": {
       "fill": {
         "$type": "color",
-        "$value": "{tone.lilac.surface}"
+        "$value": "{tone.calm.surface}"
       },
-      "paw": {
+      "emblem": {
         "$type": "color",
-        "$value": "{tone.lilac.paw}"
+        "$value": "{tone.calm.emblem}"
       }
     }
   }

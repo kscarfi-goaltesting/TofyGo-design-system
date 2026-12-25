@@ -1,13 +1,5 @@
 import type { IconData, IconMotion, IconMotionName, IconMotionTrack } from './types.ts';
 
-/** Ağır kalkar, hızlı basar, iz bırakır. `settle` hedefi az aşar; opaklıkta kullanılmaz. */
-export const iconEasings = {
-  lift: [0.3, 0, 0.2, 1],
-  press: [0.6, 0, 1, 0.6],
-  settle: [0.2, 1.4, 0.4, 1],
-  flow: [0.45, 0, 0.2, 1],
-} as const;
-
 /**
  * İkonların mikro etkileşimleri. Tek tur oynar, son karede kalır.
  * `origin` ve `translate` 24'lük ızgaradadır; ikonun kendi ızgarasındaki değerler için `motionFor` kullanılır.
@@ -95,7 +87,7 @@ export const iconMotions: Record<IconMotionName, IconMotion> = {
     ],
   },
 
-  // İşaret pati gibi basar: küçük gelir, yerine oturur.
+  // İşaret amblem gibi basar: küçük gelir, yerine oturur.
   correct: {
     duration: 320,
     tracks: [

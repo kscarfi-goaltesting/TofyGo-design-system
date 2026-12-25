@@ -1,4 +1,4 @@
-import { Button, Grid, ReportBars, ReportCard, Stack } from '@tofygo/ui';
+import { Button, Grid, ReportBars, ReportCard, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const week = [

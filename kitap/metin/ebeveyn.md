@@ -1,7 +1,7 @@
 ---
 description: "En çok on sekiz kelime. Ne olduğunu ve ne yapabileceğini söyler."
 icon: house
-tone: sun
+tone: notice
 ---
 
 # Ebeveyne yazmak

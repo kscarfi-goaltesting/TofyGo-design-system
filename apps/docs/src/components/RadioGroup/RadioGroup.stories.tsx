@@ -1,6 +1,6 @@
-import { radioSizes } from '@tofygo/core';
-import { MoonIcon, SunIcon } from '@tofygo/icons';
-import { Card, Grid, RadioGroup, Stack } from '@tofygo/ui';
+import { radioSizes } from '@ds/core';
+import { MoonIcon, SunIcon } from '@ds/icons';
+import { Card, Grid, RadioGroup, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const levels = [

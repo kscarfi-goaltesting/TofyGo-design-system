@@ -1,7 +1,7 @@
-import { LinkTexts, useMessages, warnOnce, type LinkProps as CoreLinkProps } from '@tofygo/core';
-import { ExternalLinkIcon } from '@tofygo/icons';
+import { LinkTexts, useMessages, warnOnce, type LinkProps as CoreLinkProps } from '@ds/core';
+import { ExternalLinkIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useTofy } from '../TofyProvider/context.ts';
+import { useApp } from '../AppProvider/context.ts';
 import { chain } from '../internal/chain.ts';
 import { cx } from '../internal/cx.ts';
 import { isOutside, linkClick } from '../internal/link.ts';
@@ -12,7 +12,7 @@ export interface LinkProps extends CoreLinkProps, WebProps<HTMLAnchorElement> {}
 
 export function Link({ children, href, onPress, external = isOutside(href), standalone, accessibilityLabel, testID, className, id, ref }: LinkProps) {
   const messages = useMessages(LinkTexts);
-  const { audience } = useTofy();
+  const { audience } = useApp();
   const { props } = usePress<HTMLAnchorElement>({ onPress, ref, id });
 
   // Çocuk uygulamanın dışına çıkmaz: yazı kalır, bağlantı olmaz.
@@ -36,7 +36,7 @@ export function Link({ children, href, onPress, external = isOutside(href), stan
       // Adresi olmayan `a` tarayıcı için bağlantı değildir: rolü, odağı ve Enter'ı burada verilir.
       onKeyDown={chain(props.onKeyDown, (event) => href === undefined && event.key === 'Enter' && event.currentTarget.click())}
       {...(href === undefined && { role: 'link', tabIndex: 0 })}
-      className={cx('tg-link', standalone && 'tg-press', className)}
+      className={cx('ds-link', standalone && 'ds-press', className)}
       data-standalone={standalone || undefined}
       data-in-app={onPress ? '' : undefined}
       data-testid={testID}
@@ -45,12 +45,12 @@ export function Link({ children, href, onPress, external = isOutside(href), stan
       {children}
       {external && (
         // U+2060: ok, yazının son kelimesinden ayrılıp tek başına alt satıra inmez.
-        <span className="tg-link__icon" aria-hidden>
+        <span className="ds-link__icon" aria-hidden>
           {'\u2060'}
           <Icon icon={ExternalLinkIcon} tone="inherit" />
         </span>
       )}
-      {note && <span className="tg-hidden">{note}</span>}
+      {note && <span className="ds-hidden">{note}</span>}
     </a>
   );
 }

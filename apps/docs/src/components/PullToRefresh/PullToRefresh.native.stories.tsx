@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { ActivityRow, List, ListItem, PageHeader, PullToRefresh, SafeAreaScreen, Stack } from '@tofygo/ui';
+import { ActivityRow, List, ListItem, PageHeader, PullToRefresh, SafeAreaScreen, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const reports = [

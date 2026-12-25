@@ -1,5 +1,5 @@
-import { spaceNames } from '@tofygo/core';
-import { Card, Heading, Stack, Text } from '@tofygo/ui';
+import { spaceNames } from '@ds/core';
+import { Card, Heading, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const Box = ({ children }: { children: string }) => (

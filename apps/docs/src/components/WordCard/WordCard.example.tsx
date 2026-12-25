@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Grid, Heading, Stack, WordCard, type WordName } from '@tofygo/ui';
+import { Button, Grid, Heading, Stack, WordCard, type WordName } from '@ds/ui';
 
 const words: readonly WordName[] = ['key', 'bread', 'camera', 'boots'];
 

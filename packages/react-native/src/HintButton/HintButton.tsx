@@ -1,12 +1,13 @@
 import { use, useRef } from 'react';
 import { StyleSheet, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { HintButtonTexts, SpeechBubbleTexts, timing, useDisclosure, useMessages, usePresence, type HintButtonProps as CoreHintButtonProps } from '@tofygo/core';
-import { LightbulbIcon } from '@tofygo/icons';
+import { hasCharacter } from '@ds/brand';
+import { HintButtonTexts, SpeechBubbleTexts, timing, useDisclosure, useMessages, usePresence, type HintButtonProps as CoreHintButtonProps } from '@ds/core';
+import { LightbulbIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { SpeechBubble } from '../SpeechBubble/SpeechBubble.tsx';
-import { TofyStage } from '../TofyStage/TofyStage.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { RowContext, useRowItem } from '../internal/container.tsx';
 import { animate, fade, fadeOut } from '../internal/motion.ts';
@@ -35,7 +36,7 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
       </Button>
       {isMounted && (
         <Animated.View ref={bubble} onLayout={() => isOpen && reveal?.(bubble.current)} aria-hidden={closing} style={[styles.hint, animate(closing ? [fadeOut, t.motion.close] : [fade, t.motion.fade])]}>
-          <TofyStage motion="think" alt="" style={{ marginVertical: -trim.block, marginHorizontal: -trim.inline, flexShrink: 0 }} />
+          {hasCharacter && <CharacterStage motion="think" alt="" style={{ marginVertical: -trim.block, marginHorizontal: -trim.inline, flexShrink: 0 }} />}
           <RowContext value>
             <SpeechBubble size={size} lang="en">
               {hint}

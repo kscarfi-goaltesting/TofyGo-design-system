@@ -1,31 +1,31 @@
 /* Butonla arası kenar boşluğudur: fare balona geçerken boşlukta kapanmaz, çünkü kapanış bir an bekler. */
-.tg-tooltip {
+.ds-tooltip {
   inline-size: max-content;
-  max-inline-size: min(var(--tg-tooltip-width), calc(100vi - 2 * var(--tg-overlay-edge)));
-  margin-block: var(--tg-tooltip-gap);
-  padding: var(--tg-tooltip-padding-block) var(--tg-tooltip-padding);
-  border: var(--tg-line-width-control) solid transparent;
-  border-radius: var(--tg-tooltip-radius);
-  background-color: var(--tg-tooltip-fill);
-  color: var(--tg-tooltip-text);
-  font: var(--tg-tooltip-type);
+  max-inline-size: min(var(--ds-tooltip-width), calc(100vi - 2 * var(--ds-overlay-edge)));
+  margin-block: var(--ds-tooltip-gap);
+  padding: var(--ds-tooltip-padding-block) var(--ds-tooltip-padding);
+  border: var(--ds-line-width-control) solid transparent;
+  border-radius: var(--ds-tooltip-radius);
+  background-color: var(--ds-tooltip-fill);
+  color: var(--ds-tooltip-text);
+  font: var(--ds-tooltip-type);
   overflow-wrap: break-word;
 }
 
-.tg-tooltip:where([data-placement='left'], [data-placement='right']) {
-  margin: 0 var(--tg-tooltip-gap);
+.ds-tooltip:where([data-placement='left'], [data-placement='right']) {
+  margin: 0 var(--ds-tooltip-gap);
 }
 
-.tg-tooltip:where([data-entering]) {
-  animation: tg-fade var(--tg-motion-fade) backwards;
+.ds-tooltip:where([data-entering]) {
+  animation: ds-fade var(--ds-motion-fade) backwards;
 }
 
-.tg-tooltip:where([data-exiting]) {
-  animation: tg-fade-out var(--tg-motion-fade) both;
+.ds-tooltip:where([data-exiting]) {
+  animation: ds-fade-out var(--ds-motion-fade) both;
 }
 
 /* Belgede açıklama bulunduğu yere çizilir. */
-.tg-tooltip:where([data-preview]) {
+.ds-tooltip:where([data-preview]) {
   display: block;
   margin: 0;
 }

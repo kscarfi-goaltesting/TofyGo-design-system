@@ -1,4 +1,4 @@
-import { Card, Link, Stack, Text, TofyProvider } from '@tofygo/ui';
+import { Card, Link, Stack, Text, AppProvider } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const go = () => {};
@@ -50,7 +50,7 @@ export const Overview: Story = {
           </Link>
         </Stack>
       </Card>
-      <TofyProvider audience="adult">
+      <AppProvider audience="adult">
         <Card>
           <Stack gap="xs">
             <Text>
@@ -76,7 +76,7 @@ export const Overview: Story = {
             </Link>
           </Stack>
         </Card>
-      </TofyProvider>
+      </AppProvider>
     </Stack>
   ),
 };

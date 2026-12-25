@@ -1,7 +1,7 @@
 ---
 description: "Kısa bir kodu karakter karakter gösteren tek alan."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "PinInput"
   - "doğrulama kodu tek kullanımlık kod"

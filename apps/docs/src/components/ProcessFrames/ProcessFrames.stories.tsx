@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { processFramesSizes, type ProcessFrame } from '@tofygo/core';
-import { Button, ProcessFrames, QuestionHeader, Stack } from '@tofygo/ui';
+import { processFramesSizes, type ProcessFrame } from '@ds/core';
+import { Button, ProcessFrames, QuestionHeader, Stack } from '@ds/ui';
 import { lakeVan } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 

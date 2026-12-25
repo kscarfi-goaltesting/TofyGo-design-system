@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, OfflineState, Stack } from '@tofygo/ui';
+import { Card, OfflineState, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

@@ -1,19 +1,19 @@
 /* Şıklar birlikte belirir, teker teker gelmez: hepsi aynı anda okunabilmeli. */
-.tg-answer-group {
+.ds-answer-group {
   position: relative;
   display: grid;
-  gap: var(--tg-space-sm);
+  gap: var(--ds-space-sm);
   min-inline-size: 0;
-  animation: tg-fade var(--tg-motion-fade) backwards;
+  animation: ds-fade var(--ds-motion-fade) backwards;
 }
 
-.tg-answer-group:where([data-layout='grid']) {
+.ds-answer-group:where([data-layout='grid']) {
   /* Sütun yazıyla birlikte genişler; büyük yazıda kelime bölünmez, kartlar tek sütuna iner */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tg-answer-option-tile-min)), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ds-answer-option-tile-min)), 1fr));
 }
 
 /* Dokunuş hareketi yarıda keser: her şey son hâline geçer. */
-.tg-answer-group:where([data-settled]) :where(.tg-state, .tg-mark, .tg-icon, .tg-answer-option__word, .tg-face-badge__pill, .tg-face-badge__icon) {
+.ds-answer-group:where([data-settled]) :where(.ds-state, .ds-mark, .ds-icon, .ds-answer-option__word, .ds-face-badge__pill, .ds-face-badge__icon) {
   transition: none;
   animation: none;
 }

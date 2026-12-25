@@ -1,0 +1,187 @@
+.ds-skill-progress {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--ds-skill-progress-gap);
+  align-items: center;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  --_size: var(--ds-skill-progress-size-md);
+  --_line: var(--ds-skill-progress-line-md);
+  --_dash: var(--ds-skill-progress-dash-md);
+  --_full: var(--ds-skill-progress-full);
+  --_empty: var(--ds-skill-progress-empty);
+}
+
+.ds-skill-progress:where([data-size='sm']) {
+  --_size: var(--ds-skill-progress-size-sm);
+  --_line: var(--ds-skill-progress-line-sm);
+  --_dash: var(--ds-skill-progress-dash-sm);
+}
+
+.ds-skill-progress:where([data-size='lg']) {
+  --_size: var(--ds-skill-progress-size-lg);
+  --_line: var(--ds-skill-progress-line-lg);
+  --_dash: var(--ds-skill-progress-dash-lg);
+}
+
+.ds-skill-progress:where([data-size='xl']) {
+  --_size: var(--ds-skill-progress-size-xl);
+  --_line: var(--ds-skill-progress-line-xl);
+  --_dash: var(--ds-skill-progress-dash-xl);
+}
+
+.ds-skill-progress__emblem {
+  display: block;
+  inline-size: var(--_size);
+  max-inline-size: 100%;
+  aspect-ratio: 5 / 4;
+}
+
+.ds-skill-progress :where([data-full]) .ds-emblem__full,
+.ds-skill-progress:where([data-done]) .ds-emblem__base .ds-emblem__full {
+  opacity: 1;
+}
+
+/* Sıradaki parça, basılmamış damga gibi kesik çizgiyle bekler. */
+.ds-skill-progress :where(.ds-emblem__segment[data-next]) :first-child {
+  fill: none;
+  stroke: var(--ds-skill-progress-next);
+  stroke-dasharray: var(--_dash) var(--_dash);
+  stroke-width: var(--_line);
+  vector-effect: non-scaling-stroke;
+}
+
+/* Parça 340 ms: ağır kalkar, hızlı basar, oturur. Renk basarken gelir. Her bölümün eğrisi ayrıdır; üç hareket üst üste çarpılır. */
+.ds-skill-progress:where([data-playing='press']) :where([data-turn]),
+.ds-skill-progress:where([data-playing='press'][data-done]) .ds-emblem__base {
+  animation:
+    ds-skill-progress-lift var(--_fill-time) var(--ds-ease-lift) var(--_delay) both,
+    ds-skill-progress-press var(--_fill-time) var(--ds-ease-press) var(--_delay) both,
+    ds-skill-progress-settle var(--_fill-time) var(--ds-ease-settle) var(--_delay) both;
+  animation-composition: replace, add, add;
+}
+
+.ds-skill-progress:where([data-playing='press']) :where([data-turn]) .ds-emblem__full,
+.ds-skill-progress:where([data-playing='press'][data-done]) .ds-emblem__base .ds-emblem__full {
+  animation: ds-skill-progress-fill var(--_fill-time) var(--_delay) both;
+}
+
+.ds-skill-progress:where([data-playing='fade']) :where([data-turn]) .ds-emblem__full,
+.ds-skill-progress:where([data-playing='fade'][data-done]) .ds-emblem__base .ds-emblem__full {
+  animation: ds-fade var(--ds-motion-reduced) backwards;
+}
+
+.ds-skill-progress :where(.ds-emblem__base) {
+  --_delay: var(--_pad-delay);
+}
+
+.ds-skill-progress :where([data-turn]) {
+  --_delay: calc(var(--ds-delay-segment) * var(--_turn));
+}
+
+.ds-skill-progress :where([data-turn='0']) {
+  --_turn: 0;
+}
+
+.ds-skill-progress :where([data-turn='1']) {
+  --_turn: 1;
+}
+
+.ds-skill-progress :where([data-turn='2']) {
+  --_turn: 2;
+}
+
+.ds-skill-progress :where([data-turn='3']) {
+  --_turn: 3;
+}
+
+/* Kaldır 120, bas 80, otur 140. */
+@keyframes ds-skill-progress-lift {
+  0% {
+    transform: scale(1);
+  }
+
+  35.3%,
+  100% {
+    transform: scale(var(--ds-scale-lifted));
+  }
+}
+
+@keyframes ds-skill-progress-press {
+  0%,
+  35.3% {
+    transform: scale(1);
+  }
+
+  58.8%,
+  100% {
+    transform: scale(calc(var(--ds-scale-pressed) / var(--ds-scale-lifted)));
+  }
+}
+
+@keyframes ds-skill-progress-settle {
+  0%,
+  58.8% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(calc(1 / var(--ds-scale-pressed)));
+  }
+}
+
+@keyframes ds-skill-progress-fill {
+  0%,
+  35.3% {
+    opacity: 0;
+  }
+
+  58.8%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.ds-skill-progress__labels {
+  max-inline-size: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-skill-progress-gap);
+  justify-content: center;
+}
+
+.ds-skill-progress__label {
+  display: grid;
+  max-inline-size: 100%;
+  gap: var(--ds-skill-progress-label-gap);
+  justify-items: center;
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+  overflow-wrap: anywhere;
+}
+
+/* Bitenin ikonu parçasıyla aynı renktedir. Bekleyenin ikonu adının rengini alır: boş parçanın rengi zeminde seçilmez. */
+.ds-skill-progress__icon {
+  display: grid;
+}
+
+.ds-skill-progress__label:where([data-full]) .ds-skill-progress__icon {
+  color: var(--_full);
+}
+
+.ds-skill-progress__label:where([data-full], [data-next]) {
+  color: var(--ds-text-default);
+  font: var(--ds-type-helper-strong);
+}
+
+/* Sıradaki belliyse tek kalın ad odur: göz bitene değil, şimdi yapılacak işe gider. */
+.ds-skill-progress:where([data-guided]) .ds-skill-progress__label:where([data-full]) {
+  font: var(--ds-type-helper);
+}
+
+@media (forced-colors: active) {
+  .ds-skill-progress :where(.ds-emblem__segment[data-next]) :first-child {
+    stroke: currentcolor;
+  }
+}

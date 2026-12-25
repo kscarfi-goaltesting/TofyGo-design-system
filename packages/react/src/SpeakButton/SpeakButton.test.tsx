@@ -1,6 +1,6 @@
 import { userEvent } from 'vitest/browser';
 import { act } from 'react';
-import { createStore, soundGate, speakButtonSizes, speakPhases, useSpeech, type CreateSpeech, type SpeechAdapterEvent } from '@tofygo/core';
+import { createStore, soundGate, speakButtonSizes, speakPhases, useSpeech, type CreateSpeech, type SpeechAdapterEvent } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { SpeakButton } from './SpeakButton.tsx';
@@ -73,7 +73,7 @@ describe('SpeakButton', () => {
 
   it('zemin sesle büyür, azaltılmış harekette büyümez', async () => {
     const level = createStore(0);
-    const ring = (container: Element) => container.querySelector('.tg-speak-button__ring')!.getBoundingClientRect().width;
+    const ring = (container: Element) => container.querySelector('.ds-speak-button__ring')!.getBoundingClientRect().width;
     const ui = <SpeakButton text="cat" phase="listening" onStart={nothing} onStop={nothing} level={level} />;
     const { container, unmount } = await render(ui);
     await vi.waitFor(() => expect(ring(container)).toBeCloseTo(120 * 1.12, 0));
@@ -85,7 +85,7 @@ describe('SpeakButton', () => {
   });
 
   it('dinleme başlayınca altındakiler kaymaz', async () => {
-    const at = (container: Element) => container.querySelector('.tg-speak-button')!.getBoundingClientRect().height;
+    const at = (container: Element) => container.querySelector('.ds-speak-button')!.getBoundingClientRect().height;
     const { container, update } = await render(<SpeakButton text="cat" phase="idle" onStart={nothing} onStop={nothing} />);
     const before = at(container);
     for (const phase of ['asking', 'listening', 'processing', 'heard', 'not-heard'] as const) {
@@ -123,7 +123,7 @@ describe('SpeakButton', () => {
 
   it('kayıt cümlesini yalnızca uygulama verirse yazar', async () => {
     const { container, getByText, update } = await render(<SpeakButton text="cat" phase="idle" onStart={nothing} onStop={nothing} />);
-    expect(container.querySelector('.tg-speak-button__note')).toBeNull();
+    expect(container.querySelector('.ds-speak-button__note')).toBeNull();
     await update(<SpeakButton text="cat" phase="idle" onStart={nothing} onStop={nothing} privacyNote="Your voice is not saved." />);
     await expect.element(getByText('Your voice is not saved.')).toBeVisible();
   });

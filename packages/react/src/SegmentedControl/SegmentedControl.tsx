@@ -1,7 +1,7 @@
 import { useId, useRef, useState, type InputHTMLAttributes } from 'react';
-import { useControllableState, type SegmentedControlProps as CoreSegmentedControlProps } from '@tofygo/core';
+import { useControllableState, type SegmentedControlProps as CoreSegmentedControlProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
+import { useEffects } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
@@ -24,11 +24,11 @@ function Segment({ option, onChoose, ...input }: SegmentProps) {
   const [picks, setPicks] = useState(0);
   const { checked, disabled } = input;
   return (
-    <label className="tg-segmented-control__segment tg-press" data-selected={checked || undefined} data-disabled={disabled || undefined}>
+    <label className="ds-segmented-control__segment ds-press" data-selected={checked || undefined} data-disabled={disabled || undefined}>
       <input
         {...input}
         type="radio"
-        className="tg-segmented-control__input"
+        className="ds-segmented-control__input"
         value={option.value}
         onChange={() => {
           setPicks((count) => count + 1);
@@ -38,7 +38,7 @@ function Segment({ option, onChoose, ...input }: SegmentProps) {
         }}
       />
       {option.icon && <Icon icon={option.icon} tone={disabled ? 'inherit' : checked ? 'primary' : 'soft'} playKey={picks} />}
-      <span className="tg-segmented-control__text" lang={option.lang}>{option.label}</span>
+      <span className="ds-segmented-control__text" lang={option.lang}>{option.label}</span>
     </label>
   );
 }
@@ -53,20 +53,20 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
   const track = useRef<HTMLDivElement>(null);
   useFit(track, fullWidth ? wideSegmentForms : segmentForms);
   return (
-    <FieldShell ids={ids} group label={label} hideLabel={hideLabel} className={cx('tg-segmented-control', className)}>
+    <FieldShell ids={ids} group label={label} hideLabel={hideLabel} className={cx('ds-segmented-control', className)}>
       <div
         ref={useFormField(reset, [track, ref])}
         id={ids.control}
         role="radiogroup"
         aria-labelledby={ids.label}
         aria-disabled={disabled || undefined}
-        className="tg-segmented-control__track"
+        className="ds-segmented-control__track"
         data-size={size}
         data-full-width={fullWidth || undefined}
         data-disabled={disabled || undefined}
         data-testid={testID}
       >
-        <Slide at={value} className="tg-segmented-control__ground" />
+        <Slide at={value} className="ds-segmented-control__ground" />
         {options.map((option) => (
           <Segment
             key={option.value}

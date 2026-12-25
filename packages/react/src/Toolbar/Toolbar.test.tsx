@@ -1,6 +1,6 @@
 import { page, userEvent } from 'vitest/browser';
-import type { ToolbarItem } from '@tofygo/core';
-import { CopyIcon, EditIcon, PinIcon, ShareIcon, TrashIcon } from '@tofygo/icons';
+import type { ToolbarItem } from '@ds/core';
+import { CopyIcon, EditIcon, PinIcon, ShareIcon, TrashIcon } from '@ds/icons';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchGap } from '../../test/render.tsx';

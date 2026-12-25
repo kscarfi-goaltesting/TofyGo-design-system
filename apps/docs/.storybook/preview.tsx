@@ -1,14 +1,14 @@
 import type { Preview } from '@storybook/react-vite';
-import { TofyProvider } from '@tofygo/react';
+import { AppProvider } from '@ds/react';
 import { argTypesFromApi } from '../src/arg-types.ts';
 import { audienceFor } from '../src/audience.ts';
-import { DocContainer } from '../src/doc/scope.tsx';
+import { DocContainer, Globals, type DocGlobals } from '../src/doc/scope.tsx';
 import { AutoPage } from '../src/doc/page.tsx';
-import { Phone } from '../src/doc/stage.tsx';
+import { OtherBrand, Phone } from '../src/doc/stage.tsx';
 import { visionModes, VisionFilters } from '../src/doc/vision.tsx';
 import '../src/quiet-focus.ts';
-import '@tofygo/art/fonts.css';
-import '@tofygo/react/styles.css';
+import '@ds/art/fonts.css';
+import '@ds/react/styles.css';
 import './preview.css';
 import '../src/doc/doc.css';
 import '../src/doc/pages.css';
@@ -21,9 +21,14 @@ function applyToPage({ sight, text }: { sight?: string; text?: string }): void {
 }
 
 const preview: Preview = {
-  tags: ['autodocs'],
+  // Belge sayfaları yalnızca varsayılan markanın derlemesindedir.
+  tags: __BRANDS__[0]?.id === __BRAND__ ? ['autodocs'] : [],
   argTypesEnhancers: [argTypesFromApi as NonNullable<Preview['argTypesEnhancers']>[number]],
   globalTypes: {
+    brand: {
+      description: 'Marka',
+      toolbar: { title: 'Marka', icon: 'paintbrush', items: __BRANDS__.map(({ id, name }) => ({ value: id, title: name })), dynamicTitle: true },
+    },
     platform: {
       description: 'Platform',
       toolbar: { title: 'Platform', icon: 'browser', items: [{ value: 'web', title: 'Web' }, { value: 'native', title: 'Native' }], dynamicTitle: true },
@@ -57,7 +62,7 @@ const preview: Preview = {
       toolbar: { title: 'Dil', icon: 'globe', items: [{ value: 'en', title: 'English' }, { value: 'tr', title: 'Türkçe' }], dynamicTitle: true },
     },
   },
-  initialGlobals: { platform: 'web', theme: 'light', audience: 'child', contrast: 'normal', sight: 'none', motion: 'auto', text: '100', locale: 'en' },
+  initialGlobals: { brand: __BRAND__, platform: 'web', theme: 'light', audience: 'child', contrast: 'normal', sight: 'none', motion: 'auto', text: '100', locale: 'en' },
   parameters: {
     layout: 'fullscreen',
     controls: { expanded: true },
@@ -70,12 +75,20 @@ const preview: Preview = {
       const audience = parameters.audience ?? audienceFor(id, globals.audience);
       if (globals.platform === 'native' && parameters.platforms !== 'web')
         return (
-          <TofyProvider theme={globals.theme} audience="adult" contrast={globals.contrast}>
-            <Phone id={id} audience={audience} title="Native önizleme" />
-          </TofyProvider>
+          <Globals value={globals as DocGlobals}>
+            <AppProvider theme={globals.theme} audience="adult" contrast={globals.contrast}>
+              <Phone id={id} audience={audience} title="Native önizleme" />
+            </AppProvider>
+          </Globals>
+        );
+      if (globals.brand !== __BRAND__)
+        return (
+          <Globals value={globals as DocGlobals}>
+            <OtherBrand id={id} audience={audience} title="Başka markayla" />
+          </Globals>
         );
       return (
-        <TofyProvider theme={globals.theme} audience={audience} contrast={globals.contrast} motion={globals.motion} locale={globals.locale}>
+        <AppProvider theme={globals.theme} audience={audience} contrast={globals.contrast} motion={globals.motion} locale={globals.locale}>
           <VisionFilters />
           {parameters.bleed ? (
             <Story />
@@ -84,7 +97,7 @@ const preview: Preview = {
               <Story />
             </div>
           )}
-        </TofyProvider>
+        </AppProvider>
       );
     },
   ],

@@ -50,10 +50,7 @@
     },
     "box-radius": {
       "$type": "dimension",
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      }
+      "$value": "{radius.mark}"
     },
     "mark-scale": {
       "$type": "number",

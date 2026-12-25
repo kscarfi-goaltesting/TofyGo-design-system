@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { StyleSheet, Text as NativeText, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { clampNumber, formatNumber, ratioOf, reportPrints, ReportBarsTexts, useLocale, useMessages, type ReportBarsProps as CoreReportBarsProps } from '@tofygo/core';
+import { clampNumber, formatNumber, ratioOf, reportPrints, ReportBarsTexts, useLocale, useMessages, type ReportBarsProps as CoreReportBarsProps } from '@ds/core';
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { Text } from '../Text/Text.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAtLeast, useRowItem } from '../internal/container.tsx';
 import { animate, fade, settleFrom, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { PawPrint } from '../internal/paw.tsx';
+import { EmblemPrint } from '../internal/emblem.tsx';
 import { fromTokens } from '../internal/styles.ts';
 
 export interface ReportBarsProps extends CoreReportBarsProps, NativeProps {}
@@ -30,7 +30,7 @@ export function ReportBars({ caption, items: given, max, marks = 'bar', loading,
   const longest = Math.max(...items.map((item) => item.value));
   const scale = max ?? longest;
   const prints =
-    marks === 'paw'
+    marks === 'emblem'
       ? reportPrints(
           items.map((item) => item.value),
           max,
@@ -68,7 +68,7 @@ export function ReportBars({ caption, items: given, max, marks = 'bar', loading,
                           testID={at < value ? 'print' : undefined}
                           style={at < value && animate([settle(t), t.motion.place, { delay: t.delay.bar * (index + at) }], [fade, t.motion.fade, { delay: t.delay.bar * (index + at) }])}
                         >
-                          <PawPrint size={print} color={at < value ? token.print.full : token.print.empty} />
+                          <EmblemPrint size={print} color={at < value ? token.print.full : token.print.empty} />
                         </Animated.View>
                       ))}
                     </View>

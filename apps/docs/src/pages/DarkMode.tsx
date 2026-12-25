@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ArrowRightIcon, FlashcardsIcon, MemoryGameIcon, SpellSprintIcon } from '@tofygo/icons';
-import { AnswerOption, Button, Card, GameCard, Grid, Heading, LessonProgress, QuestionHeader, SpeechBubble, Stack, Surface, Text } from '@tofygo/react';
+import { ArrowRightIcon, FlashcardsIcon, MemoryGameIcon, SpellSprintIcon } from '@ds/icons';
+import { AnswerOption, Button, Card, GameCard, Grid, Heading, LessonProgress, QuestionHeader, SpeechBubble, Stack, Surface, Text } from '@ds/react';
 import { Snippet } from '../doc/motion.tsx';
 import { List, PageRules } from '../doc/kit.tsx';
 import { plainCode } from '../doc/tables.tsx';
@@ -41,14 +41,14 @@ function Compare() {
   );
 }
 
-const tones = ['morning', 'lilac', 'dusk', 'paper', 'sun', 'mint', 'coral', 'passport', 'night', 'street-light'] as const;
-const toneNames: Record<(typeof tones)[number], string> = { morning: 'Marka yüzeyi', lilac: 'Bekleme', dusk: 'Karşılama', paper: 'Pasaport, boş ekran', sun: 'Ebeveyn kapısı, bağlantı yok', mint: 'Oyun', coral: 'Oyun', passport: 'Yolculuk', night: 'İlk damga, gün bitti', 'street-light': 'Tek vurgu' };
+const tones = ['page', 'calm', 'welcome', 'record', 'notice', 'success', 'play', 'brand', 'finale', 'accent'] as const;
+const toneNames: Record<(typeof tones)[number], string> = { page: 'Sayfa zemini', calm: 'Bekleme', welcome: 'Karşılama', record: 'Pasaport, boş ekran', notice: 'Ebeveyn kapısı, bağlantı yok', success: 'Biten iş', play: 'Oyun', brand: 'Yolculuk', finale: 'İlk damga, gün bitti', accent: 'Tek vurgu' };
 
 export function DarkModePage() {
   return (
     <Page
       hero={
-        <Hero tone="night" group="Temeller" title="Koyu mod">
+        <Hero tone="finale" group="Temeller" title="Koyu mod">
           <p>Gece treninde de aynı ekran: aynı yer, aynı anlam, dinlenen göz.</p>
         </Hero>
       }
@@ -99,7 +99,7 @@ export function DarkModePage() {
           <Card>
             <Stack gap="md">
               <Heading level={3}>Card, light</Heading>
-              <Surface tone="night" rounded>
+              <Surface tone="finale" rounded>
                 <Stack gap="sm">
                   <Heading level={4}>Surface, dark inside</Heading>
                   <Button variant="accent" icon={ArrowRightIcon} iconPosition="end">
@@ -119,7 +119,7 @@ export function DarkModePage() {
             <li key={tone}>
               {(['light', 'dark'] as const).map((theme) => (
                 <Live key={theme} theme={theme} bleed>
-                  <Surface tone={tone} paw="bottom-right" fill>
+                  <Surface tone={tone} emblem="bottom-right" fill>
                     <strong>{theme === 'light' ? 'Açık' : 'Koyu'}</strong>
                   </Surface>
                 </Live>
@@ -136,9 +136,9 @@ export function DarkModePage() {
         <div className="doc-pair">
           <Snippet
             title="React ve React Native"
-            text={`<TofyProvider theme="auto" contrast="auto">
+            text={`<AppProvider theme="auto" contrast="auto">
   <App />
-</TofyProvider>`}
+</AppProvider>`}
           />
           <Snippet
             title="React olmadan"
@@ -157,7 +157,7 @@ export function DarkModePage() {
               dont: 'Koyu yüzeye elle renk verilmiş, yazı kayboluyor.',
               why: 'Elle yazılan renk öteki temada okunmaz hâle gelir. `Surface` içindekileri kendisi uyarlar.',
               good: (
-                <Surface tone="night" rounded>
+                <Surface tone="finale" rounded>
                   <Text>Night, night.</Text>
                 </Surface>
               ),

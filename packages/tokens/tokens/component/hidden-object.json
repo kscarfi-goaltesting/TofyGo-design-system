@@ -31,7 +31,7 @@
         "value": 96,
         "unit": "px"
       },
-      "$description": "Tofy ile cümlenin satırı. Yeri baştan ayrılmıştır"
+      "$description": "karakter ile cümlenin satırı. Yeri baştan ayrılmıştır"
     },
     "ring": {
       "line": {
@@ -101,7 +101,7 @@
         },
         "$description": "Boş yere dokununca kalan iz"
       },
-      "paw": {
+      "emblem": {
         "$type": "dimension",
         "$value": {
           "value": 24,

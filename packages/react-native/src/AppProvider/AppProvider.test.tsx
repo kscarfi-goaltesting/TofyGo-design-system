@@ -1,0 +1,78 @@
+import { AccessibilityInfo, StyleSheet, Text as NativeText } from 'react-native';
+import { act } from '@testing-library/react-native';
+import { getTokens, overrideColors } from '@ds/tokens/native';
+import { render } from '../../test/render.tsx';
+import { Surface } from '../Surface/Surface.tsx';
+import { Text } from '../Text/Text.tsx';
+import { AppProvider } from './AppProvider.tsx';
+import { useReducedMotion, useTokens } from './context.ts';
+
+const [light, dark] = [getTokens({ theme: 'light' }).text.default, getTokens({ theme: 'dark' }).text.default];
+const colorOf = (element: { props: { style?: unknown } }) => (StyleSheet.flatten(element.props.style as never) as { color?: string }).color;
+
+describe('AppProvider', () => {
+  it('en yakın mod kazanır: iç içe üç kapsam', async () => {
+    const { getByText } = await render(
+      <>
+        <Text>light</Text>
+        <AppProvider theme="dark">
+          <Text>dark</Text>
+          <AppProvider theme="light">
+            <Text>light again</Text>
+          </AppProvider>
+        </AppProvider>
+      </>,
+    );
+    expect(colorOf(getByText('light'))).toBe(light);
+    expect(colorOf(getByText('dark'))).toBe(dark);
+    expect(colorOf(getByText('light again'))).toBe(light);
+  });
+
+  it('koyu yüzeyin içi koyu, onun içindeki açık yüzey açık temadadır', async () => {
+    const { getByText } = await render(
+      <Surface tone="finale">
+        <Text>Outer</Text>
+        <Surface tone="accent">
+          <Text tone="soft">Inner</Text>
+        </Surface>
+      </Surface>,
+    );
+    expect(colorOf(getByText('Outer'))).toBe(dark);
+    // Yoğun zeminde ikinci yazı tonu da ana metnin rengindedir.
+    expect(colorOf(getByText('Inner'))).toBe(light);
+  });
+
+  it('iç kapsam sesi ve kitleyi dıştan alır', async () => {
+    const Probe = () => <NativeText>{String(useTokens().button.height.default)}</NativeText>;
+    const { getByText } = await render(
+      <AppProvider theme="dark">
+        <Probe />
+      </AppProvider>,
+      { audience: 'adult' },
+    );
+    expect(getByText('48')).toBeOnTheScreen();
+  });
+
+  it('cihazda hareket azaltılınca süreler hemen sıfırlanır', async () => {
+    let listener: (on: boolean) => void = () => {};
+    jest.spyOn(AccessibilityInfo, 'addEventListener').mockImplementation(((name: string, handler: (on: boolean) => void) => {
+      if (name === 'reduceMotionChanged') listener = handler;
+      return { remove() {} };
+    }) as never);
+    const Probe = () => <NativeText>{`${useReducedMotion()} ${useTokens().motion.open.duration} ${useTokens().motion.fade.duration}`}</NativeText>;
+    const { getByText } = await render(<Probe />);
+    expect(getByText(/^false 2/)).toBeOnTheScreen();
+    await act(() => listener(true));
+    expect(getByText(/^true 0 1/)).toBeOnTheScreen();
+  });
+
+  it('ezilen anlamsal renk bileşen renklerine de geçer', async () => {
+    let tokens!: ReturnType<typeof useTokens>;
+    const Probe = () => {
+      tokens = useTokens();
+      return null;
+    };
+    await render(<Probe />);
+    expect(overrideColors(tokens, { 'border.control': '#000000' }).card.border).toBe('#000000');
+  });
+});

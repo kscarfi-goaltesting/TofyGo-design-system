@@ -1,5 +1,5 @@
 {
-  "name": "@tofygo/docs-native",
+  "name": "@ds/docs-native",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,12 +9,12 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@tofygo/art": "workspace:*",
-    "@tofygo/core": "workspace:*",
-    "@tofygo/icons": "workspace:*",
-    "@tofygo/motion": "workspace:*",
-    "@tofygo/react-native": "workspace:*",
-    "@tofygo/tokens": "workspace:*",
+    "@ds/art": "workspace:*",
+    "@ds/core": "workspace:*",
+    "@ds/icons": "workspace:*",
+    "@ds/motion": "workspace:*",
+    "@ds/react-native": "workspace:*",
+    "@ds/tokens": "workspace:*",
     "lottie-react-native": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

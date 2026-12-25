@@ -296,64 +296,6 @@
       "$type": "dimension",
       "$description": "Boyut, px."
     },
-    "radius": {
-      "4": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
-      },
-      "8": {
-        "$value": {
-          "value": 8,
-          "unit": "px"
-        }
-      },
-      "12": {
-        "$value": {
-          "value": 12,
-          "unit": "px"
-        }
-      },
-      "14": {
-        "$value": {
-          "value": 14,
-          "unit": "px"
-        }
-      },
-      "16": {
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        }
-      },
-      "20": {
-        "$value": {
-          "value": 20,
-          "unit": "px"
-        }
-      },
-      "24": {
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        }
-      },
-      "32": {
-        "$value": {
-          "value": 32,
-          "unit": "px"
-        }
-      },
-      "40": {
-        "$value": {
-          "value": 40,
-          "unit": "px"
-        }
-      },
-      "$type": "dimension",
-      "$description": "Köşe, px."
-    },
     "radius-full": {
       "$type": "dimension",
       "$value": {

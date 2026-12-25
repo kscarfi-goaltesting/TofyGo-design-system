@@ -1,5 +1,5 @@
-import { PrinterIcon, SettingsIcon } from '@tofygo/icons';
-import { Button, Card, IconButton, PageHeader, Stack, Surface, Text } from '@tofygo/ui';
+import { PrinterIcon, SettingsIcon } from '@ds/icons';
+import { Button, Card, IconButton, PageHeader, Stack, Surface, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const back = () => {};
@@ -39,7 +39,7 @@ export const Overview: Story = {
       <PageHeader title="My passport" onBack={back} />
       <PageHeader size="lg" title="Where next?" description="Pick a city on the map." onBack={back} />
       <PageHeader title="Bu haftanın okuma ve dinleme raporu" onBack={back} action={<IconButton icon={PrinterIcon} label="Yazdır" size="md" />} />
-      <Surface tone="passport" paw="top-right" rounded>
+      <Surface tone="brand" emblem="top-right" rounded>
         <Stack gap="lg" align="stretch">
           <PageHeader title="Istanbul" onBack={back} />
           <Card>

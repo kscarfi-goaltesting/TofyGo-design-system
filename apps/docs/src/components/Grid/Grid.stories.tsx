@@ -1,4 +1,4 @@
-import { Card, Grid, Image, Stack, Text } from '@tofygo/ui';
+import { Card, Grid, Image, Stack, Text } from '@ds/ui';
 import { words } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 

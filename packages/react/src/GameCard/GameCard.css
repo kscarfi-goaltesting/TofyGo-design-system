@@ -1,9 +1,9 @@
-.tg-game-card {
+.ds-game-card {
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: var(--tg-game-card-gap);
+  gap: var(--ds-game-card-gap);
   align-items: flex-start;
   justify-content: space-between;
   container-type: inline-size;
@@ -17,60 +17,60 @@
   border: 0 solid transparent;
   border-radius: var(--_radius);
   background-color: var(--_fill);
-  color: var(--tg-text-default);
+  color: var(--ds-text-default);
   text-align: start;
   text-decoration: none;
-  --_radius: var(--tg-game-card-radius);
-  --_height: var(--tg-game-card-height-md);
-  --_max: var(--tg-game-card-max-width-md);
-  --_padding: var(--tg-game-card-padding-md);
-  --_art: var(--tg-game-card-art-md);
-  --_title: var(--tg-game-card-title-md);
-  --_description: var(--tg-game-card-description-md);
-  --_fill: var(--tg-game-card-fill-1);
-  --_empty: var(--tg-game-card-paw-1);
+  --_radius: var(--ds-game-card-radius);
+  --_height: var(--ds-game-card-height-md);
+  --_max: var(--ds-game-card-max-width-md);
+  --_padding: var(--ds-game-card-padding-md);
+  --_art: var(--ds-game-card-art-md);
+  --_title: var(--ds-game-card-title-md);
+  --_description: var(--ds-game-card-description-md);
+  --_fill: var(--ds-game-card-fill-1);
+  --_empty: var(--ds-game-card-emblem-1);
   --_pressed: var(--_empty);
-  --tg-inset: 0px;
+  --ds-inset: 0px;
 }
 
 /* Geniş kart: yazı solda, çizim sağda dev izin üstünde. Büyük yazıda ad çizimin yanına sığmıyorsa altına iner. */
-.tg-game-card:where([data-size='lg']) {
+.ds-game-card:where([data-size='lg']) {
   flex-flow: row-reverse wrap;
   align-items: center;
-  --_height: var(--tg-game-card-height-lg);
-  --_max: var(--tg-game-card-max-width-lg);
-  --_padding: var(--tg-game-card-padding-lg);
-  --_art: var(--tg-game-card-art-lg);
-  --_title: var(--tg-game-card-title-lg);
-  --_description: var(--tg-game-card-description-lg);
+  --_height: var(--ds-game-card-height-lg);
+  --_max: var(--ds-game-card-max-width-lg);
+  --_padding: var(--ds-game-card-padding-lg);
+  --_art: var(--ds-game-card-art-lg);
+  --_title: var(--ds-game-card-title-lg);
+  --_description: var(--ds-game-card-description-lg);
   /* Adın yeri çizimden kalandır; ad biraz küçülür, yetmezse alta iner. */
   --_least: 0.75em; /* token-dışı: yazı en çok dörtte bir küçülür */
-  --tg-inset: calc(var(--_art) + var(--tg-game-card-gap));
+  --ds-inset: calc(var(--_art) + var(--ds-game-card-gap));
 }
 
-.tg-game-card:where([data-color='2']) {
-  --_fill: var(--tg-game-card-fill-2);
-  --_empty: var(--tg-game-card-paw-2);
+.ds-game-card:where([data-color='2']) {
+  --_fill: var(--ds-game-card-fill-2);
+  --_empty: var(--ds-game-card-emblem-2);
 }
 
-.tg-game-card:where([data-color='3']) {
-  --_fill: var(--tg-game-card-fill-3);
-  --_empty: var(--tg-game-card-paw-3);
+.ds-game-card:where([data-color='3']) {
+  --_fill: var(--ds-game-card-fill-3);
+  --_empty: var(--ds-game-card-emblem-3);
 }
 
-.tg-game-card:where([data-color='4']) {
-  --_fill: var(--tg-game-card-fill-4);
-  --_empty: var(--tg-game-card-paw-4);
+.ds-game-card:where([data-color='4']) {
+  --_fill: var(--ds-game-card-fill-4);
+  --_empty: var(--ds-game-card-emblem-4);
 }
 
 /* Sırası gelmemiş oyun sakin durur: adı ve ne zaman geleceği okunur, çizimi soluktur. */
-.tg-game-card:where([data-waiting]) {
-  --_fill: var(--tg-game-card-fill-waiting);
-  --_empty: var(--tg-game-card-paw-waiting);
+.ds-game-card:where([data-waiting]) {
+  --_fill: var(--ds-game-card-fill-waiting);
+  --_empty: var(--ds-game-card-emblem-waiting);
 }
 
 /* Çizimin yeri: iz de buradadır, yazı buraya hiç girmez. Küçük kartta yazının üstü, geniş kartta sağıdır. */
-.tg-game-card__stage {
+.ds-game-card__stage {
   position: relative;
   display: flex;
   flex: 1 0 auto;
@@ -79,22 +79,22 @@
   --_drawing: 0px;
 }
 
-.tg-game-card__stage:where([data-art='drawing']) {
+.ds-game-card__stage:where([data-art='drawing']) {
   --_drawing: var(--_art);
 }
 
-.tg-game-card__stage:where([data-art='icon']) {
-  --_drawing: var(--tg-size-icon-lg);
+.ds-game-card__stage:where([data-art='icon']) {
+  --_drawing: var(--ds-size-icon-lg);
 }
 
 /* Boş yer kartın kenarına kadar açılır; iz çizimin sağında kalır. */
-.tg-game-card__stage .tg-face-paw {
+.ds-game-card__stage .ds-face-emblem {
   inset-block: calc(var(--_padding) * -1) 0;
-  inset-inline: calc(var(--_drawing) + var(--tg-game-card-text-gap)) calc(var(--_padding) * -1);
+  inset-inline: calc(var(--_drawing) + var(--ds-game-card-text-gap)) calc(var(--_padding) * -1);
 }
 
 /* Satırda yalnız kalan çizimin kutusu satırı doldurur, eni çizimin eninden ayrılır: iz, adın alta indiğini bundan anlar. */
-.tg-game-card:where([data-size='lg']) .tg-game-card__stage {
+.ds-game-card:where([data-size='lg']) .ds-game-card__stage {
   container-type: inline-size;
   flex: 1 1 var(--_art);
   align-items: center;
@@ -103,76 +103,76 @@
 }
 
 /* İz kartın altına kadar iner. Ad çizimin altındaysa çizimin kutusunda kalır, yazının altına girmez. */
-.tg-game-card:where([data-size='lg']) .tg-face-paw {
+.ds-game-card:where([data-size='lg']) .ds-face-emblem {
   /* token-dışı: 1 px, satırı paylaşan kutunun yuvarlama payıdır */
   inset-block-end: clamp(var(--_padding) * -1, (max(100cqi - var(--_art), var(--_art) - 100cqi) - 1px) * 999, 0px);
   inset-inline-start: calc(100% - var(--_art));
 }
 
-.tg-game-card__art {
+.ds-game-card__art {
   display: grid;
   flex: none;
 }
 
-.tg-game-card:where([data-waiting]) .tg-game-card__art {
-  opacity: var(--tg-opacity-waiting);
+.ds-game-card:where([data-waiting]) .ds-game-card__art {
+  opacity: var(--ds-opacity-waiting);
 }
 
 /* Kart inerken çizim bir an geride kalır, sonra yerine oturur. İki ad sırayla kullanılır: çizim yeniden yüklenmeden hareket baştan başlar. */
-.tg-game-card__art:where([data-lag='1']) {
-  animation: tg-lag var(--tg-motion-place);
+.ds-game-card__art:where([data-lag='1']) {
+  animation: ds-lag var(--ds-motion-place);
 }
 
-.tg-game-card__art:where([data-lag='2']) {
-  animation: tg-lag-again var(--tg-motion-place);
+.ds-game-card__art:where([data-lag='2']) {
+  animation: ds-lag-again var(--ds-motion-place);
 }
 
-@keyframes tg-lag-again {
+@keyframes ds-lag-again {
   35% {
-    transform: translateY(calc(var(--tg-word-face-lift) * -1));
+    transform: translateY(calc(var(--ds-word-face-lift) * -1));
   }
 }
 
-@keyframes tg-lag {
+@keyframes ds-lag {
   35% {
-    transform: translateY(calc(var(--tg-word-face-lift) * -1));
+    transform: translateY(calc(var(--ds-word-face-lift) * -1));
   }
 }
 
-.tg-game-card__drawing {
+.ds-game-card__drawing {
   inline-size: var(--_art);
   block-size: var(--_art);
 }
 
-.tg-game-card__text {
+.ds-game-card__text {
   display: flex;
   flex: 0 1 auto;
   flex-direction: column;
-  gap: var(--tg-game-card-text-gap);
+  gap: var(--ds-game-card-text-gap);
   min-inline-size: 0;
   max-inline-size: 100%;
 }
 
-.tg-game-card:where([data-size='lg']) .tg-game-card__text {
+.ds-game-card:where([data-size='lg']) .ds-game-card__text {
   flex: 999 1 0%;
   min-inline-size: auto;
 }
 
-.tg-game-card__title {
+.ds-game-card__title {
   font: var(--_title);
   overflow-wrap: break-word;
 }
 
-.tg-game-card__description {
+.ds-game-card__description {
   font: var(--_description);
 }
 
 @media (forced-colors: active) {
-  .tg-game-card {
-    border: var(--tg-line-width-control) solid ButtonText;
+  .ds-game-card {
+    border: var(--ds-line-width-control) solid ButtonText;
   }
 
-  .tg-game-card:where([data-waiting]) {
+  .ds-game-card:where([data-waiting]) {
     border-color: GrayText;
   }
 }

@@ -1,9 +1,9 @@
 /* Kabı, başlığı ve hareketi `internal/overlay.css` içindedir. */
-.tg-popover:where([data-form='anchored']) {
-  --_width: var(--tg-popover-width-sm);
-  --_padding: var(--tg-popover-padding);
+.ds-popover:where([data-form='anchored']) {
+  --_width: var(--ds-popover-width-sm);
+  --_padding: var(--ds-popover-padding);
 }
 
-.tg-popover:where([data-form='anchored'][data-size='md']) {
-  --_width: var(--tg-popover-width-md);
+.ds-popover:where([data-form='anchored'][data-size='md']) {
+  --_width: var(--ds-popover-width-md);
 }

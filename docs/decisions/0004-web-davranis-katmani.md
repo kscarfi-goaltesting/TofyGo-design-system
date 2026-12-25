@@ -53,7 +53,7 @@ Yalnızca JavaScript, gzip ile sıkıştırılmış, React hariç. Basit kontrol
 | Çocuk ekranlarındaki 18 ölçülen bileşen | 77,3 KB | 56,0 KB |
 | Çocuk ekranlarındaki 87 bileşen, **tahmin** | 110 KB | 89 KB |
 
-Soru ekranının tamamında altı bileşen ölçüldü. Şıklar, geri bildirim çubuğu ve `TofyStage` dahil on beşinin yeri Leeward ortalamasıyla dolduruldu.
+Soru ekranının tamamında altı bileşen ölçüldü. Şıklar, geri bildirim çubuğu ve `CharacterStage` dahil on beşinin yeri Leeward ortalamasıyla dolduruldu.
 
 ## Davranış
 

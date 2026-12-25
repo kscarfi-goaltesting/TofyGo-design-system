@@ -1,7 +1,7 @@
 ---
 description: "Tik eğik gelir, düz oturur. Yetişkin ekranında eğim yoktur."
 icon: wand-magic-sparkles
-tone: dusk
+tone: welcome
 keywords:
   - "hareket"
   - "animasyon"

@@ -1,7 +1,7 @@
 ---
 description: "Ekranın önüne geçen ve bir karar ya da kısa bir iş isteyen pencere."
 icon: layer-group
-tone: dusk
+tone: welcome
 keywords:
   - "Dialog"
   - "pencere açılır pencere onay silme uyarısı"
@@ -295,7 +295,7 @@ export default function Example() {
             <Button variant="secondary" size="md" onPress={() => setOpen(false)}>
               Keep class
             </Button>
-            <Button variant="critical" size="md" icon={TrashIcon} onPress={() => setDeleted(true)}>
+            <Button variant="danger" size="md" icon={TrashIcon} onPress={() => setDeleted(true)}>
               Delete class
             </Button>
           </>
@@ -337,7 +337,7 @@ export default function Example() {
             <Button variant="secondary" size="md" onPress={() => setOpen(false)}>
               Keep class
             </Button>
-            <Button variant="critical" size="md" icon={TrashIcon} onPress={() => setDeleted(true)}>
+            <Button variant="danger" size="md" icon={TrashIcon} onPress={() => setDeleted(true)}>
               Delete class
             </Button>
           </>

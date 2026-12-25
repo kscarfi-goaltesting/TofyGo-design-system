@@ -11,10 +11,10 @@ export default {
   anatomy: {
     story: 'Pressable',
     parts: [
-      { name: 'Beceri ikonu', selector: '.tg-list-item__leading', text: 'Okuma, dinleme, konuşma ya da yazma. İsteğe bağlıdır.' },
-      { name: 'Ne yapıldı', selector: '.tg-list-item__title', text: 'Beceri ve şehir: "Listening in London".' },
-      { name: 'Ne zaman', selector: '.tg-list-item__description', text: 'Gün ve saat.' },
-      { name: 'Sonuç', selector: '.tg-list-item__trailing', text: 'Kelimeyle yazılır. Sığmazsa yazının altına iner.' },
+      { name: 'Beceri ikonu', selector: '.ds-list-item__leading', text: 'Okuma, dinleme, konuşma ya da yazma. İsteğe bağlıdır.' },
+      { name: 'Ne yapıldı', selector: '.ds-list-item__title', text: 'Beceri ve şehir: "Listening in London".' },
+      { name: 'Ne zaman', selector: '.ds-list-item__description', text: 'Gün ve saat.' },
+      { name: 'Sonuç', selector: '.ds-list-item__trailing', text: 'Kelimeyle yazılır. Sığmazsa yazının altına iner.' },
     ],
   },
   rules: [

@@ -1,7 +1,7 @@
-import type { CreateAudio } from '@tofygo/core';
+import type { CreateAudio } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
-import { pawHits, pawParts } from '../../test/paw.ts';
+import { emblemHits, emblemParts } from '../../test/emblem.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { FlashCard } from './FlashCard.tsx';
 
@@ -44,7 +44,7 @@ describe('FlashCard', () => {
     const { container, getByRole } = await render(<FlashCard text="key" back="It opens a door." onFlip={onFlip} />);
     await userEvent.dblClick(getByRole('button'));
     expect(onFlip.mock.calls).toEqual([[true], [false]]);
-    await vi.waitFor(() => expect(container.querySelector('.tg-flip')!.hasAttribute('data-turning')).toBe(false));
+    await vi.waitFor(() => expect(container.querySelector('.ds-flip')!.hasAttribute('data-turning')).toBe(false));
     await expect.element(getByRole('button', { name: 'Front side. key' })).toBeVisible();
   });
 
@@ -61,7 +61,7 @@ describe('FlashCard', () => {
 
   it('Türkçe arka yüz Türkçe okunur', async () => {
     const { container } = await render(<FlashCard text="key" back="anahtar" backLang="tr" defaultFlipped />);
-    expect(container.querySelector('.tg-flash-card__meaning')!.getAttribute('lang')).toBe('tr');
+    expect(container.querySelector('.ds-flash-card__meaning')!.getAttribute('lang')).toBe('tr');
   });
 
   it('uzun cümlede iki yüz birlikte uzar', async () => {
@@ -70,7 +70,7 @@ describe('FlashCard', () => {
         <FlashCard text="key" back={'We take the small yellow umbrella and we walk to the station. '.repeat(4)} />
       </div>,
     );
-    const [front, back] = [...container.querySelectorAll<HTMLElement>('.tg-flash-card__face')];
+    const [front, back] = [...container.querySelectorAll<HTMLElement>('.ds-flash-card__face')];
     expect(back!.offsetHeight).toBeGreaterThan(400);
     expect(front!.offsetHeight).toBe(back!.offsetHeight);
   });
@@ -83,7 +83,7 @@ describe('FlashCard', () => {
           <FlashCard text="umbrella" word="umbrella" back="It keeps you dry in the rain." />
         </div>,
       );
-      const word = container.querySelector<HTMLElement>('.tg-word-face__text')!;
+      const word = container.querySelector<HTMLElement>('.ds-word-face__text')!;
       const line = document.createRange();
       line.selectNodeContents(word);
       expect(line.getClientRects()).toHaveLength(1);
@@ -94,7 +94,7 @@ describe('FlashCard', () => {
     }
   });
 
-  it('pati izi hiçbir yüzde yazının ve dinle butonunun altına girmez', async () => {
+  it('amblem izi hiçbir yüzde yazının ve dinle butonunun altına girmez', async () => {
     const createAudio: CreateAudio = () => ({ play: vi.fn(), pause: vi.fn(), seek: vi.fn(), setRate: vi.fn(), dispose: vi.fn() });
     const long = 'It is raining, so we take the small yellow umbrella and we walk to the station together.';
     const cards = [
@@ -106,11 +106,11 @@ describe('FlashCard', () => {
     for (const width of [280, 342])
       for (const [index, ui] of cards.entries()) {
         const { container, unmount } = await render(<div style={{ width }}>{ui}</div>, { createAudio });
-        const faces = [...container.querySelectorAll('.tg-flash-card__face')];
-        expect(faces.map((face) => pawHits(face, '.tg-word-face__text, .tg-flash-card__meaning'))).toEqual([[], []]);
-        expect(pawHits(container, '.tg-audio-button__press')).toEqual([]);
+        const faces = [...container.querySelectorAll('.ds-flash-card__face')];
+        expect(faces.map((face) => emblemHits(face, '.ds-word-face__text, .ds-flash-card__meaning'))).toEqual([[], []]);
+        expect(emblemHits(container, '.ds-audio-button__press')).toEqual([]);
         // Kısa yazıda iz gerçekten görünür, sınav boş yere geçmez.
-        if (width === 342 && index === 0) for (const face of faces) expect(pawParts(face).length).toBeGreaterThan(1);
+        if (width === 342 && index === 0) for (const face of faces) expect(emblemParts(face).length).toBeGreaterThan(1);
         await unmount();
       }
   });

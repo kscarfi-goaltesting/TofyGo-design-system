@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import { Dimensions, StyleSheet } from 'react-native';
 import type { TestInstance } from 'test-renderer';
-import { tableSizes, type TableColumn, type TableSort } from '@tofygo/core';
-import { getTokens } from '@tofygo/tokens/native';
+import { tableSizes, type TableColumn, type TableSort } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { Table } from './Table.tsx';
 

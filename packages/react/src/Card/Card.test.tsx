@@ -19,7 +19,7 @@ describe('Card', () => {
       </Card>,
     );
     await expect.element(getByRole('button', { name: 'Flashcards' })).toBeVisible();
-    const box = container.querySelector('.tg-card')!.getBoundingClientRect();
+    const box = container.querySelector('.ds-card')!.getBoundingClientRect();
     const button = getByRole('button').element().getBoundingClientRect();
     expect(button.width).toBeGreaterThanOrEqual(box.width - 6);
     expect(button.height).toBeGreaterThanOrEqual(box.height - 6);

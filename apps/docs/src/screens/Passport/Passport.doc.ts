@@ -2,7 +2,7 @@ import type { ScreenDoc } from '../../doc.ts';
 
 export default {
   summary: 'Çocuğun üç sayfası: bugünkü şehir, pasaport ve yolculuk.',
-  tone: 'paper',
+  tone: 'record',
   device: 'phone',
   tryIt: ['Son damganın basılmasını izleyin. Çevresinde ıslak mürekkep kalır.', 'Damgalı bir şehre basın. Yoldaki yeri gösterilir.', '“Today” sayfasında “Open Tokyo” butonuna basın ve şehre girin.', 'Cihazı masaüstüne alın. Alt çubuk yan menüye dönüşür.'],
   why: [

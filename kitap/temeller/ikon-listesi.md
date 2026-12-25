@@ -1,7 +1,7 @@
 ---
 description: "Pakette bulunan 225 ikon, kategorilere göre."
 icon: icons
-tone: mint
+tone: success
 keywords:
   - "ikon listesi"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -115,12 +115,12 @@ Altındaki ad dosyanın adıdır. Koddaki adı büyük harfle başlar ve `Icon` 
 | `AlertIcon` | önemli uyarı | Yalnızca yetişkin |
 | `CheckCircleIcon` | tamamlandı, doğru | Her ekranda |
 | `CloseCircleIcon` | temizle, kaldır | Her ekranda |
+| `EmblemIcon` | pati, iz, gün | Her ekranda |
 | `HelpIcon` | yardım, soru | Her ekranda |
 | `InfoIcon` | bilgi | Her ekranda |
 | `InkIcon` | mürekkep, puan, XP | Her ekranda |
 | `MinusCircleIcon` | çıkar | Her ekranda |
 | `NotYetIcon` | henüz değil, yeniden dinle | Her ekranda |
-| `PawIcon` | pati, iz, gün | Her ekranda |
 | `PlusCircleIcon` | ekle | Her ekranda |
 | `ShieldCheckIcon` | güvenli, gizlilik | Her ekranda |
 | `ShieldUserIcon` | ebeveyn denetimi, yetişkin | Yalnızca yetişkin |
@@ -226,11 +226,11 @@ Altındaki ad dosyanın adıdır. Koddaki adı büyük harfle başlar ve `Icon` 
 | `CityIcon` | şehir, binalar | Her ekranda |
 | `CompassIcon` | pusula, keşfet | Her ekranda |
 | `EarthIcon` | yeryüzü, gezegen | Her ekranda |
+| `EmblemTrailIcon` | pati izi, yol, ilerleme | Her ekranda |
 | `GlobeIcon` | dünya, dil, ülke | Her ekranda |
 | `MapPointIcon` | konum, yer, durak | Her ekranda |
 | `MapPointCurrentIcon` | buradasın, şimdiki yer | Her ekranda |
 | `PassportStampIcon` | damga, şehir damgası | Her ekranda |
-| `PawTrailIcon` | pati izi, yol, ilerleme | Her ekranda |
 | `RocketIcon` | roket, başla | Her ekranda |
 | `SchoolIcon` | okul | Her ekranda |
 | `SignpostIcon` | yön tabelası, seçenek | Her ekranda |

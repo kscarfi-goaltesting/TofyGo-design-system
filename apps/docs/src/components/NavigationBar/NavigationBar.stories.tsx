@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { navigationBarSizes } from '@tofygo/core';
-import { GamepadIcon, HomeIcon, MyJourneyIcon, PassportIcon, UserCircleIcon } from '@tofygo/icons';
-import { Card, Heading, NavigationBar, Stack, Surface, Text, type NavigationBarProps } from '@tofygo/ui';
+import { navigationBarSizes } from '@ds/core';
+import { GamepadIcon, HomeIcon, MyJourneyIcon, PassportIcon, UserCircleIcon } from '@ds/icons';
+import { Card, Heading, NavigationBar, Stack, Surface, Text, type NavigationBarProps } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const items = [
@@ -45,7 +45,7 @@ export const Adult: Story = { args: { value: 'journey' }, parameters: { bleed: t
 export const InScreen: Story = {
   render: (args) => (
     <Stack gap="none" align="stretch">
-      <Surface tone="morning" paw="top-right">
+      <Surface tone="page" emblem="top-right">
         <Stack gap="lg">
           <Heading level={1}>Hi, Deniz!</Heading>
           <Card>

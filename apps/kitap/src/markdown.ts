@@ -1,8 +1,10 @@
 // GitBook Markdown'ını HTML'e çevirir: bloklar, kart tablosu, görseller, kod.
 import { existsSync, readFileSync } from 'node:fs';
+import { emblemShape } from '@ds/brand';
 import MarkdownIt from 'markdown-it';
 import { createCssVariablesTheme, createHighlighter } from 'shiki';
 import { root } from '../../../scripts/lib/components.ts';
+import { emblemMarkup } from './amblem.ts';
 import { address, type Tone } from './sayfalar.ts';
 import { isLit } from './sema.ts';
 
@@ -92,15 +94,14 @@ const iconCache = new Map<string, string>();
 export function icon(name: string): string {
   let svg = iconCache.get(name);
   if (!svg) {
-    svg = readFileSync(`${root}packages/icons/svg/${name}.svg`, 'utf8').trim().replace(/<style>.*?<\/style>/s, '').replace(' xmlns="http://www.w3.org/2000/svg"', '').replace('<svg', '<svg class="ikon" aria-hidden="true"');
+    svg = readFileSync(`${root}packages/icons/generated/svg/${name}.svg`, 'utf8').trim().replace(/<style>.*?<\/style>/s, '').replace(' xmlns="http://www.w3.org/2000/svg"', '').replace('<svg', '<svg class="ikon" aria-hidden="true"');
     iconCache.set(name, svg);
   }
   return svg;
 }
-/** Dev pati izi. Biçimi packages/art/assets/paw/paw.svg dosyasındandır. */
-export const paw = '<svg class="pati" viewBox="0 0 480 384" aria-hidden="true"><use href="#pati"/></svg>';
-const pawBody = readFileSync(`${root}packages/art/assets/paw/paw.svg`, 'utf8').replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, '').replace(/ fill="[^"]*"/g, '').replace(/<title>.*?<\/title>/s, '');
-export const pawSymbol = `<svg class="gizli" aria-hidden="true"><symbol id="pati" viewBox="0 0 480 384">${pawBody}</symbol></svg>`;
+/** Dev pati izi. */
+export const emblem = `<svg class="pati" viewBox="${emblemShape.viewBox}" aria-hidden="true"><use href="#pati"/></svg>`;
+export const emblemSymbol = `<svg class="gizli" aria-hidden="true"><symbol id="pati" viewBox="${emblemShape.viewBox}">${emblemMarkup()}</symbol></svg>`;
 
 // ─── Görseller ─────────────────────────────────────────────────────
 
@@ -203,7 +204,7 @@ function cards(html: string, context: Context): string {
     const paths = [...covers!.matchAll(/<a href="([^"]+)"/g)].map(([, file]) => assetOf(context, file!));
     const path = paths[0] ?? '';
     const kind = !path ? 'yazi' : path.startsWith('sema/kapak/') ? 'yuzey' : 'resim';
-    const picture = kind === 'yuzey' ? `<span class="kart__isaret" data-ton="${page.tone}"${page.tone === 'passport' ? '' : ' data-theme="light"'}>${icon(marks.get(path.slice(11, -4)) ?? 'paw')}</span>${paw}` : kind === 'resim' ? `<span class="kart__resim">${path.startsWith('sema/') ? still(path.replace('.svg', '-dar.svg')) : paths.length > 1 ? paths.map((file) => piece(context.up, file)).join('') : pair(context.up, path, '')}</span>` : '';
+    const picture = kind === 'yuzey' ? `<span class="kart__isaret" data-ton="${page.tone}"${page.tone === 'brand' ? '' : ' data-theme="light"'}>${icon(marks.get(path.slice(11, -4)) ?? 'emblem')}</span>${emblem}` : kind === 'resim' ? `<span class="kart__resim">${path.startsWith('sema/') ? still(path.replace('.svg', '-dar.svg')) : paths.length > 1 ? paths.map((file) => piece(context.up, file)).join('') : pair(context.up, path, '')}</span>` : '';
     // Kendi zemini renkli olan kart: iç sayfada pati izli, kapakta görüntülü olan. Ötekiler sayfanın temasındadır.
     const colored = kind === 'yuzey' || (kind === 'resim' && context.page.slug === '');
     return `<li><a class="kart" data-tur="${kind}" data-ton="${page.tone}"${colored ? lit(page.tone) : ''} href="${context.up}${page.slug || './'}">${picture}<span class="kart__yazi"><strong>${title!.replace(/<\/?strong>/g, '')}</strong><span>${text}</span></span></a></li>`;

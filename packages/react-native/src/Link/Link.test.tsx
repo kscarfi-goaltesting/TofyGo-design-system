@@ -1,5 +1,6 @@
+import { enMessages } from '@ds/core';
 import { userEvent } from '@testing-library/react-native';
-import { getTokens } from '@tofygo/tokens/native';
+import { getTokens } from '@ds/tokens/native';
 import { Dimensions, Linking, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Text } from '../Text/Text.tsx';
@@ -43,7 +44,7 @@ describe('Link', () => {
       </Link>,
       adult,
     );
-    await user.press(getByRole('link', { name: 'Privacy notice, opens outside TofyGo' }));
+    await user.press(getByRole('link', { name: `Privacy notice, ${enMessages.Link.external}` }));
     expect(open).toHaveBeenCalledWith('https://example.com/privacy');
   });
 

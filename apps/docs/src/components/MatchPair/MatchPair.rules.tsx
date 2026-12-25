@@ -1,4 +1,4 @@
-import { MatchPair, type WordName } from '@tofygo/ui';
+import { MatchPair, type WordName } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const game = (words: readonly WordName[], names: readonly string[]) => (

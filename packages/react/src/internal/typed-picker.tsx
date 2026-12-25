@@ -1,6 +1,6 @@
 import { use, useId, useRef, useState, type ReactNode } from 'react';
-import { useTypedValue, type DatePickerSize, type FieldProps, type TypedValueOptions } from '@tofygo/core';
-import type { IconData } from '@tofygo/icons';
+import { useTypedValue, type DatePickerSize, type FieldProps, type TypedValueOptions } from '@ds/core';
+import type { IconData } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { cx } from './cx.ts';
 import { useDisabled } from './disabled.ts';
@@ -13,10 +13,10 @@ import { TriggerProvider } from './trigger.tsx';
 import type { WebFieldProps, WebProps } from './web-props.ts';
 
 /** Panel butona değil kutuya hizalanır; odak yine butona döner. */
-const boxOf = (button: Element) => (button.closest('.tg-field__box') ?? button).getBoundingClientRect();
+const boxOf = (button: Element) => (button.closest('.ds-field__box') ?? button).getBoundingClientRect();
 
 export interface TypedPickerProps extends FieldProps, WebProps<HTMLInputElement>, WebFieldProps, Pick<TypedValueOptions, 'value' | 'defaultValue' | 'onChange' | 'read' | 'write' | 'refuse'> {
-  /** Sınıf adı: `tg-date-picker`. */
+  /** Sınıf adı: `ds-date-picker`. */
   root: string;
   icon: IconData;
   messages: { invalid: string; format: string; open: string; clear: string };
@@ -50,7 +50,7 @@ export function TypedPicker({ value, defaultValue, onChange, read, write, refuse
             {...aria}
             ref={useFormField(typed.reset, [ref], typed.problem ?? '')}
             id={ids.control}
-            className="tg-field__control"
+            className="ds-field__control"
             type="text"
             // Rakam klavyesinde ayraç yoktur; "12232026" ve "1830" da okunur.
             inputMode="numeric"

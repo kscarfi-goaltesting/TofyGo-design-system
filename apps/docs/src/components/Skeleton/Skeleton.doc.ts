@@ -4,7 +4,7 @@ export default {
   summary: 'İçerik gelene kadar yerini tutan, kıpırdamayan açık lila biçim.',
   when: ['Sayfanın düzeni belliyse ve yalnızca bilgisi bekleniyorsa.', 'İçerik gelince satırların yer değiştirmesi istenmiyorsa.'],
   whenNot: [
-    { text: 'Bütün ekran yükleniyorsa', use: 'LoadingPaws' },
+    { text: 'Bütün ekran yükleniyorsa', use: 'LoadingState' },
     { text: 'Beklenen şey butona basınca başladıysa: butonun kendi `loading` hâli vardır', use: 'Button' },
     { text: 'Ne kadarının bittiği biliniyorsa', use: 'ProgressBar' },
     { text: 'Hiç içerik yoksa', use: 'EmptyState' },
@@ -12,8 +12,8 @@ export default {
   anatomy: {
     story: 'Rows',
     parts: [
-      { name: 'Blok', selector: '.tg-skeleton__block', text: 'Görselin, işaretin ya da butonun yeri. Köşesi gelecek parçanınkiyle aynıdır.' },
-      { name: 'Satır', selector: '.tg-skeleton__line', text: 'Yazının yeri. Boyu yazının satır yüksekliği kadardır.' },
+      { name: 'Blok', selector: '.ds-skeleton__block', text: 'Görselin, işaretin ya da butonun yeri. Köşesi gelecek parçanınkiyle aynıdır.' },
+      { name: 'Satır', selector: '.ds-skeleton__line', text: 'Yazının yeri. Boyu yazının satır yüksekliği kadardır.' },
     ],
   },
   rules: [
@@ -43,5 +43,5 @@ export default {
     says: ['Loading reports'],
     notes: ['`label` verilmeyen parçalar ekran okuyucudan gizlidir.', 'İçerik gelince odak yerinde kalır, sayfa başa dönmez.'],
   },
-  related: ['LoadingPaws', 'Spinner', 'ProgressBar', 'EmptyState'],
+  related: ['LoadingState', 'Spinner', 'ProgressBar', 'EmptyState'],
 } satisfies ComponentDoc;

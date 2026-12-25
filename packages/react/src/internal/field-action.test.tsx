@@ -23,9 +23,9 @@ describe('alanın sonundaki ikon', () => {
       </div>,
       { audience: 'adult' },
     );
-    const found = [...container.querySelectorAll('.tg-field')].map((field) => {
-      const icon = [...field.querySelectorAll('.tg-field__box .tg-icon')].filter((node) => node.checkVisibility()).at(-1)!.getBoundingClientRect();
-      return [field.querySelector('.tg-field__label')!.textContent, Math.round(field.querySelector('.tg-field__box')!.getBoundingClientRect().right - icon.x - icon.width / 2)];
+    const found = [...container.querySelectorAll('.ds-field')].map((field) => {
+      const icon = [...field.querySelectorAll('.ds-field__box .ds-icon')].filter((node) => node.checkVisibility()).at(-1)!.getBoundingClientRect();
+      return [field.querySelector('.ds-field__label')!.textContent, Math.round(field.querySelector('.ds-field__box')!.getBoundingClientRect().right - icon.x - icon.width / 2)];
     });
     expect(found).toEqual(['Select', 'Combobox', 'SearchField', 'PasswordField', 'DatePicker', 'TimePicker'].map((name) => [name, centers[size]]));
   });

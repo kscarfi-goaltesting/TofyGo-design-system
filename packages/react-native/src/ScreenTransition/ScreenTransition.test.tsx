@@ -32,14 +32,14 @@ describe('ScreenTransition', () => {
     expect(onEnd).toHaveBeenCalledTimes(1);
   });
 
-  it('dar kapta yeni şehre Tofy ile geçilir', async () => {
+  it('dar kapta yeni şehre karakterle geçilir', async () => {
     const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
     const onEnd = jest.fn();
     const { getByText, getByTestId, update } = await render(screen('one', { kind: 'city', onEnd, testID: 'box' }));
     await fireEvent(getByTestId('box'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 360, height: 640 } } });
     await update(screen('two', { kind: 'city', onEnd, testID: 'box' }));
     await wait(400);
-    // Sayfa geçişi bu sürede biterdi: Tofy hâlâ yürüyor.
+    // Sayfa geçişi bu sürede biterdi: karakter hâlâ yürüyor.
     expect(onEnd).not.toHaveBeenCalled();
     expect(getByText('Screen two')).toBeOnTheScreen();
     // Yeni ekran altta saydam bekler: okuyucunun imleci o görününce geçer.

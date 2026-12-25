@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import type { TypeStyle } from '@tofygo/tokens/native';
+import type { TypeStyle } from '@ds/tokens/native';
 
 // Bölünmeyen boşluk: tek satıra sıkışınca da yer tutar.
 const BLANK = '\u00A0';

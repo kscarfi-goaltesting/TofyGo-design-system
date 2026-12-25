@@ -1,5 +1,5 @@
-import { tagInputSizes } from '@tofygo/core';
-import { Stack, TagInput } from '@tofygo/ui';
+import { tagInputSizes } from '@ds/core';
+import { Stack, TagInput } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const subjects = ['Animals', 'Art', 'Clothes', 'Colours', 'Family', 'Farm', 'Food', 'Music', 'School', 'Science', 'Sports', 'Weather'];

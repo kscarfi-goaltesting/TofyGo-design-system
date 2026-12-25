@@ -1,7 +1,7 @@
 ---
 description: "Şifreyi gizli yazdırır, istenince gösterir."
 icon: pen-to-square
-tone: lilac
+tone: calm
 keywords:
   - "PasswordField"
   - "şifre parola"

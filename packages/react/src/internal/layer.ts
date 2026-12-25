@@ -1,6 +1,6 @@
 import { useRef } from 'react';
-import { useLocale } from '@tofygo/core';
-import { useScope } from '../TofyProvider/context.ts';
+import { useLocale } from '@ds/core';
+import { useScope } from '../AppProvider/context.ts';
 
 /** Gövdeye çizilen kökün taşıdıkları: tetikleyicinin temasını, kitlesini, kontrastını ve dilini yitirmesin. */
 export function useLayer() {

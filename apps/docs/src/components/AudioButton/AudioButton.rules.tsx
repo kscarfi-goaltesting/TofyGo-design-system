@@ -1,4 +1,4 @@
-import { AudioButton, Card, Stack, Text } from '@tofygo/ui';
+import { AudioButton, Card, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, Stack, VisitedDays } from '@tofygo/ui';
+import { Button, Card, Stack, VisitedDays } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const today = '2026-12-24';

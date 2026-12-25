@@ -1,7 +1,7 @@
 ---
 description: "Görmeyen, duymayan, eli titreyen, yavaş okuyan çocuk da aynı yolculukta."
 icon: universal-access
-tone: mint
+tone: success
 keywords:
   - "renk körlüğü"
   - "kontrast"

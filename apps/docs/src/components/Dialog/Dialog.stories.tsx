@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { dialogSizes } from '@tofygo/core';
-import { TrashIcon } from '@tofygo/icons';
-import { Button, Dialog, OverlayPreview, Stack, Text, TextField } from '@tofygo/ui';
+import { dialogSizes } from '@ds/core';
+import { TrashIcon } from '@ds/icons';
+import { Button, Dialog, OverlayPreview, Stack, Text, TextField } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const actions = (
@@ -9,7 +9,7 @@ const actions = (
     <Button variant="secondary" size="md">
       Keep class
     </Button>
-    <Button variant="critical" size="md" icon={TrashIcon}>
+    <Button variant="danger" size="md" icon={TrashIcon}>
       Delete class
     </Button>
   </>
@@ -43,7 +43,7 @@ export const Default: Story = {
               <Button variant="secondary" size="md" onPress={() => setOpen(false)}>
                 Keep class
               </Button>
-              <Button variant="critical" size="md" icon={TrashIcon} onPress={() => setOpen(false)}>
+              <Button variant="danger" size="md" icon={TrashIcon} onPress={() => setOpen(false)}>
                 Delete class
               </Button>
             </>

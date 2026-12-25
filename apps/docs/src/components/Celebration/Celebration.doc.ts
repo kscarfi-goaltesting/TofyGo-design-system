@@ -11,11 +11,11 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Dev iz', selector: '.tg-celebration__paw .tg-paw', text: 'Zeminin tek süsü. Köşeden taşar.' },
-      { name: 'Tofy', selector: '.tg-celebration__tofy', text: 'Damga basar ya da pati çakar. Şehirde zıplar.' },
-      { name: 'Yıldızlar', selector: '.tg-task-stars', text: 'Görevin sonucu, bir ile dört arası.' },
-      { name: 'Başlık', selector: '.tg-celebration__title', text: 'Yapılan işi söyler.' },
-      { name: 'Buton', selector: '.tg-state-screen__action', text: 'İlk andan çalışır.' },
+      { name: 'Dev iz', selector: '.ds-celebration__emblem .ds-emblem', text: 'Zeminin tek süsü. Köşeden taşar.' },
+      { name: 'Tofy', selector: '.ds-celebration__character', text: 'Damga basar ya da pati çakar. Şehirde zıplar.' },
+      { name: 'Yıldızlar', selector: '.ds-task-stars', text: 'Görevin sonucu, bir ile dört arası.' },
+      { name: 'Başlık', selector: '.ds-celebration__title', text: 'Yapılan işi söyler.' },
+      { name: 'Buton', selector: '.ds-state-screen__action', text: 'İlk andan çalışır.' },
     ],
   },
   rules: [
@@ -39,7 +39,7 @@ export default {
     story: 'Playable',
     moments: [
       { when: 'Ekran açılınca', what: 'Dev iz birkaç derece dönerek köşesine yerleşir. Tofy aynı anda başlar.', tokens: ['motion.place'] },
-      { when: 'Görev bitince, 1900 ms', what: 'Tofy vurunca yıldızlar sırayla oturur. Başlık son yıldızla birlikte eğik basılır.', tokens: ['delay.toe', 'motion.place'] },
+      { when: 'Görev bitince, 1900 ms', what: 'Tofy vurunca yıldızlar sırayla oturur. Başlık son yıldızla birlikte eğik basılır.', tokens: ['delay.segment', 'motion.place'] },
       { when: 'Şehir bitince, 2800 ms', what: 'Damga iner, mürekkep halkası açılır. Tofy zıplar ve başlık basılır.', tokens: ['motion.stamp-press', 'motion.stamp-ring', 'motion.place'] },
       { when: 'En son', what: 'Kazanılan mürekkep yükselerek gelir.', tokens: ['motion.open'] },
     ],
@@ -60,5 +60,5 @@ export default {
     says: ['You read it all!, heading level 1', '3 stars, image', '2 more ink drops', 'Continue, button'],
     notes: ['Web’de odak açılınca, telefonda başlık görününce başlığa gider. Yazıların hepsi ilk andan okunabilir.', 'Azaltılmış harekette son kare 150 ms içinde belirir.'],
   },
-  related: ['TofyStage', 'Stamp', 'TaskStars', 'InkCounter', 'DayDone'],
+  related: ['CharacterStage', 'Stamp', 'TaskStars', 'InkCounter', 'DayDone'],
 } satisfies ComponentDoc;

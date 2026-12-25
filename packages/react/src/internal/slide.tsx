@@ -48,7 +48,7 @@ export function Slide({ at, className }: SlideProps) {
     if (!moved && last.current?.slide === slide && last.current.box === box) return;
     last.current = { slide, at, box };
 
-    const [start, body, end] = slide.querySelectorAll<HTMLElement>('.tg-slide__part');
+    const [start, body, end] = slide.querySelectorAll<HTMLElement>('.ds-slide__part');
     const cap = start!.offsetWidth;
     slide.toggleAttribute('data-moving', moved);
     slide.setAttribute('data-placed', '');
@@ -74,10 +74,10 @@ export function Slide({ at, className }: SlideProps) {
 
   return (
     // Azaltılmış harekette kaymaz: `key` ile yeniden doğar ve yeni yerinde belirir.
-    <span key={reduced ? at : undefined} ref={root} className={cx('tg-slide', className)} data-reduced={reduced || undefined} aria-hidden="true">
-      <span className="tg-slide__part" />
-      <span className="tg-slide__part" />
-      <span className="tg-slide__part" />
+    <span key={reduced ? at : undefined} ref={root} className={cx('ds-slide', className)} data-reduced={reduced || undefined} aria-hidden="true">
+      <span className="ds-slide__part" />
+      <span className="ds-slide__part" />
+      <span className="ds-slide__part" />
     </span>
   );
 }

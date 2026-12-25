@@ -1,7 +1,7 @@
 ---
 description: "Yetişkin ekranında bulunulan sayfanın yolu ve üst sayfalara dönüş."
 icon: compass
-tone: mint
+tone: success
 keywords:
   - "Breadcrumbs"
   - "sayfa yolu içerik haritası"

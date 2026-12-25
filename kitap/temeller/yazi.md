@@ -1,7 +1,7 @@
 ---
 description: "Başlık gülümser, metin okunur."
 icon: font
-tone: paper
+tone: record
 keywords:
   - "font"
   - "yazı tipi"

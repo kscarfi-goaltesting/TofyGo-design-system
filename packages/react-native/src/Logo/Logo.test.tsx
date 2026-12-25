@@ -1,7 +1,14 @@
+import { brand, logoShape } from '@ds/brand';
 import { fireEvent } from '@testing-library/react-native';
+import { processColor } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { Logo } from './Logo.tsx';
+
+/** Markanın logo dosyası: hangi zeminde hangi sürüm durur, sürümün renkleri ne. */
+const file = jest.requireActual<{ colors: Record<string, string[]>; forSurface: Record<string, string>; fillRule?: string }>(`../../../../brands/${brand.id}/logo/logo.json`);
+/** Yüzeydeki sürümün renkleri. Tek parçalı logoda ikinci renk kullanılmaz. */
+const colorsOn = (surface: string) => file.colors[file.forSurface[surface]!]!.slice(0, logoShape.letters.second ? 2 : 1).map((color) => Number(processColor(color)) >>> 0);
 
 const nodes = (screen: Awaited<ReturnType<typeof render>>, type: string) => screen.container.queryAll((node) => node.type === type);
 const fills = (screen: Awaited<ReturnType<typeof render>>) => nodes(screen, 'RNSVGPath').map((node) => (node.props.fill as { payload: number }).payload >>> 0);
@@ -9,26 +16,28 @@ const fills = (screen: Awaited<ReturnType<typeof render>>) => nodes(screen, 'RNS
 describe('Logo', () => {
   it('adıyla okunur, yanında ad yazıyorsa susar', async () => {
     const screen = await render(<Logo />);
-    expect(screen.getByRole('img', { name: 'TofyGo' })).toBeOnTheScreen();
+    expect(screen.getByRole('img', { name: brand.name })).toBeOnTheScreen();
     await screen.update(<Logo decorative />);
     expect(screen.queryByRole('img')).toBeNull();
   });
 
   it('rengi yüzeye göre marka dosyasındaki sürümle aynıdır', async () => {
     const screen = await render(<Logo />);
-    expect(fills(screen)).toEqual([0xff3a2462, 0xff8350da]);
-    await screen.update(
-      <Surface tone="dusk">
-        <Logo />
-      </Surface>,
-    );
-    expect(fills(screen)).toEqual([0xff3a2462, 0xff3a2462]);
-    await screen.update(
-      <Surface tone="night">
-        <Logo />
-      </Surface>,
-    );
-    expect(fills(screen)).toEqual([0xffffffff, 0xffb596e9]);
+    expect(fills(screen)).toEqual(colorsOn('default'));
+    for (const tone of ['page', 'record', 'welcome', 'accent', 'success', 'play', 'finale'] as const) {
+      await screen.update(
+        <Surface tone={tone}>
+          <Logo />
+        </Surface>,
+      );
+      expect([tone, fills(screen)]).toEqual([tone, colorsOn(tone)]);
+    }
+  });
+
+  it('harflerin içi marka dosyasının dediği gibi boş kalır', async () => {
+    const screen = await render(<Logo />);
+    // react-native-svg kuralı sayıyla yazar: 0 `evenodd`, 1 `nonzero`.
+    expect(new Set(nodes(screen, 'RNSVGPath').map((node) => node.props.fillRule))).toEqual(new Set([file.fillRule === 'evenodd' ? 0 : 1]));
   });
 
   it('simge yalnızca istenince çizilir, tek renkte çizilmez', async () => {

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { IconData } from '@tofygo/icons';
+import type { IconData } from '@ds/icons';
 import type { CommonProps } from './shared.ts';
 
 export const tabsSizes = ['sm', 'md', 'lg'] as const;

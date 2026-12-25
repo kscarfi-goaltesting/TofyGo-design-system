@@ -1,11 +1,11 @@
 /* Yüzey bir kaptır: içindeki başlık ve düzen yüzeyin genişliğine bakar. */
-.tg-surface {
+.ds-surface {
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  container: tg / inline-size;
-  contain-intrinsic-inline-size: var(--tg-size-content-narrow);
+  container: ds / inline-size;
+  contain-intrinsic-inline-size: var(--ds-size-content-narrow);
   min-inline-size: 0;
   border-radius: var(--_radius);
   background-color: var(--_surface);
@@ -13,57 +13,57 @@
   --_padding: 0px;
 }
 
-.tg-surface:where([data-rounded]) {
-  --_radius: var(--tg-surface-radius);
+.ds-surface:where([data-rounded]) {
+  --_radius: var(--ds-surface-radius);
 }
 
-.tg-surface:where([data-padding='md']) {
-  --_padding: var(--tg-surface-padding-md);
+.ds-surface:where([data-padding='md']) {
+  --_padding: var(--ds-surface-padding-md);
 }
 
-.tg-surface:where([data-padding='lg']) {
-  --_padding: var(--tg-surface-padding-lg);
+.ds-surface:where([data-padding='lg']) {
+  --_padding: var(--ds-surface-padding-lg);
 }
 
-.tg-surface:where([data-fill]) {
+.ds-surface:where([data-fill]) {
   flex: 1 0 auto;
   min-block-size: 100%;
 }
 
-.tg-surface__content {
+.ds-surface__content {
   flex: 1 0 auto;
   min-inline-size: 0;
   padding: var(--_padding);
   /* İçerideki ekran geçişi ayrıca bir ekran boyu istemez. */
-  --tg-screen-height: auto;
-  --tg-inset: calc(2 * var(--_padding));
+  --ds-screen-height: auto;
+  --ds-inset: calc(2 * var(--_padding));
 }
 
 /* Yoğun zeminde ikinci yazı tonu ve ince kenar okunmaz: ikisi de ana metnin rengine geçer. */
-.tg-surface__content:where([data-solid]) {
-  --tg-text-soft: var(--tg-text-default);
-  --tg-text-link: var(--tg-text-default);
-  --tg-icon-soft: var(--tg-text-default);
-  --tg-icon-primary: var(--tg-text-default);
-  --tg-border-control: var(--tg-text-default);
-  --tg-logo-tofy: var(--tg-text-default);
-  --tg-logo-go: var(--tg-text-default);
+.ds-surface__content:where([data-solid]) {
+  --ds-text-soft: var(--ds-text-default);
+  --ds-text-link: var(--ds-text-default);
+  --ds-icon-soft: var(--ds-text-default);
+  --ds-icon-primary: var(--ds-text-default);
+  --ds-border-control: var(--ds-text-default);
+  --ds-logo-first: var(--ds-text-default);
+  --ds-logo-second: var(--ds-text-default);
 }
 
-/* Koyu temanın lila butonu mor zemine 2,11 kalır ve kapalı buton gibi durur. Burada ana dolgu zeminin tersidir. */
-.tg-surface:where([data-tone='passport']) > .tg-surface__content {
-  --tg-fill-primary-default: var(--tg-fill-inverse-default);
-  --tg-fill-primary-pressed: var(--tg-fill-inverse-pressed);
+/* Koyu temanın ana butonu marka zemininde kapalı buton gibi durur. Burada ana dolgu zeminin tersidir. */
+.ds-surface:where([data-tone='brand']) > .ds-surface__content {
+  --ds-fill-primary-default: var(--ds-fill-inverse-default);
+  --ds-fill-primary-pressed: var(--ds-fill-inverse-pressed);
 }
 
 /* Dolu yüzeyde içerik bütün yüksekliği kullanır: ana buton altta kalabilir. */
-.tg-surface:where([data-fill]) .tg-surface__content {
+.ds-surface:where([data-fill]) .ds-surface__content {
   display: flex;
   flex-direction: column;
 }
 
-/* Dev pati izi: kısa kenarın 1,2 katı. Köşeden taşar; en az iki parmak ve yastığın yarısı görünür. */
-.tg-surface__paw {
+/* Dev amblem: kısa kenarın 1,2 katı. Köşeden taşar; en az iki parça ve gövdenin yarısı görünür. */
+.ds-surface__emblem {
   position: absolute;
   z-index: -1;
   inset: 0;
@@ -71,103 +71,103 @@
   container-type: size;
   border-radius: var(--_radius);
   pointer-events: none;
-  --_empty: var(--_paw);
+  --_empty: var(--_emblem);
 }
 
-.tg-surface__paw :where(.tg-paw) {
+.ds-surface__emblem :where(.ds-emblem) {
   position: absolute;
   inline-size: 120cqmin;
 }
 
-/* Parmaklarında şehir olan iz kendini gösterir: biraz küçüktür, yastığı bir ton koyudur. 480 pikselden dar patide şehirler seçilmez. */
-.tg-surface__paw :where(.tg-paw-window) {
-  inline-size: max(96cqmin, var(--tg-city-window-width-lg));
-  --_empty: var(--_window, var(--_paw));
+/* Parçalarında şehir olan iz kendini gösterir: biraz küçüktür, gövdesi bir ton koyudur. 480 pikselden dar amblemde şehirler seçilmez. */
+.ds-surface__emblem :where(.ds-emblem-window) {
+  inline-size: max(96cqmin, var(--ds-city-window-width-lg));
+  --_empty: var(--_window, var(--_emblem));
 }
 
-.tg-surface__paw:where([data-corner='top-left']) .tg-paw {
+.ds-surface__emblem:where([data-corner='top-left']) .ds-emblem {
   inset-block-start: -22cqmin;
   inset-inline-start: -34cqmin;
-  transform: rotate(calc(var(--tg-tilt-paw) * 1deg));
+  transform: rotate(calc(var(--ds-tilt-emblem) * 1deg));
 }
 
-.tg-surface__paw:where([data-corner='top-right']) .tg-paw {
+.ds-surface__emblem:where([data-corner='top-right']) .ds-emblem {
   inset-block-start: -22cqmin;
   inset-inline-end: -34cqmin;
-  transform: rotate(calc(var(--tg-tilt-paw) * -1deg));
+  transform: rotate(calc(var(--ds-tilt-emblem) * -1deg));
 }
 
-.tg-surface__paw:where([data-corner='bottom-left']) .tg-paw {
+.ds-surface__emblem:where([data-corner='bottom-left']) .ds-emblem {
   inset-block-end: -28cqmin;
   inset-inline-start: -34cqmin;
-  transform: rotate(calc(var(--tg-tilt-paw) * 1deg));
+  transform: rotate(calc(var(--ds-tilt-emblem) * 1deg));
 }
 
-.tg-surface__paw:where([data-corner='bottom-right']) .tg-paw {
+.ds-surface__emblem:where([data-corner='bottom-right']) .ds-emblem {
   inset-block-end: -28cqmin;
   inset-inline-end: -34cqmin;
-  transform: rotate(calc(var(--tg-tilt-paw) * -1deg));
+  transform: rotate(calc(var(--ds-tilt-emblem) * -1deg));
 }
 
-.tg-surface:where([data-tone='morning']) {
-  --_window: var(--tg-tone-lilac-paw);
-  --_surface: var(--tg-tone-morning-surface);
-  --_paw: var(--tg-tone-morning-paw);
+.ds-surface:where([data-tone='page']) {
+  --_window: var(--ds-tone-calm-emblem);
+  --_surface: var(--ds-tone-page-surface);
+  --_emblem: var(--ds-tone-page-emblem);
 }
 
-.tg-surface:where([data-tone='lilac']) {
-  --_surface: var(--tg-tone-lilac-surface);
-  --_paw: var(--tg-tone-lilac-paw);
+.ds-surface:where([data-tone='calm']) {
+  --_surface: var(--ds-tone-calm-surface);
+  --_emblem: var(--ds-tone-calm-emblem);
 }
 
-.tg-surface:where([data-tone='dusk']) {
-  --_surface: var(--tg-tone-dusk-surface);
-  --_paw: var(--tg-tone-dusk-paw);
+.ds-surface:where([data-tone='welcome']) {
+  --_surface: var(--ds-tone-welcome-surface);
+  --_emblem: var(--ds-tone-welcome-emblem);
 }
 
-.tg-surface:where([data-tone='paper']) {
-  --_surface: var(--tg-tone-paper-surface);
-  --_paw: var(--tg-tone-paper-paw);
+.ds-surface:where([data-tone='record']) {
+  --_surface: var(--ds-tone-record-surface);
+  --_emblem: var(--ds-tone-record-emblem);
 }
 
-.tg-surface:where([data-tone='sun']) {
-  --_surface: var(--tg-tone-sun-surface);
-  --_paw: var(--tg-tone-sun-paw);
+.ds-surface:where([data-tone='notice']) {
+  --_surface: var(--ds-tone-notice-surface);
+  --_emblem: var(--ds-tone-notice-emblem);
 }
 
-.tg-surface:where([data-tone='mint']) {
-  --_surface: var(--tg-tone-mint-surface);
-  --_paw: var(--tg-tone-mint-paw);
+.ds-surface:where([data-tone='success']) {
+  --_surface: var(--ds-tone-success-surface);
+  --_emblem: var(--ds-tone-success-emblem);
 }
 
-.tg-surface:where([data-tone='coral']) {
-  --_surface: var(--tg-tone-coral-surface);
-  --_paw: var(--tg-tone-coral-paw);
+.ds-surface:where([data-tone='play']) {
+  --_surface: var(--ds-tone-play-surface);
+  --_emblem: var(--ds-tone-play-emblem);
 }
 
-.tg-surface:where([data-tone='passport']) {
-  --_surface: var(--tg-tone-passport-surface);
-  --_paw: var(--tg-tone-passport-paw);
+.ds-surface:where([data-tone='brand']) {
+  --_surface: var(--ds-tone-brand-surface);
+  --_emblem: var(--ds-tone-brand-emblem);
 }
 
-.tg-surface:where([data-tone='night']) {
-  --_surface: var(--tg-tone-night-surface);
-  --_paw: var(--tg-tone-night-paw);
+.ds-surface:where([data-tone='finale']) {
+  --_surface: var(--ds-tone-finale-surface);
+  --_emblem: var(--ds-tone-finale-emblem);
 }
 
-.tg-surface:where([data-tone='street-light']) {
-  --_surface: var(--tg-tone-street-light-surface);
-  --_paw: var(--tg-tone-street-light-paw);
+.ds-surface:where([data-tone='accent']) {
+  --_surface: var(--ds-tone-accent-surface);
+  --_emblem: var(--ds-tone-accent-emblem);
 }
 
 /* Aynı tonun içindeki yüzey: dıştakinin zemini ve izi görünür. */
-.tg-surface:where([data-plain]) {
+.ds-surface:where([data-plain]) {
   --_surface: transparent;
 }
 
 /* Zorunlu renkte zemin sistemindir. Dev iz yazının arkasında açık renkli bir leke olarak kalırdı. */
 @media (forced-colors: active) {
-  .tg-surface__paw {
+  .ds-surface__emblem {
     display: none;
   }
 }

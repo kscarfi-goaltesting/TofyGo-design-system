@@ -1,4 +1,4 @@
-import { commonTexts, useControllableState, useMessages, type RadioGroupProps as CoreRadioGroupProps } from '@tofygo/core';
+import { commonTexts, useControllableState, useMessages, type RadioGroupProps as CoreRadioGroupProps } from '@ds/core';
 import { Choice, ChoiceBox } from '../internal/choice.tsx';
 import { ChoiceList } from '../internal/choice-list.tsx';
 import { useDisabled } from '../internal/disabled.ts';

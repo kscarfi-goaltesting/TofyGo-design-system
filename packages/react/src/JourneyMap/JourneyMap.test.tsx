@@ -12,7 +12,7 @@ const stops = [
 const more = [...stops, { id: 'cairo', name: 'Cairo', city: 'cairo' }, { id: 'rio', name: 'Rio', city: 'rio' }, { id: 'seoul', name: 'Seoul', city: 'seoul' }] as const;
 const boxes = (container: Element, selector: string) => [...container.querySelectorAll(selector)].map((el) => el.getBoundingClientRect()).filter((box) => box.width > 0);
 const apart = (a: DOMRect, b: DOMRect) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
-const said = (container: Element) => [...container.querySelectorAll('li')].map((stop) => stop.querySelector('.tg-hidden')!.textContent);
+const said = (container: Element) => [...container.querySelectorAll('li')].map((stop) => stop.querySelector('.ds-hidden')!.textContent);
 const walked = (container: Element) => container.querySelectorAll('[data-walked]').length;
 
 describe('JourneyMap', () => {
@@ -70,10 +70,10 @@ describe('JourneyMap', () => {
     ])('%i px: %i durağın hepsi görünür, adlar izlere ve duraklara değmez', async (width, count) => {
       await page.viewport(width, 800);
       const { container } = await render(<JourneyMap label="Your journey" stops={more.slice(0, count)} current="istanbul" />);
-      const map = container.querySelector('.tg-surface')!.getBoundingClientRect();
-      const places = boxes(container, '.tg-journey-map__place');
-      const names = boxes(container, '.tg-journey-map__name');
-      const prints = boxes(container, '.tg-journey-map__print');
+      const map = container.querySelector('.ds-surface')!.getBoundingClientRect();
+      const places = boxes(container, '.ds-journey-map__place');
+      const names = boxes(container, '.ds-journey-map__name');
+      const prints = boxes(container, '.ds-journey-map__print');
       expect(places).toHaveLength(count);
       for (const box of [...places, ...names, ...prints]) {
         expect(box.left).toBeGreaterThanOrEqual(map.left - 0.5);
@@ -92,7 +92,7 @@ describe('JourneyMap', () => {
       [390, 200],
       [1280, 100],
       [1280, 200],
-    ])('%i px, yüzde %i yazı: damgalı durakta Tofy ada, yola ve damgaya basmaz; uzun ad ortadan bölünmez', async (width, text) => {
+    ])('%i px, yüzde %i yazı: damgalı durakta karakter ada, yola ve damgaya basmaz; uzun ad ortadan bölünmez', async (width, text) => {
       await page.viewport(width, 800);
       document.documentElement.style.fontSize = `${text}%`;
       const cities = [
@@ -103,22 +103,22 @@ describe('JourneyMap', () => {
       for (const { id } of cities) {
         const { container, unmount } = await render(<JourneyMap label="Your journey" stops={cities} current={id} reached="london" />, { motion: 'reduce' });
         await document.fonts.ready;
-        const [stage] = boxes(container, '.tg-journey-map__tofy');
+        const [stage] = boxes(container, '.ds-journey-map__character');
         if (id !== 'london') {
           // Karenin kenarları saydamdır; çizilen beden ortadaki yarısıdır.
           const { left, top, width: side } = stage!;
           const body = new DOMRect(left + side * 0.25, top + side * 0.13, side * 0.5, side * 0.79);
           // Yazının kendisi: kutusu yazıdan geniştir.
-          const words = [...container.querySelectorAll('.tg-journey-map__name')].map((name) => {
+          const words = [...container.querySelectorAll('.ds-journey-map__name')].map((name) => {
             const range = document.createRange();
             range.selectNodeContents(name);
             return range.getBoundingClientRect();
           });
-          for (const box of [...words, ...boxes(container, '.tg-journey-map__print svg')]) expect(apart(body, box), JSON.stringify([id, body, box])).toBe(true);
-          const map = container.querySelector('.tg-surface')!.getBoundingClientRect();
+          for (const box of [...words, ...boxes(container, '.ds-journey-map__print svg')]) expect(apart(body, box), JSON.stringify([id, body, box])).toBe(true);
+          const map = container.querySelector('.ds-surface')!.getBoundingClientRect();
           expect(body.bottom).toBeLessThanOrEqual(map.bottom);
         }
-        const names = [...container.querySelectorAll('.tg-journey-map__name')];
+        const names = [...container.querySelectorAll('.ds-journey-map__name')];
         const [first, second] = names.map((name) => ({ height: name.getBoundingClientRect().height, line: parseFloat(getComputedStyle(name).lineHeight) }));
         expect(new Set(names.map((name) => getComputedStyle(name).fontSize)).size).toBe(1);
         expect(first!.height).toBeLessThan(first!.line * 2.5);
@@ -130,8 +130,8 @@ describe('JourneyMap', () => {
     it('yazı iki katına çıkınca son ad kesilmez, harita uzar', async () => {
       document.documentElement.style.fontSize = '200%';
       const { container } = await render(<JourneyMap label="Your journey" stops={[...stops.slice(0, 3), { id: 'new-york', name: 'New York', city: 'new-york' }]} current="istanbul" />);
-      const map = container.querySelector('.tg-surface')!.getBoundingClientRect();
-      const last = boxes(container, '.tg-journey-map__name').at(-1)!;
+      const map = container.querySelector('.ds-surface')!.getBoundingClientRect();
+      const last = boxes(container, '.ds-journey-map__name').at(-1)!;
       expect(last.height).toBeGreaterThan(50);
       expect(last.bottom).toBeLessThanOrEqual(map.bottom - 16);
     });

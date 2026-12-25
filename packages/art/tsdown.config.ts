@@ -1,13 +1,13 @@
-import { defineConfig } from 'tsdown'
+import { defineConfig } from 'tsdown';
 
-// `native/` klasörü derlenmez: Metro, görseli ancak düz `require('../assets/…')` satırından tanır.
+/** `generated/` derlenmez: başka bir markanın paketi aynı `dist` ile başka bir `generated` demektir. */
 export default defineConfig({
   entry: ['src/index.ts', 'src/index.native.ts'],
   format: 'esm',
   platform: 'neutral',
   target: 'es2022',
-  // Bir bileşen yalnızca kullandığı biçimi alır; şehir listesi pati izinin yanında gelmez.
+  deps: { neverBundle: [/\/generated\//] },
   unbundle: true,
   dts: true,
   clean: true,
-})
+});

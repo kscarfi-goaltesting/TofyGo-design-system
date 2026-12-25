@@ -1,4 +1,4 @@
-import { Button, Heading, ScreenTransition, Spinner, Stack, Surface, Text } from '@tofygo/ui';
+import { Button, Heading, ScreenTransition, Spinner, Stack, Surface, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {
@@ -39,13 +39,13 @@ export default {
   'whole-screen': {
     do: (
       <ScreenTransition screenKey="do">
-        <Surface rounded padding="md" tone="lilac">
+        <Surface rounded padding="md" tone="calm">
           <Heading level={3}>What does Mia buy?</Heading>
         </Surface>
       </ScreenTransition>
     ),
     dont: (
-      <Surface rounded padding="md" tone="lilac">
+      <Surface rounded padding="md" tone="calm">
         <Stack gap="xs">
           <Heading level={3}>What does Mia buy?</Heading>
           <ScreenTransition screenKey="dont">

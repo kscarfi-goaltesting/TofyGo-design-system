@@ -1,6 +1,6 @@
 import { Suspense, use, useRef, useState, type ComponentType } from 'react';
-import { RetryIcon } from '@tofygo/icons';
-import { Button, SegmentedControl } from '@tofygo/react';
+import { RetryIcon } from '@ds/icons';
+import { Button, SegmentedControl } from '@ds/react';
 import { CodeBlock } from './code.tsx';
 import { recipeNames } from './motion-code.ts';
 import { speeds, useSlowMotion } from './slow.ts';

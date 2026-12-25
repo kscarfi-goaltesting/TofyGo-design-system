@@ -1,7 +1,7 @@
 ---
 description: "Ebeveyn ve öğretmen için sakin özetler. Sıralama ve kıyas yoktur."
 icon: chart-simple
-tone: sun
+tone: notice
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 
@@ -20,7 +20,7 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [ReportCard](report-card.md) | Yalnızca ad ve değerler sıralanıyorsa | [DescriptionList](description-list.md) |
 | [ReportCard](report-card.md) | Çocuğun gördüğü bir ekransa | [PassportPage](passport-page.md) |
 | [ReportCard](report-card.md) | Satırlar sütun sütun okunuyorsa | [Table](table.md) |
-| [ReportBars](report-bars.md) | Çocuğun dört becerisi gösteriliyorsa | [PawProgress](paw-progress.md) |
+| [ReportBars](report-bars.md) | Çocuğun dört becerisi gösteriliyorsa | [SkillProgress](skill-progress.md) |
 | [ReportBars](report-bars.md) | Tek bir işin ne kadarı bittiği gösteriliyorsa | [ProgressBar](progress-bar.md) |
 | [ReportBars](report-bars.md) | Sekizden çok satır varsa | [Table](table.md) |
 | [ChildRow](child-row.md) | Satır bir çocuğu değil, yapılan bir işi anlatıyorsa | [ActivityRow](activity-row.md) |

@@ -1,8 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { PaginationTexts, useMessages, usePagination, type PaginationProps as CorePaginationProps } from '@tofygo/core';
-import { ChevronLeftIcon, ChevronRightIcon } from '@tofygo/icons';
+import { PaginationTexts, useMessages, usePagination, type PaginationProps as CorePaginationProps } from '@ds/core';
+import { ChevronLeftIcon, ChevronRightIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
 import { useContainer } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';

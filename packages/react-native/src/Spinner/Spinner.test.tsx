@@ -7,11 +7,11 @@ describe('Spinner', () => {
 
   it('ilk saniye boştur, sonra belirir ve ne beklendiğini söyler', async () => {
     jest.useFakeTimers();
-    const { getByLabelText, queryByLabelText } = await render(<Spinner label="Packing…" />);
-    expect(queryByLabelText('Packing…')).toBeNull();
+    const { getByLabelText, queryByLabelText } = await render(<Spinner label="Getting the words…" />);
+    expect(queryByLabelText('Getting the words…')).toBeNull();
     await act(async () => jest.advanceTimersByTime(1000));
-    expect(getByLabelText('Packing…')).toHaveProp('role', 'progressbar');
-    expect(getByLabelText('Packing…')).toHaveProp('aria-live', 'polite');
+    expect(getByLabelText('Getting the words…')).toHaveProp('role', 'progressbar');
+    expect(getByLabelText('Getting the words…')).toHaveProp('aria-live', 'polite');
   });
 
   it('yanında yazısı varsa okuyucu göstergeyi atlar', async () => {

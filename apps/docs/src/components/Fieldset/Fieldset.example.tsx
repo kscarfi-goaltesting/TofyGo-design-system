@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Fieldset, Stack, Switch, TextField } from '@tofygo/ui';
+import { Button, Fieldset, Stack, Switch, TextField } from '@ds/ui';
 
 export default function Example({ onSave }: { onSave?: () => Promise<void> }) {
   const [saving, setSaving] = useState(false);

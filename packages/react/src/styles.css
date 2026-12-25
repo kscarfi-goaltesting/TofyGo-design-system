@@ -1,13 +1,14 @@
 /* scripts/index.ts yazar, elle değiştirme. */
-@import '@tofygo/tokens/tokens.css';
+@import '@ds/tokens/tokens.css';
 @import './internal/base.css';
 @import './internal/press.css';
 @import './internal/mark.css';
-@import './internal/paw.css';
+@import './internal/emblem.css';
 @import './internal/art.css';
 @import './internal/field.css';
 @import './internal/overlay.css';
 @import './internal/choice.css';
+@import './internal/emblem-window.css';
 @import './internal/field-action.css';
 @import './internal/flip.css';
 @import './internal/keyboard-hint.css';
@@ -17,7 +18,6 @@
 @import './internal/notice.css';
 @import './internal/option-list.css';
 @import './internal/options.css';
-@import './internal/paw-window.css';
 @import './internal/picture.css';
 @import './internal/play-button.css';
 @import './internal/scrubber.css';
@@ -45,6 +45,7 @@
 @import './Card/Card.css';
 @import './Carousel/Carousel.css';
 @import './Celebration/Celebration.css';
+@import './CharacterStage/CharacterStage.css';
 @import './Checkbox/Checkbox.css';
 @import './Chip/Chip.css';
 @import './CityWindow/CityWindow.css';
@@ -75,7 +76,7 @@
 @import './LessonProgress/LessonProgress.css';
 @import './Link/Link.css';
 @import './ListItem/ListItem.css';
-@import './LoadingPaws/LoadingPaws.css';
+@import './LoadingState/LoadingState.css';
 @import './Logo/Logo.css';
 @import './MatchPair/MatchPair.css';
 @import './MemoryTile/MemoryTile.css';
@@ -87,7 +88,6 @@
 @import './ParentGate/ParentGate.css';
 @import './PassportPage/PassportPage.css';
 @import './PasswordField/PasswordField.css';
-@import './PawProgress/PawProgress.css';
 @import './PinInput/PinInput.css';
 @import './Popover/Popover.css';
 @import './ProcessFrames/ProcessFrames.css';
@@ -104,6 +104,7 @@
 @import './Sheet/Sheet.css';
 @import './SideNavigation/SideNavigation.css';
 @import './Skeleton/Skeleton.css';
+@import './SkillProgress/SkillProgress.css';
 @import './SkipLink/SkipLink.css';
 @import './SpeakButton/SpeakButton.css';
 @import './SpeechBubble/SpeechBubble.css';
@@ -123,7 +124,6 @@
 @import './Textarea/Textarea.css';
 @import './TimePicker/TimePicker.css';
 @import './Toast/Toast.css';
-@import './TofyStage/TofyStage.css';
 @import './Toolbar/Toolbar.css';
 @import './Tooltip/Tooltip.css';
 @import './VideoPlayer/VideoPlayer.css';

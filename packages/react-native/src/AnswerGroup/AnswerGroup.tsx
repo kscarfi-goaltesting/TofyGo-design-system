@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AnswerGroupTexts, useAnswerFlow, useMessages, type AnswerGroupProps as CoreAnswerGroupProps } from '@tofygo/core';
+import { AnswerGroupTexts, useAnswerFlow, useMessages, type AnswerGroupProps as CoreAnswerGroupProps } from '@ds/core';
 import { AnswerOption } from '../AnswerOption/AnswerOption.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useContainer } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, fade } from '../internal/motion.ts';

@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
-import { carouselIndexAt, CarouselTexts, commonTexts, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@tofygo/core';
-import { ChevronLeftIcon, ChevronRightIcon } from '@tofygo/icons';
+import { carouselIndexAt, CarouselTexts, commonTexts, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@ds/core';
+import { ChevronLeftIcon, ChevronRightIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
@@ -107,10 +107,10 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
     if (next) setNews(`${next.label}, ${messages.position(to + 1, items.length)}`);
   };
   return (
-    <section ref={ref} id={id} className={cx('tg-carousel', className)} aria-roledescription={messages.role} aria-label={label} data-testid={testID}>
+    <section ref={ref} id={id} className={cx('ds-carousel', className)} aria-roledescription={messages.role} aria-label={label} data-testid={testID}>
       <div
         ref={scroller}
-        className="tg-carousel__track"
+        className="ds-carousel__track"
         // Kart yalnızca yazıysa kaydırılan alana klavyeyle gelmenin başka yolu yoktur.
         tabIndex={last > 0 ? 0 : undefined}
         role="group"
@@ -129,7 +129,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
         {items.map((item, position) => (
           <div
             key={item.id}
-            className="tg-carousel__slide"
+            className="ds-carousel__slide"
             role="group"
             aria-roledescription={messages.slide}
             aria-label={`${item.label}, ${messages.position(position + 1, items.length)}`}
@@ -141,16 +141,16 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
         ))}
       </div>
       {last > 0 && (
-        <div className="tg-carousel__controls">
+        <div className="ds-carousel__controls">
           <IconButton icon={ChevronLeftIcon} label={common.previous} variant="secondary" round disabled={!canPrevious} onPress={() => move(index - 1)} />
           {last < MOST_DOTS ? (
-            <span className="tg-carousel__dots" aria-hidden="true">
+            <span className="ds-carousel__dots" aria-hidden="true">
               {Array.from({ length: last + 1 }, (_, dot) => (
-                <span key={dot} className="tg-carousel__dot" data-current={dot === at || undefined} />
+                <span key={dot} className="ds-carousel__dot" data-current={dot === at || undefined} />
               ))}
             </span>
           ) : (
-            <span className="tg-carousel__count" aria-hidden="true">
+            <span className="ds-carousel__count" aria-hidden="true">
               {messages.short(at + 1, last + 1)}
             </span>
           )}

@@ -1,5 +1,5 @@
-import { WifiOffIcon } from '@tofygo/icons';
-import { Banner, Button, Heading, Stack, Surface } from '@tofygo/ui';
+import { WifiOffIcon } from '@ds/icons';
+import { Banner, Button, Heading, Stack, Surface } from '@ds/ui';
 import type { ReactNode } from 'react';
 import type { RuleExamples } from '../../doc.ts';
 

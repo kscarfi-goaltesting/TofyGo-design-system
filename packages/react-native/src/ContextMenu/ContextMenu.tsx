@@ -1,9 +1,9 @@
 import { use, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View, type HostInstance } from 'react-native';
-import type { ContextMenuProps as CoreContextMenuProps } from '@tofygo/core';
-import { MoreVerticalIcon } from '@tofygo/icons';
+import type { ContextMenuProps as CoreContextMenuProps } from '@ds/core';
+import { MoreVerticalIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { useEffects, useTokens } from '../AppProvider/context.ts';
 import { restOfRow } from '../internal/container.tsx';
 import { ListContext } from '../internal/list.ts';
 import { MenuLayer } from '../internal/menu.tsx';

@@ -1,6 +1,6 @@
 import { Children } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import type { VisuallyHiddenProps as CoreVisuallyHiddenProps } from '@tofygo/core';
+import type { VisuallyHiddenProps as CoreVisuallyHiddenProps } from '@ds/core';
 import { useLiveRegion } from '../internal/announce.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 

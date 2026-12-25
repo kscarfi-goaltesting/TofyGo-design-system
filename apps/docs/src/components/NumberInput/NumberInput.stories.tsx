@@ -1,5 +1,5 @@
-import { numberInputSizes } from '@tofygo/core';
-import { Grid, NumberInput } from '@tofygo/ui';
+import { numberInputSizes } from '@ds/core';
+import { Grid, NumberInput } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

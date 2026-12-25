@@ -1,5 +1,5 @@
-import type { IconSize, IconTone } from '@tofygo/core';
-import type { IconData } from '@tofygo/icons';
+import type { IconSize, IconTone } from '@ds/core';
+import type { IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { cx } from './cx.ts';
 
@@ -19,7 +19,7 @@ export interface MarkProps {
 /** Checkbox, Card, AnswerOption, Stepper ve oyunların ortak onay işareti. Ekran okuyucu görmez: durum yazıyla söylenir. */
 export function Mark({ icon, visible, tone = 'inherit', size = 'sm', turn, enter, className }: MarkProps) {
   return (
-    <span className={cx('tg-mark', className)} data-visible={visible || undefined} data-turn={turn || undefined} data-enter={enter || undefined} aria-hidden="true">
+    <span className={cx('ds-mark', className)} data-visible={visible || undefined} data-turn={turn || undefined} data-enter={enter || undefined} aria-hidden="true">
       <Icon icon={icon} size={size} tone={tone} />
     </span>
   );

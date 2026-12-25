@@ -1,58 +1,58 @@
-.tg-word-card {
+.ds-word-card {
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: var(--tg-word-card-gap);
+  gap: var(--ds-word-card-gap);
   align-items: center;
   justify-content: center;
   inline-size: 100%;
   max-inline-size: var(--_max);
   min-inline-size: 0;
   padding: calc(var(--_padding) - var(--_line));
-  border: var(--_line) solid var(--tg-word-face-border-default);
+  border: var(--_line) solid var(--ds-word-face-border-default);
   border-radius: var(--_radius);
-  background-color: var(--tg-word-face-fill-default);
-  --_radius: var(--tg-word-card-radius);
-  --_padding: var(--tg-word-card-padding-md);
-  --_max: var(--tg-word-card-max-width-md);
+  background-color: var(--ds-word-face-fill-default);
+  --_radius: var(--ds-word-card-radius);
+  --_padding: var(--ds-word-card-padding-md);
+  --_max: var(--ds-word-card-max-width-md);
   --_line: 0px;
-  --_pressed: var(--tg-word-face-fill-pressed);
-  --_state-line: var(--tg-line-width-selected);
-  --_ring: var(--tg-border-focus);
+  --_pressed: var(--ds-word-face-fill-pressed);
+  --_state-line: var(--ds-line-width-selected);
+  --_ring: var(--ds-border-focus);
 }
 
-.tg-word-card:where([data-size='lg']) {
-  --_padding: var(--tg-word-card-padding-lg);
-  --_max: var(--tg-word-card-max-width-lg);
+.ds-word-card:where([data-size='lg']) {
+  --_padding: var(--ds-word-card-padding-lg);
+  --_max: var(--ds-word-card-max-width-lg);
 }
 
 /* Kenar yalnızca dokunulan kartta görünür. */
-.tg-word-card:where(.tg-press) {
-  --_line: var(--tg-line-width-control);
+.ds-word-card:where(.ds-press) {
+  --_line: var(--ds-line-width-control);
 }
 
-.tg-word-card:where([data-status='selected']) {
-  --_state-fill: var(--tg-word-face-fill-selected);
-  --_state-border: var(--tg-word-face-border-selected);
+.ds-word-card:where([data-status='selected']) {
+  --_state-fill: var(--ds-word-face-fill-selected);
+  --_state-border: var(--ds-word-face-border-selected);
 }
 
-.tg-word-card:where([data-status='correct']) {
-  --_state-fill: var(--tg-word-face-fill-correct);
-  --_state-border: var(--tg-word-face-border-correct);
+.ds-word-card:where([data-status='correct']) {
+  --_state-fill: var(--ds-word-face-fill-correct);
+  --_state-border: var(--ds-word-face-border-correct);
 }
 
-.tg-word-card:where([data-status='not-yet']) {
-  --_state-fill: var(--tg-word-face-fill-not-yet);
-  --_state-border: var(--tg-word-face-border-not-yet);
+.ds-word-card:where([data-status='not-yet']) {
+  --_state-fill: var(--ds-word-face-fill-not-yet);
+  --_state-border: var(--ds-word-face-border-not-yet);
 }
 
-.tg-word-card__content {
+.ds-word-card__content {
   inline-size: 100%;
   min-inline-size: 0;
 }
 
-.tg-word-card__press {
+.ds-word-card__press {
   position: absolute;
   z-index: 1;
   inset: calc(-1 * var(--_line));
@@ -69,12 +69,12 @@
 }
 
 /* İşaret kartın dokunma alanının üstünde görünür, dokunuşu almaz. */
-.tg-word-card__audio {
+.ds-word-card__audio {
   z-index: 2;
 }
 
 @media (forced-colors: active) {
-  .tg-word-card {
-    border: var(--tg-line-width-control) solid CanvasText;
+  .ds-word-card {
+    border: var(--ds-line-width-control) solid CanvasText;
   }
 }

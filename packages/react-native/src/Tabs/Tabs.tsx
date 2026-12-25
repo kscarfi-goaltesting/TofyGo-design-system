@@ -1,10 +1,10 @@
 import { Activity, useEffect, useRef } from 'react';
 import { ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useTabs, type TabItem, type TabsProps as CoreTabsProps } from '@tofygo/core';
+import { useTabs, type TabItem, type TabsProps as CoreTabsProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { Text as BodyText } from '../Text/Text.tsx';
-import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { RowContext, useRowItem } from '../internal/container.tsx';
 import { useEdges } from '../internal/edges.ts';
 import { InkContext } from '../internal/ink.ts';

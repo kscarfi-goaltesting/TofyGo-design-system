@@ -1,6 +1,6 @@
 import { useId } from 'react';
-import type { CardProps as CoreCardProps } from '@tofygo/core';
-import { CheckCircleIcon } from '@tofygo/icons';
+import type { CardProps as CoreCardProps } from '@ds/core';
+import { CheckCircleIcon } from '@ds/icons';
 import { cx } from '../internal/cx.ts';
 import { Mark } from '../internal/Mark.tsx';
 import { usePress } from '../internal/press.ts';
@@ -17,22 +17,22 @@ export function Card({ children, size = 'lg', onPress, selected, disabled, acces
     <div
       ref={ref}
       id={id}
-      className={cx('tg-card', onPress && 'tg-press', className)}
+      className={cx('ds-card', onPress && 'ds-press', className)}
       data-size={size}
       data-disabled={disabled || undefined}
       data-testid={testID}
     >
-      {selectable && <span className="tg-state" data-visible={selected || undefined} />}
-      <div id={contentId} className="tg-card__content" data-marked={selectable || undefined}>
+      {selectable && <span className="ds-state" data-visible={selected || undefined} />}
+      <div id={contentId} className="ds-card__content" data-marked={selectable || undefined}>
         <SurfaceContext value={null}>{children}</SurfaceContext>
       </div>
-      {selectable && <Mark icon={CheckCircleIcon} visible={selected} tone="primary" className="tg-card__mark" />}
+      {selectable && <Mark icon={CheckCircleIcon} visible={selected} tone="primary" className="ds-card__mark" />}
       {/* Buton kartın üstünü kaplar: içindeki başlık ve metin kendi anlamıyla kalır, adını da onlardan alır. */}
       {onPress && (
         <button
           {...props}
           type="button"
-          className="tg-card__press"
+          className="ds-card__press"
           aria-label={accessibilityLabel}
           aria-labelledby={accessibilityLabel ? undefined : contentId}
           aria-pressed={selected}

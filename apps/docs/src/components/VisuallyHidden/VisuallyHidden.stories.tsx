@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { StarIcon } from '@tofygo/icons';
-import { Button, Icon, Stack, Text, VisuallyHidden } from '@tofygo/ui';
+import { StarIcon } from '@ds/icons';
+import { Button, Icon, Stack, Text, VisuallyHidden } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

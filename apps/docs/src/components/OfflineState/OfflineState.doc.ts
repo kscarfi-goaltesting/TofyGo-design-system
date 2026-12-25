@@ -6,14 +6,14 @@ export default {
   whenNot: [
     { text: 'Ekran çalışıyor, yalnızca bağlantı zayıfsa', use: 'Banner' },
     { text: 'İçerik henüz hiç yoksa', use: 'EmptyState' },
-    { text: 'Cevap hâlâ bekleniyorsa', use: 'LoadingPaws' },
+    { text: 'Cevap hâlâ bekleniyorsa', use: 'LoadingState' },
   ],
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Tofy', selector: '.tg-tofy-stage', text: 'Haritasına bakar, kıpırdamaz. Kartta ve yetişkin ekranında yerine bir ikon durur.' },
-      { name: 'Cümle', selector: '.tg-empty-state__text', text: 'Ne olduğu ve bağlantısız neyin hâlâ durduğu.' },
-      { name: 'Buton', selector: '.tg-button', text: '"Try again". Denerken bekler ve ne yaptığını yazar.' },
+      { name: 'Tofy', selector: '.ds-character-stage', text: 'Haritasına bakar, kıpırdamaz. Kartta ve yetişkin ekranında yerine bir ikon durur.' },
+      { name: 'Cümle', selector: '.ds-empty-state__text', text: 'Ne olduğu ve bağlantısız neyin hâlâ durduğu.' },
+      { name: 'Buton', selector: '.ds-button', text: '"Try again". Denerken bekler ve ne yaptığını yazar.' },
     ],
   },
   rules: [
@@ -45,5 +45,5 @@ export default {
     says: ['No internet right now.', 'Try again, button', 'Looking…'],
     notes: ['Ekran belirince cümle kendiliğinden söylenir.', 'Deneme sonuç vermezse ekran değişmez; cümle bu yüzden yeniden söylenir.'],
   },
-  related: ['EmptyState', 'LoadingPaws', 'Banner', 'Toast'],
+  related: ['EmptyState', 'LoadingState', 'Banner', 'Toast'],
 } satisfies ComponentDoc;

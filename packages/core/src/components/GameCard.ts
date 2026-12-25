@@ -1,5 +1,5 @@
-import type { WordName } from '@tofygo/art';
-import type { IconData } from '@tofygo/icons';
+import type { WordName } from '@ds/art';
+import type { IconData } from '@ds/icons';
 import type { CommonProps } from './shared.ts';
 
 export const gameCardSizes = ['md', 'lg'] as const;

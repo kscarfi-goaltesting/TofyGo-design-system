@@ -1,6 +1,6 @@
-import { checkboxSizes } from '@tofygo/core';
-import { CameraIcon, LikeIcon, MapPointIcon, MusicIcon } from '@tofygo/icons';
-import { Card, CheckboxGroup, Grid, Stack } from '@tofygo/ui';
+import { checkboxSizes } from '@ds/core';
+import { CameraIcon, LikeIcon, MapPointIcon, MusicIcon } from '@ds/icons';
+import { Card, CheckboxGroup, Grid, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const likes = [

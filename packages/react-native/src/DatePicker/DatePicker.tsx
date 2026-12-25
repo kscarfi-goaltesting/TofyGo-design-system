@@ -1,10 +1,10 @@
 import { use, useRef, useState } from 'react';
 import { TextInput, View, type HostInstance, type TextInputInstance } from 'react-native';
-import { CalendarTexts, DatePickerTexts, formatDay, isDayInRange, parseTypedDay, useLocale, useMessages, useTypedValue, type DatePickerProps as CoreDatePickerProps } from '@tofygo/core';
-import { CalendarIcon } from '@tofygo/icons';
+import { CalendarTexts, DatePickerTexts, formatDay, isDayInRange, parseTypedDay, useLocale, useMessages, useTypedValue, type DatePickerProps as CoreDatePickerProps } from '@ds/core';
+import { CalendarIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { Calendar } from '../Calendar/Calendar.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldAction } from '../internal/field-action.tsx';

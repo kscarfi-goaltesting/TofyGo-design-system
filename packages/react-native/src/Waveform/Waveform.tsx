@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
-import { waveformShapes, type WaveformProps as CoreWaveformProps } from '@tofygo/core';
-import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { waveformShapes, type WaveformProps as CoreWaveformProps } from '@ds/core';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { useInk } from '../internal/ink.ts';
 import { useLevel } from '../internal/level.ts';

@@ -1,7 +1,7 @@
 ---
 description: "Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir."
 icon: circle-question
-tone: passport
+tone: brand
 keywords:
   - "FeedbackBar"
   - "geri bildirim doğru cevap henüz değil"
@@ -206,7 +206,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% code title="Bileşenle" %}
 ```tsx
-<TofyStage motion="correct" playKey={count} />
+<CharacterStage motion="correct" playKey={count} />
 ```
 {% endcode %}
 
@@ -217,7 +217,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { TofyStage, animate, fade, slideUp, transitions, useTokens } from '@tofygo/react-native';
+import { CharacterStage, animate, fade, slideUp, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -225,7 +225,7 @@ const t = useTokens(); // bileşenin içinde
 <Animated.View style={animate([slideUp, t.motion.slide, { delay: t.delay.answer }], [fade, t.motion.fade, { delay: t.delay.answer }])} />
 
 // Çubuk durunca
-<TofyStage motion="correct" playKey={count} />
+<CharacterStage motion="correct" playKey={count} />
 
 // Kapanırken
 <Animated.View
@@ -339,7 +339,7 @@ export default function Example() {
 | `actionLabel` | `string` |  | Butonun yazısı. Verilmezse duruma göre "Next", "Listen", "Show a hint" ya da "Try again". |
 | `hasAudio` | `boolean` | `true` | Sorunun sesi var mı? `false` ise "Not yet. Look once more." yazar ve buton "Try again" olur. |
 | `playKey` | `string \| number` |  | Aynı sonuç arka arkaya gelirse değişir: `flow.attempts`. Çubuk ve ses baştan başlar. |
-| `tofy` | `boolean` | `true` | Tofy görünmesin istenirse `false`. |
+| `character` | `boolean` | `true` | Karakter görünmesin istenirse `false`. |
 
 <details>
 
@@ -366,19 +366,19 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `character-stage.size.md` | 160 px |  |
 | `feedback-bar.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `feedback-bar.character.rise` | 56 px |  |
+| `feedback-bar.character.room` | 56 px | `size.control.lg` |
+| `feedback-bar.character.trim.bottom` | 0.1 |  |
+| `feedback-bar.character.trim.end` | 0.25 |  |
+| `feedback-bar.character.trim.start` | 0.28 |  |
 | `feedback-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `feedback-bar.gap` | 16 px | `space.sm` |
 | `feedback-bar.padding` | 24 px | `space.md` |
 | `feedback-bar.padding-short` | 16 px | `space.sm` |
 | `feedback-bar.radius` | 24 px | `radius.card` |
 | `feedback-bar.text-width` | 120 px |  |
-| `feedback-bar.tofy.rise` | 56 px |  |
-| `feedback-bar.tofy.room` | 56 px | `size.control.lg` |
-| `feedback-bar.tofy.trim.bottom` | 0.1 |  |
-| `feedback-bar.tofy.trim.end` | 0.25 |  |
-| `feedback-bar.tofy.trim.start` | 0.28 |  |
-| `tofy-stage.size.md` | 160 px |  |
 
 </details>
 
@@ -386,4 +386,4 @@ Doğrudan okuduğu anlamsal değerler: `delay.answer` `layer.sticky` `line-width
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>TofyStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="tofy-stage.md">tofy-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr></tbody></table>

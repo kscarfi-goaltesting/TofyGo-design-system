@@ -1,5 +1,5 @@
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
-import { controlSizes, resetWarnings } from '@tofygo/core';
+import { controlSizes, resetWarnings } from '@ds/core';
 import { ScrollView, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Select } from './Select.tsx';

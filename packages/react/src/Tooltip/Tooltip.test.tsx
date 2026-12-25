@@ -1,6 +1,6 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PrinterIcon } from '@tofygo/icons';
+import { PrinterIcon } from '@ds/icons';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Dialog } from '../Dialog/Dialog.tsx';
 import { DropdownMenu } from '../DropdownMenu/DropdownMenu.tsx';
@@ -55,7 +55,7 @@ describe('Tooltip', () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
-  it('parmak basılı kalınca açılır ve butonun işi yapılmaz, kısa dokunuş işi yapar', async () => {
+  it('basılı tutunca açılır ve butonun işi yapılmaz, kısa dokunuş işi yapar', async () => {
     const { getByRole } = await render(printer);
     const button = getByRole('button', { name: 'Print' }).element() as HTMLButtonElement;
     touch(button, 'pointerdown');

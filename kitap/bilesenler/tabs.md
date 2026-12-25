@@ -1,7 +1,7 @@
 ---
 description: "Aynı ekranın bölümleri arasında, ekrandan ayrılmadan geçiş."
 icon: compass
-tone: mint
+tone: success
 keywords:
   - "Tabs"
   - "sekme sekmeler"

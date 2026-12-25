@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { BookmarkIcon } from '@tofygo/icons';
-import { Button, Dialog, Stack, Toast, ToastProvider, useToast } from '@tofygo/ui';
+import { BookmarkIcon } from '@ds/icons';
+import { Button, Dialog, Stack, Toast, ToastProvider, useToast } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

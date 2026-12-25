@@ -1,6 +1,6 @@
 import { act, userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
-import { speakButtonSizes, useSpeech, type CreateSpeech, type SpeechAdapterEvent } from '@tofygo/core';
+import { speakButtonSizes, useSpeech, type CreateSpeech, type SpeechAdapterEvent } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { SpeakButton } from './SpeakButton.tsx';
 

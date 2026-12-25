@@ -1,10 +1,11 @@
 import { memo, useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
-import { answerMoment, feedbackWords, FeedbackBarTexts, timing, useMessages, usePresence, type FeedbackBarProps as CoreFeedbackBarProps } from '@tofygo/core';
-import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@tofygo/icons';
+import { hasCharacter } from '@ds/brand';
+import { answerMoment, feedbackWords, FeedbackBarTexts, timing, useMessages, usePresence, type FeedbackBarProps as CoreFeedbackBarProps } from '@ds/core';
+import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
-import { TofyStage } from '../TofyStage/TofyStage.tsx';
+import { useEffects } from '../AppProvider/context.ts';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
 import { listenAll, useInterrupt } from '../internal/interrupt.ts';
@@ -32,11 +33,11 @@ export function FeedbackBar({ testID, className, id, ref, ...content }: Feedback
   const pressed = useLastPress();
   const text = kind && [feedbackWords(messages, { ...content, kind }).title, content.message].filter(Boolean).join(' ');
   return (
-    <div ref={useMergedRef(bar, ref)} id={id} className={cx('tg-feedback-bar', className)} data-testid={testID}>
+    <div ref={useMergedRef(bar, ref)} id={id} className={cx('ds-feedback-bar', className)} data-testid={testID}>
       {/* Her zaman sayfada durur; sonuç ancak böyle duyurulur. Odak butona geçtikten sonra söylenir, sonra silinir: cümle iki kez okunmaz. */}
       <Announce key={playKey} text={text ?? ''} />
       {isMounted && (
-        <div className="tg-feedback-bar__clip" data-covers="" data-phase={phase} inert={phase === 'closing'} onAnimationEnd={(event) => phase === 'closing' && event.animationName === 'tg-fade-out' && finish()}>
+        <div className="ds-feedback-bar__clip" data-covers="" data-phase={phase} inert={phase === 'closing'} onAnimationEnd={(event) => phase === 'closing' && event.animationName === 'ds-fade-out' && finish()}>
           <Panel key={playKey} {...content} pressed={pressed} />
         </div>
       )}
@@ -61,7 +62,7 @@ function useLastPress(): RefObject<Element | null> {
 
 /** Kapanırken son içeriğiyle kalır: `kind` boşalınca yeniden çizilmez. */
 const Panel = memo(
-  function Panel({ kind, onAction, tofy = true, pressed, ...content }: Omit<FeedbackBarProps, 'testID' | 'className' | 'id' | 'ref'> & { pressed: RefObject<Element | null> }) {
+  function Panel({ kind, onAction, character = true, pressed, ...content }: Omit<FeedbackBarProps, 'testID' | 'className' | 'id' | 'ref'> & { pressed: RefObject<Element | null> }) {
     const messages = useMessages(FeedbackBarTexts);
     const effects = useEffects();
     const reduced = useReducedMotion();
@@ -94,25 +95,25 @@ const Panel = memo(
     useInterrupt(!settled, () => setSettled(true));
 
     if (!kind) return null;
-    const moment = answerMoment(kind).steps.find((step) => step.part === 'tofy');
-    const motion = tofy && (kind === 'correct' || kind === 'not-yet') ? kind : null;
+    const moment = answerMoment(kind).steps.find((step) => step.part === 'character');
+    const motion = hasCharacter && character && (kind === 'correct' || kind === 'not-yet') ? kind : null;
     const { title, action: label } = feedbackWords(messages, { ...content, kind });
     return (
-      <div ref={panel} className="tg-feedback-bar__panel" data-kind={kind} data-tofy={motion !== null || undefined} data-settled={settled || undefined}>
-        <div className="tg-feedback-bar__row">
+      <div ref={panel} className="ds-feedback-bar__panel" data-kind={kind} data-character={motion !== null || undefined} data-settled={settled || undefined}>
+        <div className="ds-feedback-bar__row">
           {motion && moment && (
-            <div className="tg-feedback-bar__tofy">
-              <TofyStage motion={motion} delay={moment.start} alt="" />
+            <div className="ds-feedback-bar__character">
+              <CharacterStage motion={motion} delay={moment.start} alt="" />
             </div>
           )}
-          <div className="tg-feedback-bar__text">
-            <div className="tg-feedback-bar__title">
+          <div className="ds-feedback-bar__text">
+            <div className="ds-feedback-bar__title">
               <Icon {...icons[kind]} size="md" />
-              <span className="tg-feedback-bar__words">{title}</span>
+              <span className="ds-feedback-bar__words">{title}</span>
             </div>
-            {content.message && <div className="tg-feedback-bar__message">{content.message}</div>}
+            {content.message && <div className="ds-feedback-bar__message">{content.message}</div>}
           </div>
-          <Button ref={action} onPress={onAction} className="tg-feedback-bar__action">
+          <Button ref={action} onPress={onAction} className="ds-feedback-bar__action">
             {label}
           </Button>
         </div>

@@ -13,8 +13,8 @@ export default {
     story: 'List',
     width: 320,
     parts: [
-      { name: 'Grup', selector: '.tg-answer-group', text: 'Tek Tab durağıdır. Adı sorunun cümlesidir.' },
-      { name: 'Şık', selector: '.tg-answer-option', text: 'İki ile dört tane. Aralarında 16 px boşluk var.' },
+      { name: 'Grup', selector: '.ds-answer-group', text: 'Tek Tab durağıdır. Adı sorunun cümlesidir.' },
+      { name: 'Şık', selector: '.ds-answer-option', text: 'İki ile dört tane. Aralarında 16 px boşluk var.' },
     ],
   },
   rules: [

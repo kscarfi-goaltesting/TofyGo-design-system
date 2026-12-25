@@ -1,14 +1,13 @@
 import type { ReactElement } from 'react';
 import { render } from '../../test/render.tsx';
-import * as Tofy from '../index.ts';
+import * as T from '../index.ts';
 
 const items = (value: number) => [
   { id: 'a', label: 'Words', value },
   { id: 'b', label: 'Songs', value: 4 },
 ];
-const files = (value: number): Tofy.UploadItem[] => [{ id: 'a', name: 'a.pdf', state: 'loading', progress: value, bytes: value }];
+const files = (value: number): T.UploadItem[] => [{ id: 'a', name: 'a.pdf', state: 'loading', progress: value, bytes: value }];
 const options = [{ value: 'a', label: 'Ant' }];
-const T = Tofy;
 
 /** Sayı alan her bileşen, sayısı bozuk geldiğinde. Yeni bir sayı prop'u eklenince buraya da yazılır. Sayılar yetişkin ekranında yazar. */
 const drawn: Readonly<Record<string, (value: number) => ReactElement>> = {
@@ -20,7 +19,7 @@ const drawn: Readonly<Record<string, (value: number) => ReactElement>> = {
   Indicator: (n) => <T.Indicator count={n} label="New" />,
   'ReportBars value': (n) => <T.ReportBars caption="Week" items={items(n)} />,
   'ReportBars max': (n) => <T.ReportBars caption="Week" items={items(2)} max={n} />,
-  'ReportBars paw': (n) => <T.ReportBars caption="Week" items={items(n)} marks="paw" />,
+  'ReportBars emblem': (n) => <T.ReportBars caption="Week" items={items(n)} marks="emblem" />,
   Pagination: (n) => <T.Pagination label="Reports" page={n} pageCount={n} onChange={() => {}} />,
   'Slider value': (n) => <T.Slider label="Goal" defaultValue={n} />,
   'Slider ends': (n) => <T.Slider label="Goal" min={0} max={n} step={n} defaultValue={3} />,

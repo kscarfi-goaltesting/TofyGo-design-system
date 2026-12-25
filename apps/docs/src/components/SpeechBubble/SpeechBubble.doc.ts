@@ -9,17 +9,17 @@ export default {
     { text: 'Sözü Tofy söylemiyorsa', use: 'Text' },
   ],
   anatomy: {
-    parts: [{ name: 'Söz', selector: '.tg-speech-bubble', text: "Paper renginde kutu. Kuyruğu yoktur, Tofy'nin 16 px yanında durduğu için sahibi bellidir." }],
+    parts: [{ name: 'Söz', selector: '.ds-speech-bubble', text: "Paper renginde kutu. Kuyruğu yoktur, Tofy'nin 16 px yanında durduğu için sahibi bellidir." }],
   },
   rules: [
     { id: 'two-sentences', do: 'İki kısa cümle.', dont: 'Dört cümlelik açıklama.', why: 'Tofy uzun konuşursa çocuk sözü değil resmi izler. Uzun bilgi metinde durur.' },
-    { id: 'next-to-tofy', do: "Balon Tofy'nin hemen yanında.", dont: 'Balon Tofy\'den uzakta.', why: 'Kuyruk olmadığı için sözün sahibini yalnızca yakınlık anlatır.' },
-    { id: 'only-tofy', do: 'Rapor bilgisi düz yazıyla.', dont: 'Rapor bilgisi balonda.', why: 'Balon bir karakterin sesidir. Bilgi balona girince kimin söylediği belirsizleşir.' },
+    { id: 'next-to-character', do: "Balon Tofy'nin hemen yanında.", dont: 'Balon Tofy\'den uzakta.', why: 'Kuyruk olmadığı için sözün sahibini yalnızca yakınlık anlatır.' },
+    { id: 'only-character', do: 'Rapor bilgisi düz yazıyla.', dont: 'Rapor bilgisi balonda.', why: 'Balon bir karakterin sesidir. Bilgi balona girince kimin söylediği belirsizleşir.' },
   ],
   behavior: [
     { topic: 'Boylar', text: '`md` en çok 280 px, `lg` en çok 360 px. Kısa sözde kutu yazı kadar kalır.' },
     { topic: "Tofy'nin yeri", text: "`side` Tofy'nin durduğu yandır: solda, sağda ya da altta. Balon o yandan çıkar." },
-    { topic: 'Aradaki boşluk', text: "`TofyStage` karesinin yanlarında saydam pay vardır. `sm` Tofy yanında `Stack` boşluksuz yazılır, göze 16 px kalır." },
+    { topic: 'Aradaki boşluk', text: "`CharacterStage` karesinin yanlarında saydam pay vardır. `sm` Tofy yanında `Stack` boşluksuz yazılır, göze 16 px kalır." },
     { topic: 'Dar kap', text: 'Söz alt satıra iner. Tofy küçülmez, balon daralır.' },
     { topic: 'Yetişkin ekranı', text: 'Yalnızca karşılama ve kurulumda kullanılır. Ayarlarda ve raporda kullanılmaz.' },
     { topic: 'Uzun metin', text: 'Söz alt satıra iner ve balon uzar. Tofy en fazla iki kısa cümle söyler.' },
@@ -27,7 +27,7 @@ export default {
     { topic: 'Hata hâli', text: 'Tofy suçlamaz: yanlışta “Not yet” der ve yolu gösterir. Teknik hatayı Tofy anlatmaz.' },
   ],
   motion: {
-    story: 'WithTofy',
+    story: 'WithCharacter',
     moments: [{ when: 'Söz gelince', what: "Balon Tofy'nin yanından kısa bir yol kayarak belirir.", tokens: ['motion.appear', 'motion.fade'] }],
   },
   writing: {
@@ -42,5 +42,5 @@ export default {
     says: ['Tofy says: Ready for Istanbul?'],
     notes: ['"Tofy says" yazısı görünmez, okuyucu sözün sahibini bununla öğrenir.', "Yanındaki Tofy'ye boş `alt` verilir, aynı şey iki kez anlatılmaz."],
   },
-  related: ['TofyStage', 'HintButton', 'FeedbackBar'],
+  related: ['CharacterStage', 'HintButton', 'FeedbackBar'],
 } satisfies ComponentDoc;

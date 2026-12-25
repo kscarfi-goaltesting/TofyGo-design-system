@@ -1,109 +1,109 @@
-/* Çubuk "Next" ile ilerler, cevap anında kıpırdamaz. Biten her soru bir pati izi bırakır; doğru ve henüz değil aynıdır. */
-.tg-lesson-progress {
+/* Çubuk "Next" ile ilerler, cevap anında kıpırdamaz. Biten her soru bir amblem bırakır; doğru ve henüz değil aynıdır. */
+.ds-lesson-progress {
   display: flex;
-  gap: var(--tg-space-sm);
+  gap: var(--ds-space-sm);
   align-items: center;
   min-inline-size: 0;
 }
 
 /* Kapatma butonunun kutusu değil çarpısı içeriğin kenarına hizalanır, sayfa başlığındaki geri oku gibi. */
-.tg-lesson-progress__close {
+.ds-lesson-progress__close {
   flex: none;
-  margin-inline: calc(-1 * var(--tg-progress-close-pull)) calc(var(--tg-space-xs) - var(--tg-space-sm));
+  margin-inline: calc(-1 * var(--ds-progress-close-pull)) calc(var(--ds-space-xs) - var(--ds-space-sm));
 }
 
-.tg-lesson-progress__track {
+.ds-lesson-progress__track {
   position: relative;
   flex: 1 1 auto;
   min-inline-size: 0;
-  block-size: var(--tg-progress-height-lg);
+  block-size: var(--ds-progress-height-lg);
   overflow: hidden;
-  border-radius: var(--tg-progress-radius);
-  background-color: var(--tg-progress-empty);
+  border-radius: var(--ds-progress-radius);
+  background-color: var(--ds-progress-empty);
 }
 
-.tg-lesson-progress__fill {
+.ds-lesson-progress__fill {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background-color: var(--tg-progress-full);
+  background-color: var(--ds-progress-full);
   transform: translateX(calc((var(--_ratio) - 1) * 100%));
-  transition: transform var(--tg-motion-progress);
+  transition: transform var(--ds-motion-progress);
 }
 
 /* İz her sorunun payının ortasına basar: dar çubukta da uçta kesilmez. */
-.tg-lesson-progress__print {
+.ds-lesson-progress__print {
   position: absolute;
-  inset-block-start: calc(50% - var(--tg-progress-print-size) / 2);
-  inset-inline-start: calc(var(--_at) * 100% - var(--tg-progress-print-size) / 2);
+  inset-block-start: calc(50% - var(--ds-progress-print-size) / 2);
+  inset-inline-start: calc(var(--_at) * 100% - var(--ds-progress-print-size) / 2);
   display: grid;
   align-items: center;
-  inline-size: var(--tg-progress-print-size);
-  block-size: var(--tg-progress-print-size);
+  inline-size: var(--ds-progress-print-size);
+  block-size: var(--ds-progress-print-size);
   opacity: 0;
-  transform: scale(var(--tg-scale-stamp));
-  --_empty: var(--tg-progress-print-color);
+  transform: scale(var(--ds-scale-stamp));
+  --_empty: var(--ds-progress-print-color);
 }
 
-/* Yolun yönüne basar: parmaklar ileri bakar. İzler bir yukarı bir aşağı durur. */
-.tg-lesson-progress__print :where(.tg-paw) {
+/* Yolun yönüne basar: parçalar ileri bakar. İzler bir yukarı bir aşağı durur. */
+.ds-lesson-progress__print :where(.ds-emblem) {
   display: block;
   inline-size: 100%;
-  transform: translateY(calc(var(--tg-progress-print-sway) * -1)) rotate(90deg);
+  transform: translateY(calc(var(--ds-progress-print-sway) * -1)) rotate(90deg);
 }
 
-.tg-lesson-progress__print:where(:nth-child(odd)) .tg-paw {
-  transform: translateY(var(--tg-progress-print-sway)) rotate(90deg);
+.ds-lesson-progress__print:where(:nth-child(odd)) .ds-emblem {
+  transform: translateY(var(--ds-progress-print-sway)) rotate(90deg);
 }
 
 /* Çubuk yerine varınca iz basar. */
-.tg-lesson-progress__print:where([data-visible]) {
+.ds-lesson-progress__print:where([data-visible]) {
   opacity: 1;
   transform: none;
   transition:
-    opacity var(--tg-motion-notch),
-    transform var(--tg-motion-notch);
+    opacity var(--ds-motion-notch),
+    transform var(--ds-motion-notch);
 }
 
-.tg-lesson-progress__notch {
+.ds-lesson-progress__notch {
   position: absolute;
-  inset-block-start: calc(50% - var(--tg-progress-notch-height) / 2);
-  inset-inline-start: calc(var(--_at) * 100% - var(--tg-progress-notch-width) / 2);
-  inline-size: var(--tg-progress-notch-width);
-  block-size: var(--tg-progress-notch-height);
-  border-radius: var(--tg-progress-radius);
-  background-color: var(--tg-progress-notch-color);
+  inset-block-start: calc(50% - var(--ds-progress-notch-height) / 2);
+  inset-inline-start: calc(var(--_at) * 100% - var(--ds-progress-notch-width) / 2);
+  inline-size: var(--ds-progress-notch-width);
+  block-size: var(--ds-progress-notch-height);
+  border-radius: var(--ds-progress-radius);
+  background-color: var(--ds-progress-notch-color);
   opacity: 0;
 }
 
-.tg-lesson-progress__notch:where([data-visible]) {
+.ds-lesson-progress__notch:where([data-visible]) {
   opacity: 1;
-  transition: opacity var(--tg-motion-notch);
+  transition: opacity var(--ds-motion-notch);
 }
 
-.tg-lesson-progress__count {
+.ds-lesson-progress__count {
   display: grid;
   flex: none;
-  color: var(--tg-text-default);
-  font: var(--tg-type-helper-strong);
+  color: var(--ds-text-default);
+  font: var(--ds-type-helper-strong);
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
 
-.tg-lesson-progress__count > * {
+.ds-lesson-progress__count > * {
   grid-area: 1 / 1;
 }
 
-.tg-lesson-progress__space {
+.ds-lesson-progress__space {
   visibility: hidden;
 }
 
 @media (forced-colors: active) {
-  .tg-lesson-progress__track {
-    border: var(--tg-line-width-control) solid CanvasText;
+  .ds-lesson-progress__track {
+    border: var(--ds-line-width-control) solid CanvasText;
   }
 
-  .tg-lesson-progress__fill {
+  .ds-lesson-progress__fill {
     forced-color-adjust: none;
     background-color: Highlight;
   }

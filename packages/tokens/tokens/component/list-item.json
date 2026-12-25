@@ -5,7 +5,7 @@
       "$type": "dimension",
       "$description": "Tek satır yazıda. Açıklama varsa uzar",
       "$extensions": {
-        "com.tofygo.default-size": true
+        "ds.default-size": true
       },
       "sm": {
         "$value": "{size.control.sm}"
@@ -21,7 +21,7 @@
       "$type": "dimension",
       "$description": "Açıklaması olan satırda üst ve alt boşluk",
       "$extensions": {
-        "com.tofygo.default-size": true
+        "ds.default-size": true
       },
       "sm": {
         "$value": "{inner.sm}"
@@ -37,7 +37,7 @@
       "$type": "dimension",
       "$description": "İkon kutusu ile yazı arası",
       "$extensions": {
-        "com.tofygo.default-size": true
+        "ds.default-size": true
       },
       "sm": {
         "$value": "{inner.md}"
@@ -53,7 +53,7 @@
       "$type": "dimension",
       "$description": "İkonun altındaki yastık. Satırdan 8 px içeridedir; sm boyunda zemini yoktur",
       "$extensions": {
-        "com.tofygo.default-size": true
+        "ds.default-size": true
       },
       "sm": {
         "$value": {
@@ -77,7 +77,7 @@
     "title": {
       "$type": "typography",
       "$extensions": {
-        "com.tofygo.default-size": true
+        "ds.default-size": true
       },
       "sm": {
         "$value": "{type.control.sm}"
@@ -93,7 +93,7 @@
       "$type": "typography",
       "$description": "Çocuk açıklamayı metin boyunda okur",
       "$extensions": {
-        "com.tofygo.default-size": true
+        "ds.default-size": true
       },
       "sm": {
         "$value": "{type.helper}"

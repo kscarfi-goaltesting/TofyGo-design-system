@@ -1,4 +1,4 @@
-import { imageRatios } from '@tofygo/core';
+import { imageRatios } from '@ds/core';
 import { describe, expect, it } from 'vitest';
 import { render } from '../../test/render.tsx';
 import { Card } from '../Card/Card.tsx';

@@ -1,6 +1,6 @@
-import { controlSizes, type ChoiceOption } from '@tofygo/core';
-import { CityIcon, HomeIcon, MoonIcon } from '@tofygo/icons';
-import { Card, Grid, OverlayPreview, Select, Stack, Text } from '@tofygo/ui';
+import { controlSizes, type ChoiceOption } from '@ds/core';
+import { CityIcon, HomeIcon, MoonIcon } from '@ds/icons';
+import { Card, Grid, OverlayPreview, Select, Stack, Text } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 

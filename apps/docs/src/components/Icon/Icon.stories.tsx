@@ -1,6 +1,6 @@
-import { iconSizes, iconTones } from '@tofygo/core';
-import { BellIcon, CheckCircleIcon, FlashcardsIcon, HomeIcon, InkIcon, ListenIcon, ListeningIcon, MemoryGameIcon, MyJourneyIcon, NotYetIcon, PassportIcon, PawIcon, ReadingIcon, RetryIcon, SettingsIcon, SpeakingIcon, StarIcon, WordDetectiveIcon, WritingIcon } from '@tofygo/icons';
-import { Icon, Stack, Text } from '@tofygo/ui';
+import { iconSizes, iconTones } from '@ds/core';
+import { BellIcon, CheckCircleIcon, FlashcardsIcon, HomeIcon, InkIcon, ListenIcon, ListeningIcon, MemoryGameIcon, MyJourneyIcon, NotYetIcon, PassportIcon, EmblemIcon, ReadingIcon, RetryIcon, SettingsIcon, SpeakingIcon, StarIcon, WordDetectiveIcon, WritingIcon } from '@ds/icons';
+import { Icon, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -17,7 +17,7 @@ export const Default: Story = {};
 export const Playing: Story = { args: { playing: true, tone: 'primary' } };
 export const WithLabel: Story = { args: { icon: StarIcon, label: 'Favourite' } };
 
-const set = [ReadingIcon, ListeningIcon, SpeakingIcon, WritingIcon, FlashcardsIcon, MemoryGameIcon, WordDetectiveIcon, MyJourneyIcon, PassportIcon, InkIcon, PawIcon, HomeIcon, BellIcon, SettingsIcon, CheckCircleIcon, NotYetIcon, RetryIcon, ListenIcon];
+const set = [ReadingIcon, ListeningIcon, SpeakingIcon, WritingIcon, FlashcardsIcon, MemoryGameIcon, WordDetectiveIcon, MyJourneyIcon, PassportIcon, InkIcon, EmblemIcon, HomeIcon, BellIcon, SettingsIcon, CheckCircleIcon, NotYetIcon, RetryIcon, ListenIcon];
 
 export const Overview: Story = {
   render: () => (

@@ -1,4 +1,4 @@
-import { Button, Heading, Stack, TaskStars } from '@tofygo/ui';
+import { Button, Heading, Stack, TaskStars } from '@ds/ui';
 
 export default function Example({ stars = 3, onNext }: { stars?: 1 | 2 | 3 | 4; onNext?: () => void }) {
   return (

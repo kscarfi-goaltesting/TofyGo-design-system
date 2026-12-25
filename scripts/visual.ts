@@ -3,17 +3,15 @@
 //   … --update                                                         referansları yazar
 //   … button card                                                      yalnızca bunlar
 // Referanslar `gorsel-referans` dalında durur ve GitHub koşucusunda çekilir: başka bilgisayarda yazı kenarları farklı çizilir.
-import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import pixelmatch from 'pixelmatch';
 import type { Page } from 'playwright';
+import { PNG } from 'pngjs';
 import { chromium, chromiumOptions } from './lib/browser.ts';
 import { root } from './lib/site.ts';
 
-const require = createRequire(new URL('../packages/motion/package.json', import.meta.url));
-const { PNG } = require('pngjs') as { PNG: { new (size: { width: number; height: number }): Image; sync: { read(data: Buffer): Image; write(image: Image): Buffer } } };
-const { default: pixelmatch } = (await import(require.resolve('pixelmatch'))) as { default: (a: Uint8Array, b: Uint8Array, out: Uint8Array, width: number, height: number, options: { threshold: number }) => number };
 interface Image { width: number; height: number; data: Buffer }
 interface Shot { platform: 'web' | 'native'; story: string; theme: 'light' | 'dark'; width: number }
 

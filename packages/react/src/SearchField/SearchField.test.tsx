@@ -1,5 +1,5 @@
 import { userEvent } from 'vitest/browser';
-import { searchFieldSizes } from '@tofygo/core';
+import { searchFieldSizes } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
 import { SearchField } from './SearchField.tsx';
@@ -56,21 +56,21 @@ describe('SearchField', () => {
 
   it('boş aramada "sonuç yok" denmez', async () => {
     const { container } = await render(<SearchField label="Search words" value="" resultCount={0} />);
-    expect(container.querySelector('.tg-field__message')!.textContent).toBe('');
+    expect(container.querySelector('.ds-field__message')!.textContent).toBe('');
   });
 
-  it('uzun aramada büyüteç yerini patiye bırakır ve durum söylenir', async () => {
+  it('uzun aramada büyüteç yerini ambleme bırakır ve durum söylenir', async () => {
     const { container, getByText } = await render(<SearchField label="Search words" value="cat" resultCount={0} loading />);
-    expect(container.querySelector('.tg-spinner')).toBeNull();
+    expect(container.querySelector('.ds-spinner')).toBeNull();
     await expect.element(getByText('Searching…')).toBeInTheDocument();
-    expect(container.querySelector('.tg-spinner')).not.toBeNull();
+    expect(container.querySelector('.ds-spinner')).not.toBeNull();
     // Eski aramanın "sonuç yok" cümlesi yeni arama sürerken kalmaz.
-    expect(container.querySelector('.tg-field__message')!.textContent).toBe('');
+    expect(container.querySelector('.ds-field__message')!.textContent).toBe('');
   });
 
   it('butonla aynı yüksekliktedir, silme butonu her boyda 48 px alandan basılır', async () => {
     const { container } = await render(searchFieldSizes.map((size) => <SearchField key={size} size={size} label={size} defaultValue="cat" />));
-    expect([...container.querySelectorAll('.tg-field__box')].map((box) => box.getBoundingClientRect().height)).toEqual([32, 40, 48, 56]);
+    expect([...container.querySelectorAll('.ds-field__box')].map((box) => box.getBoundingClientRect().height)).toEqual([32, 40, 48, 56]);
     for (const button of container.querySelectorAll('button')) {
       const { width, height } = touchSize(button);
       expect(Math.min(width, height)).toBeGreaterThanOrEqual(48);

@@ -1,8 +1,8 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { usePresence, type BannerProps as CoreBannerProps } from '@tofygo/core';
-import { useReducedMotion, useTokens } from '../TofyProvider/context.ts';
+import { usePresence, type BannerProps as CoreBannerProps } from '@ds/core';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { ContainerScope, useContainer, useRowItem } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';

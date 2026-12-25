@@ -1,9 +1,9 @@
 import { use } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AnswerOptionTexts, letterWidth, longestWord, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@tofygo/core';
-import { wordSources } from '@tofygo/art/native';
-import { CheckIcon, NotYetIcon } from '@tofygo/icons';
+import { AnswerOptionTexts, letterWidth, longestWord, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@ds/core';
+import { wordSources } from '@ds/art/native';
+import { CheckIcon, NotYetIcon } from '@ds/icons';
 import { imageSource } from '../internal/image-source.ts';
 import { Lit, useLitTokens } from '../internal/lit.tsx';
 import { Mark } from '../internal/Mark.tsx';
@@ -76,7 +76,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       <Lit on={found || missed}>
         <StateLayer visible={status !== 'idle' && status !== 'disabled'} {...state} radius={token.radius} boxLine={line} settled={settled} />
         {image && (
-          // Bekleyen kart renksizdir: çizim lila bir lekenin üstünde durur, krem parçaları silinmez.
+          // Bekleyen kart renksizdir: çizim renkli bir lekenin üstünde durur, krem parçaları silinmez.
           <View style={[styles.art, source === undefined && !found && !missed && { borderRadius: t.radius.full, backgroundColor: t.surface.picture }]}>
             <Image source={image} style={{ width: picture, height: picture, maxWidth: '100%' }} resizeMode="contain" accessible={false} />
           </View>

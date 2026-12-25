@@ -3,7 +3,7 @@
  * En dar sütun yazıyla birlikte büyür: büyük yazıda sütun azalır, kelime ortadan bölünmez.
  * Tek kalan kart sütununda durur, satırı doldurmak için uzamaz.
  */
-.tg-grid {
+.ds-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--_item), var(--_share))), 1fr));
   gap: var(--_gap);
@@ -11,24 +11,24 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  --_item: var(--tg-grid-item-md);
-  --_gap: var(--tg-space-sm);
+  --_item: var(--ds-grid-item-md);
+  --_gap: var(--ds-space-sm);
   --_most: 24;
   /* token-dışı: yuvarlama payı. Kesirli genişlikte son sütun alta düşmesin. */
   --_share: calc((100% - (var(--_most) - 1) * var(--_gap)) / var(--_most) - 0.05px);
 }
 
-.tg-grid:where([data-item='xs']) { --_item: var(--tg-grid-item-xs); }
-.tg-grid:where([data-item='sm']) { --_item: var(--tg-grid-item-sm); }
-.tg-grid:where([data-item='lg']) { --_item: var(--tg-grid-item-lg); }
+.ds-grid:where([data-item='xs']) { --_item: var(--ds-grid-item-xs); }
+.ds-grid:where([data-item='sm']) { --_item: var(--ds-grid-item-sm); }
+.ds-grid:where([data-item='lg']) { --_item: var(--ds-grid-item-lg); }
 
-.tg-grid:where([data-gap='none']) { --_gap: 0px; }
-.tg-grid:where([data-gap='xs']) { --_gap: var(--tg-space-xs); }
-.tg-grid:where([data-gap='md']) { --_gap: var(--tg-space-md); }
-.tg-grid:where([data-gap='lg']) { --_gap: var(--tg-space-lg); }
-.tg-grid:where([data-gap='xl']) { --_gap: var(--tg-space-xl); }
-.tg-grid:where([data-gap='2xl']) { --_gap: var(--tg-space-2xl); }
+.ds-grid:where([data-gap='none']) { --_gap: 0px; }
+.ds-grid:where([data-gap='xs']) { --_gap: var(--ds-space-xs); }
+.ds-grid:where([data-gap='md']) { --_gap: var(--ds-space-md); }
+.ds-grid:where([data-gap='lg']) { --_gap: var(--ds-space-lg); }
+.ds-grid:where([data-gap='xl']) { --_gap: var(--ds-space-xl); }
+.ds-grid:where([data-gap='2xl']) { --_gap: var(--ds-space-2xl); }
 
-:where(.tg-grid > *) {
+:where(.ds-grid > *) {
   min-inline-size: 0;
 }

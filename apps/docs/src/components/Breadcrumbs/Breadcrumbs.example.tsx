@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Breadcrumbs, Button, PageHeader, Stack } from '@tofygo/ui';
+import { Breadcrumbs, Button, PageHeader, Stack } from '@ds/ui';
 
 const pages = [
   { id: 'reports', label: 'Reports' },

@@ -8,7 +8,7 @@ export default {
     { text: 'Parçalar birbirinden bağımsızsa', use: 'Card' },
     { text: 'Yeni bir bölüm başlıyorsa', use: 'Heading' },
   ],
-  anatomy: { parts: [{ name: 'Çizgi', selector: '.tg-divider', text: '2 px kalındır, uçları yuvarlaktır. Rengi zemine yakındır, yazıyla yarışmaz.' }] },
+  anatomy: { parts: [{ name: 'Çizgi', selector: '.ds-divider', text: '2 px kalındır, uçları yuvarlaktır. Rengi zemine yakındır, yazıyla yarışmaz.' }] },
   rules: [
     { id: 'between-groups', do: 'Çizgi iki grubun arasında, bir kez.', dont: 'Çizgi her satırın arasında.', why: 'Çizgi çoğalınca hiçbiri bir şey ayırmaz. Kart tabloya benzer ve göz nereden başlayacağını bulamaz.' },
     { id: 'space-between-cards', do: 'Kartların arasında yalnızca boşluk var.', dont: 'İki kartın arasına çizgi konmuş.', why: 'Kartın zemini zaten ayırır. Araya giren çizgi üçüncü bir parça gibi durur.' },

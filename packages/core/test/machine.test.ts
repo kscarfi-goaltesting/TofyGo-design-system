@@ -44,7 +44,7 @@ describe('uyarı', () => {
     warnOnce('a', 'bir');
     warnOnce('a', 'bir');
     expect(warn).toHaveBeenCalledTimes(1);
-    expect(warn).toHaveBeenCalledWith('[TofyGo] bir');
+    expect(warn).toHaveBeenCalledWith('[marka] bir');
   });
 
   it('üründe hiç yazmaz', () => {
@@ -72,20 +72,20 @@ describe('karıştırma', () => {
 describe('süreler token ile aynıdır', () => {
   const ms = (reference: string) => Number(/^\{ref\.duration\.(\d+)\}$/.exec(reference)?.[1]);
   const { budget, delay, motion } = tokens;
-  const moves = (name: 'paw-lift' | 'paw-press' | 'paw-settle') => ms(motion[name].$value.duration);
+  const moves = (name: 'emblem-lift' | 'emblem-press' | 'emblem-settle') => ms(motion[name].$value.duration);
 
   it.each([
     ['loadingShow', ms(delay.spinner.$value)],
     ['loadingLong', ms(delay.long.$value)],
-    ['pawStagger', ms(delay.toe.$value)],
-    ['pawFill', moves('paw-lift') + moves('paw-press') + moves('paw-settle')],
-    ['tofyBreath', ms(delay.breath.$value)],
+    ['emblemStagger', ms(delay.segment.$value)],
+    ['emblemFill', moves('emblem-lift') + moves('emblem-press') + moves('emblem-settle')],
+    ['characterBreath', ms(delay.breath.$value)],
     ['cityWait', ms(delay.breath.$value)],
     ['answerColor', ms(motion.state.$value.duration)],
     ['answerBar', ms(motion.open.$value.duration)],
     ['answerRetryTurn', ms(budget.icon.$value)],
-    ['tofyCorrect', ms(budget.correct.$value)],
-    ['tofyNotYet', ms(budget['not-yet'].$value)],
+    ['characterCorrect', ms(budget.correct.$value)],
+    ['characterNotYet', ms(budget['not-yet'].$value)],
     ['taskCelebration', ms(budget['task-done'].$value)],
     ['cityCelebration', ms(budget['city-done'].$value)],
     ['journeyStep', ms(delay.step.$value)],

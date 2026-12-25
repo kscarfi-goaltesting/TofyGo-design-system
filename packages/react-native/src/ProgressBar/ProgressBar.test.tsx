@@ -1,4 +1,4 @@
-import { resetWarnings } from '@tofygo/core';
+import { resetWarnings } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { ProgressBar } from './ProgressBar.tsx';
 

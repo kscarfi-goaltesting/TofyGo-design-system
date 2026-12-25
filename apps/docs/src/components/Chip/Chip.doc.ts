@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'WithIcon',
     parts: [
-      { name: 'Zemin', selector: '.tg-chip', text: 'Tam yuvarlak. Kenarı yalnızca dokunulan çipte vardır.' },
-      { name: 'İkon', selector: '.tg-chip__slot', text: 'Seçilince yerine onay işareti gelir. Çip genişlemez.' },
-      { name: 'Yazı', selector: '.tg-chip__label', text: 'Bir ya da iki kelime.' },
+      { name: 'Zemin', selector: '.ds-chip', text: 'Tam yuvarlak. Kenarı yalnızca dokunulan çipte vardır.' },
+      { name: 'İkon', selector: '.ds-chip__slot', text: 'Seçilince yerine onay işareti gelir. Çip genişlemez.' },
+      { name: 'Yazı', selector: '.ds-chip__label', text: 'Bir ya da iki kelime.' },
     ],
   },
   rules: [

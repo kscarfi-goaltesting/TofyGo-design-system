@@ -1,6 +1,6 @@
-import { indicatorSizes } from '@tofygo/core';
-import { BellIcon, InboxIcon, MyJourneyIcon, PassportIcon } from '@tofygo/icons';
-import { Card, Heading, Icon, IconButton, Indicator, Stack, Text } from '@tofygo/ui';
+import { indicatorSizes } from '@ds/core';
+import { BellIcon, InboxIcon, MyJourneyIcon, PassportIcon } from '@ds/icons';
+import { Card, Heading, Icon, IconButton, Indicator, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

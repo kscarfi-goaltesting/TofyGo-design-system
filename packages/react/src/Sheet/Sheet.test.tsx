@@ -25,12 +25,12 @@ function Words(props: Partial<SheetProps>) {
   );
 }
 const sheet = () => page.getByRole('dialog', { name: 'New words' });
-const panel = () => sheet().element().closest<HTMLElement>('.tg-overlay__panel')!;
+const panel = () => sheet().element().closest<HTMLElement>('.ds-overlay__panel')!;
 const still = () => expect.poll(() => panel().parentElement!.getAnimations({ subtree: true }).length).toBe(0);
 
 /** Başlığından tutup aşağı çeker. */
 async function drag(distance: number, steps = 6) {
-  const head = panel().querySelector('.tg-overlay__head')!;
+  const head = panel().querySelector('.ds-overlay__head')!;
   const box = head.getBoundingClientRect();
   const [x, y] = [box.x + 40, box.y + 12];
   const send = (type: string, dy: number) => head.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, pointerType: 'touch', button: 0, clientX: x, clientY: y + dy }));

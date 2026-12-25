@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CityWindow, Heading, Stack } from '@tofygo/ui';
+import { CityWindow, Heading, Stack } from '@ds/ui';
 
 export default function Example() {
   const [open, setOpen] = useState(false);

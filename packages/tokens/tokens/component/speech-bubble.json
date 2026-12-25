@@ -1,9 +1,9 @@
 {
-  "$description": "SpeechBubble: Tofy'nin sözü",
+  "$description": "SpeechBubble: karakterin sözü",
   "speech-bubble": {
     "fill": {
       "$type": "color",
-      "$value": "{surface.paper}"
+      "$value": "{surface.record}"
     },
     "text": {
       "$type": "color",

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AspectRatio, List, ListItem, PageHeader, PullToRefresh, SafeAreaScreen, Spinner, TextField } from '@tofygo/ui';
+import { AspectRatio, List, ListItem, PageHeader, PullToRefresh, SafeAreaScreen, Spinner, TextField } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const none = () => {};

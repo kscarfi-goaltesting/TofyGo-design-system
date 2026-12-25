@@ -1,4 +1,4 @@
-import { Card, Heading, Skeleton, Stack, Text } from '@tofygo/ui';
+import { Card, Heading, Skeleton, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const Heard = ({ children }: { children: string }) => (

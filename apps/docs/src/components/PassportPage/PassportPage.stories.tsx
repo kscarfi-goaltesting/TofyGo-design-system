@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, PageHeader, PassportPage, SafeAreaScreen, Stack, Text, type CityName } from '@tofygo/ui';
+import { Button, PageHeader, PassportPage, SafeAreaScreen, Stack, Text, type CityName } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const stamps = [
@@ -36,7 +36,7 @@ function NewStampDemo() {
 export const OnPaper: Story = {
   parameters: { bleed: true },
   render: () => (
-    <SafeAreaScreen tone="paper" width="wide" scroll>
+    <SafeAreaScreen tone="record" width="wide" scroll>
       <PageHeader title="My passport" />
       <PassportPage title="First trip" stamps={stamps} />
     </SafeAreaScreen>

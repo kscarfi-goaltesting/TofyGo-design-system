@@ -1,10 +1,10 @@
 import { isValidElement } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { commonTexts, useMessages, type PageHeaderProps as CorePageHeaderProps } from '@tofygo/core';
-import { ArrowLeftIcon } from '@tofygo/icons';
+import { commonTexts, useMessages, type PageHeaderProps as CorePageHeaderProps } from '@ds/core';
+import { ArrowLeftIcon } from '@ds/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { IconButton, type IconButtonProps } from '../IconButton/IconButton.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { RowContext, useAtLeast } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 

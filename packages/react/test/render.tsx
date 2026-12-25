@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import axe from 'axe-core';
 import { expect, vi } from 'vitest';
 import { render as renderPlain } from 'vitest-browser-react';
-import { TofyProvider, type TofyProviderProps } from '../src/index.ts';
-import '@tofygo/art/fonts.css';
+import { AppProvider, type AppProviderProps } from '../src/index.ts';
+import '@ds/art/fonts.css';
 import '../src/styles.css';
 
 /**
@@ -22,13 +22,13 @@ async function takeKeyboard() {
 }
 
 /** Bileşeni sağlayıcının içinde çizer; istenen ses ve titreşimleri de toplar. */
-export async function render(ui: ReactNode, provider: Omit<TofyProviderProps, 'children'> = {}) {
+export async function render(ui: ReactNode, provider: Omit<AppProviderProps, 'children'> = {}) {
   const onSound = vi.fn();
   const onHaptic = vi.fn();
   const wrap = (children: ReactNode) => (
-    <TofyProvider theme="light" contrast="normal" onSound={onSound} onHaptic={onHaptic} {...provider}>
+    <AppProvider theme="light" contrast="normal" onSound={onSound} onHaptic={onHaptic} {...provider}>
       {children}
-    </TofyProvider>
+    </AppProvider>
   );
   const screen = await renderPlain(wrap(ui));
   await takeKeyboard();

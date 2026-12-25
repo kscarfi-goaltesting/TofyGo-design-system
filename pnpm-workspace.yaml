@@ -1,6 +1,7 @@
 packages:
   - packages/*
   - apps/*
+  - brands/*/tools
 
 # Sürümler burada bir kez yazılır, paketler "catalog:" ile okur. Neden bu sürümler: docs/decisions/0012.
 catalog:
@@ -42,6 +43,7 @@ catalog:
   expo-audio: 58.0.12
   expo-video: 58.0.14
   fflate: 0.8.4
+  harfbuzzjs: 1.6.4
   jest: 30.5.2
   lightningcss: 1.33.0
   lottie-react-native: 7.5.2

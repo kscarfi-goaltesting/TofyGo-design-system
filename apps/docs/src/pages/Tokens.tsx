@@ -1,5 +1,6 @@
+import { branded } from '@ds/brand';
 import { useDeferredValue, useMemo, useState } from 'react';
-import { SearchField, SegmentedControl, Select } from '@tofygo/react';
+import { SearchField, SegmentedControl, Select } from '@ds/react';
 import { useTokenMeta, type TokenMeta } from '../doc/data.ts';
 import { CopyTile, Facts, List } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
@@ -44,9 +45,9 @@ function Explorer({ tokens }: { tokens: TokenMeta[] }) {
       <ul className="doc-tokens">
         {found.map((token) => (
           <li key={`${token.layer}-${token.id}`}>
-            <CopyTile text={token.css ?? token.id} label={`${token.id}, ${token.css ?? 'yalnızca derlemede'}`} className="doc-tokens__name">
+            <CopyTile text={token.css ?? token.id} label={`${token.id}, ${branded(token.css ?? 'yalnızca derlemede')}`} className="doc-tokens__name">
               <code>{token.id}</code>{' '}
-              <span>{token.css ?? 'yalnızca derlemede'}</span>
+              <span>{branded(token.css ?? 'yalnızca derlemede')}</span>
             </CopyTile>
             <TokenValue token={token} />
             <span className="doc-tokens__note">
@@ -66,7 +67,7 @@ export function TokensPage() {
   return (
     <Page
       hero={
-        <Hero tone="lilac" group="Temeller" title="Tokenlar">
+        <Hero tone="calm" group="Temeller" title="Tokenlar">
           <p>Bütün kararlar tek yerde. Bir değer değişir, iki platform birlikte değişir.</p>
         </Hero>
       }
@@ -75,14 +76,14 @@ export function TokensPage() {
         <ol className="doc-flow">
           <li>
             <strong>Ham</strong>
-            <code>ref.passport.500</code>
-            <span className="doc-flow__chip" style={{ backgroundColor: tokens.find((token) => token.id === 'ref.passport.500')?.value as string }} aria-hidden="true" />
+            <code>ref.brand.500</code>
+            <span className="doc-flow__chip" style={{ backgroundColor: tokens.find((token) => token.id === 'ref.brand.500')?.value as string }} aria-hidden="true" />
             <p>Paletin kendisi. Kimse doğrudan kullanmaz.</p>
           </li>
           <li>
             <strong>Anlamsal</strong>
             <code>fill.primary.default</code>
-            <span className="doc-flow__chip" style={{ backgroundColor: 'var(--tg-fill-primary-default)' }} aria-hidden="true" />
+            <span className="doc-flow__chip" style={{ backgroundColor: 'var(--ds-fill-primary-default)' }} aria-hidden="true" />
             <p>İşin adı. Açık, koyu ve yüksek kontrastta değeri burada değişir.</p>
           </li>
           <li>
@@ -109,7 +110,7 @@ export function TokensPage() {
         <div className="doc-pair">
           <Snippet
             title="React ve React Native"
-            text={`<TofyProvider
+            text={`<AppProvider
   theme="dark"
   audience="adult"
   contrast="high"
@@ -136,7 +137,7 @@ export function TokensPage() {
 
       <Section id="kullan" title="Okumak">
         <div className="doc-pair">
-          <Snippet title="CSS" text={`.my-card {\n  padding: var(--tg-space-md);\n  border-radius: var(--tg-radius-card);\n  background: var(--tg-surface-raised);\n}`} />
+          <Snippet title="CSS" text={`.my-card {\n  padding: var(--ds-space-md);\n  border-radius: var(--ds-radius-card);\n  background: var(--ds-surface-raised);\n}`} />
           <Snippet title="React Native" text={`const t = useTokens();\n\n<View\n  style={{\n    padding: t.space.md,\n    borderRadius: t.radius.card,\n    backgroundColor: t.surface.raised,\n  }}\n/>`} />
         </div>
       </Section>
@@ -144,8 +145,8 @@ export function TokensPage() {
       <Section id="degistir" title="Değiştirmek">
         <List
           items={[
-            'Kaynak `packages/tokens/tokens` klasöründedir. Biçimi DTCG 2025.10, bütün araçların ortak dilidir.',
-            '`pnpm tokens` CSS, TypeScript, React Native ve Figma dosyalarını birlikte üretir.',
+            'Ham renk, yazı, köşe ve eğri `brands/tofygo/tokens`, rol ve bileşen değerleri `packages/tokens/tokens` klasöründedir. Biçimleri DTCG 2025.10, bütün araçların ortak dilidir.',
+            '`pnpm marka` CSS, TypeScript, React Native ve Figma dosyalarını birlikte üretir.',
             'Bir kontrast sınırın altına düşerse komut durur ve hangi çift olduğunu söyler.',
             'Tek bir ekran için elle değer yazılmaz. Gerekiyorsa yeni bir token açılır; böylece sonra gelen de onu bulur.',
           ].map((text) => plainCode(text))}

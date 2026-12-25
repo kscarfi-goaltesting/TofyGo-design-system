@@ -1,4 +1,4 @@
-import { JourneyMap } from '@tofygo/ui';
+import { JourneyMap } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const stops = [

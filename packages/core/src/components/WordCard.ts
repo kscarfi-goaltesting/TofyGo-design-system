@@ -1,4 +1,4 @@
-import type { WordName } from '@tofygo/art';
+import type { WordName } from '@ds/art';
 import type { AudioSource, CommonProps, ImageSource } from './shared.ts';
 
 export const wordCardSizes = ['md', 'lg'] as const;
@@ -10,7 +10,7 @@ export type WordCardStatus = (typeof wordCardStatuses)[number];
 export interface WordCardProps extends CommonProps {
   /** İngilizce kelime. */
   text: string;
-  /** TofyGo'nun kelime çizimi. */
+  /** Markanın kelime çizimi. */
   word?: WordName | undefined;
   /** Uygulamanın görseli. */
   source?: ImageSource | undefined;

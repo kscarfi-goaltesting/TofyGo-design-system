@@ -3,18 +3,18 @@ import { StyleSheet, Text, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, useNativeGesture, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedScrollHandler, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { PullToRefreshTexts, useMessages, type PullToRefreshProps as CorePullToRefreshProps } from '@tofygo/core';
-import { CheckCircleIcon, RetryIcon } from '@tofygo/icons';
-import type { Motion } from '@tofygo/tokens/native';
+import { PullToRefreshTexts, useMessages, type PullToRefreshProps as CorePullToRefreshProps } from '@ds/core';
+import { CheckCircleIcon, RetryIcon } from '@ds/icons';
+import type { Motion } from '@ds/tokens/native';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
-import { useEffects, useTokens } from '../TofyProvider/context.ts';
+import { useEffects, useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { InkContext } from '../internal/ink.ts';
 import { animate, fade } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { PawGlyph } from '../internal/paw.tsx';
+import { EmblemGlyph } from '../internal/emblem.tsx';
 import { useScroller } from '../internal/screen.ts';
 
 export interface PullToRefreshProps extends CorePullToRefreshProps, NativeProps {}
@@ -30,11 +30,11 @@ const withMotion = (to: number, { duration, easing }: Motion) => {
   return withTiming(to, { duration, easing: Easing.bezier(...easing) });
 };
 
-/** Parmak kendi payına düşen yolda dolar ve dolarken yerine basar. */
-function useToe(pulled: SharedValue<number>, index: number, reach: number, rest: number) {
+/** Parça kendi payına düşen yolda dolar ve dolarken yerine basar. */
+function useSegment(pulled: SharedValue<number>, index: number, reach: number, rest: number) {
   const part = useDerivedValue(() => Math.min(1, Math.max(0, (pulled.value / reach) * 4 - index)));
   return {
-    toe: useAnimatedStyle(() => ({ transform: [{ scale: rest + (1 - rest) * part.value }] })),
+    segment: useAnimatedStyle(() => ({ transform: [{ scale: rest + (1 - rest) * part.value }] })),
     full: useAnimatedStyle(() => ({ opacity: part.value })),
   };
 }
@@ -65,8 +65,8 @@ export function PullToRefresh({ children, onRefresh, refreshing, testID, style, 
   useEffect(() => {
     if (done) announce(messages.done);
   }, [done, messages.done]);
-  // Uygulama işi bir an sonra başlatabilir. Bir parmak dolana kadar başlamazsa (çevrimdışı, hazır cevap) beklenecek bir şey yoktur.
-  const grace = t.delay.loadingToe;
+  // Uygulama işi bir an sonra başlatabilir. Bir parça dolana kadar başlamazsa (çevrimdışı, hazır cevap) beklenecek bir şey yoktur.
+  const grace = t.delay.loadingSegment;
   useEffect(() => {
     if (!held || refreshing) return;
     const timer = setTimeout(() => setHeld(false), grace);
@@ -126,12 +126,12 @@ export function PullToRefresh({ children, onRefresh, refreshing, testID, style, 
   });
 
   const page = useAnimatedStyle(() => ({ transform: [{ translateY: pulled.value }] }));
-  // Çekilen sayfada yenileme satırı silinir, sonra pati belirir: iki yazı üst üste gelmez.
+  // Çekilen sayfada yenileme satırı silinir, sonra amblem belirir: iki yazı üst üste gelmez.
   const swap = reach / 3;
   const bar = useAnimatedStyle(() => ({ opacity: 1 - Math.min(1, pulled.value / swap) }));
   const area = useAnimatedStyle(() => ({ opacity: Math.min(1, Math.max(0, pulled.value / swap - 1)) }));
   const rest = t.scale.rest;
-  const toes = [useToe(pulled, 0, reach, rest), useToe(pulled, 1, reach, rest), useToe(pulled, 2, reach, rest), useToe(pulled, 3, reach, rest)];
+  const segments = [useSegment(pulled, 0, reach, rest), useSegment(pulled, 1, reach, rest), useSegment(pulled, 2, reach, rest), useSegment(pulled, 3, reach, rest)];
 
   const word = [token.type, { color: token.text }];
   // Butonun dokunma alanı satırın altına taşar; ilk satır ondan bir boşluk daha aşağıda başlar.
@@ -148,7 +148,7 @@ export function PullToRefresh({ children, onRefresh, refreshing, testID, style, 
                   {held ? (
                     <Spinner size="md" delayed={false} label="" />
                   ) : (
-                    <PawGlyph size={token.paw} empty={t.spinner.empty} full={t.spinner.full} toeStyle={(index) => toes[index]!.toe} fullStyle={(index) => toes[index]!.full} />
+                    <EmblemGlyph size={token.emblem} empty={t.spinner.empty} full={t.spinner.full} segmentStyle={(index) => segments[index]!.segment} fullStyle={(index) => segments[index]!.full} />
                   )}
                   <Text style={word}>{held ? messages.loading : ready ? messages.release : messages.pull}</Text>
                 </Animated.View>

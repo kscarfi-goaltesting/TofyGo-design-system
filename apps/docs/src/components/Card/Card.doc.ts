@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'Selectable',
     parts: [
-      { name: 'Kutu', selector: '.tg-card', text: '24 px köşe. Gölge yoktur, zemin rengiyle ayrılır.' },
-      { name: 'İçerik', selector: '.tg-card__content', text: 'En çok bir ikon, bir ad ve bir cümle.' },
-      { name: 'Onay işareti', selector: '.tg-card:has([aria-pressed="true"]) .tg-card__mark', text: 'Yalnızca seçili kartta. Kenar da kalınlaşır.' },
+      { name: 'Kutu', selector: '.ds-card', text: '24 px köşe. Gölge yoktur, zemin rengiyle ayrılır.' },
+      { name: 'İçerik', selector: '.ds-card__content', text: 'En çok bir ikon, bir ad ve bir cümle.' },
+      { name: 'Onay işareti', selector: '.ds-card:has([aria-pressed="true"]) .ds-card__mark', text: 'Yalnızca seçili kartta. Kenar da kalınlaşır.' },
     ],
   },
   rules: [

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ChartIcon, ClassIcon, PrinterIcon } from '@tofygo/icons';
-import { Heading, Logo, SideNavigation, Stack, Surface } from '@tofygo/ui';
+import { ChartIcon, ClassIcon, PrinterIcon } from '@ds/icons';
+import { Heading, Logo, SideNavigation, Stack, Surface } from '@ds/ui';
 
 const pages = [
   { id: 'class', label: 'Class 4B', icon: ClassIcon },

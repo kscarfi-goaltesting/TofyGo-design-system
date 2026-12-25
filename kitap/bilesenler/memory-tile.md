@@ -1,7 +1,7 @@
 ---
 description: "Hafıza oyununun taşı: kapalı durur, dokununca döner, eşini bulunca yeşil kalır."
 icon: gamepad
-tone: mint
+tone: success
 keywords:
   - "MemoryTile"
   - "hafıza oyunu eş kart"
@@ -421,7 +421,7 @@ export default function Example() {
 | `position` (zorunlu) | `string` |  | Taşın yeri: "Card 3 of 8". |
 | `status` (zorunlu) | `'hidden' \| 'flipped' \| 'matched'` |  | Kapalı, açık ya da eşi bulunmuş. |
 | `onPress` (zorunlu) | `() => void` |  | Basılınca çalışır. |
-| `word` | `'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Verilirse yüzünde kelime yerine çizim durur. |
+| `word` | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Verilirse yüzünde kelime yerine çizim durur. |
 | `source` | `ImageSource` |  | Yüzünde duran kendi görseliniz. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -450,9 +450,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `memory-tile.back.fill` | açık `#b596e9`, koyu `#4a3175` | `tone.dusk.surface` |
-| `memory-tile.back.paw` | açık `#a98ae0`, koyu `#5b4386` | `tone.dusk.paw` |
-| `memory-tile.back.pressed` | açık `#a98ae0`, koyu `#5b4386` | `tone.dusk.paw` |
+| `memory-tile.back.emblem` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
+| `memory-tile.back.fill` | açık `#b596e9`, koyu `#4a3175` | `tone.welcome.surface` |
+| `memory-tile.back.pressed` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
 | `memory-tile.height.md` | 128 px |  |
 | `memory-tile.height.lg` | 192 px |  |
 | `memory-tile.max-width.md` | 160 px |  |

@@ -1,5 +1,5 @@
 {
-  "$description": "HintButton: ipucu ve onu söyleyen Tofy",
+  "$description": "HintButton: ipucu ve onu söyleyen karakter",
   "hint-button": {
     "gap": {
       "$type": "dimension",
@@ -13,7 +13,7 @@
           "value": 24,
           "unit": "px"
         },
-        "$description": "Tofy karesinin yandaki saydam payı. Balon Tofy'nin 16 px yanında kalır"
+        "$description": "karakter karesinin yandaki saydam payı. Balon karakterin 16 px yanında kalır"
       },
       "block": {
         "$type": "dimension",
@@ -21,7 +21,7 @@
           "value": 16,
           "unit": "px"
         },
-        "$description": "Tofy karesinin üst ve alt saydam payı"
+        "$description": "karakter karesinin üst ve alt saydam payı"
       }
     }
   }

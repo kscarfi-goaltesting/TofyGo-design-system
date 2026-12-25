@@ -1,0 +1,98 @@
+{
+  "$description": "SkillProgress: dört beceri, dört parça",
+  "skill-progress": {
+    "size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 96,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 160,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        }
+      }
+    },
+    "line": {
+      "$type": "dimension",
+      "$description": "Sıradaki parçanın kesik kenarı",
+      "sm": {
+        "$value": "{line-width.control}"
+      },
+      "md": {
+        "$value": "{line-width.control}"
+      },
+      "lg": {
+        "$value": "{line-width.control}"
+      },
+      "xl": {
+        "$value": "{line-width.selected}"
+      }
+    },
+    "dash": {
+      "$type": "dimension",
+      "$description": "Kesik kenarın dolu ve boş parçası. Parmakla birlikte büyür, çevresinde hep yaklaşık on parça olur",
+      "sm": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 3,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      }
+    },
+    "full": {
+      "$type": "color",
+      "$value": "{fill.progress.full}"
+    },
+    "empty": {
+      "$type": "color",
+      "$value": "{fill.progress.empty}"
+    },
+    "next": {
+      "$type": "color",
+      "$description": "Sıradaki parçanın kenarı: boş damga yeriyle aynı",
+      "$value": "{border.placeholder}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$description": "amblem ile beceri adlarının arası",
+      "$value": "{space.sm}"
+    },
+    "label-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    }
+  }
+}

@@ -1,57 +1,57 @@
 /* Uygulamanın dış öğelerine boy verilmese de ekranı doldurur. */
-.tg-surface.tg-safe-area-screen {
-  /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--tg-screen-height: 100%` verilir */
-  min-block-size: var(--tg-screen-height, 100dvh);
+.ds-surface.ds-safe-area-screen {
+  /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--ds-screen-height: 100%` verilir */
+  min-block-size: var(--ds-screen-height, 100dvh);
 }
 
-/* Zemin ve pati izi kenara kadar uzanır; içerik ortada durur ve çentiğin altına girmez. */
-.tg-safe-area-screen__content {
+/* Zemin ve amblem kenara kadar uzanır; içerik ortada durur ve çentiğin altına girmez. */
+.ds-safe-area-screen__content {
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
-  gap: var(--tg-safe-area-screen-gap);
+  gap: var(--ds-safe-area-screen-gap);
   inline-size: 100%;
-  max-inline-size: calc(var(--_width) + 2 * var(--tg-safe-area-screen-padding));
+  max-inline-size: calc(var(--_width) + 2 * var(--ds-safe-area-screen-padding));
   margin-inline: auto;
-  padding: var(--tg-safe-area-screen-padding);
-  --_width: var(--tg-safe-area-screen-width-default);
-  --tg-inset: calc(2 * var(--tg-safe-area-screen-padding));
+  padding: var(--ds-safe-area-screen-padding);
+  --_width: var(--ds-safe-area-screen-width-default);
+  --ds-inset: calc(2 * var(--ds-safe-area-screen-padding));
 }
 
-.tg-safe-area-screen__content:where([data-width='wide']) {
-  --_width: var(--tg-safe-area-screen-width-wide);
+.ds-safe-area-screen__content:where([data-width='wide']) {
+  --_width: var(--ds-safe-area-screen-width-wide);
 }
 
-.tg-safe-area-screen__content:where([data-edges~='top']) {
-  padding-block-start: calc(var(--tg-safe-area-screen-padding) + env(safe-area-inset-top));
+.ds-safe-area-screen__content:where([data-edges~='top']) {
+  padding-block-start: calc(var(--ds-safe-area-screen-padding) + env(safe-area-inset-top));
 }
 
 /* Alt parça varsa onun payını kendisi bırakır. */
-.tg-safe-area-screen__content:where([data-edges~='bottom']:not([data-footer])) {
-  padding-block-end: calc(var(--tg-safe-area-screen-padding) + env(safe-area-inset-bottom));
+.ds-safe-area-screen__content:where([data-edges~='bottom']:not([data-footer])) {
+  padding-block-end: calc(var(--ds-safe-area-screen-padding) + env(safe-area-inset-bottom));
 }
 
-.tg-safe-area-screen__content:where([data-edges~='left']) {
-  padding-inline-start: max(var(--tg-safe-area-screen-padding), env(safe-area-inset-left));
+.ds-safe-area-screen__content:where([data-edges~='left']) {
+  padding-inline-start: max(var(--ds-safe-area-screen-padding), env(safe-area-inset-left));
 }
 
-.tg-safe-area-screen__content:where([data-edges~='right']) {
-  padding-inline-end: max(var(--tg-safe-area-screen-padding), env(safe-area-inset-right));
+.ds-safe-area-screen__content:where([data-edges~='right']) {
+  padding-inline-end: max(var(--ds-safe-area-screen-padding), env(safe-area-inset-right));
 }
 
 /* Tek çubuk kendisi yapışır, kap araya girmez. Birden çok çubuk varsa kap yapışır: çubuklar alt alta durur, üst üste binmez. */
-.tg-safe-area-screen__footer {
+.ds-safe-area-screen__footer {
   display: contents;
 }
 
-.tg-safe-area-screen__footer:where(:has(> * + *)) {
+.ds-safe-area-screen__footer:where(:has(> * + *)) {
   position: sticky;
-  z-index: var(--tg-layer-sticky);
+  z-index: var(--ds-layer-sticky);
   inset-block-end: 0;
   display: block;
 }
 
-.tg-safe-area-screen__footer > :where(:not(:only-child)),
-.tg-safe-area-screen__footer:where([data-loose]) {
+.ds-safe-area-screen__footer > :where(:not(:only-child)),
+.ds-safe-area-screen__footer:where([data-loose]) {
   position: static;
 }

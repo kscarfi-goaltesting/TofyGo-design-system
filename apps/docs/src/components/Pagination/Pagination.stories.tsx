@@ -1,5 +1,5 @@
-import { paginationSizes, type PaginationProps } from '@tofygo/core';
-import { Fieldset, Pagination, Stack } from '@tofygo/ui';
+import { paginationSizes, type PaginationProps } from '@ds/core';
+import { Fieldset, Pagination, Stack } from '@ds/ui';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '../../story.ts';
 

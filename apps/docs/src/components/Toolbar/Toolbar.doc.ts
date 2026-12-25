@@ -13,9 +13,9 @@ export default {
     story: 'Default',
     width: 360,
     parts: [
-      { name: 'Buton', selector: '.tg-icon-button', text: 'İkon görünür, adı okunur. Fareyle üstünde durunca adı balonda çıkar.' },
+      { name: 'Buton', selector: '.ds-icon-button', text: 'İkon görünür, adı okunur. Fareyle üstünde durunca adı balonda çıkar.' },
       { name: 'Seçili buton', selector: '[aria-pressed="true"]', text: 'Açılıp kapanan iş açıkken.' },
-      { name: 'Ayraç', selector: '.tg-toolbar__separator', text: 'Birlikte kullanılan işleri ayırır.' },
+      { name: 'Ayraç', selector: '.ds-toolbar__separator', text: 'Birlikte kullanılan işleri ayırır.' },
       { name: 'More', selector: '[aria-haspopup="menu"]', text: 'Sığmayan işler burada, adlarıyla durur.' },
     ],
   },

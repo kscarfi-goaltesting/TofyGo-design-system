@@ -1,4 +1,4 @@
 const { getDefaultConfig } = require('expo/metro-config');
-const { withTofyMotion } = require('@tofygo/motion/metro');
+const { withCharacterMotion } = require('@ds/motion/metro');
 
-module.exports = withTofyMotion(getDefaultConfig(__dirname));
+module.exports = withCharacterMotion(getDefaultConfig(__dirname));

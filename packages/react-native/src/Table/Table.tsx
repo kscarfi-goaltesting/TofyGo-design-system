@@ -1,13 +1,13 @@
 import { useRef, type ReactNode } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View, type TextStyle } from 'react-native';
-import { TableTexts, useMessages, useTable, type TableColumn, type TableProps as CoreTableProps, type TableSize } from '@tofygo/core';
-import { ArrowDownIcon, ArrowUpIcon, SortIcon } from '@tofygo/icons';
+import { TableTexts, useMessages, useTable, type TableColumn, type TableProps as CoreTableProps, type TableSize } from '@ds/core';
+import { ArrowDownIcon, ArrowUpIcon, SortIcon } from '@ds/icons';
 import { Checkbox } from '../Checkbox/Checkbox.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Select } from '../Select/Select.tsx';
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounce, useLiveRegion } from '../internal/announce.ts';
 import { ChoiceBox } from '../internal/choice.tsx';
 import { RowContext, useContainer } from '../internal/container.tsx';

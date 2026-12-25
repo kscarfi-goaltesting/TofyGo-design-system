@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NumberInput, SegmentedControl, Select, Switch, TextField } from '@tofygo/react';
+import { NumberInput, SegmentedControl, Select, Switch, TextField } from '@ds/react';
 import { CodeText, CopyButton } from './code.tsx';
 import { defaultOf, type PropApi, type TypeApi } from './data.ts';
 import { toJsx } from './jsx.ts';

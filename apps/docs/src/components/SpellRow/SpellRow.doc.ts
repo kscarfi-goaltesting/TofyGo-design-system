@@ -11,11 +11,11 @@ export default {
   anatomy: {
     story: 'WithTime',
     parts: [
-      { name: 'Süre', selector: '.tg-spell-row__time', text: 'İsteğe bağlı. İleri sayar.' },
-      { name: 'Dinle butonu', selector: '.tg-audio-button', text: 'Adı kelimeyi söylemez.' },
-      { name: 'Kelime', selector: '.tg-spell-row__word', text: 'Her harf için bir yer. Sıradaki yerin çerçevesi vardır.' },
-      { name: 'Tepsi', selector: '.tg-spell-row__tray', text: 'Karışık harfler. Giden harfin yuvası kalır.' },
-      { name: 'Cümle', selector: '.tg-spell-row__message', text: 'Sonucu söyler. Yeri baştan ayrılmıştır.' },
+      { name: 'Süre', selector: '.ds-spell-row__time', text: 'İsteğe bağlı. İleri sayar.' },
+      { name: 'Dinle butonu', selector: '.ds-audio-button', text: 'Adı kelimeyi söylemez.' },
+      { name: 'Kelime', selector: '.ds-spell-row__word', text: 'Her harf için bir yer. Sıradaki yerin çerçevesi vardır.' },
+      { name: 'Tepsi', selector: '.ds-spell-row__tray', text: 'Karışık harfler. Giden harfin yuvası kalır.' },
+      { name: 'Cümle', selector: '.ds-spell-row__message', text: 'Sonucu söyler. Yeri baştan ayrılmıştır.' },
     ],
   },
   rules: [

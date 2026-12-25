@@ -2,13 +2,13 @@ import { use, useState } from 'react';
 import { StyleSheet, Text as RNText, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import { PassportPageTexts, stampBox, stampOutline, stampSpot, StampTexts, stampTurn, useCityName, useMessages, type PassportPageProps as CorePassportPageProps } from '@tofygo/core';
-import type { TypeStyle } from '@tofygo/tokens/native';
+import { PassportPageTexts, stampBox, stampOutline, stampSpot, StampTexts, stampTurn, useCityName, useMessages, type PassportPageProps as CorePassportPageProps } from '@ds/core';
+import type { TypeStyle } from '@ds/tokens/native';
 import { Heading } from '../Heading/Heading.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { Text } from '../Text/Text.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useAtLeast, useUpTo } from '../internal/container.tsx';
 import { useMoment } from '../internal/moment.ts';
 import { animate, fade, type Keyframes } from '../internal/motion.ts';
@@ -28,7 +28,7 @@ export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'lg
   const token = t.passportPage;
   const upTo = useUpTo(token.maxWidth);
   // Kâğıt ekranın içindeki sayfa kart değildir, iç boşluğu yoktur.
-  const padding = use(SurfaceContext) === 'paper' ? 0 : t.surface.padding.lg;
+  const padding = use(SurfaceContext) === 'record' ? 0 : t.surface.padding.lg;
   const count = stamps.filter(({ stamped }) => stamped).length;
 
   // Damga basınca sayfa da onunla iner ve döner. Damga inene kadar sayfa yerindedir.
@@ -37,7 +37,7 @@ export function PassportPage({ title, stamps, newStamp, onPressStamp, size = 'lg
   const { playing } = useMoment(lands ? newStamp : null, stampRing.delay + stampRing.duration);
   return (
     <Animated.View ref={ref as never} testID={testID} role="region" aria-label={title} style={[upTo, playing && animate([sink(t), stampRing]), style]}>
-      <Surface tone="paper" padding="lg" rounded>
+      <Surface tone="record" padding="lg" rounded>
         {/* Sayfanın adı solda, damga sayısı sağda. Sığmazsa sayı alta iner. */}
         <View style={[styles.head, { gap: token.headGap }]}>
           <Heading level={2}>{title}</Heading>

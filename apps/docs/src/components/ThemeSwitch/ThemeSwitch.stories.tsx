@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { switcherSizes, type ThemeChoice } from '@tofygo/core';
-import { Stack, ThemeSwitch, type ThemeSwitchProps } from '@tofygo/ui';
+import { switcherSizes, type ThemeChoice } from '@ds/core';
+import { Stack, ThemeSwitch, type ThemeSwitchProps } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 function Live(props: Omit<ThemeSwitchProps, 'value' | 'onChange'>) {

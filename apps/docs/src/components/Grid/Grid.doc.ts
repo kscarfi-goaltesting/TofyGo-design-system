@@ -8,7 +8,7 @@ export default {
     { text: 'Satırlarda karşılaştırılacak sayı varsa', use: 'Table' },
     { text: 'Yalnızca birkaç kelime yan yana duracaksa', use: 'Stack' },
   ],
-  anatomy: { story: 'Default', parts: [{ name: 'Izgara', selector: '.tg-grid', text: 'Sütun sayısını kendi genişliğinden bulur. Aynı satırdaki kartlar eşit yüksektir.' }] },
+  anatomy: { story: 'Default', parts: [{ name: 'Izgara', selector: '.ds-grid', text: 'Sütun sayısını kendi genişliğinden bulur. Aynı satırdaki kartlar eşit yüksektir.' }] },
   rules: [
     { id: 'same-shape', do: 'Bütün parçalar aynı türden.', dont: 'Kart, buton ve yazı aynı ızgarada.', why: 'Izgara "bunlar birbirinin eşi" der. Farklı parça sırayı bozar ve aranırken atlanır.' },
     { id: 'breathing', do: 'Parça, içindekini rahat gösteriyor.', dont: 'Kartlar sıkışmış, kelime ikiye bölünmüş.', why: 'Bir sütun fazlası her kartı okunmaz yapar. Önce kelime sığmalı, sonra sütun sayısı.' },

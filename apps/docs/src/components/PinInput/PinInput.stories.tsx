@@ -1,5 +1,5 @@
-import { pinInputSizes } from '@tofygo/core';
-import { Grid, PinInput } from '@tofygo/ui';
+import { pinInputSizes } from '@ds/core';
+import { Grid, PinInput } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {

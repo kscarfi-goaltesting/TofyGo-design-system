@@ -107,7 +107,7 @@
     },
     "pressed": {
       "$type": "color",
-      "$value": "{tone.paper.paw}"
+      "$value": "{tone.record.emblem}"
     },
     "new": {
       "$type": "color",

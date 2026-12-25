@@ -1,4 +1,4 @@
-import { Button, Link, Stack, Text, TofyProvider } from '@tofygo/ui';
+import { Button, Link, Stack, Text, AppProvider } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const go = () => {};
@@ -79,11 +79,11 @@ export default {
     ),
     // Çocuk kapsamında çizilmediği için yanlış örnek yetişkin kapsamındadır.
     dont: (
-      <TofyProvider audience="adult">
+      <AppProvider audience="adult">
         <Link standalone external href="https://example.com">
           Play more games on the web
         </Link>
-      </TofyProvider>
+      </AppProvider>
     ),
   },
 } satisfies RuleExamples;

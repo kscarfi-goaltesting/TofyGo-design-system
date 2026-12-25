@@ -1,4 +1,4 @@
-import { LanguageSwitch, Select, Stack, Text } from '@tofygo/ui';
+import { LanguageSwitch, Select, Stack, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const two = [

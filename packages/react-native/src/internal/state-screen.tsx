@@ -1,13 +1,13 @@
 import type { ReactNode, Ref } from 'react';
 import { StyleSheet, View, type HostInstance, type StyleProp, type ViewStyle } from 'react-native';
-import type { SurfacePaw, SurfaceTone } from '@tofygo/core';
+import type { SurfaceEmblem, SurfaceTone } from '@ds/core';
 import { Surface } from '../Surface/Surface.tsx';
-import { useTokens } from '../TofyProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { RowContext, useAtLeast } from './container.tsx';
 
 export interface StateScreenProps {
   tone: SurfaceTone;
-  paw?: SurfacePaw | undefined;
+  emblem?: SurfaceEmblem | undefined;
   /** Çizim ve cümle. */
   children: ReactNode;
   /** Alttaki tek iş. */
@@ -20,9 +20,9 @@ export interface StateScreenProps {
 }
 
 /** Tam ekran durumların ortak düzeni: tek renkli yüzey, ortada çizim ve cümle, altta tek buton. */
-export function StateScreen({ tone, paw, children, action, width, testID, style, ref }: StateScreenProps) {
+export function StateScreen({ tone, emblem, children, action, width, testID, style, ref }: StateScreenProps) {
   return (
-    <Surface ref={ref} testID={testID} tone={tone} paw={paw} fill style={style}>
+    <Surface ref={ref} testID={testID} tone={tone} emblem={emblem} fill style={style}>
       <Body action={action} width={width}>{children}</Body>
     </Surface>
   );

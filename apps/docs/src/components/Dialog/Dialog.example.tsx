@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { TrashIcon } from '@tofygo/icons';
-import { Button, Dialog, Stack, Text } from '@tofygo/ui';
+import { TrashIcon } from '@ds/icons';
+import { Button, Dialog, Stack, Text } from '@ds/ui';
 
 export default function Example() {
   const [open, setOpen] = useState(false);
@@ -22,7 +22,7 @@ export default function Example() {
             <Button variant="secondary" size="md" onPress={() => setOpen(false)}>
               Keep class
             </Button>
-            <Button variant="critical" size="md" icon={TrashIcon} onPress={() => setDeleted(true)}>
+            <Button variant="danger" size="md" icon={TrashIcon} onPress={() => setDeleted(true)}>
               Delete class
             </Button>
           </>

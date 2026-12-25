@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Heading, HiddenObject, Stack } from '@tofygo/ui';
+import { Button, Heading, HiddenObject, Stack } from '@ds/ui';
 
 // Yer ve boy sahnenin sol üst köşesinden, 0 ile 1 arası.
 const objects = [

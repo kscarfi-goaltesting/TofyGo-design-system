@@ -27,7 +27,7 @@ describe('LearningImage', () => {
         <LearningImage source="slow.webp" alt="A train" />
       </div>,
     );
-    expect(container.querySelector('.tg-image')!.getBoundingClientRect().height).toBe(240);
+    expect(container.querySelector('.ds-image')!.getBoundingClientRect().height).toBe(240);
   });
 
   it('görsel yoksa yerinde anlatımı yazar', async () => {

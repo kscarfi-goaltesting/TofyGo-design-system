@@ -1,4 +1,4 @@
-import { DatePicker, SegmentedControl, TextField } from '@tofygo/ui';
+import { DatePicker, SegmentedControl, TextField } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 export default {

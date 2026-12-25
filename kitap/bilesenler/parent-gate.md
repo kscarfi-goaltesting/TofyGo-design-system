@@ -1,7 +1,7 @@
 ---
 description: "Yetişkine ait bir yere girmeden önce kısa bir çarpma sorusu soran pencere."
 icon: hourglass-half
-tone: paper
+tone: record
 keywords:
   - "ParentGate"
   - "ebeveyn kapısı yetişkin onayı"

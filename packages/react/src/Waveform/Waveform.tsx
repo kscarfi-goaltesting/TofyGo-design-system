@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties } from 'react';
-import { waveformShapes, type WaveformProps as CoreWaveformProps } from '@tofygo/core';
+import { waveformShapes, type WaveformProps as CoreWaveformProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import { useLevel } from '../internal/level.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
@@ -21,7 +21,7 @@ export function Waveform({ state = 'idle', level = 0, progress, size = 'md', ton
     <span
       ref={useMergedRef(element, ref)}
       id={id}
-      className={cx('tg-waveform', className)}
+      className={cx('ds-waveform', className)}
       data-size={size}
       data-tone={tone}
       data-state={state}
@@ -33,11 +33,11 @@ export function Waveform({ state = 'idle', level = 0, progress, size = 'md', ton
       {bars.map((height, index) => (
         <span
           key={index}
-          className="tg-waveform__bar"
+          className="ds-waveform__bar"
           data-empty={(progress !== undefined && (index + 0.5) / bars.length > progress) || undefined}
           style={{ '--_share': height, '--_gain': 2 - height, '--_index': index } as CSSProperties}
         >
-          <span className="tg-waveform__body" />
+          <span className="ds-waveform__body" />
         </span>
       ))}
     </span>

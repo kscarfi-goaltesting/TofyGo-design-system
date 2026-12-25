@@ -1,6 +1,6 @@
-import { controlSizes } from '@tofygo/core';
-import { BookIcon, ListeningIcon, SpeakingIcon } from '@tofygo/icons';
-import { Card, SegmentedControl, Stack } from '@tofygo/ui';
+import { controlSizes } from '@ds/core';
+import { BookIcon, ListeningIcon, SpeakingIcon } from '@ds/icons';
+import { Card, SegmentedControl, Stack } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 

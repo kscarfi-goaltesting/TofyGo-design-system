@@ -1,7 +1,7 @@
 ---
 description: "Bileşenlerin bir araya gelmiş hâli. Kopyalayın, kendi verinizi koyun."
 icon: mobile-screen
-tone: night
+tone: finale
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 

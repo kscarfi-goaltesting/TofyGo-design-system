@@ -1,4 +1,4 @@
-import { letterTileSizes } from '@tofygo/core';
+import { letterTileSizes } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
@@ -24,7 +24,7 @@ describe('LetterTile', () => {
     const button = getByRole('button', { name: 'Letter b, in the word' });
     await expect.element(button).toHaveFocus();
     expect((button.element() as HTMLElement).offsetWidth).toBe(width);
-    expect(button.element().querySelector('.tg-letter__face')).toBeNull();
+    expect(button.element().querySelector('.ds-letter__face')).toBeNull();
     await userEvent.keyboard('{Enter}');
     expect(onPress).not.toHaveBeenCalled();
   });
@@ -66,8 +66,8 @@ describe('LetterTile', () => {
       );
       await document.fonts.ready;
       await vi.waitFor(() => {
-        for (const tile of container.querySelectorAll('.tg-letter')) {
-          const glyph = tile.querySelector('.tg-letter__face')!;
+        for (const tile of container.querySelectorAll('.ds-letter')) {
+          const glyph = tile.querySelector('.ds-letter__face')!;
           const style = getComputedStyle(glyph);
           const range = document.createRange();
           range.selectNode([...glyph.childNodes].find((node) => node.nodeType === Node.TEXT_NODE)!);
@@ -78,7 +78,7 @@ describe('LetterTile', () => {
           const ink = pen.measureText(glyph.textContent!);
           const base = line.top + (line.height + ink.fontBoundingBoxAscent - ink.fontBoundingBoxDescent) / 2;
           const right = line.left + ink.actualBoundingBoxRight;
-          const [mark, box] = [tile.querySelector('.tg-face-badge__pill')!.getBoundingClientRect(), tile.getBoundingClientRect()];
+          const [mark, box] = [tile.querySelector('.ds-face-badge__pill')!.getBoundingClientRect(), tile.getBoundingClientRect()];
           // Yuvarlak işaretin merkezinden mürekkebin sağ üst köşesine uzaklık.
           const [x, y] = [mark.left + mark.width / 2, mark.top + mark.height / 2];
           const far = Math.hypot(Math.max(0, x - right), Math.max(0, base - ink.actualBoundingBoxAscent - y));

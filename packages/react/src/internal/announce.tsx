@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { timing } from '@tofygo/core';
+import { timing } from '@ds/core';
 
 /** Boş bölge erişilebilirlik ağacına girene kadar beklenen süre. React Aria da Safari için bu kadar bekler. */
 const READY = 100;
@@ -19,7 +19,7 @@ export function Announce({ text, urgent }: { text: string; urgent?: boolean | un
     };
   }, [text]);
   return (
-    <span className="tg-hidden" role={urgent ? 'alert' : 'status'}>
+    <span className="ds-hidden" role={urgent ? 'alert' : 'status'}>
       {said}
     </span>
   );

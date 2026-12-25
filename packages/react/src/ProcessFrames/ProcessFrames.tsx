@@ -1,8 +1,8 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as PressEvent, type ReactNode } from 'react';
-import { ProcessFramesTexts, useFrameOrder, useMessages, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps } from '@tofygo/core';
-import { ArrowDownIcon, ArrowUpIcon } from '@tofygo/icons';
+import { ProcessFramesTexts, useFrameOrder, useMessages, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps } from '@ds/core';
+import { ArrowDownIcon, ArrowUpIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { useEffects } from '../TofyProvider/context.ts';
+import { useEffects } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { Picture } from '../internal/picture.tsx';
 import { withWord } from '../internal/spoken.tsx';
@@ -21,7 +21,7 @@ const nameOf = (frame: ProcessFrame) => frame.caption ?? frame.alt;
 export function ProcessFrames(props: ProcessFramesProps) {
   const { label, frames, answer, size = 'md', testID, className, id, ref } = props;
   return (
-    <div ref={ref} id={id} className={cx('tg-process-frames', className)} data-size={size} data-order={answer !== undefined || undefined} data-testid={testID} style={{ '--_across': across(frames.length) } as CSSProperties}>
+    <div ref={ref} id={id} className={cx('ds-process-frames', className)} data-size={size} data-order={answer !== undefined || undefined} data-testid={testID} style={{ '--_across': across(frames.length) } as CSSProperties}>
       {/* Kareler değişince yeni bir sorudur: sıra ve sonuç baştan başlar. */}
       {answer ? <Order key={frames.map((frame) => frame.id).sort().join('|')} {...props} /> : <Steps label={label} frames={frames} />}
     </div>
@@ -32,9 +32,9 @@ const Body = ({ frame, step }: { frame: ProcessFrame; step?: number }) => (
   <>
     <Picture source={frame.source} word={frame.word} scene={frame.scene} alt={frame.alt} ratio="4:3" corner="inner" />
     {(frame.caption ?? step) !== undefined && (
-      <span className="tg-process-frames__text">
+      <span className="ds-process-frames__text">
         {step !== undefined && (
-          <span className="tg-process-frames__number" aria-hidden="true">
+          <span className="ds-process-frames__number" aria-hidden="true">
             {step}
           </span>
         )}
@@ -48,11 +48,11 @@ const Body = ({ frame, step }: { frame: ProcessFrame; step?: number }) => (
 function Steps({ label, frames }: Pick<ProcessFramesProps, 'label' | 'frames'>) {
   const messages = useMessages(ProcessFramesTexts);
   return (
-    <ol className="tg-process-frames__list" aria-label={label}>
+    <ol className="ds-process-frames__list" aria-label={label}>
       {frames.map((frame, index) => (
-        <li key={frame.id} className="tg-process-frames__item">
-          <span className="tg-hidden">{messages.step(index + 1)}. </span>
-          <div className="tg-process-frames__card">
+        <li key={frame.id} className="ds-process-frames__item">
+          <span className="ds-hidden">{messages.step(index + 1)}. </span>
+          <div className="ds-process-frames__card">
             <Body frame={frame} step={index + 1} />
           </div>
         </li>
@@ -169,7 +169,7 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
   const judged = game.isDone || order.some((id) => game.status(id) === 'not-yet');
   return (
     <>
-      <ol ref={list} className="tg-process-frames__list" aria-label={label} data-done={game.isDone || undefined}>
+      <ol ref={list} className="ds-process-frames__list" aria-label={label} data-done={game.isDone || undefined}>
         {order.flatMap((id, index) => {
           const frame = byId(id);
           const status = game.status(id);
@@ -182,19 +182,19 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
                 if (node) items.current.set(id, node);
                 else items.current.delete(id);
               }}
-              className="tg-process-frames__item"
+              className="ds-process-frames__item"
               data-held={isHeld || undefined}
               style={isHeld ? { insetInlineStart: held.left, insetBlockStart: held.top, inlineSize: held.width, blockSize: held.height } : undefined}
             >
-              <span className="tg-hidden">
+              <span className="ds-hidden">
                 {messages.place(index + 1, order.length)}. {status && `${messages[status]}. `}
               </span>
-              <div className="tg-process-frames__card" data-status={status ?? undefined} data-lit={status ? true : undefined} style={{ '--_turn': index } as CSSProperties}>
-                <span className="tg-state" data-visible={status || isHeld ? true : undefined} />
-                <span className="tg-process-frames__grip" onPointerDown={status === 'correct' ? undefined : grab(id)}>
+              <div className="ds-process-frames__card" data-status={status ?? undefined} data-lit={status ? true : undefined} style={{ '--_turn': index } as CSSProperties}>
+                <span className="ds-state" data-visible={status || isHeld ? true : undefined} />
+                <span className="ds-process-frames__grip" onPointerDown={status === 'correct' ? undefined : grab(id)}>
                   <Body frame={frame} />
                 </span>
-                <span className="tg-process-frames__moves">
+                <span className="ds-process-frames__moves">
                   {status !== 'correct' &&
                     ([-1, 1] as const).map((by) => (
                       <IconButton
@@ -212,10 +212,10 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
               </div>
             </li>
           );
-          return isHeld ? [<li key="slot" className="tg-process-frames__slot" style={{ minBlockSize: held.height }} aria-hidden="true" />, card] : [card];
+          return isHeld ? [<li key="slot" className="ds-process-frames__slot" style={{ minBlockSize: held.height }} aria-hidden="true" />, card] : [card];
         })}
       </ol>
-      <span className="tg-hidden" role="status">
+      <span className="ds-hidden" role="status">
         {judged ? messages.result(right, order.length) : note}
       </span>
     </>

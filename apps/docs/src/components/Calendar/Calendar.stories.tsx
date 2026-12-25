@@ -1,5 +1,5 @@
-import { calendarSizes, type DayString } from '@tofygo/core';
-import { Calendar, Card, Grid, Stack, Text } from '@tofygo/ui';
+import { calendarSizes, type DayString } from '@ds/core';
+import { Calendar, Card, Grid, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const isWeekend = (day: DayString) => [0, 6].includes(new Date(`${day}T00:00:00Z`).getUTCDay());

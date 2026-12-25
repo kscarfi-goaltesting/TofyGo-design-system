@@ -1,7 +1,7 @@
 import { use, useMemo, type ReactNode } from 'react';
-import type { Tokens } from '@tofygo/tokens/native';
-import { resolveTokens, TofyContext, TokensContext, useReducedMotion, useTofy, useTokens } from '../TofyProvider/context.ts';
-import { useDevice } from '../TofyProvider/device.ts';
+import type { Tokens } from '@ds/tokens/native';
+import { resolveTokens, AppContext, TokensContext, useReducedMotion, useApp, useTokens } from '../AppProvider/context.ts';
+import { useDevice } from '../AppProvider/device.ts';
 import { InkContext } from './ink.ts';
 
 /**
@@ -10,7 +10,7 @@ import { InkContext } from './ink.ts';
  * (`PressBox`) sağlayıcının dışında durur, halkası çevrenin rengini alır.
  */
 export function useLitTokens(on: boolean): Tokens {
-  const outer = useTofy();
+  const outer = useApp();
   const tokens = useTokens();
   const device = useDevice();
   const still = useReducedMotion();
@@ -25,15 +25,15 @@ export interface LitProps {
 
 /** Ağacın biçimi `on` değişince de aynı kalır: içindekiler yeniden kurulmaz. */
 export function Lit({ on, children }: LitProps) {
-  const outer = useTofy();
+  const outer = useApp();
   const ink = use(InkContext);
   const tokens = useLitTokens(on);
   const inner = useMemo(() => (on ? { ...outer, theme: 'light' as const } : outer), [outer, on]);
   return (
-    <TofyContext value={inner}>
+    <AppContext value={inner}>
       <TokensContext value={tokens}>
         <InkContext value={on ? tokens.text.default : ink}>{typeof children === 'function' ? children(tokens) : children}</InkContext>
       </TokensContext>
-    </TofyContext>
+    </AppContext>
   );
 }

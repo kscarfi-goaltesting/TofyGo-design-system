@@ -1,0 +1,23 @@
+{
+  "$description": "Hazır metinlerden ayrılan cümleler. Yazılmayan her cümle ortak metinden gelir. Karakterin duruş cümleleri character.json içindedir.",
+  "Link": {
+    "external": "TofyGo dışında açılır"
+  },
+  "VisitedDays": {
+    "visited": "{day}, pati izi",
+    "todayVisited": "{day}, bugün, pati izi"
+  },
+  "CharacterStage": {
+    "greet": "Tofy’ye selam ver"
+  },
+  "SpeechBubble": {
+    "says": "Tofy diyor ki:"
+  },
+  "LoadingState": {
+    "title": "Valiz hazırlanıyor…",
+    "long": "Hâlâ hazırlanıyor. Bekleyebilir ya da geri dönebilirsin."
+  },
+  "DayDone": {
+    "action": "Hoşça kal, Tofy"
+  }
+}

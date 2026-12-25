@@ -1,6 +1,6 @@
-import { Grid, MemoryTile, Stack } from '@tofygo/ui';
-import type { MemoryCardStatus } from '@tofygo/core';
-import type { WordName } from '@tofygo/ui';
+import { Grid, MemoryTile, Stack } from '@ds/ui';
+import type { MemoryCardStatus } from '@ds/core';
+import type { WordName } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const tile = (index: number, status: MemoryCardStatus, text: string, word?: WordName) => <MemoryTile key={index} text={text} word={word} position={`Card ${index} of 4`} status={status} onPress={() => {}} />;

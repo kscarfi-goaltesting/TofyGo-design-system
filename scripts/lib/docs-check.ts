@@ -1,6 +1,6 @@
 // Belge verisini denetler: 11 bölüm dolu mu, dil kurallarına uyuyor mu, adı geçen token ve bileşen var mı?
 import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs';
-import { brandSpelling, childWords, countWords, longDash, sentences, wordLimits } from '@tofygo/lint/words';
+import { brandSpelling, childWords, countWords, longDash, sentences, wordLimits } from '@ds/lint/words';
 import type { ComponentDoc, ScreenDoc } from '../../apps/docs/src/doc.ts';
 import { shared, sizeTable, unmeasured, type Token } from '../../apps/docs/src/doc/sizes.ts';
 import { stateRows } from '../../apps/docs/src/doc/states.ts';
@@ -12,13 +12,13 @@ function language(prose: string[]): string[] {
   return prose.flatMap((text) => [
     ...sentences(text).filter((sentence) => countWords(sentence) > wordLimits.adult).map((sentence) => `cümle ${countWords(sentence)} kelime, en çok ${wordLimits.adult}: "${sentence.slice(0, 80)}…"`),
     ...(longDash.test(text) ? [`uzun çizgi kullanma: "${text.slice(0, 60)}…"`] : []),
-    ...(brandSpelling.test(text) ? [`marka adı yanlış: "${text.slice(0, 60)}…"`] : []),
+    ...(brandSpelling?.test(text) ? [`marka adı yanlış: "${text.slice(0, 60)}…"`] : []),
   ]);
 }
 
 /** Kopyalanacak kod iki platformda da çalışır: HTML öğesi ve kitaplık dışı içe aktarma yoktur. */
 function portable(text: string): string[] {
-  const allowed = /^(?:@tofygo\/(?:ui|icons|art)(?:\/|$)|react$|\.)/;
+  const allowed = /^(?:@ds\/(?:ui|icons|art)(?:\/|$)|react$|\.)/;
   return [
     ...[...text.matchAll(/(?<![\w)\]])<([a-z]\w*)[\s/>]/g)].map(([, tag]) => `HTML öğesi: <${tag}>`),
     ...[...text.matchAll(/^import .* from '([^']+)';/gm)].filter(([, from]) => !allowed.test(from!)).map(([, from]) => `içe aktarma: ${from}`),
@@ -68,7 +68,7 @@ function webSource(name: string): string {
   const code = [...seen.values()].join('\n');
   // Stiller içe aktarılmaz, `styles.css` ile gelir: sınıfı kullanılan dosya bileşenindir.
   const styles = globSync('packages/react/src/*/*.css', { cwd: root }).map((file) => readFileSync(root + file, 'utf8'));
-  const shared = styles.filter((css) => [...css.matchAll(/^\.(tg-[\w-]+)/gm)].some(([, name]) => new RegExp(`\\b${name}\\b(?!-)`).test(code)));
+  const shared = styles.filter((css) => [...css.matchAll(/^\.(ds-[\w-]+)/gm)].some(([, name]) => new RegExp(`\\b${name}\\b(?!-)`).test(code)));
   return [code, ...shared].join('\n');
 }
 
@@ -85,14 +85,14 @@ export function checkViews(targets: Component[], tokens: Token[]): string[] {
     if (!c.web) continue;
     const source = webSource(c.name);
     for (const token of Object.values(shared[c.name] ?? {}).flatMap((entry) => (typeof entry === 'string' ? [entry] : Object.values(entry)))) {
-      const variable = `--tg-${token.replaceAll('.', '-').replace(/-?\*.*$/, '')}`;
+      const variable = `--ds-${token.replaceAll('.', '-').replace(/-?\*.*$/, '')}`;
       if (!source.includes(variable)) problems.push(`${c.name}: boy tablosu \`${token}\` gösteriyor ama bileşen onu okumuyor. apps/docs/src/doc/sizes.ts`);
     }
     const own = readFileSync(`${root}packages/react/src/${c.name}/${c.name}.tsx`, 'utf8');
     const row = stateRows[c.name];
     // Fieldset alanları toplar, kendisi yazılmaz.
-    if (!row && (/\btg-press\b/.test(own) || /\b(?:FieldBox|useField)\b.*internal\/field\.tsx/.test(own) && c.name !== 'Fieldset')) problems.push(`${c.name}: basılıyor ya da yazılıyor ama hâl sırası yok. apps/docs/src/doc/states.ts`);
-    for (const [, name] of (row?.target ?? '').matchAll(/\.(tg-[\w-]+)/g)) if (!source.includes(name!)) problems.push(`${c.name}: hâl sırası olmayan bir parçayı arıyor: .${name}. apps/docs/src/doc/states.ts`);
+    if (!row && (/\bds-press\b/.test(own) || /\b(?:FieldBox|useField)\b.*internal\/field\.tsx/.test(own) && c.name !== 'Fieldset')) problems.push(`${c.name}: basılıyor ya da yazılıyor ama hâl sırası yok. apps/docs/src/doc/states.ts`);
+    for (const [, name] of (row?.target ?? '').matchAll(/\.(ds-[\w-]+)/g)) if (!source.includes(name!)) problems.push(`${c.name}: hâl sırası olmayan bir parçayı arıyor: .${name}. apps/docs/src/doc/states.ts`);
   }
   return problems;
 }
@@ -100,7 +100,7 @@ export function checkViews(targets: Component[], tokens: Token[]): string[] {
 export async function checkDocs(targets: Component[]): Promise<string[]> {
   const meta = JSON.parse(readFileSync(`${root}packages/tokens/dist/meta.json`, 'utf8')) as Token[];
   const tokens = new Set(meta.map((token) => token.id));
-  const names = new Set(components.map((c) => c.name).concat('TofyProvider'));
+  const names = new Set(components.map((c) => c.name).concat('AppProvider'));
   const problems: string[] = checkViews(targets, meta);
   for (const c of targets) {
     const base = `${root}apps/docs/src/components/${c.name}/${c.name}`;

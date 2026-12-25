@@ -1,4 +1,4 @@
-import type { Messages } from '@tofygo/core';
+import type { Messages } from '@ds/core';
 
 /**
  * VoiceOver ve TalkBack elle denetim listesi. Storybook'un ve kitabın sayfası aynı satırları buradan okur.

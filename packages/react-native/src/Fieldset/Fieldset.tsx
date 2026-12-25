@@ -1,6 +1,6 @@
 import { View } from 'react-native';
-import type { FieldsetProps as CoreFieldsetProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { FieldsetProps as CoreFieldsetProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { DisabledContext, useDisabled } from '../internal/disabled.ts';
 import { FieldShell } from '../internal/field.tsx';
 import type { NativeProps } from '../internal/native-props.ts';

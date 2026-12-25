@@ -1,5 +1,5 @@
-import { AlertIcon } from '@tofygo/icons';
-import { Card, ChildRow, List } from '@tofygo/ui';
+import { AlertIcon } from '@ds/icons';
+import { Card, ChildRow, List } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const nothing = () => {};
@@ -43,7 +43,7 @@ export default {
     ),
     dont: (
       <Card>
-        <ChildRow name="Ada" activity="Listening in Tokyo, today" avatar={{ item: AlertIcon, ink: 'street-light' }} onPress={nothing} />
+        <ChildRow name="Ada" activity="Listening in Tokyo, today" avatar={{ item: AlertIcon, color: 4 }} onPress={nothing} />
       </Card>
     ),
   },

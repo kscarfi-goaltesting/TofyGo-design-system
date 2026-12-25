@@ -9,7 +9,7 @@
       },
       "$description": "İki buton birbirine yakın kalır, el uzağa gitmez. Yazıyla birlikte büyür",
       "$extensions": {
-        "com.tofygo.with-text": true
+        "ds.with-text": true
       }
     },
     "gap": {

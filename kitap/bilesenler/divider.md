@@ -1,7 +1,7 @@
 ---
 description: "Aynı kutudaki iki grubu ince bir çizgiyle ayırır."
 icon: align-left
-tone: paper
+tone: record
 keywords:
   - "Divider"
   - "ayırıcı çizgi"

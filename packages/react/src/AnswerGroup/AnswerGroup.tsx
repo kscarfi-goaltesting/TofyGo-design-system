@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { AnswerGroupTexts, useAnswerFlow, useMessages, type AnswerGroupProps as CoreAnswerGroupProps } from '@tofygo/core';
+import { AnswerGroupTexts, useAnswerFlow, useMessages, type AnswerGroupProps as CoreAnswerGroupProps } from '@ds/core';
 import { AnswerOption } from '../AnswerOption/AnswerOption.tsx';
 import { cx } from '../internal/cx.ts';
 import { useInterrupt } from '../internal/interrupt.ts';
@@ -24,7 +24,7 @@ export function AnswerGroup({ label, lang = 'en', options, flow: shared, onChoos
     <div
       ref={ref}
       id={id}
-      className={cx('tg-answer-group', className)}
+      className={cx('ds-answer-group', className)}
       role="radiogroup"
       lang={lang}
       aria-label={label}

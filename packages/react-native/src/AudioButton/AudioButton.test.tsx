@@ -1,5 +1,5 @@
 import { act, userEvent } from '@testing-library/react-native';
-import { audioButtonSizes, soundGate, type AudioAdapterEvent, type CreateAudio } from '@tofygo/core';
+import { audioButtonSizes, soundGate, type AudioAdapterEvent, type CreateAudio } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { AudioButton } from './AudioButton.tsx';

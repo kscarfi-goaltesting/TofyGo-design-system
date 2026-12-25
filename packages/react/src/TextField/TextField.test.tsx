@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { userEvent } from 'vitest/browser';
-import { controlSizes } from '@tofygo/core';
+import { controlSizes } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { TextField } from './TextField.tsx';
@@ -9,17 +9,17 @@ describe('TextField', () => {
   it('alan dolunca neden yazılmadığını söyler, sınır yoksa bölge de yoktur', async () => {
     const { container, getByLabelText } = await render(
       <>
-        <TextField label="Class" maxLength={4} defaultValue="To" />
+        <TextField label="Class" maxLength={4} defaultValue="Ow" />
         <TextField label="School" />
       </>,
     );
     const [status, ...rest] = container.querySelectorAll('[role="status"]');
     expect(rest).toEqual([]);
     await userEvent.click(getByLabelText('Class'));
-    await userEvent.keyboard('{End}f');
+    await userEvent.keyboard('{End}l');
     expect(status!.textContent).toBe('');
-    await userEvent.keyboard('y');
-    await expect.element(getByLabelText('Class')).toHaveValue('Tofy');
+    await userEvent.keyboard('s');
+    await expect.element(getByLabelText('Class')).toHaveValue('Owls');
     expect(status!.textContent).toBe('The field is full.');
   });
 
@@ -38,7 +38,7 @@ describe('TextField', () => {
         <TextField label="Three" message="Read it once more." status="not-yet" />
       </>,
     );
-    expect([...container.querySelectorAll('.tg-field__message')].map((message) => message.querySelectorAll('svg').length)).toEqual([0, 0, 1]);
+    expect([...container.querySelectorAll('.ds-field__message')].map((message) => message.querySelectorAll('svg').length)).toEqual([0, 0, 1]);
   });
 
   it('çocuğa "geçersiz" denmez', async () => {
@@ -62,7 +62,7 @@ describe('TextField', () => {
 
   it('butonla aynı yüksekliktedir', async () => {
     const { container } = await render(controlSizes.map((size) => <TextField key={size} size={size} label={size} />));
-    const heights = [...container.querySelectorAll('.tg-field__box')].map((box) => box.getBoundingClientRect().height);
+    const heights = [...container.querySelectorAll('.ds-field__box')].map((box) => box.getBoundingClientRect().height);
     expect(heights).toEqual([32, 40, 48, 56, 64]);
   });
 
@@ -79,7 +79,7 @@ describe('TextField', () => {
     await expectNoAxeProblems(container);
   });
 
-  it('alandan çıkınca haber verir; gelen uyarı basılan butonu parmağın altından kaçırmaz', async () => {
+  it('alandan çıkınca haber verir; gelen uyarı basılan butonu yerinden kaydırmaz', async () => {
     const onSave = vi.fn();
     function Form() {
       const [note, setNote] = useState('');
@@ -103,7 +103,7 @@ describe('TextField', () => {
         <TextField label="Goal" suffix="words" defaultValue="a very long value" />
       </div>,
     );
-    const suffix = container.querySelector('.tg-field__suffix')!;
+    const suffix = container.querySelector('.ds-field__suffix')!;
     expect(suffix.getBoundingClientRect().height).toBeLessThan(2 * parseFloat(getComputedStyle(suffix).fontSize));
   });
 });

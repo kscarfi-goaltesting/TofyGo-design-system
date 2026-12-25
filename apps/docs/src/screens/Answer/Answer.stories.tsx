@@ -1,4 +1,4 @@
-import { TofyProvider } from '@tofygo/ui';
+import { AppProvider } from '@ds/ui';
 import { silentAudio } from '../../media/demo-sound.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 import { Answer } from './Answer.tsx';
@@ -26,9 +26,9 @@ const meta = {
   parameters: { bleed: true, screen: 'Answer' },
   decorators: [
     (Story) => (
-      <TofyProvider createAudio={talk}>
+      <AppProvider createAudio={talk}>
         <Story />
-      </TofyProvider>
+      </AppProvider>
     ),
   ],
 } satisfies Meta<typeof Answer>;

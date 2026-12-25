@@ -1,5 +1,5 @@
 {
-  "$description": "Tam ekran durumların ortak düzeni: LoadingPaws, OfflineState ve DayDone. Çizim ve cümle ortada, buton altta",
+  "$description": "Tam ekran durumların ortak düzeni: LoadingState, OfflineState ve DayDone. Çizim ve cümle ortada, buton altta",
   "state-screen": {
     "min-height": {
       "$type": "dimension",

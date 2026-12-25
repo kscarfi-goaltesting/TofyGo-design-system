@@ -1,7 +1,7 @@
 ---
 description: "Ekranın iskeleti: başlık, metin, kutu, yüzey ve boşluk."
 icon: align-left
-tone: paper
+tone: record
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 
@@ -28,7 +28,7 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [Icon](icon.md) | Dokununca bir iş yapacaksa | [IconButton](icon-button.md) |
 | [Icon](icon.md) | Yeni bir şey olduğunu haber verecekse | [Indicator](indicator.md) |
 | [Icon](icon.md) | Öğretilen bir nesneyi gösterecekse | [WordCard](word-card.md) |
-| [Icon](icon.md) | Tofy gösterilecekse | [TofyStage](tofy-stage.md) |
+| [Icon](icon.md) | Tofy gösterilecekse | [CharacterStage](character-stage.md) |
 | [Stack](stack.md) | Aynı genişlikte kutular satırlara bölünecekse | [Grid](grid.md) |
 | [Stack](stack.md) | Liste ile ayrıntısı yan yana duracaksa | [SplitView](split-view.md) |
 | [Stack](stack.md) | Ekranın altındaki ana iş dizilecekse | [ActionBar](action-bar.md) |
@@ -41,11 +41,11 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [Divider](divider.md) | Yeni bir bölüm başlıyorsa | [Heading](heading.md) |
 | [Image](image.md) | Görsel sorunun kendisiyse | [LearningImage](learning-image.md) |
 | [Image](image.md) | Yan yana dört adım anlatılacaksa | [ProcessFrames](process-frames.md) |
-| [Image](image.md) | Tofy gösterilecekse | [TofyStage](tofy-stage.md) |
+| [Image](image.md) | Tofy gösterilecekse | [CharacterStage](character-stage.md) |
 | [Image](image.md) | Küçük bir işaretse | [Icon](icon.md) |
 | [Avatar](avatar.md) | Birden çok kişi yan yana duracaksa | [AvatarGroup](avatar-group.md) |
 | [Avatar](avatar.md) | Kazanılan bir damga gösterilecekse | [Stamp](stamp.md) |
-| [Avatar](avatar.md) | Tofy gösterilecekse | [TofyStage](tofy-stage.md) |
+| [Avatar](avatar.md) | Tofy gösterilecekse | [CharacterStage](character-stage.md) |
 | [AvatarGroup](avatar-group.md) | Her kişiye ayrı ayrı dokunulacaksa | [ChildRow](child-row.md) |
 | [AvatarGroup](avatar-group.md) | Tek kişi varsa | [Avatar](avatar.md) |
 | [AvatarGroup](avatar-group.md) | Yalnızca kaç kişi olduğu önemliyse: "24 children" yaz | [Text](text.md) |
@@ -77,7 +77,7 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [Surface](surface.md) | Bir uyarı verilecekse | [Alert](alert.md) |
 | [Surface](surface.md) | Görev ya da şehir bittiyse | [Celebration](celebration.md) |
 | [Logo](logo.md) | Çocuk zaten uygulamanın içindeyse: her ekranda logo durmaz | [PageHeader](page-header.md) |
-| [Logo](logo.md) | Tofy bir şey anlatacaksa | [TofyStage](tofy-stage.md) |
+| [Logo](logo.md) | Tofy bir şey anlatacaksa | [CharacterStage](character-stage.md) |
 | [Logo](logo.md) | Yalnızca bir süs gerekiyorsa: dev pati izi | [Surface](surface.md) |
 
 ## Kim için, nerede

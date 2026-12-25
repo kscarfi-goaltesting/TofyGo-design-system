@@ -1,7 +1,7 @@
 ---
 description: "Alt alta duran satırlardan biri: adı var, dokununca tek bir iş yapar."
 icon: table
-tone: sun
+tone: notice
 keywords:
   - "ListItem"
   - "liste satırı liste öğesi"
@@ -493,7 +493,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.ink` `icon.primary` `icon.soft` `line-width.divider` `line-width.selected` `radius.full` `size.touch` `text.soft`
+Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.primary` `icon.reward` `icon.soft` `line-width.divider` `line-width.selected` `radius.full` `size.touch` `text.soft`
 
 ## Yakın bileşenler
 

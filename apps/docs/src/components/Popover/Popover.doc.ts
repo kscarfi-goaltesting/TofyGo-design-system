@@ -12,9 +12,9 @@ export default {
   anatomy: {
     story: 'Overview',
     parts: [
-      { name: 'Başlık', selector: '.tg-overlay__title', text: 'Panelin adı. Ekran okuyucu paneli bununla duyurur.' },
-      { name: 'Kapatma butonu', selector: '.tg-overlay__close', text: 'Her zaman vardır. Dışarı dokunmak ve Escape de kapatır.' },
-      { name: 'İçerik', selector: '.tg-overlay__body', text: 'Bir iki cümle, bir görsel ya da kısa bir form.' },
+      { name: 'Başlık', selector: '.ds-overlay__title', text: 'Panelin adı. Ekran okuyucu paneli bununla duyurur.' },
+      { name: 'Kapatma butonu', selector: '.ds-overlay__close', text: 'Her zaman vardır. Dışarı dokunmak ve Escape de kapatır.' },
+      { name: 'İçerik', selector: '.ds-overlay__body', text: 'Bir iki cümle, bir görsel ya da kısa bir form.' },
     ],
   },
   rules: [

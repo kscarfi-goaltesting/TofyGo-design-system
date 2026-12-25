@@ -1,4 +1,4 @@
-import { letterWidth, longestWord, titleLetterWidth } from '@tofygo/core';
+import { letterWidth, longestWord, titleLetterWidth } from '@ds/core';
 import { describe, expect, it } from 'vitest';
 import { render } from '../../test/render.tsx';
 import { Heading } from '../Heading/Heading.tsx';
@@ -13,7 +13,7 @@ describe('Kelimesi bölünmeyen yazı', () => {
     ['kalın yazıda', () => <Text strong>a</Text>, letterWidth],
   ] as const)('%s hesaplanan en, tarayıcının ölçtüğünden az değildir ve en çok dörtte bir fazladır', async (_, sample, letter) => {
     const { container } = await render(sample());
-    const font = getComputedStyle(container.querySelector('.tg-heading, .tg-text')!);
+    const font = getComputedStyle(container.querySelector('.ds-heading, .ds-text')!);
     const measure = document.createElement('canvas').getContext('2d')!;
     measure.font = `${font.fontWeight} 100px ${font.fontFamily}`;
     await document.fonts.load(measure.font, words.join(''));
@@ -30,7 +30,7 @@ describe('Kelimesi bölünmeyen yazı', () => {
           <Whole>umbrella</Whole>
         </div>,
       );
-      return Number.parseFloat(getComputedStyle(container.querySelector('.tg-whole')!).fontSize);
+      return Number.parseFloat(getComputedStyle(container.querySelector('.ds-whole')!).fontSize);
     };
     expect(await at(200)).toBe(20);
     expect(await at(85)).toBeLessThan(20);
@@ -43,6 +43,6 @@ describe('Kelimesi bölünmeyen yazı', () => {
         <b>Read</b>
       </Whole>,
     );
-    expect(container.querySelector('.tg-whole')).toBeNull();
+    expect(container.querySelector('.ds-whole')).toBeNull();
   });
 });

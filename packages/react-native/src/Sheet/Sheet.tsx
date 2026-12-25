@@ -1,5 +1,5 @@
-import type { SheetProps as CoreSheetProps } from '@tofygo/core';
-import { useTokens } from '../TofyProvider/context.ts';
+import type { SheetProps as CoreSheetProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { ModalLayer } from '../internal/overlay.tsx';
 

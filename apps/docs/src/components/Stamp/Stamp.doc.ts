@@ -5,14 +5,14 @@ export default {
   when: ['Çocuk bir şehri bitirince.', 'Pasaportta, haritada ya da raporda bir şehir gösterilirken.'],
   whenNot: [
     { text: 'Damgaların tamamı gösterilecekse', use: 'PassportPage' },
-    { text: 'Şehir daha bitmediyse ve ilerleme gösterilecekse', use: 'PawProgress' },
+    { text: 'Şehir daha bitmediyse ve ilerleme gösterilecekse', use: 'SkillProgress' },
     { text: 'Şehrin büyük resmi gerekiyorsa', use: 'CityWindow' },
   ],
   anatomy: {
     story: 'Overview',
     parts: [
-      { name: 'Damga', selector: '.tg-stamp__print', text: 'Şehrin marka çizimi. Rengi hiçbir zeminde değişmez.' },
-      { name: 'Boş yer', selector: '.tg-stamp__place', text: 'Damganın biçiminde kesik çizgi ve soluk bir pati.' },
+      { name: 'Damga', selector: '.ds-stamp__print', text: 'Şehrin marka çizimi. Rengi hiçbir zeminde değişmez.' },
+      { name: 'Boş yer', selector: '.ds-stamp__place', text: 'Damganın biçiminde kesik çizgi ve soluk bir pati.' },
     ],
   },
   rules: [
@@ -50,5 +50,5 @@ export default {
     says: ['London stamp, image', 'A space for the Tokyo stamp, image', 'London is in your passport.'],
     notes: ['Yanında şehrin adı yazıyorsa `decorative` verilir, ad iki kez okunmaz.', 'Hareketi azaltan çocukta damga 150 ms içinde belirir.'],
   },
-  related: ['PassportPage', 'JourneyMap', 'PawProgress', 'Celebration'],
+  related: ['PassportPage', 'JourneyMap', 'SkillProgress', 'Celebration'],
 } satisfies ComponentDoc;

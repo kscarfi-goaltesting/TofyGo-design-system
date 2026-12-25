@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnswerGroup, Celebration, FeedbackBar, HintButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName } from '@tofygo/ui';
+import { AnswerGroup, Celebration, FeedbackBar, HintButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName } from '@ds/ui';
 
 export interface TalkQuestion {
   id: string;
@@ -49,7 +49,7 @@ export function Question({ questions, city, onClose }: QuestionProps) {
   };
 
   return (
-    <SafeAreaScreen paw="bottom-right" city={tall && !hinting ? city : undefined} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
+    <SafeAreaScreen emblem="bottom-right" city={tall && !hinting ? city : undefined} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
       <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} onClose={onClose} />
       <ScreenTransition screenKey={question.id}>
         <Stack gap="md" grow>

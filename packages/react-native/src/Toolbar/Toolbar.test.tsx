@@ -1,7 +1,7 @@
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
-import type { ToolbarItem } from '@tofygo/core';
-import { CopyIcon, PinIcon, ShareIcon, TrashIcon } from '@tofygo/icons';
+import type { ToolbarItem } from '@ds/core';
+import { CopyIcon, PinIcon, ShareIcon, TrashIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { Toolbar } from './Toolbar.tsx';
 

@@ -99,7 +99,7 @@
       },
       "$description": "Yan yana duran şıkkın en dar hâli. Kap daralınca alt satıra iner",
       "$extensions": {
-        "com.tofygo.with-text": true
+        "ds.with-text": true
       }
     }
   }

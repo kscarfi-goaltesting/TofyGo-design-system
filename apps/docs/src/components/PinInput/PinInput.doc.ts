@@ -11,9 +11,9 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Etiket', selector: '.tg-field__label', text: 'Hangi kod olduğunu söyler.' },
-      { name: 'Açıklama', selector: '.tg-field__description', text: 'Kodun nerede bulunduğunu yazar.' },
-      { name: 'Kutular', selector: '.tg-pin-input__cell', text: 'Yalnızca görünüş. Arkada tek bir gerçek alan var.' },
+      { name: 'Etiket', selector: '.ds-field__label', text: 'Hangi kod olduğunu söyler.' },
+      { name: 'Açıklama', selector: '.ds-field__description', text: 'Kodun nerede bulunduğunu yazar.' },
+      { name: 'Kutular', selector: '.ds-pin-input__cell', text: 'Yalnızca görünüş. Arkada tek bir gerçek alan var.' },
     ],
   },
   rules: [

@@ -1,5 +1,5 @@
-import type { MatchPairItem } from '@tofygo/core';
-import { MatchPair, type WordName } from '@tofygo/ui';
+import type { MatchPairItem } from '@ds/core';
+import { MatchPair, type WordName } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const pictures = (words: readonly WordName[]): MatchPairItem[] => words.map((word) => ({ id: `${word}-picture`, pairId: word, text: word, word }));
