@@ -12,7 +12,7 @@ import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel, useWrongStatus } from '../internal/field.tsx';
 import { useFormProps } from '../internal/form-props.ts';
 import { InkContext } from '../internal/ink.ts';
-import { useLate, useMoves } from '../internal/moving.tsx';
+import { hop, Opening, useLate, useMoves } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { OptionList } from '../internal/option-list.tsx';
 import { PressBox } from '../internal/press.tsx';
@@ -36,7 +36,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   const { tags, text, news, isFull, write, add, remove, back } = useTagInput({ tags: value, defaultTags: defaultValue, onChange: (next) => field.onChange?.([...next]), max });
   const fixed = disabled || readOnly;
   const late = useLate(tags);
-  const { arriving, ...stays } = useMoves('settle');
+  const { arriving, exiting } = useMoves('settle');
 
   // Eklenmeyen etiketin nedeni herkese yazar. Yeni yazmaya başlayınca kalkar.
   const wrong = useWrongStatus();
@@ -82,66 +82,69 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
     <FieldShell {...shell} style={style}>
       <FieldBox size={size} status={shell.status} disabled={disabled} readOnly={readOnly} multiline focused={input.focused} onPress={input.focus}>
         {/* Salt okunurken yazılacak yer yoktur; `ref` ve `testID` etiketlerin kabına geçer. */}
-        <View {...(readOnly && { ref: input.props.ref as never, testID })} style={[styles.row, { columnGap: token.gap, rowGap: between, paddingVertical: inset, marginStart: tags.length > 0 ? inset + line - t.field.padding[size] : 0 }]}>
-          {tags.map((tag) => (
-            <Animated.View
-              key={tag}
-              {...stays}
-              style={[
-                late(tag) && arriving,
-                styles.tag,
-                { minHeight: height, paddingVertical: token.tagPaddingBlock, paddingStart: token.tagPadding, paddingEnd: readOnly ? token.tagPadding : 0, borderRadius: Math.min(t.chip.radius, height / 2), backgroundColor: disabled ? t.chip.fill.disabled : t.chip.fill.plain },
-                // Kapalı kutunun zemini de aynıdır: etiketi kenarı ayırır.
-                disabled && { paddingStart: token.tagPadding - line, paddingEnd: token.tagPadding - line, borderWidth: line, borderColor: t.field.disabledBorder },
-              ]}
-            >
-              <InkContext value={disabled ? t.chip.text.disabled : t.chip.text.plain}>
-                <Text style={[type, styles.label, { color: disabled ? t.chip.text.disabled : t.chip.text.plain }]}>{tag}</Text>
-                {!fixed && (
-                  <PressBox
-                    ref={(node) => {
-                      if (node) buttons.current.set(tag, node);
-                      else buttons.current.delete(tag);
-                    }}
-                    onPress={() => drop(tag)}
-                    // Ses, etiket gerçekten kalkınca gelir.
-                    moment={null}
-                    pressedFill={t.chip.fill.plainPressed}
-                    radius={height / 2}
-                    touch={{ width: height, height }}
-                    aria-label={messages.remove(tag)}
-                    style={[styles.remove, { width: height, height, marginVertical: -token.tagPaddingBlock }]}
-                  >
-                    <Icon icon={CloseIcon} tone="inherit" />
-                  </PressBox>
-                )}
-              </InkContext>
-            </Animated.View>
-          ))}
-          {!readOnly && (
-            <TextInput
-              {...input.props}
-              {...fieldLabel}
-              testID={testID}
-              value={text}
-              onChangeText={write}
-              // Enter etiketi bitirir, klavye açık kalır: sıradaki hemen yazılır.
-              submitBehavior="submit"
-              onSubmitEditing={() => add()}
-              onKeyPress={({ nativeEvent }) => {
-                if (nativeEvent.key === 'Backspace' && text === '' && tags.length > 0) back();
-              }}
-              // Yarım kalan yazı da etiket olur: form gönderilince kaybolmasın.
-              onEndEditing={() => found.length === 0 && add()}
-              enterKeyHint="done"
-              autoCapitalize="none"
-              autoCorrect={false}
-              autoComplete="off"
-              placeholder={tags.length === 0 ? placeholder : undefined}
-              style={[bareInput, styles.input, resting ? { marginStart: -token.gap } : { minWidth: token.inputWidth }, { minHeight: height, fontFamily, fontSize, color: input.color }]}
-            />
-          )}
-        </View>
+        <Opening of={tags.join('\n')} style={[styles.room, { marginStart: tags.length > 0 ? inset + line - t.field.padding[size] : 0 }]}>
+          <View {...(readOnly && { ref: input.props.ref as never, testID })} style={[styles.row, { columnGap: token.gap, rowGap: between, paddingVertical: inset }]}>
+            {tags.map((tag) => (
+              <Animated.View
+                key={tag}
+                layout={hop(t)}
+                exiting={exiting}
+                style={[
+                  late(tag) && arriving,
+                  styles.tag,
+                  { minHeight: height, paddingVertical: token.tagPaddingBlock, paddingStart: token.tagPadding, paddingEnd: readOnly ? token.tagPadding : 0, borderRadius: Math.min(t.chip.radius, height / 2), backgroundColor: disabled ? t.chip.fill.disabled : t.chip.fill.plain },
+                  // Kapalı kutunun zemini de aynıdır: etiketi kenarı ayırır.
+                  disabled && { paddingStart: token.tagPadding - line, paddingEnd: token.tagPadding - line, borderWidth: line, borderColor: t.field.disabledBorder },
+                ]}
+              >
+                <InkContext value={disabled ? t.chip.text.disabled : t.chip.text.plain}>
+                  <Text style={[type, styles.label, { color: disabled ? t.chip.text.disabled : t.chip.text.plain }]}>{tag}</Text>
+                  {!fixed && (
+                    <PressBox
+                      ref={(node) => {
+                        if (node) buttons.current.set(tag, node);
+                        else buttons.current.delete(tag);
+                      }}
+                      onPress={() => drop(tag)}
+                      // Ses, etiket gerçekten kalkınca gelir.
+                      moment={null}
+                      pressedFill={t.chip.fill.plainPressed}
+                      radius={height / 2}
+                      touch={{ width: height, height }}
+                      aria-label={messages.remove(tag)}
+                      style={[styles.remove, { width: height, height, marginVertical: -token.tagPaddingBlock }]}
+                    >
+                      <Icon icon={CloseIcon} tone="inherit" />
+                    </PressBox>
+                  )}
+                </InkContext>
+              </Animated.View>
+            ))}
+            {!readOnly && (
+              <TextInput
+                {...input.props}
+                {...fieldLabel}
+                testID={testID}
+                value={text}
+                onChangeText={write}
+                // Enter etiketi bitirir, klavye açık kalır: sıradaki hemen yazılır.
+                submitBehavior="submit"
+                onSubmitEditing={() => add()}
+                onKeyPress={({ nativeEvent }) => {
+                  if (nativeEvent.key === 'Backspace' && text === '' && tags.length > 0) back();
+                }}
+                // Yarım kalan yazı da etiket olur: form gönderilince kaybolmasın.
+                onEndEditing={() => found.length === 0 && add()}
+                enterKeyHint="done"
+                autoCapitalize="none"
+                autoCorrect={false}
+                autoComplete="off"
+                placeholder={tags.length === 0 ? placeholder : undefined}
+                style={[bareInput, styles.input, resting ? { marginStart: -token.gap } : { minWidth: token.inputWidth }, { minHeight: height, fontFamily, fontSize, color: input.color }]}
+              />
+            )}
+          </View>
+        </Opening>
       </FieldBox>
       {found.length > 0 && (
         // Öneriler sayfanın içindedir: ayrı pencere açılsa klavye kapanır, yazma yarıda kalırdı.
@@ -154,7 +157,8 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
 }
 
 const styles = StyleSheet.create({
-  row: { ...restOfRow, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
+  room: restOfRow,
+  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   tag: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
   label: { flexShrink: 1 },
   remove: { alignItems: 'center', justifyContent: 'center' },

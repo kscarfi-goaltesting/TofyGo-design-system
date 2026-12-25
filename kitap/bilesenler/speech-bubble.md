@@ -5,6 +5,7 @@ tone: page
 keywords:
   - "SpeechBubble"
   - "konuşma balonu"
+  - "bubble tofy says message chat"
   - "Tofy"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SpeechBubble
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Tofy](grup-tofy.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Tofy](grup-tofy.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/speech-bubble--belge) |
+
+## Ne zaman kullanılır
+
+- Tofy çocuğa bir şey söylerken: karşılama, ipucu, sıradaki adım.
+- Ailenin ilk kurulum ekranında Tofy ile tanışırken.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/speech-bubble--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Tofy çocuğa bir şey söylerken: karşılama, ipucu, sıradaki adım.
-- Ailenin ilk kurulum ekranında Tofy ile tanışırken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Cevabın sonucu söylenecekse: [FeedbackBar](feedback-bar.md)
 - Bir haber ya da uyarı verilecekse: [Banner](banner.md)
 - Sözü Tofy söylemiyorsa: [Text](text.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -322,15 +311,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `speech-bubble.fill` | açık `#fff4e0`, koyu `#3a2462` | `surface.record` |
+| `speech-bubble.fill` | açık `#fff4e0`, koyu `#3a2462` | `surface.record` |
 | `speech-bubble.padding.md` | 16 px | `inner.lg` |
 | `speech-bubble.padding.lg` | 20 px | `inner.xl` |
 | `speech-bubble.padding-inline.md` | 20 px | `inner.xl` |
 | `speech-bubble.padding-inline.lg` | 24 px | `space.md` |
 | `speech-bubble.radius` | 20 px | `radius.control.lg` |
-| `speech-bubble.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `speech-bubble.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `speech-bubble.type.md` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `speech-bubble.type.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `speech-bubble.type.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `speech-bubble.width.md` | 280 px | `ref.size.280` |
 | `speech-bubble.width.lg` | 360 px | `ref.size.360` |
 

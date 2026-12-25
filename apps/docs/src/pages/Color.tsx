@@ -284,9 +284,9 @@ export function ColorPage() {
           title="Aynı renk, iki platform"
           head={['İş', 'Web', 'React Native']}
           rows={[
-            ['Metin', <code key="w" className="doc-code">color: var(--ds-text-default)</code>, <code key="n" className="doc-code">color: t.text.default</code>],
-            ['Kart zemini', <code key="w" className="doc-code">background: var(--ds-surface-raised)</code>, <code key="n" className="doc-code">backgroundColor: t.surface.raised</code>],
-            ['Doğru kenarı', <code key="w" className="doc-code">border-color: var(--ds-border-correct)</code>, <code key="n" className="doc-code">borderColor: t.border.correct</code>],
+            ['Metin', '`color: var(--ds-text-default)`', '`color: t.text.default`'],
+            ['Kart zemini', '`background: var(--ds-surface-raised)`', '`backgroundColor: t.surface.raised`'],
+            ['Doğru kenarı', '`border-color: var(--ds-border-correct)`', '`borderColor: t.border.correct`'],
           ]}
         />
         <p>{plainCode('Bir rengi değiştirmek için `packages/tokens/tokens` içindeki değeri değiştirin. İki platform birlikte değişir.')}</p>

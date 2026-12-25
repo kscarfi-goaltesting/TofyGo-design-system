@@ -66,12 +66,19 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
   const pressedPart = use(PressedPartContext);
   const press = () => {
     // Çubuk gelince yalnızca mikrofon değil, altındaki cümle de görünür kalır.
-    if (pressedPart) pressedPart.current = root.current;
+    if (pressedPart) pressedPart.current = { box: root.current };
     (talking ? onStop : onStart)();
   };
+  // Söz duyuldu, mikrofonun işi bitti. Çubuk onu örtüyorsa ekran kaymaz, mikrofon çekilir: çubuk onun yerini alır.
+  const heard = phase === 'heard';
+  const [gone, setGone] = useState(false);
+  if (gone && !heard) setGone(false);
+  useEffect(() => {
+    if (heard && pressedPart) pressedPart.current = { box: root.current, leave: () => setGone(true) };
+  }, [heard, pressedPart]);
   useAnnounce(sentence, useRef(false));
   return (
-    <View ref={root} collapsable={false} style={[upTo, styles.root, { gap: token.gap }, style]}>
+    <Animated.View ref={root as never} collapsable={false} aria-hidden={gone || undefined} style={[upTo, styles.root, { gap: token.gap, opacity: gone ? 0 : 1, pointerEvents: gone ? 'none' : 'auto' }, transition(t.motion.close, 'opacity'), style]}>
       <View style={[styles.stage, { width: side * full, height: side * full }]}>
         <Animated.View aria-hidden style={[styles.ring, { width: side, height: side, borderRadius: t.radius.full, backgroundColor: token.ring, opacity: listening ? 1 : t.opacity.hidden }, transition(t.motion.fade, 'opacity'), grow]} />
         <PressBox
@@ -134,7 +141,7 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
         </Button>
       )}
       {privacyNote && <Text textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" style={[token.note, styles.text, { color: t.text.soft }]}>{privacyNote}</Text>}
-    </View>
+    </Animated.View>
   );
 }
 

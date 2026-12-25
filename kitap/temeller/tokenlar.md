@@ -12,6 +12,8 @@ keywords:
 
 # Tokenlar
 
+Storybook'ta [token gezgini](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-tokenlar--belge#gezgin) değerin yolunu, [harita](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-harita--belge) onu okuyan parçaları gösterir.
+
 Token, bir tasarım kararının adıdır. “Kart iç boşluğu” bir karardır, 24 px onun bugünkü değeridir.
 
 ## Üç katman

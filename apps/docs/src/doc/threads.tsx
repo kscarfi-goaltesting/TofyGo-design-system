@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 
 /** Kabın içindeki bir kutunun yeri, kabın köşesinden. */
 export interface Spot { left: number; right: number; top: number; bottom: number; x: number; y: number }
@@ -37,6 +37,11 @@ export function Lines({ route }: { route: (spots: ReadonlyMap<string, Spot>, fra
     </svg>
   );
 }
+
+/** Bir parçayı gösteren çerçeve. `box`: parçanın kabın köşesinden yeri. */
+export const Ring = ({ box: { x, y, width, height }, dashed }: { box: { x: number; y: number; width: number; height: number }; dashed?: boolean }) => (
+  <span className="doc-ring" data-dashed={dashed || undefined} style={{ '--_left': `${x}px`, '--_top': `${y}px`, '--_right': `${x + width}px`, '--_bottom': `${y + height}px` } as CSSProperties} />
+);
 
 /** Yan yana duran iki kutunun arasındaki eğri. */
 export const curve = (a: Spot, b: Spot): string => {

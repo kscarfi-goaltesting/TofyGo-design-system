@@ -102,6 +102,12 @@ class Library {
     return this.open(file).filter((id) => id.endsWith(`#${name}`));
   }
 
+  /** Paketten dışarı verilen adın bileşeni: `useToast` → Toast. */
+  giver(name: string): string | null | undefined {
+    const [part] = this.find(join(this.src, 'index.ts'), name);
+    return part && this.owner(this.parts.get(part)!.file);
+  }
+
   /**
    * Parçanın kendi kodu ve doğrudan kurulduğu parçalar.
    * `inside`: temel parçaların içine de girilir. Bileşenin sınıfları orada geçer: TextField'ın kutusunu `internal/field` çizer.
@@ -260,7 +266,9 @@ export async function readLinks(brand?: string): Promise<Links> {
   const screens = `${root}apps/docs/src/screens`;
   for (const { name } of readdirSync(screens, { withFileTypes: true }).filter((entry) => entry.isDirectory())) {
     const stories = readFileSync(`${screens}/${name}/${name}.stories.tsx`, 'utf8');
-    const used = new Set([...readFileSync(`${screens}/${name}/${name}.tsx`, 'utf8').matchAll(/<([A-Z]\w+)\b/g)].map(([, tag]) => tag!).filter((tag) => names.has(tag)));
+    // Ekranın içe aktardığı her ad sayılır: haberi `<Toast>` değil `useToast` gösterir.
+    const taken = /^import \{([^}]+)\} from '@ds\/ui';/m.exec(readFileSync(`${screens}/${name}/${name}.tsx`, 'utf8'))?.[1] ?? '';
+    const used = new Set(taken.split(',').map((one) => web.giver(one.trim()) ?? '').filter((id) => names.has(id)));
     const [, id] = /^ {2}id: '([^']+)'/m.exec(stories) ?? [];
     pieces.push({ id: `screen/${name}`, name: /title: 'Ekranlar\/([^']+)'/.exec(stories)?.[1] ?? name, layer: 'screen', uses: [...used].sort(), ...(id && { stories: [...stories.matchAll(/^export const (\w+)/gm)].map(([, story]) => `${id}--${kebab(story!)}`) }) });
   }

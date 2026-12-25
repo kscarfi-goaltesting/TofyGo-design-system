@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "Banner"
   - "duyuru şeridi bildirim"
+  - "announcement offline update maintenance"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Banner
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/banner--belge) |
+
+## Ne zaman kullanılır
+
+- Durum ekrandaki her şeyi etkiliyorsa: internet yok, yeni sürüm hazır, site bakımda.
+- Haber kişi onu kapatana ya da durum düzelene kadar kalacaksa.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/banner--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Durum ekrandaki her şeyi etkiliyorsa: internet yok, yeni sürüm hazır, site bakımda.
-- Haber kişi onu kapatana ya da durum düzelene kadar kalacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Sayfanın tek bir bölümüyle ilgiliyse: [Alert](alert.md)
 - Biten bir işi söyleyip gidecekse: [Toast](toast.md)
 - Devam etmeden önce karar gerekiyorsa: [Dialog](dialog.md)
 - Satış, indirim ya da abonelik duyurusuysa. Bunun için bileşen yoktur, çocuk ekranında satış yapılmaz
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -360,9 +349,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `banner.basis` | 280 px | `ref.size.280` |
-| `banner.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
-| `banner.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
-| `banner.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `banner.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
+| `banner.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
+| `banner.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `banner.max-width` | 1280 px | `size.content.wide` |
 | `banner.padding.block` | 16 px | `space.sm` |
 | `banner.padding.narrow` | 24 px | `space.md` |

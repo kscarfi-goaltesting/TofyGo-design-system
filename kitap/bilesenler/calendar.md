@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "Calendar"
   - "takvim ay gün"
+  - "date month day picker"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Calendar
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/calendar--belge) |
+
+## Ne zaman kullanılır
+
+- Gün, haftadaki yeriyle birlikte düşünülür: bir sonraki salı, ayın ilk haftası.
+- Bazı günler seçilemez ve hangileri olduğu baştan görülmelidir.
+- Ekranda yer vardır ve takvim hep açık durur.
 
 ## Canlı örnek
 
@@ -34,33 +41,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/calendar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Gün, haftadaki yeriyle birlikte düşünülür: bir sonraki salı, ayın ilk haftası.
-- Bazı günler seçilemez ve hangileri olduğu baştan görülmelidir.
-- Ekranda yer vardır ve takvim hep açık durur.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Formda tek bir tarih isteniyorsa: [DatePicker](date-picker.md)
 - İki gün arasındaki aralık seçilecekse: [DateRangePicker](date-range-picker.md)
 - Çocuğun yola çıktığı günler gösterilecekse: [VisitedDays](visited-days.md)
 - Günün saati seçilecekse: [TimePicker](time-picker.md)
 - "Bu hafta" ve "geçen hafta" gibi birkaç hazır seçenek yetiyorsa: [SegmentedControl](segmented-control.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -382,19 +371,19 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `calendar.number-width` | 1.65 |  |
 | `calendar.part` | Atkinson Hyperlegible Next 400, 16/1.2 | `type.field.sm` |
 | `calendar.part-strong` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
-| `calendar.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
+| `calendar.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
 | `calendar.radius.md` | 16 px | `radius.control.md` |
 | `calendar.radius.lg` | 20 px | `radius.control.lg` |
 | `calendar.section-gap` | 16 px | `space.sm` |
-| `calendar.selected` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `calendar.selected` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `calendar.slide` | 48 px | `ref.size.48` |
 | `calendar.strong.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `calendar.strong.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
-| `calendar.text.default` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `calendar.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `calendar.text.selected` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
-| `calendar.text.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `calendar.today` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `calendar.text.default` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `calendar.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `calendar.text.selected` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `calendar.text.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `calendar.today` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `calendar.type.md` | Atkinson Hyperlegible Next 400, 18/1.2 | `type.field.md` |
 | `calendar.type.lg` | Atkinson Hyperlegible Next 400, 18/1.2 | `type.field.lg` |
 | `calendar.weekday` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |

@@ -6,6 +6,7 @@ import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { useApp } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { useInterrupt } from '../internal/interrupt.ts';
+import { toStart } from '../internal/pinned.ts';
 import { EmblemGlyph } from '../internal/emblem.tsx';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import { useMergedRef } from '../internal/refs.ts';
@@ -40,7 +41,7 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
   useInterrupt(playing, end);
   const arrive = useEffectEvent(() => {
     if (!isWalk) moment('screen-change');
-    if (box.current && box.current.getBoundingClientRect().top < 0) box.current.scrollIntoView();
+    if (box.current) toStart(box.current);
     // Yeni ekran kendi odağını seçtiyse yerinde kalır.
     if (!screen.current || screen.current.contains(document.activeElement)) return;
     const goal = screen.current.querySelector<HTMLElement>('h1, h2, h3, h4, h5, h6') ?? screen.current;

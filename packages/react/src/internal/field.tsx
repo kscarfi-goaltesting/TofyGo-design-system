@@ -61,7 +61,7 @@ export function StatusIcon({ status = 'default' }: Pick<FieldProps, 'status'>) {
   return status !== 'default' && <Icon icon={statusIcons[status]} tone={status} className="ds-status-icon" />;
 }
 
-const said = moving('.ds-field__said, .ds-status-icon');
+const said = moving('.ds-field__said, .ds-status-icon', { opens: true });
 
 /** Sonuç cümlesi ve ikonu. Boşken de sayfada durur; sonra gelen cümle ancak böyle duyurulur. */
 export function FieldMessage({ message, status, className, ref, ...root }: Pick<FieldProps, 'message' | 'status'> & ComponentPropsWithRef<'span'>) {
@@ -135,19 +135,22 @@ export interface FieldBoxProps extends ShapedProps {
   readOnly?: boolean | undefined;
   /** Birden çok satır: kutu yazıyla uzar, köşesi hep markanın köşe ölçeğindedir. */
   multiline?: boolean | undefined;
+  /** İçinde satır satır dizilen etiketler var: kutu onlarla kayarak uzar. Yazıyla uzayan kutu beklemez, yazılan satır hemen görünür. */
+  tags?: boolean | undefined;
   className?: string | undefined;
   children: ReactNode;
 }
 
-const inBox = moving('.ds-field-action, .ds-tag-input__tag');
+const actions = moving('.ds-field-action');
+const tagged = moving('.ds-field-action, .ds-tag-input__tag', { opens: true, wraps: true });
 
 /** Girişin kutusu. İkona, birime ya da boşluğa basınca da yazı alanı odaklanır; `data-target` bu yüzden bütün kutudur. */
-export function FieldBox({ size = 'md', shape, status = 'default', disabled, readOnly, multiline, className, children }: FieldBoxProps) {
+export function FieldBox({ size = 'md', shape, status = 'default', disabled, readOnly, multiline, tags, className, children }: FieldBoxProps) {
   useAdultOnly('xs', size === 'xs');
   const pill = usePill(shape);
   return (
     <span
-      ref={inBox}
+      ref={tags ? tagged : actions}
       className={cx('ds-field__box', !multiline && pill, className)}
       data-size={size}
       data-status={status}

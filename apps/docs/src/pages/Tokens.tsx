@@ -123,7 +123,7 @@ export function TokensPage() {
         </Hero>
       }
     >
-      <Section id="katman" title="Üç katman" lead="Değer aşağıdan yukarı akar. Bir katman yalnızca altındakini okur.">
+      <Section id="katman" title="Üç katman" lead="Değer hamdan bileşene akar. Bir katman yalnızca kendinden öncekini okur.">
         <ol className="doc-flow">
           <li>
             <strong>Ham</strong>

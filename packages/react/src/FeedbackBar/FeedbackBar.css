@@ -17,6 +17,11 @@
   pointer-events: none;
 }
 
+/* Duyurunun gizli kutusu çubuğun başında durur. Sonunda dursa sayfayı 1 px uzatır, sığan ekranda kaydırma çubuğu çıkardı. */
+.ds-feedback-bar > .ds-hidden {
+  inset-block-start: 0;
+}
+
 /* Büyük yazıda ekranın yarısını geçen çubuk yapışmaz, sayfanın sonunda durur. */
 .ds-feedback-bar:where([data-loose]) {
   position: static;
@@ -37,7 +42,7 @@
 /* Renk geldikten 100 ms sonra başlar. */
 .ds-feedback-bar__panel {
   padding-block: var(--_padding) max(var(--_padding), env(safe-area-inset-bottom));
-  padding-inline: max(var(--ds-feedback-bar-padding), env(safe-area-inset-left)) max(var(--ds-feedback-bar-padding), env(safe-area-inset-right));
+  padding-inline: max(var(--_edge), env(safe-area-inset-left)) max(var(--_edge), env(safe-area-inset-right));
   border-block-start: var(--ds-line-width-divider) solid var(--ds-feedback-bar-border);
   border-start-start-radius: var(--ds-feedback-bar-radius);
   border-start-end-radius: var(--ds-feedback-bar-radius);
@@ -48,6 +53,7 @@
     ds-fade var(--ds-motion-fade) var(--ds-delay-answer) both;
   pointer-events: auto;
   --_padding: var(--ds-feedback-bar-padding);
+  --_edge: var(--ds-bar-side, var(--ds-feedback-bar-padding));
 }
 
 .ds-feedback-bar__panel:where([data-settled]) {

@@ -88,6 +88,30 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     expect(Math.max(...seen)).toBe(1);
   });
 
+  it.each(['md', 'xl'] as const)('%s: sahne değişince karakter tek karede boy değiştirmez, yeni boyuna oturur', async (size) => {
+    const small = (['stamp', 'jump'] as const).find((name) => characterMotions[name].stand);
+    if (!small) return;
+    const { container, update } = await render(<CharacterStage motion="breathe" size={size} />);
+    const last = () => container.querySelector('.ds-character-stage__motion')?.lastElementChild;
+    await expect.poll(() => container.querySelector('[data-playing][data-motion-name="breathe"]'), arrives).not.toBeNull();
+    // Her karede ekranda duran son çizimin boyu yazılır: yeni çizim geldiği anda eski boydadır, sonra kendi boyuna iner.
+    const old = last();
+    const seen: number[] = [];
+    let watching = true;
+    const watch = () => {
+      const drawing = last();
+      if (drawing && drawing !== old) seen.push(Number(getComputedStyle(drawing).scale.replace('none', '1')));
+      if (watching) requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
+    await update(<CharacterStage motion={small} size={size} />);
+    await expect.poll(() => seen.length > 4 && seen.at(-1), arrives).toBe(1);
+    watching = false;
+    const before = 1 / characterMotions[small].stand!.scale;
+    expect(seen[0]!).toBeGreaterThan(1 + (before - 1) / 2);
+    expect(new Set(seen).size).toBeGreaterThan(3);
+  });
+
   it('iz bırakan hareket bitince son karesinde kalır, öbürleri nefese döner', async () => {
     const onEnd = vi.fn();
     const { container, update } = await render(<CharacterStage motion="stamp" onEnd={onEnd} />);

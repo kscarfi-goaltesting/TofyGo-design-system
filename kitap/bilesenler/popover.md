@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "Popover"
   - "açılır kutu küçük panel"
+  - "popup definition info"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Popover
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/popover--belge) |
+
+## Ne zaman kullanılır
+
+- Bir kelimenin anlamı ya da kısa bir açıklama gerekiyorsa.
+- Yetişkin ekranında bir satırın birkaç ayarı değişecekse.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/popover--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir kelimenin anlamı ya da kısa bir açıklama gerekiyorsa.
-- Yetişkin ekranında bir satırın birkaç ayarı değişecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bir karar verilmesi gerekiyorsa: [Dialog](dialog.md)
 - Yalnızca iş listesiyse: [DropdownMenu](dropdown-menu.md)
 - Bir butonun adını söyleyecekse: [Tooltip](tooltip.md)
 - Bilgi her çocuğa gerekliyse: [Alert](alert.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

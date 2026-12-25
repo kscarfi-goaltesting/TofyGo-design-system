@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "FlashCard"
   - "dönen kart ezber kartı"
+  - "flashcard flip vocabulary study"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # FlashCard
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Oyun](grup-oyun.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Oyun](grup-oyun.md) | React ve React Native | Çocuk | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/flash-card--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk yeni kelimeleri tek tek çalışırken.
+- Kelimenin anlamı önce düşünülüp sonra görülecekse.
+- Ders sonunda kelimeler tekrar edilirken.
 
 ## Canlı örnek
 
@@ -34,31 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/flash-card--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk yeni kelimeleri tek tek çalışırken.
-- Kelimenin anlamı önce düşünülüp sonra görülecekse.
-- Ders sonunda kelimeler tekrar edilirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Kart dönmeyecekse: [WordCard](word-card.md)
 - Kapalı kartlar arasından eş aranacaksa: [MemoryTile](memory-tile.md)
 - Uzun bir açıklama okunacaksa: [Card](card.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -460,11 +449,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `audio-button.size.md` | 56 px | `size.control.lg` |
-| `flash-card.back.emblem` | açık `#d7cbf7`, koyu `#3a2462` | `tone.calm.emblem` |
-| `flash-card.back.fill` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
+| `flash-card.back.emblem` | açık `#d7cbf7`, koyu `#3a2462` | `tone.calm.emblem` |
+| `flash-card.back.fill` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
 | `flash-card.back-type` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
-| `flash-card.front.emblem` | açık `#ffe292`, koyu `#3a2462` | `tone.notice.emblem` |
-| `flash-card.front.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.notice.surface` |
+| `flash-card.front.emblem` | açık `#ffe292`, koyu `#3a2462` | `tone.notice.emblem` |
+| `flash-card.front.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.notice.surface` |
 | `flash-card.gap` | 16 px | `space.sm` |
 | `flash-card.height` | 400 px | `ref.size.400` |
 | `flash-card.max-width` | 400 px | `ref.size.400` |

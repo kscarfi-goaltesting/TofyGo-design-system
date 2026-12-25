@@ -31,6 +31,16 @@ const calmTokens = fromTokens((t: Tokens) => overrideColors(solidTokens(t), { 'f
 /** Koyu temanın ana butonu marka zemininde kapalı buton gibi durur. Orada ana dolgu zeminin tersidir. */
 const brandTokens = fromTokens((t: Tokens) => overrideColors(denseTokens(t), { 'fill.primary.default': t.fill.inverse.default, 'fill.primary.pressed': t.fill.inverse.pressed }));
 
+const ownArt = fromTokens(() => new Map<string, Tokens>());
+
+/** Gelmesi beklenen görselin yeri zeminin kendi tonundadır, izle aynı renkte. */
+function withArt(tokens: Tokens, fill: string): Tokens {
+  const made = ownArt(tokens);
+  const known = made.get(fill) ?? { ...tokens, image: { ...tokens.image, fill } };
+  made.set(fill, known);
+  return known;
+}
+
 export function Surface({ children, tone = 'page', emblem = 'none', city, padding = 'lg', rounded, fill, testID, style, ref }: SurfaceProps) {
   const outer = useApp();
   const outerTokens = useTokens();
@@ -69,7 +79,7 @@ export function Surface({ children, tone = 'page', emblem = 'none', city, paddin
         </View>
       )}
       <AppContext value={inner}>
-        <TokensContext value={tokens}>
+        <TokensContext value={tone === 'page' ? tokens : withArt(tokens, colors.emblem)}>
           <InkContext value={tokens.text.default}>
             <ContainerScope reached={reached}>
               <View style={[{ padding: padding === 'none' || plain ? 0 : outerTokens.surface.padding[padding] }, fill && styles.fill]}>

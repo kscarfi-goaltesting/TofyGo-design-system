@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "DateRangePicker"
   - "tarih aralığı iki tarih"
+  - "date range period from to calendar report"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # DateRangePicker
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 13 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/date-range-picker--belge) |
+
+## Ne zaman kullanılır
+
+- Bir raporun, listenin ya da iznin hangi günleri kapsadığı sorulur.
+- Başlangıç ve bitiş birlikte anlamlıdır ve kişi araya kaç gün girdiğini merak eder.
+- Sık istenen aralıklar vardır ama başka günler de seçilebilmelidir.
 
 ## Canlı örnek
 
@@ -34,32 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 13 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/date-range-picker--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir raporun, listenin ya da iznin hangi günleri kapsadığı sorulur.
-- Başlangıç ve bitiş birlikte anlamlıdır ve kişi araya kaç gün girdiğini merak eder.
-- Sık istenen aralıklar vardır ama başka günler de seçilebilmelidir.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir gün sorulacaksa: [DatePicker](date-picker.md)
 - "Bu hafta" ve "geçen hafta" yetiyorsa: [SegmentedControl](segmented-control.md)
 - Takvim hep açık duracaksa: [Calendar](calendar.md)
 - Çocuğun gezdiği günler gösterilecekse: [VisitedDays](visited-days.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -569,23 +558,26 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>DateRangePicker okur: 13 bileşen token'ı</summary>
+<summary>DateRangePicker okur: 16 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `calendar.day.md` | 48 px | `size.control.md` |
 | `calendar.inset` | 2 px | `ref.size.2` |
 | `calendar.section-gap` | 16 px | `space.sm` |
-| `calendar.text.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `calendar.today` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `date-range-picker.band` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `calendar.text.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `calendar.today` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `date-range-picker.band` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `date-range-picker.date-width` | 5.8 |  |
+| `date-range-picker.dates-width` | 13 |  |
 | `date-range-picker.end-width` | 4.7 |  |
+| `date-range-picker.format-width` | 6.5 |  |
+| `date-range-picker.formats-width` | 14.8 |  |
 | `date-range-picker.gap` | 24 px | `space.md` |
 | `date-range-picker.max-width` | 400 px | `ref.size.400` |
 | `date-range-picker.panel-padding` | 16 px | `space.sm` |
 | `date-range-picker.presets-width` | 160 px | `ref.size.160` |
-| `field.type.sm` | Atkinson Hyperlegible Next 400, 16/1.2 | `type.field.sm` |
-| `overlay.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.overlay` |
+| `overlay.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.overlay` |
 
 </details>
 

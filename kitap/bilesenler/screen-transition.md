@@ -5,6 +5,7 @@ tone: page
 keywords:
   - "ScreenTransition"
   - "ekran geçişi sayfa geçişi"
+  - "page transition navigation animation route"
   - "Tofy"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ScreenTransition
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Tofy](grup-tofy.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Tofy](grup-tofy.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/screen-transition--belge) |
+
+## Ne zaman kullanılır
+
+- Soru sorudan sonra gelirken.
+- Uygulamada bir ekrandan öbürüne geçilirken.
+- Dar ekranda yeni bir şehre gidilirken.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/screen-transition--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Soru sorudan sonra gelirken.
-- Uygulamada bir ekrandan öbürüne geçilirken.
-- Dar ekranda yeni bir şehre gidilirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Aynı ekranda bölüm değişiyorsa: [Tabs](tabs.md)
 - Bir seçim ya da onay isteniyorsa: [Sheet](sheet.md)
 - Bir parça açılıp kapanıyorsa: [Collapsible](collapsible.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -350,10 +339,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `screen-transition.steps.bottom` | 96 px | `ref.size.96` |
-| `screen-transition.steps.fill` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
+| `screen-transition.steps.fill` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
 | `screen-transition.steps.gap` | 16 px | `inner.lg` |
 | `screen-transition.steps.size` | 32 px | `ref.size.32` |
-| `screen-transition.walk` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
+| `screen-transition.walk` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
 
 </details>
 

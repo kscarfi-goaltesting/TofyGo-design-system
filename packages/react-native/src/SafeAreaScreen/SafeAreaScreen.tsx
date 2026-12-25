@@ -1,14 +1,15 @@
 import { use, useMemo, useRef, type ReactNode } from 'react';
-import { ScrollView, StatusBar, StyleSheet, View, type GestureResponderEvent, type HostInstance, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { ScrollView, StatusBar, StyleSheet, View, type GestureResponderEvent, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { screenEdges, surfaceThemes, type SafeAreaScreenProps as CoreSafeAreaScreenProps } from '@ds/core';
 import { Surface } from '../Surface/Surface.tsx';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
+import { useAtLeast } from '../internal/container.tsx';
 import { useEdges } from '../internal/edges.ts';
 import { noRing, useScrollRing } from '../internal/focus-ring.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useReveal } from '../internal/reveal.ts';
-import { BarWidthContext, PressedPartContext, RevealContext, ScreenContext, useWindowInsets, WindowInsetsContext } from '../internal/screen.ts';
+import { BarContext, PressedPartContext, RevealContext, ScreenContext, useWindowInsets, WindowInsetsContext, type PressedPart } from '../internal/screen.ts';
 
 export interface SafeAreaScreenProps extends CoreSafeAreaScreenProps, NativeProps {}
 
@@ -18,7 +19,9 @@ const statusBar = { light: 'dark-content', dark: 'light-content' } as const;
 
 export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
   const t = useTokens();
-  const { padding, gap, width: widths } = t.safeAreaScreen;
+  const { padding: paddings, gap, width: widths } = t.safeAreaScreen;
+  const [wide, tall] = [useAtLeast('md'), useAtLeast('md', 'height')];
+  const padding = paddings[wide && tall ? 'wide' : 'narrow'];
   const insets = use(SafeAreaInsetsContext) ?? none;
   const windowInsets = useWindowInsets();
   const kept = useMemo(() => Object.fromEntries(screenEdges.map((edge) => [edge, edges.includes(edge) ? insets[edge] : 0])) as unknown as EdgeInsets, [edges, insets]);
@@ -30,6 +33,7 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, f
   // Sondaki pay alttaki çubuktan taşan karakterin başına da yer bırakır: son öğe onun arkasında kalmaz.
   const bottom = padding + (hasFooter ? t.space.md : safe);
   const room = useMemo(() => ({ side: padding, bottom, safe }), [padding, bottom, safe]);
+  const bar = useMemo(() => ({ width: widths[width], side: padding }), [widths, width, padding]);
   const ground = tone && surfaceThemes[tone];
   const content = { flexGrow: 1, gap, paddingTop: padding, paddingHorizontal: padding, paddingBottom: bottom };
   const inside = [styles.content, { maxWidth: widths[width] + padding * 2 }];
@@ -53,7 +57,7 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, f
           </View>
           {hasFooter && (
             <SafeAreaInsetsContext value={kept}>
-              <BarWidthContext value={widths[width]}>{footer}</BarWidthContext>
+              <BarContext value={bar}>{footer}</BarContext>
             </SafeAreaInsetsContext>
           )}
         </View>
@@ -65,16 +69,16 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, f
 /**
  * Bakılan yer görünür kalır. Sonradan açılan ipucu ekranın altında kalmaz. Basılan parça da kalmaz: cevaptan sonra alttan çubuk
  * gelince kayan kutu kısalır. Basılan şık dışarıda kalırsa ekran onu bütünüyle, resmi ve kelimesiyle çubuğun üstüne kaydırır.
- * Web'de bunu çubuğun kendisi yapar.
+ * İşi biten parça için ekran kaymaz: yarısı çubuğun altında kalan mikrofon kendisi çekilir. Web'de bunu çubuğun kendisi yapar.
  */
 function useTouchedInView() {
   const t = useTokens();
   const reduced = useReducedMotion();
-  const { ref, at, clear, reveal } = useReveal();
+  const { ref, at, clear, reveal, whenCovered } = useReveal();
   const size = useRef({ width: 0, height: 0 });
   /** Basılan yer, içeriğin başından. Basılan parça bilinmiyorsa buna bakılır. */
   const touched = useRef<number | null>(null);
-  const pressed = useRef<HostInstance>(null);
+  const pressed = useRef<PressedPart>(null);
   const handlers = {
     ref,
     onScroll: ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -99,7 +103,9 @@ function useTouchedInView() {
       // Ekran dönünce içerik yeniden dizilir, eski yer bir şey anlatmaz.
       if (layout.width !== before.width) touched.current = pressed.current = null;
       if (layout.height >= before.height) return;
-      if (pressed.current) return reveal(pressed.current);
+      const part = pressed.current;
+      if (part?.leave) return whenCovered(part.box, part.leave);
+      if (part) return reveal(part.box);
       if (touched.current === null) return;
       const below = touched.current + t.size.touch + clear - (at.current + layout.height);
       if (below > 0) ref.current?.scrollTo({ y: at.current + below, animated: !reduced });

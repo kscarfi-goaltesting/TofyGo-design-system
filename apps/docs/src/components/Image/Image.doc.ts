@@ -19,7 +19,7 @@ export default {
     { id: 'no-text', do: 'Yazı görselin altında.', dont: 'Yazı görselin üstünde.', why: 'Görselin üstündeki yazı her resimde okunmaz. Büyütülmez ve ekran okuyucuya ulaşmaz.' },
   ],
   behavior: [
-    { topic: 'Boş hâl', text: 'Görsel beklenirken yeri ayrılmıştır. Gelince hiçbir şey kaymaz.' },
+    { topic: 'Boş hâl', text: 'Görsel beklenirken yeri ayrılmıştır, durduğu zeminin tonundadır. Gelince hiçbir şey kaymaz.' },
     { topic: 'Hata hâli', text: 'Görsel gelmezse çerçevede alt metin görünür. Uzunsa çerçeve uzar, yazı kesilmez.' },
     { topic: 'Süs görseli', text: '`alt=""` verilir. Okunmaz, gelmezse yerine bir şey yazılmaz.' },
     { topic: 'Yükleme', text: 'Ekrana yaklaşınca yüklenir. İlk ekranda görünen görsele `priority` verilir.' },

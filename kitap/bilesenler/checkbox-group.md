@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "CheckboxGroup"
   - "onay kutuları çoklu seçim"
+  - "multiple choice multi select options"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # CheckboxGroup
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/checkbox-group--belge) |
+
+## Ne zaman kullanılır
+
+- Bir soruya hiç, bir ya da birkaç cevap verilebiliyorsa.
+- Seçenek sayısı iki ile yedi arasındaysa ve hepsi birden görünsün isteniyorsa.
 
 ## Canlı örnek
 
@@ -35,32 +41,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/checkbox-group--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir soruya hiç, bir ya da birkaç cevap verilebiliyorsa.
-- Seçenek sayısı iki ile yedi arasındaysa ve hepsi birden görünsün isteniyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yalnızca biri seçilebiliyorsa: [RadioGroup](radio-group.md)
 - Tek bir evet ya da hayır soruluyorsa: [Checkbox](checkbox.md)
 - Seçenekler dokunulunca listeyi süzüyorsa: [Chip](chip.md)
 - Yediden çok seçenek varsa: [MultiSelect](multi-select.md)
 - Bir sorunun şıklarıysa: [AnswerGroup](answer-group.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

@@ -35,7 +35,9 @@
   margin: 0;
 }
 
-.doc :where(ul, ol):where(:not(.doc-live *)) {
+/* Belgenin canlı sahnede dizdiği liste de (`doc-roles`, `doc-logos`) işaretsiz ve girintisizdir; bileşenin kendi listesi değildir. */
+.doc :where(ul, ol):where(:not(.doc-live *), [class^='doc-']) {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -338,6 +340,10 @@
   background-color: var(--ds-surface-raised);
 }
 
+.doc-live [data-doc-under] {
+  visibility: hidden;
+}
+
 .doc-contents__title {
   display: none;
   padding-inline: var(--ds-space-sm);
@@ -508,10 +514,11 @@
   }
 }
 
-/* Canlı örnek */
+/* Canlı örnek. Kendi katman sırası vardır: içindeki yapışkan bileşen sayfanın yapışkan çubuğunun altından geçer. */
 .doc-live {
   container: ds / inline-size;
   position: relative;
+  isolation: isolate;
   padding: var(--ds-space-lg) var(--ds-space-md) calc(var(--ds-space-lg) + var(--doc-hang, 0px));
   background-color: var(--ds-surface-canvas);
   overflow-wrap: normal;
@@ -541,6 +548,11 @@
 
 .doc-live[data-fluid] > .ds-stack {
   inline-size: 100%;
+}
+
+/* Kutusunun eni içindeki iki tarihe bakar, tarihler de kutuya: ortalanınca etiketinin enine büzülmesin diye kendi en geniş hâlini alır. */
+.doc-live[data-fluid] > .ds-date-range-picker {
+  inline-size: min(100%, var(--ds-date-range-picker-max-width));
 }
 
 .doc-live[data-bare] {
@@ -756,20 +768,19 @@
 
 .doc pre {
   min-inline-size: 0;
-  overflow-x: auto;
-  white-space: pre;
+}
+
+/* Uzun satır yana kaymaz, kendi girintisinden iki harf içeride alta iner: kutunun kenarında kesilen satır eksik kod gibi okunur. */
+.doc :where(pre) .line {
+  display: block;
+  padding-inline-start: calc((var(--doc-code-indent, 0) + 2) * 1ch); /* token-dışı: girinti harfle sayılır */
+  text-indent: calc((var(--doc-code-indent, 0) + 2) * -1ch); /* token-dışı: girinti harfle sayılır */
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .doc-play__code pre {
   flex: 1 1 var(--doc-w-lg);
-}
-
-/* Telefonda kısa kod yana kaymaz, alta iner. */
-@container doc not (min-width: token(breakpoint.md)) {
-  .doc :is(.doc-play__code, .doc-snippet) pre {
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
-  }
 }
 
 .doc-snippet {
@@ -778,9 +789,15 @@
 
 .doc-snippet__head {
   display: flex;
+  gap: var(--ds-space-xs);
   align-items: center;
   justify-content: space-between;
   font: var(--ds-type-label);
+}
+
+/* Yanındaki uzun başlık alta iner, "Kopyala" ortasından bölünmez. */
+.doc-copy {
+  flex: none;
 }
 
 /* İki sütun */
@@ -828,6 +845,15 @@
 
 .doc-anatomy__scroll:focus-visible {
   outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+}
+
+.doc-anatomy__hint {
+  display: flex;
+  gap: var(--ds-space-xs);
+  align-items: center;
+  margin: 0;
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
 }
 
 .doc-anatomy__stage {
@@ -1771,15 +1797,11 @@
   padding-block-start: 0;
 }
 
-/* Uzun satır yana kaymaz, kendi girintisinden iki harf içeride alta iner. */
+/* Satır kutunun iki kenarına uzanır: farklı satırın zemini bütün eni doldurur. */
 .doc-source .line {
-  display: block;
   min-block-size: 1lh; /* token-dışı: boş satır da bir satırdır */
   padding-inline: calc(var(--ds-space-md) - var(--ds-line-width-focus) + (var(--doc-code-indent, 0) + 2) * 1ch) var(--ds-space-md);
   border-inline-start: var(--ds-line-width-focus) solid transparent;
-  text-indent: calc((var(--doc-code-indent, 0) + 2) * -1ch); /* token-dışı: girinti harfle sayılır */
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
 }
 
 /* Öbür platformdan farklı satır: kenarında çizgi, altında açık zemin. */
@@ -1815,6 +1837,25 @@
   gap: var(--ds-space-sm) var(--ds-space-lg);
 }
 
+/* Bir parçayı gösteren çerçeve. Dışından geçer, yazısını örtmez; kenardan kenara duran parçada kabın içinde kalır. */
+.doc-ring {
+  --_width: var(--_line, var(--ds-line-width-control));
+  --_out: calc(var(--_width) + var(--ds-offset-focus));
+  position: absolute;
+  inset:
+    max(var(--_width), var(--_top) - var(--_out))
+    max(var(--_width), 100% - var(--_right) - var(--_out))
+    max(var(--_width), 100% - var(--_bottom) - var(--_out))
+    max(var(--_width), var(--_left) - var(--_out));
+  border: var(--_width) solid var(--ds-border-focus);
+  border-radius: calc(var(--ds-radius-control-xs) / 2);
+  outline: var(--_width) solid var(--ds-surface-raised);
+}
+
+.doc-ring[data-dashed] {
+  border-style: dashed;
+}
+
 /* Bağlar: çizge ve gerçek ekran */
 .doc-ties {
   display: grid;
@@ -1823,7 +1864,7 @@
 }
 
 @container doc (min-width: token(breakpoint.lg)) {
-  .doc-ties:has(> .doc-glimpse) {
+  .doc-ties:has(> .doc-glimpse:not([data-wide])) {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
   }

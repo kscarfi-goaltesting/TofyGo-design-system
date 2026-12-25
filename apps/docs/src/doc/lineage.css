@@ -127,27 +127,38 @@
 .doc-glimpse {
   --_scale: 0.8; /* token-dışı: telefon ekranının küçültme payı */
   --_seen: 340; /* token-dışı: görünen kesitin boyu, telefonun kendi ölçüsüyle */
-  --doc-from: clamp(0, var(--_top) + min(var(--_height), var(--_seen)) / 2 - var(--_seen) / 2, 844 - var(--_seen)); /* token-dışı: telefonun boyu 844 */
+  --doc-from: clamp(0, var(--_top) + min(var(--_height), var(--_seen)) / 2 - var(--_seen) / 2, var(--_tall) - var(--_seen));
   display: grid;
+  /* Altyazı ekranın eninde satıra kırılır, yanındaki çizgeyi sıkıştırmaz. */
+  grid-template-columns: min-content;
   gap: var(--ds-space-sm);
-  justify-items: center;
+  justify-content: center;
 }
 
 .doc-glimpse__device {
   box-sizing: content-box !important;
-  inline-size: calc(390px * var(--_scale)); /* token-dışı: telefonun kendi ölçüsü */
-  block-size: calc(1px * var(--_seen) * var(--_scale)); /* token-dışı: telefonun kendi ölçüsü */
+  inline-size: calc(1px * var(--_wide) * var(--_scale)); /* token-dışı: ekranın kendi ölçüsü */
+  block-size: calc(1px * var(--_seen) * var(--_scale)); /* token-dışı: ekranın kendi ölçüsü */
   overflow: clip;
-  border: 8px solid var(--ds-tone-finale-surface); /* token-dışı: telefon çerçevesi */
-  border-radius: 32px; /* token-dışı: telefon çerçevesi */
+  border: 8px solid var(--ds-tone-finale-surface); /* token-dışı: cihaz çerçevesi */
+  border-radius: 32px; /* token-dışı: cihaz çerçevesi */
   background-color: var(--ds-surface-canvas);
 }
 
 .doc-glimpse__screen {
+  --_line: var(--ds-line-width-focus);
   position: relative;
-  /* token-dışı: kesit, telefonun kendi ölçüsüyle kayar */
+  inline-size: calc(1px * var(--_wide)); /* token-dışı: ekranın kendi ölçüsü */
+  block-size: calc(1px * var(--_tall)); /* token-dışı: ekranın kendi ölçüsü */
+  /* token-dışı: kesit, ekranın kendi ölçüsüyle kayar */
   transform: scale(var(--_scale)) translateY(calc(-1px * var(--doc-from)));
   transform-origin: 0 0;
+}
+
+/* Geniş pencere hep bütün görünür: parçanın yeri ancak öyle okunur. */
+.doc-glimpse[data-wide] {
+  --_scale: 0.24; /* token-dışı: geniş ekranın küçültme payı */
+  --_seen: var(--_tall);
 }
 
 /* token-dışı: 320 px'lik ekranda telefonun eni sığmaz, biraz daha küçülür */
@@ -155,24 +166,26 @@
   .doc-glimpse {
     --_scale: 0.65; /* token-dışı: telefon ekranının küçültme payı */
   }
+
+  .doc-glimpse[data-wide] {
+    --_scale: 0.2; /* token-dışı: geniş ekranın küçültme payı */
+  }
 }
 
 @container doc (min-width: token(breakpoint.md)) {
   .doc-glimpse {
     --_scale: 0.55; /* token-dışı: telefon ekranının küçültme payı */
-    --_seen: 844; /* token-dışı: telefonun tamamı */
+    --_seen: var(--_tall);
+  }
+
+  .doc-glimpse[data-wide] {
+    --_scale: 0.42; /* token-dışı: geniş ekranın küçültme payı */
   }
 }
 
 .doc-glimpse__screen > iframe {
   display: block;
-  max-inline-size: none;
+  inline-size: 100%;
+  block-size: 100%;
   border: 0;
-}
-
-.doc-glimpse__mark {
-  position: absolute;
-  border: var(--ds-line-width-focus) solid var(--ds-border-focus);
-  border-radius: var(--ds-radius-inner);
-  outline: var(--ds-line-width-focus) solid var(--ds-surface-raised);
 }

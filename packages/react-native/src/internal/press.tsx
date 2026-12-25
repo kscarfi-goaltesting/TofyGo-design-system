@@ -92,7 +92,7 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, mom
   const press = () => {
     if (inactive) return;
     if (box.current) rememberPress(box.current, around.current);
-    if (pressedPart) pressedPart.current = box.current;
+    if (pressedPart) pressedPart.current = { box: box.current };
     setPresses((count) => count + 1);
     if (name) moment(name);
     trigger?.onPress?.();

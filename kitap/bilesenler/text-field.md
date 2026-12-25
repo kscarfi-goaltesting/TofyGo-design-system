@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "TextField"
   - "yazı alanı metin kutusu giriş alanı"
+  - "input text email name form field"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # TextField
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 9 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/text-field--belge) |
+
+## Ne zaman kullanılır
+
+- Bir satırı geçmeyen yazı için: sınıf adı, e-posta, kelime.
+- Yazılacak şey önceden bilinmiyorsa.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 9 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/text-field--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir satırı geçmeyen yazı için: sınıf adı, e-posta, kelime.
-- Yazılacak şey önceden bilinmiyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Birkaç cümle yazılacaksa: [Textarea](textarea.md)
 - Az sayıda hazır seçenek varsa: [RadioGroup](radio-group.md)
 - Sayı seçilecekse: [NumberInput](number-input.md)
 - Liste süzülecekse: [SearchField](search-field.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

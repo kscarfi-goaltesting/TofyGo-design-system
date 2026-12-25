@@ -28,6 +28,8 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
   const wide = useAtLeast('lg');
   const week = weeks.find(({ id }) => id === weekId)!;
   const task = week.tasks.find(({ id }) => id === taskId);
+  // Görevsiz haftada sıfırlar sayılmaz, boş kart çizilmez: özet cümlesi ve evdeki iş kalır.
+  const quiet = week.tasks.length === 0;
 
   return (
     <SafeAreaScreen width="wide" scroll>
@@ -38,34 +40,36 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
           <Card size="lg">
             <Stack gap="sm">
               <Heading level={2} size="card">
-                Tasks finished
+                {quiet ? 'A quiet week' : 'Tasks finished'}
               </Heading>
               <Text>{week.summary}</Text>
-              <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />
+              {!quiet && <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />}
             </Stack>
           </Card>
-          <Card size="lg">
-            <Stack gap="sm">
-              <Heading level={2} size="card">
-                What {name} did
-              </Heading>
-              <List label={`What ${name} did`} divided>
-                {week.tasks.map(({ id, title, time, result, icon }) => (
-                  <ActivityRow
-                    key={id}
-                    title={title}
-                    time={time}
-                    result={result}
-                    icon={icon}
-                    onPress={() => {
-                      setTaskId(id);
-                      setOpen(true);
-                    }}
-                  />
-                ))}
-              </List>
-            </Stack>
-          </Card>
+          {!quiet && (
+            <Card size="lg">
+              <Stack gap="sm">
+                <Heading level={2} size="card">
+                  Newest tasks
+                </Heading>
+                <List label="Newest tasks" divided>
+                  {week.tasks.map(({ id, title, time, result, icon }) => (
+                    <ActivityRow
+                      key={id}
+                      title={title}
+                      time={time}
+                      result={result}
+                      icon={icon}
+                      onPress={() => {
+                        setTaskId(id);
+                        setOpen(true);
+                      }}
+                    />
+                  ))}
+                </List>
+              </Stack>
+            </Card>
+          )}
         </Stack>
         {/* Rapor tek işle biter. Raporda Tofy durmaz (karar 0011); kartı çizimler ve iz taşır. */}
         <Stack grow>

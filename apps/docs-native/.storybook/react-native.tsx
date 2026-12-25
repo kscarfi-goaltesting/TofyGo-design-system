@@ -2,6 +2,7 @@
  * Önizlemenin `react-native`'i: React Native Web ve telefonun yazı boyu ayarı. React Native Web yazıyı piksel çizer ve ölçeği hep 1 sayar;
  * telefonda ise yazı, satır ve harf aralığı ayarla büyür. Ölçek web'deki gibi sayfanın kökünden okunur (`<html style="font-size: 200%">`),
  * böylece araç çubuğu ve denetçiler iki önizlemede aynı yolu kullanır. Büyüme iOS'taki gibi doğrusaldır; Android büyük yazıyı daha az büyütür.
+ * Satırın nerede kırılacağını telefon seçer: Android dengeler, iOS son kelimeyi tek bırakmaz. Tarayıcıya aynı istek CSS ile söylenir.
  * Telefon yazıyı dizince satırları da söyler (`onTextLayout`), React Native Web söylemez. Satırlar burada sayfadan okunur:
  * bölünen kelimeyi küçülten başlık ve buton önizlemede de telefondaki gibi davranır.
  */
@@ -84,8 +85,10 @@ function LinedText({ onTextLayout, ref, ...props }: TextProps & { onTextLayout: 
   return <web.Text {...props} ref={host as never} />;
 }
 
+const balanced = { textWrap: 'balance' } as Style;
 export function Text({ style, allowFontScaling = true, onTextLayout, ...props }: TextProps) {
-  const shown = grow(style, useFontScale() * Number(allowFontScaling) || 1);
+  const grownStyle = grow(style, useFontScale() * Number(allowFontScaling) || 1);
+  const shown = props.textBreakStrategy === 'balanced' ? [balanced, grownStyle] : grownStyle;
   return onTextLayout ? <LinedText {...props} style={shown} onTextLayout={onTextLayout} /> : <web.Text {...props} style={shown} />;
 }
 export function TextInput({ style, allowFontScaling = true, ...props }: ComponentProps<typeof web.TextInput>) {

@@ -5,6 +5,7 @@ tone: brand
 keywords:
   - "FeedbackBar"
   - "geri bildirim doğru cevap henüz değil"
+  - "correct not yet result feedback quiz check"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # FeedbackBar
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/feedback-bar--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk bir soruyu cevaplayınca, her seferinde.
+- İpucu ya da cevap gösterilecekse.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/feedback-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk bir soruyu cevaplayınca, her seferinde.
-- İpucu ya da cevap gösterilecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Görev ya da şehir bittiyse: [Celebration](celebration.md)
 - Kısa bir haber verilecekse: [Toast](toast.md)
 - Bağlantı koptuysa: [OfflineState](offline-state.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -368,10 +357,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `character-stage.size.md` | 160 px | `ref.size.160` |
-| `feedback-bar.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `feedback-bar.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `feedback-bar.character.rise` | 56 px | `ref.size.56` |
 | `feedback-bar.character.room` | 56 px | `size.control.lg` |
-| `feedback-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
+| `feedback-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `feedback-bar.gap` | 16 px | `space.sm` |
 | `feedback-bar.padding` | 24 px | `space.md` |
 | `feedback-bar.padding-short` | 16 px | `space.sm` |

@@ -16,21 +16,50 @@ const away = { transform: 'var(--_from, scale(var(--ds-scale-mark)))' };
 const boxesOf = (root: Element, items: Iterable<Element> = root.children): Boxes =>
   new Map([...items].filter((item): item is HTMLElement => item instanceof HTMLElement && !item.inert).map((item) => [item, boxIn(root, item)]));
 
+/** Kalanların sırası değişti mi? Araya giren ya da çıkan sırayı bozmaz, yeniden sıralanan liste bozar. */
+function isShuffled(was: Boxes, now: Boxes) {
+  const order = [...was.keys()].filter((item) => now.has(item));
+  return [...now.keys()].filter((item) => was.has(item)).some((item, index) => item !== order[index]);
+}
+
 /**
  * Kabın önceki hâlinden şimdikine: kalan öğe eski yerinden yenisine kayar, gelen belirir. Gelen varsa `true`.
  * Kaymalar birbirine eklenir: hızlı değişen liste yarıda kesilir, zıplamaz.
+ * Başkasının üstünden geçecek olan kaymaz, yeni yerinde belirir: sırası değişen liste ve alt satırdan üste çıkan etiket (`wraps`).
  */
-function arrange(was: Boxes, now: Boxes, settle?: boolean) {
+function arrange(was: Boxes, now: Boxes, { settle, wraps }: { settle?: boolean; wraps?: boolean | undefined } = {}) {
   let fresh = false;
+  const shuffled = isShuffled(was, now);
   for (const [item, { x, y }] of now) {
     const from = was.get(item);
     if (!from) {
       fresh = true;
       play(item, [{ opacity: 0 }, {}], 'fade');
       if (settle) play(item, [away, {}], 'place');
-    } else if (from.x !== x || from.y !== y) play(item, [{ transform: `translate(${from.x - x}px, ${from.y - y}px)` }, { transform: 'none' }], 'slide', 'add');
+    } else if (from.x === x && from.y === y) continue;
+    else if (shuffled || (wraps && from.y !== y)) play(item, [{ opacity: 0 }, {}], 'fade');
+    else play(item, [{ transform: `translate(${from.x - x}px, ${from.y - y}px)` }, { transform: 'none' }], 'slide', 'add');
   }
   return fresh;
+}
+
+/**
+ * Kabın boyu içindekiyle birlikte kayarak değişir. Ardından gelenler uygulamanındır, onlara hareket verilemez: yer birden açılsa
+ * hepsi tek karede zıplardı. `transform` dışında oynayan tek ölçü budur; kısa sürer, yalnızca içerik değişince çalışır.
+ * Dönen işlev çağrıldığı anda boyu ölçer; `now` değilse yalnızca aklında tutar.
+ */
+function roomOf(root: HTMLElement) {
+  let height = root.offsetHeight;
+  let opening: Animation | undefined;
+  return (now: boolean) => {
+    const running = opening?.playState === 'running';
+    if (running && !now) return;
+    // Yarıda değişen kap bulunduğu boydan sürer.
+    const from = running ? root.offsetHeight : height;
+    opening?.cancel();
+    height = root.offsetHeight;
+    if (now && from !== height) opening = play(root, [from, height].map((size) => ({ blockSize: `${size}px`, clipPath: 'inset(0 -100vw)' })), 'slide');
+  };
 }
 
 /** Gidenin görüntüsü: yerini hemen boşaltır, geldiği yoldan döner ve kalkar. Basılmaz, odaklanmaz, okunmaz. */
@@ -55,30 +84,43 @@ function leave(item: HTMLElement, parent: Element, root: Element, { x, y, width,
  *   giden    yerini hemen boşaltır, görüntüsü geldiği yoldan döner
  *
  * Kapla birlikte gelen öğe oynamaz.
+ *
+ *   opens    kabın boyu da kayarak değişir: ardından gelenler zıplamaz
+ *   wraps    öğeler satır satır dizilir: satırı değişen öğe öbürlerinin üstünden geçmez, yeni yerinde belirir
  */
-export const moving = (items: string) => (root: HTMLElement | null) => {
+export const moving = (items: string, { opens, wraps }: { opens?: boolean; wraps?: boolean } = {}) => (root: HTMLElement | null) => {
   // Hareketi bilmeyen test ortamında liste yine çalışır.
   if (!root?.animate) return;
   const measure = () => boxesOf(root, root.querySelectorAll(items));
   let last = measure();
+  const room = opens && roomOf(root);
+  // React Aria listesi içindekileri ikinci çizimde koyar: ilk kareden önce gelen, kapla birlikte gelmiştir.
+  let isNew = true;
+  const first = requestAnimationFrame(() => (isNew = false));
   const changes = new MutationObserver((records) => {
+    if (isNew) return seen();
     const now = measure();
     // Yerine yenisi gelen öğenin görüntüsü kalmaz: iki yazı üst üste okunmasın. Tablo satırı da tek başına çizilemez.
-    for (const { target, removedNodes } of arrange(last, now, true) ? [] : records)
+    for (const { target, removedNodes } of arrange(last, now, { settle: true, wraps }) ? [] : records)
       for (const node of removedNodes)
         for (const [item, box] of last) if (!now.has(item) && node.contains(item) && !item.matches(`tr, :is(${items}) *`)) leave(item, target as Element, root, box);
+    if (room) room(true);
     changes.takeRecords();
     last = now;
   });
   changes.observe(root, { childList: true, subtree: true });
   // Kap daralınca kayılmaz: yeni yerler yalnızca ölçülür.
-  const sizes = new ResizeObserver(() => (last = measure()));
+  const seen = () => {
+    last = measure();
+    if (room) room(false);
+  };
+  const sizes = new ResizeObserver(seen);
   sizes.observe(root);
   // Geç gelen yazı tipi de yerleri değiştirir, kabın boyu aynı kalsa bile.
   const { fonts } = root.ownerDocument;
-  const seen = () => (last = measure());
   fonts?.addEventListener('loadingdone', seen);
   return () => {
+    cancelAnimationFrame(first);
     fonts?.removeEventListener('loadingdone', seen);
     changes.disconnect();
     sizes.disconnect();

@@ -11,6 +11,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Sırayla gelme
 
+[Hareketi Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge#tarif)
+
 <figure><img src="../.gitbook/assets/sema/hareket/sirayla.svg" alt="Dört parmak sırayla basar."></figure>
 
 **Yeri:** Yan yana duran küçük parçalarda.
@@ -123,5 +125,3 @@ export default function Toes() {
 {% hint style="info" %}
 Cihazda hareket azaltma açıksa bu hareket kendiliğinden kısalır. Ayrıca kod yazmanız gerekmez.
 {% endhint %}
-
-[Hareketi Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge)

@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "TagInput"
   - "etiket ekleme etiket girişi"
+  - "tags tokens keywords emails"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # TagInput
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tag-input--belge) |
+
+## Ne zaman kullanılır
+
+- Kişi birkaç kısa şey yazacaksa: konu, öğrenci adı, e-posta.
+- Liste önceden belli değilse ya da yalnızca öneri ise.
+- Bir listeyi yapıştırıp ayırmak işe yarayacaksa.
 
 ## Canlı örnek
 
@@ -34,32 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tag-input--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Kişi birkaç kısa şey yazacaksa: konu, öğrenci adı, e-posta.
-- Liste önceden belli değilse ya da yalnızca öneri ise.
-- Bir listeyi yapıştırıp ayırmak işe yarayacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Seçenekler belli ve kısaysa: [CheckboxGroup](checkbox-group.md)
 - Listeden tek şey seçilecekse: [Combobox](combobox.md)
 - Uzun bir cümle yazılacaksa: [Textarea](textarea.md)
 - Etiketler süzgeçse: [Chip](chip.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -446,15 +435,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `chip.fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `chip.fill.plain` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
-| `chip.fill.plain-pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `chip.fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `chip.fill.plain` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `chip.fill.plain-pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `chip.radius` | 9999 px | `radius.tag` |
-| `chip.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `chip.text.plain` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `chip.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `chip.text.plain` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `chip.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `chip.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
-| `field.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
+| `field.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
 | `tag-input.gap` | 8 px | `inner.sm` |
 | `tag-input.input-width` | 80 px | `ref.size.80` |
 | `tag-input.tag-height.md` | 32 px | `size.control.xs` |

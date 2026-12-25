@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "Tooltip"
   - "bilgi balonu açıklama balonu"
+  - "hint hover help"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Tooltip
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tooltip--belge) |
+
+## Ne zaman kullanılır
+
+- Yazısız bir ikon butonunun işi daha açık anlatılacaksa.
+- Bir terim ya da sayı için kısa bir not gerekiyorsa.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tooltip--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Yazısız bir ikon butonunun işi daha açık anlatılacaksa.
-- Bir terim ya da sayı için kısa bir not gerekiyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bilgi olmadan iş yapılamıyorsa, onu ekrana yaz: [Text](text.md)
 - İçinde buton, bağlantı ya da resim olacaksa: [Popover](popover.md)
 - Bir alanın nasıl doldurulacağı anlatılacaksa, alanın açıklamasını kullan: [TextField](text-field.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -331,12 +320,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `overlay.edge` | 12 px | `inner.md` |
 | `overlay.scale` | 0.96 | `scale.layer` |
-| `tooltip.fill` | açık `#3a2462`, koyu `#f7f5ff` | `surface.inverse` |
+| `tooltip.fill` | açık `#3a2462`, koyu `#f7f5ff` | `surface.inverse` |
 | `tooltip.gap` | 8 px | `space.xs` |
 | `tooltip.padding` | 12 px | `inner.md` |
 | `tooltip.padding-block` | 8 px | `inner.sm` |
 | `tooltip.radius` | 12 px | `radius.control.xs` |
-| `tooltip.text` | açık `#ffffff`, koyu `#3a2462` | `text.inverse` |
+| `tooltip.text` | açık `#ffffff`, koyu `#3a2462` | `text.inverse` |
 | `tooltip.type` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `tooltip.width` | 280 px | `ref.size.280` |
 

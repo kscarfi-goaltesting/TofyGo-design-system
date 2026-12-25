@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "MatchPair"
   - "eşleştirme eşleştir"
+  - "match words pictures connect pairs"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # MatchPair
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Oyun](grup-oyun.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Oyun](grup-oyun.md) | React ve React Native | Çocuk | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/match-pair--belge) |
+
+## Ne zaman kullanılır
+
+- Üç ile altı kelime birlikte tekrar edilirken.
+- Kelime çizimiyle ya da kısa anlamıyla eşleştirilecekse.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/match-pair--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Üç ile altı kelime birlikte tekrar edilirken.
-- Kelime çizimiyle ya da kısa anlamıyla eşleştirilecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Parçalar kapalı duracaksa: [MemoryTile](memory-tile.md)
 - Tek bir soru sorulacaksa: [AnswerGroup](answer-group.md)
 - Kelime harf harf kurulacaksa: [SpellRow](spell-row.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -400,16 +389,16 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `match-pair.padding` | 8 px | `inner.sm` |
 | `match-pair.radius` | 20 px | `radius.control.lg` |
 | `match-pair.section-gap` | 24 px | `space.md` |
-| `match-pair.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
-| `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `word-face.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
-| `word-face.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `match-pair.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
+| `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `word-face.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
+| `word-face.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `word-face.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |
-| `word-face.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `word-face.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `word-face.fill.not-yet` | `#ffecb3` | `fill.not-yet.subtle` |
-| `word-face.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `word-face.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `word-face.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `word-face.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 
 </details>
 

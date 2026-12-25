@@ -5,6 +5,7 @@ tone: brand
 keywords:
   - "QuestionHeader"
   - "soru başlığı soru cümlesi"
+  - "question title prompt listen"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # QuestionHeader
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/question-header--belge) |
+
+## Ne zaman kullanılır
+
+- Şıklı, eşlemeli ya da yazmalı her sorunun başında.
+- Oyunda çocuğa ne yapacağı bir cümleyle söylenirken.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/question-header--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Şıklı, eşlemeli ya da yazmalı her sorunun başında.
-- Oyunda çocuğa ne yapacağı bir cümleyle söylenirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Ekranın ya da bölümün adı yazılacaksa: [Heading](heading.md)
 - Yalnızca bir kelime çalınacaksa: [AudioButton](audio-button.md)
 - Uzun bir konuşma dinletilecekse: [AudioPlayer](audio-player.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -373,8 +362,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `question-header.gap` | 16 px | `space.sm` |
 | `question-header.text-width` | 120 px | `ref.size.120` |
-| `question-header.type.narrow` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
-| `question-header.type.wide` | çocuk Atkinson Hyperlegible Next 700, 28/1.2, yetişkin Atkinson Hyperlegible Next 700, 22/1.2 | `type.question-wide` |
+| `question-header.type.narrow` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `question-header.type.wide` | çocuk Atkinson Hyperlegible Next 700, 28/1.2, yetişkin Atkinson Hyperlegible Next 700, 22/1.2 | `type.question-wide` |
 
 </details>
 

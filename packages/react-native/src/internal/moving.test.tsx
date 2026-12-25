@@ -5,6 +5,7 @@ import type { TestInstance } from 'test-renderer';
 import { getTokens, type Motion } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
+import { Opening } from './moving.tsx';
 import { ActionBar, Alert, AnswerGroup, Badge, Button, Checkbox, EmptyState, FileUpload, Indicator, Pagination, QuestionHeader, ReportCard, SearchField, Skeleton, SplitView, Table, TagInput, Text, TextField, type AppProviderProps } from '../index.ts';
 
 /**
@@ -124,12 +125,59 @@ describe('sonradan gelen parça', () => {
     }
   });
 
+  it('sıralanan tabloda satırlar birbirinin üstünden geçmez: hepsi yeni yerinde belirir', async () => {
+    const { container, update } = await render(table(people), { audience: 'adult' });
+    await update(table([...people].reverse()));
+    const appears = { from: { opacity: 0 }, to: { opacity: 1 }, duration: motion.fade.duration };
+    expect(movesIn(container)).toEqual([appears, appears]);
+  });
+
   it('gidip geri gelen etiket yeniden oturur', async () => {
     const { container, update } = await render(tags(['cat', 'dog']), { audience: 'adult' });
     await update(tags(['cat']));
     expect(movesIn(container)).toEqual([]);
     await update(tags(['cat', 'dog']));
     expect(movesIn(container)).toHaveLength(2);
+  });
+});
+
+describe('yeri kayarak açılan kap', () => {
+  const words = (message?: string) => (
+    <Opening of={message} gap={4}>
+      {message && <Text>{message}</Text>}
+    </Opening>
+  );
+  const boxIn = (container: TestInstance) => styleOf(container.queryAll((node) => styleOf(node).transitionProperty === 'height')[0]!);
+  const measure = async (container: TestInstance, height: number) => {
+    const inside = container.queryAll((node) => styleOf(node).transitionProperty === 'height')[0]!.children[0] as TestInstance;
+    await fireEvent(inside, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height } } });
+  };
+  afterEach(() => jest.useRealTimers());
+
+  it('ekranla gelenin boyu serbesttir; sonradan gelenin yeri kayarak açılır ve süre bitince yeniden serbest kalır', async () => {
+    jest.useFakeTimers();
+    const { container, update } = await render(words());
+    await measure(container, 0);
+    expect(boxIn(container).height).toBeUndefined();
+    await update(words('Not yet'));
+    // Yeni içerik ölçülene kadar eski boyunda bekler, sonra ölçülen boya kayar.
+    expect(boxIn(container)).toMatchObject({ height: 0, overflow: 'hidden', transitionDuration: motion.slide.duration, marginTop: -4 });
+    await measure(container, 29);
+    expect(boxIn(container).height).toBe(29);
+    await act(() => jest.advanceTimersByTimeAsync(motion.slide.delay + motion.slide.duration));
+    expect(boxIn(container).height).toBeUndefined();
+    // Kapanırken de bulunduğu boydan başlar.
+    await update(words());
+    expect(boxIn(container).height).toBe(29);
+    await measure(container, 0);
+    expect(boxIn(container).height).toBe(0);
+  });
+
+  it('azaltılmış harekette yer kaymaz', async () => {
+    const { container, update } = await render(words(), { motion: 'reduce' });
+    await measure(container, 0);
+    await update(words('Not yet'));
+    expect(boxIn(container).height).toBeUndefined();
   });
 });
 

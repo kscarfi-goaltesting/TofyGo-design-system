@@ -2,6 +2,7 @@ import { hasCharacter } from '@ds/brand';
 import { enMessages, type CharacterMotion } from '@ds/core';
 import { characterMotions } from '@ds/motion';
 import { characterStillSources } from '@ds/motion/native/stills';
+import { getTokens } from '@ds/tokens/native';
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { AppState, Text, type AppStateStatus } from 'react-native';
 import { render } from '../../test/render.tsx';
@@ -80,6 +81,27 @@ const comesFromEdge = hasCharacter && characterMotions['pass-by'].trim.start ===
     await screen.update(<CharacterStage motion="walk" />);
     expect([stills(screen), seen()]).toEqual([[still('walk')], [0]]);
     mockDrawing.opensAtOnce = true;
+  });
+
+  it('sahne değişince karakter tek karede boy değiştirmez, yeni boyuna oturur', async () => {
+    const small = (['stamp', 'jump'] as const).find((name) => characterMotions[name].stand);
+    if (!small) return;
+    const screen = await render(<CharacterStage motion="breathe" />);
+    type Resize = { animationName?: [{ from: { transform: object[] }; to: { transform: object[] } }]; animationDuration?: [number] };
+    const resize = () => {
+      let view = screen.getAllByTestId('lottie', hidden)[0]!;
+      while (view.parent && !(styleOf(view) as Resize).animationName) view = view.parent;
+      return styleOf(view) as Resize;
+    };
+    expect(resize().animationName).toBeUndefined();
+    await screen.update(<CharacterStage motion={small} />);
+    const { scale } = characterMotions[small].stand!;
+    const [smaller] = resize().animationName!;
+    expect(smaller.from.transform).toContainEqual({ scale: 1 / scale });
+    expect(smaller.to.transform).toContainEqual({ scale: 1 });
+    expect(resize().animationDuration).toEqual([getTokens({ theme: 'light' }).motion.place.duration]);
+    await screen.update(<CharacterStage motion="breathe" />);
+    expect(resize().animationName![0].from.transform).toContainEqual({ scale });
   });
 
   it('iz bırakan hareket bitince son karesinde kalır, öbürleri nefese döner', async () => {

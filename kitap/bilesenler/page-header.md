@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "PageHeader"
   - "sayfa başlığı üst çubuk geri"
+  - "app bar top bar title back"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # PageHeader
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/page-header--belge) |
+
+## Ne zaman kullanılır
+
+- Her ekranın en üstünde bir kez.
+- Kullanıcı nerede olduğunu ilk bakışta okumalıdır.
+- Bir önceki ekrana dönülebiliyorsa geri butonu da buradadır.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/page-header--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Her ekranın en üstünde bir kez.
-- Kullanıcı nerede olduğunu ilk bakışta okumalıdır.
-- Bir önceki ekrana dönülebiliyorsa geri butonu da buradadır.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Sayfanın içindeki bölümün adı için: [Heading](heading.md)
 - Sayfa yolun derininde duruyorsa üstüne eklenir: [Breadcrumbs](breadcrumbs.md)
 - Soru ekranında. Orada ilerleme çubuğu ve kapatma vardır: [LessonProgress](lesson-progress.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -309,7 +298,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `page-header.description-gap` | 8 px | `space.xs` |
 | `page-header.gap` | 4 px | `inner.xs` |
 | `page-header.pull` | 12 px | `ref.size.12` |
-| `page-header.text` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `page-header.text` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `page-header.text-basis` | 160 px | `ref.size.160` |
 
 </details>

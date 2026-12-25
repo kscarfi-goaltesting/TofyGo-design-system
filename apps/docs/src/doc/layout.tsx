@@ -100,6 +100,31 @@ export function Contents({ strip }: { strip?: boolean | undefined }) {
     document.addEventListener('pointerdown', close);
     return () => document.removeEventListener('pointerdown', close);
   }, [open]);
+  // Tanıtım balonu tarayıcının en üst katmanındadır, hiçbir katman sırası onu çubuğun altına almaz. Çubuğa değince gizlenir.
+  useEffect(() => {
+    const layers = new Set<HTMLElement>();
+    let frame = 0;
+    const look = () => {
+      const bar = box.current!.getBoundingClientRect();
+      for (const layer of layers) {
+        const { left, right, top, bottom } = layer.getBoundingClientRect();
+        layer.toggleAttribute('data-doc-under', left < bar.right && right > bar.left && top < bar.bottom && bottom > bar.top);
+        if (!layer.matches(':popover-open')) layers.delete(layer);
+      }
+      frame = layers.size ? requestAnimationFrame(look) : 0;
+    };
+    const track = ({ target }: Event) => {
+      if (!(target instanceof HTMLElement) || !target.matches('.doc-live :popover-open')) return;
+      layers.add(target);
+      frame ||= requestAnimationFrame(look);
+    };
+    // `toggle` köpürmez, yakalanır.
+    document.addEventListener('toggle', track, true);
+    return () => {
+      document.removeEventListener('toggle', track, true);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
   const at = items.findIndex(({ id }) => id === current);
   return (
     <nav

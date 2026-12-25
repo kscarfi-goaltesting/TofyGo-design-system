@@ -10,6 +10,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Doğru ve henüz değil
 
+[Bu ekranı Storybook'ta](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-cevap--belge) telefon, tablet ve masaüstü boyunda deneyin.
+
 ## Canlı ekran
 
 ### İlk hâli
@@ -20,7 +22,7 @@ Cevap bekleniyor: Tofy bu sırada ekranda değildir.
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-cevap--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-cevap--default&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
@@ -38,7 +40,7 @@ Cevap bekleniyor: Tofy bu sırada ekranda değildir.
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-cevap--correct&viewMode=story&example=1" %}
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-cevap--correct&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
@@ -58,7 +60,7 @@ Doğru şık açılmaz, basılan şık açık kalır; önce yeniden dinlenir.
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-cevap--not-yet&viewMode=story&example=1" %}
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-cevap--not-yet&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 

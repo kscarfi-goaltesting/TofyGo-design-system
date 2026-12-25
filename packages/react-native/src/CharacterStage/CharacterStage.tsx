@@ -1,17 +1,17 @@
-import { use, useEffect, useEffectEvent, useState } from 'react';
+import { use, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import { AppState, Image, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import LottieView from 'lottie-react-native';
 import { characterStages, shouldCharacterPlay, timing, CharacterStageTexts, useMessages, useCharacterStage, useMoment, useStore, type CharacterMotion, type CharacterStageProps as CoreCharacterStageProps } from '@ds/core';
 import { poseSources } from '@ds/art/native';
 import { hasCharacter } from '@ds/brand';
-import { characterFrame as trim, characterMotions, widePoses } from '@ds/motion';
+import { characterFrame as trim, characterMotions, standIn, widePoses } from '@ds/motion';
 import { characterMotionSources } from '@ds/motion/native/motions';
 import { characterStillSources } from '@ds/motion/native/stills';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { useAtLeast } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
-import { animate, settleFrom } from '../internal/motion.ts';
+import { animate, settleFrom, travel } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { inScene, SceneContext } from '../internal/scene.ts';
 
@@ -98,6 +98,9 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
   const now = stage.phase === 'breathing' && rested === turn ? played : stage.motion;
   // Bütün çizimler sahnenin asıl hareketindeki boyda ve yerdedir.
   const scene = use(SceneContext) ?? played;
+  /** Damga ve zıplama karakteri küçük çizer: sahne değişince karakter eski boyunda başlar, yenisine oturur. */
+  const [stood, setStood] = useState({ scene, before: scene });
+  if (stood.scene !== scene) setStood({ scene, before: stood.scene });
   const { loop, moment: own, cues } = characterMotions[now];
   const run = `${now}|${turn}`;
   /** Çizimi açılıp ekrana gelen son hareket. Hareket değişince yenisi açılana kadar yerinde durur: karakter bir an bile kaybolmaz. */
@@ -143,6 +146,10 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
   // Kare kutuya göre ölçülür: dar kapta kutuyla birlikte daralır. Saydam payı yandan taşar, bu pencere onu keser; üstü ve altı serbesttir.
   const view = full ? ({ top: `${(-100 * trim.top) / down}%`, height: `${100 / down}%` } as const) : styles.fill;
   const frame = full ? ({ left: `${50 - 50 / across}%`, width: `${100 / across}%`, height: '100%' } as const) : styles.fill;
+  const resize = useMemo(() => {
+    const from = standIn(stood.before, stood.scene);
+    return from && travel({ away: [{ translateX: `${(100 * from.x) / across}%` }, { translateY: `${100 * from.y}%` }, { scale: from.scale }], home: [{ translateX: '0%' }, { translateY: '0%' }, { scale: 1 }] });
+  }, [stood, across]);
   const place = full ? styles.fill : ({ position: 'absolute', left: 0, right: 0, top: `${100 * trim.top}%`, bottom: `${100 * trim.bottom}%` } as const);
   return (
     <View
@@ -153,7 +160,7 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
     >
       {/* Oran içeridedir: sınırlanan kutunun kendisinde Yoga yalnızca eni küçültür, boyu ilk enden hesaplar. */}
       <View style={{ width: '100%', aspectRatio: across / down }}>
-        <View style={[styles.view, view]}>
+        <Animated.View style={[styles.view, view, resize && !reducedMotion && animate([resize, t.motion.place])]}>
           {/* Hareket gelene kadar onun ilk duruşu, oynamayacaksa en anlamlı kare durur. Belirerek gelmez: hareket yarı saydam bir karenin yerini almaz. */}
           {!drawn && !posed && still && <Image source={characterStillSources[still] as never} fadeDuration={0} style={[styles.layer, frame, inScene(scene, still)]} resizeMode="contain" accessible={false} />}
           {plays &&
@@ -179,7 +186,7 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
                 style={[styles.layer, frame, inScene(scene, layer.motion), layer.run !== drawn?.run && styles.waiting]}
               />
             ))}
-        </View>
+        </Animated.View>
         {pose && (
           // Çizim baştan hazır bekler: hareket bitince araya boşluk girmez.
           <Animated.View style={[place, !posed && styles.waiting, posed && moves && animate([settleFrom(t.scale.pressed), t.motion.place])]}>

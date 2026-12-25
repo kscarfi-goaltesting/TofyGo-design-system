@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { forced, type StateName, type StateRow } from './states.ts';
 
 const read = new WeakSet<CSSStyleSheet>();
@@ -33,25 +33,26 @@ function onStyles(place: () => void): () => void {
   };
 }
 
-/** Parçanın çevresinde kalan pay: odak halkası da sığar. */
+/** Kesilen yanda parçanın çevresinde kalan pay: odak halkası da sığar. */
 const inset = 16;
+/** Kendi eni olan bileşenin penceresi, kenarı ve iç payıyla. `glance.css` ile aynıdır. */
+export const paneOf = (close: number) => close + 20;
 const focusable = 'button, a[href], input, textarea, [tabindex]';
 
 /** Bileşenin tek hâldeki kopyası: hareketsizdir, basılamaz. Hâl gerçekten yaşanmaz, bileşenin kendi stili çağrılır. */
-export function StateView({ state, row: { target = '.ds-press', focus, active, close }, children }: { state: StateName; row: StateRow; children: ReactNode }) {
+export function StateView({ state, row: { target = '.ds-press', narrow, focus, active, close }, children }: { state: StateName; row: StateRow; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const window = box.current!;
     const place = () => {
       openStates();
-      const part = [...window.querySelectorAll<HTMLElement>(target)].find((element) => element.getClientRects().length > 0);
+      const part = [target, narrow].flatMap((selector) => (selector ? [...window.querySelectorAll<HTMLElement>(selector)] : [])).find((element) => element.getClientRects().length > 0);
       if (!part) return;
       if (close) {
+        // Bileşen başından görünür: adı ve başlığı da okunur. Parça aşağıda kalıyorsa pencere yalnızca onu alacak kadar iner.
         const [outer, inner] = [window.getBoundingClientRect(), part.getBoundingClientRect()];
-        // Pencereden geniş parça ortalanmaz, başından gösterilir: yazısı baştan okunur.
-        const room = Math.min(inner.x - outer.x - inset, inner.x + inner.width / 2 - (outer.x + outer.width / 2));
-        window.scrollLeft += room;
-        window.scrollTop += inner.y + inner.height / 2 - (outer.y + outer.height / 2);
+        const top = inner.top - outer.top - window.clientTop + window.scrollTop;
+        window.scrollTop = Math.max(0, Math.min(top - inset, top + inner.height + inset - window.clientHeight));
       }
       if (state === 'focused' && active) window.querySelector<HTMLElement>(active)!.dataset.active = 'true';
       if (state === 'focused') ((focus && window.querySelector<HTMLElement>(focus)) || (part.matches(focusable) ? part : (part.querySelector<HTMLElement>(focusable) ?? part))).dataset.docState = state;
@@ -76,9 +77,9 @@ export function StateView({ state, row: { target = '.ds-press', focus, active, c
       forget();
       globalThis.clearTimeout(late);
     };
-  }, [state, target, focus, active, close]);
+  }, [state, target, narrow, focus, active, close]);
   return (
-    <div className="doc-state" ref={box} inert data-close={close}>
+    <div className="doc-state" ref={box} inert data-close={close && ''} style={close ? ({ '--_own': `${paneOf(close)}px` } as CSSProperties) : undefined}>
       {children}
     </div>
   );

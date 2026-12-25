@@ -11,6 +11,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Performans
 
+[Her bileşenin ağırlığını Storybook'ta görün](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-performans--belge#bilesenler)
+
 ## Bütçe
 
 Çocuğun soru ekranı bütün koduyla 33,5 KB. Her sayının bir sınırı var, aşılırsa yayın durur.

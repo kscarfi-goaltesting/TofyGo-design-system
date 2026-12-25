@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { TrashIcon } from '@ds/icons';
-import { AlertDialog, AppProvider, Button, Card, Heading, PageHeader, SafeAreaScreen, SegmentedControl, SoundSettings, Stack, Switch, Text, TimePicker } from '@ds/ui';
+import { Alert, AlertDialog, AppProvider, Button, Card, Heading, PageHeader, SafeAreaScreen, SegmentedControl, SoundSettings, Stack, Switch, Text, TimePicker, useAtLeast } from '@ds/ui';
 
 const looks = [
-  { value: 'phone', label: 'Same as phone' },
+  { value: 'auto', label: 'Automatic' },
   { value: 'light', label: 'Light' },
   { value: 'dark', label: 'Dark' },
 ];
@@ -18,13 +18,15 @@ export interface SettingsProps {
 /** Ebeveynin ayarları: ses, hatırlatma, görünüm ve silme. Çocuk buraya ParentGate'ten geçmeden gelmez. */
 export function Settings({ name, onDelete, onBack }: SettingsProps) {
   const [reminder, setReminder] = useState(false);
-  const [look, setLook] = useState('phone');
+  const [look, setLook] = useState('auto');
   const [asking, setAsking] = useState(false);
   const [deleted, setDeleted] = useState(false);
+  // Tek sütunda kartlar okuma sütunu kadardır: anahtar adından uzağa düşmez, satırlar aynı kenarda biter.
+  const wide = useAtLeast('lg');
 
   return (
     <AppProvider theme={look === 'light' || look === 'dark' ? look : undefined}>
-      <SafeAreaScreen width="wide" scroll>
+      <SafeAreaScreen width={wide ? 'wide' : 'default'} scroll>
         <PageHeader title="Settings" onBack={onBack} />
         <Stack gap="md" horizontalFrom="lg">
           <Stack gap="md" grow>
@@ -58,19 +60,21 @@ export function Settings({ name, onDelete, onBack }: SettingsProps) {
             </Card>
             {/* Silme en sonda durur. Buton neyi sileceğini söyler, kırmızı dolgu yalnızca onay penceresindedir. */}
             <Card size="lg">
-              <Stack gap="sm" align="start">
+              <Stack gap="sm">
                 <Heading level={2} size="card">
                   {name}’s map
                 </Heading>
                 {deleted ? (
-                  <Text>The map is deleted. {name} starts a new one next time.</Text>
+                  <Alert live tone="correct" title="The map is deleted.">
+                    {name} starts a new one next time.
+                  </Alert>
                 ) : (
-                  <>
+                  <Stack gap="sm" align="start">
                     <Text>The map keeps stamps, words and reports.</Text>
                     <Button variant="secondary" icon={TrashIcon} onPress={() => setAsking(true)}>
                       Delete the map
                     </Button>
-                  </>
+                  </Stack>
                 )}
               </Stack>
             </Card>

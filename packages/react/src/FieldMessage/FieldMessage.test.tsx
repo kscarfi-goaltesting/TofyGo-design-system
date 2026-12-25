@@ -91,17 +91,22 @@ describe('FieldMessage', () => {
     }
   });
 
-  it('gelirken iner, düzelince yerini hemen boşaltır ve döner', async () => {
+  it('gelirken iner, düzelince döner; alttakiler zıplamaz, yeri kayarak kapanır', async () => {
     const { container, update } = await render(own(), { audience: 'adult' });
     await update(own('Pick one badge.'));
     await expect.poll(() => said(container)?.getAnimations().length).toBeGreaterThan(0);
     await expect.poll(() => container.getAnimations({ subtree: true }).length).toBe(0);
-    const control = container.querySelector('[data-testid="own-control"]')!;
+    const [control, stack, message] = ['[data-testid="own-control"]', '.ds-stack', '.ds-field-message'].map((part) => container.querySelector(part)!) as [Element, Element, Element];
+    const bottom = stack.getBoundingClientRect().bottom;
     await update(own());
-    // Görüntüsü solarken alttakiler beklemez: dizi o anda kontrolde biter.
-    await expect.poll(() => container.querySelector<HTMLElement>('.ds-field-message [inert]')?.ariaHidden).toBe('true');
-    expect(container.querySelector('.ds-stack')!.getBoundingClientRect().bottom).toBe(control.getBoundingClientRect().bottom);
-    await expect.poll(() => container.querySelector('.ds-field-message')!.childElementCount).toBe(0);
+    await expect.poll(() => message.querySelector<HTMLElement>('[inert]')?.ariaHidden).toBe('true');
+    // İlk karede dizi neredeyse yerindedir, sonunda kontrolde biter.
+    expect(message.getAnimations().map((animation) => (animation.effect as KeyframeEffect).getKeyframes().map((frame) => frame['blockSize'] !== undefined))).toEqual([[true, true]]);
+    expect(stack.getBoundingClientRect().bottom).toBeGreaterThan(control.getBoundingClientRect().bottom);
+    expect(stack.getBoundingClientRect().bottom).toBeLessThanOrEqual(bottom);
+    await expect.poll(() => container.getAnimations({ subtree: true }).length).toBe(0);
+    expect(message.childElementCount).toBe(0);
+    expect(stack.getBoundingClientRect().bottom).toBe(control.getBoundingClientRect().bottom);
   });
 
   it('uzun cümle alt satıra iner, ikon ilk satırda kalır', async () => {

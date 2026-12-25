@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "Dialog"
   - "pencere açılır pencere onay silme uyarısı"
+  - "modal popup confirm alert delete"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Dialog
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/dialog--belge) |
+
+## Ne zaman kullanılır
+
+- Sayfadan ayrılmadan kısa bir form doldurulacaksa: sınıfın adını değiştirmek.
+- Yetişkine kısa bir bilgi gösterilecek ve tek işle kapanacaksa: sınıfın kodu.
 
 ## Canlı örnek
 
@@ -35,32 +41,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/dialog--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Sayfadan ayrılmadan kısa bir form doldurulacaksa: sınıfın adını değiştirmek.
-- Yetişkine kısa bir bilgi gösterilecek ve tek işle kapanacaksa: sınıfın kodu.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Geri alınamayan bir iş onaylanacaksa: [AlertDialog](alert-dialog.md)
 - Yalnızca bir şeyin olduğunu söylüyorsan: [Toast](toast.md)
 - Uzun bir liste ya da seçim gösterilecekse: [Sheet](sheet.md)
 - Çocuk bir ekrandan çıkıyorsa pencere açma, doğrudan çıksın: [IconButton](icon-button.md)
 - Ayarlar ya da mağaza çocuk ekranından açılacaksa: [ParentGate](parent-gate.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

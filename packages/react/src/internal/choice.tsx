@@ -74,7 +74,7 @@ export function Choice({ type, label, hideLabel, description, icon, size = 'md',
     </span>
   );
   return (
-    <label className={cx('ds-choice', 'ds-press', className)} data-size={size} data-status={status} data-control-at={controlAt} data-readonly={readOnly || undefined}>
+    <label className={cx('ds-choice', 'ds-press', className)} data-size={size} data-status={status} data-control-at={controlAt} data-bare={hideLabel || undefined} data-readonly={readOnly || undefined}>
       <input
         {...input}
         type={type}

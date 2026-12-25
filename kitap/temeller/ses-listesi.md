@@ -10,6 +10,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Ses listesi
 
+[Sesleri Storybook'ta dinleyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge#studyo)
+
 <figure><img src="../.gitbook/assets/sema/ses/aileler.svg" alt="Dört ses ailesi: tahta, kâğıt, mürekkep, ıslık"></figure>
 
 Çizgideki her nokta bir sestir; sağa gittikçe ses yükselir.
@@ -79,5 +81,3 @@ Tofy. Kelime söylemez, sesini duyurur.
 | Tofy şaşırıyor | `character-found` | 457 ms | -22 LUFS |
 | Tofy düşünüyor | `character-think` | 1099 ms | -28 LUFS |
 | Tofy dinleniyor | `character-rest` | 2251 ms | -27 LUFS |
-
-[Sesleri Storybook'ta dinleyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge)

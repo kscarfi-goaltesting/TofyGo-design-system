@@ -32,7 +32,7 @@ export default {
     { topic: 'Uzun metin', text: 'Seçilenin adı 320 pikselden sonra kısalır, sayı görünür kalır. Tam adı listede yazar ve okunur. Liste, butonu dar olsa da en az 240 pikseldir: kelime bölünmez.' },
     { topic: 'Çok süzgeç', text: 'Geniş kapta da iki satırı aşacaksa tek butona iner.' },
     { topic: 'Boş hâl', text: 'Kayıt kalmazsa listenin yerine ne yapılacağını yazan bir cümle koy. Süzgeçler yerinde kalır.' },
-    { topic: 'Hata hâli', text: 'Kendisinin hatası yoktur. Liste yüklenemediyse listenin yerinde `ErrorState` durur, seçim silinmez.' },
+    { topic: 'Hata hâli', text: 'Kendisinin hatası yoktur. Liste yüklenemediyse yerine `Alert` konur, seçim silinmez.' },
   ],
   motion: {
     story: 'OnReports',

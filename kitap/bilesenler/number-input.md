@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "NumberInput"
   - "sayı alanı adet artır azalt"
+  - "number stepper quantity increment plus minus"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # NumberInput
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/number-input--belge) |
+
+## Ne zaman kullanılır
+
+- Yetişkin küçük bir sayıyı ayarlıyorsa: günlük süre, sınıf mevcudu.
+- Tam değer önemliyse ve birkaç basışla ulaşılıyorsa.
 
 ## Canlı örnek
 
@@ -34,31 +40,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/number-input--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Yetişkin küçük bir sayıyı ayarlıyorsa: günlük süre, sınıf mevcudu.
-- Tam değer önemliyse ve birkaç basışla ulaşılıyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yaklaşık bir değer yetiyorsa: [Slider](slider.md)
 - Telefon ya da okul numarasıysa: o bir sayı değil, yazıdır: [TextField](text-field.md)
 - Birkaç hazır değer yetiyorsa: [SegmentedControl](segmented-control.md)
 - Çocuk sayı yazacaksa: [NumberPad](number-pad.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

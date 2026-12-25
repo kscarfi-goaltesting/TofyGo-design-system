@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Logo"
   - "logo marka"
+  - "brand wordmark"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Logo
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/logo--belge) |
+
+## Ne zaman kullanılır
+
+- Açılış, giriş ve paylaşım ekranında uygulamanın kim olduğunu söylemek için.
+- Ebeveyn raporunun ve basılacak bir sayfanın altında.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/logo--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Açılış, giriş ve paylaşım ekranında uygulamanın kim olduğunu söylemek için.
-- Ebeveyn raporunun ve basılacak bir sayfanın altında.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Çocuk zaten uygulamanın içindeyse: her ekranda logo durmaz: [PageHeader](page-header.md)
 - Tofy bir şey anlatacaksa: [CharacterStage](character-stage.md)
 - Yalnızca bir süs gerekiyorsa: dev pati izi: [Surface](surface.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -280,8 +269,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `logo.color.first` | açık `#3a2462`, koyu `#ffffff` | `logo.first` |
-| `logo.color.second` | açık `#8350da`, koyu `#b596e9` | `logo.second` |
+| `logo.color.first` | açık `#3a2462`, koyu `#ffffff` | `logo.first` |
+| `logo.color.second` | açık `#8350da`, koyu `#b596e9` | `logo.second` |
 | `logo.height.sm` | 32 px | `ref.size.32` |
 | `logo.height.md` | 48 px | `ref.size.48` |
 | `logo.height.lg` | 96 px | `ref.size.96` |

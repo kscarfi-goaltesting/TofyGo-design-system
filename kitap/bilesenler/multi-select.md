@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "MultiSelect"
   - "çoklu seçim listesi birden çok seçim"
+  - "multiple select dropdown checkbox list"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # MultiSelect
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 17 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/multi-select--belge) |
+
+## Ne zaman kullanılır
+
+- Beş ya da daha çok seçenekten birkaçı seçilecekse: sınıflar, günler, iller.
+- Seçim bir formun parçasıysa ve yer darsa.
+- Aynı iş birden çok yere birden uygulanacaksa: ödevi üç sınıfa vermek.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 17 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/multi-select--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Beş ya da daha çok seçenekten birkaçı seçilecekse: sınıflar, günler, iller.
-- Seçim bir formun parçasıysa ve yer darsa.
-- Aynı iş birden çok yere birden uygulanacaksa: ödevi üç sınıfa vermek.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Beşten az seçenek varsa: [CheckboxGroup](checkbox-group.md)
 - Yalnızca biri seçilecekse: [Select](select.md)
 - Kişi listede olmayan bir kelime ekleyecekse: [TagInput](tag-input.md)
 - Seçim bir listeyi hemen süzecekse: [FilterBar](filter-bar.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

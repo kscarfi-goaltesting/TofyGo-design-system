@@ -197,7 +197,13 @@ export const Form = {
 };
 
 /** Hata sayısı. Bir hatada özet çizilmez, odak alana gider; yine de tek başına kullanılabilir. */
-export const ErrorSummary = { title: (count: number) => `${counted(count, 'thing', 'things')} to fix` };
+export const ErrorSummary = {
+  title: (count: number) => `${counted(count, 'thing', 'things')} to fix`,
+  /** Düzelen satırın tikinin adı. */
+  fixed: 'Fixed',
+  /** Hepsi düzelince başlık. */
+  allFixed: 'All fixed',
+};
 
 export const MultiSelect = {
   placeholder: 'Pick one or more',

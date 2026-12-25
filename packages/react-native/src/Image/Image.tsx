@@ -41,7 +41,8 @@ export function Image({ source, alt, ratio = '4:3', fit = 'cover', corner = 'inn
     >
       {/* Oran bir en küçük yüksekliktir: görselin yerine gelen yazı sığmazsa çerçeve uzar. `aspectRatio` uzamaya izin vermezdi. */}
       <View style={{ paddingBottom: `${(100 * down) / across}%` }} />
-      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: t.image.fill, opacity: state === 'ready' ? 0 : 1 }, change]} />
+      {/* Köşesiz çizimin yeri de yuvarlaktır. */}
+      <Animated.View style={[StyleSheet.absoluteFill, { borderRadius: t.image.radius.inner, backgroundColor: t.image.fill, opacity: state === 'ready' ? 0 : 1 }, change]} />
       {state !== 'empty' && (
         <Animated.View style={[StyleSheet.absoluteFill, { opacity: state === 'ready' ? 1 : 0 }, change]} aria-hidden>
           <NativeImage

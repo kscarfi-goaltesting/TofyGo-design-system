@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "Textarea"
   - "çok satırlı yazı alanı not mesaj"
+  - "multiline input message long text"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Textarea
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 11 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/textarea--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk bir iki cümle yazacaksa.
+- Öğretmen sınıfa not bırakacaksa.
+- Yetişkin bir sorunu kendi sözleriyle anlatacaksa.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 11 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/textarea--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk bir iki cümle yazacaksa.
-- Öğretmen sınıfa not bırakacaksa.
-- Yetişkin bir sorunu kendi sözleriyle anlatacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Cevap bir iki kelimeyse: [TextField](text-field.md)
 - Çocuk bir kelimeyi harf harf kuracaksa: [SpellRow](spell-row.md)
 - Cevap birkaç seçenekten biriyse: [AnswerGroup](answer-group.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

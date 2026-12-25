@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "OfflineState"
   - "çevrimdışı internet yok bağlantı yok"
+  - "offline no internet connection error retry"
   - "Durum"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # OfflineState
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/offline-state--belge) |
+
+## Ne zaman kullanılır
+
+- Ekranın içeriği internetten gelecekken bağlantı yoksa.
+- Kartın içeriği gelmediyse ama ekranın kalanı çalışıyorsa.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/offline-state--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Ekranın içeriği internetten gelecekken bağlantı yoksa.
-- Kartın içeriği gelmediyse ama ekranın kalanı çalışıyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Ekran çalışıyor, yalnızca bağlantı zayıfsa: [Banner](banner.md)
 - İçerik henüz hiç yoksa: [EmptyState](empty-state.md)
 - Cevap hâlâ bekleniyorsa: [LoadingState](loading-state.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

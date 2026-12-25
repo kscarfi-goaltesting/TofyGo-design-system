@@ -11,6 +11,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Kartın dönmesi
 
+[Hareketi Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge#tarif)
+
 <figure><img src="../.gitbook/assets/sema/hareket/kart.svg" alt="Kart döner, arkası görünür."></figure>
 
 **Yeri:** Kelime kartında ve hafıza oyununda.
@@ -144,5 +146,3 @@ export default function Flip() {
 {% hint style="info" %}
 Cihazda hareket azaltma açıksa bu hareket kendiliğinden kısalır. Ayrıca kod yazmanız gerekmez.
 {% endhint %}
-
-[Hareketi Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge)

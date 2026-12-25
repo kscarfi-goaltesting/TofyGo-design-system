@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "Timestamp"
   - "zaman damgası ne kadar önce saat"
+  - "time ago relative date clock"
   - "Veri ve içerik"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Timestamp
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/timestamp--belge) |
+
+## Ne zaman kullanılır
+
+- Son dersin, raporun ya da bildirimin zamanı için.
+- Bir adın yanında: "Report sent: 12 minutes ago".
+- Tabloda ve listede "ne kadar yeni" sorusuna cevap vermek için.
 
 ## Canlı örnek
 
@@ -34,31 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/timestamp--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Son dersin, raporun ya da bildirimin zamanı için.
-- Bir adın yanında: "Report sent: 12 minutes ago".
-- Tabloda ve listede "ne kadar yeni" sorusuna cevap vermek için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Olanlar sırasıyla anlatılacaksa: [Timeline](timeline.md)
 - Gün seçilecekse: [DatePicker](date-picker.md)
 - Çocuğun geldiği günler gösterilecekse: [VisitedDays](visited-days.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

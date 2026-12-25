@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Card"
   - "kart kutu"
+  - "panel tile container box"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Card
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/card--belge) |
+
+## Ne zaman kullanılır
+
+- Bir şehri, oyunu ya da sınıfı özetlemek için.
+- Birkaç seçenek arasından birini kartla seçtirmek için.
+- Formu ya da raporu zeminden ayırmak için.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/card--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir şehri, oyunu ya da sınıfı özetlemek için.
-- Birkaç seçenek arasından birini kartla seçtirmek için.
-- Formu ya da raporu zeminden ayırmak için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Alt alta çok sayıda benzer satır varsa: [ListItem](list-item.md)
 - Bir oyuna girilecekse: [GameCard](game-card.md)
 - Marka rengiyle büyük bir an anlatılacaksa: [Surface](surface.md)
 - Sorunun şıkkıysa: [AnswerOption](answer-option.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -415,17 +404,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `card.basis` | 280 px | `ref.size.280` |
-| `card.border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `card.disabled-fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `card.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `card.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `card.border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `card.disabled-fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `card.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `card.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `card.padding.md` | 16 px | `space.sm` |
 | `card.padding.lg` | 24 px | `space.md` |
-| `card.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `card.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `card.radius` | 24 px | `radius.card` |
-| `card.selected-border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `card.selected-fill` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
-| `card.selected-pressed` | açık `#e3ddfc`, koyu `#3a2462` | `surface.selected-pressed` |
+| `card.selected-border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `card.selected-fill` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `card.selected-pressed` | açık `#e3ddfc`, koyu `#3a2462` | `surface.selected-pressed` |
 
 </details>
 

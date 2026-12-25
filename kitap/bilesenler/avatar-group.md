@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "AvatarGroup"
   - "profil resimleri sınıf"
+  - "users people facepile members"
   - "Yazı ve düzen"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # AvatarGroup
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/avatar-group--belge) |
+
+## Ne zaman kullanılır
+
+- Bir kartta "bu sınıfta kimler var" sorusuna bir bakışta yanıt vermek için.
+- Ailedeki çocukları tek satırda göstermek için.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/avatar-group--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir kartta "bu sınıfta kimler var" sorusuna bir bakışta yanıt vermek için.
-- Ailedeki çocukları tek satırda göstermek için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Her kişiye ayrı ayrı dokunulacaksa: [ChildRow](child-row.md)
 - Tek kişi varsa: [Avatar](avatar.md)
 - Yalnızca kaç kişi olduğu önemliyse: "24 children" yaz: [Text](text.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -293,8 +282,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `avatar.gap.sm` | 4 px | `inner.xs` |
 | `avatar.gap.md` | 4 px | `inner.xs` |
 | `avatar.gap.lg` | 8 px | `inner.sm` |
-| `avatar.more.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `avatar.more.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
+| `avatar.more.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `avatar.more.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
 | `avatar.radius.sm` | 12 px | `radius.place.sm` |
 | `avatar.radius.md` | 20 px | `radius.place.md` |
 | `avatar.radius.lg` | 32 px | `radius.place.xl` |

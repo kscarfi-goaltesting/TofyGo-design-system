@@ -16,11 +16,11 @@ keywords:
 
 # Yeni marka çıkarma
 
+[On ekranı Storybook'ta üç markayla yan yana görün](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-markalar--belge)
+
 Aynı bileşenler başka bir ürünün rengi, yazısı ve sesiyle açılır. Bir klasör eklersiniz, bileşen koduna dokunmazsınız.
 
 <figure><img src="../.gitbook/assets/marka/uc-marka.png" alt="Aynı cevap ekranı üç markada: TofyGo mor ve yuvarlak, Kerte petrol yeşili ve keskin köşeli, Pırpır mavi ve hap biçimli"><figcaption><p>Soldan sağa TofyGo, Kerte ve Pırpır. Son ikisi deneme için uydurduğumuz markalardır.</p></figcaption></figure>
-
-[On ekranı üç markada yan yana açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-markalar--belge)
 
 ## Sizden istenenler
 

@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "Breadcrumbs"
   - "sayfa yolu içerik haritası"
+  - "path trail hierarchy"
   - "Gezinme"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Breadcrumbs
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/breadcrumbs--belge) |
+
+## Ne zaman kullanılır
+
+- Sayfa en az iki düzey derindedir: raporlar, sınıf, çocuk.
+- Öğretmen aynı sınıfın öbür çocuklarına sık döner.
+- Sayfaya bir e-postadan gelinmiş olabilir.
 
 ## Canlı örnek
 
@@ -34,31 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/breadcrumbs--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Sayfa en az iki düzey derindedir: raporlar, sınıf, çocuk.
-- Öğretmen aynı sınıfın öbür çocuklarına sık döner.
-- Sayfaya bir e-postadan gelinmiş olabilir.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek üst sayfa varsa: [PageHeader](page-header.md)
 - Adımlar sırayla yapılıyorsa: [Stepper](stepper.md)
 - Çocuk ekranında. Çocuk geri butonunu kullanır: [PageHeader](page-header.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -357,7 +346,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `breadcrumbs.arrow` | açık `#5f5180`, koyu `#d7cbf7` | `icon.soft` |
+| `breadcrumbs.arrow` | açık `#5f5180`, koyu `#d7cbf7` | `icon.soft` |
 | `breadcrumbs.arrow-size` | 16 px | `ref.size.16` |
 | `breadcrumbs.current.sm` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 | `breadcrumbs.current.md` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
@@ -365,10 +354,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `breadcrumbs.height.sm` | 32 px | `size.control.xs` |
 | `breadcrumbs.height.md` | 40 px | `size.control.sm` |
 | `breadcrumbs.padding` | 8 px | `inner.sm` |
-| `breadcrumbs.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `breadcrumbs.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `breadcrumbs.radius` | 12 px | `radius.control.xs` |
-| `breadcrumbs.text.current` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `breadcrumbs.text.link` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
+| `breadcrumbs.text.current` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `breadcrumbs.text.link` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
 | `breadcrumbs.type.sm` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `breadcrumbs.type.md` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `link.underline.default` | 2 px | `ref.size.2` |

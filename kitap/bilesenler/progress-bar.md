@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "ProgressBar"
   - "ilerleme çubuğu yüzde"
+  - "progress loading percent upload"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ProgressBar
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/progress-bar--belge) |
+
+## Ne zaman kullanılır
+
+- Haftanın kelimesi, dosyanın yüklenmesi gibi sayılabilen bir iş sürerken.
+- Süresi belli olmayan ama birkaç saniyeden uzun süren işte: `value={null}`.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/progress-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Haftanın kelimesi, dosyanın yüklenmesi gibi sayılabilen bir iş sürerken.
-- Süresi belli olmayan ama birkaç saniyeden uzun süren işte: `value={null}`.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Görevin içindeki soru sayısı gösterilecekse: [LessonProgress](lesson-progress.md)
 - Okuma, dinleme, konuşma ve yazma gösterilecekse: [SkillProgress](skill-progress.md)
 - Bekleme kısaysa: [Spinner](spinner.md)
 - Kurulumun adımları gösterilecekse: [Stepper](stepper.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -400,13 +389,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
-| `progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
+| `progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `progress.height.sm` | 8 px | `ref.size.8` |
 | `progress.height.md` | 12 px | `ref.size.12` |
 | `progress.height.lg` | 20 px | `ref.size.20` |
 | `progress.radius` | 9999 px | `radius.bar` |
-| `progress-bar.danger-fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
+| `progress-bar.danger-fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
 | `progress-bar.gap` | 8 px | `space.xs` |
 | `progress-bar.label` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `progress-bar.least` | 64 px | `ref.size.64` |

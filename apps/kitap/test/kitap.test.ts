@@ -1,13 +1,17 @@
 // Kitabın kendisi: menü, bloklar, bağlantılar, görseller, sözler ve tazelik.
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, globSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
-import { root } from '../../../scripts/lib/components.ts';
+import { iconMeta } from '@ds/icons/meta';
+import { components, root } from '../../../scripts/lib/components.ts';
+import { unknownNames } from '../../../scripts/lib/docs-check.ts';
 import { stale } from '../../../scripts/kitap.ts';
+import { tokenPage } from '../src/ara.ts';
 import { pictureLimit } from '../src/gorsel-siniri.ts';
 import { files, folder, frontMatter, read, summary } from '../src/kitap.ts';
-import { parse, render, resolve, type Rendered } from '../src/markdown.ts';
-import { address } from '../src/sayfalar.ts';
+import { parse, render, resolve, textOf, type Rendered } from '../src/markdown.ts';
+import { address, screens } from '../src/sayfalar.ts';
+import { tokens } from '../src/sema.ts';
 
 const { pages, byPath } = read();
 const collect = (problems: string[]) => assert.deepEqual(problems, [], `\n${problems.slice(0, 20).join('\n')}`);
@@ -73,6 +77,105 @@ test('bütün sayfalar çizilir; iç bağlantı ve çapa kırık değil', () => 
 test('adım başlığının metni tek parçadır: içindeki kod ayrı sütuna düşmez', () => {
   const { html } = render(byPath.get('baslangic/kurulum.md')!, byPath, '/');
   assert.match(html, /<li><h2 class="adim" id="[^"]+"><span>Uygulamayı <code>Root<\/code> ile açın<\/span><\/h2>/);
+});
+
+// ─── Storybook ─────────────────────────────────────────────────────
+/** Storybook'un yazılı sayfaları: kimliği, adı ve bölümlerinin durduğu kod. */
+const twins = globSync('apps/docs/src/pages/*.mdx', { cwd: root }).map((file) => {
+  const [, id, title] = /<Meta id="([^"]+)" title="([^"]+)"/.exec(readFileSync(root + file, 'utf8'))!;
+  return { id: `${id}--belge`, name: title!.split('/').at(-1)!, code: readFileSync(root + file.replace('.mdx', '.tsx'), 'utf8') };
+});
+/** Adı orada başka olan ya da orada bir bölüme karşılık gelen sayfalar. Ötekiler adından bulunur. */
+const otherName: Record<string, string> = {
+  'baslangic/README.md': 'baslangic--belge', 'baslangic/yeni-marka.md': 'temel-markalar--belge', 'temeller/token-listesi.md': 'temel-tokenlar--belge', 'temeller/ikon-listesi.md': 'temel-ikonlar--belge',
+  'temeller/ses-listesi.md': 'temel-ses--belge', 'temeller/tofy-hareketleri.md': 'temel-character--belge',
+};
+const twinOf = (path: string, title: string): string | undefined => {
+  const [, folder, id] = /^(\w+)\/([\w-]+)\.md$/.exec(path) ?? [];
+  if (folder === 'bilesenler') return components.some((component) => component.id === id) ? `${id}--belge` : undefined;
+  if (folder === 'ekranlar') return id === 'README' ? undefined : `ekranlar-${id}--belge`;
+  if (folder === 'hareket') return id === 'README' ? undefined : 'temel-hareket--belge';
+  return otherName[path] ?? twins.find(({ name }) => name === title)?.id;
+};
+const storybookLinks = (source: string) => [...source.matchAll(/storybook\/\?path=\/docs\/([\w-]+)(?:#([\w-]+))?/g)].map(([, id, section]) => ({ id: id!, section }));
+
+test('Storybook’ta eşi olan her sayfa daha başında oraya bağlanır', () => {
+  const paired = pages.flatMap(({ path, title, source }) => (twinOf(path, title) ? [{ path, id: twinOf(path, title), first: storybookLinks(source.split('\n## ')[0]!)[0]?.id }] : []));
+  collect(paired.filter(({ id, first }) => first !== id).map(({ path, id }) => `${path}: ilk bölümden önce ${id} bağlantısı yok`));
+  // Storybook'ta yazılı sayfası olup kitapta karşılığı bağlanmayan kalmasın.
+  const linked = new Set(pages.flatMap(({ source }) => storybookLinks(source).map(({ id }) => id)));
+  collect(twins.filter(({ id }) => !linked.has(id)).map(({ id }) => `Storybook'taki ${id} sayfasına kitaptan gidilemiyor`));
+  assert.ok(paired.length > 160);
+});
+
+test('Storybook bağlantısı var olan sayfaya ve bölüme gider', () => {
+  const known = new Set([...twins.map(({ id }) => id), ...components.map(({ id }) => `${id}--belge`), ...screens().map(({ id }) => `ekranlar-${id}--belge`)]);
+  collect(
+    pages.flatMap(({ path, source }) =>
+      storybookLinks(source).flatMap(({ id, section }) => {
+        if (!known.has(id)) return [`${path}: Storybook'ta ${id} yok`];
+        const code = twins.find((twin) => twin.id === id)?.code;
+        return section && !code?.includes(`id="${section}"`) ? [`${path}: ${id} sayfasında #${section} bölümü yok`] : [];
+      }),
+    ),
+  );
+});
+
+// ─── Sayfa düzeni ──────────────────────────────────────────────────
+test('bileşen sayfası ne zaman kullanıldığıyla başlar, örneği hemen arkasındadır', () => {
+  const wrong = components.filter(({ id }) => !/^[^#]*\n## Ne zaman kullanılır\n[^#]*\n## Canlı örnek\n/.test(byPath.get(`bilesenler/${id}.md`)!.source));
+  assert.deepEqual(wrong.map(({ id }) => id), []);
+});
+
+test('Başlarken sayfasında bölümün bütün sayfalarının kartı ve dört rolün yolu durur', () => {
+  const start = byPath.get('baslangic/README.md')!.source;
+  const inside = pages.filter(({ path }) => /^baslangic\/(?!README)/.test(path)).map(({ path }) => path.slice('baslangic/'.length));
+  assert.deepEqual(inside.filter((path) => !start.includes(`<td><a href="${path}">`)), []);
+  // İlk sayfa ile Başlarken aynı kişiye aynı yolu gösterir.
+  const paths = (path: string, parts: RegExp) => Object.fromEntries([...byPath.get(path)!.source.matchAll(parts)].map(([, name, body]) => [name, [...body!.matchAll(/^\d\. \[[^\]]+\]\(([^)]+)\)/gm)].map(([, to]) => resolve(path, to!))]));
+  const home = paths('README.md', /\{% tab title="([^"]+)" %\}([\s\S]*?)\{% endtab %\}/g);
+  assert.deepEqual(paths('baslangic/README.md', /\n### ([^\n]+)\n([\s\S]*?)\{% endcolumn %\}/g), home);
+  assert.deepEqual(Object.keys(home), ['Tasarımcı', 'Geliştirici', 'İçerik yazarı', 'Yönetici']);
+  assert.ok(Object.values(home).every(({ length }) => length === 3));
+});
+
+test('token listesinde her anlamsal token bir kez, açılan ailesinin içinde ve kendi kimliğiyle durur', () => {
+  const { html } = render(byPath.get('temeller/token-listesi.md')!, byPath, '/');
+  const inside = [...html.matchAll(/<details[\s\S]*?<\/details>/g)].flatMap(([family]) => [...family.matchAll(/<tr id="([^"]+)">/g)].map(([, id]) => id!));
+  assert.deepEqual([...inside].sort(), tokens.filter(({ layer }) => layer === 'semantic').map(({ id }) => id).sort());
+  assert.match(html, /<div class="suzgec yalniz-js"><label for="suzgec">/);
+  assert.equal(byPath.get('temeller/token-listesi.md')!.slug, tokenPage);
+});
+
+test('kod satırları tek tek durur: alta inen satır kendi girintisinden sürer, kopyalanan kod değişmez', () => {
+  const page = byPath.get('baslangic/ilk-ekran.md')!;
+  const code = /```tsx\n([\s\S]*?)\n```/.exec(page.source)![1]!.trimEnd();
+  const box = /<pre><code>([\s\S]*?)<\/code><\/pre>/.exec(render(page, byPath, '/').html)![1]!;
+  const lines = [...box.matchAll(/<span class="satir"(?: style="--g:(\d+)")?>/g)].map(([, indent]) => Number(indent ?? 0));
+  assert.deepEqual(lines, code.split('\n').map((line) => Math.min(line.search(/\S|$/), 10)));
+  assert.equal(textOf(box), code);
+});
+
+test('telefon için çizilen ekran kitapta da telefon genişliğinde durur', () => {
+  const phones = screens().filter(({ phone }) => phone);
+  assert.ok(phones.length >= 9);
+  for (const { id, stories } of phones) assert.equal((render(byPath.get(`ekranlar/${id}.md`)!, byPath, '/').html.match(/ data-telefon>/g) ?? []).length, 2 * stories.length, id);
+});
+
+// ─── Söz ve sayı ───────────────────────────────────────────────────
+test('elle yazılan sayfanın andığı her bileşen vardır', () => {
+  // Sürüm notu eski adları bilerek anar.
+  collect(pages.filter(({ generated, path }) => !generated && path !== 'surumler.md').flatMap(({ path, source }) => unknownNames([source.replace(/```[\s\S]*?```/g, '')]).map((problem) => `${path}: ${problem}`)));
+  assert.equal(unknownNames(['Liste gelmezse `ErrorState` durur.', '`Alert`, `<Button>`, `Stack gap="xs"` ve `Alert.Title`', '`SafeAreaProvider`']).length, 1);
+});
+
+test('ikon sayfası gerçek hareket sayısını söyler ve her hareketten bir ikon oynatır', () => {
+  const kinds = new Set(iconMeta.flatMap(({ motion }) => motion ?? []));
+  assert.match(byPath.get('temeller/ikonlar.md')!.source, new RegExp(`\\n${kinds.size} hareket var`));
+  const drawing = readFileSync(`${folder}.gitbook/assets/sema/ikonlar/hareket.svg`, 'utf8');
+  const delays = [...new Set([...drawing.matchAll(/\) (\d+)ms\b/g)].map(([, at]) => Number(at)))];
+  assert.equal(delays.length, kinds.size, 'aynı anda tek ikon oynar');
+  assert.ok(Math.max(...delays) + 420 < 5000, 'tur beş saniyeyi geçmez');
 });
 
 test('görseller yerinde, alternatif metinleri yazılı', () => {

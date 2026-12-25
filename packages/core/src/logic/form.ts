@@ -13,6 +13,8 @@ export interface FormProblem {
   label?: string | undefined;
   /** Sayfada bu adla bir alan var mı? Form kendisi yazar. Alanı olmayan hatanın satırı basılmaz, yalnızca okunur. */
   hasField?: boolean | undefined;
+  /** Düzeldi: satırı listede kalır ve tik alır. Listeden çıkarılsaydı yazılan alan parmağın altında yukarı kayardı. */
+  fixed?: boolean | undefined;
 }
 
 /** Hata tablosunu listeye çevirir. Sıra tabloda yazılan sıradır. */
@@ -92,7 +94,8 @@ export function useForm({ validate, check, onSubmit, errors: sent, phase: given 
   const [first] = useState(sent);
   const [returned, setReturned] = useState<FormErrors>(sent ?? none);
   const [missed, setMissed] = useState(0);
-  const [listed, setListed] = useState(formProblems(returned).length > 1);
+  // Son hatalı gönderişte bulunanlar. Düzelen de burada kalır, form kabul edilince hepsi kalkar.
+  const [found, setFound] = useState<readonly FormProblem[]>(() => (formProblems(returned).length > 1 ? formProblems(returned) : []));
   const [labels, setLabels] = useState<Readonly<Record<string, string | undefined>>>({});
   const fields = useRef(new Map<string, FormField>());
   const reported = useRef(new Map<string, string>());
@@ -103,16 +106,16 @@ export function useForm({ validate, check, onSubmit, errors: sent, phase: given 
 
   // Liste sayfadaki sırayı izler. Alanı olmayan hata başta durur: onu düzeltecek yer aşağıda yoktur.
   const order = Object.keys(labels);
-  const problems = formProblems({ ...returned, ...Object.fromEntries(still.map((name) => [name, now[name]])) })
-    .map((problem) => ({ ...problem, label: labels[problem.name], hasField: problem.name in labels }))
-    .sort((one, other) => order.indexOf(one.name) - order.indexOf(other.name));
+  const placed = (list: readonly FormProblem[]) =>
+    list.map((problem) => ({ ...problem, label: labels[problem.name], hasField: problem.name in labels })).sort((one, other) => order.indexOf(one.name) - order.indexOf(other.name));
+  const problems = placed(formProblems({ ...returned, ...Object.fromEntries(still.map((name) => [name, now[name]])) }));
   const key = JSON.stringify(problems);
   const errors = useMemo<FormErrors>(() => Object.fromEntries((JSON.parse(key) as FormProblem[]).map(({ name, message }) => [name, message])), [key]);
 
   /** Hatalı döndüyse sayar. Çok hata ya da sayfada yeri olmayan hata varsa hepsi üstte listelenir. */
   const miss = (found: FormProblem[], early = false) => {
     if (found.length === 0) return false;
-    setListed(found.length > 1 || found.some(({ name }) => !fields.current.has(name)));
+    setFound(found.length > 1 || found.some(({ name }) => !fields.current.has(name)) ? found : []);
     setLabels(Object.fromEntries([...fields.current].map(([name, { label }]) => [name, label])));
     if (!early) setMissed((count) => count + 1);
     setOwn('idle');
@@ -128,7 +131,9 @@ export function useForm({ validate, check, onSubmit, errors: sent, phase: given 
   }, [sent]);
   const finish = (result: void | FormErrors, saved: FormPhase) => {
     setReturned(result ?? none);
-    if (!miss(formProblems(result ?? none))) setOwn(saved);
+    if (miss(formProblems(result ?? none))) return;
+    setFound([]);
+    setOwn(saved);
   };
   const submit = () => {
     if (phase === 'saving') return;
@@ -146,6 +151,7 @@ export function useForm({ validate, check, onSubmit, errors: sent, phase: given 
     result.then(
       (value) => finish(value, 'saved'),
       (error: unknown) => {
+        setFound([]);
         setOwn('failed');
         reportCaught(error);
       },
@@ -184,8 +190,8 @@ export function useForm({ validate, check, onSubmit, errors: sent, phase: given 
   return {
     phase,
     problems,
-    /** Hatalar üstte listelensin mi? Liste, içindeki son hata düzelene kadar durur. */
-    listed: listed && problems.length > 0,
+    /** Formun üstünde listelenenler. Düzelen satır `fixed` olur ve yerinde kalır; tek hatada liste yoktur. */
+    listed: placed(found).map((problem) => ({ ...problem, message: errors[problem.name] ?? problem.message, fixed: !errors[problem.name] })),
     /** Kaç kez hatayla döndü. Değişince odak listeye, tek hata varsa alanına gider. */
     missed,
     scope,

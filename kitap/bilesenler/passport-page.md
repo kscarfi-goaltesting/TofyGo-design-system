@@ -5,6 +5,7 @@ tone: finale
 keywords:
   - "PassportPage"
   - "pasaport sayfası damgalar"
+  - "collection rewards stamps cities"
   - "Yolculuk"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # PassportPage
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/passport-page--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuğun pasaport ekranında.
+- Yeni kazanılan damga sayfaya basılırken.
+- Raporda bitirilen şehirler gösterilirken.
 
 ## Canlı örnek
 
@@ -34,31 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/passport-page--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuğun pasaport ekranında.
-- Yeni kazanılan damga sayfaya basılırken.
-- Raporda bitirilen şehirler gösterilirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir damga gösterilecekse: [Stamp](stamp.md)
 - Şehirler arası yol gösterilecekse: [JourneyMap](journey-map.md)
 - Gelinen günler gösterilecekse: [VisitedDays](visited-days.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -440,13 +429,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `passport-page.max-width` | 1280 px | `size.content.wide` |
 | `passport-page.name.md` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 | `passport-page.name.lg` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
-| `passport-page.name.xl` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `passport-page.name.xl` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `passport-page.new` | `#ffd966` | `fill.accent.default` |
 | `passport-page.new-ring` | 40 |  |
 | `passport-page.note.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `passport-page.note.lg` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `passport-page.note.xl` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
-| `passport-page.pressed` | açık `#ffe7bf`, koyu `#3a2462` | `tone.record.emblem` |
+| `passport-page.pressed` | açık `#ffe7bf`, koyu `#3a2462` | `tone.record.emblem` |
 | `passport-page.radius` | 16 px | `radius.inner` |
 | `passport-page.row-gap` | 24 px | `space.md` |
 | `passport-page.text-gap.md` | 8 px | `space.xs` |

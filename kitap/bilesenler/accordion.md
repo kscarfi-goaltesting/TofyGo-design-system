@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "Accordion"
   - "akordeon açılır bölümler sorular ve cevaplar"
+  - "faq expand collapse sections"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Accordion
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/accordion--belge) |
+
+## Ne zaman kullanılır
+
+- Okuyan bütün bölümleri değil, birini arıyorsa: sorular ve yanıtlar.
+- Bölümlerin adları tek başına anlaşılıyorsa.
+- Uzun bir ayar sayfası bölümlere ayrılacaksa.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/accordion--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Okuyan bütün bölümleri değil, birini arıyorsa: sorular ve yanıtlar.
-- Bölümlerin adları tek başına anlaşılıyorsa.
-- Uzun bir ayar sayfası bölümlere ayrılacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir parça açılacaksa: [Collapsible](collapsible.md)
 - Bölümler arasında sık sık gidip gelinecekse: [Tabs](tabs.md)
 - Herkes hepsini okuyacaksa: [Heading](heading.md)
 - Satıra basınca başka ekrana gidilecekse: [ListItem](list-item.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -378,23 +367,23 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `accordion.arrow` | açık `#5f5180`, koyu `#d7cbf7` | `icon.soft` |
+| `accordion.arrow` | açık `#5f5180`, koyu `#d7cbf7` | `icon.soft` |
 | `accordion.bleed` | 12 px | `inner.md` |
 | `accordion.content-gap` | 16 px | `space.sm` |
 | `accordion.gap.md` | 12 px | `inner.md` |
 | `accordion.gap.lg` | 16 px | `space.sm` |
 | `accordion.height.md` | 48 px | `size.control.md` |
 | `accordion.height.lg` | 56 px | `size.control.lg` |
-| `accordion.icon.default` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
-| `accordion.line` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `accordion.icon.default` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
+| `accordion.line` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `accordion.padding-block` | 8 px | `inner.sm` |
-| `accordion.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `accordion.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `accordion.radius` | 16 px | `radius.inner` |
 | `accordion.row-gap` | 4 px | `inner.xs` |
-| `accordion.text.default` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `accordion.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `accordion.text.default` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `accordion.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `accordion.title.md` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `accordion.title.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `accordion.title.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 
 </details>
 

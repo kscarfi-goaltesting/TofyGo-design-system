@@ -64,7 +64,7 @@ function Stamps({ stamps, newStamp, onPressStamp, size, settled, landing, room }
   const t = useTokens();
   const token = t.passportPage;
   const window = useWindowDimensions();
-  const [measured, setMeasured] = useState<number | null>(null);
+  const [measured, setMeasured] = useState(0);
   // Sayfa genişledikçe damga da büyür: geniş ekranın yarısı boş kalmaz.
   const [isWide, isWidest] = [useAtLeast('md'), useAtLeast('lg')];
   // Dört damgaya kadar sayfa tablette de dolar: damgalar ikişer durur ve büyür.
@@ -75,7 +75,7 @@ function Stamps({ stamps, newStamp, onPressStamp, size, settled, landing, room }
 
   const gap = token.gap[pairs ? 'lg' : step];
   // Telefonda iki damga yan yana, geniş sayfada sığdığı kadar.
-  const width = measured ?? Math.min(window.width, token.maxWidth) - room;
+  const width = measured || Math.min(window.width, token.maxWidth) - room;
   const least = pairs ? (width - gap) / 2 : Math.min(token.column[step], (width - gap) / 2);
   const columns = Math.max(1, Math.floor((width + gap) / (least + gap)));
   const cell = Math.floor((width - (columns - 1) * gap) / columns);

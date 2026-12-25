@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "DescriptionList"
   - "bilgi listesi ad ve değer ayrıntılar"
+  - "key value details dl profile"
   - "Veri ve içerik"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # DescriptionList
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/description-list--belge) |
+
+## Ne zaman kullanılır
+
+- Profil, sınıf ya da plan bilgisini okutmak için.
+- Form gönderilmeden önce yazılanları bir kez göstermek için.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/description-list--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Profil, sınıf ya da plan bilgisini okutmak için.
-- Form gönderilmeden önce yazılanları bir kez göstermek için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Aynı bilgi birçok kayıt için yan yana karşılaştırılacaksa: [Table](table.md)
 - Değerler burada değiştirilecekse: [TextField](text-field.md)
 - Satıra dokununca başka sayfa açılacaksa: [ListItem](list-item.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -284,15 +273,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `description-list.divider` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `description-list.divider` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `description-list.gap` | 4 px | `inner.xs` |
 | `description-list.padding-block.sm` | 8 px | `inner.sm` |
 | `description-list.padding-block.md` | 12 px | `inner.md` |
-| `description-list.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `description-list.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `description-list.term` | 200 px | `ref.size.200` |
 | `description-list.term-type.sm` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `description-list.term-type.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
-| `description-list.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `description-list.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `description-list.type.sm` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `description-list.type.md` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 

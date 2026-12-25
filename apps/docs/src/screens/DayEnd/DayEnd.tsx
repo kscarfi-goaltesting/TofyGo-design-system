@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, DayDone, Heading, InkCounter, SafeAreaScreen, SkillProgress, Stack, Stamp, Text, useAtLeast, VisitedDays, type CityName, type DayString, type Skill } from '@ds/ui';
+import { Button, DayDone, Heading, InkCounter, SafeAreaScreen, ScreenTransition, SkillProgress, Stack, Stamp, Text, useAtLeast, VisitedDays, type CityName, type DayString, type Skill } from '@ds/ui';
 
 export interface DayEndProps {
   city: { id: CityName; name: string };
@@ -23,8 +23,6 @@ export function DayEnd({ city, summary, skills, stamped = false, ink, days, toda
   // Telefonda bugünün izi ortada durur. Geniş ekranda söz soldadır, dev izin parmakları şehrin penceresi olur.
   const wide = useAtLeast('lg');
 
-  if (isLeaving) return <DayDone description="Your steps stay on the map." onClose={onClose} />;
-
   const words = (
     <Stack gap="xs">
       <Heading level={1} size="display">
@@ -41,28 +39,34 @@ export function DayEnd({ city, summary, skills, stamped = false, ink, days, toda
     </Stack>
   );
   const finish = (
-    <Button fullWidth={!wide} onPress={() => setLeaving(true)}>
+    <Button size="xl" fullWidth={!wide} onPress={() => setLeaving(true)}>
       Finish the day
     </Button>
   );
 
   return (
-    <SafeAreaScreen tone="record" emblem={wide ? 'bottom-right' : 'top-right'} city={wide ? city.id : undefined} width={wide ? 'wide' : 'default'} scroll>
-      {wide ? (
-        <Stack grow justify="center" align="start" gap="lg">
-          {words}
-          {mark}
-          {kept}
-          {finish}
-        </Stack>
+    <ScreenTransition screenKey={isLeaving ? 'done' : 'day'}>
+      {isLeaving ? (
+        <DayDone description="Your steps stay on the map." onClose={onClose} />
       ) : (
-        <Stack grow justify="between" gap="lg">
-          {words}
-          <Stack align="center">{mark}</Stack>
-          {kept}
-          {finish}
-        </Stack>
+        <SafeAreaScreen tone="record" emblem={wide ? 'bottom-right' : 'top-right'} city={wide ? city.id : undefined} width={wide ? 'wide' : 'default'} scroll>
+          {wide ? (
+            <Stack grow justify="center" align="start" gap="lg">
+              {words}
+              {mark}
+              {kept}
+              {finish}
+            </Stack>
+          ) : (
+            <Stack grow justify="between" gap="lg">
+              {words}
+              <Stack align="center">{mark}</Stack>
+              {kept}
+              {finish}
+            </Stack>
+          )}
+        </SafeAreaScreen>
       )}
-    </SafeAreaScreen>
+    </ScreenTransition>
   );
 }

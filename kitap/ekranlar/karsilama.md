@@ -10,13 +10,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Karşılama
 
+[Bu ekranı Storybook'ta](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-karsilama--belge) telefon, tablet ve masaüstü boyunda deneyin.
+
 ## Canlı ekran
 
 {% tabs %}
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-karsilama--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-karsilama--default&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
@@ -146,7 +148,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
         <Stack direction="horizontal" align="center" gap="xl" padding={tall ? 'xl' : 'none'} grow>
           <Stack align="start" gap="lg" grow>
             {words}
-            <Button {...action} />
+            <Button size="xl" {...action} />
           </Stack>
           <Stack direction={tall ? 'vertical' : 'horizontal'} align="center" justify="center" grow>
             {children}
@@ -158,7 +160,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
           <Stack align="center" justify="end" grow>
             {children}
           </Stack>
-          <Button {...action} fullWidth />
+          <Button size="xl" {...action} fullWidth />
         </Stack>
       )}
     </SafeAreaScreen>
@@ -267,7 +269,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
         <Stack direction="horizontal" align="center" gap="xl" padding={tall ? 'xl' : 'none'} grow>
           <Stack align="start" gap="lg" grow>
             {words}
-            <Button {...action} />
+            <Button size="xl" {...action} />
           </Stack>
           <Stack direction={tall ? 'vertical' : 'horizontal'} align="center" justify="center" grow>
             {children}
@@ -279,7 +281,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
           <Stack align="center" justify="end" grow>
             {children}
           </Stack>
-          <Button {...action} fullWidth />
+          <Button size="xl" {...action} fullWidth />
         </Stack>
       )}
     </SafeAreaScreen>

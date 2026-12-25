@@ -6,7 +6,7 @@ import type { KeyboardAwareFormProps as CoreKeyboardAwareFormProps } from '@ds/c
 import { useTokens } from '../AppProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useReveal } from '../internal/reveal.ts';
-import { RevealContext, useScroller } from '../internal/screen.ts';
+import { BarContext, RevealContext, ScreenContext, useScroller } from '../internal/screen.ts';
 
 export interface KeyboardAwareFormProps extends CoreKeyboardAwareFormProps, NativeProps {}
 
@@ -20,6 +20,8 @@ export function KeyboardAwareForm({ children, footer, testID, style, ref }: Keyb
   const [footerHeight, setFooterHeight] = useState(0);
   const hasFooter = footer !== undefined && footer !== null && footer !== false;
   const { outer, inner, safe } = useScroller(hasFooter);
+  const side = use(ScreenContext)?.side;
+  const bar = useMemo(() => (side === undefined ? null : { side }), [side]);
   // Yazılmayan alanda (seçim, kutu) klavye açılmaz: hatası görülsün diye form ona kendisi kayar.
   const { ref: scroller, at, reveal } = useReveal();
   const bottom = safe + (insets?.bottom ?? 0);
@@ -44,7 +46,9 @@ export function KeyboardAwareForm({ children, footer, testID, style, ref }: Keyb
         {hasFooter && (
           <KeyboardStickyView offset={{ closed: 0, opened: sunk }} onLayout={({ nativeEvent }) => setFooterHeight(nativeEvent.layout.height)}>
             {/* Form ekranın alt kenarına uzanır; ekranın orada bıraktığı güvenli payı artık alttaki parça bırakır. */}
-            <SafeAreaInsetsContext value={below}>{footer}</SafeAreaInsetsContext>
+            <SafeAreaInsetsContext value={below}>
+              <BarContext value={bar}>{footer}</BarContext>
+            </SafeAreaInsetsContext>
           </KeyboardStickyView>
         )}
       </View>

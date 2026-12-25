@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChartIcon, ClassIcon, PrinterIcon } from '@ds/icons';
-import { ActionBar, Button, Card, Dialog, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@ds/ui';
+import { ActionBar, Button, Card, Dialog, EmptyState, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@ds/ui';
 
 export interface ClassChild {
   id: string;
@@ -32,7 +32,7 @@ const pages = [
 ];
 
 const columns: TableColumn<ClassChild>[] = [
-  { id: 'name', header: 'Child', cell: (child) => child.name, primary: true, sortable: true },
+  { id: 'name', header: 'Child', cell: (child) => child.name, primary: true, sortable: true, share: 1 },
   { id: 'last', header: 'Last task', cell: (child) => child.lastTask },
   { id: 'words', header: 'Words to look at again', cell: (child) => child.words },
 ];
@@ -47,17 +47,23 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
   const [isGiving, setGiving] = useState(false);
   const [task, setTask] = useState(tasks[0]!.id);
   const turn = sort.direction === 'ascending' ? 1 : -1;
+  const isEmpty = children.length === 0;
   const count = selected.length || children.length;
   const who = `${count} ${count === 1 ? 'child' : 'children'}`;
   const menu = { items: pages, value: page, onChange: setPage };
   // Telefonda ekranın dibinde durur: çocuk seçildikçe sayısı değişir, liste kayarken de görünür.
-  const giveTask = <Button size="md" onPress={() => setGiving(true)}>{`Give a task to ${who}`}</Button>;
+  const giveTask = !isEmpty && <Button size="md" onPress={() => setGiving(true)}>{`Give a task to ${who}`}</Button>;
 
   const give = () => {
     setGiving(false);
     setSelected([]);
     onGiveTask(task, selected.length > 0 ? selected : children.map(({ id }) => id));
     toast.show({ title: `The task is on its way to ${who}.`, tone: 'correct' });
+  };
+
+  const print = (id: string, title: string) => {
+    onPrint(id);
+    toast.show({ title: `${title} is on its way to the printer.`, tone: 'correct' });
   };
 
   return (
@@ -70,7 +76,7 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
         footer={
           !wide && (
             <>
-              {page === 'class' && <ActionBar>{giveTask}</ActionBar>}
+              {page === 'class' && giveTask && <ActionBar>{giveTask}</ActionBar>}
               <NavigationBar {...menu} />
             </>
           )
@@ -78,18 +84,22 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
       >
         {page === 'class' && (
           <>
-            <PageHeader title={className} description={`${children.length} children · ${subject}`} action={wide && giveTask} />
-            <Table
-              caption="Children"
-              columns={columns}
-              rows={[...children].sort((a, b) => turn * a.name.localeCompare(b.name))}
-              rowId={(child) => child.id}
-              rowLabel={(child) => child.name}
-              sort={sort}
-              onSortChange={setSort}
-              selected={selected}
-              onSelectedChange={setSelected}
-            />
+            <PageHeader title={className} description={isEmpty ? subject : `${children.length} children · ${subject}`} action={wide && giveTask} />
+            {isEmpty ? (
+              <EmptyState icon={ClassIcon} title="No children in this class yet." description="They join with the class code. Their names come here." />
+            ) : (
+              <Table
+                caption="Children"
+                columns={columns}
+                rows={[...children].sort((a, b) => turn * a.name.localeCompare(b.name))}
+                rowId={(child) => child.id}
+                rowLabel={(child) => child.name}
+                sort={sort}
+                onSortChange={setSort}
+                selected={selected}
+                onSelectedChange={setSelected}
+              />
+            )}
           </>
         )}
         {page === 'report' && (
@@ -101,9 +111,11 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
                 summary="How many children asked to listen or read once more."
                 nextStep={nextLesson}
                 action={
-                  <Button size="md" onPress={() => setGiving(true)}>
-                    Give a task
-                  </Button>
+                  !isEmpty && (
+                    <Button size="md" onPress={() => setGiving(true)}>
+                      Give a task
+                    </Button>
+                  )
                 }
               >
                 <ReportBars caption="Children" items={questionTypes} />
@@ -125,7 +137,16 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
             <Card>
               <List label="To print" divided>
                 {worksheets.map(({ id, title, pages: length }) => (
-                  <ListItem key={id} title={title} description={length} icon={PrinterIcon} onPress={() => onPrint(id)} />
+                  <ListItem
+                    key={id}
+                    title={title}
+                    description={length}
+                    trailing={
+                      <Button size="sm" variant="secondary" accessibilityLabel={`Print ${title}`} onPress={() => print(id, title)}>
+                        Print
+                      </Button>
+                    }
+                  />
                 ))}
               </List>
             </Card>

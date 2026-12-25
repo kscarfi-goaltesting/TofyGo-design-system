@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "Pagination"
   - "sayfalama sayfa numarası"
+  - "pages next previous"
   - "Gezinme"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Pagination
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/pagination--belge) |
+
+## Ne zaman kullanılır
+
+- Yetişkin listesinde bir ekrana sığmayan kayıt vardır: raporlar, kelime listeleri.
+- Kişi belli bir sayfaya geri dönmek isteyebilir.
 
 ## Canlı örnek
 
@@ -34,31 +40,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/pagination--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Yetişkin listesinde bir ekrana sığmayan kayıt vardır: raporlar, kelime listeleri.
-- Kişi belli bir sayfaya geri dönmek isteyebilir.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Sırayla geçilen kurulum adımlarında: [Stepper](stepper.md)
 - Birkaç kart yana kayacaksa: [Carousel](carousel.md)
 - Aynı sayfanın bölümleri arasında geçilecekse: [Tabs](tabs.md)
 - Çocuk ekranında. Çocuk listesi kısa tutulur, sayfalara bölünmez
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -384,13 +373,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `pagination.current-fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `pagination.current-text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
-| `pagination.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `pagination.current-fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `pagination.current-text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `pagination.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `pagination.gap.xs` | 24 px | `space.md` |
 | `pagination.gap.sm` | 16 px | `inner.lg` |
 | `pagination.gap.md` | 8 px | `inner.sm` |
-| `pagination.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
+| `pagination.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
 | `pagination.radius.xs` | 12 px | `radius.control.xs` |
 | `pagination.radius.sm` | 14 px | `radius.control.sm` |
 | `pagination.radius.md` | 16 px | `radius.control.md` |
@@ -398,8 +387,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `pagination.size.xs` | 32 px | `size.control.xs` |
 | `pagination.size.sm` | 40 px | `size.control.sm` |
 | `pagination.size.md` | 48 px | `size.control.md` |
-| `pagination.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `pagination.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `pagination.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `pagination.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `pagination.type.xs` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
 | `pagination.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `pagination.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |

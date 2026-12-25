@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "SearchField"
   - "arama kutusu arama alanı ara"
+  - "search find query filter input"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SearchField
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 9 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/search-field--belge) |
+
+## Ne zaman kullanılır
+
+- Liste bir ekrana sığmıyorsa ve aranan şeyin adı biliniyorsa.
+- Çocuk not defterinde bir kelimeyi yeniden bulacaksa.
+- Öğretmen kalabalık bir sınıfta öğrenci arayacaksa.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 9 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/search-field--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Liste bir ekrana sığmıyorsa ve aranan şeyin adı biliniyorsa.
-- Çocuk not defterinde bir kelimeyi yeniden bulacaksa.
-- Öğretmen kalabalık bir sınıfta öğrenci arayacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Aranan şey seçilip forma yazılacaksa: [Combobox](combobox.md)
 - Birkaç seçenek hep göz önünde durabiliyorsa: [SegmentedControl](segmented-control.md)
 - Kısa bir bilgi yazılacaksa: [TextField](text-field.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "Spinner"
   - "yükleniyor bekleme dönen halka"
+  - "loading loader wait busy"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Spinner
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/spinner--belge) |
+
+## Ne zaman kullanılır
+
+- Bir parça bir saniyeden uzun sürede gelecekse.
+- Bir kartın ya da listenin içi beklenirken.
+- Ne kadar süreceği bilinmiyorsa.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/spinner--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir parça bir saniyeden uzun sürede gelecekse.
-- Bir kartın ya da listenin içi beklenirken.
-- Ne kadar süreceği bilinmiyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bütün ekran beklenecekse: [LoadingState](loading-state.md)
 - Gelecek içeriğin yeri belliyse: [Skeleton](skeleton.md)
 - Ne kadarının bittiği biliniyorsa: [ProgressBar](progress-bar.md)
 - Bir butonun işi sürüyorsa: [Button](button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -352,8 +341,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `spinner.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
-| `spinner.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
+| `spinner.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `spinner.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `spinner.size.sm` | 24 px | `size.icon.sm` |
 | `spinner.size.md` | 48 px | `ref.size.48` |
 | `spinner.size.lg` | 96 px | `ref.size.96` |

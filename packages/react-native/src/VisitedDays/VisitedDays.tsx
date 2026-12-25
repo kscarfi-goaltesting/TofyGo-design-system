@@ -40,8 +40,9 @@ export function VisitedDays({ days, today, total, size = 'md', testID, style, re
   /** Sütunun istediği en: alt satırda duran gün de sayılır. */
   const needs = least.slice(0, inRow).map((_, column) => Math.max(...least.filter((_, index) => index % inRow === column)));
   const share = Math.floor(shareOf(needs, room - (inRow - 1) * gap));
-  const spot = Math.min(share, token.spot[size]);
-  const inner = spot - 2 * t.lineWidth.control;
+  // Kap daha açılmamışken en birkaç pikseldir: eksi boylu iz çizilmez.
+  const spot = Math.max(0, Math.min(share, token.spot[size]));
+  const inner = Math.max(0, spot - 2 * t.lineWidth.control);
   const sway = token.sway[size];
   return (
     <View ref={ref} testID={testID} style={[{ gap: t.space.sm }, rowItem, style]}>
@@ -55,7 +56,7 @@ export function VisitedDays({ days, today, total, size = 'md', testID, style, re
           const emblem = waiting ? inner * 0.6 : Math.min(inner, token.emblem[size]);
           const isNew = visited && !known.includes(day);
           return (
-            <View key={day} role="listitem" accessible aria-label={said} style={[styles.day, { width: Math.max(share, needs[weekday % inRow]!), gap: token.textGap }]}>
+            <View key={day} role="listitem" accessible aria-label={said} style={[styles.day, { width: Math.max(spot, share, needs[weekday % inRow]!), gap: token.textGap }]}>
               {/* Bugünün boş yeri, basılmamış damga gibi kesik çizgiyle bekler. */}
               <View style={[styles.spot, { width: spot, height: spot, borderRadius: spot / 2, borderWidth: t.lineWidth.control, borderColor: waiting ? token.today : 'transparent' }]}>
                 {/* Sol ayak, sağ ayak: izler yürüyen bir yol gibi dizilir. */}

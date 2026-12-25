@@ -82,11 +82,21 @@ const Panel = memo(
       const timer = setTimeout(sound, wait(kind), kind);
       return () => clearTimeout(timer);
     }, [kind]);
-    /** Basılan şık çubuğun üstünde kalır. Yapışmayan çubuk ise sayfanın sonundadır, sayfa ona iner. */
+    /**
+     * Basılan şık çubuğun üstünde kalır. Yapışmayan çubuk ise sayfanın sonundadır, sayfa ona iner.
+     * İşi biten parça (söz duyuldu, mikrofon) için ekran kaymaz: çubuk onu örtüyorsa parça çekilir, çubuk yerini alır.
+     */
     const keepInView = useEffectEvent((from: Element | null) => {
-      if (!from || from === document.body || !panel.current || panel.current.contains(from)) return;
-      const target = panel.current.closest('[data-loose]') ? panel.current : from;
-      target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+      const bar = panel.current?.closest('.ds-feedback-bar');
+      if (!from || from === document.body || !bar || bar.contains(from)) return;
+      const isLoose = bar.closest('[data-loose]') !== null;
+      const finished = from.closest<HTMLElement>('[data-finished]');
+      if (finished && !isLoose) {
+        const isCovered = finished.getBoundingClientRect().bottom > bar.getBoundingClientRect().top;
+        finished.toggleAttribute('data-covered', isCovered);
+        return () => finished.removeAttribute('data-covered');
+      }
+      (isLoose ? panel.current! : from).scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
     });
     useEffect(() => {
       if (!kind) return;
@@ -94,8 +104,9 @@ const Panel = memo(
       const focused = document.activeElement;
       const from = focused === document.body && pressed.current?.isConnected ? pressed.current : focused;
       action.current?.focus({ preventScroll: true });
-      keepInView(from);
+      const uncover = keepInView(from);
       return () => {
+        uncover?.();
         if (from instanceof HTMLElement && from.isConnected && (document.activeElement === document.body || document.activeElement === null)) from.focus({ preventScroll: true });
       };
     }, [kind, pressed]);

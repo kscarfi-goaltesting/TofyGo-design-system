@@ -22,6 +22,11 @@ export interface JourneyMapProps extends CommonProps {
   reached?: string | undefined;
   /** Gidilmiş ya da bulunulan durağa dokununca. Kilit simgesi yoktur. */
   onPressStop?: ((id: string) => void) | undefined;
+  /**
+   * Harita ekrana sığmıyorsa açılınca bulunulan durağa kayar: çocuk nerede olduğunu aramaz. Harita ekranın kendisiyse verilir.
+   * Native'de kayan `SafeAreaScreen` içinde çalışır.
+   */
+  scrollToCurrent?: boolean | undefined;
   /** Karakter durağa varınca kimliğiyle çalışır. */
   onArrive?: ((id: string) => void) | undefined;
 }

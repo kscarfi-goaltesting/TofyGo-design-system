@@ -10,8 +10,8 @@ export interface Part {
   avoid: Box[];
   /** Kutusu kesik çerçeveyle çizilen grup. */
   group?: boolean;
-  /** Saydam payı olan çizimde, kenardan içeri doğru görünen ilk nokta. */
-  reach?: (edge: Point, side: Side) => Point;
+  /** İçinde boş yer olan parçada (saydam paylı çizim, bir ucunda yazı öbür ucunda anahtar olan satır) kenardan içeri doğru görünen ilk nokta. O hizada hiçbir şey yoksa boş döner. */
+  reach?: (edge: Point, side: Side) => Point | undefined;
 }
 const sides = ['top', 'bottom', 'left', 'right'] as const;
 export type Side = (typeof sides)[number];
@@ -48,7 +48,7 @@ function meet(a: Spot, b: Spot): boolean {
 
 /**
  * Numaraları bileşenin dışına, dört yanına dizer ve çizgiyle parçasına bağlar.
- * Çizgi başka bir yazının üstünden geçmez, numaralar birbirine değmez; ikisi birden olmuyorsa en az bozanı seçer.
+ * Çizgi başka bir yazının üstünden geçmez, boşlukta bitmez; numaralar birbirine değmez. Hepsi birden olmuyorsa en az bozanı seçer.
  * `beside`: yandaki numaranın bileşene uzaklığı. Telefonda numara bileşene yaklaşır, bileşen küçülmez.
  */
 export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: number; height: number }, { allowed = sides, beside = ring }: { allowed?: readonly Side[]; beside?: number } = {}): (Spot | null)[] {
@@ -64,11 +64,12 @@ export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: 
           const along = flat ? target.x + Math.max(inset(target.width), Math.min(target.width - inset(target.width), target.width * stop)) : target.y + Math.max(inset(target.height), Math.min(target.height - inset(target.height), target.height * stop));
           const edge = { top: target.y, bottom: target.y + target.height, left: target.x, right: target.x + target.width }[side];
           const rim = flat ? { x: along, y: edge } : { x: edge, y: along };
-          const to = reach?.(rim, side) ?? rim;
+          const met = reach ? reach(rim, side) : rim;
+          const to = met ?? rim;
           const at = flat ? { x: along + shift, y: line[side] } : { x: line[side], y: along + shift };
           const outside = at.x < radius || at.y < radius || at.x > stage.width - radius || at.y > stage.height - radius;
           const covered = avoid.filter((other) => crosses(at, to, grown(other, 1))).length;
-          return { spot: { box, at, to, side, group }, cost: distance(at, to) + covered * 300 + Math.abs(shift) * 1.5 + Math.abs(stop - 0.5) * 20 + (outside ? 5000 : 0) };
+          return { spot: { box, at, to, side, group }, cost: distance(at, to) + covered * 300 + Math.abs(shift) * 1.5 + Math.abs(stop - 0.5) * 20 + (met ? 0 : 1200) + (outside ? 5000 : 0) };
         }),
       ),
     );

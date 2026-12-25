@@ -4,6 +4,10 @@ import { Icon } from '@ds/react';
 import { branded } from './branded.ts';
 import type { RuleExamples } from '../doc.ts';
 import { Rules } from './page.tsx';
+import { plainCode } from './tables.tsx';
+
+/** Sayfanın verdiği düz yazıda `kod` kod gibi görünür. Çizilmiş parça olduğu gibi kalır. */
+const written = (content: ReactNode) => (typeof content === 'string' ? plainCode(content) : content);
 
 /** Dokununca adını kopyalayan kutu: renk, ikon, token. Kopyalandığını kendi yazısı söyler. */
 export function CopyTile({ text, label, className, children }: { text: string; label: string; className?: string; children: ReactNode }) {
@@ -64,7 +68,7 @@ export function Table({ title, head, rows }: { title: string; head: string[]; ro
         <tbody>
           {rows.map((cells, index) => (
             <tr key={index}>
-              {cells.map((cell, column) => (column === 0 ? <th key={column} scope="row">{cell}</th> : <td key={column} data-label={head[column]}>{cell}</td>))}
+              {cells.map((cell, column) => (column === 0 ? <th key={column} scope="row">{written(cell)}</th> : <td key={column} data-label={head[column]}>{written(cell)}</td>))}
             </tr>
           ))}
         </tbody>
@@ -91,7 +95,7 @@ export function List({ items }: { items: ReactNode[] }) {
   return (
     <ul className="doc-list">
       {items.map((item, index) => (
-        <li key={index}>{item}</li>
+        <li key={index}>{written(item)}</li>
       ))}
     </ul>
   );

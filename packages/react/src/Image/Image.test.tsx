@@ -2,10 +2,13 @@ import { flushSync } from 'react-dom';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { describe, expect, it, vi } from 'vitest';
 import { CityIcon } from '@ds/icons';
+import { getTokens } from '@ds/tokens/native';
+import { rgbOf } from '../../test/color.ts';
 import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Card } from '../Card/Card.tsx';
 import { Icon } from '../Icon/Icon.tsx';
+import { Surface } from '../Surface/Surface.tsx';
 import { Image, type ImageProps } from './Image.tsx';
 
 const picture = (color: string) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90"><rect width="160" height="90" fill="${color}"/></svg>`)}`;
@@ -45,6 +48,21 @@ describe('Image', () => {
     await expect.poll(() => getComputedStyle(art(container)).opacity).toBe('1');
     await expect.poll(() => getComputedStyle(frame(container), '::before').opacity).toBe('0');
     await expect.poll(() => onLoad.mock.calls.length).toBe(1);
+  });
+
+  it('köşesiz çizimin yeri de yuvarlaktır ve durduğu zeminin tonundadır', async () => {
+    const { image, tone } = getTokens({ theme: 'light' });
+    const picture = <Image source={scene} alt={apple} corner="none" />;
+    const { container, update } = await render(picture);
+    const ground = () => getComputedStyle(frame(container), '::before');
+    expect(parseFloat(ground().borderTopLeftRadius)).toBe(image.radius.inner);
+    expect(ground().backgroundColor).toBe(rgbOf(image.fill));
+    await update(
+      <Surface tone="notice" rounded>
+        {picture}
+      </Surface>,
+    );
+    expect(ground().backgroundColor).toBe(rgbOf(tone.notice.emblem));
   });
 
   it('yüklenemezse alt metin ekranda okunur, ekran okuyucu yine bir görsel duyar', async () => {

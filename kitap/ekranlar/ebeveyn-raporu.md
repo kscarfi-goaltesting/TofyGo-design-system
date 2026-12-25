@@ -10,19 +10,43 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Ebeveyn raporu
 
+[Bu ekranı Storybook'ta](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-ebeveyn-raporu--belge) telefon, tablet ve masaüstü boyunda deneyin.
+
 ## Canlı ekran
+
+### İlk hâli
 
 {% tabs %}
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-ebeveyn-raporu--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-ebeveyn-raporu--default&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
 {% tab title="React Native" %}
 
 {% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-ebeveyn-raporu--default&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+### QuietWeek
+
+Görevsiz hafta: sıfır yazılmaz, suçlayan söz de yoktur.
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-ebeveyn-raporu--quiet-week&viewMode=story&example=1&device=phone" %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-ebeveyn-raporu--quiet-week&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -82,6 +106,8 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
   const wide = useAtLeast('lg');
   const week = weeks.find(({ id }) => id === weekId)!;
   const task = week.tasks.find(({ id }) => id === taskId);
+  // Görevsiz haftada sıfırlar sayılmaz, boş kart çizilmez: özet cümlesi ve evdeki iş kalır.
+  const quiet = week.tasks.length === 0;
 
   return (
     <SafeAreaScreen width="wide" scroll>
@@ -92,34 +118,36 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
           <Card size="lg">
             <Stack gap="sm">
               <Heading level={2} size="card">
-                Tasks finished
+                {quiet ? 'A quiet week' : 'Tasks finished'}
               </Heading>
               <Text>{week.summary}</Text>
-              <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />
+              {!quiet && <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />}
             </Stack>
           </Card>
-          <Card size="lg">
-            <Stack gap="sm">
-              <Heading level={2} size="card">
-                What {name} did
-              </Heading>
-              <List label={`What ${name} did`} divided>
-                {week.tasks.map(({ id, title, time, result, icon }) => (
-                  <ActivityRow
-                    key={id}
-                    title={title}
-                    time={time}
-                    result={result}
-                    icon={icon}
-                    onPress={() => {
-                      setTaskId(id);
-                      setOpen(true);
-                    }}
-                  />
-                ))}
-              </List>
-            </Stack>
-          </Card>
+          {!quiet && (
+            <Card size="lg">
+              <Stack gap="sm">
+                <Heading level={2} size="card">
+                  Newest tasks
+                </Heading>
+                <List label="Newest tasks" divided>
+                  {week.tasks.map(({ id, title, time, result, icon }) => (
+                    <ActivityRow
+                      key={id}
+                      title={title}
+                      time={time}
+                      result={result}
+                      icon={icon}
+                      onPress={() => {
+                        setTaskId(id);
+                        setOpen(true);
+                      }}
+                    />
+                  ))}
+                </List>
+              </Stack>
+            </Card>
+          )}
         </Stack>
         {/* Rapor tek işle biter. Raporda Tofy durmaz (karar 0011); kartı çizimler ve iz taşır. */}
         <Stack grow>
@@ -192,6 +220,8 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
   const wide = useAtLeast('lg');
   const week = weeks.find(({ id }) => id === weekId)!;
   const task = week.tasks.find(({ id }) => id === taskId);
+  // Görevsiz haftada sıfırlar sayılmaz, boş kart çizilmez: özet cümlesi ve evdeki iş kalır.
+  const quiet = week.tasks.length === 0;
 
   return (
     <SafeAreaScreen width="wide" scroll>
@@ -202,34 +232,36 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
           <Card size="lg">
             <Stack gap="sm">
               <Heading level={2} size="card">
-                Tasks finished
+                {quiet ? 'A quiet week' : 'Tasks finished'}
               </Heading>
               <Text>{week.summary}</Text>
-              <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />
+              {!quiet && <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />}
             </Stack>
           </Card>
-          <Card size="lg">
-            <Stack gap="sm">
-              <Heading level={2} size="card">
-                What {name} did
-              </Heading>
-              <List label={`What ${name} did`} divided>
-                {week.tasks.map(({ id, title, time, result, icon }) => (
-                  <ActivityRow
-                    key={id}
-                    title={title}
-                    time={time}
-                    result={result}
-                    icon={icon}
-                    onPress={() => {
-                      setTaskId(id);
-                      setOpen(true);
-                    }}
-                  />
-                ))}
-              </List>
-            </Stack>
-          </Card>
+          {!quiet && (
+            <Card size="lg">
+              <Stack gap="sm">
+                <Heading level={2} size="card">
+                  Newest tasks
+                </Heading>
+                <List label="Newest tasks" divided>
+                  {week.tasks.map(({ id, title, time, result, icon }) => (
+                    <ActivityRow
+                      key={id}
+                      title={title}
+                      time={time}
+                      result={result}
+                      icon={icon}
+                      onPress={() => {
+                        setTaskId(id);
+                        setOpen(true);
+                      }}
+                    />
+                  ))}
+                </List>
+              </Stack>
+            </Card>
+          )}
         </Stack>
         {/* Rapor tek işle biter. Raporda Tofy durmaz (karar 0011); kartı çizimler ve iz taşır. */}
         <Stack grow>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Button, SegmentedControl } from '@ds/react';
 import { CheckCircleIcon, CopyIcon } from '@ds/icons';
 import { branded } from './branded.ts';
@@ -28,18 +28,19 @@ export function CopyButton({ text }: { text: string }) {
   );
 }
 
-/** Yana kayan kod klavyeyle de kaydırılır. Sığan kod sekme durağı olmaz. */
-export function CodeText({ text, className }: { text: string; className?: string }) {
-  const box = useRef<HTMLPreElement>(null);
-  const [scrolls, setScrolls] = useState(false);
-  useEffect(() => {
-    const measure = new ResizeObserver(([entry]) => entry && setScrolls(entry.target.scrollWidth > entry.target.clientWidth));
-    measure.observe(box.current!);
-    return () => measure.disconnect();
-  }, [text]);
+/** Kısa kod. Satırları ayrı durur: uzun satır kendi girintisinin içinde alta iner, yeni satır sanılmaz. */
+export function CodeText({ text }: { text: string }) {
   return (
-    <pre ref={box} className={className} {...(scrolls && { tabIndex: 0, role: 'group', 'aria-label': 'Kod' })}>
-      <code>{branded(text)}</code>
+    <pre>
+      <code>
+        {branded(text)
+          .split(/(?<=\n)/)
+          .map((line, index) => (
+            <span key={index} className="line" style={{ '--doc-code-indent': Math.max(0, line.search(/\S/)) } as CSSProperties}>
+              {line}
+            </span>
+          ))}
+      </code>
     </pre>
   );
 }

@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "ScrollArea"
   - "kaydırma alanı"
+  - "scroll overflow scrollbar"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ScrollArea
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/scroll-area--belge) |
+
+## Ne zaman kullanılır
+
+- Kartın içindeki kelime listesi ekranı itecekse.
+- Geniş bir tablo ya da şema telefonda yana kayacaksa.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/scroll-area--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Kartın içindeki kelime listesi ekranı itecekse.
-- Geniş bir tablo ya da şema telefonda yana kayacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bütün ekran kayacaksa: sayfanın kendisi kayar: [SafeAreaScreen](safe-area-screen.md)
 - Kartlar tek tek gezilecekse: [Carousel](carousel.md)
 - Uzun metin istenince açılacaksa: [Collapsible](collapsible.md)
 - Çocuk çipler arasından seçecekse: sığmayan alt satıra iner: [Stack](stack.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -328,13 +317,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `list-item.bleed` | 12 px | `inner.md` |
-| `scroll-area.edge` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `scroll-area.edge` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `scroll-area.height.sm` | 200 px | `ref.size.200` |
 | `scroll-area.height.md` | 320 px | `ref.size.320` |
 | `scroll-area.height.lg` | 480 px | `ref.size.480` |
 | `scroll-area.line` | 2 px | `line-width.divider` |
 | `scroll-area.radius` | 16 px | `radius.inner` |
-| `scroll-area.thumb` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `scroll-area.thumb` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 
 </details>
 

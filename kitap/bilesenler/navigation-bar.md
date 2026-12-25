@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "NavigationBar"
   - "alt menü alt çubuk gezinme"
+  - "tab bar bottom navigation menu"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # NavigationBar
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/navigation-bar--belge) |
+
+## Ne zaman kullanılır
+
+- Telefonda uygulamanın üç ile beş ana sayfası vardır.
+- Çocuk her sayfaya tek dokunuşla gidebilmelidir.
+- Bulunulan sayfa her an görünmelidir.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/navigation-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Telefonda uygulamanın üç ile beş ana sayfası vardır.
-- Çocuk her sayfaya tek dokunuşla gidebilmelidir.
-- Bulunulan sayfa her an görünmelidir.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - iPad’de ve masaüstünde, kap 840 pikselden genişse: [SideNavigation](side-navigation.md)
 - Aynı sayfanın bölümleri arasında geçilecekse: [Tabs](tabs.md)
 - Ekranda tek bir iş varsa: soru, damga anı, kayıt: [Button](button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -429,8 +418,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `navigation.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `navigation.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `navigation.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `navigation.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `navigation-bar.edge` | 8 px | `inner.sm` |
 | `navigation-bar.gap` | 8 px | `offset.touch` |
 | `navigation-bar.height.md` | 64 px | `ref.size.64` |

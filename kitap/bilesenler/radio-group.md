@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "RadioGroup"
   - "radyo düğmesi tek seçim seçenekler"
+  - "radio single choice options"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # RadioGroup
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/radio-group--belge) |
+
+## Ne zaman kullanılır
+
+- İki ile beş arasında seçenek varsa ve hepsi yan yana görülmeliyse.
+- Seçeneklerin açıklaması varsa.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/radio-group--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- İki ile beş arasında seçenek varsa ve hepsi yan yana görülmeliyse.
-- Seçeneklerin açıklaması varsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Birden çok cevap verilebiliyorsa: [CheckboxGroup](checkbox-group.md)
 - Bir sorunun şıklarıysa: [AnswerGroup](answer-group.md)
 - İki ile dört kısa seçenek aynı ekranda görünüm değiştiriyorsa: [SegmentedControl](segmented-control.md)
 - Beşten çok seçenek varsa: [Select](select.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

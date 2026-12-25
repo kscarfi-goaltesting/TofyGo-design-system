@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Grid"
   - "ızgara sütun kart düzeni"
+  - "columns layout gallery tiles"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Grid
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/grid--belge) |
+
+## Ne zaman kullanılır
+
+- Kelime kartları, oyunlar ya da pasaport sayfaları gibi eş parçalar dizilecekse.
+- Telefonda iki, tablette dört sütun istiyorsan ve kırılım yazmak istemiyorsan.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/grid--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Kelime kartları, oyunlar ya da pasaport sayfaları gibi eş parçalar dizilecekse.
-- Telefonda iki, tablette dört sütun istiyorsan ve kırılım yazmak istemiyorsan.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Parçalar farklı işlerse ve alt alta duracaksa: [Stack](stack.md)
 - Satırlarda karşılaştırılacak sayı varsa: [Table](table.md)
 - Yalnızca birkaç kelime yan yana duracaksa: [Stack](stack.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

@@ -11,7 +11,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { useAtLeast } from '../internal/at-least.ts';
-import { useNarrowBox } from '../internal/narrow.ts';
+import { useNarrowBox, weekWidth } from '../internal/narrow.ts';
 import { useNarrowWindow } from '../internal/overlay.tsx';
 import { PanelFoot } from '../internal/panel-foot.tsx';
 import { PreviewContext } from '../internal/preview.ts';
@@ -110,7 +110,7 @@ function Panel({ label, value, min, max, isUnavailable, presets, onChoose, onDon
   const preview = use(PreviewContext);
   const narrowWindow = useNarrowWindow();
   const calendar = useRef<HTMLDivElement>(null);
-  const narrow = useNarrowBox(calendar, '--ds-date-range-picker-narrow');
+  const narrow = useNarrowBox(calendar, weekWidth);
   // Yazısını büyüten kişiye tek ay kalır, hazır aralıkların uzun adları da sütuna sığmaz.
   const large = useSyncExternalStore(watchSize, hasLargeText, () => false);
   const months = useAtLeast(presets.length > 0 ? 'xl' : 'lg') && !large ? 2 : 1;

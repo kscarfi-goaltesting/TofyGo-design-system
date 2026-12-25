@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useEffectEvent, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
   isStamped,
   isWalked,
@@ -24,6 +24,7 @@ import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
 import { useInterrupt } from '../internal/interrupt.ts';
 import { EmblemGlyph } from '../internal/emblem.tsx';
+import { showInMiddle } from '../internal/pinned.ts';
 import { usePress } from '../internal/press.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import type { WebProps } from '../internal/web-props.ts';
@@ -36,7 +37,7 @@ type Place = { x: number; y: number; turn?: number };
 const part = (road: Road, value: number) => Math.round((value / road.width) * 10000) / 100;
 const spotIn = (shape: 'tall' | 'wide', road: Road, { x, y, turn = 0 }: Place) => ({ [`--_${shape}-x`]: part(road, x), [`--_${shape}-y`]: part(road, y), [`--_${shape}-turn`]: turn });
 
-export function JourneyMap({ label, stops, current, reached, onPressStop, onArrive, testID, className, id, ref }: JourneyMapProps) {
+export function JourneyMap({ label, stops, current, reached, onPressStop, scrollToCurrent = false, onArrive, testID, className, id, ref }: JourneyMapProps) {
   const messages = useMessages(JourneyMapTexts);
   const reduced = useReducedMotion();
   const [arrived, setArrived] = useState<string | null>(null);
@@ -60,6 +61,12 @@ export function JourneyMap({ label, stops, current, reached, onPressStop, onArri
     },
   });
   useInterrupt(trip.isWalking, trip.arrive);
+  const list = useRef<HTMLOListElement>(null);
+  const open = useEffectEvent(() => {
+    const stop = scrollToCurrent && list.current?.children[here];
+    if (stop) showInMiddle(stop);
+  });
+  useEffect(() => open(), []);
 
   const tall = journeyRoad(stops.length, 'tall');
   const wide = journeyRoad(stops.length, 'wide');
@@ -98,7 +105,7 @@ export function JourneyMap({ label, stops, current, reached, onPressStop, onArri
               );
             }),
           )}
-          <ol className="ds-journey-map__stops" aria-label={label}>
+          <ol ref={list} className="ds-journey-map__stops" aria-label={label}>
             {stops.map(({ id: stop, name, city }, index) => {
               const status = trip.status(index);
               const stamped = isStamped(trip, index);

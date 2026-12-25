@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Hazır metinler
 
-Bileşenler 396 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `AppProvider` bileşenine `messages` verin.
+Bileşenler 398 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `AppProvider` bileşenine `messages` verin.
 
 ## Kendi butonunuzda
 
@@ -773,6 +773,8 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | Anahtar | English | Türkçe |
 | --- | --- | --- |
 | `title` | 3 things to fix | Düzeltilecek 3 şey var |
+| `fixed` | Fixed | Düzeldi |
+| `allFixed` | All fixed | Hepsi düzeldi |
 
 ## MultiSelect
 

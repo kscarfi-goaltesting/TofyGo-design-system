@@ -56,6 +56,17 @@
   grid-template-columns: minmax(0, 1fr) auto;
 }
 
+/* Adı görünmeyen kutuda basılı ton yalnızca kutuyu sarar: yanında duran yazıya binmez. Dokunma alanı tondan geniştir. */
+.ds-choice:where([data-bare]) {
+  column-gap: 0;
+  inline-size: fit-content;
+}
+
+.ds-choice:where([data-bare]) > .ds-choice__input {
+  inset-inline: calc((100% - var(--ds-size-touch)) / 2);
+  inline-size: var(--ds-size-touch);
+}
+
 .ds-choice:where([data-size='sm']) {
   --_height: var(--ds-choice-height-sm);
   --_type: var(--ds-choice-type-sm);

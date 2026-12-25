@@ -9,6 +9,8 @@ keywords:
 
 # İlkeler
 
+[İlkeleri Storybook'ta canlı örneklerle görün](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ilkeler--belge)
+
 ## Altı ilke
 
 {% columns %}

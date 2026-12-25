@@ -51,6 +51,11 @@
   align-items: center;
 }
 
+/* Dar yerde daralan alandır: butonun kelimesi ortasından bölünmez. */
+.doc-inline > .ds-button {
+  flex: none;
+}
+
 .doc-numbers {
   display: flex;
   flex-wrap: wrap;
@@ -820,6 +825,7 @@
 }
 
 .doc-recipe__code pre {
+  overflow-y: auto;
   max-block-size: var(--doc-w-2xl);
 }
 
@@ -1010,7 +1016,7 @@
   overflow-wrap: anywhere;
 }
 
-:is(.doc-gallery__list button, .doc-icon)[aria-pressed='true'] {
+:is(.doc-gallery__list button[aria-pressed='true'], .doc-icon[aria-expanded='true']) {
   border-color: var(--ds-border-selected);
   background-color: var(--ds-surface-selected);
   font: var(--ds-type-helper-strong);
@@ -1083,8 +1089,10 @@
   gap: var(--ds-space-md);
 }
 
+/* Ayrıntı dokunulan satırın altına iner, sonraki karolar satırda kalan yeri doldurur. */
 .doc-icons {
   display: grid;
+  grid-auto-flow: dense;
   gap: var(--ds-space-xs);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--doc-w-xs)), 1fr));
 }
@@ -1097,6 +1105,9 @@
 .doc-icon-detail {
   display: flex;
   flex-wrap: wrap;
+  grid-column: 1 / -1;
+  /* Ekrandan uzunsa başı, dar ekranın yapışan satırının altında başlar. */
+  scroll-margin-block: calc(var(--ds-size-control-md) + var(--ds-space-md)) var(--ds-space-md);
   gap: var(--ds-space-lg);
   align-items: center;
   padding: var(--ds-space-lg);
@@ -1414,7 +1425,8 @@
 }
 
 .doc-principles .doc-h3,
-.doc-paths__card .doc-h3 {
+.doc-paths__card .doc-h3,
+.doc-icon-detail .doc-h3 {
   margin-block-start: 0 !important;
 }
 

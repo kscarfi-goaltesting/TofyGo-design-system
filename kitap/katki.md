@@ -10,6 +10,8 @@ keywords:
 
 # Katkı
 
+[Bu sayfayı Storybook'ta açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/katki--belge)
+
 ## Eklemeden önce üç soru
 
 1. Var olan bir bileşen bir prop ile bunu yapabilir mi?

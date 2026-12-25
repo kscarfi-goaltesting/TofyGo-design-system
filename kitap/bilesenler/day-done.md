@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "DayDone"
   - "gün bitti günlük iş"
+  - "finish end of day goodbye rest"
   - "Durum"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # DayDone
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Durum](grup-durum.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Durum](grup-durum.md) | React ve React Native | Çocuk | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/day-done--belge) |
+
+## Ne zaman kullanılır
+
+- Günün son görevi bitince.
+- Yirmi dakika oynandıktan sonra, görev arasında mola önermek için.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/day-done--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Günün son görevi bitince.
-- Yirmi dakika oynandıktan sonra, görev arasında mola önermek için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir görev bittiyse: [Celebration](celebration.md)
 - Şehir bitip damga basılıyorsa: [Stamp](stamp.md)
 - Henüz hiçbir şey yapılmadıysa: [EmptyState](empty-state.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

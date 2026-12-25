@@ -5,6 +5,7 @@ tone: brand
 keywords:
   - "LearningImage"
   - "soru görseli soru resmi"
+  - "picture question illustration caption"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # LearningImage
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/learning-image--belge) |
+
+## Ne zaman kullanılır
+
+- Soru bir görsele bakılarak cevaplanacaksa.
+- Okunan metindeki bir şeyi göstermek kolaylaştırıyorsa.
 
 ## Canlı örnek
 
@@ -34,31 +40,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/learning-image--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Soru bir görsele bakılarak cevaplanacaksa.
-- Okunan metindeki bir şeyi göstermek kolaylaştırıyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bir iş adım adım anlatılacaksa: [ProcessFrames](process-frames.md)
 - Tek kelime öğretiliyorsa: [WordCard](word-card.md)
 - Görselde bir şey aranacaksa: [HiddenObject](hidden-object.md)
 - Sayfanın süsü ise: [Image](image.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

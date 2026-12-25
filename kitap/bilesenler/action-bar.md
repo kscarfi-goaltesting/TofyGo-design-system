@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "ActionBar"
   - "yapışan çubuk alttaki ana buton"
+  - "bottom bar sticky footer cta"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ActionBar
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/action-bar--belge) |
+
+## Ne zaman kullanılır
+
+- Ekranda bir ana iş varsa: "Check", "Continue", "Save".
+- İçerik uzunsa ve buton hep elin altında kalsın istiyorsan.
+- Bir soru ya da form ekranında.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/action-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Ekranda bir ana iş varsa: "Check", "Continue", "Save".
-- İçerik uzunsa ve buton hep elin altında kalsın istiyorsan.
-- Bir soru ya da form ekranında.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Cevabın sonucu gösterilecekse: [FeedbackBar](feedback-bar.md)
 - Uygulamanın bölümleri arasında geçilecekse: [NavigationBar](navigation-bar.md)
 - Birçok küçük iş varsa: [Toolbar](toolbar.md)
 - İş kısa bir bölümün içindeyse: [Button](button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -342,8 +331,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `action-bar.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `action-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
+| `action-bar.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `action-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `action-bar.gap` | 16 px | `space.sm` |
 | `action-bar.padding` | 24 px | `space.md` |
 

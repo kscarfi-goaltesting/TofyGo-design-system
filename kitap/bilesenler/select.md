@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "Select"
   - "açılır liste seçim kutusu"
+  - "dropdown picker options menu"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Select
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 14 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/select--belge) |
+
+## Ne zaman kullanılır
+
+- Altı ile yirmi arasında seçenek varsa ve hepsi birden görünmek zorunda değilse.
+- Seçim bir formun parçasıysa: şehir, sınıf, seviye.
+- Çoğu kişi hazır gelen değeri değiştirmeyecekse.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 14 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/select--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Altı ile yirmi arasında seçenek varsa ve hepsi birden görünmek zorunda değilse.
-- Seçim bir formun parçasıysa: şehir, sınıf, seviye.
-- Çoğu kişi hazır gelen değeri değiştirmeyecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Beş ya da daha az seçenek varsa: [RadioGroup](radio-group.md)
 - Liste uzunsa ve aranan ad biliniyorsa: [Combobox](combobox.md)
 - Butona basınca bir iş yapılacaksa: [DropdownMenu](dropdown-menu.md)
 - Çocuk bir soruyu cevaplayacaksa: [AnswerGroup](answer-group.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

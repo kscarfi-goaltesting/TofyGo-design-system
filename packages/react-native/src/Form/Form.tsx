@@ -7,7 +7,7 @@ import { useAdultOnly } from '../internal/adult-only.ts';
 import { moveFocus, useAnnounce } from '../internal/announce.ts';
 import { RowContext, useWideItem } from '../internal/container.tsx';
 import { FieldMessage } from '../internal/field.tsx';
-import { MovingGroup } from '../internal/moving.tsx';
+import { MovingGroup, Opening } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { RevealContext } from '../internal/screen.ts';
 import { SummaryTitleContext } from '../internal/summary-title.ts';
@@ -25,7 +25,7 @@ export function Form({ label, children, actions, validate, onSubmit, errors, pha
 
   // Tek hatada kişi doğrudan alanındadır. Çok hatada önce kaç şey olduğunu duyar.
   const goToFirst = useEffectEvent(() => {
-    if (!listed) {
+    if (listed.length === 0) {
       scope.focus(problems[0]!.name);
       return;
     }
@@ -45,12 +45,16 @@ export function Form({ label, children, actions, validate, onSubmit, errors, pha
       <MovingGroup>
         <View ref={ref} testID={testID} role="form" aria-label={label} style={[{ gap: t.form.gap }, wideItem, style]}>
           <SummaryTitleContext value={title}>
-            <ErrorSummary errors={listed ? problems : []} />
+            <Opening of={listed.map(({ name }) => name).join()} gap={t.form.gap} side="after">
+              {listed.length > 0 && <ErrorSummary errors={listed} />}
+            </Opening>
           </SummaryTitleContext>
           {children}
           {(said !== undefined || actions) && (
             <View style={{ gap: t.form.actionsGap }}>
-              {said !== undefined && <FieldMessage message={said} status={phase === 'saved' ? 'correct' : phase === 'failed' ? 'danger' : 'default'} turn={turn} />}
+              <Opening of={said} gap={t.form.actionsGap} side="after">
+                {said !== undefined && <FieldMessage message={said} status={phase === 'saved' ? 'correct' : phase === 'failed' ? 'danger' : 'default'} turn={turn} />}
+              </Opening>
               {actions && (
                 <RowContext value={true}>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: t.form.actionsGap }}>{actions}</View>

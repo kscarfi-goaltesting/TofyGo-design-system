@@ -64,6 +64,14 @@
   inset: 0;
 }
 
+/* Sahne değişince karakter yeni boyuna tek karede atlamaz, oturur. */
+.ds-character-stage__still,
+.ds-character-stage__motion > :where(*) {
+  transition:
+    translate var(--ds-motion-place),
+    scale var(--ds-motion-place);
+}
+
 .ds-character-stage:where([data-size='xl']) :where(.ds-character-stage__still, .ds-character-stage__motion > *) {
   inset: calc(-100% * var(--_top) / var(--_down)) auto auto calc(50% - 50% / var(--_across));
   inline-size: calc(100% / var(--_across));

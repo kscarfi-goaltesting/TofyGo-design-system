@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "ContextMenu"
   - "sağ tık menüsü uzun basma menüsü"
+  - "right click long press menu"
   - "Açılır katman"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ContextMenu
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Yetişkin | [Storybook'ta 2 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/context-menu--belge) |
+
+## Ne zaman kullanılır
+
+- Bir listedeki her satırın aynı birkaç işi varsa.
+- Masaüstünde hızlı çalışan öğretmene kısa yol verilecekse.
 
 ## Canlı örnek
 
@@ -34,31 +40,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 2 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/context-menu--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir listedeki her satırın aynı birkaç işi varsa.
-- Masaüstünde hızlı çalışan öğretmene kısa yol verilecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir buton yetiyorsa: [Button](button.md)
 - Menü bir satıra değil sayfaya aitse: [DropdownMenu](dropdown-menu.md)
 - Satırın tek işi açılmaksa: [ListItem](list-item.md)
 - Telefonda satırı kaydırarak yapılacak tek iş varsa: [SwipeActions](swipe-actions.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

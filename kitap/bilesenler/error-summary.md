@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "ErrorSummary"
   - "hata özeti form hataları"
+  - "form errors summary validation list"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ErrorSummary
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/error-summary--belge) |
+
+## Ne zaman kullanılır
+
+- Gönderilen formda iki ya da daha çok alan düzeltilecekse.
+- Sunucu, sayfada alanı olmayan bir hata döndürdüyse.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/error-summary--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Gönderilen formda iki ya da daha çok alan düzeltilecekse.
-- Sunucu, sayfada alanı olmayan bir hata döndürdüyse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek hata varsa: odak alana gider, cümle orada okunur: [FieldMessage](field-message.md)
 - Form bileşenini kullanıyorsan: listeyi o çizer: [Form](form.md)
 - Haber bir forma ait değilse: [Alert](alert.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -173,7 +162,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 3. **Alansız satır.** Sayfada düzelteceği alan yoktur. Basılmaz, başta durur ve kalın yazılır.
 4. **Alanın adı.** Alanın ekrandaki adıyla aynıdır.
 5. **Cümle.** Alanın altında yazan cümlenin aynısı.
-6. **Ok.** Satırın bir yere götürdüğünü gösterir.
+6. **Ok.** Satırın bir yere götürdüğünü gösterir. Alan düzelince yerine tik gelir.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -184,7 +173,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Satıra basınca** | Odak alana gider, ekran alanı görünür yere getirir. `Form` içinde bunu form yapar; tek başına kullanınca `onSelect` alanın adını verir. |
 | **Sıra** | Satırlar alanların sayfadaki sırasındadır. Alanı olmayan hata başta durur. |
-| **Bir alan düzelince** | Satırı hemen kalkar, başlıktaki sayı azalır. Son hata da düzelince kutu gider. |
+| **Bir alan düzelince** | Satırı yerinde kalır, yeşile döner ve tik alır; başlıktaki sayı azalır. Alttaki alanlar yazarken yerinden oynamaz. |
+| **Hepsi düzelince** | Kutu aynı boyda yeşile döner ve "All fixed" der. Form kabul edilince kalkar. |
 | **Dar kap** | Düzen değişmez: ad üstte, cümle altında, ok satırın sonundadır. |
 | **Uzun metin** | Ad ve cümle alt satıra iner, kesilmez. Satırın dokunma yüksekliği 48 pikselden az olmaz. |
 | **Boş hâl** | `errors` boşsa hiçbir şey çizilmez. Koşula bağlaman gerekmez. |
@@ -195,7 +185,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Liste gelir** | Önce yeri açılır, sonra yukarıdan iner. | `delay.answer` `motion.open` `motion.fade` |
-| **Bir alan düzelir** | Satırı yukarı çekilir, kalanlar yerine kayar. | `motion.close` `motion.slide` |
+| **Bir alan düzelir** | Satırın zemini yeşile döner, ok yerini tike bırakır. Hiçbir satır yer değiştirmez. | `motion.state` |
 | **Satıra basılır** | Satır yerinden oynamaz, zemini değişir. | `motion.press-in` `motion.press-out` |
 
 {% tabs %}
@@ -217,17 +207,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 }
 
 /* Bir alan düzelir */
-.error-summary__marker {
-  transform: translateX(var(--x));
-  transition: transform var(--tg-motion-slide);
+.error-summary__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
 }
 
-.error-summary[data-closing] {
-  opacity: 0;
-  transform: translateY(var(--tg-offset-enter));
-  transition:
-    transform var(--tg-motion-close),
-    opacity var(--tg-motion-close);
+.error-summary[data-selected] .error-summary__fill {
+  opacity: 1;
 }
 
 /* Satıra basılır */
@@ -245,7 +231,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, transition, transitions, useTokens } from '@tofygo/react-native';
+import { animate, fade, rise, transition, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -255,15 +241,8 @@ const t = useTokens(); // bileşenin içinde
 // Bir alan düzelir
 <Animated.View
   style={[
-    { transform: [{ translateX: x }] },
-    transition(t.motion.slide, 'transform'),
-  ]}
-/>
-
-<Animated.View
-  style={[
-    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
-    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
   ]}
 />
 
@@ -300,6 +279,10 @@ const t = useTokens(); // bileşenin içinde
 > 3 things to fix, group
 >
 > Class name Write a name., button
+>
+> Class name Write a name. Fixed, button
+>
+> All fixed
 
 | Tuş | Ne yapar |
 | --- | --- |
@@ -401,8 +384,8 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `errors` (zorunlu) | `readonly FormProblem[]` |  | Hatalar, formdaki sırayla. `message` alanın altındaki cümleyle aynıdır. |
-| `title` | `string` |  | Başlık. Verilmezse kaç şeyin düzeltileceğini yazar: "2 things to fix". |
+| `errors` (zorunlu) | `readonly FormProblem[]` |  | Hatalar, formdaki sırayla. `message` alanın altındaki cümleyle aynıdır. `fixed` yazılan satır yerinde kalır ve tik alır. |
+| `title` | `string` |  | Başlık. Verilmezse kaç şeyin kaldığını yazar: "2 things to fix". Hepsi düzelince her zaman "All fixed" yazar. |
 | `onSelect` | `(name: string) => void` |  | Satıra basılınca alanın adıyla çalışır. `Form` içinde verilmez, odağı form taşır. |
 
 ### FormProblem
@@ -415,6 +398,7 @@ Düzeltilecek tek şey: alanın `name` değeri ve altında yazan cümle.
 | `message` (zorunlu) | `string` |  |  |
 | `label` | `string` |  | Alanın ekrandaki adı. Listede cümlenin önünde durur: iki boş alan aynı cümleyle karışmaz. |
 | `hasField` | `boolean` |  | Sayfada bu adla bir alan var mı? Form kendisi yazar. Alanı olmayan hatanın satırı basılmaz, yalnızca okunur. |
+| `fixed` | `boolean` |  | Düzeldi: satırı listede kalır ve tik alır. Listeden çıkarılsaydı yazılan alan parmağın altında yukarı kayardı. |
 
 <details>
 
@@ -445,13 +429,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `error-summary.gap` | 8 px | `space.xs` |
 | `error-summary.max-width` | 680 px | `size.content.default` |
 | `error-summary.padding` | 16 px | `space.sm` |
-| `error-summary.pressed` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `error-summary.pressed` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `error-summary.radius` | 16 px | `radius.inner` |
 | `error-summary.row-padding` | 4 px | `inner.xs` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.danger` `delay.answer` `fill.danger.subtle` `line-width.control` `line-width.focus` `motion.fade` `motion.open` `offset.enter` `size.touch` `space.md` `text.on-danger-subtle` `type.card.narrow` `type.helper` `type.label`
+Doğrudan okuduğu anlamsal değerler: `border.correct` `border.danger` `delay.answer` `fill.correct.subtle` `fill.danger.subtle` `line-width.control` `line-width.focus` `motion.fade` `motion.open` `motion.state` `offset.enter` `size.touch` `space.md` `text.on-correct-subtle` `text.on-danger-subtle` `type.card.narrow` `type.helper` `type.label`
 
 ## Yakın bileşenler
 

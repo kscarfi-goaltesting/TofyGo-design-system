@@ -5,6 +5,7 @@ tone: accent
 keywords:
   - "PullToRefresh"
   - "aşağı çek yenile yenileme"
+  - "refresh reload list gesture"
   - "Eylem"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # PullToRefresh
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Eylem](grup-eylem.md) | Yalnızca React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Eylem](grup-eylem.md) | Yalnızca React Native | Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/pull-to-refresh--belge) |
+
+## Ne zaman kullanılır
+
+- Liste sunucudan gelir ve ekran açıkken eskiyebilir.
+- Öğretmen yeni raporun gelip gelmediğine bakıyordur.
+- Listenin tamamı tek seferde yenilenir.
 
 ## Canlı örnek
 
@@ -28,31 +35,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/pull-to-refresh--belge). Önizleme tarayıcıdadır, cihazdaki görünüm değildir.
+Önizleme tarayıcıdadır, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Liste sunucudan gelir ve ekran açıkken eskiyebilir.
-- Öğretmen yeni raporun gelip gelmediğine bakıyordur.
-- Listenin tamamı tek seferde yenilenir.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Sayfa ilk kez yükleniyorsa: [Skeleton](skeleton.md)
 - Yükleme başarısız olduysa: [Alert](alert.md)
 - Çocuk ekranında. Orada içerik kendiliğinden tazelenir
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

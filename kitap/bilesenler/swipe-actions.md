@@ -5,6 +5,7 @@ tone: accent
 keywords:
   - "SwipeActions"
   - "satırı kaydırma kaydırarak silme"
+  - "swipe row delete archive gesture"
   - "Eylem"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SwipeActions
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Eylem](grup-eylem.md) | Yalnızca React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Eylem](grup-eylem.md) | Yalnızca React Native | Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/swipe-actions--belge) |
+
+## Ne zaman kullanılır
+
+- Öğretmen aynı işi art arda birçok satırda yapar.
+- İşler satırın kendisiyle ilgilidir: yazdır, sil.
+- Satıra dokunmak zaten başka bir şey açar.
 
 ## Canlı örnek
 
@@ -28,31 +35,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/swipe-actions--belge). Önizleme tarayıcıdadır, cihazdaki görünüm değildir.
+Önizleme tarayıcıdadır, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Öğretmen aynı işi art arda birçok satırda yapar.
-- İşler satırın kendisiyle ilgilidir: yazdır, sil.
-- Satıra dokunmak zaten başka bir şey açar.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - İkiden çok iş varsa: [DropdownMenu](dropdown-menu.md)
 - Silinen geri gelmeyecekse önce sorulur: [AlertDialog](alert-dialog.md)
 - Çocuk ekranında. Gizli hareket orada kullanılmaz: [Button](button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

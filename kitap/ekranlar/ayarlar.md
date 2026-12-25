@@ -10,13 +10,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Ayarlar
 
+[Bu ekranı Storybook'ta](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-ayarlar--belge) telefon, tablet ve masaüstü boyunda deneyin.
+
 ## Canlı ekran
 
 {% tabs %}
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-ayarlar--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-ayarlar--default&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
@@ -38,9 +40,9 @@ React Native sekmesi tarayıcıdaki önizlemedir. Ekrandaki veri örnektir.
 
 ## Kullandığı bileşenler
 
-Ekran 12 hazır bileşenden kurulur. Kendi rengi ve ölçüsü yoktur.
+Ekran 13 hazır bileşenden kurulur. Kendi rengi ve ölçüsü yoktur.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AlertDialog</strong></td><td>Geri alınamayan işten önce yetişkine bir kez soran, yalnızca iki çıkışı olan pencere.</td><td><a href="../bilesenler/alert-dialog.md">../bilesenler/alert-dialog.md</a></td><td></td></tr><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="../bilesenler/button.md">../bilesenler/button.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="../bilesenler/card.md">../bilesenler/card.md</a></td><td></td></tr><tr><td><strong>Heading</strong></td><td>Ekranın, bölümün ya da kartın adı.</td><td><a href="../bilesenler/heading.md">../bilesenler/heading.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="../bilesenler/page-header.md">../bilesenler/page-header.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>SegmentedControl</strong></td><td>İki ile beş seçenekten birini seçtiren, bütün seçenekleri yan yana gösteren tek satır.</td><td><a href="../bilesenler/segmented-control.md">../bilesenler/segmented-control.md</a></td><td></td></tr><tr><td><strong>SoundSettings</strong></td><td>Ses efektlerini, titreşimi ve müziği ayrı ayrı açıp kapatır; her biri açılmadan önce denenir.</td><td><a href="../bilesenler/sound-settings.md">../bilesenler/sound-settings.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr><tr><td><strong>Switch</strong></td><td>Bir özelliği açar ya da kapatır ve hemen uygular.</td><td><a href="../bilesenler/switch.md">../bilesenler/switch.md</a></td><td></td></tr><tr><td><strong>Text</strong></td><td>Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime.</td><td><a href="../bilesenler/text.md">../bilesenler/text.md</a></td><td></td></tr><tr><td><strong>TimePicker</strong></td><td>Günün bir saati: elle yazılır ya da listeden seçilir.</td><td><a href="../bilesenler/time-picker.md">../bilesenler/time-picker.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Alert</strong></td><td>Sayfanın içinde durur ve bir durumu, onunla birlikte ne yapılacağını anlatır.</td><td><a href="../bilesenler/alert.md">../bilesenler/alert.md</a></td><td></td></tr><tr><td><strong>AlertDialog</strong></td><td>Geri alınamayan işten önce yetişkine bir kez soran, yalnızca iki çıkışı olan pencere.</td><td><a href="../bilesenler/alert-dialog.md">../bilesenler/alert-dialog.md</a></td><td></td></tr><tr><td><strong>Button</strong></td><td>Dokununca bir iş yapar: sonraki soruya geçer, kaydeder, dinletir.</td><td><a href="../bilesenler/button.md">../bilesenler/button.md</a></td><td></td></tr><tr><td><strong>Card</strong></td><td>İlgili birkaç bilgiyi tek kutuda toplar; istenirse kartın tamamı dokunulur.</td><td><a href="../bilesenler/card.md">../bilesenler/card.md</a></td><td></td></tr><tr><td><strong>Heading</strong></td><td>Ekranın, bölümün ya da kartın adı.</td><td><a href="../bilesenler/heading.md">../bilesenler/heading.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="../bilesenler/page-header.md">../bilesenler/page-header.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>SegmentedControl</strong></td><td>İki ile beş seçenekten birini seçtiren, bütün seçenekleri yan yana gösteren tek satır.</td><td><a href="../bilesenler/segmented-control.md">../bilesenler/segmented-control.md</a></td><td></td></tr><tr><td><strong>SoundSettings</strong></td><td>Ses efektlerini, titreşimi ve müziği ayrı ayrı açıp kapatır; her biri açılmadan önce denenir.</td><td><a href="../bilesenler/sound-settings.md">../bilesenler/sound-settings.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr><tr><td><strong>Switch</strong></td><td>Bir özelliği açar ya da kapatır ve hemen uygular.</td><td><a href="../bilesenler/switch.md">../bilesenler/switch.md</a></td><td></td></tr><tr><td><strong>Text</strong></td><td>Başlık dışındaki her yazı: soru, metin, etiket, yardımcı cümle ve öğretilen kelime.</td><td><a href="../bilesenler/text.md">../bilesenler/text.md</a></td><td></td></tr><tr><td><strong>TimePicker</strong></td><td>Günün bir saati: elle yazılır ya da listeden seçilir.</td><td><a href="../bilesenler/time-picker.md">../bilesenler/time-picker.md</a></td><td></td></tr></tbody></table>
 
 ## Kod
 
@@ -54,10 +56,10 @@ Kopyalayın, verileri kendi verinizle değiştirin.
 ```tsx
 import { useState } from 'react';
 import { TrashIcon } from '@tofygo/icons';
-import { AlertDialog, AppProvider, Button, Card, Heading, PageHeader, SafeAreaScreen, SegmentedControl, SoundSettings, Stack, Switch, Text, TimePicker } from '@tofygo/react';
+import { Alert, AlertDialog, AppProvider, Button, Card, Heading, PageHeader, SafeAreaScreen, SegmentedControl, SoundSettings, Stack, Switch, Text, TimePicker, useAtLeast } from '@tofygo/react';
 
 const looks = [
-  { value: 'phone', label: 'Same as phone' },
+  { value: 'auto', label: 'Automatic' },
   { value: 'light', label: 'Light' },
   { value: 'dark', label: 'Dark' },
 ];
@@ -72,13 +74,15 @@ export interface SettingsProps {
 /** Ebeveynin ayarları: ses, hatırlatma, görünüm ve silme. Çocuk buraya ParentGate'ten geçmeden gelmez. */
 export function Settings({ name, onDelete, onBack }: SettingsProps) {
   const [reminder, setReminder] = useState(false);
-  const [look, setLook] = useState('phone');
+  const [look, setLook] = useState('auto');
   const [asking, setAsking] = useState(false);
   const [deleted, setDeleted] = useState(false);
+  // Tek sütunda kartlar okuma sütunu kadardır: anahtar adından uzağa düşmez, satırlar aynı kenarda biter.
+  const wide = useAtLeast('lg');
 
   return (
     <AppProvider theme={look === 'light' || look === 'dark' ? look : undefined}>
-      <SafeAreaScreen width="wide" scroll>
+      <SafeAreaScreen width={wide ? 'wide' : 'default'} scroll>
         <PageHeader title="Settings" onBack={onBack} />
         <Stack gap="md" horizontalFrom="lg">
           <Stack gap="md" grow>
@@ -112,19 +116,21 @@ export function Settings({ name, onDelete, onBack }: SettingsProps) {
             </Card>
             {/* Silme en sonda durur. Buton neyi sileceğini söyler, kırmızı dolgu yalnızca onay penceresindedir. */}
             <Card size="lg">
-              <Stack gap="sm" align="start">
+              <Stack gap="sm">
                 <Heading level={2} size="card">
                   {name}’s map
                 </Heading>
                 {deleted ? (
-                  <Text>The map is deleted. {name} starts a new one next time.</Text>
+                  <Alert live tone="correct" title="The map is deleted.">
+                    {name} starts a new one next time.
+                  </Alert>
                 ) : (
-                  <>
+                  <Stack gap="sm" align="start">
                     <Text>The map keeps stamps, words and reports.</Text>
                     <Button variant="secondary" icon={TrashIcon} onPress={() => setAsking(true)}>
                       Delete the map
                     </Button>
-                  </>
+                  </Stack>
                 )}
               </Stack>
             </Card>
@@ -157,10 +163,10 @@ export function Settings({ name, onDelete, onBack }: SettingsProps) {
 ```tsx
 import { useState } from 'react';
 import { TrashIcon } from '@tofygo/icons';
-import { AlertDialog, AppProvider, Button, Card, Heading, PageHeader, SafeAreaScreen, SegmentedControl, SoundSettings, Stack, Switch, Text, TimePicker } from '@tofygo/react-native';
+import { Alert, AlertDialog, AppProvider, Button, Card, Heading, PageHeader, SafeAreaScreen, SegmentedControl, SoundSettings, Stack, Switch, Text, TimePicker, useAtLeast } from '@tofygo/react-native';
 
 const looks = [
-  { value: 'phone', label: 'Same as phone' },
+  { value: 'auto', label: 'Automatic' },
   { value: 'light', label: 'Light' },
   { value: 'dark', label: 'Dark' },
 ];
@@ -175,13 +181,15 @@ export interface SettingsProps {
 /** Ebeveynin ayarları: ses, hatırlatma, görünüm ve silme. Çocuk buraya ParentGate'ten geçmeden gelmez. */
 export function Settings({ name, onDelete, onBack }: SettingsProps) {
   const [reminder, setReminder] = useState(false);
-  const [look, setLook] = useState('phone');
+  const [look, setLook] = useState('auto');
   const [asking, setAsking] = useState(false);
   const [deleted, setDeleted] = useState(false);
+  // Tek sütunda kartlar okuma sütunu kadardır: anahtar adından uzağa düşmez, satırlar aynı kenarda biter.
+  const wide = useAtLeast('lg');
 
   return (
     <AppProvider theme={look === 'light' || look === 'dark' ? look : undefined}>
-      <SafeAreaScreen width="wide" scroll>
+      <SafeAreaScreen width={wide ? 'wide' : 'default'} scroll>
         <PageHeader title="Settings" onBack={onBack} />
         <Stack gap="md" horizontalFrom="lg">
           <Stack gap="md" grow>
@@ -215,19 +223,21 @@ export function Settings({ name, onDelete, onBack }: SettingsProps) {
             </Card>
             {/* Silme en sonda durur. Buton neyi sileceğini söyler, kırmızı dolgu yalnızca onay penceresindedir. */}
             <Card size="lg">
-              <Stack gap="sm" align="start">
+              <Stack gap="sm">
                 <Heading level={2} size="card">
                   {name}’s map
                 </Heading>
                 {deleted ? (
-                  <Text>The map is deleted. {name} starts a new one next time.</Text>
+                  <Alert live tone="correct" title="The map is deleted.">
+                    {name} starts a new one next time.
+                  </Alert>
                 ) : (
-                  <>
+                  <Stack gap="sm" align="start">
                     <Text>The map keeps stamps, words and reports.</Text>
                     <Button variant="secondary" icon={TrashIcon} onPress={() => setAsking(true)}>
                       Delete the map
                     </Button>
-                  </>
+                  </Stack>
                 )}
               </Stack>
             </Card>

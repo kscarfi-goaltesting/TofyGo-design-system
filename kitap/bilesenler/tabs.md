@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "Tabs"
   - "sekme sekmeler"
+  - "tab panel sections"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Tabs
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tabs--belge) |
+
+## Ne zaman kullanılır
+
+- Bölümler aynı konunun farklı yanlarıdır: damgalar, kelimeler, günler.
+- Okuyan bölümler arasında gidip gelir.
+- Her seferinde bir bölüm yeter.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tabs--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bölümler aynı konunun farklı yanlarıdır: damgalar, kelimeler, günler.
-- Okuyan bölümler arasında gidip gelir.
-- Her seferinde bir bölüm yeter.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Uygulamanın ana ekranları arasında geçilecekse: [NavigationBar](navigation-bar.md)
 - Aynı içeriğin görünüşü değişecekse: [SegmentedControl](segmented-control.md)
 - Bölümler karşılaştırılacaksa: [Grid](grid.md)
 - Adımlar sırayla yapılacaksa: [Stepper](stepper.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -384,24 +373,24 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `tabs.height.sm` | 40 px | `size.control.sm` |
 | `tabs.height.md` | 48 px | `size.control.md` |
 | `tabs.height.lg` | 56 px | `size.control.lg` |
-| `tabs.icon.default` | açık `#5f5180`, koyu `#d7cbf7` | `icon.soft` |
-| `tabs.icon.selected` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
+| `tabs.icon.default` | açık `#5f5180`, koyu `#d7cbf7` | `icon.soft` |
+| `tabs.icon.selected` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
 | `tabs.line` | 2 px | `line-width.divider` |
-| `tabs.line-color` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `tabs.mark` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `tabs.line-color` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `tabs.mark` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `tabs.mark-height` | 4 px | `ref.size.4` |
 | `tabs.mark-inset` | 8 px | `inner.sm` |
 | `tabs.padding.sm` | 12 px | `inner.md` |
 | `tabs.padding.md` | 16 px | `space.sm` |
 | `tabs.padding.lg` | 16 px | `space.sm` |
 | `tabs.panel-gap` | 24 px | `space.md` |
-| `tabs.pill.fill` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
-| `tabs.pill.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-primary-subtle` |
-| `tabs.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `tabs.pill.fill` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
+| `tabs.pill.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-primary-subtle` |
+| `tabs.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `tabs.radius` | 12 px | `radius.control.xs` |
-| `tabs.text.default` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `tabs.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `tabs.text.selected` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `tabs.text.default` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `tabs.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `tabs.text.selected` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `tabs.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `tabs.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `tabs.type.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |

@@ -5,6 +5,7 @@ tone: accent
 keywords:
   - "Chip"
   - "süzgeç filtre seçilebilir etiket"
+  - "filter tag pill toggle topic"
   - "Eylem"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Chip
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 10 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/chip--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk birden çok konu seçecekse: "Animals", "Food".
+- Bir listeyi süzmek için: sınıf, beceri, düzey.
+- Seçilenleri gösterip tek tek kaldırtmak için.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/chip--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk birden çok konu seçecekse: "Animals", "Food".
-- Bir listeyi süzmek için: sınıf, beceri, düzey.
-- Seçilenleri gösterip tek tek kaldırtmak için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yalnızca bir seçenek seçilecekse ve seçenek beşten azsa: [SegmentedControl](segmented-control.md)
 - Yalnızca durum söylenecekse: [Badge](badge.md)
 - Ekranın ana işi başlatılacaksa: [Button](button.md)
 - Bir sorunun cevabıysa: [AnswerGroup](answer-group.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -406,16 +395,16 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `chip.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `chip.border.hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
-| `chip.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `chip.fill.default` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
-| `chip.fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `chip.fill.plain` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
-| `chip.fill.plain-pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `chip.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `chip.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
-| `chip.fill.selected-pressed` | açık `#e3ddfc`, koyu `#3a2462` | `surface.selected-pressed` |
+| `chip.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `chip.border.hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
+| `chip.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `chip.fill.default` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
+| `chip.fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `chip.fill.plain` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `chip.fill.plain-pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `chip.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `chip.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `chip.fill.selected-pressed` | açık `#e3ddfc`, koyu `#3a2462` | `surface.selected-pressed` |
 | `chip.gap` | 4 px | `inner.xs` |
 | `chip.height.sm` | 40 px | `size.control.sm` |
 | `chip.height.md` | 48 px | `size.control.md` |
@@ -428,9 +417,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `chip.padding-remove.md` | 8 px | `inner.sm` |
 | `chip.radius` | 9999 px | `radius.tag` |
 | `chip.remove-size` | 32 px | `ref.size.32` |
-| `chip.text.default` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `chip.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `chip.text.plain` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `chip.text.default` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `chip.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `chip.text.plain` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `chip.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `chip.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 

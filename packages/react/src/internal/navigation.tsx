@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import { useRef, type Ref } from 'react';
 import { defaultSize, LinkTexts, useMessages, warnOnce, type IconSize, type NavigationBarSize, type NavigationItem } from '@ds/core';
 import type { IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
@@ -7,6 +7,7 @@ import { Tooltip } from '../Tooltip/Tooltip.tsx';
 import { useApp } from '../AppProvider/context.ts';
 import { cx } from './cx.ts';
 import { isOutside, linkClick } from './link.ts';
+import { toTop } from './pinned.ts';
 import { usePress } from './press.ts';
 
 /** Boy verilmezse kitle belirler: çocuğun ikonu ve dokunma yeri daha büyüktür. */
@@ -102,12 +103,18 @@ export interface NavigationListProps {
 
 /** İki menünün ortak öğe listesi. */
 export function NavigationList({ items, value, onChange, className, ...row }: NavigationListProps) {
+  const list = useRef<HTMLUListElement>(null);
+  const open = (id: string, href: string | undefined) => {
+    // Adresi olan öğede bunu yönlendirici yapar.
+    if (href === undefined) toTop(list.current!.closest('nav')!);
+    onChange?.(id);
+  };
   return (
     // Safari işareti kaldırılmış listeyi liste saymaz; rol bu yüzden açıkça yazılır.
-    <ul role="list" className={cx('ds-navigation', className)}>
+    <ul ref={list} role="list" className={cx('ds-navigation', className)}>
       {items.map(({ id, icon, selectedIcon, ...item }) => (
         <li key={id} className="ds-navigation__cell">
-          <NavigationButton {...item} {...row} icon={(id === value && selectedIcon) || icon} selected={id === value} onPress={onChange && (() => onChange(id))} />
+          <NavigationButton {...item} {...row} icon={(id === value && selectedIcon) || icon} selected={id === value} onPress={onChange && (() => open(id, item.href))} />
         </li>
       ))}
     </ul>

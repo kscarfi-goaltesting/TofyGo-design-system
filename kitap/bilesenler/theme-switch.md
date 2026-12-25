@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "ThemeSwitch"
   - "tema seçimi koyu mod karanlık mod"
+  - "dark mode appearance"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ThemeSwitch
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 2 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/theme-switch--belge) |
+
+## Ne zaman kullanılır
+
+- Ayarlar ekranında, bir kez.
+- Yetişkin ekranında üst menünün içinde.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 2 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/theme-switch--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Ayarlar ekranında, bir kez.
-- Yetişkin ekranında üst menünün içinde.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Çocuk ekranında: [ParentGate](parent-gate.md)
 - Dil değişecekse: [LanguageSwitch](language-switch.md)
 - Açık ya da kapalı tek bir ayar varsa: [Switch](switch.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

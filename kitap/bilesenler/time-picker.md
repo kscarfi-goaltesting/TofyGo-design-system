@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "TimePicker"
   - "saat seçici saat alanı"
+  - "time hour clock reminder"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # TimePicker
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/time-picker--belge) |
+
+## Ne zaman kullanılır
+
+- Bir şeyin günün hangi saatinde olacağı sorulur: hatırlatma, rapor saati.
+- Kişi saati yazarak da listeden de seçebilsin istenir.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/time-picker--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir şeyin günün hangi saatinde olacağı sorulur: hatırlatma, rapor saati.
-- Kişi saati yazarak da listeden de seçebilsin istenir.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Süre sorulacaksa: 20 dakika sonra mola: [NumberInput](number-input.md)
 - Gün sorulacaksa: [DatePicker](date-picker.md)
 - Sabah ve akşam gibi birkaç seçenek yetiyorsa: [RadioGroup](radio-group.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

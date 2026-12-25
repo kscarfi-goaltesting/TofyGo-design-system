@@ -32,7 +32,7 @@ export default {
     { topic: 'Amblemsiz marka', text: 'İlk harf amblemin yerine 200 ms\'de iner. Boş bir an kalmaz.' },
     { topic: 'Boş hâl', text: 'Yoktur: ad her zaman çizilir.' },
     { topic: 'Uzun metin', text: 'Yazı yoktur, ad bir çizimdir. Metin boyu ayarı onu büyütmez.' },
-    { topic: 'Hata hâli', text: 'Uygulama açılamıyorsa hatayı `ErrorState` gösterir. Açılış kendi başına hata söylemez.' },
+    { topic: 'Hata hâli', text: 'Açılış hata söylemez. Bağlantı yoksa yerine `OfflineState` gelir ve yeniden denetir.' },
   ],
   motion: {
     story: 'Ended',

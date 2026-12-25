@@ -22,6 +22,8 @@ export interface Page {
   icon: string;
   tone: Tone;
   generated: boolean;
+  /** Listesi süzülen sayfada alanın içindeki örnek. */
+  filter: string | undefined;
   keywords: string[];
   /** Ön bilgisiz gövde. */
   source: string;
@@ -229,7 +231,11 @@ const highlight = (code: string, lang: string) =>
     .codeToHtml(code, { lang: lang || 'text', theme: 'tofygo' })
     .replace(/^<pre[^>]*><code>|<\/code><\/pre>$/g, '')
     .replace(/<span style="color:var\(--kod-([\w-]+)\)">(.*?)<\/span>/g, (_, name: string, text: string) => (shades[name] ? `<span class="k-${shades[name]}">${text}</span>` : text))
-    .replace(/<span class="line">(.*?)<\/span>(?=\n|$)/g, '$1');
+    // Satırın girintisi yanında durur: sığmayan satır onun altından sürer. Derin girinti dar ekranda yeri tüketmez.
+    .replace(/<span class="line">(.*?)<\/span>(\n|$)/g, (_, line: string, end: string) => {
+      const indent = Math.min(textOf(line).search(/\S|$/), 10);
+      return `<span class="satir"${indent ? ` style="--g:${indent}"` : ''}>${line}${end}</span>`;
+    });
 
 /** Türkçe harfleri sadeleştirir: `Yazı ve düzen` → `yazi-ve-duzen`. Arama da aynı işi görür. */
 export const fold = (text: string) => text.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
@@ -377,19 +383,27 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
   /** Canlı örnek: önce görseli durur, istenince çerçevesi yüklenir. */
   const live = (url: string, platform: string) => {
     const { href } = hrefOf(context, url);
-    const story = new URL(url).searchParams.get('id')!;
+    const { searchParams } = new URL(url);
+    const story = searchParams.get('id')!;
     const native = url.includes('/native/');
+    // Telefon için çizilen ekran geniş sayfada da telefon genişliğindedir: kullanılmayacağı bir boyda gösterilmez.
+    const phone = native || searchParams.get('device') === 'phone';
     // Telefon kapağıyla aynı olan kapak saklanmaz, onun yerine telefon kapağı durur.
     const shot = (ending: string) => pair(up, `kapak/${story}${existsSync(`${assets}kapak/${story}${ending}.png`) ? ending : '-dar'}.png`, '');
-    const picture = native ? shot('-native') : `<span class="genis">${shot('')}</span><span class="dar">${shot('-dar')}</span>`;
-    return `<div class="canli" data-adres="${href.replaceAll('&', '&amp;')}" data-ad="${attribute(page.title)}${platform ? `, ${platform}` : ''}"${native ? ' data-telefon' : ''}><a class="canli__kapak" href="${href.replaceAll('&', '&amp;')}"><span class="canli__resim">${picture}</span><span class="canli__ac">${icon('play')} Canlı aç</span></a></div>`;
+    const picture = native ? shot('-native') : phone ? shot('-dar') : `<span class="genis">${shot('')}</span><span class="dar">${shot('-dar')}</span>`;
+    return `<div class="canli" data-adres="${href.replaceAll('&', '&amp;')}" data-ad="${attribute(page.title)}${platform ? `, ${platform}` : ''}"${phone ? ' data-telefon' : ''}><a class="canli__kapak" href="${href.replaceAll('&', '&amp;')}"><span class="canli__resim">${picture}</span><span class="canli__ac">${icon('play')} Canlı aç</span></a></div>`;
   };
 
+  // Süzülen sayfada her satırın kimliği adıdır: arama doğrudan o satıra götürür.
+  const drawn = parse(page.source, page.path).map(node).join('');
+  const html = page.filter ? drawn.replace(/<tr>(?=<th scope="row"><code>([\w.-]+)<\/code>)/g, '<tr id="$1">') : drawn;
   // Her h2 kendi bölümünü açar.
-  const html = parse(page.source, page.path).map(node).join('');
   const [before, ...rest] = html.split(/(?=<h2 id=)/);
-  return { html: before + rest.map((part) => `<section class="bolum">${part}</section>`).join(''), headings, questions };
+  return { html: before + (page.filter ? filterBox(page.filter) : '') + rest.map((part) => `<section class="bolum">${part}</section>`).join(''), headings, questions };
 }
+
+/** Listenin süzgeci. Betik yoksa görünmez, liste açılır bölümleriyle durur. */
+const filterBox = (example: string) => `<div class="suzgec yalniz-js"><label for="suzgec">Listede süzün</label><input type="search" id="suzgec" placeholder="${attribute(example)}" aria-describedby="suzgec-soz" autocomplete="off" spellcheck="false"><p id="suzgec-soz" role="status"></p></div>`;
 
 /** Bloğun içindeki düz yazı. */
 const raw = (block: Block): string => block.children.map((child) => (typeof child === 'string' ? child : raw(child))).join('\n');
@@ -409,6 +423,6 @@ const labelled = (html: string) =>
 
 const langs: Record<string, string> = { tsx: 'TSX', css: 'CSS', bash: 'Terminal', html: 'HTML', js: 'JavaScript', json: 'JSON', yaml: 'YAML', text: 'Metin' };
 function codeBox(code: string, lang: string, title?: string): string {
-  return `<figure class="kod" data-theme="dark"><figcaption><span>${title ?? langs[lang] ?? lang}</span><button type="button" class="dugme dugme--sessiz yalniz-js" data-kopyala>${icon('copy')}<span>Kopyala</span></button></figcaption><pre tabindex="0"><code>${highlight(code, lang)}</code></pre></figure>`;
+  return `<figure class="kod" data-theme="dark"><figcaption><span>${title ?? langs[lang] ?? lang}</span><button type="button" class="dugme dugme--sessiz yalniz-js" data-kopyala>${icon('copy')}<span>Kopyala</span></button></figcaption><pre><code>${highlight(code, lang)}</code></pre></figure>`;
 }
 export const textOf = plain;

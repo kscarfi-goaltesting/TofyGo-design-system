@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Indicator"
   - "nokta bildirim noktası yeni işareti"
+  - "notification dot unread new marker"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Indicator
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/indicator--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuğun henüz görmediği bir şey varsa: yeni damga, yeni şehir.
+- Yetişkin ekranında okunmamış mesaj sayısını göstermek için.
+- Bir listede yeni gelen satırı ayırmak için.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/indicator--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuğun henüz görmediği bir şey varsa: yeni damga, yeni şehir.
-- Yetişkin ekranında okunmamış mesaj sayısını göstermek için.
-- Bir listede yeni gelen satırı ayırmak için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Durumun kelimeyle okunması gerekiyorsa: [Badge](badge.md)
 - Hemen bakılması gereken bir haber varsa: [Alert](alert.md)
 - Çocuğa ne kadar yol aldığını gösterecekse: [ProgressBar](progress-bar.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -340,14 +329,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `indicator.count.sm` | 20 px | `ref.size.20` |
 | `indicator.count.md` | 24 px | `ref.size.24` |
-| `indicator.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `indicator.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `indicator.gap` | 2 px | `ref.size.2` |
 | `indicator.padding` | 4 px | `inner.xs` |
-| `indicator.paper` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `indicator.paper` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `indicator.radius` | 9999 px | `radius.tag` |
 | `indicator.size.sm` | 12 px | `ref.size.12` |
 | `indicator.size.md` | 16 px | `ref.size.16` |
-| `indicator.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `indicator.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `indicator.type` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
 
 </details>

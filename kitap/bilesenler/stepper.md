@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "Stepper"
   - "adımlar adım göstergesi sihirbaz"
+  - "wizard steps progress setup onboarding"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Stepper
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/stepper--belge) |
+
+## Ne zaman kullanılır
+
+- İş iki ile beş adımda biter ve sırası bellidir: sınıf kurmak.
+- Kullanan kaç adım kaldığını bilmek ister.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/stepper--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- İş iki ile beş adımda biter ve sırası bellidir: sınıf kurmak.
-- Kullanan kaç adım kaldığını bilmek ister.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bir dersin soruları ilerliyorsa: [LessonProgress](lesson-progress.md)
 - Yalnızca bir oran gösterilecekse: [ProgressBar](progress-bar.md)
 - Bölümler arasında serbestçe geçilecekse: [Tabs](tabs.md)
 - Dört becerinin ilerlemesiyse: [SkillProgress](skill-progress.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -425,29 +414,29 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `stepper.border.ahead` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `stepper.border.current` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `stepper.border.ahead` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `stepper.border.current` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `stepper.circle.md` | 32 px | `size.control.xs` |
 | `stepper.circle.lg` | 40 px | `size.control.sm` |
 | `stepper.description` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
-| `stepper.fill.ahead` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
-| `stepper.fill.current` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
-| `stepper.fill.done` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `stepper.fill.ahead` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
+| `stepper.fill.current` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
+| `stepper.fill.done` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `stepper.gap` | 8 px | `space.xs` |
-| `stepper.ink.ahead` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `stepper.ink.current` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `stepper.ink.ahead` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `stepper.ink.current` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `stepper.label.md` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `stepper.label.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `stepper.label.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `stepper.line` | 4 px | `ref.size.4` |
-| `stepper.line-color.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
-| `stepper.line-color.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
-| `stepper.mark` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `stepper.line-color.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `stepper.line-color.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
+| `stepper.mark` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `stepper.number.md` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `stepper.number.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `stepper.position` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
-| `stepper.text.ahead` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `stepper.text.description` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `stepper.text.label` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `stepper.text.ahead` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `stepper.text.description` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `stepper.text.label` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `stepper.text-gap` | 2 px | `ref.size.2` |
 
 </details>

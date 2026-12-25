@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "LoadingState"
   - "yükleniyor bekleme ekranı"
+  - "loading screen splash wait"
   - "Durum"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # LoadingState
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/loading-state--belge) |
+
+## Ne zaman kullanılır
+
+- Bütün ekran ya da bütün kart yoldayken.
+- Beklemenin bir saniyeyi geçebileceği yerde.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/loading-state--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bütün ekran ya da bütün kart yoldayken.
-- Beklemenin bir saniyeyi geçebileceği yerde.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Gelecek içeriğin biçimi belliyse: [Skeleton](skeleton.md)
 - Yalnızca bir buton ya da küçük bir parça bekliyorsa: [Spinner](spinner.md)
 - Ne kadarının bittiği sayılabiliyorsa: [ProgressBar](progress-bar.md)
 - Bağlantı yoksa: [OfflineState](offline-state.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

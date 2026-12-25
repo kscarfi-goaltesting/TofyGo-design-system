@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "Combobox"
   - "yazarak seçme aramalı liste otomatik tamamlama"
+  - "autocomplete typeahead search select"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Combobox
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 12 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/combobox--belge) |
+
+## Ne zaman kullanılır
+
+- Liste yirmi satırdan uzunsa: il, okul, öğrenci.
+- Kişi aradığının adını biliyorsa.
+- Seçenekler yazdıkça sunucudan geliyorsa.
 
 ## Canlı örnek
 
@@ -34,32 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 12 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/combobox--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Liste yirmi satırdan uzunsa: il, okul, öğrenci.
-- Kişi aradığının adını biliyorsa.
-- Seçenekler yazdıkça sunucudan geliyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Liste kısaysa: [Select](select.md)
 - Listede olmayan bir şey de yazılabilecekse: [TextField](text-field.md)
 - Birkaç şey birden seçilecekse: [TagInput](tag-input.md)
 - Sayfadaki bir liste süzülecekse: [SearchField](search-field.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

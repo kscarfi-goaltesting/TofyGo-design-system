@@ -16,7 +16,7 @@ export default {
       { name: 'Alansız satır', selector: '.ds-error-summary__item:first-child', text: 'Sayfada düzelteceği alan yoktur. Basılmaz, başta durur ve kalın yazılır.' },
       { name: 'Alanın adı', selector: '.ds-error-summary__item:nth-child(2) .ds-error-summary__name', text: 'Alanın ekrandaki adıyla aynıdır.' },
       { name: 'Cümle', selector: '.ds-error-summary__item:nth-child(2) .ds-error-summary__words > :last-child', text: 'Alanın altında yazan cümlenin aynısı.' },
-      { name: 'Ok', selector: '.ds-error-summary__item:nth-child(2) .ds-icon', text: 'Satırın bir yere götürdüğünü gösterir.' },
+      { name: 'Ok', selector: '.ds-error-summary__item:nth-child(2) .ds-icon', text: 'Satırın bir yere götürdüğünü gösterir. Alan düzelince yerine tik gelir.' },
     ],
   },
   rules: [
@@ -28,7 +28,8 @@ export default {
   behavior: [
     { topic: 'Satıra basınca', text: 'Odak alana gider, ekran alanı görünür yere getirir. `Form` içinde bunu form yapar; tek başına kullanınca `onSelect` alanın adını verir.' },
     { topic: 'Sıra', text: 'Satırlar alanların sayfadaki sırasındadır. Alanı olmayan hata başta durur.' },
-    { topic: 'Bir alan düzelince', text: 'Satırı hemen kalkar, başlıktaki sayı azalır. Son hata da düzelince kutu gider.' },
+    { topic: 'Bir alan düzelince', text: 'Satırı yerinde kalır, yeşile döner ve tik alır; başlıktaki sayı azalır. Alttaki alanlar yazarken yerinden oynamaz.' },
+    { topic: 'Hepsi düzelince', text: 'Kutu aynı boyda yeşile döner ve "All fixed" der. Form kabul edilince kalkar.' },
     { topic: 'Dar kap', text: 'Düzen değişmez: ad üstte, cümle altında, ok satırın sonundadır.' },
     { topic: 'Uzun metin', text: 'Ad ve cümle alt satıra iner, kesilmez. Satırın dokunma yüksekliği 48 pikselden az olmaz.' },
     { topic: 'Boş hâl', text: '`errors` boşsa hiçbir şey çizilmez. Koşula bağlaman gerekmez.' },
@@ -38,7 +39,7 @@ export default {
     story: 'Fixing',
     moments: [
       { when: 'Liste gelir', what: 'Önce yeri açılır, sonra yukarıdan iner.', tokens: ['delay.answer', 'motion.open', 'motion.fade'] },
-      { when: 'Bir alan düzelir', what: 'Satırı yukarı çekilir, kalanlar yerine kayar.', tokens: ['motion.close', 'motion.slide'] },
+      { when: 'Bir alan düzelir', what: 'Satırın zemini yeşile döner, ok yerini tike bırakır. Hiçbir satır yer değiştirmez.', tokens: ['motion.state'] },
       { when: 'Satıra basılır', what: 'Satır yerinden oynamaz, zemini değişir.', tokens: ['motion.press-in', 'motion.press-out'] },
     ],
   },
@@ -55,7 +56,7 @@ export default {
       { keys: 'Tab', does: 'Satırları sırayla gezer. Basılmayan satırda durmaz.' },
       { keys: 'Enter ya da Boşluk', does: 'Satırın alanına götürür.' },
     ],
-    says: ['3 things to fix, group', 'Class name Write a name., button'],
+    says: ['3 things to fix, group', 'Class name Write a name., button', 'Class name Write a name. Fixed, button', 'All fixed'],
     notes: [
       '`Form` içinde gönderince odak kutuya taşınır ve adı okunur. Tek başına çizilen listede başlık bir kez duyurulur.',
       'Native’de ekran okuyucunun imleci başlığa gider. Oradan sağa kaydırınca satırlar okunur.',

@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "AspectRatio"
   - "en boy oranı"
+  - "ratio frame 16:9 embed map"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # AspectRatio
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/aspect-ratio--belge) |
+
+## Ne zaman kullanılır
+
+- Bir harita, video ya da çizim alanı yer kaplamadan önce de aynı boyda duracaksa.
+- Yan yana kartların üst parçaları eşit yükseklikte olacaksa.
 
 ## Canlı örnek
 
@@ -35,29 +41,12 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/aspect-ratio--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir harita, video ya da çizim alanı yer kaplamadan önce de aynı boyda duracaksa.
-- Yan yana kartların üst parçaları eşit yükseklikte olacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - İçinde yalnızca bir görsel varsa: oranı kendisi tutar: [Image](image.md)
 - Video konacaksa: çerçevesi hazırdır: [VideoPlayer](video-player.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

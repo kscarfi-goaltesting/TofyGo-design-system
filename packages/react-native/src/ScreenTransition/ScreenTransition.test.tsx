@@ -1,7 +1,9 @@
 import { hasCharacter } from '@ds/brand';
-import { AccessibilityInfo, Text } from 'react-native';
+import { AccessibilityInfo, Text, View } from 'react-native';
 import { act, fireEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
+import { ContainerScope, useAtLeast } from '../internal/container.tsx';
+import { RevealContext } from '../internal/screen.ts';
 import { ScreenTransition, type ScreenTransitionProps } from './ScreenTransition.tsx';
 
 const screen = (key: string, extra: Partial<ScreenTransitionProps> = {}) => (
@@ -31,6 +33,32 @@ describe('ScreenTransition', () => {
     await wait(400);
     expect(queryByText('Screen one', hidden)).toBeNull();
     expect(onEnd).toHaveBeenCalledTimes(1);
+  });
+
+  it('yeni ekran başından başlar: kayan ekranda yukarıda kalan baş görünür olur, ilk ekran kaydırmaz', async () => {
+    const reveal = jest.fn();
+    const inScreen = (key: string) => <RevealContext value={reveal}>{screen(key, { testID: 'box' })}</RevealContext>;
+    const { getByTestId, update } = await render(inScreen('one'));
+    expect(reveal).not.toHaveBeenCalled();
+    await update(inScreen('two'));
+    expect(reveal.mock.calls).toEqual([[expect.anything(), 'start']]);
+    // Kaydırılan yer geçişin kendi kutusudur, içindeki yazı değil.
+    expect(getByTestId('box')).toBeOnTheScreen();
+  });
+
+  it('araya yeni bir kap koymaz: içindeki ekran kırılımını dışarıdaki kaptan alır', async () => {
+    const Told = () => <Text>{String(useAtLeast('lg'))}</Text>;
+    const { getByTestId, getByText } = await render(
+      <View>
+        <ContainerScope reached={['sm', 'md', 'lg']}>
+          <ScreenTransition screenKey="one" testID="box">
+            <Told />
+          </ScreenTransition>
+        </ContainerScope>
+      </View>,
+    );
+    await fireEvent(getByTestId('box'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 800, height: 640 } } });
+    expect(getByText('true')).toBeOnTheScreen();
   });
 
   it('dar kapta yeni şehre karakterle geçilir', async () => {

@@ -99,7 +99,7 @@ export function Stage({ story, args, native = true, web = true, resizable, audie
       for (const live of views.current?.querySelectorAll<HTMLElement>('.doc-live') ?? []) {
         const held = parseFloat(live.style.getPropertyValue('--doc-hang')) || 0;
         const ends = [...live.querySelectorAll(':popover-open')].map((layer) => layer.getBoundingClientRect().bottom);
-        const over = Math.ceil(Math.max(0, ...ends) - live.getBoundingClientRect().bottom + held);
+        const over = Math.ceil(Math.max(...ends) - live.getBoundingClientRect().bottom + held);
         if (over > held) live.style.setProperty('--doc-hang', `${over + breath}px`);
       }
     };

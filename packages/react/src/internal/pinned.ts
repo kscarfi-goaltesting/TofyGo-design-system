@@ -15,6 +15,36 @@ function scrollerOf(bar: Element): HTMLElement {
   return document.documentElement;
 }
 
+/** Parçanın içinde durduğu kutuyu başına alır: menüden açılan sayfa, öncekinin kaldığı yerden başlamaz. */
+export const toTop = (part: Element) => scrollerOf(part).scrollTo({ top: 0, behavior: 'instant' });
+
+/*
+ * Aşağıdaki ikisi `scrollIntoView` kullanmaz: o, çerçevede duran bir ekranla birlikte çerçevenin durduğu sayfayı da kaydırır.
+ * Burada yalnızca parçanın kendi kutusu kayar.
+ */
+function placeIn(scroller: HTMLElement, part: Element) {
+  const { top, bottom, height } = part.getBoundingClientRect();
+  const { scrollPaddingBlockStart, scrollPaddingBlockEnd } = getComputedStyle(scroller);
+  const start = (scroller === document.documentElement ? 0 : scroller.getBoundingClientRect().top) + (parseFloat(scrollPaddingBlockStart) || 0);
+  const end = start + scroller.clientHeight - (parseFloat(scrollPaddingBlockStart) || 0) - (parseFloat(scrollPaddingBlockEnd) || 0);
+  return { top, bottom, height, start, end };
+}
+const moveBy = (scroller: HTMLElement, by: number) => scroller.scrollTo({ top: scroller.scrollTop + by, behavior: 'instant' });
+
+/** Başı yukarıda kalan parçayı başından gösterir. Başı görünüyorsa hiçbir şey oynamaz. */
+export function toStart(part: Element) {
+  const scroller = scrollerOf(part);
+  const { top, start } = placeIn(scroller, part);
+  if (top < start) moveBy(scroller, top - start);
+}
+
+/** Bütünüyle görünmeyen parçayı ortaya getirir. Görünüyorsa hiçbir şey oynamaz. */
+export function showInMiddle(part: Element) {
+  const scroller = scrollerOf(part);
+  const { top, bottom, height, start, end } = placeIn(scroller, part);
+  if (top < start || bottom > end) moveBy(scroller, top + height / 2 - (start + end) / 2);
+}
+
 function report(scroller: HTMLElement, bar: HTMLElement, covered: number) {
   const known = pinned.get(scroller) ?? { bars: new Map<HTMLElement, number>(), inline: scroller.style.scrollPaddingBlockEnd, base: getComputedStyle(scroller).scrollPaddingBlockEnd };
   if (covered > 0) known.bars.set(bar, covered);

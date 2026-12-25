@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "SafeAreaScreen"
   - "ekran güvenli alan çentik ekran iskeleti"
+  - "screen page layout safe area view footer scroll container"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SafeAreaScreen
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/safe-area-screen--belge) |
+
+## Ne zaman kullanılır
+
+- Her ekranın en dışında bir kez. Aynı kod telefonda ve web’de çalışır.
+- Zemin çentiğin altına kadar uzanmalı, içerik uzanmamalıdır.
+- Altta sabit bir menü ya da ana buton duracaktır.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/safe-area-screen--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Her ekranın en dışında bir kez. Aynı kod telefonda ve web’de çalışır.
-- Zemin çentiğin altına kadar uzanmalı, içerik uzanmamalıdır.
-- Altta sabit bir menü ya da ana buton duracaktır.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Ekranın içindeki renkli bölüm için: [Surface](surface.md)
 - Tek bir kart için: [Card](card.md)
 - Listenin yanında ayrıntı duran ekran için: [SplitView](split-view.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -280,12 +269,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>SafeAreaScreen okur: 4 bileşen token'ı</summary>
+<summary>SafeAreaScreen okur: 5 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `safe-area-screen.gap` | 24 px | `space.md` |
-| `safe-area-screen.padding` | 24 px | `space.md` |
+| `safe-area-screen.padding.narrow` | 24 px | `space.md` |
+| `safe-area-screen.padding.wide` | 32 px | `space.lg` |
 | `safe-area-screen.width.default` | 680 px | `size.content.default` |
 | `safe-area-screen.width.wide` | 1280 px | `size.content.wide` |
 

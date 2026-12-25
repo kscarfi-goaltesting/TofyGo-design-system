@@ -10,26 +10,41 @@ export const pageId = () => new URLSearchParams(window.location.search).get('id'
 /** Bölümün kalıcı bağlantısı. Sayfa o bölümde açılır. */
 export const sectionUrl = (section: string) => pageUrl(pageId(), section);
 
-/** Adresteki `#` işaretinden sonrası: bölüm, token ya da haritadaki parça. */
-export function hashNow(): string {
+/** Adreste yazılı olan, `#` işaretinden sonrası. Araç çubuğunda yapılan seçimi Storybook bunun arkasına `&` ile ekler, o kısım okunmaz. */
+function written(): string {
   try {
-    return decodeURIComponent(outer().location.hash.slice(1));
+    return decodeURIComponent(outer().location.hash.slice(1).split('&')[0]!);
   } catch {
     return '';
   }
 }
+/** Storybook adresi sonradan ve olay atmadan yazar. O yazana dek son seçilen burada durur, ekran adresi beklemez. */
+let picked: string | undefined;
+/** Storybook'un adresi yazması en çok bu kadar kare beklenir. */
+const patience = 120;
+
+/** Seçili olan: bölüm, token ya da haritadaki parça. */
+export const hashNow = () => picked ?? written();
 /** Sayfa yenilenmeden adresi değiştirir. Çerçevenin içinden adresi Storybook yazar. */
 export function setHash(hash: string): void {
-  if (window.parent === window) {
-    window.history.replaceState(null, '', `#${hash}`);
-    window.dispatchEvent(new Event('hashchange'));
-  } else addons.getChannel().emit('navigateUrl', `#${hash}`);
+  if (window.parent === window) window.history.replaceState(null, '', `#${hash}`);
+  else {
+    picked = hash;
+    addons.getChannel().emit('navigateUrl', `#${hash}`);
+    const settle = (left: number) => {
+      if (picked !== hash) return;
+      if (written() === hash || left === 0) picked = undefined;
+      else requestAnimationFrame(() => settle(left - 1));
+    };
+    settle(patience);
+  }
+  outer().dispatchEvent(new Event('hashchange'));
 }
 const watchHash = (change: () => void) => {
   outer().addEventListener('hashchange', change);
   return () => outer().removeEventListener('hashchange', change);
 };
-/** Adreste seçili olan: token gezgininde token, haritada parça. Bağlantıyla gelince de geri tuşunda da izlenir. */
+/** Seçili olanı izler: bir ada dokununca, bağlantıyla gelince ve geri tuşunda. */
 export const useHash = () => useSyncExternalStore(watchHash, hashNow);
 
 /** Bölüme gider: ekran oraya kayar, klavye ve ekran okuyucu oradan sürer, adres o bölümü gösterir. */

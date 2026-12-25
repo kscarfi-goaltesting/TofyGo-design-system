@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Avatar"
   - "profil resmi kullanıcı resmi"
+  - "profile user picture initials"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Avatar
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/avatar--belge) |
+
+## Ne zaman kullanılır
+
+- Bir satırda ya da başlıkta kimin olduğunu göstermek için.
+- Çocuk profilini kendine göre süslesin istendiğinde: şehir, eşya ve renk seçer.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/avatar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir satırda ya da başlıkta kimin olduğunu göstermek için.
-- Çocuk profilini kendine göre süslesin istendiğinde: şehir, eşya ve renk seçer.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Birden çok kişi yan yana duracaksa: [AvatarGroup](avatar-group.md)
 - Kazanılan bir damga gösterilecekse: [Stamp](stamp.md)
 - Tofy gösterilecekse: [CharacterStage](character-stage.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -337,7 +326,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `avatar.text.4` | `#3a2462` | `person.4.text` |
 | `avatar.text.5` | `#ffffff` | `person.5.text` |
 | `avatar.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
-| `avatar.type.md` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `avatar.type.md` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `avatar.type.lg` | Atkinson Hyperlegible Next 700, 36/1.2 | `type.word` |
 
 </details>

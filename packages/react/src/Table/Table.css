@@ -142,6 +142,17 @@
   inline-size: var(--ds-table-select);
 }
 
+.ds-table__sheet .ds-table__select {
+  padding-inline-end: 0;
+}
+
+/* Sütun kutunun yerinden dar olamaz: içindeki kutu konumludur, sütuna en vermez. */
+.ds-table__sheet .ds-table__select::before {
+  display: block;
+  inline-size: calc(var(--ds-table-select) - var(--ds-table-padding));
+  content: '';
+}
+
 /* Kutu satırın ortasında durur; dokunma alanı satırdan uzun olsa da onu uzatmaz. */
 .ds-table__sheet .ds-table__select > * {
   position: absolute;

@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "Fieldset"
   - "alan grubu form bölümü"
+  - "form section group legend"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Fieldset
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/fieldset--belge) |
+
+## Ne zaman kullanılır
+
+- Uzun bir formda birkaç alan aynı şeyi anlatıyorsa: ad, okul, sınıf.
+- Bir iş sürerken bütün alanlar birden kapanacaksa.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/fieldset--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Uzun bir formda birkaç alan aynı şeyi anlatıyorsa: ad, okul, sınıf.
-- Bir iş sürerken bütün alanlar birden kapanacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir alan varsa: etiketi yeter: [TextField](text-field.md)
 - Yalnızca seçenekler varsa: [RadioGroup](radio-group.md)
 - Yalnızca görsel bir kutu isteniyorsa: [Card](card.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

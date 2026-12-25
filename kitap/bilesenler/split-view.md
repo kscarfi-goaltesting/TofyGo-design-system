@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "SplitView"
   - "bölünmüş görünüm iki sütun liste ayrıntı"
+  - "master detail two pane sidebar"
   - "Yazı ve düzen"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SplitView
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/split-view--belge) |
+
+## Ne zaman kullanılır
+
+- Öğretmen birçok kaydı art arda açar: çocuklar, raporlar, mesajlar.
+- Ayrıntıya bakarken listenin görünür kalması işi hızlandırır.
+- Aynı ekran telefonda da çalışmalıdır.
 
 ## Canlı örnek
 
@@ -34,31 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/split-view--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Öğretmen birçok kaydı art arda açar: çocuklar, raporlar, mesajlar.
-- Ayrıntıya bakarken listenin görünür kalması işi hızlandırır.
-- Aynı ekran telefonda da çalışmalıdır.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Solda uygulamanın sayfaları olacaksa: [SideNavigation](side-navigation.md)
 - Ayrıntı bir iki satırsa: [Accordion](accordion.md)
 - Kayıtlar yan yana karşılaştırılacaksa: [Grid](grid.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

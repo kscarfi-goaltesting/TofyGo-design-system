@@ -5,6 +5,7 @@ tone: brand
 keywords:
   - "AnswerOption"
   - "şık seçenek cevap"
+  - "choice answer option quiz"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # AnswerOption
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/answer-option--belge) |
+
+## Ne zaman kullanılır
+
+- İki ile dört şıktan biri doğruysa.
+- Şık bir kelime, kısa bir cümle ya da bir çizimse.
 
 ## Canlı örnek
 
@@ -34,31 +40,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/answer-option--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- İki ile dört şıktan biri doğruysa.
-- Şık bir kelime, kısa bir cümle ya da bir çizimse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Soru şıkları, denemeleri ve sırasıyla birlikte kurulacaksa: [AnswerGroup](answer-group.md)
 - Doğru cevabı olmayan bir seçimse: [RadioGroup](radio-group.md)
 - Kelime ile çizim eşlenecekse: [MatchPair](match-pair.md)
 - Birden çok şey seçilecekse: [CheckboxGroup](checkbox-group.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -364,18 +353,18 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `answer-option.art-size` | 48 px | `size.icon.lg` |
-| `answer-option.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
-| `answer-option.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `answer-option.border.disabled` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
-| `answer-option.border.hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
-| `answer-option.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
-| `answer-option.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `answer-option.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
+| `answer-option.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `answer-option.border.disabled` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
+| `answer-option.border.hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
+| `answer-option.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
+| `answer-option.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `answer-option.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |
-| `answer-option.fill.default` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
-| `answer-option.fill.disabled` | açık `#efe8fb`, koyu `#241640` | `surface.sunken` |
+| `answer-option.fill.default` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
+| `answer-option.fill.disabled` | açık `#efe8fb`, koyu `#241640` | `surface.sunken` |
 | `answer-option.fill.not-yet` | `#ffecb3` | `fill.not-yet.subtle` |
-| `answer-option.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `answer-option.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `answer-option.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `answer-option.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `answer-option.gap` | 8 px | `space.xs` |
 | `answer-option.height.lg` | 56 px | `size.control.lg` |
 | `answer-option.height.xl` | 64 px | `size.control.xl` |
@@ -386,7 +375,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `answer-option.picture-size` | 96 px | `ref.size.96` |
 | `answer-option.picture-wide` | 160 px | `ref.size.160` |
 | `answer-option.radius` | 16 px | `radius.field.lg` |
-| `answer-option.type` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `answer-option.type` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 
 </details>
 

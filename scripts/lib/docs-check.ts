@@ -18,6 +18,34 @@ function language(prose: string[]): string[] {
   ]);
 }
 
+/** Paketlerin dışa aktardığı her ad: bileşen, parçası, tipi, ikonu. Girişten başlanır, içeride kalan yardımcı sayılmaz. */
+const exportedNames = (() => {
+  const names = new Set<string>();
+  const seen = new Set<string>();
+  const open = (path: string) => {
+    if (seen.has(path) || !existsSync(path)) return;
+    seen.add(path);
+    const text = readFileSync(path, 'utf8');
+    for (const [, name] of text.matchAll(/^export (?:declare )?(?:async )?(?:const|function|class|interface|type|enum) (\w+)/gm)) names.add(name!);
+    for (const [, list] of text.matchAll(/^export (?:type )?\{([^}]*)\}/gm)) for (const item of list!.split(',')) names.add(item.trim().split(' ').at(-1)!);
+    for (const [, next] of text.matchAll(/^export \* from '(\.[^']+)'/gm)) open(resolve(dirname(path), next!));
+  };
+  for (const name of ['react', 'react-native', 'core', 'icons', 'art', 'motion', 'player', 'brand']) open(`${root}packages/${name}/src/index.ts`);
+  return names;
+})();
+/** Belgenin andığı ama bizim dışa aktarmadığımız adlar. Yenisi gerekçesiyle eklenir. */
+const foreignNames: Record<string, string> = {
+  SafeAreaProvider: 'react-native-safe-area-context paketinin sağlayıcısı: uygulamanın kökünde bir kez durur',
+  Root: 'kurulum sayfasında kurulan uygulamanın kendi kök bileşeni',
+  TofyGo: 'uygulamanın adı, bileşen değil',
+  Tofy: 'ayının adı, bileşen değil',
+};
+/** Kod biçiminde, büyük harfle başlayan her ad gerçekten vardır: `Alert`, `<Alert>`, `Alert tone="info"`. Okur olmayan bileşeni aramaz. */
+export function unknownNames(prose: string[]): string[] {
+  const named = prose.flatMap((text) => [...text.matchAll(/`<?([A-Z]\w*[a-z]\w*)[^`\n]*`/g)].map(([, name]) => name!));
+  return [...new Set(named)].filter((name) => !exportedNames.has(name) && !Object.hasOwn(foreignNames, name)).map((name) => `"${name}" diye bir bileşen ya da tip yok. Başka paketinse foreignNames listesine nedeniyle ekle (scripts/lib/docs-check.ts)`);
+}
+
 /** Kopyalanacak kod iki platformda da çalışır: HTML öğesi ve kitaplık dışı içe aktarma yoktur. */
 function portable(text: string): string[] {
   const allowed = /^(?:@ds\/(?:ui|icons|art)(?:\/|$)|react$|\.)/;
@@ -82,6 +110,7 @@ export async function checkScreens(): Promise<string[]> {
       const stories = readFileSync(`${folder}/${name}/${name}.stories.tsx`, 'utf8');
       return [
         ...language([doc.summary, ...doc.tryIt, ...doc.why.map(({ text }) => text)]),
+        ...unknownNames([doc.summary, ...doc.tryIt, ...doc.why.map(({ text }) => text)]),
         ...(doc.tryIt.length < 3 ? ['tryIt en az üç adım ister'] : []),
         ...(doc.why.length < 3 ? ['why en az üç gerekçe ister'] : []),
         ...(doc.views ?? []).filter(({ story }) => !stories.includes(`export const ${story}:`)).map(({ story }) => `"${story}" diye bir hikâye yok`),
@@ -213,6 +242,7 @@ export async function checkDocs(targets: Component[]): Promise<string[]> {
 
     const prose = [doc.summary, ...doc.when, ...doc.whenNot.map((x) => x.text), ...doc.anatomy.parts.map((x) => x.text), ...doc.rules.flatMap((x) => [x.do, x.dont, x.why]), ...doc.behavior.map((x) => x.text), ...doc.motion.moments.flatMap((x) => [x.when, x.what]), ...doc.writing.rules, ...doc.accessibility.keyboard.map((x) => x.does), ...(doc.accessibility.notes ?? [])];
     language(prose).forEach(say);
+    unknownNames(prose).forEach(say);
     const example = `${base}${suffix}.example.tsx`;
     if (existsSync(example)) portable(readFileSync(example, 'utf8')).forEach((problem) => say(`örnekte ${problem}`));
     for (const { audience, good } of doc.writing.examples) {

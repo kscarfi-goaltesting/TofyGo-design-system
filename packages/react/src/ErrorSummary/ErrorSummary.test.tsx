@@ -32,6 +32,21 @@ describe('ErrorSummary', () => {
     await expect.element(getByText('The class is full.')).toBeVisible();
   });
 
+  it('düzelen satır yerinde kalır ve tik alır; hepsi düzelince kutu aynı boydadır ve bunu söyler', async () => {
+    const { container, getByRole, update } = await render(<ErrorSummary errors={errors} onSelect={() => {}} />, adult);
+    const box = container.querySelector<HTMLElement>('.ds-error-summary')!;
+    const height = box.offsetHeight;
+    await update(<ErrorSummary errors={[{ ...errors[0]!, fixed: true }, errors[1]!]} onSelect={() => {}} />);
+    await expect.element(getByRole('group', { name: '1 thing to fix' })).toBeVisible();
+    await expect.element(getByRole('button', { name: 'Class name Write a name. Fixed' })).toBeVisible();
+    expect(box.offsetHeight).toBe(height);
+    await update(<ErrorSummary errors={errors.map((each) => ({ ...each, fixed: true }))} onSelect={() => {}} title="Look at this once more" />);
+    await expect.element(getByRole('group', { name: 'All fixed' })).toBeVisible();
+    await expect.element(getByRole('status')).toHaveTextContent('All fixed');
+    expect(box.offsetHeight).toBe(height);
+    await expectNoAxeProblems(container);
+  });
+
   it('hata kalmayınca kutu da kalmaz', async () => {
     const { container, update } = await render(<ErrorSummary errors={errors} />, adult);
     await update(<ErrorSummary errors={[]} />);

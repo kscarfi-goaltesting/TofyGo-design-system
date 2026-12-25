@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Stack"
   - "dizi sütun satır aralık boşluk yerleşim"
+  - "flex row column layout spacing gap vstack hstack box"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Stack
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/stack--belge) |
+
+## Ne zaman kullanılır
+
+- Bir ekranın ya da kartın içini dizmek için.
+- İkon ile yazıyı, iki butonu yan yana koymak için.
+- Dar kapta alt alta, geniş kapta yan yana duracak parçalar için.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/stack--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir ekranın ya da kartın içini dizmek için.
-- İkon ile yazıyı, iki butonu yan yana koymak için.
-- Dar kapta alt alta, geniş kapta yan yana duracak parçalar için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Aynı genişlikte kutular satırlara bölünecekse: [Grid](grid.md)
 - Liste ile ayrıntısı yan yana duracaksa: [SplitView](split-view.md)
 - Ekranın altındaki ana iş dizilecekse: [ActionBar](action-bar.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

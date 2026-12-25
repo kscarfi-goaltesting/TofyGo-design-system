@@ -188,7 +188,7 @@ function MotionTile({ token }: { token: TokenMeta }) {
         <span className="doc-motiontile__name">
           <code>{token.id}</code> <span>{String(token.value)}</span>
         </span>
-        <span className="doc-motiontile__text">{token.description}</span>
+        <span className="doc-motiontile__text">{plainCode(token.description ?? '')}</span>
       </button>
     </li>
   );

@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "ActivityRow"
   - "etkinlik satırı geçmiş"
+  - "history log activity recent"
   - "Rapor"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ActivityRow
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Rapor](grup-rapor.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Rapor](grup-rapor.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/activity-row--belge) |
+
+## Ne zaman kullanılır
+
+- Bir çocuğun son yaptıklarını sıralarken.
+- Raporda bir sayının arkasındaki işleri gösterirken.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/activity-row--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir çocuğun son yaptıklarını sıralarken.
-- Raporda bir sayının arkasındaki işleri gösterirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Satır bir çocuğu anlatıyorsa: [ChildRow](child-row.md)
 - Satır bir ayara ya da sayfaya gidiyorsa: [ListItem](list-item.md)
 - İşlerin sayısı karşılaştırılıyorsa: [ReportBars](report-bars.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "CoachMark"
   - "tanıtma balonu yeni özellik adım adım"
+  - "tour onboarding spotlight new feature guide"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # CoachMark
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/coach-mark--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk bir ekranı ilk kez açtıysa ve başlayacağı yer kendiliğinden anlaşılmıyorsa.
+- Yeni gelen bir özelliğin yeri bir kez gösterilecekse.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/coach-mark--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk bir ekranı ilk kez açtıysa ve başlayacağı yer kendiliğinden anlaşılmıyorsa.
-- Yeni gelen bir özelliğin yeri bir kez gösterilecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Soru cevaplanmadan önce sorunun ya da şıkların yanında: cevabı gösterdiği sanılır: [HintButton](hint-button.md)
 - Açıklama her gelişte gerekliyse: [Tooltip](tooltip.md)
 - Bilgi okunmadan devam edilemiyorsa, onu ekrana yaz: [Text](text.md)
 - Karar ya da form gerekiyorsa: [Dialog](dialog.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -413,18 +402,18 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `character-stage.size.sm` | 96 px | `ref.size.96` |
-| `coach-mark.border` | açık `#8066b4`, koyu `#9c86cc` | `overlay.border` |
-| `coach-mark.fill` | açık `#fff4e0`, koyu `#3a2462` | `surface.record` |
+| `coach-mark.border` | açık `#8066b4`, koyu `#9c86cc` | `overlay.border` |
+| `coach-mark.fill` | açık `#fff4e0`, koyu `#3a2462` | `surface.record` |
 | `coach-mark.gap` | 12 px | `inner.md` |
 | `coach-mark.halo` | 8 px | `space.xs` |
-| `coach-mark.halo-fill` | açık `#b596e9`, koyu `#4a3175` | `tone.welcome.surface` |
+| `coach-mark.halo-fill` | açık `#b596e9`, koyu `#4a3175` | `tone.welcome.surface` |
 | `coach-mark.offset` | 24 px | `space.md` |
 | `coach-mark.padding` | 16 px | `inner.lg` |
 | `coach-mark.radius` | 20 px | `radius.control.lg` |
-| `coach-mark.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `coach-mark.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `coach-mark.step-type` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `coach-mark.tail` | 32 px | `ref.size.32` |
-| `coach-mark.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `coach-mark.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `coach-mark.type` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `coach-mark.width` | 320 px | `ref.size.320` |
 | `coach-mark.words-width` | 120 px | `ref.size.120` |

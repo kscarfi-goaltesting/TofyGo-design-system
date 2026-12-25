@@ -7,7 +7,7 @@ import { useTokens } from '../AppProvider/context.ts';
 import { ContainerScope, RowContext, useContainer } from '../internal/container.tsx';
 import { MovingGroup, useMoves } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
-import { BarWidthContext } from '../internal/screen.ts';
+import { BarContext } from '../internal/screen.ts';
 
 export interface ActionBarProps extends CoreActionBarProps, NativeProps {}
 
@@ -16,10 +16,12 @@ export function ActionBar({ children, secondary, sticky = true, testID, style, r
   const t = useTokens();
   const token = t.actionBar;
   const insets = use(SafeAreaInsetsContext);
-  const [left, right] = [Math.max(token.padding, insets?.left ?? 0), Math.max(token.padding, insets?.right ?? 0)];
+  const place = use(BarContext);
+  const side = place?.side ?? token.padding;
+  const [left, right] = [Math.max(side, insets?.left ?? 0), Math.max(side, insets?.right ?? 0)];
   const { reached, onLayout } = useContainer(left + right);
   const wide = reached.includes('md');
-  const most = use(BarWidthContext) ?? t.size.content.default;
+  const most = place?.width ?? t.size.content.default;
   // Yapılacak iş yoksa çubuk da yoktur; iş sonradan çıkınca çubuk alttan gelir, bitince oraya döner.
   const filled = Children.toArray(children).length > 0;
   const [, fresh] = useFresh(filled);

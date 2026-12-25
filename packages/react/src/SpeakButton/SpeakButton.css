@@ -8,8 +8,17 @@
   max-inline-size: var(--ds-speak-button-width);
   color: var(--ds-text-default);
   text-align: center;
+  transition:
+    opacity var(--ds-motion-close),
+    visibility var(--ds-motion-close);
   --_size: var(--ds-speak-button-size-xl);
   --_level: 0;
+}
+
+/* Söz duyuldu ve gelen çubuk mikrofonu örtüyor (`FeedbackBar`): yarısı görünmez, bütünüyle çekilir. Yeri durur, ekran kaymaz. */
+.ds-speak-button:where([data-covered]) {
+  visibility: hidden;
+  opacity: 0;
 }
 
 .ds-speak-button:where([data-size='lg']) {

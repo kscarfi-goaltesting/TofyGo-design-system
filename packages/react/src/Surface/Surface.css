@@ -66,6 +66,11 @@
   --ds-border-placeholder: var(--ds-text-default);
 }
 
+/* Gelmesi beklenen görselin yeri zeminin kendi tonundadır, izle aynı renkte. */
+.ds-surface:where(:not([data-tone='page'])) > .ds-surface__content {
+  --ds-image-fill: var(--_emblem);
+}
+
 /* Sakin zemin açık temada ikincil butonla aynı renktedir: buton burada zeminden ayrılan dolgusunu alır. */
 .ds-surface:where([data-tone='calm']) > .ds-surface__content {
   --ds-fill-secondary-default: var(--ds-fill-secondary-on-calm);

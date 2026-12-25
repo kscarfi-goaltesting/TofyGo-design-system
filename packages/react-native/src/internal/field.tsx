@@ -13,7 +13,7 @@ import { useRowItem, useWideItem } from './container.tsx';
 import { useDisplayType } from './font-line.ts';
 import { InkContext } from './ink.ts';
 import { BesideLine } from './line-box.tsx';
-import { MovingGroup, Passing, useMoves, type PassingProps } from './moving.tsx';
+import { MovingGroup, Opening, Passing, useMoves, type PassingProps } from './moving.tsx';
 import type { NativeProps } from './native-props.ts';
 import { usePill } from './pill.ts';
 import { touchSlop } from './press.tsx';
@@ -143,14 +143,16 @@ export function FieldShell({ label, hideLabel, description, message, status = 'd
         )}
         {description && <FieldHint aria-hidden={!group}>{description}</FieldHint>}
         {children}
-        {aside ? (
-          <View style={[styles.foot, { gap: t.field.gap }]} aria-hidden={!group}>
-            {message && <FieldMessage {...said} box={styles.shrink} />}
-            <View style={[styles.aside, message ? styles.half : null]}>{aside}</View>
-          </View>
-        ) : (
-          message && <FieldMessage {...said} aria-hidden={!group} />
-        )}
+        <Opening of={message} gap={t.field.gap}>
+          {aside ? (
+            <View style={[styles.foot, { gap: t.field.gap }]} aria-hidden={!group}>
+              {message && <FieldMessage {...said} box={styles.shrink} />}
+              <View style={[styles.aside, message ? styles.half : null]}>{aside}</View>
+            </View>
+          ) : (
+            message && <FieldMessage {...said} aria-hidden={!group} />
+          )}
+        </Opening>
       </View>
     </MovingGroup>
   );

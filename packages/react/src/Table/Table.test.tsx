@@ -60,6 +60,33 @@ describe('Table', () => {
     expect([...container.querySelectorAll('tr')].map((row) => row.getBoundingClientRect().height)).toEqual([wanted, wanted, wanted]);
   });
 
+  it('satırlar gelince başlıklar yerinden oynamaz: sütunun eni payından gelir', async () => {
+    const places = () => [...document.querySelectorAll('thead th')].map((cell) => Math.round(cell.getBoundingClientRect().left));
+    const { update } = await render(<Table {...base} rows={[]} loading />, adult);
+    const waiting = places();
+    await update(<Table {...base} />);
+    await expect.poll(() => document.querySelectorAll('tbody [role="row"], tbody tr').length).toBe(lists.length);
+    expect(places()).toEqual(waiting);
+    const wide = (share: number) => Math.round((share * document.querySelector('table')!.clientWidth) / 4);
+    expect([waiting[1]! - waiting[0]!, waiting[2]! - waiting[1]!].map((width, index) => Math.abs(width - wide([2, 1][index]!)) <= 1)).toEqual([true, true]);
+    await update(<Table {...base} columns={columns.map((column) => ({ ...column, share: 1 }))} />);
+    expect(Math.abs(places()[1]! - places()[0]! - (places()[2]! - places()[1]!))).toBeLessThanOrEqual(1);
+  });
+
+  it.each([1000, 390])('seçme kutusunun basılı tonu yandaki ada binmez (%i px)', async (width) => {
+    await page.viewport(width, 800);
+    await render(<App />, adult);
+    const boxes = [...document.querySelectorAll('.ds-table__select .ds-choice')];
+    expect(boxes.length).toBeGreaterThan(2);
+    for (const box of boxes) {
+      const name = document.createRange();
+      const beside = box.closest('.ds-table__select')!.nextElementSibling;
+      if (!beside) continue;
+      name.selectNodeContents(beside);
+      expect(name.getBoundingClientRect().left).toBeGreaterThanOrEqual(box.getBoundingClientRect().right);
+    }
+  });
+
   it('başlığa basınca sıralama değişir, aynı başlıkta ters döner ve duyurulur', async () => {
     const { getByRole, getByText, container } = await render(<App />, adult);
     const header = getByRole('columnheader', { name: 'Sort by Word list' });

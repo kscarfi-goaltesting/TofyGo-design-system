@@ -105,6 +105,7 @@ export function AnchoredLayer({ anchor, title, header = false, stay = false, lis
         data-form={narrow ? 'sheet' : 'anchored'}
         style={{ zIndex: 'var(--ds-layer-overlay)' }}
       >
+        <WayBack open={anchor ? anchor.isOpen : inherited?.isOpen} />
         <Settle root={layer.ref} />
         {narrow && <span className="ds-overlay__scrim" />}
         <div className="ds-overlay__panel">{content(narrow)}</div>
@@ -164,6 +165,7 @@ export function ModalLayer({ open, onOpenChange, form, size, title, description,
   return (
     <I18nProvider locale={layer.locale}>
       <ModalOverlay {...root} ref={layer.ref as Ref<HTMLDivElement>} isOpen={open} onOpenChange={onOpenChange} isDismissable={closeOnOutsidePress}>
+        <WayBack open={open} />
         <Settle root={layer.ref} />
         <span className="ds-overlay__scrim" />
         <Modal {...panel} ref={ref as Ref<HTMLDivElement>}>
@@ -175,6 +177,44 @@ export function ModalLayer({ open, onOpenChange, form, size, title, description,
       </ModalOverlay>
     </I18nProvider>
   );
+}
+
+/**
+ * Pencereyi açan öğe iş bitince sayfadan kalkmış olabilir: silinen satırın butonu. Odak o zaman sayfanın başına düşmez,
+ * butonun durduğu yerden kalan en yakın kaba geçer: sonraki Tab oradan sürer, ekran okuyucu orada yazan sonucu okur.
+ */
+function WayBack({ open }: { open: boolean | undefined }) {
+  // React Aria seçim listesinin içini kapalıyken de bir kez çizer. O çizim bir açılış değildir, geri dönülecek yeri yoktur.
+  const around = useEffectEvent(() => {
+    const boxes: HTMLElement[] = [];
+    const opener = open && document.activeElement !== document.body ? document.activeElement : null;
+    for (let at = opener?.parentElement; at && at !== document.body; at = at.parentElement) boxes.push(at);
+    return boxes;
+  });
+  useLayoutEffect(() => {
+    const boxes = around();
+    const settle = () => {
+      const place = boxes.find((box) => box.isConnected);
+      if (document.activeElement !== document.body || !place) return;
+      if (!place.hasAttribute('tabindex')) {
+        // Kap basılacak bir şey değildir: halka çizilmez, odak ayrılınca iz kalmaz.
+        place.tabIndex = -1;
+        place.style.outline = 'none';
+        place.addEventListener(
+          'blur',
+          () => {
+            place.removeAttribute('tabindex');
+            place.style.outline = '';
+          },
+          { once: true },
+        );
+      }
+      place.focus({ preventScroll: true });
+    };
+    // React Aria odağı bir sonraki karede geri verir; yerini bulduysa burada iş kalmaz.
+    return () => void requestAnimationFrame(() => requestAnimationFrame(settle));
+  }, []);
+  return null;
 }
 
 /** React Aria odağı pencereye, içeride odaklanan bir öğe yoksa verir. Öğe ondan önce burada odaklanır. */

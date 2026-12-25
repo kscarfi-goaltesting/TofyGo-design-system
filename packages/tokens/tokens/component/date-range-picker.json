@@ -11,6 +11,26 @@
       "$value": 4.7,
       "$description": "Elle yazılan bir ucun en az eni, yazı boyunun katı: “23.12.2026” kadardır, yazarken aradaki söz oynamaz"
     },
+    "date-width": {
+      "$type": "number",
+      "$value": 5.8,
+      "$description": "En geniş tarihin eni, yazı boyunun katı: “04/04/2030”. Yazı büyütülünce tarih bu ene sığana kadar küçülür"
+    },
+    "dates-width": {
+      "$type": "number",
+      "$value": 13,
+      "$description": "Yan yana iki tarihle aradaki sözün eni, yazı boyunun katı. Dar telefonda iki tarih birlikte biraz küçülür"
+    },
+    "format-width": {
+      "$type": "number",
+      "$value": 6.5,
+      "$description": "Boş ucun biçim örneğinin eni, yazı boyunun katı: “MM/DD/YYYY”"
+    },
+    "formats-width": {
+      "$type": "number",
+      "$value": 14.8,
+      "$description": "Yan yana iki biçim örneğiyle aradaki sözün eni, yazı boyunun katı"
+    },
     "panel-padding": {
       "$type": "dimension",
       "$value": "{space.sm}",
@@ -25,11 +45,6 @@
       "$type": "dimension",
       "$value": "{ref.size.160}",
       "$description": "Takvimin solundaki hazır aralıkların sütunu. Uzun ad alt satıra iner"
-    },
-    "narrow": {
-      "$type": "dimension",
-      "$value": "{ref.size.320}",
-      "$description": "Yedi gün kutusu, iki yandaki taşma payıyla birlikte bundan dar kaba sığmaz: günler sığdığı kadar yan yana durur"
     },
     "band": {
       "$type": "color",

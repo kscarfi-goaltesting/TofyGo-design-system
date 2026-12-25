@@ -21,6 +21,9 @@ async function takeKeyboard() {
   if (!holds()) throw new Error('Testin sayfası klavyeyi alamadı: Tab dıştaki sayfaya gider.');
 }
 
+/** Sahte saat bunu durdurmaz. */
+const nextFrame = window.requestAnimationFrame.bind(window);
+
 let fonts: Promise<unknown> | undefined;
 /** Markanın yazı tipleri ilk çizimden önce iner: yavaş makinede ölçüler yedek yazı tipiyle alınmaz. Ölçüsü ayarlı yedek (`local`) her makinede bulunmaz, WebKit onu yükleyemeyince söz bozulur. */
 const loadFonts = () => (fonts ??= Promise.allSettled([...document.fonts].map((face) => face.load())));
@@ -37,8 +40,18 @@ export async function render(ui: ReactNode, provider: Omit<AppProviderProps, 'ch
   );
   await loadFonts();
   const screen = await renderPlain(wrap(ui));
+  // Kimse ekranı görmeden değiştiremez. Kapla birlikte gelen ile sonradan gelen parça ilk kareyle ayrılır.
+  const seen = new Promise(nextFrame);
   await takeKeyboard();
-  return { ...screen, play, stop, update: (next: ReactNode) => screen.rerender(wrap(next)) };
+  return {
+    ...screen,
+    play,
+    stop,
+    update: async (next: ReactNode) => {
+      await seen;
+      return screen.rerender(wrap(next));
+    },
+  };
 }
 
 /** Süren, sonu olan hareketlerin bitişi. Belirirken yarı saydam duran yazının kontrastı bir an düşük ölçülür. */

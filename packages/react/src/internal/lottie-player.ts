@@ -12,10 +12,17 @@ const loadPlayer = () =>
     },
   ));
 
+interface Place {
+  translate?: string | number | undefined;
+  scale?: string | number | undefined;
+}
+
 export interface PlayOptions {
   loop: boolean;
   /** Çizimin yeri ve boyu. Kapta önceki hareket dururken yenisininki değişmesin diye katmanın kendisine yazılır. */
-  place?: { translate?: string | number | undefined; scale?: string | number | undefined } | undefined;
+  place?: Place | undefined;
+  /** Önceki sahnedeki yeri ve boyu. Verilirse çizim orada belirir, sonra kendi yerine oturur: karakter tek karede boy değiştirmez. */
+  before?: Place | undefined;
   /** Çizim hazır olunca sorulur: hareket kaçıncı milisaniyesinden başlasın? */
   from?: (() => number) | undefined;
   /** İlk kare çizildi. */
@@ -31,7 +38,7 @@ export async function playLottie(box: HTMLElement, data: Promise<object>, option
   const [lottie, animationData] = await Promise.all([loadPlayer(), data]);
   if (signal.aborted) return;
   const layer = box.appendChild(document.createElement('div'));
-  Object.assign(layer.style, options.place);
+  Object.assign(layer.style, options.before ?? options.place);
   const item = lottie.loadAnimation({
     container: layer,
     renderer: 'svg',
@@ -43,7 +50,13 @@ export async function playLottie(box: HTMLElement, data: Promise<object>, option
   });
   const from = options.from?.() ?? 0;
   if (from > 0) item.goToAndPlay(from);
-  item.addEventListener('DOMLoaded', () => options.onStart?.(from));
+  item.addEventListener('DOMLoaded', () => {
+    options.onStart?.(from);
+    if (!options.before) return;
+    // İlk yeri çizilmiş sayılsın ki tarayıcı oradan başlatsın.
+    layer.getBoundingClientRect();
+    Object.assign(layer.style, { translate: 'none', scale: 'none' }, options.place);
+  });
   item.addEventListener('loopComplete', () => options.onLoop?.());
   item.addEventListener('complete', () => options.onEnd?.());
   signal.addEventListener(

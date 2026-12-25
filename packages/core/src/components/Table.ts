@@ -17,6 +17,8 @@ export interface TableColumn<Row> {
   primary?: boolean | undefined;
   /** Başlığına basınca sıralansın mı? */
   sortable?: boolean | undefined;
+  /** Geniş kapta sütunun payı. Verilmezse satırın adı olan sütun iki, öbürleri bir pay alır. Satırlar gelince sütunlar yerinden oynamaz. */
+  share?: number | undefined;
 }
 export interface TableSort {
   /** Sıralanan sütunun kimliği. */

@@ -289,6 +289,42 @@ describe('DateRangePicker', () => {
     expect(single, '390 piksellik telefonda iki dilde de tek satır').toBeGreaterThanOrEqual(2);
   });
 
+  it.each([100, 200])('en geniş tarih de biçim örneği de kesilmez, alan boşken ve doluyken aynı boydadır (%%%i yazı)', async (text) => {
+    const pen = document.createElement('canvas').getContext('2d')!;
+    const widest = { start: '2030-04-04', end: '2030-04-14' };
+    document.documentElement.style.fontSize = `${text}%`;
+    try {
+      const { container, update } = await render(<div />, adult);
+      // 320 pikselden 430 piksele telefonlarda kartın içindeki alan.
+      for (const width of [222, 246, 262, 277, 292, 332]) {
+        await update(
+          <div key={width} style={{ inlineSize: width }}>
+            {picker({ defaultValue: null })}
+            {picker({ defaultValue: widest })}
+          </div>,
+        );
+        await document.fonts.ready;
+        const heights = [...container.querySelectorAll('.ds-field__box')].map((box) => Math.round(box.getBoundingClientRect().height));
+        expect(Math.abs(heights[0]! - heights[1]!), `${width} px: ${heights}`).toBeLessThanOrEqual(6);
+        for (const input of container.querySelectorAll('input')) {
+          const isEmpty = input.value === '';
+          pen.font = getComputedStyle(input, isEmpty ? '::placeholder' : undefined).font;
+          expect(pen.measureText(isEmpty ? input.placeholder : input.value).width, `${width} px, ${input.value || input.placeholder}, ${pen.font}`).toBeLessThanOrEqual(input.clientWidth + 0.5);
+        }
+      }
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
+  it('yedi gün 360 piksellik telefonun kartına yan yana sığar', async () => {
+    await page.viewport(360, 800);
+    await render(picker(), adult);
+    await userEvent.click(page.getByRole('button', { name: /calendar/i }));
+    const first = () => [...document.querySelectorAll('[role="gridcell"], .ds-calendar__day')].slice(0, 7).map((day) => Math.round(day.getBoundingClientRect().top));
+    await expect.poll(() => new Set(first()).size).toBe(1);
+  });
+
   it('boylar alan yüksekliğindedir, çok dar kapta ikinci uç alta iner ve yana taşmaz', async () => {
     const { container, update } = await render(
       <>

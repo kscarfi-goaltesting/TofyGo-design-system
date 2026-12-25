@@ -5,6 +5,7 @@ tone: page
 keywords:
   - "Celebration"
   - "kutlama görev bitti tebrik"
+  - "success finish reward confetti complete"
   - "Tofy"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Celebration
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Tofy](grup-tofy.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Tofy](grup-tofy.md) | React ve React Native | Çocuk | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/celebration--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk bir görevi bitirince.
+- Şehrin dört görevi bitip damga kazanılınca.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/celebration--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk bir görevi bitirince.
-- Şehrin dört görevi bitip damga kazanılınca.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir soru doğru cevaplanınca: [FeedbackBar](feedback-bar.md)
 - Gün bitince ya da mola önerilirken: [DayDone](day-done.md)
 - Kazanılan damgalar gezilirken: [PassportPage](passport-page.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

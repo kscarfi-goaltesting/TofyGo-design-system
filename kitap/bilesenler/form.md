@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "Form"
   - "form gönderme doğrulama hata"
+  - "form submit validation errors"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Form
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/form--belge) |
+
+## Ne zaman kullanılır
+
+- Birkaç alan tek butonla gönderilecekse.
+- Hangi alanın düzeltileceği gönderince gösterilecekse.
+- Kayıt sunucuda sürerken ve bitince kişiye haber verilecekse.
 
 ## Canlı örnek
 
@@ -34,32 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/form--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Birkaç alan tek butonla gönderilecekse.
-- Hangi alanın düzeltileceği gönderince gösterilecekse.
-- Kayıt sunucuda sürerken ve bitince kişiye haber verilecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Çocuk bir soruyu cevaplıyorsa: [AnswerGroup](answer-group.md)
 - Seçim dokununca hemen geçerliyse: [Switch](switch.md)
 - Yalnızca birbirine ait alanlar gruplanacaksa: [Fieldset](fieldset.md)
 - Telefonda klavye butonu örtmesin diye ekran kurulacaksa: form onun içine girer: [KeyboardAwareForm](keyboard-aware-form.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -170,7 +159,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-1. **Hata listesi.** İki ya da daha çok hatada gelir. Satırı alanına götürür.
+1. **Hata listesi.** İki ya da daha çok hatada gelir, kayıt kabul edilene kadar durur. Satırı alanına götürür.
 2. **Alanlar.** Hatası olan alan kendi cümlesini altında taşır.
 3. **Sonuç cümlesi.** Kayıt sürüyor, bitti ya da olmadı. Basılan butonun hemen üstündedir.
 4. **Butonlar.** Gönderen buton `submit` alır. Yanındaki vazgeçme butonu `quiet` olur.
@@ -182,7 +171,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Ne zaman denetler** | Gönderince. Yazarken hata göstermez; daha önce gösterdiği hata, alan düzelir düzelmez kalkar. |
+| **Ne zaman denetler** | Gönderince. Yazarken hata göstermez; daha önce gösterdiği hata, alan düzelir düzelmez kalkar ve listedeki satırı yeşile döner. |
 | **Odak** | Tek hatada odak alana gider. Birden çok hatada listeye gider ve kaç şeyin düzeltileceği okunur. |
 | **Alanın bağı** | Alana `name` ver, gerisini form yapar: hata cümlesi, sonuç rengi ve odak o adla bulunur. |
 | **Kendi kurduğun alan** | `useFormError(name, focus, label)` hatayı verir, odağı ve listedeki adı bağlar. |

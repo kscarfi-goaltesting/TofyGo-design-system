@@ -5,6 +5,7 @@ tone: brand
 keywords:
   - "AnswerGroup"
   - "şıklar çoktan seçmeli soru cevaplar"
+  - "multiple choice quiz question answers options"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # AnswerGroup
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/answer-group--belge) |
+
+## Ne zaman kullanılır
+
+- Doğru cevabı olan bir soru sorulacaksa.
+- Yanlış cevaptan sonra çocuk yeniden deneyecekse.
+- Şıklar çizimliyse iki sütunlu ızgara için.
 
 ## Canlı örnek
 
@@ -34,32 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/answer-group--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Doğru cevabı olan bir soru sorulacaksa.
-- Yanlış cevaptan sonra çocuk yeniden deneyecekse.
-- Şıklar çizimliyse iki sütunlu ızgara için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Doğru cevabı yoksa: [RadioGroup](radio-group.md)
 - Harf harf yazılacaksa: [SpellRow](spell-row.md)
 - İki sütun eşlenecekse: [MatchPair](match-pair.md)
 - Kareler sıraya dizilecekse: [ProcessFrames](process-frames.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

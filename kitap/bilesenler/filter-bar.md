@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "FilterBar"
   - "süzgeç çubuğu filtre çubuğu"
+  - "filters refine facets list table"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # FilterBar
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/filter-bar--belge) |
+
+## Ne zaman kullanılır
+
+- Listede yirmiden çok kayıt varsa ve kişi bir bölümünü arıyorsa.
+- Kayıtlar iki ya da üç ayrı yönden ayrılıyorsa: sınıf, beceri, hafta.
 
 ## Canlı örnek
 
@@ -34,31 +40,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/filter-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Listede yirmiden çok kayıt varsa ve kişi bir bölümünü arıyorsa.
-- Kayıtlar iki ya da üç ayrı yönden ayrılıyorsa: sınıf, beceri, hafta.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Kişi aradığının adını biliyorsa: [SearchField](search-field.md)
 - Tek ayrım varsa ve üç dört değeri varsa: [SegmentedControl](segmented-control.md)
 - Seçim bir formun parçasıysa: [MultiSelect](multi-select.md)
 - Satırlar yalnızca sıralanacaksa: başlığa basılır: [Table](table.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -171,7 +160,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun metin** | Seçilenin adı 320 pikselden sonra kısalır, sayı görünür kalır. Tam adı listede yazar ve okunur. Liste, butonu dar olsa da en az 240 pikseldir: kelime bölünmez. |
 | **Çok süzgeç** | Geniş kapta da iki satırı aşacaksa tek butona iner. |
 | **Boş hâl** | Kayıt kalmazsa listenin yerine ne yapılacağını yazan bir cümle koy. Süzgeçler yerinde kalır. |
-| **Hata hâli** | Kendisinin hatası yoktur. Liste yüklenemediyse listenin yerinde `ErrorState` durur, seçim silinmez. |
+| **Hata hâli** | Kendisinin hatası yoktur. Liste yüklenemediyse yerine `Alert` konur, seçim silinmez. |
 
 ## Hareket
 
@@ -502,12 +491,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `field.height.sm` | 40 px | `size.control.sm` |
 | `field.height.md` | 48 px | `size.control.md` |
-| `filter-bar.chosen.border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `filter-bar.chosen.fill` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
-| `filter-bar.chosen.pressed` | açık `#e3ddfc`, koyu `#3a2462` | `surface.selected-pressed` |
+| `filter-bar.chosen.border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `filter-bar.chosen.fill` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `filter-bar.chosen.pressed` | açık `#e3ddfc`, koyu `#3a2462` | `surface.selected-pressed` |
 | `filter-bar.gap` | 8 px | `space.xs` |
 | `filter-bar.max-width` | 320 px | `ref.size.320` |
-| `filter-bar.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `filter-bar.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `filter-bar.result-gap` | 16 px | `space.sm` |
 | `filter-bar.type` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 

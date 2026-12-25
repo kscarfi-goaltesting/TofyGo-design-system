@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "VideoPlayer"
   - "video oynatıcı"
+  - "video movie captions play"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # VideoPlayer
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/video-player--belge) |
+
+## Ne zaman kullanılır
+
+- Bir şeyin nasıl olduğu hareketle daha iyi anlaşılıyorsa.
+- Ebeveyne ya da öğretmene kısa bir tanıtım gösterilecekse.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/video-player--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir şeyin nasıl olduğu hareketle daha iyi anlaşılıyorsa.
-- Ebeveyne ya da öğretmene kısa bir tanıtım gösterilecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yalnızca ses varsa: [AudioPlayer](audio-player.md)
 - Tek kare yetiyorsa: [LearningImage](learning-image.md)
 - Tofy bir şeye tepki verecekse: [CharacterStage](character-stage.md)
 - Ekran boş kalmasın diye, süs olarak
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -370,7 +359,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `video-player.media` | `#241640` | `surface.media` |
 | `video-player.min-height` | 192 px | `ref.size.192` |
 | `video-player.ring` | 4 px | `ref.size.4` |
-| `video-player.scrim` | açık `#241640a3`, koyu `#241640cc` | `scrim` |
+| `video-player.scrim` | açık `#241640a3`, koyu `#241640cc` | `scrim` |
 | `video-player.words.padding` | 16 px | `inner.lg` |
 | `video-player.words.type` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
 

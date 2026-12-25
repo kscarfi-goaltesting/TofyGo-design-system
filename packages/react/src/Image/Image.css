@@ -49,11 +49,12 @@
   grid-area: 1 / 1;
 }
 
-/* Beklerken düz bir yüzey. Görsel gelince silinir: saydam çizim kartın kendi zemininde durur. */
+/* Beklerken düz bir yüzey. Görsel gelince silinir: saydam çizim kartın kendi zemininde durur. Köşesiz çizimin yeri de yuvarlaktır. */
 .ds-image::before {
   content: '';
   position: absolute;
   inset: 0;
+  border-radius: var(--ds-image-radius-inner);
   background-color: var(--ds-image-fill);
   opacity: var(--_ground);
   transition: opacity var(--ds-motion-fade);

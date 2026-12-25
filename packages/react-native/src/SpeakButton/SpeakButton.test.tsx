@@ -6,7 +6,7 @@ import { speakButtonSizes, useSpeech, type CreateSpeech, type SpeechAdapterEvent
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
-import { PressedPartContext } from '../internal/screen.ts';
+import { PressedPartContext, type PressedPart } from '../internal/screen.ts';
 import { SpeakButton } from './SpeakButton.tsx';
 
 const user = userEvent.setup();
@@ -29,7 +29,7 @@ function Talk({ createSpeech, onSkip }: { createSpeech: CreateSpeech; onSkip?: (
 
 describe('SpeakButton', () => {
   it('çubuk gelince altındaki cümle de görünür kalır: ekrana mikrofon değil bütünü bildirilir', async () => {
-    const pressed = createRef<HostInstance>();
+    const pressed = createRef<PressedPart>();
     const button = createRef<HostInstance>();
     const start = jest.fn();
     const { getByRole } = await render(
@@ -40,8 +40,8 @@ describe('SpeakButton', () => {
     await user.press(getByRole('button', { name: 'Tap and say: cat' }));
     expect(start).toHaveBeenCalledTimes(1);
     expect(button.current).not.toBeNull();
-    expect(pressed.current).not.toBeNull();
-    expect(pressed.current).not.toBe(button.current);
+    expect(pressed.current?.box).toBeTruthy();
+    expect(pressed.current?.box).not.toBe(button.current);
   });
 
   it('dokunca dinler, yeniden dokununca biter; her hâli söyler', async () => {

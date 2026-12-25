@@ -18,7 +18,7 @@ export const Default: Story = {};
 export const WithoutField: Story = {
   args: { errors: [{ name: 'seats', message: 'This class is full. Ask your school for more seats.', hasField: false }, ...errors.slice(0, 2)] },
 };
-/** Satıra bas, alanı doldur: satır kalkar, sayı azalır. */
+/** Satıra bas, alanı doldur: satır yerinde yeşile döner, sayı azalır. Kaydedince liste kalkar. */
 export const Fixing: Story = {
   render: function Render() {
     const [name, setName] = useState('');
@@ -33,12 +33,15 @@ export const Fixing: Story = {
   },
 };
 
-/** Kısa ve uzun cümle, alanı olmayan satır, uygulamanın kendi başlığı. */
+/** Kısa ve uzun cümle, düzelen satır, hepsi düzelen liste, alanı olmayan satır, uygulamanın kendi başlığı. */
 export const Overview: Story = {
   render: () => (
     <Grid itemWidth="md" gap="lg">
       <Stack align="stretch">
-        <ErrorSummary errors={errors} onSelect={() => {}} />
+        <ErrorSummary errors={errors.map((error, index) => ({ ...error, fixed: index === 0 }))} onSelect={() => {}} />
+      </Stack>
+      <Stack align="stretch">
+        <ErrorSummary errors={errors.slice(0, 2).map((error) => ({ ...error, fixed: true }))} onSelect={() => {}} />
       </Stack>
       <Stack align="stretch">
         <ErrorSummary

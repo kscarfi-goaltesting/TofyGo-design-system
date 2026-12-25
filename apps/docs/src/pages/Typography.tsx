@@ -163,9 +163,9 @@ export function TypographyPage() {
           title="Yazı yazmanın üç yolu"
           head={['İş', 'Bileşen', 'Token']}
           rows={[
-            ['Başlık', <code key="c" className="doc-code">{'<Heading level={1}>'}</code>, <code key="t" className="doc-code">font: var(--ds-type-display-wide)</code>],
-            ['Soru', <code key="c" className="doc-code">{'<Text size="question">'}</code>, <code key="t" className="doc-code">font: var(--ds-type-question)</code>],
-            ['Gövde', <code key="c" className="doc-code">{'<Text>'}</code>, <code key="t" className="doc-code">font: var(--ds-type-body)</code>],
+            ['Başlık', '`<Heading level={1}>`', '`font: var(--ds-type-display-wide)`'],
+            ['Soru', '`<Text size="question">`', '`font: var(--ds-type-question)`'],
+            ['Gövde', '`<Text>`', '`font: var(--ds-type-body)`'],
           ]}
         />
         <p>Fontlar pakette durur, dışarıdan inmez. İki dilde ilk açılışta en çok 55 KB yüklenir.</p>

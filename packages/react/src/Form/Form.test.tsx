@@ -34,12 +34,18 @@ describe('Form', () => {
     await expect.element(getByRole('textbox', { name: 'Class name' })).toHaveFocus();
   });
 
-  it('düzelen alanın hatası ve satırı hemen kalkar, yazarken yeni hata çıkmaz', async () => {
+  it('düzelen alanın hatası kalkar, listedeki satırı yerinde tik alır; yazarken yeni hata çıkmaz', async () => {
     const { getByRole, container } = await render(<ClassForm />, adult);
     await getByRole('button', { name: 'Save' }).click();
+    const list = container.querySelector('.ds-error-summary')!;
+    await expect.poll(() => container.getAnimations({ subtree: true }).length).toBe(0);
+    const [height, top] = [list.clientHeight, getByRole('textbox', { name: 'Class name' }).element().getBoundingClientRect().top];
     await getByRole('textbox', { name: 'Class name' }).fill('Blue Whales');
-    await expect.poll(() => container.querySelectorAll('.ds-error-summary__item:not([inert])').length).toBe(1);
+    await expect.element(getByRole('button', { name: 'Class name Write a name. Fixed' })).toBeVisible();
+    await expect.element(getByRole('group', { name: '1 thing to fix' })).toBeVisible();
     await expect.element(getByRole('textbox', { name: 'Class name' })).not.toHaveAttribute('aria-invalid');
+    // Yazılan alan parmağın altında yer değiştirmez.
+    expect([list.clientHeight, getByRole('textbox', { name: 'Class name' }).element().getBoundingClientRect().top]).toEqual([height, top]);
     await getByRole('textbox', { name: 'Class name' }).fill('');
     await expect.element(getByRole('textbox', { name: 'Class name' })).not.toHaveAttribute('aria-invalid');
   });

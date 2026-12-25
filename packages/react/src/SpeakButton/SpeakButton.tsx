@@ -47,7 +47,7 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
   const [{ now, last }, setShown] = useState<{ now: Face; last?: Face }>({ now: face });
   if (now !== face) setShown({ now: face, last: now });
   return (
-    <div ref={root} className={cx('ds-speak-button', className)} data-size={size} data-phase={phase} data-follows={follows || undefined} data-disabled={disabled || undefined}>
+    <div ref={root} className={cx('ds-speak-button', className)} data-size={size} data-phase={phase} data-follows={follows || undefined} data-disabled={disabled || undefined} data-finished={phase === 'heard' || undefined}>
       <span className="ds-speak-button__stage">
         <span className="ds-speak-button__ring" />
         <button

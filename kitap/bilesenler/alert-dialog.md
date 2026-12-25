@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "AlertDialog"
   - "silme onayı uyarı penceresi"
+  - "confirm delete destructive alert dialog"
   - "Açılır katman"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # AlertDialog
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/alert-dialog--belge) |
+
+## Ne zaman kullanılır
+
+- Silinen şey geri gelmeyecekse: sınıf, hesap, kayıt.
+- İş hemen başkalarına ulaşacaksa ve geri çekilemeyecekse: raporu göndermek.
 
 ## Canlı örnek
 
@@ -34,31 +40,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/alert-dialog--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Silinen şey geri gelmeyecekse: sınıf, hesap, kayıt.
-- İş hemen başkalarına ulaşacaksa ve geri çekilemeyecekse: raporu göndermek.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - İş geri alınabiliyorsa sorma: hemen yap, "Bring it back" butonunu göster: [Toast](toast.md)
 - Form doldurulacaksa ya da ikiden çok seçenek varsa: [Dialog](dialog.md)
 - Çocuk bir ekrandan çıkıyorsa soru sorma, doğrudan çıksın: [IconButton](icon-button.md)
 - Çocuk ayarlara ya da mağazaya gidiyorsa: [ParentGate](parent-gate.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -300,6 +289,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Tab</kbd> | Vazgeç ile onay arasında gezer, pencereden çıkmaz. |
 | <kbd>Escape</kbd> | Vazgeçer. Odak pencereyi açan butona döner. |
 
+- Onaydan sonra pencereyi açan buton da silindiyse odak onun durduğu yerde kalır: okuyucu orada yazan sonucu okur, sonraki Tab oradan sürer.
 - Onay sürerken okuyucu "Loading" der. İş yapılamazsa hata cümlesi araya girer ve her denemede yeniden okunur.
 - Native’de ekran okuyucu başlıktan başlar. Android geri tuşu ve iOS’ta iki parmakla Z çizmek vazgeçer.
 - Onayda yetişkinin telefonu kısaca titreyebilir. Ses çıkmaz.

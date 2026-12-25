@@ -5,6 +5,7 @@ tone: accent
 keywords:
   - "ToggleButton"
   - "aç kapat butonu basılı kalan buton"
+  - "toggle pressed bookmark favourite save on off"
   - "Eylem"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ToggleButton
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/toggle-button--belge) |
+
+## Ne zaman kullanılır
+
+- Bakılan şeyin bir özelliği hemen açılıp kapanacaksa: "Captions", "Slow".
+- Açık olduğu, işin yanında hep görünecekse.
+- İki ya da üç özellik birbirinden bağımsız açılacaksa.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/toggle-button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bakılan şeyin bir özelliği hemen açılıp kapanacaksa: "Captions", "Slow".
-- Açık olduğu, işin yanında hep görünecekse.
-- İki ya da üç özellik birbirinden bağımsız açılacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Ayarlar ekranında kalıcı bir tercihse: [Switch](switch.md)
 - Seçeneklerden yalnızca biri açık olacaksa: [SegmentedControl](segmented-control.md)
 - Bir listeyi süzüyorsa ya da konu seçtiriyorsa: [Chip](chip.md)
 - Yazıya yer yoksa ve ikon tek başına anlaşılıyorsa: [IconButton](icon-button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -474,9 +463,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `toggle-button.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
-| `toggle-button.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `toggle-button.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `toggle-button.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `toggle-button.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `toggle-button.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 
 </details>
 

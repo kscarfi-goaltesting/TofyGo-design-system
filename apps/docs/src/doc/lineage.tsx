@@ -1,9 +1,12 @@
 import { useCallback, useMemo, useState, type CSSProperties } from 'react';
+import { kebab } from '../kebab.ts';
 import { Graph, order, strata, type Node } from './graph.ts';
 import { DocLink } from './layout.tsx';
 import { useDocGlobals, useOtherBrand } from './scope.tsx';
+import { unseen, ways } from './screen-ways.ts';
+import { devices } from './screen.tsx';
 import { webUrl } from './stage.tsx';
-import { curve, Lines, type Spot } from './threads.tsx';
+import { curve, Lines, Ring, type Spot } from './threads.tsx';
 import { useLinks } from './token-table.ts';
 import { mapUrl } from './urls.ts';
 import './lineage.css';
@@ -82,58 +85,85 @@ export function Lineage({ id }: { id: string }) {
   );
 }
 
-const device = { width: 390, height: 844 };
 /** Çizilen ekrana bakma sıklığı ve bileşen görünmüyorsa sıradakine geçmeden önceki bakış sayısı. */
 const every = 250;
 const patience = 8;
 
+/** Yazının ya da sınıfın butonu. Açık pencere varsa yalnızca onun içinde aranır. */
+function target(page: Document, step: string): HTMLElement | undefined {
+  const scope = page.querySelector('dialog[open], [role="dialog"], [role="alertdialog"]') ?? page;
+  const all = [...scope.querySelectorAll<HTMLElement>(step.startsWith('.') ? step : 'button, label')];
+  return all.find((element) => element.checkVisibility() && !element.matches(':disabled, [aria-disabled="true"]') && (step.startsWith('.') || element.textContent!.includes(step)));
+}
+
 /**
- * Bileşenin geçtiği gerçek bir ekran, bileşen çerçeve içinde. Geniş yerde telefonun tamamı, darda yalnızca o parçanın çevresi görünür.
- * Bileşen her hikâyede çizilmez (çubuk cevaptan sonra gelir): görünene kadar ekranlar ve hikâyeleri sırayla denenir.
+ * Bileşenin geçtiği gerçek bir ekran, bileşen çerçeve içinde. Geniş yerde ekranın tamamı, darda yalnızca o parçanın çevresi görünür.
+ * İlk karede olmayan parçanın yolu `ways` içindedir: çerçeve oraya kendi gider. Kalanlar için ekranlar ve hikâyeleri sırayla denenir.
  */
-export function InScreen({ id, selector }: { id: string; selector: string }) {
-  const { pieces } = useLinks();
+export function InScreen({ id }: { id: string }) {
+  const links = useLinks();
   const globals = useDocGlobals();
   const other = useOtherBrand();
-  const tries = useMemo(() => pieces.filter(({ layer, uses }) => layer === 'screen' && uses.includes(id)).flatMap(({ name, stories = [] }) => stories.map((story) => ({ name, story }))), [pieces, id]);
+  const way = ways[id];
+  const tries = useMemo(() => {
+    const reach = new Set(unseen.has(id) ? [] : new Graph(Graph.ofPieces(links)).reach(id).map((node) => node.id));
+    return (
+      links.pieces
+        .filter((piece) => piece.layer === 'screen' && reach.has(piece.id) && (!way?.screen || piece.id === `screen/${way.screen}`))
+        // Bileşeni kendisi kullanan ekran, bir parçanın içinden kullanandan önce gelir.
+        .sort((a, b) => Number(b.uses.includes(id)) - Number(a.uses.includes(id)))
+        .flatMap(({ name, stories = [] }) => stories.map((story) => ({ name, story })))
+    );
+  }, [links, id, way]);
   const [turn, setTurn] = useState(0);
   const [marks, setMarks] = useState<DOMRect[]>([]);
+  if (other) return null;
   const shown = tries[turn] ?? tries[0];
-  // Hiçbir hikâyede görünmeyen parça (kutlama) ekrana bir işin sonunda gelir.
-  const absent = turn >= tries.length;
-  if (!shown || other) return null;
+  if (!shown) return <p className="doc-lineage__none">Örnek ekranların hiçbirinde görünmez.</p>;
+  const absent = way?.brief || turn >= tries.length;
+  const device = way?.wide ? devices.desktop : devices.phone;
   const find = (frame: HTMLIFrameElement) => {
-    let drawn = 0;
+    const steps = [...(way?.press ?? [])];
+    // Açılan pencere odağı kendine çeker; burada okurun odağı yerinde kalır.
+    (frame.contentWindow as Window & typeof globalThis).HTMLElement.prototype.focus = () => {};
+    let looks = 0;
     const look = () => {
       const page = frame.contentDocument;
       if (!frame.isConnected || !page) return;
-      if (page.querySelector('#storybook-root')?.childElementCount) drawn++;
-      const boxes = () => [...page.querySelectorAll(selector)].map((element) => element.getBoundingClientRect()).filter(({ width, height }) => width > 0 && height > 0);
+      if (page.querySelector('#storybook-root')?.childElementCount) looks++;
+      const next = steps[0] && target(page, steps[0]);
+      if (next) {
+        next.click();
+        steps.shift();
+        looks = 0;
+      }
+      const boxes = () => (steps.length ? [] : [...page.querySelectorAll(way?.at ?? `.ds-${kebab(id)}`)].map((element) => element.getBoundingClientRect()).filter(({ width, height }) => width > 0 && height > 0));
       const [first] = boxes();
       // Ekranın aşağısındaki parçaya çerçevenin kendi sayfası kayar, belge yerinde kalır.
       if (first && first.top >= device.height) frame.contentWindow!.scrollBy(0, first.top - device.height / 2);
       const found = boxes().filter(({ top, bottom, left }) => bottom > 0 && top < device.height && left < device.width);
       setMarks(found);
-      if (!found.length && drawn >= patience && turn < tries.length) setTurn(turn + 1);
-      else if (drawn < patience * 2) window.setTimeout(look, every);
+      if (!found.length && looks >= patience && turn < tries.length) setTurn(turn + 1);
+      else if (looks < patience * 2) window.setTimeout(look, every);
     };
     look();
   };
   const [mark] = marks;
   return (
-    <figure className="doc-glimpse" style={{ '--_top': mark?.top ?? 0, '--_height': mark?.height ?? 0 } as CSSProperties}>
+    <figure className="doc-glimpse" data-wide={way?.wide} style={{ '--_wide': device.width, '--_tall': device.height, '--_top': mark?.top ?? 0, '--_height': mark?.height ?? 0 } as CSSProperties}>
       <div className="doc-glimpse__device">
         <div className="doc-glimpse__screen" inert>
-          <iframe key={shown.story} src={webUrl(shown.story, globals)} title={`${id}, ${shown.name} ekranında`} loading="lazy" tabIndex={-1} onLoad={(event) => find(event.currentTarget)} style={{ inlineSize: device.width, blockSize: device.height }} />
+          {/* Çerçeve kendi basar: araç çubuğunda ses açık olsa da bu basışlar duyulmaz. */}
+          <iframe key={shown.story} src={webUrl(shown.story, { ...globals, sound: 'off' })} title={`${id}, ${shown.name} ekranında`} loading="lazy" tabIndex={-1} onLoad={way?.brief ? undefined : (event) => find(event.currentTarget)} />
           {marks.map((box, index) => (
-            <span key={index} className="doc-glimpse__mark" style={{ left: box.x, top: box.y, width: box.width, height: box.height }} />
+            <Ring key={index} box={box} />
           ))}
         </div>
       </div>
       <figcaption>
         {absent ? 'Geçtiği ekran: ' : 'Gerçek ekranda: '}
         <DocLink to={shown.story.replace(/--.*$/, '--belge')}>{shown.name}</DocLink>
-        {absent && '. Bir işin sonunda gelir, ilk karede görünmez.'}
+        {way?.when ? `. ${way.when}` : absent && '. Açılışta görünmez.'}
       </figcaption>
     </figure>
   );

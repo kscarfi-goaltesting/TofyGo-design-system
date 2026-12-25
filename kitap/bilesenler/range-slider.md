@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "RangeSlider"
   - "aralık kaydırıcı en az en çok"
+  - "min max between filter age"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # RangeSlider
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/range-slider--belge) |
+
+## Ne zaman kullanılır
+
+- Bir liste iki sınır arasında süzülecekse: 9 ile 12 yaş.
+- İki uç birlikte anlamlıysa ve sınırlar belliyse.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/range-slider--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir liste iki sınır arasında süzülecekse: 9 ile 12 yaş.
-- İki uç birlikte anlamlıysa ve sınırlar belliyse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir değer seçilecekse: [Slider](slider.md)
 - Kesin sayılar yazılacaksa: [NumberInput](number-input.md)
 - İki tarih arası seçilecekse: [DatePicker](date-picker.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

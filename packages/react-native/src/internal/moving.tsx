@@ -1,10 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Platform, type StyleProp, type ViewStyle } from 'react-native';
-import Animated, { Easing, Keyframe, LayoutAnimationConfig, LinearTransition } from 'react-native-reanimated';
+import { Platform, View, type StyleProp, type ViewStyle } from 'react-native';
+import Animated, { Easing, FadingTransition, Keyframe, LayoutAnimationConfig, LinearTransition } from 'react-native-reanimated';
 import type { useFresh } from '@ds/core';
 import type { Motion, Tokens } from '@ds/tokens/native';
 import { useTokens } from '../AppProvider/context.ts';
-import { animate, fade, settleFrom, transitions, travel, type Path } from './motion.ts';
+import { animate, curve, fade, settleFrom, transitions, travel, type Path } from './motion.ts';
 import { fromTokens } from './styles.ts';
 
 /**
@@ -42,6 +42,23 @@ const ways = {
 
 export const useMoves = (way: keyof typeof ways) => ways[way](useTokens());
 
+/** Satır satır dizilen öğe yolunda öbürlerinin üstünden geçerdi: kaymaz, eski yerinde solar, yenisinde belirir. */
+export const hop = fromTokens(({ motion: { slide } }) => (slide.duration > 0 ? FadingTransition.duration(slide.duration) : undefined));
+
+/**
+ * Kalanların sırası kaç kez değişti? Araya giren ya da çıkan sırayı bozmaz, yeniden sıralanan liste bozar: herkes birbirinin üstünden
+ * geçerdi. Sonuç, satırları saran `MovingGroup`un `key`idir; liste yeni sırasıyla yeniden belirir.
+ */
+export function useShuffle(ids: readonly string[]) {
+  const [last, setLast] = useState({ ids, turn: 0 });
+  if (last.ids.join('\n') === ids.join('\n')) return last.turn;
+  const kept = last.ids.filter((id) => ids.includes(id));
+  const isSame = ids.filter((id) => kept.includes(id)).every((id, index) => id === kept[index]);
+  const next = { ids, turn: last.turn + (isSame ? 0 : 1) };
+  setLast(next);
+  return next.turn;
+}
+
 /** Yerinde değişen küçük yazı oturur: sayaç, etiket. `useFresh` ile: `<Animated.Text key={key} style={fresh && renew(t)}>`. */
 export const renew = fromTokens((t) => animate([settleFrom(t.scale.mark), t.motion.check]));
 
@@ -55,6 +72,65 @@ export function useLate(ids: readonly string[]) {
 
 /** Öğeleri hareketle gidip gelen kap. Kapla birlikte giden öğe oynamaz: ekran, içindeki bir etiket solsun diye beklemez. */
 export const MovingGroup = ({ children }: { children: ReactNode }) => <LayoutAnimationConfig skipExiting>{children}</LayoutAnimationConfig>;
+
+export interface OpeningProps {
+  /** İçindekinin kimliği. Değişince kabın boyu eskisinden yenisine kayar; yazı boyu ya da ekran değişince kayılmaz. */
+  of: string | undefined;
+  /** Kabın dizisindeki aralık. İçi boşken aralık da kalmaz, dolunca onunla birlikte açılır. */
+  gap?: number;
+  /** Aralık içindekinin hangi yanında? */
+  side?: 'before' | 'after';
+  style?: StyleProp<ViewStyle>;
+  children: ReactNode;
+}
+
+/**
+ * Boyu içindekiyle birlikte kayarak değişen kap. Ardından gelenler uygulamanındır, onlara hareket verilemez: yer birden açılsa
+ * hepsi tek karede zıplar, basılacak buton parmağın altından kaçardı. `transform` dışında oynayan tek ölçü budur; yalnızca içerik
+ * değişince ve kısa sürer. Dururken boyu sabit değildir.
+ */
+export function Opening({ of, gap = 0, side = 'before', style, children }: OpeningProps) {
+  const { duration, delay, easing } = useTokens().motion.slide;
+  const [height, setHeight] = useState(0);
+  const [known, setKnown] = useState(of);
+  const [moves, setMoves] = useState(false);
+  // Yeni içerik ölçülene kadar kap eski boyunda bekler.
+  const [held, setHeld] = useState<number>();
+  if (known !== of) {
+    setKnown(of);
+    if (duration > 0) {
+      setMoves(true);
+      setHeld(height);
+    }
+  }
+  useEffect(() => {
+    if (!moves) return;
+    const end = setTimeout(() => setMoves(false), delay + duration);
+    return () => clearTimeout(end);
+  }, [moves, of, height, delay, duration]);
+  const [margin, padding] = side === 'before' ? (['marginTop', 'paddingTop'] as const) : (['marginBottom', 'paddingBottom'] as const);
+  const isEmpty = children === null || children === undefined || children === false;
+  return (
+    <Animated.View
+      style={[
+        // eslint-disable-next-line ds/motion-properties -- ardından gelenler uygulamanındır, `transform` verilemez; nedeni yukarıda
+        { [margin]: -gap, transitionProperty: 'height', transitionDuration: duration, transitionDelay: delay, transitionTimingFunction: curve(easing) },
+        moves && { height: held ?? height, overflow: 'hidden' },
+        style,
+      ]}
+    >
+      <View
+        onLayout={(event) => {
+          setHeight(event.nativeEvent.layout.height);
+          setHeld(undefined);
+        }}
+        style={{ [padding]: isEmpty ? 0 : gap }}
+      >
+        {children}
+      </View>
+    </Animated.View>
+  );
+}
 
 export interface PassingProps {
   /** Parçayı çizen bileşenin `useFresh(değer)` sonucu. Ekranla birlikte gelen parça oynamaz, değeri değişen yeniden gelir. */

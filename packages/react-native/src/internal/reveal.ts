@@ -2,6 +2,12 @@ import { useCallback, useRef, type RefObject } from 'react';
 import type { HostInstance, ScrollViewInstance } from 'react-native';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 
+/**
+ * `middle`: ekran açılırken, görünmeyen parça ortada durur. `start`: yeni ekran gelirken yukarıda kalan başı görünür, başı görünen parça yerinde kalır.
+ * İkisinde de kaydırma görünmez: ekran zaten değişmektedir.
+ */
+export type Reveal = (part: HostInstance | null, how?: 'middle' | 'start') => void;
+
 /** Kayan kutunun dışında kalan parçayı görünür yere getirir: sonradan gelen ipucuna iner, hatalı alana çıkar. */
 export function useReveal(): {
   /** Kayan kutuya verilir. */
@@ -10,25 +16,38 @@ export function useReveal(): {
   at: RefObject<number>;
   /** Görünür kılınan parçanın altında kalan yer: çubuktan taşan karakterin başı ve bir nefes. İçeriğin sonundaki pay kadardır. */
   clear: number;
-  reveal: (part: HostInstance | null) => void;
+  reveal: Reveal;
+  /** Parçanın altı kutunun dışında kalıyorsa haber verir, kutuyu kaydırmaz. */
+  whenCovered: (part: HostInstance | null, then: () => void) => void;
 } {
   const t = useTokens();
   const reduced = useReducedMotion();
   const ref = useRef<ScrollViewInstance>(null);
   const at = useRef(0);
-  const clear = t.safeAreaScreen.padding + t.space.md;
+  const clear = t.safeAreaScreen.padding.narrow + t.space.md;
   const above = t.space.md;
-  const reveal = useCallback(
-    (part: HostInstance | null) =>
+  const reveal = useCallback<Reveal>(
+    (part, how) =>
       part?.measureInWindow((_x, top, _width, height) => {
         ref.current?.measureInWindow((_left: number, start: number, _across: number, room: number) => {
           // Üstünde köşedeki işarete de yer kalır. Sığmayan parçanın başı görünür.
           const below = top + height + clear - (start + room);
-          const move = Math.min(Math.max(0, below), top - above - start);
-          if (move !== 0) ref.current?.scrollTo({ y: at.current + move, animated: !reduced });
+          const hidden = below > 0 || top < start;
+          const move =
+            how === 'start' ? Math.min(0, top - start) : how === 'middle' ? Number(hidden) * (top + height / 2 - start - room / 2) : Math.min(Math.max(0, below), top - above - start);
+          if (move !== 0) ref.current?.scrollTo({ y: Math.max(0, at.current + move), animated: !reduced && how === undefined });
         });
       }),
     [above, clear, reduced],
   );
-  return { ref, at, clear, reveal };
+  const whenCovered = useCallback(
+    (part: HostInstance | null, then: () => void) =>
+      part?.measureInWindow((_x, top, _width, height) => {
+        ref.current?.measureInWindow((_left: number, start: number, _across: number, room: number) => {
+          if (top + height > start + room) then();
+        });
+      }),
+    [],
+  );
+  return { ref, at, clear, reveal, whenCovered };
 }

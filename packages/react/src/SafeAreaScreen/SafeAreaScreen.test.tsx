@@ -7,6 +7,7 @@ import { Heading } from '../Heading/Heading.tsx';
 import { NavigationBar } from '../NavigationBar/NavigationBar.tsx';
 import { Text } from '../Text/Text.tsx';
 import { HomeIcon, PassportIcon } from '@ds/icons';
+import { getTokens } from '@ds/tokens/native';
 import { SafeAreaScreen } from './SafeAreaScreen.tsx';
 
 const items = [
@@ -103,6 +104,24 @@ describe('SafeAreaScreen', () => {
         <div data-testid="inside">Class 4B</div>
       </SafeAreaScreen>,
     );
-    expect(screen.getByTestId('inside').element().getBoundingClientRect().width).toBe(1280 - 2 * 24);
+    expect(screen.getByTestId('inside').element().getBoundingClientRect().width).toBe(1280 - 2 * getTokens({ theme: 'light' }).safeAreaScreen.padding.wide);
+  });
+
+  it('tablette kenar genişler, yatay telefonda dar kalır; alttaki çubuk içerikle aynı kenarda başlar', async () => {
+    const { narrow, wide } = getTokens({ theme: 'light' }).safeAreaScreen.padding;
+    expect(wide).toBeGreaterThan(narrow);
+    for (const [width, height, side] of [[390, 800, narrow], [844, 390, narrow], [640, 900, wide]] as const) {
+      await page.viewport(width, height);
+      await expect.poll(() => [window.innerWidth, window.innerHeight]).toEqual([width, height]);
+      const screen = await render(
+        <SafeAreaScreen width="wide" footer={<ActionBar testID="bar" children={<Button testID="action">Check</Button>} secondary={<Button variant="quiet" testID="skip">Skip</Button>} />}>
+          <div data-testid="inside">Istanbul</div>
+        </SafeAreaScreen>,
+      );
+      expect(screen.getByTestId('inside').element().getBoundingClientRect().left).toBe(side);
+      const bar = getComputedStyle(screen.getByTestId('bar').element());
+      expect([bar.paddingInlineStart, bar.paddingInlineEnd]).toEqual([`${side}px`, `${side}px`]);
+      await screen.unmount();
+    }
   });
 });

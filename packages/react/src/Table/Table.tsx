@@ -57,6 +57,13 @@ function Rows<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId }
   const messages = useMessages(TableTexts);
   return (
     <table className="ds-table__sheet" aria-labelledby={captionId} aria-busy={loading || undefined}>
+      {/* Sütunun eni içerikten değil payından gelir: satırlar yüklenince başlıklar yerinden oynamaz. */}
+      <colgroup>
+        {table.selects && <col />}
+        {columns.map((column) => (
+          <col key={column.id} style={{ inlineSize: `${(100 * table.shareOf(column)) / table.whole}%` }} />
+        ))}
+      </colgroup>
       <thead>
         <tr className="ds-table__head">
           {table.selects && (

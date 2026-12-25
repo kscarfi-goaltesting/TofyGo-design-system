@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { AnswerGroup } from '../AnswerGroup/AnswerGroup.tsx';
+import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
 import { FeedbackBar } from './FeedbackBar.tsx';
 
 const noop = () => {};
@@ -56,6 +57,21 @@ describe('FeedbackBar', () => {
     await update(bar('correct'));
     await expect.element(getByTestId('bar').getByRole('button', { name: 'Next' })).toBeVisible();
     expect(Math.abs(box.getBoundingClientRect().height - empty)).toBeLessThanOrEqual(1);
+    await page.viewport(390, 800);
+  });
+
+  it('sığan ekranda sayfa uzamaz: boş duran çubuk kaydırma çubuğu çıkarmaz', async () => {
+    await page.viewport(1280, 800);
+    await expect.poll(() => window.innerHeight).toBe(800);
+    const screen = (kind: 'correct' | null) => (
+      <SafeAreaScreen footer={<FeedbackBar kind={kind} onAction={noop} keepSpace />}>
+        <p>Which one is “apple”?</p>
+      </SafeAreaScreen>
+    );
+    const { update } = await render(screen(null));
+    expect(document.documentElement.scrollHeight).toBe(800);
+    await update(screen('correct'));
+    expect(document.documentElement.scrollHeight).toBe(800);
     await page.viewport(390, 800);
   });
 

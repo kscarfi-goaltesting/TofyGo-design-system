@@ -189,7 +189,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
       <Section id="baglar" title="Bağları" short="Bağlar">
         <div className="doc-ties">
           <Lineage id={name} />
-          {web && <InScreen id={name} selector={`.ds-${id}`} />}
+          <InScreen id={name} />
         </div>
         {doc.related.length > 0 && (
           <>

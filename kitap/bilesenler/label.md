@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "Label"
   - "etiket alan adı"
+  - "label field name required optional"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Label
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/label--belge) |
+
+## Ne zaman kullanılır
+
+- Sistemde hazırı olmayan bir kontrol kurduysan: rozet seçici, imza kutusu.
+- Kontrolün adı ekranda görünecekse ve hazır alanlarla aynı hizada duracaksa.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/label--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Sistemde hazırı olmayan bir kontrol kurduysan: rozet seçici, imza kutusu.
-- Kontrolün adı ekranda görünecekse ve hazır alanlarla aynı hizada duracaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Alan hazırsa: etiketi zaten içindedir: [TextField](text-field.md)
 - Birkaç alanın ortak adı yazılacaksa: [Fieldset](fieldset.md)
 - Sayfanın bir bölümü adlandırılacaksa: [Heading](heading.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

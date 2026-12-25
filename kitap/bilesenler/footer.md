@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "Footer"
   - "sayfa sonu alt bilgi"
+  - "footer links legal copyright"
   - "Gezinme"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Footer
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/footer--belge) |
+
+## Ne zaman kullanılır
+
+- Web sayfasının en altında bir kez.
+- Uygulamada ayarların sonunda: hukuk metinleri ve sürüm.
+- Dil ve tema seçiminin sayfada başka yeri yoksa burada durur.
 
 ## Canlı örnek
 
@@ -34,31 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/footer--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Web sayfasının en altında bir kez.
-- Uygulamada ayarların sonunda: hukuk metinleri ve sürüm.
-- Dil ve tema seçiminin sayfada başka yeri yoksa burada durur.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Uygulamanın ana ekranları arasında geçmek için: [NavigationBar](navigation-bar.md)
 - Ekranın altındaki ana buton için: [ActionBar](action-bar.md)
 - Çocuğun ekranında. Çocuk dışarı çıkan bağlantı görmez: [ParentGate](parent-gate.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -352,7 +341,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `footer.padding.block` | 48 px | `space.xl` |
 | `footer.padding.inline.narrow` | 24 px | `space.md` |
 | `footer.padding.inline.wide` | 32 px | `space.lg` |
-| `footer.print.color` | açık `#d7cbf7`, koyu `#3a2462` | `tone.calm.emblem` |
+| `footer.print.color` | açık `#d7cbf7`, koyu `#3a2462` | `tone.calm.emblem` |
 | `footer.print.narrow` | 240 px | `ref.size.240` |
 | `footer.print.wide` | 400 px | `ref.size.400` |
 | `footer.side` | 240 px | `ref.size.240` |

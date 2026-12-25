@@ -1,14 +1,33 @@
 import { useState } from 'react';
 import { BookmarkIcon } from '@ds/icons';
-import { Button, Dialog, Stack, Toast, ToastProvider, useToast } from '@ds/ui';
+import { Button, Dialog, Stack, Toast, ToastProvider, useToast, type ToastProps } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
+import { Again } from '../../again.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
+
+/** Kapatılan haber gider. İşi yapılan haberin yerine sonucu gelir. */
+function Works({ action, ...toast }: ToastProps) {
+  const [isDone, setDone] = useState(false);
+  const results: Record<string, string> = { 'Bring it back': 'It is back', 'Send again': 'The report was sent' };
+  return (
+    <Again>
+      {(hide) => {
+        const close = () => {
+          setDone(false);
+          hide();
+        };
+        return isDone ? <Toast tone="correct" title={results[action!.label]!} onClose={close} /> : <Toast {...toast} action={action && { ...action, onPress: () => setDone(true) }} onClose={close} />;
+      }}
+    </Again>
+  );
+}
 
 const meta = {
   id: 'toast',
   title: 'Bileşenler/Açılır katman/Toast',
   component: Toast,
-  args: { title: 'Saved to your notebook', tone: 'correct', onClose: () => {} },
+  args: { title: 'Saved to your notebook', tone: 'correct' },
+  render: (args) => <Works {...args} />,
   parameters: { center: true },
 } satisfies Meta<typeof Toast>;
 export default meta;
@@ -32,7 +51,7 @@ function Try() {
       <Button variant="secondary" onPress={() => toast.show({ title: 'Saved to your notebook', tone: 'correct' })}>
         Save the word
       </Button>
-      <Button variant="secondary" onPress={() => toast.show({ title: 'Word taken out', action: { label: 'Bring it back', onPress: () => {} } })}>
+      <Button variant="secondary" onPress={() => toast.show({ title: 'Word taken out', action: { label: 'Bring it back', onPress: () => toast.show({ title: 'The word is back', tone: 'correct' }) } })}>
         Take the word out
       </Button>
     </Stack>
@@ -79,13 +98,13 @@ export const OverDialog: Story = {
 export const Overview: Story = {
   render: () => (
     <Stack gap="sm">
-      <Toast title="Sounds are off" onClose={() => {}} />
-      <Toast tone="correct" title="Saved to your notebook" onClose={() => {}} />
-      <Toast tone="info" title="New words are ready" description="Open your notebook to see them." onClose={() => {}} />
-      <Toast tone="not-yet" title="One word to go" onClose={() => {}} />
-      <Toast title="Word taken out" action={{ label: 'Bring it back', onPress: () => {} }} onClose={() => {}} />
+      <Works title="Sounds are off" />
+      <Works tone="correct" title="Saved to your notebook" />
+      <Works tone="info" title="New words are ready" description="Open your notebook to see them." />
+      <Works tone="not-yet" title="One word to go" />
+      <Works title="Word taken out" action={{ label: 'Bring it back', onPress: () => {} }} />
       <AdultOnly>
-        <Toast tone="danger" title="The report was not sent" action={{ label: 'Send again', onPress: () => {} }} onClose={() => {}} />
+        <Works tone="danger" title="The report was not sent" action={{ label: 'Send again', onPress: () => {} }} />
       </AdultOnly>
     </Stack>
   ),

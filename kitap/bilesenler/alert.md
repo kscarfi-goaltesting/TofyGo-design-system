@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "Alert"
   - "uyarı hata mesajı bilgi kutusu bildirim"
+  - "message warning info notice inline"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Alert
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 10 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/alert--belge) |
+
+## Ne zaman kullanılır
+
+- Sayfanın bir bölümünü etkileyen durumu anlatmak için: mikrofon kapalı, dosya büyük.
+- Bir işin sonucunu sayfada bırakmak için: kelime deftere girdi.
+- Geri dönüşü olmayan bir işten önce yetişkine ne olacağını söylemek için.
 
 ## Canlı örnek
 
@@ -35,33 +42,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/alert--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Sayfanın bir bölümünü etkileyen durumu anlatmak için: mikrofon kapalı, dosya büyük.
-- Bir işin sonucunu sayfada bırakmak için: kelime deftere girdi.
-- Geri dönüşü olmayan bir işten önce yetişkine ne olacağını söylemek için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Birkaç saniye görünüp gidecek kısa haberse: [Toast](toast.md)
 - Bütün ekranı ilgilendiriyorsa, örneğin internet yoksa: [Banner](banner.md)
 - Sorunun sonucunu söylüyorsa: [FeedbackBar](feedback-bar.md)
 - Tek bir alanla ilgiliyse alanın kendi `message` cümlesi yeter: [TextField](text-field.md)
 - Devam etmeden önce onay gerekiyorsa: [Dialog](dialog.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -436,9 +425,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `alert.basis` | 280 px | `ref.size.280` |
-| `alert.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
-| `alert.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
-| `alert.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `alert.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
+| `alert.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
+| `alert.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `alert.max-width` | 680 px | `size.content.default` |
 | `alert.padding` | 16 px | `space.sm` |
 | `alert.radius` | 16 px | `radius.inner` |

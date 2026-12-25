@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "MemoryTile"
   - "hafıza oyunu eş kart"
+  - "memory game pairs flip concentration"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # MemoryTile
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Oyun](grup-oyun.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Oyun](grup-oyun.md) | React ve React Native | Çocuk | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/memory-tile--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk kelime ile çizimi hafızadan eşleştirecekse.
+- İki aynı kart aranacaksa.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/memory-tile--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk kelime ile çizimi hafızadan eşleştirecekse.
-- İki aynı kart aranacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bütün parçalar baştan görünüyorsa: [MatchPair](match-pair.md)
 - Tek kart dönüp anlamını gösterecekse: [FlashCard](flash-card.md)
 - Kelime yalnızca tanıtılıyorsa: [WordCard](word-card.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -450,9 +439,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `memory-tile.back.emblem` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
-| `memory-tile.back.fill` | açık `#b596e9`, koyu `#4a3175` | `tone.welcome.surface` |
-| `memory-tile.back.pressed` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
+| `memory-tile.back.emblem` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
+| `memory-tile.back.fill` | açık `#b596e9`, koyu `#4a3175` | `tone.welcome.surface` |
+| `memory-tile.back.pressed` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
 | `memory-tile.height.md` | 128 px | `ref.size.128` |
 | `memory-tile.height.lg` | 192 px | `ref.size.192` |
 | `memory-tile.max-width.md` | 200 px | `ref.size.200` |
@@ -461,10 +450,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `memory-tile.padding.lg` | 16 px | `space.sm` |
 | `memory-tile.radius.md` | 16 px | `radius.inner` |
 | `memory-tile.radius.lg` | 24 px | `radius.card` |
-| `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
-| `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
+| `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `word-face.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |
-| `word-face.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `word-face.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 
 </details>
 

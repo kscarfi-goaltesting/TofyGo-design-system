@@ -50,9 +50,10 @@
   transform-origin: 0 0;
 }
 
-/* Hikâyede yan yana duran örneklerden yalnızca ölçülen görünür. */
-.doc-measure__live:not([data-open]) {
-  visibility: hidden;
+/* Hikâyede yan yana duran örneklerden yalnızca ölçülen görünür. Kendini `visibility` ile açan parça (seçim işareti) öbür örnekte kalmaz. */
+.doc-measure__live:not([data-open]),
+.doc-measure__live:not([data-open]) :not([data-doc-measured], [data-doc-measured] *) {
+  visibility: hidden !important;
 }
 
 .doc-measure__live [data-doc-measured] {
@@ -100,7 +101,7 @@
   transition: opacity var(--ds-motion-state);
 }
 
-.doc-measure [data-quiet] {
+:is(.doc-measure__drawing g, .doc-measure__tag, .doc-measure__item)[data-quiet] {
   opacity: 0.25; /* token-dışı: yalnızca üzerinde durulan ölçü öne çıkar */
 }
 

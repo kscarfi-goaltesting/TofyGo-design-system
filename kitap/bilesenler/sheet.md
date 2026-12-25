@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "Sheet"
   - "alttan panel alt panel çekmece"
+  - "bottom sheet drawer modal"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Sheet
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/sheet--belge) |
+
+## Ne zaman kullanılır
+
+- Bulunulan ekrana bağlı bir liste ya da seçim gösterilecekse.
+- Telefonda başparmağın yetişeceği yerde birkaç seçenek sunulacaksa.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/sheet--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bulunulan ekrana bağlı bir liste ya da seçim gösterilecekse.
-- Telefonda başparmağın yetişeceği yerde birkaç seçenek sunulacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bir karar isteniyorsa: [Dialog](dialog.md)
 - Bir butona bağlı kısa bir açıklamaysa: [Popover](popover.md)
 - İçerik başlı başına bir sayfaysa yeni ekran aç: [ScreenTransition](screen-transition.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

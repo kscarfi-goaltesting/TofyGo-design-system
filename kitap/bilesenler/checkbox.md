@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "Checkbox"
   - "onay kutusu işaret kutusu"
+  - "check tick agree consent"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Checkbox
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 10 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/checkbox--belge) |
+
+## Ne zaman kullanılır
+
+- Kaydedince ya da gönderince uygulanan tek bir seçim için.
+- Bir koşulu ya da izni kişinin kendi dokunuşuyla almak için.
+- Bir listenin tamamını tek dokunuşla seçtirmek için.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/checkbox--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Kaydedince ya da gönderince uygulanan tek bir seçim için.
-- Bir koşulu ya da izni kişinin kendi dokunuşuyla almak için.
-- Bir listenin tamamını tek dokunuşla seçtirmek için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Dokunduğu anda uygulanıyorsa: [Switch](switch.md)
 - Birkaç kutu aynı soruya birlikte cevap veriyorsa: [CheckboxGroup](checkbox-group.md)
 - Seçeneklerden yalnızca biri seçilebiliyorsa: [RadioGroup](radio-group.md)
 - Bir sorunun şıkkıysa: [AnswerGroup](answer-group.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

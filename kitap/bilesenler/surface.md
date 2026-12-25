@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Surface"
   - "yüzey zemin renkli alan arka plan"
+  - "background hero section colored panel"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Surface
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/surface--belge) |
+
+## Ne zaman kullanılır
+
+- Karşılama, kutlama ve gün sonu gibi bir anı tam ekran anlatmak için.
+- Uzun bir ekranda en önemli tek parçayı öne çıkarmak için.
+- Bir şehrin ya da oyunun kendi rengini vermek için.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/surface--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Karşılama, kutlama ve gün sonu gibi bir anı tam ekran anlatmak için.
-- Uzun bir ekranda en önemli tek parçayı öne çıkarmak için.
-- Bir şehrin ya da oyunun kendi rengini vermek için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - İlgili bilgiler bir kutuda toplanacaksa: [Card](card.md)
 - Bir uyarı verilecekse: [Alert](alert.md)
 - Görev ya da şehir bittiyse: [Celebration](celebration.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -311,11 +300,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Surface okur: 4 bileşen token'ı</summary>
+<summary>Surface okur: 5 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `city-window.width.lg` | 480 px | `ref.size.480` |
+| `image.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `surface.padding.md` | 24 px | `space.md` |
 | `surface.padding.lg` | 32 px | `space.lg` |
 | `surface.radius` | 24 px | `radius.card` |

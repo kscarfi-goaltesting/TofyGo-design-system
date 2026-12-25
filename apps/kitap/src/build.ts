@@ -12,9 +12,10 @@ import { parseArgs } from 'node:util';
 import { build, transform } from 'esbuild';
 import { root } from '../../../scripts/lib/components.ts';
 import { emblemFile } from './amblem.ts';
+import { indexOf } from './dizin.ts';
 import { read } from './kitap.ts';
 import { missing, shell } from './kabuk.ts';
-import { fold, icon, missingPictures, render, setMarks, type Page } from './markdown.ts';
+import { icon, missingPictures, render, setMarks, type Page } from './markdown.ts';
 import { address, groupPath, groups } from './sayfalar.ts';
 import { marks, valueOf } from './sema.ts';
 import { prune } from './token.ts';
@@ -81,8 +82,8 @@ for (const [index, { page, up, html: body, headings }] of rendered.entries()) {
 const lost: Page = missing();
 publish('404.html', shell({ page: lost, up: options.taban, body: `<p>Menüden bir bölüm seçin ya da arayın.</p><p><a class="git" data-ton="brand" href="${options.taban}"><span><strong>Kapağa dönün</strong><span>Bütün bölümler orada.</span></span>${icon('arrow-right')}</a></p><p class="kayip"><img src="${options.taban}gorsel/tofy/peek-in.svg" alt="Tofy kenardan merakla bakıyor." width="512" height="512" loading="lazy"></p>`, headings: [], pages, previous: undefined, next: undefined, css, js }));
 
-// Arama dizini: başlık, açıklama, bölümler. İlk aramada bir kez iner.
-const index = rendered.map(({ page, headings, questions }) => [page.title, page.slug, page.description, page.group, page.tone, [...headings, ...questions].map(({ id, text }) => [id, text]), page.keywords.map(fold).join(' ')]);
+// İlk aramada bir kez iner.
+const index = indexOf(rendered);
 write('varlik/arama.json', JSON.stringify(index));
 for (const file of ['llms.txt', 'llms-full.txt', 'AGENTS.md', 'DESIGN.md']) if (existsSync(root + file)) cpSync(root + file, out + file);
 // GitHub Pages alt çizgili ve noktalı dosyalara dokunmasın.

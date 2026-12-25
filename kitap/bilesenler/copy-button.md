@@ -5,6 +5,7 @@ tone: accent
 keywords:
   - "CopyButton"
   - "kopyala panoya kopyalama"
+  - "copy clipboard code link share"
   - "Eylem"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # CopyButton
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Eylem](grup-eylem.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Eylem](grup-eylem.md) | React ve React Native | Yetişkin | [Storybook'ta 9 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/copy-button--belge) |
+
+## Ne zaman kullanılır
+
+- Yetişkin bir kodu ya da bağlantıyı başka bir yere yapıştıracaksa.
+- Yazı elle yazılamayacak kadar uzun ya da karışıksa.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 9 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/copy-button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Yetişkin bir kodu ya da bağlantıyı başka bir yere yapıştıracaksa.
-- Yazı elle yazılamayacak kadar uzun ya da karışıksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bağlantı başka bir telefonda açılacaksa: [QRCode](qrcode.md)
 - Bağlantı buradan bir kişiye gönderilecekse: [Button](button.md)
 - Yazı değiştirilebiliyorsa: [TextField](text-field.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -421,12 +410,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `copy-button.message` | 120 px | `ref.size.120` |
-| `copy-button.selection.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `copy-button.selection.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
-| `copy-button.value.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `copy-button.selection.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `copy-button.selection.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `copy-button.value.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `copy-button.value.padding` | 8 px | `inner.sm` |
 | `copy-button.value.radius` | 8 px | `radius.mark` |
-| `copy-button.value.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `copy-button.value.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `copy-button.value.type` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `field.gap` | 8 px | `space.xs` |
 

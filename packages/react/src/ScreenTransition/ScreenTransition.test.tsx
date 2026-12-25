@@ -37,6 +37,31 @@ describe('ScreenTransition', () => {
     await expectNoAxeProblems(container);
   });
 
+  it('yeni ekran başından başlar: yukarıda kalan baş görünür olur, kendi kutusunun dışındaki sayfa oynamaz', async () => {
+    const inBox = (key: string) => (
+      <div style={{ blockSize: 3000, paddingBlockStart: 600 }}>
+        <div data-testid="scroller" style={{ blockSize: 300, overflow: 'auto' }}>
+          <div style={{ blockSize: 64 }} />
+          <ScreenTransition screenKey={key}>
+            <h1>Screen {key}</h1>
+            <div style={{ blockSize: 900 }} />
+          </ScreenTransition>
+        </div>
+      </div>
+    );
+    const { getByTestId, update } = await render(inBox('one'));
+    const scroller = getByTestId('scroller').element();
+    scroller.scrollTop = 500;
+    await update(inBox('two'));
+    await expect.poll(() => scroller.scrollTop).toBe(64);
+    expect(window.scrollY).toBe(0);
+    // Başı görünen ekran değişince hiçbir şey kaymaz.
+    scroller.scrollTop = 20;
+    await update(inBox('three'));
+    await expect.poll(() => scroller.querySelector('[data-leaving]')).toBeNull();
+    expect(scroller.scrollTop).toBe(20);
+  });
+
   it('dokunuş beklemez: hareketi bitirir', async () => {
     const onEnd = vi.fn();
     const { container, update } = await render(screen('one', { onEnd }));

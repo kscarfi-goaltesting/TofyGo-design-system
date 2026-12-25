@@ -5,6 +5,7 @@ tone: play
 keywords:
   - "Waveform"
   - "ses dalgası"
+  - "audio visualizer recording"
   - "Ses ve konuşma"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Waveform
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Ses ve konuşma](grup-ses-ve-konusma.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Ses ve konuşma](grup-ses-ve-konusma.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/waveform--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk konuşurken onu duyduğumuz görünecekse.
+- Bir ses çalarken ekranda da bir şey kıpırdayacaksa.
+- Kısa bir sesin neresinde olunduğu gösterilecekse: `progress`.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/waveform--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk konuşurken onu duyduğumuz görünecekse.
-- Bir ses çalarken ekranda da bir şey kıpırdayacaksa.
-- Kısa bir sesin neresinde olunduğu gösterilecekse: `progress`.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bir işin sürdüğü gösterilecekse: [Spinner](spinner.md)
 - Görevde ilerleme gösterilecekse: [LessonProgress](lesson-progress.md)
 - Çocuk sesin içinde ileri geri gidecekse: [AudioPlayer](audio-player.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -356,8 +345,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `waveform.bar.md` | 4 px | `ref.size.4` |
 | `waveform.bar.lg` | 8 px | `ref.size.8` |
 | `waveform.dip` | 0.35 |  |
-| `waveform.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
-| `waveform.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
+| `waveform.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `waveform.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `waveform.gap.md` | 4 px | `ref.size.4` |
 | `waveform.gap.lg` | 4 px | `ref.size.4` |
 | `waveform.height.md` | 32 px | `ref.size.32` |

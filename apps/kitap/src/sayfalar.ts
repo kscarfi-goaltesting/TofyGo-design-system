@@ -12,7 +12,7 @@ import { byScale, defaultText, sizeTable, sizeText } from '../../docs/src/doc/si
 import { enMessages, trMessages } from '../../../packages/core/src/messages/all.ts';
 import { platformCode } from '../../../packages/mcp-server/src/platform-code.ts';
 /* eslint-enable ds/no-deep-import */
-import { rootCode, turkishWords } from '../../../scripts/lib/ai-catalog.ts';
+import { catalog, rootCode, turkishWords } from '../../../scripts/lib/ai-catalog.ts';
 import { readApi, type ComponentApi, type PropApi, type TypeApi } from '../../../scripts/lib/api.ts';
 import { components, kebab, root, type Component } from '../../../scripts/lib/components.ts';
 import { site } from '../../../scripts/lib/site.ts';
@@ -64,9 +64,9 @@ export const readDoc = async (name: string): Promise<ComponentDoc> => ((await im
 // ─── Markdown parçaları ────────────────────────────────────────────
 
 const quoted = (value: string) => `"${value.replaceAll('"', '\\"')}"`;
-/** Ön bilgi. `tone` ve `uretildi` bizim alanlarımızdır; GitBook bilmediği alanı atlar. */
-export const front = ({ description, icon, tone, keywords }: { description: string; icon: string; tone: Tone; keywords?: string[] }, command = 'node scripts/kitap.ts') =>
-  `---\ndescription: ${quoted(description)}\nicon: ${icon}\ntone: ${tone}\n${keywords?.length ? `keywords:\n${keywords.map((word) => `  - ${quoted(word)}\n`).join('')}` : ''}uretildi: ${quoted(`Bu dosyayı ${command} yazar. Elle değiştirme.`)}\n---\n`;
+/** Ön bilgi. `tone`, `suzgec` ve `uretildi` bizim alanlarımızdır; GitBook bilmediği alanı atlar. `suzgec` verilen sayfada site bir süzgeç açar, alanın içinde bu örnek durur. */
+export const front = ({ description, icon, tone, keywords, suzgec }: { description: string; icon: string; tone: Tone; keywords?: string[]; suzgec?: string }, command = 'node scripts/kitap.ts') =>
+  `---\ndescription: ${quoted(description)}\nicon: ${icon}\ntone: ${tone}\n${keywords?.length ? `keywords:\n${keywords.map((word) => `  - ${quoted(word)}\n`).join('')}` : ''}${suzgec ? `suzgec: ${quoted(suzgec)}\n` : ''}uretildi: ${quoted(`Bu dosyayı ${command} yazar. Elle değiştirme.`)}\n---\n`;
 const cell = (text: string) => text.replaceAll('|', '\\|').replaceAll('\n', ' ');
 const table = (head: string[], rows: string[][]) => [`| ${head.join(' | ')} |`, `|${head.map(() => ' --- ').join('|')}|`, ...rows.map((row) => `| ${row.map(cell).join(' | ')} |`)].join('\n');
 const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
@@ -91,12 +91,16 @@ export const cards = (from: string, items: { title: string; text: string; to: st
     })
     .join('')}</tbody></table>`;
 };
+/** Storybook'taki belge sayfası; `to` verilince sayfanın o bölümünde ya da o satırında açılır. */
+const storybook = (page: string, to?: string) => `${address}storybook/?path=/docs/${page}${to === undefined ? '' : `#${to}`}`;
+/** Eşi olan sayfanın ilk satırı Storybook'taki eşine götürür. Site o satırı kapağa taşır. */
+const tokensThere = `Storybook'ta [token gezgini](${storybook('temel-tokenlar--belge', 'gezgin')}) değerin yolunu, [harita](${storybook('temel-harita--belge')}) onu okuyan parçaları gösterir.`;
 const frame = (kind: 'storybook' | 'native', story: string) => `${address}${kind}/iframe.html?id=${story}&viewMode=story&example=1`;
-/** Canlı örnek: iki platform iki sekmede. Site bunu kapak görseliyle, tembel yüklenen tek çerçeveye çevirir. */
-const live = (story: string, { web, native }: { web: boolean; native: boolean }) =>
+/** Canlı örnek: iki platform iki sekmede. Site bunu kapak görseliyle, tembel yüklenen tek çerçeveye çevirir. `device=phone` verilen ekranı telefon genişliğinde tutar. */
+const live = (story: string, { web, native, phone }: { web: boolean; native: boolean; phone?: boolean }) =>
   [
     '{% tabs %}',
-    ...(web ? ['{% tab title="React" %}', `{% embed url="${frame('storybook', story)}" %}`, '{% endtab %}'] : []),
+    ...(web ? ['{% tab title="React" %}', `{% embed url="${frame('storybook', story)}${phone ? '&device=phone' : ''}" %}`, '{% endtab %}'] : []),
     ...(native ? ['{% tab title="React Native" %}', `{% embed url="${frame('native', story)}" %}`, '{% endtab %}'] : []),
     '{% endtabs %}',
   ].join('\n\n');
@@ -118,7 +122,8 @@ export const tokenText = ({ value, type }: TokenRow): string => {
   if (typeof value === 'string') return mark(value);
   const shown = Object.entries(value).filter(([mode]) => modes[mode]);
   if (new Set(shown.map(([, text]) => text)).size === 1) return mark(shown[0]![1]);
-  return shown.map(([mode, text]) => `${modes[mode]} ${mark(text)}`).join(', ');
+  // Bölünmez boşluk: modun adı ile değeri aynı satırda kalır.
+  return shown.map(([mode, text]) => `${modes[mode]}\u00a0${mark(text)}`).join(', ');
 };
 
 const propRow = ({ name, type, required, default: fallback, text, adult, only }: PropApi) => {
@@ -171,15 +176,19 @@ function componentPage(component: Component, doc: ComponentDoc, api: ComponentAp
   const read = api.vars.map((css) => tokens.find((token) => token.css === css)).filter((token): token is TokenRow => token?.layer === 'semantic');
   const stories = storiesIn(storyFile(name));
   return page(
-    front({ description: doc.summary, icon: groups.find((group) => group.name === component.group)!.icon, tone: toneOf(component), keywords: [name, turkishWords[name]!, component.group, ...audience.map((kind) => audiences[kind])] }) + `\n# ${name}`,
-    table(['Grup', 'Platform', 'Kitle'], [[`[${component.group}](${relative(path, groupPath(component.group))})`, platformText(component), audience.map((kind) => audiences[kind]).join(' ve ')]]),
+    front({ description: doc.summary, icon: groups.find((group) => group.name === component.group)!.icon, tone: toneOf(component), keywords: [name, turkishWords[name]!, catalog[name]![1], component.group, ...audience.map((kind) => audiences[kind])] }) + `\n# ${name}`,
+    table(['Grup', 'Platform', 'Kitle', 'Deneyin'], [[`[${component.group}](${relative(path, groupPath(component.group))})`, platformText(component), audience.map((kind) => audiences[kind]).join(' ve '), `[Storybook'ta ${stories.length} hâl](${storybook(`${id}--belge`)})`]]),
+
+    // İlk ekranda ikisi birden görünür: ne zaman kullanıldığı ve örneği. Bu yüzden başka bir bölüm araya girmez.
+    '## Ne zaman kullanılır',
+    list(doc.when),
 
     '## Canlı örnek',
     live(`${id}--${stories[0]}`, component),
-    `[Storybook'ta ${stories.length} hâlini açın](${address}storybook/?path=/docs/${id}--belge)${native && web ? '. React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.' : native ? '. Önizleme tarayıcıdadır, cihazdaki görünüm değildir.' : ''}`,
+    native && (web ? 'React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.' : 'Önizleme tarayıcıdadır, cihazdaki görünüm değildir.'),
 
-    '## Ne zaman kullanılır',
-    `{% columns %}\n{% column width="50%" %}\n\n### Kullanın\n\n${list(doc.when)}\n\n{% endcolumn %}\n\n{% column width="50%" %}\n\n### Başkasını seçin\n\n${list(doc.whenNot.map(({ text, use }) => (use ? `${text}: ${use === 'AppProvider' ? '`AppProvider`' : link(path, use)}` : text)))}\n\n{% endcolumn %}\n{% endcolumns %}`,
+    '## Başkasını seçin',
+    list(doc.whenNot.map(({ text, use }) => (use ? `${text}: ${use === 'AppProvider' ? '`AppProvider`' : link(path, use)}` : text))),
 
     '## Doğru ve yanlış',
     ...doc.rules.map(
@@ -271,6 +280,8 @@ interface Screen {
   file: string;
   /** Ekranın ne olduğu: kodun üstündeki açıklama. */
   text: string;
+  /** Belgesinde `device: 'phone'` yazan ekran kitapta da telefon genişliğinde durur. */
+  phone: boolean;
   stories: { id: string; name: string; text: string }[];
 }
 const screenLook: Record<string, { tone: Tone; icon: string; rules: string[] }> = {
@@ -297,7 +308,8 @@ export function screens(): Screen[] {
     if (!id || !title || !screenLook[id]) return [];
     const stories = [...source.matchAll(/(?:\/\*\* ([^\n]*?) \*\/\n)?export const (\w+)/g)].map(([, text, story]) => ({ id: `ekranlar-${id}--${kebab(story!)}`, name: story!, text: text ?? '' }));
     const text = new RegExp(`/\\*\\* ([^\\n]*?) \\*/\\nexport function ${name}\\b`).exec(readFileSync(file, 'utf8'))?.[1] ?? '';
-    return [{ id, title, story: stories[0]!.id, file, text, stories }];
+    const phone = readFileSync(`${base}${name}/${name}.doc.ts`, 'utf8').includes("device: 'phone'");
+    return [{ id, title, story: stories[0]!.id, file, text, phone, stories }];
   });
   const order = Object.keys(screenLook);
   return found.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
@@ -308,9 +320,10 @@ function screenPage(screen: Screen): string {
   const code = readFileSync(screen.file, 'utf8');
   const used = [...new Set([...code.matchAll(/import (?:type )?\{([^}]*)\} from '@ds\/ui'/g)].flatMap(([, names]) => names!.split(',').map((name) => name.trim())))].filter((name) => byName.has(name));
   const look = screenLook[screen.id]!;
-  const platforms = { web: true, native: true };
+  const platforms = { web: true, native: true, phone: screen.phone };
   return page(
     front({ description: screen.text, icon: look.icon, tone: look.tone, keywords: [screen.title, 'örnek ekran'] }) + `\n# ${screen.title}`,
+    `[Bu ekranı Storybook'ta](${storybook(`ekranlar-${screen.id}--belge`)}) telefon, tablet ve masaüstü boyunda deneyin.`,
     '## Canlı ekran',
     ...(screen.stories.length > 1 ? screen.stories.flatMap((story) => [`### ${storyNames[story.name] ?? story.name}`, story.text, live(story.id, platforms)]) : [live(screen.story, platforms)]),
     'React Native sekmesi tarayıcıdaki önizlemedir. Ekrandaki veri örnektir.',
@@ -345,6 +358,7 @@ function recipePage({ id, title, text, when, alt }: (typeof recipes)[number]): s
   const used = names.map((name) => tokens.find((token) => token.css === `--ds-${name}`)).filter((token): token is TokenRow => Boolean(token));
   return page(
     front({ description: text, icon: 'wand-magic-sparkles', tone: 'welcome', keywords: ['hareket', 'animasyon', title] }) + `\n# ${title}`,
+    `[Hareketi Storybook'ta deneyin](${storybook('temel-hareket--belge', 'tarif')})`,
     `<figure><img src="../.gitbook/assets/sema/hareket/${id}.svg" alt="${alt}"></figure>`,
     `**Yeri:** ${when}`,
     used.length > 0 && `## Token'lar\n\nSüre ve eğri elle yazılmaz. İki platform da aynı adı okur.\n\n${table(['Token', 'Değer', 'Ne için'], used.map((token) => [`\`${token.id}\``, tokenText(token), token.description ?? '']))}`,
@@ -355,24 +369,32 @@ function recipePage({ id, title, text, when, alt }: (typeof recipes)[number]): s
       { tab: 'React Native', files: [{ title: `${id}.tsx`, lang: 'tsx', code: native }] },
     ]),
     id !== 'azaltilmis' && '{% hint style="info" %}\nCihazda hareket azaltma açıksa bu hareket kendiliğinden kısalır. Ayrıca kod yazmanız gerekmez.\n{% endhint %}',
-    `[Hareketi Storybook'ta deneyin](${address}storybook/?path=/docs/temel-hareket--belge)`,
   );
 }
 
 // ─── Listeler ──────────────────────────────────────────────────────
 
+/** Token aileleri, okunduğu sırayla. Kod yazan `fill` diye, tasarlayan "Dolgu" diye arar. */
+const tokenFamilies: Record<string, Record<string, string>> = {
+  Renk: { text: 'Yazı rengi', fill: 'Dolgu', surface: 'Yüzey', border: 'Kenar rengi', icon: 'İkon rengi', tone: 'Marka tonu', chart: 'Grafik', day: 'Günün saati', person: 'Kişi rengi', game: 'Oyun kartı', logo: 'Logo rengi', scrim: 'Örtü' },
+  Yazı: { type: 'Yazı stili', measure: 'Satır uzunluğu' },
+  'Boşluk ve boyut': { space: 'Boşluk', inner: 'İç boşluk', size: 'Boy', 'default-size': 'Varsayılan boy', radius: 'Köşe', pill: 'Hap payı', 'line-width': 'Çizgi kalınlığı', layer: 'Katman sırası', breakpoint: 'Kırılım' },
+  Hareket: { motion: 'Hareket', ease: 'Eğri', budget: 'Süre bütçesi', beat: 'Vuruş anı', delay: 'Bekleme', offset: 'Kayma', scale: 'Ölçek', tilt: 'Eğim', opacity: 'Opaklık' },
+};
 function tokenList(): string {
   const semantic = tokens.filter((token) => token.layer === 'semantic');
-  const families = [...new Set(semantic.map((token) => token.id.split('.')[0]!))];
-  const names: Record<string, string> = { text: 'Yazı rengi', fill: 'Dolgu', surface: 'Yüzey', border: 'Kenar rengi', icon: 'İkon rengi', tone: 'Marka tonu', type: 'Yazı stili', space: 'Boşluk', size: 'Boy', radius: 'Köşe', motion: 'Hareket', ease: 'Eğri', budget: 'Süre bütçesi', delay: 'Bekleme', layer: 'Katman sırası', breakpoint: 'Kırılım', offset: 'Kayma', scale: 'Ölçek', tilt: 'Eğim', opacity: 'Opaklık', 'line-width': 'Çizgi kalınlığı' };
-  const order = Object.keys(names);
-  const rank = (name: string) => (order.includes(name) ? order.indexOf(name) : order.length);
+  const familyOf = ({ id }: TokenRow) => id.split('.')[0]!;
+  const named = new Set(Object.values(tokenFamilies).flatMap(Object.keys));
+  for (const token of semantic) if (!named.has(familyOf(token))) throw new Error(`"${familyOf(token)}" token ailesinin Türkçe adı yok: apps/kitap/src/sayfalar.ts, tokenFamilies`);
   return page(
-    front({ description: `Kodda ve tasarımda kullanılan ${semantic.length} anlamsal değer, adı ve karşılığıyla.`, icon: 'list', tone: 'calm', keywords: ['token listesi', 'css değişkeni'] }) + '\n# Token listesi',
+    front({ description: `Kodda ve tasarımda kullanılan ${semantic.length} anlamsal değer, adı ve karşılığıyla.`, icon: 'list', tone: 'calm', keywords: ['token listesi', 'css değişkeni'], suzgec: 'fill.primary, #8350da, köşe' }) + '\n# Token listesi',
+    tokensThere,
     'Web’de adın başına `--ds-` gelir, nokta tire olur: `space.md` için `--ds-space-md`. React Native’de `useTokens()` aynı adı verir: `t.space.md`.',
-    ...families
-      .sort((a, b) => rank(a) - rank(b))
-      .flatMap((family) => [`## ${names[family] ?? family}`, table(['Token', 'Değer', 'Ne için'], byScale(semantic.filter((token) => token.id.split('.')[0] === family)).map((token) => [`\`${token.id}\``, tokenText(token), token.description ?? '']))]),
+    // Aile kapalı gelir: sayfa bütün listesiyle bir ekranda gezilir, aranan aile dokununca açılır. Betik gerekmez.
+    ...Object.entries(tokenFamilies).flatMap(([kind, families]) => [
+      `## ${kind}`,
+      ...Object.entries(families).map(([family, name]) => `<details>\n\n<summary>${name} (${family})</summary>\n\n${table(['Token', 'Değer', 'Ne için'], byScale(semantic.filter((token) => familyOf(token) === family)).map((token) => [`\`${token.id}\``, tokenText(token), token.description ?? '']))}\n\n</details>`),
+    ]),
     '## Bileşen token’ları',
     `${tokens.filter((token) => token.layer === 'component').length} bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.`,
   );
@@ -380,6 +402,7 @@ function tokenList(): string {
 function iconList(): string {
   return page(
     front({ description: `Pakette bulunan ${iconMeta.length} ikon, kategorilere göre.`, icon: 'icons', tone: 'success', keywords: ['ikon listesi'] }) + '\n# İkon listesi',
+    `[İkonu Storybook'ta adıyla bulun](${storybook('temel-ikonlar--belge', 'bul')})`,
     'Altındaki ad dosyanın adıdır. Koddaki adı büyük harfle başlar ve `Icon` ile biter: `listen` için `ListenIcon`.',
     ...iconCategories.flatMap(({ id, label }) => {
       const members = iconMeta.filter((meta) => meta.category === id);
@@ -398,6 +421,7 @@ function motionList(): string {
   const row = ({ name, duration, loop, use, avoid }: (typeof bears)[number]) => [`\`${name}\``, `${duration} ms${loop ? ', döner' : ''}`, use, avoid];
   return page(
     front({ description: `Tofy’nin ${bears.length} hareketi. Her birinin tek bir yeri vardır.`, icon: 'person-walking', tone: 'page', keywords: ['Tofy', 'Lottie', 'hareket'] }) + '\n# Tofy’nin hareketleri',
+    `[Hareketleri Storybook'ta oynatın](${storybook('temel-character--belge', 'hareketler')})`,
     cards(path, bears.map(({ name, alt, use }) => ({ title: name, text: `${alt.tr} ${use}`, to: 'bilesenler/character-stage.md', cover: `tofy/${name}.svg` }))),
     '## Yeri ve durmadığı yer',
     table(['Hareket', 'Süre', 'Yeri', 'Durmadığı yer'], bears.map(row)),
@@ -413,10 +437,10 @@ function soundList(): string {
   const kinds = [['wood', 'Tahta', 'Sonuç. Tok ve kısa: bir şey tamamlandı.'], ['paper', 'Kâğıt', 'Hareket. Sayfa, kart, adım.'], ['ink', 'Mürekkep', 'Kazanım. Damla ve seçim.'], ['voice', 'Islık', 'Tofy. Kelime söylemez, sesini duyurur.']] as const;
   return page(
     front({ description: `${sounds.length} ses, ne zaman çaldığı ve ne kadar sürdüğü.`, icon: 'music', tone: 'notice', keywords: ['efekt', 'ses listesi'] }) + '\n# Ses listesi',
+    `[Sesleri Storybook'ta dinleyin](${storybook('temel-ses--belge', 'studyo')})`,
     '<figure><img src="../.gitbook/assets/sema/ses/aileler.svg" alt="Dört ses ailesi: tahta, kâğıt, mürekkep, ıslık"></figure>',
     'Çizgideki her nokta bir sestir; sağa gittikçe ses yükselir.',
     ...kinds.flatMap(([kind, name, text]) => [`## ${name}`, text, table(['Ne zaman', 'Kodda', 'Duyulan süre', 'Düzey'], sounds.filter((sound) => sound.kind === kind).map((sound) => [sound.when, `\`${sound.name}\``, `${sound.audible} ms`, `${String(sound.level).replace('.', ',')} LUFS`]))]),
-    `[Sesleri Storybook'ta dinleyin](${address}storybook/?path=/docs/temel-ses--belge)`,
   );
 }
 /** VoiceOver ve TalkBack'in elle denetim listesi. Satırlar Storybook sayfasıyla aynı dosyadan gelir. */
@@ -424,6 +448,7 @@ function screenReader(): string {
   const path = 'temeller/ekran-okuyucu.md';
   return page(
     front({ description: 'VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur.', icon: 'ear-listen', tone: 'success', keywords: ['voiceover', 'talkback', 'elle denetim'] }) + '\n# Ekran okuyucu denetimi',
+    `[Listeyi Storybook'ta açın](${storybook('temel-ekran-okuyucu--belge')})`,
     'Gerçek telefonda, gözünüz kapalı deneyin. Dili bir kez İngilizce, bir kez Türkçe yapın. Denenmeyen satır “Denenmedi” kalır.',
     '## Hareketler',
     table(['Listedeki adı', 'VoiceOver', 'TalkBack', 'Ne yapar'], gestures.map(({ name, ios, android, does }) => [name, ios, android, does])),
@@ -431,7 +456,7 @@ function screenReader(): string {
       `## ${title}`,
       start,
       table(['Hareket', 'Beklenen okuma, EN', 'Beklenen okuma, TR', 'iOS', 'Android'], steps.map(({ does, hears, ios, android }) => [does, hears(enMessages, sayEnglish), hears(trMessages, sayTurkish), resultText(ios), resultText(android)])),
-      byName.has(title) ? link(path, title) : `[Soru ekranını açın](${address}storybook/?path=/docs/${id})`,
+      byName.has(title) ? link(path, title) : `[Soru ekranını açın](${storybook(id)})`,
     ]),
   );
 }
@@ -442,6 +467,7 @@ function performance(): string {
   const path = 'temeller/performans.md';
   return page(
     front({ description: 'Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.', icon: 'gauge-high', tone: 'success', keywords: ['boyut', 'yükleme', 'hız'] }) + '\n# Performans',
+    `[Her bileşenin ağırlığını Storybook'ta görün](${storybook('temel-performans--belge', 'bilesenler')})`,
     '## Bütçe',
     `Çocuğun soru ekranı bütün koduyla ${kb(weights.totals.question!.kb)}. Her sayının bir sınırı var, aşılırsa yayın durur.`,
     `<figure><img src="../.gitbook/assets/sema/performans/butce.svg" alt="${drawings['performans/butce']!.alt}"></figure>`,

@@ -15,12 +15,13 @@
   border: 0;
 }
 
-/* Ölçülen kopya yer kaplamaz ve görünmez. */
+/* Ölçülen kopya yer kaplamaz ve görünmez. Kendini `visibility` ile açan parça (seçim işareti, Tofy) opaklıkla da kapanır. */
 .doc-glance__probe {
   position: absolute;
   inset-block-start: 0;
   inline-size: var(--doc-w-3xl);
   visibility: hidden;
+  opacity: 0;
   pointer-events: none;
 }
 
@@ -57,8 +58,10 @@
   border-block-start: var(--ds-line-width-divider) solid var(--ds-border-divider);
 }
 
+/* Kurallar yalnızca bu tablonun kendi satırlarınadır: hücredeki bileşenin de tablosu olabilir (Table, Calendar). */
 .doc-glance__table,
-.doc-glance__table :is(thead, tbody, tr) {
+.doc-glance__table > :is(thead, tbody),
+.doc-glance__table > :where(thead, tbody) > tr {
   display: grid;
   grid-column: 1 / -1;
   gap: var(--ds-space-sm);
@@ -75,7 +78,8 @@
     gap: var(--ds-space-sm) var(--ds-space-xs);
   }
 
-  .doc-glance__table :is(thead, tbody, tr) {
+  .doc-glance__table > :is(thead, tbody),
+  .doc-glance__table > :where(thead, tbody) > tr {
     gap: var(--ds-space-xs);
   }
 }
@@ -84,12 +88,13 @@
   grid-template-columns: var(--_name) repeat(var(--_across), minmax(0, 1fr));
 }
 
-.doc-glance__table :is(thead, tbody, tr) {
+.doc-glance__table > :is(thead, tbody),
+.doc-glance__table > :where(thead, tbody) > tr {
   grid-template-columns: subgrid;
   align-items: center;
 }
 
-.doc-glance__table :is(th, td) {
+.doc-glance__table > :where(thead, tbody) > :where(tr) > :is(th, td) {
   min-inline-size: 0;
   padding: 0;
   font-weight: 400;
@@ -118,15 +123,15 @@
   display: none;
 }
 
-.doc-glance__table th[scope='row'] {
+.doc-glance__table > :where(tbody) > :where(tr) > th[scope='row'] {
   font: var(--ds-type-helper-strong);
 }
 
-.doc-glance__table th[scope='row'] > code {
+.doc-glance__table > :where(tbody) > :where(tr) > th[scope='row'] > code {
   font-size: inherit;
 }
 
-.doc-glance__table th[scope='row'] > span {
+.doc-glance__table > :where(tbody) > :where(tr) > th[scope='row'] > span {
   display: block;
   color: var(--ds-text-soft);
   font: var(--ds-type-helper);
@@ -161,21 +166,18 @@
   min-block-size: 0;
 }
 
-/* Odak halkası ve büyüyen hâl kesilmesin diye yalnızca çok parçalı bileşenin penceresi kırpar. */
+/* Çok parçalı bileşenin penceresi. Bileşen bütün eniyle durur, yalnızca boyu kesilir. İç pay odak halkasınındır. */
 .doc-state[data-close] {
-  align-items: safe center;
   max-block-size: var(--doc-w-lg);
   overflow: hidden;
+  inline-size: min(100%, var(--_own));
+  margin-inline: auto;
   border: var(--ds-line-width-divider) solid var(--ds-border-divider);
   border-radius: var(--ds-radius-inner);
 }
 
 .doc-state[data-close] .doc-live {
-  inline-size: var(--doc-w-3xl);
-}
-
-.doc-state[data-close='wide'] .doc-live {
-  inline-size: var(--doc-w-4xl);
+  padding: var(--ds-space-xs);
 }
 
 /* Boylar. Dar yerde iki sütun: örnekler, altlarında ölçüler. */
@@ -207,24 +209,24 @@
   border-block-start: var(--ds-line-width-divider) solid var(--ds-border-divider);
 }
 
-.doc-glance__sizes:not([data-flat]) > tbody th {
+.doc-glance__sizes:not([data-flat]) > tbody > tr > th {
   display: flex;
   grid-column: 1 / -1;
   gap: var(--ds-space-xs);
   align-items: baseline;
 }
 
-.doc-glance__sizes:not([data-flat]) > tbody td:not(.doc-glance__measure) {
+.doc-glance__sizes:not([data-flat]) > tbody > tr > td:not(.doc-glance__measure) {
   grid-column: span calc(var(--_columns) / var(--_across));
 }
 
 /* Küçük örnek adının yanında durur, satır kısalır. */
-.doc-glance__sizes[data-beside]:not([data-flat]) > tbody th {
+.doc-glance__sizes[data-beside]:not([data-flat]) > tbody > tr > th {
   display: block;
   grid-area: 1 / 1;
 }
 
-.doc-glance__sizes[data-beside]:not([data-flat]) > tbody td:not(.doc-glance__measure) {
+.doc-glance__sizes[data-beside]:not([data-flat]) > tbody > tr > td:not(.doc-glance__measure) {
   grid-area: 1 / 1 / auto / -1;
   padding-inline-start: 6rem; /* token-dışı: ad sütunu, `glance.tsx` ile aynı */
 }
@@ -241,7 +243,7 @@
 }
 
 .doc-glance__sizes[data-flat] {
-  grid-template-columns: 6rem repeat(var(--_across), minmax(var(--_cell), 1fr)) repeat(var(--_measures), minmax(5.5rem, 1fr)); /* token-dışı: ad ve ölçü sütunu, `glance.tsx` ile aynı */
+  grid-template-columns: 6rem repeat(var(--_across), minmax(var(--_cell), 1fr)) var(--_measures); /* token-dışı: ad sütunu, `glance.tsx` ile aynı */
 }
 
 .doc-glance__sizes[data-flat] .doc-glance__head {

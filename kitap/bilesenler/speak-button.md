@@ -5,6 +5,7 @@ tone: play
 keywords:
   - "SpeakButton"
   - "konuş mikrofon söyle"
+  - "microphone record voice speaking pronunciation"
   - "Ses ve konuşma"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SpeakButton
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Ses ve konuşma](grup-ses-ve-konusma.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Ses ve konuşma](grup-ses-ve-konusma.md) | React ve React Native | Çocuk | [Storybook'ta 10 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/speak-button--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk bir kelimeyi ya da cümleyi sesli söyleyecekse.
+- Speaking görevinde cevap sesle veriliyorsa.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/speak-button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk bir kelimeyi ya da cümleyi sesli söyleyecekse.
-- Speaking görevinde cevap sesle veriliyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Çocuk yalnızca dinleyecekse: [AudioButton](audio-button.md)
 - Cevap seçerek verilebiliyorsa: [AnswerGroup](answer-group.md)
 - Dinlenen ses yalnızca gösterilecekse: [Waveform](waveform.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -441,27 +430,27 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `speak-button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `speak-button.disabled.icon` | açık `#5f5180`, koyu `#b596e9` | `icon.disabled` |
-| `speak-button.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `speak-button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `speak-button.disabled.icon` | açık `#5f5180`, koyu `#b596e9` | `icon.disabled` |
+| `speak-button.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `speak-button.gap` | 16 px | `space.sm` |
 | `speak-button.hint` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
-| `speak-button.icon` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `speak-button.icon` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `speak-button.label` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.xl` |
 | `speak-button.note` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
-| `speak-button.off.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
-| `speak-button.off.icon` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
-| `speak-button.off.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `speak-button.off.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
+| `speak-button.off.icon` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `speak-button.off.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `speak-button.part.above` | 12 px | `inner.md` |
-| `speak-button.part.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `speak-button.part.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `speak-button.part.gap` | 4 px | `inner.xs` |
 | `speak-button.part.height` | 40 px | `size.control.sm` |
 | `speak-button.part.padding` | 8 px | `inner.sm` |
 | `speak-button.part.radius` | 12 px | `radius.control.xs` |
-| `speak-button.part.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `speak-button.part.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `speak-button.part.type` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
-| `speak-button.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
-| `speak-button.ring` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `speak-button.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
+| `speak-button.ring` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `speak-button.ring-full` | 1.4 |  |
 | `speak-button.ring-rest` | 1.12 |  |
 | `speak-button.size.lg` | 96 px | `ref.size.96` |
@@ -471,7 +460,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected` `motion.check` `motion.fade` `motion.place` `motion.state` `radius.full` `text.default` `text.soft`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected` `motion.check` `motion.close` `motion.fade` `motion.place` `motion.state` `radius.full` `text.default` `text.soft`
 
 ## Yakın bileşenler
 

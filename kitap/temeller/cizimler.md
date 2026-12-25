@@ -10,6 +10,8 @@ keywords:
 
 # Çizimler
 
+[Bütün çizimleri Storybook'ta görün](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-cizimler--belge)
+
 ## Sahneler
 
 Her şehrin bir sahnesi, bir damgası ve patiden görünen bir kesiti var.

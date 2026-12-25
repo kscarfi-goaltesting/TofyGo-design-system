@@ -5,6 +5,7 @@ tone: page
 keywords:
   - "CharacterStage"
   - "ayı karakter sahne"
+  - "mascot bear character animation lottie"
   - "Tofy"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # CharacterStage
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Tofy](grup-tofy.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Tofy](grup-tofy.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/character-stage--belge) |
+
+## Ne zaman kullanılır
+
+- Karşılamada, boş ekranda, ipucunda ve gün sonunda.
+- Cevapta ve kutlamada: FeedbackBar ile Celebration onu kendisi getirir.
+- Tam ekran anda bir pozla: elinde valiz ya da harita.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/character-stage--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Karşılamada, boş ekranda, ipucunda ve gün sonunda.
-- Cevapta ve kutlamada: FeedbackBar ile Celebration onu kendisi getirir.
-- Tam ekran anda bir pozla: elinde valiz ya da harita.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bir şey bekleniyorsa: [Spinner](spinner.md)
 - Bağlantı koptuysa: haritalı Tofy onun içindedir: [OfflineState](offline-state.md)
 - Bir hata ya da silme uyarısı varsa: [Alert](alert.md)
 - Tofy bir cümle söyleyecekse, yanına: [SpeechBubble](speech-bubble.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

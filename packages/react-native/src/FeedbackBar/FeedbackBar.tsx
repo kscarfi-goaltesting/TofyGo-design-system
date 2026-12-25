@@ -17,7 +17,7 @@ import { useInterrupt } from '../internal/interrupt.tsx';
 import { BesideLine } from '../internal/line-box.tsx';
 import { animate, fade, fadeOut, slideDown, slideUp } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { BarWidthContext } from '../internal/screen.ts';
+import { BarContext } from '../internal/screen.ts';
 import { textScale } from '../internal/text-scale.ts';
 
 export interface FeedbackBarProps extends CoreFeedbackBarProps, NativeProps {}
@@ -43,7 +43,7 @@ export function FeedbackBar({ keepSpace = false, testID, style, ref, ...content 
   const insets = use(SafeAreaInsetsContext);
   const { padding } = t.feedbackBar;
   // Karakterin başına yer: ekranın altındaki yuvada SafeAreaScreen bırakır, başka yerde çubuğun kendisi. Son şık başın arkasında kalmaz.
-  const above = use(BarWidthContext) === null ? t.space.md : 0;
+  const above = use(BarContext)?.width === undefined ? t.space.md : 0;
   // Kapalıyken de yerini tutar: tek satırlık çubuğun boyu kadar.
   const space = keepSpace && { minHeight: above + padding + room + Math.max(padding, insets?.bottom ?? 0) + t.lineWidth.divider };
   if (!isMounted) return space ? <View style={[styles.space, space]} /> : null;
@@ -70,7 +70,8 @@ const Panel = memo(
     const short = window.height <= t.breakpoint.sm && window.width >= t.breakpoint.sm;
     const wide = useAtLeast('md') || short;
     const insets = use(SafeAreaInsetsContext);
-    const most = use(BarWidthContext) ?? t.size.content.default;
+    const place = use(BarContext);
+    const most = place?.width ?? t.size.content.default;
     const action = useRef<HostInstance>(null);
     const [settled, setSettled] = useState(false);
 
@@ -113,8 +114,8 @@ const Panel = memo(
           {
             paddingTop: padding,
             paddingBottom: Math.max(padding, insets?.bottom ?? 0),
-            paddingLeft: Math.max(token.padding, insets?.left ?? 0),
-            paddingRight: Math.max(token.padding, insets?.right ?? 0),
+            paddingLeft: Math.max(place?.side ?? token.padding, insets?.left ?? 0),
+            paddingRight: Math.max(place?.side ?? token.padding, insets?.right ?? 0),
             borderTopWidth: t.lineWidth.divider,
             borderTopColor: token.border,
             borderTopLeftRadius: token.radius,

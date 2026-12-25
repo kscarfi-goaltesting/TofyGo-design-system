@@ -20,7 +20,7 @@ export interface FileUploadProps extends CoreFileUploadProps, WebProps<HTMLInput
 const picked = (files: FileList | null) => Array.from(files ?? [], (file) => ({ name: file.name, bytes: file.size, mimeType: file.type, file }));
 
 const icons: Record<string, IconData> = { csv: FileTableIcon, xls: FileTableIcon, xlsx: FileTableIcon, pdf: FileTextIcon, doc: FileTextIcon, docx: FileTextIcon, txt: FileTextIcon };
-const rows = moving('.ds-file-upload__row');
+const rows = moving('.ds-file-upload__row', { opens: true });
 const iconOf = (name: string) => icons[name.split('.').pop()?.toLowerCase() ?? ''] ?? FileIcon;
 
 export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onRemove, onRetry, openPicker: _native, size = 'md', disabled: off, readOnly, testID, className, id, ref, ...shell }: FileUploadProps) {

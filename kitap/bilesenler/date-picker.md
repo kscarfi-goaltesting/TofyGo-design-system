@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "DatePicker"
   - "tarih seçici tarih alanı takvim"
+  - "date field birthday calendar input"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # DatePicker
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/date-picker--belge) |
+
+## Ne zaman kullanılır
+
+- Formda tek bir gün sorulur: rapor günü, ilk ders.
+- Kişi tarihi ezbere bilebilir ya da takvime bakmak isteyebilir.
+- Seçilebilecek günlerin bir sınırı vardır.
 
 ## Canlı örnek
 
@@ -34,33 +41,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/date-picker--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Formda tek bir gün sorulur: rapor günü, ilk ders.
-- Kişi tarihi ezbere bilebilir ya da takvime bakmak isteyebilir.
-- Seçilebilecek günlerin bir sınırı vardır.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Takvim hep açık duracaksa: [Calendar](calendar.md)
 - İki gün arasındaki aralık sorulacaksa: [DateRangePicker](date-range-picker.md)
 - Günün saati sorulacaksa: [TimePicker](time-picker.md)
 - "Bu hafta" ve "geçen hafta" gibi hazır seçenekler yetiyorsa: [SegmentedControl](segmented-control.md)
 - Çocuğun gezdiği günler gösterilecekse: [VisitedDays](visited-days.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

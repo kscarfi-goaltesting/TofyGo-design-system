@@ -5,6 +5,7 @@ tone: accent
 keywords:
   - "Button"
   - "düğme buton ana buton gönder kaydet"
+  - "cta submit action press primary secondary"
   - "Eylem"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Button
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 11 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/button--belge) |
+
+## Ne zaman kullanılır
+
+- Ekrandaki ana işi başlatmak için.
+- Ana işin yanında ikinci bir yol sunmak için.
+- Bir formu göndermek için.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 11 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Ekrandaki ana işi başlatmak için.
-- Ana işin yanında ikinci bir yol sunmak için.
-- Bir formu göndermek için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yalnızca başka bir sayfaya götürüyorsa: [Link](link.md)
 - Yazıya yer yoksa ve ikon tek başına anlaşılıyorsa: [IconButton](icon-button.md)
 - Sorunun cevabıysa: [AnswerOption](answer-option.md)
 - Birkaç seçenekten biri seçiliyorsa: [SegmentedControl](segmented-control.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -455,19 +444,19 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `button.accent.fill` | `#ffd966` | `fill.accent.default` |
 | `button.accent.pressed` | `#f5c94a` | `fill.accent.pressed` |
 | `button.accent.text` | `#3a2462` | `text.on-accent` |
-| `button.danger.fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
-| `button.danger.pressed` | açık `#a31c2f`, koyu `#ffb3b6` | `fill.danger.pressed` |
-| `button.danger.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-danger` |
-| `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `button.disabled.text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `button.danger.fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
+| `button.danger.pressed` | açık `#a31c2f`, koyu `#ffb3b6` | `fill.danger.pressed` |
+| `button.danger.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-danger` |
+| `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `button.disabled.text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
 | `button.gap` | 8 px | `space.xs` |
-| `button.height.default` | çocuk 56 px, yetişkin 48 px | `button.height.lg` |
+| `button.height.default` | çocuk 56 px, yetişkin 48 px | `button.height.lg` |
 | `button.height.xs` | 32 px | `size.control.xs` |
 | `button.height.sm` | 40 px | `size.control.sm` |
 | `button.height.md` | 48 px | `size.control.md` |
 | `button.height.lg` | 56 px | `size.control.lg` |
 | `button.height.xl` | 64 px | `size.control.xl` |
-| `button.padding.default` | çocuk 28 px, yetişkin 20 px | `button.padding.lg` |
+| `button.padding.default` | çocuk 28 px, yetişkin 20 px | `button.padding.lg` |
 | `button.padding.xs` | 12 px | `inner.md` |
 | `button.padding.sm` | 16 px | `inner.lg` |
 | `button.padding.md` | 20 px | `inner.xl` |
@@ -479,22 +468,22 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `button.padding-block.md` | 8 px | `inner.sm` |
 | `button.padding-block.lg` | 8 px | `inner.sm` |
 | `button.padding-block.xl` | 8 px | `inner.sm` |
-| `button.primary.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `button.primary.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
-| `button.primary.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
-| `button.quiet.border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `button.quiet.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `button.quiet.text` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
-| `button.radius.default` | çocuk 20 px, yetişkin 16 px | `button.radius.lg` |
+| `button.primary.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `button.primary.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
+| `button.primary.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `button.quiet.border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `button.quiet.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `button.quiet.text` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
+| `button.radius.default` | çocuk 20 px, yetişkin 16 px | `button.radius.lg` |
 | `button.radius.xs` | 12 px | `radius.control.xs` |
 | `button.radius.sm` | 14 px | `radius.control.sm` |
 | `button.radius.md` | 16 px | `radius.control.md` |
 | `button.radius.lg` | 20 px | `radius.control.lg` |
 | `button.radius.xl` | 24 px | `radius.control.xl` |
-| `button.secondary.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
-| `button.secondary.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `button.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
-| `button.type.default` | çocuk Atkinson Hyperlegible Next 700, 20/1.2, yetişkin Atkinson Hyperlegible Next 700, 18/1.2 | `button.type.lg` |
+| `button.secondary.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `button.secondary.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `button.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `button.type.default` | çocuk Atkinson Hyperlegible Next 700, 20/1.2, yetişkin Atkinson Hyperlegible Next 700, 18/1.2 | `button.type.lg` |
 | `button.type.xs` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
 | `button.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `button.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |

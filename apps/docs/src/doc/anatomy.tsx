@@ -1,11 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { ArrowRightIcon } from '@ds/icons';
+import { Icon } from '@ds/react';
+import { breakpoints } from '@ds/tokens';
 import type { ComponentDoc } from '../doc.ts';
+import { branded } from './branded.ts';
 import { placeNumbers, radius, ring, type Box, type Part, type Point, type Side, type Spot } from './place.ts';
 import { Phone } from './stage.tsx';
 import { plainCode } from './tables.tsx';
 import { onSight } from './still.ts';
 import { LiveView, type LiveStory } from './story.tsx';
-import { useWide } from './wide.ts';
+import { isFluid, useWide } from './wide.ts';
 
 /** Bundan dar sahnede numara bileşenin hemen yanında durur ki bileşen küçülmesin, yazısı okunsun. */
 const phoneWide = 480;
@@ -18,6 +22,8 @@ const largest = 2;
 /** Kabını dolduran bileşenin çizildiği en dar ve en geniş hâl. */
 const narrowest = 240;
 const widest = 640;
+/** Dar sahneye sığmayan bileşende sırayla denenen enler: geniş biçimler bu eşiklerde açılır. */
+const steps = Object.values(breakpoints);
 
 const filled = (element: Element) => {
   const { backgroundColor, borderTopWidth, borderTopColor } = getComputedStyle(element);
@@ -83,6 +89,24 @@ function paint(pen: CanvasRenderingContext2D, drawing: SVGSVGElement, width: num
   return true;
 }
 
+/** Kabına bakıp biçim değiştiren bileşen (tablo, araç çubuğu) yeni enini bir sonraki karede çizer. */
+const settled = () => new Promise<void>((done) => requestAnimationFrame(() => window.setTimeout(() => requestAnimationFrame(() => done()))));
+
+/** Kesilen ya da bileşenden taşan yazı sayısı. Kendi içinde kayan sıranın (kart dizisi) kenarı ve okuyucuya ayrılan görünmez yazı sayılmaz. */
+function brokenIn(root: Element): number {
+  const own = root.getBoundingClientRect();
+  return inkOf(root).filter(({ element, box }) => {
+    if (element.matches('svg, img')) return false;
+    for (let up = element; up !== root && up.parentElement; up = up.parentElement) {
+      const { overflowX } = getComputedStyle(up);
+      const edge = up.getBoundingClientRect();
+      if (/auto|scroll/.test(overflowX) || edge.width < 3) return false;
+      if (/hidden|clip/.test(overflowX) && (box.left < edge.left - 2 || box.right > edge.right + 2)) return true;
+    }
+    return box.left < own.left - 2 || box.right > own.right + 2;
+  }).length;
+}
+
 /** Çizimin çevresinde saydam pay vardır. Çizgi boşlukta bitmesin diye numara görünen kısmın ortasına bağlanır ve ilk dolu noktaya kadar iner. */
 function drawnIn(picture: Element, box: Box): { seen: Box; reach: NonNullable<Part['reach']> } | undefined {
   const [width, height] = [Math.round(box.width), Math.round(box.height)];
@@ -106,10 +130,21 @@ function drawnIn(picture: Element, box: Box): { seen: Box; reach: NonNullable<Pa
       const step = inward[side];
       for (let x = Math.min(width - 1, Math.max(0, Math.round(edge.x - box.x))), y = Math.min(height - 1, Math.max(0, Math.round(edge.y - box.y))); x >= 0 && y >= 0 && x < width && y < height; x += step.x, y += step.y)
         if (drawn(x, y)) return { x: box.x + x, y: box.y + y };
-      return edge;
+      return undefined;
     },
   };
 }
+
+/** Parça parça duran içerikte (yazı bir uçta, anahtar öbür uçta) çizgi, o hizada kenardan içeri doğru ilk değdiği kutuya iner. */
+const ontoOf =
+  (boxes: Box[]): NonNullable<Part['reach']> =>
+  (edge, side) => {
+    const flat = side === 'top' || side === 'bottom';
+    const met = boxes.filter((own) => (flat ? edge.x >= own.x && edge.x <= own.x + own.width : edge.y >= own.y && edge.y <= own.y + own.height));
+    if (!met.length) return undefined;
+    if (flat) return { x: edge.x, y: side === 'top' ? Math.min(...met.map((own) => own.y)) : Math.max(...met.map((own) => own.y + own.height)) };
+    return { x: side === 'left' ? Math.min(...met.map((own) => own.x)) : Math.max(...met.map((own) => own.x + own.width)), y: edge.y };
+  };
 
 function around(boxes: Box[]): DOMRect | undefined {
   if (!boxes.length) return undefined;
@@ -173,7 +208,9 @@ function readParts(root: Element, parts: (Element | null)[], framed: boolean[], 
     const pictures = ink.filter(({ element }) => part.contains(element));
     const [only] = pictures;
     const drawn = pictures.length === 1 && only!.box.width > 96 ? drawnIn(only!.element, move(only!.box)) : undefined;
-    return { ...(drawn && { reach: drawn.reach }), box: move(box), target: within(drawn?.seen ?? move(around(inside.filter((own) => own.width > 1)) ?? box), body), avoid: ink.filter(({ element }) => !part.contains(element)).map(({ box: own }) => move(own)) };
+    const pieces = inside.filter((own) => own.width > 1);
+    const reach = drawn?.reach ?? (pieces.length > 1 ? ontoOf(pieces.map((own) => within(move(own), body))) : undefined);
+    return { ...(reach && { reach }), box: move(box), target: within(drawn?.seen ?? move(around(pieces) ?? box), body), avoid: ink.filter(({ element }) => !part.contains(element)).map(({ box: own }) => move(own)) };
   });
 }
 
@@ -203,12 +240,17 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
   const [broad, setBroad] = useState(false);
   const [slid, setSlid] = useState(0);
   const sliding = !useWide(scroller, slid) && slid > 0;
+  const hint = useId();
+  /** Bu sahnede seçilen en ve o endeki hâli. Sahnenin eni değişince yeniden seçilir. `width` yoksa bileşen kendi enindedir, sığmıyorsa sahneninkinde. */
+  const chosen = useRef<{ stage: number; width?: number | undefined; parts: number; broken: number }>(undefined);
+  const seeking = useRef(false);
   const [spots, setSpots] = useState<(Spot | null)[]>([]);
   const [active, setActive] = useState<number | null>(null);
   const framed = doc.parts.map(({ frame }) => frame === true);
-  const measure = () => {
+  /** `again`: yazı tipi ya da geç gelen parça bileşeni değiştirmiş olabilir, seçilen ene yeniden bakılır. */
+  const measure = (again = false) => {
     const box = stage.current;
-    if (!box) return;
+    if (!box || seeking.current) return;
     const frame = box.querySelector('iframe');
     // Sahnenin iç köşesi ve boyu; bileşenin genişliği değişince yeniden okunur.
     const frameOf = () => {
@@ -241,30 +283,13 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     const grouped = held.some((part, index) => part && !filled(part) && (framed[index] || held.some((other) => other && other !== part && part.contains(other))));
     const edges = (stage: number) => (marginOf(stage) + (grouped ? loose : 0)) * 2;
     const room = box.clientWidth - edges(box.clientWidth);
-    // Kabını dolduran ya da kabına göre biçim değiştiren bileşenin kendi genişliği yoktur; ortalanınca sıfıra büzülür.
-    const fluid = doc.width || doc.parts.some(({ selector }) => live.querySelector(selector)?.getBoundingClientRect().width === 0) || [live, ...live.querySelectorAll('*')].some((element) => getComputedStyle(element).containerType !== 'normal');
     const seen = (scope: ParentNode, selector: string) => [...scope.querySelectorAll(selector)].find((element) => element.getClientRects().length > 0) ?? null;
     const find = (selector: string) => seen(live.parentElement!, selector) ?? seen(document, `body > :not(#storybook-root):not(#storybook-docs) ${selector}`);
-    let width = fluid ? (doc.width ?? Math.min(widest, Math.max(room, narrowest))) : live.getBoundingClientRect().width;
-    if (fluid || width > room) live.style.inlineSize = `${width}px`;
-    // Sığmayan bileşen önce daralmayı dener, yazısı küçülmesin. Bir parçası kaybolur ya da taşarsa istediği eni alır.
-    if (Math.floor(width) > room) {
-      const count = () => doc.parts.filter(({ selector }) => find(selector)).length;
-      // Kaba göre biçim değiştiren bileşenin parçası sonradan da kaybolabilir: eni verilmişse hepsi aranır.
-      const needed = doc.width ? doc.parts.length : count();
-      live.style.inlineSize = `${room}px`;
-      const narrow = Math.ceil(width) + edges(0);
-      const wish = box.offsetWidth - box.clientWidth + (narrow < phoneWide ? narrow : Math.ceil(width) + edges(phoneWide));
-      const beside = row.current!.clientWidth > scroller.current!.clientWidth;
-      if (count() >= needed && live.scrollWidth <= Math.ceil(room)) width = room;
-      else if (beside || box.offsetWidth < wish) {
-        // Sahnenin eni değişince yeniden ölçülür.
-        delete box.dataset.measuring;
-        if (beside) setBroad(true);
-        else setSlid(wish);
-        return;
-      } else live.style.inlineSize = `${width}px`;
-    }
+    const fluid = doc.width !== undefined || doc.parts.some(({ selector }) => live.querySelector(selector)?.getBoundingClientRect().width === 0) || isFluid(live);
+    const wish = fluid ? (doc.width ?? Math.min(widest, Math.max(room, narrowest))) : live.getBoundingClientRect().width;
+    const known = chosen.current?.stage === box.clientWidth ? chosen.current : undefined;
+    const width = known?.width ?? Math.min(wish, room);
+    if (fluid || width !== wish) live.style.inlineSize = `${width}px`;
     live.style.zoom = String(width > room ? room / width : Math.min(largest, Math.max(1, Math.min(wanted, room) / width)));
     const found = doc.parts.map(({ selector }) => find(selector));
     const corner = frameOf();
@@ -275,15 +300,66 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     const whole = around([body, ...parts.flatMap((part) => (part?.group ? [part.box] : []))])!;
     setSpots(placeNumbers(parts, whole, corner, { beside: besideOf(box.clientWidth) }));
     delete box.dataset.measuring;
+    if (known && !again) return;
+
+    const look = () => ({ parts: doc.parts.filter(({ selector }) => find(selector)).length, broken: brokenIn(live) });
+    const wear = async (next: number) => {
+      box.dataset.measuring = '';
+      live.style.zoom = '';
+      live.style.inlineSize = `${next}px`;
+      await settled();
+      return look();
+    };
+    /** Bileşen önce sahnenin enine daralır, yazısı küçülmesin. Orada bir parçası kaybolur ya da yazısı kesilirse yer açılır: önce listenin altına inilir, o da yetmezse sahne yana kayar. */
+    const seek = async () => {
+      const [from, view] = [box.clientWidth, scroller.current!.clientWidth];
+      await settled();
+      const now = look();
+      const choose = (state: typeof now, next?: number) => {
+        chosen.current = { stage: from, width: next, ...state };
+      };
+      if (known ? now.parts >= known.parts && now.broken <= known.broken : now.parts === doc.parts.length && !now.broken) return choose(now, known?.width);
+      live.style.zoom = '';
+      live.style.inlineSize = 'max-content';
+      // Yazısı istediği ende de kesilen bileşen, içindekilerin istediği kadar açılır (yan yana iki ay).
+      const most = now.broken ? Math.max(wish, Math.ceil(live.getBoundingClientRect().width)) : wish;
+      const best = await wear(most);
+      const stands = (state: typeof now) => state.parts >= best.parts && state.broken <= best.broken;
+      if (stands(now)) return choose(now);
+      if (most <= room) return choose(best, most);
+      // Sahnenin eni değişince yeniden ölçülür.
+      if (row.current!.clientWidth > view) {
+        setBroad(true);
+        return settled();
+      }
+      let [least, state] = [most, best];
+      for (const step of steps) {
+        if (step <= room || step >= most) continue;
+        const tried = await wear(step);
+        if (!stands(tried)) continue;
+        [least, state] = [step, tried];
+        break;
+      }
+      const snug = least + edges(0);
+      const open = Math.ceil(box.offsetWidth - box.clientWidth + (snug < phoneWide ? snug : least + edges(phoneWide)));
+      if (box.offsetWidth >= open) return choose(state, least);
+      setSlid(open);
+      return settled();
+    };
+    seeking.current = true;
+    void seek().finally(() => {
+      seeking.current = false;
+      if (box.isConnected) measure();
+    });
   };
   useEffect(() => {
     measure();
-    const observer = new ResizeObserver(measure);
+    const observer = new ResizeObserver(() => measure());
     if (stage.current) observer.observe(stage.current);
-    void document.fonts.ready.then(measure);
+    void document.fonts.ready.then(() => measure(true));
     // Belirme hareketi ve çizimler geldikten sonra bir kez daha ölçülür.
-    const late = window.setTimeout(measure, 1200);
-    const unseen = stage.current ? onSight(stage.current, measure) : undefined;
+    const late = window.setTimeout(() => measure(true), 1200);
+    const unseen = stage.current ? onSight(stage.current, () => measure(true)) : undefined;
     // Telefon çerçevesi görünür olunca yüklenir; içi çizilene kadar birkaç kez bakılır.
     const frame = stage.current?.querySelector('iframe');
     let looks = 0;
@@ -295,9 +371,10 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     frame?.addEventListener('load', look);
     // Gelişini bitiren parça yerine oturmuştur: çizgi son yerine bağlanır.
     const box = stage.current;
-    box?.addEventListener('animationend', measure);
+    const rested = () => measure();
+    box?.addEventListener('animationend', rested);
     return () => {
-      box?.removeEventListener('animationend', measure);
+      box?.removeEventListener('animationend', rested);
       unseen?.();
       observer.disconnect();
       window.clearTimeout(late);
@@ -309,7 +386,13 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
   }, []);
   return (
     <div className="doc-anatomy" ref={row} data-broad={broad || undefined}>
-      <div className="doc-anatomy__scroll" ref={scroller} {...(sliding && { tabIndex: 0, role: 'group', 'aria-label': 'Çizim yana kayar' })}>
+      {sliding && (
+        <p className="doc-anatomy__hint" id={hint}>
+          Çizim yana kayar, numaraların kalanı sağda.
+          <Icon icon={ArrowRightIcon} size="sm" />
+        </p>
+      )}
+      <div className="doc-anatomy__scroll" ref={scroller} {...(sliding && { tabIndex: 0, role: 'group', 'aria-labelledby': hint })}>
         <div className="doc-anatomy__stage" ref={stage} style={sliding ? { inlineSize: slid } : undefined}>
           {phone ? <Phone id={story.id} audience={audience} title={`${story.key}, parçaları`} /> : <LiveView story={story} args={doc.args} audience={audience} />}
           {/* Çizginin altındaki açık şerit, onu koyu kartın ve renkli butonun üstünde de seçtirir. */}
@@ -337,7 +420,7 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
             </span>
             <span>
               <strong>{part.name}</strong> {plainCode(part.text)}
-              <code className="doc-code doc-anatomy__selector">{part.selector}</code>
+              <code className="doc-code doc-anatomy__selector">{branded(part.selector)}</code>
             </span>
           </li>
         ))}

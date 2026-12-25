@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "FieldMessage"
   - "alan sonucu hata satırı"
+  - "error message validation success field"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # FieldMessage
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/field-message--belge) |
+
+## Ne zaman kullanılır
+
+- Sistemde hazırı olmayan bir kontrolün cevabı denetleniyorsa.
+- Sonucun yanında ne yapılacağı da yazılacaksa.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/field-message--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Sistemde hazırı olmayan bir kontrolün cevabı denetleniyorsa.
-- Sonucun yanında ne yapılacağı da yazılacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Alan hazırsa: `status` ve `message` aynı işi yapar: [TextField](text-field.md)
 - Doldurmadan önce bilinmesi gereken yazılacaksa: [HintText](hint-text.md)
 - Formun üstünde bütün hatalar sayılacaksa: [ErrorSummary](error-summary.md)
 - Haber bir alana değil sayfaya aitse: [Alert](alert.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

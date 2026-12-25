@@ -2,7 +2,7 @@ import { use, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { ErrorSummaryTexts, FormContext, useMessages, type ErrorSummaryProps as CoreErrorSummaryProps } from '@ds/core';
-import { ChevronRightIcon } from '@ds/icons';
+import { CheckCircleIcon, ChevronRightIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
@@ -31,11 +31,14 @@ function Box({ errors, title, onSelect, testID, style, ref }: ErrorSummaryProps)
   const { arriving, exiting } = useMoves('descend');
   const row = useMoves('above');
   const isLate = useLate(errors.map(({ name }) => name));
-  const heading = title ?? messages.title(errors.length);
-  // Formda imleç başlığa taşınır ve o okunur. Tek başına çizilen listeyi duyuru söyler.
+  const left = errors.filter(({ fixed }) => !fixed).length;
+  const done = left === 0;
+  const heading = done ? messages.allFixed : (title ?? messages.title(left));
+  // Formda imleç başlığa taşınır ve o okunur. Tek başına çizilen listeyi ve son düzelen satırı duyuru söyler.
   const shown = useRef(true);
-  useAnnounce(form ? undefined : heading, shown);
-  const ink = { color: t.text.onDangerSubtle };
+  useAnnounce(form && !done ? undefined : heading, shown);
+  const good = { color: t.text.onCorrectSubtle };
+  const ink = done ? good : { color: t.text.onDangerSubtle };
   const line = t.lineWidth.control;
   return (
     <Animated.View
@@ -53,9 +56,10 @@ function Box({ errors, title, onSelect, testID, style, ref }: ErrorSummaryProps)
           // Son satırın basılı zemini kutunun üç kenarına eşit uzaklıkta durur.
           paddingBottom: token.padding - token.bleed - line,
           borderWidth: line,
-          borderColor: t.border.danger,
+          // Hepsi düzelince kutu yerinde kalır, rengi döner. Form kabul edilince kalkar.
+          borderColor: done ? t.border.correct : t.border.danger,
           borderRadius: token.radius,
-          backgroundColor: t.fill.danger.subtle,
+          backgroundColor: done ? t.fill.correct.subtle : t.fill.danger.subtle,
         },
         wideItem,
         arriving,
@@ -64,21 +68,37 @@ function Box({ errors, title, onSelect, testID, style, ref }: ErrorSummaryProps)
     >
       <MovingGroup>
         <View style={[styles.row, styles.top, { gap: token.gap }]}>
-          <StatusIcon status="danger" />
+          {done ? (
+            <InkContext value={good.color}>
+              <Icon icon={CheckCircleIcon} tone="inherit" />
+            </InkContext>
+          ) : (
+            <StatusIcon status="danger" />
+          )}
           <Text ref={use(SummaryTitleContext) as never} style={[t.type.card.narrow, ink, styles.words]}>
             {heading}
           </Text>
         </View>
         <View role="list" style={{ gap: token.gap }}>
-          {errors.map(({ name, label, message, hasField }) => {
+          {errors.map(({ name, label, message, hasField, fixed }) => {
+            // Düzelen satır aynı yazıyla ve aynı boyda kalır, sonundaki ok tike döner: yazılan alan kımıldamaz.
+            const color = fixed ? good : ink;
+            // Satırın köşesi kutununkiyle eş merkezlidir.
+            const radius = Math.max(0, token.radius - token.padding + token.bleed);
             const words = (
               // Ad üstte, cümle altında: kısa ve uzun satır aynı düzende okunur.
               <View style={styles.words}>
-                {label && <Text style={[t.type.label, ink]}>{label}</Text>}
-                <Text style={[label ? t.type.helper : t.type.label, ink]}>{message}</Text>
+                {label && <Text style={[t.type.label, color]}>{label}</Text>}
+                <Text style={[label ? t.type.helper : t.type.label, color]}>{message}</Text>
               </View>
             );
-            const box = [styles.row, { gap: token.gap, minHeight: t.size.touch, marginHorizontal: -token.bleed, paddingHorizontal: token.bleed, paddingVertical: token.rowPadding }];
+            // Rengi yazınınkidir: koyu yüksek karşıtlıkta yeşil ikon yeşil zeminde kaybolurdu.
+            const end = (
+              <InkContext value={color.color}>
+                <Icon icon={fixed ? CheckCircleIcon : ChevronRightIcon} tone="inherit" label={fixed ? messages.fixed : undefined} />
+              </InkContext>
+            );
+            const box = [styles.row, { gap: token.gap, minHeight: t.size.touch, marginHorizontal: -token.bleed, paddingHorizontal: token.bleed, paddingVertical: token.rowPadding }, fixed && { borderRadius: radius, backgroundColor: t.fill.correct.subtle }];
             return (
               <Animated.View key={name} role="listitem" layout={row.layout} exiting={row.exiting} style={isLate(name) && row.arriving}>
                 {(hasField ?? onSelect) ? (
@@ -86,18 +106,16 @@ function Box({ errors, title, onSelect, testID, style, ref }: ErrorSummaryProps)
                     still
                     onPress={() => (onSelect ? onSelect(name) : form?.focus(name))}
                     pressedFill={token.pressed}
-                    // Satırın köşesi kutununkiyle eş merkezlidir.
-                    radius={Math.max(0, token.radius - token.padding + token.bleed)}
+                    radius={radius}
                     style={box}
                   >
                     {words}
-                    <InkContext value={ink.color}>
-                      <Icon icon={ChevronRightIcon} tone="inherit" />
-                    </InkContext>
+                    {end}
                   </PressBox>
                 ) : (
                   <View accessible style={box}>
                     {words}
+                    {fixed && end}
                   </View>
                 )}
               </Animated.View>

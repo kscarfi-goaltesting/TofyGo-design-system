@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "ReportCard"
   - "rapor kartı özet"
+  - "summary report insight weekly"
   - "Rapor"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ReportCard
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Rapor](grup-rapor.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Rapor](grup-rapor.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/report-card--belge) |
+
+## Ne zaman kullanılır
+
+- Bir çocuğun haftasını ebeveyne anlatırken.
+- Sınıfın neye yeniden bakacağını öğretmene gösterirken.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/report-card--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir çocuğun haftasını ebeveyne anlatırken.
-- Sınıfın neye yeniden bakacağını öğretmene gösterirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yalnızca ad ve değerler sıralanıyorsa: [DescriptionList](description-list.md)
 - Çocuğun gördüğü bir ekransa: [PassportPage](passport-page.md)
 - Satırlar sütun sütun okunuyorsa: [Table](table.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -422,14 +411,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `card.basis` | 280 px | `ref.size.280` |
-| `report-card.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `report-card.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `report-card.gap` | 24 px | `space.md` |
-| `report-card.next.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `report-card.next.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `report-card.next.gap` | 16 px | `space.sm` |
 | `report-card.next.name` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `report-card.next.padding` | 16 px | `space.sm` |
 | `report-card.next.radius` | 16 px | `radius.inner` |
-| `report-card.next.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
+| `report-card.next.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
 | `report-card.next.text-basis` | 240 px | `ref.size.240` |
 | `report-card.next.text-gap` | 4 px | `inner.xs` |
 | `report-card.next.type` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |

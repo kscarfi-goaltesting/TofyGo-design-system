@@ -109,6 +109,8 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
   const { loop, moment: own, cues } = characterMotions[now];
   /** Ekranda çizili duran hareket. Yenisi çizilene kadar yerinde kalır: karakter iki hareket arasında kaybolmaz. */
   const shown = useRef<AbortController | null>(null);
+  /** Ekrandaki karakterin boyunu veren sahne. Damga ve zıplama karakteri küçük çizer: yenisi eski boyda belirir, sonra oturur. */
+  const stood = useRef(scene);
   const [drawn, setDrawn] = useState(false);
 
   const cue = useEffectEvent(() => {
@@ -143,8 +145,10 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
       {
         loop: goesOn,
         place: inScene(scene, now),
+        before: shown.current && stood.current !== scene ? { translate: 'none', scale: 'none', ...inScene(stood.current, now) } : undefined,
         from,
         onStart: (at) => {
+          stood.current = scene;
           shown.current?.abort();
           shown.current = run;
           setDrawn(true);

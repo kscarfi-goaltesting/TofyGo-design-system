@@ -5,6 +5,7 @@ tone: accent
 keywords:
   - "IconButton"
   - "ikon butonu ikonlu düğme"
+  - "close back icon only button"
   - "Eylem"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # IconButton
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/icon-button--belge) |
+
+## Ne zaman kullanılır
+
+- Yer darsa ve ikonu herkes biliyorsa: kapat, geri, dinle.
+- Aynı iş her satırda tekrar ediyorsa: dinle, sil.
+- Açılıp kapanan küçük bir seçim için: kelimeyi işaretle.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/icon-button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Yer darsa ve ikonu herkes biliyorsa: kapat, geri, dinle.
-- Aynı iş her satırda tekrar ediyorsa: dinle, sil.
-- Açılıp kapanan küçük bir seçim için: kelimeyi işaretle.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - İkonun anlamı tek başına belli değilse: [Button](button.md)
 - Ekranın ana işiyse: [Button](button.md)
 - Bir ses çalacaksa: [AudioButton](audio-button.md)
 - Birden çok işi açacaksa: [DropdownMenu](dropdown-menu.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -401,26 +390,26 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `button.accent.fill` | `#ffd966` | `fill.accent.default` |
 | `button.accent.pressed` | `#f5c94a` | `fill.accent.pressed` |
 | `button.accent.text` | `#3a2462` | `text.on-accent` |
-| `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `button.height.default` | çocuk 56 px, yetişkin 48 px | `button.height.lg` |
+| `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `button.height.default` | çocuk 56 px, yetişkin 48 px | `button.height.lg` |
 | `button.height.xs` | 32 px | `size.control.xs` |
 | `button.height.sm` | 40 px | `size.control.sm` |
 | `button.height.md` | 48 px | `size.control.md` |
 | `button.height.lg` | 56 px | `size.control.lg` |
 | `button.height.xl` | 64 px | `size.control.xl` |
-| `button.primary.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `button.primary.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
-| `button.primary.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
-| `button.quiet.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `button.radius.default` | çocuk 20 px, yetişkin 16 px | `button.radius.lg` |
+| `button.primary.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `button.primary.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
+| `button.primary.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `button.quiet.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `button.radius.default` | çocuk 20 px, yetişkin 16 px | `button.radius.lg` |
 | `button.radius.xs` | 12 px | `radius.control.xs` |
 | `button.radius.sm` | 14 px | `radius.control.sm` |
 | `button.radius.md` | 16 px | `radius.control.md` |
 | `button.radius.lg` | 20 px | `radius.control.lg` |
 | `button.radius.xl` | 24 px | `radius.control.xl` |
-| `button.secondary.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
-| `button.secondary.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `button.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `button.secondary.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `button.secondary.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `button.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 
 </details>
 

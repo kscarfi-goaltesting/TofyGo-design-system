@@ -10,13 +10,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Konuşma
 
+[Bu ekranı Storybook'ta](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-konusma--belge) telefon, tablet ve masaüstü boyunda deneyin.
+
 ## Canlı ekran
 
 {% tabs %}
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-konusma--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-konusma--default&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 

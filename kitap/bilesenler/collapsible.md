@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "Collapsible"
   - "açılıp kapanan bölüm daha fazla göster"
+  - "show more expand details read more"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Collapsible
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/collapsible--belge) |
+
+## Ne zaman kullanılır
+
+- Ana içerik kısadır, devamı isteyen içindir.
+- Bir metnin yazısı önce dinlensin, sonra okunsun isteniyorsa.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/collapsible--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Ana içerik kısadır, devamı isteyen içindir.
-- Bir metnin yazısı önce dinlensin, sonra okunsun isteniyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Birden çok bölüm alt alta geliyorsa: [Accordion](accordion.md)
 - Okunması zorunlu bir uyarıysa: [Alert](alert.md)
 - Kısa bir açıklamaysa: [Tooltip](tooltip.md)
 - Ayrı bir ekran dolduracak kadar uzunsa: [Link](link.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -348,9 +337,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `collapsible.bleed` | 12 px | `inner.md` |
 | `collapsible.gap` | 4 px | `inner.xs` |
 | `collapsible.height` | 48 px | `size.touch` |
-| `collapsible.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `collapsible.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `collapsible.radius` | 12 px | `radius.control.xs` |
-| `collapsible.text` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
+| `collapsible.text` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
 | `collapsible.type` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 
 </details>

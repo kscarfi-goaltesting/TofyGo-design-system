@@ -102,7 +102,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   if (readOnly)
     return (
       <FieldShell {...shell} ids={ids} group className={className}>
-        <FieldBox size={size} status={field.status} disabled={disabled} readOnly multiline>
+        <FieldBox size={size} status={field.status} disabled={disabled} readOnly multiline tags>
           <ul {...row} ref={inputRef as never} id={ids.control} data-testid={testID} tabIndex={-1} role="list" aria-labelledby={ids.label} aria-describedby={aria['aria-describedby']}>
             {tags.map((tag) => (
               <li key={tag} className="ds-tag-input__tag" data-fixed="">
@@ -137,7 +137,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
         </>
       }
     >
-      <FieldBox size={size} status={shell.status} disabled={disabled} multiline>
+      <FieldBox size={size} status={shell.status} disabled={disabled} multiline tags>
         <div {...row}>
           {filled && (
             <TagGroup aria-label={field.label} className="ds-tag-input__tags" onRemove={(keys) => [...keys].forEach((key) => !disabled && drop(String(key)))}>

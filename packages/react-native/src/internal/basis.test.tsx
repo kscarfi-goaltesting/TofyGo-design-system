@@ -3,6 +3,7 @@ import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Banner } from '../Banner/Banner.tsx';
 import { Card } from '../Card/Card.tsx';
+import { CityWindow } from '../CityWindow/CityWindow.tsx';
 import { DescriptionList } from '../DescriptionList/DescriptionList.tsx';
 import { JourneyMap } from '../JourneyMap/JourneyMap.tsx';
 import { ReportCard } from '../ReportCard/ReportCard.tsx';
@@ -11,7 +12,7 @@ import { Stack } from '../Stack/Stack.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { Timeline } from '../Timeline/Timeline.tsx';
 
-const { card, banner, reportCard, size } = getTokens();
+const { card, banner, cityWindow, reportCard, size } = getTokens();
 const narrow = size.content.narrow;
 /** Web'de `contain-intrinsic-inline-size` alan kaplar ve istedikleri genişlik. */
 const parts = [
@@ -35,5 +36,14 @@ describe('dizideki kabın genişliği', () => {
     };
     expect(await styleIn('horizontal')).toEqual({ width: basis, maxWidth: '100%', flexShrink: 1 });
     expect((await styleIn('vertical')).width).toBeUndefined();
+  });
+
+  it('CityWindow yazının yanında daralır, yazıya yer bırakır', async () => {
+    const { getByTestId } = await render(
+      <Stack direction="horizontal">
+        <CityWindow testID="part" city="tokyo" label="Open Tokyo" size="xl" onEnter={() => {}} />
+      </Stack>,
+    );
+    expect(StyleSheet.flatten(getByTestId('part').props.style)).toMatchObject({ width: cityWindow.width.xl, maxWidth: '100%', flexShrink: 1, minWidth: 0 });
   });
 });

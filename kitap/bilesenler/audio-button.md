@@ -5,6 +5,7 @@ tone: play
 keywords:
   - "AudioButton"
   - "dinle ses butonu kelimeyi çal hoparlör"
+  - "listen play sound pronounce speaker"
   - "Ses ve konuşma"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # AudioButton
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Ses ve konuşma](grup-ses-ve-konusma.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Ses ve konuşma](grup-ses-ve-konusma.md) | React ve React Native | Çocuk | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/audio-button--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk bir kelimeyi ya da kısa bir cümleyi duyacaksa.
+- Dinleme sorusunda soru sesle soruluyorsa.
+- Kelimeyi bir de yavaş duyması iyi olacaksa: `slow`.
 
 ## Canlı örnek
 
@@ -34,31 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/audio-button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk bir kelimeyi ya da kısa bir cümleyi duyacaksa.
-- Dinleme sorusunda soru sesle soruluyorsa.
-- Kelimeyi bir de yavaş duyması iyi olacaksa: `slow`.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Ses bir hikâye kadar uzunsa: [AudioPlayer](audio-player.md)
 - Çocuk kendisi konuşacaksa: [SpeakButton](speak-button.md)
 - Buton ses dışında bir iş yapıyorsa: [IconButton](icon-button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -407,27 +396,27 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `audio-button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `audio-button.disabled.icon` | açık `#5f5180`, koyu `#b596e9` | `icon.disabled` |
-| `audio-button.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `audio-button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `audio-button.disabled.icon` | açık `#5f5180`, koyu `#b596e9` | `icon.disabled` |
+| `audio-button.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `audio-button.gap` | 8 px | `space.xs` |
 | `audio-button.halo.md` | 8 px | `ref.size.8` |
 | `audio-button.halo.lg` | 8 px | `ref.size.8` |
 | `audio-button.halo.xl` | 12 px | `ref.size.12` |
-| `audio-button.icon` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `audio-button.icon` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `audio-button.message` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `audio-button.message-width` | 7 |  |
-| `audio-button.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
+| `audio-button.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
 | `audio-button.radius.md` | 20 px | `radius.control.lg` |
 | `audio-button.radius.lg` | 28 px | `radius.place.lg` |
 | `audio-button.radius.xl` | 32 px | `radius.place.xl` |
 | `audio-button.size.md` | 56 px | `size.control.lg` |
 | `audio-button.size.lg` | 80 px | `ref.size.80` |
 | `audio-button.size.xl` | 96 px | `ref.size.96` |
-| `audio-button.slow.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
-| `audio-button.slow.icon` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
-| `audio-button.slow.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `audio-button.trace` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `audio-button.slow.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `audio-button.slow.icon` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `audio-button.slow.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `audio-button.trace` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 
 </details>
 

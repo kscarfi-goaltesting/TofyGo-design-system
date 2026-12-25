@@ -9,7 +9,7 @@ import { useDisabled } from '../internal/disabled.ts';
 import { FieldMessage, useStatusRules } from '../internal/field.tsx';
 import { focusRing } from '../internal/focus-ring.tsx';
 import { useFormProps } from '../internal/form-props.ts';
-import { MovingGroup } from '../internal/moving.tsx';
+import { MovingGroup, Opening } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useMergedRef } from '../internal/refs.ts';
 
@@ -46,10 +46,10 @@ export function Checkbox({ label, hideLabel, description, checked, defaultChecke
           ring={!message}
           control={<ChoiceBox checked={on} indeterminate={indeterminate} size={size} status={status} disabled={disabled} />}
         />
-        {message && (
-          // Satır cümleyi ipucu olarak zaten söyler.
-          <FieldMessage aria-hidden message={message} status={status} turn={turn} lead={t.choice.box[size]} gap={t.choice.gap} />
-        )}
+        <Opening of={message}>
+          {/* Satır cümleyi ipucu olarak zaten söyler. */}
+          {message && <FieldMessage aria-hidden message={message} status={status} turn={turn} lead={t.choice.box[size]} gap={t.choice.gap} />}
+        </Opening>
         {/* Cümlesi olan satırda halka ikisini birlikte sarar: cümle halkanın altında kalmaz. */}
         {message && focused && <View aria-hidden style={[styles.ring, { marginHorizontal: -t.choice.bleed, borderRadius: t.choice.radius }, focusRing(t)]} />}
       </View>

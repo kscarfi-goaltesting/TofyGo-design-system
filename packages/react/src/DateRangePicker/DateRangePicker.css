@@ -3,7 +3,7 @@
   max-inline-size: var(--ds-date-range-picker-max-width);
 }
 
-/* İki uç tek satırda okunur, aradaki söz bir kelime boşluğu kadar uzaktır. Küçük yazıyla da sığmazsa ikincisi alt satıra iner ve kutu uzar. */
+/* İki uç tek satırda okunur, aradaki söz bir kelime boşluğu kadar uzaktır. Tarih hiçbir ende kesilmez. */
 .ds-date-range-picker__ends {
   container: ds-ends / inline-size;
   display: flex;
@@ -32,11 +32,13 @@
 .ds-date-range-picker__end > .ds-field__control {
   flex: 0 1 auto;
   align-self: stretch;
-  inline-size: calc(1.1em * var(--ds-date-range-picker-end-width)); /* token-dışı: yazının boyuyla büyür, katı token'dandır */
+  inline-size: calc(1em * var(--ds-date-range-picker-date-width)); /* token-dışı: yazının boyuyla büyür, katı token'dandır */
+  font-size: min(1em, 100cqi / var(--ds-date-range-picker-dates-width)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
 }
 
-.ds-date-range-picker__end > .ds-field__control:where(:placeholder-shown) {
-  inline-size: calc(1.35em * var(--ds-date-range-picker-end-width)); /* token-dışı: yazının boyuyla büyür, katı token'dandır */
+/* Biçim örneği tarihten geniştir, dar kutuda ondan biraz küçük yazılır. */
+.ds-date-range-picker__end > .ds-field__control::placeholder {
+  font-size: min(1em, 100cqi / var(--ds-date-range-picker-formats-width)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
 }
 
 @supports (field-sizing: content) {
@@ -51,10 +53,7 @@
   flex-grow: 1;
 }
 
-/*
- * Dar kutuda sondaki söz ("… ile … arası") düşer. Boş son uç satırda kalan yere sığar: örneğin tamamı ilk uçta yazar.
- * Böylece kutu boşken de doluyken de tek satırdır.
- */
+/* Dar kutuda sondaki söz ("… ile … arası") düşer. */
 @container ds-ends (max-width: 16em) { /* token-dışı: iki tarihle iki sözün eni, yazının boyuyla büyür */
   .ds-date-range-picker__end:last-child > span {
     display: none;
@@ -63,24 +62,33 @@
   .ds-date-range-picker__end:last-child > .ds-field__control {
     flex-grow: 1;
   }
-
-  .ds-date-range-picker__end:last-child > .ds-field__control:placeholder-shown {
-    field-sizing: fixed;
-    inline-size: 4em; /* token-dışı: yazının boyuyla büyür, bir tarihten dardır */
-    min-inline-size: 0;
-  }
 }
 
-/* Biçim örneği tarihten geniştir: kutu daralınca önce o küçük yazıya iner. */
-@container ds-ends (min-width: 10.5em) and (max-width: 14em) { /* token-dışı: iki örnekle aradaki sözün eni */
-  .ds-date-range-picker__end > .ds-field__control:placeholder-shown {
-    font: var(--ds-field-type-sm);
-  }
-}
-
-@container ds-ends (min-width: 10.5em) and (max-width: 12em) { /* token-dışı: iki tarihle aradaki sözün eni; alt sınırda küçük yazı da sığmaz */
+/* Daha darında her uç kendi satırındadır: alan boşken de doluyken de aynı boydadır. Yan yana dursa yazı 16 pikselin altına inerdi. */
+@container ds-ends (max-width: 11.59em) { /* token-dışı: iki tarihin en küçük yazıyla eni, yazının boyuyla büyür */
   .ds-date-range-picker__end {
-    font: var(--ds-field-type-sm);
+    flex-basis: 100%;
+  }
+
+  .ds-date-range-picker__end > .ds-field__control {
+    font-size: 1em; /* token-dışı: yazı token'dan gelir */
+  }
+
+  .ds-date-range-picker__end > .ds-field__control::placeholder {
+    font-size: min(1em, 100cqi / var(--ds-date-range-picker-format-width)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
+  }
+}
+
+/* Yazısını büyüten kişide tarih satırın tamamını alır: aradaki söz düşer, yazı ancak sığmayınca küçülür. */
+@container ds-ends (max-width: 8em) { /* token-dışı: bir biçim örneğiyle aradaki sözün eni */
+  .ds-date-range-picker__end > span {
+    display: none;
+  }
+
+  .ds-date-range-picker__end > .ds-field__control {
+    flex-grow: 1;
+    min-inline-size: 0;
+    font-size: min(1em, 100cqi / var(--ds-date-range-picker-date-width)); /* token-dışı: yazı token'dan gelir, burada yalnızca küçülür */
   }
 }
 

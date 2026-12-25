@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { FormContext, useForm } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { ActionBar } from '../ActionBar/ActionBar.tsx';
 import { Button } from '../Button/Button.tsx';
@@ -22,6 +23,8 @@ jest.mock('react-native-keyboard-controller', () => {
 });
 
 const user = userEvent.setup();
+/** Jest'in penceresi tablet boyundadır: ekranın kenarı geniştir. */
+const side = getTokens({ theme: 'light' }).safeAreaScreen.padding.wide;
 
 describe('KeyboardAwareForm', () => {
   it('odaktaki alanın altında ana butonun boyu kadar yer kalır', async () => {
@@ -60,7 +63,7 @@ describe('KeyboardAwareForm', () => {
         </KeyboardAwareForm>
       </SafeAreaScreen>,
     );
-    expect(getByTestId('form')).toHaveStyle({ marginHorizontal: -24, marginBottom: -24 });
+    expect(getByTestId('form')).toHaveStyle({ marginHorizontal: -side, marginBottom: -side });
   });
 
   it('ekranın bıraktığı güvenli payı alttaki butona geri verir, içeriğin altında ikinci kez bırakmaz', async () => {
@@ -80,7 +83,7 @@ describe('KeyboardAwareForm', () => {
       </SafeAreaInsetsContext>,
     );
     expect(getByTestId('bar')).toHaveStyle({ paddingBottom: 34 });
-    expect(StyleSheet.flatten(getByTestId('scroll').props.contentContainerStyle)).toMatchObject({ paddingBottom: 24 });
+    expect(StyleSheet.flatten(getByTestId('scroll').props.contentContainerStyle)).toMatchObject({ paddingBottom: side });
     // Klavye açıkken payın 24 pikselden fazlası klavyenin arkasındadır.
     expect(getByTestId('sticky').props.offset).toEqual({ closed: 0, opened: 10 });
   });

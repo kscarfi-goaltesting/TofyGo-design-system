@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "NumberPad"
   - "sayı tuşları tuş takımı rakam"
+  - "keypad digits calculator number answer"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # NumberPad
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/number-pad--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk bir soruya sayıyla cevap veriyorsa.
+- Ebeveyn kapısında çarpma sorusu cevaplanıyorsa.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/number-pad--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk bir soruya sayıyla cevap veriyorsa.
-- Ebeveyn kapısında çarpma sorusu cevaplanıyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yetişkin bir ayarı değiştiriyorsa: [NumberInput](number-input.md)
 - Uzunluğu belli bir kod yazılacaksa: [PinInput](pin-input.md)
 - Birkaç hazır cevap varsa: [AnswerGroup](answer-group.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -344,21 +333,21 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `number-pad.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `number-pad.disabled.text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `number-pad.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `number-pad.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `number-pad.disabled.text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `number-pad.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
 | `number-pad.gap` | 8 px | `space.xs` |
 | `number-pad.key.md` | 56 px | `size.control.lg` |
 | `number-pad.key.lg` | 64 px | `size.control.xl` |
 | `number-pad.max-width.md` | 280 px | `ref.size.280` |
 | `number-pad.max-width.lg` | 320 px | `ref.size.320` |
-| `number-pad.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `number-pad.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `number-pad.radius.md` | 20 px | `radius.control.lg` |
 | `number-pad.radius.lg` | 24 px | `radius.control.xl` |
-| `number-pad.submit.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `number-pad.submit.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
-| `number-pad.submit.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
-| `number-pad.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `number-pad.submit.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `number-pad.submit.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
+| `number-pad.submit.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `number-pad.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `number-pad.type` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
 
 </details>

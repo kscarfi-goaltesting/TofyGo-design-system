@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Text"
   - "yazı metin paragraf gövde"
+  - "paragraph body copy label caption typography"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Text
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/text--belge) |
+
+## Ne zaman kullanılır
+
+- Okunacak her cümle için.
+- Öğretilen kelimeyi büyük ve kalın göstermek için: `word`.
+- Bir alanın altına kısa bilgi yazmak için: `helper`.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/text--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Okunacak her cümle için.
-- Öğretilen kelimeyi büyük ve kalın göstermek için: `word`.
-- Bir alanın altına kısa bilgi yazmak için: `helper`.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Ekranın ya da kartın adıysa: [Heading](heading.md)
 - Dokununca bir yere götürüyorsa: [Link](link.md)
 - Ad ve değer eşleşecekse: [DescriptionList](description-list.md)
 - Tofy söylüyorsa: [SpeechBubble](speech-bubble.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

@@ -35,7 +35,7 @@ export function SizingPage() {
                 </span>
                 <strong>{String(token.value)}</strong>
                 <Dotted id={token.id} />
-                <span>{token.description}</span>
+                <span>{plainCode(token.description ?? '')}</span>
               </li>
             ))}
         </ul>
@@ -110,7 +110,7 @@ export function SizingPage() {
             .map((token) => (
             <li key={token.id}>
               <span style={{ blockSize: `var(${token.css})` }} aria-hidden="true" />
-              <strong>{String(token.value)}</strong> <Dotted id={token.id} /> {token.description}
+              <strong>{String(token.value)}</strong> <Dotted id={token.id} /> {plainCode(token.description ?? '')}
             </li>
           ))}
         </ul>

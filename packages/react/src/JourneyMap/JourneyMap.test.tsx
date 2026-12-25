@@ -38,6 +38,29 @@ describe('JourneyMap', () => {
     }),
   );
 
+  it('istenirse açılınca bulunulan durağa kayar; görünüyorsa ve istenmediyse hiçbir şey oynamaz', async () => {
+    const map = (current: string, scrollToCurrent?: boolean) => (
+      <div data-testid="scroller" style={{ blockSize: 400, overflow: 'auto' }}>
+        <JourneyMap label="Your journey" stops={more} current={current} scrollToCurrent={scrollToCurrent} />
+      </div>
+    );
+    const opened = async (current: string, wanted?: boolean) => {
+      const { getByTestId, container, unmount } = await render(map(current, wanted));
+      const scroller = getByTestId('scroller').element();
+      const box = container.querySelectorAll('li')[more.findIndex(({ id }) => id === current)]!.getBoundingClientRect();
+      const around = scroller.getBoundingClientRect();
+      const result = { top: scroller.scrollTop, seen: box.top >= around.top && box.bottom <= around.bottom };
+      await unmount();
+      return result;
+    };
+    expect(await opened('seoul')).toEqual({ top: 0, seen: false });
+    expect(await opened('istanbul', true)).toEqual({ top: 0, seen: true });
+    const far = await opened('tokyo', true);
+    expect(far.seen).toBe(true);
+    expect(far.top).toBeGreaterThan(0);
+    expect((await opened('seoul', true)).seen).toBe(true);
+  });
+
   it('yalnızca yeni yolu adım adım yürür, varınca bir kez haber verir', async () => {
     const arrive = vi.fn();
     const { container, getByText, update } = await render(<JourneyMap label="Your journey" stops={stops} current="istanbul" onArrive={arrive} />);

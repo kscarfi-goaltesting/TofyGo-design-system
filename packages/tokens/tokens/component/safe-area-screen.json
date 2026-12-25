@@ -3,8 +3,15 @@
   "safe-area-screen": {
     "padding": {
       "$type": "dimension",
-      "$value": "{space.md}",
-      "$description": "Güvenli paya eklenen kenar boşluğu"
+      "$description": "Güvenli paya eklenen kenar boşluğu",
+      "narrow": {
+        "$value": "{space.md}",
+        "$description": "Telefon, yatay telefon da"
+      },
+      "wide": {
+        "$value": "{space.lg}",
+        "$description": "Tablet ve geniş pencere: hem eni hem boyu 600 px ve üstü"
+      }
     },
     "gap": {
       "$type": "dimension",

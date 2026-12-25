@@ -13,7 +13,7 @@ import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell, useFieldLabel } from '../internal/field.tsx';
 import { useFormProps } from '../internal/form-props.ts';
 import { InkContext } from '../internal/ink.ts';
-import { useLate, useMoves } from '../internal/moving.tsx';
+import { Opening, useLate, useMoves } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { useMergedRef } from '../internal/refs.ts';
@@ -58,7 +58,8 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
     next.current = null;
     if (id !== null) moveFocus(removes.current.get(id) ?? control.current);
   }, [files.length]);
-  const late = useLate(files.map((file) => file.id));
+  const ids = files.map((file) => file.id);
+  const late = useLate(ids);
   const ink = disabled ? token.disabledText : t.text.default;
   return (
     <FieldShell {...field} group={open ? undefined : 'group'} style={style}>
@@ -97,33 +98,35 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
           {text.limits !== '' && <Text style={[t.type.helper, styles.center, { color: disabled ? ink : t.text.soft }]}>{`\u200B${text.limits}`}</Text>}
         </PressBox>
       )}
-      {files.length > 0 && (
-        <View role="list" aria-label={`${messages.list}: ${given.label}`} style={{ gap: token.rowGap }}>
-          {files.map((file, index) => (
-            <Row
-              key={file.id}
-              file={file}
-              removeRef={(node) => {
-                if (node) removes.current.set(file.id, node);
-                else removes.current.delete(file.id);
-              }}
-              late={late(file.id)}
-              text={text.sizeOf(file)}
-              disabled={disabled}
-              onRetry={onRetry && (() => onRetry(file.id))}
-              onRemove={
-                onRemove && !readOnly
-                  ? () => {
-                      next.current = (files[index + 1] ?? files[index - 1])?.id ?? '';
-                      text.clear();
-                      onRemove(file.id);
-                    }
-                  : undefined
-              }
-            />
-          ))}
-        </View>
-      )}
+      <Opening of={ids.join('\n')} gap={t.field.gap}>
+        {files.length > 0 && (
+          <View role="list" aria-label={`${messages.list}: ${given.label}`} style={{ gap: token.rowGap }}>
+            {files.map((file, index) => (
+              <Row
+                key={file.id}
+                file={file}
+                removeRef={(node) => {
+                  if (node) removes.current.set(file.id, node);
+                  else removes.current.delete(file.id);
+                }}
+                late={late(file.id)}
+                text={text.sizeOf(file)}
+                disabled={disabled}
+                onRetry={onRetry && (() => onRetry(file.id))}
+                onRemove={
+                  onRemove && !readOnly
+                    ? () => {
+                        next.current = (files[index + 1] ?? files[index - 1])?.id ?? '';
+                        text.clear();
+                        onRemove(file.id);
+                      }
+                    : undefined
+                }
+              />
+            ))}
+          </View>
+        )}
+      </Opening>
     </FieldShell>
   );
 }

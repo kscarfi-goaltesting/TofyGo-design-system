@@ -43,7 +43,7 @@ function PropRow({ prop }: { prop: PropApi }) {
         {prop.adult && <span className="doc-tag">yetişkin</span>}
         {prop.only && <span className="doc-tag">{onlyIn[prop.only]}</span>}
       </th>
-      <td>{prop.text && plainCode(branded(prop.text))}</td>
+      <td>{prop.text && plainCode(prop.text)}</td>
       <td data-one={(!prop.values && !prop.default) || undefined}>
         <Values prop={prop} fallback={fallback} />
       </td>
@@ -51,9 +51,9 @@ function PropRow({ prop }: { prop: PropApi }) {
   );
 }
 
-/** Belgedeki `ters tırnak` içini kod olarak yazar. */
+/** Belgedeki `ters tırnak` içini kod olarak yazar. Depodaki tarafsız ad, kurulan paketteki adıyla görünür. */
 export function plainCode(text: string) {
-  return text.split(/(`[^`]+`)/).map((part, index) => (part.startsWith('`') ? <code key={index} className="doc-code">{part.slice(1, -1)}</code> : part));
+  return branded(text).split(/(`[^`]+`)/).map((part, index) => (part.startsWith('`') ? <code key={index} className="doc-code">{part.slice(1, -1)}</code> : part));
 }
 
 /** Token adı yalnızca noktadan sonra kırılır: `button.primary.` / `pressed`. */
@@ -93,7 +93,7 @@ function TypeTable({ name, text, props }: { name: string; text: string; props: P
     <div className="doc-table doc-props">
       <table>
         <caption>
-          <code className="doc-code">{name}</code> {text}
+          <code className="doc-code">{name}</code> {plainCode(text)}
         </caption>
         <thead className="ds-hidden">
           <tr>
@@ -196,7 +196,7 @@ export function TokenList({ tokens, title }: { tokens: TokenMeta[]; title: strin
           <li key={token.id}>
             <span>
               <TokenLink id={token.id} />
-              {token.description && <span className="doc-default">{token.description}</span>}
+              {token.description && <span className="doc-default">{plainCode(token.description)}</span>}
             </span>
             <TokenValue token={token} />
             <span className="doc-chain">{token.chain.length > 0 && `→ ${token.chain.join(' → ')}`}</span>

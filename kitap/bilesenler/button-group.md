@@ -5,6 +5,7 @@ tone: accent
 keywords:
   - "ButtonGroup"
   - "buton grubu bitişik butonlar"
+  - "button group joined split actions"
   - "Eylem"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ButtonGroup
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 11 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/button-group--belge) |
+
+## Ne zaman kullanılır
+
+- İki ya da üç buton aynı şeyi değiştiriyorsa: yazıyı büyütmek ve küçültmek.
+- Bir işin benzerleri hemen yanındaki menüde duracaksa: "Print" ve yanındaki ok.
+- Butonların arası, boyu ve dar ekrandaki düzeni tek yerden verilecekse.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 11 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/button-group--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- İki ya da üç buton aynı şeyi değiştiriyorsa: yazıyı büyütmek ve küçültmek.
-- Bir işin benzerleri hemen yanındaki menüde duracaksa: "Print" ve yanındaki ok.
-- Butonların arası, boyu ve dar ekrandaki düzeni tek yerden verilecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Seçeneklerden biri seçiliyorsa: [SegmentedControl](segmented-control.md)
 - İkonlu işler çoksa ve sığmayanlar bir menüye girecekse: [Toolbar](toolbar.md)
 - Ekranın altındaki ana iş ve yanındakiyse: [ActionBar](action-bar.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

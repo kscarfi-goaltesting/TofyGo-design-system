@@ -1,6 +1,6 @@
 .ds-action-bar {
   container: ds / inline-size;
-  padding: var(--ds-action-bar-padding);
+  padding: var(--ds-action-bar-padding) var(--ds-bar-side, var(--ds-action-bar-padding));
   padding-block-end: max(var(--ds-action-bar-padding), env(safe-area-inset-bottom));
   --_from: translateY(100%);
 }

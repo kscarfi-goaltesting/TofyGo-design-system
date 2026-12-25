@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "Switch"
   - "anahtar aç kapat"
+  - "toggle on off setting"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Switch
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/switch--belge) |
+
+## Ne zaman kullanılır
+
+- Ayar dokunulduğu anda uygulanıyorsa: ses, müzik, hatırlatma.
+- İki hâl "açık" ve "kapalı" diye söylenebiliyorsa.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/switch--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Ayar dokunulduğu anda uygulanıyorsa: ses, müzik, hatırlatma.
-- İki hâl "açık" ve "kapalı" diye söylenebiliyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Seçim ancak kaydedince uygulanıyorsa: [Checkbox](checkbox.md)
 - İki hâlin adı "açık" ve "kapalı" değilse: [SegmentedControl](segmented-control.md)
 - Bir şey silinecek ya da satın alınacaksa: [Button](button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -380,25 +369,25 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `switch.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `switch.border.disabled` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
-| `switch.border.hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
+| `switch.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `switch.border.disabled` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
+| `switch.border.hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
 | `switch.height.sm` | 24 px | `ref.size.24` |
 | `switch.height.md` | 28 px | `ref.size.28` |
 | `switch.height.lg` | 32 px | `ref.size.32` |
 | `switch.knob.sm` | 16 px | `ref.size.16` |
 | `switch.knob.md` | 20 px | `ref.size.20` |
 | `switch.knob.lg` | 24 px | `ref.size.24` |
-| `switch.knob-fill.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `switch.knob-fill.off` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `switch.knob-fill.on` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
-| `switch.mark` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `switch.knob-fill.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `switch.knob-fill.off` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `switch.knob-fill.on` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `switch.mark` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `switch.mark-scale.sm` | 0.5 |  |
 | `switch.mark-scale.md` | 0.58 |  |
 | `switch.mark-scale.lg` | 0.66 |  |
-| `switch.track.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `switch.track.off` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
-| `switch.track.on` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `switch.track.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `switch.track.off` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
+| `switch.track.on` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `switch.width.sm` | 40 px | `ref.size.40` |
 | `switch.width.md` | 48 px | `ref.size.48` |
 | `switch.width.lg` | 56 px | `ref.size.56` |

@@ -48,29 +48,91 @@ describe('moving', () => {
     expect(tops(container)).toEqual({ cat: before.cat, bee: before.dog });
   });
 
-  it('sıra değişince herkes eski yerinden kayar, görüntü kalmaz', async () => {
+  it('sıra değişince kimse kimsenin üstünden geçmez: yeri değişen yeni yerinde belirir, görüntü kalmaz', async () => {
     const { container, update } = await render(<List of={['cat', 'dog', 'bee']} />);
     const before = tops(container);
     await update(<List of={['bee', 'dog', 'cat']} />);
-    const now = tops(container);
-    expect(Math.abs(now.cat! - before.cat!)).toBeLessThan(20);
-    expect(Math.abs(now.bee! - before.bee!)).toBeLessThan(20);
+    expect(tops(container)).toEqual({ bee: before.cat, dog: before.dog, cat: before.bee });
+    expect(document.getAnimations().filter(travels)).toEqual([]);
+    const [bee, dog, cat] = [...container.querySelectorAll('[data-item]')].map((item) => item.getAnimations().length);
+    expect([bee, dog, cat]).toEqual([1, 0, 1]);
     expect(container.querySelector('[inert]')).toBeNull();
     await still();
     expect(tops(container)).toEqual({ bee: before.cat, dog: before.dog, cat: before.bee });
   });
 
-  it('yarıda kesilen sıralama bulunduğu yerden döner', async () => {
+  it('yarıda kesilen kayma bulunduğu yerden döner', async () => {
     const { container, update } = await render(<List of={['cat', 'dog', 'bee']} />);
     const before = tops(container);
-    await update(<List of={['bee', 'dog', 'cat']} />);
+    await update(<List of={['dog', 'bee']} />);
     await wait(120);
     const midway = tops(container);
     await update(<List of={['cat', 'dog', 'bee']} />);
     // Bir karelik yol dışında öğe olduğu yerdedir: ne eski ne yeni yerine atlar.
-    expect(Math.abs(tops(container).cat! - midway.cat!)).toBeLessThan(30);
+    expect(Math.abs(tops(container).bee! - midway.bee!)).toBeLessThan(20);
     await still();
     expect(tops(container)).toEqual(before);
+  });
+
+  it('`wraps`: satırı değişen etiket öbürlerinin üstünden geçmez, aynı satırdaki kayar', async () => {
+    const tags = moving('[data-item]', { wraps: true });
+    const Tags = ({ of }: { of: string[] }) => (
+      <div ref={tags} style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', width: 200 }}>
+        {of.map((name) => (
+          <span key={name} data-item="" style={{ width: 100, height: 40 }}>
+            {name}
+          </span>
+        ))}
+      </div>
+    );
+    const { container, update } = await render(<Tags of={['cat', 'dog', 'bee']} />);
+    await update(<Tags of={['dog', 'bee']} />);
+    const [dog, bee] = [...container.querySelectorAll('[data-item]:not([inert])')].map((item) => item.getAnimations().map(travels));
+    expect(dog).toEqual([true]);
+    expect(bee).toEqual([false]);
+    await still();
+  });
+
+  it('`opens`: kabın boyu da kayarak açılır ve kapanır, ardından gelen zıplamaz; yarıda kesilen bulunduğu boydan sürer', async () => {
+    const open = moving('[data-item]', { opens: true });
+    const Room = ({ of }: { of: string[] }) => (
+      <>
+        <div ref={open} style={{ position: 'relative' }}>
+          {of.map((name) => (
+            <p key={name} data-item="" style={{ height: 80, margin: 0 }}>
+              {name}
+            </p>
+          ))}
+        </div>
+        <button type="button">Save</button>
+      </>
+    );
+    const { container, update } = await render(<Room of={[]} />);
+    const button = container.querySelector('button')!;
+    const top = () => button.getBoundingClientRect().top;
+    const seen: number[] = [];
+    let watching = true;
+    const watch = () => {
+      seen.push(top());
+      if (watching) requestAnimationFrame(watch);
+    };
+    const rest = top();
+    watch();
+    await update(<Room of={['note']} />);
+    await wait(120);
+    const midway = top();
+    expect(midway).toBeGreaterThan(rest);
+    expect(midway).toBeLessThan(rest + 80);
+    await update(<Room of={[]} />);
+    expect(Math.abs(top() - midway)).toBeLessThan(30);
+    await still();
+    expect(top()).toBe(rest);
+    await update(<Room of={['note']} />);
+    await still();
+    expect(top()).toBe(rest + 80);
+    watching = false;
+    // Yük altında kare atlanabilir; tek karede bütün yolu almak ise zıplamaktır.
+    expect(Math.max(...seen.slice(1).map((at, index) => Math.abs(at - seen[index]!)))).toBeLessThan(79);
   });
 
   it('yerine yenisi gelen öğenin görüntüsü üst üste binmez', async () => {

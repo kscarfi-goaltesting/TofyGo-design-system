@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { WifiOffIcon } from '@ds/icons';
-import { AppProvider, Banner, Button, Card, Heading, Stack, Text } from '@ds/ui';
+import { AppProvider, Banner, Button, Card, Heading, Stack, Text, type BannerProps } from '@ds/ui';
+import { Again } from '../../again.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
+
+/** Kapatılan şerit gider. */
+const Closes = (banner: BannerProps) => <Again label="Show the banner">{(close) => <Banner {...banner} onClose={close} />}</Again>;
 
 const meta = {
   id: 'banner',
@@ -14,10 +18,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const Closable: Story = { args: { onClose: () => {} } };
+export const Closable: Story = { render: (args) => <Closes {...args} /> };
 export const WithAction: Story = {
+  render: (args) => <Closes {...args} />,
   args: {
-    onClose: () => {},
     action: (
       <Button variant="quiet" size="sm">
         Try again
@@ -65,9 +69,9 @@ export const OnPage: Story = {
 export const Overview: Story = {
   render: () => (
     <Stack gap="lg">
-      <Banner icon={WifiOffIcon} title="No internet right now" description="Lessons on this phone still work." onClose={() => {}} />
-      <Banner tone="correct" title="You are back online" onClose={() => {}} />
-      <Banner
+      <Closes icon={WifiOffIcon} title="No internet right now" description="Lessons on this phone still work." />
+      <Closes tone="correct" title="You are back online" />
+      <Closes
         tone="not-yet"
         title="A new version is ready"
         description="It takes about one minute."
@@ -76,7 +80,6 @@ export const Overview: Story = {
             Update
           </Button>
         }
-        onClose={() => {}}
       />
       <AppProvider audience="adult">
         <Stack gap="none">
@@ -89,7 +92,7 @@ export const Overview: Story = {
           <Banner tone="danger" title="This account closes on 1 March" description="Download the reports before that day." />
         </Stack>
       </AppProvider>
-      <Banner
+      <Closes
         title="We will be working on the site on Sunday between 02:00 and 04:00"
         description="Reports and class lists will not open during that time. Lessons on phones and tablets keep working as usual."
         action={
@@ -97,7 +100,6 @@ export const Overview: Story = {
             See the times
           </Button>
         }
-        onClose={() => {}}
       />
     </Stack>
   ),

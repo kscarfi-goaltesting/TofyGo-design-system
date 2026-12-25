@@ -69,6 +69,14 @@ describe('PassportPage', () => {
     expect(second!.paddingTop).toBeCloseTo(stampSpot(1).drop * drops[drop] * getTokens().stamp.size[step === 'md' ? 'lg' : step], 3);
   });
 
+  it('sayfa daha açılmamışken eni bilinmiyor sayılır, damga eksi boy almaz', async () => {
+    const { container, toJSON } = await render(<PassportPage title="My passport" stamps={stamps} />);
+    const before = JSON.stringify(toJSON());
+    await fireEvent(container.queryAll((node) => node.props.role === 'list')[0]!, 'layout', layout(0));
+    expect(JSON.stringify(toJSON())).toBe(before);
+    expect(before.match(/"(width|height)":"?-/g)).toBeNull();
+  });
+
   it('yeni damganın çevresinde mürekkep kalır', async () => {
     const ink = getTokens().passportPage.newRing;
     const count = (tree: unknown) => JSON.stringify(tree).split(`"strokeWidth":${ink}`).length - 1;

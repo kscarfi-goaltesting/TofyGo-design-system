@@ -55,4 +55,12 @@ describe('VisitedDays', () => {
     for (const [index, day] of days.entries()) if (index >= inRow) expect(day).toBe(days[index - inRow]);
     jest.restoreAllMocks();
   });
+
+  it('kap daha açılmamışken eksi boylu iz çizilmez', async () => {
+    const { getByLabelText, toJSON } = await render(<VisitedDays days={[today]} today="2026-12-24" />);
+    for (const width of [0, 1, 28]) {
+      await fireEvent(getByLabelText('This week'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 80 } } });
+      expect(JSON.stringify(toJSON()).match(/"(width|height)":"?-/g)).toBeNull();
+    }
+  });
 });

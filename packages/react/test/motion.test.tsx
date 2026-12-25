@@ -68,7 +68,7 @@ const cases: Case[] = [
   { name: 'TagInput: kalan kayar', before: tags(['cat', 'dog']), after: tags(['dog']), who: '.ds-tag-input__tag:not([inert])' },
   { name: 'FileUpload: satır gelir', before: upload(1), after: upload(2), who: '.ds-file-upload__row:nth-child(2)' },
   { name: 'FileUpload: satır gider', before: upload(2), after: upload(1), who: '.ds-file-upload__row[inert]', stays: false },
-  { name: 'Table: sıra değişir', before: table(people), after: table([...people].reverse()), who: '.ds-table__card' },
+  { name: 'Table: sıra değişir', before: table(people), after: table([...people].reverse()), who: '.ds-table__card', fades: true },
   { name: 'Pagination: seçili zemin kayar', before: pages(1), after: pages(3), who: '.ds-slide__part' },
   { name: 'Alert: gelir', before: page(false), after: page(<Alert live tone="correct" title="Saved" />), who: '.ds-alert' },
   { name: 'Alert: ikonu bir kez oturur', before: page(false), after: page(<Alert live tone="correct" title="Saved" />), who: '.ds-notice__icon' },

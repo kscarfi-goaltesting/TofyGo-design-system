@@ -158,19 +158,25 @@ describe('form', () => {
     expect(onSubmit).toHaveBeenCalledOnce();
   });
 
-  it('çok hata üstte listelenir ve liste son hata düzelene kadar durur; tek hatada liste yoktur', async () => {
+  it('çok hata üstte listelenir: düzelen satır yerinde kalır, form kabul edilince liste kalkar; tek hatada liste yoktur', async () => {
     const { result, act } = await classForm();
     const forget = [result.current.form.scope.register('name', () => {}), result.current.form.scope.register('level', () => {})];
+    const rows = () => result.current.form.listed.map(({ name, fixed }) => (fixed ? `${name} ✓` : name));
     await act(() => result.current.form.submit());
-    expect(result.current.form.listed).toBe(true);
+    expect(rows()).toEqual(['name', 'level']);
     await act(() => result.current.setValue({ name: '4A', level: '' }));
-    expect(result.current.form.listed).toBe(true);
+    expect(rows()).toEqual(['name ✓', 'level']);
+    await act(() => result.current.setValue({ name: '4A', level: 'B1' }));
+    expect(rows()).toEqual(['name ✓', 'level ✓']);
     await act(() => result.current.form.submit());
-    expect(result.current.form.listed).toBe(false);
+    expect(rows()).toEqual([]);
+    await act(() => result.current.setValue({ name: '4A', level: '' }));
+    await act(() => result.current.form.submit());
+    expect(rows()).toEqual([]);
     // Sayfada yeri olmayan hata tek başına da listelenir: yoksa kimse göremezdi.
     forget.forEach((drop) => drop());
     await act(() => result.current.form.submit());
-    expect(result.current.form.listed).toBe(true);
+    expect(rows()).toEqual(['level']);
   });
 
   it('"kaydedildi" sözü alan değişince kalkar, bekleme ve hata sözü kalkmaz', async () => {

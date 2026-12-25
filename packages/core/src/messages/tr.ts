@@ -450,7 +450,11 @@ export const Form: Messages['Form'] = {
   failed: 'Kaydedilemedi. Yazdıkların duruyor. Yeniden dene.',
 };
 
-export const ErrorSummary: Messages['ErrorSummary'] = { title: (count) => `Düzeltilecek ${num(count)} şey var` };
+export const ErrorSummary: Messages['ErrorSummary'] = {
+  title: (count) => `Düzeltilecek ${num(count)} şey var`,
+  fixed: 'Düzeldi',
+  allFixed: 'Hepsi düzeldi',
+};
 
 export const MultiSelect: Messages['MultiSelect'] = {
   placeholder: 'Bir ya da daha çok seç',

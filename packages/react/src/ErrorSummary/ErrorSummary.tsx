@@ -1,6 +1,6 @@
 import { use, useId } from 'react';
-import { ErrorSummaryTexts, FormContext, useMessages, type ErrorSummaryProps as CoreErrorSummaryProps } from '@ds/core';
-import { ChevronRightIcon } from '@ds/icons';
+import { ErrorSummaryTexts, FormContext, useMessages, type ErrorSummaryProps as CoreErrorSummaryProps, type FormProblem } from '@ds/core';
+import { CheckCircleIcon, ChevronRightIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { Announce } from '../internal/announce.tsx';
@@ -22,14 +22,16 @@ export function ErrorSummary({ errors, title, onSelect, testID, className, id, r
   const auto = useId();
   const box = useMergedRef(ref, arriving);
   if (errors.length === 0) return null;
-  const heading = title ?? messages.title(errors.length);
+  const left = errors.filter(({ fixed }) => !fixed).length;
+  const done = left === 0;
+  const heading = done ? messages.allFixed : (title ?? messages.title(left));
   const name = `${id ?? auto}-title`;
   return (
-    <div ref={box} id={id} role="group" aria-labelledby={name} tabIndex={-1} className={cx('ds-error-summary', className)} data-testid={testID}>
-      {/* Formda odak buraya taşınır ve kutunun adı okunur. Tek başına çizilen listeyi duyuru söyler. */}
-      {!form && <Announce text={heading} />}
+    <div ref={box} id={id} role="group" aria-labelledby={name} tabIndex={-1} className={cx('ds-error-summary', className)} data-done={done || undefined} data-testid={testID}>
+      {/* Formda odak buraya taşınır ve kutunun adı okunur. Tek başına çizilen listeyi ve son düzelen satırı duyuru söyler. */}
+      {(!form || done) && <Announce text={heading} />}
       <p id={name} className="ds-error-summary__title">
-        <StatusIcon status="danger" />
+        {done ? <Icon icon={CheckCircleIcon} tone="inherit" className="ds-status-icon" /> : <StatusIcon status="danger" />}
         <span>{heading}</span>
       </p>
       <ul ref={rows} role="list" className="ds-error-summary__list">
@@ -43,18 +45,29 @@ export function ErrorSummary({ errors, title, onSelect, testID, className, id, r
   );
 }
 
-function Row({ label, message, onPress }: { label?: string | undefined; message: string; onPress: (() => void) | undefined }) {
+/** Düzelen satır aynı yazıyla ve aynı boyda kalır: sonundaki ok tike döner. */
+function Row({ label, message, fixed, onPress }: Pick<FormProblem, 'label' | 'message' | 'fixed'> & { onPress: (() => void) | undefined }) {
+  const messages = useMessages(ErrorSummaryTexts);
   const { props } = usePress({ onPress });
   const words = (
     <span className="ds-error-summary__words">
       {label && <span className="ds-error-summary__name">{label}</span>} <span className={label ? undefined : 'ds-error-summary__name'}>{message}</span>
     </span>
   );
-  if (!onPress) return <div className="ds-error-summary__row">{words}</div>;
+  // Rengi yazınınkidir: koyu yüksek karşıtlıkta yeşil ikon yeşil zeminde kaybolurdu.
+  const tick = fixed && <Icon icon={CheckCircleIcon} tone="inherit" label={messages.fixed} />;
+  const row = { className: cx('ds-error-summary__row', onPress && 'ds-press'), 'data-fixed': fixed || undefined };
+  if (!onPress)
+    return (
+      <div {...row}>
+        {words}
+        {tick}
+      </div>
+    );
   return (
-    <button {...props} type="button" className="ds-error-summary__row ds-press">
+    <button {...props} {...row} type="button">
       {words}
-      <Icon icon={ChevronRightIcon} tone="inherit" />
+      {tick || <Icon icon={ChevronRightIcon} tone="inherit" />}
     </button>
   );
 }

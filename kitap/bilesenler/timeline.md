@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "Timeline"
   - "zaman çizgisi geçmiş olaylar"
+  - "history events activity log feed"
   - "Veri ve içerik"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Timeline
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/timeline--belge) |
+
+## Ne zaman kullanılır
+
+- Bir çocuğun ya da sınıfın geçmişi okunacaksa: ders, damga, rapor.
+- Bir kayda ne zaman ne yapıldığı anlatılacaksa: kuruldu, değişti, silindi.
+- Haftaların nasıl geçeceği anlatılacaksa: “Week 1”, “Week 2”.
 
 ## Canlı örnek
 
@@ -34,32 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/timeline--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir çocuğun ya da sınıfın geçmişi okunacaksa: ders, damga, rapor.
-- Bir kayda ne zaman ne yapıldığı anlatılacaksa: kuruldu, değişti, silindi.
-- Haftaların nasıl geçeceği anlatılacaksa: “Week 1”, “Week 2”.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yapılacak adımlar gösterilecekse: [Stepper](stepper.md)
 - Satıra basılıp ayrıntısına gidilecekse: [ActivityRow](activity-row.md)
 - Olaylar sütun sütun karşılaştırılacaksa: [Table](table.md)
 - Tek bir an yazılacaksa: [Timestamp](timestamp.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -405,12 +394,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `timeline.day` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 | `timeline.dot.sm` | 8 px | `ref.size.8` |
 | `timeline.dot.md` | 12 px | `ref.size.12` |
-| `timeline.dot-color` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `timeline.dot-color` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `timeline.gap.sm` | 8 px | `inner.sm` |
 | `timeline.gap.md` | 16 px | `inner.lg` |
 | `timeline.inset` | 12 px | `inner.md` |
 | `timeline.line` | 2 px | `line-width.divider` |
-| `timeline.line-color` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `timeline.line-color` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `timeline.line-gap` | 4 px | `inner.xs` |
 | `timeline.title.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `timeline.title.md` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |

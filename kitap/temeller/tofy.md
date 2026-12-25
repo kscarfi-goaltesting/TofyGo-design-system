@@ -11,6 +11,8 @@ keywords:
 
 # Tofy
 
+[Tofy'yi Storybook'ta oynatın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-character--belge)
+
 <figure><img src="../.gitbook/assets/tofy/hello.svg" alt="Tofy gülümseyerek el sallıyor."></figure>
 
 ## Nerede durur, nerede durmaz

@@ -1,5 +1,5 @@
 // Sitenin bütün betiği. Olmadığında sayfa yine okunur; burada yalnızca kolaylıklar durur.
-import { search, type Row } from './ara.ts';
+import { fits, flat, nearest, search, type Index } from './ara.ts';
 
 const root = document.documentElement;
 const base = document.querySelector<HTMLScriptElement>('script[data-kok]')!.dataset.kok!;
@@ -164,13 +164,45 @@ const stage = new IntersectionObserver(
 );
 if (!calm.matches) for (const box of all('[data-oynat]')) stage.observe(box);
 
-// ─── Adresteki soru açık gelir ─────────────────────────────────────
-const openQuestion = () => {
+// ─── Listeyi süzme ─────────────────────────────────────────────────
+const sieve = one<HTMLInputElement>('.suzgec input');
+if (sieve) {
+  const word = one('.suzgec [role=status]')!;
+  const families = all<HTMLDetailsElement>('.govde details').map((box) => ({ box, lines: all('tbody tr', box).map((line) => ({ line, text: flat(`${box.firstElementChild!.textContent} ${line.textContent}`) })) }));
+  const sift = () => {
+    const query = sieve.value.trim();
+    let found = 0;
+    for (const { box, lines } of families) {
+      for (const { line, text } of lines) line.hidden = !fits(line.id, text, query);
+      const own = lines.filter(({ line }) => !line.hidden).length;
+      box.hidden = own === 0;
+      box.open = query !== '' && own > 0;
+      found += own;
+    }
+    // İçinde satır kalmayan bölümün başlığı da çekilir.
+    for (const part of all('.bolum')) part.hidden = query !== '' && !one('details:not([hidden])', part);
+    word.textContent = found ? `${found} token` : `“${query}” ile eşleşen token yok. Adından ya da değerinden bir parça yazın.`;
+  };
+  sieve.addEventListener('input', sift);
+  // Aramadan gelen satır süzgeçte gizli kalmasın.
+  addEventListener('hashchange', () => {
+    sieve.value = '';
+    sift();
+  });
+  sift();
+}
+
+// ─── Adresteki yer açık gelir ──────────────────────────────────────
+/** Soru ya da token satırı kapalı bir bölümün içindedir: önce bölümü açılır, sonra yerine gidilir. */
+const openTarget = () => {
   const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (target instanceof HTMLDetailsElement) target.open = true;
+  const box = target?.closest('details');
+  if (!target || !box) return;
+  box.open = true;
+  target.scrollIntoView();
 };
-addEventListener('hashchange', openQuestion);
-openQuestion();
+addEventListener('hashchange', openTarget);
+openTarget();
 
 // ─── İçindekiler ───────────────────────────────────────────────────
 const links = all<HTMLAnchorElement>('.icindekiler a');
@@ -228,9 +260,9 @@ const dialog = one<HTMLDialogElement>('.ara')!;
 const field = one<HTMLInputElement>('input', dialog)!;
 const results = one('#ara-sonuc')!;
 const note = one('.ara__soz', dialog)!;
-let rows: Promise<Row[]> | undefined;
-let chosen = -1;
-const load = () => (rows ??= fetch(`${base}varlik/arama.json`).then((answer) => answer.json() as Promise<Row[]>));
+let index: Promise<Index> | undefined;
+let chosen = 0;
+const load = () => (index ??= fetch(`${base}varlik/arama.json`).then((answer) => answer.json() as Promise<Index>));
 const button = one('[data-ara]');
 button?.addEventListener('pointerenter', () => void load());
 function show(): void {
@@ -254,32 +286,32 @@ dialog.addEventListener('click', (event) => {
 const text = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 async function fill(): Promise<void> {
   const query = field.value;
-  let list: Row[];
+  let list: Index;
   try {
     list = await load();
   } catch {
-    rows = undefined;
+    index = undefined;
     note.textContent = 'Arama listesi inmedi. Bağlantınızı yoklayıp yeniden yazın.';
     return;
   }
   if (query !== field.value) return;
   const found = search(list, query);
+  const near = found.length ? [] : nearest(list, query);
+  // Boş sonuç çıkmaz sokak değildir: benzeyen adlar, o da yoksa başlanacak yerler durur.
+  const shown = [found, near].find(({ length }) => length) ?? search(list, '');
   // Ekranda tek Street Light alanı olur; listede o bölümün açık tonu durur.
-  results.innerHTML = found
+  results.innerHTML = shown
     .map(({ title, slug, line, tone }, index) => `<li role="presentation"><a role="option" id="ara-${index}" aria-selected="false" href="${base}${slug || './'}" tabindex="-1"><svg class="pati" data-ton="${tone === 'street-light' ? 'sun' : tone}" data-theme="light" viewBox="0 0 480 384" aria-hidden="true"><use href="#pati"/></svg><strong>${title.map((part, at) => (at % 2 ? `<mark>${text(part)}</mark>` : text(part))).join('')}</strong><span>${text(line)}</span></a></li>`)
     .join('');
-  field.setAttribute('aria-expanded', String(found.length > 0));
-  note.textContent = found.length ? '' : `“${query}” için sonuç yok. Daha kısa bir sözle deneyin.`;
-  choose(found.length ? 0 : -1);
+  field.setAttribute('aria-expanded', 'true');
+  note.textContent = found.length ? '' : `“${query}” için sonuç yok. ${near.length ? 'En yakın adlar:' : 'Buralardan başlayabilirsiniz:'}`;
+  choose(0);
 }
 function choose(index: number): void {
   chosen = index;
   [...results.children].forEach((row, at) => row.firstElementChild!.setAttribute('aria-selected', String(at === index)));
-  if (index < 0) field.removeAttribute('aria-activedescendant');
-  else {
-    field.setAttribute('aria-activedescendant', `ara-${index}`);
-    results.children[index]!.scrollIntoView({ block: 'nearest' });
-  }
+  field.setAttribute('aria-activedescendant', `ara-${index}`);
+  results.children[index]!.scrollIntoView({ block: 'nearest' });
 }
 field.addEventListener('input', () => void fill());
 field.addEventListener('keydown', (event) => {

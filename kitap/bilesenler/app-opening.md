@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "AppOpening"
   - "açılış ekranı uygulama açılışı"
+  - "splash launch opening intro logo"
   - "Durum"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # AppOpening
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/app-opening--belge) |
+
+## Ne zaman kullanılır
+
+- Uygulama soğuk açılıyorsa: sistemin açılış görüntüsünden hemen sonra.
+- Web uygulaması ilk ekranını hazırlıyorsa.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/app-opening--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Uygulama soğuk açılıyorsa: sistemin açılış görüntüsünden hemen sonra.
-- Web uygulaması ilk ekranını hazırlıyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Uygulama arka plandan dönüyorsa: doğrudan kalınan ekran gelir
 - Bir ekran yükleniyorsa: [LoadingState](loading-state.md)
 - Bir ekrandan öbürüne geçiliyorsa: [ScreenTransition](screen-transition.md)
 - Yalnızca logo gösterilecekse: [Logo](logo.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -165,7 +154,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Amblemsiz marka** | İlk harf amblemin yerine 200 ms'de iner. Boş bir an kalmaz. |
 | **Boş hâl** | Yoktur: ad her zaman çizilir. |
 | **Uzun metin** | Yazı yoktur, ad bir çizimdir. Metin boyu ayarı onu büyütmez. |
-| **Hata hâli** | Uygulama açılamıyorsa hatayı `ErrorState` gösterir. Açılış kendi başına hata söylemez. |
+| **Hata hâli** | Açılış hata söylemez. Bağlantı yoksa yerine `OfflineState` gelir ve yeniden denetir. |
 
 ## Hareket
 

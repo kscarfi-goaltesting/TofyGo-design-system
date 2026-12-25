@@ -5,6 +5,7 @@ tone: finale
 keywords:
   - "CityWindow"
   - "şehir penceresi parmaktan görünen şehir"
+  - "cities paw entrance hero"
   - "Yolculuk"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # CityWindow
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/city-window--belge) |
+
+## Ne zaman kullanılır
+
+- Tablette ve bilgisayarda yeni bir şehre girilirken.
+- Açılış ya da şehir ekranının tek büyük görseli olarak.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/city-window--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Tablette ve bilgisayarda yeni bir şehre girilirken.
-- Açılış ya da şehir ekranının tek büyük görseli olarak.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Şehirler arasından seçim yapılacaksa: [JourneyMap](journey-map.md)
 - Biten şehir gösterilecekse: [Stamp](stamp.md)
 - Becerilerin ilerlemesi gösterilecekse: [SkillProgress](skill-progress.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -346,7 +335,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `city-window.day.afternoon` | `#ffc2b7` | `day.afternoon` |
-| `city-window.day.evening` | açık `#4a3175`, koyu `#8066b4` | `day.evening` |
+| `city-window.day.evening` | açık `#4a3175`, koyu `#8066b4` | `day.evening` |
 | `city-window.day.morning` | `#ffd966` | `day.morning` |
 | `city-window.day.noon` | `#b596e9` | `day.noon` |
 | `city-window.emblem` | `#8350da` | `person.1.fill` |

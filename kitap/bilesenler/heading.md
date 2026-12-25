@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Heading"
   - "başlık manşet"
+  - "title h1 h2 h3 headline"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Heading
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/heading--belge) |
+
+## Ne zaman kullanılır
+
+- Her ekranın en üstünde bir tane.
+- Uzun ekranda yeni bir bölüm başlarken.
+- Kartın adı için: `card` boyu.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/heading--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Her ekranın en üstünde bir tane.
-- Uzun ekranda yeni bir bölüm başlarken.
-- Kartın adı için: `card` boyu.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Sorunun cümlesiyse: [QuestionHeader](question-header.md)
 - Geri butonu ve bir işle birlikte duruyorsa: [PageHeader](page-header.md)
 - Öğretilen kelimeyse: [WordCard](word-card.md)
 - Yalnızca kalın yazılacak bir cümleyse: [Text](text.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

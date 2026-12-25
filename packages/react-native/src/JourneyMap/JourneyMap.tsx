@@ -1,5 +1,5 @@
-import { useMemo, useState, type ReactNode } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View, type TextStyle } from 'react-native';
+import { use, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react';
+import { StyleSheet, Text, useWindowDimensions, View, type HostInstance, type TextStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 import {
@@ -32,6 +32,7 @@ import { animate, fade, settleFrom, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint, emblemRatio } from '../internal/emblem.tsx';
 import { PressBox } from '../internal/press.tsx';
+import { RevealContext } from '../internal/screen.ts';
 import { fromTokens } from '../internal/styles.ts';
 import { useTextScale } from '../internal/text-scale.ts';
 import { fitType } from '../internal/whole-words.ts';
@@ -59,7 +60,7 @@ export function JourneyMap({ testID, style, ref, ...map }: JourneyMapProps) {
 
 const RoadScope = ({ children }: { children: ReactNode }) => <TokensContext value={roadTokens(useTokens())}>{children}</TokensContext>;
 
-function Road({ label, stops, current, reached, onPressStop, onArrive }: CoreJourneyMapProps) {
+function Road({ label, stops, current, reached, onPressStop, scrollToCurrent = false, onArrive }: CoreJourneyMapProps) {
   const messages = useMessages(JourneyMapTexts);
   const reduced = useReducedMotion();
   const t = useTokens();
@@ -91,6 +92,14 @@ function Road({ label, stops, current, reached, onPressStop, onArrive }: CoreJou
     },
   });
   useInterrupt(trip.isWalking, trip.arrive);
+  // Durağın yeri harita kabını ölçünce bellidir.
+  const spot = useRef<HostInstance>(null);
+  const reveal = use(RevealContext);
+  const open = useEffectEvent(() => scrollToCurrent && reveal?.(spot.current, 'middle'));
+  const measured = seen > 0;
+  useEffect(() => {
+    if (measured) open();
+  }, [measured]);
 
   const count = stops.length;
   const road = useMemo(() => journeyRoad(count, isWide ? 'wide' : 'tall'), [count, isWide]);
@@ -155,7 +164,7 @@ function Road({ label, stops, current, reached, onPressStop, onArrive }: CoreJou
             </>
           );
           return (
-            <View key={id} role="listitem" style={[styles.stop, at(road.stops[index]!, place), { width: place }]}>
+            <View key={id} ref={index === here ? spot : undefined} collapsable={false} role="listitem" style={[styles.stop, at(road.stops[index]!, place), { width: place }]}>
               {canPress ? (
                 <PressBox onPress={() => onPressStop(id)} aria-label={said} pressedFill="transparent" radius={t.radius.card}>
                   {face}

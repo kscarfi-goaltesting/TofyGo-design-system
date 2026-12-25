@@ -11,11 +11,26 @@
   flex-direction: column;
   gap: var(--ds-safe-area-screen-gap);
   inline-size: 100%;
-  max-inline-size: calc(var(--_width) + 2 * var(--ds-safe-area-screen-padding));
+  max-inline-size: calc(var(--_width) + 2 * var(--_padding));
   margin-inline: auto;
-  padding: var(--ds-safe-area-screen-padding);
+  padding: var(--_padding);
   --_width: var(--ds-safe-area-screen-width-default);
-  --ds-inset: calc(2 * var(--ds-safe-area-screen-padding));
+  --_padding: var(--ds-safe-area-screen-padding-narrow);
+  --ds-inset: calc(2 * var(--_padding));
+}
+
+/* Tablette kenar genişler. Çubukların içi de aynı kenarda başlar: payı onlara da verilir. */
+/* stylelint-disable-next-line media-query-no-invalid -- `token(...)` derlemede değerine döner, kural çözülmeden okur. */
+@media (min-height: token(breakpoint.md)) {
+  @container (min-width: token(breakpoint.md)) {
+    .ds-safe-area-screen__content {
+      --_padding: var(--ds-safe-area-screen-padding-wide);
+    }
+
+    .ds-safe-area-screen__footer {
+      --ds-bar-side: var(--ds-safe-area-screen-padding-wide);
+    }
+  }
 }
 
 .ds-safe-area-screen__content:where([data-width='wide']) {
@@ -23,20 +38,20 @@
 }
 
 .ds-safe-area-screen__content:where([data-edges~='top']) {
-  padding-block-start: calc(var(--ds-safe-area-screen-padding) + env(safe-area-inset-top));
+  padding-block-start: calc(var(--_padding) + env(safe-area-inset-top));
 }
 
 /* Alt parça varsa onun payını kendisi bırakır. */
 .ds-safe-area-screen__content:where([data-edges~='bottom']:not([data-footer])) {
-  padding-block-end: calc(var(--ds-safe-area-screen-padding) + env(safe-area-inset-bottom));
+  padding-block-end: calc(var(--_padding) + env(safe-area-inset-bottom));
 }
 
 .ds-safe-area-screen__content:where([data-edges~='left']) {
-  padding-inline-start: max(var(--ds-safe-area-screen-padding), env(safe-area-inset-left));
+  padding-inline-start: max(var(--_padding), env(safe-area-inset-left));
 }
 
 .ds-safe-area-screen__content:where([data-edges~='right']) {
-  padding-inline-end: max(var(--ds-safe-area-screen-padding), env(safe-area-inset-right));
+  padding-inline-end: max(var(--_padding), env(safe-area-inset-right));
 }
 
 /* Tek çubuk kendisi yapışır, kap araya girmez. Birden çok çubuk varsa kap yapışır: çubuklar alt alta durur, üst üste binmez. */

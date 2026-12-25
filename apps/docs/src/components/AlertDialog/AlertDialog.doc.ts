@@ -55,6 +55,7 @@ export default {
     ],
     says: ['Delete Class 4B?, alert dialog, Its reports are deleted too. This cannot be undone. Keep class, button.', 'It did not work. Try again.'],
     notes: [
+      'Onaydan sonra pencereyi açan buton da silindiyse odak onun durduğu yerde kalır: okuyucu orada yazan sonucu okur, sonraki Tab oradan sürer.',
       'Onay sürerken okuyucu "Loading" der. İş yapılamazsa hata cümlesi araya girer ve her denemede yeniden okunur.',
       'Native’de ekran okuyucu başlıktan başlar. Android geri tuşu ve iOS’ta iki parmakla Z çizmek vazgeçer.',
       'Onayda yetişkinin telefonu kısaca titreyebilir. Ses çıkmaz.',

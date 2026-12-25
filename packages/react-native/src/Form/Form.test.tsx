@@ -46,14 +46,16 @@ describe('Form', () => {
     expect(say.mock.calls.flat()).not.toContain('2 things to fix');
   });
 
-  it('düzelen alanın hatası ve satırı hemen kalkar, yazarken yeni hata çıkmaz', async () => {
-    const { getByRole, getAllByText, queryByText, getByTestId } = await render(<ClassForm />, adult);
+  it('düzelen alanın hatası kalkar, listedeki satırı yerinde tik alır; yazarken yeni hata çıkmaz', async () => {
+    const { getByRole, getByText, getAllByText, getByTestId } = await render(<ClassForm />, adult);
     await fireEvent.press(getByRole('button', { name: 'Save' }));
     expect(getAllByText('Write a name.', { includeHiddenElements: true })).toHaveLength(2);
     await fireEvent.changeText(getByTestId('name'), 'Blue Whales');
-    expect(queryByText('Write a name.', { includeHiddenElements: true })).toBeNull();
+    expect(getAllByText('Write a name.', { includeHiddenElements: true })).toHaveLength(1);
+    getByRole('button', { name: /Class name.*Write a name\..*Fixed/ });
+    getByText('1 thing to fix');
     await fireEvent.changeText(getByTestId('name'), '');
-    expect(queryByText('Write a name.', { includeHiddenElements: true })).toBeNull();
+    expect(getAllByText('Write a name.', { includeHiddenElements: true })).toHaveLength(1);
   });
 
   it('tek hatada liste çizilmez, cümle alanın altındadır', async () => {

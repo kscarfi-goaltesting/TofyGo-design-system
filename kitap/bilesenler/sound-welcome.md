@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "SoundWelcome"
   - "ilk açılış ses sorusu"
+  - "first run sound permission onboarding"
   - "Durum"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SoundWelcome
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Durum](grup-durum.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Durum](grup-durum.md) | React ve React Native | Çocuk | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/sound-welcome--belge) |
+
+## Ne zaman kullanılır
+
+- Uygulama ilk kez açılıyorsa, ilk soru ekranından önce.
+- Sesler daha önce hiç sorulmadıysa ve çocuk bir sesli oyuna giriyorsa: `size="md"`.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/sound-welcome--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Uygulama ilk kez açılıyorsa, ilk soru ekranından önce.
-- Sesler daha önce hiç sorulmadıysa ve çocuk bir sesli oyuna giriyorsa: `size="md"`.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Kişi ayarını sonradan değiştirecekse: [SoundSettings](sound-settings.md)
 - Çocuk konuşacaksa: mikrofonun butonu: [SpeakButton](speak-button.md)
 - Tek bir ses yeniden dinletilecekse: [AudioButton](audio-button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

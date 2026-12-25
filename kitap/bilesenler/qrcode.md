@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "QRCode"
   - "kare kod karekod okutma"
+  - "qr code scan camera join link"
   - "Veri ve içerik"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # QRCode
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/qrcode--belge) |
+
+## Ne zaman kullanılır
+
+- Öğretmen sınıf kodunu tahtada ya da kâğıtta paylaşacaksa.
+- Bilgisayar ekranından telefona geçilecekse: uygulamayı indirmek, raporu açmak.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/qrcode--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Öğretmen sınıf kodunu tahtada ya da kâğıtta paylaşacaksa.
-- Bilgisayar ekranından telefona geçilecekse: uygulamayı indirmek, raporu açmak.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Kodu okutacak telefon, onu gösteren telefonsa: [Button](button.md)
 - Aynı ekranda başka bir sayfaya gidilecekse: [Link](link.md)
 - Kod yalnızca kopyalanacaksa: [CopyButton](copy-button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -331,8 +320,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `qrcode.padding.sm` | 12 px | `inner.md` |
 | `qrcode.padding.md` | 16 px | `inner.lg` |
 | `qrcode.padding.lg` | 24 px | `space.md` |
-| `qrcode.place.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `qrcode.place.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
+| `qrcode.place.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `qrcode.place.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
 | `qrcode.size.sm` | 128 px | `ref.size.128` |
 | `qrcode.size.md` | 192 px | `ref.size.192` |
 | `qrcode.size.lg` | 240 px | `ref.size.240` |

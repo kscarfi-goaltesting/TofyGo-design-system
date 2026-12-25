@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "Carousel"
   - "kaydırmalı kartlar yana kaydırma slayt"
+  - "slider swipe gallery cards"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Carousel
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/carousel--belge) |
+
+## Ne zaman kullanılır
+
+- Aynı türden kartların bakılması isteğe bağlıdır: şehirler, evde yapılabilecekler.
+- Kart, dar ekranda yan yana sığmayacak kadar büyüktür.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/carousel--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Aynı türden kartların bakılması isteğe bağlıdır: şehirler, evde yapılabilecekler.
-- Kart, dar ekranda yan yana sığmayacak kadar büyüktür.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Kartların hepsi görülmek zorundaysa: [Grid](grid.md)
 - Yetişkin uzun bir listede gezecekse: [Pagination](pagination.md)
 - Ders içindeki sorular arasında: [LessonProgress](lesson-progress.md)
 - Şehirler sırayla açılacaksa: [JourneyMap](journey-map.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -406,10 +395,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `carousel.bleed` | 8 px | `ref.size.8` |
 | `carousel.controls-gap` | 16 px | `space.sm` |
 | `carousel.count` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `carousel.count-text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `carousel.count-text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `carousel.dot` | 8 px | `ref.size.8` |
-| `carousel.dot-current` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `carousel.dot-fill` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `carousel.dot-current` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `carousel.dot-fill` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `carousel.dot-scale` | 0.333 |  |
 | `carousel.dot-wide` | 24 px | `ref.size.24` |
 | `carousel.gap` | 16 px | `space.sm` |

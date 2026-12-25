@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "DropdownMenu"
   - "açılır menü üç nokta"
+  - "menu overflow more actions kebab"
   - "Açılır katman"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # DropdownMenu
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/dropdown-menu--belge) |
+
+## Ne zaman kullanılır
+
+- Bir satır ya da kart için üçten çok iş varsa.
+- Az kullanılan işler ekranda yer kaplamasın isteniyorsa.
+- Listenin görünümü birkaç seçenekle değişiyorsa.
 
 ## Canlı örnek
 
@@ -34,32 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/dropdown-menu--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir satır ya da kart için üçten çok iş varsa.
-- Az kullanılan işler ekranda yer kaplamasın isteniyorsa.
-- Listenin görünümü birkaç seçenekle değişiyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yalnızca bir ya da iki iş varsa: [Button](button.md)
 - Formda bir değer seçilecekse: [Select](select.md)
 - Kullanıcı sayfadan sayfaya geçecekse: [SideNavigation](side-navigation.md)
 - Çocuk ekranındaysa işi kendi butonuyla göster: [Button](button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

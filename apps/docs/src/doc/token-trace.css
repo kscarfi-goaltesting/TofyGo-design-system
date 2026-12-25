@@ -10,17 +10,6 @@
   cursor: crosshair;
 }
 
-.doc-trace__frame {
-  position: absolute;
-  border: var(--ds-line-width-focus) solid var(--ds-border-focus);
-  border-radius: calc(var(--ds-radius-control-xs) / 2);
-  outline: var(--ds-line-width-control) solid var(--ds-surface-raised);
-}
-
-.doc-trace__frame[data-kind='over'] {
-  border-style: dashed;
-}
-
 .doc-trace {
   display: grid;
   gap: var(--ds-space-sm);

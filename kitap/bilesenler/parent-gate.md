@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "ParentGate"
   - "ebeveyn kapısı yetişkin onayı"
+  - "parental gate adult check store settings lock"
   - "Durum"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ParentGate
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/parent-gate--belge) |
+
+## Ne zaman kullanılır
+
+- Mağazanın, dış bağlantının ve ayarların önünde.
+- Çocuk ekranında duran ama yetişkinin yapacağı bir işten önce.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/parent-gate--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Mağazanın, dış bağlantının ve ayarların önünde.
-- Çocuk ekranında duran ama yetişkinin yapacağı bir işten önce.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yetişkin zaten kendi ekranındaysa ve yalnızca onay isteniyorsa: [Dialog](dialog.md)
 - Hesaba kodla giriliyorsa: [PinInput](pin-input.md)
 - Çocuğa sayı sorusu soruluyorsa: [NumberPad](number-pad.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

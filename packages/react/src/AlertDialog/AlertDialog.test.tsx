@@ -104,6 +104,31 @@ describe('AlertDialog', () => {
     expect(onOpenChange.mock.calls).toEqual([[false]]);
   });
 
+  it('silinen şeyin butonu da kalktıysa odak onun durduğu yerde kalır', async () => {
+    function Map() {
+      const [open, setOpen] = useState(false);
+      const [gone, setGone] = useState(false);
+      return (
+        <>
+          <Button>Before</Button>
+          <section aria-label="Map">{gone ? <p>The map is deleted.</p> : <Button onPress={() => setOpen(true)}>Delete the map</Button>}</section>
+          <Button>After</Button>
+          <AlertDialog open={open} onOpenChange={setOpen} title="Delete the map?" description="The stamps on it go too." confirmLabel="Delete it" onConfirm={() => setGone(true)} />
+        </>
+      );
+    }
+    const { getByRole } = await render(<Map />, adult);
+    await userEvent.keyboard('{Tab}{Tab}{Enter}');
+    await expect.element(cancel()).toHaveFocus();
+    await userEvent.keyboard('{Tab}{Enter}');
+    const place = getByRole('region', { name: 'Map' });
+    await expect.element(place).toHaveFocus();
+    expect(getComputedStyle(place.element()).outlineStyle).toBe('none');
+    await userEvent.keyboard('{Tab}');
+    await expect.element(getByRole('button', { name: 'After' })).toHaveFocus();
+    expect(place.element().getAttributeNames()).toEqual(['aria-label', 'style']);
+  });
+
   it('iş yapılamazsa açık kalır, cümleyi okutur ve yeniden denenir; denerken butonlar yerinden oynamaz', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     const { run, done, fail } = task();

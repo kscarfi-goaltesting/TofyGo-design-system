@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "PinInput"
   - "doğrulama kodu tek kullanımlık kod"
+  - "otp code class code verification"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # PinInput
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/pin-input--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk öğretmeninin verdiği sınıf kodunu yazıyorsa.
+- Yetişkin mesajla gelen kodu ya da ebeveyn kodunu giriyorsa.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/pin-input--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk öğretmeninin verdiği sınıf kodunu yazıyorsa.
-- Yetişkin mesajla gelen kodu ya da ebeveyn kodunu giriyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Uzun ya da uzunluğu belli olmayan bir şey yazılacaksa: [TextField](text-field.md)
 - Yetişkin şifre girecekse: [PasswordField](password-field.md)
 - Çocuk bir sorunun cevabını sayıyla verecekse: [NumberPad](number-pad.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -352,17 +341,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `field.border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `field.border-hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
-| `field.correct-border` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
-| `field.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
-| `field.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
-| `field.disabled-fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `field.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `field.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
-| `field.not-yet-border` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
-| `field.read-only-fill` | açık `#efe8fb`, koyu `#241640` | `surface.sunken` |
-| `field.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `field.border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `field.border-hover` | açık `#7345c4`, koyu `#b596e9` | `border.control-hover` |
+| `field.correct-border` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
+| `field.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
+| `field.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
+| `field.disabled-fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `field.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `field.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
+| `field.not-yet-border` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
+| `field.read-only-fill` | açık `#efe8fb`, koyu `#241640` | `surface.sunken` |
+| `field.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `pin-input.dot` | 12 px | `ref.size.12` |
 | `pin-input.gap` | 8 px | `space.xs` |
 | `pin-input.height.lg` | 56 px | `size.control.lg` |

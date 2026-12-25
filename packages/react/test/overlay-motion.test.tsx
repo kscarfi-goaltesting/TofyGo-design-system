@@ -93,8 +93,8 @@ function expectSame(now: ReturnType<typeof lookOf>, then: ReturnType<typeof look
 describe('açılan katman', () => {
   beforeAll(async () => {
     await page.viewport(1000, 800);
-    // Firefox'ta ekran sözden sonra büyüyebilir: o anda açık olan pencere biçim değiştirir, hareketi baştan başlar.
-    while (window.innerWidth !== 1000) await new Promise(requestAnimationFrame);
+    // Firefox'ta ekran sözden sonra, eni ve boyu ayrı ayrı büyür: o anda açık olan pencere biçim değiştirir, hareketi baştan başlar.
+    while (window.innerWidth !== 1000 || window.innerHeight !== 800) await new Promise(requestAnimationFrame);
   });
   afterAll(() => page.viewport(390, 800));
 

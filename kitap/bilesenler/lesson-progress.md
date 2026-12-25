@@ -5,6 +5,7 @@ tone: brand
 keywords:
   - "LessonProgress"
   - "ders ilerlemesi soru sayısı"
+  - "lesson quiz question count progress"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # LessonProgress
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/lesson-progress--belge) |
+
+## Ne zaman kullanılır
+
+- Soru ekranının en üstünde, dersin başından sonuna kadar.
+- Kaç soru olduğu baştan belliyse.
 
 ## Canlı örnek
 
@@ -34,31 +40,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/lesson-progress--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Soru ekranının en üstünde, dersin başından sonuna kadar.
-- Kaç soru olduğu baştan belliyse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Dört becerinin ilerlemesi gösterilecekse: [SkillProgress](skill-progress.md)
 - Bir dosya ya da indirme beklenecekse: [ProgressBar](progress-bar.md)
 - Adımların adı varsa: [Stepper](stepper.md)
 - Yıldızlar gösterilecekse: [TaskStars](task-stars.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -380,15 +369,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `lesson-progress.least` | 48 px | `ref.size.48` |
 | `lesson-progress.print-share` | 0.8 |  |
 | `progress.close-pull` | 16 px | `ref.size.16` |
-| `progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
-| `progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
+| `progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `progress.height.lg` | 20 px | `ref.size.20` |
 | `progress.notch.height` | 8 px | `ref.size.8` |
 | `progress.notch.width` | 2 px | `ref.size.2` |
-| `progress.notch-color` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
+| `progress.notch-color` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
 | `progress.print.size` | 16 px | `ref.size.16` |
 | `progress.print.sway` | 2 px | `ref.size.2` |
-| `progress.print-color` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `progress.print-color` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `progress.radius` | 9999 px | `radius.bar` |
 
 </details>

@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "ChildRow"
   - "çocuk satırı öğrenci satırı"
+  - "student row class list"
   - "Rapor"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ChildRow
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Rapor](grup-rapor.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Rapor](grup-rapor.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/child-row--belge) |
+
+## Ne zaman kullanılır
+
+- Öğretmenin sınıf listesinde.
+- Ebeveynin birden çok çocuğu varken hangisine bakacağını seçerken.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/child-row--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Öğretmenin sınıf listesinde.
-- Ebeveynin birden çok çocuğu varken hangisine bakacağını seçerken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Satır bir çocuğu değil, yapılan bir işi anlatıyorsa: [ActivityRow](activity-row.md)
 - Çocuk kendi hesabını seçiyorsa: [Card](card.md)
 - Birkaç kişi yalnızca küçük işaretleriyle gösteriliyorsa: [AvatarGroup](avatar-group.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

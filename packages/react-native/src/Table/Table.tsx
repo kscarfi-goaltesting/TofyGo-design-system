@@ -14,7 +14,7 @@ import { ChoiceBox } from '../internal/choice.tsx';
 import { RowContext, useContainer } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { LineBox } from '../internal/line-box.tsx';
-import { MovingGroup, Passing, useLate, useMoves } from '../internal/moving.tsx';
+import { MovingGroup, Passing, useLate, useMoves, useShuffle } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { textScale } from '../internal/text-scale.ts';
@@ -73,15 +73,17 @@ function Value({ children, style }: { children: ReactNode; style: (TextStyle | f
   return typeof children === 'string' || typeof children === 'number' ? <Text style={style}>{children}</Text> : children;
 }
 
-/** Sıralanınca satırlar yeni yerlerine kayar; sonradan gelen yerinde belirir, giden solar. Tablonun biçimi değişince kimse oynamaz. */
+/** Sonradan gelen satır yerinde belirir, giden solar, kalan kayar. Sıralanınca hepsi yeni yerinde belirir. Tablonun biçimi değişince kimse oynamaz. */
 function useRowMoves<Row>({ rows, rowId }: Pick<CoreTableProps<Row>, 'rows' | 'rowId'>) {
-  const late = useLate(rows.map(rowId));
+  const ids = rows.map(rowId);
+  const late = useLate(ids);
+  const order = useShuffle(ids);
   const { arriving, ...stays } = useMoves('still');
-  return { stays, arrive: (id: string) => late(id) && arriving };
+  return { stays, order, arrive: (id: string) => (late(id) || order > 0) && arriving };
 }
 
-/** Satırın adı olan sütun iki pay alır, öbürleri birer. */
-const shareOf = <Row,>(column: TableColumn<Row>, primary: TableColumn<Row> | undefined) => ({ flex: column === primary ? 2 : 1, alignItems: column.align === 'end' ? ('flex-end' as const) : ('flex-start' as const) });
+/** Sütunun payı ve yazısının yaslandığı yan. */
+const placeOf = <Row,>(column: TableColumn<Row>, table: FormProps<Row>['table']) => ({ flex: table.shareOf(column), alignItems: column.align === 'end' ? ('flex-end' as const) : ('flex-start' as const) });
 
 /** Geniş kap: satırlar ve sütunlar. */
 function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, size }: FormProps<Row>) {
@@ -90,7 +92,7 @@ function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, si
   const token = t.table;
   // Seçme sütunu kutusu kadardır, beklerken de.
   const box = t.choice.box.sm;
-  const { stays, arrive } = useRowMoves({ rows, rowId });
+  const { stays, order, arrive } = useRowMoves({ rows, rowId });
   const line = [styles.line, { minHeight: token.row[size], gap: token.cellGap, paddingHorizontal: token.padding, paddingVertical: token.cellBlock[size] }];
   // Çizgi satırın payından yer alır, yüksekliğine eklenmez.
   const divider = { paddingTop: token.cellBlock[size] - 1, borderTopWidth: 1, borderTopColor: token.divider };
@@ -104,7 +106,7 @@ function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, si
             </View>
           )}
           {columns.map((column) => (
-            <View key={column.id} role="columnheader" style={shareOf(column, table.primary)}>
+            <View key={column.id} role="columnheader" style={placeOf(column, table)}>
               {table.isSortable(column) ? (
                 <SortButton label={column.header} direction={table.directionOf(column)} end={column.align === 'end'} onPress={() => table.sortBy(column)} />
               ) : (
@@ -113,22 +115,23 @@ function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, si
             </View>
           ))}
         </View>
-        {table.isWaiting
-          ? WAITING.map((index) => (
+        {table.isWaiting ? (
+          WAITING.map((index) => (
               <View key={index} style={[line, divider]}>
                 {table.selects && <View style={{ width: box }} />}
                 {columns.map((column, at) => (
-                  <View key={column.id} style={{ flex: column === table.primary ? 2 : 1 }}>
+                  <View key={column.id} style={{ flex: table.shareOf(column) }}>
                     <Skeleton count={1} label={index + at === 0 ? messages.loading : undefined} />
                   </View>
                 ))}
               </View>
             ))
-          : rows.map((row) => {
+        ) : (
+          <MovingGroup key={order}>
+            {rows.map((row) => {
               const key = rowId(row);
               const selected = table.isSelected(key);
               return (
-                // Yer değiştiren satırlar birbirinin üstünden okunmaz: her satır kendi zeminiyle geçer.
                 <Animated.View key={key} {...stays} role="row" style={[line, divider, { backgroundColor: selected ? token.selected : token.fill }, arrive(key)]}>
                   {table.selects && (
                     <View role="cell">
@@ -136,13 +139,15 @@ function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, si
                     </View>
                   )}
                   {columns.map((column) => (
-                    <View key={column.id} role={column === table.primary ? 'rowheader' : 'cell'} style={shareOf(column, table.primary)}>
+                    <View key={column.id} role={column === table.primary ? 'rowheader' : 'cell'} style={placeOf(column, table)}>
                       <Value style={[column === table.primary ? token.strong[size] : token.type[size], { color: token.text }, column.align === 'end' && styles.end]}>{column.cell(row)}</Value>
                     </View>
                   ))}
                 </Animated.View>
               );
             })}
+          </MovingGroup>
+        )}
       </View>
     </MovingGroup>
   );
@@ -189,7 +194,7 @@ function Cards<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, s
   const { sorted } = table;
   const { fontSize } = token.type[size];
   const { fontScale } = useWindowDimensions();
-  const { stays, arrive } = useRowMoves({ rows, rowId });
+  const { stays, order, arrive } = useRowMoves({ rows, rowId });
   const turn = useFresh(table.isWaiting);
   const box = [styles.line, { width: token.select, height: token.select }];
   const none = rows.length === 0;
@@ -258,33 +263,35 @@ function Cards<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, s
           </Passing>
         ) : (
           <View role="list" aria-label={caption} aria-busy={loading} style={{ gap: token.cardGap }}>
-            {rows.map((row) => {
-              const key = rowId(row);
-              const selected = table.isSelected(key);
-              return (
-                <Animated.View key={key} {...stays} role="listitem" style={[card(selected), arrive(key)]}>
-                  <View style={styles.line}>
-                    {table.selects && (
-                      <View style={box}>
-                        <SelectBox size="md" label={messages.select(rowLabel(row))} checked={selected} onPress={() => table.toggle(key, !selected)} />
-                      </View>
-                    )}
-                    <View style={styles.grow}>
-                      <Value style={[token.strong[size], { color: token.text }]}>{table.primary?.cell(row)}</Value>
-                    </View>
-                  </View>
-                  {facts.map((column) => (
-                    // Ad ve değer tek durakta okunur. Değer, adın en uzun kelimesinin yanına sığmıyorsa altına iner.
-                    <View key={column.id} accessible={isText(column.cell(row))} style={[styles.line, styles.fact, { columnGap: token.cellGap }]}>
-                      <Text style={[t.type.helper, wordOrBelow(word(column.header, t.type.helper)), { color: token.soft }]}>{column.header}</Text>
-                      <View style={styles.value}>
-                        <Value style={[token.type[size], styles.end, { color: token.text }]}>{column.cell(row)}</Value>
+            <MovingGroup key={order}>
+              {rows.map((row) => {
+                const key = rowId(row);
+                const selected = table.isSelected(key);
+                return (
+                  <Animated.View key={key} {...stays} role="listitem" style={[card(selected), arrive(key)]}>
+                    <View style={styles.line}>
+                      {table.selects && (
+                        <View style={box}>
+                          <SelectBox size="md" label={messages.select(rowLabel(row))} checked={selected} onPress={() => table.toggle(key, !selected)} />
+                        </View>
+                      )}
+                      <View style={styles.grow}>
+                        <Value style={[token.strong[size], { color: token.text }]}>{table.primary?.cell(row)}</Value>
                       </View>
                     </View>
-                  ))}
-                </Animated.View>
-              );
-            })}
+                    {facts.map((column) => (
+                      // Ad ve değer tek durakta okunur. Değer, adın en uzun kelimesinin yanına sığmıyorsa altına iner.
+                      <View key={column.id} accessible={isText(column.cell(row))} style={[styles.line, styles.fact, { columnGap: token.cellGap }]}>
+                        <Text style={[t.type.helper, wordOrBelow(word(column.header, t.type.helper)), { color: token.soft }]}>{column.header}</Text>
+                        <View style={styles.value}>
+                          <Value style={[token.type[size], styles.end, { color: token.text }]}>{column.cell(row)}</Value>
+                        </View>
+                      </View>
+                    ))}
+                  </Animated.View>
+                );
+              })}
+            </MovingGroup>
           </View>
         )}
       </View>

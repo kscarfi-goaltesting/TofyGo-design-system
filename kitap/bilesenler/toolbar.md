@@ -5,6 +5,7 @@ tone: accent
 keywords:
   - "Toolbar"
   - "araç çubuğu"
+  - "actions editor bar buttons"
   - "Eylem"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Toolbar
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Eylem](grup-eylem.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Eylem](grup-eylem.md) | React ve React Native | Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/toolbar--belge) |
+
+## Ne zaman kullanılır
+
+- Üç ya da daha çok küçük iş aynı şeye yapılıyorsa: bir ders, bir rapor.
+- İşler sık kullanılıyor ve ikonları tanınıyorsa.
+- Klavyeyle çalışan kişi hepsini tek durakta gezsin istiyorsan.
 
 ## Canlı örnek
 
@@ -34,32 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/toolbar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Üç ya da daha çok küçük iş aynı şeye yapılıyorsa: bir ders, bir rapor.
-- İşler sık kullanılıyor ve ikonları tanınıyorsa.
-- Klavyeyle çalışan kişi hepsini tek durakta gezsin istiyorsan.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Ekranda tek ana iş varsa: [ActionBar](action-bar.md)
 - İşler seyrek kullanılıyorsa: [DropdownMenu](dropdown-menu.md)
 - Seçeneklerden biri seçilecekse: [SegmentedControl](segmented-control.md)
 - Bölümler arasında geçilecekse: [Tabs](tabs.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -370,8 +359,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `toolbar.gap.xs` | 24 px | `space.md` |
 | `toolbar.gap.sm` | 16 px | `inner.lg` |
 | `toolbar.gap.md` | 8 px | `offset.touch` |
-| `toolbar.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
-| `toolbar.separator` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `toolbar.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `toolbar.separator` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `toolbar.separator-height` | 24 px | `ref.size.24` |
 | `toolbar.separator-room` | 8 px | `ref.size.8` |
 

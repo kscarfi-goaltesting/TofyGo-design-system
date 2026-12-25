@@ -169,7 +169,7 @@ function Months({ count, look, onLook, range, onDay, min, max, isUnavailable }: 
   const width = Math.min(7 * token.day.md, (box - (count - 1) * t.dateRangePicker.gap) / count);
   // Kutular kabın iç boşluğuna taşınca yedi gün telefona sığar.
   const short = 7 * token.day.md - width;
-  const narrow = width < t.dateRangePicker.narrow;
+  const narrow = short > 2 * token.overhang;
   const columns = narrow ? Math.max(1, Math.floor((width + token.gap) / (token.day.md + token.gap))) : 7;
   const gap = narrow ? token.gap : 0;
   const dayLook = useDayLook('md', (width + (narrow ? 0 : short) - gap * (columns - 1)) / columns, narrow);

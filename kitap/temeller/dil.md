@@ -10,6 +10,8 @@ keywords:
 
 # Dil
 
+[Örnek sözleri Storybook'ta canlı görün](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-dil--belge)
+
 ## Kime ne kadar
 
 Her kutu bir kelimedir. Bir cümle bundan uzun olmaz.

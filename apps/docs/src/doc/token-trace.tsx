@@ -7,6 +7,7 @@ import { kebab } from '../kebab.ts';
 import { rootOf } from './measure-read.ts';
 import type { Box } from './place.ts';
 import { propertyName } from './property-names.ts';
+import { Ring } from './threads.tsx';
 import { modeOf, useTokenTable, type Mode, type TokenTable } from './token-table.ts';
 import './token-trace.css';
 
@@ -104,15 +105,15 @@ export function useTokenTrace({ id, parts, on }: { id: string; parts: ComponentD
     return picks.map(({ box }, index) => ({ box, index })).filter(({ box }) => x - corner.x >= box.x && x - corner.x <= box.x + box.width && y - corner.y >= box.y && y - corner.y <= box.y + box.height).sort((a, b) => a.box.width * a.box.height - b.box.width * b.box.height)[0]?.index;
   };
   const now = picks[chosen] ?? picks[0];
+  const pointed = over === null ? undefined : picks[over];
   // İçerideki başka bileşenin iç parçaları kendi sayfasındadır; burada yalnızca adıyla durur.
   const listed = picks.filter((pick, index) => (pick.title || pick.name.startsWith(`ds-${id}`)) && picks.findIndex(({ name }) => name === pick.name) === index);
-  const frame = (pick: Pick | undefined, kind: 'now' | 'over') => pick && <span className="doc-trace__frame" data-kind={kind} style={{ left: pick.box.x, top: pick.box.y, width: pick.box.width, height: pick.box.height }} />;
   return {
     veil: on && (
       // Yalnızca fare ve parmak içindir; klavyenin yolu alttaki parça düğmeleridir.
       <div className="doc-trace__veil" ref={veil} aria-hidden="true" onPointerMove={(event) => setOver(at(event.clientX, event.clientY) ?? null)} onPointerLeave={() => setOver(null)} onClick={(event) => setChosen(at(event.clientX, event.clientY) ?? 0)}>
-        {over !== null && picks[over] !== now && frame(picks[over], 'over')}
-        {frame(now, 'now')}
+        {pointed && pointed !== now && <Ring box={pointed.box} dashed />}
+        {now && <Ring box={now.box} />}
       </div>
     ),
     panel: on && (

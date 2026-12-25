@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "KeyboardAwareForm"
   - "klavye açılınca form"
+  - "keyboard avoiding view form"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # KeyboardAwareForm
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | Yalnızca React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | Yalnızca React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/keyboard-aware-form--belge) |
+
+## Ne zaman kullanılır
+
+- Ekranda en az bir yazı alanı vardır.
+- Ana buton klavye açıkken de basılabilmelidir.
+- Form ekrandan uzundur.
 
 ## Canlı örnek
 
@@ -29,31 +36,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/keyboard-aware-form--belge). Önizleme tarayıcıdadır, cihazdaki görünüm değildir.
+Önizleme tarayıcıdadır, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Ekranda en az bir yazı alanı vardır.
-- Ana buton klavye açıkken de basılabilmelidir.
-- Form ekrandan uzundur.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yazı alanı bir pencerenin içindeyse. Pencere klavyeyi kendi izler: [Dialog](dialog.md)
 - Yalnızca rakam girilecekse: [NumberPad](number-pad.md)
 - Web’de. Orada tarayıcı alanı kendisi görünür yere kaydırır
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

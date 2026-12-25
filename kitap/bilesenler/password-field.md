@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "PasswordField"
   - "şifre parola"
+  - "password login secret sign in"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # PasswordField
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/password-field--belge) |
+
+## Ne zaman kullanılır
+
+- Ebeveyn ya da öğretmen hesabına girerken.
+- Yeni bir şifre belirlenirken: `purpose="new"` ve `rules` ile.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/password-field--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Ebeveyn ya da öğretmen hesabına girerken.
-- Yeni bir şifre belirlenirken: `purpose="new"` ve `rules` ile.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Çocuk giriş yapacaksa: çocuk şifre yazmaz, kod girer: [PinInput](pin-input.md)
 - Kısa bir sayı kodu isteniyorsa: [PinInput](pin-input.md)
 - Yazılan gizli değilse: [TextField](text-field.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -360,7 +349,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `field.gap` | 8 px | `space.xs` |
 | `password-field.ring` | 20 px | `ref.size.20` |
-| `password-field.ring-border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `password-field.ring-border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `password-field.rule-gap` | 4 px | `inner.xs` |
 
 </details>

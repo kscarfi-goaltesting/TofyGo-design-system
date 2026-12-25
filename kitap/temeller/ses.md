@@ -12,6 +12,8 @@ keywords:
 
 # Ses ve titreşim
 
+[Sesi ve titreşimi Storybook'taki stüdyoda deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ses--belge#studyo)
+
 <figure><img src="../.gitbook/assets/sema/ses/an.svg" alt="Şehir kutlaması, tek zaman çizgisinde. Damga vururken ses ve en güçlü titreşim aynı karededir. Ardından beş nota gelir, her biri kendi titreşimiyle."></figure>
 
 Bileşen ses çalmaz, **ne olduğunu** söyler: "doğru cevap", "damga basıldı". Oynatıcı o anın sesini ve titreşimini birlikte başlatır.

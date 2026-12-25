@@ -32,6 +32,24 @@ describe('NavigationBar', () => {
     expect(play.mock.calls).toEqual([['tap'], ['tap']]);
   });
 
+  it('menüden açılan sayfa başından başlar; adresi olan öğede bunu yönlendirici yapar', async () => {
+    const page = (href?: string) => (
+      <div data-testid="scroller" style={{ blockSize: 300, overflow: 'auto' }}>
+        <div style={{ blockSize: 900 }} />
+        <NavigationBar items={items.map((item) => ({ ...item, href }))} value="home" onChange={() => {}} />
+      </div>
+    );
+    const { getByTestId, getByRole, update } = await render(page());
+    const scroller = getByTestId('scroller').element();
+    scroller.scrollTop = 200;
+    await userEvent.click(getByRole('button', { name: 'Games' }));
+    expect(scroller.scrollTop).toBe(0);
+    await update(page('#games'));
+    scroller.scrollTop = 200;
+    await userEvent.click(getByRole('link', { name: 'Games' }));
+    expect(scroller.scrollTop).toBe(200);
+  });
+
   it('klavyeyle gezilir: Tab her öğede durur, Enter ve Boşluk açar', async () => {
     const onChange = vi.fn();
     await render(<NavigationBar items={items} value="home" onChange={onChange} />);

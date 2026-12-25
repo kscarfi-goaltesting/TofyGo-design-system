@@ -5,6 +5,7 @@ tone: accent
 keywords:
   - "Link"
   - "bağlantı"
+  - "anchor href url navigation"
   - "Eylem"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Link
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/link--belge) |
+
+## Ne zaman kullanılır
+
+- Cümlenin içinde adı geçen bir sayfayı açmak için.
+- Yardım ya da gizlilik metni gibi ikinci derece bir sayfaya götürmek için.
+- Yetişkin ekranında uygulamanın dışındaki bir adrese çıkmak için.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/link--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Cümlenin içinde adı geçen bir sayfayı açmak için.
-- Yardım ya da gizlilik metni gibi ikinci derece bir sayfaya götürmek için.
-- Yetişkin ekranında uygulamanın dışındaki bir adrese çıkmak için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bir iş yapıyorsa: kaydetmek, göndermek, başlatmak: [Button](button.md)
 - Satırın tamamı bir sayfaya gidiyorsa: [ListItem](list-item.md)
 - Uygulamanın ana sayfaları arasında geçiliyorsa: [NavigationBar](navigation-bar.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -410,13 +399,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `link.icon-drop` | 4 px | `ref.size.4` |
 | `link.icon-size` | 20 px | `ref.size.20` |
 | `link.padding` | 8 px | `space.xs` |
-| `link.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `link.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `link.radius.inline` | 4 px | `radius.inline` |
 | `link.radius.standalone` | 14 px | `radius.control.sm` |
-| `link.text.danger` | açık `#a31c2f`, koyu `#ff8e93` | `text.danger` |
-| `link.text.default` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
-| `link.text.pressed` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `link.text.visited` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `link.text.danger` | açık `#a31c2f`, koyu `#ff8e93` | `text.danger` |
+| `link.text.default` | açık `#7345c4`, koyu `#d7cbf7` | `text.link` |
+| `link.text.pressed` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `link.text.visited` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `link.type` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `link.underline.default` | 2 px | `ref.size.2` |
 | `link.underline.hover` | 3 px | `ref.size.3` |

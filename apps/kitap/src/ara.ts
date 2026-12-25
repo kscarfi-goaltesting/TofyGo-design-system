@@ -1,7 +1,13 @@
-// Arama: başlık, bölüm ve açıklama içinde. Türkçe harflere ve büyük küçük harfe bakmaz.
+// Arama: sayfa, bölüm, eş ad, anlamsal token ve renk kodu içinde. Türkçe harflere ve büyük küçük harfe bakmaz.
 
-/** ad, yol, açıklama, grup, ton, bölümler [çapa, ad], anahtar kelimeler */
+/** ad, yol, açıklama, grup, ton, bölümler [çapa, ad], virgülle ayrılmış eş ad listeleri */
 export type Row = [string, string, string, string, string, [string, string][], string];
+/** ad, değer, ne için. Adı, Token listesi sayfasındaki satırının da kimliğidir. */
+export type TokenRow = [string, string, string];
+export interface Index {
+  rows: Row[];
+  tokens: TokenRow[];
+}
 export interface Hit {
   /** Tek sıradaki parçalar eşleşendir. */
   title: string[];
@@ -9,12 +15,16 @@ export interface Hit {
   line: string;
   tone: string;
 }
+type Scored = Hit & { score: number };
+/** Token'ların satır satır durduğu sayfa. */
+export const tokenPage = 'temeller/token-listesi/';
 
 /** `İlke` ve `ilke`, `Işık` ve `isik` aynıdır. Harf sayısı değişmez: eşleşen yer işaretlenebilir. */
 export const flat = (text: string) => text.replace(/[İIı]/g, 'i').toLowerCase().replace(/[çğöşüâîû]/g, (letter) => 'cgosuaiu'['çğöşüâîû'.indexOf(letter)]!);
 
 /** Çift harf teke iner: `buton` yazan da Button'ı bulur. */
 const thin = (text: string) => text.replace(/(.)\1/g, '$1');
+const wordsIn = (text: string) => [...flat(text).matchAll(/[a-z0-9#-]+/g)].map((match) => match[0]);
 
 /** Söz metnin neresinde: `whole` başlı başına bir kelime, `start` bir kelimenin başı, `middle` ortası. `şık` arayan önce "şık"ı görür, sonra "birleşik"i. */
 function placeOf(word: string, text: string): 'whole' | 'start' | 'middle' | undefined {
@@ -26,21 +36,56 @@ function placeOf(word: string, text: string): 'whole' | 'start' | 'middle' | und
 const keywordScore = { whole: 26, start: 20, middle: 12 } as const;
 const sectionScore = { whole: 20, start: 20, middle: 12 } as const;
 
+// ─── Token ─────────────────────────────────────────────────────────
+
+/** Kodda nasıl yazılırsa yazılsın aynı ad: `var(--tg-motion-press-in)`, `t.motion.pressIn`, `motion.press-in`. */
+const keyOf = (text: string) => flat(text).trim().replace(/^var\(/, '').replace(/^(?:--[a-z]+-|t\.)/, '').replace(/[^a-z0-9]/g, '');
+/** Yazılan renk kodu altı haneye tamamlanır: `#fff`, `8350DA`, `#8350da80`. */
+function colorOf(text: string): string | undefined {
+  const code = /^#?([0-9a-f]{6})(?:[0-9a-f]{2})?$|^#([0-9a-f]{3})$/.exec(text.trim().toLowerCase());
+  return code ? `#${code[1] ?? code[2]!.replace(/./g, '$&$&')}` : undefined;
+}
+/** Token, adının bir parçasıyla ya da satırında geçen sözlerle bulunur. Arama ve sayfadaki süzgeç aynı kuralı okur; `text` düzleştirilmiş satırdır. */
+export function fits(name: string, text: string, query: string): boolean {
+  const key = keyOf(query);
+  return (key !== '' && keyOf(name).includes(key)) || flat(query).split(/\s+/).every((word) => text.includes(word));
+}
+
+/** Kod gibi yazılmayan sözde token'lar sayfaların arasını doldurmasın. */
+const fewTokens = 4;
+function tokenHits(tokens: TokenRow[], query: string): Scored[] {
+  const [key, color, typed] = [keyOf(query), colorOf(query), flat(query).trim()];
+  if (key.length < 2) return [];
+  const isCode = /[#.]|--/.test(query);
+  const found = tokens.flatMap(([name, value, use], order): Scored[] => {
+    const own = keyOf(name);
+    const at = own.indexOf(key);
+    const shade = color ? value.indexOf(color) : -1;
+    // Açık temadaki renk koyudakinden önce gelir: tasarımda görülen odur.
+    const score = shade >= 0 ? (shade < 8 ? 70 : 60) : own === key ? 95 : at === 0 ? (isCode ? 60 : 18) : at > 0 ? (isCode ? 40 : 11) : fits(name, flat(`${value} ${use}`), query) ? 5 : 0;
+    const mark = name.indexOf(typed);
+    return score ? [{ title: mark < 0 ? [name] : [name.slice(0, mark), typed, name.slice(mark + typed.length)], slug: `${tokenPage}#${name}`, line: `${value}. ${use}`, tone: 'calm', score: score - order / 1000 }] : [];
+  });
+  return isCode || color ? found : found.sort((a, b) => b.score - a.score).slice(0, fewTokens);
+}
+
+// ─── Arama ─────────────────────────────────────────────────────────
+
 /** Boş aramada okumaya başlanacak yerler. */
 const starters = ['baslangic/kurulum/', 'baslangic/ilk-ekran/', 'temeller/ilkeler/', 'temeller/renk/', 'bilesenler/', 'metin/yasak-sozler/'];
 
-export function search(rows: Row[], query: string, limit = 12): Hit[] {
+export function search({ rows, tokens }: Index, query: string, limit = 12): Hit[] {
   const asked = flat(query);
   const small = (text: string) => text.toLocaleLowerCase('tr').replaceAll('ı', 'i');
   const typed = small(query);
-  const words = [...asked.matchAll(/[a-z0-9#-]+/g)].map((match) => match[0]);
+  const words = wordsIn(query);
   /** Türkçe harfle yazılan söz başlıkta da öyle durmalı: `şık` arayan `Sık sorulanlar`ı istemez. */
   const exact = (word: string, found: string) => {
     const raw = typed.slice(asked.indexOf(word), asked.indexOf(word) + word.length);
     return raw === word || small(found) === raw;
   };
   if (words.length === 0) return starters.flatMap((slug) => rows.filter((row) => row[1] === slug)).map(([title, slug, line, , tone]) => ({ title: [title], slug, line, tone }));
-  const found: (Hit & { score: number })[] = [];
+  const found: Scored[] = tokenHits(tokens, query);
   for (const [title, slug, description, group, tone, sections, keywords] of rows) {
     const name = flat(title);
     const joined = name.replaceAll(' ', '');
@@ -59,7 +104,8 @@ export function search(rows: Row[], query: string, limit = 12): Hit[] {
       else if (near && joined.includes(word)) score += 30;
       else if (near && thin(joined) === thin(word)) score += 90;
       else if (near && thin(joined).includes(thin(word))) score += 28;
-      else if (known.includes(word)) score += keywordScore[placeOf(word, known)!];
+      // Eş adlar önemine göre dizilidir: kendi listesinde önce yazılan bir parça öndedir.
+      else if (known.includes(word)) score += keywordScore[placeOf(word, known)!] - (known.indexOf(word) - known.lastIndexOf(',', known.indexOf(word))) / 30;
       else if (flat(group).includes(word)) score += 8;
       else if (about.includes(word)) score += 10;
       else missed = true;
@@ -75,5 +121,46 @@ export function search(rows: Row[], query: string, limit = 12): Hit[] {
         if (places.every((place) => place !== undefined)) found.push({ title: [section], slug: `${slug}#${id}`, line: title, tone, score: Math.min(...places.map((place) => sectionScore[place])) - section.length / 10 });
       }
   }
+  return found.sort((a, b) => b.score - a.score).slice(0, limit);
+}
+
+// ─── Boş sonuç ─────────────────────────────────────────────────────
+
+/** Eksik, fazla, yanlış ya da yer değiştirmiş her harf bir adımdır. */
+function steps(a: string, b: string): number {
+  const table = [Array.from({ length: b.length + 1 }, (_, at) => at)];
+  for (let i = 1; i <= a.length; i++) {
+    const row = (table[i] = [i]);
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(table[i - 1]![j]! + 1, row[j - 1]! + 1, table[i - 1]![j - 1]! + Number(a[i - 1] !== b[j - 1]));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j]!, table[i - 2]![j - 2]! + 1);
+    }
+  }
+  return table[a.length]![b.length]!;
+}
+/** 1 aynı söz, 0 hiç benzemeyen. */
+const likeness = (a: string, b: string) => 1 - steps(a, b) / Math.max(a.length, b.length);
+/** Bundan az benzeyen söz önerilmez: ilgisiz öneri boş sonuçtan iyi değildir. */
+const alike = 0.6;
+const channels = (hex: string) => [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16));
+const apart = (a: string, b: string) => Math.hypot(...channels(a).map((value, at) => value - channels(b)[at]!));
+
+/** Arama boş dönünce en yakın adlar: yazım yanlışında benzeyen söz, renk kodunda en yakın renk. */
+export function nearest({ rows, tokens }: Index, query: string, limit = 3): Hit[] {
+  const color = colorOf(query);
+  const [key, words] = [keyOf(query), wordsIn(query)];
+  const named = tokens.map(([name, value, use]): Scored => ({ title: [name], slug: `${tokenPage}#${name}`, line: `${value}. ${use}`, tone: 'calm', score: color ? -Math.min(...(value.match(/#[0-9a-f]{6}/g) ?? []).map((shade) => apart(color, shade))) : likeness(key, keyOf(name)) }));
+  const found = color
+    ? named.filter(({ score }) => Number.isFinite(score))
+    : [
+        ...rows.map(([title, slug, line, , tone, , keywords]): Scored => {
+          const own = [flat(title).replaceAll(' ', ''), ...wordsIn(title)];
+          const known = wordsIn(keywords);
+          // Kendi adına benzeyen, eş adına benzeyenden öndedir.
+          const best = words.map((word) => Math.max(...own.map((name) => likeness(word, name)), ...known.map((name) => likeness(word, name) - 0.02)));
+          return { title: [title], slug, line, tone, score: best.reduce((sum, score) => sum + score, 0) / best.length };
+        }),
+        ...named,
+      ].filter(({ score }) => score >= alike);
   return found.sort((a, b) => b.score - a.score).slice(0, limit);
 }

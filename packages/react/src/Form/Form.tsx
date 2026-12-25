@@ -26,7 +26,7 @@ export function Form({ label, children, actions, validate, onSubmit, errors, pha
   const { phase, problems, listed, missed, scope, submit } = useForm({ validate, check: () => missingIn(root.current, messages.required), onSubmit, errors, phase: given });
 
   // Tek hatada kişi doğrudan alanındadır. Çok hatada önce kaç şey olduğunu duyar.
-  const goToFirst = useEffectEvent(() => (listed ? summary.current?.focus() : scope.focus(problems[0]!.name)));
+  const goToFirst = useEffectEvent(() => (listed.length > 0 ? summary.current?.focus() : scope.focus(problems[0]!.name)));
   useEffect(() => {
     if (missed > 0) goToFirst();
   }, [missed]);
@@ -48,7 +48,7 @@ export function Form({ label, children, actions, validate, onSubmit, errors, pha
           submit();
         }}
       >
-        <ErrorSummary ref={summary} errors={listed ? problems : []} />
+        <ErrorSummary ref={summary} errors={listed} />
         {children}
         <div className="ds-form__foot">
           <FieldMessage message={said} status={phase === 'saved' ? 'correct' : phase === 'failed' ? 'danger' : 'default'} />

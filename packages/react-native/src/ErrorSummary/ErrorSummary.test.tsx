@@ -8,7 +8,7 @@ import { Form } from '../Form/Form.tsx';
 import { ErrorSummary } from './ErrorSummary.tsx';
 
 const adult = { audience: 'adult' } as const;
-const { errorSummary, size } = getTokens({ audience: 'adult' });
+const { errorSummary, fill, size } = getTokens({ audience: 'adult' });
 const errors = [
   { name: 'name', label: 'Class name', message: 'Write a name.' },
   { name: 'level', message: 'Pick a level.' },
@@ -39,6 +39,20 @@ describe('ErrorSummary', () => {
     const { getAllByRole, getByText } = await render(<ErrorSummary errors={[...errors, { name: 'seats', message: 'The class is full.', hasField: false }]} onSelect={() => {}} />, adult);
     expect(getAllByRole('button')).toHaveLength(2);
     getByText('The class is full.');
+  });
+
+  it('düzelen satır yerinde kalır ve tik alır; hepsi düzelince kutu yeşile döner ve bunu söyler', async () => {
+    const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockClear();
+    const { getByRole, getByText, getByTestId, update } = await render(<ErrorSummary errors={errors} onSelect={() => {}} testID="list" />, adult);
+    await update(<ErrorSummary errors={[{ ...errors[0]!, fixed: true }, errors[1]!]} onSelect={() => {}} testID="list" />);
+    getByText('1 thing to fix');
+    const row = getByRole('button', { name: /Class name.*Write a name\..*Fixed/ });
+    expect(flat(row).backgroundColor).toBe(fill.correct.subtle);
+    expect(flat(getByTestId('list')).backgroundColor).toBe(fill.danger.subtle);
+    await update(<ErrorSummary errors={errors.map((each) => ({ ...each, fixed: true }))} onSelect={() => {}} testID="list" />);
+    getByText('All fixed');
+    expect(flat(getByTestId('list')).backgroundColor).toBe(fill.correct.subtle);
+    expect(say.mock.calls.map(([text]) => text)).toEqual(['2 things to fix', '1 thing to fix', 'All fixed']);
   });
 
   it('hata kalmayınca kutu da kalmaz; geldiği yoldan gider', async () => {

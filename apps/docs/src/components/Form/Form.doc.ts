@@ -12,7 +12,7 @@ export default {
   anatomy: {
     story: 'Danger',
     parts: [
-      { name: 'Hata listesi', selector: '.ds-form > .ds-error-summary', text: 'İki ya da daha çok hatada gelir. Satırı alanına götürür.' },
+      { name: 'Hata listesi', selector: '.ds-form > .ds-error-summary', text: 'İki ya da daha çok hatada gelir, kayıt kabul edilene kadar durur. Satırı alanına götürür.' },
       { name: 'Alanlar', selector: '.ds-form > .ds-field', text: 'Hatası olan alan kendi cümlesini altında taşır.' },
       { name: 'Sonuç cümlesi', selector: '.ds-form__foot .ds-field__said', text: 'Kayıt sürüyor, bitti ya da olmadı. Basılan butonun hemen üstündedir.' },
       { name: 'Butonlar', selector: '.ds-form__actions', text: 'Gönderen buton `submit` alır. Yanındaki vazgeçme butonu `quiet` olur.' },
@@ -25,7 +25,7 @@ export default {
     { id: 'mark-optional', audience: 'adult', do: 'Boş bırakılabilen alan işaretli.', dont: 'Zorunlu alanlarda yıldız var.', why: 'Alanların çoğu zorunludur. Azınlığı söylemek ekranı sadeleştirir, yıldızın anlamını sormaz.' },
   ],
   behavior: [
-    { topic: 'Ne zaman denetler', text: 'Gönderince. Yazarken hata göstermez; daha önce gösterdiği hata, alan düzelir düzelmez kalkar.' },
+    { topic: 'Ne zaman denetler', text: 'Gönderince. Yazarken hata göstermez; daha önce gösterdiği hata, alan düzelir düzelmez kalkar ve listedeki satırı yeşile döner.' },
     { topic: 'Odak', text: 'Tek hatada odak alana gider. Birden çok hatada listeye gider ve kaç şeyin düzeltileceği okunur.' },
     { topic: 'Alanın bağı', text: 'Alana `name` ver, gerisini form yapar: hata cümlesi, sonuç rengi ve odak o adla bulunur.' },
     { topic: 'Kendi kurduğun alan', text: '`useFormError(name, focus, label)` hatayı verir, odağı ve listedeki adı bağlar.' },

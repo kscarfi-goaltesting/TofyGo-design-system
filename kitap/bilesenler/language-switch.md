@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "LanguageSwitch"
   - "dil seçimi dil değiştirme"
+  - "locale translation english turkish"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # LanguageSwitch
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/language-switch--belge) |
+
+## Ne zaman kullanılır
+
+- Uygulama birden çok dilde açılıyorsa.
+- Ayarlarda ya da giriş ekranında.
+- Yetişkin ekranında.
 
 ## Canlı örnek
 
@@ -34,31 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/language-switch--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Uygulama birden çok dilde açılıyorsa.
-- Ayarlarda ya da giriş ekranında.
-- Yetişkin ekranında.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Öğrenilen dil seçilecekse: [RadioGroup](radio-group.md)
 - Uzun bir metnin yalnızca bir parçası başka dildeyse: [Text](text.md)
 - Tema değişecekse: [ThemeSwitch](theme-switch.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

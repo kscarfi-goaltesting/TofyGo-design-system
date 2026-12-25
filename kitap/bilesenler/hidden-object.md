@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "HiddenObject"
   - "gizli nesne bulma"
+  - "find object scene search game"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # HiddenObject
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Oyun](grup-oyun.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Oyun](grup-oyun.md) | React ve React Native | Çocuk | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/hidden-object--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk kelimeyi bir sahnenin içinde ararken.
+- Yeni bir şehre girince ilk kelimeler tanıtılırken.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/hidden-object--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk kelimeyi bir sahnenin içinde ararken.
-- Yeni bir şehre girince ilk kelimeler tanıtılırken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir görsel hakkında soru sorulacaksa: [AnswerGroup](answer-group.md)
 - Kelime çizimiyle eşleştirilecekse: [MatchPair](match-pair.md)
 - Sahne yalnızca gösterilecekse: [Image](image.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -383,15 +372,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `character-stage.size.sm` | 96 px | `ref.size.96` |
 | `hidden-object.gap` | 16 px | `space.sm` |
-| `hidden-object.item.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `hidden-object.item.border.found` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
-| `hidden-object.item.border.hint` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
-| `hidden-object.item.border.target` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `hidden-object.item.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `hidden-object.item.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `hidden-object.item.border.found` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
+| `hidden-object.item.border.hint` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
+| `hidden-object.item.border.target` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `hidden-object.item.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `hidden-object.item.fill.found` | `#c8f0d0` | `fill.correct.subtle` |
 | `hidden-object.item.fill.hint` | `#ffecb3` | `fill.not-yet.subtle` |
-| `hidden-object.item.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `hidden-object.item.fill.target` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `hidden-object.item.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `hidden-object.item.fill.target` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 | `hidden-object.item.gap` | 8 px | `space.xs` |
 | `hidden-object.item.height` | 48 px | `size.control.md` |
 | `hidden-object.item.icon-gap` | 4 px | `inner.xs` |
@@ -403,7 +392,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `hidden-object.mark.offset` | 8 px | `ref.size.8` |
 | `hidden-object.mark.size` | 28 px | `ref.size.28` |
 | `hidden-object.max-width` | 680 px | `size.content.default` |
-| `hidden-object.prompt` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `hidden-object.prompt` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `hidden-object.radius` | 24 px | `radius.card` |
 | `hidden-object.remaining` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 | `hidden-object.ring.found` | `#57b269` | `fill.correct.default` |
@@ -412,7 +401,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `hidden-object.ring.line` | 4 px | `ref.size.4` |
 | `hidden-object.ring.outline` | `#241640` | `surface.media` |
 | `hidden-object.ring.radius` | 16 px | `radius.control.md` |
-| `hidden-object.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `hidden-object.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `hidden-object.trace.emblem` | 24 px | `ref.size.24` |
 | `hidden-object.trace.fill` | `#241640` | `surface.media` |
 | `hidden-object.trace.ink` | `#ffffff` | `text.on-media` |

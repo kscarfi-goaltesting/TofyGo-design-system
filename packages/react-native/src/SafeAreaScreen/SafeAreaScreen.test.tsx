@@ -1,9 +1,12 @@
-import { ScrollView, StatusBar, StyleSheet, View, type HostInstance, type ViewStyle } from 'react-native';
+import { getTokens } from '@ds/tokens/native';
+import { Dimensions, ScrollView, StatusBar, StyleSheet, View, type HostInstance, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { createRef, use, type ReactNode } from 'react';
 import { fireEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
+import { ActionBar } from '../ActionBar/ActionBar.tsx';
 import { PressBox } from '../internal/press.tsx';
+import { SpeakButton } from '../SpeakButton/SpeakButton.tsx';
 import { Text } from '../Text/Text.tsx';
 import { SafeAreaScreen } from './SafeAreaScreen.tsx';
 
@@ -11,6 +14,8 @@ const phone: EdgeInsets = { top: 59, right: 0, bottom: 34, left: 0 };
 const Phone = ({ children }: { children: ReactNode }) => <SafeAreaInsetsContext value={phone}>{children}</SafeAreaInsetsContext>;
 /** İçindeki yere kalan payı yazar. */
 const Seen = ({ testID }: { testID: string }) => <View testID={testID} accessibilityHint={JSON.stringify(use(SafeAreaInsetsContext))} />;
+/** Jest'in penceresi tablet boyundadır: kenar geniştir. */
+const side = getTokens({ theme: 'light' }).safeAreaScreen.padding.wide;
 const insetsAt = (element: { props: Record<string, unknown> }) => JSON.parse(element.props.accessibilityHint as string) as EdgeInsets;
 
 describe('SafeAreaScreen', () => {
@@ -46,8 +51,8 @@ describe('SafeAreaScreen', () => {
       );
       return JSON.stringify(toJSON());
     };
-    expect(await widest('default')).toContain(`"maxWidth":${680 + 48}`);
-    expect(await widest('wide')).toContain(`"maxWidth":${1280 + 48}`);
+    expect(await widest('default')).toContain(`"maxWidth":${680 + 2 * side}`);
+    expect(await widest('wide')).toContain(`"maxWidth":${1280 + 2 * side}`);
   });
 
   it('kayan ekranda alttaki pay içeriğin sonundadır', async () => {
@@ -60,7 +65,7 @@ describe('SafeAreaScreen', () => {
     );
     let box = screen.getByText('Istanbul').parent;
     while (box && !box.props.contentContainerStyle) box = box.parent;
-    expect(StyleSheet.flatten(box?.props.contentContainerStyle as ViewStyle)).toMatchObject({ paddingBottom: 24 + 34 });
+    expect(StyleSheet.flatten(box?.props.contentContainerStyle as ViewStyle)).toMatchObject({ paddingBottom: side + 34 });
   });
 
   it('saat ve pil marka zemininde okunan renge geçer, öteki zeminde uygulamanın verdiği renk kalır', async () => {
@@ -143,6 +148,63 @@ describe('SafeAreaScreen', () => {
     screen.mockRestore();
   });
 
+  it('söz duyulunca ekran kaymaz: çubuğun örttüğü mikrofon çekilir, sıradaki sözde geri gelir', async () => {
+    type Box = { scrollTo: (to: object) => void; measureInWindow: (done: (x: number, y: number, width: number, height: number) => void) => void };
+    const scrollTo = jest.spyOn(ScrollView.prototype as unknown as Box, 'scrollTo').mockImplementation(() => {});
+    let top = 0;
+    // Sahte ölçü bütün kutularda ortaktır: kayan ekran 20'den 480'e kadar görünür, mikrofonla cümlesi `top`tan başlar.
+    const measure = jest.spyOn(ScrollView.prototype as unknown as Box, 'measureInWindow').mockImplementation(function (this: unknown, done) {
+      if (this instanceof ScrollView) done(0, 20, 375, 460);
+      else done(20, top, 335, 240);
+    });
+    const talk = (phase: 'processing' | 'heard') => (
+      <SafeAreaScreen scroll>
+        <SpeakButton text="I like cats." phase={phase} onStart={() => {}} onStop={() => {}} testID="mic" />
+      </SafeAreaScreen>
+    );
+    // Yukarıda duran mikrofon çubuğa değmez, aşağıda duran değer.
+    for (const [at, gone] of [[100, false], [300, true]] as const) {
+      top = at;
+      const { getByTestId, update, unmount } = await render(talk('processing'));
+      const mic = () => {
+        let whole = getByTestId('mic', { includeHiddenElements: true });
+        while (StyleSheet.flatten(whole.props.style as ViewStyle)?.pointerEvents === undefined) whole = whole.parent!;
+        return whole;
+      };
+      let box = mic();
+      while (!box.props.contentContainerStyle) box = box.parent!;
+      const height = (value: number) => fireEvent(box, 'layout', { nativeEvent: { layout: { width: 375, height: value } } });
+      await height(600);
+      await update(talk('heard'));
+      await height(460);
+      expect(scrollTo).not.toHaveBeenCalled();
+      expect(StyleSheet.flatten(mic().props.style as ViewStyle)).toMatchObject(gone ? { opacity: 0, pointerEvents: 'none' } : { opacity: 1 });
+      expect(mic().props['aria-hidden']).toBe(gone || undefined);
+      await update(talk('processing'));
+      expect(StyleSheet.flatten(mic().props.style as ViewStyle)).toMatchObject({ opacity: 1 });
+      await unmount();
+    }
+    scrollTo.mockRestore();
+    measure.mockRestore();
+  });
+
+  it('tablette kenar genişler, yatay telefonda dar kalır; alttaki çubuk içerikle aynı kenarda başlar', async () => {
+    const { narrow, wide } = getTokens({ theme: 'light' }).safeAreaScreen.padding;
+    expect(wide).toBeGreaterThan(narrow);
+    for (const [width, height, padding] of [[390, 844, narrow], [844, 390, narrow], [820, 1180, wide]] as const) {
+      const size = jest.spyOn(Dimensions, 'get').mockReturnValue({ width, height, scale: 2, fontScale: 1 });
+      const { getByTestId, unmount } = await render(
+        <SafeAreaScreen footer={<ActionBar testID="bar"><Text>Check</Text></ActionBar>}>
+          <View testID="inside" />
+        </SafeAreaScreen>,
+      );
+      expect(getByTestId('inside').parent).toHaveStyle({ paddingHorizontal: padding });
+      expect(getByTestId('bar')).toHaveStyle({ paddingLeft: padding, paddingRight: padding });
+      await unmount();
+      size.mockRestore();
+    }
+  });
+
   it('kayan ekranda alttaki çubuktan taşan karakter son öğeyi örtmez: içeriğin sonunda ona da yer vardır', async () => {
     const screen = await render(
       <SafeAreaScreen scroll footer={<Text>Bar</Text>}>
@@ -151,6 +213,6 @@ describe('SafeAreaScreen', () => {
     );
     let box = screen.getByText('Istanbul').parent;
     while (box && !box.props.contentContainerStyle) box = box.parent;
-    expect(StyleSheet.flatten(box?.props.contentContainerStyle as ViewStyle)).toMatchObject({ paddingBottom: 24 + 24 });
+    expect(StyleSheet.flatten(box?.props.contentContainerStyle as ViewStyle)).toMatchObject({ paddingBottom: side + 24 });
   });
 });

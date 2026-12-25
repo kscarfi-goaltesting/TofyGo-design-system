@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "HintText"
   - "alan açıklaması yardım yazısı"
+  - "hint help description field"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # HintText
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/hint-text--belge) |
+
+## Ne zaman kullanılır
+
+- Sistemde hazırı olmayan bir kontrol kurduysan ve adı tek başına yetmiyorsa.
+- Seçimin nerede görüneceği ya da kimin göreceği baştan bilinmeliyse.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/hint-text--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Sistemde hazırı olmayan bir kontrol kurduysan ve adı tek başına yetmiyorsa.
-- Seçimin nerede görüneceği ya da kimin göreceği baştan bilinmeliyse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Alan hazırsa: `description` aynı işi yapar: [TextField](text-field.md)
 - Sonuç ya da hata söylenecekse: [FieldMessage](field-message.md)
 - Bir paragraf yazılacaksa: [Text](text.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

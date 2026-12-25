@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "EmptyState"
   - "boş durum sonuç yok veri yok"
+  - "empty blank no results zero"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # EmptyState
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/empty-state--belge) |
+
+## Ne zaman kullanılır
+
+- Pasaportta ilk damga, listede ilk kayıt beklenirken.
+- Arama ya da süzgeç hiçbir şey bulmadığında.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/empty-state--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Pasaportta ilk damga, listede ilk kayıt beklenirken.
-- Arama ya da süzgeç hiçbir şey bulmadığında.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - İçerik yoldaysa: [Skeleton](skeleton.md)
 - Bağlantı yoksa: [OfflineState](offline-state.md)
 - Günün işi bittiyse: [DayDone](day-done.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -323,7 +312,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `empty-state.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
+| `empty-state.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 | `empty-state.gap` | 24 px | `space.md` |
 | `empty-state.padding.md` | 24 px | `space.md` |
 | `empty-state.padding.lg` | 48 px | `space.xl` |

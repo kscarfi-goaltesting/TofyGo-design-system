@@ -5,6 +5,7 @@ tone: finale
 keywords:
   - "InkCounter"
   - "mürekkep sayacı puan"
+  - "points xp coins score counter"
   - "Yolculuk"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # InkCounter
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ink-counter--belge) |
+
+## Ne zaman kullanılır
+
+- Ana ekranın ya da pasaportun üstünde toplam mürekkep görünecekse.
+- Biten görev yeni damlalar kazandırınca.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ink-counter--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Ana ekranın ya da pasaportun üstünde toplam mürekkep görünecekse.
-- Biten görev yeni damlalar kazandırınca.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Gelinen günler sayılacaksa: [VisitedDays](visited-days.md)
 - Bir görevin sonucu gösterilecekse: [TaskStars](task-stars.md)
 - Bildirim sayısı gösterilecekse: [Indicator](indicator.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -334,7 +323,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `ink-counter.gap.sm` | 4 px | `inner.xs` |
 | `ink-counter.gap.md` | 8 px | `space.xs` |
 | `ink-counter.gap.lg` | 8 px | `space.xs` |
-| `ink-counter.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `ink-counter.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `ink-counter.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `ink-counter.type.md` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
 | `ink-counter.type.lg` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |

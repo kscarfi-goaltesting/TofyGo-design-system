@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "FileUpload"
   - "dosya yükleme dosya yükle belge ekle"
+  - "file attachment dropzone browse"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # FileUpload
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/file-upload--belge) |
+
+## Ne zaman kullanılır
+
+- Öğretmen kelime listesi ya da sınıf listesi yükler.
+- Dosyanın türü ve boyu baştan bellidir.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/file-upload--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Öğretmen kelime listesi ya da sınıf listesi yükler.
-- Dosyanın türü ve boyu baştan bellidir.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Çocuk ekranında. Çocuktan dosya ve fotoğraf istenmez
 - Çocuğun resmi gösterilecekse. Fotoğraf yerine hayvanlı avatar vardır: [Avatar](avatar.md)
 - Birkaç satır yazı yetiyorsa: [Textarea](textarea.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -505,37 +494,37 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `file-upload.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
-| `file-upload.choose-fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `file-upload.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
+| `file-upload.choose-fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
 | `file-upload.choose-height.md` | 40 px | `size.control.sm` |
 | `file-upload.choose-height.lg` | 48 px | `size.control.md` |
 | `file-upload.choose-padding` | 20 px | `inner.xl` |
 | `file-upload.choose-padding-block` | 8 px | `inner.sm` |
 | `file-upload.choose-radius.md` | 14 px | `radius.control.sm` |
 | `file-upload.choose-radius.lg` | 16 px | `radius.control.md` |
-| `file-upload.choose-text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `file-upload.choose-text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `file-upload.choose-type.md` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `file-upload.choose-type.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
-| `file-upload.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
-| `file-upload.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
-| `file-upload.disabled-fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `file-upload.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `file-upload.drop-fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `file-upload.drop-text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `file-upload.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
+| `file-upload.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
+| `file-upload.disabled-fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `file-upload.disabled-text` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `file-upload.drop-fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `file-upload.drop-text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `file-upload.drop-type` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
-| `file-upload.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
+| `file-upload.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `file-upload.gap` | 16 px | `space.sm` |
 | `file-upload.name` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
 | `file-upload.padding.md` | 24 px | `space.md` |
 | `file-upload.padding.lg` | 32 px | `space.lg` |
 | `file-upload.place.md` | 48 px | `ref.size.48` |
 | `file-upload.place.lg` | 64 px | `ref.size.64` |
-| `file-upload.place-fill` | açık `#efe8fb`, koyu `#241640` | `surface.sunken` |
+| `file-upload.place-fill` | açık `#efe8fb`, koyu `#241640` | `surface.sunken` |
 | `file-upload.place-radius.md` | 16 px | `radius.inner` |
 | `file-upload.place-radius.lg` | 24 px | `radius.card` |
-| `file-upload.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `file-upload.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `file-upload.radius` | 24 px | `radius.card` |
-| `file-upload.row-fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `file-upload.row-fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `file-upload.row-gap` | 8 px | `space.xs` |
 | `file-upload.row-padding` | 16 px | `space.sm` |
 | `file-upload.row-radius` | 16 px | `radius.inner` |

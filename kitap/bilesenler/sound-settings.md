@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "SoundSettings"
   - "ses ayarları titreşim müzik efekt"
+  - "sound music haptics vibration settings mute"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SoundSettings
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/sound-settings--belge) |
+
+## Ne zaman kullanılır
+
+- Ayarlar ekranında, `ParentGate` arkasında ya da çocuğun kendi ayarlarında.
+- Uygulamanın efekti, titreşimi ya da müziği varsa.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/sound-settings--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Ayarlar ekranında, `ParentGate` arkasında ya da çocuğun kendi ayarlarında.
-- Uygulamanın efekti, titreşimi ya da müziği varsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Uygulama ilk kez açılıyorsa: tek soru yeter: [SoundWelcome](sound-welcome.md)
 - Açılacak şey ses değilse: hatırlatma, haftalık rapor: [Switch](switch.md)
 - Öğretilen kelimenin sesi susturulacaksa: o ses yalnızca dokununca çalar, ayarı yoktur: [AudioButton](audio-button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -413,7 +402,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `choice.padding-block` | 8 px | `inner.sm` |
 | `choice.text-gap` | 2 px | `ref.size.2` |
 | `choice.type.md` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
-| `divider.fill` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `divider.fill` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
 | `divider.radius` | 9999 px | `radius.bar` |
 | `divider.thickness` | 2 px | `line-width.divider` |
 | `sound-settings.column-gap` | 24 px | `space.md` |

@@ -5,12 +5,14 @@
 export interface StateRow {
   /** Hâlin uygulandığı parça. Verilmezse örnekteki ilk basılan öğe. */
   target?: string;
+  /** Bileşen dar yerde başka bir biçime geçiyor ve `target` orada çizilmiyorsa basılan parça. */
+  narrow?: string;
   /** Klavye odağının durduğu öğe. Verilmezse parçanın kendisi ya da içindeki ilk durak. */
   focus?: string;
   /** Verilmezse ilk hikâye. */
   story?: string;
-  /** Çok parçalı bileşen: hücre bütünü değil, parçanın çevresini gösterir. `wide`: geniş ekrandaki dizilişiyle. */
-  close?: true | 'wide';
+  /** Çok parçalı bileşenin tanındığı en (px). Hücre bundan dar açılmaz: bileşen bütün eniyle durur, uzunsa yalnızca boyu kesilir. */
+  close?: number;
   /** Odak gelince bileşenin kendisinin işaretlediği parça: imlecin durduğu kutu. */
   active?: string;
   /** Yazı alanı: basılı hâli yoktur. */
@@ -19,7 +21,6 @@ export interface StateRow {
 
 const field: StateRow = { target: '.ds-field__box', focus: '.ds-field__control', field: true };
 const slider: StateRow = { target: '.ds-slider__rail', focus: '.ds-slider__input' };
-const close: StateRow = { close: true };
 /** Kendisi basılan bileşenler ve yazı alanları. Eksik kalanı `docs-check` söyler. */
 export const stateRows: Record<string, StateRow> = {
   Accordion: {},
@@ -27,55 +28,55 @@ export const stateRows: Record<string, StateRow> = {
   AnswerGroup: {},
   AnswerOption: {},
   AudioButton: {},
-  AudioPlayer: { close: true, target: '.ds-play-button' },
+  AudioPlayer: { target: '.ds-play-button', close: 320 },
   Breadcrumbs: {},
   Button: {},
-  Calendar: { close: true, target: '.ds-calendar__day.ds-press:not([aria-disabled="true"], [data-outside])' },
+  Calendar: { target: '.ds-calendar__day.ds-press:not([aria-disabled="true"], [data-outside])', close: 336 },
   Card: { story: 'Pressable' },
   Checkbox: {},
-  CheckboxGroup: close,
+  CheckboxGroup: { close: 240 },
   ChildRow: {},
   Chip: {},
-  CityWindow: { target: '.ds-emblem-window__segment[data-own]', focus: '.ds-city-window', close: 'wide' },
+  CityWindow: { close: 480 },
   Collapsible: {},
   Combobox: field,
   CopyButton: {},
   DatePicker: field,
   DateRangePicker: field,
-  ErrorSummary: { target: '.ds-error-summary__row', close: true },
+  ErrorSummary: { target: '.ds-error-summary__row', close: 320 },
   FileUpload: {},
-  FilterBar: { close: 'wide' },
+  FilterBar: { close: 640 },
   FlashCard: {},
   GameCard: {},
-  HiddenObject: { target: '.ds-hidden-object__item:not([aria-current])', close: true },
+  HiddenObject: { target: '.ds-hidden-object__item:not([aria-current])', close: 320 },
   HintButton: {},
   IconButton: {},
-  JourneyMap: { story: 'GoingBack', close: true },
+  JourneyMap: { story: 'GoingBack', close: 320 },
   LanguageSwitch: { target: '.ds-segmented-control__segment:not([data-selected])' },
   LetterTile: {},
   Link: { target: '.ds-link' },
   ListItem: {},
-  MatchPair: close,
+  MatchPair: { close: 320 },
   MemoryTile: {},
   NavigationBar: { target: '.ds-navigation__item:not([aria-current])' },
   MultiSelect: field,
   NumberInput: field,
-  NumberPad: close,
-  Pagination: { target: '.ds-pagination__page:not([aria-current])', close: 'wide' },
-  PassportPage: { story: 'Pressable', close: true },
+  NumberPad: { close: 280 },
+  Pagination: { target: '.ds-pagination__page:not([aria-current])', narrow: '.ds-icon-button', close: 600 },
+  PassportPage: { story: 'Pressable', close: 320 },
   PasswordField: field,
   PinInput: { target: '.ds-pin-input', active: '.ds-pin-input__cell', field: true },
-  RadioGroup: close,
+  RadioGroup: { close: 240 },
   RangeSlider: slider,
   SearchField: field,
   SegmentedControl: { target: '.ds-segmented-control__segment:not([data-selected])' },
   Select: field,
-  SideNavigation: { target: '.ds-navigation__item:not([aria-current])', close: true },
+  SideNavigation: { target: '.ds-navigation__item:not([aria-current])', close: 240 },
   Slider: slider,
   SpeakButton: {},
-  SpellRow: { target: '.ds-spell-row__tray .ds-letter', close: true },
+  SpellRow: { target: '.ds-spell-row__tray .ds-letter', close: 320 },
   Switch: {},
-  Table: { target: '.ds-table__sort', close: 'wide' },
+  Table: { target: '.ds-table__sort', close: 640 },
   Tabs: { target: '.ds-tabs__tab:not([aria-selected="true"])' },
   TagInput: field,
   TextField: field,

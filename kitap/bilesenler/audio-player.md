@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "AudioPlayer"
   - "ses oynatıcı ses çalar hikâye dinleme"
+  - "story podcast play pause transcript"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # AudioPlayer
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/audio-player--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk bir hikâye ya da uzun bir metin dinleyecekse.
+- Ses on saniyeden uzunsa ve geri alınması gerekecekse.
+- Ebeveyn bir ders kaydını dinleyecekse.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/audio-player--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk bir hikâye ya da uzun bir metin dinleyecekse.
-- Ses on saniyeden uzunsa ve geri alınması gerekecekse.
-- Ebeveyn bir ders kaydını dinleyecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir kelime ya da cümle çalınacaksa: [AudioButton](audio-button.md)
 - Görüntü de varsa: [VideoPlayer](video-player.md)
 - Yalnızca ne kadar kaldığı gösterilecekse: [ProgressBar](progress-bar.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -385,22 +374,22 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `audio-player.chip.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `audio-player.chip.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `audio-player.chip.gap` | 8 px | `space.xs` |
 | `audio-player.chip.height` | 48 px | `size.control.md` |
 | `audio-player.chip.padding` | 16 px | `inner.lg` |
-| `audio-player.chip.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
+| `audio-player.chip.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
 | `audio-player.chip.radius` | 16 px | `radius.control.md` |
-| `audio-player.chip.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `audio-player.chip.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `audio-player.chip.type` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `audio-player.gap` | 16 px | `space.sm` |
 | `audio-player.max-width.md` | 480 px | `ref.size.480` |
 | `audio-player.max-width.lg` | 640 px | `ref.size.640` |
 | `audio-player.message` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
-| `audio-player.words.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `audio-player.words.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `audio-player.words.padding` | 24 px | `space.md` |
 | `audio-player.words.radius` | 16 px | `radius.inner` |
-| `audio-player.words.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `audio-player.words.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `audio-player.words.type` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 
 </details>

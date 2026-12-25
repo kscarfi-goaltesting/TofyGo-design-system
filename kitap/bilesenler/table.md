@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "Table"
   - "tablo sütunlar kayıtlar"
+  - "data grid columns rows sort"
   - "Veri ve içerik"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Table
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/table--belge) |
+
+## Ne zaman kullanılır
+
+- Yetişkin birkaç kaydı aynı sütunlara bakarak karşılaştırır: kelime listeleri, haftalar.
+- Satırlar sıralanır ya da birkaçı birlikte seçilir.
 
 ## Canlı örnek
 
@@ -34,31 +40,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/table--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Yetişkin birkaç kaydı aynı sütunlara bakarak karşılaştırır: kelime listeleri, haftalar.
-- Satırlar sıralanır ya da birkaçı birlikte seçilir.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir kaydın bilgileri gösterilecekse: [DescriptionList](description-list.md)
 - Satırda yalnızca bir ad ve bir ok varsa: [ListItem](list-item.md)
 - Çocukların başarısı sıralanacaksa. Hiçbir ekranda sıralama ve kıyas yoktur
 - Çocuk ekranında. Sütunlu bilgi çocuğa göre değildir: [Card](card.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -168,6 +157,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | 600 px altında her satır bir karttır. Başlığı `primary` sütunudur, öbür sütunların adı değerin yanında yazar. Seçme ve sıralama kartların üstünde tek satırdır. |
+| **Sütunların eni** | `primary` sütunu iki, öbürleri birer pay alır. Başka bir oran için sütuna `share` ver. En, içerikten gelmediği için satırlar yüklenince başlıklar kaymaz. |
 | **Boylar** | Satır 40, 48 ya da 56 px’tir. İçine konan bir Badge satırı uzatmaz. |
 | **Sıralama** | Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Büyük yazıda bu ikisi alt satıra iner. Satırları uygulama sıralar. |
 | **Seçme** | `selected` verilince kutular gelir. Hepsini seçen kutu, satırların kutularıyla aynı sütunda en üsttedir. Başka sayfada seçilen satırlar korunur. |
@@ -394,6 +384,7 @@ export default function Example() {
 | `align` | `'start' \| 'end'` |  | Sayı sütunu sona yaslanır. |
 | `primary` | `boolean` |  | Dar kapta kartın başlığı olan sütun. Bir tane. |
 | `sortable` | `boolean` |  | Başlığına basınca sıralansın mı? |
+| `share` | `number` |  | Geniş kapta sütunun payı. Verilmezse satırın adı olan sütun iki, öbürleri bir pay alır. Satırlar gelince sütunlar yerinden oynamaz. |
 
 ### TableSort
 
@@ -433,29 +424,29 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `table.cell-block.sm` | 8 px | `ref.size.8` |
 | `table.cell-block.md` | 12 px | `ref.size.12` |
 | `table.cell-gap` | 16 px | `space.sm` |
-| `table.divider` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `table.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `table.divider` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `table.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `table.gap` | 16 px | `space.sm` |
 | `table.header` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 | `table.order-basis` | 10 |  |
 | `table.padding` | 16 px | `space.sm` |
-| `table.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `table.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `table.radius` | 24 px | `radius.card` |
 | `table.row.xs` | 40 px | `ref.size.40` |
 | `table.row.sm` | 48 px | `ref.size.48` |
 | `table.row.md` | 56 px | `ref.size.56` |
 | `table.select` | 48 px | `size.touch` |
-| `table.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
-| `table.selected-border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `table.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `table.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `table.selected-border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `table.soft` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `table.sort-gap` | 4 px | `inner.xs` |
 | `table.sort-pad` | 8 px | `ref.size.8` |
 | `table.sort-radius` | 12 px | `radius.control.xs` |
-| `table.sorted` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
+| `table.sorted` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
 | `table.strong.xs` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
 | `table.strong.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `table.strong.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
-| `table.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `table.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `table.type.xs` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `table.type.sm` | Atkinson Hyperlegible Next 400, 16/1.2 | `type.field.sm` |
 | `table.type.md` | Atkinson Hyperlegible Next 400, 18/1.2 | `type.field.md` |
