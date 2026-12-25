@@ -74,13 +74,13 @@
       "yukari"
     ],
     "kind": "synth",
-    "level": -22.6,
+    "level": -23.3,
     "duration": 300,
-    "audible": 279,
+    "audible": 265,
     "gain": 1,
     "beats": [
       0,
-      90
+      47
     ],
     "when": "Ayar açıldı"
   },
@@ -89,13 +89,13 @@
       "asagi"
     ],
     "kind": "synth",
-    "level": -22.7,
+    "level": -23.1,
     "duration": 300,
-    "audible": 278,
+    "audible": 266,
     "gain": 1,
     "beats": [
       0,
-      90
+      47
     ],
     "when": "Ayar kapandı"
   },
@@ -104,13 +104,13 @@
       "yukari"
     ],
     "kind": "synth",
-    "level": -22.6,
+    "level": -23.3,
     "duration": 300,
-    "audible": 279,
+    "audible": 265,
     "gain": 1,
     "beats": [
       0,
-      90
+      47
     ],
     "when": "Sıra sende: bitince mikrofon açılır"
   },
@@ -119,13 +119,13 @@
       "asagi"
     ],
     "kind": "synth",
-    "level": -22.7,
+    "level": -23.1,
     "duration": 300,
-    "audible": 278,
+    "audible": 266,
     "gain": 1,
     "beats": [
       0,
-      90
+      47
     ],
     "when": "Kayıt bitti"
   },

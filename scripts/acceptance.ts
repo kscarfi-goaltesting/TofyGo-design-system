@@ -837,9 +837,8 @@ async function studio(): Promise<Outcome> {
       });
       if (empty.length) say(moment, `${empty.join(', ')} şeridi boş, nedeni yazmıyor`);
       if (spill > 0) say(moment, `sayfa ${spill} px taşıyor`);
-      if (still) continue;
-      if (!drawn.strike && !unseen.includes(moment)) say(moment, 'görüntünün vuruşu bulunamadı');
-      if (drawn.wave !== sounds.has(moment)) say(moment, drawn.wave ? 'sesi yok ama dalgası çizili' : 'dalgası çizilmedi');
+      if (!still && !drawn.strike && !unseen.includes(moment)) say(moment, 'görüntünün vuruşu bulunamadı');
+      if (!still && drawn.wave !== sounds.has(moment)) say(moment, drawn.wave ? 'sesi yok ama dalgası çizili' : 'dalgası çizilmedi');
       for (const device of ['Android', 'Tarayıcı', 'iPhone']) {
         await page.locator('.doc-studio__device label', { hasText: device }).click();
         const gap = Number((await page.locator('.doc-studio__verdict').getAttribute('data-gap')) ?? 0);

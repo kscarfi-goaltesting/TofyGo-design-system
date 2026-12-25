@@ -95,6 +95,25 @@ describe('ButtonGroup', () => {
     expect(corners(buttonsIn(screen)[0]!)).toEqual(expected('OiiO'));
   });
 
+  it('dizilişi ilk ölçüyle belli olan grup o zamana kadar görünmez; dizilişi belli olan hemen görünür', async () => {
+    const screen = await render(
+      <ButtonGroup testID="group" label="Text size">
+        {two}
+      </ButtonGroup>,
+    );
+    for (const button of buttonsIn(screen)) expect(button).not.toBeVisible();
+    await place(screen, 200, [150, 140]);
+    for (const button of buttonsIn(screen)) expect(button).toBeVisible();
+    for (const known of [{ orientation: 'vertical' }, { layout: 'spaced' }] as const) {
+      const group = await render(
+        <ButtonGroup label="Text size" {...known}>
+          {two}
+        </ButtonGroup>,
+      );
+      for (const button of buttonsIn(group)) expect(button).toBeVisible();
+    }
+  });
+
   it('pencerenin eni değişince yer yeniden ölçülür: sığmayan grup ikiye bölünmüş kalmaz', async () => {
     const [window, device] = [Dimensions.get('window'), Dimensions.get('screen')];
     const turn = (width: number) => act(async () => Dimensions.set({ window: { ...window, width }, screen: device }));
@@ -115,6 +134,7 @@ describe('ButtonGroup', () => {
       await measure(before, 280);
       await turn(390);
       expect(roomIn(screen)).not.toBe(before);
+      expect(buttonsIn(screen)[0]).toBeVisible();
       await measure(roomIn(screen), 280);
       expect(buttonsIn(screen).map(corners)).toEqual([
         expected('OOii'),

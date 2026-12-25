@@ -109,7 +109,7 @@ Görüntü ile ses arasındaki fark, gerçek saatle, web'de. Eksi değer görün
 
 Geç inen çizim baştan değil, ezginin bulunduğu yerden başlar. Ses hiçbir zaman çizimi beklemez.
 
-**Azaltılmış harekette eşlik aranmaz.** Görüntü ilk karede tamamdır, ezgi kendi akışında sürer: vuracak bir hareket yoktur.
+**Hareket azaltılınca an ilk vuruşundan başlar.** Görüntü ilk karede tamamdır; şehir kutlamasının ilk notası ise dosyada 760 ms’dedir. Sağlayıcı bunu oynatıcıya söyler, ses ile titreşim ilk vuruşlarına kadar öne alınır, araları değişmez. Üçü yine aynı karede başlar.
 
 ## Değerlendirilen seçenekler
 

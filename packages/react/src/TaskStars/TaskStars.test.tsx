@@ -21,7 +21,7 @@ describe('TaskStars', () => {
     await expect.poll(() => container.querySelector('[data-playing]')).toBeNull();
   });
 
-  it.each(['full', 'reduce'] as const)('son yıldızın hareketi de yarıda kesilmez (%s)', async (motion) => {
+  it.each(['auto', 'reduce'] as const)('son yıldızın hareketi de yarıda kesilmez (%s)', async (motion) => {
     const { container } = await render(<TaskStars value={2} animated />, { motion });
     const cut: string[] = [];
     container.addEventListener('animationcancel', ({ animationName }) => cut.push(animationName));

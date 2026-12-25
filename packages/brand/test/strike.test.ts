@@ -19,6 +19,7 @@ test('vuruş yerleri token süreleriyle aynıdır', () => {
   assert.deepEqual(strikes['task-done'], [timing.beatTask]);
   assert.deepEqual(strikes['city-done'], [timing.beatCity, timing.beatCityRise, timing.beatCityLand]);
   assert.equal(strikes['object-found']![0], timing.place);
+  assert.deepEqual(strikes['switch-on'], [timing.toggle]);
   assert.deepEqual(strikes['app-open'], [timing.launchPress, timing.launchWord, timing.launchEnd]);
 });
 

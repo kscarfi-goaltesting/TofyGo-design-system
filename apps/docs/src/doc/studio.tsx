@@ -68,7 +68,13 @@ const devices = [
 type Device = (typeof devices)[number]['value'];
 type Beat = readonly [at: number, how: string | number];
 const feels = manifest.haptics.feels as unknown as Record<string, Record<Device, readonly Beat[]>>;
-const beatsOf = (moment: MomentName, device: Device): readonly Beat[] => feels[(manifest.haptics.moments as Record<string, string>)[moment] ?? '']?.[device] ?? [];
+const beatsOf = (moment: MomentName, device: Device, skip = 0): readonly Beat[] => (feels[(manifest.haptics.moments as Record<string, string>)[moment] ?? '']?.[device] ?? []).map(([at, how]) => [at - skip, how] as const);
+/** Hareket azaltılınca an ilk vuruşundan başlar; oynatıcı da böyle çalar. */
+const firstOf = (moment: MomentName): number => {
+  const sound = sounds.get(moment);
+  const first = Math.min(sound ? (sound.beats?.[0] ?? 0) : Infinity, beatsOf(moment, 'ios')[0]?.[0] ?? Infinity);
+  return first === Infinity ? 0 : first;
+};
 
 /** Vuruşun gücü, 0-1. Tarayıcı güç bilmez, süre bilir: uzun titreşim güçlü gelir. */
 const strengths: Record<string, number> = {
@@ -251,9 +257,10 @@ function poseBeat(element: Element, animations: readonly Animation[], at: 'lands
   const [first, last] = [pose(0), pose(end)];
   const way = (from: typeof last) => Math.hypot(from.x - last.x, from.y - last.y);
   // Yolda gelen parça yeriyle, olduğu yerde inen parça boyuyla ölçülür.
-  const moves = way(first) > 1;
-  const close = Math.min(0.5, way(first) / 40);
-  const there = (now: typeof last) => (moves ? way(now) <= close : Math.abs(now.scale - last.scale) <= 0.002);
+  const whole = way(first);
+  // Kalan yol işaretlidir: hızlı gelen parça hedefini iki adım arasında geçse de ilk değdiği yer bulunur.
+  const left = (now: typeof last) => ((now.x - last.x) * (first.x - last.x) + (now.y - last.y) * (first.y - last.y)) / whole;
+  const there = (now: typeof last) => (whole > 1 ? left(now) <= Math.min(0.5, whole / 40) : (now.scale - last.scale) * Math.sign(first.scale - last.scale) <= 0.002);
   let beat = at === 'lands' ? end : 0;
   let peak = first.scale;
   let least = Infinity;
@@ -818,7 +825,7 @@ async function measure({ stage, scene, moment, start, heard, signal, round }: Ru
   const lead = Math.min(...bars.map(({ from }) => from), ...asks);
   const from = (at: number) => Math.round(at - lead);
   const places = (list: readonly number[]) => [...new Set(list.map(from))].sort((a, b) => a - b);
-  const ringing = lastOf(sounds.get(moment));
+  const ringing = lastOf(sounds.get(moment)) - (still ? firstOf(moment) : 0);
   const main = bars.filter((bar) => bar.main);
   // Şerit vuruşu veren parçayla ve sesle biter. Ondan uzun süren sakin hareketler kenardan taşar.
   const end = Math.max(...(main.length ? main : bars).map(({ to }) => from(to)), ...asks.map((at) => from(at) + ringing), 1);
@@ -857,7 +864,7 @@ function onset(data: Float32Array, rate: number, beat: number): number {
 }
 
 /** Dosya yalnızca anı seçilince iner. Tarayıcının kendisi çözer. */
-async function decode(file: string, sound: Sound): Promise<Wave> {
+async function decode(file: string, sound: Sound, skip: number): Promise<Wave> {
   // Oynatıcının okuduğu verinin kendisi: dosya bir kez iner.
   // eslint-disable-next-line ds/no-deep-import
   const { soundFiles } = (await import('../../../../packages/player/generated/files.js')) as {
@@ -866,8 +873,8 @@ async function decode(file: string, sound: Sound): Promise<Wave> {
   const { default: text } = await soundFiles[file]!();
   const bytes = Uint8Array.from(atob(text), (letter) => letter.charCodeAt(0));
   const buffer = await new OfflineAudioContext(1, 1, 48_000).decodeAudioData(bytes.buffer);
-  const data = buffer.getChannelData(0);
-  const width = (lastOf(sound) * buffer.sampleRate) / 1000 / points;
+  const data = buffer.getChannelData(0).subarray((skip * buffer.sampleRate) / 1000);
+  const width = ((lastOf(sound) - skip) * buffer.sampleRate) / 1000 / points;
   const peaks = Array.from({ length: points }, (_, index) => {
     let peak = 0;
     for (let i = Math.floor(index * width); i < (index + 1) * width; i++) peak = Math.max(peak, Math.abs(data[i] ?? 0));
@@ -877,15 +884,16 @@ async function decode(file: string, sound: Sound): Promise<Wave> {
   // Üssü birden küçüktür: sönen kuyruk da görünür.
   const heights = peaks.map((peak) => +((peak / most) ** 0.7).toFixed(3));
   const side = (sign: 1 | -1) => heights.map((height, index) => `${index + 0.5} ${+(1 - sign * height).toFixed(3)}`);
-  return { path: `M${side(1).join('L')}L${side(-1).reverse().join('L')}Z`, notes: (sound.beats ?? [0]).map((beat) => onset(data, buffer.sampleRate, beat)) };
+  return { path: `M${side(1).join('L')}L${side(-1).reverse().join('L')}Z`, notes: (sound.beats ?? [0]).map((beat) => onset(data, buffer.sampleRate, beat - skip)) };
 }
-const waveOf = (moment: MomentName, turn: number): Promise<Wave | undefined> => {
+const waveOf = (moment: MomentName, turn: number, skip = 0): Promise<Wave | undefined> => {
   const sound = sounds.get(moment);
   if (!sound) return Promise.resolve(undefined);
   const file = sound.files[turn % sound.files.length]!.replace(/^.*\/|\.\w+$/g, '');
-  const wave = waves.get(file) ?? decode(file, sound);
-  waves.set(file, wave);
-  wave.catch(() => waves.delete(file));
+  const key = `${file} ${skip}`;
+  const wave = waves.get(key) ?? decode(file, sound, skip);
+  waves.set(key, wave);
+  wave.catch(() => waves.delete(key));
   return wave;
 };
 
@@ -929,6 +937,8 @@ interface Strip {
   scene: Scene;
   trace: Trace;
   wave: Wave | undefined;
+  /** Sesin ve titreşimin atlanan başı, ms. Yalnızca hareket azaltılınca vardır. */
+  skip: number;
 }
 type Place = CSSProperties & Partial<Record<`--_${string}`, number | string>>;
 /** Eksende bir yer. */
@@ -1007,7 +1017,7 @@ function Strips({ ref, strip, meeting, beats, going }: StripsProps) {
   const step = stepOf(end, room);
   const lead = trace?.lead ?? 0;
   const bars = packed(trace?.bars ?? []);
-  const long = moment ? lastOf(sounds.get(moment)) : 0;
+  const long = moment ? lastOf(sounds.get(moment)) - strip!.skip : 0;
   const empty = strip && emptyOf(strip, beats);
   const notes = trace && wave ? trace.asks.flatMap((ask) => wave.notes.map((note) => ask + note)) : [];
   const lanes = [
@@ -1120,8 +1130,8 @@ export interface StudioSound {
   take(leave?: () => void): void;
   /** Sesi ilk dokunuşta açar, anın dosyasını indirir. */
   load(moment: MomentName): Promise<void>;
-  /** Anı duyurur, süresini verir. */
-  play(moment: MomentName): number;
+  /** Anı duyurur, süresini verir. `still`: hareket azaltılmış, an ilk vuruşundan başlar. */
+  play(moment: MomentName, still: boolean): number;
   /** Kaçıncı çalış? Aynı anın çeşitleri sırayla döner. */
   turn(moment: MomentName): number;
 }
@@ -1212,8 +1222,8 @@ export function Studio({ sound }: { sound: StudioSound }) {
   const turns = useRef(0);
   const [recorder] = useState(() => createRecorder());
   const [player] = useState<Player>(() => ({
-    play(name) {
-      const length = recorder.play(name);
+    play(name, still) {
+      const length = recorder.play(name, still);
       heard.current.on?.(name, length);
       return length;
     },
@@ -1232,7 +1242,7 @@ export function Studio({ sound }: { sound: StudioSound }) {
       await calm(stage.current!, signal);
     }
     return () => {
-      if (scene.alone) player.play(moment);
+      if (scene.alone) player.play(moment, isStill(stage.current!));
       else if (scene.play) void scene.play(handOn(stage.current!));
       else flushSync(() => setShown({ ...next, on: true }));
     };
@@ -1250,7 +1260,8 @@ export function Studio({ sound }: { sound: StudioSound }) {
         release();
       }
     }
-    setStrip({ moment, scene, trace, wave });
+    const skip = trace.still ? firstOf(moment) : 0;
+    setStrip({ moment, scene, trace, wave: skip ? await waveOf(moment, sound.turn(moment), skip) : wave, skip });
     if (mode === 'measure') return;
 
     const start = await set(scene, signal);
@@ -1259,10 +1270,11 @@ export function Studio({ sound }: { sound: StudioSound }) {
     if (signal.aborted) return;
     const isOurs = inScene(stage.current!, scene);
     const clock = mode === 'slow' ? takeClock({ owns: (element) => isOurs(element) || lanes.current!.contains(element), speed: slow }) : undefined;
-    if (!clock) heard.current.on = (name) => name === moment && sound.play(name);
+    const { still } = trace;
+    if (!clock) heard.current.on = (name) => name === moment && sound.play(name, still);
     flushSync(() => setGoing(true));
     start();
-    const end = trace.lead + axisOf(trace, beatsOf(moment, device));
+    const end = trace.lead + axisOf(trace, beatsOf(moment, device, skip));
     if (clock) while (!signal.aborted && clock.now() < end) await frame();
     else await pause(end, signal);
     clock?.leave();
@@ -1320,7 +1332,7 @@ export function Studio({ sound }: { sound: StudioSound }) {
     };
   }, [moment, motion]);
 
-  const beats = beatsOf(moment, device);
+  const beats = beatsOf(moment, device, now?.skip);
   const meeting = now && meet(now.trace, now.wave?.notes ?? [], beats);
   const name = nameOf(moment);
   const { by, note } = shown?.moment === moment ? shown.scene : {};

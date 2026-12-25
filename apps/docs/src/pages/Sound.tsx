@@ -48,8 +48,8 @@ function useSample() {
       player.settings.set({ effects: true, haptics: true });
       return player.load(moment);
     },
-    play(moment) {
-      const length = player.play(moment);
+    play(moment, still) {
+      const length = player.play(moment, still);
       if (length) turns.current.set(moment, sound.turn(moment) + 1);
       return length;
     },
@@ -65,7 +65,8 @@ function useSample() {
     });
     await sound.load(name);
     if (!isMine) return;
-    const length = sound.play(name);
+    // Listede görüntü yoktur: ses de ilk vuruşundan başlar.
+    const length = sound.play(name, true);
     setPlaying(length ? name : null);
     timer.current = setTimeout(() => setPlaying(null), length);
   };

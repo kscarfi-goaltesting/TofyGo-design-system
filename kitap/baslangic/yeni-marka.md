@@ -223,6 +223,7 @@ Ses, görüntünün vurduğu anda bir nota taşır. Beklenen yerler şunlardır:
 
 | An | Notanın yeri |
 |---|---|
+| Ayar açılır ya da kapanır, topuz karşı uca varır | 240 ms’nin, oturma eğrinizin hedefe değdiği yeri |
 | Doğru cevap | 100 ms |
 | Kazanç sayaca değer | 168 ms |
 | Beceri parçası yerine oturur | 200 ms |

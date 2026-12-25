@@ -28,7 +28,7 @@
           8
         ],
         [
-          90,
+          47,
           18
         ]
       ],
@@ -38,7 +38,7 @@
           "selection"
         ],
         [
-          90,
+          47,
           "medium"
         ]
       ],
@@ -48,7 +48,7 @@
           "segment-tick"
         ],
         [
-          90,
+          47,
           "virtual-key"
         ]
       ]
@@ -60,7 +60,7 @@
           18
         ],
         [
-          90,
+          47,
           8
         ]
       ],
@@ -70,7 +70,7 @@
           "medium"
         ],
         [
-          90,
+          47,
           "selection"
         ]
       ],
@@ -80,7 +80,7 @@
           "virtual-key"
         ],
         [
-          90,
+          47,
           "segment-tick"
         ]
       ]
@@ -410,6 +410,7 @@
     "switch-off": "down",
     "recorded": "down",
     "press": "press",
+    "character-high-five": "press",
     "hold": "hold",
     "correct": "correct",
     "match": "correct",

@@ -186,8 +186,9 @@ const tunes: Record<string, Tune> = {
   tik: { seconds: 0.09, notes: [[0, 1700, 70, 0.4]] },
   pop: { seconds: 0.16, notes: [[0, 420, 26, 0.7, 760]] },
   esinti: { seconds: 0.26, notes: [[0, 1700, 70, 0.12]], noise: [0, 260, 0.22] },
-  yukari: { seconds: 0.3, notes: [[0, E5, 20, 0.5], [90, G5, 16, 0.5]] },
-  asagi: { seconds: 0.3, notes: [[0, G5, 20, 0.5], [90, E5, 16, 0.5]] },
+  // İkinci nota, topuz karşı uca varınca: 47 ms.
+  yukari: { seconds: 0.3, notes: [[0, E5, 26, 0.5], [47, G5, 16, 0.5]] },
+  asagi: { seconds: 0.3, notes: [[0, G5, 26, 0.5], [47, E5, 16, 0.5]] },
   'dogru-1': { seconds: 0.7, notes: [[0, C5, 9, 0.6], [90, E5, 9, 0.6], [180, G5, 6, 0.7]] },
   'dogru-2': { seconds: 0.7, notes: [[0, E5, 9, 0.6], [90, G5, 9, 0.6], [180, C6, 6, 0.7]] },
   henuz: { seconds: 0.45, notes: [[0, 392, 9, 0.5], [120, 440, 8, 0.4]] },

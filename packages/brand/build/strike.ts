@@ -23,6 +23,7 @@ export function settleTouchOf(brand: Brand): number {
 /** Görüntünün vurduğu anlar, an istendikten sonra (ms). `touch`: markanın yerine oturma eğrisinin hedefe değdiği yer. */
 export function strikesOf(touch: number): Partial<Record<MomentName, number[]>> {
   const skill = [200];
+  const toggle = [Math.round(240 * touch)];
   return {
     // Amblem basar, ilk harf ve son harf yerine değer.
     'app-open': [200, 400, 860],
@@ -30,6 +31,9 @@ export function strikesOf(touch: number): Partial<Record<MomentName, number[]>> 
     correct: [100],
     // Halka hemen, işaret 100 ms sonra gelir; ikisi de yerine oturunca vurur.
     'object-found': [240 * touch, 100 + 180 * touch].map(Math.round),
+    // Topuz karşı uca varır.
+    'switch-on': toggle,
+    'switch-off': toggle,
     // Damla sayaca değer.
     ink: [168],
     'skill-reading': skill,

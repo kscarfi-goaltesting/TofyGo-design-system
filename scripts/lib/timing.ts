@@ -28,6 +28,7 @@ const rows: readonly [name: string, tokens: string, text: string][] = [
   ['answerBar', 'motion.open', 'Geri bildirim çubuğunun gelişi.'],
   ['close', 'motion.close', 'Kapanan katmanın çıkışı.'],
   ['place', 'motion.place', 'Bir parçanın yerine oturması.'],
+  ['toggle', 'motion.toggle', 'Anahtarın topuzu karşı uca kayar.'],
   ['reduced', 'motion.reduced', 'Azaltılmış harekette son durumun belirmesi.'],
   ['answerRetryTurn', 'budget.icon', '"Henüz değil" okunun bir turu.'],
   ['characterCorrect', 'budget.correct', 'Karakterin doğru cevap hareketi.'],

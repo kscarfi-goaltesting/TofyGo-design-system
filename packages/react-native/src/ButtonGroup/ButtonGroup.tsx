@@ -88,6 +88,10 @@ export function ButtonGroup({ label, children, layout = 'joined', size: own, ori
   const fits = parts.reduce((sum, part) => sum + need(part), 0) <= free + (fullWidth ? 0 : slack);
   const column = orientation === 'vertical' || (whole && known && !fits);
   const equal = fullWidth && known && !column;
+  // İlk ölçü gelene kadar yeri ayrılır ama görünmez: grup bir an bölünmüş belirip toplanmaz. Sonraki ölçülerde gizlenmez, butonlar yanıp sönmez.
+  const [settled, setSettled] = useState(false);
+  if (known && !settled) setSettled(true);
+  const waiting = whole && !column && !known && !settled;
   // Alt alta duran ikonlar bir sütunda, yazılar bir sütunda durur. İkonsuz grupta yazı ortada kalır.
   const lined = column && parts.some(({ part, icon }) => !icon && buttonIn(part)?.props.icon);
 
@@ -102,7 +106,7 @@ export function ButtonGroup({ label, children, layout = 'joined', size: own, ori
       <View ref={ref} testID={testID} role="group" aria-label={label} style={[rowItem, fullWidth && styles.full, style]}>
         {/* Yeri bu kutu ölçer ve pencerenin eni değişince yeniden doğar. Eni aynı kalan kutu ölçü bildirmez: sığmayan grup ikiye bölünmüş kalırdı. */}
         <View key={screen} onLayout={onLayout} style={styles.probe} />
-        <View style={[styles.parts, { gap }, column ? styles.column : [styles.row, !(whole && known) && styles.wrap], fullWidth && styles.stretch]}>
+        <View style={[styles.parts, { gap }, column ? styles.column : [styles.row, !(whole && known) && styles.wrap], fullWidth && styles.stretch, waiting && { opacity: t.opacity.hidden }]}>
           {parts.map((item, index) => {
             const { key, part, face, icon, side } = item;
             const grows = equal && !isFixed(item);

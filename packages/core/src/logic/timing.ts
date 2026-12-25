@@ -21,6 +21,8 @@ export const timing = {
   close: 180,
   /** Bir parçanın yerine oturması. `motion.place` */
   place: 240,
+  /** Anahtarın topuzu karşı uca kayar. `motion.toggle` */
+  toggle: 240,
   /** Azaltılmış harekette son durumun belirmesi. `motion.reduced` */
   reduced: 150,
   /** "Henüz değil" okunun bir turu. `budget.icon` */
