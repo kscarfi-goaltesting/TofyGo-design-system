@@ -138,16 +138,16 @@ const comesFromEdge = hasCharacter && characterMotions['pass-by'].trim.start ===
   });
 
   it('önce hareketi oynar, sonra pozunda kalır', async () => {
-    const { getByTestId, queryByTestId, getByRole } = await render(<CharacterStage motion="hello" pose="passport" size="xl" />);
-    expect(getByRole('img').props['aria-label']).toBe(enMessages.CharacterStage.passport);
+    const { getByTestId, queryByTestId, getByRole } = await render(<CharacterStage motion="hello" pose="welcome" size="xl" />);
+    expect(getByRole('img').props['aria-label']).toBe(enMessages.CharacterStage.welcome);
     await fireEvent(getByTestId('lottie', hidden), 'animationFinish', false);
     expect(queryByTestId('lottie', hidden)).toBeNull();
   });
 
   it('hareketsiz verilen poz baştan durur', async () => {
-    const { queryByTestId, getByRole } = await render(<CharacterStage pose="suitcase" />);
+    const { queryByTestId, getByRole } = await render(<CharacterStage pose="loading" />);
     expect(queryByTestId('lottie', hidden)).toBeNull();
-    expect(getByRole('img').props['aria-label']).toBe(enMessages.CharacterStage.suitcase);
+    expect(getByRole('img').props['aria-label']).toBe(enMessages.CharacterStage.loading);
   });
 
   it('duruşunu anlatır; süs olunca okuyucu atlar', async () => {

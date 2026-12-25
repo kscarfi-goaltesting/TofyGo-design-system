@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { characterMotionNames, silentMoments, soundNames } from '../src/names.ts';
+import { characterMotionNames, characterPlaces, silentMoments, soundNames } from '../src/names.ts';
 import { appIcons, familiesOf } from './art.ts';
 import { draftMark } from './city.ts';
 import { beatTolerance, checkHaptics } from './feel.ts';
@@ -225,8 +225,11 @@ function character(brand: Brand, error: Say, note: Say): void {
       if (!motion.alt?.en || !motion.alt.tr) error(`character/character.json → motions.${name}.alt`, 'duruşu bir cümleyle anlat, iki dilde. Ekran okuyucu bunu söyler.');
     }
   }
-  for (const pose of ['suitcase', 'waiting', 'passport', 'map']) if (!own.poses?.[pose]) error(`character/character.json → poses.${pose}`, 'poz yok. Yükleme, boş ekran, bağlantı ekranı ve pasaport bunu ister; başka bir çizimi `file` ile gösterebilirsin.');
-  for (const [name, pose] of Object.entries(own.poses ?? {})) fits(pose, shapes.pose, `character/character.json → poses.${name}.`, error);
+  for (const place of characterPlaces) if (!own.poses?.[place]) error(`character/character.json → poses.${place}`, 'poz yok. Karşılama, uzun yükleme, boş ekran ve bağlantı ekranı bu dört adı ister; çizimi `file` ile gösterebilirsin.');
+  for (const [name, pose] of Object.entries(own.poses ?? {})) {
+    if ([...characterMotionNames, 'greet'].includes(name)) error(`character/character.json → poses.${name}`, 'bu ad bir hareketin. Poza başka bir ad ver.');
+    fits(pose, shapes.pose, `character/character.json → poses.${name}.`, error);
+  }
 }
 
 function sounds(brand: Brand, error: Say, note: Say): void {

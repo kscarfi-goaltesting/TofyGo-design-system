@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import { isDrawnCity } from '@ds/core';
 import { ActionBar, Alert, AnswerGroup, Avatar, Badge, Button, Checkbox, EmptyState, FileUpload, Indicator, OfflineState, Pagination, QuestionHeader, ReportBars, ReportCard, SearchField, Skeleton, SkipLink, SplitView, Table, TagInput, Text, TextField, type AppProviderProps } from '../src/index.ts';
 import { render } from './render.tsx';
 
@@ -166,7 +167,7 @@ describe('sonradan gelen parça', () => {
     expect(waits('3')[0]).toBeGreaterThan(0);
   });
 
-  it('Avatar: damga gelene kadar baş harf durur, damga belirirken çekilir', async () => {
+  it.skipIf(!isDrawnCity('istanbul'))('Avatar: damga gelene kadar baş harf durur, damga belirirken çekilir', async () => {
     const { container } = await render(<Avatar name="Mira" city="istanbul" testID="stamp" />);
     await expect.poll(() => container.querySelector('.ds-art[data-ready] svg'), { timeout: 4000 }).not.toBeNull();
     await settled(container);

@@ -36,9 +36,9 @@
   }
 }
 
-/* Kenardan bakan ve yürüyüp geçen karakter karenin tamamını kullanır. */
+/* Kenardan bakan, yürüyüp geçen ve geniş çizilen karakter karenin tamamını kullanır. */
 .ds-character-stage:where([data-size='xl'][data-motion-name='pass-by'], [data-size='xl'][data-motion-name='peek-in']),
-.ds-character-stage:where([data-size='xl'][data-pose='suitcase']) {
+.ds-character-stage:where([data-size='xl'][data-wide]) {
   --_across: 1;
 }
 

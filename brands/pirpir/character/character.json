@@ -268,25 +268,25 @@
     }
   },
   "poses": {
-    "passport": {
+    "welcome": {
       "alt": "Fırıl stands and smiles.",
       "altTr": "Fırıl ayakta, gülümsüyor.",
       "aspectRatio": 1,
       "file": "standing"
     },
-    "suitcase": {
+    "loading": {
       "alt": "Fırıl stands and smiles.",
       "altTr": "Fırıl ayakta, gülümsüyor.",
       "aspectRatio": 1,
       "file": "standing"
     },
-    "map": {
+    "offline": {
       "alt": "Fırıl stands and smiles.",
       "altTr": "Fırıl ayakta, gülümsüyor.",
       "aspectRatio": 1,
       "file": "standing"
     },
-    "waiting": {
+    "empty": {
       "alt": "Fırıl stands and smiles.",
       "altTr": "Fırıl ayakta, gülümsüyor.",
       "aspectRatio": 1,

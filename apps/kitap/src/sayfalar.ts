@@ -402,7 +402,7 @@ function motionList(): string {
     '## Yeri ve durmadığı yer',
     table(['Hareket', 'Süre', 'Yeri', 'Durmadığı yer'], bears.map(row)),
     '## Duran pozları',
-    'Hareketin ardından ya da hareketsiz ekranda durur. `CharacterStage`’e `pose` verilir: `<CharacterStage motion="hello" pose="passport" />`.',
+    'Hareketin ardından ya da hareketsiz ekranda durur. `CharacterStage`’e `pose` verilir: `<CharacterStage motion="hello" pose="welcome" />`.',
     cards(path, Object.entries(poseUses).map(([name, use]) => ({ title: name, text: `${poses[name as keyof typeof poseUses].altTr} ${use}`, to: 'bilesenler/character-stage.md', cover: `tofy/poz/${name}.svg` }))),
     '## Pati ve damga',
     'Uygulamada bunları bileşenler çizer. Dosyalar tanıtım, video ve başka ekipler içindir.',

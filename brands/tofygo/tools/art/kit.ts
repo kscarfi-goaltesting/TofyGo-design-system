@@ -74,10 +74,10 @@ export interface Picture extends Named<'emblem-window' | 'teaching'> {
   readonly height: number;
 }
 
-/** Ailenin marka klasöründeki her adı için bir kaynak. */
+/** Ailenin marka klasöründeki her çizimi için bir kaynak. Adı başka bir dosyayı gösteriyorsa kaynak o dosyadır. */
 function all<F extends string, T>(family: F, settings: (name: string) => T): (T & Omit<Named<F>, 'source'>)[] {
-  const { names, from } = familiesOf(brand).find(({ name }) => name === family)!;
-  return names.map((name) => ({ family, name, path: `${from}/${name}`, ...settings(name) }));
+  const { names, files, from } = familiesOf(brand).find(({ name }) => name === family)!;
+  return [...new Set(names.map((name) => files?.[name] ?? name))].map((name) => ({ family, name, path: `${from}/${name}`, ...settings(name) }));
 }
 /** Adın kitteki karşılığı. Yeni ad önce buradaki tabloya eklenir. */
 function inKit(files: Readonly<Record<string, string>>, name: string): string {

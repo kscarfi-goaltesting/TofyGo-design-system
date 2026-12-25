@@ -25,7 +25,7 @@ export default {
     { topic: 'Boş hâl', text: 'Ad yazılana kadar pati izi durur ve ekran okuyucu bunu atlar.' },
     { topic: 'Damga gelirken', text: 'Yerinde baş harf bekler, damga gelince yumuşakça belirir. Boyu değişmez.' },
     { topic: 'Küçük boy', text: '32 px boyda şehir damgası seçilmez: ayrıntısı okunmaz. Harf ya da eşya kullanılır.' },
-    { topic: 'Büyük yazı ayarı', text: 'Harf biraz büyür ve halkaya değmeden durur. Adın tamamını yanındaki yazı büyütür.' },
+    { topic: 'Büyük yazı ayarı', text: 'Baş harf büyür, iç halkaya değmeden durur. Yanındaki ad ayar kadar büyür.' },
     { topic: 'Dar kap', text: 'Boyu sabittir, dar satırda ezilmez. Yanındaki ad alt satıra iner.' },
     { topic: 'Uzun metin', text: 'Yoktur: uzun addan da yalnızca baş harf görünür.' },
     { topic: 'Hata hâli', text: 'Damga inemezse yerinde baş harf kalır. Boş yuvarlak görünmez.' },

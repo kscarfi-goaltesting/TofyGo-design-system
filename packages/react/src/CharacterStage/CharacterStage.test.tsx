@@ -143,11 +143,11 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
   });
 
   it('önce hareketi oynar, sonra pozunda kalır', async () => {
-    const { container, getByRole } = await render(<CharacterStage motion="high-five" pose="passport" size="xl" />);
+    const { container, getByRole } = await render(<CharacterStage motion="high-five" pose="welcome" size="xl" />);
     const stage = container.querySelector('.ds-character-stage')!;
     await expect.poll(() => stage.hasAttribute('data-playing'), arrives).toBe(true);
     expect(stage.hasAttribute('data-posed')).toBe(false);
-    await expect.element(getByRole('img')).toHaveAccessibleName(enMessages.CharacterStage.passport);
+    await expect.element(getByRole('img')).toHaveAccessibleName(enMessages.CharacterStage.welcome);
     window.dispatchEvent(new PointerEvent('pointerdown'));
     await expect.poll(() => stage.hasAttribute('data-posed')).toBe(true);
     await expect.poll(() => container.querySelector('.ds-character-stage__pose svg'), arrives).not.toBeNull();
@@ -155,10 +155,10 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
   });
 
   it('hareketsiz verilen poz ve azaltılmış hareket baştan durur', async () => {
-    const { container, update } = await render(<CharacterStage pose="passport" />, { motion: 'reduce' });
+    const { container, update } = await render(<CharacterStage pose="welcome" />, { motion: 'reduce' });
     const posed = () => container.querySelector('.ds-character-stage')!.hasAttribute('data-posed');
     expect(posed()).toBe(true);
-    await update(<CharacterStage motion="hello" pose="passport" />);
+    await update(<CharacterStage motion="hello" pose="welcome" />);
     expect(posed()).toBe(true);
   });
 

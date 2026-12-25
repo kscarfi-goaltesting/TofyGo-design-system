@@ -83,7 +83,8 @@ function messagesModule(brand: Brand): string {
       const where = `brands/${brand.id}/messages/${locale}.json, ${group}`;
       if (!known || !names.includes(group)) throw new BrandError(`${where}: böyle bir metin öbeği yok.`);
       for (const [name, text] of Object.entries(entries)) {
-        if (!(name in known)) throw new BrandError(`${where}: "${name}" diye bir metin yok. Olanlar: ${Object.keys(known).join(', ')}.`);
+        // Markanın kendi pozu hazır listede olmaz, cümlesi `character.json`'dan gelir.
+        if (!(name in known) && !(group === 'CharacterStage' && name in poses)) throw new BrandError(`${where}: "${name}" diye bir metin yok. Olanlar: ${Object.keys(known).join(', ')}.`);
         const parameters = typeof known[name] === 'function' ? parametersOf(known[name] as never) : [];
         const line = typeof text === 'string' ? numbered(`${where}.${name}`, text, parameters) : { one: numbered(`${where}.${name}`, text.one, parameters), other: numbered(`${where}.${name}`, text.other, parameters) };
         ((own[group] ??= {})[locale] ??= {})[name] = line;

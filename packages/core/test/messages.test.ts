@@ -127,14 +127,15 @@ const adultOnly = new Set(matrix.components.filter((item) => !item.audience.incl
 const sentences = (text: string) => text.split(/(?<=[.!?…])\s+/);
 const words = (text: string) => text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
 
-describe.each(brands)('$id: iki dil', ({ messages }) => {
+describe.each(brands)('$id: iki dil', ({ brand, messages }) => {
   const en = linesOf(messages.en, 'en');
   const tr = linesOf(messages.tr, 'tr');
 
-  it('aynı anahtarları aynı türde taşır, marka yenisini eklemez', () => {
+  it('aynı anahtarları aynı türde taşır; marka yalnızca kendi pozlarının cümlesini ekler', () => {
     const shape = (texts: Messages) => Object.entries(texts).flatMap(([group, words]) => Object.entries(words).map(([key, text]) => `${group}.${key}:${typeof text}`)).sort();
-    expect(shape(messages.en)).toEqual(shape(english));
-    expect(shape(messages.tr)).toEqual(shape(english));
+    const all = shape({ ...english, CharacterStage: { ...Object.fromEntries(Object.keys(brand.character?.poses ?? {}).map((name) => [name, ''])), ...english.CharacterStage } });
+    expect(shape(messages.en)).toEqual(all);
+    expect(shape(messages.tr)).toEqual(all);
   });
 
   it('Türkçede İngilizce söz kalmaz', () => {

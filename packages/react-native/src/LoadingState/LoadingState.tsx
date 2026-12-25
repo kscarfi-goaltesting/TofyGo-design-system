@@ -58,7 +58,7 @@ export function LoadingState({ title, longMessage, action, size = 'lg', phase: f
       {shown &&
         (size === 'lg' ? (
           // Çocuk ekranında valizi karakter hazırlar. Poz durur; tek hareket parçalarındır.
-          <StateScreen tone="calm" art={hasCharacter && audience === 'child' && <CharacterStage pose="suitcase" size="xl" alt="" />} action={more}>
+          <StateScreen tone="calm" art={hasCharacter && audience === 'child' && <CharacterStage pose="loading" size="xl" alt="" />} action={more}>
             {emblems}
           </StateScreen>
         ) : (

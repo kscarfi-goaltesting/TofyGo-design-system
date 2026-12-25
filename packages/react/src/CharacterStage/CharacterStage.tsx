@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react';
 import { loadPose } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
-import { loadCharacterMotion, loadCharacterStill, characterMotions } from '@ds/motion';
+import { loadCharacterMotion, loadCharacterStill, characterMotions, widePoses } from '@ds/motion';
 import { characterStages, shouldCharacterPlay, timing, CharacterStageTexts, useMessages, useCharacterStage, useMoment, useStore, type CharacterMotion, type CharacterStageProps as CoreCharacterStageProps } from '@ds/core';
 import { frame } from '../internal/character-trim.ts';
 import { cx } from '../internal/cx.ts';
@@ -193,6 +193,7 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
       data-motion-name={now}
       data-playing={drawn || undefined}
       data-pose={pose}
+      data-wide={(pose && widePoses.includes(pose)) || undefined}
       data-posed={posed || undefined}
       data-testid={testID}
       {...(interactive ? {} : label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}

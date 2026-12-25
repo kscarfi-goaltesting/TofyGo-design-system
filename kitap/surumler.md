@@ -28,9 +28,14 @@ Eski adlar kalktı. Kodda arayıp değiştirin.
 | Sağlayıcıda `onSound`, `onHaptic` | `player={createPlayer()}` |
 | `@tofygo/motion/sound/*` | `@tofygo/player/sound/*` |
 | `critical` | `danger` |
-| `Surface` içinde `paw` | `emblem` |
+| `Surface` ve `SafeAreaScreen` içinde `paw` | `emblem` |
+| `EmptyState` ve `FeedbackBar` içinde `tofy` | `character` |
 | `Avatar` içinde `ink` | `color` |
 | `Skeleton` içinde `shape` | `kind` |
+| `IconButton` içinde `round` | `shape="pill"` |
+| `IconButton` içinde `sound` | `moment` |
+| `IconButton` içinde `variant="danger"` | Yazısıyla `Button variant="danger"` |
+| `FileUpload` dosyasında `state: 'not-yet'` | `state: 'failed'` |
 | `loadPawWindow` | `loadEmblemWindow` |
 
 `Surface` tonları artık renk değil iş söyler:

@@ -28,7 +28,7 @@ describe('LoadingState', () => {
   it('çizimi ekran daha boşken iner: karakter yazıdan sonra belirmez', async () => {
     vi.mocked(loadPose).mockClear();
     const screen = await render(<LoadingState testID="emblems" />);
-    await expect.poll(() => vi.mocked(loadPose).mock.calls.flat()).toEqual(hasCharacter ? ['suitcase'] : []);
+    await expect.poll(() => vi.mocked(loadPose).mock.calls.flat()).toEqual(hasCharacter ? ['loading'] : []);
     expect(screen.getByTestId('emblems').element().querySelector('.ds-state-screen')).toBeNull();
   });
 

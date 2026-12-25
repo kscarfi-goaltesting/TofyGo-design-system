@@ -107,7 +107,11 @@ export const emblemFiles = ${loaders(emblemNames, 'lottie')};
   files.set('files.d.ts', `${source}${['characterFiles', 'stillFiles', 'emblemFiles'].map((name) => `export declare const ${name}: unknown;\n`).join('')}`);
   const strip = (list: Record<string, MotionEntry>, order: readonly string[]) =>
     Object.fromEntries(order.map((name) => { const { use: _use, avoid: _avoid, ...rest } = list[name]!; return [name, { ...rest, file: rest.file ?? name, ...(list === character && { trim: trims.get(name) }) }]; }));
-  files.set('index.js', `${source}export const characterMotions = ${literal(strip(character, characterNames))};\nexport const characterFrame = ${literal(characterNames.length > 0 ? frameOf(characterNames.filter((name) => !across.includes(name)).map((name) => trims.get(name)!), brand.character?.reach) : { top: 0, inline: 0, bottom: 0 })};\nexport const emblemMotions = ${literal(strip(emblem, emblemNames))};\nexport const emblemMotionNames = ${literal(emblemNames)};\n`);
-  files.set('index.d.ts', `${source}export declare const characterMotions: unknown;\nexport declare const characterFrame: { top: number; inline: number; bottom: number };\nexport declare const emblemMotions: unknown;\nexport declare const emblemMotionNames: readonly [${emblemNames.map(quote).join(', ')}];\n`);
+  const frame = characterNames.length > 0 ? frameOf(characterNames.filter((name) => !across.includes(name)).map((name) => trims.get(name)!), brand.character?.reach) : { top: 0, inline: 0, bottom: 0 };
+  // Figürün penceresine sığmayacak kadar geniş çizilen poz tam ekranda karenin bütün enini kullanır.
+  const widest = (1 - 2 * frame.inline) / (1 - frame.top - frame.bottom);
+  const widePoses = Object.entries(brand.character?.poses ?? {}).filter(([, { aspectRatio }]) => aspectRatio > widest).map(([name]) => name);
+  files.set('index.js', `${source}export const characterMotions = ${literal(strip(character, characterNames))};\nexport const characterFrame = ${literal(frame)};\nexport const widePoses = ${literal(widePoses)};\nexport const emblemMotions = ${literal(strip(emblem, emblemNames))};\nexport const emblemMotionNames = ${literal(emblemNames)};\n`);
+  files.set('index.d.ts', `${source}export declare const characterMotions: unknown;\nexport declare const characterFrame: { top: number; inline: number; bottom: number };\nexport declare const widePoses: readonly string[];\nexport declare const emblemMotions: unknown;\nexport declare const emblemMotionNames: readonly [${emblemNames.map(quote).join(', ')}];\n`);
   return files;
 }

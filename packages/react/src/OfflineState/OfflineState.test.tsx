@@ -24,11 +24,11 @@ describe('OfflineState', () => {
   afterEach(() => vi.restoreAllMocks());
 
   it('çizimi ekran açılmadan iner; inmeden bağlantı kesildiyse yerinde ikon durur', async () => {
-    await expect.poll(() => network.asked).toEqual(hasCharacter ? ['map'] : []);
+    await expect.poll(() => network.asked).toEqual(hasCharacter ? ['offline'] : []);
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
     const drawn = async () => {
       const { container, unmount } = await render(<OfflineState size="full" onRetry={() => {}} />);
-      const found = { character: container.querySelector('[data-pose="map"]') !== null, icon: container.querySelector('.ds-empty-state__place') !== null };
+      const found = { character: container.querySelector('[data-pose="offline"]') !== null, icon: container.querySelector('.ds-empty-state__place') !== null };
       await unmount();
       return found;
     };
@@ -97,7 +97,7 @@ describe('OfflineState', () => {
   it('haritalı karakter yalnızca çocuğun tam ekranında durur', async () => {
     for (const [audience, size, shown] of [['child', 'full', true], ['child', 'md', false], ['adult', 'full', false]] as const) {
       const screen = await render(<OfflineState size={size} onRetry={() => {}} />, { audience });
-      expect(screen.container.querySelector('[data-pose="map"]') !== null, `${audience} ${size}`).toBe(shown && hasCharacter);
+      expect(screen.container.querySelector('[data-pose="offline"]') !== null, `${audience} ${size}`).toBe(shown && hasCharacter);
       await screen.unmount();
     }
   });

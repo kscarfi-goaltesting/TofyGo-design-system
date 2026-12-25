@@ -31,6 +31,20 @@ describe('Select', () => {
     await expect.element(getByRole('button', { name: 'City Sivas' })).toHaveFocus();
   });
 
+  it('odak halkası klavyede çizilir, fareyle seçince çizilmez', async () => {
+    const { container, getByRole } = await render(select());
+    const ring = () => getComputedStyle(container.querySelector('.ds-field__box')!).outlineStyle;
+    await userEvent.click(getByRole('button', { name: 'City Pick a city' }));
+    await userEvent.click(row('Sivas'));
+    await expect.element(getByRole('button', { name: 'City Sivas' })).toHaveFocus();
+    expect(ring()).toBe('none');
+    await userEvent.keyboard('{Enter}');
+    await expect.element(row('Sivas')).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(getByRole('button', { name: 'City Sivas' })).toHaveFocus();
+    expect(ring()).toBe('solid');
+  });
+
   it('seçili satırdan açılır, ok tuşlarıyla gezilir, Enter seçer, Esc değiştirmeden kapatır', async () => {
     const onChange = vi.fn();
     await render(select({ defaultValue: 'Isparta', onChange }));

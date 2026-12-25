@@ -9,4 +9,6 @@ export type * from './types.ts';
 export const characterMotions = own.characterMotions as Readonly<Record<CharacterMotion, CharacterMotionInfo>>;
 /** Bütün hareketlerin ortak saydam payı: karakter tam ekranda bu payı kırpılmış kutuyu doldurur. */
 export const characterFrame: Readonly<{ top: number; inline: number; bottom: number }> = own.characterFrame;
+/** Figürün penceresinden geniş çizilen pozlar: tam ekranda karenin bütün enini kullanırlar. */
+export const widePoses: readonly string[] = own.widePoses;
 export const emblemMotions = own.emblemMotions as Readonly<Record<EmblemMotion, EmblemMotionInfo>>;

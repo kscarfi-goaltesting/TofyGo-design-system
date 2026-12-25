@@ -1,8 +1,8 @@
-import { Children, Fragment, use } from 'react';
-import { StyleSheet, Text as NativeText, View } from 'react-native';
-import type { ListItemProps as CoreListItemProps, ListProps as CoreListProps } from '@ds/core';
+import { Children, Fragment, use, useState } from 'react';
+import { StyleSheet, Text as NativeText, useWindowDimensions, View } from 'react-native';
+import { letterWidth, longestWord, type ListItemProps as CoreListItemProps, type ListProps as CoreListProps } from '@ds/core';
 import { CheckCircleIcon, ChevronRightIcon } from '@ds/icons';
-import { overrideColors, type Tokens } from '@ds/tokens/native';
+import { overrideColors, type Tokens, type TypeStyle } from '@ds/tokens/native';
 import { Divider } from '../Divider/Divider.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { TokensContext, useTokens } from '../AppProvider/context.ts';
@@ -14,6 +14,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox, pressedState } from '../internal/press.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
 import { fromTokens } from '../internal/styles.ts';
+import { textScale } from '../internal/text-scale.ts';
 
 export interface ListProps extends CoreListProps, NativeProps {}
 export interface ListItemProps extends CoreListItemProps, NativeProps {}
@@ -49,6 +50,8 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
   const t = useTokens();
   const rowItem = useRowItem();
   const listed = use(ListContext);
+  const { fontScale } = useWindowDimensions();
+  const [tight, setTight] = useState(false);
   const key = size ?? 'default';
   const token = t.listItem;
   const selectable = selected !== undefined;
@@ -56,11 +59,18 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
   const soft = disabled ? token.text.disabled : token.text.description;
   const words = typeof trailing === 'string' || typeof trailing === 'number';
   const hasTrailing = trailing !== undefined && trailing !== null && trailing !== false;
+  const leads = onPress && !selectable && !disabled;
+  /** Yazının en uzun kelimesinin eni. */
+  const word = (text: unknown, { fontSize }: TypeStyle) => (typeof text === 'string' ? longestWord(text) * letterWidth * fontSize * textScale(fontSize, fontScale) : 0);
+  const end = selectable || leads ? token.gap[key] + t.size.icon.sm - (leads ? token.arrowPull : 0) : 0;
+  const least = Math.max(word(title, token.title[key]), word(description, token.description[key]), word(trailing, token.trailing)) + end;
 
   const box = [
     styles.row,
+    tight && styles.wrap,
     {
-      gap: token.gap[key],
+      columnGap: token.gap[key],
+      rowGap: token.wrapGap,
       // Basılan satırlar aralıksız dizilir: dokunma alanı komşuya taşamaz, satırın kendisi 48 px olur.
       minHeight: onPress ? Math.max(token.height[key], t.size.touch) : token.height[key],
       paddingVertical: description ? token.paddingBlock[key] : token.inset,
@@ -77,22 +87,25 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
         {(leading || icon) && (
           <View style={[styles.center, { minWidth: token.tile[key] }, !leading && { height: token.tile[key], borderRadius: token.tileRadius, backgroundColor: size === 'sm' ? 'transparent' : token.fill.tile }]}>{leading ? <RowContext value="aligned">{leading}</RowContext> : <Icon icon={icon!} />}</View>
         )}
-        {/* Başlık tek satırda kalırsa sondaki bilgi yanında durur, kalmazsa altına iner. Kural her boyda aynıdır; ok satırın sonunda kalır. */}
-        <View style={[styles.body, { columnGap: token.gap[key], rowGap: token.wrapGap }]}>
-          <View style={[styles.text, description ? { minWidth: token.textBasis } : undefined]}>
-            <NativeText style={[token.title[key], { color: ink }]}>{title}</NativeText>
-            {description && (
-              <View style={styles.across}>
-                <NativeText style={[token.description[key], styles.quiet, { color: soft }]}>
-                  <InTextContext value={token.description[key]}>{description}</InTextContext>
-                </NativeText>
-              </View>
-            )}
+        {/* En uzun kelime ikonun yanına sığmıyorsa yazı ikonun altına iner; işaret ve ok yazının yanında kalır. */}
+        <View onLayout={({ nativeEvent: { layout } }) => layout.width > 0 && layout.width < least && setTight(true)} style={[styles.main, { gap: token.gap[key] }, tight && [styles.whole, { width: least }]]}>
+          {/* Başlık tek satırda kalırsa sondaki bilgi yanında durur, kalmazsa altına iner. Kural her boyda aynıdır; ok satırın sonunda kalır. */}
+          <View style={[styles.body, { columnGap: token.gap[key], rowGap: token.wrapGap }]}>
+            <View style={[styles.text, description ? { minWidth: token.textBasis } : undefined]}>
+              <NativeText style={[token.title[key], { color: ink }]}>{title}</NativeText>
+              {description && (
+                <View style={styles.across}>
+                  <NativeText style={[token.description[key], styles.quiet, { color: soft }]}>
+                    <InTextContext value={token.description[key]}>{description}</InTextContext>
+                  </NativeText>
+                </View>
+              )}
+            </View>
+            {hasTrailing && <View style={styles.shrink}>{words ? <NativeText style={[token.trailing, { color: soft }]}>{trailing}</NativeText> : trailing}</View>}
           </View>
-          {hasTrailing && <View style={styles.shrink}>{words ? <NativeText style={[token.trailing, { color: soft }]}>{trailing}</NativeText> : trailing}</View>}
+          {selectable && <Mark icon={CheckCircleIcon} visible={selected} tone="primary" />}
+          {leads && <Icon icon={ChevronRightIcon} tone="soft" style={{ marginEnd: -token.arrowPull }} />}
         </View>
-        {selectable && <Mark icon={CheckCircleIcon} visible={selected} tone="primary" />}
-        {onPress && !selectable && !disabled && <Icon icon={ChevronRightIcon} tone="soft" style={{ marginEnd: -token.arrowPull }} />}
       </InkContext>
     </TokensContext>
   );
@@ -128,6 +141,11 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
+  // Dar kap bir kez ölçülünce en, en uzun kelimeninkidir: Yoga yazıyı ancak o da sığmazsa alta indirir. Baştan yazılmaz,
+  // yazısı kadar duran kapta uzun ad kelime kelime bölünürdü.
+  wrap: { flexWrap: 'wrap', alignContent: 'center' },
+  whole: { flexShrink: 0, maxWidth: '100%' },
+  main: { ...restOfRow, flexDirection: 'row', alignItems: 'center' },
   center: { flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
   body: { ...restOfRow, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   text: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto' },

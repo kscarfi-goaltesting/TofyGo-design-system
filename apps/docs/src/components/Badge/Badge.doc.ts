@@ -21,7 +21,7 @@ export default {
     { id: 'say-it', do: 'Kelime durumu söylüyor.', dont: 'Yeşil zemin bittiğini anlatsın diye bekleniyor.', why: 'Renk körü bir çocuk açık yeşil ile açık sarıyı ayıramaz. Ekran okuyucu da rengi hiç söylemez.' },
     { id: 'one-strong', do: 'Yalnızca yeni olan dolu renkte.', dont: 'Üç etiket birden dolu renkte.', why: 'Dolu zemin gözü çağırır. Üçü birden çağırınca göz hiçbirine gitmez.' },
     { id: 'two-words', do: 'Etiket iki kelime, açıklama altında.', dont: 'Etiketin içinde bir cümle var.', why: 'Etiket göz ucuyla okunur. Cümle, başlığın yerini daraltır ve kart iki kez okunur.' },
-    { id: 'kind-status', do: 'Yarım kalan iş "Not yet" diyor.', dont: 'Yarım kalan iş uyarı gibi duruyor.', why: 'Koyu kenar ve ünlem silme içindir. Çocuk onu görünce yanlış bir şey yaptığını sanır.' },
+    { id: 'kind-status', do: 'Yarım kalan iş "Not yet" diyor.', dont: 'Yarım kalan iş uyarı gibi duruyor.', why: 'Kırmızı ve ünlem yetişkine hata bildirir. Çocuk onu görünce yanlış bir şey yaptığını sanır.' },
   ],
   behavior: [
     { topic: 'Dar kap', text: 'Yan yana dizide daralmaz, yanındaki başlık alt satıra iner. Kabından geniş olamaz.' },

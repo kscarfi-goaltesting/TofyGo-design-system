@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Card, DescriptionList, Grid, Heading, List, ListItem, SplitView, Stack, type SplitViewProps } from '@ds/ui';
+import { ChartIcon } from '@ds/icons';
+import { Card, DescriptionList, EmptyState, Grid, Heading, List, ListItem, SplitView, Stack, type SplitViewProps } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const children = [
@@ -8,15 +9,16 @@ const children = [
   { id: 'can', name: 'Can', words: '15 words', days: '5 days' },
 ];
 
-function Live({ showDetail, listWidth, ...props }: Omit<SplitViewProps, 'list' | 'detail' | 'listLabel' | 'detailLabel' | 'onBack'>) {
-  const [picked, setPicked] = useState('deniz');
+type LiveProps = Omit<SplitViewProps, 'list' | 'detail' | 'listLabel' | 'detailLabel' | 'onBack'> & { first?: string };
+function Live({ showDetail, listWidth, first = 'deniz', ...props }: LiveProps) {
+  const [picked, setPicked] = useState(first);
   const [open, setOpen] = useState(showDetail);
-  const child = children.find(({ id }) => id === picked)!;
+  const child = children.find(({ id }) => id === picked);
   return (
     <SplitView
       {...props}
       listLabel="Class 4B"
-      detailLabel={child.name}
+      detailLabel={child?.name ?? 'Student'}
       listWidth={listWidth}
       showDetail={open}
       onBack={() => setOpen(false)}
@@ -38,15 +40,19 @@ function Live({ showDetail, listWidth, ...props }: Omit<SplitViewProps, 'list' |
       }
       detail={
         <Card>
-          <Stack align="stretch">
-            <Heading level={2}>{child.name}</Heading>
-            <DescriptionList
-              items={[
-                { id: 'words', term: 'New words', description: child.words },
-                { id: 'days', term: 'On the road', description: child.days },
-              ]}
-            />
-          </Stack>
+          {child ? (
+            <Stack align="stretch">
+              <Heading level={2}>{child.name}</Heading>
+              <DescriptionList
+                items={[
+                  { id: 'words', term: 'New words', description: child.words },
+                  { id: 'days', term: 'On the road', description: child.days },
+                ]}
+              />
+            </Stack>
+          ) : (
+            <EmptyState icon={ChartIcon} title="Pick a student" description="New words and days on the road are shown here." />
+          )}
         </Card>
       }
     />
@@ -68,6 +74,8 @@ export const Default: Story = {};
 /** Dar kapta satıra dokunulunca: liste gider, ayrıntı ve geri butonu gelir. */
 export const Detail: Story = { args: { showDetail: true } };
 export const WideList: Story = { args: { listWidth: 'md' } };
+/** Henüz kimse seçilmedi: geniş kapta ayrıntının yeri boş kalmaz, ne yapılacağını söyler. */
+export const NothingPicked: Story = { render: () => <Live showDetail={false} first="" /> };
 
 /** Dar kap: satıra basınca ayrıntı sondan, geri dönünce liste baştan gelir. */
 export const Narrow: Story = {

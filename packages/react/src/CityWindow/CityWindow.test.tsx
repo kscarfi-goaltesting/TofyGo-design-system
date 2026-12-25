@@ -2,7 +2,7 @@ import { userEvent } from 'vitest/browser';
 import type { ReactNode } from 'react';
 import { cities, dayTimes } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
-import { windowLabel } from '@ds/core';
+import { isDrawnCity, windowLabel } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { CityWindow } from './CityWindow.tsx';
@@ -10,7 +10,7 @@ import { CityWindow } from './CityWindow.tsx';
 const Wide = ({ children, width = 600 }: { children: ReactNode; width?: number }) => <div style={{ inlineSize: width }}>{children}</div>;
 
 describe('CityWindow', () => {
-  it('geniş yerde dört parçada dört şehir görünür', async () => {
+  it.skipIf(!isDrawnCity('rio'))('geniş yerde dört parçada dört şehir görünür', async () => {
     const { container, getByRole } = await render(
       <Wide>
         <CityWindow city="rio" label="Open Rio de Janeiro" onEnter={() => {}} />

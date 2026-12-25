@@ -22,6 +22,9 @@ export const characterMotionNames = [
 
 export type CharacterMotion = (typeof characterMotionNames)[number];
 
+/** Karakterin hareketsiz durduğu dört yer: karşılama, uzun yükleme, boş ekran, kesilen bağlantı. Marka çizimini gösterir, yanına kendi pozlarını ekler. */
+export const characterPlaces = ['welcome', 'loading', 'empty', 'offline'] as const;
+
 /**
  * Anlar: ekranda olan ve duyulan ya da hissedilen her şey. Bileşen ses ya da titreşim istemez, bir an ister.
  * Anın sesi markanın `sounds/`, hissi `haptics/` klasöründedir. Karşılığı olmayan an sessiz geçer, görüntü değişmez.

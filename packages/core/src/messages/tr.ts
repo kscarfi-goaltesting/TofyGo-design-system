@@ -392,7 +392,7 @@ export const InkCounter: Messages['InkCounter'] = {
   gained: (count, total) => `${num(count)} damla daha. Toplam ${num(total)}.`,
 };
 
-export const CharacterStage: Messages['CharacterStage'] = {
+export const CharacterStage = {
   hello: 'Karakter gülümseyerek el sallıyor.',
   'peek-in': 'Karakter kenardan merakla bakıyor.',
   breathe: 'Karakter ayakta duruyor, gülümsüyor.',
@@ -409,19 +409,12 @@ export const CharacterStage: Messages['CharacterStage'] = {
   walk: 'Karakter yürüyor.',
   'pass-by': 'Karakter yürüyüp geçiyor.',
   rest: 'Karakter gözleri kapalı dinleniyor.',
-  passport: 'Karakter bir pasaport uzatıyor.',
-  suitcase: 'Karakter valiz hazırlıyor.',
-  map: 'Karakter haritaya bakıyor.',
-  waiting: 'Karakter bekliyor, yukarı bakıyor.',
-  reading: 'Karakter kitap okuyor.',
-  writing: 'Karakter kalemle yazıyor.',
-  sign: 'Karakter boş bir levha tutuyor.',
-  istanbul: 'Karakter bir simit kaldırıyor.',
-  london: 'Karakter bir şemsiye tutuyor.',
-  'new-york': 'Karakter bir basketbol topu tutuyor.',
-  tokyo: 'Karakter bohçaya sarılı yemek tutuyor.',
+  welcome: 'Karakter seni karşılıyor.',
+  loading: 'Karakter hazırlık yapıyor.',
+  empty: 'Karakter bekliyor, yukarı bakıyor.',
+  offline: 'Karakter yolu arıyor.',
   greet: 'Selam ver',
-};
+} as Messages['CharacterStage'];
 
 export const SpeechBubble: Messages['SpeechBubble'] = { says: 'İpucu:' };
 

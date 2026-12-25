@@ -16,7 +16,7 @@ export interface EmptyStateProps extends CommonProps {
   action?: ReactNode | undefined;
   /** Boş damga yerinin içindeki ikon. Verilmezse amblem. */
   icon?: IconData | undefined;
-  /** Yalnızca çocuk ekranında: ikonun yerine karakter. Bir hareket ya da bir poz; boş ekranda çoğu zaman `waiting`. */
+  /** Yalnızca çocuk ekranında: ikonun yerine karakter. Bir hareket ya da bir poz; boş ekranda çoğu zaman `empty`. */
   character?: CharacterMotion | CharacterPose | undefined;
   /** `lg` bütün ekran boşken. */
   size?: EmptyStateSize | undefined;

@@ -46,6 +46,6 @@ describe('ScrollArea', () => {
     const ring = offset.focus + lineWidth.focus;
     // Satırın seçili zemini iki yana taşar, halkası onun da dışındadır.
     expect(inner).toMatchObject({ paddingVertical: ring, paddingHorizontal: orientation === 'vertical' ? listItem.bleed + ring : ring });
-    expect([box!.marginVertical! + inner!.paddingVertical!, box!.marginLeft! + inner!.paddingHorizontal!]).toEqual([0, 0]);
+    expect([box!.marginVertical! + inner!.paddingVertical!, box!.marginStart! + inner!.paddingHorizontal!]).toEqual([0, 0]);
   });
 });

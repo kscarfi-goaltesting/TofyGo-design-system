@@ -282,25 +282,29 @@
     }
   },
   "poses": {
-    "passport": {
+    "welcome": {
       "alt": "Tofy holds out a purple passport.",
       "altTr": "Tofy mor bir pasaport uzatıyor.",
-      "aspectRatio": 0.6836
+      "aspectRatio": 0.6836,
+      "file": "passport"
     },
-    "suitcase": {
+    "loading": {
       "alt": "Tofy packs a purple suitcase.",
       "altTr": "Tofy mor bir valiz hazırlıyor.",
-      "aspectRatio": 1.0109
+      "aspectRatio": 1.0109,
+      "file": "suitcase"
     },
-    "map": {
+    "offline": {
       "alt": "Tofy looks at a map.",
       "altTr": "Tofy haritaya bakıyor.",
-      "aspectRatio": 0.7137
+      "aspectRatio": 0.7137,
+      "file": "map"
     },
-    "waiting": {
+    "empty": {
       "alt": "Tofy sits and looks up.",
       "altTr": "Tofy oturmuş, yukarı bakıyor.",
-      "aspectRatio": 0.7067
+      "aspectRatio": 0.7067,
+      "file": "waiting"
     },
     "reading": {
       "alt": "Tofy reads a purple book.",

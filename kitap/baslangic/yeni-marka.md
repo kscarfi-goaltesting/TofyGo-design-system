@@ -203,7 +203,7 @@ Vermediğiniz parça ekranda boşluk bırakmaz. Bileşen onsuz da tamdır.
 | `character/lottie/<ad>.json` | Lottie, telefon ve web için |
 | `character/svg/<ad>.svg` | Aynı hareketin SVG’si. Çerçevesi Lottie ile aynıdır |
 | `character/still/<ad>.svg` ve `.png` | Durgun kare. PNG 512 × 512, zemini saydam |
-| `character/pose/<ad>.svg` ve `.webp` | Dört poz: bavul, bekleme, pasaport, harita |
+| `character/pose/<ad>.svg` ve `.webp` | Dört yerin pozu: `welcome`, `loading`, `empty`, `offline`. Yanına kendi pozlarınızı ekleyebilirsiniz |
 | `character/character.json` | Her hareketin süresi, iniş anları ve iki dilde bir cümlesi |
 
 On altı adın hepsi dolu olmalıdır ama aynı klip birkaç ada bağlanabilir. Pırpır dört klipten on altı hareket çıkarır.

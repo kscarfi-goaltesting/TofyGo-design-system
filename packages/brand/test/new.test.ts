@@ -1,21 +1,18 @@
 // Yeni marka komutu: boş klasörü açar, eksikleri yapılacak sırayla söyler, tamamlanınca derlenir.
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { neededValues } from '../build/check.ts';
-import { defaultBrand, readBrand, root } from '../build/read.ts';
+import { borrowed, followGuide, runTool } from '../build/guide.ts';
+import { root } from '../build/read.ts';
 
 /** Deneme markası depoya yazılmaz: `DS_BRANDS` başka bir klasörü gösterir. */
 const brands = mkdtempSync(join(tmpdir(), 'markalar-'));
 after(() => rmSync(brands, { recursive: true, force: true }));
-const env = { ...process.env, DS_BRANDS: brands };
-const run = (tool: string, ...args: string[]) => {
-  const { status, stdout, stderr } = spawnSync(process.execPath, [join(root, 'packages/brand/build', `${tool}.ts`), ...args], { env, encoding: 'utf8' });
-  return { ok: status === 0, text: `${stdout}${stderr}` };
-};
+const run = (tool: string, ...args: string[]) => runTool(brands, tool, ...args);
 const file = (path: string) => join(brands, 'acme', path);
 
 test('boş marka açılır; adımlar kimlik, renk, yazı, köşe, hareket, font ve logo sırasındadır', () => {
@@ -39,27 +36,9 @@ test('eksik markayla derleme durur ve neyin eksik olduğunu söyler', () => {
   assert.ok(!existsSync(file('dist')));
 });
 
-/** Varsayılan markanın metin fontu: kılavuzdaki Acme fontunun yerini tutar. */
-const borrowed = (weight: 400 | 700): string => readBrand(defaultBrand).path('fonts', `${readBrand(defaultBrand).fonts.faces.filter((face) => face.weight === weight).at(-1)!.file}.ttf`);
-
 test('kılavuzdaki adımlar boş klasörden derlenen markaya götürür', () => {
-  // Komutlar ve dosyalar kitaptan okunur: kılavuz eskirse bu test düşer.
   rmSync(file(''), { recursive: true });
-  const guide = readFileSync(join(root, 'kitap/baslangic/yeni-marka.md'), 'utf8');
-  const tools: Record<string, string> = { marka: 'cli', 'marka:yeni': 'new', 'marka:renk': 'color', 'marka:font': 'fonts', 'marka:ciz': 'draw' };
-  const inBrands = (path: string) => join(brands, path.replace('brands/', ''));
-  const ran: string[] = [];
-  for (const [, title, lang, code] of guide.matchAll(/(?:\{% code title="([^"]+)" %\}\n)?```(bash|json)\n(.*?)```/gs)) {
-    if (lang === 'json') writeFileSync(inBrands(title!), code!);
-    else {
-      const [command, name = '', ...args] = code!.trim().replaceAll('"', '').replace('Acme-Regular.ttf', borrowed(400)).replace('Acme-Bold.ttf', borrowed(700)).split(' ');
-      if (command === 'cp') for (const from of [name, ...args.slice(0, -1)]) cpSync(join(root, from), join(inBrands(args.at(-1)!), from.split('/').at(-1)!));
-      if (command !== 'pnpm' || !tools[name]) continue;
-      const { ok, text } = run(tools[name], ...args);
-      assert.ok(ok, `${code}\n${text}`);
-      ran.push(name);
-    }
-  }
+  const ran = followGuide(brands);
   assert.deepEqual(ran, ['marka:yeni', 'marka:renk', 'marka:font', 'marka:ciz', 'marka']);
   assert.match(readFileSync(file('dist/tokens/tokens.css'), 'utf8'), /--ds-fill-primary-default/);
   assert.match(readFileSync(file('LICENSE-THIRD-PARTY.md'), 'utf8'), /SIL Open Font License/);

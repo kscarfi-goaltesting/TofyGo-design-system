@@ -20,7 +20,7 @@ export interface OfflineStateProps extends CoreOfflineStateProps, WebProps<HTMLE
 /** Bu ekran açıldığında bağlantı yoktur: çizimi önceden, sayfa yüklenince iner. `false`: inemedi. */
 let landed: boolean | undefined;
 const fetchDrawing = () => {
-  loadPose('map').then(
+  loadPose('offline').then(
     () => {
       landed = true;
     },
@@ -58,7 +58,7 @@ export function OfflineState({ title, description, onRetry, retrying = false, si
           tone={audience === 'child' ? 'notice' : 'page'}
           emblem="top-right"
           labelledBy={titleId}
-          art={<EmptyArt size="lg" icon={WifiOffIcon} character={hasCharacter && audience === 'child' && drawn ? 'map' : undefined} />}
+          art={<EmptyArt size="lg" icon={WifiOffIcon} character={hasCharacter && audience === 'child' && drawn ? 'offline' : undefined} />}
           action={retry}
         >
           <div className="ds-state-screen__text">

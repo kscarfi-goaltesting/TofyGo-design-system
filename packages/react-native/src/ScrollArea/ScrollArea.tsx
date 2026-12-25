@@ -19,7 +19,7 @@ export function ScrollArea({ children, label, orientation = 'vertical', maxHeigh
   const side = vertical ? t.listItem.bleed + ring : ring;
   const { before, after, scrolls, view } = useEdges(vertical, ring);
   const fade = transition(t.motion.fade, 'opacity');
-  const place = vertical ? { top: -ring, bottom: -ring } : { left: -ring };
+  const place = vertical ? { top: -ring, bottom: -ring } : { start: -ring };
   return (
     // Çevre okunur, içindekiler tek tek gezilir.
     <View ref={ref} testID={testID} role="group" aria-label={label} style={[rowItem, style]}>
@@ -29,7 +29,7 @@ export function ScrollArea({ children, label, orientation = 'vertical', maxHeigh
         persistentScrollbar
         // Kayan alan klavyeyle de kayar. Sığan alanda boş bir durak olmaz.
         tabIndex={scrolls ? 0 : undefined}
-        style={[{ marginVertical: -ring, marginLeft: -side, marginRight: vertical ? -side : 0 }, vertical && { maxHeight: t.scrollArea.height[maxHeight] }]}
+        style={[{ marginVertical: -ring, marginStart: -side, marginEnd: vertical ? -side : 0 }, vertical && { maxHeight: t.scrollArea.height[maxHeight] }]}
         contentContainerStyle={{ paddingVertical: ring, paddingHorizontal: side }}
         {...view}
       >
@@ -41,4 +41,4 @@ export function ScrollArea({ children, label, orientation = 'vertical', maxHeigh
   );
 }
 
-const styles = StyleSheet.create({ edge: { ...StyleSheet.absoluteFill, pointerEvents: 'none' } });
+const styles = StyleSheet.create({ edge: { position: 'absolute', top: 0, bottom: 0, start: 0, end: 0, pointerEvents: 'none' } });

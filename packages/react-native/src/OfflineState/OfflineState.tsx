@@ -42,7 +42,7 @@ export function OfflineState({ title, description, onRetry, retrying = false, si
         emblem="top-right"
         art={
           <Animated.View style={[styles.part, arriving]}>
-            <EmptyArt size="lg" icon={WifiOffIcon} character={hasCharacter && audience === 'child' ? 'map' : undefined} />
+            <EmptyArt size="lg" icon={WifiOffIcon} character={hasCharacter && audience === 'child' ? 'offline' : undefined} />
           </Animated.View>
         }
         action={retry}

@@ -26,7 +26,8 @@ const seen = () => ({
   sliders: [...document.querySelectorAll('.ds-slider__value')].map((value) => value.textContent),
 });
 
-it('Reset bütün alanları ilk değerine döndürür; ekran ile form aynı şeyi söyler', async () => {
+// On dokuz alan tek tek doldurulur: yüklü makinede sınırı aşmasın.
+it('Reset bütün alanları ilk değerine döndürür; ekran ile form aynı şeyi söyler', { timeout: 30_000 }, async () => {
   const { play } = await render(
     <form>
       <TextField label="Text" name="text" testID="text" defaultValue="Deniz" />

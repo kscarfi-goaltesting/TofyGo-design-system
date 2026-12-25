@@ -1,6 +1,6 @@
 import { controlSizes, type ChoiceOption } from '@ds/core';
 import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@ds/icons';
-import { Button, Card, Grid, MultiSelect, OverlayPreview, Stack } from '@ds/ui';
+import { Button, Card, Grid, MultiSelect, OverlayPreview, Stack, Text } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
 import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -92,22 +92,31 @@ export const LongText: Story = {
 /** Boylar ve durumlar. */
 export const Overview: Story = {
   render: () => (
-    <Stack>
-      {controlSizes.filter((size) => size !== 'xs').map((size) => (
-        <MultiSelect key={size} size={size} label={`Size ${size}`} options={skills} defaultValue={['reading', 'speaking', 'writing']} />
-      ))}
-      <MultiSelect label="Nothing picked yet" options={days} />
-      <MultiSelect label="One picked" options={days} defaultValue={['Sunday']} />
-      <MultiSelect label="Quiet days" optional description="We send no reminders on these days." options={days} />
-      <MultiSelect label="Hidden label" hideLabel options={days} defaultValue={['Friday', 'Sunday']} />
-      <MultiSelect label="Not yet" status="not-yet" message="Pick a day to go on." options={days} />
-      <MultiSelect label="Correct" status="correct" message="Your days are ready." options={days} defaultValue={['Monday']} />
-      <MultiSelect label="Read only" readOnly options={days} defaultValue={['Monday', 'Tuesday']} />
-      <MultiSelect label="Disabled" disabled options={days} defaultValue={['Monday', 'Tuesday']} />
-      <MultiSelect label="Long value" options={[{ value: 'long', label: 'Kahramanmaraş ile Diyarbakır arasındaki bütün duraklar ve öğrencileri' }, ...days]} defaultValue={['long', 'Monday']} />
+    <Stack gap="lg">
+      <Grid itemWidth="md" gap="lg">
+        {controlSizes.filter((size) => size !== 'xs').map((size) => (
+          <MultiSelect key={size} size={size} label={`Size ${size}`} options={skills} defaultValue={['reading', 'speaking', 'writing']} />
+        ))}
+        <MultiSelect label="Nothing picked yet" options={days} />
+        <MultiSelect label="One picked" options={days} defaultValue={['Sunday']} />
+        <MultiSelect label="Quiet days" optional description="We send no reminders on these days." options={days} />
+        <Stack gap="xs">
+          <Text size="helper" tone="soft">
+            The label is hidden
+          </Text>
+          <MultiSelect label="Hidden label" hideLabel options={days} defaultValue={['Friday', 'Sunday']} />
+        </Stack>
+        <MultiSelect label="Not yet" status="not-yet" message="Pick a day to go on." options={days} />
+        <MultiSelect label="Correct" status="correct" message="Your days are ready." options={days} defaultValue={['Monday']} />
+        <MultiSelect label="Read only" readOnly options={days} defaultValue={['Monday', 'Tuesday']} />
+        <MultiSelect label="Disabled" disabled options={days} defaultValue={['Monday', 'Tuesday']} />
+        <MultiSelect label="Long value" options={[{ value: 'long', label: 'Kahramanmaraş ile Diyarbakır arasındaki bütün duraklar ve öğrencileri' }, ...days]} defaultValue={['long', 'Monday']} />
+      </Grid>
       <AdultOnly>
-        <MultiSelect size="xs" label="Size xs" options={skills} defaultValue={['reading', 'writing']} />
-        <MultiSelect label="Classes" status="danger" message="Pick a class to send the homework." options={classes} />
+        <Grid itemWidth="md" gap="lg">
+          <MultiSelect size="xs" label="Size xs" options={skills} defaultValue={['reading', 'writing']} />
+          <MultiSelect label="Classes" status="danger" message="Pick a class to send the homework." options={classes} />
+        </Grid>
       </AdultOnly>
     </Stack>
   ),

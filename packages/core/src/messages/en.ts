@@ -1,3 +1,4 @@
+import type { PoseName } from '@ds/art';
 import { capitalize, formatNumber, joinList, plural } from '../logic/locale.ts';
 import { skillNames, type Skill } from '../names/skills.ts';
 
@@ -565,8 +566,7 @@ export const InkCounter = {
 };
 
 // Karakter
-/** Karakterin duruşu, tek cümle: `[motion]`. Markanın kendi cümleleri `character.json` içindedir. */
-export const CharacterStage = {
+const CharacterStageLines = {
   hello: 'The character smiles and waves.',
   'peek-in': 'The character peeks over the edge.',
   breathe: 'The character stands and smiles.',
@@ -583,20 +583,15 @@ export const CharacterStage = {
   walk: 'The character is walking.',
   'pass-by': 'The character walks past.',
   rest: 'The character rests, eyes closed.',
-  passport: 'The character holds out a passport.',
-  suitcase: 'The character packs a suitcase.',
-  map: 'The character looks at a map.',
-  waiting: 'The character waits and looks up.',
-  reading: 'The character reads a book.',
-  writing: 'The character writes with a pencil.',
-  sign: 'The character holds a blank sign.',
-  istanbul: 'The character holds up a simit.',
-  london: 'The character holds an umbrella.',
-  'new-york': 'The character holds a basketball.',
-  tokyo: 'The character holds a wrapped lunch.',
+  welcome: 'The character welcomes you.',
+  loading: 'The character gets things ready.',
+  empty: 'The character waits and looks up.',
+  offline: 'The character looks for the way.',
   /** Dokununca selam veren karakterin buton adı. */
   greet: 'Say hi',
 };
+/** Karakterin duruşu, tek cümle: `[motion]` ya da `[pose]`. Markanın kendi cümleleri ve kendi pozları `character.json` içindedir. */
+export const CharacterStage = CharacterStageLines as typeof CharacterStageLines & Readonly<Record<PoseName, string>>;
 
 export const SpeechBubble = { says: 'Hint:' };
 

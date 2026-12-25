@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, StyleSheet, type ViewStyle } from 'react-native';
 import { userEvent, waitFor } from '@testing-library/react-native';
 import { resetWarnings, type PickedFile, type UploadItem } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { FileUpload } from './FileUpload.tsx';
 
@@ -32,6 +33,17 @@ describe('FileUpload', () => {
     expect(getByRole('button', { name: /^Class list: Choose/ })).toBeDisabled();
     await update(<FileUpload label="Class list" disabled onPick={() => {}} openPicker={() => Promise.resolve([])} />);
     expect(getByRole('button', { name: /^Class list: Choose/ })).toBeDisabled();
+  });
+
+  it.each(['light', 'dark'] as const)('dosya yerinin zemini öbür alanlarınkiyle aynıdır, kapalıyken de; içindeki buton basılınca da zeminden ayrılır (%s)', async (theme) => {
+    const { field, fileUpload } = getTokens({ theme, audience: 'adult' });
+    const drawn = (disabled: boolean) => <FileUpload label="Class list" disabled={disabled} onPick={() => {}} openPicker={async () => []} />;
+    const { getByRole, update } = await render(drawn(false), { ...adult, theme });
+    const ground = () => (StyleSheet.flatten(getByRole('button', { name: /^Class list: Choose/ }).props['style'] as ViewStyle) as ViewStyle).backgroundColor;
+    expect(ground()).toBe(field.fill);
+    await update(drawn(true));
+    expect(ground()).toBe(field.disabledFill);
+    expect([fileUpload.fill, fileUpload.pressed]).not.toContain(fileUpload.chooseFill);
   });
 
   it('her dosya bir satırdır: süren iş çubukla, yarıda kalan yeniden dene butonuyla', async () => {

@@ -60,6 +60,11 @@
       "$type": "dimension",
       "$value": "{inner.xl}"
     },
+    "choose-padding-block": {
+      "$type": "dimension",
+      "$description": "Yazı büyüyünce ya da iki satıra inince üstte ve altta kalan boşluk",
+      "$value": "{inner.sm}"
+    },
     "choose-radius": {
       "$type": "dimension",
       "md": {

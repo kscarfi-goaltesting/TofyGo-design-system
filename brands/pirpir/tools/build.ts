@@ -160,7 +160,7 @@ async function drawAll(): Promise<void> {
   );
   // Dört poz da aynı çizimdir. Altındaki cümle çizimde olanı söyler.
   const pose = { alt: 'Fırıl stands and smiles.', altTr: 'Fırıl ayakta, gülümsüyor.', aspectRatio: 1, file: 'standing' };
-  write('character/character.json', json({ name: 'Fırıl', reach: 0.05, motions, poses: Object.fromEntries(['passport', 'suitcase', 'map', 'waiting'].map((name) => [name, pose])) }));
+  write('character/character.json', json({ name: 'Fırıl', reach: 0.05, motions, poses: Object.fromEntries(['welcome', 'loading', 'offline', 'empty'].map((name) => [name, pose])) }));
 
   const paints = [tone('brand.500'), tone('green.500'), tone('accent.400'), tone('soft.400')];
   const blades = quarter.map((angle, i) => turn(blade, angle, centre, paints[i]));

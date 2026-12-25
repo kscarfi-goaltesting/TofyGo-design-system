@@ -162,6 +162,23 @@ describe('ListItem', () => {
     for (const row of getByRole('button').elements()) expect(row.getBoundingClientRect().height).toBe(48);
   });
 
+  it('en uzun kelime ikonun yanına sığmıyorsa yazı ikonun altına iner, bölünmez', async () => {
+    const row = (width: string) => (
+      <div style={{ inlineSize: width }}>
+        <ListItem title="Değerlendirmeler" icon={ListenIcon} onPress={noop} />
+      </div>
+    );
+    const { container, getByText, update } = await render(row('max-content'));
+    const box = (element: Element) => element.getBoundingClientRect();
+    const icon = () => box(container.querySelector('.ds-list-item__leading')!);
+    const title = () => box(getByText('Değerlendirmeler').element());
+    const { height } = title();
+    expect(title().left).toBeGreaterThan(icon().right);
+    await update(row('min-content'));
+    expect(title().top).toBeGreaterThanOrEqual(icon().bottom);
+    expect(title().height).toBe(height);
+  });
+
   it('satırın yazısı kabın öbür içeriğiyle aynı hizadadır', async () => {
     const { getByText } = await render(
       <>

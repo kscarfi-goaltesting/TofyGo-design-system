@@ -1,4 +1,4 @@
-import { userEvent } from '@testing-library/react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
 import { listItemSizes } from '@ds/core';
 import { ListenIcon } from '@ds/icons';
 import { StyleSheet, View, type ViewStyle } from 'react-native';
@@ -81,6 +81,20 @@ describe('ListItem', () => {
     expect(heights(child)).toEqual([40, 48, 56, 56]);
     await child.unmount();
     expect(heights(await render(rows, { audience: 'adult' }))).toEqual([40, 48, 56, 48]);
+  });
+
+  it('en uzun kelime ikonun yanına sığmıyorsa yazı ikonun altına inebilir, sığıyorsa düzen değişmez', async () => {
+    const { getByText, getByRole } = await render(<ListItem title="Değerlendirmeler" icon={ListenIcon} onPress={noop} />);
+    const measure = (width: number) => fireEvent(getByText('Değerlendirmeler'), 'layout', { nativeEvent: { layout: { width } } });
+    await measure(0);
+    await measure(280);
+    expect(getByRole('button')).not.toHaveStyle({ flexWrap: 'wrap' });
+    await measure(120);
+    expect(getByRole('button')).toHaveStyle({ flexWrap: 'wrap' });
+    // Yoga'nın karşılaştırdığı en, kelimenin ve okun enidir; satırdan geniş olamaz.
+    const main = StyleSheet.flatten((getByRole('button').children.at(-1) as { props: { style: ViewStyle } }).props.style);
+    expect(main).toMatchObject({ flexShrink: 0, maxWidth: '100%' });
+    expect(main.width).toBeGreaterThan(120);
   });
 
   it('basılan satır en az 48 px yüksek: aralıksız dizide de komşuya basılmaz', async () => {

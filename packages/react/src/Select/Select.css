@@ -17,6 +17,11 @@
   cursor: not-allowed;
 }
 
+/* Fareyle ya da dokunarak seçince odak alana döner ve tarayıcı onu klavyeden sanar. Halkayı React Aria'nın bildiği klavye belirler. */
+.ds-field__box:has(> .ds-select__button[data-focused]:not([data-focus-visible])) {
+  outline: 0;
+}
+
 .ds-select__arrow {
   flex: none;
   color: var(--ds-icon-soft);

@@ -96,7 +96,7 @@ Koyu mod, büyük yazı ve azaltılmış hareket kendiliğinden çalışır. pnp
 |  | Kaç | Ne işe yarar |
 | --- | --- | --- |
 | **Bileşen** | 140 | Butondan oyun kartına. Web ve telefonda aynı ad, aynı prop, aynı boylar |
-| **Token** | 2.115 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
+| **Token** | 2.135 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
 | **Kontrast çifti** | 1.162 | Her biri dört modda ölçülür. Biri düşerse derleme durur |
 | **İkon** | 227 | Solar Bold, TofyGo’nun kendi ikonları ve aynı dilde yeni ikon çizen araç |
 | **Hareket** | 19 | Tofy ve pati izi. Lottie ve SVG olarak |

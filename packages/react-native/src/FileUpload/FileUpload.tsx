@@ -84,12 +84,13 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
             },
           ]}
         >
-          <View style={[styles.place, { width: token.place[size], height: token.place[size], borderRadius: token.placeRadius[size], backgroundColor: token.placeFill }]}>
+          {/* Kapalı alanda basılacak bir şey yoktur: simgenin yeri de buton da zemine karışır. */}
+          <View style={[styles.place, { width: token.place[size], height: token.place[size], borderRadius: token.placeRadius[size], backgroundColor: disabled ? 'transparent' : token.placeFill }]}>
             <InkContext value={ink}>
               <Icon icon={FileUploadIcon} size={size} tone={disabled ? 'inherit' : 'primary'} />
             </InkContext>
           </View>
-          <View style={[styles.choose, { minHeight: token.chooseHeight[size], paddingHorizontal: token.choosePadding, borderRadius: token.chooseRadius[size], backgroundColor: disabled ? t.fill.disabled : token.chooseFill }]}>
+          <View style={[styles.choose, { minHeight: token.chooseHeight[size], paddingVertical: token.choosePaddingBlock, paddingHorizontal: token.choosePadding, borderRadius: token.chooseRadius[size], backgroundColor: disabled ? 'transparent' : token.chooseFill }]}>
             <Text style={[token.chooseType[size], { color: disabled ? ink : token.chooseText }]}>{choose}</Text>
           </View>
           {/* Görünmeyen ara: iki yazı web görünümünde bitişik okunmasın. */}

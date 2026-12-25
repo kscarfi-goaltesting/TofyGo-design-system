@@ -1,7 +1,7 @@
 import { act, userEvent } from '@testing-library/react-native';
 import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
-import { Dimensions, Pressable } from 'react-native';
+import { Dimensions, Pressable, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { useAudio } from '../internal/use-audio.ts';
 import { Stack } from '../Stack/Stack.tsx';
@@ -35,6 +35,9 @@ describe('QuestionHeader', () => {
     expect(getByTestId('question')).toHaveStyle({ flexDirection: 'row-reverse', flexWrap: 'wrap-reverse' });
     // Yoga satırı ancak küçülmeyen genişliğe bakıp böler.
     expect(getByRole('heading')).toHaveStyle({ width: 2 * getTokens().questionHeader.textWidth, maxWidth: '100%', flexGrow: 1, flexShrink: 0 });
+    // En uzun kelime sınırdan genişse taban odur: kelime bölünmez, küçülmez, alta iner.
+    await update(<QuestionHeader onListen={() => {}}>Where is the photographer?</QuestionHeader>);
+    expect((StyleSheet.flatten(getByRole('heading').props.style) as { width: number }).width).toBeGreaterThan(2 * getTokens().questionHeader.textWidth);
     // Eni içindekinden gelen dizide sınır yazılmaz: başlık ona kadar daralırdı.
     await update(
       <Stack align="center">

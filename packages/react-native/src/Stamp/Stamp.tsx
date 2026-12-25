@@ -101,13 +101,13 @@ function Plain({ name }: { name: string }) {
   const t = useTokens();
   const { plain, onPlain, frame } = t.stamp;
   const { size, lines } = stampWords(name);
-  const { fontFamily, fontWeight } = t.type.title.narrow;
+  const { fontFamily } = t.type.title.narrow;
   return (
     <Svg width="100%" height="100%" viewBox={viewBox}>
       <Path d={stampOutline} fill={plain} />
       <Path d={stampOutline} fill="none" stroke={onPlain} strokeWidth={frame} transform={stampFrame} />
       {lines.map(({ text, y }) => (
-        <SvgText key={y} x={stampBox / 2} y={y} fill={onPlain} fontFamily={fontFamily} fontWeight={fontWeight} fontSize={size} textAnchor="middle">
+        <SvgText key={y} x={stampBox / 2} y={y} fill={onPlain} fontFamily={fontFamily} fontSize={size} textAnchor="middle">
           {text}
         </SvgText>
       ))}

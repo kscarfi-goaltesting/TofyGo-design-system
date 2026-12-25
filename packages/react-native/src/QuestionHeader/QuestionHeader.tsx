@@ -1,7 +1,7 @@
 import { use } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { letterWidth, QuestionHeaderTexts, useFresh, useMessages, type QuestionHeaderProps as CoreQuestionHeaderProps } from '@ds/core';
+import { letterWidth, longestWord, QuestionHeaderTexts, useFresh, useMessages, type QuestionHeaderProps as CoreQuestionHeaderProps } from '@ds/core';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { RowContext, useAtLeast, useRowItem } from '../internal/container.tsx';
@@ -21,10 +21,12 @@ export function QuestionHeader({ children, audio, onListen, playing, position, t
   const rowItem = useRowItem();
   const token = t.questionHeader;
   // Uzaktan bakılan geniş ekranda soru da büyür.
-  const { type, onTextLayout } = useWholeWords(children, token.type[useAtLeast('md') ? 'wide' : 'narrow'], letterWidth);
+  const given = token.type[useAtLeast('md') ? 'wide' : 'narrow'];
+  const { type, onTextLayout } = useWholeWords(children, given, letterWidth);
   const listens = audio !== undefined || onListen !== undefined;
-  // Kalan yer bundan azsa soru dinle butonunun altına iner. Eni içindekinden gelen dizide sınır yazılmaz: dizi ona kadar daralırdı.
-  const least = token.textWidth * useTextScale(token.type.narrow.fontSize);
+  // Kalan yer sınırdan ya da en uzun kelimeden darsa soru dinle butonunun altına iner. Eni içindekinden gelen dizide sınır
+  // yazılmaz: dizi ona kadar daralırdı.
+  const least = Math.max(token.textWidth, longestWord(children) * letterWidth * given.fontSize) * useTextScale(given.fontSize);
   const wraps = listens && (row === false || row === 'cell');
   const roomy = useAtLeast('sm');
   // Başlık yerindeyken gelen yeni soru alttan gelir. Ekranla birlikte gelen soru ayrıca oynamaz.

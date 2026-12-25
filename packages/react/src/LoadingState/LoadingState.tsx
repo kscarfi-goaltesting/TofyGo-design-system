@@ -24,7 +24,7 @@ export function LoadingState({ title, longMessage, action, size = 'lg', phase: f
   const drawn = hasCharacter && size === 'lg' && audience === 'child';
   // Çizim sessiz geçen ilk saniyede iner: ekran belirince yeri boş durmaz.
   useEffect(() => {
-    if (drawn) loadPose('suitcase').catch(() => {});
+    if (drawn) loadPose('loading').catch(() => {});
   }, [drawn]);
 
   // Yardımın yeri baştan ayrılır: sekizinci saniyede parçalar yerinden oynamaz.
@@ -53,7 +53,7 @@ export function LoadingState({ title, longMessage, action, size = 'lg', phase: f
       {shown &&
         (size === 'lg' ? (
           // Çocuk ekranında valizi karakter hazırlar. Poz durur; tek hareket parçalarındır.
-          <StateScreen tone="calm" art={drawn && <CharacterStage pose="suitcase" size="xl" alt="" />} action={more}>
+          <StateScreen tone="calm" art={drawn && <CharacterStage pose="loading" size="xl" alt="" />} action={more}>
             {emblems}
           </StateScreen>
         ) : (

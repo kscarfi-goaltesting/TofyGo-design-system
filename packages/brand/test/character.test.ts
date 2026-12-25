@@ -1,10 +1,20 @@
-// Maskotun iki kuralı: saydam payı duruşundan ölçülür, bitmesi beklenen hareketi döngüye girmez.
+// Maskotun üç kuralı: saydam payı duruşundan ölçülür, bitmesi beklenen hareketi döngüye girmez, dört yerin pozunu verip kendininkileri ekler.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { PNG } from 'pngjs';
 import { checkBrand } from '../build/check.ts';
 import { frameOf, marginsOf } from '../build/margins.ts';
-import { brandIds, readBrand, type Brand } from '../build/read.ts';
+import { motionFiles } from '../build/motion.ts';
+import { brandIds, readBrand, type Brand, type CharacterFile } from '../build/read.ts';
+import { runtimeFiles } from '../build/runtime.ts';
+
+const withMascot = brandIds().filter((name) => readBrand(name).character);
+/** Maskotu değiştirilmiş marka. Dosyaya yazılmaz. */
+const changed = (id: string, change: (own: CharacterFile) => Partial<CharacterFile>): Brand => {
+  const brand = readBrand(id);
+  return Object.assign(Object.create(brand) as Brand, { character: { ...brand.character!, ...change(brand.character!) } });
+};
+const errorsOf = (brand: Brand) => checkBrand(brand.id, brand).filter(({ level }) => level === 'error').map(({ where }) => where);
 
 /** 100 × 100 saydam karede dolu bir dikdörtgen. */
 function drawn(left: number, top: number, right: number, bottom: number, alpha = 255): Uint8Array {
@@ -28,14 +38,22 @@ test('ortak çerçeve yerde duranlara göredir: zıplayan poz yukarı taşar, ko
   assert.equal(frameOf([standing, waving], 0.05).inline, 0.05);
 });
 
-for (const id of brandIds().filter((name) => readBrand(name).character))
+for (const id of withMascot) {
   test(`${id}: bitmesi beklenen hareket döngüye girerse derleme durur`, () => {
-    const brand = readBrand(id);
-    const own = brand.character!;
-    const loops = (name: string) => {
-      const changed: Brand = Object.assign(Object.create(brand) as Brand, { character: { ...own, motions: { ...own.motions, [name]: { ...own.motions[name]!, loop: true } } } });
-      return checkBrand(id, changed).filter(({ level }) => level === 'error').map(({ where }) => where);
-    };
+    const loops = (name: string) => errorsOf(changed(id, ({ motions }) => ({ motions: { ...motions, [name]: { ...motions[name]!, loop: true } } })));
     assert.deepEqual(loops('pass-by'), ['character/character.json → motions.pass-by.loop']);
     assert.deepEqual(loops('breathe'), []);
   });
+
+  test(`${id}: marka kendi pozunu ekler, cümlesi onunla gelir; eksik yer ve hareketle aynı ad derlemeyi durdurur`, () => {
+    const pose = { ...readBrand(id).character!.poses['empty']!, alt: 'The mascot holds a kite.', altTr: 'Maskot uçurtma tutuyor.' };
+    const own = changed(id, ({ poses }) => ({ poses: { ...poses, kite: pose, tent: { ...pose, aspectRatio: 3 } } }));
+    assert.deepEqual(errorsOf(own), []);
+    assert.match(String(runtimeFiles(own).get('messages.js')), /kite: 'The mascot holds a kite\.'[\s\S]*kite: 'Maskot uçurtma tutuyor\.'/);
+    // Pencereye sığmayacak kadar geniş çizilen poz kendiliğinden bulunur.
+    assert.match(String(motionFiles(own).get('index.js')), /widePoses = \[[^\]]*'tent'[^\]]*\]/);
+    const { offline: _, ...rest } = own.character!.poses;
+    assert.deepEqual(errorsOf(changed(id, () => ({ poses: rest }))), ['character/character.json → poses.offline']);
+    assert.deepEqual(errorsOf(changed(id, () => ({ poses: { ...own.character!.poses, hello: pose } }))), ['character/character.json → poses.hello']);
+  });
+}

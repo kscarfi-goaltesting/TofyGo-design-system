@@ -85,15 +85,16 @@
   display: inline-flex;
   align-items: center;
   min-block-size: var(--_choose-height);
-  padding-inline: var(--ds-file-upload-choose-padding);
+  padding: var(--ds-file-upload-choose-padding-block) var(--ds-file-upload-choose-padding);
   border-radius: var(--_choose-radius);
   background-color: var(--ds-file-upload-choose-fill);
   color: var(--ds-file-upload-choose-text);
   font: var(--_choose-type);
 }
 
-.ds-file-upload__zone:where([data-disabled]) .ds-file-upload__choose {
-  background-color: var(--ds-fill-disabled);
+/* Kapalı alanda basılacak bir şey yoktur: simgenin yeri de buton da zemine karışır. */
+.ds-file-upload__zone:where([data-disabled]) :is(.ds-file-upload__place, .ds-file-upload__choose) {
+  background-color: transparent;
   color: inherit;
 }
 

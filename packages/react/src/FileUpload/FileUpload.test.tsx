@@ -6,6 +6,7 @@ import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { ActionBar } from '../ActionBar/ActionBar.tsx';
 import { Button } from '../Button/Button.tsx';
 import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
+import { TextField } from '../TextField/TextField.tsx';
 import { FileUpload } from './FileUpload.tsx';
 
 const adult = { audience: 'adult' } as const;
@@ -32,6 +33,43 @@ describe('FileUpload', () => {
     await expect.element(input).toHaveAttribute('accept', '.csv,application/pdf');
     await expect.element(input).toHaveAccessibleDescription('One row for each student. CSV or PDF · Up to 10\u00a0MB');
     await expectNoAxeProblems(container);
+  });
+
+  it.each(['light', 'dark'] as const)('dosya yerinin zemini öbür alanlarınkiyle aynıdır, kapalıyken de; içindeki buton basılınca da zeminden ayrılır (%s)', async (theme) => {
+    const { container } = await render(
+      <>
+        <TextField label="Class" />
+        <FileUpload label="Class list" onPick={() => {}} />
+        <TextField label="School" disabled />
+        <FileUpload label="School list" disabled onPick={() => {}} />
+      </>,
+      { ...adult, theme },
+    );
+    const [open, closed] = container.querySelectorAll('.ds-file-upload__zone');
+    const [field, closedField] = container.querySelectorAll('.ds-field__box');
+    const ground = (element: Element, layer?: string) => getComputedStyle(element, layer).backgroundColor;
+    expect(ground(open!)).toBe(ground(field!));
+    expect(ground(closed!)).toBe(ground(closedField!));
+    expect([ground(open!), ground(open!, '::before')]).not.toContain(ground(open!.querySelector('.ds-file-upload__choose')!));
+  });
+
+  it.each(['100%', '200%'])('içindeki buton Button ile aynı boydadır, yazısı kenarına değmez: yazı %s', async (scale) => {
+    document.documentElement.style.fontSize = scale;
+    try {
+      const { container } = await render(
+        <>
+          <Button size="sm">Choose a file</Button>
+          <FileUpload label="Class list" onPick={() => {}} />
+          <Button size="md">Choose a file</Button>
+          <FileUpload label="Word list" size="lg" onPick={() => {}} />
+        </>,
+        adult,
+      );
+      const heights = (selector: string) => [...container.querySelectorAll(selector)].map((element) => Math.round(element.getBoundingClientRect().height));
+      expect(heights('.ds-file-upload__choose')).toEqual(heights('.ds-button'));
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
   });
 
   it('seçilen dosya uygulamaya gider, uymayan dosya ne yapılacağını söyler', async () => {

@@ -16,7 +16,7 @@ export const Hello: Story = {};
 export const Interactive: Story = { args: { interactive: true, motion: 'breathe' } };
 export const Paused: Story = { args: { paused: true, motion: 'jump' } };
 /** Önce selam verir, sonra pasaportu uzatır ve öyle kalır: karşılama ekranı. */
-export const Pose: Story = { args: { motion: 'hello', pose: 'passport', size: 'xl' } };
+export const Pose: Story = { args: { motion: 'hello', pose: 'welcome', size: 'xl' } };
 
 /** Boylar, on bir poz ve 16 hareketin duran karesi. */
 export const Overview: Story = {

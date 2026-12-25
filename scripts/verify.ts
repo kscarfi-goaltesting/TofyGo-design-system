@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { guideBrand } from '../packages/brand/build/guide.ts';
 import { brandIds, defaultBrand } from '../packages/brand/build/read.ts';
 import { serve } from './lib/serve.ts';
 import { basePath, root } from './lib/site.ts';
@@ -17,6 +18,12 @@ const site = resolve(root, values.site ?? 'dist-site');
 /** Öbür markalar da aynı testlerden geçer: bileşen kodu tek, marka değişir. Site denetimi uzun sürer, `--shard` markaları paylaştırır. */
 const others = brandIds().filter((id) => id !== defaultBrand);
 const [part = 1, parts = 1] = values.shard.split('/').map(Number);
+/** İki platformun bileşen testleri. Baştaki değerler markayı seçer. */
+const tested = (...settings: string[]) => [
+  [...settings, 'pnpm', '--filter', '@ds/react', 'exec', 'vitest', 'run', `--shard=${values.shard}`],
+  [...settings, 'pnpm', '--filter', '@ds/react-native', 'exec', 'jest', '--silent', `--shard=${values.shard}`],
+];
+const empty = join(root, '.gorsel/bos-marka');
 const audits = (folder: string) =>
   [[`{site}/${folder}storybook`], [`{site}/${folder}native`, '--native']].flatMap(([base = '', ...rest]) => [
     node('scripts/audit.ts', ...rest, '--base', base, '--jobs', values.jobs),
@@ -32,9 +39,10 @@ const steps: Step[] = [
   { id: 'token', what: 'Tokenlar: kaynak, çıktılar, kontrast', run: [['pnpm', '--filter', '@ds/tokens', 'test']] },
   { id: 'paket', what: 'Marka, ikon, çizim, hareket, oynatıcı, lint, MCP, kitap ve ses bağdaştırıcısı testleri', run: [...['brand', 'icons', 'art', 'motion', 'player', 'lint', 'mcp-server', 'kitap', 'mobile'].map((name) => ['pnpm', '--filter', `@ds/${name}`, '--if-present', 'test']), ['pnpm', '--filter', './brands/*/tools', '--if-present', 'test']], separate: true },
   { id: 'core', what: 'Ortak mantık testleri', run: [['pnpm', '--filter', '@ds/core', 'test']] },
-  { id: 'web', what: 'Web bileşen testleri, gerçek tarayıcıda', run: [['pnpm', '--filter', '@ds/react', 'exec', 'vitest', 'run', `--shard=${values.shard}`]] },
-  { id: 'native', what: 'React Native bileşen testleri', run: [['pnpm', '--filter', '@ds/react-native', 'exec', 'jest', '--silent', `--shard=${values.shard}`]] },
-  { id: 'markalar', what: `Bileşen testleri öbür markalarla: ${others.join(', ')}`, run: others.flatMap((id) => [[`BRAND=${id}`, 'pnpm', '--filter', '@ds/react', 'exec', 'vitest', 'run', `--shard=${values.shard}`], [`BRAND=${id}`, 'pnpm', '--filter', '@ds/react-native', 'exec', 'jest', '--silent', `--shard=${values.shard}`]]), separate: true },
+  { id: 'web', what: 'Web bileşen testleri, gerçek tarayıcıda', run: tested().slice(0, 1) },
+  { id: 'native', what: 'React Native bileşen testleri', run: tested().slice(1) },
+  { id: 'markalar', what: `Bileşen testleri öbür markalarla: ${others.join(', ')}`, run: others.flatMap((id) => tested(`BRAND=${id}`)), separate: true },
+  { id: 'bos-marka', what: 'Bileşen testleri, kılavuzla boş klasörden kurulan ve hiçbir çizimi olmayan markayla', run: [node('packages/brand/build/guide.ts', empty), ...tested(`BRAND=${guideBrand}`, `DS_BRANDS=${empty}`)], separate: true },
   { id: 'boyut', what: 'Paket derlemesi, dışa açılan yollar ve boyut bütçeleri', run: [['pnpm', 'build'], node('scripts/packages.ts', '--exports'), ['pnpm', 'size']] },
   { id: 'denetci', what: 'Denetçi bilerek bozulmuş örnekleri yakalıyor', run: [node('scripts/audit.ts', '--self-test')] },
   { id: 'site', what: 'Site: kitap ve iki Storybook', run: [node('scripts/build-site.ts', '--out', site)] },
@@ -59,11 +67,12 @@ const chosen = steps.filter(({ id }) => (listed(values.only)?.includes(id) ?? tr
 
 const logs = join(root, '.gorsel/gunluk');
 mkdirSync(logs, { recursive: true });
-/** `BRAND=acme` ile başlayan komut o markayla koşar. */
+/** `BRAND=acme` gibi baştaki değerler komutun ortamına yazılır. */
 const run = (line: string[]) =>
   new Promise<{ code: number; output: string }>((done) => {
-    const own = line[0]?.startsWith('BRAND=') ? { BRAND: line[0].slice('BRAND='.length) } : {};
-    const [command = '', ...args] = 'BRAND' in own ? line.slice(1) : line;
+    const settings = line.slice(0, line.findIndex((part) => !/^[A-Z_]+=/.test(part)));
+    const own = Object.fromEntries(settings.map((part) => [part.slice(0, part.indexOf('=')), part.slice(part.indexOf('=') + 1)]));
+    const [command = '', ...args] = line.slice(settings.length);
     const child = spawn(command, args, { cwd: root, env: { ...process.env, ...own, FORCE_COLOR: '0', NO_COLOR: '1' } });
     let output = '';
     for (const stream of [child.stdout, child.stderr]) stream.on('data', (data: Buffer) => (output += data));

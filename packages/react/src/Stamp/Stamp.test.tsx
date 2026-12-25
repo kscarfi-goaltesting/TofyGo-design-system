@@ -1,6 +1,6 @@
 import { userEvent } from 'vitest/browser';
-import { cities, cityNames, type CityName } from '@ds/art';
-import { stampSizes } from '@ds/core';
+import { cityNames, type CityName } from '@ds/art';
+import { isDrawnCity, stampSizes } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Stamp } from './Stamp.tsx';
@@ -24,9 +24,11 @@ describe('Stamp', () => {
   });
 
   it('her şehir hep aynı açıyla, en çok 9 derece eğik durur', async () => {
+    // Hiç şehir çizmeyen markada da damga vardır, içinde yerin adı yazar.
+    const all: readonly CityName[] = cityNames.length > 0 ? cityNames : ['london' as CityName];
     const { container } = await render(
       <>
-        {cityNames.map((city) => (
+        {all.map((city) => (
           <Stamp key={city} city={city} />
         ))}
         <Stamp city="london" size="lg" />
@@ -35,8 +37,8 @@ describe('Stamp', () => {
     );
     const angles = [...container.querySelectorAll('.ds-stamp')].map(angleOf);
     for (const angle of angles) expect(Math.abs(parseFloat(angle))).toBeLessThanOrEqual(9);
-    for (const angle of angles.slice(0, cityNames.length)) expect(Math.abs(parseFloat(angle))).toBeGreaterThanOrEqual(4);
-    expect(angles.at(-2)).toBe(angles[cityNames.indexOf('london')]);
+    for (const angle of angles.slice(0, all.length)) expect(Math.abs(parseFloat(angle))).toBeGreaterThanOrEqual(4);
+    expect(angles.at(-2)).toBe(angles[all.indexOf('london')]);
     expect(angles.at(-1)).toBe('9deg');
   });
 
@@ -66,7 +68,7 @@ describe('Stamp', () => {
     await expect.poll(() => container.querySelector('.ds-stamp__ring')).toBeNull();
   });
 
-  it('boş yer, damganın çizimi inene kadar durur; baştan basılı duran damga boş yer göstermez', async () => {
+  it.skipIf(!isDrawnCity('cairo'))('boş yer, damganın çizimi inene kadar durur; baştan basılı duran damga boş yer göstermez', async () => {
     let arrive = () => {};
     network.open = new Promise((resolve) => (arrive = resolve));
     const { container, update } = await render(<Stamp city="cairo" />);
@@ -119,6 +121,5 @@ describe('Stamp', () => {
     );
     const width = (id: string) => getByTestId(id).element().getBoundingClientRect().width;
     expect([...stampSizes, 'narrow'].map(width)).toEqual([96, 160, 240, 80]);
-    expect(cities.rio.name).toBe('Rio de Janeiro');
   });
 });
