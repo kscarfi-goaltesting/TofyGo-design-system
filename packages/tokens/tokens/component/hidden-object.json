@@ -25,14 +25,6 @@
       "$type": "color",
       "$value": "{text.default}"
     },
-    "stage-height": {
-      "$type": "dimension",
-      "$value": {
-        "value": 96,
-        "unit": "px"
-      },
-      "$description": "karakter ile cümlenin satırı. Yeri baştan ayrılmıştır"
-    },
     "ring": {
       "line": {
         "$type": "dimension",

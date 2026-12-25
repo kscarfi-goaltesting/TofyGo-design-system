@@ -27,19 +27,19 @@ export function translate(root: ParentNode): void {
 }
 
 /** Sekme başlığı: "Button · TofyGo". Storybook "Eylem / Button - Belge ⋅ Storybook" yazar. */
-export function tabTitle(story: { title: string } | undefined): string {
+export function tabTitle(story: { title: string } | undefined, brand: string): string {
   const name = story?.title.split('/').at(-1)?.trim();
-  return name ? `${name} · TofyGo` : 'TofyGo';
+  return name ? `${name} · ${brand}` : brand;
 }
 
 /** Storybook iki yeri de her gezinmede yeniden yazar. Bu yüzden değişince bir daha bakılır; aynı değeri yazmak yeni bir değişiklik doğurmaz. */
-export function dressShell(api: Pick<API, 'getCurrentStoryData'>): void {
+export function dressShell(api: Pick<API, 'getCurrentStoryData'>, brand: string): void {
   const observe = (target: Node, work: () => void) => {
     work();
     new MutationObserver(work).observe(target, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes });
   };
   observe(document.head, () => {
-    const title = tabTitle(api.getCurrentStoryData());
+    const title = tabTitle(api.getCurrentStoryData(), brand);
     if (document.title !== title) document.title = title;
   });
   observe(document.body, () => {

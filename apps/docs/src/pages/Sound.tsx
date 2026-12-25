@@ -28,25 +28,23 @@ function useSample() {
   const [player] = useState(() => createPlayer());
   const [playing, setPlaying] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const wanted = useRef<string | null>(null);
+  const holder = useRef<() => void>(undefined);
   const turns = useRef(new Map<string, number>());
   useEffect(
     () => () => {
-      clearTimeout(timer.current);
+      holder.current?.();
       player.settings.set({ effects: false, haptics: false });
     },
     [player],
   );
-  const stop = () => {
-    clearTimeout(timer.current);
-    wanted.current = null;
-    player.stop();
-    setPlaying(null);
-  };
   const sound: StudioSound = {
-    stop,
+    take(leave) {
+      const last = holder.current;
+      holder.current = leave;
+      player.stop();
+      last?.();
+    },
     load(moment) {
-      stop();
       player.settings.set({ effects: true, haptics: true });
       return player.load(moment);
     },
@@ -58,14 +56,18 @@ function useSample() {
     turn: (moment) => turns.current.get(moment) ?? 0,
   };
   const toggle = async (name: MomentName) => {
-    if (playing === name) return stop();
-    const ready = sound.load(name);
-    wanted.current = name;
-    await ready;
-    if (wanted.current !== name) return;
+    if (playing === name) return sound.take();
+    let isMine = true;
+    sound.take(() => {
+      isMine = false;
+      clearTimeout(timer.current);
+      setPlaying(null);
+    });
+    await sound.load(name);
+    if (!isMine) return;
     const length = sound.play(name);
     setPlaying(length ? name : null);
-    if (length) timer.current = setTimeout(() => setPlaying(null), length);
+    timer.current = setTimeout(() => setPlaying(null), length);
   };
   return { playing, toggle, sound };
 }
@@ -81,7 +83,7 @@ export function SoundPage() {
       }
     >
       <Section id="studyo" title="Stüdyo" lead="Her anın hareketi, sesi ve titreşimi aynı eksende." panel>
-        <Studio sound={sound} busy={playing !== null} />
+        <Studio sound={sound} />
       </Section>
 
       {kinds.map((kind) => (

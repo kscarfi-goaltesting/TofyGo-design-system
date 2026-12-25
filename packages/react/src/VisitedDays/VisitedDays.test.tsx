@@ -35,6 +35,18 @@ describe('VisitedDays', () => {
     expect(container.querySelector('[data-new]')!.hasAttribute('data-today')).toBe(true);
   });
 
+  it('yeni iz boş izin üstüne basılır: basılırken günün yeri boş kalmaz', async () => {
+    const { container, update } = await render(<VisitedDays days={['2026-12-21']} today={today} />);
+    await update(<VisitedDays days={['2026-12-21', today]} today={today} />);
+    const [rest, print] = container.querySelectorAll('[data-new] .ds-emblem');
+    expect(print!.getAnimations()).toHaveLength(2);
+    expect(rest!.getAnimations({ subtree: true })).toEqual([]);
+    expect(getComputedStyle(rest!).opacity).toBe('1');
+    // İkisi üst üstedir: iz oturunca altındaki görünmez.
+    for (const motion of print!.getAnimations()) motion.finish();
+    expect(rest!.getBoundingClientRect()).toEqual(print!.getBoundingClientRect());
+  });
+
   it('dar kapta yedisi birlikte daralır, taşmaz', async () => {
     const { container } = await render(
       <div style={{ inlineSize: 280 }}>

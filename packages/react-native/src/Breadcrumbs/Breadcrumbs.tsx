@@ -1,9 +1,10 @@
+import { use } from 'react';
 import { StyleSheet, Text } from 'react-native';
 import { BreadcrumbsTexts, useMessages, type BreadcrumbsProps as CoreBreadcrumbsProps } from '@ds/core';
 import { ArrowLeftIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../AppProvider/context.ts';
-import { useFitItem } from '../internal/container.tsx';
+import { RowContext, useFitItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
@@ -15,6 +16,7 @@ export function Breadcrumbs({ items, onPress, size = 'md', testID, style, ref }:
   const t = useTokens();
   const messages = useMessages(BreadcrumbsTexts);
   const fitItem = useFitItem();
+  const row = use(RowContext);
   const parent = items.at(-2);
   if (!parent) return null;
   const token = t.breadcrumbs;
@@ -31,7 +33,7 @@ export function Breadcrumbs({ items, onPress, size = 'md', testID, style, ref }:
       radius={token.radius}
       touch={{ height }}
       // Ok sayfanın kenarıyla hizalıdır; basılı ton dışarı taşar.
-      style={[fitItem, styles.back, { gap: token.gap, minHeight: height, paddingHorizontal: token.padding, marginHorizontal: -token.padding }, style]}
+      style={[fitItem, styles.back, row === 'aligned' && styles.held, { gap: token.gap, minHeight: height, paddingHorizontal: token.padding, marginHorizontal: -token.padding }, style]}
     >
       <InkContext value={token.text.link}>
         <Icon icon={ArrowLeftIcon} tone="inherit" />
@@ -42,6 +44,8 @@ export function Breadcrumbs({ items, onPress, size = 'md', testID, style, ref }:
 }
 
 const styles = StyleSheet.create({
-  back: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
+  back: { flexDirection: 'row', alignItems: 'center' },
+  // Yalnızca ortalanan dizide: orada sınır olmazsa uzun ad taşar. Başka yerde bu sınır, basılı tonun taşan payını addan düşerdi.
+  held: { maxWidth: '100%' },
   label: { flexShrink: 1, textDecorationLine: 'underline' },
 });

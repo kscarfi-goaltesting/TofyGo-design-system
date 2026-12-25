@@ -41,7 +41,8 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
         </RowContext>
       </View>
       {action && (
-        <View style={[styles.fixed, bare ? { marginRight: -token.pull } : styles.action]}>
+        // Alt satıra inen ikon da sağ kenarda kalır.
+        <View style={[styles.fixed, bare ? { marginLeft: 'auto', marginRight: -token.pull } : styles.action]}>
           <View style={beside}>
             <RowContext value>{action}</RowContext>
           </View>

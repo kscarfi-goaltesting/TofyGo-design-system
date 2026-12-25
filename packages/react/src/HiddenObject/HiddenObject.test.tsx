@@ -90,6 +90,14 @@ describe('HiddenObject', () => {
     expect(list.getBoundingClientRect().top).toBe(top);
   });
 
+  it('karakterin yalnızca görünen boyu ayrılır; maskotu olmayan markada yer ayrılmaz', async () => {
+    const { container } = await render(game());
+    const [stage, words] = ['stage', 'words'].map((part) => container.querySelector(`.ds-hidden-object__${part}`)!.getBoundingClientRect().height);
+    if (!hasCharacter) return expect(stage).toBe(words);
+    expect(stage).toBeGreaterThan(words!);
+    expect(stage).toBeLessThan(getTokens().characterStage.size.sm);
+  });
+
   it('gösterilen ve bulunan nesnenin zemini koyu temada da açıktır, adı koyu yazılır', async () => {
     const { container } = await render(game(), { theme: 'dark' });
     const [cup] = container.querySelectorAll<HTMLElement>('.ds-hidden-object__item');

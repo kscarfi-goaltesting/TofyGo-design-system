@@ -14,6 +14,16 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 /** Soru ekranının üst satırı: çarpı içeriğin sol kenarındadır. */
 export const WithClose: Story = { args: { onClose: () => {} } };
+/** Yanında başka bir parça varken kalan yeri alır: çubuk kısalır, izleri onunla küçülür, sayı bütün kalır. */
+export const Beside: Story = {
+  args: { onClose: () => {} },
+  render: (args) => (
+    <Stack direction="horizontal">
+      <LessonProgress {...args} />
+      <Button variant="secondary">Listen</Button>
+    </Stack>
+  ),
+};
 export const Moving: Story = {
   render: function Render(args) {
     const [value, setValue] = useState(3);

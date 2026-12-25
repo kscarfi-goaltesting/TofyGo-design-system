@@ -45,6 +45,17 @@ describe('SkillProgress', () => {
     warn.mockRestore();
   });
 
+  it('adı kalınlaşan beceri yanındakileri kaydırmaz: kalın hâlinin eni baştan ayrılır', async () => {
+    const { getAllByText } = await render(<SkillProgress skills={{ reading: true }} current="listening" showLabels />);
+    for (const name of ['Reading', 'Listening', 'Speaking', 'Writing']) {
+      const [room, word] = getAllByText(name, { includeHiddenElements: true }).map((part) => StyleSheet.flatten(part.props.style as never) as { fontFamily: string; position?: string; opacity?: number });
+      expect(room).toMatchObject({ fontFamily: getTokens().type.helperStrong.fontFamily, opacity: 0 });
+      expect(room!.position).toBeUndefined();
+      // Görünen ad ayrılan yerin üstünde durur, eni o belirlemez.
+      expect(word!.position).toBe('absolute');
+    }
+  });
+
   it('sıradaki becerinin adı kalın ve tam renktir, dolan beceri sıradaki değildir', async () => {
     const weight = (view: { getByText: (text: string) => { props: { style?: unknown } } }, text: string) => (StyleSheet.flatten(view.getByText(text).props.style as never) as { fontFamily: string; color: string });
     const view = await render(<SkillProgress skills={{ reading: true }} current="writing" showLabels />);

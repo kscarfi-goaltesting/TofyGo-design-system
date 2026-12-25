@@ -2,6 +2,7 @@ import { memoryTileSizes } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Grid } from '../Grid/Grid.tsx';
 import { MemoryTile, type MemoryTileProps } from './MemoryTile.tsx';
 
 const tile = (props: Partial<MemoryTileProps>) => <MemoryTile text="key" word="key" position="Card 3 of 8" status="hidden" onPress={() => {}} {...props} />;
@@ -83,6 +84,22 @@ describe('MemoryTile', () => {
       expect((getByRole('button').element() as HTMLElement).offsetHeight).toBe(height);
       await unmount();
     }
+  });
+
+  it('geniş telefonda ve büyük yazının tek sütununda ızgaradaki gözünü doldurur', async () => {
+    const { container } = await render(
+      <div style={{ width: 382 }}>
+        <Grid itemWidth="xs">
+          {tile({})}
+          {tile({})}
+        </Grid>
+      </div>,
+    );
+    const widths = () => [...container.querySelectorAll('.ds-memory-tile')].map((held) => held.getBoundingClientRect().width);
+    expect(widths()).toEqual([183, 183]);
+    document.documentElement.style.fontSize = '200%';
+    await vi.waitFor(() => expect(widths()).toEqual([382, 382]));
+    document.documentElement.style.fontSize = '';
   });
 
   it('açılan taşın kelimesi İngilizce, yeri arayüzün dilinde okunur', async () => {

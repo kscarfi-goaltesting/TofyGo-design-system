@@ -6,7 +6,7 @@ import { InkIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
-import { animate, curve, fade, rise, type Keyframes } from '../internal/motion.ts';
+import { animate, curve, fade, fadeOut, rise, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { fromTokens } from '../internal/styles.ts';
 
@@ -19,6 +19,8 @@ const drop = fromTokens<Keyframes>((t) => ({
   '100%': { transform: [{ translateY: 0 }, { scaleX: 1 }, { scaleY: 1 }] },
 }));
 const lift = fromTokens((t) => rise(t.offset.enter));
+/** Eski sayı yukarı kayıp söner, yenisi onun yerine gelir. */
+const away = fromTokens<Keyframes>((t) => ({ from: { transform: [{ translateY: 0 }] }, to: { transform: [{ translateY: -t.offset.enter }] } }));
 
 export function InkCounter({ value: given, size = 'md', testID, style, ref }: InkCounterProps) {
   const messages = useMessages(InkCounterTexts);
@@ -27,8 +29,9 @@ export function InkCounter({ value: given, size = 'md', testID, style, ref }: In
   const t = useTokens();
   const token = t.inkCounter;
   const { value, news } = useInkCounter({ value: given });
-  const [first] = useState(value);
-  const grew = value > first;
+  const [{ now, last }, setShown] = useState<{ now: number; last?: number }>({ now: value });
+  if (now !== value) setShown({ now: value, last: now });
+  const grew = last !== undefined;
   const land = useEffectEvent(() => {
     moment('ink');
   });
@@ -40,6 +43,7 @@ export function InkCounter({ value: given, size = 'md', testID, style, ref }: In
   useEffect(() => {
     if (heard) announce(heard);
   }, [heard]);
+  const digits = (shown: number) => <Text style={[token.type[size], styles.value, { color: token.text }]}>{formatNumber(shown, locale)}</Text>;
   return (
     <View ref={ref} testID={testID} accessible role="img" aria-label={messages.value(value)} style={[styles.row, { gap: token.gap[size] }, style]}>
       {/* Her yeni sayı yeni bir damladır: `key` hareketi baştan oynatır. */}
@@ -47,14 +51,22 @@ export function InkCounter({ value: given, size = 'md', testID, style, ref }: In
         <Icon icon={InkIcon} size={size} />
       </Animated.View>
       <Animated.View key={`value-${value}`} style={grew && animate([lift(t), t.motion.place], [fade, t.motion.fade])}>
-        <Text style={[token.type[size], styles.value, { color: token.text }]}>{formatNumber(value, locale)}</Text>
+        {digits(value)}
       </Animated.View>
+      {/* Eskisi yenisi gelirken söner, sayaç hiç boş kalmaz. Yer tutmaz: sayacın eni yeni sayınındır. */}
+      {grew && (
+        <Animated.View key={`last-${last}`} aria-hidden style={[styles.row, styles.last, { gap: token.gap[size] }, animate([fadeOut, t.motion.fade])]}>
+          <Icon icon={InkIcon} size={size} />
+          <Animated.View style={animate([away(t), t.motion.place])}>{digits(last)}</Animated.View>
+        </Animated.View>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
+  last: { position: 'absolute', top: 0, start: 0, opacity: 0 },
   drop: { transformOrigin: '50% 100%' },
   value: { fontVariant: ['tabular-nums'] },
 });

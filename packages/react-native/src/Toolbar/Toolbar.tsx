@@ -30,7 +30,7 @@ export function Toolbar({ label, items, size = 'md', testID, style, ref }: Toolb
       aria-label={label}
       onLayout={({ nativeEvent }) => setRoom(nativeEvent.layout.width)}
       // Yeri baştan ayrılır ama ölçülene kadar görünmez: sığmayan buton bir an görünüp kaybolmaz.
-      style={[styles.row, { gap: token.gap[size], minHeight: tool, opacity: room === null ? t.opacity.hidden : 1 }, style]}
+      style={[styles.row, { gap: token.gap[size], minHeight: tool }, room === null && [styles.measuring, { opacity: t.opacity.hidden }], style]}
     >
       {shown.map((item) =>
         item.type === 'separator' ? (
@@ -52,6 +52,8 @@ export function Toolbar({ label, items, size = 'md', testID, style, ref }: Toolb
 
 const styles = StyleSheet.create({
   // Sıra kabının bütün genişliğini alır: kaç butonun sığdığı bu genişlikten bulunur.
-  row: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', flexGrow: 1, flexShrink: 1, minWidth: 0, overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', flexGrow: 1, flexShrink: 1, minWidth: 0 },
+  // Ölçülmeden önce sığmayan butonlar ekranı genişletmez. Sonra kesmez: odak halkası sıranın dışına taşar.
+  measuring: { overflow: 'hidden' },
   separator: { alignItems: 'center', justifyContent: 'center' },
 });

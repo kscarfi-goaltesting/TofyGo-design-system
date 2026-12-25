@@ -1,5 +1,8 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
+import { hasCharacter } from '@ds/brand';
 import type { HiddenObjectTarget } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
+import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { HiddenObject } from './HiddenObject.tsx';
 
@@ -35,6 +38,19 @@ describe('HiddenObject', () => {
     await fireEvent(scene, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 400, height: 225 } } });
     for (let count = 0; count < 4; count++) await touch(scene, { nativeEvent: { locationX: 380, locationY: 10 } });
     expect(getByText('Look here for the cup.')).toBeTruthy();
+  });
+
+  it('karakterin yalnızca görünen boyu ayrılır; maskotu olmayan markada yer ayrılmaz', async () => {
+    const { getByText } = await render(<HiddenObject label="Find the objects" scene="istanbul" alt="A ferry." objects={objects} />);
+    const { minHeight } = StyleSheet.flatten(getByText('Find the cup.').parent!.parent!.props.style) as { minHeight?: number };
+    if (!hasCharacter) return expect(minHeight).toBeUndefined();
+    expect(minHeight).toBeGreaterThan(0);
+    expect(minHeight).toBeLessThan(getTokens().characterStage.size.sm);
+  });
+
+  it('uzun ad listedeki kutusundan taşmaz, alt satıra iner', async () => {
+    const { getByText } = await render(<HiddenObject label="Find the objects" scene="istanbul" alt="A ferry." objects={objects} />);
+    expect(getByText('boat')).toHaveStyle({ flexShrink: 1 });
   });
 
   it('listeden aynı iş yapılır: seç, yerini gör, bul', async () => {

@@ -47,7 +47,11 @@ writeFileSync(home, readFileSync(home, 'utf8').replace('</head>', `<meta name="d
 
 /** Site bir alt klasörde yayınlanır (`/TofyGo-design-system/`). Kökten başlayan bir adres orada kırılır. */
 const pages = ['storybook/index.html', 'storybook/iframe.html', 'storybook/index.json', 'native/iframe.html', 'native/index.json'];
+/** Storybook'un kendi arayüzü de derlendiği markanın adını ve fontunu taşır; giyinmeyen kabuk Storybook'un pembe hâliyle açılır. */
+const dressed = (file: string, name: string) => existsSync(join(out, file)) && ['__DS_SHELL__ = {"name":"' + name + '"', 'fonts/fonts.css', 'simge/favicon.svg'].every((sign) => readFileSync(join(out, file), 'utf8').includes(sign));
 const missing = ['index.html', '404.html', ...['', ...others.map(({ id }) => `marka/${id}/`)].flatMap((folder) => pages.map((page) => folder + page))].filter((file) => !existsSync(join(out, file)));
+for (const { id, name } of brandList())
+  for (const file of ['storybook', 'native'].map((kind) => `${id === defaultBrand ? '' : `marka/${id}/`}${kind}/index.html`)) if (!dressed(file, name)) missing.push(`${file} içinde ${name} kabuğu`);
 const files = readdirSync(out, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());
 if (!readFileSync(home, 'utf8').includes(commit)) missing.push('ana sayfada derleme kimliği');
 const rooted = ['index.html', 'storybook/index.html', 'storybook/iframe.html', 'native/iframe.html'].filter((file) => existsSync(join(out, file)) && /(?:src|href)="\/(?!\/)/.test(readFileSync(join(out, file), 'utf8')));

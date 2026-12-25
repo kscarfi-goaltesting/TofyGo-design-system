@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 import { root } from '../../../scripts/lib/components.ts';
 import { stale } from '../../../scripts/kitap.ts';
+import { pictureLimit } from '../src/gorsel-siniri.ts';
 import { files, folder, frontMatter, read, summary } from '../src/kitap.ts';
 import { parse, render, resolve, type Rendered } from '../src/markdown.ts';
 import { address } from '../src/sayfalar.ts';
@@ -146,10 +147,10 @@ test('koyu temada sarı, yeşil, mercan ve kâğıt kart ışıklı kalır; öte
   assert.deepEqual(plain.filter((tag) => tag.includes('data-lit')), []);
 });
 
-test('çekilen görsellerin toplamı 24 MB altında', () => {
+test('çekilen görsellerin toplamı bileşen başına 200 KB payın altında', () => {
   const assets = `${folder}.gitbook/assets/`;
   const total = (readdirSync(assets, { recursive: true }) as string[]).filter((name) => name.endsWith('.png')).reduce((sum, name) => sum + statSync(assets + name).size, 0);
-  assert.ok(total < 24e6, `${(total / 1e6).toFixed(1)} MB`);
+  assert.ok(total < pictureLimit, `${(total / 1e6).toFixed(1)} MB, sınır ${pictureLimit / 1e6} MB`);
 });
 
 test('elle yazılan sayfalarda her sayfanın görseli var, cümle en çok 22 kelime, uzun tire yok', () => {

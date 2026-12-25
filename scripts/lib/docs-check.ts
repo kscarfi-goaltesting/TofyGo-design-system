@@ -33,6 +33,20 @@ export function checkGuide(): string[] {
   return [...new Set([...names].map(([, name]) => name!))].filter((name) => !new RegExp(`(?<![\\w-])${name}(?![\\w-])`).test(code)).map((name) => `docs/bilesen-yazimi.md: "${name}" kodda yok`);
 }
 
+/** O günü anlatan yazılar: araştırma, günlük, görev metni. Dosyalar taşınsa da olduğu gibi kalırlar. */
+const history = /^docs\/(?:arastirma|olcumler)\/|^docs\/(?:BRIEF|SON-TUR|build-log|rapor|kabul-listesi)\.md$|^docs\/son-tur\/bulgular\.md$/;
+/** Kılavuzlardaki örnek adlar: `packages/react/src/X/X.tsx`, `brands/acme`. */
+const placeholder = /[*{}<>]|(?:^|\/)(?:X|x\.json|acme)(?:[/.]|$)/;
+
+/** Güncel belgelerin andığı dosya ve klasörler depoda durmalı. */
+export function checkPaths(): string[] {
+  const documents = globSync(['*.md', 'docs/**/*.md', 'packages/*/README.md', 'apps/*/README.md', 'brands/**/*.md', 'kitap/**/*.md'], { cwd: root, exclude: ['**/node_modules/**', '**/dist/**'] });
+  return documents.filter((file) => !history.test(file)).flatMap((file) => {
+    const paths = readFileSync(root + file, 'utf8').matchAll(/(?<![\w./@-])((?:packages|apps|scripts|docs|brands|kitap)\/[\w./@*{}<>,-]*\w)/g);
+    return [...new Set([...paths].map(([, path]) => path!))].filter((path) => !placeholder.test(path) && !existsSync(root + path) && !existsSync(`${root}${path}.md`)).map((path) => `${file}: "${path}" depoda yok`);
+  });
+}
+
 /** Örnek ekranlar: belgesinin dili ve kodunun iki platforma da uygunluğu. */
 export async function checkScreens(): Promise<string[]> {
   const folder = `${root}apps/docs/src/screens`;

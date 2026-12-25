@@ -2,6 +2,7 @@ import { userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 import { offlineStateSizes } from '@ds/core';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { OfflineState } from './OfflineState.tsx';
 
 const user = userEvent.setup();
@@ -14,6 +15,17 @@ describe('OfflineState', () => {
     expect(screen.getByText('Your stamps are still here.')).toBeOnTheScreen();
     await user.press(screen.getByRole('button', { name: 'Try again' }));
     expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it('tam ekranda payı ekran verir, kartta boş durumun kendisi', async () => {
+    const pad = async (size: (typeof offlineStateSizes)[number]) => {
+      const screen = await render(<OfflineState size={size} onRetry={() => {}} />);
+      const { paddingVertical } = styleOf(screen.getByRole('heading').parent!.parent!);
+      await screen.unmount();
+      return paddingVertical;
+    };
+    expect(await pad('full')).toBe(0);
+    expect(await pad('md')).toBeGreaterThan(0);
   });
 
   it('denerken ikinci dokunuşu saymaz; deneme sonuçsuz bitince cümle yeniden söylenir', async () => {

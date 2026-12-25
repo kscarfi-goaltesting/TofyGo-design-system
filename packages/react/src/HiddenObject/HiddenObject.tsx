@@ -5,6 +5,7 @@ import { HiddenObjectTexts, PlayerContext, sceneHit, useHiddenObjects, useMessag
 import { CheckIcon, LightbulbIcon, SearchIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
+import { trimOf } from '../internal/character-trim.ts';
 import { cx } from '../internal/cx.ts';
 import { EmblemGlyph } from '../internal/emblem.tsx';
 import { usePress } from '../internal/press.ts';
@@ -103,7 +104,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
           </span>
         )}
       </div>
-      <div className="ds-hidden-object__stage">
+      <div className="ds-hidden-object__stage" style={hasCharacter ? trimOf('found') : undefined} data-character={hasCharacter || undefined}>
         <div className="ds-hidden-object__words">
           <p className="ds-hidden-object__line" role="status">
             <span key={tell(textOf(about))}>{withWord(tell, textOf(about))}</span>

@@ -6,6 +6,6 @@
       "@ds/ui": ["../../packages/react-native/src/index.ts"]
     }
   },
-  "include": [".storybook", "src", "../docs/src/components/**/*.tsx", "../docs/src/recipes/*/native.tsx", "../docs/src/readme/*.tsx"],
+  "include": [".storybook", "src", "../docs/src/env.d.ts", "../docs/src/components/**/*.tsx", "../docs/src/recipes/*/native.tsx", "../docs/src/readme/*.tsx"],
   "exclude": ["../docs/src/**/*.web.*"]
 }

@@ -3,6 +3,7 @@ import { Dimensions, StyleSheet } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import { PrinterIcon, TrashIcon } from '@ds/icons';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { ListItem } from '../ListItem/ListItem.tsx';
 import { SwipeActions } from './SwipeActions.tsx';
@@ -57,6 +58,16 @@ describe('SwipeActions', () => {
     const { play } = await render(row(jest.fn(), jest.fn()), adult);
     await swipe(-60);
     expect(play).not.toHaveBeenCalled();
+  });
+
+  it('odak halkası satırın içinde çizilir: satır kabının kenarında kesilir', async () => {
+    const { getAllByRole } = await render(row(jest.fn(), jest.fn()), adult);
+    const { focus } = getTokens().lineWidth;
+    // Satırın kendisi ve üç nokta.
+    for (const index of [0, 1]) {
+      await fireEvent(getAllByRole('button')[index]!, 'focus', {});
+      expect(getAllByRole('button')[index]).toHaveStyle({ outlineWidth: focus, outlineOffset: -focus });
+    }
   });
 
   it('aynı işler görünen menüdedir', async () => {

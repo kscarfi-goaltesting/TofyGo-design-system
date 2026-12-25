@@ -10,6 +10,7 @@ import { DocContainer, Globals, useDocGlobals, type DocGlobals } from '../src/do
 import { AutoPage } from '../src/doc/page.tsx';
 import { OtherBrand, Phone } from '../src/doc/stage.tsx';
 import { visionModes, VisionFilters } from '../src/doc/vision.tsx';
+import { choice, shared, sharedValues } from './toolbar.ts';
 import '../src/quiet-focus.ts';
 import '@ds/art/fonts.css';
 import '@ds/react/styles.css';
@@ -41,48 +42,18 @@ const preview: Preview = {
   tags: ['autodocs'],
   argTypesEnhancers: [argTypesFromApi as NonNullable<Preview['argTypesEnhancers']>[number]],
   globalTypes: {
-    brand: {
-      description: 'Marka',
-      toolbar: { title: 'Marka', icon: 'paintbrush', items: __BRANDS__.map(({ id, name }) => ({ value: id, title: name })), dynamicTitle: true },
-    },
-    platform: {
-      description: 'Platform',
-      toolbar: { title: 'Platform', icon: 'browser', items: [{ value: 'web', title: 'Web' }, { value: 'native', title: 'Native' }], dynamicTitle: true },
-    },
-    theme: {
-      description: 'Tema',
-      toolbar: { title: 'Tema', icon: 'circlehollow', items: [{ value: 'light', title: 'Açık' }, { value: 'dark', title: 'Koyu' }], dynamicTitle: true },
-    },
-    audience: {
-      description: 'Kitle',
-      toolbar: { title: 'Kitle', icon: 'user', items: [{ value: 'child', title: 'Çocuk' }, { value: 'adult', title: 'Yetişkin' }], dynamicTitle: true },
-    },
-    contrast: {
-      description: 'Kontrast',
-      toolbar: { title: 'Kontrast', icon: 'contrast', items: [{ value: 'normal', title: 'Normal kontrast' }, { value: 'high', title: 'Yüksek kontrast' }], dynamicTitle: true },
-    },
-    sight: {
-      description: 'Renk görüşü',
-      toolbar: { title: 'Renk görüşü', icon: 'eye', items: visionModes.map(({ value, title }) => ({ value, title })), dynamicTitle: true },
-    },
-    motion: {
-      description: 'Hareket',
-      toolbar: { title: 'Hareket', icon: 'play', items: [{ value: 'auto', title: 'Hareket açık' }, { value: 'reduce', title: 'Azaltılmış hareket' }], dynamicTitle: true },
-    },
-    text: {
-      description: 'Yazı boyu',
-      toolbar: { title: 'Yazı boyu', icon: 'zoom', items: ['100', '125', '150', '200'].map((value) => ({ value, title: `Yazı %${value}` })), dynamicTitle: true },
-    },
-    locale: {
-      description: 'Dil',
-      toolbar: { title: 'Dil', icon: 'globe', items: [{ value: 'en', title: 'English' }, { value: 'tr', title: 'Türkçe' }], dynamicTitle: true },
-    },
-    sound: {
-      description: 'Ses ve titreşim',
-      toolbar: { title: 'Ses', icon: 'speaker', items: [{ value: 'off', title: 'Ses kapalı' }, { value: 'on', title: 'Ses açık' }], dynamicTitle: true },
-    },
+    brand: shared.brand,
+    platform: choice('Platform', 'browser', { web: 'Web', native: 'Native' }),
+    theme: shared.theme,
+    audience: shared.audience,
+    contrast: shared.contrast,
+    sight: choice('Renk görüşü', 'eye', Object.fromEntries(visionModes.map(({ value, title }) => [value, value === 'none' ? 'Tam renk' : title]))),
+    motion: shared.motion,
+    text: choice('Yazı boyu', 'zoom', { 100: '%100', 125: '%125', 150: '%150', 200: '%200' }),
+    locale: shared.locale,
+    sound: shared.sound,
   },
-  initialGlobals: { brand: __BRAND__, platform: 'web', theme: 'light', audience: 'child', contrast: 'normal', sight: 'none', motion: 'auto', text: '100', locale: 'en', sound: 'off', nested: 'none' },
+  initialGlobals: { ...sharedValues, platform: 'web', sight: 'none', text: '100' },
   parameters: {
     layout: 'fullscreen',
     controls: { expanded: true },

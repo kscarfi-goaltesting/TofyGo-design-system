@@ -61,8 +61,13 @@
 
 /* Sol ayak, sağ ayak: izler yürüyen bir yol gibi dizilir. */
 .ds-visited-days__emblem {
+  display: grid;
   inline-size: min(100%, var(--_emblem));
   transform: translateY(var(--_sway));
+}
+
+.ds-visited-days__emblem > :where(svg) {
+  grid-area: 1 / 1;
 }
 
 .ds-visited-days__day:where(:nth-child(even)) .ds-visited-days__emblem {
@@ -78,7 +83,7 @@
   opacity: 1;
 }
 
-.ds-visited-days__day:where([data-new]) .ds-emblem {
+.ds-visited-days__day:where([data-new]) .ds-emblem:where(:not([data-flat])) {
   animation:
     ds-settle var(--ds-motion-place) both,
     ds-fade var(--ds-motion-fade) both;

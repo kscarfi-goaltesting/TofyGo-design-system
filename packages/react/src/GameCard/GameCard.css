@@ -114,6 +114,12 @@
   flex: none;
 }
 
+/* Geniş kartta ikon da çizimin yerinde ortalanır: alt alta duran kartlarda hepsi aynı eksendedir. */
+.ds-game-card:where([data-size='lg']) .ds-game-card__art {
+  justify-items: center;
+  min-inline-size: var(--_art);
+}
+
 .ds-game-card:where([data-waiting]) .ds-game-card__art {
   opacity: var(--ds-opacity-waiting);
 }

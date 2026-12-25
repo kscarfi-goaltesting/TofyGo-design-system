@@ -106,6 +106,14 @@ const unset = (page: Page) =>
     return empty.length ? `panelde seçilisi olmayan satır: ${empty.map(nameOf).join(', ')}` : null;
   });
 
+/** Kopyalanan kod başka bir bilgisayarda da çalışır: içinde bu bilgisayarın dosya yolu ya da paketin iç klasörü olmaz. */
+const localPaths = (page: Page) =>
+  page.evaluate(() => {
+    const codes = [...document.querySelectorAll('.doc :is(pre, [data-code])')].map((el) => el.textContent);
+    const found = codes.flatMap((code) => [...(code.match(/(?:file:\/\/|\/@fs\/|(?<![\w.])\/(?:home|Users|root|tmp)\/|\b[A-Z]:\\)[^\s'"`]*/g) ?? []), ...[...code.matchAll(/\bfrom '((?:\.\.\/|\/|packages\/|apps\/|brands\/)[^']*)'/g)].map(([, path]) => path!)]);
+    return found.length ? `kodda dosya yolu: ${[...new Set(found)].slice(0, 3).join(', ')}` : null;
+  });
+
 /** Sayfa açılırken bir örnek odağı almamalı, açık bir katman da sayfayı kapatmamalı. */
 const opening = (page: Page) =>
   page.evaluate(() => {
@@ -152,6 +160,7 @@ await Promise.all(
         for (const found of await runAxe(page)) add('açık', found);
         add('', await headings(page));
         add('', await unset(page));
+        add('', await localPaths(page));
         const own = await page.evaluate(() => [...document.querySelectorAll('.doc-section[id]')].map(({ id }) => id));
         places.set(entry.id, new Set([...(places.get(entry.id) ?? []), ...own]));
         for (const href of new Set(await page.evaluate(() => [...document.querySelectorAll<HTMLAnchorElement>('.doc a[href]')].filter((link) => !link.closest('.doc-live')).map((link) => link.href)))) {

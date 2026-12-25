@@ -1,6 +1,7 @@
 import { AccessibilityInfo } from 'react-native';
 import { act } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { InkCounter } from './InkCounter.tsx';
 
 describe('InkCounter', () => {
@@ -10,6 +11,19 @@ describe('InkCounter', () => {
     const { getByLabelText, getByText } = await render(<InkCounter value={1240} />);
     expect(getByLabelText('1,240 ink drops')).toBeOnTheScreen();
     expect(getByText('1,240')).toBeOnTheScreen();
+  });
+
+  it('eski sayı yenisi gelirken söner: sayaç hiç boş kalmaz, eskisi yer tutmaz', async () => {
+    const { container, queryByText, update } = await render(<InkCounter value={10} />);
+    const leaving = () => container.queryAll((node) => styleOf(node).position === 'absolute');
+    expect(leaving()).toHaveLength(0);
+    await update(<InkCounter value={12} />);
+    expect(queryByText('12')).toBeOnTheScreen();
+    expect(queryByText('10')).toBeNull();
+    expect(queryByText('10', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(styleOf(leaving()[0]!)).toMatchObject({ opacity: 0, animationName: [{ from: { opacity: 1 }, to: { opacity: 0 } }] });
+    await update(<InkCounter value={15} />);
+    expect(queryByText('10', { includeHiddenElements: true })).toBeNull();
   });
 
   it('art arda gelen artışı bir kez duyurur, azalmaz', async () => {

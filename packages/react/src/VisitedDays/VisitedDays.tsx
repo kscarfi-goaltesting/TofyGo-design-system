@@ -19,12 +19,15 @@ export function VisitedDays({ days, today, total, size = 'md', testID, className
       <ol className="ds-visited-days__week" aria-label={messages.week}>
         {visitedWeek(days, today).map(({ day, weekday, visited, isToday }) => {
           const name = names[weekday]!;
+          const isNew = visited && !known.includes(day);
           const said = isToday ? (visited ? messages.todayVisited(name) : messages.today(name)) : visited ? messages.visited(name) : name;
           return (
-            <li key={day} className="ds-visited-days__day" data-visited={visited || undefined} data-today={isToday || undefined} data-new={(visited && !known.includes(day)) || undefined}>
+            <li key={day} className="ds-visited-days__day" data-visited={visited || undefined} data-today={isToday || undefined} data-new={isNew || undefined}>
               <span className="ds-hidden">{said}</span>
               <span className="ds-visited-days__spot" aria-hidden="true">
                 <span className="ds-visited-days__emblem">
+                  {/* Yeni iz boş izin üstüne basılır, basılırken yeri boş kalmaz. */}
+                  {isNew && <EmblemGlyph flat />}
                   <EmblemGlyph />
                 </span>
               </span>

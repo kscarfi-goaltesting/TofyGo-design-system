@@ -90,6 +90,11 @@
       "$description": "amblem ile beceri adlarının arası",
       "$value": "{space.sm}"
     },
+    "names-gap": {
+      "$type": "dimension",
+      "$description": "Adların arası. Kalın hâlin payı ayrıca ayrıldığı için göze 16 px gelir",
+      "$value": "{inner.md}"
+    },
     "label-gap": {
       "$type": "dimension",
       "$value": "{space.xs}"

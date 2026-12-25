@@ -60,7 +60,8 @@
       },
       "disabled": {
         "$type": "color",
-        "$value": "{fill.disabled}"
+        "$value": "{surface.sunken}",
+        "$description": "Kelime bitince kalan harf iki temada da boştakinden geri durur"
       }
     },
     "text": {

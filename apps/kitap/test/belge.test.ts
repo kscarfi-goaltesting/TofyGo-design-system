@@ -101,6 +101,6 @@ test('anatomide grup kesik çerçeve alır, numara çerçevenin kenarına bağla
 });
 
 test('sekmede "Button · TofyGo" yazar', () => {
-  assert.equal(tabTitle({ title: 'Eylem / Button' }), 'Button · TofyGo');
-  assert.equal(tabTitle(undefined), 'TofyGo');
+  assert.equal(tabTitle({ title: 'Eylem / Button' }, 'TofyGo'), 'Button · TofyGo');
+  assert.equal(tabTitle(undefined, 'TofyGo'), 'TofyGo');
 });

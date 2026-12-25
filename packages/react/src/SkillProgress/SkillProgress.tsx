@@ -11,6 +11,8 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface SkillProgressProps extends CoreSkillProgressProps, WebProps<HTMLSpanElement> {}
 
 const icons = { reading: ReadingIcon, listening: ListeningIcon, speaking: SpeakingIcon, writing: WritingIcon };
+/** Dar kapta adlar ikişer iner: hiçbiri alt satırda tek kalmaz. */
+const pairs = [skillNames.slice(0, 2), skillNames.slice(2)];
 
 export function SkillProgress({ skills, current, size = 'md', city, cityId, showLabels, testID, className, id, ref }: SkillProgressProps) {
   const messages = useMessages(SkillProgressTexts);
@@ -58,12 +60,18 @@ export function SkillProgress({ skills, current, size = 'md', city, cityId, show
       </span>
       {showLabels && (
         <span className="ds-skill-progress__labels">
-          {skillNames.map((skill) => (
-            <span key={skill} className="ds-skill-progress__label" data-full={has(skill) || undefined} data-next={isNext(skill) || undefined}>
-              <span className="ds-skill-progress__icon">
-                <Icon icon={icons[skill]} tone="inherit" />
-              </span>
-              {messages[skill]}
+          {pairs.map((pair) => (
+            <span key={pair[0]} className="ds-skill-progress__pair">
+              {pair.map((skill) => (
+                <span key={skill} className="ds-skill-progress__label" data-full={has(skill) || undefined} data-next={isNext(skill) || undefined}>
+                  <span className="ds-skill-progress__icon">
+                    <Icon icon={icons[skill]} tone="inherit" />
+                  </span>
+                  <span className="ds-skill-progress__name" data-name={messages[skill]}>
+                    {messages[skill]}
+                  </span>
+                </span>
+              ))}
             </span>
           ))}
         </span>

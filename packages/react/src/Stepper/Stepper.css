@@ -48,8 +48,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  min-inline-size: var(--_circle);
-  min-block-size: var(--_circle);
+  min-inline-size: var(--_side);
+  min-block-size: var(--_side);
   border: var(--_line) solid var(--_border);
   border-radius: var(--_radius);
   background-color: var(--_fill);
@@ -57,6 +57,8 @@
   font: var(--_number);
   font-variant-numeric: tabular-nums;
   --_radius: var(--ds-radius-full);
+  /* Eni de boyu da yazıyla birlikte büyür: büyük yazıda daire ovalleşmez. */
+  --_side: max(var(--_circle), calc(1lh + 2 * var(--_line)));
   --_state-fill: var(--ds-stepper-fill-done);
   --_state-border: var(--ds-stepper-fill-done);
 }

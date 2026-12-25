@@ -39,6 +39,13 @@ describe('GameCard', () => {
     jest.restoreAllMocks();
   });
 
+  it('en geniş hâli yazıyla birlikte büyür: tek sütuna inen ızgarada da gözünü doldurur', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 2 });
+    const { getByRole } = await render(<GameCard title="Flashcards" onPress={() => {}} />);
+    expect(getByRole('button')).toHaveStyle({ width: 640, maxWidth: '100%' });
+    window.mockRestore();
+  });
+
   it('dar kartta işaretin sözü çekilir, adı yine okunur', async () => {
     const size = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 1 });
     const { getByRole, queryByText } = await render(<GameCard title="Flashcards" done onPress={() => {}} />);

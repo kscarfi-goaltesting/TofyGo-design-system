@@ -28,6 +28,8 @@
   --_text: var(--ds-chip-text-plain);
   /* İki satıra inen çipte köşe büyümez, yazıya binmez. */
   --_radius: min(var(--ds-chip-radius), var(--_height) / 2);
+  /* Seçim çizgisi kenarla aynı kalınlıktadır. Yazılmazsa kartın içindeki çip kartın kalın seçim çizgisini alır. */
+  --_state-line: var(--_line);
 }
 
 .ds-chip:where([data-size='sm']) {
@@ -162,6 +164,8 @@
   border-radius: var(--ds-radius-full);
   background: none;
   color: inherit;
+  /* Odak halkası dairenin içinde çizilir: dışında dursa yazının son harfini örter. */
+  outline-offset: calc(-1 * var(--ds-line-width-focus));
   --_line: 0px;
   --_radius: var(--ds-radius-full);
 }

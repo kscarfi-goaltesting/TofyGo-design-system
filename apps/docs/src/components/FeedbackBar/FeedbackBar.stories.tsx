@@ -12,10 +12,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Correct: Story = {};
-export const NotYet: Story = { args: { kind: 'not-yet' } };
+/** Karakterin başı çubuğun üst kenarından taşar. Ekranda üstünde soru durur, burada ona yetecek boşluk. */
+const headRoom: NonNullable<Story['decorators']> = (Story) => (
+  <Stack gap="xl">
+    <Stack>{null}</Stack>
+    {Story()}
+  </Stack>
+);
+
+export const Correct: Story = { decorators: headRoom };
+export const NotYet: Story = { args: { kind: 'not-yet' }, decorators: headRoom };
 /** Sesi olmayan soruda çubuk dinletmez, bir daha baktırır. */
-export const NotYetNoAudio: Story = { args: { kind: 'not-yet', hasAudio: false } };
+export const NotYetNoAudio: Story = { args: { kind: 'not-yet', hasAudio: false }, decorators: headRoom };
 /** İpucu çubukta yazar, buton soruya döndürür. */
 export const Hint: Story = { args: { kind: 'hint', message: 'It says “meow”.' } };
 /** İpucu HintButton içinde açılacaksa çubuk yalnızca onu önerir. */

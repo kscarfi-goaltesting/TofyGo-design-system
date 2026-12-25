@@ -28,7 +28,7 @@ export default {
     { topic: 'Sıradaki', text: '`current` biten bir beceriyse yok sayılır: dolu parmak dolu kalır.' },
     { topic: 'Boylar', text: '48 px satırın içinde, 96 px kartta, 160 ve 280 px ekranın ortasında durur.' },
     { topic: 'İlk açılış', text: 'Önceden biten beceriler hareketsiz ve sessiz gelir. Yalnızca yeni biten parmak oynar.' },
-    { topic: 'Dar kap', text: 'Pati kabın genişliğine küçülür, adlar alt satıra iner.' },
+    { topic: 'Dar kap', text: 'Pati kabın genişliğine küçülür. Adlar tek sıraya sığmazsa ikişer iner, hiçbiri tek kalmaz.' },
     { topic: 'Uzun metin', text: 'Becerinin adı alt satıra iner. Patinin boyu değişmez.' },
     { topic: 'Boş hâl', text: 'Hiç beceri bitmemişken dört parmak da açık lila durur. `current` verilirse sıradaki parmak belli olur.' },
     { topic: 'Hata hâli', text: 'Yoktur: yanlış cevap parmağı boşaltmaz.' },

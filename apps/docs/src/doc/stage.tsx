@@ -2,18 +2,13 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, ty
 import { SegmentedControl } from '@ds/react';
 import { useDocGlobals, useOtherBrand, usePlatform, type DocGlobals } from './scope.tsx';
 import { LiveView, type LiveStory } from './story.tsx';
+import { previewFolder } from './preview-folder.ts';
 
-/** Native önizleme yayında aynı adresin `native/` klasöründedir; geliştirirken kendi sunucusundadır. Öbür markalar `marka/<ad>/` altındadır. */
-const folder = (platform: 'storybook' | 'native', { brand = __BRAND__ }: DocGlobals): string => {
-  if (brand !== __BRAND__) return `../marka/${brand}/${platform}/`;
-  if (platform === 'storybook') return './';
-  return import.meta.env.DEV ? 'http://127.0.0.1:6007/' : '../native/';
-};
 const globalsText = (keys: readonly (keyof DocGlobals)[], globals: DocGlobals): string => keys.filter((key) => globals[key] !== undefined).map((key) => `${key}:${globals[key]}`).join(';');
 
 /** Web hikâyesinin tek başına açılan adresi. Araç çubuğundaki bütün ayarları taşır. */
 export const webUrl = (id: string, globals: DocGlobals, args: Record<string, unknown> = {}): string =>
-  `${folder('storybook', globals)}iframe.html?id=${id}&viewMode=story&example=1&globals=${globalsText(['theme', 'audience', 'contrast', 'motion', 'locale', 'sight', 'text', 'sound'], globals)}${argsText(args)}`;
+  `${previewFolder('storybook', globals.brand ?? __BRAND__)}iframe.html?id=${id}&viewMode=story&example=1&globals=${globalsText(['theme', 'audience', 'contrast', 'motion', 'locale', 'sight', 'text', 'sound'], globals)}${argsText(args)}`;
 
 const encode = (value: unknown) => (typeof value === 'boolean' ? `!${value}` : encodeURIComponent(String(value)));
 function argsText(args: Record<string, unknown>): string {
@@ -21,7 +16,7 @@ function argsText(args: Record<string, unknown>): string {
   return pairs.length ? `&args=${pairs.map(([key, value]) => `${key}:${encode(value)}`).join(';')}` : '';
 }
 export const nativeUrl = (id: string, globals: DocGlobals, args: Record<string, unknown> = {}): string =>
-  `${folder('native', globals)}iframe.html?id=${id}&viewMode=story&example=1&globals=${globalsText(['theme', 'audience', 'contrast', 'motion', 'locale', 'sound'], globals)}${argsText(args)}`;
+  `${previewFolder('native', globals.brand ?? __BRAND__)}iframe.html?id=${id}&viewMode=story&example=1&globals=${globalsText(['theme', 'audience', 'contrast', 'motion', 'locale', 'sound'], globals)}${argsText(args)}`;
 
 /** Başka markanın canlı örneği: kendi derlemesinden gelir, boyu içeriğine uyar. */
 export function OtherBrand({ id, args, theme, audience, title }: { id: string; args?: Record<string, unknown> | undefined; theme?: DocGlobals['theme'] | undefined; audience?: DocGlobals['audience'] | undefined; title: string }) {

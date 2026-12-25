@@ -2,6 +2,7 @@ import { StarIcon } from '@ds/icons';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
+import { Card } from '../Card/Card.tsx';
 import { Chip } from './Chip.tsx';
 
 describe('Chip', () => {
@@ -26,6 +27,19 @@ describe('Chip', () => {
     expect(play.mock.calls).toEqual([['select'], ['select']]);
   });
 
+  it('seçim çizgisi kartın içinde de çipin kenarı kadardır', async () => {
+    const { container } = await render(
+      <>
+        <Chip defaultSelected>Animals</Chip>
+        <Card>
+          <Chip defaultSelected>Food</Chip>
+        </Card>
+      </>,
+    );
+    const lines = [...container.querySelectorAll('.ds-chip .ds-state')].map((state) => getComputedStyle(state).borderTopWidth);
+    expect(lines).toEqual(Array(2).fill(getComputedStyle(container.querySelector('.ds-chip')!).borderTopWidth));
+  });
+
   it('klavyeyle seçilir', async () => {
     const onChange = vi.fn();
     const { getByRole } = await render(<Chip onChange={onChange}>Animals</Chip>);
@@ -48,6 +62,17 @@ describe('Chip', () => {
     expect(onChange).not.toHaveBeenCalled();
     expect(container.querySelector('button button')).toBeNull();
     await expectNoAxeProblems(container);
+  });
+
+  it('kaldırma butonunun odak halkası yazının üstüne binmez', async () => {
+    const { container, getByRole } = await render(<Chip onRemove={() => {}}>Class 4B</Chip>);
+    await userEvent.tab();
+    const remove = getByRole('button', { name: 'Remove Class 4B' });
+    await expect.element(remove).toHaveFocus();
+    const { outlineStyle, outlineWidth, outlineOffset } = getComputedStyle(remove.element());
+    expect(outlineStyle).toBe('solid');
+    const ring = remove.element().getBoundingClientRect().left - Number.parseFloat(outlineWidth) - Number.parseFloat(outlineOffset);
+    expect(ring).toBeGreaterThanOrEqual(container.querySelector('.ds-chip__label')!.getBoundingClientRect().right);
   });
 
   it('küçük çip ve kaldırma butonu 48 px alandan basılır', async () => {

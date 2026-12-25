@@ -40,8 +40,10 @@
   margin-inline-end: var(--ds-link-gap);
 }
 
+/* Tarayıcı U+2060'a rağmen ikonun yanında satır böler: ikon ile U+2060 bölünmeyen tek parçadır. */
 .ds-link__icon,
 .ds-link__lead {
+  white-space: nowrap;
   --ds-size-icon-sm: var(--ds-link-icon-size);
 }
 

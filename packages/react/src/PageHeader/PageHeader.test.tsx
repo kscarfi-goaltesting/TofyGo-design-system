@@ -18,7 +18,10 @@ const middle = (element: Element) => {
 };
 
 describe('PageHeader', () => {
-  afterEach(() => page.viewport(414, 896));
+  afterEach(async () => {
+    document.documentElement.style.fontSize = '';
+    await page.viewport(414, 896);
+  });
 
   it('sayfanın birinci düzey başlığıdır; geri butonu yalnızca dönülecek yer varsa çıkar', async () => {
     const onBack = vi.fn();
@@ -54,6 +57,28 @@ describe('PageHeader', () => {
     const { container, getByRole } = await render(<PageHeader title="Reports for Class 4B" onBack={() => {}} action={<Button size="md">Print all pages</Button>} />);
     const heading = container.querySelector('h1')!.getBoundingClientRect();
     expect(getByRole('button', { name: 'Print all pages' }).element().getBoundingClientRect().top).toBeGreaterThanOrEqual(heading.bottom);
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
+  });
+
+  it('büyük yazıda başlığın kelimesi bölünmez; ikon alta inse de sağ kenarda durur', async () => {
+    await page.viewport(320, 800);
+    document.documentElement.style.fontSize = '200%';
+    const { container, getByRole } = await render(
+      <div style={{ inlineSize: 272 }}>
+        <PageHeader title="Bu haftanın okuma ve dinleme raporu" onBack={() => {}} action={print} />
+      </div>,
+    );
+    await document.fonts.ready;
+    const text = document.createTreeWalker(container.querySelector('h1')!, NodeFilter.SHOW_TEXT).nextNode()!;
+    const lines = [...text.textContent!.matchAll(/\S+/g)].map((word) => {
+      const range = document.createRange();
+      range.setStart(text, word.index);
+      range.setEnd(text, word.index + word[0].length);
+      return [word[0], range.getClientRects().length];
+    });
+    expect(lines.filter(([, count]) => count !== 1)).toEqual([]);
+    const icon = getByRole('button', { name: 'Print' }).element().querySelector('svg')!.getBoundingClientRect();
+    expect(Math.abs(container.querySelector('header')!.getBoundingClientRect().right - icon.right)).toBeLessThanOrEqual(4);
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
   });
 

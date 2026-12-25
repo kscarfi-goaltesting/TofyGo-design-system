@@ -17,6 +17,7 @@ import { serve } from '../../../scripts/lib/serve.ts';
 import { basePath } from '../../../scripts/lib/site.ts';
 import { firstStory, screens } from '../../../scripts/kitap.ts';
 import { brandsPage } from './markalar.ts';
+import { pictureLimit } from './gorsel-siniri.ts';
 import { png8 } from './png8.ts';
 import { valueOf } from './sema.ts';
 
@@ -31,7 +32,6 @@ const { values: options, positionals: only } = parseArgs({
 const served = await serve(resolve(root, options.site), 0, basePath);
 const books = { web: `${served.url}/storybook`, native: `${served.url}/native` };
 const assets = `${root}kitap/.gitbook/assets/`;
-const limit = 24e6;
 const themes = ['light', 'dark'] as const;
 type Theme = (typeof themes)[number];
 /** Koyu temanın görseli aynı adın sonuna `-koyu` alır. */
@@ -358,5 +358,5 @@ if (!failed && only.length === 0 && !options.yalniz && !options.eksik)
 await browser.close();
 served.close();
 const total = size(assets);
-console.log(`${written} görsel yazıldı. Çekilen görsellerin toplamı ${(total / 1e6).toFixed(2)} MB, sınır ${limit / 1e6} MB. En çok sapan renk ${worst.error.toFixed(2)}/255: ${worst.file}`);
-if (failed || total > limit) process.exitCode = 1;
+console.log(`${written} görsel yazıldı. Çekilen görsellerin toplamı ${(total / 1e6).toFixed(2)} MB, sınır ${pictureLimit / 1e6} MB. En çok sapan renk ${worst.error.toFixed(2)}/255: ${worst.file}`);
+if (failed || total > pictureLimit) process.exitCode = 1;

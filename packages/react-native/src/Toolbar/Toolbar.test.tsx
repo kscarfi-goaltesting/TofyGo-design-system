@@ -33,9 +33,11 @@ describe('Toolbar', () => {
 
   it('ölçülene kadar görünmez, yeri ayrılıdır', async () => {
     const { getByTestId } = await render(<Toolbar label="Lesson actions" items={items} testID="bar" />);
-    expect(getByTestId('bar')).toHaveStyle({ opacity: 0, minHeight: 48 });
+    expect(getByTestId('bar')).toHaveStyle({ opacity: 0, minHeight: 48, overflow: 'hidden' });
     await fireEvent(getByTestId('bar'), 'layout', layout(400));
-    expect(getByTestId('bar')).toHaveStyle({ opacity: 1 });
+    // Ölçülünce sıra kesmez: odak halkası butonun dışına taşar.
+    const { opacity, overflow } = StyleSheet.flatten(getByTestId('bar').props.style) as { opacity?: number; overflow?: string };
+    expect([opacity, overflow]).toEqual([undefined, undefined]);
   });
 
   it('sığmayan işler "More" menüsündedir ve oradan çalışır', async () => {

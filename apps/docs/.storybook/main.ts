@@ -7,6 +7,7 @@ import { storySorts } from './order.ts';
 import { brandAliases, brandList, brandPlugin, chosenBrand, defaultBrand } from '../../../packages/brand/build/choose.ts';
 import { outputOf } from '../../../packages/brand/build/write.ts';
 import { aliasList, brandWords } from './brand.ts';
+import { favicon, shellFiles, shellHead } from './dress.ts';
 
 /** Belge varsayılan markanındır. Öbür markaların derlemesi yalnızca canlı örnekleri taşır; araç çubuğu onları çerçevede açar. */
 const brand = chosenBrand();
@@ -26,9 +27,7 @@ const config: StorybookConfig = {
   // Belge sayfaları yalnızca varsayılan markanın derlemesindedir.
   experimental_indexers: (known = []) => (main ? known : known.map((indexer) => ({ ...indexer, createIndex: async (file, options) => (await indexer.createIndex(file, options)).map((entry) => ({ ...entry, tags: [...(entry.tags ?? []), '!autodocs'] })) }))),
   staticDirs: [
-    { from: `${art}/assets/font`, to: '/fonts' },
-    { from: `${art}/assets/logo`, to: '/marka' },
-    { from: `${art}/assets/app-icon`, to: '/simge' },
+    ...shellFiles(brand),
     ...(main
       ? [
           { from: `${art}/assets`, to: '/cizim' },
@@ -37,24 +36,13 @@ const config: StorybookConfig = {
         ]
       : []),
   ],
-  managerHead: (head) => `${head}
-    <link rel="icon" href="./simge/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./fonts/fonts.css" />
-    <style>
-      body { font-family: "Atkinson Hyperlegible Next", sans-serif; }
-      .sidebar-header img { max-inline-size: 132px; }
-      .sidebar-item, .sidebar-subheading button { font-size: 15px !important; }
-      .sidebar-item { border-radius: 10px !important; margin-inline: 8px; }
-      .sidebar-container svg[viewBox="0 0 14 14"] { color: var(--doc-tree-icon); }
-      [data-selected="true"] > svg[viewBox="0 0 14 14"], [data-selected="true"] svg[viewBox="0 0 14 14"] { color: inherit; }
-      .sidebar-subheading { letter-spacing: 0 !important; text-transform: none !important; font-size: 15px !important; }
-    </style>`,
-  previewHead: (head) => `${head}<link rel="icon" href="./simge/favicon.svg" type="image/svg+xml" />`,
+  managerHead: async (head) => `${head}${await shellHead(brand)}`,
+  previewHead: (head) => `${head}${favicon}`,
   viteFinal: (config) => {
     config.resolve ??= {};
     config.resolve.alias = [...aliasList(config.resolve.alias), { find: '@ds/ui', replacement: '@ds/react' }, ...brandAliases(brand)];
     config.plugins = [brandPlugin(brand), brandWords(brand), dsData(brand), argTypes('web'), directImports('react'), ...(config.plugins ?? [])];
-    config.define = { ...config.define, __BRAND__: JSON.stringify(brand), __BRANDS__: JSON.stringify(brandList()) };
+    config.define = { ...config.define, __BRAND__: JSON.stringify(brand), __HOME__: JSON.stringify(defaultBrand), __BRANDS__: JSON.stringify(brandList()) };
     config.css ??= {};
     config.css.postcss = { plugins: [dsTokens()] };
     return config;

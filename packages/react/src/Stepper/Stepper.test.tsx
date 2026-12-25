@@ -9,7 +9,10 @@ const steps = [
   { id: 'letter', label: 'Print the letter' },
 ];
 
-afterEach(() => page.viewport(390, 800));
+afterEach(async () => {
+  document.documentElement.style.fontSize = '';
+  await page.viewport(390, 800);
+});
 
 describe('Stepper', () => {
   it('adımlar sıralı bir listedir; bulunulan adım işaretlidir', async () => {
@@ -29,6 +32,19 @@ describe('Stepper', () => {
     expect(width('Print the letter')).toBeLessThanOrEqual(1);
     await page.viewport(1024, 768);
     await expect.poll(() => width('Print the letter')).toBeGreaterThan(100);
+  });
+
+  it('büyük yazıda daire yazıyla birlikte büyür, ovalleşmez', async () => {
+    document.documentElement.style.fontSize = '200%';
+    const { container } = await render(
+      <>
+        <Stepper label="Set up" steps={steps} current="children" />
+        <Stepper label="Set up" steps={steps} current="children" size="lg" />
+      </>,
+    );
+    const circles = [...container.querySelectorAll('.ds-stepper__circle')].map((circle) => circle.getBoundingClientRect());
+    expect(circles).toHaveLength(6);
+    for (const { width, height } of circles) expect(Math.abs(width - height)).toBeLessThan(0.5);
   });
 
   it('hepsi bitince son adımda "Done" yazar', async () => {

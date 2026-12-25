@@ -1,5 +1,6 @@
+import { useEffect } from 'react';
 import { fireEvent, userEvent } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Footer } from './Footer.tsx';
 
@@ -35,6 +36,21 @@ describe('Footer', () => {
     expect(row()).toBeUndefined();
     await fireEvent(getByTestId('end'), 'layout', width(1024));
     expect(row()).toBe('row');
+  });
+
+  it('geniş kapta hak satırı seçimin soluna geçer, seçim kaldığı yerden sürer', async () => {
+    const born = jest.fn();
+    function Choice() {
+      useEffect(() => born(), []);
+      return <Text>Language</Text>;
+    }
+    const { getByTestId, getByText } = await render(<Footer testID="end" logo groups={groups} legal="© 2026"><Choice /></Footer>, adult);
+    const order = () => getByText('© 2026').parent!.children.map((part) => (typeof part === 'object' && part.queryAll(({ props }) => props.children === 'Language', { matchDeepestOnly: false }).length > 0 ? 'seçim' : 'hak'));
+    await fireEvent(getByTestId('end'), 'layout', width(390));
+    expect(order()[0]).toBe('seçim');
+    await fireEvent(getByTestId('end'), 'layout', width(1024));
+    expect(order()).toEqual(['hak', 'seçim']);
+    expect(born).toHaveBeenCalledTimes(1);
   });
 
   it('verilmeyen parça çizilmez', async () => {

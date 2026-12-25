@@ -31,7 +31,7 @@ export default {
     story: 'Growing',
     moments: [
       { when: 'Sayı artınca', what: 'Damla yukarıdan düşer, yayılır ve toparlanır. Mürekkep sesi gelir.', tokens: ['motion.icon', 'scale.lifted'] },
-      { when: 'Aynı anda', what: 'Yeni sayı alttan yerine kayar.', tokens: ['motion.place', 'motion.fade'] },
+      { when: 'Aynı anda', what: 'Eski sayı yukarı kayıp söner, yenisi alttan yerine gelir. Sayaç hiç boş kalmaz.', tokens: ['motion.place', 'motion.fade'] },
     ],
   },
   writing: {

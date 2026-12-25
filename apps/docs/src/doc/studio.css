@@ -1,28 +1,480 @@
-.doc-studio__stage {
-  block-size: 22rem;
-  overflow: clip;
+/* Ses ve titreşim stüdyosu: solda anlar, sağda sahne ile üç şerit. */
+.doc-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-md);
+  --_stage: 18rem; /* token-dışı: belge ızgarası */
+}
+
+.doc-studio[data-wide] {
+  grid-template-columns: var(--doc-contents) minmax(0, 1fr);
+  --_stage: 22rem; /* token-dışı: belge ızgarası */
+}
+
+/* Liste sağ sütunun boyundadır, fazlası kendi içinde kayar. */
+.doc-studio__rail {
+  position: relative;
+  contain: size;
+  padding: var(--ds-space-xs);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border-radius: var(--ds-radius-inner);
   background-color: var(--ds-surface-canvas);
+}
+
+.doc-studio__rail > div {
+  display: grid;
+  gap: var(--ds-space-xs);
+}
+
+.doc-studio__rail > div + div {
+  margin-block-start: var(--ds-space-sm);
+}
+
+.doc-studio__rail p {
+  padding-inline: var(--ds-space-xs);
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper-strong);
+}
+
+.doc-studio__rail button {
+  display: grid;
+  align-content: center;
+  min-block-size: var(--ds-size-touch);
+  padding: calc(var(--ds-space-xs) / 2) var(--ds-space-xs);
+  border: 0;
+  border-radius: var(--ds-radius-mark);
+  background: none;
+  color: var(--ds-text-default);
+  font: var(--ds-type-helper);
+  text-align: start;
+  cursor: pointer;
+}
+
+.doc-studio__rail button[aria-selected='true'] {
+  background-color: var(--ds-surface-selected);
+  font: var(--ds-type-helper-strong);
+}
+
+.doc-studio__rail button:focus-visible {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: calc(var(--ds-line-width-focus) * -1);
+}
+
+@media (hover: hover) {
+  .doc-studio__rail button:not([aria-selected='true']):hover {
+    background-color: var(--ds-surface-sunken);
+  }
+}
+
+.doc-studio__rail code {
+  color: var(--ds-text-soft);
+  font-weight: 400;
+}
+
+.doc-studio__main {
+  container: studio / inline-size;
+}
+
+.doc-studio__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-sm);
+}
+
+.doc-studio__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.doc-studio__head h3 {
+  font: var(--ds-type-card-wide);
+}
+
+.doc-studio__link {
+  display: grid;
+  place-items: center;
+  inline-size: var(--ds-size-touch);
+  block-size: var(--ds-size-touch);
+  border-radius: var(--ds-radius-inner);
+  color: var(--ds-text-soft);
+}
+
+.doc-studio__link:focus-visible {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: calc(var(--ds-line-width-focus) * -1);
+}
+
+@media (hover: hover) {
+  .doc-studio__link:hover {
+    color: var(--ds-text-link);
+  }
+}
+
+.doc-studio__head p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-sm);
+  margin-inline-start: auto;
+}
+
+/* Sahne */
+.doc-studio__stage {
+  position: relative;
+  block-size: var(--_stage);
+  overflow: clip;
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-surface-sunken);
 }
 
 .doc-studio__stage .doc-live {
   display: grid;
   place-items: center;
-  block-size: 22rem;
-  padding: var(--ds-space-md);
+  block-size: var(--_stage);
+  padding: 0 var(--ds-space-sm);
+}
+
+.doc-studio__stage > p {
+  position: absolute;
+  inset-block-end: var(--ds-space-sm);
+  inset-inline: var(--ds-space-sm);
+  font: var(--ds-type-helper);
+  text-align: center;
 }
 
 .doc-studio__scene[data-form='wide'] {
-  inline-size: min(100%, 30rem);
+  inline-size: min(100%, 30rem); /* token-dışı: belge ızgarası */
+}
+
+/* Telefon: ekran kendi ölçüsünde çizilir, sonra küçülür. `sheet` onun alt yarısıdır, üstü sahnenin dışında kalır. */
+.doc-studio__scene:is([data-form='phone'], [data-form='sheet']) {
+  box-sizing: content-box;
+  container: ds / inline-size;
+  inline-size: min(22.5rem, 100%); /* token-dışı: telefonun kendi ölçüsü */
+  block-size: var(--ds-screen-height);
+  overflow: clip;
+  border: 8px solid var(--ds-tone-finale-surface); /* token-dışı: telefon çerçevesi */
+  border-radius: 40px; /* token-dışı: telefon çerçevesi */
+  background-color: var(--ds-surface-canvas);
 }
 
 .doc-studio__scene[data-form='phone'] {
-  container: ds / inline-size;
-  zoom: 0.5;
-  inline-size: 22.5rem;
-  block-size: 40rem;
+  zoom: 0.55;
+  --ds-screen-height: calc((var(--_stage) - var(--ds-space-lg)) / 0.55 - 16px); /* token-dışı: çerçevesiyle birlikte sahneye sığar */
+}
+
+.doc-studio__scene[data-form='sheet'] {
+  display: flex;
+  flex-direction: column;
+  align-self: end;
+  justify-content: space-between;
+  border-block-start: 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  margin-block-end: var(--ds-space-sm);
+  zoom: 0.8;
+  --ds-screen-height: calc((var(--_stage) - var(--ds-space-sm)) / 0.8 - 8px); /* token-dışı: çerçevesiyle birlikte sahneye sığar */
+}
+
+.doc-studio__screen {
+  padding: var(--ds-space-sm);
+}
+
+.doc-studio__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-xs);
+}
+
+/* Şeritler. Cetvelin altında her şerit üç satırdır: adı, vuruşlarının sayısı, çizimi. */
+.doc-studio__strips {
+  display: grid;
+  grid-template-rows: 1.5rem repeat(3, var(--_name) 1.25rem 2.5rem); /* token-dışı: yazıyla büyür */
+  grid-template-columns: minmax(0, 1fr);
+  font: var(--ds-type-helper);
+  font-variant-numeric: tabular-nums;
+  --_name: 1.75rem; /* token-dışı: yazıyla büyür */
+}
+
+.doc-studio__label {
+  display: flex;
+  grid-row: calc(var(--_lane) * 3 + 2);
+  grid-column: 1;
+  gap: var(--ds-space-xs);
+  align-items: end;
+  font: var(--ds-type-helper-strong);
+}
+
+.doc-studio__tracks {
+  grid-area: 1 / -2 / -1 / -1;
+}
+
+.doc-studio__tracks,
+.doc-studio__layer,
+.doc-studio__window,
+.doc-studio__marks {
+  position: relative;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.doc-studio__layer,
+.doc-studio__window,
+.doc-studio__marks {
+  grid-area: 1 / 1 / -1 / -1;
+}
+
+.doc-studio__ruler,
+.doc-studio__lane {
+  position: relative;
+}
+
+.doc-studio__ruler {
+  grid-area: 1 / 1;
+  color: var(--ds-text-soft);
+}
+
+.doc-studio__lane {
+  grid-area: 4 / 1;
   overflow: clip;
-  border-radius: 2rem;
-  background-color: var(--ds-surface-canvas);
-  --ds-screen-height: 40rem;
+}
+
+.doc-studio__lane + .doc-studio__lane {
+  grid-row: 7;
+}
+
+/* Bir ms, eksende hep aynı yerdedir. */
+.doc-studio__ruler > span,
+.doc-studio__near,
+.doc-studio__motion,
+.doc-studio__wave,
+.doc-studio__mark,
+.doc-studio__number {
+  position: absolute;
+  inset-inline-start: calc(var(--_at) / var(--_end) * 100%);
+}
+
+.doc-studio__ruler > span,
+.doc-studio__near,
+.doc-studio__mark,
+.doc-studio__number {
+  translate: -50%;
+}
+
+.doc-studio__tracks [data-edge='start'] {
+  translate: 0;
+}
+
+.doc-studio__tracks [data-edge='end'] {
+  translate: -100%;
+}
+
+/* Görüntünün iki yanındaki 25 ms. Sesin ve titreşimin vuruşu bunun içine düşer. */
+.doc-studio__near {
+  grid-area: 2 / 1 / -1;
+  inset-block: 0;
+  inline-size: calc(var(--_long) * 2 / var(--_end) * 100%);
+  border-radius: var(--ds-radius-mark);
+  background-color: var(--ds-fill-neutral-default);
+}
+
+.doc-studio__motion {
+  inset-block-start: calc(var(--_row) / var(--_rows) * 100%);
+  inline-size: calc(var(--_long) / var(--_end) * 100%);
+  block-size: calc(100% / var(--_rows) - var(--ds-line-width-control));
+  border-radius: var(--ds-radius-inline);
+  background-color: var(--ds-chart-rest);
+}
+
+.doc-studio__motion[data-main] {
+  background-color: var(--ds-chart-first);
+}
+
+.doc-studio__wave {
+  inset-block: 0;
+  inline-size: calc(var(--_long) / var(--_end) * 100%);
+  block-size: 100%;
+  fill: var(--ds-chart-first);
+}
+
+.doc-studio__none {
+  grid-area: calc(var(--_lane) * 3 + 4) / 1;
+  align-self: center;
+  color: var(--ds-text-soft);
+}
+
+.doc-studio__mark {
+  grid-area: calc(var(--_lane) * 3 + 4) / 1 / calc(var(--_lane) * 3 + 5);
+  inset-block-end: 0;
+  inline-size: var(--ds-line-width-focus);
+  block-size: calc(var(--_force) * 100%);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-fill-inverse-default);
+  transform-origin: bottom;
+}
+
+/* Görüntüsü olmayan nota: sesin kendi içindeki vuruşu. */
+.doc-studio__mark:not([data-met]) {
+  opacity: var(--ds-opacity-waiting);
+}
+
+.doc-studio__number {
+  grid-area: calc(var(--_lane) * 3 + 3) / 1 / calc(var(--_lane) * 3 + 4);
+  font: var(--ds-type-helper-strong);
+}
+
+/* Oynarken sönük çizimin üstünde dolusu açılır. Pencere sağa kayar, içindeki yerinde durur; sağ kenarı şimdidir. */
+.doc-studio__window {
+  overflow: clip;
+}
+
+.doc-studio__window::after {
+  position: absolute;
+  inset-block: 1.5rem 0; /* token-dışı: cetvelin altından başlar */
+  inset-inline-end: 0;
+  inline-size: var(--ds-line-width-control);
+  background-color: var(--ds-text-default);
+  opacity: 0;
+  content: '';
+}
+
+.doc-studio__strips[data-going] {
+  [data-soft],
+  .doc-studio__near {
+    opacity: var(--ds-opacity-rest);
+  }
+
+  .doc-studio__window,
+  .doc-studio__window > * {
+    animation: doc-studio-pass calc(var(--_end) * 1ms) linear calc(var(--_lead) * 1ms) both; /* token-dışı: ölçülen süre */
+  }
+
+  .doc-studio__window > * {
+    animation-name: doc-studio-stay;
+  }
+
+  .doc-studio__window::after {
+    opacity: 1;
+  }
+
+  .doc-studio__mark,
+  .doc-studio__number {
+    animation: doc-studio-strike var(--ds-motion-place) calc((var(--_lead) + var(--_at)) * 1ms) backwards; /* token-dışı: ölçülen an */
+  }
+
+  .doc-studio__phone {
+    animation: var(--_taps);
+  }
+}
+
+@keyframes doc-studio-pass {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes doc-studio-stay {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes doc-studio-strike {
+  0% {
+    opacity: var(--ds-opacity-rest);
+  }
+
+  1% {
+    opacity: 1;
+    transform: scaleY(var(--ds-scale-stamp));
+  }
+}
+
+@keyframes doc-studio-tap {
+  1% {
+    transform: scale(var(--ds-scale-rest));
+  }
+}
+
+/* Azaltılmış harekette çizgi yürümez, telefon basmaz: vuruş yalnızca renklenir. */
+.doc-studio__strips[data-going][data-still] {
+  .doc-studio__window {
+    opacity: 0;
+    animation: none;
+  }
+
+  .doc-studio__phone {
+    animation: none;
+  }
+
+  .doc-studio__mark,
+  .doc-studio__number {
+    animation-name: doc-studio-light;
+  }
+}
+
+@keyframes doc-studio-light {
+  from {
+    opacity: var(--ds-opacity-rest);
+  }
+}
+
+/* Titreşim şeridinin telefonu: her vuruşta bir kez basar. */
+.doc-studio__phone {
+  inline-size: 0.875rem; /* token-dışı: yazıyla büyür */
+  block-size: 1.375rem; /* token-dışı: yazıyla büyür */
+  border: var(--ds-line-width-control) solid var(--ds-fill-inverse-default);
+  border-radius: var(--ds-radius-inline);
+}
+
+.doc-studio__verdict {
+  display: flex;
+  gap: var(--ds-space-xs);
+  align-items: start;
+}
+
+.doc-studio__verdict strong {
+  display: block;
+}
+
+.doc-studio__help {
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+}
+
+@container studio (min-width: token(breakpoint.md)) {
+  /* Cihaz seçimi butonların yanına çıkar. */
+  .doc-studio__body {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .doc-studio__body > * {
+    grid-column: 1 / -1;
+  }
+
+  .doc-studio__body > .doc-studio__buttons {
+    grid-area: 3 / 1;
+  }
+
+  .doc-studio__body > .doc-studio__device {
+    grid-area: 3 / 2;
+  }
+
+  .doc-studio__strips {
+    grid-template-columns: 7rem minmax(0, 1fr); /* token-dışı: yazıyla büyür */
+    --_name: var(--ds-space-xs);
+  }
+
+  .doc-studio__label {
+    grid-row: calc(var(--_lane) * 3 + 4);
+    align-items: center;
+  }
+
+  .doc-studio__phone {
+    inline-size: 1.25rem; /* token-dışı: yazıyla büyür */
+    block-size: 2rem; /* token-dışı: yazıyla büyür */
+    border-width: var(--ds-line-width-selected);
+  }
 }

@@ -14,6 +14,8 @@ import { fromTokens } from '../internal/styles.ts';
 export interface SkillProgressProps extends CoreSkillProgressProps, NativeProps {}
 
 const icons = { reading: ReadingIcon, listening: ListeningIcon, speaking: SpeakingIcon, writing: WritingIcon };
+/** Dar kapta adlar ikişer iner: hiçbiri alt satırda tek kalmaz. */
+const pairs = [skillNames.slice(0, 2), skillNames.slice(2)];
 
 /** Kaldır 120, bas 80, otur 140. Kareler `SkillProgress.css` ile aynıdır. */
 const press = fromTokens<Keyframes>((t) => ({
@@ -69,15 +71,27 @@ export function SkillProgress({ skills, current, size = 'md', city, cityId, show
         baseFullStyle={[isDone && styles.full, playing && isDone && coloring(duration)]}
       />
       {showLabels && (
-        <View style={[styles.labels, { gap: token.gap }]}>
-          {skillNames.map((skill) => (
-            <View key={skill} style={[styles.label, { gap: token.labelGap }]}>
-              {/* Bitenin ikonu parçasıyla aynı renktedir. Bekleyenin ikonu adının rengini alır: boş parçanın rengi zeminde seçilmez. */}
-              <InkContext value={has(skill) ? token.full : skill === next ? t.text.default : t.text.soft}>
-                <Icon icon={icons[skill]} tone="inherit" />
-              </InkContext>
-              {/* Sıradaki belliyse tek kalın ad odur: göz bitene değil, şimdi yapılacak işe gider. */}
-              <Text style={[(next ? skill === next : has(skill)) ? t.type.helperStrong : t.type.helper, { color: has(skill) || skill === next ? t.text.default : t.text.soft }]}>{messages[skill]}</Text>
+        <View style={[styles.labels, { gap: token.namesGap }]}>
+          {pairs.map((pair) => (
+            <View key={pair[0]} style={[styles.labels, { gap: token.namesGap }]}>
+              {pair.map((skill) => (
+                <View key={skill} style={[styles.label, { gap: token.labelGap }]}>
+                  {/* Bitenin ikonu parçasıyla aynı renktedir. Bekleyenin ikonu adının rengini alır: boş parçanın rengi zeminde seçilmez. */}
+                  <InkContext value={has(skill) ? token.full : skill === next ? t.text.default : t.text.soft}>
+                    <Icon icon={icons[skill]} tone="inherit" />
+                  </InkContext>
+                  <View style={styles.name}>
+                    {/* Ad kalınlaşınca yanındakiler kaymaz: kalın hâlinin eni baştan ayrılır. */}
+                    <Text aria-hidden style={[t.type.helperStrong, styles.room]}>
+                      {messages[skill]}
+                    </Text>
+                    {/* Sıradaki belliyse tek kalın ad odur: göz bitene değil, şimdi yapılacak işe gider. */}
+                    <Text style={[(next ? skill === next : has(skill)) ? t.type.helperStrong : t.type.helper, styles.word, { color: has(skill) || skill === next ? t.text.default : t.text.soft }]}>
+                      {messages[skill]}
+                    </Text>
+                  </View>
+                </View>
+              ))}
             </View>
           ))}
         </View>
@@ -88,8 +102,11 @@ export function SkillProgress({ skills, current, size = 'md', city, cityId, show
 
 const styles = StyleSheet.create({
   box: { alignItems: 'center', maxWidth: '100%' },
-  labels: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
+  labels: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '100%' },
   label: { alignItems: 'center', maxWidth: '100%' },
+  name: { maxWidth: '100%' },
+  room: { opacity: 0 },
+  word: { ...StyleSheet.absoluteFill, textAlign: 'center' },
   full: { opacity: 1 },
   // Gövde kendi ortasından büyür.
   pad: { transformOrigin: '50% 69%' },

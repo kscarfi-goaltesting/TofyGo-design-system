@@ -75,7 +75,8 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
           ]}
         />
         {art && (
-          <Animated.View style={[!onPress && { opacity: t.opacity.waiting }, presses > 0 && animate([lags[presses % 2 ? 0 : 1](t), t.motion.place])]}>
+          // Geniş kartta ikon da çizimin yerinde ortalanır: alt alta duran kartlarda hepsi aynı eksendedir.
+          <Animated.View style={[large && [styles.art, { minWidth: side }], !onPress && { opacity: t.opacity.waiting }, presses > 0 && animate([lags[presses % 2 ? 0 : 1](t), t.motion.place])]}>
             {art}
           </Animated.View>
         )}
@@ -108,6 +109,7 @@ const styles = StyleSheet.create({
   wide: { flexDirection: 'row-reverse', flexWrap: 'wrap', alignItems: 'center', alignContent: 'stretch' },
   above: { flexGrow: 1, alignSelf: 'stretch', alignItems: 'flex-start' },
   beside: { flexGrow: 1, flexShrink: 1, alignSelf: 'stretch', alignItems: 'flex-end', justifyContent: 'center' },
+  art: { alignItems: 'center' },
   text: { flexShrink: 1, maxWidth: '100%' },
   fill: { flexGrow: 999 },
 });

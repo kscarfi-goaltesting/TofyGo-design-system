@@ -1,6 +1,7 @@
 import { act, userEvent } from '@testing-library/react-native';
 import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
+import { Dimensions } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { WordCard } from './WordCard.tsx';
 
@@ -21,6 +22,13 @@ describe('WordCard', () => {
     const { getByLabelText, queryByRole } = await render(<WordCard text="umbrella" word="umbrella" />);
     expect(getByLabelText('umbrella')).toBeTruthy();
     expect(queryByRole('button')).toBeNull();
+  });
+
+  it('en geniş hâli yazıyla birlikte büyür: tek sütuna inen ızgarada da gözünü doldurur', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 2 });
+    const { getByTestId } = await render(<WordCard text="key" word="key" testID="card" />);
+    expect(getByTestId('card')).toHaveStyle({ width: 480, maxWidth: '100%' });
+    window.mockRestore();
   });
 
   it('renksiz kartta çizim lekenin üstündedir, sonuçlanan kartta leke yoktur', async () => {

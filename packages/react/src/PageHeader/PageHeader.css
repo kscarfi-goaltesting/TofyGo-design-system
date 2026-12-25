@@ -35,13 +35,16 @@
   max-inline-size: 100%;
 }
 
+/* Alt satıra inen ikon da sağ kenarda kalır. */
 .ds-page-header__action:where([data-bare]) {
-  margin-inline-end: calc(-1 * var(--ds-page-header-pull));
+  margin-inline: 0 calc(-1 * var(--ds-page-header-pull));
 }
 
+/* `auto`: başlık en uzun kelimesinden dar olmaz. Büyük yazıda kelime bölünmek yerine sağdaki iş alt satıra iner. */
 .ds-page-header__text {
   flex: 1 1 var(--ds-page-header-text-basis);
-  min-inline-size: 0;
+  min-inline-size: auto;
+  max-inline-size: 100%;
 }
 
 .ds-page-header__description {

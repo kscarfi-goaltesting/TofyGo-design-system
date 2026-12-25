@@ -4,6 +4,7 @@ import { Button } from '../Button/Button.tsx';
 import { EmptyState } from '../EmptyState/EmptyState.tsx';
 import { useApp } from '../AppProvider/context.ts';
 import { Announce } from '../internal/announce.tsx';
+import { cx } from '../internal/cx.ts';
 import { leaving } from '../internal/moving.ts';
 import { useMergedRef } from '../internal/refs.ts';
 import { StateScreen } from '../internal/state-screen.tsx';
@@ -26,7 +27,7 @@ export function OfflineState({ title, description, onRetry, retrying = false, si
   return (
     <>
       {full ? (
-        <StateScreen {...root} tone={audience === 'child' ? 'notice' : 'page'} emblem="top-right" action={retry}>
+        <StateScreen {...root} className={cx('ds-offline-state', className)} tone={audience === 'child' ? 'notice' : 'page'} emblem="top-right" action={retry}>
           <EmptyState size="lg" icon={WifiOffIcon} character={audience === 'child' ? 'map' : undefined} title={name} description={description} />
         </StateScreen>
       ) : (

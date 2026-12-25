@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { hasCharacter } from '@ds/brand';
 import { offlineStateSizes } from '@ds/core';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { OfflineState } from './OfflineState.tsx';
 
@@ -37,6 +37,17 @@ describe('OfflineState', () => {
     await expect.poll(said).toBe('Looking…');
     await screen.update(<OfflineState onRetry={() => {}} retrying={false} />);
     await expect.poll(said).toBe('No internet right now.');
+  });
+
+  it('tam ekranda buton yazıdan kopmaz ve en kısa telefonda da ilk ekrandadır', async () => {
+    const screen = await render(<OfflineState size="full" description="Your stamps are still here." onRetry={() => {}} />);
+    const box = (selector: string) => screen.container.querySelector(selector)!.getBoundingClientRect();
+    await page.viewport(320, 568);
+    expect(box('.ds-button').bottom).toBeLessThanOrEqual(568);
+    await page.viewport(1280, 800);
+    const gap = parseFloat(getComputedStyle(screen.container.querySelector('.ds-state-screen__body')!).rowGap);
+    // Yazı alttan gelerek yerine oturur.
+    await expect.poll(() => box('.ds-button').top - box('.ds-empty-state__text').bottom).toBeCloseTo(gap, 0);
   });
 
   it('haritalı karakter yalnızca çocuğun tam ekranında durur', async () => {

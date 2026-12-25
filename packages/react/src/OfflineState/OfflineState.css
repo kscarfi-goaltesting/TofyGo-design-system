@@ -1,0 +1,4 @@
+/* Payı ekran verir. Boş durumun kendi payı da eklenirse buton yazıdan kopar ve kısa telefonda ilk ekrana sığmaz. */
+.ds-offline-state {
+  --ds-empty-state-padding-lg: 0px;
+}

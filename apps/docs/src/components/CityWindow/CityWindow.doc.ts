@@ -28,7 +28,7 @@ export default {
     { topic: 'Şehrin yeri', text: 'Verilen şehir kendi saatinin parmağında durur. Öbür parmaklarda ilk dört şehir görünür.' },
     { topic: 'Aynı şehir', text: 'Giriş hareketi bir kez oynar. İkinci dokunuşta şehir hemen açılır.' },
     { topic: 'Boş hâl', text: 'Çizim gelene kadar parmakların içi açık liladır, yeri baştan ayrılır.' },
-    { topic: 'Uzun metin', text: 'Yoktur: şehrin adı pencerede yazmaz, `label` ekran okuyucu içindir.' },
+    { topic: 'Uzun metin', text: 'Pencerede yalnızca şehrin adı yazar; uzun ad da patinin altına iner. `label` ekranda görünmez, ekran okuyucu içindir.' },
     { topic: 'Hata hâli', text: 'Çizim gelmezse parmaklar açık lila kalır. Dokununca şehir yine açılır.' },
   ],
   motion: {

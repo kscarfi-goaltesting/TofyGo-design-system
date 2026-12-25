@@ -4,6 +4,7 @@ import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { emblemHits, expectEmblem } from '../../test/emblem.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Grid } from '../Grid/Grid.tsx';
 import { GameCard } from './GameCard.tsx';
 
 describe('GameCard', () => {
@@ -67,6 +68,21 @@ describe('GameCard', () => {
       expect(text.right).toBeLessThanOrEqual(card.getBoundingClientRect().right);
       await unmount();
     }
+  });
+
+  it('büyük yazıda tek sütuna inen ızgaranın gözünü doldurur', async () => {
+    document.documentElement.style.fontSize = '200%';
+    const { container } = await render(
+      <div style={{ width: 342 }}>
+        <Grid itemWidth="xs">
+          <GameCard title="Flashcards" onPress={() => {}} />
+          <GameCard title="Memory Game" onPress={() => {}} />
+        </Grid>
+      </div>,
+    );
+    const widths = [...container.querySelectorAll('.ds-game-card')].map((card) => card.getBoundingClientRect().width);
+    document.documentElement.style.fontSize = '';
+    expect(widths).toEqual([342, 342]);
   });
 
   it('amblem izi yazının altına girmez, dar kartta sağ üst köşededir', async () => {

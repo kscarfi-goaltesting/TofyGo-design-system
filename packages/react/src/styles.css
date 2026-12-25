@@ -100,6 +100,7 @@
 @import './NavigationBar/NavigationBar.css';
 @import './NumberInput/NumberInput.css';
 @import './NumberPad/NumberPad.css';
+@import './OfflineState/OfflineState.css';
 @import './PageHeader/PageHeader.css';
 @import './Pagination/Pagination.css';
 @import './ParentGate/ParentGate.css';

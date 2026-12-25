@@ -28,3 +28,5 @@ Donan şey toplam değil, bileşen başına paydır:
 Paylar eski sınırların 117'ye bölünmüş hâlidir. Yeni bileşen kendi payını getirir. Var olan bileşen büyürse sınır yine düşer.
 
 **Çocuğun cihazına inen sınırlar değişmedi:** Button 6 KB, tek ikon 1 KB, soru ekranı 55 KB, karakterin oynatıcısı 50 KB, marka başına token CSS'i 15 KB, fontlar 55 KB. Kütüphanenin tamamını hiçbir uygulama indirmez, kullanılmayan bileşen pakete girmez.
+
+**Kitabın görselleri de aynı kurala uyar.** 120 bileşende hepsinin sınırı 24 MB'tı, yani bileşen başına 200 KB. Pay aynı kaldı (`apps/kitap/src/gorsel-siniri.ts`). Küçültme önce denendi: görseller zaten 48 renkli paletle yazılıyor. Rastgele 160 görselde öbür sıkıştırma ayarları yalnızca %0,5 kazandırdı. Bir sayfa yalnızca kendi görsellerini indirir.

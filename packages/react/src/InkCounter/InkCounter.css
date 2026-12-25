@@ -50,6 +50,31 @@
     ds-fade var(--ds-motion-fade) both;
 }
 
+/* Eski sayı yukarı kayıp söner, yenisi onun yerine gelir. Yer tutmaz: sayacın eni yeni sayınındır. */
+.ds-ink-counter__shown:where([data-last]) {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  opacity: 0;
+  animation: ds-ink-counter-leave var(--ds-motion-fade);
+}
+
+.ds-ink-counter__shown:where([data-last]) .ds-ink-counter__value {
+  animation: ds-ink-counter-away var(--ds-motion-place);
+}
+
+@keyframes ds-ink-counter-leave {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes ds-ink-counter-away {
+  to {
+    transform: translateY(calc(var(--ds-offset-enter) * -1));
+  }
+}
+
 @keyframes ds-ink-counter-fall {
   0% {
     transform: translateY(calc(var(--ds-offset-enter) * -1)) scale(var(--ds-scale-lifted), var(--ds-scale-lifted));

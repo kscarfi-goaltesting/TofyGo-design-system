@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActionBar, Button, Card, CheckboxGroup, Heading, Stack, Text } from '@ds/ui';
+import { ActionBar, Button, Card, CheckboxGroup, Heading, SafeAreaScreen, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -36,34 +36,34 @@ export const LongLabels: Story = {
 /** Sayfanın içinde, akışta: zemini ve çizgisi yoktur. */
 export const InFlow: Story = { args: { sticky: false } };
 
-/** İçerik altından kayar, buton hep aynı yerdedir. */
+/** İçerik altından kayar, buton hep aynı yerdedir. İki platformda da yerini ekranın `footer` alanı verir. */
 export const OnAPage: Story = {
   render: () => (
-    <Stack gap="none">
-      <Stack padding="md">
-        <Card>
-          <Stack>
-            <Heading level={1}>
-              The road to the sea
-            </Heading>
-            {['Tofy packs a small bag. Inside are a map, an apple and a warm hat.', 'The bus is yellow. The driver says good morning and counts the bags.', 'They pass a farm. Three cows look at the bus and then at the grass.', 'After the bridge the air smells of salt. Tofy closes his eyes.', 'The road turns, and there it is. The sea is bigger than the map.', 'He puts his paws in the water. It is cold, and he laughs.'].map((line) => (
-              <Text key={line} size="body">
-                {line}
-              </Text>
-            ))}
-          </Stack>
-        </Card>
-      </Stack>
-      <ActionBar
-        secondary={
-          <Button variant="quiet" size="lg">
-            Listen
-          </Button>
-        }
-      >
-        <Button size="lg">Continue</Button>
-      </ActionBar>
-    </Stack>
+    <SafeAreaScreen
+      scroll
+      footer={
+        <ActionBar
+          secondary={
+            <Button variant="quiet" size="lg">
+              Listen
+            </Button>
+          }
+        >
+          <Button size="lg">Continue</Button>
+        </ActionBar>
+      }
+    >
+      <Card>
+        <Stack>
+          <Heading level={1}>The road to the sea</Heading>
+          {['Tofy packs a small bag. Inside are a map, an apple and a warm hat.', 'The bus is yellow. The driver says good morning and counts the bags.', 'They pass a farm. Three cows look at the bus and then at the grass.', 'After the bridge the air smells of salt. Tofy closes his eyes.', 'The road turns, and there it is. The sea is bigger than the map.', 'He puts his paws in the water. It is cold, and he laughs.'].map((line) => (
+            <Text key={line} size="body">
+              {line}
+            </Text>
+          ))}
+        </Stack>
+      </Card>
+    </SafeAreaScreen>
   ),
 };
 

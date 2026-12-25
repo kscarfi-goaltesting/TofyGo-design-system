@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { StyleSheet } from 'react-native';
 import { OfflineStateTexts, useMessages, type OfflineStateProps as CoreOfflineStateProps } from '@ds/core';
 import { WifiOffIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
@@ -27,8 +28,13 @@ export function OfflineState({ title, description, onRetry, retrying = false, si
   if (full)
     return (
       <StateScreen {...root} tone={audience === 'child' ? 'notice' : 'page'} emblem="top-right" action={retry}>
-        <EmptyState size="lg" icon={WifiOffIcon} character={audience === 'child' ? 'map' : undefined} title={name} description={description} />
+        {/* Payı ekran verir. Boş durumun kendi payı da eklenirse buton yazıdan kopar ve kısa telefonda ilk ekrana sığmaz. */}
+        <EmptyState size="lg" icon={WifiOffIcon} character={audience === 'child' ? 'map' : undefined} title={name} description={description} style={styles.bare} />
       </StateScreen>
     );
   return <EmptyState {...root} icon={WifiOffIcon} title={name} description={description} action={retry} />;
 }
+
+const styles = StyleSheet.create({
+  bare: { paddingVertical: 0 },
+});

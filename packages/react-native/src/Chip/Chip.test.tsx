@@ -1,6 +1,7 @@
-import { userEvent } from '@testing-library/react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 import { StarIcon } from '@ds/icons';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { Chip } from './Chip.tsx';
 
@@ -35,6 +36,13 @@ describe('Chip', () => {
     await user.press(getByRole('button', { name: 'Remove Animals' }));
     expect(onRemove).toHaveBeenCalledTimes(1);
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('kaldırma butonunun odak halkası dairenin içindedir, yazının üstüne binmez', async () => {
+    const { getByRole } = await render(<Chip onRemove={() => {}}>Class 4B</Chip>);
+    await fireEvent(getByRole('button'), 'focus', {});
+    const { focus } = getTokens().lineWidth;
+    expect(getByRole('button')).toHaveStyle({ outlineWidth: focus, outlineOffset: -focus });
   });
 
   it('küçük çip 48 px alandan basılır', async () => {

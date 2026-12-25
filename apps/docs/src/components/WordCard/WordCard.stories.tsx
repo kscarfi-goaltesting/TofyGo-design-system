@@ -47,7 +47,7 @@ export const PickOne: Story = {
 export const Overview: Story = {
   render: () => (
     <Stack gap="lg">
-      <Grid itemWidth="xs" maxColumns={2} gap="md">
+      <Grid itemWidth="xs" maxColumns={6}>
         {wordCardStatuses.map((status, index) => (
           <WordCard key={status} text={(['key', 'bread', 'camera', 'boots'] as const)[index]!} word={(['key', 'bread', 'camera', 'boots'] as const)[index]!} status={status} onPress={() => {}} />
         ))}

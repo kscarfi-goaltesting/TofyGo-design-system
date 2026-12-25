@@ -1,5 +1,5 @@
 import { userEvent, waitFor } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, Dimensions } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { MemoryTile, type MemoryTileProps } from './MemoryTile.tsx';
 
@@ -11,6 +11,14 @@ describe('MemoryTile', () => {
     const { getByRole, queryByText } = await render(tile({}));
     expect(getByRole('button', { name: 'Card 3 of 8, closed' })).toBeTruthy();
     expect(queryByText('key', { includeHiddenElements: false })).toBeNull();
+  });
+
+  it('en geniş hâli yazıyla birlikte büyür: tek sütuna inen ızgarada da gözünü doldurur', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 2 });
+    const { getByRole } = await render(tile({}));
+    // Eni veren kutu basılan taşın iki üstündedir.
+    expect(getByRole('button').parent!.parent!).toHaveStyle({ width: 400, maxWidth: '100%' });
+    window.mockRestore();
   });
 
   it('dokununca açılmak ister, açık taş yeniden basılmaz', async () => {

@@ -4,6 +4,7 @@ import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { rgbOf } from '../../test/color.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Grid } from '../Grid/Grid.tsx';
 import { WordCard } from './WordCard.tsx';
 
 /** Sesi test yönetir. */
@@ -68,6 +69,21 @@ describe('WordCard', () => {
     const { width, height } = container.querySelector('.ds-word-face__art')!.getBoundingClientRect();
     expect(width).toBeLessThan(120);
     expect(height).toBeCloseTo(width, 0);
+  });
+
+  it('büyük yazıda tek sütuna inen ızgaranın gözünü doldurur', async () => {
+    document.documentElement.style.fontSize = '200%';
+    const { container } = await render(
+      <div style={{ inlineSize: 342 }}>
+        <Grid itemWidth="xs">
+          <WordCard text="key" word="key" />
+          <WordCard text="bread" word="bread" />
+        </Grid>
+      </div>,
+    );
+    const widths = [...container.querySelectorAll('.ds-word-card')].map((card) => card.getBoundingClientRect().width);
+    document.documentElement.style.fontSize = '';
+    expect(widths).toEqual([342, 342]);
   });
 
   it('durum yazıyla da görünür ve kartın adında okunur', async () => {

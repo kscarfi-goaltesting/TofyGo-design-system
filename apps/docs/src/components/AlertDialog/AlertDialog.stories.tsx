@@ -75,13 +75,23 @@ export const Overview: Story = {
   render: (args) => (
     <OverlayPreview>
       <Grid itemWidth="lg" gap="lg" maxColumns={3}>
-        <AlertDialog {...args} open />
-        <AlertDialog {...args} {...Harmless.args} open />
-        <AlertDialog {...args} open>
-          {goes}
-        </AlertDialog>
-        <Pressed {...args} testID="overview-loading" onConfirm={waiting} />
-        <AlertDialog {...args} open title="Delete Class 4B and all of its reports?" confirmLabel="Delete the class and its reports" cancelLabel="Keep the class" />
+        <Stack>
+          <AlertDialog {...args} open />
+        </Stack>
+        <Stack>
+          <AlertDialog {...args} {...Harmless.args} open />
+        </Stack>
+        <Stack>
+          <AlertDialog {...args} open>
+            {goes}
+          </AlertDialog>
+        </Stack>
+        <Stack>
+          <Pressed {...args} testID="overview-loading" onConfirm={waiting} />
+        </Stack>
+        <Stack>
+          <AlertDialog {...args} open title="Delete Class 4B and all of its reports?" confirmLabel="Delete the class and its reports" cancelLabel="Keep the class" />
+        </Stack>
       </Grid>
     </OverlayPreview>
   ),

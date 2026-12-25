@@ -60,6 +60,19 @@ describe('Footer', () => {
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
   });
 
+  it('seçim hak satırının sağındadır; sığmayınca üst satıra çıkar ve sütunların hizasında başlar', async () => {
+    const children = <div style={{ width: 560, height: 48 }} />;
+    const { container } = await render(<Footer logo groups={groups} legal="© 2026. Version 1.4">{children}</Footer>, adult);
+    await page.viewport(1280, 900);
+    const [extra, legal, nav] = ['.ds-footer__extra', '.ds-footer__legal', 'nav'].map((selector) => () => box(container, selector));
+    expect(legal!().left).toBeCloseTo(nav!().left, 0);
+    expect(extra!().left).toBeGreaterThanOrEqual(legal!().right);
+    expect(extra!().top).toBeLessThan(legal!().bottom);
+    await page.viewport(1024, 900);
+    expect(extra!().left).toBeCloseTo(nav!().left, 0);
+    expect(extra!().bottom).toBeLessThanOrEqual(legal!().top);
+  });
+
   it('hiçbir genişlikte yazı izin üstüne binmez', async () => {
     const legal = '© 2026. Version 1.4. All of the words on this page are examples.';
     const children = <Button size="md">Language</Button>;

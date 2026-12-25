@@ -57,7 +57,7 @@ export const Overview: Story = {
   render: () => (
     <Stack gap="lg">
       {(['md', 'lg'] as const).map((size) => (
-        <Grid key={size} itemWidth="xs" maxColumns={size === 'md' ? 4 : 3} gap="sm">
+        <Grid key={size} itemWidth="xs" maxColumns={size === 'md' ? 6 : 5} gap="sm">
           <MemoryTile size={size} text="key" position="Card 1 of 4" status="hidden" onPress={() => {}} />
           <MemoryTile size={size} text="key" word="key" position="Card 2 of 4" status="flipped" onPress={() => {}} />
           <MemoryTile size={size} text="camera" word="camera" position="Card 3 of 4" status="matched" onPress={() => {}} />
