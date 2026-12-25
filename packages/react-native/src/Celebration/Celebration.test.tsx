@@ -79,7 +79,7 @@ describe('Celebration', () => {
     expect(stands('correct')).toBe(hasCharacter);
   });
 
-  it('damgadan sonra iz silinmez, pati çakmadan sonra sevinen kare kalır', async () => {
+  it('damgadan sonra iz silinmez, beşlikten sonra sevinen kare kalır', async () => {
     const task = (taskNumber: number) => <Celebration key={taskNumber} kind="task" taskNumber={taskNumber} title="Task done!" onAction={() => {}} />;
     const { queryByLabelText, getByText, update } = await render(task(1));
     const stands = (as: keyof typeof enMessages.CharacterStage) => queryByLabelText(enMessages.CharacterStage[as]) !== null;

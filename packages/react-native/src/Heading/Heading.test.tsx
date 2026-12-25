@@ -68,4 +68,17 @@ describe('Heading', () => {
     await fireEvent(getByText('passport'), 'layout', box(300));
     expect(size()).toBe(whole);
   });
+
+  it('pencere bir an sıfıra yakın ene inse de yazı küçük kalmaz', async () => {
+    const box = (width: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width, height: 40 } } });
+    const { getByText } = await render(<Heading level={1}>passport</Heading>);
+    const size = () => px(getByText('passport'));
+    const whole = size();
+    // Dar anın kutusu haber verilmez: eldeki ölçü bir önceki geniş kutununkidir.
+    await fireEvent(getByText('passport'), 'layout', box(300));
+    await fireEvent(getByText('passport'), 'textLayout', { nativeEvent: { lines: [...'passport'].map((text) => ({ text, width: 8 })) } });
+    expect(size()).toBeLessThan(whole);
+    await fireEvent(getByText('passport'), 'layout', box(150));
+    expect(size()).toBe(whole);
+  });
 });

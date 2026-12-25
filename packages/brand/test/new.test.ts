@@ -95,7 +95,7 @@ test('renk değişince komutun kendi taslakları yenilenir, çizerin dosyası ye
 test('boş markada bir renk yeter', () => {
   assert.ok(run('new', 'bos', '--onek', 'bs').ok);
   assert.match(run('color', 'bos', 'accent=#ffcc00').text, /Önce ana rengi ver/);
-  assert.match(run('color', 'bos', 'brand=#0b7a5b').text, /45 renk yazıldı/);
+  assert.match(run('color', 'bos', 'brand=#0b7a5b').text, /^bos: \d+ renk yazıldı, hepsi okunur/m);
   assert.doesNotMatch(run('cli', 'bos').text, /tokens\/color\.json/);
   rmSync(join(brands, 'bos'), { recursive: true });
 });

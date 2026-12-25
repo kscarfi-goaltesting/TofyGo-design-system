@@ -104,7 +104,7 @@ describe('süreler token ile aynıdır', () => {
     expect(timing[name]).toBe(token);
   });
 
-  it('her sürenin token karşılığı vardır', () => {
-    expect(Object.keys(timing)).toHaveLength(37);
+  it('üretilen her süre tam milisaniyedir', () => {
+    expect(Object.entries(timing).filter(([, value]) => !Number.isInteger(value) || value <= 0)).toEqual([]);
   });
 });

@@ -19,14 +19,17 @@ export function useWholeWords(children: ReactNode, given: TypeStyle, letter: num
   const text = parts.every((part) => typeof part === 'string' || typeof part === 'number') ? parts.join('') : null;
   const size = given.fontSize * textScale(given.fontSize, fontScale);
   const key = `${text}|${size}|${width}`;
-  /** `within`: kelime bölündüğünde yazının kutusu. */
+  /** `within`: kelime bölündüğünde yazının kutusu en çok bu kadardı. */
   const [fit, setFit] = useState({ key, scale: 1, within: 0 });
   const box = useRef(0);
   const small = fit.key === key && fit.scale < 1;
   const lines = {
     onTextLayout: ({ nativeEvent }: TextLayoutEvent) => {
       const broken = nativeEvent.lines.find((line, index, all) => index < all.length - 1 && !/[\s-]$/.test(line.text));
-      if (broken && text !== null) setFit({ key, scale: Math.max(LEAST, Math.min(1, smallestText / size), wordScale(text, broken.width, size, letter)), within: box.current });
+      if (!broken || text === null) return;
+      // Kutunun ölçüsü satırlardan sonra gelebilir, eldeki eski olabilir. Bölünen satır dolu demektir: kutu ondan en çok bir harf geniştir.
+      const within = Math.min(box.current || Infinity, broken.width + size);
+      setFit({ key, scale: Math.max(LEAST, Math.min(1, smallestText / size), wordScale(text, broken.width, size, letter)), within });
     },
     onLayout: ({ nativeEvent }: LayoutChangeEvent) => {
       box.current = nativeEvent.layout.width;
