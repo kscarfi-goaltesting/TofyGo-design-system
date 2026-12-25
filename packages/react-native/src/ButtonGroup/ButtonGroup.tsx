@@ -1,5 +1,5 @@
 import { Children, cloneElement, Fragment, isValidElement, useState, type ReactElement, type ReactNode } from 'react';
-import { StyleSheet, useWindowDimensions, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 import { ControlGroupContext, useGroupSize, useShape, type ButtonGroupProps as CoreButtonGroupProps, type ControlSize } from '@ds/core';
 import { Button } from '../Button/Button.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
@@ -8,7 +8,7 @@ import { useTokens } from '../AppProvider/context.ts';
 import { RowContext, useRowItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { JointContext } from '../internal/press.tsx';
-import { PROBE, useRoom } from '../internal/room.tsx';
+import { PROBE, useNaturalWidths, useRoom } from '../internal/room.tsx';
 
 export interface ButtonGroupProps extends CoreButtonGroupProps, NativeProps {}
 
@@ -61,8 +61,8 @@ export function ButtonGroup({ label, children, layout = 'joined', size: own, ori
   const size = useGroupSize(own);
   const rowItem = useRowItem();
   const { fontScale } = useWindowDimensions();
-  const { room, probe } = useRoom();
-  const [sizes, setSizes] = useState<Readonly<Record<string, { width: number; room: number }>>>({});
+  const { room, now, probe } = useRoom();
+  const widths = useNaturalWidths(now);
   /** Odaktaki butonun halkası komşusunun altında kalmaz. */
   const [focused, setFocused] = useState<string | null>(null);
 
@@ -77,13 +77,8 @@ export function ButtonGroup({ label, children, layout = 'joined', size: own, ori
   const whole = joined || fullWidth;
   // Ölçü yuvarlanmış olabilir. Eni elle verilen butonda bir piksellik pay olmazsa son harf alt satıra düşer.
   const slack = 1; // token-dışı: yuvarlama payı
-  /** Satır kadar geniş ölçülen butonun asıl eni bilinmez: yer genişleyince yeniden ölçülür. */
-  const isMeasured = ({ face }: { face: string }) => {
-    const held = sizes[face];
-    return held !== undefined && (held.room >= room || held.width < (held.room || room) - slack);
-  };
-  const known = room > 0 && parts.every(isMeasured);
-  const need = ({ face }: { face: string }) => (sizes[face]?.width ?? 0) + (fullWidth ? slack : 0);
+  const known = room > 0 && parts.every(({ face }) => widths.of(face) !== undefined);
+  const need = ({ face }: { face: string }) => (widths.of(face) ?? 0) + (fullWidth ? slack : 0);
   const free = room - (parts.length - 1) * gap;
   const fits = parts.reduce((sum, part) => sum + need(part), 0) <= free + (fullWidth ? 0 : slack);
   const column = orientation === 'vertical' || (whole && known && !fits);
@@ -110,7 +105,7 @@ export function ButtonGroup({ label, children, layout = 'joined', size: own, ori
             const { key, part, face, icon, side } = item;
             const grows = equal && !isFixed(item);
             const touch = Math.max(side, t.size.touch);
-            const measuredIn = isMeasured(item) ? sizes[face]!.room : room;
+            const width = widths.measure(face);
             return (
               <View
                 key={key}
@@ -130,16 +125,7 @@ export function ButtonGroup({ label, children, layout = 'joined', size: own, ori
                   </RowContext>
                 </JointContext>
                 {/* Buton yalnızca yazısı kadar dururken ölçülür. Ölçen kutu yazıyla birlikte yeniden doğar: en aynı kalsa bile ölçüsü gelir. */}
-                {whole && !column && !equal && (
-                  <View
-                    key={`${face}${measuredIn}`}
-                    onLayout={({ nativeEvent }: LayoutChangeEvent) => {
-                      const { width } = nativeEvent.layout;
-                      setSizes((held) => (held[face]?.width === width && held[face].room === measuredIn ? held : { ...held, [face]: { width, room: measuredIn } }));
-                    }}
-                    style={PROBE}
-                  />
-                )}
+                {whole && !column && !equal && <View key={width.key} onLayout={width.onLayout} style={PROBE} />}
               </View>
             );
           })}

@@ -113,5 +113,22 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 96 | Formlar, yapışkan alt çubuk | Klavyeyle gezerken alanın odak halkası çubuğun 20 px altına giriyordu | 390 × 664 px, Tab ve Shift + Tab | düzeltildi, `internal/pinned.test.tsx` |
 | 97 | Kapalı alan | Koyu temada boş alanın yer tutucusu dolu alanın yazısından parlaktı. Kapalı artırma butonunun zemini yalnızca iki yerde beliriyordu | `text-field--overview`, `number-input--overview` | düzeltildi, `internal/field-action.test.tsx` |
 | 98 | Tablodaki onay kutusu | Odak halkası yandaki ilk harfin üstünden geçiyordu | `table--overview`, klavyeyle | düzeltildi, halka yalnızca kutuyu sarar: `internal/choice.test.tsx` |
+| 99 | `CityWindow`, koyu tema | Dar pencerede akşam parmağı zeminle aynı renkteydi, dört parmaktan üçü görünüyordu | `city-window--narrow`, koyu | düzeltildi, günün dört saati kendi renk grubundan gelir: `day.*` |
+| 100 | Çizimli kartlar, koyu tema | Çizimin arkasındaki leke karttan ayrılmıyordu | `answer-option--overview`, koyu | düzeltildi, `surface.picture` |
+| 101 | `SafeAreaScreen`, native | Son öğe, alt çubuktan taşan karakterin başının altında kalıyordu | Soru ekranı, ipucu açıkken | düzeltildi, sondaki pay büyüdü |
+| 102 | Seçenek listeleri | Dar bir alandan açılan liste alan kadar daralıyor, adlar üç satıra iniyordu | `filter-bar--overview`, 390 px | düzeltildi, liste en az 240 px: `option-list.min-width` |
+| 103 | `Celebration` | Karakter damgadan sevince geçerken boy değiştiriyordu, damganın izi son karede siliniyordu | Kare kare çekim | düzeltildi, `packages/motion/test/stand.test.ts` |
+| 104 | Koyu ve canlı zeminler | Hata cümlesi ve durum işaretleri mor ve turuncu zeminde okunmuyordu | `surface--with-form` | düzeltildi, yazının rengine geçerler; on zeminde kontrast ölçülür |
+| 105 | Sakin zemin | İkincil buton zeminle aynı tondaydı, kayboluyordu | `surface--with-form` | düzeltildi, `fill.secondary.on-calm` |
+| 106 | Sayfa izi, koyu tema | Dev iz kartla aynı renkteydi, kart onun üstünde kenarsız görünüyordu | Ayarlar ekranı, koyu | düzeltildi, mürekkebin en koyu basamağı eklendi |
+| 107 | Yan yana kartlar, native | Kart yazısı kadar daralıyordu, web'deki eşi iki kat genişti | Sekiz kart 844 px'te | düzeltildi, `internal/basis.test.tsx` |
+| 108 | %200 yazı denetimi, native | Denetim kök yazı boyunu değiştiriyordu, native önizleme pikselle çiziyordu: hiçbir şey büyümeden "geçti" diyordu | İlk gerçek ölçüm: 821 örneğin 28'inde sorun | düzeltildi, önizleme telefonun yazı boyunu ve satır bilgisini verir. Uzun kelime artık yanına sığmayınca alta iner: `internal/word-width.test.tsx` |
+| 109 | `SoundSettings`, `SoundWelcome` | Ses kapalıyken "Dene" ilk basışta duyulmuyordu: dosya inerken ses kapanıyordu | Yavaş ağda ilk basış | düzeltildi, `packages/player/test/node/settings.test.ts` |
+| 110 | `RangeSlider`, native | Üst üste duran iki topuz sola çekilemiyordu | İkisi de 100'deyken sola çek | düzeltildi, `RangeSlider.test.tsx` |
+| 111 | `Slider`, `RangeSlider`, web | Fareyle basınca klavyenin odak halkası beliriyordu. Aralık şeridinin yuvarlak ucuna dolu renk sızıyordu | `range-slider--overview` | düzeltildi, `RangeSlider.test.tsx` |
+| 112 | `ThemeSwitch`, native | 320 px'te üç seçenek yarım piksel için iki satıra bölünüyordu | `theme-switch--default`, 320 px | düzeltildi, `SegmentedControl.test.tsx` |
+| 113 | `LanguageSwitch`, native | Arapça dil adı satırın öbür ucunda duruyordu | `language-switch--overview` | düzeltildi, bütün adlar aynı hizada başlar |
+| 114 | Kayan alanlar, native önizleme | Klavye odağında tarayıcının siyah halkası çıkıyordu | `scroll-area--rows`, Tab | düzeltildi, ortak halka: `internal/focus-ring.tsx` |
+| 115 | `JourneyMap`, yüksek karşıtlık | Gidilen yol ile kalan yol aynı görünüyordu | Zorunlu renk kipi | düzeltildi, iki ayrı sistem rengi |
 
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.

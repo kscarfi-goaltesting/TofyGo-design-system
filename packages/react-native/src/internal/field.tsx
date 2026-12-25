@@ -23,11 +23,11 @@ import { focusRing } from './focus-ring.tsx';
 type FieldText = Pick<FieldProps, 'label' | 'hideLabel' | 'description' | 'message' | 'status' | 'optional'>;
 
 /** Ekran okuyucunun alan için söyledikleri: ad, sonra açıklama ve sonuç. */
-export function useFieldLabel({ label, description, message, optional }: FieldText, extra?: string) {
+export function useFieldLabel({ label, description, message, optional, readOnly }: FieldText & Pick<FieldProps, 'readOnly'>, extra?: string) {
   const messages = useMessages(commonTexts);
   return {
     'aria-label': optional ? `${label}, ${messages.optional}` : label,
-    accessibilityHint: [description, message, extra].filter(Boolean).join(' ') || undefined,
+    accessibilityHint: [description, message, extra, readOnly && messages.readOnly].filter(Boolean).join(' ') || undefined,
   };
 }
 
@@ -221,7 +221,7 @@ export function FieldBox({ size = 'md', shape, status = 'default', disabled, rea
 const styles = StyleSheet.create({
   foot: { flexDirection: 'row', alignItems: 'flex-start' },
   message: { flexDirection: 'row' },
-  lead: { alignItems: 'center' },
+  lead: { flexDirection: 'row', justifyContent: 'center' },
   shrink: { flexShrink: 1 },
   aside: { marginStart: 'auto' },
   half: { maxWidth: '50%' },

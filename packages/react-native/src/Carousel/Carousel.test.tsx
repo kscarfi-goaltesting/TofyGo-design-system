@@ -1,5 +1,6 @@
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { FlatList, Text } from 'react-native';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
 import { Card } from '../Card/Card.tsx';
@@ -63,6 +64,19 @@ describe('Carousel', () => {
     await act(async () => jest.advanceTimersByTime(200));
     expect(onChange).toHaveBeenCalledWith(2);
     expect(getByRole('button', { name: 'Next' })).toBeDisabled();
+  });
+
+  it('klavye odağının halkası kartların üstünde durur', async () => {
+    const { getByTestId } = await render(<Carousel testID="cities" label="Cities" items={items} />);
+    const box = getByTestId('cities').children[0] as Parameters<typeof fireEvent>[0];
+    await fireEvent(box, 'layout', measure);
+    const list = box.children[0] as typeof box;
+    const { border, lineWidth, carousel } = getTokens();
+    await fireEvent(list, 'focus', { target: 'list', currentTarget: 'list' });
+    expect(box.children).toHaveLength(2);
+    expect(box.children.at(-1)).toHaveStyle({ borderColor: border.focus, borderWidth: lineWidth.focus, top: -carousel.bleed, bottom: 0, pointerEvents: 'none' });
+    await fireEvent(list, 'blur');
+    expect(box.children).toHaveLength(1);
   });
 
   it('yazısı kısa olan kart en uzununun boyuna uzar', async () => {

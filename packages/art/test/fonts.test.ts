@@ -2,12 +2,12 @@
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference -- `subset-font` kendi türleriyle gelmez
 /// <reference path="../../brand/build/subset-font.d.ts" />
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { globSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
-import { extendedCharacters, fallbackFamily } from '../../brand/build/fonts.ts';
-import { brandIds, readBrand } from '../../brand/build/read.ts';
+import { europeanCharacters, extendedCharacters, fallbackFamily, lackingCharacters, neededCharacters } from '../../brand/build/fonts.ts';
+import { brandIds, brandsDir, readBrand } from '../../brand/build/read.ts';
 import { readFont, type SfntFont } from '../../brand/build/sfnt.ts';
 import { outputOf } from '../../brand/build/write.ts';
 import { openBrowser } from '../../brand/build/canvas.ts';
@@ -15,9 +15,14 @@ import { openBrowser } from '../../brand/build/canvas.ts';
 // Alt küme aracı font aracının bağımlılığıdır, onun yerinden alınır.
 const subsetFont = createRequire(new URL('../../brand/build/fonts.ts', import.meta.url))('subset-font') as (typeof import('subset-font'))['default'];
 
-const letters = 'İıŞşĞğÇçÖöÜüâîûéñß“”’…–×';
-const keyboard = Array.from({ length: 95 }, (_, index) => String.fromCharCode(32 + index)).join('');
-const lacking = (font: SfntFont, text: string): string[] => [...text].filter((letter) => !font.codepoints.has(letter.codePointAt(0)!));
+test('hazır metinlerde geçen her harf, markanın fontundan istenenlerin içindedir', () => {
+  const texts = [...globSync('packages/core/src/messages/{en,tr}.ts', { cwd: new URL('../../../', import.meta.url).pathname }).map((file) => new URL(`../../../${file}`, import.meta.url).pathname), ...globSync(join(brandsDir, '*/messages/*.json'))];
+  assert.ok(texts.length > 2, 'metin dosyası bulunamadı');
+  for (const file of texts) {
+    const words = [...readFileSync(file, 'utf8').matchAll(/(['"`])((?:(?!\1)[^\\\n]|\\.)*)\1/g)].map((match) => match[2]!).join('');
+    assert.deepEqual([...new Set(words)].filter((letter) => !neededCharacters.includes(letter)), [], file);
+  }
+});
 
 const { browser, pages: [page] } = await openBrowser();
 after(() => browser.close());
@@ -30,18 +35,18 @@ for (const id of brandIds()) {
   const open = async (file: string): Promise<SfntFont> => readFont(await subsetFont(readFileSync(join(folder, file)), '', { targetFormat: 'sfnt', keepAllGlyphs: true }));
 
   test(`${id}: ilk inen dosyada Türkçe, İngilizce ve Batı Avrupa harfleri tam`, async () => {
-    for (const { file } of faces) assert.deepEqual(lacking(await open(`${file}.woff2`), letters + keyboard), [], file);
+    for (const { file } of faces) assert.deepEqual(lackingCharacters(await open(`${file}.woff2`), `${neededCharacters}éñß`), [], file);
   });
 
   test(`${id}: ek dosya öteki Latin harflerini taşır`, async () => {
-    for (const { file } of faces) assert.deepEqual(lacking(await open(`${file}-ext.woff2`), 'ąćęłńśźżčěřšůžőűățșāēīūģķļņ'), [], file);
+    for (const { file } of faces) assert.deepEqual(lackingCharacters(await open(`${file}-ext.woff2`), europeanCharacters), [], file);
   });
 
   test(`${id}: native dosya TrueType'tır ve bütün Latin harfleri içindedir`, () => {
     for (const { file } of faces) {
       const bytes = readFileSync(join(folder, 'native', `${file}.ttf`));
       assert.equal(bytes.readUInt32BE(0), 0x00010000, `${file} TrueType değil`);
-      assert.deepEqual(lacking(readFont(bytes), `${letters}ąćęłńśźżčěřšůžőűățș`), [], file);
+      assert.deepEqual(lackingCharacters(readFont(bytes), `${neededCharacters}éñß${europeanCharacters}`), [], file);
     }
   });
 
@@ -67,7 +72,7 @@ for (const id of brandIds()) {
     };
     faces.forEach(({ file, family }, index) => {
       const [base, extended] = [codes(web[index * 2]!), codes(web[index * 2 + 1]!)];
-      assert.ok([...letters].every((letter) => base.has(letter.codePointAt(0)!)), file);
+      assert.ok([...neededCharacters].every((letter) => base.has(letter.codePointAt(0)!)), file);
       assert.deepEqual([...extended].filter((code) => base.has(code)), [], file);
       assert.ok(extended.size > 60 && extended.size <= [...extendedCharacters].length, `${file}: ek dosyada ${extended.size} harf`);
       for (const name of [family, fallbackFamily(family)]) assert.ok(css.includes(`font-family: "${name}";`), name);

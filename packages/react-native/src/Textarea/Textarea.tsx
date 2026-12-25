@@ -38,7 +38,7 @@ export function Textarea({ value, defaultValue = '', onChange, onBlur, placehold
       <FieldBox size={size} status={field.status} disabled={disabled} readOnly={readOnly} multiline focused={input.focused} onPress={input.focus}>
         <TextInput
           {...input.props}
-          {...useFieldLabel(field, left)}
+          {...useFieldLabel({ ...field, readOnly }, left)}
           testID={testID}
           multiline
           value={text}

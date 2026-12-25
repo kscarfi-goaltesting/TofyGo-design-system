@@ -33,6 +33,8 @@ describe('CheckboxGroup', () => {
     await update(<CheckboxGroup label="Which days?" options={days} readOnly onChange={onChange} />);
     await user.press(getByRole('checkbox', { name: 'Monday' }));
     expect(onChange).not.toHaveBeenCalled();
+    // Kapalı değildir, değiştirilemez: ekran okuyucu bunu söyler.
+    expect(getByRole('checkbox', { name: 'Monday' }).props.accessibilityHint).toBe('Read-only.');
   });
 
   it('doğru rengi yalnızca seçilendedir; "not-yet" kutuları değil grubu işaretler', async () => {
@@ -62,7 +64,7 @@ describe('CheckboxGroup', () => {
     for (const [room, direction] of [[500, 'row'], [300, undefined]] as const) {
       const { container, getByTestId, unmount } = await render(<CheckboxGroup testID="row" label="Pick" orientation="horizontal" options={three} />);
       const resize = (host: Host, width: number) => fireEvent(host, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 48 } } });
-      for (const cell of [...getByTestId('row').children] as Host[]) await resize(cell, 120);
+      for (const cell of [...getByTestId('row').children] as Host[]) await resize(cell.children.at(-1) as Host, 120);
       await giveRoom(container, room);
       expect(StyleSheet.flatten(getByTestId('row').props.style).flexDirection).toBe(direction);
       await unmount();

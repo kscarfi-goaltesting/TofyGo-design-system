@@ -22,7 +22,7 @@ export function QuestionHeader({ children, audio, onListen, playing, position, t
   const token = t.questionHeader;
   // Uzaktan bakılan geniş ekranda soru da büyür.
   const given = token.type[useAtLeast('md') ? 'wide' : 'narrow'];
-  const { type, onTextLayout } = useWholeWords(children, given, letterWidth);
+  const { type, lines } = useWholeWords(children, given, letterWidth);
   const listens = audio !== undefined || onListen !== undefined;
   // Kalan yer sınırdan ya da en uzun kelimeden darsa soru dinle butonunun altına iner. Eni içindekinden gelen dizide sınır
   // yazılmaz: dizi ona kadar daralırdı.
@@ -43,7 +43,7 @@ export function QuestionHeader({ children, audio, onListen, playing, position, t
         aria-label={position ? `${position}. ${children}` : undefined}
         textBreakStrategy="balanced"
         lineBreakStrategyIOS="push-out"
-        onTextLayout={onTextLayout}
+        {...lines}
         // Geniş ekranda soru tek uzun satıra yayılmaz, gözün bir kerede alacağı ende kalır. Dar kapta sınırı kaptır.
         style={[type, styles.text, wraps && [styles.rest, { width: least }], { color: ink, maxWidth: wraps && !roomy ? '100%' : t.size.content.narrow }, fresh && arriving]}
       >

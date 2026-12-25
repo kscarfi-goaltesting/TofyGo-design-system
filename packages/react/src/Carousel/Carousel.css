@@ -8,6 +8,7 @@
 
 .ds-carousel__track {
   position: relative;
+  isolation: isolate;
   display: flex;
   gap: var(--ds-carousel-gap);
   margin: calc(-1 * var(--ds-carousel-bleed));
@@ -26,8 +27,10 @@
   outline-offset: calc(-1 * var(--ds-line-width-focus));
 }
 
-/* Kısa yazılı kart da en uzununun boyundadır: sıranın altı düz durur. */
+/* Kısa yazılı kart da en uzununun boyundadır: sıranın altı düz durur. Kart halkanın altında kalır, ucu görünen komşu onu örtmez. */
 .ds-carousel__slide {
+  position: relative;
+  z-index: -1;
   display: grid;
   flex: none;
   grid-template-columns: minmax(0, 1fr);

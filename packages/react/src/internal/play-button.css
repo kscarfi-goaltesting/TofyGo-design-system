@@ -42,10 +42,11 @@
   flex: none;
   place-content: center;
   justify-items: center;
-  inline-size: var(--ds-player-jump-size);
-  block-size: var(--ds-player-jump-size);
+  min-inline-size: var(--ds-player-jump-size);
+  min-block-size: var(--ds-player-jump-size);
   margin: 0;
-  padding: 0;
+  /* Büyük yazıda ikonla sayı butonu büyütür, kenarına dayanmaz. */
+  padding: var(--ds-player-jump-padding);
   border: 0 solid transparent;
   border-radius: var(--_radius);
   background-color: var(--_fill);

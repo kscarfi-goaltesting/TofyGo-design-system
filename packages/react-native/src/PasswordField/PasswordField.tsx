@@ -38,7 +38,7 @@ export function PasswordField({ value, defaultValue = '', onChange, onBlur, onSu
         <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
           <TextInput
             {...input.props}
-            {...useFieldLabel(field, rules?.map((rule) => `${rule.label}, ${rule.met ? messages.ruleMet : messages.ruleNotMet}.`).join(' '))}
+            {...useFieldLabel({ ...field, readOnly }, rules?.map((rule) => `${rule.label}, ${rule.met ? messages.ruleMet : messages.ruleNotMet}.`).join(' '))}
             testID={testID}
             secureTextEntry={!shown}
             // Şifre yöneticisi eski şifreyi doldurur ya da yenisini önerir. Yapıştırma engellenmez.

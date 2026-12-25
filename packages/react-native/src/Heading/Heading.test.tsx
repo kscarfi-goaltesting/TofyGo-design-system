@@ -51,4 +51,21 @@ describe('Heading', () => {
     await fireEvent(getByText('My passport'), 'textLayout', lines(['My ', 60], ['passpor', 272], ['t', 20]));
     expect(px(getByText('My passport'))).toBeLessThan(whole);
   });
+
+  it('kelime sığmadığı için küçülen başlık, kutusu genişleyince kendi boyuna döner', async () => {
+    const box = (width: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width, height: 40 } } });
+    const broken = { nativeEvent: { lines: [{ text: 'passpor', width: 140 }, { text: 't', width: 12 }] } };
+    const { getByText } = await render(<Heading level={1}>passport</Heading>);
+    const size = () => px(getByText('passport'));
+    const whole = size();
+    await fireEvent(getByText('passport'), 'layout', box(150));
+    await fireEvent(getByText('passport'), 'textLayout', broken);
+    const small = size();
+    expect(small).toBeLessThan(whole);
+    // Aynı kutuda, küçülen yazının kendi ölçüsü onu geri büyütmez.
+    await fireEvent(getByText('passport'), 'layout', box(150));
+    expect(size()).toBe(small);
+    await fireEvent(getByText('passport'), 'layout', box(300));
+    expect(size()).toBe(whole);
+  });
 });

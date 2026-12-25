@@ -37,7 +37,10 @@ export interface PressBoxProps extends Omit<AccessibilityProps, 'role' | 'aria-d
   style?: StyleProp<ViewStyle>;
   testID?: string | undefined;
   focusable?: boolean | undefined;
-  onFocus?: (() => void) | undefined;
+  /** Klavye odağı geldi ya da gitti. */
+  onFocusChange?: ((focused: boolean) => void) | undefined;
+  /** `false`: halkayı kutu değil, onu ve altındaki cümleyi birlikte saran çevre çizer. */
+  ring?: boolean | undefined;
   ref?: Ref<HostInstance> | undefined;
 }
 
@@ -66,7 +69,7 @@ export const touchSlop = (touch: number, size: number | undefined): number => (s
  * Basılan her öğenin ortak kutusu: 2 px iner, bir ton koyulaşır, bırakınca döner. Hareket arayüz iş parçacığında oynar.
  * Öğe bir Popover ya da menünün içindeyse onun tetikleyicisi olur.
  */
-export function PressBox({ children, onPress, onLongPress, inactive = false, moment: name = 'tap', pressedFill, radius, line = 0, within = 0, touch, still, role = 'button', style, focusable = true, onFocus, ref, ...rest }: PressBoxProps) {
+export function PressBox({ children, onPress, onLongPress, inactive = false, moment: name = 'tap', pressedFill, radius, line = 0, within = 0, touch, still, role = 'button', style, focusable = true, onFocusChange, ring = true, ref, ...rest }: PressBoxProps) {
   const t = useTokens();
   const moment = useMoment();
   const trigger = useTrigger();
@@ -76,6 +79,10 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, mom
   const [pressed, setPressed] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const focus = (next: boolean) => {
+    setFocused(next);
+    onFocusChange?.(next);
+  };
   const [presses, setPresses] = useState(0);
   const down = pressed && !inactive;
   // Bitişik grupta dokunma alanı komşuya taşmaz.
@@ -113,16 +120,13 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, mom
       onPressOut={() => setPressed(false)}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}
-      onFocus={(event) => {
-        setFocused(isKeyboardFocus(event));
-        onFocus?.();
-      }}
-      onBlur={() => setFocused(false)}
+      onFocus={(event) => focus(isKeyboardFocus(event))}
+      onBlur={() => focus(false)}
       style={[
         cornersOf(radius, joint),
         style,
         !still && { transform: [{ translateY: down ? t.offset.press : 0 }], ...transition(down ? t.motion.pressIn : t.motion.pressOut, 'transform') },
-        focused && focusRing(t),
+        focused && ring && focusRing(t),
       ]}
     >
       <Animated.View

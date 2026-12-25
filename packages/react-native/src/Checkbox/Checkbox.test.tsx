@@ -1,5 +1,5 @@
 import { AccessibilityInfo, StyleSheet } from 'react-native';
-import { userEvent } from '@testing-library/react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
 import { checkboxSizes } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
@@ -14,6 +14,21 @@ describe('Checkbox', () => {
     const box = getByRole('checkbox', { name: 'I agree to the terms' });
     expect(box).not.toBeChecked();
     expect(box.props.accessibilityHint).toBe('Two short pages. Tick this box to go on.');
+  });
+
+  it('klavye odağının halkası cümleyi de sarar, cümle yoksa yalnızca satırı', async () => {
+    const { focus } = getTokens({ theme: 'light' }).lineWidth;
+    const { container, getByRole, update } = await render(<Checkbox testID="row" label="I agree" />);
+    const rings = () => container.queryAll((node) => styleOf(node).outlineWidth === focus);
+    await fireEvent(getByRole('checkbox'), 'focus');
+    expect(rings()).toEqual([getByRole('checkbox')]);
+    // Cümle odaktayken gelir: halka yer değiştirir, kaybolmaz.
+    await update(<Checkbox testID="row" label="I agree" status="not-yet" message="Tick this box to go on." />);
+    expect(rings()).toHaveLength(1);
+    expect(rings()[0]).not.toBe(getByRole('checkbox'));
+    expect(styleOf(rings()[0]!)).toMatchObject({ position: 'absolute', pointerEvents: 'none' });
+    await fireEvent(getByRole('checkbox'), 'blur');
+    expect(rings()).toEqual([]);
   });
 
   it('dokunuş işaretler, ikinci dokunuş geri alır', async () => {
@@ -60,7 +75,7 @@ describe('Checkbox', () => {
   });
 
   it('sonradan gelen sonuç söylenir, ilk çizimdeki söylenmez', async () => {
-    const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions');
+    const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockClear();
     const { update } = await render(<Checkbox label="I agree to the terms" message="Two short pages." />);
     expect(say).not.toHaveBeenCalled();
     await update(<Checkbox label="I agree to the terms" status="not-yet" message="Tick this box to go on." />);

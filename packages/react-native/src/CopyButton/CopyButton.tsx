@@ -88,14 +88,14 @@ export function CopyButton({ value, label, iconOnly, variant = iconOnly ? 'quiet
               <>
                 <Animated.View style={[styles.content, styles.within, { gap }, swapped(t, !copied)]}>
                   <Icon icon={CopyIcon} tone="inherit" />
-                  <Text style={[words.type, styles.label, { color: ink }]} onTextLayout={words.onTextLayout}>
+                  <Text style={[words.type, styles.label, { color: ink }]} {...words.lines}>
                     {label}
                   </Text>
                 </Animated.View>
                 {/* İkinci sözün yeri baştan ayrılır: söz değişince komşular kaymaz. */}
                 <View style={[styles.content, styles.within, styles.reserve, { gap }]} aria-hidden>
                   <View style={{ width: t.size.icon.sm }} />
-                  <Text style={[done.type, styles.label]} onTextLayout={done.onTextLayout}>
+                  <Text style={[done.type, styles.label]} {...done.lines}>
                     {texts.copied}
                   </Text>
                 </View>

@@ -21,6 +21,11 @@ describe('TextField', () => {
     expect(getByLabelText('Email').props.accessibilityHint).toBe('One report a week. Add the part after the @ sign.');
   });
 
+  it('salt okunur alan bunu ekran okuyucuya söyler', async () => {
+    const { getByLabelText } = await render(<TextField label="School code" defaultValue="4A-RIVER" readOnly />);
+    expect(getByLabelText('School code').props.accessibilityHint).toBe('Read-only.');
+  });
+
   it('yazılanı bildirir ve kalan harfi söyler', async () => {
     const onChange = jest.fn();
     const { getByLabelText, getByText } = await render(<TextField label="Class" maxLength={12} onChange={onChange} />);

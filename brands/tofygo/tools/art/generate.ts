@@ -78,7 +78,9 @@ for (const drawing of drawings) {
 
   if (drawing.nativeSize !== undefined) {
     const box = nativeBoxFor(ratio, drawing.nativeSize);
-    add(`${path}.webp`, await toFlatWebp(page, svgUri(reference), box.width, box.height), source, `drawn at ${box.width} × ${box.height}, 256 colours, lossless WebP`);
+    // Sahnenin zemini kenara kadar doludur. Kutunun oranı binde bir şaşar; çizim ona gerilmezse kenarda saydam bir çizgi kalır.
+    const drawn = family === 'scene' ? reference.replace('<svg ', '<svg preserveAspectRatio="none" ') : reference;
+    add(`${path}.webp`, await toFlatWebp(page, svgUri(drawn), box.width, box.height), source, `drawn at ${box.width} × ${box.height}, 256 colours, lossless WebP`);
   }
 }
 

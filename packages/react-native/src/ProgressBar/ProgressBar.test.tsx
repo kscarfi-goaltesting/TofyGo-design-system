@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import { resetWarnings } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { ProgressBar } from './ProgressBar.tsx';
@@ -33,6 +34,19 @@ describe('ProgressBar', () => {
     await render(<ProgressBar label="Class list" value={6} max={10} status="danger" />, { audience: 'adult' });
     expect(warn.mock.calls).toEqual([[expect.stringContaining('message')]]);
     warn.mockRestore();
+  });
+
+  it('adın en uzun kelimesi sayının yanına sığmıyorsa sayı alta iner', async () => {
+    const roomFor = async (label: string) => {
+      const { getByText } = await render(<ProgressBar label={label} value={6} max={10} />);
+      expect(getByText(label).parent).toHaveStyle({ flexDirection: 'row', flexWrap: 'wrap' });
+      return Number(StyleSheet.flatten(getByText(label).props.style).flexBasis);
+    };
+    const drawing = await roomFor('drawing');
+    expect(drawing).toBeGreaterThan(0);
+    // Yer ayıran yalnızca en uzun kelimedir: cümle uzayınca sayı alta inmez.
+    expect(await roomFor('Saving your drawing')).toBe(drawing);
+    expect(await roomFor('Pasaportundaki')).toBeGreaterThan(drawing);
   });
 
   it('cümle iki satıra inince ikon ilk satırın yanında kalır', async () => {

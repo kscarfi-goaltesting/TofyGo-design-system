@@ -72,7 +72,7 @@
     },
     "dot": {
       "$type": "dimension",
-      "$description": "Seçili yuvarlağın içindeki nokta",
+      "$description": "Seçili yuvarlağın içindeki nokta. Çevresinde her boyda 8 px halka kalır",
       "sm": {
         "$value": {
           "value": 8,
@@ -87,7 +87,7 @@
       },
       "lg": {
         "$value": {
-          "value": 12,
+          "value": 16,
           "unit": "px"
         }
       }

@@ -1,6 +1,6 @@
 /** Kitteki SVG'yi marka klasörüne girecek biçime getirir: gereksiz bilgi atılır, uzun yollar sadeleştirilir. */
 import { optimize } from 'svgo';
-import { brand, type Drawing } from './kit.ts';
+import { brand, type Crop, type Drawing } from './kit.ts';
 import { parsePath, simplifyPath, type Subpath } from './simplify.ts';
 
 /** Bundan kısa yollar oldukları gibi kalır. */
@@ -14,6 +14,14 @@ export interface PreparedSvg {
   readonly segmentsAfter: number;
 }
 
+/** Çizimden görünecek kutu; kırpılmıyorsa yoktur. */
+function cropOf(source: string, { crop, trim }: Drawing): Crop | undefined {
+  if (trim === undefined) return crop;
+  const [x, y, width, height] = viewBoxOf(source) as [number, number, number, number];
+  const aside = (trim * width) / height;
+  return { x: x + aside, y: y + trim, width: width - 2 * aside, height: height - 2 * trim };
+}
+
 export function prepareSvg(source: string, drawing: Drawing): PreparedSvg {
   let svg = source
     .replace(/<\?xml[^>]*\?>\s*/, '')
@@ -21,6 +29,7 @@ export function prepareSvg(source: string, drawing: Drawing): PreparedSvg {
     .trim();
   if (drawing.part === 'icon') svg = iconOnly(svg);
   const box = viewBoxOf(svg);
+  const crop = cropOf(svg, drawing);
   const attributes = svg.slice(0, svg.indexOf('>') + 1);
   svg = svg.replace(attributes, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}">`);
   svg = prefixIds(svg, drawing);
@@ -31,7 +40,6 @@ export function prepareSvg(source: string, drawing: Drawing): PreparedSvg {
     const { tolerance, grid } = drawing.simplify;
     // Kök ölçekteki çizimde ızgara, görünen kutuyla birlikte büyür; iç içe çizimde yol kendi ölçeğini taşır.
     const nested = drawing.family === 'stamp' || drawing.family === 'printed-stamp';
-    const { crop } = drawing;
     svg = svg.replace(/<path([^>]*?) d="([^"]+)"([^>]*?)\/>/g, (whole, left: string, d: string, right: string) => {
       // Yaylı ya da göreli yol elle yazılmıştır (logonun harfleri); ona dokunulmaz.
       if (d.length < longPath || parsePath(d) === null) return whole;
@@ -67,7 +75,7 @@ export function prepareSvg(source: string, drawing: Drawing): PreparedSvg {
 export function referenceSvg(source: string, drawing: Drawing): string {
   const svg = source.replace(/<\?xml[^>]*\?>\s*/, '').trim();
   if (drawing.part === 'icon') return iconOnly(svg).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
-  const { crop } = drawing;
+  const crop = cropOf(svg, drawing);
   if (crop === undefined) return svg;
   return svg.replace(/viewBox="[^"]*"/, `viewBox="${crop.x} ${crop.y} ${crop.width} ${crop.height}"`);
 }

@@ -10,6 +10,7 @@ import { IconButton } from '../IconButton/IconButton.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { announce, moveFocus } from '../internal/announce.ts';
+import { TodayMark, useDayLook, type DayLook } from '../internal/calendar-day.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell } from '../internal/field.tsx';
 import { useFormProps } from '../internal/form-props.ts';
@@ -22,8 +23,6 @@ import { PanelFoot } from '../internal/panel-foot.tsx';
 import { PressBox, pressedState } from '../internal/press.tsx';
 import { useMergedRef } from '../internal/refs.ts';
 import { fromTokens } from '../internal/styles.ts';
-import { textScale } from '../internal/text-scale.ts';
-import { fitType } from '../internal/whole-words.ts';
 
 export interface DateRangePickerProps extends CoreDateRangePickerProps, NativeProps {}
 
@@ -165,7 +164,6 @@ function Months({ count, look, onLook, range, onDay, min, max, isUnavailable }: 
   const { calendar: token } = t;
   const messages = useMessages(CalendarTexts);
   const { locale } = useLocale();
-  const { fontScale } = useWindowDimensions();
   // Ölçülene kadar kap geniş sayılır.
   const [box, setBox] = useState(Infinity);
   const width = Math.min(7 * token.day.md, (box - (count - 1) * t.dateRangePicker.gap) / count);
@@ -174,9 +172,7 @@ function Months({ count, look, onLook, range, onDay, min, max, isUnavailable }: 
   const narrow = width < t.dateRangePicker.narrow;
   const columns = narrow ? Math.max(1, Math.floor((width + token.gap) / (token.day.md + token.gap))) : 7;
   const gap = narrow ? token.gap : 0;
-  const cell = (width + (narrow ? 0 : short) - gap * (columns - 1)) / columns;
-  // Gün adı kısaltılmaz: büyük yazıda en geniş ad kutusuna sığana kadar yedisi birlikte küçülür.
-  const name = fitType(token.weekday, fontScale, cell / (token.weekdayWidth * token.weekday.fontSize * textScale(token.weekday.fontSize, fontScale)));
+  const dayLook = useDayLook('md', (width + (narrow ? 0 : short) - gap * (columns - 1)) / columns, narrow);
   const weekdays = weekdayNames(locale, 'short');
   const step = (by: -1 | 1) => onLook({ ...look, month: addMonths(look.month, by), way: by < 0 ? 'before' : 'after', asks: false });
   return (
@@ -206,7 +202,7 @@ function Months({ count, look, onLook, range, onDay, min, max, isUnavailable }: 
                   // Her günün adında haftanın günü de okunur.
                   <View style={styles.row} aria-hidden>
                     {weekdays.map((each) => (
-                      <Text key={each} numberOfLines={1} style={[name, styles.cell, styles.center, { paddingBottom: token.gap, color: token.text.soft }]}>
+                      <Text key={each} numberOfLines={1} style={[dayLook.name, styles.cell, styles.center, { paddingBottom: token.gap, color: token.text.soft }]}>
                         {each}
                       </Text>
                     ))}
@@ -228,7 +224,7 @@ function Months({ count, look, onLook, range, onDay, min, max, isUnavailable }: 
                           inRange={isDayInRange(day, min, max)}
                           unavailable={isUnavailable?.(day) ?? false}
                           weekday={narrow ? weekdays[weekdayIndex(day)] : undefined}
-                          name={name}
+                          look={dayLook}
                           onPress={() => onDay(day)}
                         />
                       ),
@@ -254,12 +250,12 @@ interface DayProps {
   unavailable: boolean;
   /** Dar biçimde sayının altındaki ad. */
   weekday: string | undefined;
-  name: ReturnType<typeof fitType>;
+  look: DayLook;
   onPress: () => void;
 }
 
 /** Bir gün: uçta dolu yastık, arada kesintisiz şerit. Şerit uç günün ortasından başlar ve onun altına girer. */
-function Day({ day, range, opens, closes, inRange, unavailable, weekday, name, onPress }: DayProps) {
+function Day({ day, range, opens, closes, inRange, unavailable, weekday, look, onPress }: DayProps) {
   const t = useTokens();
   const { calendar: token } = t;
   const common = useMessages(commonTexts);
@@ -272,10 +268,10 @@ function Day({ day, range, opens, closes, inRange, unavailable, weekday, name, o
   const closed = !inRange || unavailable;
   // Seçilemeyen gün aralığın içindeyse silinmiş görünmez, yalnızca soluktur. Şeridin üstünde de okunur.
   const ink = isEnd ? token.text.selected : !closed ? token.text.default : place ? token.text.soft : token.text.disabled;
-  const type = isEnd ? token.strong.md : token.type.md;
+  const type = isEnd ? look.strong : look.type;
   const radius = token.radius.md;
   const { inset } = token;
-  const below = { ...name, lineHeight: name.fontSize };
+  const below = { ...look.name, lineHeight: look.name.fontSize };
   const struck = closed && place === null;
   const band: ViewStyle = {
     top: inset,
@@ -301,14 +297,10 @@ function Day({ day, range, opens, closes, inRange, unavailable, weekday, name, o
         {...pressedState(place !== null && !unavailable)}
         {...(unavailable && { accessibilityState: { disabled: true } })}
         // Yastık kutunun biraz içinde durur: komşu iki gün birbirine değmez.
-        style={[styles.face, { minHeight: token.day.md, borderWidth: inset, borderColor: 'transparent' }]}
+        style={[styles.face, { minHeight: look.height, paddingVertical: look.padding, borderWidth: inset, borderColor: 'transparent' }]}
       >
         {isEnd && <View style={[styles.ground, { borderRadius: radius, backgroundColor: token.selected }]} />}
-        {isToday && (
-          <View style={[styles.ground, { borderWidth: t.lineWidth.control, borderRadius: radius, borderColor: isEnd ? 'transparent' : token.today }]}>
-            <View style={[styles.dot, { width: token.dot, height: token.dot, borderRadius: t.radius.full, backgroundColor: isEnd ? token.text.selected : token.today }, weekday ? { top: token.gap, right: token.dotGap } : { bottom: token.dotGap, alignSelf: 'center' }]} />
-          </View>
-        )}
+        {isToday && <TodayMark look={look} named={weekday !== undefined} selected={isEnd} />}
         <Text style={[type, struck && styles.struck, { color: ink }]}>{Number(day.slice(8))}</Text>
         {weekday && <LineBox type={below} />}
       </PressBox>
@@ -335,6 +327,5 @@ const styles = StyleSheet.create({
   face: { alignItems: 'center', justifyContent: 'center' },
   ground: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
   band: { position: 'absolute', pointerEvents: 'none' },
-  dot: { position: 'absolute' },
   struck: { textDecorationLine: 'line-through' },
 });

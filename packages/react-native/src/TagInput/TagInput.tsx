@@ -42,7 +42,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   const wrong = useWrongStatus();
   const refused = news?.type === 'duplicate' && text === '' ? messages.duplicate(news.tags) : isFull && text !== '' ? messages.full(max!) : undefined;
   const shell = { ...field, description: field.description ?? (readOnly ? undefined : messages.hint), message: refused ?? field.message, status: refused ? wrong : field.status };
-  const fieldLabel = useFieldLabel(shell);
+  const fieldLabel = useFieldLabel({ ...shell, readOnly });
 
   // Etiket virgülle, Enter ile ya da yapıştırınca da eklenir: ses ve duyuru yola değil sonuca bağlıdır.
   const happened = useEffectEvent(() => {

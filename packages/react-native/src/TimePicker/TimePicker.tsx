@@ -52,7 +52,7 @@ export function TimePicker({ value, defaultValue, onChange, min, max, step = 30,
           <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
             <TextInput
               {...input.props}
-              {...useFieldLabel(field)}
+              {...useFieldLabel({ ...field, readOnly })}
               testID={testID}
               // Rakam klavyesinde ayraç yoktur; "1830" da okunur.
               inputMode="numeric"

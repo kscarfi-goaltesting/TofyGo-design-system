@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { clampNumber, formatNumber, ProgressBarTexts, ratioOf, useLocale, useMessages, warnOnce, type ProgressBarProps as CoreProgressBarProps } from '@ds/core';
+import { clampNumber, formatNumber, letterWidth, longestWord, ProgressBarTexts, ratioOf, useLocale, useMessages, warnOnce, type ProgressBarProps as CoreProgressBarProps } from '@ds/core';
 import { CheckCircleIcon } from '@ds/icons';
 import { useApp, useTokens } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
@@ -12,6 +12,7 @@ import { Mark } from '../internal/Mark.tsx';
 import { animate, transition, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { fromTokens } from '../internal/styles.ts';
+import { useTextScale } from '../internal/text-scale.ts';
 
 export interface ProgressBarProps extends CoreProgressBarProps, NativeProps {}
 
@@ -40,6 +41,9 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
   if (audience === 'child' && valueLabel?.includes('%')) warnOnce('progress-bar:percent', `Çocuk ekranında yüzde yazılmaz: "${valueLabel}". "6 / 10" gibi sayılabilen bir şey yaz.`);
   const { height, radius, empty, full } = t.progress;
   const sizes = t.progressBar;
+  // Ad en uzun kelimesi kadar yer ister, yanına sığmayan sayı alta iner. `minWidth` olsaydı kaptan uzun bir kelime satırı taşırırdı.
+  const word = longestWord(label) * letterWidth * sizes.label.fontSize * useTextScale(sizes.label.fontSize);
+  const gaps = { rowGap: sizes.gap, columnGap: sizes.space };
 
   const waits = number === null && !stopped;
 
@@ -57,7 +61,7 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
     </View>
   );
   const count = (
-    <View style={[styles.value, hideLabel && styles.under, { gap: t.space.xs }]}>
+    <View style={[styles.value, { gap: t.space.xs }]}>
       <Mark icon={CheckCircleIcon} visible={max > 0 && number === max} tone="correct" />
       <Text style={[sizes.value, styles.number, { color: t.text.soft }]}>{text}</Text>
     </View>
@@ -74,7 +78,7 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
       {...(number !== null && { 'aria-valuenow': number })}
       accessibilityHint={message}
       aria-valuetext={number === null ? messages.unknown : (valueLabel ?? messages.value(...written))}
-      style={[hideLabel && styles.row, { gap: hideLabel ? sizes.space : sizes.gap }, rowItem, style]}
+      style={[hideLabel && styles.row, gaps, rowItem, style]}
     >
       {hideLabel ? (
         <>
@@ -83,8 +87,8 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
         </>
       ) : (
         <>
-          <View style={[styles.text, { gap: sizes.space }]}>
-            <Text style={[sizes.label, styles.label, { color: t.text.default }]}>{label}</Text>
+          <View style={[styles.text, gaps]}>
+            <Text style={[sizes.label, styles.name, { flexBasis: word, color: t.text.default }]}>{label}</Text>
             {count}
           </View>
           {track}
@@ -102,10 +106,10 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
-  text: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
+  text: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end' },
+  name: { flexGrow: 1, flexShrink: 1 },
   label: { flexShrink: 1 },
-  value: { flexDirection: 'row', alignItems: 'center', maxWidth: '60%' },
-  under: { maxWidth: '100%', marginStart: 'auto' },
+  value: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%', marginStart: 'auto' },
   number: { flexShrink: 1, fontVariant: ['tabular-nums'] },
   // İkon ilk satırın hizasında durur: gerilirse iki satırlık cümlenin ortasına iner.
   message: { flexDirection: 'row', alignItems: 'flex-start' },

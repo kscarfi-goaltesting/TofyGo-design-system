@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { pixelOf } from '../../test/pixel.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
+import { Card } from '../Card/Card.tsx';
 import { Carousel } from './Carousel.tsx';
 
 const cities = ['Istanbul', 'London', 'Tokyo', 'Cairo', 'New York'];
@@ -28,6 +30,20 @@ describe('Carousel', () => {
     await userEvent.click(next, { force: true });
     expect(onChange).toHaveBeenCalledOnce();
     await expectNoAxeProblems(container);
+  });
+
+  it('ucu görünen komşu kart, odak halkasını örtmez', async () => {
+    const cards = items.map((item) => ({ ...item, content: <Card>{item.content}</Card> }));
+    const { container } = await render(
+      <div style={{ padding: 24 }}>
+        <Carousel label="Cities" items={cards} />
+      </div>,
+    );
+    await userEvent.tab();
+    const track = trackOf(container);
+    expect(document.activeElement).toBe(track);
+    const { outlineColor } = getComputedStyle(track);
+    for (const x of [(width: number) => width - 2, () => 1]) expect(await pixelOf(track, (width, height) => [x(width), height / 2])).toBe(outlineColor);
   });
 
   it('kaydırma yeni durmuşken basılınca nokta yol boyunca yeni kartta kalır', async () => {

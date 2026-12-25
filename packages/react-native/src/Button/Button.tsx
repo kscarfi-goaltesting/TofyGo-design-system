@@ -40,7 +40,7 @@ export function Button({ children, onPress, variant = 'primary', size: own, shap
   const { radius, room } = usePill(shape, height, t.button.radius[key]);
   const padding = t.button.padding[key] + room - line;
   // Yan yana sıkışan butonda kelime ortadan bölünmez, yazı küçülür.
-  const { type, onTextLayout } = useWholeWords(children, t.button.type[key], letterWidth);
+  const { type, lines } = useWholeWords(children, t.button.type[key], letterWidth);
   const label = [type, styles.label, { color: colors.text }];
   return (
     <PressBox
@@ -82,7 +82,7 @@ export function Button({ children, onPress, variant = 'primary', size: own, shap
             <Animated.View style={[styles.content, styles.within, { gap: t.button.gap, minHeight: loadingLabel ? tall : 0 }, swapped(t, !busy)]} aria-hidden={busy && !!loadingLabel}>
               {iconPosition === 'start' && glyph}
               {/* Yanında ikon varken bölünen yazı ortaya toplanmaz, ikonun yanından başlar. */}
-              <Text style={[label, !icon && styles.alone]} onTextLayout={onTextLayout}>
+              <Text style={[label, !icon && styles.alone]} {...lines}>
                 {children}
               </Text>
               {iconPosition === 'end' && glyph}

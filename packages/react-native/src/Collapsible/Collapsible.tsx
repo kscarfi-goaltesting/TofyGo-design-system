@@ -16,7 +16,7 @@ export function Collapsible({ label, openLabel = label, children, open, defaultO
   const rowItem = useRowItem();
   const token = t.collapsible;
   const words = isOpen ? openLabel : label;
-  const { type, onTextLayout } = useWholeWords(words, token.type, letterWidth);
+  const { type, lines } = useWholeWords(words, token.type, letterWidth);
   return (
     <View ref={ref} testID={testID} style={[rowItem, style]}>
       {/* Yazı kabın öbür içeriğiyle hizalıdır; basılı zemin iki yana taşar. */}
@@ -29,7 +29,7 @@ export function Collapsible({ label, openLabel = label, children, open, defaultO
         style={[styles.trigger, { gap: token.gap, minHeight: token.height, marginHorizontal: -token.bleed, paddingHorizontal: token.bleed }]}
       >
         <InkContext value={token.text}>
-          <Text onTextLayout={onTextLayout} style={[type, styles.label, { color: token.text }]}>
+          <Text {...lines} style={[type, styles.label, { color: token.text }]}>
             {words}
           </Text>
           <SectionArrow isOpen={isOpen} />

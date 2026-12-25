@@ -60,6 +60,8 @@ interface Named<F extends string> {
 export interface Drawing extends Named<Family> {
   readonly simplify?: Simplify;
   readonly crop?: Crop;
+  /** Üstten ve alttan kırpılan birim; yanlardan orana göre. Kitteki sahnelerin son satırında ve sütununda alttaki zemin görünür. */
+  readonly trim?: number;
   /** Çizimden tek parça alınıyorsa: ilk çizim öğesi olan simge ve kutusu. */
   readonly part?: 'icon';
   /** Özgünle karşılaştırılırken en uzun kenar (piksel). */
@@ -155,8 +157,8 @@ export const drawings: readonly Drawing[] = [
   ...all('printed-stamp', (name) => ({ source: `damga/TofyGo-damga-${inKit(cityFiles, name)}.svg`, ...stampSimplify(name), compareSize: 800, nativeSize: 720 })),
   ...all('scene', (name) => ({
     ...(name in cityFiles
-      ? { source: `sahne/TofyGo-sahne-${inKit(cityFiles, name)}.svg`, simplify: { tolerance: 0.3, grid: 2 } }
-      : { source: `sahne/TofyGo-${inKit({ 'night-train': 'gece-treni', 'world-map': 'dunya-haritasi' }, name)}.svg`, simplify: { tolerance: 0.45, grid: 1.5 } }),
+      ? { source: `sahne/TofyGo-sahne-${inKit(cityFiles, name)}.svg`, simplify: { tolerance: 0.3, grid: 2 }, trim: 3 }
+      : { source: `sahne/TofyGo-${inKit({ 'night-train': 'gece-treni', 'world-map': 'dunya-haritasi' }, name)}.svg`, simplify: { tolerance: 0.45, grid: 1.5 }, trim: 4.5 }),
     compareSize: 1672,
     nativeSize: 1674,
   })),

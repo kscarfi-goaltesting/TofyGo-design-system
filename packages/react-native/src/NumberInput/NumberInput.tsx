@@ -36,7 +36,7 @@ export function NumberInput({ value, defaultValue, onChange, min: least, max: mo
   const announceChange = useAnnounceChange(unit ? `${number.text} ${unit}` : number.text);
   const type = t.field.type[size];
   const grown = useTextScale(type.fontSize);
-  const label = useFieldLabel({ ...field, message: note }, unit);
+  const label = useFieldLabel({ ...field, message: note, readOnly }, unit);
   const action = (at: 'start' | 'end') => {
     const [icon, name, change, can] = at === 'start' ? [MinusIcon, messages.decrease, number.decrease, number.canDecrease] : [PlusIcon, messages.increase, number.increase, number.canIncrease];
     return (

@@ -42,6 +42,11 @@
   --_across: 1;
 }
 
+/* Kenardan bakan, karenin altından çıkar: altta kırpılacak pay yoktur. */
+.ds-character-stage:where([data-size='xl'][data-motion-name='peek-in']) {
+  --_down: calc(1 - var(--_top));
+}
+
 /* Karakter ilk çizimiyle bir kez belirir. Duran kareden harekete geçiş bu belirmenin içindedir, ikinci kez solmaz. */
 .ds-character-stage:where([data-playing], :has(> .ds-art[data-ready])) {
   animation: ds-fade var(--ds-motion-fade) backwards;

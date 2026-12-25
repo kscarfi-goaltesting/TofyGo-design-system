@@ -1,9 +1,9 @@
-import { useState, type ReactNode, type Ref } from 'react';
-import { StyleSheet, useWindowDimensions, View, type HostInstance, type LayoutChangeEvent } from 'react-native';
+import type { ReactNode, Ref } from 'react';
+import { StyleSheet, useWindowDimensions, View, type HostInstance } from 'react-native';
 import type { ChoiceOption, FieldStatus } from '@ds/core';
 import { useTokens } from '../AppProvider/context.ts';
 import type { ChoiceSize } from './choice.tsx';
-import { useRoom } from './room.tsx';
+import { PROBE, useNaturalWidths, useRoom } from './room.tsx';
 
 export interface ChoiceListProps<Option> {
   options: readonly Option[];
@@ -21,35 +21,33 @@ export interface ChoiceListProps<Option> {
 export function ChoiceList<Option extends Pick<ChoiceOption, 'value' | 'label' | 'description'>>({ options, size, orientation, status, testID, ref, children }: ChoiceListProps<Option>) {
   const t = useTokens();
   const { fontScale } = useWindowDimensions();
-  const { room, probe } = useRoom();
-  const [widths, setWidths] = useState<Readonly<Record<string, number>>>({});
+  const { room, now, probe } = useRoom();
+  const widths = useNaturalWidths(now);
   const { bleed, spacing } = t.choice;
   const wrong = status === 'not-yet' ? t.choice.border.notYet : status === 'danger' ? t.choice.border.danger : null;
   const horizontal = orientation === 'horizontal';
-  const key = (option: Option) => [option.value, option.label, option.description, size, fontScale].join();
+  // Satırın basılı tonu kabın iki yanına taşar: orada durdurulan satır kesilmiş sayılır.
+  const row = (option: Option) => [[option.value, option.label, option.description, size, fontScale].join(), -2 * bleed] as const;
   // Ölçü yan yana dururken alınır ve tutulur: alt alta dizide satırın eni yazısının eni değildir.
-  const known = horizontal && room > 0 && options.every((option) => key(option) in widths);
-  const needed = options.reduce((sum, option) => sum + (widths[key(option)] ?? 0), (options.length - 1) * spacing);
+  const known = horizontal && room > 0 && options.every((option) => widths.of(...row(option)) !== undefined);
+  const needed = options.reduce((sum, option) => sum + (widths.of(...row(option)) ?? 0), (options.length - 1) * spacing);
   // Ölçü yarım piksel yuvarlanmış olabilir.
   const inline = horizontal && !(known && needed > room + 2 * bleed + 1); // token-dışı: yuvarlama payı
-  const measure = (option: Option) => (event: LayoutChangeEvent) => {
-    const { width } = event.nativeEvent.layout;
-    setWidths((held) => (key(option) in held ? held : { ...held, [key(option)]: width }));
-  };
   return (
     <View>
       {horizontal && probe}
       <View ref={ref} testID={testID} style={[{ gap: spacing }, inline && [styles.inline, { marginHorizontal: -bleed }]]}>
         {wrong && <View style={[styles.frame, { left: inline ? 0 : -bleed, right: inline ? 0 : -bleed, borderWidth: t.lineWidth.control, borderColor: wrong, borderRadius: t.choice.radius }]} />}
-        {options.map((option, index) =>
-          inline ? (
-            <View key={option.value} onLayout={measure(option)} style={styles.item}>
+        {options.map((option, index) => {
+          if (!inline) return children(option, index, false);
+          const width = widths.measure(...row(option));
+          return (
+            <View key={option.value} style={styles.item}>
               {children(option, index, true)}
+              <View key={width.key} onLayout={width.onLayout} style={PROBE} />
             </View>
-          ) : (
-            children(option, index, false)
-          ),
-        )}
+          );
+        })}
       </View>
     </View>
   );

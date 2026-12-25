@@ -33,7 +33,7 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
   const lit = onPress !== undefined;
   const t = useLitTokens(lit);
   const token = t.gameCard;
-  const { type, onTextLayout } = useWholeWords(title, token.title[size]);
+  const { type, lines } = useWholeWords(title, token.title[size]);
   const titleType = useDisplayType(type);
   const grown = useTextScale(token.title[size].fontSize);
   const upTo = useUpTo(size === 'md' ? token.maxWidth.md * grown : token.maxWidth.lg);
@@ -82,7 +82,7 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
         )}
       </View>
       <View style={[styles.text, large && [styles.fill, { flexBasis: BESIDE * longestWord(title) * titleLetterWidth * token.title[size].fontSize * grown }], { gap: token.textGap }]}>
-        <Text onTextLayout={onTextLayout} style={[titleType, { color: ink }]}>
+        <Text {...lines} style={[titleType, { color: ink }]}>
           {title}
         </Text>
         {description !== undefined && <Text style={[token.description[size], { color: ink }]}>{description}</Text>}

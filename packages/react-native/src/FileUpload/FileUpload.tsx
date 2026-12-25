@@ -40,7 +40,7 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
   const field = { ...given, ...text.result };
   const open = !text.full && !readOnly;
   const choose = multiple ? messages.chooseMany : messages.choose;
-  const spokenLabel = useFieldLabel(field);
+  const spokenLabel = useFieldLabel({ ...field, readOnly });
   const pick = async () => {
     if (!openPicker || isPicking) return;
     setPicking(true);

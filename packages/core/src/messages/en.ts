@@ -18,6 +18,8 @@ export const common = {
   loading: 'Loading',
   /** Boş bırakılabilen alanın adının yanında durur. */
   optional: 'optional',
+  /** Telefonun ekran okuyucusu için: web'de bunu tarayıcı söyler. */
+  readOnly: 'Read-only.',
   selected: 'selected',
   today: 'Today',
   /** Listedeki yeri: seçenek, menü satırı, sayfa. */

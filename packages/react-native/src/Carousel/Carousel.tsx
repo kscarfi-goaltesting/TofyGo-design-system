@@ -7,6 +7,7 @@ import { IconButton } from '../IconButton/IconButton.tsx';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { RowContext } from '../internal/container.tsx';
+import { noRing, useScrollRing } from '../internal/focus-ring.tsx';
 import { transition, transitions } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
@@ -81,6 +82,8 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
     if (target.current === null) setPassing(indexNow());
     waitForRest(STILL);
   };
+  // Kayan alan odak çizgisinin payı kadar dışarı taşar, altı kabın hizasındadır.
+  const { focus, ring } = useScrollRing({ top: -token.bleed, left: -token.bleed, right: -token.bleed, bottom: 0, borderRadius: t.radius.card });
   const saying = (item: Item, position: number) => `${item.label}, ${messages.position(position + 1, items.length)}`;
   const move = (to: number) => {
     setPassing(null);
@@ -107,6 +110,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
             getItemLayout={(_data, position) => ({ length: step, offset: step * position, index: position })}
             horizontal
             tabIndex={last > 0 ? 0 : undefined}
+            {...focus}
             showsHorizontalScrollIndicator={false}
             scrollEnabled={last > 0}
             snapToInterval={step}
@@ -119,10 +123,11 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
               target.current = null;
             }}
             scrollEventThrottle={16}
-            style={{ margin: -token.bleed, marginBottom: 0 }}
+            style={[noRing, { margin: -token.bleed, marginBottom: 0 }]}
             contentContainerStyle={{ gap: token.gap, padding: token.bleed }}
           />
         )}
+        {ring}
       </View>
       {last > 0 && (
         <View style={[styles.controls, { gap: token.controlsGap }]}>

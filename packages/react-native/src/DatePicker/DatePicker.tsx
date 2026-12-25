@@ -63,7 +63,7 @@ export function DatePicker({ value, defaultValue, onChange, min, max, isUnavaila
           <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
             <TextInput
               {...input.props}
-              {...useFieldLabel(field)}
+              {...useFieldLabel({ ...field, readOnly })}
               testID={testID}
               // Rakam klavyesinde ayraç yoktur; "12232026" da okunur.
               inputMode="numeric"

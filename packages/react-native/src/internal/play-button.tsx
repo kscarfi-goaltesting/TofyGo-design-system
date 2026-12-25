@@ -71,7 +71,7 @@ export function JumpButton({ seconds, label, disabled, onPress }: JumpButtonProp
   const token = useTokens().player.jump;
   const { fill, icon } = disabled ? token.disabled : token;
   return (
-    <PressBox onPress={onPress} inactive={disabled} pressedFill={token.pressed} radius={token.radius} aria-label={label} style={[styles.box, { width: token.size, height: token.size, backgroundColor: fill }]}>
+    <PressBox onPress={onPress} inactive={disabled} pressedFill={token.pressed} radius={token.radius} aria-label={label} style={[styles.box, { minWidth: token.size, minHeight: token.size, padding: token.padding, backgroundColor: fill }]}>
       {(presses) => (
         <InkContext value={icon}>
           <Icon icon={seconds < 0 ? RewindIcon : FastForwardIcon} tone="inherit" playKey={presses} />

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, type CalendarPart, type CalendarProps as CoreCalendarProps, type CalendarSize, type DayString } from '@ds/core';
+import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, type CalendarPart, type CalendarProps as CoreCalendarProps, type DayString } from '@ds/core';
 import { ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@ds/icons';
 import type { TypeStyle } from '@ds/tokens/native';
 import { Heading } from '../Heading/Heading.tsx';
@@ -10,14 +10,14 @@ import { IconButton } from '../IconButton/IconButton.tsx';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { announce, useLiveRegion } from '../internal/announce.ts';
+import { TodayMark, useDayLook, type DayLook } from '../internal/calendar-day.tsx';
 import { useUpTo } from '../internal/container.tsx';
 import { LineBox } from '../internal/line-box.tsx';
 import { animate, fade, transition, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox, pressedState } from '../internal/press.tsx';
 import { fromTokens } from '../internal/styles.ts';
-import { textScale } from '../internal/text-scale.ts';
-import { fitType, useWholeWords } from '../internal/whole-words.ts';
+import { useWholeWords } from '../internal/whole-words.ts';
 
 export interface CalendarProps extends CoreCalendarProps, NativeProps {}
 
@@ -28,9 +28,6 @@ const from = (x: number): Keyframes => ({ from: { transform: [{ translateX: x }]
 const slides = fromTokens((t) => ({ before: from(-t.calendar.slide), after: from(t.calendar.slide) }));
 /** Dar biçimde yıl üç, ay iki sütundur: uzun ay adı kutusuna sığar. */
 const choiceColumns = { year: 3, month: 2 };
-
-/** Kutu yazının bu katından darsa sayının yanında noktaya yer kalmaz. Web'deki ölçüyle aynı. */
-const CROWDED = 2.6;
 
 const rowsOf = <T,>(items: readonly T[], columns: number): (T | undefined)[][] =>
   Array.from({ length: Math.ceil(items.length / columns) }, (_, row) => Array.from({ length: columns }, (_, column) => items[row * columns + column]));
@@ -57,17 +54,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   const weeks = monthWeeks(year, month).map((week) => week.map((each) => (each.inMonth ? each.day : undefined)));
   const weekdays = weekdayNames(locale, 'short');
   const gap = narrow ? token.gap : 0;
-  // Gün adı kısaltılmaz: büyük yazıda en geniş ad kutusuna sığana kadar yedisi birlikte küçülür.
-  const { fontScale } = useWindowDimensions();
-  const cell = (width + (narrow ? 0 : short) - gap * (columns - 1)) / columns;
-  // Dar kapta `lg` kutusunun eni `md` kadar iner. Boyu da onunla iner: yastık uzamaz, bütün boylarda aynı biçimdedir.
-  const height = narrow ? token.day[size] : Math.max(token.day.md, Math.min(token.day[size], cell));
-  const shown = ({ fontSize }: TypeStyle) => fontSize * textScale(fontSize, fontScale);
-  // Dar biçimde ad da bugünün çerçevesinin içindedir.
-  const name = fitType(token.weekday, fontScale, (cell - (narrow ? 2 * (token.inset + t.lineWidth.control) : 0)) / (token.weekdayWidth * shown(token.weekday)));
-  // Sayı yastığın içinde kalır: büyük yazıda iki hanesi sığana kadar küçülür.
-  const number = (type: TypeStyle) => fitType(type, fontScale, cell / (token.numberWidth * shown(type)));
-  const look: DayLook = { size, height, name, type: number(token.type[size]), strong: number(token.strong[size]), crowded: narrow && cell <= CROWDED * shown(token.type[size]) };
+  const look = useDayLook(size, (width + (narrow ? 0 : short) - gap * (columns - 1)) / columns, narrow);
   const rows = narrow ? rowsOf(weeks.flat().filter((day) => day !== undefined), columns) : weeks;
   return (
     <View
@@ -104,7 +91,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
             // Her günün adında haftanın günü de okunur.
             <View style={styles.row} aria-hidden>
               {weekdays.map((each) => (
-                <Text key={each} numberOfLines={1} style={[name, styles.cell, styles.center, { paddingBottom: token.gap, color: token.text.soft }]}>
+                <Text key={each} numberOfLines={1} style={[look.name, styles.cell, styles.center, { paddingBottom: token.gap, color: token.text.soft }]}>
                   {each}
                 </Text>
               ))}
@@ -123,8 +110,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
                       each && (
                         <Face
                           key={each.key}
-                          size={size}
-                          height={height}
+                          look={look}
                           name={each.name}
                           selected={each.selected}
                           closed={!each.open}
@@ -155,26 +141,12 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
 
 /** Ayın ya da yılın adı. Uzun ad ("September") büyük yazıda bölünmez, kutusuna sığana kadar küçülür. */
 function PartName({ type: given, color, children }: { type: TypeStyle; color: string; children: string }) {
-  const { type, onTextLayout } = useWholeWords(children, given);
+  const { type, lines } = useWholeWords(children, given);
   return (
-    <Text onTextLayout={onTextLayout} style={[type, styles.center, { color }]}>
+    <Text {...lines} style={[type, styles.center, { color }]}>
       {children}
     </Text>
   );
-}
-
-/** Bir ayın bütün günlerinde aynı olan görünüş. */
-interface DayLook {
-  size: CalendarSize;
-  /** Kutunun en az boyu. */
-  height: number;
-  /** Günün adı. */
-  name: TypeStyle;
-  type: TypeStyle;
-  /** Seçili gün. */
-  strong: TypeStyle;
-  /** Büyük yazıda sayının yanında noktaya yer kalmaz: nokta sayının üstüne çıkar, yazı üstten ve alttan o kadar içeride durur. */
-  crowded: boolean;
 }
 
 function Day({ day, view, weekday, look }: { day: DayString; view: CalendarView; weekday: string | undefined; look: DayLook }) {
@@ -188,13 +160,13 @@ function Day({ day, view, weekday, look }: { day: DayString; view: CalendarView;
   const below = { ...look.name, lineHeight: look.name.fontSize };
   const face = (
     <Face
-      size={look.size}
-      height={look.height}
-      padding={look.crowded ? token.dot + token.dotGap : 0}
+      look={look}
+      padding={look.padding}
       name={[formatDay(day, locale, 'full'), today && common.today].filter(Boolean).join(', ')}
       hint={unavailable ? messages.unavailable : undefined}
       selected={selected}
-      today={today && (look.crowded ? 'above' : weekday ? 'beside' : 'below')}
+      today={today}
+      named={weekday !== undefined}
       closed={!inRange}
       unavailable={unavailable}
       onPress={() => {
@@ -223,16 +195,15 @@ function Day({ day, view, weekday, look }: { day: DayString; view: CalendarView;
 }
 
 interface FaceProps {
-  size: CalendarSize;
-  /** Kutunun en az boyu. */
-  height: number;
+  look: DayLook;
   /** Yazının üstündeki ve altındaki boşluk. */
   padding?: number;
   name: string;
   hint?: string | undefined;
   selected: boolean;
-  /** Bugün: çerçeve ve bir nokta. Nokta sayının altındadır, altta günün adı varsa yanında ya da üstünde. */
-  today?: 'below' | 'beside' | 'above' | false | undefined;
+  today?: boolean | undefined;
+  /** Altta günün adı var: bugünün noktası sayının yanında durur. */
+  named?: boolean | undefined;
   /** Sınırın dışında: basılmaz. */
   closed: boolean;
   /** Basılınca nedeni yazılır, seçilmez. */
@@ -242,16 +213,11 @@ interface FaceProps {
 }
 
 /** Yastık kutu: gün, ay ya da yıl. */
-function Face({ size, height, padding = 0, name, hint, selected, today, closed, unavailable, onPress, children }: FaceProps) {
+function Face({ look, padding = 0, name, hint, selected, today, named = false, closed, unavailable, onPress, children }: FaceProps) {
   const t = useTokens();
   const { calendar: token } = t;
-  const radius = token.radius[size];
+  const radius = token.radius[look.size];
   const { inset } = token;
-  const spot = {
-    below: { bottom: token.dotGap, alignSelf: 'center' },
-    beside: { top: token.gap + inset, right: token.dotBeside },
-    above: { top: inset, alignSelf: 'center' },
-  } as const;
   return (
     <PressBox
       aria-label={name}
@@ -265,14 +231,10 @@ function Face({ size, height, padding = 0, name, hint, selected, today, closed, 
       {...pressedState(selected)}
       {...(unavailable && { accessibilityState: { disabled: true, selected } })}
       // Yastık kutunun biraz içinde durur: komşu iki gün birbirine değmez.
-      style={[styles.cell, styles.face, { minHeight: height, paddingVertical: padding, borderWidth: inset, borderColor: 'transparent' }]}
+      style={[styles.cell, styles.face, { minHeight: look.height, paddingVertical: padding, borderWidth: inset, borderColor: 'transparent' }]}
     >
       <Animated.View style={[styles.ground, { borderRadius: radius, backgroundColor: token.selected, opacity: selected ? 1 : t.opacity.hidden }, transition(t.motion.state, 'opacity')]} />
-      {today && (
-        <View style={[styles.ground, { borderWidth: t.lineWidth.control, borderRadius: radius, borderColor: selected ? 'transparent' : token.today }]}>
-          <View style={[styles.dot, { width: token.dot, height: token.dot, borderRadius: t.radius.full, backgroundColor: selected ? token.text.selected : token.today }, spot[today]]} />
-        </View>
-      )}
+      {today && <TodayMark look={look} named={named} selected={selected} />}
       {children}
     </PressBox>
   );
@@ -285,6 +247,5 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   face: { alignItems: 'center', justifyContent: 'center' },
   ground: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },
-  dot: { position: 'absolute' },
   struck: { textDecorationLine: 'line-through' },
 });

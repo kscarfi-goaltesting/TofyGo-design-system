@@ -37,7 +37,8 @@ export function BesideLine({ type, gap, children }: { type: TypeStyle; gap?: num
 
 const styles = StyleSheet.create({
   line: { opacity: 0 },
-  beside: { flexDirection: 'row', alignItems: 'center' },
+  // Satırla birlikte uzamaz: uzasaydı ikon iki satırlık cümlenin ortasına inerdi.
+  beside: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start' },
   // Yalnızca boyu vardır, eni yoktur.
   strut: { width: 1, marginEnd: -1 },
   still: { height: 0, flexDirection: 'row', alignItems: 'center' },

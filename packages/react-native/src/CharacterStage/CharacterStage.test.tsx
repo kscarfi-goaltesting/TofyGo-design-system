@@ -145,6 +145,18 @@ const comesFromEdge = hasCharacter && characterMotions['pass-by'].trim.start ===
     expect(queryByTestId('lottie', hidden)).toBeNull();
   });
 
+  it('kenardan bakan karakter tam ekranda kutusunun altından taşmaz', async () => {
+    const { container, update } = await render(<CharacterStage motion="peek-in" size="xl" paused />);
+    const below = () => {
+      const { top, height } = styleOf(container.queryAll((node) => styleOf(node).overflow === 'hidden' && typeof styleOf(node).top === 'string')[0]!);
+      return Number.parseFloat(String(top)) + Number.parseFloat(String(height)) - 100;
+    };
+    expect(below()).toBeCloseTo(0);
+    // Öbür duruşların altındaki saydam pay kutunun dışında kalır.
+    await update(<CharacterStage motion="hello" size="xl" paused />);
+    expect(below()).toBeGreaterThan(1);
+  });
+
   it('hareketsiz verilen poz baştan durur', async () => {
     const { queryByTestId, getByRole } = await render(<CharacterStage pose="loading" />);
     expect(queryByTestId('lottie', hidden)).toBeNull();

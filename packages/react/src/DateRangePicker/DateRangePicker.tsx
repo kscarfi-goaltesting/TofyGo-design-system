@@ -222,7 +222,7 @@ function Months({ count, narrow, onWaits }: MonthsProps) {
                           {band.from && <span className="ds-date-range-picker__band" data-from={band.from} data-to={band.to} />}
                           <span className="ds-state" data-visible={end || undefined} />
                           {day === now && <span className="ds-calendar__today" />}
-                          {date.day}
+                          <span className="ds-calendar__number">{date.day}</span>
                           {narrow && <span className="ds-calendar__name" data-word={weekdays[weekdayIndex(day)]} />}
                         </>
                       )

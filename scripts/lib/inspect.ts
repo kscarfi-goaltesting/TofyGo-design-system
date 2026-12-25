@@ -53,7 +53,8 @@ export function inspect({ checks, joined, reds, home, theme }: { checks: string[
       const broken = [...el.childNodes].flatMap((node) =>
         node.nodeType !== 3
           ? []
-          : [...node.textContent!.matchAll(/[\p{L}\p{N}]{2,}/gu)]
+          : // Adres kelime değildir: satır sonunda harfin ardından da bölünür.
+            [...node.textContent!.replace(/\S+:\/\/\S+/g, (address) => ' '.repeat(address.length)).matchAll(/[\p{L}\p{N}]{2,}/gu)]
               .filter(({ 0: word, index }) => {
                 range.setStart(node, index);
                 range.setEnd(node, index + word.length);

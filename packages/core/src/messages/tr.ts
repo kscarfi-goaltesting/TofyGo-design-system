@@ -18,6 +18,7 @@ export const common: Messages['common'] = {
   retry: 'Yeniden dene',
   loading: 'Yükleniyor',
   optional: 'isteğe bağlı',
+  readOnly: 'Salt okunur.',
   selected: 'seçili',
   today: 'Bugün',
   position: (index, count) => `${count} içinden ${index}.`,

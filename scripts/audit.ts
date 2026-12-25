@@ -79,6 +79,14 @@ async function inspectSettled(page: Page, rules: string[], theme: 'light' | 'dar
   return found;
 }
 
+/** Hikâyedeki en büyük yazının boyu; yazısı yoksa 0. */
+const biggestText = (page: Page): Promise<number> =>
+  page.evaluate(() =>
+    Math.max(0, ...[...document.querySelectorAll('#storybook-root *')].filter((el) => [...el.childNodes].some((node) => node.nodeType === 3 && node.textContent!.trim())).map((el) => Number.parseFloat(getComputedStyle(el).fontSize))),
+  );
+/** Yazısı olan kaç hikâyeye %200 ile bakıldı, kaçında yazı gerçekten büyüdü. Hiçbirinde büyümüyorsa o adım bir şey ölçmemiştir. */
+const enlarged = { asked: 0, grew: 0 };
+
 async function show(page: Page, story: StoryEntry, globals: Record<string, string>): Promise<string | null> {
   await page.setViewportSize({ width: 390, height: 844 });
   const failed = await showStory(page, { id: story.id, globals });
@@ -132,13 +140,19 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
           await page.waitForTimeout(30);
           add(`${width}`, await inspectSettled(page, rules));
         }
-        for (const width of wants('overflow') || wants('clipped') || wants('word') ? [360, 390, 1280] : []) {
+        const enlarges = wants('overflow') || wants('clipped') || wants('word');
+        const normal = enlarges ? await biggestText(page) : 0;
+        for (const width of enlarges ? [360, 390, 1280] : []) {
           await page.setViewportSize({ width, height: 844 });
           await page.evaluate(() => {
             document.documentElement.style.fontSize = '200%';
           });
           await page.waitForTimeout(60);
           add(`${width}, yazı %200`, await inspectSettled(page, ['overflow', 'clipped', ...(width === 360 ? ['word'] : [])]));
+        }
+        if (normal > 0) {
+          enlarged.asked += 1;
+          if ((await biggestText(page)) > normal * 1.2) enlarged.grew += 1;
         }
         // Koyu mod her hikâyede; yüksek kontrast ve öbür kitle bütün durumları gösterenlerde, durum hikâyelerinde ve ekranlarda.
         const modes: [string, Record<string, string>][] = [['dark', { theme: 'dark' }], ...(everyMode(story) ? ([['light, yüksek kontrast', { contrast: 'high' }], ['dark, yüksek kontrast', { theme: 'dark', contrast: 'high' }]] as [string, Record<string, string>][]) : [])];
@@ -235,6 +249,8 @@ const queue = [...stories];
 const problems: Problem[] = [];
 await Promise.all(Array.from({ length: Math.min(Number(options.jobs), Math.ceil(stories.length / 4)) }, () => work(browser, queue, problems)));
 await browser.close();
+
+if (enlarged.asked > 0 && enlarged.grew === 0) problems.push({ story: 'denetçi', rule: 'yazı', where: '%200', detail: `${enlarged.asked} hikâyenin hiçbirinde yazı büyümedi: önizleme yazı boyunu dinlemiyor, sunucuyu yeniden başlat` });
 
 const lines = new Map<string, string[]>();
 for (const { story, rule, where, detail } of problems) {

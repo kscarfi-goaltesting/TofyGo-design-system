@@ -28,9 +28,9 @@ interface WordProps extends Omit<NativeTextProps, 'style'>, NativeProps<TextStyl
 
 /** Öğretilen kelime ortadan bölünmez: sığmazsa yazı küçülür. */
 function Word({ children, type: given, styleOf, ...rest }: WordProps) {
-  const { type, onTextLayout } = useWholeWords(children, given, letterWidth);
+  const { type, lines } = useWholeWords(children, given, letterWidth);
   return (
-    <NativeText {...rest} onTextLayout={onTextLayout} style={styleOf(type)}>
+    <NativeText {...rest} {...lines} style={styleOf(type)}>
       <InTextContext value={type}>{children}</InTextContext>
     </NativeText>
   );

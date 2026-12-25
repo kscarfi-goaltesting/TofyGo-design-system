@@ -4,6 +4,10 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25 Aralık)
 
+**Geçen denetim hiçbir şeyi ölçmüyormuş.** Native örnekler "yüzde 200 yazıda taşmıyor" diye geçiyordu. Oysa ayar sayfanın kök yazı boyunu değiştiriyor, native önizleme pikselle çiziyordu: ekranda tek harf büyümüyordu. Önizlemeye telefonun yazı boyunu verince 28 örnekte bölünen kelime ve taşan satır çıktı. Kural: bir denetim ilk kez geçince, ölçtüğü şeyin ekranda gerçekten değiştiğini gözle gör.
+
+**Tek sütunda ölçülen kayma yanılttı.** Yeni başlık fontunun satır kaymasını ekranın tek bir sütununda ölçtüm; harfin eğik kenarına denk gelen sütun yanlış sayı verdi. Kural: hiza, yazının birçok yerinde ölçülür ve ortancası alınır.
+
 **Eksik harf gözle görünmüyordu.** Pırpır'ın başlık fontunda Ş, ğ ve İ yoktu. Tarayıcı bu harfleri başka bir fontla tamamladığı için ekranda bir boşluk kalmadı, yalnızca ince duruyorlardı. Derleme artık fontun taşıdığı harfleri okuyor ve Türkçe harfi eksik olanı kabul etmiyor. Kural: font, ekrana bakarak değil, içindeki harf listesiyle denetlenir.
 
 **Toplu test komutunun dışında kalan paket sessizce bozuldu.** Günlük test komutum çizim paketini koşmuyordu. Ayrıca denediğimde 23 test düştü. Bir kısmı gerçek kusurdu: telefon resimlerinde saydam çizgi, ilk yükte gereksiz kod. Kural: "bütün testler" diyen komut, depodaki test klasörlerini kendisi sayar.

@@ -607,240 +607,240 @@
       "file": "pictures/scene/cairo.svg",
       "source": "site/kit/sahne/TofyGo-sahne-kahire.svg",
       "sourceSha256": "274a6c75208c12c3022b726cd8841df4cd7a0fefe613d8c038a601471cb2fd8c",
-      "sha256": "73bc3405df473dd5bf16f988f29a5029a889c9d015c0d953e803098b4e88ec2a",
-      "bytes": 96658,
-      "gzip": 41258,
+      "sha256": "060edea1cf7527d55a8b560a58ad707087859e4a08771ec53c1a6c79292fbaff",
+      "bytes": 96688,
+      "gzip": 41277,
       "work": "simplified: 41099 → 6121 segments",
       "difference": {
         "width": 1672,
         "height": 941,
-        "changed": 0.00109,
+        "changed": 0.001051,
         "lost": 0,
-        "mean": 0.302
+        "mean": 0.304
       }
     },
     {
       "file": "pictures/scene/cairo.webp",
       "source": "site/kit/sahne/TofyGo-sahne-kahire.svg",
       "sourceSha256": "274a6c75208c12c3022b726cd8841df4cd7a0fefe613d8c038a601471cb2fd8c",
-      "sha256": "9ce7bfbbda4f4dcc19d72674f7f8a2128b4b6943e5d6f3f5bce0b45d82e8c30c",
-      "bytes": 100726,
+      "sha256": "bc7d283b2271557eded3b91071c8fc0c0825029c56218d3ba486afae0d47c520",
+      "bytes": 101172,
       "work": "drawn at 1674 × 942, 256 colours, lossless WebP"
     },
     {
       "file": "pictures/scene/istanbul.svg",
       "source": "site/kit/sahne/TofyGo-sahne-istanbul.svg",
       "sourceSha256": "538c02b6635a04c68a056e0877f122884fd6a87dd7a5f922423200d91f1cc4e4",
-      "sha256": "0654bfd9cd36e575c4dcf98306d3f0cddec527935db5967fb072d56b59224e4c",
-      "bytes": 109125,
-      "gzip": 44948,
+      "sha256": "ddaa446501064d5f80c16d517c3bbb8199966000062b509785081e3969948ef7",
+      "bytes": 109155,
+      "gzip": 44964,
       "work": "simplified: 33694 → 6865 segments",
       "difference": {
         "width": 1672,
         "height": 941,
-        "changed": 0.001639,
-        "lost": 0.000004,
-        "mean": 0.348
+        "changed": 0.001729,
+        "lost": 0.000008,
+        "mean": 0.359
       }
     },
     {
       "file": "pictures/scene/istanbul.webp",
       "source": "site/kit/sahne/TofyGo-sahne-istanbul.svg",
       "sourceSha256": "538c02b6635a04c68a056e0877f122884fd6a87dd7a5f922423200d91f1cc4e4",
-      "sha256": "dfb80cd696a79483a8bba97ddbfb7de2b881c0b72d642786923a4b6dc56563b1",
-      "bytes": 100502,
+      "sha256": "c9de96ae5594ec3bf1e39099a0839eec7417ac0e22aa1d4f5087e1c7d0c8153c",
+      "bytes": 101786,
       "work": "drawn at 1674 × 942, 256 colours, lossless WebP"
     },
     {
       "file": "pictures/scene/lisbon.svg",
       "source": "site/kit/sahne/TofyGo-sahne-lizbon.svg",
       "sourceSha256": "5b2fbf769824751839bc4ea89d2f93049f5d190f8cad74d16c26b7325c41d8ac",
-      "sha256": "122f2a0bfcaf321cdbae52536d0424603831aa6f4b2f81f88218d574be36e741",
-      "bytes": 112862,
-      "gzip": 47783,
+      "sha256": "b7a82c4683f058dda3d840aae51700f09fb62b1e9074a4da2b2c0e9f5bdd3690",
+      "bytes": 112892,
+      "gzip": 47802,
       "work": "simplified: 45930 → 7272 segments",
       "difference": {
         "width": 1672,
         "height": 941,
-        "changed": 0.001544,
-        "lost": 0.000008,
-        "mean": 0.376
+        "changed": 0.001475,
+        "lost": 0.000012,
+        "mean": 0.381
       }
     },
     {
       "file": "pictures/scene/lisbon.webp",
       "source": "site/kit/sahne/TofyGo-sahne-lizbon.svg",
       "sourceSha256": "5b2fbf769824751839bc4ea89d2f93049f5d190f8cad74d16c26b7325c41d8ac",
-      "sha256": "c79e6342613492f5b8238c0c0cbe1c81f36b41007f9b82cea968d2afb2f0c22b",
-      "bytes": 113302,
+      "sha256": "973a005d912c215e595f4aefaf3ba12ae247b1e69885cbb07daa9d9225ef1e6b",
+      "bytes": 111330,
       "work": "drawn at 1674 × 942, 256 colours, lossless WebP"
     },
     {
       "file": "pictures/scene/london.svg",
       "source": "site/kit/sahne/TofyGo-sahne-londra.svg",
       "sourceSha256": "75d1006a6aef597578ecfd326c7b67d567c8ae4bc046c1e6b6705d7b70c75072",
-      "sha256": "2dc327b8ca61d5f360651cd8a109ea9da955562f2305188212f2fd7d8fa12098",
-      "bytes": 96610,
-      "gzip": 39941,
+      "sha256": "d0ff7e52bb59963effc207494ff3aeb809c6210a7171d6276147cc468725bf4b",
+      "bytes": 96640,
+      "gzip": 39960,
       "work": "simplified: 37377 → 6277 segments",
       "difference": {
         "width": 1672,
         "height": 942,
-        "changed": 0.000808,
+        "changed": 0.000855,
         "lost": 0,
-        "mean": 0.277
+        "mean": 0.279
       }
     },
     {
       "file": "pictures/scene/london.webp",
       "source": "site/kit/sahne/TofyGo-sahne-londra.svg",
       "sourceSha256": "75d1006a6aef597578ecfd326c7b67d567c8ae4bc046c1e6b6705d7b70c75072",
-      "sha256": "4f875a2afec307303d0fc0be1d160da723f9a0a0bcdbd9c0b502ed144023e897",
-      "bytes": 88520,
+      "sha256": "ac48172d2d5b0577ec574cab714afd1847a2ee56f7150e0b105fde7cb8f25a7e",
+      "bytes": 87214,
       "work": "drawn at 1674 × 942, 256 colours, lossless WebP"
     },
     {
       "file": "pictures/scene/new-york.svg",
       "source": "site/kit/sahne/TofyGo-sahne-new-york.svg",
       "sourceSha256": "d9a847d50998a362b656a6eac4c31493240bcc1f8505886402b5c5c87e220bf9",
-      "sha256": "54caa99cc470c54e212a5c5b1040bdd2b2159b910e5d3d87a7f1318ebb922669",
-      "bytes": 114873,
-      "gzip": 45863,
+      "sha256": "fb79ea10a4cd5e82e8d4304ebf775c0962b815987a23bbe4eb873eb941c11569",
+      "bytes": 114903,
+      "gzip": 45883,
       "work": "simplified: 40778 → 7402 segments",
       "difference": {
         "width": 1672,
         "height": 942,
-        "changed": 0.001149,
+        "changed": 0.001272,
         "lost": 0,
-        "mean": 0.328
+        "mean": 0.323
       }
     },
     {
       "file": "pictures/scene/new-york.webp",
       "source": "site/kit/sahne/TofyGo-sahne-new-york.svg",
       "sourceSha256": "d9a847d50998a362b656a6eac4c31493240bcc1f8505886402b5c5c87e220bf9",
-      "sha256": "f68ba0dc88eb989a91eacccf882a6246b4e99faf35eae40bf5e6445cb8eb84f5",
-      "bytes": 99906,
+      "sha256": "ca750d715ada4aa8765ac6665559500e2efc509beb1e370959d592571a7f80b3",
+      "bytes": 108954,
       "work": "drawn at 1674 × 942, 256 colours, lossless WebP"
     },
     {
       "file": "pictures/scene/rio.svg",
       "source": "site/kit/sahne/TofyGo-sahne-rio.svg",
       "sourceSha256": "54219a521b05beab23fc44a842fd059dbc6b31d1ec564ec58410f863c690364d",
-      "sha256": "971e13d3006ccc45d1f25c3f0d8efe74cadcefbf023a5f90971d93dd4bfc1f3d",
-      "bytes": 95468,
-      "gzip": 40331,
+      "sha256": "96e9db82b98e2f4c3c80894e732f919ce2cf0a724b1fee6821a530feb06f24f3",
+      "bytes": 95498,
+      "gzip": 40351,
       "work": "simplified: 37905 → 5994 segments",
       "difference": {
         "width": 1672,
         "height": 941,
-        "changed": 0.001576,
+        "changed": 0.001691,
         "lost": 0,
-        "mean": 0.344
+        "mean": 0.354
       }
     },
     {
       "file": "pictures/scene/rio.webp",
       "source": "site/kit/sahne/TofyGo-sahne-rio.svg",
       "sourceSha256": "54219a521b05beab23fc44a842fd059dbc6b31d1ec564ec58410f863c690364d",
-      "sha256": "068b3ee1df71cea06ec084326da524423848bafa8d422c46ad9c8fbe045aec45",
-      "bytes": 101108,
+      "sha256": "694707c2528e2df598db3d582e20ab6b4ebfd32225974c261d4a7eaf24e924d3",
+      "bytes": 99186,
       "work": "drawn at 1674 × 942, 256 colours, lossless WebP"
     },
     {
       "file": "pictures/scene/seoul.svg",
       "source": "site/kit/sahne/TofyGo-sahne-seul.svg",
       "sourceSha256": "60c68b648a6eccecc73c3e82775c0ea86d9406398ccf61f05a7960603484a9d9",
-      "sha256": "3e575f28725fd88d66c057935e68142d1b19b3c9f79e161000aaf68179688843",
-      "bytes": 89764,
-      "gzip": 38510,
+      "sha256": "04e3628dbfd196eba00925768115d21f3510d4a1ec4cf793103bcf7adc1cbb68",
+      "bytes": 89794,
+      "gzip": 38529,
       "work": "simplified: 39484 → 5767 segments",
       "difference": {
         "width": 1672,
         "height": 941,
-        "changed": 0.002403,
-        "lost": 0.000024,
-        "mean": 0.35
+        "changed": 0.00276,
+        "lost": 0.000044,
+        "mean": 0.368
       }
     },
     {
       "file": "pictures/scene/seoul.webp",
       "source": "site/kit/sahne/TofyGo-sahne-seul.svg",
       "sourceSha256": "60c68b648a6eccecc73c3e82775c0ea86d9406398ccf61f05a7960603484a9d9",
-      "sha256": "84391117bb59233afcf64e1140bcc1f69603dbc463dfdf477aa42c310e105c3e",
-      "bytes": 95910,
+      "sha256": "191921b8425b57281f13e22bd9a3134404b21d3dfde6fd9af9176c4d7145d3c4",
+      "bytes": 95124,
       "work": "drawn at 1674 × 942, 256 colours, lossless WebP"
     },
     {
       "file": "pictures/scene/tokyo.svg",
       "source": "site/kit/sahne/TofyGo-sahne-tokyo.svg",
       "sourceSha256": "5c764687c447a442478434317f2410ea87817fda5d7970feddf5059ad7cf8047",
-      "sha256": "3c3e883f31d8d97ea612dcecddc0260ca20965e80d9d0bfc4947217edd16d4d5",
-      "bytes": 113793,
-      "gzip": 47122,
+      "sha256": "34a85a91ee3551e43676a557f9da5358570cbd1b24aa9339cf44404758547ba8",
+      "bytes": 113823,
+      "gzip": 47141,
       "work": "simplified: 41980 → 7450 segments",
       "difference": {
         "width": 1672,
         "height": 942,
-        "changed": 0.002213,
-        "lost": 0.000048,
-        "mean": 0.387
+        "changed": 0.002444,
+        "lost": 0.000068,
+        "mean": 0.394
       }
     },
     {
       "file": "pictures/scene/tokyo.webp",
       "source": "site/kit/sahne/TofyGo-sahne-tokyo.svg",
       "sourceSha256": "5c764687c447a442478434317f2410ea87817fda5d7970feddf5059ad7cf8047",
-      "sha256": "c90d7f960c3fa5128bbafe7228f042b9c5acbbb7bb238e56e57bc126e9220b50",
-      "bytes": 107762,
+      "sha256": "3ed2efbdcdd4ab6bfc0581cbc08e3ab11743b97e984fb36943a317383a96b15a",
+      "bytes": 114538,
       "work": "drawn at 1674 × 942, 256 colours, lossless WebP"
     },
     {
       "file": "pictures/scene/night-train.svg",
       "source": "site/kit/sahne/TofyGo-gece-treni.svg",
       "sourceSha256": "c42005aff997de5a3331cd427383fdcf5b7988baca22a685033d582d9ef734d1",
-      "sha256": "6dd7d1387a244b906e6f5e9c2e2d8bdc46f51866e6c67d03a51ac113c8c93c24",
-      "bytes": 45773,
-      "gzip": 20305,
+      "sha256": "de7b2839f658b11dbb6f7ffda517fb6152e012163eb40c13cd841db21d2bd240",
+      "bytes": 45805,
+      "gzip": 20326,
       "work": "simplified: 41796 → 2854 segments",
       "difference": {
         "width": 1672,
         "height": 941,
-        "changed": 0.000904,
+        "changed": 0.000758,
         "lost": 0.000001,
-        "mean": 0.262
+        "mean": 0.276
       }
     },
     {
       "file": "pictures/scene/night-train.webp",
       "source": "site/kit/sahne/TofyGo-gece-treni.svg",
       "sourceSha256": "c42005aff997de5a3331cd427383fdcf5b7988baca22a685033d582d9ef734d1",
-      "sha256": "f8ee0a5b5ac3615740f5a766af70ef6b7218dac1af926fe624652f0f56251001",
-      "bytes": 66176,
+      "sha256": "b38dfc16399ac1c0a8a5d355a25b38e2eaafbc281f7a7269468ba90cce805038",
+      "bytes": 70232,
       "work": "drawn at 1674 × 942, 256 colours, lossless WebP"
     },
     {
       "file": "pictures/scene/world-map.svg",
       "source": "site/kit/sahne/TofyGo-dunya-haritasi.svg",
       "sourceSha256": "eb980abf6fcd20741a76767bafdcff539211d50af158990f270dffc3d96ba8a9",
-      "sha256": "89ddb41eb3ba4e348aa1865288cc6cc4292e8d3904dbd35bd551027a6db7592c",
-      "bytes": 55373,
-      "gzip": 24217,
+      "sha256": "c4a06f1f13023629bcfb70915c35e991435ad4b21500d7ab1b0be864c67eed88",
+      "bytes": 55405,
+      "gzip": 24239,
       "work": "simplified: 29175 → 3049 segments",
       "difference": {
         "width": 1672,
         "height": 941,
-        "changed": 0.001184,
-        "lost": 0,
-        "mean": 0.192
+        "changed": 0.001175,
+        "lost": 0.000002,
+        "mean": 0.194
       }
     },
     {
       "file": "pictures/scene/world-map.webp",
       "source": "site/kit/sahne/TofyGo-dunya-haritasi.svg",
       "sourceSha256": "eb980abf6fcd20741a76767bafdcff539211d50af158990f270dffc3d96ba8a9",
-      "sha256": "53c87f27f8f5363ccd3d99ddfd76630eaf95d9ee6ccfa0c94d5f2936e37e0a41",
-      "bytes": 75524,
+      "sha256": "424cad45e44a3b54fa56f01c06fb8bb221787e44f895aefe0e0c0663edc034c5",
+      "bytes": 84566,
       "work": "drawn at 1674 × 942, 256 colours, lossless WebP"
     },
     {
@@ -2385,8 +2385,8 @@
       "file": "fonts/Baloo2-Bold.woff2",
       "source": "site/kit/font/ttf/Baloo2-Bold.ttf",
       "sourceSha256": "efb01c9c002ef85ffdc00b18b0f966f1e598154cdb835efbe46f82abd4137116",
-      "sha256": "ad7180ff1d529651ff9afc724e4122ffb187b9315750d05c13acc493b4660a9f",
-      "bytes": 19780,
+      "sha256": "7f33306f6ad6f6a736c469e211de6a7348324a32580f5342d52f0116cbe45876",
+      "bytes": 18588,
       "work": "subset: English, Turkish, Western Europe"
     },
     {
@@ -2401,16 +2401,16 @@
       "file": "fonts/Baloo2-Bold.ttf",
       "source": "site/kit/font/ttf/Baloo2-Bold.ttf",
       "sourceSha256": "efb01c9c002ef85ffdc00b18b0f966f1e598154cdb835efbe46f82abd4137116",
-      "sha256": "b86691c50ec89a6844580f5477778f073151be4591589258a4d3f02963b33d10",
-      "bytes": 101288,
+      "sha256": "6ecfd8dc00e0d7dabbf14e10d5d29babeae1373ea668474d24dca0e3ad909fa1",
+      "bytes": 56036,
       "work": "subset: all Latin letters"
     },
     {
       "file": "fonts/AtkinsonNext-Regular.woff2",
       "source": "site/kit/font/ttf/AtkinsonHyperlegibleNext-Regular.ttf",
       "sourceSha256": "45a1e0d40ad3df31c8d856a70a0b7f7b2a9ef42649909c00068a2edfc609ff2e",
-      "sha256": "da9d0b5869b61b7b8bb6742fe78226490f02719389ffd19b80eb22310181b40e",
-      "bytes": 11452,
+      "sha256": "1c9914020053a8f61fbe8a96a9e06dc5856ec99b5c5bd8c98c085fbbfb6ad376",
+      "bytes": 11352,
       "work": "subset: English, Turkish, Western Europe"
     },
     {
@@ -2425,16 +2425,16 @@
       "file": "fonts/AtkinsonNext-Regular.ttf",
       "source": "site/kit/font/ttf/AtkinsonHyperlegibleNext-Regular.ttf",
       "sourceSha256": "45a1e0d40ad3df31c8d856a70a0b7f7b2a9ef42649909c00068a2edfc609ff2e",
-      "sha256": "f6f4e643d26bb8c7c81e9613b1ed4ca01e16834feda3a5a9001285ad85ec60dc",
-      "bytes": 44764,
+      "sha256": "f21fb6d393728ba1536be27cc08ff61974dfb2f67f3e127e743f42f35bb67b91",
+      "bytes": 41556,
       "work": "subset: all Latin letters"
     },
     {
       "file": "fonts/AtkinsonNext-Bold.woff2",
       "source": "site/kit/font/ttf/AtkinsonHyperlegibleNext-Bold.ttf",
       "sourceSha256": "e54d2ba0d6b359266fae2c2cf2fc98ee4ef04cfc5ef46bc7f5963a1db3d5510c",
-      "sha256": "f4dff1704b5ba1b2829741e42f64378d14ef53c415699ccfb6f11997f71e9264",
-      "bytes": 12056,
+      "sha256": "7317016f13be5f9eefc6659c5a4f95c673a1f26f8f7fa2309f819de55b045af8",
+      "bytes": 11932,
       "work": "subset: English, Turkish, Western Europe"
     },
     {
@@ -2449,8 +2449,8 @@
       "file": "fonts/AtkinsonNext-Bold.ttf",
       "source": "site/kit/font/ttf/AtkinsonHyperlegibleNext-Bold.ttf",
       "sourceSha256": "e54d2ba0d6b359266fae2c2cf2fc98ee4ef04cfc5ef46bc7f5963a1db3d5510c",
-      "sha256": "61d4aa816306c6b14348c6a94d930539d5ea32af0ad1ec78fb12fb046f9f67dc",
-      "bytes": 44652,
+      "sha256": "e9a66856563b2ce17b7bf8dc7989d88ec7aa5a4702cd6a374ec58eab212814dc",
+      "bytes": 41448,
       "work": "subset: all Latin letters"
     },
     {

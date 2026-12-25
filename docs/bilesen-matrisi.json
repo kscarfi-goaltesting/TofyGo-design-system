@@ -1008,7 +1008,7 @@
         "today"
       ],
       "motion": "Ay geçişi `flow` 280 ms",
-      "note": "Hafta pazartesi başlar. Yedi gün 48 px ile 384 px ister; daha dar kapta gün, ay ve yıl ayrı seçilir. Çocuğun günleri için VisitedDays kullanılır."
+      "note": "Hafta pazartesi başlar. Yedi gün 48 px ile 336 px ister; daha dar kapta gün, ay ve yıl ayrı seçilir. Çocuğun günleri için VisitedDays kullanılır."
     },
     {
       "name": "DatePicker",

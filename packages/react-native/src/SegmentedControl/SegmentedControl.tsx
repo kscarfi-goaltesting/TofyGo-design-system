@@ -10,7 +10,7 @@ import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { usePill } from '../internal/pill.ts';
 import { PressBox } from '../internal/press.tsx';
-import { useRoom } from '../internal/room.tsx';
+import { useNaturalWidths, useRoom } from '../internal/room.tsx';
 import { Slide, useSlide } from '../internal/slide.tsx';
 
 export interface SegmentedControlProps extends CoreSegmentedControlProps, NativeProps {}
@@ -151,17 +151,19 @@ function useShares(options: readonly Option[], size: Size, side: number, fullWid
   const t = useTokens();
   const token = t.segmentedControl;
   const { fontScale } = useWindowDimensions();
-  const [widths, setWidths] = useState<Readonly<Record<string, number>>>({});
-  const { room: track, probe } = useRoom();
-  const key = (option: Option) => [size, fontScale, option.label].join();
-  const known = track > 0 && options.every((option) => key(option) in widths);
-  const natural = (option: Option, { icons, padding }: Form) => widths[key(option)]! + (icons && option.icon ? t.size.icon.sm + token.gap : 0) + 2 * padding;
+  const { room: track, now, probe } = useRoom();
+  const widths = useNaturalWidths(now);
+  const [comfortable, snug] = [token.padding[size] + side, token.paddingSnug];
+  /** Yazının iki yanında duranlar. Ölçülürken ikon vardır, boşluk rahattır. */
+  const beside = (option: Option, { icons, padding }: Form) => (icons && option.icon ? t.size.icon.sm + token.gap : 0) + 2 * padding;
+  const word = (option: Option) => [[size, fontScale, option.label].join(), beside(option, { icons: true, padding: comfortable + token.inset })] as const;
+  const known = track > 0 && options.every((option) => widths.of(...word(option)) !== undefined);
+  const natural = (option: Option, form: Form) => widths.of(...word(option))! + beside(option, form);
   // Ölçü aşağı yuvarlanmış olabilir. Bir piksellik pay olmazsa son harf alt satıra düşer.
   const width = (option: Option, form: Form) => Math.max(t.size.touch, Math.ceil(natural(option, form)) + 1); // token-dışı: yuvarlama payı
   const room = track - 2 * token.inset;
   // Sığmayınca önce ikonlar gider, sonra yan boşluk biraz daralır. Eşit parçalarda daralma göze batmaz, ikon ondan sonra gider.
   // Yer dar olduğunda hapın fazladan payı da gider; yazı ortadadır, yuvarlak uca değmez. Hiçbiri sığmazsa parçalar rahat payla alt satıra iner.
-  const [comfortable, snug] = [token.padding[size] + side, token.paddingSnug];
   const plain: Form = { icons: false, padding: comfortable };
   const forms: Form[] = [
     { icons: true, padding: comfortable },
@@ -187,15 +189,7 @@ function useShares(options: readonly Option[], size: Size, side: number, fullWid
     /** İlk kare: yazılar tek satırda ölçülür. Zemin henüz çizilmez, yoksa yanlış yerde belirip atlardı. */
     measuring: !known && (fullWidth || options.some((option) => option.icon !== undefined)),
     probe,
-    text: (option: Option) => ({
-      // Yazı ya da boyu değişince yeniden doğar; eni aynı kalsa bile ölçüsü gelir.
-      key: key(option),
-      onLayout: (event: LayoutChangeEvent) => {
-        const { width } = event.nativeEvent.layout;
-        // Yalnızca ilk ölçü sayılır: daralan parçada alt satıra inen yazının ölçüsü gerçek eni değildir.
-        setWidths((held) => (key(option) in held ? held : { ...held, [key(option)]: width }));
-      },
-    }),
+    text: (option: Option) => widths.measure(...word(option)),
     style: (option: Option) => {
       if (!known || !fullWidth) return undefined;
       // Sığmayan parça alt satıra iner. Taban 0 kalırsa Yoga satırın taştığını görmez, her satırı bütün oluk kadar uzatır.

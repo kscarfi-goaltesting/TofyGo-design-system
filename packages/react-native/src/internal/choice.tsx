@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from 'react';
 import { StyleSheet, Text, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useMoment, type FieldStatus, type MomentName } from '@ds/core';
+import { commonTexts, useMessages, useMoment, type FieldStatus, type MomentName } from '@ds/core';
 import { CheckIcon, MinusIcon, type IconData } from '@ds/icons';
 import { overrideColors, type Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
@@ -107,13 +107,17 @@ export interface ChoiceProps {
   controlAt?: 'start' | 'end' | undefined;
   /** Yan yana dizide satır yazısı kadar yer tutar. */
   inline?: boolean | undefined;
+  onFocusChange?: ((focused: boolean) => void) | undefined;
+  /** `false`: odak halkasını, satırı ve altındaki cümleyi birlikte saran çevre çizer. */
+  ring?: boolean | undefined;
   testID?: string | undefined;
   ref?: Ref<HostInstance> | undefined;
 }
 
 /** Seçilen satır: çizim, ad ve açıklama. Satırın tamamı basılır ve ekran okuyucu için tek öğedir. */
-export function Choice({ role, checked, label, hideLabel, description, hint, position, icon, size = 'md', disabled, readOnly, onPress, moment = 'select', control, controlAt = 'start', inline, testID, ref }: ChoiceProps) {
+export function Choice({ role, checked, label, hideLabel, description, hint, position, icon, size = 'md', disabled, readOnly, onPress, moment = 'select', control, controlAt = 'start', inline, onFocusChange, ring, testID, ref }: ChoiceProps) {
   const ask = useMoment();
+  const messages = useMessages(commonTexts);
   const outer = useTokens();
   const t = disabled ? inactiveTokens(outer) : outer;
   const token = t.choice;
@@ -138,10 +142,12 @@ export function Choice({ role, checked, label, hideLabel, description, hint, pos
         role={role}
         aria-checked={checked}
         aria-label={label}
-        accessibilityHint={[description, hint].filter(Boolean).join(' ') || undefined}
+        accessibilityHint={[description, hint, readOnly && messages.readOnly].filter(Boolean).join(' ') || undefined}
         accessibilityValue={position ? { text: position } : undefined}
         onPress={readOnly ? undefined : press}
         inactive={disabled}
+        onFocusChange={onFocusChange}
+        ring={ring}
         still={readOnly}
         moment={null}
         pressedFill={readOnly ? 'transparent' : token.pressed}

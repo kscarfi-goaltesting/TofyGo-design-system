@@ -1,18 +1,10 @@
-import { page, userEvent } from 'vitest/browser';
+import { userEvent } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
+import { pixelOf } from '../../test/pixel.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { List, ListItem } from '../ListItem/ListItem.tsx';
 import { Text } from '../Text/Text.tsx';
 import { ScrollArea } from './ScrollArea.tsx';
-
-/** Görüntünün üst kenarının ortasındaki piksel. */
-async function topPixel(element: Element) {
-  const shot = (await page.screenshot({ element, base64: true, save: false })) as unknown as string | { base64: string };
-  const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${typeof shot === 'string' ? shot : shot.base64}`)).blob());
-  const paper = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
-  paper.drawImage(image, 0, 0);
-  return `rgb(${paper.getImageData(image.width / 2, 1, 1, 1).data.slice(0, 3).join(', ')})`;
-}
 
 const lines = (count: number) => Array.from({ length: count }, (_, index) => <Text key={index}>Word {index + 1}</Text>);
 
@@ -71,7 +63,7 @@ describe('ScrollArea', () => {
     const view = area.element();
     const row = container.querySelectorAll('.ds-list-item__row')[5]!;
     view.scrollTop = row.getBoundingClientRect().top - view.getBoundingClientRect().top + 20;
-    expect(await topPixel(view)).toBe(getComputedStyle(view).outlineColor);
+    expect(await pixelOf(view, (width) => [width / 2, 1])).toBe(getComputedStyle(view).outlineColor);
     const { left, width, bottom } = row.getBoundingClientRect();
     expect(row.contains(document.elementFromPoint(left + width / 2, bottom - 10))).toBe(true);
   });

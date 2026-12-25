@@ -24,7 +24,7 @@ function Section({ item: { title, content, icon, disabled: off }, size, isOpen, 
   const t = useTokens();
   const token = t.accordion;
   const ink = disabled ? token.text.disabled : token.text.default;
-  const { type, onTextLayout } = useWholeWords(title, token.title[size], letterWidth);
+  const { type, lines } = useWholeWords(title, token.title[size], letterWidth);
   return (
     <>
       <PressBox
@@ -47,7 +47,7 @@ function Section({ item: { title, content, icon, disabled: off }, size, isOpen, 
                 <Icon icon={icon} tone="inherit" playKey={presses} />
               </InkContext>
             )}
-            <Text onTextLayout={onTextLayout} style={[type, styles.title, { color: ink }]}>
+            <Text {...lines} style={[type, styles.title, { color: ink }]}>
               {title}
             </Text>
             <InkContext value={disabled ? ink : token.arrow}>

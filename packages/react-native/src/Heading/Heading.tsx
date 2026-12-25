@@ -17,7 +17,7 @@ export function Heading({ children, level, size = sizeOf(level), align, lang, te
   const ink = useInk();
   const wide = useAtLeast('lg');
   const token = t.type[size][wide ? 'wide' : 'narrow'];
-  const { type, onTextLayout } = useWholeWords(children, token);
+  const { type, lines } = useWholeWords(children, token);
   const displayType = useDisplayType(type);
   const rowItem = useRowItem();
   return (
@@ -30,7 +30,7 @@ export function Heading({ children, level, size = sizeOf(level), align, lang, te
       // Son satırda tek kelime kalmaz: Android satırları dengeler, iOS kelimeyi aşağı iter.
       textBreakStrategy="balanced"
       lineBreakStrategyIOS="push-out"
-      onTextLayout={onTextLayout}
+      {...lines}
       style={[displayType, { color: ink, textAlign: align === 'center' ? 'center' : 'auto' }, rowItem, style]}
     >
       <InTextContext value={type}>{children}</InTextContext>

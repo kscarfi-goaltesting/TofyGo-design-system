@@ -61,7 +61,7 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
         ))}
         <TextInput
           {...input.props}
-          {...useFieldLabel(field, messages[kind](length))}
+          {...useFieldLabel({ ...field, readOnly }, messages[kind](length))}
           testID={testID}
           inputMode={kind === 'digits' ? 'numeric' : 'text'}
           // Telefon mesajla gelen kodu yalnızca yetişkine önerir.

@@ -1,5 +1,5 @@
-import { Children, useState, type ReactNode } from 'react';
-import { useWindowDimensions, type TextLayoutEvent } from 'react-native';
+import { Children, useRef, useState, type ReactNode } from 'react';
+import { useWindowDimensions, type LayoutChangeEvent, type TextLayoutEvent } from 'react-native';
 import { smallestText, titleLetterWidth, wordScale } from '@ds/core';
 import type { TypeStyle } from '@ds/tokens/native';
 import { shrinkText, textScale } from './text-scale.ts';
@@ -10,6 +10,7 @@ const LEAST = 0.5;
 /**
  * Başlıkta ve butonda kelime ortadan bölünmez. Telefon satırları dizince hangi satırın nerede bittiğini söyler; satır bir kelimenin
  * içinde bitmişse yazı, en uzun kelime o satıra sığana kadar küçülür. Sığan yazı bir kez çizilir, ölçü onu değiştirmez.
+ * Kutusu genişleyen yazı kendi boyundan yeniden başlar. `lines` yazının kendisine verilir.
  * `letter` yazı tipinde sıradan bir harfin enidir: verilmezse başlığınki.
  */
 export function useWholeWords(children: ReactNode, given: TypeStyle, letter: number = titleLetterWidth) {
@@ -18,13 +19,21 @@ export function useWholeWords(children: ReactNode, given: TypeStyle, letter: num
   const text = parts.every((part) => typeof part === 'string' || typeof part === 'number') ? parts.join('') : null;
   const size = given.fontSize * textScale(given.fontSize, fontScale);
   const key = `${text}|${size}|${width}`;
-  const [fit, setFit] = useState({ key, scale: 1 });
-  const onTextLayout = (event: TextLayoutEvent) => {
-    const { lines } = event.nativeEvent;
-    const broken = lines.find((line, index) => index < lines.length - 1 && !/[\s-]$/.test(line.text));
-    if (broken && text !== null) setFit({ key, scale: Math.max(LEAST, Math.min(1, smallestText / size), wordScale(text, broken.width, size, letter)) });
+  /** `within`: kelime bölündüğünde yazının kutusu. */
+  const [fit, setFit] = useState({ key, scale: 1, within: 0 });
+  const box = useRef(0);
+  const small = fit.key === key && fit.scale < 1;
+  const lines = {
+    onTextLayout: ({ nativeEvent }: TextLayoutEvent) => {
+      const broken = nativeEvent.lines.find((line, index, all) => index < all.length - 1 && !/[\s-]$/.test(line.text));
+      if (broken && text !== null) setFit({ key, scale: Math.max(LEAST, Math.min(1, smallestText / size), wordScale(text, broken.width, size, letter)), within: box.current });
+    },
+    onLayout: ({ nativeEvent }: LayoutChangeEvent) => {
+      box.current = nativeEvent.layout.width;
+      if (small && box.current > fit.within + 1) setFit({ key, scale: 1, within: 0 }); // token-dışı: yuvarlama payı
+    },
   };
-  return { type: fit.key === key ? fitType(given, fontScale, fit.scale) : given, onTextLayout };
+  return { type: small ? fitType(given, fontScale, fit.scale) : given, lines };
 }
 
 /** Yazıyı ve satırını ekranda `fit` katına indirir. */

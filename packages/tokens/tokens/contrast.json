@@ -1,6 +1,6 @@
 {
   "$description": "Her modda ölçülen renk çiftleri. Sayı beklenenden farklıysa derleme durur: bir çift sessizce kaybolmasın.",
-  "expected": 1426,
+  "expected": 1430,
   "minimum": {
     "normal": {
       "text": 4.5,
@@ -684,6 +684,16 @@
       "only": [
         "light",
         "light-high"
+      ]
+    },
+    {
+      "what": "Kaydırıcının dolu kısmındaki adım",
+      "kind": "ui",
+      "fg": [
+        "text.on-primary"
+      ],
+      "on": [
+        "fill.progress.full"
       ]
     },
     {

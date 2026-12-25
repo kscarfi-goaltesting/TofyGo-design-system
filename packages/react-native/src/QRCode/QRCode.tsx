@@ -18,11 +18,11 @@ const SPACED = 0.13;
 /** Elle yazılacak kod. Uzun basınca seçilir, kopyalanır. En uzun kelimesi sığmazsa küçülür, ortadan bölünmez. */
 function Caption({ children, size, color }: { children: string; size: QRCodeSize; color: string }) {
   const token = useTokens().qrcode;
-  const { type, onTextLayout } = useWholeWords(children, token.type[size], letterWidth + SPACED);
+  const { type, lines } = useWholeWords(children, token.type[size], letterWidth + SPACED);
   const padding = token.padding[size];
   // Son harfin arkasındaki aralık başa da konur: yazı kodun tam ortasında durur.
   return (
-    <NativeText selectable onTextLayout={onTextLayout} style={[type, styles.center, { color, letterSpacing: token.tracking, paddingBottom: padding, paddingStart: padding + token.tracking, paddingEnd: padding }]}>
+    <NativeText selectable {...lines} style={[type, styles.center, { color, letterSpacing: token.tracking, paddingBottom: padding, paddingStart: padding + token.tracking, paddingEnd: padding }]}>
       {children}
     </NativeText>
   );

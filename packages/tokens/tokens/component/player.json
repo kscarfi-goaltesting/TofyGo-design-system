@@ -78,6 +78,11 @@
         "$type": "dimension",
         "$value": "{size.control.lg}"
       },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.xs}",
+        "$description": "Büyük yazıda ikonla sayının kenara payı"
+      },
       "radius": {
         "$type": "dimension",
         "$value": "{radius.control.lg}"

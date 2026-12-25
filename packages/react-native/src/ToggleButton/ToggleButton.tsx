@@ -34,7 +34,7 @@ export function ToggleButton({ children, icon, selectedIcon = CheckIcon, selecte
   const line = on || disabled ? 0 : t.lineWidth.control;
   const height = t.button.height[key];
   const { radius, room } = usePill(shape, height, t.button.radius[key]);
-  const { type, onTextLayout } = useWholeWords(children, t.button.type[key], letterWidth);
+  const { type, lines } = useWholeWords(children, t.button.type[key], letterWidth);
   return (
     <PressBox
       ref={ref}
@@ -68,7 +68,7 @@ export function ToggleButton({ children, icon, selectedIcon = CheckIcon, selecte
       <InkContext value={colors.text}>
         <View style={[styles.content, { gap: t.button.gap }]}>
           <IconSwap icon={icon} next={selectedIcon} swapped={on} />
-          <Text style={[type, styles.label, { color: colors.text }]} onTextLayout={onTextLayout}>
+          <Text style={[type, styles.label, { color: colors.text }]} {...lines}>
             {children}
           </Text>
         </View>

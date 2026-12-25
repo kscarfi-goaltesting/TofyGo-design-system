@@ -45,7 +45,7 @@ export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit
         {icon && <Icon icon={icon} tone={disabled ? 'inherit' : 'soft'} />}
         <TextInput
           {...kinds[kind]}
-          {...useFieldLabel(field, [suffix, left].filter(Boolean).join(' '))}
+          {...useFieldLabel({ ...field, readOnly }, [suffix, left].filter(Boolean).join(' '))}
           ref={useMergedRef(input, ref)}
           testID={testID}
           value={text}

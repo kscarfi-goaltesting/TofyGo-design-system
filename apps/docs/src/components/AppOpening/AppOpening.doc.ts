@@ -56,7 +56,7 @@ export default {
     notes: [
       'Odak almaz. Açılış bitince odağı ilk ekranın başlığına uygulama verir.',
       'Azaltılmış harekette parçalar oynamaz: son kare 150 ms\'de belirir ve uygulama hazırsa hemen biter.',
-      'Ses kapalı başlar. Açık olsa da telefon sessizdeyse duyulmaz.',
+      'Ses kapalı başlar. Açık olsa da telefon sessizdeyse duyulmaz. Web\'de tarayıcı, sayfaya ilk dokunuştan önce ses çalmaz.',
     ],
   },
   related: ['Logo', 'LoadingState', 'ScreenTransition', 'SoundWelcome'],

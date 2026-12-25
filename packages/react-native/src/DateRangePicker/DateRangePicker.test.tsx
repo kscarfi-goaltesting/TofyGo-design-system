@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { userEvent, waitFor } from '@testing-library/react-native';
 import { resetWarnings } from '@ds/core';
 import { render } from '../../test/render.tsx';
@@ -83,6 +83,18 @@ describe('DateRangePicker', () => {
     await user.press(getByRole('combobox'));
     expect(getByText('Pzt', hidden)).toBeTruthy();
     expect(getAllByText(/^(Pzt|Sal|Çar|Per|Cum|Cmt|Paz)$/, hidden)[0]).toHaveTextContent('Pzt');
+  });
+
+  it('iki kat yazıda iki haneli sayı kutusundan geniş değildir: günü Calendar gibi çizer', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 360, height: 800, scale: 3, fontScale: 2 });
+    const { getByRole, getAllByText } = await render(picker(), adult);
+    await user.press(getByRole('combobox'));
+    for (const day of ['10', '23']) {
+      const { fontSize } = StyleSheet.flatten(getAllByText(day, hidden)[0]!.props.style) as { fontSize: number };
+      // Kutu 48 px, iki haneli kalın sayı yazı boyunun 1,65 katı yer ister.
+      expect(fontSize * 2 * 1.65).toBeLessThanOrEqual(48.01);
+    }
+    window.mockRestore();
   });
 
   it('gün kutusu 48 px’tir; kapalı ve salt okunur alan açılmaz; çocuk ekranında uyarır', async () => {

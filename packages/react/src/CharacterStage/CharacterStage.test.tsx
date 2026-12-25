@@ -178,6 +178,18 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     expect(frame.width).toBeCloseTo(frame.height, 0);
   });
 
+  it('kenardan bakan karakter tam ekranda kutusunun altından taşmaz', async () => {
+    const { container, update } = await render(<CharacterStage motion="peek-in" size="xl" paused />);
+    const below = () => {
+      const [stage, frame] = ['.ds-character-stage', '.ds-character-stage__still'].map((part) => container.querySelector(part)!.getBoundingClientRect());
+      return frame!.bottom - stage!.bottom;
+    };
+    expect(below()).toBeCloseTo(0, 0);
+    // Öbür duruşların altındaki saydam pay kutunun dışında kalır.
+    await update(<CharacterStage motion="hello" size="xl" paused />);
+    expect(below()).toBeGreaterThan(1);
+  });
+
   it('aynı sahnedeki nefes ve poz, asıl hareketteki karakterin boyundadır', async () => {
     const { stand } = characterMotions.stamp;
     const { container, update } = await render(

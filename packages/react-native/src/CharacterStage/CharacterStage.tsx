@@ -138,7 +138,8 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
   // Tam ekranda karenin saydam payı yer tutmaz, figür kutusunu doldurur. Kısa ekranda başlık ve buton da sığsın diye küçülür.
   const side = full ? Math.min(sizes.xl, tallest[wide ? 'wide' : 'narrow'] * screen) : sizes[size];
   const across = !full || shown === 'pass-by' || shown === 'peek-in' || (pose && widePoses.includes(pose)) ? 1 : 1 - 2 * trim.inline;
-  const down = full ? 1 - trim.top - trim.bottom : 1;
+  // Kenardan bakan, karenin altından çıkar: altta kırpılacak pay yoktur.
+  const down = full ? 1 - trim.top - (shown === 'peek-in' ? 0 : trim.bottom) : 1;
   // Kare kutuya göre ölçülür: dar kapta kutuyla birlikte daralır. Saydam payı yandan taşar, bu pencere onu keser; üstü ve altı serbesttir.
   const view = full ? ({ top: `${(-100 * trim.top) / down}%`, height: `${100 / down}%` } as const) : styles.fill;
   const frame = full ? ({ left: `${50 - 50 / across}%`, width: `${100 / across}%`, height: '100%' } as const) : styles.fill;

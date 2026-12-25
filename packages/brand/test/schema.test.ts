@@ -1,10 +1,14 @@
 // Şemadaki her alan gerçekten sorulur: biri silinince derleme durur ve hangi dosyada hangi alanın eksik olduğunu söyler.
+// eslint-disable-next-line @typescript-eslint/triple-slash-reference -- `subset-font` kendi türleriyle gelmez
+/// <reference path="../build/subset-font.d.ts" />
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
+import subsetFont from 'subset-font';
 import { checkBrand } from '../build/check.ts';
+import { neededCharacters } from '../build/fonts.ts';
 import { defaultBrand, readBrand, type Brand } from '../build/read.ts';
 import { fieldsOf, shapes } from '../build/schema.ts';
 
@@ -62,4 +66,12 @@ test('köşe eksi olmaz, basamaklar keskinden yumuşağa sıralanır', () => {
 test('yalnızca `hex` değişince derleme susmaz: ekrana çıkan öbürüdür', () => {
   type Colors = { ref: { brand: Record<string, { $value: { hex: string } }> } };
   assert.match(swapped('tokens/color.json', (json) => void ((json as Colors).ref.brand['500']!.$value.hex = '#123456')).join(), /ref\.brand\.500: `hex` #123456 diyor, `components` #/);
+});
+
+test('fontta eksik Türkçe harf söylenir: ekranda başka fontun harfi durur, gözle zor görülür', async () => {
+  const { file } = full.fonts.faces[0]!;
+  const poor = join(folder, 'eksik.ttf');
+  writeFileSync(poor, await subsetFont(readFileSync(full.path('fonts', `${file}.ttf`)), neededCharacters.replace(/[Şğ]/g, ''), { targetFormat: 'sfnt' }));
+  const brand: Brand = { ...copy(), path: (...parts) => (parts.join('/') === `fonts/${file}.ttf` ? poor : full.path(...parts)) };
+  assert.match(errors(brand).join('\n'), /fontta şu harfler yok: ğ Ş\./);
 });

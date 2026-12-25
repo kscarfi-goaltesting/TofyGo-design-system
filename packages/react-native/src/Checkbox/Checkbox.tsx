@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { View, type HostInstance } from 'react-native';
+import { useRef, useState } from 'react';
+import { StyleSheet, View, type HostInstance } from 'react-native';
 import { useControllableState, useFresh, type CheckboxProps as CoreCheckboxProps } from '@ds/core';
 import { useTokens } from '../AppProvider/context.ts';
 import { moveFocus, useAnnounce } from '../internal/announce.ts';
@@ -7,6 +7,7 @@ import { Choice, ChoiceBox } from '../internal/choice.tsx';
 import { useRowItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldMessage, useStatusRules } from '../internal/field.tsx';
+import { focusRing } from '../internal/focus-ring.tsx';
 import { useFormProps } from '../internal/form-props.ts';
 import { MovingGroup } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -22,6 +23,7 @@ export function Checkbox({ label, hideLabel, description, checked, defaultChecke
   const turn = useFresh(message);
   const shown = useRef(false);
   const disabled = useDisabled(off);
+  const [focused, setFocused] = useState(false);
   const [on, setOn] = useControllableState({ value: checked, defaultValue: defaultChecked, onChange: field.onChange });
   useStatusRules(status, message);
   useAnnounce(message, shown);
@@ -40,13 +42,19 @@ export function Checkbox({ label, hideLabel, description, checked, defaultChecke
           size={size}
           disabled={disabled}
           onPress={() => setOn(!on)}
+          onFocusChange={setFocused}
+          ring={!message}
           control={<ChoiceBox checked={on} indeterminate={indeterminate} size={size} status={status} disabled={disabled} />}
         />
         {message && (
           // Satır cümleyi ipucu olarak zaten söyler.
           <FieldMessage aria-hidden message={message} status={status} turn={turn} lead={t.choice.box[size]} gap={t.choice.gap} />
         )}
+        {/* Cümlesi olan satırda halka ikisini birlikte sarar: cümle halkanın altında kalmaz. */}
+        {message && focused && <View aria-hidden style={[styles.ring, { marginHorizontal: -t.choice.bleed, borderRadius: t.choice.radius }, focusRing(t)]} />}
       </View>
     </MovingGroup>
   );
 }
+
+const styles = StyleSheet.create({ ring: { ...StyleSheet.absoluteFill, pointerEvents: 'none' } });
