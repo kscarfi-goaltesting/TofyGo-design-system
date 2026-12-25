@@ -62,7 +62,9 @@ const fontOf = (brand: string) => `"${readBrand(brand).fonts.faces.find(({ weigh
 export const shellFiles = (brand: string) =>
   Object.entries({ font: '/fonts', logo: '/marka', 'app-icon': '/simge' }).map(([folder, to]) => ({ from: `${outputOf(brand, 'art')}/assets/${folder}`, to }));
 
-export const favicon = '<link rel="icon" href="./simge/favicon.svg" type="image/svg+xml" />';
+const favicon = '<link rel="icon" href="./simge/favicon.svg" type="image/svg+xml" />';
+/** Örneğin çizildiği sayfa: simgesi ve hangi markayla derlendiği. Denetçiler markayı buradan okur. */
+export const previewHead = (brand: string) => `${favicon}<script>document.documentElement.dataset.brand = ${JSON.stringify(brand)};</script>`;
 
 export async function shellHead(brand: string): Promise<string> {
   const tokens = (await import(pathToFileURL(join(outputOf(brand, 'tokens'), 'native.js')).href)) as typeof Tokens;

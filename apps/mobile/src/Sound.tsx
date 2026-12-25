@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { aloud } from '@ds/player/native';
 import manifest from '@ds/player/manifest.json';
 /* eslint-disable ds/no-deep-import -- Paket dosya listesini dışarı vermez; yalnızca bu deneme sayfası okur. */
 import { musicFiles } from '../../../packages/player/generated/native/music.js';
@@ -10,9 +9,6 @@ import testSound from '../assets/deneme-sesi.m4a';
 import { createAudio } from './adapters/audio.ts';
 import { unopened } from './open-files.ts';
 import { music, player } from './player.ts';
-
-/** Kelime telefon sessizdeyken de duyulur, efekt ve müzik duyulmaz. */
-const createWord = aloud(createAudio, player);
 
 const moments = [...new Set([...Object.keys(manifest.haptics.moments), ...manifest.sounds.map(({ name }) => name)])] as MomentName[];
 const labels = { effects: 'Sounds', haptics: 'Vibration', music: 'Music' };
@@ -57,7 +53,7 @@ export function Sound() {
   const [ends, setEnds] = useState(0);
   const counted = useMemo<CreateAudio>(
     () => (source, emit) =>
-      createWord(source, (event) => {
+      createAudio(source, (event) => {
         if (event.type === 'ended') setEnds((known) => known + 1);
         emit(event);
       }),

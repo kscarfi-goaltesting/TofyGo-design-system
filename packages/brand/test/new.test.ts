@@ -94,6 +94,25 @@ test('bir renkten bütün basamaklar çıkar, kontrast geçer; oynayan renk söy
   }
 });
 
+test('renk değişince komutun kendi taslakları yenilenir, çizerin dosyası yerinde kalır', () => {
+  const drawn = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160"><path d="M0 0h640v160H0z"/></svg>\n';
+  writeFileSync(file('logo/mono-dark.svg'), drawn);
+  assert.ok(run('color', 'acme', 'brand=#1f6feb').ok);
+  const built = run('cli', 'acme');
+  assert.ok(built.ok, built.text);
+  assert.match(built.text, /taslak çizim eski görünüşte kaldı\. Yenilemek için: pnpm marka:ciz acme/);
+  const icon = readFileSync(file('app-icon/icon-512.png'));
+  const { ok, text } = run('draw', 'acme');
+  assert.ok(ok, text);
+  // Ana renk kontrast için oynayabilir: simge, markaya yazılan rengi taşır.
+  const { ref } = JSON.parse(readFileSync(file('tokens/color.json'), 'utf8')) as { ref: { brand: Record<string, { $value: { hex: string } }> } };
+  assert.ok(readFileSync(file('app-icon/favicon.svg'), 'utf8').includes(ref.brand['500']!.$value.hex));
+  assert.ok(!icon.equals(readFileSync(file('app-icon/icon-512.png'))), 'telefon simgesi eski renkte');
+  assert.equal(readFileSync(file('logo/mono-dark.svg'), 'utf8'), drawn);
+  assert.match(run('draw', 'acme').text, /eksik çizim yok/);
+  assert.doesNotMatch(run('cli', 'acme').text, /eski görünüşte/);
+});
+
 test('boş markada bir renk yeter', () => {
   assert.ok(run('new', 'bos', '--onek', 'bs').ok);
   assert.match(run('color', 'bos', 'accent=#ffcc00').text, /Önce ana rengi ver/);

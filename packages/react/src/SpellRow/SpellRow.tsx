@@ -30,7 +30,6 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   const messages = useMessages(SpellRowTexts);
   const letterTileMessages = useMessages(LetterTileTexts);
   const audioButtonMessages = useMessages(AudioButtonTexts);
-  const words = messages;
   const moment = useMoment();
   const reduced = useReducedMotion();
   const spell = useSpell({ word, letters, onCorrect, onNotYet });
@@ -111,7 +110,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
       {showTime && <Time running={!isDone} />}
       {/* Ad kelimeyi söylemez: çocuk onu dinleyerek bulur. */}
       {audio !== undefined && <AudioButton text={word} label={audioButtonMessages.play} source={audio} />}
-      <div className="ds-spell-row__word" role="group" aria-label={words.word}>
+      <div className="ds-spell-row__word" role="group" aria-label={messages.word}>
         {groups.map((parts) => (
           <span key={parts[0]![0]} className="ds-spell-row__part">
             {parts.map((part) => (
@@ -128,8 +127,8 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
                       status={status === 'correct' || status === 'not-yet' ? status : 'idle'}
                       name={
                         !held
-                          ? `${place}, ${words.empty}`
-                          : withWord((text) => (status === 'filled' ? `${words.takeBackLetter(text)}, ${place}` : `${letterTileMessages.letter(text)}, ${letterTileMessages[status === 'correct' ? 'correct' : 'not-yet']}`), held.letter)
+                          ? `${place}, ${messages.empty}`
+                          : withWord((text) => (status === 'filled' ? `${messages.takeBackLetter(text)}, ${place}` : `${letterTileMessages.letter(text)}, ${letterTileMessages[status === 'correct' ? 'correct' : 'not-yet']}`), held.letter)
                       }
                       next={slot === next}
                       wave={isDone ? position(slot) - 1 : undefined}
@@ -142,7 +141,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
           </span>
         ))}
       </div>
-      <div className="ds-spell-row__tray" role="group" aria-label={words.tray}>
+      <div className="ds-spell-row__tray" role="group" aria-label={messages.tray}>
         {letters.map(({ id: letter, letter: text }) => {
           const placed = spell.isPlaced(letter);
           return (
@@ -158,7 +157,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
         })}
       </div>
       <p className="ds-spell-row__message" role="status">
-        {outcome ? <span key={outcome + spell.attempts}>{words[outcome]}</span> : <span className="ds-hidden">{said}</span>}
+        {outcome ? <span key={outcome + spell.attempts}>{messages[outcome]}</span> : <span className="ds-hidden">{said}</span>}
       </p>
     </div>
   );

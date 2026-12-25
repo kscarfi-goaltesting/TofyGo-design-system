@@ -1,8 +1,9 @@
-import { userEvent } from '@testing-library/react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 import { answerOptionStatuses } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
+import { Grid } from '../Grid/Grid.tsx';
 import { AnswerOption } from './AnswerOption.tsx';
 
 const user = userEvent.setup();
@@ -72,6 +73,23 @@ describe('AnswerOption', () => {
     expect(short.flexShrink).toBe(0);
     expect(long.width).toBeGreaterThan(short.width * 1.5);
     expect((await least('a cat and a dog and a bird')).width).toBe(short.width);
+  });
+
+  it('ızgaranın gözünü doldurur, çizimi kart genişledikçe büyür', async () => {
+    const screen = await render(
+      <Grid itemWidth="xs" maxColumns={2}>
+        <AnswerOption value="apple" label="an apple" word="apple" layout="grid" onChoose={() => {}} />
+      </Grid>,
+    );
+    expect(screen.getByRole('radio')).toHaveStyle({ flex: 1, minWidth: 0 });
+    const caption = screen.getByText('an apple').parent!;
+    const picture = () => (StyleSheet.flatten(screen.container.queryAll((node) => node.type === 'Image')[0]!.props.style) as { width: number }).width;
+    const seen: number[] = [];
+    for (const width of [127, 232, 400]) {
+      await fireEvent(caption, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 26 } } });
+      seen.push(picture());
+    }
+    expect(seen).toEqual([96, 139, 160]);
   });
 
   it('uygulamanın açtığı cevap seçili sayılmaz, sözü iki dizilişte de okunur', async () => {

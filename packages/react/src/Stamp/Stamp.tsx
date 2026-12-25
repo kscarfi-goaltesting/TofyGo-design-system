@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { loadPrintedStamp, loadStamp } from '@ds/art';
 import { stampBox, stampOutline, StampTexts, stampTurn, useCityName, useMessages, useMoment, type StampProps as CoreStampProps } from '@ds/core';
 import { Announce } from '../internal/announce.tsx';
@@ -16,6 +16,9 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
   const name = useCityName()(city);
   const stamped = state === 'stamped';
   const { playing, end } = usePlaying(animated && stamped ? city : null);
+  // Boş yer, damganın çizimi inene kadar durur: damganın yeri bir an bile boş kalmaz. Baştan basılı duran damga boş yer göstermez.
+  const [waited, setWaited] = useState(false);
+  if ((!stamped || playing) && !waited) setWaited(true);
   // Büyük boyda baskının titrek kenarı ve eksik mürekkebi görünür.
   const [load, art] = size === 'xl' ? [loadPrintedStamp, `printed-${city}`] : [loadStamp, city];
   return (
@@ -36,7 +39,7 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
       }}
     >
       <span className="ds-stamp__body" {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': stamped ? messages.stamped(name) : messages.empty(name) })}>
-        {(!stamped || playing) && (
+        {waited && (
           <span className="ds-stamp__place">
             <svg viewBox={`0 0 ${stampBox} ${stampBox}`} aria-hidden="true" focusable="false">
               <path d={stampOutline} />

@@ -85,11 +85,13 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, size = 'md', 
     const center = (behavior: ScrollBehavior) => box.scrollTo({ left: tab.offsetLeft - (box.clientWidth - tab.offsetWidth) / 2, behavior });
     center(placed.current && !reduced ? 'smooth' : 'auto');
     placed.current = true;
-    // Gözlemci bağlanınca bir kez kendiliğinden çalışır: o ilk haber, başlayan kaymayı kesmesin.
-    let isTold = false;
+    // Gözlemci bağlanınca kendiliğinden bir kez haber verir. Ölçü değişmediyse yer de değişmez: başlayan kayma kesilmez.
+    const measure = () => `${box.clientWidth} ${box.scrollWidth}`;
+    let last = measure();
     const observer = new ResizeObserver(() => {
-      if (isTold) center('auto');
-      isTold = true;
+      if (measure() === last) return;
+      last = measure();
+      center('auto');
     });
     observer.observe(box);
     if (box.firstElementChild) observer.observe(box.firstElementChild);

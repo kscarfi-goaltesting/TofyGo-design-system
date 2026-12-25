@@ -59,11 +59,9 @@
       "$description": "Buton ile altındaki cümlenin arası"
     },
     "message-width": {
-      "$type": "dimension",
-      "$value": {
-        "value": 200,
-        "unit": "px"
-      }
+      "$type": "number",
+      "$value": 5,
+      "$description": "Butonun altındaki sözün en dar hâli, yazı boyunun katı: söz üç kısa satıra iner. Büyük butonlarda söz butondan geniş olmaz, buton yerinden kaymaz"
     },
     "message": {
       "$type": "typography",

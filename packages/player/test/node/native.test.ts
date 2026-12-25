@@ -19,11 +19,12 @@ async function open(os: 'ios' | 'android', { on = { effects: true, haptics: true
 }
 
 describe.each(['ios', 'android'] as const)('%s: ses', (os) => {
-  test('kapalıyken hiçbir dosya yüklenmez, ses ayarına dokunulmaz', async () => {
+  test('kapalıyken hiçbir dosya yüklenmez, yalnızca kelime sessizde de duyulsun diye ayar açılır', async () => {
     const { phone, player } = await open(os, { on: {} });
     await loaded();
     expect(player.play('press')).toBe(0);
-    expect([phone.players, phone.modes]).toEqual([[], []]);
+    expect(phone.players).toEqual([]);
+    expect(phone.modes.map(({ silent }) => silent)).toEqual([true]);
   });
 
   test('açılınca sırayla yüklenir, bir dosyanın bir oynatıcısı olur, sayısı sınırlıdır', async () => {
@@ -206,11 +207,13 @@ describe.each(['ios', 'android'] as const)('%s: ses', (os) => {
     expect([press.playing, press.seeks]).toEqual([true, seeks]);
   });
 
-  test('ses ayarı bir kez verilir: kelime sessizde de duyulur, başka uygulamanın sesi durmaz', async () => {
+  test('efekt açıkken telefonun sessiz tuşu sayılır; kapanınca kelime için ses yine açılır', async () => {
     const { phone, player } = await open(os);
     await loaded();
-    expect(phone.modes.map(({ silent }) => silent)).toEqual([true]);
+    expect(phone.modes.at(-1)?.silent).toBe(false);
     player.settings.set({ effects: false });
+    await pass(300);
+    expect(phone.modes.at(-1)?.silent).toBe(true);
   });
 });
 

@@ -4,6 +4,7 @@ import { AccessibilityInfo, StyleSheet, type HostInstance } from 'react-native';
 import { speakButtonSizes, useSpeech, type CreateSpeech, type SpeechAdapterEvent } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { PressedPartContext } from '../internal/screen.ts';
 import { SpeakButton } from './SpeakButton.tsx';
 
@@ -60,6 +61,17 @@ describe('SpeakButton', () => {
     expect(getByText('I heard you.')).toBeTruthy();
     expect(said.mock.calls.map(([sentence]) => sentence)).toEqual(['One moment…', 'Your turn. I’m listening.', 'One moment…', 'I heard you.']);
     said.mockRestore();
+  });
+
+  it('önceki yüz yenisi gelirken söner: butonun içi boş kalmaz', async () => {
+    const at = (phase: 'idle' | 'listening') => <SpeakButton text="cat" phase={phase} onStart={nothing} onStop={nothing} />;
+    const { container, update } = await render(at('idle'));
+    const leaving = () => container.queryAll((node) => styleOf(node).position === 'absolute' && styleOf(node).animationName !== undefined);
+    expect(leaving()).toHaveLength(0);
+    await update(at('listening'));
+    expect(leaving().map(styleOf)).toMatchObject([{ opacity: 0, animationName: [{ from: { opacity: 1 }, to: { opacity: 0 } }] }]);
+    // Sönünce kalkar: görünmeyen bir şey oynamaz.
+    await waitFor(() => expect(leaving()).toHaveLength(0));
   });
 
   it('duyulmayınca basamak basamak yardım eder: örnek, yavaş örnek ve parçalar, sonra başka yol', async () => {

@@ -20,10 +20,14 @@ interface PieceProps {
   /** Çiftin sonra basan parçası. */
   second: boolean;
   joins: boolean;
+  /** Satırın boyu: en uzun yazılı parçanınki. */
+  height: number;
+  /** Parçanın kendi içeriğiyle istediği boy. */
+  onNeed: (height: number) => void;
   onPress: () => void;
 }
 
-function Piece({ item, status, second, joins, onPress }: PieceProps) {
+function Piece({ item, status, second, joins, height, onNeed, onPress }: PieceProps) {
   const words = useMessages(WordCardTexts);
   const lit = status === 'correct' || status === 'not-yet';
   const t = useLitTokens(lit);
@@ -46,11 +50,13 @@ function Piece({ item, status, second, joins, onPress }: PieceProps) {
         line={line}
         aria-label={mark ? `${item.text}, ${words[mark]}` : item.text}
         accessibilityLanguage={mark ? undefined : 'en'}
-        style={[styles.piece, { minHeight: token.height, padding: token.padding - line, borderWidth: line, borderColor: t.wordFace.border.default, backgroundColor: t.wordFace.fill.default }]}
+        style={[styles.piece, { minHeight: height, padding: token.padding - line, borderWidth: line, borderColor: t.wordFace.border.default, backgroundColor: t.wordFace.fill.default }]}
       >
         <Lit on={lit}>
           <StateLayer {...state} radius={token.radius} boxLine={line} delay={delay} />
-          <WordFace text={item.text} word={item.word} source={item.source} size={picture ? 'sm' : 'md'} caption={!picture || matched} spot={!lit} />
+          <View onLayout={({ nativeEvent }) => onNeed(nativeEvent.layout.height + 2 * token.padding)} style={styles.face}>
+            <WordFace text={item.text} word={item.word} source={item.source} size={picture ? 'sm' : 'md'} caption={!picture || matched} spot={!lit} />
+          </View>
           <FaceBadge status={mark} delay={delay} />
         </Lit>
       </PressBox>
@@ -82,6 +88,10 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, style, 
     },
   });
   const { selected, notYet } = game;
+  // Satırlar eşittir: bir yazı alt satıra inse de iki sütun hizada kalır. Web'de `grid-auto-rows: 1fr`.
+  const [needs, setNeeds] = useState<Record<string, number>>({});
+  const height = Math.max(token.height, ...left.map(({ id }) => needs[`left ${id}`] ?? 0), ...right.map(({ id }) => needs[`right ${id}`] ?? 0));
+  const need = (key: string, tall: number) => setNeeds((held) => (held[key] === tall ? held : { ...held, [key]: tall }));
 
   // Eşleşmeyen ikili okunacak kadar durur, sonra sessizce kapanır. Yeni dokunuş beklemez.
   const settle = useEffectEvent(game.settle);
@@ -105,6 +115,8 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, style, 
           status={game.status(side, item)}
           second={(firsts[item.pairId] ?? side) !== side}
           joins={selected !== null && selected.side !== side}
+          height={height}
+          onNeed={(tall) => need(`${side} ${item.id}`, tall)}
           onPress={() => {
             if (selected && selected.side !== side) setFirsts((held) => ({ ...held, [item.pairId]: selected.side }));
             game.select(side, item.id);
@@ -136,5 +148,6 @@ const styles = StyleSheet.create({
   column: { flex: 1 },
   grow: { flexGrow: 1 },
   piece: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },
+  face: { alignSelf: 'stretch' },
   message: { textAlign: 'center' },
 });

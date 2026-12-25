@@ -75,10 +75,23 @@
 
 .ds-speak-button__face {
   display: grid;
+  grid-area: 1 / 1;
   place-items: center;
   animation:
     ds-settle var(--ds-motion-check) both,
     ds-fade var(--ds-motion-fade) both;
+}
+
+/* Önceki yüz yenisinin altında söner. Hareket oynamıyorsa hiç görünmez. */
+.ds-speak-button__face:where([data-last]) {
+  opacity: 0;
+  animation: ds-speak-button-leave var(--ds-motion-fade);
+}
+
+@keyframes ds-speak-button-leave {
+  from {
+    opacity: 1;
+  }
 }
 
 .ds-speak-button__text {

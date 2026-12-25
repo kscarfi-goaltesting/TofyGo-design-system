@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { ProcessFrames, type ProcessFramesProps } from './ProcessFrames.tsx';
 
@@ -113,6 +114,20 @@ describe('ProcessFrames', () => {
     expect(tops()).toBe(1);
   });
 
+  it('dar telefonda cümle görselin yanında durur, uzun kelime sığmazsa bölünmez, altına iner', async () => {
+    const frames = ['The rock stopped the water.', 'Underground water rises.'].map((caption, index) => ({ ...frame(answer[index]!), caption }));
+    const { container } = await render(
+      <div style={{ width: 272 }}>
+        <ProcessFrames label="How it grows" frames={frames} answer={['a', 'b']} />
+      </div>,
+    );
+    const beside = [...container.querySelectorAll('.ds-process-frames__grip')].map((grip) => {
+      const [picture, text] = [...grip.children].map((part) => part.getBoundingClientRect());
+      return text!.left >= picture!.right;
+    });
+    expect(beside).toEqual([true, false]);
+  });
+
   it('denetimin sonucu tek cümleyle duyurulur, taşınan kare yeni yerini söyler', async () => {
     const screen = await render(<ProcessFrames {...props('bacd')} />);
     const said = () => screen.getByRole('status').element().textContent;
@@ -167,5 +182,15 @@ describe('ProcessFrames', () => {
     document.documentElement.style.fontSize = '200%';
     await vi.waitFor(() => expect(columns()).toBe(1));
     document.documentElement.style.fontSize = '';
+  });
+
+  it.skipIf(!canForceColors)('zorunlu renklerde durum çizgisi kartın kenarına oturur, iç içe iki çerçeve olmaz', async () => {
+    const { container } = await render(<ProcessFrames {...props('bacd', { checked: true })} />);
+    await withForcedColors(async () => {
+      for (const card of container.querySelectorAll('.ds-process-frames__card')) {
+        const [box, line] = [card, card.querySelector('.ds-state')!].map((element) => element.getBoundingClientRect());
+        expect([line!.left, line!.top, line!.width, line!.height]).toEqual([box!.left, box!.top, box!.width, box!.height]);
+      }
+    });
   });
 });

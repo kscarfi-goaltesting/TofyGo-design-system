@@ -2,7 +2,6 @@ import { createAudioPlayer, type AudioSource } from 'expo-audio';
 import { AppState } from 'react-native';
 import { musicFiles } from '../generated/native/music.js';
 import { mix, type Music, type MusicName, type Track } from './mix.ts';
-import { shareSpeaker } from './native/mode.ts';
 import type { SoundPlayer } from './player.ts';
 
 export type { Music, MusicName } from './mix.ts';
@@ -13,7 +12,6 @@ const files = musicFiles as Readonly<Record<MusicName, AudioSource>>;
 const step = 20;
 
 function trackOf(name: MusicName, lost: () => void): Track | undefined {
-  shareSpeaker();
   const player = createAudioPlayer(files[name], { updateInterval: 60_000, keepAudioSessionActive: true });
   player.loop = true;
   player.volume = 0;
@@ -25,17 +23,22 @@ function trackOf(name: MusicName, lost: () => void): Track | undefined {
     if (state === 'active') player.play();
   });
   const end = () => {
+    arrive();
     clearInterval(timer);
     watch.remove();
     app.remove();
     player.remove();
   };
-  const watch = player.addListener('playbackStatusUpdate', ({ error }) => {
+  let arrive = () => {};
+  const ready = new Promise<void>((done) => (arrive = done));
+  const watch = player.addListener('playbackStatusUpdate', ({ error, isLoaded }) => {
+    if (isLoaded || error) arrive();
     if (!error) return;
     end();
     lost();
   });
   return {
+    ready,
     to(goal, ms) {
       clearInterval(timer);
       const from = level;

@@ -55,7 +55,7 @@ test('eski renk hiçbir çıktıda kalmaz', async () => {
   }
 });
 
-test('aynı ad iki kez yazılırsa durur (Leeward’da sessizce ezilmişti)', async () => {
+test('aynı ad iki kez yazılırsa durur', async () => {
   const twice = '{"space":{"$type":"dimension","xs":{"$value":"{ref.space.2}"},"xs":{"$value":"{ref.space.4}"}}}';
   await assert.rejects(loadTokens({ overrides: { 'semantic/dimension.json': twice } }), /"space\.xs" iki kez/);
 });

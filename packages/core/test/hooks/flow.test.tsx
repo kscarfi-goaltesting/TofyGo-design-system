@@ -1,11 +1,12 @@
 import { settleTouch } from '@ds/brand';
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, renderHook } from 'vitest-browser-react';
 import { configure } from 'vitest-browser-react/pure';
 import {
   celebrationTimeline,
   createCharacterStageRegistry,
+  PlayerContext,
   resetWarnings,
   timing,
   useAnswerFlow,
@@ -14,6 +15,7 @@ import {
   useCelebrationTimeline,
   useDayDone,
   useFrameOrder,
+  useHeldMoment,
   useInkCounter,
   useJourney,
   useLessonProgress,
@@ -385,8 +387,8 @@ describe('sıralama, ekran geçişi ve kutlamanın anları', () => {
     expect(result.current).toMatchObject({ run: 1, playing: false, leaving: null });
   });
 
-  it('görev ezgisi son akoru damganın ve patinin vurduğu karede çalacak kadar erken başlar', () => {
-    // Damga 320. ms'de basar: ezgi onunla birlikte başlar. Pati 1060. ms'de çakar: ezgi onu bekler.
+  it('görev ezgisi son akoru damganın ve karakterin elinin vurduğu karede çalacak kadar erken başlar', () => {
+    // Damga 320. ms'de basar: ezgi onunla birlikte başlar. Karakter 1060. ms'de el çakar: ezgi onu bekler.
     expect(celebrationTimeline('stamp', 320, 3)).toEqual({ melody: 0, stamp: 0, first: 400, title: 730, ink: 950 });
     expect(celebrationTimeline('high-five', 1060, 1)).toEqual({ melody: 740, stamp: 740, first: 1140, title: 1250, ink: 1470 });
     // Karakteri olmayan markada bekleyecek vuruş yoktur.
@@ -397,6 +399,22 @@ describe('sıralama, ekran geçişi ve kutlamanın anları', () => {
     const { melody, stamp, first, title } = celebrationTimeline('jump', 270, 0);
     // Başlık yerine oturmadan değer: markanın eğrisi hedefi ilk geçtiği anda vurur.
     expect([melody, stamp + timing.stampLand, first + 270, Math.round(title + timing.place * settleTouch)]).toEqual([0, 760, 1080, 1700]);
+  });
+
+  it('süren sonuç bitmeden açılan kutlama onu bekler; oynatıcı yoksa beklemez', async () => {
+    vi.useFakeTimers();
+    let left = 250;
+    const wrapper = ({ children }: { children: ReactNode }) => <PlayerContext value={{ play: () => 0, wait: () => left }}>{children}</PlayerContext>;
+    const { result, act } = await renderHook(() => useHeldMoment('task-done'), { wrapper });
+    expect(result.current).toBe(true);
+    await act(() => vi.advanceTimersByTime(249));
+    expect(result.current).toBe(true);
+    left = 0;
+    await act(() => vi.advanceTimersByTime(1));
+    expect(result.current).toBe(false);
+    const alone = await renderHook(() => useHeldMoment('task-done'));
+    expect(alone.result.current).toBe(false);
+    vi.useRealTimers();
   });
 
   it('ezgi vaktinde bir kez istenir; hareket atlanırsa istenmez, son kare hemen görünür', async () => {

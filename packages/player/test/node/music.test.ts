@@ -106,3 +106,36 @@ test('"Dene" kapalıyken dört saniye çalar, çalan müziği bozmaz', () => {
   expect(ended).toEqual([first]);
   expect(recorder.settings.get().music).toBe(false);
 });
+
+test('"sıra sende" başlayınca müzik kayıttan önce susar; kayıt açılmazsa geri gelir', () => {
+  const gate = createSoundGate();
+  const recorder = createRecorder({ gate, settings: { effects: true, music: true } });
+  const levels: [level: number, ms: number][] = [];
+  mix(recorder, () => ({ to: (level, ms) => void levels.push([level, ms]), end() {} })).music.start(first);
+  const length = recorder.play('your-turn');
+  expect(levels.at(-1)).toEqual([0, 80]);
+  const done = gate.record(() => {});
+  vi.advanceTimersByTime(length + 1000);
+  expect(levels.at(-1)).toEqual([0, 80]);
+  done();
+  expect(levels.at(-1)).toEqual([1, 400]);
+  recorder.play('your-turn');
+  vi.advanceTimersByTime(length + 399);
+  expect(levels.at(-1)).toEqual([0, 80]);
+  vi.advanceTimersByTime(1);
+  expect(levels.at(-1)).toEqual([1, 400]);
+});
+
+test('yavaş ağda örneğin süresi parça duyulunca başlar; ayar değişince örnek biter', async () => {
+  const recorder = createRecorder({ gate: createSoundGate() });
+  const ended: string[] = [];
+  mix(recorder, (name) => ({ ready: new Promise((done) => setTimeout(done, 6000)), to() {}, end: () => void ended.push(name) }));
+  const sample = recorder.settings.preview('music');
+  await pass(6000);
+  await expect(sample).resolves.toBe(4000);
+  await pass(3000 + cross);
+  expect(ended).toEqual([]);
+  recorder.settings.set({ effects: false });
+  await pass(cross);
+  expect(ended).toEqual([first]);
+});

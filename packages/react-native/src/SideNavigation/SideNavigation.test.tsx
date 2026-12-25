@@ -55,7 +55,7 @@ describe('SideNavigation', () => {
 
   it('alt bölüm ikonlarla aynı çizgide başlar', async () => {
     const { getByTestId, getByRole } = await render(<SideNavigation size="md" items={items} value="class" footer={<View testID="foot" />} />);
-    expect(StyleSheet.flatten(getByTestId('foot').parent!.props.style as never as { paddingHorizontal: number }).paddingHorizontal).toBe(styleOf(getByRole('tab', { name: 'Class 4B' })).paddingHorizontal);
+    expect(styleOf(getByTestId('foot').parent!).paddingHorizontal).toBe(styleOf(getByRole('tab', { name: 'Class 4B' })).paddingHorizontal);
   });
 
   it('öğelerin arasında 8 nokta kalır', async () => {

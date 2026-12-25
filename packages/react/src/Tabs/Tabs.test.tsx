@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
@@ -67,7 +67,27 @@ describe('Tabs', () => {
     const box = () => getByRole('tab', { name: 'Rio' }).element().getBoundingClientRect();
     expect(box().left).toBeGreaterThan(390);
     await page.viewport(390, 600);
-    await expect.poll(() => box().right).toBeLessThanOrEqual(391);
+    await expect.poll(() => box().right, { timeout: 2500 }).toBeLessThanOrEqual(391);
+  });
+
+  it('kap daha ilk karede daralırsa da seçilen sekme görünür yere gelir', async () => {
+    function Shrinking() {
+      const box = useRef<HTMLDivElement>(null);
+      useEffect(() => {
+        box.current!.style.inlineSize = '300px';
+      }, []);
+      return (
+        <div ref={box} data-testid="box" style={{ inlineSize: 380 }}>
+          <Tabs label="Cities" tabs={['Istanbul', 'London', 'Tokyo', 'New York', 'Rio'].map((city) => ({ id: city, label: city, content: city }))} defaultValue="Tokyo" />
+        </div>
+      );
+    }
+    const { getByRole, getByTestId } = await render(<Shrinking />);
+    const middle = (element: Element) => {
+      const { left, width } = element.getBoundingClientRect();
+      return left + width / 2;
+    };
+    await expect.poll(() => Math.abs(middle(getByRole('tab', { name: 'Tokyo' }).element()) - middle(getByTestId('box').element())), { timeout: 2500 }).toBeLessThan(2);
   });
 
   it('seçili sekme listeden çıkınca ilk açık sekme gösterilir', async () => {

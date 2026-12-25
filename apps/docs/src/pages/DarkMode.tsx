@@ -89,7 +89,7 @@ export function DarkModePage() {
             'Karartılmış sarı, yeşil ve mercan çamura döner. Bu yüzden kart karartılmaz.',
             'Sırası gelmemiş oyun ve bekleyen şık koyu kalır: ışığı henüz yanmamıştır.',
             'Bütün ekranı kaplayan renk geceye döner. Gözü yoran, geniş ve parlak alandır.',
-            'Kendi kartınızda `Surface` kullanın. `paper`, `sun`, `mint` ve `coral` tonunu kendisi ışıklı tutar.',
+            'Kendi kartınızda `Surface` kullanın. `record`, `notice`, `success` ve `play` tonunu kendisi ışıklı tutar.',
           ].map((text) => plainCode(text))}
         />
       </Section>

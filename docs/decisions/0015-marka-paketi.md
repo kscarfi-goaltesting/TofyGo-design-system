@@ -26,10 +26,14 @@ Sistem TofyGo için yazılmıştı ve TofyGo'yu her yerde taşıyordu: token adl
 | Ürün bileşeni | `CharacterStage`, `PassportPage`, `Stamp`, `CityWindow` | Yuvasını bilir, çizimi markadan ister |
 | Birleşik bileşen | `Dialog`, `DatePicker`, `Table` | Hayır |
 | Temel bileşen | `Button`, `TextField`, `Badge` | Hayır |
-| Temel parça | `internal/press`, `internal/field` | Hayır |
+| Ortak parça | `internal/press`, `internal/field` | Hayır |
 | Bileşen token'ı | `button.primary.fill` | Hayır |
 | Anlamsal token | `fill.primary.default` | Hayır, ad iş söyler |
 | Marka | `ref.brand.500`, `emblem.json`, `sounds.json` | Kendisi |
+
+Ortak parça ikon, yazı ya da buton isterse temel bileşeni kullanır: `internal/field` içinde `Icon` durur. İki parça daha üstünü kullanır ve denetimde adıyla yazılıdır: `navigation` (`Tooltip`) ile `word-audio` (`AudioButton`). Onları yalnızca o katmanın bileşenleri okur.
+
+Token'da da bağ aşağı gider: bileşen anlamsalı, anlamsal hamı okur, ham kimseyi okumaz. Ters bağda derleme durur.
 
 Paketlerin sırası da sabittir: `brand`, `tokens`, `icons` → `art`, `motion` → `core` → `react`, `react-native`.
 

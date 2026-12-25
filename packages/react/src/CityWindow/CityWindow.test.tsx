@@ -68,7 +68,14 @@ describe('CityWindow', () => {
     await expect.poll(() => container.querySelector('.ds-emblem')).not.toBeNull();
     expect(container.querySelector('image')).toBeNull();
     await getByRole('button').click();
-    expect(container.querySelector('[data-motion-name="pass-by"]') !== null).toBe(hasCharacter);
+    const character = container.querySelector('[data-motion-name="pass-by"]');
+    expect(character !== null).toBe(hasCharacter);
+    // Pencerenin bir ucundan girer, öbür ucundan çıkar; görünmeyen bir çizgide kesilmez.
+    if (character) {
+      const [stage, scene] = [character, container.querySelector('.ds-city-window__scene')!].map((element) => element.getBoundingClientRect());
+      expect([stage!.left, stage!.right]).toEqual([scene!.left, scene!.right]);
+      expect(stage!.top + stage!.height / 2).toBeCloseTo(scene!.top + scene!.height / 2, 0);
+    }
     // Maskotu olmayan markada beklenecek yürüyüş yoktur, kapı hemen açılır.
     expect(enter).toHaveBeenCalledTimes(hasCharacter ? 0 : 1);
     await userEvent.click(document.body);

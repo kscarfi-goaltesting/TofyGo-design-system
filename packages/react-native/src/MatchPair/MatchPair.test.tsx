@@ -1,6 +1,6 @@
-import { act, userEvent, within } from '@testing-library/react-native';
+import { act, fireEvent, userEvent, within } from '@testing-library/react-native';
 import type { MatchPairItem } from '@ds/core';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { MatchPair } from './MatchPair.tsx';
 
@@ -47,6 +47,18 @@ describe('MatchPair', () => {
     expect(l.getByRole('button', { name: 'key' })).toBeTruthy();
     expect(getByText('Not a pair yet.')).toBeTruthy();
     expect(play.mock.calls).toEqual([['select']]);
+  });
+
+  it('bir yazı alt satıra inince bütün satırlar onun boyuna gelir: iki sütun hizada kalır', async () => {
+    const { getAllByRole } = await render(<MatchPair label="Match the words" left={left} right={right} />);
+    const pieces = getAllByRole('button');
+    const heights = () => pieces.map((piece) => StyleSheet.flatten(piece.props.style as { minHeight: number }).minHeight);
+    expect(heights()).toEqual([96, 96, 96, 96]);
+    const face = pieces[2]!.queryAll((node) => typeof node.props.onLayout === 'function')[0]!;
+    await fireEvent(face, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 100, height: 110 } } });
+    expect(heights()).toEqual([126, 126, 126, 126]);
+    await fireEvent(face, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 200, height: 26 } } });
+    expect(heights()).toEqual([96, 96, 96, 96]);
   });
 
   it('kelimeler İngilizce okunur, sütun klavye ipucunu taşır', async () => {

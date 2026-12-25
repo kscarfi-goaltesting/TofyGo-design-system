@@ -104,10 +104,24 @@ const cases = {
       `<Button variant="danger" icon={TrashIcon}>Delete</Button>`,
       `<Button variant="danger">Delete class 4B</Button>`,
       `<Stack><Button variant="danger" icon={TrashIcon}>Delete class 4B</Button><Button variant="danger" icon={TrashIcon}>Delete class 5A</Button></Stack>`,
+      `<Stack><Button variant="danger" icon={TrashIcon}>Delete class 4B</Button><IconButton variant="danger" icon={TrashIcon} label="Delete class 5A" /></Stack>`,
+      `<Stack>{canDelete && <Button variant="danger" icon={TrashIcon}>Delete class 4B</Button>}{canReset && <Button variant="danger" icon={TrashIcon}>Reset the scores</Button>}</Stack>`,
+      `<Stack>{classes.map((one) => <Button key={one.id} variant="danger" icon={TrashIcon}>Delete {one.name}</Button>)}</Stack>`,
+      `<Button variant="danger" icon={TrashIcon}>{'Delete'}</Button>`,
+      `<Button variant="danger" icon={TrashIcon}>{busy ? 'Deleting class 4B' : 'Delete'}</Button>`,
+      `<IconButton variant="danger" icon={TrashIcon} label="Remove" />`,
+      `<Link href="/account" tone="danger">Delete</Link>`,
+      `<AlertDialog title="Delete class 4B?" confirmLabel="Yes" />`,
     ],
     passes: [
       `<Button variant="danger" icon={TrashIcon}>Delete class 4B</Button>`,
       `<Button variant="danger" icon={TrashIcon}>{messages.remove(name)}</Button>`,
+      `<Button variant="danger" icon={TrashIcon}>Delete {name}</Button>`,
+      `<Stack>{step === 1 ? <Button variant="danger" icon={TrashIcon}>Delete class 4B</Button> : <Button variant="danger" icon={TrashIcon}>Delete class 5A</Button>}</Stack>`,
+      `<Stack>{sure && <Button variant="danger" icon={TrashIcon}>Delete class 4B</Button>}{!sure && <Button variant="danger" icon={TrashIcon}>Delete class 5A</Button>}</Stack>`,
+      `<Stack>{step === 1 && <Button variant="danger" icon={TrashIcon}>Delete class 4B</Button>}{step === 2 && <Button variant="danger" icon={TrashIcon}>Delete class 5A</Button>}</Stack>`,
+      `<Stack>{classes.map((one) => <Link key={one.id} href={one.url} tone="danger">Delete {one.name}</Link>)}</Stack>`,
+      `<AlertDialog title="Delete class 4B?" confirmLabel="Delete class 4B" />`,
       `<Stack><Button variant="danger" icon={TrashIcon}>Delete the account</Button><Dialog title="Delete the account"><Button variant="danger" icon={TrashIcon}>Delete the account</Button></Dialog></Stack>`,
     ],
   },
@@ -184,8 +198,8 @@ test('kırmızı ayrıca söylenir ve danger rolüne götürür', async () => {
     assert.ok(found.message.includes(`Use ${token}:`), `${code} → ${found.message}`);
   }
   // Turuncu, pembe, mor ve soluk mercan kırmızı değildir.
-  for (const color of ['#8250df', '#ffd966', '#ff9d3b', '#e8a0c8', '#2f6b3b', '#fde3e1']) assert.equal(isRed(color), false, color);
-  for (const color of ['#c00', '#c62838', '#f44336', 'rgb(200 0 0)', 'red']) assert.equal(isRed(color), true, color);
+  for (const color of ['#8250df', '#ffdd55', '#ff9d3b', '#e8a0c8', '#2e7a44', '#fde3e1']) assert.equal(isRed(color), false, color);
+  for (const color of ['#c00', '#c4202f', '#f44336', 'rgb(200 0 0)', 'red']) assert.equal(isRed(color), true, color);
 });
 
 test('açık yollar paketlerin exports alanıyla aynıdır', () => {

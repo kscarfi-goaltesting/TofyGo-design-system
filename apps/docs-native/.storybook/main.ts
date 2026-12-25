@@ -4,7 +4,7 @@ import argTypes from '../../docs/.storybook/arg-types.ts';
 import directImports from '../../docs/.storybook/direct.ts';
 import { storySorts } from '../../docs/.storybook/order.ts';
 import { aliasList, brandWords } from '../../docs/.storybook/brand.ts';
-import { favicon, shellFiles, shellHead } from '../../docs/.storybook/dress.ts';
+import { previewHead, shellFiles, shellHead } from '../../docs/.storybook/dress.ts';
 import { brandAliases, brandList, brandPlugin, chosenBrand, defaultBrand } from '../../../packages/brand/build/choose.ts';
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url));
@@ -21,7 +21,7 @@ const config: StorybookConfig = {
   typescript: { reactDocgen: false },
   staticDirs: shellFiles(brand),
   managerHead: async (head) => `${head}${await shellHead(brand)}`,
-  previewHead: (head) => `${head}${favicon}`,
+  previewHead: (head) => `${head}${previewHead(brand)}`,
   viteFinal: (config) => {
     config.resolve ??= {};
     config.resolve.alias = [

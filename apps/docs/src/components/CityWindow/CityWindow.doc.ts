@@ -36,6 +36,7 @@ export default {
     moments: [
       { when: 'Fare gelince', what: 'Şehrin parmağı 8 px kalkar.', tokens: ['motion.lift'] },
       { when: 'Dokununca', what: 'Parmak ortaya gelir ve pencereyi kaplar. 3000 ms sürer.', tokens: ['ease.flow'] },
+      { when: 'Dar kapta dokununca', what: 'Tofy pencerenin bir ucundan girer, öbür ucundan çıkar. 2400 ms sürer.', tokens: [] },
       { when: 'Yeniden dokununca', what: 'Beklemeden şehre girilir.', tokens: [] },
     ],
   },

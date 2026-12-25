@@ -96,13 +96,16 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
   const plays = stage.phase !== 'still';
   const now = stage.phase === 'breathing' && rested === turn ? played : stage.motion;
   const { loop, moment: own, cues } = characterMotions[now];
-  const run = `${now}|${turn}|${plays}`;
-  const [drawn, setDrawn] = useState<string | null>(null);
+  const run = `${now}|${turn}`;
+  /** Çizimi açılıp ekrana gelen son hareket. Hareket değişince yenisi açılana kadar yerinde durur: karakter bir an bile kaybolmaz. */
+  const [drawn, setDrawn] = useState<{ run: string; motion: CharacterMotion } | null>(null);
+  if (!plays && drawn) setDrawn(null);
+  const layers = [...(drawn && drawn.run !== run ? [drawn] : []), { run, motion: now }];
 
   const cue = useEffectEvent(() => {
     if (own) moment(own);
   });
-  const started = drawn === run;
+  const started = drawn?.run === run;
   useEffect(() => {
     if (!started) return;
     const timers = cues.map((at) => setTimeout(cue, at));
@@ -148,29 +151,30 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
       <View style={{ width: '100%', aspectRatio: across / down }}>
         <View style={[styles.view, view]}>
           {/* Hareket gelene kadar onun ilk duruşu, oynamayacaksa en anlamlı kare durur. Belirerek gelmez: hareket yarı saydam bir karenin yerini almaz. */}
-          {!started && !posed && still && <Image source={characterStillSources[still] as never} fadeDuration={0} style={[styles.layer, frame]} resizeMode="contain" accessible={false} />}
-          {plays && (
-            <LottieView
-              key={run}
-              source={characterMotionSources[now] as never}
-              autoPlay
-              loop={loop && !calm.includes(now)}
-              resizeMode="contain"
-              onAnimationLoaded={() => setDrawn(run)}
-              onAnimationFailure={() => {
-                // Çizim açılmazsa bekleyen uygulama takılmaz.
-                if (now !== played) return;
-                setHalted(turn);
-                if (!loop) onEnd?.(played);
-              }}
-              onAnimationFinish={(cancelled) => {
-                if (cancelled || loop) return;
-                if (stays.includes(now)) setRested(turn);
-                stage.end();
-              }}
-              style={[styles.layer, frame, !started && styles.waiting]}
-            />
-          )}
+          {!drawn && !posed && still && <Image source={characterStillSources[still] as never} fadeDuration={0} style={[styles.layer, frame]} resizeMode="contain" accessible={false} />}
+          {plays &&
+            layers.map((layer) => (
+              <LottieView
+                key={layer.run}
+                source={characterMotionSources[layer.motion] as never}
+                autoPlay
+                loop={characterMotions[layer.motion].loop && !calm.includes(layer.motion)}
+                resizeMode="contain"
+                onAnimationLoaded={() => setDrawn(layer)}
+                onAnimationFailure={() => {
+                  // Çizim açılmazsa bekleyen uygulama takılmaz.
+                  if (layer.run !== run || now !== played) return;
+                  setHalted(turn);
+                  if (!loop) onEnd?.(played);
+                }}
+                onAnimationFinish={(cancelled) => {
+                  if (layer.run !== run || cancelled || loop) return;
+                  if (stays.includes(now)) setRested(turn);
+                  stage.end();
+                }}
+                style={[styles.layer, frame, layer.run !== drawn?.run && styles.waiting]}
+              />
+            ))}
         </View>
         {pose && (
           // Çizim baştan hazır bekler: hareket bitince araya boşluk girmez.

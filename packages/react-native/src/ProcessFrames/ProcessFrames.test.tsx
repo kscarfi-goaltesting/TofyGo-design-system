@@ -1,4 +1,4 @@
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, Dimensions, StyleSheet } from 'react-native';
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
@@ -40,6 +40,16 @@ describe('ProcessFrames', () => {
     expect(onOrder.mock.calls).toEqual([[answer]]);
     expect(say).toHaveBeenCalledWith('Place 2 of 4: picture b', { queue: true });
     say.mockRestore();
+  });
+
+  it('görselin yanındaki yazının tabanı en uzun kelimesidir: sığmazsa bölünmez, altına iner', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 320, height: 568, scale: 2, fontScale: 1 });
+    const captions = ['The rock stopped the water.', 'Underground water rises.'];
+    const { getByText } = await render(<ProcessFrames label="How it grows" frames={captions.map((caption, index) => ({ ...frame(answer[index]!), caption }))} answer={['a', 'b']} />);
+    // Bu telefonda görselin yanında 88 px kalır.
+    const fits = captions.map((caption) => (StyleSheet.flatten(getByText(caption).parent!.props.style) as { width: number }).width <= 88);
+    expect(fits).toEqual([true, false]);
+    window.mockRestore();
   });
 
   it('denetlenince yerinde olan kare kilitlenir, öbürü onun üstünden atlar', async () => {

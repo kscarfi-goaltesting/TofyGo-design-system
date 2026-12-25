@@ -43,7 +43,7 @@ export default {
   motion: {
     story: 'Interactive',
     moments: [
-      { when: 'Dinleme başlayınca', what: 'Mikrofonun yerine çubuklar gelir, arkasında zemin açılır.', tokens: ['motion.check', 'motion.fade'] },
+      { when: 'Dinleme başlayınca', what: 'Mikrofon sönerken yerine çubuklar gelir, arkasında zemin açılır. Butonun içi hiç boş kalmaz.', tokens: ['motion.check', 'motion.fade'] },
       { when: 'Konuşunca', what: 'Zemin ve çubuklar sesle büyüyüp küçülür.', tokens: ['motion.state'] },
       { when: 'Söz bitince', what: 'Çubuklar düz bir noktalı çizgiye iner.', tokens: ['motion.place'] },
       { when: 'Kelime parçalanınca', what: 'Parçalar yerlerinde belirir. Altlarındaki hiçbir şey kaymaz.', tokens: ['motion.fade'] },

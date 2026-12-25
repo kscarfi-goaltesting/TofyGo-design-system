@@ -32,12 +32,14 @@ function Question({ onNext }: { onNext?: () => void }) {
 
 describe('AnswerGroup', () => {
   it('ızgaranın gözünde bütün eni kaplar: şıklar yazıları kadar daralmaz', async () => {
-    const { getByLabelText } = await render(
+    const { getByLabelText, getByRole } = await render(
       <Grid maxColumns={2} itemWidth="sm">
         <AnswerGroup label="Which one says meow?" options={options} answer="cat" />
       </Grid>,
     );
     expect(getByLabelText('Which one says meow?')).toHaveStyle({ flex: 1, minWidth: 0 });
+    // Gözün kuralı şıklara geçmez: geçerse alt alta boyları eşitlenir, uzun yazılı şık sıkışır.
+    expect(getByRole('radio', { name: 'a cat' })).not.toHaveStyle({ flex: 1 });
   });
 
   it('dokunuş cevaptır; doğru şık işaretlenir ve sonuç söylenir', async () => {

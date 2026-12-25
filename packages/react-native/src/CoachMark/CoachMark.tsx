@@ -224,12 +224,14 @@ function Halo({ box, closing, corner: { size = 'default', shape, icon, children 
   const line = t.lineWidth.control;
   const { x, y, width, height } = box ?? { x: 0, y: 0, width: 0, height: 0 };
   const round = Math.min(width, height) / 2;
-  const radius = (icon || children ? Math.min(round, pill.radius) : round) + halo;
+  const own = icon || children ? Math.min(round, pill.radius) : round;
+  // Köşesiz öğenin çerçevesi de köşesizdir.
+  const radius = own && own + halo;
   return (
     // Yumuşak dolgu koyu temada ve yüksek kontrastta zemine yaklaşır. Onu balonun kendi çizgisi ayırır.
     <Animated.View style={[styles.halo, { left: x - halo, top: y - halo, width: width + 2 * halo, height: height + 2 * halo, borderRadius: radius, borderWidth: line, borderColor: border }, way]}>
       {/* İç kenarı öğenin altına girer, arada çizgi kalmaz. Ortası boştur: zemini olmayan butonun ikonu kendi zemininde okunur. */}
-      <View style={[styles.fill, { borderRadius: radius - line, borderWidth: halo + t.lineWidth.divider - line, borderColor: haloFill }]} />
+      <View style={[styles.fill, { borderRadius: Math.max(0, radius - line), borderWidth: halo + t.lineWidth.divider - line, borderColor: haloFill }]} />
     </Animated.View>
   );
 }

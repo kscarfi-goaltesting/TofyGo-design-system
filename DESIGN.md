@@ -409,4 +409,4 @@ Ready requests for tools that build interfaces. Each one names the surface, the 
 
 **Parent report.** Build a weekly report inside `<AppProvider audience="adult">`. Use `PageHeader`, one `ReportCard` with a plain sentence, `ReportBars` for the four skills and one next step to do at home. No Tofy, no stars, no comparison with other children. Mark the numbers as sample data.
 
-**Class list.** Build a teacher screen for desktop with `SideNavigation`, `SearchField` and a `Table` of the class. In a narrow container the rows become cards. Deleting uses the `danger` variant and a `Dialog` that names the class.
+**Class list.** Build a teacher screen for desktop with `SideNavigation`, `SearchField` and a `Table` of the class. In a narrow container the rows become cards. Deleting opens an `AlertDialog` that names the class; its red button says "Delete class 4B".

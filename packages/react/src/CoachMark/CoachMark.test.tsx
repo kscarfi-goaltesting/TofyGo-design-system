@@ -199,6 +199,21 @@ describe('CoachMark', () => {
     await expect.element(balloon()).toBeVisible();
   });
 
+  it.each([
+    { name: 'köşeli', own: 18, around: '26px' },
+    { name: 'köşesiz', own: 0, around: '0px' },
+  ])('çerçevenin köşesi öğenin köşesini izler: $name', async ({ own, around }) => {
+    await render(
+      <div style={{ '--ds-button-radius-default': `${own}px` } as React.CSSProperties}>
+        <CoachMark open onOpenChange={onOpenChange} message="Tap here to listen.">
+          <Button shape="rounded">Listen</Button>
+        </CoachMark>
+      </div>,
+    );
+    await settled();
+    expect(getComputedStyle(document.querySelector('.ds-coach-mark-halo')!).borderTopLeftRadius).toBe(around);
+  });
+
   it('üstüne içerik gelince öğeyle birlikte iner', async () => {
     const screen = (extra: number) => (
       <>

@@ -424,7 +424,7 @@
     },
     "task": {
       "$value": "{ref.duration.320}",
-      "$description": "Damga kâğıda değer ya da iki pati çakışır, görev ezgisinin son akoru duyulur",
+      "$description": "Damga kâğıda değer ya da karakterle el çakılır, görev ezgisinin son akoru duyulur",
       "$extensions": {
         "ds.platform": "script"
       }

@@ -1,22 +1,30 @@
 // Sayfanın içinde koşan ölçümler ve oturmasını bekleyen yardımcı. `audit.ts` ve `every.ts` aynı kuralı kullanır.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import type { Page } from 'playwright';
+import { brandIds, defaultBrand } from '../../packages/brand/build/read.ts';
+import { outputOf } from '../../packages/brand/build/write.ts';
 import type { Joined } from './joined.ts';
 
 export interface Found { rule: string; detail: string }
-/** Kırmızının açık temadaki değerleri, tarayıcının yazdığı biçimde. Başka bir rol de aynı rengi kullanıyorsa o değer sayılmaz. */
+/** Bir temanın kırmızıları, tarayıcının yazdığı biçimde. Başka bir rol de aynı rengi kullanıyorsa o değer sayılmaz. */
 export interface Red { fill: string; all: string[] }
-export const red: Red = (() => {
-  const tokens = (JSON.parse(readFileSync(new URL('../../packages/tokens/dist/meta.json', import.meta.url), 'utf8')) as { id: string; type: string; layer: string; value: string | Record<string, string> }[]).filter(({ type, layer }) => type === 'color' && layer === 'semantic');
-  const light = ({ value }: { value: string | Record<string, string> }) => (typeof value === 'string' ? value : (value['light'] ?? ''));
+type Theme = 'light' | 'dark';
+const redOf = (brand: string, theme: Theme): Red => {
+  const tokens = (JSON.parse(readFileSync(`${outputOf(brand, 'tokens')}/meta.json`, 'utf8')) as { id: string; type: string; layer: string; value: string | Record<string, string> }[]).filter(({ type, layer }) => type === 'color' && layer === 'semantic');
+  const valueIn = ({ value }: { value: string | Record<string, string> }) => (typeof value === 'string' ? value : (value[theme] ?? ''));
   const css = (hex: string) => `rgb(${[1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16)).join(', ')})`;
-  const others = new Set(tokens.filter(({ id }) => !id.includes('danger')).map(light));
-  const own = [...new Set(tokens.filter(({ id }) => id.includes('danger') && !id.includes('on-danger')).map(light))].filter((hex) => !others.has(hex));
-  return { fill: css(light(tokens.find(({ id }) => id === 'fill.danger.default')!)), all: own.map(css) };
-})();
+  const others = new Set(tokens.filter(({ id }) => !id.includes('danger')).map(valueIn));
+  const own = [...new Set(tokens.filter(({ id }) => id.includes('danger') && !id.includes('on-danger')).map(valueIn))].filter((hex) => /^#[0-9a-f]{6}$/i.test(hex) && !others.has(hex));
+  return { fill: css(valueIn(tokens.find(({ id }) => id === 'fill.danger.default')!)), all: own.map(css) };
+};
+/** Her markanın iki temadaki kırmızısı. Sayfa hangi markayla derlendiğini `<html data-brand>` ile söyler. */
+export const reds: Record<string, Record<Theme, Red>> = Object.fromEntries(brandIds().filter((id) => existsSync(`${outputOf(id, 'tokens')}/meta.json`)).map((id) => [id, { light: redOf(id, 'light'), dark: redOf(id, 'dark') }]));
+/** `inspect` için: aranacak kurallar dışında her sayfada aynı olanlar. */
+export const known = { reds, home: defaultBrand };
 
 /** Sayfanın içinde koşar: kendi kurallarımız. */
-export function inspect({ checks, joined, red }: { checks: string[]; joined: Joined[]; red: Red }): Found[] {
+export function inspect({ checks, joined, reds, home, theme }: { checks: string[]; joined: Joined[]; reds: Record<string, Record<Theme, Red>>; home: string; theme: Theme }): Found[] {
+  const red = reds[document.documentElement.dataset['brand'] ?? home]![theme];
   const root = document.querySelector('#storybook-root')!;
   const found: Found[] = [];
   const name = (el: Element) => `${el.tagName.toLowerCase()}${el.getAttribute('class') ? '.' + el.getAttribute('class')!.split(' ')[0] : ''}${el.textContent ? ` "${el.textContent.trim().slice(0, 40)}"` : ''}`;

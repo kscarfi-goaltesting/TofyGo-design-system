@@ -1,7 +1,8 @@
+import { hasCharacter } from '@ds/brand';
 import { windowLabel } from '@ds/core';
 import { act, fireEvent } from '@testing-library/react-native';
 import { getTokens } from '@ds/tokens/native';
-import { processColor } from 'react-native';
+import { processColor, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { CityWindow } from './CityWindow.tsx';
 
@@ -42,6 +43,22 @@ describe('CityWindow', () => {
   it('dar yerde düz amblem kalır, şehrin adı yazar', async () => {
     const { getAllByText } = await show(340, () => {});
     expect(getAllByText('London', { includeHiddenElements: true }).length).toBeGreaterThan(0);
+  });
+
+  it('dar yerde karakter pencerenin bir ucundan girer, öbür ucundan çıkar', async () => {
+    const enter = jest.fn();
+    const { button, queryByTestId } = await show(340, enter);
+    await fireEvent.press(button);
+    // Maskotu olmayan markada beklenecek yürüyüş yoktur, kapı hemen açılır.
+    expect(enter).toHaveBeenCalledTimes(hasCharacter ? 0 : 1);
+    const drawing = queryByTestId('lottie', { includeHiddenElements: true });
+    expect(drawing !== null).toBe(hasCharacter);
+    if (!drawing) return;
+    const widths: unknown[] = [];
+    for (let node = drawing.parent; node && node !== button; node = node.parent) widths.push(StyleSheet.flatten(node.props.style as object)?.['width' as never]);
+    expect(widths.filter((width) => width !== undefined && width !== '100%')).toEqual([]);
+    await fireEvent(drawing, 'animationFinish', false);
+    expect(enter).toHaveBeenCalledTimes(1);
   });
 
   it('kapanan sekmede ölçü 0 gelse de çizim yerinde durur', async () => {

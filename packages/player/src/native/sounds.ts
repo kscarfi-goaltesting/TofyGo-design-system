@@ -3,7 +3,6 @@ import { AppState } from 'react-native';
 import { soundFiles } from '../../generated/native/sounds.js';
 import { overlapping } from '../rules.ts';
 import type { SoundOutput, Voice } from '../timeline.ts';
-import { shareSpeaker } from './mode.ts';
 
 const files = soundFiles as Readonly<Record<string, AudioSource>>;
 /**
@@ -154,7 +153,6 @@ export function nativeSounds(): SoundOutput {
   return {
     open(list) {
       if (app) return;
-      shareSpeaker();
       app = AppState.addEventListener('change', (state) => state === 'background' && voices.forEach((voice) => voice.fade(0)));
       steady = new Set(list.slice(0, kept));
       // Sırayla: hepsi birden kurulursa uygulamanın ilk ekranı takılır.

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Button, LessonProgress, Stack } from '@ds/ui';
+import { LightbulbIcon } from '@ds/icons';
+import { Button, IconButton, LessonProgress, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -20,7 +21,7 @@ export const Beside: Story = {
   render: (args) => (
     <Stack direction="horizontal">
       <LessonProgress {...args} />
-      <Button variant="secondary">Listen</Button>
+      <IconButton icon={LightbulbIcon} label="Show a hint" />
     </Stack>
   ),
 };

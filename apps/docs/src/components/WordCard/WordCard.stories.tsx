@@ -34,7 +34,7 @@ export const PickOne: Story = {
   render: function Pick() {
     const [picked, setPicked] = useState<string | null>(null);
     return (
-      <Grid itemWidth="xs" maxColumns={2} gap="sm">
+      <Grid itemWidth="xs" maxColumns={4} gap="sm">
         {(['key', 'bread', 'camera', 'boots'] as const).map((word) => (
           <WordCard key={word} text={word} word={word} status={picked === word ? 'selected' : 'idle'} onPress={() => setPicked(word)} />
         ))}

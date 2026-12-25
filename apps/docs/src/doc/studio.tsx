@@ -1,25 +1,28 @@
-import { useEffect, useEffectEvent, useId, useRef, useState, type ComponentType, type CSSProperties, type KeyboardEvent, type Ref } from 'react';
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties, type KeyboardEvent, type Ref, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { hasCharacter } from '@ds/brand';
 import { PlayerContext, skillNames, timing, useAnswerFlow, useSpeech, type CharacterMotion, type MomentName, type Player } from '@ds/core';
-import { CheckCircleIcon, LinkIcon, PlayIcon, SlowIcon, StopIcon } from '@ds/icons';
-import { characterMotions, loadCharacterMotion } from '@ds/motion';
+import { CheckCircleIcon, PlayIcon, SlowIcon, StopIcon } from '@ds/icons';
+import { characterMotions, loadCharacterMotion, loadCharacterStill } from '@ds/motion';
 import manifest from '@ds/player/manifest.json';
 import { createRecorder } from '@ds/player/recorder';
-import { AppProvider, Button, Icon, SegmentedControl, Select } from '@ds/react';
+import { AppProvider, Button, CopyButton, Icon, SegmentedControl, Select, Stack } from '@ds/react';
+import { repository } from '../../../../docs/yayin.json';
 import { kebab } from '../kebab.ts';
-import { pageId, setHash, useHash } from './anchor.ts';
+import { hashNow, pageId, setHash, useHash } from './anchor.ts';
 import { DocLink } from './layout.tsx';
 import { tokenValue } from './motion.tsx';
 import { useDocGlobals } from './scope.tsx';
 import { Live } from './story.tsx';
 import { pageUrl } from './urls.ts';
-import { useWide } from './wide.ts';
 import './studio.css';
 
 /** Görüntünün, sesin ve titreşimin vuruşları arasında kabul edilen en büyük fark, ms. */
 const near = 25;
 const slow = 0.25;
+const phoneCard = `${repository}/blob/main/docs/son-tur/titresim-deneme-karti.md`;
+/** Anın paylaşılan adresi. Sayfa o anla açılır. */
+const addressOf = (moment: MomentName) => new URL(pageUrl(pageId(), `studyo=${moment}`), window.location.href).href;
 
 /* ---------- Anlar ---------- */
 
@@ -32,7 +35,10 @@ const groups: readonly { name: string; moments: readonly MomentName[] }[] = [
   { name: 'Konuşma', moments: ['listen', 'your-turn', 'recorded'] },
   { name: 'Ayar', moments: ['switch-on', 'switch-off'] },
   { name: 'Yetişkin', moments: ['danger'] },
-  { name: 'Tofy', moments: ['character-hello', 'character-correct', 'character-not-yet', 'character-found', 'character-think', 'character-rest', 'character-jump', 'character-high-five', 'character-walk'] },
+  // Karakteri olmayan markada bu anların sahnesi de yoktur.
+  ...(hasCharacter
+    ? [{ name: 'Tofy', moments: ['character-hello', 'character-correct', 'character-not-yet', 'character-found', 'character-think', 'character-rest', 'character-jump', 'character-high-five', 'character-walk'] } as const]
+    : []),
   { name: 'Açılış ve imza', moments: ['app-open', 'signature', 'signature-short'] },
 ];
 const moments = groups.flatMap((group) => group.moments);
@@ -41,11 +47,15 @@ const opening: MomentName = 'correct';
 interface Sound {
   name: string;
   files: string[];
+  /** Duyulan süre. `from` verildiyse oradan sayılır: öncesinde ses ancak hazırlanır. */
   audible: number;
+  from?: number;
   beats?: number[];
   when: string;
 }
 const sounds = new Map((manifest.sounds as Sound[]).map((sound) => [sound.name, sound]));
+/** Sesin duyulan son noktası, ms. Dosya bundan sonra yalnızca söner. */
+const lastOf = (sound?: Sound) => (sound ? (sound.from ?? 0) + sound.audible : 0);
 /** Sesi olmayan anın adı ses listesinde yoktur. */
 const unheard: Partial<Record<MomentName, string>> = { step: 'Adım geçildi', hold: 'Basılı tutuldu', listen: 'Kelime dinleniyor', danger: 'Silme onaylandı' };
 const nameOf = (moment: MomentName) => (sounds.get(moment)?.when ?? unheard[moment] ?? moment).replace(/[:(,].*/, '').trim();
@@ -299,6 +309,8 @@ interface Scene {
   View: ComponentType<{ on: boolean }>;
   /** `wide`: bileşen kabını doldurur. `phone`: bütün ekran, bir telefonun içinde. `sheet`: telefonun alt yarısı. */
   form?: 'wide' | 'phone' | 'sheet';
+  /** Küçük bileşene yakından, büyüğe sığsın diye uzaktan bakılır. */
+  zoom?: number;
   audience?: 'adult';
   /** Andan önce olanlar: ilk kart seçilir, mikrofon açılır. */
   before?: (hand: Hand) => Promise<void> | void;
@@ -348,6 +360,7 @@ const answerScene = (choice: number, answer?: string) => async (): Promise<Scene
 };
 const buttonScene = (variant: 'primary' | 'secondary', label: string) => async (): Promise<Scene> => ({
   by: 'Button',
+  zoom: 1.5,
   View: () => (
     <Button variant={variant} onPress={nothing}>
       {label}
@@ -363,7 +376,7 @@ const skillScene = (skill: (typeof skillNames)[number]) => async (): Promise<Sce
 };
 const switchScene = (from: boolean) => async (): Promise<Scene> => {
   const { Switch } = await import('../../../../packages/react/src/Switch/Switch.tsx');
-  return { by: 'Switch', View: () => <Switch label="Music" defaultChecked={from} />, play: (hand) => hand.tap('input'), strikes: [{ part: '.ds-switch__knob', at: 'lands' }] };
+  return { by: 'Switch', zoom: 1.5, View: () => <Switch label="Music" defaultChecked={from} />, play: (hand) => hand.tap('input'), strikes: [{ part: '.ds-switch__knob', at: 'lands' }] };
 };
 const characterScene = (motion: CharacterMotion) => async (): Promise<Scene> => {
   const [{ CharacterStage }] = await Promise.all([import('../../../../packages/react/src/CharacterStage/CharacterStage.tsx'), loadCharacterMotion(motion)]);
@@ -390,7 +403,7 @@ const scenes: Record<MomentName, () => Promise<Scene>> = {
     const { PageHeader } = await import('../../../../packages/react/src/PageHeader/PageHeader.tsx');
     return {
       by: 'PageHeader',
-      form: 'wide',
+      zoom: 1.5,
       View: () => <PageHeader title="My passport" onBack={nothing} />,
       play: (hand) => hand.press('.ds-page-header__back button'),
       strikes: [{ part: '.ds-icon-button', at: 'lands' }],
@@ -408,21 +421,32 @@ const scenes: Record<MomentName, () => Promise<Scene>> = {
   },
   hold: async () => ({ View: () => null, strikes: [], alone: true, note: 'Basılı tutunca açılan menü yalnızca telefondadır.' }),
   async 'screen-change'() {
-    const [{ ScreenTransition }, { Surface }, { QuestionHeader }] = await Promise.all([
+    const [{ ScreenTransition }, { Surface }, { QuestionHeader }, { AnswerGroup }] = await Promise.all([
       import('../../../../packages/react/src/ScreenTransition/ScreenTransition.tsx'),
       import('../../../../packages/react/src/Surface/Surface.tsx'),
       import('../../../../packages/react/src/QuestionHeader/QuestionHeader.tsx'),
+      import('../../../../packages/react/src/AnswerGroup/AnswerGroup.tsx'),
     ]);
+    const screens = [
+      { question: 'Where is the red bus?', answers: ['At the station', 'By the river', 'In the park'] },
+      { question: 'What does Mia buy?', answers: ['A warm scarf', 'A blue ticket', 'Some bread'] },
+    ] as const;
     return {
       by: 'ScreenTransition',
       form: 'phone',
-      View: ({ on }) => (
-        <ScreenTransition screenKey={on ? 'two' : 'one'}>
-          <Surface tone={on ? 'calm' : 'page'} fill>
-            <QuestionHeader position={`Question ${on ? 2 : 1} of 3`}>{on ? 'What does Mia buy?' : 'Where is the red bus?'}</QuestionHeader>
-          </Surface>
-        </ScreenTransition>
-      ),
+      View({ on }) {
+        const { question, answers } = screens[Number(on)]!;
+        return (
+          <ScreenTransition screenKey={question}>
+            <Surface tone={on ? 'calm' : 'page'} fill>
+              <Stack gap="lg">
+                <QuestionHeader>{question}</QuestionHeader>
+                <AnswerGroup label={question} options={answers.map((label) => ({ value: label, label }))} />
+              </Stack>
+            </Surface>
+          </ScreenTransition>
+        );
+      },
       strikes: [{ part: '.ds-screen-transition__screen', at: 'starts' }],
     };
   },
@@ -441,7 +465,7 @@ const scenes: Record<MomentName, () => Promise<Scene>> = {
         <Save />
       </ToastProvider>
     );
-    return { by: 'Toast', View, play: (hand) => hand.tap('.ds-button'), strikes: [{ part: '.ds-toasts__hold', at: 'starts' }], outside: '.ds-toasts', note: 'Haber sayfanın üstünde belirir.' };
+    return { by: 'Toast', zoom: 1.5, View, play: (hand) => hand.tap('.ds-button'), strikes: [{ part: '.ds-toasts__hold', at: 'starts' }], outside: '.ds-toasts', note: 'Haber sayfanın üstünde belirir.' };
   },
   correct: answerScene(0, 'bicycle'),
   'not-yet': answerScene(1, 'bicycle'),
@@ -455,14 +479,16 @@ const scenes: Record<MomentName, () => Promise<Scene>> = {
   'skill-writing': skillScene('writing'),
   async ink() {
     const { InkCounter } = await import('../../../../packages/react/src/InkCounter/InkCounter.tsx');
-    return { by: 'InkCounter', View: ({ on }) => <InkCounter size="lg" value={on ? 27 : 24} />, strikes: [{ part: '.ds-ink-counter__drop', at: 'lands' }] };
+    return { by: 'InkCounter', zoom: 1.5, View: ({ on }) => <InkCounter size="lg" value={on ? 27 : 24} />, strikes: [{ part: '.ds-ink-counter__drop', at: 'lands' }] };
   },
   async stamp() {
-    const { Stamp } = await import('../../../../packages/react/src/Stamp/Stamp.tsx');
+    const [{ Stamp }, { loadPrintedStamp }] = await Promise.all([import('../../../../packages/react/src/Stamp/Stamp.tsx'), import('@ds/art')]);
+    await loadPrintedStamp('london');
     return { by: 'Stamp', View: ({ on }) => <Stamp size="xl" city="london" state={on ? 'stamped' : 'empty'} animated />, strikes: [{ part: '.ds-stamp__print', at: 'lands' }] };
   },
   async 'task-done'() {
-    const [{ Celebration }] = await Promise.all([import('../../../../packages/react/src/Celebration/Celebration.tsx'), hasCharacter && loadCharacterMotion('stamp')]);
+    // Kutlamanın sonunda kalan poz da hazırdır: karakter hareketle poz arasında kaybolmaz.
+    const [{ Celebration }] = await Promise.all([import('../../../../packages/react/src/Celebration/Celebration.tsx'), hasCharacter && loadCharacterMotion('stamp'), hasCharacter && loadCharacterStill('correct')]);
     return {
       by: 'Celebration',
       form: 'phone',
@@ -472,8 +498,8 @@ const scenes: Record<MomentName, () => Promise<Scene>> = {
     };
   },
   async 'city-done'() {
-    const [{ Celebration }, { loadPrintedStamp }] = await Promise.all([import('../../../../packages/react/src/Celebration/Celebration.tsx'), import('@ds/art')]);
-    await Promise.all([loadPrintedStamp('london'), hasCharacter && loadCharacterMotion('jump'), hasCharacter && loadCharacterMotion('breathe')]);
+    const [{ Celebration }, { loadPose, loadPrintedStamp }] = await Promise.all([import('../../../../packages/react/src/Celebration/Celebration.tsx'), import('@ds/art')]);
+    await Promise.all([loadPrintedStamp('london'), ...(hasCharacter ? [loadCharacterMotion('jump'), loadCharacterMotion('breathe'), loadPose('london')] : [])]);
     return {
       by: 'Celebration',
       form: 'phone',
@@ -499,7 +525,13 @@ const scenes: Record<MomentName, () => Promise<Scene>> = {
       View: ({ on }) => (
         <ScreenTransition screenKey={on ? 'passport' : 'home'}>
           <Surface tone="page" fill>
-            {on ? <PassportPage title="My passport" stamps={stamps} /> : <Button variant="secondary">My passport</Button>}
+            {on ? (
+              <PassportPage title="My passport" stamps={stamps} />
+            ) : (
+              <Button variant="secondary" fullWidth>
+                My passport
+              </Button>
+            )}
           </Surface>
         </ScreenTransition>
       ),
@@ -510,6 +542,7 @@ const scenes: Record<MomentName, () => Promise<Scene>> = {
     const { FlashCard } = await import('../../../../packages/react/src/FlashCard/FlashCard.tsx');
     return {
       by: 'FlashCard',
+      zoom: 0.75,
       View: () => <FlashCard text="umbrella" word="umbrella" back="It keeps you dry in the rain." />,
       play: (hand) => hand.tap('.ds-flash-card__card'),
       strikes: [{ part: '.ds-flip__side', at: 'starts' }],
@@ -532,7 +565,14 @@ const scenes: Record<MomentName, () => Promise<Scene>> = {
   async letter() {
     const { SpellRow } = await import('../../../../packages/react/src/SpellRow/SpellRow.tsx');
     const letters = [...'tac'].map((letter) => ({ id: letter, letter }));
-    return { by: 'SpellRow', form: 'wide', View: () => <SpellRow word="cat" letters={letters} />, play: (hand) => hand.tap('.ds-spell-row__tray button', 2), strikes: [{ part: '.ds-letter__face', at: 'starts' }] };
+    return {
+      by: 'SpellRow',
+      form: 'wide',
+      zoom: 1.25,
+      View: () => <SpellRow word="cat" letters={letters} />,
+      play: (hand) => hand.tap('.ds-spell-row__tray button', 2),
+      strikes: [{ part: '.ds-letter__face', at: 'starts' }],
+    };
   },
   async 'object-found'() {
     const { HiddenObject } = await import('../../../../packages/react/src/HiddenObject/HiddenObject.tsx');
@@ -543,6 +583,7 @@ const scenes: Record<MomentName, () => Promise<Scene>> = {
     return {
       by: 'HiddenObject',
       form: 'wide',
+      zoom: 0.7,
       View: () => <HiddenObject label="Find the objects" scene="istanbul" alt="A ferry by the sea. A tea stand." objects={objects} />,
       before: (hand) => hand.tap('.ds-hidden-object__item'),
       play: (hand) => hand.tap('.ds-hidden-object__item'),
@@ -655,6 +696,17 @@ async function calm(stage: HTMLElement, signal: AbortSignal) {
   await frame();
 }
 
+/** Ekran dışındaki karakter oynamaz. Ölçü sayfanın neresinde durulduğuna bağlı kalmasın diye sahnedekiler hep ekranda sayılır. */
+function keepSeen(stage: HTMLElement): () => void {
+  const own = window.IntersectionObserver;
+  window.IntersectionObserver = class extends own {
+    override observe(target: Element) {
+      if (!stage.contains(target)) super.observe(target);
+    }
+  };
+  return () => void (window.IntersectionObserver = own);
+}
+
 const inScene =
   (stage: HTMLElement, { outside }: Scene) =>
   (element: Element) =>
@@ -704,6 +756,8 @@ async function measure({ stage, scene, moment, start, heard, signal, round }: Ru
     }
   };
   const read = (fresh: readonly Animation[]) => {
+    // Geç inen çizim, anın sesi bittikten sonra da beklenir: ölçü onunla baştan alınır.
+    follow();
     const at = clock.now();
     if (at > over) return;
     const moving = new Map<Element, Animation[]>();
@@ -727,7 +781,6 @@ async function measure({ stage, scene, moment, start, heard, signal, round }: Ru
         hits.push(at + beat);
       }
     });
-    follow();
   };
 
   const clock = takeClock({ owns: inScene(stage, scene), exact: true, onStart: read });
@@ -744,7 +797,8 @@ async function measure({ stage, scene, moment, start, heard, signal, round }: Ru
   const isDrawn = () => [...characters.values()].some(({ drawn }) => drawn);
   try {
     start();
-    while (!signal.aborted && !spoiled && (clock.now() < last || (waits && !isDrawn() && clock.now() < longestWait))) await frame();
+    // Bileşen anı istemeden ve karakter çizilmeden bitmez: ikisi de ağdan gelen bir çizimi bekliyor olabilir.
+    while (!signal.aborted && !spoiled && (clock.now() < last || ((!asks.length || (waits && !isDrawn())) && clock.now() < longestWait))) await frame();
   } finally {
     heard.on = undefined;
     life.abort();
@@ -754,10 +808,10 @@ async function measure({ stage, scene, moment, start, heard, signal, round }: Ru
 
   const lead = Math.min(...bars.map(({ from }) => from), ...asks);
   const from = (at: number) => Math.round(at - lead);
-  const audible = sounds.get(moment)?.audible ?? 0;
+  const ringing = lastOf(sounds.get(moment));
   const main = bars.filter((bar) => bar.main);
   // Şerit vuruşu veren parçayla ve sesle biter. Ondan uzun süren sakin hareketler kenardan taşar.
-  const end = Math.max(...(main.length ? main : bars).map(({ to }) => from(to)), ...asks.map((at) => from(at) + audible), 1);
+  const end = Math.max(...(main.length ? main : bars).map(({ to }) => from(to)), ...asks.map((at) => from(at) + ringing), 1);
   return { bars: bars.map((bar) => ({ ...bar, from: from(bar.from), to: from(bar.to) })), hits: hits.map(from).sort((a, b) => a - b), asks: asks.map(from), lead, end };
 }
 
@@ -793,7 +847,7 @@ function onset(data: Float32Array, rate: number, beat: number): number {
 }
 
 /** Dosya yalnızca anı seçilince iner. Tarayıcının kendisi çözer. */
-async function decode(file: string, { audible, beats = [0] }: Sound): Promise<Wave> {
+async function decode(file: string, sound: Sound): Promise<Wave> {
   // Oynatıcının okuduğu verinin kendisi: dosya bir kez iner.
   // eslint-disable-next-line ds/no-deep-import
   const { soundFiles } = (await import('../../../../packages/player/generated/files.js')) as {
@@ -803,7 +857,7 @@ async function decode(file: string, { audible, beats = [0] }: Sound): Promise<Wa
   const bytes = Uint8Array.from(atob(text), (letter) => letter.charCodeAt(0));
   const buffer = await new OfflineAudioContext(1, 1, 48_000).decodeAudioData(bytes.buffer);
   const data = buffer.getChannelData(0);
-  const width = (audible * buffer.sampleRate) / 1000 / points;
+  const width = (lastOf(sound) * buffer.sampleRate) / 1000 / points;
   const peaks = Array.from({ length: points }, (_, index) => {
     let peak = 0;
     for (let i = Math.floor(index * width); i < (index + 1) * width; i++) peak = Math.max(peak, Math.abs(data[i] ?? 0));
@@ -813,7 +867,7 @@ async function decode(file: string, { audible, beats = [0] }: Sound): Promise<Wa
   // Üssü birden küçüktür: sönen kuyruk da görünür.
   const heights = peaks.map((peak) => +((peak / most) ** 0.7).toFixed(3));
   const side = (sign: 1 | -1) => heights.map((height, index) => `${index + 0.5} ${+(1 - sign * height).toFixed(3)}`);
-  return { path: `M${side(1).join('L')}L${side(-1).reverse().join('L')}Z`, notes: beats.map((beat) => onset(data, buffer.sampleRate, beat)) };
+  return { path: `M${side(1).join('L')}L${side(-1).reverse().join('L')}Z`, notes: (sound.beats ?? [0]).map((beat) => onset(data, buffer.sampleRate, beat)) };
 }
 const waveOf = (moment: MomentName, turn: number): Promise<Wave | undefined> => {
   const sound = sounds.get(moment);
@@ -872,13 +926,18 @@ type Place = CSSProperties & Partial<Record<`--_${string}`, number | string>>;
 /** Eksende bir yer. */
 const spot = (ms: number, more?: Place): Place => ({ '--_at': ms, ...more });
 
-/** Aynı anda süren hareketler alt alta, art arda gelenler aynı satırda durur. Vuruşu verenler üsttedir. */
+/** Birlikte kalkanlar tek çubuktur: bir parça hem kayar hem belirir. Süren hareketler alt alta, art arda gelenler aynı satırda durur; vuruşu veren üsttedir. */
 function packed(bars: readonly Bar[]): { bar: Bar; row: number }[] {
-  const byMain = [...bars].sort((one, other) => Number(one.main) - Number(other.main));
-  const unique = [...new Map(byMain.map((bar) => [`${bar.from}-${bar.to}`, bar])).values()];
+  const together = new Map<string, Bar>();
+  for (const bar of bars) {
+    const key = `${bar.main}-${bar.from}`;
+    if ((together.get(key)?.to ?? 0) < bar.to) together.set(key, bar);
+  }
+  const main = (from: number) => together.get(`true-${from}`)?.to ?? 0;
+  const drawn = [...together.values()].filter((bar) => bar.main || bar.to > main(bar.from));
   const rows: number[] = [];
-  return unique
-    .sort((one, other) => Number(other.main) - Number(one.main) || one.from - other.from || other.to - one.to)
+  return drawn
+    .sort((one, other) => Number(other.main) - Number(one.main) || one.from - other.from)
     .map((bar) => {
       const free = rows.findIndex((end) => end <= bar.from);
       const row = free < 0 ? rows.length : free;
@@ -887,12 +946,24 @@ function packed(bars: readonly Bar[]): { bar: Bar; row: number }[] {
     });
 }
 
-/** Cetvelin adımı: yuvarlak, sayılar birbirine değmeyecek kadar seyrek. */
-const stepOf = (end: number, most: number) => [10, 20, 50, 100, 200, 500, 1000].find((step) => end / step <= most) ?? 2000;
-/** Kenardaki sayı dışarı taşmaz. */
-const edgeOf = (ms: number, end: number) => (ms < end / 25 ? 'start' : ms > end * 0.96 ? 'end' : undefined);
-/** Sığmayan sayı yazılmaz; hepsi alttaki cümlede okunur. `room`: eksende bir sayının yeri, ms. */
-const spaced = (numbers: readonly number[], room: number) => numbers.reduce<number[]>((kept, one) => (kept.length && one - kept.at(-1)! < room ? kept : [...kept, one]), []);
+/** Parçanın eni, rem. Yazı iki katına çıkınca yarıya iner: geniş ekran da o zaman dardır. İlk çizimden önce ölçülür. */
+function useRems(box: RefObject<HTMLElement | null>): number {
+  const [rems, setRems] = useState(0);
+  useLayoutEffect(() => {
+    const read = () => setRems(Math.floor((box.current?.clientWidth ?? 0) / parseFloat(getComputedStyle(document.documentElement).fontSize)));
+    read();
+    const observer = new ResizeObserver(read);
+    if (box.current) observer.observe(box.current);
+    return () => observer.disconnect();
+  }, [box]);
+  return rems;
+}
+/** Cetvelin adımı: yuvarlak, sayılar birbirine değmeyecek kadar seyrek. `room`: eksenin eni, rem. */
+const stepOf = (end: number, room: number) => [10, 20, 50, 100, 200, 500, 1000].find((step) => end / step <= Math.min(8, room / 4)) ?? 2000;
+/** Sığmayan sayı yazılmaz; hepsi alttaki cümlede okunur. */
+const spaced = (numbers: readonly number[], end: number, room: number) => numbers.reduce<number[]>((kept, one) => (kept.length && one - kept.at(-1)! < (end * 2.6) / room ? kept : [...kept, one]), []);
+/** Eksende bir sayı. Kenardaki dışarı taşmaz: yerini rakamlarının sayısı söyler. */
+const figure = (ms: number, text = String(ms)) => ({ style: spot(ms, { '--_chars': text.length }), children: text });
 
 const beatsIn = ({ asks }: Trace, beats: readonly Beat[]) => asks.flatMap((ask) => beats.map(([at, how]) => ({ at: ask + at, force: strengthOf(how) })));
 /** Eksenin sonu. Son titreşim de sığar. */
@@ -909,21 +980,22 @@ interface StripsProps {
   beats: readonly Beat[];
   /** Çizgi yürüyor. */
   going: boolean;
-  wide: boolean;
 }
 /** Üç şerit, tek eksen. Çizgi üçünden birlikte geçer, vurduğu yerde işaret basar. Ekran okuyucu bunun yerine alttaki cümleyi okur. */
-function Strips({ ref, strip, meeting, beats, going, wide }: StripsProps) {
+function Strips({ ref, strip, meeting, beats, going }: StripsProps) {
+  const axis = useRef<HTMLDivElement>(null);
+  const room = useRems(axis);
   const { trace, wave, moment } = strip ?? {};
   const felt = trace ? beatsIn(trace, beats) : [];
   const end = trace ? axisOf(trace, beats) : shortest;
-  const step = stepOf(end, wide ? 8 : 4);
+  const step = stepOf(end, room);
   const lead = trace?.lead ?? 0;
   const bars = packed(trace?.bars ?? []);
-  const audible = (moment && sounds.get(moment)?.audible) ?? 0;
+  const long = moment ? lastOf(sounds.get(moment)) : 0;
   const notes = trace && wave ? trace.asks.flatMap((ask) => wave.notes.map((note) => ask + note)) : [];
   const lanes = [
     { name: 'Görüntü', marks: trace?.hits.map((at) => ({ at, force: 1 })) ?? [], met: meeting?.image, none: trace && !bars.length && missing.image },
-    { name: 'Ses', marks: notes.map((at) => ({ at, force: 1 })), met: meeting?.sound, none: trace && !audible && (moment === 'listen' ? 'Efekt yok, kelimenin kendisi çalar' : missing.sound) },
+    { name: 'Ses', marks: notes.map((at) => ({ at, force: 1 })), met: meeting?.sound, none: trace && !long && (moment === 'listen' ? 'Efekt yok, kelimenin kendisi çalar' : missing.sound) },
     { name: 'Titreşim', marks: felt, met: meeting?.haptic, none: trace && !beats.length && missing.haptic },
   ];
   // Sönük çizim altta durur. Dolusu, çizgiyle birlikte açılan pencerenin içindedir.
@@ -931,13 +1003,13 @@ function Strips({ ref, strip, meeting, beats, going, wide }: StripsProps) {
     <>
       <div className="doc-studio__lane" style={{ '--_rows': Math.max(3, ...bars.map(({ row }) => row + 1)) } as Place}>
         {bars.map(({ bar, row }) => (
-          <i key={`${bar.from}-${bar.to}`} className="doc-studio__motion" data-main={bar.main || undefined} style={spot(bar.from, { '--_long': bar.to - bar.from, '--_row': row })} />
+          <i key={`${bar.main}-${bar.from}`} className="doc-studio__motion" data-main={bar.main || undefined} style={spot(bar.from, { '--_long': bar.to - bar.from, '--_row': row })} />
         ))}
       </div>
       <div className="doc-studio__lane">
         {wave &&
           trace?.asks.map((ask) => (
-            <svg key={ask} className="doc-studio__wave" style={spot(ask, { '--_long': audible })} viewBox={`0 0 ${points} 2`} preserveAspectRatio="none">
+            <svg key={ask} className="doc-studio__wave" style={spot(ask, { '--_long': long })} viewBox={`0 0 ${points} 2`} preserveAspectRatio="none">
               <path d={wave.path} />
             </svg>
           ))}
@@ -946,23 +1018,12 @@ function Strips({ ref, strip, meeting, beats, going, wide }: StripsProps) {
   );
   return (
     <div ref={ref} className="doc-studio__strips" data-going={going || undefined} data-still={strip?.still || undefined} style={{ '--_end': end, '--_lead': lead } as Place} aria-hidden="true">
-      {lanes.map(({ name }, index) => (
-        <span key={name} className="doc-studio__label" style={{ '--_lane': index } as Place}>
-          {name}
-          {name === 'Titreşim' && <i className="doc-studio__phone" style={{ '--_taps': felt.map(({ at }) => `doc-studio-tap var(--ds-motion-place) ${lead + at}ms`).join() || 'none' } as Place} />}
-        </span>
-      ))}
-      <div className="doc-studio__tracks">
+      <div ref={axis} className="doc-studio__tracks">
         {trace?.hits.map((hit) => (
-          <i key={hit} className="doc-studio__near" style={spot(hit, { '--_long': near })} />
+          <i key={hit} className="doc-studio__near" style={spot(Math.max(0, hit - near), { '--_long': Math.min(end, hit + near) - Math.max(0, hit - near) })} />
         ))}
         <div className="doc-studio__ruler">
-          {trace &&
-            Array.from({ length: Math.floor(end / step) + 1 }, (_, index) => index * step).map((tick) => (
-              <span key={tick} data-edge={edgeOf(tick, end)} style={spot(tick)}>
-                {tick === 0 ? '0 ms' : tick}
-              </span>
-            ))}
+          {trace && Array.from({ length: Math.floor(end / step) + 1 }, (_, index) => index * step).map((tick) => <span key={tick} {...figure(tick, tick === 0 ? '0 ms' : undefined)} />)}
         </div>
         <div className="doc-studio__layer" data-soft>
           {drawing}
@@ -976,14 +1037,18 @@ function Strips({ ref, strip, meeting, beats, going, wide }: StripsProps) {
             {[...new Map(marks.map((mark) => [mark.at, mark])).values()].map(({ at, force }) => (
               <i key={at} className="doc-studio__mark" data-met={met?.includes(at) || undefined} style={spot(at, { '--_force': force })} />
             ))}
-            {spaced([...new Set(met)], (end * (wide ? 40 : 44)) / (wide ? 520 : 270)).map((at) => (
-              <span key={at} className="doc-studio__number" data-edge={edgeOf(at, end)} style={spot(at)}>
-                {at}
-              </span>
+            {spaced([...new Set(met)], end, room).map((at) => (
+              <span key={at} className="doc-studio__number" {...figure(at)} />
             ))}
           </div>
         ))}
       </div>
+      {lanes.map(({ name }, index) => (
+        <span key={name} className="doc-studio__label" style={{ '--_lane': index } as Place}>
+          {name}
+          {name === 'Titreşim' && beats.length > 0 && <i className="doc-studio__phone" style={{ '--_taps': felt.map(({ at }) => `doc-studio-tap var(--ds-motion-place) ${lead + at}ms`).join() } as Place} />}
+        </span>
+      ))}
     </div>
   );
 }
@@ -997,34 +1062,28 @@ interface VerdictProps {
 }
 /** Şeritlerin sözü: ölçülen vuruşlar ve aralarındaki fark. */
 function Verdict({ phase, strip, meeting, beats, device }: VerdictProps) {
-  if (phase === 'failed') return <p role="status">Sahne açılamadı. Sayfayı yenile.</p>;
+  if (phase === 'failed') return <p role="status">Sahne açılamadı. Başka bir an seç, sonra buna dön.</p>;
   if (!strip || !meeting) return <p role="status">Ölçülüyor</p>;
   const { image, sound, haptic, gap } = meeting;
   const channels = [
-    { name: 'görüntü', at: image, none: missing.image },
-    { name: 'ses', at: sound, none: missing.sound },
-    { name: 'titreşim', at: haptic, none: missing.haptic },
+    { name: 'görüntü', at: image, none: !strip.trace.bars.length && missing.image },
+    { name: 'ses', at: sound, none: !strip.wave && missing.sound },
+    { name: 'titreşim', at: haptic, none: !beats.length && missing.haptic },
   ];
-  const parts = channels.filter(({ at }) => at.length).map(({ name, at }) => `${name} ${listed(at)}`);
-  const strikes = parts.join(channels.some(({ at }) => at.length > 1) ? '; ' : ', ');
-  const isClose = gap !== undefined && gap <= near;
-  const sentence = [strip.still && 'Hareket azaltıldı: son hâl yerinde belirir.', parts.length ? `${strikes.charAt(0).toLocaleUpperCase('tr')}${strikes.slice(1)} ms.` : 'Bu anda ölçülecek vuruş yok.'];
+  const struck = channels.filter(({ at }) => at.length);
+  const strikes = struck.map(({ name, at }) => `${name} ${listed(at)}`).join(struck.some(({ at }) => at.length > 1) ? '; ' : ', ');
   // Şeritte görünen, cümlede geçmeyen: ekran okuyucuya söylenir.
   const spoken = [
-    ...channels.filter(({ at }) => !at.length).map(({ none }) => `${none}.`),
+    ...channels.map(({ none }) => none && `${none}.`),
     beats.length > 0 && `${devices.find(({ value }) => value === device)!.label} titreşimi: ${beats.map(([at, how]) => `${at} ms ${typeof how === 'number' ? `${how} ms uzun` : how}`).join(', ')}.`,
   ];
   return (
     <p role="status" className="doc-studio__verdict" data-gap={gap}>
-      {isClose && <Icon icon={CheckCircleIcon} tone="correct" />}
+      {gap !== undefined && gap <= near && <Icon icon={CheckCircleIcon} tone="correct" />}
       <span>
-        {sentence.filter(Boolean).join(' ')}
-        {gap !== undefined && (
-          <strong>
-            {' '}
-            Aralarındaki en büyük fark {gap} ms, sınır {near} ms.
-          </strong>
-        )}
+        {strip.still && 'Hareket azaltıldı: son hâl yerinde belirir. '}
+        {struck.length > 0 && `${strikes.charAt(0).toLocaleUpperCase('tr')}${strikes.slice(1)}\u00a0ms. `}
+        <strong>{gap === undefined ? 'Karşılaştıracak ikinci vuruş yok.' : `Aralarındaki en büyük fark ${gap}\u00a0ms, sınır ${near}\u00a0ms.`}</strong>
         <span className="ds-hidden"> {spoken.filter(Boolean).join(' ')}</span>
       </span>
     </p>
@@ -1095,7 +1154,7 @@ export function Studio({ sound }: { sound: StudioSound }) {
   const box = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const lanes = useRef<HTMLDivElement>(null);
-  const wide = useWide(box, 600);
+  const wide = useRems(box) >= 37;
   const { motion } = useDocGlobals();
   const [device, setDevice] = useState<Device>('ios');
 
@@ -1116,6 +1175,11 @@ export function Studio({ sound }: { sound: StudioSound }) {
     if (linked && linked !== moment && moments.includes(linked)) change(linked);
   }
 
+  // Bağlantıyla gelen okur aletin başında karşılanır.
+  useEffect(() => {
+    if (hashNow().startsWith('studyo=')) void document.fonts.ready.then(() => box.current?.closest('section')?.scrollIntoView());
+  }, []);
+
   const [shown, setShown] = useState<Shown>();
   const [strip, setStrip] = useState<Strip>();
   const now = strip?.moment === moment ? strip : undefined;
@@ -1131,6 +1195,7 @@ export function Studio({ sound }: { sound: StudioSound }) {
       heard.current.on?.(name, length);
       return length;
     },
+    wait: (name) => recorder.wait(name),
     stop: () => recorder.stop(),
   }));
 
@@ -1153,10 +1218,15 @@ export function Studio({ sound }: { sound: StudioSound }) {
   const perform = async (mode: Mode, scene: Scene, wave: Wave | undefined, signal: AbortSignal) => {
     let trace = mode === 'measure' ? undefined : now?.trace;
     for (let round = 1; !trace; round++) {
-      const start = await set(scene, signal);
-      if (signal.aborted) return;
-      trace = await measure({ stage: stage.current!, scene, moment, start, heard: heard.current, signal, round });
-      if (signal.aborted) return;
+      const release = keepSeen(stage.current!);
+      try {
+        const start = await set(scene, signal);
+        if (signal.aborted) return;
+        trace = await measure({ stage: stage.current!, scene, moment, start, heard: heard.current, signal, round });
+        if (signal.aborted) return;
+      } finally {
+        release();
+      }
     }
     setStrip({ moment, scene, trace, wave, still: isStill(stage.current!) });
     if (mode === 'measure') return;
@@ -1213,7 +1283,7 @@ export function Studio({ sound }: { sound: StudioSound }) {
     setHash(`studyo=${next}`);
   };
 
-  // Sahne ve ses ancak göründüklerinde iner. An ya da hareket ayarı değişince ölçü yenilenir.
+  // Sahne ve ses ancak alet görününce iner. An ya da hareket ayarı değişince ölçü yenilenir.
   const enter = useEffectEvent(() => void run('measure'));
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -1221,7 +1291,7 @@ export function Studio({ sound }: { sound: StudioSound }) {
       observer.disconnect();
       enter();
     });
-    observer.observe(stage.current!);
+    observer.observe(box.current!);
     return () => {
       observer.disconnect();
       life.current?.abort();
@@ -1232,6 +1302,7 @@ export function Studio({ sound }: { sound: StudioSound }) {
   const meeting = now && meet(now.trace, now.wave?.notes ?? [], beats);
   const name = nameOf(moment);
   const { by, note } = shown?.moment === moment ? shown.scene : {};
+  const share = <CopyButton iconOnly label="Bağlantıyı kopyala" value={addressOf(moment)} />;
   const toggle = (mode: 'play' | 'slow') => () => (phase === mode ? sound.take() : void run(mode));
   return (
     <div className="doc-studio" ref={box} data-wide={wide || undefined} data-moment={moment} data-phase={phase}>
@@ -1248,42 +1319,51 @@ export function Studio({ sound }: { sound: StudioSound }) {
       <div className="doc-studio__main">
         <div className="doc-studio__body">
           <div className="doc-studio__head">
-            <h3>{name}</h3>
-            <a className="doc-studio__link" href={pageUrl(pageId(), `studyo=${moment}`)} target="_top" aria-label={`${name}: anın bağlantısı`}>
-              <Icon icon={LinkIcon} tone="inherit" />
-            </a>
+            {/* Dar kapta ad, seçim kutusunda yazar. */}
+            {wide && <h3>{name}</h3>}
+            {wide && share}
             <p>
               <code className="doc-code">{moment}</code>
               {by && <DocLink to={`${kebab(by)}--belge`}>{by}</DocLink>}
             </p>
+            {!wide && share}
           </div>
           {/* Sahne bir resimdir: dokunuşu alttaki butonlar yapar, odak içine girmez. */}
-          <div ref={stage} className="doc-studio__stage" inert>
-            <Live audience={shown?.scene.audience} bare>
-              <PlayerContext value={player}>
-                {shown?.moment === moment && (
-                  <div className="doc-studio__scene" data-form={shown.scene.form}>
-                    <shown.scene.View key={shown.turn} on={shown.on} />
-                  </div>
-                )}
-              </PlayerContext>
-            </Live>
-            {note && <p>{note}</p>}
+          <div className="doc-studio__stage">
+            <div ref={stage} inert>
+              <Live audience={shown?.scene.audience} bare>
+                <PlayerContext value={player}>
+                  {shown?.moment === moment && (
+                    <div className="doc-studio__scene" data-form={shown.scene.form} style={{ '--_zoom': shown.scene.zoom } as Place}>
+                      <shown.scene.View key={shown.turn} on={shown.on} />
+                    </div>
+                  )}
+                </PlayerContext>
+              </Live>
+            </div>
+            {note && <p data-alone={!by || undefined}>{note}</p>}
           </div>
           <div className="doc-studio__buttons">
             <Button icon={phase === 'play' ? StopIcon : PlayIcon} onPress={toggle('play')}>
               {phase === 'play' ? 'Durdur' : 'Oynat'}
             </Button>
-            <Button variant="secondary" icon={phase === 'slow' ? StopIcon : SlowIcon} onPress={toggle('slow')}>
+            <Button variant="secondary" icon={phase === 'slow' ? StopIcon : wide ? SlowIcon : undefined} onPress={toggle('slow')}>
               {phase === 'slow' ? 'Durdur' : 'Yavaş oynat'}
             </Button>
           </div>
-          <Strips ref={lanes} strip={now} meeting={meeting} beats={beats} going={going} wide={wide} />
+          <Strips ref={lanes} strip={now} meeting={meeting} beats={beats} going={going} />
           <div className="doc-studio__device">
             <SegmentedControl label="Titreşim hangi cihazda?" hideLabel options={devices} value={device} onChange={(value) => setDevice(value as Device)} fullWidth />
           </div>
           <Verdict phase={phase} strip={now} meeting={meeting} beats={beats} device={device} />
-          <p className="doc-studio__help">Koyu çizgi vuruştur, açık kuşak {near} ms sınırıdır. Yavaş oynatınca ses çalmaz, yalnızca notaların yeri yanar: ses yavaşlarsa perdesi bozulur.</p>
+          <p className="doc-studio__help">
+            Dik çizgi vuruştur, arkasındaki kuşak {near}&nbsp;ms sınırıdır. Yavaş oynatınca ses çalmaz, yalnızca notaların yeri yanar: yavaşlayan sesin perdesi bozulur. Bilgisayar titremez, hoparlörün gecikmesi de bu
+            sayılarda yoktur. İkisi{' '}
+            <a className="doc-link" href={phoneCard} target="_blank" rel="noreferrer">
+              telefon deneme kartıyla
+            </a>{' '}
+            denenir.
+          </p>
         </div>
       </div>
     </div>

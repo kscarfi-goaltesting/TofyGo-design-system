@@ -144,7 +144,7 @@ const voice = 0.12;
 export function useSpeech(options: SpeechOptions) {
   const { createSpeech, speaker = 'child', resetKey, onHeard, onPhaseChange, gate = soundGate, clock = systemClock } = options;
   const moment = useMoment(gate);
-  const held = useRef<{ adapter: SpeechAdapter | null; release: (() => void) | null; timer: TimerHandle | null; open: boolean; spoke: boolean; quietAt: number }>({ adapter: null, release: null, timer: null, open: false, spoke: false, quietAt: 0 });
+  const held = useRef<{ adapter: SpeechAdapter | null; release: (() => void) | null; timer: TimerHandle | null; unhold: (() => void) | null; open: boolean; spoke: boolean; quietAt: number }>({ adapter: null, release: null, timer: null, unhold: null, open: false, spoke: false, quietAt: 0 });
   // Ses yüksekliği saniyede onlarca kez değişir; bileşeni yenilemez, dalga onu doğrudan okur.
   const [level] = useState<Store<number>>(() => createStore(0));
   const create = useLatest(createSpeech);
@@ -162,6 +162,8 @@ export function useSpeech(options: SpeechOptions) {
   const unwait = () => {
     if (held.current.timer !== null) clock.clearTimeout(held.current.timer);
     held.current.timer = null;
+    held.current.unhold?.();
+    held.current.unhold = null;
   };
   /** Kayıt kapandı: kapı açılır, ancak ondan sonra ses duyulur. Mikrofon hiç açılmadıysa bitecek bir kayıt da yoktur. */
   const close = () => {
@@ -219,7 +221,7 @@ export function useSpeech(options: SpeechOptions) {
 
   const start = () => {
     const current = held.current;
-    if (isSpeechBusy(state.phase) || current.release !== null || current.timer !== null) return;
+    if (isSpeechBusy(state.phase) || current.release !== null || current.timer !== null || current.unhold) return;
     gate.hush();
     send({ type: 'start' });
     const open = () => {
@@ -230,9 +232,19 @@ export function useSpeech(options: SpeechOptions) {
       current.adapter.start();
     };
     // Ses ve titreşim kapalıysa beklenecek bir şey yoktur: mikrofon dokunuşla birlikte açılır.
-    const wait = moment('your-turn');
-    if (wait > 0) current.timer = clock.setTimeout(open, wait);
-    else open();
+    const ask = () => {
+      const wait = moment('your-turn');
+      if (wait > 0) current.timer = clock.setTimeout(open, wait);
+      else open();
+    };
+    if (gate.get() === null) return ask();
+    // Kelimeyi uygulama kendisi çalıyorsa buradan susturulamaz: bitmesi beklenir, yoksa kaydın içine girer.
+    current.unhold = gate.subscribe(() => {
+      if (gate.get() !== null) return;
+      current.unhold?.();
+      current.unhold = null;
+      ask();
+    });
   };
   const stop = () => (state.phase === 'asking' ? cancel() : finish());
   return {

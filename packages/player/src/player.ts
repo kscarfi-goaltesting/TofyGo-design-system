@@ -16,6 +16,7 @@ export interface PlayerOptions {
 /** `AppProvider`'ın `player` değeri. Ayarları `SoundSettings` ve `SoundWelcome` da buradan okur. */
 export interface SoundPlayer extends Player {
   stop(): void;
+  wait(moment: MomentName): number;
   /**
    * Anın sesini yükler; dönen söz bitince `play` ilk seferde duyulur. Efekt kapalıyken bir şey inmez.
    * Yalnızca baştan yüklenmeyen ses için gerekir: imzalar, telefonda bir de karakterin kendi sesleri.
@@ -28,11 +29,13 @@ export interface SoundPlayer extends Player {
 export interface Inside {
   clock: Clock;
   gate: SoundGate;
-  /** Müzik bağlanınca `music` kanalı listeye girer. */
-  addMusic(preview: () => number): void;
+  /** Müzik bağlanınca `music` kanalı listeye girer. `rest` süren müzik örneğini bitirir. */
+  addMusic(preview: () => number | Promise<number>, rest: () => void): void;
+  /** "Sıra sende" başlayınca çağrılır, süresiyle (ms): müzik kayıttan önce susar. */
+  onTurn(listener: (length: number) => void): void;
 }
 const insides = new WeakMap<object, Inside>();
-export const insideOf = (player: object): Inside => insides.get(player) ?? { clock: systemClock, gate: soundGate, addMusic() {} };
+export const insideOf = (player: object): Inside => insides.get(player) ?? { clock: systemClock, gate: soundGate, addMusic() {}, onTurn() {} };
 
 /** Yükleme sırası: önce açılış, sonra listedeki sıra. Açılış uygulamayla birlikte çalar, bekleyemez. */
 const filesOf = (moments: readonly string[]): string[] => moments.flatMap((moment) => sounds[moment as MomentName]?.files ?? []);
@@ -42,10 +45,14 @@ const preload = (): string[] => {
 };
 
 export function buildPlayer<How>(parts: Parts<How>, { settings: saved, onSettingsChange }: PlayerOptions = {}, clock: Clock = systemClock, gate: SoundGate = soundGate): SoundPlayer {
-  const { play, stop } = createTimeline(parts, clock, gate);
+  const { play, stop, wait } = createTimeline(parts, clock, gate);
   const listeners = new Set<() => void>();
+  const turns = new Set<(length: number) => void>();
   let values = Object.fromEntries(soundChannels.map((channel) => [channel, saved?.[channel] === true])) as PlayerSettings;
-  let previewMusic: (() => number) | undefined;
+  let previewMusic: (() => number | Promise<number>) | undefined;
+  let restMusic: (() => void) | undefined;
+  /** Son istenen örnek. Geç inen dosya, vazgeçilen örneği çalmaz. */
+  let asked = 0;
   let channels: readonly SoundChannel[] = [];
   let missing: readonly SoundChannel[] = [];
   let leave: (() => void) | undefined;
@@ -73,6 +80,8 @@ export function buildPlayer<How>(parts: Parts<How>, { settings: saved, onSetting
   const settings: SoundSettingsStore = {
     get: () => values,
     set(change) {
+      asked++;
+      restMusic?.();
       const next = { ...values };
       for (const channel of soundChannels) next[channel] = change[channel] ?? values[channel];
       if (soundChannels.every((channel) => next[channel] === values[channel])) return;
@@ -80,14 +89,23 @@ export function buildPlayer<How>(parts: Parts<How>, { settings: saved, onSetting
       values = next;
       settle();
       tell();
-      onSettingsChange?.(values);
+      // Saklama yeri kapalıysa (gizli pencere, dolu bellek) seçim yine de geçerlidir: hata bildirilir, ekran sürer.
+      try {
+        onSettingsChange?.(values);
+      } catch (error) {
+        clock.setTimeout(() => {
+          throw error;
+        }, 0);
+      }
     },
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
     preview(channel) {
+      const mine = ++asked;
       if (channel === 'music') return previewMusic?.() ?? 0;
+      restMusic?.();
       const heard = channel === 'effects';
       const moment = samples[channel].find((name) => !heard || sounds[name]) ?? samples[channel][0];
       const start = () => {
@@ -97,11 +115,10 @@ export function buildPlayer<How>(parts: Parts<How>, { settings: saved, onSetting
         rest = clock.setTimeout(settle, length + stopFade);
         return length;
       };
-      const sound = heard ? sounds[moment] : undefined;
-      if (!sound) return start();
-      // Dosya yoldayken buton beklemez: örneğin süresi veriden bellidir.
-      void parts.sound?.load(sound.files[0]!).then(start);
-      return parts.sound ? Math.ceil(sound.ends) : 0;
+      const ready = start();
+      const file = heard ? sounds[moment]?.files[0] : undefined;
+      if (ready > 0 || !file || !parts.sound) return ready;
+      return parts.sound.load(file).then(() => (mine === asked ? start() : 0));
     },
     get channels() {
       return channels;
@@ -112,16 +129,27 @@ export function buildPlayer<How>(parts: Parts<How>, { settings: saved, onSetting
   };
 
   const player: SoundPlayer = {
-    play: (moment) => play(moment, values),
-    stop,
+    play(moment) {
+      const length = play(moment, values);
+      if (length > 0 && moment === 'your-turn') turns.forEach((listener) => listener(length));
+      return length;
+    },
+    wait,
+    stop() {
+      asked++;
+      restMusic?.();
+      stop();
+    },
     load: async (moment) => void (values.effects && (await Promise.all(filesOf([moment]).map((file) => parts.sound?.load(file))))),
     settings,
   };
   insides.set(player, {
     clock,
     gate,
-    addMusic(preview) {
+    onTurn: (listener) => void turns.add(listener),
+    addMusic(preview, rest) {
       previewMusic = preview;
+      restMusic = rest;
       count();
       // Açık bir ayar ekranı yeni kanalı görsün: değerler aynı, nesne yeni.
       values = { ...values };

@@ -374,6 +374,28 @@ describe('useSpeech', () => {
     expect(result.current.speech.phase).toBe('heard');
   });
 
+  it('uygulamanın kendi çaldığı kelime bitmeden ne "sıra sende" duyulur ne mikrofon açılır', async () => {
+    const { log, gate, result, act, pass } = await talk({ 'your-turn': 206 });
+    const done = gate.hold();
+    await act(() => result.current.speech.start());
+    await pass(1000);
+    expect([result.current.speech.phase, log]).toEqual(['asking', []]);
+    await act(() => done());
+    expect(log).toEqual(['an your-turn, kapı null']);
+    await pass(206);
+    expect(log.at(-1)).toBe('mikrofon açıldı');
+  });
+
+  it('uygulamanın kelimesi beklenirken vazgeçilirse kelime bitince de bir şey olmaz', async () => {
+    const { log, gate, result, act, pass } = await talk({ 'your-turn': 206 });
+    const done = gate.hold();
+    await act(() => result.current.speech.start());
+    await act(() => result.current.speech.stop());
+    await act(() => done());
+    await pass(1000);
+    expect([result.current.speech.phase, log]).toEqual(['idle', []]);
+  });
+
   it('ses ve titreşim kapalıysa mikrofon dokunuşla birlikte açılır', async () => {
     const { log, result, act } = await talk();
     await act(() => result.current.speech.start());

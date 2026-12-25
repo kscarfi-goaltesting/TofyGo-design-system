@@ -1,7 +1,10 @@
-import { AppOpening, Button, Heading, Logo, Stack, Surface, Text } from '@ds/ui';
+import type { ReactNode } from 'react';
+import { AppOpening, AspectRatio, Button, Heading, Logo, Stack, Surface, Text } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const nothing = () => {};
+/** Açılış ekranı kaplar. Çerçevesi olmasa adın boyuna iner, dev iz seçilmezdi. */
+const Screen = ({ children }: { children: ReactNode }) => <AspectRatio ratio="4:3">{children}</AspectRatio>;
 
 export default {
   once: {
@@ -25,35 +28,45 @@ export default {
     ),
   },
   'nothing-else': {
-    do: <AppOpening onFinish={nothing} />,
+    do: (
+      <Screen>
+        <AppOpening onFinish={nothing} />
+      </Screen>
+    ),
     dont: (
-      <Surface tone="brand" emblem="top-right">
-        <Stack align="center" gap="lg">
-          <Logo />
-          <Heading level={2} align="center">
-            Learn English on the road
-          </Heading>
-          <Button variant="accent">Start</Button>
-          <Text size="helper">Version 2.4</Text>
-        </Stack>
-      </Surface>
+      <Screen>
+        <Surface tone="brand" emblem="top-right" fill>
+          <Stack align="center" justify="center" gap="lg" grow>
+            <Logo />
+            <Heading level={2} align="center">
+              Learn English on the road
+            </Heading>
+            <Button variant="accent">Start</Button>
+            <Text size="helper">Version 2.4</Text>
+          </Stack>
+        </Surface>
+      </Screen>
     ),
   },
   'tap-anywhere': {
-    do: <AppOpening onFinish={nothing} />,
+    do: (
+      <Screen>
+        <AppOpening onFinish={nothing} />
+      </Screen>
+    ),
     dont: (
-      <Surface tone="brand" emblem="bottom-left">
-        <Stack align="stretch" gap="lg">
+      <Screen>
+        <Surface tone="brand" emblem="bottom-left" fill>
           <Stack align="end">
             <Button variant="quiet" size="sm">
               Skip
             </Button>
           </Stack>
-          <Stack align="center">
+          <Stack align="center" justify="center" grow>
             <Logo />
           </Stack>
-        </Stack>
-      </Surface>
+        </Surface>
+      </Screen>
     ),
   },
 } satisfies RuleExamples;

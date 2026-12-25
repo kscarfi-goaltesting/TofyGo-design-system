@@ -1,6 +1,8 @@
 import { act, userEvent } from '@testing-library/react-native';
 import { audioButtonSizes, soundGate, type AudioAdapterEvent, type CreateAudio } from '@ds/core';
+import { Dimensions } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { Button } from '../Button/Button.tsx';
 import { AudioButton } from './AudioButton.tsx';
 
@@ -76,6 +78,21 @@ describe('AudioButton', () => {
     const { getByRole, getByText } = await render(<AudioButton text="cat" source="cat.mp3" />);
     await user.press(getByRole('button'));
     expect(getByText('No sound right now. Try again.')).toBeTruthy();
+    warn.mockRestore();
+  });
+
+  it.each([
+    ['md', 1, 75],
+    ['lg', 1, 80],
+    ['xl', 1, 96],
+    ['xl', 2, 150],
+  ] as const)('ses gelmeyince söz butonun enine sarılır, buton yerinden kaymaz: %s, yazı %d kat, %d px', async (size, fontScale, width) => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
+    const { getByRole, getByText } = await render(<AudioButton text="cat" source="cat.mp3" size={size} />);
+    await user.press(getByRole('button'));
+    expect(styleOf(getByText('No sound right now. Try again.')).maxWidth).toBe(width);
+    window.mockRestore();
     warn.mockRestore();
   });
 

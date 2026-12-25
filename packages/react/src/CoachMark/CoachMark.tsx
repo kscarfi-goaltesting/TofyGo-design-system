@@ -47,9 +47,11 @@ function surround(target: HTMLElement, halo: HTMLElement, preview: boolean): voi
   const [spread] = read(halo, 'coach-mark-halo') as [number];
   const corner = getComputedStyle(target).borderTopLeftRadius;
   const round = Math.min(width, height) / 2;
+  const own = corner.endsWith('%') ? round : Math.min(round, parseFloat(corner));
   halo.style.width = `${width + 2 * spread}px`;
   halo.style.height = `${height + 2 * spread}px`;
-  halo.style.borderRadius = `${(corner.endsWith('%') ? round : Math.min(round, parseFloat(corner))) + spread}px`;
+  // Köşesiz öğenin çerçevesi de köşesizdir.
+  halo.style.borderRadius = `${own && own + spread}px`;
   if (!preview) return move(halo, x - spread, y - spread);
   halo.style.left = `${x - spread}px`;
   halo.style.top = `${y - spread}px`;

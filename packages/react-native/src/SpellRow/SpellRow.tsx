@@ -36,7 +36,6 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   const messages = useMessages(SpellRowTexts);
   const letterTileMessages = useMessages(LetterTileTexts);
   const audioButtonMessages = useMessages(AudioButtonTexts);
-  const words = messages;
   const t = useTokens();
   const moment = useMoment();
   const token = t.spellRow;
@@ -82,7 +81,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   const last = slots.reduce((held, letter, slot) => (letter !== null && !spell.fixed[slot] ? slot : held), -1);
   const rising = last >= 0 || isDone;
 
-  const said = outcome ? words[outcome] : last >= 0 ? `${spell.letterAt(last)?.letter}, ${letterTileMessages.position(position(last), order.length)}` : '';
+  const said = outcome ? messages[outcome] : last >= 0 ? `${spell.letterAt(last)?.letter}, ${letterTileMessages.position(position(last), order.length)}` : '';
   useEffect(() => {
     if (said) announce(said);
   }, [said, spell.attempts]);
@@ -105,7 +104,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
       {showTime && <Time running={!isDone} />}
       {/* Ad kelimeyi söylemez: çocuk onu dinleyerek bulur. */}
       {audio !== undefined && <AudioButton text={word} label={audioButtonMessages.play} source={audio} style={styles.middle} />}
-      <View role="group" aria-label={words.word} onLayout={hold('word')} style={[styles.row, { columnGap: token.wordGap, rowGap: token.lineGap }, rising && styles.above]}>
+      <View role="group" aria-label={messages.word} onLayout={hold('word')} style={[styles.row, { columnGap: token.wordGap, rowGap: token.lineGap }, rising && styles.above]}>
         {groups.map((parts) => (
           <View key={parts[0]![0]} onLayout={hold(wordKey(parts[0]![0]!))} style={[styles.row, lines]}>
             {parts.map((part) => (
@@ -120,7 +119,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
                       onLayout={hold(slotKey(slot))}
                       letter={held?.letter ?? null}
                       status={status === 'correct' || status === 'not-yet' ? status : 'idle'}
-                      name={!held ? `${place}, ${words.empty}` : status === 'filled' ? `${words.takeBackLetter(held.letter)}, ${place}` : `${letterTileMessages.letter(held.letter)}, ${letterTileMessages[status === 'correct' ? 'correct' : 'not-yet']}`}
+                      name={!held ? `${place}, ${messages.empty}` : status === 'filled' ? `${messages.takeBackLetter(held.letter)}, ${place}` : `${letterTileMessages.letter(held.letter)}, ${letterTileMessages[status === 'correct' ? 'correct' : 'not-yet']}`}
                       next={slot === next}
                       wave={isDone ? position(slot) - 1 : undefined}
                       flight={held ? flights[held.id] : undefined}
@@ -133,7 +132,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
           </View>
         ))}
       </View>
-      <View role="group" aria-label={words.tray} onLayout={hold('tray')} style={[styles.row, { gap: token.letterGap }]}>
+      <View role="group" aria-label={messages.tray} onLayout={hold('tray')} style={[styles.row, { gap: token.letterGap }]}>
         {letters.map(({ id, letter }) => {
           const placed = spell.isPlaced(id);
           return (
@@ -153,7 +152,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
       <View style={{ minHeight: token.message.lineHeight }}>
         {outcome && (
           <Animated.Text key={outcome + spell.attempts} style={[token.message, styles.message, { color: token.text }, animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])]}>
-            {words[outcome]}
+            {messages[outcome]}
           </Animated.Text>
         )}
       </View>

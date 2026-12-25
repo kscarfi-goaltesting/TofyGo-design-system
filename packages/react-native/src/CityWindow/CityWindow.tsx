@@ -118,7 +118,8 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
         )}
         {entering && !isWide && (
           <View style={styles.character}>
-            <CharacterStage motion="pass-by" size="lg" alt="" onEnd={enter} />
+            {/* Karakter pencerenin bir ucundan girer, öbür ucundan çıkar. */}
+            <CharacterStage motion="pass-by" size="lg" alt="" onEnd={enter} style={styles.across} />
           </View>
         )}
       </View>
@@ -153,4 +154,5 @@ const styles = StyleSheet.create({
   // Yalnızca ölçülür, görünmez. Kabı gövdeden çok geniştir, kelime satır başında bölünmez.
   ruler: { position: 'absolute', width: '1000%', alignItems: 'flex-start', opacity: 0 },
   character: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
+  across: { width: '100%' },
 });

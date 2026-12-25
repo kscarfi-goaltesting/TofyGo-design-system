@@ -116,7 +116,12 @@
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
+  align-content: center;
+}
+
+/* Karakter pencerenin bir ucundan girer, öbür ucundan çıkar. */
+.ds-city-window__character > .ds-character-stage {
+  inline-size: 100%;
 }
 
 @keyframes ds-city-window-enter {

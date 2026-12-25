@@ -16,7 +16,7 @@ export interface CelebrationTimeline {
 }
 
 /**
- * Görevde ezginin son akoru damganın ya da patinin vurduğu karede duyulur; yıldızlar onun ardından basılır.
+ * Görevde ezginin son akoru damganın ya da karakterin elinin vurduğu karede duyulur; yıldızlar onun ardından basılır.
  * Şehirde damga kâğıda değer, karakter ilk notada kalkar, son akorda yere basar; başlık o an sayfaya basılır.
  * `cue`: karakterin vuruş anı, `characterMotions[motion].cues[0]`. Karakteri olmayan markada verilmez.
  */

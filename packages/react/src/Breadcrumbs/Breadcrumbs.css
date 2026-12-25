@@ -100,4 +100,9 @@
   .ds-breadcrumbs__arrow {
     display: flex;
   }
+
+  /* Oklar sayfaya bitişiktir: odak halkası kutunun içinde kalır, oku örtmez. */
+  .ds-breadcrumbs__page:focus-visible {
+    outline-offset: calc(-1 * var(--ds-line-width-focus));
+  }
 }

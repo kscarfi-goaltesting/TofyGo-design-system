@@ -7,6 +7,7 @@ import { appIcons, familiesOf } from './art.ts';
 import { draftMark } from './city.ts';
 import { beatTolerance, checkHaptics } from './feel.ts';
 import { brandIds, readBrand, root, type Brand } from './read.ts';
+import { fits, shapes } from './schema.ts';
 import { settleTouchOf, strikesOf } from './strike.ts';
 
 export interface Problem {
@@ -98,6 +99,35 @@ function tokens(brand: Brand, error: Say): void {
   const needed = neededValues();
   for (const [id, users] of needed) if (!written.has(id)) error(`tokens/${fileOf(id)}.json → ${id}`, `değer yok. ${users.length > 3 ? `${users.slice(0, 3).join(', ')} ve ${users.length - 3} token daha` : users.join(', ')} bunu okur.`);
   for (const id of written) if (!needed.has(id) && !brandOnly.test(id)) error(`tokens/${fileOf(id)}.json → ${id}`, 'hiçbir token okumuyor. Adını düzelt ya da satırı sil.');
+  if (brand.has('tokens/color.json')) sameColor(readJson(brand.path('tokens/color.json')), [], error);
+  if (brand.has('tokens/shape.json')) corners(readJson(brand.path('tokens/shape.json')), error);
+}
+
+/** Rengin iki yazılışı vardır: `hex` okunmak, `components` hesap için. Biri değişip öbürü kalırsa ekran eski renkte kalır. */
+function sameColor(node: Json, path: string[], error: Say): void {
+  const value = node.$value;
+  if (!isObject(value)) {
+    for (const [name, child] of Object.entries(node)) if (isObject(child)) sameColor(child, [...path, name], error);
+    return;
+  }
+  const { hex, components } = value;
+  if (typeof hex !== 'string' || !Array.isArray(components)) return;
+  const written = `#${components.map((part) => Math.round(Number(part) * 255).toString(16).padStart(2, '0')).join('')}`;
+  if (written !== hex.toLowerCase()) error(`tokens/color.json → ${path.join('.')}`, `\`hex\` ${hex} diyor, \`components\` ${written}. Ekrana çıkan ikincisidir. İkisini birlikte yazmak için: pnpm marka:renk`);
+}
+
+/** Köşe ölçeği keskinden yumuşağa çıkar, sıfırın altına inmez. */
+function corners(json: Json, error: Say): void {
+  const steps = isObject(json.ref) && isObject(json.ref.radius) ? json.ref.radius : {};
+  let last = 0;
+  for (const name of Object.keys(steps).filter((key) => /^\d+$/.test(key)).sort((a, b) => Number(a) - Number(b))) {
+    const step = steps[name];
+    const px = isObject(step) && isObject(step.$value) ? Number(step.$value.value) : NaN;
+    if (Number.isNaN(px)) continue;
+    if (px < 0) error(`tokens/shape.json → ref.radius.${name}`, `${px} px yazıyor. Köşe sıfırdan küçük olmaz.`);
+    else if (px < last) error(`tokens/shape.json → ref.radius.${name}`, `${px} px, bir önceki basamak ${last} px. Basamaklar keskinden yumuşağa sıralanır.`);
+    last = Math.max(last, px);
+  }
 }
 /** Token'ların değil dosyaların okuduğu değerler: dört eğri ikon hareketlerine, karakterin ve çizimlerin rengi denetime girer. */
 const brandOnly = /^ref\.(easing|character|drawing)\b/;
@@ -105,6 +135,7 @@ const brandOnly = /^ref\.(easing|character|drawing)\b/;
 function fonts(brand: Brand, error: Say): void {
   const { faces, licence } = brand.fonts;
   if (!faces.length) return error('fonts/fonts.json → faces', 'yazı yüzlerini yaz: dosya adı, aile, ağırlık. En az biri normal (400), biri kalın (700).');
+  if (faces.map((face, index) => fits(face, shapes.face, `fonts/fonts.json → faces[${index}].`, error)).includes(false)) return;
   const type = brand.has('tokens/type.json') ? readJson(brand.path('tokens/type.json')) : {};
   const at = (...path: string[]): unknown => path.reduce<unknown>((node, name) => (isObject(node) ? node[name] : undefined), type);
   for (const role of ['title', 'text']) {
@@ -120,7 +151,8 @@ function fonts(brand: Brand, error: Say): void {
 
 function logo(brand: Brand, error: Say, note: Say): void {
   const { logo: own } = brand;
-  if (!own.viewBox || !own.letters?.first) return error('logo/logo.json', 'logonun harf yolları yok. Yazıdan yalın bir logo çıkarmak için: pnpm marka:ciz ' + brand.id);
+  if (!own.letters?.first) return error('logo/logo.json', 'logonun harf yolları yok. Yazıdan yalın bir logo çıkarmak için: pnpm marka:ciz ' + brand.id);
+  fits(own, shapes.logo, 'logo/logo.json → ', error);
   const names = Object.keys(own.colors);
   for (const surface of ['default', 'page', 'record', 'welcome', 'accent', 'success', 'play', 'brand', 'finale']) {
     const name = own.forSurface[surface];
@@ -134,8 +166,12 @@ function logo(brand: Brand, error: Say, note: Say): void {
 
 function pictures(brand: Brand, error: Say, note: Say): void {
   const { pictures: own } = brand;
-  if (!Object.keys(own.cities).length) note('pictures/pictures.json → cities', 'şehir yok: pasaport, damga ve şehir penceresi boş kalır.');
+  if (!Object.keys(own.cities).length) note('pictures/pictures.json → cities', 'şehir yok: pasaport, damga ve şehir penceresi yerin adını yazar, çizim göstermez.');
   if (!Object.keys(own.words).length) note('pictures/pictures.json → words', 'kelime çizimi yok: kelime kartları resimsiz kalır.');
+  const file = 'pictures/pictures.json → ';
+  for (const [name, city] of Object.entries(own.cities)) fits(city, shapes.city, `${file}cities.${name}.`, error);
+  for (const [name, word] of Object.entries(own.words)) fits(word, shapes.word, `${file}words.${name}.`, error);
+  for (const group of ['scenes', 'neighbours', 'teaching'] as const) for (const [name, picture] of Object.entries(own[group] ?? {})) fits(picture, shapes.picture, `${file}${group}.${name}.`, error);
   for (const [city, { time }] of Object.entries(own.cities)) if (!own.dayTimes.includes(time as string)) error(`pictures/pictures.json → cities.${city}.time`, `"${String(time)}" saatlerde yok. Olanlar: ${own.dayTimes.join(', ')}.`);
   for (const city of own.firstCities) if (!own.cities[city]) error('pictures/pictures.json → firstCities', `"${city}" şehirlerde yok.`);
   for (const family of familiesOf(brand)) {
@@ -162,9 +198,13 @@ function emblem(brand: Brand, error: Say, note: Say): void {
   if (!own.name?.en || !own.name.tr) error('emblem/emblem.json → name', 'amblemin adı yok. Örnek: { "en": "leaf", "tr": "yaprak" }');
   if (own.viewBox !== '0 0 480 384') error('emblem/emblem.json → viewBox', `"0 0 480 384" olmalı, "${own.viewBox}" yazıyor. Bileşenlerin ayırdığı yer bu orandadır.`);
   if (own.segments?.length !== 4) error('emblem/emblem.json → segments', 'dört parça ister, sırasıyla: reading, listening, speaking, writing.');
+  else own.segments.forEach((segment, index) => fits(segment, shapes.segment, `emblem/emblem.json → segments[${index}].`, error));
   for (const name of ['emblem-fill', 'emblem-loading', 'stamp-press']) {
     if (!own.motions?.[name]) note(`emblem/emblem.json → motions.${name}`, 'hareket yok: bileşen aynı işi kendi çizimiyle yapar.');
-    else clips(brand, 'emblem', name, own.motions[name].file, error);
+    else {
+      fits(own.motions[name], shapes.motion, `emblem/emblem.json → motions.${name}.`, error);
+      clips(brand, 'emblem', name, own.motions[name].file, error);
+    }
   }
 }
 
@@ -179,12 +219,14 @@ function character(brand: Brand, error: Say, note: Say): void {
     const motion = own.motions?.[name];
     if (!motion) error(`character/character.json → motions.${name}`, 'hareket yok. Aynı klibi kullanacaksan `file` ile onu göster.');
     else {
+      fits(motion, shapes.motion, `character/character.json → motions.${name}.`, error);
       clips(brand, 'character', name, motion.file, error);
       if (motion.loop && !endless.includes(name)) error(`character/character.json → motions.${name}.loop`, 'bu hareketin bitmesi beklenir: şehir kapısı, kutlama ve cevap ondan sonra açılır. Döngü değil, bir kez oynayan bir klip göster.');
       if (!motion.alt?.en || !motion.alt.tr) error(`character/character.json → motions.${name}.alt`, 'duruşu bir cümleyle anlat, iki dilde. Ekran okuyucu bunu söyler.');
     }
   }
   for (const pose of ['suitcase', 'waiting', 'passport', 'map']) if (!own.poses?.[pose]) error(`character/character.json → poses.${pose}`, 'poz yok. Yükleme, boş ekran, bağlantı ekranı ve pasaport bunu ister; başka bir çizimi `file` ile gösterebilirsin.');
+  for (const [name, pose] of Object.entries(own.poses ?? {})) fits(pose, shapes.pose, `character/character.json → poses.${name}.`, error);
 }
 
 function sounds(brand: Brand, error: Say, note: Say): void {
@@ -192,6 +234,7 @@ function sounds(brand: Brand, error: Say, note: Say): void {
   for (const [name, sound] of Object.entries(brand.sounds)) {
     if ((silentMoments as readonly string[]).includes(name)) error(`sounds/sounds.json → ${name}`, 'bu an yalnızca hissedilir, ses almaz.');
     else if (!(soundNames as readonly string[]).includes(name)) error(`sounds/sounds.json → ${name}`, 'böyle bir an yok. Liste: packages/brand/src/names.ts.');
+    if (!fits(sound, shapes.sound, `sounds/sounds.json → ${name}.`, error)) continue;
     for (const file of sound.files) if (!brand.has('sounds', `${file}.m4a`)) error(`sounds/${file}.m4a`, `"${name}" sesinin dosyası yok.`);
     const { beats = [], from = 0, audible, duration } = sound;
     if (beats.some((at, i) => at < 0 || at > duration || at <= (beats[i - 1] ?? -1))) error(`sounds/sounds.json → ${name}`, `\`beats\` sırayla ve sesin içinde olur (0-${duration} ms), ${beats.join(', ')} yazıyor.`);

@@ -11,7 +11,7 @@
   },
   "scripts": {
     "prepare": "node packages/brand/build/cli.ts && node scripts/ai.ts --data",
-    "marka": "node packages/brand/build/cli.ts && node scripts/index.ts",
+    "marka": "node scripts/marka.ts",
     "marka:yeni": "node packages/brand/build/new.ts",
     "marka:renk": "node packages/brand/build/color.ts",
     "marka:ciz": "node packages/brand/build/draw.ts",

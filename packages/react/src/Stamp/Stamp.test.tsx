@@ -1,9 +1,16 @@
 import { userEvent } from 'vitest/browser';
 import { cities, cityNames } from '@ds/art';
 import { stampSizes } from '@ds/core';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Stamp } from './Stamp.tsx';
+
+/** Damganın çizimi ağdan gelir: test onu bekletebilir. */
+const network = vi.hoisted(() => ({ open: Promise.resolve() as Promise<void> }));
+vi.mock('@ds/art', async (original) => {
+  const art = await original<typeof import('@ds/art')>();
+  return { ...art, loadStamp: (city: Parameters<typeof art.loadStamp>[0]) => network.open.then(() => art.loadStamp(city)) };
+});
 
 const angleOf = (element: Element) => getComputedStyle(element.querySelector('.ds-stamp__body')!).rotate;
 
@@ -38,6 +45,29 @@ describe('Stamp', () => {
     await expect.poll(() => play.mock.calls).toEqual([['stamp']]);
     await expect.element(getByRole('status')).toHaveTextContent('London is in your passport.');
     await expect.poll(() => container.querySelector('.ds-stamp__ring')).toBeNull();
+  });
+
+  it('boş yer, damganın çizimi inene kadar durur; baştan basılı duran damga boş yer göstermez', async () => {
+    let arrive = () => {};
+    network.open = new Promise((resolve) => (arrive = resolve));
+    const { container, update } = await render(<Stamp city="cairo" />);
+    const place = () => container.querySelector('.ds-stamp__place');
+    expect(place()).toBeNull();
+    await update(<Stamp city="cairo" state="empty" />);
+    await update(<Stamp city="cairo" />);
+    expect(container.querySelector('[data-ready]')).toBeNull();
+    expect(getComputedStyle(place()!).opacity).toBe('1');
+    arrive();
+    await expect.poll(() => container.querySelector('[data-ready]')).not.toBeNull();
+    await expect.poll(() => getComputedStyle(place()!).opacity).toBe('0');
+  });
+
+  it('basılan damganın altındaki boş yer hareket bitince yeniden belirmez', async () => {
+    const { container } = await render(<Stamp city="lisbon" animated />);
+    await expect.poll(() => container.querySelector('.ds-stamp__ring')).toBeNull();
+    const place = container.querySelector('.ds-stamp__place')!;
+    expect(place.getAnimations()).toEqual([]);
+    expect(getComputedStyle(place).opacity).toBe('0');
   });
 
   it('dokunuş basışı son hâline getirir, aynı şehirde bir daha oynamaz', async () => {

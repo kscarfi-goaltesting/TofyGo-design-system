@@ -1,5 +1,6 @@
-import { createContext, useCallback, useContext, useSyncExternalStore } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore } from 'react';
 import type { MomentName } from '../names/moments.ts';
+import type { CreateAudio } from './audio-player.ts';
 import { soundGate, type SoundGate } from './sound-gate.ts';
 
 /** Ayrı ayrı açılıp kapanan üç kanal. Öğretilen kelimenin sesi hiçbirine bağlı değildir. */
@@ -12,8 +13,11 @@ export interface SoundSettingsStore {
   set(change: Partial<Record<SoundChannel, boolean>>): void;
   /** Değişikliği haber verir. Dönen işlev dinlemeyi bırakır. */
   subscribe(listener: () => void): () => void;
-  /** Kanal kapalıyken de kısa bir örnek verir. "Dene" butonu bunu çağırır. Dönen sayı örneğin süresidir (ms), çalacak bir şey yoksa 0. */
-  preview(channel: SoundChannel): number;
+  /**
+   * Kanal kapalıyken de kısa bir örnek verir. "Dene" butonu bunu çağırır. Dönen sayı örneğin süresidir (ms), çalacak bir şey yoksa 0.
+   * Dosya yoldaysa söz döner: ses başlayınca süresiyle biter, araya başka bir istek girerse 0 ile.
+   */
+  preview(channel: SoundChannel): number | Promise<number>;
   /** Burada çalışan kanallar. */
   readonly channels: readonly SoundChannel[];
   /** Uygulamada olup bu cihazın yapamadığı kanallar: Safari titremez. Ayarda adı durur, yanında nedeni yazar. İki listede de olmayan kanalın satırı yoktur. */
@@ -24,6 +28,12 @@ export interface SoundSettingsStore {
 export interface Player {
   /** Anı başlatır. Dönen sayı, anın ne kadar süreceğidir (ms): duyulan sesin ya da titreşimin sonu. İkisi de olmayacaksa 0. */
   play(moment: MomentName): number;
+  /** Bu an şimdi istenirse ne kadar sonra duyulabilir (ms): süren daha önemli an yerini verene kadar. Kutlama bu kadar bekler, sonra görüntüsüyle birlikte başlar. */
+  wait?(moment: MomentName): number;
+  /** Baştan yüklenmeyen anın sesini hazırlar. */
+  load?(moment: MomentName): Promise<void>;
+  /** Telefonun sessiz modu: kelime sessizde de duyulur, efekt ve müzik susar. Telefonda `AppProvider`, verilen `createAudio`yu bununla kendisi sarar. */
+  aloud?(createAudio: CreateAudio): CreateAudio;
   /** Süren anı kısa bir sönmeyle keser, bekleyen titreşimi bırakır. Kutlama atlanınca çağrılır. */
   stop?(): void;
   /** Ses ayarları. `SoundSettings` ve `SoundWelcome` buradan okur ve buraya yazar. */
@@ -46,6 +56,21 @@ export function useMoment(gate: Pick<SoundGate, 'get'> = soundGate): (moment: Mo
     },
     [player, gate],
   );
+}
+
+/**
+ * Bu an, süren daha önemli bir anı bekliyor mu? Son doğru cevabın sesi bitmeden açılan kutlama onu bekler:
+ * hemen istenen ezgi hiç çalmazdı. Bekleyen bileşen görüntüsünü de başlatmaz, ikisi birlikte başlar.
+ */
+export function useHeldMoment(moment: MomentName): boolean {
+  const player = useContext(PlayerContext);
+  const [held, setHeld] = useState(() => (player?.wait?.(moment) ?? 0) > 0);
+  useEffect(() => {
+    if (!held) return;
+    const timer = setTimeout(() => setHeld(false), player?.wait?.(moment) ?? 0);
+    return () => clearTimeout(timer);
+  }, [held, player, moment]);
+  return held;
 }
 
 const allOff: Readonly<Record<SoundChannel, boolean>> = { effects: false, haptics: false, music: false };

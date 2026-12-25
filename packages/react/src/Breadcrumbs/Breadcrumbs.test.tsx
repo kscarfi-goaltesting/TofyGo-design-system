@@ -41,6 +41,20 @@ describe('Breadcrumbs', () => {
     await expectNoAxeProblems(container);
   });
 
+  it('odak halkası iki yanındaki okların üstüne binmez', async () => {
+    const { container } = await render(<Breadcrumbs items={long} onPress={() => {}} />, adult);
+    const arrows = [...container.querySelectorAll('.ds-breadcrumbs__arrow')].map((arrow) => arrow.getBoundingClientRect());
+    for (const button of container.querySelectorAll('button')) {
+      await userEvent.tab();
+      expect(document.activeElement).toBe(button);
+      const { outlineWidth, outlineOffset } = getComputedStyle(button);
+      const spill = parseFloat(outlineWidth) + parseFloat(outlineOffset);
+      const { left, right } = button.getBoundingClientRect();
+      expect(parseFloat(outlineWidth)).toBeGreaterThan(0);
+      for (const arrow of arrows) expect(right + spill <= arrow.left + 0.5 || left - spill >= arrow.right - 0.5).toBe(true);
+    }
+  });
+
   it('uzun yolda aradaki sayfalar butonla açılır, odak ilk açılana geçer', async () => {
     const { getByRole } = await render(<Breadcrumbs items={long} onPress={() => {}} />, adult);
     expect(getByRole('button', { name: 'Grade 4' }).elements()).toHaveLength(0);

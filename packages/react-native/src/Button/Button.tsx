@@ -1,4 +1,4 @@
-import { use } from 'react';
+import { use, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { commonTexts, FormContext, letterWidth, useGroupSize, useMessages, type ButtonProps as CoreButtonProps } from '@ds/core';
@@ -8,7 +8,6 @@ import { useAdultOnly, useDanger } from '../internal/adult-only.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
-import { animate, fade } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { usePill } from '../internal/pill.ts';
 import { PressBox } from '../internal/press.tsx';
@@ -35,6 +34,9 @@ export function Button({ children, onPress, variant = 'primary', size: own, shap
   const colors = disabled ? { ...t.button.disabled, pressed: t.button.disabled.fill } : buttonColors(t, variant);
   const line = variant === 'quiet' && !disabled ? t.lineWidth.control : 0;
   const height = t.button.height[key];
+  // Sürerken okunacak söz butonun boyuna sığmayacak kadar satıra bölünüyorsa yeri baştan ayrılır.
+  const [tall, setTall] = useState(0);
+  const measure = (words: number) => setTall(words + 2 * t.button.paddingBlock[key] > height ? words : 0);
   const { radius, room } = usePill(shape, height, t.button.radius[key]);
   const padding = t.button.padding[key] + room - line;
   // Yan yana sıkışan butonda kelime ortadan bölünmez, yazı küçülür.
@@ -77,7 +79,7 @@ export function Button({ children, onPress, variant = 'primary', size: own, shap
         return (
           <InkContext value={colors.text}>
             {/* Sürerken yazı yerinde kalır, genişlik değişmez. Sürerken okunacak yazının yeri de baştan ayrılır. */}
-            <Animated.View style={[styles.content, styles.within, { gap: t.button.gap }, swapped(t, !busy)]} aria-hidden={busy && !!loadingLabel}>
+            <Animated.View style={[styles.content, styles.within, { gap: t.button.gap, minHeight: loadingLabel ? tall : 0 }, swapped(t, !busy)]} aria-hidden={busy && !!loadingLabel}>
               {iconPosition === 'start' && glyph}
               {/* Yanında ikon varken bölünen yazı ortaya toplanmaz, ikonun yanından başlar. */}
               <Text style={[label, !icon && styles.alone]} onTextLayout={onTextLayout}>
@@ -91,9 +93,13 @@ export function Button({ children, onPress, variant = 'primary', size: own, shap
                 <Text style={label}>{loadingLabel}</Text>
               </View>
             )}
-            {busy && (
-              <Animated.View style={[styles.content, styles.over, { gap: t.button.gap, paddingHorizontal: padding }, animate([fade, t.motion.fade])]} aria-hidden>
-                <Spinner size="sm" delayed={false} label="" tone="inherit" />
+            {(busy || loadingLabel) && (
+              <Animated.View
+                onLayout={(event) => measure(event.nativeEvent.layout.height)}
+                style={[styles.content, styles.over, { gap: t.button.gap, paddingHorizontal: padding }, swapped(t, !!busy)]}
+                aria-hidden
+              >
+                <View style={{ width: t.spinner.size.sm }}>{busy && <Spinner size="sm" delayed={false} label="" tone="inherit" />}</View>
                 {loadingLabel && <Text style={label}>{loadingLabel}</Text>}
               </Animated.View>
             )}
@@ -110,7 +116,8 @@ const styles = StyleSheet.create({
   content: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   // `over` bu sınırı almaz: Yoga `100%`ü iç boşluk çıkmış genişlikten ölçer, kenarlara dayanan katman sola kayar.
   within: { maxWidth: '100%' },
-  over: { ...StyleSheet.absoluteFill },
+  // Üstü ve altı yazılmaz: ortada durur, boyu içindeki söz kadardır ve ölçülür.
+  over: { position: 'absolute', left: 0, right: 0 },
   reserve: { height: 0, overflow: 'hidden' },
   label: { flexShrink: 1 },
   alone: { textAlign: 'center' },

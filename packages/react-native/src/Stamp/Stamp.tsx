@@ -43,6 +43,13 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
     return () => clearTimeout(timer);
   }, [playing, landsAt]);
 
+  // Boş yer, damganın çizimi açılana kadar durur: damganın yeri bir an bile boş kalmaz. Baştan basılı duran damga boş yer göstermez.
+  const art = `${city}|${size === 'xl'}`;
+  const [waited, setWaited] = useState(false);
+  const [opened, setOpened] = useState<string | null>(null);
+  if ((!stamped || playing) && !waited) setWaited(true);
+  if (!stamped && opened !== null) setOpened(null);
+
   const side = token.size[size];
   // Dar kapta damga boyundan küçük durur; içindeki amblem ve çizgi görünen boya göre çizilir.
   const [seen, setSeen] = useState(side);
@@ -60,7 +67,7 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
         style={[styles.square, { transform: [{ rotate: `${stampTurn(city, tilt) * t.tilt.stamp}deg` }] }]}
         {...(decorative ? { 'aria-hidden': true } : { role: 'img', accessible: true, 'aria-label': stamped ? messages.stamped(name) : messages.empty(name) })}
       >
-        {(!stamped || playing) && (
+        {(!stamped || playing || (waited && opened !== art)) && (
           // Damga inerken boş yer altında silinir, kesik çizgi kenardan taşmaz.
           <Animated.View style={[StyleSheet.absoluteFill, styles.center, playing && animate([fadeOut, stampPress])]}>
             <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={viewBox}>
@@ -78,7 +85,7 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
         )}
         {stamped && (
           <Animated.View style={[StyleSheet.absoluteFill, playing && animate([press(t), stampPress], [fade, t.motion.fade])]}>
-            <Image source={(size === 'xl' ? printedStampSources : stampSources)[city] as never} style={styles.fill} resizeMode="contain" accessible={false} />
+            <Image source={(size === 'xl' ? printedStampSources : stampSources)[city] as never} style={styles.fill} resizeMode="contain" accessible={false} onLoad={() => setOpened(art)} />
           </Animated.View>
         )}
       </View>

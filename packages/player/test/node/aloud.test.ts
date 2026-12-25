@@ -1,6 +1,6 @@
 // Sessiz mod: efekt ve müzik telefonun sessiz tuşuna uyar, öğretilen kelime uymaz.
 import type { CreateAudio, SoundChannel } from '@ds/core';
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { sounds } from '../../src/data.ts';
 import { freshPackage, phoneOf } from './phones.ts';
 
@@ -11,12 +11,12 @@ const files = Object.values(sounds).flatMap((sound) => sound.files);
 async function open(settings: Partial<Record<SoundChannel, boolean>>, modeTime = 5) {
   const phone = phoneOf('ios', { files });
   phone.modeTime = modeTime;
-  const { aloud, createPlayer, soundGate } = await freshPackage();
+  const { createPlayer, soundGate } = await freshPackage();
   const player = createPlayer({ settings });
   const word: { at: number; did: string }[] = [];
   const note = (did: string) => () => void word.push({ at: Date.now(), did });
   const plain: CreateAudio = () => ({ play: note('play'), pause: note('pause'), seek() {}, setRate() {}, dispose: note('dispose') });
-  return { phone, player, gate: soundGate, word, say: aloud(plain, player)('kelime.mp3', () => {}) };
+  return { phone, player, gate: soundGate, word, say: player.aloud!(plain)('kelime.mp3', () => {}) };
 }
 /** Telefonun son ayarı: sessizde de duyuluyor mu? */
 const aloudNow = ({ modes }: { modes: { silent: boolean | undefined }[] }) => modes.at(-1)?.silent;
@@ -79,12 +79,19 @@ test('kelime çalarken ya da mikrofon açıkken sessiz ayara dönülmez', async 
   done();
 });
 
-describe('kullanılmazsa', () => {
-  test('kelime yine her zaman duyulur', async () => {
-    const phone = phoneOf('ios', { files });
-    const { createPlayer } = await freshPackage();
-    createPlayer({ settings: { effects: true } });
-    await pass(1000);
-    expect(phone.modes.map(({ silent }) => silent)).toEqual([true]);
-  });
+test('kelimeyi uygulama kendi çalıcısıyla çalsa da ses açılır, bitince sessiz tuş yeniden sayılır', async () => {
+  const { phone, gate } = await open({ effects: true });
+  await pass(1000);
+  const done = gate.hold();
+  await pass(phone.modeTime);
+  expect(aloudNow(phone)).toBe(true);
+  done();
+  await pass(1000);
+  expect(aloudNow(phone)).toBe(false);
+});
+
+test('ayar açılış sesinden önce yazılır ve öteki uygulamaların sesi durmaz', async () => {
+  const { phone } = await open({ effects: true });
+  await pass(0);
+  expect(phone.modes.map(({ silent }) => silent)).toEqual([false]);
 });

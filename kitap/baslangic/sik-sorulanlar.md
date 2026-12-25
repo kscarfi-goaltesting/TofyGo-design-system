@@ -27,9 +27,9 @@ Hayır. Kodda renk değeri yazılmaz. Uygun bir rol yoksa önce [token](../temel
 
 <details>
 
-<summary>Hata için neden kırmızı yok?</summary>
+<summary>Çocuk ekranında neden kırmızı yok?</summary>
 
-Kırmızı çocuğa ceza gibi okunur. Yanlış cevap `not-yet`, silme işlemi `danger` rolünü kullanır. Ayrıntısı [Renk](../temeller/renk.md) sayfasında.
+Kırmızı çocuğa ceza gibi okunur. Yanlış cevap sarı `not-yet` rolünü kullanır. Kırmızı `danger` yalnızca yetişkinindir: silme ve form hatası. Ayrıntısı [Renk](../temeller/renk.md) sayfasında.
 
 </details>
 

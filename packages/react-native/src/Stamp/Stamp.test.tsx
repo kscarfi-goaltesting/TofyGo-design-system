@@ -45,6 +45,23 @@ describe('Stamp', () => {
     jest.useRealTimers();
   });
 
+  it('boş yer, damganın çizimi açılana kadar durur; baştan basılı duran damga boş yer göstermez', async () => {
+    const { container, update } = await render(<Stamp city="cairo" />);
+    const place = () => container.queryAll((node) => node.props['strokeDasharray'] !== undefined).length > 0;
+    const print = () => container.queryAll((node) => node.type === 'Image')[0]!;
+    expect(place()).toBe(false);
+    await update(<Stamp city="cairo" state="empty" />);
+    expect(place()).toBe(true);
+    await update(<Stamp city="cairo" />);
+    expect(place()).toBe(true);
+    await fireEvent(print(), 'load');
+    expect(place()).toBe(false);
+    // Yeniden boşalan yer, yeniden basılınca yine bekler.
+    await update(<Stamp city="cairo" state="empty" />);
+    await update(<Stamp city="cairo" />);
+    expect(place()).toBe(true);
+  });
+
   it('boyunu ölçekten alır', async () => {
     const { getByTestId } = await render(<Stamp city="rio" size="lg" testID="stamp" />);
     expect(StyleSheet.flatten(getByTestId('stamp').props.style)).toMatchObject({ width: 160, maxWidth: '100%' });

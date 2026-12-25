@@ -5,7 +5,21 @@ import { characterStillSources } from '@ds/motion/native/stills';
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { AppState, Text, type AppStateStatus } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { CharacterStage } from './CharacterStage.tsx';
+
+/** Çizimin açılması sürer; test onu bekletebilir, sonra `animationLoaded` ile açar. */
+const mockDrawing = { opensAtOnce: true };
+jest.mock('lottie-react-native', () => {
+  const { createElement, useEffect } = jest.requireActual<typeof import('react')>('react');
+  const { View } = jest.requireActual<typeof import('react-native')>('react-native');
+  const Lottie = ({ source: _source, autoPlay: _autoPlay, ...rest }: { source: unknown; autoPlay: boolean; onAnimationLoaded: () => void }) => {
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- gerçek Lottie de yalnızca ilk yüklemede haber verir
+    useEffect(() => (mockDrawing.opensAtOnce ? rest.onAnimationLoaded() : undefined), []);
+    return createElement(View, { ...rest, testID: 'lottie' } as object);
+  };
+  return { __esModule: true, default: Lottie };
+});
 
 const user = userEvent.setup();
 const hidden = { includeHiddenElements: true };
@@ -44,6 +58,27 @@ const comesFromEdge = hasCharacter && characterMotions['pass-by'].trim.start ===
     await screen.update(<CharacterStage motion="pass-by" delay={60_000} />);
     // Kenardan gelen karakter gelmeden görünmez.
     expect(stills(screen)).toEqual(comesFromEdge ? [] : [still('breathe')]);
+  });
+
+  it('hareket değişince eskisi, yenisi açılana kadar yerinde durur: karakter kaybolmaz', async () => {
+    mockDrawing.opensAtOnce = false;
+    const screen = await render(<CharacterStage motion="breathe" />);
+    const layers = () => screen.queryAllByTestId('lottie', hidden);
+    const seen = () => layers().map((layer) => styleOf(layer).opacity ?? 1);
+    // İlk çizim açılana kadar duran kare görünür.
+    expect([stills(screen), seen()]).toEqual([[still('breathe')], [0]]);
+    await fireEvent(layers()[0]!, 'animationLoaded');
+    expect([stills(screen), seen()]).toEqual([[], [1]]);
+    await screen.update(<CharacterStage motion="walk" />);
+    expect([stills(screen), seen()]).toEqual([[], [1, 0]]);
+    await fireEvent(layers()[1]!, 'animationLoaded');
+    expect([stills(screen), seen()]).toEqual([[], [1]]);
+    // Durup yeniden başlayınca da çizim açılana kadar duran kare görünür.
+    await screen.update(<CharacterStage motion="walk" paused />);
+    expect([stills(screen), seen()]).toEqual([[still('walk')], []]);
+    await screen.update(<CharacterStage motion="walk" />);
+    expect([stills(screen), seen()]).toEqual([[still('walk')], [0]]);
+    mockDrawing.opensAtOnce = true;
   });
 
   it('iz bırakan hareket bitince son karesinde kalır, öbürleri nefese döner', async () => {

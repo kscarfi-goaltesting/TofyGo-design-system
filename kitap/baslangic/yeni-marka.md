@@ -168,6 +168,7 @@ Vermediğiniz parça ekranda boşluk bırakmaz. Bileşen onsuz da tamdır.
 | **Müzik** | Ayarlarda müzik anahtarı çıkmaz |
 | **Kendi ikonunuz** | Hepsi Solar Bold’dan gelir |
 | **Kelime çizimi** | Kelime kartı resimsiz açılır |
+| **Şehir** | Damga, pasaport ve şehir penceresi yerin adını yazar, çizim göstermez |
 
 ## Çizere verilecek liste
 

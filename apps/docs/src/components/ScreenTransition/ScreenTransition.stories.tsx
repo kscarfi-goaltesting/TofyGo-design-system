@@ -9,7 +9,7 @@ function Questions(props: Partial<ScreenTransitionProps>) {
   const go = (by: 1 | -1) => setPlace({ at: at + by, direction: by > 0 ? 'forward' : 'back' });
   return (
     <ScreenTransition {...props} screenKey={String(at)} direction={direction}>
-      <Surface tone={at % 2 ? 'calm' : 'page'} fill>
+      <Surface tone={at % 2 ? 'record' : 'page'} fill>
         <Stack gap="lg" align="stretch">
           <QuestionHeader position={`Question ${at + 1} of 3`}>{questions[at]!}</QuestionHeader>
           <Stack direction="horizontal" gap="sm" wrap>

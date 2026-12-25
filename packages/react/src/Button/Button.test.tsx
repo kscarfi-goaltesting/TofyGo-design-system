@@ -93,6 +93,15 @@ describe('Button', () => {
     await expect.poll(() => opacity('content')).toBe(1);
   });
 
+  it('sürerken amblem butonun ortasında durur, yazı satırına oturmaz', async () => {
+    const { container, getByRole } = await render(<Button loading loadingLabel="Saving…">Save</Button>);
+    const middle = (element: Element) => {
+      const { top, height } = element.getBoundingClientRect();
+      return top + height / 2;
+    };
+    expect(middle(container.querySelector('.ds-spinner')!)).toBeCloseTo(middle(getByRole('button').element()), 0);
+  });
+
   it('beş boy tam yükseklikte, dokunma alanı en az 48 px', async () => {
     const { getByTestId } = await render(controlSizes.map((size) => <Button key={size} size={size} testID={size} icon={ListenIcon}>Go</Button>));
     for (const size of controlSizes) {

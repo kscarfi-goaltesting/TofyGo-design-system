@@ -71,7 +71,7 @@ describe('SoundWelcome', () => {
 
   (hasCharacter ? it.skip : it)('maskotu olmayan markada ses dalgası ortadadır', async () => {
     const { getByTestId } = await render(<SoundWelcome testID="ask" store={storeOf()} onDone={() => {}} />);
-    const [wave] = getByTestId('ask').queryAll(({ props }) => StyleSheet.flatten(props.style as never as { height?: number })?.height === getTokens().waveform.height.lg);
-    expect(StyleSheet.flatten(wave!.props.style as never as { alignSelf?: string }).alignSelf).toBeUndefined();
+    const [wave] = getByTestId('ask').queryAll((node) => styleOf(node).height === getTokens().waveform.height.lg);
+    expect(styleOf(wave!).alignSelf).toBeUndefined();
   });
 });

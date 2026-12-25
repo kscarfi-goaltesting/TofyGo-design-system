@@ -1,12 +1,11 @@
 // Marka klasörlerinden paketlerin üretilen yarısını yazar: `brands/<ad>/` → `packages/*/generated` ya da `brands/<ad>/dist`.
-//   pnpm marka                 bütün markalar
-//   pnpm marka acme            yalnızca bir marka
-//   pnpm marka acme --notlar   bilerek boş bırakılmış olabilecek parçaları da söyler
+// `pnpm marka` bunu çağırır (`scripts/marka.ts`); kullanımı orada yazar.
 import { iconFiles } from '../../icons/build/generate.ts';
 import { outputs } from '../../tokens/build/build.ts';
 import { loadTokens } from '../../tokens/build/load.ts';
 import { artFiles } from './art.ts';
 import { checkBrand, report } from './check.ts';
+import { staleDrafts } from './drafts.ts';
 import { motionFiles } from './motion.ts';
 import { brandIds, readBrand } from './read.ts';
 import { runtimeFiles } from './runtime.ts';
@@ -19,15 +18,18 @@ export async function buildBrand(id: string): Promise<string> {
   if (errors.length) throw new Error(report(id, errors));
   const brand = readBrand(id);
   const { files, summary } = await outputs(id);
-  const icons = await iconFiles(brand, await loadTokens({ brand: id }));
-  const changed =
-    writeFiles(outputOf(id, 'tokens'), new Map(Object.entries(files))) +
-    writeFiles(outputOf(id, 'brand'), runtimeFiles(brand)) +
-    writeFiles(outputOf(id, 'art'), artFiles(brand)) +
-    writeFiles(outputOf(id, 'motion'), motionFiles(brand)) +
-    writeFiles(outputOf(id, 'player'), playerFiles(brand)) +
-    writeFiles(outputOf(id, 'icons'), icons);
-  return `${id}: ${summary}. ${changed ? `${changed} dosya değişti.` : 'Değişen dosya yok.'}`;
+  // Önce hepsi hazırlanır, sonra yazılır: yarıda duran derleme yarım çıktı bırakmaz.
+  const made = [
+    ['tokens', new Map(Object.entries(files))],
+    ['icons', await iconFiles(brand, await loadTokens({ brand: id }))],
+    ['brand', runtimeFiles(brand)],
+    ['art', artFiles(brand)],
+    ['motion', motionFiles(brand)],
+    ['player', playerFiles(brand)],
+  ] as const;
+  const changed = made.reduce((sum, [name, own]) => sum + writeFiles(outputOf(id, name), own), 0);
+  const stale = staleDrafts(brand).length;
+  return `${id}: ${summary}. ${changed ? `${changed} dosya değişti.` : 'Değişen dosya yok.'}${stale ? `\n${id}: ${stale} taslak çizim eski görünüşte kaldı. Yenilemek için: pnpm marka:ciz ${id}` : ''}`;
 }
 
 if (import.meta.main) {

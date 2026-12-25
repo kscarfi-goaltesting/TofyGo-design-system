@@ -7,7 +7,7 @@ import { storySorts } from './order.ts';
 import { brandAliases, brandList, brandPlugin, chosenBrand, defaultBrand } from '../../../packages/brand/build/choose.ts';
 import { outputOf } from '../../../packages/brand/build/write.ts';
 import { aliasList, brandWords } from './brand.ts';
-import { favicon, shellFiles, shellHead } from './dress.ts';
+import { previewHead, shellFiles, shellHead } from './dress.ts';
 
 /** Belge varsayılan markanındır. Öbür markaların derlemesi yalnızca canlı örnekleri taşır; araç çubuğu onları çerçevede açar. */
 const brand = chosenBrand();
@@ -37,7 +37,7 @@ const config: StorybookConfig = {
       : []),
   ],
   managerHead: async (head) => `${head}${await shellHead(brand)}`,
-  previewHead: (head) => `${head}${favicon}`,
+  previewHead: (head) => `${head}${previewHead(brand)}`,
   viteFinal: (config) => {
     config.resolve ??= {};
     config.resolve.alias = [...aliasList(config.resolve.alias), { find: '@ds/ui', replacement: '@ds/react' }, ...brandAliases(brand)];

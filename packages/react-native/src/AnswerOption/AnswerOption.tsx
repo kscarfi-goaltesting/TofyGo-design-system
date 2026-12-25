@@ -1,9 +1,10 @@
-import { use } from 'react';
+import { use, useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { AnswerOptionTexts, letterWidth, longestWord, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@ds/core';
 import { wordSources } from '@ds/art/native';
 import { CheckIcon, NotYetIcon } from '@ds/icons';
+import { useWideItem } from '../internal/container.tsx';
 import { imageSource } from '../internal/image-source.ts';
 import { Lit, useLitTokens } from '../internal/lit.tsx';
 import { Mark } from '../internal/Mark.tsx';
@@ -16,6 +17,7 @@ import { StateLayer } from '../internal/StateLayer.tsx';
 import { useTextScale } from '../internal/text-scale.ts';
 import { FaceBadge } from '../internal/word-face.tsx';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden.tsx';
+import { pictureSizeIn } from './picture-size.ts';
 
 export interface AnswerOptionProps extends CoreAnswerOptionProps, NativeProps {}
 
@@ -41,8 +43,12 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
         : { fill: token.fill.correct, border: token.border.correct, line };
   const delay = t.delay.answer;
 
-  const wide = use(PictureContext);
-  const picture = grid ? (wide ?? token.pictureSize) : token.artSize;
+  // Satırda ve ızgara gözünde kart yerini doldurur, yazısı kadar daralmaz.
+  const wideItem = useWideItem();
+  // Çizimin enini grup verir. Tek başına duran kart kendini ölçer: iç genişliği yazısının satırıdır.
+  const given = use(PictureContext);
+  const [room, setRoom] = useState(0);
+  const picture = grid ? (given ?? pictureSizeIn(room, token)) : token.artSize;
   const image = source !== undefined ? imageSource(source) : word && wordSources[word];
 
   return (
@@ -72,6 +78,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
           backgroundColor: status === 'disabled' ? token.fill.disabled : token.fill.default,
         },
         grid && styles.tile,
+        wideItem,
         style,
       ]}
     >
@@ -84,7 +91,10 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
           </View>
         )}
         {/* Sonuç yazının yanına sığmazsa alta iner, uzun kelime onun için bölünmez. */}
-        <View style={grid ? styles.caption : [styles.label, { width: Math.max(LABEL, longestWord(label) * letterWidth * token.type.fontSize) * grown }]}>
+        <View
+          onLayout={grid && given === null ? ({ nativeEvent }) => setRoom(nativeEvent.layout.width) : undefined}
+          style={grid ? styles.caption : [styles.label, { width: Math.max(LABEL, longestWord(label) * letterWidth * token.type.fontSize) * grown }]}
+        >
           <Text accessibilityLanguage={lang} style={[token.type, { color: t.text.default }, grid && styles.center]}>
             {label}
           </Text>
@@ -119,7 +129,7 @@ const styles = StyleSheet.create({
   tile: { flexDirection: 'column', flexWrap: 'nowrap', justifyContent: 'center' },
   // Daralabilseydi Yoga tabanını 0 sayar, sonuç alta inmek yerine yazıyı ezerdi.
   label: { flexGrow: 1, flexShrink: 0, maxWidth: '100%' },
-  caption: { flexShrink: 1, maxWidth: '100%' },
+  caption: { alignSelf: 'stretch', flexShrink: 1 },
   center: { textAlign: 'center' },
   result: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
   art: { maxWidth: '100%' },

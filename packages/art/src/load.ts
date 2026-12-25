@@ -21,14 +21,17 @@ const take = async <T extends string>(loaders: Loaders, name: string): Promise<T
   return (await load()).default as T;
 };
 
+/** Şehir veriden gelir: markanın çizmediği bir ad ekranı düşürmez, boş çizim döner. Yerin adını bileşen yazar. */
+const takeCity = async (loaders: Loaders, city: string): Promise<SvgText> => (loaders[city] ? take(loaders, city) : ('' as SvgText));
+
 /**
  * Şehrin damgası, 240 px'ten küçük kullanım için: baskı dokusu yok. İki zemin aynı dosyayı alır;
  * damganın rengi hiçbir zeminde değişmez.
  */
-export const loadStamp: (city: CityName, surface?: Surface) => Promise<SvgText> = (city) => take(stampFiles, city);
+export const loadStamp: (city: CityName, surface?: Surface) => Promise<SvgText> = (city) => takeCity(stampFiles, city);
 
 /** Şehrin damgası, 240 px ve üstü için: kenarı titrek, mürekkebi yer yer eksik. */
-export const loadPrintedStamp: (city: CityName, surface?: Surface) => Promise<SvgText> = (city) => take(printedStampFiles, city);
+export const loadPrintedStamp: (city: CityName, surface?: Surface) => Promise<SvgText> = (city) => takeCity(printedStampFiles, city);
 
 /** Kelimenin çizimi. */
 export const loadWord = (word: WordName): Promise<SvgText> => take(wordFiles, word);
@@ -37,7 +40,7 @@ export const loadWord = (word: WordName): Promise<SvgText> => take(wordFiles, wo
 export const loadScene = (scene: SceneName): Promise<SvgText> => take(sceneFiles, scene);
 
 /** Şehir penceresinin bir parçasında görünen kesit: sahnenin tam yüksekliği. Yerini `cityViewBox(segment)` verir. */
-export const loadCityView = (city: CityName): Promise<SvgText> => take(cityViewFiles, city);
+export const loadCityView = (city: CityName): Promise<SvgText> => takeCity(cityViewFiles, city);
 
 /** Uygulama simgesiyle birlikte duran logo ya da simgenin kendisi. */
 export const loadLockup = (name: LockupName): Promise<SvgText> => take(lockupFiles, name);

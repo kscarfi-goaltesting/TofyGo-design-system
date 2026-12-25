@@ -82,6 +82,12 @@
     ds-fade var(--ds-motion-fade) both;
 }
 
+/* Çizim inince boş yer altında söner. */
+.ds-stamp:where(:not([data-playing])) .ds-stamp__place:where(:has(+ [data-ready])) {
+  opacity: 0;
+  transition: opacity var(--ds-motion-fade);
+}
+
 /* Damga inerken boş yer altında silinir, kesik çizgi kenardan taşmaz. */
 .ds-stamp:where([data-playing]) .ds-stamp__place:where(:has(+ [data-ready])) {
   animation: ds-fade-out var(--ds-motion-stamp-press) both;

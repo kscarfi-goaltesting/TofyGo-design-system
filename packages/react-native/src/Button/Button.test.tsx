@@ -85,6 +85,18 @@ describe('Button', () => {
     expect(word()).toMatchObject({ opacity: 0, transitionDuration: 0 });
   });
 
+  it('sürerken okunacak söz daha çok satıra bölünüyorsa butonun yeri baştan o boydadır', async () => {
+    const { getByText, getAllByText } = await render(<Button loadingLabel="Saving your changes">Save</Button>);
+    const height = () => styleOf(getByText('Save').parent!).minHeight;
+    // Görünen söz sonuncudur; ilki yalnızca enin yerini tutar.
+    const layer = () => getAllByText('Saving your changes', { includeHiddenElements: true }).at(-1)!.parent!;
+    const laidOut = (tall: number) => fireEvent(layer(), 'layout', { nativeEvent: { layout: { height: tall } } });
+    await laidOut(24);
+    expect(height()).toBe(0);
+    await laidOut(72);
+    expect(height()).toBe(72);
+  });
+
   it('yanında ikon varken bölünen yazı ikonun yanından başlar, ikonsuz yazı ortadadır', async () => {
     const { getByText } = await render(
       <>

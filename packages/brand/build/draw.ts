@@ -1,4 +1,5 @@
-// Eksik çizimleri yalın biçimde üretir: `pnpm marka:ciz acme`. Var olan dosyaya dokunmaz; çizerin işi aynı adla yerine konur.
+// Eksik çizimleri yalın biçimde üretir: `pnpm marka:ciz acme`. Renk, font ya da ad değişince kendi taslaklarını yeniler.
+// Çizerin dosyasına dokunmaz: o dosya aynı adla taslağın yerine konur (`drafts.ts`).
 //   logo              başlık fontunun harflerinden
 //   uygulama simgesi  amblemden, amblem yoksa adın ilk harfinden
 //   kelime            Solar Bold ikonundan (pictures.json → wordIcons), markanın yüzeylerinden bir karo üstünde
@@ -13,6 +14,7 @@ import { loadTokens, type TokenTable } from '../../tokens/build/load.ts';
 import { appIcons, familiesOf } from './art.ts';
 import { openBrowser, svgUri } from './canvas.ts';
 import { checkBrand, report } from './check.ts';
+import { digest, draftFile, isDraft, lookMark, readDrafts } from './drafts.ts';
 import { readBrand, root, type Brand, type LogoFile } from './read.ts';
 import { citySvg, sceneSvg, stampSvg, svgFile as svg, type Look } from './city.ts';
 import { phoneSize, toFlatWebp } from './webp.ts';
@@ -138,7 +140,7 @@ async function png(page: Page, source: string, size: number): Promise<Buffer> {
 const solar = (): Record<string, { body: string }> =>
   (JSON.parse(readFileSync(createRequire(join(root, 'packages/icons/package.json')).resolve('@iconify-json/solar/icons.json'), 'utf8')) as { icons: Record<string, { body: string }> }).icons;
 
-/** Eksikleri çizer, yazdığı dosyaları döndürür. */
+/** Eksikleri ve eskiyen taslakları çizer, yazdığı dosyaları döndürür. */
 export async function drawMissing(id: string): Promise<string[]> {
   const first = checkBrand(id).filter(({ level, where }) => level === 'error' && /^(?:brand\.json|tokens\/|fonts\/)/.test(where));
   if (first.length) throw new Error(`Çizim markanın adından, renginden ve fontundan çıkar; önce onlar.\n${report(id, first)}`);
@@ -147,17 +149,26 @@ export async function drawMissing(id: string): Promise<string[]> {
   const look = lookOf(brand, table);
   const font = titleFont(brand, table);
   const written: string[] = [];
-  const write = (path: string, content: string | Buffer) => {
-    if (brand.has(path)) return;
+  const drafts = readDrafts(brand);
+  const now = { look: lookMark(brand), files: {} as Record<string, string> };
+  /** Çizerin dosyası yerinde kalır. Taslak, görünüş ya da kaynağı değiştiyse yeniden çizilir. */
+  const write = async (path: string, draw: () => string | Buffer | Promise<string | Buffer>, renew = drafts?.look !== now.look): Promise<void> => {
+    const old = brand.has(path) ? readFileSync(brand.path(path)) : undefined;
+    const mine = !old || isDraft(brand, path, drafts);
+    // Kaydı olmayan markada komutun çizdiğiyle aynı olan dosya taslaktır.
+    if (!mine && drafts) return;
+    if (old && drafts && !renew) return void (now.files[path] = digest(old));
+    const content = Buffer.from(await draw());
+    const same = old?.equals(content);
+    if (mine || same) now.files[path] = digest(content);
+    if (!mine || same) return;
     mkdirSync(dirname(brand.path(path)), { recursive: true });
     writeFileSync(brand.path(path), content);
     written.push(path);
   };
 
-  if (!brand.has('logo/logo.json')) {
-    write('logo/logo.json', `${JSON.stringify(await logoFile(brand, look, font), null, 2)}\n`);
-    brand = readBrand(id);
-  }
+  await write('logo/logo.json', async () => `${JSON.stringify(await logoFile(brand, look, font), null, 2)}\n`);
+  brand = readBrand(id);
   const mark = await markOf(brand, font);
   const { logo, pictures } = brand;
   const [fill, on, night] = [look.color('fill.primary.default'), look.color('text.on-primary'), look.color('ref.ink.900')];
@@ -165,7 +176,7 @@ export async function drawMissing(id: string): Promise<string[]> {
   const corner = Math.min(0.5, (look.radius(7) / 24) * 0.225);
   const icon = (size: number, background = fill, color = on, share?: number, rx = corner) => `<rect width="${size}" height="${size}"${rx ? ` rx="${round(size * rx)}"` : ''} fill="${background}"/>${mark(size, color, share)}`;
   const word = ([one, two]: readonly string[]) => `<path fill="${one}"${logo.fillRule ? ` fill-rule="${logo.fillRule}"` : ''} d="${logo.letters.first}"/>${logo.letters.second ? `<path fill="${two}"${logo.fillRule ? ` fill-rule="${logo.fillRule}"` : ''} d="${logo.letters.second}"/>` : ''}`;
-  for (const [name, colors] of Object.entries(logo.colors)) write(`logo/${name}.svg`, svg(logo.viewBox, word(colors)));
+  for (const [name, colors] of Object.entries(logo.colors)) await write(`logo/${name}.svg`, () => svg(logo.viewBox, word(colors)));
   for (const name of logo.lockups) {
     const colors = logo.colors[name.endsWith('-on-dark') ? 'on-dark' : 'primary'] ?? Object.values(logo.colors)[0]!;
     const { horizontal, stacked } = logo.icon;
@@ -175,25 +186,25 @@ export async function drawMissing(id: string): Promise<string[]> {
         : name.startsWith('stacked')
           ? svg(`0 0 ${logo.width} ${round(stacked + logo.gap + logo.height)}`, `<g transform="translate(${(logo.width - stacked) / 2} 0)">${icon(stacked)}</g><g transform="translate(0 ${round(stacked + logo.gap)})">${word(colors)}</g>`)
           : svg(`0 0 ${round(horizontal + logo.gap + logo.width)} ${logo.height}`, `${icon(horizontal)}<g transform="translate(${round(horizontal + logo.gap)} 0)">${word(colors)}</g>`);
-    write(`logo/lockup/${name}.svg`, drawing);
+    await write(`logo/lockup/${name}.svg`, () => drawing);
   }
 
   const icons = solar();
   const tiles = ['calm', 'notice', 'success', 'play', 'record'];
   const iconOf = (name: string): string | undefined => icons[`${pictures.wordIcons?.[name] ?? name}-bold`]?.body;
-  const undrawn = Object.keys(pictures.words).filter((name) => !brand.has('pictures/word', `${name}.svg`));
+  const undrawn = Object.keys(pictures.words).filter((name) => !brand.has('pictures/word', `${name}.svg`) || isDraft(brand, `pictures/word/${name}.svg`, drafts));
   const unknown = undrawn.filter((name) => !iconOf(name));
   if (unknown.length) throw new Error(`Solar'da Bold ikonu olmayan kelimeler: ${unknown.join(', ')}. Çizimlerini pictures/word/ içine kendin koy ya da pictures.json → wordIcons ile birer ikon göster: { "${unknown[0]}": "ikon-adı" }`);
-  Object.keys(pictures.words).forEach((name, index) => {
+  for (const [index, name] of Object.keys(pictures.words).entries()) {
     const body = iconOf(name);
-    if (!body || !undrawn.includes(name)) return;
-    write(`pictures/word/${name}.svg`, svg('0 0 96 96', `<rect width="96" height="96" rx="${look.radius(7)}" fill="${look.color(`tone.${tiles[index % tiles.length]}.surface`)}"/><g transform="translate(18 18) scale(2.5)">${body.replaceAll('currentColor', look.color('text.default'))}</g>`));
-  });
-  for (const [name, scene] of Object.entries(pictures.scenes)) if (!brand.has('pictures/scene', `${name}.svg`)) write(`pictures/scene/${name}.svg`, sceneSvg(name, { ground: 'finale', time: 'evening', focusX: 0.5, ...pictures.cities[name], ...scene }, look));
+    if (!body || !undrawn.includes(name)) continue;
+    await write(`pictures/word/${name}.svg`, () => svg('0 0 96 96', `<rect width="96" height="96" rx="${look.radius(7)}" fill="${look.color(`tone.${tiles[index % tiles.length]}.surface`)}"/><g transform="translate(18 18) scale(2.5)">${body.replaceAll('currentColor', look.color('text.default'))}</g>`));
+  }
+  for (const [name, scene] of Object.entries(pictures.scenes)) await write(`pictures/scene/${name}.svg`, () => sceneSvg(name, { ground: 'finale', time: 'evening', focusX: 0.5, ...pictures.cities[name], ...scene }, look));
   for (const [name, city] of Object.entries(pictures.cities)) {
-    write(`pictures/city-view/${name}.svg`, citySvg(name, city, look));
-    write(`pictures/stamp/${name}.svg`, stampSvg(name, city, look));
-    write(`pictures/printed-stamp/${name}.svg`, stampSvg(name, city, look, true));
+    await write(`pictures/city-view/${name}.svg`, () => citySvg(name, city, look));
+    await write(`pictures/stamp/${name}.svg`, () => stampSvg(name, city, look));
+    await write(`pictures/printed-stamp/${name}.svg`, () => stampSvg(name, city, look, true));
   }
 
   const { browser, pages: [page] } = await openBrowser();
@@ -201,9 +212,11 @@ export async function drawMissing(id: string): Promise<string[]> {
     for (const family of familiesOf(readBrand(id))) {
       if (family.pixels || family.webOnly) continue;
       for (const name of new Set(family.names.map((each) => family.files?.[each] ?? each))) {
-        if (brand.has(family.from, `${name}.webp`) || !brand.has(family.from, `${name}.svg`)) continue;
-        const source = readFileSync(brand.path(family.from, `${name}.svg`), 'utf8');
-        write(`${family.from}/${name}.webp`, await phonePicture(page, source, name === 'app-icon' ? [384, 384] : (phoneBox[family.name] ?? simple)));
+        const path = `${family.from}/${name}.svg`;
+        if (!brand.has(path)) continue;
+        const source = readFileSync(brand.path(path), 'utf8');
+        // Çizer SVG'yi değiştirdiyse telefon resmi de yenilenir.
+        await write(`${family.from}/${name}.webp`, () => phonePicture(page, source, name === 'app-icon' ? [384, 384] : (phoneBox[family.name] ?? simple)), drafts?.files[path] !== digest(source));
       }
     }
     const square = (drawing: string, size: number) => png(page, svg('0 0 1024 1024', drawing), size);
@@ -225,10 +238,11 @@ export async function drawMissing(id: string): Promise<string[]> {
       'icon-maskable-192.png': () => square(icon(1024, fill, on, adaptive, 0), 192),
       'icon-maskable-512.png': () => square(icon(1024, fill, on, adaptive, 0), 512),
     };
-    for (const file of appIcons) if (!brand.has('app-icon', file)) write(`app-icon/${file}`, await drawings[file]());
+    for (const file of appIcons) await write(`app-icon/${file}`, drawings[file]);
   } finally {
     await browser.close();
   }
+  if (Object.keys(now.files).length) writeFileSync(brand.path(draftFile), `${JSON.stringify(now, null, 2)}\n`);
   return written;
 }
 
@@ -239,7 +253,7 @@ if (import.meta.main) {
     const files = await drawMissing(id);
     const folders = new Map<string, number>();
     for (const file of files) folders.set(dirname(file), (folders.get(dirname(file)) ?? 0) + 1);
-    console.log(files.length ? `${id}: ${files.length} dosya çizildi.\n${[...folders].map(([folder, count]) => `  ${folder}: ${count}`).join('\n')}\nSonra: pnpm marka ${id}` : `${id}: eksik çizim yok.`);
+    console.log(files.length ? `${id}: ${files.length} dosya çizildi.\n${[...folders].map(([folder, count]) => `  ${folder}: ${count}`).join('\n')}\nSonra: pnpm marka ${id}` : `${id}: eksik çizim yok, taslaklar güncel.`);
   } catch (error) {
     console.error((error as Error).message);
     process.exitCode = 1;

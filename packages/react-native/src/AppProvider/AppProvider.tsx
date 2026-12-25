@@ -1,4 +1,4 @@
-import { use, useMemo } from 'react';
+import { use, useEffect, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ClipboardContext, LocaleProvider, MessagesProvider, PlayerContext, type AppProviderProps as CoreAppProviderProps } from '@ds/core';
 import { ContainerProvider } from '../internal/container.tsx';
@@ -13,20 +13,26 @@ export function AppProvider({ children, theme, audience, contrast, motion, local
   const parent = use(AppContext);
   const base = parent ?? fallback;
   const device = useDevice();
+  const outer = use(PlayerContext);
+  const sounds = player ?? outer;
+  // Telefon sessizdeyken kelime duyulur, efekt ve müzik susar: ikisini oynatıcı ayırır.
+  const speak = useMemo(() => (createAudio && sounds?.aloud ? sounds.aloud(createAudio) : createAudio), [createAudio, sounds]);
   const value = useMemo<AppContextValue>(
     () => ({
       theme: theme ?? (parent ? base.theme : 'auto'),
       contrast: contrast ?? (parent ? base.contrast : 'auto'),
       audience: audience ?? base.audience,
       motion: motion ?? base.motion,
-      createAudio: createAudio ?? base.createAudio,
+      createAudio: speak ?? base.createAudio,
       createVideo: createVideo ?? base.createVideo,
       createSpeech: createSpeech ?? base.createSpeech,
     }),
-    [parent, base, theme, contrast, audience, motion, createAudio, createVideo, createSpeech],
+    [parent, base, theme, contrast, audience, motion, speak, createVideo, createSpeech],
   );
   const still = value.motion === 'reduce' || device.reducedMotion;
   const tokens = resolveTokens(value, device, still);
+  // Oynatıcı değişince eskisi susar: iki ses üst üste binmez.
+  useEffect(() => () => player?.stop?.(), [player]);
   const played = player ? <PlayerContext value={player}>{children}</PlayerContext> : children;
   const copied = clipboard ? <ClipboardContext value={clipboard}>{played}</ClipboardContext> : played;
   const inside = messages ? <MessagesProvider messages={messages}>{copied}</MessagesProvider> : copied;

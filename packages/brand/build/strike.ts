@@ -14,6 +14,7 @@ export function touchOf([x1, y1, x2, y2]: Curve): number {
 
 /** Markanın yerine oturma eğrisi sürenin neresinde değer? Eğri henüz yazılmadıysa 1: eksik değeri derleme ayrıca söyler. */
 export function settleTouchOf(brand: Brand): number {
+  if (!brand.has('tokens/motion.json')) return 1;
   const { ref } = JSON.parse(readFileSync(brand.path('tokens/motion.json'), 'utf8')) as { ref: { easing?: { settle?: { $value?: Curve } } } };
   const curve = ref.easing?.settle?.$value;
   return curve ? touchOf(curve) : 1;
@@ -35,7 +36,7 @@ export function strikesOf(touch: number): Partial<Record<MomentName, number[]>> 
     'skill-listening': skill,
     'skill-speaking': skill,
     'skill-writing': skill,
-    // Damga ya da iki pati; şehirde damga, kalkış ve yere basış.
+    // Damga ya da çakılan el; şehirde damga, kalkış ve yere basış.
     'task-done': [320],
     'city-done': [760, 1080, 1700],
   };

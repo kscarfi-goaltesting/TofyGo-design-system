@@ -45,13 +45,14 @@ function trackOf(name: MusicName, lost: () => void): Track | undefined {
     leave();
   };
   // Ağ koptuysa müzik gelmez, ekran etkilenmez.
-  begin().catch(() => {
+  const ready = begin().catch(() => {
     if (stop.signal.aborted) return;
     end();
     lost();
   });
 
   return {
+    ready,
     to(value, ms) {
       goal = [value, ms];
       if (source) glide();

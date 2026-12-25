@@ -1,9 +1,11 @@
+import type { ReactNode } from 'react';
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { AccessibilityInfo, BackHandler, Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { resetWarnings } from '@ds/core';
 import { ListenIcon } from '@ds/icons';
 import { escapeOf } from '../../test/escape-of.ts';
 import { render } from '../../test/render.tsx';
+import { TokensContext, useTokens } from '../AppProvider/context.ts';
 import { Button } from '../Button/Button.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { FloatArea } from '../internal/float.tsx';
@@ -109,6 +111,27 @@ describe('CoachMark', () => {
     const { borderColor, borderWidth } = styleOf(await settle(screen));
     const [halo] = screen.container.queryAll((node) => styleOf(node).width === 160 + 2 * 8);
     expect(styleOf(halo!)).toMatchObject({ left: 92, top: 192, height: 72, borderColor, borderWidth });
+  });
+
+  it.each([
+    { name: 'köşeli', own: 18, around: 26 },
+    { name: 'köşesiz', own: 0, around: 0 },
+  ])('çerçevenin köşesi öğenin köşesini izler: $name', async ({ own, around }) => {
+    placeAt(100, 200);
+    function Rounded({ children }: { children: ReactNode }) {
+      const t = useTokens();
+      return <TokensContext value={{ ...t, button: { ...t.button, radius: { ...t.button.radius, default: own } } }}>{children}</TokensContext>;
+    }
+    const screen = await render(
+      <Rounded>
+        <CoachMark open onOpenChange={onOpenChange} message="Tap here to listen." testID="balloon">
+          <Button shape="rounded">Listen</Button>
+        </CoachMark>
+      </Rounded>,
+    );
+    await settle(screen);
+    const [halo] = screen.container.queryAll((node) => styleOf(node).width === 160 + 2 * 8);
+    expect(styleOf(halo!).borderRadius).toBe(around);
   });
 
   it('kayan ekranda öğeyi izler; öğe pencereden çıkınca kapanır, dönünce geri gelir', async () => {

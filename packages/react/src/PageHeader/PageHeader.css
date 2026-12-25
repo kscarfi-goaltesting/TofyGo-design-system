@@ -37,7 +37,7 @@
 
 /* Alt satıra inen ikon da sağ kenarda kalır. */
 .ds-page-header__action:where([data-bare]) {
-  margin-inline: 0 calc(-1 * var(--ds-page-header-pull));
+  margin-inline: auto calc(-1 * var(--ds-page-header-pull));
 }
 
 /* `auto`: başlık en uzun kelimesinden dar olmaz. Büyük yazıda kelime bölünmek yerine sağdaki iş alt satıra iner. */

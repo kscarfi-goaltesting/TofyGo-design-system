@@ -21,6 +21,7 @@ import { meanings } from './lib/meanings.ts';
 import { showStory } from './lib/story.ts';
 import { serve } from './lib/serve.ts';
 import { defaultBrand } from '../packages/brand/build/read.ts';
+import { momentNames, type MomentName } from '../packages/brand/src/names.ts';
 import { branded, root } from './lib/site.ts';
 
 
@@ -787,7 +788,96 @@ async function toolbar(): Promise<Outcome> {
   return { summary: `Araç çubuğunun ${checks.length} ayarı da belge sayfasında geçerli: tema, kitle, kontrast, renk görüşü, hareket, yazı boyu, dil, platform`, problems };
 }
 
-const tests: Record<string, () => Promise<Outcome>> = { kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, cubuk: toolbar, uzun: stress };
+/** Görüntüsü vurmayan anlar: menü yalnızca telefondadır, kelime kendi sesiyle çalar, imza videonun sonundadır. */
+const unseen: readonly MomentName[] = ['hold', 'listen', 'signature', 'signature-short'];
+/**
+ * Stüdyoda her an gerçek bileşeniyle oynar; görüntüsü, sesi ve titreşimi üç cihazda da aynı anda vurur. Boş şerit nedenini yazar.
+ * Vuruşlar sahnenin kendi saatiyle ölçülür: makine yoğunken de sonuç aynıdır.
+ */
+async function studio(): Promise<Outcome> {
+  const problems: string[] = [];
+  const near = 25;
+  const sounds = new Set((JSON.parse(readFileSync(join(root, 'packages/player/generated/manifest.json'), 'utf8')) as { sounds: { name: string }[] }).sounds.map(({ name }) => name));
+  let widest = 0;
+  let played = 0;
+  const jobs = [1280, 390].flatMap((width) => [0, 1].map((half) => ({ width, own: momentNames.filter((_, index) => index % 2 === half) })));
+  await each(jobs, async ({ width, own }, page) => {
+    const wide = width === 1280;
+    const say = (moment: string, text: string) => problems.push(`${moment}, ${width} px: ${text}`);
+    let current: string = own[0]!;
+    const note = (text: string) => say(current, `konsolda hata: ${text.split('\n')[0]!.slice(0, 200)}`);
+    page.on('pageerror', (error) => note(error.message));
+    page.on('console', (message) => message.type() === 'error' && note(message.text()));
+    const heard = () => page.evaluate(() => (window as unknown as { heard: number }).heard);
+    const reached = (moment: string, phase: string) => page.locator(`.doc-studio[data-moment="${moment}"][data-phase="${phase}"]`).waitFor({ timeout: 30_000 }).then(() => true, () => false);
+    const button = (name: string) => page.getByRole('button', { name, exact: true });
+    await page.setViewportSize({ width, height: 900 });
+    for (const moment of own) {
+      current = moment;
+      // Aynı sayfada yalnızca adresin sonu değişir: paylaşılan bağlantı da böyle açılır.
+      await page.goto(`${docs('temel-ses')}#studyo=${moment}`);
+      if (!(await reached(moment, 'ready'))) {
+        say(moment, `ölçülemedi: ${await page.locator('.doc-studio').getAttribute('data-phase', { timeout: 1000 }).catch(() => 'stüdyo yok')}`);
+        continue;
+      }
+      const { empty, drawn, spill } = await page.evaluate(() => {
+        const lanes = [...document.querySelectorAll('.doc-studio__marks')];
+        const has = [document.querySelector('.doc-studio__motion'), document.querySelector('.doc-studio__wave'), lanes[2]!.querySelector('.doc-studio__mark')].map(Boolean);
+        return {
+          empty: ['görüntü', 'ses', 'titreşim'].filter((_, index) => !has[index] && !lanes[index]!.querySelector('.doc-studio__none')?.textContent),
+          drawn: { strike: lanes[0]!.querySelector('.doc-studio__mark') !== null, wave: has[1]! },
+          spill: document.documentElement.scrollWidth - innerWidth,
+        };
+      });
+      if (empty.length) say(moment, `${empty.join(', ')} şeridi boş, nedeni yazmıyor`);
+      if (!drawn.strike && !unseen.includes(moment)) say(moment, 'görüntünün vuruşu bulunamadı');
+      if (drawn.wave !== sounds.has(moment)) say(moment, drawn.wave ? 'sesi yok ama dalgası çizili' : 'dalgası çizilmedi');
+      if (spill > 0) say(moment, `sayfa ${spill} px taşıyor`);
+      for (const device of ['Android', 'Tarayıcı', 'iPhone']) {
+        await page.locator('.doc-studio__device label', { hasText: device }).click();
+        const gap = Number((await page.locator('.doc-studio__verdict').getAttribute('data-gap')) ?? 0);
+        widest = Math.max(widest, gap);
+        if (gap > near) say(moment, `${device}: vuruşlar arasında ${gap} ms var, sınır ${near}`);
+      }
+      if (!wide) continue;
+      const before = await heard();
+      if (moment === own[0] && before) say(moment, 'dokunmadan ses çaldı');
+      await button('Oynat').click();
+      if (!(await reached(moment, 'play')) || !(await reached(moment, 'ready'))) say(moment, 'oynamadı');
+      else if ((await heard()) > before !== sounds.has(moment)) say(moment, sounds.has(moment) ? 'oynarken sesi çalmadı' : 'sesi yok ama ses çaldı');
+      else played++;
+    }
+    if (!wide) return;
+    const last = own.at(-1)!;
+    const silent = await heard();
+    await button('Yavaş oynat').click();
+    await reached(last, 'slow');
+    await page.locator('.doc-studio [data-going]').waitFor({ timeout: 10_000 }).catch(() => say(last, 'yavaşta çizgi yürümedi'));
+    await button('Durdur').click();
+    if (!(await reached(last, 'ready'))) say(last, '"Durdur" durdurmadı');
+    if ((await heard()) !== silent) say(last, 'yavaşta ses çaldı');
+    const order = await page.locator('.doc-studio [role=option]').evaluateAll((all) => all.map((one) => (one as HTMLElement).dataset.moment!));
+    if ([...order].sort().join() !== [...momentNames].sort().join()) problems.push(`Listede ${order.length} an var, sistemde ${momentNames.length}`);
+    await page.locator('.doc-studio [aria-selected=true]').focus();
+    await page.keyboard.press('ArrowDown');
+    const next = order[(order.indexOf(last) + 1) % order.length]!;
+    if (!(await reached(next, 'ready')) || !page.url().endsWith(`#studyo=${next}`)) say(last, `ok tuşu sıradaki anı (${next}) seçmedi`);
+    await page.keyboard.press('Space');
+    if (!(await reached(next, 'play'))) say(next, 'Boşluk oynatmadı');
+  }, {}, (context) => context.addInitScript(() => {
+    const { prototype } = AudioBufferSourceNode;
+    const { start } = prototype;
+    const count = window as unknown as { heard: number };
+    count.heard = 0;
+    prototype.start = function (...args) {
+      count.heard += 1;
+      return start.apply(this, args);
+    };
+  }));
+  return { summary: `${played} an stüdyoda kendi bileşeniyle oynadı. Görüntü, ses ve titreşim iPhone, Android ve tarayıcıda en çok ${widest} ms arayla vuruyor, sınır ${near}. Ok tuşu, Boşluk, yavaş oynatma ve durdurma çalışıyor; 390 px'te taşma yok`, problems };
+}
+
+const tests: Record<string, () => Promise<Outcome>> = { kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, studyo: studio, cubuk: toolbar, uzun: stress };
 const left = values.haric?.split(',') ?? [];
 const chosen = (values.only?.split(',') ?? Object.keys(tests)).filter((id) => !left.includes(id));
 const results: Record<string, Outcome> = {};

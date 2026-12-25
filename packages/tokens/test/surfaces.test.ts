@@ -20,7 +20,7 @@ for (const brand of brandIds())
 test('hangi ana renkten başlarsa başlasın, yeni markanın zeminleri karışmaz ve üstündeki yazı okunur', async () => {
   const others = Object.fromEntries(['type', 'shape', 'motion'].map((file) => [`brand/${file}.json`, readFileSync(readBrand(brandIds()[0]!).path(`tokens/${file}.json`), 'utf8')]));
   // Renk çemberi, gri, siyah ve anlamlı renklerin kendisi: yeşil markada sakin zemin başarı zeminine benzer.
-  for (const brand of ['#1f6feb', '#0b8f5a', '#1db954', '#c62828', '#ff5a5f', '#f08a00', '#d4a017', '#7a9a01', '#00a3a3', '#8350da', '#e0447c', '#6b7280', '#000000']) {
+  for (const brand of ['#1f6feb', '#0b8f5a', '#1db954', '#c62828', '#ff5a5f', '#f08a00', '#d4a017', '#7a9a01', '#00a3a3', '#8a4fe0', '#e0447c', '#6b7280', '#000000']) {
     const { colors } = await rampFrom({ brand }, others);
     const table = await tableOf(colors, others);
     assert.deepEqual(closeSurfaces(table), [], brand);

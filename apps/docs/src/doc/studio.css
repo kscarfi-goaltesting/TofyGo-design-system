@@ -4,11 +4,21 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ds-space-md);
   --_stage: 18rem; /* token-dışı: belge ızgarası */
+  --_fit: 0.8;
 }
 
 .doc-studio[data-wide] {
   grid-template-columns: var(--doc-contents) minmax(0, 1fr);
   --_stage: 22rem; /* token-dışı: belge ızgarası */
+  --_fit: 1;
+}
+
+/* Dizüstünde sahne kısalır: şeritlerle birlikte tek bakışta görünür. */
+@media (height <= 56.25rem) /* token-dışı: dizüstü ekranı */ {
+  .doc-studio[data-wide] {
+    --_stage: 17rem; /* token-dışı: belge ızgarası */
+    --_fit: 0.75;
+  }
 }
 
 /* Liste sağ sütunun boyundadır, fazlası kendi içinde kayar. */
@@ -85,6 +95,7 @@
 .doc-studio__head {
   display: flex;
   flex-wrap: wrap;
+  gap: 0 var(--ds-space-xs);
   align-items: center;
 }
 
@@ -92,30 +103,16 @@
   font: var(--ds-type-card-wide);
 }
 
-.doc-studio__link {
-  display: grid;
-  place-items: center;
-  inline-size: var(--ds-size-touch);
-  block-size: var(--ds-size-touch);
-  border-radius: var(--ds-radius-inner);
-  color: var(--ds-text-soft);
-}
-
-.doc-studio__link:focus-visible {
-  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
-  outline-offset: calc(var(--ds-line-width-focus) * -1);
-}
-
-@media (hover: hover) {
-  .doc-studio__link:hover {
-    color: var(--ds-text-link);
-  }
-}
-
+/* Dar kapta uzun adlar kendi içinde alt satıra iner, düğme yanlarında kalır. */
 .doc-studio__head p {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
   gap: 0 var(--ds-space-sm);
+}
+
+.doc-studio[data-wide] .doc-studio__head p {
+  flex: none;
   margin-inline-start: auto;
 }
 
@@ -130,6 +127,7 @@
 
 .doc-studio__stage .doc-live {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   block-size: var(--_stage);
   padding: 0 var(--ds-space-sm);
@@ -141,6 +139,17 @@
   inset-inline: var(--ds-space-sm);
   font: var(--ds-type-helper);
   text-align: center;
+}
+
+/* Bileşeni olmayan anda sahnede yalnızca bu cümle durur. */
+.doc-studio__stage > p[data-alone] {
+  display: grid;
+  align-content: center;
+  inset-block: 0;
+}
+
+.doc-studio__scene {
+  zoom: calc(var(--_zoom, 1) * var(--_fit));
 }
 
 .doc-studio__scene[data-form='wide'] {
@@ -159,9 +168,11 @@
   background-color: var(--ds-surface-canvas);
 }
 
+/* Bütün ekranı kaplayan bileşen boyunu pencereden alır. Buradaki pencere telefonun ekranıdır. */
 .doc-studio__scene[data-form='phone'] {
-  zoom: 0.55;
-  --ds-screen-height: calc((var(--_stage) - var(--ds-space-lg)) / 0.55 - 16px); /* token-dışı: çerçevesiyle birlikte sahneye sığar */
+  zoom: calc(0.55 * var(--_fit));
+  --ds-screen-height: calc((var(--_stage) - var(--ds-space-lg)) / (0.55 * var(--_fit)) - 16px); /* token-dışı: çerçevesiyle birlikte sahneye sığar */
+  --ds-character-stage-size-xl: calc(var(--ds-screen-height) / 2);
 }
 
 .doc-studio__scene[data-form='sheet'] {
@@ -172,9 +183,9 @@
   border-block-start: 0;
   border-start-start-radius: 0;
   border-start-end-radius: 0;
-  margin-block-end: var(--ds-space-sm);
-  zoom: 0.8;
-  --ds-screen-height: calc((var(--_stage) - var(--ds-space-sm)) / 0.8 - 8px); /* token-dışı: çerçevesiyle birlikte sahneye sığar */
+  margin-block-end: calc(var(--ds-space-sm) / (0.8 * var(--_fit)));
+  zoom: calc(0.8 * var(--_fit));
+  --ds-screen-height: calc((var(--_stage) - var(--ds-space-sm)) / (0.8 * var(--_fit)) - 8px); /* token-dışı: çerçevesiyle birlikte sahneye sığar */
 }
 
 .doc-studio__screen {
@@ -185,6 +196,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--ds-space-xs);
+}
+
+.doc-studio:not([data-wide]) .doc-studio__buttons > * {
+  flex: 1 1 auto;
 }
 
 /* Şeritler. Cetvelin altında her şerit üç satırdır: adı, vuruşlarının sayısı, çizimi. */
@@ -198,6 +213,7 @@
 }
 
 .doc-studio__label {
+  position: relative;
   display: flex;
   grid-row: calc(var(--_lane) * 3 + 2);
   grid-column: 1;
@@ -257,32 +273,31 @@
 }
 
 .doc-studio__ruler > span,
-.doc-studio__near,
 .doc-studio__mark,
 .doc-studio__number {
   translate: -50%;
 }
 
-.doc-studio__tracks [data-edge='start'] {
-  translate: 0;
-}
-
-.doc-studio__tracks [data-edge='end'] {
-  translate: -100%;
+/* Kenardaki sayı dışarı taşmaz, yarısı kadar içeride durur. */
+.doc-studio__ruler > span,
+.doc-studio__number {
+  inset-inline-start: clamp(var(--_half), var(--_at) / var(--_end) * 100%, 100% - var(--_half));
+  white-space: nowrap;
+  --_half: calc(var(--_chars) * 0.29rem); /* token-dışı: yazıyla büyür */
 }
 
 /* Görüntünün iki yanındaki 25 ms. Sesin ve titreşimin vuruşu bunun içine düşer. */
 .doc-studio__near {
   grid-area: 2 / 1 / -1;
   inset-block: 0;
-  inline-size: calc(var(--_long) * 2 / var(--_end) * 100%);
+  inline-size: calc(var(--_long) / var(--_end) * 100%);
   border-radius: var(--ds-radius-mark);
   background-color: var(--ds-fill-neutral-default);
 }
 
 .doc-studio__motion {
   inset-block-start: calc(var(--_row) / var(--_rows) * 100%);
-  inline-size: calc(var(--_long) / var(--_end) * 100%);
+  inline-size: calc(var(--_long) / var(--_end) * 100% - var(--ds-line-width-control));
   block-size: calc(100% / var(--_rows) - var(--ds-line-width-control));
   border-radius: var(--ds-radius-inline);
   background-color: var(--ds-chart-rest);
@@ -444,7 +459,7 @@
   font: var(--ds-type-helper);
 }
 
-@container studio (min-width: token(breakpoint.md)) {
+@container studio (width >= 37rem) /* token-dışı: yazıyla büyür */ {
   /* Cihaz seçimi butonların yanına çıkar. */
   .doc-studio__body {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -476,5 +491,18 @@
     inline-size: 1.25rem; /* token-dışı: yazıyla büyür */
     block-size: 2rem; /* token-dışı: yazıyla büyür */
     border-width: var(--ds-line-width-selected);
+  }
+}
+
+/* Renkleri sistem verince çizimin dolgusu silinir: yazının rengiyle çizilir. */
+@media (forced-colors: active) {
+  .doc-studio__motion,
+  .doc-studio__mark,
+  .doc-studio__window::after {
+    background-color: CanvasText;
+  }
+
+  .doc-studio__wave {
+    fill: CanvasText;
   }
 }

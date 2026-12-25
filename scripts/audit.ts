@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import type { Browser, Page } from 'playwright';
 import { chromiumOptions } from './lib/browser.ts';
-import { inspect, red, settle, type Found } from './lib/inspect.ts';
+import { inspect, known, reds, settle, type Found } from './lib/inspect.ts';
 import { joined } from './lib/joined.ts';
 import { showStory } from './lib/story.ts';
 
@@ -42,7 +42,7 @@ interface StoryEntry { id: string; type: string; title: string; name: string }
 interface Problem { story: string; rule: string; where: string; detail: string }
 const only = options.rules?.split(',');
 const wants = (rule: string) => only?.includes(rule) ?? true;
-const look = (page: Page, rules: string[]): Promise<Found[]> => page.evaluate(inspect, { checks: rules.filter(wants), joined, red });
+const look = (page: Page, rules: string[], theme: 'light' | 'dark' = 'light'): Promise<Found[]> => page.evaluate(inspect, { ...known, checks: rules.filter(wants), joined, theme });
 
 const runAxe = (page: Page): Promise<Found[]> =>
   !wants('axe') ? Promise.resolve([]) : page.evaluate(async () => {
@@ -69,11 +69,11 @@ async function axeSettled(page: Page): Promise<Found[]> {
  * Pencere daralınca native önizleme kırılımı ölçümden sonra uygular, düzen birkaç kare geç oturur.
  * Bir sorun görülürse yarım saniyeye kadar yeniden bakılır; hâlâ duruyorsa gerçektir.
  */
-async function inspectSettled(page: Page, rules: string[]) {
-  let found = await look(page, rules);
+async function inspectSettled(page: Page, rules: string[], theme: 'light' | 'dark' = 'light') {
+  let found = await look(page, rules, theme);
   for (let round = 0; found.length > 0 && round < 5; round++) {
     await page.waitForTimeout(100);
-    found = await look(page, rules);
+    found = await look(page, rules, theme);
   }
   return found;
 }
@@ -141,14 +141,15 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
         }
         // Koyu mod her hikâyede; yüksek kontrast ve öbür kitle bütün durumları gösterenlerde, durum hikâyelerinde ve ekranlarda.
         const modes: [string, Record<string, string>][] = [['dark', { theme: 'dark' }], ...(everyMode(story) ? ([['light, yüksek kontrast', { contrast: 'high' }], ['dark, yüksek kontrast', { theme: 'dark', contrast: 'high' }]] as [string, Record<string, string>][]) : [])];
-        for (const [where, globals] of wants('axe') ? modes : []) {
+        for (const [where, globals] of wants('axe') ? modes : wants('danger') ? modes.slice(0, 1) : []) {
           const broken = await show(page, story, { theme: 'light', contrast: 'normal', audience: 'child', motion: 'auto', ...globals });
           add(where, broken ? [{ rule: 'error', detail: broken.slice(0, 300) }] : await axeSettled(page));
+          if (!broken && where === 'dark') add(where, await inspectSettled(page, ['danger'], 'dark'));
         }
         if (everyMode(story) && audienceOf(story.id).length !== 1) {
           const broken = await show(page, story, { theme: 'light', contrast: 'normal', audience: 'adult', motion: 'auto' });
           add('yetişkin', broken ? [{ rule: 'error', detail: broken.slice(0, 300) }] : await axeSettled(page));
-          if (!broken) add('yetişkin', await look(page, ['small-text', 'target', 'gap', 'clipped', 'overflow']));
+          if (!broken) add('yetişkin', await look(page, ['small-text', 'target', 'gap', 'clipped', 'overflow', 'danger']));
         }
         if (wants('motion') && !(await show(page, story, { theme: 'light', contrast: 'normal', audience: 'child', motion: 'reduce' }))) add('azaltılmış hareket', await look(page, ['motion']));
       }
@@ -169,7 +170,8 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
 
 /** Denetçinin kendisi: her kural bilerek bozulmuş bir örneği yakalamalı, sağlam örneğe dokunmamalı. */
 async function selfTest(browser: Browser): Promise<void> {
-  const cases: [string, string, string[]][] = [
+  type Case = [rule: string, html: string, checks: string[], page?: { brand: string; theme: 'light' | 'dark' }];
+  const cases: Case[] = [
     ['overflow', '<div style="width:900px;height:20px">geniş</div>', ['overflow']],
     ['clipped', '<div style="width:60px;height:18px;overflow:hidden;font-size:16px">kesilen uzun metin burada</div>', ['clipped']],
     ['word', '<p style="width:60px;font-size:16px;overflow-wrap:anywhere">karşılaştırma</p>', ['word']],
@@ -179,8 +181,17 @@ async function selfTest(browser: Browser): Promise<void> {
     // Aralığı görünmeyen pay kapatıyor: kutuların arası 12 px, dokunma alanlarının arası 0.
     ['gap', '<style>.p{position:relative;width:36px;height:36px;padding:0;margin-right:12px}.p::after{content:"";position:absolute;inset:-6px}</style><button class="p">B</button><button class="p">C</button>', ['gap']],
     ['gap', '<div style="border:1px solid"><input aria-label="Ad" style="border:0;height:48px;background:none"><button style="width:60px;height:48px;border:0">Temizle</button></div><button style="width:200px;height:48px;display:block">Devam</button>', ['gap']],
-    ['danger', `<button style="width:120px;height:48px;font-size:16px;background:${red.fill};color:#fff">Sil</button><button style="width:120px;height:48px;margin-left:8px;font-size:16px;background:${red.fill};color:#fff">Kapat</button>`, ['danger']],
-    ['danger', `<div data-audience="child"><p style="font-size:16px;color:${red.fill}">Olmadı</p></div>`, ['danger']],
+    // Her markanın kendi kırmızısıyla, iki temada: denetçi yalnızca varsayılan markanınkini bilseydi öbürlerinde susardı.
+    ...Object.entries(reds).flatMap(([brand, themes]) =>
+      (['light', 'dark'] as const).flatMap((theme): Case[] => {
+        const { fill } = themes[theme];
+        const button = (words: string) => `<button style="width:120px;height:48px;margin-right:8px;font-size:16px;background:${fill};color:#fff">${words}</button>`;
+        return [
+          ['danger', button('Sil') + button('Kapat'), ['danger'], { brand, theme }],
+          ['danger', `<div data-audience="child"><p style="font-size:16px;color:${fill}">Olmadı</p></div>`, ['danger'], { brand, theme }],
+        ];
+      }),
+    ),
     ['motion', '<style>@keyframes k{to{transform:translateX(9px)}}</style><div style="animation:k 900ms infinite">döner</div>', ['motion']],
     ['axe:color-contrast', '<p style="font-size:16px;color:#bbb;background:#fff">soluk</p>', ['axe']],
     ['axe:button-name', '<button style="width:60px;height:60px"></button>', ['axe']],
@@ -193,14 +204,14 @@ async function selfTest(browser: Browser): Promise<void> {
     <div style="display:flex;gap:16px;margin-top:8px"><div style="width:80px;overflow-x:auto"><button style="width:92px;height:48px;${plain}">Reading</button></div><button style="width:120px;height:48px;${plain}">Writing</button></div>`;
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  const read = async (html: string, checks: string[]) => {
-    await page.setContent(`<html lang="tr"><title>t</title><body style="margin:8px"><div id="storybook-root">${html}</div></body></html>`);
+  const read = async (html: string, checks: string[], { brand, theme }: NonNullable<Case[3]> = { brand: known.home, theme: 'light' }) => {
+    await page.setContent(`<html lang="tr" data-brand="${brand}"><title>t</title><body style="margin:8px"><div id="storybook-root">${html}</div></body></html>`);
     await page.addScriptTag({ content: axeSource });
-    return (checks[0] === 'axe' ? await runAxe(page) : await look(page, checks)).map((item) => item.rule);
+    return (checks[0] === 'axe' ? await runAxe(page) : await look(page, checks, theme)).map((item) => item.rule);
   };
-  for (const [rule, html, checks] of cases) {
-    if (!(await read(html, checks)).includes(rule)) throw new Error(`Denetçi "${rule}" örneğini yakalamadı.`);
-    const noise = (await read(good, checks)).filter((found) => found === rule);
+  for (const [rule, html, checks, look] of cases) {
+    if (!(await read(html, checks, look)).includes(rule)) throw new Error(`Denetçi "${rule}" örneğini yakalamadı${look ? ` (${look.brand}, ${look.theme})` : ''}.`);
+    const noise = (await read(good, checks, look)).filter((found) => found === rule);
     if (noise.length) throw new Error(`Denetçi sağlam örnekte "${rule}" gördü.`);
   }
   await context.close();

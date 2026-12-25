@@ -54,7 +54,7 @@ export class TokenError extends Error {
   override name = 'TokenError';
 }
 
-/** JSON.parse aynı adlı ikinci anahtarı sessizce kabul eder. Leeward'da iki grup böyle birbirini ezmişti. */
+/** JSON.parse aynı adlı ikinci anahtarı sessizce kabul eder. İki grup böyle birbirini ezebilir. */
 export function assertNoDuplicateKeys(source: string, file: string): void {
   const stack: { keys: Set<string>; path: string }[] = [];
   let pendingKey = '';
@@ -287,13 +287,20 @@ function mergeDeep(a: unknown, b: unknown): unknown {
   return out;
 }
 
-/** Ham katmanı yalnızca anlamsal katman okur. Bileşen katmanı ham değer ve ham token taşıyamaz. */
+/** Bağ hep aşağı gider: bileşen anlamsalı, anlamsal hamı okur, ham katman kimseyi okumaz. Bileşen katmanı ham değer ve ham token taşıyamaz. */
 function checkLayers(tokens: TokenRecord[], byId: Map<string, TokenRecord>, rawOf: (id: string, c: ColorMode, a: Audience) => Json | undefined): void {
   const problems: string[] = [];
   const scale = new Set(tokens.filter((t) => t.layer === 'ref' && t.type === 'dimension' && !t.id.startsWith('ref.radius.')).map((t) => (t.values['light|child'] as { value: number }).value));
   const references = (v: unknown): string[] =>
     typeof v === 'string' ? [...v.matchAll(/\{([^{}]+)\}/g)].map((m) => m[1]!) : Array.isArray(v) ? v.flatMap(references) : isObject(v) ? Object.values(v).flatMap(references) : [];
   for (const token of tokens) {
+    const below = token.layer === 'ref' ? [] : token.layer === 'semantic' ? ['ref'] : undefined;
+    if (below)
+      for (const color of colorModes)
+        for (const target of references(rawOf(token.id, color, 'child')?.$value)) {
+          const layer = byId.get(target)?.layer;
+          if (layer && !below.includes(layer)) problems.push(`${token.id} kendi katmanını ya da üstünü okuyor: ${target}. ${token.layer === 'ref' ? 'Ham token değer taşır' : 'Anlamsal token yalnızca ham token okur'} (${token.file}).`);
+        }
     if (token.layer === 'ref') continue;
     if (token.layer === 'semantic' && !token.description) problems.push(`${token.id} ne için, yazmıyor. "$description" ekle (${token.file}).`);
     for (const color of colorModes) {

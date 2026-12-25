@@ -9,6 +9,14 @@ const levels: readonly (readonly MomentName[])[] = [
 
 /** Anın önceliği: dokunuş 0, kutlama 1, sonuç 2, konuşma 3. Süren an yalnızca kendinden düşüğünü susturur. */
 export const rankOf = (moment: MomentName): number => levels.findIndex((level) => level.includes(moment)) + 1;
+/**
+ * Sonucun sesi bu kadar sürünce söylenmiş sayılır, kalanı yankıdır, ms. Kutlama o andan sonra yerini alabilir, daha önce istenirse bekler.
+ * Bütün sonuçların son vuruşu bundan önce gelir; `pnpm marka` geç vuran sesi geçirmez.
+ */
+export const said = 400;
+/** Süren an, isteneni kendi başından kaç ms sonrasına kadar susturur? */
+export const holds = (running: MomentName, length: number, asked: MomentName): number =>
+  rankOf(asked) >= rankOf(running) ? 0 : rankOf(asked) === 1 && rankOf(running) === 2 ? Math.min(length, said) : length;
 
 /** Gelen an öncekini bu sürede söndürür, ms. Birden kesilen ses "çıt" eder. */
 export const cutFade = 40;

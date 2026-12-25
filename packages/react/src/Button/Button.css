@@ -69,7 +69,9 @@
   transition: none;
 }
 
+/* Yazı satırına oturmaz: amblem butonun ortasında durur. */
 .ds-button__spinner {
+  display: flex;
   flex: none;
   inline-size: var(--ds-spinner-size-sm);
 }

@@ -1,10 +1,11 @@
-import { cities, type CityName } from '@ds/art';
+import type { CityName } from '@ds/art';
 import { useLocale } from '../messages/provider.tsx';
+import { cityOf } from './city.ts';
 
 /** Şehrin ekranda ve okunuşta kullanılan adı. */
 export function useCityName(): (city: CityName) => string {
   const { locale } = useLocale();
-  return (city) => (locale === 'tr' ? cities[city].nameTr : cities[city].name);
+  return (city) => cityOf(city)[locale === 'tr' ? 'nameTr' : 'name'];
 }
 
 /** Damganın dış biçimi markadan gelir, `0 0 400 400` içinde. */

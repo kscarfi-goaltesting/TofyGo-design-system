@@ -119,6 +119,7 @@ export function SwipeActions({ children, actions: all, menuLabel, testID, style,
     onAccessibilityAction: ({ nativeEvent }: AccessibilityActionEvent) => actions.find(({ id }) => id === nativeEvent.actionName)?.onPress(),
   };
   const rowActions: TriggerValue = { props: reader };
+  const clipped = ringInside(t);
 
   return (
     <GestureHandlerRootView style={[styles.root, style]}>
@@ -126,23 +127,27 @@ export function SwipeActions({ children, actions: all, menuLabel, testID, style,
         {/* Listenin satırı budur: menü butonu da satırın içindedir. */}
         <View ref={ref} testID={testID} role={listed ? 'listitem' : undefined} style={[styles.clip, { marginHorizontal: -token.bleed, paddingHorizontal: token.bleed, borderRadius: token.radius }]}>
           <Animated.View style={track}>
-            <TokensContext value={ringInside(t)}>
-              <View style={[styles.row, { gap: token.bleed }]}>
-                <View style={styles.content} accessibilityActions={reader.accessibilityActions} onAccessibilityAction={reader.onAccessibilityAction}>
-                  <ListContext value={false}>
-                    <TriggerProvider value={rowActions}>{children}</TriggerProvider>
-                  </ListContext>
-                </View>
-                {/* Üç nokta sayfanın içeriğiyle aynı kenarda biter, kutusu taşma payına girer. */}
-                <View style={{ marginRight: -token.bleed }}>
-                  <DropdownMenu
-                    label={menuLabel}
-                    trigger={<IconButton icon={MoreHorizontalIcon} label={menuLabel} size="md" />}
-                    items={actions.map(({ id, label, icon, tone, onPress }) => ({ id, label, icon, tone, onPress }))}
-                  />
-                </View>
+            <View style={[styles.row, { gap: token.bleed }]}>
+              <View style={styles.content} accessibilityActions={reader.accessibilityActions} onAccessibilityAction={reader.onAccessibilityAction}>
+                <ListContext value={false}>
+                  <TriggerProvider value={rowActions}>
+                    <TokensContext value={clipped}>{children}</TokensContext>
+                  </TriggerProvider>
+                </ListContext>
               </View>
-            </TokensContext>
+              {/* Üç nokta sayfanın içeriğiyle aynı kenarda biter, kutusu taşma payına girer. */}
+              <View style={{ marginRight: -token.bleed }}>
+                <DropdownMenu
+                  label={menuLabel}
+                  trigger={
+                    <TokensContext value={clipped}>
+                      <IconButton icon={MoreHorizontalIcon} label={menuLabel} size="md" />
+                    </TokensContext>
+                  }
+                  items={actions.map(({ id, label, icon, tone, onPress }) => ({ id, label, icon, tone, onPress }))}
+                />
+              </View>
+            </View>
             {/* Açık satıra dokunmak onu kapatır, içindekine basmaz. */}
             {isOpen && <Pressable android_disableSound aria-hidden focusable={false} style={StyleSheet.absoluteFill} onPress={() => settle(false)} />}
             {/* Kaydırınca gelen işler okuyucudan ve klavyeden gizlidir: aynıları menüde durur. */}

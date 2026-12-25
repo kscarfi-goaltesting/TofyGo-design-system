@@ -2,7 +2,10 @@
 .ds-audio-button {
   position: relative;
   display: inline-grid;
+  /* Sütun butonun enidir, altındaki söz ona sarılır: ses gelmeyince buton yeniden dokunacak parmağın altından kaymaz. */
+  grid-template-columns: min-content;
   gap: var(--ds-audio-button-gap);
+  justify-content: center;
   justify-items: center;
   max-inline-size: 100%;
   vertical-align: middle;
@@ -89,7 +92,7 @@
 }
 
 .ds-audio-button__message {
-  max-inline-size: var(--ds-audio-button-message-width);
+  min-inline-size: calc(1em * var(--ds-audio-button-message-width)); /* token-dışı: yazının boyuyla büyür, katı token'dandır */
   color: var(--ds-text-default);
   font: var(--ds-audio-button-message);
   text-align: center;

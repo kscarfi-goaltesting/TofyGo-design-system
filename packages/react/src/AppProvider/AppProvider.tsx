@@ -1,4 +1,4 @@
-import { use, useMemo } from 'react';
+import { use, useEffect, useMemo } from 'react';
 import { ClipboardContext, LocaleProvider, localeTag, MessagesProvider, PlayerContext, useLocale, type AppProviderProps as CoreAppProviderProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import { useSteadyColors } from '../internal/steady-colors.ts';
@@ -25,6 +25,8 @@ export function AppProvider({ children, theme, audience, contrast, motion, local
   useSteadyColors(`${value.theme} ${value.contrast} ${value.audience}`, !parent);
   // İçteki sağlayıcı yalnızca değiştirdiğini yazar; gerisi en yakın üst kapsamdan miras kalır.
   const own = parent ? { theme, contrast, audience, motion } : value;
+  // Oynatıcı değişince eskisi susar: iki ses üst üste binmez.
+  useEffect(() => () => player?.stop?.(), [player]);
   const played = player ? <PlayerContext value={player}>{children}</PlayerContext> : children;
   const copied = clipboard ? <ClipboardContext value={clipboard}>{played}</ClipboardContext> : played;
   const inside = messages ? <MessagesProvider messages={messages}>{copied}</MessagesProvider> : copied;

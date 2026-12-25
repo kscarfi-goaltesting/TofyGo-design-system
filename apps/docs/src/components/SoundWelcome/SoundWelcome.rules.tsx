@@ -16,7 +16,7 @@ const ByHand = ({ children }: { children: ReactNode }) => (
       <Heading level={2} align="center">
         Do you want sounds?
       </Heading>
-      <Stack align="stretch" gap="sm">
+      <Stack align="center" gap="sm">
         {children}
       </Stack>
     </Stack>
@@ -28,7 +28,7 @@ export default {
     do: <Real />,
     dont: (
       <ByHand>
-        <Button fullWidth>Turn sounds on</Button>
+        <Button>Turn sounds on</Button>
         <Button variant="quiet" size="sm">
           Not now
         </Button>
@@ -39,8 +39,12 @@ export default {
     do: <Real />,
     dont: (
       <ByHand>
-        <Button variant="secondary">Turn sounds on</Button>
-        <Button variant="secondary">Not now</Button>
+        <Button variant="secondary" fullWidth>
+          Turn sounds on
+        </Button>
+        <Button variant="secondary" fullWidth>
+          Not now
+        </Button>
       </ByHand>
     ),
   },

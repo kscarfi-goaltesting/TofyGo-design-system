@@ -24,7 +24,8 @@ export default {
   ],
   behavior: [
     { topic: 'Uzun başlık', text: 'İki satıra iner, kesilmez. Geri butonu ve yan iş ilk satırın hizasında kalır.' },
-    { topic: 'Dar kap', text: 'Yan iş sığmıyorsa başlığın altına iner. İkon butonu her ekranda yanda kalır.' },
+    { topic: 'Dar kap', text: 'Yazılı yan iş sığmıyorsa başlığın altına iner. İkon butonu yanda kalır.' },
+    { topic: 'Büyük yazı', text: 'Başlığın kelimesi bölünmez. Yer kalmazsa web’de ikon butonu alta iner, native’de yazı sığana kadar küçülür.' },
     { topic: 'Kenar hizası', text: 'Geri oku ve sağdaki ikon sayfanın içeriğiyle aynı dikey çizgidedir. Basılı tonları kenara taşar.' },
     { topic: 'Boylar', text: '`md` çoğu ekran, `lg` yolculuğun büyük anları içindir. İkisi de kap genişledikçe büyür.' },
     { topic: 'Boş hâl', text: 'Geri butonu ve yan iş verilmezse yeri de kalmaz. Başlık her zaman vardır.' },

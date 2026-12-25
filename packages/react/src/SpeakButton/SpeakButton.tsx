@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { SpeakButtonTexts, useLoadingDelay, useMessages, useSpeechHelp, type SpeakButtonProps as CoreSpeakButtonProps } from '@ds/core';
 import { ListenIcon, MicrophoneIcon, MicrophoneOffIcon, SpeakingIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
@@ -14,6 +14,9 @@ import { withWord } from '../internal/spoken.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface SpeakButtonProps extends CoreSpeakButtonProps, WebProps<HTMLButtonElement> {}
+
+const icons = { mic: MicrophoneIcon, heard: SpeakingIcon, off: MicrophoneOffIcon };
+type Face = keyof typeof icons | 'wave' | 'wait';
 
 export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onStop, level = 0, onSkip, size = 'xl', disabled: off, privacyNote, testID, className, id, ref }: SpeakButtonProps) {
   const messages = useMessages(SpeakButtonTexts);
@@ -38,7 +41,10 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
     id,
   });
   const inactive = disabled || phase === 'unavailable';
-  const face = late ? 'wait' : listening || phase === 'processing' ? 'wave' : shut ? 'off' : phase === 'heard' ? 'heard' : 'mic';
+  const face: Face = late ? 'wait' : listening || phase === 'processing' ? 'wave' : shut ? 'off' : phase === 'heard' ? 'heard' : 'mic';
+  // Önceki yüz yenisi gelirken söner: butonun içi bir an bile boş kalmaz.
+  const [{ now, last }, setShown] = useState<{ now: Face; last?: Face }>({ now: face });
+  if (now !== face) setShown({ now: face, last: now });
   return (
     <div ref={root} className={cx('ds-speak-button', className)} data-size={size} data-phase={phase} data-disabled={disabled || undefined}>
       <span className="ds-speak-button__stage">
@@ -53,15 +59,24 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
           aria-disabled={inactive || phase === 'processing' || undefined}
         >
           <span className="ds-hidden">{listening ? messages.stop : withWord(messages.start, text)}</span>
-          <span key={face} className="ds-speak-button__face">
-            {face === 'wait' ? (
-              <Spinner size="md" delayed={false} label="" tone="inherit" />
-            ) : face === 'wave' ? (
-              <Waveform state="listening" level={listening ? level : 0} tone="inherit" />
-            ) : (
-              <Icon icon={face === 'off' ? MicrophoneOffIcon : face === 'heard' ? SpeakingIcon : MicrophoneIcon} size="lg" tone="inherit" playKey={presses} />
-            )}
-          </span>
+          {(last ? [face, last] : [face]).map((shown) => (
+            <span
+              key={shown}
+              className="ds-speak-button__face"
+              data-last={shown === last || undefined}
+              onAnimationEnd={({ animationName }) => {
+                if (animationName === 'ds-speak-button-leave') setShown({ now: face });
+              }}
+            >
+              {shown === 'wait' ? (
+                <Spinner size="md" delayed={false} label="" tone="inherit" />
+              ) : shown === 'wave' ? (
+                <Waveform state="listening" level={listening ? level : 0} tone="inherit" />
+              ) : (
+                <Icon icon={icons[shown]} size="lg" tone="inherit" playKey={presses} />
+              )}
+            </span>
+          ))}
         </button>
       </span>
       <span className="ds-speak-button__text">

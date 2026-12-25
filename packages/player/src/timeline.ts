@@ -1,6 +1,6 @@
 import type { Clock, MomentName, SoundGate, TimerHandle } from '@ds/core';
 import { feelOf, sounds, type Beat, type Feels } from './data.ts';
-import { beatHold, cutFade, echo, rankOf, stopFade } from './rules.ts';
+import { beatHold, cutFade, echo, holds, rankOf, stopFade } from './rules.ts';
 
 /** Çalmakta olan ses. */
 export interface Voice {
@@ -40,7 +40,8 @@ interface Running {
   moment: MomentName;
   at: number;
   length: number;
-  end(fade: number): void;
+  /** `keep`: başlamış tek vuruş yarıda kesilmez. */
+  end(fade: number, keep: boolean): void;
 }
 
 /** Tek zaman çizgisi: ses ile titreşim aynı çağrıda başlar, birlikte kesilir. Aynı anda tek an sürer. */
@@ -49,14 +50,14 @@ export function createTimeline<How>({ sound, haptic, feels, watch }: Parts<How>,
   let running: Running | undefined;
   /** Yerini devreden ama daha susmamış anlar ve susacakları zamanlayıcı. */
   const leaving = new Map<Running, TimerHandle>();
-  const end = (one: Running, fade: number) => {
+  const end = (one: Running, fade: number, keep = false) => {
     clock.clearTimeout(leaving.get(one));
     leaving.delete(one);
-    one.end(fade);
+    one.end(fade, keep);
   };
-  const endAll = (fade: number) => {
-    leaving.forEach((_timer, one) => end(one, fade));
-    if (running) end(running, fade);
+  const endAll = (fade: number, keep = false) => {
+    leaving.forEach((_timer, one) => end(one, fade, keep));
+    if (running) end(running, fade, keep);
     running = undefined;
   };
 
@@ -83,7 +84,7 @@ export function createTimeline<How>({ sound, haptic, feels, watch }: Parts<How>,
       if (running) {
         const age = at - running.at;
         if (running.moment === moment && age < echo) return running.length;
-        if (age < running.length && rankOf(moment) < rankOf(running.moment)) return 0;
+        if (age < holds(running.moment, running.length, moment)) return 0;
       }
       const feel = on.haptics ? feelOf[moment] : undefined;
       const beats = feel === undefined ? undefined : feels[feel];
@@ -94,7 +95,8 @@ export function createTimeline<How>({ sound, haptic, feels, watch }: Parts<How>,
       const first = (heard ? sounds[moment]!.first : beats![0]![0]) ?? 0;
       const before = running;
       if (before && first > 0 && rankOf(moment) === rankOf(before.moment)) leaving.set(before, clock.setTimeout(() => end(before, cutFade), first));
-      else endAll(cutFade);
+      // Ekran geçişinin titreşimi yoktur: onu başlatan butonun tıkı tamamlanır.
+      else endAll(cutFade, !drop);
       const [last, how] = (drop && beats?.at(-1)) || [0, 0];
       const felt = drop ? last + (typeof how === 'number' ? how : beatHold) : 0;
       const length = Math.ceil(Math.max(felt, heard ? sounds[moment]!.ends + heard.voice.late : 0));
@@ -103,13 +105,17 @@ export function createTimeline<How>({ sound, haptic, feels, watch }: Parts<How>,
         moment,
         at,
         length,
-        end(fade) {
+        end(fade, keep) {
           heard?.voice.fade(fade);
-          drop?.();
+          if (!keep || beats?.length !== 1) drop?.();
           cut?.();
         },
       };
       return length;
+    },
+    /** Süren daha önemli an yerini verene kadar kalan, ms. */
+    wait(moment: MomentName): number {
+      return running && gate.get() === null ? Math.max(0, running.at + holds(running.moment, running.length, moment) - clock.now()) : 0;
     },
     stop: () => endAll(stopFade),
   };

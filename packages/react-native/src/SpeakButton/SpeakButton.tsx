@@ -1,4 +1,4 @@
-import { use, useRef } from 'react';
+import { use, useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View, type HostInstance } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { SpeakButtonTexts, useLoadingDelay, useMessages, useSpeechHelp, type SpeakButtonProps as CoreSpeakButtonProps } from '@ds/core';
@@ -13,7 +13,7 @@ import { useUpTo } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import { useLevel } from '../internal/level.ts';
-import { animate, fade, settleFrom, transition } from '../internal/motion.ts';
+import { animate, fade, fadeOut, settleFrom, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { PressedPartContext } from '../internal/screen.ts';
@@ -22,6 +22,8 @@ import { fromTokens } from '../internal/styles.ts';
 export interface SpeakButtonProps extends CoreSpeakButtonProps, NativeProps {}
 
 const arrive = fromTokens((t) => settleFrom(t.scale.mark));
+const icons = { mic: MicrophoneIcon, heard: SpeakingIcon, off: MicrophoneOffIcon };
+type Face = keyof typeof icons | 'wave' | 'wait';
 
 export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onStop, level = 0, onSkip, size = 'xl', disabled: off, privacyNote, testID, style, ref }: SpeakButtonProps) {
   const messages = useMessages(SpeakButtonTexts);
@@ -47,7 +49,16 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
   const hidden = (1 - rest) / (full - rest);
   const loudness = useLevel(listening && !reduced ? level : 0, listening ? t.motion.state : t.motion.place);
   const grow = useAnimatedStyle(() => ({ transform: [{ scale: rest + (listening ? loudness.value : hidden) * (full - rest) }] }));
-  const face = late ? 'wait' : listening || phase === 'processing' ? 'wave' : shut ? 'off' : phase === 'heard' ? 'heard' : 'mic';
+  const face: Face = late ? 'wait' : listening || phase === 'processing' ? 'wave' : shut ? 'off' : phase === 'heard' ? 'heard' : 'mic';
+  // Önceki yüz yenisi gelirken söner: butonun içi bir an bile boş kalmaz. Sönünce kalkar, görünmeyen bir şey oynamaz.
+  const [{ now, last }, setShown] = useState<{ now: Face; last?: Face }>({ now: face });
+  if (now !== face) setShown({ now: face, last: now });
+  const leaves = t.motion.fade.duration;
+  useEffect(() => {
+    if (!last) return;
+    const timer = setTimeout(() => setShown({ now: face }), leaves);
+    return () => clearTimeout(timer);
+  }, [last, face, leaves]);
   const hint = listening || phase === 'denied';
   const root = useRef<HostInstance>(null);
   const pressedPart = use(PressedPartContext);
@@ -76,15 +87,17 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
         >
           {(presses) => (
             <InkContext value={disabled ? token.disabled.icon : colors.icon}>
-              <Animated.View key={face} style={animate([arrive(t), t.motion.check], [fade, t.motion.fade])}>
-                {face === 'wait' ? (
-                  <Spinner size="md" delayed={false} label="" tone="inherit" />
-                ) : face === 'wave' ? (
-                  <Waveform state="listening" level={listening ? level : 0} tone="inherit" />
-                ) : (
-                  <Icon icon={face === 'off' ? MicrophoneOffIcon : face === 'heard' ? SpeakingIcon : MicrophoneIcon} size="lg" tone="inherit" playKey={presses} />
-                )}
-              </Animated.View>
+              {(last ? [face, last] : [face]).map((shown) => (
+                <Animated.View key={shown} style={shown === last ? [styles.leaving, animate([fadeOut, t.motion.fade])] : animate([arrive(t), t.motion.check], [fade, t.motion.fade])}>
+                  {shown === 'wait' ? (
+                    <Spinner size="md" delayed={false} label="" tone="inherit" />
+                  ) : shown === 'wave' ? (
+                    <Waveform state="listening" level={listening ? level : 0} tone="inherit" />
+                  ) : (
+                    <Icon icon={icons[shown]} size="lg" tone="inherit" playKey={presses} />
+                  )}
+                </Animated.View>
+              ))}
             </InkContext>
           )}
         </PressBox>
@@ -129,6 +142,7 @@ const styles = StyleSheet.create({
   stage: { alignItems: 'center', justifyContent: 'center' },
   ring: { position: 'absolute', pointerEvents: 'none' },
   press: { alignItems: 'center', justifyContent: 'center' },
+  leaving: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', opacity: 0 },
   words: { maxWidth: '100%' },
   line: { alignItems: 'center', justifyContent: 'center' },
   // Yardımcı satır, parçalara ayrılan alanın başında durur: cümlesinden uzaklaşmaz.

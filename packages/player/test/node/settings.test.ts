@@ -9,7 +9,9 @@ import { rare, stopFade } from '../../src/rules.ts';
 beforeEach(() => void vi.useFakeTimers());
 afterEach(() => void vi.useRealTimers());
 
-function build(options?: PlayerOptions) {
+/** `loadTime` verilirse dosya istenince iner ve bu kadar sürer, ms. */
+function build(options?: PlayerOptions, loadTime?: number) {
+  const ready = new Set<string>();
   const calls = { opened: [] as (readonly string[])[], closed: 0, loaded: [] as string[], heard: [] as string[], faded: [] as number[], felt: 0 };
   const gate = createSoundGate();
   const player = buildPlayer(
@@ -17,8 +19,8 @@ function build(options?: PlayerOptions) {
       sound: {
         open: (files) => void calls.opened.push(files),
         close: () => void calls.closed++,
-        load: (file) => Promise.resolve(void calls.loaded.push(file)),
-        play: (file) => (calls.heard.push(file), { late: 0, fade: (ms) => void calls.faded.push(ms) }),
+        load: (file) => (calls.loaded.push(file), loadTime === undefined ? Promise.resolve() : new Promise<void>((done) => setTimeout(() => (ready.add(file), done()), loadTime))),
+        play: (file) => (loadTime !== undefined && !ready.has(file) ? undefined : (calls.heard.push(file), { late: 0, fade: (ms) => void calls.faded.push(ms) })),
       },
       haptic: () => (calls.felt++, () => {}),
       feels: web,
@@ -100,10 +102,12 @@ test('kelime ya da kayıt başlayınca süren an söner', () => {
 });
 
 test('"Dene" kapalı kanalı duyurur ya da hissettirir, ayarı açmaz', async () => {
-  const { player, calls } = build();
-  // Süre dosya inmeden bellidir: buton örnek bitene kadar oynar.
-  expect(player.settings.preview('effects')).toBe(Math.ceil(sounds['app-open']!.ends));
-  await vi.advanceTimersByTimeAsync(0);
+  const { player, calls } = build({}, 300);
+  // Dosya yoldayken söz döner, ses başlayınca süresiyle biter: buton o ana kadar bekler.
+  const sample = player.settings.preview('effects');
+  expect(calls.heard).toEqual([]);
+  await vi.advanceTimersByTimeAsync(300);
+  await expect(sample).resolves.toBe(Math.ceil(sounds['app-open']!.ends));
   expect(calls.loaded).toEqual([sounds['app-open']!.files[0]]);
   expect([calls.heard.length, calls.felt]).toEqual([1, 0]);
   expect(player.settings.preview('haptics')).toBeGreaterThan(0);
@@ -113,6 +117,29 @@ test('"Dene" kapalı kanalı duyurur ya da hissettirir, ayarı açmaz', async ()
   const closed = calls.closed;
   await vi.advanceTimersByTimeAsync(5000);
   expect(calls.closed).toBeGreaterThan(closed);
+});
+
+test('geç inen örnek, ayar değişmişse ya da başka örnek istenmişse sonradan çalmaz', async () => {
+  const { player, calls } = build({}, 5000);
+  const first = player.settings.preview('effects');
+  await vi.advanceTimersByTimeAsync(1000);
+  player.settings.preview('haptics');
+  await vi.advanceTimersByTimeAsync(5000);
+  await expect(first).resolves.toBe(0);
+  expect(calls.heard).toEqual([]);
+});
+
+test('saklama hata verirse seçim yine geçerlidir, hata bildirilir', () => {
+  const full = () => {
+    throw new Error('bellek dolu');
+  };
+  const { player } = build({ onSettingsChange: full });
+  const told = vi.fn();
+  player.settings.subscribe(told);
+  player.settings.set({ effects: true });
+  expect(player.settings.get().effects).toBe(true);
+  expect(told).toHaveBeenCalledTimes(1);
+  expect(() => vi.advanceTimersByTime(0)).toThrow('bellek dolu');
 });
 
 test('örnek çalarken kelime başlarsa örnek de susar', async () => {
@@ -130,7 +157,7 @@ test('müzik kanalı ancak müzik bağlanınca listeye girer', () => {
   const seen = vi.fn();
   const before = player.settings.get();
   player.settings.subscribe(seen);
-  insideOf(player).addMusic(preview);
+  insideOf(player).addMusic(preview, () => {});
   expect(player.settings.channels).toEqual(['effects', 'haptics', 'music']);
   // Açık duran ayar ekranı yeniden çizilsin diye değer nesnesi yenilenir.
   expect(seen).toHaveBeenCalledTimes(1);

@@ -1,8 +1,8 @@
 // Oynatıcının kuralları: öncelik, kesme, kapı, çeşitler, süre. Ses ve titreşim sahte, saat testin elinde.
 import { createSoundGate, momentNames, type Clock, type MomentName } from '@ds/core';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { feelOf, sounds, web } from '../../src/data.ts';
-import { cutFade, echo, rankOf, stopFade } from '../../src/rules.ts';
+import { feelOf, soundBeats, sounds, web } from '../../src/data.ts';
+import { cutFade, echo, rankOf, said, stopFade } from '../../src/rules.ts';
 import { createTimeline, type SoundOutput } from '../../src/timeline.ts';
 
 beforeEach(() => void vi.useFakeTimers());
@@ -64,6 +64,39 @@ describe('öncelik', () => {
     expect(line.play('task-done', all)).toBe(0);
     expect(heard).toHaveLength(1);
     expect(faded).toEqual([]);
+  });
+
+  test('kutlama sonucun vuruşlarını bekler, yankısını beklemez', () => {
+    const { line, heard, faded } = stage();
+    line.play('correct', all);
+    vi.advanceTimersByTime(250);
+    expect(line.wait('task-done')).toBe(said - 250);
+    expect(line.play('task-done', all)).toBe(0);
+    vi.advanceTimersByTime(said - 250);
+    expect(line.wait('task-done')).toBe(0);
+    // Dokunuş sonucun bütününü bekler.
+    expect(line.wait('press')).toBe(sounds.correct!.ends - said);
+    expect(line.play('task-done', all)).toBeGreaterThan(0);
+    expect(faded).toEqual([[heard[0], cutFade]]);
+    // Eşit ve daha önemli an hiç beklemez.
+    expect([line.wait('stamp'), line.wait('your-turn')]).toEqual([0, 0]);
+  });
+
+  test('her sonuç, kutlamanın yerini alabildiği andan önce söylenmiştir', () => {
+    for (const name of momentNames.filter((name) => rankOf(name) === 2)) expect(soundBeats[name]?.at(-1) ?? 0, name).toBeLessThanOrEqual(said - 100);
+  });
+
+  test('titreşimi olmayan yeni an, başlamış tek vuruşu yarıda kesmez', () => {
+    const { line, dropped } = stage();
+    line.play('press', all);
+    line.play('screen-change', all);
+    expect(dropped).toEqual([]);
+    line.play('press', all);
+    line.stop();
+    expect(dropped).toEqual([1]);
+    // Titreşimi olmayan iki an art arda gelince de hata çıkmaz.
+    line.play('screen-change', all);
+    line.play('notice', all);
   });
 
   test('eşit ya da yüksek öncelikli an öncekini 40 ms içinde söndürür', () => {

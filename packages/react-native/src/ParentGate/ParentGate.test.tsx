@@ -1,7 +1,8 @@
 import { userEvent, waitFor } from '@testing-library/react-native';
-import { AccessibilityInfo, StyleSheet } from 'react-native';
+import { AccessibilityInfo } from 'react-native';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { ParentGate, type ParentGateProps } from './ParentGate.tsx';
 
 const user = userEvent.setup();
@@ -50,8 +51,8 @@ describe('ParentGate', () => {
     const screen = await render(gate({}));
     const field = await waitFor(() => screen.getByLabelText('Answer', hidden));
     let node = field.parent;
-    while (node && StyleSheet.flatten(node.props.style as never as { maxWidth?: number })?.maxWidth === undefined) node = node.parent;
-    const { width, maxWidth } = StyleSheet.flatten(node!.props.style as never as { width: string; maxWidth: number });
+    while (node && styleOf(node).maxWidth === undefined) node = node.parent;
+    const { width, maxWidth } = styleOf(node!);
     expect({ width, maxWidth }).toEqual({ width: '100%', maxWidth: getTokens().dialog.width.sm });
   });
 });

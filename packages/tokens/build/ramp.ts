@@ -30,7 +30,7 @@ export const families = Object.keys(ladder) as Family[];
 export const writes: Record<Family, readonly string[]> = { brand: ['brand', 'soft', 'ink', 'page', 'scrim', 'white'], accent: ['accent'], green: ['green'], red: ['red'], record: ['record'], play: ['play'] };
 
 /** Marka vermezse: sarı "henüz değil", yeşil "doğru", kırmızı "danger" anlamını korur; öbür ikisi sıcak ve soluktur. */
-const usual: Record<Exclude<Family, 'brand'>, string> = { accent: '#ffd45c', green: '#4fae68', red: '#c62a2f', record: '#fff4e0', play: '#ffd6cd' };
+const usual: Record<Exclude<Family, 'brand'>, string> = { accent: '#ffd45c', green: '#4fae68', red: '#c62a2f', record: '#fbf2e2', play: '#fcd9cf' };
 
 type Lch = readonly [lightness: number, chroma: number, hue: number];
 const read = (hex: string): Lch => {

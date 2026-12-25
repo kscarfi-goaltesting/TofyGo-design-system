@@ -15,6 +15,7 @@ import { animate, fade, transition, transitions } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { usePill } from '../internal/pill.ts';
 import { PressBox } from '../internal/press.tsx';
+import { useTextScale } from '../internal/text-scale.ts';
 
 export interface AudioButtonProps extends CoreAudioButtonProps, NativeProps {}
 
@@ -54,6 +55,8 @@ export function AudioButton({ text, label, source, onPress, playing: given, load
   const { radius } = usePill(undefined, side, token.radius[size]);
   const halo = token.halo[size];
   const colors = slow ? token.slow : token;
+  // Söz butonun enine sarılır: ses gelmeyince buton yeniden dokunacak parmağın altından kaymaz.
+  const across = Math.max(side, token.messageWidth * token.message.fontSize * useTextScale(token.message.fontSize));
   return (
     <View style={[fitItem, styles.root, { gap: token.gap }, style]}>
       <View>
@@ -91,7 +94,7 @@ export function AudioButton({ text, label, source, onPress, playing: given, load
           </InkContext>
         </PressBox>
       </View>
-      {failed && <Animated.Text style={[token.message, styles.message, { maxWidth: token.messageWidth, color: t.text.default }, animate([fade, t.motion.fade])]}>{messages.error}</Animated.Text>}
+      {failed && <Animated.Text style={[token.message, styles.message, { maxWidth: across, color: t.text.default }, animate([fade, t.motion.fade])]}>{messages.error}</Animated.Text>}
     </View>
   );
 }

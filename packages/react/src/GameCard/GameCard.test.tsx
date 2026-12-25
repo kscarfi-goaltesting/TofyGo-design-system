@@ -108,6 +108,20 @@ describe('GameCard', () => {
         }
   });
 
+  it('geniş kartta ikon, çizimin durduğu eksende ortalanır', async () => {
+    const { container } = await render(
+      <div style={{ width: 342 }}>
+        <GameCard title="Match" size="lg" word="camera" onPress={() => {}} />
+        <GameCard title="Match" size="lg" icon={FlashcardsIcon} />
+      </div>,
+    );
+    const middle = (selector: string) => {
+      const { left, width } = container.querySelector(`${selector} .ds-game-card__art > *`)!.getBoundingClientRect();
+      return left + width / 2;
+    };
+    await vi.waitFor(() => expect(middle('[data-art="icon"]')).toBeCloseTo(middle('[data-art="drawing"]'), 0));
+  });
+
   it('işaret sağ üst köşededir; kart darsa ya da yazı büyükse yalnızca ikonu kalır', async () => {
     const { container } = await render(
       <div style={{ width: 163 }}>

@@ -221,7 +221,7 @@ document.documentElement.dataset.ready = 'true';
     const installed = join(dir, 'node_modules', brand.scope);
     const mine = tracesOf(readBrand(brand.id));
     const foreign = brandIds().filter((id) => id !== brand.id).map((id) => notShared(tracesOf(readBrand(id)), mine));
-    const found = [{ words: ['@ds/', '--ds-'], colors: [], paths: new Set<string>(), files: new Map<string, string>() }, ...foreign].flatMap((traces) => leaks(installed, traces));
+    const found = [{ words: ['@ds/', '--ds-'], emblem: [], colors: [], paths: new Set<string>(), files: new Map<string, string>() }, ...foreign].flatMap((traces) => leaks(installed, traces));
     if (found.length) throw new Error(found.join('\n'));
   });
   await step(`Web: ${rows.length} örnek ve soru ekranı kurulan paketin tipleriyle derlendi`, () => run(dir, 'npx', 'tsc', '-p', '.'));

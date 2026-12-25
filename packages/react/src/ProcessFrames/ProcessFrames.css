@@ -105,8 +105,9 @@
 }
 
 .ds-process-frames__grip :where(.ds-process-frames__text) {
-  /* token-dışı: ölçü yazının kendisidir. Görselin yanında sekiz harf sığmazsa cümle altına iner */
-  flex: 1 1 8ch;
+  /* token-dışı: ölçü yazının kendisidir. Görselin yanına en uzun kelime ya da yedi rakamlık yer sığmazsa cümle altına iner */
+  flex: 1 1 min-content;
+  min-inline-size: 7ch;
   padding: 0;
 }
 
@@ -207,8 +208,10 @@
   }
 }
 
+/* Dolgu görünmez olunca kartı çizgi ayırır. Durum çizgisi onun üstüne oturur, iç içe iki çerçeve olmaz. */
 @media (forced-colors: active) {
   .ds-process-frames__card {
-    border: var(--ds-line-width-control) solid CanvasText;
+    border: var(--_line) solid CanvasText;
+    --_line: var(--ds-line-width-control);
   }
 }

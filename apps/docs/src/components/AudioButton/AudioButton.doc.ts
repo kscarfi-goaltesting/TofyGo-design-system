@@ -30,7 +30,7 @@ export default {
     { topic: 'Paylaşılan ses', text: 'Aynı sesi ekrandaki başka bir buton da çalacaksa `source` olarak `useAudio` sonucu verilir.' },
     { topic: 'Sesi uygulama çalıyorsa', text: '`source` verilmez. `onPress`, `playing` ve `loading` kullanılır.' },
     { topic: 'Native', text: 'Sesi çalan parçayı uygulama `AppProvider` ile verir. Web\'de verilmezse tarayıcı çalar.' },
-    { topic: 'Dar kap', text: 'Butonun boyu değişmez. Altındaki söz kalan yere sarılır.' },
+    { topic: 'Dar kap', text: 'Butonun boyu değişmez. Altındaki söz butonun enine sarılır: söz gelince buton parmağın altından kaymaz.' },
     { topic: 'Uzun metin', text: 'Kelime butonda görünmez, ekran okuyucu tamamını söyler. Altındaki söz alt satıra iner.' },
   ],
   motion: {

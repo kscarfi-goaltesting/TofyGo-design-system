@@ -17,6 +17,8 @@ const sample = 4000;
 
 /** Çalan ya da yüklenen parça. Sessiz başlar, düzeyini `to` ile alır. */
 export interface Track {
+  /** Parça hemen başlamadıysa çalmaya başlayınca çözülür. */
+  ready?: Promise<unknown> | undefined;
   to(level: number, ms: number): void;
   end(): void;
 }
@@ -38,11 +40,12 @@ const levelAt = (gate: SoundGate): number => {
  * Parça inmezse `lost` çağrılır, sonraki istek yeniden dener.
  */
 export function mix(player: SoundPlayer, open: (name: MusicName, lost: () => void) => Track | undefined): { music: Music; update: () => void } {
-  const { clock, gate, addMusic } = insideOf(player);
+  const { clock, gate, addMusic, onTurn } = insideOf(player);
   let wish: MusicName | undefined;
   let trial: MusicName | undefined;
   let now: { name: MusicName; track: Track } | undefined;
   let timer: unknown;
+  let hushed: unknown;
 
   const update = () => {
     const name = trial ?? (player.settings.get().music ? wish : undefined);
@@ -57,20 +60,39 @@ export function mix(player: SoundPlayer, open: (name: MusicName, lost: () => voi
     now?.track.to(levelAt(gate), cross);
   };
   player.settings.subscribe(update);
-  gate.subscribe(() => now?.track.to(levelAt(gate), gate.get() === null ? back : down));
+  const settle = () => {
+    clock.clearTimeout(hushed);
+    now?.track.to(levelAt(gate), gate.get() === null ? back : down);
+  };
+  gate.subscribe(settle);
+  // Kayıt "sıra sende" bitince açılır: müzik ondan önce susar, sönüşü kaydın başına girmez. Kayıt açılmazsa geri gelir.
+  onTurn((length) => {
+    now?.track.to(0, down);
+    clock.clearTimeout(hushed);
+    hushed = clock.setTimeout(settle, length + back);
+  });
+  const rest = () => {
+    clock.clearTimeout(timer);
+    if (trial === undefined) return;
+    trial = undefined;
+    update();
+  };
   const preview = () => {
     if (now) return sample;
     trial = musicNames[0];
     update();
-    clock.clearTimeout(timer);
-    timer = clock.setTimeout(() => {
-      trial = undefined;
-      update();
-    }, sample);
-    return sample;
+    const mine = trial;
+    // Örneğin süresi parça duyulunca başlar: yavaş ağda indirme yarıda kesilmez.
+    const run = () => {
+      if (trial !== mine || !now) return 0;
+      timer = clock.setTimeout(rest, sample);
+      return sample;
+    };
+    const { ready } = (now as { track: Track } | undefined)?.track ?? {};
+    return ready ? ready.then(run) : run();
   };
   // Müziği olmayan markada kanal da yoktur.
-  if (musicNames.length) addMusic(preview);
+  if (musicNames.length) addMusic(preview, rest);
 
   return {
     update,

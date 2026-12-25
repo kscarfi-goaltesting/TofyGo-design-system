@@ -84,6 +84,27 @@ describe('SpeakButton', () => {
     await vi.waitFor(() => expect(ring(still.container)).toBeCloseTo(120 * 1.12, 0));
   });
 
+  it('önceki yüz yenisi gelirken söner: butonun içi boş kalmaz', async () => {
+    const at = (phase: 'idle' | 'listening') => <SpeakButton text="cat" phase={phase} onStart={nothing} onStop={nothing} />;
+    const { container, update } = await render(at('idle'));
+    const faces = () => [...container.querySelectorAll<HTMLElement>('.ds-speak-button__face')];
+    expect(faces()).toHaveLength(1);
+    await update(at('listening'));
+    const [fresh, last] = faces();
+    expect([fresh!, last!].map((face) => face.hasAttribute('data-last'))).toEqual([false, true]);
+    const middle = (face: HTMLElement) => face.getBoundingClientRect().left + face.getBoundingClientRect().width / 2;
+    expect(middle(last!)).toBeCloseTo(middle(fresh!), 0);
+    // Hareketin başında yalnızca eskisi görünür. Sönünce yerinden kalkar: görünmeyen bir şey oynamaz.
+    const motions = [fresh!, last!].flatMap((face) => face.getAnimations());
+    for (const motion of motions) {
+      motion.pause();
+      motion.currentTime = 0;
+    }
+    expect([fresh!, last!].map((face) => Number(getComputedStyle(face).opacity))).toEqual([0, 1]);
+    for (const motion of motions) motion.play();
+    await expect.poll(() => faces().map((face) => face.hasAttribute('data-last'))).toEqual([false]);
+  });
+
   it('dinleme başlayınca altındakiler kaymaz', async () => {
     const at = (container: Element) => container.querySelector('.ds-speak-button')!.getBoundingClientRect().height;
     const { container, update } = await render(<SpeakButton text="cat" phase="idle" onStart={nothing} onStop={nothing} />);

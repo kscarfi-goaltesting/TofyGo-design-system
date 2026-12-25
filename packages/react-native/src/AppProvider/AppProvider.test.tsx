@@ -66,6 +66,24 @@ describe('AppProvider', () => {
     expect(getByText(/^true 0 1/)).toBeOnTheScreen();
   });
 
+  it('kelimenin sesini oynatıcıyla kendisi uyuşturur; oynatıcı değişince eskisi susar', async () => {
+    const word: CreateAudio = () => ({ play() {}, pause() {}, seek() {}, setRate() {}, dispose() {} });
+    const heard: CreateAudio = () => word('', () => {});
+    const player = (stop: () => void) => ({ play: () => 0, stop, aloud: jest.fn(() => heard) });
+    const stops = [jest.fn(), jest.fn()] as const;
+    const [first, second] = [player(stops[0]), player(stops[1])];
+    let given: CreateAudio | undefined;
+    const Probe = () => {
+      given = useAudio();
+      return null;
+    };
+    const { rerender } = await rnRender(<AppProvider createAudio={word} player={first}><Probe /></AppProvider>);
+    expect(first.aloud).toHaveBeenCalledWith(word);
+    expect(given).toBe(heard);
+    await rerender(<AppProvider createAudio={word} player={second}><Probe /></AppProvider>);
+    expect([stops[0].mock.calls.length, stops[1].mock.calls.length]).toEqual([1, 0]);
+  });
+
   it('ezilen anlamsal renk bileşen renklerine de geçer', async () => {
     let tokens!: ReturnType<typeof useTokens>;
     const Probe = () => {

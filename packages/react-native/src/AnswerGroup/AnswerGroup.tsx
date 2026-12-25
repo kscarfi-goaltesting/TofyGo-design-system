@@ -2,8 +2,9 @@ import { StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { AnswerGroupTexts, useAnswerFlow, useFresh, useMessages, type AnswerGroupProps as CoreAnswerGroupProps } from '@ds/core';
 import { AnswerOption } from '../AnswerOption/AnswerOption.tsx';
+import { pictureSizeIn } from '../AnswerOption/picture-size.ts';
 import { useTokens } from '../AppProvider/context.ts';
-import { useContainer, useWideItem } from '../internal/container.tsx';
+import { RowContext, useContainer, useWideItem } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { useMoves } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -37,17 +38,19 @@ export function AnswerGroup({ label, lang = 'en', options, flow: shared, onChoos
   const columns = width === null ? 0 : Math.min(most, Math.max(1, Math.floor((width + gap) / (least + gap))));
   const side = columns ? Math.floor((width! - gap * (columns - 1)) / columns) : null;
   const tile = side === null ? { flexGrow: 1, flexBasis: least } : { width: side };
-  const { pictureSize, pictureShare, pictureWide, padding } = t.answerOption;
-  const picture = side === null ? null : Math.min(pictureWide, Math.max(pictureSize, Math.round((side - 2 * padding) * pictureShare)));
+  const picture = side === null ? null : pictureSizeIn(side - 2 * t.answerOption.padding, t.answerOption);
   return (
     // Şıklar birlikte belirir, teker teker gelmez: hepsi aynı anda okunabilmeli.
     <Animated.View key={turn} ref={ref as never} testID={testID} role="radiogroup" aria-label={label} accessibilityLanguage={lang} accessibilityHint={messages.keyboard} onLayout={onLayout} style={[{ gap }, layout === 'grid' && styles.grid, wideItem, arriving, style]}>
       <SettledContext value={flow.feedback !== null && flow.settled}>
         <PictureContext value={picture}>
-          {options.map((option) => {
-            const { status, isOpen } = flow.option(option.value);
-            return <AnswerOption key={option.value} {...option} size={size} layout={layout} status={status} onChoose={isOpen ? flow.choose : undefined} style={layout === 'grid' && tile} />;
-          })}
+          {/* Şıkların yerini grup verir: grubun durduğu göze göre genişlemezler. */}
+          <RowContext value={false}>
+            {options.map((option) => {
+              const { status, isOpen } = flow.option(option.value);
+              return <AnswerOption key={option.value} {...option} size={size} layout={layout} status={status} onChoose={isOpen ? flow.choose : undefined} style={layout === 'grid' && tile} />;
+            })}
+          </RowContext>
         </PictureContext>
       </SettledContext>
     </Animated.View>

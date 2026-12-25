@@ -14,7 +14,7 @@ import { parseArgs } from 'node:util';
 import type { Page } from 'playwright';
 import { chromium, chromiumOptions } from './lib/browser.ts';
 import { components, type Component } from './lib/components.ts';
-import { inspect, red, settle } from './lib/inspect.ts';
+import { inspect, known, settle } from './lib/inspect.ts';
 import { joined } from './lib/joined.ts';
 import { showStory } from './lib/story.ts';
 
@@ -295,7 +295,7 @@ const trials: Record<string, { says: string; run: Trial }> = {
       const closed = { ...shown, open: false };
       const failed = await show(page, closed, {});
       if (failed) return [failed];
-      const rules = { checks: ['target', 'overflow'], joined, red };
+      const rules = { ...known, checks: ['target', 'overflow'], joined, theme: 'light' as const };
       const before = new Set((await page.evaluate(inspect, rules)).map(({ rule }) => rule));
       const changed = await page.evaluate(async (storyId) => {
         type Store = { storyStoreValue: { loadStory(asked: { storyId: string }): Promise<{ initialArgs: Record<string, unknown> }> } };

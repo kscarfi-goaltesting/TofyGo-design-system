@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, type LayoutRectangle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, LinearTransition, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { ProcessFramesTexts, useFrameOrder, useMessages, useMoment, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps, type ProcessFramesSize } from '@ds/core';
+import { letterWidth, longestWord, ProcessFramesTexts, useFrameOrder, useMessages, useMoment, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps, type ProcessFramesSize } from '@ds/core';
 import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon } from '@ds/icons';
 import type { Tokens } from '@ds/tokens/native';
 import { IconButton } from '../IconButton/IconButton.tsx';
@@ -57,7 +57,7 @@ interface ContentProps extends CoreProcessFramesProps {
   column: number | `${number}%`;
 }
 
-/** Görselin yanında en az bu kadar yazı kalır, yoksa cümle altına iner. Web'de `8ch`. */
+/** Görselin yanında en az bu kadar yazı kalır, yoksa cümle altına iner. Web'de `7ch`. */
 const WORDS = 80;
 
 /** Görsel ve altındaki ya da yanındaki yazı. */
@@ -65,13 +65,15 @@ function Body({ frame, step, beside }: { frame: ProcessFrame; step?: number; bes
   const t = useTokens();
   const token = t.processFrames;
   const grown = useTextScale(token.caption.fontSize);
+  // En uzun kelime de sığmalıdır, ortadan bölünmez.
+  const least = Math.max(WORDS, longestWord(frame.caption ?? '') * letterWidth * token.caption.fontSize) * grown;
   return (
     <>
       <View style={beside === undefined ? undefined : { width: beside, flexShrink: 0 }}>
         <Picture source={frame.source} word={frame.word} scene={frame.scene} alt={frame.alt} ratio="4:3" corner="inner" />
       </View>
       {(frame.caption ?? step) !== undefined && (
-        <View style={[styles.text, { gap: t.space.xs }, beside === undefined ? { paddingHorizontal: token.padding, paddingBottom: step === undefined ? 0 : token.padding }  : [styles.words, { width: WORDS * grown }]]}>
+        <View style={[styles.text, { gap: t.space.xs }, beside === undefined ? { paddingHorizontal: token.padding, paddingBottom: step === undefined ? 0 : token.padding }  : [styles.words, { width: least }]]}>
           {step !== undefined && (
             <Text aria-hidden style={[token.number, { color: token.numberColor }]}>
               {step}

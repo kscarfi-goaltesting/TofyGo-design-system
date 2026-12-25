@@ -1,4 +1,3 @@
-import type { CreateAudio } from '@ds/core';
 import { web } from './data.ts';
 import { buildPlayer, type PlayerOptions, type SoundPlayer } from './player.ts';
 import { webSounds } from './web/sounds.ts';
@@ -14,6 +13,3 @@ export type { PlayerOptions, PlayerSettings, SoundPlayer } from './player.ts';
 export function createPlayer(options?: PlayerOptions): SoundPlayer {
   return buildPlayer({ sound: canHear() ? webSounds() : undefined, haptic: canVibrate() ? vibrate : undefined, feels: web }, options);
 }
-
-/** Telefondaki eşi kelimeyi sessiz modda da duyurur. Tarayıcıda buna gerek yoktur, olduğu gibi geri gelir. */
-export const aloud = (createAudio: CreateAudio, _player: Pick<SoundPlayer, 'settings'>): CreateAudio => createAudio;
