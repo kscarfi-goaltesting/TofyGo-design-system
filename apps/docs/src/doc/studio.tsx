@@ -807,11 +807,12 @@ async function measure({ stage, scene, moment, start, heard, signal, round }: Ru
   }
   if (signal.aborted || spoiled) return undefined;
 
-  // Hareket azaltılınca basan ya da inen parça kalmaz: görüntünün vuruşu, son hâlin belirmeye başladığı yerdir.
-  if (still && bars.length) {
+  // Hareket azaltılınca basan ya da inen parça kalmaz: görüntünün vuruşu, son hâlin belirmeye başladığı yerdir. Andan sonra gelen başka bir işindir.
+  if (still) {
     const first = Math.min(...bars.map(({ from }) => from));
-    for (const bar of bars) bar.main = bar.from === first;
-    hits.splice(0, hits.length, first);
+    const isOurs = bars.length > 0 && first <= Math.min(...asks) + near;
+    for (const bar of bars) bar.main = isOurs && bar.from === first;
+    hits.splice(0, hits.length, ...(isOurs ? [first] : []));
   }
   const lead = Math.min(...bars.map(({ from }) => from), ...asks);
   const from = (at: number) => Math.round(at - lead);
@@ -1100,7 +1101,10 @@ function Verdict({ phase, strip, meeting, beats, device }: VerdictProps) {
       <span>
         {strip.trace.still && 'Hareket azaltıldı: son hâl yerinde belirir. '}
         {struck.length > 0 && `${strikes.charAt(0).toLocaleUpperCase('tr')}${strikes.slice(1)}\u00a0ms. `}
-        <strong>{gap === undefined ? 'Karşılaştıracak ikinci vuruş yok.' : `Aralarındaki en büyük fark ${gap}\u00a0ms, sınır ${near}\u00a0ms.`}</strong>
+        <strong>
+          {gap === undefined ? 'Karşılaştıracak ikinci vuruş yok.' : `Aralarındaki en büyük fark ${gap}\u00a0ms, sınır ${near}\u00a0ms.`}
+          {gap !== undefined && gap > near && ' Sınır aşılıyor.'}
+        </strong>
         <span className="ds-hidden"> {spoken.filter(Boolean).join(' ')}</span>
       </span>
     </p>

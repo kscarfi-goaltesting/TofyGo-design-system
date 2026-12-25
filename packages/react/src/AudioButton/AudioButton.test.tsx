@@ -103,7 +103,10 @@ describe('AudioButton', () => {
     expect(audio.calls.filter((call) => call.startsWith('create'))).toHaveLength(2);
   });
 
-  it.each(['en', 'tr'] as const)('ses gelmeyince söz iki satırdır (%s): buton parmağın altında kalır, yanındaki soru sıkışmaz', async (locale) => {
+  it.each([
+    ['en', 'No sound right now. Try again.'],
+    ['tr', 'Şu an ses yok. Yeniden dene.'],
+  ] as const)('ses gelmeyince söz iki satırdır (%s): buton parmağın altında kalır, yanındaki soru sıkışmaz', async (locale, words) => {
     const audio = fakeAudio();
     const { container, getByRole } = await render(
       <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -118,7 +121,7 @@ describe('AudioButton', () => {
     const before = question.offsetWidth;
     await getByRole('button').click();
     await audio.send({ type: 'error' });
-    await expect.element(getByRole('status')).toHaveTextContent(/./);
+    await expect.element(getByRole('status')).toHaveTextContent(words);
     const message = getByRole('status').element() as HTMLElement;
     expect(message.offsetHeight / parseFloat(getComputedStyle(message).lineHeight)).toBe(2);
     expect(button.contains(document.elementFromPoint(left + width / 4, top + height / 2))).toBe(true);

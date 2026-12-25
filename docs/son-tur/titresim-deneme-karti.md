@@ -19,6 +19,8 @@ Kutucuğa `x` yaz ya da ne hissettiğini kısaca not et.
 
 Aynı sayfadaki butona bas. Önce ekrana bakarak, sonra gözünü kapatarak.
 
+Önce `tap`. Tık net değil de titrek bir uğultuysa telefonun motoru zayıftır; bunu not et, öbür satırları ona göre oku.
+
 | Buton | Ne duymalısın | Ne hissetmelisin | iPhone | Android |
 |---|---|---|---|---|
 | `tap` | Çok kısık, tek tahta tık | Zor fark edilen tek tık | [ ] | [ ] |

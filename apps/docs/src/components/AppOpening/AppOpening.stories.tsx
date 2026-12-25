@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AppOpening, AppProvider, Button, Heading, Stack, Surface } from '@ds/ui';
+import { AppOpening, AppProvider, Button, Heading, SafeAreaScreen, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -23,7 +23,7 @@ export const Ended: Story = {
     const [turn, setTurn] = useState(0);
     if (!open) return <AppOpening {...args} key={turn} onFinish={() => setOpen(true)} />;
     return (
-      <Surface tone="page" fill>
+      <SafeAreaScreen>
         <Stack align="center" justify="center" grow>
           <Heading level={1} align="center">
             Where to today?
@@ -37,7 +37,7 @@ export const Ended: Story = {
             Play it again
           </Button>
         </Stack>
-      </Surface>
+      </SafeAreaScreen>
     );
   },
 };
