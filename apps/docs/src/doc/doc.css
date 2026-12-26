@@ -554,11 +554,6 @@
   inline-size: 100%;
 }
 
-/* Kutusunun eni içindeki iki tarihe bakar, tarihler de kutuya: ortalanınca etiketinin enine büzülmesin diye kendi en geniş hâlini alır. */
-.doc-live[data-fluid] > .ds-date-range-picker {
-  inline-size: min(100%, var(--ds-date-range-picker-max-width));
-}
-
 .doc-live[data-bare] {
   background: none;
 }

@@ -11,6 +11,7 @@
   background-color: var(--_surface);
   --_radius: 0px;
   --_padding: 0px;
+  --_window: var(--_emblem);
 }
 
 .ds-surface:where([data-rounded]) {
@@ -109,7 +110,7 @@
 /* Parçalarında şehir olan iz kendini gösterir: biraz küçüktür, gövdesi bir ton koyudur. 480 pikselden dar amblemde şehirler seçilmez. */
 .ds-surface__emblem :where(.ds-emblem-window) {
   inline-size: max(0.96 * var(--_side), var(--ds-city-window-width-lg));
-  --_empty: var(--_window, var(--_emblem));
+  --_empty: var(--_window);
 }
 
 /* Dik ekranda pencereler alt yarıda kalır, ortada duran şıkların altına girmez. */

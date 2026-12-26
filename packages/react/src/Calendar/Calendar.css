@@ -131,7 +131,7 @@
   font: var(--_type);
   white-space: nowrap;
   --_radius: var(--_corner);
-  --_ink: inherit;
+  --_ink: currentcolor;
   --_soft: var(--ds-calendar-text-soft);
   --_pressed: var(--ds-calendar-pressed);
   --_state-fill: var(--ds-calendar-selected);

@@ -170,32 +170,45 @@ function Drawn({ name, id, doc, story, audience, part, shapes }: DrawingProps) {
       return drawn;
     };
     let [busy, again, gone] = [false, false, false];
-    /** Kabına bakıp biçim değiştiren bileşen yeni enine birkaç karede oturur: çizim değişmeyene kadar yeniden ölçülür. */
+    /** Kabına bakıp biçim değiştiren bileşen yeni enine birkaç karede oturur: iki ölçüm aynı çıkana kadar yeniden ölçülür. */
     const seek = async () => {
       again = true;
       if (busy) return;
       busy = true;
       while (again && !gone) {
         again = false;
-        for (let turn = 0, last = look(); turn < 5; turn++) {
+        for (let turn = 0, last = look(); turn < 8; turn++) {
           await settled(frame);
           if (gone) return;
           const now = look();
-          const out = now.narrow ? Math.min(box.clientWidth / 8, Math.max(-now.outer.x, now.outer.x + now.outer.width - now.width) - spare) : 0;
-          // Daralan bileşen geri açılmaz, yoksa iki biçim arasında gidip gelir.
-          if (out > hang + 1) hang = out;
-          else if (placesOf(now) === placesOf(last)) break;
+          if (placesOf(now) === placesOf(last)) {
+            const out = now.narrow ? Math.min(box.clientWidth / 8, Math.max(-now.outer.x, now.outer.x + now.outer.width - now.width) - spare) : 0;
+            // Daralan bileşen geri açılmaz, yoksa iki biçim arasında gidip gelir.
+            if (out <= hang + 1) break;
+            hang = out;
+          }
           last = now;
         }
       }
       busy = false;
     };
+    let late: number[] = [];
+    /** Belirme hareketi, çizimler, sonradan inen parçalar ve yeni enine geç oturan bileşen için bir kez daha ölçülür. */
+    const seekLater = () => {
+      for (const timer of late) window.clearTimeout(timer);
+      late = [400, 1500].map((wait) => window.setTimeout(seek, wait));
+    };
     void seek();
-    const observer = new ResizeObserver(() => box.clientWidth !== width && void seek());
+    seekLater();
+    const observer = new ResizeObserver(() => {
+      if (box.clientWidth === width) return;
+      // Süren aramanın sıradaki bakışına kadar eski enin işaretleri kalmasın.
+      if (busy) look();
+      void seek();
+      seekLater();
+    });
     observer.observe(box);
     void document.fonts.ready.then(seek);
-    // Belirme hareketi, çizimler ve sonradan inen parçalar geldikten sonra bir kez daha ölçülür.
-    const late = [400, 1500].map((wait) => window.setTimeout(seek, wait));
     const unseen = onSight(box, seek);
     frame.addEventListener('load', seek, true);
     return () => {

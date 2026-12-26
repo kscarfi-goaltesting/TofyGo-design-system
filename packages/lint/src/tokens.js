@@ -10,7 +10,7 @@ import { isRed } from './values.js';
 export const tokens = JSON.parse(readFileSync(createRequire(import.meta.url).resolve('@ds/tokens/meta.json'), 'utf8'));
 
 /** Bileşenlerin okuduğu, token olmayan değişkenler. Uygulama bunlara değer verebilir. */
-const settings = ['--ds-screen-height', '--ds-inset', '--ds-bar-width', '--ds-bar-side'];
+const settings = ['--ds-screen-height', '--ds-inset', '--ds-bar-width', '--ds-bar-side', '--ds-pinned'];
 const variables = new Set([...tokens.flatMap((token) => (token.css ? [token.css] : [])), ...settings]);
 const ids = new Set(tokens.map((token) => token.id));
 

@@ -61,6 +61,7 @@
   --_side: max(var(--_circle), calc(1lh + 2 * var(--_line)));
   --_state-fill: var(--ds-stepper-fill-done);
   --_state-border: var(--ds-stepper-fill-done);
+  --_state-line: var(--_line);
 }
 
 .ds-stepper__circle > * {

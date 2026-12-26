@@ -89,7 +89,7 @@ export function TypedPicker({ value, defaultValue, onChange, read, write, refuse
   );
   return (
     <>
-      <FieldShell {...field} ids={ids} className={cx(root, className)}>
+      <FieldShell {...field} ids={ids} hug className={cx(root, className)}>
         <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} className={`${root}__box`}>
           {ends ? (
             <span className={`${root}__ends`}>

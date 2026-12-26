@@ -45,8 +45,8 @@
 }
 
 /* Alta yapışan çubuğun içindekiler (`internal/pinned.ts`): görünen öğeye odaklanmak sayfayı kaydırmaz. */
-:where([style*='--_pinned']) :where(*) {
-  scroll-margin-block-end: var(--_pinned);
+:where([style*='--ds-pinned']) :where(*) {
+  scroll-margin-block-end: var(--ds-pinned);
 }
 
 /* Yalnızca ekran okuyucunun okuduğu yazı. `clip-path` yer kaplamaz ve taşma yaratmaz. */

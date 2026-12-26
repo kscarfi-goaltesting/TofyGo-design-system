@@ -4,6 +4,7 @@ import { ArrowLeftIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { Divider } from '../Divider/Divider.tsx';
 import { cx } from '../internal/cx.ts';
+import { toStart } from '../internal/pinned.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface SplitViewProps extends CoreSplitViewProps, WebProps<HTMLDivElement> {}
@@ -26,11 +27,13 @@ export function SplitView({ list, detail, listLabel, detailLabel, showDetail, on
     if (!isHidden(gone)) return;
     const target = !showDetail && place.current?.isConnected ? place.current : shown;
     target?.focus();
+    // Kaydırılmış listeden açılan ayrıntı, listenin kaldığı yerden değil başından görünür. Dönünce odak, basılan satırı geri getirir.
+    if (showDetail && shown) toStart(shown);
   }, [showDetail]);
 
   const [, fresh] = useFresh(showDetail);
   return (
-    <div ref={ref} id={id} className={cx('ds-split-view', className)} data-list={listWidth} data-detail={showDetail || undefined} data-fresh={fresh} data-testid={testID}>
+    <div ref={ref} id={id} className={cx('ds-split-view', 'ds-wide', className)} data-list={listWidth} data-detail={showDetail || undefined} data-fresh={fresh} data-testid={testID}>
       <div className="ds-split-view__row">
         <section
           ref={listBox}

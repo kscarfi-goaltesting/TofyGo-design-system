@@ -145,7 +145,7 @@
   appearance: none;
   /* Halka kutunundur, giriş yalnızca yazının satırı kadardır: sayfa kayınca kutu halkasıyla birlikte görünür. */
   --_ring: calc((var(--_height) - 1lh) / 2 + var(--ds-offset-focus) + var(--ds-line-width-focus));
-  scroll-margin-block: var(--_ring) var(--_pinned, var(--_ring));
+  scroll-margin-block: var(--_ring) var(--ds-pinned, var(--_ring));
 }
 
 .ds-field__control::placeholder {

@@ -45,7 +45,7 @@ function Section({ item: { title, content, icon, disabled: off }, level, isOpen,
 export function Accordion({ items, multiple, value, defaultValue, onChange, level = 3, size = 'md', testID, className, id, ref }: AccordionProps) {
   const sections = useSections({ value, defaultValue, onChange, multiple });
   return (
-    <div ref={ref} id={id} className={cx('ds-accordion', className)} data-size={size} data-testid={testID}>
+    <div ref={ref} id={id} className={cx('ds-accordion', 'ds-wide', className)} data-size={size} data-testid={testID}>
       {items.map((item) => (
         <Section key={item.id} item={item} level={level} isOpen={sections.isOpen(item.id)} onToggle={() => sections.toggle(item.id)} />
       ))}

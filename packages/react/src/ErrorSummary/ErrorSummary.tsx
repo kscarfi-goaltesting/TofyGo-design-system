@@ -27,7 +27,7 @@ export function ErrorSummary({ errors, title, onSelect, testID, className, id, r
   const heading = done ? messages.allFixed : (title ?? messages.title(left));
   const name = `${id ?? auto}-title`;
   return (
-    <div ref={box} id={id} role="group" aria-labelledby={name} tabIndex={-1} className={cx('ds-error-summary', className)} data-done={done || undefined} data-testid={testID}>
+    <div ref={box} id={id} role="group" aria-labelledby={name} tabIndex={-1} className={cx('ds-error-summary', 'ds-wide', className)} data-done={done || undefined} data-testid={testID}>
       {/* Formda odak buraya taşınır ve kutunun adı okunur. Tek başına çizilen listeyi ve son düzelen satırı duyuru söyler. */}
       {(!form || done) && <Announce text={heading} />}
       <p id={name} className="ds-error-summary__title">

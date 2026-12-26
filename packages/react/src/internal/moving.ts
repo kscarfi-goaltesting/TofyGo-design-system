@@ -82,8 +82,8 @@ const covered = (path: number) => ({ clipPath: `inset(0 -100vw ${path}px)` });
 function leave(item: HTMLElement, parent: Element, root: Element, { x, y, width, height }: Box, path: number) {
   item.inert = true;
   item.ariaHidden = 'true';
-  // Ölçü tam sayıya yuvarlanır; bir piksel pay olmazsa son harf alt satıra iner.
-  Object.assign(item.style, { position: 'absolute', margin: 0, opacity: 0, width: `${width + 1}px`, height: `${height}px` });
+  // Ölçü tam sayıya yuvarlanır; bir piksel pay olmazsa son harf alt satıra iner. Pay kabı aşmaz: sayfa yana kayardı.
+  Object.assign(item.style, { position: 'absolute', margin: 0, opacity: 0, width: `${Math.max(width, Math.min(width + 1, root.clientWidth - x))}px`, height: `${height}px` });
   parent.append(item);
   // Sayfaya yeniden konan öğenin geliş hareketi baştan başlar; giderken bir daha gelmesin.
   for (const own of item.getAnimations({ subtree: true })) own.cancel();

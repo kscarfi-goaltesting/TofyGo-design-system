@@ -83,6 +83,7 @@
 
 .ds-pagination__page {
   --_pressed: var(--ds-pagination-pressed);
+  --_late: 0s;
 
   padding: 0;
   border: 0;
@@ -92,7 +93,7 @@
 
 .ds-pagination__number {
   /* stylelint-disable-next-line ds/motion-properties -- Renk, zemin arkasına gelirken ve giderken değişir: beyaz sayı boş kâğıtta okunmaz. Yalnızca boyanır. */
-  transition: color var(--ds-motion-state) var(--_late, 0s);
+  transition: color var(--ds-motion-state) var(--_late);
 }
 
 .ds-pagination__page:where([aria-current]) {

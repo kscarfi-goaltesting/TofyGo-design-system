@@ -30,7 +30,7 @@ export function Table<Row>({ caption, hideCaption, empty, size = 'md', testID, c
   const table = useTable(data);
   const form = { ...data, table, captionId };
   return (
-    <div ref={useMergedRef(root, ref, rows)} id={id} className={cx('ds-table', className)} data-size={size} data-narrow={narrow || undefined} data-testid={testID}>
+    <div ref={useMergedRef(root, ref, rows)} id={id} className={cx('ds-table', 'ds-wide', className)} data-size={size} data-narrow={narrow || undefined} data-testid={testID}>
       <div className="ds-table__top" data-quiet={(hideCaption && !table.selects) || undefined}>
         <span id={captionId} className={hideCaption ? 'ds-hidden' : 'ds-table__caption'}>
           {caption}

@@ -13,7 +13,7 @@ import type { WebProps } from '../internal/web-props.ts';
 
 export interface VideoPlayerProps extends CoreVideoPlayerProps, WebProps<HTMLDivElement> {}
 
-export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md', testID, className, id, ref }: VideoPlayerProps) {
+export function VideoPlayer({ title, level = 3, source, captions, poster, onEnd, size = 'md', testID, className, id, ref }: VideoPlayerProps) {
   const messages = useMessages(VideoPlayerTexts);
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -72,7 +72,7 @@ export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md
           </div>
         </div>
         <div className="ds-video-player__words">
-          <Heading level={3} className={cx((speaking || phase === 'error') && 'ds-hidden')}>
+          <Heading level={level} size="card" className={cx((speaking || phase === 'error') && 'ds-hidden')}>
             {title}
           </Heading>
           {phase === 'error' ? <p>{messages.error}</p> : speaking && <p lang={caption.lang}>{words}</p>}

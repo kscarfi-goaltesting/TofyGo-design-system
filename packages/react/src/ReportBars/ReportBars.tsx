@@ -12,7 +12,7 @@ export function ReportBars({ caption, items: given, max, marks = 'bar', loading,
   const messages = useMessages(ReportBarsTexts);
   const { locale } = useLocale();
   const items = given.map((item) => ({ ...item, value: clampNumber(item.value) }));
-  const root = { ref: ref as never, id, className: cx('ds-report-bars', className), 'data-size': size, 'data-testid': testID };
+  const root = { ref: ref as never, id, className: cx('ds-report-bars', 'ds-wide', className), 'data-size': size, 'data-testid': testID };
   if (loading || items.length === 0)
     return (
       <div {...root}>

@@ -2,6 +2,9 @@
 .ds-video-player {
   inline-size: 100%;
   max-inline-size: var(--ds-video-player-max-width);
+  --_ratio: 16 / 9;
+  --_corner: var(--ds-surface-radius);
+  --_ring: var(--ds-video-player-ring);
 }
 
 .ds-video-player:where([data-full]) {
@@ -17,18 +20,18 @@
 .ds-video-player > .ds-video-player__under {
   border-start-start-radius: var(--_under);
   border-start-end-radius: var(--_under);
-  --_under: calc(var(--_corner, var(--ds-surface-radius)) * 1.2);
+  --_under: calc(var(--_corner) * 1.2);
 }
 
 .ds-video-player__picture {
   position: relative;
   flex: 1 0 auto;
   inline-size: 100%;
-  aspect-ratio: var(--_ratio, 16 / 9);
+  aspect-ratio: var(--_ratio);
   min-block-size: var(--ds-video-player-min-height);
   overflow: hidden;
-  border-start-start-radius: var(--_corner, var(--ds-surface-radius));
-  border-start-end-radius: var(--_corner, var(--ds-surface-radius));
+  border-start-start-radius: var(--_corner);
+  border-start-end-radius: var(--_corner);
 }
 
 .ds-video-player__picture:where([data-started]) {
@@ -75,7 +78,7 @@
 /* Kapağın rengi ne olursa olsun sarı buton gece renginden bir halkanın içinde durur. */
 .ds-video-player__play {
   display: grid;
-  padding: var(--_ring, var(--ds-video-player-ring));
+  padding: var(--_ring);
   border-radius: var(--ds-radius-full);
   background-color: var(--ds-video-player-media);
 }

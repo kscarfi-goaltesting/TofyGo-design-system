@@ -1,3 +1,8 @@
+/* Gecikmeyi işareti çizen bileşen verir. */
+:where(.ds-mark) {
+  --_delay: 0ms;
+}
+
 /* Onay işareti: damga gibi eğik ve küçük gelir, düz oturur. Eğim yalnızca `child` için; `adult`ta token 0'dır. */
 .ds-mark {
   display: inline-grid;
@@ -6,8 +11,8 @@
   opacity: 0;
   transform: rotate(calc(var(--ds-tilt-mark) * -1deg)) scale(var(--ds-scale-mark));
   transition:
-    opacity var(--ds-motion-fade) var(--_delay, 0ms),
-    transform var(--ds-motion-check) var(--_delay, 0ms);
+    opacity var(--ds-motion-fade) var(--_delay),
+    transform var(--ds-motion-check) var(--_delay);
 }
 
 .ds-mark:where([data-visible]) {
@@ -29,5 +34,5 @@
 }
 
 .ds-mark:where([data-turn][data-visible]) :where(.ds-icon) {
-  animation: ds-turn var(--ds-motion-icon) var(--_delay, 0ms) backwards;
+  animation: ds-turn var(--ds-motion-icon) var(--_delay) backwards;
 }

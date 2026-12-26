@@ -20,6 +20,17 @@ describe('FlashCard', () => {
     expect(play).toHaveBeenCalledWith('card-flip');
   });
 
+  it('alçak ekranda kart ve çizimi küçülür, alttaki butona yer kalır', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 375, height: 667, scale: 2, fontScale: 1 });
+    const { container } = await render(<FlashCard text="umbrella" word="umbrella" back="It keeps you dry." />);
+    const { flashCard, wordFace } = getTokens();
+    const sizes = container.queryAll(() => true).map((node) => StyleSheet.flatten(node.props.style as never) as { minHeight?: number; width?: number } | undefined);
+    expect(sizes.map((style) => style?.minHeight)).toContain(667 * flashCard.tallest.card);
+    expect(sizes.map((style) => style?.width)).toContain(667 * flashCard.tallest.picture);
+    expect(sizes.map((style) => style?.width)).not.toContain(wordFace.art.lg);
+    window.mockRestore();
+  });
+
   it('uygulama yönetiyorsa kart kendiliğinden dönmez', async () => {
     const { getByRole } = await render(<FlashCard text="key" back="It opens a door." flipped={false} />);
     await user.press(getByRole('button'));

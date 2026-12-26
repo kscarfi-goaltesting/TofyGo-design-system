@@ -201,7 +201,7 @@
 /* Aradaki gün dolu değildir: yazısı kendi rengindedir, bugünün işareti durur. */
 .ds-date-range-picker__calendar .ds-calendar__day:where([data-selected]:not([data-end])) {
   font: var(--_type);
-  --_ink: inherit;
+  --_ink: currentcolor;
   --_soft: var(--ds-calendar-text-soft);
 }
 

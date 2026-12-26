@@ -1,3 +1,4 @@
+import type { HeadingLevel } from './Heading.ts';
 import type { ImageSource, CommonProps, ContentLanguage } from './shared.ts';
 
 export const videoPlayerSizes = ['md', 'full'] as const;
@@ -10,6 +11,8 @@ export const videoJump = 10;
 export interface VideoPlayerProps extends CommonProps {
   /** Neyi anlattığı: "How do ants carry food?" Görüntünün altında başlık olarak durur. */
   title: string;
+  /** Yalnızca web'de etkilidir: başlığın sayfadaki sırası. Telefonda başlığın düzeyi yoktur. */
+  level?: HeadingLevel | undefined;
   /** Videonun adresi. */
   source: string;
   /** Altyazı dosyaları (WebVTT). En az biri zorunludur. */

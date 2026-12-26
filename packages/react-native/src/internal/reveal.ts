@@ -4,9 +4,9 @@ import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 
 /**
  * `middle`: ekran açılırken, görünmeyen parça ortada durur. `start`: yeni ekran gelirken yukarıda kalan başı görünür, başı görünen parça yerinde kalır.
- * İkisinde de kaydırma görünmez: ekran zaten değişmektedir.
+ * İkisinde de kaydırma görünmez: ekran zaten değişmektedir. `room`: başından gösterilen parçanın üstünde kalan yer.
  */
-export type Reveal = (part: HostInstance | null, how?: 'middle' | 'start') => void;
+export type Reveal = (part: HostInstance | null, how?: 'middle' | 'start', room?: number) => void;
 
 /** Kayan kutunun dışında kalan parçayı görünür yere getirir: sonradan gelen ipucuna iner, hatalı alana çıkar. */
 export function useReveal(): {
@@ -27,14 +27,14 @@ export function useReveal(): {
   const clear = t.safeAreaScreen.padding.narrow + t.space.md;
   const above = t.space.md;
   const reveal = useCallback<Reveal>(
-    (part, how) =>
+    (part, how, over = 0) =>
       part?.measureInWindow((_x, top, _width, height) => {
         ref.current?.measureInWindow((_left: number, start: number, _across: number, room: number) => {
           // Üstünde köşedeki işarete de yer kalır. Sığmayan parçanın başı görünür.
           const below = top + height + clear - (start + room);
           const hidden = below > 0 || top < start;
           const move =
-            how === 'start' ? Math.min(0, top - start) : how === 'middle' ? Number(hidden) * (top + height / 2 - start - room / 2) : Math.min(Math.max(0, below), top - above - start);
+            how === 'start' ? Math.min(0, top - over - start) : how === 'middle' ? Number(hidden) * (top + height / 2 - start - room / 2) : Math.min(Math.max(0, below), top - above - start);
           if (move !== 0) ref.current?.scrollTo({ y: Math.max(0, at.current + move), animated: !reduced && how === undefined });
         });
       }),

@@ -2,6 +2,10 @@ import { page } from 'vitest/browser';
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
+import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
+import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
+import { Stack } from '../Stack/Stack.tsx';
+import { Text } from '../Text/Text.tsx';
 import { ActionBar } from './ActionBar.tsx';
 
 const box = (name: string) => page.getByRole('button', { name }).element().getBoundingClientRect();
@@ -51,6 +55,32 @@ describe('ActionBar', () => {
     expect(row.width).toBe(680);
     expect(box('Check').right).toBeCloseTo(row.right, 0);
     expect(box('Check').width).toBeLessThan(200);
+  });
+
+  it('yerini sonuç çubuğu alınca ortadaki içerik zıplamaz', async () => {
+    await page.viewport(1280, 800);
+    const screen = (checked: boolean) => (
+      <SafeAreaScreen
+        footer={
+          checked ? (
+            <FeedbackBar kind="correct" onAction={() => {}} keepSpace />
+          ) : (
+            <ActionBar keepSpace>
+              <Button>Check</Button>
+            </ActionBar>
+          )
+        }
+      >
+        <Stack grow justify="center">
+          <Text testID="board">board</Text>
+        </Stack>
+      </SafeAreaScreen>
+    );
+    const { getByTestId, update } = await render(screen(false));
+    const top = () => getByTestId('board').element().getBoundingClientRect().top;
+    const before = top();
+    await update(screen(true));
+    expect(top()).toBeCloseTo(before, 0);
   });
 
   it('içerik kayarken altta kalır; sticky kapalıysa akışta durur', async () => {

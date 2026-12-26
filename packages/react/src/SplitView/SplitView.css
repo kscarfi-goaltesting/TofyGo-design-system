@@ -39,6 +39,10 @@
   --_from: translateX(calc(var(--ds-offset-enter) * var(--_way)));
 }
 
+.ds-split-view__detail {
+  scroll-margin-block-start: var(--ds-space-md);
+}
+
 .ds-split-view__line {
   display: none;
   flex: none;

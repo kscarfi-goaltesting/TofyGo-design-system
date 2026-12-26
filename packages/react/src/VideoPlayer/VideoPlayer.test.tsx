@@ -46,6 +46,16 @@ afterEach(() => {
 });
 
 describe('VideoPlayer', () => {
+  it('başlığın sayfadaki sırası verilir, boyu değişmez', async () => {
+    const { getByRole, update } = await render(<VideoPlayer title="How do ants carry food?" source="a.mp4" captions={[{ source: 'a.vtt', lang: 'en', label: 'English' }]} />);
+    const size = () => getComputedStyle(getByRole('heading').element()).fontSize;
+    await expect.element(getByRole('heading', { level: 3 })).toBeInTheDocument();
+    const before = size();
+    await update(<VideoPlayer title="How do ants carry food?" source="a.mp4" captions={[{ source: 'a.vtt', lang: 'en', label: 'English' }]} level={2} />);
+    await expect.element(getByRole('heading', { level: 2 })).toBeInTheDocument();
+    expect(size()).toBe(before);
+  });
+
   it('kendiliğinden başlamaz ve önceden indirilmez; başlamadan önce tek buton vardır', async () => {
     const { video, getByRole } = await setUp();
     expect(play).not.toHaveBeenCalled();

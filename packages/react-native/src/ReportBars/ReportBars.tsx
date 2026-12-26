@@ -5,7 +5,7 @@ import { clampNumber, formatNumber, ratioOf, reportPrints, ReportBarsTexts, useL
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { Text } from '../Text/Text.tsx';
 import { useTokens } from '../AppProvider/context.ts';
-import { useAtLeast, useRowItem } from '../internal/container.tsx';
+import { useAtLeast, useWideItem } from '../internal/container.tsx';
 import { animate, fade, settleFrom, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint } from '../internal/emblem.tsx';
@@ -23,7 +23,7 @@ export function ReportBars({ caption, items: given, max, marks = 'bar', loading,
   const items = given.map((item) => ({ ...item, value: clampNumber(item.value) }));
   const t = useTokens();
   const wide = useAtLeast('sm');
-  const rowItem = useRowItem();
+  const wideItem = useWideItem();
   // Sayı sütunu en geniş sayı kadardır: bütün çubuklar aynı ölçekle uzar.
   const [widths, setWidths] = useState<Readonly<Record<string, number>>>({});
   const column = Math.max(0, ...items.map((item) => widths[item.id] ?? 0));
@@ -44,7 +44,7 @@ export function ReportBars({ caption, items: given, max, marks = 'bar', loading,
   const print = prints ? Math.max(0, Math.min(token.print.size[size], (room - column - token.print.valueGap - (prints - 1) * token.print.gap) / prints)) : 0;
   const ink = { color: t.text.default };
   return (
-    <View ref={ref} testID={testID} style={[rowItem, style]}>
+    <View ref={ref} testID={testID} style={[wideItem, style]}>
       <NativeText style={[token.caption, { color: t.text.soft, marginBottom: token.captionGap }]}>{caption}</NativeText>
       {loading ? (
         <Skeleton label={messages.loading} count={items.length || 4} />

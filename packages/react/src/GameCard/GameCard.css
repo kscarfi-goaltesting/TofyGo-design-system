@@ -43,9 +43,12 @@
   --_art: var(--ds-game-card-art-lg);
   --_title: var(--ds-game-card-title-lg);
   --_description: var(--ds-game-card-description-lg);
-  /* Adın yeri çizimden kalandır; ad biraz küçülür, yetmezse alta iner. */
-  --_least: 0.75em; /* token-dışı: yazı en çok dörtte bir küçülür */
   --ds-inset: calc(var(--_art) + var(--ds-game-card-gap));
+}
+
+/* Adın yeri çizimden kalandır; ad biraz küçülür, yetmezse alta iner. */
+.ds-game-card:where([data-size='lg']) .ds-whole {
+  --_least: 0.75em; /* token-dışı: yazı en çok dörtte bir küçülür */
 }
 
 .ds-game-card:where([data-color='2']) {

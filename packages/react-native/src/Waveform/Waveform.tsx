@@ -28,7 +28,7 @@ export function Waveform({ state = 'idle', level = 0, progress, size = 'md', ton
   const t = useTokens();
   const token = t.waveform;
   const ink = useInk();
-  const fitItem = useFitItem();
+  const fitItem = useFitItem(false);
   const reduced = useReducedMotion();
   const listening = state === 'listening' && !reduced;
   const shown = useLevel(listening ? level : 1, listening && level !== 0 ? t.motion.state : t.motion.place);

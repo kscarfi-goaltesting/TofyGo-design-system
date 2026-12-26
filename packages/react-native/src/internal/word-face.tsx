@@ -25,6 +25,8 @@ export interface WordFaceProps {
   word?: WordName | undefined;
   source?: ImageSource | undefined;
   size: WordFaceSize;
+  /** Çizimin eni. Verilmezse `size` belirler. */
+  art?: number | undefined;
   /** Çizimin altındaki kelime. `false`: yalnızca çizim görünür, kelimenin yeri hazır bekler. Çizimsiz yüzde kelime hep görünür. */
   caption?: boolean | undefined;
   /** Kelime çalıyor: çizim kalkar, susunca yerine basar. */
@@ -34,7 +36,7 @@ export interface WordFaceProps {
 }
 
 /** Kelimenin yüzü: çizim üstte ve büyük, kelime altında. WordCard, MemoryTile, FlashCard ve MatchPair aynı yüzü taşır. */
-export function WordFace({ text, word, source, size, caption = true, speaking, spot }: WordFaceProps) {
+export function WordFace({ text, word, source, size, art, caption = true, speaking, spot }: WordFaceProps) {
   const t = useTokens();
   const token = t.wordFace;
   const { fontScale } = useWindowDimensions();
@@ -51,7 +53,7 @@ export function WordFace({ text, word, source, size, caption = true, speaking, s
     <View onLayout={({ nativeEvent: { layout } }) => setWidth(layout.width)} style={[styles.face, { gap: token.gap }]}>
       {image !== undefined && (
         // Ağır kalkar, hızlı basar: çizim adını söylüyor gibi.
-        <Animated.View style={[styles.art, { width: token.art[size] }, spot && source === undefined && { borderRadius: t.radius.full, backgroundColor: t.surface.picture }, { transform }, transition(speaking || quiet ? t.motion.lift : t.motion.pressIn, 'transform')]}>
+        <Animated.View style={[styles.art, { width: art ?? token.art[size] }, spot && source === undefined && { borderRadius: t.radius.full, backgroundColor: t.surface.picture }, { transform }, transition(speaking || quiet ? t.motion.lift : t.motion.pressIn, 'transform')]}>
           <Image source={image} style={styles.fill} resizeMode="contain" fadeDuration={0} accessible={false} />
         </Animated.View>
       )}

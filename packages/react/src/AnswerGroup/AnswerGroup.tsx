@@ -26,7 +26,7 @@ export function AnswerGroup({ label, lang = 'en', options, flow: shared, onChoos
     <div
       ref={ref}
       id={id}
-      className={cx('ds-answer-group', className)}
+      className={cx('ds-answer-group', 'ds-wide', className)}
       role="radiogroup"
       lang={lang}
       aria-label={label}

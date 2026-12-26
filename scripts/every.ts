@@ -9,6 +9,7 @@
 //   iz       Bileşen gidince arkasında katman, kaydırma kilidi ya da kapalı sayfa kalmaz.
 //   kok      `ref` ve `testID` öğeyi bulur, `id` yazılır, `className` (native'de `style`) onu saran en dıştaki kutuya iner.
 //   harf     Tek harfli metin: kontrol boyunu, dokunma alanı 48 pikselini korur.
+//   kap      Kartın, listenin ya da sekmenin içine konunca onların özel değişkenlerini (`--_…`) almaz. Yalnızca web: native'de miras yoktur.
 import { writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import type { Page } from 'playwright';
@@ -144,7 +145,7 @@ async function expectedLook(page: Page, shown: Shown, theme: string) {
   return flat.get(page)![key]!;
 }
 
-const trials: Record<string, { says: string; run: Trial }> = {
+const trials: Record<string, { says: string; only?: typeof platform; run: Trial }> = {
   mod: {
     says: 'iç içe sağlayıcıda en yakın mod kazanıyor, yazılmayan üstten geliyor',
     async run(page, shown) {
@@ -322,11 +323,58 @@ const trials: Record<string, { says: string; run: Trial }> = {
       return (await page.evaluate(inspect, rules)).filter(({ rule }) => !before.has(rule)).map(({ detail }) => detail);
     },
   },
+  kap: {
+    says: 'içinde durduğu bileşenin özel değişkenlerini almıyor',
+    only: 'web',
+    async run(page, shown) {
+      const failed = await show(page, shown, {});
+      if (failed) return [failed];
+      return page.evaluate(() => {
+        const names = [...new Set([...document.styleSheets].flatMap((sheet) => [...sheet.cssRules].flatMap(({ cssText }) => cssText.match(/--_[\w-]+/g) ?? [])))];
+        const read = 'color backgroundColor opacity transform display gap padding margin borderWidth borderColor borderRadius outline outlineOffset font lineHeight aspectRatio fill stroke strokeWidth animationDelay animationDuration transitionDelay transitionDuration scrollMargin'.split(' ') as (keyof CSSStyleDeclaration & string)[];
+        // Geçiş, değişen değeri yolun başından gösterir. Hepsi tek işte ölçülür: araya ne kare girer ne zamanlayıcı.
+        const still = document.head.appendChild(document.createElement('style'));
+        still.textContent = '*, ::before, ::after { transition-property: none !important }';
+        const outside = document.head.appendChild(document.createElement('style'));
+        const measure = () =>
+          [...document.body.querySelectorAll('*:not(script, style)')].flatMap((el) => {
+            const { x, y, width, height } = el.getBoundingClientRect();
+            const parts = [null, '::before', '::after'].map((part) => [part, getComputedStyle(el, part)] as const).filter(([part, style]) => part === null || style.content !== 'none');
+            return parts.map(([part, style]) => ({ who: `${el.tagName.toLowerCase()}.${el.classList[0] ?? ''}${part ?? ''}`, look: { yer: [x, y, width, height].map((n) => Math.round(n * 2) / 2).join(' '), ...Object.fromEntries(read.map((key) => [key, String(style[key])])) } as Record<string, string> }));
+          });
+        const usual = measure();
+        /** Bu adlar dışarıdan gelince ilk değişen parça. */
+        const change = (given: string[]) => {
+          for (const value of ['37px', 'rgb(1, 2, 3)', '7']) {
+            outside.textContent = `body { ${given.map((name) => `${name}: ${value}`).join('; ')} }`;
+            const now = measure();
+            const at = usual.findIndex(({ look }, i) => Object.keys(look).some((key) => look[key] !== now[i]?.look[key]));
+            if (at < 0) continue;
+            const key = Object.keys(usual[at]!.look).filter((name) => name !== 'yer').find((name) => usual[at]!.look[name] !== now[at]?.look[name]) ?? 'yer';
+            return `${usual[at]!.who} ${key}: ${now[at]?.look[key]}, beklenen ${usual[at]!.look[key]}`;
+          }
+          return null;
+        };
+        const leaks: string[] = [];
+        const search = (given: string[]) => {
+          const changed = change(given);
+          if (changed === null) return;
+          if (given.length === 1) return void leaks.push(`${given[0]} dışarıdan geliyor: ${changed}`);
+          search(given.slice(0, given.length >> 1));
+          search(given.slice(given.length >> 1));
+        };
+        search(names);
+        still.remove();
+        outside.remove();
+        return leaks;
+      });
+    },
+  },
 };
 
 const index = (await (await fetch(`${base}/index.json`)).json()) as { entries: Record<string, { id: string; type: string }> };
 const stories = Object.values(index.entries).filter(({ type }) => type === 'story').map(({ id }) => id);
-const chosen = options.only?.split(',') ?? Object.keys(trials);
+const chosen = options.only?.split(',') ?? Object.keys(trials).filter((id) => (trials[id]!.only ?? platform) === platform);
 const jobs = components
   .filter((component) => component[platform] && (wanted.length === 0 || wanted.includes(component.id)))
   .flatMap((component) => {

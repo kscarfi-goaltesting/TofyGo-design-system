@@ -249,7 +249,7 @@ function Sizes({ name, table, audiences, audience, story, cell, room, shapes, li
           ))}
         </fieldset>
       )}
-      <table className="doc-glance__table doc-glance__sizes" data-flat={flat || undefined} data-beside={beside || undefined} style={{ '--_across': samples.length || 1, '--_flat': [...samples.map(() => cell), ...measures].map((width) => `minmax(${width}px, 1fr)`).join(' ') } as React.CSSProperties}>
+      <table className="doc-glance__table doc-glance__sizes" data-flat={flat || undefined} data-beside={beside || undefined} data-paired={(!flat && samples.length > 1) || undefined} style={{ '--_across': samples.length || 1, '--_flat': [...samples.map(() => cell), ...measures].map((width) => `minmax(${width}px, 1fr)`).join(' ') } as React.CSSProperties}>
         <caption className="ds-hidden">{name} boyları</caption>
         <thead>
           <tr className="doc-glance__head">

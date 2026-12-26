@@ -72,8 +72,9 @@
   block-size: var(--ds-carousel-dot);
   border-radius: var(--ds-radius-bar);
   background-color: var(--ds-carousel-dot-fill);
-  transform: translateX(var(--_place, var(--_before)));
+  transform: translateX(var(--_place));
   transition: transform var(--ds-motion-open);
+  --_place: var(--_before);
 }
 
 .ds-carousel__dot:where([data-current]) {

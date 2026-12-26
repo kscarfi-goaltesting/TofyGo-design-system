@@ -611,7 +611,7 @@ function Frame({ title, description, actions, fixed, onClose, padding, list, sta
           // Kayan içerik klavyeyle de kayar. Sığan içerikte boş bir durak olmaz.
           tabIndex={scrolls ? 0 : undefined}
           style={styles.body}
-          contentContainerStyle={list ? { padding: t.overlay.listPadding } : { gap, padding: space, paddingTop: title === undefined ? space : under }}
+          contentContainerStyle={[list ? { padding: t.overlay.listPadding } : { gap, padding: space }, title !== undefined && { paddingTop: under }]}
           onLayout={({ nativeEvent }) => setRoom(nativeEvent.layout.height)}
           onContentSizeChange={(_width, height) => setLength(height)}
         >

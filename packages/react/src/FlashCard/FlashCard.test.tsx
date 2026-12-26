@@ -1,5 +1,5 @@
 import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { emblemHits, expectEmblem } from '../../test/emblem.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -17,6 +17,22 @@ describe('FlashCard', () => {
     await expect.element(getByRole('button', { name: 'Back side. It keeps you dry in the rain.', exact: true })).toBeVisible();
     await vi.waitFor(() => expect(container.querySelector('[role=status]')!.textContent).toBe('It keeps you dry in the rain.'));
     await vi.waitFor(() => expectNoAxeProblems(container));
+  });
+
+  it('alçak ekranda kart ve çizimi küçülür, alttaki butona yer kalır', async () => {
+    const { container } = await render(card);
+    const height = () => Math.round(container.querySelector('.ds-flash-card')!.getBoundingClientRect().height);
+    const picture = () => Math.round(container.querySelector('.ds-word-face__art')!.getBoundingClientRect().height);
+    try {
+      await page.viewport(390, 844);
+      await expect.poll(() => [height(), picture()]).toEqual([400, 200]);
+      await page.viewport(375, 667);
+      await expect.poll(picture).toBe(167);
+      expect(height()).toBeLessThan(340);
+    } finally {
+      await page.viewport(390, 800);
+      await expect.poll(() => window.innerHeight).toBe(800);
+    }
   });
 
   it('klavyeyle döner ve geri döner', async () => {

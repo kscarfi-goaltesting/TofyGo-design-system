@@ -21,6 +21,7 @@
   --_type: var(--ds-letter-tile-type-lg);
   --_line: var(--ds-line-width-control);
   --_pressed: transparent;
+  --_order: 0;
 }
 
 .ds-letter:where([data-size='xl']) {
@@ -66,7 +67,11 @@
   --_state-line: var(--ds-line-width-selected);
   --_state-fill: var(--ds-letter-tile-fill-correct);
   --_state-border: var(--ds-letter-tile-border-correct);
-  --_delay: calc(var(--ds-delay-answer) + var(--_order, 0) * var(--ds-delay-letter));
+}
+
+.ds-letter__face,
+.ds-letter__face :where(.ds-face-badge) {
+  --_delay: calc(var(--ds-delay-answer) + var(--_order) * var(--ds-delay-letter));
 }
 
 .ds-letter:where([data-status='not-yet']) .ds-letter__face {
@@ -128,7 +133,7 @@
 }
 
 .ds-letter:where([data-wave]) {
-  animation: ds-pat var(--ds-motion-place) calc(var(--ds-delay-answer) + var(--_order, 0) * var(--ds-delay-letter));
+  animation: ds-pat var(--ds-motion-place) calc(var(--ds-delay-answer) + var(--_order) * var(--ds-delay-letter));
 }
 
 /* Kesik çerçeve boş yuvanındır: harfi olan taşın kendi kenarı görünür. */

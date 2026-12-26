@@ -6,7 +6,7 @@ import { overrideColors, type Tokens } from '@ds/tokens/native';
 import { Divider } from '../Divider/Divider.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { TokensContext, useTokens } from '../AppProvider/context.ts';
-import { restOfRow, RowContext, useRowItem } from '../internal/container.tsx';
+import { restOfRow, RowContext, useWideItem } from '../internal/container.tsx';
 import { InkContext, InTextContext } from '../internal/ink.ts';
 import { ListContext } from '../internal/list.ts';
 import { Mark } from '../internal/Mark.tsx';
@@ -28,11 +28,11 @@ const disabledTokens = fromTokens((t: Tokens) => {
 
 export function List({ children, label, divided, testID, style, ref }: ListProps) {
   const t = useTokens();
-  const rowItem = useRowItem();
+  const wideItem = useWideItem();
   const gap = t.listItem.rowGap;
   return (
     <ListContext value={true}>
-      <View ref={ref} testID={testID} role="list" aria-label={label} style={[{ gap: divided ? (gap - t.lineWidth.divider) / 2 : gap }, rowItem, style]}>
+      <View ref={ref} testID={testID} role="list" aria-label={label} style={[{ gap: divided ? (gap - t.lineWidth.divider) / 2 : gap }, wideItem, style]}>
         {divided
           ? Children.toArray(children).map((row, index) => (
               // Süs çizgisi iki satırın tam ortasındadır, satırların yerini değiştirmez.
@@ -49,7 +49,7 @@ export function List({ children, label, divided, testID, style, ref }: ListProps
 
 export function ListItem({ title, description, icon, leading, trailing, onPress, selected, disabled, size, accessibilityLabel, testID, style, ref }: ListItemProps) {
   const t = useTokens();
-  const rowItem = useRowItem();
+  const wideItem = useWideItem();
   const listed = use(ListContext);
   const key = size ?? 'default';
   const token = t.listItem;
@@ -111,7 +111,7 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
   );
 
   return (
-    <View role={listed ? 'listitem' : undefined} style={[rowItem, style]}>
+    <View role={listed ? 'listitem' : undefined} style={[wideItem, style]}>
       {onPress ? (
         <PressBox
           ref={ref}

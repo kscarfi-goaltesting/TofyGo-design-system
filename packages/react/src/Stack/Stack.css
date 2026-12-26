@@ -5,11 +5,15 @@
   padding: var(--_padding);
   --_gap: var(--ds-space-sm);
   --_padding: 0px;
+  --_wide: 0 1 auto;
+  --_across: stretch;
 }
 
 .ds-stack:where([data-direction='horizontal']) {
   flex-direction: row;
   align-items: center;
+  --_wide: 1 99999 var(--ds-stack-basis);
+  --_across: auto;
 }
 
 .ds-stack:where([data-wrap]) {
@@ -23,8 +27,31 @@
 
 /* Parçalar kaptan geniş olmaz. Kart gibi kendi genişliği olan bir parça da dar kapta daralır. */
 :where(.ds-stack > *) {
+  flex-shrink: 99999;
   min-inline-size: 0;
   max-inline-size: 100%;
+}
+
+/*
+ * Yan yana yer dar gelince en son buton daralır: önce yazı alt satıra iner, butonun yazısı tek satırda kalır.
+ * Oran büyüktür: butona düşen pay pikselin kırıntısı olsa bile tek satırlık yazı bölünürdü.
+ */
+:where(.ds-stack) > :where(.ds-badge, .ds-button, .ds-button-group, .ds-chip, .ds-copy-button, .ds-hint-button:not(:has(.ds-hint-button__hint)), .ds-icon-button, .ds-link) {
+  flex-shrink: 1;
+}
+
+/* Yazı en uzun kelimesinden dar olmaz: kelime ortadan bölünmesin diye yanındaki daralır. */
+:where(.ds-stack) > :where(.ds-heading, .ds-text) {
+  min-inline-size: min-content;
+}
+
+/*
+ * Boyu içindekinden gelmeyen parça: yazılan kutu, liste, tablo, çubuk. Yan yana dizide kalan yeri alır; tabanı bellidir,
+ * sarmalı dizide sığmayınca alta iner. Alt alta dizide, `align` verilse de kabın enindedir.
+ */
+:where(.ds-stack > .ds-wide) {
+  flex: var(--_wide);
+  align-self: var(--_across);
 }
 
 .ds-stack:where([data-gap='none']) { --_gap: 0px; }
@@ -52,17 +79,33 @@
 .ds-stack:where([data-justify='between']) { justify-content: space-between; }
 
 @container (min-width: token(breakpoint.sm)) {
-  .ds-stack:where([data-from='sm']) { flex-direction: row; }
+  .ds-stack:where([data-from='sm']) {
+    flex-direction: row;
+    --_wide: 1 99999 var(--ds-stack-basis);
+    --_across: auto;
+  }
 }
 
 @container (min-width: token(breakpoint.md)) {
-  .ds-stack:where([data-from='md']) { flex-direction: row; }
+  .ds-stack:where([data-from='md']) {
+    flex-direction: row;
+    --_wide: 1 99999 var(--ds-stack-basis);
+    --_across: auto;
+  }
 }
 
 @container (min-width: token(breakpoint.lg)) {
-  .ds-stack:where([data-from='lg']) { flex-direction: row; }
+  .ds-stack:where([data-from='lg']) {
+    flex-direction: row;
+    --_wide: 1 99999 var(--ds-stack-basis);
+    --_across: auto;
+  }
 }
 
 @container (min-width: token(breakpoint.xl)) {
-  .ds-stack:where([data-from='xl']) { flex-direction: row; }
+  .ds-stack:where([data-from='xl']) {
+    flex-direction: row;
+    --_wide: 1 99999 var(--ds-stack-basis);
+    --_across: auto;
+  }
 }

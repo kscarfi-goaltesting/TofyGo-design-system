@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { PasswordFieldTexts, useMessages, type PasswordFieldProps as CorePasswordFieldProps } from '@ds/core';
 import { CheckCircleIcon, EyeIcon, EyeOffIcon } from '@ds/icons';
+import { cx } from '../internal/cx.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { Mark } from '../internal/Mark.tsx';
@@ -17,7 +18,7 @@ export function PasswordField({ defaultValue = '', purpose = 'current', rules, s
   const [shown, setShown] = useState<boolean>();
   const { ids, aria } = useField(field, { extra: rules !== undefined });
   return (
-    <div className={className}>
+    <div className={cx('ds-wide', className)}>
       <FieldShell
         {...field}
         ids={ids}

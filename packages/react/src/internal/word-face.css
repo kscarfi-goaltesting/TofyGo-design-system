@@ -96,6 +96,11 @@
   --_text: var(--ds-word-face-badge-text-selected);
 }
 
+/* Gecikmeyi işareti çizen bileşen verir. */
+:where(.ds-face-badge) {
+  --_delay: 0ms;
+}
+
 /* Harf taşında ortası tam kenar çizgisinin üstündedir: yükselen harflerin tepesine değmez. */
 .ds-face-badge:where([data-size='sm']) {
   --_center: calc(var(--ds-line-width-control) * -1);
@@ -131,8 +136,8 @@
   color: var(--_text);
   white-space: nowrap;
   animation:
-    ds-stamp-in var(--ds-motion-check) var(--_delay, 0ms) backwards,
-    ds-fade var(--ds-motion-fade) var(--_delay, 0ms) backwards;
+    ds-stamp-in var(--ds-motion-check) var(--_delay) backwards,
+    ds-fade var(--ds-motion-fade) var(--_delay) backwards;
 }
 
 .ds-face-badge__icon {
@@ -169,7 +174,7 @@
 
 /* "Henüz değil" oku bir tur döner. */
 .ds-face-badge:where([data-status='not-yet']) .ds-face-badge__icon {
-  animation: ds-turn var(--ds-motion-icon) var(--_delay, 0ms) backwards;
+  animation: ds-turn var(--ds-motion-icon) var(--_delay) backwards;
 }
 
 /* Dev iz: yazısız kart yüzünde köşeden taşar. */

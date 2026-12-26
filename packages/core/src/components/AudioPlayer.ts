@@ -1,3 +1,4 @@
+import type { HeadingLevel } from './Heading.ts';
 import type { AudioSource, CommonProps } from './shared.ts';
 
 export const audioPlayerSizes = ['md', 'lg'] as const;
@@ -7,6 +8,8 @@ export type AudioPlayerSize = (typeof audioPlayerSizes)[number];
 export interface AudioPlayerProps extends CommonProps {
   /** Hikâyenin ya da şarkının adı: "The little seal". Çaların başlığı olur. */
   title: string;
+  /** Yalnızca web'de etkilidir: başlığın sayfadaki sırası. Telefonda başlığın düzeyi yoktur. */
+  level?: HeadingLevel | undefined;
   /** Ses dosyasının yeri. */
   source: AudioSource;
   /** Sesin yazılı hâli. Ekranda açılıp okunur; duymayan çocuk için zorunludur. */

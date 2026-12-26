@@ -112,7 +112,8 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
                       moment={null}
                       pressedFill={t.chip.fill.plainPressed}
                       radius={height / 2}
-                      touch={{ width: height, height }}
+                      // Etiketin dışına taşmaz: dolu satırın sonuna yazmak için dokunan parmak son kelimeyi silmez.
+                      touch={{ width: height, height, backward: true }}
                       aria-label={messages.remove(tag)}
                       style={[styles.remove, { width: height, height, marginVertical: -token.tagPaddingBlock }]}
                     >

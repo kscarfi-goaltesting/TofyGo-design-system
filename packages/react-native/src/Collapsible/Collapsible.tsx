@@ -19,22 +19,24 @@ export function Collapsible({ label, openLabel = label, children, open, defaultO
   const { type, lines } = useWholeWords(words, token.type, letterWidth);
   return (
     <View ref={ref} testID={testID} style={[rowItem, style]}>
-      {/* Yazı kabın öbür içeriğiyle hizalıdır; basılı zemin iki yana taşar. */}
-      <PressBox
-        onPress={toggle}
-        aria-expanded={isOpen}
-        pressedFill={token.pressed}
-        radius={token.radius}
-        touch={{ height: token.height }}
-        style={[styles.trigger, { gap: token.gap, minHeight: token.height, marginHorizontal: -token.bleed, paddingHorizontal: token.bleed }]}
-      >
-        <InkContext value={token.text}>
-          <Text {...lines} style={[type, styles.label, { color: token.text }]}>
-            {words}
-          </Text>
-          <SectionArrow isOpen={isOpen} />
-        </InkContext>
-      </PressBox>
+      {/* Yazı kabın öbür içeriğiyle hizalıdır; basılı zemin iki yana taşar. Satır, taşan payı kabın eninden saymaz: yüzdeli tavan yazıyı o pay kadar sıkardı. */}
+      <View style={styles.row}>
+        <PressBox
+          onPress={toggle}
+          aria-expanded={isOpen}
+          pressedFill={token.pressed}
+          radius={token.radius}
+          touch={{ height: token.height }}
+          style={[styles.trigger, { gap: token.gap, minHeight: token.height, marginHorizontal: -token.bleed, paddingHorizontal: token.bleed }]}
+        >
+          <InkContext value={token.text}>
+            <Text {...lines} style={[type, styles.label, { color: token.text }]}>
+              {words}
+            </Text>
+            <SectionArrow isOpen={isOpen} />
+          </InkContext>
+        </PressBox>
+      </View>
       <SectionBody isOpen={isOpen} label={label} style={{ paddingTop: t.space.xs }}>
         {children}
       </SectionBody>
@@ -43,6 +45,7 @@ export function Collapsible({ label, openLabel = label, children, open, defaultO
 }
 
 const styles = StyleSheet.create({
-  trigger: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', maxWidth: '100%' },
+  row: { flexDirection: 'row' },
+  trigger: { flexDirection: 'row', alignItems: 'center', flexShrink: 1 },
   label: { flexShrink: 1 },
 });

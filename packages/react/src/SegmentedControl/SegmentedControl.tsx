@@ -52,7 +52,7 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
   const track = useRef<HTMLDivElement>(null);
   useFit(track, fullWidth ? wideSegmentForms : segmentForms);
   return (
-    <FieldShell ids={ids} group label={label} hideLabel={hideLabel} className={cx('ds-segmented-control', className)}>
+    <FieldShell ids={ids} group hug label={label} hideLabel={hideLabel} className={cx('ds-segmented-control', className)}>
       <div
         ref={useFormField(reset, [track, ref])}
         id={ids.control}

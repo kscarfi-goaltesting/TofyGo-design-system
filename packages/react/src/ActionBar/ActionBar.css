@@ -19,6 +19,11 @@
   background-color: var(--ds-action-bar-fill);
 }
 
+/* FeedbackBar'da karakterin başına bırakılan yer. */
+.ds-action-bar:where([data-space]) {
+  margin-block-start: var(--ds-space-md);
+}
+
 /* Büyük yazıda ekranın yarısını geçen çubuk yapışmaz, sayfanın sonunda durur. */
 .ds-action-bar:where([data-loose]) {
   position: static;

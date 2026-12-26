@@ -47,7 +47,7 @@ export function TimePicker({ value, defaultValue, onChange, min, max, step = 30,
   const { fontFamily, fontSize } = t.field.type[size];
   return (
     <>
-      <FieldShell {...field} style={style}>
+      <FieldShell {...field} hug style={style}>
         <View ref={box} style={{ width: t.timePicker.maxWidth, maxWidth: '100%' }}>
           <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
             <TextInput

@@ -4,7 +4,7 @@ import { clampNumber, useLoadingDelay, type SkeletonProps as CoreSkeletonProps }
 import type { TypeStyle } from '@ds/tokens/native';
 import { useTokens } from '../AppProvider/context.ts';
 import { useLiveRegion } from '../internal/announce.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { useWideItem } from '../internal/container.tsx';
 import { LineBox } from '../internal/line-box.tsx';
 import { animate } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -19,7 +19,7 @@ const breath = fromTokens((t) => animate([{ '0%': { opacity: 1 }, '50%': { opaci
 export function Skeleton({ kind = 'text', shape, count: rows = kind === 'text' ? 3 : 1, label, testID, style, ref }: SkeletonProps) {
   const t = useTokens();
   const count = clampNumber(rows, { min: 1 });
-  const rowItem = useRowItem();
+  const wideItem = useWideItem();
   const waiting = useLoadingDelay(true) === 'waiting';
   const said = waiting ? undefined : label;
   const region = useLiveRegion(said);
@@ -40,7 +40,7 @@ export function Skeleton({ kind = 'text', shape, count: rows = kind === 'text' ?
       ref={ref as never}
       testID={testID}
       {...(said ? { ...region, accessible: true, role: 'status', 'aria-label': said, 'aria-busy': true } : { 'aria-hidden': true })}
-      style={[kind === 'row' && { gap: row.rowGap }, rowItem, !waiting && breath(t), style]}
+      style={[kind === 'row' && { gap: row.rowGap }, wideItem, !waiting && breath(t), style]}
     >
       {kind === 'text' && Array.from({ length: count }, (_, index) => line(t.type.body, count > 1 && index === count - 1 ? '60%' : '100%', index))}
       {kind === 'heading' && line(t.type.card.narrow, '60%', 'heading', t.skeleton.heading)}

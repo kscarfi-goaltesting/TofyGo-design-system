@@ -23,6 +23,8 @@ export const timing = {
   place: 240,
   /** Anahtarın topuzu karşı uca kayar. `motion.toggle` */
   toggle: 240,
+  /** Hafıza taşının dönmesi. Çift, ikinci taş yüzünü gösterince bulunmuş sayılır. `motion.flip-small` */
+  memoryTurn: 280,
   /** Azaltılmış harekette son durumun belirmesi. `motion.reduced` */
   reduced: 150,
   /** "Henüz değil" okunun bir turu. `budget.icon` */

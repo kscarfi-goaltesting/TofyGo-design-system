@@ -26,7 +26,7 @@ export interface AudioPlayerProps extends CoreAudioPlayerProps, NativeProps {}
 const JUMP = 10;
 const enter = fromTokens((t: Tokens) => rise(t.offset.enter));
 
-export function AudioPlayer({ title, source, transcript, speeds = audioRates, onEnd, size = 'md', testID, style, ref }: AudioPlayerProps) {
+export function AudioPlayer({ title, level = 3, source, transcript, speeds = audioRates, onEnd, size = 'md', testID, style, ref }: AudioPlayerProps) {
   const messages = useMessages(AudioPlayerTexts);
   // Kart koyu temada da ışıklıdır; burada çizilen yazı da kartın rengini alır.
   const t = useLitTokens(true);
@@ -45,7 +45,7 @@ export function AudioPlayer({ title, source, transcript, speeds = audioRates, on
       <RowContext value={false}>
         <Surface tone="record" emblem="top-right" rounded padding={size}>
           <View style={{ gap: token.gap }}>
-            <Heading level={3} size={size === 'lg' ? 'title' : 'card'}>
+            <Heading level={level} size={size === 'lg' ? 'title' : 'card'}>
               {title}
             </Heading>
             <Scrubber label={messages.position} position={position} duration={duration} describe={messages.time} onSeek={player.seek} />

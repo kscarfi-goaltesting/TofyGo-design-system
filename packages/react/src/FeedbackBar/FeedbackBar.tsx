@@ -69,6 +69,8 @@ const Panel = memo(
     const reduced = useReducedMotion();
     const panel = useRef<HTMLDivElement>(null);
     const action = useRef<HTMLButtonElement>(null);
+    /** Çubuk gelirken odağın durduğu yer. */
+    const came = useRef<Element | null>(null);
     const [settled, setSettled] = useState(false);
 
     const sound = useEffectEvent((now: Kind) => {
@@ -101,8 +103,10 @@ const Panel = memo(
     useEffect(() => {
       if (!kind) return;
       // Odak butona geçer, çocuk aramaz. Çubuk kapanınca geldiği şıkka döner.
+      // Etki ikinci kez koşarsa (StrictMode, değişen sonuç) odak çoktan butondadır: geldiği yer ilkinde yazılıdır.
       const focused = document.activeElement;
-      const from = focused === document.body && pressed.current?.isConnected ? pressed.current : focused;
+      if (!panel.current?.contains(focused)) came.current = focused === document.body && pressed.current?.isConnected ? pressed.current : focused;
+      const from = came.current;
       action.current?.focus({ preventScroll: true });
       const uncover = keepInView(from);
       return () => {

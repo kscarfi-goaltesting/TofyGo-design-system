@@ -12,7 +12,7 @@ export function Fieldset({ legend, description, children, disabled: off, name, f
   const { status, message, ...field } = useFormProps({ ...given, id, name });
   const { ids, aria } = useField({ label: legend, description, message, status, id: field.id });
   return (
-    <fieldset ref={ref} id={ids.control} className={cx('ds-fieldset', className)} aria-describedby={aria['aria-describedby']} disabled={disabled} name={name} form={form} data-testid={testID}>
+    <fieldset ref={ref} id={ids.control} className={cx('ds-fieldset', 'ds-wide', className)} aria-describedby={aria['aria-describedby']} disabled={disabled} name={name} form={form} data-testid={testID}>
       <legend className="ds-fieldset__legend">{legend}</legend>
       {description && (
         <span id={ids.description} className="ds-fieldset__description">

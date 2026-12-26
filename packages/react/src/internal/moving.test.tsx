@@ -246,6 +246,14 @@ describe('leaving, dissolving ve arriving', () => {
     expect(container.textContent).toBe('headnew');
   });
 
+  it('kabı dolduran öğe giderken sayfayı yana uzatmaz', async () => {
+    const { container, update } = await render(<List of={['cat', 'dog']} />);
+    const list = container.querySelector('ul')!;
+    await update(<List of={['cat']} />);
+    expect(container.querySelector('[inert]')).not.toBeNull();
+    expect(list.scrollWidth).toBe(list.clientWidth);
+  });
+
   it('sonradan gelen bileşene kalanlar kayarak yer açar', async () => {
     const page = (on: boolean) => (
       <Page>

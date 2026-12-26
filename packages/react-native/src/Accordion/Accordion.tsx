@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { letterWidth, useSections, type AccordionProps as CoreAccordionProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../AppProvider/context.ts';
-import { restOfRow, useRowItem } from '../internal/container.tsx';
+import { restOfRow, useWideItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -66,9 +66,9 @@ function Section({ item: { title, content, icon, disabled: off }, size, isOpen, 
 export function Accordion({ items, multiple, value, defaultValue, onChange, size = 'md', testID, style, ref }: AccordionProps) {
   const sections = useSections({ value, defaultValue, onChange, multiple });
   const t = useTokens();
-  const rowItem = useRowItem();
+  const wideItem = useWideItem();
   return (
-    <View ref={ref} testID={testID} style={[rowItem, style]}>
+    <View ref={ref} testID={testID} style={[wideItem, style]}>
       {items.map((item, index) => (
         <View key={item.id} style={index > 0 && { borderTopWidth: t.lineWidth.divider, borderTopColor: t.accordion.line }}>
           <Section item={item} size={size} isOpen={sections.isOpen(item.id)} onToggle={() => sections.toggle(item.id)} />

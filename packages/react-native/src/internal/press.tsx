@@ -1,5 +1,5 @@
 import { createContext, use, useRef, useState, type ReactNode, type Ref } from 'react';
-import { Platform, Pressable, StyleSheet, type AccessibilityProps, type Role, type HostInstance, type StyleProp, type ViewStyle } from 'react-native';
+import { I18nManager, Platform, Pressable, StyleSheet, type AccessibilityProps, type Role, type HostInstance, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useMoment, type MomentName } from '@ds/core';
 import { useTokens } from '../AppProvider/context.ts';
@@ -29,8 +29,11 @@ export interface PressBoxProps extends Omit<AccessibilityProps, 'role' | 'aria-d
   line?: number | undefined;
   /** Seçimin kenarı kutununkinden kalınsa aradaki fark: basılı ton o kadar içeride durur, kenar basınca da görünür. */
   within?: number | undefined;
-  /** Kutunun görünen boyu. 48 px'ten küçükse dokunma alanı dışarı taşar. Yalnızca yükseklik için `height` verilir. */
-  touch?: { width?: number | undefined; height?: number | undefined } | undefined;
+  /**
+   * Kutunun görünen boyu. 48 px'ten küçükse dokunma alanı dışarı taşar. Yalnızca yükseklik için `height` verilir.
+   * `backward`: yanda yalnızca başa doğru taşar. Kendi kutusunun sonunda duran buton, dışarıdaki dokunuşu üstüne almaz.
+   */
+  touch?: { width?: number | undefined; height?: number | undefined; backward?: boolean | undefined } | undefined;
   /** Basınca yerinde kalsın mı? Kartın içindeki satır inmez, yalnızca tonu değişir. */
   still?: boolean | undefined;
   role?: Role | undefined;
@@ -88,6 +91,7 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, mom
   // Bitişik grupta dokunma alanı komşuya taşmaz.
   const vertical = joint?.vertical ? 0 : touchSlop(t.size.touch, touch?.height);
   const horizontal = joint && !joint.vertical ? 0 : touchSlop(t.size.touch, touch?.width);
+  const [before, after] = touch?.backward ? [2 * horizontal, 0] : [horizontal, horizontal];
   const box = useRef<HostInstance>(null);
   const press = () => {
     if (inactive) return;
@@ -113,7 +117,7 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, mom
       focusable={focusable}
       // react-native-web `focusable` değerini Pressable'da okumaz.
       {...(Platform.OS === 'web' && !focusable && { tabIndex: -1 as const })}
-      hitSlop={{ top: vertical, bottom: vertical, left: horizontal, right: horizontal }}
+      hitSlop={{ top: vertical, bottom: vertical, left: I18nManager.isRTL ? after : before, right: I18nManager.isRTL ? before : after }}
       onPress={press}
       onLongPress={hold && (() => !inactive && hold())}
       onPressIn={() => setPressed(true)}

@@ -12,6 +12,7 @@
   padding: 0;
   border: 0;
   contain: layout;
+  --_frame: var(--ds-choice-border-not-yet);
 }
 
 /* İki basılı tonun arasında da dokunma boşluğu kalır. */
@@ -138,7 +139,7 @@
   position: absolute;
   inset-block: 0;
   inset-inline: calc(-1 * var(--ds-choice-bleed));
-  border: var(--ds-line-width-control) solid var(--_frame, var(--ds-choice-border-not-yet));
+  border: var(--ds-line-width-control) solid var(--_frame);
   border-radius: var(--ds-choice-radius);
   content: '';
   pointer-events: none;
@@ -194,6 +195,15 @@
 
 .ds-choice:where([data-readonly], :has(.ds-choice__input:disabled))::before {
   display: none;
+}
+
+/* Kutunun rengini satırı verir. Satır onu dışarıdan almaz. */
+:where(.ds-choice, .ds-option) {
+  --_box-border: initial;
+  --_box-fill: initial;
+  --_box-mark: initial;
+  --_box-selected: initial;
+  --_box-selected-border: initial;
 }
 
 /* Kutunun kendisi. Satırın dışında, örneğin bir tablo hücresinde de tek başına durur. */

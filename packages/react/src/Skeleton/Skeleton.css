@@ -25,10 +25,11 @@
   font: var(--_type);
   --_type: var(--ds-type-body);
   --_line: var(--ds-skeleton-line);
+  --_width: 100%;
 }
 
 .ds-skeleton__line::before {
-  inline-size: var(--_width, 100%);
+  inline-size: var(--_width);
   block-size: var(--_line);
   border-radius: var(--ds-radius-bar);
   background-color: var(--ds-skeleton-fill);

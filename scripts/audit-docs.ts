@@ -319,6 +319,8 @@ const drawings = (page: Page) =>
       const loose = copy && [...partsOf(copy)][0];
       if (loose) say('Tek bakışta', `ölçülen kopyadan görünen parça: ${nameOf(loose)}`);
       say('Tek bakışta', overlap(glance, linesOf(glance)));
+      const shapes = [...glance.querySelectorAll('.doc-glance__sizes > thead th:not(:first-child, .doc-glance__measure)')];
+      if (shapes.length > 1 && shapes.some((name) => shownIn(glance, name, name.getBoundingClientRect()).hidden)) say('Tek bakışta', `yan yana duran biçimlerin adı görünmüyor: ${shapes.map(({ textContent }) => textContent).join(', ')}`);
       const card = glance.getBoundingClientRect();
       const cells = [...glance.querySelectorAll('.doc-glance__table > * > tr > *')].filter((cell) => seen(cell) && !shownIn(glance, cell, cell.getBoundingClientRect()).hidden).map((cell) => {
         const lines = linesOf(cell);

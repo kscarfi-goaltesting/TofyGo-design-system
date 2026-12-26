@@ -6,6 +6,7 @@ import { DropdownMenu } from '../DropdownMenu/DropdownMenu.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { Tooltip } from '../Tooltip/Tooltip.tsx';
+import { useWideItem } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { TriggerProvider } from '../internal/trigger.tsx';
 
@@ -19,6 +20,7 @@ export function Toolbar({ label, items, size = 'md', testID, style, ref }: Toolb
   const t = useTokens();
   const token = t.toolbar;
   const tool = t.button.height[size];
+  const wideItem = useWideItem();
   const [room, setRoom] = useState<number | null>(null);
   const shown = items.slice(0, room === null ? items.length : fitting(items, room, { tool, separator: token.separatorRoom, gap: token.gap[size] }));
   const hidden = items.slice(shown.length).filter((item, index) => index > 0 || item.type !== 'separator');
@@ -30,7 +32,7 @@ export function Toolbar({ label, items, size = 'md', testID, style, ref }: Toolb
       aria-label={label}
       onLayout={({ nativeEvent }) => setRoom(nativeEvent.layout.width)}
       // Yeri baştan ayrılır ama ölçülene kadar görünmez: sığmayan buton bir an görünüp kaybolmaz.
-      style={[styles.row, { gap: token.gap[size], minHeight: tool }, room === null && [styles.measuring, { opacity: t.opacity.hidden }], style]}
+      style={[styles.row, { gap: token.gap[size], minHeight: tool }, room === null && [styles.measuring, { opacity: t.opacity.hidden }], wideItem, style]}
     >
       {shown.map((item) =>
         item.type === 'separator' ? (
@@ -51,8 +53,7 @@ export function Toolbar({ label, items, size = 'md', testID, style, ref }: Toolb
 }
 
 const styles = StyleSheet.create({
-  // Sıra kabının bütün genişliğini alır: kaç butonun sığdığı bu genişlikten bulunur.
-  row: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', flexGrow: 1, flexShrink: 1, minWidth: 0 },
+  row: { flexDirection: 'row', alignItems: 'center' },
   // Ölçülmeden önce sığmayan butonlar ekranı genişletmez. Sonra kesmez: odak halkası sıranın dışına taşar.
   measuring: { overflow: 'hidden' },
   separator: { alignItems: 'center', justifyContent: 'center' },

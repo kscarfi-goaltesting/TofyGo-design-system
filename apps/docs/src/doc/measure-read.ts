@@ -243,7 +243,8 @@ function collect(root: HTMLElement, read: ReadonlySet<string>, table: TokenTable
 
     const words = [...element.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim());
     const field = element.matches('input:not([type=range], [type=checkbox], [type=radio], [type=hidden]), textarea');
-    if (words.length || field) {
+    // Saydam yazı (resmin altındaki baş harf) ölçülmez, işareti resmi gösterirdi. Saydam alanın yazısı ise hanelerinde görünür.
+    if (field || (words.length && element.checkVisibility({ opacityProperty: true }))) {
       // Sığmayan kelimeyi küçülten iç kutu (`1em`) yazının adını değiştirmez: tipografi token'ı yazan ilk ata aranır. O ata başka bir bileşense yazı da onundur.
       let token: TokenMeta | undefined;
       for (let holder: Element | null = element; holder && !token; holder = holder === root ? null : holder.parentElement) token = written(holder, 'font-size').find(({ type }) => type === 'typography');

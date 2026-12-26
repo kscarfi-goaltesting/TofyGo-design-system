@@ -23,6 +23,16 @@ const setUp = async (props: Partial<Parameters<typeof AudioPlayer>[0]> = {}) => 
 };
 
 describe('AudioPlayer', () => {
+  it('başlığın sayfadaki sırası verilir, boyu değişmez', async () => {
+    const { getByRole, update } = await render(<AudioPlayer title="The little seal" source="a.mp3" transcript="Deniz has a boat." />);
+    const size = () => getComputedStyle(getByRole('heading').element()).fontSize;
+    await expect.element(getByRole('heading', { level: 3 })).toBeInTheDocument();
+    const before = size();
+    await update(<AudioPlayer title="The little seal" source="a.mp3" transcript="Deniz has a boat." level={2} />);
+    await expect.element(getByRole('heading', { level: 2 })).toBeInTheDocument();
+    expect(size()).toBe(before);
+  });
+
   it('kendiliğinden başlamaz; oynatır, durdurur, bitince baştan çalar', async () => {
     const onEnd = vi.fn();
     const { audio, getByRole } = await setUp({ onEnd });

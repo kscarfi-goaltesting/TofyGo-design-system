@@ -26,7 +26,8 @@
 .ds-flash-card__card {
   display: flex;
   inline-size: 100%;
-  min-block-size: var(--ds-flash-card-height);
+  /* token-dışı: ekranın kendi boyu. Alçak ekranda kart ve çizimi küçülür, alttaki buton da görünür */
+  min-block-size: min(var(--ds-flash-card-height), var(--ds-flash-card-tallest-card) * 100dvh);
   margin: 0;
   padding: 0;
   border: 0;
@@ -53,6 +54,10 @@
   border-radius: var(--_radius);
   background-color: var(--ds-flash-card-front-fill);
   --_empty: var(--ds-flash-card-front-emblem);
+}
+
+.ds-flash-card .ds-word-face {
+  --_art: min(var(--ds-word-face-art-lg), var(--ds-flash-card-tallest-picture) * 100dvh); /* token-dışı: ekranın kendi boyu */
 }
 
 /* Yazının üstünde ve altında kalan eşit boşluk. İz alttakinde durur: yazı izin yerine hiç giremez. */

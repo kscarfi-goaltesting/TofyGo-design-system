@@ -80,8 +80,8 @@ export function DateRangePicker({ value, defaultValue, onChange, min, max, isUna
   const closed = (day: DayString) => !isDayInRange(day, min, max) || isUnavailable?.(day) === true;
   const lastWord = messages.end.charAt(0).toLocaleLowerCase(tag) + messages.end.slice(1);
   return (
-    <FieldShell {...field} style={style}>
-      <View style={{ width: '100%', maxWidth: t.dateRangePicker.maxWidth }}>
+    <FieldShell {...field} hug style={style}>
+      <View style={{ width: t.dateRangePicker.maxWidth, maxWidth: '100%' }}>
         <OptionField
           {...field}
           ref={useMergedRef(control, ref)}

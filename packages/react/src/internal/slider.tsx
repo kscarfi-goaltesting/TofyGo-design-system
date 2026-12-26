@@ -106,7 +106,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset
   };
 
   return (
-    <div ref={useFormField(onReset, [ref])} id={id} role={names && 'group'} aria-labelledby={names && `${root}label`} className={cx('ds-slider', className)} data-size={size} data-disabled={disabled || undefined} data-testid={testID}>
+    <div ref={useFormField(onReset, [ref])} id={id} role={names && 'group'} aria-labelledby={names && `${root}label`} className={cx('ds-slider', 'ds-wide', className)} data-size={size} data-disabled={disabled || undefined} data-testid={testID}>
       <div className="ds-slider__head">
         {names ? (
           <span id={`${root}label`} className="ds-slider__label">

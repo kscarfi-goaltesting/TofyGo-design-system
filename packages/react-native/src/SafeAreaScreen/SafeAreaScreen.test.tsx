@@ -206,8 +206,8 @@ describe('SafeAreaScreen', () => {
     }
   });
 
-  it('kayan ekranda alttaki çubuktan taşan karakter son öğeyi örtmez: içeriğin sonunda ona da yer vardır, başka çubuk o yeri istemez', async () => {
-    for (const [footer, room] of [[<FeedbackBar key="a" kind={null} onAction={() => {}} keepSpace />, 24], [<ActionBar key="b"><Text>Check</Text></ActionBar>, 0]] as const) {
+  it('kayan ekranda alttaki çubuktan taşan karakter son öğeyi örtmez: içeriğin sonunda ona da yer vardır, başka çubuk o yeri ancak `keepSpace` ile ister', async () => {
+    for (const [footer, room] of [[<FeedbackBar key="a" kind={null} onAction={() => {}} keepSpace />, 24], [<ActionBar key="b"><Text>Check</Text></ActionBar>, 0], [<ActionBar key="c" keepSpace><Text>Check</Text></ActionBar>, 24]] as const) {
       const screen = await render(
         <SafeAreaScreen scroll footer={footer}>
           <Text>Istanbul</Text>

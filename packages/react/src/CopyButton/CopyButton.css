@@ -8,14 +8,10 @@
   font: var(--ds-type-helper);
 }
 
-/* Yazısız butonun yanında kod yazar. Yer darsa önce cümle daralır, kod bölünmez. */
-.ds-copy-button:where([data-icon-only]) {
-  flex-shrink: 9999;
-}
-
-/* Cümle ikonun yanına gelir: kod da ikon da yerinde kalır. Yanına sığmazsa alta iner. */
+/* Cümle ikonun yanına gelir: kod da ikon da yerinde kalır. Yer darsa önce cümle daralır, yanına sığmazsa alta iner. */
 .ds-copy-button:where([data-icon-only][data-failed]) {
   flex-flow: row wrap;
+  flex-shrink: 999999999;
   gap: var(--ds-field-gap);
   align-items: center;
   min-inline-size: min(100%, var(--ds-copy-button-message));

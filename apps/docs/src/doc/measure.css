@@ -1,7 +1,8 @@
-/* Ölçü ve boşluk çizimi */
+/* Ölçü ve boşluk çizimi. Sayfa daralınca sütun, içindeki eski çizimin enini beklemez. */
 .doc-measure {
   display: grid;
   gap: var(--ds-space-md);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .doc-measure__bar {
@@ -12,9 +13,10 @@
   padding-block: var(--ds-space-sm) 0;
 }
 
+/* `clip` değil `hidden`: yapışkan çubuk sayfaya değil sahneye tutunur, sayfa kayınca işaretlerinden ayrılmaz. */
 .doc-measure__stage {
   position: relative;
-  overflow: clip;
+  overflow: hidden;
   padding-inline: var(--ds-space-md);
   border: var(--ds-line-width-divider) solid var(--ds-border-divider);
   border-radius: var(--ds-radius-card);

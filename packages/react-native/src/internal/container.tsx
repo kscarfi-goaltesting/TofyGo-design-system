@@ -2,6 +2,7 @@ import { createContext, use, useCallback, useMemo, useState, type ReactNode, typ
 import { useWindowDimensions, View, type HostInstance, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import { breakpointNames, type BreakpointName } from '@ds/core';
 import { useTokens } from '../AppProvider/context.ts';
+import { useTextScale } from './text-scale.ts';
 
 type Reached = readonly BreakpointName[];
 const ContainerContext = createContext<Reached | null>(null);
@@ -14,31 +15,34 @@ export const RowContext = createContext<boolean | 'cell' | 'fill' | 'aligned'>(f
 
 /**
  * Dizideki parça daralabilir ve yazısı alt satıra iner. Native'de bu kendiliğinden olmaz. Parçanın kendi genişlik sınırı
- * varsa bundan sonra yazılır.
+ * varsa bundan sonra yazılır. `last`: butondur, yan yana yer dar gelince en son o daralır ve yazısı tek satırda kalır.
  */
-export function useRowItem(): ViewStyle | undefined {
+export function useRowItem(last = false): ViewStyle | undefined {
   const row = use(RowContext);
-  return row === 'cell' ? cellItem : row === 'fill' ? fillItem : row === 'aligned' ? alignedItem : row ? rowItem : undefined;
+  return row === 'cell' ? cellItem : row === 'fill' ? fillItem : row === 'aligned' ? alignedItem : row ? (last ? lastItem : rowItem) : undefined;
 }
 
 /**
  * Genişliği yazısı kadar olan parça: web'deki `inline-size: fit-content`. Yoga bu değeri okur ama uygulamaz;
- * alt alta dizide parçayı iki kenara gerer. Hizayı kap vermiyorsa parça başta durur.
+ * alt alta dizide parçayı iki kenara gerer. Hizayı kap vermiyorsa parça başta durur. `last` için bkz. `useRowItem`.
  */
-export function useFitItem(): ViewStyle | undefined {
+export function useFitItem(last = true): ViewStyle | undefined {
   const row = use(RowContext);
-  return row === false ? startItem : row === 'fill' ? fillItem : row === 'aligned' ? undefined : rowItem;
+  return row === false ? startItem : row === 'fill' ? fillItem : row === 'aligned' ? undefined : last ? lastItem : rowItem;
 }
 const startItem: ViewStyle = { alignSelf: 'flex-start' };
 
 /**
- * Genişliği içindekinden gelmeyen parça: yazılan kutu, kaydırıcı. Web'de tarayıcı ona bir boy verir, burada verilmez.
- * Hizalı dizide kabı doldurur, yan yana dizide kalan yeri alır.
+ * Genişliği içindekinden gelmeyen parça: yazılan kutu, liste, tablo, çubuk. Hizalı dizide kabı doldurur, yan yana dizide
+ * kalan yeri alır. Tabanı bellidir, sarmalı dizide sığmayınca alta iner. Web'deki `.ds-wide`.
  */
 export function useWideItem(): ViewStyle | undefined {
   const row = use(RowContext);
   const item = useRowItem();
-  return row === 'aligned' ? wideItem : row === true ? restOfRow : item;
+  const { stack, type } = useTokens();
+  const basis = stack.basis * useTextScale(type.body.fontSize);
+  const rest = useMemo(() => ({ ...rowItem, flexGrow: 1, width: basis }), [basis]);
+  return row === 'aligned' ? wideItem : row === true ? rest : item;
 }
 const wideItem: ViewStyle = { alignSelf: 'stretch' };
 
@@ -75,7 +79,12 @@ export const restOfRow: ViewStyle = { flexGrow: 1, flexShrink: 1, minWidth: 0 };
  */
 export const equalPart: ViewStyle = { flexGrow: 1, flexShrink: 1, width: '0%' };
 
-const rowItem: ViewStyle = { flexShrink: 1, minWidth: 0 };
+/**
+ * Yer dar gelince önce yazı ve kap daralır, en son buton: web'deki `flex-shrink` oranı. Oran büyüktür: butona düşen pay
+ * pikselin kırıntısı olsa bile tek satırlık yazı bölünürdü.
+ */
+const rowItem: ViewStyle = { flexShrink: 99999, minWidth: 0 };
+const lastItem: ViewStyle = { flexShrink: 1, minWidth: 0 };
 // Yoga hizalı dizideki satırı ancak bu sınır varsa daraltır; olmasa uzun yazı kaptan taşar.
 const alignedItem: ViewStyle = { maxWidth: '100%' };
 const cellItem: ViewStyle = { flex: 1, minWidth: 0 };

@@ -5,6 +5,7 @@ import { ComboboxTexts, firstRows, searchItems, useControllableState, useLoading
 import { ChevronDownIcon, CloseCircleIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
+import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
@@ -50,7 +51,7 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
 
   return (
     <AriaCombobox
-      className={className ?? ''}
+      className={cx('ds-wide', className)}
       aria-labelledby={ids.label}
       name={name}
       isRequired={required}

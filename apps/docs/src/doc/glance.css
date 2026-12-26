@@ -207,12 +207,18 @@
   }
 }
 
-.doc-glance__sizes:not([data-flat]) > thead {
+/* Ölçüler örneğin altındayken sütun adları yalnızca ekran okuyucuya kalır. Yan yana duran iki biçimin adı görünür. */
+.doc-glance__sizes:not([data-flat], [data-paired]) > thead,
+.doc-glance__sizes[data-paired] > thead > tr > :is(:first-child, .doc-glance__measure) {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+.doc-glance__sizes[data-paired] > thead > tr > th {
+  grid-column: span calc(var(--_columns) / var(--_across));
 }
 
 .doc-glance__sizes:not([data-flat]) > tbody > tr {

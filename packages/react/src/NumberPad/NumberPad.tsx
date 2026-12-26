@@ -40,6 +40,7 @@ export function NumberPad({ label, defaultValue = '', onSubmit, size = 'md', cla
     <FieldShell
       label={label}
       ids={ids}
+      hug
       className={className}
       aside={
         <span className="ds-hidden" role="status">

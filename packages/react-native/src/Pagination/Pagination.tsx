@@ -5,7 +5,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounceChange } from '../internal/announce.ts';
-import { useContainer } from '../internal/container.tsx';
+import { useContainer, useWideItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -21,6 +21,7 @@ export function Pagination({ label, page, pageCount: given, onChange, size = 'md
   const t = useTokens();
   const token = t.pagination;
   const { reached, onLayout } = useContainer();
+  const wideItem = useWideItem();
   const pages = usePagination({ page, pageCount: given, onPageChange: onChange });
   const { pageCount } = pages;
   const said = messages.current(pages.page, pageCount);
@@ -36,7 +37,7 @@ export function Pagination({ label, page, pageCount: given, onChange, size = 'md
   };
   const box = { minWidth: side, height: side };
   return (
-    <View ref={ref} testID={testID} onLayout={onLayout} role="navigation" aria-label={messages.label(label)} style={[styles.row, { gap: token.gap[size] }, style]}>
+    <View ref={ref} testID={testID} onLayout={onLayout} role="navigation" aria-label={messages.label(label)} style={[styles.row, { gap: token.gap[size] }, wideItem, style]}>
       <IconButton icon={ChevronLeftIcon} label={messages.previous} size={size} shape={shape} disabled={disabled || !pages.canPrevious} onPress={go(pages.previous)} />
       {reached.includes('md') && <Slide slide={slide} fill={disabled ? t.fill.disabled : token.currentFill} radius={radius} />}
       {reached.includes('md') ? (

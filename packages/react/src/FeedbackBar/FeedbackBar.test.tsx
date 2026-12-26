@@ -4,6 +4,7 @@ import { useAnswerFlow, type FeedbackBarProps } from '@ds/core';
 import { characterMotions } from '@ds/motion';
 import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
+import { configure } from 'vitest-browser-react/pure';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { AnswerGroup } from '../AnswerGroup/AnswerGroup.tsx';
 import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
@@ -103,6 +104,30 @@ describe('FeedbackBar', () => {
     await expect.poll(() => container.querySelector('[data-phase="closing"]')?.textContent, { interval: 10 }).toContain('Not yet. Listen once more.');
     await expect.poll(() => container.querySelector('.ds-feedback-bar__panel')).toBeNull();
     await expect.element(getByRole('button', { name: 'answer' })).toHaveFocus();
+  });
+
+  it('işi biten mikrofonu örtünce onu çeker, geliştirme kipinin ikinci koşusu bunu geri almaz', async () => {
+    configure({ reactStrictMode: true });
+    try {
+      const speaking = (heard: boolean) => (
+        <SafeAreaScreen footer={<FeedbackBar kind={heard ? 'correct' : null} title="That’s “cat”!" onAction={noop} />}>
+          <div style={{ blockSize: '75vh' }} />
+          <div data-testid="mic" data-finished={heard || undefined}>
+            <button type="button">Say it</button>
+          </div>
+        </SafeAreaScreen>
+      );
+      const { getByRole, getByTestId, update } = await render(speaking(false));
+      await userEvent.click(getByRole('button', { name: 'Say it' }));
+      await update(speaking(true));
+      await expect.element(getByRole('button', { name: 'Next' })).toHaveFocus();
+      await expect.element(getByTestId('mic')).toHaveAttribute('data-covered');
+      await update(speaking(false));
+      await expect.element(getByTestId('mic')).not.toHaveAttribute('data-covered');
+      await expect.element(getByRole('button', { name: 'Say it' })).toHaveFocus();
+    } finally {
+      configure({ reactStrictMode: false });
+    }
   });
 
   it('aynı sonuç ikinci kez gelince sesi yeniden ister', async () => {

@@ -28,7 +28,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       {...props}
       type="button"
       role="radio"
-      className={cx('ds-answer-option', 'ds-press', className)}
+      className={cx('ds-answer-option', 'ds-wide', 'ds-press', className)}
       data-size={size}
       data-layout={layout}
       data-status={status}

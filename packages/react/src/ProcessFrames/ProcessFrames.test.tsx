@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { ProcessFrames, type ProcessFramesProps } from './ProcessFrames.tsx';
@@ -28,6 +28,16 @@ describe('ProcessFrames', () => {
     expect(container.querySelector('li')!.textContent).toContain('Step 1. ');
     expect(container.querySelector('button')).toBeNull();
     await expectNoAxeProblems(container);
+  });
+
+  it('yanlış sıra denetlenince tek nota ister; ekranla birlikte gelen sonuç sessizdir', async () => {
+    const { play, update } = await render(<ProcessFrames {...props('dabc', { checked: true })} />);
+    expect(play).not.toHaveBeenCalled();
+    await update(<ProcessFrames {...props('dabc', { checked: false })} />);
+    await userEvent.click(page.getByRole('button', { name: 'Move later: picture d' }));
+    play.mockClear();
+    await update(<ProcessFrames {...props('dabc', { checked: true })} />);
+    expect(play.mock.calls.map(([moment]) => moment)).toEqual(['not-yet']);
   });
 
   it('sıralamada numara görünmez, kare butonla taşınır ve yeni yeri duyurulur', async () => {

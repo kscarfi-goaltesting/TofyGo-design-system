@@ -20,6 +20,7 @@ const told: Readonly<Record<string, readonly MomentName[]>> = {
   CharacterStage: momentNames.filter((name) => name.startsWith('character-')),
   FeedbackBar: ['correct', 'not-yet'],
   PassportPage: ['passport-open'],
+  ProcessFrames: ['not-yet'],
   SpeakButton: ['your-turn', 'recorded'],
   SpellRow: ['correct', 'not-yet'],
   Toast: ['notice'],

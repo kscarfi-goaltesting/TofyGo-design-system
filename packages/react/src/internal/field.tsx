@@ -48,6 +48,8 @@ export interface FieldShellProps extends FieldText {
   group?: boolean | undefined;
   /** Mesajın sağında duran kısa yazı. Örnek: kalan karakter. */
   aside?: ReactNode;
+  /** Boyu içindekinden gelir: yan yana dizide kalan yeri almaz. Örnek: sayı, tarih, kod kutuları. */
+  hug?: boolean | undefined;
   className?: string | undefined;
   children: ReactNode;
   /** Kutunun dışında değişen satırları olan alan `moving` verir. */
@@ -90,9 +92,9 @@ export function FieldLabel({ optional, children, ref, ...label }: ComponentProps
 }
 
 /** Bütün alanların ortak iskeleti: etiket, açıklama, kutu, sonuç cümlesi. */
-export function FieldShell({ ids, group, label, hideLabel, description, message, status, optional, aside, className, children, ref }: FieldShellProps) {
+export function FieldShell({ ids, group, label, hideLabel, description, message, status, optional, aside, hug, className, children, ref }: FieldShellProps) {
   return (
-    <div ref={ref} className={cx('ds-field', className)}>
+    <div ref={ref} className={cx('ds-field', !hug && 'ds-wide', className)}>
       <FieldLabel id={ids.label} htmlFor={group ? undefined : ids.control} optional={optional} className={hideLabel ? 'ds-hidden' : 'ds-field__label'}>
         {label}
       </FieldLabel>

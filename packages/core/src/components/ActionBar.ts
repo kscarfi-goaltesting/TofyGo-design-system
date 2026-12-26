@@ -9,4 +9,6 @@ export interface ActionBarProps extends CommonProps {
   secondary?: ReactNode | undefined;
   /** İçerik kayarken altta kalır. */
   sticky?: boolean | undefined;
+  /** Yerini FeedbackBar alacaksa karakterin başına yer bırakır: çubuklar değişince ortadaki içerik zıplamaz. */
+  keepSpace?: boolean | undefined;
 }

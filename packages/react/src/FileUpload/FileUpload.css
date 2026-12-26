@@ -54,7 +54,7 @@
   opacity: 0;
   cursor: inherit;
   /* Halkayı alan çizer, odak girişindedir: sayfa kayınca kenar da halka da görünür. */
-  scroll-margin-block: calc(var(--_line) + var(--_ring)) var(--_pinned, calc(var(--_line) + var(--_ring)));
+  scroll-margin-block: calc(var(--_line) + var(--_ring)) var(--ds-pinned, calc(var(--_line) + var(--_ring)));
 }
 
 .ds-file-upload__zone:has(:focus-visible) {

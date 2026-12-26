@@ -23,9 +23,10 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
   const speechBubbleMessages = useMessages(SpeechBubbleTexts);
   const messages = useMessages(HintButtonTexts);
   const t = useTokens();
-  const rowItem = useRowItem();
   const { isOpen, toggle } = useDisclosure({ open, defaultOpen, onOpenChange });
   const { phase, isMounted } = usePresence(isOpen, timing.close);
+  // Yan yana dizide buton yazısını korur; açılınca yer isteyen balondur, o daralır.
+  const rowItem = useRowItem(!isMounted);
   const side = t.characterStage.size.md;
   const trim = hasCharacter && characterMotions.think.trim;
   const closing = phase === 'closing';

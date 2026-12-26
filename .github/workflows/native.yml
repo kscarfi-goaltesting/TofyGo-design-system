@@ -155,7 +155,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3]
+        # Mac makinelerinin hızı iki kat değişiyor: üçe bölünen tur yavaş makinede bir saate sığmadı.
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -163,7 +164,7 @@ jobs:
       - uses: ./.github/actions/hazirla
       - uses: ./.github/actions/iphone
       - name: Tur
-        run: node apps/mobile/tour/run.ts --platform ios --part ${{ matrix.part }}/3 --filter="$FILTER" --out tur
+        run: node apps/mobile/tour/run.ts --platform ios --part ${{ matrix.part }}/4 --filter="$FILTER" --out tur
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

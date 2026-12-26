@@ -1,0 +1,13 @@
+{
+  "$description": "Stack",
+  "stack": {
+    "$type": "dimension",
+    "basis": {
+      "$value": "{ref.size.200}",
+      "$description": "Yan yana dizide yazılan kutunun, listenin ve tablonun istediği en az genişlik. Kalan yer varsa büyür, sarmalı dizide sığmazsa alta iner",
+      "$extensions": {
+        "ds.with-text": true
+      }
+    }
+  }
+}

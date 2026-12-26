@@ -18,6 +18,8 @@
   --_line: 0px;
   --_pressed: var(--ds-word-face-fill-pressed);
   --_state-line: var(--ds-line-width-selected);
+  --_state-fill: initial;
+  --_state-border: initial;
   --_ring: var(--ds-border-focus);
 }
 

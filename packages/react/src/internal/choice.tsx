@@ -129,7 +129,7 @@ export function ChoiceGroup({ type, options, isPicked, onPick, onReset, children
   // Radyo grubu sonucu bir kez, grubun kendisiyle söyler. Kutuların grubu bunu taşıyamaz, her kutu kendisi söyler.
   const invalid = { 'aria-invalid': aria['aria-invalid'] };
   return (
-    <FieldShell {...field} ids={ids} group className={className}>
+    <FieldShell {...field} ids={ids} group hug className={className}>
       <fieldset
         ref={useFormField(onReset, [row, ref])}
         form={form}

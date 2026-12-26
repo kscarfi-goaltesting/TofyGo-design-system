@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25 ve 26 Aralık)
 
+**Kırk birinci ses çalmadı.** Android emülatöründe markanın 54 ses dosyasını art arda açtım; 41. ve 42. açılmadı. Android bir uygulamaya 40 ses kanalı verir. Bıraktığımızı sandığımız oynatıcılar yalnızca listeden siliniyordu, kanalları açık kalıyordu. Testlerimiz bunu göremedi, çünkü sahte telefon `remove()` çağrısını bırakma sayıyordu. Kural: sahte cihazın her davranışı kitaplığın kaynağından okunur, adından tahmin edilmez.
+
 **Görüntü ile ses iki ayrı saatle yürüyordu.** Tofy yürürken ayağı yere sesten önce basıyordu, bazen 50 ms. Ses, çizim yerine konunca kurulan bir zamanlayıcıdan sayılıyordu. Çizimin kendi saati ise kurulurken de işliyordu. Ses şimdi vuruşun çizildiği karede başlıyor. Kural: iki şey aynı anda olacaksa ikisi de aynı saatten okunur.
 
 **Sahte saat gerçeğe dönünce çizim durdu.** Zaman çizgisi testlerinde ilk hareketten sonraki dokuz hareket hiç yürümedi. Ürün doğruydu. Test sahte saati, çizimin beklediği kare gelmeden kapatıyordu. Kural: test, kurduğu saati bırakmadan önce o saatle çalışan her şeyi durdurur.

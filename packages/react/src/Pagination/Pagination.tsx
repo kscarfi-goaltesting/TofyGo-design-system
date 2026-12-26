@@ -19,7 +19,7 @@ export function Pagination({ label, page, pageCount: given, onChange, size = 'md
   // Tek sayfada gidilecek yer yoktur.
   if (pageCount <= 1) return null;
   return (
-    <nav ref={ref} id={id} aria-label={messages.label(label)} className={cx('ds-pagination', pill, className)} data-size={size} data-testid={testID}>
+    <nav ref={ref} id={id} aria-label={messages.label(label)} className={cx('ds-pagination', 'ds-wide', pill, className)} data-size={size} data-testid={testID}>
       <div className="ds-pagination__row">
         <Slide at={`${pages.page}`} />
         <IconButton icon={ChevronLeftIcon} label={messages.previous} size={size} shape={shape} disabled={disabled || !pages.canPrevious} onPress={pages.previous} />

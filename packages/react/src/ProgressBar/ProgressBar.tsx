@@ -28,7 +28,7 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
   const done = max > 0 && number === max;
   warnOnce(audience === 'child' && !!valueLabel?.includes('%') && 'progress-bar:percent', `Çocuk ekranında yüzde yazılmaz: "${valueLabel}". "6 / 10" gibi sayılabilen bir şey yaz.`);
   return (
-    <div ref={ref} id={id} className={cx('ds-progress-bar', className)} data-size={size} data-beside={hideLabel || undefined} data-status={status} data-testid={testID}>
+    <div ref={ref} id={id} className={cx('ds-progress-bar', 'ds-wide', className)} data-size={size} data-beside={hideLabel || undefined} data-status={status} data-testid={testID}>
       <span id={labelId} className={hideLabel ? 'ds-hidden' : 'ds-progress-bar__label'}>
         {label}
       </span>

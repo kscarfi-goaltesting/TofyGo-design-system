@@ -31,6 +31,16 @@ describe('ProcessFrames', () => {
     expect(queryByRole('button')).toBeNull();
   });
 
+  it('yanlış sıra denetlenince tek nota ister; ekranla birlikte gelen sonuç sessizdir', async () => {
+    const { getByRole, play, update } = await render(<ProcessFrames {...props('dabc', { checked: true })} />);
+    expect(play).not.toHaveBeenCalled();
+    await update(<ProcessFrames {...props('dabc', { checked: false })} />);
+    await userEvent.press(getByRole('button', { name: 'Move later: picture d' }));
+    play.mockClear();
+    await update(<ProcessFrames {...props('dabc', { checked: true })} />);
+    expect(play.mock.calls.map(([moment]) => moment)).toEqual(['not-yet']);
+  });
+
   it('sıralamada numara görünmez, kare butonla taşınır ve yeni yeri duyurulur', async () => {
     const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => {});
     const onOrder = jest.fn();

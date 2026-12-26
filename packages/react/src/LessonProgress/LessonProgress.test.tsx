@@ -111,7 +111,8 @@ describe('LessonProgress', () => {
     const tracks = roots.map((root) => root.querySelector('.ds-lesson-progress__track')!);
     const [beside, squeezed, centered, ...cells] = tracks.map((track) => Math.round(box(track).width));
     expect(beside).toBeGreaterThan(180);
-    expect(squeezed).toBe(48);
+    // Yer darsa yazı da çubuk da daralır; biri öbürünü yok etmez.
+    expect(squeezed).toBeGreaterThan(100);
     expect(centered).toBeGreaterThan(260);
     for (const cell of cells) expect(cell).toBeGreaterThan(80);
     for (const root of roots) {

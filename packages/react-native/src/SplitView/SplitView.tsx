@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef } from 'react';
+import { use, useEffect, useEffectEvent, useRef } from 'react';
 import { BackHandler, Platform, StyleSheet, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SplitViewTexts, useFresh, useMessages, type SplitViewProps as CoreSplitViewProps } from '@ds/core';
@@ -10,6 +10,7 @@ import { moveFocus } from '../internal/announce.ts';
 import { ContainerProvider, RowContext, useContainer, useWideItem } from '../internal/container.tsx';
 import { animate, fade, travel } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { PressedPartContext, RevealContext } from '../internal/screen.ts';
 import { fromTokens } from '../internal/styles.ts';
 
 export interface SplitViewProps extends CoreSplitViewProps, NativeProps {}
@@ -31,11 +32,21 @@ export function SplitView({ list, detail, listLabel, detailLabel, showDetail, on
   const turned = !wide && fresh;
   const listBox = useRef<HostInstance>(null);
   const back = useRef<HostInstance>(null);
+  const reveal = use(RevealContext);
+  const pressedPart = use(PressedPartContext);
+  /** Listede basılan satır: ayrıntıdan dönünce liste oradan görünür. */
+  const place = useRef<HostInstance>(null);
 
   // Yalnızca dar kapta: öbür sütun kaybolduysa okuyucunun imleci de yerini kaybetmiştir.
   const before = useRef(showDetail);
   const changed = useEffectEvent(() => {
-    if (!wide) moveFocus(showDetail ? back.current : listBox.current);
+    if (wide) return;
+    // Kaydırılmış listeden açılan ayrıntı, listenin kaldığı yerden değil başından görünür.
+    if (showDetail) {
+      place.current = pressedPart?.current?.box ?? null;
+      reveal?.(back.current, 'start', t.space.md);
+    } else reveal?.(place.current, 'middle');
+    moveFocus(showDetail ? back.current : listBox.current);
   });
   useEffect(() => {
     if (before.current === showDetail) return;

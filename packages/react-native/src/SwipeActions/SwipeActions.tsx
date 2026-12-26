@@ -182,7 +182,8 @@ export function SwipeActions({ children, actions: all, menuLabel, testID, style,
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 0 },
+  // react-native-web `flex: 0`ı sıfır taban sayar ve satırı sıfır yüksekliğe indirir.
+  root: { flex: 0, flexBasis: 'auto' },
   clip: { overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center' },
   content: restOfRow,

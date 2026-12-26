@@ -17,7 +17,7 @@ export function EmptyState({ title, description, action, icon = EmblemIcon, char
   const still = !drawn || isCharacterPose(drawn);
   warnOnce(!!character && audience === 'adult' && 'empty-state:character', `Yetişkin ekranında karakter durmaz, yerine ikon çizildi: "${title}".`);
   return (
-    <section ref={ref} id={id} className={cx('ds-empty-state', className)} data-size={size} data-still={still || undefined} data-testid={testID} aria-labelledby={titleId}>
+    <section ref={ref} id={id} className={cx('ds-empty-state', 'ds-wide', className)} data-size={size} data-still={still || undefined} data-testid={testID} aria-labelledby={titleId}>
       <EmptyArt icon={icon} character={drawn} size={size} />
       <div className="ds-empty-state__text">
         <p id={titleId} className="ds-heading" data-size={size === 'lg' ? 'title' : 'card'}>

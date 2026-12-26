@@ -27,7 +27,7 @@ const missingVideo: CreateVideo = (_source, emit) => {
   return { view: null, play: () => emit({ type: 'error' }), pause: nothing, seek: nothing, setRate: nothing, setMuted: nothing, dispose: nothing };
 };
 
-export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md', testID, style, ref }: VideoPlayerProps) {
+export function VideoPlayer({ title, level = 3, source, captions, poster, onEnd, size = 'md', testID, style, ref }: VideoPlayerProps) {
   const messages = useMessages(VideoPlayerTexts);
   const { createVideo = missingVideo } = useApp();
   const t = useTokens();
@@ -163,7 +163,7 @@ export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md
                 {words}
               </Text>
             ) : (
-              <Heading level={3} align="center">
+              <Heading level={level} size="card" align="center">
                 {title}
               </Heading>
             )}

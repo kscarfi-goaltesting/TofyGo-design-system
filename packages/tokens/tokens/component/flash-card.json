@@ -5,6 +5,18 @@
       "$type": "dimension",
       "$value": "{ref.size.400}"
     },
+    "tallest": {
+      "$type": "number",
+      "$description": "Alçak ekranda kart ve çizimi küçülür, alttaki buton da görünür",
+      "card": {
+        "$value": 0.5,
+        "$description": "Kart, ekran boyunun en çok bu kadarı"
+      },
+      "picture": {
+        "$value": 0.25,
+        "$description": "Çizim, ekran boyunun en çok bu kadarı"
+      }
+    },
     "max-width": {
       "$type": "dimension",
       "$value": "{ref.size.400}"

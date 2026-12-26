@@ -56,8 +56,8 @@ export function NumberInput({ value, defaultValue, onChange, min: least, max: mo
     );
   };
   return (
-    <FieldShell {...field} message={note} style={style}>
-      <View style={{ maxWidth: t.numberInput.maxWidth * grown }}>
+    <FieldShell {...field} hug message={note} style={style}>
+      <View style={{ width: t.numberInput.maxWidth * grown, maxWidth: '100%' }}>
         <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
           {action('start')}
           <View style={[styles.value, { gap: t.numberInput.gap }]}>

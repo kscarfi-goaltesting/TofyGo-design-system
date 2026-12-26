@@ -1,5 +1,6 @@
 .ds-number-input {
-  max-inline-size: var(--ds-number-input-max-width);
+  inline-size: var(--ds-number-input-max-width);
+  max-inline-size: 100%;
 }
 
 /* Sayı ve birimi birlikte ortada durur. Sayı hiç kesilmez; yan yana sığmazlarsa birim alt satıra iner. */

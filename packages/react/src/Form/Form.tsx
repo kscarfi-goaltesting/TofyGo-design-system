@@ -39,7 +39,7 @@ export function Form({ label, children, actions, validate, onSubmit, errors, pha
         id={id}
         aria-label={label}
         noValidate
-        className={cx('ds-form', className)}
+        className={cx('ds-form', 'ds-wide', className)}
         data-testid={testID}
         onSubmit={(event) => {
           event.preventDefault();

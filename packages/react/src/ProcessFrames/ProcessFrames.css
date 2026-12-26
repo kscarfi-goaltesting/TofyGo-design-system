@@ -53,6 +53,7 @@
   background-color: var(--ds-process-frames-fill);
   color: var(--ds-text-default);
   --_radius: var(--ds-process-frames-radius);
+  --_line: 0px;
   --_state-line: var(--ds-line-width-selected);
   --_state-fill: var(--ds-word-face-fill-selected);
   --_state-border: var(--ds-word-face-border-selected);

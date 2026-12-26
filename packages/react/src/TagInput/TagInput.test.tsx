@@ -216,6 +216,20 @@ describe('TagInput', () => {
     for (const box of container.querySelectorAll('.ds-field__box')) expect(touchGap([...box.querySelectorAll('button')])).toBeGreaterThanOrEqual(8);
   });
 
+  it('dolu satırın sonuna dokununca son kelime silinmez, yazılan yer açılır', async () => {
+    const { container } = await render(
+      <div style={{ inlineSize: 260 }}>
+        <TagInput label="Subjects" defaultValue={['Animals', 'Weather']} />
+      </div>,
+    );
+    const last = [...container.querySelectorAll('.ds-tag-input__tag')].at(-1)!.getBoundingClientRect();
+    const past = document.elementFromPoint(last.right + 3, last.top + last.height / 2)!;
+    expect(past.closest('button')).toBeNull();
+    await userEvent.click(past);
+    await expect.element(field()).toHaveFocus();
+    expect(tags()).toEqual(['Animals', 'Weather']);
+  });
+
   it('salt okunurken de ref, id ve testID aynı öğededir', async () => {
     const ref = createRef<HTMLInputElement>();
     await render(tagInput({ readOnly: true, defaultValue: ['Art'], ref, id: 'subjects', testID: 'subjects-field' }));

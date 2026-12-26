@@ -124,7 +124,7 @@ export function FieldShell({ label, hideLabel, description, message, status = 'd
   useStatusRules(status, message);
   const turn = useFresh(message);
   const shown = useRef(false);
-  const rowItem = useRowItem();
+  const hugItem = useRowItem();
   const wideItem = useWideItem();
   const legendType = useDisplayType(t.fieldset.legend);
   useAnnounce(message, shown);
@@ -133,7 +133,7 @@ export function FieldShell({ label, hideLabel, description, message, status = 'd
   const said = { message: message ?? '', status, turn };
   return (
     <MovingGroup>
-      <View ref={shell} style={[{ gap: t.field.gap }, hug ? rowItem : wideItem, style]} role={group} aria-label={group ? label : undefined}>
+      <View ref={shell} style={[{ gap: t.field.gap }, hug ? hugItem : wideItem, style]} role={group} aria-label={group ? label : undefined}>
         {hideLabel ? (
           spoken && <VisuallyHidden>{label}</VisuallyHidden>
         ) : (

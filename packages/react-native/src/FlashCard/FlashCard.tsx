@@ -22,6 +22,7 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
   const t = useLitTokens(true);
   const token = t.flashCard;
   const upTo = useUpTo(token.maxWidth);
+  const { height: screen } = useWindowDimensions();
   const [open, setOpen] = useControllableState({ value: flipped, defaultValue: defaultFlipped, onChange: onFlip });
   const side = open ? 'back' : 'front';
   const { turning, from } = useTurn(side, t.motion.flip);
@@ -34,7 +35,8 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
 
   const face = {
     flexGrow: 1,
-    minHeight: token.height,
+    // Alçak ekranda kart ve çizimi küçülür: alttaki buton da görünür.
+    minHeight: Math.min(token.height, token.tallest.card * screen),
     padding: token.padding,
     // Dinle butonunun yeri iki yüzde de hazır bekler. Ses gelmeyince altına yazılan cümleye de yer açılır.
     paddingBottom: token.padding + (sound.has ? t.audioButton.size.md + token.gap : 0) + (sound.failed ? message : 0),
@@ -84,7 +86,7 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
             front={
               <View style={[styles.face, face, { backgroundColor: token.front.fill }]}>
                 {room}
-                <WordFace text={text} word={word} source={source} size="lg" speaking={sound.speaking} />
+                <WordFace text={text} word={word} source={source} size="lg" art={Math.min(t.wordFace.art.lg, token.tallest.picture * screen)} speaking={sound.speaking} />
                 {emblemRoom(token.front.emblem)}
                 {hint}
               </View>

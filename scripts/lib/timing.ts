@@ -16,6 +16,7 @@ const rows: readonly [name: string, tokens: string, text: string][] = [
   ['close', 'motion.close', 'Kapanan katmanın çıkışı.'],
   ['place', 'motion.place', 'Bir parçanın yerine oturması.'],
   ['toggle', 'motion.toggle', 'Anahtarın topuzu karşı uca kayar.'],
+  ['memoryTurn', 'motion.flip-small', 'Hafıza taşının dönmesi. Çift, ikinci taş yüzünü gösterince bulunmuş sayılır.'],
   ['reduced', 'motion.reduced', 'Azaltılmış harekette son durumun belirmesi.'],
   ['answerRetryTurn', 'budget.icon', '"Henüz değil" okunun bir turu.'],
   ['characterCorrect', 'budget.correct', 'Karakterin doğru cevap hareketi.'],

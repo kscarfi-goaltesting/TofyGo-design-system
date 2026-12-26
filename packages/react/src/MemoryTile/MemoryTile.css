@@ -19,7 +19,7 @@
   --_radius: var(--ds-memory-tile-radius-lg);
 }
 
-.ds-memory-tile:where([data-second]:not([data-cut])) {
+.ds-memory-tile:where([data-second]:not([data-cut])) :where(.ds-face-badge) {
   --_delay: var(--ds-delay-pair);
 }
 

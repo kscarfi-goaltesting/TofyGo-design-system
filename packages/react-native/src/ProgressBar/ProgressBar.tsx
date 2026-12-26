@@ -6,7 +6,7 @@ import { CheckCircleIcon } from '@ds/icons';
 import { useApp, useTokens } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { useAnnounce } from '../internal/announce.ts';
-import { useRowItem } from '../internal/container.tsx';
+import { useWideItem } from '../internal/container.tsx';
 import { StatusIcon } from '../internal/field.tsx';
 import { Mark } from '../internal/Mark.tsx';
 import { animate, transition, type Keyframes } from '../internal/motion.ts';
@@ -27,7 +27,7 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
   const { locale } = useLocale();
   const { audience } = useApp();
   const t = useTokens();
-  const rowItem = useRowItem();
+  const wideItem = useWideItem();
   const stopped = status === 'danger';
   useAdultOnly('danger', stopped);
   warnOnce(stopped && !message && 'progress-bar:message', `Duran işin nedeni yazmıyor: "${label}". Renk tek başına anlatmaz, \`message\` ile ne olduğunu ve ne yapılacağını yaz.`);
@@ -79,7 +79,7 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
       {...(number !== null && { 'aria-valuenow': number })}
       accessibilityHint={message}
       aria-valuetext={number === null ? messages.unknown : (valueLabel ?? messages.value(...written))}
-      style={[hideLabel && styles.row, gaps, rowItem, style]}
+      style={[hideLabel && styles.row, gaps, wideItem, style]}
     >
       {hideLabel ? (
         <>

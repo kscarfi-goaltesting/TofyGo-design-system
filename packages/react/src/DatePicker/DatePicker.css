@@ -1,6 +1,6 @@
 .ds-date-picker__box {
-  inline-size: 100%;
-  max-inline-size: var(--ds-date-picker-max-width);
+  inline-size: var(--ds-date-picker-max-width);
+  max-inline-size: 100%;
 }
 
 /* Panel, takvimin yedi sütunu ve iç boşluğu kadardır. Gün kutusunun kendi payı vardır, panelinki küçülür. */

@@ -40,6 +40,7 @@ export function NumberInput({ value, defaultValue, onChange, min: least, max: mo
     <FieldShell
       {...field}
       ids={ids}
+      hug
       message={note}
       className={className}
       aside={

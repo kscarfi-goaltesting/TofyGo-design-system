@@ -24,7 +24,7 @@ Oynatıcının kuralları: [0016](../decisions/0016-an-ve-oynatici.md).
 | dogru-2.m4a | `correct` | FeedbackBar, SpellRow | Doğru cevap | `correct` | çalar | çalar |
 | dogru-3.m4a | `correct` | FeedbackBar, SpellRow | Doğru cevap | `correct` | çalar | çalar |
 | dogru-4.m4a | `correct` | FeedbackBar, SpellRow | Doğru cevap | `correct` | çalar | çalar |
-| henuz-degil.m4a | `not-yet` | FeedbackBar, SpellRow | Henüz değil | `not-yet` | çalar | çalar |
+| henuz-degil.m4a | `not-yet` | FeedbackBar, ProcessFrames, SpellRow | Henüz değil | `not-yet` | çalar | çalar |
 | ipucu.m4a | `hint` | FeedbackBar, HiddenObject, HintButton | İpucu açıldı | yok | çalar | çalar |
 | mikrofon-acik.m4a | `your-turn` | SpeakButton | Sıra sende: bitince mikrofon açılır | `turn` | çalar | çalar |
 | mikrofon-kapali.m4a | `recorded` | SpeakButton | Kayıt bitti | `turn` | çalar | çalar |

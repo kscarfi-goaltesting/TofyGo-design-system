@@ -24,6 +24,7 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
     <FieldShell
       {...field}
       ids={ids}
+      hug
       className={className}
       aside={
         <span id={ids.extra} className="ds-hidden">

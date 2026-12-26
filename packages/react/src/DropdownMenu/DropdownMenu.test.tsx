@@ -2,7 +2,7 @@ import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { MenuEntry } from '@ds/core';
 import { ChevronDownIcon, EditIcon, SendIcon, TrashIcon } from '@ds/icons';
-import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { expectNoAxeProblems, render, touchGap } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { DropdownMenu, type DropdownMenuProps } from './DropdownMenu.tsx';
@@ -103,7 +103,10 @@ describe('DropdownMenu', () => {
     await render(menu(), { audience: 'adult' });
     await userEvent.click(page.getByRole('button', { name: 'Report' }));
     await expect.element(page.getByRole('heading', { name: 'Report actions' })).toBeVisible();
-    await userEvent.click(page.getByRole('button', { name: 'Close', exact: true }));
+    // Kapatma butonunun dokunma alanı ilk satıra binmez.
+    const close = page.getByRole('button', { name: 'Close', exact: true });
+    await expect.poll(() => touchGap([close.element(), page.getByRole('menuitem').first().element()])).toBeGreaterThanOrEqual(8);
+    await userEvent.click(close);
     await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
   });
 });

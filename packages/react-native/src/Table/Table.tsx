@@ -11,7 +11,7 @@ import { Skeleton } from '../Skeleton/Skeleton.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounce, useLiveRegion } from '../internal/announce.ts';
 import { ChoiceBox } from '../internal/choice.tsx';
-import { RowContext, useContainer } from '../internal/container.tsx';
+import { RowContext, useContainer, useWideItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { LineBox } from '../internal/line-box.tsx';
 import { MovingGroup, Passing, useLate, useMoves, useShuffle } from '../internal/moving.tsx';
@@ -31,6 +31,7 @@ export function Table<Row>({ caption, hideCaption, empty, size = 'md', testID, s
   const token = t.table;
   const spoken = useRef(false);
   const { reached, width, onLayout } = useContainer();
+  const wideItem = useWideItem();
   const table = useTable(data);
   const count = table.count > 0 ? messages.selected(table.count) : '';
   useAnnounce(table.news, spoken);
@@ -38,7 +39,7 @@ export function Table<Row>({ caption, hideCaption, empty, size = 'md', testID, s
   const narrow = width === null ? !reached.includes('md') : width < token.narrow;
   const form = { ...data, table, size, caption };
   return (
-    <View ref={ref} testID={testID} onLayout={onLayout} style={[styles.root, { gap: token.gap }, style]}>
+    <View ref={ref} testID={testID} onLayout={onLayout} style={[styles.root, { gap: token.gap }, wideItem, style]}>
       {(!hideCaption || count !== '') && (
         <View style={[styles.top, { gap: token.gap }]}>
           {!hideCaption && <Text style={[token.caption, { color: token.text }]}>{caption}</Text>}

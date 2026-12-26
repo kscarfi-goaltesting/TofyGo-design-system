@@ -108,14 +108,14 @@
   padding-block-start: var(--ds-overlay-gap);
 }
 
-.ds-overlay__body:where([data-titled='closes']) {
-  /* Kapatma butonunun dokunma alanı satırın altına taşar; içerik ondan en az bir dokunma aralığı uzakta başlar. */
-  padding-block-start: max(var(--ds-overlay-gap), calc((var(--ds-size-touch) - var(--ds-size-icon-sm)) / 2 + var(--ds-offset-touch)));
-}
-
 /* Satır listesi: yazı başlıkla aynı hizada başlar, çünkü satırın kendi iç boşluğu vardır. */
 .ds-overlay:where([data-list]) .ds-overlay__body {
   padding: var(--ds-overlay-list-padding);
+}
+
+/* Kapatma butonunun dokunma alanı satırın altına taşar; içerik, liste de olsa, ondan en az bir dokunma aralığı uzakta başlar. */
+.ds-overlay .ds-overlay__body:where([data-titled='closes']) {
+  padding-block-start: max(var(--ds-overlay-gap), calc((var(--ds-size-touch) - var(--ds-size-icon-sm)) / 2 + var(--ds-offset-touch)));
 }
 
 .ds-overlay__actions {

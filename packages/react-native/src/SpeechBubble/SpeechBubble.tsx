@@ -16,7 +16,7 @@ const enter = fromTokens((t) => ({ start: across(-t.offset.enter), end: across(t
 export function SpeechBubble({ children, side = 'start', lang, size = 'md', testID, style, ref }: SpeechBubbleProps) {
   const messages = useMessages(SpeechBubbleTexts);
   const t = useLitTokens(true);
-  const fitItem = useFitItem();
+  const fitItem = useFitItem(false);
   const token = t.speechBubble;
   return (
     <Animated.View

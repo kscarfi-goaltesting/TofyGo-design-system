@@ -5,6 +5,7 @@ import { Button, Select as AriaSelect } from 'react-aria-components/Select';
 import { SelectTexts, timing, useControllableState, useMessages, useTypeahead, warnOnce, useMoment, type SelectProps as CoreSelectProps } from '@ds/core';
 import { ChevronDownIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
+import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { useFormField } from '../internal/form-field.ts';
@@ -100,7 +101,7 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
       </FieldShell>
     );
   return (
-    <AriaSelect className={className ?? ''} aria-labelledby={ids.label} name={name} form={form} isRequired={required} value={chosen} defaultValue={chosen} onChange={(key) => key !== null && choose(String(key))} isOpen={isOpen} onOpenChange={setOpen}>
+    <AriaSelect className={cx('ds-wide', className)} aria-labelledby={ids.label} name={name} form={form} isRequired={required} value={chosen} defaultValue={chosen} onChange={(key) => key !== null && choose(String(key))} isOpen={isOpen} onOpenChange={setOpen}>
       <div role="presentation" onPointerDownCapture={() => (pointed.current = !isOpen)} onKeyDownCapture={type}>
         <FieldShell {...field} ids={ids}>
           <FieldBox {...box}>

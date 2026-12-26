@@ -14,7 +14,7 @@ export function Skeleton({ kind = 'text', shape, count: rows = kind === 'text' ?
   const waiting = useLoadingDelay(true) === 'waiting';
   const root = useMergedRef(ref, dissolving);
   return (
-    <div ref={root} id={id} className={cx('ds-skeleton', kind === 'button' && pill, className)} data-kind={kind} data-long={!waiting || undefined} data-testid={testID} {...(label ? { role: 'status' } : { 'aria-hidden': true })}>
+    <div ref={root} id={id} className={cx('ds-skeleton', 'ds-wide', kind === 'button' && pill, className)} data-kind={kind} data-long={!waiting || undefined} data-testid={testID} {...(label ? { role: 'status' } : { 'aria-hidden': true })}>
       {Array.from({ length: kind === 'text' || kind === 'row' ? count : 1 }, (_, index) =>
         kind === 'text' || kind === 'heading' ? (
           <span key={index} className="ds-skeleton__line" data-last={(count > 1 && index === count - 1) || undefined} />

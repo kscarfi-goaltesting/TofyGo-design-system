@@ -28,7 +28,7 @@ export interface ToastProps extends CoreToastProps, NativeProps {}
 export function Toast({ title, description, tone = 'neutral', icon, action, onClose, testID, style, ref }: ToastProps) {
   const t = useTokens();
   const token = t.toast;
-  const fitItem = useFitItem();
+  const fitItem = useFitItem(false);
   return (
     <View ref={ref} testID={testID} style={[fitItem, styles.box, { padding: token.padding, borderWidth: t.lineWidth.control, borderColor: token.border, borderRadius: token.radius, backgroundColor: token.fill }, noticeBox(t, tone, token), style]}>
       <View style={{ maxWidth: token.width - 2 * (token.padding + t.lineWidth.control) }}>

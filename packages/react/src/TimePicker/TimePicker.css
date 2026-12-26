@@ -1,6 +1,6 @@
 .ds-time-picker__box {
-  inline-size: 100%;
-  max-inline-size: var(--ds-time-picker-max-width);
+  inline-size: var(--ds-time-picker-max-width);
+  max-inline-size: 100%;
 }
 
 .ds-time-picker__panel:where([data-form='anchored']) {

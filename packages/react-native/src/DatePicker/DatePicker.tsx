@@ -58,7 +58,7 @@ export function DatePicker({ value, defaultValue, onChange, min, max, isUnavaila
   const width = 7 * t.calendar.day.md + 2 * (panelPadding + t.lineWidth.control);
   return (
     <>
-      <FieldShell {...field} style={style}>
+      <FieldShell {...field} hug style={style}>
         <View ref={box} style={{ width: t.datePicker.maxWidth * grow, maxWidth: '100%' }}>
           <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
             <TextInput

@@ -58,6 +58,7 @@ function meet(a: Spot, b: Spot): boolean {
  */
 export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: number; height: number }, { allowed = sides, beside = ring }: { allowed?: readonly Side[]; beside?: number } = {}): (Spot | null)[] {
   const line: Record<Side, number> = { top: body.y - ring, bottom: body.y + body.height + ring, left: body.x - beside, right: body.x + body.width + beside };
+  /** Kolay yer önde durur: aramada sonrakilere bakılmadan geçilir. */
   const options = parts.map((part) => {
     if (!part) return [];
     const { box, target, avoid, over = [], group, reach } = part;
@@ -78,33 +79,42 @@ export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: 
           return { spot: { box, at, to, side, group }, cost: distance(at, to) + covered * 300 + passed * 120 + Math.abs(shift) * 1.5 + Math.abs(stop - 0.5) * 20 + (met ? 0 : 1200) + (outside ? 5000 : 0) };
         }),
       ),
-    );
+    ).sort((a, b) => a.cost - b.cost);
   });
-  const spots: (Spot | null)[] = parts.map(() => null);
-  const clash = (spot: Spot, index: number) =>
-    spots.reduce((sum, other, at) => {
-      if (!other || at === index) return sum;
+  type Option = (typeof options)[number][number];
+  const clash = (placed: (Option | null)[], spot: Spot, index: number) =>
+    placed.reduce((sum, one, at) => {
+      if (!one || at === index) return sum;
+      const other = one.spot;
       const near = distance(spot.at, other.at) < apart ? 3000 : 0;
       const over = crosses(spot.at, spot.to, grown({ ...other.at, width: 0, height: 0 }, radius + 2)) || crosses(other.at, other.to, grown({ ...spot.at, width: 0, height: 0 }, radius + 2)) ? 1500 : 0;
       // Grubun numarası ile içindekinin numarası aynı kenardan çıkarsa ikisi aynı yeri gösterir sanılır.
       const alike = spot.side === other.side && (holds(spot, other) || holds(other, spot)) ? 250 : 0;
       return sum + near + over + alike + (meet(spot, other) ? 800 : 0);
     }, 0);
-  // Her tur, öbürlerinin yerine bakıp her numaraya en iyi yeri yeniden arar.
-  for (let round = 0; round < 6; round++) {
-    let moved = false;
-    for (const [index, choices] of options.entries()) {
-      let best: { spot: Spot; cost: number } | null = null;
-      for (const choice of choices) {
-        const cost = choice.cost + clash(choice.spot, index);
-        if (!best || cost < best.cost) best = { spot: choice.spot, cost };
+  /** Her tur, öbürlerinin yerine bakıp her numaraya en iyi yeri yeniden arar. Sonuç başlama sırasına bağlıdır; bu yüzden birkaç sıra denenir. */
+  const settle = (turns: number[]) => {
+    const placed: (Option | null)[] = parts.map(() => null);
+    for (let round = 0; round < 6; round++) {
+      let moved = false;
+      for (const index of turns) {
+        let best: Option | null = null;
+        let least = Number.POSITIVE_INFINITY;
+        for (const choice of options[index]!) {
+          if (choice.cost >= least) break;
+          const cost = choice.cost + clash(placed, choice.spot, index);
+          if (cost < least) [best, least] = [choice, cost];
+        }
+        if (best && best !== placed[index]) {
+          placed[index] = best;
+          moved = true;
+        }
       }
-      if (best && best.spot !== spots[index]) {
-        spots[index] = best.spot;
-        moved = true;
-      }
+      if (!moved) break;
     }
-    if (!moved) break;
-  }
-  return spots;
+    return { spots: placed.map((one) => one && one.spot), cost: placed.reduce((sum, one, index) => (one ? sum + one.cost + clash(placed, one.spot, index) / 2 : sum), 0) };
+  };
+  const plain = parts.map((_, index) => index);
+  const by = (axis: 'x' | 'y') => [...plain].sort((a, b) => (parts[a]?.target[axis] ?? 0) - (parts[b]?.target[axis] ?? 0));
+  return [plain, by('x'), by('y')].flatMap((turns) => [turns, [...turns].reverse()]).map(settle).reduce((best, next) => (next.cost < best.cost ? next : best)).spots;
 }

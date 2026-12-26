@@ -96,6 +96,12 @@
   --_pressed: var(--ds-chip-fill-plain-pressed);
 }
 
+/* Dokunma alanı etiketin kendi yazısına doğru büyür. Dışına taşsaydı, dolu satırın sonuna yazmak için dokunan parmak son kelimeyi silerdi. */
+.ds-tag-input__remove::after {
+  inset-inline: auto 0;
+  transform: translateY(-50%);
+}
+
 /* Yazılan yer etiketle aynı satırda, onunla aynı yüksekliktedir. */
 .ds-tag-input__entry {
   display: flex;

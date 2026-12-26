@@ -230,14 +230,14 @@ function within(box: Box, frame: Box): Box {
 /** Kesik çerçevenin içindekine uzaklığı. */
 const loose = 10;
 
-/** Grubun çevresindeki pay, yatay ve dikey: içinde durduğu dolu kutunun kenarına ve yanındaki kardeşine uzaklığı. */
+/** Grubun çevresindeki pay, yatay ve dikey: içinde durduğu dolu kutunun kenarına ve yanında görünen kardeşine uzaklığı. */
 function roomAround(part: Element, root: Element): [across: number, down: number] {
   const inner = part.getBoundingClientRect();
   let [across, down] = [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY];
   for (let element = part; element !== root && element.parentElement; element = element.parentElement) {
     for (const other of element.parentElement.children) {
       const box = other.getBoundingClientRect();
-      if (other === element || !box.width || !box.height) continue;
+      if (other === element || !box.width || !box.height || isSpoken(other, root)) continue;
       const beside = Math.max(box.left - inner.right, inner.left - box.right);
       const below = Math.max(box.top - inner.bottom, inner.top - box.bottom);
       // Üst üste duran (basma yüzeyi) komşu değildir.
@@ -445,25 +445,32 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     };
     busy.current = 'look';
     void seek().finally(() => {
-      const tried = busy.current === 'try';
       busy.current = undefined;
       delete box.dataset.measuring;
       if (!box.isConnected) return;
       measure();
-      // Son denenen en seçilen en olmayabilir: bileşen o enin biçimine şimdi geçer, eksik numara ondan sonra yerleşir.
-      if (tried) void settled(live).then(() => measure());
+      // Bileşen seçilen enin biçimine şimdi geçiyor olabilir: numaralar ondan sonra bir kez daha yerleşir.
+      void settled(live).then(() => measure());
     });
   };
   useEffect(() => {
+    const box = stage.current!;
     measure();
-    const observer = new ResizeObserver(() => measure());
-    if (stage.current) observer.observe(stage.current);
+    // Belirme hareketi, çizimler ve yeni enine geç oturan bileşen için bir kez daha ölçülür.
+    let late: number | undefined;
+    let width = 0;
+    const observer = new ResizeObserver(() => {
+      measure();
+      if (box.clientWidth === width) return;
+      width = box.clientWidth;
+      window.clearTimeout(late);
+      late = window.setTimeout(() => measure(true), 1200);
+    });
+    observer.observe(box);
     void document.fonts.ready.then(() => measure(true));
-    // Belirme hareketi ve çizimler geldikten sonra bir kez daha ölçülür.
-    const late = window.setTimeout(() => measure(true), 1200);
-    const unseen = stage.current ? onSight(stage.current, () => measure(true)) : undefined;
+    const unseen = onSight(box, () => measure(true));
     // Telefon çerçevesi görünür olunca yüklenir; içi çizilene kadar birkaç kez bakılır.
-    const frame = stage.current?.querySelector('iframe');
+    const frame = box.querySelector('iframe');
     let looks = 0;
     let looking: number | undefined;
     const look = () => {
@@ -472,12 +479,11 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     };
     frame?.addEventListener('load', look);
     // Gelişini bitiren parça yerine oturmuştur: çizgi son yerine bağlanır.
-    const box = stage.current;
     const rested = () => measure();
-    box?.addEventListener('animationend', rested);
+    box.addEventListener('animationend', rested);
     return () => {
-      box?.removeEventListener('animationend', rested);
-      unseen?.();
+      box.removeEventListener('animationend', rested);
+      unseen();
       observer.disconnect();
       window.clearTimeout(late);
       window.clearTimeout(looking);

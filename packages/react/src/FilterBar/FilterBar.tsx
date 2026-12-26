@@ -38,7 +38,7 @@ export function FilterBar({ label, filters, value: given, defaultValue = {}, onC
   const pick = (filter: FilterOption, picked: readonly string[]) => change(withFilter(value, filter.id, picked));
 
   return (
-    <div ref={useMergedRef(root, ref)} id={id} role="group" aria-label={label} className={cx('ds-filter-bar', className)} data-size={size} data-testid={testID}>
+    <div ref={useMergedRef(root, ref)} id={id} role="group" aria-label={label} className={cx('ds-filter-bar', 'ds-wide', className)} data-size={size} data-testid={testID}>
       {folded ? (
         <FilterMenu label={label} filters={filters} value={value} onPick={pick} onClear={() => change({})} result={result} size={size} />
       ) : (

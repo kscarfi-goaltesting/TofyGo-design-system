@@ -21,6 +21,9 @@
   --_fill: var(--ds-answer-option-fill-default);
   --_border: var(--ds-answer-option-border-default);
   --_pressed: var(--ds-answer-option-fill-pressed);
+}
+
+.ds-answer-option :where(.ds-mark, .ds-face-badge) {
   --_delay: var(--ds-delay-answer);
 }
 
@@ -90,7 +93,7 @@
 }
 
 .ds-answer-option__word {
-  animation: ds-fade var(--ds-motion-fade) var(--_delay) backwards;
+  animation: ds-fade var(--ds-motion-fade) var(--ds-delay-answer) backwards;
 }
 
 /* Cevap yokken sonucun yeri de yoktur: dar kapta boş bir satır açıp yazıyı yukarı itmez. */
