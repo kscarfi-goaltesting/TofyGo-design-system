@@ -1,5 +1,5 @@
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
-import { Dimensions, StyleSheet } from 'react-native';
+import { Dimensions, ScrollView, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
 import { ContainerScope } from '../internal/container.tsx';
@@ -81,5 +81,22 @@ describe('DatePicker', () => {
       </ContainerScope>,
     );
     expect(box(wide)).toMatchObject({ minWidth: 0, maxWidth: '100%' });
+  });
+
+  it('alçak ekranda takvim seçili günü göstererek açılır', async () => {
+    type Box = { scrollTo: (to: object) => void; measureInWindow: (done: (x: number, y: number, width: number, height: number) => void) => void };
+    const scrollTo = jest.spyOn(ScrollView.prototype as unknown as Box, 'scrollTo').mockImplementation(() => {});
+    // Sahte ölçü bütün kutularda ortaktır: kayan kutu ile gün, kaydırma işlevinden ayrılır.
+    const measure = jest.spyOn(ScrollView.prototype as unknown as Box, 'measureInWindow').mockImplementation(function (this: object, done) {
+      if ('scrollTo' in this) done(0, 100, 375, 200);
+      else done(0, 500, 48, 48);
+    });
+    const { container, getByRole } = await render(<DatePicker label="Report day" defaultValue="2026-12-28" />, adult);
+    await user.press(getByRole('button', { name: 'Open the calendar: Report day' }));
+    await fireEvent(container.queryAll((node) => node.type === 'RCTScrollView')[0]!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 375, height: 200 } } });
+    // Panelin 100-300 arası görünür, gün 500-548 arasındadır: ortaya gelir.
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 324, animated: false });
+    scrollTo.mockRestore();
+    measure.mockRestore();
   });
 });

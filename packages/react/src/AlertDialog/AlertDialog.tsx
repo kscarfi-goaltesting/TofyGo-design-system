@@ -44,13 +44,12 @@ export function AlertDialog({ open, onOpenChange, confirmLabel, onConfirm, confi
             <Button variant="secondary" disabled={busy} onPress={cancel} className="ds-alert-dialog__cancel">
               {cancelLabel ?? cancelText}
             </Button>
-            {/* Kapanırken basılan Enter işi ikinci kez yapmaz. */}
             <Button
               variant={danger ? 'danger' : 'primary'}
               icon={confirmIcon ?? (danger ? TrashIcon : undefined)}
               moment={danger ? 'danger' : undefined}
               loading={busy}
-              onPress={() => open && confirm()}
+              onPress={confirm}
               className="ds-alert-dialog__confirm"
             >
               {confirmLabel}

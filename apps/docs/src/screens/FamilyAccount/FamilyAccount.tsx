@@ -243,6 +243,7 @@ function SignIn({ draft, set, onNext, onBack, onSendCode, onCheckCode }: StepPro
             validate={() => problems}
             onSubmit={isConfirmed ? onNext : send}
             phase={state === 'failed' ? 'failed' : 'idle'}
+            savingMessage={say('Sending the code…', 'Kod gönderiliyor…')}
             failedMessage={say('The code was not sent. Check the connection and try again.', 'Kod gönderilmedi. Bağlantıya bakıp yeniden deneyin.')}
             actions={
               <Button submit loading={isSending}>
@@ -495,6 +496,7 @@ function Review({ draft, set, onNext, onBack, device, timeZones, onLanguage, onC
             await onCreate(account);
             onNext();
           }}
+          savingMessage={say('Making the account…', 'Hesap açılıyor…')}
           failedMessage={say('The account was not created. Your choices are still here.', 'Hesap kurulmadı. Seçtikleriniz burada duruyor.')}
           actions={<Button submit>{say('Create the account', 'Hesabı kur')}</Button>}
         >

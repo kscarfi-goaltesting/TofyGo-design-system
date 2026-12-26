@@ -212,6 +212,17 @@ describe('onay penceresi', () => {
     expect(result.current.phase).toBe('idle');
   });
 
+  it('kapanan pencerede son görünen butona basmak işi yeniden yapmaz', async () => {
+    const onConfirm = vi.fn();
+    const { result, act, rerender } = await renderHook((props?: { open: boolean }) => useConfirm({ open: props!.open, onConfirm, onClose: () => {} }), { initialProps: { open: true } });
+    const { confirm } = result.current;
+    await act(() => confirm());
+    await rerender({ open: false });
+    // Giden pencere son hâliyle durur: butonu hâlâ açıkkenki işi taşır.
+    await act(() => confirm());
+    expect(onConfirm).toHaveBeenCalledOnce();
+  });
+
   it('iş sürerken ne ikinci kez onaylanır ne vazgeçilir', async () => {
     const remove = task<void>();
     const onConfirm = vi.fn(() => remove.promise);

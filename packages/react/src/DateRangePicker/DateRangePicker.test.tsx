@@ -369,4 +369,16 @@ describe('DateRangePicker', () => {
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('DateRangePicker yetişkin içindir'));
     warn.mockRestore();
   });
+
+  it('alçak ekranda panel başlangıç gününü göstererek açılır', async () => {
+    await page.viewport(844, 300);
+    await render(picker({ defaultValue: { start: '2026-12-28', end: '2026-12-30' } }), adult);
+    await userEvent.click(opener());
+    const isSeen = () => {
+      const { top, bottom } = cell('2026-12-28').getBoundingClientRect();
+      const body = document.querySelector('.ds-overlay__body')!.getBoundingClientRect();
+      return top >= body.top - 1 && bottom <= body.bottom + 1;
+    };
+    await expect.poll(isSeen).toBe(true);
+  });
 });

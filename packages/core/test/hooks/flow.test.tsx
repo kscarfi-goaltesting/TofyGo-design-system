@@ -5,6 +5,7 @@ import { render, renderHook } from 'vitest-browser-react';
 import { configure } from 'vitest-browser-react/pure';
 import {
   celebrationTimeline,
+  CharacterHoldContext,
   createCharacterStageRegistry,
   PlayerContext,
   type Player,
@@ -341,6 +342,26 @@ describe('useCharacterStage', () => {
     expect(views['first']).toMatchObject({ isActive: true, phase: 'playing' });
     await screen.unmount();
     expect(registry.get()).toBeNull();
+  });
+
+  it('tutulan karakter sahneye çıkmaz: öndeki tek başına oynar, bırakılınca sıradaki kendi hareketine başlar', async () => {
+    const clock = fakeClock();
+    const registry = createCharacterStageRegistry();
+    const both = (walks: boolean) => (
+      <>
+        {walks && <Stage name="walker" motion="walk" registry={registry} clock={clock} />}
+        <CharacterHoldContext value={walks}>
+          <Stage name="waiting" motion="hello" registry={registry} clock={clock} />
+        </CharacterHoldContext>
+      </>
+    );
+    const screen = await render(both(true));
+    expect(views['walker']).toMatchObject({ isActive: true, phase: 'playing' });
+    expect(views['waiting']).toMatchObject({ isActive: false, phase: 'still' });
+    expect(warn).not.toHaveBeenCalled();
+    await screen.rerender(both(false));
+    expect(views['waiting']).toMatchObject({ isActive: true, phase: 'playing' });
+    expect(warn).not.toHaveBeenCalled();
   });
 
   it('okunan ekranda nefes bir turdan sonra durur, yeni hareketten sonra yeniden sayılır', async () => {

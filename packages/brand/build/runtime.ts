@@ -57,9 +57,11 @@ function lettersOf(brand: Brand): LetterShape {
   return { strong: up(text.small * 1.01), title: up(title.small * 1.01), narrow: group('narrow'), slim: group('slim'), small: 1, digit: group('digit'), capital: group('capital'), wide: group('wide') };
 }
 
+const groups = en as unknown as Record<string, Record<string, unknown>>;
+/** Metni olan her öbeğin adı. */
+const names = Object.keys(groups).filter((name) => name !== 'english' && typeof groups[name] === 'object');
+
 function messagesModule(brand: Brand): string {
-  const groups = en as unknown as Record<string, Record<string, unknown>>;
-  const names = Object.keys(groups).filter((name) => name !== 'english' && typeof groups[name] === 'object');
   const own: Record<string, Record<string, MessagesFile[string]>> = {};
   const { motions = {}, poses = {} } = brand.character ?? {};
   // Adı ve duruş cümleleri tek yerde yazılıdır: brand.json ve character.json.
@@ -91,8 +93,9 @@ function messagesModule(brand: Brand): string {
       }
     }
   }
-  // Her öbek ayrı bir ad taşır: bileşen yalnızca kendi öbeğini alır.
-  return `${header(`brands/${brand.id}/messages`)}${names.map((name) => `export const ${name} = ${own[name] ? literal(own[name]) : 'undefined'};\n`).join('')}`;
+  // Her öbek ayrı bir ad taşır: bileşen yalnızca kendi öbeğini alır. Markanın dokunmadığı öbekler tek değeri paylaşır, pakette yer tutmaz.
+  const untouched = names.filter((name) => !own[name]).map((name) => `none as ${name}`);
+  return `${header(`brands/${brand.id}/messages`)}const none = undefined;\nexport { ${untouched.join(', ')} };\n${names.flatMap((name) => (own[name] ? [`export const ${name} = ${literal(own[name])};\n`] : [])).join('')}`;
 }
 
 export function runtimeFiles(brand: Brand): Files {
@@ -113,6 +116,6 @@ export function runtimeFiles(brand: Brand): Files {
     ['index.d.ts', `${source}${[...Object.keys(own), 'character'].map((name) => `export declare const ${name}: unknown;\n`).join('')}`],
     ['language.json', `${JSON.stringify({ name: json.name, about: json.about, ...(character && { character: character.name }), ...Object.fromEntries(Object.entries(brand.language).filter(([name]) => !name.startsWith('$'))) }, null, 2)}\n`],
     ['messages.js', messages],
-    ['messages.d.ts', `${source}import type { BrandTexts } from '@ds/brand/messages';\n\n${[...messages.matchAll(/^export const (\w+)/gm)].map(([, name]) => `export declare const ${name}: BrandTexts;\n`).join('')}`],
+    ['messages.d.ts', `${source}import type { BrandTexts } from '@ds/brand/messages';\n\n${names.map((name) => `export declare const ${name}: BrandTexts;\n`).join('')}`],
   ]);
 }

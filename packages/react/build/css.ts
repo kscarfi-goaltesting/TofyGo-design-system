@@ -21,10 +21,16 @@ function inline(css: string, base: string, seen: Set<string>, tokens?: string): 
   });
 }
 
+/** Paketlerin kodu, denemeler olmadan. Orada geçen ad kısalmaz. */
+const codeOf = () =>
+  globSync('{react,core,icons,art,motion,player,brand}/src/**/*.{ts,tsx}', { cwd: packages })
+    .filter((file) => !file.includes('.test.'))
+    .map((file) => readFileSync(resolve(packages, file), 'utf8'))
+    .join('\n');
+
 /** Kodun `style` ile verdiği `--_ad`'lar; şablonla kurulanı da tanır (`--_${shape}-x`). */
 function namesInCode(): RegExp {
-  const files = globSync('{react,core,icons,art,motion,player,brand}/src/**/*.{ts,tsx}', { cwd: packages }).filter((file) => !file.includes('.test.'));
-  const names = new Set(files.flatMap((file) => readFileSync(resolve(packages, file), 'utf8').match(/--_(?:[a-z0-9-]|\$\{[^}]*\})+/g) ?? []));
+  const names = new Set(codeOf().match(/--_(?:[a-z0-9-]|\$\{[^}]*\})+/g) ?? []);
   return new RegExp(`^(?:${[...names].map((name) => name.replaceAll(/\$\{[^}]*\}/g, '[a-z0-9-]+')).join('|')})$`);
 }
 
@@ -54,6 +60,19 @@ function shorten(css: string): string {
   return result;
 }
 
+/** Hareketin kareleri de yalnızca stil dosyasında yaşar, adları kısalır. Önek kalır: uygulamanın kendi karelerine çarpmaz. */
+function shortenFrames(css: string): string {
+  const code = codeOf();
+  const names = [...new Set([...css.matchAll(/@keyframes (ds-[\w-]+)/g)].map(([, name]) => name!))].filter((name) => !code.includes(name)).sort();
+  // Sınıf (`.ds-fade`) ve değişken (`--ds-fade`) aynı adı taşısa da kalır.
+  const swap = (text: string, pairs: Map<string, string>) =>
+    text.replace(new RegExp(`(?<![\\w.-])(?:${[...pairs.keys()].sort((a, b) => b.length - a.length).join('|')})(?![\\w-])`, 'g'), (name) => pairs.get(name)!);
+  const short = new Map(names.map((name, index) => [name, `ds-${(10 + index).toString(36)}`]));
+  const result = swap(css, short);
+  assert.equal(swap(result, new Map([...short].map(([name, brief]) => [brief, name]))), css, 'Kısaltılan kare adları geri açılınca aynı stil çıkmadı.');
+  return result;
+}
+
 /** Bütün bileşenlerin stili, tek dosya. `tokens`: başka bir markanın `tokens.css` dosyası. */
 export async function buildStyles(tokens?: string): Promise<Uint8Array> {
   const entry = resolve(srcDir, 'styles.css');
@@ -61,7 +80,7 @@ export async function buildStyles(tokens?: string): Promise<Uint8Array> {
   const result = await postcss([dsTokens()]).process(raw, { from: entry });
   // Hedef verilmezse Safari'nin istediği `-webkit-user-select` silinir ve basılan yazı seçilir. 18 onu ister, başka bir şeyi eskitmez.
   const { code } = transform({ filename: 'styles.css', code: Buffer.from(result.css), minify: true, sourceMap: false, targets: { safari: 18 << 16 } });
-  return Buffer.from(shorten(new TextDecoder().decode(code)));
+  return Buffer.from(shortenFrames(shorten(new TextDecoder().decode(code))));
 }
 
 if (import.meta.main) {

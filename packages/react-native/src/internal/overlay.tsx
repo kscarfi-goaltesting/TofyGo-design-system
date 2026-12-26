@@ -318,7 +318,7 @@ function Room({ closing, scrim, onClose, onOutsidePress, children }: { closing: 
         <PhaseContext value={phase}>{scrim && <Scrim />}</PhaseContext>
         <View testID="overlay-outside" style={StyleSheet.absoluteFill} onStartShouldSetResponder={() => true} onResponderRelease={onOutsidePress} />
         {/* VoiceOver'da iki parmakla çizilen Z, Android'in geri tuşu gibi her zaman kapatır. */}
-        <KeyboardAvoidingView behavior="padding" onAccessibilityEscape={onClose} style={[styles.fill, styles.open]}>
+        <KeyboardAvoidingView behavior="padding" onAccessibilityEscape={onClose} style={[styles.fill, closing ? styles.leaving : styles.open]}>
           <LayerContext value={toast.id}>
             <PhaseContext value={phase}>
               <Lifted>{children}</Lifted>
@@ -669,6 +669,8 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   /** Boş yerine dokunulunca dokunuş alttaki dış alana geçer. */
   open: { pointerEvents: 'box-none' },
+  /** Giden pencere son hâliyle görünür ama basılmaz: butonları hâlâ açıkkenki işi taşır. */
+  leaving: { pointerEvents: 'none' },
   end: { justifyContent: 'flex-end', alignItems: 'center' },
   middle: { justifyContent: 'center', alignItems: 'center' },
   center: { alignSelf: 'center' },

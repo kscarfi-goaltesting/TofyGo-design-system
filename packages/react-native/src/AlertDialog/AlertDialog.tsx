@@ -54,8 +54,7 @@ export function AlertDialog({ open, onOpenChange, confirmLabel, onConfirm, confi
             <Button variant="secondary" disabled={busy} onPress={cancel}>
               {cancelLabel ?? cancelText}
             </Button>
-            {/* Kapanırken gelen ikinci dokunuş işi yeniden yapmaz. */}
-            <Button variant={danger ? 'danger' : 'primary'} icon={confirmIcon ?? (danger ? TrashIcon : undefined)} moment={danger ? 'danger' : undefined} loading={busy} onPress={() => open && confirm()}>
+            <Button variant={danger ? 'danger' : 'primary'} icon={confirmIcon ?? (danger ? TrashIcon : undefined)} moment={danger ? 'danger' : undefined} loading={busy} onPress={confirm}>
               {confirmLabel}
             </Button>
           </View>

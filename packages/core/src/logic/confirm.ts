@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { isPromise, reportCaught } from './promise.ts';
 
 /** Onay penceresinin anı. `failed`: iş yapılamadı, pencere açık kalır. */
@@ -21,6 +21,11 @@ export function useConfirm({ open, onConfirm, onClose }: ConfirmOptions) {
     setWasOpen(open);
     if (open && phase === 'failed') setPhase('idle');
   }
+  // Butonlar pencere kapanırken bir an daha görünür. O sırada gelen ikinci basış işi yeniden yapmaz.
+  const isOpen = useRef(open);
+  useEffect(() => {
+    isOpen.current = open;
+  }, [open]);
   const close = () => {
     setPhase('idle');
     onClose();
@@ -28,7 +33,7 @@ export function useConfirm({ open, onConfirm, onClose }: ConfirmOptions) {
   return {
     phase,
     confirm: () => {
-      if (phase === 'busy') return;
+      if (phase === 'busy' || !isOpen.current) return;
       const task = onConfirm();
       if (!isPromise(task)) {
         close();
