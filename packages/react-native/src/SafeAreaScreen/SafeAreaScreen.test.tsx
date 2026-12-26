@@ -1,10 +1,12 @@
+import { hasCharacter } from '@ds/brand';
 import { getTokens } from '@ds/tokens/native';
 import { Dimensions, ScrollView, StatusBar, StyleSheet, View, type HostInstance, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
-import { createRef, use, type ReactNode } from 'react';
+import { createRef, use, useEffect, type ReactNode } from 'react';
 import { fireEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { ActionBar } from '../ActionBar/ActionBar.tsx';
+import { Banner } from '../Banner/Banner.tsx';
 import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
 import { PressBox } from '../internal/press.tsx';
 import { SpeakButton } from '../SpeakButton/SpeakButton.tsx';
@@ -67,6 +69,39 @@ describe('SafeAreaScreen', () => {
     let box = screen.getByText('Istanbul').parent;
     while (box && !box.props.contentContainerStyle) box = box.parent;
     expect(StyleSheet.flatten(box?.props.contentContainerStyle as ViewStyle)).toMatchObject({ paddingBottom: side + 34 });
+  });
+
+  it('tepedeki haber saatin altından başlar ve içerikle kayar; gidince içerik baştan kurulmaz', async () => {
+    const born = jest.fn();
+    const Page = () => {
+      useEffect(born, []);
+      return <Text>Istanbul</Text>;
+    };
+    for (const scroll of [true, false]) {
+      born.mockClear();
+      const at = (banner: boolean) => (
+        <Phone>
+          <SafeAreaScreen scroll={scroll} banner={banner && <Banner title="No internet right now." testID="banner" />}>
+            <Page />
+          </SafeAreaScreen>
+        </Phone>
+      );
+      const screen = await render(at(true));
+      const above = (element: ReturnType<typeof screen.getByText>, is: (props: Record<string, unknown>) => boolean) => {
+        let box = element.parent;
+        while (box && !is(box.props)) box = box.parent;
+        return box;
+      };
+      const scrolls = (props: Record<string, unknown>) => Boolean(props.contentContainerStyle);
+      expect(above(screen.getByTestId('banner'), scrolls)).toBe(above(screen.getByText('Istanbul'), scrolls));
+      expect(Boolean(above(screen.getByTestId('banner'), scrolls))).toBe(scroll);
+      // Çentiğin payı ikisinin de dışındadır: haberin zemini saatin arkasına girmez.
+      expect(above(screen.getByTestId('banner'), ({ style }) => StyleSheet.flatten(style as ViewStyle)?.paddingTop === 59)).not.toBeNull();
+      await screen.update(at(false));
+      expect(screen.queryByTestId('banner')).toBeNull();
+      expect(born).toHaveBeenCalledTimes(1);
+      await screen.unmount();
+    }
   });
 
   it('saat ve pil marka zemininde okunan renge geçer, öteki zeminde uygulamanın verdiği renk kalır', async () => {
@@ -206,8 +241,8 @@ describe('SafeAreaScreen', () => {
     }
   });
 
-  it('kayan ekranda alttaki çubuktan taşan karakter son öğeyi örtmez: içeriğin sonunda ona da yer vardır, başka çubuk o yeri ancak `keepSpace` ile ister', async () => {
-    for (const [footer, room] of [[<FeedbackBar key="a" kind={null} onAction={() => {}} keepSpace />, 24], [<ActionBar key="b"><Text>Check</Text></ActionBar>, 0], [<ActionBar key="c" keepSpace><Text>Check</Text></ActionBar>, 24]] as const) {
+  it('kayan ekranda alttaki çubuktan taşan karakter son öğeyi örtmez: içeriğin sonunda ona da yer vardır, kapalı ya da başka çubuk o yeri ancak `keepSpace` ile ister', async () => {
+    for (const [footer, room] of [[<FeedbackBar key="a" kind={null} onAction={() => {}} keepSpace />, 24], [<FeedbackBar key="d" kind={null} onAction={() => {}} />, 0], [<FeedbackBar key="e" kind="correct" onAction={() => {}} />, hasCharacter ? 24 : 0], [<ActionBar key="b"><Text>Check</Text></ActionBar>, 0], [<ActionBar key="c" keepSpace><Text>Check</Text></ActionBar>, 24]] as const) {
       const screen = await render(
         <SafeAreaScreen scroll footer={footer}>
           <Text>Istanbul</Text>

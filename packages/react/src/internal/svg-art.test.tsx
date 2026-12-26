@@ -18,3 +18,11 @@ it('bağlantı yokken inemeyen çizim sessizce boş kalır, bağlantı gelince i
   window.dispatchEvent(new Event('online'));
   expect(load).toHaveBeenCalledTimes(2);
 });
+
+it('renkli lekenin üstündeki çizim belirirken leke yerinde kalır', async () => {
+  const { container } = await render(<SvgArt name="cat" className="ds-spot" load={async () => '<svg viewBox="0 0 1 1"></svg>'} />);
+  const art = container.querySelector('.ds-art')!;
+  await expect.poll(() => art.querySelector('svg')).not.toBeNull();
+  expect(getComputedStyle(art).animationName).toBe('none');
+  expect(getComputedStyle(art.querySelector('svg')!).animationName).toBe('ds-fade');
+});

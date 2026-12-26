@@ -156,9 +156,6 @@ export const Default: StoryObj<typeof meta> = {};
 /** Sınıf yüklenirken: listenin ve kartın yeri baştan ayrılır, öbür sekmeler bekler. */
 export const Loading: StoryObj<typeof meta> = { args: { members: undefined, tasks: [], history: [], files: [], words: [], notice: undefined } };
 /** İlk geliş: tek ipucu, çocukların nereden katılacağını gösterir. */
-export const FirstVisit: StoryObj<typeof meta> = {
-  args: { firstVisit: true, notice: undefined },
-  parameters: { audit: { ignore: ['target', 'gap'], why: 'Açık balon sekmelerin ve aramanın üstünde durur. İkisi Default hikâyesinde ölçülür.' } },
-};
+export const FirstVisit: StoryObj<typeof meta> = { args: { firstVisit: true, notice: undefined } };
 /** Yeni açılan sınıf: davet sayfanın kendisidir, görev butonu yoktur. */
 export const NewClass: StoryObj<typeof meta> = { args: { members: [], tasks: [], history: [], files: [], words: [], notice: undefined } };

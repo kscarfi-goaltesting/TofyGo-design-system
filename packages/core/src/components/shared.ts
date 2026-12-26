@@ -41,6 +41,9 @@ export type ImageSource = string | number;
 /** Sesin yeri. Web'de adres; native'de adres ya da `require('./cat.mp3')`. */
 export type AudioSource = string | number;
 
+/** Videonun yeri. Web'de adres; native'de adres ya da `require('./film.mp4')`. */
+export type VideoSource = string | number;
+
 /** `useAudio`'nun verdiği ses. Ekranın kendisi çalar: soru ile çubuktaki "Listen" aynı sesi paylaşır. */
 export interface SharedAudio {
   /** Şu an çalıyor. */

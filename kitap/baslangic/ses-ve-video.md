@@ -201,6 +201,8 @@ export const createVideo: CreateVideo = (source, emit) => {
 ```
 {% endcode %}
 
+Uygulamanın içindeki dosya `source={require('./film.mp4')}` ile, sunucudaki dosya adresiyle verilir. Altyazı dosyası her zaman bir adresten gelir.
+
 {% endstep %}
 {% endstepper %}
 

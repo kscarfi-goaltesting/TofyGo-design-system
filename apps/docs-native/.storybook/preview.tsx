@@ -6,10 +6,10 @@ import { getTokens } from '@ds/tokens/native';
 import { argTypesFromApi } from '../../docs/src/arg-types.ts';
 import { audienceFor } from '../../docs/src/audience.ts';
 import { nestedModes } from '../../docs/src/nested.ts';
-import { pretendVideo } from '../../docs/src/media/demo-video.tsx';
 import { previewPlayer, Sound } from '../../docs/src/preview-player.tsx';
 import { applyText, shared, sharedValues } from '../../docs/.storybook/toolbar.ts';
 import { OtherBrand } from './OtherBrand.tsx';
+import { createVideo } from './video.tsx';
 import '../../docs/src/quiet-focus.ts';
 import './frame.css';
 import './yoga.css';
@@ -48,7 +48,7 @@ const preview: Preview = {
       if (globals.brand !== __BRAND__) return <OtherBrand id={id} globals={globals} />;
       const { outer, inner } = nestedModes(globals.nested, { theme: globals.theme, audience: parameters.audience ?? audienceFor(id, globals.audience), contrast: globals.contrast, motion: globals.motion });
       const shown = (
-        <AppProvider {...inner} locale={globals.locale} createVideo={pretendVideo} player={previewPlayer}>
+        <AppProvider {...inner} locale={globals.locale} createVideo={createVideo} player={previewPlayer}>
           <Sound value={globals.sound} />
           {parameters.bleed ? (
             <Story />

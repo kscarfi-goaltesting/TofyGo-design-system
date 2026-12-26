@@ -25,7 +25,7 @@ export default {
   behavior: [
     { topic: 'Dar kap', text: 'Ana buton satırda kalan yeri doldurur. İkincil buton sığmazsa üst satıra çıkar.' },
     { topic: 'Geniş kap', text: 'Butonlar içerik sütununa hizalanır: ikincil buton başta, ana buton sonda.' },
-    { topic: 'Cevaptan sonra', text: 'FeedbackBar aynı yere gelir ve butonu aynı noktada durur. Çocuk elini oynatmadan devam eder.' },
+    { topic: 'Cevaptan sonra', text: 'FeedbackBar aynı yere gelir ve butonu aynı noktada durur. Ortalanmış içerik de oynamasın diye iki çubuğa da `keepSpace` verilir.' },
     { topic: 'Web’de altta kalma', text: 'Kayan kabın son çocuğu olmalı. `sticky={false}` verilirse akışta durur, zemini ve çizgisi kalkar.' },
     { topic: 'Büyük yazı', text: 'Web’de çubuk kayan kabın yarısını geçerse yapışmaz, içeriğin sonunda durur.' },
     { topic: 'Native’de altta kalma', text: 'SafeAreaScreen ya da KeyboardAwareForm’un `footer` alanına koy. Güvenli payı kendi bırakır, klavye açılınca onun üstüne çıkar.' },

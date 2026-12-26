@@ -37,8 +37,13 @@
   --_width: var(--ds-safe-area-screen-width-wide);
 }
 
-.ds-safe-area-screen__content:where([data-edges~='top']) {
+.ds-safe-area-screen__content:where([data-edges~='top']:not([data-banner])) {
   padding-block-start: calc(var(--_padding) + env(safe-area-inset-top));
+}
+
+/* Tepede haber varsa çentiğin payını o bırakır. Zemini iki kenara kadar uzanır. */
+.ds-safe-area-screen__banner:where([data-edges~='top']) {
+  padding-block-start: env(safe-area-inset-top);
 }
 
 /* Alt parça varsa onun payını kendisi bırakır. */

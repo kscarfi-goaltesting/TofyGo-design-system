@@ -38,7 +38,7 @@ export function VideoPlayer({ title, level = 3, source, captions, poster, onEnd,
       {/* Kapak görseli yoksa bütün kart tek gece yüzeyidir ve köşesinden dev amblem taşar. */}
       <Surface tone="finale" emblem={covered ? 'none' : 'top-right'} rounded={!full} fill={full} padding="none" className={covered ? 'ds-video-player__under' : undefined}>
         <div className="ds-video-player__picture" data-started={started || undefined}>
-          <video ref={video} className="ds-video-player__video" src={source} poster={poster === undefined ? undefined : String(poster)} preload="none" playsInline muted={muted} aria-hidden="true" tabIndex={-1}>
+          <video ref={video} className="ds-video-player__video" src={String(source)} poster={poster === undefined ? undefined : String(poster)} preload="none" playsInline muted={muted} aria-hidden="true" tabIndex={-1}>
             {captions.map(({ source: file, lang, label }) => (
               <track key={file} kind="captions" src={file} srcLang={lang} label={label} />
             ))}

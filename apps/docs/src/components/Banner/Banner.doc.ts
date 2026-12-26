@@ -26,7 +26,7 @@ export default {
     { id: 'one-at-a-time', do: 'Üstte tek şerit, en önemli haber.', dont: 'Üst üste iki şerit.', why: 'Telefonda iki şerit ekranın üçte birini kaplar. Çocuğun yapacağı iş aşağıda kalır.' },
   ],
   behavior: [
-    { topic: 'Yeri', text: 'Uygulama başlığının altında, sayfa içeriğinin üstünde durur. Kaydırınca sayfayla birlikte gider.' },
+    { topic: 'Yeri', text: '`SafeAreaScreen` içinde `banner` alanına verilir. Saatin altından başlar, kaydırınca sayfayla birlikte gider.' },
     { topic: 'Kapanma', text: 'Butona basılınca sayfa hemen yukarı gelir, şerit onun üstünden kayıp çekilir. Hareket bitince `onClose` çağrılır.' },
     { topic: 'Yeniden gösterme', text: 'Uygulama `onClose` gelince şeridi kaldırır, gerekirse sonra yeniden çizer. Şerit kendi kendine geri gelmez.' },
     { topic: 'Dar kap', text: 'Eylem yazının altına iner, kapatma butonu sağ üstte kalır.' },

@@ -4,8 +4,12 @@ declare module '*.webp' {
   export default source;
 }
 
-/** Metro ses dosyasına bir numara verir, `expo-audio` onu kaynak olarak alır. */
+/** Metro ses ve video dosyasına bir numara verir, `expo-audio` ve `expo-video` onu kaynak olarak alır. */
 declare module '*.m4a' {
+  const source: number;
+  export default source;
+}
+declare module '*.mp4' {
   const source: number;
   export default source;
 }

@@ -24,6 +24,7 @@ export default {
     { topic: 'Güvenli alan', text: 'Çentik, alt çubuk ve yatay telefonun yan payı bırakılır. `edges` ile kenar seçilir.' },
     { topic: 'Pay bir kez bırakılır', text: 'İçerideki bileşenler bırakılmış payı sıfır görür. Bırakılmayan kenarı kendileri öğrenir.' },
     { topic: 'Şehir penceresi', text: '`emblem` ile birlikte `city` verilince dev izin parmaklarından şehirler görünür. İçeriğin yarım bıraktığı ekrana dersin şehrini getirir.' },
+    { topic: 'Tepedeki haber', text: '`banner` alanına bir `Banner` verilir. Saatin altından başlar, iki kenara kadar uzanır ve sayfayla birlikte kayar.' },
     { topic: 'Alt parça', text: '`footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar.' },
     { topic: 'İki alt çubuk', text: 'Ana buton menünün üstünde duracaksa `footer` içine önce `ActionBar`, sonra `NavigationBar` yazılır. Alt alta durur, içerik kayarken yerlerinde kalırlar.' },
     { topic: 'Kaydırma', text: 'Telefonda `scroll` verilince içerik kayar, alt parça yerinde durur. Web’de sayfa zaten kayar.' },

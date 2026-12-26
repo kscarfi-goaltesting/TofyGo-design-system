@@ -1,11 +1,13 @@
 // Bütün deponun ESLint ayarı. Sistemin kuralları packages/lint içindedir, biri kapatılırsa nedeni burada yazar.
-import { readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
 import { system } from '@ds/lint';
 import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 const { components } = JSON.parse(readFileSync(new URL('docs/bilesen-matrisi.json', import.meta.url), 'utf8'));
 const adultOnly = components.filter(({ audience }) => !audience.includes('child')).map(({ name }) => name);
+/** Yetişkinin örnek ekranları: hikâyesi öyle söyler. */
+const adultScreens = globSync('apps/docs/src/screens/*/*.stories.tsx', { cwd: import.meta.dirname }).filter((file) => readFileSync(new URL(file, import.meta.url), 'utf8').includes("audience: 'adult'")).map((file) => file.replace(/[^/]+$/, '**'));
 const tests = ['**/*.test.{ts,tsx}', '**/test/**', '**/__mocks__/**'];
 
 /** Yazı kuralı, belgedeki yanlış örnekleri atlayarak. */
@@ -49,9 +51,9 @@ export default tseslint.config(
   ...system.map((config) => ({ ...config, files: ['packages/{core,react,react-native}/src/**/*.{ts,tsx}', 'apps/**/*.{ts,tsx}'], ignores: tests })),
   // Bileşen kodunda stil olmayan nesne ve zamanlayıcı süresi de token'dan gelir.
   { files: ['packages/{react,react-native}/src/**'], ignores: tests, rules: { 'ds/no-raw-value': ['error', { everywhere: true }] } },
-  // Belge ve kitap yetişkine yazılır; yalnızca yetişkinde bulunan bileşenler de.
+  // Belge ve kitap yetişkine yazılır; yalnızca yetişkinde bulunan bileşenler ve ekranlar da.
   {
-    files: ['apps/docs/src/{doc,pages}/**/*.{ts,tsx}', 'apps/docs/.storybook*/**/*.{ts,tsx}', 'apps/kitap/**/*.{ts,tsx}', ...adultOnly.flatMap((name) => [`packages/{react,react-native}/src/${name}/**`, `apps/docs/src/components/${name}/**`])],
+    files: ['apps/docs/src/{doc,pages}/**/*.{ts,tsx}', 'apps/docs/.storybook*/**/*.{ts,tsx}', 'apps/kitap/**/*.{ts,tsx}', ...adultScreens, ...adultOnly.flatMap((name) => [`packages/{react,react-native}/src/${name}/**`, `apps/docs/src/components/${name}/**`])],
     ignores: tests,
     rules: { 'ds/no-forbidden-copy': copy({ audience: 'adult' }) },
   },

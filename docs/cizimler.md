@@ -58,7 +58,7 @@ export function CityStamp({ city }: { city: CityName }) {
 }
 ```
 
-- **Web'de çizimi `<img>` içinde göster.** SVG metnini sayfaya gömme: bir sahne 100 KB yol verisidir ve her kopyası yeniden çizilir.
+- **Web'de kendi yazdığın parçada çizimi `<img>` içinde göster.** SVG metnini sayfaya gömme: bir sahne 100 KB yol verisidir ve her kopyası yeniden çizilir. Kütüphanenin bileşenleri çizimi kendileri koyar.
 - **Native'de boyu hep sen ver.** Görseller üç kat çözünürlüktedir; boy vermezsen damga 720 birim çıkar.
 - **Native'de `load…` işlevi yoktur.** Metro kodu parçalara bölmez; bütün SVG metinleri uygulamaya girerdi.
 - **Dosya gerekiyorsa** `@tofygo/art/assets/stamp/istanbul.svg` gibi bir yol da çalışır.

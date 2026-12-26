@@ -2,6 +2,7 @@ import { page } from 'vitest/browser';
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { ActionBar } from '../ActionBar/ActionBar.tsx';
+import { Banner } from '../Banner/Banner.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { NavigationBar } from '../NavigationBar/NavigationBar.tsx';
@@ -44,6 +45,30 @@ describe('SafeAreaScreen', () => {
     );
     expect(document.documentElement.scrollHeight).toBeGreaterThan(window.innerHeight);
     expect(Math.round(screen.getByTestId('menu').element().getBoundingClientRect().bottom)).toBeLessThanOrEqual(window.innerHeight);
+  });
+
+  it('tepedeki haber kenardan kenara durur ve sayfayla kayar, gidince içerik onun yerine gelir', async () => {
+    await page.viewport(1400, 800);
+    const at = (banner: boolean) => (
+      <SafeAreaScreen testID="screen" banner={banner && <Banner title="No internet right now." testID="banner" />}>
+        {Array.from({ length: 40 }, (_, index) => (
+          <Text key={index}>Stamp {index + 1}</Text>
+        ))}
+      </SafeAreaScreen>
+    );
+    const { container, update } = await render(at(true));
+    const place = (selector: string) => container.querySelector(selector)!.getBoundingClientRect();
+    const first = place('.ds-safe-area-screen__content .ds-text');
+    expect(place('.ds-banner').width).toBe(place('.ds-safe-area-screen').width);
+    expect(place('.ds-banner').top).toBe(0);
+    expect(first.top - place('.ds-banner').bottom).toBe(getTokens({ theme: 'light' }).safeAreaScreen.padding.wide);
+    window.scrollTo({ top: 200, behavior: 'instant' });
+    expect(place('.ds-banner').top).toBe(-200);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const text = container.querySelector('.ds-safe-area-screen__content .ds-text');
+    await update(at(false));
+    expect(container.querySelector('.ds-safe-area-screen__content .ds-text')).toBe(text);
+    expect(place('.ds-safe-area-screen__content .ds-text').top).toBe(getTokens({ theme: 'light' }).safeAreaScreen.padding.wide);
   });
 
   it('iki alt çubuk alt alta durur, sayfa kayarken ikisi de ekranın dibinde kalır', async () => {

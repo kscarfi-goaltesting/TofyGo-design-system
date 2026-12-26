@@ -402,47 +402,49 @@ export function ClassPage({ className, subject, members, tasks, library, history
   };
 
   return (
-    <Stack gap="none" align="stretch" grow>
-      {notice && !isNoticed && <Banner icon={MegaphoneIcon} title={notice.title} description={notice.description} onClose={() => setNoticed(true)} />}
-      <SafeAreaScreen width="wide" scroll footer={!wide && (tab === 'children' || tab === 'tasks') && giveTask && <ActionBar>{giveTask}</ActionBar>}>
-        <Stack gap="xs" align="stretch">
-          <Breadcrumbs size="sm" items={[{ id: 'home', label: 'Home' }, { id: 'classes', label: 'Classes' }, { id: 'class', label: className }]} onPress={onGo} />
-          <PageHeader title={className} description={everyone.length > 0 ? `${everyone.length} children · ${subject}` : subject} action={wide ? giveTask : inviteButton} />
+    <SafeAreaScreen
+      width="wide"
+      scroll
+      banner={notice && !isNoticed && <Banner icon={MegaphoneIcon} title={notice.title} description={notice.description} onClose={() => setNoticed(true)} />}
+      footer={!wide && (tab === 'children' || tab === 'tasks') && giveTask && <ActionBar>{giveTask}</ActionBar>}
+    >
+      <Stack gap="xs" align="stretch">
+        <Breadcrumbs size="sm" items={[{ id: 'home', label: 'Home' }, { id: 'classes', label: 'Classes' }, { id: 'class', label: className }]} onPress={onGo} />
+        <PageHeader title={className} description={everyone.length > 0 ? `${everyone.length} children · ${subject}` : subject} action={wide ? giveTask : inviteButton} />
+      </Stack>
+      {wide && !isNew && (
+        <Stack direction="horizontal" gap="sm" justify="between">
+          {members ? <AvatarGroup label={`Children in ${className}`} avatars={everyone} max={8} /> : <Skeleton kind="avatar" />}
+          {inviteButton}
         </Stack>
-        {wide && !isNew && (
-          <Stack direction="horizontal" gap="sm" justify="between">
-            {members ? <AvatarGroup label={`Children in ${className}`} avatars={everyone} max={8} /> : <Skeleton kind="avatar" />}
-            {inviteButton}
-          </Stack>
-        )}
-        <Tabs
-          label={className}
-          value={tab}
-          onChange={setTab}
-          tabs={[
-            { id: 'children', label: 'Children', content: pages.children },
-            { id: 'tasks', label: 'Tasks', content: pages.tasks, disabled: !members },
-            { id: 'files', label: 'Files', content: pages.files, disabled: !members },
-            { id: 'history', label: 'History', content: pages.history, disabled: !members },
-          ]}
-        />
-        <Dialog open={asks === 'invite'} onOpenChange={() => setAsks(undefined)} title={`Invite to ${className}`}>
-          <Invite className={className} {...invite} />
-        </Dialog>
-        <Dialog
-          open={asks === 'task'}
-          onOpenChange={() => setAsks(undefined)}
-          title={`Give a task to ${whoIs(group)}`}
-          description={`It opens ${taskDay === today() ? 'today' : `on ${dayName(taskDay)}`}. There is no time limit.`}
-          actions={
-            <Button size="md" onPress={give}>
-              Give the task
-            </Button>
-          }
-        >
-          <Select label="Task" options={library.map(({ id, title }) => ({ value: id, label: title }))} value={task} onChange={setTask} />
-        </Dialog>
-      </SafeAreaScreen>
-    </Stack>
+      )}
+      <Tabs
+        label={className}
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { id: 'children', label: 'Children', content: pages.children },
+          { id: 'tasks', label: 'Tasks', content: pages.tasks, disabled: !members },
+          { id: 'files', label: 'Files', content: pages.files, disabled: !members },
+          { id: 'history', label: 'History', content: pages.history, disabled: !members },
+        ]}
+      />
+      <Dialog open={asks === 'invite'} onOpenChange={() => setAsks(undefined)} title={`Invite to ${className}`}>
+        <Invite className={className} {...invite} />
+      </Dialog>
+      <Dialog
+        open={asks === 'task'}
+        onOpenChange={() => setAsks(undefined)}
+        title={`Give a task to ${whoIs(group)}`}
+        description={`It opens ${taskDay === today() ? 'today' : `on ${dayName(taskDay)}`}. There is no time limit.`}
+        actions={
+          <Button size="md" onPress={give}>
+            Give the task
+          </Button>
+        }
+      >
+        <Select label="Task" options={library.map(({ id, title }) => ({ value: id, label: title }))} value={task} onChange={setTask} />
+      </Dialog>
+    </SafeAreaScreen>
   );
 }

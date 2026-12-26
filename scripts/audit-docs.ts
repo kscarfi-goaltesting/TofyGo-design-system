@@ -372,6 +372,17 @@ const drawings = (page: Page) =>
       const numbers = [...stage.querySelectorAll('.doc-anatomy__number')];
       const listed = anatomy.querySelectorAll('.doc-anatomy__item').length;
       if (numbers.length !== listed) say('Parçaları', `listede ${listed} numara var, çizimde ${numbers.length}`);
+      // Numara, ölçüldüğü anki parçayı değil sayfada duran parçayı gösterir: bileşen sonradan biçim değiştirdiyse çizim eskidir.
+      const marked = [...stage.querySelectorAll('.doc-anatomy__part')];
+      if (marked.length === listed)
+        for (const [index, item] of anatomy.querySelectorAll('.doc-anatomy__item').entries()) {
+          const selector = item.querySelector('.doc-anatomy__selector')!.textContent!.replace(/\.[a-z]+-/g, '.ds-');
+          const own = [...live.querySelectorAll(selector), ...document.querySelectorAll(`body > :not(#storybook-root):not(#storybook-docs) ${selector}`)].find((el) => el.getClientRects().length > 0);
+          if (!own) { say('Parçaları', `${index + 1} numaranın parçası çizimde yok: ${selector}`); continue; }
+          const [now, then] = [shownIn(live, own, own.getBoundingClientRect()), marked[index]!.getBoundingClientRect()];
+          const off = Math.round(Math.max(then.left - now.left, now.right - then.right, then.top - now.top, now.bottom - then.bottom));
+          if (now.right > now.left && now.bottom > now.top && off > 6) say('Parçaları', `${index + 1} numara parçanın eski yerini gösteriyor, ${off} px uzakta: ${selector}`);
+        }
       const [view, box] = [scroller.getBoundingClientRect(), stage.getBoundingClientRect()];
       const hint = scroller.scrollWidth > scroller.clientWidth + 1 && !!anatomy.querySelector('.doc-anatomy__hint');
       const far = numbers.filter((number) => { const at = number.getBoundingClientRect(); return at.top < box.top - 1 || at.bottom > box.bottom + 1 || at.left < box.left - 1 || at.right > box.right + 1 || (!hint && (at.left < view.left - 1 || at.right > view.right + 1)); });
@@ -397,6 +408,10 @@ const drawings = (page: Page) =>
     for (const measure of document.querySelectorAll('.doc-measure')) {
       const [stage, root] = [measure.querySelector('.doc-measure__stage')!.getBoundingClientRect(), measure.querySelector('[data-doc-measured]')];
       if (!root) continue;
+      // İşaretler ölçüldüğü andaki bileşenindir: bileşen sonradan kayar ya da boy değiştirirse çizim eskidir.
+      const [body, own] = [measure.querySelector('.doc-measure__body')!.getBoundingClientRect(), root.getBoundingClientRect()];
+      const moved = Math.round(Math.max(Math.abs(own.x - body.x), Math.abs(own.y - body.y), Math.abs(own.width - body.width), Math.abs(own.height - body.height)));
+      if (moved > 2) say('Ölçüler', `bileşen ölçüldüğü yerden ya da boydan ${moved} px uzakta`);
       const all = (selector: string) => [...measure.querySelectorAll(selector)].filter(seen);
       const [lines, areas, numbers] = ['.doc-measure__line path', '.doc-measure__strip, .doc-measure__frame', '.doc-measure__number'].map((selector) => all(selector).map((el) => el.getBoundingClientRect())) as [DOMRect[], DOMRect[], DOMRect[]];
       const [names, listed] = [all('.doc-measure__tag'), measure.querySelectorAll('.doc-measure__tag, .doc-measure__item').length];
@@ -405,11 +420,11 @@ const drawings = (page: Page) =>
       const clipped = (parts: { el: Element; box: DOMRect }[]) => parts.map(({ el, box }) => shownIn(root, el, box)).filter((own) => !own.hidden && own.right - own.left > 1 && own.bottom - own.top > 1);
       const drawn = clipped([...linesOf(root), ...boxed(partsOf(root))]);
       // Zemini olmayan butonun kutusu da ölçülür.
-      const body = around([root.getBoundingClientRect(), ...drawn, ...clipped(boxed([...root.querySelectorAll('button, a')].filter(seen)))]);
-      const stray = Math.max(0, ...areas.map((own) => away(own, body)));
+      const reach = around([own, ...drawn, ...clipped(boxed([...root.querySelectorAll('button, a')].filter(seen)))]);
+      const stray = Math.max(0, ...areas.map((area) => away(area, reach)));
       if (stray > 2) say('Ölçüler', `bileşenin ${stray} px dışında boyanan yer`);
       // Boyun ve enin çizgisi bileşenin hemen dışında durur.
-      const lost = Math.max(0, ...lines.map((own) => away(own, around([body, ...areas]))));
+      const lost = Math.max(0, ...lines.map((line) => away(line, around([reach, ...areas]))));
       if (lost > 24) say('Ölçüler', `bileşenin ${lost} px dışında duran çizgi`);
       const words = names.flatMap(linesOf);
       const hits = (box: DOMRect, by = 0) => (own: Edges) => Math.min(box.right, own.right + by) - Math.max(box.left, own.left - by) > 2 && Math.min(box.bottom, own.bottom + by) - Math.max(box.top, own.top - by) > 2;

@@ -282,19 +282,21 @@ interface Screen {
   text: string;
   /** Belgesinde `device: 'phone'` yazan ekran kitapta da telefon genişliğinde durur. */
   phone: boolean;
-  stories: { id: string; name: string; text: string }[];
+  stories: { id: string; name: string; text: string; web: boolean; native: boolean }[];
 }
 const screenLook: Record<string, { tone: Tone; icon: string; rules: string[] }> = {
   karsilama: { tone: 'welcome', icon: 'hand', rules: ['Çocuktan ad, okul ya da adres istenmez.', 'Her adımda tek ana buton vardır.', 'İlk damga hemen basılır; çocuk yolculuğun nereye gittiğini görür.'] },
   soru: { tone: 'brand', icon: 'circle-question', rules: ['Tofy, cevap verilmeden önce ekranda durmaz.', 'İlk yanlışta doğru şık açılmaz.', 'Çocuk çıkarken soru sorulmaz.'] },
   cevap: { tone: 'success', icon: 'check', rules: ['Sonuç renk, işaret ve cümleyle birlikte anlatılır.', 'Şıklar yerinden oynamaz.', 'Dokunuş hareketi sonuna götürür; çocuk beklemez.'] },
   konusma: { tone: 'play', icon: 'microphone', rules: ['Duyulmayan söz yanlış sayılmaz.', 'Yardım basamak basamak artar: örnek, yavaş örnek, başka bir yol.', 'Mikrofon izni ekran açılınca değil, ilk dokunuşta istenir.'] },
+  oyunlar: { tone: 'play', icon: 'gamepad', rules: ['Can, süre ve puan yoktur; ilerleme yalnızca artar.', 'Yanlış parça sarı olur, çocuk beklemeden yeniden dener.', 'Geri butonu yüklenirken ve bağlantı yokken de durur.'] },
   pasaport: { tone: 'finale', icon: 'passport', rules: ['Basılan damga hiç silinmez.', 'Gidilmeyen şehir kilitli görünmez.', 'Gelinmeyen gün boş kalır, eksik sayılmaz.'] },
   'gun-sonu': { tone: 'finale', icon: 'moon', rules: ['“Bir tane daha” denmez; kapatmak ödüldür.', 'Yalnızca bugün bitenler söylenir.', 'Tofy ancak veda ederken gelir ve dinlenir.'] },
   'ebeveyn-raporu': { tone: 'notice', icon: 'house', rules: ['Yüzde, sıralama ve kıyas yoktur.', 'Rapor yapılacak tek işle biter.', 'Tofy bu ekranda durmaz.'] },
   ayarlar: { tone: 'calm', icon: 'settings', rules: ['Sesler kapalı başlar; karar vermeden önce örnek dinlenir.', 'Çocuk bu ekrana ebeveyn kapısından geçmeden gelmez.', 'Silme en sonda durur, buton ne sileceğini söyler.'] },
-  'sinif-formu': { tone: 'page', icon: 'class', rules: ['Hata yalnızca gönderince çıkar, düzelince hemen kalkar.', 'Her hata alanının altında ve üstteki özette aynı cümledir.', 'Silme buton üstünde ne sileceğini söyler.'] },
   'ogretmen-paneli': { tone: 'record', icon: 'chalkboard-user', rules: ['Çocuklar ada göre dizilir; puan sütunu yoktur.', 'Her bölüm sıradaki adımı söyler.', 'Tofy bu ekranda durmaz.'] },
+  sinif: { tone: 'record', icon: 'child', rules: ['Çocuklar ada göre dizilir; puan, sıra ve yüzde yoktur.', 'Görev butonu kime gideceğini basmadan önce yazar.', 'Geri alınabilen iş sorulmaz, bildirim geri getirir.'] },
+  'sinif-formu': { tone: 'page', icon: 'class', rules: ['Hata yalnızca gönderince çıkar, düzelince hemen kalkar.', 'Her hata alanının altında ve üstteki özette aynı cümledir.', 'Silme buton üstünde ne sileceğini söyler.'] },
 };
 export function screens(): Screen[] {
   const base = `${root}apps/docs/src/screens/`;
@@ -305,8 +307,13 @@ export function screens(): Screen[] {
     const source = readFileSync(story, 'utf8');
     const id = /id: 'ekranlar-([\w-]+)'/.exec(source)?.[1];
     const title = /title: 'Ekranlar\/([^']+)'/.exec(source)?.[1];
-    if (!id || !title || !screenLook[id]) return [];
-    const stories = [...source.matchAll(/(?:\/\*\* ([^\n]*?) \*\/\n)?export const (\w+)/g)].map(([, text, story]) => ({ id: `ekranlar-${id}--${kebab(story!)}`, name: story!, text: text ?? '' }));
+    if (!id || !title) throw new Error(`${story}: ekranın \`id\`si ya da \`title\`ı okunamadı, kitapta sayfası olmazdı.`);
+    if (!screenLook[id]) throw new Error(`apps/kitap/src/sayfalar.ts: "${id}" ekranı \`screenLook\` içinde yok, kitapta sayfası olmazdı.`);
+    // Tek platformun hikâyesi ayrı dosyadadır ve yalnızca o platformun sekmesinde açılır.
+    const stories = ([['', true, true], ['.web', true, false], ['.native', false, true]] as const).flatMap(([platform, web, native]) => {
+      const own = `${base}${name}/${name}${platform}.stories.tsx`;
+      return existsSync(own) ? [...readFileSync(own, 'utf8').matchAll(/(?:\/\*\* ([^\n]*?) \*\/\n)?export const (\w+)/g)].map(([, text, story]) => ({ id: `ekranlar-${id}--${kebab(story!)}`, name: story!, text: text ?? '', web, native })) : [];
+    });
     const text = new RegExp(`/\\*\\* ([^\\n]*?) \\*/\\nexport function ${name}\\b`).exec(readFileSync(file, 'utf8'))?.[1] ?? '';
     const phone = readFileSync(`${base}${name}/${name}.doc.ts`, 'utf8').includes("device: 'phone'");
     return [{ id, title, story: stories[0]!.id, file, text, phone, stories }];
@@ -314,7 +321,28 @@ export function screens(): Screen[] {
   const order = Object.keys(screenLook);
   return found.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 }
-const storyNames: Record<string, string> = { Default: 'İlk hâli', Correct: 'Doğru cevap', NotYet: 'Henüz değil' };
+const storyNames: Record<string, string> = {
+  Default: 'İlk hâli',
+  Correct: 'Doğru cevap',
+  NotYet: 'Henüz değil',
+  Loading: 'Yüklenirken',
+  Offline: 'Bağlantı yokken',
+  FirstOpen: 'İlk açılış',
+  FirstVisit: 'İlk ziyaret',
+  LastStep: 'Son adım',
+  NewClass: 'Yeni sınıf',
+  QuietWeek: 'Sessiz hafta',
+  Refreshed: 'Aşağı çekince yenilenir',
+  Swipe: 'Satır kaydırılır',
+  WithKeyboard: 'Klavye açıkken',
+  WebPage: 'Web sitesinde',
+};
+/** Kitap Türkçedir: hikâyenin İngilizce adı başlığa çıkmaz. */
+function storyTitle(name: string): string {
+  const title = storyNames[name];
+  if (!title) throw new Error(`apps/kitap/src/sayfalar.ts: "${name}" hâlinin Türkçe adı \`storyNames\` içinde yok.`);
+  return title;
+}
 function screenPage(screen: Screen): string {
   const path = `ekranlar/${screen.id}.md`;
   const code = readFileSync(screen.file, 'utf8');
@@ -325,7 +353,7 @@ function screenPage(screen: Screen): string {
     front({ description: screen.text, icon: look.icon, tone: look.tone, keywords: [screen.title, 'örnek ekran'] }) + `\n# ${screen.title}`,
     `[Bu ekranı Storybook'ta](${storybook(`ekranlar-${screen.id}--belge`)}) telefon, tablet ve masaüstü boyunda deneyin.`,
     '## Canlı ekran',
-    ...(screen.stories.length > 1 ? screen.stories.flatMap((story) => [`### ${storyNames[story.name] ?? story.name}`, story.text, live(story.id, platforms)]) : [live(screen.story, platforms)]),
+    ...(screen.stories.length > 1 ? screen.stories.flatMap((story) => [`### ${storyTitle(story.name)}`, story.text, live(story.id, { ...platforms, web: story.web, native: story.native })]) : [live(screen.story, platforms)]),
     'React Native sekmesi tarayıcıdaki önizlemedir. Ekrandaki veri örnektir.',
     '## Bu ekranın kuralları',
     list(look.rules),

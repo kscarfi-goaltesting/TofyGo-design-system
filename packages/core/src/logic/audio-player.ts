@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import type { AudioSource, SharedAudio } from '../components/shared.ts';
+import type { AudioSource, SharedAudio, VideoSource } from '../components/shared.ts';
 import { useLatest, useMachine, type MachineSpec } from './machine.ts';
 import { soundGate, type SoundGate } from './sound-gate.ts';
 
@@ -36,7 +36,7 @@ export interface VideoAdapter extends AudioAdapter {
 }
 
 /** Video katmanını kuran işlev. İlk dokunuşta çağrılır; video önceden indirilmez. */
-export type CreateVideo = (source: string, emit: (event: AudioAdapterEvent) => void) => VideoAdapter;
+export type CreateVideo = (source: VideoSource, emit: (event: AudioAdapterEvent) => void) => VideoAdapter;
 
 /** Sesin hâli. */
 export type AudioPhase = 'idle' | 'loading' | 'playing' | 'paused' | 'ended' | 'error';

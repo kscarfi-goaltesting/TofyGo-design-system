@@ -3,9 +3,9 @@ import { kebab } from '../kebab.ts';
 import { Graph, order, strata, type Node } from './graph.ts';
 import { DocLink } from './layout.tsx';
 import { useDocGlobals, useOtherBrand } from './scope.tsx';
-import { unseen, ways } from './screen-ways.ts';
+import { ways } from './screen-ways.ts';
 import { devices } from './screen.tsx';
-import { webUrl } from './stage.tsx';
+import { nativeUrl, webUrl } from './stage.tsx';
 import { curve, Lines, Ring, type Spot } from './threads.tsx';
 import { useLinks } from './token-table.ts';
 import { mapUrl } from './urls.ts';
@@ -120,13 +120,16 @@ export function InScreen({ id }: { id: string }) {
   const other = useOtherBrand();
   const way = ways[id];
   const tries = useMemo(() => {
-    const reach = new Set(unseen.has(id) ? [] : new Graph(Graph.ofPieces(links)).reach(id).map((node) => node.id));
+    const reach = new Set(new Graph(Graph.ofPieces(links)).reach(id).map((node) => node.id));
     return (
       links.pieces
-        .filter((piece) => piece.layer === 'screen' && reach.has(piece.id) && (!way?.screen || piece.id === `screen/${way.screen}`))
+        // Yolu yazılan ekranda bağa bakılmaz: harf taşını ekran değil, içindeki oyun dizer.
+        .filter((piece) => piece.layer === 'screen' && (way?.screen ? piece.id === `screen/${way.screen}` : reach.has(piece.id)))
         // Bileşeni kendisi kullanan ekran, bir parçanın içinden kullanandan önce gelir.
         .sort((a, b) => Number(b.uses.includes(id)) - Number(a.uses.includes(id)))
-        .flatMap(({ name, stories = [] }) => stories.map((story) => ({ name, story })))
+        .flatMap(({ name, stories = [], native = [] }) => [...stories.map((story) => ({ name, story, url: webUrl })), ...native.map((story) => ({ name, story, url: nativeUrl }))])
+        // Telefonun kendi hikâyesi yalnızca adıyla istenince açılır.
+        .filter(({ story, url }) => (way?.story ? story.endsWith(`--${way.story}`) : url === webUrl))
     );
   }, [links, id, way]);
   const [turn, setTurn] = useState(0);
@@ -172,7 +175,7 @@ export function InScreen({ id }: { id: string }) {
       <div className="doc-glimpse__device">
         <div className="doc-glimpse__screen" inert>
           {/* Çerçeve kendi basar: araç çubuğunda ses açık olsa da bu basışlar duyulmaz. */}
-          <iframe key={shown.story} src={webUrl(shown.story, { ...globals, sound: 'off' })} title={`${id}, ${shown.name} ekranında`} loading="lazy" tabIndex={-1} onLoad={way?.brief ? undefined : (event) => find(event.currentTarget)} />
+          <iframe key={shown.story} src={shown.url(shown.story, { ...globals, sound: 'off' })} title={`${id}, ${shown.name} ekranında`} loading="lazy" tabIndex={-1} onLoad={way?.brief ? undefined : (event) => find(event.currentTarget)} />
           {marks.map((box, index) => (
             <Ring key={index} box={box} />
           ))}

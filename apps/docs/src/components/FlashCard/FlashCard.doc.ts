@@ -25,7 +25,7 @@ export default {
   ],
   behavior: [
     { topic: 'Dokunma', text: 'Kartın her yeri çevirir. Yeniden dokununca ön yüze döner.' },
-    { topic: 'Boy', text: 'En az 400 px yüksektir. Uzun cümlede iki yüz birlikte uzar.' },
+    { topic: 'Boy', text: 'En az 400 px yüksektir. Alçak ekranda ekranın yarısına iner ve çizimi küçülür, alttaki butona yer kalır.' },
     { topic: 'Pati izi', text: 'Yazının altında kalan boşluktadır, yazıya ve butona değmez. Yazı uzayınca küçülür, yer kalmayınca çizilmez.' },
     { topic: 'Dar kap', text: 'Kart kabını doldurur ve onunla daralır. Geniş yerde 400 px’te durur.' },
     { topic: 'Dil', text: 'Arka yüz Türkçeyse `backLang="tr"` verilir; ekran okuyucu onu Türkçe okur.' },

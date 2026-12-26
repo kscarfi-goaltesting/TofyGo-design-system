@@ -5,7 +5,7 @@ import { PasswordFieldTexts, useControllableState, useMessages, type PasswordFie
 import { CheckCircleIcon, EyeIcon, EyeOffIcon } from '@ds/icons';
 import { useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
-import { useWideItem } from '../internal/container.tsx';
+import { RowContext, useWideItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { useFieldInput, useRoomyInput } from '../internal/field-input.ts';
 import { FieldAction } from '../internal/field-action.tsx';
@@ -34,39 +34,42 @@ export function PasswordField({ value, defaultValue = '', onChange, onBlur, onSu
   const { fontFamily, fontSize } = t.field.type[size];
   return (
     <View style={[{ gap: t.field.gap }, wideItem, style]}>
-      <FieldShell {...field}>
-        <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
-          <TextInput
-            {...input.props}
-            {...useFieldLabel({ ...field, readOnly }, rules?.map((rule) => `${rule.label}, ${rule.met ? messages.ruleMet : messages.ruleNotMet}.`).join(' '))}
-            testID={testID}
-            secureTextEntry={!shown}
-            // Şifre yöneticisi eski şifreyi doldurur ya da yenisini önerir. Yapıştırma engellenmez.
-            autoComplete={purpose === 'new' ? 'new-password' : 'current-password'}
-            autoCapitalize="none"
-            autoCorrect={false}
-            value={text}
-            onChangeText={setText}
-            onBlur={() => {
-              input.props.onBlur();
-              onBlur?.(text);
-            }}
-            onSubmitEditing={() => onSubmit?.(text)}
-            enterKeyHint={onSubmit && 'done'}
-            style={[roomyInput, { fontFamily, fontSize, color: input.color }]}
-          />
-          <FieldAction
-            icon={shown ? EyeOffIcon : EyeIcon}
-            label={shown ? messages.hide : messages.show}
-            onPress={() => {
-              setShown(!shown);
-              announce(shown ? messages.hidden : messages.shown);
-            }}
-            size={size}
-            inactive={disabled}
-          />
-        </FieldBox>
-      </FieldShell>
+      {/* Yeri dıştaki kutu alır: alan onun içinde bir daha yer istemez. */}
+      <RowContext value={false}>
+        <FieldShell {...field}>
+          <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
+            <TextInput
+              {...input.props}
+              {...useFieldLabel({ ...field, readOnly }, rules?.map((rule) => `${rule.label}, ${rule.met ? messages.ruleMet : messages.ruleNotMet}.`).join(' '))}
+              testID={testID}
+              secureTextEntry={!shown}
+              // Şifre yöneticisi eski şifreyi doldurur ya da yenisini önerir. Yapıştırma engellenmez.
+              autoComplete={purpose === 'new' ? 'new-password' : 'current-password'}
+              autoCapitalize="none"
+              autoCorrect={false}
+              value={text}
+              onChangeText={setText}
+              onBlur={() => {
+                input.props.onBlur();
+                onBlur?.(text);
+              }}
+              onSubmitEditing={() => onSubmit?.(text)}
+              enterKeyHint={onSubmit && 'done'}
+              style={[roomyInput, { fontFamily, fontSize, color: input.color }]}
+            />
+            <FieldAction
+              icon={shown ? EyeOffIcon : EyeIcon}
+              label={shown ? messages.hide : messages.show}
+              onPress={() => {
+                setShown(!shown);
+                announce(shown ? messages.hidden : messages.shown);
+              }}
+              size={size}
+              inactive={disabled}
+            />
+          </FieldBox>
+        </FieldShell>
+      </RowContext>
       {rules && (
         <View style={{ gap: token.ruleGap }}>
           {rules.map((rule) => (

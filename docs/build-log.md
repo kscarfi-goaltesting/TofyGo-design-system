@@ -4,6 +4,14 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25 ve 26 Aralık)
 
+**Tek başına doğru duran parça, komşusuyla bozuldu.** Her bileşen kendi sayfasında temizdi. Bir butonun yanına konunca metin alanı 40 piksele, bekleme satırı sıfıra indi. Bunu ancak bütün parçaları kullanan bir ekran yazınca gördük. Kural: bileşen yalnız başına değil, bir komşuyla da ölçülür.
+
+**Dışarıdaki bileşenin ölçüsü içeriye sızdı.** Stil dosyalarındaki özel değişkenler iç içe bileşenlere miras kalır. Aynı kısa adı kullanan iki bileşenden içtekisi dıştakinin genişliğini aldı ve 466 piksel taştı. Kural: bileşen okuduğu her özel değişkeni önce kendi kökünde kurar. Artık bir deneme bunu bütün bileşenlerde arıyor.
+
+**İçe aktarması unutulan bir satır yedi testi düşürdü.** Bir bileşene yeni bir ölçü ekledim, testini yazdım, koşturmadan öbür işe geçtim. Kural: kod değişince önce tip denetimi koşar, test ondan sonra yazılır.
+
+**Belge yapmadığımız bir şeyi söylüyordu.** Duyuru şeridinin sayfası "kaydırınca sayfayla birlikte gider" diyordu, telefonda yerinde kalıyordu. Cümle web'e bakılarak yazılmıştı. Kural: davranış cümlesi iki platformda da denenmeden yazılmaz.
+
 **Kırk birinci ses çalmadı.** Android emülatöründe markanın 54 ses dosyasını art arda açtım; 41. ve 42. açılmadı. Android bir uygulamaya 40 ses kanalı verir. Bıraktığımızı sandığımız oynatıcılar yalnızca listeden siliniyordu, kanalları açık kalıyordu. Testlerimiz bunu göremedi, çünkü sahte telefon `remove()` çağrısını bırakma sayıyordu. Kural: sahte cihazın her davranışı kitaplığın kaynağından okunur, adından tahmin edilmez.
 
 **Görüntü ile ses iki ayrı saatle yürüyordu.** Tofy yürürken ayağı yere sesten önce basıyordu, bazen 50 ms. Ses, çizim yerine konunca kurulan bir zamanlayıcıdan sayılıyordu. Çizimin kendi saati ise kurulurken de işliyordu. Ses şimdi vuruşun çizildiği karede başlıyor. Kural: iki şey aynı anda olacaksa ikisi de aynı saatten okunur.

@@ -4,6 +4,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppProvider, type AppProviderProps } from '@ds/react-native';
 import { audienceFor } from '../../docs/src/audience.ts';
 import { pretendVideo } from '../../docs/src/media/demo-video.tsx';
+import { film } from '../../docs/src/media/film.ts';
+import filmFile from '../../docs/src/media/film/a-morning-in-istanbul.mp4';
+import { createVideo as openVideo } from './adapters/video.tsx';
 import { player } from './player.ts';
 import type { StoryParameters } from './stories.tsx';
 
@@ -12,8 +15,9 @@ const margin = 24;
 /** Kendisi ekran olan bileşenler: örnek ekranlar gibi onların da güvenli payı ve kaydırması kendindedir. */
 const screens = ['safe-area-screen', 'pull-to-refresh', 'keyboard-aware-form'];
 
-/** Hikâyelerin örnek videosu: süre ilerler, görüntü tek karedir. Kareyi HTML yerine native `Image` çizer. */
+/** Örnek film gerçek çalıcıyla oynar. Dosyası olmayan videoda süre ilerler, görüntü tek karedir; kareyi HTML yerine native `Image` çizer. */
 const createVideo: NonNullable<AppProviderProps['createVideo']> = (source, emit) => {
+  if (source === film) return openVideo(filmFile, emit);
   const { view, ...video } = pretendVideo(source, emit);
   const { src } = view.props as { src: ImageSourcePropType };
   return { ...video, view: <Image source={src} resizeMode="cover" accessible={false} style={[StyleSheet.absoluteFill, styles.still]} /> };

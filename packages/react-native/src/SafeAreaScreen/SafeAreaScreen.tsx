@@ -1,5 +1,5 @@
 import { use, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ScrollView, StatusBar, StyleSheet, View, type GestureResponderEvent, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { ScrollView, StatusBar, StyleSheet, View, type GestureResponderEvent, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { screenEdges, surfaceThemes, type SafeAreaScreenProps as CoreSafeAreaScreenProps } from '@ds/core';
 import { Surface } from '../Surface/Surface.tsx';
@@ -17,7 +17,7 @@ const none: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
 /** Saat ve pil, temasını kendi seçen zeminde okunan renktedir. Öteki zeminlerde rengi uygulama verir. */
 const statusBar = { light: 'dark-content', dark: 'light-content' } as const;
 
-export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
+export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, banner, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
   const t = useTokens();
   const { padding: paddings, gap, width: widths } = t.safeAreaScreen;
   const [wide, tall] = [useAtLeast('md'), useAtLeast('md', 'height')];
@@ -36,8 +36,7 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, f
   const room = useMemo(() => ({ side: padding, bottom, safe }), [padding, bottom, safe]);
   const bar = useMemo(() => ({ width: widths[width], side: padding, leaveHeadroom }), [widths, width, padding]);
   const ground = tone && surfaceThemes[tone];
-  const content = { flexGrow: 1, gap, paddingTop: padding, paddingHorizontal: padding, paddingBottom: bottom };
-  const inside = [styles.content, { maxWidth: widths[width] + padding * 2 }];
+  const content = [styles.content, { flexGrow: 1, gap, paddingTop: padding, paddingHorizontal: padding, maxWidth: widths[width] + padding * 2 }];
 
   return (
     <WindowInsetsContext value={windowInsets}>
@@ -48,11 +47,17 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, f
           <View style={[styles.fill, { paddingTop: kept.top, paddingLeft: kept.left, paddingRight: kept.right }]}>
             <SafeAreaInsetsContext value={left}>
               {scroll ? (
-                <Scroller content={[inside, content]}>{children}</Scroller>
+                <Scroller bottom={bottom}>
+                  {banner}
+                  <View style={content}>{children}</View>
+                </Scroller>
               ) : (
-                <ScreenContext value={room}>
-                  <View style={[inside, content, styles.fill]}>{children}</View>
-                </ScreenContext>
+                <>
+                  {banner}
+                  <ScreenContext value={room}>
+                    <View style={[content, styles.fill, { paddingBottom: bottom }]}>{children}</View>
+                  </ScreenContext>
+                </>
               )}
             </SafeAreaInsetsContext>
           </View>
@@ -116,7 +121,7 @@ function useTouchedInView() {
 }
 
 /** Kayarken yalnızca bu parça yenilenir. */
-function Scroller({ content, children }: { content: StyleProp<ViewStyle>; children: ReactNode }) {
+function Scroller({ bottom, children }: { bottom: number; children: ReactNode }) {
   const { scrolls, view } = useEdges(true);
   const { reveal, pressed, handlers: touched } = useTouchedInView();
   const { focus, ring } = useScrollRing();
@@ -126,7 +131,7 @@ function Scroller({ content, children }: { content: StyleProp<ViewStyle>; childr
       <ScrollView
         style={[styles.fill, noRing]}
         {...focus}
-        contentContainerStyle={content}
+        contentContainerStyle={[styles.scrolled, { paddingBottom: bottom }]}
         keyboardShouldPersistTaps="handled"
         tabIndex={scrolls ? 0 : undefined}
         {...view}
@@ -152,5 +157,6 @@ function Scroller({ content, children }: { content: StyleProp<ViewStyle>; childr
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   fill: { flex: 1, minHeight: 0 },
+  scrolled: { flexGrow: 1 },
   content: { width: '100%', alignSelf: 'center' },
 });

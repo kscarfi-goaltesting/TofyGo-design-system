@@ -32,7 +32,7 @@ export default {
     { topic: 'Sürükleme', text: "Web'de görselden tutulur. Native'de kart kısa bir an basılı tutulunca kalkar, ekran kaydırması bozulmaz." },
     { topic: 'Uzun metin', text: 'Karenin altındaki yazı alt satıra iner. Aynı sıradaki kareler birlikte uzar.' },
     { topic: 'Boş hâl', text: 'Yoktur: en az iki kare verilir. Çizimi olmayan karede yalnızca yazı durur.' },
-    { topic: 'Hata hâli', text: 'Yanlış sıra kırmızı olmaz. Yerini bulan kareler kalır, öbürleri yeniden taşınır.' },
+    { topic: 'Hata hâli', text: 'Yanlış sıra kırmızı olmaz, yumuşak bir ses duyulur. Yerini bulan kareler kalır, öbürleri yeniden taşınır.' },
   ],
   motion: {
     story: 'Playable',

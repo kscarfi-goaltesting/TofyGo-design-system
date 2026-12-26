@@ -361,19 +361,16 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     // Grubun kesik çerçevesi de numaraların yerinden yemez.
     const held = doc.parts.map(({ selector }) => live.parentElement!.querySelector(selector));
     const grouped = held.some((part, index) => part && !filled(part) && (framed[index] || held.some((other) => other && other !== part && part.contains(other))));
-    const edges = (stage: number) => (marginOf(stage) + (grouped ? loose : 0)) * 2;
-    const room = box.clientWidth - edges(box.clientWidth);
+    const free = box.clientWidth - marginOf(box.clientWidth) * 2;
+    const room = free - (grouped ? loose * 2 : 0);
     const seen = (scope: ParentNode, selector: string) => [...scope.querySelectorAll(selector)].find((element) => element.getClientRects().length > 0) ?? null;
     const find = (selector: string) => seen(live.parentElement!, selector) ?? seen(document, `body > :not(#storybook-root):not(#storybook-docs) ${selector}`);
     const fluid = doc.width !== undefined || doc.parts.some(({ selector }) => live.querySelector(selector)?.getBoundingClientRect().width === 0) || isFluid(live);
     const wish = fluid ? (doc.width ?? Math.min(widest, Math.max(room, narrowest))) : live.getBoundingClientRect().width;
     const known = chosen.current?.stage === box.clientWidth ? chosen.current : undefined;
     const width = known?.width ?? Math.min(wish, room);
-    const lay = (next: number, space: number) => {
-      const scale = next > space ? space / next : Math.min(largest, Math.max(1, Math.min(wanted, space) / next));
-      // Eni yüzdeyle yazılan bileşen (pasaport sayfası) küçülünce yeniden genişler: eni burada sabitlenir.
-      if (fluid || next !== wish || next > space) live.style.inlineSize = `${next}px`;
-      live.style.zoom = String(scale);
+    /** Parçalar ve numaraların dışında duracağı yer (`whole`). */
+    const read = () => {
       const found = doc.parts.map(({ selector }) => find(selector));
       const corner = frameOf();
       // Köşeden taşan işaret de bileşendendir: numara onun da dışında durur.
@@ -381,19 +378,37 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
       const body = { x: outer.x - corner.x, y: outer.y - corner.y, width: outer.width, height: outer.height };
       const parts = readParts(live, found, framed, { x: -corner.x, y: -corner.y }, body);
       // Numaralar kesik çerçevenin de dışında durur.
-      const whole = around([body, ...parts.flatMap((part) => (part?.group ? [part.box] : []))])!;
-      return { parts, whole, corner, scale, lack: 2 * Math.max(0, marginOf(corner.width) - Math.min(whole.x, corner.width - whole.right)) };
+      return { parts, corner, whole: around([body, ...parts.flatMap((part) => (part?.group ? [part.box] : []))])! };
     };
-    let laid = lay(width, room);
+    const lay = (next: number, space: number) => {
+      const scale = next > space ? space / next : Math.min(largest, Math.max(1, Math.min(wanted, space) / next));
+      // Eni yüzdeyle yazılan bileşen (pasaport sayfası) küçülünce yeniden genişler: eni burada sabitlenir.
+      if (fluid || next !== wish || next > space) live.style.inlineSize = `${next}px`;
+      live.style.zoom = String(scale);
+      const laid = read();
+      return { ...laid, scale, lack: 2 * Math.max(0, marginOf(laid.corner.width) - Math.min(laid.whole.x, laid.corner.width - laid.whole.right)) };
+    };
+    const space = known?.width ? free : room;
+    let laid = lay(width, space);
     // Bileşenin kutusundan taşan zemini (seçili satır) numaranın yerini almaz: kabını dolduran bileşen o kadar daralır, kendi eni olan o kadar küçülür.
-    if (laid.lack > 2 && !known?.width) laid = lay(fluid || width < wish ? width - laid.lack / laid.scale : width, room - laid.lack);
+    // Denenip seçilen en daralmaz, yoksa bileşen başka bir biçime geçebilir: yazısı okunur kaldığı sürece küçülür.
+    if (laid.lack > 2 && known?.width) laid = lay(width, Math.max(space - laid.lack, width * leastScale(live)));
+    else if (laid.lack > 2) laid = lay(fluid || width < wish ? width - laid.lack / laid.scale : width, space - laid.lack);
     const placed = placeNumbers(laid.parts, laid.whole, laid.corner, { beside: besideOf(box.clientWidth) });
     setSpots(placed);
     setRest(placed.some((spot) => spot && spot.at.x + radius > (scroller.current?.clientWidth ?? 0)));
     delete box.dataset.measuring;
     if (busy.current || (known && !again)) return;
 
-    const look = () => ({ parts: doc.parts.filter(({ selector }) => find(selector)).length, broken: brokenIn(live) });
+    const look = () => {
+      const [{ corner, whole }, own] = [read(), live.getBoundingClientRect()];
+      return {
+        parts: doc.parts.filter(({ selector }) => find(selector)).length,
+        broken: brokenIn(live),
+        /** Kutusundan yana taşan pay, kesik çerçeveler de içinde. */
+        over: 2 * Math.max(0, own.x - corner.x - whole.x, whole.right - own.right + corner.x),
+      };
+    };
     const wear = async (next: number) => {
       // Sahneden geniş en denenirken bileşenin kendi üst sınırı (kabın yüzde yüzü) onu geri daraltmasın.
       Object.assign(live.style, { zoom: '', inlineSize: `${next}px`, maxInlineSize: 'none' });
@@ -420,7 +435,10 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
       const best = await wear(most);
       const stands = (state: typeof now) => state.parts >= best.parts && state.broken <= best.broken;
       // Eksik parça bu arada gelmiş olabilir (resmi geç yüklenen damganın mürekkebi): sahnenin enine bir kez daha bakılır.
-      if (stands(now) || stands(await wear(width))) return choose(now);
+      if (stands(now)) return choose(now);
+      const second = await wear(width);
+      // Daraltılan bileşenin eni burada sabitlenir. Kendi eninde duran sabitlenmez, geç gelen yazı tipiyle açılabilsin.
+      if (stands(second)) return choose(second, fluid || width < wish ? width : undefined);
       const fits = (next: number) => next * leastScale(live) <= room;
       if (fits(most)) return choose(best, most);
       // Sahnenin eni değişince yeniden ölçülür.
@@ -437,9 +455,12 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
         break;
       }
       if (fits(least)) return choose(state, least);
-      const snug = least + edges(0);
-      const open = Math.ceil(box.offsetWidth - box.clientWidth + (snug < phoneWide ? snug : least + edges(phoneWide)));
+      const [wide, border] = [least + state.over, box.offsetWidth - box.clientWidth];
+      const snug = wide + marginOf(0) * 2;
+      const open = Math.ceil(border + (snug < phoneWide ? snug : wide + marginOf(phoneWide) * 2));
       if (box.offsetWidth >= open) return choose(state, least);
+      // Sahne bu en için açılır, orada arama baştan başlamaz.
+      chosen.current = { stage: open - border, width: least, ...state };
       setSlid(open);
       return settled(box);
     };

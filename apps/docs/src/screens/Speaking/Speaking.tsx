@@ -29,7 +29,7 @@ export function Speaking({ words, createSpeech, onDone, onClose }: SpeakingProps
   const wide = useAtLeast('lg');
   const centered = roomy && tall;
   const beside = roomy && (wide || !tall);
-  // Kısa telefonda çizim küçülür: mikrofon ilk bakışta ekrandadır.
+  // Kısa telefonda çizim ve aralar küçülür: mikrofon ve yardımın yeri kaydırmadan ekrandadır.
   const high = useAtLeast('lg', 'height');
   const sample = useAudio(word.audio);
   const speech = useSpeech({ createSpeech, resetKey: word.id });
@@ -46,11 +46,11 @@ export function Speaking({ words, createSpeech, onDone, onClose }: SpeakingProps
     >
       <LessonProgress value={index + (heard ? 1 : 0)} total={words.length} onClose={onClose} />
       <ScreenTransition screenKey={word.id}>
-        <Stack gap={centered ? 'lg' : 'md'} grow justify={centered ? 'center' : 'start'}>
+        <Stack gap={centered ? 'lg' : high ? 'md' : 'sm'} grow justify={centered ? 'center' : 'start'}>
           <QuestionHeader audio={sample} position={`Word ${index + 1} of ${words.length}`}>
             Listen, then say it.
           </QuestionHeader>
-          <Grid maxColumns={beside ? 2 : 1} itemWidth={tall ? 'lg' : 'sm'} gap={centered || high ? 'xl' : 'md'}>
+          <Grid maxColumns={beside ? 2 : 1} itemWidth={tall ? 'lg' : 'sm'} gap={centered ? 'xl' : high || beside ? 'md' : 'sm'}>
             <Stack align={beside ? 'stretch' : 'center'} justify="center">
               <WordCard size={centered || high ? 'lg' : 'md'} text={word.text} word={word.picture} />
             </Stack>

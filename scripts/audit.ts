@@ -164,7 +164,7 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
         if (everyMode(story) && audienceOf(story.id).length !== 1) {
           const broken = await show(page, story, { theme: 'light', contrast: 'normal', audience: 'adult', motion: 'auto' });
           add('yetişkin', broken ? [{ rule: 'error', detail: broken.slice(0, 300) }] : await axeSettled(page));
-          if (!broken) add('yetişkin', await look(page, ['small-text', 'target', 'gap', 'clipped', 'overflow', 'danger']));
+          if (!broken) add('yetişkin', await inspectSettled(page, ['small-text', 'target', 'gap', 'clipped', 'overflow', 'danger']));
         }
         if (wants('motion') && !(await show(page, story, { theme: 'light', contrast: 'normal', audience: 'child', motion: 'reduce' }))) add('azaltılmış hareket', await look(page, ['motion']));
       }

@@ -2,7 +2,9 @@
   display: block;
 }
 
-.ds-art:where([data-ready]) {
+/* Renkli lekenin üstündeki çizim tek başına belirir: leke baştan beri yerindedir, sönüp yanmaz. */
+.ds-art:where([data-ready]:not(.ds-spot)),
+.ds-spot:where([data-ready]) > :where(svg) {
   animation: ds-fade var(--ds-motion-fade) backwards;
 }
 

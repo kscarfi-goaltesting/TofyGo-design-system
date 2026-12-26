@@ -43,10 +43,10 @@ export function FeedbackBar({ keepSpace = false, testID, style, ref, ...content 
   const insets = use(SafeAreaInsetsContext);
   const { padding } = t.feedbackBar;
   // Karakterin başına yer: ekranın altındaki yuvada SafeAreaScreen bırakır, başka yerde çubuğun kendisi. Son şık başın arkasında kalmaz.
-  // Çubuk kapalıyken de istenir: açılınca içerik kaymaz.
+  // Çubuk kapalıyken yalnızca `keepSpace` ister: boş duran yer kısa telefonda ekranı kaydırırdı.
   const leaveHeadroom = use(BarContext)?.leaveHeadroom;
   const above = leaveHeadroom ? 0 : t.space.md;
-  const tall = keepSpace || (hasCharacter && content.character !== false);
+  const tall = keepSpace || (isMounted && roomy);
   useLayoutEffect(() => {
     leaveHeadroom?.(tall);
     return () => leaveHeadroom?.(false);

@@ -11,6 +11,8 @@ export interface Piece {
   uses: string[];
   /** Ekranın hikâyeleri, sırasıyla: `ekranlar-karsilama--default`. Bileşeninki adından bulunur. */
   stories?: string[];
+  /** Yalnızca telefon önizlemesinde çizilen hikâyeleri. */
+  native?: string[];
 }
 
 /** Token'ı okuyan parça ve kullandığı CSS özellikleri. Özellik yoksa token kodda okunur. `*`: bütün bileşenlerin ortak stili. */

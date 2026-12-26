@@ -47,7 +47,7 @@ export default {
   accessibility: {
     keyboard: [],
     says: ['No stamps yet. Where first?, region', 'Pick a city, button'],
-    notes: ['Çizim süstür, okunmaz.'],
+    notes: ['Çizim süstür, okunmaz.', 'Web’de adı cümlesi olan bir bölgedir. Telefonda bölge yoktur, cümle başlık olarak okunur.'],
   },
   related: ['OfflineState', 'Skeleton', 'CharacterStage', 'PassportPage'],
 } satisfies ComponentDoc;

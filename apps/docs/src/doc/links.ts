@@ -265,12 +265,15 @@ export async function readLinks(brand?: string): Promise<Links> {
     }
   const screens = `${root}apps/docs/src/screens`;
   for (const { name } of readdirSync(screens, { withFileTypes: true }).filter((entry) => entry.isDirectory())) {
-    const stories = readFileSync(`${screens}/${name}/${name}.stories.tsx`, 'utf8');
+    const read = (file: string) => (existsSync(`${screens}/${name}/${file}`) ? readFileSync(`${screens}/${name}/${file}`, 'utf8') : '');
+    // Tek platformda çizilen parçayı ekranın o platforma ait hikâyesi taşır.
+    const [stories, onWeb, onPhone] = ['', '.web', '.native'].map((platform) => read(`${name}${platform}.stories.tsx`)) as [string, string, string];
     // Ekranın içe aktardığı her ad sayılır: haberi `<Toast>` değil `useToast` gösterir.
-    const taken = /^import \{([^}]+)\} from '@ds\/ui';/m.exec(readFileSync(`${screens}/${name}/${name}.tsx`, 'utf8'))?.[1] ?? '';
-    const used = new Set(taken.split(',').map((one) => web.giver(one.trim()) ?? '').filter((id) => names.has(id)));
+    const taken = [read(`${name}.tsx`), onWeb, onPhone].flatMap((code) => (/^import \{([^}]+)\} from '@ds\/ui';/m.exec(code)?.[1] ?? '').split(','));
+    const used = new Set(taken.map((one) => web.giver(one.trim()) ?? native.giver(one.trim()) ?? '').filter((id) => names.has(id)));
     const [, id] = /^ {2}id: '([^']+)'/m.exec(stories) ?? [];
-    pieces.push({ id: `screen/${name}`, name: /title: 'Ekranlar\/([^']+)'/.exec(stories)?.[1] ?? name, layer: 'screen', uses: [...used].sort(), ...(id && { stories: [...stories.matchAll(/^export const (\w+)/gm)].map(([, story]) => `${id}--${kebab(story!)}`) }) });
+    const listed = (code: string) => [...code.matchAll(/^export const (\w+)/gm)].map(([, story]) => `${id}--${kebab(story!)}`);
+    pieces.push({ id: `screen/${name}`, name: /title: 'Ekranlar\/([^']+)'/.exec(stories)?.[1] ?? name, layer: 'screen', uses: [...used].sort(), ...(id && { stories: [...listed(stories), ...listed(onWeb)] }), ...(id && onPhone && { native: listed(onPhone) }) });
   }
 
   const table = await loadTokens(brand ? { brand } : {});

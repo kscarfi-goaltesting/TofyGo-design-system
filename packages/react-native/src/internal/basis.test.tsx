@@ -34,7 +34,7 @@ describe('dizideki kabın genişliği', () => {
       await unmount();
       return { width, maxWidth, flexShrink };
     };
-    expect(await styleIn('horizontal')).toEqual({ width: basis, maxWidth: '100%', flexShrink: 1 });
+    expect(await styleIn('horizontal')).toEqual({ width: basis, maxWidth: '100%', flexShrink: 99999 });
     expect((await styleIn('vertical')).width).toBeUndefined();
   });
 
@@ -44,6 +44,6 @@ describe('dizideki kabın genişliği', () => {
         <CityWindow testID="part" city="tokyo" label="Open Tokyo" size="xl" onEnter={() => {}} />
       </Stack>,
     );
-    expect(StyleSheet.flatten(getByTestId('part').props.style)).toMatchObject({ width: cityWindow.width.xl, maxWidth: '100%', flexShrink: 1, minWidth: 0 });
+    expect(StyleSheet.flatten(getByTestId('part').props.style)).toMatchObject({ width: cityWindow.width.xl, maxWidth: '100%', flexShrink: 99999, minWidth: 0 });
   });
 });

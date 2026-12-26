@@ -1,0 +1,23 @@
+# Hikâyenin örnek filmi. Dosyayı telefonun kendi çözücüsü açar, kitabın "Ses, video ve mikrofon" sayfasındaki bağdaştırıcı oynatır.
+appId: com.tofygo.designsystem
+name: Video sonuna kadar oynar, yeniden oynar
+---
+- runFlow:
+    file: common/open.yaml
+    env:
+      STORY: video-player--default
+      FIRST: A morning in Istanbul
+- tapOn: Play
+# Film on iki saniyedir ve butonlar üç saniyede çekilir: "oynuyor" değil, filmin bittiği aranır.
+- extendedWaitUntil:
+    visible: Watch again
+    timeout: 60000
+- takeScreenshot: video-1-bitti
+- tapOn: Watch again
+- extendedWaitUntil:
+    notVisible: Watch again
+    timeout: 15000
+- takeScreenshot: video-2-yeniden
+- extendedWaitUntil:
+    visible: Watch again
+    timeout: 60000

@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { AppProvider, type CreateAudio } from '@ds/ui';
 import { silentAudio } from '../../media/demo-sound.ts';
 import { demoCaptions } from '../../media/demo-video.tsx';
+import { film } from '../../media/film.ts';
 import { lakeVan, pictures, scenes } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 import { FirstOpening, Games } from './Games.tsx';
@@ -52,7 +53,7 @@ const meta = {
         cover: { source: pictures.museum, alt: 'Three people look at a big white statue' },
         transcript: 'Tomorrow our class goes to the museum.\nThe bus leaves at nine. It is a sunny day, so bring a hat.',
       },
-      { id: 'istanbul', title: 'A morning in Istanbul', question: 'What goes across the water?', source: 'a-morning-in-istanbul.mp4', cover: { source: scenes.istanbul, alt: 'A ferry by the sea' }, captions: demoCaptions },
+      { id: 'istanbul', title: 'A morning in Istanbul', question: 'What goes across the water?', source: film, cover: { source: scenes.istanbul, alt: 'A ferry by the sea' }, captions: demoCaptions },
       {
         id: 'seal',
         title: 'The little seal',

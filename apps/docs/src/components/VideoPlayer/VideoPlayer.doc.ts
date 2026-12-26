@@ -29,7 +29,8 @@ export default {
     { topic: 'Hata hâli', text: 'Video gelmezse şeritte ne olduğu yazar. Oynat butonu yeniden dener.' },
     { topic: '`full`', text: 'Kabını doldurur. Kabın yüksekliğini sen verirsin.' },
     { topic: 'Tam ekran', text: 'Web\'de çerçevenin tamamı büyür, altyazı bizim kalır. iPhone\'daki Safari buna izin vermez; orada buton görünmez.' },
-    { topic: 'Native', text: 'Videoyu uygulama oynatır: `AppProvider`’a `createVideo` verilir. Tam ekran butonu yalnızca uygulama `fullScreen` verirse görünür.' },
+    { topic: 'Native', text: 'Videoyu uygulama oynatır: `AppProvider`’a `createVideo` verilir. Uygulamanın içindeki film `require(\'./film.mp4\')` ile, sunucudaki adresiyle yazılır.' },
+    { topic: 'Tam ekran, native', text: 'Buton yalnızca uygulamanın bağdaştırıcısı `fullScreen` verirse görünür.' },
     { topic: 'Dar kap', text: 'Çerçeve oranını koruyarak küçülür. Butonların dokunma alanı küçülmez.' },
     { topic: 'Uzun metin', text: 'Altyazı kutusunda alt satıra iner, kesilmez. Başlığın kelimesi bölünmez, sığana kadar küçülür. Uzun sözü altyazı dosyasında kısa parçalara bölün.' },
     { topic: 'Boş hâl', text: 'Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin ve pati izi durur.' },
@@ -56,7 +57,7 @@ export default {
       { keys: 'Esc', does: 'Tam ekrandan çıkar.' },
     ],
     says: ['A morning in Istanbul, group', 'Play, button', 'Position, slider, 0:04 of 0:12', 'Captions: English, button', 'Turn the sound off, button'],
-    notes: ['Altyazı duyurulmaz, okuyucu videonun sesiyle yarışmaz.', 'Native\'de VoiceOver ya da TalkBack açıksa kontroller hiç çekilmez.', 'Görüntüde olup da söylenmeyen önemli bir şey varsa onu ekrandaki metinde de anlat.'],
+    notes: ['Web’de başlığın sırası `level` ile sayfaya uyar, varsayılanı 3’tür. Boyu değişmez.', 'Altyazı duyurulmaz, okuyucu videonun sesiyle yarışmaz.', 'Native\'de VoiceOver ya da TalkBack açıksa kontroller hiç çekilmez.', 'Görüntüde olup da söylenmeyen önemli bir şey varsa onu ekrandaki metinde de anlat.'],
   },
   related: ['AudioPlayer', 'LearningImage', 'Image', 'CharacterStage'],
 } satisfies ComponentDoc;

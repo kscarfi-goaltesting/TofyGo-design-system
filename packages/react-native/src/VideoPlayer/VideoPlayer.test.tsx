@@ -69,6 +69,13 @@ describe('VideoPlayer', () => {
     expect(getByRole('button', { name: 'Watch again' })).toBeTruthy();
   });
 
+  it('uygulamanın içindeki film sayıyla gelir, çalıcıya olduğu gibi verilir', async () => {
+    // Metro `require('./film.mp4')` yerine dosyanın sayısını koyar.
+    const { calls, getByRole } = await setUp({ source: 7 });
+    await userEvent.setup().press(getByRole('button', { name: 'Play' }));
+    expect(calls[0]).toBe('create 7');
+  });
+
   it('oran ile en küçük boy aynı kutuda durmaz: dar telefonda görüntü karttan taşmaz', async () => {
     const { getByTestId } = await setUp();
     const { props, parent } = getByTestId('ratio');

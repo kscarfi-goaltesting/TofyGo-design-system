@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { ThemeVarsPartial } from 'storybook/theming/create';
 import type * as Tokens from '@ds/tokens/native';
 import { readBrand } from '../../../packages/brand/build/read.ts';
@@ -58,9 +58,11 @@ function lookOf(theme: 'light' | 'dark', { getTokens }: typeof Tokens, name: str
 /** Düz yazının ailesi, yedeğiyle: `"Archivo", sans-serif`. Başlık yüzünün düz ağırlığı yoktur. */
 const fontOf = (brand: string) => `"${readBrand(brand).fonts.faces.find(({ weight }) => weight === 400)!.family}", sans-serif`;
 
-/** Kabuğun istediği dosyalar: font, logo, simge. */
-export const shellFiles = (brand: string) =>
-  Object.entries({ font: '/fonts', logo: '/marka', 'app-icon': '/simge' }).map(([folder, to]) => ({ from: `${outputOf(brand, 'art')}/assets/${folder}`, to }));
+/** İki Storybook'un da sunduğu dosyalar: kabuğun fontu, logosu ve simgesi, hikâyelerin örnek filmi. */
+export const shellFiles = (brand: string) => [
+  ...Object.entries({ font: '/fonts', logo: '/marka', 'app-icon': '/simge' }).map(([folder, to]) => ({ from: `${outputOf(brand, 'art')}/assets/${folder}`, to })),
+  { from: fileURLToPath(new URL('../src/media/film', import.meta.url)), to: '/' },
+];
 
 const favicon = '<link rel="icon" href="./simge/favicon.svg" type="image/svg+xml" />';
 /** Örneğin çizildiği sayfa: simgesi ve hangi markayla derlendiği. Denetçiler markayı buradan okur. */

@@ -13,7 +13,7 @@ import type { BrowserContext, Locator, Page } from 'playwright';
 import { PNG } from 'pngjs';
 import { Graph } from '../apps/docs/src/doc/graph.ts';
 import { readLinks } from '../apps/docs/src/doc/links.ts';
-import { unseen as undrawn, ways } from '../apps/docs/src/doc/screen-ways.ts';
+import { ways } from '../apps/docs/src/doc/screen-ways.ts';
 import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
 import { readApi } from './lib/api.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
@@ -421,6 +421,27 @@ async function screens(): Promise<Outcome> {
       ['silme sorulur', async (p) => { await press(p, 'Delete the class'); await see(p, 'Delete Class 4B?'); }],
       ['sınıf silinir', async (p) => { await p.getByRole('button', { name: 'Delete the class' }).last().click(); await see(p, /Class 4B is deleted/); }],
     ],
+sinif: [
+      ['sınıf görünür', (p) => see(p, '17 children')],
+      ['arama, görevin kime gideceğini de seçer', async (p) => { await p.getByPlaceholder('Find a child').fill('De'); await see(p, 'Give a task to 2 children'); await p.getByPlaceholder('Find a child').fill('Deniz'); await see(p, 'Give a task to Deniz'); }],
+      ['görev verilir', async (p) => { await press(p, 'Give a task to Deniz'); await answer(p, 'Give the task'); await see(p, 'The task is on its way to Deniz.'); }],
+      ['çocuk sorulmadan çıkar, bildirim geri getirir', async (p) => { await press(p, 'More for Deniz'); await hit(p, p.getByRole('menuitem', { name: 'Take out of the class' })); await see(p, 'No match.'); await press(p, 'Bring Deniz back'); await see(p, 'Give a task to Deniz'); }],
+      ['yeni cevaplara bakılır, sayısı gider', async (p) => { await press(p, 'Tasks'); await press(p, /^Who finished: The blue boat, 2 new/); await see(p, 'Ada, Leyla'); await p.keyboard.press('Escape'); await p.getByRole('button', { name: 'Who finished: The blue boat', exact: true }).waitFor(); }],
+      ['dosya raftan iner, geri gelir', async (p) => { await press(p, 'Files'); await press(p, /the-farm\.pdf/); await see(p, 'the-farm.pdf is off the shelf.'); await press(p, 'Bring it back'); await see(p, 'the-farm.pdf'); }],
+      ['yapılanlar geçmişte yazar', async (p) => { await press(p, 'History'); await see(p, 'Deniz is back in the class'); await see(p, 'The school trip, part two is ready for Deniz'); }],
+    ],
+    oyunlar: [
+      ['oyunlar görünür', async (p) => { await see(p, 'Play with today’s words.'); if (await p.locator('.ds-character-stage').count()) throw new Error('Tofy oyun bitmeden ekranda'); }],
+      ['oyun açılır, geri dönüş yolu hep durur', async (p) => { await press(p, /^Match the Words/); await see(p, 'Tap a picture. Then tap its word.'); await p.getByRole('button', { name: 'Back', exact: true }).waitFor(); }],
+      ['uymayan çift oyunu durdurmaz', async (p) => { await press(p, /^map/); await answer(p, 'hat'); await see(p, 'Not a pair yet.'); }],
+      ['bütün çiftler bulunur', async (p) => { for (const word of ['key', 'map', 'hat']) { await p.waitForTimeout(1400); await press(p, new RegExp(`^${word}`)); await hit(p, p.getByRole('button', { name: new RegExp(`^${word}`) }).last()); } await see(p, 'Every picture has its word.'); }],
+      ['biten oyun kartında yazar', async (p) => { await answer(p, 'Back to games'); await see(p, 'Done'); }],
+      ['sıra bozukken kareler söyler, "Check" yerinde kalır', async (p) => { await press(p, /^Story Order/); await see(p, 'We get on the bus.'); await press(p, 'Check'); await see(p, 'Not yet'); if (!(await uncovered(p, /^Check$/))) throw new Error('"Check" görünmüyor'); }],
+      ['kareler yer değiştirir, sıra doğru olur', async (p) => { for (let turn = 0; turn < 2; turn++) { await press(p, 'Move later: We get on the bus.'); await p.waitForTimeout(500); } await press(p, 'Check'); await see(p, 'That’s the right order.'); }],
+      ['yarım kalan oyundan soru sorulmadan dönülür', async (p) => { await answer(p, 'Back to games'); await press(p, /^Flashcards/); await press(p, 'Again'); await p.waitForTimeout(500); await press(p, 'Back'); await see(p, 'Play with today’s words.'); }],
+      ['öykünün önce sorusu okunur', async (p) => { await press(p, /The school trip/); await see(p, 'When does the bus leave?'); }],
+      ['öykü çalar', async (p) => { await answer(p, 'Play'); await p.getByRole('button', { name: 'Pause', exact: true }).waitFor(); }],
+    ],
     'ogretmen-paneli': [['sınıf', (p) => see(p, /Class|4B/)], ['görev verilir', async (p) => { await press(p, /Give a task to/); await press(p, 'Give the task'); }], ['rapor', async (p) => { await p.waitForTimeout(600); await press(p, 'Report'); }], ['baskı', (p) => press(p, 'To print')]],
   };
   let steps = 0;
@@ -549,7 +570,7 @@ async function pages(): Promise<Outcome> {
         else copied++;
       }
     }
-    const isUsed = !undrawn.has(name) && graph.reach(name).some(({ layer }) => layer === 'screen');
+    const isUsed = Boolean(ways[name]?.screen) || graph.reach(name).some(({ layer }) => layer === 'screen');
     const [sign, missing] = !isUsed ? [':scope > .doc-lineage__none', 'hiçbir ekranda görünmediği yazmıyor'] : ways[name]?.brief ? ['.doc-glimpse iframe', 'geçtiği ekran yok'] : ['.doc-glimpse .doc-ring', 'geçtiği gerçek ekranda işaretli değil'];
     await page.locator('.doc-ties').scrollIntoViewIfNeeded();
     if (!(await page.locator('.doc-ties').locator(sign).first().waitFor({ state: 'attached', timeout: 30_000 }).then(() => true, () => false))) problems.push(`${name}: ${missing}`);

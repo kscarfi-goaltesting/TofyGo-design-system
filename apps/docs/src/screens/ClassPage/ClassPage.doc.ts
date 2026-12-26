@@ -19,6 +19,6 @@ export default {
     { topic: 'Geri alınan iş sorulmaz', text: 'Çocuğu çıkarmak ve dosyayı kaldırmak hemen olur. Bildirim geri getirir, uyarı penceresi gerekmez.' },
     { topic: 'Gün listeyi ikiye böler', text: 'Seçilen gün ve sonrası bir kartta, öncesi öbüründedir. Görevi bulmak için günler tek tek açılmaz.' },
     { topic: 'Yeni sınıfta davet sayfadadır', text: 'Henüz kimse yoksa tek iş çocukları çağırmaktır. QR kodu bir butonun arkasında durmaz.' },
-    { topic: 'Telefonda takvim bir alandır', text: 'Geniş ekranda ay hep açıktır. Telefonda tek satıra iner, görevler ilk bakışta görünür.' },
+    { topic: 'Telefonda', text: 'Takvim tek satırlık alana iner, görevler ilk bakışta görünür. Uygulamada satır sola kaydırılınca iki iş çıkar; aynıları üç noktadadır.' },
   ],
 } satisfies ScreenDoc;
