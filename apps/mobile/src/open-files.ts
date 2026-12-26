@@ -10,7 +10,7 @@ const opens = (source: AudioSource): Promise<boolean> =>
     const end = (opened: boolean) => {
       clearTimeout(timer);
       watch.remove();
-      player.remove();
+      player.release();
       done(opened);
     };
     const timer = setTimeout(() => end(false), patience);
@@ -20,9 +20,12 @@ const opens = (source: AudioSource): Promise<boolean> =>
     });
   });
 
-/** Açılmayanların adları. Dosyalar sırayla açılır: Android bir uygulamaya 40 ses kanalı verir. */
-export async function unopened(files: Readonly<Record<string, AudioSource>>): Promise<string[]> {
+/** Açılmayanların adları. Dosyalar sırayla açılır: Android bir uygulamaya 40 ses kanalı verir. Her dosyadan sonra `tell`, kaçının denendiğini alır. */
+export async function unopened(files: Readonly<Record<string, AudioSource>>, tell?: (tried: number) => void): Promise<string[]> {
   const left: string[] = [];
-  for (const name of Object.keys(files)) if (!(await opens(files[name]!).catch(() => false))) left.push(name);
+  for (const [index, name] of Object.keys(files).entries()) {
+    if (!(await opens(files[name]!).catch(() => false))) left.push(name);
+    tell?.(index + 1);
+  }
   return left;
 }

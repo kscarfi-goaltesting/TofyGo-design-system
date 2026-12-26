@@ -41,6 +41,7 @@ function slotOf(file: string, onBroken: () => void): Slot {
   let until = 0;
   let started = 0;
   let take = 0;
+  let released = false;
   let timers: ReturnType<typeof setTimeout>[] = [];
   let settle = () => {};
   const ready = new Promise<void>((done) => (settle = done));
@@ -60,6 +61,7 @@ function slotOf(file: string, onBroken: () => void): Slot {
     place = 'moving';
     const to = home;
     const arrive = () => {
+      if (released) return;
       place = to === home ? 'start' : 'away';
       if (to !== home) rewind();
       else if (Date.now() <= until) start();
@@ -115,12 +117,13 @@ function slotOf(file: string, onBroken: () => void): Slot {
       };
     },
     release() {
+      released = true;
       take++;
-      until = 0;
       still();
       settle();
       watch.remove();
-      player.remove();
+      // `remove()` yetmez: yalnızca listeden siler, ses çözücüsü açık kalır.
+      player.release();
     },
   };
 }

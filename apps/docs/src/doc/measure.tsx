@@ -3,7 +3,7 @@ import { brand } from '@ds/brand';
 import type { ControlShape } from '@ds/core';
 import { SegmentedControl } from '@ds/react';
 import type { ComponentDoc } from '../doc.ts';
-import { inkOf, settled, shownOf } from './anatomy.tsx';
+import { filled, inkOf, settled, shownOf } from './anatomy.tsx';
 import { defaultOf, type TypeApi } from './data.ts';
 import { shapeNames } from './shape.tsx';
 import { kindNames, readMeasures, rootOf, unmeasurable, type Measure } from './measure-read.ts';
@@ -88,6 +88,9 @@ function outerOf(boxes: Box[]): Box {
   return { x, y, width: Math.max(...boxes.map((box) => box.x + box.width)) - x, height: Math.max(...boxes.map((box) => box.y + box.height)) - y };
 }
 
+/** Çizimdeki işaretlerin yeri, karşılaştırmak için. */
+const placesOf = ({ outer, measures }: Drawing) => JSON.stringify([outer, measures.map(({ areas }) => areas)], (_, value: unknown) => (typeof value === 'number' ? Math.round(value) : value));
+
 /** Dar sahnede numaraların yeri. Numara çizimin üstüne de çıkabilir: orada yer sınırı yoktur, sahne ona göre açılır. */
 function numbersOf(drawing: Drawing): (Spot | null)[] {
   const shift = { x: drawing.room + spare, y: 1000 };
@@ -125,15 +128,16 @@ function Drawn({ name, id, doc, story, audience, part, shapes }: DrawingProps) {
     const box = stage.current!;
     const frame = live.current!;
     let width = 0;
-    const look = () => {
+    /** Bileşenin kökünden yana taşan pay. Dar sahnede numaraların yerinden yer; bileşen o kadar daralır. */
+    let hang = 0;
+    const look = (): Drawing => {
       const style = getComputedStyle(box);
       const room = box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-      width = box.clientWidth;
+      if (box.clientWidth !== width) [width, hang] = [box.clientWidth, 0];
       const narrow = box.clientWidth < roomy;
       const side = narrow ? ring + dot : off + notch;
       box.dataset.measuring = '';
-      /** `hang`: bileşenin kökünden yana taşan pay. Dar sahnede numaraların yerinden yer; bileşen o kadar daralır. */
-      const lay = (hang: number): Drawing => {
+      const lay = (): Drawing => {
         frame.style.inlineSize = `${doc.width && !narrow ? doc.width : Math.min(widest, room - (side + hang) * 2)}px`;
         frame.style.transform = '';
         frame.dataset.open = '';
@@ -150,34 +154,55 @@ function Drawn({ name, id, doc, story, audience, part, shapes }: DrawingProps) {
         frame.style.transform = `scale(${scale}) translate(${corner.x - natural.x}px, ${corner.y - natural.y}px)`;
         const measures = readMeasures(root, name, table, scale);
         const { x, y, width: wide, height: high } = root.getBoundingClientRect();
-        const ink = inkOf(root)
-          .map(({ element, box: own }) => shownOf(element, root, own))
-          .filter((own) => own.width > 1 && own.height > 1)
-          .map((own) => ({ x: own.x - x, y: own.y - y, width: own.width, height: own.height }));
-        return { measures, ink, width: wide, height: high, outer: outerOf([{ x: 0, y: 0, width: wide, height: high }, ...ink, ...measures.flatMap(({ areas }) => areas)]), room: (room - wide) / 2, narrow };
+        const seen = (parts: { element: Element; box: DOMRect }[]) =>
+          parts
+            .map(({ element, box: own }) => shownOf(element, root, own))
+            .filter((own) => own.width > 1 && own.height > 1)
+            .map((own) => ({ x: own.x - x, y: own.y - y, width: own.width, height: own.height }));
+        const ink = seen(inkOf(root));
+        // Yazısı ve çizimi olmayan dolu parça (çalan düğmenin halkası) da bileşendendir.
+        const solid = seen([...root.querySelectorAll('*:not(svg *)')].filter((element) => filled(element) && element.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map((element) => ({ element, box: element.getBoundingClientRect() })));
+        return { measures, ink, width: wide, height: high, outer: outerOf([{ x: 0, y: 0, width: wide, height: high }, ...ink, ...solid, ...measures.flatMap(({ areas }) => areas)]), room: (room - wide) / 2, narrow };
       };
-      let drawn = lay(0);
-      const hang = Math.max(-drawn.outer.x, drawn.outer.x + drawn.outer.width - drawn.width);
-      if (narrow && hang > spare + 1) drawn = lay(hang - spare);
+      const drawn = lay();
       delete box.dataset.measuring;
       setDrawing(drawn);
+      return drawn;
     };
-    look();
-    const observer = new ResizeObserver(() => {
-      if (box.clientWidth === width) return;
-      look();
-      void settled(frame).then(look);
-    });
+    let [busy, again, gone] = [false, false, false];
+    /** Kabına bakıp biçim değiştiren bileşen yeni enine birkaç karede oturur: çizim değişmeyene kadar yeniden ölçülür. */
+    const seek = async () => {
+      again = true;
+      if (busy) return;
+      busy = true;
+      while (again && !gone) {
+        again = false;
+        for (let turn = 0, last = look(); turn < 5; turn++) {
+          await settled(frame);
+          if (gone) return;
+          const now = look();
+          const out = now.narrow ? Math.min(box.clientWidth / 8, Math.max(-now.outer.x, now.outer.x + now.outer.width - now.width) - spare) : 0;
+          // Daralan bileşen geri açılmaz, yoksa iki biçim arasında gidip gelir.
+          if (out > hang + 1) hang = out;
+          else if (placesOf(now) === placesOf(last)) break;
+          last = now;
+        }
+      }
+      busy = false;
+    };
+    void seek();
+    const observer = new ResizeObserver(() => box.clientWidth !== width && void seek());
     observer.observe(box);
-    void document.fonts.ready.then(look);
+    void document.fonts.ready.then(seek);
     // Belirme hareketi, çizimler ve sonradan inen parçalar geldikten sonra bir kez daha ölçülür.
-    const late = [400, 1500].map((wait) => window.setTimeout(look, wait));
-    const unseen = onSight(box, look);
-    frame.addEventListener('load', look, true);
+    const late = [400, 1500].map((wait) => window.setTimeout(seek, wait));
+    const unseen = onSight(box, seek);
+    frame.addEventListener('load', seek, true);
     return () => {
+      gone = true;
       observer.disconnect();
       unseen();
-      frame.removeEventListener('load', look, true);
+      frame.removeEventListener('load', seek, true);
       for (const timer of late) window.clearTimeout(timer);
     };
   }, [name, id, doc, table, size, shape, globals]);

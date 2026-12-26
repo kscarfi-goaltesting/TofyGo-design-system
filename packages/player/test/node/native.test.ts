@@ -143,7 +143,7 @@ describe.each(['ios', 'android'] as const)('%s: ses', (os) => {
     const { phone, player } = await open(os, { on: { effects: true } });
     phone.broken.add(fileOf('press'));
     await loaded();
-    expect(phone.of(fileOf('press')).removed).toBe(true);
+    expect(phone.of(fileOf('press')).released).toBe(true);
     expect(player.play('press')).toBe(0);
     await pass(loadTime);
     phone.broken.clear();
@@ -163,7 +163,7 @@ describe.each(['ios', 'android'] as const)('%s: ses', (os) => {
       player.play(name);
       await pass(3000);
     }
-    expect(phone.players.filter(({ removed }) => !removed).length).toBeLessThanOrEqual(34);
+    expect(phone.players.filter(({ released }) => !released).length).toBeLessThanOrEqual(34);
   });
 
   test('önce yüklenen ses, sırada yeri olmasa da ilk istekte duyulur', async () => {
@@ -188,8 +188,25 @@ describe.each(['ios', 'android'] as const)('%s: ses', (os) => {
     await loaded();
     player.play('correct');
     player.settings.set({ effects: false });
-    expect(phone.players.every(({ removed }) => removed)).toBe(true);
+    expect(phone.players.every(({ released }) => released)).toBe(true);
     await pass(1000);
+  });
+
+  test('bırakılan oynatıcının yolda kalan sarması ona dokunmaz', async () => {
+    const { phone, player } = await open(os);
+    await loaded();
+    const city = phone.of(fileOf('city-done'));
+    city.seekTime = 200;
+    player.play('city-done');
+    await pass(100);
+    player.play('city-done', true);
+    await pass(100);
+    // Sarma sürerken yer değişti: bitince bir daha sarılacaktı.
+    player.play('city-done');
+    player.settings.set({ effects: false });
+    await pass(1000);
+    expect(city.released).toBe(true);
+    expect(city.seeks).toBe(1);
   });
 
   test('arka planda ses başlamaz, süren ses susar', async () => {

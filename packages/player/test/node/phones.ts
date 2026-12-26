@@ -1,6 +1,7 @@
 // İki telefonun ses oynatıcısı gibi davranan sahteler. Davranışlar `expo-audio` kaynağından okundu, cihazda da ölçüldü:
 // iPhone: sarmak zaman alır, bitmeden gelen "çal" yutulur, sesin sonunda "çal" boşa gider, yüklenmemiş seste sarmak uygulamayı kapatır.
 // Android: biten sesin çalma isteği açık kalır, durdurulmadan sarılırsa kendiliğinden yeniden çalar.
+// İkisi: `remove()` oynatıcıyı yalnızca listeden siler, ses çözücüsü açık kalır. Onu `release()` bırakır; ikinci kez çağrılması zararsızdır.
 import { vi } from 'vitest';
 
 type Status = { isLoaded: boolean; didJustFinish: boolean; error?: string };
@@ -13,9 +14,10 @@ export class FakePlayer {
   volume = 1;
   loop = false;
   playing = false;
-  removed = false;
+  released = false;
   position = 0;
   seeks = 0;
+  seekTime = seekTime;
   /** Sesin durduğu yerden başladığı anlar, ms. */
   readonly starts: number[] = [];
   readonly file: string;
@@ -29,7 +31,7 @@ export class FakePlayer {
     this.file = file;
     this.#phone = phone;
     setTimeout(() => {
-      if (this.removed) return;
+      if (this.released) return;
       if (broken) return this.#report({ error: 'açılamadı' });
       this.#loaded = true;
       this.#report();
@@ -44,7 +46,7 @@ export class FakePlayer {
     this.playing = true;
   }
   #alive(what: string) {
-    if (this.removed) throw new Error(`bırakılmış oynatıcıda "${what}": uygulama kapanır`);
+    if (this.released) throw new Error(`bırakılmış oynatıcıda "${what}": uygulama kapanır`);
   }
   addListener(_name: string, listener: (status: Status) => void) {
     this.#tell = listener;
@@ -72,9 +74,9 @@ export class FakePlayer {
       setTimeout(() => {
         this.#seeking = false;
         this.position = position;
-        if (this.#phone === 'android' && this.#wish && !this.removed) this.#begin();
+        if (this.#phone === 'android' && this.#wish && !this.released) this.#begin();
         done();
-      }, seekTime),
+      }, this.seekTime),
     );
   }
   /** Ses sonuna geldi. */
@@ -89,7 +91,9 @@ export class FakePlayer {
   }
   remove() {
     this.#alive('remove');
-    this.removed = true;
+  }
+  release() {
+    this.released = true;
     this.playing = false;
   }
 }

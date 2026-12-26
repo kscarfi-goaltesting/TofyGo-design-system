@@ -514,7 +514,7 @@ await Promise.all(
           for (const found of await fits(page, examples)) add(`${size}${scale === 200 ? ', yazı %200' : ''}`, found);
           if (scale === 100 && own.includes('parcalar')) {
             // Çizim yeni enini birkaç denemede bulur.
-            for (let looked = 0; looked < 6 && (await drawings(page)).length; looked++) await page.waitForTimeout(500);
+            for (let looked = 0; looked < 12 && (await drawings(page)).length; looked++) await page.waitForTimeout(500);
             for (const found of await drawings(page)) add(String(size), found);
           }
           if (scale === 100 && (size === 390 || size === 1280)) add(String(size), await underBar(page));

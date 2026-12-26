@@ -42,5 +42,7 @@ name: Gerçek ses çalar, biter, yeniden çalar
 - assertVisible: Played 2
 # Markanın bütün ses ve müzik dosyaları bu telefonun çözücüsüyle açılır. Açılmayan varsa ekranda adları yazar.
 - extendedWaitUntil:
-    visible: Every sound file opens
-    timeout: 60000
+    visible: Every sound file opens|Did not open.*
+    timeout: 120000
+- takeScreenshot: ses-2-dosyalar
+- assertVisible: Every sound file opens

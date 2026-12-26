@@ -27,7 +27,7 @@ function trackOf(name: MusicName, lost: () => void): Track | undefined {
     clearInterval(timer);
     watch.remove();
     app.remove();
-    player.remove();
+    player.release();
   };
   let arrive = () => {};
   const ready = new Promise<void>((done) => (arrive = done));

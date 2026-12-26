@@ -40,8 +40,9 @@ const files = { ...(soundFiles as Record<string, number>), ...Object.fromEntries
 /** Markanın bütün ses ve müzik dosyalarını bu telefonun çözücüsüyle açar. */
 function Files() {
   const [left, setLeft] = useState<string[]>();
-  useEffect(() => void unopened(files).then(setLeft), []);
-  if (!left) return <Text>Opening sound files</Text>;
+  const [tried, setTried] = useState(0);
+  useEffect(() => void unopened(files, setTried).then(setLeft), []);
+  if (!left) return <Text>{`Opening sound files, ${tried} of ${Object.keys(files).length}`}</Text>;
   return <Text>{left.length ? `Did not open: ${left.join(', ')}` : 'Every sound file opens'}</Text>;
 }
 

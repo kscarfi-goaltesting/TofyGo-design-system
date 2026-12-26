@@ -124,7 +124,8 @@ export const createAudio: CreateAudio = (source, emit) => {
       wanted = false;
       target = null;
       watch.remove();
-      player.remove();
+      // `remove()` ses çözücüsünü açık bırakır. Android onlarcası birikince yeni ses çalmaz.
+      player.release();
     },
   };
 };

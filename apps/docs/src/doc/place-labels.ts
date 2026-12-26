@@ -55,28 +55,30 @@ export function placeLabels(tags: readonly Tagged[], body: Box, avoid: readonly 
               const length = Math.abs(line[0].x - line[1].x) + Math.abs(line[0].y - line[1].y);
               // Yazı bileşenin ortasına doğru değil, dışına doğru uzar.
               const inward = !flat && (flag === 'start') !== x >= body.x + body.width / 2 ? 14 : 0;
-              return [{ tag: { box, line, way, flag }, cost: length + covered * 260 + (outside > 0 ? 3000 + outside * 40 : 0) + Math.abs(stop - 0.5) * 12 + inward }];
+              return [{ tag: { box, line, way, flag }, bar: boxOf(line), cost: length + covered * 260 + (outside > 0 ? 3000 + outside * 40 : 0) + Math.abs(stop - 0.5) * 12 + inward }];
             }),
           ),
         ),
       ),
     ),
   );
-  const clash = (tag: Tag, other: Tag) =>
-    (overlap(tag.box, other.box, apart) ? 4000 : 0) + (overlap(boxOf(tag.line), other.box, 6) ? 1500 : 0) + (overlap(boxOf(other.line), tag.box, 6) ? 1500 : 0) + (overlap(boxOf(tag.line), boxOf(other.line), 2) ? 900 : 0);
+  type Option = (typeof options)[number][number];
+  const clash = (one: Option, other: Option) =>
+    (overlap(one.tag.box, other.tag.box, apart) ? 4000 : 0) + (overlap(one.bar, other.tag.box, 6) ? 1500 : 0) + (overlap(other.bar, one.tag.box, 6) ? 1500 : 0) + (overlap(one.bar, other.bar, 2) ? 900 : 0);
   /** Sırayla herkes öbürlerinin yerine bakıp en iyi yerini alır. Sonuç başlama sırasına bağlıdır; bu yüzden birkaç sıra denenir. */
   const settle = (turns: number[]) => {
-    const placed: ({ tag: Tag; cost: number } | undefined)[] = tags.map(() => undefined);
-    const around = (tag: Tag, index: number) => placed.reduce((sum, other, at) => (other && at !== index ? sum + clash(tag, other.tag) : sum), 0);
+    const placed: (Option | undefined)[] = tags.map(() => undefined);
+    const around = (one: Option, index: number) => placed.reduce((sum, other, at) => (other && at !== index ? sum + clash(one, other) : sum), 0);
     for (let round = 0; round < 8; round++) {
       let moved = false;
       for (const index of turns) {
-        let best: { tag: Tag; cost: number; sum: number } | undefined;
+        let best: Option | undefined;
+        let least = Number.POSITIVE_INFINITY;
         for (const choice of options[index]!) {
-          const sum = choice.cost + around(choice.tag, index);
-          if (!best || sum < best.sum) best = { ...choice, sum };
+          const sum = choice.cost + around(choice, index);
+          if (sum < least) [best, least] = [choice, sum];
         }
-        if (best && best.tag !== placed[index]?.tag) {
+        if (best && best !== placed[index]) {
           placed[index] = best;
           moved = true;
         }
@@ -84,10 +86,23 @@ export function placeLabels(tags: readonly Tagged[], body: Box, avoid: readonly 
       if (!moved) break;
     }
     const list = placed.map((one) => one!);
-    return { tags: list.map(({ tag }) => tag), cost: list.reduce((sum, { tag, cost }, index) => sum + cost + around(tag, index) / 2, 0) };
+    return {
+      tags: list.map(({ tag }) => tag),
+      cost: list.reduce((sum, one, index) => sum + one.cost + around(one, index) / 2, 0),
+      /** Bir ad başka bir adın ya da çizginin üstünde mi. */
+      covered: list.some((one, index) => list.some((other, at) => at !== index && (overlap(one.tag.box, other.tag.box) || overlap(one.bar, other.tag.box, 1)))),
+    };
   };
   const plain = tags.map((_, index) => index);
   const across = [...plain].sort((a, b) => tags[a]!.targets[0]!.x - tags[b]!.targets[0]!.x);
   const down = [...plain].sort((a, b) => tags[a]!.targets[0]!.y - tags[b]!.targets[0]!.y);
-  return [plain, across, down].flatMap((turns) => [turns, [...turns].reverse()]).map(settle).reduce((best, next) => (next.cost < best.cost ? next : best)).tags;
+  const orders = [plain, across, down].flatMap((turns) => [turns, [...turns].reverse()]);
+  let best = orders.map(settle).reduce((one, next) => (next.cost < one.cost ? next : one));
+  // Bir ad hâlâ örtülüyorsa aynı sıralar başka bir etiketten başlatılır.
+  for (let start = 1; best.covered && start < tags.length; start++)
+    for (const turns of orders) {
+      const next = settle([...turns.slice(start), ...turns.slice(0, start)]);
+      if (next.cost < best.cost) best = next;
+    }
+  return best.tags;
 }

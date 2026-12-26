@@ -40,7 +40,7 @@ test('sessizden yumuşak başlar, kapatılınca söner ve bırakılır', async (
   await pass(cross);
   player.settings.set({ music: false });
   await pass(cross + 100);
-  expect(phone.of(first).removed).toBe(true);
+  expect(phone.of(first).released).toBe(true);
 });
 
 test('kelime çalarken 80 ms içinde 12 dB iner, bitince 400 ms içinde döner', async () => {
@@ -78,9 +78,9 @@ test('parçadan parçaya yumuşak geçer, eskisi geçişten sonra bırakılır',
   await pass(cross + 100);
   music.start(second);
   await pass(cross / 2);
-  expect([phone.of(first).removed, phone.of(second).playing]).toEqual([false, true]);
+  expect([phone.of(first).released, phone.of(second).playing]).toEqual([false, true]);
   await pass(cross);
-  expect([phone.of(first).removed, phone.of(second).volume]).toEqual([true, 1]);
+  expect([phone.of(first).released, phone.of(second).volume]).toEqual([true, 1]);
   // Çalan parça yeniden istenirse baştan başlamaz.
   music.start(second);
   await pass(1000);

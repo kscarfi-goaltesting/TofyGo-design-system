@@ -20,7 +20,9 @@ mock.module('expo-audio', {
           if (source === 'boş') setTimeout(() => tell({ isLoaded: true, duration: 0 }), 5);
           return { remove() {} };
         },
-        remove: () => open--,
+        // `remove()` ses çözücüsünü bırakmaz: Android onlarcası birikince yeni dosya açmaz.
+        remove() {},
+        release: () => open--,
       };
     },
   },
@@ -29,7 +31,8 @@ const { unopened } = await import('../src/open-files.ts');
 
 test('açılmayan dosyanın adı yazılır, açılanınki yazılmaz', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
-  const result = unopened({ bir: 'açılır', iki: 'bozuk', üç: 'susar', dört: 'atar', beş: 'boş', altı: 'açılır' } as never);
+  const steps: number[] = [];
+  const result = unopened({ bir: 'açılır', iki: 'bozuk', üç: 'susar', dört: 'atar', beş: 'boş', altı: 'açılır' } as never, (tried) => steps.push(tried));
   let done = false;
   void result.then(() => (done = true));
   while (!done) {
@@ -37,6 +40,7 @@ test('açılmayan dosyanın adı yazılır, açılanınki yazılmaz', async (t) 
     await Promise.resolve();
   }
   assert.deepEqual(await result, ['iki', 'üç', 'dört', 'beş']);
+  assert.deepEqual(steps, [1, 2, 3, 4, 5, 6]);
 });
 
 test('dosyalar sırayla açılır, açılan oynatıcı bırakılır', () => {

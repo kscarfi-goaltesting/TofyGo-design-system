@@ -147,7 +147,7 @@ Font, köşe ve logo da gelince bütün bileşenler yeni markayla açılır. Bil
   </picture>
 </p>
 
-Soldan sağa: TofyGo, Kerte ve Pırpır. Son ikisi sistemi denemek için uydurulmuş markalardır. On ekranın hepsi üç markada yan yana: [Markalar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-markalar--belge).
+Soldan sağa: TofyGo, Kerte ve Pırpır. Son ikisi sistemi denemek için uydurulmuş markalardır. Örnek ekranların hepsi üç markada yan yana: [Markalar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-markalar--belge).
 
 ```bash
 BRAND=acme pnpm storybook

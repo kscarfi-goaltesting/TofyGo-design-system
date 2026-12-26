@@ -28,7 +28,7 @@ const readable = 15;
 const steps = [320, ...Object.values(breakpoints)];
 
 /** Zemini ya da çerçevesi var mı? Yalnızca üstünde çizgi olan satır kutu değildir. */
-const filled = (element: Element) => {
+export const filled = (element: Element) => {
   const { backgroundColor, borderTopWidth, borderLeftWidth, borderTopColor } = getComputedStyle(element);
   const clear = /, 0\)$/;
   return !clear.test(backgroundColor) || (parseFloat(borderTopWidth) > 0 && parseFloat(borderLeftWidth) > 0 && !clear.test(borderTopColor));
