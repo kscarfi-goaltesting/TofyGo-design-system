@@ -3,7 +3,7 @@ import { brand } from '@ds/brand';
 import type { ControlShape } from '@ds/core';
 import { SegmentedControl } from '@ds/react';
 import type { ComponentDoc } from '../doc.ts';
-import { inkOf } from './anatomy.tsx';
+import { inkOf, settled, shownOf } from './anatomy.tsx';
 import { defaultOf, type TypeApi } from './data.ts';
 import { shapeNames } from './shape.tsx';
 import { kindNames, readMeasures, rootOf, unmeasurable, type Measure } from './measure-read.ts';
@@ -27,8 +27,19 @@ const widest = 460;
 /** Ölçü çizgisinin bileşene uzaklığı ve uçlarındaki çentik. */
 const off = 14;
 const notch = 6;
+/** Dar sahnenin kenar payından numaralara açılan yer: bu kadar taşan dokunma alanı bileşeni daraltmaz. */
+const spare = 4;
 
-interface Drawing { measures: Measure[]; ink: Box[]; width: number; height: number; room: number; narrow: boolean }
+interface Drawing {
+  measures: Measure[];
+  ink: Box[];
+  width: number;
+  height: number;
+  /** Bileşenin ve işaretlerinin kapladığı yer. Kökünden taşan parça (karttan yükselen Tofy, eksi paylı satır) da içindedir: çizgiler ve etiketler bunun dışında durur. */
+  outer: Box;
+  room: number;
+  narrow: boolean;
+}
 
 interface Mark {
   /** Etiketin çizgisinin değebileceği yerler. */
@@ -41,16 +52,16 @@ interface Mark {
 }
 
 /** Ölçünün çizildiği yer. Kökün kenarındaki kutunun boyu dışarıda, içerideki kutununki kendi kenarında çizilir. */
-function markOf({ kind, areas, radius = 0 }: Measure, body: Drawing): Mark {
+function markOf({ kind, areas, radius = 0 }: Measure, { width: own, outer }: Drawing): Mark {
   const [area] = areas as [Box, ...Box[]];
   const { x, y, width, height } = area;
   const [right, bottom] = [x + width, y + height];
   if (kind === 'height') {
-    const at = x <= 2 || right < body.width - 2 ? Math.min(x, 0) - off : Math.max(right, body.width) + off;
+    const at = x <= 2 || right < own - 2 ? outer.x - off : outer.x + outer.width + off;
     return { targets: [{ x: at, y, width: 0, height }], sides: at < 0 ? ['up', 'down', 'left'] : ['up', 'down', 'right'], path: () => `M${at} ${y}V${bottom}M${at - notch} ${y}h${notch * 2}M${at - notch} ${bottom}h${notch * 2}` };
   }
   if (kind === 'width') {
-    const at = Math.max(bottom, body.height) + off;
+    const at = outer.y + outer.height + off;
     return { targets: [{ x, y: at, width, height: 0 }], sides: ['down'], path: () => `M${x} ${at}H${right}M${x} ${at - notch}v${notch * 2}M${right} ${at - notch}v${notch * 2}` };
   }
   if (kind === 'radius') {
@@ -70,17 +81,22 @@ export function MeasureDrawing({ phone, ...drawn }: DrawingProps & { /** Yalnız
   return why ? <p className="doc-measure__why">{why}</p> : <Drawn {...drawn} />;
 }
 
-const bodyOf = ({ width, height }: Drawing): Box => ({ x: 0, y: 0, width, height });
+const nothing: Box = { x: 0, y: 0, width: 0, height: 0 };
+/** Kutuların hepsini saran kutu. */
+function outerOf(boxes: Box[]): Box {
+  const [x, y] = [Math.min(...boxes.map((box) => box.x)), Math.min(...boxes.map((box) => box.y))];
+  return { x, y, width: Math.max(...boxes.map((box) => box.x + box.width)) - x, height: Math.max(...boxes.map((box) => box.y + box.height)) - y };
+}
 
 /** Dar sahnede numaraların yeri. Numara çizimin üstüne de çıkabilir: orada yer sınırı yoktur, sahne ona göre açılır. */
 function numbersOf(drawing: Drawing): (Spot | null)[] {
-  const shift = { x: drawing.room, y: 1000 };
+  const shift = { x: drawing.room + spare, y: 1000 };
   const at = ({ x, y, width, height }: Box) => ({ x: x + shift.x, y: y + shift.y, width, height });
   const back = ({ x, y }: Point) => ({ x: x - shift.x, y: y - shift.y });
   const avoid = drawing.ink.map(at);
   const parts = drawing.measures.map((measure) => at(markOf(measure, drawing).targets[0]!)).map((target) => ({ box: target, target, avoid }));
-  const stage = { width: drawing.width + drawing.room * 2, height: Number.POSITIVE_INFINITY };
-  return placeNumbers(parts, at(bodyOf(drawing)), stage).map((spot) => spot && { ...spot, at: back(spot.at), to: back(spot.to) });
+  const stage = { width: drawing.width + shift.x * 2, height: Number.POSITIVE_INFINITY };
+  return placeNumbers(parts, at(drawing.outer), stage).map((spot) => spot && { ...spot, at: back(spot.at), to: back(spot.to) });
 }
 
 interface DrawingProps { name: string; id: string; doc: ComponentDoc['anatomy']; story: LiveStory; audience: 'child' | 'adult'; part: TypeApi; shapes: boolean }
@@ -116,31 +132,42 @@ function Drawn({ name, id, doc, story, audience, part, shapes }: DrawingProps) {
       const narrow = box.clientWidth < roomy;
       const side = narrow ? ring + dot : off + notch;
       box.dataset.measuring = '';
-      frame.style.inlineSize = `${doc.width && !narrow ? doc.width : Math.min(widest, room - side * 2)}px`;
-      frame.style.transform = '';
-      frame.dataset.open = '';
-      const root = rootOf(frame, id, doc.parts.map(({ selector }) => selector));
-      const natural = root?.getBoundingClientRect();
-      delete frame.dataset.open;
-      if (!root || !natural?.width || !natural.height) {
-        setDrawing({ measures: [], ink: [], width: 0, height: 0, room: 0, narrow });
-        return;
-      }
-      const fit = (room - side * 2) / natural.width;
-      const scale = Math.min(fit, largest, Math.max(1, Math.min(wanted / natural.width, tallest / natural.height)));
-      // Yan yana duran örneklerden yalnızca ölçülen görünür.
-      for (const other of frame.querySelectorAll('[data-doc-measured]')) other.removeAttribute('data-doc-measured');
-      root.dataset.docMeasured = '';
-      const corner = frame.getBoundingClientRect();
-      frame.style.transform = `scale(${scale}) translate(${corner.x - natural.x}px, ${corner.y - natural.y}px)`;
-      const measures = readMeasures(root, name, table, scale);
-      const now = root.getBoundingClientRect();
-      const ink = inkOf(root).map(({ box: own }) => ({ x: own.x - now.x, y: own.y - now.y, width: own.width, height: own.height }));
+      /** `hang`: bileşenin kökünden yana taşan pay. Dar sahnede numaraların yerinden yer; bileşen o kadar daralır. */
+      const lay = (hang: number): Drawing => {
+        frame.style.inlineSize = `${doc.width && !narrow ? doc.width : Math.min(widest, room - (side + hang) * 2)}px`;
+        frame.style.transform = '';
+        frame.dataset.open = '';
+        const root = rootOf(frame, id, doc.parts.map(({ selector }) => selector));
+        const natural = root?.getBoundingClientRect();
+        delete frame.dataset.open;
+        if (!root || !natural?.width || !natural.height) return { measures: [], ink: [], width: 0, height: 0, outer: nothing, room: 0, narrow };
+        const fit = (room - (side + hang) * 2) / natural.width;
+        const scale = Math.min(fit, largest, Math.max(1, Math.min(wanted / natural.width, tallest / natural.height)));
+        // Yan yana duran örneklerden yalnızca ölçülen görünür.
+        for (const other of frame.querySelectorAll('[data-doc-measured]')) other.removeAttribute('data-doc-measured');
+        root.dataset.docMeasured = '';
+        const corner = frame.getBoundingClientRect();
+        frame.style.transform = `scale(${scale}) translate(${corner.x - natural.x}px, ${corner.y - natural.y}px)`;
+        const measures = readMeasures(root, name, table, scale);
+        const { x, y, width: wide, height: high } = root.getBoundingClientRect();
+        const ink = inkOf(root)
+          .map(({ element, box: own }) => shownOf(element, root, own))
+          .filter((own) => own.width > 1 && own.height > 1)
+          .map((own) => ({ x: own.x - x, y: own.y - y, width: own.width, height: own.height }));
+        return { measures, ink, width: wide, height: high, outer: outerOf([{ x: 0, y: 0, width: wide, height: high }, ...ink, ...measures.flatMap(({ areas }) => areas)]), room: (room - wide) / 2, narrow };
+      };
+      let drawn = lay(0);
+      const hang = Math.max(-drawn.outer.x, drawn.outer.x + drawn.outer.width - drawn.width);
+      if (narrow && hang > spare + 1) drawn = lay(hang - spare);
       delete box.dataset.measuring;
-      setDrawing({ measures, ink, width: now.width, height: now.height, room: (room - now.width) / 2, narrow });
+      setDrawing(drawn);
     };
     look();
-    const observer = new ResizeObserver(() => box.clientWidth !== width && look());
+    const observer = new ResizeObserver(() => {
+      if (box.clientWidth === width) return;
+      look();
+      void settled(frame).then(look);
+    });
     observer.observe(box);
     void document.fonts.ready.then(look);
     // Belirme hareketi, çizimler ve sonradan inen parçalar geldikten sonra bir kez daha ölçülür.
@@ -160,7 +187,7 @@ function Drawn({ name, id, doc, story, audience, part, shapes }: DrawingProps) {
     if (!drawing || drawing.narrow) return;
     const boxes = [...(list.current?.children ?? [])].map((item) => ({ width: (item as HTMLElement).offsetWidth, height: (item as HTMLElement).offsetHeight }));
     const marks = drawing.measures.map((measure) => markOf(measure, drawing));
-    setLabels(placeLabels(marks.map(({ targets, sides }, index) => ({ targets, sides, size: boxes[index] ?? { width: 0, height: 0 } })), bodyOf(drawing), drawing.ink, drawing.room));
+    setLabels(placeLabels(marks.map(({ targets, sides }, index) => ({ targets, sides, size: boxes[index] ?? { width: 0, height: 0 } })), drawing.outer, drawing.ink, { left: -drawing.room, right: drawing.width + drawing.room }));
   }, [drawing]);
 
   const measures = drawing?.measures ?? [];
@@ -169,7 +196,8 @@ function Drawn({ name, id, doc, story, audience, part, shapes }: DrawingProps) {
   const tags: (Tag | Spot | null)[] = narrow ? numbers : labels;
   const reach = (side: 'top' | 'bottom') => {
     const edges = tags.map((tag) => (!tag ? 0 : 'box' in tag && 'line' in tag ? (side === 'top' ? -tag.box.y : tag.box.y + tag.box.height - (drawing?.height ?? 0)) : side === 'top' ? dot - tag.at.y : tag.at.y + dot - (drawing?.height ?? 0)));
-    return Math.max(24, ...edges.map((edge) => edge + 24));
+    const { y, height } = drawing?.outer ?? nothing;
+    return Math.max(side === 'top' ? -y : y + height - (drawing?.height ?? 0), ...edges) + 24;
   };
   const item = (measure: Measure, index: number, children: ReactNode, style?: CSSProperties, flag?: string) => (
     <li key={`${measure.kind} ${measure.token.id}`} className={narrow ? 'doc-measure__item' : 'doc-measure__tag'} data-flag={flag} data-quiet={(active !== null && active !== index) || undefined} style={style} onPointerEnter={() => setActive(index)} onPointerLeave={() => setActive(null)} onFocus={() => setActive(index)} onBlur={() => setActive(null)}>
@@ -213,10 +241,10 @@ function Drawn({ name, id, doc, story, audience, part, shapes }: DrawingProps) {
                     )}
                     {mark.strips && (
                       <g clipPath={within && `url(#${clip})`}>
-                        {mark.strips.map((area) => <rect key={`${area.x} ${area.y}`} className="doc-measure__strip" x={area.x} y={area.y} width={area.width} height={area.height} />)}
+                        {mark.strips.map((area, at) => <rect key={at} className="doc-measure__strip" x={area.x} y={area.y} width={area.width} height={area.height} />)}
                       </g>
                     )}
-                    {mark.frame && measure.areas.map((area) => <rect key={`${area.x} ${area.y}`} className="doc-measure__frame" data-dashed={mark.frame === 'dashed' || undefined} x={area.x} y={area.y} width={area.width} height={area.height} rx={6} />)}
+                    {mark.frame && measure.areas.map((area, at) => <rect key={at} className="doc-measure__frame" data-dashed={mark.frame === 'dashed' || undefined} x={area.x} y={area.y} width={area.width} height={area.height} rx={6} />)}
                     {(['halo', 'line'] as const).map((layer) => (
                       <g key={layer} className={`doc-measure__${layer}`}>
                         {mark.path && <path d={mark.path(way)} />}

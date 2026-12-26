@@ -1,4 +1,4 @@
-import { memo, use, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { memo, use, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
@@ -43,7 +43,14 @@ export function FeedbackBar({ keepSpace = false, testID, style, ref, ...content 
   const insets = use(SafeAreaInsetsContext);
   const { padding } = t.feedbackBar;
   // Karakterin başına yer: ekranın altındaki yuvada SafeAreaScreen bırakır, başka yerde çubuğun kendisi. Son şık başın arkasında kalmaz.
-  const above = use(BarContext)?.width === undefined ? t.space.md : 0;
+  // Çubuk kapalıyken de istenir: açılınca içerik kaymaz.
+  const leaveHeadroom = use(BarContext)?.leaveHeadroom;
+  const above = leaveHeadroom ? 0 : t.space.md;
+  const tall = keepSpace || (hasCharacter && content.character !== false);
+  useLayoutEffect(() => {
+    leaveHeadroom?.(tall);
+    return () => leaveHeadroom?.(false);
+  }, [leaveHeadroom, tall]);
   // Kapalıyken de yerini tutar: tek satırlık çubuğun boyu kadar.
   const space = keepSpace && { minHeight: above + padding + room + Math.max(padding, insets?.bottom ?? 0) + t.lineWidth.divider };
   if (!isMounted) return space ? <View style={[styles.space, space]} /> : null;

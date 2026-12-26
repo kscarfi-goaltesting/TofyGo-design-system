@@ -234,6 +234,7 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 217 | Örnek ekranlar ve yazım kılavuzu | Kartların arası marka kuralından (32 px) dardı: Ayarlar, Ebeveyn raporu ve Sınıf formunda 24, Öğretmen panelinde 16 px. Kılavuz da "kartlar arası 16" diyordu | Ayarlar, 390 px | düzeltildi, ekran denetimi kartları dar dizen kabı söyler (`tightCards`); belge testi |
 | 218 | SoundSettings, native | Geniş kapta son satırın ikonu sütunun ortasında değil, solunda duruyordu | Ayarlar, 820 px | düzeltildi, bileşen testi |
 | 219 | VisitedDays, web | İçeriğine göre daralan kapta yedi gün adlar kadar sıkışıyordu: gün sonu ekranında 225 px, telefonda 406 px | Gün sonu, 1280 px | düzeltildi, bileşen testi |
-| 220 | `DateRangePicker`, web | İçeriğine göre daralan bir düzende (`Stack align="start"`) kutu 101 px'e iniyor, iki tarih üst üste biniyordu | Bütün bileşenlerin böyle bir kaptaki eni ölçülerek | Düzeldi: kutunun eni belli (400 px), dar kapta kap kadar. Aynı kusur öbür web bileşenlerinde yok. `DateRangePicker.test.tsx` |
+| 220 | DateRangePicker, web | İçeriğine göre daralan kapta kutu 101 px'e iniyordu, telefonda 239 px | Bütün bileşenlerin eni böyle bir kapta iki platformda ölçülerek | düzeltildi, bileşen testi |
+| 221 | SafeAreaScreen, native | Gezinme ya da eylem çubuğu olan ekranda son butonun altında 48 px boşluk kalıyordu, web'de 24 px. Fazlası, cevap çubuğundan taşan Tofy'nin başı içindi | Pasaport ekranı, 390 px, yan yana | düzeltildi: o yeri artık yalnızca cevap çubuğu istiyor, bileşen testi |
 
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.

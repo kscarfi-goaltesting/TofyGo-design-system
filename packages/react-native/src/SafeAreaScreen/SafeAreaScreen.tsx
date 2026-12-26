@@ -1,4 +1,4 @@
-import { use, useMemo, useRef, type ReactNode } from 'react';
+import { use, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ScrollView, StatusBar, StyleSheet, View, type GestureResponderEvent, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { screenEdges, surfaceThemes, type SafeAreaScreenProps as CoreSafeAreaScreenProps } from '@ds/core';
@@ -30,10 +30,11 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, f
 
   const hasFooter = footer !== undefined && footer !== null && footer !== false;
   const safe = hasFooter ? 0 : kept.bottom;
-  // Sondaki pay alttaki çubuktan taşan karakterin başına da yer bırakır: son öğe onun arkasında kalmaz.
-  const bottom = padding + (hasFooter ? t.space.md : safe);
+  // Alttaki çubuktan karakter taşıyorsa son öğe onun başının arkasında kalmaz.
+  const [headroom, leaveHeadroom] = useState(false);
+  const bottom = padding + (hasFooter && headroom ? t.space.md : safe);
   const room = useMemo(() => ({ side: padding, bottom, safe }), [padding, bottom, safe]);
-  const bar = useMemo(() => ({ width: widths[width], side: padding }), [widths, width, padding]);
+  const bar = useMemo(() => ({ width: widths[width], side: padding, leaveHeadroom }), [widths, width, padding]);
   const ground = tone && surfaceThemes[tone];
   const content = { flexGrow: 1, gap, paddingTop: padding, paddingHorizontal: padding, paddingBottom: bottom };
   const inside = [styles.content, { maxWidth: widths[width] + padding * 2 }];

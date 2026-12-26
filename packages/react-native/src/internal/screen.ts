@@ -28,6 +28,8 @@ export interface BarPlace {
   width?: number;
   /** İki yandaki pay. */
   side: number;
+  /** Karakterin başı çubuktan taşar: ekran içeriğin sonunda ona da yer bırakır. Öteki çubuklar bunu istemez. */
+  leaveHeadroom?: (on: boolean) => void;
 }
 
 export const BarContext = createContext<BarPlace | null>(null);

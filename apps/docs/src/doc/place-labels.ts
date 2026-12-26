@@ -24,9 +24,9 @@ const boxOf = ([from, to]: readonly [Point, Point]): Box => ({ x: Math.min(from.
 /**
  * Ölçü etiketlerini bileşenin çevresine dizer. Her etiket bir bayraktır: dik bir çizgi parçasına iner, yazı çizginin yanında durur.
  * Çizgiler yalnızca dik gider, yazılar birbirine ve bileşene değmez. İkisi birden olmuyorsa en az bozanı seçer.
- * `room`: bileşenin sağında ve solunda kalan yer.
+ * `view`: sahnenin sol ve sağ kenarı.
  */
-export function placeLabels(tags: readonly Tagged[], body: Box, avoid: readonly Box[], room: number): Tag[] {
+export function placeLabels(tags: readonly Tagged[], body: Box, avoid: readonly Box[], view: { left: number; right: number }): Tag[] {
   const inset = (size: number, stop: number) => Math.max(Math.min(4, size / 2), Math.min(size - Math.min(4, size / 2), size * stop));
   const options = tags.map(({ targets, size, sides }) =>
     targets.flatMap((target) =>
@@ -50,7 +50,7 @@ export function placeLabels(tags: readonly Tagged[], body: Box, avoid: readonly 
               const box: Box = flat
                 ? { ...size, x: way === 'left' ? tip.x - beside - size.width : tip.x + beside, y: y - size.height / 2 }
                 : { ...size, x: flag === 'start' ? tip.x + beside : tip.x - beside - size.width, y: way === 'up' ? tip.y : tip.y - size.height };
-              const outside = Math.max(0, body.x - room - box.x) + Math.max(0, box.x + size.width - (body.x + body.width + room));
+              const outside = Math.max(0, view.left - box.x) + Math.max(0, box.x + size.width - view.right);
               const covered = avoid.filter((other) => overlap(boxOf(line), other, -1) && !overlap(target, other, -1)).length;
               const length = Math.abs(line[0].x - line[1].x) + Math.abs(line[0].y - line[1].y);
               // Yazı bileşenin ortasına doğru değil, dışına doğru uzar.

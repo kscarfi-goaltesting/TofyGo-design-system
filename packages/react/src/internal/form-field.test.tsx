@@ -58,6 +58,9 @@ it('Reset bütün alanları ilk değerine döndürür; ekran ile form aynı şey
   });
 
   for (const [name, text] of Object.entries({ text: 'Ada', area: 'Bye', search: 'cat', password: 'secret', number: '9', pin: '3456', pad: '42', date: '99/99/2026', time: '12:00' })) await userEvent.fill(input(name), text);
+  // Sayfa kayınca açık liste kapanır. Alan önce görünür yere gelir, kaydırma biter, sonra yazılır.
+  input('combo').scrollIntoView({ block: 'center' });
+  await new Promise((settled) => requestAnimationFrame(() => requestAnimationFrame(settled)));
   await userEvent.fill(input('combo'), 'Bee');
   await expect.element(page.getByRole('option', { name: 'Bee' })).toBeInTheDocument();
   await userEvent.keyboard('{ArrowDown}{Enter}');

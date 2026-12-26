@@ -239,8 +239,9 @@ const splitWords = (page: Page, examples: boolean) =>
   }, examples ? '[data-side="dont"]' : '.doc-live');
 
 /**
- * Tek bakışta ve Parçaları çizimleri. Parça hücresinden taşmaz, yazısı kesilmez, başka yazının üstüne binmez, odak halkası bütündür.
+ * Tek bakışta, Parçaları ve Ölçüler çizimleri. Parça hücresinden taşmaz, yazısı kesilmez, başka yazının üstüne binmez, odak halkası bütündür.
  * Her numara görünür ya da çizimin yana kaydığı yazar; numara bileşenin üstüne binmez, çizgisi boşlukta bitmez.
+ * Ölçü yalnızca görünen parçaya konur; ölçünün adı çizginin, boyanan payın ve bileşenin üstüne binmez.
  */
 const drawings = (page: Page) =>
   page.evaluate(() => {
@@ -386,6 +387,35 @@ const drawings = (page: Page) =>
         const left = Math.min(...frames.map(gap), ...drawn.map(gap));
         if (left > 8) say('Parçaları', `${numbers[index]?.textContent} numaranın çizgisi boşlukta bitiyor, parçaya ${Math.round(left)} px kala`);
       }
+    }
+
+    interface Edges { left: number; right: number; top: number; bottom: number }
+    const around = (boxes: Edges[]): Edges => ({ left: Math.min(...boxes.map((own) => own.left)), right: Math.max(...boxes.map((own) => own.right)), top: Math.min(...boxes.map((own) => own.top)), bottom: Math.max(...boxes.map((own) => own.bottom)) });
+    const away = (own: Edges, from: Edges) => Math.round(Math.max(from.left - own.right, own.left - from.right, from.top - own.bottom, own.top - from.bottom));
+    for (const measure of document.querySelectorAll('.doc-measure')) {
+      const [stage, root] = [measure.querySelector('.doc-measure__stage')!.getBoundingClientRect(), measure.querySelector('[data-doc-measured]')];
+      if (!root) continue;
+      const all = (selector: string) => [...measure.querySelectorAll(selector)].filter(seen);
+      const [lines, areas, numbers] = ['.doc-measure__line path', '.doc-measure__strip, .doc-measure__frame', '.doc-measure__number'].map((selector) => all(selector).map((el) => el.getBoundingClientRect())) as [DOMRect[], DOMRect[], DOMRect[]];
+      const [names, listed] = [all('.doc-measure__tag'), measure.querySelectorAll('.doc-measure__tag, .doc-measure__item').length];
+      if (names.length + numbers.length !== listed) say('Ölçüler', `${listed} ölçüden ${names.length + numbers.length} tanesi çizimde`);
+      const boxed = (elements: Element[]) => elements.map((el) => ({ el, box: el.getBoundingClientRect() }));
+      const clipped = (parts: { el: Element; box: DOMRect }[]) => parts.map(({ el, box }) => shownIn(root, el, box)).filter((own) => !own.hidden && own.right - own.left > 1 && own.bottom - own.top > 1);
+      const drawn = clipped([...linesOf(root), ...boxed(partsOf(root))]);
+      // Zemini olmayan butonun kutusu da ölçülür.
+      const body = around([root.getBoundingClientRect(), ...drawn, ...clipped(boxed([...root.querySelectorAll('button, a')].filter(seen)))]);
+      const stray = Math.max(0, ...areas.map((own) => away(own, body)));
+      if (stray > 2) say('Ölçüler', `bileşenin ${stray} px dışında boyanan yer`);
+      // Boyun ve enin çizgisi bileşenin hemen dışında durur.
+      const lost = Math.max(0, ...lines.map((own) => away(own, around([body, ...areas]))));
+      if (lost > 24) say('Ölçüler', `bileşenin ${lost} px dışında duran çizgi`);
+      const words = names.flatMap(linesOf);
+      const hits = (box: DOMRect, by = 0) => (own: Edges) => Math.min(box.right, own.right + by) - Math.max(box.left, own.left - by) > 2 && Math.min(box.bottom, own.bottom + by) - Math.max(box.top, own.top - by) > 2;
+      const under = words.find(({ box }) => lines.some(hits(box, 2)) || [...areas, ...drawn].some(hits(box)));
+      if (under) say('Ölçüler', `çizginin, boyanan payın ya da bileşenin üstüne binen ad: "${under.text}"`);
+      say('Ölçüler', overlap(measure, words));
+      const out = [...words.map(({ box }) => box), ...numbers].filter((own) => own.left < stage.left || own.right > stage.right || own.top < stage.top || own.bottom > stage.bottom);
+      if (out.length) say('Ölçüler', `sahneden taşan ${words.length ? 'ad' : 'numara'}: ${out.length}`);
     }
     return [...new Set(found)];
   });

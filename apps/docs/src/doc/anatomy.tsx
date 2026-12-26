@@ -67,11 +67,11 @@ function isSpoken(element: Element, root: Element): boolean {
   return false;
 }
 
-/** Görünen yazılar ve çizimler. */
+/** Görünen yazılar ve çizimler. Kapalı bölümün içindeki yazının da kutusu vardır ama görünmez. */
 export function inkOf(root: Element): { element: Element; box: DOMRect }[] {
   const ink: { element: Element; box: DOMRect }[] = [];
   const add = (element: Element, boxes: Iterable<DOMRect>) => {
-    if (isSpoken(element, root)) return;
+    if (isSpoken(element, root) || !element.checkVisibility({ visibilityProperty: true })) return;
     for (const box of boxes) if (box.width > 1 && box.height > 1) ink.push({ element, box });
   };
   // Kutunun, anahtarın ve dosya alanının gerçek `input`u saydamdır, bütün satırı kaplar.
@@ -129,7 +129,7 @@ function paint(pen: CanvasRenderingContext2D, drawing: SVGSVGElement, width: num
 }
 
 /** Kabına bakıp biçim değiştiren bileşen (tablo, araç çubuğu) yeni enini sonraki karelerde çizer: içi durulana kadar beklenir. Süre değil kare sayılır, çünkü yoğun sayfada kare gecikir. */
-const settled = (root: Element) =>
+export const settled = (root: Element) =>
   new Promise<void>((done) => {
     const [still, longest] = [5, 40];
     let quiet = 0;

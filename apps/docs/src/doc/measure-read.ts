@@ -1,3 +1,4 @@
+import { shownOf } from './anatomy.tsx';
 import { Cascade } from './cascade.ts';
 import type { TokenMeta } from './links-types.ts';
 import type { Box } from './place.ts';
@@ -24,6 +25,14 @@ const each: Partial<Record<Kind, number>> = { gap: 2, type: 2 };
 const most = 8;
 /** Bundan küçük parça (kaydırıcının çentiği) çizimde seçilmez. */
 const least = 12;
+/** Ölçünün çizilmesi için kutusunun ne kadarı görünmeli, yatay ve dikey. Boyanan şeridin ölçüsü kalınlığıdır; yazının satır kutusu kabından biraz taşar. */
+function leastSeen(kind: Kind, { width, height }: Box): { across: number; down: number } {
+  if (kind === 'height') return { across: 0, down: 0.75 };
+  if (kind === 'width') return { across: 0.75, down: 0 };
+  if (kind === 'type') return { across: 0.98, down: 0.5 };
+  const strip = kind === 'gap' || kind === 'padding-inline' || kind === 'padding-block';
+  return { across: strip && width >= height ? 0 : 0.98, down: strip && width < height ? 0 : 0.98 };
+}
 
 export interface Measure {
   kind: Kind;
@@ -54,7 +63,7 @@ const fontOf = (style: string) => Number(/([\d.]+)\/[\d.]+$/.exec(style)?.[1] ??
 const close = (a: number, b: number) => Math.abs(a - b) < 0.75;
 const shown = (value: number) => `${String(Math.round(value * 10) / 10).replace('.', ',')} px`;
 const clear = (color: string) => /, 0\)$|^transparent$/.test(color);
-const visible = (element: Element) => element.getClientRects().length > 0 && !element.closest('.ds-hidden, [data-doc-hidden]') && getComputedStyle(element).visibility !== 'hidden';
+const visible = (element: Element) => element.checkVisibility({ visibilityProperty: true }) && !element.closest('.ds-hidden, [data-doc-hidden]');
 
 /** Bileşenin ve doğrudan kurulduğu parçaların okuduğu token'lar. `deep`: kaç bileşen içeri girilir. */
 function readBy(name: string, table: TokenTable, deep: number): Set<string> {
@@ -119,12 +128,21 @@ function collect(root: HTMLElement, read: ReadonlySet<string>, table: TokenTable
   const written = (element: Element, property: string, pseudo?: '::before' | '::after') =>
     (cascade.read(element, property, pseudo)?.tokens ?? []).map((variable) => table.css(variable)).filter((token): token is TokenMeta => token !== undefined);
   const tokensOf = (element: Element, property: string, pseudo?: '::before' | '::after') => written(element, property, pseudo).filter(({ id }) => read.has(id));
-  const add = (kind: Kind, value: string, token: TokenMeta, areas: Box[], how = '', extra: Partial<Measure> = {}) =>
-    found.push({ kind, text: value, token, name: `${table.spoken(token, mode).id}${how}`, areas: areas.map(move), ...extra });
-
   const elements = [root, ...root.querySelectorAll<HTMLElement>('*')].filter((element) => !element.parentElement?.closest('svg') && visible(element)).slice(0, 400);
   const tall = new Set<Element>();
   for (const element of elements) {
+    // Kabının kestiği yer işaretlenmez, çizgisi boşlukta biterdi: ekran okuyucuya kalan yazı, kayan şeridin görünmeyen ucu. Aynı ölçüyü görünen kardeşi taşır.
+    const add = (kind: Kind, value: string, token: TokenMeta, areas: Box[], how = '', extra: Partial<Measure> = {}) => {
+      const seen = areas.flatMap((area) => {
+        const cut = shownOf(element, root, DOMRect.fromRect(area));
+        const least = leastSeen(kind, area);
+        if (cut.width <= area.width * least.across || cut.height <= area.height * least.down) return [];
+        // Boyun ve enin çizgisi, ucu biraz kesilen kutunun da bütününü ölçer.
+        const [across, down] = [kind === 'width' ? area : cut, kind === 'height' ? area : cut];
+        return [move({ x: across.x, y: down.y, width: across.width, height: down.height })];
+      });
+      if (seen.length) found.push({ kind, text: value, token, name: `${table.spoken(token, mode).id}${how}`, areas: seen, ...extra });
+    };
     const box = element.getBoundingClientRect();
     if (box.width < 1 || box.height < 1) continue;
     const style = getComputedStyle(element);
@@ -186,8 +204,8 @@ function collect(root: HTMLElement, read: ReadonlySet<string>, table: TokenTable
         const gap = px(style.getPropertyValue(axis));
         const token = tokensOf(element, axis).find((one) => same(one, gap));
         if (!token || gap < 2) continue;
-        const boxes = [...element.children].filter(visible).map((child) => child.getBoundingClientRect()).filter((child) => child.width > 1 && child.height > 1);
-        const strips = boxes.flatMap((from) => {
+        const boxes = [...element.children].filter((child) => visible(child) && getComputedStyle(child).position !== 'absolute').map((child) => child.getBoundingClientRect()).filter((child) => child.width > 1 && child.height > 1);
+        const gaps = boxes.flatMap((from) => {
           const next = boxes.find((to) => (axis === 'column-gap' ? close((to.left - from.right) / scale, gap) && to.top < from.bottom && from.top < to.bottom : close((to.top - from.bottom) / scale, gap) && to.left < from.right && from.left < to.right));
           if (!next) return [];
           if (axis === 'column-gap') {
@@ -197,7 +215,9 @@ function collect(root: HTMLElement, read: ReadonlySet<string>, table: TokenTable
           const [left, right] = [Math.min(from.left, next.left), Math.max(from.right, next.right)];
           return [{ x: left, y: from.bottom, width: right - left, height: gap * scale }];
         });
-        if (strips.length) add('gap', shown(gap), token, strips.slice(0, 6));
+        // Yan yana iki parça alttaki aynı parçaya bakar: aynı yer iki kez boyanmaz.
+        const once = gaps.filter((one, index) => !gaps.slice(0, index).some((other) => other.x === one.x && other.y === one.y && other.width === one.width && other.height === one.height));
+        add('gap', shown(gap), token, once.slice(0, 6));
       }
 
     // Bitişik parçada köşelerin yarısı düzdür: en yuvarlak köşe okunur.

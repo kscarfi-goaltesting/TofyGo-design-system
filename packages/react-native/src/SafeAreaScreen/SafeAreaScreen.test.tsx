@@ -5,6 +5,7 @@ import { createRef, use, type ReactNode } from 'react';
 import { fireEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { ActionBar } from '../ActionBar/ActionBar.tsx';
+import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
 import { PressBox } from '../internal/press.tsx';
 import { SpeakButton } from '../SpeakButton/SpeakButton.tsx';
 import { Text } from '../Text/Text.tsx';
@@ -205,14 +206,17 @@ describe('SafeAreaScreen', () => {
     }
   });
 
-  it('kayan ekranda alttaki çubuktan taşan karakter son öğeyi örtmez: içeriğin sonunda ona da yer vardır', async () => {
-    const screen = await render(
-      <SafeAreaScreen scroll footer={<Text>Bar</Text>}>
-        <Text>Istanbul</Text>
-      </SafeAreaScreen>,
-    );
-    let box = screen.getByText('Istanbul').parent;
-    while (box && !box.props.contentContainerStyle) box = box.parent;
-    expect(StyleSheet.flatten(box?.props.contentContainerStyle as ViewStyle)).toMatchObject({ paddingBottom: side + 24 });
+  it('kayan ekranda alttaki çubuktan taşan karakter son öğeyi örtmez: içeriğin sonunda ona da yer vardır, başka çubuk o yeri istemez', async () => {
+    for (const [footer, room] of [[<FeedbackBar key="a" kind={null} onAction={() => {}} keepSpace />, 24], [<ActionBar key="b"><Text>Check</Text></ActionBar>, 0]] as const) {
+      const screen = await render(
+        <SafeAreaScreen scroll footer={footer}>
+          <Text>Istanbul</Text>
+        </SafeAreaScreen>,
+      );
+      let box = screen.getByText('Istanbul').parent;
+      while (box && !box.props.contentContainerStyle) box = box.parent;
+      expect(StyleSheet.flatten(box?.props.contentContainerStyle as ViewStyle)).toMatchObject({ paddingBottom: side + room });
+      await screen.unmount();
+    }
   });
 });
