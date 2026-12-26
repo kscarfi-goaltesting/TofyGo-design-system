@@ -88,6 +88,7 @@ function Note({ icon, name, text, wide, column }: { icon: IconData; name?: strin
 const styles = StyleSheet.create({
   beside: { flexDirection: 'row', alignItems: 'center' },
   note: { flexDirection: 'row' },
-  icon: { alignItems: 'center' },
-  between: { justifyContent: 'center' },
+  // Yan yana dizilir: `BesideLine` kendini satırın üstüne yaslar, sütunda bu sola yaslanmak olurdu.
+  icon: { flexDirection: 'row', justifyContent: 'center' },
+  between: { alignItems: 'center' },
 });

@@ -271,7 +271,8 @@ Bileşen ses ya da titreşim adı vermez, bir **an** ister. Görüntü, ses ve t
 
 TofyGo bir yolculuktur: büyük tek renkli yüzeyler, köşeden taşan dev pati izi, kalın ve sıcak başlık, sade beyaz kart. Bileşen küçük kutucuklarla dolu bir panel gibi görünmez.
 
-- **Boşluk cömerttir.** Kart içi 24, kartlar arası 16, bölümler arası 32 ve üstü.
+- **Boşluk cömerttir.** Kart içi 24, kart içindeki satırlar 16, kartlar arası 32, bölümler arası 48. Adları sırayla `space.md`, `sm`, `lg`, `xl`. Bir seçimin basılan kartları tek gruptur, 16 px arayla durur.
+- **Biçimi marka seçer.** Tek satırlık buton ve alan `shape` alır; web'de `usePill(shape)` sınıfı, native'de `usePill(shape, boy, köşe)` köşeyi ve yan payı verir. Köşeyi elle yazma, hikâyeye `Pill` örneği ekle.
 - **Tek vurgu.** Ekranda en fazla bir Street Light alanı ve tek ana buton.
 - **Biçim pati izinden gelir:** yastık gibi yumuşak zemin, parmak gibi damla, damga gibi hafif eğim. Yeni bir süs uydurma.
 - **Durum hep üç şeyle anlatılır:** ikon ya da biçim, kelime ve renk. Gri tonda da ayırt edilir.

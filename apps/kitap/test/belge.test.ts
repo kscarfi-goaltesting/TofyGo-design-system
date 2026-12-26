@@ -11,7 +11,7 @@ import { forced } from '../../docs/src/doc/states.ts';
 import { subjects } from '../../docs/src/pages/screen-reader.ts';
 import { rootCode } from '../../../scripts/lib/ai-catalog.ts';
 import { components, root } from '../../../scripts/lib/components.ts';
-import { checkViews, missingTopics, unknownNames } from '../../../scripts/lib/docs-check.ts';
+import { checkViews, missingTopics, tightCards, unknownNames } from '../../../scripts/lib/docs-check.ts';
 import { branded } from '../../../scripts/lib/site.ts';
 import { pages } from '../src/sayfalar.ts';
 
@@ -110,4 +110,23 @@ test('anatomide grup kesik çerçeve alır, numara çerçevenin kenarına bağla
 test('sekmede "Button · TofyGo" yazar', () => {
   assert.equal(tabTitle({ title: 'Eylem / Button' }, 'TofyGo'), 'Button · TofyGo');
   assert.equal(tabTitle(undefined, 'TofyGo'), 'TofyGo');
+});
+
+test('ekranda iki kartın arası 32 px değilse söylenir; seçimin kartları, tek kart ve sırayla görünen kartlar serbesttir', () => {
+  const wrong = [
+    '<Stack gap="md"><Card /><Card /></Stack>',
+    '<Stack><Card /><Surface tone="notice" rounded /></Stack>',
+    '<Grid itemWidth="lg">{reports.map((report) => <ReportCard key={report.id} />)}</Grid>',
+    '<Stack gap="md"><Stack gap="lg"><Card /><Card /></Stack><Stack><Card /></Stack></Stack>',
+    '<SafeAreaScreen><Card />{saved && <Card />}</SafeAreaScreen>',
+  ];
+  const right = [
+    '<Stack gap="lg"><Card /><Card /></Stack>',
+    '<Stack gap="sm"><Heading /><Card /></Stack>',
+    '<Grid gap="sm">{cities.map((city) => <Card key={city.id} onPress={pick} />)}</Grid>',
+    '<SafeAreaScreen>{page === "report" && <Stack gap="lg"><Card /><Card /></Stack>}{page === "print" && <Card />}</SafeAreaScreen>',
+    '<Stack>{quiet ? <Card /> : <Card />}</Stack>',
+  ];
+  assert.deepEqual(wrong.map((code) => tightCards(code).length), wrong.map(() => 1));
+  assert.deepEqual(right.map((code) => tightCards(code).length), right.map(() => 0));
 });

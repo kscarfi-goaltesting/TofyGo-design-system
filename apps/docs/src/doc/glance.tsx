@@ -59,7 +59,8 @@ function Probe({ story, views, onSize }: { story: LiveStory; views: View[]; onSi
     const lives = [...box.current!.querySelectorAll<HTMLElement>('.doc-live')];
     const measure = () => {
       const sizes = lives.flatMap((live) => {
-        const parts = [...live.querySelectorAll('*')].map((part) => shownOf(part, live)).filter(({ width }) => width > 3);
+        // Kapsam kutusu bir şey çizmez ve kabını doldurur: ölçüye girerse küçük butonun hücresi açılır, hâller düğmenin arkasında kalır.
+        const parts = [...live.querySelectorAll('*:not(.ds-scope)')].map((part) => shownOf(part, live)).filter(({ width }) => width > 3);
         if (!parts.length) return [];
         const [left, right] = [Math.min(...parts.map((part) => part.left)), Math.max(...parts.map((part) => part.right))];
         const [own, root] = [live, live.firstElementChild!].map((element) => element.getBoundingClientRect());
@@ -309,7 +310,7 @@ export function Glance({ name, part, stories, audience, audiences, sizes, shapes
   const looks = web && !primary.fixed && !primary.bleed ? main : [];
   const known = one && many && big && room > 0;
   const cell = (natural: Natural | undefined) => (natural ? Math.min(natural.width, room) : wide);
-  const states: Column[] = row ? statesOf(row, (prop) => part.props.some((one) => one.name === prop)).filter((state) => !(touch && state === 'hover')).map((state) => ({ key: state, name: stateNames[state], state, args: state === 'disabled' || state === 'loading' ? { [state]: true } : {} })) : [];
+  const states: Column[] = row ? statesOf(row, (prop) => part.props.some((one) => one.name === prop)).filter((state) => !(touch && state === 'hover')).map((state) => ({ key: state, name: stateNames[state], state, args: { ...((state === 'disabled' || state === 'loading') && { [state]: true }), ...(state === 'loading' && row.waiting) } })) : [];
   const small = (natural: Natural | undefined) => natural && natural.still && natural.height <= huge;
   const drawn = known && small(one) ? looks : [];
   // Çeşitlerin hepsi aynı hikâyeden ve alçaksa her çeşit her hâlde durur.

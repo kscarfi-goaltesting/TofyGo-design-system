@@ -4,6 +4,7 @@ import { Button, IconButton, TextField } from '@ds/react';
 import { useTokenMeta } from '../doc/data.ts';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
+import { shapeNames, shapeRule } from '../doc/shape.tsx';
 import { Live } from '../doc/story.tsx';
 import { Dotted, plainCode } from '../doc/tables.tsx';
 import { joined } from '../../../../scripts/lib/joined.ts';
@@ -88,7 +89,7 @@ export function SizingPage() {
         <Table title="Bilerek bitişik duranlar" head={['Nerede', 'Neden']} rows={joined.map(({ what, why }) => [what, `${why}.`])} />
       </Section>
 
-      <Section id="kose" title="Köşe" lead="Köşe, yüksekliğin üçte biri kadardır. Büyük parça büyük, içindeki parça küçük köşelidir.">
+      <Section id="kose" title="Köşe" lead="Yuvarlak köşe, yüksekliğin üçte biri kadardır. Büyük parça büyük, içindeki parça küçük köşelidir.">
         <ul className="doc-corners">
           {['control.xs', 'control.sm', 'control.md', 'control.lg', 'control.xl', 'inner', 'card', 'full'].map((name) => {
             const token = tokens.find((entry) => entry.id === `radius.${name}`)!;
@@ -101,6 +102,26 @@ export function SizingPage() {
             );
           })}
         </ul>
+        <h3 className="doc-h3">İki biçim</h3>
+        <p>{plainCode(shapeRule)}</p>
+        <Live audience="adult">
+          <ul className="doc-heights">
+            {(['rounded', 'pill'] as const).map((shape) => (
+              <li key={shape}>
+                <span className="doc-heights__name">
+                  <strong>{shapeNames[shape]}</strong>
+                </span>
+                <span className="doc-heights__row">
+                  <Button shape={shape}>Continue</Button>
+                  <Button shape={shape} variant="secondary" icon={ListenIcon}>
+                    Listen
+                  </Button>
+                  <TextField shape={shape} label="Search" hideLabel placeholder="Search" />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Live>
       </Section>
 
       <Section id="cizgi" title="Çizgi kalınlığı">

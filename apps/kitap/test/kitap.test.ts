@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, globSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 import { iconMeta } from '@ds/icons/meta';
+import { bookPath } from '../../docs/src/doc/urls.ts';
 import { components, root } from '../../../scripts/lib/components.ts';
 import { unknownNames } from '../../../scripts/lib/docs-check.ts';
 import { stale } from '../../../scripts/kitap.ts';
@@ -106,6 +107,13 @@ test('Storybook’ta eşi olan her sayfa daha başında oraya bağlanır', () =>
   const linked = new Set(pages.flatMap(({ source }) => storybookLinks(source).map(({ id }) => id)));
   collect(twins.filter(({ id }) => !linked.has(id)).map(({ id }) => `Storybook'taki ${id} sayfasına kitaptan gidilemiyor`));
   assert.ok(paired.length > 160);
+});
+
+test('Storybook’taki her sayfa kitaptaki eşine bağlanır; eşi olmayan tek sayfa haritadır', () => {
+  const there = [...twins.map(({ id }) => id), ...components.map(({ id }) => `${id}--belge`), ...screens().map(({ id }) => `ekranlar-${id}--belge`)];
+  const known = new Set(pages.map(({ path }) => path.replace(/(?:^|\/)README\.md$|\.md$/, '/')));
+  collect(there.filter((id) => bookPath(id) !== null && !known.has(bookPath(id)!)).map((id) => `${id}: kitapta ${bookPath(id)} yok`));
+  assert.deepEqual(there.filter((id) => bookPath(id) === null), ['temel-harita--belge']);
 });
 
 test('Storybook bağlantısı var olan sayfaya ve bölüme gider', () => {

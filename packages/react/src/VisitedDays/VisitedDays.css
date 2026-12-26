@@ -26,7 +26,9 @@
   /* Yedi eşit yer. Dar kapta uzun ad kendi yerini biraz genişletir, komşusuna değmez. */
   grid-template-columns: repeat(7, minmax(min-content, 1fr));
   gap: var(--_gap);
-  max-inline-size: calc(7 * var(--_spot) + 6 * var(--_gap));
+  /* Eni bellidir: içeriğine göre daralan bir kapta da yedi yer açılır, yalnızca adlar kadar sıkışmaz. */
+  inline-size: calc(7 * var(--_spot) + 6 * var(--_gap));
+  max-inline-size: 100%;
   margin: 0;
   padding: 0;
   list-style: none;

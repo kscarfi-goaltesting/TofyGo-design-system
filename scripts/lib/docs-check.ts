@@ -2,6 +2,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import ts from 'typescript';
 import { brandSpelling, childWords, countWords, longDash, sentences, wordLimits } from '@ds/lint/words';
 import type { ComponentDoc, ScreenDoc } from '../../apps/docs/src/doc.ts';
 import { shared, sizeTable, unmeasured, type Token } from '../../apps/docs/src/doc/sizes.ts';
@@ -101,6 +102,56 @@ export function checkOldNames(): string[] {
   );
 }
 
+/**
+ * Marka kuralı: iki kartın arası 32 px'tir (`space.lg`). Kartları dizen `Stack`, `Grid` ve ekranın kendisi buna göre okunur.
+ * Basılan kart (`onPress`, `href`) sayılmaz: "Where first?" gibi bir seçimin kartları tek gruptur, 16 px arayla durur.
+ */
+export function tightCards(code: string): string[] {
+  const source = ts.createSourceFile('ekran.tsx', code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const problems: string[] = [];
+  const opening = (node: ts.JsxElement | ts.JsxSelfClosingElement) => (ts.isJsxElement(node) ? node.openingElement : node);
+  const nameOf = (node: ts.JsxElement | ts.JsxSelfClosingElement) => opening(node).tagName.getText();
+  const prop = (node: ts.JsxElement | ts.JsxSelfClosingElement, name: string) => opening(node).attributes.properties.find((entry): entry is ts.JsxAttribute => ts.isJsxAttribute(entry) && entry.name.getText() === name);
+  /** `page === 'report' && …`: aynı sorunun iki yanıtı aynı anda görünmez. Sorulanı verir. */
+  const askedOf = (node: ts.Node) => (ts.isBinaryExpression(node) && ts.isBinaryExpression(node.left) && node.left.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken ? node.left.left.getText() : null);
+  const bare = (node: ts.Node): ts.Node => ((ts.isJsxExpression(node) || ts.isParenthesizedExpression(node)) && node.expression ? bare(node.expression) : node);
+  /** Aralarını dıştaki kabın verdiği kartlar. İçinde kart dizen `Stack` tek parçadır, listeden çizilen kart birden çoktur. */
+  const parts = (outer: ts.Node): number => {
+    const node = bare(outer);
+    if (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) {
+      const name = nameOf(node);
+      if (name === 'Card' || name === 'ReportCard' || (name === 'Surface' && prop(node, 'rounded'))) return prop(node, 'onPress') || prop(node, 'href') ? 0 : 1;
+      return (name === 'Stack' || name === 'Grid') && ts.isJsxElement(node) ? Math.min(1, among(node.children)) : 0;
+    }
+    if (ts.isJsxFragment(node)) return among(node.children);
+    if (ts.isConditionalExpression(node)) return Math.max(parts(node.whenTrue), parts(node.whenFalse));
+    if (ts.isBinaryExpression(node)) return parts(node.right);
+    if (ts.isCallExpression(node) && node.expression.getText().endsWith('.map')) return node.arguments.some((made) => ts.isArrowFunction(made) && parts(made.body) > 0) ? 2 : 0;
+    return 0;
+  };
+  const among = (children: readonly ts.Node[]): number => {
+    const either = new Map<string, number>();
+    const always = children.reduce((sum, child) => {
+      const asked = askedOf(bare(child));
+      if (asked === null) return sum + parts(child);
+      either.set(asked, Math.max(either.get(asked) ?? 0, parts(child)));
+      return sum;
+    }, 0);
+    return [...either.values()].reduce((sum, count) => sum + count, always);
+  };
+  const visit = (node: ts.Node): void => {
+    if (ts.isJsxElement(node) && among(node.children) > 1) {
+      const name = nameOf(node);
+      const gap = prop(node, 'gap')?.initializer;
+      if (name === 'SafeAreaScreen') problems.push('kartlar doğrudan ekranın içinde alt alta: `<Stack gap="lg">` içine koyun');
+      else if ((name === 'Stack' || name === 'Grid') && !(gap && ts.isStringLiteral(gap) && ['lg', 'xl', '2xl'].includes(gap.text))) problems.push(`${name} kartları dar diziyor: gap="lg" (32 px) olmalı`);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return problems;
+}
+
 /** Örnek ekranlar: belgesinin dili ve kodunun iki platforma da uygunluğu. */
 export async function checkScreens(): Promise<string[]> {
   const folder = `${root}apps/docs/src/screens`;
@@ -115,6 +166,7 @@ export async function checkScreens(): Promise<string[]> {
         ...(doc.why.length < 3 ? ['why en az üç gerekçe ister'] : []),
         ...(doc.views ?? []).filter(({ story }) => !stories.includes(`export const ${story}:`)).map(({ story }) => `"${story}" diye bir hikâye yok`),
         ...portable(readFileSync(`${folder}/${name}/${name}.tsx`, 'utf8')),
+        ...globSync(`${folder}/${name}/!(*.stories|*.doc).tsx`).flatMap((file) => tightCards(readFileSync(file, 'utf8'))),
       ].map((problem) => `ekran ${name}: ${problem}`);
     }),
   );

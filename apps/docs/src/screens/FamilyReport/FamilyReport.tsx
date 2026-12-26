@@ -35,8 +35,8 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
     <SafeAreaScreen width="wide" scroll>
       <PageHeader size="lg" title={`${name}’s week`} />
       <SegmentedControl label="Week" hideLabel fullWidth={!wide} options={weeks.map(({ id, label }) => ({ value: id, label }))} value={weekId} onChange={setWeekId} />
-      <Stack gap="md" horizontalFrom="lg">
-        <Stack gap="md" grow>
+      <Stack gap="lg" horizontalFrom="lg">
+        <Stack gap="lg" grow>
           <Card size="lg">
             <Stack gap="sm">
               <Heading level={2} size="card">

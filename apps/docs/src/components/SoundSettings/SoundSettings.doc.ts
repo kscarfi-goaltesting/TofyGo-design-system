@@ -12,7 +12,7 @@ export default {
     story: 'Unavailable',
     parts: [
       { name: 'Dene', selector: '.ds-sample-button', text: 'Kanaldan kısa bir örnek verir. Kanal kapalıyken de çalar ve ayarı değiştirmez.' },
-      { name: 'Anahtar', selector: '.ds-choice', text: 'Kanalın adı, ne olduğu ve açık olup olmadığı. `Switch` bileşenidir.' },
+      { name: 'Anahtar', selector: '.ds-switch', text: 'Kanalın adı, ne olduğu ve açık olup olmadığı. `Switch` bileşenidir.' },
       { name: 'Olmayan kanal', selector: '.ds-sound-settings__note', text: 'Bu cihazda çalışmayan kanal. Satırı durur, anahtarın yerinde nedeni yazar.' },
       { name: 'Kelimenin sözü', selector: '.ds-sound-settings__note:last-child', text: 'Dinle butonunun hep çalıştığını söyler. İkonu o butonun ikonudur.' },
     ],

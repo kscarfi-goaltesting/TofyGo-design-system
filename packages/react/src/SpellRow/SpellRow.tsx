@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, type KeyboardEvent } from 'react';
-import { AudioButtonTexts, formatDuration, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, useMoment, type SpellRowProps as CoreSpellRowProps } from '@ds/core';
+import { AudioButtonTexts, formatDuration, inHalves, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, useMoment, type SpellRowProps as CoreSpellRowProps } from '@ds/core';
 import { ClockIcon } from '@ds/icons';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -144,19 +144,23 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
         ))}
       </div>
       <div className="ds-spell-row__tray" role="group" aria-label={messages.tray}>
-        {letters.map(({ id: letter, letter: text }) => {
-          const placed = spell.isPlaced(letter);
-          return (
-            <LetterBox
-              key={letter}
-              ref={hold(trayKey(letter))}
-              letter={text}
-              status={placed ? 'placed' : isDone ? 'disabled' : 'idle'}
-              name={withWord((own) => (placed ? `${letterTileMessages.letter(own)}, ${letterTileMessages.placed}` : letterTileMessages.letter(own)), text)}
-              onPress={() => spell.place(letter)}
-            />
-          );
-        })}
+        {inHalves(letters).map((half) => (
+          <span key={half[0]!.id}>
+            {half.map(({ id: letter, letter: text }) => {
+              const placed = spell.isPlaced(letter);
+              return (
+                <LetterBox
+                  key={letter}
+                  ref={hold(trayKey(letter))}
+                  letter={text}
+                  status={placed ? 'placed' : isDone ? 'disabled' : 'idle'}
+                  name={withWord((own) => (placed ? `${letterTileMessages.letter(own)}, ${letterTileMessages.placed}` : letterTileMessages.letter(own)), text)}
+                  onPress={() => spell.place(letter)}
+                />
+              );
+            })}
+          </span>
+        ))}
       </div>
       <p className="ds-spell-row__message" role="status">
         {outcome ? <span key={outcome + spell.attempts}>{messages[outcome]}</span> : <span className="ds-hidden">{said}</span>}

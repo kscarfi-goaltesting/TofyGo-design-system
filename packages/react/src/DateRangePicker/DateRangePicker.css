@@ -1,6 +1,7 @@
+/* Eni bellidir: içindeki kap genişlik istemez, içeriğine göre daralan bir düzende kutu sıfıra inerdi. */
 .ds-date-range-picker__box {
-  inline-size: 100%;
-  max-inline-size: var(--ds-date-range-picker-max-width);
+  inline-size: var(--ds-date-range-picker-max-width);
+  max-inline-size: 100%;
 }
 
 /* İki uç tek satırda okunur, aradaki söz bir kelime boşluğu kadar uzaktır. Tarih hiçbir ende kesilmez. */

@@ -17,6 +17,8 @@ export interface StateRow {
   whole?: number;
   /** Odak gelince bileşenin kendisinin işaretlediği parça: imlecin durduğu kutu. */
   active?: string;
+  /** Bekleyen hâlin ek verisi: tablo beklediğini yalnızca satırı yokken çizer. */
+  waiting?: Record<string, unknown>;
   /** Yazı alanı: basılı hâli yoktur. */
   field?: true;
 }
@@ -78,7 +80,7 @@ export const stateRows: Record<string, StateRow> = {
   SpeakButton: {},
   SpellRow: { target: '.ds-spell-row__tray .ds-letter', close: 320 },
   Switch: {},
-  Table: { target: '.ds-table__sort', close: 640 },
+  Table: { target: '.ds-table__sort', close: 640, waiting: { rows: [] } },
   Tabs: { target: '.ds-tabs__tab:not([aria-selected="true"])' },
   TagInput: field,
   TextField: field,

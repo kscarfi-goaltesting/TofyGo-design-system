@@ -103,6 +103,9 @@
 }
 
 .doc-hero__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-xs) var(--ds-space-md);
   margin-block-end: var(--ds-space-sm) !important;
   font: var(--ds-type-label);
 }
@@ -168,6 +171,7 @@
 }
 
 .doc-facts a,
+.doc-hero__group a,
 .doc-link {
   color: inherit;
   text-decoration-thickness: var(--ds-line-width-control);

@@ -68,15 +68,17 @@ describe('SpellRow', () => {
     expect(time.element().closest('[aria-live], [role=status]')).toBeNull();
   });
 
-  it('dar kapta uzun kelime taşmaz, ortasından bölünür', async () => {
+  it('dar kapta uzun kelime taşmaz; kelime de tepsi de ortasından bölünür', async () => {
     const { container } = await render(
       <div style={{ width: 300 }}>
         <SpellRow word="umbrella" letters={[...'umbrella'].map((letter, index) => ({ id: String(index), letter }))} />
       </div>,
     );
     expect(container.querySelector('.ds-spell-row')!.scrollWidth).toBeLessThanOrEqual(300);
-    const rows = [...container.querySelectorAll<HTMLElement>('.ds-spell-row__word .ds-letter')].map((slot) => slot.getBoundingClientRect().top);
-    expect(rows.filter((top) => top === rows[0]).length).toBe(4);
+    for (const group of ['word', 'tray']) {
+      const rows = [...container.querySelectorAll<HTMLElement>(`.ds-spell-row__${group} .ds-letter`)].map((slot) => slot.getBoundingClientRect().top);
+      expect(rows.filter((top) => top === rows[0]).length, group).toBe(4);
+    }
   });
 
   it('azaltılmış harekette henüz değilin sesi beklemez: işaret ilk karede durur', async () => {

@@ -4,6 +4,22 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25 ve 26 Aralık)
 
+**Görüntü ile ses iki ayrı saatle yürüyordu.** Tofy yürürken ayağı yere sesten önce basıyordu, bazen 50 ms. Ses, çizim yerine konunca kurulan bir zamanlayıcıdan sayılıyordu. Çizimin kendi saati ise kurulurken de işliyordu. Ses şimdi vuruşun çizildiği karede başlıyor. Kural: iki şey aynı anda olacaksa ikisi de aynı saatten okunur.
+
+**Sahte saat gerçeğe dönünce çizim durdu.** Zaman çizgisi testlerinde ilk hareketten sonraki dokuz hareket hiç yürümedi. Ürün doğruydu. Test sahte saati, çizimin beklediği kare gelmeden kapatıyordu. Kural: test, kurduğu saati bırakmadan önce o saatle çalışan her şeyi durdurur.
+
+**Eski önizleme yeni kusur gösterdi.** Bir sayfanın açılmamasını makinenin yüküne bağladık. Önizleme, eklentisi değişmeden önce açılmıştı ve eski kuralla çiziyordu. Kural: açılmayan sayfanın önce kendi hatası okunur; eklenti dosyası değişince önizleme yeniden başlatılır.
+
+**Yeni denetim önce kusurlu derlemede koşar.** Ekran kartlarının küçük çizilmesini arayan kural önce resmin kutusunu ölçüyordu ve eski kusuru görmedi. Çizilen genişliği ölçünce on kartı yakaladı. Kural: denetim önce kusurun durduğu derlemede düşmeli, sonra yenisinde geçmelidir.
+
+**Görünmeyen kopya kusur sanıldı.** Bölünen kelimeyi arayan kural, sayfada görünmeyen bir kopyayı da sayıyordu. Kural: bulgu rapora yazılmadan önce ekranda görülür.
+
+**"Hiçbir ekranda yok" demek de bir iddiadır.** Örnek ekranlarda parçayı adıyla aramak yanıltıyordu: kullandığımız kitaplığın da `Popover` adlı bir parçası var. Kural: bir şeyin olmadığı, ikinci bir yolla da sınanır.
+
+**Dar yerde daralan, butonun kendisiydi.** Bantta buton yazının hizasından başlasın diye verilen pay butonu sıkıştırıyor, kelimesini ortadan bölüyordu. Şimdi pay daralıyor. Kural: yer yetmeyince neyin küçüleceği baştan yazılır; okunan şey en son küçülür.
+
+**Ortak dosyadaki düzeltme üç kez silindi.** İki kişi aynı dosyaya aynı anda yazınca sonra kaydeden öncekini sildi. Kural: ortak dosyaya küçük betikle, oku, değiştir, yaz diye girilir; ayrı iş ayrı işleve konur.
+
 **Denetim hiçbir şeyi denetlemiyordu.** Stil dosyasındaki iç adlar kısaltılınca görünüş aynı mı diye her sayfayı iki kez çektim ve hepsi aynı çıktı. Sonuca "kısaltılan ad 0" yazmıştı: yanlış yazılmış bir kalıp bütün adları koruyordu. Kural: karşılaştırma, gerçekten fark yaratıp yaratmadığını da yazar; sıfırsa sonuç sayılmaz.
 
 **Tarayıcının kendi balonu butonu örtüyordu.** Firefox testi "Save"e basıyor, form gitmiyordu. Testi üç kez yanlış yerden düzelttim: önce iletiyi, sonra hareketi bekledim. Sorun testte değildi. Firefox kendi hata balonunu, değer yazma olayından önce düzelmemişse açık bırakıyor. Kural: bekleme eklemek iki kez işe yaramadıysa sorun zamanda değildir.

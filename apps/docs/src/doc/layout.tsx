@@ -2,23 +2,38 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { SurfaceTone } from '@ds/core';
 import { ChevronDownIcon, LinkIcon } from '@ds/icons';
 import { Icon, Surface } from '@ds/react';
+import { site } from '../../../../docs/yayin.json';
 import { goTo, sectionUrl, useArrival } from './anchor.ts';
 import { plainCode } from './tables.tsx';
-import { pageUrl } from './urls.ts';
+import { bookPath, pageUrl } from './urls.ts';
 
 /** Uzun bileşen adı dar ekranda büyük harften önce bölünür: KeyboardAware / Form. */
 const breakable = (title: string) => title.split(/(?<=[a-z])(?=[A-Z])/).flatMap((part, index) => (index === 0 ? [part] : [<wbr key={part} />, part]));
+
+/** Açık sayfanın kitaptaki eşi. Site derlemesinde kitap bir üst klasördedir; geliştirirken yayındaki kitaba gider. */
+const bookUrl = (): string | null => {
+  const path = bookPath(new URLSearchParams(location.search).get('id') ?? '');
+  return path && `${import.meta.env.DEV ? `${site}/` : '../'}${path}`;
+};
 
 /**
  * Sayfanın büyük renkli başı: tek ton, köşeden taşan dev pati, kalın başlık.
  * `compact`: alçak baş. Altındaki canlı örnek de ilk ekrana sığar; yanında kısa bir kart durur.
  */
 export function Hero({ tone, group, title, children, aside, compact }: { tone: SurfaceTone; group?: string | undefined; title: string; children?: ReactNode; aside?: ReactNode; compact?: boolean }) {
+  const book = bookUrl();
   return (
     <Surface tone={tone} emblem="bottom-right" padding="none" className="doc-hero">
       <header className="doc-hero__in" data-compact={compact || undefined}>
         <div className="doc-hero__text">
-          {group && <p className="doc-hero__group">{group}</p>}
+          <p className="doc-hero__group">
+            {group && <span>{group}</span>}
+            {book && (
+              <a href={book} target="_top" aria-label={`${title}: kitapta aç`}>
+                Kitapta aç
+              </a>
+            )}
+          </p>
           <h1 className="doc-h1">{breakable(title)}</h1>
           <div className="doc-hero__lead">{children}</div>
         </div>

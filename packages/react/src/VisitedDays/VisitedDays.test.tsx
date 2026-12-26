@@ -1,4 +1,5 @@
 import { enMessages } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it } from 'vitest';
 import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -79,6 +80,23 @@ describe('VisitedDays', () => {
     } finally {
       document.documentElement.style.fontSize = '';
     }
+  });
+
+  it('içeriğine göre daralan kapta da yedi yer açılır, yalnızca adlar kadar sıkışmaz; dar kaptan taşmaz', async () => {
+    const { container } = await render(
+      <div data-testid="holder" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', inlineSize: 360 }}>
+        <VisitedDays size="lg" days={[today]} today={today} />
+      </div>,
+    );
+    const holder = container.querySelector<HTMLElement>('[data-testid="holder"]')!;
+    const week = container.querySelector('ol')!;
+    const { visitedDays } = getTokens({ theme: 'light' });
+    const full = 7 * visitedDays.spot.lg + 6 * visitedDays.gap;
+    expect(week.offsetWidth).toBe(Math.min(360, full));
+    holder.style.inlineSize = `${full + 40}px`;
+    expect(week.offsetWidth).toBe(full);
+    holder.style.inlineSize = '240px';
+    expect(week.offsetWidth).toBe(240);
   });
 
   it('kesik halka yalnızca daha gelinmemiş bugündedir, yüksek karşıtlıkta da', async () => {

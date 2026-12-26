@@ -105,7 +105,7 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
         {page === 'report' && (
           <>
             <PageHeader title={`${className}, this week`} />
-            <Grid itemWidth="lg" maxColumns={2}>
+            <Grid itemWidth="lg" maxColumns={2} gap="lg">
               <ReportCard
                 title="Question types to look at again"
                 summary="How many children asked to listen or read once more."

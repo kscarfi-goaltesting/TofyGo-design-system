@@ -345,6 +345,8 @@ async function screens(): Promise<Outcome> {
       ['pasaport açılır', async (p) => { await press(p, 'Open it'); await see(p, 'Where first?'); }],
       ['şehir seçilir', async (p) => { await press(p, 'London'); await see(p, 'Press your first stamp!'); }],
       ['damga basılır', async (p) => { await press(p, 'Press'); await see(p, 'London is in your passport.'); }],
+      ['söz verilen pasaport açılır', async (p) => { await press(p, 'Open passport'); await see(p, 'My passport'); }],
+      ['sıradaki şehre gidilir', async (p) => { await p.waitForTimeout(500); await press(p, 'Go to Istanbul'); await see(p, 'Reading is first.'); }],
     ],
     soru: [
       ['soru görünür', (p) => see(p, 'What is the talk about?')],
@@ -401,11 +403,17 @@ async function screens(): Promise<Outcome> {
     ],
     'sinif-formu': [
       ['eksikler sayılır', async (p) => { await press(p, 'Save the class'); await see(p, '2 things to fix'); }],
-      ['özet satırı alana götürür, ad yazılınca hatası kalkar', async (p) => {
+      ['özet satırı alana götürür; ad yazılınca alanın iletisi kalkar, özetteki satır düzeldiğini söyler', async (p) => {
+        const asked = p.getByText('Write a name.');
+        const before = await asked.count();
         await p.getByRole('button', { name: /Class name/ }).first().click();
         await p.waitForFunction(() => document.activeElement?.matches('input, textarea'), undefined, { timeout: 4000 });
         await p.keyboard.type('Class 4A');
-        await p.getByText('Write a name.').first().waitFor({ state: 'hidden', timeout: 4000 });
+        await see(p, '1 thing to fix');
+        for (let tries = 0; (await asked.count()) >= before; tries++) {
+          if (tries === 16) throw new Error('alanın altındaki ileti kalkmadı');
+          await p.waitForTimeout(250);
+        }
       }],
       ['seviye seçilir', async (p) => { await p.getByRole('button', { name: /Level/ }).or(p.getByRole('combobox', { name: /Level/ })).last().click(); await p.getByRole('option', { name: 'Short stories' }).or(p.getByRole('radio', { name: 'Short stories' })).first().click(); }],
       ['sunucunun hatası alanın altındadır', async (p) => { await press(p, 'Save the class'); await see(p, 'You have another class with this name.'); }],

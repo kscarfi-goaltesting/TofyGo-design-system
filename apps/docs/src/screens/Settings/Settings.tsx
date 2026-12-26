@@ -28,8 +28,8 @@ export function Settings({ name, onDelete, onBack }: SettingsProps) {
     <AppProvider theme={look === 'light' || look === 'dark' ? look : undefined}>
       <SafeAreaScreen width={wide ? 'wide' : 'default'} scroll>
         <PageHeader title="Settings" onBack={onBack} />
-        <Stack gap="md" horizontalFrom="lg">
-          <Stack gap="md" grow>
+        <Stack gap="lg" horizontalFrom="lg">
+          <Stack gap="lg" grow>
             <Card size="lg">
               <Stack gap="sm">
                 <Heading level={2} size="card">
@@ -49,7 +49,7 @@ export function Settings({ name, onDelete, onBack }: SettingsProps) {
               </Stack>
             </Card>
           </Stack>
-          <Stack gap="md" grow>
+          <Stack gap="lg" grow>
             <Card size="lg">
               <Stack gap="sm">
                 <Heading level={2} size="card">

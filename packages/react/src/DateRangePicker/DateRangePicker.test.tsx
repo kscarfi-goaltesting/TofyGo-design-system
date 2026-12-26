@@ -343,6 +343,17 @@ describe('DateRangePicker', () => {
     expect(ends.getBoundingClientRect().right).toBeLessThanOrEqual(box.querySelector('.ds-field-action')!.getBoundingClientRect().left);
   });
 
+  it('içeriğine göre daralan bir düzende sıkışmaz, dar kapta yana taşmaz', async () => {
+    const at = async (width: number) => {
+      const { container, unmount } = await render(<div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', width }}>{picker()}</div>, adult);
+      const box = container.querySelector('.ds-date-range-picker__box')!.getBoundingClientRect().width;
+      await unmount();
+      return Math.round(box);
+    };
+    expect(await at(640)).toBe(400);
+    expect(await at(280)).toBe(280);
+  });
+
   it('sunucuda çizilir, `ref` ilk uca, `id` ve `testID` girişe iner; çocuk ekranında uyarır', async () => {
     const ref = createRef<HTMLInputElement>();
     const { container } = await render(picker({ ref, id: 'days', testID: 'picker' }), adult);

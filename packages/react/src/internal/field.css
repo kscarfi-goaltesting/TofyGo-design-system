@@ -4,6 +4,7 @@
   flex-direction: column;
   align-items: stretch;
   min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 /* Kendi alanını kuran `Label` ve `HintText` kullanır: yazıları burada, hazır alanınkiyle birlikte durur. */

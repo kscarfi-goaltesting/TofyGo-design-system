@@ -45,10 +45,10 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
   });
 
   // Vuruşu en geç gelen hareket: kurulum gecikmesi vuruşa kadar biter.
-  const [latest, strike = 0] = (Object.entries(characterMotions) as [CharacterMotion, { loop: boolean; cues: readonly number[] }][])
+  const strikes = (Object.entries(characterMotions) as [CharacterMotion, { loop: boolean; cues: readonly number[] }][])
     .filter(([, { loop }]) => !loop)
-    .map(([name, { cues }]) => [name, cues[0] ?? 0] as const)
-    .sort(([, one], [, other]) => other - one)[0]!;
+    .map(([name, { cues }]) => [name, cues[0] ?? 0] as const);
+  const [latest, strike = 0] = strikes.sort(([, one], [, other]) => other - one)[0] ?? [];
   it.runIf(strike > 400)('çizim ağır kurulsa da ses görüntünün saatinden çalar', { retry: 2 }, async () => {
     const { default: lottie } = (await import('lottie-web/build/player/lottie_light.js')) as unknown as { default: { loadAnimation(options: object): { currentRawFrame: number; frameRate: number } } };
     const load = lottie.loadAnimation;

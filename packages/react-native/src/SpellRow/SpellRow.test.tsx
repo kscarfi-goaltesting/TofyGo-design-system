@@ -1,7 +1,8 @@
-import { act, userEvent } from '@testing-library/react-native';
+import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 import { timing } from '@ds/core';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { SpellRow } from './SpellRow.tsx';
 
 const letters = [...'tac'].map((letter) => ({ id: letter, letter }));
@@ -57,6 +58,25 @@ describe('SpellRow', () => {
       expect(play.mock.lastCall?.[0]).toBe('not-yet');
       await unmount();
     }
+  });
+
+  it('tepsi ortasından bölünür; harf durduğu satırdan kalkar', async () => {
+    const { container, getByRole } = await render(<SpellRow word="lamp" letters={[...'mpal'].map((letter) => ({ id: letter, letter }))} />);
+    const [word, tray] = container.queryAll((node) => node.props['role'] === 'group');
+    const halves = tray!.children.filter((node) => typeof node !== 'string');
+    expect(halves.map((half) => half.children.length)).toEqual([2, 2]);
+    // Bütün kutular kabının başında durur, yalnız ikinci yarı 64 px aşağıdadır.
+    const place = async (node: (typeof halves)[number], y = 0): Promise<void> => {
+      if (node.props['onLayout']) await fireEvent(node, 'layout', { nativeEvent: { layout: { x: 0, y, width: 0, height: 0 } } });
+      for (const child of node.children) if (typeof child !== 'string') await place(child);
+    };
+    await place(word!);
+    await place(tray!);
+    await place(halves[1]!, 64);
+    await user.press(getByRole('button', { name: 'Letter a' }));
+    type Fly = { animationName?: [{ from: { transform: object[] } }] };
+    const [flying] = word!.queryAll((node) => Boolean((styleOf(node) as Fly).animationName?.[0].from.transform));
+    expect((styleOf(flying!) as Fly).animationName![0].from.transform).toContainEqual({ translateY: 64 });
   });
 
   it('dinle butonunun adı kelimeyi söylemez', async () => {

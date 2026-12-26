@@ -137,8 +137,11 @@ describe('SoundSettings', () => {
     await fireEvent(getByTestId('sounds'), 'layout', layout(600));
     expect(flat(rowOf('Music'))).toMatchObject({ flexDirection: 'row', gap: tokens.soundSettings.columnGap });
     await fireEvent(rowOf('Music').children[0] as never, 'layout', layout(130));
-    const widths: unknown[] = [];
-    for (let box = getByText('Not on this device.').parent!; box.props.accessible !== true; box = box.parent!) widths.push(...box.children.map((child) => (typeof child === 'string' ? undefined : flat(child as never).minWidth)));
-    expect(widths).toContain(130);
+    // İki satırda da ikon sütunun ortasındadır: `BesideLine` kendini başa yaslar, yan yana dizilen kap onu ortada tutar.
+    for (const text of ['Not on this device.', 'Words always play when you tap Listen.']) {
+      const columns: ViewStyle[] = [];
+      for (let box = getByText(text).parent!; box.props.accessible !== true; box = box.parent!) columns.push(...box.children.flatMap((child) => (typeof child === 'string' ? [] : [flat(child as never)])));
+      expect(columns.find(({ minWidth }) => minWidth === 130)).toMatchObject({ flexDirection: 'row', justifyContent: 'center' });
+    }
   });
 });

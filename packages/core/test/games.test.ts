@@ -3,6 +3,7 @@ import {
   dealLetters,
   dealMemoryCards,
   hiddenObjects,
+  inHalves,
   matchItemStatus,
   matchPairs,
   memoryCardStatus,
@@ -11,6 +12,7 @@ import {
   reorder,
   runMachine,
   spell,
+  spellGroups,
   spellSlotStatus,
   type MemoryGameEvent,
   type SpellEvent,
@@ -161,6 +163,23 @@ describe('harf dizme', () => {
     const dealt = dealLetters('apple', ['x'], seededRandom(3));
     expect(dealt.map((item) => item.letter).sort()).toEqual(['a', 'e', 'l', 'p', 'p', 'x']);
     expect(new Set(dealt.map((item) => item.id)).size).toBe(6);
+  });
+
+  it('uzun dizi ortasından bölünür, üç harf bölünmez', () => {
+    expect(inHalves([...'camera'])).toEqual([
+      ['c', 'a', 'm'],
+      ['e', 'r', 'a'],
+    ]);
+    expect(inHalves([...'apple']).map((half) => half.length)).toEqual([3, 2]);
+    expect(inHalves([...'cat'])).toEqual([['c', 'a', 't']]);
+    expect(inHalves([])).toEqual([]);
+    expect(spellGroups('ice cream')).toEqual([
+      [[0, 1, 2]],
+      [
+        [4, 5, 6],
+        [7, 8],
+      ],
+    ]);
   });
 
   it('iki kelimelik sözcükte boşluk baştan yerindedir', () => {

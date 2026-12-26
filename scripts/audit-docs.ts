@@ -326,6 +326,9 @@ const drawings = (page: Page) =>
       });
       for (const { cell, lines, parts } of cells) {
         say('Tek bakışta', cut(cell, lines));
+        // Penceresi kısa olan bileşen (tablo, takvim) bütün eniyle durur, yoksa tanınmaz.
+        const pane = cell.querySelector('.doc-state[data-close]');
+        if (pane && pane.scrollWidth > pane.clientWidth + 1) say('Tek bakışta', `hücrede bileşenin bütün eni görünmüyor: ${pane.scrollWidth} yerine ${pane.clientWidth} px`);
         const out = parts.find(({ left, right, top, bottom }) => left < card.left || right > card.right || top < card.top || bottom > card.bottom);
         if (out) say('Tek bakışta', `karttan taşan parça: ${nameOf(out.el)}`);
         const others = cells.filter((other) => other.cell !== cell).flatMap((other) => other.parts);
@@ -371,7 +374,9 @@ const drawings = (page: Page) =>
       const far = numbers.filter((number) => { const at = number.getBoundingClientRect(); return at.top < box.top - 1 || at.bottom > box.bottom + 1 || at.left < box.left - 1 || at.right > box.right + 1 || (!hint && (at.left < view.left - 1 || at.right > view.right + 1)); });
       if (far.length) say('Parçaları', `görünmeyen numara: ${far.map(({ textContent }) => textContent).join(', ')}`);
       const frames = [...stage.querySelectorAll('.doc-anatomy__part[data-group]')].map((el) => el.getBoundingClientRect());
-      const drawn = [...lines.map(({ el, box: own }) => shownIn(live, el, own)), ...partsOf(live).map((el) => shownIn(live, el, el.getBoundingClientRect()))].filter((own) => own.right - own.left > 1 && own.bottom - own.top > 1);
+      const drawn = [...lines, ...partsOf(live).map((el) => ({ el, box: el.getBoundingClientRect() }))].map(({ el, box: own }) => ({ el, ...shownIn(live, el, own) })).filter((own) => !own.hidden && own.right - own.left > 1 && own.bottom - own.top > 1);
+      const out = drawn.find((own) => own.left < box.left - 1 || own.right > box.right + 1 || own.top < box.top - 1 || own.bottom > box.bottom + 1);
+      if (out) say('Parçaları', `kutusundan taşan parça: ${nameOf(out.el)}`);
       const covered = numbers.filter((number) => { const at = number.getBoundingClientRect(); return drawn.some((own) => Math.min(at.right, own.right) - Math.max(at.left, own.left) > 3 && Math.min(at.bottom, own.bottom) - Math.max(at.top, own.top) > 3); });
       if (covered.length) say('Parçaları', `bileşenin üstüne binen numara: ${covered.map(({ textContent }) => textContent).join(', ')}`);
       for (const [index, line] of stage.querySelectorAll('.doc-anatomy__lines path:not([data-halo])').entries()) {

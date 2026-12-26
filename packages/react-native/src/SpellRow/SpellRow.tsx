@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AudioButtonTexts, formatDuration, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, useMoment, type SpellRowProps as CoreSpellRowProps } from '@ds/core';
+import { AudioButtonTexts, formatDuration, inHalves, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, useMoment, type SpellRowProps as CoreSpellRowProps } from '@ds/core';
 import { ClockIcon } from '@ds/icons';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -18,6 +18,7 @@ const slotKey = (slot: number) => `slot-${slot}`;
 const wordKey = (first: number) => `word-${first}`;
 const partKey = (first: number) => `part-${first}`;
 const trayKey = (id: string) => `tray-${id}`;
+const halfKey = (id: string) => `half-${id}`;
 
 /** İleri sayan süre. Kendi parçasıdır: saniye değişince yalnızca o yeniden çizilir, harfler değil. */
 function Time({ running }: { running: boolean }) {
@@ -64,7 +65,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
     const at = (keys: readonly string[]) => keys.map((key) => places.current.get(key)).reduce<{ x: number; y: number } | null>((sum, place) => (sum && place ? { x: sum.x + place.x, y: sum.y + place.y } : null), { x: 0, y: 0 });
     const where = (id: string, held: readonly (string | null)[]) => {
       const slot = held.indexOf(id);
-      if (slot < 0) return at(['tray', trayKey(id)]);
+      if (slot < 0) return at(['tray', halfKey(inHalves(letters).find((half) => half.some((letter) => letter.id === id))![0]!.id), trayKey(id)]);
       const parts = spellGroups(word).find((list) => list.flat().includes(slot))!;
       return at(['word', wordKey(parts[0]![0]!), partKey(parts.find((part) => part.includes(slot))![0]!), slotKey(slot)]);
     };
@@ -136,20 +137,25 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
         ))}
       </View>
       <View role="group" aria-label={messages.tray} onLayout={hold('tray')} style={[styles.row, { gap: token.letterGap }]}>
-        {letters.map(({ id, letter }) => {
-          const placed = spell.isPlaced(id);
-          return (
-            <LetterBox
-              key={id}
-              onLayout={hold(trayKey(id))}
-              letter={letter}
-              status={placed ? 'placed' : isDone ? 'disabled' : 'idle'}
-              name={placed ? `${letterTileMessages.letter(letter)}, ${letterTileMessages.placed}` : letterTileMessages.letter(letter)}
-              flight={flights[id]}
-              onPress={() => spell.place(id)}
-            />
-          );
-        })}
+        {/* Tepsi de kelime gibi ortasından bölünür: son harf tek başına alt satırda kalmaz. */}
+        {inHalves(letters).map((half) => (
+          <View key={half[0]!.id} onLayout={hold(halfKey(half[0]!.id))} style={[styles.row, { gap: token.letterGap }]}>
+            {half.map(({ id, letter }) => {
+              const placed = spell.isPlaced(id);
+              return (
+                <LetterBox
+                  key={id}
+                  onLayout={hold(trayKey(id))}
+                  letter={letter}
+                  status={placed ? 'placed' : isDone ? 'disabled' : 'idle'}
+                  name={placed ? `${letterTileMessages.letter(letter)}, ${letterTileMessages.placed}` : letterTileMessages.letter(letter)}
+                  flight={flights[id]}
+                  onPress={() => spell.place(id)}
+                />
+              );
+            })}
+          </View>
+        ))}
       </View>
       {/* Cümlenin yeri hep hazırdır: gelince ekran kaymaz. */}
       <View style={{ minHeight: token.message.lineHeight }}>
