@@ -1,6 +1,6 @@
 /** Örnek ekranın ilk karesinde görünmeyen parçaya giden yol. Yolu yazılmayan parça ilk karede aranır. */
 export interface Way {
-  /** Kökü kendi sınıfını taşımıyorsa yeri: alanların kökü ortaktır. */
+  /** Yeri kendi sınıfı değilse: alanların kökü ortaktır, onay kutusunun basma alanı yanındaki yazıya değer. */
   at?: string;
   /** Yalnızca bu ekranda aranır. */
   screen?: string;
@@ -24,6 +24,7 @@ export const ways: Readonly<Record<string, Way>> = {
   Alert: { screen: 'Settings', press: ['Delete the map', 'Delete the map'], when: 'Harita silinince gelir.' },
   AlertDialog: { screen: 'Settings', press: ['Delete the map'], when: 'Harita silinmeden önce sorar.' },
   Celebration: { press: solved, when: 'Son sorudan sonra gelir.' },
+  Checkbox: { at: '.ds-checkbox .ds-choice-box' },
   Chip: { screen: 'FamilyReport', press: ['The school trip'], when: 'Göreve basınca açılan panelde durur.' },
   CityWindow: { screen: 'Passport', press: ['Today'], wide: true, when: 'Geniş ekranda, “Today” sayfasında durur.' },
   DayDone: { at: '.ds-state-screen', press: ['Finish the day'], when: '“Finish the day” butonuna basınca gelir.' },

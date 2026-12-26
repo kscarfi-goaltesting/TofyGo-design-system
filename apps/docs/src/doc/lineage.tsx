@@ -98,6 +98,18 @@ function target(page: Document, step: string): HTMLElement | undefined {
   return (found as HTMLLabelElement | undefined)?.control ?? found;
 }
 
+/** Parça ekranda görünüyor mu? En az yarısı ekrandadır, üstünde yapışkan bir çubuk ya da açık bir pencere durmaz. */
+function isSeen(part: Element, device: { width: number; height: number }): boolean {
+  const { left, top, right, bottom } = part.getBoundingClientRect();
+  const [start, end] = [Math.max(left, 0), Math.min(right, device.width)];
+  const [from, to] = [Math.max(top, 0), Math.min(bottom, device.height)];
+  if (start >= end || from >= to || to - from < Math.min(bottom - top, device.height) / 2) return false;
+  let over = part.ownerDocument.elementFromPoint((start + end) / 2, (from + to) / 2);
+  if (part.contains(over)) return true;
+  for (; over && !over.contains(part); over = over.parentElement) if (/sticky|fixed/.test(getComputedStyle(over).position)) return false;
+  return true;
+}
+
 /**
  * Bileşenin geçtiği gerçek bir ekran, bileşen çerçeve içinde. Geniş yerde ekranın tamamı, darda yalnızca o parçanın çevresi görünür.
  * İlk karede olmayan parçanın yolu `ways` içindedir: çerçeve oraya kendi gider. Kalanlar için ekranlar ve hikâyeleri sırayla denenir.
@@ -139,11 +151,15 @@ export function InScreen({ id }: { id: string }) {
         steps.shift();
         looks = 0;
       }
-      const boxes = () => (steps.length ? [] : [...page.querySelectorAll(way?.at ?? `.ds-${kebab(id)}`)].map((element) => element.getBoundingClientRect()).filter(({ width, height }) => width > 0 && height > 0));
-      const [first] = boxes();
-      // Ekranın aşağısındaki parçaya çerçevenin kendi sayfası kayar, belge yerinde kalır.
-      if (first && first.top >= device.height) frame.contentWindow!.scrollBy(0, first.top - device.height / 2);
-      const found = boxes().filter(({ top, bottom, left }) => bottom > 0 && top < device.height && left < device.width);
+      const parts = steps.length ? [] : [...page.querySelectorAll(way?.at ?? `.ds-${kebab(id)}`)].filter((part) => part.getBoundingClientRect().height > 0);
+      const seen = () => parts.filter((part) => isSeen(part, device)).map((part) => part.getBoundingClientRect());
+      let found = seen();
+      if (parts[0] && !found.length) {
+        // Ekranın aşağısındaki parçaya çerçevenin kendi sayfası kayar, belge yerinde kalır.
+        const { top, height } = parts[0].getBoundingClientRect();
+        frame.contentWindow!.scrollBy({ top: top + (Math.min(height, device.height) - device.height) / 2, behavior: 'instant' });
+        found = seen();
+      }
       setMarks(found);
       if (!found.length && looks >= patience && turn < tries.length) setTurn(turn + 1);
       else if (looks < patience * 2) window.setTimeout(look, every);

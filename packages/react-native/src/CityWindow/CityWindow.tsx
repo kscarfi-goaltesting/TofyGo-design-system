@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import type { CityName } from '@ds/art';
@@ -61,7 +61,11 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
   const entering = phase === 'entering';
   const motion = t.motion.enter;
 
+  // Hareketin bitişi ile dokunuş aynı ana düşebilir: içeri bir kez girilir.
+  const entered = useRef(false);
   const enter = () => {
+    if (entered.current) return;
+    entered.current = true;
     setSeen(city);
     setPhase('inside');
     onEnter();
@@ -71,7 +75,14 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
   const arrives = useEffectEvent(enter);
   useEffect(() => {
     if (phase === 'idle' || (entering && !isWide)) return;
-    const timer = setTimeout(() => (entering ? arrives() : setPhase('idle')), entering ? motion.duration : timing.cityWait);
+    const timer = setTimeout(
+      () => {
+        if (entering) return arrives();
+        entered.current = false;
+        setPhase('idle');
+      },
+      entering ? motion.duration : timing.cityWait,
+    );
     return () => clearTimeout(timer);
   }, [phase, entering, isWide, motion]);
 

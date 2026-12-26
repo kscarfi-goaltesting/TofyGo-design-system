@@ -44,6 +44,21 @@ describe('CityWindow', () => {
     expect(enter).toHaveBeenCalledTimes(2);
   });
 
+  it('hareketin bittiği anda dokunulursa da bir kez içeri girilir', async () => {
+    const enter = vi.fn();
+    const { container, getByRole } = await render(
+      <Wide>
+        <CityWindow city="london" label="Open London" onEnter={enter} />
+      </Wide>,
+    );
+    await expect.poll(() => container.querySelectorAll('image').length).toBe(4);
+    await getByRole('button').click();
+    await expect.poll(() => container.querySelector('[data-phase="entering"]')).not.toBeNull();
+    container.querySelector('.ds-city-window__view')!.dispatchEvent(new AnimationEvent('animationend', { animationName: 'ds-city-window-enter', bubbles: true }));
+    window.dispatchEvent(new PointerEvent('pointerdown'));
+    expect(enter).toHaveBeenCalledOnce();
+  });
+
   it('kapanıp açılan sekmede şehirler yeniden yüklenmez', async () => {
     const { container } = await render(
       <Wide>

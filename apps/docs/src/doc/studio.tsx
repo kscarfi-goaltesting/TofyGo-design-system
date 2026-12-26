@@ -1405,8 +1405,8 @@ export function Studio({ sound }: { sound: StudioSound }) {
           </div>
           <Verdict phase={phase} strip={now} meeting={meeting} beats={beats} device={device} />
           <p className="doc-studio__help">
-            Dik çizgi vuruştur, arkasındaki kuşak {near}&nbsp;ms sınırıdır. Yavaş oynatınca ses çalmaz, yalnızca notaların yeri yanar: yavaşlayan sesin perdesi bozulur. Bilgisayar titremez, hoparlörün gecikmesi de bu
-            sayılarda yoktur. İkisi{' '}
+            Dik çizgi vuruştur, arkasındaki kuşak {near}&nbsp;ms sınırıdır. Yavaş oynatınca ses çalmaz, yalnızca notaların yeri yanar: yavaşlayan sesin perdesi bozulur. Bilgisayar titremez; hoparlörün ve yoğun
+            işlemcinin gecikmesi de bu sayılarda yoktur. Bunlar{' '}
             <a className="doc-link" href={phoneCard} target="_blank" rel="noreferrer">
               telefon deneme kartıyla
             </a>{' '}

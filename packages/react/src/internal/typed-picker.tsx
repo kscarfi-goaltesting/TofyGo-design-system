@@ -65,6 +65,8 @@ export function TypedPicker({ value, defaultValue, onChange, read, write, refuse
       autoComplete="off"
       placeholder={messages.format}
       value={texts[at] ?? ''}
+      // Firefox kendi balonunu ancak giriş, yazma olayı ona ulaşmadan düzeldiyse kapatır. Açık kalan balon alttaki butonu örter.
+      onInputCapture={({ currentTarget }) => currentTarget.setCustomValidity('')}
       onChange={({ target }) => typed.type(ends ? ends.map((_, index) => (index === at ? target.value : (texts[index] ?? ''))).join('\n') : target.value)}
       onBlur={({ relatedTarget, currentTarget }) => {
         // Bir uçtan öbürüne geçen kişi yazmayı bitirmedi.

@@ -57,7 +57,8 @@ function Probe({ story, views, onSize }: { story: LiveStory; views: View[]; onSi
         return parts.length ? [{ width: Math.ceil(Math.max(...parts.map(({ right }) => right)) - Math.min(...parts.map(({ left }) => left))), height: Math.ceil(live.getBoundingClientRect().height) }] : [];
       });
       if (!sizes.length) return;
-      onSize({ width: story.small ? Math.max(...sizes.map(({ width }) => width)) : wide, height: Math.max(...sizes.map(({ height }) => height)), still: !box.current!.querySelector('.ds-character'), bleed: Math.max(...lives.map(bleedOf)) });
+      const bleed = Math.max(...lives.map(bleedOf));
+      onSize({ width: (story.small ? Math.max(...sizes.map(({ width }) => width)) : wide) + 2 * bleed, height: Math.max(...sizes.map(({ height }) => height)), still: !box.current!.querySelector('.ds-character'), bleed });
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -296,7 +297,7 @@ export function Glance({ name, part, stories, audience, audiences, sizes, shapes
   const { main, second } = looksOf(part);
   const looks = web && !primary.fixed && !primary.bleed ? main : [];
   const known = one && many && big && room > 0;
-  const cell = (natural: Natural | undefined) => (primary.small && natural ? Math.min(natural.width, room) : wide);
+  const cell = (natural: Natural | undefined) => (natural ? Math.min(natural.width, room) : wide);
   const states: Column[] = row ? statesOf(row, (prop) => part.props.some((one) => one.name === prop)).filter((state) => !(touch && state === 'hover')).map((state) => ({ key: state, name: stateNames[state], state, args: state === 'disabled' || state === 'loading' ? { [state]: true } : {} })) : [];
   const small = (natural: Natural | undefined) => natural && natural.still && natural.height <= huge;
   const drawn = known && small(one) ? looks : [];
@@ -326,7 +327,7 @@ export function Glance({ name, part, stories, audience, audiences, sizes, shapes
         )}
         {crossed && <Looks caption={`${name}: çeşitler ve hâller`} lines={drawn} columns={states} cell={cell(one)} room={room} row={row} story={primary} audience={audience} quiet={quiet} />}
         {!crossed && drawn.length > 1 && <Looks caption={`${name}: çeşitler`} {...(turned ? { lines: drawn, columns: asColumns(second) } : { lines: second.length ? second : plain, columns: asColumns(drawn) })} cell={cell(one)} room={room} story={primary} audience={audience} quiet={quiet} />}
-        {!crossed && known && states.length > 0 && <Looks caption={`${name}: hâller`} lines={plain} columns={states} cell={Math.min(cellOf(row!) ?? (acting.small ? many.width : wide), room)} room={room} row={row} story={acting} audience={audience} quiet={quiet} />}
+        {!crossed && known && states.length > 0 && <Looks caption={`${name}: hâller`} lines={plain} columns={states} cell={Math.min(cellOf(row!) ?? many.width, room)} room={room} row={row} story={acting} audience={audience} quiet={quiet} />}
         {sizes && (!web || known) && <Sizes name={name} table={sizes} audiences={audiences} audience={audience} story={primary} cell={cell(big)} room={room} shapes={shapes} live={live} quiet={quiet} />}
         {shapes && <ShapeRule />}
       </div>

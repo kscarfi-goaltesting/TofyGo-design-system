@@ -40,6 +40,19 @@ describe('CityWindow', () => {
     expect(enter).toHaveBeenCalledTimes(1);
   });
 
+  it('hareketin bittiği anda dokunulursa da bir kez içeri girilir', async () => {
+    jest.useFakeTimers();
+    const enter = jest.fn();
+    const { button, container } = await show(600, enter);
+    await fireEvent.press(button);
+    const [screen] = container.queryAll((node) => Boolean(node.props.onStartShouldSetResponderCapture));
+    await act(async () => {
+      jest.advanceTimersByTime(getTokens().motion.enter.duration);
+      (screen!.props.onStartShouldSetResponderCapture as () => void)();
+    });
+    expect(enter).toHaveBeenCalledTimes(1);
+  });
+
   it('dar yerde düz amblem kalır, şehrin adı yazar', async () => {
     const { getAllByText } = await show(340, () => {});
     expect(getAllByText('London', { includeHiddenElements: true }).length).toBeGreaterThan(0);
