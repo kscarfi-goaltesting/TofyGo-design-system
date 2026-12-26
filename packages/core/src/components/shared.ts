@@ -134,6 +134,12 @@ export interface NavigationItem {
   notice?: string | undefined;
 }
 
+/** Sıradaki yer: üçüncü soru, toplam on. Cümlesini bileşen ekranın dilinde kurar. */
+export interface Place {
+  value: number;
+  total: number;
+}
+
 /** Menüde bir satır, ayırıcı ya da başlık. */
 export type MenuEntry =
   | {

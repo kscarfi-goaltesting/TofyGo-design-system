@@ -130,8 +130,8 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
     if (!plays || !box.current) return;
     const run = new AbortController();
     let current = true;
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    const cueAll = (from = 0) => cues.forEach((at) => timers.push(setTimeout(cue, at - from)));
+    /** Bu turda daha çizilmemiş vuruşlar. */
+    let ahead = [...cues];
     const goesOn = loop && !calm.includes(now);
     // Çizim ilk seferde geç gelir, ses beklemez. Vuruşu daha geçmediyse hareket o kadar ileriden başlar: damga yine sesiyle iner.
     const began = performance.now();
@@ -147,21 +147,25 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
         place: inScene(scene, now),
         before: shown.current && stood.current !== scene ? { translate: 'none', scale: 'none', ...inScene(stood.current, now) } : undefined,
         from,
-        onStart: (at) => {
+        onStart: () => {
           stood.current = scene;
           shown.current?.abort();
           shown.current = run;
           setDrawn(true);
-          cueAll(at);
         },
-        onLoop: now === 'walk' ? () => current && cueAll() : undefined,
+        // Ses, vuruşun çizildiği karede başlar. En yakın kare için 60 karelik ekranda yarım kare öne bakılır; atlanan kareler tek ses verir.
+        onFrame: (at) => {
+          const left = ahead.filter((beat) => beat > at + 8);
+          if (current && left.length < ahead.length) cue();
+          ahead = left;
+        },
+        onLoop: now === 'walk' ? () => (ahead = [...cues]) : undefined,
         onEnd: loop ? undefined : () => current && end(),
       },
       run.signal,
     ).catch(() => current && fail());
     return () => {
       current = false;
-      timers.forEach(clearTimeout);
       if (shown.current !== run) run.abort();
     };
   }, [plays, now, asked, greets, loop, cues, scene]);

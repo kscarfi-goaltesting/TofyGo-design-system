@@ -1,4 +1,4 @@
-import type { CommonProps } from './shared.ts';
+import type { CommonProps, Place } from './shared.ts';
 
 export const letterTileSizes = ['lg', 'xl'] as const;
 export type LetterTileSize = (typeof letterTileSizes)[number];
@@ -13,8 +13,8 @@ export interface LetterTileProps extends CommonProps {
   status?: LetterTileStatus | undefined;
   /** Verilirse taş buton olur. Doğru ve kapalı taş basılmaz. */
   onPress?: (() => void) | undefined;
-  /** Harfin yeri: "Letter 2 of 5". */
-  position?: string | undefined;
+  /** Harfin yeri: `{ value: 2, total: 5 }`. Ekran okuyucu harften sonra "2 of 5" der. Kendi cümlenizi de verebilirsiniz. */
+  position?: Place | string | undefined;
   /**
    * Boy. Aynı ad bütün bileşenlerde aynı basamaktır.
    * @default 'lg'

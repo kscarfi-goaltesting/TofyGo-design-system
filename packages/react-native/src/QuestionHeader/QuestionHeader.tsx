@@ -1,7 +1,7 @@
 import { use } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { letterWidth, longestWord, QuestionHeaderTexts, useFresh, useMessages, type QuestionHeaderProps as CoreQuestionHeaderProps } from '@ds/core';
+import { letterWidth, longestWord, QuestionHeaderTexts, sayPlace, useFresh, useMessages, type QuestionHeaderProps as CoreQuestionHeaderProps } from '@ds/core';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { RowContext, useAtLeast, useRowItem } from '../internal/container.tsx';
@@ -40,7 +40,7 @@ export function QuestionHeader({ children, audio, onListen, playing, position, t
         role="heading"
         aria-level={1}
         accessibilityLanguage="en"
-        aria-label={position ? `${position}. ${children}` : undefined}
+        aria-label={position ? `${sayPlace(position, messages.position)}. ${children}` : undefined}
         textBreakStrategy="balanced"
         lineBreakStrategyIOS="push-out"
         {...lines}

@@ -102,9 +102,20 @@
   margin-inline-end: calc((var(--ds-size-icon-sm) - var(--ds-button-height-sm)) / 2);
 }
 
+/* Buton yazının hizasından başlar. Sığmazsa daralan bu girintidir, butonun kelimesi değil. */
 .ds-notice__action {
+  display: flex;
   min-inline-size: 0;
-  padding-inline-start: var(--_inset);
+}
+
+.ds-notice__action::before {
+  flex: 0 1 var(--_inset);
+  content: '';
+}
+
+.ds-notice__action > * {
+  flex: none;
+  max-inline-size: 100%;
 }
 
 @container (min-width: token(breakpoint.md)) {

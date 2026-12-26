@@ -199,6 +199,37 @@ describe('CoachMark', () => {
     await expect.element(balloon()).toBeVisible();
   });
 
+  it('yapışkan başlığın altına giren öğenin balonu kapanır, başlığın kendi butonununki açık kalır', async () => {
+    const screen = (inHeader: boolean) => {
+      const mark = (
+        <CoachMark open onOpenChange={onOpenChange} message="Tap here to listen.">
+          <Button>Listen</Button>
+        </CoachMark>
+      );
+      return (
+        <div data-testid="scroller" style={{ height: 400, overflow: 'auto', scrollPaddingTop: 100 }}>
+          <div style={{ position: 'sticky', top: 0, height: 100, zIndex: 1, background: 'canvas' }}>{inHeader && mark}</div>
+          <div style={{ height: 1600, paddingTop: 80 }}>{!inHeader && mark}</div>
+        </div>
+      );
+    };
+    const { unmount } = await render(screen(false));
+    await settled();
+    const scroller = page.getByTestId('scroller').element();
+    // Buton bütünüyle başlığın arkasında, ama hâlâ kutunun içindedir.
+    scroller.scrollTop += box(target().element()).bottom - box(scroller).top - 60;
+    await expect.element(balloon()).not.toBeInTheDocument();
+    expect(box(target().element()).bottom).toBeGreaterThan(box(scroller).top);
+    scroller.scrollTop = 0;
+    await expect.element(balloon()).toBeVisible();
+    await unmount();
+    await render(screen(true));
+    await settled();
+    page.getByTestId('scroller').element().scrollTop = 500;
+    await new Promise((done) => setTimeout(done, 300));
+    await expect.element(balloon()).toBeVisible();
+  });
+
   it.each([
     { name: 'köşeli', own: 18, around: '26px' },
     { name: 'köşesiz', own: 0, around: '0px' },

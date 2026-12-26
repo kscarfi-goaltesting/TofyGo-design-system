@@ -42,7 +42,7 @@ export const Game: Story = {
             key={card.id}
             text={card.pairId}
             word={card.id.endsWith('-a') ? (card.pairId as WordName) : undefined}
-            position={`Card ${index + 1} of ${cards.length}`}
+            position={{ value: index + 1, total: cards.length }}
             status={game.status(card)}
             onPress={() => game.flip(card.id)}
           />
@@ -58,10 +58,10 @@ export const Overview: Story = {
     <Stack gap="lg">
       {(['md', 'lg'] as const).map((size) => (
         <Grid key={size} itemWidth="xs" maxColumns={size === 'md' ? 6 : 5} gap="sm">
-          <MemoryTile size={size} text="key" position="Card 1 of 4" status="hidden" onPress={() => {}} />
-          <MemoryTile size={size} text="key" word="key" position="Card 2 of 4" status="flipped" onPress={() => {}} />
-          <MemoryTile size={size} text="camera" word="camera" position="Card 3 of 4" status="matched" onPress={() => {}} />
-          <MemoryTile size={size} text="camera" position="Card 4 of 4" status="matched" onPress={() => {}} />
+          <MemoryTile size={size} text="key" position={{ value: 1, total: 4 }} status="hidden" onPress={() => {}} />
+          <MemoryTile size={size} text="key" word="key" position={{ value: 2, total: 4 }} status="flipped" onPress={() => {}} />
+          <MemoryTile size={size} text="camera" word="camera" position={{ value: 3, total: 4 }} status="matched" onPress={() => {}} />
+          <MemoryTile size={size} text="camera" position={{ value: 4, total: 4 }} status="matched" onPress={() => {}} />
         </Grid>
       ))}
     </Stack>

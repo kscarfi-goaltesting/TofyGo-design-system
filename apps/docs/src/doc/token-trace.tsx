@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { ComponentDoc } from '../doc.ts';
+import { branded } from './branded.ts';
 import { Cascade } from './cascade.ts';
 import { Chains, type ChainEntry } from './chain.tsx';
 import { rows } from './data.ts';
@@ -125,11 +126,11 @@ export function useTokenTrace({ id, parts, on }: { id: string; parts: ComponentD
               {listed.map(({ name, title }) => (
                 <label key={name}>
                   <input type="radio" name={group} checked={now.name === name} onChange={() => setChosen(picks.findIndex((pick) => pick.name === name))} />
-                  <span>{title ?? <code>.{name}</code>}</span>
+                  <span>{title ?? <code>{branded(`.${name}`)}</code>}</span>
                 </label>
               ))}
             </fieldset>
-            <Chains entries={now.entries} table={table} mode={now.mode} label={`${now.title ?? now.name} token’ları`} />
+            <Chains entries={now.entries} table={table} mode={now.mode} label={`${now.title ?? branded(now.name)} token’ları`} />
           </>
         ) : (
           <p>Token izi web örneğinden okunur. Native aynı token’ları kullanır.</p>

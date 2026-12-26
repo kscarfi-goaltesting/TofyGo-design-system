@@ -9,7 +9,7 @@ import { LetterTile } from './LetterTile.tsx';
 describe('LetterTile', () => {
   it('harfi ve yerini söyler, basınca harf sesi ister', async () => {
     const onPress = vi.fn();
-    const { container, getByRole, play } = await render(<LetterTile letter="b" position="2 of 5" onPress={onPress} />);
+    const { container, getByRole, play } = await render(<LetterTile letter="b" position={{ value: 2, total: 5 }} onPress={onPress} />);
     await userEvent.click(getByRole('button', { name: 'Letter b, 2 of 5', exact: true }));
     await userEvent.keyboard('{Enter}');
     expect(onPress).toHaveBeenCalledTimes(2);

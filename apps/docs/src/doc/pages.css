@@ -354,7 +354,9 @@
 }
 
 .doc-tones > li > * > .doc-live {
+  display: grid;
   overflow: clip;
+  min-block-size: var(--doc-w-sm);
 }
 
 .doc-tones > li > :first-child > .doc-live {
@@ -363,10 +365,6 @@
 
 .doc-tones > li > :nth-child(2) > .doc-live {
   border-radius: 0 var(--ds-radius-card) var(--ds-radius-card) 0;
-}
-
-.doc-tones .ds-surface {
-  min-block-size: var(--doc-w-sm);
 }
 
 .doc-tones p {
@@ -1520,6 +1518,7 @@
 
 .doc-steplist > li {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--ds-space-md);
   counter-increment: step;
 }

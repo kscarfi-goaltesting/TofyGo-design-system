@@ -164,6 +164,21 @@ const bullets = (page: Page) =>
     return left.length ? `listede tarayıcının noktası kaldı: ${[...new Set(left.map(({ className }) => className))].join(', ')}` : null;
   });
 
+/** Belgenin stili canlı örneğin içine girmez. Sahnedeki `doc-…` sarmalının stili sızıntı değildir: sızan kural sahnenin dışına dayanır, tek başına duran kopyada tutmaz. */
+const leaking = (page: Page) =>
+  page.evaluate(() => {
+    const stages = [...document.querySelectorAll('.doc-live')].map((live) => ({ live, copy: live.cloneNode(true) as Element }));
+    const fromOutside = (selector: string) => stages.some(({ live, copy }) => live.querySelectorAll(selector).length > copy.querySelectorAll(selector).length);
+    // Adında `.doc-live` ya da belgenin ölçü işareti geçen kural sahne için yazılmıştır.
+    const meant = /\.doc-live|\[data-doc-|\[data-measuring/;
+    const leaks = (group: { cssRules: CSSRuleList }): string[] =>
+      [...group.cssRules].flatMap((rule) => {
+        const inner = 'cssRules' in rule ? leaks(rule as CSSGroupingRule) : [];
+        return rule instanceof CSSStyleRule && rule.selectorText.includes('.doc-') && !meant.test(rule.selectorText) && fromOutside(rule.selectorText) ? [rule.selectorText, ...inner] : inner;
+      });
+    return [...new Set([...document.styleSheets].flatMap(leaks))].map((selector) => `belgenin stili örneğin içine giriyor: ${selector.slice(0, 120)}`);
+  });
+
 /** Dokunulan ikonun ayrıntısı okurun baktığı yerde açılır, listenin başında değil. */
 async function detail(page: Page) {
   const tile = page.locator('.doc-finder .doc-icon').last();
@@ -208,8 +223,8 @@ const splitWords = (page: Page, examples: boolean) =>
     const range = document.createRange();
     const split = new Set<string>();
     for (const label of document.querySelectorAll('.doc .ds-button__label')) {
-      // Ölçü almak için duran gizli kopya okunmaz.
-      if (label.closest(skipped) || !label.checkVisibility({ visibilityProperty: true })) continue;
+      // Ölçü almak ya da yer tutmak için duran görünmez kopya okunmaz.
+      if (label.closest(skipped) || !label.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
       const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const text = walker.currentNode as Text;
@@ -222,9 +237,10 @@ const splitWords = (page: Page, examples: boolean) =>
     }
     return split.size ? `butonda bölünen kelime: ${[...split].join(', ')}` : null;
   }, examples ? '[data-side="dont"]' : '.doc-live');
+
 /**
  * Tek bakışta ve Parçaları çizimleri. Parça hücresinden taşmaz, yazısı kesilmez, başka yazının üstüne binmez, odak halkası bütündür.
- * Her numara görünür ya da çizimin yana kaydığı yazar; numaranın çizgisi boşlukta bitmez. Belgenin stili canlı örneğin içine girmez.
+ * Her numara görünür ya da çizimin yana kaydığı yazar; numara bileşenin üstüne binmez, çizgisi boşlukta bitmez.
  */
 const drawings = (page: Page) =>
   page.evaluate(() => {
@@ -288,6 +304,13 @@ const drawings = (page: Page) =>
         }
       return null;
     };
+    const pen = document.createElement('canvas').getContext('2d')!;
+    /** Alandaki yazının ya da örnek yazının kesilmeden durduğu en. */
+    const neededBy = (field: HTMLInputElement) => {
+      const { fontWeight, fontSize, fontFamily, paddingLeft, paddingRight } = getComputedStyle(field);
+      pen.font = `${fontWeight} ${fontSize} ${fontFamily}`;
+      return Math.round(pen.measureText(field.value || field.placeholder).width + parseFloat(paddingLeft) + parseFloat(paddingRight));
+    };
     const say = (where: string, detail: string | null) => detail && found.push(`${where}: ${detail}`);
 
     for (const glance of document.querySelectorAll('.doc-glance')) {
@@ -306,11 +329,16 @@ const drawings = (page: Page) =>
         const out = parts.find(({ left, right, top, bottom }) => left < card.left || right > card.right || top < card.top || bottom > card.bottom);
         if (out) say('Tek bakışta', `karttan taşan parça: ${nameOf(out.el)}`);
         const others = cells.filter((other) => other.cell !== cell).flatMap((other) => other.parts);
-        const over = parts.find((part) => others.some((other) => Math.min(part.right, other.right) - Math.max(part.left, other.left) > 2 && Math.min(part.bottom, other.bottom) - Math.max(part.top, other.top) > 2));
+        const on = (one: { left: number; right: number; top: number; bottom: number }) => others.find((other) => Math.min(one.right, other.right) - Math.max(one.left, other.left) > 2 && Math.min(one.bottom, other.bottom) - Math.max(one.top, other.top) > 2);
+        const over = parts.find(on);
         if (over) say('Tek bakışta', `başka hücreye binen parça: ${nameOf(over.el)}`);
-        const field = [...cell.querySelectorAll<HTMLInputElement>('input:not([type=range], [type=checkbox], [type=radio]), textarea')].find((el) => el.value && seen(el) && el.scrollWidth > el.clientWidth + 1);
-        if (field) say('Tek bakışta', `alanda kesik yazı: "${field.value}", ${field.scrollWidth} yerine ${field.clientWidth} px`);
-        // Halkanın çevresinde kesen bir kenar olmaz.
+        // Yanında ya da altında yer varken hücre açılır: alandaki yazı kesilmez, içindeki şerit yana kaymaz.
+        const tight = cell.clientWidth < cell.closest('table')!.clientWidth - 2;
+        const field = tight && [...cell.querySelectorAll<HTMLInputElement>('input:is([type=text], [type=email], [type=search])')].map((el) => ({ el, needed: neededBy(el) })).find(({ el, needed }) => seen(el) && needed > el.clientWidth + 1);
+        if (field) say('Tek bakışta', `alanda kesik yazı: "${field.el.value || field.el.placeholder}", ${field.needed} yerine ${field.el.clientWidth} px`);
+        const strip = tight && [...cell.querySelectorAll('.doc-state:not([data-close]) .doc-live *')].find((el) => /auto|scroll/.test(getComputedStyle(el).overflowX) && el.scrollWidth > el.clientWidth + 1 && seen(el));
+        if (strip) say('Tek bakışta', `dar hücrede yana kayan şerit: ${nameOf(strip)}, ${strip.scrollWidth} yerine ${strip.clientWidth} px`);
+        // Halkanın çevresinde kesen bir kenar olmaz, halka komşusuna binmez.
         const focused = cell.querySelector('.doc-state [data-doc-state="focused"]');
         if (!focused || !seen(focused)) continue;
         const ringed = [...cell.querySelectorAll('.doc-state *')].find((el) => { const { outlineStyle, outlineWidth, outlineColor } = getComputedStyle(el); return outlineStyle !== 'none' && parseFloat(outlineWidth) > 0 && !clear(outlineColor) && seen(el); });
@@ -322,6 +350,8 @@ const drawings = (page: Page) =>
         const { left, right, top, bottom } = shownIn(glance, ringed.parentElement!, ring);
         const lost = Math.max(left - ring.left, ring.right - right, top - ring.top, ring.bottom - bottom);
         if (lost > 0.5) say('Tek bakışta', `odak halkası ${Math.round(lost)} px kesik: ${nameOf(ringed)}`);
+        const under = on(ring);
+        if (under) say('Tek bakışta', `odak halkası başka hücreye biniyor: ${nameOf(under.el)}`);
       }
     }
 
@@ -341,23 +371,17 @@ const drawings = (page: Page) =>
       const far = numbers.filter((number) => { const at = number.getBoundingClientRect(); return at.top < box.top - 1 || at.bottom > box.bottom + 1 || at.left < box.left - 1 || at.right > box.right + 1 || (!hint && (at.left < view.left - 1 || at.right > view.right + 1)); });
       if (far.length) say('Parçaları', `görünmeyen numara: ${far.map(({ textContent }) => textContent).join(', ')}`);
       const frames = [...stage.querySelectorAll('.doc-anatomy__part[data-group]')].map((el) => el.getBoundingClientRect());
-      const drawn = [...lines.map(({ box: own }) => own), ...partsOf(live).map((el) => el.getBoundingClientRect())];
+      const drawn = [...lines.map(({ el, box: own }) => shownIn(live, el, own)), ...partsOf(live).map((el) => shownIn(live, el, el.getBoundingClientRect()))].filter((own) => own.right - own.left > 1 && own.bottom - own.top > 1);
+      const covered = numbers.filter((number) => { const at = number.getBoundingClientRect(); return drawn.some((own) => Math.min(at.right, own.right) - Math.max(at.left, own.left) > 3 && Math.min(at.bottom, own.bottom) - Math.max(at.top, own.top) > 3); });
+      if (covered.length) say('Parçaları', `bileşenin üstüne binen numara: ${covered.map(({ textContent }) => textContent).join(', ')}`);
       for (const [index, line] of stage.querySelectorAll('.doc-anatomy__lines path:not([data-halo])').entries()) {
         const [x = 0, y = 0] = (line.getAttribute('d')!.split('L')[1] ?? '').split(' ').map(Number);
         const end = { x: box.left + stage.clientLeft + x, y: box.top + stage.clientTop + y };
-        const gap = (own: DOMRect) => Math.hypot(Math.max(own.left - end.x, 0, end.x - own.right), Math.max(own.top - end.y, 0, end.y - own.bottom));
+        const gap = (own: { left: number; right: number; top: number; bottom: number }) => Math.hypot(Math.max(own.left - end.x, 0, end.x - own.right), Math.max(own.top - end.y, 0, end.y - own.bottom));
         const left = Math.min(...frames.map(gap), ...drawn.map(gap));
         if (left > 8) say('Parçaları', `${numbers[index]?.textContent} numaranın çizgisi boşlukta bitiyor, parçaya ${Math.round(left)} px kala`);
       }
     }
-
-    const leaks = (group: { cssRules: CSSRuleList }): string[] =>
-      [...group.cssRules].flatMap((rule) => {
-        const inner = 'cssRules' in rule ? leaks(rule as CSSGroupingRule) : [];
-        if (!(rule instanceof CSSStyleRule) || !rule.selectorText.includes('.doc-') || /\.doc-live|\[data-doc-|\[data-measuring/.test(rule.selectorText)) return inner;
-        return document.querySelector(`.doc-live :is(${rule.selectorText})`) ? [rule.selectorText, ...inner] : inner;
-      });
-    for (const selector of new Set([...document.styleSheets].flatMap(leaks))) found.push(`belgenin stili örneğin içine giriyor: ${selector.slice(0, 120)}`);
     return [...new Set(found)];
   });
 
@@ -436,6 +460,7 @@ await Promise.all(
         add('', await localPaths(page));
         for (const found of await wording(page)) add('', found);
         add('', await bullets(page));
+        for (const found of await leaking(page)) add('', found);
         add('', await detail(page));
         const own = await page.evaluate(() => [...document.querySelectorAll('.doc-section[id]')].map(({ id }) => id));
         places.set(entry.id, new Set([...(places.get(entry.id) ?? []), ...own]));
@@ -443,7 +468,8 @@ await Promise.all(
           const why = await broken(href, entry.id);
           if (why) add('', `kırık bağlantı ${href}: ${why}`);
         }
-        for (const [size, scale] of [[320, 100], [390, 100], [600, 100], [840, 100], [1280, 100], [1920, 100], [390, 200], [1280, 200]] as const) {
+        // 980: 1280 px'lik pencerede Storybook'un menüsünün yanında sayfaya kalan en.
+        for (const [size, scale] of [[320, 100], [390, 100], [600, 100], [840, 100], [980, 100], [1280, 100], [1920, 100], [390, 200], [1280, 200]] as const) {
           await page.setViewportSize({ width: size, height: 900 });
           await page.evaluate((percent) => { document.documentElement.style.fontSize = `${percent}%`; }, scale);
           await page.waitForTimeout(120);
@@ -451,7 +477,7 @@ await Promise.all(
           const examples = size >= 390 && scale === 100;
           for (let looked = 0; looked < 6 && (await fits(page, examples)).some(Boolean); looked++) await page.waitForTimeout(500);
           for (const found of await fits(page, examples)) add(`${size}${scale === 200 ? ', yazı %200' : ''}`, found);
-          if (scale === 100) {
+          if (scale === 100 && own.includes('parcalar')) {
             // Çizim yeni enini birkaç denemede bulur.
             for (let looked = 0; looked < 6 && (await drawings(page)).length; looked++) await page.waitForTimeout(500);
             for (const found of await drawings(page)) add(String(size), found);

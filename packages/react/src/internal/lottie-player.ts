@@ -2,7 +2,7 @@ import type { LottiePlayer } from 'lottie-web';
 
 /** Oynatıcının hafif sürümü yalnızca gerektiğinde iner: ayrı bir parça olarak derlenir, ana pakete girmez. */
 let player: Promise<LottiePlayer> | undefined;
-const loadPlayer = () =>
+export const loadPlayer = () =>
   (player ??= import('lottie-web/build/player/lottie_light.js').then(
     (m) => m.default as LottiePlayer,
     (error: unknown) => {
@@ -25,10 +25,15 @@ export interface PlayOptions {
   before?: Place | undefined;
   /** Çizim hazır olunca sorulur: hareket kaçıncı milisaniyesinden başlasın? */
   from?: (() => number) | undefined;
-  /** İlk kare çizildi. */
-  onStart?: ((from: number) => void) | undefined;
+  /** Çizim yerine kondu: önceki katman kalkabilir. */
+  onStart?: (() => void) | undefined;
+  /**
+   * Çizilen her karede: hareketin kaçıncı milisaniyesi. Oynatıcının saati çizim kurulurken de işler ve sonraki karede birden ileri
+   * atlar; sesi ayrı bir saatten saymak onu görüntünün gerisinde bırakır.
+   */
+  onFrame?: ((at: number) => void) | undefined;
   /** Döngünün her yeni turunda. */
-  onLoop?: (() => void) | undefined;
+  onLoop?: (() => unknown) | undefined;
   /** Döngü olmayan hareket bitti. */
   onEnd?: (() => void) | undefined;
 }
@@ -50,8 +55,9 @@ export async function playLottie(box: HTMLElement, data: Promise<object>, option
   });
   const from = options.from?.() ?? 0;
   if (from > 0) item.goToAndPlay(from);
+  item.addEventListener('enterFrame', () => options.onFrame?.((item.currentRawFrame / item.frameRate) * 1000));
   item.addEventListener('DOMLoaded', () => {
-    options.onStart?.(from);
+    options.onStart?.();
     if (!options.before) return;
     // İlk yeri çizilmiş sayılsın ki tarayıcı oradan başlatsın.
     layer.getBoundingClientRect();

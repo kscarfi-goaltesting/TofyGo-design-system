@@ -142,11 +142,15 @@ export async function play(ui: ReactNode, { device, ...provider }: PlayOptions =
     await step(() => vi.advanceTimersByTime(0));
   };
 
-  onTestFinished(() => {
+  let screen: Awaited<ReturnType<typeof render>> | undefined = undefined;
+  onTestFinished(async () => {
     leave();
+    // Lottie'nin saati bekleyen kareyle durur. Kare gelmeden saat gerçeğe dönerse sıradaki testte hiçbir çizim yürümez.
+    await screen?.unmount();
+    if (vi.isFakeTimers()) vi.advanceTimersByTime(100);
     vi.useRealTimers();
   });
-  const screen = await render(ui, { ...provider, player });
+  screen = await render(ui, { ...provider, player });
   await tend();
 
   return {

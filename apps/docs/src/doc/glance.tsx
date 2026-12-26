@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { controlShapes, type ControlShape } from '@ds/core';
+import { shownOf } from './anatomy.tsx';
 import type { TypeApi } from './data.ts';
 import { isAdultOnly, looksOf, type Look } from './looks.ts';
 import { ShapeRule, shapeNames } from './shape.tsx';
@@ -35,15 +36,20 @@ const measureOf = ({ label, token }: SizeTable['columns'][number]) => Math.max(8
 /** Satırda duran boy örneğinin en yüksek hâli. */
 const sampled = 96;
 
+/** `bleed`: bileşenin kutusundan yana taştığı pay. Satırın yazısı sayfayla hizalansın diye zemini dışarı açılır (ListItem, Checkbox); yan yana hücrelerde komşusuna biner. */
 interface Natural { width: number; height: number; still: boolean; bleed: number }
 
 interface View { args: Args; audience: Audience }
 
-/** Bileşenin kabından yana taştığı pay. Satırın yazısı sayfayla hizalansın diye kutusu dışarı açılır (ListItem); yan yana hücrelerde komşusuna biner. */
-const bleedOf = (live: HTMLElement) => {
-  const lefts = [...live.querySelectorAll('*')].map((part) => part.getBoundingClientRect()).filter(({ width }) => width > 3).map(({ left }) => left);
-  return Math.max(0, Math.ceil(live.getBoundingClientRect().left - Math.min(...lefts)));
-};
+/** İçindekinin bütünü görünsün diye parçaya eklenecek en: alanda yazı ya da örnek yazı kesilmez, sekme şeridi yana kaymaz. */
+function shortOf(part: Element): number {
+  const { fontWeight, fontSize, fontFamily, paddingLeft, paddingRight, overflowX } = getComputedStyle(part);
+  if (!(part instanceof HTMLInputElement)) return /auto|scroll/.test(overflowX) ? part.scrollWidth - part.clientWidth : 0;
+  if (!/^(text|email|search|password)$/.test(part.type)) return 0;
+  const pen = document.createElement('canvas').getContext('2d')!;
+  pen.font = `${fontWeight} ${fontSize} ${fontFamily}`;
+  return Math.max(0, Math.ceil(pen.measureText(part.value || part.placeholder).width + parseFloat(paddingLeft) + parseFloat(paddingRight)) - part.clientWidth);
+}
 
 /** Sahnenin dışında, ölçülmek için duran kopyalar. Hücrelerin eni en genişinden gelir: bileşen ezilmez, kelimesi bölünmez. */
 function Probe({ story, views, onSize }: { story: LiveStory; views: View[]; onSize: (size: Natural) => void }) {
@@ -53,12 +59,16 @@ function Probe({ story, views, onSize }: { story: LiveStory; views: View[]; onSi
     const lives = [...box.current!.querySelectorAll<HTMLElement>('.doc-live')];
     const measure = () => {
       const sizes = lives.flatMap((live) => {
-        const parts = [...live.children].map((part) => part.getBoundingClientRect()).filter(({ width }) => width > 0);
-        return parts.length ? [{ width: Math.ceil(Math.max(...parts.map(({ right }) => right)) - Math.min(...parts.map(({ left }) => left))), height: Math.ceil(live.getBoundingClientRect().height) }] : [];
+        const parts = [...live.querySelectorAll('*')].map((part) => shownOf(part, live)).filter(({ width }) => width > 3);
+        if (!parts.length) return [];
+        const [left, right] = [Math.min(...parts.map((part) => part.left)), Math.max(...parts.map((part) => part.right))];
+        const [own, root] = [live, live.firstElementChild!].map((element) => element.getBoundingClientRect());
+        const short = Math.max(...[...live.querySelectorAll('*')].map(shortOf));
+        return [{ width: Math.ceil(right - left), height: Math.ceil(own!.height), bleed: Math.max(0, Math.ceil(own!.left - left), Math.ceil(root!.left - left)), needed: short && Math.ceil(own!.width) + short }];
       });
       if (!sizes.length) return;
-      const bleed = Math.max(...lives.map(bleedOf));
-      onSize({ width: (story.small ? Math.max(...sizes.map(({ width }) => width)) : wide) + 2 * bleed, height: Math.max(...sizes.map(({ height }) => height)), still: !box.current!.querySelector('.ds-character'), bleed });
+      const most = (key: 'width' | 'height' | 'bleed' | 'needed') => Math.max(...sizes.map((size) => size[key]));
+      onSize({ width: story.small ? most('width') : Math.max(wide + 2 * most('bleed'), most('needed')), height: most('height'), still: !box.current!.querySelector('.ds-character'), bleed: most('bleed') });
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -97,7 +107,8 @@ export function fit(count: number, cell: number, room: number, label: number): {
   const gap = gapOf(room);
   const holds = (space: number) => Math.max(0, Math.floor((space + gap) / (cell + gap)));
   const [beside, above] = [label ? holds(room - label - gap) : 0, holds(room)];
-  const near = beside > 0 && (beside >= Math.min(count, 2) || beside >= above);
+  // Adlar üste çıkınca bütün sütunlar yan yana sığıyorsa tablo bölünmez.
+  const near = beside > 0 && (beside >= count || above < count) && (beside >= Math.min(count, 2) || beside >= above);
   const most = Math.max(1, near ? beside : above);
   return { across: Math.ceil(count / Math.ceil(count / most)), beside: near };
 }
@@ -309,6 +320,8 @@ export function Glance({ name, part, stories, audience, audiences, sizes, shapes
   const covered = crossed || drawn.length > 1 || live;
   // Açıklama cümlesi her hücrede yinelenmez.
   const quiet: Args = part.props.some((prop) => prop.name === 'description') ? { description: undefined } : {};
+  // Zemini olmayan çeşitte (IconButton) boy da köşe de görünmez: boylar ilk, dolu çeşitle çizilir.
+  const solid = looks.find(({ args }) => 'variant' in args)?.args;
   // İkonuyla çizilen çeşit (silme) öbürlerinden geniştir.
   const withIcon: View[] = primary.small ? looks.filter(({ args }) => 'icon' in args).map((look) => ({ args: { ...quiet, ...look.args }, audience: look.adult ? 'adult' : audience })) : [];
   const plain: Look[] = [{ name: '', args: {}, adult: false }];
@@ -328,7 +341,7 @@ export function Glance({ name, part, stories, audience, audiences, sizes, shapes
         {crossed && <Looks caption={`${name}: çeşitler ve hâller`} lines={drawn} columns={states} cell={cell(one)} room={room} row={row} story={primary} audience={audience} quiet={quiet} />}
         {!crossed && drawn.length > 1 && <Looks caption={`${name}: çeşitler`} {...(turned ? { lines: drawn, columns: asColumns(second) } : { lines: second.length ? second : plain, columns: asColumns(drawn) })} cell={cell(one)} room={room} story={primary} audience={audience} quiet={quiet} />}
         {!crossed && known && states.length > 0 && <Looks caption={`${name}: hâller`} lines={plain} columns={states} cell={Math.min(cellOf(row!) ?? many.width, room)} room={room} row={row} story={acting} audience={audience} quiet={quiet} />}
-        {sizes && (!web || known) && <Sizes name={name} table={sizes} audiences={audiences} audience={audience} story={primary} cell={cell(big)} room={room} shapes={shapes} live={live} quiet={quiet} />}
+        {sizes && (!web || known) && <Sizes name={name} table={sizes} audiences={audiences} audience={audience} story={primary} cell={cell(big)} room={room} shapes={shapes} live={live} quiet={{ ...quiet, ...solid }} />}
         {shapes && <ShapeRule />}
       </div>
       {children(covered)}

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { MemoryTileTexts, useMessages, useMoment, type MemoryTileProps as CoreMemoryTileProps } from '@ds/core';
+import { MemoryTileTexts, sayPlace, useMessages, useMoment, type MemoryTileProps as CoreMemoryTileProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import { Flip, useTurn } from '../internal/flip.tsx';
 import { usePress } from '../internal/press.ts';
@@ -11,6 +11,7 @@ export interface MemoryTileProps extends CoreMemoryTileProps, WebProps<HTMLButto
 
 export function MemoryTile({ text, word, source, position, status, onPress, size = 'md', testID, className, id, ref }: MemoryTileProps) {
   const messages = useMessages(MemoryTileTexts);
+  const place = sayPlace(position, messages.position);
   const nameId = useId();
   const moment = useMoment();
   const open = status !== 'hidden';
@@ -21,7 +22,7 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
   const { props } = usePress({ onPress, inactive: open, moment: 'card-flip', ref, id });
   const matched = status === 'matched' && !turning;
   const second = from === 'hidden';
-  const name = status === 'hidden' ? messages.hidden(position) : withWord((held) => (status === 'matched' ? messages.matched(held) : messages.flipped(held, position)), text);
+  const name = status === 'hidden' ? messages.hidden(place) : withWord((held) => (status === 'matched' ? messages.matched(held) : messages.flipped(held, place)), text);
   return (
     <div className={cx('ds-memory-tile', className)} data-size={size} data-status={status} data-matched={matched || undefined} data-second={(matched && second) || undefined} data-cut={cut || undefined}>
       <button {...props} type="button" className="ds-memory-tile__card ds-press" data-testid={testID} data-open={open || undefined} aria-labelledby={nameId} aria-disabled={open || undefined}>

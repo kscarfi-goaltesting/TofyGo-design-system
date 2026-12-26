@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
+import { trMessages, type AudioAdapterEvent, type CreateAudio } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { useAudio } from '../internal/use-audio.ts';
 import { QuestionHeader } from './QuestionHeader.tsx';
@@ -19,12 +19,19 @@ function fakeAudio() {
 describe('QuestionHeader', () => {
   it('soru ekranın başlığıdır, okuyucu önce sorunun sırasını söyler', async () => {
     const { getByRole, container } = await render(
-      <QuestionHeader position="Question 6 of 10" onListen={() => {}}>
+      <QuestionHeader position={{ value: 6, total: 10 }} onListen={() => {}}>
         What is the talk about?
       </QuestionHeader>,
     );
     await expect.element(getByRole('heading', { level: 1, name: 'Question 6 of 10. What is the talk about?' })).toBeVisible();
     await expectNoAxeProblems(container);
+  });
+
+  it('sıra ekranın dilinde söylenir; uygulama kendi cümlesini de verebilir', async () => {
+    const { getByRole, update } = await render(<QuestionHeader position={{ value: 6, total: 10 }}>Say the word.</QuestionHeader>, { locale: 'tr' });
+    await expect.element(getByRole('heading', { name: `${trMessages.QuestionHeader.position(6, 10)}. Say the word.` })).toBeVisible();
+    await update(<QuestionHeader position="Word 2 of 3">Say the word.</QuestionHeader>);
+    await expect.element(getByRole('heading', { name: 'Word 2 of 3. Say the word.' })).toBeVisible();
   });
 
   it('sayfanın üst bölümü sayılmaz', async () => {

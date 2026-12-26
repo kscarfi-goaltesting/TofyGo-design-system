@@ -721,6 +721,19 @@ const inScene =
   (element: Element) =>
     stage.contains(element) || (outside !== undefined && element.closest(outside) !== null);
 
+interface Drawing {
+  wrapper: Element;
+  currentRawFrame: number;
+  frameRate: number;
+  addEventListener: (name: 'enterFrame', listener: () => void) => void;
+}
+/** Karakterleri çizen oynatıcı, sahnedeki bileşenin kullandığının kendisi. */
+const loadDrawings = async () => {
+  // eslint-disable-next-line ds/no-deep-import
+  const { loadPlayer } = await import('../../../../packages/react/src/internal/lottie-player.ts');
+  return (await loadPlayer()) as unknown as { getRegisteredAnimations: () => Drawing[] };
+};
+
 interface Run {
   stage: HTMLElement;
   scene: Scene;
@@ -744,7 +757,8 @@ async function measure({ stage, scene, moment, start, heard, signal, round }: Ru
   let over = Infinity;
   let spoiled = false;
 
-  // Karakterin çizimi Lottie'dir, `getAnimations` onu görmez: çizildiği an okunur, süresi ve vuruşu hareketin kendisindedir.
+  // Karakterin çizimi Lottie'dir, `getAnimations` onu görmez. Yeri, oynatıcının çizdiği kareden okunur: ses de o kareden sayılır.
+  const drawings = scene.strikes.some((strike) => 'motion' in strike) ? await loadDrawings() : undefined;
   const characters = new Map<string, { began: number; before: Element | null; drawn: boolean }>();
   const follow = () => {
     for (const holder of stage.querySelectorAll<HTMLElement>('.ds-character-stage')) {
@@ -761,9 +775,20 @@ async function measure({ stage, scene, moment, start, heard, signal, round }: Ru
       // Bir kez oynayan hareketin çizimi ilk vuruşundan önce geldiyse hareket o kadar ileriden başlar: başı yine istendiği andır. Döngü hep baştan başlar.
       const from = !loop && clock.now() - one.began < cues[0]! ? one.began : clock.now();
       const main = scene.strikes.some((strike) => 'motion' in strike && strike.motion === motion);
-      bars.push({ from, to: from + duration, main });
-      if (main) hits.push(...cues.map((cue) => from + cue));
-      last = Math.max(last, from + duration);
+      const bar = { from, to: from + duration, main };
+      bars.push(bar);
+      last = Math.max(last, bar.to);
+      if (!main) continue;
+      const ahead = [...cues];
+      const drawing = drawings?.getRegisteredAnimations().find(({ wrapper }) => wrapper === layers.firstElementChild);
+      drawing?.addEventListener('enterFrame', () => {
+        const at = (drawing.currentRawFrame / drawing.frameRate) * 1000;
+        if (ahead.length === 0) return;
+        bar.from = clock.now() - at;
+        bar.to = bar.from + duration;
+        last = Math.max(last, bar.to);
+        while (ahead.length > 0 && at >= ahead[0]!) hits.push(bar.from + ahead.shift()!);
+      });
     }
   };
   const read = (fresh: readonly Animation[]) => {
@@ -1298,7 +1323,10 @@ export function Studio({ sound }: { sound: StudioSound }) {
     life.current?.abort();
     const { signal } = (life.current = new AbortController());
     if (mode !== 'measure') sound.take(() => signal.aborted || halt());
-    setPhase(mode === 'measure' && known() ? 'ready' : mode);
+    const old = known();
+    // Başka bir hareket ayarının sayıları ekranda kalmaz.
+    if (!old) setStrip(undefined);
+    setPhase(mode === 'measure' && old ? 'ready' : mode);
     setGoing(false);
     try {
       // Ses dokunuşun içinde açılır: tarayıcı sonrakine izin vermez. Ok tuşuyla hızla geçilen anlar inmez.

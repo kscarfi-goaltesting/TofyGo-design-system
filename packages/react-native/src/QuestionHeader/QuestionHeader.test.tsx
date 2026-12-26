@@ -1,5 +1,5 @@
 import { act, userEvent } from '@testing-library/react-native';
-import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
+import { trMessages, type AudioAdapterEvent, type CreateAudio } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { Dimensions, Pressable, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
@@ -20,8 +20,12 @@ function fakeAudio() {
 
 describe('QuestionHeader', () => {
   it('soru başlıktır, okuyucu önce sorunun sırasını söyler', async () => {
-    const { getByRole } = await render(<QuestionHeader position="Question 6 of 10">What is the talk about?</QuestionHeader>);
+    const { getByRole } = await render(<QuestionHeader position={{ value: 6, total: 10 }}>What is the talk about?</QuestionHeader>);
     expect(getByRole('heading', { name: 'Question 6 of 10. What is the talk about?' })).toBeOnTheScreen();
+    const own = await render(<QuestionHeader position="Word 2 of 3">Say the word.</QuestionHeader>, { locale: 'tr' });
+    expect(own.getByRole('heading', { name: 'Word 2 of 3. Say the word.' })).toBeOnTheScreen();
+    const turkish = await render(<QuestionHeader position={{ value: 6, total: 10 }}>Say the word.</QuestionHeader>, { locale: 'tr' });
+    expect(turkish.getByRole('heading', { name: `${trMessages.QuestionHeader.position(6, 10)}. Say the word.` })).toBeOnTheScreen();
   });
 
   it('geniş ekranda soru tek uzun satıra yayılmaz', async () => {

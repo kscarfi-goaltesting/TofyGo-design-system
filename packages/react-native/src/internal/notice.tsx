@@ -91,7 +91,13 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
                 {parts.length > 0 && (inline ? <Text style={[token.type.text, { color: ink }]}>{children}</Text> : <View>{children}</View>)}
               </View>
             </View>
-            {action && <View style={[styles.action, !wide && icon && { paddingStart: token.iconSize + token.gap }]}>{action}</View>}
+            {/* Buton yazının hizasından başlar. Sığmazsa daralan bu girintidir, butonun kelimesi değil. */}
+            {action && (
+              <View style={[styles.action, wide && styles.whole]}>
+                {!wide && icon && <View style={{ flexShrink: 1, width: token.iconSize + token.gap }} />}
+                <View style={styles.whole}>{action}</View>
+              </View>
+            )}
           </View>
           {/* Kapatma butonunun boşluğu dokunma alanıdır: işareti kutunun iç kenarında dursun diye kutusu dışarı taşar, yazıdan yer almaz. */}
           {onClose && <IconButton icon={CloseIcon} label={common.close} size="sm" onPress={onClose} style={{ marginEnd: (t.size.icon.sm - t.button.height.sm) / 2 }} />}
@@ -127,5 +133,6 @@ const styles = StyleSheet.create({
   grow: restOfRow,
   hug: { flexShrink: 1 },
   icon: { flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
-  action: { flexShrink: 0 },
+  action: { flexDirection: 'row' },
+  whole: { flexShrink: 0, maxWidth: '100%' },
 });

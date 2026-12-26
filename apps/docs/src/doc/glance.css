@@ -79,6 +79,10 @@
     gap: var(--ds-space-sm) var(--ds-space-xs);
   }
 
+  .doc-glance__table[data-named][data-beside] > tbody {
+    row-gap: var(--ds-space-md);
+  }
+
   .doc-glance__sizes > :is(thead, tbody),
   .doc-glance__table > :where(thead, tbody) > tr {
     gap: var(--ds-space-xs);

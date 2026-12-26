@@ -7,6 +7,7 @@ import { Announce } from '../internal/announce.tsx';
 import { trimOf } from '../internal/character-trim.ts';
 import { cx } from '../internal/cx.ts';
 import { listenAll } from '../internal/interrupt.ts';
+import { watchSight } from '../internal/pinned.ts';
 import { PreviewContext } from '../internal/preview.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import { useMergedRef } from '../internal/refs.ts';
@@ -132,13 +133,12 @@ export function CoachMark({ children, open, onOpenChange, message, step, onNext,
     if (!box) return;
     // Öğe görünür yere gelince balon açılır, kayıp gizlenince kapanır: hiçbir zaman boşluğu göstermez.
     box.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    const sight = new IntersectionObserver((entries) => setSeen(entries.at(-1)?.isIntersecting ?? false));
-    sight.observe(box);
+    const unwatch = watchSight(box, setSeen);
     // `click` klavyeyle basılanı da yakalar.
     const stop = listenAll(['pointerdown', 'click', 'keydown'], (event) => dismiss(event));
     return () => {
       stop();
-      sight.disconnect();
+      unwatch();
     };
   }, [open, preview]);
   useEffect(() => {

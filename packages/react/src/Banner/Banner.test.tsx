@@ -87,6 +87,40 @@ describe('Banner', () => {
     expect(Math.min(touch.width, touch.height)).toBeGreaterThanOrEqual(48);
   });
 
+  it('dar yerde girinti daralır, butonun kelimesi bölünmez', async () => {
+    const { container, update } = await render(null);
+    const split: string[] = [];
+    for (let width = 180; width <= 620; width += 20) {
+      await update(
+        <div style={{ width }}>
+          <Banner
+            tone="not-yet"
+            title="A new version is ready"
+            description="It takes about one minute."
+            onClose={() => {}}
+            action={
+              <Button variant="quiet" size="sm">
+                Try again
+              </Button>
+            }
+          />
+        </div>,
+      );
+      const button = container.querySelector('.ds-notice__action button')!;
+      const notice = container.querySelector('.ds-notice')!.getBoundingClientRect();
+      if (button.getBoundingClientRect().right > notice.right + 0.5) split.push(`${width}: buton taşıyor`);
+      const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode())
+        for (const { index, 0: word } of node.textContent!.matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(node, index);
+          range.setEnd(node, index + word.length);
+          if (new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size > 1) split.push(`${width}: ${word}`);
+        }
+    }
+    expect(split).toEqual([]);
+  });
+
   it('erişilebilirlik sorunu yok', async () => {
     const { container } = await render(
       messageTones.map((tone) => <Banner key={tone} tone={tone} title={`${tone} message`} description="Open the class page." action={<Button variant="quiet">Open</Button>} onClose={() => {}} />),

@@ -44,6 +44,37 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     expect(play).toHaveBeenCalledExactlyOnceWith('stamp');
   });
 
+  // Vuruşu en geç gelen hareket: kurulum gecikmesi vuruşa kadar biter.
+  const [latest, strike = 0] = (Object.entries(characterMotions) as [CharacterMotion, { loop: boolean; cues: readonly number[] }][])
+    .filter(([, { loop }]) => !loop)
+    .map(([name, { cues }]) => [name, cues[0] ?? 0] as const)
+    .sort(([, one], [, other]) => other - one)[0]!;
+  it.runIf(strike > 400)('çizim ağır kurulsa da ses görüntünün saatinden çalar', { retry: 2 }, async () => {
+    const { default: lottie } = (await import('lottie-web/build/player/lottie_light.js')) as unknown as { default: { loadAnimation(options: object): { currentRawFrame: number; frameRate: number } } };
+    const load = lottie.loadAnimation;
+    let item: ReturnType<typeof load> | undefined;
+    const slow = vi.spyOn(lottie, 'loadAnimation').mockImplementation((options) => {
+      item = load(options);
+      // Eski çizim oynarken yenisi 160 ms'de kurulur: oynatıcının saati bu süreyi de sayar.
+      for (const until = performance.now() + 160; performance.now() < until; );
+      return item;
+    });
+    try {
+      const heard: number[] = [];
+      const { container, play, update } = await render(<CharacterStage motion="breathe" />);
+      await expect.poll(() => container.querySelector('[data-playing] svg'), arrives).not.toBeNull();
+      play.mockImplementation(() => {
+        heard.push((item!.currentRawFrame / item!.frameRate) * 1000);
+        return 0;
+      });
+      await update(<CharacterStage motion={latest} />);
+      await expect.poll(() => heard.length, arrives).toBeGreaterThan(0);
+      expect(Math.abs(heard[0]! - strike)).toBeLessThan(40);
+    } finally {
+      slow.mockRestore();
+    }
+  });
+
   it('azaltılmış harekette oynamaz ama uygulamayı bekletmez', async () => {
     const onEnd = vi.fn();
     const { container, play } = await render(<CharacterStage motion="jump" onEnd={onEnd} />, { motion: 'reduce' });

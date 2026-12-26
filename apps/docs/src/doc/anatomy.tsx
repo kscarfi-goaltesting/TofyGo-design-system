@@ -34,6 +34,13 @@ const filled = (element: Element) => {
   return !clear.test(backgroundColor) || (parseFloat(borderTopWidth) > 0 && parseFloat(borderLeftWidth) > 0 && !clear.test(borderTopColor));
 };
 
+/** Köşenin ekrandaki yarıçapı. Yüzdeyle yazılan köşe kutunun eninden okunur. */
+function radiusOf(element: Element): number {
+  const { borderTopLeftRadius } = getComputedStyle(element);
+  const size = parseFloat(borderTopLeftRadius) || 0;
+  return borderTopLeftRadius.includes('%') ? (size * element.getBoundingClientRect().width) / 100 : size * ((element as Element & { currentCSSZoom?: number }).currentCSSZoom ?? 1);
+}
+
 const textual = 'input:not([type=range], [type=checkbox], [type=radio], [type=hidden]), textarea';
 
 /** Yazı alanının içindeki yazı ayrı bir öğe değildir; genişliği fontuyla ölçülür. Boş alanda kutunun kendisi kalır. */
@@ -81,12 +88,13 @@ export function inkOf(root: Element): { element: Element; box: DOMRect }[] {
 /** Yazısı okunur kalan en küçük oran. */
 const leastScale = (root: Element) => Math.max(0.5, ...inkOf(root).filter(({ element }) => !element.matches('svg, img')).map(({ element }) => readable / parseFloat(getComputedStyle(element).fontSize)));
 
-/** Öğenin kesilmeden görünen kısmı. İlerleme çubuğunun dolgusu kabından taşar ama orada çizilmez. */
-function shownOf(element: Element, root: Element): DOMRect {
-  let box = element.getBoundingClientRect();
-  for (let up = element; up !== root && up.parentElement; up = up.parentElement) {
-    if (getComputedStyle(up.parentElement).overflowX === 'visible') continue;
-    const edge = up.parentElement.getBoundingClientRect();
+/** Öğenin ya da içindeki satırın (`line`) kesilmeden görünen kısmı. İlerleme çubuğunun dolgusu kabından taşar ama orada çizilmez. */
+export function shownOf(element: Element, root: Element, line?: DOMRect): DOMRect {
+  let box = line ?? element.getBoundingClientRect();
+  const above = (from: Element) => (from === root ? null : from.parentElement);
+  for (let up = line ? element : above(element); up; up = above(up)) {
+    if (getComputedStyle(up).overflowX === 'visible') continue;
+    const edge = up.getBoundingClientRect();
     const [left, top] = [Math.max(box.left, edge.left), Math.max(box.top, edge.top)];
     box = new DOMRect(left, top, Math.max(0, Math.min(box.right, edge.right) - left), Math.max(0, Math.min(box.bottom, edge.bottom) - top));
   }
@@ -95,44 +103,47 @@ function shownOf(element: Element, root: Element): DOMRect {
 
 const inward: Record<Side, Point> = { left: { x: 1, y: 0 }, right: { x: -1, y: 0 }, top: { x: 0, y: 1 }, bottom: { x: 0, y: -1 } };
 
-/** SVG'nin dolu biçimlerini kutunun boyuna çizer. */
+/** SVG'nin dolu ve çizgili biçimlerini, eğimiyle birlikte, kutunun içine çizer. */
 function paint(pen: CanvasRenderingContext2D, drawing: SVGSVGElement, width: number, height: number): boolean {
   const view = drawing.viewBox.baseVal;
-  const root = drawing.getScreenCTM()?.inverse();
-  if (!view?.width || !root) return false;
-  const scale = Math.min(width / view.width, height / view.height);
-  const fit = new DOMMatrix([scale, 0, 0, scale, (width - view.width * scale) / 2 - view.x * scale, (height - view.height * scale) / 2 - view.y * scale]);
+  const screen = drawing.getScreenCTM();
+  if (!view?.width || !screen) return false;
+  // Eğik duran çizimin (damga) kutusu kendinden büyüktür: boyu kendi eninden okunur.
+  const turn = (Math.atan2(screen.b, screen.a) * 180) / Math.PI;
+  const zoom = (drawing as Element & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
+  const [wide, high] = Math.abs(turn) > 0.1 ? [drawing.clientWidth * zoom, drawing.clientHeight * zoom] : [width, height];
+  const fit = new DOMMatrix().translate(width / 2, height / 2).rotate(turn).scale(Math.min(wide / view.width, high / view.height)).translate(-view.x - view.width / 2, -view.y - view.height / 2);
   for (const shape of drawing.querySelectorAll<SVGGeometryElement>('path, circle, ellipse')) {
     const own = shape.getScreenCTM();
-    if (!own || shape.closest('defs, clipPath, mask') || getComputedStyle(shape).fill === 'none') continue;
+    const { fill, stroke } = getComputedStyle(shape);
+    if (!own || shape.closest('defs, clipPath, mask') || (fill === 'none' && stroke === 'none')) continue;
     const outline = new Path2D(shape.getAttribute('d') ?? undefined);
     if (shape instanceof SVGCircleElement) outline.arc(shape.cx.baseVal.value, shape.cy.baseVal.value, shape.r.baseVal.value, 0, Math.PI * 2);
     if (shape instanceof SVGEllipseElement) outline.ellipse(shape.cx.baseVal.value, shape.cy.baseVal.value, shape.rx.baseVal.value, shape.ry.baseVal.value, 0, 0, Math.PI * 2);
-    pen.setTransform(fit.multiply(root.multiply(own)));
-    pen.fill(outline);
+    const placed = new Path2D();
+    placed.addPath(outline, fit.multiply(screen.inverse().multiply(own)));
+    if (fill !== 'none') pen.fill(placed);
+    if (stroke !== 'none') pen.stroke(placed);
   }
   return true;
 }
 
-/** Kabına bakıp biçim değiştiren bileşen (tablo, araç çubuğu) yeni enini sonraki karelerde çizer: içi durulana kadar beklenir. */
+/** Kabına bakıp biçim değiştiren bileşen (tablo, araç çubuğu) yeni enini sonraki karelerde çizer: içi durulana kadar beklenir. Süre değil kare sayılır, çünkü yoğun sayfada kare gecikir. */
 const settled = (root: Element) =>
   new Promise<void>((done) => {
-    const [still, longest] = [60, 600];
-    let timer: number | undefined;
-    const end = () => {
-      changes.disconnect();
-      window.clearTimeout(timer);
-      window.clearTimeout(limit);
-      done();
-    };
-    const wait = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(end, still);
-    };
-    const changes = new MutationObserver(wait);
+    const [still, longest] = [5, 40];
+    let quiet = 0;
+    const changes = new MutationObserver(() => {
+      quiet = 0;
+    });
     changes.observe(root, { childList: true, subtree: true });
-    const limit = window.setTimeout(end, longest);
-    requestAnimationFrame(() => requestAnimationFrame(wait));
+    const wait = (left: number) =>
+      requestAnimationFrame(() => {
+        if (++quiet <= still && left > 0) return void wait(left - 1);
+        changes.disconnect();
+        done();
+      });
+    wait(longest);
   });
 
 /** Kesilen ya da bileşenden taşan yazı sayısı. Kendi içinde kayan sıranın (kart dizisi) kenarı sayılmaz. */
@@ -155,6 +166,7 @@ function drawnIn(picture: Element, box: Box): { seen: Box; reach: NonNullable<Pa
   const [width, height] = [Math.round(box.width), Math.round(box.height)];
   const pen = Object.assign(document.createElement('canvas'), { width, height }).getContext('2d');
   if (!pen || !width || !height) return undefined;
+  pen.lineWidth = 3;
   if (picture instanceof HTMLImageElement) {
     if (!picture.complete || !picture.naturalWidth) return undefined;
     const scale = Math.min(width / picture.naturalWidth, height / picture.naturalHeight);
@@ -189,6 +201,17 @@ const ontoOf =
     if (!met.length) return undefined;
     if (flat) return { x: edge.x, y: side === 'top' ? Math.min(...met.map((own) => own.y)) : Math.max(...met.map((own) => own.y + own.height)) };
     return { x: side === 'left' ? Math.min(...met.map((own) => own.x)) : Math.max(...met.map((own) => own.x + own.width)), y: edge.y };
+  };
+
+/** Yuvarlak köşeli parçada (daire, hap) çizgi köşedeki boşlukta değil, kenarın üstünde biter. */
+const edgeOf =
+  ({ x, y, width, height }: Box, radius: number): NonNullable<Part['reach']> =>
+  (edge, side) => {
+    const round = Math.min(radius, width / 2, height / 2);
+    const dip = (at: number, size: number) => round - Math.sqrt(round ** 2 - Math.max(0, round - Math.min(at, size - at)) ** 2);
+    const flat = side === 'top' || side === 'bottom';
+    const [step, by] = [inward[side], flat ? dip(edge.x - x, width) : dip(edge.y - y, height)];
+    return { x: edge.x + step.x * by, y: edge.y + step.y * by };
   };
 
 function around(boxes: Box[]): DOMRect | undefined {
@@ -237,26 +260,35 @@ function readParts(root: Element, parts: (Element | null)[], framed: boolean[], 
   const empty = (part: Element) => !ink.some(({ element }) => part.contains(element)) && ![...part.querySelectorAll('*')].some(filled);
   const groups = parts.map((part, index) => !!part && (framed[index] || (!filled(part) && ((empty(part) && part.getBoundingClientRect().height > 2) || parts.some((other) => other && other !== part && part.contains(other))))));
   return parts.map((part, index) => {
-    const box = part?.getBoundingClientRect();
-    if (!part || !box?.width) return null;
+    if (!part) return null;
+    // Kabının kestiği yer (ilerleme çubuğunun kayan dolgusu) parçadan sayılmaz. Bütünüyle kaydırılmış parçada bileşenin o kenarı gösterilir.
+    const scope = root.contains(part) ? root : part;
+    const shown = shownOf(part, scope);
+    const box = shown.width ? shown : part.getBoundingClientRect();
+    if (!box.width) return null;
     const avoid = ink.filter(({ element }) => !part.contains(element)).map(({ box: own }) => move(own));
+    const over = parts.flatMap((other, at) => {
+      if (!other || other.contains(part) || part.contains(other)) return [];
+      return (groups[at] || filled(other) ? [other] : [...other.querySelectorAll('*')].filter(filled)).map((own) => move(shownOf(own, root)));
+    });
     if (groups[index]) {
       const deep = parts.filter((other, at) => groups[at] && other && other !== part && part.contains(other)).length + 1;
       // Kutusundan taşan dolu parça da (seçili satırın zemini) çerçevenin içinde kalır.
-      const seen = around([within(move(box), body), ...[...part.querySelectorAll('*')].filter((child) => filled(child) && child.getClientRects().length > 0).map((child) => move(shownOf(child, part)))].filter((own) => own.width > 1))!;
+      const seen = around([within(move(box), body), ...[...part.querySelectorAll('*')].filter((child) => filled(child) && child.getClientRects().length > 0).map((child) => move(shownOf(child, scope)))].filter((own) => own.width > 1))!;
       const [beside, below] = roomAround(part, root);
       const [across, down] = [spread(deep, beside, seen.width), spread(deep, below, seen.height)];
       const target = { x: seen.x - across, y: seen.y - down, width: seen.width + across * 2, height: seen.height + down * 2 };
-      return { box: target, target, avoid, group: true };
+      return { box: target, target, avoid, over, group: true };
     }
     // Zemini olmayan parçada çizgi boşluğa değil, görünen yazıya ya da kutuya gider.
-    const inside = filled(part) ? [] : [...ink.filter(({ element }) => part.contains(element)).map(({ box: own }) => own), ...[...part.querySelectorAll('*')].filter(filled).map((element) => shownOf(element, part))];
+    const inside = filled(part) ? [] : [...ink.filter(({ element }) => part.contains(element)).map(({ element, box: own }) => shownOf(element, scope, own)), ...[...part.querySelectorAll('*')].filter(filled).map((element) => shownOf(element, scope))];
+    // Boş damga yerinde kesik çizginin içinde bir de pati durur: çevreleyen çizim ölçülür.
     const pictures = ink.filter(({ element }) => part.contains(element));
-    const [only] = pictures;
-    const drawn = pictures.length === 1 && only!.box.width > 96 ? drawnIn(only!.element, move(only!.box)) : undefined;
+    const only = pictures.find(({ box: own }) => own.width > 96 && pictures.every(({ box: other }) => other.left >= own.left && other.right <= own.right && other.top >= own.top && other.bottom <= own.bottom));
+    const drawn = only && drawnIn(only.element, move(only.box));
     const pieces = inside.filter((own) => own.width > 1);
-    const reach = drawn?.reach ?? (pieces.length > 1 ? ontoOf(pieces.map((own) => within(move(own), body))) : undefined);
-    return { ...(reach && { reach }), box: move(box), target: within(drawn?.seen ?? move(around(pieces) ?? box), body), avoid };
+    const reach = drawn?.reach ?? (pieces.length > 1 ? ontoOf(pieces.map((own) => within(move(own), body))) : filled(part) ? edgeOf(within(move(box), body), radiusOf(part)) : undefined);
+    return { ...(reach && { reach }), box: move(box), target: within(drawn?.seen ?? move(around(pieces) ?? box), body), avoid, over };
   });
 }
 
@@ -337,22 +369,24 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     const wish = fluid ? (doc.width ?? Math.min(widest, Math.max(room, narrowest))) : live.getBoundingClientRect().width;
     const known = chosen.current?.stage === box.clientWidth ? chosen.current : undefined;
     const width = known?.width ?? Math.min(wish, room);
-    const lay = (next: number) => {
-      const scale = next > room ? room / next : Math.min(largest, Math.max(1, Math.min(wanted, room) / next));
-      if (fluid || next !== wish) live.style.inlineSize = `${next}px`;
+    const lay = (next: number, space: number) => {
+      const scale = next > space ? space / next : Math.min(largest, Math.max(1, Math.min(wanted, space) / next));
+      // Eni yüzdeyle yazılan bileşen (pasaport sayfası) küçülünce yeniden genişler: eni burada sabitlenir.
+      if (fluid || next !== wish || next > space) live.style.inlineSize = `${next}px`;
       live.style.zoom = String(scale);
       const found = doc.parts.map(({ selector }) => find(selector));
       const corner = frameOf();
-      const outer = around([live, ...found.filter((part) => part && !live.contains(part))].map((element) => element!.getBoundingClientRect()))!;
+      // Köşeden taşan işaret de bileşendendir: numara onun da dışında durur.
+      const outer = around([live, ...found].flatMap((part) => (part ? [live.contains(part) ? shownOf(part, live) : part.getBoundingClientRect()] : [])).filter(({ width }) => width > 1))!;
       const body = { x: outer.x - corner.x, y: outer.y - corner.y, width: outer.width, height: outer.height };
       const parts = readParts(live, found, framed, { x: -corner.x, y: -corner.y }, body);
       // Numaralar kesik çerçevenin de dışında durur.
       const whole = around([body, ...parts.flatMap((part) => (part?.group ? [part.box] : []))])!;
-      return { parts, whole, corner, lack: Math.max(0, marginOf(corner.width) - Math.min(whole.x, corner.width - whole.right)) / scale };
+      return { parts, whole, corner, scale, lack: 2 * Math.max(0, marginOf(corner.width) - Math.min(whole.x, corner.width - whole.right)) };
     };
-    let laid = lay(width);
-    // Kabını dolduran bileşenin kutusundan taşan zemini (seçili satır) numaranın yerini almaz: bileşen o kadar daralır.
-    if (laid.lack > 1 && (fluid || width < wish) && !known?.width) laid = lay(width - laid.lack * 2);
+    let laid = lay(width, room);
+    // Bileşenin kutusundan taşan zemini (seçili satır) numaranın yerini almaz: kabını dolduran bileşen o kadar daralır, kendi eni olan o kadar küçülür.
+    if (laid.lack > 2 && !known?.width) laid = lay(fluid || width < wish ? width - laid.lack / laid.scale : width, room - laid.lack);
     const placed = placeNumbers(laid.parts, laid.whole, laid.corner, { beside: besideOf(box.clientWidth) });
     setSpots(placed);
     setRest(placed.some((spot) => spot && spot.at.x + radius > (scroller.current?.clientWidth ?? 0)));
@@ -385,7 +419,8 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
       const most = now.broken ? Math.max(wish, Math.ceil(live.getBoundingClientRect().width)) : wish;
       const best = await wear(most);
       const stands = (state: typeof now) => state.parts >= best.parts && state.broken <= best.broken;
-      if (stands(now)) return choose(now);
+      // Eksik parça bu arada gelmiş olabilir (resmi geç yüklenen damganın mürekkebi): sahnenin enine bir kez daha bakılır.
+      if (stands(now) || stands(await wear(width))) return choose(now);
       const fits = (next: number) => next * leastScale(live) <= room;
       if (fits(most)) return choose(best, most);
       // Sahnenin eni değişince yeniden ölçülür.
@@ -410,9 +445,13 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     };
     busy.current = 'look';
     void seek().finally(() => {
+      const tried = busy.current === 'try';
       busy.current = undefined;
       delete box.dataset.measuring;
-      if (box.isConnected) measure();
+      if (!box.isConnected) return;
+      measure();
+      // Son denenen en seçilen en olmayabilir: bileşen o enin biçimine şimdi geçer, eksik numara ondan sonra yerleşir.
+      if (tried) void settled(live).then(() => measure());
     });
   };
   useEffect(() => {

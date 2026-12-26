@@ -10,7 +10,7 @@ const meta = {
   id: 'question-header',
   title: 'Bileşenler/Soru/QuestionHeader',
   component: QuestionHeader,
-  args: { children: 'What is the talk about?', audio: 'talk.mp3', position: 'Question 6 of 10' },
+  args: { children: 'What is the talk about?', audio: 'talk.mp3', position: { value: 6, total: 10 } },
   decorators: [
     (Story) => (
       <AppProvider createAudio={sentence}>
@@ -39,7 +39,7 @@ const options = [
 function Question() {
   return (
     <Stack gap="md" align="stretch">
-      <QuestionHeader audio="where.mp3" position="Question 3 of 10">
+      <QuestionHeader audio="where.mp3" position={{ value: 3, total: 10 }}>
         Where is the family?
       </QuestionHeader>
       <LearningImage source={pictures.museum} alt="Three people look at a big stone statue" />
@@ -55,7 +55,7 @@ export const NextQuestion: Story = {
     const [turn, setTurn] = useState(0);
     return (
       <Stack>
-        <QuestionHeader {...args} position={`Question ${turn + 1} of 3`}>
+        <QuestionHeader {...args} position={{ value: turn + 1, total: 3 }}>
           {questions[turn]!}
         </QuestionHeader>
         <Button onPress={() => setTurn((turn + 1) % questions.length)}>Next question</Button>

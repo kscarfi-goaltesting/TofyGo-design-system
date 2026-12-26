@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { MemoryTileTexts, useMessages, useMoment, type MemoryTileProps as CoreMemoryTileProps } from '@ds/core';
+import { MemoryTileTexts, sayPlace, useMessages, useMoment, type MemoryTileProps as CoreMemoryTileProps } from '@ds/core';
 import { useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
@@ -18,6 +18,7 @@ export interface MemoryTileProps extends CoreMemoryTileProps, NativeProps {}
 
 export function MemoryTile({ text, word, source, position, status, onPress, size = 'md', testID, style, ref }: MemoryTileProps) {
   const messages = useMessages(MemoryTileTexts);
+  const place = sayPlace(position, messages.position);
   const t = useTokens();
   const moment = useMoment();
   const token = t.memoryTile;
@@ -32,7 +33,7 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
   const { wordFace } = useLitTokens(matched);
   const second = from === 'hidden';
   const delay = second && !cut ? t.delay.pair : 0;
-  const name = status === 'matched' ? messages.matched(text) : status === 'flipped' ? messages.flipped(text, position) : messages.hidden(position);
+  const name = status === 'matched' ? messages.matched(text) : status === 'flipped' ? messages.flipped(text, place) : messages.hidden(place);
   const line = t.lineWidth.control;
   const radius = token.radius[size];
   const side = { flexGrow: 1, minHeight: token.height[size], padding: token.padding[size] - line, borderWidth: line, borderColor: wordFace.border.default, borderRadius: radius };

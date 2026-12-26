@@ -11,7 +11,7 @@ function Questions(props: Partial<ScreenTransitionProps>) {
     <ScreenTransition {...props} screenKey={String(at)} direction={direction}>
       <Surface tone={at % 2 ? 'record' : 'page'} fill>
         <Stack gap="lg" align="stretch">
-          <QuestionHeader position={`Question ${at + 1} of 3`}>{questions[at]!}</QuestionHeader>
+          <QuestionHeader position={{ value: at + 1, total: 3 }}>{questions[at]!}</QuestionHeader>
           <Stack direction="horizontal" gap="sm" wrap>
             <Button variant="secondary" disabled={at === 0} onPress={() => go(-1)}>
               Back

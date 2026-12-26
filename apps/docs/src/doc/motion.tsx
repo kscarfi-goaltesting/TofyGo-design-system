@@ -48,7 +48,7 @@ function Timeline({ tokens, scale, meta, audience }: { tokens: string[]; scale: 
             <li key={id} className="doc-timeline__row">
               <Dotted id={id} />
               <span className="doc-timeline__value">{typeof token?.value === 'string' ? token.value : ''}</span>
-              <span className="doc-timeline__note">{token?.description}</span>
+              <span className="doc-timeline__note">{plainCode(token?.description ?? '')}</span>
             </li>
           );
         return (

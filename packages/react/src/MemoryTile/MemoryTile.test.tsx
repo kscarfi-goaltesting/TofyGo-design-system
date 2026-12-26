@@ -1,11 +1,11 @@
-import { memoryTileSizes } from '@ds/core';
+import { memoryTileSizes, trMessages } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Grid } from '../Grid/Grid.tsx';
 import { MemoryTile, type MemoryTileProps } from './MemoryTile.tsx';
 
-const tile = (props: Partial<MemoryTileProps>) => <MemoryTile text="key" word="key" position="Card 3 of 8" status="hidden" onPress={() => {}} {...props} />;
+const tile = (props: Partial<MemoryTileProps>) => <MemoryTile text="key" word="key" position={{ value: 3, total: 8 }} status="hidden" onPress={() => {}} {...props} />;
 /** Duyuru: butonun yanındaki durum bölgesi. */
 const said = (container: Element) => container.querySelector('[role=status]')!.textContent;
 
@@ -103,9 +103,9 @@ describe('MemoryTile', () => {
   });
 
   it('açılan taşın kelimesi İngilizce, yeri arayüzün dilinde okunur', async () => {
-    const { getByRole } = await render(<MemoryTile text="key" position="Card 3 of 8" status="flipped" onPress={() => {}} />, { locale: 'tr' });
+    const { getByRole } = await render(<MemoryTile text="key" position={{ value: 3, total: 8 }} status="flipped" onPress={() => {}} />, { locale: 'tr' });
     const name = document.getElementById(getByRole('button').element().getAttribute('aria-labelledby')!)!;
-    expect(name.textContent).toContain('Card 3 of 8');
+    expect(name.textContent).toContain(trMessages.MemoryTile.position(3, 8));
     expect([...name.querySelectorAll('[lang=en]')].map((node) => node.textContent)).toEqual(['key']);
   });
 });

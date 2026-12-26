@@ -4,7 +4,7 @@ import { render } from '../../test/render.tsx';
 import { MemoryTile, type MemoryTileProps } from './MemoryTile.tsx';
 
 const user = userEvent.setup();
-const tile = (props: Partial<MemoryTileProps>) => <MemoryTile text="key" word="key" position="Card 3 of 8" status="hidden" onPress={() => {}} {...props} />;
+const tile = (props: Partial<MemoryTileProps>) => <MemoryTile text="key" word="key" position={{ value: 3, total: 8 }} status="hidden" onPress={() => {}} {...props} />;
 
 describe('MemoryTile', () => {
   it('kapalı taş kelimesini söylemez, yalnızca yerini söyler', async () => {

@@ -41,7 +41,7 @@ export const subjects: Subject[] = [
     page: 'ekranlar-soru--belge',
     start: 'Soru ekranını açın ve ilk soruyu baştan sona çözün. Soru ve şıklar iki dilde de İngilizcedir.',
     steps: [
-      step('Ekranı aç', (_, say) => `Question 1 of 3. What is the talk about?, ${say('heading', 'başlık')}`),
+      step('Ekranı aç', (m, say) => `${m.QuestionHeader.position(1, 3)}. What is the talk about?, ${say('heading', 'başlık')}`),
       step('Sağa kaydır', (m, say) => `${m.QuestionHeader.listen}, ${say('button', 'düğme')}`),
       step('Sağa kaydır, ikinci şıkka gel', (_, say) => `A science fair, ${say('radio button, not checked', 'radyo düğmesi, işaretli değil')}`),
       step('İki kez dokun', (m, say) => `${m.FeedbackBar['not-yet']} ${m.FeedbackBar['not-yet-action']}, ${say('button', 'düğme')}`),

@@ -8,6 +8,8 @@ export interface Part {
   target: Box;
   /** Çizginin üstünden geçmemesi gereken yazılar ve çizimler. */
   avoid: Box[];
+  /** Öbür numaraların dolu ya da çerçeveli kutuları. Yakınında başka yer varken çizgi üstlerinden geçmez. */
+  over?: Box[];
   /** Kutusu kesik çerçeveyle çizilen grup. */
   group?: boolean;
   /** İçinde boş yer olan parçada (saydam paylı çizim, bir ucunda yazı öbür ucunda anahtar olan satır) kenardan içeri doğru görünen ilk nokta. O hizada hiçbir şey yoksa boş döner. */
@@ -51,14 +53,14 @@ function meet(a: Spot, b: Spot): boolean {
 
 /**
  * Numaraları bileşenin dışına, dört yanına dizer ve çizgiyle parçasına bağlar.
- * Çizgi başka bir yazının üstünden geçmez, boşlukta bitmez; numaralar birbirine değmez. Hepsi birden olmuyorsa en az bozanı seçer.
+ * Çizgi başka bir yazının ve numaralı parçanın üstünden geçmez, boşlukta bitmez; numaralar birbirine değmez. Hepsi birden olmuyorsa en az bozanı seçer.
  * `beside`: yandaki numaranın bileşene uzaklığı. Telefonda numara bileşene yaklaşır, bileşen küçülmez.
  */
 export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: number; height: number }, { allowed = sides, beside = ring }: { allowed?: readonly Side[]; beside?: number } = {}): (Spot | null)[] {
   const line: Record<Side, number> = { top: body.y - ring, bottom: body.y + body.height + ring, left: body.x - beside, right: body.x + body.width + beside };
   const options = parts.map((part) => {
     if (!part) return [];
-    const { box, target, avoid, group, reach } = part;
+    const { box, target, avoid, over = [], group, reach } = part;
     return allowed.flatMap((side) =>
       stops.flatMap((stop) =>
         shifts.map((shift) => {
@@ -72,7 +74,8 @@ export function placeNumbers(parts: (Part | null)[], body: Box, stage: { width: 
           const at = flat ? { x: along + shift, y: line[side] } : { x: line[side], y: along + shift };
           const outside = at.x < radius || at.y < radius || at.x > stage.width - radius || at.y > stage.height - radius;
           const covered = avoid.filter((other) => crosses(at, to, grown(other, 1))).length;
-          return { spot: { box, at, to, side, group }, cost: distance(at, to) + covered * 300 + Math.abs(shift) * 1.5 + Math.abs(stop - 0.5) * 20 + (met ? 0 : 1200) + (outside ? 5000 : 0) };
+          const passed = over.filter((other) => crosses(at, to, other)).length;
+          return { spot: { box, at, to, side, group }, cost: distance(at, to) + covered * 300 + passed * 120 + Math.abs(shift) * 1.5 + Math.abs(stop - 0.5) * 20 + (met ? 0 : 1200) + (outside ? 5000 : 0) };
         }),
       ),
     );

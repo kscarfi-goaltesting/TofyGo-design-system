@@ -2,7 +2,17 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
-## Son tur (25 Aralık)
+## Son tur (25 ve 26 Aralık)
+
+**Denetim hiçbir şeyi denetlemiyordu.** Stil dosyasındaki iç adlar kısaltılınca görünüş aynı mı diye her sayfayı iki kez çektim ve hepsi aynı çıktı. Sonuca "kısaltılan ad 0" yazmıştı: yanlış yazılmış bir kalıp bütün adları koruyordu. Kural: karşılaştırma, gerçekten fark yaratıp yaratmadığını da yazar; sıfırsa sonuç sayılmaz.
+
+**Tarayıcının kendi balonu butonu örtüyordu.** Firefox testi "Save"e basıyor, form gitmiyordu. Testi üç kez yanlış yerden düzelttim: önce iletiyi, sonra hareketi bekledim. Sorun testte değildi. Firefox kendi hata balonunu, değer yazma olayından önce düzelmemişse açık bırakıyor. Kural: bekleme eklemek iki kez işe yaramadıysa sorun zamanda değildir.
+
+**Bir dokunuş iki kez içeri soktu.** Şehir penceresinde hareketin bitişi ile dokunuş aynı ana denk gelince ekran iki kez açılıyordu. Yavaş bir makinedeki test bunu bir kez gösterdi. Kural: iki yoldan bitebilen her iş, bittiğini ilk satırında sorar.
+
+**Ekran kaydı olmayan bir kusur gösterdi.** Yük altındaki bilgisayar, kayan alan ile açılan kutuyu iki ayrı kareden birleştirmişti. Aynı anı sayfanın içinden ölçünce ikisi birlikte gidiyordu. Kural: iki parçanın birlikte hareket edip etmediği görüntüden değil, sayfanın kendi saatinden okunur.
+
+**Kapalı bir deneme, ürün değişince eskidi.** Kabul denemesi "ad yazılınca hata satırı kalkar" diyordu; satır artık kalıyor ve tik alıyor. Ürün doğruydu, deneme düştü. Kural: davranış değişince onu anlatan deneme aynı gün değişir.
 
 **Yardım eden kural, işi biten parçada zarar verdi.** Alttan gelen çubuk basılan şıkkı örtmesin diye ekran onu yukarı kaydırıyor. Aynı kural sözü bitmiş mikrofona da uygulandı ve konuşma ekranı 205 px kaydı, kapatma butonu ekrandan çıktı. Kural: basılan şey görünür kalır, işi biten şey için ekran oynamaz.
 

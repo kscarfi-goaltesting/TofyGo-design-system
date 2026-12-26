@@ -45,6 +45,35 @@ export function showInMiddle(part: Element) {
   if (top < start || bottom > end) moveBy(scroller, top + height / 2 - (start + end) / 2);
 }
 
+/**
+ * Parça görünüyor mu, değiştikçe söyler. Kayan kutunun yapışkan başlığa ve çubuğa ayırdığı payın (`scroll-padding`) altında kalan
+ * parça görünmez sayılır. Kendisi yapışkan bir parçanın içindeyse o pay onu örtmez.
+ */
+export function watchSight(part: Element, onChange: (isSeen: boolean) => void): () => void {
+  const views: { root: Element | Document | null; rootMargin?: string }[] = [{ root: null }];
+  let isHeld = false;
+  for (let box: Element | null = part; box; box = box.parentElement) {
+    const { overflowY, position, scrollPaddingBlockStart, scrollPaddingBlockEnd } = getComputedStyle(box);
+    if (box !== part && (box === document.documentElement || /auto|scroll|hidden/.test(overflowY))) {
+      const [start, end] = [scrollPaddingBlockStart, scrollPaddingBlockEnd].map((value) => parseFloat(value) || 0);
+      if (!isHeld && (start || end)) views.push({ root: box === document.documentElement ? document : box, rootMargin: `-${start}px 0px -${end}px` });
+      isHeld = false;
+    }
+    if (position === 'fixed') break;
+    isHeld ||= position === 'sticky';
+  }
+  const seen = views.map(() => false);
+  const watchers = views.map((view, index) => {
+    const watcher = new IntersectionObserver((entries) => {
+      seen[index] = entries.at(-1)?.isIntersecting ?? false;
+      onChange(seen.every(Boolean));
+    }, view);
+    watcher.observe(part);
+    return watcher;
+  });
+  return () => watchers.forEach((watcher) => watcher.disconnect());
+}
+
 function report(scroller: HTMLElement, bar: HTMLElement, covered: number) {
   const known = pinned.get(scroller) ?? { bars: new Map<HTMLElement, number>(), inline: scroller.style.scrollPaddingBlockEnd, base: getComputedStyle(scroller).scrollPaddingBlockEnd };
   if (covered > 0) known.bars.set(bar, covered);
