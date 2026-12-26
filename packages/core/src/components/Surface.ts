@@ -12,6 +12,8 @@ export const surfaceThemes: Partial<Record<SurfaceTone, 'light' | 'dark'>> = { b
 export const solidTones: readonly SurfaceTone[] = ['calm', 'welcome', 'success', 'play', 'brand', 'accent'];
 /** Zeminin kendisi koyu ya da canlı olan yoğun tonlar: durum renkleri de okunmaz. Orada hata, doğru ve seçim ana metnin rengindedir; anlamı ikon ve kelime taşır. */
 export const denseTones: readonly SurfaceTone[] = ['welcome', 'brand', 'accent'];
+/** Koyu temada kartla aynı renge gelen tonlar: üstlerindeki kart, tablo ve harf taşı bir basamak açılır. */
+export const cardTones: readonly SurfaceTone[] = ['calm', 'record', 'notice', 'success', 'play'];
 export const surfaceEmblems = ['none', 'top-left', 'top-right', 'bottom-left', 'bottom-right'] as const;
 export type SurfaceEmblem = (typeof surfaceEmblems)[number];
 

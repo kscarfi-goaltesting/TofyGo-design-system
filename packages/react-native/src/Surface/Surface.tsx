@@ -1,7 +1,7 @@
 import { use, useMemo, useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent, type ViewStyle } from 'react-native';
 import { emblemShape } from '@ds/brand';
-import { denseTones, litTones, solidTones, surfaceThemes, type SurfaceEmblem, type SurfaceProps as CoreSurfaceProps } from '@ds/core';
+import { cardTones, denseTones, litTones, solidTones, surfaceThemes, type SurfaceEmblem, type SurfaceProps as CoreSurfaceProps } from '@ds/core';
 import { overrideColors, type Tokens } from '@ds/tokens/native';
 import { resolveTokens, AppContext, TokensContext, useReducedMotion, useApp, useTokens } from '../AppProvider/context.ts';
 import { useDevice } from '../AppProvider/device.ts';
@@ -31,6 +31,9 @@ const calmTokens = fromTokens((t: Tokens) => overrideColors(solidTokens(t), { 'f
 /** Koyu temanın ana butonu marka zemininde kapalı buton gibi durur. Orada ana dolgu zeminin tersidir. */
 const brandTokens = fromTokens((t: Tokens) => overrideColors(denseTokens(t), { 'fill.primary.default': t.fill.inverse.default, 'fill.primary.pressed': t.fill.inverse.pressed }));
 
+/** Koyu temada zemin kartla aynı renktedir: üstündeki kart bir basamak açılır. Açık temada iki yüzey de beyazdır. */
+const underCard = fromTokens((t: Tokens) => overrideColors(t, { 'surface.default': t.surface.raised }));
+
 const ownArt = fromTokens(() => new Map<string, Tokens>());
 
 /** Gelmesi beklenen görselin yeri zeminin kendi tonundadır, izle aynı renkte. */
@@ -57,7 +60,8 @@ export function Surface({ children, tone = 'page', emblem = 'none', city, paddin
   const solid = solidTones.includes(tone);
   // Yoğun yüzey kendi renklerini baştan kurar: dıştaki yüzeyin mürekkebi ve ana dolgusu içeri taşınmaz.
   const themed = theme || solid ? resolveTokens(inner, device, still) : outerTokens;
-  const tokens = tone === 'brand' ? brandTokens(themed) : tone === 'calm' ? calmTokens(themed) : denseTones.includes(tone) ? denseTokens(themed) : solid ? solidTokens(themed) : themed;
+  const inked = tone === 'brand' ? brandTokens(themed) : tone === 'calm' ? calmTokens(themed) : denseTones.includes(tone) ? denseTokens(themed) : solid ? solidTokens(themed) : themed;
+  const tokens = cardTones.includes(tone) ? underCard(inked) : inked;
   const colors = (lit ? tokens : outerTokens).tone[tone];
   // Markanın amblemi yoksa köşeye iz basılmaz; şehir penceresi yine açılır.
   const hasEmblem = emblem !== 'none' && !plain && (city !== undefined || emblemShape.own);

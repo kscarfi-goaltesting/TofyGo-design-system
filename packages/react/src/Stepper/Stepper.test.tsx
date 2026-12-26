@@ -53,4 +53,21 @@ describe('Stepper', () => {
     expect(container.querySelectorAll('[data-state="done"]')).toHaveLength(3);
     expect(container.querySelector('[aria-current]')).toBeNull();
   });
+
+  it('adların sığıp sığmadığına pencere değil adımların kendi eni karar verir', async () => {
+    await page.viewport(1280, 800);
+    const { getByText, update } = await render(
+      <div style={{ inlineSize: 420 }}>
+        <Stepper label="Set up" steps={steps} current="children" />
+      </div>,
+    );
+    const width = (text: string) => getByText(text).element().closest('.ds-stepper__text')!.getBoundingClientRect().width;
+    expect(width('Print the letter')).toBeLessThanOrEqual(1);
+    await update(
+      <div style={{ inlineSize: 700 }}>
+        <Stepper label="Set up" steps={steps} current="children" />
+      </div>,
+    );
+    await expect.poll(() => width('Print the letter')).toBeGreaterThan(100);
+  });
 });

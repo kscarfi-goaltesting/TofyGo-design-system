@@ -28,6 +28,7 @@
   --_text: var(--ds-chip-text-plain);
   /* İki satıra inen çipte köşe büyümez, yazıya binmez. */
   --_radius: min(var(--ds-chip-radius), var(--_height) / 2);
+  --_tone: var(--ds-chip-fill-plain-pressed);
   /* Seçim çizgisi kenarla aynı kalınlıktadır. Yazılmazsa kartın içindeki çip kartın kalın seçim çizgisini alır. */
   --_state-line: var(--_line);
 }
@@ -55,13 +56,20 @@
   --_border: var(--ds-chip-border-default);
   --_fill: var(--ds-chip-fill-default);
   --_text: var(--ds-chip-text-default);
-  --_pressed: var(--ds-chip-fill-pressed);
+  --_tone: var(--ds-chip-fill-pressed);
   --_state-fill: var(--ds-chip-fill-selected);
   --_state-border: var(--ds-chip-border-selected);
 }
 
 .ds-chip:where([data-pressable][data-selected]) {
-  --_pressed: var(--ds-chip-fill-selected-pressed);
+  --_tone: var(--ds-chip-fill-selected-pressed);
+}
+
+/* Çip tek butonsa kendisi, iki butonsa butonları basılır. Ortak kural dışarıdan gelen tonu kestiği için ton basılan parçada yazılır. */
+.ds-chip:where(.ds-press),
+.ds-chip__main,
+.ds-chip__remove {
+  --_pressed: var(--_tone);
 }
 
 .ds-chip:where([data-disabled]) {
@@ -168,10 +176,6 @@
   outline-offset: calc(-1 * var(--ds-line-width-focus));
   --_line: 0px;
   --_radius: var(--ds-radius-tag);
-}
-
-.ds-chip:where(:not([data-pressable])) .ds-chip__remove {
-  --_pressed: var(--ds-chip-fill-plain-pressed);
 }
 
 @media (forced-colors: active) {

@@ -19,7 +19,7 @@ function scrollerOf(bar: Element): HTMLElement {
 export const toTop = (part: Element) => scrollerOf(part).scrollTo({ top: 0, behavior: 'instant' });
 
 /*
- * Aşağıdaki ikisi `scrollIntoView` kullanmaz: o, çerçevede duran bir ekranla birlikte çerçevenin durduğu sayfayı da kaydırır.
+ * Aşağıdaki üçü `scrollIntoView` kullanmaz: o, çerçevede duran bir ekranla birlikte çerçevenin durduğu sayfayı da kaydırır.
  * Burada yalnızca parçanın kendi kutusu kayar.
  */
 function placeIn(scroller: HTMLElement, part: Element) {
@@ -37,6 +37,16 @@ export function toStart(part: Element) {
   const { top, start } = placeIn(scroller, part);
   const above = parseFloat(getComputedStyle(part).scrollMarginBlockStart) || 0;
   if (top - above < start) moveBy(scroller, top - above - start);
+}
+
+/** Parçanın bütününü görünür yere getirir, altında `scroll-margin`'i kadar yer bırakır. Sığmayanın başı görünür. */
+export function showWhole(part: Element) {
+  const scroller = scrollerOf(part);
+  const { top, bottom, start, end } = placeIn(scroller, part);
+  const { scrollMarginBlockStart, scrollMarginBlockEnd } = getComputedStyle(part);
+  const below = bottom + (parseFloat(scrollMarginBlockEnd) || 0) - end;
+  const above = top - (parseFloat(scrollMarginBlockStart) || 0) - start;
+  if (below > 0 || above < 0) moveBy(scroller, Math.min(Math.max(0, below), above));
 }
 
 /** Bütünüyle görünmeyen parçayı ortaya getirir. Görünüyorsa hiçbir şey oynamaz. */

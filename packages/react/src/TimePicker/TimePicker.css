@@ -1,6 +1,14 @@
+/* Dar kapta öbür alanlarla aynı yerde biter. Genişte içindeki kadar yer tutar. */
 .ds-time-picker__box {
   inline-size: var(--ds-time-picker-max-width);
+  min-inline-size: 100%;
   max-inline-size: 100%;
+}
+
+@container (min-width: token(breakpoint.sm)) {
+  .ds-time-picker__box {
+    min-inline-size: 0;
+  }
 }
 
 .ds-time-picker__panel:where([data-form='anchored']) {

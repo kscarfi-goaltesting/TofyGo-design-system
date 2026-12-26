@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { screenEdges, type SafeAreaScreenProps as CoreSafeAreaScreenProps } from '@ds/core';
 import { Surface } from '../Surface/Surface.tsx';
 import { cx } from '../internal/cx.ts';
@@ -10,6 +10,10 @@ export interface SafeAreaScreenProps extends CoreSafeAreaScreenProps, WebProps<H
 export function SafeAreaScreen({ children, tone, emblem, city, banner, footer, width = 'default', edges = screenEdges, testID, className, id, ref }: SafeAreaScreenProps) {
   const bars = useRef<HTMLDivElement>(null);
   usePinned(bars, !!footer);
+  /** Ekranın içeriği sayfanın ana bölgesidir: okuyucu menüyü atlayıp oraya gider. Sayfanın kendi `main`i varsa ikincisi açılmaz. */
+  const content = useRef<HTMLDivElement>(null);
+  const [isMain, setMain] = useState(true);
+  useLayoutEffect(() => setMain(!content.current?.parentElement?.closest('main, [role="main"]')), []);
   return (
     <Surface ref={ref} id={id} testID={testID} tone={tone} emblem={emblem} city={city} padding="none" fill className={cx('ds-safe-area-screen', className)}>
       {banner && (
@@ -17,7 +21,7 @@ export function SafeAreaScreen({ children, tone, emblem, city, banner, footer, w
           {banner}
         </div>
       )}
-      <div className="ds-safe-area-screen__content" data-width={width} data-edges={edges.join(' ')} data-banner={banner ? true : undefined} data-footer={footer ? true : undefined}>
+      <div ref={content} role={isMain ? 'main' : undefined} className="ds-safe-area-screen__content" data-width={width} data-edges={edges.join(' ')} data-banner={banner ? true : undefined} data-footer={footer ? true : undefined}>
         {children}
       </div>
       {footer && (

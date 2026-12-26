@@ -224,7 +224,8 @@ function Cards<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, s
               ) : (
                 <Checkbox label={messages.selectAll} checked={table.all} indeterminate={table.some} disabled={none} onChange={toggleAll} />
               ))}
-            {sorts && (
+            {table.onlySort && <SortButton label={table.onlySort.header} direction={table.directionOf(table.onlySort)} end={false} onPress={() => table.sortBy(table.onlySort!)} />}
+            {sorts && !table.onlySort && (
               // Büyük yazıda kutunun yanına sığmaz, alt satıra iner.
               <View style={[styles.order, { width: token.orderBasis * fontSize * textScale(fontSize, fontScale), gap: token.cardGap }]}>
                 <View style={styles.grow}>

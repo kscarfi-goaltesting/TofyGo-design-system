@@ -1,4 +1,5 @@
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { createContext, type RefObject } from 'react';
+import { StyleSheet, useWindowDimensions, View, type HostInstance } from 'react-native';
 import type { CalendarSize } from '@ds/core';
 import type { TypeStyle } from '@ds/tokens/native';
 import { useTokens } from '../AppProvider/context.ts';
@@ -7,6 +8,9 @@ import { fitType } from './whole-words.ts';
 
 /** Kutu yazının bu katından darsa sayının yanında noktaya yer kalmaz. Web'deki ölçüyle aynı. */
 const CROWDED = 2.6;
+
+/** Takvimi açan panelin göstereceği gün: seçili olan, yoksa bugün. Takvimin sığmadığı alçak ekranda panel ona kayar. */
+export const FirstDayContext = createContext<RefObject<HostInstance | null> | undefined>(undefined);
 
 /** Bir ayın bütün günlerinde aynı olan görünüş. */
 export interface DayLook {

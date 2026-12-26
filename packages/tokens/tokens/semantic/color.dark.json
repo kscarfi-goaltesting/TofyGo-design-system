@@ -508,7 +508,8 @@
       },
       "emblem": {
         "$type": "color",
-        "$value": "{ref.ink.700}"
+        "$value": "{ref.ink.900}",
+        "$description": "Zeminden bir ton koyu: üstündeki kart izin içinde kaybolmaz"
       }
     },
     "welcome": {
@@ -530,7 +531,7 @@
       },
       "emblem": {
         "$type": "color",
-        "$value": "{ref.ink.700}"
+        "$value": "{ref.ink.900}"
       }
     },
     "notice": {
@@ -541,7 +542,7 @@
       },
       "emblem": {
         "$type": "color",
-        "$value": "{ref.ink.700}"
+        "$value": "{ref.ink.900}"
       }
     },
     "success": {
@@ -552,7 +553,7 @@
       },
       "emblem": {
         "$type": "color",
-        "$value": "{ref.ink.700}"
+        "$value": "{ref.ink.900}"
       }
     },
     "play": {
@@ -563,7 +564,7 @@
       },
       "emblem": {
         "$type": "color",
-        "$value": "{ref.ink.700}"
+        "$value": "{ref.ink.900}"
       }
     },
     "brand": {

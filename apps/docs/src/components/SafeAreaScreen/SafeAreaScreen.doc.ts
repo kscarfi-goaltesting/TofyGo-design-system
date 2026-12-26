@@ -34,7 +34,7 @@ export default {
     { topic: 'Dar kap', text: 'Telefonda kenar boşluğu 24 pikseldir, içerik ekranı doldurur. Yatayda çentiğin payı da bırakılır.' },
     { topic: 'Uzun metin', text: 'İçerik uzayınca ekran kayar, alt parça yerinde kalır.' },
     { topic: 'Boş hâl', text: 'Zemin ekranı doldurur, içerik az olsa da altta başka renk görünmez. Boş ekranı `EmptyState` anlatır.' },
-    { topic: 'Hata hâli', text: 'Kendi hata hâli yoktur. Bağlantı yoksa içine `OfflineState` konur.' },
+    { topic: 'Hata hâli', text: 'Kendi hata hâli yoktur. Ekranın bütünü gelemediyse yerine `OfflineState` geçer (`full`), içine konmaz. Yalnızca bir bölümü gelemediyse o bölümün yerine `md` konur.' },
   ],
   motion: { moments: [] },
   writing: {
@@ -47,7 +47,7 @@ export default {
   accessibility: {
     keyboard: [],
     says: ['My passport, heading'],
-    notes: ['Dev pati izi süstür, okunmaz.', 'İçerik önce, alt parça sonra okunur.', 'React Native uygulamasının kökünde `SafeAreaProvider` olmalıdır. Yoksa pay sıfır sayılır.', 'Web’de pay için sayfanın `viewport` ayarına `viewport-fit=cover` yazılır.'],
+    notes: ['Dev pati izi süstür, okunmaz.', 'İçerik önce, alt parça sonra okunur.', 'Web’de içerik sayfanın `main` bölgesidir: okuyucu menüyü atlayıp oraya gider. Sayfanın kendi `main`i varsa ikincisi açılmaz.', 'React Native uygulamasının kökünde `SafeAreaProvider` olmalıdır. Yoksa pay sıfır sayılır.', 'Web’de pay için sayfanın `viewport` ayarına `viewport-fit=cover` yazılır.'],
   },
   related: ['Surface', 'PageHeader', 'NavigationBar', 'KeyboardAwareForm'],
 } satisfies ComponentDoc;

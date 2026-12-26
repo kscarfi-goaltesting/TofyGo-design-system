@@ -63,7 +63,7 @@
 
 @media (hover: hover) {
   .doc-tokens button:hover {
-    background-color: var(--ds-surface-sunken);
+    background-color: var(--doc-well);
   }
 }
 

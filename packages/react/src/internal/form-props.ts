@@ -1,6 +1,8 @@
 import { useId } from 'react';
 import { useFormError, type FieldStatus } from '@ds/core';
 import { useWrongStatus } from './field.tsx';
+import { showWhole } from './pinned.ts';
+import { openAround } from './section.tsx';
 
 interface FormBound {
   id?: string | undefined;
@@ -11,11 +13,15 @@ interface FormBound {
   onChange?: ((value: never) => void) | undefined;
 }
 
-/** Odağı alana verir: girişin kendisine, grupta ilk seçeneğe. */
+/** Odağı alana verir: girişin kendisine, grupta ilk seçeneğe. Kapalı bölümdeki alanın önce bölümü açılır; alan altındaki iletiyle birlikte görünür. */
 const focusInside = (id: string) => {
   const control = document.getElementById(id);
+  if (!control) return;
+  openAround(control);
   const enterable = 'input, textarea, button';
-  (control?.matches(enterable) ? control : control?.querySelector<HTMLElement>(enterable))?.focus();
+  (control.matches(enterable) ? control : control.querySelector<HTMLElement>(enterable))?.focus();
+  const field = control.closest('.ds-field');
+  if (field) showWhole(field);
 };
 
 /** Alanın formdaki yeri: formun o ada yazdığı hata alanın sonucu olur, değer değişince form haberdar olur. */

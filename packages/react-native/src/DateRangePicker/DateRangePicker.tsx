@@ -1,4 +1,4 @@
-import { use, useId, useRef, useState } from 'react';
+import { use, useId, useRef, useState, type Ref } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View, type HostInstance, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { addMonths, CalendarTexts, clampDay, commonTexts, DateRangePickerTexts, formatDay, isDayInRange, monthWeeks, pickDay, placeInRange, rangeLength, rangeWords, today, useControllableState, useLocale, useMessages, useMoment, weekdayIndex, weekdayNames, type DateRangePickerProps as CoreDateRangePickerProps, type DayRange, type DayString } from '@ds/core';
@@ -52,6 +52,7 @@ export function DateRangePicker({ value, defaultValue, onChange, min, max, isUna
   const { locale, tag } = useLocale();
   const moment = useMoment();
   const control = useRef<HostInstance>(null);
+  const first = useRef<HostInstance>(null);
   const field = useFormProps({ ...given, onChange }, () => moveFocus(control.current));
   const [range, setRange] = useControllableState<DayRange | null>({ value, defaultValue: defaultValue ?? null, onChange: field.onChange });
   const [isOpen, setOpen] = useState(use(PreviewContext));
@@ -107,6 +108,7 @@ export function DateRangePicker({ value, defaultValue, onChange, min, max, isUna
           onOpenChange={setOpen}
           form={months === 2 ? 'window' : 'sheet'}
           title={field.label}
+          startPart={first}
           width={14 * t.calendar.day.md + t.dateRangePicker.gap + 2 * (t.overlay.padding + t.lineWidth.control)}
           actions={
             <PanelFoot onClear={range !== null && (() => choose(null))} clear={messages.clear} onDone={close}>
@@ -137,7 +139,7 @@ export function DateRangePicker({ value, defaultValue, onChange, min, max, isUna
                 ))}
               </View>
             )}
-            <Months count={months} look={look} onLook={setLook} range={look.from ? { start: look.from, end: look.from } : range} onDay={press} min={min} max={max} isUnavailable={isUnavailable} />
+            <Months first={first} count={months} look={look} onLook={setLook} range={look.from ? { start: look.from, end: look.from } : range} onDay={press} min={min} max={max} isUnavailable={isUnavailable} />
           </View>
         </ModalLayer>
       )}
@@ -150,6 +152,8 @@ const from = (x: number): Keyframes => ({ from: { transform: [{ translateX: x }]
 const slides = fromTokens((t) => ({ before: from(-t.calendar.slide), after: from(t.calendar.slide) }));
 
 interface MonthsProps extends Pick<CoreDateRangePickerProps, 'min' | 'max' | 'isUnavailable'> {
+  /** Panelin açılınca göstereceği gün: aralığın başı, yoksa bugün. */
+  first: Ref<HostInstance>;
   count: number;
   look: Look;
   onLook: (look: Look) => void;
@@ -159,7 +163,7 @@ interface MonthsProps extends Pick<CoreDateRangePickerProps, 'min' | 'max' | 'is
 }
 
 /** Yan yana aylar. Gün kutusunun ölçüleri ve renkleri Calendar'ınkilerdir. */
-function Months({ count, look, onLook, range, onDay, min, max, isUnavailable }: MonthsProps) {
+function Months({ first, count, look, onLook, range, onDay, min, max, isUnavailable }: MonthsProps) {
   const t = useTokens();
   const { calendar: token } = t;
   const messages = useMessages(CalendarTexts);
@@ -174,6 +178,7 @@ function Months({ count, look, onLook, range, onDay, min, max, isUnavailable }: 
   const gap = narrow ? token.gap : 0;
   const dayLook = useDayLook('md', (width + (narrow ? 0 : short) - gap * (columns - 1)) / columns, narrow);
   const weekdays = weekdayNames(locale, 'short');
+  const start = range?.start ?? today();
   const step = (by: -1 | 1) => onLook({ ...look, month: addMonths(look.month, by), way: by < 0 ? 'before' : 'after', asks: false });
   return (
     <View onLayout={({ nativeEvent }) => setBox(Math.round(nativeEvent.layout.width))} style={[styles.months, { gap: t.dateRangePicker.gap }]}>
@@ -216,6 +221,7 @@ function Months({ count, look, onLook, range, onDay, min, max, isUnavailable }: 
                       ) : (
                         <Day
                           key={day}
+                          ref={day === start ? first : undefined}
                           day={day}
                           range={range}
                           // Dar kapta her günün kendi zemini vardır.
@@ -241,6 +247,7 @@ function Months({ count, look, onLook, range, onDay, min, max, isUnavailable }: 
 }
 
 interface DayProps {
+  ref?: Ref<HostInstance> | undefined;
   day: DayString;
   range: DayRange | null;
   /** Haftanın ya da ayın ilk günü: şerit burada yuvarlanır. */
@@ -255,7 +262,7 @@ interface DayProps {
 }
 
 /** Bir gün: uçta dolu yastık, arada kesintisiz şerit. Şerit uç günün ortasından başlar ve onun altına girer. */
-function Day({ day, range, opens, closes, inRange, unavailable, weekday, look, onPress }: DayProps) {
+function Day({ ref, day, range, opens, closes, inRange, unavailable, weekday, look, onPress }: DayProps) {
   const t = useTokens();
   const { calendar: token } = t;
   const common = useMessages(commonTexts);
@@ -283,7 +290,7 @@ function Day({ day, range, opens, closes, inRange, unavailable, weekday, look, o
     backgroundColor: t.dateRangePicker.band,
   };
   return (
-    <View style={styles.cell}>
+    <View ref={ref} collapsable={false} style={styles.cell}>
       {place !== null && place !== 'only' && <View style={[styles.band, band]} />}
       <PressBox
         aria-label={[formatDay(day, locale, 'full'), isToday && common.today, place === 'start' && messages.start, place === 'end' && messages.end].filter(Boolean).join(', ')}

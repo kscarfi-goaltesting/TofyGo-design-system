@@ -27,6 +27,7 @@ export default {
     { topic: 'Kaç bölüm', text: 'Bir bölüm açılınca öbürü kapanır. `multiple` ile hepsi açık kalabilir.' },
     { topic: 'Uzun başlık', text: 'Kesilmez, ok yerinde kalır ve yazı alt satıra iner. Kelime bölünmez, sığana kadar küçülür.' },
     { topic: 'Arama', text: 'Kapalı yazı tarayıcının sayfada aramasıyla bulunur ve bölümü kendiliğinden açılır.' },
+    { topic: 'Kapanınca', text: 'İçine yazılan silinmez, yeniden açılınca yerindedir. Formda hatalı alan kapalı bölümdeyse form bölümü kendisi açar.' },
     { topic: 'Başlık düzeyi', text: 'Bölüm adları web’de gerçek başlıktır. `level` sayfanın başlık sırasına göre verilir.' },
     { topic: 'Boylar', text: 'Çocuk ekranında `lg`, yetişkin ekranında `md`. Satır yüksekliği aynı boydaki butonla aynıdır.' },
     { topic: 'Dar kap', text: 'Kabını doldurur. Başlık kalan yere sarılır, ok sonda kalır.' },

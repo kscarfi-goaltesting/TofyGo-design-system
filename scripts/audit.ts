@@ -9,7 +9,7 @@
 // Bakılanlar: hata, axe (WCAG 2.2 AA, açık ve koyu), 320-1280 px'te yana taşma, %200 yazıda taşma ve kesilen metin,
 // dar ekranda ve %200 yazıda harf ortasından bölünen kelime,
 // 48 px dokunma alanı, komşu dokunma alanları arasında 8 px, 15 px'ten küçük yazı, azaltılmış harekette süren animasyon,
-// çocuk ekranında kırmızı ve ekranda ikinci dolu kırmızı buton.
+// çocuk ekranında kırmızı ve ekranda ikinci dolu kırmızı buton, basılan parçaya ulaşmayan kenar ve ton (`lost`).
 // Hikâye bir kuralın dışındaysa nedenini yazar: parameters: { audit: { ignore: ['target'], why: '…' } }
 // `previewOnly: true`: kural web'de geçerlidir, yalnızca native önizlemede sayılmaz (cihazın yaptığı işi tarayıcı bilmiyorsa).
 import { createRequire } from 'node:module';
@@ -48,10 +48,13 @@ const look = (page: Page, rules: string[], theme: 'light' | 'dark' = 'light'): P
 const runAxe = (page: Page): Promise<Found[]> =>
   !wants('axe') ? Promise.resolve([]) : page.evaluate(async () => {
     const off = { enabled: false };
+    // Örnek ekran bütün bir sayfadır: ana bölgesi ve başlık sırası da denetlenir. Telefonun önizlemesinde sayfa bölgesi yoktur.
+    const isPage = new URLSearchParams(location.search).get('id')?.startsWith('ekranlar-') && !location.pathname.includes('/native/');
+    const layout = { enabled: Boolean(isPage) };
     const { violations } = await (window as unknown as { axe: typeof import('axe-core') }).axe.run(document.body, {
       runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
       // Tek bileşen bir sayfa değildir: sayfa düzeni kuralları ekranlarda denetlenir. Hedef boyunu kendi kuralımız ölçer.
-      rules: { region: off, 'page-has-heading-one': off, 'heading-order': off, 'target-size': off, 'landmark-one-main': off, 'landmark-unique': off, 'landmark-no-duplicate-banner': off, 'landmark-no-duplicate-contentinfo': off, 'landmark-no-duplicate-main': off },
+      rules: { region: off, 'target-size': off, 'landmark-unique': off, 'landmark-no-duplicate-banner': off, 'landmark-no-duplicate-contentinfo': off, 'page-has-heading-one': layout, 'heading-order': layout, 'landmark-one-main': layout, 'landmark-no-duplicate-main': layout },
     });
     return violations.map((v) => ({ rule: `axe:${v.id}`, detail: `${v.help}: ${v.nodes.slice(0, 3).map((n) => `${n.html.slice(0, 140)}${n.any[0]?.message ? ` (${n.any[0].message.slice(0, 120)})` : ''}`).join(' | ')}` }));
   });
@@ -132,7 +135,7 @@ async function work(browser: Browser, queue: StoryEntry[], problems: Problem[]) 
         const audit = await page.evaluate(() => (window as unknown as { __STORYBOOK_PREVIEW__?: { currentRender?: { story?: { parameters?: { audit?: { ignore?: string[]; previewOnly?: boolean } } } } } }).__STORYBOOK_PREVIEW__?.currentRender?.story?.parameters?.audit);
         if (audit && (options.native || !audit.previewOnly)) ignore = audit.ignore ?? [];
         add('light', await axeSettled(page));
-        add('390', await inspectSettled(page, ['small-text', 'target', 'gap', 'clipped', 'danger']));
+        add('390', await inspectSettled(page, ['small-text', 'target', 'gap', 'clipped', 'danger', 'lost']));
         for (const width of widths) {
           const rules = ['overflow', ...(width === 1280 ? ['gap'] : []), ...(width === 320 ? ['word'] : [])].filter(wants);
           if (!rules.length) continue;
@@ -207,6 +210,7 @@ async function selfTest(browser: Browser): Promise<void> {
         ];
       }),
     ),
+    ['lost', '<style>:where(.ds-press){--_line:initial}.ds-x{--_line:2px}.ds-x__go{border:var(--_line) solid}</style><div class="ds-x"><button class="ds-press ds-x__go" style="width:60px;height:60px">Bir</button></div>', ['lost']],
     ['motion', '<style>@keyframes k{to{transform:translateX(9px)}}</style><div style="animation:k 900ms infinite">döner</div>', ['motion']],
     ['axe:color-contrast', '<p style="font-size:16px;color:#bbb;background:#fff">soluk</p>', ['axe']],
     ['axe:button-name', '<button style="width:60px;height:60px"></button>', ['axe']],

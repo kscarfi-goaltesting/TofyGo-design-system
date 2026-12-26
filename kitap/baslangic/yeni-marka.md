@@ -16,7 +16,7 @@ keywords:
 
 # Yeni marka çıkarma
 
-[On ekranı Storybook'ta üç markayla yan yana görün](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-markalar--belge)
+[Örnek ekranları Storybook'ta üç markayla yan yana görün](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-markalar--belge)
 
 Aynı bileşenler başka bir ürünün rengi, yazısı ve sesiyle açılır. Bir klasör eklersiniz, bileşen koduna dokunmazsınız.
 

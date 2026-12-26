@@ -225,4 +225,20 @@ describe('Table', () => {
     await update(<Table {...base} loading />);
     await expect.element(getByText('Animals')).toBeVisible();
   });
+
+  it('dar kapta sıralanan tek sütun varsa liste açılmaz: başlıktaki buton durur, basınca yön döner', async () => {
+    await page.viewport(390, 800);
+    const One = () => {
+      const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
+      return <Table {...base} columns={columns.map((column) => ({ ...column, sortable: column.id === 'name' }))} selected={[]} onSelectedChange={() => {}} sort={sort} onSortChange={setSort} />;
+    };
+    const { container, getByRole, getByText } = await render(<One />, adult);
+    const button = getByRole('button', { name: 'Sort by Word list' });
+    await expect.element(button).toBeVisible();
+    expect(container.querySelector('.ds-select')).toBeNull();
+    expect(touchSize(button.element()).height).toBeGreaterThanOrEqual(48);
+    await userEvent.click(button);
+    await expect.element(getByText('Word list, descending order')).toBeInTheDocument();
+    await expectNoAxeProblems(container);
+  });
 });

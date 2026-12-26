@@ -20,7 +20,10 @@ export function useSection(isOpen: boolean, toggle: () => void) {
   const found = useEffectEvent(toggle);
   useEffect(() => {
     const node = panel.current;
-    const open = () => found();
+    // İçteki kapalı bölümün haberi buraya da kabarır; açık duran dış bölümü o kapatmasın.
+    const open = (event: Event) => {
+      if (event.target === node) found();
+    };
     node?.addEventListener('beforematch', open);
     return () => node?.removeEventListener('beforematch', open);
   }, []);
@@ -29,6 +32,17 @@ export function useSection(isOpen: boolean, toggle: () => void) {
     trigger: { id: `${id}button`, type: 'button', 'aria-expanded': isOpen, 'aria-controls': `${id}panel` } as const,
     panel: { ref: panel, id: `${id}panel`, role: 'group', 'aria-labelledby': `${id}button`, hidden: !isOpen, 'data-entering': (isOpen && last.moved) || undefined } as const,
   };
+}
+
+const closed = '[hidden="until-found"]';
+
+/** Parçanın içinde durduğu kapalı bölümleri açar: formun hata bulduğu alan saklı kalmaz. */
+export function openAround(part: Element) {
+  for (let box = part.closest(closed); box; box = box.parentElement?.closest(closed) ?? null) {
+    box.dispatchEvent(new Event('beforematch'));
+    // Odak hemen verilecek, React'in bölümü açması beklenmez.
+    box.removeAttribute('hidden');
+  }
 }
 
 /** Kapalıyken aşağıyı, açıkken yukarıyı gösteren ok. `aria-expanded` taşıyan butonun içindedir. */

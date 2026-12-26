@@ -20,7 +20,7 @@ export default {
     { id: 'only-action-in-footer', audience: 'adult', do: 'Altta yalnızca ana buton var.', dont: 'Altta açıklama ve buton birlikte.', why: 'Klavye açıkken görünen yer azdır. Açıklama alanın altına yazılır.' },
   ],
   behavior: [
-    { topic: 'Odaktaki alan', text: 'Klavyenin ya da alttaki butonun en az 24 piksel üstüne kayar. Uzun yazıda imleç izlenir.' },
+    { topic: 'Odaktaki alan', text: 'Klavyenin ya da alttaki butonun en az 24 piksel üstüne kayar. Altındaki bir satırlık ileti de görünür. Uzun yazıda imleç izlenir.' },
     { topic: 'Alt parça', text: 'Klavyeyle birlikte yükselir ve iner. Güvenli alan payı klavyenin arkasında kalır.' },
     { topic: 'Butona dokunmak', text: 'Klavye açıkken ilk dokunuş sayılır. Önce klavyeyi kapatmak gerekmez.' },
     { topic: 'Ekranın içinde', text: '`SafeAreaScreen` içinde kenardan kenara uzanır. Ekranın `scroll` seçeneği açılmaz, form kendisi kayar.' },

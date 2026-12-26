@@ -1,6 +1,6 @@
 import { use, useMemo } from 'react';
 import { emblemShape } from '@ds/brand';
-import { denseTones, litTones, solidTones, surfaceThemes, type SurfaceProps as CoreSurfaceProps } from '@ds/core';
+import { cardTones, denseTones, litTones, solidTones, surfaceThemes, type SurfaceProps as CoreSurfaceProps } from '@ds/core';
 import { AppContext, useApp } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { EmblemGlyph } from '../internal/emblem.tsx';
@@ -38,7 +38,7 @@ export function Surface({ children, tone = 'page', emblem = 'none', city, paddin
         </div>
       )}
       <AppContext value={inner}>
-        <div className="ds-surface__content ds-scope" data-solid={denseTones.includes(tone) ? 'dense' : solid || undefined} data-theme={theme ?? (solid ? outer.theme : undefined)}>
+        <div className="ds-surface__content ds-scope" data-solid={denseTones.includes(tone) ? 'dense' : solid || undefined} data-theme={theme ?? (solid || cardTones.includes(tone) ? outer.theme : undefined)}>
           <SurfaceContext value={tone}>{children}</SurfaceContext>
         </div>
       </AppContext>

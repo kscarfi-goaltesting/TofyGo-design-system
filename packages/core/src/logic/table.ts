@@ -38,6 +38,8 @@ export function useTable<Row>({ columns, rows, rowId, sort, onSortChange, select
     sortBy: (column: TableColumn<Row>) => onSortChange?.({ column: column.id, direction: sort?.column === column.id && sort.direction === 'ascending' ? 'descending' : 'ascending' }),
     /** Dar kapta başlık yoktur: sütun listeden, yönü yanındaki butondan seçilir. */
     sortOptions: sortable.map(({ id, header: name }) => ({ value: id, label: name })),
+    /** Sıralanan tek sütun. Seçilecek bir şey yoktur: liste açılmaz, başlıktaki sıralama butonu durur. */
+    onlySort: sortable.length === 1 ? sortable[0] : undefined,
     sorted: sortable.find((column) => column.id === sort?.column),
     written,
     chooseSort: (column: string) => onSortChange?.({ column, direction: sort?.direction ?? 'ascending' }),

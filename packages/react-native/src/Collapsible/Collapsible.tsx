@@ -37,7 +37,7 @@ export function Collapsible({ label, openLabel = label, children, open, defaultO
           </InkContext>
         </PressBox>
       </View>
-      <SectionBody isOpen={isOpen} label={label} style={{ paddingTop: t.space.xs }}>
+      <SectionBody isOpen={isOpen} onOpen={toggle} label={label} style={{ paddingTop: t.space.xs }}>
         {children}
       </SectionBody>
     </View>

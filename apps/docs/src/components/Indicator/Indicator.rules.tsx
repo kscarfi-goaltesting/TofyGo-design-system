@@ -1,5 +1,5 @@
 import { InboxIcon, PassportIcon } from '@ds/icons';
-import { IconButton, Indicator, Stack, Text, AppProvider } from '@ds/ui';
+import { Button, IconButton, Indicator, Stack, Text, AppProvider } from '@ds/ui';
 import type { RuleExamples } from '../../doc.ts';
 
 const City = ({ name, fresh }: { name: string; fresh: boolean }) => (
@@ -19,6 +19,14 @@ export default {
     dont: (
       <Indicator label="New stamp">
         <IconButton icon={PassportIcon} label="Passport" />
+      </Indicator>
+    ),
+  },
+  'by-the-name': {
+    do: <City name="My passport" fresh />,
+    dont: (
+      <Indicator label="New stamp">
+        <Button variant="secondary">My passport</Button>
       </Indicator>
     ),
   },

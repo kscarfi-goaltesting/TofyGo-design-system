@@ -8,7 +8,6 @@
   --_height: var(--ds-memory-tile-height-md);
   --_padding: var(--ds-memory-tile-padding-md);
   --_radius: var(--ds-memory-tile-radius-md);
-  --_line: var(--ds-line-width-control);
   --_turn: var(--ds-motion-flip-small);
 }
 
@@ -32,6 +31,8 @@
   border: 0;
   border-radius: var(--_radius);
   background: none;
+  /* Basılan parçada yazılır: ortak kural dışarıdan gelen kenarı burada keser. */
+  --_line: var(--ds-line-width-control);
 }
 
 /* Taşın iki yüzü de kendi zeminini taşır; ortak basılı ton onların arkasında kalırdı. */

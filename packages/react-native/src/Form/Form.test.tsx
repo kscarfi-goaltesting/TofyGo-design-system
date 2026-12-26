@@ -1,9 +1,13 @@
 import { useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
-import { act, fireEvent } from '@testing-library/react-native';
+import { act, fireEvent, waitFor } from '@testing-library/react-native';
 import type { FormErrors } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
+import { Collapsible } from '../Collapsible/Collapsible.tsx';
+import { Dialog } from '../Dialog/Dialog.tsx';
+import { RevealContext } from '../internal/screen.ts';
 import { TextField } from '../TextField/TextField.tsx';
 import { Form, type FormProps } from './Form.tsx';
 
@@ -92,5 +96,57 @@ describe('Form', () => {
   it('formun adı vardır', async () => {
     const { getByTestId } = await render(one({ testID: 'form' }), adult);
     expect(getByTestId('form').props).toMatchObject({ role: 'form', 'aria-label': 'Rename class' });
+  });
+
+  it('kaydederken ne yapıldığını uygulamanın sözü söyler', async () => {
+    let done!: () => void;
+    const { getByRole, getByText } = await render(one({ savingMessage: 'Sending the code…', onSubmit: () => new Promise<void>((resolve) => (done = resolve)) }), adult);
+    await fireEvent.press(getByRole('button', { name: 'Save' }));
+    getByText('Sending the code…');
+    await act(async () => done());
+    getByText('Saved.');
+  });
+
+  it('kapalı bölümdeki hatalı alan saklı kalmaz: içteki ve dıştaki bölüm açılır, sonra alana gidilir', async () => {
+    const reveal = jest.fn();
+    const onSubmit = jest.fn();
+    const { getByRole, getByText, getByTestId } = await render(
+      <RevealContext value={reveal}>
+        <Form label="Plan" validate={() => ({ zone: 'Pick a time zone.' })} onSubmit={onSubmit} actions={<Button submit>Save</Button>}>
+          <Collapsible label="Quiet hours">
+            <Collapsible label="Time zone">
+              <TextField label="Zone" name="zone" testID="zone" />
+            </Collapsible>
+          </Collapsible>
+        </Form>
+      </RevealContext>,
+      adult,
+    );
+    expect(getByRole('button', { name: 'Quiet hours' })).toBeCollapsed();
+    await fireEvent.press(getByRole('button', { name: 'Save' }));
+    expect(getByRole('button', { name: 'Quiet hours' })).toBeExpanded();
+    expect(getByRole('button', { name: 'Time zone' })).toBeExpanded();
+    getByTestId('zone');
+    getByText('Pick a time zone.', { includeHiddenElements: true });
+    // Bölüm belirmeden yeri de yoktur.
+    expect(reveal).not.toHaveBeenCalled();
+    await act(async () => new Promise((next) => setTimeout(next, getTokens().motion.fade.duration + 50)));
+    expect(reveal).toHaveBeenCalledTimes(1);
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('pencerenin içindeki form arkadaki ekranı değil pencereyi kaydırır', async () => {
+    const behind = jest.fn();
+    const { getByRole } = await render(
+      <RevealContext value={behind}>
+        <Dialog open onOpenChange={() => {}} title="Rename class">
+          {one({ validate: () => ({ name: 'Write a name.' }) })}
+        </Dialog>
+      </RevealContext>,
+      adult,
+    );
+    await waitFor(() => getByRole('button', { name: 'Save', includeHiddenElements: true }));
+    await fireEvent.press(getByRole('button', { name: 'Save', includeHiddenElements: true }));
+    expect(behind).not.toHaveBeenCalled();
   });
 });

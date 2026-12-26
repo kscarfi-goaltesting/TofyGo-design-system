@@ -21,7 +21,7 @@ export interface FormProps extends CommonProps {
    */
   validate?: (() => FormErrors) | undefined;
   /**
-   * Denetimden geçen form gönderilince çalışır. Promise dönerse bitene kadar "Saving…", sonra "Saved" ya da "Not saved" yazar.
+   * Denetimden geçen form gönderilince çalışır. Promise dönerse bitene kadar `savingMessage`, sonra `savedMessage` ya da `failedMessage` yazar.
    * Sunucunun bulduğu hata döndürülür: `return { code: 'This code is taken.' }`.
    */
   onSubmit: () => void | FormErrors | Promise<void | FormErrors>;
@@ -29,6 +29,8 @@ export interface FormProps extends CommonProps {
   errors?: FormErrors | undefined;
   /** Kaydın hâli. Verilirse siz yönetirsiniz. */
   phase?: FormPhase | undefined;
+  /** Kaydedilirken görünen söz: "Sending the code…". Verilmezse "Saving…" */
+  savingMessage?: string | undefined;
   /** Kaydedilince görünen söz. Verilmezse "Saved." */
   savedMessage?: string | undefined;
   /** Kaydedilemeyince görünen cümle. Verilmezse hazır metin. */

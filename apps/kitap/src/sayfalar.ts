@@ -294,6 +294,7 @@ const screenLook: Record<string, { tone: Tone; icon: string; rules: string[] }> 
   'gun-sonu': { tone: 'finale', icon: 'moon', rules: ['“Bir tane daha” denmez; kapatmak ödüldür.', 'Yalnızca bugün bitenler söylenir.', 'Tofy ancak veda ederken gelir ve dinlenir.'] },
   'ebeveyn-raporu': { tone: 'notice', icon: 'house', rules: ['Yüzde, sıralama ve kıyas yoktur.', 'Rapor yapılacak tek işle biter.', 'Tofy bu ekranda durmaz.'] },
   ayarlar: { tone: 'calm', icon: 'settings', rules: ['Sesler kapalı başlar; karar vermeden önce örnek dinlenir.', 'Çocuk bu ekrana ebeveyn kapısından geçmeden gelmez.', 'Silme en sonda durur, buton ne sileceğini söyler.'] },
+  'aile-hesabi': { tone: 'calm', icon: 'user-plus', rules: ['Kurulum ebeveyn kapısının arkasındadır.', 'Çocuğun gerçek adı ve fotoğrafı istenmez.', 'Hata yalnızca yazılan alandan çıkınca söylenir.'] },
   'ogretmen-paneli': { tone: 'record', icon: 'chalkboard-user', rules: ['Çocuklar ada göre dizilir; puan sütunu yoktur.', 'Her bölüm sıradaki adımı söyler.', 'Tofy bu ekranda durmaz.'] },
   sinif: { tone: 'record', icon: 'child', rules: ['Çocuklar ada göre dizilir; puan, sıra ve yüzde yoktur.', 'Görev butonu kime gideceğini basmadan önce yazar.', 'Geri alınabilen iş sorulmaz, bildirim geri getirir.'] },
   'sinif-formu': { tone: 'page', icon: 'class', rules: ['Hata yalnızca gönderince çıkar, düzelince hemen kalkar.', 'Her hata alanının altında ve üstteki özette aynı cümledir.', 'Silme buton üstünde ne sileceğini söyler.'] },

@@ -1,3 +1,4 @@
+import { wordNames } from '@ds/art';
 import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
@@ -22,13 +23,14 @@ describe('FlashCard', () => {
   it('alçak ekranda kart ve çizimi küçülür, alttaki butona yer kalır', async () => {
     const { container } = await render(card);
     const height = () => Math.round(container.querySelector('.ds-flash-card')!.getBoundingClientRect().height);
-    const picture = () => Math.round(container.querySelector('.ds-word-face__art')!.getBoundingClientRect().height);
+    // Çizimi olmayan markada yalnızca kart küçülür.
+    const picture = () => (wordNames.length ? Math.round(container.querySelector('.ds-word-face__art')!.getBoundingClientRect().height) : 0);
     try {
       await page.viewport(390, 844);
-      await expect.poll(() => [height(), picture()]).toEqual([400, 200]);
+      await expect.poll(() => [height(), picture()]).toEqual([400, wordNames.length && 200]);
       await page.viewport(375, 667);
-      await expect.poll(picture).toBe(167);
-      expect(height()).toBeLessThan(340);
+      await expect.poll(picture).toBe(wordNames.length && 167);
+      await expect.poll(height).toBeLessThan(340);
     } finally {
       await page.viewport(390, 800);
       await expect.poll(() => window.innerHeight).toBe(800);

@@ -1,4 +1,4 @@
-import { use, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { use, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { parseDate, type CalendarDate } from '@internationalized/date';
 import { CalendarCell, CalendarGrid, CalendarGridBody, CalendarGridHeader, CalendarHeaderCell } from 'react-aria-components/Calendar';
 import { I18nProvider } from 'react-aria-components/I18nProvider';
@@ -11,6 +11,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { useAtLeast } from '../internal/at-least.ts';
+import { useDayFocus } from '../internal/day-focus.ts';
 import { useNarrowBox, weekWidth } from '../internal/narrow.ts';
 import { useNarrowWindow } from '../internal/overlay.tsx';
 import { PanelFoot } from '../internal/panel-foot.tsx';
@@ -118,10 +119,7 @@ function Panel({ label, value, min, max, isUnavailable, presets, onChoose, onDon
   const [waits, setWaits] = useState(false);
   const [looked, look] = useState<DayString>();
   const asks = looked !== undefined && isUnavailable?.(looked);
-  // Odak seçili güne geçer: ok tuşları hemen çalışır.
-  useEffect(() => {
-    if (!preview) calendar.current?.querySelector<HTMLElement>('.ds-calendar__day[tabindex="0"]')?.focus({ preventScroll: true });
-  }, [preview]);
+  useDayFocus(calendar);
   const chips = presets.map((preset) => (
     <Chip key={preset.label} size="sm" disabled={preset.disabled} selected={value !== null && join(preset.value) === join(value)} onChange={() => onChoose(preset.value)}>
       {preset.label}

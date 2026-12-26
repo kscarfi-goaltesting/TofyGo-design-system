@@ -12,7 +12,7 @@ export default {
   anatomy: {
     story: 'Secondary',
     parts: [
-      { name: 'Zemin', selector: '.ds-button', text: 'Rengi önemi anlatır. Köşesi yüksekliğin üçte biri kadardır.' },
+      { name: 'Zemin', selector: '.ds-button', text: 'Rengi önemi anlatır. Köşesi yuvarlak biçimde yüksekliğin üçte biri, hap biçimde yarısı kadardır.' },
       { name: 'İkon', selector: '.ds-icon', text: 'İsteğe bağlı. Yazıyı destekler, yerine geçmez.' },
       { name: 'Yazı', selector: '.ds-button__label', text: 'Fiille başlar. En fazla üç kelime.' },
     ],

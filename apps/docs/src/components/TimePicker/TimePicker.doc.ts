@@ -30,6 +30,7 @@ export default {
     { topic: 'Liste', text: 'Seçili saat ortada açılır. Seçim yoksa şu ana en yakın saat ortadadır. Alttaki satır yarım görünür: liste devam ediyor.' },
     { topic: 'Aralık', text: 'Liste yarım saatte birdir, `step` değiştirir. Aradaki saat yine yazılabilir.' },
     { topic: 'Dil', text: 'Her dilde 24 saat biçimindedir.' },
+    { topic: 'Genişlik', text: 'Telefonda öbür alanlarla aynı yerde biter. 480 px’ten geniş kapta en çok 240 px olur.' },
     { topic: 'Dar pencere', text: 'Liste alttan gelen panelde açılır.' },
     { topic: 'Uzun metin', text: 'Yazılan saat kısadır, tek satırda kalır. Etiket ve mesaj alt satıra iner.' },
     { topic: 'Boş hâl', text: 'Alanda örnek biçim görünür: HH:MM. Uygulamaya `null` gider.' },

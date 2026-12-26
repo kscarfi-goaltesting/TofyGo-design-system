@@ -56,11 +56,11 @@ export function plainCode(text: string) {
   return branded(text).split(/(`[^`]+`)/).map((part, index) => (part.startsWith('`') ? <code key={index} className="doc-code">{part.slice(1, -1)}</code> : part));
 }
 
-/** Token adı yalnızca noktadan sonra kırılır: `button.primary.` / `pressed`. */
+/** Token adı yalnızca noktadan sonra kırılır: `button.primary.` / `pressed`. Sondaki yıldız adından ayrılmaz. */
 export function Dotted({ id }: { id: string }) {
   return (
     <code className="doc-code doc-dotted">
-      {id.split(/(?<=\.)/).map((part, index) => (
+      {id.split(/(?<=\.)(?!\*$)/).map((part, index) => (
         <Fragment key={index}>
           {index > 0 && <wbr />}
           <span>{part}</span>

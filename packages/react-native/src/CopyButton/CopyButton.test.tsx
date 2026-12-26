@@ -3,6 +3,8 @@ import { ControlGroupContext, controlSizes, resetWarnings, timing } from '@ds/co
 import { getTokens } from '@ds/tokens/native';
 import { AccessibilityInfo, StyleSheet, type ViewStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { Stack } from '../Stack/Stack.tsx';
+import { Text } from '../Text/Text.tsx';
 import { CopyButton } from './CopyButton.tsx';
 
 const code = 'RIVER 27';
@@ -156,5 +158,20 @@ describe('CopyButton', () => {
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
     await render(<CopyButton value={code} label="Copy class code" />, { audience: 'child', clipboard: () => {} });
     expect(warn.mock.calls.flat().join()).toContain('CopyButton yetişkin içindir');
+  });
+
+  it('yazısız buton kodun yanında kopyalayamayınca önce cümle daralır, kod harf harf bölünmez', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    const clipboard = () => Promise.reject(new Error('kapalı'));
+    const { getByRole, getByText, getByTestId } = await render(
+      <Stack direction="horizontal">
+        <Text>{code}</Text>
+        <CopyButton value={code} label="Copy class code" iconOnly testID="copy" />
+      </Stack>,
+      { ...adult, clipboard },
+    );
+    await user().press(getByRole('button'));
+    getByText(failed);
+    expect(styleOf(getByTestId('copy').parent!).flexShrink).toBeGreaterThan(1000 * Number(styleOf(getByText(code)).flexShrink));
   });
 });

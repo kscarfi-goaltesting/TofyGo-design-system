@@ -36,6 +36,7 @@ export default {
     { topic: 'Sınırlar', text: '`min` ve `max` yazılan günde, takvimde ve hazır aralıklarda geçerlidir. Sınırı aşan hazır aralık kapanır.' },
     { topic: 'Seçilemeyen gün', text: 'Uç olamaz ama aralığın içinde kalabilir. Orada üstü çizilmez, yalnızca soluktur. Basınca nedeni yazar.' },
     { topic: 'Dar kap', text: 'Kutu daralınca iki uç küçük yazıyla tek satırda kalır; 264 px’ten darda ikincisi alt satıra iner. 600 px altında panel alttan gelir, tek ay ve en altta "Tamam" vardır. Yedi gün sığmazsa günler sığdığı kadar dizilir.' },
+    { topic: 'Alçak ekran', text: 'Panel sığmazsa seçili aralığın ilk gününü göstererek açılır. Seçim yoksa bugünü gösterir.' },
     { topic: 'Geniş pencere', text: 'İki ay 840 px’ten sonra yan yana durur. Hazır aralık varsa web’de bu 1280 px’tir. Yazısını büyüten kişiye tek ay kalır.' },
     { topic: 'Uzun metin', text: 'Ad, açıklama ve mesaj alt satıra iner. Tarihler kısalmaz.' },
     { topic: 'Boş hâl', text: 'Web’de iki ucun biçimi görünür: MM/DD/YYYY. Panelde "Pick the first day." yazar.' },

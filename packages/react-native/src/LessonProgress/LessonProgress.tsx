@@ -98,8 +98,8 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, on
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
-  // İçindekinden dar olmaz: sayı yanındaki yazının üstüne binmez.
-  whole: { flexShrink: 0 },
+  // Tabanı içindekidir, ondan dar olmaz: sayı yanındaki yazının üstüne binmez, büyük yazıda satırdan taşmaz.
+  whole: { flexShrink: 0, width: 'auto' },
   bar: { flexGrow: 1, flexShrink: 1 },
   track: { flex: 1, overflow: 'hidden' },
   notch: { position: 'absolute' },

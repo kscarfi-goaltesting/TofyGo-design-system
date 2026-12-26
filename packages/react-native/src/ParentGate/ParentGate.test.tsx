@@ -1,5 +1,5 @@
-import { userEvent, waitFor } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
+import { AccessibilityInfo, ScrollView, View } from 'react-native';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
@@ -54,5 +54,21 @@ describe('ParentGate', () => {
     while (node && styleOf(node).maxWidth === undefined) node = node.parent;
     const { width, maxWidth } = styleOf(node!);
     expect({ width, maxWidth }).toEqual({ width: '100%', maxWidth: getTokens().dialog.width.sm });
+  });
+
+  it('alçak ekranda yanlış cevaptan sonra pencere yeni soruya döner', async () => {
+    type Box = { scrollTo: (to: object) => void; measureInWindow: (done: (x: number, y: number, width: number, height: number) => void) => void };
+    const scrollTo = jest.spyOn(ScrollView.prototype as unknown as Box, 'scrollTo').mockImplementation(() => {});
+    const frame = jest.spyOn(ScrollView.prototype as unknown as Box, 'measureInWindow').mockImplementation((done) => done(0, 100, 400, 200));
+    // Kişi tuşlara inmiştir: soru kayan kutunun 80 px üstündedir.
+    const parts = jest.spyOn(View.prototype as unknown as Box, 'measureInWindow').mockImplementation((done) => done(0, 20, 400, 60));
+    const screen = await render(gate({ createQuestion: questions() }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Check', ...hidden })).toBeTruthy());
+    await fireEvent.scroll(screen.getByText('What is 14 × 6?', hidden).parent!.parent!.parent!.parent!, { nativeEvent: { contentOffset: { x: 0, y: 120 } } });
+    scrollTo.mockClear();
+    for (const name of ['1', 'Check']) await user.press(screen.getByRole('button', { name, ...hidden }));
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect((scrollTo.mock.calls[0]![0] as { y: number }).y).toBeLessThan(120);
+    for (const spy of [scrollTo, frame, parts]) spy.mockRestore();
   });
 });

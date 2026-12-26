@@ -28,6 +28,7 @@ export default {
     { topic: 'Doğru cevap', text: 'Pencere kapanır, `onPass` çalışır. Odak kapıyı açan butona döner.' },
     { topic: 'Hata hâli', text: 'Tutmayan cevapta ceza, bekletme ve deneme sınırı yoktur. Sade bir cümle ve yeni bir soru gelir.' },
     { topic: 'Dar pencere', text: 'Ekranın altına yaslanır, tuşlar başparmağın yetiştiği yerde durur.' },
+    { topic: 'Alçak ekran', text: 'Yatay telefonda pencerenin içi kayar. Yeni soru gelince pencere ona geri döner, yetişkin soruyu aramaz.' },
     { topic: 'Güvenlik', text: 'Bu bir şifre değildir, küçük çocuğu durduran bir eşiktir. Satın alma ayrıca mağazanın kendi onayını ister.' },
     { topic: 'Test', text: '`createQuestion` sabit bir soru verir. Ürün ekranında verilmez.' },
     { topic: 'Uzun metin', text: 'Açıklama alt satıra iner. Pencere sığmazsa içi kayar, başlık yerinde kalır.' },

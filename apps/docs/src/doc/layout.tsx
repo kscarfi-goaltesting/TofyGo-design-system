@@ -185,13 +185,13 @@ export function Contents({ strip }: { strip?: boolean | undefined }) {
 export function Page({ hero, strip, children }: { hero: ReactNode; strip?: boolean; children: ReactNode }) {
   useArrival();
   return (
-    <article className="doc-page" data-strip={strip || undefined}>
+    <main className="doc-page" data-strip={strip || undefined}>
       {hero}
       <div className="doc-body">
         <Contents strip={strip} />
         <div className="doc-main">{children}</div>
       </div>
-    </article>
+    </main>
   );
 }
 

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
+import { Collapsible } from '../Collapsible/Collapsible.tsx';
 import { Select } from '../Select/Select.tsx';
 import { TextField } from '../TextField/TextField.tsx';
 import { Form, type FormProps } from './Form.tsx';
@@ -155,5 +156,56 @@ describe('Form', () => {
     await getByRole('button', { name: 'Save' }).click();
     await expect.element(getByRole('group', { name: '2 things to fix' })).toBeVisible();
     await expectNoAxeProblems(container);
+  });
+
+  it('kaydederken ne yapıldığını uygulamanın sözü söyler', async () => {
+    let done!: () => void;
+    const { getByRole, getByText } = await render(
+      <Form label="Sign in" savingMessage="Sending the code…" onSubmit={() => new Promise<void>((resolve) => (done = resolve))} actions={<Button submit>Send</Button>}>
+        <TextField label="Email" name="email" defaultValue="deniz@example.com" />
+      </Form>,
+      adult,
+    );
+    await getByRole('button', { name: 'Send' }).click();
+    await expect.element(getByText('Sending the code…')).toBeVisible();
+    done();
+    await expect.element(getByText('Saved.')).toBeVisible();
+  });
+
+  it('kapalı bölümdeki hatalı alan saklı kalmaz: içteki ve dıştaki bölüm açılır, odak alana gider', async () => {
+    const onSubmit = vi.fn();
+    const { getByRole } = await render(
+      <Form label="Plan" validate={() => ({ zone: 'Pick a time zone.' })} onSubmit={onSubmit} actions={<Button submit>Save</Button>}>
+        <Collapsible label="Quiet hours">
+          <Collapsible label="Time zone">
+            <TextField label="Zone" name="zone" />
+          </Collapsible>
+        </Collapsible>
+      </Form>,
+      adult,
+    );
+    await getByRole('button', { name: 'Save' }).click();
+    await expect.element(getByRole('textbox', { name: 'Zone' })).toHaveFocus();
+    await expect.element(getByRole('button', { name: 'Quiet hours' })).toHaveAttribute('aria-expanded', 'true');
+    await expect.element(getByRole('button', { name: 'Time zone' })).toHaveAttribute('aria-expanded', 'true');
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('hatalı alan altındaki cümleyle birlikte görünür', async () => {
+    const { getByRole, getByText, getByTestId } = await render(
+      <div data-testid="screen" style={{ blockSize: 260, overflow: 'auto' }}>
+        <Form label="Rename class" validate={() => ({ name: 'Write a name.' })} onSubmit={() => {}}>
+          <Button submit>Save</Button>
+          <div style={{ blockSize: 400 }} />
+          <TextField label="Class name" name="name" />
+          <div style={{ blockSize: 400 }} />
+        </Form>
+      </div>,
+      adult,
+    );
+    await getByRole('button', { name: 'Save' }).click();
+    await expect.element(getByRole('textbox', { name: 'Class name' })).toHaveFocus();
+    const gap = () => getByTestId('screen').element().getBoundingClientRect().bottom - getByText('Write a name.').element().getBoundingClientRect().bottom;
+    await expect.poll(gap).toBeGreaterThanOrEqual(0);
   });
 });

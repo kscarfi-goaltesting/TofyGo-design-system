@@ -6,7 +6,7 @@ const order: (string | string[])[] = [
   'Bileşenler',
   ['Yazı ve düzen', 'Eylem', 'Form', 'Gezinme', 'Açılır katman', 'Veri ve içerik', 'Soru', 'Ses ve konuşma', 'Oyun', 'Yolculuk', 'Tofy', 'Durum', 'Rapor'],
   'Ekranlar',
-  ['Karşılama', 'Soru', 'Doğru ve henüz değil', 'Konuşma', 'Oyunlar', 'Gün sonu', 'Pasaport', 'Ayarlar', 'Ebeveyn raporu', 'Öğretmen paneli', 'Sınıf sayfası', 'Sınıf formu'],
+  ['Karşılama', 'Soru', 'Doğru ve henüz değil', 'Konuşma', 'Oyunlar', 'Gün sonu', 'Pasaport', 'Ayarlar', 'Aile hesabı', 'Ebeveyn raporu', 'Öğretmen paneli', 'Sınıf sayfası', 'Sınıf formu'],
   'Katkı',
 ];
 

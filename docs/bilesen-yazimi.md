@@ -102,6 +102,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - Başka bileşenin kök sınıfını ezme. Onu bir kaba koy, kabı düzenle. İçindeki rengi değiştirmek için anlamsal değişkeni ez; bileşen token'ları ancak aynı öğede `data-theme` varsa yeniden hesaplanır.
 - **Işıklı parça:** sarı, yeşil, mercan ya da kâğıt zeminli kart ve sonuçlanan şık koyu temada da açık temanın rengini taşır. Web'de zemini çizen öğeye `data-lit` ver; yazı rengini de o öğede yaz, yoksa dıştaki temanınkini alır. Native'de `useLitTokens(on)` kartın kendi rengini, `<Lit on>` içindekilerinkini verir; `PressBox` sağlayıcının dışında kalır, halkası çevrenin rengindedir. Tam ekran zemin ışıklı olmaz (0007).
 - Bileşen CSS dosyası TypeScript'ten alınmaz.
+- Basılan parça (`ds-press`) kenarını, tonunu ve seçim çizgisini kendisinde yazar: `--_line`, `--_pressed`, `--_within`, `--_state-…`. Bileşenin dış parçasında yazılan değer ona ulaşmaz; ortak kural onu keser ki içinde durduğu kartınkini almasın. Bunu denetçinin `lost` kuralı bulur.
 - Kap olan bileşen (`container: ds / inline-size`) `contain-intrinsic-inline-size` satırından sonra `min-inline-size: 0` alır. Yoksa ızgaranın içinde daralmaz.
 - Tam ekran boyu `min-block-size: var(--ds-screen-height, 100dvh)`. Çerçeve ve bölme içinde bu değişken yeniden verilir.
 - `useAtLeast('lg')` web'de pencereye bakar ve sunucuda `false` döner. Yalnızca düzen seçerken kullanılır, bileşen kendi kabına bakar.
@@ -393,6 +394,7 @@ Test bir kuralı anlatır ve adı Türkçe bir cümledir: "ilk yanlışta doğru
 
 - Dış kap `SafeAreaScreen`. Yetişkinin geniş ekranında `width="wide"`.
 - Alttaki ana iş `footer` ile verilir: `ActionBar`, `FeedbackBar` ya da `NavigationBar`.
+- Telefon ve geniş ekran düzeni aynı öğe ağacıyla kurulur, yalnızca dizilişi değişir. İki ayrı ağaç yazılırsa telefon çevrilince ekran yeniden kurulur: odak, açık bölüm ve yarım kalan yazı gider.
 - Şıklar ekranın ortasında duruyorsa `FeedbackBar`'a `keepSpace` verilir. Çubuk kapalıyken de yerini tutar, gelince şıklar kıpırdamaz.
 - Sorudan soruya geçerken `useAnswerFlow({ questionId })` verilir, `key` gerekmez.
 - Lila ve renkli yüzeyde ikinci iş `quiet` butondur. Ana buton yine tektir.
@@ -405,6 +407,7 @@ Test bir kuralı anlatır ve adı Türkçe bir cümledir: "ilk yanlışta doğru
 - Esnek kutudaki yazıya `min-inline-size: 0` verildi, iki kat yazıda kelime harf ortasından bölündü. Doğrusu: kaba `flex-wrap: wrap`, yazıya `flex: 1 1 0%; min-inline-size: auto; max-inline-size: 100%`. Yazının kabı ızgaraysa `minmax(0, 1fr)` en uzun kelimeyi gizler, `flex-direction: column` kullanılır. Alta inecek yer yoksa `internal/whole.tsx` yazıyı küçültür. `node scripts/audit.ts --rules word` ölçer.
 - Native'de sarılan satırın hücrelerine taban 0 verildi (`flex: 1`), ikinci satır kabın dışına düştü. Hücreler sığmıyorsa her birine kendi en az eni `width` ile verilir (`NavigationBar`).
 - Native'de ölçüden gelen genişlik `flexBasis` ile verildi, ilk düzenden sonra okunmadı. `width` ile verilir (`internal/container.tsx`, `equalPart`).
+- Yan yana dizinin ortak kuralı değişti, birim testleri geçti, dört bileşenin görünüşü bozuldu: avatar bir noktaya indi, kapalı taşın kenarı kayboldu. Ortak bir kural değişince bütün hikâyelerin önceki ve sonraki görüntüsü karşılaştırılır (`scripts/visual.ts`), birim testi yetmez.
 - Sayı ile birimi iki satıra düştü ("10 / MB"). Araya bölünmez boşluk (`\u00a0`) konur.
 - Sekmenin kimliği gösterilen addan üretildi. Addaki boşluk `aria-controls`'u bozdu: kimlik sıra numarasıyla kurulur.
 - Küçük boyun dokunma alanı kayan bir kutuda kesildi. Pay kutunun kendi dolgusuna konur.

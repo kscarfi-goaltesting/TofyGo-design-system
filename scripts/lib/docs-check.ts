@@ -221,7 +221,7 @@ export function checkViews(targets: Component[], tokens: Token[]): string[] {
     const row = stateRows[c.name];
     // Fieldset alanları toplar, kendisi yazılmaz.
     if (!row && (/\bds-press\b/.test(own) || /\b(?:FieldBox|useField)\b.*internal\/field\.tsx/.test(own) && c.name !== 'Fieldset')) problems.push(`${c.name}: basılıyor ya da yazılıyor ama hâl sırası yok. apps/docs/src/doc/states.ts`);
-    for (const [, name] of (row?.target ?? '').matchAll(/\.(ds-[\w-]+)/g)) if (!source.includes(name!)) problems.push(`${c.name}: hâl sırası olmayan bir parçayı arıyor: .${name}. apps/docs/src/doc/states.ts`);
+    for (const [, name] of `${row?.target ?? ''} ${row?.narrow ?? ''}`.matchAll(/\.(ds-[\w-]+)/g)) if (!source.includes(name!)) problems.push(`${c.name}: hâl sırası olmayan bir parçayı arıyor: .${name}. apps/docs/src/doc/states.ts`);
   }
   return problems;
 }

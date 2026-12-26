@@ -85,6 +85,8 @@ export const equalPart: ViewStyle = { flexGrow: 1, flexShrink: 1, width: '0%' };
  */
 const rowItem: ViewStyle = { flexShrink: 99999, minWidth: 0 };
 const lastItem: ViewStyle = { flexShrink: 1, minWidth: 0 };
+/** Yanındaki yazıdan da önce daralan parça: kod bölünmesin diye cümle alt satıra iner. */
+export const firstItem: ViewStyle = { flexShrink: 99999 ** 2 };
 // Yoga hizalı dizideki satırı ancak bu sınır varsa daraltır; olmasa uzun yazı kaptan taşar.
 const alignedItem: ViewStyle = { maxWidth: '100%' };
 const cellItem: ViewStyle = { flex: 1, minWidth: 0 };

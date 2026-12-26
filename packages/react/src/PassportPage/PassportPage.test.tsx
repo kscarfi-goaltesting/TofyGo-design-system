@@ -1,4 +1,5 @@
 import { stampSpot } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Surface } from '../Surface/Surface.tsx';
@@ -108,5 +109,11 @@ describe('PassportPage', () => {
     const left = (name: string) => getByRole('heading', { name, exact: true }).element().getBoundingClientRect().left;
     expect(left('My passport')).toBe(left('Passport'));
     await expectNoAxeProblems(container);
+  });
+
+  it('basılan damga da sayfanın verdiği çizgi kalınlığını alır', async () => {
+    const { container } = await render(<PassportPage title="My passport" stamps={stamps} onPressStamp={() => {}} />);
+    const lines = [...container.querySelectorAll('.ds-passport-page__stamp')].map((stamp) => getComputedStyle(stamp).getPropertyValue('--ds-stamp-line-md'));
+    expect(lines).toEqual(stamps.map(() => `${getTokens().stamp.line.lg}px`));
   });
 });

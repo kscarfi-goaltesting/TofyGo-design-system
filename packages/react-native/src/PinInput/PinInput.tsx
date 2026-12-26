@@ -74,6 +74,8 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
             setRange({ start: end, end });
             pin.write(text);
           }}
+          // Kod son karakterle birlikte `onComplete` ile gider. Tarayıcıda çalışan uygulamada Enter formu sayfayla birlikte yenilerdi.
+          onSubmitEditing={() => {}}
           selection={range.start === range.end ? { start: end, end } : range}
           onSelectionChange={({ nativeEvent }) => setRange(nativeEvent.selection)}
           caretHidden

@@ -3,6 +3,7 @@ import { composeStory } from '@storybook/react-vite';
 import { AppProvider } from '@ds/react';
 import { kebab } from '../kebab.ts';
 import { useDocGlobals, type DocGlobals } from './scope.tsx';
+import { isFluid } from './wide.ts';
 import './still.ts';
 
 type Args = Record<string, unknown>;
@@ -87,7 +88,7 @@ export function Live({ theme, audience, bleed, center, bare, children }: LivePro
   const box = useRef<HTMLDivElement>(null);
   // Eni kabından gelen bileşenin kendi genişliği yoktur. Ortalanan bir dizinin içindeyse sıfıra büzülür.
   useLayoutEffect(() => {
-    if (center) box.current!.toggleAttribute('data-fluid', [...box.current!.querySelectorAll('*')].some((element) => getComputedStyle(element).containerType !== 'normal'));
+    if (center) box.current!.toggleAttribute('data-fluid', isFluid(box.current!));
   }, [center]);
   return (
     <AppProvider theme={theme ?? globals.theme} audience={audience ?? globals.audience} contrast={globals.contrast} motion={globals.motion} locale={globals.locale}>

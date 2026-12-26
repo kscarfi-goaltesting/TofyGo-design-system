@@ -13,8 +13,10 @@ export function Skeleton({ kind = 'text', shape, count: rows = kind === 'text' ?
   // Bölge boş doğar, yazısı sonra gelir: ekran okuyucu yalnızca değişen yazıyı söyler. İçerik bir saniyede gelirse hiç konuşmaz.
   const waiting = useLoadingDelay(true) === 'waiting';
   const root = useMergedRef(ref, dissolving);
+  // Yazının, resmin ve satırın yeri kabın enindedir. Profil resminin ve butonun kendi eni vardır, yan yana dizide kalan yeri almaz.
+  const wide = kind !== 'avatar' && kind !== 'button';
   return (
-    <div ref={root} id={id} className={cx('ds-skeleton', 'ds-wide', kind === 'button' && pill, className)} data-kind={kind} data-long={!waiting || undefined} data-testid={testID} {...(label ? { role: 'status' } : { 'aria-hidden': true })}>
+    <div ref={root} id={id} className={cx('ds-skeleton', wide && 'ds-wide', kind === 'button' && pill, className)} data-kind={kind} data-long={!waiting || undefined} data-testid={testID} {...(label ? { role: 'status' } : { 'aria-hidden': true })}>
       {Array.from({ length: kind === 'text' || kind === 'row' ? count : 1 }, (_, index) =>
         kind === 'text' || kind === 'heading' ? (
           <span key={index} className="ds-skeleton__line" data-last={(count > 1 && index === count - 1) || undefined} />

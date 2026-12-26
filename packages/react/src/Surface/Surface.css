@@ -72,6 +72,11 @@
   --ds-image-fill: var(--_emblem);
 }
 
+/* Koyu temada bu zeminler kartla aynı renktedir: üstlerindeki kart, tablo ve harf taşı bir basamak açılır. Açık temada iki yüzey de beyazdır. */
+.ds-surface:where([data-tone='calm'], [data-tone='record'], [data-tone='notice'], [data-tone='success'], [data-tone='play']) > .ds-surface__content {
+  --ds-surface-default: var(--ds-surface-raised);
+}
+
 /* Sakin zemin açık temada ikincil butonla aynı renktedir: buton burada zeminden ayrılan dolgusunu alır. */
 .ds-surface:where([data-tone='calm']) > .ds-surface__content {
   --ds-fill-secondary-default: var(--ds-fill-secondary-on-calm);
@@ -84,7 +89,7 @@
 }
 
 /* Dolu yüzeyde içerik bütün yüksekliği kullanır: ana buton altta kalabilir. */
-.ds-surface:where([data-fill]) .ds-surface__content {
+.ds-surface:where([data-fill]) > .ds-surface__content {
   display: flex;
   flex-direction: column;
 }

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { use, useState, type Ref } from 'react';
+import { StyleSheet, Text, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, type CalendarPart, type CalendarProps as CoreCalendarProps, type DayString } from '@ds/core';
 import { ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@ds/icons';
@@ -10,7 +10,7 @@ import { IconButton } from '../IconButton/IconButton.tsx';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { announce, useLiveRegion } from '../internal/announce.ts';
-import { TodayMark, useDayLook, type DayLook } from '../internal/calendar-day.tsx';
+import { FirstDayContext, TodayMark, useDayLook, type DayLook } from '../internal/calendar-day.tsx';
 import { useUpTo } from '../internal/container.tsx';
 import { LineBox } from '../internal/line-box.tsx';
 import { animate, fade, transition, type Keyframes } from '../internal/motion.ts';
@@ -158,8 +158,10 @@ function Day({ day, view, weekday, look }: { day: DayString; view: CalendarView;
   const ink = selected ? token.text.selected : inRange && !unavailable ? token.text.default : token.text.disabled;
   const type = selected ? look.strong : look.type;
   const below = { ...look.name, lineHeight: look.name.fontSize };
+  const first = use(FirstDayContext);
   const face = (
     <Face
+      ref={day === view.cursor ? first : undefined}
       look={look}
       padding={look.padding}
       name={[formatDay(day, locale, 'full'), today && common.today].filter(Boolean).join(', ')}
@@ -195,6 +197,7 @@ function Day({ day, view, weekday, look }: { day: DayString; view: CalendarView;
 }
 
 interface FaceProps {
+  ref?: Ref<HostInstance> | undefined;
   look: DayLook;
   /** Yazının üstündeki ve altındaki boşluk. */
   padding?: number;
@@ -213,13 +216,14 @@ interface FaceProps {
 }
 
 /** Yastık kutu: gün, ay ya da yıl. */
-function Face({ look, padding = 0, name, hint, selected, today, named = false, closed, unavailable, onPress, children }: FaceProps) {
+function Face({ ref, look, padding = 0, name, hint, selected, today, named = false, closed, unavailable, onPress, children }: FaceProps) {
   const t = useTokens();
   const { calendar: token } = t;
   const radius = token.radius[look.size];
   const { inset } = token;
   return (
     <PressBox
+      ref={ref}
       aria-label={name}
       accessibilityHint={hint}
       onPress={onPress}

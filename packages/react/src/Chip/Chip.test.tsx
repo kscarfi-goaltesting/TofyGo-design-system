@@ -1,6 +1,8 @@
 import { StarIcon } from '@ds/icons';
+import { getTokens } from '@ds/tokens/native';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
+import { rgbOf } from '../../test/color.ts';
 import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
 import { Card } from '../Card/Card.tsx';
 import { Chip } from './Chip.tsx';
@@ -138,5 +140,19 @@ describe('Chip', () => {
       </div>,
     );
     for (const row of container.querySelectorAll('[data-row]')) expect(touchGap([...row.querySelectorAll('button')])).toBeGreaterThanOrEqual(8);
+  });
+
+  it('basılı ton iki butonlu ve yalnızca silinen çipte de görünür', async () => {
+    const { container } = await render(
+      <>
+        <Chip onChange={() => {}} onRemove={() => {}}>Animals</Chip>
+        <Chip onChange={() => {}} onRemove={() => {}} selected>Food</Chip>
+        <Chip onRemove={() => {}}>Places</Chip>
+        <Chip onPress={() => {}}>Colors</Chip>
+      </>,
+    );
+    const { fill } = getTokens().chip;
+    const tones = [...container.querySelectorAll('.ds-press')].map((part) => getComputedStyle(part, '::before').backgroundColor);
+    expect(tones).toEqual([fill.pressed, fill.pressed, fill.selectedPressed, fill.selectedPressed, fill.plainPressed, fill.pressed].map(rgbOf));
   });
 });

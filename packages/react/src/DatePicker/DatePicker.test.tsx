@@ -2,8 +2,11 @@ import { useState } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { datePickerSizes } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
+import { Card } from '../Card/Card.tsx';
+import { TimePicker } from '../TimePicker/TimePicker.tsx';
 import { DatePicker } from './DatePicker.tsx';
 
 const adult = { audience: 'adult' } as const;
@@ -170,5 +173,35 @@ describe('DatePicker', () => {
     await userEvent.click(getByRole('button', { name: 'Save' }));
     expect(control.validationMessage).toBe('');
     expect(onSubmit).toHaveBeenCalledOnce();
+  });
+
+  it('dar kapta öbür alanlarla aynı yerde biter, genişte tarih kadar yer tutar', async () => {
+    const { container } = await render(
+      [342, 640].map((inlineSize) => (
+        <div key={inlineSize} style={{ inlineSize }}>
+          <Card>
+            <DatePicker label="First day" />
+            <TimePicker label="First hour" />
+          </Card>
+        </div>
+      )),
+    );
+    const { card, datePicker, timePicker } = getTokens();
+    const narrow = 342 - 2 * card.padding.lg;
+    const widths = [...container.querySelectorAll('.ds-field__box')].map((box) => Math.round(box.getBoundingClientRect().width));
+    expect(widths).toEqual([narrow, narrow, datePicker.maxWidth, timePicker.maxWidth]);
+  });
+
+  it('alçak ekranda takvim seçili günü göstererek açılır', async () => {
+    await page.viewport(844, 300);
+    const { getByRole } = await render(<DatePicker label="First day" defaultValue="2026-12-28" />);
+    await userEvent.click(getByRole('button', { name: 'Open the calendar: First day' }));
+    const isSeen = () => {
+      const day = document.activeElement!;
+      const { top, bottom } = day.getBoundingClientRect();
+      const body = document.querySelector('.ds-overlay__body')!.getBoundingClientRect();
+      return day.matches('.ds-calendar__day') && day.textContent === '28' && top >= body.top - 1 && bottom <= body.bottom + 1;
+    };
+    await expect.poll(isSeen).toBe(true);
   });
 });

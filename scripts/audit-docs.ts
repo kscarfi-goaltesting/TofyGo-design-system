@@ -60,6 +60,9 @@ async function broken(href: string, from: string): Promise<string | null> {
   // Kaynak bağlantısı bu depodadır: dosya burada var mı?
   const source = address.match(/\/(?:blob|tree)\/main\/(.*)$/)?.[1];
   if (address.startsWith(repository) && source) return existsSync(join(root, decodeURIComponent(source))) ? null : `depoda "${source}" yok`;
+  // Kitap yalnızca tam site derlemesinde yanındadır: tek başına açılan Storybook'ta sayfanın kaynağına bakılır.
+  const bookPage = new URL(address).pathname.match(/\/((?:bilesenler|temeller|ekranlar|baslangic|katki)(?:\/[\w-]+)?)\/$/)?.[1];
+  if (bookPage && !base.endsWith('/storybook')) return ['.md', '/README.md'].some((end) => existsSync(join(root, 'kitap', bookPage + end))) ? null : `kitapta "${bookPage}" yok`;
   if (address.startsWith(new URL(base).origin)) return (await reachable(href.split('#')[0]!)) ? null : 'dosya açılmıyor';
   return null;
 }
@@ -109,14 +112,15 @@ const runAxe = (page: Page, onlyColor = false) =>
     return violations.map((v) => `axe:${v.id}  ${v.help}: ${v.nodes.slice(0, 2).map((node) => `${node.html.slice(0, 120)}${node.any[0]?.message ? ` (${node.any[0].message.slice(0, 120)})` : ''}`).join(' | ')}`);
   }, onlyColor);
 
-/** Başlık sırası. axe canlı örneğin içindeki başlıkları da saydığından sayfanın kendi başlıklarına burada bakılır. */
+/** Başlık sırası ve tek ana bölge. axe canlı örneğin içindeki başlıkları da saydığından sayfanın kendi başlıklarına burada bakılır. */
 const headings = (page: Page) =>
   page.evaluate(() => {
     const own = [...document.querySelectorAll('.doc :is(h1, h2, h3, h4, h5, h6)')].filter((el) => !el.closest('.doc-live'));
     const level = (el: Element | undefined) => (el ? Number(el.tagName[1]) : 0);
     const jump = own.find((el, index) => level(el) > level(own[index - 1]) + 1);
     if (jump) return `başlık sırası atlıyor: ${jump.outerHTML.slice(0, 120)}`;
-    return own.filter((el) => level(el) === 1).length === 1 ? null : 'sayfada tek h1 yok';
+    if (own.filter((el) => level(el) === 1).length !== 1) return 'sayfada tek h1 yok';
+    return document.querySelectorAll('main, [role=main]').length === 1 ? null : 'sayfada tek ana bölge (`main`) yok';
   });
 
 /** Prop panelinde her satırın bir seçilisi olmalı: örneğin o an neyle çizildiği panelden okunur. */
@@ -244,7 +248,15 @@ const splitWords = (page: Page, examples: boolean) =>
  * Ölçü yalnızca görünen parçaya konur; ölçünün adı çizginin, boyanan payın ve bileşenin üstüne binmez.
  */
 const drawings = (page: Page) =>
-  page.evaluate(() => {
+  page.evaluate(async () => {
+    // Çizim yeni enini arar, bileşen o ene birkaç karede oturur: işaretler on beş kare kıpırdamadan bakılmaz.
+    const marks = () => [document.documentElement.scrollHeight, ...[...document.querySelectorAll('.doc-anatomy__stage, .doc-measure__stage')].flatMap((stage) => [stage.clientWidth, ...[...stage.querySelectorAll('.doc-live > *, .doc-anatomy__number, .doc-measure__live, .doc-measure__body')].map((el) => el.getAttribute('style'))])].join();
+    for (let [last, still, frames] = [marks(), 0, 0]; still < 15 && frames < 240; frames++) {
+      await new Promise((done) => requestAnimationFrame(done));
+      const now = marks();
+      still = now === last ? still + 1 : 0;
+      last = now;
+    }
     interface Line { el: Element; text: string; box: DOMRect }
     const found: string[] = [];
     const nameOf = (el: Element) => `.${(el.getAttribute('class') ?? el.tagName.toLowerCase()).split(' ')[0]!}`;
@@ -385,7 +397,7 @@ const drawings = (page: Page) =>
         }
       const [view, box] = [scroller.getBoundingClientRect(), stage.getBoundingClientRect()];
       const hint = scroller.scrollWidth > scroller.clientWidth + 1 && !!anatomy.querySelector('.doc-anatomy__hint');
-      const far = numbers.filter((number) => { const at = number.getBoundingClientRect(); return at.top < box.top - 1 || at.bottom > box.bottom + 1 || at.left < box.left - 1 || at.right > box.right + 1 || (!hint && (at.left < view.left - 1 || at.right > view.right + 1)); });
+      const far = numbers.filter((number) => { const at = number.getBoundingClientRect(); return !seen(number) || at.top < box.top - 1 || at.bottom > box.bottom + 1 || at.left < box.left - 1 || at.right > box.right + 1 || (!hint && (at.left < view.left - 1 || at.right > view.right + 1)); });
       if (far.length) say('Parçaları', `görünmeyen numara: ${far.map(({ textContent }) => textContent).join(', ')}`);
       const frames = [...stage.querySelectorAll('.doc-anatomy__part[data-group]')].map((el) => el.getBoundingClientRect());
       const drawn = [...lines, ...partsOf(live).map((el) => ({ el, box: el.getBoundingClientRect() }))].map(({ el, box: own }) => ({ el, ...shownIn(live, el, own) })).filter((own) => !own.hidden && own.right - own.left > 1 && own.bottom - own.top > 1);
@@ -436,6 +448,15 @@ const drawings = (page: Page) =>
     }
     return [...new Set(found)];
   });
+/** Çizim yeni enini birkaç denemede bulur: sorun görülürse yeniden bakılır. */
+async function settledDrawings(page: Page): Promise<string[]> {
+  let found = await drawings(page);
+  for (let looked = 0; looked < 12 && found.length; looked++) {
+    await page.waitForTimeout(500);
+    found = await drawings(page);
+  }
+  return found;
+}
 
 const fits = async (page: Page, examples: boolean) => [await overflow(page), await cutCode(page), await splitWords(page, examples)];
 
@@ -527,13 +548,13 @@ await Promise.all(
           await page.waitForTimeout(120);
           // Canlı örnekler ve çizimler kabını ölçüp yerleşir: sorun görülürse yeniden bakılır.
           const examples = size >= 390 && scale === 100;
-          for (let looked = 0; looked < 6 && (await fits(page, examples)).some(Boolean); looked++) await page.waitForTimeout(500);
-          for (const found of await fits(page, examples)) add(`${size}${scale === 200 ? ', yazı %200' : ''}`, found);
-          if (scale === 100 && own.includes('parcalar')) {
-            // Çizim yeni enini birkaç denemede bulur.
-            for (let looked = 0; looked < 12 && (await drawings(page)).length; looked++) await page.waitForTimeout(500);
-            for (const found of await drawings(page)) add(String(size), found);
+          let unfit = await fits(page, examples);
+          for (let looked = 0; looked < 6 && unfit.some(Boolean); looked++) {
+            await page.waitForTimeout(500);
+            unfit = await fits(page, examples);
           }
+          for (const found of unfit) add(`${size}${scale === 200 ? ', yazı %200' : ''}`, found);
+          if (scale === 100 && own.includes('parcalar')) for (const found of await settledDrawings(page)) add(String(size), found);
           if (scale === 100 && (size === 390 || size === 1280)) add(String(size), await underBar(page));
         }
         await page.evaluate(() => {
@@ -541,6 +562,8 @@ await Promise.all(
           (window as unknown as { __STORYBOOK_ADDONS_CHANNEL__: { emit(event: string, payload: unknown): void } }).__STORYBOOK_ADDONS_CHANNEL__.emit('updateGlobals', { globals: { theme: 'dark' } });
         });
         await page.waitForTimeout(700);
+        // Tema değişince örnek yeniden kurulur, çizim baştan aranır.
+        if (own.includes('parcalar')) for (const found of await settledDrawings(page)) add('koyu', found);
         for (const found of await runAxe(page, true)) add('koyu', found);
         if (own.includes('kod') && height) {
           await page.setViewportSize({ width: 1280, height: 900 });

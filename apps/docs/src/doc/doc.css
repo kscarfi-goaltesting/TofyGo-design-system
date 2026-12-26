@@ -3,6 +3,8 @@
  * Belgeye özgü üç ölçü burada adlanır: büyük başlık, okuma genişliği ve içindekiler sütunu.
  */
 .doc {
+  /* Belgenin içe çökük zemini. Koyuda `surface.sunken` sayfayla aynı renktir, orada bir ton açığı kullanılır. */
+  --doc-well: var(--ds-surface-sunken);
   /* token-dışı: yalnızca belgenin kapağında geçen başlık, uygulamada kullanılmaz */
   /* belge sitesinin kendi ızgarası, tek yerden yönetilir. Bileşenler bunları okumaz. */
   --doc-w-2xs: 5rem; /* token-dışı: belge ızgarası */
@@ -22,6 +24,10 @@
   font: var(--ds-type-body);
   text-wrap: pretty;
   overflow-wrap: break-word;
+}
+
+[data-theme='dark'] .doc {
+  --doc-well: var(--ds-surface-raised);
 }
 
 /* Canlı örneğin içine dokunmaz: bileşen kendi kutusunu kendisi kurar, eksiği burada saklanmasın. */
@@ -629,7 +635,7 @@
 .doc-resize__handle {
   grid-template-columns: 100%;
   place-items: center;
-  background-color: var(--ds-surface-sunken);
+  background-color: var(--doc-well);
   cursor: ew-resize;
   touch-action: none;
 }
@@ -672,7 +678,7 @@
 
 .doc-phone {
   padding: var(--ds-space-md);
-  background-color: var(--ds-surface-sunken);
+  background-color: var(--doc-well);
 }
 
 .doc-anatomy__stage .doc-phone {
@@ -756,7 +762,7 @@
   min-inline-size: 0;
   padding: var(--ds-space-xs) var(--ds-space-sm);
   border-radius: var(--ds-radius-inner);
-  background-color: var(--ds-surface-sunken);
+  background-color: var(--doc-well);
 }
 
 .doc :where(pre, code, kbd) {
@@ -977,7 +983,7 @@
 .doc-code {
   padding: 0.1em 0.4em; /* token-dışı: yazıyla büyür */
   border-radius: calc(var(--ds-radius-control-xs) / 2);
-  background-color: var(--ds-surface-sunken);
+  background-color: var(--ds-fill-neutral-default);
   overflow-wrap: anywhere;
 }
 
@@ -1715,7 +1721,7 @@
   position: relative;
   block-size: var(--ds-space-sm);
   border-radius: var(--ds-radius-full);
-  background-color: var(--ds-surface-sunken);
+  background-color: var(--doc-well);
 }
 
 .doc-timeline__bar {
@@ -1727,7 +1733,7 @@
 
 .doc-curve {
   border-radius: var(--ds-radius-control-xs);
-  background-color: var(--ds-surface-sunken);
+  background-color: var(--doc-well);
   fill: none;
 }
 
@@ -1918,7 +1924,7 @@
   display: grid;
   gap: var(--ds-space-md);
   padding: var(--ds-space-md) var(--ds-space-sm);
-  background-color: var(--ds-surface-sunken);
+  background-color: var(--doc-well);
 }
 
 @container doc (min-width: token(breakpoint.md)) {

@@ -166,4 +166,22 @@ describe('Surface', () => {
     expect(flat(getByTestId('again')).backgroundColor).toBe(getTokens().tone.record.surface);
     expect(flat(getByTestId('again')).borderRadius).toBe(getTokens().surface.radius);
   });
+
+  it('koyu temada kart hiçbir zeminde kaybolmaz: rengi zeminden de izden de ayrıdır', async () => {
+    const { tone } = getTokens({ theme: 'dark' });
+    const { getByTestId } = await render(
+      <>
+        {surfaceTones.map((name) => (
+          <Surface key={name} tone={name} fill>
+            <Card testID={`card on ${name}`}>
+              <Text>Your week</Text>
+            </Card>
+          </Surface>
+        ))}
+      </>,
+      { theme: 'dark' },
+    );
+    const lost = surfaceTones.filter((name) => [tone[name].surface, tone[name].emblem].includes(flat(getByTestId(`card on ${name}`)).backgroundColor));
+    expect(lost).toEqual([]);
+  });
 });

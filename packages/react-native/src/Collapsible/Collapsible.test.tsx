@@ -1,6 +1,7 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { TextField } from '../TextField/TextField.tsx';
 import { Collapsible } from './Collapsible.tsx';
 
 const user = userEvent.setup();
@@ -36,5 +37,20 @@ describe('Collapsible', () => {
     expect(size()).toBe(whole);
     await fireEvent(getByText('Öğretmenlerinizin'), 'textLayout', lines(['Öğretmenlerin', 124], ['izin', 34]));
     expect(size()).toBeLessThan(whole);
+  });
+
+  it('kapanıp açılınca içine yazılan yerindedir', async () => {
+    const { getByRole, getByLabelText, queryByLabelText } = await render(
+      <Collapsible label="More">
+        <TextField label="Note" />
+      </Collapsible>,
+    );
+    const press = () => user.press(getByRole('button', { name: 'More' }));
+    await press();
+    await fireEvent.changeText(getByLabelText('Note'), 'Bring a pencil');
+    await press();
+    expect(queryByLabelText('Note')).toBeNull();
+    await press();
+    expect(getByLabelText('Note')).toHaveProp('value', 'Bring a pencil');
   });
 });

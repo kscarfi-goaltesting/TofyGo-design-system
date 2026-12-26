@@ -72,6 +72,10 @@
   --_radius: var(--ds-radius-inner);
 }
 
+.ds-skeleton:where([data-kind='avatar'], [data-kind='button']) {
+  flex: none;
+}
+
 .ds-skeleton:where([data-kind='avatar']) {
   --_height: var(--ds-avatar-size-md);
   --_radius: var(--ds-avatar-radius-md);

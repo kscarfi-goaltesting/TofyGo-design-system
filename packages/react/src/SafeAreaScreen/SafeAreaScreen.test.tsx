@@ -149,4 +149,17 @@ describe('SafeAreaScreen', () => {
       await screen.unmount();
     }
   });
+
+  it('içerik sayfanın ana bölgesidir, menü dışındadır; sayfanın kendi ana bölgesi varsa ikincisi açılmaz', async () => {
+    const screen = (
+      <SafeAreaScreen footer={menu}>
+        <Heading level={1}>My passport</Heading>
+      </SafeAreaScreen>
+    );
+    const { container, getByRole, update } = await render(screen);
+    expect(getByRole('main').element().contains(getByRole('heading').element())).toBe(true);
+    expect(getByRole('main').element().contains(getByRole('navigation').element())).toBe(false);
+    await update(<main>{screen}</main>);
+    expect(container.querySelectorAll('main, [role="main"]')).toHaveLength(1);
+  });
 });

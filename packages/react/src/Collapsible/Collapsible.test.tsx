@@ -64,4 +64,15 @@ describe('Collapsible', () => {
     expect(range.getClientRects()).toHaveLength(1);
     expect(Number.parseFloat(getComputedStyle(words.parentElement!).fontSize)).toBeGreaterThanOrEqual(15);
   });
+
+  it('içteki kapalı bölümde aranan söz bulununca açık duran dıştaki bölüm kapanmaz', async () => {
+    const { getByRole, getByText } = await render(
+      <Collapsible label="Outside" defaultOpen>
+        <Collapsible label="Inside">A long way home</Collapsible>
+      </Collapsible>,
+    );
+    getByText('A long way home').element().closest('[hidden]')!.dispatchEvent(new Event('beforematch', { bubbles: true }));
+    await expect.element(getByRole('button', { name: 'Inside' })).toHaveAttribute('aria-expanded', 'true');
+    await expect.element(getByRole('button', { name: 'Outside' })).toHaveAttribute('aria-expanded', 'true');
+  });
 });

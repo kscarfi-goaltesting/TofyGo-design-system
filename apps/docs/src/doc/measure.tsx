@@ -238,7 +238,7 @@ function Drawn({ name, id, doc, story, audience, part, shapes }: DrawingProps) {
     return Math.max(side === 'top' ? -y : y + height - (drawing?.height ?? 0), ...edges) + 24;
   };
   const item = (measure: Measure, index: number, children: ReactNode, style?: CSSProperties, flag?: string) => (
-    <li key={`${measure.kind} ${measure.token.id}`} className={narrow ? 'doc-measure__item' : 'doc-measure__tag'} data-flag={flag} data-quiet={(active !== null && active !== index) || undefined} style={style} onPointerEnter={() => setActive(index)} onPointerLeave={() => setActive(null)} onFocus={() => setActive(index)} onBlur={() => setActive(null)}>
+    <li key={index} className={narrow ? 'doc-measure__item' : 'doc-measure__tag'} data-flag={flag} data-quiet={(active !== null && active !== index) || undefined} style={style} onPointerEnter={() => setActive(index)} onPointerLeave={() => setActive(null)} onFocus={() => setActive(index)} onBlur={() => setActive(null)}>
       {children}
       <span className="doc-measure__kind">{kindNames[measure.kind]}</span>
       <span className="doc-measure__value">
@@ -271,7 +271,7 @@ function Drawn({ name, id, doc, story, audience, part, shapes }: DrawingProps) {
                 const clip = `${drawingId}-${index}`;
                 const { within } = measure;
                 return (
-                  <g key={`${measure.kind} ${measure.token.id}`} data-quiet={(active !== null && active !== index) || undefined}>
+                  <g key={index} data-quiet={(active !== null && active !== index) || undefined}>
                     {mark.strips && within && (
                       <clipPath id={clip}>
                         <rect x={within.x} y={within.y} width={within.width} height={within.height} rx={within.radius} />

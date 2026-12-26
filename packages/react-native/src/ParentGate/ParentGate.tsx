@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { StyleSheet, Text as NativeText, View } from 'react-native';
+import { use, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { StyleSheet, Text as NativeText, View, type HostInstance } from 'react-native';
 import { gateAnswerLength, ParentGateTexts, useMessages, useParentGate, type GateQuestion, type ParentGateProps as CoreParentGateProps } from '@ds/core';
 import { NotYetIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
@@ -8,6 +8,7 @@ import { useTokens } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { ModalLayer } from '../internal/overlay.tsx';
+import { RevealContext } from '../internal/screen.ts';
 
 export interface ParentGateProps extends CoreParentGateProps, NativeProps {}
 
@@ -39,9 +40,16 @@ function Question({ createQuestion, onPass }: { createQuestion: (() => GateQuest
   const missed = gate.phase === 'not-yet';
   useAnnounce(missed ? `${messages['not-yet']} ${question}` : undefined, useRef(true));
   const token = t.parentGate;
+  const reveal = use(RevealContext);
+  const asked = useRef<HostInstance>(null);
+  // Yanlış cevap yeni soru getirir. Alçak ekranda kişi tuşlara inmiştir, soru yukarıda kalmıştır: pencere ona döner.
+  const lookBack = useEffectEvent(() => reveal?.(asked.current, 'start', t.space.md));
+  useEffect(() => {
+    if (missed) lookBack();
+  }, [missed, question]);
   return (
     <View style={{ gap: token.gap }}>
-      <View style={{ gap: token.noteGap }}>
+      <View ref={asked} collapsable={false} style={{ gap: token.noteGap }}>
         <NativeText style={[token.question, styles.question, { color: t.text.default }]}>{question}</NativeText>
         {/* Satırının yeri baştan ayrılır: cümle gelince tuşlar yerinden oynamaz. */}
         <View style={[styles.note, { gap: token.noteGap, minHeight: t.size.icon.sm }]}>

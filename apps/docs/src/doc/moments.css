@@ -45,7 +45,7 @@
   block-size: var(--ds-space-xs);
   margin-block-start: calc(var(--ds-space-xs) / 2);
   border-radius: var(--ds-radius-full);
-  background-color: var(--ds-surface-sunken);
+  background-color: var(--doc-well);
 }
 
 .doc-moments__line > * {

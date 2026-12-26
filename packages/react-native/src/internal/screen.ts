@@ -1,5 +1,6 @@
 import { createContext, use, type RefObject } from 'react';
 import type { HostInstance, ViewStyle } from 'react-native';
+import type { CSSAnimationProperties } from 'react-native-reanimated';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { useTokens } from '../AppProvider/context.ts';
 import type { Reveal } from './reveal.ts';
@@ -33,6 +34,9 @@ export interface BarPlace {
 }
 
 export const BarContext = createContext<BarPlace | null>(null);
+
+/** Sayfa kayarken yerinde duran parçanın karşı hareketi. Menü sayfanın değil uygulamanındır: iki ekranda da varsa sayfa kayar, çubuk durur. */
+export const SteadyContext = createContext<CSSAnimationProperties | undefined>(undefined);
 
 /** Kayan ekran, sonradan gelen bir parçayı görünür yere kaydırır. Kaymayan ekranda yoktur. */
 export const RevealContext = createContext<Reveal | null>(null);

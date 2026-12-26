@@ -1,6 +1,6 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import type { ComponentProps } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Dimensions, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { FormContext, useForm } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
@@ -27,14 +27,16 @@ const user = userEvent.setup();
 const side = getTokens({ theme: 'light' }).safeAreaScreen.padding.wide;
 
 describe('KeyboardAwareForm', () => {
-  it('odaktaki alanın altında ana butonun boyu kadar yer kalır', async () => {
+  it('odaktaki alanın altında ana butonun boyu ve bir satır ileti kadar yer kalır', async () => {
     const { getByTestId } = await render(
       <KeyboardAwareForm footer={<Button>Save</Button>}>
         <TextField label="Name" />
       </KeyboardAwareForm>,
     );
     await fireEvent(getByTestId('sticky'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 88 } } });
-    expect(getByTestId('scroll').props.bottomOffset).toBe(88 + 24);
+    const { field, keyboardAwareForm, type } = getTokens();
+    const note = field.gap + type.helper.lineHeight * Dimensions.get('window').fontScale;
+    expect(getByTestId('scroll').props.bottomOffset).toBe(88 + keyboardAwareForm.clearance + note);
   });
 
   it('klavye açıkken butona ilk dokunuş sayılır', async () => {

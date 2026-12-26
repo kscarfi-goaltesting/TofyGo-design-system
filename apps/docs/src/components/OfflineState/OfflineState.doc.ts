@@ -2,9 +2,10 @@ import type { ComponentDoc } from '../../doc.ts';
 
 export default {
   summary: 'Bağlantı olmadığını kimseyi suçlamadan söyler ve yeniden denetir.',
-  when: ['Ekranın içeriği internetten gelecekken bağlantı yoksa.', 'Kartın içeriği gelmediyse ama ekranın kalanı çalışıyorsa.'],
+  when: ['Ekranın içeriği internetten gelecekken bağlantı yoksa.', 'Kartın içeriği gelmediyse ama ekranın kalanı çalışıyorsa.', 'Çocuğun ekranında içerik başka bir nedenle gelmediyse, kendi başlığıyla.'],
   whenNot: [
     { text: 'Ekran çalışıyor, yalnızca bağlantı zayıfsa', use: 'Banner' },
+    { text: 'Yetişkin ekranında kayıtlar bağlantı varken gelmediyse', use: 'Alert' },
     { text: 'İçerik henüz hiç yoksa', use: 'EmptyState' },
     { text: 'Cevap hâlâ bekleniyorsa', use: 'LoadingState' },
   ],
@@ -22,7 +23,8 @@ export default {
     { id: 'one-button', do: 'Denerken aynı buton bekliyor.', dont: 'Denerken buton kapanıyor, yanına dönen bir gösterge geliyor.', why: 'Bastığı yer cevap verirse çocuk ikinci kez basmaz. Odak da kaybolmaz.' },
   ],
   behavior: [
-    { topic: 'Boylar', text: '`md` kartın içindir. `full` bulunduğu alanı kaplar; buton dar kapta altta durur.' },
+    { topic: 'Boylar', text: '`md` kartın içindir. `full` ekranın yerine geçer ve kendi zeminini getirir, `SafeAreaScreen` içine konmaz. Buton dar kapta altta durur.' },
+    { topic: 'Başka bir neden', text: 'Bağlantı varken içerik gelmediyse hazır başlık yanlış olur. `title` ne olduğunu söyler: "This game did not open."' },
     { topic: 'Denerken', text: '`retrying` verilince buton bekler, ikinci dokunuş sayılmaz. Ekranda başka hiçbir şey yerinden oynamaz.' },
     { topic: 'Bağlantı gelince', text: 'Ekranı uygulama değiştirir. Çocuğun butona basmasını beklemeden içerik açılmalı.' },
     { topic: 'Kitle', text: 'Çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur.' },

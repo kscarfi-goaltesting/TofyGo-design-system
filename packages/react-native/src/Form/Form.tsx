@@ -14,7 +14,7 @@ import { SummaryTitleContext } from '../internal/summary-title.ts';
 
 export interface FormProps extends CoreFormProps, NativeProps {}
 
-export function Form({ label, children, actions, validate, onSubmit, errors, phase: given, savedMessage, failedMessage, testID, style, ref }: FormProps) {
+export function Form({ label, children, actions, validate, onSubmit, errors, phase: given, savingMessage, savedMessage, failedMessage, testID, style, ref }: FormProps) {
   useAdultOnly('Form');
   const t = useTokens();
   const messages = useMessages(FormTexts);
@@ -36,7 +36,7 @@ export function Form({ label, children, actions, validate, onSubmit, errors, pha
     if (missed > 0) goToFirst();
   }, [missed]);
 
-  const said = { idle: undefined, saving: messages.saving, saved: savedMessage ?? messages.saved, failed: failedMessage ?? messages.failed }[phase];
+  const said = { idle: undefined, saving: savingMessage ?? messages.saving, saved: savedMessage ?? messages.saved, failed: failedMessage ?? messages.failed }[phase];
   const turn = useFresh(said);
   const shown = useRef(false);
   useAnnounce(said, shown);

@@ -1,8 +1,12 @@
-import { useState } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { hasCharacter } from '@ds/brand';
+import { resetWarnings } from '@ds/core';
+import { HomeIcon } from '@ds/icons';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
+import { NavigationBar } from '../NavigationBar/NavigationBar.tsx';
 import { ScreenTransition, type ScreenTransitionProps } from './ScreenTransition.tsx';
 
 const screen = (key: string, extra: Partial<ScreenTransitionProps> = {}) => (
@@ -125,5 +129,106 @@ describe('ScreenTransition', () => {
     await update(at('three', 700));
     expect(container.querySelector('.ds-character-stage')).toBeNull();
     expect(box(container).getAttribute('data-playing')).toBe('page');
+  });
+
+  it('giden ekran görüldüğü yerden ve kendi boyunda gider: başına sıçramaz, altındaki buton aşağı kaymaz', async () => {
+    const page = (key: string, tall: number) => (
+      <div data-testid="scroller" style={{ blockSize: 300, inlineSize: 360, overflow: 'auto', '--ds-screen-height': '300px' } as CSSProperties}>
+        <ScreenTransition screenKey={key}>
+          <div style={{ flex: '1 0 auto', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minBlockSize: tall }}>
+            <h1>Screen {key}</h1>
+            <button type="button">Go {key}</button>
+          </div>
+        </ScreenTransition>
+      </div>
+    );
+    const places = (container: Element) => ['h1', 'button'].map((name) => Math.round(container.querySelector(`[data-leaving] ${name}`)!.getBoundingClientRect().top));
+    const { container, getByTestId, getByRole, update } = await render(page('one', 700));
+    getByTestId('scroller').element().scrollTop = 400;
+    const seen = [getByRole('heading').element(), getByRole('button').element()].map((part) => Math.round(part.getBoundingClientRect().top));
+    // Kısa ekrana geçince kaydıracak yer kalmaz, uzun ekrana geçince kutu uzar. İkisinde de eski ekran yerinde kalır.
+    await update(page('two', 300));
+    expect(getByTestId('scroller').element().scrollTop).toBe(0);
+    expect(places(container)).toEqual(seen);
+    await expect.poll(() => container.querySelector('[data-leaving]')).toBeNull();
+    const short = Math.round(getByRole('button').element().getBoundingClientRect().top);
+    await update(page('three', 900));
+    expect(places(container)[1]).toBe(short);
+  });
+
+  it('sayfa kayarken alttaki menü yerinde durur', async () => {
+    const items = ['Today', 'Passport', 'Journey'].map((label) => ({ id: label, label, icon: HomeIcon }));
+    const at = (key: string, direction: 'forward' | 'back') => (
+      <div style={{ inlineSize: 700 }}>
+        <ScreenTransition screenKey={key} direction={direction}>
+          <h1>Screen {key}</h1>
+          <NavigationBar items={items} value="Today" onChange={() => {}} />
+        </ScreenTransition>
+      </div>
+    );
+    const { container, update } = await render(at('one', 'forward'));
+    const left = Math.round(container.querySelector('nav')!.getBoundingClientRect().left);
+    for (const [key, direction] of [['two', 'forward'], ['three', 'back']] as const) {
+      await update(at(key, direction));
+      // Kelimeler ölçülürken yazının kendi hareketi yarıda kalabilir: yalnızca kayanlar tutulur.
+      const motions = box(container)
+        .getAnimations({ subtree: true })
+        .filter((motion) => motion instanceof CSSAnimation && motion.animationName.startsWith('ds-screen-transition'));
+      await Promise.all(motions.map((motion) => motion.ready));
+      motions.forEach((motion) => {
+        motion.pause();
+        motion.currentTime = 60;
+      });
+      const [leaving, coming] = ['[data-leaving]', '.ds-screen-transition__screen:not([data-leaving])'].map((name) => container.querySelector(name)!);
+      expect(Math.abs(coming!.getBoundingClientRect().left - left)).toBeGreaterThan(40);
+      for (const screenBox of [leaving!, coming!]) expect(Math.abs(screenBox.querySelector('nav')!.getBoundingClientRect().left - left)).toBeLessThan(1);
+      motions.forEach((motion) => motion.finish());
+      await expect.poll(() => container.querySelector('[data-leaving]')).toBeNull();
+    }
+  });
+
+  describe.skipIf(!hasCharacter)('yeni şehre yürürken', () => {
+    const city = (key: string, inside?: ReactNode) => (
+      <div style={{ inlineSize: 360 }}>
+        <ScreenTransition screenKey={key} kind="city">
+          <h1>{key}</h1>
+          {inside}
+          <div style={{ blockSize: 2000 }} />
+        </ScreenTransition>
+      </div>
+    );
+    const find = (container: Element, name: string) => container.querySelector(`.ds-screen-transition__${name}`)!;
+
+    it('karakter uzun sayfanın değil ekranın ortasındadır', async () => {
+      const { container, update } = await render(city('one'));
+      await update(city('two'));
+      expect(find(container, 'walk').getBoundingClientRect().height).toBeGreaterThan(2000);
+      const { top, bottom } = find(container, 'scene').getBoundingClientRect();
+      expect([Math.round(top), Math.round(bottom)]).toEqual([0, window.innerHeight]);
+    });
+
+    it('geçince zemin yeni ekranın üstünden açılır, dokunuşu yeni ekran alır', async () => {
+      const { container, update } = await render(city('one'));
+      await update(city('two'));
+      expect(getComputedStyle(find(container, 'screen:not([data-leaving])')).opacity).toBe('0');
+      window.dispatchEvent(new PointerEvent('pointerdown'));
+      await expect.poll(() => container.querySelector('[data-leaving]')).toBeNull();
+      expect(getComputedStyle(find(container, 'screen')).opacity).toBe('1');
+      expect(getComputedStyle(find(container, 'walk')).pointerEvents).toBe('none');
+      await expect.poll(() => find(container, 'walk')).toBeNull();
+    });
+
+    it('iki ekrandaki karakterler bekler, yeni ekrandaki o geçince başlar', async () => {
+      resetWarnings();
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const { container, update } = await render(city('one', <CharacterStage key="a" motion="think" />));
+      await update(city('two', <CharacterStage key="b" motion="listen" testID="next" />));
+      await expect.poll(() => find(container, 'scene').querySelector('[data-playing]'), { timeout: 5000 }).not.toBeNull();
+      expect(container.querySelectorAll('.ds-character-stage[data-playing]')).toHaveLength(1);
+      window.dispatchEvent(new PointerEvent('pointerdown'));
+      await expect.poll(() => container.querySelector('[data-testid="next"]')!.hasAttribute('data-playing'), { timeout: 5000 }).toBe(true);
+      expect(warn).not.toHaveBeenCalled();
+      warn.mockRestore();
+    });
   });
 });

@@ -4,6 +4,7 @@ import { minutesOf, parseTypedTime, timeOptions, TimePickerTexts, timeString, us
 import { ClockIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { useTokens } from '../AppProvider/context.ts';
+import { useAtLeast } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldAction } from '../internal/field-action.tsx';
@@ -45,10 +46,12 @@ export function TimePicker({ value, defaultValue, onChange, min, max, step = 30,
     setOpen(false);
   };
   const { fontFamily, fontSize } = t.field.type[size];
+  // Dar kapta öbür alanlarla aynı yerde biter. Genişte içindeki kadar yer tutar.
+  const roomy = useAtLeast('sm');
   return (
     <>
       <FieldShell {...field} hug style={style}>
-        <View ref={box} style={{ width: t.timePicker.maxWidth, maxWidth: '100%' }}>
+        <View ref={box} style={{ width: t.timePicker.maxWidth, minWidth: roomy ? 0 : '100%', maxWidth: '100%' }}>
           <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
             <TextInput
               {...input.props}

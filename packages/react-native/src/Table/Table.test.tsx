@@ -121,4 +121,16 @@ describe('Table', () => {
     await update(<Table {...base} rows={[]} />);
     expect(getByText('No rows yet.')).toBeTruthy();
   });
+
+  it('dar kapta sıralanan tek sütun varsa liste açılmaz: başlıktaki buton durur, basınca yön döner', async () => {
+    const One = () => {
+      const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
+      return <Table {...base} columns={columns.map((column) => ({ ...column, sortable: column.id === 'name' }))} sort={sort} onSortChange={setSort} />;
+    };
+    const { getByRole, getByTestId, queryByRole } = await render(<One />, adult);
+    await fireEvent(getByTestId('table'), 'layout', layout(350));
+    expect(queryByRole('combobox')).toBeNull();
+    await user.press(getByRole('button', { name: 'Sort by Word list, Word list, ascending order' }));
+    expect(getByRole('button', { name: 'Sort by Word list, Word list, descending order' })).toBeTruthy();
+  });
 });

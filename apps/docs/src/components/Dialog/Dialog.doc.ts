@@ -28,6 +28,7 @@ export default {
     { topic: 'Dar pencere', text: '600 px altında alta yaslanır ve ekranın genişliğini alır.' },
     { topic: 'Dışarı dokunma', text: 'Pencereyi kapatır. Doldurulan bir form kaybolacaksa `closeOnOutsidePress={false}` ver.' },
     { topic: 'Uzun içerik', text: 'İçerik kayar, başlık ve butonlar yerinde kalır.' },
+    { topic: 'Kapanırken', text: 'Son göründüğü hâliyle gider. Seçim aynı anda temizlense de başlık ve içerik gözün önünde değişmez.' },
     { topic: 'Ekran klavyesi', text: 'Pencere klavyenin üstüne çıkar, yazılan alan görünür.' },
     { topic: 'Boş hâl', text: 'Başlık zorunludur, açıklama ve butonlar istenirse gelir. Verilmeyenin yeri kalmaz.' },
     { topic: 'Hata hâli', text: 'İş yarıda kalırsa pencere açık kalır. Nedeni içine konan `Alert` söyler, yazılanlar durur.' },

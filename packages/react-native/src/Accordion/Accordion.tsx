@@ -56,7 +56,7 @@ function Section({ item: { title, content, icon, disabled: off }, size, isOpen, 
           </>
         )}
       </PressBox>
-      <SectionBody isOpen={isOpen} label={title} style={{ paddingBottom: token.contentGap }}>
+      <SectionBody isOpen={isOpen} onOpen={onToggle} label={title} style={{ paddingBottom: token.contentGap }}>
         {content}
       </SectionBody>
     </>

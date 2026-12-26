@@ -1,4 +1,5 @@
 import { memoryTileSizes, trMessages } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -107,5 +108,18 @@ describe('MemoryTile', () => {
     const name = document.getElementById(getByRole('button').element().getAttribute('aria-labelledby')!)!;
     expect(name.textContent).toContain(trMessages.MemoryTile.position(3, 8));
     expect([...name.querySelectorAll('[lang=en]')].map((node) => node.textContent)).toEqual(['key']);
+  });
+
+  it('kapalı ve açık yüzün kenarı çizilir: basılan parça çizgisini dışarıdan almaz', async () => {
+    const { container } = await render(
+      <>
+        {tile({})}
+        {tile({ status: 'matched' })}
+      </>,
+    );
+    const { lineWidth } = getTokens();
+    const faces = [...container.querySelectorAll('.ds-memory-tile__face')];
+    expect(faces.map((face) => parseFloat(getComputedStyle(face).borderTopWidth))).toEqual(faces.map(() => lineWidth.control));
+    expect(faces.length).toBeGreaterThan(1);
   });
 });

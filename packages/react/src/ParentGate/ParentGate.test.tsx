@@ -108,4 +108,22 @@ describe('ParentGate', () => {
     await userEvent.keyboard('84{Enter}');
     expect(onPass).toHaveBeenCalledOnce();
   });
+
+  it('alçak ekranda yanlış cevaptan sonra pencere yeni soruya döner', async () => {
+    await page.viewport(667, 320);
+    try {
+      await openGate();
+      const isSeen = (text: string) => {
+        const { top, bottom } = page.getByText(text).element().getBoundingClientRect();
+        const body = document.querySelector('.ds-overlay__body')!.getBoundingClientRect();
+        return top >= body.top && bottom <= body.bottom;
+      };
+      await userEvent.click(page.getByRole('button', { name: '1', exact: true }));
+      await userEvent.click(page.getByRole('button', { name: 'Check' }));
+      await expect.element(page.getByText('What is 15 × 4?')).toBeInTheDocument();
+      await expect.poll(() => isSeen('What is 15 × 4?')).toBe(true);
+    } finally {
+      await page.viewport(390, 800);
+    }
+  });
 });

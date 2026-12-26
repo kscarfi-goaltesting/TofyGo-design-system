@@ -1,6 +1,8 @@
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
+import { ContainerScope } from '../internal/container.tsx';
 import { DatePicker } from './DatePicker.tsx';
 
 const user = userEvent.setup();
@@ -62,5 +64,22 @@ describe('DatePicker', () => {
     await waitFor(() => expect(queryByText('December 2026', hidden)).toBeNull());
     await update(<DatePicker label="Report day" disabled />);
     expect(getByRole('button', { name: 'Open the calendar: Report day' })).toBeDisabled();
+  });
+
+  it('dar kapta öbür alanlarla aynı yerde biter, genişte tarih kadar yer tutar', async () => {
+    const box = (screen: Awaited<ReturnType<typeof render>>) => styleOf(screen.getByLabelText('First day').parent!.parent!);
+    const narrow = await render(
+      <ContainerScope reached={[]}>
+        <DatePicker label="First day" />
+      </ContainerScope>,
+    );
+    expect(box(narrow)).toMatchObject({ minWidth: '100%', maxWidth: '100%' });
+    await narrow.unmount();
+    const wide = await render(
+      <ContainerScope reached={['sm']}>
+        <DatePicker label="First day" />
+      </ContainerScope>,
+    );
+    expect(box(wide)).toMatchObject({ minWidth: 0, maxWidth: '100%' });
   });
 });

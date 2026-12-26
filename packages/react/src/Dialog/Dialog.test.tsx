@@ -116,4 +116,24 @@ describe('Dialog', () => {
     await userEvent.keyboard('{Enter}');
     expect(remove).not.toHaveBeenCalled();
   });
+
+  it('kapanırken son göründüğü hâliyle gider: aynı anda temizlenen seçim başlığını değiştirmez', async () => {
+    const at = (open: boolean, count: number) => (
+      <Dialog open={open} onOpenChange={() => {}} title={`Give a task to ${count} children`} actions={<Button>{`Send to ${count}`}</Button>}>
+        {count === 2 && <p>Ada and Ece</p>}
+      </Dialog>
+    );
+    const { update } = await render(at(true, 2), { audience: 'adult' });
+    await expect.element(page.getByRole('dialog')).toBeVisible();
+    const leaving = document.querySelector('.ds-overlay')!;
+    await expect.poll(() => leaving.getAnimations({ subtree: true }).length).toBe(0);
+    await update(at(false, 6));
+    expect(leaving.hasAttribute('data-exiting')).toBe(true);
+    expect(leaving.textContent).toContain('Give a task to 2 children');
+    expect(leaving.textContent).toContain('Ada and Ece');
+    expect(leaving.textContent).toContain('Send to 2');
+    await expect.poll(() => document.querySelector('.ds-overlay')).toBeNull();
+    await update(at(true, 6));
+    await expect.element(page.getByRole('dialog', { name: 'Give a task to 6 children' })).toBeVisible();
+  });
 });

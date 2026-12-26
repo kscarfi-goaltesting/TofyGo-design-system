@@ -1,4 +1,5 @@
 import { act, userEvent } from '@testing-library/react-native';
+import { wordNames } from '@ds/art';
 import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { Dimensions, StyleSheet } from 'react-native';
@@ -26,7 +27,8 @@ describe('FlashCard', () => {
     const { flashCard, wordFace } = getTokens();
     const sizes = container.queryAll(() => true).map((node) => StyleSheet.flatten(node.props.style as never) as { minHeight?: number; width?: number } | undefined);
     expect(sizes.map((style) => style?.minHeight)).toContain(667 * flashCard.tallest.card);
-    expect(sizes.map((style) => style?.width)).toContain(667 * flashCard.tallest.picture);
+    // Çizimi olmayan markada yalnızca kart küçülür.
+    if (wordNames.length) expect(sizes.map((style) => style?.width)).toContain(667 * flashCard.tallest.picture);
     expect(sizes.map((style) => style?.width)).not.toContain(wordFace.art.lg);
     window.mockRestore();
   });

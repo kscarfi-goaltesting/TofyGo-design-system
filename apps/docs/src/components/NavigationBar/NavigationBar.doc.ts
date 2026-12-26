@@ -30,6 +30,7 @@ export default {
     { topic: 'Geniş ekran', text: 'Öğeler 680 pikselden fazla açılmaz, ortada toplanır.' },
     { topic: 'Güvenli alan', text: 'Telefonun alt çizgisi ve yan çentiği için pay çubuğun içindedir. Ekranın kendisi ayrıca pay bırakmaz.' },
     { topic: 'Sayfa değişince', text: 'Web’de yeni sayfa başından açılır; `href` verilen öğede bunu yönlendirici yapar. Native’de her sayfa kendi ekranıyla gelir.' },
+    { topic: 'Ekran kayarken', text: '`ScreenTransition` içindeki çubuk yerinde durur, yalnızca sayfa kayar.' },
     { topic: 'Bulunulan sayfaya basınca', text: '`onChange` yine çağrılır, uygulama ilk ekranına dönebilir. Web’de sayfa başına kayar, native’de bunu uygulama yapar.' },
     { topic: 'Boylar', text: 'Boy verilmezse çocukta `lg`, yetişkinde `md` olur.' },
     { topic: 'İki platformun farkı', text: 'Web’de `href` verilen öğe gerçek bağlantıdır ve yeni sekmede açılabilir. Native’de `href` okunmaz.' },

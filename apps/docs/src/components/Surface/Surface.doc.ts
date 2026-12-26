@@ -28,6 +28,7 @@ export default {
     { topic: 'Koyu ve açık yüzey', text: '`brand` ve `finale` içindeki her bileşen koyu moda, `accent` içindeki açık moda geçer.' },
     { topic: 'Koyu temada kart', text: '`record`, `notice`, `success` ve `play` kart ışıklı kalır: zemini, yazısı ve butonu açık temanındır. Karartılmış sarı ve yeşil çamura döner.' },
     { topic: 'Koyu temada tam ekran', text: 'Aynı ton `fill` ile bütün ekranı kaplayınca geceye döner. Geniş ve parlak alan gözü yorar.' },
+    { topic: 'Koyu temada üstündeki kart', text: 'Renkli yüzeydeki kart bir ton açılır, iz zeminden koyu kalır. Kart hiçbir zeminde kaybolmaz.' },
     { topic: '`brand` üstünde ana buton', text: 'Zeminin tersine, beyaza yakın bir renge geçer. Lila buton mor zeminde kapalı gibi durur, zemine kontrastı 2,11 kalırdı.' },
     { topic: 'İç içe', text: 'En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır.' },
     { topic: 'Aynı tonun içinde', text: 'Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir.' },

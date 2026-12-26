@@ -182,7 +182,15 @@
   flex-direction: row-reverse;
 }
 
-.ds-table__sort:where([data-sorted]) {
+/* Dar kapta sıralanan tek sütun başlığındaki butonla, başlığın yazısıyla durur. */
+.ds-table__tools > .ds-table__sort {
+  margin-inline: 0;
+  color: var(--ds-table-soft);
+  font: var(--ds-table-header);
+}
+
+.ds-table__sort:where([data-sorted]),
+.ds-table__tools > .ds-table__sort:where([data-sorted]) {
   color: var(--ds-table-text);
 }
 

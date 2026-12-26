@@ -26,6 +26,7 @@ export default {
   behavior: [
     { topic: 'Boy', text: '`md` ekranın yarısını, `lg` onda dokuzunu, `full` tamamını geçmez. Kısa içerikte panel kısalır.' },
     { topic: 'Çekme', text: 'Üçte biri indiyse ya da hızla atıldıysa kapanır, yoksa yerine döner. Uygulama kapatmazsa panel yine yerine çıkar.' },
+    { topic: 'Kapanırken', text: 'Son göründüğü hâliyle iner. Seçim aynı anda temizlense de içerik gözün önünde değişmez.' },
     { topic: 'Geniş pencere', text: 'En çok 680 px genişler ve altta ortalı durur.' },
     { topic: 'Ekran klavyesi', text: 'Panel klavyenin üstüne çıkar.' },
     { topic: 'Dar kap', text: 'Panel ekranın genişliğini doldurur. Kenar boşluğu 24 pikselde kalır.' },

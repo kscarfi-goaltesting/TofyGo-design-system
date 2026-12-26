@@ -19,10 +19,12 @@ export default {
   ],
   behavior: [
     { topic: 'Dokunma', text: 'Geçiş hiç bekletmez. Ekrana dokunulunca yeni ekran hemen yerindedir ve dokunuş ona gider.' },
-    { topic: 'Eski ekran', text: 'Gözden çıkana kadar durur, basılamaz ve okunmaz. İçindeki yazı gittiği hâliyle gider.' },
-    { topic: 'Kaydırılmış sayfa', text: 'Yeni ekran başından başlar. Çocuk aşağı kaydırıp cevap verdiyse sıradaki sorunun başı yine görünür. Geri dönüşte eski yeri uygulamanın rotası tutar.' },
+    { topic: 'Eski ekran', text: 'Gözden çıkana kadar durur, basılamaz ve okunmaz. İçindeki yazı gittiği hâliyle gider, ekran yeniden kurulmaz.' },
+    { topic: 'Kaydırılmış sayfa', text: 'Yeni ekran başından başlar, eskisi görüldüğü yerden gider. Çocuk aşağı kaydırıp cevap verdiyse sıradaki sorunun başı yine görünür. Geri dönüşte eski yeri uygulamanın rotası tutar.' },
+    { topic: 'Alttaki menü', text: '`NavigationBar` uygulamanındır, sayfanın değil: sayfa kayarken yerinde durur. `ActionBar` ise kendi sayfasıyla gider.' },
     { topic: 'Yön', text: '`back` geri dönüştür, sayfa öbür yana kayar.' },
-    { topic: 'Yeni şehir', text: '`kind="city"` dar kapta Tofy\'yi 2,4 saniye yürütür. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir.' },
+    { topic: 'Yeni şehir', text: '`kind="city"` dar kapta Tofy\'yi 2,4 saniye yürütür. Sayfa ne kadar uzun olursa olsun Tofy ekranın ortasındadır. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir.' },
+    { topic: 'Öbür karakterler', text: 'Tofy yürürken iki ekrandaki Tofy de bekler. Yeni ekrandaki, o geçince başlar.' },
     { topic: 'Boy', text: 'Bulunduğu alanı doldurur. İçindeki ekran kendi zeminini getirir.' },
     { topic: 'Dar kap', text: 'Alanı ne kadarsa sayfa o kadar kayar.' },
     { topic: 'Uzun metin', text: 'Yoktur: kendi yazısı yoktur. Metni içindeki ekran taşır.' },
@@ -33,7 +35,7 @@ export default {
     story: 'Default',
     moments: [
       { when: 'Ekran değişince', what: 'İki sayfa birlikte yana kayar. Çocuk ekranında yola üç pati izi düşer ve silinir.', tokens: ['motion.screen', 'motion.fade'] },
-      { when: 'Yeni şehre geçince', what: 'Tek renk zemin gelir, Tofy baştan başa yürür. Yeni şehir o geçince belirir.', tokens: ['motion.fade'] },
+      { when: 'Yeni şehre geçince', what: 'Tek renk zemin gelir, Tofy baştan başa yürür. O geçince zemin yeni şehrin üstünden açılır.', tokens: ['motion.fade'] },
     ],
   },
   writing: {

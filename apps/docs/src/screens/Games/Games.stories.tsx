@@ -5,11 +5,11 @@ import { demoCaptions } from '../../media/demo-video.tsx';
 import { film } from '../../media/film.ts';
 import { lakeVan, pictures, scenes } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
-import { FirstOpening, Games } from './Games.tsx';
+import { FirstOpening, Games, type Opened } from './Games.tsx';
 
 /** Örnek çalıcı ses çıkarmaz: kelime bir saniye, öykü yirmi saniye "çalar". */
 const createAudio: CreateAudio = (source, emit) => silentAudio(String(source).startsWith('stories/') ? 20 : 1.2)(source, emit);
-const after = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
+const after = (ms: number) => new Promise<Opened>((done) => setTimeout(() => done('ready'), ms));
 
 const meta = {
   id: 'ekranlar-oyunlar',
@@ -94,6 +94,6 @@ export const Offline: Story = {
   args: { game: 'memory' },
   render: function Render(args) {
     const tries = useRef(0);
-    return <Games {...args} onOpen={() => (tries.current++ ? after(1500) : Promise.reject(new Error('offline')))} />;
+    return <Games {...args} onOpen={() => (tries.current++ ? after(1500) : Promise.resolve('offline'))} />;
   },
 };

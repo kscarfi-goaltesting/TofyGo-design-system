@@ -152,7 +152,8 @@ function Cards<Row>({ columns, rows, rowId, rowLabel, loading, table, captionId 
       {(sorts || table.selects) && (
         <div className="ds-table__tools">
           {table.selects && (sorts ? <span className="ds-table__select">{all}</span> : all)}
-          {sorts && (
+          {table.onlySort && <SortButton label={table.onlySort.header} direction={table.directionOf(table.onlySort)} onPress={() => table.sortBy(table.onlySort!)} />}
+          {sorts && !table.onlySort && (
             <div className="ds-table__order">
               <div className="ds-table__by">
                 <Select hideLabel label={messages.sort} size="md" options={table.sortOptions} value={sorted?.id ?? null} onChange={table.chooseSort} />

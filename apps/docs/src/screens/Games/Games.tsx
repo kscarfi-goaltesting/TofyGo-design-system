@@ -31,6 +31,9 @@ const games = [
 ] as const;
 export type GameId = (typeof games)[number]['id'];
 
+/** `offline`: bağlantı yok. `failed`: bağlantı var ama oyun gelmedi. Çocuğa olmayan bir nedeni söylemeyiz. */
+export type Opened = 'ready' | 'offline' | 'failed';
+
 export interface GamesProps {
   /** Dersin kelimeleri, en az altı. */
   words: GameWord[];
@@ -41,8 +44,8 @@ export interface GamesProps {
   clips: Clip[];
   /** Verilirse ekran bu oyunla açılır: ders bitince doğrudan oyuna geçilir. */
   game?: GameId;
-  /** Oyunun çizimlerini ve seslerini indirir. İndiremezse `fetch` gibi reddeder: ekran bağlantı olmadığını söyler. */
-  onOpen: (game: GameId) => Promise<void>;
+  /** Oyunun çizimlerini ve seslerini indirir, nasıl bittiğini söyler. */
+  onOpen: (game: GameId) => Promise<Opened>;
 }
 
 /** Ders bitince çocuk günün kelimeleriyle oynar. Her kart kendi sayfasını açar, oradan buraya dönülür. */
@@ -153,7 +156,7 @@ interface GamePageProps {
   task: string;
   /** Telefonda oyun adının altındadır. Yer varken kalan yerin ortasında, yatay telefonda adının yanında durur. */
   layout: 'top' | 'center' | 'beside';
-  onOpen: () => Promise<void>;
+  onOpen: () => Promise<Opened>;
   onBack: () => void;
   progress?: Pick<ProgressBarProps, 'label' | 'value' | 'max'>;
   /** Oyun sürerken altta duran iş. Sonuç çubuğu gelince yerini ona bırakır. */
@@ -168,13 +171,18 @@ interface GamePageProps {
 /** Bir oyunun sayfası. Adı ve geri butonu baştan durur: oyun yoldayken de, bağlantı yokken de geri dönülür. */
 function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, emblem, children }: GamePageProps) {
   const [centered, beside] = [layout === 'center', layout === 'beside'];
-  const [status, setStatus] = useState<'opening' | 'offline' | 'retrying' | 'ready'>('opening');
-  const ready = status === 'ready';
-  const open = () => onOpen().then(() => setStatus('ready'), () => setStatus('offline'));
+  const [opened, setOpened] = useState<Opened>();
+  const [isTrying, setTrying] = useState(true);
+  const ready = opened === 'ready';
+  const open = () =>
+    onOpen().then((result) => {
+      setOpened(result);
+      setTrying(false);
+    });
   const start = useEffectEvent(open);
   useEffect(() => void start(), []);
   const retry = () => {
-    setStatus('retrying');
+    setTrying(true);
     void open();
   };
 
@@ -191,7 +199,13 @@ function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, 
           {ready && progress && <ProgressBar {...progress} hideLabel />}
         </Stack>
         <Stack grow align={ready ? 'stretch' : 'center'} justify={centered || !ready ? 'center' : 'start'}>
-          {ready ? children : status === 'opening' ? <LoadingState size="md" /> : <OfflineState description="Your words are still here." retrying={status === 'retrying'} onRetry={retry} />}
+          {ready ? (
+            children
+          ) : opened ? (
+            <OfflineState title={opened === 'failed' ? 'This game did not open.' : undefined} description="Your words are still here." retrying={isTrying} onRetry={retry} />
+          ) : (
+            <LoadingState size="md" />
+          )}
         </Stack>
       </Stack>
     </SafeAreaScreen>

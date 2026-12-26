@@ -35,6 +35,9 @@
   cursor: text;
   opacity: 0;
   appearance: none;
+  /* Halka kutunun dışındadır: sayfa bu alana kayınca o da görünür. */
+  --_ring: calc(var(--ds-offset-focus) + var(--ds-line-width-focus));
+  scroll-margin-block: var(--_ring) var(--ds-pinned, var(--_ring));
 }
 
 .ds-pin-input__cell {

@@ -188,4 +188,30 @@ describe('Surface', () => {
     // Card kendi zeminini çizer: içindeki yüzey yine karttır.
     expect(look('card')).toEqual(card);
   });
+
+  it('koyu temada kart hiçbir zeminde kaybolmaz: rengi zeminden de izden de ayrıdır', async () => {
+    const { getByTestId } = await render(
+      surfaceTones.map((tone) => (
+        <Surface key={tone} tone={tone} fill testID={tone}>
+          <Card testID={`card on ${tone}`}>Your week</Card>
+        </Surface>
+      )),
+      { theme: 'dark' },
+    );
+    for (const tone of surfaceTones) {
+      const card = getComputedStyle(getByTestId(`card on ${tone}`).element()).backgroundColor;
+      expect([dark.tone[tone].surface, dark.tone[tone].emblem].map(rgbOf), tone).not.toContain(card);
+    }
+  });
+
+  it('dolu yüzeyin yüksekliği içindeki yüzeye geçmez: iç yüzeyin parçaları kendi enini korur', async () => {
+    const { getByTestId } = await render(
+      <Surface fill>
+        <Surface tone="calm" testID="inside">
+          <Text>Privacy notice</Text>
+        </Surface>
+      </Surface>,
+    );
+    expect(getComputedStyle(getByTestId('inside').element().querySelector('.ds-surface__content')!).display).toBe('block');
+  });
 });

@@ -374,7 +374,7 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
       const found = doc.parts.map(({ selector }) => find(selector));
       const corner = frameOf();
       // Köşeden taşan işaret de bileşendendir: numara onun da dışında durur.
-      const outer = around([live, ...found].flatMap((part) => (part ? [live.contains(part) ? shownOf(part, live) : part.getBoundingClientRect()] : [])).filter(({ width }) => width > 1))!;
+      const outer = around([live, ...found].flatMap((part) => (part ? [live.contains(part) ? shownOf(part, live) : part.getBoundingClientRect()] : [])).filter(({ width }) => width > 1)) ?? live.getBoundingClientRect();
       const body = { x: outer.x - corner.x, y: outer.y - corner.y, width: outer.width, height: outer.height };
       const parts = readParts(live, found, framed, { x: -corner.x, y: -corner.y }, body);
       // Numaralar kesik çerçevenin de dışında durur.
@@ -409,11 +409,12 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
         over: 2 * Math.max(0, own.x - corner.x - whole.x, whole.right - own.right + corner.x),
       };
     };
+    /** Bileşeni bu ende dener. Örnek bu arada yeniden çizildiyse (tema değişti) bakılacak bileşen kalmaz ve arama biter. */
     const wear = async (next: number) => {
       // Sahneden geniş en denenirken bileşenin kendi üst sınırı (kabın yüzde yüzü) onu geri daraltmasın.
       Object.assign(live.style, { zoom: '', inlineSize: `${next}px`, maxInlineSize: 'none' });
       await settled(live);
-      return look();
+      return live.isConnected ? look() : undefined;
     };
     /**
      * Bileşen önce sahnenin enine daralır. Orada bir parçası kaybolur ya da yazısı kesilirse kendi eninde çizilir ve okunur kaldığı sürece küçülür.
@@ -422,6 +423,7 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
     const seek = async () => {
       const [from, view] = [box.clientWidth, scroller.current!.clientWidth];
       await settled(live);
+      if (!live.isConnected) return;
       const now = look();
       const choose = (state: typeof now, next?: number) => {
         chosen.current = { stage: from, width: next, ...state };
@@ -433,10 +435,12 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
       // Yazısı istediği ende de kesilen bileşen, içindekilerin istediği kadar açılır (yan yana iki ay).
       const most = now.broken ? Math.max(wish, Math.ceil(live.getBoundingClientRect().width)) : wish;
       const best = await wear(most);
+      if (!best) return;
       const stands = (state: typeof now) => state.parts >= best.parts && state.broken <= best.broken;
       // Eksik parça bu arada gelmiş olabilir (resmi geç yüklenen damganın mürekkebi): sahnenin enine bir kez daha bakılır.
       if (stands(now)) return choose(now);
       const second = await wear(width);
+      if (!second) return;
       // Daraltılan bileşenin eni burada sabitlenir. Kendi eninde duran sabitlenmez, geç gelen yazı tipiyle açılabilsin.
       if (stands(second)) return choose(second, fluid || width < wish ? width : undefined);
       const fits = (next: number) => next * leastScale(live) <= room;
@@ -450,6 +454,7 @@ export function Anatomy({ doc, story, audience, phone }: { doc: ComponentDoc['an
       for (const step of steps) {
         if (step <= room || step >= most) continue;
         const tried = await wear(step);
+        if (!tried) return;
         if (!stands(tried)) continue;
         [least, state] = [step, tried];
         break;

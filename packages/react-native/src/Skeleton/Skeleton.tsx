@@ -19,7 +19,9 @@ const breath = fromTokens((t) => animate([{ '0%': { opacity: 1 }, '50%': { opaci
 export function Skeleton({ kind = 'text', shape, count: rows = kind === 'text' ? 3 : 1, label, testID, style, ref }: SkeletonProps) {
   const t = useTokens();
   const count = clampNumber(rows, { min: 1 });
-  const wideItem = useWideItem();
+  // Yazının, resmin ve satırın yeri kabın enindedir. Profil resminin ve butonun kendi eni vardır, yan yana dizide kalan yeri almaz.
+  const wide = useWideItem();
+  const item = kind === 'avatar' || kind === 'button' ? styles.own : wide;
   const waiting = useLoadingDelay(true) === 'waiting';
   const said = waiting ? undefined : label;
   const region = useLiveRegion(said);
@@ -40,7 +42,7 @@ export function Skeleton({ kind = 'text', shape, count: rows = kind === 'text' ?
       ref={ref as never}
       testID={testID}
       {...(said ? { ...region, accessible: true, role: 'status', 'aria-label': said, 'aria-busy': true } : { 'aria-hidden': true })}
-      style={[kind === 'row' && { gap: row.rowGap }, wideItem, !waiting && breath(t), style]}
+      style={[kind === 'row' && { gap: row.rowGap }, item, !waiting && breath(t), style]}
     >
       {kind === 'text' && Array.from({ length: count }, (_, index) => line(t.type.body, count > 1 && index === count - 1 ? '60%' : '100%', index))}
       {kind === 'heading' && line(t.type.card.narrow, '60%', 'heading', t.skeleton.heading)}
@@ -62,6 +64,7 @@ export function Skeleton({ kind = 'text', shape, count: rows = kind === 'text' ?
 }
 
 const styles = StyleSheet.create({
+  own: { flexShrink: 0, maxWidth: '100%' },
   block: { flexShrink: 0, maxWidth: '100%', borderCurve: 'continuous' },
   image: { width: '100%', aspectRatio: 4 / 3 },
   row: { flexDirection: 'row', alignItems: 'center' },

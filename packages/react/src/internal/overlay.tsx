@@ -16,7 +16,7 @@ import { Dialog, OverlayTriggerStateContext } from 'react-aria-components/Dialog
 import { I18nProvider } from 'react-aria-components/I18nProvider';
 import { Modal, ModalOverlay } from 'react-aria-components/Modal';
 import { Popover, type PopoverProps } from 'react-aria-components/Popover';
-import { commonTexts, ControlGroupContext, useMessages } from '@ds/core';
+import { commonTexts, ControlGroupContext, useLastShown, useMessages } from '@ds/core';
 import { CloseIcon } from '@ds/icons';
 import { breakpoints } from '@ds/tokens';
 import { Heading } from '../Heading/Heading.tsx';
@@ -72,7 +72,9 @@ export interface AnchoredLayerProps extends LayerProps {
 }
 
 /** Bir öğeye bağlı panel. Genişliğini bileşenin sınıfı `--_width` ile verir. */
-export function AnchoredLayer({ anchor, title, header = false, stay = false, list = false, placement = 'bottom', getTargetRect, size, className, id, testID, children, ref }: AnchoredLayerProps) {
+export function AnchoredLayer(props: AnchoredLayerProps) {
+  const { anchor } = props;
+  const { title, header = false, stay = false, list = false, placement = 'bottom', getTargetRect, size, className, id, testID, children, ref } = useLastShown(anchor?.isOpen ?? true, props);
   const layer = useLayer();
   const inherited = use(OverlayTriggerStateContext);
   const narrow = useNarrowWindow() && !stay;
@@ -133,7 +135,9 @@ export interface ModalLayerProps extends LayerProps {
 const SAFE_ACTION = ".ds-overlay__actions:has(> [data-variant='danger']) > :not([data-variant='danger'])";
 
 /** Perdeli pencere. Açılınca odak pencereye geçer, kapanınca geldiği yere döner; arkası okunmaz ve kaymaz. */
-export function ModalLayer({ open, onOpenChange, form, size, title, description, actions, alert = false, closeOnOutsidePress = !alert, firstFocus = SAFE_ACTION, className, id, testID, children, ref }: ModalLayerProps) {
+export function ModalLayer(props: ModalLayerProps) {
+  const { open, onOpenChange } = props;
+  const { form, size, title, description, actions, alert = false, closeOnOutsidePress = !alert, firstFocus = SAFE_ACTION, className, id, testID, children, ref } = useLastShown(open, props);
   const layer = useLayer();
   const preview = use(PreviewContext);
   const titleId = useId();

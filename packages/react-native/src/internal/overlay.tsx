@@ -10,11 +10,11 @@
  *   <AnchoredLayer anchor={{ ref: button, isOpen, onOpenChange }} title={label} width={t.popover.width.sm}>…</AnchoredLayer>
  */
 import { createContext, use, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
-import { Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type LayoutChangeEvent, type ScrollViewInstance, type StyleProp, type TextInputInstance, type ViewProps, type ViewStyle } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type LayoutChangeEvent, type StyleProp, type TextInputInstance, type ViewProps, type ViewStyle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type AnimatedProps } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { commonTexts, ControlGroupContext, timing, useMessages, usePresence, type Placement } from '@ds/core';
+import { commonTexts, ControlGroupContext, timing, useLastShown, useMessages, usePresence, type Placement } from '@ds/core';
 import { CloseIcon } from '@ds/icons';
 import { overrideColors } from '@ds/tokens/native';
 import { Heading } from '../Heading/Heading.tsx';
@@ -29,7 +29,8 @@ import { animate, fade, settleFrom, slideUp, type Path } from './motion.ts';
 import { useWay } from './moving.tsx';
 import { centerOf, latestPress, OpenerContext, stillThere } from './opener.ts';
 import { JointContext } from './press.tsx';
-import { useWindowInsets } from './screen.ts';
+import { useReveal } from './reveal.ts';
+import { RevealContext, useWindowInsets } from './screen.ts';
 import { fromTokens } from './styles.ts';
 import { SurfaceContext } from './surface.ts';
 import { LayerContext, useToastStage } from './toast-stage.ts';
@@ -70,6 +71,8 @@ export interface AnchoredLayerProps extends LayerProps {
   list?: boolean | undefined;
   /** Seçili satırın yeri: uzun liste oradan açılır. */
   startAt?: number | undefined;
+  /** Açılınca ortada görünecek parça: takvimin sığmadığı alçak ekranda seçili gün. */
+  startPart?: RefObject<HostInstance | null> | undefined;
   /** Kapanış süresinde açılsın: kısa ve sık açılan Tooltip. */
   quick?: boolean | undefined;
   /** Panelin iç boşluğu. */
@@ -77,7 +80,9 @@ export interface AnchoredLayerProps extends LayerProps {
 }
 
 /** Bir öğeye bağlı panel. Yeri, açılınca ölçülen öğeden bulunur. */
-export function AnchoredLayer({ anchor, title, width, placement = 'bottom', align = 'center', header = false, stay = false, list = false, startAt, quick = false, padding, testID, style, ref, children }: AnchoredLayerProps) {
+export function AnchoredLayer(props: AnchoredLayerProps) {
+  const { anchor } = props;
+  const { title, width, placement = 'bottom', align = 'center', header = false, stay = false, list = false, startAt, startPart, quick = false, padding, testID, style, ref, children } = useLastShown(anchor.isOpen, props);
   const t = useTokens();
   const narrow = useNarrowWindow() && !stay;
   const preview = use(PreviewContext);
@@ -86,7 +91,7 @@ export function AnchoredLayer({ anchor, title, width, placement = 'bottom', alig
     return anchor.isOpen ? (
       <Panel form="anchored" testID={testID} ref={ref} style={[{ width, maxWidth: '100%', transformOrigin: 'top' }, animate([settleFrom(t.overlay.scale), t.motion.open], [fade, t.motion.fade]), style]}>
         <Lifted>
-          <Frame title={header ? title : undefined} padding={padding} list={list} startAt={startAt} onClose={close}>
+          <Frame title={header ? title : undefined} padding={padding} list={list} startAt={startAt} startPart={startPart} onClose={close}>
             {children}
           </Frame>
         </Lifted>
@@ -95,7 +100,7 @@ export function AnchoredLayer({ anchor, title, width, placement = 'bottom', alig
   if (narrow)
     return (
       <Shell open={anchor.isOpen} onClose={close} label={title} scrim opener={anchor.ref}>
-        <BottomPanel testID={testID} ref={ref} style={style} title={title} list={list} startAt={startAt} onClose={close} drag>
+        <BottomPanel testID={testID} ref={ref} style={style} title={title} list={list} startAt={startAt} startPart={startPart} onClose={close} drag>
           {children}
         </BottomPanel>
       </Shell>
@@ -103,7 +108,7 @@ export function AnchoredLayer({ anchor, title, width, placement = 'bottom', alig
   return (
     <Shell open={anchor.isOpen} onClose={close} label={title} opener={anchor.ref}>
       <PlacedPanel anchor={anchor.ref} placement={placement} align={align} quick={quick} width={width} testID={testID} ref={ref} style={style}>
-        <Frame title={header ? title : undefined} padding={padding} list={list} startAt={startAt} onClose={close}>
+        <Frame title={header ? title : undefined} padding={padding} list={list} startAt={startAt} startPart={startPart} onClose={close}>
           {children}
         </Frame>
       </PlacedPanel>
@@ -123,15 +128,18 @@ export interface ModalLayerProps extends LayerProps {
   alert?: boolean | undefined;
   /** Alttaki panelin en büyük yüksekliği, ekranın oranı olarak. */
   tallest?: number | undefined;
+  startPart?: AnchoredLayerProps['startPart'];
 }
 
 /** Perdeli pencere. Açılınca okuyucunun imleci başlığa geçer, arkası okunmaz. */
-export function ModalLayer({ open, onOpenChange, form, title, description, actions, alert = false, closeOnOutsidePress = !alert, tallest, width, testID, style, ref, children }: ModalLayerProps) {
+export function ModalLayer(props: ModalLayerProps) {
+  const { open, onOpenChange } = props;
+  const { form, title, description, actions, alert = false, closeOnOutsidePress = !alert, tallest, startPart, width, testID, style, ref, children } = useLastShown(open, props);
   const t = useTokens();
   const narrow = useNarrowWindow();
   const preview = use(PreviewContext);
   const close = () => onOpenChange(false);
-  const frame = { title, description, actions, fixed: alert, onClose: close };
+  const frame = { title, description, actions, fixed: alert, startPart, onClose: close };
   const bottom = form === 'sheet' || narrow;
   if (preview && !open) return null;
   if (preview && form === 'window')
@@ -559,6 +567,7 @@ interface FrameProps {
   padding?: number | undefined;
   list?: boolean | undefined;
   startAt?: number | undefined;
+  startPart?: RefObject<HostInstance | null> | undefined;
   /** Başlık satırını tutunca paneli sürükleyen hareket. */
   gesture?: ReturnType<typeof usePanGesture> | undefined;
   /** Yalnızca tutamağın çizimi: belge görünümünde sürükleme yoktur. */
@@ -567,7 +576,7 @@ interface FrameProps {
 }
 
 /** Panelin içi: başlık satırı, kayan içerik, altta sabit butonlar. */
-function Frame({ title, description, actions, fixed, onClose, padding, list, startAt, gesture, drag = gesture !== undefined, children }: FrameProps) {
+function Frame({ title, description, actions, fixed, onClose, padding, list, startAt, startPart, gesture, drag = gesture !== undefined, children }: FrameProps) {
   const t = useTokens();
   const messages = useMessages(commonTexts);
   const setFirst = use(FocusContext);
@@ -594,11 +603,16 @@ function Frame({ title, description, actions, fixed, onClose, padding, list, sta
     </View>
   );
   const roomy = useAtLeast('sm');
-  const view = useRef<ScrollViewInstance>(null);
+  // Formun hatası, sonradan gelen ipucu: katmanın içindeki parça katmanı kaydırır, arkadaki ekranı değil.
+  const { ref: view, at, reveal } = useReveal(space);
   // Panel yerini bulunca kısalır, o yüzden boyu değişince yeniden kaydırılır. Üstte bir satır kalır: öncesi olduğu anlaşılsın.
   const top = startAt === undefined ? 0 : Math.max(0, startAt - t.size.touch);
+  const start = useEffectEvent(() => {
+    if (top > 0) view.current?.scrollTo({ y: top, animated: false });
+    if (startPart?.current) reveal(startPart.current, 'middle');
+  });
   useEffect(() => {
-    if (top > 0 && room > 0) view.current?.scrollTo({ y: top, animated: false });
+    if (room > 0) start();
   }, [top, room]);
   return (
     <Apart>
@@ -614,9 +628,14 @@ function Frame({ title, description, actions, fixed, onClose, padding, list, sta
           contentContainerStyle={[list ? { padding: t.overlay.listPadding } : { gap, padding: space }, title !== undefined && { paddingTop: under }]}
           onLayout={({ nativeEvent }) => setRoom(nativeEvent.layout.height)}
           onContentSizeChange={(_width, height) => setLength(height)}
+          onScroll={({ nativeEvent }) => {
+            at.current = nativeEvent.contentOffset.y;
+          }}
         >
-          {description && <Text tone="soft">{description}</Text>}
-          {children}
+          <RevealContext value={reveal}>
+            {description && <Text tone="soft">{description}</Text>}
+            {children}
+          </RevealContext>
         </ScrollView>
       )}
       {actions && (

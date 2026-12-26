@@ -9,7 +9,7 @@ import { swapped } from '../Button/swap.ts';
 import { Icon } from '../Icon/Icon.tsx';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { useAnnounce } from '../internal/announce.ts';
-import { useFitItem } from '../internal/container.tsx';
+import { firstItem, useFitItem } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldMessage } from '../internal/field.tsx';
 import { IconSwap } from '../internal/icon-swap.tsx';
@@ -58,7 +58,7 @@ export function CopyButton({ value, label, iconOnly, variant = iconOnly ? 'quiet
   const done = useWholeWords(texts.copied, t.button.type[key], letterWidth);
   // Yazısız butonun yanında kod yazar. Yer darsa önce cümle daralır, kod bölünmez.
   const least = { minWidth: t.copyButton.message };
-  const beside = iconOnly && fitItem?.flexShrink !== undefined && (failed ? [least, styles.first] : { flexShrink: 0 });
+  const beside = iconOnly && fitItem?.flexShrink !== undefined && (failed ? [least, firstItem] : { flexShrink: 0 });
   // Cümle ikonun yanına gelir: kod da ikon da yerinde kalır. Yanına sığmazsa alta iner.
   const across = iconOnly && !under;
   const place = (width: number) => iconOnly && failed && setUnder(width < height + t.field.gap + least.minWidth);
@@ -123,7 +123,6 @@ export function CopyButton({ value, label, iconOnly, variant = iconOnly ? 'quiet
 const styles = StyleSheet.create({
   root: { alignItems: 'flex-start', maxWidth: '100%' },
   across: { flexDirection: 'row', alignItems: 'center' },
-  first: { flexShrink: 9999 },
   box: { alignItems: 'center', justifyContent: 'center', maxWidth: '100%' },
   content: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   // `over` bu sınırı almaz: Yoga `100%`ü iç boşluk çıkmış genişlikten ölçer, kenarlara dayanan katman sola kayar.

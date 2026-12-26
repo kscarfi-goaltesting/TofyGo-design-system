@@ -25,7 +25,8 @@ export default {
   behavior: [
     { topic: 'Yer', text: 'İçerik butonun altında açılır. Sayfa kaymaz, odak butonda kalır.' },
     { topic: 'Arama', text: 'Kapalı yazı tarayıcının sayfada aramasıyla bulunur ve kendiliğinden açılır.' },
-    { topic: 'Native', text: 'Kapalı içerik hiç çizilmez. Yeniden açılınca baştan kurulur; içindeki girişin değeri ekranda tutulur.' },
+    { topic: 'Kapanınca', text: 'İçine yazılan silinmez, yeniden açılınca yerindedir. Native’de içerik ilk açılana kadar kurulmaz.' },
+    { topic: 'Formun içinde', text: 'Kapalı bölümde hatalı alan varsa form bölümü kendisi açar.' },
     { topic: 'Dar kap', text: 'Kabını doldurur. Butonun yazısı alt satıra iner, ok yerinde kalır.' },
     { topic: 'Uzun metin', text: 'İçerik ne kadar uzunsa o kadar açılır, sayfa birlikte uzar. Butonun kelimesi bölünmez, sığana kadar küçülür.' },
     { topic: 'Boş hâl', text: 'Yoktur: devamı olmayan içeriğe buton konmaz.' },

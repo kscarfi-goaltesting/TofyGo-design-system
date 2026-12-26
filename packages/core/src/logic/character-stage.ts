@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { createContext, use, useEffect, useId, useState } from 'react';
 import type { CharacterMotion } from '../names/character.ts';
 import { systemClock, type Clock } from './clock.ts';
 import { warnOnce } from './dev.ts';
@@ -36,6 +36,9 @@ export function createCharacterStageRegistry(): CharacterStageRegistry {
 
 /** Bütün sayfanın ortak defteri. */
 export const characterStages: CharacterStageRegistry = /* @__PURE__ */ createCharacterStageRegistry();
+
+/** Bu parçanın içindeki karakterler sahneye çıkmaz: ekranları gidiyordur ya da önlerinden başka bir karakter geçiyordur. */
+export const CharacterHoldContext = /* @__PURE__ */ createContext(false);
 
 /** Sahnenin durumu. */
 export interface CharacterStageState {
@@ -120,7 +123,8 @@ export function useCharacterStage(options: CharacterStageOptions): CharacterStag
     if (event.type === 'end' && previous.motion !== null) onEnd?.(previous.motion);
   });
 
-  useEffect(() => registry.open(id), [registry, id]);
+  const isHeld = use(CharacterHoldContext);
+  useEffect(() => (isHeld ? undefined : registry.open(id)), [registry, id, isHeld]);
 
   const playable = isActive && !paused;
   useEffect(() => {

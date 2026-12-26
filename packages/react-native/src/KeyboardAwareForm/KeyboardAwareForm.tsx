@@ -7,6 +7,7 @@ import { useTokens } from '../AppProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useReveal } from '../internal/reveal.ts';
 import { BarContext, RevealContext, ScreenContext, useScroller } from '../internal/screen.ts';
+import { useTextScale } from '../internal/text-scale.ts';
 
 export interface KeyboardAwareFormProps extends CoreKeyboardAwareFormProps, NativeProps {}
 
@@ -15,7 +16,8 @@ export interface KeyboardAwareFormProps extends CoreKeyboardAwareFormProps, Nati
  * alan odaklanmadan klavye açılıp kapanmaz.
  */
 export function KeyboardAwareForm({ children, footer, testID, style, ref }: KeyboardAwareFormProps) {
-  const token = useTokens().keyboardAwareForm;
+  const t = useTokens();
+  const token = t.keyboardAwareForm;
   const insets = use(SafeAreaInsetsContext);
   const [footerHeight, setFooterHeight] = useState(0);
   const hasFooter = footer !== undefined && footer !== null && footer !== false;
@@ -28,6 +30,9 @@ export function KeyboardAwareForm({ children, footer, testID, style, ref }: Keyb
   const below = useMemo(() => ({ top: 0, right: 0, left: 0, ...insets, bottom }), [insets, bottom]);
   // Klavye açıkken payın fazlası klavyenin arkasında kalır: butonun altında her telefonda aynı boşluk durur.
   const sunk = Math.max(0, bottom - token.clearance);
+  // Yazılan alanın altındaki bir satırlık ileti de klavyenin üstünde kalır: hatasını görmeden düzeltmesin.
+  const { fontSize, lineHeight } = t.type.helper;
+  const note = t.field.gap + lineHeight * useTextScale(fontSize);
   return (
     <KeyboardProvider preload={false}>
       <View ref={ref} testID={testID} style={[outer, style]}>
@@ -39,7 +44,7 @@ export function KeyboardAwareForm({ children, footer, testID, style, ref }: Keyb
           style={styles.fill}
           contentContainerStyle={[inner, { gap: token.gap }]}
           keyboardShouldPersistTaps="handled"
-          bottomOffset={token.clearance + (hasFooter ? footerHeight - sunk : 0)}
+          bottomOffset={token.clearance + note + (hasFooter ? footerHeight - sunk : 0)}
         >
           <RevealContext value={reveal}>{children}</RevealContext>
         </KeyboardAwareScrollView>

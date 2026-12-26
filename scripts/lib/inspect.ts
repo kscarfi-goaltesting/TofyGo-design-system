@@ -243,6 +243,34 @@ export function inspect({ checks, joined, reds, home, theme }: { checks: string[
   }
   // `scrollIntoView` gizli taşan kutuyu da kaydırır: SwipeActions'ın kapalı butonları açık kalır, sıradaki temanın denetimi onları ekranda sanır. Parmak o kutuyu kaydıramaz, yerine konur.
   for (const el of all) if (el.scrollLeft && getComputedStyle(el).overflowX === 'hidden') el.scrollLeft = 0;
+  // `press.css` basılan parçanın kenarını, tonunu ve seçim çizgisini sıfırlar ki dışındaki kartınkini almasın. Bileşen bu değeri
+  // kendi dış parçasında yazmışsa değer içeri ulaşmaz: kenar çizilmez, basınca ton görünmez.
+  if (checks.includes('lost')) {
+    const rules: CSSStyleRule[] = [];
+    const gather = (list: CSSRuleList) => {
+      for (const rule of list) {
+        if (rule instanceof CSSStyleRule) rules.push(rule);
+        else if ('cssRules' in rule) gather(rule.cssRules as CSSRuleList);
+      }
+    };
+    for (const sheet of document.styleSheets) gather(sheet.cssRules);
+    const valueIn = ({ style }: CSSStyleRule, custom: string) => style.getPropertyValue(custom).trim();
+    const reset = rules.filter(({ selectorText }) => selectorText === ':where(.ds-press)').flatMap((rule) => [...rule.style].filter((custom) => custom.startsWith('--') && valueIn(rule, custom) === 'initial'));
+    const any = (list: CSSStyleRule[]) => `:is(${list.map(({ selectorText }) => selectorText.replace(/::?(?:before|after|placeholder|backdrop)\b/g, '')).join(', ')})`;
+    const partOf = (el: Element) => [...el.classList].filter((part) => part !== 'ds-press').map((part) => part.split('__')[0]!);
+    for (const custom of reset) {
+      const writes = any(rules.filter((rule) => !['', 'initial'].includes(valueIn(rule, custom))));
+      const reads = any(rules.filter(({ cssText }) => new RegExp(`var\\(${custom}(?![\\w-])`).test(cssText)));
+      for (const press of all.filter((el) => el.matches('.ds-press') && !el.matches(writes))) {
+        const own = partOf(press);
+        let writer = press.parentElement;
+        while (writer && !(writer.matches(writes) && partOf(writer).some((part) => own.includes(part)))) writer = writer.parentElement;
+        const reader = writer && [press, ...press.querySelectorAll('*')].find((el) => el.matches(reads) && !el.closest(`${writes}, .ds-press`)?.matches(':not(.ds-press)') && el.closest('.ds-press') === press);
+        if (reader) found.push({ rule: 'lost', detail: `${custom} basılan parçaya ulaşmıyor: ${name(writer!)} yazıyor, ${name(reader)} okuyor` });
+      }
+    }
+  }
+
   if (checks.includes('motion')) {
     for (const animation of document.getAnimations()) {
       const timing = animation.effect?.getComputedTiming();

@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import { StepperTexts, stepState, useMessages, warnOnce, type StepperProps as CoreStepperProps, type StepState } from '@ds/core';
 import { CheckIcon } from '@ds/icons';
 import { useTokens } from '../AppProvider/context.ts';
-import { ContainerScope, equalPart, useContainer, useRowItem } from '../internal/container.tsx';
+import { ContainerScope, equalPart, useContainer, useWideItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { Mark } from '../internal/Mark.tsx';
 import { transition } from '../internal/motion.ts';
@@ -37,11 +37,11 @@ function Circle({ number, state, size }: { number: number; state: StepState; siz
   );
 }
 
-/** Daireler üstte bir sırada, adları altta. Dar kapta yalnızca bulunulan adımın adı yazar; öbürlerini ekran okuyucu okur. */
+/** Daireler üstte bir sırada, adları altta. Yalnızca bulunulan adımın adı yazar, öbürlerini ekran okuyucu okur; kendi eni yeterse hepsininki yazar. */
 export function Stepper({ label, steps, current, done, size = 'md', testID, style, ref }: StepperProps) {
   const messages = useMessages(StepperTexts);
   const t = useTokens();
-  const rowItem = useRowItem();
+  const wideItem = useWideItem();
   const { reached, onLayout } = useContainer();
   const wide = reached.includes('md');
   const token = t.stepper;
@@ -61,13 +61,14 @@ export function Stepper({ label, steps, current, done, size = 'md', testID, styl
       </View>
     );
   };
+  // Boş çizginin dolgusu bir piksel fazla çekilir: kesirli genişlikte başında ince bir dolu çizgi kalırdı.
   const line = (filled: boolean) => (
     <View style={[styles.line, { height: token.line, marginHorizontal: token.gap, borderRadius: t.radius.bar, backgroundColor: token.lineColor.empty }]}>
-      <Animated.View style={[styles.fill, { borderRadius: t.radius.bar, backgroundColor: token.lineColor.full, transform: [{ translateX: filled ? '0%' : '-100%' }] }, transition(t.motion.progress, 'transform')]} />
+      <Animated.View style={[styles.fill, { borderRadius: t.radius.bar, backgroundColor: token.lineColor.full, transform: [{ translateX: filled ? '0%' : '-100%' }, { translateX: filled ? 0 : -1 }] }, transition(t.motion.progress, 'transform')]} />
     </View>
   );
   return (
-    <View ref={ref} testID={testID} role="list" aria-label={label} onLayout={onLayout} style={[rowItem, style]}>
+    <View ref={ref} testID={testID} role="list" aria-label={label} onLayout={onLayout} style={[wideItem, style]}>
       <ContainerScope reached={reached}>
         <View style={[styles.row, { gap: wide ? 0 : undefined }]}>
           {steps.map((step, index) => {

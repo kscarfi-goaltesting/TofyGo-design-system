@@ -18,7 +18,7 @@ const missingIn = (form: HTMLFormElement | null, required: string): FormErrors =
     }),
   );
 
-export function Form({ label, children, actions, validate, onSubmit, errors, phase: given, savedMessage, failedMessage, testID, className, id, ref }: FormProps) {
+export function Form({ label, children, actions, validate, onSubmit, errors, phase: given, savingMessage, savedMessage, failedMessage, testID, className, id, ref }: FormProps) {
   useAdultOnly('Form');
   const messages = useMessages(FormTexts);
   const root = useRef<HTMLFormElement>(null);
@@ -31,7 +31,7 @@ export function Form({ label, children, actions, validate, onSubmit, errors, pha
     if (missed > 0) goToFirst();
   }, [missed]);
 
-  const said = { idle: undefined, saving: messages.saving, saved: savedMessage ?? messages.saved, failed: failedMessage ?? messages.failed }[phase];
+  const said = { idle: undefined, saving: savingMessage ?? messages.saving, saved: savedMessage ?? messages.saved, failed: failedMessage ?? messages.failed }[phase];
   return (
     <FormContext value={scope}>
       <form

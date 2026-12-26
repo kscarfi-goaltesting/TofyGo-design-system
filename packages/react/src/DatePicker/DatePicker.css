@@ -1,6 +1,14 @@
+/* Dar kapta öbür alanlarla aynı yerde biter. Genişte içindeki kadar yer tutar. */
 .ds-date-picker__box {
   inline-size: var(--ds-date-picker-max-width);
+  min-inline-size: 100%;
   max-inline-size: 100%;
+}
+
+@container (min-width: token(breakpoint.sm)) {
+  .ds-date-picker__box {
+    min-inline-size: 0;
+  }
 }
 
 /* Panel, takvimin yedi sütunu ve iç boşluğu kadardır. Gün kutusunun kendi payı vardır, panelinki küçülür. */

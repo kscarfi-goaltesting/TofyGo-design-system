@@ -5,6 +5,7 @@
   align-items: stretch;
   min-inline-size: 0;
   max-inline-size: 100%;
+  scroll-margin-block: var(--ds-space-sm);
 }
 
 /* Kendi alanını kuran `Label` ve `HintText` kullanır: yazıları burada, hazır alanınkiyle birlikte durur. */

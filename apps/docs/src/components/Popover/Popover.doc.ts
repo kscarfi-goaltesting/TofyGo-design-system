@@ -26,7 +26,7 @@ export default {
     { topic: 'Dar pencere', text: '600 px ve altında alttan açılan panele dönüşür, içerik aynı kalır.' },
     { topic: 'Yer yoksa', text: 'İstenen yöne sığmazsa karşı yana geçer, pencerenin dışına taşmaz.' },
     { topic: 'Uzun içerik', text: 'Panelin içi kayar. Başlık ve kapatma butonu yerinde durur.' },
-    { topic: 'Kapanınca', text: 'Odak, paneli açan butona döner.' },
+    { topic: 'Kapanınca', text: 'Panel son göründüğü hâliyle gider. Odak, paneli açan butona döner.' },
     { topic: 'Boş hâl', text: 'Yoktur: söyleyecek bir şey yoksa buton da konmaz.' },
     { topic: 'Hata hâli', text: 'Kendi hata hâli yoktur. İçerik gelemezse panelin içine bir cümle yazılır.' },
   ],

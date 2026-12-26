@@ -22,6 +22,9 @@ Ses, titreşim ve marka artık sistemin parçası. Kırmızı `danger` rolü gel
 - **Hap biçim:** butonda, alanda, sekmede ve seçim gruplarında `shape="pill"`.
 - **Formlar:** `Form` gönderimi, hata özetini ve odağı yönetir.
 - **Yeni bileşenler:** `AlertDialog`, `AppOpening`, `ButtonGroup`, `CoachMark`, `CopyButton`, `DateRangePicker`, `ErrorSummary`, `FieldMessage`, `FilterBar`, `Footer`, `Form`, `HintText`, `Label`, `MultiSelect`, `QRCode`, `SoundSettings`, `SoundWelcome`, `Timeline`, `Timestamp`, `ToggleButton`.
+- **Yeni ekranlar:** Sınıf formu, Sınıf sayfası, Oyunlar ve Aile hesabı. Kodları belgeden kopyalanır.
+- **Yan yana dizi:** yer daralınca geniş parçalar kalan yeri alır, butonun yazısı en son bölünür.
+- **Küçük eklemeler:** `SafeAreaScreen` içinde `banner`, `ActionBar` içinde `keepSpace`, çalarlarda `level`. `VideoPlayer` telefonda `require('./film.mp4')` da alır.
 
 ## 1.0.0'dan geçiş
 

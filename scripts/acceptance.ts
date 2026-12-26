@@ -442,6 +442,63 @@ sinif: [
       ['öykünün önce sorusu okunur', async (p) => { await press(p, /The school trip/); await see(p, 'When does the bus leave?'); }],
       ['öykü çalar', async (p) => { await answer(p, 'Play'); await p.getByRole('button', { name: 'Pause', exact: true }).waitFor(); }],
     ],
+    'aile-hesabi': [
+      ['ana buton ilk ekrandadır, kapı bir yetişkin ister', async (p) => { if (!(await uncovered(p, /^Start$/))) throw new Error('"Start" ilk ekranda görünmüyor'); await press(p, 'Start'); await see(p, 'The family account is for a grown-up.'); }],
+      ['doğru cevap kurulumu açar', async (p) => {
+        const [, a, b] = /(\d+)\s×\s(\d+)/.exec(await p.getByText(/^What is/).first().innerText())!;
+        for (const digit of String(Number(a) * Number(b))) await answer(p, digit);
+        await answer(p, 'Check');
+        await see(p, 'Email and password');
+      }],
+      ['hata yazılan alandan çıkınca gelir, boş alana söylenmez', async (p) => {
+        const email = p.getByRole('textbox', { name: /^Email/ });
+        await email.fill('deniz@');
+        await email.blur();
+        await see(p, 'Write the full address, with @ and a dot.');
+        if (await p.getByText('Follow both rules below.').count()) throw new Error('boş bırakılan şifreye hata söylendi');
+      }],
+      ['kod gider', async (p) => {
+        await p.getByRole('textbox', { name: /^Email/ }).fill('deniz@example.com');
+        await p.getByLabel('Password', { exact: true }).fill('example-2026');
+        await press(p, 'Send me a code');
+        await see(p, /We sent it to deniz@example.com/);
+      }],
+      ['yanlış kod yerinde söylenir, uyarı kaydırmadan görünür', async (p) => {
+        await p.getByRole('textbox', { name: /^Code from the email/ }).fill('000000');
+        await see(p, /This is not the code we sent/);
+        const box = (await p.getByText(/This is not the code we sent/).last().boundingBox())!;
+        if (box.y < 0 || box.y + box.height > p.viewportSize()!.height) throw new Error('uyarı ekranın dışında kaldı');
+      }],
+      ['kod beklenirken geri dönülür: adres yerinde, odak onda', async (p) => {
+        const email = p.getByRole('textbox', { name: /^Email/ });
+        await press(p, 'Back');
+        await email.waitFor();
+        if ((await email.inputValue()) !== 'deniz@example.com' || !(await email.evaluate((field) => field === document.activeElement))) throw new Error('adres düzeltilmeye hazır değil');
+        await press(p, 'Send me a code');
+        await see(p, /We sent it to deniz@example.com/);
+      }],
+      ['doğru kod sonraki adımı kendisi açar', async (p) => { await p.getByRole('textbox', { name: /^Code from the email/ }).fill('123456'); await see(p, 'Learning time'); }],
+      ['geri dönünce yazılanlar durur, kod yeniden istenmez', async (p) => {
+        await press(p, 'Back');
+        await see(p, 'This address is confirmed.');
+        if ((await p.getByRole('textbox', { name: /^Email/ }).inputValue()) !== 'deniz@example.com') throw new Error('e-posta silindi');
+        await press(p, 'Continue');
+        await see(p, 'Learning time');
+      }],
+      ['eksikler sayılır', async (p) => { await p.waitForTimeout(500); await press(p, 'Continue'); await see(p, '2 things to fix'); }],
+      ['yazarken ekran çevrilir: odak ve yazı yerinde kalır, düzelen alan sayılmaz', async (p) => {
+        const { width, height } = p.viewportSize()!;
+        const nickname = p.getByRole('textbox', { name: /^Nickname/ });
+        await nickname.fill('Ad');
+        for (const turned of [{ width: height, height: width }, { width, height }]) { await p.setViewportSize(turned); await p.waitForTimeout(300); }
+        await p.keyboard.type('a');
+        if ((await nickname.inputValue()) !== 'Ada') throw new Error('ekran çevrilince form yeniden kuruldu');
+        await see(p, '1 thing to fix');
+      }],
+      ['resim de seçilince eksik kalmaz', async (p) => { await press(p, 'Picture: Cat'); await p.getByText('1 thing to fix').waitFor({ state: 'hidden' }); await press(p, 'Continue'); await see(p, 'Your choices'); }],
+      ['dil yerinde değişir', async (p) => { await p.waitForTimeout(500); for (const [language, title] of [['Türkçe', 'Seçtikleriniz'], ['English', 'Your choices']] as const) { await p.getByRole('radio', { name: language }).click({ force: true }); await see(p, title); } }],
+      ['hesap kurulur, sıra çocuktadır', async (p) => { await press(p, 'Create the account'); await see(p, 'Ada is next.'); await p.waitForTimeout(600); if (!(await uncovered(p, /^Open the map$/))) throw new Error('"Open the map" ilk ekranda görünmüyor'); }],
+    ],
     'ogretmen-paneli': [['sınıf', (p) => see(p, /Class|4B/)], ['görev verilir', async (p) => { await press(p, /Give a task to/); await press(p, 'Give the task'); }], ['rapor', async (p) => { await p.waitForTimeout(600); await press(p, 'Report'); }], ['baskı', (p) => press(p, 'To print')]],
   };
   let steps = 0;
