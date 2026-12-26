@@ -1,0 +1,41 @@
+07:26:50.815 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+07:26:50.816 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+07:26:50.818 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+07:26:50.818 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+07:26:50.818 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run common/open.yaml RUNNING
+07:26:50.819 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+07:26:50.820 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+07:26:50.820 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+07:26:50.820 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+07:26:50.820 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+07:26:50.820 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.tofygo.designsystem" (launch arguments: {tofy=story?id=${STORY}&theme=light}) RUNNING
+07:26:52.861 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.tofygo.designsystem
+07:26:52.861 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.tofygo.designsystem app during launch
+07:26:57.059 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.tofygo.designsystem" (launch arguments: {tofy=story?id=${STORY}&theme=light}) COMPLETED
+07:26:57.060 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS COMPLETED
+07:26:57.060 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+07:26:57.060 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+07:26:57.060 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID SKIPPED
+07:26:57.060 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${FIRST}" is visible RUNNING
+07:27:07.014 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${FIRST}" is visible COMPLETED
+07:27:07.018 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run common/open.yaml COMPLETED
+07:27:07.019 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Email.*" RUNNING
+07:27:08.041 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Email, title=, value=, text=, hintText=name@example.com, resource-id=, bounds=[72,158][362,182], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=72, y=158, width=290, height=24))
+07:27:08.805 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+07:27:08.806 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (217, 170) using hierarchy based logic for wait
+07:27:08.806 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:27:08.807 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:27:10.315 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+07:27:10.315 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Email.*" COMPLETED
+07:27:10.316 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Input text ada@example.com RUNNING
+07:27:10.316 [ INFO] maestro.Maestro.inputText: Inputting text: ada@example.com
+07:27:15.288 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Input text ada@example.com COMPLETED
+07:27:15.289 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*ada@example.com.*" is visible RUNNING
+07:27:16.453 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*ada@example.com.*" is visible COMPLETED
+07:27:16.453 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot yazi-alani RUNNING
+07:27:16.456 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:27:16.457 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:27:16.889 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot yazi-alani COMPLETED
+07:27:16.890 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+07:27:16.890 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandSkipped: null
+07:27:16.890 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID SKIPPED

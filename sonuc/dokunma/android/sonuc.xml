@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="15" failures="0" time="333.392" timestamp="2026-12-26T06:37:36">
+    <testcase id="DropdownMenu açılır, seçince ve dışına dokununca kapanır" name="DropdownMenu açılır, seçince ve dışına dokununca kapanır" classname="DropdownMenu açılır, seçince ve dışına dokununca kapanır" file="apps/mobile/touch/menu.yaml" time="24.921" timestamp="2026-12-26T06:37:36" status="SUCCESS"/>
+    <testcase id="TextField’a yazılır" name="TextField’a yazılır" classname="TextField’a yazılır" file="apps/mobile/touch/text-field.yaml" time="15.91" timestamp="2026-12-26T06:38:01" status="SUCCESS"/>
+    <testcase id="Klavye açılınca odaktaki alan ve alttaki buton üstünde kalır" name="Klavye açılınca odaktaki alan ve alttaki buton üstünde kalır" classname="Klavye açılınca odaktaki alan ve alttaki buton üstünde kalır" file="apps/mobile/touch/keyboard.yaml" time="14.088" timestamp="2026-12-26T06:38:17" status="SUCCESS"/>
+    <testcase id="Combobox’ta yazarak aranır ve seçilir" name="Combobox’ta yazarak aranır ve seçilir" classname="Combobox’ta yazarak aranır ve seçilir" file="apps/mobile/touch/combobox.yaml" time="60.444" timestamp="2026-12-26T06:38:31" status="SUCCESS"/>
+    <testcase id="Select uzun listeyi seçili satırdan açar" name="Select uzun listeyi seçili satırdan açar" classname="Select uzun listeyi seçili satırdan açar" file="apps/mobile/touch/select.yaml" time="11.697" timestamp="2026-12-26T06:39:32" status="SUCCESS"/>
+    <testcase id="SwipeActions satırı kayar, menüsü açılır" name="SwipeActions satırı kayar, menüsü açılır" classname="SwipeActions satırı kayar, menüsü açılır" file="apps/mobile/touch/swipe.yaml" time="12.814" timestamp="2026-12-26T06:39:44" status="SUCCESS"/>
+    <testcase id="PullToRefresh çekince ve butonla yeniler" name="PullToRefresh çekince ve butonla yeniler" classname="PullToRefresh çekince ve butonla yeniler" file="apps/mobile/touch/pull.yaml" time="16.823" timestamp="2026-12-26T06:39:56" status="SUCCESS"/>
+    <testcase id="Soru ekranı, ikinci yanlışta ipucu açık gelir" name="Soru ekranı, ikinci yanlışta ipucu açık gelir" classname="Soru ekranı, ikinci yanlışta ipucu açık gelir" file="apps/mobile/touch/hint.yaml" time="33.713" timestamp="2026-12-26T06:40:13" status="SUCCESS"/>
+    <testcase id="Soru, yeniden dene, doğru şık" name="Soru, yeniden dene, doğru şık" classname="Soru, yeniden dene, doğru şık" file="apps/mobile/touch/answer.yaml" time="19.427" timestamp="2026-12-26T06:40:47" status="SUCCESS"/>
+    <testcase id="Gerçek ses çalar, biter, yeniden çalar" name="Gerçek ses çalar, biter, yeniden çalar" classname="Gerçek ses çalar, biter, yeniden çalar" file="apps/mobile/touch/sound.yaml" time="30.118" timestamp="2026-12-26T06:41:06" status="SUCCESS"/>
+    <testcase id="Storybook listesi açılır, aranan hikâye gelir" name="Storybook listesi açılır, aranan hikâye gelir" classname="Storybook listesi açılır, aranan hikâye gelir" file="apps/mobile/touch/storybook.yaml" time="21.71" timestamp="2026-12-26T06:41:36" status="SUCCESS"/>
+    <testcase id="Dialog açılır, butonuyla kapanır" name="Dialog açılır, butonuyla kapanır" classname="Dialog açılır, butonuyla kapanır" file="apps/mobile/touch/dialog.yaml" time="12.701" timestamp="2026-12-26T06:41:58" status="SUCCESS"/>
+    <testcase id="Sheet açılır, butonuyla ve çekilerek kapanır" name="Sheet açılır, butonuyla ve çekilerek kapanır" classname="Sheet açılır, butonuyla ve çekilerek kapanır" file="apps/mobile/touch/sheet.yaml" time="12.989" timestamp="2026-12-26T06:42:11" status="SUCCESS"/>
+    <testcase id="Raporda satıra dokununca panel açılır" name="Raporda satıra dokununca panel açılır" classname="Raporda satıra dokununca panel açılır" file="apps/mobile/touch/report.yaml" time="13.349" timestamp="2026-12-26T06:42:24" status="SUCCESS"/>
+    <testcase id="Video sonuna kadar oynar, yeniden oynar" name="Video sonuna kadar oynar, yeniden oynar" classname="Video sonuna kadar oynar, yeniden oynar" file="apps/mobile/touch/video.yaml" time="32.56" timestamp="2026-12-26T06:42:37" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

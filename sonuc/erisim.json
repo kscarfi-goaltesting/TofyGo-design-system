@@ -1,0 +1,17 @@
+{
+ "unnamed": [],
+ "trees": {
+  "video-player--default": [
+   {
+    "role": "Button",
+    "name": "Play",
+    "from": "label",
+    "state": [
+     "enabled",
+     "focusable"
+    ],
+    "bounds": "[457,384][625,552]"
+   }
+  ]
+ }
+}

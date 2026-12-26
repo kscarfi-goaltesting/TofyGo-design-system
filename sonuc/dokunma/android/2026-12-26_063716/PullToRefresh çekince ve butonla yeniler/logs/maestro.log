@@ -1,0 +1,69 @@
+06:39:56.933 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+06:39:56.933 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+06:39:56.934 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+06:39:56.934 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+06:39:56.934 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run common/open.yaml RUNNING
+06:39:56.934 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+06:39:56.934 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+06:39:56.934 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+06:39:56.934 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+06:39:56.934 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+06:39:56.935 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+06:39:56.935 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS SKIPPED
+06:39:56.935 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+06:39:56.935 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Stop com.tofygo.designsystem RUNNING
+06:39:56.935 [ INFO] maestro.Maestro.stopApp$lambda$7: Stopping app com.tofygo.designsystem
+06:39:56.987 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Stop com.tofygo.designsystem COMPLETED
+06:39:56.987 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open tofygo://story?id=${STORY}&theme=light RUNNING
+06:39:57.027 [ INFO] maestro.Maestro.openLink: Opening link tofygo://story?id=pull-to-refresh--default&theme=light for app: com.tofygo.designsystem with autoVerify config as false
+06:40:00.059 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open tofygo://story?id=${STORY}&theme=light COMPLETED
+06:40:00.060 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID COMPLETED
+06:40:00.060 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${FIRST}" is visible RUNNING
+06:40:00.124 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${FIRST}" is visible COMPLETED
+06:40:00.124 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run common/open.yaml COMPLETED
+06:40:00.124 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Up to date" is not visible RUNNING
+06:40:01.201 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Up to date" is not visible COMPLETED
+06:40:01.202 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swiping in DOWN direction on "Ada.*" RUNNING
+06:40:01.272 [ INFO] maestro.Maestro.swipe: Swiping DOWN from point: Point(x=504, y=789)
+06:40:05.107 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swiping in DOWN direction on "Ada.*" COMPLETED
+06:40:05.108 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot cekme RUNNING
+06:40:05.108 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+06:40:05.108 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+06:40:05.211 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot cekme COMPLETED
+06:40:05.211 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Up to date" is visible RUNNING
+06:40:05.279 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Up to date" is visible COMPLETED
+06:40:05.279 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run common/open.yaml RUNNING
+06:40:05.279 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+06:40:05.279 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+06:40:05.279 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+06:40:05.279 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+06:40:05.279 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+06:40:05.280 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+06:40:05.280 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS SKIPPED
+06:40:05.280 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+06:40:05.280 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Stop com.tofygo.designsystem RUNNING
+06:40:05.280 [ INFO] maestro.Maestro.stopApp$lambda$7: Stopping app com.tofygo.designsystem
+06:40:05.319 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Stop com.tofygo.designsystem COMPLETED
+06:40:05.320 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open tofygo://story?id=${STORY}&theme=light RUNNING
+06:40:05.323 [ INFO] maestro.Maestro.openLink: Opening link tofygo://story?id=pull-to-refresh--default&theme=light for app: com.tofygo.designsystem with autoVerify config as false
+06:40:08.129 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open tofygo://story?id=${STORY}&theme=light COMPLETED
+06:40:08.129 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID COMPLETED
+06:40:08.129 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${FIRST}" is visible RUNNING
+06:40:08.168 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${FIRST}" is visible COMPLETED
+06:40:08.168 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run common/open.yaml COMPLETED
+06:40:08.168 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Refresh" is visible RUNNING
+06:40:08.235 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Refresh" is visible COMPLETED
+06:40:08.235 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Up to date" is not visible RUNNING
+06:40:09.303 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Up to date" is not visible COMPLETED
+06:40:09.303 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Refresh" RUNNING
+06:40:09.377 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Refresh, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[795,416][945,466], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=795, y=416, width=150, height=50))
+06:40:10.564 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+06:40:10.564 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (870, 441) using hierarchy based logic for wait
+06:40:12.680 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+06:40:12.680 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Refresh" COMPLETED
+06:40:12.680 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Up to date" is visible RUNNING
+06:40:13.492 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Up to date" is visible COMPLETED
+06:40:13.492 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot cekme-bitti RUNNING
+06:40:13.493 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+06:40:13.493 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+06:40:13.597 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot cekme-bitti COMPLETED

@@ -1,0 +1,77 @@
+07:27:19.840 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+07:27:19.840 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+07:27:19.841 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+07:27:19.842 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+07:27:19.842 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run common/open.yaml RUNNING
+07:27:19.843 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+07:27:19.843 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+07:27:19.844 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+07:27:19.844 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+07:27:19.844 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+07:27:19.844 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.tofygo.designsystem" (launch arguments: {tofy=story?id=${STORY}&theme=light}) RUNNING
+07:27:21.872 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.tofygo.designsystem
+07:27:21.872 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.tofygo.designsystem app during launch
+07:27:24.838 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.tofygo.designsystem" (launch arguments: {tofy=story?id=${STORY}&theme=light}) COMPLETED
+07:27:24.838 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS COMPLETED
+07:27:24.839 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+07:27:24.839 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+07:27:24.839 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID SKIPPED
+07:27:24.839 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${FIRST}" is visible RUNNING
+07:27:34.437 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${FIRST}" is visible COMPLETED
+07:27:34.437 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run common/open.yaml COMPLETED
+07:27:34.437 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Type a city" RUNNING
+07:27:35.528 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=City, title=, value=Type a city, text=Type a city, hintText=, resource-id=, bounds=[24,117][378,165], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=117, width=354, height=48))
+07:27:36.214 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+07:27:36.215 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 141) using hierarchy based logic for wait
+07:27:36.216 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:27:36.216 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:27:39.602 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+07:27:39.602 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Type a city" COMPLETED
+07:27:39.602 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Adana" is visible RUNNING
+07:27:41.014 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Adana" is visible COMPLETED
+07:27:41.014 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+07:27:41.015 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+07:27:41.015 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:27:41.016 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:27:41.454 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:27:41.454 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:27:47.880 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+07:27:47.885 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot arama-acik RUNNING
+07:27:47.899 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:27:47.903 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:27:48.541 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot arama-acik COMPLETED
+07:27:48.542 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+07:27:48.543 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandSkipped: null
+07:27:48.543 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID SKIPPED
+07:27:48.544 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Input text izm RUNNING
+07:27:48.545 [ INFO] maestro.Maestro.inputText: Inputting text: izm
+07:27:53.606 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Input text izm COMPLETED
+07:27:53.606 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "İzmir" is visible RUNNING
+07:27:54.822 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "İzmir" is visible COMPLETED
+07:27:54.822 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Adana" is not visible RUNNING
+07:27:57.486 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Adana" is not visible COMPLETED
+07:27:57.487 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot arama RUNNING
+07:27:57.489 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:27:57.489 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:27:57.941 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot arama COMPLETED
+07:27:57.942 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "İzmir" RUNNING
+07:28:00.092 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=İzmir, title=, value=, text=, hintText=, resource-id=, bounds=[8,268][394,316], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=8, y=268, width=386, height=48))
+07:28:03.238 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+07:28:03.240 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 292) using hierarchy based logic for wait
+07:28:03.242 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:28:03.243 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:28:06.579 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+07:28:06.580 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "İzmir" COMPLETED
+07:28:06.580 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+07:28:06.581 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+07:28:06.581 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:28:06.581 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:28:07.350 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:28:07.350 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:28:11.644 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+07:28:11.647 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*İzmir" is visible RUNNING
+07:28:12.438 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*İzmir" is visible COMPLETED
+07:28:12.438 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot arama-secildi RUNNING
+07:28:12.441 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:28:12.442 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:28:12.778 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot arama-secildi COMPLETED

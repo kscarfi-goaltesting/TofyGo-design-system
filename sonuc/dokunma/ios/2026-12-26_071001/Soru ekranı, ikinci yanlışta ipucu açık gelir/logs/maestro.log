@@ -1,0 +1,93 @@
+07:21:13.204 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+07:21:13.217 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+07:21:13.222 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+07:21:13.222 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+07:21:13.222 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run common/open.yaml RUNNING
+07:21:13.242 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+07:21:13.242 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+07:21:13.242 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+07:21:13.253 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+07:21:13.266 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is IOS RUNNING
+07:21:13.267 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.tofygo.designsystem" (launch arguments: {tofy=story?id=${STORY}&theme=light}) RUNNING
+07:21:16.142 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.tofygo.designsystem
+07:21:16.142 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.tofygo.designsystem app during launch
+07:21:20.236 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.tofygo.designsystem" (launch arguments: {tofy=story?id=${STORY}&theme=light}) COMPLETED
+07:21:20.236 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is IOS COMPLETED
+07:21:20.237 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when Platform is ANDROID RUNNING
+07:21:20.237 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+07:21:20.237 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when Platform is ANDROID SKIPPED
+07:21:20.237 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "${FIRST}" is visible RUNNING
+07:21:30.495 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "${FIRST}" is visible COMPLETED
+07:21:30.496 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run common/open.yaml COMPLETED
+07:21:30.497 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Show a hint" is not visible RUNNING
+07:21:32.606 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Show a hint" is not visible COMPLETED
+07:21:32.607 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "A science fair.*" RUNNING
+07:21:33.563 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=A science fair, title=, value=radio button, unchecked, text=radio button, unchecked, hintText=, resource-id=, bounds=[24,342][378,406], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=342, width=354, height=64))
+07:21:34.414 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+07:21:34.416 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 374) using hierarchy based logic for wait
+07:21:34.417 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:21:34.417 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:21:40.903 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+07:21:40.904 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "A science fair.*" COMPLETED
+07:21:40.904 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Not yet. Listen once more." is visible RUNNING
+07:21:41.874 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Not yet. Listen once more." is visible COMPLETED
+07:21:41.875 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Listen" RUNNING
+07:21:42.722 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Listen, title=, value=, text=, hintText=, resource-id=, bounds=[24,784][378,840], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=784, width=354, height=56))
+07:21:43.586 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+07:21:43.588 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 812) using hierarchy based logic for wait
+07:21:43.588 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:21:43.588 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:21:46.342 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+07:21:46.342 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Listen" COMPLETED
+07:21:46.343 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Not yet. Listen once more." is not visible RUNNING
+07:21:47.983 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Not yet. Listen once more." is not visible COMPLETED
+07:21:47.983 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "A sports game.*" RUNNING
+07:21:48.876 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=A sports game, title=, value=radio button, unchecked, text=radio button, unchecked, hintText=, resource-id=, bounds=[24,422][378,486], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=422, width=354, height=64))
+07:21:50.547 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+07:21:50.548 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 454) using hierarchy based logic for wait
+07:21:50.548 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:21:50.548 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:21:53.643 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+07:21:53.644 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "A sports game.*" COMPLETED
+07:21:53.644 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Show a hint" RUNNING
+07:21:54.493 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Show a hint, title=, value=, text=, hintText=, resource-id=, bounds=[24,784][378,840], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=784, width=354, height=56))
+07:21:55.298 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+07:21:55.300 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 812) using hierarchy based logic for wait
+07:21:55.300 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:21:55.300 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:22:01.314 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+07:22:01.316 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Show a hint" COMPLETED
+07:22:01.317 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*Listen for the word.*" is visible RUNNING
+07:22:02.069 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*Listen for the word.*" is visible COMPLETED
+07:22:02.069 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Hide the hint" is visible RUNNING
+07:22:02.865 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Hide the hint" is visible COMPLETED
+07:22:02.865 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot ipucu-1-acik RUNNING
+07:22:02.866 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:22:02.867 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:22:03.171 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot ipucu-1-acik COMPLETED
+07:22:03.171 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "A school trip.*" RUNNING
+07:22:04.009 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=A school trip, title=, value=radio button, unchecked, text=radio button, unchecked, hintText=, resource-id=, bounds=[24,262][378,326], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=262, width=354, height=64))
+07:22:04.685 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+07:22:04.686 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 294) using hierarchy based logic for wait
+07:22:04.687 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:22:04.687 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:22:08.228 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+07:22:08.228 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "A school trip.*" COMPLETED
+07:22:08.228 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Yes! That’s the one." is visible RUNNING
+07:22:09.190 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Yes! That’s the one." is visible COMPLETED
+07:22:09.190 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Next" RUNNING
+07:22:10.163 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Next, title=, value=, text=, hintText=, resource-id=, bounds=[24,784][378,840], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=784, width=354, height=56))
+07:22:11.161 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+07:22:11.162 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 812) using hierarchy based logic for wait
+07:22:11.162 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:22:11.163 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:22:13.814 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+07:22:13.814 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Next" COMPLETED
+07:22:13.814 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "When does the bus leave?" is visible RUNNING
+07:22:14.633 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "When does the bus leave?" is visible COMPLETED
+07:22:14.633 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*Listen for the word.*" is not visible RUNNING
+07:22:16.290 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*Listen for the word.*" is not visible COMPLETED
+07:22:16.290 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot ipucu-2-sonraki-soru RUNNING
+07:22:16.291 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:22:16.292 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:22:16.793 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot ipucu-2-sonraki-soru COMPLETED
