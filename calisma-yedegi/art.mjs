@@ -1,0 +1,13 @@
+import { createRequire } from 'node:module';
+import { readFileSync, readdirSync } from 'node:fs';
+const { chromium } = createRequire('/home/user/tofygo-design-system/packages/react/package.json')('playwright');
+const A='/home/user/tofygo-design-system/packages/art/assets/';
+const M='/home/user/tofygo-design-system/packages/motion/assets/';
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1500, height: 1000 } });
+const uri=(f)=>`data:${f.endsWith('webp')?'image/webp':'image/svg+xml'};base64,${readFileSync(f).toString('base64')}`;
+const list=[A+'city-view/istanbul.svg',A+'city-view/london.svg',A+'paw-window/empty.webp',A+'paw-window/tofy.webp',A+'paw/paw.svg',A+'pattern/day.svg',A+'pattern/night.svg',A+'scene/night-train.svg',A+'scene/world-map.svg',A+'scene/istanbul.svg',A+'lockup/horizontal.svg',A+'lockup/horizontal-on-dark.svg',A+'logo/primary.svg',A+'stamp/istanbul.svg',A+'printed-stamp/istanbul.svg',A+'neighbour/girl-with-umbrella.svg',...['hello','peek-in','breathe','point','walk','think','rest','speak','listen'].map(n=>M+'still/'+n+'.svg')];
+await p.setContent('<body style="margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;background:#ddd">'+list.map(f=>`<div><img src="${uri(f)}" style="width:100%;height:220px;object-fit:contain;background:#E3DDFC"><br>${f.split('/').slice(-2).join('/')} ${readFileSync(f).length}</div>`).join(''));
+await p.waitForTimeout(500);
+await p.screenshot({path:'kitap/art.png',fullPage:true});
+await b.close();

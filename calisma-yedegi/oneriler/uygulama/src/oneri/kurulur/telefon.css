@@ -1,0 +1,17 @@
+/* Parçalar kaydıkça gelir, geri kaydırınca gider. Geçiş olduğu için yarıda dönebilir. */
+.on-kurulur__ekran .ds-safe-area-screen__content > * {
+  transition:
+    transform var(--ds-motion-slide),
+    opacity var(--ds-motion-fade);
+}
+
+.on-kurulur__ekran[data-durak='1'] .ds-safe-area-screen__content > * {
+  opacity: 0;
+  transform: translateY(var(--ds-space-lg));
+}
+
+/* Azaltılmış harekette parça yerinde belirir. */
+[data-motion='reduce'] .on-kurulur__ekran .ds-safe-area-screen__content > * {
+  transition: opacity var(--ds-motion-reduced);
+  transform: none;
+}

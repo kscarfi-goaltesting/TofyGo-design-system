@@ -1,0 +1,12 @@
+import {ac,sayfa,OUT} from './film.mjs';
+const b=await ac();
+const uy=(p,koyu)=>p.evaluate(koyu=>{ const c=koyu?{z:'#241640',d:'#3a2462',k:'#a98ae0',y:'#4a3175'}:{z:'#f7f5ff',d:'#ffffff',k:'#8066b4',y:'#e3ddfc'};
+  for(const e of document.querySelectorAll('.ds-answer-option')){ const dogru=e.getAttribute('aria-checked')==='true'&&/Yes/.test(e.innerText); const r=e.getBoundingClientRect(), W=r.width,H=r.height,x=60,n=9,R=16; e.style.border='0'; e.style.background='transparent'; e.style.paddingLeft='80px';
+    const yol=`M${R+1} 1H${x-n}A${n} ${n} 0 0 0 ${x+n} 1H${W-R-1}A${R} ${R} 0 0 1 ${W-1} ${R+1}V${H-R-1}A${R} ${R} 0 0 1 ${W-R-1} ${H-1}H${x+n}A${n} ${n} 0 0 0 ${x-n} ${H-1}H${R+1}A${R} ${R} 0 0 1 1 ${H-R-1}V${R+1}A${R} ${R} 0 0 1 ${R+1} 1Z`;
+    const cid='k'+Math.random().toString(36).slice(2); const dolgu=dogru?'#c8f0d0':c.d, kenar=dogru?'#2f6b3b':c.k, kocan=dogru?'#57b269':c.y;
+    const pati=(f)=>`<g fill="${f}" transform="translate(16 19) scale(.1)"><ellipse cx="44" cy="100" rx="30" ry="38" transform="rotate(-18 44 100)"/><ellipse cx="106" cy="52" rx="30" ry="40"/><ellipse cx="178" cy="52" rx="30" ry="40"/><ellipse cx="240" cy="100" rx="30" ry="38" transform="rotate(18 240 100)"/><path d="M142 112c62 0 98 40 98 76 0 32-22 46-50 46-18 0-32-7-48-7s-30 7-48 7c-28 0-50-14-50-46 0-36 36-76 98-76z"/></g>`;
+    const s=document.createElement('div'); s.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="position:absolute;left:0;top:0;z-index:-1"><defs><clipPath id="${cid}"><path d="${yol}"/></clipPath></defs><path d="${yol}" fill="${dolgu}"/><rect x="0" y="0" width="${x}" height="${H}" fill="${kocan}" clip-path="url(#${cid})"/><path d="${yol}" fill="none" stroke="${kenar}" stroke-width="2"/><path d="M${x} ${n+6}V${H-n-6}" stroke="${kenar}" stroke-width="2" stroke-dasharray="4 5"/>${pati(dogru?c.z:c.k)}</svg>`; e.style.isolation='isolate'; e.prepend(s.firstElementChild); } },koyu);
+try{
+  let p=await sayfa(b,'ekranlar-soru--default',{wait:1100}); await uy(p,false); await p.waitForTimeout(300); await p.screenshot({path:OUT+'sonra-bilet-390.png'}); await p.context().close();
+  p=await sayfa(b,'ekranlar-soru--default',{wait:1100}); await p.getByRole('radio',{name:'A school trip'}).click(); await p.waitForTimeout(1200); await uy(p,false); await p.waitForTimeout(300); await p.screenshot({path:OUT+'sonra-bilet-dogru-390.png'}); await p.context().close();
+} catch(e){console.log('HATA',String(e).slice(0,300));} finally { await b.close(); }

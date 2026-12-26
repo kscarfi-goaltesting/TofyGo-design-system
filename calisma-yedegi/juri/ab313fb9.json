@@ -1,0 +1,558 @@
+{
+ "puanlar": [
+  {
+   "alan": "Giriş: kitap ana sayfası",
+   "hal": "/, 1280x800, 820 ve 390, açık ve koyu",
+   "puan": 8,
+   "neden": "Tofy, dev pati ve üç gerçek ekran ürünü ilk bakışta anlatıyor. Her bölüm kendi rengini ve resmini taşıyor. Zayıf yer: Başlangıç kartının solu ve 580x787 piksellik Metin kartı neredeyse boş. Üç marka ve canlı araçlar bu sayfada hiç anılmıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kitap-ana-1280-t2000.png"
+  },
+  {
+   "alan": "Giriş: Storybook başlangıcı",
+   "hal": "baslangic--belge, 1280 ve 390, açık",
+   "puan": 6.5,
+   "neden": "Kapak markalı; rol sekmeleri ve üç adımlı kurulum işe yarıyor. 'Bütün bileşenler' 140 yazı bağlantısından oluşuyor; hiçbiri neye benzediğini göstermiyor. Sayılar kartının sağ üçte biri boş.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/d-baslangic--belge-1280-05.png"
+  },
+  {
+   "alan": "Gezinme: kitap",
+   "hal": "Menü, içindekiler, önceki ve sonraki; 1280 ve 390",
+   "puan": 7,
+   "neden": "Yedi bölüm tek bakışta okunuyor; pati izli içindekiler nerede olduğunuzu söylüyor. Taranan 3.765 adreste kırık bağlantı çıkmadı. Zayıf yer: yedi bölümün ikonu aynı pati, yalnızca rengi değişiyor. Storybook'taki araçlara giden yol yok.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/menu-1280.png"
+  },
+  {
+   "alan": "Gezinme: Storybook",
+   "hal": "Yan menü, araç satırı, bölüm çubuğu; 1280 ve 390",
+   "puan": 6,
+   "neden": "Bileşen sayfasındaki on iki bölümlük yapışkan çubuk sitenin en iyi gezinme parçası. 390'da araç satırı sağa taşıyor ve menü en alttaki ince satırda saklı. Kitaba dönen tek bağlantı Markalar sayfasında.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/yon-par-letter-tile-390.png"
+  },
+  {
+   "alan": "Bileşen sayfası: Storybook",
+   "hal": "14 sayfa baştan sona, Parçaları ve Tek bakışta 140 sayfada; 1280 ve 390",
+   "puan": 7.5,
+   "neden": "On iki bölüm hep aynı sırada; ne zaman kullanılacağı ve canlı örnek ilk ekranda. Parça ve ölçü çizimi, yavaş oynayan hareket, ses, klavye ve iki platformun kodu yerinde. Puanı düşüren: Tek bakışta tablolarının bir kısmı bozuk, gerçek ekran çoğu sayfada yok. Sınıf adları paketteki adlarla aynı değil.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/d-alert-dialog--belge-1280-00.png"
+  },
+  {
+   "alan": "Bileşen sayfası: kitap",
+   "hal": "Button, FlashCard, Table, SpeakButton, Stamp; 1280 ve 390, açık",
+   "puan": 6.5,
+   "neden": "Okuma sırası sakin, cümleler kısa, kod kopyalama çalışıyor. Kapaklar aynı pati; bileşenin kendisi kapakta yok. 'Ne zaman kullanılır' ilk ekranın altında kalıyor. Ölçü çizimi, durum tablosu ve gerçek ekran yalnızca Storybook'ta.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kapak-flash-card-1280.png"
+  },
+  {
+   "alan": "Bileşen dizini: kitap",
+   "hal": "/bilesenler/, 1280 ve 390, açık",
+   "puan": 5.5,
+   "neden": "On üç büyük kartta aynı pati var, altında 140 satırlık resimsiz tablo geliyor. Süzgeç yok; sayfa 1280'de 13.070, 390'da 27.064 piksel. Grup sayfalarındaki önizlemeler iyi, ama bir tık içeride.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kbil-liste-1280.png"
+  },
+  {
+   "alan": "Temel sayfalar",
+   "hal": "Storybook'taki 17 temel sayfa ve Katkı; 1280 ve 390, yer yer koyu",
+   "puan": 8,
+   "neden": "Renk, Hareket, Ses, Performans ve Koyu mod anlatmak yerine gösteriyor. Cümleler kısa, kuralın nedeni yanında. Zayıf yer: 390'da Boşluk sayfasının Doğru örneği kendisi bozuk. İkonlar sayfasında seçilen ikonun cevabı ekran dışında kalıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/d-temel-renk--belge-1280-00.png"
+  },
+  {
+   "alan": "Ses stüdyosu",
+   "hal": "temel-ses--belge, 1280 ve 390, açık",
+   "puan": 8.5,
+   "neden": "Görüntü, ses ve titreşim aynı cetvelde; aralarındaki fark milisaniye olarak yazıyor. Yavaş oynatma ve cihaz seçimi çalışıyor. Zayıf yer: her seçimde yeniden ölçüyor, 'Şehir bitti' dört saniyeye yakın bekletiyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/st-1.png",
+   "yeterli": "Bildiğim tasarım sistemi sitelerinde eşi yok. Tek düzeltme bekleme süresi; onu kusurlara yazdım."
+  },
+  {
+   "alan": "Arama: kitap",
+   "hal": "Arama penceresi, 40 kadar söz; 1280 ve 390",
+   "puan": 5.5,
+   "neden": "Hızlı açılıyor, klavyeyle geziliyor ve eşleşen harfleri işaretliyor. 'modal', 'snackbar', '#8350da' ve token adları boş dönüyor. Sonucun türü yazmıyor; 'toast' üç satırda aynı adı veriyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/ara-modal-1280.png"
+  },
+  {
+   "alan": "Arama: Storybook",
+   "hal": "Yan menüdeki arama kutusu; 1280",
+   "puan": 5.5,
+   "neden": "'buton', 'renk' ve 'dialog' bulunuyor. 'modal', 'takvim', 'snackbar' ve 'fill.primary' için sonuç yok. Boş cevap yalnızca adların İngilizce olduğunu söylüyor; 'modal' zaten İngilizce.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/sb-ara-modal.png"
+  },
+  {
+   "alan": "Token izi ve Token gezgini",
+   "hal": "button--belge ve temel-tokenlar--belge; 1280 ve 390",
+   "puan": 7,
+   "neden": "Canlı butona dokununca ham değer, anlamsal ad ve bileşen adı yan yana açılıyor. Token'dan bileşene dönüş de çalışıyor; iz iki yönlü. Zayıf yer: gezginde seçim bir tık geriden geliyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/iz-yonetici-1280.png"
+  },
+  {
+   "alan": "Atomik harita",
+   "hal": "temel-harita--belge, Storybook içinde; 1280 ve 390",
+   "puan": 5,
+   "neden": "Fikir doğru: ekran, bileşen, parça ve token aynı yüzeyde bağlanıyor. Storybook içinde bir ada dokunmak seçimi değiştirmiyor; sayfanın ana sözü tutulmuyor. Bağlar 400 kadar yazı çipinde, hiç resim yok.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/harita-yonetici-kanit.png"
+  },
+  {
+   "alan": "Markalar sayfası",
+   "hal": "temel-markalar--belge; web ve native, açık ve koyu; 1280 ve 390",
+   "puan": 8.5,
+   "neden": "Aynı ekran üç markada yan yana duruyor ve gerçekten çalışıyor. Ekran, platform ve tema seçimi üçünü birlikte değiştiriyor. Sistemin gücünü tek bakışta kanıtlayan sayfa bu.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/marka-1.png",
+   "yeterli": "Sayfa işini eksiksiz yapıyor. Önerim yalnızca bu gücün ana sayfada da görünmesi."
+  },
+  {
+   "alan": "Yeni marka kılavuzu",
+   "hal": "/baslangic/yeni-marka/, 1280 ve 390, açık",
+   "puan": 8,
+   "neden": "Ne istendiği, yedi adım, boş alanda ne olacağı ve bitti ölçütü tek sayfada. 390'da da rahat okunuyor. Zayıf yer: Başlarken sayfasında kartı yok; onu yalnızca menüde gören buluyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kym-1280-00.png",
+   "yeterli": "Adımlar kopyalanan komutlarla ilerliyor ve sonuç resimle görünüyor. Yeni bir fikre değil, kendisine giden bir karta ihtiyacı var."
+  },
+  {
+   "alan": "Telefonda okunuşu",
+   "hal": "390x844; 169 Storybook sayfası taramayla, kitabın ana sayfaları gözle",
+   "puan": 7,
+   "neden": "Hiçbir sayfa yana taşmıyor; 14 pikselin altında yalnızca yedi kod parçası var. Zayıf yer: sekiz parça çiziminin numaraları ekran dışında ve kaydırma ipucu yok. Token listesi 49.593, İkonlar 13.000 piksel kadar sürüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/filt-parca-390.png"
+  },
+  {
+   "alan": "İlk yükleniş: kitap",
+   "hal": "Ana sayfa, yerel sunucu, 1280, 820 ve 390",
+   "puan": 8.5,
+   "neden": "Sayfa 200 ile 270 ms arasında hazır. Zıplama ve konsol hatası görmedim. Yavaş ağda ölçmedim.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kitap-ana-1280-t2000.png",
+   "yeterli": "İlk ekran tek seferde geliyor; burada görünür bir kazanç bulmadım."
+  },
+  {
+   "alan": "İlk yükleniş: Storybook",
+   "hal": "Başlangıç, yerel sunucu, 1280 ve 390",
+   "puan": 6.5,
+   "neden": "Menü hemen geliyor, içerik alanı birinci saniyede hâlâ boş. 2,5 saniyede her şey yerinde. 175 istek yerelde hızlı; yavaş ağda ne olacağını ölçmedim.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/sb-ilk-1280-t1000.png",
+   "yeterli": "Bekleme kısa ve Storybook'un kendi açılışından geliyor. Önce bozuk araçlar düzelmeli."
+  },
+  {
+   "alan": "Tasarımcı işi: ana rengi, buton boyunu ve bir ikonu bulmak",
+   "hal": "Kitap ve Storybook, 1280",
+   "puan": 6,
+   "neden": "Renk ve 56 piksellik boy gezerek bulundu, aramayla bulunamadı. İkonun SVG'si yalnızca Storybook'ta iniyor ve kitap oraya bağlantı vermiyor. Siteden inen bir Figma dosyası bulamadım.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/ikon-sec-1280.png"
+  },
+  {
+   "alan": "Geliştirici işi: kurup ilk soru ekranını çıkarmak",
+   "hal": "Başlayın, Kurulum, 30 dakikada soru ekranı; 1280 ve 390",
+   "puan": 7.5,
+   "neden": "Yol net ve kod kopyalama iki sitede de çalışıyor; React ve React Native yan yana. Zayıf yer: adımlar sonucu göstermiyor, iki adımın kodu sağdan kesik. Storybook'taki .ds- sınıfları dağıtılan pakette yok.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kilk-1280-03.png"
+  },
+  {
+   "alan": "Ürün yöneticisi işi: Button değişirse ne etkilenir, hangi bileşen ne zaman",
+   "hal": "Ana sayfadaki Yönetici sekmesi, Button sayfası, Harita, grup sayfası; 1280",
+   "puan": 6,
+   "neden": "Bileşen sayfasındaki bağlantı haritayı doğru adla açıyor: 45 bileşen, 10 ekran. Haritanın içinde başka ada geçilemiyor. 'Hangisini seçmeli' 2.557 piksellik resimsiz bir tablo.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/harita-bag-sonra.png"
+  },
+  {
+   "alan": "Örnek tasarım sistemleriyle karşılaştırma ve toplam",
+   "hal": "İki site birlikte; siteler şimdi açılamadı, karşılaştırma bildiklerimden",
+   "puan": 7.5,
+   "neden": "Geride: Material 3 ve Polaris dizinde bileşeni resmiyle gösterir. Carbon ve Material indirilen Figma kiti verir. Önde: ses stüdyosu, yavaş oynayan hareket, canlı örnekten ham değere inen token izi ve üç canlı marka. En zayıf yer: iki site birbirini tanımıyor, en iyi araçlar kitaptan görünmüyor. Ölçü: tasarım 8, kullanılabilirlik 6,5, yaratıcılık 8,5, içerik 8.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/marka-4.png"
+  }
+ ],
+ "oneriler": [
+  {
+   "ad": "Ekranın röntgeni",
+   "ekran": "Storybook, ekranlar-soru--belge, 1280x800 ve 390x844, açık",
+   "sorun": "Ekranda gördüğü parçanın adını bilmeyen kişi onu bulamıyor. Harita 400 kadar yazı çipi; Ekranlar sayfası bileşenleri yalnızca yazı bağlantısı olarak veriyor. Canlı telefonun iki yanında 287'şer piksel boş duruyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/yon-ekran-soru-1.png",
+   "oneri": "Eflatun sahnenin sol üst köşesine, 24 px içeri, 48 px yüksek bir Switch gelir: 'Parçaları göster'. Açılınca telefon kıpırdamaz. Görünen en çok yedi bileşenin köşesine 32 px koyu mor numara konur; biçimi bugünkü Parçaları çizimiyle aynıdır. Adlar iki yandaki boşluğa dizilir: 240x56 px beyaz satır, 16 px köşe, 18 px kalın ad. Satırdan numaraya 2 px koyu mor çizgi gider. Ada basınca o bileşenin sayfası açılır; numaraya basınca satırın zemini lavanta olur. Şık seçilip FeedbackBar gelince onun numarası da belirir. 390'da numara 28 px bir işarettir; basılan yer telefonun altındaki 56 px satırdır. Numaralar 280 ms'de birlikte belirir, azaltılmış harekette 150 ms'de.",
+   "neden": "Tasarımcı, geliştirici ve yönetici aynı ekrana bakıp aynı adı söyler. Harita'nın anlattığı bağ ilk kez gerçek ekranda görünür.",
+   "bedel": "Bir belge parçası ve on ekran için ad listesi. Kütüphane paketi büyümez. Risk: iç içe bileşenler kalabalık yapar; sınır bu yüzden yedi ad.",
+   "klon": "Önce: bugünkü Soru ekran sayfası. Sonra: aynı sayfa ve aynı canlı telefon; üstüne numara katmanı, iki yana ad satırları eklenir. İlk karede LessonProgress, QuestionHeader, AudioButton, AnswerGroup ve AnswerOption numaralanır. Cevaptan sonra FeedbackBar eklenir.",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Görerek bul",
+   "ekran": "Kitap, /bilesenler/, 1280x800 ve 390x844, açık",
+   "sorun": "140 bileşenin dizini resimsiz bir yazı tablosu. Adını bilmeyen kişi görünüşünden bulamıyor, süzgeç de yok. Sayfa 1280'de 13.070, 390'da 27.064 piksel; sağdaki 264 piksel boş.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kbil-liste-1280.png",
+   "oneri": "Tablo yerine önizleme duvarı gelir. 1280'de içerik 328'den 1256'ya genişler: dört sütun, 220x204 px beyaz kart, 16 px ara. Kartın üstünde 204x136 px önizleme, altında 18 px kalın ad durur. 390'da iki sütun, 163x164 px kart olur. Üstte yapışkan bir satır durur: SegmentedControl 'Hepsi 140, Çocuk ekranı 104, Yetişkin ekranı 116' ve 240 px arama alanı. On üç büyük pati kartı kalkar; yerlerini 28 px Baloo grup başlıkları alır. Bugünkü tablo 'Liste' görünüşü olarak kalır. Süzünce duvar 150 ms'de yenilenir; uçuşan kart yok.",
+   "neden": "İnsan bir bileşeni adıyla değil, şekliyle hatırlar. Sayfa 1280'de yaklaşık 10.000, 390'da 14.500 piksele iner.",
+   "bedel": "Önizleme görselleri grup sayfalarında hazır. Görseller ekrana yaklaşınca inmeli, yoksa ilk yük artar. Risk: Table ve Footer gibi geniş parçalar küçükte okunmaz; onlara yakın kesim gerekir.",
+   "klon": "Önce: bugünkü dizin. Sonra: aynı kapak, altında süzgeç satırı ve grup sayfalarındaki önizlemelerden kurulan duvar. Süzgeç ve arama gerçekten çalışır.",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Ekran okudukça kurulur",
+   "ekran": "Kitap, /baslangic/ilk-ekran/, 1280x800 ve 390x844, açık",
+   "sorun": "Dört adım yalnızca kod gösteriyor; okuyan o adımda ne kurduğunu görmüyor. 3. ve 4. adımın kodu sağdan kesik. Sağ sütunda yalnızca üç satırlık içindekiler var.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kilk-1280-03.png",
+   "oneri": "Sağ sütuna yapışkan bir telefon gelir: x 1016 ile 1256 arası, 240x480 px, üstten 96 px. Ekran 320 piksel en için dizilir ve 0,75 ölçekte çizilir. 1. adımda boş ekran durur. 2. adımda LessonProgress, soru ve şıklar gelir. 3. adımda 'dog' seçilir, şık yeşile döner ve onay gelir. 4. adımda FeedbackBar alttan çıkar. Adım başlığı ekranın üst yarısına girince o parça 280 ms'de yerine kayar; geri çıkınca parça kalkar. Kodda yeni satırların solunda 4 px açık mor çubuk durur. Kod satırları kesilmez, alta iner. İçindekiler telefonun altına geçer. 390'da yapışkan telefon yoktur; her kodun altında 342x240 px 'Şimdi böyle' resmi durur. Azaltılmış harekette parçalar 150 ms'de belirir.",
+   "neden": "Geliştirici her adımın sonucunu kodun yanında görür ve yanlış adımı hemen fark eder. Kod ile ekran arasındaki bağ gözle kurulur.",
+   "bedel": "Dört duraklı bir örnek ekran ve kaydırmayı izleyen küçük bir betik. Risk: kod değişince resimler eskir; dört durak aynı koddan üretilmeli.",
+   "klon": "Önce: bugünkü sayfanın dört adımı. Sonra: aynı metin ve kod, sağda dört duraklı telefon. Kaydırınca duraklar gerçekten değişir.",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Arama cevabı gösterir",
+   "ekran": "Kitap, her sayfadaki arama penceresi, 1280x800 ve 390x844, açık",
+   "sorun": "'modal', 'snackbar', '#8350da' ve 'fill.primary.default' boş dönüyor. 'toast' üç satırda aynı adı veriyor, hepsinde aynı pati. 'can' yazınca ilk on sonuç 'Canlı ekran'.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/ara2-toast.png",
+   "oneri": "Pencere 672 px kalır. Her sonuç 72 px satır olur; solda 64x48 px gerçek önizleme durur. Bileşende kendi görseli, renkte dolu kare, ikonda ikonun kendisi, ekranda ekranın küçüğü çıkar. Sağ uçta 14 px Badge türü yazar: Bileşen, Renk, İkon, Ekran, Rehber. Aynı adlı üç sonuç tek satırda toplanır; altında 'Hazır metinler' ve 'Ekran okuyucu' bağlantıları durur. Eş ad sözlüğü eklenir: modal Dialog'u, snackbar Toast'ı, takvim Calendar'ı bulur. '#8350da' yazınca mor kare, fill.primary.default adı ve Kopyala gelir. Beşten çok sayfada geçen başlık tek başına sonuç sayılmaz. Boş hâlde 'Bunu mu aradınız?' ve en yakın üç ad çıkar. 390'da pencere tam en olur, satır boyu değişmez.",
+   "neden": "Başka sistemden gelen kişi kendi bildiği adla arar. Kod ya da renk değeriyle arayan geliştirici de doğru token'a iner.",
+   "bedel": "Arama dizini bugün 122 KB ve yalnızca arama açılınca iniyor. 320 anlamsal token ve 227 ikon onu büyütür; yük yalnızca arayana biner. Eş adlar elle yazılır.",
+   "klon": "Önce: 'modal' ve 'toast' yazılmış bugünkü pencere. Sonra: aynı pencere, yeni satırlar. Altında üç hazır deneme durur: modal, toast, #8350da.",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Atölyenin kapısı",
+   "ekran": "Kitap ana sayfası, Bölümler'in sonu, 1280x800 ve 390x844, açık",
+   "sorun": "Sitenin en iyi araçları yalnızca Storybook'ta: ses stüdyosu, Markalar, Token gezgini, Harita, ikon bulma, Koyu mod. Ana sayfa hiçbirini anmıyor. Aynı sayfada 580x787 piksellik Metin kartı tek küçük balonla boş duruyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kana-1280-05.png",
+   "oneri": "Son sıra daralır: Örnek ekranlar 781x518, Metin 379x518 px olur. Altına 'Kendiniz deneyin' başlığı ve altı araç kartı gelir: üç sütun, iki sıra, 379x280 px, 24 px ara. Kartta resim değil, çalışan küçük parça durur. Ses kartında 64 px oynat butonu damga sesini çalar. Markalar kartında aynı buton her dokunuşta öbür markaya geçer. Token kartında #8350da, fill.primary.default ve Button üç kutuda çizgiyle bağlanır. Harita'da beş ad, İkon bul'da 12 ikon, Koyu mod'da yarısı koyu bir kart durur. Ad 22 px, cümle 16 px; başlığa basınca Storybook'taki sayfa açılır. Hiçbir kart kendiliğinden oynamaz. Üst çubukta aramanın soluna 48 px yüksek 'Kitap, Atölye' seçimi gelir; bileşen sayfasında öbür sitedeki aynı bileşeni açar. 390'da kartlar iki sütun, 163x176 px olur.",
+   "neden": "Bu siteyi benzerlerinden ayıran şey bu araçlar. İlk gelen kişi onları aramadan bulur ve kaydırırken dener.",
+   "bedel": "Altı küçük örnek, hepsi var olan parçalardan. İlk yük büyümesin diye kartlar ekrana yaklaşınca yüklenir. Ses yalnızca basınca çalar.",
+   "klon": "Önce: ana sayfanın 3437 ile 4223. pikselleri arası. Sonra: daralan iki kart ve altında altı araçlık iki sıra. En az Ses, Markalar ve Token kartı gerçekten çalışır.",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Aynı haber, yedi cevap",
+   "ekran": "Kitap, /bilesenler/grup-acilir-katman/, Hangisini seçmeli, 1280x800 ve 390x844, açık",
+   "sorun": "Bölüm 1280'de 2.557, 390'da 6.168 piksellik resimsiz bir tablo. Satırlar aklınızdaki bileşenden başlıyor. Oysa kişi durumu biliyor, bileşenin adını bilmiyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/hangisi-1280.png",
+   "oneri": "Solda 320x560 px telefon durur, içinde yetişkinin sınıf listesi. Sağda 320 px genişlikte yedi satır gelir, her biri 56 px, 8 px ara. Satırlar durumu söyler. 'Olan işi haber ver' Toast, 'Haber sayfada kalsın' Alert, 'Bütün uygulamayı ilgilendiriyor' Banner açar. 'Bir karar iste' Dialog, 'Bu iş geri alınamaz' AlertDialog açar. 'Uzun liste göster' Sheet, 'Bu butonu açıkla' Popover açar. Satıra basınca gerçek bileşen telefonda kendi hareketiyle açılır. Altında 22 px adı, tek cümle nedeni ve 48 px 'Sayfasını aç' butonu durur. Bugünkü tablo kapalı bir Accordion'a iner: 'Bütün durumlar'. 390'da telefon üstte yapışır, 300x360 px; satırlar altından kayar.",
+   "neden": "Karar okuyarak değil görerek verilir. Yönetici ile tasarımcı aynı haberin yedi hâlini art arda dener ve aynı adı seçer.",
+   "bedel": "Yedi örnek Storybook'ta hazır. Bir sahne ekranı ve seçim betiği gerekir. Önce yalnızca bu grup; işe yararsa Form ve Eylem.",
+   "klon": "Önce: bugünkü tablo. Sonra: aynı başlık altında telefon ve yedi satır, tablo Accordion içinde. Yedi satırın yedisi de çalışır.",
+   "etki": "orta"
+  },
+  {
+   "ad": "Tek düğme, üç marka",
+   "ekran": "Kitap ana sayfası, Önce ürüne bakın, 1280x800 ve 390x844, açık ve koyu",
+   "sorun": "Sistem aynı kodla üç markaya dönüşüyor. Ana sayfada marka sözü bir kez bile geçmiyor. Bunu yalnızca Storybook'taki Markalar sayfasını bulan görüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kana-1280-01.png",
+   "oneri": "'Önce ürüne bakın' başlığının sağına, 1232. piksele dayalı 48 px yüksek bir SegmentedControl gelir: TofyGo, Kerte, Pırpır. Basınca üç ekran soldan sağa 80 ms arayla yeni markaya geçer; her geçiş 280 ms. Ekranların yeri ve 379x877 px boyu değişmez. Sayfanın kendi rengi ve kapağı TofyGo kalır. Ekranların altına 16 px tek satır gelir: 'Kod aynı, değişen yalnızca marka klasörü.' Yanında Yeni marka çıkarma bağlantısı durur. Kerte ve Pırpır seçilince 'deneme markası' Badge'i görünür. 390'da seçim başlığın altında 342 px tam en durur. Azaltılmış harekette üç ekran birlikte 150 ms'de değişir.",
+   "neden": "Sistemin en güçlü kanıtı ilk ekranlarda, tek dokunuşla görünür. Yönetici bunu anlatıya gerek kalmadan anlar.",
+   "bedel": "İki marka ve üç ekran için altı görsel, koyuyla on iki. Görseller düğmeye basınca iner, ilk yük değişmez.",
+   "klon": "Önce: bugünkü üç ekran. Sonra: aynı üç ekran, üstünde marka seçimi. Görseller Storybook'un Markalar sayfasındaki ekranlardan alınır.",
+   "etki": "orta"
+  },
+  {
+   "ad": "Kapakta bileşenin kendisi",
+   "ekran": "Kitap, /bilesenler/flash-card/ ve öbür bileşen sayfaları, 1280x800 ve 390x844, açık",
+   "sorun": "Bileşen sayfalarının kapağı aynı dev pati; yalnızca rengi değişiyor. Kapak 403 piksel sürüyor ve bileşeni göstermiyor. 'Ne zaman kullanılır' 1280'de 1.326. pikselde başlıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kapak-flash-card-1280.png",
+   "oneri": "Kapağın sağ yarısına bileşenin kendisi gelir: x 832 ile 1232, y 104 ile 424 arası, en çok 400x320 px. Pati arkada aynı tonda kalır. Ad ve cümle solda, yerinde durur. 'Grup, Platform, Kitle' üçlüsü tek satıra iner. Kapağın hemen altında 664 px genişlikte beyaz kart durur: solda 'Kullanın', sağda 'Yerine başkası'. Cümleler Storybook'takilerle aynıdır, yazı 18 px. 'Canlı örnek' başlığı bu karttan sonra gelir. 390'da bileşen adın altında 342x220 px olur, kartın iki sütunu alt alta iner. 'Kullanın' başlığı 844 pikselin içinde kalır. Kapaktaki bileşen kendiliğinden oynamaz; dokununca bir kez oynar.",
+   "neden": "Her sayfa kendi yüzünü alır; menüden gelen doğru yerde olduğunu okumadan anlar. Kullanma kararı ilk ekranda verilir.",
+   "bedel": "Kapak şablonu tek yerde; 140 sayfa birlikte değişir. Görseller ve cümleler hazır. Risk: Table ve Footer gibi geniş parçalara sığdırma kuralı gerekir.",
+   "klon": "Önce: FlashCard sayfasının ilk ekranı. Sonra: aynı sayfa, kapakta kart ve altında karar kartı. Yanına Table ile SpeakButton da konur; kuralın tuttuğu görülür.",
+   "etki": "orta"
+  }
+ ],
+ "kusurlar": [
+  {
+   "yer": "Storybook, temel-harita--belge, 1280 ve 390, açık",
+   "adim": "Storybook'ta Temeller, Harita sayfasını açın. AudioButton, Celebration ve Soru adlarına sırayla dokunun; sonra kutudan Stamp seçin.",
+   "beklenen": "Seçilen ad üstteki karta gelir ve bağları yanar. Sayfa bunu söz veriyor: 'Bir ada dokunun, bağları yansın.'",
+   "gorulen": "Kart her seferinde FeedbackBar'da kalıyor; yalnızca adresin sonu değişiyor. Bileşen sayfasındaki 'Haritada gör' bağlantısı ise doğru adla açılıyor.",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/harita-yonetici-kanit.png"
+  },
+  {
+   "yer": "Storybook, temel-tokenlar--belge, Token gezgini, 1280, açık",
+   "adim": "fill.accent.default satırına, sonra fill.danger.default satırına tıklayın.",
+   "beklenen": "Sağdaki kart tıklanan token'ı gösterir.",
+   "gorulen": "İlk tıkta kart fill.primary.default'ta kalıyor. İkinci tıkta fill.accent.default geliyor; seçim hep bir tık geride.",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/token-secim-yonetici.png"
+  },
+  {
+   "yer": "Storybook, bileşen sayfaları: button, text-field, timeline, journey-map, table; 1280 ve 390",
+   "adim": "Kod başlığının yanındaki bölüm bağlantısını yeni sekmede açın ya da sayfayı yenileyin: ?path=/docs/button--belge#kod.",
+   "beklenen": "Sayfa aynı boyda açılır ve Kod bölümüne iner.",
+   "gorulen": "Button'da canlı örnek kutusu 192 yerine 14.748 piksel; sayfa 11.949'dan 26.505 piksele çıkıyor. JourneyMap'te kutu 26.152 piksel. Okuyan kişi ekranlarca boş alan kaydırıyor.",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/dev-ornek-button.png"
+  },
+  {
+   "yer": "Storybook: navigation-bar, action-bar, feedback-bar, toast, coach-mark, skip-link, character-stage ve Ses ve titreşim; 390 ve 1280",
+   "adim": "Sayfayı, canlı örnek üstteki yapışkan çubuğa değene kadar kaydırın.",
+   "beklenen": "Örnek, bölüm çubuğunun altından geçer.",
+   "gorulen": "Örnek çubuğun üstüne çıkıyor. NavigationBar örneği 390'da 'Bu sayfada' çubuğunu bütünüyle örtüyor.",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/ustune-navigation-bar-390.png"
+  },
+  {
+   "yer": "Storybook, Yazı ve Renk sayfaları ile bakılan 11 bileşen sayfasının Parçaları listesi, 1280 ve 390",
+   "adim": "Yazı sayfasının Kod tablosuna, sonra AlertDialog'un Parçaları listesine bakın. Kitaptaki Yazı sayfasıyla karşılaştırın.",
+   "beklenen": "Geliştirici, dağıtılan pakette çalışan adı görür: --tg-type-display-wide, .tg-alert-dialog__cancel.",
+   "gorulen": "Storybook --ds-type-display-wide ve .ds-alert-dialog__cancel yazıyor. Kitap, Tokenlar ve Hareket sayfaları --tg- yazıyor. Dağıtılan paketin öneki tg; bu adı kopyalayanın stili bağlanmaz.",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/onek-sb-yazi.png"
+  },
+  {
+   "yer": "Storybook: table, calendar ve number-pad, Tek bakışta, 1280, açık",
+   "adim": "Sayfada Tek bakışta bölümüne inin.",
+   "beklenen": "Her durumda bileşenin tanınır bir küçük örneği durur.",
+   "gorulen": "Table'da başlıklar sola yığılı, hiç satır yok. Calendar'da ay yerine 'Sun, 1, 2' şeritleri ve köşede boş mor kutu var. NumberPad'de üçüncü sütun, yani 3 ve 6, hiç görünmüyor.",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/yon-tek-table.png"
+  },
+  {
+   "yer": "Storybook: loading-state ve date-range-picker, Tek bakışta, 1280, açık",
+   "adim": "Sayfada Tek bakışta bölümüne inin.",
+   "beklenen": "Ölçüler okunur, alanlardaki tarihler tam görünür.",
+   "gorulen": "LoadingState'te Tofy ölçü tablosunun üstüne biniyor; token adı ve ölçü okunmuyor. DateRangePicker'da tarihler '12/01/20…' diye kesik, 'to' kutunun dışında.",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/yon-tek-loading-state.png"
+  },
+  {
+   "yer": "Storybook, date-range-picker--belge, Parçaları, 1600x900 ve 1920x900, açık",
+   "adim": "Pencereyi 1600 piksele açın ve Parçaları bölümüne inin. 1280'de sorun yok.",
+   "beklenen": "İki ay yan yana, hazır aralıklar solda okunur.",
+   "gorulen": "Aralık ve Ocak üst üste biniyor: '114, 125, 136'. Hazır aralık butonlarının sağı takvimin altında kalıyor, pazar sütunu kesik.",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/genis-date-range-picker-1600.png"
+  },
+  {
+   "yer": "Storybook, letter-tile--belge, Parçaları, 1280 ve 390, açık",
+   "adim": "Parçaları çizimini hemen altındaki Ölçüler çizimiyle karşılaştırın.",
+   "beklenen": "Harf taşı, Ölçüler'de yazdığı gibi 48x56 piksel.",
+   "gorulen": "Taş 1280'de 428, 390'da 266 piksel geniş yeşil bir çubuk olarak çiziliyor.",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/yon-par-letter-tile-1280.png"
+  },
+  {
+   "yer": "Storybook, temel-bosluk--belge, Doğru ve yanlış, 390, açık",
+   "adim": "390 genişlikte Doğru ve yanlış bölümünün ilk çiftine bakın.",
+   "beklenen": "Doğru örnekte alan ve buton aynı boyda; yanındaki cümle bunu söylüyor.",
+   "gorulen": "Doğru örnekte buton yazısı 'Searc' ve 'h' diye iki satıra bölünüyor. Alan 48, buton 59 piksel yüksek.",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/bosluk-kirik-390.png"
+  },
+  {
+   "yer": "Storybook, filter-bar--belge ve table--belge, Doğru ve yanlış, 390, açık",
+   "adim": "390 genişlikte Yanlış resimlerini altlarındaki cümleyle karşılaştırın.",
+   "beklenen": "Resim, cümlede söylenen yanlışı gösterir.",
+   "gorulen": "FilterBar'da 'Her sütun için bir süzgeç, iki satır buton' cümlesinin resmi tek, düzgün bir Filters butonu. Table'da 'öğrencileri sıraya diziyor' denen resimde sıra sütunu ekran dışında. Doğru resimleri de sağdan kesik.",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/filt-dogru-390.png"
+  },
+  {
+   "yer": "Storybook, temel-dil--belge, Kod, 390 ve 1280",
+   "adim": "Kod bölümünün ilk maddesini okuyun. Sonra çocuk FeedbackBar örneğini araç satırından Türkçeye alın.",
+   "beklenen": "Cümle, bileşenin yaptığıyla aynı.",
+   "gorulen": "Sayfa 'Çocuk ekranının dili İngilizcedir' ve 'locale yetişkin ekranını etkiler' diyor. Türkçe seçilince çocuk çubuğu 'Henüz değil. Bir daha dinle.' yazıyor. Kitabın Dil sayfası doğrusunu söylüyor.",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/dil-soz-sb.png"
+  },
+  {
+   "yer": "Kitap ve Storybook, Ekran okuyucu denetimi, TR satırları",
+   "adim": "TR satırındaki beklenen sözü, aynı bileşenin Türkçeye alınmış örneğiyle karşılaştırın.",
+   "beklenen": "Listedeki söz, örneğin verdiği söz.",
+   "gorulen": "Liste '1. soru, toplam 3', '4B silinsin mi?' ve 'Ses düzeyi' bekliyor. Örnekler 'Question 1 of 3', 'Delete Class 4B?' ve 'Volume' veriyor. Denetleyen kişi olmayan bir hatayı yazar.",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/d-temel-ekran-okuyucu--belge-1280-02.png"
+  },
+  {
+   "yer": "Storybook, Tek bakışta, Odaklı sütunu: filter-bar, city-window, match-pair, pagination, error-summary, hidden-object; 1280",
+   "adim": "Tek bakışta bölümünde Odaklı sütununa bakın.",
+   "beklenen": "Odak halkası bütün çevresiyle görünür.",
+   "gorulen": "CityWindow'da halka hiç yok; dört durum birbirinin aynı. Öbür beşinde halka kutunun kenarında kesiliyor.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/halka-city-window-1280.png"
+  },
+  {
+   "yer": "Storybook, Parçaları çizimi: filter-bar, table, toolbar, combobox, page-header, carousel, city-window, calendar; 390",
+   "adim": "390 genişlikte Parçaları bölümüne inin.",
+   "beklenen": "Bütün numaralar görünür ya da yana kaydığı belli olur.",
+   "gorulen": "FilterBar çizimi 1.136 piksel geniş, görünen 342. Listedeki 3 ve 4 numaralar ekran dışında; hiçbir ipucu yok.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/filt-parca-390.png"
+  },
+  {
+   "yer": "Storybook, bileşen sayfaları, Bağları bölümü, 1280",
+   "adim": "FilterBar, Timeline, AnswerOption, AudioButton ve IconButton sayfalarının sonuna inin.",
+   "beklenen": "Her sayfada bileşenin geçtiği gerçek ekran durur.",
+   "gorulen": "Bu beşinde gerçek ekran yok. Taramada 86 sayfada hiç ekran bulunmadı; 22 sayfadaki ekranda bileşen ilk karede görünmüyor.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/bag-answer-option.png"
+  },
+  {
+   "yer": "Kitap, bileşen sayfaları: button, flash-card, table, speak-button, stamp; 1280 ve 390, açık",
+   "adim": "Sayfayı açın ve kaydırmadan bakın.",
+   "beklenen": "İlk ekranda canlı örnek ve ne zaman kullanılacağı görünür.",
+   "gorulen": "'Ne zaman kullanılır' 1280'de 1.101 ile 1.326, 390'da 1.094 ile 1.534. pikselde başlıyor. Storybook aynı bilgiyi ilk ekranda veriyor.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kapak-flash-card-1280.png"
+  },
+  {
+   "yer": "Kitap ve Storybook, iki yönde geçiş, 1280 ve 390",
+   "adim": "Kitapta Token gezgini, Harita, İkon bul, Renk rampası ya da Koyu mod sayfasına giden bir bağlantı arayın.",
+   "beklenen": "Kitabın okuru bu araçları ve aynı bileşenin öbür sayfasını bulur.",
+   "gorulen": "Kitapta bunlara hiç bağlantı yok; menüdeki Storybook sözü başlangıca götürüyor. Storybook'tan kitaba tek bağlantı Markalar sayfasında.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/menu-1280.png"
+  },
+  {
+   "yer": "Kitap araması, 1280 ve 390",
+   "adim": "Aramaya sırayla modal, snackbar, #8350da ve fill.primary.default yazın.",
+   "beklenen": "Dialog, Toast ve ilgili token çıkar.",
+   "gorulen": "Dördünde de 'için sonuç yok. Daha kısa bir sözle deneyin.' yazıyor. Yakın bir ad ya da çıkış yolu önerilmiyor.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/ara-modal-1280.png"
+  },
+  {
+   "yer": "Kitap, /baslangic/, 1280 ve 390, açık",
+   "adim": "Başlarken sayfasını açın ve baştan sona inin.",
+   "beklenen": "Kapaktaki söz tutulur: 'Rolünüze göre nereden başlayacağınız.'",
+   "gorulen": "Rol seçimi yok; paket çizimi ve geliştirici kartları geliyor. Tasarımcı, yazar ve yönetici için yol yok. Menüdeki 'Yeni marka çıkarma' sayfasının da kartı yok.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kbas-1280-01.png"
+  },
+  {
+   "yer": "Storybook, temel-ikonlar--belge, 1280 ve 390, açık",
+   "adim": "Listenin sonlarına inin ve ticket ikonuna dokunun.",
+   "beklenen": "Ad, kod ve SVG indirme dokunduğunuz yerde görünür.",
+   "gorulen": "Yalnızca karonun kenarı mor oluyor. Ayrıntı 1280'de 3.329, 390'da 12.090 piksel yukarıda açılıyor; ekranda haber yok.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/ikon-sec-390.png"
+  },
+  {
+   "yer": "Kitap, /temeller/token-listesi/, 1280 ve 390, açık",
+   "adim": "Sayfayı açın ve tek bir token arayın.",
+   "beklenen": "Bir süzgeç ya da arama alanı ve satırında duran renk karesi.",
+   "gorulen": "Süzgeç yok; sayfa 1280'de 28.907, 390'da 49.593 piksel. Dolgu tablosunda renk karesi ile kodu ayrı satırlara düşüyor.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/ktok-1280-04.png"
+  },
+  {
+   "yer": "Storybook, 'Gerçek ekran' altyazısı: text-field, textarea, select, multi-select, journey-map; 1280",
+   "adim": "TextField sayfasının sonundaki ekrana ve altındaki cümleye bakın.",
+   "beklenen": "Altyazı ekranda görüneni söyler.",
+   "gorulen": "Altyazı 'Bir işin sonunda gelir, ilk karede görünmez' diyor. Oysa Class name alanı ekranın en üstünde duruyor.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/gercek-text-field.png"
+  },
+  {
+   "yer": "Kitap, /baslangic/ilk-ekran/, 1280 ve 390; Storybook, Dil ve Performans sayfaları, 1280",
+   "adim": "3. ve 4. adımın kod kutusuna bakın.",
+   "beklenen": "Satır alta iner ya da yana kaydığı belli olur.",
+   "gorulen": "'answer: question.' ve 'hasAudio={fal' yazıları kutunun kenarında kesiliyor. Storybook'un Dil sayfasında kapanan ayraçlar görünmüyor. Kaydırma ipucu yok.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kilk-1280-03.png"
+  },
+  {
+   "yer": "Storybook, Tek bakışta: segmented-control, language-switch, theme-switch, tabs, calendar; 1280, açık",
+   "adim": "Tek bakışta bölümünün ilk satırına bakın.",
+   "beklenen": "Yalnızca durum örnekleri görünür.",
+   "gorulen": "Seçili işaretin kopuk bir parçası Duran başlığının yanında, boşta duruyor. Tabs ve Calendar'da kutunun sol üst köşesinde boş bir hap var.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/yon-tek-theme-switch.png"
+  },
+  {
+   "yer": "Storybook, speech-bubble ve language-switch, Tek bakışta ölçü tablosu, 1280",
+   "adim": "Storybook'u 1280 genişlikte açın ve tablonun başlık satırına bakın.",
+   "beklenen": "Token adları sütununda kalır.",
+   "gorulen": "Token adları 19 ve 25 piksel üst üste biniyor. SpeechBubble'da 'Yazı' başlığı yandaki adın üstünde ve okunmuyor.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/yon-tek-speech-bubble.png"
+  },
+  {
+   "yer": "Storybook, Başlangıç ve Katkı, 390, açık",
+   "adim": "'React Native, metro.config.js' kod kutusuna bakın.",
+   "beklenen": "Buton yazısı bütün durur.",
+   "gorulen": "'Kopyala' yazısı 'Kopy' ve 'ala' diye ikiye bölünüyor.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/kopyala-kirik-390.png"
+  },
+  {
+   "yer": "Storybook: Çizimler (Logo), Renk (Dokuz rol), Tofy (On bir duran poz), Boşluk (Beş yükseklik)",
+   "adim": "Çizimler sayfasında Logo bölümüne inin.",
+   "beklenen": "Yalnızca logolar dizilir.",
+   "gorulen": "Her logonun solunda madde noktası duruyor. Öbür üç listede de noktalar ve soldan 40 piksele varan boşluk kalmış.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/logo-nokta-sb.png"
+  },
+  {
+   "yer": "Storybook, Prop'lar altyazıları: toast, icon-button, audio-button, error-summary, alert; ve Hareket sayfası",
+   "adim": "Toast sayfasında ToastContent altyazısını okuyun.",
+   "beklenen": "Kod sözü kod biçiminde görünür.",
+   "gorulen": "Ters tırnaklar ham duruyor: '`useToast().show(...)` ile verilen haber.'",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/ters-tirnak-toast.png"
+  },
+  {
+   "yer": "Storybook, temel-tokenlar--belge, Üç katman, 1280 ve 390",
+   "adim": "Kapağın altındaki cümleyi çizimle karşılaştırın.",
+   "beklenen": "Yön sözü çizimle aynı.",
+   "gorulen": "Cümle 'Değer aşağıdan yukarı akar' diyor. Katmanlar 1280'de soldan sağa, 390'da yukarıdan aşağı çizili.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/d-temel-tokenlar--belge-1280-00.png"
+  },
+  {
+   "yer": "Storybook, temel-ses--belge, Stüdyo, 1280",
+   "adim": "Listeden 'Şehir bitti' anını seçin ve Oynat'a basın.",
+   "beklenen": "Bir kez ölçülen an, ikinci seçimde hemen hazır olur.",
+   "gorulen": "Her seçimde 'Ölçülüyor' yazısı 3,9 ile 4,1 saniye kalıyor. Ses, basıştan 4,4 ile 4,6 saniye sonra geliyor. Bilgisayar o sırada doluydu.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/st-sehir.png"
+  },
+  {
+   "yer": "Storybook, button--belge, Token izi, 1280 ve 390",
+   "adim": "Token izini açın ve canlı butonun içeriğine dokunun.",
+   "beklenen": "Seçim çerçevesi yazıyı örtmez.",
+   "gorulen": "Çerçeve 'Continue' yazısının ilk ve son harfinin üstünden geçiyor.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/iz-yonetici-1280.png"
+  },
+  {
+   "yer": "Kitap, /ekranlar/soru/ canlı ekran resmi, 1280, açık",
+   "adim": "Sayfanın canlı ekran bölümüne inin.",
+   "beklenen": "Şıklar ve şehir pencereleri ayrı durur.",
+   "gorulen": "664 piksellik ekranda üçüncü şık iki şehir penceresinin üstüne biniyor.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/keks-soru-1280-01.png"
+  },
+  {
+   "yer": "Kitap, /ekranlar/ dizini, 1280, açık",
+   "adim": "Örnek ekranlar sayfasındaki kartlara bakın.",
+   "beklenen": "Küçük resimde ekranın ne olduğu okunur.",
+   "gorulen": "Ekran resmi 308x208 piksellik kutuda 98 piksel geniş; içindeki yazı okunmuyor.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/keks-1280-01.png"
+  },
+  {
+   "yer": "Storybook, sound-settings--belge, Parçaları, 1280, açık",
+   "adim": "Çizimdeki 2 numaraya bakın.",
+   "beklenen": "2 numara, listede yazdığı gibi anahtarı gösterir.",
+   "gorulen": "2 numaranın çizgisi satırın ortasındaki boşlukta bitiyor; anahtar en sağda.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/belge/d-sound-settings--belge-1280-01.png"
+  }
+ ],
+ "vazgecilen": [
+  "Bileşen sayfasında role göre bölüm gizlemek: bölüm çubuğu zaten doğru yere götürüyor; gizlenen bilgi aranınca bulunmaz.",
+  "Harita'daki adlara küçük resim koymak: aynı işi Ekranın röntgeni gerçek ekranda daha iyi görüyor.",
+  "Okunan her sayfaya damga vermek: çocuğun ödülünü yetişkin belgesine taşır ve baskı dili olur.",
+  "Tofy'yi sohbet eden yardımcı yapmak: yanlış cevap riski var; iyi bir arama aynı işi görür.",
+  "Storybook açılışına iskelet ekran koymak: boşluk bir saniye dolayında; yavaş ağda ölçmeden önermiyorum.",
+  "İkon ayrıntısını yapışkan panele almak: öneri değil eksik; kusurlara yazdım.",
+  "Sitede sürükleyerek marka kurmak: Markalar sayfası ve yeni marka kılavuzu bu soruyu bugün cevaplıyor.",
+  "Üç büyük fikir (damga, sokak ışıkları, günün ezgisi) sayfada zaten var; yeniden önermedim."
+ ],
+ "bakilmayan": [
+  "Karşılaştırma siteleri: Material 3 ve Carbon'u açmayı denedim, ağ izin vermedi. Öbürlerini denemedim. Karşılaştırma yalnızca bildiklerimden.",
+  "Gerçek telefon ve tablet. Yalnızca masaüstü tarayıcıda 390, 820 ve 1280, tek çizim için 1600 ve 1920 piksel.",
+  "VoiceOver, TalkBack ve NVDA ile dinleme. Yalnızca yazılı beklentiyi örnekle karşılaştırdım.",
+  "Ses kulakla dinlenmedi. Stüdyonun çizgilerine, sürelerine ve durum yazılarına baktım.",
+  "Yavaş ağ ve canlı yayın adresi. Yükleniş süreleri yalnızca yerel sunucudan ve dolu bir bilgisayardan.",
+  "Paketlerin GitHub'dan gerçekten kurulması ve dış sürüm bağlantısı.",
+  "140 bileşen sayfasının hepsi baştan sona değil. 14'ünü tam gezdim; Parçaları ve Tek bakışta bölümlerini hepsinde 1280'de taradım.",
+  "Tek bakışta kusurlarının 390'daki hâli. Bu bölümü 390'da yalnızca tam gezdiğim sayfalarda gördüm.",
+  "Kitabın 140 bileşen sayfasından beşine gözle baktım; kalanı yalnızca bağlantı taramasından geçti.",
+  "Yalnızca klavyeyle baştan sona gezinme. Klavyeyi aramada denedim.",
+  "Yapay zekâ için hazırlanan Markdown ve benzeri dosyalar."
+ ]
+}

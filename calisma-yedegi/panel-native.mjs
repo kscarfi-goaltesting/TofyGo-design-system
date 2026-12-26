@@ -1,0 +1,13 @@
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('/home/user/tofygo-design-system/packages/react/package.json')('playwright');
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1280, height: 1000 } });
+await p.goto('http://127.0.0.1:6022/storybook/iframe.html?viewMode=docs&id=button--belge&globals=platform:native'); await p.waitForSelector('.doc-play__props');
+const frame = p.frameLocator('iframe.doc-phone__screen').first();
+const show = async (what) => { await p.waitForTimeout(2500); console.log(what, await frame.getByRole('button').first().evaluate((e) => [e.textContent, Math.round(e.getBoundingClientRect().height), getComputedStyle(e).backgroundColor].join(' '))); };
+await show('ilk');
+await p.locator('.doc-play__props').locator('label').filter({ hasText: /^sm$/ }).click(); await show('sm');
+await p.locator('.doc-play__props').locator('label').filter({ hasText: /^secondary$/ }).click(); await show('secondary');
+await p.locator('.doc-play__props').locator('label').filter({ hasText: 'disabled' }).click(); await show('disabled');
+console.log(await p.locator('.doc-play__code').innerText());
+await b.close();

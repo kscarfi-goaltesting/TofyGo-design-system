@@ -1,0 +1,27 @@
+import {ac,git,sayfa,D,tik,metin} from './lib.mjs'
+const b=await ac()
+const log=(...a)=>console.log(...a)
+try{
+  let p=await sayfa(b,1280,800); p.setDefaultTimeout(5000)
+  await git(p,'ekranlar-ogretmen-paneli--default',{theme:'light'})
+  await tik(p,p.getByRole('button',{name:'To print'})); await p.waitForTimeout(500)
+  await tik(p,'Letter lines'); await p.waitForTimeout(800)
+  await p.screenshot({path:`${D}/i-print-satir.png`})
+  log('print satir',await metin(p,'body'))
+  await p.keyboard.press('Escape'); await p.waitForTimeout(400)
+  await tik(p,p.getByRole('button',{name:'Report'})); await p.waitForTimeout(500)
+  log(await p.locator('#storybook-root').ariaSnapshot())
+  await tik(p,'Reading between the lines'); await p.waitForTimeout(600)
+  log('cubuk tik', (await metin(p,'body')).slice(0,200))
+  await tik(p,p.getByRole('button',{name:'Give a task'})); await p.waitForTimeout(700)
+  await p.screenshot({path:`${D}/i-report-gorev.png`})
+  log('report gorev',await metin(p,'body'))
+  await p.context().close()
+  // sinif formu
+  p=await sayfa(b,1280,800); p.setDefaultTimeout(5000)
+  await git(p,'ekranlar-sinif-formu--default',{theme:'light'})
+  await tik(p,p.getByRole('button',{name:'Save the class'})); await p.waitForTimeout(900)
+  await p.screenshot({path:`${D}/i-form-hata.png`})
+  log('scroll',await p.evaluate(()=>[scrollY,document.activeElement.tagName,document.activeElement.className,document.activeElement.textContent.slice(0,150)]))
+  log('form hata',await metin(p,'body'))
+}finally{await b.close()}

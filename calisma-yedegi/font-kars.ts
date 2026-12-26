@@ -1,0 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { buildFont, fontCss } from '/home/user/tofygo-design-system/packages/brand/build/fonts.ts';
+import { readBrand } from '/home/user/tofygo-design-system/packages/brand/build/read.ts';
+const kit = '/home/user/tofygo-branding-website/site/kit/font/ttf/';
+const files: Record<string, string> = { 'Baloo2-Bold': 'Baloo2-Bold.ttf', 'AtkinsonNext-Regular': 'AtkinsonHyperlegibleNext-Regular.ttf', 'AtkinsonNext-Bold': 'AtkinsonHyperlegibleNext-Bold.ttf' };
+const brand = readBrand('tofygo');
+const built = await Promise.all(brand.fonts.faces.map((face) => buildFont(face, readFileSync(kit + files[face.file]))));
+for (const { face, base, extended, native } of built) for (const [name, bytes] of [[`${face.file}.woff2`, base], [`${face.file}-ext.woff2`, extended], [`${face.file}.ttf`, native]] as const) console.log(name, bytes.equals(readFileSync(brand.path('fonts', name))));
+const css = (text: string) => text.replace(/\/\*[\s\S]*?\*\//, '').trim();
+console.log('fonts.css', css(fontCss(built)) === css(readFileSync(brand.path('fonts/fonts.css'), 'utf8')));

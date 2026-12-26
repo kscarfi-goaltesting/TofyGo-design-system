@@ -1,0 +1,247 @@
+{
+ "marka": [
+  "Marka: yeni marka beş komutla çıkar, eksik değer derlemeyi durdurur",
+  "Komutlar: `pnpm marka:yeni`, `marka:renk`, `marka:font`, `marka:ciz`, `marka:paket`. Kılavuzdaki sıra testte baştan sona koşar.",
+  "Şema eksik ya da kontrastı yetmeyen değeri adıyla söyler. Sızıntı denetimi bir markanın paketinde öbürünün rengini, fontunu, sözünü arar.",
+  "Hareketin vurduğu kare, sesin ve titreşimin vuruşu aynı çizgide yazılır; 25 ms'yi aşan ayrılıkta derleme durur.",
+  "Zorunlu dört poz işine göre adlanır: `welcome`, `loading`, `empty`, `offline`. Marka kendi pozunu ekler. Çizilmemiş şehrin damgasında adı yazar.",
+  "Türkçe harfi eksik font kabul edilmez. Taslak telefon resimleri kenara kadar dolar.",
+  "Logonun yolu tek bir butona girmez: 6,8 KB'tan 5,4 KB'a indi."
+ ],
+ "token": [
+  "Token: etiketin ve çubuğun köşesi markanın, vuruşlar adlı, okunmayan token yok",
+  "`radius.tag` ve `radius.bar` köşesi düz markada düz kalır. `beat.*` görüntünün vurduğu anları adlandırır.",
+  "`size` verilmeyince geçerli boyu `default-size.*` söyler, derlemede ayrıca yazılı durmaz. Kimsenin okumadığı ses düzeyi token'ları kalktı.",
+  "Ham bir değer değişince yalnızca onu okuyanların değiştiği yedi türde denenir.",
+  "Bileşen ölçüleri ham ölçeğe bağlıdır; elle yazılmış ölçü derlemeyi durdurur. Kullanılmayan 24 token silindi, denetim artık bütün katmanlara bakar.",
+  "Sesin vuruş anı token'dan hesaplanır. Günün renkleri `day.*`, koyudaki çizim zemini `surface.picture` adını aldı; 1430 çift ölçülür.",
+  "Web'in hiç okumadığı 8 token CSS'e yazılmaz, telefonda ve kodda durur. Yatay bekleme ekranının aralığı token oldu.",
+  "Geniş ekranda sayfa kenarı 32 px olur; soru ekranının geniş düzeni kendi ölçülerini token'dan alır."
+ ],
+ "core": [
+  "Çekirdek: bileşen ses ya da titreşim değil, bir an ister",
+  "`useMoment()` anın adını söyler, çalan oynatıcıdır. Kayıt sürerken ses ve titreşim yoktur, üst üste efekt binmez.",
+  "Form, dosya yükleme, sıralama, konuşma ve bekleme kancaları iki platformda aynı mantığı kullanır.",
+  "Bütün metinler İngilizce ve Türkçe tek yerdedir.",
+  "Kutlama sonucun bitmesini bekler, ekran kalkınca susar. Mikrofon, uygulamanın çaldığı kelime bitmeden açılmaz. Haber, onu çağıran ekranın kitlesiyle görünür.",
+  "Paylaşılan durum tek `createStore` ile tutulur.",
+  "Harita yolculuğu bugünkü durağa kendiliğinden kaydırabilir (`scrollToCurrent`). Düzelen alan hata özetinde \"Fixed\" tikiyle kalır.",
+  "Sorunun ve taşın sırası sayı olarak verilir (`position={{ value, total }}`), cümleyi bileşen ekranın dilinde kurar."
+ ],
+ "ikon": [
+  "İkon: titreşim ve kare kod ikonları, basınca oynayan hareketler",
+  "Solar'da karşılığı olmayan ikonlar aynı üreticiden, aynı kurallarla çizildi.",
+  "Şehir sahnelerinin kaynağındaki başka renkteki son satır ve sütun kırpıldı."
+ ],
+ "oynatici": [
+  "Yeni paket: `@ds/player` ses ve titreşimi görüntüyle aynı anda çalar",
+  "Sağlayıcıya tek satırla takılır, takılmazsa uygulama sessiz çalışır. Üç kanal da kapalı başlar.",
+  "Öncelik sırası: öğretilen kelime, çocuğun konuşması, sonuç, kutlama, dokunuş, müzik. Tek seferde tek efekt çalar.",
+  "Her anın zaman çizgisi testlidir: üst üste binen efekt, kayıt sırasında ses ya da titreşim, sırası bozuk mikrofon sesi testi düşürür.",
+  "Telefon sessizdeyken efekt ve müzik susar, öğretilen kelime duyulur. Hareket azaltılınca an ilk vuruşundan başlar.",
+  "Ses kapalıyken ilk \"Dene\" de duyulur, ekran kapanınca örnek susar.",
+  "Paketteki ses dosyası anının adını taşır; oynatıcı 4,2 KB'tan 3,9 KB'a indi."
+ ],
+ "ortak": [
+  "Ortak parçalar: basma, seçme, açılma ve hata iki platformda aynı elden",
+  "Basış, bırakış ve durum katmanı tek dosyadadır. Pencere ve menü açıldığı yerden çıkar, oraya döner, yarıda kesilebilir.",
+  "Hap biçim `shape=\"pill\"` ile gelir, varsayılanını marka seçer. Kırmızı yalnızca yetişkinde, `danger` rolüyledir.",
+  "Yatay telefonda tam ekran durumların çizimi cümlenin yanına geçer, ana buton ilk ekranda kalır. Kayan pencere içeriğinin iki ucunda çizgi belirir; bağlantı gelince inemeyen çizim yeniden iner.",
+  "Alana gelince kutusu da odak halkası da yapışkan çubuğun üstünde görünür. Kapalı alanın bütün parçaları aynı soluklukta durur.",
+  "Telefonda en uzun kelime ikonun, karakterin ya da adın yanına sığmazsa alta iner, bölünmez; telefon dönünce yeniden bakılır. Bir an daralan kutuda küçülen yazı kendi boyuna döner.",
+  "Seçenek yazıları görünmeyen bir cetvelde ölçülür. İki satırlık cümlenin ikonu ilk satırda durur. Telefonda yan yana kartlar web'deki tabanı kadar yer ister.",
+  "Telefonda klavye odağının tek halkası vardır; hata cümlesini de sarar, fareyle çıkmaz. Salt okunur alan ekran okuyucuya söylenir. Koyu ve canlı zeminde hata cümlesi yazının rengine geçer.",
+  "Telefonda ekran daralırken alınan ölçü, geniş ekranda geçerli sayılmaz.",
+  "Pencere kapanınca odak ve kaydırma, onu açan butona döner. Açılan ileti altındakini kaydırarak yer açar, yer değiştiren satır başka alanın üstünden geçmez.",
+  "Firefox'un kendi uyarı balonu tarih ve saat alanında açık kalıp altındaki butonu örtmez.",
+  "Stil dosyasının yalnızca kendi içinde kullandığı adlar derlemede kısalır; sonuç geri açılıp aslıyla karşılaştırılır.",
+  "Bantta yer daralınca girinti küçülür, butonun kelimesi bölünmez."
+ ],
+ "aile:Açılır katman": [
+  "Açılır katmanlar: açıldığı yerden çıkar, silmede odak güvenli seçenektedir"
+ ],
+ "aile:Durum": [
+  "Durum bileşenleri: yüklemeden içeriğe geçişte zıplama yok, boş ve hata hâli yol gösterir",
+  "Maskotu olmayan markada gün sonunda ay durur. Adı gizli ilerleme çubuğunda görünmeyen işaretin yeri boş kalmaz."
+ ],
+ "aile:Eylem": [
+  "Eylem bileşenleri: hap biçim, danger ve bekleme hâli her boyda",
+  "Yazısız kırmızı ikon butonu kalktı: silen iş neyi sildiğini yazıyla söyler.",
+  "Alttaki buton çubuğu geniş ekranda düzenin yanına oturur."
+ ],
+ "aile:Form": [
+  "Form bileşenleri: hata alanın yanında belirir, düzelince kaybolur, forma kendiliğinden bağlanır",
+  "Kaydırıcıda dolu kısım iki topuzun arasında bir pencerede kayar; koyuda çentikler seçilir. İki takvim aynı günü çizer, gün dar yerde de kare kalır.",
+  "Safari'de tuştan sonra fareyle tutulan topuzda odak halkası söner.",
+  "Tarih aralığı iki satıra inse de yazılar aynı hizada durur. Seçili onay kutusu, hata özeti ve iletiler yerine kayarak gelir. Telefonda etiket girişi tek satırdayken yazı kutunun içinde kayar.",
+  "DateRangePicker içeriğine göre daralan kapta sıkışmaz."
+ ],
+ "aile:Gezinme": [
+  "Gezinme bileşenleri: seçili parça kayarak yer değiştirir, dar ekranda sığar"
+ ],
+ "aile:Oyun": [
+  "Oyun bileşenleri: eşleşme, bulma ve çevirme kendi anıyla onaylanır",
+  "Harf tepsisi de kelime gibi ortasından bölünür, son harf alt satırda tek kalmaz."
+ ],
+ "aile:Rapor": [
+  "Rapor bileşenleri: yetişkin ekranında ölçülü hareket, okunur sayılar"
+ ],
+ "aile:Ses ve konuşma": [
+  "Ses ve konuşma: buton, \"sıra sende\", dinleme ve sonuç tek akıştadır",
+  "Duyulmayan söz yanlış sayılmaz; başarıda kelime ve Tofy aynı anda onaylar."
+ ],
+ "aile:Soru": [
+  "Soru bileşenleri: doğru ve \"henüz değil\" renk, işaret, cümle ve karakter sırasıyla gelir",
+  "Geri bildirim çubuğu açılırken şıklar zıplamaz.",
+  "Sorunun sırası sayı olarak verilir, cümle ekranın dilinde okunur."
+ ],
+ "aile:Tofy": [
+  "Karakter ve amblem: çizim, hareket ve ses markadan gelir, olmayan markada eksik görünmez",
+  "Karakterin sesi vuruşun çizildiği karede başlar."
+ ],
+ "aile:Veri ve içerik": [
+  "Veri ve içerik bileşenleri: dar kapta satır bozulmaz, sıralama ve silme yerini gösterir",
+  "Carousel'de komşu kart odak halkasını örtmez. Tablo satırında halka yalnızca onay kutusunu sarar.",
+  "Tablo sütunu payını söyler (`share`), sıralanan satır yeni yerine kayar."
+ ],
+ "aile:Yazı ve düzen": [
+  "Yazı ve düzen: başlık büyük ekranda büyür, uzun kelime taşmaz",
+  "Şehir penceresi dik ekranda alt yarıda kalır, soruyu örtmez."
+ ],
+ "aile:Yolculuk": [
+  "Yolculuk bileşenleri: damga, harita ve kutlama görüntüsü, sesi, titreşimi aynı karede",
+  "Kutlamada karakter baştan sona aynı boyda kalır, damganın izi silinmez. Şehir penceresinin dar hâli koyu temada zeminden, gidilen yol yüksek karşıtlıkta kalandan ayrılır.",
+  "Gün adları hiçbir yazı tipinde kesilmez; çok büyük yazıda hafta iki satıra iner.",
+  "Şehrin penceresine bir dokunuşla bir kez girilir. Şehirler arası geçişte Tofy yeni şehre yürür.",
+  "VisitedDays içeriğine göre daralan kapta sıkışmaz."
+ ],
+ "ekran": [
+  "Örnek ekranlar: on tane, üç markada aynı kod",
+  "Ayarlar ses ve titreşimi tek tek açar. Yeni ekran Sınıf formu: hata özeti, bekleme ve kayıt.",
+  "On ekran telefonda, tablette ve masaüstünde kendi düzeniyle açılır. Pasaport gidilen şehirden sıradakine götürür.",
+  "Tablette ve masaüstünde kartların arası 32 px: marka kılavuzundaki boşluk."
+ ],
+ "belge": [
+  "Belge sitesi: her bileşende parça ve ölçü çizimi, token izi, iki platformun kodu yan yana",
+  "Ses ve titreşim stüdyosu her anın hareketini, ses dalgasını ve vuruşlarını tek eksende gösterir.",
+  "Atomik harita bir token'ın değiştirdiği her bileşeni açar. İki Storybook da derlendiği markanın adını, rengini ve fontunu giyer; araç çubuğundan marka seçilir.",
+  "Markalar sayfası on ekranı üç markada yan yana, canlı gösterir. Silen örnekler geri alma ya da onay sunar.",
+  "Markalar sayfası, örnek resimlerin uygulamanın içeriği olduğunu söyler.",
+  "Her bileşen sayfası bileşeni gerçek ekranda işaretler ya da hangi adımda geleceğini söyler. Harita ve token gezgini dokunulanı hemen gösterir.",
+  "Kod satırı kesilmez, butonun kelimesi bölünmez, ikonun ayrıntısı dokunulan yerin altında açılır. Görünen adlar paketteki adlardır.",
+  "Storybook'taki her sayfadan kitaptaki eşine geçilir. Boşluk sayfası iki köşe biçimini canlı gösterir."
+ ],
+ "kitap": [
+  "Kitap: yeni marka kılavuzu, kancalar ve yirmi yeni bileşen sayfası",
+  "Kopyalanan her kod parçası iki kütüphanenin tipleriyle derlenir.",
+  "Aramada başlı başına geçen kelime önce gelir. Uzun bileşen adı dar ekranda satırı taşırmaz. Görseller 28,6 MB'tan 27,3 MB'a indi.",
+  "Başlarken dört role ayrı yol gösterir. Arama eş adı, renk kodunu ve token'ı bulur; token listesi süzülür. Her sayfa Storybook'taki eşine bağlanır."
+ ],
+ "kilavuz": [
+  "README, sürüm notu ve yapay zekâ dosyaları son hâle göre yazıldı",
+  "README'deki sayılar kaynaktan gelir, örnekler boş projede açılır. Karar kayıtları 0014 ile 0018 arası bu turun kararlarıdır."
+ ],
+ "kapi": [
+  "Kapılar: her bileşene aynı sorular, üç markada erişilebilirlik, boş projeye kurulum",
+  "`scripts/every.ts` her bileşeni bütün mod, tema, yazı boyu ve dokunma sorularından geçirir. Bileşen karnesinde boş hücre denetimi düşürür.",
+  "Denetçiler önizlemeyi kendileri derleyip kapatır. Eski ad güncel belgede geçerse kapı durur.",
+  "Bütün bileşen testleri, kılavuzla boş klasörden kurulan ve hiçbir çizimi olmayan markayla da koşar.",
+  "Ağır komutlar geliş sırasıyla koşar. \"Markalar\" sayfasının on ekranı üç markada, iki platformda ve iki temada gezilir.",
+  "Native önizlemede yazı boyu ayarı var: %200 denetimi yazıyı gerçekten büyütür, büyümezse düşer. Önizleme telefonun söylediği yazı satırlarını da söyler.",
+  "Testler markanın fontu inmeden ölçmez, sınırdaki piksele ve makinenin hızına dayanmaz. Telefon görüntüleri WebP olarak saklanır.",
+  "Stil sınırı bileşen başına 0,43 KB'tan 0,44 KB'a çıktı, ölçümü 0018 kararında.",
+  "Belge denetçisi ilk ekranı, çubuğun altına giren örneği, kesilen kodu, bölünen butonu ve örneğe sızan stili de arar.",
+  "Ekranda iki kartın arası 32 px'ten dar kalırsa belge kapısı durur."
+ ],
+ "kerte": [
+  "Deneme markası Kerte: sessiz, maskotsuz, köşesi düz",
+  "Yalnızca marka klasörü eklendi, bileşen kodunda fark yok. Uydurma bir markadır; sistemin markadan bağımsız olduğunu gösterir."
+ ],
+ "pirpir": [
+  "Deneme markası Pırpır: hap biçim, kendi maskotu, sesi ve titreşimi",
+  "Yalnızca marka klasörü eklendi, bileşen kodunda fark yok. Uydurma bir markadır; maskotu ve sesleri bu depoda üretildi.",
+  "Anahtarın sesi, topuzun karşıya vardığı kareye taşındı."
+ ],
+ "yeni:AlertDialog": [
+  "Yeni bileşen: AlertDialog",
+  "Geri alınamayan işten önce yetişkine bir kez soran, yalnızca iki çıkışı olan pencere."
+ ],
+ "yeni:AppOpening": [
+  "Yeni bileşen: AppOpening",
+  "Uygulama açılırken bir kez oynar: amblem basar, markanın adı harf harf yerine oturur."
+ ],
+ "yeni:ButtonGroup": [
+  "Yeni bileşen: ButtonGroup",
+  "Aynı şey üstünde çalışan butonları bir arada tutar: bitişik ya da aralıklı."
+ ],
+ "yeni:CoachMark": [
+  "Yeni bileşen: CoachMark",
+  "İlk kez gelene tek bir öğeyi gösteren, öğeyi kapatmayan balon.",
+  "Gösterdiği öğe yapışkan başlığın altına girince balon kapanır."
+ ],
+ "yeni:CopyButton": [
+  "Yeni bileşen: CopyButton",
+  "Kısa bir yazıyı panoya alan buton: sınıf kodu, davet bağlantısı.",
+  "Belgedeki örnek kendi butonuna bir kez basar, her saniye yeniden basmaz."
+ ],
+ "yeni:DateRangePicker": [
+  "Yeni bileşen: DateRangePicker",
+  "Yetişkinin formunda iki gün arası: elle yazılır, takvimden ya da hazır aralıklardan seçilir."
+ ],
+ "yeni:ErrorSummary": [
+  "Yeni bileşen: ErrorSummary",
+  "Formun üstünde düzeltilecekleri sayar, her satır kişiyi kendi alanına götürür."
+ ],
+ "yeni:FieldMessage": [
+  "Yeni bileşen: FieldMessage",
+  "Kendi kurduğun alanın altında sonucu ikon ve tek cümleyle söyler."
+ ],
+ "yeni:FilterBar": [
+  "Yeni bileşen: FilterBar",
+  "Uzun listenin üstünde durur, seçileni hemen uygular ve kalan sayıyı yazar."
+ ],
+ "yeni:Footer": [
+  "Yeni bileşen: Footer",
+  "Tanıtım sayfasının ve ayarların sonu: bağlantı öbekleri, hak satırı ve markanın izi."
+ ],
+ "yeni:Form": [
+  "Yeni bileşen: Form",
+  "Birlikte gönderilen alanları denetler, hatayı alanına götürür, kaydın sonucunu söyler."
+ ],
+ "yeni:HintText": [
+  "Yeni bileşen: HintText",
+  "Kendi kurduğun alanın adı altında, doldurmadan önce bilinmesi gerekeni söyler."
+ ],
+ "yeni:Label": [
+  "Yeni bileşen: Label",
+  "Kendi kurduğun alanın adını yazar ve hazır alanların etiketiyle aynı görünür."
+ ],
+ "yeni:MultiSelect": [
+  "Yeni bileşen: MultiSelect",
+  "Bir listeden birden çok seçim; seçilenler tek satırda ilk adla ve kalanın sayısıyla özetlenir."
+ ],
+ "yeni:QRCode": [
+  "Yeni bileşen: QRCode",
+  "Telefonun kamerasıyla okunan kare kod: sınıfa katılmak ya da uygulamayı indirmek için."
+ ],
+ "yeni:SoundSettings": [
+  "Yeni bileşen: SoundSettings",
+  "Ses efektlerini, titreşimi ve müziği ayrı ayrı açıp kapatır; her biri açılmadan önce denenir."
+ ],
+ "yeni:SoundWelcome": [
+  "Yeni bileşen: SoundWelcome",
+  "İlk açılışta sesleri sorar; çocuk önce bir örnek duyar, sonra seçer."
+ ],
+ "yeni:Timeline": [
+  "Yeni bileşen: Timeline",
+  "Olanları gün gün, en yenisi başta anlatan yol."
+ ],
+ "yeni:Timestamp": [
+  "Yeni bileşen: Timestamp",
+  "Bir anı okuyanın saatine göre yazar ve kendisi tazeler."
+ ],
+ "yeni:ToggleButton": [
+  "Yeni bileşen: ToggleButton",
+  "Basınca açık kalan, yeniden basınca kapanan buton: altyazı, yavaş ses."
+ ]
+}

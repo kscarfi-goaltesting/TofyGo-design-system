@@ -1,0 +1,10 @@
+/* Alt boy sınırını ekran verir: menü çubuğu da bu ekranın içindedir. */
+.on-bank {
+  min-block-size: 0;
+}
+
+/* Bankın boyu pasaporttaki büyük damganın boyudur. Krem kenarı marka dosyasından gelir, zemin rengiyle aynı kalır. */
+.on-bank__cizim {
+  max-inline-size: 100%;
+  inline-size: var(--ds-stamp-size-xl);
+}

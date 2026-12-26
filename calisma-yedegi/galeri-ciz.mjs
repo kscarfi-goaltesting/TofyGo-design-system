@@ -1,0 +1,10 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+const [,, dir, out, ...folders] = process.argv;
+const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 1500, height: 900 } });
+const img = (f) => `<figure style="margin:0;font:11px sans-serif"><img style="height:150px;max-width:300px;object-fit:contain;display:block" src="data:image/${f.endsWith('svg') ? 'svg+xml' : f.split('.').pop()};base64,${readFileSync(f).toString('base64')}">${f.split('/').pop()}</figure>`;
+await page.setContent('<body style="margin:10px;display:flex;flex-wrap:wrap;gap:10px;background:#cfcfcf">' + folders.flatMap((d) => readdirSync(`${dir}/${d}`).filter((f) => /\.(svg|png)$/.test(f)).map((f) => img(`${dir}/${d}/${f}`))).join('') + '</body>');
+await page.waitForTimeout(500);
+await page.screenshot({ path: out, fullPage: true });
+await browser.close();

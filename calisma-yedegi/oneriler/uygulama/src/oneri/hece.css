@@ -1,0 +1,113 @@
+/* Bütün kelimenin yazı boyu. Kayıtlıdır: satırın yazısı parçalarla büyüyünce de eski boy bilinir. */
+@property --on-hece-whole {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.on-hece__yuz {
+  --on-hece-whole: 1em;
+}
+
+/*
+ * Kelime kendi satırında açılır. Harfler yalnızca yana kayar: kartın boyu, çizim ve mikrofon oynamaz.
+ * Parçanın zemini satırda yer kaplamaz.
+ */
+.on-hece__satir {
+  display: grid;
+  place-items: center;
+  max-inline-size: 100%;
+  min-block-size: 1lh;
+}
+
+/* Küçük kartta kelime 20, parçaları 28 px'tir. Satır baştan parçaların boyundadır: kelime açılınca kart uzamaz. */
+.on-hece__satir::before {
+  content: '\200b';
+  grid-area: 1 / 1;
+  font: var(--ds-type-number);
+}
+
+.ds-word-face[data-size='md'] .on-hece__satir[data-opened] {
+  font: var(--ds-type-number);
+}
+
+.on-hece__kelime {
+  grid-area: 1 / 1;
+  /* token-dışı: yazı otururken boyunu bir an aşar. Satırın boyuna karışmaz, kart uzamaz */
+  margin-block: -0.1em;
+  white-space: nowrap;
+  --_pad: var(--ds-inner-sm);
+  --_gap: var(--ds-inner-xs);
+  --_step: calc(2 * var(--_pad) + var(--_gap));
+}
+
+/* Beş ve daha çok parçada zemin harfe yaklaşır: yazı büyük kalır. */
+.on-hece__satir[data-many] .on-hece__kelime {
+  --_pad: var(--ds-inner-xs);
+}
+
+/*
+ * Uzun kelimede zeminler de karta sığsın diye yazı küçülür.
+ * Boy yalnızca kelime açılırken oynar. Geçiş yazılsaydı telefon her döndüğünde de oynardı.
+ */
+.on-hece__satir[data-opened] .on-hece__kelime {
+  font-size: min(1em, (100cqi - var(--_count) * var(--_step) + var(--_gap)) / var(--_longest));
+  animation: on-hece-boy var(--ds-motion-place);
+}
+
+@keyframes on-hece-boy {
+  from {
+    font-size: var(--on-hece-whole);
+  }
+}
+
+.on-hece__parca {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  margin-inline: calc(-1 * var(--_pad));
+  padding-inline: var(--_pad);
+  transition:
+    transform var(--ds-motion-place),
+    color var(--ds-motion-state);
+}
+
+.on-hece__parca::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: var(--ds-radius-control-sm);
+  background-color: var(--ds-fill-neutral-default);
+  opacity: 0;
+  transition:
+    opacity var(--ds-motion-fade),
+    background-color var(--ds-motion-state);
+}
+
+.on-hece__satir[data-split] .on-hece__parca {
+  transform: translateX(calc((var(--_index) - (var(--_count) - 1) / 2) * var(--_step)));
+}
+
+.on-hece__satir[data-split] .on-hece__parca::before {
+  opacity: 1;
+}
+
+.on-hece__parca[data-now] {
+  color: var(--ds-text-on-accent);
+}
+
+.on-hece__parca[data-now]::before {
+  background-color: var(--ds-fill-accent-default);
+}
+
+/* Yüksek kontrastta renk gider: duyulan parça kalın çizgiyle ayrılır. */
+@media (forced-colors: active) {
+  .on-hece__satir[data-split] .on-hece__parca::before {
+    border: var(--ds-line-width-control) solid CanvasText;
+  }
+
+  .on-hece__parca[data-now]::before {
+    border: var(--ds-line-width-selected) solid Highlight;
+  }
+}

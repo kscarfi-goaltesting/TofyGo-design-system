@@ -1,0 +1,13 @@
+// Bir girişin içinde hangi dosya kaç bayt (küçültülmüş ham) tutuyor.
+import { createRequire } from 'node:module'; import { readFileSync } from 'node:fs'; import { join } from 'node:path'; import { gzipSync } from 'node:zlib';
+const P='/home/user/tofygo-design-system/packages/'; const { build }=createRequire(P+'react/package.json')('esbuild');
+const pick=(t:any):string=>typeof t==='string'?t:pick(t.default??t.import);
+const published={name:'yayin',setup(api:any){api.onResolve({filter:/^@tofygo\//},({path}:any)=>{const [,n,...r]=path.split('/');const d=join(P,n==='ui'?'react':n);const j=JSON.parse(readFileSync(join(d,'package.json'),'utf8'));return {path:join(d,pick((j.publishConfig?.exports??j.exports)[r.length?`./${r.join('/')}`:'.'])),sideEffects:false};});}};
+const src=process.argv[2]??''; const top=Number(process.argv[3]??25);
+const { metafile, outputFiles }=await build({stdin:{contents:src,resolveDir:'/home/user/tofygo-design-system',loader:'tsx'},bundle:true,minify:true,splitting:true,write:false,metafile:true,format:'esm',platform:'browser',target:'es2022',jsx:'automatic',outdir:'/',absWorkingDir:'/',external:['react','react-dom','react/jsx-runtime','react-dom/client'],define:{'process.env.NODE_ENV':'"production"'},plugins:[published],logLevel:'silent'});
+const entry=Object.entries(metafile.outputs).find(([,o]:any)=>o.entryPoint==='<stdin>')![0]; const first=new Set<string>(); const visit=(f:string)=>{if(!f||first.has(f))return;first.add(f);for(const i of (metafile.outputs[f] as any)?.imports??[]) if(i.kind==='import-statement'&&!i.external) visit(i.path);}; visit(entry);
+const m=new Map<string,number>(); let raw=0; for(const f of first) for(const [k,v] of Object.entries((metafile.outputs[f] as any).inputs)) {const b=(v as any).bytesInOutput; raw+=b; const key=k.replace(/.*packages\//,'').replace(/dist\//,''); m.set(key,(m.get(key)??0)+b);}
+const gz=outputFiles.filter((o:any)=>first.has(o.path.slice(1))).reduce((s:number,o:any)=>s+gzipSync(o.contents,{level:9}).length,0);
+console.log('gzip',(gz/1024).toFixed(1),'ham',(raw/1024).toFixed(1),'dosya',m.size);
+const rows=[...m].sort((a,b)=>b[1]-a[1]); for(const [k,v] of rows.slice(0,top)) console.log((v/1024).toFixed(1).padStart(6),k);
+const g=new Map<string,number>(); for(const [k,v] of rows){const key=k.startsWith('react/vendor/')?k.split('/').slice(0,3).join('/'):k.split('/').slice(0,2).join('/').replace(/^react\/[A-Z]\w+$/,'react/<bileşenler>').replace(/^core\/components.*/,'core/components').replace(/^icons\/icons.*/,'icons/icons'); g.set(key,(g.get(key)??0)+v);} console.log('grup:',[...g].sort((a,b)=>b[1]-a[1]).slice(0,14).map(([k,v])=>`${k} ${(v/1024).toFixed(1)}`).join(' | '));

@@ -1,0 +1,7 @@
+# hepsi2.sh'in koşmadığı testler: token, marka, çizim, hareket, ikon, MCP, lint, marka araçları, oynatıcı, telefon uygulaması, kitap. İkişer ikişer koşar.
+cd /home/user/tofygo-design-system; Y=/tmp/claude-0/s/845220281294/scratchpad/yan; rm -f $Y/*.txt
+one() { local name=$1; shift; ( "$@" ) > $Y/$name.txt 2>&1; echo "$name: $? · $(grep -E '^# (pass|fail)|^ℹ (pass|fail)|^Tests:|^ +Tests ' $Y/$name.txt | tr -s ' ' | tr '\n' ' ')"; }
+export -f one; export Y
+a() { one token bash -c 'cd packages/tokens && node --test "test/*.test.ts"'; one marka bash -c 'ls packages/brand/test/*.test.ts | grep -v new.test | xargs node --test'; one hareket node --test packages/motion/test/files.test.ts packages/motion/test/generate.test.ts packages/motion/test/render.test.ts packages/motion/test/stand.test.ts; one mcp bash -c 'cd packages/mcp-server && node --test "test/*.test.ts"'; one lint bash -c 'cd packages/lint && node --test "test/*.test.js"'; one telefon bash -c 'cd apps/mobile && pnpm -s test'; }
+b() { one cizim bash -c 'node --test packages/art/test/*.test.ts'; one ikon node --test --test-concurrency=2 packages/icons/test/icons.test.ts packages/icons/test/package.test.ts packages/icons/test/rules.test.ts packages/icons/test/motion.test.ts; one araclar pnpm --filter "./brands/*/tools" test; one oynatici bash -c 'cd packages/player && npx vitest run'; one yeni node --test packages/brand/test/new.test.ts; one ikon2 node --test packages/icons/test/live.test.ts packages/icons/test/commands.test.ts; }
+a & b & wait; echo bitti

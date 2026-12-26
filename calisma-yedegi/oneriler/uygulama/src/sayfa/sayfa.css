@@ -1,0 +1,277 @@
+body {
+  margin: 0;
+  background-color: var(--ds-surface-canvas);
+}
+.sayfa__ic {
+  inline-size: min(100% - 40px, 1180px);
+  margin-inline: auto;
+}
+.sayfa__kapak .sayfa__ic {
+  display: grid;
+  gap: var(--ds-space-sm);
+  padding-block: 56px 40px;
+}
+.sayfa nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-sm);
+  margin-block-start: var(--ds-space-sm);
+}
+.sayfa a {
+  color: var(--ds-text-link);
+  text-underline-offset: 4px;
+}
+.sayfa nav a,
+.oneri__ac {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 48px;
+}
+.sayfa main > section {
+  display: grid;
+  gap: var(--ds-space-md);
+  padding-block: 56px 0;
+  scroll-margin-block-start: 0;
+}
+.sayfa main {
+  padding-block-end: 96px;
+}
+.oneri {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-md);
+  padding-block: 32px;
+  border-block-end: 2px solid var(--ds-border-divider);
+}
+.oneri__bas {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-md);
+}
+.oneri__no {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 999px;
+  background-color: var(--ds-fill-accent-default);
+  color: var(--ds-text-on-accent);
+  font: var(--ds-type-title-wide);
+}
+.oneri__ayar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-md);
+}
+.oneri__sahne {
+  display: grid;
+  gap: var(--ds-space-sm);
+  justify-items: start;
+}
+.oneri__dugme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-md);
+}
+.oneri__soz {
+  display: grid;
+  gap: var(--ds-space-md);
+  align-content: start;
+  margin: 0;
+}
+.oneri__soz dt {
+  color: var(--ds-text-soft);
+  font: var(--ds-type-label);
+}
+.oneri__soz dd {
+  margin: 0;
+  max-inline-size: 60ch;
+  font: var(--ds-type-body);
+}
+.oneri__soz img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 320px;
+  margin-block-start: var(--ds-space-sm);
+  border-radius: var(--ds-radius-inner);
+}
+.oneri__alt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-sm);
+}
+
+/* Çerçeve: gerçek ekran kendi ölçüsünde kurulur, kabın enine göre küçülür. */
+.cerceve {
+  display: grid;
+  gap: var(--ds-space-xs);
+  inline-size: 100%;
+  max-inline-size: calc(var(--g) * 1px);
+}
+.cerceve[data-boy='telefon'] {
+  max-inline-size: 390px;
+}
+.cerceve[data-boy='tablet'] {
+  max-inline-size: 600px;
+}
+.cerceve__ic {
+  position: relative;
+  aspect-ratio: var(--g) / var(--y);
+  overflow: clip;
+  border: 2px solid var(--ds-border-divider);
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-surface-sunken);
+}
+.cerceve__ekran {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border: 0;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+}
+.cerceve__cizgi {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 4px;
+  margin-inline-start: -2px;
+  background-color: var(--ds-fill-accent-default);
+  pointer-events: none;
+}
+.cerceve__adlar {
+  display: flex;
+  order: -1;
+  justify-content: space-between;
+}
+.cerceve__adlar span {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--ds-fill-inverse-default);
+  color: var(--ds-text-on-inverse);
+  font: var(--ds-type-helper-strong);
+}
+.cerceve__kaydir {
+  position: absolute;
+  inset: 0;
+  inline-size: calc(100% + 48px);
+  block-size: 100%;
+  margin: 0;
+  margin-inline-start: -24px;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+}
+.cerceve__kaydir::-webkit-slider-thumb {
+  inline-size: 48px;
+  block-size: 48px;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--ds-fill-accent-default);
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.cerceve__kaydir::-moz-range-thumb {
+  inline-size: 48px;
+  block-size: 48px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--ds-fill-accent-default);
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.cerceve__kaydir:focus-visible {
+  outline: none;
+}
+.cerceve__kaydir:focus-visible::-webkit-slider-thumb {
+  outline: 4px solid var(--ds-border-focus);
+  outline-offset: 2px;
+}
+.sayfa__sira,
+.sayfa__vaz {
+  display: grid;
+  gap: var(--ds-space-sm);
+  margin: 0;
+  padding-inline-start: 1.4em;
+  font: var(--ds-type-body);
+}
+.sayfa__sira span {
+  display: block;
+}
+.sayfa__alan {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: var(--ds-space-lg) var(--ds-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sayfa__alan li {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ds-space-sm);
+}
+.sayfa__alan img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--ds-radius-inner);
+  background: var(--ds-surface-raised);
+}
+.sayfa__ad {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-space-xs);
+}
+.sayfa__puan {
+  font: var(--ds-type-title-wide);
+}
+@media (min-width: 1000px) {
+  .oneri:where([data-boy='telefon'], [data-boy='tablet']) {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    column-gap: 56px;
+  }
+  .oneri[data-boy='tablet'] {
+    grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+  }
+  .oneri:where([data-boy='telefon'], [data-boy='tablet']) :is(.oneri__bas, .oneri__ayar) {
+    grid-column: 1 / -1;
+  }
+  .oneri:where([data-boy='telefon'], [data-boy='tablet']) .oneri__sahne {
+    grid-row: 3 / span 2;
+  }
+  .oneri[data-boy='masaustu'] .oneri__soz {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 56px;
+  }
+}
+/* Ödül ölçüleri: üç kart, dar ekranda alt alta. */
+.sayfa__olculer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--ds-space-md);
+}
+.sayfa__olcu {
+  padding: var(--ds-space-md);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-surface-raised);
+}
+.sayfa__olcu dl {
+  display: grid;
+  gap: var(--ds-space-sm);
+  margin: var(--ds-space-sm) 0 0;
+  font: var(--ds-type-body);
+}
+.sayfa__olcu dt {
+  color: var(--ds-text-soft);
+}
+.sayfa__olcu dd {
+  margin: 0;
+}

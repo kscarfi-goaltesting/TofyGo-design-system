@@ -1,0 +1,23 @@
+# Belge sayfasının görselleri (SON-TUR §7)
+
+Önce `brief/ortak.md`, sonra `docs/SON-TUR.md` 221-233, sonra `apps/docs/src/doc/**`, `apps/docs/.storybook/{data,main,preview,arg-types,brand}.ts*`, `apps/docs/src/pages/Tokens.tsx`, `packages/tokens/build/js.ts` (`meta.json`), `scripts/lib/components.ts`. Canlı Storybook'u aç, Button, TextField, Celebration, Table sayfalarını 1280 ve 390'da baştan sona gez; ilk işin bu.
+
+"Tasarımcı, geliştirici ve ürün yöneticisi aradığını iki tıkta bulur. Bir şey gösterilebiliyorsa yazıyla geçiştirilmez." Çizimler **gerçek bileşenden** üretilir: elle çizim ve ekran görüntüsü yok. Açık ve koyuda okunur, 390 px'te küçülüp okunmaz olmaz (yazı en az 15 px; dar ekranda numara + liste).
+
+## Yapılacaklar
+1. **Ölçü ve boşluk çizimi** (`doc/measure.tsx`, sayfada "Ölçüler" parçası): gerçek bileşen çizilir, tarayıcıda ölçülür (yükseklik, iç boşluk, aralık, köşe, ikon, yazı boyu, dokunma alanı), üstüne ince çizgi ve etiket gelir: `48 px · size.control.md`. Etiketteki token, bileşenin CSS'inden okunur, elle yazılmaz. Boy ve biçim değişince çizim de değişir. Her bileşende çalışır; ölçülecek şeyi olmayan bileşen (VisuallyHidden, ScreenTransition…) için neden yazılır.
+2. **Token izi** (`doc/token-trace.tsx`): canlı örnekte bir parçaya dokununca zinciri görünür: ham değer → anlamsal → bileşen token'ı, hangi özellikte (zemin, yazı rengi, köşe…), o anki temadaki değeriyle. Tersi: Token'lar sayfasında bir token seçilince onu kullanan bütün bileşenler listelenir, tıklanınca sayfası açılır. Veri derleme anında çıkar: `packages/tokens` `meta.json` (başvuru zinciri) + bileşen CSS'lerindeki `var(--ds-…)` (PostCSS ile; `internal/*.css` dahil) → sanal modül (`.storybook/data.ts` içindeki `dsData` gibi). Klavyeyle de çalışır.
+3. **Atomik harita** (`pages/Map.mdx` + `Map.tsx`, menüde Temeller altında "Harita"): hangi bileşen hangi parçadan kurulu. Koddan (içe aktarma çizgesinden) üretilir. Katmanlar: ham değer → anlamsal → bileşen token'ı → temel parça → temel bileşen → birleşik → ürün bileşeni → ekran (matriste `layer`; ekranlar `apps/docs/src/screens`). Bir düğüme dokununca kullandıkları ve onu kullananlar yanar, adı sayfasına götürür. 390 px'te çizim listeye dönüşür ama aynı bilgiyi verir. Ağır bir çizge kitaplığı ekleme; düz SVG/HTML. Her bileşen sayfasında küçük eşi: "Kurulduğu parçalar" ve "Kullanıldığı yerler".
+4. **Tek bakışta tablo:** bütün çeşit × durum, boy ve biçim (rounded/pill) tek tabloda; gerçek bileşenlerle, gerekince yatay kaydırmadan bölünerek. Bugünkü `SizesTable`, `StateStrip`, `ShapePair` ayrı ayrı duruyor; birleştir, tekrar etme.
+5. **Web ve native kodu yan yana:** 1280 px'te iki sütun, darda sekme. Kopyalama ikisinde de çalışır (`scripts/acceptance.ts` `sayfalar` denemesi `label` ve `Kopyala` arıyor; düzenini değiştirirsen denemeyi de uydur, gevşetme).
+6. **Uzun sayfada yol kaybolmaz:** Button sayfası ~15.700 px. Yapışkan bölüm gezintisi (okunan bölüm işaretli, 390 px'te tek satır), sayfanın kısalması (tekrarı birleştir, ikincil ayrıntı açılır bölümde ama aranabilir), her bölümün kalıcı bağlantısı. Hedef ve sonuç yüksekliklerini 1280 ve 390 için beş bileşende ölçüp yaz.
+7. Prop açıklamaları adını tekrar etmesin: `scripts/lib/api.ts` verisinden adını tekrar edenleri bul, listesini çıkar; düzeltmesi `packages/core/src/components/*.ts` içindedir (yalnızca JSDoc satırı; bu dosyalarda başka bir şeye dokunma).
+8. İlk ekran: her bileşen sayfasında 390×844 ve 1280×800'de kaydırmadan canlı örnek ve "ne zaman" görünüyor mu, bütün sayfalarda ölç; görünmeyeni düzelt.
+
+Tasarım seviyesi: Awwwards jürisi gözüyle. TofyGo'nun renk ve yazısıyla, sakin, dengeli; süs yok. Kendi dilinden başka çizim kütüphanesi görünümü (mavi blueprint klişesi, gri kod paneli) kullanma. Hareketli olan her şey `prefers-reduced-motion`'a uyar.
+
+## Kanıt
+`npx tsc -p apps/docs --noEmit` (yalnız `Sound.tsx` hataları başka ajanın işi), `npx storybook build` (bash scripts/slot.sh ile), `node scripts/audit-docs.ts --base …`, `node scripts/acceptance.ts --base … --only sayfalar,parcalar,cubuk`, kitap testleri `cd apps/kitap && node --test "test/*.test.ts"`. Görüntüler: 1280 ve 390, açık ve koyu; açıp bak. Yeni parçaların her biri için `docs/bilesen-yazimi.md`'ye kısa kullanım notu.
+
+## Yazabileceğin yerler
+`apps/docs/src/doc/**`, `apps/docs/src/pages/**` (`Sound.tsx` hariç), `apps/docs/.storybook/{data,main,order,arg-types}.ts` (oynatıcı ajanı `preview.tsx`'e yazıyor; ona dokunma), `scripts/{audit-docs,acceptance}.ts`, `docs/bilesen-yazimi.md`, `packages/core/src/components/*.ts` (yalnız JSDoc). Bileşen `.doc.ts` metinlerinde yanlış görürsen düzelt, ama `motion` alanı başka ajanın.

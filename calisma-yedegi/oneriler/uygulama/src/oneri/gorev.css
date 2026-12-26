@@ -1,0 +1,30 @@
+.on-gorev__body {
+  padding-block-start: var(--ds-space-xs);
+}
+
+.on-gorev__words {
+  display: grid;
+  gap: var(--ds-space-xs);
+}
+
+/* Etiket görevin adının yanında durur, sığmazsa altına iner. Satırın boyu değişmez: 32 px, 56 px'lik satıra sığar. */
+.on-gorev__last {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--ds-inner-xs) var(--ds-inner-md);
+  align-items: center;
+}
+
+/* Pencere 180 ms'de kapanır, etiket onun ardından belirir: perdenin altında kaybolmaz. */
+.on-gorev__way {
+  display: inline-flex;
+  animation: ds-fade var(--ds-motion-fade) backwards;
+  /* token-dışı: `--ds-motion-close` süresi. Token süreyle eğriyi birlikte taşır, gecikme olarak yazılamaz */
+  animation-delay: 180ms;
+}
+
+/* Yalnızca denemenin başlangıcı: ekran pencere açıkken gelir. */
+.on-gorev-start .ds-overlay,
+.on-gorev-start .ds-overlay * {
+  transition: none;
+}

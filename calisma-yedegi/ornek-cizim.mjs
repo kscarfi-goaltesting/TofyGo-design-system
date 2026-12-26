@@ -1,0 +1,10 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+import { readFileSync } from 'node:fs';
+const b='/home/user/tofygo-design-system/brands/tofygo/';
+const files=['pictures/stamp/istanbul','pictures/printed-stamp/istanbul','pictures/stamp/tokyo','pictures/city-view/istanbul','pictures/scene/istanbul','pictures/scene/world-map','pictures/scene/night-train','pictures/word/apple','pictures/word/bus','logo/lockup/horizontal','logo/lockup/app-icon'];
+const browser=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--no-sandbox']});
+const page=await browser.newPage({viewport:{width:1500,height:560}});
+await page.setContent('<body style="margin:12px;display:flex;flex-wrap:wrap;gap:12px;background:#eee">'+files.map(f=>`<img style="height:240px;max-width:460px;object-fit:contain" src="data:image/svg+xml;base64,${readFileSync(b+f+'.svg').toString('base64')}">`).join('')+'</body>');
+await page.waitForTimeout(400);
+await page.screenshot({path:'/tmp/claude-0/s/845220281294/scratchpad/ornek-cizim.png'});
+await browser.close();

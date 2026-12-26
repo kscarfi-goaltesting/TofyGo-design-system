@@ -1,0 +1,33 @@
+
+  VITE v8.4.5  ready in 517 ms
+
+  ➜  Local:   http://localhost:6040/
+  ➜  Network: use --host to expose
+2:20:51 AM [vite] (client) warning: [TSCONFIG_ERROR] Failed to load tsconfig '../tsconfig.base.json': Tsconfig not found
+
+  Plugin: vite:oxc
+  File: /tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/src/sayfa.tsx
+2:20:52 AM [vite] (client) warning: [TSCONFIG_ERROR] Failed to load tsconfig '../tsconfig.base.json': Tsconfig not found
+
+  Plugin: vite:oxc
+  File: /tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/src/sayfa/Sayfa.tsx
+2:20:53 AM [vite] (client) warning: [TSCONFIG_ERROR] Failed to load tsconfig '../tsconfig.base.json': Tsconfig not found
+
+  Plugin: vite:oxc
+  File: /tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/src/sayfa/Cerceve.tsx
+2:20:53 AM [vite] (client) warning: [TSCONFIG_ERROR] Failed to load tsconfig '../tsconfig.base.json': Tsconfig not found
+
+  Plugin: vite:oxc
+  File: /tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/src/sayfa/alanlar.ts
+2:20:53 AM [vite] (client) warning: [TSCONFIG_ERROR] Failed to load tsconfig '../tsconfig.base.json': Tsconfig not found
+
+  Plugin: vite:oxc
+  File: /tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/src/sayfa/ornekler.ts
+2:20:53 AM [vite] (client) warning: [TSCONFIG_ERROR] Failed to load tsconfig '../tsconfig.base.json': Tsconfig not found
+
+  Plugin: vite:oxc
+  File: /tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/src/sayfa/veri.ts
+2:21:04 AM [vite] (client) warning: [TSCONFIG_ERROR] Failed to load tsconfig '../tsconfig.base.json': Tsconfig not found
+
+  Plugin: vite:oxc
+  File: /tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/src/ekran.tsx

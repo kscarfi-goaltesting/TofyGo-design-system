@@ -1,0 +1,10 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+import { readFileSync } from 'node:fs';
+const dir = '/home/user/tofygo-branding-website/site/kit/tofy/svg/TofyGo-';
+const names = ['R4B-okuma', 'R4B-yazma', 'R4C-bos-levha', 'R5-istanbul', 'R5-londra', 'R5-new-york', 'R5-tokyo'];
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+const p = await b.newPage({ viewport: { width: 1260, height: 320 } });
+await p.setContent(`<body style="margin:0;background:#f7f5ff;display:flex">${names.map((n) => `<figure style="margin:0;width:180px;text-align:center"><img style="width:170px;height:270px;object-fit:contain" src="data:image/svg+xml;base64,${readFileSync(dir + n + '.svg').toString('base64')}"><figcaption>${n}</figcaption></figure>`).join('')}</body>`);
+await p.waitForTimeout(800);
+await p.screenshot({ path: 'tasarim/pozlar.png' });
+await b.close();

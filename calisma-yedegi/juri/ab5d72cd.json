@@ -1,0 +1,332 @@
+{
+ "puanlar": [
+  {
+   "alan": "Basış",
+   "hal": "390, açık; 23 web ve 12 native önizleme bileşeni",
+   "puan": 8,
+   "neden": "Her bileşen aynı eli taşıyor: 2 px iniş 60 ms, yaylı dönüş 180 ms. Cevap dokunuştan yaklaşık 25 ms sonra başlıyor. Native önizleme aynı süre ve eğriyi kullanıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/oyun-match-storybook.png",
+   "yeterli": "Ölçtüğüm hiçbir bileşende yön ya da süre sapması yok. Sekme ve liste satırı yalnız ton değiştiriyor, bu da kendi içinde tutarlı."
+  },
+  {
+   "alan": "Seçme ve anahtarlar",
+   "hal": "390, açık, web ve native önizleme",
+   "puan": 8,
+   "neden": "Ton 100 ms'de, işaret 150 ve 180 ms'de, anahtarın topuzu 240 ms'de yerine geliyor. Şık, kart, kutu ve anahtar aynı sırayla cevap veriyor. Ses açıkken anahtarın sesi dokunuşla aynı anda çağrılıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/soru-sec.png",
+   "yeterli": "Sıra her yerde aynı: önce renk, sonra işaret."
+  },
+  {
+   "alan": "Doğru ve yanlış cevap",
+   "hal": "Cevap ekranı, 390, açık, iki hâl",
+   "puan": 8,
+   "neden": "Önce renk, sonra işaret ve çubuk, en son Tofy geliyor. Yanlış cevap sarı ve sakin, titreme yok. Tek pürüz: yanlıştan sonra \"Listen\" denince kart tek karede lilaya dönüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/cevap-dogru.png",
+   "yeterli": "Sıra ilk bakışta okunuyor ve aynı anda tek büyük hareket var."
+  },
+  {
+   "alan": "Damga",
+   "hal": "390, açık, ses açık",
+   "puan": 8.5,
+   "neden": "Boş yer bekliyor, damga yaklaşık 340 ms'de iniyor, halka yayılıyor, sayfa darbeyle kıpırdıyor. Ses çağrısı inişten 14 ms sonra. Gördüğüm hareketlerin en akılda kalanı.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/damga-web.png",
+   "yeterli": "Yer, darbe ve iz tek cümle gibi okunuyor. Çocuğun kendisinin basması fikri zaten sayfada."
+  },
+  {
+   "alan": "Kutlama",
+   "hal": "Şehir ve görev, 390, web ve native önizleme",
+   "puan": 8.5,
+   "neden": "2,8 saniyede bir hikâye anlatıyor: boş yer, darbe, halka, Tofy'nin zıplayışı, sonra söz. Native önizleme aynı kareleri veriyor. Konfeti yok, an yine de büyük duruyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/kutlama-sehir.png",
+   "yeterli": "Parçalar sırayla geliyor. Hiçbir karede iki büyük hareket görmedim."
+  },
+  {
+   "alan": "Pencerelerin açılışı",
+   "hal": "Web 390 ve 820, native önizleme 390",
+   "puan": 8,
+   "neden": "Geniş ekranda açan butondan büyüyor, telefonda alttan kalkıyor. Yarıda kapatınca aynı pikselden geri dönüyor. Native'de dört pencerede ölçtüm, sıçrama yok.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/katman-storybook.png",
+   "yeterli": "Çıkış yeri, süre ve yarıda dönüş iki platformda da tutuyor."
+  },
+  {
+   "alan": "Ekran geçişi, telefon",
+   "hal": "Gün sonu, pasaport ve yeni şehir, 390, açık",
+   "puan": 6,
+   "neden": "Gün sonu ve Tokyo'ya giriş tek karede kesiliyor. Yeni şehre geçerken 2,4 saniye boş lila ekran duruyor. Yana kayan gündelik geçiş ise düzgün.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/gunsonu-bitir.png"
+  },
+  {
+   "alan": "Ekran geçişi, geniş ekran",
+   "hal": "Şehir penceresi, 820, açık",
+   "puan": 8,
+   "neden": "Pati parmağından şehre giriş, pencereyi büyütüp ekrana çeviriyor. Marka fikri, yön ve anlam aynı harekette birleşiyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/sehre-giris.png",
+   "yeterli": "Nereden nereye gidildiği tek bakışta belli."
+  },
+  {
+   "alan": "İkonların canlanması",
+   "hal": "İkon filmi ve ikonlar belgesi, 1280, açık",
+   "puan": 7,
+   "neden": "Hareketler karakterli: ses dalgası sırayla yanıyor, ok geriye kurulup dönüyor, ayraç zıplayıp oturuyor. Ama onları anlatan bölümde oynayan tek ikon yok, sayıları da yanlış yazıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/ikon-filmi.png",
+   "yeterli": "On bir hareketin kendisi yeterli. Eksik olan gösterimi, onu kusurlara yazdım."
+  },
+  {
+   "alan": "Ses stüdyosu sayfası",
+   "hal": "1280, 820 ve 390, açık ve koyu",
+   "puan": 8,
+   "neden": "Gerçek bileşen, ses dalgası ve titreşim aynı milisaniye ekseninde; cihaz seçiliyor, yavaş da oynuyor. Oynat butonu 1280×800'de 858. pikselde, ilk ekranın altında kalıyor. Yürüyüş anında kendi sınırını aştığını yazıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/studyo-1280.png"
+  },
+  {
+   "alan": "Ses ve titreşim dili",
+   "hal": "44 ses dosyasının dalgası ve zamanlaması; dinlenmedi",
+   "puan": 8,
+   "neden": "\"Doğru\" iki notalı, \"henüz değil\" tek notalı ve 6 LUFS daha kısık. Dalgalar birbirinden ayrışıyor. Görüntü ile ses arası stüdyonun ölçüsünde en çok 22 ms, yalnız yürüyüş bunun dışında.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/dalgalar.png",
+   "yeterli": "Biçim ve zamanlama tutuyor. Tınıyı duymadım, puan ona verilmedi."
+  },
+  {
+   "alan": "Boş",
+   "hal": "390, 820 koyu, 1280 açık",
+   "puan": 8,
+   "neden": "Tofy, tek cümle ve tek buton var. Üç boyda dengeli duruyor, yana taşma yok, koyuda da okunuyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/durum-acik-1280.png",
+   "yeterli": "Ne yapılacağı tek cümlede belli, suçlayan ya da baskı kuran söz yok."
+  },
+  {
+   "alan": "Yükleniyor",
+   "hal": "390 ve 1280, on örnek ekran",
+   "puan": 8,
+   "neden": "İlk saniye boş, sonra valizli Tofy ve sırayla dolan dört parmak geliyor. İçerik gelince yerleşim kaymıyor: on ekranda en büyük değer 0,0047.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/yukleniyor.png",
+   "yeterli": "Bekleme işareti markanın kendi fikrinden geliyor ve içerik yerinde beliriyor."
+  },
+  {
+   "alan": "Hata",
+   "hal": "Form 390, web ve native önizleme; açılmayan sayfa",
+   "puan": 5.5,
+   "neden": "Sözler sakin, ikon ile kelime birlikte duruyor. Ama ilk harfte alan 61 px sıçrıyor, iki yazı üst üste biniyor. Sayfa açılmazsa gösterilecek bir ekran da yok.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/kusur-hata-ozeti-storybook.png"
+  },
+  {
+   "alan": "Çevrimdışı",
+   "hal": "390, 820 koyu, 1280; bağlantının dönüşü",
+   "puan": 8,
+   "neden": "Haritasına bakan Tofy ve \"Your stamps are still here.\" çocuğun ilk korkusunu gideriyor. Denerken aynı buton \"Looking…\" yazıyor, içerik aynı yerde beliriyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/cevrimdisi-donus-storybook.png",
+   "yeterli": "Tek cümle, tek buton ve denerken yerinden oynamayan bir ekran var."
+  },
+  {
+   "alan": "İlk açılış",
+   "hal": "Uygulama açılışı ve ses karşılaması, 390, web ve native önizleme",
+   "puan": 7.5,
+   "neden": "Pati basıyor, büyüyüp zemine dönüyor, harfler tek tek iniyor. Sonra mor ekran tek karede beyaza kesiliyor. Ses karşılaması önce dinletmeyi öneriyor, bu iyi bir başlangıç.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/acilis-bitis-storybook.png"
+  }
+ ],
+ "oneriler": [
+  {
+   "ad": "Gece patiden iner",
+   "ekran": "ekranlar-gun-sonu--default, 390×844, açık",
+   "sorun": "\"Finish the day\" denince krem ekran tek karede koyu mora kesiliyor. Veda ekranı var, vedaya geçiş yok.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/gunsonu-bitir.png",
+   "oneri": "İki ekranın dev patisi zaten aynı yerde: 132,35 konumunda, 352×269 px. Basınca pati 100 ms'de #FFE7BF renginden #3A2462 rengine döner. 60. ms'den sonra 308,170 noktasından 360 ms `flow` ile 10 katına büyür ve ekranı kaplar. Gece ekranı altından çıkar, Tofy 150 ms'de belirir. Azaltılmış harekette yalnız 150 ms'lik belirme kalır.",
+   "neden": "Gün, çocuğun kendi iziyle kapanır ve iz ekranda zaten duruyor. Perde eski yazıyı örttüğü için iki cümle üst üste binmez. Ekranda tek büyük hareket olur.",
+   "bedel": "İki platforma ortak bir perde parçası ve testi. Yalnız transform ve opacity oynar, yeni çizim ya da token yok. Toplam 420 ms sürer, 280 ms'lik ekran bütçesine yazılı istisna gerekir.",
+   "klon": "Hikâyeyi klonla, `.ds-surface__emblem` kopyasını en üste koyup büyüt. Denemenin kareleri: /tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/deneme-gece.png. 7 kat köşeyi açık bırakıyor, 10 kat örtüyor.",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Pasaport gerçekten açılır",
+   "ekran": "ekranlar-karsilama--default, 390×844, açık",
+   "sorun": "Buton \"Open it\" diyor, ama pasaport açılmıyor ve sayfa yana kayıyor. `passport-open` anının sesi var, görüntüsü yok.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/karsilama-ac.png",
+   "oneri": "Kapak Tofy'nin elindeki pasaportun üstünde başlar: merkez 257,594, boy 102×112 px, eğim eksi 8 derece, renk #8350DA. İlk 120 ms'de 10 px kalkar, 480. ms'de düzelmiş ve ekranı kaplamış olur. 360. ms'de sol kenarından dönmeye başlar, 400 ms'de açılır, altından \"Where first?\" çıkar. 170 px krem pati (#FFF4E0) büyüme biterken 100 ms'de belirir. Kâğıt sesi dönüşle birlikte başlar. Azaltılmış harekette 150 ms'lik belirme kalır.",
+   "neden": "Söz, ses ve hareket aynı şeyi söyler. Pasaport ürünün ana fikri ve çocuk onu ilk kez burada açıyor.",
+   "bedel": "İki platformda bir kapak parçası; çocuk onu bir kez görür. An ve ses hazır. Toplam 760 ms sürer, ekran bütçesine yazılı istisna gerekir.",
+   "klon": "Karşılama ve \"Where first?\" ekranlarını üst üste koy, kapağı araya yerleştir. Denemenin kareleri: /tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/deneme-pasaport.png",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Yolun iki ucu görünür",
+   "ekran": "screen-transition--city, 390×844, açık",
+   "sorun": "Yeni şehre geçerken Tofy 2,4 saniye boş lila ekranda yürüyor. Nereden nereye gittiği görünmüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/gecis-city.png",
+   "oneri": "Çıkılan şehrin damgası solda durur: 24,176 konumunda, 144 px. Gidilen şehrin noktalı boş yeri sağda durur: 222,176, yine 144 px. Şehir adları 328. pikselde, Baloo 2, 28 px, #3A2462. İkisi ilk 150 ms'de belirir ve kıpırdamaz, yalnız Tofy yürür. Süre ve Tofy'nin izleri bugünkü gibi kalır.",
+   "neden": "Yolculuk ilk kez bir yol gibi görünür. Bekleme, gidilen şehri tanıtan bir ana döner.",
+   "bedel": "`ScreenTransition`e isteğe bağlı iki şehir prop'u, iki platformda. `Stamp` ve boş hâli hazır, yeni çizim yok, süre uzamaz.",
+   "klon": "`.ds-screen-transition__walk` içine iki `Stamp` ve iki ad ekle. Denemenin kareleri: /tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/deneme-yol.png. Adlar daha aşağıda olunca Tofy'nin başı üstlerine biniyor.",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Damga yeri pencereye büyür",
+   "ekran": "ekranlar-pasaport--default, 390×844, açık",
+   "sorun": "\"Open Tokyo\" denince sayfa tek karede değişiyor. Pasaporttaki noktalı yer ile açılan şehir resmi arasında bağ kurulmuyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/pasaport-ac.png",
+   "oneri": "Eski sayfa 80 ms'de söner, alt çubuk yerinde durur. Şehir resmi noktalı yerin merkezinde (289,497) 0,42 boyda belirir. 60. ms'den sonra 360 ms `flow` ile asıl yerine büyür: 24,88 konumu, 342×192 px, köşe 24. Başlık ve kartlar 180. ms'de başlayıp 150 ms'de belirir. Butonun sözü \"Go to Tokyo\" olur. Azaltılmış harekette 150 ms'lik belirme kalır.",
+   "neden": "Çocuk boş duran yerin içine girer. Geniş ekrandaki pati parmağından giriş bu hissi veriyor, telefonda karşılığı yok.",
+   "bedel": "Örnek ekranda bir geçiş, iki platformda. Yeni çizim yok. Toplam 420 ms sürer, ekran bütçesine yazılı istisna gerekir.",
+   "klon": "İki ekranı üst üste koy, resmi ayrı katmanda büyüt. Denemenin kareleri: /tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/deneme-tokyo.png",
+   "etki": "orta"
+  },
+  {
+   "ad": "Açılış kapıyı açar",
+   "ekran": "app-opening--ended, 390×844, açık, web ve native",
+   "sorun": "Pati basıyor, harfler iniyor, sonra mor ekran tek karede beyaza kesiliyor. En özenli an ilk ekrana bağlanmıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/acilis-bitis-storybook.png",
+   "oneri": "Logo 120 ms'de söner. Ekrandaki dev pati (542×413 px) 100 ms'de #F7F5FF rengine döner. 60. ms'den sonra 225,527 noktasından 360 ms `flow` ile 4,6 katına büyür. Yaklaşık 300. ms'de ekranı kaplamış olur. İlk ekranın içeriği 380. ms'de başlayıp 150 ms'de belirir. Azaltılmış harekette yalnız belirme kalır.",
+   "neden": "İlk basan iz, ilk ekranın zemini olur. Açılış ile ürün arasında kesik kalmaz.",
+   "bedel": "`AppOpening`e bir çıkış; gece perdesiyle aynı parçayı kullanır. Açılış yaklaşık yarım saniye uzar, uygulama bu sırada altta çizilir. Dokunuş yine atlar.",
+   "klon": "`app-opening--default` son karesinde dursun, `.ds-app-opening__print` kopyası büyüsün. Denemenin kareleri: /tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/deneme-acilis.png. 3,4 kat köşeyi açık bırakıyordu.",
+   "etki": "orta"
+  },
+  {
+   "ad": "Açılmayan sayfaya mola bankı",
+   "ekran": "offline-state--default iskeleti, 390×844, açık ve koyu",
+   "sorun": "İnternet varken sayfa açılmazsa gösterilecek ekran yok. İki belge sayfası geliştiriciyi olmayan `ErrorState` bileşenine yolluyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/kusur-errorstate.png",
+   "oneri": "Çevrimdışı ekranın iskeleti kalır, Tofy'nin yerine hazır `bench` çizimi gelir. Bankın görünen boyu 208×124 px, ortada, üst kenarı 340. pikselde. Zemin #FFF4E0, dev pati #FFE7BF olur; koyuda çevrimdışının zemini kalır. Başlık \"This page did not open.\", altı \"Your stamps are safe.\", tek buton \"Try again\". Buton denerken bekler, ekran yerinden oynamaz.",
+   "neden": "Çocuk suçlanmaz, korkusu giderilir. Marka Tofy'yi hata ekranında istemiyor, bank bunu doğal gösterir. Ekran çevrimdışından bir bakışta ayrılır.",
+   "bedel": "Bir bileşen, iki platform, belge ve test. Yerleşimi ve deneme hâli `OfflineState` ile ortak. Çizim marka paketinde hazır.",
+   "klon": "`offline-state--default` hikâyesini klonla; çizimi, zemini ve iki sözü değiştir. Bugün ve deneme yan yana, açık ve koyu: /tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/deneme-hata.png",
+   "etki": "orta"
+  },
+  {
+   "ad": "Uzun yol görünür",
+   "ekran": "spell-row--default ve process-frames--ordering, 390, açık, web ve native",
+   "sorun": "Harf 224 px'lik yolun yarısını 33 ms'de alıyor. Kare ilk karede 63 px gidiyor. Göz parçayı izleyemiyor, yalnız yeni yerinde buluyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/deneme-uzun-yol.png",
+   "oneri": "64 px'ten uzun yolda parça `motion.place` yerine `motion.slide` ile gider: 280 ms, `flow`. Yolda üstte durur, varınca 1,04 boydan 1'e 120 ms `settle` ile oturur. Harfin sesi kalkışta değil inişte çalar. 64 px ve altında hiçbir şey değişmez.",
+   "neden": "\"Ağır kalkar, hızlı basar, iz bırakır\" sözü uzun yolda bugün okunmuyor. Sıralama sorusunda çocuk neyin nereye gittiğini görür.",
+   "bedel": "İki bileşen, iki platform. `letter` anının vuruşu ve testi inişe taşınır. Yeni token yok.",
+   "klon": "Görüntüde 1. ve 3. satır bugün, 2. ve 4. satır deneme. Denemede süre 320 ms idi, varış oturması yoktu.",
+   "etki": "orta"
+  },
+  {
+   "ad": "Her ses kendi izini gösterir",
+   "ekran": "temel-ses--belge, Tahta bölümü, 1280×800, açık",
+   "sorun": "Her sesin yanında adsız bir mor çubuk var. Ses yüksekliğini gösteriyor, ama süre gibi okunuyor. 649 ms'lik sesin çubuğu 1002 ms'likten uzun.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/ses-liste-1280.png",
+   "oneri": "8 px'lik çubuğun yerine 32 px yüksekliğinde dalga gelir, rengi #8350DA. Bütün dalgalar aynı 1600 ms ölçeğinde çizilir. Vuruşlar 2 px kalınlığında, #3A2462 dik çizgidir. Çalarken aynı kalınlıkta bir imleç soldan sağa gider.",
+   "neden": "Ses sayfasında sesin kendisi görünür olur. Uzun, kısa, tek vuruşlu ve iki vuruşlu sesler dinlemeden ayrılır.",
+   "bedel": "Derlemede ses başına 96 tepe değeri ve `Sound.tsx`. Sayfa açılırken ses dosyası inmez.",
+   "klon": "Satırı klonla, çubuğun yerine SVG yolu koy. Ortak ölçekte dalgalar: /tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/dalgalar.png",
+   "etki": "orta"
+  }
+ ],
+ "kusurlar": [
+  {
+   "yer": "form--default ve error-summary--fixing, 390, açık, web ve native önizleme",
+   "adim": "Boş formda Save'e bas. Özet gelince ilk alana tek harf yaz.",
+   "beklenen": "Düzelen satır kapanır, alttakiler yerine kayar. Hiçbir satır zıplamaz, iki yazı üst üste binmez.",
+   "gorulen": "Yazılan alan tek karede 264'ten 203'e, buton 484'ten 395'e sıçrıyor. Web'de \"Pick a level.\" ile \"Class name\" yaklaşık 90 ms üst üste duruyor. Gerçek hızda, sakin makinede tekrarladım.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/kusur-hata-ozeti-storybook.png",
+   "onem": "kırık"
+  },
+  {
+   "yer": "form--default, 390, açık, native önizleme",
+   "adim": "Boş formda Save'e bas, sonra hataları tek tek düzelt.",
+   "beklenen": "Web'deki gibi özet yer açarken alttakiler yaklaşık 250 ms'de kayar.",
+   "gorulen": "Özet tek karede geliyor: alan 194 px, buton 252 px sıçrıyor. Son hata silinince 134 ile 163 px arasında bir sıçrama daha var.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/kusur-hata-ozeti-native.png",
+   "onem": "eksik"
+  },
+  {
+   "yer": "text-field--checking ve fieldset--checking (web, native önizleme); textarea--checking ve field-message--checking (web), 390, açık",
+   "adim": "Check'e bas, alana bir harf yaz, yeniden Check'e bas.",
+   "beklenen": "İletinin yeri önceden ayrılır ya da alttakiler kayar. Buton parmağın altında kalır.",
+   "gorulen": "Buton tek karede 148'den 177'ye iniyor, yazınca 148'e dönüyor. Butonun üst kenarına basan parmak ikinci dokunuşta boşa düşüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/ileti-gelir.png",
+   "onem": "eksik"
+  },
+  {
+   "yer": "temel-ses--belge, Stüdyo, character-walk anı, 1280, açık",
+   "adim": "Sayfayı adresin sonunda #studyo=character-walk ile aç, ölçü bitsin. Birkaç kez yenile.",
+   "beklenen": "Sayfa kendi yazdığı 25 ms sınırını tutan bir ölçü gösterir.",
+   "gorulen": "19 açılışın 10'unda fark 28 ile 33 ms arasında ve \"Sınır aşılıyor.\" yazıyor. Kaynakta döngü hep baştan başlıyor, stüdyo ise ileriden başlamış sayıyor. Büyük olasılıkla ses değil, ölçü yanlış.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/kusur-sinir.png",
+   "onem": "eksik"
+  },
+  {
+   "yer": "Kitapta bilesenler/app-opening ve bilesenler/filter-bar, 1000, açık; aynı söz llms-full.txt içinde",
+   "adim": "İki sayfada \"Hata hâli\" satırını oku, adı geçen bileşeni aç.",
+   "beklenen": "Belge var olan bir bileşeni söyler.",
+   "gorulen": "İkisi de `ErrorState` diyor. Böyle bir bileşen yok, bilesenler/error-state adresi 404 veriyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/kusur-errorstate.png",
+   "onem": "eksik"
+  },
+  {
+   "yer": "toast--belge ve file-upload--belge canlı örnekleri; file-upload--with-files (web, native önizleme); chip--removable (web)",
+   "adim": "Canlı örnekte Close'a bas, dosya seç, Remove'a ve Try again'e bas.",
+   "beklenen": "Bildirim kapanır, seçilen dosya listeye girer, kaldırılan parça çıkar.",
+   "gorulen": "Hiçbir şey değişmiyor. `toast--live` ve `file-upload--uploading` ise kapatmayı, eklemeyi ve çıkarmayı gösteriyor. \"Bring it back\" de hiçbir canlı hikâyede bir şeyi geri getirmiyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/olu-belge.png",
+   "onem": "eksik"
+  },
+  {
+   "yer": "ekranlar-gun-sonu--default ve ekranlar-pasaport--default, 390, açık",
+   "adim": "\"Finish the day\" ve \"Open Tokyo\" butonlarına bas.",
+   "beklenen": "Sistemin kendi kuralı: gündelik ekran değişimi 280 ms yana kayar ve bunu `ScreenTransition` yapar.",
+   "gorulen": "İki ekran da tek karede değişiyor. Karşılama, Soru ve Konuşma ekranları aynı parçayı kullanıyor, bu ikisi kullanmıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/pasaport-ac.png",
+   "onem": "eksik"
+  },
+  {
+   "yer": "temel-ikonlar--belge, \"İkonun küçük hareketi\", 1280, açık; kitapta temeller/ikonlar",
+   "adim": "Bölümü oku, hareketleri kaynakla say, oynayan bir örnek ara.",
+   "beklenen": "Doğru sayı ve dokununca oynayan örnek ikonlar.",
+   "gorulen": "\"Dokuz hareket var\" yazıyor, kaynakta on bir ad var ve hepsi kullanılıyor. Bölümde iki kod kutusu var, oynayan ikon yok.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/ikonlar-hareket.png",
+   "onem": "küçük"
+  },
+  {
+   "yer": "ekranlar-pasaport--default, 390, açık, web ve native önizleme",
+   "adim": "\"Open Tokyo\" butonuna bas, açılan ekranın butonunu oku.",
+   "beklenen": "İki ayrı işin iki ayrı sözü olur.",
+   "gorulen": "\"You are in Tokyo.\" diyen ekranın butonu da \"Open Tokyo\". Çocuk ilk basışının işe yaramadığını sanabilir.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/pasaport-ac.png",
+   "onem": "küçük"
+  },
+  {
+   "yer": "table--default, 390, açık",
+   "adim": "Dar görünümde \"Word list\" sıralamasını değiştir.",
+   "beklenen": "Kartlar yer değiştirirken birbirinden ayrılır.",
+   "gorulen": "Bütün kartlar yolun ortasında tek yığına biniyor, yaklaşık 134 ms okunmuyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/liste-web.png",
+   "onem": "küçük"
+  },
+  {
+   "yer": "tag-input--filled, 390, açık",
+   "adim": "Çıkınca satır sayısını değiştiren bir etiketi kaldır.",
+   "beklenen": "Kalan etiketler kayar, alan da onlarla birlikte kısalır.",
+   "gorulen": "Etiketler yaklaşık 100 ms birbirinin üstünden geçiyor, alan tek karede 56 px sıçrıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/hareket-ses/liste-web.png",
+   "onem": "küçük"
+  }
+ ],
+ "vazgecilen": [
+  "Stüdyo Oynat'tan sonra bekliyor demiştim: yanlış çıktı, makine yükündendi. Yalnız sahnesi baştan kurulan üç anda yarım saniye sürüyor.",
+  "Damga sesi geç geliyor: yük altında 32 ile 48 ms arasıydı, sakin makinede 14 ms çıktı.",
+  "İpucu balonu kapanmıyor: fare çekilince 500 ile 800 ms arasında kapanıyor, Escape de kapatıyor.",
+  "Azaltılmış harekette yer değiştiren parça: 109 web ve 41 native hikâyede bulmadım. Hareket açıkken aynı ölçü beş hikâyenin beşinde yakaladı.",
+  "Kaydırınca menü de açılıyor (native swipe-actions): yalnız fareyle ve önizlemede oluyor, parmakla olmuyor.",
+  "Pasaporttaki damga sayısı damga inmeden değişiyor: küçük, bilerek yapılmış olabilir.",
+  "Coach mark kapanırken iki sözün 100 ms karışması: hikâyenin kurgusundan geliyor.",
+  "Yeni şehir yolunda kayan zemin: Tofy ile birlikte iki büyük hareket ediyor.",
+  "Yolda daha büyük pati izleri: izler Tofy'nin kendi hareket dosyasında, ona dokunulmaz.",
+  "Yükleme ekranında yürüyen Tofy: 0011 kararı onu bilerek durduruyor.",
+  "Yükleme ekranına en az görünme süresi: uygulamanın işi ve sorunu ekranda üretemedim.",
+  "On bir ikon hareketine canlı karolar: etkisi düşük, öneri yerine kusurlara yazdım."
+ ],
+ "bakilmayan": [
+  "Gerçek telefon ve simülatör: native'i yalnız tarayıcıdaki önizlemede gördüm, bu native'in kanıtı değildir.",
+  "Sesler dinlenmedi, titreşim hissedilmedi. Yalnız dalga biçimine, çağrı anına ve sayfada yazan değerlere baktım.",
+  "Geri almanın listedeki hareketi: canlı hikâyesi yok, yalnız native kod örneğinde yazılı.",
+  "Azaltılmış hareket: yaklaşık 530 web ve 620 native hikâye taranmadı.",
+  "Safari ve Firefox, bir de öbür iki marka.",
+  "navigation-bar, pagination ve calendar bileşenlerinin basışı ölçülmedi.",
+  "Kitabın hareket tarifleri sayfasının yalnız ilk iki ekranı açıldı.",
+  "Gerçek kare hızı: makine paylaşıldığı için hareketleri ağır çekimde filme aldım. Yalnız başlıca süreleri gerçek hızda ölçtüm."
+ ]
+}

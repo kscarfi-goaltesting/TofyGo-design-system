@@ -1,0 +1,12 @@
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('/home/user/tofygo-design-system/packages/react/package.json')('playwright');
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1024, height: 768 } });
+p.on('console', (m) => m.text().startsWith('@@') && console.log(m.text()));
+await p.addInitScript(() => { const old = Element.prototype.matches; Element.prototype.matches = function (s) { const r = old.call(this, s); if (s === ':focus-visible' && this.tagName === 'BUTTON') console.log('@@ matches', r, new Error().stack.split('\n')[2].trim().slice(0, 120)); return r; }; });
+await p.goto('http://127.0.0.1:6006/iframe.html?id=dropdown-menu--default&viewMode=story&globals=audience:adult');
+await p.getByRole('button', { name: 'Report' }).waitFor();
+await p.keyboard.press('Tab');
+await p.keyboard.press('Enter');
+await p.waitForTimeout(700);
+await b.close();

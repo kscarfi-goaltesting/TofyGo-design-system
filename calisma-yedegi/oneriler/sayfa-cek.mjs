@@ -1,0 +1,11 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+const [out, w, h, tema = 'light', y = '0'] = process.argv.slice(2);
+const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: +w, height: +h }, colorScheme: tema });
+page.on('pageerror', (e) => console.log('HATA', e.message.slice(0, 300)));
+await page.goto('http://127.0.0.1:6040/', { waitUntil: 'networkidle' });
+await page.evaluate((top) => scrollTo(0, top), +y);
+await page.waitForTimeout(1800);
+await page.screenshot({ path: out });
+console.log(out, await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight]));
+await browser.close();

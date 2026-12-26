@@ -1,0 +1,80 @@
+// Küçük paletli PNG. Arayüz görselinde birkaç düz renk ve onların yumuşak kenarları vardır; en çok 255 renk hepsine yeter.
+// Kayıplı WebP düz zeminde leke, buton kenarında koyulaşma bırakıyordu: gölgesiz bir marka gölgeli görünüyordu.
+import { crc32, deflateSync } from 'node:zlib';
+
+type Color = readonly [red: number, green: number, blue: number];
+/** Gözün duyarlılığına göre ağırlıklı uzaklığın karesi: yeşil en çok, kırmızı en az sayılır. */
+const apart = (a: Color, b: Color): number => 2 * (a[0] - b[0]) ** 2 + 4 * (a[1] - b[1]) ** 2 + 3 * (a[2] - b[2]) ** 2;
+const colorOf = (pixel: number): Color => [pixel & 255, (pixel >> 8) & 255, (pixel >> 16) & 255];
+
+/** Önce köşenin ve geniş alanların tam rengi, sonra kalan renklere en iyi yayılan tonlar. */
+function palette(counts: readonly (readonly [pixel: number, count: number])[], total: number, size: number): Color[] {
+  const picked: Color[] = [];
+  const add = (list: typeof counts, gap: number) => {
+    for (const [pixel] of list) {
+      if (picked.length === size) return;
+      const color = colorOf(pixel);
+      if (picked.every((other) => apart(other, color) > gap)) picked.push(color);
+    }
+  };
+  add(counts.filter(([, count], at) => at === 0 || count > total / 1000), 0);
+  for (let step = 32; step >= 2; step /= 2) add(counts, 9 * step ** 2);
+  return picked;
+}
+
+const chunk = (type: string, data: Uint8Array): Buffer => {
+  const out = Buffer.alloc(12 + data.length);
+  out.writeUInt32BE(data.length);
+  out.write(type, 4, 'latin1');
+  out.set(data, 8);
+  out.writeUInt32BE(crc32(out.subarray(4, 8 + data.length)), 8 + data.length);
+  return out;
+};
+
+export interface Png8 {
+  file: Buffer;
+  /** Ortalama renk sapması, 0-255. Arayüzde 1'in altındadır. */
+  error: number;
+}
+
+/**
+ * `pixels`: satır satır, piksel başına 4 bayt (kırmızı, yeşil, mavi, saydamlık). Saydamlık okunmaz.
+ * `clear`: sol üst köşenin rengi saydam olur.
+ */
+export function png8(pixels: Uint32Array, width: number, height: number, clear = false): Png8 {
+  const seen = new Map<number, number>();
+  for (const pixel of pixels) seen.set(pixel, (seen.get(pixel) ?? 0) + 1);
+  const corner = pixels[0]!;
+  // Köşenin rengi paletin ilk sırasındadır: saydamlık yalnızca ona yazılır.
+  const counts = [...seen].sort((a, b) => Number(b[0] === corner) - Number(a[0] === corner) || b[1] - a[1]);
+  // Resim gibi çok renkli görsel bütün paleti kullanır, düz arayüz yarısıyla aynı görünür.
+  const colors = palette(counts, pixels.length, counts.length > 10_000 ? 255 : 48);
+  const nearest = new Map<number, number>();
+  let error = 0;
+  for (const [pixel, count] of counts) {
+    const color = colorOf(pixel);
+    let best = 0;
+    let least = Infinity;
+    for (let at = 0; at < colors.length; at++) {
+      const distance = apart(colors[at]!, color);
+      if (distance < least) [best, least] = [at, distance];
+    }
+    nearest.set(pixel, best);
+    error += Math.sqrt(least / 9) * count;
+  }
+  const rows = Buffer.alloc((width + 1) * height);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) rows[y * (width + 1) + 1 + x] = nearest.get(pixels[y * width + x]!)!;
+  const head = Buffer.alloc(13);
+  head.writeUInt32BE(width);
+  head.writeUInt32BE(height, 4);
+  head.set([8, 3, 0, 0, 0], 8);
+  const file = Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    chunk('IHDR', head),
+    chunk('PLTE', Buffer.from(colors.flat())),
+    ...(clear ? [chunk('tRNS', Buffer.from([0]))] : []),
+    chunk('IDAT', deflateSync(rows, { level: 9, memLevel: 9 })),
+    chunk('IEND', Buffer.alloc(0)),
+  ]);
+  return { file, error: error / pixels.length };
+}

@@ -1,0 +1,131 @@
+/* Sahne kartı sorunun üstünde durur. Kap daralınca (küçük telefon ya da yüzde 150'den büyük yazı) kart çekilir, soru bugünkü düzenine döner. */
+.on-sahne {
+  container: on-sahne / inline-size;
+  min-inline-size: 0;
+}
+
+.on-sahne__kart {
+  display: none;
+}
+
+/* Yazıyla ölçülür: yüzde 200 yazıda kart yerini soruya ve şıklara bırakır. */
+@container on-sahne (min-width: 16rem) {
+  .on-sahne__ust[data-card] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--ds-space-sm);
+  }
+
+  .on-sahne__ust[data-card] .ds-question-header {
+    display: contents;
+  }
+
+  /* Düğme kartın sol alt köşesindeki oyuğa oturur. Çalarken açılan 8 px'lik izi oyuğu tam doldurur. */
+  .on-sahne__ust[data-card] .ds-question-header__listen {
+    z-index: 1;
+    grid-area: 1 / 1;
+    place-self: end start;
+  }
+
+  .on-sahne__ust[data-card] .ds-question-header__text {
+    grid-row: 2;
+    max-inline-size: 100%;
+    font: var(--ds-type-question-wide);
+  }
+
+  .on-sahne__kart {
+    position: relative;
+    display: block;
+    grid-area: 1 / 1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .on-sahne__kart[data-short] {
+    aspect-ratio: 5 / 2;
+  }
+}
+
+/* Uzaktan bakılan geniş ekranda soru 36 px. */
+@container on-sahne (min-width: 34rem) {
+  .on-sahne__ust[data-card] .ds-question-header__text {
+    font: var(--ds-type-word);
+  }
+}
+
+/* Oyuğun köşesi yuvarlak değildir: yuvarlak köşenin yumuşak kenarı oyuğun altından ince bir çizgi gibi görünürdü. */
+.on-sahne__resim {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--ds-radius-card);
+  border-end-start-radius: 0;
+  background-color: var(--ds-surface-picture);
+}
+
+.on-sahne__yer,
+.on-sahne__komsu {
+  position: absolute;
+  opacity: 0;
+  transition: opacity var(--ds-motion-fade);
+}
+
+.on-sahne__yer[data-ready],
+.on-sahne__komsu[data-ready] {
+  opacity: 1;
+}
+
+.on-sahne__yer {
+  inset: 0;
+}
+
+.on-sahne__yer > svg,
+.on-sahne__kisi > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.on-sahne__komsu {
+  inset-block-end: 4%;
+  inset-inline-end: 6%;
+  block-size: 84%;
+}
+
+/* Komşu yerde durur. Konuşurken bir adım öne çıkar, susunca yerine basar: kelime kartındaki çizim gibi. */
+.on-sahne__kisi {
+  display: block;
+  block-size: 100%;
+  transform-origin: 50% 100%;
+  transition: transform var(--ds-motion-press-in);
+}
+
+.on-sahne__kisi > svg {
+  inline-size: auto;
+}
+
+.on-sahne__kart[data-speaking] .on-sahne__kisi {
+  transform: scale(var(--ds-scale-lifted));
+  transition: transform var(--ds-motion-lift);
+}
+
+/* Söz: ses sürdükçe komşunun yanında bir dalga durur. */
+.on-sahne__soz {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: calc(100% + var(--ds-space-sm));
+  display: grid;
+  place-items: center;
+  padding: var(--ds-inner-sm) var(--ds-inner-md);
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-fill-knob);
+  color: var(--ds-text-on-accent);
+  animation: ds-fade var(--ds-motion-fade);
+}
+
+.on-sahne__oyuk {
+  position: absolute;
+  inset: auto auto -1px -1px;
+  inline-size: 105px;
+  block-size: 105px;
+  fill: var(--ds-tone-page-surface);
+}

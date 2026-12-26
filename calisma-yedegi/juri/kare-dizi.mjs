@@ -1,0 +1,26 @@
+// Bir tıklamanın ardından ardışık kareler: node kare-dizi.mjs <web|native> <hikâye> "<düğme regex>" çıktı.png [gen] [yük] [ms,ms,…] [kaydır]
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+import { execFileSync } from 'node:child_process';
+const [plat, story, name, out, w = '390', h = '844', at = '40,120,200,280,400,700', nth = '0'] = process.argv.slice(2);
+const base = plat === 'native' ? (process.env.NATIVE ?? 'http://127.0.0.1:6007') : (process.env.WEB ?? 'http://127.0.0.1:6006');
+const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: +w, height: +h } });
+await page.goto(`${base}/iframe.html?id=${story}&viewMode=story`, { waitUntil: 'load', timeout: 60000 });
+const button = page.getByRole('button', { name: new RegExp(name) }).nth(+nth);
+await button.waitFor({ timeout: 60000 });
+await page.evaluate(() => document.fonts.ready);
+await page.waitForTimeout(1500);
+const client = await page.context().newCDPSession(page);
+const frames = [];
+client.on('Page.screencastFrame', async ({ data, metadata, sessionId }) => { frames.push([metadata.timestamp, data]); await client.send('Page.screencastFrameAck', { sessionId }).catch(() => {}); });
+await client.send('Page.startScreencast', { format: 'png', everyNthFrame: 1 });
+await button.click({ timeout: 8000 });
+await page.waitForTimeout(Math.max(...at.split(',').map(Number)) + 500);
+await client.send('Page.stopScreencast');
+const { writeFileSync, mkdtempSync } = await import('node:fs');
+const dir = mkdtempSync('/tmp/claude-0/s/845220281294/scratchpad/kare-');
+const zero = frames.find(([, d], i) => i > 0 && d !== frames[0][1])?.[0] ?? frames[0][0];
+const files = at.split(',').map((ms, i) => { const want = zero + ms / 1000; const best = frames.reduce((a, b) => (Math.abs(b[0] - want) < Math.abs(a[0] - want) ? b : a)); const file = `${dir}/${String(i)}-${ms}.png`; writeFileSync(file, Buffer.from(best[1], 'base64')); return file; });
+console.log(frames.length, 'kare');
+await browser.close();
+execFileSync('node', ['/tmp/claude-0/s/845220281294/scratchpad/yanyana.mjs', out, '620', ...files]);

@@ -1,0 +1,37 @@
+.on-kagit__tema,
+.on-kagit {
+  display: contents;
+}
+
+.on-kagit__krem {
+  --_krem: var(--ds-tone-record-surface);
+}
+
+/*
+ * Basılı damganın altında kendi biçiminde bir kâğıt. Payı, yeni damganın sarı halkasıyla aynıdır (`passport-page.new-ring`):
+ * her yandan yüzde 5. Halka damganın çizgisini ortalar, dışarı yarısı taşar. Yeni damganın kâğıdı bu yüzden bugünkü gibi sarı görünür.
+ * Kâğıt, baskı inince onunla birlikte belirir: boş kâğıt görünmez.
+ */
+.on-kagit .ds-passport-page__stamp:has(> .ds-stamp .ds-stamp__print[data-ready])::before {
+  --_pay: calc(var(--ds-passport-page-new-ring) / 2 / 400 * -100%); /* damganın birimi 400 */
+
+  content: "";
+  position: absolute;
+  inset: var(--_pay);
+  background-color: var(--_krem);
+  mask: var(--_bicim) center / 100% 100% no-repeat;
+  rotate: calc(var(--_turn) * var(--ds-tilt-stamp) * 1deg);
+  animation: ds-fade var(--ds-motion-fade) both;
+}
+
+/* Sarı halkanın altında kâğıt biraz içeride kalır, kenardan krem bir kıl payı görünmez. */
+.on-kagit .ds-passport-page__stamp:has(> .ds-stamp .ds-stamp__print[data-ready]):has(> .ds-passport-page__ink)::before {
+  inset: calc(0.6 * var(--_pay));
+}
+
+/* Yeni damga kâğıdıyla birlikte iner. */
+.on-kagit .ds-passport-page__stamp:has(> .ds-stamp[data-playing] .ds-stamp__print[data-ready])::before {
+  animation:
+    ds-stamp-press var(--ds-motion-stamp-press) both,
+    ds-fade var(--ds-motion-fade) both;
+}

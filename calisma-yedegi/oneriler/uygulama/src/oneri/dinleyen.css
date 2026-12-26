@@ -1,0 +1,44 @@
+/* Tofy yer kaplamaz: mikrofon ve altındaki sözler yerinden oynamaz. */
+.on-dinleyen__mikrofon {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  container-type: inline-size;
+  inline-size: 100%;
+  --_mic: var(--ds-speak-button-size-xl);
+  --_gap: var(--ds-inner-md);
+  /* token-dışı: Tofy'nin boyu mikrofonla ölçülür. Telefonda 5/3 katı, geniş ekranda 2 katı */
+  --_most: calc(var(--_mic) * 5 / 3);
+}
+
+.on-dinleyen__mikrofon[data-size='lg'] {
+  --_mic: var(--ds-speak-button-size-lg);
+}
+
+.on-dinleyen__mikrofon[data-roomy] {
+  --_gap: var(--ds-space-md);
+  --_most: calc(var(--_mic) * 2);
+}
+
+/*
+ * Yanı mikrofonun kenarından, ayakları mikrofonun altından ölçülür.
+ * Dar telefonda mikrofonun soluna sığacağı kadar küçülür; ekranın kenarında 8 px kalır.
+ */
+.on-dinleyen__tofy {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(var(--_mic) * (var(--ds-speak-button-ring-full) + 1) / 2 + var(--ds-inner-md) - var(--_side) * (1 - var(--_bottom)));
+  inset-inline-end: calc(50% + var(--_mic) / 2 + var(--_gap) - var(--_side) * var(--_end));
+  pointer-events: none;
+  --_side: min(var(--_most), (50cqi - var(--_mic) / 2 - var(--_gap) + var(--ds-space-sm)) / (1 - var(--_start) - var(--_end)));
+}
+
+.on-dinleyen__tofy .ds-character-stage {
+  max-inline-size: none;
+  --_size: var(--_side);
+}
+
+.on-dinleyen__tofy[data-phase='closing'] {
+  opacity: 0;
+  transition: opacity var(--ds-motion-state);
+}

@@ -1,0 +1,109 @@
+/* ScreenTransition gibi: iki ekran aynı yerde durur, giden ekran yükseklik tutmaz. */
+.on-pasaport {
+  position: relative;
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  /* token-dışı: ekranın kendi boyu */
+  min-block-size: var(--ds-screen-height, 100dvh);
+}
+
+.on-pasaport[data-phase='opening'] {
+  overflow: clip;
+}
+
+.on-pasaport__once,
+.on-pasaport__sayfa {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.on-pasaport[data-phase='opening'] .on-pasaport__once {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.on-pasaport :where(h1)[tabindex='-1']:focus {
+  outline: none;
+}
+
+.on-pasaport__kitap {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+}
+
+/* Derinlik ekranın eniyle ölçülür: kapak tablette de telefondaki kadar öne gelir. */
+.on-pasaport__kitap[data-turning] {
+  perspective: 300vw;
+  perspective-origin: 0% 50dvh;
+  transform-origin: 50% 50dvh;
+  will-change: transform;
+}
+
+.on-pasaport__kitap[data-turning] .on-pasaport__sayfa {
+  position: relative;
+}
+
+/* Kitabın üç katı: arka kapak, sayfalar, ön kapak. Rengi Tofy'nin elindekidir, bu yüzden koyu temada da değişmez. */
+.on-pasaport__arka,
+.on-pasaport__kapak {
+  position: absolute;
+  inset-inline: -9%;
+  inset-block-start: -5dvh;
+  block-size: 117dvh;
+  border-radius: var(--_kose);
+  background-color: var(--ds-tone-brand-surface);
+}
+
+/* Kapağın altından görünen sayfa payı: çizimdeki krem şerit. */
+.on-pasaport__yaprak {
+  position: absolute;
+  inset: 80% 7.7% 4.5%;
+  border-end-start-radius: calc(var(--ds-radius-card) * 2);
+  background-color: var(--ds-tone-record-surface);
+}
+
+.on-pasaport__kapak {
+  block-size: 106dvh;
+  overflow: clip;
+  transform-origin: 0% 50%;
+  will-change: transform;
+}
+
+.on-pasaport__sirt {
+  position: absolute;
+  inset-block: 4dvh;
+  inset-inline-start: 13%;
+  inline-size: 8px; /* token-dışı: çizimdeki sırt çizgisinin eni */
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-tone-record-surface);
+}
+
+/* Amblem kapağın değil ekranın ortasındadır. */
+.on-pasaport__arma {
+  position: absolute;
+  inset-block-start: 55dvh;
+  inset-inline-start: 50%;
+  inline-size: min(42vmin, 280px); /* token-dışı: telefonda 164 px, büyük ekranda büyür */
+  translate: -50% -50%;
+}
+
+.on-pasaport__amblem {
+  display: block;
+  inline-size: 100%;
+  overflow: visible;
+  fill: var(--ds-tone-record-surface);
+}
+
+/* Kapak döndükçe bir ton koyulaşır, amblem ve sırt çizgisi krem kalır. Gölge değil, düz renktir. */
+.on-pasaport__golge {
+  position: absolute;
+  inset: 0;
+  background-color: var(--ds-text-default);
+  opacity: 0;
+}

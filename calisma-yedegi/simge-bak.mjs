@@ -1,0 +1,10 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+import { readFileSync } from 'node:fs';
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 900, height: 330 } });
+const u = (f) => `data:image/${f.endsWith('svg') ? 'svg+xml' : f.endsWith('webp') ? 'webp' : 'png'};base64,${readFileSync(f).toString('base64')}`;
+const S = '/tmp/claude-0/s/845220281294/scratchpad/pirpir-eski', N = '/home/user/tofygo-design-system/brands/pirpir';
+const row = (a) => `<div style="display:flex;gap:14px;align-items:center;margin:8px">${a.map((f) => `<img src="${u(f)}" height="130">`).join('')}</div>`;
+await p.setContent(row([`${S}/app-icon/ios-1024.png`, `${S}/lockup/horizontal.webp`, `${S}/app-icon/icon-512.png`]) + row([`${N}/app-icon/ios-1024.png`, `${N}/logo/lockup/horizontal.webp`, `${N}/app-icon/icon-512.png`, `${N}/app-icon/favicon.svg`]));
+await p.screenshot({ path: '/tmp/claude-0/s/845220281294/scratchpad/simge-bak.png' });
+await b.close();

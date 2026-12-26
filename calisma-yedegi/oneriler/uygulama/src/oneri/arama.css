@@ -1,0 +1,220 @@
+/* Arama penceresi. Kitabın `.ara` kutusunun içi değişir; kutu, alan ve seçili satırın rengi kitabındır. */
+.on-arama__yer {
+  display: contents;
+}
+
+/* Yalnızca bu deneme içindir: üç hazır söz. */
+.on-arama__dene {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-xs);
+  align-items: center;
+  justify-content: flex-end;
+  margin-block-start: var(--ds-space-xs);
+  padding-inline: var(--ds-space-sm) 0;
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+}
+
+.on-arama__dene [aria-pressed='true'] {
+  background-color: var(--ds-fill-primary-default);
+  color: var(--ds-text-on-primary);
+}
+
+/* ─── Satır ─────────────────────────────────────────────────────── */
+/* Gizli sözler satırda kalır; pencereye tutunurlarsa onu da kaydırırlar. */
+.on-arama__satir {
+  --kopya: 0px;
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+
+/* Kopyala, satırın içinde ama bağlantının üstünde durur: seçili zemin satırın tamamıdır. */
+.on-arama__satir[data-kod] {
+  --kopya: 7.75rem; /* token-dışı: ikon ve “Kopyalandı” */
+}
+
+.on-arama__liste .on-arama__sonuc {
+  grid-area: 1 / 1;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto; /* token-dışı: 72 × 48 önizleme, duvardaki 3:2 kesimle aynı */
+  min-block-size: 4.5rem; /* token-dışı: önizleme ve iki satır yazı */
+  padding-inline-end: calc(var(--ds-space-sm) + var(--kopya));
+}
+
+.on-arama__resim {
+  inline-size: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--ds-radius-control-xs);
+  background-color: var(--ds-surface-canvas);
+  overflow: hidden;
+}
+
+.on-arama__resim:not(.on-duvar__kesim) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.on-arama__liste .on-arama__resim {
+  color: var(--ds-text-default);
+}
+
+/* Uzun sayının birimi alt satıra iner: “10000 ms” kenara değmesin. */
+.on-arama__resim[data-tur='Token'] {
+  padding-inline: var(--ds-space-xs);
+}
+
+/* Karodaki sayı yazıda yinelenmez, yalnızca ekran okuyucuya söylenir. */
+@media (width >= 20rem) {
+  .on-arama__sayi {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+/* Yazısı büyütülmüş telefonda uzun sayı karoya sığmaz: karoda ekranın enine uyar, yazının başında tam boyuyla görünür. */
+@media (width < 20rem) {
+  .on-arama__resim[data-tur='Token'] {
+    font-size: 5vw; /* token-dışı: karo ekranın beşte biridir, “10000” ona sığar */
+    line-height: 1.2;
+  }
+}
+
+/* Beyaz yüzeyin beyaz karesi de görünsün. */
+.on-arama__resim[data-tur='Renk'] {
+  border: var(--ds-line-width-divider) solid var(--ds-border-divider);
+}
+
+.on-arama__resim[data-tur='Renk'] > span {
+  flex: 1;
+  align-self: stretch;
+}
+
+.on-arama__iz {
+  background-color: transparent;
+}
+
+.on-arama__yazi {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--ds-space-xs);
+  align-items: baseline;
+}
+
+.on-arama__yazi > :last-child {
+  flex-basis: 100%;
+}
+
+.on-arama__sonuc strong {
+  color: var(--ds-text-default);
+  overflow-wrap: anywhere;
+}
+
+.on-arama__liste .on-arama__rozet {
+  padding: calc(var(--ds-space-xs) / 2) var(--ds-space-xs);
+  border-radius: var(--ds-radius-control-xs);
+  background-color: var(--ds-fill-neutral-default);
+  color: var(--ds-text-on-neutral);
+  font: var(--ds-type-control-xs);
+}
+
+.on-arama__sonuc[aria-selected='true'] .on-arama__rozet {
+  background-color: var(--ds-surface-overlay);
+}
+
+.on-arama__liste .on-arama__kopya {
+  grid-area: 1 / 1;
+  justify-self: end;
+  inline-size: var(--kopya);
+  margin-inline-end: var(--ds-space-xs);
+  padding-inline: 0;
+  background-color: transparent;
+  color: var(--ds-text-link);
+}
+
+.on-arama__liste .on-arama__kopya span {
+  color: inherit;
+  font: inherit;
+}
+
+/* Aynı adın öteki sayfaları, adın hizasında. */
+.on-arama__ekler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-xs);
+  padding: var(--ds-space-xs) var(--ds-space-sm) var(--ds-space-xs) calc(4.5rem + var(--ds-space-sm) * 2);
+}
+
+.on-arama__liste .on-arama__ekler a {
+  display: inline-flex;
+  padding: var(--ds-space-xs) var(--ds-space-sm);
+  border-radius: var(--ds-radius-control-md);
+  background-color: var(--ds-fill-neutral-default);
+  color: var(--ds-text-on-neutral);
+}
+
+/* Okla gezerken seçilen buton da satır gibi belli olur. */
+.on-arama__liste :is(.on-arama__kopya, .on-arama__ekler a)[aria-selected='true'] {
+  background-color: var(--ds-fill-primary-default);
+  color: var(--ds-text-on-primary);
+}
+
+/* Telefonda pencere ekranın üstüne yaslanır. Yazıya yer kalsın diye türün adı ve ikonu yeter. */
+@media (width < token(breakpoint.md)) {
+  .ara {
+    inline-size: 100vw;
+    margin-block-start: 0;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+
+  .on-arama__satir[data-kod] {
+    --kopya: var(--ds-size-control-md);
+  }
+
+  .on-arama__liste .on-arama__sonuc {
+    grid-template-columns: min(4.5rem, 20vw) minmax(0, 1fr); /* token-dışı: aynı önizleme; yazısı büyütülmüş telefonda ekranın beşte biri */
+    column-gap: calc(var(--ds-space-xs) * 1.5);
+    align-content: center;
+    padding-inline-start: var(--ds-space-xs);
+  }
+
+  .on-arama__yazi {
+    align-self: start;
+  }
+
+  .on-arama__yazi,
+  .on-arama__liste .on-arama__sonuc .on-arama__rozet {
+    grid-area: 1 / 2;
+  }
+
+  .on-arama__liste .on-arama__sonuc .on-arama__rozet {
+    place-self: start end;
+    padding: 0;
+    background-color: transparent;
+    color: var(--ds-text-soft);
+    font: var(--ds-type-helper);
+  }
+
+  .on-arama__kodlar {
+    display: none;
+  }
+
+  .on-arama__sonuc strong {
+    padding-inline-end: min(4.5rem, 25vw); /* token-dışı: türün adı, “Bileşen” */
+  }
+
+  .on-arama__kopya span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .on-arama__ekler {
+    padding-inline-start: calc(min(4.5rem, 20vw) + var(--ds-space-xs) * 2.5);
+  }
+}

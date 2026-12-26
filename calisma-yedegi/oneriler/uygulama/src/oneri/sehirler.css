@@ -1,0 +1,45 @@
+/* Dört sahne ekranın kalan boyunu eşit paylaşır: telefonda alt alta, tablette ve masaüstünde ikişer ikişer. */
+.on-sehirler__liste {
+  display: grid;
+  flex: 1 0 auto;
+  /* token-dışı: yazıyla büyüyen en kısa boy. Kısa ekranda ve büyük yazıda sahne ezilmez, sayfa kayar. */
+  grid-auto-rows: minmax(8rem, 1fr);
+  gap: var(--ds-inner-md);
+}
+
+@container (min-width: token(breakpoint.md)) {
+  .on-sehirler__liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ds-space-sm);
+  }
+}
+
+/* Kartın içini sahne doldurur. Kenarı, odak halkası ve basılınca inmesi bugünkü kartındır. */
+.on-sehirler__kart.ds-card {
+  padding: 0;
+}
+
+.on-sehirler__sahne {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: calc(var(--ds-radius-card) - var(--ds-line-width-control));
+  background-color: var(--ds-surface-picture);
+  object-fit: cover;
+}
+
+/* Ad sahnenin sağ altındadır: çizimler o köşeyi boş bırakır. Otobüs, çay tezgâhı ve bisiklet açıkta kalır. Çizim yöne göre dönmez, köşe de dönmez. */
+.on-sehirler__ad {
+  position: absolute;
+  right: var(--ds-inner-md);
+  bottom: var(--ds-inner-md);
+  max-inline-size: calc(100% - 2 * var(--ds-inner-md));
+  padding: var(--ds-inner-sm) var(--ds-inner-lg);
+  border-radius: var(--ds-radius-label);
+  background-color: var(--ds-card-fill);
+}
+
+.on-sehirler__kart:is(:active, [data-pressed]) .on-sehirler__ad {
+  background-color: var(--ds-card-pressed);
+}

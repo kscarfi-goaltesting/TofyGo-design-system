@@ -1,0 +1,14 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+const c = await b.newContext({ viewport: { width: 411, height: 840 }, hasTouch: true });
+const p = await c.newPage();
+await p.goto('http://127.0.0.1:6007/iframe.html?viewMode=story&id=ekranlar-soru--default&globals=theme:light');
+await p.getByText('What is the talk about?').first().waitFor();
+const list = async (at) => console.log(at, await p.evaluate(() => [...document.querySelectorAll('[role=button],[role=radio],button')].map((e) => `${e.getAttribute('aria-label') ?? e.textContent}`)));
+await list('ilk');
+await p.getByRole('radio', { name: /A science fair/ }).tap(); await p.waitForTimeout(700); await list('ilk yanlış');
+await p.getByRole('button', { name: 'Listen', exact: true }).last().tap(); await p.waitForTimeout(700);
+await p.getByRole('radio', { name: /A sports game/ }).tap(); await p.waitForTimeout(700); await list('ikinci yanlış');
+await p.getByRole('button', { name: 'Show a hint' }).last().tap(); await p.waitForTimeout(700); await list('ipucu');
+console.log(await p.evaluate(() => document.body.innerText.replace(/\n+/g, ' | ').slice(0, 400)));
+await b.close();

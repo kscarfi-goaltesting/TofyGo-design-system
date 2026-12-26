@@ -1,0 +1,103 @@
+/* Günün patisi. Boyu kabından gelir: telefonda 280, geniş kapta 560 piksele kadar. İçindeki her şey bu boyun oranıdır. */
+.on-pati {
+  display: block;
+  flex: none;
+  container-type: inline-size;
+  inline-size: min(100%, var(--ds-skill-progress-size-xl));
+}
+
+.on-pati .ds-skill-progress {
+  --_size: 100%;
+
+  display: block;
+}
+
+.on-pati__iz {
+  position: relative;
+  display: block;
+}
+
+/* İkon parmağın tam ortasındadır ve onunla birlikte kalkar, basar, oturur. Boyu patinin onda biridir. */
+.on-pati__parmak {
+  position: absolute;
+  inset-block-start: var(--_y);
+  inset-inline-start: var(--_x);
+  display: grid;
+  color: var(--ds-icon-soft);
+  translate: -50% -50%;
+}
+
+.on-pati__parmak > .ds-icon {
+  grid-area: 1 / 1;
+  inline-size: 10cqi;
+  block-size: 10cqi;
+}
+
+.on-pati__dolu {
+  color: var(--ds-text-on-primary);
+  opacity: 0;
+}
+
+.on-pati__parmak[data-full] > .on-pati__dolu {
+  opacity: 1;
+}
+
+.on-pati[data-playing="press"] > .on-pati__iz > .on-pati__parmak[data-turn] {
+  --_delay: calc(var(--ds-delay-segment) * var(--_sira));
+
+  animation:
+    ds-skill-progress-lift var(--_sure) var(--ds-ease-lift) var(--_delay) both,
+    ds-skill-progress-press var(--_sure) var(--ds-ease-press) var(--_delay) both,
+    ds-skill-progress-settle var(--_sure) var(--ds-ease-settle) var(--_delay) both;
+  animation-composition: replace, add, add;
+}
+
+.on-pati[data-playing="press"] > .on-pati__iz > .on-pati__parmak[data-turn] > .on-pati__dolu {
+  animation: ds-skill-progress-fill var(--_sure) var(--_delay) both;
+}
+
+/* Kelimeler tabanın yazı alanındadır: markanın şehir adı için ayırdığı yer. */
+.on-pati__kelimeler {
+  position: absolute;
+  inset-block-start: var(--_y);
+  inset-inline-start: var(--_x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: var(--_en);
+  translate: -50% -50%;
+}
+
+/* Tabansız amblem: kelimeler izin altına, kendi satırına iner. */
+.on-pati__kelimeler[data-alt] {
+  position: static;
+  inline-size: 60%;
+  margin-block-start: var(--ds-space-xs);
+  margin-inline: auto;
+  translate: none;
+}
+
+.on-pati__kelimeler > img {
+  inline-size: 18.6cqi;
+  block-size: 18.6cqi;
+  object-fit: contain;
+}
+
+.on-pati__iki {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--ds-space-lg);
+  align-items: center;
+}
+
+@container ds (min-width: 600px) {
+  .on-pati {
+    inline-size: min(100%, calc(2 * var(--ds-skill-progress-size-xl)));
+  }
+}
+
+/* Azaltılmış harekette ikon yerinden oynamaz, parmağın rengiyle birlikte belirir. */
+.on-pati[data-playing="fade"] > .on-pati__iz > .on-pati__parmak[data-turn] > .on-pati__dolu {
+  animation: ds-fade var(--ds-motion-reduced) backwards;
+}

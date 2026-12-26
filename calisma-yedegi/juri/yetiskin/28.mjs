@@ -1,0 +1,21 @@
+import {ac,sayfa,D,TABAN,tik,metin} from './lib.mjs'
+const b=await ac()
+const log=(...a)=>console.log(...a)
+try{
+  const p=await sayfa(b,1280,800); p.setDefaultTimeout(5000)
+  await p.goto(`${TABAN}/ekranlar/ogretmen-paneli/`,{waitUntil:'load'}); await p.waitForTimeout(1500)
+  await p.screenshot({path:`${D}/s-panel-sayfa.png`})
+  await p.keyboard.press('/'); await p.waitForTimeout(500)
+  await p.screenshot({path:`${D}/s-ara-bos.png`})
+  await p.keyboard.type('tablo',{delay:40}); await p.waitForTimeout(700)
+  await p.screenshot({path:`${D}/s-ara-tablo.png`})
+  log(await p.locator('dialog.ara').innerText())
+  await p.keyboard.press('ArrowDown'); await p.waitForTimeout(200); await p.screenshot({path:`${D}/s-ara-ok.png`})
+  log('aktif', await p.evaluate(()=>{const i=document.querySelector('dialog.ara input'); return i.getAttribute('aria-activedescendant')+' '+(document.getElementById(i.getAttribute('aria-activedescendant')||'x')?.textContent||'').slice(0,80)}))
+  await p.keyboard.press('Control+A'); await p.keyboard.type('zzzz',{delay:20}); await p.waitForTimeout(500); await p.screenshot({path:`${D}/s-ara-yok.png`}); log('yok:',await p.locator('dialog.ara').innerText())
+  await p.keyboard.press('Control+A'); await p.keyboard.type('silme',{delay:20}); await p.waitForTimeout(500); await p.screenshot({path:`${D}/s-ara-silme.png`}); log('silme:',await p.locator('dialog.ara').innerText())
+  await p.keyboard.press('Control+A'); await p.keyboard.type('komut',{delay:20}); await p.waitForTimeout(500); log('komut:',await p.locator('dialog.ara').innerText())
+  await p.keyboard.press('Control+A'); await p.keyboard.type('takvm',{delay:20}); await p.waitForTimeout(500); log('takvm:',await p.locator('dialog.ara').innerText())
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300); log('odak',await p.evaluate(()=>document.activeElement.outerHTML.slice(0,120)))
+  await p.keyboard.press('Control+K'); await p.waitForTimeout(400); log('ctrl+k acik mi', await p.evaluate(()=>document.querySelector('dialog.ara').open))
+}finally{await b.close()}

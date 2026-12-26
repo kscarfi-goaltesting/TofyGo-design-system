@@ -1,0 +1,134 @@
+/* İyi haber tek satırlık şerittir; cümle yanına sığmazsa altına iner. */
+.on-cubuk__news {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-inner-xs) var(--ds-space-md);
+  align-items: baseline;
+}
+
+/* Dar şeritte cümle kart başlığı boyundadır ve iz çizilmez: yazı izin üstüne binerdi. */
+@container (max-width: 599px) {
+  .on-cubuk__said {
+    font: var(--ds-type-card-narrow);
+  }
+}
+
+@container (max-width: 599px) {
+  .on-cubuk__strip .ds-surface__emblem {
+    display: none;
+  }
+}
+
+/* Aralık, en uzun beş adlık listeyle aynı boyu verir: çubuk değişince kartlar oynamaz. */
+.on-cubuk__chart {
+  display: grid;
+  gap: var(--ds-inner-md);
+}
+
+/* Yazılar kartın kenarıyla hizalıdır; basılı ve seçili zemin ListItem'daki gibi iki yana 12 px taşar. */
+.on-cubuk__types {
+  display: grid;
+  margin: 0 calc(-1 * var(--ds-inner-md));
+  padding: 0;
+  list-style: none;
+  /* Kayma payını kendimiz veririz (TypeBars). */
+  overflow-anchor: none;
+}
+
+.on-cubuk__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--ds-report-bars-label-gap) var(--ds-report-bars-space);
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--ds-inner-sm) var(--ds-inner-md);
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  color: inherit;
+  text-align: start;
+  transform: none;
+  --_radius: var(--ds-radius-inner);
+  --_pressed: var(--ds-fill-neutral-default);
+  --_state-fill: var(--ds-surface-selected);
+  --_state-border: var(--ds-border-selected);
+  --_state-line: var(--ds-line-width-selected);
+}
+
+.on-cubuk__row[data-selected] {
+  --_pressed: var(--ds-surface-selected-pressed);
+  --_within: var(--_state-line);
+}
+
+.on-cubuk__label {
+  grid-column: 1 / -1;
+  font: var(--ds-report-bars-label);
+}
+
+.on-cubuk__track {
+  block-size: var(--ds-report-bars-bar-md);
+  overflow: hidden;
+}
+
+.on-cubuk__bar {
+  display: block;
+  inline-size: calc(var(--_ratio) * 100%);
+  block-size: 100%;
+  border-radius: var(--ds-report-bars-bar-radius-md);
+  background-color: var(--ds-report-bars-fill-rest);
+  animation:
+    ds-report-bars-grow var(--ds-motion-progress) backwards,
+    ds-fade var(--ds-motion-fade) backwards;
+  animation-delay: calc(var(--ds-delay-bar) * var(--_index));
+}
+
+.on-cubuk__bar[data-lead] {
+  background-color: var(--ds-report-bars-fill-first);
+}
+
+.on-cubuk__value {
+  font: var(--ds-report-bars-value);
+  font-variant-numeric: tabular-nums;
+}
+
+.on-cubuk__names {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: ds-fade var(--ds-motion-fade);
+}
+
+.on-cubuk__types .on-cubuk__names {
+  padding: 0 var(--ds-inner-md) var(--ds-space-xs);
+}
+
+.on-cubuk__name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-sm);
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  min-block-size: var(--ds-size-touch);
+  padding-block: var(--ds-inner-xs);
+  font: var(--ds-type-body);
+}
+
+.on-cubuk__name + .on-cubuk__name {
+  border-block-start: var(--ds-line-width-divider) solid var(--ds-border-divider);
+}
+
+.on-cubuk__note {
+  color: var(--ds-text-soft);
+}
+
+/* Çubuğun altında açılan dar listede not küçülür: ad ile aynı satırda kalır. */
+.on-cubuk__types .on-cubuk__note {
+  font: var(--ds-type-helper);
+}
+
+.on-cubuk__words {
+  color: var(--ds-text-default);
+}

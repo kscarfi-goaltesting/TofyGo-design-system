@@ -1,0 +1,372 @@
+{
+ "puanlar": [
+  {
+   "alan": "Ebeveyn raporu",
+   "hal": "390, 820, 1280; açık ve koyu; bu hafta, geçen hafta, 14 görevli hafta, görevsiz hafta",
+   "puan": 6.5,
+   "neden": "Sakin, kıyassız ve okunur. Haftanın asıl haberi 18 piksel gövde yazısı olarak ‘Tasks finished’ başlığının altında kalıyor. 820'de evdeki iş kartı kesiliyor. Görevsiz haftada dört sıfır ve boş bir kart duruyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/o4-once-820.png"
+  },
+  {
+   "alan": "Öğretmen paneli",
+   "hal": "390, 820, 1280; Class, Report ve To print bölümleri; 0, 6 ve 28 çocuk; görev verme",
+   "puan": 6,
+   "neden": "Seçilen çocuk sayısı butona yansıyor, bu iyi. Report bölümünde yeşil kartın yaklaşık beşte dördü boş. Çubuklar hangi çocukları saydığını söylemiyor. To print üç yazı satırından ibaret ve basınca sonuç vermiyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-cubuk-once-1280.png"
+  },
+  {
+   "alan": "Sınıf formu",
+   "hal": "360, 390, 820, 1280; boş, hatalı, dolu, kaydedilmiş ve silinmiş",
+   "puan": 7.5,
+   "neden": "Boş gönderince özet geliyor, satır doğru alana götürüyor, kayıt yazıyla söyleniyor. Zayıf yeri kayıttan sonrası: çocukların sınıfa nasıl gireceği hiç yazmıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-katilma-once-1280.png"
+  },
+  {
+   "alan": "Ayarlar",
+   "hal": "390, 820, 1280; ses denemesi, hatırlatma açık, koyu tema, silme ve sonrası",
+   "puan": 6.5,
+   "neden": "Sesler kapalı başlıyor, karardan önce örnek dinleniyor, koyu tema hemen uygulanıyor. ‘Try’ ile ‘Delete the map’ aynı ağırlıkta görünüyor. 820'de ses satırları öbür kartlardan 44 piksel önce bitiyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-ayarlar-820.png"
+  },
+  {
+   "alan": "Tablo",
+   "hal": "Table hikâyeleri ve panelde 6 ile 28 satır; 390, 820, 1280",
+   "puan": 7,
+   "neden": "Üç sıklık, sıralama, seçim, boş hâl ve telefonda kart düzeni temiz. 28 satırda başlık yapışmıyor; sütun adı ve seçim sayısı ekrandan çıkıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-kalabalik-once-1280.png"
+  },
+  {
+   "alan": "Grafik",
+   "hal": "ReportBars bütün hâlleri; raporda pati izi, panelde çubuk",
+   "puan": 6.5,
+   "neden": "Tek güçlü çubuk ve yanındaki sayı hemen okunuyor. Boş patiler eksik iş gibi duruyor; yuva sayısı geçen hafta dört, bu hafta beş. Grafik basılmıyor ve hiçbir yere götürmüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/i-rapor-last.png"
+  },
+  {
+   "alan": "Takvim",
+   "hal": "Calendar, DatePicker, DateRangePicker; 360, 390, 820, 1280; fare ve klavye",
+   "puan": 7.5,
+   "neden": "İlk gün, son gün, gün sayısı ve hazır dönemler tek cümleyle yönleniyor. Oklar, Home, End ve PageDown doğru çalışıyor. 360 pikselde aralık takvimi beş sütuna düşüp hafta düzenini bozuyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/i-form-takvim-820.png",
+   "yeterli": "Aralık seçimi kendini zaten iyi anlatıyor. Kalan iş bir fikir değil bir kusur: 360 pikselde yedi sütun."
+  },
+  {
+   "alan": "Form",
+   "hal": "Form hikâyeleri ve Sınıf formu; 390, 820, 1280; boş, kaydediliyor, bitti",
+   "puan": 7.5,
+   "neden": "Etiket, yardım sözü, ‘optional’ bilgisi ve odak halkası tutarlı. Sekme sırası sayfadaki sırayla aynı. Kaydet butonu 1280×800'de ilk ekranın altında kalıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/sinif-formu-1280-light.png"
+  },
+  {
+   "alan": "Hata özeti",
+   "hal": "Boş form gönderildi, sonra alanlar tek tek düzeltildi; 390, 820, 1280",
+   "puan": 7,
+   "neden": "Sayı, alan adı ve cümle, alanın altındakiyle aynı; satır doğru alana götürüyor. İlk harf yazılınca kutu küçülüyor ve yazılan alan 61 piksel sıçrıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-ziplama-390.png",
+   "yeterli": "Yapısı doğru ve tam. Yalnız sıçrama düzelmeli; kusur satırında ölçüsüyle yazılı."
+  },
+  {
+   "alan": "Silme penceresi",
+   "hal": "Harita ve sınıf silme; açık, bekliyor, olmadı, liste ile, zararsız hâl",
+   "puan": 7.5,
+   "neden": "Ne silineceği başlıkta ve butonda yazıyor, ilk odak zararsız butonda, kırmızı yalnız burada. Kaç damga ve kaç kelime gideceğini söylemiyor. Silmeden sonra odak kayboluyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-silme-once-1280.png"
+  },
+  {
+   "alan": "Süzgeç",
+   "hal": "FilterBar raporlar üstünde; bir ve iki süzgeç, sıfır sonuç, temizleme; 390 ve 1280",
+   "puan": 7,
+   "neden": "Seçilen değer hapın içinde yazıyor, sonuç sayısı hemen değişiyor, klavyeyle tam çalışıyor. Sıfır sonuç verecek seçenek önceden belli değil. Hiçbir yetişkin ekranında kullanılmıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-suzgec.png",
+   "yeterli": "Sonuç kalmayınca ne yapılacağı yazıyor ve tek basışla temizleniyor. Üç bölümlü bugünkü panelde süzgece gerek yok."
+  },
+  {
+   "alan": "Komut paleti",
+   "hal": "Bileşen olarak yok; en yakını kitabın arama penceresi, 390 ve 1280",
+   "puan": 7,
+   "neden": "‘/’ ve Ctrl K açıyor, oklar ve Enter çalışıyor, Esc önce yazıyı siliyor sonra kapatıyor. ‘tablo’ yazınca Table çıkıyor. ‘takvm’ gibi tek harf hatasında boş dönüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/s-ara-silme.png",
+   "yeterli": "Kitapta arama hızlı ve yeterli. Ürün ekranında üç bölüm ve tek ana iş var; palet orada fazladan yük olur."
+  },
+  {
+   "alan": "Yoğun veri",
+   "hal": "Öğretmen paneli 28 çocukla, ebeveyn raporu 14 görevle; 390, 820, 1280",
+   "puan": 5.5,
+   "neden": "28 çocukla masaüstünde ana buton, sütun adları ve seçim sayısı ekrandan çıkıyor. Telefonda ilk ekranda iki çocuk tam görünüyor ve sayfa 4664 piksel uzuyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-kalabalik-once-taslak-390.png"
+  },
+  {
+   "alan": "Uzun metin",
+   "hal": "28 harfli çocuk adı, 58 harfli sınıf adı, uzun haber ve uzun görev adları; 390, 820, 1280",
+   "puan": 7.5,
+   "neden": "Uzun adlar başlıkta, listede ve silme penceresinde kesilmeden alt satıra iniyor. Yana kayma yok. Telefonda başlık üç satır olunca liste aşağı itiliyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-uzun-metin-390.png",
+   "yeterli": "Yazı her yerde satıra iniyor, buton ve başlık birbirine binmiyor. Ek bir fikre gerek yok."
+  },
+  {
+   "alan": "%200 yazı",
+   "hal": "text:200 ile dört ekran, 390, 820 ve 1280",
+   "puan": 7.5,
+   "neden": "Dört ekranda da yana kayma yok; sütunlar yeni yazıya göre açılıyor. 390'da seçilen ilk gün ‘09/14/20…’ diye kesiliyor. İkonlar 24 pikselde kalıp büyüyen yazının yanında ufalıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-200-1280.png",
+   "yeterli": "Düzen sağlam. Tek ciddi açık kesilen tarih; kusur satırında yazılı."
+  },
+  {
+   "alan": "Klavyeyle kullanım",
+   "hal": "Dört ekran, görev penceresi, takvim, süzgeç, silme penceresi; yalnız klavye, 1280",
+   "puan": 8,
+   "neden": "Sekme sırası doğru, odak halkası kalın, pencere kapanınca odak açan butona dönüyor. Takvim baştan sona klavyeyle bitiyor. Yalnız silmeden sonra odak sayfanın başına düşüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/k-secim.png",
+   "yeterli": "Bütün işler faresiz tamamlanıyor. Kalan açık silme sonrasındaki odak; kusur satırında yazılı."
+  },
+  {
+   "alan": "Tablet düzeni",
+   "hal": "820×1180, dört ekran, açık ve koyu",
+   "puan": 6,
+   "neden": "820'de ekranlar genişletilmiş telefon gibi. Raporda patiler 724 pikselin 160'ını kullanıyor, sarı kart kesiliyor. Panelde tablo ile buton arasında yaklaşık 440 piksel boşluk duruyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/ogretmen-paneli-820-light.png"
+  },
+  {
+   "alan": "Masaüstü düzeni",
+   "hal": "1280×800, dört ekran, açık ve koyu",
+   "puan": 6.5,
+   "neden": "Yan menü ve iki sütun doğru kurulmuş. Görev ayrıntısı telefon paneli gibi alttan çıkıp basılan satırı örtüyor. To print ve Ayarlar'da ekranın alt yarısı boş kalıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/i-rapor-satir.png"
+  }
+ ],
+ "oneriler": [
+  {
+   "ad": "Çubuğa bas, adları gör",
+   "ekran": "ekranlar-ogretmen-paneli--default, Report bölümü, 1280×800, açık",
+   "sorun": "Çubuk ‘5’ diyor ama hangi beş çocuk olduğunu söylemiyor ve basılmıyor. Yanındaki yeşil kart 468×705 piksel; iki satır yazı taşıyor, gerisi boş.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-cubuk-once-1280.png",
+   "oneri": "‘Good news’ üstte 952×88 piksel yeşil şerit olur; cümlesi 26 piksel Baloo 2 ile tek satırda durur. Altında 468×533 piksellik iki kart yan yana gelir. Soldaki beş satır basılır; seçili satır #eee7f9 zemin ve 2 piksel #8350da çerçeve alır. Sağ kartta seçili çubuğun adı 22 piksel yazar. Altında o çocuklar alfabe sırasıyla dizilir: satır 48 piksel, ad kalın 18, kelimeleri sağda. ‘Next step’ kutusu sağ kartın altına taşınır. Butonu ‘Give a task to these 5 children’ olur ve beş çocuk seçili gelir. Çubuk değişince yalnız sağ liste 150 ms solarak yenilenir. 390'da adlar basılan çubuğun altında açılır.",
+   "neden": "Öğretmenin grafikten sonraki ilk sorusu ‘kim?’. Adlar alfabe sırasında ve puansız durduğu için sıralama ya da kıyas doğmaz. Sayfa tek ekrana sığar.",
+   "bedel": "Her soru türü için çocuk kimlikleri gerekir. ReportBars satırına iki platformda basılabilir hâl eklenir. Altıdan çok ad iki sütuna geçmeli.",
+   "klon": "Önce: bugünkü Report bölümü. Sonra: aynı veri, üstte yeşil şerit, basılan beş satır, sağda değişen liste. Tarayıcıda denediğim taslak: /tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-cubuk-taslak-1280.png",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Kaydet, katılma kartını al",
+   "ekran": "ekranlar-sinif-formu--default, kayıttan sonra, 1280×800 ve 390×844, açık",
+   "sorun": "Kayıttan sonra yalnız ‘Saved.’ yazıyor ve ‘Save the class’ hâlâ ana buton. Çocukların sınıfa nasıl gireceği yazmıyor. Boş sınıfın paneli ‘Give a task to 0 children’ diyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-katilma-once-1280.png",
+   "oneri": "Kayıt bitince 790 piksellik form kartı 72 piksellik tek satıra katlanır. Satırda ‘First words · Autumn term’, sağında 48 piksel ‘Change’ butonu durur. Altında 680×355 piksel beyaz kart açılır. Solda hazır QRCode bileşeni vardır: 240×307 piksel, altında ‘RIVER 27’. Sağda 32 piksel Baloo 2 ‘Children join with this card’ ve mor ‘Print a card for each child’ yazar. Katlanma 360 ms yaylı tek harekettir; azaltılmış harekette 150 ms solar. Odak yeni başlığa gider. 390'da kod üstte, buton tam en 294 pikseldir. Boş sınıfın panelinde ‘No rows yet.’ yerine aynı kart durur ve görev butonu çizilmez.",
+   "neden": "Öğretmenin ilk dakikası çıkmazda bitmez. QRCode'un kendi sayfası bu işi tarif ediyor ama hiçbir ekranda yok. 1280'de sayfa 1166 pikselden 828 piksele iner.",
+   "bedel": "Sınıf kodunu uygulama üretmeli. Formun katlanmış hâli ve yazdırılacak kart sayfası çizilmeli.",
+   "klon": "Önce: formu doldur, kaydet, ‘Saved.’ yazısını gör. Sonra: aynı kayıt, katlanan form, açılan kart. Taslaklar: /tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-katilma-taslak-1280.png ve /tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-katilma-once-taslak-390.png",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Görev çocuğun kendi kelimeleriyle gider",
+   "ekran": "ekranlar-ogretmen-paneli--default, Bora ve Deniz seçili, görev penceresi ve sonrası, 1280×800, açık",
+   "sorun": "Pencere seçili çocukların ‘Words to look at again’ sütununu örtüyor ve kelimeleri hiç anmıyor. Görev verilince tabloda iz kalmıyor; hangi iki çocuğun aldığı görünmüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-gorev-once-1280.png",
+   "oneri": "Pencere 556 piksel eninde kalır. Başlığın altına ‘Words they look at again’ ve üç hap gelir: ticket, museum, map. Hap 48 piksel yüksek, zemini #e1dbfa; basınca listeden çıkar. Açılır liste yerine dört seçenek açıkta durur, her biri 48 piksel. İlki seçilidir: ‘Cards with these 3 words’. Görev verilince iki çocuğun ‘Last task’ hücresi ‘Cards with 3 words’ olur. Yanında 32 piksel yüksek #c9efd2 ‘On its way’ etiketi 150 ms solarak belirir. Üstteki bildirim çıkmaz; aynı cümle ekran okuyucuya okunur.",
+   "neden": "Kelimeler zaten tabloda yazıyor; görev onlardan doğunca öğretmenin ezberlemesi gerekmez. Sonuç işin yapıldığı satırda kalır ve sayfa başlığını örtmez.",
+   "bedel": "Kelimelerden kart görevi üreten bir uç gerekir. Kelime çoksa ilk sekiz hap durur, kalanı ‘12 more’ hapında açılır.",
+   "klon": "Önce: iki çocuk seç, pencereyi aç, görevi ver. Sonra: aynı akış, haplar, açık seçenekler ve satırda kalan etiket. Taslaklar: /tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-gorev-taslak-1-1280.png ve /tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-gorev-taslak-2-1280.png",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Rapor tek cümleyle açılır, tek ekrana sığar",
+   "ekran": "ekranlar-ebeveyn-raporu--default, 820×1180 ve 390×844, açık",
+   "sorun": "Haftanın haberi ‘Deniz can follow a short talk about a trip.’ 18 piksel gövde yazısı olarak kartın içinde kalıyor. 820'de patiler 724 pikselin 160'ını kullanıyor. Evdeki iş 854. pikselde başlayıp kesiliyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/o4-once-820.png",
+   "oneri": "Cümle hafta seçicinin hemen altına, kartsız çıkar: Baloo 2, #3a2462, 820'de 36/40, 390'da 28/32 piksel. ‘Deniz’s week’ 28 piksele iner. İlk kartın başlığı ‘14 tasks this week’ olur. 820'de patiler ve ‘What Deniz did’ yan yana iki 374 piksellik kart olur. Sarı kart altta 772×216 piksel şerit olur: yazı solda, iki resim sağda 168 piksel. Hafta seçici 244 piksele iner. Sıra değişmez: haber, yapılanlar, evdeki tek iş.",
+   "neden": "Ebeveyn ilk bakışta çocuğunun ne yapabildiğini okur. 820'de sayfa 1370 pikselden yaklaşık 930 piksele iner ve kaydırma biter. 390'da sayfa yalnız 18 piksel uzar.",
+   "bedel": "Cümle için 60 karakterlik bir sınır yazılmalı; uzunu üç satıra iner. Stack düzenine 600 pikselden sonra iki sütun eklenir.",
+   "klon": "Önce: bugünkü rapor, 820 ve 390. Sonra: aynı veri, cümle üstte, iki kart yan yana, sarı şerit altta. Solu bugün, sağı taslak: /tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-rapor-once-taslak-820.png ve /tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-rapor-once-taslak-390.png. Taslakta sayfa başlığı bugünkü boyunda duruyor.",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Kalabalık sınıfta buton kaybolmaz",
+   "ekran": "ekranlar-ogretmen-paneli--default, 28 çocukla, 1280×800 ve 390×844, açık",
+   "sorun": "28 çocukla aşağı inince ‘Give a task’, sütun adları ve seçim sayısı ekran dışında kalıyor. Telefonda bir çocuk 143 piksel yer tutuyor; ilk ekranda iki çocuk tam görünüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-kalabalik-once-1280.png",
+   "oneri": "1280'de kaydırınca üstte 64 piksellik şerit yapışır. Şeritte 24 piksel ‘Class 4B’, 18 piksel ‘3 children picked’ ve sağda 48 piksel buton durur. Altına 56 piksellik sütun başlığı yapışır; zemini beyaz, altında 2 piksel #d7cbf7 çizgi vardır. 390'da ayrı kartlar yerine tek beyaz kartta 72 piksellik satırlar gelir. Üst satırda ad kalın 18 piksel yazar. Alt satırda 16 piksel ‘The school trip · museum, map’ yazar; kelimeler kalındır. ‘Last task’ ve ‘Words to look at again’ etiketleri listenin üstünde bir kez durur.",
+   "neden": "Telefonda buton zaten altta sabit; masaüstü aynı sözü tutmuyor. 390'da ilk ekranda altı çocuk görünür, sayfa 4664 pikselden yaklaşık 2480 piksele iner.",
+   "bedel": "Table'a yapışan başlık ve sıkı dar hâl eklenir. Klavye odağı şeridin altında kalmasın diye 120 piksel pay gerekir. 600 pikselden kısa pencerede şerit yapışmaz.",
+   "klon": "Önce: 28 çocuk, sayfa yarıya kaydırılmış. Sonra: aynı yer, yapışan şerit; yanında telefonda sıkı liste. Taslaklar: /tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-kalabalik-taslak-1280.png ve /tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-kalabalik-once-taslak-390.png",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Yazdırmadan önce kâğıdı gör",
+   "ekran": "ekranlar-ogretmen-paneli--default, To print bölümü, 1280×800 ve 390×844, açık",
+   "sorun": "Üç sayfa aynı yazıcı ikonuyla ve yalnız adıyla duruyor. Öğretmen neyi basacağını göremiyor. 1280'de ekranın alt yarısı boş kalıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-yazdir-once-1280.png",
+   "oneri": "Liste yerine 24 piksel arayla üç kart durur: 301×470 piksel, köşe 24. Üstte #eee7f9 zemin üstünde 170×240 piksel beyaz kâğıt görünür; bu, sayfanın gerçek ilk yüzüdür. Altında ad kalın 18, sayfa sayısı 14 piksel ve 48 piksel ‘Print’ butonu vardır. İlk kart ‘Word cards: this week’s words’ olur ve sınıfın o haftaki kelimeleriyle dolar. Yalnız onun butonu mordur, öbür ikisi #e1dbfa. Basınca buton ‘Sent to the printer’ sözüne döner. 390'da kart 342×175 piksel olur; kâğıt solda 84×119 piksel küçülür ve kartın tamamı basılır.",
+   "neden": "Kâğıt görününce ekran kendini anlatır ve sistemdeki resimler yetişkin tarafında da işe yarar. Basılan sayfa o sınıfa özel olur.",
+   "bedel": "Üç önizleme çizilmeli; küçük HTML ya da SVG yeter. Resmi olmayan kelimede yalnız yazı durur.",
+   "klon": "Önce: bugünkü üç satır. Sonra: aynı üç sayfa, görünen kâğıtlar ve sonuç veren buton. Taslak: /tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-yazdir-taslak-1280.png. Taslakta ‘ticket’ resmi geçicidir.",
+   "etki": "orta"
+  },
+  {
+   "ad": "Sessiz hafta sıfır saymaz",
+   "ekran": "ekranlar-ebeveyn-raporu--default, görevsiz hafta verisiyle, 390×844, açık",
+   "sorun": "Çocuk o hafta girmediyse ebeveyn dört sıfır ve içi boş bir ‘What Deniz did’ kartı görüyor. Yapılabilecek tek iş 769. pikselde başlıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/v-rapor-bos-390.png",
+   "oneri": "Görev yoksa iki beyaz kart hiç çizilmez. Hafta seçicinin altında 28/32 piksel Baloo 2 ile ‘A quiet week.’ yazar. Altında 18 piksel ‘Nothing is lost. The map waits in the same place.’ durur. ‘Try this at home’ kartı 310. piksele çıkar ve 277 piksel boyunu korur. Ekranda hiçbir sıfır görünmez.",
+   "neden": "Ebeveynin en kırılgan anı bu haftadır. Ürün kazanılanın eksilmediğini söylüyor; ekran bunu tam o gün göstermeli. Yapılacak iş kaydırmadan görünür.",
+   "bedel": "Az: bir koşul, iki cümle ve metin onayı. Yeni bileşen gerekmez.",
+   "klon": "Önce: dört sıfırlı hafta. Sonra: aynı veri, iki cümle ve yukarı çıkan sarı kart. Solu bugün, sağı taslak: /tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-bos-hafta-once-taslak-390.png",
+   "etki": "orta"
+  },
+  {
+   "ad": "Silmeden önce ne gideceği sayıyla yazar",
+   "ekran": "ekranlar-ayarlar--default, harita silme penceresi, 1280×800 ve 390×844, açık",
+   "sorun": "Geri alınamayan tek işte pencere genel konuşuyor: ‘Stamps, words and reports are deleted too.’ Sayılı liste AlertDialog'da hazır ama hiçbir ekranda kullanılmıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-silme-once-1280.png",
+   "oneri": "‘Deniz’s map’ kartına üç satır eklenir: ‘3 stamps’, ‘48 words’, ‘6 reports’. Satır 48 piksel, solda 32 piksel #eee7f9 ikon kutusu, yazı kalın 18 pikseldir. Aynı üç satır pencerede açıklamanın altında durur; pencere 396×458 piksel olur. Silinince üç satırın yerine ‘The map is deleted.’ cümlesi gelir ve odak ona gider.",
+   "neden": "Karar, neyin gideceği görülünce verilir. 1280'de kart sağ sütunun boş altını da doldurur.",
+   "bedel": "Az: bileşen hazır, uygulama yalnız üç sayı verir.",
+   "klon": "Önce: bugünkü kart ve pencere. Sonra: iki yerde aynı üç sayılı satır, silinince odağı alan cümle. Taslak: /tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-silme-taslak-1280.png. Taslakta damga ikonu geçicidir.",
+   "etki": "orta"
+  }
+ ],
+ "kusurlar": [
+  {
+   "yer": "ekranlar-sinif-formu--default, 390×800, açık, text:200, web",
+   "adim": "Term alanında takvimi aç, ‘Autumn term’ seç, alana bak.",
+   "beklenen": "Seçilen iki tarih tam okunur. Bileşenin kendi kuralı ‘Tarihler kısalmaz’ diyor.",
+   "gorulen": "İlk gün ‘09/14/20…’ diye kesiliyor, yıl okunmuyor. Yazı 192 piksel istiyor, alanda 184 piksel var.",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-tarih-kesik.png"
+  },
+  {
+   "yer": "ekranlar-sinif-formu--default, 360×740, açık, web",
+   "adim": "Term alanındaki takvim butonuna bas.",
+   "beklenen": "Yedi sütunlu hafta. Calendar ve DatePicker aynı 312 piksellik yerde yedi sütun gösteriyor.",
+   "gorulen": "Aralık takvimi beş sütuna düşüyor, hafta günleri alt alta gelmiyor. Ayın 31'i alttaki cümlenin arkasında kalıyor. 368 pikselde yedi sütun geri geliyor.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-takvim-360.png"
+  },
+  {
+   "yer": "ekranlar-sinif-formu--default, 390, 820 ve 1280, açık, web",
+   "adim": "Boş formu kaydet, Class name alanına bir harf yaz. Sonra Level seç.",
+   "beklenen": "Yazılan alan parmağın ve gözün altında yerinde durur.",
+   "gorulen": "Özetten satır kalkınca alan tek karede 61 piksel yukarı sıçrıyor (390'da 401'den 340'a). Son hata düzelince 390 ve 820'de 135 piksel daha kayıyor.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-ziplama-390.png"
+  },
+  {
+   "yer": "ekranlar-ayarlar--default ve ekranlar-sinif-formu--default, 1280×800, klavye, web",
+   "adim": "‘Delete the map’ üstünde Enter, sonra Tab ve Enter. Sınıf formunda da aynısını yap.",
+   "beklenen": "Odak sonucu söyleyen cümleye gider ve cümle ekran okuyucuya okunur.",
+   "gorulen": "Odak BODY'ye düşüyor, sonraki Tab en baştaki Back butonuna gidiyor. ‘The map is deleted.’ canlı bölgede değil, okunmuyor.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/i-ayar-silindi.png"
+  },
+  {
+   "yer": "ekranlar-ogretmen-paneli--default, children boş liste, 1280×800, açık, web",
+   "adim": "Hikâyeye boş children ver, ana butona bas, görevi ver.",
+   "beklenen": "Boş sınıfta görev butonu durmaz; çocukların nasıl katılacağı yazar.",
+   "gorulen": "Buton ‘Give a task to 0 children’ diyor ve çalışıyor. Bildirim ‘The task is on its way to 0 children.’ yazıyor. Liste yerinde ‘No rows yet.’ duruyor.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-sifir-cocuk.png"
+  },
+  {
+   "yer": "ekranlar-ebeveyn-raporu--default, görevsiz hafta verisi, 390 ve 1280, açık, web",
+   "adim": "Haftanın tasks listesini boş, skills değerlerini 0 ver.",
+   "beklenen": "Boş kart çizilmez ya da içinde ne olduğu yazar.",
+   "gorulen": "‘What Deniz did’ kartı yalnız başlığıyla, içi boş duruyor. Üstünde dört ayrı 0 yazıyor.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/v-rapor-bos-390.png"
+  },
+  {
+   "yer": "ekranlar-ogretmen-paneli--default, To print bölümü, 1280×800, açık, web",
+   "adim": "Üç satıra sırayla bas.",
+   "beklenen": "Yazdırma penceresi ya da ‘yazıcıya gitti’ haberi çıkar.",
+   "gorulen": "Ekranda hiçbir şey değişmiyor; yeni sayfa, indirme, yazdırma çağrısı ve haber yok. Sağdaki ok yeni sayfa sözü veriyor. Örnek ekran bu işi boş bırakmış olabilir.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-yazdir-once-1280.png"
+  },
+  {
+   "yer": "ekranlar-ogretmen-paneli--default, 390, 820 ve 1280, açık, web",
+   "adim": "Give a task, sonra Give the task.",
+   "beklenen": "Sayfanın adı ve alt satırı haber açıkken de okunur.",
+   "gorulen": "Haber altı saniye duruyor. 390'da başlığın ve alt satırın tamamını, 1280'de alt satırın sonunu örtüyor. Bölüm değişince yeni sayfanın başlığı da örtülü geliyor.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-bildirim-390.png"
+  },
+  {
+   "yer": "Table seçme kutusu, ekranlar-ogretmen-paneli--default, 390, 820, 1280, açık ve koyu, web",
+   "adim": "İmleci bir çocuğun seçme kutusunun üstüne getir.",
+   "beklenen": "Kutunun üstüne gelme zemini adın altında ya da dışında kalır.",
+   "gorulen": "Zemin adın ilk harfinin üstüne biniyor ve onu solduruyor. 820 ve 1280'de 4 piksel, 390'da 8 piksel.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-kutu-harf.png"
+  },
+  {
+   "yer": "ekranlar-sinif-formu--default, 356 ile 388 piksel arası, açık, web",
+   "adim": "Sayfayı aç, boş Term alanına bak.",
+   "beklenen": "İki ucun yazım biçimi tam görünür: MM/DD/YYYY.",
+   "gorulen": "360'ta ikinci uç ‘MM/DD/…’, 375'te ‘MM/DD/Y…’ diye kesiliyor. 392 pikselden sonra tam sığıyor.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-tarih-kesik.png"
+  },
+  {
+   "yer": "ekranlar-ayarlar--default, 820×1180, açık ve koyu, web",
+   "adim": "Sayfayı aç, kartların sağ kenarını karşılaştır.",
+   "beklenen": "Dört kartın içeriği aynı sağ kenarda biter.",
+   "gorulen": "Ses satırları, çizgileri ve hatırlatma anahtarı 728. pikselde, ‘Look’ seçicisi 772. pikselde bitiyor. Fark 44 piksel.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-ayarlar-820.png"
+  },
+  {
+   "yer": "ekranlar-ayarlar--default, 820 ve 1280, web",
+   "adim": "Look kartındaki ilk seçeneği oku.",
+   "beklenen": "Tablette ve bilgisayarda da doğru olan bir söz, örneğin ‘Same as device’.",
+   "gorulen": "Tablette ve bilgisayarda da ‘Same as phone’ yazıyor.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-ayarlar-820.png"
+  },
+  {
+   "yer": "ekranlar-ebeveyn-raporu--default, bütün genişlikler, web",
+   "adim": "‘Tasks by skill’ sayılarını topla, ‘What Deniz did’ satırlarını say.",
+   "beklenen": "Sayılar tutar ya da kalan görevlere giden bir yol olur.",
+   "gorulen": "Bu hafta 14 görev yazıyor, 3 satır var. Geçen hafta 11 görev yazıyor, 2 satır var. Hepsini gösteren buton yok.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/i-rapor-last.png"
+  },
+  {
+   "yer": "table--default, 1280, açık, web",
+   "adim": "rows boş ve loading açıkken bak, sonra satırları ver.",
+   "beklenen": "Sütun başlıkları yüklenince yerinde kalır.",
+   "gorulen": "‘Level’ 33 piksel, ‘Status’ 64 piksel sağa kayıyor. Satır boyu değişmiyor.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-tablo-kayma.png"
+  },
+  {
+   "yer": "ekranlar-ebeveyn-raporu--default, 1280, açık, yavaş bağlantı, web",
+   "adim": "Resimleri 2,5 saniye geciktirip sayfayı aç.",
+   "beklenen": "Yer tutucu sarı yüzeyle uyumlu ve yuvarlak köşeli olur.",
+   "gorulen": "Sarı kartın üstünde resimler gelene kadar iki büyük, sivri köşeli lila kare duruyor.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/yetiskin/son-mor-kare.png"
+  }
+ ],
+ "vazgecilen": [
+  "Haftalar ya da çocuklar arası kıyas ve puan sütunu: ekranların kendi kuralı yasaklıyor.",
+  "Yetişkin ekranına Tofy koymak: kural ‘Tofy bu ekranda durmaz’ diyor.",
+  "İlk silme butonunu kırmızı yapmak: kırmızı yalnız onay penceresinde duruyor ve bu doğru.",
+  "Ayarlar'da ‘Try’ sözünü kaldırıp yalnız ikon bırakmak: denedim, telefonda 113 piksel kazandırıyor ama anlam azalıyor.",
+  "Titreşimi olmayan cihazda o satırı kaldırmak: belge satırın kalıp nedenini söylemesini istiyor.",
+  "1280'de görev ayrıntısını alttan değil sağ sütunda açmak: iyi ama dördüncü öneri o sütunu zaten dolduruyor.",
+  "Süzgeç seçeneklerinin yanına sonuç sayısı yazmak: kazancı küçük, hiçbir yetişkin ekranında süzgeç yok.",
+  "Öğretmen paneline komut paleti: üç bölüm ve tek ana iş için fazla.",
+  "‘Animals +1’ özetini açmak: belgede bilerek kısa bırakılmış.",
+  "Türkçe seçilince yarım İngilizce kalan ekranı kusur saymak: örnek veri İngilizce, sistemin sözleri Türkçe."
+ ],
+ "bakilmayan": [
+  "Gerçek telefon ve tablet. Native kitaplık yalnız tarayıcı önizlemesinde, dört ekranın ilk hâliyle 390 ve 820'de görüldü.",
+  "Gerçek ekran okuyucu. Yalnız odak yeri ve canlı bölge ölçüldü.",
+  "‘Try’ örneklerinin sesi kulakla dinlenmedi; yalnız ekrandaki hâline bakıldı.",
+  "Azaltılmış hareket. Yüksek kontrast yalnız ebeveyn raporunda, gri görüş yalnız panelin Report bölümünde görüldü.",
+  "Yatay tablet, 1280'den geniş ekran, Safari ve Firefox.",
+  "Kerte ve Pirpir markalarında yetişkin ekranları.",
+  "Gerçek kâğıda yazdırma ve QR kodunun telefonla okutulması.",
+  "28'den kalabalık sınıf ve çok sayfalı tablo.",
+  "Önerilerin koyu tema taslakları; yalnız açık temada denendi."
+ ]
+}

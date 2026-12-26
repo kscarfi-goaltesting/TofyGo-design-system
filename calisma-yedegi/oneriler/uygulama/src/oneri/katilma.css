@@ -1,0 +1,183 @@
+/* Kapalı form: 72 piksellik tek satır. */
+.ds-card.on-katilma__row {
+  padding: var(--ds-inner-md) var(--ds-inner-md) var(--ds-inner-md) var(--ds-space-md);
+}
+
+.on-katilma__row-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-xs) var(--ds-space-sm);
+  align-items: center;
+}
+
+/* Yazı büyüyüp sütun daralınca buton alta geçer, kelimeler alt alta dizilmez. */
+.on-katilma__what {
+  display: flex;
+  flex: 1 1 var(--ds-grid-item-xs);
+  flex-wrap: wrap;
+  column-gap: var(--ds-space-xs);
+  min-inline-size: 0;
+}
+
+.on-katilma__join-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-md);
+  justify-items: center;
+}
+
+.on-katilma__join-content > :last-child {
+  justify-self: stretch;
+}
+
+.on-katilma__print {
+  inline-size: 100%;
+}
+
+@container (min-width: token(breakpoint.sm)) {
+  .on-katilma__what > * + *::before {
+    margin-inline-end: var(--ds-space-xs);
+    content: '·';
+  }
+
+  .on-katilma__join-content {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .on-katilma__print {
+    inline-size: auto;
+  }
+}
+
+.on-katilma__stage {
+  position: relative;
+}
+
+.on-katilma__view {
+  display: grid;
+  gap: var(--ds-space-lg);
+}
+
+/*
+ * Katlanma tek harekettir: formun alt kenarı yukarı çıkar, katılma kartı ona bağlı gelir.
+ * Kartın boyu oynamaz: `edge` yukarı kayar, içindeki `hold` aynı kadar aşağı. Kart durur, yalnızca alt kenarı yürür.
+ * Eğri `flow`dur: yaylı eğri bu uzun yolda kartı 36 piksel taşırıp satırın üstüne bindirirdi.
+ * Formun altındaki silme kartı da o kenara bağlıdır: katlanırken onunla çıkar, form açılırken onunla iner.
+ */
+.on-katilma--moving {
+  overflow: clip;
+}
+
+.on-katilma--moving .on-katilma__head {
+  animation: on-katilma-in var(--ds-motion-sheet) backwards;
+  --_way: var(--on-katilma-shift);
+}
+
+.on-katilma--moving .on-katilma__view[data-move='out'] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+}
+
+.on-katilma--moving .on-katilma__view--card {
+  position: relative;
+  z-index: 1;
+}
+
+.on-katilma--moving .on-katilma__row {
+  background-color: transparent;
+}
+
+.on-katilma--moving .on-katilma__edge {
+  border-radius: var(--ds-radius-card);
+  overflow: clip;
+}
+
+/* Gelen */
+.on-katilma__view[data-move='in'] .on-katilma__row {
+  animation: on-katilma-in var(--ds-motion-sheet) backwards;
+  --_way: var(--on-katilma-shift);
+}
+
+.on-katilma__view[data-move='in'] .on-katilma__join {
+  animation:
+    on-katilma-in var(--ds-motion-sheet) backwards,
+    ds-fade var(--ds-motion-fade) backwards;
+  --_way: calc(var(--on-katilma-shift) + var(--on-katilma-fold));
+}
+
+.on-katilma__view[data-move='in'] .on-katilma__edge {
+  animation: on-katilma-edge-in var(--ds-motion-sheet) backwards;
+}
+
+.on-katilma__view[data-move='in'] .on-katilma__erase {
+  animation:
+    on-katilma-edge-in var(--ds-motion-sheet) backwards,
+    ds-fade var(--ds-motion-fade) var(--ds-delay-step) backwards;
+}
+
+.on-katilma__view[data-move='in'] .on-katilma__hold {
+  animation: on-katilma-in var(--ds-motion-sheet) backwards;
+  --_way: var(--on-katilma-fold);
+}
+
+/* Giden */
+.on-katilma__view[data-move='out'] .on-katilma__edge {
+  animation: on-katilma-edge-out var(--ds-motion-sheet) both;
+}
+
+.on-katilma__view[data-move='out'] .on-katilma__erase {
+  animation:
+    on-katilma-edge-out var(--ds-motion-sheet) both,
+    ds-fade-out var(--ds-motion-fade) forwards;
+}
+
+.on-katilma__view[data-move='out'] .on-katilma__hold {
+  animation: on-katilma-out var(--ds-motion-sheet) both;
+  --_way: var(--on-katilma-fold);
+}
+
+.on-katilma__view[data-move='out'] .on-katilma__join {
+  animation:
+    on-katilma-out var(--ds-motion-sheet) both,
+    ds-fade-out var(--ds-motion-fade) forwards;
+  --_way: var(--on-katilma-fold);
+}
+
+/* Yazılar: giden önce söner, gelen onun ardından belirir. Azaltılmış harekette gecikme sıfırdır. */
+.on-katilma__view[data-move='in'] :is(.on-katilma__row-content, .ds-form) {
+  animation: ds-fade var(--ds-motion-fade) var(--ds-delay-step) backwards;
+}
+
+.on-katilma__view[data-move='out'] :is(.on-katilma__row-content, .ds-form) {
+  animation: ds-fade-out var(--ds-motion-fade) forwards;
+}
+
+@keyframes on-katilma-in {
+  from {
+    transform: translateY(var(--_way));
+  }
+}
+
+@keyframes on-katilma-out {
+  to {
+    transform: translateY(var(--_way));
+  }
+}
+
+@keyframes on-katilma-edge-in {
+  from {
+    transform: translateY(calc(var(--on-katilma-shift) - var(--on-katilma-fold)));
+  }
+}
+
+@keyframes on-katilma-edge-out {
+  from {
+    transform: translateY(var(--on-katilma-shift));
+  }
+
+  to {
+    transform: translateY(calc(-1 * var(--on-katilma-fold)));
+  }
+}

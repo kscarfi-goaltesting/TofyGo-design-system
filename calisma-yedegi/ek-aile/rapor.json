@@ -1,0 +1,275 @@
+{
+ "yerler": [
+  {
+   "bilesen": "Yerleşim (öneriden ayrıldığım yerler ve nedeni)",
+   "yer": "Tek işi olan sahneler (kapı ve son) tam renk ve kutusuzdur; form sakin zeminde beyaz kartta durur. Telefonda tek sütun, ana buton altta; geniş ekranda başlık ve adım çubuğu solda, içerik sağda. İki düzen tek öğe ağacıdır: ekran çevrilince odak, yarım yazı ve açık bölüm kalır. Öneriden üç fark var. (1) Kod, e-posta ve şifrenin altında değil, onların yerine tek başına gelir: alt alta dizilince yanlış kod uyarısı 375×667'de ekranın altında kalıyordu (675-717, ekran 667), şimdi 411-453'te. (2) Collapsible 3. adımda değil 2. adımda: hazır gelen sessiz saatleri ve saat dilimini toplar, adım kısalır. (3) Günlük süre Slider'dır; NumberInput raporların saklandığı ayı sorar, çünkü tam sayı orada gerekir. Yan tutulan küçük telefonda yalnız kapı ve son ikiye ayrılır (buton ilk ekranda kalır); form ayrılmaz, alanlar 294 px'ten 246 px'e inerdi. Olduğu gibi bıraktıklarım: Türkçe başlık “Gözden geçirin ve kurun” 390'da iki satır; 600 px boyda marka izi bir adım adının %7'sine değer (720'den itibaren temiz); 360 px ve %200 yazıda e-posta adresi satır sonunda bölünür; Kerte'nin izi olmadığından 1280'de sol yarı boştur."
+  },
+  {
+   "bilesen": "ParentGate",
+   "yer": "Kapı sahnesi. “Start” butonuna basınca sorar; kurulumun tamamı arkasındadır. Escape'te odak “Start” butonuna döner."
+  },
+  {
+   "bilesen": "NumberPad",
+   "yer": "Kapının içindeki sayı tuşları. ParentGate kendisi çizer, ekran ayrıca içe aktarmaz."
+  },
+  {
+   "bilesen": "Stepper",
+   "yer": "Üç adımın üstünde: telefonda başlığın altında, geniş ekranda sol sütunda. Adları kapıda sayılan üç işle aynıdır."
+  },
+  {
+   "bilesen": "Fieldset",
+   "yer": "1. adımda “Email and password”; 2. adımda “Your child” ve “Learning time”."
+  },
+  {
+   "bilesen": "PasswordField",
+   "yer": "1. adım. İki kuralı yazarken işaretler, hatayı alandan çıkınca söyler."
+  },
+  {
+   "bilesen": "PinInput",
+   "yer": "1. adımın ikinci görünümü. Altıncı rakamda denetler, doğruysa sonraki adımı kendisi açar. Gönderiliyor, yola çıktı, yanlış kod ve bağlantı yok sözlerinin hepsi kendi `message` satırındadır."
+  },
+  {
+   "bilesen": "RadioGroup",
+   "yer": "2. adım, “Your child's English”: düzey."
+  },
+  {
+   "bilesen": "CheckboxGroup",
+   "yer": "2. adım, “On which days?”: öğrenme günleri."
+  },
+  {
+   "bilesen": "Slider",
+   "yer": "2. adım, “Time each day”: günlük dakika."
+  },
+  {
+   "bilesen": "DatePicker",
+   "yer": "2. adım, “First day”: başlangıç günü. Geçmiş gün seçilmez."
+  },
+  {
+   "bilesen": "Collapsible",
+   "yer": "2. adım, “Show quiet hours”: hazır gelen sessiz saatleri ve saat dilimini açar. İçindekiler dolu gelir, gizli kalan bir hata olmaz."
+  },
+  {
+   "bilesen": "RangeSlider",
+   "yer": "2. adım, Collapsible'ın içinde: sessiz saatler."
+  },
+  {
+   "bilesen": "Combobox",
+   "yer": "2. adım, Collapsible'ın içinde: saat dilimi."
+  },
+  {
+   "bilesen": "Label",
+   "yer": "2. adım, çocuğun resmini seçtiren alanın adı (`PictureField`). Hazırı olmayan tek alan budur; geliştirici kendi alanını `Label`, `HintText`, `FieldMessage` ve `useFormError` ile böyle kurar."
+  },
+  {
+   "bilesen": "HintText",
+   "yer": "Resim alanının ipucu; sessiz saatlerin ipucu (RangeSlider'ın `description` prop'u yok); 1. adımda altı haneli kodun geleceğini söyleyen cümle."
+  },
+  {
+   "bilesen": "FieldMessage",
+   "yer": "Resim alanının hatası ve doğrulanmış adrese geri dönülünce “This address is confirmed.”"
+  },
+  {
+   "bilesen": "NumberInput",
+   "yer": "3. adım, “Privacy”: raporların kaç ay saklandığı."
+  },
+  {
+   "bilesen": "LanguageSwitch",
+   "yer": "3. adım, “Look”. Seçilince bütün ekran yerinde Türkçeye ya da İngilizceye döner."
+  },
+  {
+   "bilesen": "ThemeSwitch",
+   "yer": "3. adım, “Look”. Seçilince bütün ekran yerinde değişir."
+  },
+  {
+   "bilesen": "Accordion",
+   "yer": "3. adım, “Privacy”: ebeveynin üç sorusu."
+  },
+  {
+   "bilesen": "Link",
+   "yer": "3. adım, “Privacy notice”; web sitesinde üst menünün bağlantıları."
+  },
+  {
+   "bilesen": "Footer",
+   "yer": "Web sitesinde üç adımın altında (`WebPage` hikâyesi). Kapıda ve sonda yok: o iki sahneye çocuk da bakar."
+  },
+  {
+   "bilesen": "SkipLink",
+   "yer": "Web sitesinde ilk Tab durağı (`WebPage` hikâyesi): menüyü atlar, kuruluma iner."
+  },
+  {
+   "bilesen": "KeyboardAwareForm",
+   "yer": "Native'de adımların kabı (`WithKeyboard` hikâyesi, ekranın `body` prop'u). Web'de karşılığı olmadığından ekran dosyası onu içe aktarmaz."
+  },
+  {
+   "bilesen": "VisuallyHidden",
+   "yer": "Geçişin dışında duran canlı bölge: adım değişince ekran okuyucuya “Step 2 of 3” der."
+  }
+ ],
+ "konmayan": [],
+ "ways": "// `missed` sabitinin altına:\n/** Aile hesabının son adımı kurulu bir taslakla açılır, geri ok ikinci adıma döner. */\nconst week = ['.ds-page-header button'];\nconst quiet = [...week, 'Show quiet hours'];\n\n// `ways` tablosuna, abece sırasıyla:\n  Calendar: { press: [...week, '.ds-date-picker__box button'], when: 'Tarih alanının takvimi açılınca gelir.' },\n  CheckboxGroup: { at: '.ds-field:has(.ds-choice [type=checkbox])', press: week, when: 'Hesap kurulurken, öğrenme günlerinde durur.' },\n  ChildRow: { at: '.ds-form .ds-list-item', when: 'Kurulumun son adımında, seçilenlerin başında durur.' },\n  Collapsible: { press: week, when: 'Hesap kurulurken, hazır gelen ayarları açar.' },\n  Combobox: { at: '.ds-field:has(.ds-combobox__open)', press: quiet, when: '“Show quiet hours” açılınca görünür.' },\n  DatePicker: { at: '.ds-field:has(.ds-date-picker__box)', press: week, when: 'Hesap kurulurken, ilk günü sorar.' },\n  FieldMessage: { press: [...week, '.ds-safe-area-screen:has(.ds-collapsible) .ds-page-header button'], when: 'Doğrulanmış adrese geri dönülünce yazar.' },\n  Footer: { brief: true, when: 'Web sitesinde sayfanın sonunda durur.' },\n  KeyboardAwareForm: { brief: true, when: 'Telefonda kurulum adımlarını sarar.' },\n  Label: { press: week, when: 'Hesap kurulurken, çocuğun resmini seçtiren alanın adıdır.' },\n  LanguageSwitch: { at: '.ds-segmented-control:has([lang])', when: 'Kurulumun son adımında durur.' },\n  NumberInput: { at: '.ds-field:has(> .ds-number-input)', when: 'Kurulumun son adımında durur.' },\n  NumberPad: { press: ['Start'], when: 'Ebeveyn kapısının içinde durur.' },\n  ParentGate: { press: ['Start'], when: '“Start” butonuna basınca sorar.' },\n  PasswordField: { at: 'div:has(> .ds-password-field__rules)', when: 'Kurulumun ilk adımında durur.' },\n  PinInput: { press: ['Send me a code', 'Send me a code'], when: 'Kod gönderilince gelir.' },\n  RadioGroup: { at: '.ds-field:has(.ds-choice [type=radio])', press: week, when: 'Hesap kurulurken, çocuğun düzeyini sorar.' },\n  RangeSlider: { at: '.ds-slider:has([type=range] ~ [type=range])', press: quiet, when: '“Show quiet hours” açılınca görünür.' },\n  SkipLink: { brief: true, when: 'Web sitesinde ilk Tab ile görünür.' },\n  Slider: { at: '.ds-slider:not(:has([type=range] ~ [type=range]))', press: week, when: 'Hesap kurulurken, günlük süreyi sorar.' },\n  ThemeSwitch: { at: '.ds-segmented-control:has(.ds-icon)', when: 'Kurulumun son adımında durur.' },\n  VisuallyHidden: { brief: true, when: 'Görünmez: adım değişince ekran okuyucu “Step 2 of 3” duyar.' },\n  // Bu iki parça yeni ekranda da geçiyor, en iyi göründükleri yerde kalsınlar. Logo satırı bugünkü Logo satırının yerine geçer.\n  Grid: { screen: 'FamilyReport' },\n  Logo: { screen: 'Passport', wide: true, when: 'Geniş ekranın menüsünde durur.' },",
+ "flows": "    'aile-hesabi': [\n      ['ana buton ilk ekrandadır, kapı bir yetişkin ister', async (p) => { if (!(await uncovered(p, /^Start$/))) throw new Error('\"Start\" ilk ekranda görünmüyor'); await press(p, 'Start'); await see(p, 'The family account is for a grown-up.'); }],\n      ['doğru cevap kurulumu açar', async (p) => {\n        const [, a, b] = /(\\d+)\\s×\\s(\\d+)/.exec(await p.getByText(/^What is/).first().innerText())!;\n        for (const digit of String(Number(a) * Number(b))) await answer(p, digit);\n        await answer(p, 'Check');\n        await see(p, 'Email and password');\n      }],\n      ['hata yazılan alandan çıkınca gelir, boş alana söylenmez', async (p) => {\n        const email = p.getByRole('textbox', { name: /^Email/ });\n        await email.fill('deniz@');\n        await email.blur();\n        await see(p, 'Write the full address, with @ and a dot.');\n        if (await p.getByText('Follow both rules below.').count()) throw new Error('boş bırakılan şifreye hata söylendi');\n      }],\n      ['kod gider', async (p) => {\n        await p.getByRole('textbox', { name: /^Email/ }).fill('deniz@example.com');\n        await p.getByLabel('Password', { exact: true }).fill('example-2026');\n        await press(p, 'Send me a code');\n        await see(p, /We sent it to deniz@example.com/);\n      }],\n      ['yanlış kod yerinde söylenir, uyarı kaydırmadan görünür', async (p) => {\n        await p.getByRole('textbox', { name: /^Code from the email/ }).fill('000000');\n        await see(p, /This is not the code we sent/);\n        const box = (await p.getByText(/This is not the code we sent/).last().boundingBox())!;\n        if (box.y < 0 || box.y + box.height > p.viewportSize()!.height) throw new Error('uyarı ekranın dışında kaldı');\n      }],\n      ['kod beklenirken geri dönülür: adres yerinde, odak onda', async (p) => {\n        const email = p.getByRole('textbox', { name: /^Email/ });\n        await press(p, 'Back');\n        await email.waitFor();\n        if ((await email.inputValue()) !== 'deniz@example.com' || !(await email.evaluate((field) => field === document.activeElement))) throw new Error('adres düzeltilmeye hazır değil');\n        await press(p, 'Send me a code');\n        await see(p, /We sent it to deniz@example.com/);\n      }],\n      ['doğru kod sonraki adımı kendisi açar', async (p) => { await p.getByRole('textbox', { name: /^Code from the email/ }).fill('123456'); await see(p, 'Learning time'); }],\n      ['geri dönünce yazılanlar durur, kod yeniden istenmez', async (p) => {\n        await press(p, 'Back');\n        await see(p, 'This address is confirmed.');\n        if ((await p.getByRole('textbox', { name: /^Email/ }).inputValue()) !== 'deniz@example.com') throw new Error('e-posta silindi');\n        await press(p, 'Continue');\n        await see(p, 'Learning time');\n      }],\n      ['eksikler sayılır', async (p) => { await p.waitForTimeout(500); await press(p, 'Continue'); await see(p, '2 things to fix'); }],\n      ['yazarken ekran çevrilir: odak ve yazı yerinde kalır, düzelen alan sayılmaz', async (p) => {\n        const { width, height } = p.viewportSize()!;\n        const nickname = p.getByRole('textbox', { name: /^Nickname/ });\n        await nickname.fill('Ad');\n        for (const turned of [{ width: height, height: width }, { width, height }]) { await p.setViewportSize(turned); await p.waitForTimeout(300); }\n        await p.keyboard.type('a');\n        if ((await nickname.inputValue()) !== 'Ada') throw new Error('ekran çevrilince form yeniden kuruldu');\n        await see(p, '1 thing to fix');\n      }],\n      ['resim de seçilince eksik kalmaz', async (p) => { await press(p, 'Picture: Cat'); await p.getByText('1 thing to fix').waitFor({ state: 'hidden' }); await press(p, 'Continue'); await see(p, 'Your choices'); }],\n      ['dil yerinde değişir', async (p) => { await p.waitForTimeout(500); for (const [language, title] of [['Türkçe', 'Seçtikleriniz'], ['English', 'Your choices']] as const) { await p.getByRole('radio', { name: language }).click({ force: true }); await see(p, title); } }],\n      ['hesap kurulur, sıra çocuktadır', async (p) => { await press(p, 'Create the account'); await see(p, 'Ada is next.'); await p.waitForTimeout(600); if (!(await uncovered(p, /^Open the map$/))) throw new Error('\"Open the map\" ilk ekranda görünmüyor'); }],\n    ],",
+ "goruntuler": [
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-web-390.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-native-390.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-web-390-koyu.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-native-390-koyu.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-web-1280.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-native-1280.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-web-844.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-native-844.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-web-375.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-native-375.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-web-768.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-native-768.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-web-390-200.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-native-390-200.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-web-390-tr.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-native-390-tr.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-hikayeler.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/15-kerte-web-390.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/15-kerte-native-390.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/15-kerte-web-1280.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/15-kerte-native-1280.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/15-kerte-web-page-390.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/15-pirpir-web-390.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/15-pirpir-native-390.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/15-pirpir-web-1280.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/15-pirpir-native-1280.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/15-pirpir-web-page-390.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/22-yuru-web-390.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/22-yuru-native-390.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/22-yuru-web-1280.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/22-yuru-web-667.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/25-kod-390.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/25-kod-390-koyu.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/25-kod-390-200.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/25-kod-375.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/25-kod-667.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/25-kod-1280.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/8-atla-390.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/8-atla-1280.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/11-belge-1280.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/11-belge-390.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/11-belge-390-cerceve-0.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/11-belge-390-cerceve-1.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/21-form-667-iki.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/21-form-667-tek.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/26-web-844-parentgate.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/26-native-844-parentgate.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/26-web-844-datepicker.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/26-native-844-datepicker.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/23-native-667-cevap.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/23-web-667-takvim.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/23-native-667-takvim.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/14-cizgi-web-1280.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/10-stepper-860.png",
+  "/tmp/claude-0/s/845220281294/scratchpad/ek-aile/yol/Footer.png"
+ ],
+ "kosulan": [
+  "Yazdığım dosyalar (yalnız /tmp/claude-0/s/845220281294/scratchpad/ek-agac/aile/apps/docs/src/screens/FamilyAccount/ içinde): FamilyAccount.tsx (528 satır), FamilyAccount.doc.ts, FamilyAccount.stories.tsx (Default, LastStep, Offline), FamilyAccount.web.stories.tsx (WebPage), FamilyAccount.native.stories.tsx (WithKeyboard). Aşağıdakiler, aksi yazmıyorsa, bu dosyaların son hâliyle koştu.",
+  "`npx eslint apps/docs/src/screens/FamilyAccount`: çıkış 0.",
+  "`npx tsc -p apps/docs --noEmit`: çıkış 0. `npx tsc -p apps/docs-native --noEmit`: çıkış 0, ama bu ayar ekranları kapsamıyor (istek 5). Ekranları da katan karalama ayarıyla (tsconfig.native-hepsi.json): çıkış 0.",
+  "`node scripts/audit.ts --every-mode`: web'de “4 hikâye denetlendi, 0 hikâyede 0 sorun”, native'de aynısı; ikisi de çıkış 0.",
+  "Kabul akışı (acceptance.ts'nin karalama kopyası): ilk koşu daha sayfa açılırken zaman aşımına düştü (makine yükü 41). İkinci koşu geçti: iki platform, dik ve yatay telefon, tablet, bilgisayar, açık ve koyu; 156 adım; taşma yok, odak örtülmüyor, en fazla bir Tofy; çıkış 0.",
+  "Ekranın iç hâllerinde axe, dokunma alanı, aralık, küçük yazı, taşma ve kesilme denetimi (hal-axe.ts): 12 hâl × 2 platform × 2 tema = 48. 42'si temiz. Kalan 6 bildirim tek şey: 360 px ve %200 yazıda deniz@example.com adresi satır sonunda bölünüyor; 390'da bölünmüyor.",
+  "Kod adımı (kod.mjs): web'deki 20 denetimin hepsi geçti, konsol hatası yok. Native'de biri geçmedi: çıkan ekran geçiş sırasında alanları yeniden gösteriyor. Nedeni bileşende (kusur 13); betikte bilinen kusur olarak işaretlendi.",
+  "Yanlış kod uyarısının yeri: 375×667'de 411-453, 667×375'te 263-284, 844×390'da 193-235; hepsi bütünüyle görünür, native 1 px içinde aynı.",
+  "Ana buton ilk ekranda mı (yatay.mjs): “Start” ve “Open the map” iki platformda 640×360, 667×375, 800×360, 844×390, 932×430, 1024×768, 1280×800 ve 1920×1080'de ilk ekranda; yana taşma yok.",
+  "Ekranı çevirme (cevir.mjs, yeniden.mjs): web ve native'de odak, yarım yazı, yarım kod, açık liste ve açık bölüm kalıyor. Yalnız boy değişince 341 öğeden 0'ı, 1280'den 800'e gidip dönünce 26'sı yeniden kuruluyor (başlık ve iz).",
+  "Klavye (klavye.mjs): 1280×800 ve 390×844'te kapıdan sona kadar yalnız klavyeyle gidildi, odak sırası doğru. SkipLink ilk Tab'da görünür ve main'e iner; sitede header, nav, main ve footer var.",
+  "Azaltılmış hareket (hareketsiz.mjs): iki platformda her sahnede tek h1, odak onda, süren animasyon 0.",
+  "Baştan sona dört kesintisiz kullanım, 29'ar an (yuru.mjs): web 390 dokunma, native 390 dokunma, web 1280 fare, web 667×375 dokunma. Hepsi sona ulaştı, föylerine tek tek bakıldı.",
+  "Bakılan föyler: 390 açık ve koyu, 375×667, 768, 844×390, 1280, 390'da %200 yazı, Türkçe; hepsi web ve native. Kerte ve Pırpır son kodla 390 ve 1280'de, açık ve koyu, web ve native: iyi.",
+  "Belge sayfası 1280 ve 390'da açıldı; betik iki canlı çerçevenin de dolduğunu gördü. 11-belge-390.png tam sayfa görüntüsünde çerçeveler boş çıktı; 390'daki dolu hâlleri daha önceki derlemeden: 11-belge-390-cerceve-0.png ve -1.png.",
+  "Sınır değerler (sinir.mjs, ist.mjs): geçmiş tarih “Choose December 28, 2026 or later.” der ve adımda kalır; web'de boş tarih ilk güne döner; 40 ay 24'e iner, boş ay 12 olur; “ist” iki platformda “İstanbul (GMT+3)” satırını bulur; “zzz” sonuç yok der; denetim sürerken geri dönülünce adım kendiliğinden ilerlemez.",
+  "Önerdiğim `ways` satırları tarayıcıda arandı: bugünkü links.ts ile 45, istek 1 ile 47 bileşen, ikisi de çıkış 0. Grid, Logo ve istek 3'ün `story` satırları bugün yeniden bakıldı, hepsi ilk denemede bulundu.",
+  "Önizleme kapandı (kapandı 0), benden kalan süreç yok. Beş dosyanın md5'i son denetimdekiyle aynı."
+ ],
+ "denenmeyen": [
+  "Gerçek iOS ya da Android cihazı, simülatör ve gerçek ekran klavyesi. KeyboardAwareForm yalnız react-native-web önizlemesinde görüldü, klavye açılınca ne yaptığı görülmedi.",
+  "Gerçek ekran okuyucu (VoiceOver, TalkBack, NVDA). Canlı bölgenin yazısı ve odak yeri koddan ve tarayıcıdan okundu.",
+  "Safari ve Firefox. Her şey Chromium'da koştu.",
+  "`pnpm verify`, birim testleri ve görsel test takımı.",
+  "Native'de ilk gün boş bırakılınca özetin ne yazdığı. Betik native Combobox'ta durdu; web'de ilk güne dönüyor.",
+  "Kabul akışındaki “ekran çevrilir” adımı, formu yeniden kuran eski sürüme karşı koşulmadı. Adımın o hatayı gerçekten yakaladığı kanıtlı değil."
+ ],
+ "kusurlar": [
+  {
+   "bilesen": "Surface, Footer (web)",
+   "sorun": "Dolu yüzeyin içerik kuralı içindeki başka yüzeylere de uyuyor: `SafeAreaScreen`in altına konan Footer sayfa genişliğine yayılmıyor, içeriği kadar kalıyor.",
+   "adimlar": "`<Footer>` öğesini `SafeAreaScreen footer={...}` ile verin. 1280'de 466 px, 390'da 267 px genişlikte çizilir. Yer: packages/react/src/Surface/Surface.css, `.ds-surface:where([data-fill]) .ds-surface__content { display: flex }`. Çare fikri: aradaki boşluk yerine `>`."
+  },
+  {
+   "bilesen": "Card, tam renkli zeminde koyu mod",
+   "sorun": "`calm`, `record`, `notice`, `success` ve `play` tonlu tam ekran zeminde Card koyu modda görünmüyor (ikisi de ink.800) ve marka izini dikdörtgen biçimde kesiyor.",
+   "adimlar": "Bu tonlardan birinde tam ekran bir SafeAreaScreen içine Card koyun, koyu moda geçin. Kartın kenarı seçilmez, iz kartın yerinde biter. Ekranım bu yüzden tam renkli sahnelerde kart kullanmıyor."
+  },
+  {
+   "bilesen": "Form",
+   "sorun": "Kaydederken okunan “Saving…” sözü değiştirilemiyor. Hesap kurarken ya da kod gönderirken de “Saving…” deniyor.",
+   "adimlar": "`onSubmit`i bekleyen bir Form'u gönderin, canlı bölgeyi okuyun: söz packages/core/src/messages/en.ts içindeki `saving`tir ve Form'un `savingMessage` gibi bir prop'u yok."
+  },
+  {
+   "bilesen": "Collapsible (native)",
+   "sorun": "%200 yazıda ok, web'deki gibi sağ kenarda durmuyor.",
+   "adimlar": "390 genişlikte `text:200` ile 2. adımı açın, “Show quiet hours” satırına bakın. Karşılaştırma: /tmp/claude-0/s/845220281294/scratchpad/ek-aile/13-native-390-200.png ve 13-web-390-200.png."
+  },
+  {
+   "bilesen": "PinInput (web), KeyboardAwareForm (native)",
+   "sorun": "Uzun formda odaklanan kod alanı ekranın alt kenarına yapışıyor; altındaki uyarı görünmüyor. TextField'da olan `scroll-margin-block` PinInput'ta yok.",
+   "adimlar": "PinInput'un kendi hikâyesini 375×667'de, kutunun yarısı ekranın altında kalacak kadar aşağı itin ve kutuya basın: kutu 622-678'de durur, ekran 667. `focus()` ile 611-667, altında 0 px kalır. Aynı yerde TextField 612-660'ta durur, halkasına 7 px kalır. E-posta, şifre ve kod alt alta duran eski düzenimde yanlış kod cümlesi 375×667'de 675-717'de (web ve native), 844×390'da 395-437'de kalıyordu. Çare fikri: PinInput'a da kaydırma payı; native KeyboardAwareForm `bottomOffset` hesabına mesaj satırı (bu ikincisi koddan okundu)."
+  },
+  {
+   "bilesen": "Stepper",
+   "sorun": "İki platform aynı genişlikte başka davranıyor: web en yakın dış kaba bakıyor, native kendi genişliğine. Ara genişlikte web'de adlar iki satıra bölünüyor.",
+   "adimlar": "1280'de ekranı açın, Stepper 592 px: web'de üç ad birden, native'de yalnız o anki adımın adı yazar. 844-860'ta web'de adlar iki satır olur (/tmp/claude-0/s/845220281294/scratchpad/ek-aile/10-stepper-860.png). Yer: packages/react/src/Stepper/Stepper.css, `@container (min-width: breakpoint.md)`."
+  },
+  {
+   "bilesen": "DatePicker",
+   "sorun": "En çok 280 px olduğundan telefonda aynı karttaki öbür alanlarla sağ kenarı tutmuyor.",
+   "adimlar": "390 genişlikte `Card size=\"lg\"` içine TextField ve DatePicker koyun: alanlar 294 px, tarih 280 px. 13-web-390.png, 2. adım, “First day”."
+  },
+  {
+   "bilesen": "Form ve kapalı Collapsible",
+   "sorun": "Kapalı bölümdeki hatalı alan formu sessizce durduruyor (web); native'de tersine alan hiç sayılmadan form geçiyor.",
+   "adimlar": "Form içinde bir Collapsible, onun içinde `name` ve `min` verilmiş DatePicker kurun. 01/02/2020 yazıp çıkın, bölümü kapatın, formu gönderin. Web: hiçbir şey olmaz, söz yok. Native: bölüm sökülür, form tarihsiz gönderilir. Ekranım bu yüzden Collapsible'a yalnız yanlış yazılamayan, dolu gelen alanları koyuyor."
+  },
+  {
+   "bilesen": "Stepper (web)",
+   "sorun": "Henüz gelinmeyen çizginin başında yaklaşık 0,6 px'lik dolu renk görünüyor.",
+   "adimlar": "1280'de 1. adıma bakın: çizgi 149,33 px, kesirli genişlikte `.ds-stepper__fill { transform: translateX(-100%) }` tam çekilmiyor. Görüntü: /tmp/claude-0/s/845220281294/scratchpad/ek-aile/14-cizgi-web-1280.png. Çare fikri: `translateX(calc(-100% - 1px))`."
+  },
+  {
+   "bilesen": "ParentGate, alçak ekran",
+   "sorun": "Yan tutulan telefonda yanlış cevaptan sonra pencere tuşlarda kaydırılmış kalıyor; yeni soru ve “Not yet…” sözü ekranın dışında, yani ebeveyn yalnız boşalan alanı görüyor.",
+   "adimlar": "Bileşenin kendi hikâyesinde ya da ekranımda, web ve native'de: kapıyı açın, 7 yazın, Check'e basın. Yeni soru 844×390'da -77 ile -43, 667×375'te -92 ile -58 arasında; görünen kısmı %0. 375×667'de sorun yok. Görüntüler: 26-web-844-parentgate.png, 23-native-667-cevap.png."
+  },
+  {
+   "bilesen": "DatePicker takvimi, alçak ekran",
+   "sorun": "Açılan takvim ekrana sığmıyor, kesiliyor; seçili ve odaklı gün görünmüyor.",
+   "adimlar": "Bileşenin kendi hikâyesinde 12/28/2026 ile 844×390 ya da 667×375'te takvimi açın: seçili gün 406-454'te, görünen kısmı %0, web ve native. 375×667'de sorun yok. Görüntüler: 26-web-844-datepicker.png, 23-web-667-takvim.png, 23-native-667-takvim.png."
+  },
+  {
+   "bilesen": "PinInput (native)",
+   "sorun": "`onSubmitEditing` yok (TextField'da var). react-native-web önizlemesinde tek yazı alanı PinInput olan Form'da Enter sayfayı yeniden yüklüyor.",
+   "adimlar": "Native önizlemede Form içine yalnız PinInput koyun, kutudayken Enter'a basın: sayfa “No Preview” olur. Gerçek cihazda denenmedi. Ekranımda kod alanı bu yüzden Form'un dışında."
+  },
+  {
+   "bilesen": "ScreenTransition (native)",
+   "sorun": "Çıkan ekran geçişte sökülüp yeniden kuruluyor: içindeki durum sıfırlanıyor, etkileri yeniden koşuyor.",
+   "adimlar": "Native'de Offline hikâyesini açın, “Send me a code” butonuna iki kez basın, 123456 yazın. Yaklaşık 300 ms boyunca çıkan ekran kod yerine e-posta ve şifre alanlarını gösterir. Web'de olmaz. Yer: packages/react-native/src/ScreenTransition/ScreenTransition.tsx: gelen ekran `<Animated.View><View ref>{now.children}</View></Animated.View>`, çıkan ekran `<Animated.View>{leaving.children}</Animated.View>`; anahtar aynı, iç ağaç başka. Çare fikri: ikisinde de aynı iç View."
+  }
+ ],
+ "istekler": [
+  "1. apps/docs/src/doc/links.ts, ekran döngüsü (l.268-271; `stories`, `taken` ve `used` satırlarının yerine). Neden: bugün yalnız Ad.tsx okunuyor. KeyboardAwareForm, SkipLink, Logo ve Surface yalnız .web.stories ya da .native.stories dosyasında geçtiğinden sayfaları bu ekranı göstermiyor. Karalamada denendi; yan etkisi: Surface sayfası örnek olarak bu ekranın kapısını gösterir.\n    // Tek platformda çizilen parça o platformun hikâyesindedir: `Ad.web.stories.tsx`, `Ad.native.stories.tsx`. Çerçeve web'dedir, yalnız web'in hikâyeleri gösterilir.\n    const [screen, shared, onWeb, onNative] = ['', '.stories', '.web.stories', '.native.stories'].map((part) => `${screens}/${name}/${name}${part}.tsx`).map((file) => (existsSync(file) ? readFileSync(file, 'utf8') : ''));\n    const stories = `${shared}\\n${onWeb}`;\n    // Ekranın içe aktardığı her ad sayılır: haberi `<Toast>` değil `useToast` gösterir.\n    const taken = [screen, onWeb, onNative].flatMap((text) => /^import \\{([^}]+)\\} from '@ds\\/ui';/m.exec(text!)?.[1]!.split(',') ?? []);\n    const used = new Set(taken.map((one) => web.giver(one.trim()) ?? native.giver(one.trim()) ?? '').filter((id) => names.has(id)));",
+  "2. apps/docs/src/doc/screen-ways.ts: `ways` alanındaki satırlar. `Logo` satırı bugünkünün yerine geçer, `Grid` yenidir; ikisi yazılmazsa parça önce bu ekranda aranır ve ancak dördüncü denemede bulunur.",
+  "3. İsteğe bağlı, istek 1'e bağlı: Footer ve SkipLink sayfaları bugün kapı sahnesini gösterir, iki parça da orada yok. `Way` tipine `/** Yalnızca bu hikâyede aranır, ekranın öbür hikâyeleri denenmez. */ story?: string;` ve apps/docs/src/doc/lineage.tsx'te `.flatMap(({ name, stories = [] }) => stories.map((story) => ({ name, story })))` satırından sonra `.filter(({ story }) => !way?.story || story.endsWith(`--${way.story}`))` eklenirse şu satırlar çalışır: `Footer: { story: 'web-page', when: 'Web sitesinde sayfanın sonunda durur.' }`, `SkipLink: { story: 'web-page', brief: true, when: 'Web sitesinde ilk Tab ile görünür.' }`; PasswordField, PinInput, Fieldset ve HintText'e de `story: 'offline'`. Karalamada denendi, hepsi ilk denemede bulundu (/tmp/claude-0/s/845220281294/scratchpad/ek-aile/yol/Footer.png).",
+  "4. scripts/acceptance.ts, `flows` tablosu: `flows` alanındaki akış, `'ogretmen-paneli'` satırından önce. Kullandığı `uncovered`, `press`, `see` ve `answer` dosyada zaten var.",
+  "5. apps/docs-native/tsconfig.json, `include`: `\"../docs/src/screens/**/*.tsx\"` eklensin. Neden: native tip denetimi bugün hiçbir örnek ekranı kapsamıyor. Benim ağacımdaki bütün ekranlar bu ayarla geçti.",
+  "6. apps/docs/.storybook/order.ts, `Ekranlar` listesi: `'Ayarlar'`dan sonra `'Aile hesabı'`. Neden: yazılmazsa menüde sona düşer.",
+  "7. apps/kitap/src/sayfalar.ts, `screenLook`: `'aile-hesabi': { tone: 'calm', icon: 'pen-to-square', rules: ['Kurulum ebeveyn kapısının arkasındadır.', 'Çocuğun gerçek adı ve fotoğrafı istenmez.', 'Hata yalnızca yazılan alandan çıkınca söylenir.'] },`. Neden: kitap her ekranın tonunu, ikonunu ve üç kuralını oradan okur. İkon adı kitabın bildiği adlardan olmalı, kitapta denemedim.",
+  "8. Ekranları sayan ya da listeleyen üretilmiş dosyalar yeniden üretilsin: `scripts/ai.ts` çıktıları (packages/mcp-server/generated/data.json dahil), `scripts/readme.ts`, kitabın ekran görüntüleri.",
+  "9. docs/bilesen-yazimi.md (ve AGENTS.md'nin düzen kuralı): “İki düzen aynı öğe ağacıyla kurulur. Ayrı ağaç yazılırsa ekran çevrilince form yeniden kurulur: odak, açık bölüm ve yarım yazı gider.” Neden: ilk sürümüm 1280'den 800'e gidip dönünce 341 öğeden 322'sini yeniden kuruyordu; aynı ağaçla 26'ya indi.",
+  "Not: /tmp/claude-0/s/845220281294/scratchpad/onizleme-SZmpch (11 MB, 03:58) kapanmamış bir önizlemeden kalmış. İçinde `ekranlar-sinif` var, benim ağacımdan değil; dokunmadım."
+ ]
+}

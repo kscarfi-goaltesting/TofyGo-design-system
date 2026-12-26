@@ -1,0 +1,17 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+await page.goto('http://127.0.0.1:6006/iframe.html?viewMode=docs&id=baslangic--belge', { waitUntil: 'load' });
+const box = page.locator('.doc-steplist .doc-recipe__stage');
+await box.scrollIntoViewIfNeeded(); await page.waitForTimeout(1200);
+const say = async (what) => console.log(what.padEnd(22), JSON.stringify(await box.evaluate((el) => [...el.querySelectorAll('.tg-text, .tg-feedback-bar__title, .tg-feedback-bar__text, .tg-feedback-bar__message, .tg-button')].map((n) => n.textContent.trim()).filter(Boolean).slice(0, 9))));
+const tap = async (name) => { await box.getByText(name, { exact: true }).first().click(); await page.waitForTimeout(700); };
+await say('açılış');
+await tap('A cat'); await say('yanlış 1');
+await box.getByRole('button', { name: /Listen|Again|Next|OK|Go/ }).last().click(); await page.waitForTimeout(500);
+await tap('A bird'); await say('yanlış 2 (ipucu)');
+await box.getByRole('button').last().click(); await page.waitForTimeout(500);
+await tap('A dog'); await say('doğru');
+await box.getByRole('button', { name: 'Next' }).click(); await page.waitForTimeout(900); await say('Next sonrası');
+await tap('A bird'); await say('ikinci soru doğru');
+await browser.close();

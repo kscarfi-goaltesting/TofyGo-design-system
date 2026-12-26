@@ -1,0 +1,98 @@
+/* Kitabın sayfasına eklenir: kitabın kendi sınıfları ve token'ları oradadır. */
+.on-marka__secim > div {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: calc(var(--ds-space-xs) / 2);
+  padding: calc(var(--ds-space-xs) / 2);
+  border-radius: var(--ds-radius-control-lg);
+  background-color: var(--ds-fill-neutral-default);
+}
+
+/* Kitabın sekmeleriyle aynı görünüş: yükselen zemin ve seçili kenar. */
+.on-marka__secim button {
+  min-block-size: var(--ds-size-control-md);
+  padding: 0 var(--ds-space-sm);
+  border: var(--ds-line-width-control) solid transparent;
+  border-radius: var(--ds-radius-control-md);
+  background: none;
+  color: var(--ds-text-on-neutral);
+  font: var(--ds-type-control-sm);
+  cursor: pointer;
+}
+
+.on-marka__secim button[aria-pressed='true'] {
+  border-color: var(--ds-segmented-control-ground-border);
+  background-color: var(--ds-segmented-control-ground);
+  color: var(--ds-text-default);
+}
+
+.on-marka__soz {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-xs) var(--ds-space-sm);
+  align-items: center;
+  min-block-size: 2rem; /* token-dışı: rozetin yeri baştan ayrılır, ekranlar kaymaz */
+}
+
+.on-marka__soz p {
+  margin: 0;
+  font: var(--ds-type-field-sm);
+  line-height: 1.5;
+}
+
+.on-marka__rozet {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem; /* token-dışı: Badge'in boyu */
+  padding: 0 var(--ds-space-xs);
+  border-radius: var(--ds-space-xs);
+  background-color: var(--ds-fill-info-subtle);
+  color: var(--ds-text-default);
+  font: var(--ds-type-helper);
+}
+
+/* Ekranların yeri ve boyu değişmez: yeni kapak eskisinin tam üstünde belirir. */
+.on-marka .dar {
+  position: relative;
+}
+
+.on-marka__kat {
+  position: absolute;
+  inset: 0;
+  animation: on-marka-gel var(--ds-motion-appear) backwards;
+  animation-delay: calc(var(--sira) * 80ms); /* token-dışı: geçiş soldan sağa okunur, üçü 440 ms'de biter */
+}
+
+@keyframes on-marka-gel {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Azaltılmış harekette üç ekran birlikte 150 ms'de belirir. */
+[data-sakin='true'] .on-marka__kat {
+  animation: on-marka-gel var(--ds-motion-fade) backwards;
+}
+
+@container govde (min-width: token(breakpoint.md)) {
+  .on-marka {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--ds-space-md);
+    align-items: center;
+  }
+
+  .on-marka > .sutunlar {
+    grid-column: 1 / -1;
+  }
+
+  .on-marka__secim {
+    justify-self: end;
+    margin-block-start: 0 !important;
+  }
+
+  .on-marka__soz {
+    justify-content: flex-end;
+  }
+}

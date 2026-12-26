@@ -1,0 +1,217 @@
+/* Karttaki çalışan parça. Çerçevenin zemini kartın sahnesiyle aynıdır, dikişi görünmez. */
+.on-atolye__parca {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  overflow: clip;
+  background-color: var(--ds-surface-canvas);
+  color: var(--ds-text-default);
+}
+
+.on-atolye__ses {
+  display: flex;
+  gap: var(--ds-space-lg);
+  align-items: center;
+}
+
+.on-atolye__marka {
+  display: grid;
+  gap: var(--ds-space-md);
+  justify-items: center;
+}
+
+.on-atolye__marka p,
+.on-atolye__token p {
+  margin: 0;
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+  text-align: center;
+}
+
+.on-atolye__marka strong {
+  display: block;
+  color: var(--ds-text-default);
+  font: var(--ds-type-card-narrow);
+}
+
+/* Renk, token, bileşen: üç kutu ve aralarındaki çizgi. */
+.on-atolye__token {
+  display: grid;
+  gap: var(--ds-space-sm);
+}
+
+.on-atolye__token ol {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: var(--ds-space-md);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.on-atolye__token li {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.on-atolye__token li + li::before {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 100%;
+  inline-size: var(--ds-space-md);
+  block-size: var(--ds-line-width-selected);
+  background-color: var(--ds-border-selected);
+  content: '';
+}
+
+.on-atolye__token code {
+  font: var(--ds-type-control-xs);
+}
+
+.on-atolye__token li:first-child button {
+  display: grid;
+  gap: calc(var(--ds-space-xs) / 2);
+  justify-items: center;
+  min-inline-size: var(--ds-size-control-md);
+  min-block-size: var(--ds-size-control-md);
+  padding: var(--ds-space-xs);
+  border: 0;
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-surface-raised);
+  color: inherit;
+  cursor: pointer;
+}
+
+.on-atolye__token li:first-child span {
+  inline-size: var(--ds-size-control-md);
+  block-size: var(--ds-size-control-md);
+  border: var(--ds-line-width-divider) solid var(--ds-border-divider);
+  border-radius: var(--ds-radius-control-md);
+  transition: background-color var(--ds-motion-fade);
+}
+
+.on-atolye__token li:first-child button:active span {
+  transform: translateY(var(--ds-offset-press));
+}
+
+.on-atolye__token li:nth-child(2) > code {
+  max-inline-size: 6.5rem; /* token-dışı: token adı noktasından iki satıra bölünür */
+  padding: var(--ds-space-xs);
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-surface-raised);
+  text-align: center;
+}
+
+/* Aynı oda, iki tema. Üstteki koyu yarı çizginin sağında kalan yerden görünür. */
+.on-atolye__koyu {
+  position: fixed;
+  inset: 0;
+}
+
+.on-atolye__koyu > * {
+  position: absolute;
+  inset: 0;
+}
+
+.on-atolye__gece {
+  clip-path: inset(0 0 0 var(--at));
+}
+
+.on-atolye__oda {
+  display: grid;
+  place-content: center;
+  block-size: 100dvh;
+  background-color: var(--ds-surface-canvas);
+}
+
+.on-atolye__oda > .ds-answer-option {
+  inline-size: 10rem; /* token-dışı: şıkkın soru ekranındaki eni */
+}
+
+.on-atolye__koyu input {
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.on-atolye__cizgi {
+  inset-inline: var(--at) auto;
+  inline-size: 0;
+  border-inline-start: var(--ds-line-width-selected) solid var(--ds-border-selected);
+}
+
+.on-atolye__cizgi::after {
+  position: absolute;
+  inset-block-end: var(--ds-space-xs);
+  inline-size: var(--ds-size-icon-md);
+  block-size: var(--ds-size-icon-md);
+  border-radius: 50%;
+  background-color: var(--ds-border-selected);
+  transform: translateX(-50%);
+  content: '';
+}
+
+.on-atolye__koyu input:focus-visible ~ .on-atolye__cizgi::after {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
+}
+
+@media (width < 15rem) {
+  .on-atolye__ses {
+    gap: var(--ds-space-xs);
+  }
+
+  /* Damganın en küçük boyu 96 px'tir; bu kartta butonun yanına üçte ikisi sığar. */
+  .on-atolye__damga {
+    zoom: 0.66;
+  }
+
+  .on-atolye__marka {
+    gap: var(--ds-space-xs);
+  }
+
+  .on-atolye__token ol {
+    grid-template-columns: max-content max-content;
+    gap: var(--ds-space-sm);
+  }
+
+  .on-atolye__token li:first-child span {
+    inline-size: var(--ds-size-control-sm);
+    block-size: var(--ds-size-control-sm);
+  }
+
+  /* Karo basma alanından 4 px içeridedir, çizgi ona kadar uzar. */
+  .on-atolye__token li + li::before {
+    inline-size: calc(var(--ds-space-sm) + var(--ds-space-xs) / 2);
+  }
+
+  /* Rengin değeri karonun altına iner; karo ile bileşen yan yana sığar. */
+  .on-atolye__token li:first-child button {
+    padding: 0;
+    background: none;
+  }
+
+  .on-atolye__token li:first-child code {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+  }
+
+  .on-atolye__token li:nth-child(2),
+  .on-atolye__marka p > span {
+    display: none;
+  }
+
+  /* Söz için yer yok: görünmez, ekran okuyucu yine duyar. */
+  .on-atolye__token p {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}

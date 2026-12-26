@@ -1,0 +1,37 @@
+.on-pencere {
+  position: relative;
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  /* token-dışı: ekranın kendi boyu */
+  min-block-size: var(--ds-screen-height, 100dvh);
+}
+
+.on-pencere[data-playing] {
+  overflow: clip;
+}
+
+.on-pencere__ekran {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.on-pencere__ekran h1:focus {
+  outline: none; /* odak okuyucu içindir, başlık basılacak bir yer değildir */
+}
+
+/* Pencere büyürken komşularının üstünden geçer. */
+.on-pencere[data-playing] .ds-city-window {
+  z-index: var(--ds-layer-raised);
+}
+
+/* Eski sayfa yenisinin üstünde söner. */
+.on-pencere__eski {
+  position: absolute;
+  z-index: var(--ds-layer-sticky);
+  inset-block-start: 0;
+  inset-inline: 0;
+  overflow: clip;
+}

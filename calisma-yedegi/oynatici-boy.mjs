@@ -1,0 +1,12 @@
+import { build } from '/home/user/tofygo-design-system/node_modules/.pnpm/node_modules/esbuild/lib/main.js';
+import { gzipSync } from 'node:zlib';
+import { resolve, join } from 'node:path';
+import { readFileSync } from 'node:fs';
+const packages = '/home/user/tofygo-design-system/packages';
+const pick = (t) => (typeof t === 'string' ? t : pick(t.default ?? t.import));
+const kaynak = { name: 'y', setup(api) { api.onResolve({ filter: /^@ds\// }, ({ path }) => { const [, name, ...rest] = path.split('/'); const json = JSON.parse(readFileSync(join(packages, name, 'package.json'))); const key = rest.length ? './' + rest.join('/') : '.'; const target = process.env.SRC ? json.exports[key] : (json.publishConfig?.exports ?? json.exports)[key]; return { path: join(packages, name, pick(target)), sideEffects: false }; }); } };
+const r = await build({ stdin: { contents: process.argv[2] ?? `export { createPlayer } from '@ds/player'`, resolveDir: '/home/user/tofygo-design-system', loader: 'tsx' }, bundle: true, splitting: true, outdir: "/", absWorkingDir: "/", minify: true, write: false, metafile: true, format: 'esm', platform: 'browser', target: 'es2022', external: ['react', 'react-dom'], define: { 'process.env.NODE_ENV': '"production"' }, plugins: [kaynak] });
+const outName = Object.entries(r.metafile.outputs).find(([, o]) => o.entryPoint === "<stdin>")[0]; const out = r.metafile.outputs[outName]; const main = r.outputFiles.find((f) => f.path.replace(/^\//, "") === outName); const imports = out.imports.filter((i) => i.kind === "import-statement"); console.log("ilk yükte", imports.length, "ek parça");
+console.log('gz', gzipSync(main.contents, { level: 9 }).length, 'bayt; sınır 4096');
+for (const [f, { bytesInOutput: b }] of Object.entries(out.inputs).sort((a, b) => b[1].bytesInOutput - a[1].bytesInOutput)) console.log(b, f);
+if (process.argv[3]) console.log(new TextDecoder().decode(main.contents));

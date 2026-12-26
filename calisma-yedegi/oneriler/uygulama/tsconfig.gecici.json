@@ -1,0 +1,14 @@
+{
+  "extends": "/home/user/tofygo-design-system/tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["vite/client"],
+    "paths": {
+      "@ds/ui": ["/home/user/tofygo-design-system/packages/react/src/index.ts"],
+      "@ekranlar/*": ["/home/user/tofygo-design-system/apps/docs/src/screens/*"],
+      "@belge/*": ["/home/user/tofygo-design-system/apps/docs/src/*"],
+      "@cizim/*": ["/home/user/tofygo-design-system/brands/tofygo/pictures/*"]
+    }
+  },
+  "include": ["/tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/src"]
+}

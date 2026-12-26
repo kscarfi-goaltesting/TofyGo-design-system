@@ -1,0 +1,11 @@
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+const { chromium } = createRequire('/home/user/tofygo-design-system/package.json')('playwright');
+const [out, w, h, ...files] = process.argv.slice(2);
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+const p = await b.newPage({ viewport: { width: +w, height: +h } });
+const src = (f) => `data:${f.endsWith('.svg') ? 'image/svg+xml' : f.endsWith('.webp') ? 'image/webp' : f.endsWith('.png') ? 'image/png' : 'image/jpeg'};base64,${readFileSync(f).toString('base64')}`;
+await p.setContent(`<body style="margin:8px;background:#888;display:flex;gap:8px;flex-wrap:wrap">${files.map((f) => `<img src="${src(f)}" style="height:${+h - 16}px;max-width:100%;object-fit:contain">`).join('')}</body>`);
+await p.waitForTimeout(500);
+await p.screenshot({ path: out });
+await b.close();

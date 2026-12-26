@@ -1,0 +1,62 @@
+## checkbox--default
+   label.ds-choice transform: none > [bas 30..80ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 41..208ms] none
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6) ; opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:180ms cubic-bezier(0.45, 0, 0.2, 1) ; opacity:100ms cubic-bezier(0.3, 0, 0.2, 1) ; opacity:150ms cubic-bezier(0.3, 0, 0.2, 1)
+## radio-group--default
+   label.ds-choice transform: none > [bas 31..81ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 32..199ms] none
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6) ; opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:180ms cubic-bezier(0.45, 0, 0.2, 1)
+## switch--default
+   label.ds-choice transform: none > [bas 32..82ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 36..203ms] none
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6) ; opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:180ms cubic-bezier(0.45, 0, 0.2, 1) ; opacity:100ms cubic-bezier(0.3, 0, 0.2, 1) ; transform:240ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:150ms cubic-bezier(0.3, 0, 0.2, 1)
+## segmented-control--default
+   BAS   opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK opacity:180ms cubic-bezier(0.45, 0, 0.2, 1)
+## tabs--default
+   BAS   opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK opacity:180ms cubic-bezier(0.45, 0, 0.2, 1)
+navigation-bar--default HATA TimeoutError: locator.boundingBox: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for locator('#storybook-root a').nth(1).first()[22m
+
+## list-item--default
+   BAS   opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK opacity:180ms cubic-bezier(0.45, 0, 0.2, 1)
+## letter-tile--default
+   button.ds-letter transform: none > [bas 24..74ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 30..197ms] none
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6) ; opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:180ms cubic-bezier(0.45, 0, 0.2, 1)
+## memory-tile--default
+   button.ds-memory-tile__card transform: none > [bas 23..73ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 37..203ms] none
+   span.ds-flip__side transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -0.00104167, 0, 0, 0, 1) > [bas -ms] matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -0.00104167, 0, 0, 0, 1) > [bırak 37..303ms] matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0.00104167, 0, 0, 0, 1)
+   span.ds-memory-tile__tone opacity: 0 > [bas 23..73ms] 1 > [bırak 37..203ms] 0.5
+   span.ds-flip__side transform: matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0.00104167, 0, 0, 0, 1) > [bas -ms] matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0.00104167, 0, 0, 0, 1) > [bırak 37..303ms] matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -0.00104167, 0, 0, 0, 1)
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6) ; opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; transform:280ms cubic-bezier(0.45, 0, 0.2, 1) ; opacity:180ms cubic-bezier(0.45, 0, 0.2, 1) ; ds-wait:280ms cubic-bezier(0.45, 0, 0.2, 1)
+## flash-card--default
+   button.ds-flash-card__card transform: none > [bas 23..73ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 37..204ms] none
+   span.ds-flip__side transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -0.00104167, 0, 0, 0, 1) > [bas -ms] matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -0.00104167, 0, 0, 0, 1) > [bırak 37..387ms] matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0.00104167, 0, 0, 0, 1)
+   span.ds-flip__side transform: matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0.00104167, 0, 0, 0, 1) > [bas -ms] matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0.00104167, 0, 0, 0, 1) > [bırak 37..387ms] matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -0.00104167, 0, 0, 0, 1)
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; transform:360ms cubic-bezier(0.45, 0, 0.2, 1) ; ds-wait:360ms cubic-bezier(0.45, 0, 0.2, 1)
+## audio-button--default
+   button.ds-audio-button__press transform: none > [bas 18..68ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 40..207ms] none
+   path. transform: none > [bas -ms] none > [bırak 40..457ms] none
+   path. transform: none > [bas -ms] none > [bırak 207..457ms] none
+   path. opacity: 1 > [bas -ms] 1 > [bırak 207..307ms] 1
+   path. transform: none > [bas -ms] none > [bırak 107..457ms] none
+   path. opacity: 1 > [bas -ms] 1 > [bırak 107..207ms] 1
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6) ; opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK opacity:150ms cubic-bezier(0.3, 0, 0.2, 1) ; transform:240ms cubic-bezier(0.2, 1.4, 0.4, 1) ; transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:180ms cubic-bezier(0.45, 0, 0.2, 1) ; transform,transformOrigin:420ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:420ms cubic-bezier(0.45, 0, 0.2, 1)
+## speak-button--default
+   button.ds-speak-button__press transform: none > [bas 23..73ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 19..186ms] none
+   path. transform: none > [bas -ms] none > [bırak 19..403ms] none
+   path. transform: none > [bas -ms] none > [bırak 153..403ms] none
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6) ; opacity:60ms cubic-bezier(0.6, 0, 1, 0.6) ; ds-settle:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; ds-fade:150ms cubic-bezier(0.3, 0, 0.2, 1)
+   BIRAK transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:180ms cubic-bezier(0.45, 0, 0.2, 1) ; ds-settle:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; ds-fade:150ms cubic-bezier(0.3, 0, 0.2, 1) ; transform,transformOrigin:400ms cubic-bezier(0.2, 1.4, 0.4, 1)
+## hint-button--default
+   button.ds-button transform: none > [bas 22..72ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 72..239ms] none
+   g. transform: none > [bas -ms] none > [bırak 72..439ms] none
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6) ; opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:180ms cubic-bezier(0.45, 0, 0.2, 1) ; ds-fade:150ms cubic-bezier(0.3, 0, 0.2, 1) ; ds-speech-bubble-in:280ms cubic-bezier(0.45, 0, 0.2, 1) ; transform,transformOrigin:380ms cubic-bezier(0.2, 1.4, 0.4, 1)

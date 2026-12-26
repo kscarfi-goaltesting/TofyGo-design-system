@@ -1,0 +1,525 @@
+{
+ "puanlar": [
+  {
+   "alan": "Renk ritmi",
+   "hal": "açık tema, telefon, bütün akış",
+   "puan": 7.5,
+   "neden": "On üç ekranda beş zemin var: lila, beyaz, gece, menekşe ve krem. Lila yalnız karşılamada; akış nefes alıyor. Zayıf yer ders: Soru, Cevap ve Konuşma hep aynı #f7f5ff zeminde.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/renk-ritmi.png"
+  },
+  {
+   "alan": "Renk ritmi",
+   "hal": "koyu tema, üç boy",
+   "puan": 5.5,
+   "neden": "Sekiz telefon ekranının yüzde 92,6’sı mor; gün sonu ve ayarlar tamamen mor. Krem kâğıt kayboluyor. Işığı yanık kalan tek büyük yüzey cevap karoları.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sayfa-dark-820.png"
+  },
+  {
+   "alan": "Yazı ve başlık ölçeği",
+   "hal": "telefon ve masaüstü",
+   "puan": 6.5,
+   "neden": "Baloo 2 ile Atkinson birlikte sıcak ve okunur. Ama telefonda soru ile şık aynı: 20 px, 700. Pasaportta sayfa adı ile bölüm adı da aynı: 28 px.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/olcek.png"
+  },
+  {
+   "alan": "Yazı ve başlık ölçeği",
+   "hal": "tablet",
+   "puan": 5.5,
+   "neden": "Karşılama başlığı 744, 820 ve 834 genişlikte telefondaki gibi 36 px. 1024’te birden 64 px oluyor; aradaki basamak yok.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/kahraman-820.png"
+  },
+  {
+   "alan": "Boşluk",
+   "hal": "telefon",
+   "puan": 7,
+   "neden": "24 px kenar ve 16 px aralık çoğu ekranda tutuyor. Ama Soru’nun alt yarısı yalnız süs, şehir seçiminin altı yüzde 43 boş.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/soru-default-light-390.png"
+  },
+  {
+   "alan": "Boşluk",
+   "hal": "tablet ve masaüstü",
+   "puan": 5,
+   "neden": "820’de şehir kartlarının altı yüzde 76 boş. 1280’de kelime ile mikrofonun merkezleri arasında 736 px var. Sol kenar ekrandan ekrana 24 ile 70 px arasında değişiyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/bosluk.png"
+  },
+  {
+   "alan": "Biçim dili",
+   "hal": "üç boy, iki tema",
+   "puan": 7.5,
+   "neden": "Pati, damga ve oval şehir pencereleri bu ürüne ait, kolay tanınıyor. Ama şık ile yazı alanı aynı kutu: 2 px çerçeve, 16 px köşe. Gün sonunda dokuz pati var, anlamları ayrı.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sik-ve-alan.png",
+   "yeterli": "Şıkları bilete çevirmeyi ekranda denedim. Bir pati daha ekledi ve yazıdan 64 px aldı; bugünkü sade kutu daha okunur."
+  },
+  {
+   "alan": "İkon ve çizim",
+   "hal": "üç boy, iki tema",
+   "puan": 8.5,
+   "neden": "Sahneler, damgalar ve kelimeler az renkle, aynı elden çıkmış. Dolu ikonlar her boyda okunuyor. Zayıf yer: LearningImage örnekleri gölgeli ve gri zeminli, ayrı bir dil konuşuyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/bilesen-anlar.png"
+  },
+  {
+   "alan": "Karşılama",
+   "hal": "telefon, açık",
+   "puan": 7.5,
+   "neden": "Tofy el sallıyor, sonra pasaportu çıkarıyor; tek söz, tek düğme var. Fikir ilk üç saniyede anlaşılıyor. “Open it” dendiğinde pasaport açılmıyor, sayfa yana kayıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/an-karsilama-yukleme.png"
+  },
+  {
+   "alan": "Karşılama",
+   "hal": "tablet, açık",
+   "puan": 5,
+   "neden": "Tofy telefondaki 326×384 sahnede kalıyor, üstünde yaklaşık 610 px boş lila var. Ekran büyüdükçe kahraman küçülüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/kahraman-820.png"
+  },
+  {
+   "alan": "Karşılama",
+   "hal": "masaüstü, açık",
+   "puan": 6,
+   "neden": "Yazı solda, Tofy sağda; denge doğru. Ama Tofy’nin sahnesi 272×320, telefondakinden bile küçük.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/karsilama-default-light-1280.png"
+  },
+  {
+   "alan": "Karşılama",
+   "hal": "koyu, üç boy",
+   "puan": 7,
+   "neden": "Zemin #4a3175 oluyor, krem kenarlı Tofy geceden net ayrılıyor. Tablet ve masaüstündeki boy sorunu aynen duruyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/karsilama-default-dark-390.png"
+  },
+  {
+   "alan": "Soru",
+   "hal": "telefon, açık",
+   "puan": 6.5,
+   "neden": "80 px ses düğmesi ve 64 px şıklar rahat basılıyor. Soru şıkla aynı boyda, öne çıkmıyor. Ekranın başparmağa yakın alt yarısında yalnız süs var.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/soru-default-light-390.png"
+  },
+  {
+   "alan": "Soru",
+   "hal": "tablet, açık",
+   "puan": 6,
+   "neden": "Blok ortada duruyor, şıklar 680 px genişliğinde boş kutulara dönüyor. Bütün renk sağ altta, kesilmiş pencerelerde.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/soru-default-light-820.png"
+  },
+  {
+   "alan": "Soru",
+   "hal": "masaüstü, açık",
+   "puan": 6.5,
+   "neden": "Soru solda, şıklar sağda ve aynı hizada; göz kolay gidiyor. Şıkların altı boş kalıyor, süs soruyla bağ kurmuyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/soru-default-light-1280.png"
+  },
+  {
+   "alan": "Soru",
+   "hal": "koyu, üç boy",
+   "puan": 6.5,
+   "neden": "Zemin #241640, şıklar koyu mor; yazı çok net. Renk yine yalnız pencerelerde, ders tek renkli bir odada geçiyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/soru-default-dark-390.png"
+  },
+  {
+   "alan": "Cevap, doğru",
+   "hal": "telefon, açık",
+   "puan": 7.5,
+   "neden": "Yeşil karo, “Yes” rozeti, Tofy ve tek cümle aynı şeyi söylüyor. Anlam yalnız renge bırakılmamış.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/cevap-correct-light-390.png",
+   "yeterli": "Renk, ikon ve söz birlikte çalışıyor; filmde sıraları da doğru. Yeni bir süs bu netliği bozar."
+  },
+  {
+   "alan": "Cevap, doğru",
+   "hal": "tablet, açık",
+   "puan": 7.5,
+   "neden": "Karolar 332×234 px oluyor, çizimler büyüyor, ekran doluyor. Tabletin en iyi ders ekranı bu.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/cevap-correct-light-820.png",
+   "yeterli": "Büyüyen resim tabletin hakkını veriyor. Öteki ekranlar bunu örnek almalı."
+  },
+  {
+   "alan": "Cevap, doğru",
+   "hal": "masaüstü, açık",
+   "puan": 7,
+   "neden": "Dört karo tek sırada, geri bildirim altta, “Next” sağda. Karolar ile geri bildirim arasında yaklaşık 150 px boşluk kalıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/cevap-correct-light-1280.png",
+   "yeterli": "Göz soldan sağa tek yol izliyor; boşluk akışı bozmuyor."
+  },
+  {
+   "alan": "Cevap, doğru",
+   "hal": "koyu, üç boy",
+   "puan": 8,
+   "neden": "Doğru karo karanlıkta ışıklı kalıyor, göz doğrudan oraya gidiyor. Açık temadan daha güçlü bir an.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/cevap-correct-dark-390.png",
+   "yeterli": "Oda kararır, kart ışıklı kalır kuralı burada tam çalışıyor."
+  },
+  {
+   "alan": "Cevap, henüz değil",
+   "hal": "telefon, açık",
+   "puan": 7.5,
+   "neden": "Sarı karo, “Not yet” ve “Listen”; suçlayan söz yok. Lila daire kalkınca sarı şapka sarı karoda soluyor: 1,16:1.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/cevap-not-yet-light-390.png",
+   "yeterli": "Söz ve ton örnek olacak kadar iyi. Şapka krem kenarı ve mor şeridiyle yine tanınıyor."
+  },
+  {
+   "alan": "Cevap, henüz değil",
+   "hal": "tablet, açık",
+   "puan": 7.5,
+   "neden": "Aynı düzen büyük karolarla geliyor; dönüş oku ve cümle uzaktan okunuyor. Şapka burada da zemine karışıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/cevap-not-yet-light-820.png",
+   "yeterli": "Büyük karo ve kısa cümle yetiyor; yeni öğe gerekmiyor."
+  },
+  {
+   "alan": "Cevap, henüz değil",
+   "hal": "masaüstü, açık",
+   "puan": 7,
+   "neden": "“Not yet” hem karoda hem altta yazıyor, ikisi birbirini doğruluyor. “Listen” düğmesi sarı karodan uzakta, sağ altta kalıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/cevap-not-yet-light-1280.png",
+   "yeterli": "Aynı söz iki yerde göründüğü için uzaklık anlamı bozmuyor."
+  },
+  {
+   "alan": "Cevap, henüz değil",
+   "hal": "koyu, üç boy",
+   "puan": 8,
+   "neden": "Sarı karo karanlıkta tek sıcak alan oluyor, ceza gibi durmuyor. Rozet ve cümle net.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/cevap-not-yet-dark-390.png",
+   "yeterli": "Işıklı kart kuralı burada da çalışıyor."
+  },
+  {
+   "alan": "Konuşma",
+   "hal": "telefon, açık",
+   "puan": 6,
+   "neden": "Kart, 36 px kelime ve 120 px mikrofon çok açık. Ama “I’m listening” diyen kimse görünmüyor. Başarıda sayfa kayıyor, üst çubuk kayboluyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/konusma-default-light-390.png"
+  },
+  {
+   "alan": "Konuşma",
+   "hal": "tablet, açık",
+   "puan": 6,
+   "neden": "Ses satırı x 70’te, kart x 210’da başlıyor; iki ayrı eksen var. Mikrofon yazısının altında yaklaşık 300 px boş kalıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/konusma-default-light-820.png"
+  },
+  {
+   "alan": "Konuşma",
+   "hal": "masaüstü, açık",
+   "puan": 5,
+   "neden": "Kelime kartının merkezi x 224, mikrofonun merkezi x 960. Bakmak ve söylemek iki uçta kalıyor, sağ yarı çıplak.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/konusma-default-light-1280.png"
+  },
+  {
+   "alan": "Konuşma",
+   "hal": "koyu, üç boy",
+   "puan": 5.5,
+   "neden": "Telefonda ekranın yüzde 97’si mor. Tek sıcak nokta şemsiyenin sarı dilimi. Mikrofon net ama an soğuk kalıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/konusma-default-dark-390.png"
+  },
+  {
+   "alan": "Gün sonu",
+   "hal": "telefon, açık",
+   "puan": 6.5,
+   "neden": "Krem zemin ve tek cümle sakin. Ama patide hangi parmağın ne olduğu yazmıyor. Cümle iki iş sayıyor, üç parmak dolu görünüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/gun-sonu-default-light-390.png"
+  },
+  {
+   "alan": "Gün sonu",
+   "hal": "tablet, açık",
+   "puan": 5.5,
+   "neden": "Pati telefondaki 280×224 boyunda, ortada yalnız. Başlık, günler ve damla solda; ekranın iki ekseni var.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/gun-sonu-default-light-820.png"
+  },
+  {
+   "alan": "Gün sonu",
+   "hal": "masaüstü, açık",
+   "puan": 5.5,
+   "neden": "Başlık 64 px’e çıkarken pati 160×128’e küçülüyor. Günün özeti, süs olan şehir pencerelerinden küçük kalıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/gun-sonu-default-light-1280.png"
+  },
+  {
+   "alan": "Gün sonu",
+   "hal": "koyu, üç boy",
+   "puan": 5.5,
+   "neden": "Telefonda ekranın tamamı tek renk ailesi. Kremin verdiği kâğıt duygusu gitmiş, özet sönük kalıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/gun-sonu-default-dark-390.png"
+  },
+  {
+   "alan": "Pasaport",
+   "hal": "telefon, açık",
+   "puan": 8,
+   "neden": "Damgalar eğik, iki ayrı yükseklikte ve büyük; gerçek bir sayfaya benziyor. Boş Tokyo yeri merak uyandırıyor. Sayfa adı ile bölüm adı aynı boyda.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/pasaport-default-light-390.png",
+   "yeterli": "Damgalar tek başına yetiyor. Açık temada bu ekrana yeni bir şey eklemezdim."
+  },
+  {
+   "alan": "Pasaport",
+   "hal": "tablet, açık",
+   "puan": 7,
+   "neden": "Damgalar yaklaşık 235 px’e büyüyor ve sayfayı dolduruyor. Başlık 28 px’te kalınca sayfanın adı damgaların yanında kayboluyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/pasaport-default-light-820.png",
+   "yeterli": "Resim ekranla büyüyor. Başlığın ara basamağı “Kahraman ekranla büyüsün” önerisinde."
+  },
+  {
+   "alan": "Pasaport",
+   "hal": "masaüstü, açık",
+   "puan": 7.5,
+   "neden": "Dört damga inişli çıkışlı tek sırada; marka en çok burada konuşuyor. Günler küçük, sağ alt köşe boş.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/pasaport-default-light-1280.png",
+   "yeterli": "Dört damga yan yana görününce yolculuk tek bakışta anlaşılıyor."
+  },
+  {
+   "alan": "Pasaport",
+   "hal": "koyu, üç boy",
+   "puan": 6,
+   "neden": "Krem sayfa gidiyor. Damgaların koyu halkası zeminle 1,13:1, yani görünmüyor; damga kenarsız kalıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/gece-damga-390.png"
+  },
+  {
+   "alan": "Ayarlar",
+   "hal": "telefon, açık",
+   "puan": 7,
+   "neden": "Dört kart, kısa sözler ve 48 px dokunma alanları düzenli. Silme penceresi sonucu açık söylüyor, vazgeçme düğmesi hazır.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/ayarlar-default-light-390.png",
+   "yeterli": "Ayarlar bir iş ekranı, süs istemiyor. Sade ve hızlı olması yeterli."
+  },
+  {
+   "alan": "Ayarlar",
+   "hal": "tablet, açık",
+   "puan": 6.5,
+   "neden": "Satırlar x 728’de, “Look” seçimi x 772’de bitiyor. Sağ kenardaki 44 px’lik kırık göze batıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/ayarlar-default-light-820.png",
+   "yeterli": "Yeni fikir gerekmiyor; sağ kenarı hizalamak yeter."
+  },
+  {
+   "alan": "Ayarlar",
+   "hal": "masaüstü, açık",
+   "puan": 7,
+   "neden": "İki sütun dengeli, her ayar tek bakışta görünüyor. Kenarlar burada hizalı.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/ayarlar-default-light-1280.png",
+   "yeterli": "Bütün ayarlar tek ekrana sığıyor; bu iş için yeterli."
+  },
+  {
+   "alan": "Ayarlar",
+   "hal": "koyu, üç boy",
+   "puan": 6.5,
+   "neden": "Yazı ve anahtarlar net. Bölümleri yalnız biraz daha açık bir mor ayırıyor; ekran tek renk.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/ayarlar-default-dark-390.png",
+   "yeterli": "Ebeveyne yazılmış bir iş ekranında sakin tek renk kabul edilir."
+  },
+  {
+   "alan": "An: soru",
+   "hal": "telefon, açık, art arda kareler",
+   "puan": 6.5,
+   "neden": "Dinle düğmesi basışa hemen cevap veriyor, çevresinde halka açılıyor. Sonra ses çalarken ekranda hiçbir şey olmuyor, konuşan da görünmüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/an-soru-dinle.png"
+  },
+  {
+   "alan": "An: cevap",
+   "hal": "telefon, açık, art arda kareler",
+   "puan": 8,
+   "neden": "Karo yaklaşık 300, söz 360, Tofy 500 ms’de geliyor; sıra doğru. Üçüncü yanlışta cevap sakin bir dille gösteriliyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/an-soru-henuz.png",
+   "yeterli": "Önce renk, sonra söz, sonra Tofy; tek büyük hareket kuralı tutuyor. Dokunmazdım."
+  },
+  {
+   "alan": "An: damga",
+   "hal": "telefon, açık, art arda kareler",
+   "puan": 8.5,
+   "neden": "Mürekkep halkası, pütürlü baskı ve Tofy’nin simidi akılda kalıyor. Zayıf yer: söz damgadan yarım saniye önce değişiyor, Tofy bir karede küçülüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/an-damga.png",
+   "yeterli": "Damgayı çocuğun basması fikri zaten masada. Bu ana ikinci bir fikir eklemem."
+  },
+  {
+   "alan": "An: gün sonu",
+   "hal": "telefon, açık, art arda kareler",
+   "puan": 7.5,
+   "neden": "Kapanışta gece, oturan Tofy ve tek sarı düğme çok güzel. Özet ise hareketsiz açılıyor, bugün ne kazanıldığını göstermiyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/an-gunsonu-bitir.png"
+  },
+  {
+   "alan": "An: konuşma",
+   "hal": "telefon, açık, art arda kareler",
+   "puan": 6,
+   "neden": "Mikrofon dalgası ve üç basamaklı yardım iyi düşünülmüş. Ama dinleyen bir yüz yok, heceler kelimeden 300 px aşağıda. Başarıda sayfa zıplıyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/an-konus-bas.png"
+  },
+  {
+   "alan": "Telefon kütüphanesi (native önizleme)",
+   "hal": "telefon, açık, sekiz çocuk ekranı",
+   "puan": 7,
+   "neden": "Ekranlar web ile neredeyse aynı görünüyor. Başlıklarda tek kelimelik ikinci satır kalıyor. Konuşma başarısındaki kayma burada daha büyük: 205 px.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sayfa-native-light-390.png",
+   "yeterli": "Görünüş web ile aynı; yeni fikir değil, kusurların düzelmesi gerekiyor."
+  }
+ ],
+ "oneriler": [
+  {
+   "ad": "Şehirler kendi sahnesiyle karşılasın",
+   "ekran": "ekranlar-karsilama--default, ikinci adım (“Where first?”), 390, 820 ve 1280, açık ve koyu",
+   "sorun": "Dört beyaz kartta 96 px’lik bitmiş damgalar duruyor. Çocuk ödülü kazanmadan görüyor. Kartların altı telefonda yüzde 43, tablette yüzde 76 boş.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sehir-sahne-820.png",
+   "oneri": "Damgalar kalksın, yerine dört sahne alt alta gelsin. 390’da her biri 342×160, aralık 12, ilk kart y 96. 820’de 680×246, aralık 16. 1280’de 2×2, her biri 600×316; sol üst köşe x 32, y 112, aralık 16. Köşeler 24 px yuvarlak. Şehir adı sol altta beyaz etikette dursun: 12 px içeride, köşesi 16, Baloo 2 700. Yazı telefonda 22, tablette 28 px. Damga ilk kez “Press” anında görünsün.",
+   "neden": "Çocuk bir rozet değil, gideceği yeri seçer. Her sahnenin kendi saati ve rengi var: sarı, lila, krem, gece. Damga sürpriz kalınca basma anı büyür.",
+   "bedel": "Küçük. Sahneler hazır, sıkıştırılmış hali 40 ile 48 KB. Dördü yaklaşık 180 KB; karşılama açıkken önceden yüklenmeli.",
+   "klon": "ekranlar-karsilama--default ikinci adımı kopyalansın. Dört karttaki Stamp yerine cizim/scene altındaki istanbul, london, new-york ve tokyo konsun. Denenmiş hali: /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-sehir-390.png, /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-sehir-820.png ve /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-sehir-1280.png",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "“Open it” pasaportu gerçekten açsın",
+   "ekran": "ekranlar-karsilama--default, “Open it” basışı, 390, açık",
+   "sorun": "Tofy “I have a passport for you” diyor, düğme “Open it” diyor. Basınca sayfa yana kayıyor, pasaport hiç açılmıyor. Yeni zemin de pasaport kremi değil, #f7f5ff.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/an-karsilama-ac.png",
+   "oneri": "Tofy’nin elindeki mor kapak 340 ms’de büyüyüp ekranı kaplasın. Çıkış yeri x 206, y 538, 101×111 px. Kapak düz #8350da; solda 6 px krem sırt, ortada 150 px krem pati. Sonra sol kenarından 480 ms’de 92 derece dönsün. Altından #fff4e0 sayfa ve “Where first?” çıksın. Azaltılmış harekette 150 ms solma yeter.",
+   "neden": "Ürünün bütün fikri pasaport; çocuk onu ilk dakikada eliyle açar. Söz tutulur. Liladan kreme geçiş renge de nefes verir.",
+   "bedel": "Orta. Yeni çizim yok; düz bir yüzey ve tek dönüşüm hareketi var. Native tarafta perspektifli dönüş ayrıca denenmeli.",
+   "klon": "ekranlar-karsilama--default kopyalansın, ScreenTransition yerine kapak katmanı konsun. Kare kare deneme: /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-pasaport-acilir.png. Betik: /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/son8b.mjs",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Sesin bir sahibi olsun",
+   "ekran": "ekranlar-soru--default, 390 ve 820, açık ve koyu",
+   "sorun": "Soru bir konuşmayı soruyor ama konuşan görünmüyor. Soru yazısı şıkla aynı, 20 px. y 424’ten aşağısı yalnız süs, ses çalarken ekran donuk.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sesin-sahibi.png",
+   "oneri": "Süs pencereleri kalksın. y 96’ya 342×208, köşesi 24 px bir sahne kartı gelsin; sağında 186 px boyunda bir komşu dursun. 80 px ses düğmesi kartın sol alt köşesine, 8 px zemin payıyla otursun. Soru kartın altında 28/1,2 yazılsın. Şıklar y 382, 462 ve 542’ye insin. 820’de kart 680×382, soru 36 px olsun.",
+   "neden": "Ses bir yerden ve bir kişiden gelir; dinlemek anlam kazanır. Şıklar başparmağa yaklaşır, derse renk girer. Komşu cevabı göstermez, yalnız konuşur.",
+   "bedel": "Orta. Sahne ile komşu 126 KB; bugünkü pencere çizimi 169 KB. Dört şıkta kart 136 px’e inmeli. Yazı yüzde 200 olunca kart gizlenmeli.",
+   "klon": "ekranlar-soru--default kopyalansın, zemindeki şehir pencereleri kapatılsın. QuestionHeader üstüne cizim/scene/tokyo ve cizim/neighbour/woman-at-market konsun. Denenmiş hali: /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-soru-390-a.png, /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-soru-390-koyu.png ve /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-soru-820.png",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Dinleyen Tofy",
+   "ekran": "ekranlar-konusma--default, kayıt sırasında, 390, 820 ve 1280, açık ve koyu",
+   "sorun": "Ekranda “I’m listening” yazıyor ama dinleyen yok. Çocuk en çekindiği anda mor bir düğmeye konuşuyor. Tofy ancak doğru söyleyince geliyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/dinleyen-tofy.png",
+   "oneri": "Mikrofona basılınca Tofy solunda belirsin, hazır listen hareketiyle elini kulağına götürsün. 390’da 105×156 px, x 16, y 563. 820’de 126×188, x 200, y 636. 1280’de 162×240, x 714, y 213. Mikrofon yerinden oynamasın. Tofy “One moment” bitince geri bildirime geçsin. Sokak ışıkları açıksa duran pozda kalsın.",
+   "neden": "Çocuk bir düğmeye değil, bir arkadaşa konuşur. Tofy cevabı göstermez, yalnız dinler. Ekranda yine tek büyük hareket olur.",
+   "bedel": "Küçük. listen hareketi hazır, 18,6 KB. Geri bildirimdeki Tofy ile aynı anda görünmemeli; bu geçiş denetlenmeli.",
+   "klon": "ekranlar-konusma--default kayıt hali kopyalansın, SpeakButton’ın soluna CharacterStage (listen) konsun. Denenmiş hali: /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-dinle-390-a.png, /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-dinle-390-dark.png, /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-dinle-820-light.png ve /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-dinle-1280-light.png",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Kahraman ekranla büyüsün",
+   "ekran": "ekranlar-karsilama--default, 820 ve 1280, açık ve koyu",
+   "sorun": "Tofy’nin sahnesi 390’dan 1024’e kadar hep 326×384. 1280’de 272×320’ye iniyor. 820’de üstünde yaklaşık 610 px boş lila kalıyor, başlık 36 px.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/kahraman-820.png",
+   "oneri": "Sahne 600 ile 1023 px arasında kabın yüzde 80’i olsun. 820’de bu 652×768 eder; ayaklar düğmenin 24 px üstünde durur. 1280’de 517×608 olsun, sağ yarının ortasında. Başlığa ara basamak gelsin: 600 ile 839 px arası 56/1,1. Sol kenar tablette belgedeki gibi 32 px olsun.",
+   "neden": "İlk karşılaşmada yüz büyük olunca çocuk boşluğa değil ayıya bakar. Dikey tabletlerin çoğu bu aralıkta; bugün onlara büyütülmüş telefon gidiyor.",
+   "bedel": "Küçük. Çizim vektör, yeni dosya yok. Yeni yazı basamağı 600 ile 839 px arasındaki bütün başlıkları etkiler; hepsine yeniden bakılmalı.",
+   "klon": "ekranlar-karsilama--default 820 ve 1280 genişlikte kopyalansın; yalnız CharacterStage boyu ve başlık değişsin. Denenmiş hali: /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-karsilama-820.png ve /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-karsilama-1280.png",
+   "etki": "yüksek"
+  },
+  {
+   "ad": "Patinin içi konuşsun",
+   "ekran": "ekranlar-gun-sonu--default, 390, 820 ve 1280, açık",
+   "sorun": "Pati boş: hangi parmak hangi beceri, belli değil. Öğrenilen kelimeler ekranda yok. Pati 820’de büyümüyor, 1280’de 160×128’e küçülüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/pati-390.png",
+   "oneri": "Dört parmağa beceri ikonu gelsin: 390’da 28 px, dolu parmakta beyaz, boşta #5b4386. Patinin içine günün üç kelime çizimi 52 px dizilsin. 820’de pati 560×448, ikon 56, kelime 104 px. 1280’de pati 544×435 olup sağ yarıya geçsin, şehir pencereleri kalksın. Yalnız bugünün parmakları açılışta sırayla, 240 ms’de dolsun.",
+   "neden": "Çocuk gününü okumadan görür, evde gösterecek bir resmi olur. İki iş yazıp üç parmak doldurma karışıklığı da çözülür.",
+   "bedel": "Küçük. İkonlar ve 24 kelime çizimi hazır; şemsiye sıkıştırılmış 1,4 KB. Ekran okuyucuda pati tek cümleyle anlatılmalı.",
+   "klon": "ekranlar-gun-sonu--default kopyalansın. SkillProgress içine dört Icon ve cizim/word altından umbrella, hat, key konsun. Denenmiş hali: /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-gunsonu-390.png, /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-gunsonu-820.png ve /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-gunsonu-1280.png",
+   "etki": "orta"
+  },
+  {
+   "ad": "Damga geceye kendi kâğıdıyla gelsin",
+   "ekran": "ekranlar-pasaport--default, 390 ve 1280, koyu",
+   "sorun": "Koyu temada krem sayfa kayboluyor. Damgaların koyu halkası zeminle 1,13:1 kalıyor, kenar görünmüyor. Pasaport gece sıradan bir listeye dönüyor.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/gece-damga-390.png",
+   "oneri": "Her basılı damganın altına aynı biçimde, her yandan yüzde 7 taşan düz #fff4e0 kâğıt konsun. 143 px damgada kâğıt yaklaşık 163 px olur. Adlar 8 px aşağı insin. Yeni damganın sarı halkası kâğıdın dışına alınsın. Boş Tokyo yeri olduğu gibi kalsın.",
+   "neden": "Damgalar da Tofy ve kelime çizimleri gibi krem kenarla geceden ayrılır. Ortalama ekran ışığı 0,12’den yalnız 0,15’e çıkar; göz yorulmaz.",
+   "bedel": "Küçük. Damga yeniden boyanmıyor, altına tek bir biçim geliyor. Yalnız koyu temada çalışır; açık temada sayfa zaten krem.",
+   "klon": "ekranlar-pasaport--default koyu temada kopyalansın, Stamp gövdesinin altına krem biçim eklensin. Denenmiş hali: /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-gece-kesik-390.png ve /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/gece-damga-1280.png",
+   "etki": "orta"
+  },
+  {
+   "ad": "Kelime kartın içinde hecelensin",
+   "ekran": "ekranlar-konusma--default, ikinci denemeden sonra, 390, açık",
+   "sorun": "Heceler y 783’te, mikrofonun altında çıkıyor. Kelime ise y 440’ta, kartta. Göz 300 px aşağı iniyor; basan el heceleri örtebilir.",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/hece-kartta.png",
+   "oneri": "Karttaki “umbrella” yerinde üç parçaya açılsın: um, brel, la. Yazı 36 px kalsın; parça iç boşluğu 10, aralar 6, köşe 14 px. Yavaş ses hangi parçadaysa o #ffd966, ötekiler #efe8fb olsun. Alttaki parçalar kalksın, yalnız “Let’s say it slowly.” kalsın.",
+   "neden": "Çocuk baktığı yeri değiştirmez; ses, resim ve hece aynı kartta buluşur. Tek sarı yüzey, söylenecek parçadır.",
+   "bedel": "Küçük. Parçalar bugün de üretiliyor, yalnız yerleri değişiyor. Uzun kelimede yazı 28 px’e inmeli.",
+   "klon": "ekranlar-konusma--default ikinci denemeden sonraki haliyle kopyalansın; heceler SpeakButton yerine WordCard içinde gösterilsin. Denenmiş hali: /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sonra-hece-390.png",
+   "etki": "orta"
+  }
+ ],
+ "kusurlar": [
+  {
+   "yer": "ekranlar-konusma--default, 390×844, açık, web ve native",
+   "adim": "Mikrofona bas, sonra “Tap when you finish” düğmesine bas. Bunu üç kez yap; üçüncüsü başarı sayılıyor.",
+   "beklenen": "Ekran yerinde kalır; kapatma, ilerleme çubuğu ve dinleme düğmesi görünür.",
+   "gorulen": "İçerik web’de 111, native’de 205 px yukarı kayıyor. Kapatma düğmesi web’de y eksi 87, native’de y eksi 181; ekranın dışında. Web’de sayfa boyu 847’den 1049’a çıkıyor. Dört web denemesinde de oldu, 820’de olmuyor. Web görüntüsü: /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/konusma-kayma-390.png",
+   "onem": "kırık",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/native-konusma-dogru-390.png"
+  },
+  {
+   "yer": "ekranlar-pasaport--default, 390×844, açık, web ve native",
+   "adim": "Alt menüde “Journey” sekmesine bas ve sekiz saniye bekle.",
+   "beklenen": "Harita, Tofy’nin durduğu Tokyo görünecek yerden açılır.",
+   "gorulen": "Harita en tepeden açılıyor. Web’de Tofy y 817 ile 913 arasında, alt menü y 746’da başlıyor. Çocuk nerede olduğunu göremiyor. 820 ve 1280’de Tofy görünüyor.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/harita-ilk-390.png"
+  },
+  {
+   "yer": "ekranlar-karsilama--default, 390×844, açık, web",
+   "adim": "“Open it”, “Istanbul”, “Press”, sonra “Open passport” düğmesine bas.",
+   "beklenen": "Istanbul damgası basılı pasaport sayfası açılır.",
+   "gorulen": "“Hi! I’m Tofy.” ekranına, en başa dönüyor; iki denemede de aynı. Örnek döngüsü olabilir ama düğmenin sözü tutulmuyor.",
+   "onem": "eksik",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/open-passport-sonrasi.png"
+  },
+  {
+   "yer": "ekranlar-soru, ekranlar-cevap ve ekranlar-konusma, 1280×800, açık, web",
+   "adim": "Kaydırma çubuğu yer kaplayan bir masaüstü tarayıcıda ekranı aç.",
+   "beklenen": "Ekrana sığan derste kaydırma çubuğu çıkmaz.",
+   "gorulen": "Sayfa 1 px taşıyor (801/800), sağda 15 px gri ve boş bir çubuk çıkıyor. Soru’da nedeni .ds-feedback-bar içindeki gizli 1 px kutu; kapatınca 800 oluyor. 820’de de 1 px taşma var.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/soru-1280-kaydirma-cubugu.png"
+  },
+  {
+   "yer": "ekranlar-karsilama--default, damga anı, 390×844, açık, web",
+   "adim": "“Press” düğmesine bas, Tofy’nin başına kare kare bak.",
+   "beklenen": "Tofy bir hareketten öbürüne geçerken aynı boyda kalır.",
+   "gorulen": "Basıştan kısa süre sonra gövdesi tek karede 118×203’ten 106×182 px’e iniyor. Yaklaşık yüzde 10’luk bir zıplama.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/an-damga-tofy.png"
+  },
+  {
+   "yer": "ekranlar-ayarlar--default, 820 ve 834, açık ve koyu, web",
+   "adim": "Ekranı aç, kartların sağ kenarına bak.",
+   "beklenen": "Anahtarlar, çizgiler ve “Look” seçimi aynı kenarda biter; 1280’de böyle.",
+   "gorulen": "820’de anahtar ve çizgiler x 728’de, “Look” seçimi x 772’de bitiyor. Fark 44 px.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/ayarlar-default-light-820.png"
+  },
+  {
+   "yer": "ekranlar-karsilama--default ve ekranlar-gun-sonu--default, üç boy, web; belge sayfası temel-bosluk--belge",
+   "adim": "Boşluk sayfasını oku. Sonra “Open it” ve “Finish the day” düğmelerini ve 820’deki sol kenarı ölç.",
+   "beklenen": "Belge karşılama ve bitişte 64 px düğme, tablette 32 px kenar diyor.",
+   "gorulen": "Düğmeler üç boyda da 56 px. 820’de sol kenar karşılama, pasaport ve ayarlarda 24; ders ve gün sonunda 70 px.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/sayfa-light-820.png"
+  },
+  {
+   "yer": "ekranlar-cevap--correct ve ekranlar-karsilama--default, 390×844, açık, native",
+   "adim": "Native önizlemede ekranları aç, başlıkların ikinci satırına bak.",
+   "beklenen": "Web’deki gibi iki dengeli satır.",
+   "gorulen": "“It is raining. What do you” satırının altında yalnız “need?” kalıyor. “Istanbul is in your” satırının altında da yalnız “passport.” var.",
+   "onem": "küçük",
+   "goruntu": "/tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/native-cevap-correct-light-390.png"
+  }
+ ],
+ "vazgecilen": [
+  "Karanlıkta bütün pasaport sayfasını krem bırakmak: denedim. Ortalama ekran ışığı 0,12’den 0,50’ye çıktı; gece için çok parlak. Görüntü: /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/gece-kagit-390.png",
+  "Şıkları tren biletine çevirmek: denedim. Bir pati daha ekledi, yazıdan 64 px aldı. Görüntü: /tmp/claude-0/s/845220281294/scratchpad/juri/cocuk/bilet-sik.png",
+  "Tofy’yi 196 px yapıp mikrofonu sağa kaydırmak: denedim. Çocuğun basacağı düğme yer değiştiriyor; 156 px Tofy yetiyor.",
+  "Masaüstü gün sonunda büyük pati ile şehir pencerelerini birlikte tutmak: denedim, ikisi üst üste bindi.",
+  "Şehirleri 163×300 px dikey afiş yapmak: geniş sahnelerin yalnız üçte biri görünürdü. Yatay pencereler seçildi.",
+  "“Task done!” yıldızlarını pati parmağına çevirmek: pati zaten beceri ve şehir anlatıyor, üçüncü anlam eklerdi.",
+  "Ders zeminini şehre göre boyamak: yeşil ve sarı geri bildirim zayıflardı. Rengi sahne kartı getiriyor.",
+  "Sahneyi tam ekran zemin yapmak: yazı çizimin üstünde okunmazdı.",
+  "Bugün masada olan üç büyük fikri yeniden önermedim: çocuğun damgayı basması, sesle yanan sokak ışıkları, günün ezgisi."
+ ],
+ "bakilmayan": [
+  "Üç büyük fikrin sayfası: /oneriler/ bu sunucuda 404 verdi. Önerilerimle çakışmayı yalnız adlarına bakarak düşündüm.",
+  "Ses ve titreşim: kulakla dinlenmedi, yalnız ekrandaki karşılığına bakıldı.",
+  "Gerçek telefon ve gerçek mikrofon: konuşma, örneğin hazır cevaplarıyla denendi.",
+  "Native önizlemede yalnız 390 px açık tema: sekiz ekran, konuşma, harita ve damga akışı. Native koyu, tablet ve hareket kareleri bakılmadı.",
+  "Yatay kullanım: yatay telefonda yalnız Soru ve Konuşma’ya bakıldı, bozulma yok. Yatay tablette yalnız Karşılama ölçüldü.",
+  "Yüzde 200 yazı: yalnız 390 px açık temada, ekranların ilk halinde. Kesik yazı görmedim.",
+  "Azaltılmış hareket: yalnız Karşılama, damga ve ilk cevap. Üçü de kısa solmayla çalışıyor.",
+  "Ekran okuyucu, klavye ve renk körlüğü denenmedi.",
+  "Safari ve Firefox: yalnız Chromium kullanıldı.",
+  "Ebeveyn, öğretmen ve belge sitesi puanlanmadı; bu alanlar bende değil.",
+  "Önerilerin denemeleri tarayıcıda sayfaya geçici eklendi, depo değişmedi. Dört şıklı soru, 320 px genişlik ve native halleri denenmedi."
+ ]
+}

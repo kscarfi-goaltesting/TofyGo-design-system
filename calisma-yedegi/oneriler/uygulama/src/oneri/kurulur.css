@@ -1,0 +1,107 @@
+/* Adım adım kurulan ekran. Sağdaki boş sütuna telefon gelir, içindekiler onun altına iner. */
+.on-kurulur {
+  display: none;
+}
+
+/* Satırı telefondaki parçaya bağlayan çizgi. Kod kutusu koyu temadadır; renk oradan gelir. */
+.on-kurulur__koyan {
+  position: relative;
+}
+
+.on-kurulur__koyan::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--ds-space-sm) * -1);
+  inline-size: calc(var(--ds-space-xs) / 2);
+  background-color: var(--ds-fill-primary-default);
+  content: '';
+}
+
+.on-kurulur__simdi {
+  margin-block-start: var(--ds-space-sm);
+}
+
+.on-kurulur__simdi > figcaption {
+  margin-block-end: var(--ds-space-xs);
+  font: var(--ds-type-label);
+}
+
+.on-kurulur__simdi > img {
+  inline-size: 100%;
+  max-inline-size: 21.375rem; /* token-dışı: görüntünün kendi eni, 342 px */
+  block-size: auto;
+  border: var(--ds-line-width-divider) solid var(--ds-border-divider);
+  border-radius: var(--ds-radius-card);
+}
+
+@container ana (width >= token(breakpoint.lg)) {
+  .ic:has(> .on-kurulur) {
+    --k-icindekiler: 15rem;
+    --telefon: 30rem; /* token-dışı: 320 × 640 ekranın dörtte üçü */
+    column-gap: var(--ds-space-md);
+    padding-inline-end: var(--ds-space-md);
+  }
+
+  .ic:has(> .on-kurulur) > .govde {
+    padding-inline-end: 0;
+  }
+
+  /* Bitmiş ekran zaten yandaki telefondadır, metnin içinde ikincisi durmaz. */
+  .ic:has(> .on-kurulur) .govde > .gorsel[data-tur='ekran'],
+  .on-kurulur__yer {
+    display: none;
+  }
+
+  .on-kurulur,
+  .ic:has(> .on-kurulur) .icindekiler {
+    grid-area: 1 / 2;
+    align-self: start;
+  }
+
+  .on-kurulur {
+    position: sticky;
+    inset-block-start: calc(var(--k-ust) + var(--ds-space-md));
+    display: block;
+    margin-block-start: var(--ds-space-xl);
+  }
+
+  .on-kurulur__telefon {
+    position: relative;
+    block-size: var(--telefon);
+    border-radius: var(--ds-radius-card);
+    background-color: var(--ds-surface-canvas);
+    overflow: hidden;
+  }
+
+  .on-kurulur__telefon > iframe {
+    inline-size: calc(100% / 0.75);
+    block-size: calc(100% / 0.75);
+    border: 0;
+    transform: scale(0.75);
+    transform-origin: 0 0;
+  }
+
+  .on-kurulur__telefon::after {
+    position: absolute;
+    inset: 0;
+    border: var(--ds-line-width-divider) solid var(--ds-border-divider);
+    border-radius: inherit;
+    content: '';
+  }
+
+  .on-kurulur__soz {
+    min-block-size: 3.25rem; /* token-dışı: iki satırlık söz; değişince liste oynamaz */
+    padding: var(--ds-space-xs) var(--ds-space-xs) 0;
+    color: var(--ds-text-soft);
+    font: var(--ds-type-helper);
+  }
+
+  .ic:has(> .on-kurulur) .icindekiler {
+    --alt: calc(var(--telefon) + 3.25rem + var(--ds-space-sm));
+
+    inset-block-start: calc(var(--k-ust) + var(--ds-space-md) + var(--alt));
+    max-block-size: calc(100dvh - var(--k-ust) - var(--ds-space-md) - var(--alt)); /* token-dışı: telefonun altında kalan yer */
+    margin-block-start: calc(var(--ds-space-xl) + var(--alt));
+    padding-block-start: 0;
+  }
+}

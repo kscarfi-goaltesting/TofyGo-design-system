@@ -1,0 +1,4 @@
+# Hareket ve belge için bağımsız denetim (karneden SONRA koşulacak iki denetçi)
+hareket: SON-TUR §5 (141-154) + `docs/son-tur/hareket-kararlari.md` + §4 hap biçim (113-140). Dener: her bileşende basma/bırakma/seçme eli aynı mı; hata belirir/kaybolur; liste ekle/çıkar/sırala/geri al; pencere açıldığı yerden çıkar, yarıda kesilir; yüklemeden içeriğe zıplama yok; tek büyük hareket; azaltılmış 150 ms; `transform`/`opacity` dışı istisnaların nedeni yazılı. Web 6006, native 6007.
+belge: SON-TUR §7 (221-233) + §8 (234-247). Dener: 12 rastgele bileşen sayfası + bütün temel sayfalar, 390 ve 1280, açık/koyu; ilk ekran, parça/ölçü çizimi, tek bakışta tablo, doğru/yanlış, gerçek ekran, iki platformun kodu, klavye/okuyucu, ses/titreşim; token izi iki yönlü; harita; yeni marka kılavuzu; README komutları ve sayıları.
+Şema ve üslup: `son-tur-bagimsiz-denetim-wf_852fe9cb-33f.js` ile aynı.

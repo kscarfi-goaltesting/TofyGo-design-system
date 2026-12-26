@@ -1,0 +1,16 @@
+const lin=(c)=>((c/=255)<=0.04045?c/12.92:((c+0.055)/1.055)**2.4);
+const L=(h)=>[1,3,5].map((i)=>lin(parseInt(h.slice(i,i+2),16))).reduce((t,v,i)=>t+v*[0.2126,0.7152,0.0722][i],0);
+const o=(a,b)=>{const[x,y]=[L(a),L(b)];return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const koyu={zemin:'#241640',kart:'#2F1D52',yuk:'#3A2462',katman:'#4A3175'};
+const acik={beyaz:'#FFFFFF',sabah:'#F7F5FF',kagit:'#FFF4E0',sari:'#FFECB3',yesil:'#C8F0D0',mercan:'#FFD4CC',lila1:'#EFE8FB',lila2:'#E3DDFC'};
+const t=(ad,r,z)=>console.log(ad.padEnd(30),r,Object.entries(z).map(([k,v])=>`${k} ${o(r,v).toFixed(2)}`).join('  '),' min',Math.min(...Object.values(z).map(v=>o(r,v))).toFixed(2));
+console.log('KOYU');
+for(const[a,r]of[['doğru kenar/ikon','#57B269'],['henüz değil kenar/ikon','#FFD966'],['çubuk, anahtar Dusk','#B596E9'],['kenar','#9C86CC'],['Morning metin','#F7F5FF'],['beyaz','#FFFFFF'],['soluk metin','#D7CBF7'],['açık yeşil','#C8F0D0'],['açık sarı','#FFECB3'],['silme zemini Morning','#F7F5FF'],['info Dusk ikon','#B596E9'],['çubuk zemini #5B4386','#5B4386'],['Passport','#8350DA']])t(a,r,koyu);
+console.log('Dusk üstünde Night',o('#3A2462','#B596E9').toFixed(2),'Morning üstünde Night',o('#3A2462','#F7F5FF').toFixed(2));
+console.log('AÇIK');
+for(const[a,r]of[['kenar #8066B4','#8066B4'],['kenar #8E74C4','#8E74C4'],['odak Night','#3A2462'],['Passport','#8350DA'],['soluk metin','#5F5180'],['#765E04','#765E04'],['#2F6B3B','#2F6B3B'],['#7345C4','#7345C4']])t(a,r,acik);
+console.log('odak sarı / Passport',o('#FFD966','#8350DA').toFixed(2),' / Night',o('#FFD966','#3A2462').toFixed(2),' odak Night / Street',o('#3A2462','#FFD966').toFixed(2),' / Passport',o('#3A2462','#8350DA').toFixed(2));
+console.log('8066B4 / Street',o('#8066B4','#FFD966').toFixed(2),' 765E04 / Street',o('#765E04','#FFD966').toFixed(2),' 765E04/açık sarı',o('#765E04','#FFECB3').toFixed(2));
+console.log('çubuk dolu Passport / track D7CBF7',o('#8350DA','#D7CBF7').toFixed(2),' track/beyaz',o('#D7CBF7','#FFFFFF').toFixed(2),' Dusk/track koyu 5B4386',o('#B596E9','#5B4386').toFixed(2),' Passport/E3DDFC',o('#8350DA','#E3DDFC').toFixed(2));
+console.log('basılı: 7345C4 beyaz',o('#7345C4','#FFFFFF').toFixed(2),' D7CBF7 night',o('#D7CBF7','#3A2462').toFixed(2),' EFE8FB night',o('#EFE8FB','#3A2462').toFixed(2), ' disabled 5F5180/EFE8FB',o('#5F5180','#EFE8FB').toFixed(2));
+console.log('Dusk rapor çubuğu / beyaz',o('#B596E9','#FFFFFF').toFixed(2));

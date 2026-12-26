@@ -1,0 +1,31 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+import { existsSync } from 'node:fs';
+const out = '/tmp/claude-0/s/845220281294/scratchpad/tasarim/ajan-a/';
+const browser = await chromium.launch({ executablePath: existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined, args: ['--no-sandbox'] });
+for (const [port, at] of [[6006, 'web'], [6007, 'native']]) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = []; page.on('response', (r) => r.status() === 404 && console.log(at, '404', r.url())); page.on('pageerror', (e) => errors.push(String(e))); page.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 200)));
+  await page.goto(`http://localhost:${port}/iframe.html?id=ekranlar-ogretmen-paneli--default&viewMode=story`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(900);
+  const give = page.getByRole('button', { name: /^Give a task to/ });
+  const where = async () => { const b = await give.boundingBox(); return `${await give.textContent()} y ${Math.round(b.y)}-${Math.round(b.y + b.height)} x ${Math.round(b.x)}-${Math.round(b.x + b.width)}`; };
+  console.log(at, 'başta', await where());
+  await page.getByRole('checkbox', { name: 'Select Ada' }).click({ force: true });
+  await page.getByRole('checkbox', { name: 'Select Bora' }).click({ force: true });
+  await page.waitForTimeout(300);
+  console.log(at, 'iki seçili', await where());
+  await page.mouse.move(195, 400); await page.mouse.wheel(0, 260); await page.waitForTimeout(500);
+  console.log(at, 'kayınca', await where());
+  await page.screenshot({ path: `${out}akis-${at}-secili.png` });
+  await page.getByRole('checkbox', { name: 'Select all rows' }).click({ force: true }); await page.waitForTimeout(200);
+  console.log(at, 'hepsi', await where());
+  await give.click(); await page.waitForTimeout(600);
+  await page.getByRole('button', { name: 'Give the task' }).click(); await page.waitForTimeout(900);
+  await page.screenshot({ path: `${out}akis-${at}-verildi.png` });
+  await page.getByRole(at === 'web' ? 'button' : 'tab', { name: 'Report' }).click(); await page.waitForTimeout(900);
+  console.log(at, 'rapor sayfasında alt buton', await page.getByRole('button', { name: /^Give a task to/ }).count());
+  await page.screenshot({ path: `${out}akis-${at}-rapor.png` });
+  console.log(at, 'konsol hatası', errors.length, errors.slice(0, 3));
+  await page.close();
+}
+await browser.close();

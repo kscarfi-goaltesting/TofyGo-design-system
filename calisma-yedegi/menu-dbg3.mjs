@@ -1,0 +1,12 @@
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('/home/user/tofygo-design-system/packages/react/package.json')('playwright');
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1024, height: 768 } });
+p.on('console', (m) => m.text().startsWith('@@') && console.log(m.text()));
+await p.goto('http://127.0.0.1:6006/iframe.html?id=dropdown-menu--default&viewMode=story&globals=audience:adult');
+await p.getByRole('button', { name: 'Report' }).waitFor();
+await p.evaluate(() => { document.addEventListener('click', (e) => console.log('@@ click', e.detail, document.activeElement.matches(':focus-visible')), true); document.addEventListener('focusin', (e) => console.log('@@ odak', e.target.getAttribute('role'), e.target.textContent.slice(0, 12), Math.round(performance.now())), true); document.addEventListener('keydown', (e) => console.log('@@ tuş', e.key, Math.round(performance.now())), true); document.addEventListener('keyup', (e) => console.log('@@ bırak', e.key, e.target.tagName, Math.round(performance.now())), true); });
+await p.keyboard.press('Tab');
+await p.keyboard.press('Enter', { delay: 60 });
+await p.waitForTimeout(700);
+await b.close();

@@ -1,0 +1,55 @@
+## accordion--default
+   svg.ds-icon transform: none > [bas -ms] none > [bırak 49..316ms] matrix(-1, 0, 0, -1, 0, 0)
+   BAS   opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK opacity:180ms cubic-bezier(0.45, 0, 0.2, 1) ; transform:280ms cubic-bezier(0.45, 0, 0.2, 1) ; ds-fade:150ms cubic-bezier(0.3, 0, 0.2, 1)
+## collapsible--default
+   button.ds-collapsible__trigger transform: none > [bas 33..83ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 27..194ms] none
+   svg.ds-icon transform: none > [bas -ms] none > [bırak 27..294ms] matrix(-1, 0, 0, -1, 0, 0)
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6) ; opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:180ms cubic-bezier(0.45, 0, 0.2, 1) ; transform:280ms cubic-bezier(0.45, 0, 0.2, 1) ; ds-fade:150ms cubic-bezier(0.3, 0, 0.2, 1)
+## select--default
+   BAS   border-bottom-color:100ms cubic-bezier(0.3, 0, 0.2, 1) ; border-left-color:100ms cubic-bezier(0.3, 0, 0.2, 1) ; border-right-color:100ms cubic-bezier(0.3, 0, 0.2, 1) ; border-top-color:100ms cubic-bezier(0.3, 0, 0.2, 1) ; transform:280ms cubic-bezier(0.45, 0, 0.2, 1) ; opacity:150ms cubic-bezier(0.3, 0, 0.2, 1) ; transform:360ms cubic-bezier(0.45, 0, 0.2, 1)
+   BIRAK transform:360ms cubic-bezier(0.45, 0, 0.2, 1)
+## number-input--default
+   button.ds-field-action transform: none > [bas 18..68ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 31..197ms] none
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6) ; opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:180ms cubic-bezier(0.45, 0, 0.2, 1)
+## number-pad--default
+   button.ds-number-pad__key transform: none > [bas 43..93ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 33..199ms] none
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6) ; opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:180ms cubic-bezier(0.45, 0, 0.2, 1)
+pagination--default KUTU YOK
+calendar--default HATA TimeoutError: locator.boundingBox: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for locator('#storybook-root table button').nth(9).first()[22m
+
+## passport-page--pressable
+   button.ds-press transform: none > [bas 17..101ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 47..214ms] none
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6) ; opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:180ms cubic-bezier(0.45, 0, 0.2, 1)
+## child-row--selectable
+   span.ds-state opacity: 0 > [bas -ms] 0 > [bırak 23..107ms] 1
+   span.ds-mark transform: matrix(0.6, 0, 0, 0.6, 0, 0) > [bas -ms] matrix(0.6, 0, 0, 0.6, 0, 0) > [bırak 23..190ms] none
+   span.ds-mark opacity: 0 > [bas -ms] 0 > [bırak 23..157ms] 1
+   BAS   opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK opacity:180ms cubic-bezier(0.45, 0, 0.2, 1) ; opacity:100ms cubic-bezier(0.3, 0, 0.2, 1) ; opacity:150ms cubic-bezier(0.3, 0, 0.2, 1) ; transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1)
+## activity-row--pressable
+   BAS   opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK opacity:180ms cubic-bezier(0.45, 0, 0.2, 1)
+## theme-switch--default
+   label.ds-segmented-control__segment transform: none > [bas 26..76ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 38..205ms] none
+   label.ds-segmented-control__segment color: rgb(95, 81, 128) > [bas -ms] rgb(95, 81, 128) > [bırak -ms] rgb(58, 36, 98)
+   svg.ds-icon color: rgb(95, 81, 128) > [bas -ms] rgb(95, 81, 128) > [bırak -ms] rgb(131, 80, 218)
+   g. color: rgb(95, 81, 128) > [bas -ms] rgb(95, 81, 128) > [bırak -ms] rgb(131, 80, 218)
+   path. color: rgb(95, 81, 128) > [bas -ms] rgb(95, 81, 128) > [bırak -ms] rgb(131, 80, 218)
+   span.ds-segmented-control__text color: rgb(95, 81, 128) > [bas -ms] rgb(95, 81, 128) > [bırak -ms] rgb(58, 36, 98)
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6) ; opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK transform:280ms cubic-bezier(0.45, 0, 0.2, 1) ; transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:180ms cubic-bezier(0.45, 0, 0.2, 1) ; transform,transformOrigin:380ms cubic-bezier(0.2, 1.4, 0.4, 1)
+## side-navigation--default
+   g. transform: none > [bas -ms] none > [bırak 26..393ms] none
+   BAS   opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK opacity:180ms cubic-bezier(0.45, 0, 0.2, 1) ; transform,transformOrigin:380ms cubic-bezier(0.2, 1.4, 0.4, 1)
+## stepper--live
+   button.ds-button transform: none > [bas 21..71ms] matrix(1, 0, 0, 1, 0, 2) > [bırak 35..202ms] none
+   BAS   transform:60ms cubic-bezier(0.6, 0, 1, 0.6) ; opacity:60ms cubic-bezier(0.6, 0, 1, 0.6)
+   BIRAK transform:180ms cubic-bezier(0.2, 1.4, 0.4, 1) ; opacity:180ms cubic-bezier(0.45, 0, 0.2, 1)

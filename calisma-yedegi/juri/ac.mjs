@@ -1,0 +1,11 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+const [url, png, wait = '6000'] = process.argv.slice(2);
+const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+page.on('console', (m) => m.type() === 'error' && console.log('konsol:', m.text().slice(0, 400)));
+page.on('pageerror', (e) => console.log('hata:', String(e).slice(0, 600)));
+await page.goto(url);
+await page.waitForTimeout(Number(wait));
+await page.screenshot({ path: png });
+console.log((await page.locator('body').innerText()).slice(0, 600));
+await browser.close();

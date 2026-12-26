@@ -1,0 +1,12 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+const p = await b.newPage({ viewport: { width: 844, height: 390 } });
+await p.goto('http://127.0.0.1:6006/iframe.html?viewMode=story&id=ekranlar-soru--default&globals=theme:light');
+await p.getByText('What is the talk about?').first().waitFor();
+await p.waitForTimeout(600);
+await p.screenshot({ path: process.argv[2] + '-1.png' });
+await p.getByRole('radio', { name: /A science fair/ }).click();
+await p.waitForTimeout(1500);
+await p.screenshot({ path: process.argv[2] + '-2.png' });
+console.log(await p.getByRole('radio', { name: /A science fair/ }).evaluate((el) => { const r = el.getBoundingClientRect(); const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { top: r.top, bottom: r.bottom, hit: h?.className, scroll: [...document.querySelectorAll('*')].filter((e) => e.scrollHeight > e.clientHeight + 4 && getComputedStyle(e).overflowY !== 'visible').map((e) => `${e.className} ${e.scrollTop}/${e.scrollHeight - e.clientHeight}`), sayfa: `${scrollY}/${document.documentElement.scrollHeight - innerHeight}` }; }));
+await b.close();

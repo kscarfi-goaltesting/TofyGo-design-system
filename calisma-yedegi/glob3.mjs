@@ -1,0 +1,10 @@
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('/home/user/tofygo-design-system/packages/react/package.json')('playwright');
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1280, height: 1000 } });
+await p.goto(`http://127.0.0.1:6022/storybook/iframe.html?viewMode=docs&id=button--belge&globals=platform:native`); await p.waitForTimeout(5000);
+console.log(await p.evaluate(() => { const el = document.querySelector('.doc-stage'); const out = [];
+  const k = Object.keys(el.querySelector('.doc-stage__views')).find((n) => n.startsWith('__reactFiber$')); let f = el.querySelector('.doc-stage__views')[k];
+  const walk = (x, d) => { if (!x || d > 7) return; out.push(' '.repeat(d) + (x.type?.name ?? x.type?.displayName ?? (typeof x.type === 'string' ? x.type : typeof x.type))); walk(x.child, d + 1); if (d) walk(x.sibling, d); };
+  walk(f, 0); return out.slice(0, 40).join('\n') + '\n' + document.querySelectorAll('.doc-stage').length + '\n' + el.querySelector('[role=radio][aria-checked=true]')?.textContent + '\n' + el.querySelector('.doc-stage__views').innerHTML.slice(0, 400); }));
+await b.close();

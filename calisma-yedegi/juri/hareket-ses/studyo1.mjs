@@ -1,0 +1,18 @@
+import { open, doc, DIR } from './ortak.mjs'
+const { browser, context } = await open({ viewport: { width: 1280, height: 800 } })
+const page = await context.newPage()
+const errs = []; const net = []
+page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text().slice(0, 160)) })
+page.on('pageerror', (e) => errs.push('PAGEERR ' + String(e).slice(0, 160)))
+page.on('request', (r) => { if (/\.(m4a|mp3|ogg|wav|lottie|json)(\?|$)/.test(r.url())) net.push(r.url().split('/').pop()) })
+await page.goto(doc('temel-ses--belge'), { waitUntil: 'load' })
+await page.waitForTimeout(2500)
+console.log('acilista inen', net)
+const st = await page.evaluate(() => { const out = []; const w = document.querySelectorAll('[class*=studio]'); w.forEach((e) => { const r = e.getBoundingClientRect(); out.push([e.className.baseVal ?? e.className, Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)].join(' ')) }); return out.slice(0, 60) })
+console.log(st.join('\n'))
+await page.evaluate(() => document.querySelector('[class*=studio]').scrollIntoView({ block: 'start' }))
+await page.waitForTimeout(1500)
+await page.screenshot({ path: `${DIR}/studyo-1280.png` })
+console.log('durum', await page.evaluate(() => document.querySelector('[class*=studio]').innerText.slice(0, 1800)))
+console.log('hata', errs)
+await browser.close()

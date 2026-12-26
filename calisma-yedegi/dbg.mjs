@@ -1,0 +1,12 @@
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('/home/user/tofygo-design-system/packages/react/package.json')('playwright');
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 390, height: 700 } });
+p.on('pageerror', (e) => console.log('PE', e.message.slice(0,400))); p.on('console', (m) => console.log(m.type(), m.text().slice(0,400)));
+p.on('requestfailed', r => console.log('RF', r.url().slice(0,200)));
+const t=Date.now();
+await p.goto(`http://127.0.0.1:6006/iframe.html?id=${process.argv[2]}&viewMode=story`, { waitUntil: 'load', timeout: 40000 });
+console.log('load', Date.now()-t);
+await p.waitForTimeout(20000);
+console.log(await p.evaluate(() => document.body.className + ' | ' + (document.querySelector('#storybook-root')?.innerHTML ?? '').slice(0, 400)+'|'+document.body.innerText.slice(0,500)));
+await b.close();

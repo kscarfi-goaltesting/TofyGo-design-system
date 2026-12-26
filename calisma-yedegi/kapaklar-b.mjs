@@ -1,0 +1,11 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+import { readdirSync, readFileSync } from 'node:fs';
+const dir = '/home/user/tofygo-design-system/kitap/.gitbook/assets/kapak/';
+const only = process.argv.slice(3);
+const files = readdirSync(dir).filter((n) => n.endsWith('-dar.webp') && !n.startsWith('ekranlar-') && (!only.length || only.some((o) => n.startsWith(o))));
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+const p = await b.newPage({ viewport: { width: 1800, height: 1000 } });
+await p.setContent(`<body style="margin:8px;background:#C8F0D0;font:11px sans-serif"><div style="columns:12;column-gap:8px">${files.map((f) => `<figure style="margin:0 0 10px;break-inside:avoid"><img src="data:image/webp;base64,${readFileSync(dir + f).toString('base64')}" style="width:100%;display:block;outline:1px solid #0002"><figcaption>${f.replace('--default-dar.webp', '')}</figcaption></figure>`).join('')}</div>`);
+await p.waitForTimeout(500);
+await p.screenshot({ path: process.argv[2], fullPage: true });
+await b.close();

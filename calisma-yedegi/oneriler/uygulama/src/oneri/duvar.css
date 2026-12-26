@@ -1,0 +1,252 @@
+/*
+ * Bileşen duvarı. Kitabın kendi stilinin üstüne eklenir: kart, resim, sekme ve alan kitabın sınıflarıdır.
+ * Kırılımlar da kitabınkilerdir: `govde` kabı.
+ */
+/* Süzünce sayfa kısalır. Tarayıcı yeri kendi tutmaya kalkmasın: sonuçların başına öneri götürür. */
+html {
+  overflow-anchor: none;
+}
+
+.govde[data-duvar] {
+  max-inline-size: calc(var(--ds-size-content-wide) + var(--ds-space-xl) * 2);
+}
+
+.govde[data-duvar] > .kartlar,
+.govde[data-duvar] > .bolum > h2,
+.govde[data-duvar='duvar'] > .bolum {
+  display: none;
+}
+
+.govde[data-duvar] > p:first-child {
+  max-inline-size: var(--k-olcu);
+}
+
+.govde[data-duvar] > .bolum {
+  margin-block-start: 0;
+}
+
+/* Boş duran sağ sütun duvarın olur: içerik 328 ile 1256 arasındadır. */
+@container ana (width >= token(breakpoint.lg)) {
+  .ic:has(> .govde[data-duvar]) {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline-end: 0;
+  }
+
+  .govde[data-duvar] {
+    padding-inline-end: var(--ds-space-md);
+  }
+}
+
+/* ─── Süzgeç satırı ─────────────────────────────────────────────── */
+.on-duvar__ust {
+  position: sticky;
+  z-index: var(--ds-layer-sticky);
+  inset-block-start: var(--k-ust);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-xs);
+  align-items: center;
+  /* Kartın odak halkası satırın altından çıkmasın diye zemin iki yana taşar. */
+  margin-inline: calc(var(--ds-space-xs) * -1);
+  padding: var(--ds-space-xs);
+  background-color: var(--ds-surface-canvas);
+}
+
+.on-duvar__ara {
+  position: relative;
+  flex: 1 0 100%;
+  max-inline-size: none;
+}
+
+.on-duvar__ara .ikon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--ds-space-sm);
+  margin-block: auto;
+  color: var(--ds-text-soft);
+  pointer-events: none;
+}
+
+.on-duvar__ara input {
+  inline-size: 100%;
+  padding-inline-start: calc(var(--ds-space-sm) + var(--ds-size-icon-sm) + var(--ds-space-xs));
+}
+
+.on-duvar__kitle {
+  flex: 1;
+  gap: calc(var(--ds-space-xs) / 2);
+}
+
+/* Kitabın sekmesiyle aynı görünür; burada sayfa değil süzgeç seçilir, bu yüzden basılı butondur. */
+.on-duvar__kitle button {
+  flex: 1 0 auto;
+  min-block-size: var(--ds-size-control-md);
+  padding: 0 var(--ds-space-xs);
+  border: var(--ds-line-width-control) solid transparent;
+  border-radius: var(--ds-radius-control-md);
+  background: none;
+  color: var(--ds-text-on-neutral);
+  font: var(--ds-type-control-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.on-duvar__kitle [aria-pressed='true'] {
+  border-color: var(--ds-segmented-control-ground-border);
+  background-color: var(--ds-segmented-control-ground);
+  color: var(--ds-text-default);
+}
+
+.on-duvar__sayi {
+  color: var(--ds-text-soft);
+}
+
+.on-duvar__gorunum {
+  min-inline-size: 6.75rem; /* token-dışı: “Liste” ve “Duvar” aynı ende; sözü değişince satır oynamaz */
+}
+
+@container govde (width < token(breakpoint.md)) {
+  /* Dar ekranda kaydırınca yalnızca ikinci sıra kalır. Alan odaktayken satırın tamamı görünür. */
+  .on-duvar__ust:not(:has(input:focus)) {
+    inset-block-start: calc(var(--k-ust) - var(--ds-size-control-md) - var(--ds-space-xs));
+  }
+
+  .on-duvar__sayi {
+    display: none;
+  }
+
+  .on-duvar__gorunum {
+    inline-size: var(--ds-size-control-md);
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  .on-duvar__gorunum span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Yazısı büyütülmüş telefonda satır ekranın yarısını tutmasın: sayfayla birlikte kayar. */
+@container govde (width < 20rem) {
+  .on-duvar__ust {
+    position: static;
+  }
+}
+
+@container govde (width >= token(breakpoint.md)) {
+  .on-duvar__ust {
+    gap: var(--ds-space-sm);
+  }
+
+  .on-duvar__ara {
+    flex: 1 1 12rem; /* token-dışı: arama alanı; yer varsa büyür */
+  }
+
+  .on-duvar__kitle {
+    flex: none;
+  }
+
+  .on-duvar__kitle button {
+    padding-inline: var(--ds-space-sm);
+  }
+}
+
+@container govde (width < token(breakpoint.lg)) {
+  .on-duvar__uzun {
+    display: none;
+  }
+}
+
+/* ─── Duvar ─────────────────────────────────────────────────────── */
+.on-duvar__duvar {
+  animation: on-duvar-belir var(--ds-motion-fade);
+}
+
+/* Aynı kare, öbür ad: süzgeç değişince yeniden başlasın diye. */
+.on-duvar__duvar[data-tur='1'] {
+  animation-name: on-duvar-yenile;
+}
+
+@keyframes on-duvar-belir {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes on-duvar-yenile {
+  from {
+    opacity: 0;
+  }
+}
+
+.on-duvar__grup {
+  padding-block-start: var(--ds-space-md);
+}
+
+.on-duvar__grup + .on-duvar__grup {
+  padding-block-start: var(--ds-space-xl);
+}
+
+h2.on-duvar__baslik {
+  font: var(--ds-type-title-narrow);
+}
+
+.on-duvar__baslik span {
+  color: var(--ds-text-soft);
+}
+
+.on-duvar__izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(11rem, 50% - var(--ds-space-sm) / 2), 1fr)); /* token-dışı: kartın en küçük eni. Tablette ve masaüstünde dört, darda iki sütun */
+  gap: var(--ds-space-sm);
+  margin-block-start: var(--ds-space-sm);
+}
+
+/* Yazısı büyütülmüş telefonda uzun ad kesilmesin. */
+@container govde (width < 20rem) {
+  .on-duvar__izgara {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.on-duvar__kart {
+  scroll-margin-block-start: calc(var(--k-ust) + var(--ds-size-control-xl) + var(--ds-space-sm));
+}
+
+/* Görseli olmayan parçanın yerinde pati durur; o da aynı orandadır. */
+.on-duvar__resim {
+  display: block;
+  block-size: auto;
+  min-block-size: 0;
+  aspect-ratio: 3 / 2;
+}
+
+.on-duvar__resim > .pati {
+  inline-size: 40%;
+  margin: 15% 30%;
+  color: var(--k-pati);
+}
+
+.kart .on-duvar__ad {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  min-block-size: 3.75rem; /* token-dışı: iki satırlık ad; bütün kartlar aynı boyda */
+  padding: var(--ds-space-xs) var(--ds-space-sm);
+  font: var(--ds-type-control-md);
+}
+
+.on-duvar__bos {
+  display: grid;
+  gap: var(--ds-space-md);
+  justify-items: start;
+  padding-block: var(--ds-space-lg);
+}
+
+.on-duvar__bos > ul {
+  inline-size: 100%;
+}

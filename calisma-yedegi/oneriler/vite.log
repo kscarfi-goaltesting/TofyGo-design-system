@@ -1,0 +1,188 @@
+
+  VITE v8.4.5  ready in 161 ms
+
+  ➜  Local:   http://127.0.0.1:6040/
+11:05:42 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:05:42 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/FeedbackBar/FeedbackBar.tsx
+11:05:56 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:06:46 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:06:46 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/LessonProgress/LessonProgress.tsx
+11:06:51 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:06:51 AM [vite] (client) hmr update /src/ekran.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/DateRangePicker/DateRangePicker.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/FilterBar/FilterBar.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/ScreenTransition/ScreenTransition.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/internal/overlay.tsx
+11:06:58 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:06:58 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:08:25 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:08:29 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:08:29 AM [vite] (client) hmr update /src/ekran.tsx, /src/damga/Damga.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/DateRangePicker/DateRangePicker.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/FilterBar/FilterBar.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/ScreenTransition/ScreenTransition.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/internal/overlay.tsx
+11:09:34 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:09:51 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:09:51 AM [vite] (client) hmr update /src/ekran.tsx, /src/damga/Damga.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/DateRangePicker/DateRangePicker.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/FilterBar/FilterBar.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/ScreenTransition/ScreenTransition.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/internal/overlay.tsx
+11:10:43 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:10:44 AM [vite] (client) hmr update /src/damga/Damga.tsx
+11:10:44 AM [vite] (client) hmr update /src/damga/damga.css
+11:10:53 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:11:00 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:11:07 AM [vite] (client) hmr update /src/damga/Damga.tsx
+11:11:13 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:11:28 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:13:00 AM [vite] (client) hmr update /src/damga/damga.css
+11:13:00 AM [vite] (client) hmr update /src/damga/Damga.tsx
+11:13:00 AM [vite] (client) hmr update /src/sokak/Sokak.tsx
+11:13:00 AM [vite] (client) hmr update /src/sokak/sokak.css
+11:13:00 AM [vite] (client) hmr update /src/ezgi/ezgi.css
+11:13:00 AM [vite] (client) hmr update /src/ezgi/Ezgi.tsx
+11:14:02 AM [vite] (client) page reload index.html
+11:14:03 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:15:23 AM [vite] (client) hmr update /src/ezgi/ezgi.css
+11:15:23 AM [vite] (client) hmr update /src/damga/Damga.tsx
+11:18:40 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:22:45 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:23:45 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/OfflineState/OfflineState.tsx
+11:23:45 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:24:17 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:25:08 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:25:21 AM [vite] (client) hmr update /src/ezgi/ezgi.css
+11:25:36 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:25:38 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:25:40 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:25:42 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:25:42 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:25:48 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:25:48 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:25:55 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:25:55 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:26:00 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:26:02 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:26:02 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/HiddenObject/HiddenObject.tsx
+11:26:16 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/HiddenObject/HiddenObject.tsx
+11:26:21 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:26:21 AM [vite] (client) page reload /home/user/tofygo-design-system/packages/tokens/dist/index.js
+11:27:11 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:30:30 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/InkCounter/InkCounter.tsx
+11:30:30 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:30:30 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/VisitedDays/VisitedDays.tsx
+11:30:30 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:30:30 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/SkillProgress/SkillProgress.tsx
+11:30:30 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:33:59 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:34:00 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:35:34 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:35:34 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/SkillProgress/SkillProgress.tsx
+11:35:45 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:35:45 AM [vite] (client) page reload /home/user/tofygo-design-system/packages/tokens/dist/index.js
+11:35:59 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:37:05 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:37:21 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:37:21 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:37:35 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:37:35 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:37:49 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:42:53 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:42:53 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/Stamp/Stamp.tsx
+11:42:57 AM [vite] (client) hmr update /src/ekran.tsx
+11:42:57 AM [vite] (client) hmr update /src/sayfa/Sayfa.tsx
+11:42:57 AM [vite] (client) hmr update /src/sayfa/Cerceve.tsx
+11:42:57 AM [vite] (client) hmr update /src/sayfa/Sayfa.tsx
+11:42:57 AM [vite] (client) page reload index.html
+11:42:57 AM [vite] (client) page reload ekran.html
+11:43:09 AM [vite] (client) hmr update /src/oneri/deneme.tsx, /src/ekran.tsx
+11:43:21 AM [vite] changed tsconfig file detected: /tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+11:44:45 AM [vite] (client) warning: [TSCONFIG_ERROR] Failed to load tsconfig '../tsconfig.base.json': Tsconfig not found
+
+  Plugin: vite:oxc
+  File: /tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/src/ekran.tsx
+11:44:50 AM [vite] (client) warning: [TSCONFIG_ERROR] Failed to load tsconfig '../tsconfig.base.json': Tsconfig not found
+
+  Plugin: vite:oxc
+  File: /tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/src/damga/Damga.tsx
+11:46:19 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:46:49 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:46:50 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:46:56 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:47:36 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:47:36 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:47:48 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:47:48 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:48:57 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/SpellRow/SpellRow.tsx
+11:50:44 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+11:50:54 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/Tabs/Tabs.tsx
+11:52:57 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/Tabs/Tabs.tsx
+11:53:20 AM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/Tabs/Tabs.tsx
+11:57:24 AM [vite] (client) page reload /home/user/tofygo-design-system/packages/core/src/logic/celebration-timeline.ts
+12:05:26 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+12:07:04 PM [vite] (client) page reload /home/user/tofygo-design-system/packages/core/src/logic/stamp.ts
+12:07:04 PM [vite] (client) page reload /home/user/tofygo-design-system/packages/core/src/logic/city-window.ts
+12:07:04 PM [vite] (client) page reload /home/user/tofygo-design-system/packages/art/src/load.ts
+12:07:08 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/SpeakButton/SpeakButton.tsx
+12:07:08 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+12:13:00 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+12:13:06 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+12:13:07 PM [vite] (client) hmr update /src/ekran.tsx
+12:13:07 PM [vite] (client) page reload /home/user/tofygo-design-system/packages/core/src/logic/effects.ts
+12:13:07 PM [vite] (client) hmr update /src/ekran.tsx
+12:14:13 PM [vite] (client) page reload /home/user/tofygo-design-system/packages/core/src/logic/effects.ts
+12:14:13 PM [vite] (client) hmr update /src/ekran.tsx
+12:14:13 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/AppProvider/AppProvider.tsx
+12:14:13 PM [vite] (client) page reload /home/user/tofygo-design-system/packages/core/src/logic/speech.ts
+12:16:24 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/CoachMark/CoachMark.tsx
+12:19:53 PM [vite] (client) hmr update /src/ekran.tsx
+12:19:53 PM [vite] (client) hmr update /src/ekran.tsx
+12:19:53 PM [vite] (client) page reload /home/user/tofygo-design-system/packages/core/src/logic/effects.ts
+12:19:53 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/SoundSettings/SoundSettings.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/SoundWelcome/SoundWelcome.tsx
+12:19:53 PM [vite] (client) hmr update /src/ekran.tsx
+12:19:58 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+12:22:05 PM [vite] (client) page reload /home/user/tofygo-design-system/packages/core/src/logic/effects.ts
+12:22:05 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/SoundSettings/SoundSettings.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/SoundWelcome/SoundWelcome.tsx
+12:24:15 PM [vite] (client) hmr update /src/ekran.tsx
+12:24:30 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/OfflineState/OfflineState.tsx
+12:24:30 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/LoadingState/LoadingState.tsx
+12:25:38 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+12:27:08 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+12:27:38 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/OfflineState/OfflineState.tsx
+12:27:46 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+12:28:02 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/OfflineState/OfflineState.tsx
+12:28:09 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/OfflineState/OfflineState.tsx
+12:28:09 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/LoadingState/LoadingState.tsx
+12:28:15 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/LoadingState/LoadingState.tsx
+12:33:08 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+12:33:08 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+12:34:15 PM [vite] (client) warning: [TSCONFIG_ERROR] Failed to load tsconfig '../tsconfig.base.json': Tsconfig not found
+
+  Plugin: vite:oxc
+  File: /tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/src/sayfa.tsx
+12:34:15 PM [vite] (client) warning: [TSCONFIG_ERROR] Failed to load tsconfig '../tsconfig.base.json': Tsconfig not found
+
+  Plugin: vite:oxc
+  File: /tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/src/sayfa/Sayfa.tsx
+12:34:15 PM [vite] (client) warning: [TSCONFIG_ERROR] Failed to load tsconfig '../tsconfig.base.json': Tsconfig not found
+
+  Plugin: vite:oxc
+  File: /tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/src/sayfa/Cerceve.tsx
+12:34:15 PM [vite] (client) warning: [TSCONFIG_ERROR] Failed to load tsconfig '../tsconfig.base.json': Tsconfig not found
+
+  Plugin: vite:oxc
+  File: /tmp/claude-0/s/845220281294/scratchpad/oneriler/uygulama/src/sayfa/veri.ts
+12:37:45 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/OfflineState/OfflineState.tsx
+12:38:10 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/TaskStars/TaskStars.tsx
+12:39:42 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/OfflineState/OfflineState.tsx
+12:39:47 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/OfflineState/OfflineState.tsx
+12:49:21 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+12:49:21 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/SpeakButton/SpeakButton.tsx
+12:57:17 PM [vite] (client) hmr update /src/ekran.tsx
+12:57:17 PM [vite] (client) hmr update /src/ekran.tsx
+12:57:17 PM [vite] (client) hmr update /src/ekran.tsx
+12:57:17 PM [vite] (client) page reload /home/user/tofygo-design-system/packages/core/src/logic/effects.ts
+12:57:51 PM [vite] (client) page reload /home/user/tofygo-design-system/packages/core/src/logic/effects.ts
+12:57:51 PM [vite] (client) page reload /home/user/tofygo-design-system/packages/react/src/internal/reduced-motion.ts
+12:57:51 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/AppProvider/AppProvider.tsx
+1:07:08 PM [vite] (client) page reload /home/user/tofygo-design-system/packages/core/src/logic/timing.ts
+1:08:48 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+1:08:48 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/Tabs/Tabs.tsx, /@fs/home/user/tofygo-design-system/packages/react/src/ScrollArea/ScrollArea.tsx
+1:09:25 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/internal/SvgArt.tsx
+1:09:25 PM [vite] (client) page reload /home/user/tofygo-design-system/packages/core/src/logic/timing.ts
+1:17:11 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+1:17:11 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+1:17:11 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/internal/overlay.tsx
+1:17:11 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/styles.css
+1:17:11 PM [vite] (client) hmr update /@fs/home/user/tofygo-design-system/packages/react/src/internal/notice.tsx
+1:17:11 PM [vite] (client) page reload /home/user/tofygo-design-system/packages/core/src/components/Button.ts

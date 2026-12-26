@@ -1,0 +1,11 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+page.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log(m.type(), m.text().slice(0, 300)));
+page.on('pageerror', (e) => console.log('pageerror', e.message.slice(0, 400)));
+page.on('response', (r) => r.status() >= 400 && console.log(r.status(), r.url().slice(0, 200)));
+page.on('requestfailed', (r) => console.log('düştü', r.url().slice(0, 160), r.failure()?.errorText));
+await page.goto(`${process.argv[2]}/iframe.html?id=ekranlar-cevap--default&viewMode=story&globals=theme:light`, { waitUntil: 'load' });
+await page.waitForTimeout(6000);
+console.log((await page.evaluate(() => document.body.innerText)).slice(0, 600));
+await browser.close();

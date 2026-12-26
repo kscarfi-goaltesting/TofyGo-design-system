@@ -1,0 +1,13 @@
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('/home/user/tofygo-design-system/package.json')('playwright');
+const [url, wait='8000'] = process.argv.slice(2);
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }); const p = await b.newPage({ viewport: { width: 1280, height: 844 } });
+p.on('console', (m) => { if (['error','warning'].includes(m.type())) console.log(m.type(), m.text().slice(0, 400)); });
+p.on('pageerror', (e) => console.log('PAGEERROR', String(e).slice(0, 600)));
+p.on('requestfailed', (r) => console.log('FAILED', r.url().slice(0, 160), r.failure()?.errorText));
+p.on('response', (r) => { if (r.status() >= 400) console.log(r.status(), r.url().slice(0, 200)); });
+const t = Date.now();
+await p.goto(url, { waitUntil: 'load' });
+await p.waitForFunction(() => document.body.classList.contains('sb-show-main'), null, { timeout: +wait }).catch(() => console.log('hikâye açılmadı'));
+console.log('ms', Date.now() - t, await p.evaluate(() => document.body.className));
+await b.close();

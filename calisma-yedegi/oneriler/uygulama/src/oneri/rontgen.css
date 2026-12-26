@@ -1,0 +1,206 @@
+/* Storybook belgesinin içine girer. Numara, çizgi ve çerçeve o sayfanın anatomi çizimindekilerle aynıdır. */
+.doc-screens {
+  position: relative;
+}
+
+.on-rontgen {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.on-rontgen :is(a, button, .on-rontgen__anahtar) {
+  pointer-events: auto;
+}
+
+/* Anahtar sahnenin sağ üstünde, telefonun üst kenarı hizasında durur; ilk ad onun altından başlar. */
+.on-rontgen__anahtar {
+  inline-size: 13.5rem;
+  max-inline-size: 100%;
+}
+
+.on-rontgen > .on-rontgen__anahtar {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: var(--ds-space-md);
+}
+
+/* Yanlarda yer yoksa anahtar cihazın üstüne, adlar altına iner. Zemin sahneninkidir. */
+.on-rontgen__ust,
+.on-rontgen__alt {
+  padding-inline: var(--ds-space-sm);
+  background-color: var(--ds-surface-sunken);
+}
+
+.on-rontgen__ust:not(:empty) {
+  padding-block-start: var(--ds-space-sm);
+}
+
+.on-rontgen__alt:not(:empty) {
+  padding-block-end: var(--ds-space-md);
+}
+
+/* Yer, çizgi ve ad */
+.on-rontgen__adlar {
+  display: grid;
+  gap: var(--ds-space-xs);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.on-rontgen__adlar[data-yanda] {
+  display: contents;
+}
+
+.on-rontgen__adlar li {
+  position: relative;
+  display: flex;
+  gap: var(--ds-space-sm);
+  align-items: center;
+  min-block-size: 3.5rem;
+  padding-inline: var(--ds-space-sm);
+  border: var(--ds-line-width-selected) solid transparent;
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-surface-raised);
+}
+
+.on-rontgen__adlar[data-yanda] li {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  inline-size: var(--_en);
+  min-block-size: var(--_boy);
+  transform: translate(var(--_x), var(--_y));
+}
+
+.on-rontgen__adlar li[data-secili] {
+  border-color: var(--ds-border-selected);
+  background-color: var(--ds-fill-primary-subtle);
+}
+
+.on-rontgen__adlar a {
+  color: var(--ds-text-default);
+  font: var(--ds-type-control-md);
+  text-decoration: none;
+}
+
+/* Satırın tamamı bağdır. */
+.on-rontgen__adlar a::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--ds-line-width-selected));
+  border-radius: inherit;
+}
+
+.on-rontgen__adlar li[data-etkin] a {
+  color: var(--ds-text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.25em; /* token-dışı: yazıyla büyür */
+}
+
+.on-rontgen__adlar a:focus-visible {
+  outline: none;
+}
+
+.on-rontgen__adlar a:focus-visible::after {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
+}
+
+.on-rontgen__cizgiler {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  stroke: var(--ds-text-default);
+  stroke-width: 2;
+}
+
+/* Yazı büyüyünce daire de büyür: rakam kesilmez. */
+:is(.on-rontgen, .on-rontgen__alt) .doc-anatomy__number {
+  inline-size: calc(0.75rem + 20px); /* token-dışı: 16 px yazıda 32 px, %200 yazıda 44 */
+  block-size: calc(0.75rem + 20px); /* token-dışı */
+  font-size: calc(0.5rem + 7px); /* token-dışı: 16 px yazıda 15 px */
+}
+
+/* Numara cihazın çerçevesindedir: ekranın içini örtmez. */
+.on-rontgen__numara {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  translate: calc(var(--_x) - 50%) calc(var(--_y) - 50%);
+  cursor: pointer;
+}
+
+.on-rontgen__numara::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--ds-offset-touch));
+}
+
+.on-rontgen__numara:focus-visible {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
+}
+
+.on-rontgen__ekran {
+  position: absolute;
+  overflow: clip;
+  border-radius: var(--ds-radius-card);
+}
+
+/* Basılan parçanın adı, çerçevesinin altında. */
+.on-rontgen .on-rontgen__etiket {
+  position: absolute;
+  display: grid;
+  align-items: center;
+  min-block-size: var(--ds-size-touch);
+  padding-inline: var(--ds-space-sm);
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-text-default);
+  color: var(--ds-surface-canvas);
+  font: var(--ds-type-control-md);
+  text-decoration: none;
+}
+
+.on-rontgen .on-rontgen__etiket:not([data-basilir]) {
+  pointer-events: none;
+}
+
+/* Açılış: hepsi birlikte. */
+.on-rontgen__numara,
+.on-rontgen__adlar li,
+.on-rontgen__cizgiler,
+.on-rontgen__ekran {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--ds-motion-close), scale var(--ds-motion-close), visibility 0s 180ms;
+}
+
+.on-rontgen__numara {
+  scale: 0.5;
+}
+
+[data-acik] :is(.on-rontgen__numara, .on-rontgen__adlar li, .on-rontgen__cizgiler, .on-rontgen__ekran) {
+  opacity: 1;
+  visibility: visible;
+  scale: 1;
+  transition: opacity var(--ds-motion-appear), scale var(--ds-motion-appear);
+}
+
+@starting-style {
+  [data-acik] :is(.on-rontgen__numara, .on-rontgen__adlar li, .on-rontgen__cizgiler, .on-rontgen__ekran) {
+    opacity: 0;
+  }
+
+  [data-acik] .on-rontgen__numara {
+    scale: 0.5;
+  }
+}

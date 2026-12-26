@@ -1,0 +1,12 @@
+import { readFileSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { createRequire } from 'node:module'; import { execFileSync } from 'node:child_process';
+const require = createRequire('/home/user/tofygo-design-system/packages/react/build/css.ts');
+const { transform } = require('lightningcss'); const postcss = require('postcss'); const tg = (await import(require.resolve('@tofygo/tokens/postcss'))).default;
+const base = 'packages/react/src/'; const cwd = '/home/user/tofygo-design-system';
+const old = (f) => { try { return execFileSync('git', ['show', `origin/main:${base}${f}`], { cwd, stdio: ['ignore', 'pipe', 'ignore'] }).toString(); } catch { return ''; } };
+const now = (f) => readFileSync(`${cwd}/${base}${f}`, 'utf8');
+const list = (css) => [...css.matchAll(/@import\s+['"]\.\/([^'"]+)['"]/g)].map((m) => m[1]);
+const g = (s) => gzipSync(s, { level: 9 }).length;
+const run = async (read) => { const parts = []; for (const f of list(read('styles.css'))) { const css = (await postcss([tg()]).process(read(f), { from: `${cwd}/${base}${f}` })).css; parts.push([f, transform({ filename: f, code: Buffer.from(css), minify: true }).code.toString()]); } const total = g(parts.map((p) => p[1]).join('')); return { total, share: Object.fromEntries(parts.map(([f, c]) => [f, [c.length, total - g(parts.filter((p) => p[0] !== f).map((p) => p[1]).join(''))]])) }; };
+const [a, b] = [await run(old), await run(now)]; console.log('eski', a.total, 'yeni', b.total);
+const rows = Object.keys(b.share).map((f) => [f, b.share[f][1] - (a.share[f]?.[1] ?? 0), b.share[f][0] - (a.share[f]?.[0] ?? 0)]).sort((x, y) => y[1] - x[1]);
+for (const r of rows.slice(0, 26)) console.log(String(r[1]).padStart(5), String(r[2]).padStart(6), r[0]);

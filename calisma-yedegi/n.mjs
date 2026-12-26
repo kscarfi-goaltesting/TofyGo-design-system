@@ -1,0 +1,11 @@
+import { createRequire } from 'node:module';
+import {readFileSync} from 'node:fs';
+const { chromium } = createRequire('/home/user/tofygo-design-system/packages/react/package.json')('playwright');
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1200, height: 1700 }});
+await p.goto('http://127.0.0.1:6007/iframe.html?id=select--default&viewMode=story');await p.waitForTimeout(4000);
+console.log(await p.evaluate(()=>document.querySelector('#storybook-root').innerHTML.slice(0,400)));
+const A='/home/user/tofygo-design-system/kitap/.gitbook/assets/';
+const L=['bilesen/button/parcalar','bilesen/button/keep-enabled-yap','bilesen/button/accent-on-dark-yapma','bilesen/button/accent-on-dark-yap','kapak/select--default','kapak/select--default-native','kapak/button--primary-dar','bilesen/select/parcalar','temel/koyu-mod/ekran-acik','temel/koyu-mod/ekran-koyu','temel/koyu-mod/ic-ice','temel/renk/gorme-normal','temel/renk/gorme-gri','temel/renk/kelime-yapma'];
+await p.setContent('<body style="display:flex;flex-wrap:wrap;gap:12px;align-items:start;background:#ddd">'+L.flatMap(l=>[l,l+'-koyu']).map(l=>`<div style="font:10px Arial">${l}<br><img style="max-width:270px" src="data:image/webp;base64,${readFileSync(A+l+'.webp').toString('base64')}"></div>`).join(''));
+await p.waitForTimeout(500);await p.screenshot({path:'/tmp/claude-0/s/845220281294/scratchpad/kitap/g.png'});await b.close();

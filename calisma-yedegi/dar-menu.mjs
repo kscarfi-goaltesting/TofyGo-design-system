@@ -1,0 +1,11 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+await p.goto('http://127.0.0.1:6006/iframe.html?id=side-navigation--overview&viewMode=story', { waitUntil: 'load' });
+await p.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount);
+await p.waitForTimeout(3000);
+const look = () => p.evaluate(() => [...document.querySelectorAll('.ds-logo__icon')].map((i) => [i.outerHTML.length, i.childElementCount, Math.round(i.getBoundingClientRect().y)]));
+console.log(JSON.stringify(await look()));
+await p.mouse.wheel(0, 600); await p.waitForTimeout(800);
+console.log(JSON.stringify(await look()));
+await b.close();

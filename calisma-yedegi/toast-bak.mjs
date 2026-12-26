@@ -1,0 +1,11 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+await p.goto('http://127.0.0.1:6007/iframe.html?id=toast--live&viewMode=story&globals=motion:reduce', { waitUntil: 'load' });
+await p.waitForSelector('#storybook-root [role=button], #storybook-root button');
+await p.waitForTimeout(500);
+await p.locator('#storybook-root').locator('[role=button], button').first().click();
+await p.waitForTimeout(700);
+console.log(await p.evaluate(() => [...document.body.children].filter((e) => !/SCRIPT|STYLE/.test(e.tagName) && e.textContent.trim() && e.checkVisibility()).map((e) => `${e.tagName}#${e.id} ${e.textContent.slice(0, 160)}`)));
+console.log(await p.evaluate(() => [...document.querySelectorAll('[aria-live],[role=status],[role=alert]')].map((e) => [e.getAttribute('aria-live'), e.getAttribute('role'), e.checkVisibility(), e.textContent.slice(0, 80), document.querySelector('#storybook-root').contains(e)])));
+await b.close();

@@ -1,0 +1,99 @@
+.sokak {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--ds-space-md);
+  min-block-size: 0;
+}
+.sokak__sahne {
+  position: relative;
+  flex: 1 1 260px;
+  min-block-size: 240px;
+  margin-inline: calc(-1 * var(--ds-space-md));
+  border-radius: var(--ds-radius-card);
+  overflow: clip;
+}
+.sokak__sahne > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+/* Aynı çizim, paletin gece tonları. */
+.sokak-sky {
+  fill: #2f1d52;
+}
+.sokak-isik {
+  transition: transform 90ms linear;
+}
+.sokak-isik[data-ring='0'] {
+  fill: #3a2462;
+}
+.sokak-isik[data-ring='1'] {
+  fill: #4a3175;
+}
+.sokak-isik[data-ring='2'] {
+  fill: #6b529b;
+}
+.sokak-line {
+  fill: #9c86cc;
+}
+.sokak-wall {
+  fill: #5b4386;
+}
+.sokak-house {
+  fill: #6b529b;
+}
+.sokak-leaf {
+  fill: #633da4;
+}
+.sokak-post {
+  fill: #f2695a;
+}
+.sokak-dark {
+  fill: #241640;
+}
+.sokak-cam {
+  fill: #241640;
+  transition: fill 110ms linear;
+}
+.sokak-cam[data-lit] {
+  fill: #ffd966;
+}
+.sokak-cam--lamba {
+  fill: #5b4386;
+}
+.sokak__alt {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--ds-space-md);
+  min-block-size: 280px;
+  text-align: center;
+}
+.sokak[data-wide] .sokak__alt {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ds-space-xl);
+  min-block-size: 190px;
+}
+.sokak[data-wide] .sokak__soz {
+  justify-self: end;
+  text-align: end;
+}
+.sokak[data-wide] .sokak__alt > :last-child:not(.sokak__son) {
+  justify-self: start;
+}
+.sokak[data-wide] .sokak__son {
+  grid-column: 1 / -1;
+}
+.sokak__soz,
+.sokak__son {
+  display: grid;
+  gap: var(--ds-space-xs);
+}
+.sokak__tofy {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 12%;
+}

@@ -1,0 +1,12 @@
+import { chromium } from '/home/user/tofygo-design-system/node_modules/playwright/index.mjs';
+const [,, out, width = '1280', theme = 'light', height = '1400'] = process.argv;
+const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: Number(width), height: Number(height) } });
+page.on('pageerror', (e) => console.log('HATA', e.message.slice(0, 300)));
+page.on('console', (m) => m.type() === 'error' && console.log('konsol', m.text().slice(0, 240)));
+await page.goto(`${process.env.BASE ?? 'http://127.0.0.1:6050/TofyGo-design-system/storybook'}/iframe.html?id=temel-markalar--belge&viewMode=docs&globals=theme:${theme}`, { waitUntil: 'domcontentloaded' });
+await page.locator('.doc-brands__one').first().waitFor({ timeout: 25000 });
+await page.waitForTimeout(6000);
+await page.screenshot({ path: out, fullPage: false });
+console.log(await page.evaluate(() => ({ tasma: document.documentElement.scrollWidth - innerWidth, tablo: document.querySelector('.doc-table')?.innerText.slice(0, 900) })));
+await browser.close();

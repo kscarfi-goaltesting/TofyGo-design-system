@@ -1,0 +1,2 @@
+import fs from 'node:fs';const f=process.argv[2],n=+(process.argv[3]||15),only=process.argv[4];const r=JSON.parse(fs.readFileSync(f));const c={};for(const x of r)for(const m of x.messages??x.warnings){(c[m.ruleId??m.rule]??=[]).push((x.filePath??x.source).replace(process.cwd()+"/","")+":"+m.line+" "+(m.message??m.text).split("\n")[0].slice(0,190))}
+console.log(r.length);for(const k in c){if(only&&!k.includes(only))continue;console.log(k,c[k].length);c[k].slice(0,n).forEach(x=>console.log("   ",x))}

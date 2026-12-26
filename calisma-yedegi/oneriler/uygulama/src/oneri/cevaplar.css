@@ -1,0 +1,106 @@
+/* Kitabın sayfasına eklenir: kitabın kendi sınıfları ve token'ları oradadır. */
+.on-cevaplar {
+  display: grid;
+  gap: var(--ds-space-sm);
+}
+
+.on-cevaplar > p {
+  margin: 0;
+}
+
+.on-cevaplar__durumlar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); /* token-dışı: telefonda iki sütun, büyük yazıda bir */
+  gap: var(--ds-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.on-cevaplar__durumlar > li {
+  display: grid;
+  margin: 0;
+}
+
+.on-cevaplar__durumlar button {
+  min-block-size: var(--ds-size-control-md);
+  padding: var(--ds-space-xs) var(--ds-space-sm);
+  border: var(--ds-line-width-selected) solid transparent;
+  border-radius: var(--ds-radius-control-md);
+  background-color: var(--ds-surface-raised);
+  color: var(--ds-text-default);
+  font: var(--ds-type-control-sm);
+  text-align: start;
+  cursor: pointer;
+  transition: transform var(--ds-motion-press-out);
+}
+
+.on-cevaplar__durumlar button:active {
+  transform: translateY(var(--ds-offset-press));
+  transition: transform var(--ds-motion-press-in);
+}
+
+.on-cevaplar__durumlar button[aria-pressed='true'] {
+  border-color: var(--ds-border-selected);
+  background-color: var(--ds-fill-primary-subtle);
+}
+
+.on-cevaplar__sahne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-xs);
+  padding: var(--ds-space-xs);
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-surface-raised);
+}
+
+.on-cevaplar__cevap {
+  display: flow-root;
+  padding: var(--ds-space-xs);
+}
+
+/* Buton adın yanında durur, neden onun altından devam eder: telefonda satırlar, cevap ve ekran birlikte görünür. */
+.on-cevaplar__cevap .dugme {
+  float: inline-end;
+  margin-inline-start: var(--ds-space-sm);
+}
+
+.on-cevaplar__cevap p {
+  margin: 0;
+}
+
+/* Ad bölünmez: büyük yazıda butonun yanına sığmazsa altına iner. */
+.on-cevaplar__cevap strong {
+  display: block;
+  font: var(--ds-type-card-narrow);
+  overflow-wrap: normal;
+}
+
+.on-cevaplar iframe {
+  inline-size: 100%;
+  block-size: 20rem; /* token-dışı: 320 px, en uzun pencere sığar */
+  border: 0;
+  border-radius: var(--ds-radius-control-md);
+  background-color: var(--ds-surface-canvas);
+}
+
+@container govde (min-width: token(breakpoint.md)) {
+  /* Sütunlar haber, soru ve gösterme işlerini ayırır. */
+  .on-cevaplar__durumlar {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(3, auto);
+    grid-template-columns: repeat(3, auto);
+  }
+
+  .on-cevaplar__durumlar > li:nth-child(6) {
+    grid-area: 1 / 3;
+  }
+
+  .on-cevaplar__durumlar > li:nth-child(7) {
+    grid-area: 2 / 3;
+  }
+
+  .on-cevaplar iframe {
+    block-size: 20.5rem; /* token-dışı: 328 px, üç satır tam sığar */
+  }
+}
