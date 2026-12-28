@@ -65,7 +65,7 @@ function Nobody({ motion, playKey, delay = 0, onEnd }: CharacterStageProps) {
   return null;
 }
 
-function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, alt, interactive, onEnd, testID, className, id, ref }: CharacterStageProps) {
+function Stage({ motion: wanted, pose, size = 'md', grounded, playKey, paused, delay = 0, alt, interactive, onEnd, testID, className, id, ref }: CharacterStageProps) {
   const messages = useMessages(CharacterStageTexts);
   const moment = useMoment();
   const reducedMotion = useReducedMotion();
@@ -73,6 +73,7 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
   const box = useRef<HTMLDivElement>(null);
   const isVisible = useVisible(holder);
   const motion = wanted ?? 'breathe';
+  const cropped = size === 'xl' || (grounded && size !== 'fill');
 
   // Dokununca selam: istenen hareket ya da `playKey` değişince yeniden uygulamanın dediği oynar.
   const asked = `${motion}|${playKey ?? ''}`;
@@ -200,8 +201,9 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
       ref={useMergedRef(holder, ref)}
       id={id}
       className={cx('ds-character-stage', className)}
-      style={size === 'xl' || pose ? frame : undefined}
+      style={cropped || size === 'fill' || pose ? frame : undefined}
       data-size={size}
+      data-cropped={cropped || undefined}
       data-motion-name={now}
       data-playing={drawn || undefined}
       data-pose={pose}

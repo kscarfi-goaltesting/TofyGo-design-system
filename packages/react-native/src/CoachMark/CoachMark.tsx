@@ -299,7 +299,7 @@ function Balloon({ message, position, action, onPress, onClose, place, placement
   }, [isHere, said, preview, takes]);
 
   const limit = Math.min(token.width, (room?.width ?? window.width - 2 * t.overlay.edge) - (preview && sideways ? token.offset + (target?.width ?? 0) : 0));
-  const figure = t.characterStage.size.sm;
+  const figure = token.character;
   // Yanda durunca karakter öğeye bir adım yaklaşır: yazıyla arasında yer kalır, balonun eni değişmez.
   const step = side === 'start' ? token.gap : 0;
   // Yazı karakterin yanına sığmazsa üstüne çıkar: karakter her zaman balonun alt kenarına basar.
@@ -335,7 +335,7 @@ function Balloon({ message, position, action, onPress, onClose, place, placement
           alt=""
           paused={preview}
           delay={timing.answerBar}
-          style={[styles.character, { marginTop: -figure * trim.top, marginBottom: -token.padding - figure * trim.bottom, marginLeft: step - figure * trim.start, marginRight: token.gap - step - figure * trim.end }]}
+          style={[styles.character, { width: figure, marginTop: -figure * trim.top, marginBottom: -token.padding - figure * trim.bottom, marginLeft: step - figure * trim.start, marginRight: token.gap - step - figure * trim.end }]}
         />
       )}
       <View style={[!stacked && styles.words, { gap: token.gap }]}>

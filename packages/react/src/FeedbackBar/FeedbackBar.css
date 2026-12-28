@@ -82,7 +82,12 @@
   margin-block: calc(var(--ds-feedback-bar-character-room) - var(--_side) * (1 - var(--_bottom))) calc(var(--_side) * var(--_bottom) * -1);
   margin-inline: calc(var(--_side) * var(--_start) * -1) calc(var(--_side) * var(--_end) * -1);
   pointer-events: none;
-  --_side: var(--ds-character-stage-size-md);
+  /* token-dışı: ekranın kendi boyu. En küçük boyun altına inmez, orada yüzü okunmaz */
+  --_side: clamp(var(--ds-character-stage-size-sm), var(--ds-feedback-bar-character-share-in-row) * 100dvh, var(--ds-feedback-bar-character-size-narrow));
+}
+
+.ds-feedback-bar__character > .ds-character-stage {
+  inline-size: var(--_side);
 }
 
 /* Sınır yazıyla birlikte büyür: büyük yazıda cümle kelime kelime inmez, karakterin altına geçer. */
@@ -130,6 +135,18 @@
 
   .ds-feedback-bar__action {
     flex: none;
+  }
+
+  /* Satırın iki yanında yer kalıyorsa karakter oraya çıkar: şıkların önünde durmaz, cümle içerikle aynı hizada başlar. */
+  .ds-feedback-bar__character {
+    margin-inline-start: calc(min(var(--_side) * (1 - var(--_start) - var(--_end)) + var(--ds-feedback-bar-gap), max(0px, (100cqi - 100%) / 2 - var(--ds-space-md))) * -1 - var(--_side) * var(--_start));
+    --_side: clamp(var(--ds-character-stage-size-sm), var(--ds-feedback-bar-character-share-in-row) * 100dvh, var(--ds-feedback-bar-character-size-wide)); /* token-dışı: ekranın boyu */
+  }
+}
+
+@container (min-width: token(breakpoint.xl)) {
+  .ds-feedback-bar__character {
+    --_side: clamp(var(--ds-character-stage-size-sm), var(--ds-feedback-bar-character-share-beside) * 100dvh, var(--ds-feedback-bar-character-size-beside)); /* token-dışı: ekranın boyu */
   }
 }
 

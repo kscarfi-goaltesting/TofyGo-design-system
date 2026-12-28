@@ -55,7 +55,7 @@ function Ask({ onDone, size = 'full', store, testID, className, id, ref }: Sound
         <div className="ds-sound-welcome__body">
           <div className="ds-sound-welcome__art">
             {hasCharacter ? (
-              <CharacterStage size={full ? 'xl' : 'md'} motion={playing ? 'listen' : heard ? 'breathe' : 'hello'} />
+              <CharacterStage size={full ? 'fill' : 'lg'} motion={playing ? 'listen' : heard ? 'breathe' : 'hello'} />
             ) : (
               <Waveform size="lg" tone="inherit" state={playing ? 'playing' : 'idle'} />
             )}

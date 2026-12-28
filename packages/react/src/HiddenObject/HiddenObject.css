@@ -129,11 +129,18 @@
 /* Karakterin görünen boyu baştan ayrılmıştır: gelince ekran kaymaz. */
 .ds-hidden-object__stage:where([data-character]) {
   min-block-size: calc(var(--_side) * (1 - var(--_top) - var(--_bottom)) + 1px); /* token-dışı: 1 px yuvarlama payıdır */
-  --_side: var(--ds-character-stage-size-sm);
+  --_side: var(--ds-hidden-object-character-narrow);
+}
+
+@container (min-width: token(breakpoint.md)) {
+  .ds-hidden-object__stage:where([data-character]) {
+    --_side: var(--ds-hidden-object-character-wide);
+  }
 }
 
 /* Karenin saydam payı kırpılır. Sondaki pay kalır: taşarsa sayfa yana kayar. */
-.ds-hidden-object__stage :where(.ds-character-stage) {
+.ds-hidden-object__stage > .ds-character-stage {
+  inline-size: var(--_side);
   margin-block: calc(var(--_side) * var(--_top) * -1) calc(var(--_side) * var(--_bottom) * -1);
   margin-inline-start: calc(var(--_side) * var(--_start) * -1);
 }

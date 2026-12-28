@@ -1,5 +1,5 @@
-import { use, useEffect, useEffectEvent, useMemo, useState } from 'react';
-import { AppState, Image, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { use, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { AppState, Image, Pressable, StyleSheet, useWindowDimensions, View, type HostInstance, type LayoutChangeEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
 import LottieView from 'lottie-react-native';
 import { characterStages, shouldCharacterPlay, timing, CharacterStageTexts, useMessages, useCharacterStage, useMoment, useStore, type CharacterMotion, type CharacterStageProps as CoreCharacterStageProps } from '@ds/core';
@@ -13,6 +13,7 @@ import { useAtLeast } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, settleFrom, travel } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { useMergedRef } from '../internal/refs.ts';
 import { inScene, SceneContext } from '../internal/scene.ts';
 
 export interface CharacterStageProps extends CoreCharacterStageProps, NativeProps {}
@@ -56,13 +57,13 @@ function Nobody({ motion, playKey, delay = 0, onEnd }: CharacterStageProps) {
   return null;
 }
 
-function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, alt, interactive, onEnd, testID, style, ref }: CharacterStageProps) {
+function Stage({ motion: wanted, pose, size = 'md', grounded, playKey, paused, delay = 0, alt, interactive, onEnd, testID, style, ref }: CharacterStageProps) {
   const messages = useMessages(CharacterStageTexts);
   const moment = useMoment();
   const t = useTokens();
   const reducedMotion = useReducedMotion();
   const isVisible = useForeground();
-  const { height: screen } = useWindowDimensions();
+  const window = useWindowDimensions();
   const wide = useAtLeast('md');
   const motion = wanted ?? 'breathe';
 
@@ -136,13 +137,18 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
   const still = canPlay && !waitsTurn ? startOf(now) : motion;
   const shown = plays ? now : motion;
   const label = alt ?? messages[pose ?? shown];
-  const { size: sizes, tallest } = t.characterStage;
-  const full = size === 'xl';
-  // Tam ekranda karenin saydam payı yer tutmaz, figür kutusunu doldurur. Kısa ekranda başlık ve buton da sığsın diye küçülür.
-  const side = full ? Math.min(sizes.xl, tallest[wide ? 'wide' : 'narrow'] * screen) : sizes[size];
+  const { size: sizes, tallest, share } = t.characterStage;
+  const fills = size === 'fill';
+  const full = size === 'xl' || fills || grounded;
   const across = !full || shown === 'pass-by' || shown === 'peek-in' || (pose && widePoses.includes(pose)) ? 1 : 1 - 2 * trim.inline;
   // Kenardan bakan, karenin altından çıkar: altta kırpılacak pay yoktur.
   const down = full ? 1 - trim.top - (shown === 'peek-in' ? 0 : trim.bottom) : 1;
+  const room = useRoom(fills);
+  const basis = wide ? 'wide' : 'narrow';
+  // Kırpılan karede saydam pay yer tutmaz, figür kutusunu doldurur. Tam ekranda, kısa ekrana başlık ve buton da sığsın diye küçülür.
+  const side = fills
+    ? Math.min(sizes.fill, (share[basis] * (room.width ?? window.width)) / across, (room.height ?? tallest[basis] * window.height) / down)
+    : Math.min(sizes[size], size === 'xl' ? tallest[basis] * window.height : Infinity);
   // Kare kutuya göre ölçülür: dar kapta kutuyla birlikte daralır. Saydam payı yandan taşar, bu pencere onu keser; üstü ve altı serbesttir.
   const view = full ? ({ top: `${(-100 * trim.top) / down}%`, height: `${100 / down}%` } as const) : styles.fill;
   const frame = full ? ({ left: `${50 - 50 / across}%`, width: `${100 / across}%`, height: '100%' } as const) : styles.fill;
@@ -153,13 +159,14 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
   const place = full ? styles.fill : ({ position: 'absolute', left: 0, right: 0, top: `${100 * trim.top}%`, bottom: `${100 * trim.bottom}%` } as const);
   return (
     <View
-      ref={ref}
+      ref={useMergedRef(room.ref, ref)}
+      onLayout={room.onLayout}
       testID={testID}
-      style={[styles.box, { width: side * across }, style]}
+      style={[fills ? [styles.room, { minHeight: sizes.sm }] : [styles.box, { width: side * across }], style]}
       {...(interactive ? {} : label ? { role: 'img', 'aria-label': label, accessible: true } : { 'aria-hidden': true })}
     >
       {/* Oran içeridedir: sınırlanan kutunun kendisinde Yoga yalnızca eni küçültür, boyu ilk enden hesaplar. */}
-      <View style={{ width: '100%', aspectRatio: across / down }}>
+      <View style={fills ? { width: side * across, height: side * down } : { width: '100%', aspectRatio: across / down }}>
         <Animated.View style={[styles.view, view, resize && !reducedMotion && animate([resize, t.motion.place])]}>
           {/* Hareket gelene kadar onun ilk duruşu, oynamayacaksa en anlamlı kare durur. Belirerek gelmez: hareket yarı saydam bir karenin yerini almaz. */}
           {!drawn && !posed && still && <Image source={characterStillSources[still] as never} fadeDuration={0} style={[styles.layer, frame, inScene(scene, still)]} resizeMode="contain" accessible={false} />}
@@ -199,8 +206,24 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
   );
 }
 
+/** Kalan yeri dolduran sahne kendi kutusunu ölçer. İlk kare de ölçülü çizilir, ölçü bilmeyen ortamda ekrandan tahmin edilir. */
+function useRoom(fills: boolean) {
+  const ref = useRef<HostInstance>(null);
+  const [room, setRoom] = useState<{ width?: number; height?: number }>({});
+  const take = (width: number, height: number) => setRoom((last) => (last.width === width && last.height === height ? last : { width, height }));
+  useLayoutEffect(() => {
+    const target = ref.current;
+    if (!fills || !target || !('getBoundingClientRect' in target)) return;
+    const { width, height } = target.getBoundingClientRect();
+    if (width > 0) take(width, height);
+  }, [fills]);
+  return { ...room, ref, onLayout: fills ? ({ nativeEvent: { layout } }: LayoutChangeEvent) => take(layout.width, layout.height) : undefined };
+}
+
 const styles = StyleSheet.create({
   box: { maxWidth: '100%' },
+  /** Çizim düzene girmez: ayakları alt kenardadır, yer dar gelince kısalan odur. */
+  room: { alignSelf: 'stretch', flexGrow: 1, flexShrink: 1, flexBasis: 0, alignItems: 'center', justifyContent: 'flex-end' },
   fill: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
   view: { position: 'absolute', left: 0, right: 0, overflow: 'hidden' },
   layer: { position: 'absolute', top: 0 },

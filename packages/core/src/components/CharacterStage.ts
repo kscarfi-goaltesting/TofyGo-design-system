@@ -1,7 +1,7 @@
 import type { CharacterMotion, CharacterPose } from '../names/character.ts';
 import type { CommonProps } from './shared.ts';
 
-export const characterStageSizes = ['sm', 'md', 'lg', 'xl'] as const;
+export const characterStageSizes = ['sm', 'md', 'lg', 'xl', 'fill'] as const;
 export type CharacterStageSize = (typeof characterStageSizes)[number];
 
 /** Karakterin sahnesi. Ekranda tek karakter ve tek hareket olur. */
@@ -10,8 +10,13 @@ export interface CharacterStageProps extends CommonProps {
   motion?: CharacterMotion | undefined;
   /** Elinde pasaport, valiz ya da haritayla, ya da oturup beklerken. `motion` da verilirse önce hareket oynar, sonra karakter bu pozda kalır. */
   pose?: CharacterPose | undefined;
-  /** 96, 160, 280 ya da 480 px. `xl` tam ekran içindir: saydam pay yer tutmaz, kısa ekranda küçülür. 96 px'ten küçük karakter yoktur. @default 'md' */
+  /**
+   * 128, 200, 320 ya da 640 px'lik kare. `xl` tam ekran içindir: saydam pay yer tutmaz, kısa ekranda küçülür.
+   * `fill` alt alta dizide başlık ve butondan kalan yeri alır: figür oraya sığan en büyük boydadır, ayakları alt kenara basar. @default 'md'
+   */
   size?: CharacterStageSize | undefined;
+  /** Karakter altındaki kartın ya da çubuğun kenarına basar: karenin saydam payı yer tutmaz. `xl` ve `fill` hep böyledir. */
+  grounded?: boolean | undefined;
   /** Aynı hareketi yeniden oynatmak için değiştirilir. */
   playKey?: string | number | undefined;
   /** Çocuk okurken `true`: duran kare görünür. */

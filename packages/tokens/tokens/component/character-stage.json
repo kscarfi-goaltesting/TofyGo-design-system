@@ -16,6 +16,21 @@
       "xl": {
         "$value": "{ref.size.640}",
         "$description": "Tam ekran anları. Kısa ekranda küçülür"
+      },
+      "fill": {
+        "$value": "{ref.size.960}",
+        "$description": "Kalan yeri dolduran karakterin en büyük karesi"
+      }
+    },
+    "share": {
+      "$type": "number",
+      "$description": "Kalan yeri dolduran figür, durduğu yerin eninin en çok bu kadarı",
+      "narrow": {
+        "$value": 1
+      },
+      "wide": {
+        "$value": 0.87,
+        "$description": "Tablette ve masaüstünde yanlarında pay kalır"
       }
     },
     "tallest": {

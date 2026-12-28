@@ -66,7 +66,8 @@ describe('haritanın yolu', () => {
       for (const count of counts) {
         const road = journeyRoad(count, 'tall');
         const scale = width / road.width;
-        const side = Math.max(least / scale, road.stop * 0.9);
+        // Tam figür ekranda 96 px'in altına inmez.
+        const side = Math.max(least / scale, road.character);
         const names = road.stops.map(({ x, y }): Box => {
           const top = y + road.stop / 2 + textGap / scale;
           return { left: x - (road.stop * nameWidth) / 2, right: x + (road.stop * nameWidth) / 2, top, bottom: top + (line * text * lines) / scale };
@@ -77,8 +78,8 @@ describe('haritanın yolu', () => {
           for (const print of road.prints.flat()) expect(reach(character, print)).toBeGreaterThanOrEqual(road.print / 2);
           for (const place of road.stops) expect(reach(character, place)).toBeGreaterThanOrEqual(road.stop / 2);
           for (const name of names) expect(apart(character, name)).toBe(true);
-          // Son durağın altında yer yoktur: karakter adın altına inmez.
-          expect(character.bottom).toBeLessThanOrEqual(names.at(-1)!.bottom + 1);
+          // Harita, karakterin ayağının indiği yere kadar uzar: karakter altına taşmaz.
+          expect(character.bottom).toBeLessThanOrEqual(road.floor + (side - road.character) / 2 + 1);
         });
       }
     });
@@ -86,12 +87,14 @@ describe('haritanın yolu', () => {
     it('geniş yolda uzun ada ve yola değmez', () => {
       for (const count of counts) {
         const road = journeyRoad(count, 'wide');
-        const side = road.stop * 0.9;
+        const side = road.character;
         road.stops.forEach((_, index) => {
           const { x, y } = characterSpot(road, { at: index, to: null, step: 0, reached: count, ratio: 0 }, printsPerRoad);
           const character = { left: x - side * body.side, right: x + side * body.side, top: y - side * body.top, bottom: y + side * body.bottom };
           for (const print of road.prints.flat()) expect(reach(character, print)).toBeGreaterThanOrEqual(road.print / 2 - 2);
           for (const place of road.stops) expect(reach(character, place)).toBeGreaterThanOrEqual(road.stop / 2 - 8);
+          expect(character.bottom).toBeLessThanOrEqual(road.floor + 1);
+          expect(character.top).toBeGreaterThanOrEqual(-10);
           // "New York" iki kat yazıda 160 birimdir.
           for (const place of road.stops) expect(apart(character, { left: place.x - 80, right: place.x + 80, top: place.y + road.stop / 2 + textGap, bottom: place.y + road.stop / 2 + textGap + line * 2 })).toBe(true);
         });

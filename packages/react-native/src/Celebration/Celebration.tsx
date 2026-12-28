@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useEffectEvent, useRef, type ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { hasCharacter } from '@ds/brand';
@@ -15,11 +15,10 @@ import { Text } from '../Text/Text.tsx';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { useFocusWhenSeen } from '../internal/announce.ts';
-import { useRowItem, useShort } from '../internal/container.tsx';
+import { useAtLeast, useRowItem, useShort } from '../internal/container.tsx';
 import { usePlaying } from '../internal/playing.ts';
-import { animate, fade, rise, type Keyframes } from '../internal/motion.ts';
+import { animate, fade, rise } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { EmblemPrint } from '../internal/emblem.tsx';
 import { SceneContext } from '../internal/scene.ts';
 import { StateScreen } from '../internal/state-screen.tsx';
 import { fromTokens } from '../internal/styles.ts';
@@ -42,13 +41,16 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
   const token = t.celebration;
   const { height: screen } = useWindowDimensions();
   const short = useShort();
+  const size = useAtLeast('md') ? 'wide' : 'narrow';
+  // Damga ile karakter birlikte ortalanır: sahne, damganın eni ile karakterin yanından taşan kısmıdır.
+  const pair = 1 + token.beside[size];
+  const figure = token.character[size];
   // Yatay telefonda damga cümlenin yanındadır: enini satırdan değil ekranın boyundan alır.
-  const side = Math.min(token.stamp, (short ? token.tallestShort : token.tallest) * screen);
+  const widest = pair * Math.min(token.stamp[size], token.tallest[short ? 'short' : size] * screen);
   const reduced = useReducedMotion();
   const rowItem = useRowItem();
   const heading = useRef<HostInstance>(null);
   const isCity = kind === 'city';
-  const size = isCity ? 'lg' : 'xl';
   const tone = isCity ? 'record' : 'brand';
   const motion = celebrationMotion(kind, taskNumber);
   // Kutlama bitince sevinçli kare kalır. Damgada bu onun kendi duran karesidir: bastığı iz silinmez.
@@ -81,22 +83,21 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
 
   return (
     <Animated.View ref={ref} testID={testID} style={[styles.screen, { backgroundColor: t.tone[tone].surface }, rowItem, reduced && animate([fade, t.motion.reduced]), style]}>
-      <GiantEmblem left={isCity} color={t.tone[tone].emblem} playing={playing} />
       <StateScreen
         tone={tone}
         width="default"
         style={styles.clear}
         art={
-          // Şehirde damga sahnenin tamamıdır. Karakter bir adım önünde, köşesinde durur ve onunla birlikte küçülür.
-          <View style={isCity ? { ...(short ? { width: side } : { width: '100%', maxWidth: side }), paddingBottom: percent(token.below) } : styles.scene}>
+          // Şehirde karakter damganın bir adım önünde, köşesinde durur ve onunla birlikte küçülür.
+          <View style={isCity ? (short ? { width: widest } : { width: '100%', maxWidth: widest }) : styles.scene}>
             {/* Damganın tok sesi de karakterin ıslığı da ezginin içindedir: ikisi ayrıca ses istemez. */}
             <PlayerContext value={null}>
-              {isCity && city && <Stamp city={city} size="xl" state={past('stamp') ? 'stamped' : 'empty'} animated={playing} style={styles.stamp} />}
+              {isCity && city && <Stamp city={city} size="xl" state={past('stamp') ? 'stamped' : 'empty'} animated={playing} style={{ width: percent(1 / pair), marginBottom: percent(token.below / pair) }} />}
               {hasCharacter && (
-                <View style={isCity ? { position: 'absolute', width: percent(token.character), right: percent(-token.aside), bottom: percent((-characterFrame.bottom * token.character) / (1 + token.below)) } : undefined}>
+                <View style={isCity ? { position: 'absolute', width: percent(figure / pair), right: percent((-characterFrame.inline * figure) / pair), bottom: percent((-characterFrame.bottom * figure) / (1 + token.below)) } : undefined}>
                   {/* Nefes de sonda kalan kare de damgadaki ya da zıplamadaki karakterin boyundadır. */}
                   <SceneContext value={motion}>
-                    {playing || reduced || held ? <CharacterStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} size={size} /> : <CharacterStage motion={last} pose={souvenir} size={size} paused />}
+                    {playing || reduced || held ? <CharacterStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} size={isCity ? 'lg' : 'xl'} /> : <CharacterStage motion={last} pose={souvenir} size={isCity ? 'lg' : 'xl'} paused />}
                   </SceneContext>
                 </View>
               )}
@@ -141,36 +142,11 @@ const Part = ({ shown, motion, children }: { shown: boolean; motion?: ReturnType
   <Animated.View style={[styles.part, { opacity: shown ? 1 : 0 }, shown && motion]}>{children}</Animated.View>
 );
 
-const settle = fromTokens((t: Tokens): Record<'left' | 'right', Keyframes> => {
-  const from = (side: number) => ({ from: { transform: [{ rotate: `${side * t.tilt.emblem * 2.5}deg` }, { scale: t.scale.pressed }] }, to: { transform: [{ rotate: `${side * t.tilt.emblem}deg` }, { scale: 1 }] } });
-  return { left: from(1), right: from(-1) };
-});
-
-/** Tek dev iz: ilk karede köşededir, birkaç derece dönerek yerleşir. */
-function GiantEmblem({ left, color, playing }: { left: boolean; color: string; playing: boolean }) {
-  const t = useTokens();
-  const [box, setBox] = useState({ width: 0, height: 0 });
-  const side = Math.min(box.width, box.height);
-  const place = left ? 'left' : 'right';
-  return (
-    <View aria-hidden onLayout={({ nativeEvent: { layout } }) => setBox({ width: layout.width, height: layout.height })} style={styles.emblem}>
-      {side > 0 && (
-        <Animated.View style={[styles.print, { top: side * -0.22, [place]: side * -0.34, transform: [{ rotate: `${left ? t.tilt.emblem : -t.tilt.emblem}deg` }, { scale: 1 }] }, playing && animate([settle(t)[place], t.motion.place])]}>
-          <EmblemPrint size={side * (box.width >= t.breakpoint.md ? 0.9 : 1.2)} color={color} />
-        </Animated.View>
-      )}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   // 320 px telefonda karakter karesinin saydam payı ekrandan taşar.
   screen: { flexGrow: 1, width: '100%', overflow: 'hidden' },
   clear: { backgroundColor: 'transparent' },
-  emblem: { ...StyleSheet.absoluteFill, overflow: 'hidden', pointerEvents: 'none' },
-  print: { position: 'absolute' },
   scene: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center' },
-  stamp: { width: '100%' },
   part: { maxWidth: '100%', alignItems: 'center' },
   text: { alignItems: 'center' },
   ink: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },

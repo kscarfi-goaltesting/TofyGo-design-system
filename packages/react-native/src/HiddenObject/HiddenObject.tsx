@@ -12,7 +12,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { announce } from '../internal/announce.ts';
-import { useUpTo } from '../internal/container.tsx';
+import { useAtLeast, useUpTo } from '../internal/container.tsx';
 import { imageSource } from '../internal/image-source.ts';
 import { InkContext } from '../internal/ink.ts';
 import { useLitTokens } from '../internal/lit.tsx';
@@ -77,7 +77,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
   const token = t.hiddenObject;
   const upTo = useUpTo(token.maxWidth);
   const { ring, mark } = token;
-  const side = t.characterStage.size.sm;
+  const side = token.character[useAtLeast('md') ? 'wide' : 'narrow'];
   const trim = hasCharacter && characterMotions.found.trim;
   const moment = useMoment();
   const [size, setSize] = useState({ width: 0, height: 0 });
@@ -186,7 +186,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
           // Bulunan nesnenin sesi çalar, karakter susar.
           <PlayerContext value={null}>
             {/* Karenin saydam payı kırpılır. */}
-            <CharacterStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setPlaying(false)} style={{ marginTop: -side * trim.top, marginBottom: -side * trim.bottom, marginLeft: -side * trim.start }} />
+            <CharacterStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setPlaying(false)} style={{ width: side, marginTop: -side * trim.top, marginBottom: -side * trim.bottom, marginLeft: -side * trim.start }} />
           </PlayerContext>
         )}
       </View>

@@ -45,7 +45,7 @@ describe('HiddenObject', () => {
     const { minHeight } = StyleSheet.flatten(getByText('Find the cup.').parent!.parent!.props.style) as { minHeight?: number };
     if (!hasCharacter) return expect(minHeight).toBeUndefined();
     expect(minHeight).toBeGreaterThan(0);
-    expect(minHeight).toBeLessThan(getTokens().characterStage.size.sm);
+    expect(minHeight).toBeLessThan(getTokens().hiddenObject.character.wide);
   });
 
   it('uzun ad listedeki kutusundan taşmaz, alt satıra iner', async () => {

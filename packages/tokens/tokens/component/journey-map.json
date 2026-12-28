@@ -25,10 +25,15 @@
       "$description": "Çocuğun bulunduğu yer",
       "$value": "{text.default}"
     },
-    "place": {
+    "on-here": {
       "$type": "color",
-      "$description": "Şehri henüz çizilmemiş durak",
-      "$value": "{tone.brand.emblem}"
+      "$description": "Damgası çizilmemiş ama gidilmiş durağın tiki",
+      "$value": "{tone.brand.surface}"
+    },
+    "character": {
+      "$type": "dimension",
+      "$description": "Karakterin karesi bunun altına inmez: daha küçükte yalnız baş çizilir. Boyunu haritanın yolu verir",
+      "$value": "{ref.size.96}"
     }
   }
 }

@@ -34,6 +34,14 @@ async function expectStill(container: Element, motion: CharacterMotion) {
 /** Markanın çiziminde karakter kenardan mı geliyor? */
 const comesFromEdge = hasCharacter && characterMotions['pass-by'].trim.start === 0;
 
+/** 100 px'lik bir başlığın altında karaktere kalan yer. */
+const Room = ({ height }: { height: number }) => (
+  <div data-part="room" style={{ inlineSize: 360, blockSize: height, display: 'flex', flexDirection: 'column' }}>
+    <div style={{ flex: 'none', blockSize: 100 }} />
+    <CharacterStage motion="hello" size="fill" paused />
+  </div>
+);
+
 // Maskotu olmayan markada sahne boştur; onu internal/bare-brand.test.tsx denetler.
 describe.runIf(hasCharacter)('CharacterStage', () => {
   it('hareket oynar, sesi tam yerinde ister, bitince haber verir', async () => {
@@ -231,6 +239,32 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     const frame = stage.querySelector('.ds-character-stage__still')!.getBoundingClientRect();
     expect(frame.width).toBeGreaterThan(200);
     expect(frame.width).toBeCloseTo(frame.height, 0);
+  });
+
+  it('kenara basan karakterin saydam payı yer tutmaz, karesi aynı boydadır', async () => {
+    const { container, update } = await render(<CharacterStage motion="hello" size="sm" paused />);
+    const measure = () => ['.ds-character-stage', '.ds-character-stage__still'].map((part) => container.querySelector(part)!.getBoundingClientRect());
+    const [, free] = measure();
+    await update(<CharacterStage motion="hello" size="sm" grounded paused />);
+    const [stage, frame] = measure();
+    expect(frame!.width).toBeCloseTo(free!.width, 0);
+    expect(stage!.height).toBeLessThan(frame!.height);
+    // Ayakları kutunun alt kenarındadır: altındaki pay kutunun dışında kalır.
+    expect(frame!.bottom - stage!.bottom).toBeGreaterThan(1);
+  });
+
+  it('kalan yeri doldurur: başlık ve buton yerini alır, karakter artan boya sığar', async () => {
+    const { container, update } = await render(<Room height={500} />);
+    const sizes = () => ['.ds-character-stage', '.ds-character-stage__still', '[data-part=room]'].map((part) => container.querySelector(part)!.getBoundingClientRect());
+    const [stage, frame, room] = sizes();
+    expect(stage!.height).toBeCloseTo(400, 0);
+    expect(frame!.width).toBeCloseTo(frame!.height, 0);
+    expect(room!.height).toBeCloseTo(500, 0);
+    await update(<Room height={300} />);
+    const [shorter, smaller, same] = sizes();
+    expect(shorter!.height).toBeCloseTo(200, 0);
+    expect(smaller!.height).toBeLessThan(frame!.height);
+    expect(same!.height).toBeCloseTo(300, 0);
   });
 
   it('kenardan bakan karakter tam ekranda kutusunun altından taşmaz', async () => {

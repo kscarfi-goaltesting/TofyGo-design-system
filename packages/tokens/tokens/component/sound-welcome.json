@@ -1,11 +1,6 @@
 {
   "$description": "SoundWelcome",
   "sound-welcome": {
-    "tallest": {
-      "$type": "number",
-      "$value": 0.3,
-      "$description": "Dar kapta karakterin boyu, ekran boyunun en çok bu kadarı: soru ve iki cevap küçük telefonda da ilk ekranda durur"
-    },
     "gap": {
       "$type": "dimension",
       "$value": "{space.lg}",

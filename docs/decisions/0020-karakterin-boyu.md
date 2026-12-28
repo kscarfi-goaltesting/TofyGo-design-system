@@ -8,18 +8,21 @@ En küçük boyda karenin eni 96 pikseldi, ama figürün kendisi 73 pikseldi. Ma
 
 Masaüstünde sonuç çubuğundaki Tofy ekranın eninin yüzde 6'sıydı. İlk açılışta altında 300 piksel boş yer varken 200 pikselde kalıyordu.
 
-## Karar: dört boy
+## Karar: beş boy
 
 Kare, çizimin saydam payını da taşır. Figürün boyu karenin yaklaşık yüzde 76'sıdır.
 
 | Boy | Kare, eski | Kare, yeni | Figürün boyu | Nerede |
 |---|---|---|---|---|
-| `sm` | 96 | 128 | 98 | Haritada, resmin içinde |
-| `md` | 160 | 200 | 153 | Cümlenin yanında |
+| `sm` | 96 | 128 | 98 | Haritada, resmin içinde, yatay telefonda |
+| `md` | 160 | 200 | 153 | Cümlenin ve başlığın yanında |
 | `lg` | 280 | 320 | 244 | Ekranın bir parçasında |
 | `xl` | 480 | 640 | 512'ye kadar | Tam ekran an |
+| `fill` | Yoktu | Kalan yer, en çok 960 | Kalan yer kadar | Başlık ile buton arasında |
 
-`xl` ekrana göre kısalır: dar kapta ekran boyunun yüzde 60'ı, geniş kapta yüzde 62'si.
+`xl` ekrana göre kısalır: dar kapta ekran boyunun yüzde 60'ı, geniş kapta yüzde 62'si. `fill` ekranı ölçmez, kendi kutusunu ölçer: başlık uzayınca Tofy kısalır, buton yerinden oynamaz.
+
+`grounded` prop'u saydam payı keser. Tofy böylece altındaki kartın, çubuğun ya da başlık satırının kenarına basar.
 
 ## Üç kural
 
@@ -36,8 +39,17 @@ Kare, çizimin saydam payını da taşır. Figürün boyu karenin yaklaşık yü
 | `FeedbackBar` | 160 px kare | Telefonda 200, geniş kapta 240. Kısa ekranda ekran boyunun yüzde 24'ü |
 | `HintButton` | 160 | 200 |
 | `CoachMark` | 96 | 160, başı balondan taşar |
-| `SoundWelcome` | Ekran boyunun yüzde 30'u | Yüzde 42'si, iki cevap ilk ekranda kaldıkça |
-| `JourneyMap` | Durağın 0,9 katı | 1,5 katı |
-| Karşılama, tablet | 326 piksel en | Kabın yüzde 80'i |
+| `SoundWelcome` | Ekran boyunun yüzde 30'u | Başlık ile iki cevap arasında kalan yer (`fill`) |
+| `JourneyMap` | Durağın 0,9 katı | 1,5 katı, durağın üstünde ayakta |
+| `Celebration` | Damganın 0,78 katı | Damganın 1,1 katı, geniş kapta 1,2 katı. Orada damga da büyüdü: 320'den 400'e |
+| `HiddenObject` | 96 | Telefonda 128, geniş kapta 200 |
+| `PageHeader` | Yok | `character`: çocuğun ana sayfasında başlığın yanında, ilk kartın üstünde |
+| Oyunlar | Yok | Telefonda 200, tablet ve masaüstünde 320. Oyun sürerken görünmez |
+| Karşılama, tablet | 326 piksel en | Kalan yer (`fill`) |
 | Konuşma | Yok | Çocuk konuşurken mikrofonun yanında dinler |
-| Oyunlar | Yok | Başlığın yanında, ilk kartın üstünde durur |
+
+## Bakıldı, olduğu gibi kaldı
+
+- `EmptyState`, `OfflineState`, `DayDone`: `xl` zaten ekranın yarısını alıyor.
+- `ScreenTransition` ve `CityWindow`: geçen Tofy kabın tam enindedir.
+- Soru ekranı: cevaptan önce Tofy yoktur, çocuğun dikkati şıklardadır.

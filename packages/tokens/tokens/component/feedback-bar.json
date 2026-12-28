@@ -26,8 +26,33 @@
       },
       "rise": {
         "$type": "dimension",
-        "$value": "{ref.size.56}",
-        "$description": "Çubuğun üstünde karaktere ayrılan yer"
+        "$value": "{ref.size.192}",
+        "$description": "Çubuğun üstünde karaktere ayrılan yer. Boşken dokunuşu geçirir"
+      },
+      "size": {
+        "$type": "dimension",
+        "$description": "Karakterin karesi. Kısa ekranda `share` kadarına iner",
+        "narrow": {
+          "$value": "{character-stage.size.md}"
+        },
+        "wide": {
+          "$value": "{ref.size.240}",
+          "$description": "Geniş kapta satırın başında"
+        },
+        "beside": {
+          "$value": "{character-stage.size.lg}",
+          "$description": "Satırın yanında boş yer varsa karakter oraya çıkar ve büyür: cümle içerikle aynı hizada başlar"
+        }
+      },
+      "share": {
+        "$type": "number",
+        "$description": "Karakterin karesi ekran boyunun en çok bu kadarı",
+        "in-row": {
+          "$value": 0.24
+        },
+        "beside": {
+          "$value": 0.36
+        }
       }
     },
     "text-width": {

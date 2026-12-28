@@ -58,8 +58,9 @@
   margin-block: calc(var(--_side) * var(--_top) * -1) calc(var(--ds-coach-mark-padding) * -1 - var(--_side) * var(--_bottom));
   margin-inline: calc(var(--_step) - var(--_side) * var(--_start)) calc(var(--ds-coach-mark-gap) - var(--_step) - var(--_side) * var(--_end));
   pointer-events: none;
-  --_side: var(--ds-character-stage-size-sm);
+  --_side: var(--ds-coach-mark-character);
   --_step: 0px;
+  --ds-character-stage-size-sm: var(--_side);
 }
 
 /* Yanda durunca karakter öğeye bir adım yaklaşır: yazıyla arasında yer kalır, balonun eni değişmez. */

@@ -14,7 +14,6 @@ import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { frame } from '../internal/character-trim.ts';
 import { cx } from '../internal/cx.ts';
 import { usePlaying } from '../internal/playing.ts';
-import { EmblemGlyph } from '../internal/emblem.tsx';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import { SceneContext } from '../internal/scene.ts';
 import { StateScreen } from '../internal/state-screen.tsx';
@@ -108,9 +107,6 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
         </Button>
       }
     >
-      <div className="ds-celebration__emblem" data-kind={kind} data-playing={playing || undefined} aria-hidden="true">
-        <EmblemGlyph flat />
-      </div>
       {!isCity && stars && (
         <div className="ds-celebration__part" data-shown={past('first') || undefined}>
           <TaskStars key={past('first') ? 'shown' : 'wait'} value={stars} size="lg" animated={playing && past('first')} />
