@@ -1,0 +1,173 @@
+/* Solda yol, sağda olaylar. Her satır kendi yolunun iki parçasını çizer: üstündeki noktaya giden ve altındakine giden. */
+.ds-timeline {
+  position: relative;
+  container: ds / inline-size;
+  contain-intrinsic-inline-size: var(--ds-size-content-narrow);
+  min-inline-size: 0;
+  max-inline-size: min(100%, var(--ds-measure));
+  color: var(--ds-text-default);
+  --_rail: var(--ds-timeline-circle-md);
+  --_circle: var(--ds-timeline-circle-md);
+  --_dot: var(--ds-timeline-dot-md);
+  --_gap: var(--ds-timeline-gap-md);
+  --_title: var(--ds-timeline-title-md);
+}
+
+.ds-timeline:where([data-size='sm']) {
+  --_rail: var(--ds-timeline-circle-sm);
+  --_circle: var(--ds-timeline-circle-sm);
+  --_dot: var(--ds-timeline-dot-sm);
+  --_gap: var(--ds-timeline-gap-sm);
+  --_title: var(--ds-timeline-title-sm);
+}
+
+/* Hiçbir olayda ikon yoksa noktalar kabın kenarına yaslanır, solda boş sütun kalmaz. */
+.ds-timeline:where([data-plain]) {
+  --_rail: var(--_dot);
+}
+
+.ds-timeline,
+.ds-timeline__events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-timeline__row {
+  display: grid;
+  grid-template-columns: var(--_rail) minmax(0, 1fr);
+  column-gap: var(--ds-timeline-inset);
+  font: var(--_title);
+  --_mark: var(--_dot);
+  /* Noktanın kutusu en az başlığın bir satırı kadardır: nokta hep ilk satırın ortasındadır. */
+  --_box: max(var(--_rail), 1lh);
+  --_from: translateY(calc(-1 * var(--ds-offset-enter)));
+}
+
+.ds-timeline__row:where([data-icon]) {
+  --_mark: var(--_circle);
+}
+
+.ds-timeline__rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-timeline-line-gap);
+  align-items: center;
+  --ds-notice-icon-size: var(--_circle);
+}
+
+.ds-timeline__rail::before,
+.ds-timeline__rail::after,
+.ds-timeline__day::before {
+  inline-size: var(--ds-timeline-line);
+  background-color: var(--ds-timeline-line-color);
+  content: '';
+}
+
+.ds-timeline__rail::before {
+  block-size: calc((var(--_box) - var(--_mark)) / 2);
+}
+
+.ds-timeline__rail::after {
+  flex: 1;
+  min-block-size: var(--_gap);
+}
+
+/* İlk noktanın üstündeki pay kalır: nokta başlığın ortasında durur. */
+:where(.ds-timeline__row[data-first]) .ds-timeline__rail::before {
+  visibility: hidden;
+}
+
+:where(.ds-timeline__row[data-last]) .ds-timeline__rail::after {
+  content: none;
+}
+
+.ds-timeline__dot {
+  flex: none;
+  inline-size: var(--_dot);
+  block-size: var(--_dot);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-timeline-dot-color);
+}
+
+/* İlk olayın yeri: nokta yolun renginde bekler. */
+.ds-timeline__dot:where([data-empty] *) {
+  background-color: var(--ds-timeline-line-color);
+}
+
+.ds-timeline__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-inner-xs);
+  align-content: start;
+  padding-block: calc(var(--ds-timeline-line-gap) + (var(--_box) - 1lh) / 2) var(--_gap);
+  overflow-wrap: break-word;
+}
+
+.ds-timeline__body:where([data-last] *) {
+  padding-block-end: 0;
+}
+
+/* Saat başlığın karşısındadır, saatler bir sütun olur. Başlığın en uzun kelimesi sığmazsa altına iner. */
+.ds-timeline__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-inner-xs) var(--ds-space-sm);
+  align-items: baseline;
+}
+
+.ds-timeline__title {
+  flex: 1 1 0%;
+  max-inline-size: 100%;
+}
+
+.ds-timeline__time {
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-timeline:where([data-size='md']) .ds-timeline__time {
+  flex-basis: 100%;
+}
+
+/* Gün başlığı yazıların hizasındadır, yol yanından geçer: geçmiş gün gün kopmaz. */
+.ds-timeline__day {
+  position: relative;
+  margin: 0;
+  padding: var(--ds-inner-md) 0 var(--ds-inner-xs) calc(var(--_rail) + var(--ds-timeline-inset));
+  color: var(--ds-text-soft);
+  font: var(--ds-timeline-day);
+  --_from: translateY(calc(-1 * var(--ds-offset-enter)));
+}
+
+.ds-timeline__day::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc((var(--_rail) - var(--ds-timeline-line)) / 2);
+}
+
+.ds-timeline__day:where([data-first]) {
+  padding-block-start: 0;
+}
+
+.ds-timeline__day:where([data-first])::before {
+  content: none;
+}
+
+/* Eşik yazıyla birlikte büyür. */
+@container (min-width: token(breakpoint.sm)) and (min-width: 30rem) { /* token-dışı: breakpoint.sm, yazı boyuyla büyüyen birimde */
+  .ds-timeline:where([data-size='md']) .ds-timeline__time {
+    flex-basis: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .ds-timeline__rail::before,
+  .ds-timeline__rail::after,
+  .ds-timeline__day::before {
+    background-color: GrayText;
+  }
+
+  .ds-timeline__dot {
+    background-color: CanvasText;
+  }
+}
