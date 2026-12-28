@@ -1,9 +1,12 @@
 // Belge verisini denetler: 11 bölüm dolu mu, dil kurallarına uyuyor mu, adı geçen token ve bileşen var mı?
+import { spawnSync } from 'node:child_process';
 import { existsSync, globSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import ts from 'typescript';
 import { brandSpelling, childWords, countWords, longDash, sentences, wordLimits } from '@ds/lint/words';
 import type { ComponentDoc, ScreenDoc } from '../../apps/docs/src/doc.ts';
 import { shared, sizeTable, unmeasured, type Token } from '../../apps/docs/src/doc/sizes.ts';
-import { stateRows } from '../../apps/docs/src/doc/states.ts';
+import { stateRows, stateStories } from '../../apps/docs/src/doc/states.ts';
 import { readApi } from './api.ts';
 import { components, root, type Component } from './components.ts';
 
@@ -16,6 +19,34 @@ function language(prose: string[]): string[] {
   ]);
 }
 
+/** Paketlerin dışa aktardığı her ad: bileşen, parçası, tipi, ikonu. Girişten başlanır, içeride kalan yardımcı sayılmaz. */
+const exportedNames = (() => {
+  const names = new Set<string>();
+  const seen = new Set<string>();
+  const open = (path: string) => {
+    if (seen.has(path) || !existsSync(path)) return;
+    seen.add(path);
+    const text = readFileSync(path, 'utf8');
+    for (const [, name] of text.matchAll(/^export (?:declare )?(?:async )?(?:const|function|class|interface|type|enum) (\w+)/gm)) names.add(name!);
+    for (const [, list] of text.matchAll(/^export (?:type )?\{([^}]*)\}/gm)) for (const item of list!.split(',')) names.add(item.trim().split(' ').at(-1)!);
+    for (const [, next] of text.matchAll(/^export \* from '(\.[^']+)'/gm)) open(resolve(dirname(path), next!));
+  };
+  for (const name of ['react', 'react-native', 'core', 'icons', 'art', 'motion', 'player', 'brand']) open(`${root}packages/${name}/src/index.ts`);
+  return names;
+})();
+/** Belgenin andığı ama bizim dışa aktarmadığımız adlar. Yenisi gerekçesiyle eklenir. */
+const foreignNames: Record<string, string> = {
+  SafeAreaProvider: 'react-native-safe-area-context paketinin sağlayıcısı: uygulamanın kökünde bir kez durur',
+  Root: 'kurulum sayfasında kurulan uygulamanın kendi kök bileşeni',
+  TofyGo: 'uygulamanın adı, bileşen değil',
+  Tofy: 'ayının adı, bileşen değil',
+};
+/** Kod biçiminde, büyük harfle başlayan her ad gerçekten vardır: `Alert`, `<Alert>`, `Alert tone="info"`. Okur olmayan bileşeni aramaz. */
+export function unknownNames(prose: string[]): string[] {
+  const named = prose.flatMap((text) => [...text.matchAll(/`<?([A-Z]\w*[a-z]\w*)[^`\n]*`/g)].map(([, name]) => name!));
+  return [...new Set(named)].filter((name) => !exportedNames.has(name) && !Object.hasOwn(foreignNames, name)).map((name) => `"${name}" diye bir bileşen ya da tip yok. Başka paketinse foreignNames listesine nedeniyle ekle (scripts/lib/docs-check.ts)`);
+}
+
 /** Kopyalanacak kod iki platformda da çalışır: HTML öğesi ve kitaplık dışı içe aktarma yoktur. */
 function portable(text: string): string[] {
   const allowed = /^(?:@ds\/(?:ui|icons|art)(?:\/|$)|react$|\.)/;
@@ -25,7 +56,103 @@ function portable(text: string): string[] {
   ];
 }
 
-/** Altı örnek ekran: belgesinin dili ve kodunun iki platforma da uygunluğu. */
+/** Yazım kılavuzunun andığı kanca, bileşen ve sınıf kodda durmalı: ad değişince kılavuz eskir, yeni bileşen yanlış yazılır. */
+export function checkGuide(): string[] {
+  const code = globSync(['packages/{react,react-native,core}/src/**/*.{ts,tsx,css}', 'apps/docs/src/**/*.{ts,tsx}', 'packages/tokens/build/*.ts'], { cwd: root }).map((file) => readFileSync(`${root}/${file}`, 'utf8')).join('\n');
+  const names = readFileSync(`${root}/docs/bilesen-yazimi.md`, 'utf8').matchAll(/`(use[A-Z]\w+|[A-Z][a-z]\w+|ds-[a-z]+(?:-[a-z]+)*)(?![\w-])/g);
+  return [...new Set([...names].map(([, name]) => name!))].filter((name) => !new RegExp(`(?<![\\w-])${name}(?![\\w-])`).test(code)).map((name) => `docs/bilesen-yazimi.md: "${name}" kodda yok`);
+}
+
+/** O günü anlatan yazılar: araştırma, günlük, görev metni. Dosyalar taşınsa da olduğu gibi kalırlar. */
+const history = /^docs\/(?:arastirma|olcumler)\/|^docs\/(?:BRIEF|SON-TUR|build-log|rapor|kabul-listesi)\.md$|^docs\/son-tur\/bulgular\.md$/;
+/** Kılavuzlardaki örnek adlar: `packages/react/src/X/X.tsx`, `brands/acme`. */
+const placeholder = /[*{}<>]|(?:^|\/)(?:X|x\.json|acme)(?:[/.]|$)/;
+
+/** Derlemenin ürettiği yol (`dist`, `sheets`): Git'in yok saydığıdır, yeni kopyada henüz yoktur. Eğik çizgili hâli klasör kuralı için sorulur. */
+const isOutput = (path: string) => spawnSync('git', ['check-ignore', '--no-index', path, `${path}/`], { cwd: root }).status === 0;
+
+/** Güncel belgelerin andığı dosya ve klasörler depoda durmalı. */
+export function checkPaths(): string[] {
+  const documents = globSync(['*.md', 'docs/**/*.md', 'packages/*/README.md', 'apps/*/README.md', 'brands/**/*.md', 'kitap/**/*.md'], { cwd: root, exclude: ['**/node_modules/**', '**/dist/**'] });
+  return documents.filter((file) => !history.test(file)).flatMap((file) => {
+    const paths = readFileSync(root + file, 'utf8').matchAll(/(?<![\w./@-])((?:packages|apps|scripts|docs|brands|kitap)\/[\w./@*{}<>,-]*\w)/g);
+    return [...new Set([...paths].map(([, path]) => path!))].filter((path) => !placeholder.test(path) && !existsSync(root + path) && !existsSync(`${root}${path}.md`) && !isOutput(path)).map((path) => `${file}: "${path}" depoda yok`);
+  });
+}
+
+/** Sürüm notundaki eski adlar güncel belgede geçmez: kopyalanan kod derlenmez, aranan ton bulunmaz. */
+export function checkOldNames(): string[] {
+  const tables = readFileSync(`${root}kitap/surumler.md`, 'utf8').split('Eski adlar kalktı')[1]!.split('\n## ')[0]!.split(/^`(\w+)` tonları/m);
+  const [names = '', owner = '', tones = ''] = tables;
+  const cells = (table: string) => [...table.matchAll(/^\| ([^|]*`[^|]+) \|/gm)].map((match) => match[1]!);
+  const quoted = (text: string) => [...text.matchAll(/`([^`]+)`/g)].map((match) => match[1]!.replace(/\/\*$/, ''));
+  /** "`Surface` ve `SafeAreaScreen` içinde `paw`": `paw` tek başına başka bir işin adı da olabilir, yalnızca sahibinin yanında aranır. */
+  const old: { name: string; holders?: string[] }[] = [
+    ...cells(names).flatMap((cell) => {
+      const [before = '', after] = cell.split(/ (?:içinde|dosyasında) /);
+      return after === undefined ? quoted(before).map((name) => ({ name })) : quoted(after).map((name) => ({ name, holders: quoted(before) }));
+    }),
+    ...cells(tones).map((cell) => ({ name: cell.replaceAll('`', ''), holders: [owner] })),
+  ];
+  const documents = globSync(['*.md', 'docs/bilesen-yazimi.md', 'kitap/**/*.md', 'apps/docs/src/**/*.{ts,tsx}'], { cwd: root }).filter((file) => file !== 'kitap/surumler.md');
+  return documents.flatMap((file) =>
+    readFileSync(root + file, 'utf8').split('\n').flatMap((line, index) =>
+      old.filter(({ name, holders }) => (holders ? line.includes(`\`${name}\``) && holders.some((holder) => line.includes(holder) || file.includes(`/${holder}/`)) : /[A-Z/]/.test(name) ? new RegExp(`(?<![\\w-])${name}(?![\\w-])`).test(line) : line.includes(`\`${name}\``))).map(({ name }) => `${file}:${index + 1}: "${name}" eski ad, yenisi kitap/surumler.md içinde`),
+    ),
+  );
+}
+
+/**
+ * Marka kuralı: iki kartın arası 32 px'tir (`space.lg`). Kartları dizen `Stack`, `Grid` ve ekranın kendisi buna göre okunur.
+ * Basılan kart (`onPress`, `href`) sayılmaz: "Where first?" gibi bir seçimin kartları tek gruptur, 16 px arayla durur.
+ */
+export function tightCards(code: string): string[] {
+  const source = ts.createSourceFile('ekran.tsx', code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const problems: string[] = [];
+  const opening = (node: ts.JsxElement | ts.JsxSelfClosingElement) => (ts.isJsxElement(node) ? node.openingElement : node);
+  const nameOf = (node: ts.JsxElement | ts.JsxSelfClosingElement) => opening(node).tagName.getText();
+  const prop = (node: ts.JsxElement | ts.JsxSelfClosingElement, name: string) => opening(node).attributes.properties.find((entry): entry is ts.JsxAttribute => ts.isJsxAttribute(entry) && entry.name.getText() === name);
+  /** `page === 'report' && …`: aynı sorunun iki yanıtı aynı anda görünmez. Sorulanı verir. */
+  const askedOf = (node: ts.Node) => (ts.isBinaryExpression(node) && ts.isBinaryExpression(node.left) && node.left.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken ? node.left.left.getText() : null);
+  const bare = (node: ts.Node): ts.Node => ((ts.isJsxExpression(node) || ts.isParenthesizedExpression(node)) && node.expression ? bare(node.expression) : node);
+  /** Aralarını dıştaki kabın verdiği kartlar. İçinde kart dizen `Stack` tek parçadır, listeden çizilen kart birden çoktur. */
+  const parts = (outer: ts.Node): number => {
+    const node = bare(outer);
+    if (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) {
+      const name = nameOf(node);
+      if (name === 'Card' || name === 'ReportCard' || (name === 'Surface' && prop(node, 'rounded'))) return prop(node, 'onPress') || prop(node, 'href') ? 0 : 1;
+      return (name === 'Stack' || name === 'Grid') && ts.isJsxElement(node) ? Math.min(1, among(node.children)) : 0;
+    }
+    if (ts.isJsxFragment(node)) return among(node.children);
+    if (ts.isConditionalExpression(node)) return Math.max(parts(node.whenTrue), parts(node.whenFalse));
+    if (ts.isBinaryExpression(node)) return parts(node.right);
+    if (ts.isCallExpression(node) && node.expression.getText().endsWith('.map')) return node.arguments.some((made) => ts.isArrowFunction(made) && parts(made.body) > 0) ? 2 : 0;
+    return 0;
+  };
+  const among = (children: readonly ts.Node[]): number => {
+    const either = new Map<string, number>();
+    const always = children.reduce((sum, child) => {
+      const asked = askedOf(bare(child));
+      if (asked === null) return sum + parts(child);
+      either.set(asked, Math.max(either.get(asked) ?? 0, parts(child)));
+      return sum;
+    }, 0);
+    return [...either.values()].reduce((sum, count) => sum + count, always);
+  };
+  const visit = (node: ts.Node): void => {
+    if (ts.isJsxElement(node) && among(node.children) > 1) {
+      const name = nameOf(node);
+      const gap = prop(node, 'gap')?.initializer;
+      if (name === 'SafeAreaScreen') problems.push('kartlar doğrudan ekranın içinde alt alta: `<Stack gap="lg">` içine koyun');
+      else if ((name === 'Stack' || name === 'Grid') && !(gap && ts.isStringLiteral(gap) && ['lg', 'xl', '2xl'].includes(gap.text))) problems.push(`${name} kartları dar diziyor: gap="lg" (32 px) olmalı`);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return problems;
+}
+
+/** Örnek ekranlar: belgesinin dili ve kodunun iki platforma da uygunluğu. */
 export async function checkScreens(): Promise<string[]> {
   const folder = `${root}apps/docs/src/screens`;
   const problems = await Promise.all(
@@ -34,10 +161,12 @@ export async function checkScreens(): Promise<string[]> {
       const stories = readFileSync(`${folder}/${name}/${name}.stories.tsx`, 'utf8');
       return [
         ...language([doc.summary, ...doc.tryIt, ...doc.why.map(({ text }) => text)]),
+        ...unknownNames([doc.summary, ...doc.tryIt, ...doc.why.map(({ text }) => text)]),
         ...(doc.tryIt.length < 3 ? ['tryIt en az üç adım ister'] : []),
         ...(doc.why.length < 3 ? ['why en az üç gerekçe ister'] : []),
         ...(doc.views ?? []).filter(({ story }) => !stories.includes(`export const ${story}:`)).map(({ story }) => `"${story}" diye bir hikâye yok`),
         ...portable(readFileSync(`${folder}/${name}/${name}.tsx`, 'utf8')),
+        ...globSync(`${folder}/${name}/!(*.stories|*.doc).tsx`).flatMap((file) => tightCards(readFileSync(file, 'utf8'))),
       ].map((problem) => `ekran ${name}: ${problem}`);
     }),
   );
@@ -92,7 +221,47 @@ export function checkViews(targets: Component[], tokens: Token[]): string[] {
     const row = stateRows[c.name];
     // Fieldset alanları toplar, kendisi yazılmaz.
     if (!row && (/\bds-press\b/.test(own) || /\b(?:FieldBox|useField)\b.*internal\/field\.tsx/.test(own) && c.name !== 'Fieldset')) problems.push(`${c.name}: basılıyor ya da yazılıyor ama hâl sırası yok. apps/docs/src/doc/states.ts`);
-    for (const [, name] of (row?.target ?? '').matchAll(/\.(ds-[\w-]+)/g)) if (!source.includes(name!)) problems.push(`${c.name}: hâl sırası olmayan bir parçayı arıyor: .${name}. apps/docs/src/doc/states.ts`);
+    for (const [, name] of `${row?.target ?? ''} ${row?.narrow ?? ''}`.matchAll(/\.(ds-[\w-]+)/g)) if (!source.includes(name!)) problems.push(`${c.name}: hâl sırası olmayan bir parçayı arıyor: .${name}. apps/docs/src/doc/states.ts`);
+  }
+  return problems;
+}
+
+/** Paylaşılan seçenek listeleri: `speakPhases.map(…)` yazan hikâye listedeki her durumu gösterir. */
+const lists = new Map(
+  globSync('packages/core/src/components/*.ts', { cwd: root }).flatMap((file) =>
+    [...readFileSync(root + file, 'utf8').matchAll(/export const (\w+) = \[([^\]]*)\]/g)].map(([, name, values]) => [name!, [...values!.matchAll(/'([\w-]+)'/g)].map(([, value]) => value!)] as const),
+  ),
+);
+/** Hikâye dosyası ve yanından içe aktardığı yardımcılar. */
+function storySource(path: string, seen = new Set<string>()): string {
+  if (seen.has(path) || !existsSync(path)) return '';
+  seen.add(path);
+  const text = readFileSync(path, 'utf8');
+  return [text, ...[...text.matchAll(/from '(\.[^']+\.tsx?)'/g)].map(([, next]) => storySource(resolve(dirname(path), next!), seen))].join('\n');
+}
+
+/** Matristeki her durumun bir hikâyesi vardır. Adından bulunmayan durumun hikâyesi `stateStories` içinde yazar. */
+export function checkStates(targets: Component[]): string[] {
+  const problems: string[] = [];
+  for (const { name, states } of targets) {
+    const folder = `${root}apps/docs/src/components/${name}`;
+    const files = existsSync(folder) ? readdirSync(folder).filter((file) => file.endsWith('.stories.tsx')) : [];
+    if (files.length === 0) continue;
+    const source = files.map((file) => storySource(`${folder}/${file}`)).join('\n');
+    const stories = new Set([...source.matchAll(/export const (\w+): Story\b/g)].map(([, story]) => story!));
+    const pointed = stateStories[name] ?? {};
+    for (const [state, story] of Object.entries(pointed)) {
+      if (!states.includes(state)) problems.push(`${name}: \`stateStories\` matriste olmayan bir durumu gösteriyor: ${state}`);
+      if (!stories.has(story)) problems.push(`${name}: "${state}" durumunun hikâyesi yok: ${story}`);
+    }
+    for (const state of states) {
+      // Üzerinde, odaklı ve basılı hâlleri belge sayfasındaki hâl sırası çizer; eksiğini `checkViews` söyler.
+      if (['hover', 'focus', 'pressed'].includes(state) || pointed[state]) continue;
+      const camel = state.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase());
+      const shown = new RegExp(`\\b${camel}\\b|['"]${state}['"]|: Story\\b.*\\b${camel}\\b|export const ${camel[0]!.toUpperCase()}${camel.slice(1)}\\b`).test(source);
+      const listed = [...lists].some(([list, values]) => values.includes(state) && new RegExp(`\\b${list}\\b`).test(source));
+      if (!shown && !listed) problems.push(`${name}: "${state}" durumunun hikâyesi yok. Hikâye ekle ya da \`stateStories\` içinde göster (apps/docs/src/doc/states.ts)`);
+    }
   }
   return problems;
 }
@@ -101,7 +270,7 @@ export async function checkDocs(targets: Component[]): Promise<string[]> {
   const meta = JSON.parse(readFileSync(`${root}packages/tokens/dist/meta.json`, 'utf8')) as Token[];
   const tokens = new Set(meta.map((token) => token.id));
   const names = new Set(components.map((c) => c.name).concat('AppProvider'));
-  const problems: string[] = checkViews(targets, meta);
+  const problems: string[] = [...checkViews(targets, meta), ...checkStates(targets)];
   for (const c of targets) {
     const base = `${root}apps/docs/src/components/${c.name}/${c.name}`;
     const say = (text: string) => problems.push(`${c.name}.doc.ts: ${text}`);
@@ -125,6 +294,7 @@ export async function checkDocs(targets: Component[]): Promise<string[]> {
 
     const prose = [doc.summary, ...doc.when, ...doc.whenNot.map((x) => x.text), ...doc.anatomy.parts.map((x) => x.text), ...doc.rules.flatMap((x) => [x.do, x.dont, x.why]), ...doc.behavior.map((x) => x.text), ...doc.motion.moments.flatMap((x) => [x.when, x.what]), ...doc.writing.rules, ...doc.accessibility.keyboard.map((x) => x.does), ...(doc.accessibility.notes ?? [])];
     language(prose).forEach(say);
+    unknownNames(prose).forEach(say);
     const example = `${base}${suffix}.example.tsx`;
     if (existsSync(example)) portable(readFileSync(example, 'utf8')).forEach((problem) => say(`örnekte ${problem}`));
     for (const { audience, good } of doc.writing.examples) {

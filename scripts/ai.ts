@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname } from 'node:path';
 import { wordLimits } from '@ds/lint/words';
 import { language } from '../packages/lint/src/brand.js';
-import { characterMotionNames, soundNames } from '../packages/brand/src/names.ts';
+import { characterMotionNames, momentNames, silentMoments } from '../packages/brand/src/names.ts';
 import { neutralWith } from '../packages/brand/src/branded.ts';
 import { iconMeta } from '../packages/icons/generated/meta.js';
 import type { ComponentInfo, Data, GuideInfo, HookInfo, ScreenInfo, TokenInfo } from '../packages/mcp-server/src/data.ts';
@@ -15,7 +15,7 @@ import type { ComponentDoc, ScreenDoc } from '../apps/docs/src/doc.ts';
 import { catalog, familyWords, groupNames, roleWords, rootCode, tokenUse, turkishWords } from './lib/ai-catalog.ts';
 import { readApi } from './lib/api.ts';
 import { components as rows, root } from './lib/components.ts';
-import { branded, defaultBrand, release, site as address, tarball, type PackageName } from './lib/site.ts';
+import { branded, defaultBrand, release, site as address, tarball, version, type PackageName } from './lib/site.ts';
 
 const read = (path: string) => readFileSync(root + path, 'utf8');
 const json = (path: string) => JSON.parse(read(path)) as unknown;
@@ -86,9 +86,10 @@ function readHooks(): HookInfo[] {
 }
 
 interface Manifest {
-  motions: { name: string; duration: number; loop: boolean; sound?: string; alt: { en: string }; use: string; avoid: string }[];
+  motions: { name: string; duration: number; loop: boolean; moment?: string; alt: { en: string }; use: string; avoid: string }[];
 }
 const manifest = json('packages/motion/generated/manifest.json') as Manifest;
+const { haptics } = json('packages/player/generated/manifest.json') as { haptics: { moments: Record<string, string> } };
 /** Uygulamada CharacterStage'in oynattıkları. Amblemin ve damganın hareketleri bileşenlerin içindedir. */
 const characterMotions = manifest.motions.filter(({ name }) => (characterMotionNames as readonly string[]).includes(name));
 
@@ -137,8 +138,9 @@ const blocks = ({ components, hooks }: Data): Record<string, string> => {
   const peers = (json('packages/react-native/package.json') as { peerDependencies: Record<string, string> }).peerDependencies;
   const install = (...names: PackageName[]) => `\`\`\`bash\nR=${release}\nnpm install ${names.map((name) => `$R/${tarball(name)}`).join(' ')}\n\`\`\``;
   const code = (text: string) => `\`\`\`tsx\n${text}\n\`\`\``;
+  const list = (names: readonly string[]) => names.map((name) => `\`${name}\``).join(', ');
   return {
-    root: ['React:', install('react', 'icons', 'art'), code(rootCode.web), 'React Native:', install('react-native', 'icons', 'art', 'motion'), code(rootCode.native), 'If the app shows messages with `useToast`, put `<ToastProvider>` right inside `AppProvider`.'].join('\n\n'),
+    root: ['React:', install('react', 'icons', 'art'), code(rootCode.web), 'React Native:', install('react-native', 'icons', 'art', 'motion'), code(rootCode.native), 'If the app shows messages with `useToast`, put `<ToastProvider>` right inside `AppProvider`.', 'Sound and haptics are one more package. Make the player once, outside of any component; everything stays off until the user turns it on.', install('player'), code(`import { createPlayer } from '@ds/player'; // React Native: '@ds/player/native', with expo-audio and expo-haptics\n\nconst player = createPlayer();\n\n<AppProvider player={player}>…</AppProvider>`)].join('\n\n'),
     peers: `The app also installs these native modules: ${Object.entries(peers).map(([name, range]) => `\`${name}\` ${range}`).join(', ')}.`,
     'first-screen': `\`\`\`tsx\n${read('apps/docs/src/recipes/soru/web.tsx').trim()}\n\`\`\``,
     components: `The system has ${components.length} components.\n\n${groups.map((group) => `### ${group}\n\n${components.filter((each) => each.group === group).map((each) => `- ${componentLine(each).replace(/^(\w+)/, '`$1`')}`).join('\n')}`).join('\n\n')}`,
@@ -159,7 +161,7 @@ const blocks = ({ components, hooks }: Data): Record<string, string> => {
     budget: values('budget'),
     character: table(['Motion', 'Length', 'What he does'], characterMotions.map(({ name, duration, loop, alt }) => [`\`${name}\``, `${duration} ms${loop ? ', loops' : ''}`, alt.en])),
     writing: table(['Reader', 'Longest sentence', 'Tone'], (Object.entries(readers) as [keyof typeof readers, string][]).map(([name, tone]) => [name, `${wordLimits[name]} words`, tone])),
-    sound: `Names given to \`onSound\`: ${soundNames.map((name) => `\`${name}\``).join(', ')}.\n\nNames given to \`onHaptic\`: ${tokens.filter(({ id }) => id.startsWith('haptic.')).map(({ id }) => `\`${id.slice(7)}\``).join(', ')}.`,
+    sound: `Names of the moments: ${list(momentNames)}.\n\nThe ones that can also be felt: ${list(Object.keys(haptics.moments))}.\n\nThe ones that have no sound: ${list(silentMoments)}.`,
   };
 };
 
@@ -185,7 +187,7 @@ const topics: [topic: string, file: 'AGENTS.md' | 'DESIGN.md', headings: string[
   ['icons', 'DESIGN.md', ['Icons'], 'icon ikon'],
   ['motion', 'DESIGN.md', ['Motion'], 'animation transition reduced hareket'],
   ...(character ? [['character', 'DESIGN.md', [character], `mascot bear character ${character} ayı`] as (typeof topics)[number]] : []),
-  ['sound', 'DESIGN.md', ['Sound'], 'audio haptic vibration ses titreşim'],
+  ['sound', 'DESIGN.md', ['Sound'], 'audio haptic vibration moment player music ses titreşim an oynatıcı müzik'],
   ['writing', 'DESIGN.md', ['Writing'], 'copy text tone words metin'],
   ['accessibility', 'DESIGN.md', ['Accessibility'], 'a11y wcag screen reader keyboard erişilebilirlik'],
   ['child-safety', 'DESIGN.md', ['Child safety'], 'children privacy lives streak parent gate çocuk güvenliği'],
@@ -283,12 +285,13 @@ const dataPath = 'packages/mcp-server/generated/data.json';
 export async function files(): Promise<Map<string, string>> {
   const components = await readComponents();
   const data: Data = {
+    version,
     brand: { id: defaultBrand.id, name: brandName, about: language.about, ...(character ? { character } : {}) },
     components,
     hooks: readHooks(),
     tokens,
     icons: iconMeta.map(({ name, exportName, category, tags, childAllowed, motion }) => ({ name, exportName, category, words: [...tags.en, ...tags.tr].join(', '), child: childAllowed, ...(motion ? { motion } : {}) })),
-    motions: characterMotions.map(({ name, duration, loop, sound, alt, use, avoid }) => ({ name, duration, loop, ...(sound ? { sound } : {}), alt: alt.en, use, avoid })),
+    motions: characterMotions.map(({ name, duration, loop, moment, alt, use, avoid }) => ({ name, duration, loop, ...(moment ? { moment } : {}), alt: alt.en, use, avoid })),
     recipes,
     guides: [],
     screens: await readScreens(components),

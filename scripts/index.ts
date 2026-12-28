@@ -1,17 +1,18 @@
-// İki kütüphanenin index.ts dosyasını ve web'in styles.css dosyasını klasörlerden, çekirdeğin sürelerini token'lardan üretir. Elle yazılmaz.
+// İki kütüphanenin index.ts dosyasını ve web'in styles.css dosyasını klasörlerden, çekirdeğin sürelerini token'lardan, ses eşleşmesini markadan ve bileşenlerden üretir. Elle yazılmaz.
 //   node scripts/index.ts           yazar
 //   node scripts/index.ts --check   güncel değilse hata verir
 //   node scripts/index.ts --stage   yalnızca depoya eklenmiş bileşenlerle üretip commit'e ekler; başkasının yarım bileşeni dışa verilmez
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { root } from './lib/components.ts';
-import { timingFile } from './lib/timing.ts';
+import { soundTable } from './lib/sound-table.ts';
+import { defaultSizeFile, timingFile } from './lib/timing.ts';
 
 const note = 'scripts/index.ts yazar, elle değiştirme.';
 /** Ekranı kuranın kullandığı kancalar ve tipler. İki kütüphaneden de gelir; `@ds/core` ayrıca kurulmaz. */
 const kit = [
-  `export { acceptNames, answerMoment, commonTexts, createToastQueue, dealLetters, dealMemoryCards, enMessages, formatDay, formatDuration, formatFileSize, formatNumber, formatPercent, searchItems, shuffle, sortPickedFiles, today, trMessages, useAnswerFlow, useAudioPlayer, useCelebration, useDayDone, useDisclosure, useFileUpload, useHiddenObjects, useJourney, useLoadingDelay, useMatchPairs, useMemoryGame, useMessages, usePagination, useSkillProgress, useReorder, useSelection, useSpeaking, useSpeech, useSpell, useStepper, useStopwatch } from '@ds/core';`,
-  `export type { AnswerFlow, AnswerFlowOptions, AudioAdapter, AudioAdapterEvent, CreateAudio, CreateSpeech, CreateVideo, DayString, HapticName, Locale, MemoryCard, MessageOverrides, Messages, Skill, SoundName, SpeechAdapter, SpeechAdapterEvent, TimeString, ToastQueue, ToastShowOptions, CharacterMotion, VideoAdapter } from '@ds/core';`,
+  `export { acceptNames, answerTimeline, commonTexts, createToastQueue, dealLetters, dealMemoryCards, enMessages, formatDay, formatDuration, formatFileSize, formatNumber, formatPercent, searchItems, shuffle, sortPickedFiles, today, trMessages, useAnswerFlow, useAudioPlayer, useCelebration, useDayDone, useDisclosure, useFileUpload, useForm, useFormError, useHiddenObjects, useJourney, useLoadingDelay, useMatchPairs, useMemoryGame, useMessages, useMoment, usePagination, useReorder, useSelection, useSkillProgress, useSoundSettings, useSpeaking, useSpeech, useSpell, useStepper, useStopwatch } from '@ds/core';`,
+  `export type { AnswerFlow, AnswerFlowOptions, AudioAdapter, AudioAdapterEvent, CreateAudio, CreateSpeech, CreateVideo, DayRange, DayString, FilterValue, FormErrors, FormProblem, Instant, Locale, MemoryCard, MessageOverrides, Messages, MomentName, Player, Skill, SpeechAdapter, SoundChannel, SoundSettingsStore, SpeechAdapterEvent, TimeString, ToastQueue, ToastShowOptions, CharacterMotion, VideoAdapter, WriteClipboard } from '@ds/core';`,
   // Prop'larda geçen yardımcı tipler: TableColumn, NavigationItem, ButtonVariant… `XProps` kütüphanenin kendi tipidir.
   `export type { ${helperTypes().join(', ')} } from '@ds/core';`,
   `export type { CityName, WordName } from '@ds/art';`,
@@ -23,8 +24,8 @@ function helperTypes(): string[] {
   return names.filter((name) => !name.endsWith('Props')).sort();
 }
 const heads = {
-  react: [`export { useApp, useScope, useEffects, type AppContextValue } from './AppProvider/context.ts';`, `export { useReducedMotion } from './internal/reduced-motion.ts';`, `export { useAtLeast } from './internal/at-least.ts';`, `export { useAudio } from './internal/use-audio.ts';`],
-  'react-native': [`export { useApp, useTokens, useReducedMotion, useEffects, type AppContextValue } from './AppProvider/context.ts';`, `export { useAtLeast } from './internal/container.tsx';`, `export { useAudio } from './internal/use-audio.ts';`, `export { createStyles } from './internal/styles.ts';`, `export * from './internal/motion.ts';`],
+  react: [`export { useApp, useScope, type AppContextValue } from './AppProvider/context.ts';`, `export { useReducedMotion } from './internal/reduced-motion.ts';`, `export { useAtLeast } from './internal/at-least.ts';`, `export { useAudio } from './internal/use-audio.ts';`],
+  'react-native': [`export { useApp, useTokens, useReducedMotion, type AppContextValue } from './AppProvider/context.ts';`, `export { useAtLeast } from './internal/container.tsx';`, `export { useAudio } from './internal/use-audio.ts';`, `export { createStyles } from './internal/styles.ts';`, `export * from './internal/motion.ts';`],
 };
 /** Ortak parçaların stilleri bileşenlerden önce gelir. */
 const internals = ['base', 'press', 'mark', 'emblem', 'art', 'field', 'overlay'];
@@ -43,7 +44,7 @@ const folders = (pkg: string, file: (name: string) => string) =>
     .sort();
 
 export function buildIndexes(): Record<string, string> {
-  const files: Record<string, string> = { 'packages/core/src/logic/timing.ts': timingFile() };
+  const files: Record<string, string> = { 'packages/core/src/logic/timing.ts': timingFile(), 'packages/core/src/logic/default-size.ts': defaultSizeFile(), 'docs/son-tur/ses-eslesmesi.md': soundTable(present) };
   for (const [pkg, head] of Object.entries(heads)) {
     const names = folders(pkg, (name) => `${name}.tsx`);
     files[`packages/${pkg}/src/index.ts`] = [`// ${note}`, ...kit, ...head, ...names.map((name) => `export * from './${name}/${name}.tsx';`), ''].join('\n');
@@ -55,9 +56,11 @@ export function buildIndexes(): Record<string, string> {
   return files;
 }
 
+const stale = () => Object.entries(buildIndexes()).filter(([file, text]) => !existsSync(root + file) || readFileSync(root + file, 'utf8') !== text);
+
 /** Yalnızca değişen dosyayı yazar; Storybook boşuna yenilenmez. */
 export function writeIndexes(): string[] {
-  const changed = Object.entries(buildIndexes()).filter(([file, text]) => readFileSync(root + file, 'utf8') !== text);
+  const changed = stale();
   for (const [file, text] of changed) writeFileSync(root + file, text);
   return changed.map(([file]) => file);
 }
@@ -67,8 +70,8 @@ if (import.meta.main) {
     for (const [file, text] of Object.entries(buildIndexes())) git(['update-index', '--add', '--cacheinfo', `100644,${git(['hash-object', '-w', '--stdin'], text)},${file}`]);
     console.log('Dizin dosyaları commit için hazır.');
   } else if (process.argv.includes('--check')) {
-    const stale = Object.entries(buildIndexes()).filter(([file, text]) => readFileSync(root + file, 'utf8') !== text);
-    if (stale.length) throw new Error(`Güncel değil: ${stale.map(([file]) => file).join(', ')}. node scripts/index.ts çalıştır.`);
+    const changed = stale();
+    if (changed.length) throw new Error(`Güncel değil: ${changed.map(([file]) => file).join(', ')}. node scripts/index.ts çalıştır.`);
     console.log('Dizin dosyaları güncel.');
   } else console.log(writeIndexes().join('\n') || 'Dizin dosyaları zaten güncel.');
 }

@@ -11,8 +11,9 @@ const types: Record<string, string> = {
 /**
  * Bir klasörü boş bir kapıdan, GitHub Pages gibi sunar. Kapı her seferinde yenidir: eski bir derleme yanlışlıkla denetlenmez.
  * `base` ("/TofyGo-design-system"): site yayında alt klasörde durur; kökten başlayan bir adres burada da kırılır.
+ * `unref` çağrılırsa sunucu betiği açık tutmaz, onunla birlikte biter.
  */
-export function serve(folder: string, port = 0, base = ''): Promise<{ url: string; close: () => void }> {
+export function serve(folder: string, port = 0, base = ''): Promise<{ url: string; close: () => void; unref: () => void }> {
   const dir = resolve(folder);
   const server = createServer((request, response) => {
     const { pathname, search } = new URL(request.url ?? '/', 'http://x');
@@ -28,7 +29,7 @@ export function serve(folder: string, port = 0, base = ''): Promise<{ url: strin
     response.writeHead(found ? 200 : 404, { 'content-type': types[extname(sent)] ?? 'application/octet-stream', 'cache-control': 'no-store' });
     createReadStream(sent).pipe(response);
   });
-  return new Promise((done) => server.listen(port, '127.0.0.1', () => done({ url: `http://127.0.0.1:${(server.address() as AddressInfo).port}${base}`, close: () => { server.closeAllConnections(); server.close(); } })));
+  return new Promise((done) => server.listen(port, '127.0.0.1', () => done({ url: `http://127.0.0.1:${(server.address() as AddressInfo).port}${base}`, close: () => { server.closeAllConnections(); server.close(); }, unref: () => server.unref() })));
 }
 
 if (import.meta.main) {

@@ -8,7 +8,7 @@ import { buildStyles } from '../packages/react/build/css.ts';
 import { brandOf, defaultBrand, packageNames, release, root, tarball, version, type PackageName } from './lib/site.ts';
 
 /** Markadan üretilen klasör. Başka bir markanın paketinde yalnızca bu klasör değişir, derlenmiş kod aynı kalır. */
-const made: Partial<Record<PackageName, 'dist' | 'generated'>> = { tokens: 'dist', brand: 'generated', art: 'generated', motion: 'generated', icons: 'generated' };
+const made: Partial<Record<PackageName, 'dist' | 'generated'>> = { tokens: 'dist', brand: 'generated', art: 'generated', motion: 'generated', player: 'generated', icons: 'generated' };
 /** Adların çevrildiği dosyalar. Çizim, ses ve font olduğu gibi kalır. */
 const text = /\.(?:[cm]?js|[cm]?ts|css|json|md|txt)$/;
 

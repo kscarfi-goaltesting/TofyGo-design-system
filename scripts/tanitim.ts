@@ -1,9 +1,10 @@
-// README'nin tanıtım görseli: gerçek ekranlar, derlenmiş siteden çekilir.
-//   node scripts/tanitim.ts --site dist-site      docs/gorsel/tanitim.webp ve tanitim-koyu.webp yazar
+// README'nin iki görseli: tanıtım ve aynı ekran bütün markalarda. Gerçek ekranlardır, derlenmiş siteden çekilir.
+//   node scripts/tanitim.ts --site dist-site      docs/gorsel/{tanitim,markalar}{,-koyu}.webp yazar
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { chromium, chromiumOptions } from './lib/browser.ts';
+import { chromium, chromiumOptions, webp } from './lib/browser.ts';
+import { brandsPage } from '../apps/kitap/src/markalar.ts';
 import { emblem, valueOf } from '../apps/kitap/src/sema.ts';
 import { serve } from './lib/serve.ts';
 import { basePath, root } from './lib/site.ts';
@@ -36,19 +37,15 @@ for (const theme of ['light', 'dark'] as const) {
   for (const frame of page.frames()) await frame.addStyleTag({ content: '*{outline:none!important}.ds-focus{display:none!important}' }).catch(() => {});
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(2500);
-  const png = await page.screenshot({ animations: 'disabled' });
-  const webp = await page.evaluate(async (data) => {
-    const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
-    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
-    canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
-    const bytes = new Uint8Array(await (await canvas.convertToBlob({ type: 'image/webp', quality: 0.8 })).arrayBuffer());
-    let text = '';
-    for (const byte of bytes) text += String.fromCharCode(byte);
-    return btoa(text);
-  }, png.toString('base64'));
-  const file = `${root}/docs/gorsel/tanitim${theme === 'dark' ? '-koyu' : ''}.webp`;
-  writeFileSync(file, Buffer.from(webp, 'base64'));
-  console.log(`${file.slice(root.length + 1)}  ${Math.round((webp.length * 3) / 4 / 1024)} KB`);
+  const write = async (name: string) => {
+    const bytes = await webp(page, await page.screenshot({ animations: 'disabled' }));
+    const file = `docs/gorsel/${name}${theme === 'dark' ? '-koyu' : ''}.webp`;
+    writeFileSync(`${root}/${file}`, bytes);
+    console.log(`${file}  ${Math.round(bytes.length / 1024)} KB`);
+  };
+  await write('tanitim');
+  await brandsPage(page, served.url, 'ekranlar-cevap--correct', theme, { width, height: 820, scale: 0.92 });
+  await write('markalar');
   await page.close();
 }
 await browser.close();

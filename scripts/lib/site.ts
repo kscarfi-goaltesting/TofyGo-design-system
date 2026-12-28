@@ -19,7 +19,7 @@ export const brandOf = (id?: string) => (id === undefined || id === defaultBrand
 export const branded = brandedWith(defaultBrand);
 
 /** Uygulamaya kurulan paketler. Sıra kurulum komutundaki sıradır. */
-export const packageNames = ['react', 'react-native', 'icons', 'art', 'motion', 'tokens', 'core', 'brand', 'lint', 'mcp-server'] as const;
+export const packageNames = ['react', 'react-native', 'icons', 'art', 'motion', 'player', 'tokens', 'core', 'brand', 'lint', 'mcp-server'] as const;
 export type PackageName = (typeof packageNames)[number];
 
 /** Dosyanın adı paketin kapsamından gelir: `@acme/react` → `acme-react-1.0.0.tgz`. */

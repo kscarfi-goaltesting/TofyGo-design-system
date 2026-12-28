@@ -7,6 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { chromium, chromiumOptions } from './lib/browser.ts';
+import { previewOf } from './lib/preview.ts';
 
 const { values: o, positionals: stories } = parseArgs({
   allowPositionals: true,
@@ -27,7 +28,7 @@ const { values: o, positionals: stories } = parseArgs({
     base: { type: 'string' },
   },
 });
-const base = o.base ?? `http://127.0.0.1:${o.native ? 6007 : 6006}`;
+const base = await previewOf(o.native ?? false, o.base);
 const themes = o.one ? ['light'] : ['light', 'dark'];
 const widths = (o.one ? '390' : o.widths!).split(',').map(Number);
 mkdirSync(o.out!, { recursive: true });

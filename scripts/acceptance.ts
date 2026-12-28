@@ -1,6 +1,7 @@
 // Uçtan uca kabul denemesi: `docs/kabul-listesi.md` içindeki isteklerden ölçülebilenler, derlenmiş sitede bir kullanıcı gibi denenir.
 //   node scripts/acceptance.ts --base http://…      yalnızca bazıları: --only boylar,ekranlar     bunların dışındakiler: --haric ekranlar      --json rapor.json
-//   --only renk --yalniz Badge,Chip      renk denemesi yalnızca bu bileşenlerde; --only ekranlar --yalniz soru  yalnızca bu akış
+//   geliştirme sunucularında: --base http://127.0.0.1:6006 --native-base http://127.0.0.1:6007 --only ekranlar --yalniz soru
+//   --only renk --yalniz Badge,Chip      renk ve sayfa denemeleri yalnızca bu bileşenlerde; --only ekranlar --yalniz soru  yalnızca bu akış
 //
 // Öbür denetimlerden farkı: tek tek parçalara değil, sistemin verdiği söze bakar. Aynı boydaki kontroller gerçekten eşit mi,
 // tek bir ham renk her çıktıyı değiştiriyor mu, renk görmeyen biri durumları ayırıyor mu, ekranlar baştan sona oynanıyor mu?
@@ -10,6 +11,9 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { BrowserContext, Locator, Page } from 'playwright';
 import { PNG } from 'pngjs';
+import { Graph } from '../apps/docs/src/doc/graph.ts';
+import { readLinks } from '../apps/docs/src/doc/links.ts';
+import { ways } from '../apps/docs/src/doc/screen-ways.ts';
 import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
 import { readApi } from './lib/api.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
@@ -17,11 +21,12 @@ import { components, kebab } from './lib/components.ts';
 import { meanings } from './lib/meanings.ts';
 import { showStory } from './lib/story.ts';
 import { serve } from './lib/serve.ts';
-import { defaultBrand } from '../packages/brand/build/read.ts';
+import { brandIds, defaultBrand } from '../packages/brand/build/read.ts';
+import { momentNames, type MomentName } from '../packages/brand/src/names.ts';
 import { branded, root } from './lib/site.ts';
 
 
-const { values } = parseArgs({ options: { base: { type: 'string' }, only: { type: 'string' }, haric: { type: 'string' }, yalniz: { type: 'string' }, json: { type: 'string' }, jobs: { type: 'string', default: '4' } } });
+const { values } = parseArgs({ options: { base: { type: 'string' }, 'native-base': { type: 'string' }, only: { type: 'string' }, haric: { type: 'string' }, yalniz: { type: 'string' }, json: { type: 'string' }, jobs: { type: 'string', default: '4' } } });
 if (!values.base) throw new Error('Derlenmiş sitenin adresi gerekli: --base http://127.0.0.1:…');
 const { base } = values;
 const browser = await chromium.launch(chromiumOptions);
@@ -29,7 +34,9 @@ const browser = await chromium.launch(chromiumOptions);
 type Platform = 'storybook' | 'native';
 interface Outcome { summary: string; problems: string[] }
 const names: Record<Platform, string> = { storybook: 'web', native: 'native' };
-const story = (platform: Platform, id: string, globals = '', args = '') => `${base}/${platform}/iframe.html?id=${id}&viewMode=story${globals && `&globals=${globals}`}${args && `&args=${args}`}`;
+/** Derlenmiş sitede iki önizleme aynı adresin altındadır. `--native-base` verilirse iki geliştirme sunucusudur. */
+const at = (platform: Platform) => (values['native-base'] ? (platform === 'native' ? values['native-base'] : base) : `${base}/${platform}`);
+const story = (platform: Platform, id: string, globals = '', args = '') => `${at(platform)}/iframe.html?id=${id}&viewMode=story${globals && `&globals=${globals}`}${args && `&args=${args}`}`;
 
 /** İşleri aynı anda birkaç sekmede yapar. */
 async function each<T>(items: T[], work: (item: T, page: Page) => Promise<void>, options: Parameters<typeof browser.newContext>[0] = {}, before?: (context: BrowserContext) => Promise<unknown>) {
@@ -301,7 +308,10 @@ async function hiddenFocus(page: Page): Promise<string[]> {
   for (let i = 0; i < 40; i++) {
     await page.keyboard.press('Tab');
     await page.waitForTimeout(30);
-    const stop = await page.evaluate(() => {
+    const stop = await page.evaluate(async () => {
+      // Yüklü makinede pencere hâlâ kayıyor olabilir: örtülen, ekran durunca da örtülü kalandır.
+      const moving = document.getAnimations().filter((motion) => motion.playState === 'running' && motion.effect?.getComputedTiming().iterations !== Infinity);
+      await Promise.race([Promise.allSettled(moving.map((motion) => motion.finished)), new Promise((done) => setTimeout(done, 2000))]);
       const el = document.activeElement;
       if (!el || el === document.body) return null;
       const face = (el.matches('input') && el.closest('label')) || el;
@@ -320,11 +330,11 @@ async function hiddenFocus(page: Page): Promise<string[]> {
   return [...hidden];
 }
 
-/** Altı örnek ekran, bir çocuk ya da öğretmen gibi baştan sona kullanılır: telefon dik ve yatay, tablet, bilgisayar. */
+/** Örnek ekranlar, bir çocuk ya da öğretmen gibi baştan sona kullanılır: telefon dik ve yatay, tablet, bilgisayar. */
 async function screens(): Promise<Outcome> {
   const problems: string[] = [];
   /** Telefondaki kütüphane parmakla, web fareyle kullanılır. */
-  const hit = (page: Page, target: Locator) => (page.url().includes('/native/') ? target.tap() : target.click());
+  const hit = (page: Page, target: Locator) => (page.url().startsWith(at('native')) ? target.tap() : target.click());
   const press = (page: Page, name: string | RegExp) => hit(page, page.getByRole('button', { name }).or(page.getByRole('radio', { name })).or(page.getByRole('tab', { name })).first());
   /** Çubuktaki düğme: ekranda aynı adı taşıyanların sonuncusu. */
   const answer = (page: Page, name: string) => hit(page, page.getByRole('button', { name, exact: true }).last());
@@ -338,6 +348,8 @@ async function screens(): Promise<Outcome> {
       ['pasaport açılır', async (p) => { await press(p, 'Open it'); await see(p, 'Where first?'); }],
       ['şehir seçilir', async (p) => { await press(p, 'London'); await see(p, 'Press your first stamp!'); }],
       ['damga basılır', async (p) => { await press(p, 'Press'); await see(p, 'London is in your passport.'); }],
+      ['söz verilen pasaport açılır', async (p) => { await press(p, 'Open passport'); await see(p, 'My passport'); }],
+      ['sıradaki şehre gidilir', async (p) => { await p.waitForTimeout(500); await press(p, 'Go to Istanbul'); await see(p, 'Reading is first.'); }],
     ],
     soru: [
       ['soru görünür', (p) => see(p, 'What is the talk about?')],
@@ -362,8 +374,134 @@ async function screens(): Promise<Outcome> {
       ['doğru şık', async (p) => { await press(p, 'umbrella'); await p.getByRole('button', { name: 'Next', exact: true }).waitFor(); }],
       ['geçilir', (p) => press(p, 'Next')],
     ],
+    konusma: [
+      ['Tofy konuşmadan önce ekranda değil', async (p) => { await see(p, 'Listen, then say it.'); if (await p.locator('.ds-character-stage').count()) throw new Error('Tofy söz söylenmeden ekranda'); }],
+      ['birinci duyulmayış', async (p) => { await press(p, /^Tap and say/); await see(p, /Your turn/); await press(p, 'Tap when you finish'); await see(p, 'Let’s say it once more.'); }],
+      ['ikinci duyulmayış, kelime parçalanır', async (p) => { await p.waitForTimeout(2200); await press(p, /^Tap and say/); await see(p, /Your turn/); await press(p, 'Tap when you finish'); await see(p, 'Let’s say it slowly.'); await see(p, 'brel'); }],
+      ['duyulur', async (p) => { await p.waitForTimeout(2600); await press(p, /^Tap and say/); await see(p, /Your turn/); await press(p, 'Tap when you finish'); await see(p, /That.s .umbrella/); }],
+      ['sonraki kelime', async (p) => { await press(p, 'Next'); await see(p, 'suitcase'); }],
+    ],
+    'gun-sonu': [
+      ['bugünün izi', (p) => see(p, 'Today in Tokyo')],
+      ['gün biter, "bir tane daha" denmez', async (p) => { await press(p, 'Finish the day'); await see(p, /That.s all for today!/); if (await p.getByText(/one more|again|keep going/i).count()) throw new Error('günü uzatan söz var'); }],
+      ['veda', (p) => press(p, /^Bye/)],
+    ],
     pasaport: [['pasaport', (p) => see(p, /Deniz|passport|Passport/)], ['yolculuk', (p) => press(p, 'Journey')], ['bugün', (p) => press(p, 'Today')], ['şehre girer', (p) => press(p, 'Open Tokyo')]],
     'ebeveyn-raporu': [['rapor', (p) => see(p, /Deniz/)], ['etkinlik açılır', (p) => press(p, /The school trip/)]],
+    ayarlar: [
+      ['sesler', (p) => see(p, 'Sound effects')],
+      ['tema yerinde döner', async (p) => {
+        const ink = () => p.getByText('Sound effects').first().evaluate((element) => getComputedStyle(element).color);
+        const before = await ink();
+        // Ekran zaten koyuysa öteki seçilir: aranan, seçimin rengi değiştirmesidir.
+        for (const look of ['Dark', 'Light']) {
+          await p.getByRole('radio', { name: look }).first().click({ force: true });
+          await p.waitForTimeout(400);
+          if ((await ink()) !== before) return;
+        }
+        throw new Error('seçim rengi değiştirmedi');
+      }],
+      ['silme sorulur, odak koruyan seçenektedir', async (p) => { await press(p, 'Delete the map'); await see(p, 'Delete Deniz’s map?'); }],
+      ['harita silinir', async (p) => { await p.getByRole('button', { name: 'Delete the map' }).last().click(); await see(p, /The map is deleted/); }],
+    ],
+    'sinif-formu': [
+      ['eksikler sayılır', async (p) => { await press(p, 'Save the class'); await see(p, '2 things to fix'); }],
+      ['özet satırı alana götürür; ad yazılınca alanın iletisi kalkar, özetteki satır düzeldiğini söyler', async (p) => {
+        const asked = p.getByText('Write a name.');
+        const before = await asked.count();
+        await p.getByRole('button', { name: /Class name/ }).first().click();
+        await p.waitForFunction(() => document.activeElement?.matches('input, textarea'), undefined, { timeout: 4000 });
+        await p.keyboard.type('Class 4A');
+        await see(p, '1 thing to fix');
+        for (let tries = 0; (await asked.count()) >= before; tries++) {
+          if (tries === 16) throw new Error('alanın altındaki ileti kalkmadı');
+          await p.waitForTimeout(250);
+        }
+      }],
+      ['seviye seçilir', async (p) => { await p.getByRole('button', { name: /Level/ }).or(p.getByRole('combobox', { name: /Level/ })).last().click(); await p.getByRole('option', { name: 'Short stories' }).or(p.getByRole('radio', { name: 'Short stories' })).first().click(); }],
+      ['sunucunun hatası alanın altındadır', async (p) => { await press(p, 'Save the class'); await see(p, 'You have another class with this name.'); }],
+      ['kaydedilir', async (p) => { await p.getByRole('textbox', { name: /Class name/ }).fill('Class 4B'); await press(p, 'Save the class'); await see(p, 'Saved.'); }],
+      ['silme sorulur', async (p) => { await press(p, 'Delete the class'); await see(p, 'Delete Class 4B?'); }],
+      ['sınıf silinir', async (p) => { await p.getByRole('button', { name: 'Delete the class' }).last().click(); await see(p, /Class 4B is deleted/); }],
+    ],
+sinif: [
+      ['sınıf görünür', (p) => see(p, '17 children')],
+      ['arama, görevin kime gideceğini de seçer', async (p) => { await p.getByPlaceholder('Find a child').fill('De'); await see(p, 'Give a task to 2 children'); await p.getByPlaceholder('Find a child').fill('Deniz'); await see(p, 'Give a task to Deniz'); }],
+      ['görev verilir', async (p) => { await press(p, 'Give a task to Deniz'); await answer(p, 'Give the task'); await see(p, 'The task is on its way to Deniz.'); }],
+      ['çocuk sorulmadan çıkar, bildirim geri getirir', async (p) => { await press(p, 'More for Deniz'); await hit(p, p.getByRole('menuitem', { name: 'Take out of the class' })); await see(p, 'No match.'); await press(p, 'Bring Deniz back'); await see(p, 'Give a task to Deniz'); }],
+      ['yeni cevaplara bakılır, sayısı gider', async (p) => { await press(p, 'Tasks'); await press(p, /^Who finished: The blue boat, 2 new/); await see(p, 'Ada, Leyla'); await p.keyboard.press('Escape'); await p.getByRole('button', { name: 'Who finished: The blue boat', exact: true }).waitFor(); }],
+      ['dosya raftan iner, geri gelir', async (p) => { await press(p, 'Files'); await press(p, /the-farm\.pdf/); await see(p, 'the-farm.pdf is off the shelf.'); await press(p, 'Bring it back'); await see(p, 'the-farm.pdf'); }],
+      ['yapılanlar geçmişte yazar', async (p) => { await press(p, 'History'); await see(p, 'Deniz is back in the class'); await see(p, 'The school trip, part two is ready for Deniz'); }],
+    ],
+    oyunlar: [
+      ['oyunlar görünür', async (p) => { await see(p, 'Play with today’s words.'); if (await p.locator('.ds-character-stage').count()) throw new Error('Tofy oyun bitmeden ekranda'); }],
+      ['oyun açılır, geri dönüş yolu hep durur', async (p) => { await press(p, /^Match the Words/); await see(p, 'Tap a picture. Then tap its word.'); await p.getByRole('button', { name: 'Back', exact: true }).waitFor(); }],
+      ['uymayan çift oyunu durdurmaz', async (p) => { await press(p, /^map/); await answer(p, 'hat'); await see(p, 'Not a pair yet.'); }],
+      ['bütün çiftler bulunur', async (p) => { for (const word of ['key', 'map', 'hat']) { await p.waitForTimeout(1400); await press(p, new RegExp(`^${word}`)); await hit(p, p.getByRole('button', { name: new RegExp(`^${word}`) }).last()); } await see(p, 'Every picture has its word.'); }],
+      ['biten oyun kartında yazar', async (p) => { await answer(p, 'Back to games'); await see(p, 'Done'); }],
+      ['sıra bozukken kareler söyler, "Check" yerinde kalır', async (p) => { await press(p, /^Story Order/); await see(p, 'We get on the bus.'); await press(p, 'Check'); await see(p, 'Not yet'); if (!(await uncovered(p, /^Check$/))) throw new Error('"Check" görünmüyor'); }],
+      ['kareler yer değiştirir, sıra doğru olur', async (p) => { for (let turn = 0; turn < 2; turn++) { await press(p, 'Move later: We get on the bus.'); await p.waitForTimeout(500); } await press(p, 'Check'); await see(p, 'That’s the right order.'); }],
+      ['yarım kalan oyundan soru sorulmadan dönülür', async (p) => { await answer(p, 'Back to games'); await press(p, /^Flashcards/); await press(p, 'Again'); await p.waitForTimeout(500); await press(p, 'Back'); await see(p, 'Play with today’s words.'); }],
+      ['öykünün önce sorusu okunur', async (p) => { await press(p, /The school trip/); await see(p, 'When does the bus leave?'); }],
+      ['öykü çalar', async (p) => { await answer(p, 'Play'); await p.getByRole('button', { name: 'Pause', exact: true }).waitFor(); }],
+    ],
+    'aile-hesabi': [
+      ['ana buton ilk ekrandadır, kapı bir yetişkin ister', async (p) => { if (!(await uncovered(p, /^Start$/))) throw new Error('"Start" ilk ekranda görünmüyor'); await press(p, 'Start'); await see(p, 'The family account is for a grown-up.'); }],
+      ['doğru cevap kurulumu açar', async (p) => {
+        const [, a, b] = /(\d+)\s×\s(\d+)/.exec(await p.getByText(/^What is/).first().innerText())!;
+        for (const digit of String(Number(a) * Number(b))) await answer(p, digit);
+        await answer(p, 'Check');
+        await see(p, 'Email and password');
+      }],
+      ['hata yazılan alandan çıkınca gelir, boş alana söylenmez', async (p) => {
+        const email = p.getByRole('textbox', { name: /^Email/ });
+        await email.fill('deniz@');
+        await email.blur();
+        await see(p, 'Write the full address, with @ and a dot.');
+        if (await p.getByText('Follow both rules below.').count()) throw new Error('boş bırakılan şifreye hata söylendi');
+      }],
+      ['kod gider', async (p) => {
+        await p.getByRole('textbox', { name: /^Email/ }).fill('deniz@example.com');
+        await p.getByLabel('Password', { exact: true }).fill('example-2026');
+        await press(p, 'Send me a code');
+        await see(p, /We sent it to deniz@example.com/);
+      }],
+      ['yanlış kod yerinde söylenir, uyarı kaydırmadan görünür', async (p) => {
+        await p.getByRole('textbox', { name: /^Code from the email/ }).fill('000000');
+        await see(p, /This is not the code we sent/);
+        const box = (await p.getByText(/This is not the code we sent/).last().boundingBox())!;
+        if (box.y < 0 || box.y + box.height > p.viewportSize()!.height) throw new Error('uyarı ekranın dışında kaldı');
+      }],
+      ['kod beklenirken geri dönülür: adres yerinde, odak onda', async (p) => {
+        const email = p.getByRole('textbox', { name: /^Email/ });
+        await press(p, 'Back');
+        await email.waitFor();
+        if ((await email.inputValue()) !== 'deniz@example.com' || !(await email.evaluate((field) => field === document.activeElement))) throw new Error('adres düzeltilmeye hazır değil');
+        await press(p, 'Send me a code');
+        await see(p, /We sent it to deniz@example.com/);
+      }],
+      ['doğru kod sonraki adımı kendisi açar', async (p) => { await p.getByRole('textbox', { name: /^Code from the email/ }).fill('123456'); await see(p, 'Learning time'); }],
+      ['geri dönünce yazılanlar durur, kod yeniden istenmez', async (p) => {
+        await press(p, 'Back');
+        await see(p, 'This address is confirmed.');
+        if ((await p.getByRole('textbox', { name: /^Email/ }).inputValue()) !== 'deniz@example.com') throw new Error('e-posta silindi');
+        await press(p, 'Continue');
+        await see(p, 'Learning time');
+      }],
+      ['eksikler sayılır', async (p) => { await p.waitForTimeout(500); await press(p, 'Continue'); await see(p, '2 things to fix'); }],
+      ['yazarken ekran çevrilir: odak ve yazı yerinde kalır, düzelen alan sayılmaz', async (p) => {
+        const { width, height } = p.viewportSize()!;
+        const nickname = p.getByRole('textbox', { name: /^Nickname/ });
+        await nickname.fill('Ad');
+        for (const turned of [{ width: height, height: width }, { width, height }]) { await p.setViewportSize(turned); await p.waitForTimeout(300); }
+        await p.keyboard.type('a');
+        if ((await nickname.inputValue()) !== 'Ada') throw new Error('ekran çevrilince form yeniden kuruldu');
+        await see(p, '1 thing to fix');
+      }],
+      ['resim de seçilince eksik kalmaz', async (p) => { await press(p, 'Picture: Cat'); await p.getByText('1 thing to fix').waitFor({ state: 'hidden' }); await press(p, 'Continue'); await see(p, 'Your choices'); }],
+      ['dil yerinde değişir', async (p) => { await p.waitForTimeout(500); for (const [language, title] of [['Türkçe', 'Seçtikleriniz'], ['English', 'Your choices']] as const) { await p.getByRole('radio', { name: language }).click({ force: true }); await see(p, title); } }],
+      ['hesap kurulur, sıra çocuktadır', async (p) => { await press(p, 'Create the account'); await see(p, 'Ada is next.'); await p.waitForTimeout(600); if (!(await uncovered(p, /^Open the map$/))) throw new Error('"Open the map" ilk ekranda görünmüyor'); }],
+    ],
     'ogretmen-paneli': [['sınıf', (p) => see(p, /Class|4B/)], ['görev verilir', async (p) => { await press(p, /Give a task to/); await press(p, 'Give the task'); }], ['rapor', async (p) => { await p.waitForTimeout(600); await press(p, 'Report'); }], ['baskı', (p) => press(p, 'To print')]],
   };
   let steps = 0;
@@ -423,17 +561,33 @@ async function keyboard(): Promise<Outcome> {
   return { summary: 'Soru yalnızca klavyeyle dinlendi, cevaplandı ve geçildi; ok tuşu cevap vermedi', problems };
 }
 
-const sections = ['ornek', 'ne-zaman', 'parcalar', 'cesitler', 'kurallar', 'davranis', 'hareket', 'metin', 'erisilebilirlik', 'kod', 'proplar'];
-/** Her bileşen sayfasında on bir bölüm sırayla vardır, kuralların iki yanı da çizilmiştir, kod kutusu dosyanın aynısını kopyalar, canlı örneğin kodu zorunlu prop'u atlamaz. */
+/** Sayfa denemeleri `--yalniz Button,Chip` verilirse yalnızca bu bileşenlere bakar. Sayfası olmayan bileşen sorun olarak yazılır, ötekilerin denemesi sürer. */
+async function documented(problems: string[]) {
+  const { entries } = (await (await fetch(`${at('storybook')}/index.json`)).json()) as { entries: Record<string, unknown> };
+  const wanted = values.yalniz ? components.filter(({ name }) => values.yalniz!.split(',').includes(name)) : components;
+  const written = wanted.filter(({ name }) => `${kebab(name)}--belge` in entries);
+  problems.push(...wanted.filter((item) => !written.includes(item)).map(({ name }) => `${name}: belge sayfası yok`));
+  return written;
+}
+const docs = (id: string, globals = '') => `${at('storybook')}/iframe.html?viewMode=docs&id=${id}--belge${globals && `&globals=${globals}`}`;
+const sections = ['ne-zaman', 'ornek', 'parcalar', 'olculer', 'cesitler', 'kurallar', 'davranis', 'hareket', 'metin', 'erisilebilirlik', 'kod', 'proplar', 'baglar'];
+/**
+ * Her bileşen sayfasında on üç bölüm sırayla vardır, kuralların iki yanı da çizilmiştir, canlı örneğin kodu zorunlu prop'u atlamaz.
+ * Kod kutusu dosyanın aynısını kopyalar: 1280 px'te iki platform yan yana, 390 px'te sekmededir.
+ * Bağları bölümünde bileşen, geçtiği gerçek ekranda işaretlidir; örnek ekranların hiçbirinde görünmeyen bunu yazar.
+ */
 async function pages(): Promise<Outcome> {
   const problems: string[] = [];
+  const graph = new Graph(Graph.ofPieces(await readLinks(process.env.DS_BRAND)));
+  let marked = 0;
   const api = readApi();
   let rules = 0;
   let copied = 0;
   let live = 0;
-  await each(components, async ({ name, web, native, motion }, page) => {
-    const id = kebab(name);
-    await page.goto(`${base}/storybook/iframe.html?viewMode=docs&id=${id}--belge`);
+  const items = await documented(problems);
+  await each(items, async ({ name, web, native, motion }, page) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(docs(kebab(name)));
     await page.locator('#kod').waitFor({ timeout: 30_000 });
     const found = await page.evaluate(() => ({
       ids: [...document.querySelectorAll('section[id], [id].doc-section')].map((el) => el.id),
@@ -459,29 +613,208 @@ async function pages(): Promise<Outcome> {
     rules += found.pairs.length;
     const file = ['', '.web', '.native'].map((part) => join(root, `apps/docs/src/components/${name}/${name}${part}.example.tsx`)).find(existsSync)!;
     const example = readFileSync(file, 'utf8').trim();
-    for (const [on, tab, platform] of [[web, 'React (web)', 'web'], [native, 'React Native', 'native']] as const) {
-      if (!on) continue;
-      const box = page.locator('#kod');
-      if (web && native) await box.locator('label').filter({ hasText: new RegExp(`^${tab.replace(/[()]/g, '\\$&')}$`) }).click();
-      await box.getByRole('button', { name: /Kopyala/ }).first().click();
-      await page.waitForFunction(() => 'copied' in window);
-      const text = await page.evaluate(() => { const { copied } = window as unknown as { copied: string }; delete (window as { copied?: string }).copied; return copied; });
-      if (text.trim() !== branded(platformCode(example, platform))) problems.push(`${name}: kopyalanan ${tab} kodu dosyadakiyle aynı değil`);
-      else copied++;
-      await box.getByRole('button', { name: /Kopyala/ }).first().waitFor({ timeout: 6000 });
+    const box = page.locator('#kod');
+    for (const width of web && native ? [1280, 390] : [1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const beside = web && native && width === 1280;
+      await box.locator('.doc-source').nth(beside ? 1 : 0).waitFor({ timeout: 8000 });
+      if ((await box.locator('.doc-source').count()) !== (beside ? 2 : 1)) problems.push(`${name}, ${width} px: iki kod ${beside ? 'yan yana değil' : 'sekmede değil'}`);
+      for (const [on, title, platform] of [[web, 'React (web)', 'web'], [native, 'React Native', 'native']] as const) {
+        if (!on) continue;
+        if (width === 390) await box.locator('label').filter({ hasText: new RegExp(`^${title.replace(/[()]/g, '\\$&')}$`) }).click();
+        const source = beside ? box.locator('.doc-source').filter({ has: page.getByRole('heading', { name: title, exact: true }) }) : box.locator('.doc-source');
+        await source.getByRole('button', { name: /Kopyala/ }).click();
+        await page.waitForFunction(() => 'copied' in window);
+        const text = await page.evaluate(() => { const { copied } = window as unknown as { copied: string }; delete (window as { copied?: string }).copied; return copied; });
+        if (text.trim() !== branded(platformCode(example, platform))) problems.push(`${name}, ${width} px: kopyalanan ${title} kodu dosyadakiyle aynı değil`);
+        else copied++;
+      }
     }
+    const isUsed = Boolean(ways[name]?.screen) || graph.reach(name).some(({ layer }) => layer === 'screen');
+    const [sign, missing] = !isUsed ? [':scope > .doc-lineage__none', 'hiçbir ekranda görünmediği yazmıyor'] : ways[name]?.brief ? ['.doc-glimpse iframe', 'geçtiği ekran yok'] : ['.doc-glimpse .doc-ring', 'geçtiği gerçek ekranda işaretli değil'];
+    await page.locator('.doc-ties').scrollIntoViewIfNeeded();
+    if (!(await page.locator('.doc-ties').locator(sign).first().waitFor({ state: 'attached', timeout: 30_000 }).then(() => true, () => false))) problems.push(`${name}: ${missing}`);
+    else if (isUsed) marked++;
     // Sekmeler tek panoyu paylaşır; her sayfa kendi panosuna yazar.
   }, { viewport: { width: 1280, height: 900 } }, (context) => context.addInitScript(() => Object.defineProperty(Clipboard.prototype, 'writeText', { value: (text: string) => { (window as unknown as { copied: string }).copied = text; return Promise.resolve(); } })));
-  return { summary: `${components.length} bileşen sayfasının hepsinde on bir bölüm sırayla var; ${rules} doğru-yanlış çifti çizili; ${copied} kod kutusu dosyanın aynısını kopyaladı; ${live} canlı örneğin kodunda zorunlu prop eksik değil`, problems };
+  return { summary: `${items.length} bileşen sayfasının hepsinde on üç bölüm sırayla var; ${rules} doğru-yanlış çifti çizili; kod ${copied} kez kopyalandı, hepsi dosyanın aynısı; ${live} canlı örneğin kodunda zorunlu prop eksik değil; ${marked} bileşen geçtiği gerçek ekranla duruyor, kalanı örnek ekranlarda görünmediğini yazıyor`, problems };
+}
+
+/** Bileşen sayfası açılınca, kaydırmadan: canlı örnek ve "ne zaman" görünür. Telefonda ve bilgisayarda. */
+async function firstScreen(): Promise<Outcome> {
+  const problems: string[] = [];
+  const screens = [{ width: 390, height: 844 }, { width: 1280, height: 800 }];
+  const items = await documented(problems);
+  for (const viewport of screens)
+    await each(items, async ({ name }, page) => {
+      await page.goto(docs(kebab(name)));
+      await page.locator('#ne-zaman').waitFor({ timeout: 30_000 });
+      await page.evaluate(() => document.fonts.ready);
+      const read = () => page.evaluate(() => {
+        const boxOf = (element: Element | null | undefined) => element?.getBoundingClientRect() ?? new DOMRect();
+        const live = [...(document.querySelector('#ornek .doc-live')?.children ?? [])].find((child) => child.getClientRects().length > 0) ?? document.querySelector('#ornek iframe');
+        const enough = ({ top, bottom, height }: DOMRect, least: number) => height > 0 && Math.min(bottom, innerHeight) - Math.max(top, 0) >= Math.min(height, least) - 1;
+        // Ekranın dışında bekleyen örnek (SkipLink) kendi yerinde değil, sahnesinin yerinde aranır.
+        const shown = boxOf(live).bottom > 0 ? boxOf(live) : boxOf(document.querySelector('#ornek .doc-live'));
+        return { example: enough(shown, 96), when: enough(boxOf(document.querySelector('#ne-zaman')), 160), at: scrollY };
+      });
+      let seen = await read();
+      for (let waited = 0; waited < 15 && !(seen.example && seen.when); waited++) { await page.waitForTimeout(200); seen = await read(); }
+      if (!seen.example) problems.push(`${name}, ${viewport.width}×${viewport.height}: canlı örnek ilk ekranda görünmüyor`);
+      if (!seen.when) problems.push(`${name}, ${viewport.width}×${viewport.height}: "ne zaman" ilk ekranda görünmüyor`);
+    }, { viewport });
+  return { summary: `${items.length} bileşen sayfasında canlı örnek ve "ne zaman", ${screens.map(({ width, height }) => `${width}×${height}`).join(' ve ')} ekranda kaydırmadan görünüyor`, problems };
+}
+
+type TokenRow = { id: string; layer: string; value: string | Record<string, string>; css?: string };
+const tokenRows = () => new Map((JSON.parse(readFileSync(join(root, 'packages/tokens/dist/meta.json'), 'utf8')) as TokenRow[]).map((row) => [row.id, row]));
+const valuesOf = ({ value }: TokenRow) => (typeof value === 'string' ? [value] : Object.values(value));
+
+/** "Ölçüler" çizimindeki her etiket bir token'ın adını taşır, yazdığı sayı o token'ın değeridir. Ölçülecek şeyi olmayan bileşen nedenini yazar. */
+async function measures(): Promise<Outcome> {
+  const problems: string[] = [];
+  const tokens = tokenRows();
+  let read = 0;
+  let explained = 0;
+  const items = await documented(problems);
+  await each(items, async ({ name }, page) => {
+    await page.goto(docs(kebab(name)));
+    const section = page.locator('#olculer');
+    await section.scrollIntoViewIfNeeded({ timeout: 30_000 });
+    await section.locator('.doc-measure__why, .doc-measure__value').first().waitFor({ state: 'attached', timeout: 12_000 }).catch(() => {});
+    const found = await section.evaluate((own) => ({ why: own.querySelector('.doc-measure__why')?.textContent, labels: [...own.querySelectorAll('.doc-measure__value')].map((label) => ({ text: label.querySelector('strong')!.textContent, name: label.querySelector('a')!.textContent, token: decodeURIComponent(label.querySelector('a')!.href.split('#')[1] ?? '') })) }));
+    if (found.why) return void explained++;
+    if (!found.labels.length) return void problems.push(`${name}: ne ölçü var ne de nedeni`);
+    for (const { text, name: spoken, token } of found.labels) {
+      const row = tokens.get(token);
+      const shown = Number(/[\d,]+/.exec(text)?.[0].replace(',', '.'));
+      const near = (value: string) => {
+        // Yazı stilinde sayı boydur: "Atkinson 700, 18/1.3".
+        const own = Number(/([\d.]+)\/[\d.]+$/.exec(value)?.[1] ?? Number.parseFloat(value));
+        return Math.abs(own / (spoken.includes('÷ 2') ? 2 : 1) - shown) < 0.8 || (spoken.includes(' + ') && shown > own);
+      };
+      if (!row) problems.push(`${name}: "${text} · ${spoken}" etiketinin token'ı yok: ${token}`);
+      else if (text !== 'Tam yuvarlak' && !valuesOf(row).some(near)) problems.push(`${name}: etiket ${text} yazıyor, ${token} değeri ${valuesOf(row).join(' / ')}`);
+      else read++;
+    }
+  }, { viewport: { width: 1280, height: 900 } });
+  return { summary: `${items.length - explained} bileşenin gerçek çizimi ölçüldü: ${read} etiketin sayısı token'ının değeriyle aynı; ölçüsü olmayan ${explained} bileşen nedenini yazıyor`, problems };
+}
+
+/** Seçim çerçevesinin çizgisi ve dış halkası örneğin yazısının üstünden geçiyorsa o yazı. */
+const crossed = (page: Page) =>
+  page.evaluate(() => {
+    const ring = document.querySelector('.doc-trace__veil .doc-ring')!;
+    const [line, halo] = [parseFloat(getComputedStyle(ring, '::after').borderTopWidth), parseFloat(getComputedStyle(ring).outlineWidth)];
+    const box = ring.getBoundingClientRect();
+    const range = document.createRange();
+    const walker = document.createTreeWalker(ring.closest('.doc-trace__veil')!.parentElement!.querySelector('.doc-live')!, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const { currentNode: text } = walker;
+      if (!text.textContent!.trim() || text.parentElement!.closest('.ds-hidden')) continue;
+      range.selectNodeContents(text);
+      for (const { left, right, top, bottom } of range.getClientRects()) {
+        const meets = right > box.left - halo && left < box.right + halo && bottom > box.top - halo && top < box.bottom + halo;
+        const inside = left >= box.left + line && right <= box.right - line && top >= box.top + line && bottom <= box.bottom - line;
+        if (meets && !inside) return text.textContent!.trim();
+      }
+    }
+    return null;
+  });
+
+/** Canlı örnekte seçilen parçanın zinciri görünür, değerler temayla değişir. Tersine de gidilir: token'ın sayfası onu kullanan bileşeni gösterir. */
+async function trace(): Promise<Outcome> {
+  const problems: string[] = [];
+  const tokens = tokenRows();
+  const links = new Set<string>();
+  let steps = 0;
+  await each(['light', 'dark'] as const, async (theme, page) => {
+    await page.goto(docs('button', `theme:${theme}`));
+    // Yalnızca klavyeyle: anahtar açılır, parçalar ok tuşuyla gezilir.
+    const toggle = page.getByRole('switch', { name: 'Token izi' });
+    await toggle.focus({ timeout: 30_000 });
+    await page.keyboard.press('Space');
+    const parts = page.locator('.doc-trace input[type="radio"]');
+    await parts.first().waitFor({ timeout: 8000 });
+    await parts.first().focus();
+    for (let index = 0; index < (await parts.count()); index++) {
+      if (index) await page.keyboard.press('ArrowDown');
+      const rows = await page.locator('.doc-chains__row').evaluateAll((all) => all.map((row) => ({ value: row.querySelector('.doc-now strong')!.textContent, path: [...row.querySelectorAll('.doc-token-link, .doc-chains__cell:first-child > code')].map((step) => step.textContent), where: row.querySelector('.doc-chains__end strong')!.textContent })));
+      if (!rows.length) problems.push(`${theme}: ${index + 1}. parçanın token'ı yok`);
+      const over = await crossed(page);
+      if (over) problems.push(`${theme}: ${index + 1}. parçanın çerçevesi "${over}" yazısının üstünden geçiyor`);
+      for (const { value, path, where } of rows) {
+        const row = tokens.get(path.at(-1) ?? '');
+        steps++;
+        if (!row || !where) problems.push(`${theme}: "${path.join(' → ')}" zinciri bir token'a varmıyor`);
+        else if (typeof row.value === 'object' && theme in row.value ? row.value[theme] !== value : !valuesOf(row).includes(value)) problems.push(`${theme}: ${row.id} için ${value} yazıyor, değeri ${valuesOf(row).join(' / ')}`);
+        if (row?.id.startsWith('button.')) links.add(row.id);
+      }
+    }
+  }, { viewport: { width: 1280, height: 900 } });
+  await each([...links].slice(0, 12), async (id, page) => {
+    await page.goto(`${docs('temel-tokenlar')}#${id}`);
+    const detail = page.locator('.doc-token-detail');
+    await detail.waitFor({ timeout: 30_000 });
+    const shown = await detail.evaluate((own) => ({ name: own.querySelector('h3')!.textContent, users: [...own.querySelectorAll<HTMLAnchorElement>('.doc-token-detail__routes a')].map((link) => link.href) }));
+    if (shown.name.replace(/\u200b/g, '') !== id) problems.push(`#${id} bağlantısı ${shown.name} token'ını açtı`);
+    if (!shown.users.some((href) => href.endsWith('/docs/button--belge'))) problems.push(`${id}: onu kullanan Button listede yok`);
+  }, { viewport: { width: 1280, height: 900 } });
+  return { summary: `Button'ın parçaları klavyeyle gezildi: açık ve koyuda ${steps} zincirin değeri doğru; ${Math.min(links.size, 12)} token'ın sayfasında Button kullananlar arasında`, problems };
+}
+
+/** Haritada seçilen parçanın bağları koddakiyle aynıdır; fareyle, klavyeyle ve bağlantıyla seçilir. 390 px'te liste aynı adları verir. */
+async function atlas(): Promise<Outcome> {
+  const problems: string[] = [];
+  const graph = Graph.whole(await readLinks(process.env.DS_BRAND), [...tokenRows().values()] as unknown as Parameters<typeof Graph.whole>[1]);
+  const chosen = ['Button', 'internal/field', 'semantic:fill', 'screen/Question', 'ref:brand', 'FeedbackBar'].map((id) => graph.get(id)!);
+  const wanted = ({ id }: { id: string }) => [...graph.uses(id), ...graph.users(id)].map(({ name }) => name).sort().join();
+  await each([1280, 390], async (width, page) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const node of chosen) {
+      await page.goto('about:blank');
+      await page.goto(`${docs('temel-harita')}#${node.id}`);
+      await page.locator('.doc-map__name').waitFor({ timeout: 30_000 });
+      const lit = await page.locator(width === 1280 ? '.doc-map [data-lit]' : '.doc-map__sides [data-lit]').evaluateAll((all) => all.map((one) => one.textContent).sort().join());
+      if (lit !== wanted(node)) problems.push(`${width} px, ${node.id}: yanan adlar koddaki bağlarla aynı değil`);
+      const link = await page.locator('.doc-map__name a').getAttribute('href', { timeout: 1000 }).catch(() => null);
+      if ((link ?? undefined) !== node.url) problems.push(`${width} px, ${node.id}: adı ${link}, sayfası ${node.url}`);
+    }
+    if (width === 390) return;
+    await page.locator('.doc-map [aria-pressed="true"]').focus();
+    await page.keyboard.press('ArrowRight');
+    const next = await page.evaluate(() => (document.activeElement as HTMLElement).dataset.node);
+    await page.keyboard.press('Enter');
+    const picked = await page.locator('.doc-map [aria-pressed="true"]').getAttribute('data-node');
+    if (!next || picked !== next || next === chosen.at(-1)!.id) problems.push(`Ok ve Enter sıradaki parçayı seçmedi: ${picked}`);
+    if ((await page.locator('.doc-map [tabindex="0"]').count()) !== 1) problems.push('Harita klavyede tek durak değil');
+  });
+  // Storybook'un kendi penceresinde adresin sonu dıştadır ve geç yazılır. Kart yine dokunulan adı gösterir, bir öncekini değil.
+  await each([
+    { id: 'temel-harita', card: '.doc-map__name', item: (name: string) => `.doc-map [data-node="${name}"]`, wanted: ['Stamp', 'AudioButton', 'Celebration'] },
+    { id: 'temel-tokenlar', card: '.doc-token-detail__name', item: (name: string) => `.doc-tokens button:has-text("${name}")`, wanted: ['fill.accent.default', 'fill.danger.default', 'fill.correct.default'] },
+  ], async ({ id, card, item, wanted }, page) => {
+    await page.goto(`${at('storybook')}/?path=/docs/${id}--belge`);
+    const frame = (await (await page.waitForSelector('#storybook-preview-iframe', { timeout: 30_000 })).contentFrame())!;
+    await frame.locator(card).waitFor({ timeout: 30_000 });
+    for (const name of wanted) {
+      await frame.locator(item(name)).first().click();
+      const read = () => frame.locator(card).evaluate((own) => own.textContent!.replace(/\u200b/g, '').trim());
+      for (let waited = 0; waited < 10 && (await read()) !== name; waited++) await page.waitForTimeout(100);
+      if ((await read()) !== name) problems.push(`Storybook penceresinde ${name} seçildi, kart ${await read()} gösteriyor`);
+    }
+  }, { viewport: { width: 1280, height: 900 } });
+  return { summary: `Haritadaki ${graph.nodes.length} addan ${chosen.length} tanesinin bağları koddakiyle aynı, 1280 px'te çizimde ve 390 px'te listede; ok tuşu ve Enter ile seçiliyor. Storybook'un penceresinde haritanın ve token gezgininin kartı dokunulan adı gösteriyor`, problems };
 }
 
 /** "Parçaları" çiziminde listedeki her parçanın numarası vardır; numaralar birbirine binmez ve çizimin dışına taşmaz. */
 async function parts(): Promise<Outcome> {
   const problems: string[] = [];
   let numbers = 0;
+  const items = await documented(problems);
   for (const width of [1280, 390])
-    await each(components, async ({ name, web }, page) => {
-      await page.goto(`${base}/storybook/iframe.html?viewMode=docs&id=${kebab(name)}--belge`);
+    await each(items, async ({ name, web }, page) => {
+      await page.goto(docs(kebab(name)));
       await page.locator('#parcalar').scrollIntoViewIfNeeded({ timeout: 30_000 });
       const read = () => page.evaluate(() => {
         const stage = document.querySelector('.doc-anatomy__stage')!.getBoundingClientRect();
@@ -579,10 +912,11 @@ async function toolbar(): Promise<Outcome> {
     ['motion:reduce', (p) => p.locator('.doc-live').first().evaluate((el) => !!el.closest('[data-motion=reduce]'))],
     ['text:200', async (p) => (await p.locator('.doc-stage .ds-button__label').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize))) >= 40],
     ['locale:tr', (p) => p.locator('.doc-live').first().evaluate((el) => el.getAttribute('lang') === 'tr')],
+    ['sound:on', (p) => p.evaluate(() => document.documentElement.dataset.sound === 'on')],
     ['platform:native', (p) => p.locator('.doc-stage iframe').first().waitFor({ timeout: 8000 }).then(() => true)],
   ];
   await each(checks, async ([globals, check], page) => {
-    await page.goto(`${base}/storybook/iframe.html?viewMode=docs&id=button--belge&globals=${globals}`);
+    await page.goto(docs('button', globals));
     await page.locator('#kod').waitFor({ timeout: 30_000 });
     await page.waitForTimeout(2500);
     if (!(await check(page).catch(() => false))) problems.push(`"${globals}" belge sayfasına ulaşmadı`);
@@ -590,7 +924,169 @@ async function toolbar(): Promise<Outcome> {
   return { summary: `Araç çubuğunun ${checks.length} ayarı da belge sayfasında geçerli: tema, kitle, kontrast, renk görüşü, hareket, yazı boyu, dil, platform`, problems };
 }
 
-const tests: Record<string, () => Promise<Outcome>> = { kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, klavye: keyboard, sayfalar: pages, parcalar: parts, cubuk: toolbar, uzun: stress };
+/** Görüntüsü vurmayan anlar: menü yalnızca telefondadır, kelime kendi sesiyle çalar, imza videonun sonundadır. */
+const unseen: readonly MomentName[] = ['hold', 'listen', 'signature', 'signature-short'];
+/**
+ * Stüdyoda her an gerçek bileşeniyle oynar; görüntüsü, sesi ve titreşimi üç cihazda da aynı anda vurur. Boş şerit nedenini yazar.
+ * Vuruşlar sahnenin kendi saatiyle ölçülür: makine yoğunken de sonuç aynıdır.
+ */
+async function studio(): Promise<Outcome> {
+  const problems: string[] = [];
+  const near = 25;
+  const sounds = new Set((JSON.parse(readFileSync(join(root, 'packages/player/generated/manifest.json'), 'utf8')) as { sounds: { name: string }[] }).sounds.map(({ name }) => name));
+  let widest = 0;
+  let played = 0;
+  // Son tur azaltılmış hareketledir: son hâl yerinde belirir, karakter oynamaz, vuruşlar karşılaştırılmaz.
+  const rounds = [{ width: 1280, still: false }, { width: 390, still: false }, { width: 1280, still: true }];
+  const jobs = rounds.flatMap((round) => [0, 1].map((half) => ({ ...round, own: momentNames.filter((_, index) => index % 2 === half) })));
+  await each(jobs, async ({ width, still, own }, page) => {
+    const wide = width === 1280 && !still;
+    const say = (moment: string, text: string) => problems.push(`${moment}, ${width} px${still ? ', hareket azaltılmış' : ''}: ${text}`);
+    // Sekme önceki turdan kalmış olabilir.
+    page.removeAllListeners();
+    await page.goto('about:blank');
+    await page.emulateMedia({ reducedMotion: still ? 'reduce' : 'no-preference' });
+    let current: string = own[0]!;
+    const note = (text: string) => say(current, `konsolda hata: ${text.split('\n')[0]!.slice(0, 200)}`);
+    page.on('pageerror', (error) => note(error.message));
+    page.on('console', (message) => message.type() === 'error' && note(message.text()));
+    const heard = () => page.evaluate(() => (window as unknown as { heard: number }).heard);
+    const reached = (moment: string, phase: string) => page.locator(`.doc-studio[data-moment="${moment}"][data-phase="${phase}"]`).waitFor({ timeout: 30_000 }).then(() => true, () => false);
+    const button = (name: string) => page.getByRole('button', { name, exact: true });
+    await page.setViewportSize({ width, height: 900 });
+    for (const moment of own) {
+      current = moment;
+      // Aynı sayfada yalnızca adresin sonu değişir: paylaşılan bağlantı da böyle açılır.
+      await page.goto(`${docs('temel-ses')}#studyo=${moment}`);
+      if (!(await reached(moment, 'ready'))) {
+        say(moment, `ölçülemedi: ${await page.locator('.doc-studio').getAttribute('data-phase', { timeout: 1000 }).catch(() => 'stüdyo yok')}`);
+        continue;
+      }
+      const { empty, drawn, spill } = await page.evaluate(() => {
+        const lanes = [...document.querySelectorAll('.doc-studio__marks')];
+        const has = [document.querySelector('.doc-studio__motion'), document.querySelector('.doc-studio__wave'), lanes[2]!.querySelector('.doc-studio__mark')].map(Boolean);
+        return {
+          empty: ['görüntü', 'ses', 'titreşim'].filter((_, index) => !has[index] && !lanes[index]!.querySelector('.doc-studio__none')?.textContent),
+          drawn: { strike: lanes[0]!.querySelector('.doc-studio__mark') !== null, wave: has[1]! },
+          spill: document.documentElement.scrollWidth - innerWidth,
+        };
+      });
+      if (empty.length) say(moment, `${empty.join(', ')} şeridi boş, nedeni yazmıyor`);
+      if (spill > 0) say(moment, `sayfa ${spill} px taşıyor`);
+      if (!still && !drawn.strike && !unseen.includes(moment)) say(moment, 'görüntünün vuruşu bulunamadı');
+      if (!still && drawn.wave !== sounds.has(moment)) say(moment, drawn.wave ? 'sesi yok ama dalgası çizili' : 'dalgası çizilmedi');
+      for (const device of ['Android', 'Tarayıcı', 'iPhone']) {
+        await page.locator('.doc-studio__device label', { hasText: device }).click();
+        const gap = Number((await page.locator('.doc-studio__verdict').getAttribute('data-gap')) ?? 0);
+        widest = Math.max(widest, gap);
+        if (gap > near) say(moment, `${device}: vuruşlar arasında ${gap} ms var, sınır ${near}`);
+      }
+      if (!wide) continue;
+      const before = await heard();
+      if (moment === own[0] && before) say(moment, 'dokunmadan ses çaldı');
+      await button('Oynat').click();
+      if (!(await reached(moment, 'play')) || !(await reached(moment, 'ready'))) say(moment, 'oynamadı');
+      else if ((await heard()) > before !== sounds.has(moment)) say(moment, sounds.has(moment) ? 'oynarken sesi çalmadı' : 'sesi yok ama ses çaldı');
+      else played++;
+    }
+    if (!wide) return;
+    const last = own.at(-1)!;
+    const silent = await heard();
+    await button('Yavaş oynat').click();
+    await reached(last, 'slow');
+    await page.locator('.doc-studio [data-going]').waitFor({ timeout: 10_000 }).catch(() => say(last, 'yavaşta çizgi yürümedi'));
+    await button('Durdur').click();
+    if (!(await reached(last, 'ready'))) say(last, '"Durdur" durdurmadı');
+    if ((await heard()) !== silent) say(last, 'yavaşta ses çaldı');
+    const order = await page.locator('.doc-studio [role=option]').evaluateAll((all) => all.map((one) => (one as HTMLElement).dataset.moment!));
+    if ([...order].sort().join() !== [...momentNames].sort().join()) problems.push(`Listede ${order.length} an var, sistemde ${momentNames.length}`);
+    await page.locator('.doc-studio [aria-selected=true]').focus();
+    await page.keyboard.press('ArrowDown');
+    const next = order[(order.indexOf(last) + 1) % order.length]!;
+    if (!(await reached(next, 'ready')) || !page.url().endsWith(`#studyo=${next}`)) say(last, `ok tuşu sıradaki anı (${next}) seçmedi`);
+    await page.keyboard.press('Space');
+    if (!(await reached(next, 'play'))) say(next, 'Boşluk oynatmadı');
+    const isReady = await page.evaluate(async (moment) => {
+      document.querySelector<HTMLElement>(`.doc-studio [role=option][data-moment="${moment}"]`)!.click();
+      await new Promise(requestAnimationFrame);
+      const { dataset } = document.querySelector<HTMLElement>('.doc-studio')!;
+      return dataset.moment === moment && dataset.phase === 'ready' && document.querySelector('.doc-studio__verdict') !== null;
+    }, own[0]!);
+    if (!isReady) say(own[0]!, 'bir kez ölçüldü, yeniden seçilince yine bekletiyor');
+  }, {}, (context) => context.addInitScript(() => {
+    const { prototype } = AudioBufferSourceNode;
+    const { start } = prototype;
+    const count = window as unknown as { heard: number };
+    count.heard = 0;
+    prototype.start = function (...args) {
+      count.heard += 1;
+      return start.apply(this, args);
+    };
+  }));
+  // Döngünün çizimi her açılışta başka bir anda iner; sesi yine adımın üstüne düşer.
+  await each([1, 2, 3, 4, 5, 6], async (turn, page) => {
+    await page.goto('about:blank');
+    await page.goto(`${docs('temel-ses')}#studyo=character-walk`);
+    await page.locator('.doc-studio[data-moment="character-walk"][data-phase="ready"]').waitFor({ timeout: 30_000 });
+    const gap = Number(await page.locator('.doc-studio__verdict').getAttribute('data-gap'));
+    widest = Math.max(widest, gap);
+    if (gap > near) problems.push(`character-walk, ${turn}. açılış: vuruşlar arasında ${gap} ms var, sınır ${near}`);
+  }, { viewport: { width: 1280, height: 900 } });
+  return { summary: `${played} an stüdyoda kendi bileşeniyle oynadı. Görüntü, ses ve titreşim iPhone, Android ve tarayıcıda en çok ${widest} ms arayla vuruyor, sınır ${near}. Ok tuşu, Boşluk, yavaş oynatma ve durdurma çalışıyor, ölçülmüş an yeniden seçilince hazır; 390 px'te taşma yok. Hareket azaltılınca da her şerit dolu ya da nedeni yazılı`, problems };
+}
+
+/** "Markalar" sayfası: örnek ekranların hepsi bütün markalarda, iki platformda, açıkta ve koyuda. Her çerçeve kendi markasının ekranını gerçekten çizer. */
+async function brandsTogether(): Promise<Outcome> {
+  const problems: string[] = [];
+  const brands = brandIds();
+  const seen = { screens: 0, frames: 0 };
+  const views = (['Web', 'Native'] as const).flatMap((platform) => (['Açık', 'Koyu'] as const).map((theme) => ({ platform, theme, width: 1280 })));
+  await each([...views, { platform: 'Web' as const, theme: 'Koyu' as const, width: 390 }], async ({ platform, theme, width }, page) => {
+    const say = (what: string) => problems.push(`${width} px, ${platform}, ${theme}: ${what}`);
+    const failed = (error: Error) => say(error.message.split('\n')[0]!);
+    page.on('pageerror', failed);
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('about:blank');
+    await page.goto(docs('temel-markalar'));
+    const stage = page.locator('.doc-stage', { has: page.locator('.doc-brands') });
+    await stage.locator('iframe').first().waitFor({ timeout: 30_000 });
+    for (const choice of [platform, theme]) await stage.locator('label', { hasText: choice }).click();
+    const pick = stage.getByRole('button', { name: /Ekran/ }).or(stage.getByRole('combobox', { name: /Ekran/ })).first();
+    await pick.click();
+    const screens = await page.getByRole('option').allTextContents();
+    seen.screens = Math.max(seen.screens, screens.length);
+    await page.keyboard.press('Escape');
+    // Telefonda sayfanın kendisi denenir: bir ekran yeter, üç marka parmakla kaydırılarak gelir.
+    for (const screen of width === 390 ? screens.slice(0, 1) : screens) {
+      await pick.click();
+      await page.getByRole('option', { name: screen, exact: true }).click();
+      const looks = new Map<string, string>();
+      for (const id of brands) {
+        const one = stage.locator(`[data-brand="${id}"]`);
+        await one.scrollIntoViewIfNeeded();
+        const frame = await (await one.locator('iframe').elementHandle())!.contentFrame();
+        const drawn = await frame!
+          .waitForFunction(() => {
+            const root = document.querySelector('#storybook-root');
+            if (!root?.childElementCount || !document.body.classList.contains('sb-show-main') || !root.textContent?.trim()) return null;
+            const shown = [...root.querySelectorAll<HTMLElement>('*')].map((element) => getComputedStyle(element));
+            return { fonts: [...new Set(shown.map(({ fontFamily }) => fontFamily.split(',')[0]))].sort().join(), fills: [...new Set(shown.map(({ backgroundColor }) => backgroundColor))].sort().join() };
+          }, null, { timeout: 20_000 })
+          .then((handle) => handle.jsonValue(), () => null);
+        if (!drawn) say(`${screen}: ${id} çizilmedi`);
+        else looks.set(id, `${drawn.fonts} ${drawn.fills}`);
+        seen.frames++;
+      }
+      if (new Set(looks.values()).size !== looks.size) say(`${screen}: iki marka aynı yazıyla ve aynı renklerle çizildi`);
+    }
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (over > 0) say(`sayfa ${over} px yana taşıyor`);
+    page.off('pageerror', failed);
+  });
+  return { summary: `${seen.screens} örnek ekran ${brands.length} markada yan yana çizildi: web ve native, açık ve koyu, ${seen.frames} canlı çerçeve. Her markanın yazısı ve rengi kendisinin`, problems };
+}
+
+const tests: Record<string, () => Promise<Outcome>> = { kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, markalar: brandsTogether, studyo: studio, cubuk: toolbar, uzun: stress };
 const left = values.haric?.split(',') ?? [];
 const chosen = (values.only?.split(',') ?? Object.keys(tests)).filter((id) => !left.includes(id));
 const results: Record<string, Outcome> = {};

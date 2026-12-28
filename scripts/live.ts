@@ -2,6 +2,7 @@
 // iki Storybook tarayıcıda açılıyor mu?
 //   node scripts/live.ts --commit <sha>      başka adres: --base http://…      bekleme sınırı: --minutes 6
 // GitHub Pages yeni dosyaları birkaç dakikada dağıtır. Bu yüzden önce kimliğin değişmesi beklenir, sonra ötekilere bakılır.
+import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { chromium, chromiumOptions } from './lib/browser.ts';
 import { site } from './lib/site.ts';
@@ -55,11 +56,14 @@ if (home) {
 
 // İnen dosya açılan sayfa demek değildir: ziyaretçinin gördüğü üç kapı tarayıcıda açılır.
 const browser = await chromium.launch(chromiumOptions);
-const doors = [
+/** Öneriler kendi dalında durur; dal varsa sayfası da yayındadır. */
+const proposals = execFileSync('git', ['ls-remote', '--heads', 'origin', 'oneriler']).toString().trim() !== '';
+const doors: [name: string, path: string, words: string][] = [
   ['Kitap', '', 'TofyGo Design System'],
   ['Storybook', 'storybook/', 'TofyGo Design System'],
   ['React Native önizlemesi', 'native/?path=/story/ekranlar-soru--default', 'What is the talk about?'],
-] as const;
+  ...(proposals ? [['Öneriler', 'oneriler/', 'Öneriler'] satisfies [string, string, string]] : []),
+];
 for (const [name, path, words] of doors) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const broken = new Set<string>();
@@ -68,8 +72,9 @@ for (const [name, path, words] of doors) {
   try {
     await page.goto(`${base}/${path}`);
     // Storybook'ta menü dışarıda, sayfanın kendisi çerçevenin içindedir.
-    await (path ? page.frameLocator('#storybook-preview-iframe') : page).getByText(words, { exact: true }).first().waitFor({ timeout: 60_000 });
-    if (path) await page.locator('#storybook-explorer-tree [data-item-id]').first().waitFor({ timeout: 30_000 });
+    const storybook = /^(?:storybook|native)\//.test(path);
+    await (storybook ? page.frameLocator('#storybook-preview-iframe') : page).getByText(words, { exact: true }).first().waitFor({ timeout: 60_000 });
+    if (storybook) await page.locator('#storybook-explorer-tree [data-item-id]').first().waitFor({ timeout: 30_000 });
     await page.waitForTimeout(1500);
     console.log(`✓ ${name} tarayıcıda açılıyor: "${words}"`);
   } catch (error) {

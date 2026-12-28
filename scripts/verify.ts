@@ -5,6 +5,8 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { guideBrand } from '../packages/brand/build/guide.ts';
+import { brandIds, defaultBrand } from '../packages/brand/build/read.ts';
 import { serve } from './lib/serve.ts';
 import { basePath, root } from './lib/site.ts';
 
@@ -13,18 +15,34 @@ interface Step { id: string; what: string; run: string[][]; needsSite?: boolean;
 
 const node = (...args: string[]) => ['node', ...args];
 const site = resolve(root, values.site ?? 'dist-site');
+/** Öbür markalar da aynı testlerden geçer: bileşen kodu tek, marka değişir. Site denetimi uzun sürer, `--shard` markaları paylaştırır. */
+const others = brandIds().filter((id) => id !== defaultBrand);
+const [part = 1, parts = 1] = values.shard.split('/').map(Number);
+/** İki platformun bileşen testleri. Baştaki değerler markayı seçer. */
+const tested = (...settings: string[]) => [
+  [...settings, 'pnpm', '--filter', '@ds/react', 'exec', 'vitest', 'run', `--shard=${values.shard}`],
+  [...settings, 'pnpm', '--filter', '@ds/react-native', 'exec', 'jest', '--silent', `--shard=${values.shard}`],
+];
+const empty = join(root, '.gorsel/bos-marka');
+const audits = (folder: string) =>
+  [[`{site}/${folder}storybook`], [`{site}/${folder}native`, '--native']].flatMap(([base = '', ...rest]) => [
+    node('scripts/audit.ts', ...rest, '--base', base, '--jobs', values.jobs),
+    node('scripts/audit.ts', ...rest, '--base', base, '--jobs', values.jobs, '--every-mode', '--rules', 'axe'),
+  ]);
 const steps: Step[] = [
-  { id: 'taze', what: 'Üretilen dosyalar kaynağıyla aynı', run: [node('scripts/index.ts', '--check'), node('scripts/matris.mjs', '--check'), node('scripts/ai.ts', '--check'), node('scripts/kitap.ts', '--check')] },
+  { id: 'taze', what: 'Üretilen dosyalar kaynağıyla aynı', run: [node('scripts/index.ts', '--check'), node('scripts/matris.mjs', '--check'), node('scripts/ai.ts', '--check'), node('scripts/readme.ts', '--check'), node('scripts/kitap.ts', '--check')] },
   { id: 'tip', what: 'Tip denetimi', run: [['pnpm', 'typecheck']] },
   { id: 'lint', what: 'Lint: ham değer, yasak desen, yasak kelime', run: [['pnpm', 'lint']] },
-  { id: 'belge', what: 'Her bileşenin belgesi, örneği ve prop açıklaması tam', run: [node('scripts/check.ts', '--only', 'raw,docs'), node('scripts/lib/api.ts', '--described')] },
+  { id: 'belge', what: 'Her bileşenin belgesi, örneği ve prop açıklaması tam', run: [node('scripts/check.ts', '--only', 'raw,docs'), node('scripts/lib/api.ts', '--described'), node('scripts/tables.ts')] },
   { id: 'esitlik', what: 'İki kütüphane aynı prop ve varsayılanları kullanıyor', run: [node('scripts/lib/api.ts', '--parity')] },
   { id: 'ozel', what: 'Paketler özel, eş bağımlılıklar tam', run: [node('scripts/packages.ts'), ['pnpm', 'peers', 'check']] },
   { id: 'token', what: 'Tokenlar: kaynak, çıktılar, kontrast', run: [['pnpm', '--filter', '@ds/tokens', 'test']] },
-  { id: 'paket', what: 'Marka, ikon, çizim, hareket, lint, MCP, kitap ve ses bağdaştırıcısı testleri', run: [...['brand', 'icons', 'art', 'motion', 'lint', 'mcp-server', 'kitap', 'mobile'].map((name) => ['pnpm', '--filter', `@ds/${name}`, '--if-present', 'test']), ['pnpm', '--filter', './brands/*/tools', '--if-present', 'test']], separate: true },
+  { id: 'paket', what: 'Marka, ikon, çizim, hareket, oynatıcı, lint, MCP, kitap ve ses bağdaştırıcısı testleri', run: [...['brand', 'icons', 'art', 'motion', 'player', 'lint', 'mcp-server', 'kitap', 'mobile'].map((name) => ['pnpm', '--filter', `@ds/${name}`, '--if-present', 'test']), ['pnpm', '--filter', './brands/*/tools', '--if-present', 'test']], separate: true },
   { id: 'core', what: 'Ortak mantık testleri', run: [['pnpm', '--filter', '@ds/core', 'test']] },
-  { id: 'web', what: 'Web bileşen testleri, gerçek tarayıcıda', run: [['pnpm', '--filter', '@ds/react', 'exec', 'vitest', 'run', `--shard=${values.shard}`]] },
-  { id: 'native', what: 'React Native bileşen testleri', run: [['pnpm', '--filter', '@ds/react-native', 'exec', 'jest', '--silent', `--shard=${values.shard}`]] },
+  { id: 'web', what: 'Web bileşen testleri, gerçek tarayıcıda', run: tested().slice(0, 1) },
+  { id: 'native', what: 'React Native bileşen testleri', run: tested().slice(1) },
+  { id: 'markalar', what: `Bileşen testleri öbür markalarla: ${others.join(', ')}`, run: others.flatMap((id) => tested(`BRAND=${id}`)), separate: true },
+  { id: 'bos-marka', what: 'Bileşen testleri, kılavuzla boş klasörden kurulan ve hiçbir çizimi olmayan markayla', run: [node('packages/brand/build/guide.ts', empty), ...tested(`BRAND=${guideBrand}`, `DS_BRANDS=${empty}`)], separate: true },
   { id: 'boyut', what: 'Paket derlemesi, dışa açılan yollar ve boyut bütçeleri', run: [['pnpm', 'build'], node('scripts/packages.ts', '--exports'), ['pnpm', 'size']] },
   { id: 'denetci', what: 'Denetçi bilerek bozulmuş örnekleri yakalıyor', run: [node('scripts/audit.ts', '--self-test')] },
   { id: 'site', what: 'Site: kitap ve iki Storybook', run: [node('scripts/build-site.ts', '--out', site)] },
@@ -32,10 +50,12 @@ const steps: Step[] = [
   { id: 'axe-web', what: 'Web: axe dört modda, taşma, dokunma alanı, %200 yazı', needsSite: true, run: [node('scripts/audit.ts', '--base', '{site}/storybook', '--jobs', values.jobs), node('scripts/audit.ts', '--base', '{site}/storybook', '--jobs', values.jobs, '--every-mode', '--rules', 'axe')] },
   { id: 'axe-belge', what: 'Belge sayfaları: hata, kırık bağlantı, axe, taşma', needsSite: true, run: [node('scripts/audit-docs.ts', '--base', '{site}/storybook', '--jobs', values.jobs)] },
   { id: 'axe-native', what: 'React Native önizlemesi: aynı denetim', needsSite: true, run: [node('scripts/audit.ts', '--native', '--base', '{site}/native', '--jobs', values.jobs), node('scripts/audit.ts', '--native', '--base', '{site}/native', '--jobs', values.jobs, '--every-mode', '--rules', 'axe')] },
+  { id: 'her', what: 'Her bileşene aynı sorular: iç içe mod, tema değişimi, boşta çizim, geride kalan iz, tek harf', needsSite: true, run: [node('scripts/every.ts', '--base', '{site}/storybook', '--jobs', values.jobs), node('scripts/every.ts', '--native', '--base', '{site}/native', '--jobs', values.jobs)], separate: true },
+  { id: 'marka-axe', what: 'Öbür markalar: iki platformda axe dört modda, taşma, dokunma alanı', needsSite: true, run: others.filter((_, index) => index % parts === part - 1).flatMap((id) => audits(`marka/${id}/`)), separate: true },
   { id: 'kabul', what: 'Uçtan uca: token, boylar, renk körlüğü, klavye, araç çubuğu', needsSite: true, run: [node('scripts/acceptance.ts', '--base', '{site}', '--jobs', values.jobs, '--haric', 'ekranlar,sayfalar,parcalar,uzun')] },
   { id: 'kabul-akis', what: 'Uçtan uca: ekranlar oynanıyor, belgenin her bölümü çalışıyor, uzun metin taşmıyor', needsSite: true, run: [node('scripts/acceptance.ts', '--base', '{site}', '--jobs', values.jobs, '--only', 'ekranlar,sayfalar,parcalar,uzun')] },
   { id: 'gorsel', what: 'Görsel karşılaştırma', needsSite: true, run: [node('scripts/visual.ts', '--base', '{site}/storybook', '--native-base', '{site}/native', '--shard', values.shard)] },
-  { id: 'kurulum', what: 'Paketler boş web ve telefon projesinde', run: [['pnpm', 'build'], node('scripts/install-test.ts')] },
+  { id: 'kurulum', what: `Paketler boş web ve telefon projesinde; web'de öbür markalar da: ${others.join(', ')}`, run: [['pnpm', 'build'], node('scripts/install-test.ts'), ...others.map((id) => node('scripts/install-test.ts', '--web', '--brand', id))] },
 ];
 if (values.list) {
   for (const { id, what } of steps) console.log(`${id.padEnd(12)} ${what}`);
@@ -47,9 +67,13 @@ const chosen = steps.filter(({ id }) => (listed(values.only)?.includes(id) ?? tr
 
 const logs = join(root, '.gorsel/gunluk');
 mkdirSync(logs, { recursive: true });
-const run = ([command = '', ...args]: string[]) =>
+/** `BRAND=acme` gibi baştaki değerler komutun ortamına yazılır. */
+const run = (line: string[]) =>
   new Promise<{ code: number; output: string }>((done) => {
-    const child = spawn(command, args, { cwd: root, env: { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' } });
+    const settings = line.slice(0, line.findIndex((part) => !/^[A-Z_]+=/.test(part)));
+    const own = Object.fromEntries(settings.map((part) => [part.slice(0, part.indexOf('=')), part.slice(part.indexOf('=') + 1)]));
+    const [command = '', ...args] = line.slice(settings.length);
+    const child = spawn(command, args, { cwd: root, env: { ...process.env, ...own, FORCE_COLOR: '0', NO_COLOR: '1' } });
     let output = '';
     for (const stream of [child.stdout, child.stderr]) stream.on('data', (data: Buffer) => (output += data));
     child.on('close', (code) => done({ code: code ?? 1, output }));

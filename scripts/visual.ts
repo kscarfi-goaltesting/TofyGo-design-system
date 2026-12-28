@@ -1,4 +1,4 @@
-// Görsel karşılaştırma: her bileşenin Overview hikâyesi ve altı ekran, açık ve koyu temada, 390 ve 1280 px'te.
+// Görsel karşılaştırma: her bileşenin Overview hikâyesi ve bütün ekranlar, açık ve koyu temada, 390 ve 1280 px'te.
 //   node scripts/visual.ts --base http://… --native-base http://…      referansla karşılaştırır; referansı olmayan görüntü hatadır
 //   … --update                                                         referansları yazar
 //   … button card                                                      yalnızca bunlar

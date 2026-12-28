@@ -1,4 +1,4 @@
-// Bütün deponun Stylelint ayarı. TofyGo kuralları packages/lint içindedir, biri kapatılırsa nedeni burada yazar.
+// Bütün deponun Stylelint ayarı. Sistemin kuralları packages/lint içindedir, biri kapatılırsa nedeni burada yazar.
 import { system } from '@ds/lint/stylelint';
 
 /** @type {import('stylelint').Config} */
