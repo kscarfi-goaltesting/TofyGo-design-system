@@ -15,20 +15,19 @@ interface Step { id: string; what: string; run: string[][]; needsSite?: boolean;
 
 const node = (...args: string[]) => ['node', ...args];
 const site = resolve(root, values.site ?? 'dist-site');
-/** Öbür markalar da aynı testlerden geçer: bileşen kodu tek, marka değişir. Site denetimi uzun sürer, `--shard` markaları paylaştırır. */
+/** Öbür markalar da aynı testlerden geçer: bileşen kodu tek, marka değişir. */
 const others = brandIds().filter((id) => id !== defaultBrand);
 const [part = 1, parts = 1] = values.shard.split('/').map(Number);
+/** Uzun denetimler `--shard 2/4` ile birkaç makineye bölünür; bir öbek komut hep aynı makinede koşar. */
+const shared = (groups: string[][][]) => groups.filter((_, index) => index % parts === part - 1).flat();
 /** İki platformun bileşen testleri. Baştaki değerler markayı seçer. */
 const tested = (...settings: string[]) => [
   [...settings, 'pnpm', '--filter', '@ds/react', 'exec', 'vitest', 'run', `--shard=${values.shard}`],
   [...settings, 'pnpm', '--filter', '@ds/react-native', 'exec', 'jest', '--silent', `--shard=${values.shard}`],
 ];
 const empty = join(root, '.gorsel/bos-marka');
-const audits = (folder: string) =>
-  [[`{site}/${folder}storybook`], [`{site}/${folder}native`, '--native']].flatMap(([base = '', ...rest]) => [
-    node('scripts/audit.ts', ...rest, '--base', base, '--jobs', values.jobs),
-    node('scripts/audit.ts', ...rest, '--base', base, '--jobs', values.jobs, '--every-mode', '--rules', 'axe'),
-  ]);
+const audit = (base: string, ...rest: string[]) => node('scripts/audit.ts', '--base', base, '--jobs', values.jobs, ...rest);
+const everyMode = ['--every-mode', '--rules', 'axe'];
 const steps: Step[] = [
   { id: 'taze', what: 'Üretilen dosyalar kaynağıyla aynı', run: [node('scripts/index.ts', '--check'), node('scripts/matris.mjs', '--check'), node('scripts/ai.ts', '--check'), node('scripts/readme.ts', '--check'), node('scripts/kitap.ts', '--check')] },
   { id: 'tip', what: 'Tip denetimi', run: [['pnpm', 'typecheck']] },
@@ -47,11 +46,11 @@ const steps: Step[] = [
   { id: 'denetci', what: 'Denetçi bilerek bozulmuş örnekleri yakalıyor', run: [node('scripts/audit.ts', '--self-test')] },
   { id: 'site', what: 'Site: kitap ve iki Storybook', run: [node('scripts/build-site.ts', '--out', site)] },
   { id: 'kitap', what: 'Kitap: kırık bağlantı, taşma, erişilebilirlik', needsSite: true, run: [node('apps/kitap/src/denetim.ts', '--base', '{site}', '--hepsi', '--jobs', values.jobs)] },
-  { id: 'axe-web', what: 'Web: axe dört modda, taşma, dokunma alanı, %200 yazı', needsSite: true, run: [node('scripts/audit.ts', '--base', '{site}/storybook', '--jobs', values.jobs), node('scripts/audit.ts', '--base', '{site}/storybook', '--jobs', values.jobs, '--every-mode', '--rules', 'axe')] },
+  { id: 'axe-web', what: 'Web: axe dört modda, taşma, dokunma alanı, %200 yazı', needsSite: true, run: [audit('{site}/storybook'), audit('{site}/storybook', ...everyMode)] },
   { id: 'axe-belge', what: 'Belge sayfaları: hata, kırık bağlantı, axe, taşma', needsSite: true, run: [node('scripts/audit-docs.ts', '--base', '{site}/storybook', '--jobs', values.jobs)] },
-  { id: 'axe-native', what: 'React Native önizlemesi: aynı denetim', needsSite: true, run: [node('scripts/audit.ts', '--native', '--base', '{site}/native', '--jobs', values.jobs), node('scripts/audit.ts', '--native', '--base', '{site}/native', '--jobs', values.jobs, '--every-mode', '--rules', 'axe')] },
-  { id: 'her', what: 'Her bileşene aynı sorular: iç içe mod, tema değişimi, boşta çizim, geride kalan iz, tek harf', needsSite: true, run: [node('scripts/every.ts', '--base', '{site}/storybook', '--jobs', values.jobs), node('scripts/every.ts', '--native', '--base', '{site}/native', '--jobs', values.jobs)], separate: true },
-  { id: 'marka-axe', what: 'Öbür markalar: iki platformda axe dört modda, taşma, dokunma alanı', needsSite: true, run: others.filter((_, index) => index % parts === part - 1).flatMap((id) => audits(`marka/${id}/`)), separate: true },
+  { id: 'axe-native', what: 'React Native önizlemesi: aynı denetim', needsSite: true, run: shared([[audit('{site}/native', '--native')], [audit('{site}/native', '--native', ...everyMode)]]) },
+  { id: 'her', what: 'Her bileşene aynı sorular: iç içe mod, tema değişimi, boşta çizim, geride kalan iz, tek harf', needsSite: true, run: shared([[node('scripts/every.ts', '--base', '{site}/storybook', '--jobs', values.jobs)], [node('scripts/every.ts', '--native', '--base', '{site}/native', '--jobs', values.jobs)]]), separate: true },
+  { id: 'marka-axe', what: 'Öbür markalar: iki platformda axe dört modda, taşma, dokunma alanı', needsSite: true, run: shared(others.flatMap((id) => [[`{site}/marka/${id}/storybook`], [`{site}/marka/${id}/native`, '--native']].map(([base = '', ...rest]) => [audit(base, ...rest), audit(base, ...rest, ...everyMode)]))), separate: true },
   { id: 'kabul', what: 'Uçtan uca: token, boylar, renk körlüğü, klavye, araç çubuğu', needsSite: true, run: [node('scripts/acceptance.ts', '--base', '{site}', '--jobs', values.jobs, '--haric', 'ekranlar,sayfalar,parcalar,uzun')] },
   { id: 'kabul-akis', what: 'Uçtan uca: ekranlar oynanıyor, belgenin her bölümü çalışıyor, uzun metin taşmıyor', needsSite: true, run: [node('scripts/acceptance.ts', '--base', '{site}', '--jobs', values.jobs, '--only', 'ekranlar,sayfalar,parcalar,uzun')] },
   { id: 'gorsel', what: 'Görsel karşılaştırma', needsSite: true, run: [node('scripts/visual.ts', '--base', '{site}/storybook', '--native-base', '{site}/native', '--shard', values.shard)] },
@@ -90,6 +89,10 @@ const important = (output: string) => {
 };
 for (const { id, what, run: commands, needsSite, separate } of chosen) {
   const started = performance.now();
+  if (!commands.length) {
+    console.log(`– ${what}: bu parçaya iş düşmedi (${values.shard})`);
+    continue;
+  }
   if (needsSite && !served) {
     if (!existsSync(join(site, 'storybook/index.json'))) {
       failed.push(id);

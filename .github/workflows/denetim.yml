@@ -93,7 +93,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        adim: [axe-web, axe-native, axe-belge, kitap, kabul, kabul-akis, her, marka-axe --shard 1/2, marka-axe --shard 2/2]
+        # Her iş kendi makinesinde koşar. Uzunlar bölünür: yayın en uzun işi bekler, sınıra dayanan iş yayını durdurur.
+        adim:
+          - axe-web
+          - axe-native --shard 1/2
+          - axe-native --shard 2/2
+          - axe-belge
+          - kitap
+          - kabul
+          - kabul-akis
+          - her --shard 1/2
+          - her --shard 2/2
+          - marka-axe --shard 1/4
+          - marka-axe --shard 2/4
+          - marka-axe --shard 3/4
+          - marka-axe --shard 4/4
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/hazirla
