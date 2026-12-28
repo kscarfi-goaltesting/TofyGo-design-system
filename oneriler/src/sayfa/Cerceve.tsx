@@ -37,7 +37,13 @@ function Kutu({ boy, ustte, children }: { boy: Boy; ustte?: ReactNode; children:
   }, [ref, width]);
   return (
     <div ref={ref} className="cerceve" data-boy={boy} style={{ '--g': width, '--y': height, '--s': olcek } as CSSProperties}>
-      <div className="cerceve__ic">{children(near)}</div>
+      <div className="cerceve__ic">
+        {/* Ekranın altında durur, ekran çizilince kapanır. */}
+        <p className="cerceve__bekle" aria-hidden="true">
+          Ekran yükleniyor
+        </p>
+        {children(near)}
+      </div>
       {ustte}
     </div>
   );

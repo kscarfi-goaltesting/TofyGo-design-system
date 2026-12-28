@@ -140,6 +140,16 @@ body {
   border-radius: var(--ds-radius-card);
   background-color: var(--ds-surface-sunken);
 }
+/* Ortadaki tutamağın üstünde durur. */
+.cerceve__bekle {
+  position: absolute;
+  inset-block-start: 38%;
+  inset-inline: 0;
+  margin: 0;
+  text-align: center;
+  color: var(--ds-text-soft);
+  font: var(--ds-type-label);
+}
 .cerceve__ekran {
   position: absolute;
   inset-block-start: 0;
@@ -261,10 +271,27 @@ body {
 .sayfa__puan {
   font: var(--ds-type-title-wide);
 }
+/* Tablette telefon ekranının yanı boş kalmaz: söz yanına gelir. */
+@media (min-width: 760px) {
+  .oneri[data-boy='telefon'] {
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    column-gap: var(--ds-space-lg);
+  }
+  .oneri[data-boy='telefon'] :is(.oneri__bas, .oneri__ayar) {
+    grid-column: 1 / -1;
+  }
+  .oneri[data-boy='telefon'] .oneri__sahne {
+    grid-row: 3 / span 2;
+  }
+}
 @media (min-width: 1000px) {
   .oneri:where([data-boy='telefon'], [data-boy='tablet']) {
     /* Ekran sözden uzunsa artan yer en alta kalır, etiketler sözün hemen altında durur. */
     grid-template-rows: auto auto auto 1fr;
+    column-gap: 56px;
+  }
+  .oneri[data-boy='telefon'] {
     grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
     column-gap: 56px;
   }

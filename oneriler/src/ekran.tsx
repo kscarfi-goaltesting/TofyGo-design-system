@@ -28,7 +28,13 @@ const pick = <T extends string>(name: string, all: readonly T[]) => all.find((va
 createRoot(document.getElementById('kok')!).render(
   <StrictMode>
     <AppProvider theme={pick('tema', ['light', 'dark'])} audience={pick('kitle', ['child', 'adult'])} motion={pick('hareket', ['reduce', 'auto'])} player={player}>
-      <Suspense>
+      <Suspense
+        fallback={
+          <p className="bekle" lang="tr">
+            Ekran yükleniyor
+          </p>
+        }
+      >
         <Page />
       </Suspense>
     </AppProvider>
