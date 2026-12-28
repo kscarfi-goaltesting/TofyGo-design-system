@@ -13,7 +13,11 @@ keywords:
 
 <figure><img src=".gitbook/assets/sema/surumler/numara.svg" alt="Büyük, küçük ve yama sürüm"></figure>
 
-Bütün paketler bugün `2.0.0` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v2.0.0); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
+Bütün paketler bugün `2.0.1` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v2.0.1); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
+
+## 2.0.1
+
+Yalnızca kurulum anlatımı düzeldi. README’de telefonun `metro.config.js` adımı eksikti. Bileşenlerin kodu 2.0.0 ile aynıdır.
 
 ## 1.0.0'dan geçiş
 

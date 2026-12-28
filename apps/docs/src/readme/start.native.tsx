@@ -1,7 +1,7 @@
 import { useFonts } from 'expo-font';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { fontSources } from '@ds/art/native';
-import { ListenIcon } from '@ds/icons';
+import { ListenIcon } from '@ds/icons/icons/Listen';
 import { AppProvider, Button, SafeAreaScreen } from '@ds/react-native';
 
 export default function App() {

@@ -596,13 +596,15 @@ export async function pages(): Promise<Map<string, string>> {
   return files;
 }
 
-/** Kurulum sayfası elle yazılır, kök kodları ve sürüm aralıkları tek kaynaktan dolar: sırasıyla React ve React Native. */
+/** Kurulum sayfası elle yazılır; kök kodları (sırasıyla React ve React Native), Metro ayarı ve sürüm aralıkları tek kaynaktan dolar. */
 function withRoots(source: string): string {
   const codes = [rootCode.web, rootCode.native];
   const { peerDependencies } = JSON.parse(readFileSync(`${root}packages/react-native/package.json`, 'utf8')) as { peerDependencies: Record<string, string> };
   // Tablodaki aralık paketin kendi aralığıdır.
   const ranged = source.replace(/^\| `([\w-]+)` \| `[^`]*` \|/gm, (row, name: string) => (peerDependencies[name] ? `| \`${name}\` | \`${peerDependencies[name]}\` |` : row));
-  return ranged.replace(/(\{% code title="Root\.tsx" %\}\n```tsx\n)[\s\S]*?(\n```)/g, (_, head: string, end: string) => `${head}${codes.shift()!}${end}`);
+  return ranged
+    .replace(/(\{% code title="Root\.tsx" %\}\n```tsx\n)[\s\S]*?(\n```)/g, (_, head: string, end: string) => `${head}${codes.shift()!}${end}`)
+    .replace(/(\{% code title="metro\.config\.js" %\}\n```js\n)[\s\S]*?(\n```)/, (_, head: string, end: string) => `${head}${rootCode.metro}${end}`);
 }
 
 /** İlk ekranın tam kodu, Storybook'ta oynanan ve tip denetiminden geçen dosyadır: sırasıyla React ve React Native. */

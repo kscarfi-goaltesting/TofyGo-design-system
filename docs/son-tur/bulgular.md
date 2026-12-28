@@ -327,5 +327,6 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 310 | Soru ekranı, masaüstü | İpucu açılınca üç şık da 64 px'ten 86 px'e uzuyor ve 33 px yukarı kayıyor | 1280×800, iki yanlıştan sonra "Show a hint" | düzeldi: şıklar kendi boyunda, yerinde durur |
 | 311 | Tofy, iki hareketin arası | Nefesten sonra gelen hareket ara sıra hiç oynamıyor, onu bekleyen ekran da açılmıyor | Zamanlayıcı saatten 1 ms erken çalınca; testlerin koştuğu ortamda on zamanlayıcıdan biri | düzeldi, ortak kancada |
 | 312 | Uygulamanın kökü, Android | Saat ve pil açık zeminde beyaz kalıyor, okunmuyor. Kitaptaki kök kodunu kopyalayan herkeste çıkardı | Açık temada `tofygo://sound` | düzeltildi: rengi kök verir; `AppProvider` ve `SafeAreaScreen` testleri |
+| 313 | README, telefon kurulumu | Adımlar harfi harfine izlenince uygulama paketlenemiyor: Tofy'nin `.lottie` dosyaları için gereken `metro.config.js` yazmıyor | Boş Expo projesi, paketler sürüm sayfasından | düzeldi: adım README'de; kurulum denemesi artık README'yi izler |
 
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.

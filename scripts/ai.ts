@@ -136,12 +136,13 @@ const readers = { child: 'A friend who shows the next step', parent: 'Plain and 
 const blocks = ({ components, hooks }: Data): Record<string, string> => {
   const groups = [...new Set(components.map(({ group }) => group))];
   const peers = (json('packages/react-native/package.json') as { peerDependencies: Record<string, string> }).peerDependencies;
-  const install = (...names: PackageName[]) => `\`\`\`bash\nR=${release}\nnpm install ${names.map((name) => `$R/${tarball(name)}`).join(' ')}\n\`\`\``;
+  const install = (names: PackageName[], ...then: string[]) => ['```bash', `R=${release}`, `npm install ${names.map((name) => `$R/${tarball(name)}`).join(' ')}`, ...then, '```'].join('\n');
+  const modules = Object.keys(peers).filter((name) => name !== 'react' && name !== 'react-native');
   const code = (text: string) => `\`\`\`tsx\n${text}\n\`\`\``;
   const list = (names: readonly string[]) => names.map((name) => `\`${name}\``).join(', ');
   return {
-    root: ['React:', install('react', 'icons', 'art'), code(rootCode.web), 'React Native:', install('react-native', 'icons', 'art', 'motion'), code(rootCode.native), 'If the app shows messages with `useToast`, put `<ToastProvider>` right inside `AppProvider`.', 'Sound and haptics are one more package. Make the player once, outside of any component; everything stays off until the user turns it on.', install('player'), code(`import { createPlayer } from '@ds/player'; // React Native: '@ds/player/native', with expo-audio and expo-haptics\n\nconst player = createPlayer();\n\n<AppProvider player={player}>…</AppProvider>`)].join('\n\n'),
-    peers: `The app also installs these native modules: ${Object.entries(peers).map(([name, range]) => `\`${name}\` ${range}`).join(', ')}.`,
+    root: ['React:', install(['react', 'icons', 'art']), code(rootCode.web), 'React Native, with Expo:', install(['react-native', 'icons', 'art', 'motion'], `npx expo install expo-font ${modules.join(' ')}`), 'Metro must know the `.lottie` files of Tofy, in `metro.config.js`:', `\`\`\`js\n${rootCode.metro}\n\`\`\``, code(rootCode.native), 'If the app shows messages with `useToast`, put `<ToastProvider>` right inside `AppProvider`.', 'Sound and haptics are one more package. Make the player once, outside of any component; everything stays off until the user turns it on.', install(['player']), code(`import { createPlayer } from '@ds/player'; // React Native: '@ds/player/native', with expo-audio and expo-haptics\n\nconst player = createPlayer();\n\n<AppProvider player={player}>…</AppProvider>`)].join('\n\n'),
+    peers: `The ranges of the native modules: ${Object.entries(peers).map(([name, range]) => `\`${name}\` ${range}`).join(', ')}.`,
     'first-screen': `\`\`\`tsx\n${read('apps/docs/src/recipes/soru/web.tsx').trim()}\n\`\`\``,
     components: `The system has ${components.length} components.\n\n${groups.map((group) => `### ${group}\n\n${components.filter((each) => each.group === group).map((each) => `- ${componentLine(each).replace(/^(\w+)/, '`$1`')}`).join('\n')}`).join('\n\n')}`,
     hooks: hooks.map(({ name }) => `\`${name}\``).join(', ').concat('.'),

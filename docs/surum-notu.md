@@ -1,3 +1,5 @@
+**2.0.1 yalnızca kurulum anlatımını düzeltir.** README'de telefonun `metro.config.js` adımı eksikti. Bileşenlerin kodu 2.0.0 ile aynıdır.
+
 Ses, titreşim ve marka artık sistemin parçası. Kırmızı `danger` rolü geldi, yeni bileşenler eklendi ve her bileşen iki platformda baştan gözden geçirildi.
 
 <!-- ds:begin sayilar -->

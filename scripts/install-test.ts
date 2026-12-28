@@ -5,17 +5,17 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { leaks, notShared, tracesOf } from '../packages/brand/build/leak.ts';
 import { brandIds, brandsDir, readBrand } from '../packages/brand/build/read.ts';
-import { brandedWith } from '../packages/brand/src/branded.ts';
+import { brandedWith, neutralWith } from '../packages/brand/src/branded.ts';
 import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
 import { packAll } from './pack.ts';
 import { serve } from './lib/serve.ts';
-import { brandOf, catalog, defaultBrand, root, tarball, type PackageName } from './lib/site.ts';
+import { brandOf, catalog, defaultBrand, packageNames, root, tarball, type PackageName } from './lib/site.ts';
 
 /**
  * Paketleri boş bir web ve boş bir telefon projesine kurar: `node scripts/install-test.ts [--web] [--native] [--lint] [--dir klasör] [--brand ad]`.
  * Belgedeki her örnek kurulan paketle derlenir. Web'de örnekler sunucuda çizilir, tarayıcıda canlanır, soru ekranı oynanır.
- * Uygulamanın kökü elle yazılmaz: belgedeki kök kodu olduğu gibi kopyalanır. Kopyalayan geliştiricide ne eksikse burada da eksiktir.
+ * Uygulamanın kökü ve telefonun kurulumu elle yazılmaz: belgede ne yazıyorsa o yapılır. Belgede eksik olan adım burada da eksik kalır ve denemeyi düşürür.
  */
 const args = process.argv.slice(2);
 const at = args.indexOf('--dir');
@@ -102,6 +102,18 @@ function copyReadme(dir: string, platform: 'web' | 'native', expo = true) {
 
 /** Başlangıç sayfasında, kitapta ve AGENTS.md içinde duran kök kodu. */
 const copyRoot = (dir: string, platform: 'web' | 'native') => writeFileSync(join(dir, 'Root.tsx'), branded(readFileSync(join(root, `apps/docs/src/doc/first-screen/${platform}-root.tsx`), 'utf8')));
+
+/** README'nin telefon adımları: kurulan paketler, Expo'nun kurdukları ve Metro ayarı. */
+function readmePhone() {
+  const [, part = ''] = /<!-- ds:begin kur-telefon -->([\s\S]*?)<!-- ds:end -->/.exec(readFileSync(join(root, 'README.md'), 'utf8')) ?? [];
+  const box = (language: string) => {
+    const [, code] = new RegExp(`\`\`\`${language}\\n([\\s\\S]*?)\\n\`\`\``).exec(part) ?? [];
+    if (!code) throw new Error(`README telefon kurulumunda ${language} kutusu yok`);
+    return code;
+  };
+  const [own = '', expo = ''] = box('bash').split('npx expo install');
+  return { packages: packageNames.filter((name) => own.includes(`/${tarball(name)}`)), modules: expo.split(/[\s\\]+/).filter(Boolean), metro: neutralWith(defaultBrand)(box('js')) };
+}
 
 /** İki telefon projesinin ortak yarısı: soru ekranı ve bütün örnekler tek ekranda. Kökü ayrı yazılır. Oynatıcı Expo'nun ses ve titreşim paketlerini ister, düz projede yoktur. */
 const phoneApp = (player: boolean) => `import { ToastProvider, AppProvider, type CreateSpeech } from '@ds/react-native';
@@ -306,15 +318,17 @@ async function native(dir: string) {
   mkdirSync(join(dir, 'src'), { recursive: true });
   const rows = copyExamples(join(dir, 'src'), 'native', '@ds/react-native');
   const write = (path: string, text: string) => writeFileSync(join(dir, path), branded(text));
-  write('package.json', JSON.stringify({ name: 'deneme-telefon', private: true, main: 'index.js', dependencies: { ...phonePackages(), ...own('player'), ...versions('expo', 'expo-audio', 'expo-haptics'), 'expo-font': catalog['expo-font'] ?? '~58.0.12' }, devDependencies: versions('typescript', '@types/react') }, null, 2));
+  const { packages: named, modules, metro } = readmePhone();
+  // Boş Expo projesi React ve React Native ile gelir. Ses paketleri ses sayfasındaki adımdır.
+  write('package.json', JSON.stringify({ name: 'deneme-telefon', private: true, main: 'index.js', dependencies: { ...own(...named, 'player'), ...versions('expo', 'react', 'react-native', 'expo-audio', 'expo-haptics', ...modules) }, devDependencies: versions('typescript', '@types/react') }, null, 2));
   write('app.json', JSON.stringify({ expo: { name: 'Deneme', slug: 'deneme' } }));
-  write('metro.config.js', `const { getDefaultConfig } = require('expo/metro-config');\nconst { withCharacterMotion } = require('@ds/motion/metro');\n\nmodule.exports = withCharacterMotion(getDefaultConfig(__dirname));\n`);
+  write('metro.config.js', `${metro}\n`);
   write('tsconfig.json', JSON.stringify({ extends: 'expo/tsconfig.base', compilerOptions: { strict: true, noEmit: true, allowImportingTsExtensions: true }, include: ['src'] }));
   copyRoot(join(dir, 'src'), 'native');
   copyReadme(join(dir, 'src'), 'native');
   write('src/App.tsx', phoneApp(true));
   write('index.js', `import { registerRootComponent } from 'expo';\nimport Root from './src/Root.tsx';\n\nregisterRootComponent(Root);\n`);
-  await step('Telefon: boş Expo projesine npm ile kuruldu', () => install(dir));
+  await step("Telefon: README'deki adımlarla boş Expo projesine npm ile kuruldu", () => install(dir));
   await step(`Telefon: belgedeki kök, ${rows.length} örnek ve soru ekranı kurulan paketin tipleriyle derlendi`, () => run(dir, 'npx', 'tsc', '-p', '.'));
   for (const platform of ['android', 'ios']) {
     await step(`Telefon: ${platform} paketi Metro ile çıktı, içinde efektler var, istenmeyen müzik yok`, async () => {

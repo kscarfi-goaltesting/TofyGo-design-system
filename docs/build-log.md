@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25-28 Aralık)
 
+**Deneme belgeyi değil kendi kopyasını izliyordu.** Boş telefon projesi denemesi `metro.config.js` dosyasını kendisi yazıyor ve geçiyordu. README'de o adım yoktu. Paketleri sürüm sayfasından README'yi izleyerek kurunca uygulama paketlenemedi. Deneme artık paketleri, Expo komutunu ve Metro ayarını README'den okuyor. Elle yazdığım ilk deneme de hatayı yutmuştu: çıktıyı süzünce komutun çıkış kodu kayboldu. Kural: kurulum denemesi, belgenin söylemediği hiçbir şeyi kendisi yapmaz.
+
 **Canlı denetim, sitenin değil sunucunun kusurunda düştü.** Yayından hemen sonra GitHub Pages 1.760 istekten üçüne 503 verdi, her seferinde başka bir dosyaya. Dosyalar yerindeydi, ikinci istekte geldi. Denetim artık 5xx yanıtını en çok dört kez ister ve bunu yazar. Bilerek hata veren bir sunucuda denendi: geçici hata geçiyor, olmayan dosya ve hiç gelmeyen font yine düşürüyor. İlk yazdığım hâli hiç gelmeyen fontu kaçırıyordu, çünkü bekleyen istek bitmeden sayfayı kapatıyordu. Kural: sabırlı bir denetim, sabrının sınırında da denenir.
 
 **Onay görüntüsünün kendisi yanlıştı.** Görsel karşılaştırma iki native hikâyede düştü, kodda değişen bir şey yoktu. Tarayıcı ekrandan uzun bir görüntüyü çekerken pencereyi bir an 1×1 piksele indiriyor. Kendini ölçen yazı o an küçülüyor, bir kare sonra düzeliyor, görüntü bazen arada kalıyor. Kare kodun referansı da böyle çekilmişti. Çeken araç o anı artık sayfaya duyurmuyor. Kural: karşılaştırma düşünce önce referansa bakılır, yeni referans da gözle görülmeden onaylanmaz.

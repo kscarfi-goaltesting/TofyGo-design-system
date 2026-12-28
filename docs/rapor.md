@@ -10,7 +10,7 @@
 | Storybook | https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/ |
 | React Native önizlemesi | https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/ |
 | Öneriler | https://kscarfi-goaltesting.github.io/TofyGo-design-system/oneriler/ |
-| Kurulabilir paketler | https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v2.0.0 |
+| Kurulabilir paketler | https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v2.0.1 |
 | Emülatör ve simülatör görüntüleri | https://github.com/kscarfi-goaltesting/TofyGo-design-system/tree/native-goruntuler |
 
 ## Sonuç
@@ -25,7 +25,7 @@ Gerçek telefon, ekran okuyucu ve kulakla dinleme de denenmedi.
 
 ### Son turda ne değişti
 
-- **Arayüz:** Gösterdiğiniz ekranlardaki kusurlar ve aynı hatanın öbür yerleri kapandı. [312 bulgu](son-tur/bulgular.md) tek tek yazıldı, tekrarını yakalayan denetim eklendi.
+- **Arayüz:** Gösterdiğiniz ekranlardaki kusurlar ve aynı hatanın öbür yerleri kapandı. [313 bulgu](son-tur/bulgular.md) tek tek yazıldı, tekrarını yakalayan denetim eklendi.
 - **Kırmızı:** `danger` rolü geldi: silme ve hata, yalnızca yetişkinde, her zaman ikon ve kelimeyle. Çocuğun yanlış cevabı sarı kaldı.
 - **Yeni marka:** TofyGo artık tek klasör. Kerte ve Pırpır adlı iki deneme markası aynı kodla, yalnızca kendi klasörüyle çalışıyor.
 - **Bileşen ve ekran:** 20 yeni bileşen, yedi yeni örnek ekran ve hap biçim. Her bileşen iki platformda yedi ölçüyle [karnelendi](son-tur/bilesen-karnesi.md).

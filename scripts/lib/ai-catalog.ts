@@ -5,8 +5,8 @@ import { readFileSync } from 'node:fs';
 import { root } from './components.ts';
 
 const source = (path: string) => readFileSync(`${root}apps/docs/src/doc/first-screen/${path}`, 'utf8').trim();
-/** Uygulamanın kökü. Storybook'un Başlangıç sayfası, kitabın kurulumu, AGENTS.md ve kurulum testi aynı iki dosyayı okur. */
-export const rootCode = { web: source('web-root.tsx'), native: source('native-root.tsx') };
+/** Uygulamanın kökü ve telefonun Metro ayarı. Storybook'un Başlangıç sayfası, kitabın kurulumu, README, AGENTS.md ve kurulum testi aynı dosyaları okur. */
+export const rootCode = { web: source('web-root.tsx'), native: source('native-root.tsx'), metro: source('metro.config.cjs') };
 
 /** Matristeki grupların İngilizce adı. */
 export const groupNames: Record<string, string> = {

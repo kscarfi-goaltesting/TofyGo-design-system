@@ -92,7 +92,7 @@ test('dışa açık her kanca Kancalar sayfasındadır', () => {
 test('kök kodu tek kaynaktan gelir ve çalışan kökün parçalarını taşır', async () => {
   for (const part of ['<SafeAreaProvider', 'useFonts(', '<AppProvider']) assert.ok(rootCode.native.includes(part), part);
   const page = (await pages()).get('baslangic/kurulum.md')!;
-  assert.ok(page.includes(rootCode.native) && page.includes(rootCode.web));
+  assert.ok(page.includes(rootCode.native) && page.includes(rootCode.web) && page.includes(rootCode.metro));
 });
 
 test('elle denetim listesi istenen bütün konuları, denenmemiş sonucu gizlemeden taşır', () => {

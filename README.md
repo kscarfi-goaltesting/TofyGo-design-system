@@ -18,9 +18,9 @@ Sekiz yaş ve üstü çocukların İngilizce yolculuğu için tek tasarım dili:
 <!-- ds:begin kur-web -->
 ```bash
 npm install \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-react-2.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-icons-2.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-art-2.0.0.tgz
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-react-2.0.1.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-icons-2.0.1.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-art-2.0.1.tgz
 ```
 
 ```tsx
@@ -48,10 +48,10 @@ Expo projesinde:
 <!-- ds:begin kur-telefon -->
 ```bash
 npm install \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-react-native-2.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-icons-2.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-art-2.0.0.tgz \
-  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0/tofygo-motion-2.0.0.tgz
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-react-native-2.0.1.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-icons-2.0.1.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-art-2.0.1.tgz \
+  https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-motion-2.0.1.tgz
 npx expo install expo-font \
   lottie-react-native \
   react-native-gesture-handler \
@@ -62,11 +62,22 @@ npx expo install expo-font \
   react-native-worklets
 ```
 
+`metro.config.js`, karakterin hareket dosyaları için:
+
+```js
+const { getDefaultConfig } = require('expo/metro-config');
+const { withCharacterMotion } = require('@tofygo/motion/metro');
+
+module.exports = withCharacterMotion(getDefaultConfig(__dirname));
+```
+
+`App.tsx`:
+
 ```tsx
 import { useFonts } from 'expo-font';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { fontSources } from '@tofygo/art/native';
-import { ListenIcon } from '@tofygo/icons';
+import { ListenIcon } from '@tofygo/icons/icons/Listen';
 import { AppProvider, Button, SafeAreaScreen } from '@tofygo/react-native';
 
 export default function App() {
@@ -88,7 +99,7 @@ export default function App() {
 ```
 <!-- ds:end -->
 
-Koyu mod, büyük yazı ve azaltılmış hareket kendiliğinden çalışır. pnpm, Metro ve lint ayarları [kurulum sayfasındadır](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kurulum/).
+Koyu mod, büyük yazı ve azaltılmış hareket kendiliğinden çalışır. Expo projesi açık temaya kilitli gelir: `app.json` içinde `userInterfaceStyle` değerini `automatic` yapın. Lint kuralları ve pnpm'in istediği satır [kurulum sayfasındadır](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kurulum/).
 
 ## İçinde ne var
 
