@@ -146,10 +146,11 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Boy | Ölçü | Varsayılan |
 | --- | --- | --- |
-| **sm** | 96 px |  |
-| **md** | 160 px | Her ekranda |
-| **lg** | 280 px |  |
-| **xl** | 480 px |  |
+| **sm** | 128 px |  |
+| **md** | 200 px | Her ekranda |
+| **lg** | 320 px |  |
+| **xl** | 640 px |  |
+| **fill** | 960 px |  |
 
 ## Davranış
 
@@ -162,7 +163,9 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Okurken** | `paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur. |
 | **Hata hâli** | Hareket inemezse en anlamlı karesi kalır ve `onEnd` yine çağrılır; uygulama beklemez. Yavaş ağda önce 4 KB’lık duran kare çizilir. |
 | **Poz** | `pose` verilince Tofy elinde eşyasıyla durur: pasaport, kitap, kalem ya da şehrin simidi. `motion` da varsa önce o oynar. |
-| **Boylar** | 96, 160, 280 ve 480 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür. |
+| **Boylar** | `sm` 128, `md` 200, `lg` 320, `xl` 640 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür. |
+| **Kalan yer** | `fill` çizim ile yazının üst üste durduğu ekranda verilir. Tofy yazıdan ve butondan kalan yeri doldurur, onları aşağı itmez. Kabı esnek bir dikey dizidir. |
+| **Kenara basınca** | `grounded` verilince Tofy altındaki kartın ya da çubuğun üst kenarında durur, arada boşluk kalmaz. `xl` ve `fill` hep böyledir. |
 | **Dar kap** | Kabını aşmaz, oranını koruyarak küçülür. |
 | **Uzun metin** | Yoktur: Tofy’nin sözü ayrı bir `SpeechBubble` içindedir. |
 | **Boş hâl** | `motion` verilmezse Tofy durduğu yerde nefes alır. |
@@ -266,7 +269,7 @@ import { Button, Heading, Stack, Surface, CharacterStage } from '@tofygo/react';
 export default function Example() {
   const [greeted, setGreeted] = useState(false);
   return (
-    <Surface tone="welcome" emblem="top-right" rounded>
+    <Surface tone="welcome" rounded>
       <Stack align="center" gap="sm">
         <CharacterStage motion="hello" onEnd={() => setGreeted(true)} />
         <Heading level={2}>Hi! I’m Tofy.</Heading>
@@ -290,7 +293,7 @@ import { Button, Heading, Stack, Surface, CharacterStage } from '@tofygo/react-n
 export default function Example() {
   const [greeted, setGreeted] = useState(false);
   return (
-    <Surface tone="welcome" emblem="top-right" rounded>
+    <Surface tone="welcome" rounded>
       <Stack align="center" gap="sm">
         <CharacterStage motion="hello" onEnd={() => setGreeted(true)} />
         <Heading level={2}>Hi! I’m Tofy.</Heading>
@@ -312,7 +315,8 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `motion` | `'hello' \| 'peek-in' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'correct' \| 'not-yet' \| 'think' \| 'found' \| 'stamp' \| 'high-five' \| 'jump' \| 'walk' \| 'pass-by' \| 'rest'` |  | On altı hareketten biri. Hangisinin nerede kullanıldığı hareket sayfasında yazar. Yalnızca `pose` verilirse gerekmez. |
 | `pose` | `'istanbul' \| 'london' \| 'new-york' \| 'tokyo' \| 'welcome' \| 'loading' \| 'offline' \| 'empty' \| 'reading' \| 'writing' \| 'sign'` |  | Elinde pasaport, valiz ya da haritayla, ya da oturup beklerken. `motion` da verilirse önce hareket oynar, sonra karakter bu pozda kalır. |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 96, 160, 280 ya da 480 px. `xl` tam ekran içindir: saydam pay yer tutmaz, kısa ekranda küçülür. 96 px'ten küçük karakter yoktur. |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'fill'` | `'md'` | 128, 200, 320 ya da 640 px'lik kare. `xl` tam ekran içindir: saydam pay yer tutmaz, kısa ekranda küçülür. `fill` alt alta dizide başlık ve butondan kalan yeri alır: figür oraya sığan en büyük boydadır, ayakları alt kenara basar. |
+| `grounded` | `boolean` |  | Karakter altındaki kartın ya da çubuğun kenarına basar: karenin saydam payı yer tutmaz. `xl` ve `fill` hep böyledir. |
 | `playKey` | `string \| number` |  | Aynı hareketi yeniden oynatmak için değiştirilir. |
 | `paused` | `boolean` |  | Çocuk okurken `true`: duran kare görünür. |
 | `delay` | `number` |  | Hareketten önce arayüzün bitmesi beklenir, milisaniye. |
@@ -341,16 +345,19 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>CharacterStage okur: 6 bileşen token'ı</summary>
+<summary>CharacterStage okur: 9 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `character-stage.size.sm` | 96 px | `ref.size.96` |
-| `character-stage.size.md` | 160 px | `ref.size.160` |
-| `character-stage.size.lg` | 280 px | `ref.size.280` |
-| `character-stage.size.xl` | 480 px | `ref.size.480` |
+| `character-stage.share.narrow` | 1 |  |
+| `character-stage.share.wide` | 0.87 |  |
+| `character-stage.size.fill` | 960 px | `ref.size.960` |
+| `character-stage.size.sm` | 128 px | `ref.size.128` |
+| `character-stage.size.md` | 200 px | `ref.size.200` |
+| `character-stage.size.lg` | 320 px | `ref.size.320` |
+| `character-stage.size.xl` | 640 px | `ref.size.640` |
 | `character-stage.tallest.narrow` | 0.6 |  |
-| `character-stage.tallest.wide` | 0.5 |  |
+| `character-stage.tallest.wide` | 0.62 |  |
 
 </details>
 

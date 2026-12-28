@@ -103,26 +103,26 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yap.png" alt="Yap: Ekranda tek büyük pati izi."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yap.png" alt="Yap: Kapak ekranında tek büyük pati izi."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Ekranda tek büyük pati izi.
+**Yap.** Kapak ekranında tek büyük pati izi.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yapma.png" alt="Yapma: Ekranda ve içindeki yüzeyde iki iz."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/safe-area-screen/one-emblem-yapma.png" alt="Yapma: Ekranda ve içindeki kartta iki iz."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Ekranda ve içindeki yüzeyde iki iz.
+**Yapma.** Ekranda ve içindeki kartta iki iz.
 {% endhint %}
 
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** İki iz birbirini bastırır ve içerikten dikkat çalar.
+**Neden?** İz kapağın imzasıdır. İkincisi onu bastırır ve içerikten dikkat çalar.
 
 ## Parçaları
 
@@ -201,7 +201,7 @@ import { Button, Card, PageHeader, SafeAreaScreen, Text } from '@tofygo/react';
 
 export default function Example() {
   return (
-    <SafeAreaScreen emblem="top-right" scroll>
+    <SafeAreaScreen scroll>
       <PageHeader title="My passport" onBack={() => {}} />
       <Card>
         <Text>Three stamps so far.</Text>
@@ -223,7 +223,7 @@ import { Button, Card, PageHeader, SafeAreaScreen, Text } from '@tofygo/react-na
 
 export default function Example() {
   return (
-    <SafeAreaScreen emblem="top-right" scroll>
+    <SafeAreaScreen scroll>
       <PageHeader title="My passport" onBack={() => {}} />
       <Card>
         <Text>Three stamps so far.</Text>
@@ -290,4 +290,4 @@ Doğrudan okuduğu anlamsal değerler: `layer.sticky`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi.</td><td><a href="surface.md">surface.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="navigation-bar.md">navigation-bar.md</a></td><td></td></tr><tr><td><strong>KeyboardAwareForm</strong></td><td>iOS ve Android’de klavye açılınca odaktaki alanı ve ana butonu görünür tutan form kabı.</td><td><a href="keyboard-aware-form.md">keyboard-aware-form.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi. Kapakta köşesinden dev pati izi taşar.</td><td><a href="surface.md">surface.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş. Çocuğun ana sayfasında yanında Tofy durur.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="navigation-bar.md">navigation-bar.md</a></td><td></td></tr><tr><td><strong>KeyboardAwareForm</strong></td><td>iOS ve Android’de klavye açılınca odaktaki alanı ve ana butonu görünür tutan form kabı.</td><td><a href="keyboard-aware-form.md">keyboard-aware-form.md</a></td><td></td></tr></tbody></table>

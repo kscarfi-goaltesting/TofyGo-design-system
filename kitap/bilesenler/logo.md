@@ -197,7 +197,7 @@ import { Button, Logo, Stack, Surface, Text } from '@tofygo/react';
 
 export default function Example() {
   return (
-    <Surface tone="page" emblem="top-right" rounded>
+    <Surface tone="page" rounded>
       <Stack gap="lg" align="start">
         <Logo kind="horizontal" />
         <Text>Pack your bag. The first city is waiting.</Text>
@@ -219,7 +219,7 @@ import { Button, Logo, Stack, Surface, Text } from '@tofygo/react-native';
 
 export default function Example() {
   return (
-    <Surface tone="page" emblem="top-right" rounded>
+    <Surface tone="page" rounded>
       <Stack gap="lg" align="start">
         <Logo kind="horizontal" />
         <Text>Pack your bag. The first city is waiting.</Text>
@@ -281,4 +281,4 @@ Doğrudan okuduğu anlamsal değerler: `text.default`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi.</td><td><a href="surface.md">surface.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Surface</strong></td><td>Markanın tek renkli büyük yüzeyi. Kapakta köşesinden dev pati izi taşar.</td><td><a href="surface.md">surface.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş. Çocuğun ana sayfasında yanında Tofy durur.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr><tr><td><strong>CharacterStage</strong></td><td>Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.</td><td><a href="character-stage.md">character-stage.md</a></td><td></td></tr></tbody></table>

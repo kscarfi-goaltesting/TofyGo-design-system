@@ -166,8 +166,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Kare yer değiştirince** | İki kare birbirinin yerine kayar ve oturur. | `motion.place` |
-| **Kare tutulunca** | Kart hafifçe büyür. Boşalan yer kesik çizgiyle bekler. | `motion.lift` |
+| **Kare butonla taşınınca** | Hafifçe büyür, ötekilerin üstünden kayar, varınca basıp oturur. Yer verenler altından geçer. | `motion.lift` `motion.slide` `motion.land` |
+| **Kare tutulunca** | Kart aynı boyda kalkar ve parmağı izler. Boşalan yer kesik çizgiyle bekler. | `motion.lift` |
 | **Sıra tamamlanınca** | Kareler soldan sağa birer kez basar, süreç oynamış gibi olur. | `motion.place` `delay.segment` |
 
 {% tabs %}
@@ -176,12 +176,6 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 {% code title="process-frames.css" %}
 ```css
-/* Kare yer değiştirince */
-.process-frames__item {
-  transform: translateX(var(--x));
-  transition: transform var(--tg-motion-place);
-}
-
 /* Kare tutulunca */
 .process-frames__picture {
   transition: transform var(--tg-motion-press-in);
@@ -190,6 +184,59 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 .process-frames[data-lifted] .process-frames__picture {
   transform: scale(var(--tg-scale-lifted));
   transition: transform var(--tg-motion-lift);
+}
+```
+{% endcode %}
+
+{% code title="Uzun yol" %}
+```css
+.way {
+  display: flex;
+  gap: var(--tg-space-xs);
+  padding-inline-end: var(--step);
+  --step: calc(var(--tg-size-touch) + var(--tg-space-xs));
+}
+
+.way__tile {
+  display: grid;
+  place-items: center;
+  inline-size: var(--tg-size-touch);
+  block-size: var(--tg-size-control-lg);
+  border: var(--tg-line-width-control) solid var(--tg-border-control);
+  border-radius: var(--tg-radius-control-md);
+  background-color: var(--tg-surface-raised);
+  color: var(--tg-text-default);
+  font: var(--tg-type-label);
+}
+
+/* 64 px'ten uzağa giden parça ötekilerin üstünden geçer: kalkar, kayar, varınca oturur. */
+.way__tile[data-far] {
+  position: relative;
+  z-index: var(--tg-layer-raised);
+  animation:
+    way-slide var(--tg-motion-slide) backwards,
+    way-lift var(--tg-motion-slide),
+    way-land var(--tg-motion-land) var(--tg-delay-land);
+}
+
+@keyframes way-slide {
+  from {
+    transform: translateX(calc(var(--step) * 4));
+  }
+}
+
+/* Büyüme, sayfanın basılınca küçülme payının tersidir. */
+@keyframes way-lift {
+  50%,
+  100% {
+    scale: calc(1 / var(--tg-scale-page));
+  }
+}
+
+@keyframes way-land {
+  from {
+    scale: calc(1 / var(--tg-scale-page));
+  }
 }
 ```
 {% endcode %}
@@ -232,14 +279,6 @@ import { transition, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
-// Kare yer değiştirince
-<Animated.View
-  style={[
-    { transform: [{ translateX: x }] },
-    transition(t.motion.place, 'transform'),
-  ]}
-/>
-
 // Kare tutulunca
 <Animated.View
   style={[
@@ -247,6 +286,46 @@ const t = useTokens(); // bileşenin içinde
     transition(lifted ? t.motion.lift : t.motion.pressIn, 'transform'),
   ]}
 />
+```
+{% endcode %}
+
+{% code title="Uzun yol" %}
+```tsx
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { Text, animate, travel, useTokens, type Keyframes } from '@tofygo/react-native';
+
+export default function LongWay() {
+  const t = useTokens();
+  const { slide, land } = t.motion;
+  const step = t.size.touch + t.space.xs;
+  const all = slide.duration + land.duration;
+  const at = (time: number) => `${(100 * time) / (all || 1)}%`;
+
+  // 64 px'ten uzağa giden parça ötekilerin üstünden geçer: kalkar, kayar, varınca oturur.
+  const way = travel({ away: [{ translateX: 4 * step }], home: [{ translateX: 0 }] });
+  const down = { transform: [{ scale: 1 }] };
+  const up = { transform: [{ scale: 1 / t.scale.page }] };
+  const lift = { '0%': down, [at(slide.duration / 2)]: up, [at(slide.duration)]: up, '100%': down } as Keyframes;
+  const tile = { width: t.size.touch, height: t.size.control.lg, alignItems: 'center', justifyContent: 'center' } as const;
+  const face = { borderWidth: t.lineWidth.control, borderColor: t.border.control, borderRadius: t.radius.control.md, backgroundColor: t.surface.raised };
+
+  return (
+    <View style={{ flexDirection: 'row', gap: t.space.xs, paddingEnd: step }}>
+      {['b', 'o', 'a', 't'].map((letter, index) => {
+        const isFar = index === 0;
+        return (
+          // Yol ile ölçek ayrı görünümde oynar: ikisi de `transform`dur.
+          <Animated.View key={letter} style={isFar && [{ zIndex: t.layer.raised }, animate([way, slide])]}>
+            <Animated.View style={[tile, face, isFar && animate([lift, { ...slide, duration: all }])]}>
+              <Text>{letter}</Text>
+            </Animated.View>
+          </Animated.View>
+        );
+      })}
+    </View>
+  );
+}
 ```
 {% endcode %}
 
@@ -458,7 +537,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.segment` `layer.raised` `line-width.control` `line-width.selected` `motion.lift` `motion.place` `scale.page` `size.content.narrow` `size.control.md` `space.xs` `text.default`
+Doğrudan okuduğu anlamsal değerler: `delay.segment` `layer.raised` `line-width.control` `line-width.selected` `motion.land` `motion.lift` `motion.place` `motion.slide` `scale.page` `size.content.narrow` `size.control.md` `space.xs` `text.default`
 
 ## Yakın bileşenler
 

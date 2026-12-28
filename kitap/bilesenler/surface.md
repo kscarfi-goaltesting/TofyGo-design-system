@@ -1,5 +1,5 @@
 ---
-description: "Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi."
+description: "Markanın tek renkli büyük yüzeyi. Kapakta köşesinden dev pati izi taşar."
 icon: align-left
 tone: record
 keywords:
@@ -79,26 +79,26 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yap.png" alt="Yap: Yüzeyde tek iz, köşeden taşıyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yap.png" alt="Yap: Kartlar düz, renkleri yeter."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Yüzeyde tek iz, köşeden taşıyor.
+**Yap.** Kartlar düz, renkleri yeter.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yapma.png" alt="Yapma: İçteki yüzeyde ikinci bir iz var."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/surface/one-print-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/surface/one-print-yapma.png" alt="Yapma: Her kartın köşesinden bir iz taşıyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** İçteki yüzeyde ikinci bir iz var.
+**Yapma.** Her kartın köşesinden bir iz taşıyor.
 {% endhint %}
 
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Tek büyük iz bir imzadır. Çoğalınca desene döner ve yazıyla yarışır.
+**Neden?** Tek büyük iz bir imzadır. Çoğalınca desene döner, gözü yorar ve yazıyla yarışır.
 
 {% columns %}
 {% column width="50%" %}
@@ -160,7 +160,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% column width="50%" %}
 
 1. **Yüzey.** Tek renk. Geçişli renk ve gölge yoktur.
-2. **Dev iz.** Bir köşeden taşar. Yüzeyde bir tanedir, yazının altına gelmez.
+2. **Dev iz.** İsteğe bağlıdır ve yalnız kapakta kullanılır. Bir köşeden taşar, yazının altına gelmez.
 3. **İçerik.** Yüzeyin temasına kendiliğinden geçer.
 
 {% endcolumn %}
@@ -170,6 +170,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
+| **Dev iz nerede** | Uygulamada yalnızca karşılamanın ilk ekranında durur. Kartta, listede, kutlamada ve yetişkin ekranında verilmez. |
 | **Dar kap** | İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür. |
 | **Şehir penceresi** | `city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır. Dik ekranda alt yarıda kalır, ortadaki içeriğin altına girmez. |
 | **Koyu ve açık yüzey** | `brand` ve `finale` içindeki her bileşen koyu moda, `accent` içindeki açık moda geçer. |
@@ -222,7 +223,7 @@ import { Button, Heading, Stack, Surface, Text } from '@tofygo/react';
 
 export default function Example() {
   return (
-    <Surface tone="brand" emblem="bottom-right" rounded>
+    <Surface tone="brand" rounded>
       <Stack gap="md">
         <Stack gap="xs">
           <Heading level={2}>Istanbul is in your passport.</Heading>
@@ -248,7 +249,7 @@ import { Button, Heading, Stack, Surface, Text } from '@tofygo/react-native';
 
 export default function Example() {
   return (
-    <Surface tone="brand" emblem="bottom-right" rounded>
+    <Surface tone="brand" rounded>
       <Stack gap="md">
         <Stack gap="xs">
           <Heading level={2}>Istanbul is in your passport.</Heading>

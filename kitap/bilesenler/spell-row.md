@@ -160,9 +160,10 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Harfe dokununca** | Taş yuvasından kalkıp yerine uçar. Azaltılmış harekette yerinde belirir. | `motion.place` `motion.fade` |
-| **Kelime tamamlanınca** | Harfler soldan sağa sırayla basar ve yeşile döner. | `delay.letter` `motion.place` `motion.state` |
-| **Henüz değilse** | Yerinde olmayan harfler tepsiye geri uçar. Titreme yoktur. | `delay.memory` `motion.place` |
+| **Harfe dokununca** | Taş kalkar, ötekilerin üstünden kayar ve yerine basıp oturur. Harfin sesi ve titreşimi varınca gelir. | `motion.slide` `delay.land` `motion.land` |
+| **Kelime tamamlanınca** | Son harf oturur, sonra harfler soldan sağa sırayla basar ve yeşile döner. | `delay.letter` `motion.place` `motion.state` |
+| **Henüz değilse** | Yerinde olmayan harfler tepsiye geri kayar. Titreme yoktur. | `delay.memory` `motion.slide` `motion.land` |
+| **Azaltılmış harekette** | Harf yol almaz, yeni yerinde belirir. Sesi de beklemez. | `motion.fade` |
 
 {% tabs %}
 
@@ -170,16 +171,6 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 {% code title="spell-row.css" %}
 ```css
-/* Harfe dokununca */
-.spell-row__item {
-  transform: translateY(var(--y));
-  transition: transform var(--tg-motion-place);
-}
-
-.spell-row__content {
-  animation: tg-fade var(--tg-motion-fade) backwards;
-}
-
 /* Kelime tamamlanınca */
 .spell-row__fill {
   opacity: 0;
@@ -190,10 +181,62 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
   opacity: 1;
 }
 
-/* Henüz değilse */
-.spell-row__item {
-  transform: translateY(var(--y));
-  transition: transform var(--tg-motion-place);
+/* Azaltılmış harekette */
+.spell-row {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% code title="Uzun yol" %}
+```css
+.way {
+  display: flex;
+  gap: var(--tg-space-xs);
+  padding-inline-end: var(--step);
+  --step: calc(var(--tg-size-touch) + var(--tg-space-xs));
+}
+
+.way__tile {
+  display: grid;
+  place-items: center;
+  inline-size: var(--tg-size-touch);
+  block-size: var(--tg-size-control-lg);
+  border: var(--tg-line-width-control) solid var(--tg-border-control);
+  border-radius: var(--tg-radius-control-md);
+  background-color: var(--tg-surface-raised);
+  color: var(--tg-text-default);
+  font: var(--tg-type-label);
+}
+
+/* 64 px'ten uzağa giden parça ötekilerin üstünden geçer: kalkar, kayar, varınca oturur. */
+.way__tile[data-far] {
+  position: relative;
+  z-index: var(--tg-layer-raised);
+  animation:
+    way-slide var(--tg-motion-slide) backwards,
+    way-lift var(--tg-motion-slide),
+    way-land var(--tg-motion-land) var(--tg-delay-land);
+}
+
+@keyframes way-slide {
+  from {
+    transform: translateX(calc(var(--step) * 4));
+  }
+}
+
+/* Büyüme, sayfanın basılınca küçülme payının tersidir. */
+@keyframes way-lift {
+  50%,
+  100% {
+    scale: calc(1 / var(--tg-scale-page));
+  }
+}
+
+@keyframes way-land {
+  from {
+    scale: calc(1 / var(--tg-scale-page));
+  }
 }
 ```
 {% endcode %}
@@ -236,16 +279,6 @@ import { animate, fade, transition, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
-// Harfe dokununca
-<Animated.View
-  style={[
-    { transform: [{ translateY: y }] },
-    transition(t.motion.place, 'transform'),
-  ]}
-/>
-
-<Animated.View style={animate([fade, t.motion.fade])} />
-
 // Kelime tamamlanınca
 <Animated.View
   style={[
@@ -254,13 +287,48 @@ const t = useTokens(); // bileşenin içinde
   ]}
 />
 
-// Henüz değilse
-<Animated.View
-  style={[
-    { transform: [{ translateY: y }] },
-    transition(t.motion.place, 'transform'),
-  ]}
-/>
+// Azaltılmış harekette
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% code title="Uzun yol" %}
+```tsx
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { Text, animate, travel, useTokens, type Keyframes } from '@tofygo/react-native';
+
+export default function LongWay() {
+  const t = useTokens();
+  const { slide, land } = t.motion;
+  const step = t.size.touch + t.space.xs;
+  const all = slide.duration + land.duration;
+  const at = (time: number) => `${(100 * time) / (all || 1)}%`;
+
+  // 64 px'ten uzağa giden parça ötekilerin üstünden geçer: kalkar, kayar, varınca oturur.
+  const way = travel({ away: [{ translateX: 4 * step }], home: [{ translateX: 0 }] });
+  const down = { transform: [{ scale: 1 }] };
+  const up = { transform: [{ scale: 1 / t.scale.page }] };
+  const lift = { '0%': down, [at(slide.duration / 2)]: up, [at(slide.duration)]: up, '100%': down } as Keyframes;
+  const tile = { width: t.size.touch, height: t.size.control.lg, alignItems: 'center', justifyContent: 'center' } as const;
+  const face = { borderWidth: t.lineWidth.control, borderColor: t.border.control, borderRadius: t.radius.control.md, backgroundColor: t.surface.raised };
+
+  return (
+    <View style={{ flexDirection: 'row', gap: t.space.xs, paddingEnd: step }}>
+      {['b', 'o', 'a', 't'].map((letter, index) => {
+        const isFar = index === 0;
+        return (
+          // Yol ile ölçek ayrı görünümde oynar: ikisi de `transform`dur.
+          <Animated.View key={letter} style={isFar && [{ zIndex: t.layer.raised }, animate([way, slide])]}>
+            <Animated.View style={[tile, face, isFar && animate([lift, { ...slide, duration: all }])]}>
+              <Text>{letter}</Text>
+            </Animated.View>
+          </Animated.View>
+        );
+      })}
+    </View>
+  );
+}
 ```
 {% endcode %}
 
@@ -472,8 +540,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.open`
+Doğrudan okuduğu anlamsal değerler: `delay.land` `motion.fade` `motion.open`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>LetterTile</strong></td><td>Tek harflik taş: dokununca kelimedeki yerine gider, geride yuvası kalır.</td><td><a href="letter-tile.md">letter-tile.md</a></td><td></td></tr><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td></td></tr><tr><td><strong>GameCard</strong></td><td>Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı.</td><td><a href="game-card.md">game-card.md</a></td><td></td></tr><tr><td><strong>MatchPair</strong></td><td>Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur.</td><td><a href="match-pair.md">match-pair.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>LetterTile</strong></td><td>Tek harflik taş: dokununca kelimedeki yerine gider, geride yuvası kalır.</td><td><a href="letter-tile.md">letter-tile.md</a></td><td></td></tr><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td></td></tr><tr><td><strong>GameCard</strong></td><td>Oyun seçme kartı: tek renkli büyük yüzey, damga biçiminde ikon ve oyunun adı.</td><td><a href="game-card.md">game-card.md</a></td><td></td></tr><tr><td><strong>MatchPair</strong></td><td>Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur.</td><td><a href="match-pair.md">match-pair.md</a></td><td></td></tr></tbody></table>

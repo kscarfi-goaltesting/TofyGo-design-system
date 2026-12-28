@@ -157,7 +157,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Tam ekran, native** | Buton yalnızca uygulamanın bağdaştırıcısı `fullScreen` verirse görünür. |
 | **Dar kap** | Çerçeve oranını koruyarak küçülür. Butonların dokunma alanı küçülmez. |
 | **Uzun metin** | Altyazı kutusunda alt satıra iner, kesilmez. Başlığın kelimesi bölünmez, sığana kadar küçülür. Uzun sözü altyazı dosyasında kısa parçalara bölün. |
-| **Boş hâl** | Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin ve pati izi durur. |
+| **Boş hâl** | Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin durur. |
 
 ## Hareket
 

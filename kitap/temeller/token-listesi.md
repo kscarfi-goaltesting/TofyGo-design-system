@@ -1,5 +1,5 @@
 ---
-description: "Kodda ve tasarımda kullanılan 320 anlamsal değer, adı ve karşılığıyla."
+description: "Kodda ve tasarımda kullanılan 322 anlamsal değer, adı ve karşılığıyla."
 icon: list
 tone: calm
 keywords:
@@ -474,11 +474,12 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `motion.flip` | 360 ms flow | Kelime kartı döner |
 | `motion.flip-small` | 280 ms flow | Hafıza taşı döner |
 | `motion.icon` | 420 ms flow | İkonun tek turu. Üst sınır |
+| `motion.land` | 120 ms settle | Uzaktan kayan harf ya da kart yerine oturur. Beklemesini `delay.land` verir |
 | `motion.launch-letter` | 120 ms press | Uygulama açılışında harf yerine iner. Beklemesini `beat.launch-word` ve `beat.launch-end` verir |
 | `motion.launch-print` | 280 ms flow, 200 ms sonra | Basan amblem, zemindeki dev izine dönüşür |
 | `motion.lift` | 160 ms lift | Çizim, damla ya da nesne yerinden kalkar |
 | `motion.loading` | 2400 ms flow | Dört parça dolar, birlikte silinir, baştan başlar |
-| `motion.notch` | 150 ms lift, 360 ms sonra | Çubuk ilerledikten sonra çentik belirir |
+| `motion.notch` | 150 ms lift, 360 ms sonra | Çubuk ilerledikten sonra ucundaki amblem basar |
 | `motion.open` | 280 ms flow | Panel, liste, çubuk açılır |
 | `motion.place` | 240 ms settle | Kart ya da harf yerine oturur |
 | `motion.press-in` | 60 ms press | Buton iner, bir ton koyulaşır |
@@ -555,6 +556,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `delay.copied` | 1500 ms | Kopyalama butonunun "Copied" sözü bu kadar durur, sonra buton eski yazısına döner. CSS’te yok |
 | `delay.found` | 1500 ms | Bulunan nesnenin cümlesi bu kadar durur, sonra sıradaki sorulur. CSS’te yok |
 | `delay.ink` | 600 ms | Arka arkaya gelen damlalar tek sayımda toplanır. CSS’te yok |
+| `delay.land` | 280 ms | 64 px'ten uzağa giden harf ya da kart bu kadar yolda kalır (`motion.slide`), sonra yerine oturur. Harfin sesi o an duyulur |
 | `delay.letter` | 40 ms | Biten kelimede iki harf arası |
 | `delay.loading-segment` | 480 ms | Beklemede parça başına |
 | `delay.long` | 8000 ms | Uzun beklemede ne yapılabileceği söylenir. CSS’te yok |
@@ -633,4 +635,4 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 ## Bileşen token’ları
 
-1617 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
+1622 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.

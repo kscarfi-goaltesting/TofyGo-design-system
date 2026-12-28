@@ -135,7 +135,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% column width="50%" %}
 
 1. **Damga.** Şehrin marka çizimi. Rengi hiçbir zeminde değişmez.
-2. **Boş yer.** Damganın biçiminde kesik çizgi ve soluk bir pati.
+2. **Boş yer.** Damganın biçiminde kesik çizgi. İçi boştur, damgayı bekler.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -160,7 +160,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Çizim gelirken** | Boş yer, damganın çizimi inene kadar durur: damganın yeri bir an bile boş kalmaz. |
 | **Çizilmemiş yer** | Markanın çizmediği yerde damganın biçimi durur, içinde yerin adı yazar. Kimlik ada çevrilir: `new-york`, "New York" olur. |
 | **Uzun metin** | Çizilmemiş yerin uzun adı satırlara bölünür ve küçülür. Çizimli damganın üstünde yazı durmaz; ad altına ayrı yazılır. |
-| **Boş hâl** | `state="empty"` damganın yerini ve soluk bir pati izini gösterir. |
+| **Boş hâl** | `state="empty"` damganın yerini kesik çizgiyle gösterir. |
 | **Hata hâli** | Yoktur: basılan damga geri alınmaz, eksik damga suçlamaz. |
 
 ## Hareket
@@ -395,14 +395,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Stamp okur: 15 bileşen token'ı</summary>
+<summary>Stamp okur: 14 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `stamp.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 | `stamp.dash` | 8 px | `ref.size.8` |
 | `stamp.dash-gap` | 8 px | `ref.size.8` |
-| `stamp.emblem` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `stamp.frame` | 8 |  |
 | `stamp.ink` | açık `#8350da`, koyu `#b596e9` | `icon.reward` |
 | `stamp.line.md` | 2 px | `line-width.control` |

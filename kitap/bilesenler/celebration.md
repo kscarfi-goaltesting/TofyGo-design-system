@@ -127,17 +127,16 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/parcalar.png" alt="Celebration bileşeninin numaralı parçaları: 1 Dev iz, 2 Tofy, 3 Yıldızlar, 4 Başlık, 5 Buton"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/celebration/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/celebration/parcalar.png" alt="Celebration bileşeninin numaralı parçaları: 1 Tofy, 2 Yıldızlar, 3 Başlık, 4 Buton"></picture></figure>
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-1. **Dev iz.** Zeminin tek süsü. Köşeden taşar.
-2. **Tofy.** Damga basar ya da pati çakar. Şehirde zıplar.
-3. **Yıldızlar.** Görevin sonucu, bir ile dört arası.
-4. **Başlık.** Yapılan işi söyler.
-5. **Buton.** İlk andan çalışır.
+1. **Tofy.** Damga basar ya da pati çakar. Şehirde zıplar.
+2. **Yıldızlar.** Görevin sonucu, bir ile dört arası.
+3. **Başlık.** Yapılan işi söyler.
+4. **Buton.** İlk andan çalışır.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -149,10 +148,10 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dokunma** | Ekranın her yeri son kareye götürür. Buton ilk andan çalışır, hareketin bitmesi beklenmez. |
 | **Sıra** | `taskNumber` tek ise Tofy damga basar, çift ise pati çakar. `useCelebration` bunu ve kutlanmış şehirleri tutar. |
 | **Şehir** | Damga basılır, Tofy zıplar ve şehrin eşyasıyla durur: simit, şemsiye, basketbol topu, öğle yemeği. Eşyası çizilmemiş şehirde sevinir. |
-| **Şehrin sahnesi** | Damga en çok 320 px olur, Tofy onun önünde durur. Kısa ekranda ikisi birlikte küçülür, başlık ve buton yerinde kalır. |
+| **Şehrin sahnesi** | Damga telefonda en çok 320, geniş kapta 400 px olur. Tofy bir adım önünde durur ve boyu damganınkine yakındır. Kısa ekranda ikisi birlikte küçülür, başlık ve buton yerinde kalır. |
 | **Yerler** | Yıldız, başlık ve mürekkebin yeri baştan ayrılır. Gelirken hiçbir şey kaymaz. |
 | **Dar kap** | Ekranı doldurur, buton altta başparmağın yanındadır. |
-| **Geniş kap** | 600 px üstünde buton yazının altına gelir, dev iz küçülüp köşesine çekilir. |
+| **Geniş kap** | 600 px üstünde buton yazının altına gelir. |
 | **Boş hâl** | `stars` ya da `ink` verilmezse yeri de ayrılmaz. |
 | **Yatay telefon** | Ekran 480 pikselden kısaysa çizim başlığın yanına geçer. Buton ilk ekranda kalır. |
 | **Uzun metin** | Başlık alt satıra iner. Ekran içeriğiyle uzar, buton altında kalır. |
@@ -162,7 +161,6 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Ekran açılınca** | Dev iz birkaç derece dönerek köşesine yerleşir. Tofy aynı anda başlar. | `motion.place` |
 | **Görev bitince, 1900 ms** | Tofy vurunca yıldızlar sırayla oturur. Başlık son yıldızla birlikte eğik basılır. | `delay.segment` `motion.place` |
 | **Şehir bitince, 2800 ms** | Damga iner, mürekkep halkası açılır. Tofy zıplar ve başlık basılır. | `motion.stamp-press` `motion.stamp-ring` `motion.place` |
 | **En son** | Kazanılan mürekkep yükselerek gelir. | `motion.open` |
@@ -173,11 +171,6 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 {% code title="celebration.css" %}
 ```css
-/* Ekran açılınca */
-.celebration__mark {
-  animation: tg-settle var(--tg-motion-place) backwards;
-}
-
 /* En son */
 .celebration__panel {
   animation: tg-rise var(--tg-motion-open) backwards;
@@ -280,12 +273,9 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, rise, settleFrom, useTokens } from '@tofygo/react-native';
+import { animate, rise, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
-
-// Ekran açılınca
-<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place])} />
 
 // En son
 <Animated.View style={animate([rise(t.offset.enter), t.motion.open])} />
@@ -495,22 +485,26 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Celebration okur: 8 bileşen token'ı</summary>
+<summary>Celebration okur: 12 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `celebration.aside` | 0.23 |  |
-| `celebration.below` | 0.04 |  |
-| `celebration.character` | 0.78 |  |
-| `celebration.stamp` | 320 px | `ref.size.320` |
-| `celebration.tallest` | 0.38 |  |
-| `celebration.tallest-short` | 0.66 |  |
-| `character-stage.size.lg` | 280 px | `ref.size.280` |
+| `celebration.below` | 0.06 |  |
+| `celebration.beside.narrow` | 0.18 |  |
+| `celebration.beside.wide` | 0.32 |  |
+| `celebration.character.narrow` | 1.1 |  |
+| `celebration.character.wide` | 1.2 |  |
+| `celebration.stamp.narrow` | 320 px | `ref.size.320` |
+| `celebration.stamp.wide` | 400 px | `ref.size.400` |
+| `celebration.tallest.narrow` | 0.38 |  |
+| `celebration.tallest.short` | 0.66 |  |
+| `celebration.tallest.wide` | 0.46 |  |
+| `character-stage.size.lg` | 320 px | `ref.size.320` |
 | `stamp.size.xl` | 240 px | `ref.size.240` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.open` `motion.place` `motion.reduced` `scale.pressed` `space.xs` `tilt.emblem`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.open` `motion.place` `motion.reduced` `space.xs`
 
 ## Yakın bileşenler
 

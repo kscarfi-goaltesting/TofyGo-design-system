@@ -210,7 +210,7 @@ The system has 140 components.
 - `SplitView`: A list of records on the left, the details of the chosen one on the right. Adult screens only.
 - `VisuallyHidden`: Text that only the screen reader reads.
 - `SafeAreaScreen`: The outermost container of a screen: surface color, safe area, side padding and the part fixed at the bottom.
-- `Surface`: The large one-color brand surface with a giant paw print at one corner.
+- `Surface`: The large one-color brand surface of a cover, a message or a card.
 - `Logo`: The TofyGo logo. Its shape comes from the brand file, its color from the surface.
 
 ### Actions
@@ -442,6 +442,7 @@ export { recommended as default } from '@tofygo/lint/stylelint';
 | `no-forbidden-copy` | Words children never read, spelling of the name, long dash, emoji, long sentences |
 | `no-deep-import` | Importing a file inside a package |
 | `one-primary-button` | Two primary buttons on one screen |
+| `one-emblem` | The giant paw print anywhere but once, on the cover of the app (warning) |
 | `danger-button` | A red button that has no icon, does not name what it deletes, is an icon with no words, or is the second one on a screen |
 | `prefer-component` | Bare HTML or React Native parts that have a TofyGo component (warning) |
 
@@ -469,7 +470,8 @@ TofyGo is a journey through cities, made for children aged 8 and up. A bear name
 
 - **Everything comes from the paw print.** Soft pads, drop-shaped fingers, a slight tilt like a stamp. Do not invent other ornaments.
 - **Four fingers are four skills, always in this order:** reading, listening, speaking, writing.
-- **Large, flat and warm.** Wide one-color surfaces, one giant paw print running off a corner, thick headings, plain white cards. Not a dashboard of small boxes.
+- **The paw print is a signature, not wallpaper.** It stands only where it does a job, and a screen gives it one job at a time.
+- **Large, flat and warm.** Wide one-color surfaces, a large Tofy or a large drawing, thick headings, plain white cards. Not a dashboard of small boxes.
 - **One thing at a time.** One main action, one highlight, one motion.
 - **Calm while the child thinks.** Nothing moves and Tofy stays away until the answer is given.
 - **Adults get the same language, quieter:** denser layout, no tilt, no character.
@@ -667,7 +669,9 @@ Corners and lines:
 
 - Height is told with color: `surface.canvas`, then `surface.default`, then `surface.raised`. In dark mode a higher surface is lighter.
 - No shadow, elevation, gradient, glow, glass or blur.
-- One giant paw print on a surface at most. It runs off one corner and never goes under text: `<SafeAreaScreen tone="welcome" paw="top-right">`.
+- The giant paw print belongs to the cover, the first Welcome screen: `<SafeAreaScreen tone="welcome" paw="bottom-right">`. Every other surface is plain.
+- Anywhere else a paw does a job: the four skills, the road on the map, your place on the lesson bar, an empty stamp place, loading, a transition. One of these jobs on a screen.
+- Parts that repeat (cards, rows, days, menu items) and adult screens never carry a paw.
 - Inside `brand` and `finale` every part turns to dark mode by itself; inside `accent`, to light mode.
 - Cards are plain and flat. Do not put a card inside a card; use a `Divider` or a gap.
 
@@ -705,7 +709,8 @@ Motion tokens carry their duration and curve together:
 | `motion.open` | 280 ms flow | A panel, list or bar opens |
 | `motion.close` | 180 ms lift | A panel closes |
 | `motion.sheet` | 360 ms flow | A bottom sheet opens |
-| `motion.slide` | 280 ms flow | The selection mark slides |
+| `motion.slide` | 280 ms flow | The selection mark slides; a letter or card travels over the others |
+| `motion.land` | 120 ms settle | What travelled far presses into its place |
 | `motion.screen` | 280 ms flow | The screen slides sideways like a passport page |
 | `motion.progress` | 360 ms flow | A bar fills |
 | `motion.flip` | 360 ms flow | A word card turns |
@@ -758,7 +763,8 @@ He stands still, holding his map, on the child's full-size `OfflineState`, and w
 | `pass-by` | 2400 ms | Tofy walks past, leaving paw prints. |
 | `rest` | 4000 ms, loops | Tofy sits and rests, eyes closed. |
 
-- One Tofy on a screen, never smaller than 96 px.
+- One Tofy on a screen, never smaller than 96 px. He is large: he fills the room the task leaves, and never pushes a question, an answer or the main button away.
+- Tofy stands on the interface, not in a box: his feet on the edge of a bar, a card or a balloon, his head above it.
 - Tofy never looks sad or angry. A child must not read their miss in his face.
 
 ## Sound
@@ -834,7 +840,7 @@ Ready requests for tools that build interfaces. Each one names the surface, the 
 
 **Question screen.** Build a listening question for a child on a phone with TofyGo. Use `SafeAreaScreen`. At the top a close button and `LessonProgress` at 3 of 10. Then `QuestionHeader` with "Which one is a dog?" and three options in `AnswerGroup`, run by `useAnswerFlow`. `FeedbackBar` goes into the footer. No Tofy before the answer.
 
-**Welcome screen.** Build the first screen on the `welcome` tone with a paw print at the top right. Tofy waves with `<CharacterStage motion="hello" />`. Heading: "Hello! I am Tofy." One primary button at the bottom: "Start".
+**Welcome screen.** Build the first screen on the `welcome` tone with the giant paw print at the bottom right. Tofy waves with `<CharacterStage motion="hello" />`. Heading: "Hello! I am Tofy." One primary button at the bottom: "Start".
 
 **Empty passport.** Build a passport with no stamps on the `record` tone with `EmptyState`. Say "Your first stamp comes here." One button: "Open Istanbul".
 
@@ -2278,7 +2284,7 @@ export default function Example() {
   return (
     <Stack gap="xs">
       <AspectRatio ratio="16:9">
-        <Surface tone="calm" emblem="bottom-right" rounded>
+        <Surface tone="calm" rounded>
           <Text size="word">Istanbul</Text>
         </Surface>
       </AspectRatio>
@@ -2297,7 +2303,7 @@ export default function Example() {
   return (
     <Stack gap="xs">
       <AspectRatio ratio="16:9">
-        <Surface tone="calm" emblem="bottom-right" rounded>
+        <Surface tone="calm" rounded>
           <Text size="word">Istanbul</Text>
         </Surface>
       </AspectRatio>
@@ -2723,7 +2729,7 @@ Also takes: testID, className, id, ref, style.
 
 - Do: Ekranda tek dış kap var. Don't: Kabın içinde ikinci bir kap. Why: İkinci kap kenar boşluğunu bir daha bırakır ve içerik daralır.
 - Do: Renk ekranın kenarına kadar uzanıyor. Don't: Renk ekranın içinde bir kutu. Why: Markanın yüzeyi tek renk ve büyüktür. Kutuya girince sıradan bir kart olur.
-- Do: Ekranda tek büyük pati izi. Don't: Ekranda ve içindeki yüzeyde iki iz. Why: İki iz birbirini bastırır ve içerikten dikkat çalar.
+- Do: Kapak ekranında tek büyük pati izi. Don't: Ekranda ve içindeki kartta iki iz. Why: İz kapağın imzasıdır. İkincisi onu bastırır ve içerikten dikkat çalar.
 
 ### Behavior
 
@@ -2768,7 +2774,7 @@ import { Button, Card, PageHeader, SafeAreaScreen, Text } from '@tofygo/react';
 
 export default function Example() {
   return (
-    <SafeAreaScreen emblem="top-right" scroll>
+    <SafeAreaScreen scroll>
       <PageHeader title="My passport" onBack={() => {}} />
       <Card>
         <Text>Three stamps so far.</Text>
@@ -2786,7 +2792,7 @@ import { Button, Card, PageHeader, SafeAreaScreen, Text } from '@tofygo/react-na
 
 export default function Example() {
   return (
-    <SafeAreaScreen emblem="top-right" scroll>
+    <SafeAreaScreen scroll>
       <PageHeader title="My passport" onBack={() => {}} />
       <Card>
         <Text>Three stamps so far.</Text>
@@ -2799,9 +2805,9 @@ export default function Example() {
 
 ## Surface
 
-The large one-color brand surface with a giant paw print at one corner.
+The large one-color brand surface of a cover, a message or a card.
 
-Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi.
+Markanın tek renkli büyük yüzeyi. Kapakta köşesinden dev pati izi taşar.
 
 Group: Text and layout. Platforms: React, React Native. Audience: child, adult.
 
@@ -2836,12 +2842,13 @@ Also takes: testID, className, id, ref, style.
 ### Rules
 
 - Do: Ekranda tek sarı alan. Don't: İki sarı alan üst üste. Why: Street Light gece yanan tek lambadır. İkincisi birincisini söndürür.
-- Do: Yüzeyde tek iz, köşeden taşıyor. Don't: İçteki yüzeyde ikinci bir iz var. Why: Tek büyük iz bir imzadır. Çoğalınca desene döner ve yazıyla yarışır.
+- Do: Kartlar düz, renkleri yeter. Don't: Her kartın köşesinden bir iz taşıyor. Why: Tek büyük iz bir imzadır. Çoğalınca desene döner, gözü yorar ve yazıyla yarışır.
 - Do: İçteki kart başka bir tonda. Don't: Kart, zeminle aynı tonda. Why: Aynı tondaki kart görünmez. Bileşen onu düz içerik gibi çizer, öne çıkan bir şey kalmaz.
 - Do: Koyu yüzeyde butonlar kendiliğinden uyuyor. Don't: Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış. Why: Yüzey içindekilere kendi modunu verir. Dışarıda kalan parça hangi renkte duracağını bilemez.
 
 ### Behavior
 
+- Dev iz nerede: Uygulamada yalnızca karşılamanın ilk ekranında durur. Kartta, listede, kutlamada ve yetişkin ekranında verilmez.
 - Dar kap: İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür.
 - Şehir penceresi: `city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır. Dik ekranda alt yarıda kalır, ortadaki içeriğin altına girmez.
 - Koyu ve açık yüzey: `brand` ve `finale` içindeki her bileşen koyu moda, `accent` içindeki açık moda geçer.
@@ -2879,7 +2886,7 @@ import { Button, Heading, Stack, Surface, Text } from '@tofygo/react';
 
 export default function Example() {
   return (
-    <Surface tone="brand" emblem="bottom-right" rounded>
+    <Surface tone="brand" rounded>
       <Stack gap="md">
         <Stack gap="xs">
           <Heading level={2}>Istanbul is in your passport.</Heading>
@@ -2901,7 +2908,7 @@ import { Button, Heading, Stack, Surface, Text } from '@tofygo/react-native';
 
 export default function Example() {
   return (
-    <Surface tone="brand" emblem="bottom-right" rounded>
+    <Surface tone="brand" rounded>
       <Stack gap="md">
         <Stack gap="xs">
           <Heading level={2}>Istanbul is in your passport.</Heading>
@@ -2986,7 +2993,7 @@ import { Button, Logo, Stack, Surface, Text } from '@tofygo/react';
 
 export default function Example() {
   return (
-    <Surface tone="page" emblem="top-right" rounded>
+    <Surface tone="page" rounded>
       <Stack gap="lg" align="start">
         <Logo kind="horizontal" />
         <Text>Pack your bag. The first city is waiting.</Text>
@@ -3004,7 +3011,7 @@ import { Button, Logo, Stack, Surface, Text } from '@tofygo/react-native';
 
 export default function Example() {
   return (
-    <Surface tone="page" emblem="top-right" rounded>
+    <Surface tone="page" rounded>
       <Stack gap="lg" align="start">
         <Logo kind="horizontal" />
         <Text>Pack your bag. The first city is waiting.</Text>
@@ -9212,7 +9219,7 @@ export default function Example() {
   const items = pages.map((item) => (item.id === page ? { ...item, notice: undefined } : item));
   return (
     <Stack gap="none" align="stretch">
-      <Surface tone="calm" emblem="bottom-right">
+      <Surface tone="calm">
         <Heading level={1}>{pages.find((item) => item.id === page)?.label}</Heading>
       </Surface>
       <NavigationBar items={items} value={page} onChange={setPage} />
@@ -9240,7 +9247,7 @@ export default function Example() {
   const items = pages.map((item) => (item.id === page ? { ...item, notice: undefined } : item));
   return (
     <Stack gap="none" align="stretch">
-      <Surface tone="calm" emblem="bottom-right">
+      <Surface tone="calm">
         <Heading level={1}>{pages.find((item) => item.id === page)?.label}</Heading>
       </Surface>
       <NavigationBar items={items} value={page} onChange={setPage} />
@@ -9253,7 +9260,7 @@ export default function Example() {
 
 The name of the screen, a back button and at most one side action.
 
-Ekranın adı, geri butonu ve en fazla bir yan iş.
+Ekranın adı, geri butonu ve en fazla bir yan iş. Çocuğun ana sayfasında yanında Tofy durur.
 
 Group: Navigation. Platforms: React, React Native. Audience: child, adult. Sizes: md, lg.
 
@@ -9280,6 +9287,7 @@ Related: Heading, Breadcrumbs, NavigationBar, IconButton
 | onBack | `() => void` |  | Verilirse geri butonu çıkar. |
 | backLabel | `string` |  | Geri butonunun adı. Verilmezse "Back". |
 | action | `ReactNode` |  | Sağdaki tek iş. |
+| character | `ReactNode` |  | Çocuk ekranında başlığın yanında duran `CharacterStage`, `grounded` ile. Ayakları başlığın altındaki ilk parçanın kenarına basar: başlık bu yüzden `SafeAreaScreen`in içinde ilk sıradadır. |
 | size | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 Also takes: testID, className, id, ref, style.
@@ -9296,6 +9304,7 @@ Also takes: testID, className, id, ref, style.
 - Dar kap: Yazılı yan iş sığmıyorsa başlığın altına iner. İkon butonu yanda kalır.
 - Büyük yazı: Başlığın kelimesi bölünmez. Yer kalmazsa web’de ikon butonu alta iner, native’de yazı sığana kadar küçülür.
 - Kenar hizası: Geri oku ve sağdaki ikon sayfanın içeriğiyle aynı dikey çizgidedir. Basılı tonları kenara taşar.
+- Tofy: `character` ile çocuğun ana sayfasında başlığın yanında durur. Ayağı alttaki ilk kartın kenarına basar. Büyük yazıda yer başlığındır, Tofy küçülür. Yetişkin ekranında verilmez.
 - Boylar: `md` çoğu ekran, `lg` yolculuğun büyük anları içindir. İkisi de kap genişledikçe büyür.
 - Boş hâl: Geri butonu ve yan iş verilmezse yeri de kalmaz. Başlık her zaman vardır.
 - Hata hâli: Yoktur: başlık sonuç söylemez. Sayfanın sorununu altındaki `Banner` ya da `Alert` anlatır.
@@ -10197,7 +10206,7 @@ export default function Example() {
 
 The end of a page for adults: links in groups, the language and the rights line.
 
-Tanıtım sayfasının ve ayarların sonu: bağlantı öbekleri, hak satırı ve markanın izi.
+Tanıtım sayfasının ve ayarların sonu: logo, bağlantı öbekleri ve hak satırı.
 
 Group: Navigation. Platforms: React, React Native. Audience: adult.
 
@@ -10254,13 +10263,13 @@ Also takes: testID, className, id, ref, style.
 
 ### Behavior
 
-- Dar kap: Öbekler alt alta iner. İz sağ alt köşeden taşar, hak satırı yanında durur.
+- Dar kap: Öbekler alt alta iner, hak satırı en altta durur.
 - Orta kap: Öbekler iki sütundur, geniş yazıda teke iner. Bir sütun en az 200 px kalır.
-- Geniş kap: 840 px ve üstünde logo ile iz yan sütuna geçer. İçerik 1280 px genişlikte durur, zemin kenara gider.
-- Uzun metin: Bağlantı ve başlık alt satıra iner. Hak satırı izin yanına sığmazsa üstüne çıkar.
-- Boş hâl: Verilmeyen parçanın yeri kalmaz. Yalnızca hak satırı verilirse logo ve iz onunla durur.
+- Geniş kap: 840 px ve üstünde logo yan sütuna geçer. İçerik 1280 px genişlikte durur, zemin kenara gider.
+- Uzun metin: Bağlantı, başlık ve hak satırı alt satıra iner.
+- Boş hâl: Verilmeyen parçanın yeri kalmaz. Yalnızca hak satırı verilirse tek başına durur.
 - Hata hâli: Yoktur: bu alan yalnızca bağlantı taşır. Açılmayan sayfayı gidilen ekran anlatır.
-- Amblemsiz marka: İz çizilmez, ona ayrılan yer de kalmaz. Logo da yoksa öbekler bütün eni alır.
+- Logosuz marka: Logo çizilmez, ona ayrılan yer de kalmaz. Öbekler bütün eni alır.
 
 ### Writing
 
@@ -10279,7 +10288,6 @@ Also takes: testID, className, id, ref, style.
 - Tab: Bağlantıları öbek öbek gezer, sonra ek parçaya geçer.
 - Enter: Bağlantıyı açar.
 - Web'de `footer` öğesidir: ekran okuyucu "content information" der.
-- İz süstür, okunmaz. Zorunlu renk modunda çizilmez.
 - Bağlantının dokunma alanı 48 px, iki bağlantının arası 8 pikseldir.
 
 ### Example
@@ -12819,7 +12827,7 @@ import { Button, EmptyState, Surface } from '@tofygo/react';
 
 export default function Example({ onPickCity }: { onPickCity?: () => void }) {
   return (
-    <Surface tone="record" emblem="bottom-right" rounded>
+    <Surface tone="record" rounded>
       <EmptyState size="lg" icon={PassportIcon} title="No stamps yet. Where first?" action={<Button onPress={onPickCity}>Pick a city</Button>} />
     </Surface>
   );
@@ -12834,7 +12842,7 @@ import { Button, EmptyState, Surface } from '@tofygo/react-native';
 
 export default function Example({ onPickCity }: { onPickCity?: () => void }) {
   return (
-    <Surface tone="record" emblem="bottom-right" rounded>
+    <Surface tone="record" rounded>
       <EmptyState size="lg" icon={PassportIcon} title="No stamps yet. Where first?" action={<Button onPress={onPickCity}>Pick a city</Button>} />
     </Surface>
   );
@@ -13049,7 +13057,7 @@ export default function Example() {
           id,
           label: name,
           content: (
-            <Surface tone={tone} emblem="bottom-right" rounded>
+            <Surface tone={tone} rounded>
               <Stack gap="sm" align="start">
                 <Stamp city={id} size="lg" decorative />
                 <Heading level={2} size="title">
@@ -13093,7 +13101,7 @@ export default function Example() {
           id,
           label: name,
           content: (
-            <Surface tone={tone} emblem="bottom-right" rounded>
+            <Surface tone={tone} rounded>
               <Stack gap="sm" align="start">
                 <Stamp city={id} size="lg" decorative />
                 <Heading level={2} size="title">
@@ -13388,7 +13396,7 @@ Also takes: testID, className, id, ref, style.
 - Tam ekran, native: Buton yalnızca uygulamanın bağdaştırıcısı `fullScreen` verirse görünür.
 - Dar kap: Çerçeve oranını koruyarak küçülür. Butonların dokunma alanı küçülmez.
 - Uzun metin: Altyazı kutusunda alt satıra iner, kesilmez. Başlığın kelimesi bölünmez, sığana kadar küçülür. Uzun sözü altyazı dosyasında kısa parçalara bölün.
-- Boş hâl: Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin ve pati izi durur.
+- Boş hâl: Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin durur.
 
 ### Writing
 
@@ -14552,6 +14560,7 @@ Also takes: testID, className, id, ref, style.
 
 - Sıra: Önce şıkkın rengi, sonra işareti, sonra bu çubuk, en son Tofy. Hiçbiri çocuğu bekletmez.
 - Dokununca: Ekrana dokunmak süren hareketi son hâline getirir. Sonraki soruya yalnızca buton geçirir.
+- Tofy’nin boyu: Ayağı çubukta, başı üstündedir: ekran yükseldikçe büyür, çubuk uzamaz. 600 pikselden geniş kapta yazının yanındaki boş yere geçer.
 - Dar kap: Buton sözün altına iner ve satırı doldurur. Geniş kapta sağda durur.
 - Yatay telefon: Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır.
 - Örtmemek: Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan şıkkı görünür tutar. İşi biten mikrofon için ekran kaymaz, örtülen mikrofon solar.
@@ -14794,10 +14803,10 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Geri gitmez: Daha küçük bir `value` gelirse çubuk olduğu yerde kalır.
-- Pati izleri: On soruya kadar her biten soru bir iz bırakır. Daha uzun görevde izler sıkışır; o zaman çubuk çentiklere bölünür.
+- Yürüyen pati: Çubuk ilerleyince pati de ilerler. İlk soruda dolan kısım en az pati kadardır, uzun görevde de kesilmez.
 - Yeni ders: `lessonId` değişince çubuk baştan başlar.
 - Kenar hizası: Çarpı, altındaki içeriğin sol kenarıyla aynı dikey çizgidedir. Basılı tonu kenara taşar.
-- Dar kap: Çubuk kısalır, izleri onunla küçülür, sayı bütün kalır. Satırda kalan yeri alır ve 48 pikselin altına inmez. İki basamaklı sayı gelince çubuk zıplamaz.
+- Dar kap: Çubuk kısalır, pati ve sayı bütün kalır. Satırda kalan yeri alır ve 48 pikselin altına inmez. İki basamaklı sayı gelince çubuk zıplamaz.
 - Uzun metin: Yoktur: yalnızca sayı yazar. `label` görünmez, ekran okuyucu söyler.
 - Boş hâl: Derse başlarken çubuk boştur ve “0 / 10” yazar.
 - Hata hâli: Yoktur: yanlış cevap çubuğu geri götürmez, rengini değiştirmez.
@@ -15438,7 +15447,6 @@ Also takes: testID, className, id, ref, style.
 
 - Dokunma: Kartın her yeri çevirir. Yeniden dokununca ön yüze döner.
 - Boy: En az 400 px yüksektir. Alçak ekranda ekranın yarısına iner ve çizimi küçülür, alttaki butona yer kalır.
-- Pati izi: Yazının altında kalan boşluktadır, yazıya ve butona değmez. Yazı uzayınca küçülür, yer kalmayınca çizilmez.
 - Dar kap: Kart kabını doldurur ve onunla daralır. Geniş yerde 400 px’te durur.
 - Dil: Arka yüz Türkçeyse `backLang="tr"` verilir; ekran okuyucu onu Türkçe okur.
 - Deste: "Again" ve "I know it" butonları kartın dışındadır; sırayı uygulama yönetir.
@@ -16232,7 +16240,7 @@ export default function Example() {
 
 A card for choosing a game: one-color surface, paw print and the name of the game.
 
-Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı.
+Oyun seçme kartı: tek renkli büyük yüzey, damga biçiminde ikon ve oyunun adı.
 
 Group: Games. Platforms: React, React Native. Audience: child. Sizes: md, lg.
 
@@ -16275,13 +16283,13 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Boylar: `md` ikon üstte, yazı altta durur; ızgara içindir. `lg` satırı kaplar, yazı solda, çizim sağdadır.
-- Pati izi: Yazının durmadığı köşededir: `md` boyda sağ üstte, `lg` boyda çizimin altında. Yer kalmayınca çizilmez.
+- İkonun yeri: Markanın damga biçimindedir, kartın renginin bir ton yanındadır. Kart basılınca bu tona gelir.
 - Dokunulmayan kart: `onPress` ve `href` verilmezse kart sakin zeminde durur, basılmaz ama okunur.
 - Koyu tema: Açık oyunun kartı ışıklı kalır, sırası gelmemiş oyunun kartı geceye karışır. Hangi oyunun oynandığı ilk bakışta görünür.
 - Biten oyun: İşaret alır ve yeniden oynanabilir. Kart darsa ya da yazı büyükse işaretin yalnızca ikonu kalır.
 - Uzun ad: Ad alt satıra iner, kart uzar.
 - Bağlantı: Web’de `href` verilince kart bağlantı olur. Çocuk ekranında uygulama dışına çıkan adres açılmaz.
-- Dar kap: Kabını doldurur, yazısı alt satıra iner. Geniş kartta çizimin yanına sığmayan ad altına geçer. Yer kalmayınca pati izi çizilmez.
+- Dar kap: Kabını doldurur, yazısı alt satıra iner. Geniş kartta çizimin yanına sığmayan ad altına geçer.
 - Boş hâl: Açıklama ve çizim istenirse gelir. Verilmezse yalnızca oyunun adı durur.
 - Hata hâli: Yoktur: açılamayan oyunun nedenini oyunun kendi ekranı söyler.
 
@@ -16555,7 +16563,7 @@ Also takes: testID, className, id, ref, style.
 - Çizim gelirken: Boş yer, damganın çizimi inene kadar durur: damganın yeri bir an bile boş kalmaz.
 - Çizilmemiş yer: Markanın çizmediği yerde damganın biçimi durur, içinde yerin adı yazar. Kimlik ada çevrilir: `new-york`, "New York" olur.
 - Uzun metin: Çizilmemiş yerin uzun adı satırlara bölünür ve küçülür. Çizimli damganın üstünde yazı durmaz; ad altına ayrı yazılır.
-- Boş hâl: `state="empty"` damganın yerini ve soluk bir pati izini gösterir.
+- Boş hâl: `state="empty"` damganın yerini kesik çizgiyle gösterir.
 - Hata hâli: Yoktur: basılan damga geri alınmaz, eksik damga suçlamaz.
 
 ### Writing
@@ -16969,14 +16977,14 @@ export default function Example() {
 
 Shows the seven days of this week with prints, and the total days in words.
 
-Bu haftanın yedi gününü izlerle, bugüne kadarki toplam günü yazıyla gösterir.
+Bu haftanın yedi gününü damgalarla, bugüne kadarki toplam günü yazıyla gösterir.
 
 Group: Journey. Platforms: React, React Native. Audience: child, adult. Sizes: md, lg.
 
 ### When to use
 
 - Pasaportun ya da ana ekranın üstünde.
-- Gün bitince o günün izi gösterilirken.
+- Gün bitince o günün damgası gösterilirken.
 - Ebeveyn haftanın kaç gününde ders yapıldığını görecekse.
 
 ### When not to use
@@ -17002,11 +17010,11 @@ Also takes: testID, className, id, ref, style.
 
 - Do: Toplam gün yazılır. Don't: "3 day streak" yazıyor. Why: Zincir bir gün atlayınca sıfırlanır. Hastalanan çocuk emeğini kaybetmemeli.
 - Do: Gelinmeyen gün soluk kalır. Don't: Altında "You missed Tuesday" yazıyor. Why: Boş gün bir hata değildir. Çocuğa hatırlatılmaz, ebeveyne de şikâyet edilmez.
-- Do: Bugünün izi ilk görev bitince basılır. Don't: Bugün gelinmiş ama izi günün sonunu bekliyor. Why: Kısa bir gün de gündür. Çocuk geldiği anda karşılığını görür.
+- Do: Bugünün damgası ilk görev bitince basılır. Don't: Bugün gelinmiş ama damgası günün sonunu bekliyor. Why: Kısa bir gün de gündür. Çocuk geldiği anda karşılığını görür.
 
 ### Behavior
 
-- Hafta: Pazartesiden pazara yedi gün. Yeni haftada izler baştan başlar, toplam kalır.
+- Hafta: Pazartesiden pazara yedi gün. Yeni haftada damgalar baştan başlar, toplam kalır.
 - Toplam verilmezse: `days` içindeki farklı günler sayılır.
 - Dar kap: Yedi yer birlikte daralır, adlar birbirine değmez. Çok büyük yazıda hafta iki satıra iner: dört gün, üç gün.
 - Boş hâl: Hiç gün yokken “Ready for day one.” yazar.
@@ -17301,7 +17309,8 @@ Related: SpeechBubble, FeedbackBar, Celebration, HintButton
 | --- | --- | --- | --- |
 | motion | `'hello' \| 'peek-in' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'correct' \| 'not-yet' \| 'think' \| 'found' \| 'stamp' \| 'high-five' \| 'jump' \| 'walk' \| 'pass-by' \| 'rest'` |  | On altı hareketten biri. Hangisinin nerede kullanıldığı hareket sayfasında yazar. Yalnızca `pose` verilirse gerekmez. |
 | pose | `'istanbul' \| 'london' \| 'new-york' \| 'tokyo' \| 'welcome' \| 'loading' \| 'offline' \| 'empty' \| 'reading' \| 'writing' \| 'sign'` |  | Elinde pasaport, valiz ya da haritayla, ya da oturup beklerken. `motion` da verilirse önce hareket oynar, sonra karakter bu pozda kalır. |
-| size | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 96, 160, 280 ya da 480 px. `xl` tam ekran içindir: saydam pay yer tutmaz, kısa ekranda küçülür. 96 px'ten küçük karakter yoktur. |
+| size | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'fill'` | `'md'` | 128, 200, 320 ya da 640 px'lik kare. `xl` tam ekran içindir: saydam pay yer tutmaz, kısa ekranda küçülür. `fill` alt alta dizide başlık ve butondan kalan yeri alır: figür oraya sığan en büyük boydadır, ayakları alt kenara basar. |
+| grounded | `boolean` |  | Karakter altındaki kartın ya da çubuğun kenarına basar: karenin saydam payı yer tutmaz. `xl` ve `fill` hep böyledir. |
 | playKey | `string \| number` |  | Aynı hareketi yeniden oynatmak için değiştirilir. |
 | paused | `boolean` |  | Çocuk okurken `true`: duran kare görünür. |
 | delay | `number` |  | Hareketten önce arayüzün bitmesi beklenir, milisaniye. |
@@ -17326,7 +17335,9 @@ Also takes: testID, className, id, ref, style.
 - Okurken: `paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur.
 - Hata hâli: Hareket inemezse en anlamlı karesi kalır ve `onEnd` yine çağrılır; uygulama beklemez. Yavaş ağda önce 4 KB’lık duran kare çizilir.
 - Poz: `pose` verilince Tofy elinde eşyasıyla durur: pasaport, kitap, kalem ya da şehrin simidi. `motion` da varsa önce o oynar.
-- Boylar: 96, 160, 280 ve 480 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür.
+- Boylar: `sm` 128, `md` 200, `lg` 320, `xl` 640 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür.
+- Kalan yer: `fill` çizim ile yazının üst üste durduğu ekranda verilir. Tofy yazıdan ve butondan kalan yeri doldurur, onları aşağı itmez. Kabı esnek bir dikey dizidir.
+- Kenara basınca: `grounded` verilince Tofy altındaki kartın ya da çubuğun üst kenarında durur, arada boşluk kalmaz. `xl` ve `fill` hep böyledir.
 - Dar kap: Kabını aşmaz, oranını koruyarak küçülür.
 - Uzun metin: Yoktur: Tofy’nin sözü ayrı bir `SpeechBubble` içindedir.
 - Boş hâl: `motion` verilmezse Tofy durduğu yerde nefes alır.
@@ -17360,7 +17371,7 @@ import { Button, Heading, Stack, Surface, CharacterStage } from '@tofygo/react';
 export default function Example() {
   const [greeted, setGreeted] = useState(false);
   return (
-    <Surface tone="welcome" emblem="top-right" rounded>
+    <Surface tone="welcome" rounded>
       <Stack align="center" gap="sm">
         <CharacterStage motion="hello" onEnd={() => setGreeted(true)} />
         <Heading level={2}>Hi! I’m Tofy.</Heading>
@@ -17380,7 +17391,7 @@ import { Button, Heading, Stack, Surface, CharacterStage } from '@tofygo/react-n
 export default function Example() {
   const [greeted, setGreeted] = useState(false);
   return (
-    <Surface tone="welcome" emblem="top-right" rounded>
+    <Surface tone="welcome" rounded>
       <Stack align="center" gap="sm">
         <CharacterStage motion="hello" onEnd={() => setGreeted(true)} />
         <Heading level={2}>Hi! I’m Tofy.</Heading>
@@ -17539,10 +17550,10 @@ Also takes: testID, className, id, ref, style.
 - Dokunma: Ekranın her yeri son kareye götürür. Buton ilk andan çalışır, hareketin bitmesi beklenmez.
 - Sıra: `taskNumber` tek ise Tofy damga basar, çift ise pati çakar. `useCelebration` bunu ve kutlanmış şehirleri tutar.
 - Şehir: Damga basılır, Tofy zıplar ve şehrin eşyasıyla durur: simit, şemsiye, basketbol topu, öğle yemeği. Eşyası çizilmemiş şehirde sevinir.
-- Şehrin sahnesi: Damga en çok 320 px olur, Tofy onun önünde durur. Kısa ekranda ikisi birlikte küçülür, başlık ve buton yerinde kalır.
+- Şehrin sahnesi: Damga telefonda en çok 320, geniş kapta 400 px olur. Tofy bir adım önünde durur ve boyu damganınkine yakındır. Kısa ekranda ikisi birlikte küçülür, başlık ve buton yerinde kalır.
 - Yerler: Yıldız, başlık ve mürekkebin yeri baştan ayrılır. Gelirken hiçbir şey kaymaz.
 - Dar kap: Ekranı doldurur, buton altta başparmağın yanındadır.
-- Geniş kap: 600 px üstünde buton yazının altına gelir, dev iz küçülüp köşesine çekilir.
+- Geniş kap: 600 px üstünde buton yazının altına gelir.
 - Boş hâl: `stars` ya da `ink` verilmezse yeri de ayrılmaz.
 - Yatay telefon: Ekran 480 pikselden kısaysa çizim başlığın yanına geçer. Buton ilk ekranda kalır.
 - Uzun metin: Başlık alt satıra iner. Ekran içeriğiyle uzar, buton altında kalır.
@@ -18345,7 +18356,7 @@ Also takes: testID, className, id, ref, style.
 - İlk ses: Sesi açan çocuk anahtarın açılma sesini duyar. Dosyası o anda iner; bir saniyede gelmezse hiç çalmaz.
 - Sesi olmayan uygulama: Oynatıcıda efekt sesi yoksa soru çizilmez, `onDone(false)` hemen çalışır ve geliştirici uyarılır.
 - Örnek: Efekt kapalıyken de bir kez çalar ve ayarı değiştirmez. Yeniden basınca baştan başlar.
-- Dar ekran: Çizim üstte, cevaplar altta, başparmağın yanında durur. 375 × 667 pikselde hepsi ilk ekrandadır.
+- Dar ekran: Çizim üstte kalan yeri doldurur, cevaplar altta, başparmağın yanında durur. 375 × 667 pikselde hepsi ilk ekrandadır.
 - Geniş ekran: 840 pikselden sonra karakter sorunun yanına geçer ve büyür. Kart hâli bunu 600 pikselde yapar.
 - Yatay telefon: Ekran 480 pikselden kısaysa soru küçülür, karakter yanına geçer, iki cevap yan yana gelir. Hepsi ilk ekrandadır.
 - Karaktersiz marka: Karakterin yerinde ses dalgası durur; örnek çalarken kıpırdar.
@@ -19148,6 +19159,121 @@ export default function Toes() {
               animate([land, t.motion.place, { delay }], [fade, t.motion.fade, { delay }]),
             ]}
           />
+        );
+      })}
+    </View>
+  );
+}
+```
+
+## uzun-yol: Uzun yol
+
+64 px'ten uzağa giden harf ya da kart kalkar, ötekilerin üstünden kayar, varınca oturur. Sesi o an duyulur.
+
+web.css:
+
+```css
+.way {
+  display: flex;
+  gap: var(--tg-space-xs);
+  padding-inline-end: var(--step);
+  --step: calc(var(--tg-size-touch) + var(--tg-space-xs));
+}
+
+.way__tile {
+  display: grid;
+  place-items: center;
+  inline-size: var(--tg-size-touch);
+  block-size: var(--tg-size-control-lg);
+  border: var(--tg-line-width-control) solid var(--tg-border-control);
+  border-radius: var(--tg-radius-control-md);
+  background-color: var(--tg-surface-raised);
+  color: var(--tg-text-default);
+  font: var(--tg-type-label);
+}
+
+/* 64 px'ten uzağa giden parça ötekilerin üstünden geçer: kalkar, kayar, varınca oturur. */
+.way__tile[data-far] {
+  position: relative;
+  z-index: var(--tg-layer-raised);
+  animation:
+    way-slide var(--tg-motion-slide) backwards,
+    way-lift var(--tg-motion-slide),
+    way-land var(--tg-motion-land) var(--tg-delay-land);
+}
+
+@keyframes way-slide {
+  from {
+    transform: translateX(calc(var(--step) * 4));
+  }
+}
+
+/* Büyüme, sayfanın basılınca küçülme payının tersidir. */
+@keyframes way-lift {
+  50%,
+  100% {
+    scale: calc(1 / var(--tg-scale-page));
+  }
+}
+
+@keyframes way-land {
+  from {
+    scale: calc(1 / var(--tg-scale-page));
+  }
+}
+```
+
+web.tsx:
+
+```tsx
+import './web.css';
+
+export default function LongWay() {
+  return (
+    <div className="way" lang="en">
+      {['b', 'o', 'a', 't'].map((letter, index) => (
+        <span key={letter} className="way__tile" data-far={index === 0 || undefined}>
+          {letter}
+        </span>
+      ))}
+    </div>
+  );
+}
+```
+
+native.tsx:
+
+```tsx
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { Text, animate, travel, useTokens, type Keyframes } from '@tofygo/react-native';
+
+export default function LongWay() {
+  const t = useTokens();
+  const { slide, land } = t.motion;
+  const step = t.size.touch + t.space.xs;
+  const all = slide.duration + land.duration;
+  const at = (time: number) => `${(100 * time) / (all || 1)}%`;
+
+  // 64 px'ten uzağa giden parça ötekilerin üstünden geçer: kalkar, kayar, varınca oturur.
+  const way = travel({ away: [{ translateX: 4 * step }], home: [{ translateX: 0 }] });
+  const down = { transform: [{ scale: 1 }] };
+  const up = { transform: [{ scale: 1 / t.scale.page }] };
+  const lift = { '0%': down, [at(slide.duration / 2)]: up, [at(slide.duration)]: up, '100%': down } as Keyframes;
+  const tile = { width: t.size.touch, height: t.size.control.lg, alignItems: 'center', justifyContent: 'center' } as const;
+  const face = { borderWidth: t.lineWidth.control, borderColor: t.border.control, borderRadius: t.radius.control.md, backgroundColor: t.surface.raised };
+
+  return (
+    <View style={{ flexDirection: 'row', gap: t.space.xs, paddingEnd: step }}>
+      {['b', 'o', 'a', 't'].map((letter, index) => {
+        const isFar = index === 0;
+        return (
+          // Yol ile ölçek ayrı görünümde oynar: ikisi de `transform`dur.
+          <Animated.View key={letter} style={isFar && [{ zIndex: t.layer.raised }, animate([way, slide])]}>
+            <Animated.View style={[tile, face, isFar && animate([lift, { ...slide, duration: all }])]}>
+              <Text>{letter}</Text>
+            </Animated.View>
+          </Animated.View>
         );
       })}
     </View>
@@ -20597,11 +20723,9 @@ function Page({ title, text, step, action, onBack, children }: PageProps) {
   const button = action && <Button size="xl" fullWidth={!split} {...action} />;
   // Uygulamada telefonun altında durur. Geniş ekranda ve sitede içeriğin hemen ardından gelir: orada sayfa kayar.
   const isLast = !split && !site;
-  // Adımlarda iz geniş ekranın boş yarısındadır. Telefonda orası formun, sitede iz Footer'ındır. Alçak ekranda yazının altına girerdi.
-  const hasEmblem = !low && (!!action || (wide && !site));
   return (
     // Tek işi olan sahne tam renktir, form sakin zeminde beyaz kartta durur.
-    <SafeAreaScreen tone={action ? 'calm' : 'page'} emblem={!hasEmblem ? undefined : split ? 'bottom-left' : 'bottom-right'} width={split ? 'wide' : 'default'} scroll={Body === Fragment}>
+    <SafeAreaScreen tone={action ? 'calm' : 'page'} width={split ? 'wide' : 'default'} scroll={Body === Fragment}>
       {!split && header}
       <Body>
         <Stack direction={split ? 'horizontal' : 'vertical'} align="stretch" gap={gap} grow>
@@ -21118,11 +21242,12 @@ export function FamilyReport({ name, weeks, body: Body = Fragment }: FamilyRepor
 
 Ders bitince çocuk günün kelimeleriyle oynar, sonra bir öykü dinler ya da kısa bir film izler.
 
-Uses: Heading, Text, Icon, Stack, Card, Image, Grid, AspectRatio, SafeAreaScreen, Surface, Button, PageHeader, ActionBar, ProgressBar, Carousel, AudioPlayer, VideoPlayer, LearningImage, ProcessFrames, FeedbackBar, FlashCard, MemoryTile, MatchPair, SpellRow, HiddenObject, GameCard, ScreenTransition, LoadingState, OfflineState, AppOpening, SoundWelcome.
+Uses: Heading, Text, Icon, Stack, Card, Image, Grid, AspectRatio, SafeAreaScreen, Surface, Button, PageHeader, ActionBar, ProgressBar, Carousel, AudioPlayer, VideoPlayer, LearningImage, ProcessFrames, FeedbackBar, FlashCard, MemoryTile, MatchPair, SpellRow, HiddenObject, GameCard, CharacterStage, ScreenTransition, LoadingState, OfflineState, AppOpening, SoundWelcome.
 
 - Önce oyunlar: Çocuk buraya oynamaya gelir: altı oyun birden görünür. Öykü ve film isteyene kalır, altta kayan rafta durur.
 - Aynı kelimeler, başka işler: Dersin altı kelimesi dört oyunda yeniden gelir. Çocuk onları görür, duyar, eşler ve yazar.
 - Oyun bir ekrana sığar: Eşlenecek kartlar aynı anda görünür, çocuk hatırlarken sayfa kaydırmaz. Yatay telefonda oyunun adı yana geçer.
+- Tofy kartların üstünde: İlk ekranda selam verir, dokununca yeniden selamlar. Ayağı kartın kenarına basar. Oyun sürerken görünmez, çocuk işine bakar.
 - Bitiş sakindir: Oyun kısa bir ödüldür, tam ekran kutlama açmaz. Tofy tek cümle söyler, bitmiş oyun arkasında görünür.
 - Yanlış durdurmaz: Uymayan parça sarı olur, çocuk hemen yeniden dener. Can, süre ve puan yoktur, ilerleme yalnızca artar.
 - Dönüş yolu hep açık: Geri butonu oyun yüklenirken ve bağlantı yokken de durur. Yarım kalan oyun için soru sorulmaz.
@@ -21131,7 +21256,7 @@ Uses: Heading, Text, Icon, Stack, Card, Image, Grid, AspectRatio, SafeAreaScreen
 ```tsx
 import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { FlashcardsIcon, GamepadIcon, HiddenObjectsIcon, ListenIcon, MatchTheWordsIcon, MemoryGameIcon, PlayIcon, SortIcon, SpellSprintIcon } from '@tofygo/icons';
-import { ActionBar, AppOpening, AspectRatio, AudioPlayer, Button, Card, Carousel, dealLetters, dealMemoryCards, FeedbackBar, FlashCard, GameCard, Grid, Heading, HiddenObject, Icon, Image, LearningImage, LoadingState, MatchPair, MemoryTile, OfflineState, PageHeader, ProcessFrames, ProgressBar, SafeAreaScreen, ScreenTransition, shuffle, SoundWelcome, SpellRow, Stack, Surface, Text, useAtLeast, useMemoryGame, VideoPlayer, type AudioSource, type FeedbackBarProps, type HiddenObjectProps, type ImageSource, type ProcessFramesProps, type ProgressBarProps, type SafeAreaScreenProps, type VideoPlayerProps, type WordName } from '@tofygo/react';
+import { ActionBar, AppOpening, AspectRatio, AudioPlayer, Button, Card, Carousel, CharacterStage, dealLetters, dealMemoryCards, FeedbackBar, FlashCard, GameCard, Grid, Heading, HiddenObject, Icon, Image, LearningImage, LoadingState, MatchPair, MemoryTile, OfflineState, PageHeader, ProcessFrames, ProgressBar, SafeAreaScreen, ScreenTransition, shuffle, SoundWelcome, SpellRow, Stack, Surface, Text, useAtLeast, useMemoryGame, VideoPlayer, type AudioSource, type FeedbackBarProps, type HiddenObjectProps, type ImageSource, type ProcessFramesProps, type ProgressBarProps, type VideoPlayerProps, type WordName } from '@tofygo/react';
 
 /** Dersin kelimesi. Kelime oyunlarının hepsi aynı listeden kurulur. */
 export interface GameWord {
@@ -21205,7 +21330,7 @@ export function Games({ words, hunt, steps, clips, game, onOpen }: GamesProps) {
         <ClipPage clip={clip} onBack={onBack} />
       ) : (
         <SafeAreaScreen width={wide ? 'wide' : 'default'} scroll>
-          <PageHeader title="Games" description="Play with today’s words." />
+          <PageHeader title="Games" description="Play with today’s words." character={<CharacterStage motion={played.length > 0 ? 'breathe' : 'hello'} size={!tall ? 'sm' : roomy ? 'lg' : 'md'} grounded interactive />} />
           <Grid itemWidth="xs" maxColumns={wide ? 6 : 3} gap="sm">
             {games.map(({ id, title, description, icon }, index) => (
               <GameCard key={id} title={title} description={description} icon={icon} color={((index % 4) + 1) as 1 | 2 | 3 | 4} done={played.includes(id)} onPress={() => setPage(id)} />
@@ -21241,7 +21366,7 @@ function ClipCard({ clip, onPress }: { clip: Clip; onPress: () => void }) {
       <Stack gap="xs">
         {clip.cover === undefined ? (
           <AspectRatio ratio="16:9">
-            <Surface tone="play" emblem="bottom-right" rounded>
+            <Surface tone="play" rounded>
               <Text size="question">{clip.question}</Text>
             </Surface>
           </AspectRatio>
@@ -21294,13 +21419,11 @@ interface GamePageProps {
   footer?: ReactNode;
   /** İş bitince gelen sonuç çubuğu. Başka bir iş yazılmadıysa butonu oyunlara döndürür. */
   bar: Partial<FeedbackBarProps> & Pick<FeedbackBarProps, 'kind'>;
-  /** Kartların kendi izi varsa `none`: ekranda ikinci bir dev iz durmaz. */
-  emblem?: SafeAreaScreenProps['emblem'];
   children: ReactNode;
 }
 
 /** Bir oyunun sayfası. Adı ve geri butonu baştan durur: oyun yoldayken de, bağlantı yokken de geri dönülür. */
-function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, emblem, children }: GamePageProps) {
+function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, children }: GamePageProps) {
   const [centered, beside] = [layout === 'center', layout === 'beside'];
   const [opened, setOpened] = useState<Opened>();
   const [isTrying, setTrying] = useState(true);
@@ -21319,7 +21442,6 @@ function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, 
 
   return (
     <SafeAreaScreen
-      emblem={emblem ?? (beside ? 'bottom-left' : 'bottom-right')}
       width={beside ? 'wide' : 'default'}
       scroll
       footer={ready && (bar.kind === null && footer ? footer : <FeedbackBar actionLabel="Back to games" onAction={onBack} keepSpace={centered} {...bar} />)}
@@ -21366,7 +21488,6 @@ function Cards({ words, shell, onDone }: BoardProps) {
   return (
     <GamePage
       {...shell}
-      emblem="none"
       progress={{ label: 'Words you know', value: at - (queue.length - words.length), max: words.length }}
       footer={
         <ActionBar
@@ -21398,7 +21519,6 @@ function Memory({ words, shell, onDone }: BoardProps) {
   return (
     <GamePage
       {...shell}
-      emblem="none"
       progress={{ label: 'Pairs found', value: game.matched.length, max: cards.length / 2 }}
       bar={{ kind: game.done ? 'correct' : null, title: 'You found all the pairs.' }}
     >
@@ -22398,6 +22518,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
 - delay.copied: 1500 ms. not in CSS, native t.delay.copied. Kopyalama butonunun "Copied" sözü bu kadar durur, sonra buton eski yazısına döner
 - delay.found: 1500 ms. not in CSS, native t.delay.found. Bulunan nesnenin cümlesi bu kadar durur, sonra sıradaki sorulur
 - delay.ink: 600 ms. not in CSS, native t.delay.ink. Arka arkaya gelen damlalar tek sayımda toplanır
+- delay.land: 280 ms. CSS var(--tg-delay-land), native t.delay.land. 64 px'ten uzağa giden harf ya da kart bu kadar yolda kalır (`motion.slide`), sonra yerine oturur. Harfin sesi o an duyulur
 - delay.letter: 40 ms. CSS var(--tg-delay-letter), native t.delay.letter. Biten kelimede iki harf arası
 - delay.loading-segment: 480 ms. CSS var(--tg-delay-loading-segment), native t.delay.loadingSegment. Beklemede parça başına
 - delay.long: 8000 ms. not in CSS, native t.delay.long. Uzun beklemede ne yapılabileceği söylenir
@@ -22495,11 +22616,12 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
 - motion.flip: 360 ms flow. CSS var(--tg-motion-flip), native t.motion.flip. Kelime kartı döner
 - motion.flip-small: 280 ms flow. CSS var(--tg-motion-flip-small), native t.motion.flipSmall. Hafıza taşı döner
 - motion.icon: 420 ms flow. CSS var(--tg-motion-icon), native t.motion.icon. İkonun tek turu. Üst sınır
+- motion.land: 120 ms settle. CSS var(--tg-motion-land), native t.motion.land. Uzaktan kayan harf ya da kart yerine oturur. Beklemesini `delay.land` verir
 - motion.launch-letter: 120 ms press. CSS var(--tg-motion-launch-letter), native t.motion.launchLetter. Uygulama açılışında harf yerine iner. Beklemesini `beat.launch-word` ve `beat.launch-end` verir
 - motion.launch-print: 280 ms flow, 200 ms sonra. CSS var(--tg-motion-launch-print), native t.motion.launchPrint. Basan amblem, zemindeki dev izine dönüşür
 - motion.lift: 160 ms lift. CSS var(--tg-motion-lift), native t.motion.lift. Çizim, damla ya da nesne yerinden kalkar
 - motion.loading: 2400 ms flow. CSS var(--tg-motion-loading), native t.motion.loading. Dört parça dolar, birlikte silinir, baştan başlar
-- motion.notch: 150 ms lift, 360 ms sonra. CSS var(--tg-motion-notch), native t.motion.notch. Çubuk ilerledikten sonra çentik belirir
+- motion.notch: 150 ms lift, 360 ms sonra. CSS var(--tg-motion-notch), native t.motion.notch. Çubuk ilerledikten sonra ucundaki amblem basar
 - motion.open: 280 ms flow. CSS var(--tg-motion-open), native t.motion.open. Panel, liste, çubuk açılır
 - motion.place: 240 ms settle. CSS var(--tg-motion-place), native t.motion.place. Kart ya da harf yerine oturur
 - motion.press-in: 60 ms press. CSS var(--tg-motion-press-in), native t.motion.pressIn. Buton iner, bir ton koyulaşır

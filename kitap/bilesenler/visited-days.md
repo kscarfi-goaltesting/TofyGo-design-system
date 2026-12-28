@@ -1,5 +1,5 @@
 ---
-description: "Bu haftanın yedi gününü izlerle, bugüne kadarki toplam günü yazıyla gösterir."
+description: "Bu haftanın yedi gününü damgalarla, bugüne kadarki toplam günü yazıyla gösterir."
 icon: passport
 tone: finale
 keywords:
@@ -21,7 +21,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ## Ne zaman kullanılır
 
 - Pasaportun ya da ana ekranın üstünde.
-- Gün bitince o günün izi gösterilirken.
+- Gün bitince o günün damgası gösterilirken.
 - Ebeveyn haftanın kaç gününde ders yapıldığını görecekse.
 
 ## Canlı örnek
@@ -103,20 +103,20 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yap.png" alt="Yap: Bugünün izi ilk görev bitince basılır."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yap.png" alt="Yap: Bugünün damgası ilk görev bitince basılır."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Bugünün izi ilk görev bitince basılır.
+**Yap.** Bugünün damgası ilk görev bitince basılır.
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yapma.png" alt="Yapma: Bugün gelinmiş ama izi günün sonunu bekliyor."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/first-task-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/first-task-yapma.png" alt="Yapma: Bugün gelinmiş ama damgası günün sonunu bekliyor."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** Bugün gelinmiş ama izi günün sonunu bekliyor.
+**Yapma.** Bugün gelinmiş ama damgası günün sonunu bekliyor.
 {% endhint %}
 
 {% endcolumn %}
@@ -129,31 +129,31 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/parcalar.png" alt="VisitedDays bileşeninin numaralı parçaları: 1 Toplam, 2 İz, 3 Bugün"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/visited-days/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/visited-days/parcalar.png" alt="VisitedDays bileşeninin numaralı parçaları: 1 Toplam, 2 Gün, 3 Bugün"></picture></figure>
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
 1. **Toplam.** Yolda geçen gün sayısı. Arada boşluk olması sayıyı değiştirmez.
-2. **İz.** Gelinen gün dolu, öbür günler soluktur. Pazartesiyle başlar.
-3. **Bugün.** Adı kalındır. İzi basılana kadar kesik çizgiyle bekler.
+2. **Gün.** Gelinen gün dolu bir damgadır ve tik taşır, öbür günler soluktur. Pazartesiyle başlar.
+3. **Bugün.** Adı kalındır. Damgası basılana kadar kesik çizgiyle bekler.
 
 {% endcolumn %}
 {% endcolumns %}
 
 ## Boylar
 
-| Boy | İz | Varsayılan |
+| Boy | Yer | Varsayılan |
 | --- | --- | --- |
-| **md** | 28 px | Her ekranda |
-| **lg** | 40 px |  |
+| **md** | 40 px | Her ekranda |
+| **lg** | 56 px |  |
 
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
-| **Hafta** | Pazartesiden pazara yedi gün. Yeni haftada izler baştan başlar, toplam kalır. |
+| **Hafta** | Pazartesiden pazara yedi gün. Yeni haftada damgalar baştan başlar, toplam kalır. |
 | **Toplam verilmezse** | `days` içindeki farklı günler sayılır. |
 | **Dar kap** | Yedi yer birlikte daralır, adlar birbirine değmez. Çok büyük yazıda hafta iki satıra iner: dört gün, üç gün. |
 | **Boş hâl** | Hiç gün yokken “Ready for day one.” yazar. |
@@ -164,7 +164,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Günün ilk görevi bitince** | Bugünün izi küçükten gelir ve yerine oturur. Öbür izler kıpırdamaz. | `motion.place` `motion.fade` |
+| **Günün ilk görevi bitince** | Bugünün damgası büyükten iner ve kesik çizginin üstüne basılır. Öbür günler kıpırdamaz. | `motion.place` `motion.fade` |
 
 {% tabs %}
 
@@ -314,25 +314,22 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>VisitedDays okur: 11 bileşen token'ı</summary>
+<summary>VisitedDays okur: 8 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `visited-days.emblem.md` | 28 px | `ref.size.28` |
-| `visited-days.emblem.lg` | 40 px | `ref.size.40` |
 | `visited-days.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `visited-days.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `visited-days.gap` | 4 px | `inner.xs` |
+| `visited-days.on-full` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `visited-days.spot.md` | 40 px | `ref.size.40` |
 | `visited-days.spot.lg` | 56 px | `ref.size.56` |
-| `visited-days.sway.md` | 4 px | `ref.size.4` |
-| `visited-days.sway.lg` | 8 px | `ref.size.8` |
 | `visited-days.text-gap` | 8 px | `space.xs` |
 | `visited-days.today` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.place` `radius.full` `space.sm` `text.default` `text.soft` `type.body-strong` `type.helper` `type.helper-strong`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.place` `space.sm` `text.default` `text.soft` `tilt.stamp` `type.body-strong` `type.helper` `type.helper-strong`
 
 ## Yakın bileşenler
 

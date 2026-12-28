@@ -63,9 +63,9 @@ Her sayfa aynı sırayla gider. Önce ne işe yaradığı ve kuralları gelir, s
 | [FileUpload](file-upload.md) | Yetişkinin dosya verdiği alan: seçer ya da bırakır, her dosya bir satır olur. | Yetişkin |
 | [FilterBar](filter-bar.md) | Uzun listenin üstünde durur, seçileni hemen uygular ve kalan sayıyı yazar. | Yetişkin |
 | [FlashCard](flash-card.md) | Dokununca dönen büyük kelime kartı: önünde çizim ve kelime, arkasında anlamı ya da örnek cümlesi. | Çocuk |
-| [Footer](footer.md) | Tanıtım sayfasının ve ayarların sonu: bağlantı öbekleri, hak satırı ve markanın izi. | Yetişkin |
+| [Footer](footer.md) | Tanıtım sayfasının ve ayarların sonu: logo, bağlantı öbekleri ve hak satırı. | Yetişkin |
 | [Form](form.md) | Birlikte gönderilen alanları denetler, hatayı alanına götürür, kaydın sonucunu söyler. | Yetişkin |
-| [GameCard](game-card.md) | Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı. | Çocuk |
+| [GameCard](game-card.md) | Oyun seçme kartı: tek renkli büyük yüzey, damga biçiminde ikon ve oyunun adı. | Çocuk |
 | [Grid](grid.md) | Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen. | Çocuk ve Yetişkin |
 | [Heading](heading.md) | Ekranın, bölümün ya da kartın adı. | Çocuk ve Yetişkin |
 | [HiddenObject](hidden-object.md) | Gizli nesne oyunu: çocuk adını okuduğu nesneyi şehrin sahnesinde bulur. | Çocuk |
@@ -94,7 +94,7 @@ Her sayfa aynı sırayla gider. Önce ne işe yaradığı ve kuralları gelir, s
 | [NumberInput](number-input.md) | Bir sayıyı yazarak ya da iki butonla değiştirten alan. | Yetişkin |
 | [NumberPad](number-pad.md) | Sayıyı büyük tuşlarla yazdırır, telefonun klavyesini açmaz. | Çocuk ve Yetişkin |
 | [OfflineState](offline-state.md) | Bağlantı olmadığını kimseyi suçlamadan söyler ve yeniden denetir. | Çocuk ve Yetişkin |
-| [PageHeader](page-header.md) | Ekranın adı, geri butonu ve en fazla bir yan iş. | Çocuk ve Yetişkin |
+| [PageHeader](page-header.md) | Ekranın adı, geri butonu ve en fazla bir yan iş. Çocuğun ana sayfasında yanında Tofy durur. | Çocuk ve Yetişkin |
 | [Pagination](pagination.md) | Uzun bir listeyi sayfalara böler ve sayfalar arasında gezdirir. | Yetişkin |
 | [ParentGate](parent-gate.md) | Yetişkine ait bir yere girmeden önce kısa bir çarpma sorusu soran pencere. | Çocuk ve Yetişkin |
 | [PassportPage](passport-page.md) | Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri. | Çocuk |
@@ -132,7 +132,7 @@ Her sayfa aynı sırayla gider. Önce ne işe yaradığı ve kuralları gelir, s
 | [Stack](stack.md) | Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer. | Çocuk ve Yetişkin |
 | [Stamp](stamp.md) | Biten bir şehrin damgası ve henüz basılmamış damganın yeri. | Çocuk ve Yetişkin |
 | [Stepper](stepper.md) | Kısa bir kurulumun adımlarını, bulunulan yeri ve kalanını gösteren sıra. | Çocuk ve Yetişkin |
-| [Surface](surface.md) | Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi. | Çocuk ve Yetişkin |
+| [Surface](surface.md) | Markanın tek renkli büyük yüzeyi. Kapakta köşesinden dev pati izi taşar. | Çocuk ve Yetişkin |
 | [SwipeActions](swipe-actions.md) | iOS ve Android’de satırı kaydırınca çıkan ve satırdaki menüde de duran en fazla iki iş. | Yetişkin |
 | [Switch](switch.md) | Bir özelliği açar ya da kapatır ve hemen uygular. | Çocuk ve Yetişkin |
 | [Table](table.md) | Aynı türden kayıtları sütunlarla yan yana gösterir; dar kapta her satır bir kart olur. | Yetişkin |
@@ -151,7 +151,7 @@ Her sayfa aynı sırayla gider. Önce ne işe yaradığı ve kuralları gelir, s
 | [Toolbar](toolbar.md) | Aynı içerik üstünde çalışan ikonlu işler, yalnızca yetişkin ekranında. | Yetişkin |
 | [Tooltip](tooltip.md) | Bir butona bağlı, bir cümlelik açıklama. | Çocuk ve Yetişkin |
 | [VideoPlayer](video-player.md) | Kısa bir anlatım videosunu altyazısıyla oynatır. | Çocuk ve Yetişkin |
-| [VisitedDays](visited-days.md) | Bu haftanın yedi gününü izlerle, bugüne kadarki toplam günü yazıyla gösterir. | Çocuk ve Yetişkin |
+| [VisitedDays](visited-days.md) | Bu haftanın yedi gününü damgalarla, bugüne kadarki toplam günü yazıyla gösterir. | Çocuk ve Yetişkin |
 | [VisuallyHidden](visually-hidden.md) | Ekranda görünmeyen, yalnızca ekran okuyucunun okuduğu yazı. | Çocuk ve Yetişkin |
 | [Waveform](waveform.md) | Sesin sürdüğünü gösteren çubuklar. | Çocuk ve Yetişkin |
 | [WordCard](word-card.md) | Bir kelimenin her oyunda aynı duran kartı: çizim üstte ve büyük, kelime altında. | Çocuk |
