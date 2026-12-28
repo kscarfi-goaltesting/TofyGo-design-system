@@ -1,6 +1,6 @@
 ---
 description: "Kart ortasından döner. Yarıda dokunulursa oradan geri döner."
-icon: wand-magic-sparkles
+icon: clone
 tone: welcome
 keywords:
   - "hareket"

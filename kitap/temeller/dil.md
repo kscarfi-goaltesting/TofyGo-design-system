@@ -1,6 +1,6 @@
 ---
 description: "Kısa, sıcak, dürüst. Sekiz yaşındaki çocuk da anlar."
-icon: comment
+icon: language
 tone: brand
 keywords:
   - "çeviri"

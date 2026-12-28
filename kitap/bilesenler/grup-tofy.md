@@ -1,6 +1,6 @@
 ---
 description: "Yol arkadaşının sahnesi ve sözleri."
-icon: emblem
+icon: face-smile
 tone: page
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---

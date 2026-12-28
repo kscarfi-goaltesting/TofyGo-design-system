@@ -1,6 +1,6 @@
 ---
 description: "Genişlik değil konum değişir; ekran yeniden dizilmez, takılmaz."
-icon: wand-magic-sparkles
+icon: bars-progress
 tone: welcome
 keywords:
   - "hareket"

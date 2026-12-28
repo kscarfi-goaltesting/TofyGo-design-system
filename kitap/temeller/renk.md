@@ -6,6 +6,12 @@ keywords:
   - "color"
   - "palet"
   - "kontrast"
+  - "ana renk"
+  - "mor"
+  - "sarı"
+  - "yeşil"
+  - "mercan"
+  - "kırmızı"
 ---
 
 # Renk

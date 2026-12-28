@@ -1,6 +1,6 @@
 ---
 description: "Yukarıda bekler, hızlı basar, mürekkep halkası açılır."
-icon: wand-magic-sparkles
+icon: stamp
 tone: welcome
 keywords:
   - "hareket"

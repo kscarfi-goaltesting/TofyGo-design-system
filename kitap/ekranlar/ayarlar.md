@@ -1,6 +1,6 @@
 ---
 description: "Ebeveynin ayarları: ses, hatırlatma, görünüm ve silme. Çocuk buraya ParentGate'ten geçmeden gelmez."
-icon: settings
+icon: gear
 tone: calm
 keywords:
   - "Ayarlar"

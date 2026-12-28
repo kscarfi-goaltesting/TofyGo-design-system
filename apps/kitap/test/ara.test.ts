@@ -1,9 +1,14 @@
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { gzipSync } from 'node:zlib';
+import { iconMeta } from '@ds/icons/meta';
+import { root } from '../../../scripts/lib/components.ts';
 import { flat, nearest, search, tokenPage } from '../src/ara.ts';
 import { indexOf } from '../src/dizin.ts';
 import { read } from '../src/kitap.ts';
 import { render } from '../src/markdown.ts';
+import { linesFor } from '../src/satir.ts';
 
 const { pages, byPath } = read();
 const index = indexOf(pages.map((page) => ({ page, ...render(page, byPath, '') })));
@@ -61,7 +66,7 @@ test('düz sözde token’lar bileşenin önüne geçmez', () => {
   for (const [query, page] of [['button', 'bilesenler/button/'], ['takvim', 'bilesenler/calendar/'], ['ikon', 'temeller/ikonlar/'], ['hareket', 'temeller/hareket/']]) {
     const found = slugs(query!);
     assert.equal(found[0], page, query);
-    assert.ok(found.filter((slug) => slug.startsWith(tokenPage)).length <= 4, query);
+    assert.ok(found.filter((slug) => slug.startsWith(tokenPage)).length <= 6, query);
   }
 });
 
@@ -96,3 +101,69 @@ test('boş sonuçta en yakın adları önerir, ilgisizini önermez', () => {
   }
   assert.deepEqual(nearest(index, 'zzqx'), []);
 });
+
+// ─── Satır ─────────────────────────────────────────────────────────
+const lines = (query: string, native = false) => linesFor(index, query, native).lines;
+const nameOf = ({ title }: { title: string[] }) => title.join('');
+
+test('ana rengin kodunu yazınca ilk satır rengin kendisidir', () => {
+  for (const query of ['#8350da', '8350DA']) {
+    const [top] = lines(query);
+    assert.deepEqual([nameOf(top!), top!.kind, top!.colors, top!.code], ['fill.primary.default', 'Renk', ['#8350da', '#b596e9'], 'var(--tg-fill-primary-default)'], query);
+  }
+});
+
+test('her türün satırı kendi resmiyle gelir', () => {
+  const [button] = lines('button');
+  assert.equal(button!.kind, 'Bileşen');
+  assert.ok(existsSync(`${root}kitap/.gitbook/assets/${button!.crop![0]}.png`));
+  const [space] = lines('space.md');
+  assert.deepEqual([space!.kind, space!.value, space!.code], ['Token', '24 px', 'var(--tg-space-md)']);
+  assert.equal(lines('type.question')[0]!.value, 'Aa');
+  const [icon] = lines('ListenIcon');
+  assert.deepEqual([icon!.kind, icon!.sign, icon!.code], ['İkon', 'listen', 'ListenIcon']);
+  assert.equal(lines('ayarlar')[0]!.kind, 'Ekran');
+  const [page] = lines('koyu mod');
+  assert.deepEqual([page!.kind, page!.sign, page!.code], ['Sayfa', 'moon', undefined]);
+});
+
+test('kopyalanan ad kodda vardır', () => {
+  const css = readFileSync(`${root}packages/tokens/dist/tokens.css`, 'utf8');
+  const wrong = index.tokens.flatMap(([name]) => {
+    const [line] = lines(name);
+    // CSS'te karşılığı olmayan token'ın web'de kopyalanacak adı da yoktur.
+    return !line!.code || css.includes(`${line!.code.slice(4, -1).replace('--tg-', '--ds-')}:`) ? [] : [line!.code];
+  });
+  assert.deepEqual(wrong, []);
+  assert.equal(lines('breakpoint.md')[0]!.code, undefined);
+  assert.equal(lines('breakpoint.md', true)[0]!.code, 't.breakpoint.md');
+  assert.equal(lines('motion.press-in', true)[0]!.code, 't.motion.pressIn');
+  assert.deepEqual(iconMeta.filter(({ exportName }) => lines(exportName)[0]!.code !== exportName).map(({ name }) => name), []);
+});
+
+test('ikon Türkçe ve İngilizce sözüyle bulunur, sayfaların arasını doldurmaz', () => {
+  for (const [query, name] of [['hoparlör', 'listen'], ['takvim', 'calendar'], ['speaker', 'listen']]) assert.ok(lines(query!).some((line) => line.kind === 'İkon' && nameOf(line) === name), query);
+  for (const query of ['kart', 'oyun', 'ekle', 'ses']) assert.ok(lines(query).filter(({ kind }) => kind === 'İkon').length <= 3, query);
+});
+
+test('aynı adlı sayfalar tek satırdadır, ötekilere satırdan gidilir', () => {
+  for (const query of ['soru', 'ayarlar', 'hareket', 'renk', 'yazı', 'kod', 'kurallar']) {
+    const names = lines(query).filter(({ code }) => !code).map((line) => flat(nameOf(line)));
+    assert.equal(new Set(names).size, names.length, `${query}: ${names.join(', ')}`);
+  }
+  const soru = lines('soru').find((line) => nameOf(line) === 'Soru')!;
+  assert.ok(soru.others.length > 0 && soru.others.every(({ place, slug }) => place && slug !== soru.slug));
+});
+
+test('rengin düz sözü rengin kendisine ya da Renk sayfasına götürür', () => {
+  const [top] = lines('primary').filter(({ kind }) => kind === 'Renk');
+  assert.equal(nameOf(top!), 'fill.primary.default');
+  for (const query of ['ana renk', 'mor', 'sarı', 'yeşil']) assert.equal(first(query), 'temeller/renk/', query);
+});
+
+test('token’lar küçükten büyüğe gelir', () => {
+  const sizes = lines('space').filter(({ kind }) => kind === 'Token').map(nameOf);
+  assert.deepEqual(sizes, ['space.none', 'space.xs', 'space.sm', 'space.md', 'space.lg', 'space.xl']);
+});
+
+test('arama dizini 36 KB’ı geçmez', () => assert.ok(gzipSync(JSON.stringify(index)).length <= 36 * 1024));

@@ -1,6 +1,6 @@
 ---
 description: "Tik eğik gelir, düz oturur. Yetişkin ekranında eğim yoktur."
-icon: wand-magic-sparkles
+icon: check
 tone: welcome
 keywords:
   - "hareket"

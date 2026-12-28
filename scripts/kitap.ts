@@ -4,7 +4,10 @@
 // Elle yazılan sayfalar bu dosyaya girmez. Bir sayfanın üretilip üretilmediği ön bilgisindeki `uretildi` alanında yazar.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { chapters, cover, drawAll, manifest } from '../apps/kitap/src/sema.ts';
+import { coverPages, signOf } from '../apps/kitap/src/isaret.ts';
+import { frontMatter } from '../apps/kitap/src/kitap.ts';
+import { cropNotes } from '../apps/kitap/src/kesimler.ts';
+import { cover, drawAll, manifest } from '../apps/kitap/src/sema.ts';
 import { groupPath, groups, pages } from '../apps/kitap/src/sayfalar.ts';
 import { branded, defaultBrand, packageNames, release, repository, root as home, tarball, version } from './lib/site.ts';
 import { root } from './lib/components.ts';
@@ -33,8 +36,11 @@ export async function files(): Promise<Map<string, string>> {
   const all = new Map([...(await pages())].map(([path, content]) => [path, branded(content)]));
   for (const [path, content] of drawAll()) all.set(assets + path, content.replaceAll('@ds/', `${defaultBrand.scope}/`));
   for (const [path, content] of artwork()) all.set(assets + path, content);
-  for (const [name, [tone, icon]] of Object.entries(chapters)) all.set(`${assets}sema/kapak/${name}.svg`, cover(tone, icon));
-  for (const { name, tone, mark } of groups) all.set(`${assets}sema/kapak/${groupPath(name).slice(11, -3)}.svg`, cover(tone, mark));
+  for (const [name, path] of coverPages) {
+    const { data } = frontMatter(all.get(path) ?? readFileSync(book + path, 'utf8'), path);
+    all.set(`${assets}sema/kapak/${name}.svg`, cover(data.tone!, signOf(data.icon!)));
+  }
+  for (const { name, tone, icon } of groups) all.set(`${assets}sema/kapak/${groupPath(name).slice(11, -3)}.svg`, cover(tone, signOf(icon)));
   return all;
 }
 
@@ -76,6 +82,9 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
       console.log(`${found.length} dosya bayat. Çözüm: node scripts/kitap.ts\n${found.slice(0, 20).map((path) => `  ${path}`).join('\n')}`);
       process.exitCode = 1;
     } else console.log('Kitap taze.');
+    // Uyarıdır, durdurmaz: kesimi olmayan bileşenin yerinde bölümünün damgası durur.
+    const crops = cropNotes();
+    if (crops.length > 0) console.log(`Duvarda ve aramada kesimi olmayan ${crops.length} bileşen, apps/kitap/src/kesimler.ts:\n${crops.map((line) => `  ${line}`).join('\n')}`);
   } else {
     const expected = await files();
     for (const path of orphans(expected)) rmSync(book + path);

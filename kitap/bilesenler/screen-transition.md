@@ -1,6 +1,6 @@
 ---
 description: "Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir."
-icon: emblem
+icon: face-smile
 tone: page
 keywords:
   - "ScreenTransition"

@@ -1,6 +1,6 @@
 ---
 description: "Karar veremediğinizde buraya bakın."
-icon: compass
+icon: lightbulb
 tone: accent
 keywords:
   - "marka"

@@ -11,13 +11,15 @@ import { gzipSync } from 'node:zlib';
 import { parseArgs } from 'node:util';
 import { build, transform } from 'esbuild';
 import { root } from '../../../scripts/lib/components.ts';
-import { emblemFile } from './amblem.ts';
 import { indexOf } from './dizin.ts';
+import { wallPage, withWall } from './duvar.ts';
+import { stampFile } from './isaret.ts';
+import { cropNotes } from './kesimler.ts';
 import { read } from './kitap.ts';
 import { missing, shell } from './kabuk.ts';
-import { icon, missingPictures, render, setMarks, type Page } from './markdown.ts';
-import { address, groupPath, groups } from './sayfalar.ts';
-import { marks, valueOf } from './sema.ts';
+import { icon, missingPictures, render, type Page } from './markdown.ts';
+import { address } from './sayfalar.ts';
+import { valueOf } from './sema.ts';
 import { prune } from './token.ts';
 
 const { values: options } = parseArgs({ options: { cikis: { type: 'string', default: `${root}apps/kitap/dist` }, taban: { type: 'string', default: new URL(address).pathname }, eksik: { type: 'boolean', default: false } } });
@@ -41,10 +43,10 @@ const hashed = (name: string, ending: string, content: string) => {
 
 // ─── Sayfalar ──────────────────────────────────────────────────────
 const { pages, byPath } = read();
-setMarks(new Map([...marks, ...groups.map(({ name, mark }) => [groupPath(name).slice(11, -3), mark] as const)]));
 const rendered = pages.map((page) => {
   const up = '../'.repeat(page.slug.split('/').length - 1);
-  return { page, up, ...render(page, byPath, up) };
+  const drawn = render(page, byPath, up);
+  return { page, up, ...drawn, html: page.path === wallPage ? withWall(drawn.html, up) : drawn.html };
 });
 
 // ─── Stil ve betik ─────────────────────────────────────────────────
@@ -65,9 +67,12 @@ cpSync(`${art}lockup/horizontal-on-dark.svg`, `${out}varlik/logo-koyu.svg`);
 cpSync(`${art}logo/mono-light.svg`, `${out}varlik/logo-beyaz.svg`);
 cpSync(`${art}app-icon/favicon.svg`, `${out}varlik/favicon.svg`);
 cpSync(`${art}app-icon/apple-touch-icon.png`, `${out}varlik/apple-touch-icon.png`);
-write('varlik/pati.svg', emblemFile);
+write('varlik/damga.svg', stampFile);
 cpSync(`${root}packages/motion/generated/assets/svg/hello.svg`, `${out}varlik/hello.svg`);
 cpSync(`${root}kitap/.gitbook/assets`, `${out}gorsel`, { recursive: true });
+
+// Aramada satırın solunda duran ikonlar: yalnızca görünen iner.
+cpSync(`${root}packages/icons/generated/svg`, `${out}varlik/ikon`, { recursive: true });
 
 // ─── Yazım ─────────────────────────────────────────────────────────
 let html = 0;
@@ -83,7 +88,7 @@ for (const [index, { page, up, html: body, headings }] of rendered.entries()) {
   write(page.path, readFileSync(`${root}kitap/${page.path}`, 'utf8').replaceAll('.gitbook/assets/', 'gorsel/'));
 }
 const lost: Page = missing();
-publish('404.html', shell({ page: lost, up: base, body: `<p>Menüden bir bölüm seçin ya da arayın.</p><p><a class="git" data-ton="brand" href="${base}"><span><strong>Kapağa dönün</strong><span>Bütün bölümler orada.</span></span>${icon('arrow-right')}</a></p><p class="kayip"><img src="${base}gorsel/tofy/peek-in.svg" alt="Tofy kenardan merakla bakıyor." width="512" height="512" loading="lazy"></p>`, headings: [], pages, previous: undefined, next: undefined, css, js }));
+publish('404.html', shell({ page: lost, up: base, body: `<p>Kitapta arayın ya da menüden bir bölüm seçin.</p><p class="kapak__is"><button type="button" class="dugme dugme--ana yalniz-js" data-ara>${icon('search')} Kitapta arayın</button><a class="dugme" href="${base}">Kapağa dönün</a></p>`, headings: [], pages, previous: undefined, next: undefined, css, js }));
 
 // İlk aramada bir kez iner.
 const index = indexOf(rendered);
@@ -98,5 +103,7 @@ sizes.sort((a, b) => a - b);
 console.log(`${rendered.length + 1} sayfa, ${Math.round(performance.now() - started)} ms
 HTML ${kb(html)}, sayfa başına gzip ortanca ${kb(sizes[sizes.length >> 1]!)}, en büyük ${kb(sizes.at(-1)!)}
 JS ${zip(bundle.outputFiles[0]!.text)} gzip, CSS ${zip(own)} gzip + token ${zip(tokens)} gzip, arama ${zip(JSON.stringify(index))} gzip`);
-if (gzipSync(own).length > 12 * 1024 || gzipSync(bundle.outputFiles[0]!.text).length > 15 * 1024) throw new Error('Boyut sınırı aşıldı: JS 15 KB, CSS 12 KB (gzip).');
+if (gzipSync(own).length > 12 * 1024 || gzipSync(bundle.outputFiles[0]!.text).length > 15 * 1024 || gzipSync(JSON.stringify(index)).length > 36 * 1024) throw new Error('Boyut sınırı aşıldı: JS 15 KB, CSS 12 KB, arama dizini 36 KB (gzip).');
+const crops = cropNotes();
+if (crops.length) console.log(`Duvarda ve aramada kesimi olmayan ${crops.length} bileşen, apps/kitap/src/kesimler.ts:\n${crops.map((line) => `  ${line}`).join('\n')}`);
 if (missingPictures.paths.size) console.log(`${missingPictures.paths.size} görsel henüz yok: ${[...missingPictures.paths].slice(0, 8).join(', ')}…`);

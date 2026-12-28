@@ -11,6 +11,7 @@ import type { Browser, Page } from 'playwright';
 import { launch, patientFetch } from '../../../scripts/lib/live-site.ts';
 import { serve } from '../../../scripts/lib/serve.ts';
 import { basePath, root } from '../../../scripts/lib/site.ts';
+import { components } from '../../../scripts/lib/components.ts';
 import { read } from './kitap.ts';
 import { valueOf } from './sema.ts';
 
@@ -161,13 +162,18 @@ const followed = await follow();
 
 // Açılan parçalar: arama, çekmece ve sayfa içi başlıklar. Arama klavyeyle gezilir.
 for (const colorScheme of ['light', 'dark'] as const) {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, colorScheme });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme, permissions: ['clipboard-read', 'clipboard-write'] });
+  const page = await context.newPage();
+  const asked: string[] = [];
+  page.on('request', (request) => asked.push(request.url()));
   const look = async (name: string) => {
     await page.waitForTimeout(400);
     checked++;
     for (const text of await rules(page)) problems.push(`${name} ${colorScheme}: axe ${text}`);
   };
   await page.goto(`${home}bilesenler/button/`);
+  await page.locator('[data-ara]').hover();
+  if (asked.some((url) => url.endsWith('arama.json'))) problems.push(`arama ${colorScheme}: liste arama açılmadan indi`);
   await page.keyboard.press('/');
   await page.keyboard.type('takvim');
   await page.locator('#ara-0').waitFor();
@@ -188,6 +194,19 @@ for (const colorScheme of ['light', 'dark'] as const) {
   await page.locator('#ara-0').waitFor();
   if (!(await page.locator('.ara__soz').textContent())?.includes('En yakın adlar') || !(await page.locator('#ara-0').getAttribute('href'))?.endsWith('bilesenler/dialog/')) problems.push(`arama ${colorScheme}: "dialg" yazınca Dialog önerilmedi`);
   await look('arama önerisi');
+  // Adı kodda geçen satır kopyalanır: alandan Tab ile varılır, pencere açık kalır, sonuç satırda yazar ve okunur.
+  const color = valueOf('fill.primary.default', 'light');
+  await page.locator('.ara input').fill(color);
+  await page.waitForFunction(() => document.querySelector('#ara-0')?.getAttribute('href')?.endsWith('#fill.primary.default'));
+  await look('renk satırı');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await page.locator('.ara__satir[aria-selected=true] button', { hasText: 'Kopyalandı' }).waitFor();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  if (!/^var\(--[\w-]+-fill-primary-default\)$/.test(copied) || !(await page.locator('.ara [data-soz]').textContent())?.startsWith(copied)) problems.push(`arama ${colorScheme}: kopyalanan ad yanlış ya da söylenmedi (${copied})`);
+  await look('kopyalandı');
+  await page.keyboard.press('ArrowDown');
+  if ((await page.evaluate(() => document.activeElement?.getAttribute('aria-activedescendant'))) !== 'ara-1') problems.push(`arama ${colorScheme}: Kopyala'dan sonra ok satır değiştirmedi`);
   // Token adı kendi satırına götürür, satırın ailesi açılır.
   await page.locator('.ara input').fill('fill.primary.default');
   await page.waitForFunction(() => document.querySelector('#ara-0')?.getAttribute('href')?.endsWith('#fill.primary.default'));
@@ -196,7 +215,49 @@ for (const colorScheme of ['light', 'dark'] as const) {
   await page.waitForTimeout(400);
   if (!(await page.locator('[id="fill.primary.default"]').evaluate((row) => row.checkVisibility() && row.getBoundingClientRect().top >= 0 && row.getBoundingClientRect().bottom <= innerHeight))) problems.push(`arama ${colorScheme}: token satırı ekrana gelmedi`);
   await look('token satırı');
+  // Süzülen duvar ve listesi.
+  await page.goto(`${home}bilesenler/?kitle=cocuk`);
+  await look('süzülen duvar');
+  await page.goto(`${home}bilesenler/?kitle=yetiskin&gorunum=liste`);
+  await look('bileşen listesi');
+  await page.goto(`${home}bilesenler/`);
+  await page.locator('.duvar__ara input').fill('dialg');
+  await page.locator('.duvar__soz[data-bos]').waitFor();
+  await look('duvarda en yakın adlar');
+  await context.close();
+}
+
+// Bileşen duvarı: seçim adreste durur, geri tuşu döner. İlk ekranın görselleri hafiftir, betik yoksa duvarın tamamı görünür.
+for (const width of [390, 820, 1280]) {
+  const page = await browser.newPage({ viewport: { width, height: 844 } });
+  const pictures: Promise<number>[] = [];
+  page.on('response', (answer) => {
+    if (answer.url().endsWith('.png')) pictures.push(answer.body().then(({ length }) => length));
+  });
+  await page.goto(`${home}bilesenler/`, { waitUntil: 'networkidle' });
+  const weight = (await Promise.all(pictures)).reduce((sum, size) => sum + size, 0);
+  if (!weight) problems.push(`duvar ${width}: ilk ekranda hiç görsel yok`);
+  if (weight > 200 * 1024) problems.push(`duvar ${width}: ilk ekranda ${Math.round(weight / 1024)} KB görsel iniyor`);
+  const cards = page.locator('.duvar li:visible');
+  const count = async (wanted: number, address: string) => {
+    if ((await cards.count()) !== wanted || new URL(page.url()).search !== address) problems.push(`duvar ${width}: ${new URL(page.url()).search || '(seçimsiz)'} adresinde ${await cards.count()} kart var, ${address || '(seçimsiz)'} ve ${wanted} beklenirdi`);
+  };
+  await count(components.length, '');
+  await page.getByRole('button', { name: /^Çocuk/ }).click();
+  await count(components.filter(({ audience }) => audience.includes('child')).length, '?kitle=cocuk');
+  await page.getByRole('button', { name: 'Liste' }).click();
+  await count(0, '?kitle=cocuk&gorunum=liste');
+  if (!(await page.locator('.duvar tbody tr').first().isVisible())) problems.push(`duvar ${width}: “Liste” tabloyu göstermedi`);
+  await page.goBack();
+  await page.goBack();
+  await count(components.length, '');
   await page.close();
+}
+{
+  const plain = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  await plain.goto(`${home}bilesenler/`);
+  if ((await plain.locator('.duvar li:visible').count()) !== components.length || (await plain.locator('.duvar__ust').isVisible())) problems.push('duvar betiksiz okunmuyor');
+  await plain.close();
 }
 
 // Token listesi: süzgeç rengi taşıyan satırları bırakır. Betik yoksa süzgeç görünmez, aileler yine açılır.

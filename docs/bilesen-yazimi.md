@@ -340,6 +340,7 @@ Sayfanın çizimleri gerçek bileşenden ve koddan üretilir. Elle çizim, ekran
 | Ses ve titreşim (`moments.tsx`) | Koddaki `moment('…')`, `usePress({ moment })` ve `moment="…"`; süreler ses listesinden | Ayrıca yazılmaz. Anı bir `use…` kancası istiyorsa örnek (`X.example.tsx`) o kancayı kullanır |
 | Harita, Bağlar (`graph.ts`, `lineage.tsx`) | İçe aktarmalar ve stiller | Paylaşılan iç parça `internal/ad.tsx` ya da `internal/ad.css` dosyasıdır; araç işlevleri haritaya girmez |
 | Kod (`code.tsx`) | `X.example.tsx` | Geniş yerde iki platform yan yana, darda sekmedir. Öbüründe bulunmayan satır işaretlenir |
+| Kitabın duvarındaki ve aramasındaki resim (`kesimler.ts`) | İlk hikâyenin kitaptaki kapağı | Görünecek yerin satırını `node scripts/kitap.ts --check` ölçer, tabloya elle eklenir. Satır yokken yerinde bölümün damgası durur |
 
 Sayfaya kendi bölümünü ekliyorsan:
 

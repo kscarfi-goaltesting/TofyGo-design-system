@@ -1,6 +1,6 @@
 ---
 description: "Renk, yazı, boşluk, hareket, Tofy, ses, dil ve hız. Her bileşen bu sayfalardan çıkar."
-icon: shapes
+icon: book-open
 tone: brand
 ---
 

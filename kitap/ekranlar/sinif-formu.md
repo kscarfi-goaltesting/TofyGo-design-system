@@ -1,6 +1,6 @@
 ---
 description: "Öğretmenin sınıf formu. Önce hata, sonra kayıt. Kaydedilen form tek satıra katlanır, altından çocukların sınıfa girdiği kart çıkar. \"Change\" formu geri açar; silme de oradadır, formun altında."
-icon: class
+icon: people-group
 tone: page
 keywords:
   - "Sınıf formu"

@@ -1,6 +1,6 @@
 ---
 description: "Balon, ipucu ve kart 16 px alttan gelir. Yazı beklemeden okunur."
-icon: wand-magic-sparkles
+icon: arrow-up
 tone: welcome
 keywords:
   - "hareket"

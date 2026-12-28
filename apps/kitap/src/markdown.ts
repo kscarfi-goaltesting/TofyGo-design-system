@@ -1,12 +1,11 @@
 // GitBook Markdown'ını HTML'e çevirir: bloklar, kart tablosu, görseller, kod.
 import { existsSync, readFileSync } from 'node:fs';
-import { emblemShape } from '@ds/brand';
 import manifest from '@ds/motion/manifest.json' with { type: 'json' };
 import MarkdownIt from 'markdown-it';
 import { createCssVariablesTheme, createHighlighter } from 'shiki';
 import { root } from '../../../scripts/lib/components.ts';
 import { fold } from '../../../scripts/lib/fold.ts';
-import { emblemMarkup } from './amblem.ts';
+import { pngBox } from './png8.ts';
 import { address, type Tone } from './sayfalar.ts';
 import { isLit } from './sema.ts';
 
@@ -20,7 +19,10 @@ export interface Page {
   group: string;
   parent: string | undefined;
   description: string;
+  /** GitBook'taki ikon. */
   icon: string;
+  /** Sayfanın kendi ikonu: başında ve kartında damga biçiminde, aramada küçük durur. */
+  sign: string;
   tone: Tone;
   generated: boolean;
   /** Listesi süzülen sayfada alanın içindeki örnek. */
@@ -92,7 +94,7 @@ export function parse(source: string, path: string): Node[] {
   return top.children;
 }
 
-// ─── İkon ve pati ──────────────────────────────────────────────────
+// ─── İkon ve damga ─────────────────────────────────────────────────
 
 const iconCache = new Map<string, string>();
 export function icon(name: string): string {
@@ -103,9 +105,8 @@ export function icon(name: string): string {
   }
   return svg;
 }
-/** Dev pati izi. */
-export const emblem = `<svg class="pati" viewBox="${emblemShape.viewBox}" aria-hidden="true"><use href="#pati"/></svg>`;
-export const emblemSymbol = `<svg class="gizli" aria-hidden="true"><symbol id="pati" viewBox="${emblemShape.viewBox}">${emblemMarkup()}</symbol></svg>`;
+/** İkon, damga biçiminde. Ton verilirse bulunduğu yüzeyin değil o tonun rengindedir ve koyu temada da açık kalır: menüde ve kartta bölümleri ayıran odur. */
+export const stamp = (name: string, tone?: Tone) => `<span class="damga"${tone ? ` data-ton="${tone}"${tone === 'brand' ? '' : ' data-theme="light"'}` : ''} aria-hidden="true">${icon(name)}</span>`;
 
 // ─── Görseller ─────────────────────────────────────────────────────
 
@@ -117,8 +118,7 @@ export function sizeOf(file: string): [number, number] {
     if (!box) throw new Error(`${file}: viewBox yok`);
     return [Math.round(Number(box[1])), Math.round(Number(box[2]))];
   }
-  // Görseller iki kat yoğunlukta çekilir.
-  return [Math.round(data.readUInt32BE(16) / 2), Math.round(data.readUInt32BE(20) / 2)];
+  return pngBox(data);
 }
 export interface Context {
   page: Page;
@@ -191,12 +191,6 @@ function figure(html: string, context: Context): string {
 
 // ─── Kartlar ───────────────────────────────────────────────────────
 
-/** Kapak ikonları: sema/kapak dosyasını üreten listeden okunur. */
-export type Marks = Map<string, string>;
-let marks: Marks = new Map();
-export const setMarks = (next: Marks) => {
-  marks = next;
-};
 /** Bileşen kapağında parçanın çevresindeki pay. Site payı keser, parçalar kendi oranlarıyla yan yana dizilir. */
 const edge = 24;
 function piece(up: string, path: string): string {
@@ -214,8 +208,8 @@ function cards(html: string, context: Context): string {
     const paths = [...covers!.matchAll(/<a href="([^"]+)"/g)].map(([, file]) => assetOf(context, file!));
     const path = paths[0] ?? '';
     const kind = !path ? 'yazi' : path.startsWith('sema/kapak/') ? 'yuzey' : 'resim';
-    const picture = kind === 'yuzey' ? `<span class="kart__isaret" data-ton="${page.tone}"${page.tone === 'brand' ? '' : ' data-theme="light"'}>${icon(marks.get(path.slice(11, -4)) ?? 'emblem')}</span>${emblem}` : kind === 'resim' ? `<span class="kart__resim">${path.startsWith('sema/') ? still(path.replace('.svg', '-dar.svg')) : paths.length > 1 ? paths.map((file) => piece(context.up, file)).join('') : pair(context.up, path, '')}</span>` : '';
-    // Kendi zemini renkli olan kart: iç sayfada pati izli, kapakta görüntülü olan. Ötekiler sayfanın temasındadır.
+    const picture = kind === 'yuzey' ? stamp(page.sign, page.tone) : kind === 'resim' ? `<span class="kart__resim">${path.startsWith('sema/') ? still(path.replace('.svg', '-dar.svg')) : paths.length > 1 ? paths.map((file) => piece(context.up, file)).join('') : pair(context.up, path, '')}</span>` : '';
+    // Kendi zemini renkli olan kart: iç sayfada damgalı, ilk sayfada görüntülü olan. Ötekiler sayfanın temasındadır.
     const colored = kind === 'yuzey' || (kind === 'resim' && context.page.slug === '');
     return `<li><a class="kart" data-tur="${kind}" data-ton="${page.tone}"${colored ? lit(page.tone) : ''} href="${context.up}${page.slug || './'}">${picture}<span class="kart__yazi"><strong>${title!.replace(/<\/?strong>/g, '')}</strong><span>${text}</span></span></a></li>`;
   });

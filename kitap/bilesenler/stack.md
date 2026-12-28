@@ -276,7 +276,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `space.2xl` `space.xs` `space.sm` `space.md` `space.lg` `space.xl`
+Doğrudan okuduğu anlamsal değerler: `space.xs` `space.sm` `space.md` `space.lg` `space.xl` `space.2xl`
 
 ## Yakın bileşenler
 

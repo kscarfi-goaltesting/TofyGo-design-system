@@ -1,6 +1,6 @@
 ---
 description: "İner ve koyulaşır. Bırakınca döner, koyu ton biraz geç silinir."
-icon: wand-magic-sparkles
+icon: hand-pointer
 tone: welcome
 keywords:
   - "hareket"

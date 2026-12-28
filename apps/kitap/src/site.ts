@@ -1,5 +1,6 @@
 // Sitenin bütün betiği. Olmadığında sayfa yine okunur; burada yalnızca kolaylıklar durur.
-import { fits, flat, nearest, search, type Index } from './ara.ts';
+import { componentsFor, fits, flat, type Index } from './ara.ts';
+import { linesFor, type Line } from './satir.ts';
 
 const root = document.documentElement;
 const base = document.querySelector<HTMLScriptElement>('script[data-kok]')!.dataset.kok!;
@@ -14,8 +15,9 @@ const remember = (name: string, value: string) => {
     // Gizli pencerede kayıt kapalı olabilir; seçim bu sayfada yine çalışır.
   }
 };
+/** Pencere açıkken onun dışı okunmaz: söz ikisine de yazılır, görüneni okunur. */
 const say = (text: string) => {
-  one('[data-soz]')!.textContent = text;
+  for (const place of all('[data-soz]')) place.textContent = text;
 };
 
 // Yumuşak geçiş yalnızca kitabın sayfaları arasındadır. Storybook'a giderken bırakılır: karşılığı olmayan geçişi tarayıcı orada hata diye yazar.
@@ -151,16 +153,37 @@ for (const list of all('[role=tablist]')) {
 }
 
 // ─── Kopyalama ve yeniden oynatma ──────────────────────────────────
+/** Pano hiç yoksa da reddeder: iki durumda da okuyucuya söylenir. */
+const write = async (words: string) => navigator.clipboard.writeText(words);
 document.addEventListener('click', (event) => {
   const target = event.target as Element;
   const copy = target.closest<HTMLElement>('[data-kopyala]');
   if (copy) {
-    void navigator.clipboard.writeText(copy.closest('.kod')!.querySelector('code')!.textContent).then(() => {
-      const label = copy.lastElementChild!;
-      label.textContent = 'Kopyalandı';
-      say('Kod kopyalandı');
-      setTimeout(() => (label.textContent = 'Kopyala'), 2000);
-    });
+    const code = copy.dataset.kopyala;
+    const block = copy.closest('.kod')?.querySelector('code');
+    const tell = (label: string, heard: string) => {
+      copy.lastElementChild!.textContent = label;
+      say(heard);
+      setTimeout(() => {
+        copy.lastElementChild!.textContent = 'Kopyala';
+        delete copy.dataset.oldu;
+      }, 2000);
+    };
+    write(code || block!.textContent).then(
+      () => {
+        copy.dataset.oldu = '';
+        tell('Kopyalandı', code ? `${code} kopyalandı` : 'Kod kopyalandı');
+      },
+      // Tarayıcı panoya izin vermediyse yazı seçili gelir: okuyucuya yalnızca kopyala tuşu kalır.
+      () => {
+        const by = 'Tarayıcı kopyalamaya izin vermedi. Seçili yazıyı kendiniz kopyalayın';
+        if (code) {
+          note.innerHTML = `${by}: <code>${text(code)}</code>`;
+          note.dataset.bos = '';
+        } else tell('Kopyalanamadı', `${by}.`);
+        getSelection()?.selectAllChildren(block ?? note.lastElementChild!);
+      },
+    );
   }
   const again = target.closest('[data-yeniden]');
   if (again) replay(again.parentElement!);
@@ -212,6 +235,84 @@ if (sieve) {
   sift();
 }
 
+// ─── Bileşen duvarı ───────────────────────────────────────────────
+const wall = one('.duvar');
+if (wall) {
+  const bar = one('.duvar__ust', wall)!;
+  const word = one<HTMLInputElement>('input', bar)!;
+  const list = one('.duvar__liste', bar)!;
+  const note = one('.duvar__soz', wall)!;
+  const choices = all('[data-kitle-sec]', bar);
+  const cards = all('li[data-id]', wall);
+  const lines = all('tr[data-id]');
+  const fitting = (from: HTMLElement[], audience: string) => from.filter((item) => !item.hidden && item.dataset.kitle!.includes(audience));
+  const count = (from: Element, number: number) => {
+    one('.duvar__sayi', from)!.textContent = String(number);
+  };
+  /** Kimin ekranı ve görünüm adresten okunur: geri tuşu ve paylaşılan bağlantı aynı yeri açar. */
+  const draw = () => {
+    const query = new URLSearchParams(location.search);
+    root.dataset.kitle = query.get('kitle') ?? '';
+    root.dataset.gorunum = query.get('gorunum') ?? '';
+    const audience = root.dataset.kitle;
+    for (const choice of choices) {
+      choice.setAttribute('aria-pressed', String(choice.dataset.kitleSec === audience));
+      count(choice, fitting(cards, choice.dataset.kitleSec!).length);
+    }
+    list.setAttribute('aria-pressed', String(root.dataset.gorunum === 'liste'));
+    for (const group of all('.duvar__grup', wall)) count(group, fitting(all('li', group), audience).length);
+  };
+  /** Süzülen sayfa kısalır: aşağıda okuyan sonuçların başına döner. */
+  const top = () => {
+    if (wall.getBoundingClientRect().top < 0) wall.scrollIntoView({ behavior: 'instant' });
+  };
+  let near = false;
+  const tell = () => {
+    const [here, everyone] = [fitting(cards, root.dataset.kitle!).length, fitting(cards, '').length];
+    const typed = `“${word.value.trim()}”`;
+    note.textContent = near ? `${typed} ile eşleşen bileşen yok. ${everyone ? 'En yakın olanlar:' : 'Başka bir adla arayın.'}` : here ? `${here} bileşen` : `${typed} bu seçimde yok. “Hepsi” ${everyone} bileşen gösterir.`;
+    note.toggleAttribute('data-bos', near || !here);
+  };
+  const go = (name: string, value: string) => {
+    const to = new URL(location.href);
+    if (value) to.searchParams.set(name, value);
+    else to.searchParams.delete(name);
+    history.pushState(null, '', to);
+    draw();
+    top();
+    tell();
+  };
+  bar.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest('button');
+    if (!button) return;
+    if (button === list) go('gorunum', root.dataset.gorunum === 'liste' ? '' : 'liste');
+    else go('kitle', button.dataset.kitleSec!);
+  });
+  addEventListener('popstate', () => {
+    draw();
+    tell();
+  });
+  word.addEventListener('focus', () => void load().catch(() => undefined));
+  word.addEventListener('input', async () => {
+    const query = word.value;
+    let kept: ReturnType<typeof componentsFor> | undefined;
+    try {
+      if (query.trim()) kept = componentsFor(await load(), query);
+    } catch {
+      note.textContent = notLoaded;
+      note.dataset.bos = '';
+      return;
+    }
+    if (query !== word.value) return;
+    near = kept?.near ?? false;
+    for (const item of [...cards, ...lines]) item.hidden = kept !== undefined && !kept.ids.includes(item.dataset.id!);
+    draw();
+    top();
+    tell();
+  });
+  draw();
+}
+
 // ─── Adresteki yer açık gelir ──────────────────────────────────────
 /** Soru ya da token satırı kapalı bir bölümün içindedir: önce bölümü açılır, sonra yerine gidilir. */
 const openTarget = () => {
@@ -240,7 +341,6 @@ function track(): void {
   const end = scrollY + innerHeight >= root.scrollHeight - 2;
   const at = end ? heads.length - 1 : heads.findLastIndex((head) => head.getBoundingClientRect().top <= line);
   links.forEach((link, index) => {
-    link.toggleAttribute('data-gecti', index <= at);
     if (index === at) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
@@ -288,17 +388,23 @@ const results = one('#ara-sonuc')!;
 const note = one('.ara__soz', dialog)!;
 let index: Promise<Index> | undefined;
 let chosen = 0;
-const load = () => (index ??= fetch(`${base}varlik/arama.json`).then((answer) => answer.json() as Promise<Index>));
-const button = one('[data-ara]');
-button?.addEventListener('pointerenter', () => void load());
+/** Liste ilk aramada bir kez iner; inmezse sonraki harfte yeniden istenir. */
+const load = () =>
+  (index ??= fetch(`${base}varlik/arama.json`).then((answer) => {
+    if (!answer.ok) throw new Error(String(answer.status));
+    return answer.json() as Promise<Index>;
+  })).catch((error: unknown) => {
+    index = undefined;
+    throw error;
+  });
+const notLoaded = 'Arama listesi inmedi. Bağlantınızı yoklayıp yeniden yazın.';
 function show(): void {
   if (dialog.open) return;
-  void load();
   dialog.showModal();
   field.select();
   void fill();
 }
-button?.addEventListener('click', show);
+for (const button of all('[data-ara]')) button.addEventListener('click', show);
 addEventListener('keydown', (event) => {
   const typing = (event.target as Element).closest?.('input, textarea, select, [contenteditable]');
   if ((event.key === '/' && !typing) || (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey))) {
@@ -309,45 +415,68 @@ addEventListener('keydown', (event) => {
 dialog.addEventListener('click', (event) => {
   if (event.target === dialog) dialog.close();
 });
-const text = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+const text = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+/** Aramada görünen ikon: dosyası maske olur, rengini yazıdan alır. */
+const sign = (name: string) => `<span class="im" style="mask-image:url(${base}varlik/ikon/${name}.svg)"></span>`;
+/** Satırın solundaki resim: bileşenin görseli, rengin kendisi, token'ın değeri, ikon ya da sayfanın ikonu. */
+function look({ kind, crop, colors, value, sign: name, tone }: Line): string {
+  if (crop) {
+    const [picture, scale, x, y, ground] = crop;
+    return `<span class="ara__resim kesim"${ground ? ` data-ton="${ground}"` : ''} style="--en:${scale};--x:${x};--y:${y}"><img src="${base}gorsel/${picture}${isDark() ? '-koyu' : ''}.png" alt=""></span>`;
+  }
+  if (colors) return `<span class="ara__resim ara__renk">${colors.map((color) => `<span style="background:${color}"></span>`).join('')}</span>`;
+  if (value) return `<span class="ara__resim">${text(value)}</span>`;
+  return `<span class="ara__resim"${kind === 'İkon' || kind === 'Token' ? '' : ` data-ton="${tone}"${tone === 'brand' ? '' : ' data-theme="light"'}`}>${sign(name)}</span>`;
+}
+function row(line: Line, index: number): string {
+  const { kind, title, slug, line: about, others, code } = line;
+  const more = others.slice(0, 3).map((other) => `<a href="${base}${other.slug}" tabindex="-1">${text(other.place)}</a>`);
+  return `<div role="row" class="ara__satir" aria-selected="false"><span role="gridcell"><a id="ara-${index}" class="ara__git" href="${base}${slug || './'}" tabindex="-1">${look(line)}<span class="ara__yazi"><strong>${title.map((part, at) => (at % 2 ? `<mark>${text(part)}</mark>` : text(part))).join('').replace(/(?<=\w)\.(?=\w)/g, '.<wbr>')}</strong> <span class="ara__tur">${kind}</span> <span>${text(about)}</span></span></a></span>${more.length ? `<span role="gridcell" class="ara__ek">Şurada da: ${more.join(', ')}</span>` : ''}${code ? `<span role="gridcell"><button type="button" class="dugme dugme--sessiz ara__kopya" tabindex="-1" data-kopyala="${text(code)}" title="${text(code)}">${sign('copy')}<span>Kopyala</span></button></span>` : ''}</div>`;
+}
 async function fill(): Promise<void> {
   const query = field.value;
   let list: Index;
   try {
     list = await load();
   } catch {
-    index = undefined;
-    note.textContent = 'Arama listesi inmedi. Bağlantınızı yoklayıp yeniden yazın.';
+    results.replaceChildren();
+    note.textContent = notLoaded;
+    note.dataset.bos = '';
     return;
   }
   if (query !== field.value) return;
-  const found = search(list, query);
-  const near = found.length ? [] : nearest(list, query);
   // Boş sonuç çıkmaz sokak değildir: benzeyen adlar, o da yoksa başlanacak yerler durur.
-  const shown = [found, near].find(({ length }) => length) ?? search(list, '');
-  // Ekranda tek Street Light alanı olur; listede o bölümün açık tonu durur.
-  results.innerHTML = shown
-    .map(({ title, slug, line, tone }, index) => `<li role="presentation"><a role="option" id="ara-${index}" aria-selected="false" href="${base}${slug || './'}" tabindex="-1"><svg class="pati" data-ton="${tone === 'street-light' ? 'sun' : tone}" data-theme="light" viewBox="0 0 480 384" aria-hidden="true"><use href="#pati"/></svg><strong>${title.map((part, at) => (at % 2 ? `<mark>${text(part)}</mark>` : text(part))).join('')}</strong><span>${text(line)}</span></a></li>`)
-    .join('');
+  const { lines, found, near } = linesFor(list, query, root.dataset.platform === 'react-native');
+  results.innerHTML = lines.map(row).join('');
+  results.scrollTop = 0;
   field.setAttribute('aria-expanded', 'true');
-  note.textContent = found.length ? '' : `“${query}” için sonuç yok. ${near.length ? 'En yakın adlar:' : 'Buralardan başlayabilirsiniz:'}`;
+  note.textContent = !query.trim() ? '' : found ? `${found} sonuç` : `“${query}” için sonuç yok. ${near ? 'En yakın adlar:' : 'Buralardan başlayabilirsiniz:'}`;
+  note.toggleAttribute('data-bos', !found);
   choose(0);
 }
+/** Seçili satırın öteki bağlantıları ve “Kopyala”sı Tab sırasına girer, ötekilerinki girmez. */
 function choose(index: number): void {
   chosen = index;
-  [...results.children].forEach((row, at) => row.firstElementChild!.setAttribute('aria-selected', String(at === index)));
+  [...results.children].forEach((row, at) => {
+    row.setAttribute('aria-selected', String(at === index));
+    for (const stop of all('.ara__ek a, button', row)) stop.tabIndex = at === index ? 0 : -1;
+  });
   field.setAttribute('aria-activedescendant', `ara-${index}`);
   results.children[index]!.scrollIntoView({ block: 'nearest' });
 }
 field.addEventListener('input', () => void fill());
-field.addEventListener('keydown', (event) => {
+dialog.addEventListener('keydown', (event) => {
   const count = results.childElementCount;
   if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
     event.preventDefault();
+    // “Kopyala”dan sonra da ok satır değiştirir: yazılan yere dönülür.
+    field.focus();
     if (count) choose((chosen + (event.key === 'ArrowDown' ? 1 : -1) + count) % count);
-  } else if (event.key === 'Enter') {
+  } else if (event.key === 'Enter' && event.target === field) {
     event.preventDefault();
     results.children[chosen]?.querySelector('a')?.click();
   }
 });
-results.addEventListener('click', () => dialog.close());
+results.addEventListener('click', (event) => {
+  if ((event.target as Element).closest('a')) dialog.close();
+});

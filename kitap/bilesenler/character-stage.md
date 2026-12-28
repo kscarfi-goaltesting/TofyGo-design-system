@@ -1,6 +1,6 @@
 ---
 description: "Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar."
-icon: emblem
+icon: face-smile
 tone: page
 keywords:
   - "CharacterStage"
