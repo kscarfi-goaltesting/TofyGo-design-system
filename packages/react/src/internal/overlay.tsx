@@ -82,11 +82,12 @@ export function AnchoredLayer(props: AnchoredLayerProps) {
   const titled = header || (narrow && !preview);
   const titleId = useId();
   const popover = useMergedRef(layer.ref, ref);
+  const body = useRef<HTMLDivElement>(null);
   const close = () => (anchor ? anchor.onOpenChange(false) : inherited?.close());
   useKeyboardFocus(anchor?.isOpen ?? false);
   const root = { ...layer.root, id, 'data-size': size, 'data-list': list || undefined, 'data-testid': testID, 'aria-label': titled ? undefined : title, 'aria-labelledby': titled ? titleId : undefined, className: cx('ds-overlay ds-scope', className) };
   const content = (sheet: boolean) => (
-    <Frame title={titled ? title : undefined} titleId={titleId} onClose={close} drag={sheet}>
+    <Frame body={body} title={titled ? title : undefined} titleId={titleId} onClose={close} drag={sheet}>
       {children}
     </Frame>
   );
@@ -104,6 +105,8 @@ export function AnchoredLayer(props: AnchoredLayerProps) {
         ref={popover}
         placement={placement}
         getTargetRect={getTargetRect}
+        // Panel yeniden ölçülürken bir an ekran boyuna açılır. React Aria odaklanan satırı bu kutuda yerinde tutar, yoksa içerik başa kayar.
+        scrollRef={body}
         data-form={narrow ? 'sheet' : 'anchored'}
         style={{ zIndex: 'var(--ds-layer-overlay)' }}
       >
@@ -260,6 +263,8 @@ function Settle({ root }: { root: RefObject<HTMLElement | null> }) {
 }
 
 interface FrameProps {
+  /** Kayan kutu, dışarıdan ona bakan varsa. */
+  body?: RefObject<HTMLDivElement | null> | undefined;
   /** Verilmezse başlık satırı çizilmez. */
   title: string | undefined;
   titleId: string;
@@ -274,10 +279,11 @@ interface FrameProps {
 }
 
 /** Panelin içi: başlık satırı, kayan içerik, altta sabit butonlar. */
-function Frame({ title, titleId, description, descriptionId, actions, drag, fixed, onClose, children }: FrameProps) {
+function Frame({ body: outer, title, titleId, description, descriptionId, actions, drag, fixed, onClose, children }: FrameProps) {
   const messages = useMessages(commonTexts);
   const head = useDragAway({ box: '.ds-overlay__panel', scrim: '.ds-overlay__scrim', toward: 'down', onClose });
-  const body = useRef<HTMLDivElement>(null);
+  const own = useRef<HTMLDivElement>(null);
+  const body = outer ?? own;
   const scrolls = useScrolls(body);
   return (
     // Dıştaki bir Tooltip'in bağı ve butonun durduğu grubun biçimi katmanın içindeki butonlara geçmesin.
