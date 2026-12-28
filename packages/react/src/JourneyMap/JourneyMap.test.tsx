@@ -82,6 +82,23 @@ describe('JourneyMap', () => {
     expect(walked(container)).toBe(6);
   });
 
+  it.each([342, 720])('harita bir çizimdir: sağdan sola yazıda da aynı yerlerdedir (%i px)', async (width) => {
+    const places = async (dir: 'ltr' | 'rtl') => {
+      const { container, unmount } = await render(
+        <div dir={dir} style={{ width }}>
+          <JourneyMap label="Your journey" stops={more} current="cairo" />
+        </div>,
+      );
+      const road = container.querySelector('.ds-journey-map__road')!.getBoundingClientRect();
+      const found = [...container.querySelectorAll('.ds-journey-map__stop, .ds-journey-map__character, .ds-journey-map__print')].map((el) => Math.round(el.getBoundingClientRect().left - road.left));
+      await unmount();
+      return found;
+    };
+    const drawn = await places('ltr');
+    expect(drawn.length).toBeGreaterThan(more.length);
+    expect(await places('rtl')).toEqual(drawn);
+  });
+
   it('gezilen ve bulunulan durak butondur; eski şehre dönünce gezilenler kalır', async () => {
     const press = vi.fn();
     const { container, getByRole } = await render(<JourneyMap label="Your journey" stops={stops} current="istanbul" reached="tokyo" onPressStop={press} />);

@@ -47,12 +47,13 @@
   display: none;
 }
 
-/* Bütün duraklar aynı hücrededir; her biri kendi yerine payla iner. Hücre en alttaki adın altında biter. */
+/* Bütün duraklar aynı hücrededir; her biri kendi yerine payla iner. Hücre en alttaki adın altında biter.
+   Harita bir çizimdir: sağdan sola yazıda da yönü değişmez, yerler soldan ölçülür. */
 .ds-journey-map__stops {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  place-items: start;
+  place-items: start left;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -158,6 +159,7 @@
 /* Harita daralınca karakter de onunla küçülür. */
 .ds-journey-map__character {
   position: absolute;
+  inset: 0 auto auto 0;
   transform: translate(-50%, -50%) scaleX(var(--_face));
   --ds-character-stage-size-sm: max(var(--ds-journey-map-character), var(--_character));
 }

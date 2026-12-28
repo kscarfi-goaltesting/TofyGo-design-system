@@ -4,6 +4,10 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Görsel ağırlığını ölçen denetim hep geçiyordu.** `content-length` başlığını okuyordu; yerel sunucu o başlığı hiç göndermez, toplam 0 çıkıyordu. Şimdi inen dosyanın kendisi ölçülüyor. Kural: üst sınır arayan ölçüm, sonucun sıfırdan büyük olduğunu da ister.
+
+**Yolculuk haritası sağdan sola yazıda yana kaydı.** Duraklar soldan ölçülüyor ama hücrenin başına, yani sağa yaslanıyordu; harita 73 px taşıyordu. Harita bir çizimdir, yönü yazıyla değişmez: yerler artık her yazıda soldan başlar. Bütün hikâyeler iki yönde tarandı, başka taşma yok.
+
 **Büyütülmüş kapta Tofy'nin başı kesildi.** Mikrofonun yanında kalan boşluk ekran pikseliyle ölçülüyor, figürün boyu kabın kendi pikseliyle yazılıyordu. Kap `zoom` ile büyüyünce ikisi ayrıldı. Ölçek hesaba girdi, testi var. Kural: `getBoundingClientRect` ile ölçülen boy, ölçeklenmiş kapta olduğu gibi yazılmaz.
 
 **Sağdan sola yazıda butonların dokunma alanı yanlarına kaydı.** Alan `inset-inline-start: 50%` ile ortalanıyor, `translate(-50%)` ile geri çekiliyordu. Yazı yönü dönünce ilki yön değiştirir, ikincisi değiştirmez: alan butonun dışına çıktı ve sayfa 312 piksel taştı. Alan artık iki yana eşit taşan bir `inset` ile kurulur. Kural: mantıksal kenar ile fiziksel kaydırma aynı kutuda kullanılmaz.
