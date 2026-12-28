@@ -19,6 +19,8 @@ export interface StateRow {
   active?: string;
   /** Bekleyen hâlin ek verisi: tablo beklediğini yalnızca satırı yokken çizer. */
   waiting?: Record<string, unknown>;
+  /** Tablonun her hücresinde geçerli prop'lar. Bileşenin dışında duran karakter kapatılır: hücreler yan yanadır, karakter tektir. */
+  args?: Record<string, unknown>;
   /** Yazı alanı: basılı hâli yoktur. */
   field?: true;
 }
@@ -78,7 +80,7 @@ export const stateRows: Record<string, StateRow> = {
   Select: field,
   SideNavigation: { target: '.ds-navigation__item:not([aria-current])', close: 240 },
   Slider: slider,
-  SpeakButton: {},
+  SpeakButton: { args: { character: false } },
   SpellRow: { target: '.ds-spell-row__tray .ds-letter', close: 320 },
   Switch: {},
   Table: { target: '.ds-table__sort', close: 640, waiting: { rows: [] } },

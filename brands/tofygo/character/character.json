@@ -61,7 +61,7 @@
         "en": "Tofy holds a paw to one ear.",
         "tr": "Tofy patisini kulağına koymuş, dinliyor."
       },
-      "use": "Ses çalarken, ekranda soru ve şık yokken.",
+      "use": "SpeakButton içinde, çocuk konuşurken. Ses çalarken de, ekranda soru ve şık yokken.",
       "avoid": "Cevap verilmeden önce soru ve şıkların yanında."
     },
     "speak": {

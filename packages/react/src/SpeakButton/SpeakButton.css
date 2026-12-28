@@ -26,6 +26,7 @@
 }
 
 .ds-speak-button__stage {
+  position: relative;
   display: grid;
   place-items: center;
   inline-size: calc(var(--_size) * var(--ds-speak-button-ring-full));
@@ -99,6 +100,22 @@
 .ds-speak-button__face:where([data-last]) {
   opacity: 0;
   animation: ds-leave var(--ds-motion-fade);
+}
+
+/* Dinleyen karakter yer tutmaz, mikrofon kıpırdamaz. Boyunu ve yerini kalan boşluğu ölçen kod yazar. */
+.ds-speak-button__character {
+  position: absolute;
+  opacity: 0;
+  transition: opacity var(--ds-motion-state);
+  pointer-events: none;
+}
+
+/* Kayıt başlayınca, çizimi hazırsa yerinden doğrulur: çizim gelmeden oynayan hareket boşa giderdi. */
+.ds-speak-button:where([data-phase='listening'], [data-phase='processing']) .ds-speak-button__character:where(:has(.ds-art[data-ready], [data-playing])) {
+  opacity: 1;
+  animation:
+    ds-rise var(--ds-motion-open) backwards,
+    ds-fade var(--ds-motion-fade) backwards;
 }
 
 .ds-speak-button__text {

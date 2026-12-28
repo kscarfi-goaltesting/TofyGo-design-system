@@ -40,6 +40,8 @@ Marka kitabı hareket konusunda net, ama dört yerde kurallar birbirine sığmı
 
 **Dinleme, konuşma ve gösterme hareketleri yalnızca soru ve şık görünmeyen yerde oynar:** sorudan önceki dinleme, yönerge, hikâye. Marka `dinle` için "ses çalarken", `konus` için "Tofy cümleyi söylerken" diyor (`tofygo-hareket-ses-tr.md:51-52`). Bu karar akışa yeni ekran eklemez; öyle bir yer yoksa o görevde Tofy cevaptan sonra gelir.
 
+*Ek, 28 Aralık 2026:* **Tofy çocuk konuşurken dinler: yüzü cevabı göstermez.** Kayıt başlayınca mikrofonun yanında `listen` hareketini yapar, söz duyulunca 100 ms'de söner. Konuşma görevinde şık yoktur ve cevap çocuğun sesindedir; dinleyen yüz doğruyu da yanlışı da söylemez. Bu yüzden yukarıdaki yasağın gerekçesi burada geçmez. Üç şart var: mikrofon ve yazı yerinden oynamaz, Tofy hiçbir yazının üstüne gelmez, 96 pikselden küçük kalacaksa hiç gelmez. Çubuktaki Tofy ancak o söndükten sonra gelir. Yetişkin ekranında yoktur.
+
 **Yüklemede Tofy yok, yalnızca dört parmak dolar.** Marka orada yürüyen Tofy'yi de gösteriyor (`tofygo-hareket-ses-tr.md:61`). Ama o hareketin dosyası 123 KB; bekleme göstergesi kendi dosyasını bekletmemeli.
 
 *Ek, 24 Aralık 2026:* Çocuğun tam ekran beklemesinde (`LoadingState` `lg`) Tofy valiziyle **durur**. Hareket dosyası değil, tek pozdur; kıpırdayan yalnızca dört parmaktır. Küçük boylarda ve yetişkin ekranında Tofy yoktur.
@@ -87,7 +89,7 @@ Dosya adı markanınkidir, değişmez. Prop değeri İngilizcedir; eşleme `core
 | `merhaba` | `hello` | Karşılama |
 | `giris` | `peek-in` | Kart, hikâye ve boş ekran kenarı |
 | `nefes` | `breathe` | `CharacterStage`, iki hareket arasında en az 400 ms |
-| `dinle` | `listen` | Ses çalarken; soru ve şık görünmeyen yerde |
+| `dinle` | `listen` | `SpeakButton`, çocuk konuşurken. Ses çalarken de; soru ve şık görünmeyen yerde |
 | `konus` | `speak` | Aynı yerlerde; kayıtlı İngilizce cümleyle başlar ve biter |
 | `goster` | `point` | Aynı yerlerde; sıradaki adımı ya da ilk kez görülen butonu gösterir |
 | `dogru` | `correct` | `FeedbackBar` |

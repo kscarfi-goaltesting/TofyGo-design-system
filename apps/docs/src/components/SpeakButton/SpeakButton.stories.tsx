@@ -59,7 +59,7 @@ function HelpTry() {
     </Surface>
   );
 }
-/** Üç kez duyulmayan kelime. Örnek yeniden çalar, sonra yavaş çalar ve kelime parçalanır, sonra başka bir yol önerilir. */
+/** Üç kez duyulmayan kelime. Örnek yeniden çalar, sonra yavaş çalar ve kelime parçalanır, sonra başka bir yol önerilir. Kartlı hâli Konuşma ekranındadır. */
 export const Help: Story = {
   render: () => (
     <AppProvider createAudio={long}>
@@ -67,19 +67,22 @@ export const Help: Story = {
     </AppProvider>
   ),
 };
-/** İkinci yardım: kelime parçalara ayrıldı. */
+/** İkinci yardım, kartsız ekranda: kelime butonun altında parçalara ayrıldı. */
 export const Parts: Story = { args: { text: 'umbrella', phase: 'not-heard', misses: 2, parts } };
 /** Üçüncü yardım: başka bir yol. Mikrofon açık kalır, isteyen yeniden dener. */
 export const OtherWay: Story = { args: { text: 'umbrella', phase: 'not-heard', misses: 3, parts } };
 
-/** Konuşmanın bütün hâlleri ve küçük boy. */
+/** Mikrofon tek başına: ekranda başka bir Tofy varsa. */
+export const Alone: Story = { args: { phase: 'listening', level: 0.7, character: false } };
+
+/** Konuşmanın bütün hâlleri ve küçük boy. Tofy tektir: yan yana duran örneklerde gelmez. */
 export const Overview: Story = {
   render: () => (
     <Grid itemWidth="md" gap="md">
       {speakPhases.map((phase) => (
         <Card key={phase}>
           <Stack align="center">
-            <SpeakButton text={`${phase}: I like cats.`} phase={phase} level={0.6} onStart={nothing} onStop={nothing} onSkip={nothing} />
+            <SpeakButton text={`${phase}: I like cats.`} phase={phase} level={0.6} character={false} onStart={nothing} onStop={nothing} onSkip={nothing} />
           </Stack>
         </Card>
       ))}
@@ -92,7 +95,7 @@ export const Overview: Story = {
       ))}
       <Card>
         <Stack align="center">
-          <SpeakButton text="Small: I like cats." size="lg" phase="listening" level={0.3} onStart={nothing} onStop={nothing} />
+          <SpeakButton text="Small: I like cats." size="lg" phase="listening" level={0.3} character={false} onStart={nothing} onStop={nothing} />
         </Stack>
       </Card>
       <Card>

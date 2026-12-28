@@ -320,7 +320,7 @@ export function Glance({ name, part, stories, audience, audiences, sizes, shapes
   const live = Boolean(web && sizes && lead >= 0 && !primary.fixed && !primary.bleed && sizes.rows.every(({ cells }) => Number.parseFloat(String(cells[lead]?.value)) <= sampled));
   const covered = crossed || drawn.length > 1 || live;
   // Açıklama cümlesi her hücrede yinelenmez.
-  const quiet: Args = part.props.some((prop) => prop.name === 'description') ? { description: undefined } : {};
+  const quiet: Args = { ...(part.props.some((prop) => prop.name === 'description') && { description: undefined }), ...row?.args };
   // Zemini olmayan çeşitte (IconButton) boy da köşe de görünmez: boylar ilk, dolu çeşitle çizilir.
   const solid = looks.find(({ args }) => 'variant' in args)?.args;
   // İkonuyla çizilen çeşit (silme) öbürlerinden geniştir.

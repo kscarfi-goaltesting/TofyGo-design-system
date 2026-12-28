@@ -2,7 +2,7 @@ import type { ComponentDoc } from '../../doc.ts';
 
 export default {
   summary: 'Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.',
-  when: ['Karşılamada, boş ekranda, ipucunda ve gün sonunda.', 'Cevapta ve kutlamada: FeedbackBar ile Celebration onu kendisi getirir.', 'Tam ekran anda bir pozla: elinde valiz ya da harita.'],
+  when: ['Karşılamada, boş ekranda, ipucunda ve gün sonunda.', 'Cevapta, kutlamada ve çocuk konuşurken: FeedbackBar, Celebration ve SpeakButton onu kendisi getirir.', 'Tam ekran anda bir pozla: elinde valiz ya da harita.'],
   whenNot: [
     { text: 'Bir şey bekleniyorsa', use: 'Spinner' },
     { text: 'Bağlantı koptuysa: haritalı Tofy onun içindedir', use: 'OfflineState' },
@@ -24,6 +24,7 @@ export default {
   behavior: [
     { topic: 'Tek hareket', text: 'Aynı anda bir Tofy oynar. İkincisi varsa duran karede bekler.' },
     { topic: 'Beklerken', text: 'Çizim inerken ve `delay` süresince Tofy hareketin başladığı duruşta durur. `peek-in` ve `pass-by` kenardan gelir: gelene kadar sahne boştur.' },
+    { topic: 'Çocuk konuşurken', text: 'Tofy çocuk konuşurken dinler: yüzü cevabı göstermez. `SpeakButton` onu mikrofonun yanına getirir, söz duyulunca götürür.' },
     { topic: 'Bitince', text: 'Tofy bir tur nefes alır. `stamp`, `jump`, `peek-in` ve `pass-by` son karesinde kalır: basılan iz silinmez, Tofy’nin boyu sıçramaz.' },
     { topic: 'Dokununca', text: 'Süren hareket hemen biter, `onEnd` çağrılır. `interactive` ise Tofy el sallar; ödülü ve sayacı yoktur.' },
     { topic: 'Okurken', text: '`paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur.' },
@@ -57,5 +58,5 @@ export default {
     says: ['Tofy smiles and waves, image', 'Tofy holds out a purple passport, image', 'Say hi to Tofy, button'],
     notes: ['Süs olan yerde `alt=""` ver, okuyucu atlasın.', 'Kendiliğinden başlayan hareket beş saniyeyi geçmez.', 'Saniyede üçten fazla parlama yoktur.'],
   },
-  related: ['SpeechBubble', 'FeedbackBar', 'Celebration', 'HintButton'],
+  related: ['SpeechBubble', 'FeedbackBar', 'SpeakButton', 'Celebration', 'HintButton'],
 } satisfies ComponentDoc;

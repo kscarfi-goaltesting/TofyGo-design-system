@@ -381,7 +381,17 @@ async function screens(): Promise<Outcome> {
     ],
     konusma: [
       ['Tofy konuşmadan önce ekranda değil', async (p) => { await see(p, 'Listen, then say it.'); if (await p.locator('.ds-character-stage').count()) throw new Error('Tofy söz söylenmeden ekranda'); }],
-      ['birinci duyulmayış', async (p) => { await press(p, /^Tap and say/); await see(p, /Your turn/); await press(p, 'Tap when you finish'); await see(p, 'Let’s say it once more.'); }],
+      ['çocuk konuşurken Tofy mikrofonun yanında dinler, mikrofon yerinden oynamaz', async (p) => {
+        const placeOf = async (name: string | RegExp) => { const { x, y } = (await p.getByRole('button', { name }).first().boundingBox())!; return `${Math.round(x)}, ${Math.round(y)}`; };
+        const before = await placeOf(/^Tap and say/);
+        await press(p, /^Tap and say/);
+        await see(p, /Your turn/);
+        await p.locator('.ds-speak-button__character, img[src*="/listen"], svg > g[clip-path*="__lottie_element"]').first().waitFor();
+        await p.waitForTimeout(600);
+        const after = await placeOf('Tap when you finish');
+        if (after !== before) throw new Error(`mikrofon ${before} yerinden ${after} yerine kaydı`);
+      }],
+      ['birinci duyulmayış', async (p) => { await press(p, 'Tap when you finish'); await see(p, 'Let’s say it once more.'); }],
       ['ikinci duyulmayış, kelime parçalanır', async (p) => { await p.waitForTimeout(2200); await press(p, /^Tap and say/); await see(p, /Your turn/); await press(p, 'Tap when you finish'); await see(p, 'Let’s say it slowly.'); await see(p, 'brel'); }],
       ['duyulur', async (p) => { await p.waitForTimeout(2600); await press(p, /^Tap and say/); await see(p, /Your turn/); await press(p, 'Tap when you finish'); await see(p, /That.s .umbrella/); }],
       ['sonraki kelime', async (p) => { await press(p, 'Next'); await see(p, 'suitcase'); }],
