@@ -1,0 +1,46 @@
+/* Kabı, perdesi ve hareketi `internal/overlay.css` içindedir. Dar pencerede genişlik ekranındır. */
+.ds-alert-dialog {
+  --_width: var(--ds-alert-dialog-width);
+}
+
+/* Hata satırı butonların hemen üstündedir: liste uzayıp kaysa da görünür. */
+.ds-alert-dialog__foot {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  gap: var(--ds-overlay-gap);
+  min-inline-size: 0;
+}
+
+.ds-alert-dialog__failed {
+  display: flex;
+  gap: var(--ds-alert-dialog-gap);
+  margin: 0;
+  color: var(--ds-text-danger);
+}
+
+.ds-alert-dialog__failed:where(:not([data-waiting])) {
+  animation: ds-fade var(--ds-motion-fade) backwards;
+}
+
+.ds-alert-dialog__failed:where([data-waiting]) {
+  visibility: hidden;
+}
+
+/* Sığmayan buton üst satıra çıkar: vazgeçmek her zaman en altta, parmağa yakındır. Odak sırası da onunla başlar. */
+.ds-alert-dialog__actions {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  gap: var(--ds-overlay-gap);
+  justify-content: flex-end;
+}
+
+.ds-alert-dialog__actions > * {
+  flex: 1 1 auto;
+}
+
+@container (min-width: token(breakpoint.sm)) {
+  .ds-alert-dialog__actions > * {
+    flex: 0 1 auto;
+  }
+}
