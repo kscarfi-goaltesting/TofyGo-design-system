@@ -45,7 +45,7 @@ export const Adult: Story = { args: { value: 'journey' }, parameters: { bleed: t
 export const InScreen: Story = {
   render: (args) => (
     <Stack gap="none" align="stretch">
-      <Surface tone="page" emblem="top-right">
+      <Surface tone="page">
         <Stack gap="lg">
           <Heading level={1}>Hi, Deniz!</Heading>
           <Card>

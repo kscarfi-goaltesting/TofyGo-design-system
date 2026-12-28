@@ -1,23 +1,14 @@
 {
-  "$description": "VisitedDays: haftanın yedi izi",
+  "$description": "VisitedDays: haftanın yedi damgası",
   "visited-days": {
     "spot": {
       "$type": "dimension",
-      "$description": "Bir günün izinin en geniş yeri. Dar kapta yedisi birlikte daralır",
+      "$description": "Bir günün damgasının en geniş yeri. Dar kapta yedisi birlikte daralır",
       "md": {
         "$value": "{ref.size.40}"
       },
       "lg": {
         "$value": "{ref.size.56}"
-      }
-    },
-    "emblem": {
-      "$type": "dimension",
-      "md": {
-        "$value": "{ref.size.28}"
-      },
-      "lg": {
-        "$value": "{ref.size.40}"
       }
     },
     "gap": {
@@ -28,23 +19,20 @@
       "$type": "dimension",
       "$value": "{space.xs}"
     },
-    "sway": {
-      "$type": "dimension",
-      "$description": "İzler sırayla aşağı ve yukarı basar: yürüyen bir yol",
-      "md": {
-        "$value": "{ref.size.4}"
-      },
-      "lg": {
-        "$value": "{ref.size.8}"
-      }
-    },
     "full": {
       "$type": "color",
-      "$value": "{fill.progress.full}"
+      "$value": "{fill.progress.full}",
+      "$description": "Gelinen günün damgası"
+    },
+    "on-full": {
+      "$type": "color",
+      "$description": "Damganın içindeki tik",
+      "$value": "{text.on-primary}"
     },
     "empty": {
       "$type": "color",
-      "$value": "{fill.progress.empty}"
+      "$value": "{fill.progress.empty}",
+      "$description": "Gelinmeyen gün. Eksik gibi durmaz, sakin bir tondur"
     },
     "today": {
       "$type": "color",

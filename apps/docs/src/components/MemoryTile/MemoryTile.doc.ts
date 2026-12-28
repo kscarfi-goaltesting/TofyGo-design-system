@@ -11,7 +11,7 @@ export default {
   anatomy: {
     story: 'Matched',
     parts: [
-      { name: 'Taş', selector: '.ds-memory-tile__card', text: 'Kapalı yüzünde dev pati izi vardır. Bütün kapalı taşlar aynıdır.' },
+      { name: 'Taş', selector: '.ds-memory-tile__card', text: 'Kapalı yüzünde damga biçimi vardır. Bütün kapalı taşlar aynıdır.' },
       { name: 'Çizim', selector: '.ds-memory-tile__face .ds-word-face__art', text: 'Yalnızca taş açıkken görünür. Eşi çizim yerine kelime taşır.' },
       { name: 'Kelime', selector: '.ds-memory-tile__face .ds-word-face__text', text: 'Çift bulununca çizimin altında belirir.' },
       { name: 'İşaret', selector: '.ds-face-badge__pill', text: 'Bulunan çiftin sağ üst köşesindeki onay.' },

@@ -11,7 +11,7 @@ export default {
   anatomy: {
     story: 'WithAudio',
     parts: [
-      { name: 'Kart', selector: '.ds-flash-card__card', text: 'Tek renkli büyük yüzey. Sağ alt köşesinden pati izi taşar.' },
+      { name: 'Kart', selector: '.ds-flash-card__card', text: 'Tek renkli büyük yüzey. Üstünde yalnızca öğretilen kelime durur.' },
       { name: 'Çizim', selector: '.ds-flash-card__face .ds-word-face__art', text: 'Kelimenin çizimi. Çalarken kalkar.' },
       { name: 'Kelime', selector: '.ds-flash-card__face .ds-word-face__text', text: 'Öğretilen kelime, Atkinson ile.' },
       { name: 'Dönme işareti', selector: '.ds-flash-card__hint', text: 'Kartın arkası olduğunu gösterir.' },
@@ -26,7 +26,6 @@ export default {
   behavior: [
     { topic: 'Dokunma', text: 'Kartın her yeri çevirir. Yeniden dokununca ön yüze döner.' },
     { topic: 'Boy', text: 'En az 400 px yüksektir. Alçak ekranda ekranın yarısına iner ve çizimi küçülür, alttaki butona yer kalır.' },
-    { topic: 'Pati izi', text: 'Yazının altında kalan boşluktadır, yazıya ve butona değmez. Yazı uzayınca küçülür, yer kalmayınca çizilmez.' },
     { topic: 'Dar kap', text: 'Kart kabını doldurur ve onunla daralır. Geniş yerde 400 px’te durur.' },
     { topic: 'Dil', text: 'Arka yüz Türkçeyse `backLang="tr"` verilir; ekran okuyucu onu Türkçe okur.' },
     { topic: 'Deste', text: '"Again" ve "I know it" butonları kartın dışındadır; sırayı uygulama yönetir.' },

@@ -2,18 +2,19 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { totalVisitedDays, useLocale, useMessages, VisitedDaysTexts, visitedWeek, weekdayNames, type VisitedDaysProps as CoreVisitedDaysProps } from '@ds/core';
+import { CheckIcon } from '@ds/icons';
+import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { useRowItem } from '../internal/container.tsx';
-import { animate, fade, settleFrom } from '../internal/motion.ts';
+import { InkContext } from '../internal/ink.ts';
+import { animate, fade, fadeOut } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { EmblemPrint, emblemRatio } from '../internal/emblem.tsx';
 import { shareOf, useRuler } from '../internal/room.tsx';
-import { fromTokens } from '../internal/styles.ts';
+import { StampShape } from '../internal/stamp-shape.tsx';
 import { useTextScale } from '../internal/text-scale.ts';
+import { stampIn } from '../internal/word-face.tsx';
 
 export interface VisitedDaysProps extends CoreVisitedDaysProps, NativeProps {}
-
-const settle = fromTokens((t) => settleFrom(t.scale.mark));
 
 export function VisitedDays({ days, today, total, size = 'md', testID, style, ref }: VisitedDaysProps) {
   const messages = useMessages(VisitedDaysTexts);
@@ -21,9 +22,9 @@ export function VisitedDays({ days, today, total, size = 'md', testID, style, re
   const t = useTokens();
   const token = t.visitedDays;
   const rowItem = useRowItem();
-  // Açılışta duran izler kıpırdamaz, yalnızca gözün önünde basılan iz oynar.
+  // Açılışta duran damgalar kıpırdamaz, yalnızca gözün önünde basılan oynar.
   const [known] = useState(days);
-  // Dar kapta yedi yer birlikte daralır; iz yerinin içinde kalır.
+  // Dar kapta yedi yer birlikte daralır; tik damgayla birlikte küçülür.
   const [width, setWidth] = useState(0);
   const names = weekdayNames(locale);
   const short = weekdayNames(locale, 'short');
@@ -40,10 +41,8 @@ export function VisitedDays({ days, today, total, size = 'md', testID, style, re
   /** Sütunun istediği en: alt satırda duran gün de sayılır. */
   const needs = least.slice(0, inRow).map((_, column) => Math.max(...least.filter((_, index) => index % inRow === column)));
   const share = Math.floor(shareOf(needs, room - (inRow - 1) * gap));
-  // Kap daha açılmamışken en birkaç pikseldir: eksi boylu iz çizilmez.
+  // Kap daha açılmamışken en birkaç pikseldir: eksi boylu damga çizilmez.
   const spot = Math.max(0, Math.min(share, token.spot[size]));
-  const inner = Math.max(0, spot - 2 * t.lineWidth.control);
-  const sway = token.sway[size];
   return (
     <View ref={ref} testID={testID} style={[{ gap: t.space.sm }, rowItem, style]}>
       <Text style={[t.type.bodyStrong, { color: t.text.default }]}>{messages.total(total ?? totalVisitedDays(days))}</Text>
@@ -52,22 +51,27 @@ export function VisitedDays({ days, today, total, size = 'md', testID, style, re
         {visitedWeek(days, today).map(({ day, weekday, visited, isToday }) => {
           const name = names[weekday]!;
           const said = isToday ? (visited ? messages.todayVisited(name) : messages.today(name)) : visited ? messages.visited(name) : name;
-          const waiting = isToday && !visited;
-          const emblem = waiting ? inner * 0.6 : Math.min(inner, token.emblem[size]);
           const isNew = visited && !known.includes(day);
           return (
             <View key={day} role="listitem" accessible aria-label={said} style={[styles.day, { width: Math.max(spot, share, needs[weekday % inRow]!), gap: token.textGap }]}>
-              {/* Bugünün boş yeri, basılmamış damga gibi kesik çizgiyle bekler. */}
-              <View style={[styles.spot, { width: spot, height: spot, borderRadius: spot / 2, borderWidth: t.lineWidth.control, borderColor: waiting ? token.today : 'transparent' }]}>
-                {/* Sol ayak, sağ ayak: izler yürüyen bir yol gibi dizilir. */}
-                <View style={{ width: emblem, height: emblem / emblemRatio, transform: [{ translateY: waiting ? 0 : weekday % 2 ? -sway : sway }] }}>
-                  <EmblemPrint size={emblem} color={token.empty} />
-                  {visited && (
-                    <Animated.View style={[StyleSheet.absoluteFill, isNew && animate([settle(t), t.motion.place], [fade, t.motion.fade])]}>
-                      <EmblemPrint size={emblem} color={token.full} />
-                    </Animated.View>
-                  )}
-                </View>
+              {/* Damgalar elle basılmış gibi bir sola bir sağa yatar. Boş yer de aynı açıyla bekler, damga tam üstüne iner. */}
+              <View style={{ width: spot, height: spot, transform: [{ rotate: `${(t.tilt.stamp * (weekday % 2 ? 1 : -1)) / 2}deg` }] }}>
+                {/* Bugünün boş yeri, basılmamış damga gibi kesik çizgiyle bekler. Yeni damga onun üstüne basılır. */}
+                {(!visited || isNew) && (
+                  <Animated.View style={isNew && animate([fadeOut, t.motion.place])}>
+                    <StampShape waiting={isToday} size={spot} color={isToday ? token.today : token.empty} />
+                  </Animated.View>
+                )}
+                {visited && (
+                  <Animated.View style={[StyleSheet.absoluteFill, isNew && animate([stampIn(t), t.motion.place], [fade, t.motion.fade])]}>
+                    <StampShape size={spot} color={token.full} />
+                    <View style={[StyleSheet.absoluteFill, styles.mark]}>
+                      <InkContext value={token.onFull}>
+                        <Icon icon={CheckIcon} size={size === 'lg' ? 'md' : 'sm'} tone="inherit" />
+                      </InkContext>
+                    </View>
+                  </Animated.View>
+                )}
               </View>
               <Text numberOfLines={1} style={isToday ? [t.type.helperStrong, { color: t.text.default }] : [t.type.helper, { color: t.text.soft }]}>
                 {short[weekday]}
@@ -83,5 +87,5 @@ export function VisitedDays({ days, today, total, size = 'md', testID, style, re
 const styles = StyleSheet.create({
   week: { flexDirection: 'row', flexWrap: 'wrap' },
   day: { alignItems: 'center' },
-  spot: { alignItems: 'center', justifyContent: 'center', borderStyle: 'dashed' },
+  mark: { alignItems: 'center', justifyContent: 'center' },
 });

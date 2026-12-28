@@ -4,7 +4,6 @@ import { isDrawnCity, stampBox, stampFrame, stampOutline, StampTexts, stampTurn,
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
 import { usePlaying } from '../internal/playing.ts';
-import { EmblemGlyph } from '../internal/emblem.tsx';
 import { SvgArt } from '../internal/SvgArt.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 
@@ -44,7 +43,6 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
             <svg viewBox={`0 0 ${stampBox} ${stampBox}`} aria-hidden="true" focusable="false">
               <path d={stampOutline} />
             </svg>
-            <EmblemGlyph flat />
           </span>
         )}
         {stamped && (isDrawnCity(city) ? <SvgArt className="ds-stamp__print" name={art} load={() => load(city)} /> : <Plain name={name} />)}

@@ -6,10 +6,11 @@ import { useApp } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { isOutside, linkClick } from '../internal/link.ts';
 import { usePress } from '../internal/press.ts';
+import { StampShape } from '../internal/stamp-shape.tsx';
 import { SvgArt } from '../internal/SvgArt.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 import { Whole } from '../internal/whole.tsx';
-import { FaceBadge, FaceEmblem } from '../internal/word-face.tsx';
+import { FaceBadge } from '../internal/word-face.tsx';
 
 export interface GameCardProps extends CoreGameCardProps, WebProps {}
 
@@ -21,7 +22,17 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
   if (blocked) warnOnce(`link:${href}`, `Çocuk ekranında dış bağlantı açılmaz, kart basılmaz çizildi: ${href}.`);
   const Tag = href !== undefined && !blocked ? 'a' : onPress ? 'button' : 'div';
   const open = Tag !== 'div';
-  const art: ReactNode = word ? <SvgArt name={word} load={() => loadWord(word)} className="ds-game-card__drawing" /> : icon && <Icon icon={icon} size="lg" tone="inherit" />;
+  // İkon da bir damgadır: markanın damga biçiminde, kartın renginin bir ton yanında durur.
+  const art: ReactNode = word ? (
+    <SvgArt name={word} load={() => loadWord(word)} className="ds-game-card__drawing" />
+  ) : (
+    icon && (
+      <span className="ds-game-card__tile">
+        <StampShape />
+        <Icon icon={icon} size={size === 'lg' ? 'lg' : 'md'} tone="inherit" />
+      </span>
+    )
+  );
   const root = {
     className: cx('ds-game-card', open && 'ds-press', className),
     'data-size': size,
@@ -33,14 +44,11 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
   };
   const inside = (
     <>
-      <span className="ds-game-card__stage" data-art={word ? 'drawing' : icon && 'icon'}>
-        <FaceEmblem corner={size === 'lg' ? 'bottom' : 'top'} />
-        {art && (
-          <span className="ds-game-card__art" data-lag={presses > 0 ? (presses % 2) + 1 : undefined}>
-            {art}
-          </span>
-        )}
-      </span>
+      {art && (
+        <span className="ds-game-card__art" data-lag={presses > 0 ? (presses % 2) + 1 : undefined}>
+          {art}
+        </span>
+      )}
       <span className="ds-game-card__text">
         <span className="ds-game-card__title">
           <Whole letter={titleLetterWidth}>{title}</Whole>

@@ -36,7 +36,7 @@ export function VideoPlayer({ title, level = 3, source, captions, poster, onEnd,
   return (
     <div ref={useMergedRef(ref, root)} id={id} role="group" aria-label={title} className={cx('ds-video-player', className)} data-full={full || undefined} data-testid={testID} onPointerMove={wake} onPointerDown={wake}>
       {/* Kapak görseli yoksa bütün kart tek gece yüzeyidir ve köşesinden dev amblem taşar. */}
-      <Surface tone="finale" emblem={covered ? 'none' : 'top-right'} rounded={!full} fill={full} padding="none" className={covered ? 'ds-video-player__under' : undefined}>
+      <Surface tone="finale" rounded={!full} fill={full} padding="none" className={covered ? 'ds-video-player__under' : undefined}>
         <div className="ds-video-player__picture" data-started={started || undefined}>
           <video ref={video} className="ds-video-player__video" src={String(source)} poster={poster === undefined ? undefined : String(poster)} preload="none" playsInline muted={muted} aria-hidden="true" tabIndex={-1}>
             {captions.map(({ source: file, lang, label }) => (

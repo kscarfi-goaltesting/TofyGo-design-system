@@ -83,7 +83,6 @@ export function VideoPlayer({ title, level = 3, source, captions, poster, onEnd,
       <RowContext value={false}>
         <Surface
           tone="finale"
-          emblem={covered ? 'none' : 'top-right'}
           rounded={!full}
           fill={full}
           padding="none"

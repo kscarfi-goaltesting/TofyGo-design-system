@@ -13,7 +13,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { useTextScale } from '../internal/text-scale.ts';
 import { ListenButton, useWordAudio } from '../internal/word-audio.tsx';
-import { FaceEmblem, WordFace } from '../internal/word-face.tsx';
+import { WordFace } from '../internal/word-face.tsx';
 
 export interface FlashCardProps extends CoreFlashCardProps, NativeProps {}
 
@@ -48,23 +48,6 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
       <Icon icon={FlashcardsIcon} size="md" />
     </View>
   );
-  // Yazının üstünde ve altında kalan eşit boşluk. İz alttakinde durur: yazı izin yerine hiç giremez, uzadıkça iz küçülür.
-  const room = !sound.failed && <View style={styles.room} />;
-  const emblemRoom = (color: string) =>
-    !sound.failed && (
-      <View style={styles.room}>
-        <FaceEmblem
-          corner="bottom"
-          color={color}
-          radius={token.radius}
-          style={[
-            { top: t.space.xs, bottom: -face.paddingBottom, start: 0, end: -token.padding },
-            // Dinle butonu varsa iz onun sağında kalır.
-            sound.has && { start: '50%', marginStart: t.audioButton.size.md / 2 + token.gap },
-          ]}
-        />
-      </View>
-    );
   return (
     <View style={[upTo, style]}>
       <PressBox
@@ -85,19 +68,15 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
             motion={t.motion.flip}
             front={
               <View style={[styles.face, face, { backgroundColor: token.front.fill }]}>
-                {room}
                 <WordFace text={text} word={word} source={source} size="lg" art={Math.min(t.wordFace.art.lg, token.tallest.picture * screen)} speaking={sound.speaking} />
-                {emblemRoom(token.front.emblem)}
                 {hint}
               </View>
             }
             back={
               <View style={[styles.face, face, { backgroundColor: token.back.fill }]}>
-                {room}
                 <Text accessibilityLanguage={backLang} style={[token.backType, styles.meaning, { color: t.text.default }]}>
                   {back}
                 </Text>
-                {emblemRoom(token.back.emblem)}
                 {hint}
               </View>
             }
@@ -118,7 +97,6 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
 
 const styles = StyleSheet.create({
   face: { alignItems: 'center', justifyContent: 'center' },
-  room: { flexGrow: 1, flexShrink: 1, flexBasis: 0, alignSelf: 'stretch' },
   meaning: { textAlign: 'center' },
   hint: { position: 'absolute' },
   audio: { position: 'absolute', alignSelf: 'center' },

@@ -8,6 +8,7 @@
   --_height: var(--ds-memory-tile-height-md);
   --_padding: var(--ds-memory-tile-padding-md);
   --_radius: var(--ds-memory-tile-radius-md);
+  --_place: var(--ds-memory-tile-place-md);
   --_turn: var(--ds-motion-flip-small);
 }
 
@@ -16,6 +17,7 @@
   --_height: var(--ds-memory-tile-height-lg);
   --_padding: var(--ds-memory-tile-padding-lg);
   --_radius: var(--ds-memory-tile-radius-lg);
+  --_place: var(--ds-memory-tile-place-lg);
 }
 
 .ds-memory-tile:where([data-second]:not([data-cut])) :where(.ds-face-badge) {
@@ -76,11 +78,13 @@
 
 .ds-memory-tile__face--closed {
   background-color: var(--ds-memory-tile-back-fill);
-  --_empty: var(--ds-memory-tile-back-emblem);
 }
 
-.ds-memory-tile__face--closed :where(.ds-face-emblem) {
-  border-radius: calc(var(--_radius) - var(--_line));
+/* Kapalı yüzün ortasında markanın damga biçimi, elle basılmış gibi hafif eğik. */
+.ds-memory-tile__place {
+  inline-size: var(--_place);
+  rotate: calc(var(--ds-tilt-mark) * -1deg);
+  --_shape: var(--ds-memory-tile-back-place);
 }
 
 .ds-memory-tile__tone {

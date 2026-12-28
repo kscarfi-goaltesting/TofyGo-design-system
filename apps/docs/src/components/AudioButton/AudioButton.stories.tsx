@@ -51,7 +51,7 @@ export const Overview: Story = {
   render: () => (
     <Stack gap="lg">
       <Grid itemWidth="lg">
-        <Surface tone="notice" emblem="top-right" rounded>
+        <Surface tone="notice" rounded>
           <Stack gap="sm">
             <Image source={words.umbrella} alt="An umbrella" ratio="4:3" fit="contain" corner="none" />
             <Text size="word" align="center">

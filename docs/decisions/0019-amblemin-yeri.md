@@ -21,13 +21,13 @@ Bir imza her satırın sonuna atılınca imza olmaktan çıkar. Marka kitabı da
 | `SkillProgress` | Şehrin dört becerisi, dört parça |
 | `JourneyMap` | İki şehir arasındaki yol |
 | `LessonProgress` | Çubuğun ucunda tek pati: çocuğun bulunduğu yer |
-| `Stamp`, boş hâli | Damganın basılacağı yer |
 | `HiddenObject` | Bulunan nesnenin izi |
 | `Spinner`, `LoadingState`, `PullToRefresh` | Bekleme |
 | `ScreenTransition`, `AppOpening` | Geçiş ve açılış |
 | `Avatar` | Adı yazılmamış çocuk |
+| `EmptyState` | Kendi ikonu verilmeyen boş durum |
 
-**3. Ekranda patinin tek işi olur.** Beceri patisi duran ekranda günler pati değildir. Yol patilerle çizilmişse duraklar boştur.
+**3. Ekranda patinin tek işi olur.** Beceri patisi duran ekranda günler pati değildir. Yol patilerle çizilmişse duraklar damgadır.
 
 **4. Tekrar eden parça pati taşımaz.** Kart, liste satırı, takvim günü ve menü başlığı yan yana dizilir; pati taşısalar duvar kâğıdı olur.
 
@@ -40,7 +40,8 @@ Bir imza her satırın sonuna atılınca imza olmaktan çıkar. Marka kitabı da
 | Görev ekranlarının zemini | Köşede dev iz | Düz renk. Görsel iş sahnede, çizimde ve Tofy'dedir |
 | Kutlama, veda, çevrimdışı | Köşede dev iz | Düz renk, daha büyük Tofy ([0020](0020-karakterin-boyu.md)) |
 | `GameCard` | Köşede iz | İkon damga biçimli bir yere oturur |
-| `MemoryTile`, kapalı yüz | Köşede iz | Ortada kesik çizgili boş yer: çizim oraya gelecek |
+| `MemoryTile`, kapalı yüz | Köşede iz | Ortada damga biçimi, ton üstüne ton |
+| `Stamp`, boş hâli | Kesik çizgi içinde soluk pati | Yalnızca kesik çizgi |
 | `FlashCard`, `AudioPlayer`, `VideoPlayer` | Köşede iz | Düz renk |
 | `VisitedDays` | Yedi pati | Yedi küçük damga; gidilen gün tiklidir |
 | `LessonProgress` | Her adımda bir pati | Çubuğun ucunda tek pati |

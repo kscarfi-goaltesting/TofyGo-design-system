@@ -9,7 +9,7 @@ import { VisitedDays } from './VisitedDays.tsx';
 const today = '2026-12-23';
 
 describe('VisitedDays', () => {
-  it('pazartesiden pazara yedi iz okur, gelinmeyen günü adıyla bırakır', async () => {
+  it('pazartesiden pazara yedi gün okur, gelinmeyen günü adıyla bırakır', async () => {
     const { container, getByRole } = await render(<VisitedDays days={['2026-12-21', today]} today={today} />);
     await expect.element(getByRole('list', { name: 'This week' })).toBeVisible();
     const said = [...container.querySelectorAll('li')].map((day) => day.querySelector('.ds-hidden')!.textContent);
@@ -28,7 +28,7 @@ describe('VisitedDays', () => {
     expect(container.querySelector('p')!.textContent).toBe('23 days on the road');
   });
 
-  it('yalnızca gözün önünde basılan iz oynar', async () => {
+  it('yalnızca gözün önünde basılan damga oynar', async () => {
     const { container, update } = await render(<VisitedDays days={['2026-12-21']} today={today} />);
     expect(container.querySelector('[data-new]')).toBeNull();
     await update(<VisitedDays days={['2026-12-21', today]} today={today} />);
@@ -36,16 +36,36 @@ describe('VisitedDays', () => {
     expect(container.querySelector('[data-new]')!.hasAttribute('data-today')).toBe(true);
   });
 
-  it('yeni iz boş izin üstüne basılır: basılırken günün yeri boş kalmaz', async () => {
+  it('yeni damga boş yerin tam üstüne basılır: basılırken günün yeri boş kalmaz', async () => {
     const { container, update } = await render(<VisitedDays days={['2026-12-21']} today={today} />);
     await update(<VisitedDays days={['2026-12-21', today]} today={today} />);
-    const [rest, print] = container.querySelectorAll('[data-new] .ds-emblem');
-    expect(print!.getAnimations()).toHaveLength(2);
-    expect(rest!.getAnimations({ subtree: true })).toEqual([]);
-    expect(getComputedStyle(rest!).opacity).toBe('1');
-    // İkisi üst üstedir: iz oturunca altındaki görünmez.
-    for (const motion of print!.getAnimations()) motion.finish();
-    expect(rest!.getBoundingClientRect()).toEqual(print!.getBoundingClientRect());
+    const place = container.querySelector('[data-new] .ds-visited-days__spot > .ds-stamp-shape')!;
+    const stamp = container.querySelector('[data-new] .ds-visited-days__stamp')!;
+    expect(place.hasAttribute('data-waiting')).toBe(true);
+    expect([place.getAnimations(), stamp.getAnimations()].map(({ length }) => length)).toEqual([1, 2]);
+    for (const motion of [...stamp.getAnimations(), ...place.getAnimations()]) motion.finish();
+    // Damga oturunca altındaki kesik çizgi görünmez.
+    expect(getComputedStyle(place).opacity).toBe('0');
+    expect(stamp.querySelector('.ds-stamp-shape')!.getBoundingClientRect()).toEqual(place.getBoundingClientRect());
+  });
+
+  it('gelinen gün dolu damgadır ve tik taşır, tik damgadan taşmaz', async () => {
+    for (const [size, inlineSize] of [['md', 400], ['lg', 400], ['md', 200]] as const) {
+      const { container, unmount } = await render(
+        <div style={{ inlineSize }}>
+          <VisitedDays days={['2026-12-21', today]} today={today} size={size} />
+        </div>,
+      );
+      const stamps = [...container.querySelectorAll('.ds-visited-days__stamp')];
+      expect(container.querySelectorAll('.ds-icon')).toHaveLength(2);
+      for (const stamp of stamps) {
+        const [shape, tick] = [stamp.querySelector('.ds-stamp-shape')!, stamp.querySelector('.ds-icon')!].map((part) => part.getBoundingClientRect());
+        expect(tick!.width).toBeLessThan(shape!.width * 0.8);
+        expect((tick!.left + tick!.right) / 2).toBeCloseTo((shape!.left + shape!.right) / 2, 0);
+        expect((tick!.top + tick!.bottom) / 2).toBeCloseTo((shape!.top + shape!.bottom) / 2, 0);
+      }
+      await unmount();
+    }
   });
 
   it('dar kapta yedisi birlikte daralır, taşmaz', async () => {
@@ -99,16 +119,18 @@ describe('VisitedDays', () => {
     expect(week.offsetWidth).toBe(240);
   });
 
-  it('kesik halka yalnızca daha gelinmemiş bugündedir, yüksek karşıtlıkta da', async () => {
-    const rings = (container: Element) => [...container.querySelectorAll('.ds-visited-days__spot')].map((spot) => getComputedStyle(spot).borderTopStyle === 'dashed');
+  it('kesik çizgi yalnızca daha gelinmemiş bugündedir, yüksek karşıtlıkta da', async () => {
     const { container } = await render(<VisitedDays days={['2026-12-21']} today={today} />);
-    expect(rings(container)).toEqual([false, false, true, false, false, false, false]);
+    const shapes = () => [...container.querySelectorAll('.ds-visited-days__day')].map((day) => getComputedStyle(day.querySelector('.ds-stamp-shape path')!));
+    const dashed = () => shapes().map(({ strokeDasharray }) => strokeDasharray !== 'none');
+    expect(dashed()).toEqual([false, false, true, false, false, false, false]);
     if (!canForceColors) return;
     await withForcedColors(async () => {
-      expect(rings(container)).toEqual([false, false, true, false, false, false, false]);
-      const [came, not] = container.querySelectorAll('.ds-emblem');
-      expect(getComputedStyle(came!.querySelector('.ds-emblem__full')!).fill).not.toBe('none');
-      expect(getComputedStyle(not!.querySelector('.ds-emblem__segment > :first-child')!).fill).toBe('none');
+      expect(dashed()).toEqual([false, false, true, false, false, false, false]);
+      // Gelinen gün dolu kalır, gelinmeyen günün yalnız kenarı çizilir.
+      const [came, not] = shapes();
+      expect(came!.fill).not.toBe('none');
+      expect(not!.fill).toBe('none');
     });
   });
 });

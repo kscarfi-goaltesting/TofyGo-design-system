@@ -177,61 +177,6 @@
   animation: ds-turn var(--ds-motion-icon) var(--_delay) backwards;
 }
 
-/* Dev iz: yazısız kart yüzünde köşeden taşar. */
-.ds-face-emblem {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  overflow: hidden;
-  container: ds-emblem / size;
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-.ds-face-emblem :where(.ds-emblem) {
-  position: absolute;
-  inset-block-end: -28cqmin;
-  inset-inline-end: -34cqmin;
-  inline-size: 120cqmin;
-  transform: rotate(calc(var(--ds-tilt-emblem) * -1deg));
-}
-
-/*
- * Yazılı kartta iz yazının durmadığı köşede kalır: iki parça ve gövdenin kenarı görünür, parçalar kartın içine bakar.
- * Kabı kartın boş kalan yeridir; yazı uzayınca kap daralır, iz onunla küçülür, sığmayınca çizilmez.
- */
-.ds-face-emblem:where([data-corner]) {
-  border-radius: 0;
-  border-end-end-radius: var(--_radius);
-  --_most: var(--ds-word-face-emblem-bottom);
-}
-
-.ds-face-emblem:where([data-corner='top']) {
-  border-radius: 0;
-  border-start-end-radius: var(--_radius);
-  --_most: var(--ds-word-face-emblem-top);
-}
-
-.ds-face-emblem:where([data-corner]) .ds-emblem {
-  inset-block-end: calc(var(--_print) * -0.175);
-  inset-inline-end: calc(var(--_print) * -0.55);
-  inline-size: var(--_print);
-  /* token-dışı: çizimin kendi oranı. Eninin yüzde 45'i ile yüzde 62'si kartın içinde kalır */
-  --_print: min(var(--_most), 240cqi, 180cqb);
-}
-
-.ds-face-emblem:where([data-corner='top']) .ds-emblem {
-  inset-block: calc(var(--_print) * -0.175) auto;
-  transform: scaleY(-1) rotate(calc(var(--ds-tilt-emblem) * -1deg));
-}
-
-/* token-dışı: bundan küçük iz amblem diye okunmaz */
-@container ds-emblem (max-width: 40px) or (max-height: 56px) {
-  .ds-face-emblem:where([data-corner]) .ds-emblem {
-    display: none;
-  }
-}
-
 /* Eşleşen kart bir kez basar: iner ve yerine oturur. */
 @keyframes ds-pat {
   40% {

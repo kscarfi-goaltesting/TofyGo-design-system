@@ -2,7 +2,6 @@ import { gameCardSizes } from '@ds/core';
 import { FlashcardsIcon } from '@ds/icons';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
-import { emblemHits, expectEmblem } from '../../test/emblem.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Grid } from '../Grid/Grid.tsx';
 import { GameCard } from './GameCard.tsx';
@@ -85,10 +84,9 @@ describe('GameCard', () => {
     expect(widths).toEqual([342, 342]);
   });
 
-  it('amblem izi yazının altına girmez, dar kartta sağ üst köşededir', async () => {
+  it('ikon markanın damga biçiminde durur, hiçbir genişlikte yazıya değmez; kartta amblem yoktur', async () => {
     const titles = [
       ['Flashcards', 'Turn a card.'],
-      ['Hidden Objects', 'Look for hidden things.'],
       ['Match the Words with the Right Pictures', 'Touch a picture, then touch its word.'],
     ] as const;
     for (const size of gameCardSizes)
@@ -99,11 +97,14 @@ describe('GameCard', () => {
               <GameCard size={size} title={title} description={description} icon={FlashcardsIcon} done onPress={() => {}} />
             </div>,
           );
-          expect({ size, width, hits: emblemHits(container, '.ds-game-card__title, .ds-game-card__description') }).toEqual({ size, width, hits: [] });
-          if (size === 'md' && width === 163 && title === 'Flashcards') {
-            const card = container.querySelector('.ds-game-card')!.getBoundingClientRect();
-            for (const part of expectEmblem(container)) expect(part.bottom).toBeLessThan(card.top + card.height / 2);
-          }
+          expect(container.querySelector('.ds-emblem')).toBeNull();
+          const tile = container.querySelector('.ds-stamp-shape')!.getBoundingClientRect();
+          const hits = [...container.querySelectorAll('.ds-game-card__title, .ds-game-card__description')].filter((text) => {
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            return [...range.getClientRects()].some((line) => line.left < tile.right && tile.left < line.right && line.top < tile.bottom && tile.top < line.bottom);
+          });
+          expect({ size, width, title, hits: hits.length }).toEqual({ size, width, title, hits: 0 });
           await unmount();
         }
   });
@@ -116,10 +117,10 @@ describe('GameCard', () => {
       </div>,
     );
     const middle = (selector: string) => {
-      const { left, width } = container.querySelector(`${selector} .ds-game-card__art > *`)!.getBoundingClientRect();
+      const { left, width } = container.querySelector(selector)!.getBoundingClientRect();
       return left + width / 2;
     };
-    await vi.waitFor(() => expect(middle('[data-art="icon"]')).toBeCloseTo(middle('[data-art="drawing"]'), 0));
+    await vi.waitFor(() => expect(middle('.ds-game-card__tile')).toBeCloseTo(middle('.ds-game-card__drawing'), 0));
   });
 
   it('işaret sağ üst köşededir; kart darsa ya da yazı büyükse yalnızca ikonu kalır', async () => {

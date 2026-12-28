@@ -26,22 +26,28 @@ export default {
   },
   'one-print': {
     do: (
-      <Surface tone="record" emblem="bottom-right" rounded>
-        <Stack gap="xl">
+      <Stack gap="sm">
+        <Surface tone="record" rounded padding="md">
           <Heading level={3}>We were here!</Heading>
           <Text>Istanbul</Text>
-        </Stack>
-      </Surface>
+        </Surface>
+        <Surface tone="success" rounded padding="md">
+          <Heading level={3}>Tokyo is next.</Heading>
+          <Text>Four words are waiting.</Text>
+        </Surface>
+      </Stack>
     ),
     dont: (
-      <Surface tone="record" emblem="bottom-right" rounded>
-        <Stack gap="sm">
+      <Stack gap="sm">
+        <Surface tone="record" emblem="bottom-right" rounded padding="md">
           <Heading level={3}>We were here!</Heading>
-          <Surface tone="success" emblem="top-right" rounded padding="md">
-            <Text>Istanbul</Text>
-          </Surface>
-        </Stack>
-      </Surface>
+          <Text>Istanbul</Text>
+        </Surface>
+        <Surface tone="success" emblem="bottom-right" rounded padding="md">
+          <Heading level={3}>Tokyo is next.</Heading>
+          <Text>Four words are waiting.</Text>
+        </Surface>
+      </Stack>
     ),
   },
   'other-tone': {

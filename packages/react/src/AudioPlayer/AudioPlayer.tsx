@@ -36,7 +36,7 @@ export function AudioPlayer({ title, level = 3, source, transcript, speeds = aud
   const show = usePress({ onPress: () => setOpen(!open) });
   return (
     <div ref={ref} id={id} role="group" aria-label={title} className={cx('ds-audio-player', className)} data-size={size} data-testid={testID}>
-      <Surface tone="record" emblem="top-right" rounded padding={size}>
+      <Surface tone="record" rounded padding={size}>
         <div className="ds-audio-player__body">
           <Heading level={level} size={size === 'lg' ? 'title' : 'card'}>
             {title}

@@ -138,7 +138,6 @@ const names: Record<string, string> = {
   moves: 'Taşıma butonları',
   name: 'Ad',
   next: 'Sonraki',
-  notch: 'Çentik',
   note: 'Not',
   notice: 'Haber',
   number: 'Sayı',

@@ -1,5 +1,5 @@
-import type { CSSProperties } from 'react';
-import { commonTexts, LessonProgressTexts, mostPrints, useLessonProgress, useMessages, type LessonProgressProps as CoreLessonProgressProps } from '@ds/core';
+import { useState, type CSSProperties } from 'react';
+import { commonTexts, LessonProgressTexts, useLessonProgress, useMessages, type LessonProgressProps as CoreLessonProgressProps } from '@ds/core';
 import { CloseIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { cx } from '../internal/cx.ts';
@@ -12,6 +12,8 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, on
   const messages = useMessages(LessonProgressTexts);
   const { close } = useMessages(commonTexts);
   const { value, total, ratio } = useLessonProgress({ value: asked, total: count, lessonId });
+  // Açılışta duran amblem kıpırdamaz, yalnızca ilerleyen çubukla birlikte basar.
+  const [first] = useState(value);
   return (
     <div ref={ref} id={id} className={cx('ds-lesson-progress', 'ds-wide', className)} data-testid={testID}>
       {onClose && (
@@ -27,18 +29,13 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, on
         aria-valuemax={total}
         aria-valuenow={value}
         aria-valuetext={messages.value(value, total)}
-        style={{ '--_ratio': ratio, '--_total': total } as CSSProperties}
+        style={{ '--_ratio': ratio } as CSSProperties}
       >
-        <span className="ds-lesson-progress__fill" />
-        {total <= mostPrints
-          ? Array.from({ length: total }, (_, index) => (
-              <span key={index} className="ds-lesson-progress__print" data-visible={index < value || undefined} style={{ '--_at': (index + 0.5) / total } as CSSProperties}>
-                <EmblemGlyph flat />
-              </span>
-            ))
-          : Array.from({ length: total - 1 }, (_, index) => (
-              <span key={index} className="ds-lesson-progress__notch" data-visible={index + 1 < value || undefined} style={{ '--_at': (index + 1) / total } as CSSProperties} />
-            ))}
+        <span className="ds-lesson-progress__fill" data-started={value > 0 || undefined}>
+          <span key={value} className="ds-lesson-progress__walker" data-stepped={value !== first || undefined}>
+            <EmblemGlyph flat />
+          </span>
+        </span>
       </div>
       {/* En uzun sayının yeri baştan ayrılır: "10 / 10" gelince çubuk kısalmaz. */}
       <span className="ds-lesson-progress__count" aria-hidden="true">

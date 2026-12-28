@@ -14,13 +14,9 @@
   --_audio: calc(var(--ds-audio-button-size-md) + var(--ds-flash-card-gap));
 }
 
-/* Ses gelmeyince butonun altına bir cümle yazılır; ona da yer açılır. İz o cümleye yer bırakır. */
+/* Ses gelmeyince butonun altına bir cümle yazılır; ona da yer açılır. */
 .ds-flash-card:where([data-failed]) {
   --_audio: calc(var(--ds-audio-button-size-md) + var(--ds-flash-card-gap) + var(--ds-word-face-message));
-}
-
-.ds-flash-card:where([data-failed]) .ds-flash-card__room {
-  display: none;
 }
 
 .ds-flash-card__card {
@@ -53,33 +49,14 @@
   padding-block-end: calc(var(--ds-flash-card-padding) + var(--_audio));
   border-radius: var(--_radius);
   background-color: var(--ds-flash-card-front-fill);
-  --_empty: var(--ds-flash-card-front-emblem);
 }
 
 .ds-flash-card .ds-word-face {
   --_art: min(var(--ds-word-face-art-lg), var(--ds-flash-card-tallest-picture) * 100dvh); /* token-dışı: ekranın kendi boyu */
 }
 
-/* Yazının üstünde ve altında kalan eşit boşluk. İz alttakinde durur: yazı izin yerine hiç giremez. */
-.ds-flash-card__room {
-  position: relative;
-  flex: 1 1 0;
-  align-self: stretch;
-}
-
-/* Boşluk kartın kenarına kadar açılır. Dinle butonu varsa iz onun sağında kalır. */
-.ds-flash-card__room .ds-face-emblem {
-  inset-block: var(--ds-space-xs) calc((var(--ds-flash-card-padding) + var(--_audio)) * -1);
-  inset-inline-end: calc(var(--ds-flash-card-padding) * -1);
-}
-
-.ds-flash-card:where([data-audio]) .ds-flash-card__room .ds-face-emblem {
-  inset-inline-start: calc(50% + var(--ds-audio-button-size-md) / 2 + var(--ds-flash-card-gap));
-}
-
 .ds-flash-card__face--back {
   background-color: var(--ds-flash-card-back-fill);
-  --_empty: var(--ds-flash-card-back-emblem);
 }
 
 .ds-flash-card__meaning {

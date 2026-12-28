@@ -8,7 +8,6 @@ const meta = {
   component: Surface,
   args: {
     tone: 'brand',
-    emblem: 'bottom-right',
     rounded: true,
     children: (
       <Stack gap="sm">
@@ -25,11 +24,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Brand: Story = {};
-export const Finale: Story = { args: { tone: 'finale', emblem: 'top-right' } };
+export const Finale: Story = { args: { tone: 'finale' } };
 export const Accent: Story = {
   args: {
     tone: 'accent',
-    emblem: 'top-right',
     children: (
       <Stack gap="sm">
         <Heading level={2}>Hi! I’m Tofy.</Heading>
@@ -41,7 +39,7 @@ export const Accent: Story = {
   },
 };
 
-/** İzin dört köşesi. Söz izin karşısında durur, altında kalmaz. */
+/** Kapağın dev izi dört köşeden taşabilir. Söz izin karşısında durur, altında kalmaz. */
 export const Corners: Story = {
   render: () => (
     <Grid itemWidth="sm">
@@ -80,12 +78,12 @@ export const WithForm: Story = {
   ),
 };
 
-/** Bütün tonlar. `page` sayfanın kendi zeminidir, bu yüzden kart gibi durmaz ve iz almaz. */
+/** Bütün tonlar. `page` sayfanın kendi zeminidir, bu yüzden kart gibi durmaz. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="sm">
-      {surfaceTones.map((tone, index) => (
-        <Surface key={tone} tone={tone} emblem={tone === 'page' ? 'none' : index % 2 ? 'top-right' : 'bottom-right'} rounded>
+      {surfaceTones.map((tone) => (
+        <Surface key={tone} tone={tone} rounded>
           <Stack gap="xs">
             <Heading level={3}>{tone}</Heading>
             <Text>Twenty-three days on the road.</Text>

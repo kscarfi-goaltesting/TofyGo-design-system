@@ -22,7 +22,7 @@ export default function Example() {
           id,
           label: name,
           content: (
-            <Surface tone={tone} emblem="bottom-right" rounded>
+            <Surface tone={tone} rounded>
               <Stack gap="sm" align="start">
                 <Stamp city={id} size="lg" decorative />
                 <Heading level={2} size="title">

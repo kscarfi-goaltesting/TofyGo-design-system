@@ -42,20 +42,6 @@
       "$value": "{ref.size.240}",
       "$description": "Geniş kapta logonun ve izin durduğu yan sütun"
     },
-    "print": {
-      "narrow": {
-        "$value": "{ref.size.240}",
-        "$description": "Köşeden taşan izin genişliği. Hak satırının yanında durur"
-      },
-      "wide": {
-        "$value": "{ref.size.400}",
-        "$description": "Logonun altındaki izin genişliği"
-      },
-      "color": {
-        "$type": "color",
-        "$value": "{tone.calm.emblem}"
-      }
-    },
     "link": {
       "$type": "typography",
       "$value": "{type.body}",

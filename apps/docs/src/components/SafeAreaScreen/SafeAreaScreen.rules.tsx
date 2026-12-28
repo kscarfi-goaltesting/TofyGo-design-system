@@ -32,7 +32,7 @@ export default {
   'color-to-the-edge': {
     do: (
       <Phone>
-        <SafeAreaScreen tone="brand" emblem="bottom-right">
+        <SafeAreaScreen tone="brand">
           <Heading level={1} size="title">Istanbul</Heading>
           <Button>Start</Button>
         </SafeAreaScreen>

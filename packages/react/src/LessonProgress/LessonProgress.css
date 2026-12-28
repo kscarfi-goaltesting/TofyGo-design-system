@@ -1,4 +1,4 @@
-/* Çubuk "Next" ile ilerler, cevap anında kıpırdamaz. Biten her soru bir amblem bırakır; doğru ve henüz değil aynıdır. */
+/* Çubuk "Next" ile ilerler, cevap anında kıpırdamaz. Dolu kısmın ucunda tek bir amblem yürür; doğru ve henüz değil aynı adımdır. */
 .ds-lesson-progress {
   display: flex;
   /* Çubuğun kendi eni yoktur: satırda ve ortalanan dizide kalan yeri alır, yanındaki parçayı daraltmaz. */
@@ -30,58 +30,35 @@
   inset: 0;
   border-radius: inherit;
   background-color: var(--ds-progress-full);
-  transform: translateX(calc((var(--_ratio) - 1) * 100%));
+  transform: translateX(max((var(--_ratio) - 1) * 100%, var(--_least) - 100%));
   transition: transform var(--ds-motion-progress);
+  --_least: 0px;
 }
 
-/* İz her sorunun payının ortasına basar ve o payı aşmaz: dar çubukta küçülür, uçta kesilmez, yanındakine binmez. */
-.ds-lesson-progress__print {
+/* Uzun derste ilk adım da amblemi sığdırır. */
+.ds-lesson-progress__fill:where([data-started]) {
+  --_least: var(--ds-progress-height-lg);
+}
+
+/* Yolun yönüne bakar. Çubuk yerine varınca bir kez basar. */
+.ds-lesson-progress__walker {
   position: absolute;
-  inset-block: 0;
-  inset-inline-start: calc(var(--_at) * 100% - var(--_size) / 2);
+  inset-block-start: calc(50% - var(--ds-progress-walker-size) / 2);
+  inset-inline-end: var(--ds-progress-walker-inset);
   display: grid;
-  align-items: center;
-  inline-size: var(--_size);
-  opacity: 0;
-  transform: scale(var(--ds-scale-stamp));
-  --_size: min(var(--ds-progress-print-size), var(--ds-lesson-progress-print-share) * 100% / var(--_total));
-  --_empty: var(--ds-progress-print-color);
+  place-items: center;
+  inline-size: var(--ds-progress-walker-size);
+  block-size: var(--ds-progress-walker-size);
+  --_empty: var(--ds-progress-walker-color);
 }
 
-/* Yolun yönüne basar: parçalar ileri bakar. İzler bir yukarı bir aşağı durur. */
-.ds-lesson-progress__print :where(.ds-emblem) {
-  display: block;
+.ds-lesson-progress__walker > :where(.ds-emblem) {
   inline-size: 100%;
-  transform: translateY(calc(var(--ds-progress-print-sway) * -1)) rotate(90deg);
+  rotate: 90deg;
 }
 
-.ds-lesson-progress__print:where(:nth-child(odd)) .ds-emblem {
-  transform: translateY(var(--ds-progress-print-sway)) rotate(90deg);
-}
-
-/* Çubuk yerine varınca iz basar. */
-.ds-lesson-progress__print:where([data-visible]) {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity var(--ds-motion-notch),
-    transform var(--ds-motion-notch);
-}
-
-.ds-lesson-progress__notch {
-  position: absolute;
-  inset-block-start: calc(50% - var(--ds-progress-notch-height) / 2);
-  inset-inline-start: calc(var(--_at) * 100% - var(--ds-progress-notch-width) / 2);
-  inline-size: var(--ds-progress-notch-width);
-  block-size: var(--ds-progress-notch-height);
-  border-radius: var(--ds-progress-radius);
-  background-color: var(--ds-progress-notch-color);
-  opacity: 0;
-}
-
-.ds-lesson-progress__notch:where([data-visible]) {
-  opacity: 1;
-  transition: opacity var(--ds-motion-notch);
+.ds-lesson-progress__walker:where([data-stepped]) {
+  animation: ds-pat var(--ds-motion-notch);
 }
 
 .ds-lesson-progress__count {

@@ -33,7 +33,7 @@ export default {
     { topic: 'Tam ekran, native', text: 'Buton yalnızca uygulamanın bağdaştırıcısı `fullScreen` verirse görünür.' },
     { topic: 'Dar kap', text: 'Çerçeve oranını koruyarak küçülür. Butonların dokunma alanı küçülmez.' },
     { topic: 'Uzun metin', text: 'Altyazı kutusunda alt satıra iner, kesilmez. Başlığın kelimesi bölünmez, sığana kadar küçülür. Uzun sözü altyazı dosyasında kısa parçalara bölün.' },
-    { topic: 'Boş hâl', text: 'Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin ve pati izi durur.' },
+    { topic: 'Boş hâl', text: 'Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin durur.' },
   ],
   motion: {
     story: 'Default',

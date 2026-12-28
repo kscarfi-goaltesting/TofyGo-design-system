@@ -20,7 +20,7 @@ export const PeekIn: Story = { args: { title: 'No words here yet', icon: undefin
 export const Overview: Story = {
   render: () => (
     <Stack gap="md" align="stretch">
-      <Surface tone="record" emblem="bottom-right" rounded>
+      <Surface tone="record" rounded>
         <EmptyState size="lg" character="empty" title="No stamps yet. Where first?" action={<Button>Pick a city</Button>} />
       </Surface>
       <Grid itemWidth="md">

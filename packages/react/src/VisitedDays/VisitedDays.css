@@ -4,15 +4,11 @@
   gap: var(--ds-space-sm);
   min-inline-size: 0;
   --_spot: var(--ds-visited-days-spot-md);
-  --_emblem: var(--ds-visited-days-emblem-md);
   --_gap: var(--ds-visited-days-gap);
-  --_sway: var(--ds-visited-days-sway-md);
 }
 
 .ds-visited-days:where([data-size='lg']) {
   --_spot: var(--ds-visited-days-spot-lg);
-  --_emblem: var(--ds-visited-days-emblem-lg);
-  --_sway: var(--ds-visited-days-sway-lg);
 }
 
 .ds-visited-days__total {
@@ -54,56 +50,64 @@
   align-content: start;
   justify-items: center;
   min-inline-size: 0;
-  --_empty: var(--ds-visited-days-empty);
-  --_full: var(--ds-visited-days-full);
+  --_shape: var(--ds-visited-days-empty);
+  --_lean: -1;
 }
 
-/* Kenarın payı her günde ayrılır, kenarın kendisi yalnızca bugünde çizilir. Saydam kenar zorunlu renkte yedi günde de görünürdü. */
+.ds-visited-days__day:where(:nth-child(even)) {
+  --_lean: 1;
+}
+
+/* Bugünün boş yeri, basılmamış damga gibi kesik çizgiyle bekler. */
+.ds-visited-days__day:where([data-today]) {
+  --_shape: var(--ds-visited-days-today);
+}
+
 .ds-visited-days__spot {
   display: grid;
   place-items: center;
   inline-size: 100%;
   max-inline-size: var(--_spot);
   contain: inline-size;
-  padding: var(--ds-line-width-control);
   aspect-ratio: 1;
-  border-radius: var(--ds-radius-full);
 }
 
-/* Bugünün boş yeri, basılmamış damga gibi kesik çizgiyle bekler. */
-.ds-visited-days__day:where([data-today]:not([data-visited])) .ds-visited-days__spot {
-  padding: 0;
-  border: var(--ds-line-width-control) dashed var(--ds-visited-days-today);
+/* Damgalar elle basılmış gibi bir sola bir sağa yatar. Boş yer de aynı açıyla bekler, damga tam üstüne iner.
+   Dönen, kutu değil çizimdir: kenardaki gün kabından taşmaz. */
+.ds-visited-days__spot :where(.ds-stamp-shape) path {
+  rotate: calc(var(--ds-tilt-stamp) * var(--_lean) * 0.5deg);
+  transform-box: view-box;
+  transform-origin: center;
 }
 
-/* Sol ayak, sağ ayak: izler yürüyen bir yol gibi dizilir. */
-.ds-visited-days__emblem {
-  display: grid;
-  inline-size: min(100%, var(--_emblem));
-  transform: translateY(var(--_sway));
-}
-
-.ds-visited-days__emblem > :where(svg) {
+.ds-visited-days__spot > *,
+.ds-visited-days__stamp > * {
   grid-area: 1 / 1;
 }
 
-.ds-visited-days__day:where(:nth-child(even)) .ds-visited-days__emblem {
-  transform: translateY(calc(var(--_sway) * -1));
+.ds-visited-days__stamp {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  color: var(--ds-visited-days-on-full);
+  --_shape: var(--ds-visited-days-full);
 }
 
-.ds-visited-days__day:where([data-today]:not([data-visited])) .ds-visited-days__emblem {
-  inline-size: 60%;
-  transform: none;
+/* Dar kapta tik damgayla birlikte küçülür. */
+.ds-visited-days__stamp > :where(.ds-icon) {
+  max-inline-size: 60%;
+  block-size: auto;
 }
 
-.ds-visited-days__day:where([data-visited]) .ds-emblem__full {
-  opacity: 1;
-}
-
-.ds-visited-days__day:where([data-new]) .ds-emblem:where(:not([data-flat])) {
+.ds-visited-days__day:where([data-new]) .ds-visited-days__stamp {
   animation:
-    ds-settle var(--ds-motion-place) both,
+    ds-stamp-in var(--ds-motion-place) both,
     ds-fade var(--ds-motion-fade) both;
+}
+
+/* Damga inerken boş yer altında silinir, kesik çizgi kenardan taşmaz. */
+.ds-visited-days__day:where([data-new]) .ds-visited-days__spot > .ds-stamp-shape {
+  animation: ds-fade-out var(--ds-motion-place) both;
 }
 
 .ds-visited-days__name {
@@ -114,4 +118,21 @@
 .ds-visited-days__day:where([data-today]) .ds-visited-days__name {
   color: var(--ds-text-default);
   font: var(--ds-type-helper-strong);
+}
+
+/* Zorunlu renkte gelinmeyen günün yalnız kenarı çizilir, gelinen gün doludur. */
+@media (forced-colors: active) {
+  .ds-visited-days__spot > .ds-stamp-shape {
+    fill: none;
+    stroke: GrayText;
+  }
+
+  .ds-visited-days__day:where([data-today]) .ds-visited-days__spot > .ds-stamp-shape {
+    stroke: CanvasText;
+  }
+
+  .ds-visited-days__stamp {
+    color: Canvas;
+    --_shape: CanvasText;
+  }
 }

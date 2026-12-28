@@ -3,7 +3,7 @@ import { Card, Carousel, Heading, Stack, Stamp, Surface, Text, type CityName } f
 import type { Meta, StoryObj } from '../../story.ts';
 
 const City = ({ city, name, tone }: { city: CityName; name: string; tone: SurfaceTone }) => (
-  <Surface tone={tone} emblem="bottom-right" rounded>
+  <Surface tone={tone} rounded>
     <Stack gap="md" align="start">
       <Stamp city={city} size="lg" decorative />
       <Heading level={3} size="title">

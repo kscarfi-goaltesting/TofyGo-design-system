@@ -1,10 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { loadWord, type WordName } from '@ds/art';
-import { emblemShape } from '@ds/brand';
 import { letterWidth, longestWord, type ImageSource } from '@ds/core';
 import { CheckIcon, NotYetIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { EmblemGlyph } from './emblem.tsx';
 import { SvgArt } from './SvgArt.tsx';
 
 export type WordFaceSize = 'sm' | 'md' | 'lg';
@@ -69,16 +67,3 @@ export function FaceBadge({ status, label, plain, size = 'md' }: FaceBadgeProps)
     </span>
   );
 }
-
-export interface FaceEmblemProps {
-  /** Yazılı kartta izin durduğu köşe. İz, kabının (`position: relative`) içinde kalır; kap kartın boş yeridir. Verilmezse yazısız yüzün dev izidir. */
-  corner?: 'top' | 'bottom' | undefined;
-}
-
-/** Renkli kart yüzünün amblemi. Rengi `--_empty` verir. Amblemi olmayan markada köşeye iz basılmaz; yazısız yüz yalın işareti taşır. */
-export const FaceEmblem = ({ corner }: FaceEmblemProps) =>
-  corner && !emblemShape.own ? null : (
-    <span className="ds-face-emblem" data-corner={corner}>
-      <EmblemGlyph flat />
-    </span>
-  );

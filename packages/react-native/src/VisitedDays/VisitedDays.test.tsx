@@ -1,5 +1,5 @@
 import { Dimensions, StyleSheet } from 'react-native';
-import { enMessages } from '@ds/core';
+import { enMessages, stampOutline } from '@ds/core';
 import { fireEvent } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { measureWord } from '../../test/room.ts';
@@ -56,11 +56,25 @@ describe('VisitedDays', () => {
     jest.restoreAllMocks();
   });
 
-  it('kap daha açılmamışken eksi boylu iz çizilmez', async () => {
+  it('kap daha açılmamışken eksi boylu damga çizilmez', async () => {
     const { getByLabelText, toJSON } = await render(<VisitedDays days={[today]} today="2026-12-24" />);
     for (const width of [0, 1, 28]) {
       await fireEvent(getByLabelText('This week'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 80 } } });
       expect(JSON.stringify(toJSON()).match(/"(width|height)":"?-/g)).toBeNull();
     }
+  });
+
+  it('gelinen gün dolu damgadır ve tik taşır, kesik çizgi yalnızca daha gelinmemiş bugündedir', async () => {
+    const { getAllByRole, update } = await render(<VisitedDays days={['2026-12-21']} today={today} />);
+    const drawn = () =>
+      getAllByRole('listitem').map((day) => {
+        const shapes = day.queryAll(({ type, props }) => type === 'RNSVGPath' && props.d === stampOutline);
+        return `${shapes.length} ${shapes.some(({ props }) => props.strokeDasharray) ? 'kesik' : 'dolu'} ${day.queryAll(({ type }) => type === 'RNSVGPath').length - shapes.length}`;
+      });
+    const empty = '1 dolu 0';
+    expect(drawn()).toEqual(['1 dolu 1', empty, '1 kesik 0', empty, empty, empty, empty]);
+    // Yeni damga, boş yerin üstüne basılır: basılırken günün yeri boş kalmaz.
+    await update(<VisitedDays days={['2026-12-21', today]} today={today} />);
+    expect(drawn()[2]).toBe('2 kesik 1');
   });
 });

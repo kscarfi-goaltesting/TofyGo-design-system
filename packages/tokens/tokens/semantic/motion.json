@@ -227,7 +227,7 @@
         "delay": "{ref.duration.360}",
         "timingFunction": "{ref.easing.lift}"
       },
-      "$description": "Çubuk ilerledikten sonra çentik belirir"
+      "$description": "Çubuk ilerledikten sonra ucundaki amblem basar"
     },
     "launch-letter": {
       "$value": {

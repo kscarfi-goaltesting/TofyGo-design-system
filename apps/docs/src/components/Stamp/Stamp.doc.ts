@@ -12,7 +12,7 @@ export default {
     story: 'Overview',
     parts: [
       { name: 'Damga', selector: '.ds-stamp__print', text: 'Şehrin marka çizimi. Rengi hiçbir zeminde değişmez.' },
-      { name: 'Boş yer', selector: '.ds-stamp__place', text: 'Damganın biçiminde kesik çizgi ve soluk bir pati.' },
+      { name: 'Boş yer', selector: '.ds-stamp__place', text: 'Damganın biçiminde kesik çizgi. İçi boştur, damgayı bekler.' },
     ],
   },
   rules: [
@@ -29,7 +29,7 @@ export default {
     { topic: 'Çizim gelirken', text: 'Boş yer, damganın çizimi inene kadar durur: damganın yeri bir an bile boş kalmaz.' },
     { topic: 'Çizilmemiş yer', text: 'Markanın çizmediği yerde damganın biçimi durur, içinde yerin adı yazar. Kimlik ada çevrilir: `new-york`, "New York" olur.' },
     { topic: 'Uzun metin', text: 'Çizilmemiş yerin uzun adı satırlara bölünür ve küçülür. Çizimli damganın üstünde yazı durmaz; ad altına ayrı yazılır.' },
-    { topic: 'Boş hâl', text: '`state="empty"` damganın yerini ve soluk bir pati izini gösterir.' },
+    { topic: 'Boş hâl', text: '`state="empty"` damganın yerini kesik çizgiyle gösterir.' },
     { topic: 'Hata hâli', text: 'Yoktur: basılan damga geri alınmaz, eksik damga suçlamaz.' },
   ],
   motion: {

@@ -1,4 +1,5 @@
-import { mostPrints } from './lesson-progress.ts';
+/** Bir bakışta sayılan en çok iz. */
+const mostPrints = 10;
 
 /**
  * Raporda bir satır kaç amblem iziyle çizilir. Sayı küçük ve tamsa her iş bir izdir, bir bakışta sayılır.

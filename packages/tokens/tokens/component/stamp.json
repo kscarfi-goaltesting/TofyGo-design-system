@@ -39,11 +39,6 @@
       "$type": "color",
       "$value": "{border.placeholder}"
     },
-    "emblem": {
-      "$type": "color",
-      "$description": "Boş yerde bekleyen soluk amblem",
-      "$value": "{fill.progress.empty}"
-    },
     "ring": {
       "$type": "number",
       "$description": "Mürekkep halkasının kalınlığı, 400 birimlik damga kutusunda",

@@ -26,7 +26,7 @@ function Try() {
   const speech = useSpeech({ createSpeech: pretendSpeech });
   return (
     <AppProvider createAudio={word}>
-      <Surface tone="record" emblem="top-right" rounded>
+      <Surface tone="record" rounded>
         <Stack gap="lg" align="center">
           <Stack direction="horizontal" gap="sm" align="center">
             <AudioButton text="I like cats." source="i-like-cats.mp3" size="md" />
@@ -48,7 +48,7 @@ function HelpTry() {
   const sample = useAudio('umbrella.mp3');
   const speech = useSpeech({ createSpeech: deaf });
   return (
-    <Surface tone="record" emblem="top-right" rounded>
+    <Surface tone="record" rounded>
       <Stack gap="lg" align="center">
         <Stack direction="horizontal" gap="sm" align="center">
           <AudioButton text="umbrella" source={sample} size="md" />

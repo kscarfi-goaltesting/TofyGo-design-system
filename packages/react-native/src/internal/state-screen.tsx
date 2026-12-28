@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import { StyleSheet, View, type HostInstance, type StyleProp, type ViewStyle } from 'react-native';
-import type { SurfaceEmblem, SurfaceTone } from '@ds/core';
+import type { SurfaceTone } from '@ds/core';
 import type { Tokens } from '@ds/tokens/native';
 import { Surface } from '../Surface/Surface.tsx';
 import { TokensContext, useTokens } from '../AppProvider/context.ts';
@@ -9,7 +9,6 @@ import { fromTokens } from './styles.ts';
 
 export interface StateScreenProps {
   tone: SurfaceTone;
-  emblem?: SurfaceEmblem | undefined;
   /** Çizim: karakter, damga ya da ikonun yeri. Yatay telefonda cümlenin yanına geçer. */
   art?: ReactNode;
   /** Cümle ve yanındaki küçük parçalar. */
@@ -24,9 +23,9 @@ export interface StateScreenProps {
 }
 
 /** Tam ekran durumların ortak düzeni: tek renkli yüzey, ortada çizim ve cümle, altta tek buton. */
-export function StateScreen({ tone, emblem, testID, style, ref, ...body }: StateScreenProps) {
+export function StateScreen({ tone, testID, style, ref, ...body }: StateScreenProps) {
   return (
-    <Surface ref={ref} testID={testID} tone={tone} emblem={emblem} fill style={style}>
+    <Surface ref={ref} testID={testID} tone={tone} fill style={style}>
       <Body {...body} />
     </Surface>
   );
