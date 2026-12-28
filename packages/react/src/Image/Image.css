@@ -17,6 +17,13 @@
   --_art: 0;
 }
 
+/* Yan yana dizide eni buradan bilinir; yer darsa dizi onu daraltır. */
+.ds-image:where([data-width]) { max-inline-size: 100%; }
+.ds-image:where([data-width='xs']) { inline-size: var(--ds-image-width-xs); }
+.ds-image:where([data-width='sm']) { inline-size: var(--ds-image-width-sm); }
+.ds-image:where([data-width='md']) { inline-size: var(--ds-image-width-md); }
+.ds-image:where([data-width='lg']) { inline-size: var(--ds-image-width-lg); }
+
 .ds-image:where([data-corner='inner']) {
   --_radius: var(--ds-image-radius-inner);
 }

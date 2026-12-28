@@ -2,6 +2,7 @@ import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-nativ
 import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { escapeOf } from '../../test/escape-of.ts';
 import { render } from '../../test/render.tsx';
+import { List, ListItem } from '../ListItem/ListItem.tsx';
 import { AlertDialog, type AlertDialogProps } from './AlertDialog.tsx';
 
 const user = userEvent.setup();
@@ -36,6 +37,24 @@ describe('AlertDialog', () => {
     await fireEvent(container.queryAll((node) => node.type === 'Modal')[0]!, 'show');
     await waitFor(() => expect(focus).toHaveBeenCalled());
     expect((focus.mock.lastCall![0] as unknown as { props: { role?: string; children?: unknown } }).props.role).toBe('heading');
+  });
+
+  it('okuyucu sırayla başlığı, açıklamayı, silineceklerin her satırını ve butonları okur', async () => {
+    const goes = (
+      <List label="What is deleted">
+        <ListItem title="12 reports" />
+        <ListItem title="3 word lists" />
+      </List>
+    );
+    const { container, getByText } = await render(dialog({ children: goes }), adult);
+    const order = container.queryAll((node) => node.type === 'Text').map((node) => node.children.join(''));
+    expect(order).toEqual(['Delete Class 4B?', 'Its reports are deleted too.', '12 reports', '3 word lists', 'Cancel', 'Delete class']);
+    // Satır tek öğedir; okuyucu onda durur.
+    for (const title of ['12 reports', '3 word lists']) {
+      let row = getByText(title, hidden).parent;
+      while (row && row.props.accessible !== true) row = row.parent;
+      expect(row).toBeTruthy();
+    }
   });
 
   it('onay işi yapar, kapatır ve geri alınamayan işin anını ister', async () => {

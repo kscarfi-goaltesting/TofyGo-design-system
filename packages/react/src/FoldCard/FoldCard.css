@@ -1,0 +1,100 @@
+/* İki yüzü de kartın içinde durur: görünen yer kaplar, `inert` olan üstte saklanır. Hareketi `internal/moving.ts` yapar. */
+.ds-fold-card {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.ds-fold-card__card {
+  position: relative;
+  container: ds-box / inline-size;
+  contain-intrinsic-inline-size: var(--ds-card-basis);
+  border-radius: var(--ds-fold-card-radius);
+  background-color: var(--ds-fold-card-fill);
+  scroll-margin-block-start: var(--ds-space-md);
+  --ds-inset: 0px;
+}
+
+/* Saklanan içerik satırdan uzundur, sayfanın boyuna katılmaz. */
+.ds-fold-card__card:where([data-folded]) {
+  overflow: clip;
+}
+
+/* Odak buraya yalnızca okuyucu yerini bilsin diye gelir, basılacak bir şey yoktur. */
+.ds-fold-card__row,
+.ds-fold-card__content {
+  outline: none;
+}
+
+.ds-fold-card__row:where([inert]),
+.ds-fold-card__content:where([inert]) {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  visibility: hidden;
+}
+
+.ds-fold-card__content {
+  padding: var(--ds-fold-card-padding-open);
+}
+
+.ds-fold-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-fold-card-padding-row);
+  align-items: center;
+  padding: var(--ds-fold-card-padding-row);
+  padding-inline-start: var(--ds-fold-card-padding-open);
+}
+
+/* `auto`: özet en uzun kelimesinden dar olmaz, büyük yazıda buton alt satıra iner. İki satırlık özet butondan yüksek değildir. */
+.ds-fold-card__summary {
+  flex: 1 1 var(--ds-fold-card-text-basis);
+  min-inline-size: auto;
+  max-inline-size: 100%;
+  margin: 0;
+  overflow-x: clip;
+  color: var(--ds-text-soft);
+  font: var(--ds-type-field-md);
+}
+
+/* Her sözün önünde nokta vardır. Satırın başına gelen nokta özetin dışında kalır ve çizilmez. */
+.ds-fold-card__parts {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline-start: calc(-1 * var(--ds-fold-card-separator));
+}
+
+.ds-fold-card__part {
+  min-inline-size: 0;
+  padding-inline-start: var(--ds-fold-card-separator);
+  overflow-wrap: break-word;
+}
+
+.ds-fold-card__part::before {
+  content: '·';
+  content: '·' / '';
+  display: inline-block;
+  inline-size: var(--ds-fold-card-separator);
+  margin-inline-start: calc(-1 * var(--ds-fold-card-separator));
+  text-align: center;
+}
+
+.ds-fold-card__part:first-child {
+  color: var(--ds-text-default);
+  font: var(--ds-type-label);
+}
+
+.ds-fold-card__below {
+  margin-block-start: var(--ds-fold-card-gap);
+  --_from: none;
+}
+
+.ds-fold-card__below:where([data-entering]) {
+  animation: ds-fade var(--ds-motion-fade);
+}
+
+@media (forced-colors: active) {
+  .ds-fold-card__card {
+    border: var(--ds-line-width-control) solid CanvasText;
+  }
+}

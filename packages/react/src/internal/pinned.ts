@@ -37,11 +37,24 @@ function placeIn(scroller: HTMLElement, part: Element) {
 }
 const moveBy = (scroller: HTMLElement, by: number) => scroller.scrollTo({ top: scroller.scrollTop + by, behavior: 'instant' });
 
-/** Başı yukarıda kalan parçayı başından gösterir, üstünde kendi `scroll-margin`'i kadar yer bırakır. Başı görünüyorsa hiçbir şey oynamaz. */
-export function toStart(part: Element) {
+/**
+ * Başı yukarıda kalan parçayı başından gösterir, üstünde kendi `scroll-margin`'i kadar yer bırakır. Başı görünüyorsa hiçbir şey oynamaz.
+ * `along`: kutu bu hareketle birlikte, onun eğrisiyle kayar. Boyu değişen parçanın başı sonunda sıçrayarak gelmez.
+ */
+export function toStart(part: Element, along?: Animation) {
   const scroller = scrollerOf(part);
   const { above } = placeIn(scroller, part);
-  if (above < 0) moveBy(scroller, above);
+  if (above >= 0) return;
+  const from = scroller.scrollTop;
+  const step = () => {
+    // Yarıda kesilen hareket kutuyu da bırakır: yenisi bulunduğu yerden alır.
+    if (along?.playState === 'idle') return;
+    const progress = along?.effect?.getComputedTiming().progress ?? 1;
+    scroller.scrollTo({ top: from + above * progress, behavior: 'instant' });
+    // eslint-disable-next-line ds/motion-properties -- kaydırma CSS ile başka bir öğenin hareketine bağlanamaz; süre ve eğri yine tokendandır
+    if (along?.playState === 'running') requestAnimationFrame(step);
+  };
+  step();
 }
 
 /** Parçanın bütününü görünür yere getirir, altında `scroll-margin`'i kadar yer bırakır. Sığmayanın başı görünür. */

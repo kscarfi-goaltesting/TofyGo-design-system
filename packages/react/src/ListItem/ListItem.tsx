@@ -5,7 +5,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { useApp } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { isOutside, linkClick } from '../internal/link.ts';
-import { ListContext } from '../internal/list.ts';
+import { DescribesContext, ListContext } from '../internal/list.ts';
 import { Mark } from '../internal/Mark.tsx';
 import { usePress } from '../internal/press.ts';
 import type { WebProps } from '../internal/web-props.ts';
@@ -14,10 +14,11 @@ export interface ListProps extends CoreListProps, WebProps<HTMLUListElement> {}
 export interface ListItemProps extends CoreListItemProps, WebProps {}
 
 export function List({ children, label, divided, testID, className, id, ref }: ListProps) {
+  const describes = use(DescribesContext);
   return (
     <ListContext value={true}>
       {/* Safari işareti kaldırılmış listeyi liste saymaz; rol bu yüzden açıkça yazılır. */}
-      <ul ref={ref} id={id} role="list" aria-label={label} className={cx('ds-list', 'ds-wide', className)} data-divided={divided || undefined} data-testid={testID}>
+      <ul ref={ref} id={id} role="list" aria-label={describes ? undefined : label} className={cx('ds-list', 'ds-wide', className)} data-divided={divided || undefined} data-testid={testID}>
         {children}
       </ul>
     </ListContext>

@@ -17,6 +17,24 @@ export const Default: Story = {};
 export const Contain: Story = { args: { source: words.umbrella, alt: 'An umbrella', ratio: '1:1', fit: 'contain' } };
 /** Görsel gelmezse yerine ne olduğu yazılır. */
 export const Missing: Story = { args: { source: '', alt: 'Two children in a greenhouse' } };
+/** Yazının yanında duran görselin eni verilir: yazı kalan yeri alır, yer darsa görseller küçülür. */
+export const Beside: Story = {
+  parameters: { audience: 'adult' },
+  render: () => (
+    <Card size="md">
+      <Stack gap="md" horizontalFrom="md">
+        <Stack gap="xs" justify="center" grow>
+          <Heading level={3}>Try this at home</Heading>
+          <Text>Ask Deniz what is in the fridge.</Text>
+        </Stack>
+        <Stack direction="horizontal" gap="sm">
+          <Image source={words.apple} alt="An apple" ratio="1:1" width="sm" fit="contain" />
+          <Image source={words.orange} alt="An orange" ratio="1:1" width="sm" fit="contain" />
+        </Stack>
+      </Stack>
+    </Card>
+  ),
+};
 export const Wide: Story = { args: { source: scenes.istanbul, alt: 'Istanbul by the sea', ratio: '16:9', corner: 'card' } };
 
 /** Oranlar, köşeler ve gelmeyen görsel. */

@@ -389,7 +389,17 @@ async function screens(): Promise<Outcome> {
       ['veda', (p) => press(p, /^Bye/)],
     ],
     pasaport: [['pasaport', (p) => see(p, /Deniz|passport|Passport/)], ['yolculuk', (p) => press(p, 'Journey')], ['bugün', (p) => press(p, 'Today')], ['şehre girer', (p) => press(p, 'Open Tokyo')]],
-    'ebeveyn-raporu': [['rapor', (p) => see(p, /Deniz/)], ['etkinlik açılır', (p) => press(p, /The school trip/)]],
+    'ebeveyn-raporu': [
+      ['haftanın cümlesi ve biten görevlerin sayısı', async (p) => { await see(p, 'Deniz can follow a short talk about a trip.'); await see(p, '14 tasks this week'); }],
+      ['geçen hafta kendi cümlesi ve sayısıyla gelir', async (p) => {
+        const pick = (week: string) => p.getByRole('radio', { name: week }).first().click({ force: true });
+        await pick('Last week');
+        await see(p, 'Deniz can name the rooms of a house.');
+        await see(p, '11 tasks last week');
+        await pick('This week');
+      }],
+      ['etkinlik açılır', async (p) => { await press(p, /The school trip/); await see(p, 'New words in this task'); }],
+    ],
     ayarlar: [
       ['sesler', (p) => see(p, 'Sound effects')],
       ['tema yerinde döner', async (p) => {
@@ -403,7 +413,8 @@ async function screens(): Promise<Outcome> {
         }
         throw new Error('seçim rengi değiştirmedi');
       }],
-      ['silme sorulur, odak koruyan seçenektedir', async (p) => { await press(p, 'Delete the map'); await see(p, 'Delete Deniz’s map?'); }],
+      ['haritada ne olduğu sayılır', async (p) => { for (const thing of ['3 stamps', '48 words', '6 reports']) await see(p, thing); }],
+      ['silme sorulur, neyin gideceği pencerede de yazar', async (p) => { await press(p, 'Delete the map'); await see(p, 'Delete Deniz’s map?'); if ((await p.getByText('48 words').count()) < 2) throw new Error('pencerede neyin gideceği yazmıyor'); }],
       ['harita silinir', async (p) => { await p.getByRole('button', { name: 'Delete the map' }).last().click(); await see(p, /The map is deleted/); }],
     ],
     'sinif-formu': [
@@ -422,7 +433,13 @@ async function screens(): Promise<Outcome> {
       }],
       ['seviye seçilir', async (p) => { await p.getByRole('button', { name: /Level/ }).or(p.getByRole('combobox', { name: /Level/ })).last().click(); await p.getByRole('option', { name: 'Short stories' }).or(p.getByRole('radio', { name: 'Short stories' })).first().click(); }],
       ['sunucunun hatası alanın altındadır', async (p) => { await press(p, 'Save the class'); await see(p, 'You have another class with this name.'); }],
-      ['kaydedilir', async (p) => { await p.getByRole('textbox', { name: /Class name/ }).fill('Class 4B'); await press(p, 'Save the class'); await see(p, 'Saved.'); }],
+      ['kaydedilir: form satıra katlanır, odak o satırdadır, altında katılma kodu durur', async (p) => {
+        await p.getByRole('textbox', { name: /Class name/ }).fill('Class 4B');
+        await press(p, 'Save the class');
+        await see(p, 'RIVER 27');
+        await p.waitForFunction(() => document.activeElement?.getAttribute('aria-label')?.startsWith('Class 4B'), undefined, { timeout: 4000 });
+      }],
+      ['form geri açılır, kod yerini silme kartına bırakır', async (p) => { await press(p, 'Change'); await see(p, 'The join code stays the same.'); await p.getByText('RIVER 27').first().waitFor({ state: 'detached', timeout: 4000 }); }],
       ['silme sorulur', async (p) => { await press(p, 'Delete the class'); await see(p, 'Delete Class 4B?'); }],
       ['sınıf silinir', async (p) => { await p.getByRole('button', { name: 'Delete the class' }).last().click(); await see(p, /Class 4B is deleted/); }],
     ],

@@ -84,6 +84,17 @@ describe('Form', () => {
     expect(queryByText('Saved.')).toBeNull();
   });
 
+  it('sonucu ekran söylüyorsa `savedMessage` boş verilir: ne söz ne ikon çizilir, duyuru da yapılmaz', async () => {
+    const { container, getByRole, queryByText } = await render(one({ savedMessage: '' }), adult);
+    const icons = () => container.queryAll((node) => node.type === 'RNSVGSvgView').length;
+    const before = icons();
+    await fireEvent.press(getByRole('button', { name: 'Save' }));
+    expect(queryByText('Saving…')).toBeNull();
+    expect(queryByText('Saved.')).toBeNull();
+    expect(icons()).toBe(before);
+    expect(say.mock.calls.map(([text]) => text)).not.toContain('');
+  });
+
   it('sunucunun döndürdüğü hata alanına yazılır, alanı olmayan hata listede okunur', async () => {
     const { getByRole, getAllByText, getByText, getAllByRole } = await render(one({ onSubmit: () => ({ name: 'This name is taken.', seats: 'The class is full.' }) }), adult);
     await fireEvent.press(getByRole('button', { name: 'Save' }));

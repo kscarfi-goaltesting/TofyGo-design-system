@@ -409,7 +409,7 @@ Satırların kabı. Ekran okuyucu kaç satır olduğunu söyler.
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `children` (zorunlu) | `ReactNode` |  | `ListItem` satırları. |
-| `label` | `string` |  | Listenin adı. Üstünde başlık varsa aynısı verilir. |
+| `label` | `string` |  | Listenin adı. Üstünde başlık varsa aynısı verilir. `AlertDialog` içinde okunmaz: orada satırlar pencerenin açıklamasıdır. |
 | `divided` | `boolean` |  | Satırların arasına süs çizgisi koyar. |
 
 <details>

@@ -1,13 +1,17 @@
+import { toStart } from './pinned.ts';
 import { boxIn } from './slide.tsx';
 
 type Box = ReturnType<typeof boxIn>;
 type Boxes = Map<HTMLElement, Box>;
 
-/** Token'daki süre ve eğriyle oynatır. Azaltılmış harekette `fade` dışındaki süreler sıfırdır: hiçbir şey yol almaz. */
-function play(item: Element, frames: Keyframe[], name: 'slide' | 'place' | 'fade' | 'close', composite?: CompositeOperation) {
+type MotionName = 'slide' | 'place' | 'fade' | 'close' | 'fold';
+
+/** Token'daki süre ve eğri. Azaltılmış harekette `fade` dışındaki süreler sıfırdır: hiçbir şey yol almaz. */
+function motionOf(item: Element, name: MotionName) {
   const [, time = 0, unit, easing] = /([\d.]+)(m?s) ?(.*)/.exec(getComputedStyle(item).getPropertyValue(`--ds-motion-${name}`)) ?? [];
-  return item.animate(frames, { duration: +time * (unit === 's' ? 1000 : 1), easing: easing || undefined, composite });
+  return { duration: +time * (unit === 's' ? 1000 : 1), easing: easing || undefined };
 }
+const play = (item: Element, frames: Keyframe[], name: MotionName, options?: KeyframeAnimationOptions) => item.animate(frames, { ...motionOf(item, name), ...options });
 
 /** Öğenin geldiği ve döndüğü yer: `--_from` (`base.css`). Vermeyen öğe damga gibi küçükten oturur. */
 const away = { transform: 'var(--_from, scale(var(--ds-scale-mark)))' };
@@ -26,19 +30,20 @@ function isShuffled(was: Boxes, now: Boxes) {
  * Kabın önceki hâlinden şimdikine: kalan öğe eski yerinden yenisine kayar, gelen belirir. Gelen varsa `true`.
  * Kaymalar birbirine eklenir: hızlı değişen liste yarıda kesilir, zıplamaz.
  * Başkasının üstünden geçecek olan kaymaz, yeni yerinde belirir: sırası değişen liste ve alt satırdan üste çıkan etiket (`wraps`).
+ * `after`: gelen, gidenin görüntüsü solduktan sonra belirir.
  */
-function arrange(was: Boxes, now: Boxes, { settle, wraps }: { settle?: boolean; wraps?: boolean | undefined } = {}) {
+function arrange(was: Boxes, now: Boxes, { settle, wraps, after }: { settle?: boolean; wraps?: boolean | undefined; after?: boolean } = {}) {
   let fresh = false;
   const shuffled = isShuffled(was, now);
   for (const [item, { x, y }] of now) {
     const from = was.get(item);
     if (!from) {
       fresh = true;
-      play(item, [{ opacity: 0 }, {}], 'fade');
+      play(item, [{ opacity: 0 }, {}], 'fade', after ? { delay: motionOf(item, 'close').duration, fill: 'backwards' } : {});
       if (settle) play(item, [away, {}], 'place');
     } else if (from.x === x && from.y === y) continue;
     else if (shuffled || (wraps && from.y !== y)) play(item, [{ opacity: 0 }, {}], 'fade');
-    else play(item, [{ transform: `translate(${from.x - x}px, ${from.y - y}px)` }, { transform: 'none' }], 'slide', 'add');
+    else play(item, [{ transform: `translate(${from.x - x}px, ${from.y - y}px)` }, { transform: 'none' }], 'slide', { composite: 'add' });
   }
   return fresh;
 }
@@ -59,6 +64,50 @@ function roomOf(root: HTMLElement) {
     opening?.cancel();
     height = root.offsetHeight;
     if (now && from !== height) opening = play(root, [from, height].map((size) => ({ blockSize: `${size}px`, clipPath: 'inset(0 -100vw)' })), 'slide');
+  };
+}
+
+/**
+ * İki yüzü olan kart: görünen yüz kartın boyunu verir, öbürü saklı ve `inert` bekler. Kart ekrana gelince bir kez kurulur;
+ * `turn`, yüzü değiştiren çizimden hemen sonra çağrılır. Kartın boyu kayar, giden yüz solar, gelen onun ardından belirir:
+ * iki yazı üst üste okunmaz. Azaltılmış harekette boy birden değişir, geriye gelenin belirmesi kalır.
+ */
+export function folding(card: HTMLElement) {
+  const root = card.parentElement!;
+  const heights = () => [card.offsetHeight, root.offsetHeight] as const;
+  /** Dururken ölçülür: yüz değişince eski boy artık bilinmez. */
+  let still = heights();
+  let edges: Animation[] = [];
+  const isMoving = () => edges[0]?.playState === 'running';
+  const sizes = new ResizeObserver(() => {
+    if (!isMoving()) still = heights();
+  });
+  sizes.observe(card);
+  sizes.observe(root);
+  return {
+    turn(gone: HTMLElement, shown: HTMLElement) {
+      // Yarıda çevrilen kart bulunduğu boydan sürer.
+      const [from, end] = isMoving() ? heights() : still;
+      // Kart önce eski boyunda tutulur, yenisi yüzden ölçülür. Kısalan sayfa ölçü alınırken tek karede başa zıplardı.
+      card.style.blockSize = `${from}px`;
+      for (const own of edges) own.cancel();
+      const height = shown.offsetHeight + card.offsetHeight - card.clientHeight;
+      still = [height, root.offsetHeight - from + height];
+      const edge = play(card, [from, height].map((size) => ({ blockSize: `${size}px`, clipPath: 'inset(0 -100vw)' })), 'fold');
+      // Kabın sonu da kayar: altındaki değişince ardından gelenler zıplamaz, solan görüntü sayfanın sonundan taşmaz.
+      edges = [edge, play(root, [end, still[1]].map((size) => ({ minBlockSize: `${size}px` })), 'fold')];
+      card.style.blockSize = '';
+
+      const { opacity } = getComputedStyle(gone);
+      for (const face of [gone, shown]) for (const own of face.getAnimations()) own.cancel();
+      const wait = motionOf(card, 'fold').duration && motionOf(gone, 'fade').duration;
+      // Yarıda kesilen geliş bulunduğu yerden söner.
+      if (wait) play(gone, [opacity, 0].map((seen) => ({ opacity: seen, visibility: 'visible' })), 'fade');
+      play(shown, [{ opacity: 0 }, {}], 'fade', { delay: wait, fill: 'backwards' });
+      // Uzun formun sonunda basılan butondan sonra kartın başı yukarıda kalmasın.
+      toStart(card, edge);
+    },
+    end: () => sizes.disconnect(),
   };
 }
 
@@ -147,7 +196,7 @@ export const moving = (items: string, { opens, wraps }: { opens?: boolean; wraps
 /** Bu çizimde gidenler ve kaplarının önceki hâli. Kap bir kez ölçülür: birlikte giden iki öğe, kalanı iki kez kaydırmaz. */
 const parting = new Map<Element, { was: Boxes; gone: Map<HTMLElement, boolean> }>();
 
-const part = (over: boolean) => (item: HTMLElement | null) => {
+const part = (over: boolean, after = false) => (item: HTMLElement | null) => {
   if (!item?.animate) return;
   return () => {
     const parent = item.parentElement;
@@ -162,7 +211,7 @@ const part = (over: boolean) => (item: HTMLElement | null) => {
       // Kap da gidiyorsa içindeki onunla solar, ayrıca kaymaz.
       if (!parent.isConnected || parent.closest('[inert]')) return;
       const now = boxesOf(parent);
-      const fresh = arrange(was, now);
+      const fresh = arrange(was, now, { after });
       for (const [child, stays] of gone) if (!child.isConnected && (stays || !fresh)) leave(child, parent, parent, was.get(child)!, pathUnder(was.get(child)!, was, now));
     });
   };
@@ -176,6 +225,9 @@ export const leaving = part(false);
 
 /** Yer tutucunun `ref`i: yazısı yoktur, gelen içeriğin üstünden solar. Arada boş kare görünmez. */
 export const dissolving = part(true);
+
+/** Yerine başkası gelen, yazısı olan parçanın `ref`i: eskisi durduğu yerde solar, yenisi onun ardından belirir. İki yazı üst üste okunmaz. */
+export const swapping = part(true, true);
 
 const arrived = new WeakSet<Element>();
 

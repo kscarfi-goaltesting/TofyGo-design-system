@@ -94,3 +94,4 @@ export const TimelineTexts: Texts<'Timeline'> = { group: 'Timeline', en: en.Time
 export const QRCodeTexts: Texts<'QRCode'> = { group: 'QRCode', en: en.QRCode, tr: tr.QRCode, own: own.QRCode };
 export const SoundSettingsTexts: Texts<'SoundSettings'> = { group: 'SoundSettings', en: en.SoundSettings, tr: tr.SoundSettings, own: own.SoundSettings };
 export const SoundWelcomeTexts: Texts<'SoundWelcome'> = { group: 'SoundWelcome', en: en.SoundWelcome, tr: tr.SoundWelcome, own: own.SoundWelcome };
+export const FoldCardTexts: Texts<'FoldCard'> = { group: 'FoldCard', en: en.FoldCard, tr: tr.FoldCard, own: own.FoldCard };

@@ -1,5 +1,5 @@
 ---
-description: "Kodda ve tasarımda kullanılan 322 anlamsal değer, adı ve karşılığıyla."
+description: "Kodda ve tasarımda kullanılan 323 anlamsal değer, adı ve karşılığıyla."
 icon: list
 tone: calm
 keywords:
@@ -473,6 +473,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `motion.fade` | 150 ms lift | Belirme, görsel yüklenmesi |
 | `motion.flip` | 360 ms flow | Kelime kartı döner |
 | `motion.flip-small` | 280 ms flow | Hafıza taşı döner |
+| `motion.fold` | 360 ms flow | Dolu kart tek satıra katlanır, satır karta açılır |
 | `motion.icon` | 420 ms flow | İkonun tek turu. Üst sınır |
 | `motion.land` | 120 ms settle | Uzaktan kayan harf ya da kart yerine oturur. Beklemesini `delay.land` verir |
 | `motion.launch-letter` | 120 ms press | Uygulama açılışında harf yerine iner. Beklemesini `beat.launch-word` ve `beat.launch-end` verir |
@@ -635,4 +636,4 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 ## Bileşen token’ları
 
-1622 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
+1633 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.

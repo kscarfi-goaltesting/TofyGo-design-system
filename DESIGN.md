@@ -272,6 +272,7 @@ Motion tokens carry their duration and curve together:
 | `motion.open` | 280 ms flow | A panel, list or bar opens |
 | `motion.close` | 180 ms lift | A panel closes |
 | `motion.sheet` | 360 ms flow | A bottom sheet opens |
+| `motion.fold` | 360 ms flow | A filled card folds into one row |
 | `motion.slide` | 280 ms flow | The selection mark slides; a letter or card travels over the others |
 | `motion.land` | 120 ms settle | What travelled far presses into its place |
 | `motion.screen` | 280 ms flow | The screen slides sideways like a passport page |
@@ -368,7 +369,7 @@ Child screens are in English. Parent and teacher screens are in Turkish or Engli
 - At most one exclamation mark on a screen. No long dash.
 - Children never read: wrong, incorrect, lost, fail, error, oops, hurry, last chance, miss you, genius, perfect.
 - Do not praise the child as a person. Say what they did: "You matched six words."
-- For an adult, name the action instead of "Are you sure?": "Delete Class 4B?" with "Delete class" and "Keep class".
+- For an adult, name the action instead of "Are you sure?": "Delete Class 4B?" with "Delete class" and "Keep class". Count what goes with it in a short list: "48 words", "6 reports".
 - The app is TofyGo, the bear is Tofy.
 
 ## Accessibility
@@ -416,6 +417,6 @@ Ready requests for tools that build interfaces. Each one names the surface, the 
 
 **Empty passport.** Build a passport with no stamps on the `record` tone with `EmptyState`. Say "Your first stamp comes here." One button: "Open Istanbul".
 
-**Parent report.** Build a weekly report inside `<AppProvider audience="adult">`. Use `PageHeader`, one `ReportCard` with a plain sentence, `ReportBars` for the four skills and one next step to do at home. No Tofy, no stars, no comparison with other children. Mark the numbers as sample data.
+**Parent report.** Build a weekly report inside `<AppProvider audience="adult">`. Use `PageHeader`, then the week in one plain sentence as a `Heading`, at most 60 characters and without a card. Below it a `Card` with `ReportBars` for the four skills, headed "14 tasks this week". End with one thing to do at home on a `notice` `Surface`. No Tofy, no stars, no comparison with other children. Mark the numbers as sample data.
 
 **Class list.** Build a teacher screen for desktop with `SideNavigation`, `SearchField` and a `Table` of the class. In a narrow container the rows become cards. Deleting opens an `AlertDialog` that names the class; its red button says "Delete class 4B".

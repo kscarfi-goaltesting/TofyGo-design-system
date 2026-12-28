@@ -80,6 +80,8 @@ export interface OpeningProps {
   gap?: number;
   /** Aralık içindekinin hangi yanında? */
   side?: 'before' | 'after';
+  /** Boyun hareketi: `fold` dolu kartın katlanmasıdır, daha uzun yol alır. */
+  motion?: 'slide' | 'fold';
   style?: StyleProp<ViewStyle>;
   children: ReactNode;
 }
@@ -89,8 +91,8 @@ export interface OpeningProps {
  * hepsi tek karede zıplar, basılacak buton parmağın altından kaçardı. `transform` dışında oynayan tek ölçü budur; yalnızca içerik
  * değişince ve kısa sürer. Dururken boyu sabit değildir.
  */
-export function Opening({ of, gap = 0, side = 'before', style, children }: OpeningProps) {
-  const { duration, delay, easing } = useTokens().motion.slide;
+export function Opening({ of, gap = 0, side = 'before', motion = 'slide', style, children }: OpeningProps) {
+  const { duration, delay, easing } = useTokens().motion[motion];
   const [height, setHeight] = useState(0);
   const [known, setKnown] = useState(of);
   const [moves, setMoves] = useState(false);

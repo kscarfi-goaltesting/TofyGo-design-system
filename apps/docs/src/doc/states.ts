@@ -118,6 +118,7 @@ export const stateStories: Record<string, Record<string, string>> = {
   Dialog: { closing: 'Default' },
   ErrorSummary: { danger: 'Default' },
   FileUpload: { dragging: 'Default', filled: 'WithFiles' },
+  FoldCard: { closing: 'Default' },
   HiddenObject: { hint: 'Default', found: 'Default' },
   HintButton: { revealed: 'Open' },
   Image: { loading: 'Default', empty: 'Missing' },

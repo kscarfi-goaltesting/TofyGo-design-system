@@ -9,7 +9,7 @@ export type ListItemSize = (typeof listItemSizes)[number];
 export interface ListProps extends CommonProps {
   /** `ListItem` satırları. */
   children: ReactNode;
-  /** Listenin adı. Üstünde başlık varsa aynısı verilir. */
+  /** Listenin adı. Üstünde başlık varsa aynısı verilir. `AlertDialog` içinde okunmaz: orada satırlar pencerenin açıklamasıdır. */
   label?: string | undefined;
   /** Satırların arasına süs çizgisi koyar. */
   divided?: boolean | undefined;

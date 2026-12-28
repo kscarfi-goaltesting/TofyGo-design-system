@@ -16,7 +16,7 @@
     },
     "padding": {
       "$type": "dimension",
-      "$description": "Alt yazının çevresi. Kodun kenar payına yakındır, kartın dört yanı eşit görünür",
+      "$description": "Alt yazının altı. Kodun kenar payına yakındır, kartın dört yanı eşit görünür. Yazının iki yanında yarısı kalır",
       "sm": {
         "$value": "{inner.md}"
       },

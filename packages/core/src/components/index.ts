@@ -48,6 +48,7 @@ export * from './Fieldset.ts';
 export * from './FileUpload.ts';
 export * from './FilterBar.ts';
 export * from './FlashCard.ts';
+export * from './FoldCard.ts';
 export * from './Footer.ts';
 export * from './Form.ts';
 export * from './GameCard.ts';

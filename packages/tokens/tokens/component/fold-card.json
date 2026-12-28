@@ -1,0 +1,42 @@
+{
+  "$description": "FoldCard: işi bitince tek satıra katlanan kart",
+  "fold-card": {
+    "padding": {
+      "$type": "dimension",
+      "open": {
+        "$value": "{space.md}",
+        "$description": "Açık kartın iç boşluğu. Katlı satırda yazının önünde de bu kalır: yazı katlanınca yana kaymaz"
+      },
+      "row": {
+        "$value": "{inner.md}",
+        "$description": "Katlı satırda butonun çevresi. 48 px'lik butonla satır 72 px olur"
+      }
+    },
+    "text-basis": {
+      "$type": "dimension",
+      "$value": "{ref.size.120}",
+      "$description": "Özetin istediği en dar yer, yazıyla birlikte büyür. Sığmazsa buton alt satıra iner",
+      "$extensions": {
+        "ds.with-text": true
+      }
+    },
+    "separator": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Özetin iki sözü arası. Nokta bunun ortasında durur"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Kart ile altındaki parça arası"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.card}"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{surface.default}"
+    }
+  }
+}

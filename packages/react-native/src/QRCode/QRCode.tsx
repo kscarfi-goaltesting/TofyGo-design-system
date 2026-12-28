@@ -20,9 +20,9 @@ function Caption({ children, size, color }: { children: string; size: QRCodeSize
   const token = useTokens().qrcode;
   const { type, lines } = useWholeWords(children, token.type[size], letterWidth + SPACED);
   const padding = token.padding[size];
-  // Son harfin arkasındaki aralık başa da konur: yazı kodun tam ortasında durur.
+  // Son harfin arkasındaki aralık başa da konur: yazı kodun tam ortasında durur. Yanlarda payın yarısı yeter: kısa kod dar telefonda da bölünmez.
   return (
-    <NativeText selectable {...lines} style={[type, styles.center, { color, letterSpacing: token.tracking, paddingBottom: padding, paddingStart: padding + token.tracking, paddingEnd: padding }]}>
+    <NativeText selectable {...lines} style={[type, styles.center, { color, letterSpacing: token.tracking, paddingBottom: padding, paddingStart: padding / 2 + token.tracking, paddingEnd: padding / 2 }]}>
       {children}
     </NativeText>
   );

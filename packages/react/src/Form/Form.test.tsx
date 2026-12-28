@@ -84,6 +84,22 @@ describe('Form', () => {
     await expect.poll(() => document.querySelector('.ds-form .ds-field__said:not([inert])')).toBeNull();
   });
 
+  it('sonucu ekran söylüyorsa `savedMessage` boş verilir: söz çizilmez', async () => {
+    const onSubmit = vi.fn();
+    const { container, getByRole } = await render(
+      <Form label="Rename class" onSubmit={onSubmit} savedMessage="" actions={<Button submit>Save</Button>}>
+        <TextField label="Class name" name="name" defaultValue="4B" />
+      </Form>,
+      adult,
+    );
+    const height = () => container.querySelector('.ds-form')!.getBoundingClientRect().height;
+    const before = height();
+    await getByRole('button', { name: 'Save' }).click();
+    await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
+    await expect.poll(() => container.querySelector('.ds-form .ds-field__said:not([inert])')).toBeNull();
+    expect(height()).toBe(before);
+  });
+
   it('kaydedilemezse yazılanlar durur ve yeniden denenir', async () => {
     const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
     const onSubmit = vi.fn(() => Promise.reject(new Error('Örnek: bağlantı yok')));

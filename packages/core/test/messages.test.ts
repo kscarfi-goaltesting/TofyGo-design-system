@@ -44,6 +44,7 @@ const samples: Samples = {
   AvatarGroup: { more: counts },
   SplitView: { back: [['Lessons']] },
   Chip: { remove: [['Lisbon']] },
+  FoldCard: { changeLabel: [['Class 4B']] },
   TextField: { charactersLeft: [[0], [1], [12]] },
   SearchField: { results: [[0], ...counts] },
   NumberInput: { decrease: [['Minutes']], increase: [['Minutes']], between: [['5', '60']], atLeast: [['5']], atMost: [['60']] },

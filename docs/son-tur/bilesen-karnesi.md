@@ -130,6 +130,7 @@ Her bileşen yedi soruyla iki platformda, açık ve koyuda, 390 ve 1280 pikselde
 | Timeline | düzeltildi: Türkçe örnekte gün ve tarih de Türkçe | geçti: yeni olay belirir, öbürleri yerini açar | geçti: ikonlu, sade, küçük, boş, canlı | geçti: açık, koyu, yüksek karşıtlık; iç içe every.ts | geçti: iki platform, tip, lint, every.ts | geçti: liste olarak okunur, axe, web'de %200 yazı | geçti: 390 ve 1280 px yan yana aynı |
 | Timestamp | geçti: 390 ve 1280 px, dört yazım, koyu | geçti: yakın an sözle, eski gün tarihle | düzeltildi: cümle içinde küçük harfli hikâye eklendi | geçti: açık, koyu; iç içe every.ts | geçti: iki platform, tip, lint, every.ts | geçti: tam tarih `time` içinde, axe, web'de %200 yazı | geçti: web ile native yan yana aynı |
 | QRCode | geçti: 390 ve 1280 px, üç boy, koyu | geçti: sığmayan bağlantı ne yapılacağını söyler | geçti: boş, çok uzun, yazısız, baskı boyu | geçti: açık, koyu, yüksek karşıtlık; iç içe every.ts | geçti: iki platform, tip, lint, every.ts, üç marka | geçti: axe, iki platformda %200 yazı, yazılı kod | düzeltildi: native'de uyarı cümlesi dengeli bölünür |
+| FoldCard | geçti: 320, 390, 1280 px, uzun özet, koyu | geçti: kaydedince katlanır, altındaki açılır, buton geri açar | geçti: açık, katlı, katlanırken, uzun özet | geçti: iki tema, iki kontrast; iç içe every.ts | geçti: iki platform, tip, lint, every.ts, üç marka | düzeltildi: katlanınca odak özete gider, sayfa zıplamaz; axe, web'de %200 yazı, azaltılmış hareket | düzeltildi: native'de giden form yerinde solar, aşağı kaymaz |
 
 ## Soru
 

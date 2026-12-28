@@ -18,7 +18,7 @@ export interface AlertDialogProps extends CommonProps {
   title: string;
   /** Neyin gideceği ve geri gelip gelmeyeceği. Pencere açılınca okunur. */
   description: string;
-  /** Ek ayrıntı: silineceklerin listesi. */
+  /** Ek ayrıntı: silineceklerin listesi. Açıklamayla birlikte okunur, birkaç kısa satırdır. */
   children?: ReactNode | undefined;
   /** Onay butonu ne yapacağını söyler: "Delete class". "Yes" ya da "OK" yazılmaz. */
   confirmLabel: string;

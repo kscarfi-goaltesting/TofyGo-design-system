@@ -4,6 +4,12 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Listenin adı, listenin kendisini susturdu.** Silme penceresi gidecekleri tek tek yazıyordu: "3 stamps, 48 words, 6 reports". Ekran okuyucu ise yalnızca "What is deleted" diyordu. Pencerenin açıklaması listeyi gösteriyordu, listede de bir ad vardı; ad varsa tarayıcı içindekini okumaz. Uyarı penceresindeki liste artık adını yazmıyor. Korumayı kaldırınca denemenin düştüğü görüldü. Kural: açıklama olarak gösterilen öğede ad olmaz.
+
+**Katlanan kart bir kare sıçrıyordu.** Form tek satıra inerken sayfa zıplıyor, giden ve gelen parça üst üste biniyor, telefonda giden form 355 px aşağıda beliriyordu. Başı ve sonu doğruydu, hata yalnızca ara karelerdeydi. Yerler hareketten önce ölçülüp sabitlendi, ara kareler iki platformda tek tek açılıp bakıldı.
+
+**Deneme hata bulmadı, takıldı.** Telefondaki bir deneme iki React öğesini `toEqual` ile karşılaştırıyordu. Öğenin içinden bütün ağaca gidildiği için karşılaştırma dakikalar sürdü ve sonuç vermedi. Artık okunan adlar karşılaştırılıyor. Kural: denemede öğe değil, kullanıcının gördüğü ya da duyduğu şey karşılaştırılır.
+
 **Kuralı ekran bozuyordu, bileşen değil.** "Yetişkin ekranında Tofy yok" kuralı on ekranda tutuyordu, öğretmenin ilk ziyaretinde ise tanıtım balonu Tofy'yi gösteriyordu. Balonun kendi testi geçiyordu, çünkü hiçbir test ona ekranın kimin için olduğunu sormuyordu. Tofy büyüyünce görüntüde göze çarptı. Balon artık kitleye bakıyor, iki platformda denemesi var. Kural: marka kuralı bileşenin içinde uygulanır, ekranı yazan kişinin hatırlamasına bırakılmaz.
 
 **Deneme, geçişin içindeki ekranı geçiş sandı.** Patileri sayan deneme, patiyi hangi bileşenin içinde bulduysa işini o bileşenden okuyordu. Geçiş bileşeni bütün ekranı sardığı için karşılamanın kapağı "geçiş patisi" sayıldı ve deneme olmayan bir kusur yazdı. Artık patinin çizildiği yere bakıyor. Kural: yeni deneme önce kusurlu hâle, sonra düzgün hâle karşı koşar; ikisinde de doğru söylüyorsa kabul edilir.

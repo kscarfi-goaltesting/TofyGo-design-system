@@ -8,10 +8,10 @@
 | C. Eksik genel bileşenler | 20 |
 | C. Yalnızca native | 4 |
 | D. TofyGo'ya özgü | 38 |
-| E. Ekranlar için eklediklerimiz | 25 |
-| **Toplam** | **140** |
+| E. Ekranlar için eklediklerimiz | 26 |
+| **Toplam** | **141** |
 
-Web'de 137, native'de 139 bileşen var. Temel: 44, Birleşik: 55, Ürün: 41.
+Web'de 138, native'de 140 bileşen var. Temel: 44, Birleşik: 56, Ürün: 41.
 
 **Nasıl okunur**
 
@@ -150,6 +150,7 @@ Web'de 137, native'de 139 bileşen var. Temel: 44, Birleşik: 55, Ürün: 41.
 | **Timeline** | Birleşik | `ol` | `View`, liste | Yetişkin | sm, md | - | empty | Yeni olay `settle` 240 ms ile yerine iner, öbürleri `flow` 280 ms ile kayar | Olanların sırası, en yenisi başta. Aynı günün olayları tek gün başlığında toplanır. Yapılacak adımlar için Stepper. |
 | **Timestamp** | Temel | `time` | `Text` | Yetişkin | body, label, helper | - | - | Yok: metin yerinde tazelenir | Yakın an sözle, uzak an tarihle yazılır. Tam tarih ekran okuyucuya da söylenir. Bütün anlar tek saatten tazelenir. |
 | **QRCode** | Temel | SVG | `react-native-svg` | Yetişkin | sm, md, lg | - | empty | Yok: okunurken kıpırdamaz | Zemini her temada beyazdır. Altında elle yazılacak kod durur. Ürettiği kod testte ayrı bir okuyucuyla geri okunur. |
+| **FoldCard** | Birleşik | `div`, `inert` | `View`, `onLayout` | Yetişkin | - | - | open, closing | Boy `flow` 360 ms ile kayar. Giden yüz 150 ms solar, gelen onun ardından belirir | Bitince tek satıra katlanan kart: özet ve "Change". Altındaki kart kenarına tutunur. |
 
 ## Soru
 
