@@ -189,7 +189,7 @@ const next = () => {
 
 Sentences come from the component list. For props, rules and examples use `get_component`, or `apps/docs/src/components/<Name>/<Name>.doc.ts`.
 
-The system has 141 components.
+The system has 142 components.
 
 ### Text and layout
 
@@ -266,7 +266,7 @@ The system has 141 components.
 ### Navigation
 
 - `NavigationBar`: The menu at the bottom of the screen, between the main pages of the app.
-- `PageHeader`: The name of the screen, a back button and at most one side action.
+- `PageHeader`: The name of the screen, a back button and at most one side action; can stay on top while the page scrolls.
 - `Tabs`: Moves between parts of the same screen.
 - `Breadcrumbs`: The path of the current page on an adult screen. Adult screens only.
 - `Pagination`: Splits a long list into pages. Adult screens only.
@@ -293,7 +293,7 @@ The system has 141 components.
 ### Data and content
 
 - `ListItem`: One row in a list: has a name and does one thing when pressed.
-- `Table`: Shows records of the same kind in columns; in a narrow container each row becomes a card. Adult screens only.
+- `Table`: Shows records of the same kind in columns; in a narrow container each row becomes a card or a compact row. Adult screens only.
 - `Accordion`: Titles one under another; the chosen section opens in place.
 - `ProgressBar`: Shows with a bar and a number how much of a job is done.
 - `Spinner`: Fills the four fingers of the paw print one by one while something is awaited.
@@ -308,6 +308,7 @@ The system has 141 components.
 - `Timestamp`: A moment in the reader’s own time that keeps itself fresh: “12 minutes ago”, “Yesterday, 17:40”. Adult screens only.
 - `QRCode`: A code that a phone camera reads, always dark on white, with the text to type under it. Adult screens only.
 - `FoldCard`: A finished form or card folds into one row with a summary and "Change"; the next step opens below. Adult screens only.
+- `PagePreview`: The first page of something to print, drawn small on white paper: word cards, writing lines or empty stamps. Adult screens only.
 
 ### Questions
 
@@ -367,7 +368,7 @@ The system has 141 components.
 ### Reports
 
 - `ReportCard`: Tells a parent or a teacher about one subject and ends with one thing to do. Adult screens only.
-- `ReportBars`: Horizontal bars that compare a few numbers and bring out the largest. Adult screens only.
+- `ReportBars`: Horizontal bars or countable squares that compare a few numbers and bring out the largest; rows can be pressed for details. Adult screens only.
 - `ChildRow`: The row of one child in a list: name and the last thing they did. Adult screens only.
 - `ActivityRow`: The row of one finished job: what, when and its result in words. Adult screens only.
 
@@ -1351,6 +1352,7 @@ Also takes: testID, accessibilityLabel, className, id, ref, style.
 - Satırın içinde: Tek harfli kart da komşusu kadar yer ister. Yer daralınca kartlar birlikte küçülür.
 - Dokunulan kart: `onPress` verilince kenarı görünür, basınca 2 px iner.
 - Seçilen kart: Kenar kalınlaşır ve onay işareti çıkar. Kart kıpırdamaz, boyu değişmez.
+- Eşit boy: Yan yana kartlar en uzununun boyundadır. İçeriği `Stack grow` ise kartı doldurur, butonlar aynı hizada durur.
 - Boylar: Boy yalnızca iç boşluktur: `md` 16 px, `lg` 24 px.
 - Uzun metin: İçerik alt satıra iner ve kart uzar. Hiçbir şey kesilmez.
 - Boş hâl: Boş kart çizilmez. İçerik henüz yoksa içine `EmptyState`, bekleniyorsa `Skeleton` konur.
@@ -9263,7 +9265,7 @@ export default function Example() {
 
 ## PageHeader
 
-The name of the screen, a back button and at most one side action.
+The name of the screen, a back button and at most one side action; can stay on top while the page scrolls.
 
 Ekranın adı, geri butonu ve en fazla bir yan iş; çocuğun ana sayfasında yanında Tofy durur.
 
@@ -9293,6 +9295,8 @@ Related: Heading, Breadcrumbs, NavigationBar, IconButton
 | backLabel | `string` |  | Geri butonunun adı. Verilmezse "Back". |
 | action | `ReactNode` |  | Sağdaki tek iş. |
 | character | `ReactNode` |  | Çocuk ekranında başlığın yanında duran `CharacterStage`, `grounded` ile. Ayakları başlığın altındaki ilk parçanın kenarına basar: başlık bu yüzden `SafeAreaScreen`in içinde ilk sıradadır. |
+| sticky | `boolean` | `false` | Sayfa kayarken başlık ve sağdaki iş ekranın üstünde kalır, açıklama gider. 600 pikselden kısa ekranda, iş başlığın altına inince ve `character` varken yapışmaz. |
+| note | `string` |  | Başlık yapışınca yanında yazan kısa bilgi: "3 children picked". Aynısı sayfada da yazar, ekran okuyucu ikinci kez okumaz. |
 | size | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 Also takes: testID, className, id, ref, style.
@@ -9306,8 +9310,11 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Uzun başlık: İki satıra iner, kesilmez. Geri butonu ve yan iş ilk satırın hizasında kalır.
-- Dar kap: Yazılı yan iş sığmıyorsa başlığın altına iner. İkon butonu yanda kalır.
+- Dar kap: Yazılı yan iş sığmıyorsa başlığın altına iner, o zaman başlık yapışmaz. İkon butonu yanda kalır.
 - Büyük yazı: Başlığın kelimesi bölünmez. Yer kalmazsa web’de ikon butonu alta iner, native’de yazı sığana kadar küçülür.
+- Yapışan başlık: `sticky` ile sayfa kayarken başlık ve yan iş 64 px’lik şeritte üstte kalır. Seçilen satır sayısı gibi işe bağlı uzun listelerde kullanılır.
+- Şeritteki bilgi: Yapışınca açıklama gider, `note` başlığın yanında belirir: “3 children picked”. Yer kalmazsa yazılmaz, aynısı sayfada da durur.
+- Kısa ekran: 600 px’ten kısa ekranda başlık yapışmaz. Telefonda ana iş zaten ekranın dibindeki `ActionBar` içindedir.
 - Kenar hizası: Geri oku ve sağdaki ikon sayfanın içeriğiyle aynı dikey çizgidedir. Basılı tonları kenara taşar.
 - Tofy: `character` ile çocuğun ana sayfasında başlığın yanında durur. Ayağı alttaki ilk kartın kenarına basar. Büyük yazıda yer başlığındır, Tofy küçülür. Yetişkin ekranında verilmez.
 - Boylar: `md` çoğu ekran, `lg` yolculuğun büyük anları içindir. İkisi de kap genişledikçe büyür.
@@ -9329,6 +9336,8 @@ Also takes: testID, className, id, ref, style.
 - Tab: Geri butonuna, sonra yan işe geçer.
 - Enter ya da Boşluk: Bir önceki ekrana döner.
 - `backLabel` verilirse nereye dönüldüğü söylenir: "Back to Reports".
+- `note` ekran okuyucuya okunmaz: aynı sayı listenin kendi duyurusundadır.
+- Klavyeyle gelinen öğe şeridin altında kalmaz.
 
 ### Example
 
@@ -12125,9 +12134,9 @@ export default function Example() {
 
 ## Table
 
-Shows records of the same kind in columns; in a narrow container each row becomes a card.
+Shows records of the same kind in columns; in a narrow container each row becomes a card or a compact row.
 
-Aynı türden kayıtları sütunlarla yan yana gösterir; dar kapta her satır bir kart olur.
+Aynı türden kayıtları sütunlarla yan yana gösterir; dar kapta her satır bir karta ya da sıkı bir satıra döner.
 
 Group: Data and content. Platforms: React, React Native. Audience: adult. Sizes: xs, sm, md.
 
@@ -12162,6 +12171,8 @@ Related: DescriptionList, ListItem, Pagination, EmptyState, Checkbox
 | loading | `boolean` |  | Veri beklenirken `true`. Yeri baştan ayrılır, sayfa zıplamaz. |
 | empty | `ReactNode` |  | Satır yokken görünen parça, çoğunlukla EmptyState. |
 | size | `'xs' \| 'sm' \| 'md'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| stickyHeader | `boolean` | `false` | Sayfa kayarken sütun adları ekranın üstünde kalır. Yalnızca geniş kapta; 600 pikselden kısa ekranda yapışmaz. |
+| narrow | `'cards' \| 'rows'` | `'cards'` | Dar kaptaki biçim. `cards`: her satır bir kart. `rows`: ad üstte, bilgiler altında tek satırda. Kalabalık liste için. |
 
 #### TableColumn
 
@@ -12173,6 +12184,18 @@ Related: DescriptionList, ListItem, Pagination, EmptyState, Checkbox
 | primary | `boolean` |  | Dar kapta kartın başlığı olan sütun. Bir tane. |
 | sortable | `boolean` |  | Başlığına basınca sıralansın mı? |
 | share | `number` |  | Geniş kapta sütunun payı. Verilmezse satırın adı olan sütun iki, öbürleri bir pay alır. Satırlar gelince sütunlar yerinden oynamaz. |
+| none | `string` |  | Hücre boşsa geniş kapta ve kartta yazan kelime: "None". Sıkı satırda boş bilgi hiç yazılmaz. |
+| mark | `(row: Row) => TableMark \| null \| undefined` |  | Değerin yanındaki kısa durum. Sıkı satırda adın yanında durur, satır uzamaz. |
+| strong | `boolean` |  | Sıkı satırda kalın yazılır: adı yazmayan iki bilgi birbirinden böyle ayrılır. |
+
+#### TableMark
+
+Değerin yanındaki kısa durum: "On its way".
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| label (required) | `string` |  | Bir ile üç kelime. |
+| tone | `'neutral' \| 'primary' \| 'secondary' \| 'correct' \| 'not-yet' \| 'info' \| 'accent' \| 'danger' \| 'inverse'` |  | Badge tonu. Anlamı kelime taşır. |
 
 #### TableSort
 
@@ -12192,13 +12215,18 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Dar kap: 600 px altında her satır bir karttır. Başlığı `primary` sütunudur, öbür sütunların adı değerin yanında yazar. Seçme ve sıralama kartların üstünde tek satırdır.
+- Sıkı satır: `narrow="rows"` kalabalık liste içindir. Dar kapta ad üstte, bilgiler altında tek satırdadır ve satır 72 px kalır. Satırın her yeri seçer.
+- Yapışan başlık: `stickyHeader` ile sayfa kayarken sütun adları üstte kalır. `PageHeader sticky` varsa onun hemen altına yapışır, tablo bitince birlikte gider.
+- Kısa ekran: 600 px’ten kısa ekranda hiçbir şey yapışmaz: yan yatmış telefonda satırlara yer kalmalıdır.
+- Durum: Sütunun `mark` işlevi değerin yanına kısa bir etiket koyar: “On its way”. Sıkı satırda etiket adın yanında durur, satır uzamaz.
+- Boş bilgi: `none` boş hücrede yazacak kelimedir: “None”. Sıkı satırda boş bilgi hiç yazılmaz ve okunmaz.
 - Sütunların eni: `primary` sütunu iki, öbürleri birer pay alır. Başka bir oran için sütuna `share` ver. En, içerikten gelmediği için satırlar yüklenince başlıklar kaymaz.
 - Boylar: Satır 40, 48 ya da 56 px’tir. İçine konan bir Badge satırı uzatmaz.
 - Sıralama: Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Büyük yazıda bu ikisi alt satıra iner. Sıralanan tek sütun varsa yerlerinde başlığın kendi butonu durur. Satırları uygulama sıralar.
 - Seçme: `selected` verilince kutular gelir. Hepsini seçen kutu, satırların kutularıyla aynı sütunda en üsttedir. Başka sayfada seçilen satırlar korunur.
 - Yüklenirken: Satır yoksa dört yer tutucu durur, gelecek satır ya da kartla aynı boyda. Satır varsa yenisi gelene kadar yerinde kalır.
 - Boş hâl: Kayıt yoksa `empty` görünür. Verilmezse “No rows yet.” yazar.
-- Uzun metin: Hücredeki yazı alt satıra iner, kesilmez. Tablo yana kaymaz.
+- Uzun metin: Hücredeki yazı alt satıra iner, kesilmez. Tablo yana kaymaz. Sıkı satır da uzun bilgide uzar.
 - Hata hâli: Tablonun hata hâli yoktur. Kayıtlar gelemezse tablonun yerine `Alert` ve yeniden deneme butonu konur.
 
 ### Writing
@@ -12215,11 +12243,13 @@ Also takes: testID, className, id, ref, style.
 - Screen reader says: "Sort by Words, button"
 - Screen reader says: "Words, descending order"
 - Screen reader says: "Select Animals, checkbox, checked"
+- Screen reader says: "Select Ada, On its way, Last task: The blue boat, checkbox"
 - Tab: Sıralama butonları ve seçme kutuları arasında gezer.
 - Enter ya da Boşluk: Sütunu sıralar. Yeniden basınca ters çevirir.
 - Boşluk: Satırı seçer ya da bırakır.
 - Geniş kapta gerçek `table`, dar kapta liste ve ad değer çiftleri çizilir. İkisi de kendi rolüyle okunur.
 - Dar kapta “Sort by” ve “Select all rows” yazmaz, ama ekran okuyucu ikisini de söyler.
+- Klavyeyle gelinen satır yapışan başlığın altında kalmaz, sayfa onu açığa çıkarır.
 - Native ekran okuyucusu tablo gezinmesi sunmaz: hücreler sırayla okunur.
 
 ### Example
@@ -13962,6 +13992,134 @@ export default function Example() {
         <TextField label="Class name" name="name" value={name} onChange={setName} />
       </Form>
     </FoldCard>
+  );
+}
+```
+
+## PagePreview
+
+The first page of something to print, drawn small on white paper: word cards, writing lines or empty stamps.
+
+Basılacak kâğıdın ilk yüzünü küçük bir resim olarak gösterir.
+
+Group: Data and content. Platforms: React, React Native. Audience: adult. Sizes: sm, md.
+
+### When to use
+
+- Öğretmen ya da ebeveyn bir çalışma kâğıdı basacaksa. Ne çıkacağını basmadan görür.
+- Aynı türden birkaç kâğıt arasından seçilecekse. İlk yüzü adından daha hızlı tanınır.
+
+### When not to use
+
+- Kelimeyi ekranda çocuğa göstermek için: use WordCard
+- Fotoğraf ya da başka bir resim için: use Image
+- Yüklenen bir dosyanın adını ve boyunu göstermek için: use ListItem
+
+Related: Card, WordCard, QRCode, Image
+
+### Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| label (required) | `string` |  | Kâğıtta ne olduğu, bir cümle. Ekran okuyucu yalnızca bunu okur. |
+| face (required) | `PageFace` |  | İlk yüzde ne var? |
+| pages | `number` | `1` | Kaç sayfa? Birden çoksa arkada ikinci kâğıdın kenarı görünür. |
+| size | `'sm' \| 'md'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+#### PageCard
+
+Kesilecek kart.
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| text (required) | `string` |  | Karttaki kelime. |
+| word | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Kelimenin hazır çizimi: `ticket`. Markada bu çizim yoksa kartta yalnızca kelime yazar. |
+
+Also takes: testID, className, id, ref, style.
+
+### Rules
+
+- Do: Kâğıtta basılacak kelimeler var. Don't: Kâğıtta boş kartlar var. Why: Kişi ne basacağını kâğıttan okur. Örnek bir resim söz verir, yazıcıdan başka şey çıkar.
+- Do: Altında adı ve sayfa sayısı yazıyor. Don't: Kâğıt tek başına duruyor. Why: Arkadaki kenar yalnızca birden çok sayfa olduğunu gösterir. Kaç tane olduğunu yazı söyler.
+- Do: Altında bir yazdırma butonu var. Don't: Kâğıda dokunulması isteniyor. Why: Kâğıt basılmaz, yalnızca gösterir. Buton ne olacağını kendi adıyla söyler.
+
+### Behavior
+
+- Üç yüz: `cards` kesilecek altı kart, `lines` harf yazma çizgileri, `rounds` boyanacak damga yerleridir.
+- Resimsiz kelime: Markanın çizimi olan kelime `word` ile resimli gelir. Olmayanda kelime kartın ortasında, daha büyük yazar.
+- Kaç kâğıt: `sheetsFor(kart sayısı)` kaç sayfa çıkacağını söyler. Bir kâğıda altı kart sığar.
+- Renk: Kâğıt koyu temada da beyazdır, yazıcının kâğıdı da öyledir. Sistemin yüksek karşıtlığında kenarı sistemin yazı rengini alır.
+- Boylar: `md` 240 px boyundadır ve kelimeler okunur. `sm` dar ekranda yazının yanına sığar.
+- Dar kap: Kâğıt kabına sığacak kadar küçülür, oranı değişmez. İçindeki yazı da onunla küçülür.
+- Büyük yazı: Kâğıttaki yazı büyümez: basılan kâğıt da büyümeyecektir. Gereken bilgi yanındaki yazıdadır.
+- Uzun metin: Uzun kelime kartına sığacak kadar küçülür, bölünmez. Altıdan çok kart sonraki sayfalara geçer.
+- Boş hâl: Kart yoksa altı boş yer durur. Basılacak bir şey yoksa kâğıt hiç gösterilmez.
+- Hata hâli: Yoktur: kâğıt cihazda çizilir, beklenecek bir şey yoktur.
+
+### Writing
+
+- `label` kâğıtta ne olduğunu tek cümleyle söyler.
+- “Preview” ve “image” yazılmaz: ekran okuyucu resim olduğunu zaten söyler.
+- For the adult, write "Cards to cut out: ticket, letter and map." and not "Worksheet preview"
+- For the adult, write "Four empty stamps, each with a line for the city." and not "Page 1"
+
+### Accessibility
+
+- Screen reader says: "Cards to cut out: ticket, letter and map, image"
+- Tab: Durmaz. Kâğıt basılmaz, altındaki buton basılır.
+- Kâğıt tek resimdir. İçindeki kelimeler tek tek okunmaz, `label` hepsini söyler.
+- Sayfa sayısı resimde kalmaz, yanında yazıyla da verilir.
+
+### Example
+
+React:
+
+```tsx
+import { useState } from 'react';
+import { PrinterIcon } from '@tofygo/icons';
+import { Button, Card, Heading, PagePreview, sheetsFor, Stack, Text, type PageCard } from '@tofygo/react';
+
+const words: PageCard[] = [{ text: 'ticket', word: 'ticket' }, { text: 'suitcase', word: 'suitcase' }, { text: 'harbour' }];
+
+export default function Example() {
+  const [isSent, setSent] = useState(false);
+  return (
+    <Card>
+      <Stack gap="md" align="start">
+        <PagePreview label="Cards to cut out: ticket, suitcase and harbour." face={{ kind: 'cards', cards: words }} pages={sheetsFor(words.length)} />
+        <Heading level={3}>Word cards</Heading>
+        <Text>{isSent ? 'Sent to the printer.' : '3 words, 1 page.'}</Text>
+        <Button size="md" variant="secondary" icon={PrinterIcon} onPress={() => setSent(true)}>
+          {isSent ? 'Print again' : 'Print'}
+        </Button>
+      </Stack>
+    </Card>
+  );
+}
+```
+
+React Native:
+
+```tsx
+import { useState } from 'react';
+import { PrinterIcon } from '@tofygo/icons';
+import { Button, Card, Heading, PagePreview, sheetsFor, Stack, Text, type PageCard } from '@tofygo/react-native';
+
+const words: PageCard[] = [{ text: 'ticket', word: 'ticket' }, { text: 'suitcase', word: 'suitcase' }, { text: 'harbour' }];
+
+export default function Example() {
+  const [isSent, setSent] = useState(false);
+  return (
+    <Card>
+      <Stack gap="md" align="start">
+        <PagePreview label="Cards to cut out: ticket, suitcase and harbour." face={{ kind: 'cards', cards: words }} pages={sheetsFor(words.length)} />
+        <Heading level={3}>Word cards</Heading>
+        <Text>{isSent ? 'Sent to the printer.' : '3 words, 1 page.'}</Text>
+        <Button size="md" variant="secondary" icon={PrinterIcon} onPress={() => setSent(true)}>
+          {isSent ? 'Print again' : 'Print'}
+        </Button>
+      </Stack>
+    </Card>
   );
 }
 ```
@@ -18662,7 +18820,7 @@ export default function Example({ loading, onOpenLesson }: { loading?: boolean; 
 
 ## ReportBars
 
-Horizontal bars that compare a few numbers and bring out the largest.
+Horizontal bars or countable squares that compare a few numbers and bring out the largest; rows can be pressed for details.
 
 Birkaç sayıyı yan yana koyup en büyüğünü öne çıkaran yatay çubuklar.
 
@@ -18678,6 +18836,7 @@ Group: Reports. Platforms: React, React Native. Audience: adult. Sizes: md, lg.
 - Çocuğun dört becerisi gösteriliyorsa: use SkillProgress
 - Tek bir işin ne kadarı bittiği gösteriliyorsa: use ProgressBar
 - Sekizden çok satır varsa: use Table
+- Satırlar yalnızca bir listeyi açıyorsa, sayıları karşılaştırılmıyorsa: use Accordion
 
 Related: ReportCard, SkillProgress, ProgressBar, DescriptionList
 
@@ -18688,7 +18847,10 @@ Related: ReportCard, SkillProgress, ProgressBar, DescriptionList
 | caption (required) | `string` |  | Neyin sayısı: "Minutes this week". |
 | items (required) | `readonly { id: string; label: string; value: number; valueLabel?: string \| undefined }[]` |  | Çubuklar: kimlik, ad ve değer. |
 | max | `number` |  | Çubukların ölçeği. Verilmezse en büyük değer. |
-| marks | `'bar' \| 'emblem'` | `'bar'` | Sayının çizimi. `emblem`: her biri bir amblem. Ölçek ondan büyükse ya da sayı kesirliyse yine çubuk çizilir. |
+| marks | `'bar' \| 'count' \| 'emblem'` | `'bar'` | Sayının çizimi. `count`: her biri küçük bir kare, bir bakışta sayılır. `emblem`: her biri bir amblem. Ölçek ondan büyükse ya da sayı kesirliyse yine çubuk çizilir. |
+| selected | `string \| null` |  | Seçili satırın kimliği, yoksa `null`. Verilirse satırlar basılır. |
+| onSelectedChange | `(id: string \| null) => void` |  | Satıra basılınca kimliğiyle çalışır. `detail` varken açık satıra yeniden basınca `null` verir. |
+| detail | `(id: string) => ReactNode` |  | Seçili satırın hemen altında açılan parça. Ayrıntı yandaki kartta duruyorsa verilmez. |
 | loading | `boolean` |  | Veri beklenirken `true`. Yeri baştan ayrılır, sayfa zıplamaz. |
 | emptyText | `string` |  | Veri yokken görünen cümle. |
 | size | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
@@ -18704,16 +18866,20 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Ölçek: En büyük sayı bütün yeri kaplar. `max` verilirse çubuklar ona göre uzar.
-- Pati izi: `marks="emblem"` her işi bir izle gösterir, sayı son izin hemen yanındadır. Ölçek ondan büyükse ya da sayı kesirliyse satır yine çubukla çizilir.
+- Sayılan kareler: `marks="count"` her işi küçük bir kareyle gösterir. Boş kareler ölçeği söyler. Beşinciden sonra aralık açılır, göz beşerli sayar.
+- Ne zaman kare: On ve altındaki tam sayılarda. Ölçek ondan büyükse ya da sayı kesirliyse satır yine çubukla çizilir.
+- Amblemli çizim: `marks="emblem"` kare yerine markanın amblemini basar. Amblem imzadır, sayı birimi değildir. Yeni ekranda `count` seçilir.
+- Basılan satır: `selected` verilince satırın tamamı bir butondur. Seçili satırın zemini ve kalın yazısı onu ayırır, koyu çubuk da ona geçer.
+- Ayrıntı: Yandaki kartta duruyorsa biri hep seçilidir. Yanda yer yoksa `detail` ayrıntıyı satırın altında açar, yeniden basınca kapanır.
 - Eşitlik: En büyük sayı iki satırda varsa ikisi de koyu olur.
 - Boş hâl: Satır yoksa “The bars start after the first lesson.” yazar. Sıfır olan satırda çubuk çizilmez, yalnızca 0 yazar.
 - Küçük değer: Sıfırdan büyük en küçük sayının çubuğu 8 px olur. Sıfırla karışmaz.
 - Sıra: Satırlar verildiği sırada çizilir. Çoktan aza sıralamak uygulamanın işidir.
 - Uzun ad: Alt satıra iner, kesilmez. Çubuklar yine aynı yerden başlar ve aynı ölçekte kalır.
 - Boylar: `md` kartın içindir. `lg` çubukları ve aralarını büyütür, sayfanın ana raporunda kullanılır.
-- Dar kap: Çubuklar kapla kısalır, oranları korunur. Pati izleri birlikte küçülür. Sayı bölünmez.
+- Dar kap: Çubuklar kapla kısalır, oranları korunur. Kareler birlikte küçülür. Sayı bölünmez.
 - Geniş kap: 480 px’ten sonra ad 200 px’lik sütunda, çubuk hemen yanında durur. Kap genişledikçe yalnızca çubuk uzar.
-- Hata hâli: Yoktur: yalnızca okunur. Sayılar gelemezse çubukların yerine `Alert` konur.
+- Hata hâli: Yoktur. Sayılar gelemezse çubukların yerine `Alert` konur.
 
 ### Writing
 
@@ -18726,9 +18892,14 @@ Also takes: testID, className, id, ref, style.
 
 - Screen reader says: "Minutes this week, table"
 - Screen reader says: "Reading, 25 min"
-- Web'de gerçek bir tablodur: ekran okuyucu satır satır gezer. Çubuklar ve izler süstür, okunmaz.
+- Screen reader says: "Words in context, 5, toggle button, pressed"
+- Screen reader says: "Main idea, 3, button, collapsed"
+- Tab: Basılan satırlar arasında gezer. Basılmayan çubuklarda durmaz.
+- Enter ya da Boşluk: Satırı seçer ya da ayrıntısını açar.
+- Yalnızca okunan çubuklar web'de gerçek bir tablodur: ekran okuyucu satır satır gezer. Çubuklar ve kareler süstür, okunmaz.
+- Basılan satırlar bir listedir. Her biri adını ve sayısını birlikte söyler.
 - iOS ve Android'de her satır tek seferde okunur.
-- Renk tek işaret değildir: çubuğun boyu ve yanındaki sayı aynı şeyi söyler.
+- Renk tek işaret değildir: çubuğun boyu ve yanındaki sayı aynı şeyi söyler. Seçili satır zemini ve kalın yazısıyla da ayrılır.
 
 ### Example
 
@@ -21389,7 +21560,7 @@ export function FamilyReport({ name, weeks, body: Body = Fragment }: FamilyRepor
                   <Heading level={2} size="card">
                     {finished} {finished === 1 ? 'task' : 'tasks'} {week.when}
                   </Heading>
-                  <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />
+                  <ReportBars marks="count" caption="Tasks by skill" items={week.skills} />
                 </Stack>
               </Card>
               <Card size="lg">
@@ -22383,42 +22554,101 @@ export function Speaking({ words, createSpeech, onDone, onClose }: SpeakingProps
 
 ## TeacherPanel
 
-Öğretmenin paneli: sınıf listesi, sınıfın ortak ihtiyacı ve görev verme.
+Öğretmenin paneli: sınıf listesi, kimin nerede yardım istediği, görev verme ve basılacak sayfalar.
 
-Uses: Heading, Text, Stack, Card, Grid, SafeAreaScreen, Surface, Logo, Button, Select, NavigationBar, PageHeader, SideNavigation, ActionBar, Dialog, ListItem, Table, EmptyState, ReportCard, ReportBars.
+Uses: Heading, Text, Stack, Card, Badge, Grid, VisuallyHidden, SafeAreaScreen, Surface, Logo, Button, Chip, RadioGroup, Fieldset, NavigationBar, PageHeader, SideNavigation, ActionBar, Dialog, ListItem, Table, EmptyState, PagePreview, ReportCard, ReportBars.
 
 - Yalnızca ada göre dizilir: Puan sütunu ve puana göre sıralama yoktur. Çocuklar birbiriyle karşılaştırılmaz.
 - Buton ne yapacağını söyler: “Give a task to 3 children” kimi etkileyeceğini açıkça yazar. Telefonda ekranın dibinde durur, liste kayarken de görünür.
-- Rapor derse dönüşür: En çok yardım istenen soru türü önce gelir. Altında tek öneri ve tek buton durur.
+- Kalabalık sınıf: Yirmi sekiz çocukta sayfa uzar. Sınıfın adı, seçim ve görev butonu üstte kalır, seçmek için geri çıkılmaz.
+- Görev kelimelerle gelir: Pencere, seçilen çocukların takıldığı kelimelerle açılır. En çok on kelime görünür, ortak olanlar öndedir. Öğretmen istemediğini tek dokunuşla çıkarır.
+- Çubuktan çocuğa: Sayının arkasında kimin olduğu bir basış uzaktadır. Adlar alfabe sırasındadır ve yanlarında yalnızca son hikâyeleri yazar.
+- Rapor derse dönüşür: Her soru türü tek bir ders önerisiyle ve o çocuklara görev butonuyla biter.
+- Kâğıdı basmadan görmek: Her kartta basılacak ilk sayfa durur. Kelime kartları o haftanın kelimelerinden kendiliğinden çıkar.
+- Her basışın cevabı yerinde: Verilen görev satırda, basılan sayfa kendi kartında söylenir. Kişi ikinci kez basmaz.
 - Yeni sınıf: Henüz kimse katılmadıysa görev butonu görünmez. Ekran çocukların nasıl katılacağını söyler.
-- Her basışın cevabı var: Yazdır butonuna basınca sayfanın yola çıktığı söylenir. Kişi ikinci kez basmaz.
-- İyi haber de rapordur: Yeşil kart, sınıfta iyi giden şeyi söyler. Rapor yalnızca eksikleri saymaz.
+- İyi haber de rapordur: Yeşil şerit, sınıfta iyi giden şeyi söyler. Rapor yalnızca eksikleri saymaz.
 
 ```tsx
-import { useState } from 'react';
-import { ChartIcon, ClassIcon, PrinterIcon } from '@tofygo/icons';
-import { ActionBar, Button, Card, Dialog, EmptyState, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@tofygo/react';
+import { useState, type ReactNode } from 'react';
+import { ChartIcon, CheckIcon, ClassIcon, PrinterIcon } from '@tofygo/icons';
+import {
+  ActionBar,
+  Badge,
+  Button,
+  Card,
+  Chip,
+  Dialog,
+  EmptyState,
+  Fieldset,
+  Grid,
+  Heading,
+  List,
+  ListItem,
+  Logo,
+  NavigationBar,
+  PageHeader,
+  PagePreview,
+  RadioGroup,
+  ReportBars,
+  ReportCard,
+  SafeAreaScreen,
+  sheetsFor,
+  SideNavigation,
+  Stack,
+  Surface,
+  Table,
+  Text,
+  useAtLeast,
+  VisuallyHidden,
+  type PageCard,
+  type PageFace,
+  type TableColumn,
+  type TableSort,
+} from '@tofygo/react';
 
 export interface ClassChild {
   id: string;
   name: string;
+  /** Son yaptığı ya da en son verilen görev. */
   lastTask: string;
   /** Yeniden bakılacak kelimeler. Puan ya da sıra değildir. */
-  words: string;
+  words: readonly PageCard[];
 }
+
+export interface QuestionType {
+  id: string;
+  label: string;
+  /** Bu tür soruda bir kez daha dinlemek ya da okumak isteyenler. */
+  childIds: readonly string[];
+  /** Bu tür için tek öneri. */
+  nextLesson: string;
+}
+
+export interface Worksheet {
+  id: string;
+  title: string;
+  pages: number;
+  face: PageFace;
+  /** İlk sayfada ne olduğu: ekran okuyucu kâğıdın yerine bunu okur. */
+  shows: string;
+}
+
+/** Verilen iş: hazır görevlerden biri ya da seçilen kelimelerin kartları. */
+export type GivenTask = { kind: 'task'; id: string } | { kind: 'cards'; words: string[] };
 
 export interface TeacherPanelProps {
   className: string;
   subject: string;
   children: ClassChild[];
-  questionTypes: { id: string; label: string; value: number }[];
-  /** Raporun sonundaki tek iş. */
-  nextLesson: string;
+  /** Çoktan aza. */
+  questionTypes: QuestionType[];
   /** İyi giden şey. Rapor yalnızca eksikleri saymaz. */
-  goodNews: string;
+  goodNews?: string;
   tasks: { id: string; title: string }[];
-  worksheets: { id: string; title: string; pages: string }[];
-  onGiveTask: (task: string, childIds: string[]) => void;
+  /** Her sınıfta aynı olan sayfalar. Kelime kartları sınıfın kelimelerinden kendiliğinden çıkar. */
+  worksheets: Worksheet[];
+  onGiveTask: (task: GivenTask, childIds: string[]) => void;
   onPrint: (worksheet: string) => void;
 }
 
@@ -22428,39 +22658,66 @@ const pages = [
   { id: 'print', label: 'To print', icon: PrinterIcon },
 ];
 
-const columns: TableColumn<ClassChild>[] = [
-  { id: 'name', header: 'Child', cell: (child) => child.name, primary: true, sortable: true, share: 1 },
-  { id: 'last', header: 'Last task', cell: (child) => child.lastTask },
-  { id: 'words', header: 'Words to look at again', cell: (child) => child.words },
-];
+/** Pencerede sorulan kelime en çok bu kadardır: hepsi bir bakışta okunur. */
+const MOST_WORDS = 10;
+/** Raporda ilk bakışta görünen ad. Fazlası istenince açılır. */
+const FIRST_NAMES = 5;
+/** Seçilen kelimelerin kartları. Öbür görevlerin kimliği uygulamadan gelir. */
+const CARDS = 'cards';
+
+const count = (number: number, one: string, many: string) => `${number} ${number === 1 ? one : many}`;
+const childCount = (number: number) => count(number, 'child', 'children');
+const together = (names: readonly string[]) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : (names[0] ?? ''));
+const byName = (a: ClassChild, b: ClassChild) => a.name.localeCompare(b.name);
+
+/** Çocukların kelimeleri, her biri bir kez. En çok çocukta olan başta gelir. */
+function wordsOf(children: readonly ClassChild[]): PageCard[] {
+  const seen = new Map<string, { card: PageCard; times: number }>();
+  for (const card of children.flatMap(({ words }) => words)) seen.set(card.text, { card, times: (seen.get(card.text)?.times ?? 0) + 1 });
+  return [...seen.values()].sort((a, b) => b.times - a.times).map(({ card }) => card);
+}
+
+/** Pencerede hazırlanan iş: kime, hangi görev, hangi kelimeler olmadan. */
+interface Draft {
+  childIds: readonly string[];
+  task: string;
+  dropped: readonly string[];
+}
 
 /** Öğretmenin paneli. Çocuklar yalnızca ada göre dizilir; puan sütunu ve kıyas yoktur. */
-export function TeacherPanel({ className, subject, children, questionTypes, nextLesson, goodNews, tasks, worksheets, onGiveTask, onPrint }: TeacherPanelProps) {
+export function TeacherPanel({ className, subject, children: roster, questionTypes, goodNews, tasks, worksheets, onGiveTask, onPrint }: TeacherPanelProps) {
   const wide = useAtLeast('lg');
-  const toast = useToast();
+  // Basılacak kâğıtlar. Pencereye buradan bakılır: iki platformda aynı yerleşim çıkar. Yan yatmış telefonda yan yana sığmazlar.
+  const [roomy, broad, tall] = [useAtLeast('xl'), useAtLeast('md'), useAtLeast('md', 'height')];
   const [page, setPage] = useState('class');
-  const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
-  const [selected, setSelected] = useState<string[]>([]);
+  const [picked, setPicked] = useState<string[]>([]);
+  /** Bu oturumda verilenler. Tablo ve rapor aynı yerden okur. */
+  const [given, setGiven] = useState<Given>({});
+  const [said, setSaid] = useState('');
   const [isGiving, setGiving] = useState(false);
-  const [task, setTask] = useState(tasks[0]!.id);
-  const turn = sort.direction === 'ascending' ? 1 : -1;
-  const isEmpty = children.length === 0;
-  const count = selected.length || children.length;
-  const who = `${count} ${count === 1 ? 'child' : 'children'}`;
+  // Seçimden ayrı durur: pencere kapanırken seçim boşalır, penceredeki adlar yerinde kalır.
+  const [draft, setDraft] = useState<Draft>({ childIds: [], task: CARDS, dropped: [] });
+  const children = roster.map((child) => ({ ...child, lastTask: given[child.id] ?? child.lastTask }));
+  const recipients = children.filter(({ id }) => draft.childIds.includes(id)).sort(byName);
   const menu = { items: pages, value: page, onChange: setPage };
-  // Telefonda ekranın dibinde durur: çocuk seçildikçe sayısı değişir, liste kayarken de görünür.
-  const giveTask = !isEmpty && <Button size="md" onPress={() => setGiving(true)}>{`Give a task to ${who}`}</Button>;
 
-  const give = () => {
-    setGiving(false);
-    setSelected([]);
-    onGiveTask(task, selected.length > 0 ? selected : children.map(({ id }) => id));
-    toast.show({ title: `The task is on its way to ${who}.`, tone: 'correct' });
+  const giveTo = (childIds: readonly string[]) => {
+    const open = () => {
+      const hasWords = roster.some(({ id, words }) => childIds.includes(id) && words.length > 0);
+      setDraft({ childIds, task: hasWords ? CARDS : tasks[0]!.id, dropped: [] });
+      setGiving(true);
+    };
+    return <Button size="md" onPress={open}>{`Give a task to ${childCount(childIds.length)}`}</Button>;
   };
+  // Telefonda ekranın dibinde durur: çocuk seçildikçe sayısı değişir, liste kayarken de görünür.
+  const giveTask = children.length > 0 && giveTo(picked.length > 0 ? picked : children.map(({ id }) => id));
 
-  const print = (id: string, title: string) => {
-    onPrint(id);
-    toast.show({ title: `${title} is on its way to the printer.`, tone: 'correct' });
+  const give = (task: GivenTask, title: string) => {
+    onGiveTask(task, [...draft.childIds]);
+    setGiven({ ...given, ...Object.fromEntries(draft.childIds.map((id) => [id, title])) });
+    setSaid(`${title} is on its way to ${childCount(draft.childIds.length)}.`);
+    setGiving(false);
+    setPicked([]);
   };
 
   return (
@@ -22481,92 +22738,287 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
       >
         {page === 'class' && (
           <>
-            <PageHeader title={className} description={isEmpty ? subject : `${children.length} children · ${subject}`} action={wide && giveTask} />
-            {isEmpty ? (
-              <EmptyState icon={ClassIcon} title="No children in this class yet." description="They join with the class code. Their names come here." />
-            ) : (
-              <Table
-                caption="Children"
-                columns={columns}
-                rows={[...children].sort((a, b) => turn * a.name.localeCompare(b.name))}
-                rowId={(child) => child.id}
-                rowLabel={(child) => child.name}
-                sort={sort}
-                onSortChange={setSort}
-                selected={selected}
-                onSelectedChange={setSelected}
-              />
-            )}
+            <PageHeader
+              title={className}
+              description={children.length > 0 ? `${childCount(children.length)} · ${subject}` : subject}
+              sticky={wide}
+              note={picked.length > 0 ? `${childCount(picked.length)} picked` : undefined}
+              action={wide && giveTask}
+            />
+            <ClassList children={children} given={given} picked={picked} onPickedChange={setPicked} />
           </>
         )}
         {page === 'report' && (
           <>
             <PageHeader title={`${className}, this week`} />
-            <Grid itemWidth="lg" maxColumns={2} gap="lg">
-              <ReportCard
-                title="Question types to look at again"
-                summary="How many children asked to listen or read once more."
-                nextStep={nextLesson}
-                action={
-                  !isEmpty && (
-                    <Button size="md" onPress={() => setGiving(true)}>
-                      Give a task
-                    </Button>
-                  )
-                }
-              >
-                <ReportBars caption="Children" items={questionTypes} />
-              </ReportCard>
-              {/* Yanındaki uzun raporla aynı boya gerilmez: iyi haber kısa bir karttır. */}
-              <Stack>
-                <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
-                  <Stack gap="xs">
-                    <Text strong>Good news</Text>
-                    <Heading level={2} size="title">
-                      {goodNews}
-                    </Heading>
-                  </Stack>
-                </Surface>
-              </Stack>
-            </Grid>
+            {goodNews && (
+              <Surface tone="success" padding="md" rounded>
+                <Stack direction="horizontal" align="baseline" gap="sm" wrap>
+                  <Text strong>Good news</Text>
+                  <Heading level={2} size={wide ? 'title' : 'card'}>
+                    {goodNews}
+                  </Heading>
+                </Stack>
+              </Surface>
+            )}
+            <ClassReport questionTypes={questionTypes} children={children} given={given} giveTo={giveTo} />
           </>
         )}
         {page === 'print' && (
           <>
             <PageHeader title="To print" description="Pages for the desk. No screen needed." />
-            <Card>
-              <List label="To print" divided>
-                {worksheets.map(({ id, title, pages: length }) => (
-                  <ListItem
-                    key={id}
-                    title={title}
-                    description={length}
-                    trailing={
-                      <Button size="sm" variant="secondary" accessibilityLabel={`Print ${title}`} onPress={() => print(id, title)}>
-                        Print
-                      </Button>
-                    }
-                  />
-                ))}
-              </List>
-            </Card>
+            <PrintPages words={wordsOf(children)} worksheets={worksheets} onPrint={onPrint} beside={broad && tall} roomy={roomy} />
           </>
         )}
-        <Dialog
-          open={isGiving}
-          onOpenChange={setGiving}
-          title={`Give a task to ${who}`}
-          description="They see it when they open TofyGo. There is no time limit."
-          actions={
-            <Button size="md" onPress={give}>
-              Give the task
-            </Button>
-          }
-        >
-          <Select label="Task" options={tasks.map(({ id, title }) => ({ value: id, label: title }))} value={task} onChange={setTask} />
-        </Dialog>
+        <VisuallyHidden live="polite">{said}</VisuallyHidden>
+        <GiveTask open={isGiving} onOpenChange={setGiving} recipients={recipients} draft={draft} onDraftChange={setDraft} tasks={tasks} onGive={give} />
       </SafeAreaScreen>
     </Stack>
+  );
+}
+
+/** Çocuğun kimliği ve ona verilen görevin adı. */
+type Given = Readonly<Record<string, string>>;
+
+interface ClassListProps {
+  children: ClassChild[];
+  given: Given;
+  picked: string[];
+  onPickedChange: (ids: string[]) => void;
+}
+
+function ClassList({ children, given, picked, onPickedChange }: ClassListProps) {
+  const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
+  if (children.length === 0) return <EmptyState icon={ClassIcon} title="No children in this class yet." description="They join with the class code. Their names come here." />;
+  const turn = sort.direction === 'ascending' ? 1 : -1;
+  const columns: TableColumn<ClassChild>[] = [
+    { id: 'name', header: 'Child', cell: ({ name }) => name, primary: true, sortable: true, share: 2 },
+    { id: 'last', header: 'Last task', cell: ({ lastTask }) => lastTask, mark: ({ id }) => (given[id] ? { label: 'On its way', tone: 'correct' } : null), share: 3 },
+    { id: 'words', header: 'Words to look at again', cell: ({ words }) => words.map(({ text }) => text).join(', '), none: 'None', strong: true, share: 2 },
+  ];
+  return (
+    <Table
+      caption="Children"
+      columns={columns}
+      rows={[...children].sort((a, b) => turn * byName(a, b))}
+      rowId={({ id }) => id}
+      rowLabel={({ name }) => name}
+      sort={sort}
+      onSortChange={setSort}
+      selected={picked}
+      onSelectedChange={onPickedChange}
+      stickyHeader
+      narrow="rows"
+    />
+  );
+}
+
+interface GiveTaskProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  recipients: ClassChild[];
+  draft: Draft;
+  onDraftChange: (draft: Draft) => void;
+  tasks: TeacherPanelProps['tasks'];
+  onGive: (task: GivenTask, title: string) => void;
+}
+
+/** Görev penceresi: seçili çocukların kelimeleri ve verilecek iş. */
+function GiveTask({ open, onOpenChange, recipients, draft, onDraftChange, tasks, onGive }: GiveTaskProps) {
+  const known = wordsOf(recipients);
+  const words = known.slice(0, MOST_WORDS);
+  const rest = known.length - words.length;
+  const kept = words.filter(({ text }) => !draft.dropped.includes(text)).map(({ text }) => text);
+  const who = recipients.length > 3 ? 'They' : together(recipients.map(({ name }) => name));
+  const cards = { value: CARDS, label: kept.length === 1 ? 'Cards with this word' : `Cards with these ${kept.length} words`, disabled: kept.length === 0 };
+  const options = [...(words.length > 0 ? [cards] : []), ...tasks.map(({ id, title }) => ({ value: id, label: title }))];
+
+  const keep = (text: string, isKept: boolean) => {
+    const dropped = isKept ? draft.dropped.filter((word) => word !== text) : [...draft.dropped, text];
+    // Kelimeye dokunan kart istiyordur. Hiç kelime kalmayınca sıradaki görev seçilir.
+    onDraftChange({ ...draft, dropped, task: dropped.length < words.length ? CARDS : tasks[0]!.id });
+  };
+  const give = () => (draft.task === CARDS ? onGive({ kind: 'cards', words: kept }, `Cards with ${count(kept.length, 'word', 'words')}`) : onGive({ kind: 'task', id: draft.task }, tasks.find(({ id }) => id === draft.task)!.title));
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={`Give a task to ${childCount(recipients.length)}`}
+      description={`${who} will see it in TofyGo. There is no time limit.`}
+      actions={
+        <Button size="md" onPress={give}>
+          Give the task
+        </Button>
+      }
+    >
+      <Stack gap="lg">
+        {words.length > 0 && (
+          <Fieldset legend="Words to look at again" description={rest > 0 ? `The ${words.length} words most of them share. ${rest} more ${rest === 1 ? 'is' : 'are'} in the list.` : undefined}>
+            <Stack direction="horizontal" gap="xs" wrap>
+              {words.map(({ text }) => (
+                <Chip key={text} size="md" selected={kept.includes(text)} onChange={(isKept) => keep(text, isKept)}>
+                  {text}
+                </Chip>
+              ))}
+            </Stack>
+          </Fieldset>
+        )}
+        <Fieldset legend="Task">
+          <RadioGroup hideLabel label="Pick one task" options={options} value={draft.task} onChange={(task) => onDraftChange({ ...draft, task })} />
+        </Fieldset>
+      </Stack>
+    </Dialog>
+  );
+}
+
+interface ClassReportProps {
+  questionTypes: QuestionType[];
+  children: ClassChild[];
+  given: Given;
+  giveTo: (childIds: string[]) => ReactNode;
+}
+
+/** Hangi soru türüne yeniden bakılacağı ve o türde kimin yardım istediği. Geniş ekranda adlar yandaki kartta, dar ekranda çubuğun altındadır. */
+function ClassReport({ questionTypes, children, given, giveTo }: ClassReportProps) {
+  const wide = useAtLeast('lg');
+  const [pressed, setPressed] = useState<string | null>(null);
+  const askedIn = ({ childIds }: QuestionType) => children.filter(({ id }) => childIds.includes(id)).sort(byName);
+  // Yandaki kart boş kalmaz: basılana kadar en çok yardım istenen tür açıktır.
+  const shown = questionTypes.find(({ id }) => id === pressed) ?? (wide ? questionTypes[0] : undefined);
+  const items = questionTypes.map((type) => ({ id: type.id, label: type.label, value: askedIn(type).length }));
+
+  if (items.length === 0) return <EmptyState icon={ChartIcon} title="No report yet." description="It starts after the first lesson." />;
+
+  const under = (id: string) => {
+    const type = questionTypes.find((one) => one.id === id)!;
+    const asked = askedIn(type);
+    return (
+      <Stack gap="sm">
+        <Names key={id} children={asked} given={given} />
+        <Text>{type.nextLesson}</Text>
+        {giveTo(asked.map((child) => child.id))}
+      </Stack>
+    );
+  };
+
+  return (
+    <Grid itemWidth="lg" maxColumns={wide ? 2 : 1} gap="lg">
+      <Card size="lg">
+        <Stack gap="md">
+          <Stack gap="xs">
+            <Heading level={2} size="card">
+              Question types to look at again
+            </Heading>
+            <Text>Press a bar to see the names.</Text>
+          </Stack>
+          <ReportBars caption="Children who asked to listen or read again" items={items} selected={shown?.id ?? null} onSelectedChange={setPressed} detail={wide ? undefined : under} />
+        </Stack>
+      </Card>
+      {wide && shown && (
+        <ReportCard title={shown.label} summary={`${childCount(askedIn(shown).length)} asked to listen or read again.`} nextStep={shown.nextLesson} action={giveTo(askedIn(shown).map(({ id }) => id))}>
+          <Names key={shown.id} children={askedIn(shown)} given={given} />
+        </ReportCard>
+      )}
+    </Grid>
+  );
+}
+
+/** Adlar alfabe sırasında, son hikâyeleriyle. Sayı ve puan yazmaz. */
+function Names({ children, given }: { children: ClassChild[]; given: Given }) {
+  const [isAll, setAll] = useState(false);
+  // Tek bir ad için "Show all" yazmaz.
+  const isLong = children.length > FIRST_NAMES + 1;
+  const shown = isLong && !isAll ? children.slice(0, FIRST_NAMES) : children;
+  return (
+    <Stack gap="xs" align="start">
+      <List label="Children">
+        {shown.map(({ id, name, lastTask }) => (
+          <ListItem
+            key={id}
+            size="sm"
+            title={name}
+            trailing={
+              given[id] ? (
+                <Stack direction="horizontal" align="center" gap="xs" wrap>
+                  <Text size="helper" tone="soft">
+                    {lastTask}
+                  </Text>
+                  <Badge size="sm" tone="correct">
+                    On its way
+                  </Badge>
+                </Stack>
+              ) : (
+                <Text size="helper" tone="soft">
+                  {lastTask}
+                </Text>
+              )
+            }
+          />
+        ))}
+      </List>
+      {isLong && (
+        <Button variant="quiet" size="sm" onPress={() => setAll(!isAll)}>
+          {isAll ? 'Show fewer' : `Show all ${children.length}`}
+        </Button>
+      )}
+    </Stack>
+  );
+}
+
+/** Basılacak sayfalar: her kartta kâğıdın ilk yüzü. */
+function PrintPages({ words, worksheets, onPrint, beside, roomy }: { words: PageCard[]; beside: boolean; roomy: boolean } & Pick<TeacherPanelProps, 'worksheets' | 'onPrint'>) {
+  const [sent, setSent] = useState<string[]>([]);
+  const cards: Worksheet = { id: CARDS, title: 'Word cards: this week', pages: sheetsFor(words.length), face: { kind: 'cards', cards: words }, shows: `Cards to cut out: ${together(words.map(({ text }) => text))}.` };
+  const sheets = words.length > 0 ? [cards, ...worksheets] : worksheets;
+  return (
+    <>
+      <Grid itemWidth={beside ? 'sm' : 'lg'} maxColumns={beside ? 3 : 1} gap={beside ? 'md' : 'sm'}>
+        {sheets.map(({ id, title, pages: length, face, shows }) => {
+          const isSent = sent.includes(id);
+          // Sayı ile birimi ayrı satırlara düşmez.
+          const amount = [id === CARDS && count(words.length, 'word', 'words'), count(length, 'page', 'pages')].filter((part) => part !== false).map((part) => part.replace(' ', '\u00A0'));
+          const paper = <PagePreview label={shows} face={face} pages={length} size={beside ? 'md' : 'sm'} />;
+          const print = () => {
+            onPrint(id);
+            setSent([...sent.filter((one) => one !== id), id]);
+          };
+          return (
+            <Card key={id} size={roomy ? 'lg' : 'md'}>
+              <Stack direction={beside ? 'vertical' : 'horizontal'} gap="md" align={beside ? 'stretch' : 'center'} grow>
+                {beside ? (
+                  <Surface tone="calm" padding="none" rounded>
+                    <Stack align="center" padding={roomy ? 'lg' : 'sm'}>
+                      {paper}
+                    </Stack>
+                  </Surface>
+                ) : (
+                  paper
+                )}
+                <Stack gap="sm" align="start" justify="between" grow>
+                  <Stack gap="xs" align="start">
+                    <Heading level={2} size="card">
+                      {title}
+                    </Heading>
+                    {isSent ? (
+                      <Badge size="sm" tone="correct" icon={CheckIcon}>
+                        Sent to the printer
+                      </Badge>
+                    ) : (
+                      <Text tone="soft">{amount.join(' · ')}</Text>
+                    )}
+                  </Stack>
+                  <Button size="md" variant="secondary" icon={PrinterIcon} accessibilityLabel={`${isSent ? 'Print again' : 'Print'}, ${title}`} onPress={print}>
+                    {isSent ? 'Print again' : 'Print'}
+                  </Button>
+                </Stack>
+              </Stack>
+            </Card>
+          );
+        })}
+      </Grid>
+      <VisuallyHidden live="polite">{sent.length > 0 && `${sheets.find(({ id }) => id === sent.at(-1))!.title}, sent to the printer.`}</VisuallyHidden>
+    </>
   );
 }
 ```

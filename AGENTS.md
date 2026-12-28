@@ -194,7 +194,7 @@ const next = () => {
 Sentences come from the component list. For props, rules and examples use `get_component`, or `apps/docs/src/components/<Name>/<Name>.doc.ts`.
 
 <!-- ds:begin components -->
-The system has 141 components.
+The system has 142 components.
 
 ### Text and layout
 
@@ -271,7 +271,7 @@ The system has 141 components.
 ### Navigation
 
 - `NavigationBar`: The menu at the bottom of the screen, between the main pages of the app.
-- `PageHeader`: The name of the screen, a back button and at most one side action.
+- `PageHeader`: The name of the screen, a back button and at most one side action; can stay on top while the page scrolls.
 - `Tabs`: Moves between parts of the same screen.
 - `Breadcrumbs`: The path of the current page on an adult screen. Adult screens only.
 - `Pagination`: Splits a long list into pages. Adult screens only.
@@ -298,7 +298,7 @@ The system has 141 components.
 ### Data and content
 
 - `ListItem`: One row in a list: has a name and does one thing when pressed.
-- `Table`: Shows records of the same kind in columns; in a narrow container each row becomes a card. Adult screens only.
+- `Table`: Shows records of the same kind in columns; in a narrow container each row becomes a card or a compact row. Adult screens only.
 - `Accordion`: Titles one under another; the chosen section opens in place.
 - `ProgressBar`: Shows with a bar and a number how much of a job is done.
 - `Spinner`: Fills the four fingers of the paw print one by one while something is awaited.
@@ -313,6 +313,7 @@ The system has 141 components.
 - `Timestamp`: A moment in the reader’s own time that keeps itself fresh: “12 minutes ago”, “Yesterday, 17:40”. Adult screens only.
 - `QRCode`: A code that a phone camera reads, always dark on white, with the text to type under it. Adult screens only.
 - `FoldCard`: A finished form or card folds into one row with a summary and "Change"; the next step opens below. Adult screens only.
+- `PagePreview`: The first page of something to print, drawn small on white paper: word cards, writing lines or empty stamps. Adult screens only.
 
 ### Questions
 
@@ -372,7 +373,7 @@ The system has 141 components.
 ### Reports
 
 - `ReportCard`: Tells a parent or a teacher about one subject and ends with one thing to do. Adult screens only.
-- `ReportBars`: Horizontal bars that compare a few numbers and bring out the largest. Adult screens only.
+- `ReportBars`: Horizontal bars or countable squares that compare a few numbers and bring out the largest; rows can be pressed for details. Adult screens only.
 - `ChildRow`: The row of one child in a list: name and the last thing they did. Adult screens only.
 - `ActivityRow`: The row of one finished job: what, when and its result in words. Adult screens only.
 <!-- ds:end -->

@@ -4,8 +4,8 @@ icon: compass
 tone: success
 keywords:
   - "PageHeader"
-  - "sayfa başlığı üst çubuk geri"
-  - "app bar top bar title back"
+  - "sayfa başlığı üst çubuk geri yapışan"
+  - "app bar top bar title back sticky"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -16,7 +16,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/page-header--belge) |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/page-header--belge) |
 
 ## Ne zaman kullanılır
 
@@ -155,8 +155,11 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **Uzun başlık** | İki satıra iner, kesilmez. Geri butonu ve yan iş ilk satırın hizasında kalır. |
-| **Dar kap** | Yazılı yan iş sığmıyorsa başlığın altına iner. İkon butonu yanda kalır. |
+| **Dar kap** | Yazılı yan iş sığmıyorsa başlığın altına iner, o zaman başlık yapışmaz. İkon butonu yanda kalır. |
 | **Büyük yazı** | Başlığın kelimesi bölünmez. Yer kalmazsa web’de ikon butonu alta iner, native’de yazı sığana kadar küçülür. |
+| **Yapışan başlık** | `sticky` ile sayfa kayarken başlık ve yan iş 64 px’lik şeritte üstte kalır. Seçilen satır sayısı gibi işe bağlı uzun listelerde kullanılır. |
+| **Şeritteki bilgi** | Yapışınca açıklama gider, `note` başlığın yanında belirir: “3 children picked”. Yer kalmazsa yazılmaz, aynısı sayfada da durur. |
+| **Kısa ekran** | 600 px’ten kısa ekranda başlık yapışmaz. Telefonda ana iş zaten ekranın dibindeki `ActionBar` içindedir. |
 | **Kenar hizası** | Geri oku ve sağdaki ikon sayfanın içeriğiyle aynı dikey çizgidedir. Basılı tonları kenara taşar. |
 | **Tofy** | `character` ile çocuğun ana sayfasında başlığın yanında durur. Ayağı alttaki ilk kartın kenarına basar. Büyük yazıda yer başlığındır, Tofy küçülür. Yetişkin ekranında verilmez. |
 | **Boylar** | `md` çoğu ekran, `lg` yolculuğun büyük anları içindir. İkisi de kap genişledikçe büyür. |
@@ -165,7 +168,42 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Başlık yapışınca** | Açıklama solar, `note` aynı anda belirir. Başlık küçülmez, yerinden oynamaz. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="page-header.css" %}
+```css
+/* Başlık yapışınca */
+.page-header {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Başlık yapışınca
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -192,6 +230,8 @@ Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
 | <kbd>Enter ya da Boşluk</kbd> | Bir önceki ekrana döner. |
 
 - `backLabel` verilirse nereye dönüldüğü söylenir: "Back to Reports".
+- `note` ekran okuyucuya okunmaz: aynı sayı listenin kendi duyurusundadır.
+- Klavyeyle gelinen öğe şeridin altında kalmaz.
 
 ## Kod
 
@@ -267,6 +307,8 @@ export default function Example() {
 | `backLabel` | `string` |  | Geri butonunun adı. Verilmezse "Back". |
 | `action` | `ReactNode` |  | Sağdaki tek iş. |
 | `character` | `ReactNode` |  | Çocuk ekranında başlığın yanında duran `CharacterStage`, `grounded` ile. Ayakları başlığın altındaki ilk parçanın kenarına basar: başlık bu yüzden `SafeAreaScreen`in içinde ilk sıradadır. |
+| `sticky` | `boolean` | `false` | Sayfa kayarken başlık ve sağdaki iş ekranın üstünde kalır, açıklama gider. 600 pikselden kısa ekranda, iş başlığın altına inince ve `character` varken yapışmaz. |
+| `note` | `string` |  | Başlık yapışınca yanında yazan kısa bilgi: "3 children picked". Aynısı sayfada da yazar, ekran okuyucu ikinci kez okumaz. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 <details>
@@ -290,7 +332,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>PageHeader okur: 9 bileşen token'ı</summary>
+<summary>PageHeader okur: 11 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -298,15 +340,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `page-header.control` | 48 px | `size.control.md` |
 | `page-header.description` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `page-header.description-gap` | 8 px | `space.xs` |
+| `page-header.fill` | açık `#f7f5ff`, koyu `#241640` | `surface.canvas` |
 | `page-header.gap` | 4 px | `inner.xs` |
 | `page-header.ground` | 24 px | `safe-area-screen.gap` |
 | `page-header.pull` | 12 px | `ref.size.12` |
+| `page-header.strip` | 8 px | `ref.size.8` |
 | `page-header.text` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `page-header.text-basis` | 160 px | `ref.size.160` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `measure` `text.default` `type.display.narrow` `type.display.wide` `type.title.narrow` `type.title.wide`
+Doğrudan okuduğu anlamsal değerler: `layer.sticky` `line-width.focus` `measure` `motion.fade` `offset.focus` `text.default` `type.display.narrow` `type.display.wide` `type.title.narrow` `type.title.wide`
 
 ## Yakın bileşenler
 

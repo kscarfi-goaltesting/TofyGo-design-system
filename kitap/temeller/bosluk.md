@@ -32,7 +32,7 @@ Aynı boydaki bütün kontroller aynı yüksekliktedir. Yan yana konunca çizgi 
 
 ## Parmağa yer
 
-Küçük görünen kontrolün dokunma alanı da en az 48 × 48 px’tir. İki hedef arası 8 px’ten az olmaz. Tek parça bir nesnenin parçaları bunun dışındadır: sekmeler, SegmentedControl’ün seçenekleri, takvimin günleri.
+Küçük görünen kontrolün dokunma alanı da en az 48 × 48 px’tir. İki hedef arası 8 px’ten az olmaz. Tek parça bir nesnenin parçaları bunun dışındadır: sekmeler, SegmentedControl’ün seçenekleri, takvimin günleri, tablonun telefondaki satırları.
 
 <figure><img src="../.gitbook/assets/sema/erisilebilirlik/dokunma.svg" alt="Beş kontrol boyu ve kesik çizgiyle dokunma alanı"></figure>
 

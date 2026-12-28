@@ -158,6 +158,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Satırın içinde** | Tek harfli kart da komşusu kadar yer ister. Yer daralınca kartlar birlikte küçülür. |
 | **Dokunulan kart** | `onPress` verilince kenarı görünür, basınca 2 px iner. |
 | **Seçilen kart** | Kenar kalınlaşır ve onay işareti çıkar. Kart kıpırdamaz, boyu değişmez. |
+| **Eşit boy** | Yan yana kartlar en uzununun boyundadır. İçeriği `Stack grow` ise kartı doldurur, butonlar aynı hizada durur. |
 | **Boylar** | Boy yalnızca iç boşluktur: `md` 16 px, `lg` 24 px. |
 | **Uzun metin** | İçerik alt satıra iner ve kart uzar. Hiçbir şey kesilmez. |
 | **Boş hâl** | Boş kart çizilmez. İçerik henüz yoksa içine `EmptyState`, bekleniyorsa `Skeleton` konur. |

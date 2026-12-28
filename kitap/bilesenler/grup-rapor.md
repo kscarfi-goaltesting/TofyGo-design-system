@@ -23,6 +23,7 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [ReportBars](report-bars.md) | Çocuğun dört becerisi gösteriliyorsa | [SkillProgress](skill-progress.md) |
 | [ReportBars](report-bars.md) | Tek bir işin ne kadarı bittiği gösteriliyorsa | [ProgressBar](progress-bar.md) |
 | [ReportBars](report-bars.md) | Sekizden çok satır varsa | [Table](table.md) |
+| [ReportBars](report-bars.md) | Satırlar yalnızca bir listeyi açıyorsa, sayıları karşılaştırılmıyorsa | [Accordion](accordion.md) |
 | [ChildRow](child-row.md) | Satır bir çocuğu değil, yapılan bir işi anlatıyorsa | [ActivityRow](activity-row.md) |
 | [ChildRow](child-row.md) | Çocuk kendi hesabını seçiyorsa | [Card](card.md) |
 | [ChildRow](child-row.md) | Birkaç kişi yalnızca küçük işaretleriyle gösteriliyorsa | [AvatarGroup](avatar-group.md) |
