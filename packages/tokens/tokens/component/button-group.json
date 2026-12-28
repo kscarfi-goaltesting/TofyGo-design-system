@@ -1,0 +1,40 @@
+{
+  "$description": "ButtonGroup: butonların boyu, köşesi ve rengi button.json içindedir",
+  "button-group": {
+    "seam": {
+      "$type": "dimension",
+      "$value": "{ref.size.2}",
+      "$description": "Bitişik iki butonun arası: arkadaki zemin görünür, çizgi değildir"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.inline}",
+      "$description": "Bitişik butonun içte kalan köşesi. Dıştaki köşe butonun kendisininkidir"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$description": "Ayrı duran iki butonun 48 px'lik dokunma alanı arasında 8 px kalır. Küçük butonda alan kutudan taşar, boşluk o kadar büyür",
+      "xs": {
+        "$value": "{space.md}"
+      },
+      "sm": {
+        "$value": "{inner.lg}"
+      },
+      "md": {
+        "$value": "{offset.touch}"
+      },
+      "lg": {
+        "$value": "{offset.touch}",
+        "$extensions": {
+          "ds.platform": "native"
+        }
+      },
+      "xl": {
+        "$value": "{offset.touch}",
+        "$extensions": {
+          "ds.platform": "native"
+        }
+      }
+    }
+  }
+}
