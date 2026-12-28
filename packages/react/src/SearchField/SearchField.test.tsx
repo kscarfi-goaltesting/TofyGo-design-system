@@ -64,8 +64,8 @@ describe('SearchField', () => {
     expect(container.querySelector('.ds-spinner')).toBeNull();
     await expect.element(getByText('Searching…')).toBeInTheDocument();
     expect(container.querySelector('.ds-spinner')).not.toBeNull();
-    // Eski aramanın "sonuç yok" cümlesi yeni arama sürerken kalmaz.
-    expect(container.querySelector('.ds-field__message')!.textContent).toBe('');
+    // Eski aramanın "sonuç yok" cümlesi yeni arama sürerken kalmaz, yeri kapanınca gider.
+    await expect.poll(() => container.querySelector('.ds-field__message')!.textContent).toBe('');
   });
 
   it('butonla aynı yüksekliktedir, silme butonu her boyda 48 px alandan basılır', async () => {
