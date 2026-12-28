@@ -246,12 +246,18 @@ function useKeyboardFocus(isOpen: boolean) {
 /**
  * Açılış sürerken panele dokunulursa ya da içinde tuşa basılırsa panel beklemeden yerine oturur.
  * Kapatan iş (Escape, dışarıya dokunmak) oturtmaz: panel bulunduğu yerden geri döner.
- * Kapanan panelde tuşa basılırsa panel o anda kalkar, basış içerideki butona ulaşmaz: iş iki kez yapılmaz.
+ * Kapanan panelde Enter ya da boşluğa basılırsa basış içerideki butona ulaşmaz: iş iki kez yapılmaz. Panelin kalkması
+ * beklenmez, React Aria yavaş makinede bir basış kadar gecikebiliyor.
  */
 function Settle({ root }: { root: RefObject<HTMLElement | null> }) {
   useInterrupt(true, (event) => {
     const layer = root.current;
-    if (!layer || event.target === layer || !layer.contains(event.target as Node) || (event as KeyboardEvent).key === 'Escape') return;
+    const { key } = event as KeyboardEvent;
+    if (!layer || event.target === layer || !layer.contains(event.target as Node) || key === 'Escape') return;
+    if (layer.hasAttribute('data-exiting') && (key === 'Enter' || key === ' ')) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
     for (const part of [layer, ...layer.children]) for (const animation of part.getAnimations()) animation.finish();
   });
   // React Aria seçili satıra kaydırırken küçük duran paneli ölçer ve eksik kaydırır. Tarayıcı kendi ölçüsüyle tamamlar.

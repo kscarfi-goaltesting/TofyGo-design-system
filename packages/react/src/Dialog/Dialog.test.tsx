@@ -165,6 +165,24 @@ describe('Dialog', () => {
     await expect.poll(() => layer.isConnected).toBe(false);
   });
 
+  it('pencere kalkmakta gecikse de ikinci basış butona ulaşmaz', async () => {
+    const save = vi.fn();
+    const finish = vi.spyOn(Animation.prototype, 'finish').mockImplementation(() => {});
+    const still = vi.spyOn(Promise, 'all').mockReturnValue(new Promise(() => {}));
+    try {
+      const { update } = await render(<Dialog open onOpenChange={() => {}} title="Save the class?" actions={<Button onPress={save}>Save</Button>} />, { audience: 'adult' });
+      (page.getByRole('button', { name: 'Save' }).element() as HTMLElement).focus();
+      await update(<Dialog open={false} onOpenChange={() => {}} title="Save the class?" actions={<Button onPress={save}>Save</Button>} />);
+      expect(document.querySelector('.ds-overlay')!.hasAttribute('data-exiting')).toBe(true);
+      await userEvent.keyboard('{Enter}{ }');
+      expect(document.querySelector('.ds-overlay')).not.toBeNull();
+      expect(save).not.toHaveBeenCalled();
+    } finally {
+      finish.mockRestore();
+      still.mockRestore();
+    }
+  });
+
   it.each([false, true])('açan satır silinince odak kalan listeye geçer (geliştirme kipi: %s)', async (reactStrictMode) => {
     configure({ reactStrictMode });
     try {
