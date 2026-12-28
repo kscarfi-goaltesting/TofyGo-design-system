@@ -2,9 +2,10 @@ import type { ComponentDoc } from '../../doc.ts';
 
 export default {
   summary: 'Bağlantı olmadığını kimseyi suçlamadan söyler ve yeniden denetir.',
-  when: ['Ekranın içeriği internetten gelecekken bağlantı yoksa.', 'Kartın içeriği gelmediyse ama ekranın kalanı çalışıyorsa.'],
+  when: ['Ekranın içeriği internetten gelecekken bağlantı yoksa.', 'Kartın içeriği gelmediyse ama ekranın kalanı çalışıyorsa.', 'Çocuğun ekranında içerik başka bir nedenle gelmediyse, kendi başlığıyla.'],
   whenNot: [
     { text: 'Ekran çalışıyor, yalnızca bağlantı zayıfsa', use: 'Banner' },
+    { text: 'Yetişkin ekranında kayıtlar bağlantı varken gelmediyse', use: 'Alert' },
     { text: 'İçerik henüz hiç yoksa', use: 'EmptyState' },
     { text: 'Cevap hâlâ bekleniyorsa', use: 'LoadingState' },
   ],
@@ -12,7 +13,7 @@ export default {
     story: 'Default',
     parts: [
       { name: 'Tofy', selector: '.ds-character-stage', text: 'Haritasına bakar, kıpırdamaz. Kartta ve yetişkin ekranında yerine bir ikon durur.' },
-      { name: 'Cümle', selector: '.ds-empty-state__text', text: 'Ne olduğu ve bağlantısız neyin hâlâ durduğu.' },
+      { name: 'Cümle', selector: '.ds-state-screen__text', text: 'Ne olduğu ve bağlantısız neyin hâlâ durduğu.' },
       { name: 'Buton', selector: '.ds-button', text: '"Try again". Denerken bekler ve ne yaptığını yazar.' },
     ],
   },
@@ -22,16 +23,26 @@ export default {
     { id: 'one-button', do: 'Denerken aynı buton bekliyor.', dont: 'Denerken buton kapanıyor, yanına dönen bir gösterge geliyor.', why: 'Bastığı yer cevap verirse çocuk ikinci kez basmaz. Odak da kaybolmaz.' },
   ],
   behavior: [
-    { topic: 'Boylar', text: '`md` kartın içindir. `full` bulunduğu alanı kaplar; buton dar kapta altta durur.' },
+    { topic: 'Boylar', text: '`md` kartın içindir. `full` ekranın yerine geçer ve kendi zeminini getirir, `SafeAreaScreen` içine konmaz. Buton dar kapta altta durur.' },
+    { topic: 'Başka bir neden', text: 'Bağlantı varken içerik gelmediyse hazır başlık yanlış olur. `title` ne olduğunu söyler: "This game did not open." `icon` da kopuk bağlantıyı değil gelmeyen işi gösterir.' },
     { topic: 'Denerken', text: '`retrying` verilince buton bekler, ikinci dokunuş sayılmaz. Ekranda başka hiçbir şey yerinden oynamaz.' },
     { topic: 'Bağlantı gelince', text: 'Ekranı uygulama değiştirir. Çocuğun butona basmasını beklemeden içerik açılmalı.' },
     { topic: 'Kitle', text: 'Çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur.' },
+    { topic: 'Çizim', text: 'Web’de sayfa yüklenince, bağlantı varken iner. İnmeden bağlantı kesildiyse yerinde bir ikon durur.' },
     { topic: 'Dar kap', text: 'Kabı doldurur. `full` boyda buton altta, başparmağın yanındadır.' },
+    { topic: 'Yatay telefon', text: '`full` boyda ekran 480 pikselden kısaysa çizim cümlenin yanına geçer. Buton ilk ekranda kalır.' },
     { topic: 'Uzun metin', text: 'Başlık ve açıklama alt satıra iner, alan içeriğiyle uzar.' },
     { topic: 'Boş hâl', text: 'Yoktur: bağlantı varsa bileşen çizilmez. Başlık verilmezse hazır cümlesi yazar.' },
     { topic: 'Hata hâli', text: 'Bileşenin işi budur. Yeniden denemek yine olmazsa aynı ekran sessizce kalır.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Returning',
+    moments: [
+      { when: 'Bağlantı kesilince', what: 'Çizim ve yazı alttan tek parça gelir. Tofy pozunda durur.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Yeniden denenirken', what: 'Yalnızca buton bekler; ekran yerinden oynamaz.', tokens: [] },
+      { when: 'Bağlantı dönünce', what: 'Web’de içerik, hâlin yerinde belirir. Native’de bu geçişi ScreenTransition yapar.', tokens: ['motion.fade'] },
+    ],
+  },
   writing: {
     rules: ['Suçlu, özür ve teknik kelime yok: "server", "error", "timeout" yazılmaz.', '`description` bağlantı olmadan ne yapılabileceğini ya da neyin durduğunu söyler.'],
     examples: [
@@ -43,7 +54,7 @@ export default {
   accessibility: {
     keyboard: [{ keys: 'Tab', does: 'Butona gelir. Denerken de odak butonda kalır.' }, { keys: 'Enter, Boşluk', does: 'Yeniden dener.' }],
     says: ['No internet right now.', 'Try again, button', 'Looking…'],
-    notes: ['Ekran belirince cümle kendiliğinden söylenir.', 'Deneme sonuç vermezse ekran değişmez; cümle bu yüzden yeniden söylenir.'],
+    notes: ['Ekran belirince cümle kendiliğinden söylenir.', 'Deneme sonuç vermezse ekran değişmez; cümle bu yüzden yeniden söylenir.', 'Bağlantı dönünce odağı gelen içeriğin başlığına ScreenTransition götürür. Kullanmıyorsan uygulama taşır.'],
   },
   related: ['EmptyState', 'LoadingState', 'Banner', 'Toast'],
 } satisfies ComponentDoc;

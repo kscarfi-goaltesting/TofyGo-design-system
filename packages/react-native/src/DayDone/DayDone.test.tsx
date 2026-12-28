@@ -14,7 +14,7 @@ describe('DayDone', () => {
     expect(screen.getAllByRole('button')).toHaveLength(1);
     await user.press(screen.getByRole('button', { name: enMessages.DayDone.action }));
     expect(onClose).toHaveBeenCalledTimes(1);
-    expect(screen.onSound).toHaveBeenCalledWith('button');
+    expect(screen.play).toHaveBeenCalledWith('press');
   });
 
   it('mola aynı ekranla önerilir, yazılar değiştirilebilir', async () => {

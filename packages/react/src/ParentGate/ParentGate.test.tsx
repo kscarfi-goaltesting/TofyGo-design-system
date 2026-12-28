@@ -32,14 +32,14 @@ async function openGate() {
 
 describe('ParentGate', () => {
   it('tuşlarla doğru yanıtlanınca geçer, kapanır ve odak kapıyı açan butona döner', async () => {
-    const { onHaptic } = await openGate();
+    const { play } = await openGate();
     await expect.element(gate()).toHaveAccessibleDescription('This part is for grown-ups.');
     await expect.element(page.getByText('What is 14 × 6?')).toBeVisible();
     await userEvent.click(page.getByRole('button', { name: '8' }));
     await userEvent.click(page.getByRole('button', { name: '4' }));
     await userEvent.click(page.getByRole('button', { name: 'Check' }));
     expect(onPass).toHaveBeenCalledOnce();
-    expect(onHaptic).toHaveBeenLastCalledWith('press');
+    expect(play).toHaveBeenLastCalledWith('press');
     await expect.element(gate()).not.toBeInTheDocument();
     await expect.element(page.getByRole('button', { name: 'Settings' })).toHaveFocus();
   });
@@ -80,6 +80,21 @@ describe('ParentGate', () => {
     await expect.element(page.getByText('What is 14 × 6?')).not.toBeInTheDocument();
   });
 
+  it('başlık, alan ve tuşlar dar ve geniş ekranda aynı çizgide başlar, tuşlar pencereyi doldurur', async () => {
+    await openGate();
+    await expect.poll(() => gate().element().closest('.ds-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
+    const box = (selector: string) => gate().element().querySelector(selector)!.getBoundingClientRect();
+    for (const [width, height] of [[320, 640], [390, 844], [1024, 768]] as const) {
+      await page.viewport(width, height);
+      const body = box('.ds-parent-gate__body');
+      expect(body.left, `${width}`).toBeCloseTo(box('.ds-overlay__title').left, 0);
+      for (const selector of ['.ds-field__box', '.ds-number-pad__keys']) {
+        expect(box(selector).left, `${width} ${selector}`).toBeCloseTo(body.left, 0);
+        expect(box(selector).right, `${width} ${selector}`).toBeCloseTo(body.right, 0);
+      }
+    }
+  });
+
   it('açıkken erişilebilirlik sorunu yok', async () => {
     await openGate();
     await userEvent.type(answer(), '11{Enter}');
@@ -92,5 +107,23 @@ describe('ParentGate', () => {
     await expect.element(answer()).toHaveFocus();
     await userEvent.keyboard('84{Enter}');
     expect(onPass).toHaveBeenCalledOnce();
+  });
+
+  it('alçak ekranda yanlış cevaptan sonra pencere yeni soruya döner', async () => {
+    await page.viewport(667, 320);
+    try {
+      await openGate();
+      const isSeen = (text: string) => {
+        const { top, bottom } = page.getByText(text).element().getBoundingClientRect();
+        const body = document.querySelector('.ds-overlay__body')!.getBoundingClientRect();
+        return top >= body.top && bottom <= body.bottom;
+      };
+      await userEvent.click(page.getByRole('button', { name: '1', exact: true }));
+      await userEvent.click(page.getByRole('button', { name: 'Check' }));
+      await expect.element(page.getByText('What is 15 × 4?')).toBeInTheDocument();
+      await expect.poll(() => isSeen('What is 15 × 4?')).toBe(true);
+    } finally {
+      await page.viewport(390, 800);
+    }
   });
 });

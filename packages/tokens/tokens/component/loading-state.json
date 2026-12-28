@@ -3,16 +3,13 @@
   "loading-state": {
     "size": {
       "$type": "dimension",
-      "$value": {
-        "value": 128,
-        "unit": "px"
-      },
+      "$value": "{ref.size.128}",
       "$description": "Tam ekranda amblemin genişliği. Spinner'ın en büyük boyundan geniştir: ekranda başka bir şey yoktur"
     },
     "gap": {
       "$type": "dimension",
       "$value": "{space.md}",
-      "$description": "Parmaklar, yazı ve buton arası"
+      "$description": "Amblem, yazı ve buton arası"
     },
     "padding": {
       "$type": "dimension",

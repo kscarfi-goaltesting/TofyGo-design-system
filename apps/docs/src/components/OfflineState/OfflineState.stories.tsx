@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Card, OfflineState, Stack } from '@ds/ui';
+import { GamepadIcon } from '@ds/icons';
+import { Button, Card, Heading, OfflineState, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -34,6 +35,42 @@ export const InCard: Story = {
       <OfflineState {...args} />
     </Card>
   ),
+};
+
+/** Bağlantı var ama içerik gelmedi: başlık ne olduğunu söyler, ikon gelmeyen işi gösterir. */
+export const AnotherReason: Story = {
+  args: { size: 'md', title: 'This game did not open.', description: 'Your words are still here.', icon: GamepadIcon },
+  parameters: { bleed: false },
+};
+
+/** Bağlantı dönünce içerik, hâlin yerinde belirir. */
+export const Returning: Story = {
+  args: { size: 'md', title: undefined, description: 'The last report is still here.' },
+  parameters: { bleed: false },
+  render: function Render(args) {
+    const [offline, setOffline] = useState(true);
+    const [retrying, setRetrying] = useState(false);
+    const retry = () => {
+      setRetrying(true);
+      setTimeout(() => {
+        setRetrying(false);
+        setOffline(false);
+      }, 1500);
+    };
+    return offline ? (
+      <OfflineState {...args} retrying={retrying} onRetry={retry} />
+    ) : (
+      <Card>
+        <Stack>
+          <Heading level={3}>Weekly report</Heading>
+          <Text>Deniz learned 12 words this week.</Text>
+          <Button variant="secondary" onPress={() => setOffline(true)}>
+            Go offline
+          </Button>
+        </Stack>
+      </Card>
+    );
+  },
 };
 
 /** İki boy, duran ve denenen hâl. */

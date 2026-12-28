@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gateAnswerLength, ParentGateTexts, useMessages, useParentGate, type GateQuestion, type ParentGateProps as CoreParentGateProps } from '@ds/core';
 import { NotYetIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
@@ -6,6 +6,7 @@ import { NumberPad } from '../NumberPad/NumberPad.tsx';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
 import { ModalLayer } from '../internal/overlay.tsx';
+import { toStart } from '../internal/pinned.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface ParentGateProps extends CoreParentGateProps, WebProps<HTMLElement> {}
@@ -34,9 +35,14 @@ function Question({ createQuestion, onPass }: { createQuestion: (() => GateQuest
   const gate = useParentGate({ onPass, createQuestion });
   const question = messages.question(gate.question.a, gate.question.b);
   const missed = gate.phase === 'not-yet';
+  const asked = useRef<HTMLDivElement>(null);
+  // Yanlış cevap yeni soru getirir. Alçak ekranda kişi tuşlara inmiştir, soru yukarıda kalmıştır: pencere ona döner.
+  useEffect(() => {
+    if (missed && asked.current) toStart(asked.current);
+  }, [missed, question]);
   return (
     <div className="ds-parent-gate__body">
-      <div className="ds-parent-gate__ask">
+      <div ref={asked} className="ds-parent-gate__ask">
         <p className="ds-parent-gate__question">{question}</p>
         <p className="ds-parent-gate__note">
           {missed && (

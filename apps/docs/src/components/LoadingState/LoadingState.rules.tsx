@@ -38,7 +38,7 @@ export default {
     do: (
       <Card>
         <Stack gap="none" align="center">
-          <CharacterStage pose="suitcase" alt="" />
+          <CharacterStage pose="loading" alt="" />
           <LoadingState size="md" phase="loading" />
         </Stack>
       </Card>
