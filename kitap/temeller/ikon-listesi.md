@@ -1,5 +1,5 @@
 ---
-description: "Pakette bulunan 225 ikon, kategorilere göre."
+description: "Pakette bulunan 227 ikon, kategorilere göre."
 icon: icons
 tone: success
 keywords:
@@ -8,6 +8,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ---
 
 # İkon listesi
+
+[İkonu Storybook'ta adıyla bulun](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-ikonlar--belge#bul)
 
 Altındaki ad dosyanın adıdır. Koddaki adı büyük harfle başlar ve `Icon` ile biter: `listen` için `ListenIcon`.
 
@@ -325,7 +327,7 @@ Altındaki ad dosyanın adıdır. Koddaki adı büyük harfle başlar ve `Icon` 
 
 ## Cihaz ve ayar
 
-<figure><img src="../.gitbook/assets/sema/ikon/device.svg" alt="Cihaz ve ayar: 21 ikon"></figure>
+<figure><img src="../.gitbook/assets/sema/ikon/device.svg" alt="Cihaz ve ayar: 23 ikon"></figure>
 
 <details>
 
@@ -348,10 +350,12 @@ Altındaki ad dosyanın adıdır. Koddaki adı büyük harfle başlar ve `Icon` 
 | `MonitorIcon` | ekran, masaüstü | Her ekranda |
 | `MoonIcon` | koyu tema, gece | Her ekranda |
 | `PasswordIcon` | şifre | Yalnızca yetişkin |
+| `QrCodeIcon` | karekod | Her ekranda |
 | `SettingsIcon` | ayarlar | Yalnızca yetişkin |
 | `SmartphoneIcon` | telefon | Her ekranda |
 | `SunIcon` | açık tema, güneş | Her ekranda |
 | `TabletIcon` | tablet | Her ekranda |
+| `VibrationIcon` | titreşim, sallanma | Her ekranda |
 | `WifiIcon` | internet, bağlantı | Her ekranda |
 | `WifiOffIcon` | internet yok, çevrimdışı | Her ekranda |
 

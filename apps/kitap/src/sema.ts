@@ -5,11 +5,10 @@ import { readFileSync } from 'node:fs';
 // Paketin girişinde bileşen de var; Node .tsx dosyasını çalıştırmaz.
 /* eslint-disable ds/no-deep-import */
 import { litTones, type SurfaceTone } from '../../../packages/core/src/components/Surface.ts';
-import { answerMoment } from '../../../packages/core/src/logic/answer-flow.ts';
+import { answerTimeline } from '../../../packages/core/src/logic/answer-flow.ts';
 /* eslint-enable ds/no-deep-import */
 import { emblemShape } from '@ds/brand';
 import { iconCategories, iconMeta } from '@ds/icons/meta';
-import { sounds } from '@ds/motion';
 import { components, root } from '../../../scripts/lib/components.ts';
 import { baseMarkup, emblemMarkup, segmentMarkup } from './amblem.ts';
 
@@ -29,6 +28,13 @@ const css = readFileSync(`${root}packages/tokens/dist/tokens.css`, 'utf8');
 export const manifest = JSON.parse(readFileSync(`${root}packages/motion/generated/manifest.json`, 'utf8')) as {
   motions: { name: string; duration: number; loop: boolean; alt: { tr: string }; use: string; avoid: string; files: { still: string }; size: { lottie: { gzip: number } } }[];
 };
+
+/** Markanın sesleri ve titreşimleri. */
+const player = JSON.parse(readFileSync(`${root}packages/player/generated/manifest.json`, 'utf8')) as {
+  sounds: { name: string; kind: string; when: string; audible: number; level: number; beats?: number[] }[];
+  haptics: { feels: Record<string, { web: [at: number, length: number][] }>; moments: Record<string, string> };
+};
+export const { sounds } = player;
 
 export const tokenOf = (id: string): TokenRow => {
   const token = byId.get(id);
@@ -242,11 +248,11 @@ export const weightNames = [
 ] as const;
 
 const moment = (kind: 'correct' | 'not-yet'): Drawing => ({
-  alt: `Cevap anının zaman çizgisi, ${kind === 'correct' ? 'doğru cevap' : 'henüz değil'}: ${answerMoment(kind)
+  alt: `Cevap anının zaman çizgisi, ${kind === 'correct' ? 'doğru cevap' : 'henüz değil'}: ${answerTimeline(kind)
     .steps.map(({ part, start, duration }) => `${partNames[part]} ${start}. milisaniyede başlar, ${duration} sürer`)
     .join('; ')}.`,
   draw: (width, narrow) => {
-    const { steps, total } = answerMoment(kind);
+    const { steps, total } = answerTimeline(kind);
     const left = narrow ? 72 : 120;
     const scale = (width - left) / total;
     const step = 52;
@@ -283,7 +289,8 @@ const chapterIcon: Record<string, [tone: (typeof tones)[number], icon: string]> 
   ekranlar: ['finale', 'smartphone'],
   metin: ['play', 'chat'],
   'yapay-zeka': ['calm', 'code'],
-  // Temel sayfaların kapağı. Ton, sayfanın kendi tonudur.
+  // Kart kapakları. Ton, sayfanın kendi tonudur.
+  'baslangic-yeni-marka': ['play', 'palette'],
   'temel-ilkeler': ['accent', 'lightbulb'],
   'temel-renk': ['brand', 'palette'],
   'temel-koyu-mod': ['finale', 'moon'],
@@ -675,11 +682,40 @@ export const drawings: Record<string, Drawing> = {
       };
     },
   },
+  'ses/an': {
+    alt: `Şehir kutlaması, tek zaman çizgisinde. Damga ${px('beat.city')}. milisaniyede vurur, ses ve en güçlü titreşim o karededir. Ardından gelen beş notanın her biri kendi titreşimiyle duyulur.`,
+    draw: (width, narrow) => {
+      const [left, end, lane, first] = [narrow ? 20 : 132, 2000, narrow ? 86 : 72, narrow ? 62 : 58];
+      const at = (ms: number) => left + (ms / end) * (width - left - 28);
+      const y = (index: number) => first + index * lane;
+      const beats = sounds.find(({ name }) => name === 'city-done')!.beats!;
+      const feels = player.haptics.feels[player.haptics.moments['city-done']!]!.web;
+      const seen = [
+        [px('beat.city'), narrow ? 'damga' : 'damga basar', 'end', -14],
+        [px('beat.city-rise'), 'zıplar', 'start', 14],
+        [px('beat.city-land'), 'iner', 'start', 14],
+      ] as const;
+      const names = ['Görüntü', 'Ses', 'Titreşim'];
+      const height = y(2) + 78;
+      return {
+        height,
+        body:
+          rect(0, 0, width, height, well, 24) +
+          // Aynı kare: çizgi, vuruşu olan bütün satırları keser.
+          beats.map((ms) => ({ ms, top: seen.some(([when]) => when === ms) ? y(0) : y(1) })).map(({ ms, top }) => rect(at(ms) - 1, top, 2, y(2) - top, color('border.divider'))).join('') +
+          names.map((name, index) => text(20, narrow ? y(index) - 26 : y(index) + 6, name, { bold: true })).join('') +
+          seen.map(([ms, name, anchor, away]) => rect(at(ms) - 9, y(0) - 9, 18, 18, color('fill.primary.default'), 6) + text(at(ms) + away, y(0) + 6, name, { anchor })).join('') +
+          beats.map((ms) => `<circle cx="${n(at(ms))}" cy="${y(1)}" r="8" fill="${color('fill.correct.default')}"/>`).join('') +
+          feels.map(([ms, length]) => rect(at(ms) - 5, y(2) - (8 + length * 0.4), 10, 2 * (8 + length * 0.4), color('icon.reward'), 5)).join('') +
+          [0, 1000, 2000].map((ms) => text(at(ms), height - 14, ms ? `${ms / 1000} sn` : '0', { size: 15, fill: soft, anchor: ms ? 'middle' : 'start' })).join(''),
+      };
+    },
+  },
   'ses/aileler': {
     alt: `Dört ses ailesi: ${kinds.map(([, name, use]) => `${name}: ${use}`).join(' ')}`,
     draw: (width, narrow) =>
       grid(kinds, narrow ? 1 : 2, width, 12, 132, ([kind, name, use], x, y, w, index) => {
-        const list = Object.values(sounds).filter((sound) => sound.kind === kind);
+        const list = sounds.filter((sound) => sound.kind === kind);
         const tone = (['notice', 'record', 'calm', 'success'] as const)[index]!;
         const level = (value: number) => ((value + 40) / 26) * (w - 40);
         return card(tone, rect(x, y, w, 132, color(`tone.${tone}.surface`), 24) + text(x + 20, y + 42, name, { title: true, size: 28 }) + text(x + w - 20, y + 40, `${list.length} ses`, { anchor: 'end', bold: true }) + text(x + 20, y + 70, use) + rect(x + 20, y + 92, w - 40, 16, color(`tone.${tone}.emblem`), 8) + list.map((sound) => `<circle cx="${n(x + 20 + level(sound.level))}" cy="${y + 100}" r="6" fill="${ink}"/>`).join(''));
@@ -800,6 +836,30 @@ drawings['ikonlar/izgara'] = {
     const left = (width - side) / 2;
     const cell = side / 24;
     return { height: side, body: rect(left, 0, side, side, well, 16) + `<path d="${Array.from({ length: 23 }, (_, at) => `M${n(left + (at + 1) * cell)} 0V${side}M${left} ${n((at + 1) * cell)}H${left + side}`).join('')}" stroke="${color('border.divider')}" stroke-width="1"/>` + icon('listen', left, 0, side, color('fill.primary.default')) + `<rect x="${n(left + 2 * cell)}" y="${n(2 * cell)}" width="${n(20 * cell)}" height="${n(20 * cell)}" fill="none" stroke="${ink}" stroke-width="2" stroke-dasharray="8 6"/>` };
+  },
+};
+
+/** Her hareketten bir ikon. Hareketi ikonun kendi dosyasından gelir: hareket değişince çizim de değişir. */
+const movers = [...new Map(iconMeta.flatMap(({ name, motion }) => (motion ? [[motion, name] as const] : []))).values()];
+/** Dosyadaki her tur, hareketin ardından bu kadar dinlenir. */
+const rest = 1000;
+drawings['ikonlar/hareket'] = {
+  alt: `Küçük hareketi olan ikonlardan ${movers.length} örnek, sırayla bir kez oynar: ${movers.join(', ')}.`,
+  draw: (width, narrow) => {
+    const styles: string[] = [];
+    let start = 0;
+    const drawn = movers.map((name, index) => {
+      const file = readFileSync(`${root}packages/icons/generated/svg/live/${name}.svg`, 'utf8');
+      const [, style = '', body = ''] = /<style>(.*?)<\/style>(.*)<\/svg>/s.exec(file)!;
+      // Dosyadaki adlar her ikonda aynıdır; yan yana durunca karışmasınlar diye ikonun sırası eklenir. Yol verisindeki `m4` ad değildir.
+      const own = (text: string) => text.replace(/(\.|@keyframes |animation:|class=")m(\d+)/g, `$1m$2-${index}`);
+      // Aynı anda tek ikon kıpırdar; sırasını bekleyen ilk karesinde değil, bütün hâliyle durur.
+      styles.push(own(style).replace(/svg:root\{[^}]*\}|@media[^{]*\{[^{}]*\{[^{}]*\}\}/g, '').replace(/\) \d both/g, `) ${start}ms`));
+      start += Number(/ (\d+)ms cubic-bezier/.exec(style)![1]) - rest;
+      return { name, body: own(body), box: Number(/viewBox="0 0 (\d+)/.exec(file)![1]) };
+    });
+    const { body, height } = grid(drawn, narrow ? 3 : 4, width, 12, 104, (one, x, y, w) => rect(x, y, w, 104, well, 16) + `<g transform="translate(${n(x + w / 2 - 20)} ${y + 18}) scale(${n(40 / one.box)})" fill="${ink}">${one.body}</g>` + text(x + w / 2, y + 88, one.name, { size: 15, anchor: 'middle' }));
+    return { body, height, style: styles.join('') + still };
   },
 };
 

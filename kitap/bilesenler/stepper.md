@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "Stepper"
   - "adımlar adım göstergesi sihirbaz"
+  - "wizard steps progress setup onboarding"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Stepper
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/stepper--belge) |
+
+## Ne zaman kullanılır
+
+- İş iki ile beş adımda biter ve sırası bellidir: sınıf kurmak.
+- Kullanan kaç adım kaldığını bilmek ister.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/stepper--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- İş iki ile beş adımda biter ve sırası bellidir: sınıf kurmak.
-- Kullanan kaç adım kaldığını bilmek ister.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bir dersin soruları ilerliyorsa: [LessonProgress](lesson-progress.md)
 - Yalnızca bir oran gösterilecekse: [ProgressBar](progress-bar.md)
 - Bölümler arasında serbestçe geçilecekse: [Tabs](tabs.md)
 - Dört becerinin ilerlemesiyse: [SkillProgress](skill-progress.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -166,7 +155,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | Daireler tek sırada kalır, altında yalnızca bulunulan adımın adı ve "Step 2 of 4" yazar. |
-| **Geniş kap** | 600 px’ten genişte her adımın adı kendi dairesinin altındadır. |
+| **Geniş kap** | 600 px’ten genişte her adımın adı kendi dairesinin altındadır. Buna pencere değil adımların kendi eni karar verir. |
 | **Geri dönmek** | Adımlara basılmaz. Geri ve ileri, ekranın butonlarıyla gidilir; doldurulan bilgi silinmez. |
 | **Bitiş** | `done` verilince bütün daireler dolar ve "Done" yazar. |
 | **Uzun metin** | Adımın adı alt satıra iner, daireler aynı hizada kalır. |
@@ -209,7 +198,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
   overflow: clip;
   inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
   block-size: 20px; /* token-dışı: örneğin ölçüsü */
-  border-radius: var(--tg-radius-full);
+  border-radius: var(--tg-radius-bar);
   background-color: var(--tg-fill-progress-empty);
 }
 
@@ -266,12 +255,12 @@ export default function Bar() {
         accessibilityLabel="Lesson"
         accessibilityValue={{ min: 0, max: 10, now: done }}
         // token-dışı: örneğin ölçüsü
-        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.empty }}
       >
         <Animated.View
           style={[
             // Genişlik değil konum canlanır: ekran yeniden dizilmez.
-            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            { height: '100%', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
             transition(t.motion.progress, 'transform'),
           ]}
         />
@@ -395,7 +384,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `label` (zorunlu) | `string` |  | Neyin adımları: "Set up". |
-| `steps` (zorunlu) | `readonly { id: string; label: string; description?: string \| undefined }[]` |  | Adımlar, sırayla. |
+| `steps` (zorunlu) | `readonly { id: string; label: string; description?: string \| undefined }[]` |  | İlkinden sonuncuya. `label` adı, `description` altındaki tek cümle. |
 | `current` (zorunlu) | `string` |  | Bulunulan adımın kimliği. Öncekiler bitmiş sayılır. |
 | `done` | `boolean` |  | Hepsi bittiyse `true`. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
@@ -425,34 +414,34 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `stepper.border.ahead` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `stepper.border.current` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `stepper.border.ahead` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `stepper.border.current` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `stepper.circle.md` | 32 px | `size.control.xs` |
 | `stepper.circle.lg` | 40 px | `size.control.sm` |
 | `stepper.description` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
-| `stepper.fill.ahead` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
-| `stepper.fill.current` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
-| `stepper.fill.done` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `stepper.fill.ahead` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
+| `stepper.fill.current` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
+| `stepper.fill.done` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `stepper.gap` | 8 px | `space.xs` |
-| `stepper.ink.ahead` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `stepper.ink.current` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `stepper.ink.ahead` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `stepper.ink.current` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `stepper.label.md` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `stepper.label.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
-| `stepper.line` | 4 px |  |
-| `stepper.line-color.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
-| `stepper.line-color.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
-| `stepper.mark` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `stepper.label.lg` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `stepper.line` | 4 px | `ref.size.4` |
+| `stepper.line-color.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `stepper.line-color.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
+| `stepper.mark` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `stepper.number.md` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `stepper.number.lg` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `stepper.position` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
-| `stepper.text.ahead` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `stepper.text.description` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `stepper.text.label` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `stepper.text-gap` | 2 px |  |
+| `stepper.text.ahead` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `stepper.text.description` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `stepper.text.label` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `stepper.text-gap` | 2 px | `ref.size.2` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected` `motion.progress` `radius.full` `space.sm`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected` `motion.progress` `radius.bar` `radius.full` `size.content.narrow` `space.sm`
 
 ## Yakın bileşenler
 

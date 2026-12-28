@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "TagInput"
   - "etiket ekleme etiket girişi"
+  - "tags tokens keywords emails"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # TagInput
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tag-input--belge) |
+
+## Ne zaman kullanılır
+
+- Kişi birkaç kısa şey yazacaksa: konu, öğrenci adı, e-posta.
+- Liste önceden belli değilse ya da yalnızca öneri ise.
+- Bir listeyi yapıştırıp ayırmak işe yarayacaksa.
 
 ## Canlı örnek
 
@@ -34,32 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tag-input--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Kişi birkaç kısa şey yazacaksa: konu, öğrenci adı, e-posta.
-- Liste önceden belli değilse ya da yalnızca öneri ise.
-- Bir listeyi yapıştırıp ayırmak işe yarayacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Seçenekler belli ve kısaysa: [CheckboxGroup](checkbox-group.md)
 - Listeden tek şey seçilecekse: [Combobox](combobox.md)
 - Uzun bir cümle yazılacaksa: [Textarea](textarea.md)
 - Etiketler süzgeçse: [Chip](chip.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -203,8 +192,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Eklenince ya da kaldırılınca** | Hareket yoktur; yazan kişi beklemez. |  |
-| **Öneri çıkınca** | Web’de liste alanın altından iner. | `motion.open` `motion.fade` |
+| **Etiket eklenince ya da geri gelince** | Yerine küçükten büyüyüp oturur. Sonrakiler ona yer açar. | `motion.place` `motion.fade` |
+| **Etiket kaldırılınca** | Küçülür ve solar. Boşalan satır kayarak kapanır. | `motion.close` `motion.slide` |
+| **Etiketler yer değiştirince** | Aynı satırda kalan etiket yeni yerine kayar, satır değiştiren yeni yerinde belirir. Hızlı eklemede hareket yarıda kesilir, zıplamaz. | `motion.slide` `motion.fade` |
+| **Öneri çıkınca** | Web’de liste alandan büyüyerek açılır. | `motion.open` `motion.fade` |
 
 {% tabs %}
 
@@ -212,16 +203,56 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% code title="tag-input.css" %}
 ```css
+/* Etiket eklenince ya da geri gelince */
+.tag-input__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Etiket kaldırılınca */
+.tag-input__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
+.tag-input[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+
+/* Etiketler yer değiştirince */
+.tag-input__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
+.tag-input__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
 /* Öneri çıkınca */
 .tag-input__panel {
+  transform-origin: var(--trigger-anchor-point, center);
   transition:
     transform var(--tg-motion-open),
     opacity var(--tg-motion-fade);
 
   @starting-style {
     opacity: 0;
-    transform: translateY(calc(var(--tg-offset-enter) * -1));
+    transform: scale(var(--tg-overlay-scale));
   }
+}
+
+.tag-input__panel[data-closing] {
+  opacity: 0;
+  transform: scale(var(--tg-overlay-scale));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-fade);
 }
 ```
 {% endcode %}
@@ -233,12 +264,45 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, useTokens } from '@tofygo/react-native';
+import { animate, fade, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
+// Etiket eklenince ya da geri gelince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
+
+// Etiket kaldırılınca
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+
+// Etiketler yer değiştirince
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fade, t.motion.fade])} />
+
 // Öneri çıkınca
-<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View
+  style={[
+    { transformOrigin: origin, opacity: open ? 1 : 0, transform: [{ scale: open ? 1 : t.overlay.scale }] },
+    transitions([open ? t.motion.open : t.motion.close, 'transform'], [t.motion.fade, 'opacity']),
+  ]}
+/>
 ```
 {% endcode %}
 
@@ -353,6 +417,7 @@ export default function Example() {
 | `max` | `number` |  | En çok kaç etiket. |
 | `placeholder` | `string` |  | Boş alandaki örnek. Etiketin yerine geçmez. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
@@ -362,7 +427,7 @@ export default function Example() {
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
-| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+| `required` | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. Yalnızca React. |
 
 <details>
 
@@ -388,17 +453,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `chip.fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `chip.fill.plain` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
-| `chip.fill.plain-pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `chip.radius` | 9999 px | `radius.full` |
-| `chip.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `chip.text.plain` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `chip.fill.disabled` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `chip.fill.plain` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `chip.fill.plain-pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `chip.radius` | 9999 px | `radius.tag` |
+| `chip.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `chip.text.plain` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `chip.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `chip.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
-| `field.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
+| `field.disabled-border` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
 | `tag-input.gap` | 8 px | `inner.sm` |
-| `tag-input.input-width` | 80 px |  |
+| `tag-input.input-width` | 80 px | `ref.size.80` |
 | `tag-input.tag-height.md` | 32 px | `size.control.xs` |
 | `tag-input.tag-height.lg` | 40 px | `size.control.sm` |
 | `tag-input.tag-padding` | 12 px | `inner.md` |
@@ -406,7 +471,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.focus` `line-width.control` `line-width.focus` `offset.touch` `radius.full` `size.touch`
+Doğrudan okuduğu anlamsal değerler: `border.focus` `line-width.control` `line-width.focus` `offset.touch` `radius.tag` `size.touch`
 
 ## Yakın bileşenler
 

@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "VisuallyHidden"
   - "gizli yazı ekran okuyucu"
+  - "sr-only accessibility hidden label"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # VisuallyHidden
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/visually-hidden--belge) |
+
+## Ne zaman kullanılır
+
+- Anlam yalnızca çizimle veriliyorsa: üç yıldız, dolan pati.
+- Ekranda olan bir değişiklik söylenecekse: "2 words found".
+- Bir bölümün başlığı ekranda gereksizse ama okuyucuya yol gösterecekse.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/visually-hidden--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Anlam yalnızca çizimle veriliyorsa: üç yıldız, dolan pati.
-- Ekranda olan bir değişiklik söylenecekse: "2 words found".
-- Bir bölümün başlığı ekranda gereksizse ama okuyucuya yol gösterecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yazı herkese gerekliyse: [Text](text.md)
 - İkonun adıysa: ikonun kendi `label` prop’u vardır: [Icon](icon.md)
 - Butonun adıysa: `label` prop’u vardır: [IconButton](icon-button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

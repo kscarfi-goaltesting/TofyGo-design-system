@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "TimePicker"
   - "saat seçici saat alanı"
+  - "time hour clock reminder"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # TimePicker
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/time-picker--belge) |
+
+## Ne zaman kullanılır
+
+- Bir şeyin günün hangi saatinde olacağı sorulur: hatırlatma, rapor saati.
+- Kişi saati yazarak da listeden de seçebilsin istenir.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/time-picker--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir şeyin günün hangi saatinde olacağı sorulur: hatırlatma, rapor saati.
-- Kişi saati yazarak da listeden de seçebilsin istenir.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Süre sorulacaksa: 20 dakika sonra mola: [NumberInput](number-input.md)
 - Gün sorulacaksa: [DatePicker](date-picker.md)
 - Sabah ve akşam gibi birkaç seçenek yetiyorsa: [RadioGroup](radio-group.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -169,9 +158,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Yazınca** | Alandan çıkınca ya da Enter ile okur. "18:30", "18.30", "1830" ve "9" okunur. |
 | **Hata hâli** | Okunamayan yazı silinmez, yerinde kalır. Altında örnek bir saat yazar ve uygulamaya `null` gider. |
 | **Form** | Okunamayan saatle form gönderilmez. Tarayıcı altta yazan cümleyi söyler ve odağı alana getirir. |
-| **Liste** | Seçili saat ortada açılır. Seçim yoksa şu ana en yakın saat ortadadır. |
+| **Liste** | Seçili saat ortada açılır. Seçim yoksa şu ana en yakın saat ortadadır. Alttaki satır yarım görünür: liste devam ediyor. |
 | **Aralık** | Liste yarım saatte birdir, `step` değiştirir. Aradaki saat yine yazılabilir. |
 | **Dil** | Her dilde 24 saat biçimindedir. |
+| **Genişlik** | Telefonda öbür alanlarla aynı yerde biter. 480 px’ten geniş kapta en çok 240 px olur. |
 | **Dar pencere** | Liste alttan gelen panelde açılır. |
 | **Uzun metin** | Yazılan saat kısadır, tek satırda kalır. Etiket ve mesaj alt satıra iner. |
 | **Boş hâl** | Alanda örnek biçim görünür: HH:MM. Uygulamaya `null` gider. |
@@ -180,7 +170,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Liste açılınca** | Panel alandan aşağı iner. Dar pencerede alttan gelir. | `motion.open` `motion.sheet` `motion.fade` |
+| **Liste açılınca** | Panel alandan büyüyerek açılır. Dar pencerede alttan gelir. | `motion.open` `motion.sheet` `motion.fade` |
 | **Saat seçilince** | Panel geldiği yere döner. | `motion.close` |
 | **Azaltılmış harekette** | Panel yerinde belirir. | `motion.reduced` |
 
@@ -192,14 +182,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```css
 /* Liste açılınca */
 .time-picker__panel {
+  transform-origin: var(--trigger-anchor-point, center);
   transition:
     transform var(--tg-motion-open),
     opacity var(--tg-motion-fade);
 
   @starting-style {
     opacity: 0;
-    transform: translateY(calc(var(--tg-offset-enter) * -1));
+    transform: scale(var(--tg-overlay-scale));
   }
+}
+
+.time-picker__panel[data-closing] {
+  opacity: 0;
+  transform: scale(var(--tg-overlay-scale));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-fade);
 }
 
 /* Saat seçilince */
@@ -266,12 +265,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, transitions, useTokens } from '@tofygo/react-native';
+import { transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Liste açılınca
-<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View
+  style={[
+    { transformOrigin: origin, opacity: open ? 1 : 0, transform: [{ scale: open ? 1 : t.overlay.scale }] },
+    transitions([open ? t.motion.open : t.motion.close, 'transform'], [t.motion.fade, 'opacity']),
+  ]}
+/>
 
 // Saat seçilince
 <Animated.View
@@ -424,6 +428,7 @@ export default function Example() {
 | `max` | `TimeString` |  | Seçilebilen son saat. |
 | `step` | `5 \| 10 \| 15 \| 30 \| 60` | `30` | Listedeki aralık, dakika. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
@@ -434,7 +439,7 @@ export default function Example() {
 | `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
-| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+| `required` | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. Yalnızca React. |
 
 <details>
 
@@ -456,15 +461,19 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>TimePicker okur: 3 bileşen token'ı</summary>
+<summary>TimePicker okur: 5 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `time-picker.list-height` | 320 px |  |
-| `time-picker.list-width` | 200 px |  |
-| `time-picker.max-width` | 240 px |  |
+| `option.height.md` | 48 px | `size.control.md` |
+| `option.height.lg` | 56 px | `size.control.lg` |
+| `time-picker.list-rows` | 6.5 |  |
+| `time-picker.list-width` | 240 px | `ref.size.240` |
+| `time-picker.max-width` | 240 px | `ref.size.240` |
 
 </details>
+
+Doğrudan okuduğu anlamsal değerler: `size.touch`
 
 ## Yakın bileşenler
 

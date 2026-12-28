@@ -5,6 +5,7 @@ tone: accent
 keywords:
   - "SwipeActions"
   - "satırı kaydırma kaydırarak silme"
+  - "swipe row delete archive gesture"
   - "Eylem"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SwipeActions
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Eylem](grup-eylem.md) | Yalnızca React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Eylem](grup-eylem.md) | Yalnızca React Native | Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/swipe-actions--belge) |
+
+## Ne zaman kullanılır
+
+- Öğretmen aynı işi art arda birçok satırda yapar.
+- İşler satırın kendisiyle ilgilidir: yazdır, sil.
+- Satıra dokunmak zaten başka bir şey açar.
 
 ## Canlı örnek
 
@@ -28,31 +35,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/swipe-actions--belge). Önizleme tarayıcıdadır, cihazdaki görünüm değildir.
+Önizleme tarayıcıdadır, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Öğretmen aynı işi art arda birçok satırda yapar.
-- İşler satırın kendisiyle ilgilidir: yazdır, sil.
-- Satıra dokunmak zaten başka bir şey açar.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - İkiden çok iş varsa: [DropdownMenu](dropdown-menu.md)
-- Silmeden önce onay gerekiyorsa menüden açılır: [Dialog](dialog.md)
+- Silinen geri gelmeyecekse önce sorulur: [AlertDialog](alert-dialog.md)
 - Çocuk ekranında. Gizli hareket orada kullanılmaz: [Button](button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -141,7 +130,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Hızlı itiş** | Yarıyı geçmese de açar ya da kapatır. |
 | **Kapanmak** | İş yapılınca, satıra dokununca ya da başka bir satır açılınca kapanır. |
 | **Kaydırmak silmez** | Satır sonuna kadar çekilse de iş kendiliğinden yapılmaz. Butonuna basmak gerekir. |
-| **Silme** | `danger` iş her zaman en dıştadır ve menüde en sondadır. |
+| **Silme** | `danger` iş her zaman en dıştadır ve menüde en sondadır. Silinen geri gelebiliyorsa `Toast` onu geri getirmeyi sunar. |
 | **Dar kap** | Satır kabını doldurur. Kaydırınca açılan butonlar yazılarının genişliğindedir. |
 | **Uzun metin** | Satırdaki yazı alt satıra iner, butonlar satırın yüksekliğini alır. İşlerin adını kısa tutun. |
 | **Boş hâl** | Yoktur: yapılacak iş yoksa satır `SwipeActions` içine konmaz. |
@@ -181,12 +170,12 @@ const t = useTokens(); // bileşenin içinde
 
 ## Metin
 
-- İş tek kelimedir: "Print", "Delete".
+- İş bir ya da iki kelimedir: "Print", "Delete report". Silen iş neyi sildiğini söyler.
 - Menünün adı satırı söyler: "Actions for Deniz".
 
 | Kime | Yazın | Yazmayın |
 | --- | --- | --- |
-| Yetişkin | *Sil* | *Bu raporu kalıcı olarak sil* |
+| Yetişkin | *Raporu sil* | *Bu raporu kalıcı olarak sil* |
 
 ## Erişilebilirlik
 
@@ -217,10 +206,18 @@ Olduğu gibi çalışır. Her derlemede denenir.
 ```tsx
 import { useState } from 'react';
 import { PrinterIcon, TrashIcon } from '@tofygo/icons';
-import { List, ListItem, SwipeActions } from '@tofygo/react-native';
+import { List, ListItem, SwipeActions, ToastProvider, useToast } from '@tofygo/react-native';
 
-export default function Example() {
+function Reports() {
+  const toast = useToast();
   const [names, setNames] = useState(['Deniz', 'Ada', 'Can']);
+
+  // Rapor geri gelebilir: sormadan silinir, haber geri getirmeyi sunar.
+  const remove = (name: string) => {
+    setNames(names.filter((other) => other !== name));
+    toast.show({ title: `The report for ${name} is deleted`, action: { label: 'Bring it back', onPress: () => setNames(names) } });
+  };
+
   return (
     <List label="Reports">
       {names.map((name) => (
@@ -229,13 +226,22 @@ export default function Example() {
           menuLabel={`Actions for ${name}`}
           actions={[
             { id: 'print', label: 'Print', icon: PrinterIcon, onPress: () => {} },
-            { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setNames(names.filter((other) => other !== name)) },
+            { id: 'delete', label: 'Delete report', icon: TrashIcon, tone: 'danger', onPress: () => remove(name) },
           ]}
         >
           <ListItem title={name} />
         </SwipeActions>
       ))}
     </List>
+  );
+}
+
+// ToastProvider uygulamanın kökünde, AppProvider'ın içinde bir kez durur.
+export default function Example() {
+  return (
+    <ToastProvider>
+      <Reports />
+    </ToastProvider>
   );
 }
 ```

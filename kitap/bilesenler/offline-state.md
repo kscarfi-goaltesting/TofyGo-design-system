@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "OfflineState"
   - "çevrimdışı internet yok bağlantı yok"
+  - "offline no internet connection error retry"
   - "Durum"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # OfflineState
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/offline-state--belge) |
+
+## Ne zaman kullanılır
+
+- Ekranın içeriği internetten gelecekken bağlantı yoksa.
+- Kartın içeriği gelmediyse ama ekranın kalanı çalışıyorsa.
+- Çocuğun ekranında içerik başka bir nedenle gelmediyse, kendi başlığıyla.
 
 ## Canlı örnek
 
@@ -35,30 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/offline-state--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Ekranın içeriği internetten gelecekken bağlantı yoksa.
-- Kartın içeriği gelmediyse ama ekranın kalanı çalışıyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Ekran çalışıyor, yalnızca bağlantı zayıfsa: [Banner](banner.md)
+- Yetişkin ekranında kayıtlar bağlantı varken gelmediyse: [Alert](alert.md)
 - İçerik henüz hiç yoksa: [EmptyState](empty-state.md)
 - Cevap hâlâ bekleniyorsa: [LoadingState](loading-state.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -156,18 +147,68 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Boylar** | `md` kartın içindir. `full` bulunduğu alanı kaplar; buton dar kapta altta durur. |
+| **Boylar** | `md` kartın içindir. `full` ekranın yerine geçer ve kendi zeminini getirir, `SafeAreaScreen` içine konmaz. Buton dar kapta altta durur. |
+| **Başka bir neden** | Bağlantı varken içerik gelmediyse hazır başlık yanlış olur. `title` ne olduğunu söyler: "This game did not open." `icon` da kopuk bağlantıyı değil gelmeyen işi gösterir. |
 | **Denerken** | `retrying` verilince buton bekler, ikinci dokunuş sayılmaz. Ekranda başka hiçbir şey yerinden oynamaz. |
 | **Bağlantı gelince** | Ekranı uygulama değiştirir. Çocuğun butona basmasını beklemeden içerik açılmalı. |
 | **Kitle** | Çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur. |
+| **Çizim** | Web’de sayfa yüklenince, bağlantı varken iner. İnmeden bağlantı kesildiyse yerinde bir ikon durur. |
 | **Dar kap** | Kabı doldurur. `full` boyda buton altta, başparmağın yanındadır. |
+| **Yatay telefon** | `full` boyda ekran 480 pikselden kısaysa çizim cümlenin yanına geçer. Buton ilk ekranda kalır. |
 | **Uzun metin** | Başlık ve açıklama alt satıra iner, alan içeriğiyle uzar. |
 | **Boş hâl** | Yoktur: bağlantı varsa bileşen çizilmez. Başlık verilmezse hazır cümlesi yazar. |
 | **Hata hâli** | Bileşenin işi budur. Yeniden denemek yine olmazsa aynı ekran sessizce kalır. |
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Bağlantı kesilince** | Çizim ve yazı alttan tek parça gelir. Tofy pozunda durur. | `motion.open` `motion.fade` |
+| **Yeniden denenirken** | Yalnızca buton bekler; ekran yerinden oynamaz. |  |
+| **Bağlantı dönünce** | Web’de içerik, hâlin yerinde belirir. Native’de bu geçişi ScreenTransition yapar. | `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="offline-state.css" %}
+```css
+/* Bağlantı kesilince */
+.offline-state__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Bağlantı dönünce */
+.offline-state {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Bağlantı kesilince
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+
+// Bağlantı dönünce
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -197,6 +238,7 @@ Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
 
 - Ekran belirince cümle kendiliğinden söylenir.
 - Deneme sonuç vermezse ekran değişmez; cümle bu yüzden yeniden söylenir.
+- Bağlantı dönünce odağı gelen içeriğin başlığına ScreenTransition götürür. Kullanmıyorsan uygulama taşır.
 
 ## Kod
 
@@ -257,6 +299,7 @@ export default function Example({ load = () => new Promise<boolean>((done) => se
 | `onRetry` (zorunlu) | `() => void` |  | “Try again” butonuna basılınca çalışır. |
 | `title` | `string` |  | Verilmezse "No internet right now." |
 | `description` | `string` |  | Bağlantı olmadan yapılabilecek şey: "Your stamps are still here." |
+| `icon` | `IconData` | `WifiOffIcon` | Bağlantı varken gelmeyen içeriğin ikonu: oyunda `GamepadIcon`. Verilmezse kopuk bağlantı ikonu durur. |
 | `retrying` | `boolean` | `false` | Yeniden denenirken `true`. |
 | `size` | `'md' \| 'full'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -278,6 +321,8 @@ export default function Example({ load = () => new Promise<boolean>((done) => se
 ## Token'lar
 
 Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
+
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.open` `offset.enter`
 
 ## Yakın bileşenler
 

@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "VideoPlayer"
   - "video oynatıcı"
+  - "video movie captions play"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # VideoPlayer
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/video-player--belge) |
+
+## Ne zaman kullanılır
+
+- Bir şeyin nasıl olduğu hareketle daha iyi anlaşılıyorsa.
+- Ebeveyne ya da öğretmene kısa bir tanıtım gösterilecekse.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/video-player--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir şeyin nasıl olduğu hareketle daha iyi anlaşılıyorsa.
-- Ebeveyne ya da öğretmene kısa bir tanıtım gösterilecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yalnızca ses varsa: [AudioPlayer](audio-player.md)
 - Tek kare yetiyorsa: [LearningImage](learning-image.md)
 - Tofy bir şeye tepki verecekse: [CharacterStage](character-stage.md)
 - Ekran boş kalmasın diye, süs olarak
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -164,9 +153,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Hata hâli** | Video gelmezse şeritte ne olduğu yazar. Oynat butonu yeniden dener. |
 | **`full`** | Kabını doldurur. Kabın yüksekliğini sen verirsin. |
 | **Tam ekran** | Web'de çerçevenin tamamı büyür, altyazı bizim kalır. iPhone'daki Safari buna izin vermez; orada buton görünmez. |
-| **Native** | Videoyu uygulama oynatır: `AppProvider`’a `createVideo` verilir. Tam ekran butonu yalnızca uygulama `fullScreen` verirse görünür. |
+| **Native** | Videoyu uygulama oynatır: `AppProvider`’a `createVideo` verilir. Uygulamanın içindeki film `require('./film.mp4')` ile, sunucudaki adresiyle yazılır. |
+| **Tam ekran, native** | Buton yalnızca uygulamanın bağdaştırıcısı `fullScreen` verirse görünür. |
 | **Dar kap** | Çerçeve oranını koruyarak küçülür. Butonların dokunma alanı küçülmez. |
-| **Uzun metin** | Altyazı kutusunda alt satıra iner, kesilmez. Uzun sözü altyazı dosyasında kısa parçalara bölün. |
+| **Uzun metin** | Altyazı kutusunda alt satıra iner, kesilmez. Başlığın kelimesi bölünmez, sığana kadar küçülür. Uzun sözü altyazı dosyasında kısa parçalara bölün. |
 | **Boş hâl** | Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin ve pati izi durur. |
 
 ## Hareket
@@ -257,6 +247,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Ok tuşları</kbd> | Çubuktayken 5 saniye geri ya da ileri gider. |
 | <kbd>Esc</kbd> | Tam ekrandan çıkar. |
 
+- Web’de başlığın sırası `level` ile sayfaya uyar, varsayılanı 3’tür. Boyu değişmez.
 - Altyazı duyurulmaz, okuyucu videonun sesiyle yarışmaz.
 - Native'de VoiceOver ya da TalkBack açıksa kontroller hiç çekilmez.
 - Görüntüde olup da söylenmeyen önemli bir şey varsa onu ekrandaki metinde de anlat.
@@ -329,9 +320,10 @@ export default function Example({ onNext }: { onNext?: () => void }) {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `title` (zorunlu) | `string` |  | Videonun adı. |
-| `source` (zorunlu) | `string` |  | Videonun adresi. |
+| `title` (zorunlu) | `string` |  | Neyi anlattığı: "How do ants carry food?" Görüntünün altında başlık olarak durur. |
+| `source` (zorunlu) | `VideoSource` |  | Videonun yeri: adres ya da native'de `require('./film.mp4')`. |
 | `captions` (zorunlu) | `readonly { source: string; lang: ContentLanguage; label: string }[]` |  | Altyazı dosyaları (WebVTT). En az biri zorunludur. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | Yalnızca web'de etkilidir: başlığın sayfadaki sırası. Telefonda başlığın düzeyi yoktur. |
 | `poster` | `ImageSource` |  | Başlamadan önce görünen kare. |
 | `onEnd` | `() => void` |  | Video sonuna gelince çalışır. |
 | `size` | `'md' \| 'full'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
@@ -366,11 +358,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `video-player.bar.padding` | 16 px | `inner.lg` |
 | `video-player.bar.radius` | 20 px | `radius.control.lg` |
 | `video-player.gap` | 8 px | `inner.sm` |
-| `video-player.max-width` | 640 px |  |
+| `video-player.max-width` | 640 px | `ref.size.640` |
 | `video-player.media` | `#241640` | `surface.media` |
-| `video-player.min-height` | 192 px |  |
-| `video-player.ring` | 4 px |  |
-| `video-player.scrim` | açık `#241640a3`, koyu `#241640cc` | `scrim` |
+| `video-player.min-height` | 192 px | `ref.size.192` |
+| `video-player.ring` | 4 px | `ref.size.4` |
+| `video-player.scrim` | açık `#241640a3`, koyu `#241640cc` | `scrim` |
 | `video-player.words.padding` | 16 px | `inner.lg` |
 | `video-player.words.type` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
 

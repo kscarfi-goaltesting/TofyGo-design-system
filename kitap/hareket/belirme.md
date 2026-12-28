@@ -11,6 +11,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Yerine kayma
 
+[Hareketi Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge#tarif)
+
 <figure><img src="../.gitbook/assets/sema/hareket/belirme.svg" alt="Kart alttan yerine kayar."></figure>
 
 **Yeri:** Ekrana sonradan gelen parçada.
@@ -102,5 +104,3 @@ export default function Arrive() {
 {% hint style="info" %}
 Cihazda hareket azaltma açıksa bu hareket kendiliğinden kısalır. Ayrıca kod yazmanız gerekmez.
 {% endhint %}
-
-[Hareketi Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge)

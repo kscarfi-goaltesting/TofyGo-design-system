@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "GameCard"
   - "oyun kartı oyun seçimi"
+  - "game menu choose play tile"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # GameCard
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Oyun](grup-oyun.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Oyun](grup-oyun.md) | React ve React Native | Çocuk | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/game-card--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk bugün oynayacağı oyunu seçerken.
+- Günün görevinde oyunlar sıralanırken.
+- Yakında açılacak oyun önceden gösterilecekse.
 
 ## Canlı örnek
 
@@ -34,31 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/game-card--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk bugün oynayacağı oyunu seçerken.
-- Günün görevinde oyunlar sıralanırken.
-- Yakında açılacak oyun önceden gösterilecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir ana iş varsa: [Button](button.md)
 - Uzun bir ders listesi gösterilecekse: [ListItem](list-item.md)
 - Kart bir kelimeyi gösterecekse: [WordCard](word-card.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -377,7 +366,7 @@ export default function Example() {
 | `title` (zorunlu) | `string` |  | Oyunun adı: "Flashcards". |
 | `description` | `string` |  | Kısa açıklama, en fazla sekiz kelime. |
 | `icon` | `IconData` |  | Oyunun ikonu: `MemoryGameIcon`. |
-| `word` | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | İkonun yerine duran kelime çizimi. |
+| `word` | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | İkonun yerine duran kelime çizimi. |
 | `color` | `1 \| 2 \| 3 \| 4` | `1` | Sırayla dönen dört süs rengi. |
 | `done` | `boolean` |  | Bugün oynandı. Yanında onay işareti ve "Done" yazar. |
 | `onPress` | `() => void` |  | Karta basılınca çalışır. |
@@ -409,24 +398,24 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `game-card.art.md` | 80 px |  |
-| `game-card.art.lg` | 96 px |  |
+| `game-card.art.md` | 80 px | `ref.size.80` |
+| `game-card.art.lg` | 96 px | `ref.size.96` |
 | `game-card.description.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `game-card.description.lg` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
-| `game-card.emblem.1` | açık `#ffe292`, koyu `#3a2462` | `tone.notice.emblem` |
-| `game-card.emblem.2` | açık `#b0e4bb`, koyu `#3a2462` | `tone.success.emblem` |
-| `game-card.emblem.3` | açık `#ffc2b7`, koyu `#3a2462` | `tone.play.emblem` |
-| `game-card.emblem.4` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `game-card.emblem.waiting` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
-| `game-card.fill.1` | açık `#ffecb3`, koyu `#3a2462` | `game.1` |
-| `game-card.fill.2` | açık `#c8f0d0`, koyu `#3a2462` | `game.2` |
-| `game-card.fill.3` | açık `#ffd4cc`, koyu `#3a2462` | `game.3` |
-| `game-card.fill.4` | açık `#e3ddfc`, koyu `#3a2462` | `game.4` |
-| `game-card.fill.waiting` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `game-card.emblem.1` | açık `#ffe292`, koyu `#241640` | `tone.notice.emblem` |
+| `game-card.emblem.2` | açık `#b0e4bb`, koyu `#241640` | `tone.success.emblem` |
+| `game-card.emblem.3` | açık `#ffc2b7`, koyu `#241640` | `tone.play.emblem` |
+| `game-card.emblem.4` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `game-card.emblem.waiting` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
+| `game-card.fill.1` | açık `#ffecb3`, koyu `#3a2462` | `game.1` |
+| `game-card.fill.2` | açık `#c8f0d0`, koyu `#3a2462` | `game.2` |
+| `game-card.fill.3` | açık `#ffd4cc`, koyu `#3a2462` | `game.3` |
+| `game-card.fill.4` | açık `#e3ddfc`, koyu `#3a2462` | `game.4` |
+| `game-card.fill.waiting` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `game-card.gap` | 16 px | `space.sm` |
-| `game-card.height.md` | 192 px |  |
-| `game-card.height.lg` | 200 px |  |
-| `game-card.max-width.md` | 320 px |  |
+| `game-card.height.md` | 192 px | `ref.size.192` |
+| `game-card.height.lg` | 200 px | `ref.size.200` |
+| `game-card.max-width.md` | 320 px | `ref.size.320` |
 | `game-card.max-width.lg` | 680 px | `size.content.default` |
 | `game-card.padding.md` | 20 px | `inner.xl` |
 | `game-card.padding.lg` | 24 px | `space.md` |
@@ -434,7 +423,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `game-card.text-gap` | 4 px | `inner.xs` |
 | `game-card.title.md` | Baloo 2 700, 22/1.2 | `type.card.narrow` |
 | `game-card.title.lg` | Baloo 2 700, 28/1.1 | `type.title.narrow` |
-| `word-face.lift` | 8 px |  |
+| `word-face.lift` | 8 px | `ref.size.8` |
 
 </details>
 

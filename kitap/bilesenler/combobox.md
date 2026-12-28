@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "Combobox"
   - "yazarak seçme aramalı liste otomatik tamamlama"
+  - "autocomplete typeahead search select"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Combobox
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 12 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/combobox--belge) |
+
+## Ne zaman kullanılır
+
+- Liste yirmi satırdan uzunsa: il, okul, öğrenci.
+- Kişi aradığının adını biliyorsa.
+- Seçenekler yazdıkça sunucudan geliyorsa.
 
 ## Canlı örnek
 
@@ -34,32 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 12 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/combobox--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Liste yirmi satırdan uzunsa: il, okul, öğrenci.
-- Kişi aradığının adını biliyorsa.
-- Seçenekler yazdıkça sunucudan geliyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Liste kısaysa: [Select](select.md)
 - Listede olmayan bir şey de yazılabilecekse: [TextField](text-field.md)
 - Birkaç şey birden seçilecekse: [TagInput](tag-input.md)
 - Sayfadaki bir liste süzülecekse: [SearchField](search-field.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -205,8 +194,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Liste açılınca** | Alanın altından iner, ok yukarı döner. | `motion.open` `motion.fade` |
-| **Bekleme bir saniyeyi geçince** | Okun yerine dolan bir pati gelir. | `motion.fade` |
+| **Liste açılınca** | Alandan büyüyerek açılır, ok yukarı döner. Native’de panel alttan gelir. | `motion.open` `motion.sheet` `motion.fade` |
+| **Bekleme bir saniyeyi geçince** | Web’de okun yerine dolan bir pati gelir. Native’de yazı panelde yazılır, pati de oradaki aramanın başındadır. | `motion.fade` |
 | **Seçince** | Tik satıra basılır, liste geri çekilir. | `motion.check` `motion.close` |
 
 {% tabs %}
@@ -217,14 +206,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```css
 /* Liste açılınca */
 .combobox__panel {
+  transform-origin: var(--trigger-anchor-point, center);
   transition:
     transform var(--tg-motion-open),
     opacity var(--tg-motion-fade);
 
   @starting-style {
     opacity: 0;
-    transform: translateY(calc(var(--tg-offset-enter) * -1));
+    transform: scale(var(--tg-overlay-scale));
   }
+}
+
+.combobox__panel[data-closing] {
+  opacity: 0;
+  transform: scale(var(--tg-overlay-scale));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-fade);
 }
 
 .combobox__arrow {
@@ -255,6 +253,52 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```
 {% endcode %}
 
+{% code title="Alttan gelen panel" %}
+```css
+.panel {
+  inset-block: auto 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+  padding: var(--tg-space-lg) var(--tg-space-md);
+  border: 0;
+  border-radius: var(--tg-radius-card) var(--tg-radius-card) 0 0;
+  background-color: var(--tg-surface-overlay);
+  color: var(--tg-text-default);
+  opacity: 0;
+  transform: translateY(100%);
+
+  /* Kapanırken: yerinden kalkar gibi hızla iner. */
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close),
+    display var(--tg-motion-close) allow-discrete,
+    overlay var(--tg-motion-close) allow-discrete;
+}
+
+.panel[open] {
+  opacity: 1;
+  transform: none;
+
+  /* Açılırken: alttan akar. */
+  transition:
+    transform var(--tg-motion-sheet),
+    opacity var(--tg-motion-fade),
+    display var(--tg-motion-sheet) allow-discrete,
+    overlay var(--tg-motion-sheet) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.panel::backdrop {
+  background-color: var(--tg-scrim);
+}
+```
+{% endcode %}
+
 {% endtab %}
 
 {% tab title="React Native" %}
@@ -262,12 +306,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
+import { animate, fade, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Liste açılınca
-<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View
+  style={[
+    { transformOrigin: origin, opacity: open ? 1 : 0, transform: [{ scale: open ? 1 : t.overlay.scale }] },
+    transitions([open ? t.motion.open : t.motion.close, 'transform'], [t.motion.fade, 'opacity']),
+  ]}
+/>
 
 <Animated.View
   style={[
@@ -288,6 +337,44 @@ const t = useTokens(); // bileşenin içinde
     transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
   ]}
 />
+```
+{% endcode %}
+
+{% code title="Alttan gelen panel" %}
+```tsx
+import { useState } from 'react';
+import { Modal, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { Button, Stack, Text, animate, slideUp, useTokens } from '@tofygo/react-native';
+
+export default function Panel() {
+  const t = useTokens();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button variant="secondary" onPress={() => setOpen(true)}>
+        Open
+      </Button>
+      <Modal visible={open} transparent onRequestClose={() => setOpen(false)}>
+        <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: t.scrim }}>
+          <Animated.View
+            style={[
+              { padding: t.space.lg, borderTopLeftRadius: t.radius.card, borderTopRightRadius: t.radius.card, backgroundColor: t.surface.overlay },
+              // Alttan akar.
+              animate([slideUp, t.motion.sheet]),
+            ]}
+          >
+            <Stack gap="md">
+              <Text size="question">Next stop: London</Text>
+              <Button onPress={() => setOpen(false)}>Close</Button>
+            </Stack>
+          </Animated.View>
+        </View>
+      </Modal>
+    </>
+  );
+}
 ```
 {% endcode %}
 
@@ -327,6 +414,7 @@ const t = useTokens(); // bileşenin içinde
 
 - Yazarken imleç alandan ayrılmaz; gezilen satır yine okunur.
 - Liste açıkken dışarı dokunmak yalnızca listeyi kapatır, alttaki butona basmaz.
+- Native’de ok tuşu yoktur: okuyucu satırları sırayla gezer, panel kapatma butonuyla da kapanır.
 
 ## Kod
 
@@ -454,6 +542,7 @@ export default function Example() {
 | `emptyMessage` | `string` |  | Sonuç yokken bir sonraki adım. |
 | `placeholder` | `string` |  | Boş alandaki örnek. Etiketin yerine geçmez. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
@@ -464,7 +553,7 @@ export default function Example() {
 | `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
-| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+| `required` | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. Yalnızca React. |
 
 ### ChoiceOption
 

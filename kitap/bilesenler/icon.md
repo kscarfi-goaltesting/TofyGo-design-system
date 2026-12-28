@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Icon"
   - "ikon simge sembol"
+  - "svg glyph pictogram symbol"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Icon
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/icon--belge) |
+
+## Ne zaman kullanılır
+
+- Kelimenin yanında anlamı hızlandırmak için: dinle, ara, takvim.
+- Bir durumu renge bırakmadan, biçimle de göstermek için.
+- Dört beceriyi ve oyunları kendi işaretiyle göstermek için.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/icon--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Kelimenin yanında anlamı hızlandırmak için: dinle, ara, takvim.
-- Bir durumu renge bırakmadan, biçimle de göstermek için.
-- Dört beceriyi ve oyunları kendi işaretiyle göstermek için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Dokununca bir iş yapacaksa: [IconButton](icon-button.md)
 - Yeni bir şey olduğunu haber verecekse: [Indicator](indicator.md)
 - Öğretilen bir nesneyi gösterecekse: [WordCard](word-card.md)
 - Tofy gösterilecekse: [CharacterStage](character-stage.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 

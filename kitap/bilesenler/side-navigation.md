@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "SideNavigation"
   - "yan menü kenar çubuğu sol menü"
+  - "sidebar drawer rail menu"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SideNavigation
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/side-navigation--belge) |
+
+## Ne zaman kullanılır
+
+- Kap 840 pikselden geniştir.
+- Uygulamanın üç ile yedi ana sayfası vardır.
+- Öğretmen ya da ebeveyn sayfalar arasında sık gidip gelir.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/side-navigation--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Kap 840 pikselden geniştir.
-- Uygulamanın üç ile yedi ana sayfası vardır.
-- Öğretmen ya da ebeveyn sayfalar arasında sık gidip gelir.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Telefonda. Aynı öğe listesi alttaki menüye verilir: [NavigationBar](navigation-bar.md)
 - Aynı sayfanın bölümleri arasında geçilecekse: [Tabs](tabs.md)
 - Solda sayfalar değil kayıtlar listelenecekse: [SplitView](split-view.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -168,6 +157,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Dar menüde kelimeler gizlenir, ikonlar yerinden oynamaz. Ad, üzerine gelince ya da odakla açılır; dokunmatik ekranda basılı tutulur. |
 | **Alt bölüm** | Dar menüde gizlenir. Her an gereken bir sayfa alt bölüme değil öğelere konur. |
 | **Üst bölüm** | Dar menüde de durur. Oradaki `Logo` uygulama simgesine kendiliğinden geçer. |
+| **Sayfa değişince** | Web’de yeni sayfa başından açılır; `href` verilen öğede bunu yönlendirici yapar. |
 | **Uzun liste** | Ekrana sığmayan menü kendi içinde kayar, sayfa yerinde kalır. |
 | **Uzun kelime** | İki satıra iner, kesilmez. |
 | **Boylar** | Boy verilmezse çocukta `lg`, yetişkinde `md` olur. |
@@ -404,8 +394,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `navigation.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `navigation.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `navigation.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `navigation.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `side-navigation.gap` | 8 px | `offset.touch` |
 | `side-navigation.height.md` | 48 px | `size.control.md` |
 | `side-navigation.height.lg` | 56 px | `size.control.lg` |
@@ -419,7 +409,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `side-navigation.toggle-type` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `side-navigation.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |
 | `side-navigation.type.lg` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
-| `side-navigation.width` | 280 px |  |
+| `side-navigation.width` | 280 px | `ref.size.280` |
 
 </details>
 

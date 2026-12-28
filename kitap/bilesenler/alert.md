@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "Alert"
   - "uyarı hata mesajı bilgi kutusu bildirim"
+  - "message warning info notice inline"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Alert
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 10 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/alert--belge) |
+
+## Ne zaman kullanılır
+
+- Sayfanın bir bölümünü etkileyen durumu anlatmak için: mikrofon kapalı, dosya büyük.
+- Bir işin sonucunu sayfada bırakmak için: kelime deftere girdi.
+- Geri dönüşü olmayan bir işten önce yetişkine ne olacağını söylemek için.
 
 ## Canlı örnek
 
@@ -35,33 +42,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/alert--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Sayfanın bir bölümünü etkileyen durumu anlatmak için: mikrofon kapalı, dosya büyük.
-- Bir işin sonucunu sayfada bırakmak için: kelime deftere girdi.
-- Geri dönüşü olmayan bir işten önce yetişkine ne olacağını söylemek için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Birkaç saniye görünüp gidecek kısa haberse: [Toast](toast.md)
 - Bütün ekranı ilgilendiriyorsa, örneğin internet yoksa: [Banner](banner.md)
 - Sorunun sonucunu söylüyorsa: [FeedbackBar](feedback-bar.md)
 - Tek bir alanla ilgiliyse alanın kendi `message` cümlesi yeter: [TextField](text-field.md)
 - Devam etmeden önce onay gerekiyorsa: [Dialog](dialog.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -195,7 +184,92 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **`live` ile sonradan gelince** | Yukarıdan iner ve belirir, ikonu bir kez oturur. Web’de önce yeri açılır. | `motion.open` `motion.fade` `motion.place` `delay.answer` |
+| **Kalkınca** | Web’de geldiği yoldan döner. Native’de hemen gider, ekranı bekletmez. | `motion.close` |
+| **Altındakiler** | Web’de eski yerinden yenisine kayar, sayfa zıplamaz. | `motion.slide` |
+| **Sayfayla birlikte gelince** | Hareket yoktur; ilk okunan şey yerindedir. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="alert.css" %}
+```css
+/* live ile sonradan gelince */
+.alert__panel {
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1));
+  }
+}
+
+.alert__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+  animation-delay: var(--tg-delay-answer);
+}
+
+/* Kalkınca */
+.alert[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+
+/* Altındakiler */
+.alert__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// live ile sonradan gelince
+<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place, { delay: t.delay.answer }], [fade, t.motion.fade, { delay: t.delay.answer }])} />
+
+// Kalkınca
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+
+// Altındakiler
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -322,8 +396,8 @@ export default function Example() {
 | `children` | `ReactNode` |  | Ne yapılacağı, bir ya da iki cümle. |
 | `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger'` | `'info'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. |
 | `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
-| `action` | `ReactNode` |  | Yapılacak iş. |
-| `live` | `boolean` |  | Sonradan ortaya çıkıyorsa `true`: ekran okuyucu söyler. |
+| `action` | `ReactNode` |  | Sorunu çözen tek buton ya da bağlantı. Kutunun içinde durur. |
+| `live` | `boolean` |  | Sonradan ortaya çıkıyorsa `true`: ekran okuyucu söyler, kutu yumuşak gelir ve gider. |
 
 <details>
 
@@ -350,17 +424,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `alert.basis` | 280 px |  |
-| `alert.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
-| `alert.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
-| `alert.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `alert.basis` | 280 px | `ref.size.280` |
+| `alert.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
+| `alert.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
+| `alert.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `alert.max-width` | 680 px | `size.content.default` |
 | `alert.padding` | 16 px | `space.sm` |
 | `alert.radius` | 16 px | `radius.inner` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control`
+Doğrudan okuduğu anlamsal değerler: `delay.answer` `line-width.control` `motion.fade` `motion.open` `motion.place` `offset.enter`
 
 ## Yakın bileşenler
 

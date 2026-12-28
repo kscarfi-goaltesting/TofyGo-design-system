@@ -5,6 +5,7 @@ tone: finale
 keywords:
   - "SkillProgress"
   - "pati izi ilerleme dört beceri"
+  - "skills progress reading listening speaking writing"
   - "Yolculuk"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SkillProgress
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/skill-progress--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk şehirde hangi becerilerin bittiğini görecekse.
+- Bir beceri bitince.
+- Ebeveyn bir çocuğun şehirdeki yerini görecekse.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/skill-progress--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk şehirde hangi becerilerin bittiğini görecekse.
-- Bir beceri bitince.
-- Ebeveyn bir çocuğun şehirdeki yerini görecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Dersteki soru sayısı gösterilecekse: [LessonProgress](lesson-progress.md)
 - Bekleme gösterilecekse: [LoadingState](loading-state.md)
 - Şehir bittiyse ve pasaportta duracaksa: [Stamp](stamp.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -195,7 +184,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Sıradaki** | `current` biten bir beceriyse yok sayılır: dolu parmak dolu kalır. |
 | **Boylar** | 48 px satırın içinde, 96 px kartta, 160 ve 280 px ekranın ortasında durur. |
 | **İlk açılış** | Önceden biten beceriler hareketsiz ve sessiz gelir. Yalnızca yeni biten parmak oynar. |
-| **Dar kap** | Pati kabın genişliğine küçülür, adlar alt satıra iner. |
+| **Dar kap** | Pati kabın genişliğine küçülür. Adlar tek sıraya sığmazsa ikişer iner, hiçbiri tek kalmaz. |
 | **Uzun metin** | Becerinin adı alt satıra iner. Patinin boyu değişmez. |
 | **Boş hâl** | Hiç beceri bitmemişken dört parmak da açık lila durur. `current` verilirse sıradaki parmak belli olur. |
 | **Hata hâli** | Yoktur: yanlış cevap parmağı boşaltmaz. |
@@ -405,27 +394,28 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>SkillProgress okur: 17 bileşen token'ı</summary>
+<summary>SkillProgress okur: 18 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `skill-progress.dash.sm` | 2 px |  |
-| `skill-progress.dash.md` | 3 px |  |
-| `skill-progress.dash.lg` | 4 px |  |
-| `skill-progress.dash.xl` | 8 px |  |
-| `skill-progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
-| `skill-progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
+| `skill-progress.dash.sm` | 2 px | `ref.size.2` |
+| `skill-progress.dash.md` | 3 px | `ref.size.3` |
+| `skill-progress.dash.lg` | 4 px | `ref.size.4` |
+| `skill-progress.dash.xl` | 8 px | `ref.size.8` |
+| `skill-progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `skill-progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `skill-progress.gap` | 16 px | `space.sm` |
 | `skill-progress.label-gap` | 8 px | `space.xs` |
 | `skill-progress.line.sm` | 2 px | `line-width.control` |
 | `skill-progress.line.md` | 2 px | `line-width.control` |
 | `skill-progress.line.lg` | 2 px | `line-width.control` |
 | `skill-progress.line.xl` | 3 px | `line-width.selected` |
-| `skill-progress.next` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
-| `skill-progress.size.sm` | 48 px |  |
-| `skill-progress.size.md` | 96 px |  |
-| `skill-progress.size.lg` | 160 px |  |
-| `skill-progress.size.xl` | 280 px |  |
+| `skill-progress.names-gap` | 12 px | `inner.md` |
+| `skill-progress.next` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
+| `skill-progress.size.sm` | 48 px | `ref.size.48` |
+| `skill-progress.size.md` | 96 px | `ref.size.96` |
+| `skill-progress.size.lg` | 160 px | `ref.size.160` |
+| `skill-progress.size.xl` | 280 px | `ref.size.280` |
 
 </details>
 

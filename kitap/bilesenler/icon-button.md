@@ -5,6 +5,7 @@ tone: accent
 keywords:
   - "IconButton"
   - "ikon butonu ikonlu düğme"
+  - "close back icon only button"
   - "Eylem"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # IconButton
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Eylem](grup-eylem.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/icon-button--belge) |
+
+## Ne zaman kullanılır
+
+- Yer darsa ve ikonu herkes biliyorsa: kapat, geri, dinle.
+- Aynı iş her satırda tekrar ediyorsa: dinle, sil.
+- Açılıp kapanan küçük bir seçim için: kelimeyi işaretle.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/icon-button--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Yer darsa ve ikonu herkes biliyorsa: kapat, geri, dinle.
-- Aynı iş her satırda tekrar ediyorsa: dinle, sil.
-- Açılıp kapanan küçük bir seçim için: kelimeyi işaretle.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - İkonun anlamı tek başına belli değilse: [Button](button.md)
 - Ekranın ana işiyse: [Button](button.md)
 - Bir ses çalacaksa: [AudioButton](audio-button.md)
 - Birden çok işi açacaksa: [DropdownMenu](dropdown-menu.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -170,7 +159,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dokunma alanı** | Görünen boy 32 px bile olsa dokunma alanı 48 × 48 px’tir. |
 | **İş sürerken** | `loading` ikonun yerine dört parmağı koyar. Buton küçülmez, ikinci dokunuş sayılmaz. |
 | **Kapalıyken** | Klavyeyle gelinir ama basılmaz. Nedeni yakınında yazar. |
-| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. `xs` ve `danger` yalnızca yetişkin ekranındadır, çocuk ekranında geliştiriciyi uyarır. |
+| **Boy** | Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. `xs` yalnızca yetişkin ekranındadır, çocuk ekranında geliştiriciyi uyarır. |
+| **Silme** | Kırmızı ikon butonu yoktur. Çöp kutusu neyin sileceğini söylemez: iş yazısıyla `Button` olur ya da menüde durur. |
 | **Dar kap** | Boyu değişmez, dar satırda ezilmez. |
 | **Uzun metin** | Yoktur: adı görünmez, ekran okuyucu söyler. Uzun ad gerekiyorsa yazılı `Button` kullanılır. |
 | **Boş hâl** | Yoktur: ikon ve ad her zaman verilir. |
@@ -361,17 +351,16 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `icon` (zorunlu) | `IconData` |  | `@tofygo/icons` içinden bir ikon: `icon={ListenIcon}`. |
 | `label` (zorunlu) | `string` |  | Butonun adı. Görünmez, ekran okuyucu ve sesle kullanım için zorunludur. |
-| `onPress` | `() => void` |  | Basılınca çalışır. |
-| `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'accent' \| 'danger'` | `'quiet'` | Görünüşü. Çocuk ekranında yazısız ikon yalnızca kapat, geri ve dinle için kullanılır. |
+| `onPress` | `() => void` |  | Dokununca, Enter ya da boşlukla çalışır. Kapalıyken ve yüklenirken çalışmaz. |
+| `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'accent'` | `'quiet'` | Görünüşü. Kırmızısı yoktur: silen iş neyi sildiğini yazıyla söyler, `Button` ya da menü satırı olur. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `child 'lg', adult 'md'` | Yükseklik ve genişlik: 32, 40, 48, 56, 64 px. Dokunma alanı her boyda en az 48 px'tir. |
 | `selected` | `boolean` |  | Verilirse buton açılıp kapanan bir seçim olur. |
 | `selectedIcon` | `IconData` |  | Seçiliyken görünen ikon. Seçim yalnızca renkle anlatılmaz. |
 | `playing` | `boolean` |  | Sürerken ikonun kendi hareketi döner. |
 | `loading` | `boolean` |  | İş sürerken `true`. İkonun yerinde bekleme işareti durur, buton basılmaz. |
-| `sound` | `'tap' \| 'back'` |  | Dokununca çalan efekt. Bir önceki ekrana dönen butonda `back`. |
+| `moment` | `'tap' \| 'press' \| 'select' \| 'back' \| 'switch-on' \| 'switch-off' \| 'step' \| 'hold' \| 'listen' \| 'danger' \| 'screen-change' \| 'notice' \| 'correct' \| 'not-yet' \| 'hint' \| 'your-turn' \| 'recorded' \| 'skill-reading' \| 'skill-listening' \| 'skill-speaking' \| 'skill-writing' \| 'ink' \| 'stamp' \| 'task-done' \| 'city-done' \| 'passport-open' \| 'card-flip' \| 'match' \| 'letter' \| 'object-found' \| 'character-hello' \| 'character-correct' \| 'character-not-yet' \| 'character-found' \| 'character-think' \| 'character-rest' \| 'character-jump' \| 'character-high-five' \| 'character-walk' \| 'app-open' \| 'signature' \| 'signature-short'` | `'tap'` | Dokununca istenen an. Bir önceki ekrana dönen butonda `back`, duyulacak bir ses başlatan butonda `listen`. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
 | `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
-| `type` | `'button' \| 'submit' \| 'reset'` |  | Formu gönderen buton için `submit`. Yalnızca React. |
 
 <details>
 
@@ -394,36 +383,33 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>IconButton okur: 26 bileşen token'ı</summary>
+<summary>IconButton okur: 23 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `button.accent.fill` | `#ffd966` | `fill.accent.default` |
 | `button.accent.pressed` | `#f5c94a` | `fill.accent.pressed` |
 | `button.accent.text` | `#3a2462` | `text.on-accent` |
-| `button.danger.fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
-| `button.danger.pressed` | açık `#a31c2f`, koyu `#ffb3b6` | `fill.danger.pressed` |
-| `button.danger.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-danger` |
-| `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
-| `button.height.default` | çocuk 56 px, yetişkin 48 px | `button.height.lg` |
+| `button.disabled.fill` | açık `#efe8fb`, koyu `#3a2462` | `fill.disabled` |
+| `button.height.default` | çocuk 56 px, yetişkin 48 px | `button.height.lg` |
 | `button.height.xs` | 32 px | `size.control.xs` |
 | `button.height.sm` | 40 px | `size.control.sm` |
 | `button.height.md` | 48 px | `size.control.md` |
 | `button.height.lg` | 56 px | `size.control.lg` |
 | `button.height.xl` | 64 px | `size.control.xl` |
-| `button.primary.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `button.primary.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
-| `button.primary.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
-| `button.quiet.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `button.radius.default` | çocuk 20 px, yetişkin 16 px | `button.radius.lg` |
+| `button.primary.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `button.primary.pressed` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
+| `button.primary.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `button.quiet.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `button.radius.default` | çocuk 20 px, yetişkin 16 px | `button.radius.lg` |
 | `button.radius.xs` | 12 px | `radius.control.xs` |
 | `button.radius.sm` | 14 px | `radius.control.sm` |
 | `button.radius.md` | 16 px | `radius.control.md` |
 | `button.radius.lg` | 20 px | `radius.control.lg` |
 | `button.radius.xl` | 24 px | `radius.control.xl` |
-| `button.secondary.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
-| `button.secondary.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `button.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `button.secondary.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `button.secondary.pressed` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `button.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 
 </details>
 

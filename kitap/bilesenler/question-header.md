@@ -5,6 +5,7 @@ tone: brand
 keywords:
   - "QuestionHeader"
   - "soru başlığı soru cümlesi"
+  - "question title prompt listen"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # QuestionHeader
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/question-header--belge) |
+
+## Ne zaman kullanılır
+
+- Şıklı, eşlemeli ya da yazmalı her sorunun başında.
+- Oyunda çocuğa ne yapacağı bir cümleyle söylenirken.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/question-header--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Şıklı, eşlemeli ya da yazmalı her sorunun başında.
-- Oyunda çocuğa ne yapacağı bir cümleyle söylenirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Ekranın ya da bölümün adı yazılacaksa: [Heading](heading.md)
 - Yalnızca bir kelime çalınacaksa: [AudioButton](audio-button.md)
 - Uzun bir konuşma dinletilecekse: [AudioPlayer](audio-player.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -169,7 +158,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% column width="50%" %}
 
 1. **Dinle butonu.** Cümleyi okur. Çalarken çevresinde izi açılır. Ses verilmezse çizilmez.
-2. **Soru.** Ekranın başlığıdır. 20 px, kalın ve Atkinson.
+2. **Soru.** Ekranın başlığıdır, kalın ve Atkinson. Telefonda 20 px, 600 px ve daha geniş kapta 28 px.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -184,13 +173,51 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun soru** | Cümle alt satıra iner, buton ortada kalır. Satırlar dengeli bölünür. |
 | **Sorunun sırası** | `position` ekranda görünmez, okuyucu sorudan önce söyler. Görünen sıra LessonProgress içindedir. |
 | **Yeniden dinleme** | Çalarken basınca cümle baştan başlar. Sınırı ve sayacı yoktur. |
-| **Dar kap** | Buton solda kalır, cümle yanındaki yere sarılır. |
+| **Dar kap** | Buton solda kalır, cümle yanındaki yere sarılır. Büyük yazıda o yer yetmezse cümle butonun altına iner. |
 | **Boş hâl** | Ses verilmezse buton çizilmez ve cümle başa gelir. Soru cümlesi her zaman vardır. |
 | **Hata hâli** | Ses gelmezse buton bunu söyler ve dokununca yeniden dener. Soru yazıyla okunur kalır. |
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Yeni soru gelince** | Cümle alttan yükselir ve belirir. Dinle butonu yerinde kalır. | `motion.open` `motion.fade` |
+| **Ekranla birlikte gelince** | Ayrıca oynamaz; girişi ScreenTransition yapar. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="question-header.css" %}
+```css
+/* Yeni soru gelince */
+.question-header__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Yeni soru gelince
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -232,7 +259,7 @@ import { AnswerGroup, QuestionHeader, Stack } from '@tofygo/react';
 export default function Example({ onResult }: { onResult?: (isCorrect: boolean) => void }) {
   return (
     <Stack gap="md" align="stretch">
-      <QuestionHeader audio="/audio/where-is-the-cat.mp3" position="Question 3 of 10">
+      <QuestionHeader audio="/audio/where-is-the-cat.mp3" position={{ value: 3, total: 10 }}>
         Where is the cat?
       </QuestionHeader>
       <AnswerGroup
@@ -261,7 +288,7 @@ import { AnswerGroup, QuestionHeader, Stack } from '@tofygo/react-native';
 export default function Example({ onResult }: { onResult?: (isCorrect: boolean) => void }) {
   return (
     <Stack gap="md" align="stretch">
-      <QuestionHeader audio={require('./audio/where-is-the-cat.mp3')} position="Question 3 of 10">
+      <QuestionHeader audio={require('./audio/where-is-the-cat.mp3')} position={{ value: 3, total: 10 }}>
         Where is the cat?
       </QuestionHeader>
       <AnswerGroup
@@ -291,7 +318,7 @@ export default function Example({ onResult }: { onResult?: (isCorrect: boolean) 
 | `audio` | `AudioSource \| SharedAudio` |  | Sorunun sesi: dosyanın yeri ya da `useAudio`'nun verdiği ses. Verilirse dinle butonu çıkar. |
 | `onListen` | `() => void` |  | Butona basılınca. Sesi uygulama kendi çalıcısıyla çalıyorsa `playing` ile birlikte verilir. |
 | `playing` | `boolean` |  | Uygulama sesi çalarken `true`. |
-| `position` | `string` |  | Görevdeki yeri: "Question 3 of 10". Ekran okuyucu başta söyler. |
+| `position` | `Place \| string` |  | Görevdeki yeri: `{ value: 3, total: 10 }`. Ekran okuyucu başta "Question 3 of 10" der. Soru değilse kendi cümlenizi verin: "Word 3 of 10". |
 
 ### SharedAudio
 
@@ -305,7 +332,17 @@ export default function Example({ onResult }: { onResult?: (isCorrect: boolean) 
 | `play` (zorunlu) | `() => void` |  | Kaldığı yerden çalar. Bitmişse baştan başlar. |
 | `pause` (zorunlu) | `() => void` |  | Durur, yerini unutmaz. |
 | `toggle` (zorunlu) | `() => void` |  | Çalıyorsa durur, duruyorsa çalar. |
-| `replay` (zorunlu) | `() => void` |  | Baştan çalar. |
+| `replay` (zorunlu) | `(speed?: 'normal' \| 'slow') => void` |  | Baştan çalar. Hız verilirse o hızla: `replay('slow')`. `SpeakButton`'ın `onSample`'ına olduğu gibi verilir. |
+| `setRate` (zorunlu) | `(rate: number) => void` |  | Hızı değiştirir; `audioRates[0]` yavaş dinlemedir. Sesin perdesi değişmez. |
+
+### Place
+
+Sıradaki yer: üçüncü soru, toplam on. Cümlesini bileşen ekranın dilinde kurar.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `value` (zorunlu) | `number` |  |  |
+| `total` (zorunlu) | `number` |  |  |
 
 <details>
 
@@ -328,16 +365,18 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>QuestionHeader okur: 2 bileşen token'ı</summary>
+<summary>QuestionHeader okur: 4 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `question-header.gap` | 16 px | `space.sm` |
-| `question-header.type` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `question-header.text-width` | 120 px | `ref.size.120` |
+| `question-header.type.narrow` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `question-header.type.wide` | çocuk Atkinson Hyperlegible Next 700, 28/1.2, yetişkin Atkinson Hyperlegible Next 700, 22/1.2 | `type.question-wide` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `size.content.narrow` `text.default`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.open` `size.content.narrow` `text.default`
 
 ## Yakın bileşenler
 

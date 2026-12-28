@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "PasswordField"
   - "şifre parola"
+  - "password login secret sign in"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # PasswordField
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/password-field--belge) |
+
+## Ne zaman kullanılır
+
+- Ebeveyn ya da öğretmen hesabına girerken.
+- Yeni bir şifre belirlenirken: `purpose="new"` ve `rules` ile.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/password-field--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Ebeveyn ya da öğretmen hesabına girerken.
-- Yeni bir şifre belirlenirken: `purpose="new"` ve `rules` ile.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Çocuk giriş yapacaksa: çocuk şifre yazmaz, kod girer: [PinInput](pin-input.md)
 - Kısa bir sayı kodu isteniyorsa: [PinInput](pin-input.md)
 - Yazılan gizli değilse: [TextField](text-field.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -321,6 +310,7 @@ export default function Example({ onSave }: { onSave?: (password: string) => voi
 | `purpose` | `'current' \| 'new'` | `'current'` | Girişte `current`, yeni şifrede `new`: şifre yöneticisi doğru öneriyi yapar. |
 | `rules` | `readonly { id: string; label: string; met: boolean }[]` |  | Yeni şifrenin kuralları. Yazdıkça işaretlenir. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
@@ -331,7 +321,7 @@ export default function Example({ onSave }: { onSave?: (password: string) => voi
 | `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
-| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+| `required` | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. Yalnızca React. |
 
 <details>
 
@@ -358,8 +348,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `field.gap` | 8 px | `space.xs` |
-| `password-field.ring` | 20 px |  |
-| `password-field.ring-border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `password-field.ring` | 20 px | `ref.size.20` |
+| `password-field.ring-border` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `password-field.rule-gap` | 4 px | `inner.xs` |
 
 </details>

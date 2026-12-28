@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "LetterTile"
   - "harf taşı"
+  - "letter spelling tile scrabble"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # LetterTile
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Oyun](grup-oyun.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Oyun](grup-oyun.md) | React ve React Native | Çocuk | [Storybook'ta 10 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/letter-tile--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk bir kelimeyi harf harf kurarken.
+- Tek bir harf gösterilecekse.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/letter-tile--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk bir kelimeyi harf harf kurarken.
-- Tek bir harf gösterilecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Kelimenin tamamı kurulacaksa: [SpellRow](spell-row.md)
 - Kelime parçaları seçilecekse: [Chip](chip.md)
 - Çocuk yazıyla cevap verecekse: [TextField](text-field.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -353,11 +342,20 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `letter` (zorunlu) | `string` |  | Tek harf. |
+| `letter` (zorunlu) | `string` |  | Taşta yazan karakter: "c". Büyük ya da küçük, nasıl verilirse öyle çizilir. |
 | `status` | `'idle' \| 'placed' \| 'correct' \| 'not-yet' \| 'disabled'` | `'idle'` | `placed`: harf kelimedeki yerine gitti, tepside boşluğu kaldı. |
-| `onPress` | `() => void` |  | Basılınca çalışır. |
-| `position` | `string` |  | Harfin yeri: "Letter 2 of 5". |
+| `onPress` | `() => void` |  | Verilirse taş buton olur. Doğru ve kapalı taş basılmaz. |
+| `position` | `Place \| string` |  | Harfin yeri: `{ value: 2, total: 5 }`. Ekran okuyucu harften sonra "2 of 5" der. Kendi cümlenizi de verebilirsiniz. |
 | `size` | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+### Place
+
+Sıradaki yer: üçüncü soru, toplam on. Cümlesini bileşen ekranın dilinde kurar.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `value` (zorunlu) | `number` |  |  |
+| `total` (zorunlu) | `number` |  |  |
 
 <details>
 

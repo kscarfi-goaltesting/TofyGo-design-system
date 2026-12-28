@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "SafeAreaScreen"
   - "ekran güvenli alan çentik ekran iskeleti"
+  - "screen page layout safe area view footer scroll container"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SafeAreaScreen
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/safe-area-screen--belge) |
+
+## Ne zaman kullanılır
+
+- Her ekranın en dışında bir kez. Aynı kod telefonda ve web’de çalışır.
+- Zemin çentiğin altına kadar uzanmalı, içerik uzanmamalıdır.
+- Altta sabit bir menü ya da ana buton duracaktır.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/safe-area-screen--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Her ekranın en dışında bir kez. Aynı kod telefonda ve web’de çalışır.
-- Zemin çentiğin altına kadar uzanmalı, içerik uzanmamalıdır.
-- Altta sabit bir menü ya da ana buton duracaktır.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Ekranın içindeki renkli bölüm için: [Surface](surface.md)
 - Tek bir kart için: [Card](card.md)
 - Listenin yanında ayrıntı duran ekran için: [SplitView](split-view.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -159,15 +148,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Güvenli alan** | Çentik, alt çubuk ve yatay telefonun yan payı bırakılır. `edges` ile kenar seçilir. |
 | **Pay bir kez bırakılır** | İçerideki bileşenler bırakılmış payı sıfır görür. Bırakılmayan kenarı kendileri öğrenir. |
 | **Şehir penceresi** | `emblem` ile birlikte `city` verilince dev izin parmaklarından şehirler görünür. İçeriğin yarım bıraktığı ekrana dersin şehrini getirir. |
+| **Tepedeki haber** | `banner` alanına bir `Banner` verilir. Saatin altından başlar, iki kenara kadar uzanır ve sayfayla birlikte kayar. |
 | **Alt parça** | `footer` ekranın kenarına kadar uzanır ve güvenli payını kendi bırakır. `NavigationBar` bunu yapar. |
 | **İki alt çubuk** | Ana buton menünün üstünde duracaksa `footer` içine önce `ActionBar`, sonra `NavigationBar` yazılır. Alt alta durur, içerik kayarken yerlerinde kalırlar. |
 | **Kaydırma** | Telefonda `scroll` verilince içerik kayar, alt parça yerinde durur. Web’de sayfa zaten kayar. |
-| **Alttan çubuk gelince** | Telefonda içerik kısalır. Basılan yer dışarıda kalacaksa ekran onu çubuğun üstüne kaydırır. |
-| **Geniş ekran** | İçerik 680 pikselde durur ve ortalanır. Tablolu yetişkin ekranına `width="wide"` verilir, sınır 1280 olur. |
+| **Alttan çubuk gelince** | Telefonda içerik kısalır. Basılan şık dışarıda kalacaksa ekran onu çubuğun üstüne kaydırır. |
+| **Geniş ekran** | İçerik 680 pikselde durur ve ortalanır. Tablolu yetişkin ekranına `width="wide"` verilir, sınır 1280 olur. Alttaki çubuğun içi de içerikle aynı iki kenarda durur. |
+| **Tablet** | Eni ve boyu 600 pikseli geçen ekranda kenar boşluğu 32 piksel olur. Alttaki çubuğun içi de aynı kenarda başlar. |
 | **Dar kap** | Telefonda kenar boşluğu 24 pikseldir, içerik ekranı doldurur. Yatayda çentiğin payı da bırakılır. |
 | **Uzun metin** | İçerik uzayınca ekran kayar, alt parça yerinde kalır. |
 | **Boş hâl** | Zemin ekranı doldurur, içerik az olsa da altta başka renk görünmez. Boş ekranı `EmptyState` anlatır. |
-| **Hata hâli** | Kendi hata hâli yoktur. Bağlantı yoksa içine `OfflineState` konur. |
+| **Hata hâli** | Kendi hata hâli yoktur. Ekranın bütünü gelemediyse yerine `OfflineState` geçer (`full`), içine konmaz. Yalnızca bir bölümü gelemediyse o bölümün yerine `md` konur. |
 
 ## Hareket
 
@@ -191,6 +182,7 @@ Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
 
 - Dev pati izi süstür, okunmaz.
 - İçerik önce, alt parça sonra okunur.
+- Web’de içerik sayfanın `main` bölgesidir: okuyucu menüyü atlayıp oraya gider. Sayfanın kendi `main`i varsa ikincisi açılmaz.
 - React Native uygulamasının kökünde `SafeAreaProvider` olmalıdır. Yoksa pay sıfır sayılır.
 - Web’de pay için sayfanın `viewport` ayarına `viewport-fit=cover` yazılır.
 
@@ -251,10 +243,11 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `children` (zorunlu) | `ReactNode` |  | Ekranın içeriği. |
-| `tone` | `'page' \| 'calm' \| 'welcome' \| 'record' \| 'notice' \| 'success' \| 'play' \| 'brand' \| 'finale' \| 'accent'` |  | Ekranın zemini. |
+| `tone` | `'page' \| 'calm' \| 'welcome' \| 'record' \| 'notice' \| 'success' \| 'play' \| 'brand' \| 'finale' \| 'accent'` |  | Ekranın işi: `page` okunan ekran, `welcome` karşılama, `finale` kapanış. Bütün adları Surface sayfasında. |
 | `emblem` | `'none' \| 'top-left' \| 'top-right' \| 'bottom-left' \| 'bottom-right'` |  | Köşeden taşan dev amblem. Ekranda bir tane bulunur. |
 | `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. `emblem` ile birlikte verilir. |
 | `scroll` | `boolean` | `false` | Yalnızca native'de etkilidir: içerik uzunsa kayar. Web'de sayfa zaten kayar. |
+| `banner` | `ReactNode` |  | Ekranın tepesinde kenardan kenara duran haber: Banner. Güvenli payın altından başlar, sayfayla birlikte kayar. |
 | `footer` | `ReactNode` |  | Altta sabit duran parça, çoğunlukla ActionBar. |
 | `width` | `'default' \| 'wide'` | `'default'` | İçeriğin en çok genişliği: okunan ekran 680, tablolu yetişkin ekranı 1280 piksel. |
 | `edges` | `readonly ScreenEdge[]` | `screenEdges` | Pay bırakılan kenarlar. |
@@ -280,12 +273,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>SafeAreaScreen okur: 4 bileşen token'ı</summary>
+<summary>SafeAreaScreen okur: 5 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `safe-area-screen.gap` | 24 px | `space.md` |
-| `safe-area-screen.padding` | 24 px | `space.md` |
+| `safe-area-screen.padding.narrow` | 24 px | `space.md` |
+| `safe-area-screen.padding.wide` | 32 px | `space.lg` |
 | `safe-area-screen.width.default` | 680 px | `size.content.default` |
 | `safe-area-screen.width.wide` | 1280 px | `size.content.wide` |
 

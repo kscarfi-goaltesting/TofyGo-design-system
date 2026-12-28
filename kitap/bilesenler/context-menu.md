@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "ContextMenu"
   - "sağ tık menüsü uzun basma menüsü"
+  - "right click long press menu"
   - "Açılır katman"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ContextMenu
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Yetişkin | [Storybook'ta 2 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/context-menu--belge) |
+
+## Ne zaman kullanılır
+
+- Bir listedeki her satırın aynı birkaç işi varsa.
+- Masaüstünde hızlı çalışan öğretmene kısa yol verilecekse.
 
 ## Canlı örnek
 
@@ -34,31 +40,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 2 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/context-menu--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir listedeki her satırın aynı birkaç işi varsa.
-- Masaüstünde hızlı çalışan öğretmene kısa yol verilecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir buton yetiyorsa: [Button](button.md)
 - Menü bir satıra değil sayfaya aitse: [DropdownMenu](dropdown-menu.md)
 - Satırın tek işi açılmaksa: [ListItem](list-item.md)
 - Telefonda satırı kaydırarak yapılacak tek iş varsa: [SwipeActions](swipe-actions.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -174,8 +163,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Açılınca** | Menü tıklanan yerden 16 px yol alarak gelir. | `motion.open` `motion.fade` |
-| **Kapanınca** | Geldiği yere daha hızlı döner. | `motion.close` `motion.fade` |
+| **Açılınca** | Sağ tıkta basılan noktadan, uzun basışta ve butonla menü butonundan büyür. | `motion.open` `motion.fade` |
+| **Kapanınca** | Çıktığı yere doğru daha hızlı küçülür. Açılırken kapatılırsa bulunduğu yerden döner. | `motion.close` `motion.fade` |
 
 {% tabs %}
 
@@ -185,9 +174,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```css
 /* Açılınca */
 .context-menu__panel {
-  animation:
-    tg-rise var(--tg-motion-open) backwards,
-    tg-fade var(--tg-motion-fade) backwards;
+  transform-origin: var(--trigger-anchor-point, center);
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(var(--tg-overlay-scale));
+  }
+}
+
+.context-menu__panel[data-closing] {
+  opacity: 0;
+  transform: scale(var(--tg-overlay-scale));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-fade);
 }
 
 /* Kapanınca */
@@ -208,12 +211,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, transitions, useTokens } from '@tofygo/react-native';
+import { transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Açılınca
-<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View
+  style={[
+    { transformOrigin: origin, opacity: open ? 1 : 0, transform: [{ scale: open ? 1 : t.overlay.scale }] },
+    transitions([open ? t.motion.open : t.motion.close, 'transform'], [t.motion.fade, 'opacity']),
+  ]}
+/>
 
 // Kapanınca
 <Animated.View
@@ -267,11 +275,14 @@ Olduğu gibi çalışır. Her derlemede denenir.
 ```tsx
 import { useState } from 'react';
 import { ClassIcon, EditIcon, TrashIcon } from '@tofygo/icons';
-import { Card, ContextMenu, List, ListItem, Text } from '@tofygo/react';
+import { AlertDialog, Card, ContextMenu, List, ListItem, Text } from '@tofygo/react';
 
 export default function Example() {
   const [classes, setClasses] = useState(['Class 4A', 'Class 4B', 'Class 5A']);
   const [last, setLast] = useState('');
+  // Silinen sınıf geri gelmez: menüdeki iş önce sorar.
+  const [leaving, setLeaving] = useState('');
+  const [asking, setAsking] = useState(false);
   return (
     <Card>
       <List label="Classes" divided>
@@ -281,7 +292,7 @@ export default function Example() {
             label={`More for ${name}`}
             items={[
               { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast(`Rename ${name}`) },
-              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
+              { id: 'delete', label: 'Delete class', icon: TrashIcon, tone: 'danger', onPress: () => (setLeaving(name), setAsking(true)) },
             ]}
           >
             <ListItem title={name} icon={ClassIcon} onPress={() => setLast(`Open ${name}`)} />
@@ -289,6 +300,15 @@ export default function Example() {
         ))}
       </List>
       {last !== '' && <Text tone="soft">{last}</Text>}
+      <AlertDialog
+        open={asking}
+        onOpenChange={setAsking}
+        title={`Delete ${leaving}?`}
+        description="Its reports are deleted too. This cannot be undone."
+        confirmLabel="Delete class"
+        cancelLabel="Keep class"
+        onConfirm={() => setClasses(classes.filter((name) => name !== leaving))}
+      />
     </Card>
   );
 }
@@ -303,11 +323,14 @@ export default function Example() {
 ```tsx
 import { useState } from 'react';
 import { ClassIcon, EditIcon, TrashIcon } from '@tofygo/icons';
-import { Card, ContextMenu, List, ListItem, Text } from '@tofygo/react-native';
+import { AlertDialog, Card, ContextMenu, List, ListItem, Text } from '@tofygo/react-native';
 
 export default function Example() {
   const [classes, setClasses] = useState(['Class 4A', 'Class 4B', 'Class 5A']);
   const [last, setLast] = useState('');
+  // Silinen sınıf geri gelmez: menüdeki iş önce sorar.
+  const [leaving, setLeaving] = useState('');
+  const [asking, setAsking] = useState(false);
   return (
     <Card>
       <List label="Classes" divided>
@@ -317,7 +340,7 @@ export default function Example() {
             label={`More for ${name}`}
             items={[
               { id: 'rename', label: 'Rename', icon: EditIcon, onPress: () => setLast(`Rename ${name}`) },
-              { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress: () => setClasses(classes.filter((other) => other !== name)) },
+              { id: 'delete', label: 'Delete class', icon: TrashIcon, tone: 'danger', onPress: () => (setLeaving(name), setAsking(true)) },
             ]}
           >
             <ListItem title={name} icon={ClassIcon} onPress={() => setLast(`Open ${name}`)} />
@@ -325,6 +348,15 @@ export default function Example() {
         ))}
       </List>
       {last !== '' && <Text tone="soft">{last}</Text>}
+      <AlertDialog
+        open={asking}
+        onOpenChange={setAsking}
+        title={`Delete ${leaving}?`}
+        description="Its reports are deleted too. This cannot be undone."
+        confirmLabel="Delete class"
+        cancelLabel="Keep class"
+        onConfirm={() => setClasses(classes.filter((name) => name !== leaving))}
+      />
     </Card>
   );
 }

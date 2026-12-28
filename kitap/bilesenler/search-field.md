@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "SearchField"
   - "arama kutusu arama alanı ara"
+  - "search find query filter input"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SearchField
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 9 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/search-field--belge) |
+
+## Ne zaman kullanılır
+
+- Liste bir ekrana sığmıyorsa ve aranan şeyin adı biliniyorsa.
+- Çocuk not defterinde bir kelimeyi yeniden bulacaksa.
+- Öğretmen kalabalık bir sınıfta öğrenci arayacaksa.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 9 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/search-field--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Liste bir ekrana sığmıyorsa ve aranan şeyin adı biliniyorsa.
-- Çocuk not defterinde bir kelimeyi yeniden bulacaksa.
-- Öğretmen kalabalık bir sınıfta öğrenci arayacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Aranan şey seçilip forma yazılacaksa: [Combobox](combobox.md)
 - Birkaç seçenek hep göz önünde durabiliyorsa: [SegmentedControl](segmented-control.md)
 - Kısa bir bilgi yazılacaksa: [TextField](text-field.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -203,6 +192,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
+| **Yazı gelince** | Sil butonu küçükten büyüyüp yerine oturur. | `motion.place` `motion.fade` |
+| **Yazı kalmayınca** | Sil butonu küçülür ve solar. Yazılan yer kıpırdamaz. | `motion.close` |
 | **Sil butonuna basınca** | 2 px iner, altında yumuşak bir zemin belirir. | `motion.press-in` `motion.press-out` `motion.trace` |
 
 {% tabs %}
@@ -211,6 +202,22 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% code title="search-field.css" %}
 ```css
+/* Yazı gelince */
+.search-field__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Yazı kalmayınca */
+.search-field[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+
 /* Sil butonuna basınca */
 .search-field {
   transition: transform var(--tg-motion-press-out);
@@ -240,9 +247,20 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { transition, useTokens } from '@tofygo/react-native';
+import { animate, fade, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
+
+// Yazı gelince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
+
+// Yazı kalmayınca
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
 
 // Sil butonuna basınca
 <Animated.View
@@ -383,7 +401,7 @@ export default function Example() {
 | `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
-| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+| `required` | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. Yalnızca React. |
 
 <details>
 

@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "Skeleton"
   - "iskelet yükleniyor yer tutucu"
+  - "placeholder loading shimmer"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Skeleton
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/skeleton--belge) |
+
+## Ne zaman kullanılır
+
+- Sayfanın düzeni belliyse ve yalnızca bilgisi bekleniyorsa.
+- İçerik gelince satırların yer değiştirmesi istenmiyorsa.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/skeleton--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Sayfanın düzeni belliyse ve yalnızca bilgisi bekleniyorsa.
-- İçerik gelince satırların yer değiştirmesi istenmiyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bütün ekran yükleniyorsa: [LoadingState](loading-state.md)
 - Beklenen şey butona basınca başladıysa: butonun kendi `loading` hâli vardır: [Button](button.md)
 - Ne kadarının bittiği biliniyorsa: [ProgressBar](progress-bar.md)
 - Hiç içerik yoksa: [EmptyState](empty-state.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -166,7 +155,62 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Bekleme bir saniyeyi geçince** | Yer tutucu yavaşça solup geri gelir: ekran donmamıştır. Üstünden parlama geçmez. | `motion.loading` `skeleton.breath` |
+| **İçerik gelince** | İçerik yerinde görünür, hiçbir satır kaymaz. Web’de yer tutucu onun üstünden solar. | `motion.close` |
+| **Azaltılmış harekette** | Nefes almaz, sabit durur. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="skeleton.css" %}
+```css
+/* İçerik gelince */
+.skeleton[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% code title="Bileşenle" %}
+```tsx
+<Spinner label="Loading" />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { Spinner, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Bekleme bir saniyeyi geçince
+<Spinner label="Loading" />
+
+// İçerik gelince
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -288,29 +332,30 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Skeleton okur: 15 bileşen token'ı</summary>
+<summary>Skeleton okur: 16 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `avatar.radius.md` | 20 px | `radius.place.md` |
-| `avatar.size.md` | 48 px |  |
-| `list-item.description.default` | çocuk Atkinson Hyperlegible Next 400, 18/1.5, yetişkin Atkinson Hyperlegible Next 400, 15/1.4 | `list-item.description.lg` |
-| `list-item.gap.default` | çocuk 16 px, yetişkin 12 px | `list-item.gap.lg` |
+| `avatar.size.md` | 48 px | `ref.size.48` |
+| `list-item.description.default` | çocuk Atkinson Hyperlegible Next 400, 18/1.5, yetişkin Atkinson Hyperlegible Next 400, 15/1.4 | `list-item.description.lg` |
+| `list-item.gap.default` | çocuk 16 px, yetişkin 12 px | `list-item.gap.lg` |
 | `list-item.padding-block.default` | 12 px | `list-item.padding-block.lg` |
 | `list-item.row-gap` | 8 px | `space.xs` |
-| `list-item.tile.default` | çocuk 40 px, yetişkin 32 px | `list-item.tile.lg` |
+| `list-item.tile.default` | çocuk 40 px, yetişkin 32 px | `list-item.tile.lg` |
 | `list-item.tile-radius` | 12 px | `radius.control.xs` |
 | `list-item.title.default` | Atkinson Hyperlegible Next 700, 18/1.3 | `list-item.title.lg` |
-| `skeleton.button.default` | çocuk 56 px, yetişkin 48 px | `skeleton.button.lg` |
-| `skeleton.button-radius.default` | çocuk 20 px, yetişkin 16 px | `skeleton.button-radius.lg` |
-| `skeleton.button-width` | 160 px |  |
-| `skeleton.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
-| `skeleton.heading` | 20 px |  |
-| `skeleton.line` | 12 px |  |
+| `skeleton.breath` | 0.6 | `opacity.waiting` |
+| `skeleton.button.default` | çocuk 56 px, yetişkin 48 px | `skeleton.button.lg` |
+| `skeleton.button-radius.default` | çocuk 20 px, yetişkin 16 px | `skeleton.button-radius.lg` |
+| `skeleton.button-width` | 160 px | `ref.size.160` |
+| `skeleton.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
+| `skeleton.heading` | 20 px | `ref.size.20` |
+| `skeleton.line` | 12 px | `ref.size.12` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `radius.full` `radius.inner` `type.body` `type.card.narrow`
+Doğrudan okuduğu anlamsal değerler: `motion.loading` `radius.bar` `radius.inner` `type.body` `type.card.narrow`
 
 ## Yakın bileşenler
 

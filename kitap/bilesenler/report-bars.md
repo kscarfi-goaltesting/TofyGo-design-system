@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "ReportBars"
   - "çubuk grafik karşılaştırma"
+  - "bar chart graph statistics compare"
   - "Rapor"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ReportBars
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Rapor](grup-rapor.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Rapor](grup-rapor.md) | React ve React Native | Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/report-bars--belge) |
+
+## Ne zaman kullanılır
+
+- Beceriler, soru türleri ya da günler gibi birkaç şeyin sayısı karşılaştırılırken.
+- Raporda en çok neye bakılacağı bir bakışta görünsün diye.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/report-bars--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Beceriler, soru türleri ya da günler gibi birkaç şeyin sayısı karşılaştırılırken.
-- Raporda en çok neye bakılacağı bir bakışta görünsün diye.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Çocuğun dört becerisi gösteriliyorsa: [SkillProgress](skill-progress.md)
 - Tek bir işin ne kadarı bittiği gösteriliyorsa: [ProgressBar](progress-bar.md)
 - Sekizden çok satır varsa: [Table](table.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -172,6 +161,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Uzun ad** | Alt satıra iner, kesilmez. Çubuklar yine aynı yerden başlar ve aynı ölçekte kalır. |
 | **Boylar** | `md` kartın içindir. `lg` çubukları ve aralarını büyütür, sayfanın ana raporunda kullanılır. |
 | **Dar kap** | Çubuklar kapla kısalır, oranları korunur. Pati izleri birlikte küçülür. Sayı bölünmez. |
+| **Geniş kap** | 480 px’ten sonra ad 200 px’lik sütunda, çubuk hemen yanında durur. Kap genişledikçe yalnızca çubuk uzar. |
 | **Hata hâli** | Yoktur: yalnızca okunur. Sayılar gelemezse çubukların yerine `Alert` konur. |
 
 ## Hareket
@@ -205,7 +195,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
   overflow: clip;
   inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
   block-size: 20px; /* token-dışı: örneğin ölçüsü */
-  border-radius: var(--tg-radius-full);
+  border-radius: var(--tg-radius-bar);
   background-color: var(--tg-fill-progress-empty);
 }
 
@@ -285,12 +275,12 @@ export default function Bar() {
         accessibilityLabel="Lesson"
         accessibilityValue={{ min: 0, max: 10, now: done }}
         // token-dışı: örneğin ölçüsü
-        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.empty }}
       >
         <Animated.View
           style={[
             // Genişlik değil konum canlanır: ekran yeniden dizilmez.
-            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            { height: '100%', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
             transition(t.motion.progress, 'transform'),
           ]}
         />
@@ -451,26 +441,27 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ReportBars okur: 21 bileşen token'ı</summary>
+<summary>ReportBars okur: 22 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `report-bars.bar.md` | 20 px |  |
-| `report-bars.bar.lg` | 28 px |  |
+| `report-bars.bar.md` | 20 px | `ref.size.20` |
+| `report-bars.bar.lg` | 28 px | `ref.size.28` |
 | `report-bars.bar-radius.md` | 8 px | `radius.mark` |
 | `report-bars.bar-radius.lg` | 12 px | `radius.control.xs` |
 | `report-bars.caption` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `report-bars.caption-gap` | 16 px | `space.sm` |
-| `report-bars.fill.first` | açık `#8350da`, koyu `#b596e9` | `chart.first` |
-| `report-bars.fill.rest` | açık `#9c86cc`, koyu `#876eba` | `chart.rest` |
+| `report-bars.fill.first` | açık `#8350da`, koyu `#b596e9` | `chart.first` |
+| `report-bars.fill.rest` | açık `#9c86cc`, koyu `#876eba` | `chart.rest` |
 | `report-bars.label` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `report-bars.label-gap` | 4 px | `inner.xs` |
-| `report-bars.least` | 8 px |  |
-| `report-bars.print.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
-| `report-bars.print.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
+| `report-bars.least` | 8 px | `ref.size.8` |
+| `report-bars.name` | 200 px | `ref.size.200` |
+| `report-bars.print.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `report-bars.print.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `report-bars.print.gap` | 4 px | `inner.xs` |
-| `report-bars.print.size.md` | 24 px |  |
-| `report-bars.print.size.lg` | 32 px |  |
+| `report-bars.print.size.md` | 24 px | `ref.size.24` |
+| `report-bars.print.size.lg` | 32 px | `ref.size.32` |
 | `report-bars.print.value-gap` | 12 px | `inner.md` |
 | `report-bars.row-gap.md` | 16 px | `space.sm` |
 | `report-bars.row-gap.lg` | 20 px | `inner.xl` |

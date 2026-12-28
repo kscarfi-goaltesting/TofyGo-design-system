@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "NumberInput"
   - "sayı alanı adet artır azalt"
+  - "number stepper quantity increment plus minus"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # NumberInput
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/number-input--belge) |
+
+## Ne zaman kullanılır
+
+- Yetişkin küçük bir sayıyı ayarlıyorsa: günlük süre, sınıf mevcudu.
+- Tam değer önemliyse ve birkaç basışla ulaşılıyorsa.
 
 ## Canlı örnek
 
@@ -34,31 +40,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/number-input--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Yetişkin küçük bir sayıyı ayarlıyorsa: günlük süre, sınıf mevcudu.
-- Tam değer önemliyse ve birkaç basışla ulaşılıyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yaklaşık bir değer yetiyorsa: [Slider](slider.md)
 - Telefon ya da okul numarasıysa: o bir sayı değil, yazıdır: [TextField](text-field.md)
 - Birkaç hazır değer yetiyorsa: [SegmentedControl](segmented-control.md)
 - Çocuk sayı yazacaksa: [NumberPad](number-pad.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -261,6 +250,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Tab</kbd> | Alana gelir, sonra çıkar. Butonlara uğramaz: aynı işi ok tuşları yapar. |
 
 - Butona basınca yeni değer okunur.
+- Native’de ok tuşu yoktur: azalt ve artır butonları okuyucunun sırasında durur.
 
 ## Kod
 
@@ -315,6 +305,7 @@ export default function Example() {
 | `step` | `number` |  | Butona her basışta değişen miktar. |
 | `unit` | `string` |  | Sayının birimi: "minutes". |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
@@ -325,7 +316,7 @@ export default function Example() {
 | `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
-| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+| `required` | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. Yalnızca React. |
 
 <details>
 
@@ -352,7 +343,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `number-input.gap` | 4 px | `inner.xs` |
-| `number-input.max-width` | 240 px |  |
+| `number-input.max-width` | 240 px | `ref.size.240` |
 
 </details>
 

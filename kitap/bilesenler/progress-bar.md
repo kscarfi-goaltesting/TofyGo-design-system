@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "ProgressBar"
   - "ilerleme çubuğu yüzde"
+  - "progress loading percent upload"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ProgressBar
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/progress-bar--belge) |
+
+## Ne zaman kullanılır
+
+- Haftanın kelimesi, dosyanın yüklenmesi gibi sayılabilen bir iş sürerken.
+- Süresi belli olmayan ama birkaç saniyeden uzun süren işte: `value={null}`.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/progress-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Haftanın kelimesi, dosyanın yüklenmesi gibi sayılabilen bir iş sürerken.
-- Süresi belli olmayan ama birkaç saniyeden uzun süren işte: `value={null}`.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Görevin içindeki soru sayısı gösterilecekse: [LessonProgress](lesson-progress.md)
 - Okuma, dinleme, konuşma ve yazma gösterilecekse: [SkillProgress](skill-progress.md)
 - Bekleme kısaysa: [Spinner](spinner.md)
 - Kurulumun adımları gösterilecekse: [Stepper](stepper.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -168,10 +157,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Sınır** | Değer `max` sayısını aşarsa çubuk dolu kalır, taşmaz. |
 | **Süresi bilinmeyen** | Sayı yerine "In progress" yazar, parça gidip gelir. |
 | **Uzun ad** | Alt satıra iner, sayı sağ altta kalır. |
-| **Gizli ad** | `hideLabel` ile sayı çubuğun yanına geçer. Ekran okuyucu adı yine söyler. |
+| **Gizli ad** | `hideLabel` ile sayı çubuğun yanına geçer, onay işareti çizilmez: dolu çubuk ve sayı yeter. Ekran okuyucu adı yine söyler. |
 | **Dar kap** | Çubuk kapla kısalır, sayı bölünmez. Adın ya da çubuğun yanında yer yoksa sayı alta iner. |
 | **Boş hâl** | Sıfırda çubuk boş görünür ve sayı yazar. Süresi bilinmeyen işte `value={null}` verilir. `max` henüz gelmediyse çubuk boş durur. |
-| **Hata hâli** | `status="danger"` ile çubuk geldiği yerde durur ve kırmızıya döner, `message` ne yapılacağını söyler. Yalnızca yetişkin ekranında. Çocuk ekranında çubuk yerinde kalır, nedenini `Alert` söyler. |
+| **Hata hâli** | `status="danger"` ile çubuk geldiği yerde durur ve kırmızıya döner, `message` ne yapılacağını söyler. `message` verilmezse geliştirme modunda uyarır: renk tek başına kalmaz. Yalnızca yetişkin ekranında. Çocuk ekranında çubuk yerinde kalır, nedenini `Alert` söyler. |
 
 ## Hareket
 
@@ -179,7 +168,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Değer artınca** | Çubuk sağa kayar. Kabı kıpırdamaz. | `motion.progress` |
 | **Dolunca** | Sayının yanında yeşil işaret oturur. | `motion.check` |
-| **İş durunca** | Çubuk yerinden oynamaz. Rengi değişir, altına cümlesi gelir. | `motion.state` |
+| **İş durunca** | Çubuk yerinden oynamaz. Rengi hemen değişir, altına cümlesi gelir. |  |
 | **Süre bilinmiyorsa** | Parça gidip gelir. Azaltılmış harekette başta durur. | `motion.loading` |
 
 {% tabs %}
@@ -191,16 +180,6 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 /* Dolunca */
 .progress-bar__mark {
   animation: tg-settle var(--tg-motion-check) backwards;
-}
-
-/* İş durunca */
-.progress-bar__fill {
-  opacity: 0;
-  transition: opacity var(--tg-motion-state);
-}
-
-.progress-bar[data-selected] .progress-bar__fill {
-  opacity: 1;
 }
 ```
 {% endcode %}
@@ -217,7 +196,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
   overflow: clip;
   inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
   block-size: 20px; /* token-dışı: örneğin ölçüsü */
-  border-radius: var(--tg-radius-full);
+  border-radius: var(--tg-radius-bar);
   background-color: var(--tg-fill-progress-empty);
 }
 
@@ -240,20 +219,12 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { ProgressBar, animate, settleFrom, transition, useTokens } from '@tofygo/react-native';
+import { ProgressBar, animate, settleFrom, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Dolunca
 <Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
-
-// İş durunca
-<Animated.View
-  style={[
-    { opacity: selected ? 1 : 0 },
-    transition(t.motion.state, 'opacity'),
-  ]}
-/>
 
 // Süre bilinmiyorsa
 <ProgressBar label="Loading" value={null} />
@@ -278,12 +249,12 @@ export default function Bar() {
         accessibilityLabel="Lesson"
         accessibilityValue={{ min: 0, max: 10, now: done }}
         // token-dışı: örneğin ölçüsü
-        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.empty }}
       >
         <Animated.View
           style={[
             // Genişlik değil konum canlanır: ekran yeniden dizilmez.
-            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            { height: '100%', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
             transition(t.motion.progress, 'transform'),
           ]}
         />
@@ -418,16 +389,16 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
-| `progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
-| `progress.height.sm` | 8 px |  |
-| `progress.height.md` | 12 px |  |
-| `progress.height.lg` | 20 px |  |
-| `progress.radius` | 9999 px | `radius.full` |
-| `progress-bar.danger-fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
+| `progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
+| `progress.height.sm` | 8 px | `ref.size.8` |
+| `progress.height.md` | 12 px | `ref.size.12` |
+| `progress.height.lg` | 20 px | `ref.size.20` |
+| `progress.radius` | 9999 px | `radius.bar` |
+| `progress-bar.danger-fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
 | `progress-bar.gap` | 8 px | `space.xs` |
 | `progress-bar.label` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `progress-bar.least` | 64 px |  |
+| `progress-bar.least` | 64 px | `ref.size.64` |
 | `progress-bar.space` | 16 px | `space.sm` |
 | `progress-bar.value` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 | `progress-bar.wait-width` | 0.4 |  |

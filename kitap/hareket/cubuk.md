@@ -11,6 +11,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Çubuğun dolması
 
+[Hareketi Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge#tarif)
+
 <figure><img src="../.gitbook/assets/sema/hareket/cubuk.svg" alt="Çubuk soldan sağa dolar."></figure>
 
 **Yeri:** İlerleme çubuğunda.
@@ -60,7 +62,7 @@ export default function Bar() {
   overflow: clip;
   inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
   block-size: 20px; /* token-dışı: örneğin ölçüsü */
-  border-radius: var(--tg-radius-full);
+  border-radius: var(--tg-radius-bar);
   background-color: var(--tg-fill-progress-empty);
 }
 
@@ -98,12 +100,12 @@ export default function Bar() {
         accessibilityLabel="Lesson"
         accessibilityValue={{ min: 0, max: 10, now: done }}
         // token-dışı: örneğin ölçüsü
-        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.empty }}
       >
         <Animated.View
           style={[
             // Genişlik değil konum canlanır: ekran yeniden dizilmez.
-            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            { height: '100%', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
             transition(t.motion.progress, 'transform'),
           ]}
         />
@@ -124,5 +126,3 @@ export default function Bar() {
 {% hint style="info" %}
 Cihazda hareket azaltma açıksa bu hareket kendiliğinden kısalır. Ayrıca kod yazmanız gerekmez.
 {% endhint %}
-
-[Hareketi Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge)

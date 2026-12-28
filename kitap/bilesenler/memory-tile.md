@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "MemoryTile"
   - "hafıza oyunu eş kart"
+  - "memory game pairs flip concentration"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # MemoryTile
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Oyun](grup-oyun.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Oyun](grup-oyun.md) | React ve React Native | Çocuk | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/memory-tile--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk kelime ile çizimi hafızadan eşleştirecekse.
+- İki aynı kart aranacaksa.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/memory-tile--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk kelime ile çizimi hafızadan eşleştirecekse.
-- İki aynı kart aranacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bütün parçalar baştan görünüyorsa: [MatchPair](match-pair.md)
 - Tek kart dönüp anlamını gösterecekse: [FlashCard](flash-card.md)
 - Kelime yalnızca tanıtılıyorsa: [WordCard](word-card.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -156,7 +145,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Boy | Yükseklik | En geniş | Köşe | İç boşluk | Varsayılan |
 | --- | --- | --- | --- | --- | --- |
-| **md** | 128 px | 160 px | 16 px | 12 px | Çocuk |
+| **md** | 128 px | 200 px | 16 px | 12 px | Çocuk |
 | **lg** | 192 px | 240 px | 24 px | 16 px |  |
 
 ## Davranış
@@ -166,6 +155,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Oyunun kuralı** | Taş kendi başına karar vermez. Hangi taşın açık olduğunu `useMemoryGame` söyler. |
 | **Eşleşmezse** | İki taş kısa süre açık kalır, sonra sessizce kapanır. Ses, kırmızı ve ceza yoktur. |
 | **Üçüncü dokunuş** | İki taş açıkken başka taşa dokununca beklenmez: ikisi kapanır, yenisi açılır. |
+| **Oyunun sonu** | `useMemoryGame` bitişi son taş dönünce haber verir. Sonuç taşın önüne geçmez. |
 | **Dar kap** | Taş sütununu doldurur. `md` 128, `lg` 192 px yüksektir. |
 | **Uzun kelime** | Kelime alt satıra iner. |
 | **Sunucuda çizim** | Karışık sıra veriyle gelir: `dealMemoryCards` sunucuda ya da oyun başlarken bir kez çağrılır. Çizerken karıştırılmaz. |
@@ -360,7 +350,7 @@ export default function Example() {
             key={card.id}
             text={card.pairId}
             word={card.id.endsWith('-a') ? (card.pairId as WordName) : undefined}
-            position={`Card ${index + 1} of ${cards.length}`}
+            position={{ value: index + 1, total: cards.length }}
             status={game.status(card)}
             onPress={() => game.flip(card.id)}
           />
@@ -396,7 +386,7 @@ export default function Example() {
             key={card.id}
             text={card.pairId}
             word={card.id.endsWith('-a') ? (card.pairId as WordName) : undefined}
-            position={`Card ${index + 1} of ${cards.length}`}
+            position={{ value: index + 1, total: cards.length }}
             status={game.status(card)}
             onPress={() => game.flip(card.id)}
           />
@@ -418,12 +408,21 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `text` (zorunlu) | `string` |  | Taşın kelimesi. Kapalıyken söylenmez. |
-| `position` (zorunlu) | `string` |  | Taşın yeri: "Card 3 of 8". |
+| `position` (zorunlu) | `Place \| string` |  | Taşın yeri: `{ value: 3, total: 8 }`. Ekran okuyucu "Card 3 of 8" der. Kendi cümlenizi de verebilirsiniz. |
 | `status` (zorunlu) | `'hidden' \| 'flipped' \| 'matched'` |  | Kapalı, açık ya da eşi bulunmuş. |
-| `onPress` (zorunlu) | `() => void` |  | Basılınca çalışır. |
-| `word` | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Verilirse yüzünde kelime yerine çizim durur. |
+| `onPress` (zorunlu) | `() => void` |  | Kapalı taş çevrilince çalışır. Açık taş yeniden basılmaz. |
+| `word` | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Verilirse yüzünde kelime yerine çizim durur. |
 | `source` | `ImageSource` |  | Yüzünde duran kendi görseliniz. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+### Place
+
+Sıradaki yer: üçüncü soru, toplam on. Cümlesini bileşen ekranın dilinde kurar.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `value` (zorunlu) | `number` |  |  |
+| `total` (zorunlu) | `number` |  |  |
 
 <details>
 
@@ -450,21 +449,21 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `memory-tile.back.emblem` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
-| `memory-tile.back.fill` | açık `#b596e9`, koyu `#4a3175` | `tone.welcome.surface` |
-| `memory-tile.back.pressed` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
-| `memory-tile.height.md` | 128 px |  |
-| `memory-tile.height.lg` | 192 px |  |
-| `memory-tile.max-width.md` | 160 px |  |
-| `memory-tile.max-width.lg` | 240 px |  |
+| `memory-tile.back.emblem` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
+| `memory-tile.back.fill` | açık `#b596e9`, koyu `#4a3175` | `tone.welcome.surface` |
+| `memory-tile.back.pressed` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
+| `memory-tile.height.md` | 128 px | `ref.size.128` |
+| `memory-tile.height.lg` | 192 px | `ref.size.192` |
+| `memory-tile.max-width.md` | 200 px | `ref.size.200` |
+| `memory-tile.max-width.lg` | 240 px | `ref.size.240` |
 | `memory-tile.padding.md` | 12 px | `inner.md` |
 | `memory-tile.padding.lg` | 16 px | `space.sm` |
 | `memory-tile.radius.md` | 16 px | `radius.inner` |
 | `memory-tile.radius.lg` | 24 px | `radius.card` |
-| `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
-| `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
+| `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `word-face.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |
-| `word-face.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `word-face.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 
 </details>
 

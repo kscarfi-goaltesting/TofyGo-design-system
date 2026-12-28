@@ -5,6 +5,7 @@ tone: brand
 keywords:
   - "AnswerGroup"
   - "şıklar çoktan seçmeli soru cevaplar"
+  - "multiple choice quiz question answers options"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # AnswerGroup
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/answer-group--belge) |
+
+## Ne zaman kullanılır
+
+- Doğru cevabı olan bir soru sorulacaksa.
+- Yanlış cevaptan sonra çocuk yeniden deneyecekse.
+- Şıklar çizimliyse iki sütunlu ızgara için.
 
 ## Canlı örnek
 
@@ -34,32 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/answer-group--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Doğru cevabı olan bir soru sorulacaksa.
-- Yanlış cevaptan sonra çocuk yeniden deneyecekse.
-- Şıklar çizimliyse iki sütunlu ızgara için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Doğru cevabı yoksa: [RadioGroup](radio-group.md)
 - Harf harf yazılacaksa: [SpellRow](spell-row.md)
 - İki sütun eşlenecekse: [MatchPair](match-pair.md)
 - Kareler sıraya dizilecekse: [ProcessFrames](process-frames.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -164,14 +153,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Sıra** | Birinci yanlışta "yeniden dinle", ikincide ipucu, üçüncüde cevap sakince gösterilir. Sınırlar `hintAfter` ve `revealAfter` ile değişir. |
-| **Çizimli şıklar** | `layout="grid"` ile yan yana durur, dar kapta ikişer iner. Yazı büyütülünce tek sütuna iner, kelime bölünmez. |
+| **Çizimli şıklar** | `layout="grid"` ile yan yana durur. Dört kart 840 px’ten dar kapta ikişer iner, daha genişinde tek sıra olur. Kart genişledikçe çizim de büyür. Yazı büyütülünce tek sütuna iner, kelime bölünmez. |
 | **Dil** | `lang` sorunun ve şıkların dilidir, varsayılanı `en`. Klavye ipucu arayüzün dilinde kalır. |
 | **Sonuç sunucudaysa** | `answer` verilmez. Şık "Checking…" der, sonuç gelince `flow.resolve` çağrılır. |
 | **Birlikte çalışma** | `useAnswerFlow` sonucunu hem buna hem FeedbackBar’a ver. İkisi aynı anda, doğru sırayla oynar. |
 | **İpucu** | Sırası gelince `flow.isHintReady` olur, ekran HintButton’ı şıkların altına koyar. |
 | **Acele yok** | Süre, can ve sayaç yoktur. Çocuk istediği kadar bekler. |
 | **Dar kap** | Şıklar alt alta durur ve kabı doldurur. Çizimli şıklar ikişer iner. |
-| **Uzun metin** | Uzun şık kendi kutusunu uzatır, öbürleri yerinde kalır. |
+| **Uzun metin** | Uzun şık kendi kutusunu uzatır, öbürleri yerinde kalır. Aynı sıradaki çizimler hizalı kalır. |
 | **Boş hâl** | Yoktur: en az iki şık verilir. Soru gelene kadar ekranda `Skeleton` durur. |
 | **Hata hâli** | Yanlış şık “Not yet” der, sonra kapanır. Öbürleri açık kalır, puan ve can eksilmez. |
 
@@ -179,6 +168,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
+| **Soru gelince** | Şıklar birlikte belirir, teker teker gelmez. | `motion.fade` |
 | **Cevaptan sonra** | Şıklar yerinde kalır. Önce renk, sonra işaret, sonra alttaki çubuk gelir. | `delay.answer` `motion.check` |
 
 {% tabs %}
@@ -187,6 +177,11 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% code title="answer-group.css" %}
 ```css
+/* Soru gelince */
+.answer-group {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
 /* Cevaptan sonra */
 .answer-group__mark {
   animation: tg-settle var(--tg-motion-check) backwards;
@@ -202,9 +197,12 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, settleFrom, useTokens } from '@tofygo/react-native';
+import { animate, fade, settleFrom, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
+
+// Soru gelince
+<Animated.View style={animate([fade, t.motion.fade])} />
 
 // Cevaptan sonra
 <Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check, { delay: t.delay.answer }])} />
@@ -368,11 +366,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>AnswerGroup okur: 1 bileşen token'ı</summary>
+<summary>AnswerGroup okur: 2 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `answer-option.tile-min` | 128 px |  |
+| `answer-option.row` | 840 px | `breakpoint.lg` |
+| `answer-option.tile-min` | 128 px | `ref.size.128` |
 
 </details>
 

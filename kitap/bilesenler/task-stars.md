@@ -5,6 +5,7 @@ tone: finale
 keywords:
   - "TaskStars"
   - "yıldız görev sonucu"
+  - "stars rating score result"
   - "Yolculuk"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # TaskStars
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/task-stars--belge) |
+
+## Ne zaman kullanılır
+
+- Görev bitince sonuç ekranında.
+- Görev listesinde ya da raporda biten görevin yanında.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/task-stars--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Görev bitince sonuç ekranında.
-- Görev listesinde ya da raporda biten görevin yanında.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Şehrin becerileri gösterilecekse: [SkillProgress](skill-progress.md)
 - Toplanan bir sayı gösterilecekse: [InkCounter](ink-counter.md)
 - Dersin neresinde olunduğu gösterilecekse: [LessonProgress](lesson-progress.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -354,17 +343,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `task-stars.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.star.empty` |
-| `task-stars.full` | açık `#3a2462`, koyu `#ffd966` | `fill.star.full` |
+| `task-stars.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.star.empty` |
+| `task-stars.full` | açık `#3a2462`, koyu `#ffd966` | `fill.star.full` |
 | `task-stars.gap.sm` | 4 px | `inner.xs` |
 | `task-stars.gap.md` | 4 px | `inner.xs` |
 | `task-stars.gap.lg` | 8 px | `inner.sm` |
-| `task-stars.rise.sm` | 0 px |  |
-| `task-stars.rise.md` | 0 px |  |
-| `task-stars.rise.lg` | 16 px |  |
+| `task-stars.rise.sm` | 0 px | `space.none` |
+| `task-stars.rise.md` | 0 px | `space.none` |
+| `task-stars.rise.lg` | 16 px | `ref.size.16` |
 | `task-stars.size.sm` | 24 px | `size.icon.sm` |
 | `task-stars.size.md` | 32 px | `size.icon.md` |
-| `task-stars.size.lg` | 56 px |  |
+| `task-stars.size.lg` | 56 px | `ref.size.56` |
 
 </details>
 

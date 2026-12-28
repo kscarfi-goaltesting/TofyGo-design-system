@@ -10,6 +10,8 @@ keywords:
 
 # Renk
 
+Storybook'ta [renk rampalarını](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-renk--belge#aile) açın, [kontrastı canlı deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-renk--belge#denetim).
+
 ## Marka renkleri
 
 Sekiz aile var. Bileşen bu değerleri doğrudan okumaz; rolünü okur.
@@ -145,7 +147,7 @@ Aynı üç şık, üç farklı gözle. Biçim, ikon ve kelime ne olduğunu renk 
 ## Hiç yapmadıklarımız
 
 - Gradyan, gölge, parlama ve cam efekti yok. Yükseklik yalnızca zemin rengiyle anlatılır.
-- Kırmızı yok. Yanlış cevap `not-yet`, silme `danger` rolüdür.
+- Çocuk ekranında kırmızı yok. Kırmızı yalnızca yetişkinindir: silme ve hata, `danger` rolüyle. Çocuğun yanlışı sarı `not-yet` rolüdür.
 - Beyaz yazı yalnızca Passport ve Night Train üstünde durur.
 - Tofy’nin kahverengisi arayüzde kullanılmaz.
 - Kodda renk değeri yazılmaz. Token yoksa önce token açılır.

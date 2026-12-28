@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "WordCard"
   - "kelime kartı"
+  - "vocabulary word picture card"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # WordCard
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Oyun](grup-oyun.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Oyun](grup-oyun.md) | React ve React Native | Çocuk | [Storybook'ta 12 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/word-card--belge) |
+
+## Ne zaman kullanılır
+
+- Yeni bir kelime tanıtılırken.
+- Çocuk çizimler arasından bir kelime seçecekse.
+- Ders sonunda öğrenilen kelimeler gösterilirken.
 
 ## Canlı örnek
 
@@ -34,31 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 12 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/word-card--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Yeni bir kelime tanıtılırken.
-- Çocuk çizimler arasından bir kelime seçecekse.
-- Ders sonunda öğrenilen kelimeler gösterilirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Kart dönüp arkasında anlamını gösterecekse: [FlashCard](flash-card.md)
 - Bir sorunun şıklarıysa: [AnswerGroup](answer-group.md)
 - Oyunda kapalı duracaksa: [MemoryTile](memory-tile.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -165,7 +154,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | Kart kabını doldurur, çizim onunla küçülür. Geniş kapta `md` 240, `lg` 400 px’te durur. |
-| **Uzun kelime** | Kelime alt satıra iner, kesilmez. |
+| **Uzun kelime** | Kelime alt satıra iner, kesilmez. Aynı sıradaki kartların çizimleri hizalı kalır. |
 | **Boş hâl** | Çizim yoksa kelime kartın ortasında durur. |
 | **Sonuç** | Seçili, doğru ve "henüz değil" işareti sağ üst köşeye basılır. Kartın boyu değişmez. Kart darsa ya da yazı büyükse yalnızca ikonu kalır. |
 | **Hata hâli** | Ses gelmezse butonun altında “No sound right now. Try again.” yazar. Çocuk yeniden dokunur. |
@@ -337,7 +326,7 @@ export default function Example() {
   return (
     <Stack gap="md">
       <Heading level={2}>Pack for the trip</Heading>
-      <Grid itemWidth="xs" maxColumns={2} gap="sm">
+      <Grid itemWidth="xs" maxColumns={4} gap="sm">
         {words.map((word) => (
           <WordCard key={word} text={word} word={word} status={picked === word ? 'selected' : 'idle'} onPress={() => setPicked(word)} />
         ))}
@@ -366,7 +355,7 @@ export default function Example() {
   return (
     <Stack gap="md">
       <Heading level={2}>Pack for the trip</Heading>
-      <Grid itemWidth="xs" maxColumns={2} gap="sm">
+      <Grid itemWidth="xs" maxColumns={4} gap="sm">
         {words.map((word) => (
           <WordCard key={word} text={word} word={word} status={picked === word ? 'selected' : 'idle'} onPress={() => setPicked(word)} />
         ))}
@@ -387,7 +376,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `text` (zorunlu) | `string` |  | İngilizce kelime. |
-| `word` | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
+| `word` | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
 | `source` | `ImageSource` |  | Uygulamanın görseli. |
 | `onPress` | `() => void` |  | Verilirse kartın tamamı dokunulur. |
 | `status` | `'idle' \| 'selected' \| 'correct' \| 'not-yet'` | `'idle'` | Kartın durumu: seçili, doğru ya da henüz değil. |
@@ -420,20 +409,20 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `word-card.gap` | 16 px | `space.sm` |
-| `word-card.max-width.md` | 240 px |  |
-| `word-card.max-width.lg` | 400 px |  |
+| `word-card.max-width.md` | 240 px | `ref.size.240` |
+| `word-card.max-width.lg` | 400 px | `ref.size.400` |
 | `word-card.padding.md` | 20 px | `inner.xl` |
 | `word-card.padding.lg` | 32 px | `space.lg` |
 | `word-card.radius` | 24 px | `radius.card` |
-| `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
-| `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `word-face.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
-| `word-face.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
+| `word-face.border.default` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `word-face.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
+| `word-face.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `word-face.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |
-| `word-face.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `word-face.fill.default` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `word-face.fill.not-yet` | `#ffecb3` | `fill.not-yet.subtle` |
-| `word-face.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `word-face.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `word-face.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `word-face.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 
 </details>
 

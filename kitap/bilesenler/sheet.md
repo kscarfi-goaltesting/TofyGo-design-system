@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "Sheet"
   - "alttan panel alt panel çekmece"
+  - "bottom sheet drawer modal"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Sheet
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/sheet--belge) |
+
+## Ne zaman kullanılır
+
+- Bulunulan ekrana bağlı bir liste ya da seçim gösterilecekse.
+- Telefonda başparmağın yetişeceği yerde birkaç seçenek sunulacaksa.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/sheet--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bulunulan ekrana bağlı bir liste ya da seçim gösterilecekse.
-- Telefonda başparmağın yetişeceği yerde birkaç seçenek sunulacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bir karar isteniyorsa: [Dialog](dialog.md)
 - Bir butona bağlı kısa bir açıklamaysa: [Popover](popover.md)
 - İçerik başlı başına bir sayfaysa yeni ekran aç: [ScreenTransition](screen-transition.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -160,6 +149,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Boy** | `md` ekranın yarısını, `lg` onda dokuzunu, `full` tamamını geçmez. Kısa içerikte panel kısalır. |
 | **Çekme** | Üçte biri indiyse ya da hızla atıldıysa kapanır, yoksa yerine döner. Uygulama kapatmazsa panel yine yerine çıkar. |
+| **Kapanırken** | Son göründüğü hâliyle iner. Seçim aynı anda temizlense de içerik gözün önünde değişmez. |
 | **Geniş pencere** | En çok 680 px genişler ve altta ortalı durur. |
 | **Ekran klavyesi** | Panel klavyenin üstüne çıkar. |
 | **Dar kap** | Panel ekranın genişliğini doldurur. Kenar boşluğu 24 pikselde kalır. |
@@ -173,7 +163,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Açılınca** | Alttan kayarak gelir, perde koyulaşır. | `motion.sheet` `motion.fade` |
 | **Çekilirken** | Parmağı izler. Bırakılınca kapanır ya da yerine döner. | `motion.open` |
-| **Kapanınca** | Aşağı iner ve silinir. | `motion.close` `motion.fade` |
+| **Kapanınca** | Aşağı iner ve silinir. Açılırken kapatılırsa bulunduğu yerden döner. | `motion.close` `motion.fade` |
 
 {% tabs %}
 

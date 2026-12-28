@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "Tooltip"
   - "bilgi balonu açıklama balonu"
+  - "hint hover help"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Tooltip
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tooltip--belge) |
+
+## Ne zaman kullanılır
+
+- Yazısız bir ikon butonunun işi daha açık anlatılacaksa.
+- Bir terim ya da sayı için kısa bir not gerekiyorsa.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/tooltip--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Yazısız bir ikon butonunun işi daha açık anlatılacaksa.
-- Bir terim ya da sayı için kısa bir not gerekiyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bilgi olmadan iş yapılamıyorsa, onu ekrana yaz: [Text](text.md)
 - İçinde buton, bağlantı ya da resim olacaksa: [Popover](popover.md)
 - Bir alanın nasıl doldurulacağı anlatılacaksa, alanın açıklamasını kullan: [TextField](text-field.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -169,7 +158,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Açılınca ve kapanınca** | Yerinde belirir ve silinir. Yol almaz. | `motion.fade` |
+| **Açılınca ve kapanınca** | Butonuna bakan kenarından büyür ve belirir. Kapanınca oraya doğru küçülür. | `motion.close` `motion.fade` |
 
 {% tabs %}
 
@@ -178,12 +167,12 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="tooltip.css" %}
 ```css
 /* Açılınca ve kapanınca */
-.tooltip {
-  animation: tg-fade var(--tg-motion-fade) backwards;
-}
-
 .tooltip[data-closing] {
-  animation: tg-fade-out var(--tg-motion-fade) forwards;
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
 }
 ```
 {% endcode %}
@@ -195,14 +184,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, fadeOut, useTokens } from '@tofygo/react-native';
+import { transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Açılınca ve kapanınca
-<Animated.View style={animate([fade, t.motion.fade])} />
-
-<Animated.View style={animate([fadeOut, t.motion.fade])} />
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
 ```
 {% endcode %}
 
@@ -322,23 +314,24 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Tooltip okur: 9 bileşen token'ı</summary>
+<summary>Tooltip okur: 10 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `overlay.edge` | 12 px | `inner.md` |
-| `tooltip.fill` | açık `#3a2462`, koyu `#f7f5ff` | `surface.inverse` |
+| `overlay.scale` | 0.96 | `scale.layer` |
+| `tooltip.fill` | açık `#3a2462`, koyu `#f7f5ff` | `surface.inverse` |
 | `tooltip.gap` | 8 px | `space.xs` |
 | `tooltip.padding` | 12 px | `inner.md` |
 | `tooltip.padding-block` | 8 px | `inner.sm` |
 | `tooltip.radius` | 12 px | `radius.control.xs` |
-| `tooltip.text` | açık `#ffffff`, koyu `#3a2462` | `text.inverse` |
+| `tooltip.text` | açık `#ffffff`, koyu `#3a2462` | `text.inverse` |
 | `tooltip.type` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
-| `tooltip.width` | 280 px |  |
+| `tooltip.width` | 280 px | `ref.size.280` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.close` `motion.fade`
 
 ## Yakın bileşenler
 

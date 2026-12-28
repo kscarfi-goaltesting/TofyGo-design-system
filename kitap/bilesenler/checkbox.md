@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "Checkbox"
   - "onay kutusu işaret kutusu"
+  - "check tick agree consent"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Checkbox
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 10 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/checkbox--belge) |
+
+## Ne zaman kullanılır
+
+- Kaydedince ya da gönderince uygulanan tek bir seçim için.
+- Bir koşulu ya da izni kişinin kendi dokunuşuyla almak için.
+- Bir listenin tamamını tek dokunuşla seçtirmek için.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/checkbox--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Kaydedince ya da gönderince uygulanan tek bir seçim için.
-- Bir koşulu ya da izni kişinin kendi dokunuşuyla almak için.
-- Bir listenin tamamını tek dokunuşla seçtirmek için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Dokunduğu anda uygulanıyorsa: [Switch](switch.md)
 - Birkaç kutu aynı soruya birlikte cevap veriyorsa: [CheckboxGroup](checkbox-group.md)
 - Seçeneklerden yalnızca biri seçilebiliyorsa: [RadioGroup](radio-group.md)
 - Bir sorunun şıkkıysa: [AnswerGroup](answer-group.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -208,6 +197,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Basınca** | Satır 2 px iner, arkasına yumuşak bir ton gelir. | `motion.press-in` `offset.press` |
 | **İşaretlenince** | Kutu dolar. Onay damga gibi eğik gelir, düz oturur. Yetişkin ekranında eğim yoktur. | `motion.state` `motion.check` `tilt.mark` |
 | **İşaret kalkınca** | Onay ve dolgu birlikte solar. | `motion.fade` `motion.state` |
+| **Sonuç gelince** | Cümle adın altından iner ve belirir. Düzelince geldiği yere döner. | `motion.place` `motion.fade` |
 | **Bırakınca** | Satır yerine döner. Ton biraz geç silinir, iz bırakır. | `motion.press-out` `motion.trace` |
 
 {% tabs %}
@@ -259,6 +249,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
   animation: tg-fade-out var(--tg-motion-fade) forwards;
 }
 
+/* Sonuç gelince */
+.checkbox__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
 /* Bırakınca */
 .checkbox {
   transition: transform var(--tg-motion-press-out);
@@ -278,7 +275,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, fadeOut, transition, useTokens, type Keyframes } from '@tofygo/react-native';
+import { animate, fade, fadeOut, settleFrom, transition, useTokens, type Keyframes } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -322,6 +319,9 @@ const press: Keyframes = {
 />
 
 <Animated.View style={animate([fadeOut, t.motion.fade])} />
+
+// Sonuç gelince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
 
 // Bırakınca
 <Animated.View
@@ -452,6 +452,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `label` (zorunlu) | `string` |  | İşaretlenince ne olacağı. Olumsuz cümle kurulmaz. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi ekranda gizler, ekran okuyucu yine okur. Yalnızca ne seçildiği yanındaki satırdan belliyse. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. |
 | `checked` | `boolean` |  | İşaretli mi? Verilirse siz yönetirsiniz. |
@@ -465,7 +466,7 @@ export default function Example() {
 | `value` | `string` |  | Form gönderilince giden değer. Verilmezse tarayıcı "on" gönderir. Yalnızca React. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
-| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+| `required` | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. Yalnızca React. |
 
 <details>
 
@@ -488,18 +489,20 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Checkbox okur: 4 bileşen token'ı</summary>
+<summary>Checkbox okur: 6 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `choice.box.sm` | 24 px |  |
-| `choice.box.md` | 28 px |  |
-| `choice.box.lg` | 32 px |  |
+| `choice.bleed` | 8 px | `space.xs` |
+| `choice.box.sm` | 24 px | `ref.size.24` |
+| `choice.box.md` | 28 px | `ref.size.28` |
+| `choice.box.lg` | 32 px | `ref.size.32` |
 | `choice.gap` | 12 px | `inner.md` |
+| `choice.radius` | 16 px | `radius.inner` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `measure` `text.danger` `text.default` `type.helper`
+Doğrudan okuduğu anlamsal değerler: `border.focus` `line-width.focus` `measure` `offset.focus` `type.helper`
 
 ## Yakın bileşenler
 

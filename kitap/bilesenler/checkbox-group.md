@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "CheckboxGroup"
   - "onay kutuları çoklu seçim"
+  - "multiple choice multi select options"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # CheckboxGroup
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/checkbox-group--belge) |
+
+## Ne zaman kullanılır
+
+- Bir soruya hiç, bir ya da birkaç cevap verilebiliyorsa.
+- Seçenek sayısı iki ile yedi arasındaysa ve hepsi birden görünsün isteniyorsa.
 
 ## Canlı örnek
 
@@ -35,31 +41,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/checkbox-group--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir soruya hiç, bir ya da birkaç cevap verilebiliyorsa.
-- Seçenek sayısı iki ile yedi arasındaysa ve hepsi birden görünsün isteniyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yalnızca biri seçilebiliyorsa: [RadioGroup](radio-group.md)
 - Tek bir evet ya da hayır soruluyorsa: [Checkbox](checkbox.md)
 - Seçenekler dokunulunca listeyi süzüyorsa: [Chip](chip.md)
+- Yediden çok seçenek varsa: [MultiSelect](multi-select.md)
 - Bir sorunun şıklarıysa: [AnswerGroup](answer-group.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -178,6 +168,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Kutu işaretlenince** | Checkbox ile aynı: onay damga gibi oturur. | `motion.state` `motion.check` |
+| **Sonuç gelince** | Cümle kutuların altından iner ve belirir. Düzelince geldiği yere döner. | `motion.place` `motion.fade` |
 
 {% tabs %}
 
@@ -198,6 +189,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 .checkbox-group__mark {
   animation: tg-settle var(--tg-motion-check) backwards;
 }
+
+/* Sonuç gelince */
+.checkbox-group__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
 ```
 {% endcode %}
 
@@ -208,7 +206,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, settleFrom, transition, useTokens } from '@tofygo/react-native';
+import { animate, fade, settleFrom, transition, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -221,6 +219,9 @@ const t = useTokens(); // bileşenin içinde
 />
 
 <Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
+
+// Sonuç gelince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
 ```
 {% endcode %}
 
@@ -344,6 +345,7 @@ export default function Example({ onSave }: { onSave?: (days: string[]) => void 
 | `onChange` | `(value: string[]) => void` |  | Seçilenler, listedeki sırayla. Listede olmayan seçim silinmez, başta gelir. |
 | `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Yatay dizi dar kapta alt alta iner. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |

@@ -5,6 +5,7 @@ tone: finale
 keywords:
   - "VisitedDays"
   - "gelinen günler haftanın günleri"
+  - "days week activity calendar streak"
   - "Yolculuk"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # VisitedDays
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/visited-days--belge) |
+
+## Ne zaman kullanılır
+
+- Pasaportun ya da ana ekranın üstünde.
+- Gün bitince o günün izi gösterilirken.
+- Ebeveyn haftanın kaç gününde ders yapıldığını görecekse.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/visited-days--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Pasaportun ya da ana ekranın üstünde.
-- Gün bitince o günün izi gösterilirken.
-- Ebeveyn haftanın kaç gününde ders yapıldığını görecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tarih seçtirilecekse: [Calendar](calendar.md)
 - Şehrin ilerlemesi gösterilecekse: [SkillProgress](skill-progress.md)
 - Toplanan ödül gösterilecekse: [InkCounter](ink-counter.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -166,7 +155,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Hafta** | Pazartesiden pazara yedi gün. Yeni haftada izler baştan başlar, toplam kalır. |
 | **Toplam verilmezse** | `days` içindeki farklı günler sayılır. |
-| **Dar kap** | Yedi yer birlikte daralır, alt satıra inmez. |
+| **Dar kap** | Yedi yer birlikte daralır, adlar birbirine değmez. Çok büyük yazıda hafta iki satıra iner: dört gün, üç gün. |
 | **Boş hâl** | Hiç gün yokken “Ready for day one.” yazar. |
 | **Uzun metin** | Toplam cümlesi alt satıra iner. Gün adları birkaç harftir, bölünmez. |
 | **Hata hâli** | Yoktur: gelinmeyen gün boş kalır, eksik diye işaretlenmez. Seri ve ceza yoktur. |
@@ -300,7 +289,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `days` (zorunlu) | `readonly DayString[]` |  | Gelinen günler, `2026-12-23` biçiminde. |
-| `today` (zorunlu) | `DayString` |  | Bugün. |
+| `today` (zorunlu) | `DayString` |  | Hangi haftanın çizileceğini belirler, o gün işaretli durur: `2026-12-23`. |
 | `total` | `number` |  | Bugüne kadarki toplam gün. Verilmezse `days` sayılır. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -325,22 +314,21 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>VisitedDays okur: 12 bileşen token'ı</summary>
+<summary>VisitedDays okur: 11 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `visited-days.emblem.md` | 28 px |  |
-| `visited-days.emblem.lg` | 40 px |  |
-| `visited-days.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
-| `visited-days.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
+| `visited-days.emblem.md` | 28 px | `ref.size.28` |
+| `visited-days.emblem.lg` | 40 px | `ref.size.40` |
+| `visited-days.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `visited-days.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `visited-days.gap` | 4 px | `inner.xs` |
-| `visited-days.least` | 28 px |  |
-| `visited-days.spot.md` | 40 px |  |
-| `visited-days.spot.lg` | 56 px |  |
-| `visited-days.sway.md` | 4 px |  |
-| `visited-days.sway.lg` | 8 px |  |
+| `visited-days.spot.md` | 40 px | `ref.size.40` |
+| `visited-days.spot.lg` | 56 px | `ref.size.56` |
+| `visited-days.sway.md` | 4 px | `ref.size.4` |
+| `visited-days.sway.lg` | 8 px | `ref.size.8` |
 | `visited-days.text-gap` | 8 px | `space.xs` |
-| `visited-days.today` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
+| `visited-days.today` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 
 </details>
 

@@ -5,6 +5,7 @@ tone: brand
 keywords:
   - "LearningImage"
   - "soru görseli soru resmi"
+  - "picture question illustration caption"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # LearningImage
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/learning-image--belge) |
+
+## Ne zaman kullanılır
+
+- Soru bir görsele bakılarak cevaplanacaksa.
+- Okunan metindeki bir şeyi göstermek kolaylaştırıyorsa.
 
 ## Canlı örnek
 
@@ -34,31 +40,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/learning-image--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Soru bir görsele bakılarak cevaplanacaksa.
-- Okunan metindeki bir şeyi göstermek kolaylaştırıyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bir iş adım adım anlatılacaksa: [ProcessFrames](process-frames.md)
 - Tek kelime öğretiliyorsa: [WordCard](word-card.md)
 - Görselde bir şey aranacaksa: [HiddenObject](hidden-object.md)
 - Sayfanın süsü ise: [Image](image.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -298,8 +287,8 @@ export default function Example({ onChoose }: { onChoose?: (value: string) => vo
 | --- | --- | --- | --- |
 | `alt` (zorunlu) | `string` |  | Görselde ne olduğu. Cevabı söylemez. |
 | `source` | `ImageSource` |  | Uygulamanın görseli. |
-| `word` | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
-| `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | Markanın sahne çizimi. |
+| `word` | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
+| `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | Hazır şehir ya da yolculuk çizimi: `istanbul`, `night-train`. 16:9 yer ayrılır. |
 | `caption` | `string` |  | Görselin altındaki cümle. |
 | `ratio` | `'1:1' \| '4:3' \| '3:2' \| '16:9'` | `scene ? '16:9' : '4:3'` | Görselin oranı. Yeri baştan ayrılır. |
 | `size` | `'md' \| 'lg'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
@@ -331,8 +320,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `learning-image.caption` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `learning-image.gap` | 16 px | `space.sm` |
-| `learning-image.width.md` | 280 px |  |
-| `learning-image.width.lg` | 560 px |  |
+| `learning-image.width.md` | 280 px | `ref.size.280` |
+| `learning-image.width.lg` | 560 px | `ref.size.560` |
 
 </details>
 

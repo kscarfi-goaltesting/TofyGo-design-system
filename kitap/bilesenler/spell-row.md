@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "SpellRow"
   - "heceleme kelimeyi harf harf yazma"
+  - "spelling letters anagram write word"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SpellRow
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Oyun](grup-oyun.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Oyun](grup-oyun.md) | React ve React Native | Çocuk | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/spell-row--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk bildiği bir kelimenin yazılışını çalışırken.
+- Dinlenen kelime yazıya dökülecekse.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/spell-row--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk bildiği bir kelimenin yazılışını çalışırken.
-- Dinlenen kelime yazıya dökülecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Kelime çizimiyle eşleştirilecekse: [MatchPair](match-pair.md)
 - Bütün bir cümle yazılacaksa: [Textarea](textarea.md)
 - Yalnızca kelimenin anlamı sorulacaksa: [AnswerGroup](answer-group.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -476,7 +465,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `spell-row.line-gap` | 16 px | `space.sm` |
 | `spell-row.max-width` | 480 px | `size.content.narrow` |
 | `spell-row.message` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
-| `spell-row.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `spell-row.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `spell-row.time` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 | `spell-row.time-gap` | 4 px | `inner.xs` |
 | `spell-row.word-gap` | 24 px | `space.md` |

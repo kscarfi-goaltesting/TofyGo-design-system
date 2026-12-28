@@ -13,20 +13,23 @@ keywords:
   - "useCelebration"
   - "useDayDone"
   - "useDisclosure"
-  - "useEffects"
   - "useFileUpload"
+  - "useForm"
+  - "useFormError"
   - "useHiddenObjects"
   - "useJourney"
   - "useLoadingDelay"
   - "useMatchPairs"
   - "useMemoryGame"
   - "useMessages"
+  - "useMoment"
   - "usePagination"
   - "useSkillProgress"
   - "useReducedMotion"
   - "useReorder"
   - "useScope"
   - "useSelection"
+  - "useSoundSettings"
   - "useSpeaking"
   - "useSpeech"
   - "useSpell"
@@ -120,6 +123,21 @@ const { close } = useMessages(commonTexts);
 
 Sözlerin tamamı [Hazır metinler](../metin/hazir-metinler.md) sayfasında.
 
+## useMoment
+
+Kendi parçanız da bir an ister. Anın sesini ve titreşimini marka verir, oynatıcı ikisini aynı anda başlatır.
+
+```tsx
+const moment = useMoment();
+
+const find = () => {
+  setFound(true);
+  moment('object-found');
+};
+```
+
+Hazır bileşenler anını kendisi ister, siz eklemezsiniz. Kelime çalarken ve çocuk konuşurken an sessiz geçer. Anların listesi [Ses](../temeller/ses.md) sayfasında.
+
 ## Öteki kancalar
 
 | Kanca | Ne yapar | Nerede |
@@ -127,7 +145,9 @@ Sözlerin tamamı [Hazır metinler](../metin/hazir-metinler.md) sayfasında.
 | `useSpeech` | Konuşmayı yürütür. Dinlerken çalan kelime durur | [SpeakButton](../bilesenler/speak-button.md) |
 | `useAudioPlayer` | Sesi yeri ve hızıyla yürütür | [AudioPlayer](../bilesenler/audio-player.md) |
 | `useSpeaking` | Şu an kelime çalıyor mu, söyler | Kendi ses efektiniz |
-| `useEffects` | Ses ve titreşim ister. Kelime çalarken susar | Kendi parçanız |
+| `useSoundSettings` | Efekt, müzik ve titreşim açık mı, söyler | [SoundSettings](../bilesenler/sound-settings.md) |
+| `useForm` | Kendi formunuzun denetimini ve kaydını yürütür | [Form](../bilesenler/form.md) |
+| `useFormError` | Kendi alanınızı forma adıyla bağlar | [Form](../bilesenler/form.md) |
 | `useMemoryGame` | Hafıza oyununu yürütür | [MemoryTile](../bilesenler/memory-tile.md) |
 | `useMatchPairs` | Eşleme oyununu yürütür | [MatchPair](../bilesenler/match-pair.md) |
 | `useSpell` | Harf dizme oyununu yürütür | [SpellRow](../bilesenler/spell-row.md) |

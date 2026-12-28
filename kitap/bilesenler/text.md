@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Text"
   - "yazı metin paragraf gövde"
+  - "paragraph body copy label caption typography"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Text
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/text--belge) |
+
+## Ne zaman kullanılır
+
+- Okunacak her cümle için.
+- Öğretilen kelimeyi büyük ve kalın göstermek için: `word`.
+- Bir alanın altına kısa bilgi yazmak için: `helper`.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/text--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Okunacak her cümle için.
-- Öğretilen kelimeyi büyük ve kalın göstermek için: `word`.
-- Bir alanın altına kısa bilgi yazmak için: `helper`.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Ekranın ya da kartın adıysa: [Heading](heading.md)
 - Dokununca bir yere götürüyorsa: [Link](link.md)
 - Ad ve değer eşleşecekse: [DescriptionList](description-list.md)
 - Tofy söylüyorsa: [SpeechBubble](speech-bubble.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -169,6 +158,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Yazı kabına sarılır, harfler küçülmez. Çok uzun kelime gerekirse bölünür. Öğretilen kelime (`word`) bölünmez, küçülür. |
 | **Geniş kap** | Satır okunur uzunlukta kalır, ekranın sonuna kadar gitmez. |
 | **Büyük yazı ayarı** | Telefonun ya da tarayıcının yazı boyu büyüyünce yazı da büyür, içinde durduğu kutu uzar. |
+| **Cümlenin içi** | Vurgulanan parça da `Text`tir ve boyunu cümleden alır. Web’de `as="span"` ister. |
 | **Kesilen metin** | `maxLines` fazlasını üç noktayla keser. Tamamı başka bir yerde okunabilmelidir. |
 | **Uzun metin** | Alt satıra iner ve kutusu uzar. Yalnızca `maxLines` verilirse kesilir. |
 | **Boş hâl** | Yoktur: yazı yoksa bileşen de konmaz. |
@@ -262,14 +252,14 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `children` (zorunlu) | `ReactNode` |  | Yazı. |
-| `size` | `'word' \| 'question' \| 'body' \| 'label' \| 'helper'` | `'body'` | `word` öğretilen kelime, `question` soru cümlesi, `body` metin, `label` alan adı, `helper` yardımcı metin. |
+| `children` (zorunlu) | `ReactNode` |  | Metnin kendisi. Başlık için Heading, form alanının adı için alanın `label` değeri kullanılır. |
+| `size` | `'word' \| 'question' \| 'body' \| 'label' \| 'helper'` | `'body'` | `word` öğretilen kelime, `question` soru cümlesi, `body` metin, `label` alan adı, `helper` yardımcı metin. Cümlenin içinde verilmezse cümlenin boyunu alır. |
 | `strong` | `boolean` |  | Kalın yazar. `word`, `question` ve `label` zaten kalındır. |
 | `tone` | `'default' \| 'soft'` | `'default'` | `soft` yardımcı bilgidir. Önemli bilgi `soft` yazılmaz. |
-| `align` | `'start' \| 'center' \| 'end'` | `'start'` | Yazının hizası. |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` | `start` okunan metin, `center` tek başına duran kısa söz, `end` alt alta duran sayılar içindir. |
 | `lang` | `'en' \| 'tr'` |  | Yazının dili sayfanın dilinden farklıysa verilir. Türkçe ekrandaki İngilizce kelimede her zaman verilir. |
 | `maxLines` | `number` |  | Bu kadar satırdan sonrası kesilir. Kesilen yazının tamamı başka bir yerde okunabilmelidir. |
-| `as` | `'p' \| 'span' \| 'div' \| 'strong' \| 'em'` |  | HTML öğesi. Cümlenin içindeki parça için `span`, form etiketi için `label`. Yalnızca React. |
+| `as` | `'p' \| 'span' \| 'div' \| 'strong' \| 'em'` |  | HTML öğesi. Cümlenin içindeki parça için `span`: boyunu cümleden alır. Yalnızca React. |
 
 <details>
 

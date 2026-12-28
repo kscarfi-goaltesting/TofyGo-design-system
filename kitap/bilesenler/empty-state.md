@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "EmptyState"
   - "boş durum sonuç yok veri yok"
+  - "empty blank no results zero"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # EmptyState
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/empty-state--belge) |
+
+## Ne zaman kullanılır
+
+- Pasaportta ilk damga, listede ilk kayıt beklenirken.
+- Arama ya da süzgeç hiçbir şey bulmadığında.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/empty-state--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Pasaportta ilk damga, listede ilk kayıt beklenirken.
-- Arama ya da süzgeç hiçbir şey bulmadığında.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - İçerik yoldaysa: [Skeleton](skeleton.md)
 - Bağlantı yoksa: [OfflineState](offline-state.md)
 - Günün işi bittiyse: [DayDone](day-done.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -167,15 +156,16 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Çizim** | İkon verilmezse pati izi durur. `character` verilirse çocuk ekranında ikonun yerine Tofy gelir: bir hareket ya da bir poz. |
 | **Butonsuz** | İçerik kendiliğinden gelecekse buton konmaz, ne zaman geleceği yazılır. |
 | **Dar kap** | Ortalı durur, yazı kalan yere sarılır. Buton yazısı uzunsa iki satıra iner. |
-| **Uzun metin** | Başlık ve açıklama alt satıra iner, kesilmez. Açıklama iki cümleyi geçmez. |
+| **Uzun metin** | Başlık ve açıklama alt satıra iner, kesilmez. Başlığın kelimesi bölünmez, sığana kadar küçülür. Açıklama iki cümleyi geçmez. |
 | **Boş hâl** | Bileşenin işi budur: henüz içerik yokken ilk adımı gösterir. |
-| **Hata hâli** | Hata için kullanılmaz. Gelemeyen içeriği `Alert`, kopan bağlantıyı `OfflineState` anlatır. |
+| **Hata hâli** | Hata için kullanılmaz. Bağlantı yoksa `OfflineState`, yetişkin ekranında kayıtlar gelemediyse `Alert` konur. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Tofy bir hareketle açılınca** | Tofy bir kez bakar ve durur. İkonlu ve pozlu hâli kıpırdamaz. | `motion.fade` |
+| **Liste boşalınca** | Çizim, yazı ve buton alttan tek parça gelir. | `motion.open` `motion.fade` |
+| **Tofy bir hareketle açılınca** | Yalnızca Tofy oynar: bir kez bakar ve durur. Yazı yerinde belirir. | `motion.fade` |
 
 {% tabs %}
 
@@ -183,6 +173,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% code title="empty-state.css" %}
 ```css
+/* Liste boşalınca */
+.empty-state__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
 /* Tofy bir hareketle açılınca */
 .empty-state {
   animation: tg-fade var(--tg-motion-fade) backwards;
@@ -197,9 +194,12 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, useTokens } from '@tofygo/react-native';
+import { animate, fade, rise, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
+
+// Liste boşalınca
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
 
 // Tofy bir hareketle açılınca
 <Animated.View style={animate([fade, t.motion.fade])} />
@@ -229,6 +229,7 @@ const t = useTokens(); // bileşenin içinde
 > Pick a city, button
 
 - Çizim süstür, okunmaz.
+- Web’de adı cümlesi olan bir bölgedir. Telefonda bölge yoktur, cümle başlık olarak okunur.
 
 ## Kod
 
@@ -284,7 +285,7 @@ export default function Example({ onPickCity }: { onPickCity?: () => void }) {
 | `description` | `string` |  | Başlığın yetmediği yerde ikinci bir cümle. |
 | `action` | `ReactNode` |  | Bir sonraki adım. Bir buton. |
 | `icon` | `IconData` | `EmblemIcon` | Boş damga yerinin içindeki ikon. Verilmezse amblem. |
-| `character` | `'istanbul' \| 'london' \| 'new-york' \| 'tokyo' \| 'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign' \| 'hello' \| 'peek-in' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'correct' \| 'not-yet' \| 'think' \| 'found' \| 'stamp' \| 'high-five' \| 'jump' \| 'walk' \| 'pass-by' \| 'rest'` |  | Yalnızca çocuk ekranında: ikonun yerine karakter. Bir hareket ya da bir poz; boş ekranda çoğu zaman `waiting`. |
+| `character` | `'istanbul' \| 'london' \| 'new-york' \| 'tokyo' \| 'welcome' \| 'loading' \| 'offline' \| 'empty' \| 'reading' \| 'writing' \| 'sign' \| 'hello' \| 'peek-in' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'correct' \| 'not-yet' \| 'think' \| 'found' \| 'stamp' \| 'high-five' \| 'jump' \| 'walk' \| 'pass-by' \| 'rest'` |  | Yalnızca çocuk ekranında: ikonun yerine karakter. Bir hareket ya da bir poz; boş ekranda çoğu zaman `empty`. |
 | `size` | `'md' \| 'lg'` | `'md'` | `lg` bütün ekran boşken. |
 
 <details>
@@ -312,19 +313,19 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `empty-state.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
+| `empty-state.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 | `empty-state.gap` | 24 px | `space.md` |
 | `empty-state.padding.md` | 24 px | `space.md` |
 | `empty-state.padding.lg` | 48 px | `space.xl` |
-| `empty-state.place.md` | 72 px |  |
-| `empty-state.place.lg` | 96 px |  |
+| `empty-state.place.md` | 72 px | `ref.size.72` |
+| `empty-state.place.lg` | 96 px | `ref.size.96` |
 | `empty-state.radius.md` | 28 px | `radius.place.lg` |
 | `empty-state.radius.lg` | 40 px | `radius.place.2xl` |
 | `empty-state.text-gap` | 8 px | `space.xs` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `size.content.narrow` `tilt.mark`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.open` `offset.enter` `size.content.narrow` `tilt.mark`
 
 ## Yakın bileşenler
 

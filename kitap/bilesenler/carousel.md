@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "Carousel"
   - "kaydırmalı kartlar yana kaydırma slayt"
+  - "slider swipe gallery cards"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Carousel
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/carousel--belge) |
+
+## Ne zaman kullanılır
+
+- Aynı türden kartların bakılması isteğe bağlıdır: şehirler, evde yapılabilecekler.
+- Kart, dar ekranda yan yana sığmayacak kadar büyüktür.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/carousel--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Aynı türden kartların bakılması isteğe bağlıdır: şehirler, evde yapılabilecekler.
-- Kart, dar ekranda yan yana sığmayacak kadar büyüktür.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Kartların hepsi görülmek zorundaysa: [Grid](grid.md)
 - Yetişkin uzun bir listede gezecekse: [Pagination](pagination.md)
 - Ders içindeki sorular arasında: [LessonProgress](lesson-progress.md)
 - Şehirler sırayla açılacaksa: [JourneyMap](journey-map.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -164,7 +153,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Çok kart** | Sekizden çok durakta noktalar yerine "3 / 12" yazar. |
 | **Değer** | `onChange` kart durunca bir kez gelir, geçerken önünden geçilenler söylenmez. |
 | **Ses** | Butonlar dokunma sesi verir, kaydırma sessizdir. |
-| **Uzun metin** | Kart içindeki yazıyla uzar. Sıra en uzun kartın yüksekliğini alır. |
+| **Uzun metin** | Kart içindeki yazıyla uzar. Yazısı kısa olan da en uzununun boyunu alır, sıranın altı düz durur. |
 | **Boş hâl** | Yoktur: gösterilecek kart yoksa sıra konmaz. Tek kartta butonlar görünmez. |
 | **Hata hâli** | Kendi hata hâli yoktur. Gelemeyen görsel yerine kartın içindeki `Image` alt metni yazar. |
 
@@ -173,7 +162,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Parmak kaydırırken** | Kart parmağı izler, bırakınca en yakın durağa oturur. | `motion.open` |
-| **Durak değişince** | Bulunulan nokta genişler, öncekiler küçülür. | `motion.open` `motion.fade` |
+| **Durak değişince** | Bulunulan nokta genişler, öbürleri iki yana açılıp yer verir. Aralık hep aynıdır. | `motion.open` `motion.fade` |
 | **Azaltılmış harekette** | Buton kartı kaydırmadan yerine koyar. | `motion.reduced` |
 
 {% tabs %}
@@ -403,22 +392,22 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `carousel.bleed` | 8 px |  |
+| `carousel.bleed` | 8 px | `ref.size.8` |
 | `carousel.controls-gap` | 16 px | `space.sm` |
 | `carousel.count` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `carousel.count-text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `carousel.dot` | 8 px |  |
-| `carousel.dot-current` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `carousel.dot-fill` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `carousel.count-text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `carousel.dot` | 8 px | `ref.size.8` |
+| `carousel.dot-current` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `carousel.dot-fill` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 | `carousel.dot-scale` | 0.333 |  |
-| `carousel.dot-wide` | 24 px |  |
+| `carousel.dot-wide` | 24 px | `ref.size.24` |
 | `carousel.gap` | 16 px | `space.sm` |
-| `carousel.item` | 320 px |  |
-| `carousel.peek` | 40 px |  |
+| `carousel.item` | 320 px | `ref.size.320` |
+| `carousel.peek` | 40 px | `ref.size.40` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.focus` `line-width.focus` `motion.fade` `motion.open` `radius.card` `radius.full`
+Doğrudan okuduğu anlamsal değerler: `border.focus` `line-width.focus` `motion.fade` `motion.open` `radius.bar` `radius.card`
 
 ## Yakın bileşenler
 

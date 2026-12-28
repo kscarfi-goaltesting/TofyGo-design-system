@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Divider"
   - "ayırıcı çizgi"
+  - "separator hr rule line"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Divider
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/divider--belge) |
+
+## Ne zaman kullanılır
+
+- Bir kartın içinde konusu değişen iki grubu ayırmak için.
+- Yan yana duran iki kısa bilgiyi ayırmak için.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/divider--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir kartın içinde konusu değişen iki grubu ayırmak için.
-- Yan yana duran iki kısa bilgiyi ayırmak için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Boşluk iki parçayı zaten ayırıyorsa: [Stack](stack.md)
 - Parçalar birbirinden bağımsızsa: [Card](card.md)
 - Yeni bir bölüm başlıyorsa: [Heading](heading.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -178,7 +167,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | Yatay çizgi kabın genişliği kadardır, taşmaz. |
+| **Dar kap** | Yatay çizgi kabın genişliği kadardır, taşmaz. Dikey çizginin iki yanına kısa değer konur: dizi alt satıra inmez. |
 | **Uzun metin** | Dikey çizgi dizinin yüksekliğini alır. Yazı iki satıra inince birlikte uzar. |
 | **Yönü değişen dizi** | `Stack` geniş kapta yan yana geçse de çizgi dönmez. Böyle bir dizide yalnızca boşluk kullan. |
 | **Koyu yüzey** | Rengi durduğu yüzeyin temasına uyar, ayrıca renk verilmez. |
@@ -273,7 +262,7 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Çizginin yönü. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | `vertical` yan yana duran parçaların arasına girer, boyunu satırdan alır. |
 
 <details>
 
@@ -300,8 +289,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `divider.fill` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `divider.radius` | 9999 px | `radius.full` |
+| `divider.fill` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `divider.radius` | 9999 px | `radius.bar` |
 | `divider.thickness` | 2 px | `line-width.divider` |
 
 </details>

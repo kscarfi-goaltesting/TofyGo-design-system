@@ -10,6 +10,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Doğru ve henüz değil
 
+[Bu ekranı Storybook'ta](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/ekranlar-cevap--belge) telefon, tablet ve masaüstü boyunda deneyin.
+
 ## Canlı ekran
 
 ### İlk hâli
@@ -20,7 +22,7 @@ Cevap bekleniyor: Tofy bu sırada ekranda değildir.
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-cevap--default&viewMode=story&example=1" %}
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-cevap--default&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
@@ -38,7 +40,7 @@ Cevap bekleniyor: Tofy bu sırada ekranda değildir.
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-cevap--correct&viewMode=story&example=1" %}
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-cevap--correct&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
@@ -58,7 +60,7 @@ Doğru şık açılmaz, basılan şık açık kalır; önce yeniden dinlenir.
 
 {% tab title="React" %}
 
-{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-cevap--not-yet&viewMode=story&example=1" %}
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/iframe.html?id=ekranlar-cevap--not-yet&viewMode=story&example=1&device=phone" %}
 
 {% endtab %}
 
@@ -115,6 +117,9 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
   const talk = useAudio(audio);
   const flow = useAnswerFlow({ answer, hasHint: false });
   const tall = useAtLeast('md', 'height');
+  // Tablette kartlar ikişer durur ve büyür, daha geniş ekranda tek sıra olur. İkisinde de ekranın ortasındadırlar.
+  const centered = useAtLeast('md') && tall;
+  const wide = useAtLeast('lg') && tall;
   const choose = useEffectEvent(() => start && flow.choose(start));
   useEffect(() => {
     choose();
@@ -127,9 +132,9 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
   };
 
   return (
-    <SafeAreaScreen emblem="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
+    <SafeAreaScreen emblem="bottom-right" width={wide ? 'wide' : 'default'} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}>
       <LessonProgress value={progress.done + (flow.isFinished ? 1 : 0)} total={progress.total} onClose={onClose} />
-      <Stack gap="md" grow>
+      <Stack gap={centered ? 'lg' : 'md'} grow justify={centered ? 'center' : 'start'}>
         <QuestionHeader audio={talk}>{title}</QuestionHeader>
         <AnswerGroup label={title} layout="grid" size={tall ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
       </Stack>
@@ -166,6 +171,9 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
   const talk = useAudio(audio);
   const flow = useAnswerFlow({ answer, hasHint: false });
   const tall = useAtLeast('md', 'height');
+  // Tablette kartlar ikişer durur ve büyür, daha geniş ekranda tek sıra olur. İkisinde de ekranın ortasındadırlar.
+  const centered = useAtLeast('md') && tall;
+  const wide = useAtLeast('lg') && tall;
   const choose = useEffectEvent(() => start && flow.choose(start));
   useEffect(() => {
     choose();
@@ -178,9 +186,9 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
   };
 
   return (
-    <SafeAreaScreen emblem="bottom-right" scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
+    <SafeAreaScreen emblem="bottom-right" width={wide ? 'wide' : 'default'} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}>
       <LessonProgress value={progress.done + (flow.isFinished ? 1 : 0)} total={progress.total} onClose={onClose} />
-      <Stack gap="md" grow>
+      <Stack gap={centered ? 'lg' : 'md'} grow justify={centered ? 'center' : 'start'}>
         <QuestionHeader audio={talk}>{title}</QuestionHeader>
         <AnswerGroup label={title} layout="grid" size={tall ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
       </Stack>

@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "ReportCard"
   - "rapor kartı özet"
+  - "summary report insight weekly"
   - "Rapor"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ReportCard
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Rapor](grup-rapor.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Rapor](grup-rapor.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/report-card--belge) |
+
+## Ne zaman kullanılır
+
+- Bir çocuğun haftasını ebeveyne anlatırken.
+- Sınıfın neye yeniden bakacağını öğretmene gösterirken.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/report-card--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir çocuğun haftasını ebeveyne anlatırken.
-- Sınıfın neye yeniden bakacağını öğretmene gösterirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yalnızca ad ve değerler sıralanıyorsa: [DescriptionList](description-list.md)
 - Çocuğun gördüğü bir ekransa: [PassportPage](passport-page.md)
 - Satırlar sütun sütun okunuyorsa: [Table](table.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -167,14 +156,118 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Buton yazısını bölmeden cümlenin yanına sığıyorsa orada durur. Sığmıyorsa alt satıra iner. |
 | **Buton** | Sayfada tek rapor kartı varsa butonu ana butondur. Yan yana birkaç kart varsa yalnızca birinde buton olur. |
 | **Yan yana kartlar** | Boyları eşitlenirse yapılacak işler hep en altta, aynı hizada kalır. |
-| **Yüklenirken** | Başlık yazar, içeriğin yerini sabit çizgiler tutar. Yapılacak iş veri gelince görünür. |
+| **Yüklenirken** | Başlık yazar; özetin, içeriğin ve yapılacak işin yerini sabit çizgiler tutar. İçerik uzunsa kart veri gelince uzar. |
 | **Boş hâl** | Özet ve içerik verilmezse raporun ne zaman başlayacağı yazar. Yapılacak iş yine görünür. |
 | **Uzun metin** | Başlık, özet ve yapılacak iş alt satıra iner. Kart uzar, hiçbir şey kesilmez. |
 | **Hata hâli** | Kartın hata hâli yoktur. Rapor gelemezse kartın içine `Alert` konur. |
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **İlk görünüşte** | Çubuklar ya da izler 60 ms arayla bir kez dolar. Sayılar baştan yazılıdır, saymaz. | `motion.progress` `delay.bar` |
+| **Rapor yüklenince** | Özet, içerik ve yapılacak iş belirir, yer tutucu üstlerinden solar. Başlık yerinden oynamaz. | `motion.fade` `motion.close` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="report-card.css" %}
+```css
+/* Rapor yüklenince */
+.report-card[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% code title="Çubuğun dolması" %}
+```css
+.bar {
+  overflow: clip;
+  inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
+  block-size: 20px; /* token-dışı: örneğin ölçüsü */
+  border-radius: var(--tg-radius-bar);
+  background-color: var(--tg-fill-progress-empty);
+}
+
+.bar__fill {
+  block-size: 100%;
+  border-radius: inherit;
+  background-color: var(--tg-fill-progress-full);
+
+  /* Genişlik değil konum canlanır: sayfa yeniden dizilmez. */
+  transform: translateX(calc((var(--ratio) - 1) * 100%));
+  transition: transform var(--tg-motion-progress);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Rapor yüklenince
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% code title="Çubuğun dolması" %}
+```tsx
+import { useState } from 'react';
+import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { Button, Stack, transition, useTokens } from '@tofygo/react-native';
+
+export default function Bar() {
+  const t = useTokens();
+  const [done, setDone] = useState(2);
+
+  return (
+    <Stack gap="sm">
+      <View
+        accessibilityRole="progressbar"
+        accessibilityLabel="Lesson"
+        accessibilityValue={{ min: 0, max: 10, now: done }}
+        // token-dışı: örneğin ölçüsü
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.empty }}
+      >
+        <Animated.View
+          style={[
+            // Genişlik değil konum canlanır: ekran yeniden dizilmez.
+            { height: '100%', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            transition(t.motion.progress, 'transform'),
+          ]}
+        />
+      </View>
+      <Button size="sm" variant="secondary" onPress={() => setDone(done === 10 ? 2 : done + 1)}>
+        Next
+      </Button>
+    </Stack>
+  );
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -283,12 +376,12 @@ export default function Example({ loading, onOpenLesson }: { loading?: boolean; 
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `title` (zorunlu) | `string` |  | Raporun adı. |
+| `title` (zorunlu) | `string` |  | Kimin neyi: "Deniz’s week". Kartın başlığı olur, ekran okuyucu kartı bununla söyler. |
 | `nextStep` (zorunlu) | `string` |  | Yapılacak tek iş: "Next lesson: listening, 10 minutes." |
 | `summary` | `string` |  | Ne öğrenildiği, bir cümle. |
 | `children` | `ReactNode` |  | ReportBars, SkillProgress ya da liste. |
 | `action` | `ReactNode` |  | O işi başlatan buton. |
-| `loading` | `boolean` |  | Veri beklenirken `true`. Yeri baştan ayrılır, sayfa zıplamaz. |
+| `loading` | `boolean` |  | Veri beklenirken `true`. Başlık yazar; özetin, içeriğin ve yapılacak işin yerini çizgiler tutar. |
 | `emptyText` | `string` |  | Bilgi yokken görünen cümle. Verilirse `children` yerine yazılır. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -317,16 +410,16 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `card.basis` | 280 px |  |
-| `report-card.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `card.basis` | 280 px | `ref.size.280` |
+| `report-card.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `report-card.gap` | 24 px | `space.md` |
-| `report-card.next.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `report-card.next.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `report-card.next.gap` | 16 px | `space.sm` |
 | `report-card.next.name` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `report-card.next.padding` | 16 px | `space.sm` |
 | `report-card.next.radius` | 16 px | `radius.inner` |
-| `report-card.next.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
-| `report-card.next.text-basis` | 240 px |  |
+| `report-card.next.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
+| `report-card.next.text-basis` | 240 px | `ref.size.240` |
 | `report-card.next.text-gap` | 4 px | `inner.xs` |
 | `report-card.next.type` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
 | `report-card.padding.md` | 24 px | `space.md` |
@@ -336,7 +429,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `measure`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `measure` `motion.fade`
 
 ## Yakın bileşenler
 

@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "FlashCard"
   - "dönen kart ezber kartı"
+  - "flashcard flip vocabulary study"
   - "Oyun"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # FlashCard
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Oyun](grup-oyun.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Oyun](grup-oyun.md) | React ve React Native | Çocuk | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/flash-card--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk yeni kelimeleri tek tek çalışırken.
+- Kelimenin anlamı önce düşünülüp sonra görülecekse.
+- Ders sonunda kelimeler tekrar edilirken.
 
 ## Canlı örnek
 
@@ -34,31 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/flash-card--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk yeni kelimeleri tek tek çalışırken.
-- Kelimenin anlamı önce düşünülüp sonra görülecekse.
-- Ders sonunda kelimeler tekrar edilirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Kart dönmeyecekse: [WordCard](word-card.md)
 - Kapalı kartlar arasından eş aranacaksa: [MemoryTile](memory-tile.md)
 - Uzun bir açıklama okunacaksa: [Card](card.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -159,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Dokunma** | Kartın her yeri çevirir. Yeniden dokununca ön yüze döner. |
-| **Boy** | En az 400 px yüksektir. Uzun cümlede iki yüz birlikte uzar. |
+| **Boy** | En az 400 px yüksektir. Alçak ekranda ekranın yarısına iner ve çizimi küçülür, alttaki butona yer kalır. |
 | **Pati izi** | Yazının altında kalan boşluktadır, yazıya ve butona değmez. Yazı uzayınca küçülür, yer kalmayınca çizilmez. |
 | **Dar kap** | Kart kabını doldurur ve onunla daralır. Geniş yerde 400 px’te durur. |
 | **Dil** | Arka yüz Türkçeyse `backLang="tr"` verilir; ekran okuyucu onu Türkçe okur. |
@@ -426,7 +415,7 @@ export default function Example() {
 | --- | --- | --- | --- |
 | `text` (zorunlu) | `string` |  | Ön yüzdeki kelime. |
 | `back` (zorunlu) | `string` |  | Arka yüz: anlam ya da örnek cümle. |
-| `word` | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
+| `word` | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
 | `source` | `ImageSource` |  | Kendi görseliniz. |
 | `backLang` | `'en' \| 'tr'` | `'en'` | Arka yüz Türkçeyse `tr`. |
 | `audio` | `AudioSource` |  | Kelimenin sesi. Verilirse kartta dinle butonu çıkar. |
@@ -455,22 +444,25 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>FlashCard okur: 12 bileşen token'ı</summary>
+<summary>FlashCard okur: 15 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `audio-button.size.md` | 56 px | `size.control.lg` |
-| `flash-card.back.emblem` | açık `#d7cbf7`, koyu `#3a2462` | `tone.calm.emblem` |
-| `flash-card.back.fill` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
+| `flash-card.back.emblem` | açık `#d7cbf7`, koyu `#241640` | `tone.calm.emblem` |
+| `flash-card.back.fill` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
 | `flash-card.back-type` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
-| `flash-card.front.emblem` | açık `#ffe292`, koyu `#3a2462` | `tone.notice.emblem` |
-| `flash-card.front.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.notice.surface` |
+| `flash-card.front.emblem` | açık `#ffe292`, koyu `#241640` | `tone.notice.emblem` |
+| `flash-card.front.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.notice.surface` |
 | `flash-card.gap` | 16 px | `space.sm` |
-| `flash-card.height` | 400 px |  |
-| `flash-card.max-width` | 400 px |  |
+| `flash-card.height` | 400 px | `ref.size.400` |
+| `flash-card.max-width` | 400 px | `ref.size.400` |
 | `flash-card.padding` | 32 px | `space.lg` |
 | `flash-card.radius` | 24 px | `radius.card` |
-| `word-face.message` | 56 px |  |
+| `flash-card.tallest.card` | 0.5 |  |
+| `flash-card.tallest.picture` | 0.25 |  |
+| `word-face.art.lg` | 200 px | `ref.size.200` |
+| `word-face.message` | 56 px | `ref.size.56` |
 
 </details>
 

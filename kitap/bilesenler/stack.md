@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Stack"
   - "dizi sütun satır aralık boşluk yerleşim"
+  - "flex row column layout spacing gap vstack hstack box"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Stack
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/stack--belge) |
+
+## Ne zaman kullanılır
+
+- Bir ekranın ya da kartın içini dizmek için.
+- İkon ile yazıyı, iki butonu yan yana koymak için.
+- Dar kapta alt alta, geniş kapta yan yana duracak parçalar için.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/stack--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir ekranın ya da kartın içini dizmek için.
-- İkon ile yazıyı, iki butonu yan yana koymak için.
-- Dar kapta alt alta, geniş kapta yan yana duracak parçalar için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Aynı genişlikte kutular satırlara bölünecekse: [Grid](grid.md)
 - Liste ile ayrıntısı yan yana duracaksa: [SplitView](split-view.md)
 - Ekranın altındaki ana iş dizilecekse: [ActionBar](action-bar.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -158,6 +147,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | `horizontalFrom` verilirse kap o genişliğe gelene kadar parçalar alt alta durur. |
 | **Boşluklar** | Yalnızca ölçekteki adlar: xs 8, sm 16, md 24, lg 32, xl 48, 2xl 64 px. |
 | **Uzun yazı** | Yan yana dizide yazı kalan yere sarılır, satırı taşırmaz. |
+| **Yan yana** | Yazı alanı, liste ve kart boş yeri alır. Yer daralınca önce onlar küçülür; butonun yazısı en son bölünür. |
 | **Kalan yer** | `grow` alan parça boş yeri doldurur. İkisi birden alırsa yer eşit bölünür. |
 | **Boş hâl** | İçinde parça yoksa yer kaplamaz. Yalnızca `padding` verildiyse o boşluk kalır. |
 | **Hata hâli** | Yoktur: yalnızca dizer. Hatayı içindeki parça gösterir. |
@@ -246,14 +236,14 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `children` (zorunlu) | `ReactNode` |  | Dizilen öğeler. |
-| `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | Dizilme yönü. |
-| `gap` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'sm'` | Parçalar arası boşluk. |
+| `children` (zorunlu) | `ReactNode` |  | Her çocuk dizinin bir parçasıdır. Kaptan geniş olan parça daralır. |
+| `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | `vertical` alt alta, `horizontal` yan yana. Yer açılınca yan yana olması için `horizontalFrom` verilir. |
+| `gap` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'sm'` | Komşu iki parçanın arası. Birbirine ait olan yakın, ayrı konu uzak durur. |
 | `align` | `'start' \| 'center' \| 'end' \| 'stretch' \| 'baseline'` |  | Dizilme yönüne dik hizalama. |
-| `justify` | `'start' \| 'center' \| 'end' \| 'between'` | `'start'` | Dizilme yönündeki dağılım. |
+| `justify` | `'start' \| 'center' \| 'end' \| 'between'` | `'start'` | Artan yerin nereye gittiği. `between` ilk ve son parçayı iki uca iter. |
 | `wrap` | `boolean` |  | Yatay dizide sığmayan parça alt satıra geçer. |
 | `horizontalFrom` | `'sm' \| 'md' \| 'lg' \| 'xl'` |  | Dikey dizi, kap bu genişliğe gelince yatay olur. Ekrana değil kaba bakılır. |
-| `padding` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'none'` | Çevresindeki iç boşluk. |
+| `padding` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'none'` | Dizinin kenarı ile parçaları arasında kalan pay. Kartın içinde gerekmez, onu Card verir. |
 | `grow` | `boolean` |  | Kalan yeri kaplar. |
 | `as` | `'div' \| 'section' \| 'article' \| 'main' \| 'header' \| 'footer' \| 'nav' \| 'ul' \| 'ol' \| 'li' \| 'form'` |  | HTML öğesi. Bölüm için `section`, liste için `ul`. Yalnızca React. |
 
@@ -274,7 +264,17 @@ export default function Example() {
 
 ## Token'lar
 
-Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>Stack okur: 1 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `stack.basis` | 200 px | `ref.size.200` |
+
+</details>
 
 Doğrudan okuduğu anlamsal değerler: `space.2xl` `space.xs` `space.sm` `space.md` `space.lg` `space.xl`
 

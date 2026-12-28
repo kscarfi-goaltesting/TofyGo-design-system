@@ -5,6 +5,7 @@ tone: brand
 keywords:
   - "FeedbackBar"
   - "geri bildirim doğru cevap henüz değil"
+  - "correct not yet result feedback quiz check"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # FeedbackBar
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/feedback-bar--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk bir soruyu cevaplayınca, her seferinde.
+- İpucu ya da cevap gösterilecekse.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/feedback-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk bir soruyu cevaplayınca, her seferinde.
-- İpucu ya da cevap gösterilecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Görev ya da şehir bittiyse: [Celebration](celebration.md)
 - Kısa bir haber verilecekse: [Toast](toast.md)
 - Bağlantı koptuysa: [OfflineState](offline-state.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -160,14 +149,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dokununca** | Ekrana dokunmak süren hareketi son hâline getirir. Sonraki soruya yalnızca buton geçirir. |
 | **Dar kap** | Buton sözün altına iner ve satırı doldurur. Geniş kapta sağda durur. |
 | **Yatay telefon** | Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır. |
-| **Örtmemek** | Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan yeri görünür tutar. |
-| **Büyük yazı** | Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar. |
+| **Örtmemek** | Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan şıkkı görünür tutar. İşi biten mikrofon için ekran kaymaz, örtülen mikrofon solar. |
+| **Büyük yazı** | Söz Tofy’nin yanına sığmazsa altına iner. Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar. |
 | **İpucu** | İki yol var. İpucu tek cümleyse `message` ile çubukta yazar, buton "Try again" olur. `message` verilmezse buton "Show a hint" der ve ekran HintButton’ı açar. |
 | **Sesi olmayan soru** | `hasAudio={false}` verilir. Çubuk "Not yet. Look once more." yazar, buton "Try again" olur. |
 | **Aynı sonuç** | Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar. |
 | **Kapanınca** | Aşağı iner. Odak, geldiği şıkka döner. |
 | **Uzun metin** | Söz alt satıra iner ve çubuk uzar. İçerik onun kadar yukarı çıkar. |
-| **Boş hâl** | `kind={null}` iken çubuk çizilmez ve yer kaplamaz. |
+| **Boş hâl** | `kind={null}` iken çubuk çizilmez ve yer kaplamaz. Şıklar ekranın ortasında duruyorsa `keepSpace` verilir: yeri baştan ayrılır, çubuk gelince şıklar kıpırdamaz. |
 | **Hata hâli** | Yanlış cevabın dili budur: “Not yet. Listen once more.” ve bir iş. Suçlayan söz yoktur. |
 
 ## Hareket
@@ -177,7 +166,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Gelirken** | Çubuk alttan kayar. | `delay.answer` `motion.slide` `motion.fade` |
 | **Çubuk durunca** | Tofy başını sallar ya da patisini uzatır. Bir kez. | `budget.correct` `budget.not-yet` |
 | **Kapanırken** | Belirdiğinden hızlı çekilir. | `motion.close` |
-| **Azaltılmış harekette** | Çubuk kaymadan belirir, Tofy tek karede durur. | `motion.reduced` |
+| **Azaltılmış harekette** | Çubuk kaymadan belirir, Tofy tek karede durur. Ses onlarla birlikte başlar. | `motion.reduced` |
 
 {% tabs %}
 
@@ -340,6 +329,7 @@ export default function Example() {
 | `hasAudio` | `boolean` | `true` | Sorunun sesi var mı? `false` ise "Not yet. Look once more." yazar ve buton "Try again" olur. |
 | `playKey` | `string \| number` |  | Aynı sonuç arka arkaya gelirse değişir: `flow.attempts`. Çubuk ve ses baştan başlar. |
 | `character` | `boolean` | `true` | Karakter görünmesin istenirse `false`. |
+| `keepSpace` | `boolean` | `false` | Kapalıyken de yerini tutar. Şıklar ekranın ortasında duruyorsa verilir: çubuk gelince yerlerinden oynamazlar. |
 
 <details>
 
@@ -362,23 +352,20 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>FeedbackBar okur: 13 bileşen token'ı</summary>
+<summary>FeedbackBar okur: 10 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `character-stage.size.md` | 160 px |  |
-| `feedback-bar.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `feedback-bar.character.rise` | 56 px |  |
+| `character-stage.size.md` | 160 px | `ref.size.160` |
+| `feedback-bar.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `feedback-bar.character.rise` | 56 px | `ref.size.56` |
 | `feedback-bar.character.room` | 56 px | `size.control.lg` |
-| `feedback-bar.character.trim.bottom` | 0.1 |  |
-| `feedback-bar.character.trim.end` | 0.25 |  |
-| `feedback-bar.character.trim.start` | 0.28 |  |
-| `feedback-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
+| `feedback-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `feedback-bar.gap` | 16 px | `space.sm` |
 | `feedback-bar.padding` | 24 px | `space.md` |
 | `feedback-bar.padding-short` | 16 px | `space.sm` |
 | `feedback-bar.radius` | 24 px | `radius.card` |
-| `feedback-bar.text-width` | 120 px |  |
+| `feedback-bar.text-width` | 160 px | `ref.size.160` |
 
 </details>
 

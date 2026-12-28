@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "NavigationBar"
   - "alt menü alt çubuk gezinme"
+  - "tab bar bottom navigation menu"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # NavigationBar
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/navigation-bar--belge) |
+
+## Ne zaman kullanılır
+
+- Telefonda uygulamanın üç ile beş ana sayfası vardır.
+- Çocuk her sayfaya tek dokunuşla gidebilmelidir.
+- Bulunulan sayfa her an görünmelidir.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/navigation-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Telefonda uygulamanın üç ile beş ana sayfası vardır.
-- Çocuk her sayfaya tek dokunuşla gidebilmelidir.
-- Bulunulan sayfa her an görünmelidir.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - iPad’de ve masaüstünde, kap 840 pikselden genişse: [SideNavigation](side-navigation.md)
 - Aynı sayfanın bölümleri arasında geçilecekse: [Tabs](tabs.md)
 - Ekranda tek bir iş varsa: soru, damga anı, kayıt: [Button](button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -193,7 +182,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Aradaki boşluk** | Dokunma alanları arasında 8 piksel kalır; küçük parmak yandaki sayfayı açmaz. |
 | **Geniş ekran** | Öğeler 680 pikselden fazla açılmaz, ortada toplanır. |
 | **Güvenli alan** | Telefonun alt çizgisi ve yan çentiği için pay çubuğun içindedir. Ekranın kendisi ayrıca pay bırakmaz. |
-| **Bulunulan sayfaya basınca** | `onChange` yine çağrılır. Uygulama sayfayı başına kaydırır ya da ilk ekranına döner. |
+| **Sayfa değişince** | Web’de yeni sayfa başından açılır; `href` verilen öğede bunu yönlendirici yapar. Native’de her sayfa kendi ekranıyla gelir. |
+| **Ekran kayarken** | `ScreenTransition` içindeki çubuk yerinde durur, yalnızca sayfa kayar. |
+| **Bulunulan sayfaya basınca** | `onChange` yine çağrılır, uygulama ilk ekranına dönebilir. Web’de sayfa başına kayar, native’de bunu uygulama yapar. |
 | **Boylar** | Boy verilmezse çocukta `lg`, yetişkinde `md` olur. |
 | **İki platformun farkı** | Web’de `href` verilen öğe gerçek bağlantıdır ve yeni sekmede açılabilir. Native’de `href` okunmaz. |
 | **Uzun metin** | Büyük yazıda öğeler yan yana sığmazsa ikinci satıra iner, çubuk uzar. Tek kelime yeğlenir. |
@@ -429,17 +420,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `navigation.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `navigation.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `navigation.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `navigation.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `navigation-bar.edge` | 8 px | `inner.sm` |
 | `navigation-bar.gap` | 8 px | `offset.touch` |
-| `navigation-bar.height.md` | 64 px |  |
-| `navigation-bar.height.lg` | 80 px |  |
+| `navigation-bar.height.md` | 64 px | `ref.size.64` |
+| `navigation-bar.height.lg` | 80 px | `ref.size.80` |
 | `navigation-bar.icon-gap` | 4 px | `inner.xs` |
 | `navigation-bar.item-inset.md` | 8 px | `inner.sm` |
 | `navigation-bar.item-inset.lg` | 12 px | `inner.md` |
-| `navigation-bar.item-padding` | 0 px |  |
-| `navigation-bar.narrow` | 320 px |  |
+| `navigation-bar.item-padding` | 0 px | `space.none` |
+| `navigation-bar.narrow` | 320 px | `ref.size.320` |
 | `navigation-bar.padding` | 8 px | `inner.sm` |
 | `navigation-bar.type.md` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
 | `navigation-bar.type.lg` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |

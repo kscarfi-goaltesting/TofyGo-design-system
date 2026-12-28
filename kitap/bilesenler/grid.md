@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Grid"
   - "ızgara sütun kart düzeni"
+  - "columns layout gallery tiles"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Grid
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/grid--belge) |
+
+## Ne zaman kullanılır
+
+- Kelime kartları, oyunlar ya da pasaport sayfaları gibi eş parçalar dizilecekse.
+- Telefonda iki, tablette dört sütun istiyorsan ve kırılım yazmak istemiyorsan.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/grid--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Kelime kartları, oyunlar ya da pasaport sayfaları gibi eş parçalar dizilecekse.
-- Telefonda iki, tablette dört sütun istiyorsan ve kırılım yazmak istemiyorsan.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Parçalar farklı işlerse ve alt alta duracaksa: [Stack](stack.md)
 - Satırlarda karşılaştırılacak sayı varsa: [Table](table.md)
 - Yalnızca birkaç kelime yan yana duracaksa: [Stack](stack.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -257,7 +246,7 @@ export default function Example() {
 | `children` (zorunlu) | `ReactNode` |  | Izgaraya dizilen öğeler. |
 | `itemWidth` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Bir parçanın en küçük genişliği: 128, 160, 240 ya da 320 px. |
 | `maxColumns` | `number` | `Infinity` | Geniş kapta bile bundan fazla sütun olmaz. |
-| `gap` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'sm'` | Öğeler arası boşluk. |
+| `gap` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'sm'` | Satırların da sütunların da arasına aynı boşluk girer. |
 | `as` | `'div' \| 'section' \| 'ul' \| 'ol'` |  | HTML öğesi. Kartlar bir listeyse `ul`; o zaman her kart bir `li` içinde durur. Yalnızca React. |
 
 <details>
@@ -285,10 +274,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `grid.item.xs` | 128 px |  |
-| `grid.item.sm` | 160 px |  |
-| `grid.item.md` | 240 px |  |
-| `grid.item.lg` | 320 px |  |
+| `grid.item.xs` | 128 px | `ref.size.128` |
+| `grid.item.sm` | 160 px | `ref.size.160` |
+| `grid.item.md` | 240 px | `ref.size.240` |
+| `grid.item.lg` | 320 px | `ref.size.320` |
 
 </details>
 

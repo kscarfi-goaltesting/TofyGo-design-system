@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Image"
   - "görsel resim fotoğraf"
+  - "photo picture img thumbnail"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Image
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/image--belge) |
+
+## Ne zaman kullanılır
+
+- Kartta, listede ya da pasaportta bir çizim ya da fotoğraf göstermek için.
+- Görselin gelişi sayfayı kaydırmasın istendiğinde.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/image--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Kartta, listede ya da pasaportta bir çizim ya da fotoğraf göstermek için.
-- Görselin gelişi sayfayı kaydırmasın istendiğinde.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Görsel sorunun kendisiyse: [LearningImage](learning-image.md)
 - Yan yana dört adım anlatılacaksa: [ProcessFrames](process-frames.md)
 - Tofy gösterilecekse: [CharacterStage](character-stage.md)
 - Küçük bir işaretse: [Icon](icon.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -155,7 +144,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Boş hâl** | Görsel beklenirken yeri ayrılmıştır. Gelince hiçbir şey kaymaz. |
+| **Boş hâl** | Görsel beklenirken yeri ayrılmıştır, durduğu zeminin tonundadır. Gelince hiçbir şey kaymaz. |
 | **Hata hâli** | Görsel gelmezse çerçevede alt metin görünür. Uzunsa çerçeve uzar, yazı kesilmez. |
 | **Süs görseli** | `alt=""` verilir. Okunmaz, gelmezse yerine bir şey yazılmaz. |
 | **Yükleme** | Ekrana yaklaşınca yüklenir. İlk ekranda görünen görsele `priority` verilir. |
@@ -287,7 +276,7 @@ export default function Example() {
 | `alt` (zorunlu) | `string` |  | Görselde ne olduğu, bir cümle. Süs görselinde boş dizgi verilir. |
 | `ratio` | `'1:1' \| '4:3' \| '3:2' \| '16:9'` | `'4:3'` | Genişlik ve yükseklik oranı. Yükleme sürerken de bu yer ayrılır. |
 | `fit` | `'cover' \| 'contain'` | `'cover'` | `cover` kırpar, `contain` tamamını gösterir. |
-| `corner` | `'none' \| 'inner' \| 'card'` | `'inner'` | Köşe yuvarlaklığı. |
+| `corner` | `'none' \| 'inner' \| 'card'` | `'inner'` | Kartın içinde `inner`, kart gibi tek başına `card`, ekranın kenarına dayanınca `none`. |
 | `fallback` | `ReactNode` |  | Yüklenemezse görünen parça. Verilmezse açık lila zeminde alt metin yazar. |
 | `priority` | `boolean` |  | Ekranın ilk görünen görseliyse `true`: tarayıcı onu beklemeden ister. |
 | `onLoad` | `() => void` |  | Görsel gelince çalışır. |
@@ -318,13 +307,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `image.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `image.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
 | `image.gap` | 8 px | `space.xs` |
-| `image.icon-from` | 160 px |  |
+| `image.icon-from` | 120 px | `ref.size.120` |
 | `image.padding` | 16 px | `space.sm` |
 | `image.radius.card` | 24 px | `radius.card` |
 | `image.radius.inner` | 16 px | `radius.inner` |
-| `image.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
+| `image.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
 
 </details>
 

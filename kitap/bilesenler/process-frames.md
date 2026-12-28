@@ -5,6 +5,7 @@ tone: brand
 keywords:
   - "ProcessFrames"
   - "sıralı kareler resimli adımlar"
+  - "sequence order steps story sort"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ProcessFrames
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/process-frames--belge) |
+
+## Ne zaman kullanılır
+
+- Bir şeyin nasıl olduğu okunurken: göl nasıl oluştu, bitki nasıl büyüdü.
+- Çocuktan olayları sıraya koyması istenirken.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/process-frames--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir şeyin nasıl olduğu okunurken: göl nasıl oluştu, bitki nasıl büyüdü.
-- Çocuktan olayları sıraya koyması istenirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek görsel yetiyorsa: [LearningImage](learning-image.md)
 - Çocuğun kendi ilerlemesi gösterilecekse: [Stepper](stepper.md)
 - İki şey eşleştirilecekse: [MatchPair](match-pair.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -171,7 +160,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Sürükleme** | Web'de görselden tutulur. Native'de kart kısa bir an basılı tutulunca kalkar, ekran kaydırması bozulmaz. |
 | **Uzun metin** | Karenin altındaki yazı alt satıra iner. Aynı sıradaki kareler birlikte uzar. |
 | **Boş hâl** | Yoktur: en az iki kare verilir. Çizimi olmayan karede yalnızca yazı durur. |
-| **Hata hâli** | Yanlış sıra kırmızı olmaz. Yerini bulan kareler kalır, öbürleri yeniden taşınır. |
+| **Hata hâli** | Yanlış sıra kırmızı olmaz, yumuşak bir ses duyulur. Yerini bulan kareler kalır, öbürleri yeniden taşınır. |
 
 ## Hareket
 
@@ -415,7 +404,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `source` | `ImageSource` |  | Kendi görseliniz. |
-| `word` | `'suitcase' \| 'map' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'letter' \| 'orange' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın kelime çizimi. |
+| `word` | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
 | `scene` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo' \| 'night-train' \| 'world-map'` |  | Markanın şehir sahnesi. |
 | `alt` (zorunlu) | `string` |  | Kareyi anlatan cümle. |
 | `caption` | `string` |  | Karenin altındaki cümle. |
@@ -445,27 +434,27 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `process-frames.badge-room` | 16 px |  |
+| `process-frames.badge-room` | 16 px | `ref.size.16` |
 | `process-frames.caption` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
-| `process-frames.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `process-frames.fill` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
 | `process-frames.gap` | 16 px | `space.sm` |
 | `process-frames.inner-gap` | 12 px | `inner.md` |
-| `process-frames.least` | 128 px |  |
+| `process-frames.least` | 128 px | `ref.size.128` |
 | `process-frames.number` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
-| `process-frames.number-color` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
+| `process-frames.number-color` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
 | `process-frames.padding` | 8 px | `inner.sm` |
-| `process-frames.picture.md` | 96 px |  |
-| `process-frames.picture.lg` | 120 px |  |
+| `process-frames.picture.md` | 96 px | `ref.size.96` |
+| `process-frames.picture.lg` | 120 px | `ref.size.120` |
 | `process-frames.radius` | 24 px | `radius.card` |
-| `process-frames.slot` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
+| `process-frames.slot` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
 | `process-frames.width.md` | 680 px | `size.content.default` |
-| `process-frames.width.lg` | 960 px |  |
-| `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
-| `word-face.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
-| `word-face.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `process-frames.width.lg` | 960 px | `ref.size.960` |
+| `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
+| `word-face.border.not-yet` | açık `#765e04`, koyu `#ffd966` | `border.not-yet` |
+| `word-face.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
 | `word-face.fill.correct` | `#c8f0d0` | `fill.correct.subtle` |
 | `word-face.fill.not-yet` | `#ffecb3` | `fill.not-yet.subtle` |
-| `word-face.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `word-face.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
 
 </details>
 

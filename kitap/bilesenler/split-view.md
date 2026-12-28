@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "SplitView"
   - "bölünmüş görünüm iki sütun liste ayrıntı"
+  - "master detail two pane sidebar"
   - "Yazı ve düzen"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SplitView
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/split-view--belge) |
+
+## Ne zaman kullanılır
+
+- Öğretmen birçok kaydı art arda açar: çocuklar, raporlar, mesajlar.
+- Ayrıntıya bakarken listenin görünür kalması işi hızlandırır.
+- Aynı ekran telefonda da çalışmalıdır.
 
 ## Canlı örnek
 
@@ -34,31 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/split-view--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Öğretmen birçok kaydı art arda açar: çocuklar, raporlar, mesajlar.
-- Ayrıntıya bakarken listenin görünür kalması işi hızlandırır.
-- Aynı ekran telefonda da çalışmalıdır.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Solda uygulamanın sayfaları olacaksa: [SideNavigation](side-navigation.md)
 - Ayrıntı bir iki satırsa: [Accordion](accordion.md)
 - Kayıtlar yan yana karşılaştırılacaksa: [Grid](grid.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -160,12 +149,81 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Geri dönünce** | Liste bıraktığı yerdedir. Web’de odak son basılan satıra döner. |
 | **Android** | Telefonun geri tuşu da ayrıntıdan listeye döner. |
 | **Boş hâl** | Hiçbir kayıt seçilmediyse ayrıntıya bir `EmptyState` konur. |
-| **Uzun metin** | Liste ve ayrıntı ayrı ayrı kayar. Uzun ayrıntı listeyi yerinden oynatmaz. |
+| **Uzun metin** | Yazı alt satıra iner, sütun uzar. İki sütun sayfayla birlikte kayar, kendi kaydırma çubukları yoktur. |
 | **Hata hâli** | Kendi hata hâli yoktur. Yüklenemeyen kaydın yerine ayrıntıya `Alert` konur, liste kullanılır kalır. |
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Dar kapta satıra basınca** | Ayrıntı satırın sonundan kayar ve belirir. | `motion.slide` `motion.fade` |
+| **Geri dönünce** | Liste satırın başından kayar ve belirir. | `motion.slide` `motion.fade` |
+| **Geniş kapta** | Hareket yoktur; liste de ayrıntı da yerindedir. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="split-view.css" %}
+```css
+/* Dar kapta satıra basınca */
+.split-view__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
+.split-view__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Geri dönünce */
+.split-view__marker {
+  transform: translateX(var(--x));
+  transition: transform var(--tg-motion-slide);
+}
+
+.split-view__content {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, transition, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Dar kapta satıra basınca
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fade, t.motion.fade])} />
+
+// Geri dönünce
+<Animated.View
+  style={[
+    { transform: [{ translateX: x }] },
+    transition(t.motion.slide, 'transform'),
+  ]}
+/>
+
+<Animated.View style={animate([fade, t.motion.fade])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -306,8 +364,8 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `list` (zorunlu) | `ReactNode` |  | Liste sütunu. |
-| `detail` (zorunlu) | `ReactNode` |  | Seçilenin ayrıntısı. |
+| `list` (zorunlu) | `ReactNode` |  | Baştaki sütun, çoğunlukla ListItem satırları. Dar kapta tek başına durur. |
+| `detail` (zorunlu) | `ReactNode` |  | Listede seçilen satırın içeriği. Dar kapta listenin yerine geçer, üstünde geri butonu olur. |
 | `listLabel` (zorunlu) | `string` |  | Listenin adı. Ekran okuyucu bölgeyi bununla bulur. |
 | `detailLabel` (zorunlu) | `string` |  | Ayrıntı sütununun adı. Ekran okuyucu okur. |
 | `showDetail` (zorunlu) | `boolean` |  | Dar kapta hangisi görünsün? Geniş kapta ikisi de görünür. |
@@ -341,12 +399,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `split-view.back-gap` | 16 px | `space.sm` |
 | `split-view.gap` | 24 px | `space.md` |
-| `split-view.list.sm` | 280 px |  |
-| `split-view.list.md` | 360 px |  |
+| `split-view.list.sm` | 280 px | `ref.size.280` |
+| `split-view.list.md` | 360 px | `ref.size.360` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `size.content.default`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.slide` `offset.enter` `size.content.default` `space.md`
 
 ## Yakın bileşenler
 

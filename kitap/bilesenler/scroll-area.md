@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "ScrollArea"
   - "kaydırma alanı"
+  - "scroll overflow scrollbar"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ScrollArea
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/scroll-area--belge) |
+
+## Ne zaman kullanılır
+
+- Kartın içindeki kelime listesi ekranı itecekse.
+- Geniş bir tablo ya da şema telefonda yana kayacaksa.
 
 ## Canlı örnek
 
@@ -35,30 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/scroll-area--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Kartın içindeki kelime listesi ekranı itecekse.
-- Geniş bir tablo ya da şema telefonda yana kayacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bütün ekran kayacaksa: sayfanın kendisi kayar: [SafeAreaScreen](safe-area-screen.md)
 - Kartlar tek tek gezilecekse: [Carousel](carousel.md)
 - Uzun metin istenince açılacaksa: [Collapsible](collapsible.md)
-
-{% endcolumn %}
-{% endcolumns %}
+- Çocuk çipler arasından seçecekse: sığmayan alt satıra iner: [Stack](stack.md)
 
 ## Doğru ve yanlış
 
@@ -158,6 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Yükseklik** | 200, 320 ya da 480 px. İçerik kısaysa alan da kısadır. |
 | **Boş hâl** | İçerik yoksa ya da sığıyorsa alan kaymaz. Çizgi ve Tab durağı da olmaz. |
 | **Yana kayma** | İçerik doğal genişliğinde durur, sayfa taşmaz. |
+| **Kenardaki satır** | Seçili satırın zemini ve odak halkası alanın kenarında kesilmez. İçerik yine başlıkla aynı hizada başlar. |
 | **Kaydırma çubuğu** | Sistemin çubuğudur. Yeniden çizilmez, yalnızca rengi uyar. |
 | **Dar kap** | Kabının genişliğini doldurur. Yazılar alt satıra iner, alan uzamaz ve içi kayar. |
 | **Uzun metin** | Alanın içinde kayar. Devamı olduğunu kenardaki çizgi gösterir. |
@@ -235,7 +226,7 @@ Olduğu gibi çalışır. Her derlemede denenir.
 
 {% code title="ScrollAreaExample.tsx" %}
 ```tsx
-import { Card, Heading, ScrollArea, Stack, Text } from '@tofygo/react';
+import { Card, Heading, List, ListItem, ScrollArea, Stack } from '@tofygo/react';
 
 const words = ['apple', 'backpack', 'bicycle', 'bottle', 'bread', 'bridge', 'camera', 'clock', 'flower', 'key', 'map', 'orange'];
 
@@ -245,11 +236,11 @@ export default function Example() {
       <Stack gap="sm">
         <Heading level={3}>Words</Heading>
         <ScrollArea label="Words" maxHeight="sm">
-          <Stack gap="sm">
+          <List>
             {words.map((word) => (
-              <Text key={word}>{word}</Text>
+              <ListItem key={word} size="md" title={word} />
             ))}
-          </Stack>
+          </List>
         </ScrollArea>
       </Stack>
     </Card>
@@ -264,7 +255,7 @@ export default function Example() {
 
 {% code title="ScrollAreaExample.tsx" %}
 ```tsx
-import { Card, Heading, ScrollArea, Stack, Text } from '@tofygo/react-native';
+import { Card, Heading, List, ListItem, ScrollArea, Stack } from '@tofygo/react-native';
 
 const words = ['apple', 'backpack', 'bicycle', 'bottle', 'bread', 'bridge', 'camera', 'clock', 'flower', 'key', 'map', 'orange'];
 
@@ -274,11 +265,11 @@ export default function Example() {
       <Stack gap="sm">
         <Heading level={3}>Words</Heading>
         <ScrollArea label="Words" maxHeight="sm">
-          <Stack gap="sm">
+          <List>
             {words.map((word) => (
-              <Text key={word}>{word}</Text>
+              <ListItem key={word} size="md" title={word} />
             ))}
-          </Stack>
+          </List>
         </ScrollArea>
       </Stack>
     </Card>
@@ -295,9 +286,9 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `children` (zorunlu) | `ReactNode` |  | Kayan içerik. |
+| `children` (zorunlu) | `ReactNode` |  | Kaba sığmayınca kayar. Devamı olan uçta düz bir çizgi belirir. |
 | `label` (zorunlu) | `string` |  | Alanın adı: "Word list". Klavyeyle gelen ve ekran okuyucu kullanan duyar. |
-| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Kayma yönü. |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | `horizontal` içerik kendi genişliğinde durur, sığmak için sıkışmaz. |
 | `maxHeight` | `'sm' \| 'md' \| 'lg'` | `'md'` | Dikeyde en büyük yükseklik: 200, 320 ya da 480 px. |
 
 <details>
@@ -321,21 +312,22 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ScrollArea okur: 7 bileşen token'ı</summary>
+<summary>ScrollArea okur: 8 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `scroll-area.edge` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
-| `scroll-area.height.sm` | 200 px |  |
-| `scroll-area.height.md` | 320 px |  |
-| `scroll-area.height.lg` | 480 px |  |
+| `list-item.bleed` | 12 px | `inner.md` |
+| `scroll-area.edge` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `scroll-area.height.sm` | 200 px | `ref.size.200` |
+| `scroll-area.height.md` | 320 px | `ref.size.320` |
+| `scroll-area.height.lg` | 480 px | `ref.size.480` |
 | `scroll-area.line` | 2 px | `line-width.divider` |
 | `scroll-area.radius` | 16 px | `radius.inner` |
-| `scroll-area.thumb` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `scroll-area.thumb` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.fade`
+Doğrudan okuduğu anlamsal değerler: `line-width.focus` `motion.fade` `offset.focus`
 
 ## Yakın bileşenler
 

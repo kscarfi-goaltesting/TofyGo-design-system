@@ -5,6 +5,7 @@ tone: finale
 keywords:
   - "PassportPage"
   - "pasaport sayfası damgalar"
+  - "collection rewards stamps cities"
   - "Yolculuk"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # PassportPage
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/passport-page--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuğun pasaport ekranında.
+- Yeni kazanılan damga sayfaya basılırken.
+- Raporda bitirilen şehirler gösterilirken.
 
 ## Canlı örnek
 
@@ -34,31 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/passport-page--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuğun pasaport ekranında.
-- Yeni kazanılan damga sayfaya basılırken.
-- Raporda bitirilen şehirler gösterilirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir damga gösterilecekse: [Stamp](stamp.md)
 - Şehirler arası yol gösterilecekse: [JourneyMap](journey-map.md)
 - Gelinen günler gösterilecekse: [VisitedDays](visited-days.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -165,7 +154,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | Telefonda iki damga yan yana durur ve yerinin onda dokuzunu doldurur. Dört damga ilk ekrana sığar. |
+| **Dar kap** | Telefonda iki damga yan yana durur ve yerinin onda dokuzunu doldurur. Dört damga ilk ekrana sığar. Tablette dört damgaya kadar sayfa yine ikişer dizilir, damgalar 240 px’e büyür. İkişer sayfada damgalar daha az kayar, satırların arası açılmaz. |
 | **Geniş sayfa** | Damga da büyür: 600 px’te en çok 160, 840 px’te en çok 240 px. En büyük boyda baskının dokusu görünür. |
 | **Kâğıt ekranın içinde** | Sayfa kart gibi durmaz. Zemini, köşesi ve iç boşluğu kalkar, yazılar ekranın başlığıyla hizalanır. |
 | **Yeni damga** | `newStamp` verildikçe mürekkep halkası kalır. Çocuk sayfayı gördükten sonra verilmez. |
@@ -423,28 +412,30 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>PassportPage okur: 29 bileşen token'ı</summary>
+<summary>PassportPage okur: 31 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `passport-page.column.md` | 128 px |  |
-| `passport-page.column.lg` | 160 px |  |
-| `passport-page.column.xl` | 200 px |  |
+| `passport-page.column.md` | 128 px | `ref.size.128` |
+| `passport-page.column.lg` | 160 px | `ref.size.160` |
+| `passport-page.column.xl` | 200 px | `ref.size.200` |
+| `passport-page.drop.narrow` | 0.5 |  |
+| `passport-page.drop.wide` | 1 |  |
 | `passport-page.fill` | 0.9 |  |
 | `passport-page.gap.md` | 16 px | `space.sm` |
 | `passport-page.gap.lg` | 24 px | `space.md` |
-| `passport-page.gap.xl` | 40 px |  |
+| `passport-page.gap.xl` | 40 px | `ref.size.40` |
 | `passport-page.head-gap` | 8 px | `space.xs` |
 | `passport-page.max-width` | 1280 px | `size.content.wide` |
 | `passport-page.name.md` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 | `passport-page.name.lg` | Atkinson Hyperlegible Next 700, 18/1.5 | `type.body-strong` |
-| `passport-page.name.xl` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
+| `passport-page.name.xl` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `passport-page.new` | `#ffd966` | `fill.accent.default` |
 | `passport-page.new-ring` | 40 |  |
 | `passport-page.note.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `passport-page.note.lg` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `passport-page.note.xl` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
-| `passport-page.pressed` | açık `#ffe7bf`, koyu `#3a2462` | `tone.record.emblem` |
+| `passport-page.pressed` | açık `#ffe7bf`, koyu `#241640` | `tone.record.emblem` |
 | `passport-page.radius` | 16 px | `radius.inner` |
 | `passport-page.row-gap` | 24 px | `space.md` |
 | `passport-page.text-gap.md` | 8 px | `space.xs` |
@@ -453,9 +444,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `stamp.line.md` | 2 px | `line-width.control` |
 | `stamp.line.lg` | 3 px | `line-width.selected` |
 | `stamp.line.xl` | 3 px | `line-width.selected` |
-| `stamp.size.md` | 96 px |  |
-| `stamp.size.lg` | 160 px |  |
-| `stamp.size.xl` | 240 px |  |
+| `stamp.size.md` | 96 px | `ref.size.96` |
+| `stamp.size.lg` | 160 px | `ref.size.160` |
+| `stamp.size.xl` | 240 px | `ref.size.240` |
 
 </details>
 

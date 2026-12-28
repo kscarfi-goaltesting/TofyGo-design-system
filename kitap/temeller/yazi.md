@@ -12,6 +12,8 @@ keywords:
 
 # Yazı
 
+[Yazı ölçeğini Storybook'ta canlı görün](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-yazi--belge#olcek)
+
 ## İki yazı tipi
 
 <figure><img src="../.gitbook/assets/sema/yazi/iki-yazi.svg" alt="Baloo 2 başlıkta, Atkinson Hyperlegible Next kalan her şeyde"></figure>

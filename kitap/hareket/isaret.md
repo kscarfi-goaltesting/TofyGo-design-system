@@ -11,6 +11,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # İşaretin basması
 
+[Hareketi Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge#tarif)
+
 <figure><img src="../.gitbook/assets/sema/hareket/isaret.svg" alt="Tik eğik gelir, düz oturur."></figure>
 
 **Yeri:** Seçimde ve cevap anında.
@@ -23,7 +25,7 @@ Süre ve eğri elle yazılmaz. İki platform da aynı adı okur.
 | --- | --- | --- |
 | `motion.check` | 180 ms settle | Onay işareti, radyo noktası |
 | `motion.fade` | 150 ms lift | Belirme, görsel yüklenmesi |
-| `tilt.mark` | çocuk 8, yetişkin 0 | İşaret damga gibi eğik gelir, düz oturur |
+| `tilt.mark` | çocuk 8, yetişkin 0 | İşaret damga gibi eğik gelir, düz oturur |
 | `scale.mark` | 0.6 | İşaret küçük gelir, yerine oturur |
 
 ## Kod
@@ -110,5 +112,3 @@ export default function Mark() {
 {% hint style="info" %}
 Cihazda hareket azaltma açıksa bu hareket kendiliğinden kısalır. Ayrıca kod yazmanız gerekmez.
 {% endhint %}
-
-[Hareketi Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge)

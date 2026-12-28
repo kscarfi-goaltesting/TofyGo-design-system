@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "Toast"
   - "kısa bildirim geçici mesaj"
+  - "snackbar notification saved message"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Toast
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 11 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/toast--belge) |
+
+## Ne zaman kullanılır
+
+- İş bitti ve ekranda başka bir işareti yok: "Report saved".
+- Bir iş geri alınabilir: "Word taken out", "Bring it back".
 
 ## Canlı örnek
 
@@ -35,32 +41,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 11 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/toast--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- İş bitti ve ekranda başka bir işareti yok: "Report saved".
-- Bir iş geri alınabilir: "Word taken out", "Bring it back".
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bilgi okunmadan gitmemeliyse: [Alert](alert.md)
 - Sayfanın tamamını ilgilendiriyorsa: [Banner](banner.md)
 - Yanıt bekleniyorsa: [Dialog](dialog.md)
 - Bir cevabın sonucuysa: [FeedbackBar](feedback-bar.md)
 - Bir alanın hatasıysa: [TextField](text-field.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -159,11 +148,12 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Kurulum** | `ToastProvider` uygulamanın kökünde bir kez durur. Haber `useToast().show(...)` ile verilir. |
-| **Yer** | Ekranın üstünde, ortada durur. Ana buton her zaman alttadır, haber onu örtmez. |
+| **Yer** | Ekranın üstünde, ortada durur. Telefonda ana buton alttadır, haber onu örtmez. Geniş ekranda da ortadadır: sağ üstte sayfanın ana butonu durur, pencere kapanınca odak ona döner. |
 | **Süre** | Altı saniye. Dokunurken, üstündeyken ya da odaktayken beklenir. `duration` verilirse o geçerlidir. |
 | **İçinde iş varsa** | Web’de kapatılana kadar durur. Native’de on saniye durur, ekran okuyucu açıkken o da kapanmaz. |
 | **Sıra** | Aynı anda tek haber görünür, öbürleri sırada bekler. Aynı kimlikle verilen haber yerinde yenilenir. |
 | **Kapatma** | Kapat butonu, Esc ya da yukarı itmek kapatır. |
+| **Kitle** | Haber, onu çağıran ekranın kitlesiyle görünür. Yetişkin ekranından gelen büyük yazılmaz, çocuk ekranında kırmızı haber uyarır. |
 | **Pencere açıkken** | Haber en üstteki pencerenin üstünde görünür. Pencere kapanınca süresi baştan başlamadan sayfada kalır. |
 | **React dışından** | `createToastQueue()` ile açılan sıra `queue` olarak verilir; haber bir servis dosyasından da gösterilir. |
 | **Dar kap** | Ekranın iki kenarından içeride durur, iş butonu yazının altına iner. |
@@ -176,7 +166,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Gelince** | Yukarıdan iner ve belirir. | `motion.open` `motion.fade` |
-| **Gidince** | Yukarı çıkar ve solar. | `motion.close` `motion.fade` |
+| **Gidince** | Yukarı çıkar ve solar. İnerken kapatılırsa bulunduğu yerden döner. | `motion.close` `motion.fade` |
+| **Sırada haber varsa** | Öndeki gidince sıradaki yukarıdan iner. İki haber üst üste durmaz. | `motion.open` `motion.fade` |
 | **Parmakla itince** | Parmağı izler. Üçte biri gittiyse kapanır, yoksa yerine döner. | `motion.open` |
 | **Azaltılmış harekette** | Kaymaz, yerinde belirir ve solar. | `motion.fade` |
 
@@ -205,6 +196,18 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
   transition:
     transform var(--tg-motion-close),
     opacity var(--tg-motion-close);
+}
+
+/* Sırada haber varsa */
+.toast__panel {
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1));
+  }
 }
 
 /* Parmakla itince */
@@ -245,6 +248,9 @@ const t = useTokens(); // bileşenin içinde
     transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
   ]}
 />
+
+// Sırada haber varsa
+<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
 
 // Parmakla itince
 <Animated.View
@@ -369,10 +375,10 @@ Kısa haber. Aynı anda bir tane görünür; dokunulurken kapanmaz.
 | --- | --- | --- | --- |
 | `title` (zorunlu) | `string` |  | Ne olduğu, bir cümle: "Report saved". |
 | `onClose` | `() => void` |  | Kapatma butonuna basılınca. |
-| `description` | `string` |  | İkinci cümle: ne yapılacağı. |
-| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger' \| 'neutral'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
 | `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
-| `action` | `{ label: string; onPress: () => void }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
+| `description` | `string` |  | İkinci cümle: ne yapılacağı. |
+| `tone` | `'correct' \| 'not-yet' \| 'danger' \| 'info' \| 'neutral'` | `'neutral'` | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
+| `action` | `{ label: string; onPress: () => void; }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
 
 ### ToastProvider
 
@@ -382,6 +388,19 @@ Haberlerin çizildiği yer. Uygulamanın kökünde, AppProvider'ın içinde bir 
 | --- | --- | --- | --- |
 | `children` (zorunlu) | `ReactNode` |  | Uygulamanın tamamı. Kökte bir kez, `AppProvider` içinde durur. |
 | `queue` | `ToastQueue<ToastContent>` |  | React dışından da haber göstermek için: `const toasts = createToastQueue<ToastContent>()`. |
+
+### ToastContent
+
+`useToast().show(...)` ile verilen haber.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `title` (zorunlu) | `string` |  | Ne olduğu, bir cümle: "Report saved". |
+| `description` | `string` |  | İkinci cümle: ne yapılacağı. |
+| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger' \| 'neutral'` |  | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
+| `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
+| `action` | `{ label: string; onPress: () => void }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
+| `audience` | `'child' \| 'adult'` |  | Kime söyleniyor? `useToast`, onu çağıran ekranın kitlesini kendi yazar. React dışından gösterilen haberde uygulamanınki geçerlidir. |
 
 ### ToastQueue
 
@@ -436,18 +455,6 @@ Haber gösterirken verilebilecekler.
 | `duration` | `number \| null` |  |  |
 | `hasAction` | `boolean` |  | İçinde iş olan haber daha uzun kalır. Verilmezse haberin kendi `action` alanına bakılır. |
 
-### ToastContent
-
-`useToast().show(...)` ile verilen haber.
-
-| Prop | Tip | Varsayılan | Ne yapar |
-| --- | --- | --- | --- |
-| `title` (zorunlu) | `string` |  | Ne olduğu, bir cümle: "Report saved". |
-| `description` | `string` |  | İkinci cümle: ne yapılacağı. |
-| `tone` | `'info' \| 'correct' \| 'not-yet' \| 'danger' \| 'neutral'` |  | Anlamı ve rengi. Rengin yanında hep ikon ya da kelime durur. `danger` kendiliğinden kapanmaz ve yalnızca yetişkin ekranında görünür. |
-| `icon` | `IconData` |  | Verilmezse tonun kendi ikonu kullanılır. |
-| `action` | `{ label: string; onPress: () => void }` |  | Haberin içindeki iş. Aynı iş ekranda da bulunur. |
-
 <details>
 
 <summary>Bütün bileşenlerde bulunan prop'lar</summary>
@@ -473,10 +480,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `toast.border` | açık `#8066b4`, koyu `#9c86cc` | `border.overlay` |
-| `toast.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
-| `toast.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
-| `toast.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.overlay` |
+| `toast.border` | açık `#8066b4`, koyu `#9c86cc` | `border.overlay` |
+| `toast.danger-border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
+| `toast.danger-fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
+| `toast.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.overlay` |
 | `toast.margin` | 16 px | `space.sm` |
 | `toast.padding` | 16 px | `space.sm` |
 | `toast.radius` | 24 px | `radius.card` |

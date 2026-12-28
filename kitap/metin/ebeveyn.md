@@ -29,7 +29,7 @@ Ebeveyn iki şey sorar: nasıl gidiyor, ben ne yapabilirim? Metin bu iki soruya 
 
 ## Silme ve hesap
 
-Silme işlemi ne silineceğini ve geri gelip gelmeyeceğini söyler. Rengi kırmızı değildir; çöp kutusu ikonu ve fiil anlatır.
+Silme işlemi ne silineceğini ve geri gelip gelmeyeceğini söyler. Butonu kırmızıdır, yanında çöp kutusu ikonu durur. Yalnızca *Delete* yazmak yetmez: *Delete Ada’s reports*. Bu kırmızıyı yalnızca yetişkin görür.
 
 {% content-ref url="../ekranlar/ebeveyn-raporu.md" %}
 [../ekranlar/ebeveyn-raporu.md](../ekranlar/ebeveyn-raporu.md)

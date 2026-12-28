@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "LoadingState"
   - "yükleniyor bekleme ekranı"
+  - "loading screen splash wait"
   - "Durum"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # LoadingState
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/loading-state--belge) |
+
+## Ne zaman kullanılır
+
+- Bütün ekran ya da bütün kart yoldayken.
+- Beklemenin bir saniyeyi geçebileceği yerde.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/loading-state--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bütün ekran ya da bütün kart yoldayken.
-- Beklemenin bir saniyeyi geçebileceği yerde.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Gelecek içeriğin biçimi belliyse: [Skeleton](skeleton.md)
 - Yalnızca bir buton ya da küçük bir parça bekliyorsa: [Spinner](spinner.md)
 - Ne kadarının bittiği sayılabiliyorsa: [ProgressBar](progress-bar.md)
 - Bağlantı yoksa: [OfflineState](offline-state.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -172,6 +161,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Geri** | "You can wait or go back" yazıyorsa ekranda gerçekten bir geri yolu olmalı: `action` ya da üstteki geri butonu. |
 | **`phase`** | Yalnızca belge ve görsel test içindir: saati beklemeden o anı çizer. Ürün ekranında verilmez. |
 | **Dar kap** | Ortalı durur, cümle kalan yere sarılır. Pati küçülmez. |
+| **Yatay telefon** | Ekran 480 pikselden kısaysa çizim başlığın yanına geçer. |
 | **Uzun metin** | Başlık ve yardım cümlesi alt satıra iner, kesilmez. |
 
 ## Hareket
@@ -359,8 +349,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | --- | --- | --- |
 | `loading-state.gap` | 24 px | `space.md` |
 | `loading-state.padding` | 32 px | `space.lg` |
-| `loading-state.size` | 128 px |  |
-| `spinner.size.lg` | 96 px |  |
+| `loading-state.size` | 128 px | `ref.size.128` |
+| `spinner.size.lg` | 96 px | `ref.size.96` |
 
 </details>
 

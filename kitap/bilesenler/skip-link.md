@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "SkipLink"
   - "içeriğe geç atlama bağlantısı"
+  - "skip to content keyboard accessibility"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SkipLink
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | Yalnızca React | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | Yalnızca React | Çocuk ve Yetişkin | [Storybook'ta 2 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/skip-link--belge) |
+
+## Ne zaman kullanılır
+
+- Her web sayfasında, gövdenin ilk öğesi olarak.
+- İçerikten önce menü, arama ya da üst çubuk varsa.
 
 ## Canlı örnek
 
@@ -29,29 +35,10 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 2 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/skip-link--belge)
-
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Her web sayfasında, gövdenin ilk öğesi olarak.
-- İçerikten önce menü, arama ya da üst çubuk varsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Uygulamada: ekran okuyucu başlıktan başlığa kendisi atlar: [PageHeader](page-header.md)
 - Sayfanın içinde bir bölüme gidilecekse: [Link](link.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -156,7 +143,33 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Tab ile gelince ve gidince** | Ekranın üstünden iner ve belirir. Odak gidince aynı yoldan döner. | `motion.open` `motion.fade` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="skip-link.css" %}
+```css
+/* Tab ile gelince ve gidince */
+.skip-link__panel {
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(calc(var(--tg-offset-enter) * -1));
+  }
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -240,17 +253,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `skip-link.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `skip-link.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `skip-link.height` | 56 px | `size.control.lg` |
 | `skip-link.inset` | 16 px | `space.sm` |
 | `skip-link.padding` | 24 px | `space.md` |
 | `skip-link.radius` | 20 px | `radius.control.lg` |
-| `skip-link.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `skip-link.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `skip-link.type` | Atkinson Hyperlegible Next 700, 20/1.2 | `type.control.lg` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `layer.skip-link` `line-width.control` `motion.fade`
+Doğrudan okuduğu anlamsal değerler: `layer.skip-link` `line-width.control` `motion.fade` `motion.open`
 
 ## Yakın bileşenler
 

@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "DatePicker"
   - "tarih seçici tarih alanı takvim"
+  - "date field birthday calendar input"
   - "Form"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # DatePicker
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/date-picker--belge) |
+
+## Ne zaman kullanılır
+
+- Formda tek bir gün sorulur: rapor günü, ilk ders.
+- Kişi tarihi ezbere bilebilir ya da takvime bakmak isteyebilir.
+- Seçilebilecek günlerin bir sınırı vardır.
 
 ## Canlı örnek
 
@@ -34,32 +41,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/date-picker--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Formda tek bir gün sorulur: rapor günü, ilk ders.
-- Kişi tarihi ezbere bilebilir ya da takvime bakmak isteyebilir.
-- Seçilebilecek günlerin bir sınırı vardır.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Takvim hep açık duracaksa: [Calendar](calendar.md)
+- İki gün arasındaki aralık sorulacaksa: [DateRangePicker](date-range-picker.md)
 - Günün saati sorulacaksa: [TimePicker](time-picker.md)
 - "Bu hafta" ve "geçen hafta" gibi hazır seçenekler yetiyorsa: [SegmentedControl](segmented-control.md)
 - Çocuğun gezdiği günler gösterilecekse: [VisitedDays](visited-days.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -198,7 +188,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dil** | Türkçede gün önce yazılır: 23.12.2026. İngilizcede ay önce yazılır: 12/23/2026. |
 | **Dar pencere** | Takvim alttan gelen panelde açılır. Haftanın yedi günü 360 px telefonda da yan yanadır. 336 px altında gün, ay ve yıl ayrı seçilir. |
 | **Sınırlar** | `min` ve `max` hem yazılan tarihte hem takvimde geçerlidir. |
-| **Genişlik** | En çok 280 px olur. Tarih kısadır, uzun alan başka bir şey bekletir. |
+| **Genişlik** | Telefonda öbür alanlarla aynı yerde biter. 480 px’ten geniş kapta en çok 280 px olur: tarih kısadır, uzun alan başka bir şey bekletir. |
+| **Alçak ekran** | Yatay telefonda takvimin tamamı sığmaz. Panel seçili günü, seçim yoksa bugünü göstererek açılır. |
 | **Çocuk bilgisi** | Çocuğun doğum tarihi çocuktan istenmez. |
 | **Uzun metin** | Yazılan tarih kısadır, tek satırda kalır. Etiket ve mesaj alt satıra iner. |
 | **Boş hâl** | Alanda örnek biçim görünür: MM/DD/YYYY. Uygulamaya `null` gider. |
@@ -207,7 +198,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Takvim açılınca** | Panel alandan aşağı iner. Dar pencerede alttan gelir. | `motion.open` `motion.sheet` `motion.fade` |
+| **Takvim açılınca** | Panel alandan büyüyerek açılır. Dar pencerede alttan gelir. | `motion.open` `motion.sheet` `motion.fade` |
 | **Gün seçilince** | Panel geldiği yere döner, odak butonda kalır. | `motion.close` |
 | **Azaltılmış harekette** | Panel yerinde belirir. | `motion.reduced` |
 
@@ -219,14 +210,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```css
 /* Takvim açılınca */
 .date-picker__panel {
+  transform-origin: var(--trigger-anchor-point, center);
   transition:
     transform var(--tg-motion-open),
     opacity var(--tg-motion-fade);
 
   @starting-style {
     opacity: 0;
-    transform: translateY(calc(var(--tg-offset-enter) * -1));
+    transform: scale(var(--tg-overlay-scale));
   }
+}
+
+.date-picker__panel[data-closing] {
+  opacity: 0;
+  transform: scale(var(--tg-overlay-scale));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-fade);
 }
 
 /* Gün seçilince */
@@ -293,12 +293,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, transitions, useTokens } from '@tofygo/react-native';
+import { transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Takvim açılınca
-<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View
+  style={[
+    { transformOrigin: origin, opacity: open ? 1 : 0, transform: [{ scale: open ? 1 : t.overlay.scale }] },
+    transitions([open ? t.motion.open : t.motion.close, 'transform'], [t.motion.fade, 'opacity']),
+  ]}
+/>
 
 // Gün seçilince
 <Animated.View
@@ -481,6 +486,7 @@ export default function Example() {
 | `max` | `DayString` |  | Seçilebilen son gün. |
 | `isUnavailable` | `(day: DayString) => boolean` |  | Seçilemeyen günler için `true` döndürür. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
@@ -491,7 +497,7 @@ export default function Example() {
 | `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
-| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+| `required` | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. Yalnızca React. |
 
 <details>
 
@@ -518,7 +524,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `calendar.day.md` | 48 px | `size.control.md` |
-| `date-picker.max-width` | 280 px |  |
+| `date-picker.max-width` | 280 px | `ref.size.280` |
 | `date-picker.panel-padding` | 16 px | `space.sm` |
 
 </details>

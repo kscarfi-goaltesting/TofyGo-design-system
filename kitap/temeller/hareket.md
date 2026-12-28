@@ -11,6 +11,8 @@ keywords:
 
 # Hareket
 
+[Eğrileri ve cevap anını Storybook'ta oynatın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge)
+
 ## Dört eğri
 
 Pati yürürken ne yapıyorsa arayüz de onu yapar.

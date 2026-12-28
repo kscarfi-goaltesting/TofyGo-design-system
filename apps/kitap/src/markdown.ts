@@ -1,9 +1,11 @@
 // GitBook Markdown'ını HTML'e çevirir: bloklar, kart tablosu, görseller, kod.
 import { existsSync, readFileSync } from 'node:fs';
 import { emblemShape } from '@ds/brand';
+import manifest from '@ds/motion/manifest.json' with { type: 'json' };
 import MarkdownIt from 'markdown-it';
 import { createCssVariablesTheme, createHighlighter } from 'shiki';
 import { root } from '../../../scripts/lib/components.ts';
+import { fold } from '../../../scripts/lib/fold.ts';
 import { emblemMarkup } from './amblem.ts';
 import { address, type Tone } from './sayfalar.ts';
 import { isLit } from './sema.ts';
@@ -21,6 +23,8 @@ export interface Page {
   icon: string;
   tone: Tone;
   generated: boolean;
+  /** Listesi süzülen sayfada alanın içindeki örnek. */
+  filter: string | undefined;
   keywords: string[];
   /** Ön bilgisiz gövde. */
   source: string;
@@ -109,7 +113,7 @@ export const emblemSymbol = `<svg class="gizli" aria-hidden="true"><symbol id="p
 export function sizeOf(file: string): [number, number] {
   const data = readFileSync(file);
   if (file.endsWith('.svg')) {
-    const box = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(data.toString('utf8'));
+    const box = /viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/.exec(data.toString('utf8'));
     if (!box) throw new Error(`${file}: viewBox yok`);
     return [Math.round(Number(box[1])), Math.round(Number(box[2]))];
   }
@@ -168,6 +172,12 @@ function drawing(path: string, alt: string): string {
 }
 const isDrawing = (path: string) => path.startsWith('sema/') && !path.startsWith('sema/kapak/');
 
+/** Karakterin karesindeki saydam pay, o hareketin kendi kaydından. */
+const marginOf = (path: string): string => {
+  const { top = 0, bottom = 0, start = 0 } = manifest.motions.find(({ name }) => path === `tofy/${name}.svg`)?.trim ?? {};
+  return ` style="--_pay-ust: ${top}; --_pay-alt: ${bottom}; --_pay-bas: ${start}"`;
+};
+
 function figure(html: string, context: Context): string {
   const source = /<img src="([^"]+)" alt="([^"]*)"/.exec(html);
   if (!source) throw new Error(`${context.page.path}: figure içinde görsel yok`);
@@ -176,7 +186,7 @@ function figure(html: string, context: Context): string {
   const dark = /<source srcset="([^"]+)"/.exec(html)?.[1];
   const caption = /<figcaption>(?:<p>)?(.*?)(?:<\/p>)?<\/figcaption>/s.exec(html)?.[1];
   const kind = isDrawing(path) ? 'sema' : path.startsWith('tofy/') ? 'tofy' : path.startsWith('cizim/') ? 'cizim' : 'ekran';
-  return `<figure class="gorsel" data-tur="${kind}">${isDrawing(path) ? drawing(path, alt) : pair(context.up, path, alt, dark && assetOf(context, dark))}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+  return `<figure class="gorsel" data-tur="${kind}"${kind === 'tofy' ? marginOf(path) : ''}>${isDrawing(path) ? drawing(path, alt) : pair(context.up, path, alt, dark && assetOf(context, dark))}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
 }
 
 // ─── Kartlar ───────────────────────────────────────────────────────
@@ -222,10 +232,14 @@ const highlight = (code: string, lang: string) =>
     .codeToHtml(code, { lang: lang || 'text', theme: 'tofygo' })
     .replace(/^<pre[^>]*><code>|<\/code><\/pre>$/g, '')
     .replace(/<span style="color:var\(--kod-([\w-]+)\)">(.*?)<\/span>/g, (_, name: string, text: string) => (shades[name] ? `<span class="k-${shades[name]}">${text}</span>` : text))
-    .replace(/<span class="line">(.*?)<\/span>(?=\n|$)/g, '$1');
+    // Satırın girintisi yanında durur: sığmayan satır onun altından sürer. Derin girinti dar ekranda yeri tüketmez.
+    .replace(/<span class="line">(.*?)<\/span>(\n|$)/g, (_, line: string, end: string) => {
+      const indent = Math.min(textOf(line).search(/\S|$/), 10);
+      return `<span class="satir"${indent ? ` style="--g:${indent}"` : ''}>${line}${end}</span>`;
+    });
 
-/** Türkçe harfleri sadeleştirir: `Yazı ve düzen` → `yazi-ve-duzen`. Arama da aynı işi görür. */
-export const fold = (text: string) => text.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
+export { fold };
+/** `Yazı ve düzen` → `yazi-ve-duzen` */
 export const slugOf = (text: string) => fold(text).replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function pageAt(context: Context, href: string): Page {
@@ -282,6 +296,12 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
     token.attrSet('href', href);
     if (outside) token.attrSet('data-disari', '');
     return self.renderToken(tokens, index, options);
+  };
+  // Uzun bileşen adı dar ekranda büyük harfinden bölünür: "KeyboardAwareForm" iki kelimedir.
+  const words = md.renderer.rules.text!;
+  md.renderer.rules.text = (tokens, index, options, env, self) => {
+    const text = words(tokens, index, options, env, self);
+    return tokens[index - 1]?.type === 'link_open' ? text.replace(/(?<=[a-z])(?=[A-Z])/g, '<wbr>') : text;
   };
   md.renderer.rules.code_inline = (tokens, index) => {
     const { content } = tokens[index]!;
@@ -364,19 +384,27 @@ export function render(page: Page, pages: Map<string, Page>, up: string): Render
   /** Canlı örnek: önce görseli durur, istenince çerçevesi yüklenir. */
   const live = (url: string, platform: string) => {
     const { href } = hrefOf(context, url);
-    const story = new URL(url).searchParams.get('id')!;
+    const { searchParams } = new URL(url);
+    const story = searchParams.get('id')!;
     const native = url.includes('/native/');
+    // Telefon için çizilen ekran geniş sayfada da telefon genişliğindedir: kullanılmayacağı bir boyda gösterilmez.
+    const phone = native || searchParams.get('device') === 'phone';
     // Telefon kapağıyla aynı olan kapak saklanmaz, onun yerine telefon kapağı durur.
     const shot = (ending: string) => pair(up, `kapak/${story}${existsSync(`${assets}kapak/${story}${ending}.png`) ? ending : '-dar'}.png`, '');
-    const picture = native ? shot('-native') : `<span class="genis">${shot('')}</span><span class="dar">${shot('-dar')}</span>`;
-    return `<div class="canli" data-adres="${href.replaceAll('&', '&amp;')}" data-ad="${attribute(page.title)}${platform ? `, ${platform}` : ''}"${native ? ' data-telefon' : ''}><a class="canli__kapak" href="${href.replaceAll('&', '&amp;')}"><span class="canli__resim">${picture}</span><span class="canli__ac">${icon('play')} Canlı aç</span></a></div>`;
+    const picture = native ? shot('-native') : phone ? shot('-dar') : `<span class="genis">${shot('')}</span><span class="dar">${shot('-dar')}</span>`;
+    return `<div class="canli" data-adres="${href.replaceAll('&', '&amp;')}" data-ad="${attribute(page.title)}${platform ? `, ${platform}` : ''}"${phone ? ' data-telefon' : ''}><a class="canli__kapak" href="${href.replaceAll('&', '&amp;')}"><span class="canli__resim">${picture}</span><span class="canli__ac">${icon('play')} Canlı aç</span></a></div>`;
   };
 
+  // Süzülen sayfada her satırın kimliği adıdır: arama doğrudan o satıra götürür.
+  const drawn = parse(page.source, page.path).map(node).join('');
+  const html = page.filter ? drawn.replace(/<tr>(?=\s*<th scope="row"><code>([\w.-]+)<\/code>)/g, '<tr id="$1">') : drawn;
   // Her h2 kendi bölümünü açar.
-  const html = parse(page.source, page.path).map(node).join('');
   const [before, ...rest] = html.split(/(?=<h2 id=)/);
-  return { html: before + rest.map((part) => `<section class="bolum">${part}</section>`).join(''), headings, questions };
+  return { html: before + (page.filter ? filterBox(page.filter) : '') + rest.map((part) => `<section class="bolum">${part}</section>`).join(''), headings, questions };
 }
+
+/** Listenin süzgeci. Betik yoksa görünmez, liste açılır bölümleriyle durur. */
+const filterBox = (example: string) => `<div class="suzgec yalniz-js"><label for="suzgec">Listede süzün</label><input type="search" id="suzgec" placeholder="${attribute(example)}" aria-describedby="suzgec-soz" autocomplete="off" spellcheck="false"><p id="suzgec-soz" role="status"></p></div>`;
 
 /** Bloğun içindeki düz yazı. */
 const raw = (block: Block): string => block.children.map((child) => (typeof child === 'string' ? child : raw(child))).join('\n');
@@ -396,6 +424,6 @@ const labelled = (html: string) =>
 
 const langs: Record<string, string> = { tsx: 'TSX', css: 'CSS', bash: 'Terminal', html: 'HTML', js: 'JavaScript', json: 'JSON', yaml: 'YAML', text: 'Metin' };
 function codeBox(code: string, lang: string, title?: string): string {
-  return `<figure class="kod" data-theme="dark"><figcaption><span>${title ?? langs[lang] ?? lang}</span><button type="button" class="dugme dugme--sessiz yalniz-js" data-kopyala>${icon('copy')}<span>Kopyala</span></button></figcaption><pre tabindex="0"><code>${highlight(code, lang)}</code></pre></figure>`;
+  return `<figure class="kod" data-theme="dark"><figcaption><span>${title ?? langs[lang] ?? lang}</span><button type="button" class="dugme dugme--sessiz yalniz-js" data-kopyala>${icon('copy')}<span>Kopyala</span></button></figcaption><pre><code>${highlight(code, lang)}</code></pre></figure>`;
 }
 export const textOf = plain;

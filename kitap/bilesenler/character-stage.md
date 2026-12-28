@@ -5,6 +5,7 @@ tone: page
 keywords:
   - "CharacterStage"
   - "ayı karakter sahne"
+  - "mascot bear character animation lottie"
   - "Tofy"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # CharacterStage
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Tofy](grup-tofy.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Tofy](grup-tofy.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/character-stage--belge) |
+
+## Ne zaman kullanılır
+
+- Karşılamada, boş ekranda, ipucunda ve gün sonunda.
+- Cevapta ve kutlamada: FeedbackBar ile Celebration onu kendisi getirir.
+- Tam ekran anda bir pozla: elinde valiz ya da harita.
 
 ## Canlı örnek
 
@@ -35,33 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/character-stage--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Karşılamada, boş ekranda, ipucunda ve gün sonunda.
-- Cevaptan sonra, FeedbackBar içinde kendiliğinden.
-- Görev ve şehir kutlamasında, Celebration içinde kendiliğinden.
-- Tam ekran anlarda bir pozla: elinde pasaport, valiz ya da harita.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bir şey bekleniyorsa: [Spinner](spinner.md)
 - Bağlantı koptuysa: haritalı Tofy onun içindedir: [OfflineState](offline-state.md)
 - Bir hata ya da silme uyarısı varsa: [Alert](alert.md)
 - Tofy bir cümle söyleyecekse, yanına: [SpeechBubble](speech-bubble.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -148,7 +136,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% column width="50%" %}
 
-1. **Duran kare.** Hareket inene kadar ve azaltılmış harekette görünür.
+1. **Duran kare.** Hareket inene kadar onun ilk duruşu, azaltılmış harekette en anlamlı karesi.
 2. **Hareket.** Lottie. Bir kez oynar, sonra Tofy sakince nefes alır.
 
 {% endcolumn %}
@@ -168,9 +156,11 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Tek hareket** | Aynı anda bir Tofy oynar. İkincisi varsa duran karede bekler. |
-| **Dokununca** | Süren hareket son karesine gider. `interactive` ise Tofy el sallar; ödülü ve sayacı yoktur. |
+| **Beklerken** | Çizim inerken ve `delay` süresince Tofy hareketin başladığı duruşta durur. `peek-in` ve `pass-by` kenardan gelir: gelene kadar sahne boştur. |
+| **Bitince** | Tofy bir tur nefes alır. `stamp`, `jump`, `peek-in` ve `pass-by` son karesinde kalır: basılan iz silinmez, Tofy’nin boyu sıçramaz. |
+| **Dokununca** | Süren hareket hemen biter, `onEnd` çağrılır. `interactive` ise Tofy el sallar; ödülü ve sayacı yoktur. |
 | **Okurken** | `paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur. |
-| **Hata hâli** | Hareket inemezse duran kare kalır, Tofy hiç kaybolmaz. Yavaş ağda önce 4 KB’lık bu kare çizilir. |
+| **Hata hâli** | Hareket inemezse en anlamlı karesi kalır ve `onEnd` yine çağrılır; uygulama beklemez. Yavaş ağda önce 4 KB’lık duran kare çizilir. |
 | **Poz** | `pose` verilince Tofy elinde eşyasıyla durur: pasaport, kitap, kalem ya da şehrin simidi. `motion` da varsa önce o oynar. |
 | **Boylar** | 96, 160, 280 ve 480 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür. |
 | **Dar kap** | Kabını aşmaz, oranını koruyarak küçülür. |
@@ -321,7 +311,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `motion` | `'hello' \| 'peek-in' \| 'breathe' \| 'listen' \| 'speak' \| 'point' \| 'correct' \| 'not-yet' \| 'think' \| 'found' \| 'stamp' \| 'high-five' \| 'jump' \| 'walk' \| 'pass-by' \| 'rest'` |  | On altı hareketten biri. Hangisinin nerede kullanıldığı hareket sayfasında yazar. Yalnızca `pose` verilirse gerekmez. |
-| `pose` | `'istanbul' \| 'london' \| 'new-york' \| 'tokyo' \| 'passport' \| 'suitcase' \| 'map' \| 'waiting' \| 'reading' \| 'writing' \| 'sign'` |  | Elinde pasaport, valiz ya da haritayla, ya da oturup beklerken. `motion` da verilirse önce hareket oynar, sonra karakter bu pozda kalır. |
+| `pose` | `'istanbul' \| 'london' \| 'new-york' \| 'tokyo' \| 'welcome' \| 'loading' \| 'offline' \| 'empty' \| 'reading' \| 'writing' \| 'sign'` |  | Elinde pasaport, valiz ya da haritayla, ya da oturup beklerken. `motion` da verilirse önce hareket oynar, sonra karakter bu pozda kalır. |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 96, 160, 280 ya da 480 px. `xl` tam ekran içindir: saydam pay yer tutmaz, kısa ekranda küçülür. 96 px'ten küçük karakter yoktur. |
 | `playKey` | `string \| number` |  | Aynı hareketi yeniden oynatmak için değiştirilir. |
 | `paused` | `boolean` |  | Çocuk okurken `true`: duran kare görünür. |
@@ -351,23 +341,20 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>CharacterStage okur: 9 bileşen token'ı</summary>
+<summary>CharacterStage okur: 6 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `character-stage.size.sm` | 96 px |  |
-| `character-stage.size.md` | 160 px |  |
-| `character-stage.size.lg` | 280 px |  |
-| `character-stage.size.xl` | 480 px |  |
+| `character-stage.size.sm` | 96 px | `ref.size.96` |
+| `character-stage.size.md` | 160 px | `ref.size.160` |
+| `character-stage.size.lg` | 280 px | `ref.size.280` |
+| `character-stage.size.xl` | 480 px | `ref.size.480` |
 | `character-stage.tallest.narrow` | 0.6 |  |
 | `character-stage.tallest.wide` | 0.5 |  |
-| `character-stage.trim.bottom` | 0.08 |  |
-| `character-stage.trim.inline` | 0.16 |  |
-| `character-stage.trim.top` | 0.12 |  |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.place` `radius.card` `scale.pressed`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.place` `radius.card` `scale.pressed`
 
 ## Yakın bileşenler
 

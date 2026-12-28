@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Indicator"
   - "nokta bildirim noktası yeni işareti"
+  - "notification dot unread new marker"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Indicator
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/indicator--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuğun henüz görmediği bir şey varsa: yeni damga, yeni şehir.
+- Yetişkin ekranında okunmamış mesaj sayısını göstermek için.
+- Bir listede yeni gelen satırı ayırmak için.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/indicator--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuğun henüz görmediği bir şey varsa: yeni damga, yeni şehir.
-- Yetişkin ekranında okunmamış mesaj sayısını göstermek için.
-- Bir listede yeni gelen satırı ayırmak için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Durumun kelimeyle okunması gerekiyorsa: [Badge](badge.md)
 - Hemen bakılması gereken bir haber varsa: [Alert](alert.md)
 - Çocuğa ne kadar yol aldığını gösterecekse: [ProgressBar](progress-bar.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -86,6 +75,30 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumns %}
 
 **Neden?** Sessiz butonun kenarı görünmez. Nokta ikondan kopar ve ayrı bir şey sanılır.
+
+{% columns %}
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/by-the-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/by-the-name-yap.png" alt="Yap: Nokta, yeni olanın adının başında."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Nokta, yeni olanın adının başında.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/by-the-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/by-the-name-yapma.png" alt="Yapma: Nokta, yazılı butonun uzak köşesinde."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Nokta, yazılı butonun uzak köşesinde.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Yazılı butonun köşesi yazısından uzaktır. Nokta neyin yeni olduğunu söylemez.
 
 {% columns %}
 {% column width="50%" %}
@@ -174,7 +187,53 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Yeni bir şey olunca ve okununca** | Köşesinde küçükten büyüyüp oturur. Okununca son sayısıyla küçülür ve solar. | `motion.check` `motion.fade` |
+| **Sayı değişince** | Yalnızca sayı oturur, rozet yerinde kalır. | `motion.check` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="indicator.css" %}
+```css
+/* Yeni bir şey olunca ve okununca */
+.indicator__mark {
+  animation:
+    tg-settle var(--tg-motion-check) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Sayı değişince */
+.indicator__mark {
+  animation: tg-settle var(--tg-motion-check) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, settleFrom, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Yeni bir şey olunca ve okununca
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check], [fade, t.motion.fade])} />
+
+// Sayı değişince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -292,19 +351,21 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `indicator.count.sm` | 20 px |  |
-| `indicator.count.md` | 24 px |  |
-| `indicator.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `indicator.gap` | 2 px |  |
+| `indicator.count.sm` | 20 px | `ref.size.20` |
+| `indicator.count.md` | 24 px | `ref.size.24` |
+| `indicator.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `indicator.gap` | 2 px | `ref.size.2` |
 | `indicator.padding` | 4 px | `inner.xs` |
-| `indicator.paper` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
-| `indicator.radius` | 9999 px | `radius.full` |
-| `indicator.size.sm` | 12 px |  |
-| `indicator.size.md` | 16 px |  |
-| `indicator.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `indicator.paper` | açık `#ffffff`, koyu `#2f1d52` | `surface.default` |
+| `indicator.radius` | 9999 px | `radius.tag` |
+| `indicator.size.sm` | 12 px | `ref.size.12` |
+| `indicator.size.md` | 16 px | `ref.size.16` |
+| `indicator.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `indicator.type` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
 
 </details>
+
+Doğrudan okuduğu anlamsal değerler: `motion.check` `motion.fade` `scale.mark`
 
 ## Yakın bileşenler
 

@@ -5,6 +5,7 @@ tone: brand
 keywords:
   - "LessonProgress"
   - "ders ilerlemesi soru sayısı"
+  - "lesson quiz question count progress"
   - "Soru"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # LessonProgress
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Soru](grup-soru.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/lesson-progress--belge) |
+
+## Ne zaman kullanılır
+
+- Soru ekranının en üstünde, dersin başından sonuna kadar.
+- Kaç soru olduğu baştan belliyse.
 
 ## Canlı örnek
 
@@ -34,31 +40,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/lesson-progress--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Soru ekranının en üstünde, dersin başından sonuna kadar.
-- Kaç soru olduğu baştan belliyse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Dört becerinin ilerlemesi gösterilecekse: [SkillProgress](skill-progress.md)
 - Bir dosya ya da indirme beklenecekse: [ProgressBar](progress-bar.md)
 - Adımların adı varsa: [Stepper](stepper.md)
 - Yıldızlar gösterilecekse: [TaskStars](task-stars.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -162,7 +151,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Pati izleri** | On soruya kadar her biten soru bir iz bırakır. Daha uzun görevde izler sıkışır; o zaman çubuk çentiklere bölünür. |
 | **Yeni ders** | `lessonId` değişince çubuk baştan başlar. |
 | **Kenar hizası** | Çarpı, altındaki içeriğin sol kenarıyla aynı dikey çizgidedir. Basılı tonu kenara taşar. |
-| **Dar kap** | Çubuk kısalır, sayı tam görünür. İki basamaklı sayı gelince çubuk zıplamaz. |
+| **Dar kap** | Çubuk kısalır, izleri onunla küçülür, sayı bütün kalır. Satırda kalan yeri alır ve 48 pikselin altına inmez. İki basamaklı sayı gelince çubuk zıplamaz. |
 | **Uzun metin** | Yoktur: yalnızca sayı yazar. `label` görünmez, ekran okuyucu söyler. |
 | **Boş hâl** | Derse başlarken çubuk boştur ve “0 / 10” yazar. |
 | **Hata hâli** | Yoktur: yanlış cevap çubuğu geri götürmez, rengini değiştirmez. |
@@ -194,7 +183,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
   overflow: clip;
   inline-size: 16rem; /* token-dışı: örneğin ölçüsü */
   block-size: 20px; /* token-dışı: örneğin ölçüsü */
-  border-radius: var(--tg-radius-full);
+  border-radius: var(--tg-radius-bar);
   background-color: var(--tg-fill-progress-empty);
 }
 
@@ -244,12 +233,12 @@ export default function Bar() {
         accessibilityLabel="Lesson"
         accessibilityValue={{ min: 0, max: 10, now: done }}
         // token-dışı: örneğin ölçüsü
-        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.empty }}
       >
         <Animated.View
           style={[
             // Genişlik değil konum canlanır: ekran yeniden dizilmez.
-            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            { height: '100%', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
             transition(t.motion.progress, 'transform'),
           ]}
         />
@@ -373,21 +362,23 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>LessonProgress okur: 11 bileşen token'ı</summary>
+<summary>LessonProgress okur: 13 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `progress.close-pull` | 16 px |  |
-| `progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
-| `progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
-| `progress.height.lg` | 20 px |  |
-| `progress.notch.height` | 8 px |  |
-| `progress.notch.width` | 2 px |  |
-| `progress.notch-color` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
-| `progress.print.size` | 16 px |  |
-| `progress.print.sway` | 2 px |  |
-| `progress.print-color` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
-| `progress.radius` | 9999 px | `radius.full` |
+| `lesson-progress.least` | 48 px | `ref.size.48` |
+| `lesson-progress.print-share` | 0.8 |  |
+| `progress.close-pull` | 16 px | `ref.size.16` |
+| `progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
+| `progress.height.lg` | 20 px | `ref.size.20` |
+| `progress.notch.height` | 8 px | `ref.size.8` |
+| `progress.notch.width` | 2 px | `ref.size.2` |
+| `progress.notch-color` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
+| `progress.print.size` | 16 px | `ref.size.16` |
+| `progress.print.sway` | 2 px | `ref.size.2` |
+| `progress.print-color` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `progress.radius` | 9999 px | `radius.bar` |
 
 </details>
 

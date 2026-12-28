@@ -96,7 +96,8 @@ body {
   overflow: hidden;
 }
 
-:root:not(.js) .yalniz-js {
+:root:not(.js) .yalniz-js,
+[hidden] {
   display: none !important;
 }
 
@@ -234,6 +235,7 @@ body {
 }
 
 .ust {
+  container: ust / inline-size;
   position: sticky;
   z-index: var(--ds-layer-header);
   inset-block-start: 0;
@@ -318,7 +320,10 @@ kbd {
     gap: var(--ds-space-sm);
     padding-inline: var(--ds-space-md);
   }
+}
 
+/* Büyük yazıda ad ile arama yan yana sığmaz: ikisi de çubuğun yazıya göre genişliğine bakar. */
+@container ust (width >= token(breakpoint.md)) {
   .ust__ad {
     display: block;
   }
@@ -549,23 +554,66 @@ kbd {
   font: var(--ds-type-control-sm);
 }
 
+/* Sayfanın Storybook'taki eşi. Bileşen sayfasında aynı yerde künye durur. */
+.yuz__es {
+  max-inline-size: 36rem; /* token-dışı: satır uzunluğu */
+  margin-block-start: var(--ds-space-sm);
+}
+
+.yuz__es a {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* Bileşen sayfası: kapak bir başlık kadardır, ne zaman kullanıldığı ve örneği ilk ekrana sığar. */
+.yuz[data-kisa] .yuz__ic {
+  min-block-size: 0;
+  padding-block: var(--ds-space-xs) calc(var(--ds-space-xl) + var(--ds-space-sm));
+}
+
+.yuz[data-kisa] .yol {
+  padding-block-end: 0;
+}
+
+.yuz[data-kisa] h1 {
+  max-inline-size: none;
+  font-size: clamp(2.25rem, 1.5rem + 3cqi, 3.5rem); /* token-dışı: kısa kapağın başlığı tek satırda kalır */
+}
+
+.yuz[data-kisa] .yuz__soz {
+  max-inline-size: 36rem; /* token-dışı: satır uzunluğu */
+  margin-block-start: var(--ds-space-xs);
+  font: var(--ds-type-body);
+}
+
 .kunye {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ds-space-xs) var(--ds-space-lg);
-  margin-block-start: var(--ds-space-md);
+  gap: 0 var(--ds-space-md);
+  margin-block-start: var(--ds-space-xs);
 }
 
 .kunye dt {
-  font: var(--ds-type-helper);
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .kunye dd {
   font: var(--ds-type-control-md);
+  line-height: 1.5;
 }
 
 .kunye a {
   color: inherit;
+}
+
+@container ana (width < token(breakpoint.sm)) {
+  .kunye [data-iki] {
+    display: none;
+  }
 }
 
 /* ─── Gövde ─────────────────────────────────────────────────────── */
@@ -605,6 +653,46 @@ details > * + * {
   margin-block-start: 0;
 }
 
+/* Örnek, kullanıldığı yerin hemen altındadır. Dar ekranda başlığı yalnızca okunur, geniş ekranda platform seçimiyle aynı satırda durur. */
+.govde > .bolum:has(> #canli-ornek) {
+  margin-block-start: var(--ds-space-xl);
+}
+
+@container govde (width < token(breakpoint.md)) {
+  #canli-ornek {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  #canli-ornek .capa {
+    display: none;
+  }
+
+  #canli-ornek + * {
+    margin-block-start: 0;
+  }
+}
+
+@container govde (width >= token(breakpoint.md)) {
+  .bolum:has(> #canli-ornek) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  #canli-ornek ~ :not(.sekme),
+  #canli-ornek + .sekme > .sekme__sayfa {
+    grid-column: 1 / -1;
+  }
+
+  #canli-ornek + .sekme {
+    display: contents;
+  }
+}
+
 h2 {
   position: relative;
   font: var(--ds-type-title-narrow);
@@ -631,6 +719,7 @@ h3 {
 
 :is(.govde, .not, .cift) :is(ul, ol):not([class]) {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* Uzun bileşen adı maddeyi sayfadan geniş yapmaz. */
   gap: var(--ds-space-xs);
   padding-inline-start: 1.4em; /* token-dışı: yazının boyuyla büyür */
 }
@@ -669,6 +758,11 @@ code {
   background-color: var(--k-kutu);
   font-family: var(--k-kod, ui-monospace, 'SF Mono', Menlo, Consolas, monospace); /* token-dışı: kod yazısı cihazın kendi yazısıdır */
   font-size: 0.88em;
+}
+
+/* Kare ile kodu tek parçadır, satır sonunda ayrılmaz. */
+code:has(> .renk) {
+  white-space: nowrap;
 }
 
 .renk {
@@ -876,6 +970,11 @@ figcaption {
   min-inline-size: 0;
 }
 
+/* Alt alta iki sıra, tek ızgara gibi durur. */
+.sutunlar + .sutunlar {
+  margin-block-start: var(--ds-space-lg);
+}
+
 @container govde (width >= token(breakpoint.md)) {
   .sutunlar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -912,7 +1011,8 @@ figcaption {
   display: grid;
   flex: none;
   place-items: end center;
-  inline-size: var(--ds-size-control-xl);
+  /* token-dışı: yazı büyüyünce pati de büyür, numara tabanından taşmaz */
+  inline-size: max(var(--ds-size-control-xl), 3.2em);
   aspect-ratio: 5 / 4;
   padding-block-end: 0.1em; /* token-dışı: yazının boyuyla büyür */
   font: var(--ds-type-card-narrow);
@@ -1082,6 +1182,60 @@ tbody tr {
   }
 }
 
+/* Bölümün ilk satırını başlığından ayıran çizgi, sütun adları görünmeyince bir şey ayırmaz. */
+@container govde (width < token(breakpoint.md)) {
+  details tbody tr:nth-child(1 of :not([hidden])) {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+}
+
+/* Aramadan gelinen satır. */
+tr:target {
+  background-color: var(--ds-surface-selected);
+}
+
+/* ─── Süzgeç: uzun listenin başındaki alan ──────────────────────── */
+.suzgec {
+  display: grid;
+  gap: var(--ds-space-xs);
+  max-inline-size: var(--ds-size-content-narrow);
+}
+
+.suzgec label {
+  font: var(--ds-type-label);
+}
+
+.suzgec input {
+  min-inline-size: 0;
+  min-block-size: var(--ds-size-control-md);
+  padding-inline: var(--ds-space-sm);
+  border: var(--ds-line-width-control) solid var(--ds-border-control);
+  border-radius: var(--ds-radius-control-md);
+  background-color: var(--ds-surface-raised);
+  color: inherit;
+  font: var(--ds-type-field-md);
+}
+
+.suzgec input::placeholder {
+  color: var(--ds-text-soft);
+  opacity: 1;
+}
+
+.suzgec p {
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+}
+
+.suzgec ~ .bolum {
+  margin-block-start: var(--ds-space-xl);
+}
+
+/* Süzülen listede satır kısadır: değer ve ne işe yaradığı kendini anlatır, sütunun adı yinelenmez. */
+.suzgec ~ .bolum td::before {
+  content: none !important;
+}
+
 /* ─── Kod ───────────────────────────────────────────────────────── */
 .kod {
   overflow: clip;
@@ -1109,22 +1263,24 @@ tbody tr {
 
 .kod pre {
   padding: var(--ds-space-xs) var(--ds-space-md) var(--ds-space-md);
-  overflow-x: auto;
-  border-radius: var(--ds-radius-card);
   line-height: 1.6;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ds-border-control) transparent;
+  white-space: pre-wrap;
 }
 
-.kod pre:focus-visible {
-  outline-offset: calc(var(--ds-line-width-focus) * -1);
+/* Uzun satır kutunun kenarında kesilmez: alta iner ve kendi girintisinin iki harf içinden sürer. */
+.satir {
+  --girinti: calc((var(--g, 0) + 2) * 1ch); /* token-dışı: kodun harf genişliği */
+
+  display: block;
+  padding-inline-start: var(--girinti);
+  text-indent: calc(var(--girinti) * -1);
 }
 
 .kod code {
   padding: 0;
   background: none;
   font-size: 0.9375rem; /* token-dışı: en küçük yazı, kod satırı sığsın diye */
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
 }
 
 .k-a {
@@ -1285,6 +1441,14 @@ tbody tr {
   max-inline-size: 24.375rem; /* token-dışı: 390 px, bir telefonun genişliği */
 }
 
+/* Geniş sayfada telefon ekranının iki kenarı çizilir: kenarda biten çizim kesilmiş görünmez. */
+@container govde (width >= token(breakpoint.md)) {
+  .canli[data-telefon]:has(img[src*='ekranlar-']) :is(.canli__resim img, iframe) {
+    box-sizing: content-box;
+    border-inline: var(--ds-line-width-divider) solid var(--ds-border-divider);
+  }
+}
+
 /* Çerçeve hazır olana kadar görseli üstünde durur. */
 .canli[data-hal='yukleniyor'] iframe {
   position: absolute;
@@ -1422,6 +1586,19 @@ tbody tr {
   inline-size: 100%;
   max-block-size: 100%;
   object-fit: contain;
+}
+
+/* Ekranın kartında telefonun üst yarısı kart enindedir: yazısı okunur. Kalanı kendi sayfasındadır. */
+.kart__resim:where(:has(> img[src*='ekranlar-'])) {
+  block-size: auto;
+  min-block-size: 0;
+  aspect-ratio: 3 / 4;
+}
+
+.kart__resim > img:where([src*='ekranlar-']) {
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -1562,6 +1739,17 @@ tbody tr {
   inset-block-end: var(--ds-space-sm);
   justify-self: end;
   margin-inline-end: var(--ds-space-sm);
+  transition:
+    transform var(--ds-motion-open),
+    opacity var(--ds-motion-fade),
+    visibility var(--ds-motion-fade);
+}
+
+/* Aşağı okurken kodun ve tablonun üstünden çekilir; yukarı kaydırınca, odaklanınca ya da sayfanın başında geri gelir. */
+[data-okuyor] .icindekiler__ac:not(:focus-visible) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(100% + var(--ds-space-sm)));
 }
 
 @media (hover: hover) {
@@ -1913,9 +2101,9 @@ tbody tr {
 /* Tofy'nin karesinde saydam pay vardır. Pay kutudan taşar: Tofy bütün görünür, öteki iki çizimle aynı boyda ve aynı sol hizada durur. */
 .govde--genis .sutunlar > div > .gorsel[data-tur='tofy'] img {
   block-size: var(--_kare);
-  margin-block-start: calc(var(--_kare) * var(--ds-character-stage-trim-top) * -1);
-  margin-inline-start: calc(var(--_kare) * var(--ds-feedback-bar-character-trim-start) * -1);
-  --_kare: calc(var(--_boy) / (1 - var(--ds-character-stage-trim-top) - var(--ds-character-stage-trim-bottom)));
+  margin-block-start: calc(var(--_kare) * var(--_pay-ust) * -1);
+  margin-inline-start: calc(var(--_kare) * var(--_pay-bas) * -1);
+  --_kare: calc(var(--_boy) / (1 - var(--_pay-ust) - var(--_pay-alt)));
 }
 
 /* Siz kimsiniz: tek yüzey, dört kapı. */
@@ -2170,7 +2358,8 @@ tbody tr {
   opacity: 1;
 }
 
-.ara input::-webkit-search-cancel-button {
+/* Tarayıcının çarpısı temayı izlemez. Alan Escape ile boşalır. */
+[type='search']::-webkit-search-cancel-button {
   display: none;
 }
 
@@ -2283,8 +2472,9 @@ tbody tr {
     break-after: avoid;
   }
 
-  .kod pre {
-    white-space: pre-wrap;
+  /* Kâğıtta bölüm açılamaz. */
+  details::details-content {
+    content-visibility: visible;
   }
 
   /* Koyu zemin basılmaz; kodun açık renkleri beyaz kâğıtta okunmaz. */
@@ -2292,7 +2482,8 @@ tbody tr {
     color: var(--ds-text-on-accent) !important;
   }
 
-  li::before {
+  li::before,
+  .renk {
     print-color-adjust: exact;
   }
 }

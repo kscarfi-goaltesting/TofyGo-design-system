@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "ParentGate"
   - "ebeveyn kapısı yetişkin onayı"
+  - "parental gate adult check store settings lock"
   - "Durum"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ParentGate
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/parent-gate--belge) |
+
+## Ne zaman kullanılır
+
+- Mağazanın, dış bağlantının ve ayarların önünde.
+- Çocuk ekranında duran ama yetişkinin yapacağı bir işten önce.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/parent-gate--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Mağazanın, dış bağlantının ve ayarların önünde.
-- Çocuk ekranında duran ama yetişkinin yapacağı bir işten önce.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yetişkin zaten kendi ekranındaysa ve yalnızca onay isteniyorsa: [Dialog](dialog.md)
 - Hesaba kodla giriliyorsa: [PinInput](pin-input.md)
 - Çocuğa sayı sorusu soruluyorsa: [NumberPad](number-pad.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -162,6 +151,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Doğru cevap** | Pencere kapanır, `onPass` çalışır. Odak kapıyı açan butona döner. |
 | **Hata hâli** | Tutmayan cevapta ceza, bekletme ve deneme sınırı yoktur. Sade bir cümle ve yeni bir soru gelir. |
 | **Dar pencere** | Ekranın altına yaslanır, tuşlar başparmağın yetiştiği yerde durur. |
+| **Alçak ekran** | Yatay telefonda pencerenin içi kayar. Yeni soru gelince pencere ona geri döner, yetişkin soruyu aramaz. |
 | **Güvenlik** | Bu bir şifre değildir, küçük çocuğu durduran bir eşiktir. Satın alma ayrıca mağazanın kendi onayını ister. |
 | **Test** | `createQuestion` sabit bir soru verir. Ürün ekranında verilmez. |
 | **Uzun metin** | Açıklama alt satıra iner. Pencere sığmazsa içi kayar, başlık yerinde kalır. |
@@ -171,7 +161,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Açılınca** | Pencere yukarı süzülür, dar ekranda alttan gelir. | `motion.open` `motion.fade` |
+| **Açılınca** | Pencere onu açan butonun yönünden büyür. Dar ekranda alttan gelir. | `motion.open` `motion.sheet` `motion.fade` |
 | **Tuşa basınca** | Tuş koyulaşır, bırakınca izi yavaşça silinir. | `motion.press-in` `motion.trace` |
 
 {% tabs %}
@@ -182,9 +172,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```css
 /* Açılınca */
 .parent-gate__panel {
-  animation:
-    tg-rise var(--tg-motion-open) backwards,
-    tg-fade var(--tg-motion-fade) backwards;
+  transform-origin: var(--trigger-anchor-point, center);
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(var(--tg-overlay-scale));
+  }
+}
+
+.parent-gate__panel[data-closing] {
+  opacity: 0;
+  transform: scale(var(--tg-overlay-scale));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-fade);
 }
 
 /* Tuşa basınca */
@@ -200,6 +204,52 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```
 {% endcode %}
 
+{% code title="Alttan gelen panel" %}
+```css
+.panel {
+  inset-block: auto 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+  padding: var(--tg-space-lg) var(--tg-space-md);
+  border: 0;
+  border-radius: var(--tg-radius-card) var(--tg-radius-card) 0 0;
+  background-color: var(--tg-surface-overlay);
+  color: var(--tg-text-default);
+  opacity: 0;
+  transform: translateY(100%);
+
+  /* Kapanırken: yerinden kalkar gibi hızla iner. */
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close),
+    display var(--tg-motion-close) allow-discrete,
+    overlay var(--tg-motion-close) allow-discrete;
+}
+
+.panel[open] {
+  opacity: 1;
+  transform: none;
+
+  /* Açılırken: alttan akar. */
+  transition:
+    transform var(--tg-motion-sheet),
+    opacity var(--tg-motion-fade),
+    display var(--tg-motion-sheet) allow-discrete,
+    overlay var(--tg-motion-sheet) allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.panel::backdrop {
+  background-color: var(--tg-scrim);
+}
+```
+{% endcode %}
+
 {% endtab %}
 
 {% tab title="React Native" %}
@@ -207,12 +257,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, transition, useTokens } from '@tofygo/react-native';
+import { transition, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Açılınca
-<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View
+  style={[
+    { transformOrigin: origin, opacity: open ? 1 : 0, transform: [{ scale: open ? 1 : t.overlay.scale }] },
+    transitions([open ? t.motion.open : t.motion.close, 'transform'], [t.motion.fade, 'opacity']),
+  ]}
+/>
 
 // Tuşa basınca
 <Animated.View
@@ -221,6 +276,44 @@ const t = useTokens(); // bileşenin içinde
     transition(pressed ? t.motion.pressIn : t.motion.trace, 'opacity'),
   ]}
 />
+```
+{% endcode %}
+
+{% code title="Alttan gelen panel" %}
+```tsx
+import { useState } from 'react';
+import { Modal, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { Button, Stack, Text, animate, slideUp, useTokens } from '@tofygo/react-native';
+
+export default function Panel() {
+  const t = useTokens();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button variant="secondary" onPress={() => setOpen(true)}>
+        Open
+      </Button>
+      <Modal visible={open} transparent onRequestClose={() => setOpen(false)}>
+        <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: t.scrim }}>
+          <Animated.View
+            style={[
+              { padding: t.space.lg, borderTopLeftRadius: t.radius.card, borderTopRightRadius: t.radius.card, backgroundColor: t.surface.overlay },
+              // Alttan akar.
+              animate([slideUp, t.motion.sheet]),
+            ]}
+          >
+            <Stack gap="md">
+              <Text size="question">Next stop: London</Text>
+              <Button onPress={() => setOpen(false)}>Close</Button>
+            </Stack>
+          </Animated.View>
+        </View>
+      </Modal>
+    </>
+  );
+}
 ```
 {% endcode %}
 
@@ -363,8 +456,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `dialog.width.sm` | 400 px |  |
-| `number-pad.max-width.md` | 280 px |  |
+| `dialog.width.sm` | 400 px | `ref.size.400` |
+| `number-pad.max-width.md` | 280 px | `ref.size.280` |
 | `parent-gate.gap` | 16 px | `space.sm` |
 | `parent-gate.note` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `parent-gate.note-gap` | 8 px | `space.xs` |

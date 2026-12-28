@@ -5,6 +5,7 @@ tone: finale
 keywords:
   - "JourneyMap"
   - "yolculuk haritası"
+  - "map path levels home cities"
   - "Yolculuk"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # JourneyMap
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/journey-map--belge) |
+
+## Ne zaman kullanılır
+
+- Uygulamanın ana ekranında.
+- Bir şehir bitip sıradakine geçilirken.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 5 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/journey-map--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Uygulamanın ana ekranında.
-- Bir şehir bitip sıradakine geçilirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Toplanan damgalar gösterilecekse: [PassportPage](passport-page.md)
 - Bir şehrin içindeki beceriler gösterilecekse: [SkillProgress](skill-progress.md)
 - Dersin adımları gösterilecekse: [LessonProgress](lesson-progress.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -159,7 +148,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Dar kapta yol aşağı iner, duraklar bir sola bir sağa dizilir. |
 | **Geniş kap** | 600 px ve üstünde yol sıra sıra kıvrılır. Bir sırada en çok dört şehir durur, sıra bitince yol geri döner. Yana kaymaz. |
 | **Büyük yazı** | Harita adlarla birlikte uzar, son ad kesilmez. Uzun kelime bölünmez, sığana kadar küçülür. Yazı iki katıysa sıralı biçim 1200 px ister. |
-| **Uzun yol** | Harita aşağı uzar. Ekran açılınca bulunulan şehre siz kaydırırsınız. |
+| **Uzun yol** | Harita aşağı uzar. `scrollToCurrent` verilirse ekran açılınca bulunulan şehir ortaya gelir. Şehir zaten görünüyorsa sayfa oynamaz. |
 | **Eski şehre dönüş** | `reached` verilirse sonraki şehirler gezilmiş kalır. Tofy damganın yanında, yolun açıklığında durur. |
 | **Dokunma** | `onPressStop` verilirse gezilen ve bulunulan şehir buton olur. İleridekiler olmaz. |
 | **Boş hâl** | `city` verilmeyen durak düz bir damga yeri olarak görünür. Yol en az bir durak ister. |
@@ -347,6 +336,7 @@ export default function Example() {
 | `current` (zorunlu) | `string` |  | Çocuğun bulunduğu durak. Değişince karakter oraya yürür. |
 | `reached` | `string` |  | Gidilen en uzak durak. Çocuk eski bir şehre dönmüşken verilir; sonraki şehirler gezilmiş kalır. |
 | `onPressStop` | `(id: string) => void` |  | Gidilmiş ya da bulunulan durağa dokununca. Kilit simgesi yoktur. |
+| `scrollToCurrent` | `boolean` | `false` | Harita ekrana sığmıyorsa açılınca bulunulan durağa kayar: çocuk nerede olduğunu aramaz. Harita ekranın kendisiyse verilir. Native'de kayan `SafeAreaScreen` içinde çalışır. |
 | `onArrive` | `(id: string) => void` |  | Karakter durağa varınca kimliğiyle çalışır. |
 
 ### JourneyMapStop
@@ -381,18 +371,18 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `character-stage.size.sm` | 96 px |  |
-| `journey-map.column` | 280 px |  |
-| `journey-map.here` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `journey-map.max-width` | 360 px |  |
-| `journey-map.place` | açık `#7345c4`, koyu `#633da4` | `tone.brand.emblem` |
+| `character-stage.size.sm` | 96 px | `ref.size.96` |
+| `journey-map.column` | 280 px | `ref.size.280` |
+| `journey-map.here` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `journey-map.max-width` | 360 px | `ref.size.360` |
+| `journey-map.place` | açık `#7345c4`, koyu `#633da4` | `tone.brand.emblem` |
 | `journey-map.text-gap` | 8 px | `space.xs` |
-| `journey-map.walked` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `stamp.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
-| `stamp.dash` | 8 px |  |
-| `stamp.dash-gap` | 8 px |  |
+| `journey-map.walked` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `stamp.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
+| `stamp.dash` | 8 px | `ref.size.8` |
+| `stamp.dash-gap` | 8 px | `ref.size.8` |
 | `stamp.line.md` | 2 px | `line-width.control` |
-| `stamp.size.md` | 96 px |  |
+| `stamp.size.md` | 96 px | `ref.size.96` |
 
 </details>
 

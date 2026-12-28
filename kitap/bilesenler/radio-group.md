@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "RadioGroup"
   - "radyo düğmesi tek seçim seçenekler"
+  - "radio single choice options"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # RadioGroup
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/radio-group--belge) |
+
+## Ne zaman kullanılır
+
+- İki ile beş arasında seçenek varsa ve hepsi yan yana görülmeliyse.
+- Seçeneklerin açıklaması varsa.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/radio-group--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- İki ile beş arasında seçenek varsa ve hepsi yan yana görülmeliyse.
-- Seçeneklerin açıklaması varsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Birden çok cevap verilebiliyorsa: [CheckboxGroup](checkbox-group.md)
 - Bir sorunun şıklarıysa: [AnswerGroup](answer-group.md)
 - İki ile dört kısa seçenek aynı ekranda görünüm değiştiriyorsa: [SegmentedControl](segmented-control.md)
 - Beşten çok seçenek varsa: [Select](select.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -168,6 +157,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Dokunma** | Satırın tamamı basılır ve en az 48 px yüksektir. |
 | **Boş hâl** | `value={null}` hiçbirini seçmez. Seçildikten sonra kişi boşaltamaz. |
+| **Salt okunur** | Seçim görünür ve okunur, dokunuş değiştirmez. |
 | **Dar kap** | Yatay dizi sığarsa tek satırdır, sığmazsa hepsi alt alta iner. Bir satırda iki, altında bir seçenek kalmaz. |
 | **Uzun metin** | Alt satıra iner. Yuvarlak ilk satırın hizasında kalır. |
 | **Hata hâli** | `message` grubun altına gelir. `not-yet` ve `danger` seçimin tamamını çerçeveler, `correct` yalnızca seçileni yeşile boyar. Seçim silinmez. |
@@ -178,6 +168,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- | --- |
 | **Seçilince** | Yuvarlak dolar, nokta küçükten büyüğe gelip oturur. | `motion.state` `motion.check` |
 | **Basınca** | Satır 2 px iner. | `motion.press-in` `motion.press-out` |
+| **Sonuç gelince** | Cümle seçeneklerin altından iner ve belirir. Düzelince geldiği yere döner. | `motion.place` `motion.fade` |
 
 {% tabs %}
 
@@ -208,6 +199,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
   transform: translateY(var(--tg-offset-press));
   transition: transform var(--tg-motion-press-in);
 }
+
+/* Sonuç gelince */
+.radio-group__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
 ```
 {% endcode %}
 
@@ -218,7 +216,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, settleFrom, transition, useTokens } from '@tofygo/react-native';
+import { animate, fade, settleFrom, transition, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -239,6 +237,9 @@ const t = useTokens(); // bileşenin içinde
     transition(pressed ? t.motion.pressIn : t.motion.pressOut, 'transform'),
   ]}
 />
+
+// Sonuç gelince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
 ```
 {% endcode %}
 
@@ -269,6 +270,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Boşluk</kbd> | Üzerinde durulan seçeneği seçer. |
 
 - Seçili olan renkle değil, içindeki noktayla ayrılır.
+- Native’de ok tuşu yoktur: okuyucu seçenekleri sırayla gezer, çift dokununca seçer.
 - iOS grubun adını söylemez. Orada soru ayrı bir yazı olarak okunur.
 
 ## Kod
@@ -334,6 +336,7 @@ export default function Example() {
 | `onChange` | `(value: string) => void` |  | Değer değişince yeni değerle çalışır. Boş başlayan seçim web'de form sıfırlanınca boşalır ama burada haber verilmez. Değeri uygulama tutuyorsa onu formun `onReset` olayında boşalt. |
 | `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Yatay dizi dar kapta alt alta iner. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
@@ -343,7 +346,7 @@ export default function Example() {
 | `readOnly` | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
-| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+| `required` | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. Yalnızca React. |
 
 ### ChoiceOption
 

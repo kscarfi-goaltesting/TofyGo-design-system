@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "DropdownMenu"
   - "açılır menü üç nokta"
+  - "menu overflow more actions kebab"
   - "Açılır katman"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # DropdownMenu
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/dropdown-menu--belge) |
+
+## Ne zaman kullanılır
+
+- Bir satır ya da kart için üçten çok iş varsa.
+- Az kullanılan işler ekranda yer kaplamasın isteniyorsa.
+- Listenin görünümü birkaç seçenekle değişiyorsa.
 
 ## Canlı örnek
 
@@ -34,32 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/dropdown-menu--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir satır ya da kart için üçten çok iş varsa.
-- Az kullanılan işler ekranda yer kaplamasın isteniyorsa.
-- Listenin görünümü birkaç seçenekle değişiyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Yalnızca bir ya da iki iş varsa: [Button](button.md)
 - Formda bir değer seçilecekse: [Select](select.md)
 - Kullanıcı sayfadan sayfaya geçecekse: [SideNavigation](side-navigation.md)
 - Çocuk ekranındaysa işi kendi butonuyla göster: [Button](button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -175,8 +164,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Açılınca** | Butonun tarafından 16 px yol alarak gelir ve belirir. | `motion.open` `motion.fade` |
-| **Kapanınca** | Geldiği yere daha hızlı döner. | `motion.close` `motion.fade` |
+| **Açılınca** | Bağlı olduğu butondan büyür ve belirir. Butondaki ok yukarı döner. | `motion.open` `motion.fade` |
+| **Kapanınca** | Butona doğru daha hızlı küçülür, ok aşağı döner. Açılırken kapatılırsa bulunduğu yerden döner. | `motion.close` `motion.fade` |
 | **Seçim değişince** | Onay işareti belirir. | `motion.check` |
 
 {% tabs %}
@@ -187,9 +176,31 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```css
 /* Açılınca */
 .dropdown-menu__panel {
-  animation:
-    tg-rise var(--tg-motion-open) backwards,
-    tg-fade var(--tg-motion-fade) backwards;
+  transform-origin: var(--trigger-anchor-point, center);
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(var(--tg-overlay-scale));
+  }
+}
+
+.dropdown-menu__panel[data-closing] {
+  opacity: 0;
+  transform: scale(var(--tg-overlay-scale));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-fade);
+}
+
+.dropdown-menu__arrow {
+  transition: transform var(--tg-motion-open);
+}
+
+.dropdown-menu[data-open] .dropdown-menu__arrow {
+  transform: rotate(180deg);
 }
 
 /* Kapanınca */
@@ -215,12 +226,24 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, settleFrom, transitions, useTokens } from '@tofygo/react-native';
+import { animate, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Açılınca
-<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View
+  style={[
+    { transformOrigin: origin, opacity: open ? 1 : 0, transform: [{ scale: open ? 1 : t.overlay.scale }] },
+    transitions([open ? t.motion.open : t.motion.close, 'transform'], [t.motion.fade, 'opacity']),
+  ]}
+/>
+
+<Animated.View
+  style={[
+    { transform: [{ rotate: open ? '180deg' : '0deg' }] },
+    transition(t.motion.open, 'transform'),
+  ]}
+/>
 
 // Kapanınca
 <Animated.View

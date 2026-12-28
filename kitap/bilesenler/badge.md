@@ -5,6 +5,7 @@ tone: record
 keywords:
   - "Badge"
   - "rozet etiket durum"
+  - "tag status pill label"
   - "Yazı ve düzen"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Badge
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 9 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/badge--belge) |
+
+## Ne zaman kullanılır
+
+- Bir kartın ya da satırın durumunu söylemek için: "Done", "New".
+- Bir içeriğin türünü yazmak için: "Reading", "12 pages".
+- Örnek veriyi gerçek veriden ayırmak için: "Example".
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 8 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/badge--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir kartın ya da satırın durumunu söylemek için: "Done", "New".
-- Bir içeriğin türünü yazmak için: "Reading", "12 pages".
-- Örnek veriyi gerçek veriden ayırmak için: "Example".
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Dokunulacak ya da seçilecekse: [Chip](chip.md)
 - Yalnızca yeni bir şey olduğunu gösterecekse: [Indicator](indicator.md)
 - Çocuğun cevabına karşılık verecekse: [FeedbackBar](feedback-bar.md)
 - Açıklaması bir cümle tutuyorsa: [Alert](alert.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -158,7 +147,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Koyu kenar ve ünlem silme içindir. Çocuk onu görünce yanlış bir şey yaptığını sanır.
+**Neden?** Kırmızı ve ünlem yetişkine hata bildirir. Çocuk onu görünce yanlış bir şey yaptığını sanır.
 
 ## Parçaları
 
@@ -192,14 +181,49 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Yan yana dizide daralmaz, yanındaki başlık alt satıra iner. Kabından geniş olamaz. |
 | **Uzun metin** | Kelimeler alt satıra iner, ortadan bölünmez. Köşe büyümez, yazıya binmez. |
 | **Vurgu** | `strong` dolu zemindir. `inverse` hep doludur ve resmin üstü içindir. |
-| **Koyu mod** | Durum zemini koyu kalır. Yeşil ve sarı, kenarda ve ikonda görünür. |
+| **Koyu mod** | Yeşil ve sarı rozet açık kalır, uzaktan da seçilir. Öbür `subtle` zeminler koyulaşır. |
 | **Aynı sarı** | `accent` ile `not-yet` aynı sarıdır. Soru ekranında sarı "henüz değil" demektir, orada `accent` kullanılmaz. |
 | **Boş hâl** | Yoktur: söyleyecek bir durum yoksa etiket konmaz. |
 | **Hata hâli** | Etiket hatayı kendisi anlatmaz. Çocukta `not-yet`, yetişkinde `danger` tonu ikon ve kelimeyle gelir, renk tek başına kalmaz. |
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Yazısı yerinde değişince** | Yeni yazı küçükten büyüyüp oturur. Etiketin kendisi durur. | `motion.check` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="badge.css" %}
+```css
+/* Yazısı yerinde değişince */
+.badge__mark {
+  animation: tg-settle var(--tg-motion-check) backwards;
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, settleFrom, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Yazısı yerinde değişince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.check])} />
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -345,11 +369,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `badge.gap` | 4 px | `inner.xs` |
-| `badge.height.sm` | 28 px |  |
-| `badge.height.md` | 32 px |  |
+| `badge.height.sm` | 28 px | `ref.size.28` |
+| `badge.height.md` | 32 px | `ref.size.32` |
 | `badge.padding.sm` | 12 px | `inner.md` |
 | `badge.padding.md` | 12 px | `inner.md` |
-| `badge.padding-block.sm` | 2 px |  |
+| `badge.padding-block.sm` | 2 px | `ref.size.2` |
 | `badge.padding-block.md` | 4 px | `inner.xs` |
 | `badge.padding-icon.sm` | 4 px | `inner.xs` |
 | `badge.padding-icon.md` | 4 px | `inner.xs` |
@@ -358,50 +382,50 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `badge.strong.accent.text` | `#3a2462` | `text.on-accent` |
 | `badge.strong.correct.fill` | `#57b269` | `fill.correct.default` |
 | `badge.strong.correct.text` | `#3a2462` | `text.on-correct` |
-| `badge.strong.danger.fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
-| `badge.strong.danger.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-danger` |
-| `badge.strong.info.fill` | açık `#8350da`, koyu `#b596e9` | `fill.info.default` |
-| `badge.strong.info.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-info` |
-| `badge.strong.inverse.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.inverse.default` |
-| `badge.strong.inverse.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-inverse` |
-| `badge.strong.neutral.fill` | açık `#5f5180`, koyu `#d7cbf7` | `fill.neutral.strong` |
-| `badge.strong.neutral.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-neutral-strong` |
+| `badge.strong.danger.fill` | açık `#c62838`, koyu `#ff8e93` | `fill.danger.default` |
+| `badge.strong.danger.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-danger` |
+| `badge.strong.info.fill` | açık `#8350da`, koyu `#b596e9` | `fill.info.default` |
+| `badge.strong.info.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-info` |
+| `badge.strong.inverse.fill` | açık `#3a2462`, koyu `#f7f5ff` | `fill.inverse.default` |
+| `badge.strong.inverse.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-inverse` |
+| `badge.strong.neutral.fill` | açık `#5f5180`, koyu `#d7cbf7` | `fill.neutral.strong` |
+| `badge.strong.neutral.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-neutral-strong` |
 | `badge.strong.not-yet.fill` | `#ffd966` | `fill.not-yet.default` |
 | `badge.strong.not-yet.text` | `#3a2462` | `text.on-not-yet` |
-| `badge.strong.primary.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
-| `badge.strong.primary.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
-| `badge.strong.secondary.fill` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `badge.strong.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `badge.strong.primary.fill` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
+| `badge.strong.primary.text` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `badge.strong.secondary.fill` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `badge.strong.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `badge.subtle.accent.border` | `#ffd966` | `fill.accent.default` |
-| `badge.subtle.accent.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.notice.surface` |
-| `badge.subtle.accent.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `badge.subtle.accent.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.notice.surface` |
+| `badge.subtle.accent.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `badge.subtle.correct.border` | `#57b269` | `fill.correct.default` |
 | `badge.subtle.correct.fill` | `#c8f0d0` | `fill.correct.subtle` |
 | `badge.subtle.correct.text` | `#3a2462` | `text.on-correct-subtle` |
-| `badge.subtle.danger.border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
-| `badge.subtle.danger.fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
-| `badge.subtle.danger.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-danger-subtle` |
-| `badge.subtle.info.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `badge.subtle.info.fill` | açık `#e3ddfc`, koyu `#4a3175` | `fill.info.subtle` |
-| `badge.subtle.info.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-info-subtle` |
-| `badge.subtle.neutral.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `badge.subtle.neutral.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `badge.subtle.neutral.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
+| `badge.subtle.danger.border` | açık `#c62838`, koyu `#ff8e93` | `border.danger` |
+| `badge.subtle.danger.fill` | açık `#ffe4e3`, koyu `#5e2145` | `fill.danger.subtle` |
+| `badge.subtle.danger.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-danger-subtle` |
+| `badge.subtle.info.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `badge.subtle.info.fill` | açık `#e3ddfc`, koyu `#4a3175` | `fill.info.subtle` |
+| `badge.subtle.info.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-info-subtle` |
+| `badge.subtle.neutral.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `badge.subtle.neutral.fill` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `badge.subtle.neutral.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
 | `badge.subtle.not-yet.border` | `#ffd966` | `fill.not-yet.default` |
 | `badge.subtle.not-yet.fill` | `#ffecb3` | `fill.not-yet.subtle` |
 | `badge.subtle.not-yet.text` | `#3a2462` | `text.on-not-yet-subtle` |
-| `badge.subtle.primary.border` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `badge.subtle.primary.fill` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
-| `badge.subtle.primary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-primary-subtle` |
-| `badge.subtle.secondary.border` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
-| `badge.subtle.secondary.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
-| `badge.subtle.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
+| `badge.subtle.primary.border` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `badge.subtle.primary.fill` | açık `#e3ddfc`, koyu `#4a3175` | `fill.primary.subtle` |
+| `badge.subtle.primary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-primary-subtle` |
+| `badge.subtle.secondary.border` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
+| `badge.subtle.secondary.fill` | açık `#e3ddfc`, koyu `#5b4386` | `fill.secondary.default` |
+| `badge.subtle.secondary.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-secondary` |
 | `badge.type.sm` | Atkinson Hyperlegible Next 700, 15/1.4 | `type.helper-strong` |
 | `badge.type.md` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.check`
 
 ## Yakın bileşenler
 

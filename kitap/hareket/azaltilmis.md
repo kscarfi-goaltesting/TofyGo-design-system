@@ -11,6 +11,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Azaltılmış hareket
 
+[Hareketi Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge#tarif)
+
 <figure><img src="../.gitbook/assets/sema/hareket/azaltilmis.svg" alt="Tam ve azaltılmış hareket yan yana."></figure>
 
 **Yeri:** Kendi videonuzu ya da çiziminizi oynatırken.
@@ -58,5 +60,3 @@ export default function MyScene() {
 {% endtab %}
 
 {% endtabs %}
-
-[Hareketi Storybook'ta deneyin](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-hareket--belge)

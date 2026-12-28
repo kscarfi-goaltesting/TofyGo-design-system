@@ -2,16 +2,17 @@
 import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { tabTitle } from '../../docs/.storybook/shell.ts';
+import { suggest, tabTitle } from '../../docs/.storybook/shell.ts';
 import type { ComponentDoc } from '../../docs/src/doc.ts';
 import { momentCode, nativeSetup, recipeNames } from '../../docs/src/doc/motion-code.ts';
+import { numbered, partName } from '../../docs/src/doc/part-names.ts';
 import { placeNumbers } from '../../docs/src/doc/place.ts';
 import { byScale, sizeTable, sizeText, type Token } from '../../docs/src/doc/sizes.ts';
 import { forced } from '../../docs/src/doc/states.ts';
 import { subjects } from '../../docs/src/pages/screen-reader.ts';
-import { rootCode } from '../../../scripts/lib/ai-catalog.ts';
+import { rootCode, turkishWords } from '../../../scripts/lib/ai-catalog.ts';
 import { components, root } from '../../../scripts/lib/components.ts';
-import { checkViews, missingTopics } from '../../../scripts/lib/docs-check.ts';
+import { checkViews, missingTopics, tightCards, unknownNames } from '../../../scripts/lib/docs-check.ts';
 import { branded } from '../../../scripts/lib/site.ts';
 import { pages } from '../src/sayfalar.ts';
 
@@ -55,6 +56,13 @@ test('token’lar ve boylar küçükten büyüğe sıralanır', () => {
   assert.deepEqual(heights, [...heights].sort((a, b) => a - b));
 });
 
+test('belgede kod biçiminde anılan bileşen gerçekten vardır', () => {
+  assert.equal(unknownNames(['Liste gelmezse `ErrorState` durur.']).length, 1);
+  // Bileşenin kendisi, etiketi, parçası, prop'uyla yazılışı ve dış kitaplığın bilinen adı geçer.
+  assert.deepEqual(unknownNames(['Yerine `Alert` konur.', '`<Button>` ve `Alert tone="info"`', '`Card.Header`', '`SafeAreaProvider` kökte durur.', 'ErrorState düz yazıda bir ad değildir.']), []);
+  for (const { doc } of docs) assert.deepEqual(unknownNames(JSON.stringify(doc).split('\\n')), []);
+});
+
 test('boyu olan her bileşenin tablosu, basılan her bileşenin hâl sırası var', () => collect(checkViews(components, meta)));
 
 test('hâl, bileşenin kendi stil kuralından çağrılır', () => {
@@ -77,6 +85,8 @@ test('dışa açık her kanca Kancalar sayfasındadır', () => {
   });
   assert.ok(new Set(names).size > 20);
   assert.deepEqual([...new Set(names)].filter((name) => !page.includes(`\`${name}\``) && !page.includes(`## ${name}`)), []);
+  const told = [...page.matchAll(/^(?:\| `|## )(use[A-Z]\w+)/gm)].map(([, name]) => name!);
+  assert.deepEqual(told.filter((name) => !names.includes(name)), [], 'kütüphanede olmayan kanca anlatılıyor');
 });
 
 test('kök kodu tek kaynaktan gelir ve çalışan kökün parçalarını taşır', async () => {
@@ -86,7 +96,7 @@ test('kök kodu tek kaynaktan gelir ve çalışan kökün parçalarını taşır
 });
 
 test('elle denetim listesi istenen bütün konuları, denenmemiş sonucu gizlemeden taşır', () => {
-  assert.deepEqual(subjects.map(({ title }) => title), ['Soru akışı', 'Dialog', 'Sheet', 'Select', 'Slider', 'SwipeActions', 'Toast', 'Carousel', 'JourneyMap']);
+  assert.deepEqual(subjects.map(({ title }) => title), ['Soru akışı', 'AlertDialog', 'Sheet', 'Select', 'Slider', 'SwipeActions', 'Toast', 'Carousel', 'JourneyMap']);
   for (const { steps } of subjects) for (const { ios, android } of steps) for (const result of [ios, android]) assert.ok(result === 'Denenmedi' || (result.device && result.day));
 });
 
@@ -98,7 +108,53 @@ test('anatomide grup kesik çerçeve alır, numara çerçevenin kenarına bağla
   assert.ok(x <= 0 || y <= 0 || x >= 200 || y >= 120, `numara içeriye bağlandı: ${x},${y}`);
 });
 
+test('Storybook aramasında Türkçe söz bileşeni bulur', () => {
+  const words = components.map((one): [string, string, string] => [one.id, one.name, turkishWords[one.name]!]);
+  const found = (query: string) => suggest(query, words).map(([, name]) => name);
+  assert.deepEqual(found('takvim').slice(0, 2), ['Calendar', 'DatePicker']);
+  assert.ok(found('Şifre').includes('PasswordField'), 'büyük harf ve Türkçe karakter fark etmez');
+  assert.ok(found('sifre').includes('PasswordField'));
+  assert.ok(found('dosya yükle').includes('FileUpload'), 'iki söz birlikte aranır');
+  assert.deepEqual(found('zürafa'), []);
+  assert.deepEqual(found('  '), []);
+  // Storybook da bir şey bulduysa öneri ancak söz tam yazılınca gelir: İngilizce "list" yazana Select önerilmez.
+  const whole = (query: string) => suggest(query, words, true).map(([, name]) => name);
+  assert.ok(whole('açılır liste').includes('Select'));
+  assert.ok(!whole('list').includes('Select'));
+});
+
+test('token izinde her iç parçanın Türkçe adı var, aynı adı alan ikincisi numaralanır', () => {
+  const sources = globSync('packages/react/src/**/*.{css,ts,tsx}', { cwd: root }).filter((path) => !path.includes('.test.'));
+  collect(sources.flatMap((path) => read(path).match(/ds-[a-z-]+__[a-z-]+/g) ?? []).filter((name) => !partName(name)));
+  assert.deepEqual(numbered(['Kart', 'Yazı', 'Kart', undefined, 'Kart']), ['Kart', 'Yazı', 'Kart 2', undefined, 'Kart 3']);
+});
+
+test('Markalar sayfası ile kılavuz aynı sayıda adım söyler', () => {
+  const steps = read('kitap/baslangic/yeni-marka.md').match(/\{% step %\}/g)!.length;
+  assert.equal(steps, 7);
+  assert.match(read('apps/docs/src/pages/Brands.tsx'), /çalışan markaya yedi adımda gidilir/);
+});
+
 test('sekmede "Button · TofyGo" yazar', () => {
-  assert.equal(tabTitle({ title: 'Eylem / Button' }), 'Button · TofyGo');
-  assert.equal(tabTitle(undefined), 'TofyGo');
+  assert.equal(tabTitle({ title: 'Eylem / Button' }, 'TofyGo'), 'Button · TofyGo');
+  assert.equal(tabTitle(undefined, 'TofyGo'), 'TofyGo');
+});
+
+test('ekranda iki kartın arası 32 px değilse söylenir; seçimin kartları, tek kart ve sırayla görünen kartlar serbesttir', () => {
+  const wrong = [
+    '<Stack gap="md"><Card /><Card /></Stack>',
+    '<Stack><Card /><Surface tone="notice" rounded /></Stack>',
+    '<Grid itemWidth="lg">{reports.map((report) => <ReportCard key={report.id} />)}</Grid>',
+    '<Stack gap="md"><Stack gap="lg"><Card /><Card /></Stack><Stack><Card /></Stack></Stack>',
+    '<SafeAreaScreen><Card />{saved && <Card />}</SafeAreaScreen>',
+  ];
+  const right = [
+    '<Stack gap="lg"><Card /><Card /></Stack>',
+    '<Stack gap="sm"><Heading /><Card /></Stack>',
+    '<Grid gap="sm">{cities.map((city) => <Card key={city.id} onPress={pick} />)}</Grid>',
+    '<SafeAreaScreen>{page === "report" && <Stack gap="lg"><Card /><Card /></Stack>}{page === "print" && <Card />}</SafeAreaScreen>',
+    '<Stack>{quiet ? <Card /> : <Card />}</Stack>',
+  ];
+  assert.deepEqual(wrong.map((code) => tightCards(code).length), wrong.map(() => 1));
+  assert.deepEqual(right.map((code) => tightCards(code).length), right.map(() => 0));
 });

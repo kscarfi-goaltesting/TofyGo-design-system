@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "SegmentedControl"
   - "parçalı seçim görünüm değiştirme"
+  - "segment toggle group options level"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # SegmentedControl
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 10 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/segmented-control--belge) |
+
+## Ne zaman kullanılır
+
+- Seçenek az ve kısaysa: "Easy, Medium, Hard".
+- Aynı içeriğin görünüşü değişecekse: gün, hafta, ay.
+- Seçim hemen uygulanıyorsa, ayrıca bir "Kaydet" beklemiyorsa.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 10 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/segmented-control--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Seçenek az ve kısaysa: "Easy, Medium, Hard".
-- Aynı içeriğin görünüşü değişecekse: gün, hafta, ay.
-- Seçim hemen uygulanıyorsa, ayrıca bir "Kaydet" beklemiyorsa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Beşten çok seçenek varsa: [Select](select.md)
 - Birden çok seçim yapılacaksa: [Chip](chip.md)
 - Her seçeneğin açıklaması varsa: [RadioGroup](radio-group.md)
 - Ekranın bölümleri arasında geçilecekse: [Tabs](tabs.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -169,7 +158,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | Sığmayınca önce ikonlar gider, sonra yan boşluk 12 px’e iner. Yine sığmayan parça alt satıra geçer. |
+| **Dar kap** | Sığmayınca önce ikonlar gider. Sonra parçalar kabın enini bölüşür, yan boşluk en çok 12 px’e iner. Yine sığmayan parça alt satıra geçer. |
 | **Bütün genişlik** | `fullWidth` ile parçalar eşitlenir. Yazısı sığmayan parça kendi yazısı kadar yer alır. |
 | **Başlangıç** | Seçim hiç boş kalmaz. Değer verilmezse açık olan ilk seçenek seçilidir. |
 | **Boylar** | Beş boyun hepsi Button ile aynı yüksekliktedir. `xs` yalnızca yetişkin ekranındadır. |
@@ -268,6 +257,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Ok tuşları</kbd> | Komşu parçayı seçer, kapalı olanı atlar. |
 
 - Web’de gerçek radyo düğmeleridir, formla birlikte gönderilir.
+- Native’de ok tuşu yoktur: okuyucu parçaları sırayla gezer, çift dokununca seçer.
 - Kapalı parça ince yazıyla da ayrılır.
 
 ## Kod
@@ -338,7 +328,7 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `label` (zorunlu) | `string` |  | Seçimin adı. |
+| `label` (zorunlu) | `string` |  | Neyin seçildiği: "Level". Gizlense de ekran okuyucu okur. |
 | `options` (zorunlu) | `readonly Pick<ChoiceOption, 'value' \| 'label' \| 'icon' \| 'lang' \| 'disabled'>[]` |  | Seçenekler. `value` değişmez kimliktir, `label` ekranda görünür. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar. |
 | `value` | `string` |  | Şimdiki değer. Verilirse siz yönetirsiniz. |
@@ -350,7 +340,7 @@ export default function Example() {
 | `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
-| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+| `required` | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. Yalnızca React. |
 
 ### ChoiceOption
 
@@ -391,9 +381,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `segmented-control.gap` | 8 px | `space.xs` |
-| `segmented-control.ground` | açık `#ffffff`, koyu `#4a3175` | `surface.lifted` |
-| `segmented-control.ground-border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `segmented-control.ground-border-disabled` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
+| `segmented-control.ground` | açık `#ffffff`, koyu `#4a3175` | `surface.lifted` |
+| `segmented-control.ground-border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `segmented-control.ground-border-disabled` | açık `#d7cbf7`, koyu `#5b4386` | `border.disabled` |
 | `segmented-control.height.xs` | 32 px | `size.control.xs` |
 | `segmented-control.height.sm` | 40 px | `size.control.sm` |
 | `segmented-control.height.md` | 48 px | `size.control.md` |
@@ -406,16 +396,16 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `segmented-control.padding.lg` | 20 px | `inner.xl` |
 | `segmented-control.padding.xl` | 24 px | `space.md` |
 | `segmented-control.padding-snug` | 12 px | `inner.md` |
-| `segmented-control.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
+| `segmented-control.pressed` | açık `#e3ddfc`, koyu `#5b4386` | `fill.neutral.pressed` |
 | `segmented-control.radius.xs` | 12 px | `radius.control.xs` |
 | `segmented-control.radius.sm` | 14 px | `radius.control.sm` |
 | `segmented-control.radius.md` | 16 px | `radius.control.md` |
 | `segmented-control.radius.lg` | 20 px | `radius.control.lg` |
 | `segmented-control.radius.xl` | 24 px | `radius.control.xl` |
-| `segmented-control.text` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `segmented-control.text-disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `segmented-control.text-selected` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `segmented-control.track` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
+| `segmented-control.text` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `segmented-control.text-disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `segmented-control.text-selected` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `segmented-control.track` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
 | `segmented-control.type.xs` | Atkinson Hyperlegible Next 700, 15/1.2 | `type.control.xs` |
 | `segmented-control.type.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
 | `segmented-control.type.md` | Atkinson Hyperlegible Next 700, 18/1.2 | `type.control.md` |

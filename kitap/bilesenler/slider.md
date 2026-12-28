@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "Slider"
   - "kaydırıcı sürgü"
+  - "range volume level"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Slider
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/slider--belge) |
+
+## Ne zaman kullanılır
+
+- Kesin sayı önemli değildir, etkisi hemen duyulur ya da görülür: ses düzeyi.
+- Değer az sayıda sıralı adımdan biridir: 5, 10, 15 dakika.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/slider--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Kesin sayı önemli değildir, etkisi hemen duyulur ya da görülür: ses düzeyi.
-- Değer az sayıda sıralı adımdan biridir: 5, 10, 15 dakika.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Kesin bir sayı gerekiyorsa: [NumberInput](number-input.md)
 - İki ile beş ayrı seçenek varsa: [SegmentedControl](segmented-control.md)
 - Bir aralığın iki ucu seçilecekse: [RangeSlider](range-slider.md)
 - Yalnızca ilerleme gösterilecekse: [ProgressBar](progress-bar.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -279,7 +268,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Home ve End</kbd> | En küçük ve en büyük değere gider. |
 
 - Web’de gerçek bir `input type="range"` alanıdır, formla birlikte gönderilir.
-- Telefonda ekran okuyucu yukarı ve aşağı kaydırarak değiştirir. Çok adımlı şeritte her kaydırış yolun yirmide biridir.
+- Native’de ok tuşu yoktur: ekran okuyucu yukarı ve aşağı kaydırarak değiştirir. Çok adımlı şeritte her kaydırış yolun yirmide biridir.
 
 ## Kod
 
@@ -341,7 +330,7 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `label` (zorunlu) | `string` |  | Ayarın adı. |
+| `label` (zorunlu) | `string` |  | Neyin ayarlandığı: "Daily goal". Çizginin üstünde yazar. |
 | `value` | `number` |  | Şimdiki değer. Verilirse siz yönetirsiniz. |
 | `defaultValue` | `number` |  | İlk değer. Sonrasını bileşen kendisi yönetir. |
 | `onChange` | `(value: number) => void` |  | Topuz kayarken. |

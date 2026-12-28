@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "ActivityRow"
   - "etkinlik satırı geçmiş"
+  - "history log activity recent"
   - "Rapor"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ActivityRow
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Rapor](grup-rapor.md) | React ve React Native | Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Rapor](grup-rapor.md) | React ve React Native | Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/activity-row--belge) |
+
+## Ne zaman kullanılır
+
+- Bir çocuğun son yaptıklarını sıralarken.
+- Raporda bir sayının arkasındaki işleri gösterirken.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/activity-row--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir çocuğun son yaptıklarını sıralarken.
-- Raporda bir sayının arkasındaki işleri gösterirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Satır bir çocuğu anlatıyorsa: [ChildRow](child-row.md)
 - Satır bir ayara ya da sayfaya gidiyorsa: [ListItem](list-item.md)
 - İşlerin sayısı karşılaştırılıyorsa: [ReportBars](report-bars.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -146,7 +135,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 1. **Beceri ikonu.** Okuma, dinleme, konuşma ya da yazma. İsteğe bağlıdır.
 2. **Ne yapıldı.** Beceri ve şehir: "Listening in London".
-3. **Ne zaman.** Gün ve saat.
+3. **Ne zaman.** Yakın an sözle, eski gün tarihle yazar.
 4. **Sonuç.** Kelimeyle yazılır. Sığmazsa yazının altına iner.
 
 {% endcolumn %}
@@ -165,7 +154,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Dokunma** | `onPress` verilirse satırın tamamı basılır ve sonda ok görünür. Verilmezse satır yalnızca okunur. |
-| **Zaman** | Yakın günlerde "Today" ve "Yesterday" yazılır. Daha eski günü `formatDay` ekranın diliyle yazar. |
+| **Zaman** | `time` içine `Timestamp` konur: “12 minutes ago”, “Yesterday, 18:05”, sonra ekranın diliyle tarih. Hazır yazı da verilebilir: “Week 3”. |
 | **Uzun metin** | Kesilmez, alt satıra iner. Başlık ile sonuç tek satıra sığmazsa sonuç her boyda alta geçer. |
 | **Boy** | `sm` sık listelerdedir ve ikonunun zemini yoktur. Verilmezse kitle belirler. |
 | **İkonsuz** | Bir listede ya bütün satırların ikonu olur ya hiçbirinin. Karışırsa yazılar hizadan çıkar. |
@@ -240,7 +229,7 @@ const t = useTokens(); // bileşenin içinde
 
 > Deniz today, list, 3 items
 >
-> Listening in London Today, 17:40 8 of 10 words, button
+> Listening in London 12 minutes ago 8 of 10 words, button
 
 | Tuş | Ne yapar |
 | --- | --- |
@@ -261,19 +250,19 @@ Olduğu gibi çalışır. Her derlemede denenir.
 {% code title="ActivityRowExample.tsx" %}
 ```tsx
 import { ListeningIcon, ReadingIcon } from '@tofygo/icons';
-import { ActivityRow, Card, List } from '@tofygo/react';
+import { ActivityRow, Card, List, Timestamp } from '@tofygo/react';
 
 const done = [
-  { id: 'a', title: 'Listening in London', time: 'Today, 17:40', result: '8 of 10 words', icon: ListeningIcon },
-  { id: 'b', title: 'Reading in Istanbul', time: 'Yesterday, 18:05', result: 'Finished', icon: ReadingIcon },
+  { id: 'a', title: 'Listening in London', at: '2026-12-22T14:40:00Z', result: '8 of 10 words', icon: ListeningIcon },
+  { id: 'b', title: 'Reading in Istanbul', at: '2026-12-21T15:05:00Z', result: 'Finished', icon: ReadingIcon },
 ];
 
 export default function Example({ onOpen }: { onOpen?: (id: string) => void }) {
   return (
     <Card>
       <List label="Deniz this week">
-        {done.map(({ id, ...activity }) => (
-          <ActivityRow key={id} {...activity} onPress={() => onOpen?.(id)} />
+        {done.map(({ id, at, ...activity }) => (
+          <ActivityRow key={id} {...activity} time={<Timestamp value={at} />} onPress={() => onOpen?.(id)} />
         ))}
       </List>
     </Card>
@@ -289,19 +278,19 @@ export default function Example({ onOpen }: { onOpen?: (id: string) => void }) {
 {% code title="ActivityRowExample.tsx" %}
 ```tsx
 import { ListeningIcon, ReadingIcon } from '@tofygo/icons';
-import { ActivityRow, Card, List } from '@tofygo/react-native';
+import { ActivityRow, Card, List, Timestamp } from '@tofygo/react-native';
 
 const done = [
-  { id: 'a', title: 'Listening in London', time: 'Today, 17:40', result: '8 of 10 words', icon: ListeningIcon },
-  { id: 'b', title: 'Reading in Istanbul', time: 'Yesterday, 18:05', result: 'Finished', icon: ReadingIcon },
+  { id: 'a', title: 'Listening in London', at: '2026-12-22T14:40:00Z', result: '8 of 10 words', icon: ListeningIcon },
+  { id: 'b', title: 'Reading in Istanbul', at: '2026-12-21T15:05:00Z', result: 'Finished', icon: ReadingIcon },
 ];
 
 export default function Example({ onOpen }: { onOpen?: (id: string) => void }) {
   return (
     <Card>
       <List label="Deniz this week">
-        {done.map(({ id, ...activity }) => (
-          <ActivityRow key={id} {...activity} onPress={() => onOpen?.(id)} />
+        {done.map(({ id, at, ...activity }) => (
+          <ActivityRow key={id} {...activity} time={<Timestamp value={at} />} onPress={() => onOpen?.(id)} />
         ))}
       </List>
     </Card>
@@ -319,7 +308,7 @@ export default function Example({ onOpen }: { onOpen?: (id: string) => void }) {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `title` (zorunlu) | `string` |  | Ne yapıldı: "Listening in London". |
-| `time` (zorunlu) | `string` |  | Ne zaman: "Today, 17:40". |
+| `time` (zorunlu) | `ReactNode` |  | Ne zaman: `<Timestamp value={at} />` ya da hazır yazı, "Today, 17:40". |
 | `result` | `string` |  | Sonuç, kelimeyle: "8 of 10 words". |
 | `icon` | `IconData` |  | Etkinliğin türünü gösteren ikon: `ListeningIcon`. |
 | `onPress` | `() => void` |  | Verilirse satır buton olur ve ayrıntıyı açar. |
@@ -347,4 +336,4 @@ Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>ListItem</strong></td><td>Alt alta duran satırlardan biri: adı var, dokununca tek bir iş yapar.</td><td><a href="list-item.md">list-item.md</a></td><td></td></tr><tr><td><strong>ChildRow</strong></td><td>Listede bir çocuğun satırı: adı ve son yaptığı iş.</td><td><a href="child-row.md">child-row.md</a></td><td></td></tr><tr><td><strong>ReportCard</strong></td><td>Ebeveyne ya da öğretmene bir konuyu anlatan ve yapılacak tek işle biten rapor kartı.</td><td><a href="report-card.md">report-card.md</a></td><td></td></tr><tr><td><strong>ReportBars</strong></td><td>Birkaç sayıyı yan yana koyup en büyüğünü öne çıkaran yatay çubuklar.</td><td><a href="report-bars.md">report-bars.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>ListItem</strong></td><td>Alt alta duran satırlardan biri: adı var, dokununca tek bir iş yapar.</td><td><a href="list-item.md">list-item.md</a></td><td></td></tr><tr><td><strong>Timestamp</strong></td><td>Bir anı okuyanın saatine göre yazar ve kendisi tazeler.</td><td><a href="timestamp.md">timestamp.md</a></td><td></td></tr><tr><td><strong>ChildRow</strong></td><td>Listede bir çocuğun satırı: adı ve son yaptığı iş.</td><td><a href="child-row.md">child-row.md</a></td><td></td></tr><tr><td><strong>ReportCard</strong></td><td>Ebeveyne ya da öğretmene bir konuyu anlatan ve yapılacak tek işle biten rapor kartı.</td><td><a href="report-card.md">report-card.md</a></td><td></td></tr><tr><td><strong>ReportBars</strong></td><td>Birkaç sayıyı yan yana koyup en büyüğünü öne çıkaran yatay çubuklar.</td><td><a href="report-bars.md">report-bars.md</a></td><td></td></tr></tbody></table>

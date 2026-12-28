@@ -5,6 +5,7 @@ tone: page
 keywords:
   - "Celebration"
   - "kutlama görev bitti tebrik"
+  - "success finish reward confetti complete"
   - "Tofy"
   - "Çocuk"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -12,9 +13,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Celebration
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Tofy](grup-tofy.md) | React ve React Native | Çocuk |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Tofy](grup-tofy.md) | React ve React Native | Çocuk | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/celebration--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk bir görevi bitirince.
+- Şehrin dört görevi bitip damga kazanılınca.
 
 ## Canlı örnek
 
@@ -34,30 +40,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/celebration--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk bir görevi bitirince.
-- Şehrin dört görevi bitip damga kazanılınca.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir soru doğru cevaplanınca: [FeedbackBar](feedback-bar.md)
 - Gün bitince ya da mola önerilirken: [DayDone](day-done.md)
 - Kazanılan damgalar gezilirken: [PassportPage](passport-page.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -165,6 +154,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Ekranı doldurur, buton altta başparmağın yanındadır. |
 | **Geniş kap** | 600 px üstünde buton yazının altına gelir, dev iz küçülüp köşesine çekilir. |
 | **Boş hâl** | `stars` ya da `ink` verilmezse yeri de ayrılmaz. |
+| **Yatay telefon** | Ekran 480 pikselden kısaysa çizim başlığın yanına geçer. Buton ilk ekranda kalır. |
 | **Uzun metin** | Başlık alt satıra iner. Ekran içeriğiyle uzar, buton altında kalır. |
 | **Hata hâli** | Yoktur: kutlama yalnızca biten işte çıkar. Kayıt yarıda kalırsa kutlama beklemez, uygulama sonra yeniden gönderir. |
 
@@ -478,7 +468,7 @@ export default function Example() {
 | `kind` (zorunlu) | `'task' \| 'city'` |  | `task` 1,9 saniye, `city` 2,8 saniye. |
 | `title` (zorunlu) | `string` |  | Kısa söz: "Task done!" En fazla bir ünlem. |
 | `onAction` (zorunlu) | `() => void` |  | Buton ilk andan çalışır. |
-| `stars` | `1 \| 2 \| 3 \| 4` |  | Görevin yıldızları. |
+| `stars` | `1 \| 2 \| 3 \| 4` |  | Kaç yıldızın dolduğu. Yalnızca `task` kutlamasında görünür, eksiği söylenmez. |
 | `city` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Basılan damga. `city` için zorunludur. |
 | `ink` | `number` |  | Kazanılan mürekkep damlası. |
 | `taskNumber` | `number` |  | Kaçıncı görev. Damga ile amblem çak bununla dönüşümlü gelir. |
@@ -512,11 +502,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `celebration.aside` | 0.23 |  |
 | `celebration.below` | 0.04 |  |
 | `celebration.character` | 0.78 |  |
-| `celebration.stamp` | 320 px |  |
+| `celebration.stamp` | 320 px | `ref.size.320` |
 | `celebration.tallest` | 0.38 |  |
-| `character-stage.size.lg` | 280 px |  |
-| `character-stage.trim.bottom` | 0.08 |  |
-| `stamp.size.xl` | 240 px |  |
+| `celebration.tallest-short` | 0.66 |  |
+| `character-stage.size.lg` | 280 px | `ref.size.280` |
+| `stamp.size.xl` | 240 px | `ref.size.240` |
 
 </details>
 

@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "Popover"
   - "açılır kutu küçük panel"
+  - "popup definition info"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Popover
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/popover--belge) |
+
+## Ne zaman kullanılır
+
+- Bir kelimenin anlamı ya da kısa bir açıklama gerekiyorsa.
+- Yetişkin ekranında bir satırın birkaç ayarı değişecekse.
 
 ## Canlı örnek
 
@@ -35,31 +41,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/popover--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Bir kelimenin anlamı ya da kısa bir açıklama gerekiyorsa.
-- Yetişkin ekranında bir satırın birkaç ayarı değişecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Bir karar verilmesi gerekiyorsa: [Dialog](dialog.md)
 - Yalnızca iş listesiyse: [DropdownMenu](dropdown-menu.md)
 - Bir butonun adını söyleyecekse: [Tooltip](tooltip.md)
 - Bilgi her çocuğa gerekliyse: [Alert](alert.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -167,7 +156,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar pencere** | 600 px ve altında alttan açılan panele dönüşür, içerik aynı kalır. |
 | **Yer yoksa** | İstenen yöne sığmazsa karşı yana geçer, pencerenin dışına taşmaz. |
 | **Uzun içerik** | Panelin içi kayar. Başlık ve kapatma butonu yerinde durur. |
-| **Kapanınca** | Odak, paneli açan butona döner. |
+| **Kapanınca** | Panel son göründüğü hâliyle gider. Odak, paneli açan butona döner. |
 | **Boş hâl** | Yoktur: söyleyecek bir şey yoksa buton da konmaz. |
 | **Hata hâli** | Kendi hata hâli yoktur. İçerik gelemezse panelin içine bir cümle yazılır. |
 
@@ -175,8 +164,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Açılınca** | Butonun tarafından 16 px yol alarak gelir ve belirir. | `motion.open` `motion.fade` |
-| **Kapanınca** | Geldiği yere daha hızlı döner. | `motion.close` `motion.fade` |
+| **Açılınca** | Bağlı olduğu butondan büyür ve belirir. | `motion.open` `motion.fade` |
+| **Kapanınca** | Butona doğru daha hızlı küçülür. Açılırken kapatılırsa bulunduğu yerden döner. | `motion.close` `motion.fade` |
 | **Dar pencerede** | Alttan yükselir, başlığından tutulup aşağı çekilince kapanır. | `motion.sheet` |
 
 {% tabs %}
@@ -187,9 +176,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```css
 /* Açılınca */
 .popover__panel {
-  animation:
-    tg-rise var(--tg-motion-open) backwards,
-    tg-fade var(--tg-motion-fade) backwards;
+  transform-origin: var(--trigger-anchor-point, center);
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(var(--tg-overlay-scale));
+  }
+}
+
+.popover__panel[data-closing] {
+  opacity: 0;
+  transform: scale(var(--tg-overlay-scale));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-fade);
 }
 
 /* Kapanınca */
@@ -256,12 +259,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, transitions, useTokens } from '@tofygo/react-native';
+import { transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Açılınca
-<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View
+  style={[
+    { transformOrigin: origin, opacity: open ? 1 : 0, transform: [{ scale: open ? 1 : t.overlay.scale }] },
+    transitions([open ? t.motion.open : t.motion.close, 'transform'], [t.motion.fade, 'opacity']),
+  ]}
+/>
 
 // Kapanınca
 <Animated.View
@@ -415,7 +423,7 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `trigger` (zorunlu) | `ReactElement` |  | Paneli açan Button, IconButton ya da Chip. |
-| `title` (zorunlu) | `string` |  | Panelin adı. Görünür başlıktır. |
+| `title` (zorunlu) | `string` |  | İçinde ne olduğu: "Suitcase". Panelin başlığı olarak durur, açılınca okunur. |
 | `children` (zorunlu) | `ReactNode` |  | Kutunun içeriği. |
 | `open` | `boolean` |  | Açık mı? Verilirse siz yönetirsiniz. |
 | `defaultOpen` | `boolean` |  | İlk hâli açık olsun mu? Sonrasını bileşen kendisi yönetir. |
@@ -449,8 +457,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `popover.padding` | 20 px | `inner.xl` |
-| `popover.width.sm` | 280 px |  |
-| `popover.width.md` | 360 px |  |
+| `popover.width.sm` | 280 px | `ref.size.280` |
+| `popover.width.md` | 360 px | `ref.size.360` |
 
 </details>
 

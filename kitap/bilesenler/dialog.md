@@ -5,6 +5,7 @@ tone: welcome
 keywords:
   - "Dialog"
   - "pencere açılır pencere onay silme uyarısı"
+  - "modal popup confirm alert delete"
   - "Açılır katman"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Dialog
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Açılır katman](grup-acilir-katman.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/dialog--belge) |
+
+## Ne zaman kullanılır
+
+- Sayfadan ayrılmadan kısa bir form doldurulacaksa: sınıfın adını değiştirmek.
+- Yetişkine kısa bir bilgi gösterilecek ve tek işle kapanacaksa: sınıfın kodu.
 
 ## Canlı örnek
 
@@ -35,57 +41,41 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/dialog--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
+## Başkasını seçin
 
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Geri alınamayan bir işten önce yetişkinden karar isteniyorsa.
-- Sayfadan ayrılmadan kısa bir form doldurulacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
-
+- Geri alınamayan bir iş onaylanacaksa: [AlertDialog](alert-dialog.md)
 - Yalnızca bir şeyin olduğunu söylüyorsan: [Toast](toast.md)
 - Uzun bir liste ya da seçim gösterilecekse: [Sheet](sheet.md)
 - Çocuk bir ekrandan çıkıyorsa pencere açma, doğrudan çıksın: [IconButton](icon-button.md)
 - Ayarlar ya da mağaza çocuk ekranından açılacaksa: [ParentGate](parent-gate.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/say-what-yap.png" alt="Yap: Başlık ve butonlar işi söylüyor: &quot;Delete Class 4B?&quot;, &quot;Delete class&quot;, &quot;Keep class&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/say-what-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/say-what-yap.png" alt="Yap: Başlık ve buton işi söylüyor: &quot;New name for Class 4B&quot;, &quot;Save name&quot;."></picture></figure>
 
 {% hint style="success" %}
-**Yap.** Başlık ve butonlar işi söylüyor: "Delete Class 4B?", "Delete class", "Keep class".
+**Yap.** Başlık ve buton işi söylüyor: "New name for Class 4B", "Save name".
 {% endhint %}
 
 {% endcolumn %}
 
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/say-what-yapma.png" alt="Yapma: &quot;Are you sure?&quot; ve altında &quot;Yes&quot;, &quot;No&quot;."></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/dialog/say-what-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/dialog/say-what-yapma.png" alt="Yapma: &quot;Edit&quot; ve altında &quot;OK&quot;."></picture></figure>
 
 {% hint style="danger" %}
-**Yapma.** "Are you sure?" ve altında "Yes", "No".
+**Yapma.** "Edit" ve altında "OK".
 {% endhint %}
 
 {% endcolumn %}
 {% endcolumns %}
 
-**Neden?** Çoğu kişi yalnızca butonları okur. "Yes" neye evet dediğini söylemez.
+**Neden?** Çoğu kişi yalnızca butonu okur. "OK" neyin değişeceğini söylemez.
 
 {% columns %}
 {% column width="50%" %}
@@ -169,6 +159,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar pencere** | 600 px altında alta yaslanır ve ekranın genişliğini alır. |
 | **Dışarı dokunma** | Pencereyi kapatır. Doldurulan bir form kaybolacaksa `closeOnOutsidePress={false}` ver. |
 | **Uzun içerik** | İçerik kayar, başlık ve butonlar yerinde kalır. |
+| **Kapanırken** | Son göründüğü hâliyle gider. Seçim aynı anda temizlense de başlık ve içerik gözün önünde değişmez. |
 | **Ekran klavyesi** | Pencere klavyenin üstüne çıkar, yazılan alan görünür. |
 | **Boş hâl** | Başlık zorunludur, açıklama ve butonlar istenirse gelir. Verilmeyenin yeri kalmaz. |
 | **Hata hâli** | İş yarıda kalırsa pencere açık kalır. Nedeni içine konan `Alert` söyler, yazılanlar durur. |
@@ -177,8 +168,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Açılınca** | Perde koyulaşır, pencere 16 px aşağıdan gelir. | `motion.open` `motion.fade` |
-| **Kapanınca** | Daha hızlı gider. Ekrana dokunmak hareketi bitirir. | `motion.close` `motion.fade` |
+| **Açılınca** | Perde koyulaşır, pencere onu açan butonun yönünden büyür. | `motion.open` `motion.fade` |
+| **Kapanınca** | Geldiği yöne daha hızlı küçülür. Açılırken kapatılırsa başa sarmaz, bulunduğu yerden döner. | `motion.close` `motion.fade` |
+| **Açılırken içine basılınca** | Hareket biter, pencere yerine oturur ve basış işini görür. |  |
 
 {% tabs %}
 
@@ -188,9 +180,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```css
 /* Açılınca */
 .dialog__panel {
-  animation:
-    tg-rise var(--tg-motion-open) backwards,
-    tg-fade var(--tg-motion-fade) backwards;
+  transform-origin: var(--trigger-anchor-point, center);
+  transition:
+    transform var(--tg-motion-open),
+    opacity var(--tg-motion-fade);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(var(--tg-overlay-scale));
+  }
+}
+
+.dialog__panel[data-closing] {
+  opacity: 0;
+  transform: scale(var(--tg-overlay-scale));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-fade);
 }
 
 /* Kapanınca */
@@ -211,12 +217,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, transitions, useTokens } from '@tofygo/react-native';
+import { transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Açılınca
-<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View
+  style={[
+    { transformOrigin: origin, opacity: open ? 1 : 0, transform: [{ scale: open ? 1 : t.overlay.scale }] },
+    transitions([open ? t.motion.open : t.motion.close, 'transform'], [t.motion.fade, 'opacity']),
+  ]}
+/>
 
 // Kapanınca
 <Animated.View
@@ -234,24 +245,24 @@ const t = useTokens(); // bileşenin içinde
 
 ## Metin
 
-- Başlık, olacak işi ve adını söyler.
-- Buton, başlıktaki fiili yineler.
+- Başlık, olacak işi ve neyin değişeceğini söyler.
+- Buton yaptığı işin adını taşır: "Save name".
 - Açıklama en çok iki cümledir.
 
 | Kime | Yazın | Yazmayın |
 | --- | --- | --- |
-| Yetişkin | *Delete Class 4B?* | *Are you sure you want to continue?* |
+| Yetişkin | *New name for Class 4B* | *Edit* |
 | Çocuk | *Your new stamp is here.* | *Are you sure you want to leave?* |
 
 ## Erişilebilirlik
 
 **Ekran okuyucu şöyle okur:**
 
-> Delete Class 4B?, dialog, Its reports are deleted too.
+> New name for Class 4B, dialog, Children see the new name.
 
 | Tuş | Ne yapar |
 | --- | --- |
-| <kbd>Enter</kbd> | Pencereyi açan butondayken açar. Odak pencereye, silme penceresinde zararsız butona geçer. |
+| <kbd>Enter</kbd> | Pencereyi açan butondayken açar. Odak pencereye geçer. |
 | <kbd>Tab</kbd> | Yalnızca pencerenin içinde gezer. |
 | <kbd>Escape</kbd> | Pencereyi kapatır. Web’de odak onu açan butona döner. |
 
@@ -272,35 +283,43 @@ Olduğu gibi çalışır. Her derlemede denenir.
 {% code title="DialogExample.tsx" %}
 ```tsx
 import { useState } from 'react';
-import { TrashIcon } from '@tofygo/icons';
-import { Button, Dialog, Stack, Text } from '@tofygo/react';
+import { Button, Dialog, Stack, TextField } from '@tofygo/react';
 
 export default function Example() {
   const [open, setOpen] = useState(false);
-  const [deleted, setDeleted] = useState(false);
-  if (deleted) return <Text>Class 4B is deleted.</Text>;
+  const [name, setName] = useState('Class 4B');
+  const [draft, setDraft] = useState(name);
+  const start = () => {
+    setDraft(name);
+    setOpen(true);
+  };
+  const save = () => {
+    setName(draft.trim());
+    setOpen(false);
+  };
   return (
     <Stack gap="sm" align="start">
-      <Button variant="secondary" icon={TrashIcon} onPress={() => setOpen(true)}>
-        Delete class
+      <Button variant="secondary" onPress={start}>
+        Rename class
       </Button>
       <Dialog
         open={open}
         onOpenChange={setOpen}
-        size="sm"
-        title="Delete Class 4B?"
-        description="Its reports are deleted too. This cannot be undone."
+        title={`New name for ${name}`}
+        description="Children see the new name."
         actions={
           <>
             <Button variant="secondary" size="md" onPress={() => setOpen(false)}>
-              Keep class
+              Cancel
             </Button>
-            <Button variant="danger" size="md" icon={TrashIcon} onPress={() => setDeleted(true)}>
-              Delete class
+            <Button size="md" disabled={!draft.trim()} onPress={save}>
+              Save name
             </Button>
           </>
         }
-      />
+      >
+        <TextField label="Class name" value={draft} onChange={setDraft} />
+      </Dialog>
     </Stack>
   );
 }
@@ -314,35 +333,43 @@ export default function Example() {
 {% code title="DialogExample.tsx" %}
 ```tsx
 import { useState } from 'react';
-import { TrashIcon } from '@tofygo/icons';
-import { Button, Dialog, Stack, Text } from '@tofygo/react-native';
+import { Button, Dialog, Stack, TextField } from '@tofygo/react-native';
 
 export default function Example() {
   const [open, setOpen] = useState(false);
-  const [deleted, setDeleted] = useState(false);
-  if (deleted) return <Text>Class 4B is deleted.</Text>;
+  const [name, setName] = useState('Class 4B');
+  const [draft, setDraft] = useState(name);
+  const start = () => {
+    setDraft(name);
+    setOpen(true);
+  };
+  const save = () => {
+    setName(draft.trim());
+    setOpen(false);
+  };
   return (
     <Stack gap="sm" align="start">
-      <Button variant="secondary" icon={TrashIcon} onPress={() => setOpen(true)}>
-        Delete class
+      <Button variant="secondary" onPress={start}>
+        Rename class
       </Button>
       <Dialog
         open={open}
         onOpenChange={setOpen}
-        size="sm"
-        title="Delete Class 4B?"
-        description="Its reports are deleted too. This cannot be undone."
+        title={`New name for ${name}`}
+        description="Children see the new name."
         actions={
           <>
             <Button variant="secondary" size="md" onPress={() => setOpen(false)}>
-              Keep class
+              Cancel
             </Button>
-            <Button variant="danger" size="md" icon={TrashIcon} onPress={() => setDeleted(true)}>
-              Delete class
+            <Button size="md" disabled={!draft.trim()} onPress={save}>
+              Save name
             </Button>
           </>
         }
-      />
+      >
+        <TextField label="Class name" value={draft} onChange={setDraft} />
+      </Dialog>
     </Stack>
   );
 }
@@ -391,12 +418,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `dialog.width.sm` | 400 px |  |
-| `dialog.width.md` | 560 px |  |
-| `dialog.width.lg` | 720 px |  |
+| `dialog.width.sm` | 400 px | `ref.size.400` |
+| `dialog.width.md` | 560 px | `ref.size.560` |
+| `dialog.width.lg` | 720 px | `ref.size.720` |
 
 </details>
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Sheet</strong></td><td>Ekranın altından gelen, parmakla aşağı çekilerek kapanan panel.</td><td><a href="sheet.md">sheet.md</a></td><td></td></tr><tr><td><strong>Popover</strong></td><td>Bir butonun yanında açılan, ekranı kapatmayan küçük bilgi paneli.</td><td><a href="popover.md">popover.md</a></td><td></td></tr><tr><td><strong>Toast</strong></td><td>Yapılan işin olduğunu söyleyip kendiliğinden giden kısa haber.</td><td><a href="toast.md">toast.md</a></td><td></td></tr><tr><td><strong>ParentGate</strong></td><td>Yetişkine ait bir yere girmeden önce kısa bir çarpma sorusu soran pencere.</td><td><a href="parent-gate.md">parent-gate.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AlertDialog</strong></td><td>Geri alınamayan işten önce yetişkine bir kez soran, yalnızca iki çıkışı olan pencere.</td><td><a href="alert-dialog.md">alert-dialog.md</a></td><td></td></tr><tr><td><strong>Sheet</strong></td><td>Ekranın altından gelen, parmakla aşağı çekilerek kapanan panel.</td><td><a href="sheet.md">sheet.md</a></td><td></td></tr><tr><td><strong>Popover</strong></td><td>Bir butonun yanında açılan, ekranı kapatmayan küçük bilgi paneli.</td><td><a href="popover.md">popover.md</a></td><td></td></tr><tr><td><strong>ParentGate</strong></td><td>Yetişkine ait bir yere girmeden önce kısa bir çarpma sorusu soran pencere.</td><td><a href="parent-gate.md">parent-gate.md</a></td><td></td></tr></tbody></table>

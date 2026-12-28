@@ -12,6 +12,8 @@ keywords:
 
 # Boşluk ve boyut
 
+[Boşlukları ve boyları Storybook'ta canlı görün](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-bosluk--belge)
+
 ## Boşluklar
 
 Sarı alan, iki parça arasındaki boşluktur.

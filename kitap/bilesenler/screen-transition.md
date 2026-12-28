@@ -5,6 +5,7 @@ tone: page
 keywords:
   - "ScreenTransition"
   - "ekran geçişi sayfa geçişi"
+  - "page transition navigation animation route"
   - "Tofy"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ScreenTransition
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Tofy](grup-tofy.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Tofy](grup-tofy.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/screen-transition--belge) |
+
+## Ne zaman kullanılır
+
+- Soru sorudan sonra gelirken.
+- Uygulamada bir ekrandan öbürüne geçilirken.
+- Dar ekranda yeni bir şehre gidilirken.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/screen-transition--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Soru sorudan sonra gelirken.
-- Uygulamada bir ekrandan öbürüne geçilirken.
-- Dar ekranda yeni bir şehre gidilirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Aynı ekranda bölüm değişiyorsa: [Tabs](tabs.md)
 - Bir seçim ya da onay isteniyorsa: [Sheet](sheet.md)
 - Bir parça açılıp kapanıyorsa: [Collapsible](collapsible.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -156,9 +145,12 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Dokunma** | Geçiş hiç bekletmez. Ekrana dokunulunca yeni ekran hemen yerindedir ve dokunuş ona gider. |
-| **Eski ekran** | Gözden çıkana kadar durur, basılamaz ve okunmaz. İçindeki yazı gittiği hâliyle gider. |
+| **Eski ekran** | Gözden çıkana kadar durur, basılamaz ve okunmaz. İçindeki yazı gittiği hâliyle gider, ekran yeniden kurulmaz. |
+| **Kaydırılmış sayfa** | Yeni ekran başından başlar, eskisi görüldüğü yerden gider. Çocuk aşağı kaydırıp cevap verdiyse sıradaki sorunun başı yine görünür. Geri dönüşte eski yeri uygulamanın rotası tutar. |
+| **Alttaki menü** | `NavigationBar` uygulamanındır, sayfanın değil: sayfa kayarken yerinde durur. `ActionBar` ise kendi sayfasıyla gider. |
 | **Yön** | `back` geri dönüştür, sayfa öbür yana kayar. |
-| **Yeni şehir** | `kind="city"` dar kapta Tofy'yi 2,4 saniye yürütür. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir. |
+| **Yeni şehir** | `kind="city"` dar kapta Tofy'yi 2,4 saniye yürütür. Sayfa ne kadar uzun olursa olsun Tofy ekranın ortasındadır. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir. |
+| **Öbür karakterler** | Tofy yürürken iki ekrandaki Tofy de bekler. Yeni ekrandaki, o geçince başlar. |
 | **Boy** | Bulunduğu alanı doldurur. İçindeki ekran kendi zeminini getirir. |
 | **Dar kap** | Alanı ne kadarsa sayfa o kadar kayar. |
 | **Uzun metin** | Yoktur: kendi yazısı yoktur. Metni içindeki ekran taşır. |
@@ -170,7 +162,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Ekran değişince** | İki sayfa birlikte yana kayar. Çocuk ekranında yola üç pati izi düşer ve silinir. | `motion.screen` `motion.fade` |
-| **Yeni şehre geçince** | Tek renk zemin gelir, Tofy baştan başa yürür. Yeni şehir o geçince belirir. | `motion.fade` |
+| **Yeni şehre geçince** | Tek renk zemin gelir, Tofy baştan başa yürür. O geçince zemin yeni şehrin üstünden açılır. | `motion.fade` |
 
 {% tabs %}
 
@@ -349,15 +341,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `screen-transition.steps.bottom` | 96 px |  |
-| `screen-transition.steps.fill` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
+| `screen-transition.steps.bottom` | 96 px | `ref.size.96` |
+| `screen-transition.steps.fill` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
 | `screen-transition.steps.gap` | 16 px | `inner.lg` |
-| `screen-transition.steps.size` | 32 px |  |
-| `screen-transition.walk` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
+| `screen-transition.steps.size` | 32 px | `ref.size.32` |
+| `screen-transition.walk` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.pair` `layer.raised` `motion.fade` `motion.screen`
+Doğrudan okuduğu anlamsal değerler: `delay.bar` `layer.raised` `motion.fade` `motion.screen`
 
 ## Yakın bileşenler
 

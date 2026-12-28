@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Hazır metinler
 
-Bileşenler 332 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `AppProvider` bileşenine `messages` verin.
+Bileşenler 398 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `AppProvider` bileşenine `messages` verin.
 
 ## Kendi butonunuzda
 
@@ -68,6 +68,7 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `retry` | Try again | Yeniden dene |
 | `loading` | Loading | Yükleniyor |
 | `optional` | optional | isteğe bağlı |
+| `readOnly` | Read-only. | Salt okunur. |
 | `selected` | selected | seçili |
 | `today` | Today | Bugün |
 | `position` | 3 of 10 | 10 içinden 3. |
@@ -211,6 +212,7 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `choose` | Choose a file | Dosya seç |
 | `chooseMany` | Choose files | Dosyaları seç |
 | `drop` | or drop it here | ya da buraya bırak |
+| `dropMany` | or drop them here | ya da buraya bırak |
 | `dropActive` | Drop to add | Eklemek için bırak |
 | `types` | PDF or CSV | PDF ya da CSV |
 | `maxSize` | Up to 3 | En çok 3 |
@@ -221,7 +223,8 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `refusedCount` | You can add up to 3 files. | En çok 3 dosya ekleyebilirsin. |
 | `loading` | Uploading 3, 10 | 3 yükleniyor, 10 |
 | `done` | 3 is uploaded. | 3 yüklendi. |
-| `stopped` | 3 stopped halfway. Try again. | 3 yarıda kaldı. Yeniden dene. |
+| `stopped` | Stopped halfway. Try again. | Yarıda kaldı. Yeniden dene. |
+| `stoppedFile` | 3 stopped halfway. Try again. | 3 yarıda kaldı. Yeniden dene. |
 | `retry` | Try again: 3 | Yeniden dene: 3 |
 | `remove` | Remove 3 | Kaldır: 3 |
 
@@ -504,12 +507,16 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | --- | --- | --- |
 | `idle` | Tap and speak | Dokun ve konuş |
 | `asking` | One moment… | Bir saniye… |
-| `listening` | I’m listening. | Seni dinliyorum. |
+| `listening` | Your turn. I’m listening. | Sıra sende. Seni dinliyorum. |
 | `processing` | One moment… | Bir saniye… |
 | `heard` | I heard you. | Seni duydum. |
 | `not-heard` | Let’s say it once more. | Bir kez daha söyleyelim. |
 | `denied` | The microphone is off. Let’s listen instead. | Mikrofon kapalı. Onun yerine dinleyelim. |
 | `unavailable` | Speaking is not ready here. Let’s listen. | Burada konuşma açık değil. Haydi dinleyelim. |
+| `noisy` | It’s loud here. Let’s find a quiet place. | Burası gürültülü. Sessiz bir yer bulalım. |
+| `offline` | No internet now. Let’s listen instead. | Şu an internet yok. Onun yerine dinleyelim. |
+| `slow` | Let’s say it slowly. | Yavaş yavaş söyleyelim. |
+| `other-way` | That’s okay. Let’s try another way. | Sorun değil. Başka bir yol deneyelim. |
 | `start` | Tap and say: 3 | Dokun ve söyle: 3 |
 | `stop` | Tap when you finish | Bitince dokun |
 | `skip` | Listen instead | Onun yerine dinle |
@@ -671,10 +678,11 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `walk` | Tofy is walking. | Tofy yürüyor. |
 | `pass-by` | Tofy walks past, leaving paw prints. | Tofy iz bırakarak yürüyüp geçiyor. |
 | `rest` | Tofy sits and rests, eyes closed. | Tofy oturmuş, gözleri kapalı dinleniyor. |
-| `passport` | Tofy holds out a purple passport. | Tofy mor bir pasaport uzatıyor. |
-| `suitcase` | Tofy packs a purple suitcase. | Tofy mor bir valiz hazırlıyor. |
-| `map` | Tofy looks at a map. | Tofy haritaya bakıyor. |
-| `waiting` | Tofy sits and looks up. | Tofy oturmuş, yukarı bakıyor. |
+| `welcome` | Tofy holds out a purple passport. | Tofy mor bir pasaport uzatıyor. |
+| `loading` | Tofy packs a purple suitcase. | Tofy mor bir valiz hazırlıyor. |
+| `empty` | Tofy sits and looks up. | Tofy oturmuş, yukarı bakıyor. |
+| `offline` | Tofy looks at a map. | Tofy haritaya bakıyor. |
+| `greet` | Say hi to Tofy | Tofy’ye selam ver |
 | `reading` | Tofy reads a purple book. | Tofy mor bir kitap okuyor. |
 | `writing` | Tofy writes with a yellow pencil. | Tofy sarı bir kalemle yazıyor. |
 | `sign` | Tofy holds a blank sign. | Tofy boş bir levha tutuyor. |
@@ -682,7 +690,6 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `london` | Tofy holds a purple umbrella. | Tofy mor bir şemsiye tutuyor. |
 | `new-york` | Tofy holds a basketball. | Tofy bir basketbol topu tutuyor. |
 | `tokyo` | Tofy holds a wrapped lunch. | Tofy bohçaya sarılı öğle yemeği tutuyor. |
-| `greet` | Say hi to Tofy | Tofy’ye selam ver |
 
 ## SpeechBubble
 
@@ -744,3 +751,127 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | --- | --- | --- |
 | `loading` | Loading the numbers | Sayılar yükleniyor |
 | `empty` | The bars start after the first lesson. | Çubuklar ilk dersten sonra dolar. |
+
+## CopyButton
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `copied` | Copied | Kopyalandı |
+| `failed` | It did not copy. Select the text and copy it. | Kopyalanamadı. Yazıyı seçip kopyala. |
+
+## Form
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `saving` | Saving… | Kaydediliyor… |
+| `saved` | Saved. | Kaydedildi. |
+| `required` | Fill this in. | Burayı doldur. |
+| `failed` | Not saved. What you wrote is still here. Try again. | Kaydedilemedi. Yazdıkların duruyor. Yeniden dene. |
+
+## ErrorSummary
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `title` | 3 things to fix | Düzeltilecek 3 şey var |
+| `fixed` | Fixed | Düzeldi |
+| `allFixed` | All fixed | Hepsi düzeldi |
+
+## MultiSelect
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `placeholder` | Pick one or more | Bir ya da daha çok seç |
+| `more` | 3, 10 more | 3, 10 seçim daha |
+| `selected` | 3 picked | 3 seçili |
+| `search` | Search the list | Listede ara |
+| `empty` | No match. Try fewer letters. | Sonuç yok. Daha az harf yaz. |
+| `full` | You can pick up to 3. | En çok 3 seçim yapabilirsin. |
+
+## FilterBar
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `open` | Filters: 3 | Süzgeçler: 3 |
+| `chosen` | 3: 10 | 3: 10 |
+| `more` | 3, 10 more | 3, 10 seçim daha |
+| `clear` | Clear all | Hepsini temizle |
+| `cleared` | All filters are clear. | Bütün süzgeçler temiz. |
+
+## DateRangePicker
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `open` | Open the calendar | Takvimi aç |
+| `clear` | Clear the dates | Tarihleri temizle |
+| `start` | First day | İlk gün |
+| `end` | Last day | Son gün |
+| `value` | 3 to 10 | 3 ile 10 arası |
+| `pickStart` | Pick the first day. | İlk günü seç. |
+| `pickEnd` | Now pick the last day. | Şimdi son günü seç. |
+| `incomplete` | Pick both days. | İki günü de seç. |
+| `reversed` | The last day comes before the first. Change one of them. | Son gün ilk günden önce. Birini değiştir. |
+| `presets` | Quick picks | Hazır aralıklar |
+| `days` | 3 days | 3 gün |
+
+## AlertDialog
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `failed` | It did not work. Try again. | Olmadı. Yeniden dene. |
+
+## CoachMark
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `position` | 3 of 10 | 10 içinden 3. |
+| `next` | Next | Sonraki |
+| `done` | Got it | Anladım |
+
+## Timestamp
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `now` | Just now | Az önce |
+| `minutes` | 3 minutes ago | 3 dakika önce |
+| `today` | Today | Bugün |
+| `yesterday` | Yesterday | Dün |
+| `tomorrow` | Tomorrow | Yarın |
+| `at` | 3, 10 | 3, 10 |
+
+## Timeline
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `empty` | The first event will show here. | İlk olay burada görünecek. |
+
+## QRCode
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `tooLong` | This link is too long for a code. Use a shorter one. | Bu bağlantı koda sığmıyor. Daha kısasını kullan. |
+
+## SoundSettings
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `effects` | Sound effects | Ses efektleri |
+| `effectsHint` | Short sounds for taps and answers. | Dokunuş ve cevapların kısa sesleri. |
+| `haptics` | Vibration | Titreşim |
+| `hapticsHint` | Small taps you can feel. | Elinde duyduğun küçük vuruşlar. |
+| `music` | Music | Müzik |
+| `musicHint` | Quiet music between lessons. | Dersler arasında sakin müzik. |
+| `try` | Try | Dene |
+| `tryChannel` | Try: 3 | Dene: 3 |
+| `unavailable` | Not on this device. | Bu cihazda yok. |
+| `words` | Words always play when you tap Listen. | Dinle butonuna basınca kelime her zaman çalar. |
+
+## SoundWelcome
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `title` | Do you want sounds? | Sesler açılsın mı? |
+| `body` | Tap to hear one first. | Önce birini dinle. |
+| `try` | Hear a sound | Bir ses dinle |
+| `on` | Turn sounds on | Sesleri aç |
+| `off` | Not now | Şimdi değil |
+| `later` | You can change this later. | Bunu sonra değiştirebilirsin. |

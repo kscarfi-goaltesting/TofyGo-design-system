@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "PageHeader"
   - "sayfa başlığı üst çubuk geri"
+  - "app bar top bar title back"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # PageHeader
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/page-header--belge) |
+
+## Ne zaman kullanılır
+
+- Her ekranın en üstünde bir kez.
+- Kullanıcı nerede olduğunu ilk bakışta okumalıdır.
+- Bir önceki ekrana dönülebiliyorsa geri butonu da buradadır.
 
 ## Canlı örnek
 
@@ -35,31 +42,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/page-header--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Her ekranın en üstünde bir kez.
-- Kullanıcı nerede olduğunu ilk bakışta okumalıdır.
-- Bir önceki ekrana dönülebiliyorsa geri butonu da buradadır.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Sayfanın içindeki bölümün adı için: [Heading](heading.md)
 - Sayfa yolun derininde duruyorsa üstüne eklenir: [Breadcrumbs](breadcrumbs.md)
 - Soru ekranında. Orada ilerleme çubuğu ve kapatma vardır: [LessonProgress](lesson-progress.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -166,7 +155,8 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Uzun başlık** | İki satıra iner, kesilmez. Geri butonu ve yan iş ilk satırın hizasında kalır. |
-| **Dar kap** | Yan iş sığmıyorsa başlığın altına iner. İkon butonu her ekranda yanda kalır. |
+| **Dar kap** | Yazılı yan iş sığmıyorsa başlığın altına iner. İkon butonu yanda kalır. |
+| **Büyük yazı** | Başlığın kelimesi bölünmez. Yer kalmazsa web’de ikon butonu alta iner, native’de yazı sığana kadar küçülür. |
 | **Kenar hizası** | Geri oku ve sağdaki ikon sayfanın içeriğiyle aynı dikey çizgidedir. Basılı tonları kenara taşar. |
 | **Boylar** | `md` çoğu ekran, `lg` yolculuğun büyük anları içindir. İkisi de kap genişledikçe büyür. |
 | **Boş hâl** | Geri butonu ve yan iş verilmezse yeri de kalmaz. Başlık her zaman vardır. |
@@ -307,9 +297,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `page-header.description` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `page-header.description-gap` | 8 px | `space.xs` |
 | `page-header.gap` | 4 px | `inner.xs` |
-| `page-header.pull` | 12 px |  |
-| `page-header.text` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `page-header.text-basis` | 160 px |  |
+| `page-header.pull` | 12 px | `ref.size.12` |
+| `page-header.text` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `page-header.text-basis` | 160 px | `ref.size.160` |
 
 </details>
 

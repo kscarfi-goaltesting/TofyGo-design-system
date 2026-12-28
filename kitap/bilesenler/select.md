@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "Select"
   - "açılır liste seçim kutusu"
+  - "dropdown picker options menu"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Select
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 14 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/select--belge) |
+
+## Ne zaman kullanılır
+
+- Altı ile yirmi arasında seçenek varsa ve hepsi birden görünmek zorunda değilse.
+- Seçim bir formun parçasıysa: şehir, sınıf, seviye.
+- Çoğu kişi hazır gelen değeri değiştirmeyecekse.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 14 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/select--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Altı ile yirmi arasında seçenek varsa ve hepsi birden görünmek zorunda değilse.
-- Seçim bir formun parçasıysa: şehir, sınıf, seviye.
-- Çoğu kişi hazır gelen değeri değiştirmeyecekse.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Beş ya da daha az seçenek varsa: [RadioGroup](radio-group.md)
 - Liste uzunsa ve aranan ad biliniyorsa: [Combobox](combobox.md)
 - Butona basınca bir iş yapılacaksa: [DropdownMenu](dropdown-menu.md)
 - Çocuk bir soruyu cevaplayacaksa: [AnswerGroup](answer-group.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -193,7 +182,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | Durum | Ne olur |
 | --- | --- |
 | **Dar pencere** | Liste ekranın altından gelir. Başlığı ve kapatma butonu vardır, aşağı çekince kapanır. |
-| **Uzun liste** | Liste kayar ve seçili satır görünür açılır. Native’de liste baştan açılır. Elliden çok seçenek `Combobox` ister; geliştirme sırasında konsol bunu söyler. |
+| **Uzun liste** | Liste kayar ve seçili satır görünür açılır. Elliden çok seçenek `Combobox` ister; geliştirme sırasında konsol bunu söyler. |
 | **Uzun ad** | Kesilmez: hem kutuda hem listede alt satıra iner, kutu da onunla uzar. |
 | **Salt okunur** | Değer bir yazı olur: seçilir ve kopyalanır. Ok kalkar, liste açılmaz. |
 | **Geri alma** | Seçim boşaltılamaz. Boş kalabilecekse "No class" gibi bir seçenek ekle. |
@@ -204,7 +193,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Liste açılınca** | Alanın altından iner, ok yukarı döner. | `motion.open` `motion.fade` |
+| **Liste açılınca** | Alandan büyüyerek açılır, ok yukarı döner. | `motion.open` `motion.fade` |
 | **Dar pencerede** | Panel ekranın altından gelir. | `motion.sheet` `motion.fade` |
 | **Seçince** | Tik satıra basılır, liste geri çekilir. | `motion.check` `motion.close` |
 
@@ -216,14 +205,23 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ```css
 /* Liste açılınca */
 .select__panel {
+  transform-origin: var(--trigger-anchor-point, center);
   transition:
     transform var(--tg-motion-open),
     opacity var(--tg-motion-fade);
 
   @starting-style {
     opacity: 0;
-    transform: translateY(calc(var(--tg-offset-enter) * -1));
+    transform: scale(var(--tg-overlay-scale));
   }
+}
+
+.select__panel[data-closing] {
+  opacity: 0;
+  transform: scale(var(--tg-overlay-scale));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-fade);
 }
 
 .select__arrow {
@@ -302,12 +300,17 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, rise, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
+import { animate, settleFrom, transition, transitions, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Liste açılınca
-<Animated.View style={animate([rise(-t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+<Animated.View
+  style={[
+    { transformOrigin: origin, opacity: open ? 1 : 0, transform: [{ scale: open ? 1 : t.overlay.scale }] },
+    transitions([open ? t.motion.open : t.motion.close, 'transform'], [t.motion.fade, 'opacity']),
+  ]}
+/>
 
 <Animated.View
   style={[
@@ -400,6 +403,7 @@ export default function Panel() {
 | <kbd>Esc</kbd> | Değiştirmeden kapatır. |
 
 - Liste açıkken arkadaki sayfa okunmaz. Kapanınca imleç alana döner.
+- Native’de ok tuşu yoktur: okuyucu satırları sırayla gezer, çift dokununca seçer.
 - Web’de `name` verilirse değer formla birlikte gönderilir.
 
 ## Kod
@@ -483,6 +487,7 @@ export default function Example() {
 | `onChange` | `(value: string) => void` |  | Değer değişince yeni değerle çalışır. Boş başlayan seçim web'de form sıfırlanınca boşalır ama burada haber verilmez. Değeri uygulama tutuyorsa onu formun `onReset` olayında boşalt. |
 | `placeholder` | `string` |  | Seçim yokken: "Pick a city". |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `name` | `string` |  | Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. |
 | `hideLabel` | `boolean` |  | Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. |
 | `description` | `string` |  | Etiketin altındaki kısa açıklama. Yazmaya başlamadan önce okunur. |
 | `message` | `string` |  | Alanın altındaki cümle. `status` ile birlikte sonucu ve ne yapılacağını söyler. |
@@ -493,7 +498,7 @@ export default function Example() {
 | `shape` | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | `name` | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. Yalnızca React. |
 | `form` | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. Yalnızca React. |
-| `required` | `boolean` |  | Tarayıcının zorunlu alan denetimi. Yalnızca React. |
+| `required` | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. Yalnızca React. |
 
 ### ChoiceOption
 

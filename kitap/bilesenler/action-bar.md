@@ -5,6 +5,7 @@ tone: success
 keywords:
   - "ActionBar"
   - "yapışan çubuk alttaki ana buton"
+  - "bottom bar sticky footer cta"
   - "Gezinme"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ActionBar
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/action-bar--belge) |
+
+## Ne zaman kullanılır
+
+- Ekranda bir ana iş varsa: "Check", "Continue", "Save".
+- İçerik uzunsa ve buton hep elin altında kalsın istiyorsan.
+- Bir soru ya da form ekranında.
 
 ## Canlı örnek
 
@@ -35,32 +42,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 6 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/action-bar--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Ekranda bir ana iş varsa: "Check", "Continue", "Save".
-- İçerik uzunsa ve buton hep elin altında kalsın istiyorsan.
-- Bir soru ya da form ekranında.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Cevabın sonucu gösterilecekse: [FeedbackBar](feedback-bar.md)
 - Uygulamanın bölümleri arasında geçilecekse: [NavigationBar](navigation-bar.md)
 - Birçok küçük iş varsa: [Toolbar](toolbar.md)
 - İş kısa bir bölümün içindeyse: [Button](button.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -160,7 +149,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | --- | --- |
 | **Dar kap** | Ana buton satırda kalan yeri doldurur. İkincil buton sığmazsa üst satıra çıkar. |
 | **Geniş kap** | Butonlar içerik sütununa hizalanır: ikincil buton başta, ana buton sonda. |
-| **Cevaptan sonra** | FeedbackBar aynı yere gelir ve butonu aynı noktada durur. Çocuk elini oynatmadan devam eder. |
+| **Cevaptan sonra** | FeedbackBar aynı yere gelir ve butonu aynı noktada durur. Ortalanmış içerik de oynamasın diye iki çubuğa da `keepSpace` verilir. |
 | **Web’de altta kalma** | Kayan kabın son çocuğu olmalı. `sticky={false}` verilirse akışta durur, zemini ve çizgisi kalkar. |
 | **Büyük yazı** | Web’de çubuk kayan kabın yarısını geçerse yapışmaz, içeriğin sonunda durur. |
 | **Native’de altta kalma** | SafeAreaScreen ya da KeyboardAwareForm’un `footer` alanına koy. Güvenli payı kendi bırakır, klavye açılınca onun üstüne çıkar. |
@@ -172,7 +161,61 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
-| **Ekran açılınca ve içerik kayınca** | Hareket yoktur; ana iş hep aynı yerdedir. |  |
+| **İş sonradan çıkınca** | Çubuk ekranın altından gelir ve belirir. Sayfayla birlikte gelen çubuk kıpırdamaz. | `motion.open` `motion.fade` |
+| **İş kalmayınca** | Aşağı iner ve solar. O anda basılmaz olur. | `motion.close` |
+| **İçerik kayınca** | Hareket yoktur; ana iş hep aynı yerdedir. |  |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="action-bar.css" %}
+```css
+/* İş sonradan çıkınca */
+.action-bar__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* İş kalmayınca */
+.action-bar[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, rise, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// İş sonradan çıkınca
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+
+// İş kalmayınca
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -259,9 +302,10 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `children` (zorunlu) | `ReactNode` |  | Ana buton. Bir tane. |
+| `children` (zorunlu) | `ReactNode` |  | Ana buton. Bir tane. Boşsa çubuk çizilmez; dolunca alttan gelir. |
 | `secondary` | `ReactNode` |  | Ana butondan önce gelen ikincil ya da sessiz buton. |
 | `sticky` | `boolean` | `true` | İçerik kayarken altta kalır. |
+| `keepSpace` | `boolean` | `false` | Yerini FeedbackBar alacaksa karakterin başına yer bırakır: çubuklar değişince ortadaki içerik zıplamaz. |
 
 <details>
 
@@ -288,14 +332,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `action-bar.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `action-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
+| `action-bar.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `action-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `action-bar.gap` | 16 px | `space.sm` |
 | `action-bar.padding` | 24 px | `space.md` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `layer.sticky` `line-width.divider` `size.content.default`
+Doğrudan okuduğu anlamsal değerler: `layer.sticky` `line-width.divider` `motion.fade` `motion.open` `size.content.default` `space.md`
 
 ## Yakın bileşenler
 

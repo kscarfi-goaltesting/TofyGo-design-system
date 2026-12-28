@@ -5,6 +5,7 @@ tone: calm
 keywords:
   - "Fieldset"
   - "alan grubu form bölümü"
+  - "form section group legend"
   - "Form"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Fieldset
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Form](grup-form.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/fieldset--belge) |
+
+## Ne zaman kullanılır
+
+- Uzun bir formda birkaç alan aynı şeyi anlatıyorsa: ad, okul, sınıf.
+- Bir iş sürerken bütün alanlar birden kapanacaksa.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 3 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/fieldset--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Uzun bir formda birkaç alan aynı şeyi anlatıyorsa: ad, okul, sınıf.
-- Bir iş sürerken bütün alanlar birden kapanacaksa.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Tek bir alan varsa: etiketi yeter: [TextField](text-field.md)
 - Yalnızca seçenekler varsa: [RadioGroup](radio-group.md)
 - Yalnızca görsel bir kutu isteniyorsa: [Card](card.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -165,7 +154,62 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 ## Hareket
 
-Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
+| Ne zaman | Ne olur | Token'lar |
+| --- | --- | --- |
+| **Sonuç gelince** | Cümle alanların altından iner ve belirir, ikonu bir kez oturur. Grubun kendisi durur. | `motion.place` `motion.fade` |
+| **Düzelince** | Cümle geldiği yere döner ve solar. | `motion.close` |
+
+{% tabs %}
+
+{% tab title="React" %}
+
+{% code title="fieldset.css" %}
+```css
+/* Sonuç gelince */
+.fieldset__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Düzelince */
+.fieldset[data-closing] {
+  opacity: 0;
+  transform: translateY(var(--tg-offset-enter));
+  transition:
+    transform var(--tg-motion-close),
+    opacity var(--tg-motion-close);
+}
+```
+{% endcode %}
+
+{% endtab %}
+
+{% tab title="React Native" %}
+
+{% code title="Reanimated" %}
+```tsx
+import Animated from 'react-native-reanimated';
+import { animate, fade, settleFrom, transitions, useTokens } from '@tofygo/react-native';
+
+const t = useTokens(); // bileşenin içinde
+
+// Sonuç gelince
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
+
+// Düzelince
+<Animated.View
+  style={[
+    { opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : t.offset.enter }] },
+    transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity']),
+  ]}
+/>
+```
+{% endcode %}
+
+{% endtab %}
+
+{% endtabs %}
 
 ## Metin
 
@@ -264,6 +308,7 @@ export default function Example({ onSave }: { onSave?: () => Promise<void> }) {
 | --- | --- | --- | --- |
 | `legend` (zorunlu) | `string` |  | Grubun adı. Her alandan önce okunur. |
 | `children` (zorunlu) | `ReactNode` |  | Birlikte cevaplanan alanlar. |
+| `name` | `string` |  | Formdaki adı. `Form` grubun hatasını bu ada göre buraya götürür. |
 | `description` | `string` |  | Grubun adının altındaki açıklama. |
 | `status` | `'default' \| 'correct' \| 'not-yet' \| 'danger'` | `'default'` | Sonuç. Düzeltilecek bir şey varsa yetişkinde `danger`, çocukta `not-yet`: ikon ve cümleyle birlikte görünür. |
 | `message` | `string` |  | Sonucun cümlesi: ne olduğunu ve ne yapılacağını söyler. |

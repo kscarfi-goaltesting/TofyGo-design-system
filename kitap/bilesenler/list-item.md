@@ -5,6 +5,7 @@ tone: notice
 keywords:
   - "ListItem"
   - "liste satırı liste öğesi"
+  - "row list cell settings item"
   - "Veri ve içerik"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # ListItem
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Veri ve içerik](grup-veri-ve-icerik.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/list-item--belge) |
+
+## Ne zaman kullanılır
+
+- Ayarlar gibi, her satırı bir sayfaya giden listelerde.
+- Kısa bir listeden bir şey seçtirmek için.
+- Bir bilgiyi adı ve değeriyle göstermek için.
 
 ## Canlı örnek
 
@@ -35,33 +42,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 7 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/list-item--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Ayarlar gibi, her satırı bir sayfaya giden listelerde.
-- Kısa bir listeden bir şey seçtirmek için.
-- Bir bilgiyi adı ve değeriyle göstermek için.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Resimle anlatılan az sayıda seçenek varsa: [Card](card.md)
 - Sorunun cevabıysa: [AnswerOption](answer-option.md)
 - Bir ayar açılıp kapanıyorsa: [Switch](switch.md)
 - Satırlar sütun sütun karşılaştırılıyorsa: [Table](table.md)
 - Yalnızca ad ve değer çiftleri okunuyorsa: [DescriptionList](description-list.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -402,14 +391,14 @@ Tek satır, tek iş. Satırın tamamı dokunulur.
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `title` (zorunlu) | `string` |  | Satırın adı. |
-| `description` | `string` |  | Adın altındaki kısa açıklama. |
+| `title` (zorunlu) | `string` |  | Satırda önce okunan söz: bir ad, bir oyun, bir ayar. |
+| `description` | `ReactNode` |  | Adın altındaki kısa açıklama. İçine `Timestamp` konabilir: "Last lesson yesterday, 17:40". |
 | `icon` | `IconData` |  | Satırın başındaki ikon. |
 | `leading` | `ReactNode` |  | İkonun yerine duran parça: Avatar, Image, Stamp. |
 | `trailing` | `ReactNode` |  | Sondaki bilgi: Badge, sayı. Dokunulan satırda ok kendiliğinden gelir. Basılan satır ekran okuyucuda tek öğedir: buraya konan buton ya da Switch'e ulaşılmaz. |
 | `onPress` | `() => void` |  | Verilirse satır buton olur. |
 | `href` | `string` |  | Yalnızca web: satır bağlantı olur. |
-| `selected` | `boolean` |  | Seçili mi? |
+| `selected` | `boolean` |  | Verilirse satır seçilebilir olur. Seçilince zemini dolar, sonunda tik belirir. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `child 'lg', adult 'md'` | Yükseklik kontrollerle aynıdır: 40, 48, 56 px. Açıklama varsa uzar. |
 
@@ -445,26 +434,27 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ListItem okur: 41 bileşen token'ı</summary>
+<summary>ListItem okur: 42 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `list-item.arrow-pull` | 8 px |  |
+| `list-item.arrow-pull` | 8 px | `ref.size.8` |
 | `list-item.bleed` | 12 px | `inner.md` |
-| `list-item.border.divider` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `list-item.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
-| `list-item.description.default` | çocuk Atkinson Hyperlegible Next 400, 18/1.5, yetişkin Atkinson Hyperlegible Next 400, 15/1.4 | `list-item.description.lg` |
+| `list-item.border.divider` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
+| `list-item.border.selected` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `list-item.description.default` | çocuk Atkinson Hyperlegible Next 400, 18/1.5, yetişkin Atkinson Hyperlegible Next 400, 15/1.4 | `list-item.description.lg` |
 | `list-item.description.sm` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `list-item.description.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `list-item.description.lg` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
-| `list-item.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `list-item.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
-| `list-item.fill.tile` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
-| `list-item.gap.default` | çocuk 16 px, yetişkin 12 px | `list-item.gap.lg` |
+| `list-item.fill.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `list-item.fill.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `list-item.fill.selected-pressed` | açık `#e3ddfc`, koyu `#3a2462` | `surface.selected-pressed` |
+| `list-item.fill.tile` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `list-item.gap.default` | çocuk 16 px, yetişkin 12 px | `list-item.gap.lg` |
 | `list-item.gap.sm` | 12 px | `inner.md` |
 | `list-item.gap.md` | 12 px | `inner.md` |
 | `list-item.gap.lg` | 16 px | `inner.lg` |
-| `list-item.height.default` | çocuk 56 px, yetişkin 48 px | `list-item.height.lg` |
+| `list-item.height.default` | çocuk 56 px, yetişkin 48 px | `list-item.height.lg` |
 | `list-item.height.sm` | 40 px | `size.control.sm` |
 | `list-item.height.md` | 48 px | `size.control.md` |
 | `list-item.height.lg` | 56 px | `size.control.lg` |
@@ -475,14 +465,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `list-item.padding-block.lg` | 12 px | `inner.md` |
 | `list-item.radius` | 16 px | `radius.inner` |
 | `list-item.row-gap` | 8 px | `space.xs` |
-| `list-item.text.description` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
-| `list-item.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
-| `list-item.text.title` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
-| `list-item.text-basis` | 120 px |  |
-| `list-item.tile.default` | çocuk 40 px, yetişkin 32 px | `list-item.tile.lg` |
-| `list-item.tile.sm` | 24 px |  |
-| `list-item.tile.md` | 32 px |  |
-| `list-item.tile.lg` | 40 px |  |
+| `list-item.text.description` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
+| `list-item.text.disabled` | açık `#5f5180`, koyu `#b596e9` | `text.disabled` |
+| `list-item.text.title` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `list-item.text-basis` | 120 px | `ref.size.120` |
+| `list-item.tile.default` | çocuk 40 px, yetişkin 32 px | `list-item.tile.lg` |
+| `list-item.tile.sm` | 24 px | `ref.size.24` |
+| `list-item.tile.md` | 32 px | `ref.size.32` |
+| `list-item.tile.lg` | 40 px | `ref.size.40` |
 | `list-item.tile-radius` | 12 px | `radius.control.xs` |
 | `list-item.title.default` | Atkinson Hyperlegible Next 700, 18/1.3 | `list-item.title.lg` |
 | `list-item.title.sm` | Atkinson Hyperlegible Next 700, 16/1.2 | `type.control.sm` |
@@ -493,7 +483,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.primary` `icon.reward` `icon.soft` `line-width.divider` `line-width.selected` `radius.full` `size.touch` `text.soft`
+Doğrudan okuduğu anlamsal değerler: `icon.default` `icon.primary` `icon.reward` `icon.soft` `line-width.divider` `line-width.selected` `radius.bar` `size.touch` `text.soft`
 
 ## Yakın bileşenler
 

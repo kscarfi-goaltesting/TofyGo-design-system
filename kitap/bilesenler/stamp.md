@@ -5,6 +5,7 @@ tone: finale
 keywords:
   - "Stamp"
   - "damga şehir damgası"
+  - "city badge reward achievement"
   - "Yolculuk"
   - "Çocuk"
   - "Yetişkin"
@@ -13,9 +14,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Stamp
 
-| Grup | Platform | Kitle |
-| --- | --- | --- |
-| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk ve Yetişkin |
+| Grup | Platform | Kitle | Deneyin |
+| --- | --- | --- | --- |
+| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/stamp--belge) |
+
+## Ne zaman kullanılır
+
+- Çocuk bir şehri bitirince.
+- Pasaportta, haritada ya da raporda bir şehir gösterilirken.
 
 ## Canlı örnek
 
@@ -35,30 +41,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-[Storybook'ta 4 hâlini açın](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/stamp--belge). React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
+React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir.
 
-## Ne zaman kullanılır
-
-{% columns %}
-{% column width="50%" %}
-
-### Kullanın
-
-- Çocuk bir şehri bitirince.
-- Pasaportta, haritada ya da raporda bir şehir gösterilirken.
-
-{% endcolumn %}
-
-{% column width="50%" %}
-
-### Başkasını seçin
+## Başkasını seçin
 
 - Damgaların tamamı gösterilecekse: [PassportPage](passport-page.md)
 - Şehir daha bitmediyse ve ilerleme gösterilecekse: [SkillProgress](skill-progress.md)
 - Şehrin büyük resmi gerekiyorsa: [CityWindow](city-window.md)
-
-{% endcolumn %}
-{% endcolumns %}
 
 ## Doğru ve yanlış
 
@@ -168,7 +157,9 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 | **Dar kap** | Damga kabın genişliğine küçülür, oranı bozulmaz. |
 | **Yetişkin ekranı** | Damga orada da eğik durur: eğim damganın kendi biçimidir, süs hareketi değil. |
 | **Yeniden açılınca** | `animated` yalnızca kazanıldığı anda verilir. Aynı şehir bir daha basılmaz. |
-| **Uzun metin** | Yoktur: şehrin adı çizimin içindedir ve onunla birlikte küçülür. |
+| **Çizim gelirken** | Boş yer, damganın çizimi inene kadar durur: damganın yeri bir an bile boş kalmaz. |
+| **Çizilmemiş yer** | Markanın çizmediği yerde damganın biçimi durur, içinde yerin adı yazar. Kimlik ada çevrilir: `new-york`, "New York" olur. |
+| **Uzun metin** | Çizilmemiş yerin uzun adı satırlara bölünür ve küçülür. Çizimli damganın üstünde yazı durmaz; ad altına ayrı yazılır. |
 | **Boş hâl** | `state="empty"` damganın yerini ve soluk bir pati izini gösterir. |
 | **Hata hâli** | Yoktur: basılan damga geri alınmaz, eksik damga suçlamaz. |
 
@@ -376,7 +367,7 @@ export default function Example() {
 
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
-| `city` (zorunlu) | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Damganın şehri. |
+| `city` (zorunlu) | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Damganın şehri. Markanın çizmediği yerde damganın içinde adı yazar: `new-york` → "New York". |
 | `state` | `'empty' \| 'stamped'` | `'stamped'` | `empty`: damganın yeri kesik çizgiyle bekler. Basılan damga silinmez. |
 | `tilt` | `number` |  | Eğim, −9 ile 9 derece arası. Verilmezse şehre göre sabit bir eğim gelir. |
 | `size` | `'md' \| 'lg' \| 'xl'` | `'md'` | 96, 160 ya da 240 px. |
@@ -404,26 +395,29 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Stamp okur: 12 bileşen token'ı</summary>
+<summary>Stamp okur: 15 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `stamp.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
-| `stamp.dash` | 8 px |  |
-| `stamp.dash-gap` | 8 px |  |
-| `stamp.emblem` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
-| `stamp.ink` | açık `#8350da`, koyu `#b596e9` | `icon.reward` |
+| `stamp.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
+| `stamp.dash` | 8 px | `ref.size.8` |
+| `stamp.dash-gap` | 8 px | `ref.size.8` |
+| `stamp.emblem` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
+| `stamp.frame` | 8 |  |
+| `stamp.ink` | açık `#8350da`, koyu `#b596e9` | `icon.reward` |
 | `stamp.line.md` | 2 px | `line-width.control` |
 | `stamp.line.lg` | 3 px | `line-width.selected` |
 | `stamp.line.xl` | 3 px | `line-width.selected` |
+| `stamp.on-plain` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
+| `stamp.plain` | açık `#8350da`, koyu `#b596e9` | `fill.primary.default` |
 | `stamp.ring` | 24 |  |
-| `stamp.size.md` | 96 px |  |
-| `stamp.size.lg` | 160 px |  |
-| `stamp.size.xl` | 240 px |  |
+| `stamp.size.md` | 96 px | `ref.size.96` |
+| `stamp.size.lg` | 160 px | `ref.size.160` |
+| `stamp.size.xl` | 240 px | `ref.size.240` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.stamp-press` `motion.stamp-ring` `scale.pressed` `scale.stamp` `tilt.stamp`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.stamp-press` `motion.stamp-ring` `scale.pressed` `scale.stamp` `tilt.stamp` `type.title.narrow`
 
 ## Yakın bileşenler
 
