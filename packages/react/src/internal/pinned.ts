@@ -56,6 +56,13 @@ export function showInMiddle(part: Element) {
   if (top < start || bottom > end) moveBy(scroller, top + height / 2 - (start + end) / 2);
 }
 
+/** Kutusu boy değiştirdikçe parçayı yine ortaya getirir: yeni açılan panel son boyunu tarayıcıya göre birkaç kare sonra bulur. Dönen işlev takibi bitirir. */
+export function keepInMiddle(part: Element): () => void {
+  const observer = new ResizeObserver(() => showInMiddle(part));
+  observer.observe(scrollerOf(part));
+  return () => observer.disconnect();
+}
+
 /**
  * Parça görünüyor mu, değiştikçe söyler. Kayan kutunun yapışkan başlığa ve çubuğa ayırdığı payın (`scroll-padding`) altında kalan
  * parça görünmez sayılır. Kendisi yapışkan bir parçanın içindeyse o pay onu örtmez.

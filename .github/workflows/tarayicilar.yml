@@ -2,6 +2,10 @@
 name: Öbür tarayıcılar
 on:
   workflow_dispatch:
+    inputs:
+      testler:
+        description: Yalnız bu testler (ör. "src/DatePicker src/Dialog"). Boşsa bütün testler ve hikâyeler.
+        default: ''
   schedule:
     - cron: '23 3 * * 1'
   push:
@@ -10,11 +14,31 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: tarayicilar-${{ github.ref }}
+  # Tek testlik deneme, süren bütün koşuyu durdurmaz.
+  group: tarayicilar-${{ github.ref }}${{ inputs.testler && '-tek' }}
   cancel-in-progress: true
 jobs:
+  tek:
+    name: Seçilen testler, ${{ matrix.tarayici }}
+    if: inputs.testler
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        tarayici: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/hazirla
+        with:
+          tarayici: ${{ matrix.tarayici }}
+      - run: pnpm --filter @ds/react exec vitest run $TESTLER
+        env:
+          DS_BROWSERS: ${{ matrix.tarayici }}
+          TESTLER: ${{ inputs.testler }}
   web:
     name: ${{ matrix.tarayici }} (${{ matrix.parca }}/2)
+    if: ${{ !inputs.testler }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -45,6 +69,7 @@ jobs:
         run: tail -n 400 .gorsel/gunluk/web.txt
   hikayeler:
     name: Hikâyeler, ${{ matrix.tarayici }}
+    if: ${{ !inputs.testler }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
