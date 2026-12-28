@@ -1,10 +1,12 @@
-import { memoryTileSizes } from '@ds/core';
+import { memoryTileSizes, trMessages } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Grid } from '../Grid/Grid.tsx';
 import { MemoryTile, type MemoryTileProps } from './MemoryTile.tsx';
 
-const tile = (props: Partial<MemoryTileProps>) => <MemoryTile text="key" word="key" position="Card 3 of 8" status="hidden" onPress={() => {}} {...props} />;
+const tile = (props: Partial<MemoryTileProps>) => <MemoryTile text="key" word="key" position={{ value: 3, total: 8 }} status="hidden" onPress={() => {}} {...props} />;
 /** Duyuru: butonun yanındaki durum bölgesi. */
 const said = (container: Element) => container.querySelector('[role=status]')!.textContent;
 
@@ -18,11 +20,11 @@ describe('MemoryTile', () => {
 
   it('dokununca ve klavyeyle açılmak ister', async () => {
     const onPress = vi.fn();
-    const { getByRole, onSound } = await render(tile({ onPress }));
+    const { getByRole, play } = await render(tile({ onPress }));
     await userEvent.click(getByRole('button'));
     await userEvent.keyboard('{Enter}');
     expect(onPress).toHaveBeenCalledTimes(2);
-    expect(onSound).toHaveBeenCalledWith('card-flip');
+    expect(play).toHaveBeenCalledWith('card-flip');
   });
 
   it('açılınca kelimeyi söyler, açık taş yeniden basılmaz ama odağı bırakmaz', async () => {
@@ -49,20 +51,20 @@ describe('MemoryTile', () => {
   });
 
   it('eşleşen çift yeşile döner, işaret alır, sesi ve duyurusu bir kez gelir', async () => {
-    const { container, getByRole, onSound, update } = await render(tile({}));
+    const { container, getByRole, play, update } = await render(tile({}));
     await update(tile({ status: 'matched' }));
     await vi.waitFor(() => expect(container.querySelector('.ds-face-badge')).not.toBeNull());
     expect(getByRole('button', { name: 'key, pair found' }).element()).toBeTruthy();
-    expect(onSound.mock.calls).toEqual([['match']]);
+    expect(play.mock.calls).toEqual([['match']]);
     expect(said(container)).toBe('key, pair found');
     await vi.waitFor(() => expectNoAxeProblems(container));
   });
 
   it('önce açılmış olan eş sessizce basar: ses ve duyuru ikinci taştandır', async () => {
-    const { container, onSound, update } = await render(tile({ status: 'flipped' }));
+    const { container, play, update } = await render(tile({ status: 'flipped' }));
     await update(tile({ status: 'matched' }));
     await vi.waitFor(() => expect(container.querySelector('.ds-face-badge')).not.toBeNull());
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
     expect(said(container)).toBe('');
   });
 
@@ -85,10 +87,39 @@ describe('MemoryTile', () => {
     }
   });
 
+  it('geniş telefonda ve büyük yazının tek sütununda ızgaradaki gözünü doldurur', async () => {
+    const { container } = await render(
+      <div style={{ width: 382 }}>
+        <Grid itemWidth="xs">
+          {tile({})}
+          {tile({})}
+        </Grid>
+      </div>,
+    );
+    const widths = () => [...container.querySelectorAll('.ds-memory-tile')].map((held) => held.getBoundingClientRect().width);
+    expect(widths()).toEqual([183, 183]);
+    document.documentElement.style.fontSize = '200%';
+    await vi.waitFor(() => expect(widths()).toEqual([382, 382]));
+    document.documentElement.style.fontSize = '';
+  });
+
   it('açılan taşın kelimesi İngilizce, yeri arayüzün dilinde okunur', async () => {
-    const { getByRole } = await render(<MemoryTile text="key" position="Card 3 of 8" status="flipped" onPress={() => {}} />, { locale: 'tr' });
+    const { getByRole } = await render(<MemoryTile text="key" position={{ value: 3, total: 8 }} status="flipped" onPress={() => {}} />, { locale: 'tr' });
     const name = document.getElementById(getByRole('button').element().getAttribute('aria-labelledby')!)!;
-    expect(name.textContent).toContain('Card 3 of 8');
+    expect(name.textContent).toContain(trMessages.MemoryTile.position(3, 8));
     expect([...name.querySelectorAll('[lang=en]')].map((node) => node.textContent)).toEqual(['key']);
+  });
+
+  it('kapalı ve açık yüzün kenarı çizilir: basılan parça çizgisini dışarıdan almaz', async () => {
+    const { container } = await render(
+      <>
+        {tile({})}
+        {tile({ status: 'matched' })}
+      </>,
+    );
+    const { lineWidth } = getTokens();
+    const faces = [...container.querySelectorAll('.ds-memory-tile__face')];
+    expect(faces.map((face) => parseFloat(getComputedStyle(face).borderTopWidth))).toEqual(faces.map(() => lineWidth.control));
+    expect(faces.length).toBeGreaterThan(1);
   });
 });

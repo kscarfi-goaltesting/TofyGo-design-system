@@ -1,6 +1,8 @@
 import { act, userEvent } from '@testing-library/react-native';
+import { wordNames } from '@ds/art';
 import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { WordCard } from './WordCard.tsx';
 
@@ -23,7 +25,22 @@ describe('WordCard', () => {
     expect(queryByRole('button')).toBeNull();
   });
 
-  it('renksiz kartta çizim lekenin üstündedir, sonuçlanan kartta leke yoktur', async () => {
+  it('en geniş hâli yazıyla birlikte büyür: tek sütuna inen ızgarada da gözünü doldurur', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 2 });
+    const { getByTestId } = await render(<WordCard text="key" word="key" testID="card" />);
+    expect(getByTestId('card')).toHaveStyle({ width: 480, maxWidth: '100%' });
+    window.mockRestore();
+  });
+
+  it('aynı sıradaki çizimler hizalı dursun diye resimli kart üstten başlar, çizimsiz kelime ortalanır', async () => {
+    for (const [word, place] of [['key', 'flex-start'], [undefined, 'center']] as const) {
+      const { getByRole, unmount } = await render(<WordCard text="key" word={word} onPress={() => {}} />);
+      expect(getByRole('button')).toHaveStyle({ justifyContent: place, flexGrow: 1 });
+      await unmount();
+    }
+  });
+
+  (wordNames.length ? it : it.skip)('renksiz kartta çizim lekenin üstündedir, sonuçlanan kartta leke yoktur', async () => {
     const { surface } = getTokens();
     const { toJSON, update } = await render(<WordCard text="key" word="key" />);
     expect(JSON.stringify(toJSON())).toContain(surface.picture);
@@ -33,10 +50,10 @@ describe('WordCard', () => {
 
   it('kartın tamamına basılır', async () => {
     const onPress = jest.fn();
-    const { getByRole, onSound } = await render(<WordCard text="key" word="key" onPress={onPress} />);
+    const { getByRole, play } = await render(<WordCard text="key" word="key" onPress={onPress} />);
     await user.press(getByRole('button', { name: 'key' }));
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(onSound).toHaveBeenCalledWith('select');
+    expect(play).toHaveBeenCalledWith('select');
   });
 
   it('durum yazıyla görünür ve adın içinde okunur', async () => {
@@ -45,6 +62,16 @@ describe('WordCard', () => {
     await update(<WordCard text="key" word="key" status="not-yet" onPress={() => {}} />);
     expect(getByRole('button', { name: 'key, Not yet' })).toBeTruthy();
     expect(getByText('Not yet', { includeHiddenElements: true })).toBeTruthy();
+  });
+
+  it('işaretin yeri kenarın içinden ölçülür: basılan ve basılmayan kartta aynı köşededir', async () => {
+    for (const [onPress, line] of [[() => {}, getTokens().lineWidth.control], [undefined, 0]] as const) {
+      const { getByText, unmount } = await render(<WordCard text="key" word="key" status="selected" onPress={onPress} />);
+      // Sözden dışa doğru: hap, işaretin kabı, kenarın içi.
+      const inside = getByText('Picked', { includeHiddenElements: true }).parent!.parent!.parent!;
+      expect(inside).toHaveStyle({ top: line, end: line, pointerEvents: 'none' });
+      await unmount();
+    }
   });
 
   it('dinlemek kartı seçmez', async () => {
@@ -62,6 +89,19 @@ describe('WordCard', () => {
     await user.press(getByRole('button', { name: 'Listen: hat' }));
     await audio.emit({ type: 'error' });
     expect(getByText('No sound right now. Try again.')).toBeTruthy();
+  });
+
+  it('sözün yeri yazıyla birlikte büyür: ses gelmeyince buton kelimenin üstüne binmez', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 2 });
+    const audio = fakeAudio();
+    const { getByRole } = await render(<WordCard text="hat" word="hat" audio="hat.mp3" />, { createAudio: audio.createAudio });
+    const room = () => (StyleSheet.flatten(getByRole('article').props.style) as { paddingBottom: number }).paddingBottom;
+    const before = room();
+    await user.press(getByRole('button', { name: 'Listen: hat' }));
+    await audio.emit({ type: 'error' });
+    const { gap, message } = getTokens().audioButton;
+    expect(room() - before).toBe(gap + 2 * 2 * message.lineHeight);
+    window.mockRestore();
   });
 
   it('adı yalnızca kelimeyse İngilizce okunur', async () => {

@@ -24,7 +24,7 @@ export default {
   ],
   behavior: [
     { topic: 'Dar kap', text: 'Kart kabını doldurur, çizim onunla küçülür. Geniş kapta `md` 240, `lg` 400 px’te durur.' },
-    { topic: 'Uzun kelime', text: 'Kelime alt satıra iner, kesilmez.' },
+    { topic: 'Uzun kelime', text: 'Kelime alt satıra iner, kesilmez. Aynı sıradaki kartların çizimleri hizalı kalır.' },
     { topic: 'Boş hâl', text: 'Çizim yoksa kelime kartın ortasında durur.' },
     { topic: 'Sonuç', text: 'Seçili, doğru ve "henüz değil" işareti sağ üst köşeye basılır. Kartın boyu değişmez. Kart darsa ya da yazı büyükse yalnızca ikonu kalır.' },
     { topic: 'Hata hâli', text: 'Ses gelmezse butonun altında “No sound right now. Try again.” yazar. Çocuk yeniden dokunur.' },

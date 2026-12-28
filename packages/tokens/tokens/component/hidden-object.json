@@ -25,21 +25,10 @@
       "$type": "color",
       "$value": "{text.default}"
     },
-    "stage-height": {
-      "$type": "dimension",
-      "$value": {
-        "value": 96,
-        "unit": "px"
-      },
-      "$description": "karakter ile cümlenin satırı. Yeri baştan ayrılmıştır"
-    },
     "ring": {
       "line": {
         "$type": "dimension",
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{ref.size.4}"
       },
       "radius": {
         "$type": "dimension",
@@ -47,10 +36,7 @@
       },
       "gap": {
         "$type": "dimension",
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        },
+        "$value": "{ref.size.4}",
         "$description": "Halka ile açık çizgi arası"
       },
       "hint": {
@@ -70,17 +56,11 @@
     "mark": {
       "size": {
         "$type": "dimension",
-        "$value": {
-          "value": 28,
-          "unit": "px"
-        }
+        "$value": "{ref.size.28}"
       },
       "offset": {
         "$type": "dimension",
-        "$value": {
-          "value": 8,
-          "unit": "px"
-        },
+        "$value": "{ref.size.8}",
         "$description": "Halkanın köşesinden taşan pay: bulunan nesne işaretin altında kalmaz"
       },
       "fill": {
@@ -95,18 +75,12 @@
     "trace": {
       "size": {
         "$type": "dimension",
-        "$value": {
-          "value": 40,
-          "unit": "px"
-        },
+        "$value": "{ref.size.40}",
         "$description": "Boş yere dokununca kalan iz"
       },
       "emblem": {
         "$type": "dimension",
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        }
+        "$value": "{ref.size.24}"
       },
       "fill": {
         "$type": "color",

@@ -1,9 +1,8 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, type KeyboardEvent } from 'react';
-import { AudioButtonTexts, formatDuration, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, type SpellRowProps as CoreSpellRowProps } from '@ds/core';
+import { AudioButtonTexts, formatDuration, inHalves, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, useMoment, type SpellRowProps as CoreSpellRowProps } from '@ds/core';
 import { ClockIcon } from '@ds/icons';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { LetterBox } from '../internal/letter.tsx';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
@@ -15,16 +14,26 @@ export interface SpellRowProps extends CoreSpellRowProps, WebProps<HTMLDivElemen
 const slotKey = (slot: number) => `slot-${slot}`;
 const trayKey = (id: string) => `tray-${id}`;
 
+/** İleri sayan süre. Kendi parçasıdır: saniye değişince yalnızca o yeniden çizilir, harfler değil. */
+function Time({ running }: { running: boolean }) {
+  const { time } = useMessages(SpellRowTexts);
+  const shown = formatDuration(useStopwatch({ running }));
+  return (
+    <span className="ds-spell-row__time" role="img" aria-label={time(shown)}>
+      <Icon icon={ClockIcon} size="sm" />
+      {shown}
+    </span>
+  );
+}
+
 export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, testID, className, id, ref }: SpellRowProps) {
   const messages = useMessages(SpellRowTexts);
   const letterTileMessages = useMessages(LetterTileTexts);
   const audioButtonMessages = useMessages(AudioButtonTexts);
-  const words = messages;
-  const effects = useEffects();
+  const moment = useMoment();
   const reduced = useReducedMotion();
   const spell = useSpell({ word, letters, onCorrect, onNotYet });
   const { slots, phase, isDone, settle } = spell;
-  const seconds = useStopwatch({ running: !isDone });
   const groups = spellGroups(word);
   const order = groups.flat(2);
   const count = order.length;
@@ -60,16 +69,17 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   const said = outcome === null && last >= 0 && withWord((text) => `${text}, ${letterTileMessages.position(position(last), count)}`, spell.letterAt(last)?.letter);
 
   const answered = useEffectEvent((now: 'correct' | 'not-yet') => {
-    effects.sound(now);
-    effects.haptic(now);
+    moment(now);
   });
   const send = useEffectEvent(settle);
+  // İşaret renkten sonra belirir. "Henüz değil"in tek notası onu bekler; "doğru"nun ikinci notası zaten ona düşer.
+  // Azaltılmış harekette işaret beklemez, ses de beklemez.
+  const wait = useEffectEvent(() => (reduced ? 0 : timing.answerColor));
   useEffect(() => {
     if (phase === 'filling') return;
-    answered(phase);
-    if (phase === 'correct') return;
-    const timer = setTimeout(send, timing.memoryHold);
-    return () => clearTimeout(timer);
+    if (phase === 'correct') return answered(phase);
+    const timers = [setTimeout(answered, wait(), phase), setTimeout(send, timing.memoryHold)];
+    return () => timers.forEach(clearTimeout);
   }, [phase]);
 
   function position(slot: number) {
@@ -82,7 +92,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
       spell.back();
     } else if (letters.some(({ id: letter, letter: text }) => text.toLowerCase() === event.key.toLowerCase() && (phase === 'not-yet' || !spell.isPlaced(letter)))) {
       event.preventDefault();
-      effects.sound('letter');
+      moment('letter');
       spell.type(event.key);
     }
   };
@@ -99,15 +109,10 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
         if ((event.target as HTMLElement).classList.contains('ds-letter__face')) delete (event.target as HTMLElement).parentElement?.dataset['flying'];
       }}
     >
-      {showTime && (
-        <span className="ds-spell-row__time" role="img" aria-label={words.time(formatDuration(seconds))}>
-          <Icon icon={ClockIcon} size="sm" />
-          {formatDuration(seconds)}
-        </span>
-      )}
+      {showTime && <Time running={!isDone} />}
       {/* Ad kelimeyi söylemez: çocuk onu dinleyerek bulur. */}
       {audio !== undefined && <AudioButton text={word} label={audioButtonMessages.play} source={audio} />}
-      <div className="ds-spell-row__word" role="group" aria-label={words.word}>
+      <div className="ds-spell-row__word" role="group" aria-label={messages.word}>
         {groups.map((parts) => (
           <span key={parts[0]![0]} className="ds-spell-row__part">
             {parts.map((part) => (
@@ -124,8 +129,8 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
                       status={status === 'correct' || status === 'not-yet' ? status : 'idle'}
                       name={
                         !held
-                          ? `${place}, ${words.empty}`
-                          : withWord((text) => (status === 'filled' ? `${words.takeBackLetter(text)}, ${place}` : `${letterTileMessages.letter(text)}, ${letterTileMessages[status === 'correct' ? 'correct' : 'not-yet']}`), held.letter)
+                          ? `${place}, ${messages.empty}`
+                          : withWord((text) => (status === 'filled' ? `${messages.takeBackLetter(text)}, ${place}` : `${letterTileMessages.letter(text)}, ${letterTileMessages[status === 'correct' ? 'correct' : 'not-yet']}`), held.letter)
                       }
                       next={slot === next}
                       wave={isDone ? position(slot) - 1 : undefined}
@@ -138,23 +143,27 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
           </span>
         ))}
       </div>
-      <div className="ds-spell-row__tray" role="group" aria-label={words.tray}>
-        {letters.map(({ id: letter, letter: text }) => {
-          const placed = spell.isPlaced(letter);
-          return (
-            <LetterBox
-              key={letter}
-              ref={hold(trayKey(letter))}
-              letter={text}
-              status={placed ? 'placed' : isDone ? 'disabled' : 'idle'}
-              name={withWord((own) => (placed ? `${letterTileMessages.letter(own)}, ${letterTileMessages.placed}` : letterTileMessages.letter(own)), text)}
-              onPress={() => spell.place(letter)}
-            />
-          );
-        })}
+      <div className="ds-spell-row__tray" role="group" aria-label={messages.tray}>
+        {inHalves(letters).map((half) => (
+          <span key={half[0]!.id}>
+            {half.map(({ id: letter, letter: text }) => {
+              const placed = spell.isPlaced(letter);
+              return (
+                <LetterBox
+                  key={letter}
+                  ref={hold(trayKey(letter))}
+                  letter={text}
+                  status={placed ? 'placed' : isDone ? 'disabled' : 'idle'}
+                  name={withWord((own) => (placed ? `${letterTileMessages.letter(own)}, ${letterTileMessages.placed}` : letterTileMessages.letter(own)), text)}
+                  onPress={() => spell.place(letter)}
+                />
+              );
+            })}
+          </span>
+        ))}
       </div>
       <p className="ds-spell-row__message" role="status">
-        {outcome ? <span key={outcome + spell.attempts}>{words[outcome]}</span> : <span className="ds-hidden">{said}</span>}
+        {outcome ? <span key={outcome + spell.attempts}>{messages[outcome]}</span> : <span className="ds-hidden">{said}</span>}
       </p>
     </div>
   );

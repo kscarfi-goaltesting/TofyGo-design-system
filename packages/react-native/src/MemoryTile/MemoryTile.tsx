@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { MemoryTileTexts, useMessages, type MemoryTileProps as CoreMemoryTileProps } from '@ds/core';
-import { useEffects, useTokens } from '../AppProvider/context.ts';
+import { MemoryTileTexts, sayPlace, useMessages, useMoment, type MemoryTileProps as CoreMemoryTileProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
 import { Flip, useTurn } from '../internal/flip.tsx';
@@ -11,29 +11,32 @@ import { animate, fade } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
+import { useTextScale } from '../internal/text-scale.ts';
 import { FaceBadge, FaceEmblem, faceState, pat, WordFace } from '../internal/word-face.tsx';
 
 export interface MemoryTileProps extends CoreMemoryTileProps, NativeProps {}
 
 export function MemoryTile({ text, word, source, position, status, onPress, size = 'md', testID, style, ref }: MemoryTileProps) {
   const messages = useMessages(MemoryTileTexts);
+  const place = sayPlace(position, messages.position);
   const t = useTokens();
-  const effects = useEffects();
+  const moment = useMoment();
   const token = t.memoryTile;
-  const upTo = useUpTo(token.maxWidth[size]);
+  const face = size === 'md' ? 'sm' : 'md';
+  const upTo = useUpTo(token.maxWidth[size] * useTextScale(t.wordFace.type[face].fontSize));
   const open = status !== 'hidden';
   // Sonradan açılan taş önce döner, sonra basar. Eşi o dönerken bekler: ikisi iki amblem gibi arka arkaya basar.
   const { turning, from, cut } = useTurn(status, t.motion.flipSmall, (before) => {
-    if (status === 'matched' && before === 'hidden') effects.sound('match');
+    if (status === 'matched' && before === 'hidden') moment('match');
   });
   const matched = status === 'matched' && !turning;
   const { wordFace } = useLitTokens(matched);
   const second = from === 'hidden';
   const delay = second && !cut ? t.delay.pair : 0;
-  const name = status === 'matched' ? messages.matched(text) : status === 'flipped' ? messages.flipped(text, position) : messages.hidden(position);
+  const name = status === 'matched' ? messages.matched(text) : status === 'flipped' ? messages.flipped(text, place) : messages.hidden(place);
   const line = t.lineWidth.control;
   const radius = token.radius[size];
-  const face = { flexGrow: 1, minHeight: token.height[size], padding: token.padding[size] - line, borderWidth: line, borderColor: wordFace.border.default, borderRadius: radius };
+  const side = { flexGrow: 1, minHeight: token.height[size], padding: token.padding[size] - line, borderWidth: line, borderColor: wordFace.border.default, borderRadius: radius };
 
   // Odak taşın üstünde kalır; değişen adını her okuyucu kendiliğinden söylemez. Çift bir kez duyurulur.
   const said = turning || !second || !open ? '' : status === 'matched' ? name : text;
@@ -43,35 +46,37 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
 
   return (
     <View style={[upTo, style]}>
-      <Animated.View style={matched && from !== 'matched' && !cut && animate([pat(t), t.motion.place, { delay }])}>
+      {/* Sırasında daha uzun bir taş varsa onun boyuna uzar. */}
+      <Animated.View style={[styles.grow, matched && from !== 'matched' && !cut && animate([pat(t), t.motion.place, { delay }])]}>
         <PressBox
           ref={ref}
           testID={testID}
           onPress={onPress}
           inactive={open}
-          sound="card-flip"
+          moment="card-flip"
           pressedFill="transparent"
           radius={radius}
           aria-label={name}
+          style={styles.grow}
         >
           <Flip
             open={open}
             turning={turning}
             motion={t.motion.flipSmall}
             front={
-              <View style={[face, { backgroundColor: token.back.fill }]}>
+              <View style={[side, { backgroundColor: token.back.fill }]}>
                 <FaceEmblem color={token.back.emblem} radius={radius - line} />
               </View>
             }
             back={
-              <View style={[face, styles.face, { backgroundColor: wordFace.fill.default }]}>
+              <View style={[side, styles.face, { backgroundColor: wordFace.fill.default }]}>
                 <Lit on={matched}>
                   {matched && (
                     <Animated.View style={[StyleSheet.absoluteFill, from !== 'matched' && !cut && animate([fade, t.motion.state, { delay }])]}>
                       <StateLayer {...faceState({ ...t, wordFace }, 'correct')} radius={radius} boxLine={line} settled />
                     </Animated.View>
                   )}
-                  <WordFace text={text} word={word} source={source} size={size === 'md' ? 'sm' : 'md'} caption={matched} spot={!matched} />
+                  <WordFace text={text} word={word} source={source} size={face} caption={matched} spot={!matched} />
                   <FaceBadge status={matched ? 'correct' : null} delay={delay} />
                 </Lit>
               </View>
@@ -85,4 +90,5 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
 
 const styles = StyleSheet.create({
   face: { justifyContent: 'center' },
+  grow: { flexGrow: 1 },
 });

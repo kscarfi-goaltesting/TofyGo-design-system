@@ -18,7 +18,7 @@ export function FlashCard({ text, word, source, back, backLang = 'en', audio, fl
   const side = open ? 'back' : 'front';
   const { turning, from, end } = useTurn(side);
   const sound = useWordAudio(audio);
-  const { props } = usePress({ onPress: () => setOpen(!open), sound: 'card-flip', ref, id });
+  const { props } = usePress({ onPress: () => setOpen(!open), moment: 'card-flip', ref, id });
   const turned = !turning && from !== side;
   // İz yazının altında kalan boşluktadır. Yazı uzadıkça boşluk ve iz birlikte küçülür.
   const emblemRoom = (

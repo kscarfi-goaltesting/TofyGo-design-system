@@ -9,7 +9,7 @@ export default function Example() {
   return (
     <Stack gap="md">
       <Heading level={2}>Pack for the trip</Heading>
-      <Grid itemWidth="xs" maxColumns={2} gap="sm">
+      <Grid itemWidth="xs" maxColumns={4} gap="sm">
         {words.map((word) => (
           <WordCard key={word} text={word} word={word} status={picked === word ? 'selected' : 'idle'} onPress={() => setPicked(word)} />
         ))}

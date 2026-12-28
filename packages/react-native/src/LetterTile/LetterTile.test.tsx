@@ -8,10 +8,10 @@ const user = userEvent.setup();
 describe('LetterTile', () => {
   it('harfi söyler, basınca harf sesi ister', async () => {
     const onPress = jest.fn();
-    const { getByRole, onSound } = await render(<LetterTile letter="b" onPress={onPress} />);
+    const { getByRole, play } = await render(<LetterTile letter="b" onPress={onPress} />);
     await user.press(getByRole('button', { name: 'Letter b' }));
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(onSound).toHaveBeenCalledWith('letter');
+    expect(play).toHaveBeenCalledWith('letter');
   });
 
   it('yerine giden, doğru ve kapalı harf basılmaz', async () => {

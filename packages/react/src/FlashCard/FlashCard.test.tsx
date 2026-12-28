@@ -1,5 +1,6 @@
-import type { CreateAudio } from '@ds/core';
-import { userEvent } from 'vitest/browser';
+import { wordNames } from '@ds/art';
+import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
+import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { emblemHits, expectEmblem } from '../../test/emblem.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -19,14 +20,31 @@ describe('FlashCard', () => {
     await vi.waitFor(() => expectNoAxeProblems(container));
   });
 
+  it('alçak ekranda kart ve çizimi küçülür, alttaki butona yer kalır', async () => {
+    const { container } = await render(card);
+    const height = () => Math.round(container.querySelector('.ds-flash-card')!.getBoundingClientRect().height);
+    // Çizimi olmayan markada yalnızca kart küçülür.
+    const picture = () => (wordNames.length ? Math.round(container.querySelector('.ds-word-face__art')!.getBoundingClientRect().height) : 0);
+    try {
+      await page.viewport(390, 844);
+      await expect.poll(() => [height(), picture()]).toEqual([400, wordNames.length && 200]);
+      await page.viewport(375, 667);
+      await expect.poll(picture).toBe(wordNames.length && 167);
+      await expect.poll(height).toBeLessThan(340);
+    } finally {
+      await page.viewport(390, 800);
+      await expect.poll(() => window.innerHeight).toBe(800);
+    }
+  });
+
   it('klavyeyle döner ve geri döner', async () => {
     const onFlip = vi.fn();
-    const { onSound } = await render(<FlashCard text="key" back="It opens a door." onFlip={onFlip} />);
+    const { play } = await render(<FlashCard text="key" back="It opens a door." onFlip={onFlip} />);
     await userEvent.tab();
     await userEvent.keyboard('{Enter}');
     await userEvent.keyboard(' ');
     expect(onFlip.mock.calls).toEqual([[true], [false]]);
-    expect(onSound).toHaveBeenCalledWith('card-flip');
+    expect(play).toHaveBeenCalledWith('card-flip');
   });
 
   it('uygulama yönetiyorsa kart kendiliğinden dönmez', async () => {
@@ -89,6 +107,33 @@ describe('FlashCard', () => {
       expect(line.getClientRects()).toHaveLength(1);
       expect(parseFloat(getComputedStyle(word).fontSize)).toBeGreaterThan(36);
       expect(container.scrollWidth).toBeLessThanOrEqual(container.clientWidth);
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
+  it('ses gelmeyince sözün yeri yazıyla birlikte büyür: buton kelimenin üstüne binmez', async () => {
+    let emit: (event: AudioAdapterEvent) => void = () => {};
+    const createAudio: CreateAudio = (_source, send) => {
+      emit = send;
+      return { play: vi.fn(), pause: vi.fn(), seek: vi.fn(), setRate: vi.fn(), dispose: vi.fn() };
+    };
+    try {
+      for (const size of ['100%', '200%']) {
+        document.documentElement.style.fontSize = size;
+        const { container, getByRole, getByText, unmount } = await render(
+          <div style={{ width: 342 }}>
+            <FlashCard text="umbrella" word="umbrella" back="It keeps you dry." audio="umbrella.mp3" />
+          </div>,
+          { createAudio },
+        );
+        await userEvent.click(getByRole('button', { name: 'Listen: umbrella' }));
+        emit({ type: 'error' });
+        await expect.element(getByText('No sound right now. Try again.')).toBeVisible();
+        const [word, listen] = ['.ds-word-face__text', '.ds-flash-card__audio'].map((part) => container.querySelector(part)!.getBoundingClientRect());
+        expect(word!.bottom, size).toBeLessThanOrEqual(listen!.top);
+        await unmount();
+      }
     } finally {
       document.documentElement.style.fontSize = '';
     }

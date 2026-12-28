@@ -33,10 +33,10 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
   const lit = onPress !== undefined;
   const t = useLitTokens(lit);
   const token = t.gameCard;
-  const upTo = useUpTo(token.maxWidth[size]);
-  const { type, onTextLayout } = useWholeWords(title, token.title[size]);
+  const { type, lines } = useWholeWords(title, token.title[size]);
   const titleType = useDisplayType(type);
   const grown = useTextScale(token.title[size].fontSize);
+  const upTo = useUpTo(size === 'md' ? token.maxWidth.md * grown : token.maxWidth.lg);
   // Satırda yalnız kalan çizimin kutusu satırı doldurur: iz, adın altına indiğini bundan anlar.
   const [stage, setStage] = useState<number>();
   const large = size === 'lg';
@@ -75,13 +75,14 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
           ]}
         />
         {art && (
-          <Animated.View style={[!onPress && { opacity: t.opacity.waiting }, presses > 0 && animate([lags[presses % 2 ? 0 : 1](t), t.motion.place])]}>
+          // Geniş kartta ikon da çizimin yerinde ortalanır: alt alta duran kartlarda hepsi aynı eksendedir.
+          <Animated.View style={[large && [styles.art, { minWidth: side }], !onPress && { opacity: t.opacity.waiting }, presses > 0 && animate([lags[presses % 2 ? 0 : 1](t), t.motion.place])]}>
             {art}
           </Animated.View>
         )}
       </View>
       <View style={[styles.text, large && [styles.fill, { flexBasis: BESIDE * longestWord(title) * titleLetterWidth * token.title[size].fontSize * grown }], { gap: token.textGap }]}>
-        <Text onTextLayout={onTextLayout} style={[titleType, { color: ink }]}>
+        <Text {...lines} style={[titleType, { color: ink }]}>
           {title}
         </Text>
         {description !== undefined && <Text style={[token.description[size], { color: ink }]}>{description}</Text>}
@@ -108,6 +109,7 @@ const styles = StyleSheet.create({
   wide: { flexDirection: 'row-reverse', flexWrap: 'wrap', alignItems: 'center', alignContent: 'stretch' },
   above: { flexGrow: 1, alignSelf: 'stretch', alignItems: 'flex-start' },
   beside: { flexGrow: 1, flexShrink: 1, alignSelf: 'stretch', alignItems: 'flex-end', justifyContent: 'center' },
+  art: { alignItems: 'center' },
   text: { flexShrink: 1, maxWidth: '100%' },
   fill: { flexGrow: 999 },
 });

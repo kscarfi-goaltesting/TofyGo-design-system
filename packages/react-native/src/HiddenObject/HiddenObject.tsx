@@ -4,11 +4,12 @@ import Animated from 'react-native-reanimated';
 import { sceneAspectRatio } from '@ds/art';
 import { sceneSources } from '@ds/art/native';
 import { hasCharacter } from '@ds/brand';
-import { HiddenObjectTexts, sceneBox, sceneHit, useHiddenObjects, useMessages, type HiddenObjectProps as CoreHiddenObjectProps } from '@ds/core';
+import { HiddenObjectTexts, PlayerContext, sceneBox, sceneHit, useHiddenObjects, useMessages, useMoment, type HiddenObjectProps as CoreHiddenObjectProps } from '@ds/core';
 import { CheckIcon, LightbulbIcon, SearchIcon } from '@ds/icons';
+import { characterMotions } from '@ds/motion';
 import type { Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects, useTokens } from '../AppProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { announce } from '../internal/announce.ts';
 import { useUpTo } from '../internal/container.tsx';
@@ -43,7 +44,7 @@ function Item({ text, name, status, onPress }: ItemProps) {
     <PressBox
       onPress={onPress}
       inactive={status === 'found'}
-      sound={status === 'hint' ? null : status === 'target' ? 'hint' : 'select'}
+      moment={status === 'hint' ? null : status === 'target' ? 'hint' : 'select'}
       pressedFill={token.fill.pressed}
       radius={token.radius}
       line={line}
@@ -56,7 +57,7 @@ function Item({ text, name, status, onPress }: ItemProps) {
       <InkContext value={ink}>
         <Icon icon={status === 'found' ? CheckIcon : status === 'hint' ? LightbulbIcon : SearchIcon} tone="inherit" />
       </InkContext>
-      <Text accessibilityLanguage="en" style={[token.type, { color: ink }]}>
+      <Text accessibilityLanguage="en" style={[token.type, styles.shrink, { color: ink }]}>
         {text}
       </Text>
     </PressBox>
@@ -76,7 +77,9 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
   const token = t.hiddenObject;
   const upTo = useUpTo(token.maxWidth);
   const { ring, mark } = token;
-  const effects = useEffects();
+  const side = t.characterStage.size.sm;
+  const trim = hasCharacter && characterMotions.found.trim;
+  const moment = useMoment();
   const [size, setSize] = useState({ width: 0, height: 0 });
   /** Karakter sevinirken cümle değişse de o hareketini bitirir. */
   const [playing, setPlaying] = useState(false);
@@ -85,8 +88,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
   const game = useHiddenObjects({
     ids: objects.map((object) => object.id),
     onFound: (object) => {
-      effects.sound('object-found');
-      effects.haptic('correct');
+      moment('object-found');
       setPlaying(true);
       onFound?.(object);
     },
@@ -172,15 +174,21 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
           )}
         </View>
       </Pressable>
-      {/* Karakterin yeri baştan ayrılmıştır: gelince ekran kaymaz. */}
-      <View style={[styles.stage, { gap: token.gap, minHeight: token.stageHeight }]}>
-        <View style={styles.words}>
+      {/* Karakterin görünen boyu baştan ayrılmıştır: gelince ekran kaymaz. */}
+      <View style={[styles.stage, { gap: token.gap }, trim && { minHeight: side * (1 - trim.top - trim.bottom) }]}>
+        <View style={styles.shrink}>
           <Animated.Text key={line} style={[token.prompt, { color: token.text }, animate([fade, t.motion.fade])]}>
             {line}
           </Animated.Text>
           {!done && <Text style={[token.remaining, { color: token.text }]}>{messages.remaining(game.remaining)}</Text>}
         </View>
-        {hasCharacter && (playing || cheer !== null || done) && <CharacterStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setPlaying(false)} />}
+        {trim && (playing || cheer !== null || done) && (
+          // Bulunan nesnenin sesi çalar, karakter susar.
+          <PlayerContext value={null}>
+            {/* Karenin saydam payı kırpılır. */}
+            <CharacterStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setPlaying(false)} style={{ marginTop: -side * trim.top, marginBottom: -side * trim.bottom, marginLeft: -side * trim.start }} />
+          </PlayerContext>
+        )}
       </View>
       <View role="list" aria-label={messages.list} style={[styles.list, { gap: token.item.gap }]}>
         {objects.map((object) => {
@@ -210,7 +218,7 @@ const styles = StyleSheet.create({
   mark: { alignItems: 'center', justifyContent: 'center' },
   free: { position: 'absolute' },
   stage: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  words: { flexShrink: 1 },
+  shrink: { flexShrink: 1 },
   list: { flexDirection: 'row', flexWrap: 'wrap' },
   entry: { maxWidth: '100%' },
   item: { flexDirection: 'row', alignItems: 'center' },

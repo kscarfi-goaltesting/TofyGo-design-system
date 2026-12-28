@@ -35,7 +35,9 @@
   justify-content: center;
 }
 
-.ds-spell-row__tray {
+/* Tepsi de kelime gibi ortasından bölünür: son harf tek başına alt satırda kalmaz. */
+.ds-spell-row__tray,
+.ds-spell-row__tray > span {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ds-spell-row-letter-gap);

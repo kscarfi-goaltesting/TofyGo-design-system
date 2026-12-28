@@ -10,10 +10,10 @@ const user = userEvent.setup();
 describe('GameCard', () => {
   it('oyunun adını ve açıklamasını söyler, basınca açılır', async () => {
     const onPress = jest.fn();
-    const { getByRole, onSound } = await render(<GameCard title="Flashcards" description="Turn a card." icon={FlashcardsIcon} onPress={onPress} />);
+    const { getByRole, play } = await render(<GameCard title="Flashcards" description="Turn a card." icon={FlashcardsIcon} onPress={onPress} />);
     await user.press(getByRole('button', { name: 'Flashcards Turn a card.' }));
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(onSound).toHaveBeenCalledWith('tap');
+    expect(play).toHaveBeenCalledWith('tap');
   });
 
   it('sırası gelmemiş oyun basılmaz ama ne zaman geleceği okunur', async () => {
@@ -37,6 +37,13 @@ describe('GameCard', () => {
     // Başlık 28 px'tir, dörtte bir küçülmüş hâli ölçülür.
     expect(beside()).toBeCloseTo(longestWord('Flashcards') * titleLetterWidth * 28 * 0.75);
     jest.restoreAllMocks();
+  });
+
+  it('en geniş hâli yazıyla birlikte büyür: tek sütuna inen ızgarada da gözünü doldurur', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 2 });
+    const { getByRole } = await render(<GameCard title="Flashcards" onPress={() => {}} />);
+    expect(getByRole('button')).toHaveStyle({ width: 640, maxWidth: '100%' });
+    window.mockRestore();
   });
 
   it('dar kartta işaretin sözü çekilir, adı yine okunur', async () => {

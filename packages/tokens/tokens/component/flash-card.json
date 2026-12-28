@@ -3,17 +3,23 @@
   "flash-card": {
     "height": {
       "$type": "dimension",
-      "$value": {
-        "value": 400,
-        "unit": "px"
+      "$value": "{ref.size.400}"
+    },
+    "tallest": {
+      "$type": "number",
+      "$description": "Alçak ekranda kart ve çizimi küçülür, alttaki buton da görünür",
+      "card": {
+        "$value": 0.5,
+        "$description": "Kart, ekran boyunun en çok bu kadarı"
+      },
+      "picture": {
+        "$value": 0.25,
+        "$description": "Çizim, ekran boyunun en çok bu kadarı"
       }
     },
     "max-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 400,
-        "unit": "px"
-      }
+      "$value": "{ref.size.400}"
     },
     "padding": {
       "$type": "dimension",

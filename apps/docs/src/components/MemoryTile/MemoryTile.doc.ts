@@ -26,6 +26,7 @@ export default {
     { topic: 'Oyunun kuralı', text: 'Taş kendi başına karar vermez. Hangi taşın açık olduğunu `useMemoryGame` söyler.' },
     { topic: 'Eşleşmezse', text: 'İki taş kısa süre açık kalır, sonra sessizce kapanır. Ses, kırmızı ve ceza yoktur.' },
     { topic: 'Üçüncü dokunuş', text: 'İki taş açıkken başka taşa dokununca beklenmez: ikisi kapanır, yenisi açılır.' },
+    { topic: 'Oyunun sonu', text: '`useMemoryGame` bitişi son taş dönünce haber verir. Sonuç taşın önüne geçmez.' },
     { topic: 'Dar kap', text: 'Taş sütununu doldurur. `md` 128, `lg` 192 px yüksektir.' },
     { topic: 'Uzun kelime', text: 'Kelime alt satıra iner.' },
     { topic: 'Sunucuda çizim', text: 'Karışık sıra veriyle gelir: `dealMemoryCards` sunucuda ya da oyun başlarken bir kez çağrılır. Çizerken karıştırılmaz.' },

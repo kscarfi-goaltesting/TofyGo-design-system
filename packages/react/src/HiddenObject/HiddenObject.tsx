@@ -1,11 +1,11 @@
 import { useId, useState, type CSSProperties, type MouseEvent } from 'react';
 import { loadScene, sceneAspectRatio } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
-import { HiddenObjectTexts, sceneHit, useHiddenObjects, useMessages, type HiddenObjectProps as CoreHiddenObjectProps, type HiddenObjectTarget } from '@ds/core';
+import { HiddenObjectTexts, PlayerContext, sceneHit, useHiddenObjects, useMessages, useMoment, type HiddenObjectProps as CoreHiddenObjectProps, type HiddenObjectTarget } from '@ds/core';
 import { CheckIcon, LightbulbIcon, SearchIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../AppProvider/context.ts';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
+import { trimOf } from '../internal/character-trim.ts';
 import { cx } from '../internal/cx.ts';
 import { EmblemGlyph } from '../internal/emblem.tsx';
 import { usePress } from '../internal/press.ts';
@@ -25,7 +25,7 @@ interface ItemProps {
 
 function Item({ text, say, status, onPress }: ItemProps) {
   const nameId = useId();
-  const { props } = usePress({ onPress, inactive: status === 'found', sound: status === 'hint' ? null : status === 'target' ? 'hint' : 'select' });
+  const { props } = usePress({ onPress, inactive: status === 'found', moment: status === 'hint' ? null : status === 'target' ? 'hint' : 'select' });
   return (
     <li>
       <button {...props} type="button" className="ds-hidden-object__item ds-press" data-status={status} data-lit={status === 'hint' || status === 'found' || undefined} lang={say ? undefined : 'en'} aria-labelledby={say && nameId} aria-current={status === 'target' || status === 'hint' || undefined} aria-disabled={status === 'found' || undefined}>
@@ -50,7 +50,7 @@ const spot = ({ x, y, width, height }: HiddenObjectTarget): CSSProperties => ({ 
 
 export function HiddenObject({ label, scene, source, alt, objects, onFound, onDone, testID, className, id, ref }: HiddenObjectProps) {
   const messages = useMessages(HiddenObjectTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   /** Karakter sevinirken cümle değişse de o hareketini bitirir. */
   const [playing, setPlaying] = useState(false);
   const [trace, setTrace] = useState<{ key: number; x: number; y: number } | null>(null);
@@ -58,8 +58,7 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
   const game = useHiddenObjects({
     ids: objects.map((object) => object.id),
     onFound: (object) => {
-      effects.sound('object-found');
-      effects.haptic('correct');
+      moment('object-found');
       setPlaying(true);
       onFound?.(object);
     },
@@ -105,14 +104,19 @@ export function HiddenObject({ label, scene, source, alt, objects, onFound, onDo
           </span>
         )}
       </div>
-      <div className="ds-hidden-object__stage">
+      <div className="ds-hidden-object__stage" style={hasCharacter ? trimOf('found') : undefined} data-character={hasCharacter || undefined}>
         <div className="ds-hidden-object__words">
           <p className="ds-hidden-object__line" role="status">
             <span key={tell(textOf(about))}>{withWord(tell, textOf(about))}</span>
           </p>
           {!done && <p className="ds-hidden-object__remaining">{messages.remaining(game.remaining)}</p>}
         </div>
-        {hasCharacter && (playing || cheer !== null || done) && <CharacterStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setPlaying(false)} />}
+        {hasCharacter && (playing || cheer !== null || done) && (
+          // Bulunan nesnenin sesi çalar, karakter susar.
+          <PlayerContext value={null}>
+            <CharacterStage size="sm" motion="found" playKey={game.found.length} alt="" onEnd={() => setPlaying(false)} />
+          </PlayerContext>
+        )}
       </div>
       <ul className="ds-hidden-object__list" role="list" aria-label={messages.list}>
         {objects.map((object) => {

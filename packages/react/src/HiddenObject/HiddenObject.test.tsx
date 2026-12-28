@@ -1,7 +1,9 @@
 import { hasCharacter } from '@ds/brand';
 import type { HiddenObjectTarget } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
+import { rgbOf } from '../../test/color.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { HiddenObject } from './HiddenObject.tsx';
 
@@ -24,14 +26,14 @@ const said = (container: Element) => container.querySelector('[role=status]')!.t
 describe('HiddenObject', () => {
   it('sahnede bulunan nesne halka alır, listede işaretlenir, karakter o zaman gelir', async () => {
     const onFound = vi.fn();
-    const { container, getByRole, onSound } = await render(game({ onFound }));
+    const { container, getByRole, play } = await render(game({ onFound }));
     await vi.waitFor(() => expectNoAxeProblems(container));
     expect(said(container)).toBe('Find the cup.');
     expect(container.querySelector('.ds-character-stage')).toBeNull();
     // Sıra beklenmez: aranan bardak ama bulunan vapur.
     await touch(container, 0.45, 0.6);
     expect(onFound).toHaveBeenCalledExactlyOnceWith('boat');
-    expect(onSound).toHaveBeenCalledWith('object-found');
+    expect(play).toHaveBeenCalledWith('object-found');
     expect(said(container)).toBe('You found the boat.');
     expect(container.querySelector('.ds-hidden-object__spot')!.getAttribute('data-status')).toBe('found');
     await expect.element(getByRole('button', { name: 'You found the boat.' })).toHaveAttribute('aria-disabled', 'true');
@@ -48,10 +50,10 @@ describe('HiddenObject', () => {
   });
 
   it('boş yere dokunmak ceza değildir: iz kalır, dördüncüde yeri gösterilir', async () => {
-    const { container, onSound } = await render(game());
+    const { container, play } = await render(game());
     await touch(container, 0.9, 0.1);
     expect(container.querySelector('.ds-hidden-object__trace')).not.toBeNull();
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
     expect(said(container)).toBe('Find the cup.');
     for (let count = 0; count < 3; count++) await touch(container, 0.9, 0.1);
     expect(said(container)).toBe('Look here for the cup.');
@@ -86,6 +88,24 @@ describe('HiddenObject', () => {
     const top = list.getBoundingClientRect().top;
     await touch(container, 0.45, 0.6);
     expect(list.getBoundingClientRect().top).toBe(top);
+  });
+
+  it('karakterin yalnızca görünen boyu ayrılır; maskotu olmayan markada yer ayrılmaz', async () => {
+    const { container } = await render(game());
+    const [stage, words] = ['stage', 'words'].map((part) => container.querySelector(`.ds-hidden-object__${part}`)!.getBoundingClientRect().height);
+    if (!hasCharacter) return expect(stage).toBe(words);
+    expect(stage).toBeGreaterThan(words!);
+    expect(stage).toBeLessThan(getTokens().characterStage.size.sm);
+  });
+
+  it('gösterilen ve bulunan nesnenin zemini koyu temada da açıktır, adı koyu yazılır', async () => {
+    const { container } = await render(game(), { theme: 'dark' });
+    const [cup] = container.querySelectorAll<HTMLElement>('.ds-hidden-object__item');
+    for (const status of ['hint', 'found']) {
+      cup!.click();
+      await vi.waitFor(() => expect(cup!.getAttribute('data-status')).toBe(status));
+      expect(getComputedStyle(cup!).color).toBe(rgbOf(getTokens({ theme: 'light' }).hiddenObject.text));
+    }
   });
 
   it('nesnenin adı İngilizce, cümle arayüzün dilinde okunur', async () => {

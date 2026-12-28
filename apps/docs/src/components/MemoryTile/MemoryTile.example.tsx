@@ -15,7 +15,7 @@ export default function Example() {
             key={card.id}
             text={card.pairId}
             word={card.id.endsWith('-a') ? (card.pairId as WordName) : undefined}
-            position={`Card ${index + 1} of ${cards.length}`}
+            position={{ value: index + 1, total: cards.length }}
             status={game.status(card)}
             onPress={() => game.flip(card.id)}
           />

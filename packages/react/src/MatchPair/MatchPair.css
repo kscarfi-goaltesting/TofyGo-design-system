@@ -57,6 +57,9 @@
 
 .ds-match-pair__piece:where([data-status='correct'][data-second]) {
   animation-delay: var(--ds-delay-pair);
+}
+
+.ds-match-pair__piece:where([data-status='correct'][data-second]) :where(.ds-face-badge) {
   --_delay: var(--ds-delay-pair);
 }
 

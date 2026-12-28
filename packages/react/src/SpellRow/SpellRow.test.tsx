@@ -23,12 +23,12 @@ describe('SpellRow', () => {
 
   it('klavyeden yazılır, silme tuşu son harfi geri alır', async () => {
     const onCorrect = vi.fn();
-    const { container, onSound } = await render(<SpellRow word="cat" letters={letters} onCorrect={onCorrect} />);
+    const { container, play } = await render(<SpellRow word="cat" letters={letters} onCorrect={onCorrect} />);
     await userEvent.tab();
     await userEvent.keyboard('ct{Backspace}xat');
     expect(texts(container)).toBe('c|a|t');
     expect(onCorrect).toHaveBeenCalledExactlyOnceWith(1);
-    expect(onSound.mock.calls.map(([sound]) => sound)).toEqual(['letter', 'letter', 'letter', 'letter', 'correct']);
+    expect(play.mock.calls.map(([sound]) => sound)).toEqual(['letter', 'letter', 'letter', 'letter', 'correct']);
     await vi.waitFor(() => expect(container.querySelector('[role=status]')!.textContent).toBe('Yes! That’s the word.'));
     await vi.waitFor(() => expectNoAxeProblems(container));
   });
@@ -68,15 +68,25 @@ describe('SpellRow', () => {
     expect(time.element().closest('[aria-live], [role=status]')).toBeNull();
   });
 
-  it('dar kapta uzun kelime taşmaz, ortasından bölünür', async () => {
+  it('dar kapta uzun kelime taşmaz; kelime de tepsi de ortasından bölünür', async () => {
     const { container } = await render(
       <div style={{ width: 300 }}>
         <SpellRow word="umbrella" letters={[...'umbrella'].map((letter, index) => ({ id: String(index), letter }))} />
       </div>,
     );
     expect(container.querySelector('.ds-spell-row')!.scrollWidth).toBeLessThanOrEqual(300);
-    const rows = [...container.querySelectorAll<HTMLElement>('.ds-spell-row__word .ds-letter')].map((slot) => slot.getBoundingClientRect().top);
-    expect(rows.filter((top) => top === rows[0]).length).toBe(4);
+    for (const group of ['word', 'tray']) {
+      const rows = [...container.querySelectorAll<HTMLElement>(`.ds-spell-row__${group} .ds-letter`)].map((slot) => slot.getBoundingClientRect().top);
+      expect(rows.filter((top) => top === rows[0]).length, group).toBe(4);
+    }
+  });
+
+  it('azaltılmış harekette henüz değilin sesi beklemez: işaret ilk karede durur', async () => {
+    const { play } = await render(<SpellRow word="cat" letters={letters} />, { motion: 'reduce' });
+    await userEvent.tab();
+    await userEvent.keyboard('cta');
+    await new Promise((done) => setTimeout(done));
+    expect(play.mock.lastCall?.[0]).toBe('not-yet');
   });
 
   it('azaltılmış harekette harf uçmaz, yerinde belirir', async () => {

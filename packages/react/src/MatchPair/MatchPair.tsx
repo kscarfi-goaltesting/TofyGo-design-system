@@ -1,6 +1,5 @@
 import { useEffect, useEffectEvent, useId, useState, type ReactNode } from 'react';
-import { MatchPairTexts, timing, useMatchPairs, useMessages, WordCardTexts, type MatchItemStatus, type MatchPairItem, type MatchPairProps as CoreMatchPairProps, type MatchSide } from '@ds/core';
-import { useEffects } from '../AppProvider/context.ts';
+import { MatchPairTexts, timing, useMatchPairs, useMessages, WordCardTexts, useMoment, type MatchItemStatus, type MatchPairItem, type MatchPairProps as CoreMatchPairProps, type MatchSide } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import { KeyboardHint } from '../internal/keyboard-hint.tsx';
 import { usePress } from '../internal/press.ts';
@@ -26,7 +25,7 @@ function Piece({ item, status, second, joins, onPress, onFocusChange, roving }: 
   const words = useMessages(WordCardTexts);
   const matched = status === 'correct';
   // İkinci dokunuşun sesi sonuca bırakılır: iki ses üst üste binmez.
-  const { props } = usePress({ onPress, inactive: matched, sound: joins ? null : 'select', ref: roving.ref });
+  const { props } = usePress({ onPress, inactive: matched, moment: joins ? null : 'select', ref: roving.ref });
   const picture = item.word !== undefined || item.source !== undefined;
   const mark = status === 'idle' ? null : status;
   return (
@@ -59,7 +58,7 @@ function Piece({ item, status, second, joins, onPress, onFocusChange, roving }: 
 
 export function MatchPair({ label, left, right, onMatch, onDone, testID, className, id, ref }: MatchPairProps) {
   const messages = useMessages(MatchPairTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const keyboardId = useId();
   const [note, setNote] = useState<{ key: string; text: ReactNode } | null>(null);
   /** Çiftin önce dokunulan yanı: önce o basar, eşi hemen ardından. */
@@ -68,8 +67,7 @@ export function MatchPair({ label, left, right, onMatch, onDone, testID, classNa
     left,
     right,
     onMatch: (pairId) => {
-      effects.sound('match');
-      effects.haptic('correct');
+      moment('match');
       setNote({ key: `matched-${pairId}`, text: withWord(messages.matched, left.find((item) => item.pairId === pairId)?.text) });
       onMatch?.(pairId);
     },

@@ -1,6 +1,5 @@
 import { useId } from 'react';
-import { MemoryTileTexts, useMessages, type MemoryTileProps as CoreMemoryTileProps } from '@ds/core';
-import { useEffects } from '../AppProvider/context.ts';
+import { MemoryTileTexts, sayPlace, useMessages, useMoment, type MemoryTileProps as CoreMemoryTileProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
 import { Flip, useTurn } from '../internal/flip.tsx';
 import { usePress } from '../internal/press.ts';
@@ -12,17 +11,18 @@ export interface MemoryTileProps extends CoreMemoryTileProps, WebProps<HTMLButto
 
 export function MemoryTile({ text, word, source, position, status, onPress, size = 'md', testID, className, id, ref }: MemoryTileProps) {
   const messages = useMessages(MemoryTileTexts);
+  const place = sayPlace(position, messages.position);
   const nameId = useId();
-  const effects = useEffects();
+  const moment = useMoment();
   const open = status !== 'hidden';
   // Sonradan açılan taş önce döner, sonra basar. Eşi o dönerken bekler: ikisi iki amblem gibi arka arkaya basar.
   const { turning, from, cut, end } = useTurn(status, (before) => {
-    if (status === 'matched' && before === 'hidden') effects.sound('match');
+    if (status === 'matched' && before === 'hidden') moment('match');
   });
-  const { props } = usePress({ onPress, inactive: open, sound: 'card-flip', ref, id });
+  const { props } = usePress({ onPress, inactive: open, moment: 'card-flip', ref, id });
   const matched = status === 'matched' && !turning;
   const second = from === 'hidden';
-  const name = status === 'hidden' ? messages.hidden(position) : withWord((held) => (status === 'matched' ? messages.matched(held) : messages.flipped(held, position)), text);
+  const name = status === 'hidden' ? messages.hidden(place) : withWord((held) => (status === 'matched' ? messages.matched(held) : messages.flipped(held, place)), text);
   return (
     <div className={cx('ds-memory-tile', className)} data-size={size} data-status={status} data-matched={matched || undefined} data-second={(matched && second) || undefined} data-cut={cut || undefined}>
       <button {...props} type="button" className="ds-memory-tile__card ds-press" data-testid={testID} data-open={open || undefined} aria-labelledby={nameId} aria-disabled={open || undefined}>

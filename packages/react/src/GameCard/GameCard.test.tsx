@@ -4,18 +4,19 @@ import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { emblemHits, expectEmblem } from '../../test/emblem.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Grid } from '../Grid/Grid.tsx';
 import { GameCard } from './GameCard.tsx';
 
 describe('GameCard', () => {
   it('oyunun adını ve açıklamasını söyler, kart fareyle ve klavyeyle açılır', async () => {
     const onPress = vi.fn();
-    const { container, getByRole, onSound } = await render(<GameCard title="Flashcards" description="Turn a card." icon={FlashcardsIcon} onPress={onPress} />);
+    const { container, getByRole, play } = await render(<GameCard title="Flashcards" description="Turn a card." icon={FlashcardsIcon} onPress={onPress} />);
     const card = getByRole('button', { name: 'Flashcards Turn a card.' });
     await userEvent.click(card);
     await expect.element(card).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     expect(onPress).toHaveBeenCalledTimes(2);
-    expect(onSound).toHaveBeenCalledWith('tap');
+    expect(play).toHaveBeenCalledWith('tap');
     await expectNoAxeProblems(container);
   });
 
@@ -69,6 +70,21 @@ describe('GameCard', () => {
     }
   });
 
+  it('büyük yazıda tek sütuna inen ızgaranın gözünü doldurur', async () => {
+    document.documentElement.style.fontSize = '200%';
+    const { container } = await render(
+      <div style={{ width: 342 }}>
+        <Grid itemWidth="xs">
+          <GameCard title="Flashcards" onPress={() => {}} />
+          <GameCard title="Memory Game" onPress={() => {}} />
+        </Grid>
+      </div>,
+    );
+    const widths = [...container.querySelectorAll('.ds-game-card')].map((card) => card.getBoundingClientRect().width);
+    document.documentElement.style.fontSize = '';
+    expect(widths).toEqual([342, 342]);
+  });
+
   it('amblem izi yazının altına girmez, dar kartta sağ üst köşededir', async () => {
     const titles = [
       ['Flashcards', 'Turn a card.'],
@@ -90,6 +106,20 @@ describe('GameCard', () => {
           }
           await unmount();
         }
+  });
+
+  it('geniş kartta ikon, çizimin durduğu eksende ortalanır', async () => {
+    const { container } = await render(
+      <div style={{ width: 342 }}>
+        <GameCard title="Match" size="lg" word="camera" onPress={() => {}} />
+        <GameCard title="Match" size="lg" icon={FlashcardsIcon} />
+      </div>,
+    );
+    const middle = (selector: string) => {
+      const { left, width } = container.querySelector(`${selector} .ds-game-card__art > *`)!.getBoundingClientRect();
+      return left + width / 2;
+    };
+    await vi.waitFor(() => expect(middle('[data-art="icon"]')).toBeCloseTo(middle('[data-art="drawing"]'), 0));
   });
 
   it('işaret sağ üst köşededir; kart darsa ya da yazı büyükse yalnızca ikonu kalır', async () => {

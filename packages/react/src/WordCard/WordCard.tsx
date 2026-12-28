@@ -14,7 +14,7 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
   const stateId = useId();
   const name = status === 'idle' ? wordId : `${wordId} ${stateId}`;
   const sound = useWordAudio(audio);
-  const { props } = usePress({ onPress, sound: 'select' });
+  const { props } = usePress({ onPress, moment: 'select' });
   const Tag = onPress ? 'div' : 'article';
   const mark = status === 'idle' ? null : status;
   return (

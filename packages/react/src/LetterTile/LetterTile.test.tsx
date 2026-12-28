@@ -1,17 +1,19 @@
 import { letterTileSizes } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
+import { rgbOf } from '../../test/color.ts';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
 import { LetterTile } from './LetterTile.tsx';
 
 describe('LetterTile', () => {
   it('harfi ve yerini söyler, basınca harf sesi ister', async () => {
     const onPress = vi.fn();
-    const { container, getByRole, onSound } = await render(<LetterTile letter="b" position="2 of 5" onPress={onPress} />);
+    const { container, getByRole, play } = await render(<LetterTile letter="b" position={{ value: 2, total: 5 }} onPress={onPress} />);
     await userEvent.click(getByRole('button', { name: 'Letter b, 2 of 5', exact: true }));
     await userEvent.keyboard('{Enter}');
     expect(onPress).toHaveBeenCalledTimes(2);
-    expect(onSound).toHaveBeenCalledWith('letter');
+    expect(play).toHaveBeenCalledWith('letter');
     await expectNoAxeProblems(container);
   });
 
@@ -40,6 +42,19 @@ describe('LetterTile', () => {
     await userEvent.click(getByRole('button', { name: 'Letter b, not yet' }));
     expect(onPress).toHaveBeenCalledOnce();
     await vi.waitFor(() => expectNoAxeProblems(container));
+  });
+
+  it('kapalı harf iki temada da geri çekilir: basılabilen harfle aynı dolguyu taşımaz', async () => {
+    for (const theme of ['light', 'dark'] as const) {
+      const { container, unmount } = await render(
+        (['idle', 'disabled'] as const).map((status) => <LetterTile key={status} letter="b" status={status} onPress={() => {}} />),
+        { theme },
+      );
+      const [open, closed] = [...container.querySelectorAll('.ds-letter__face')].map((face) => getComputedStyle(face).backgroundColor);
+      expect(closed).not.toBe(open);
+      expect(closed).toBe(rgbOf(getTokens({ theme }).surface.sunken));
+      await unmount();
+    }
   });
 
   it('basılmayan harf yalnızca okunur', async () => {
