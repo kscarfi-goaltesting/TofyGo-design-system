@@ -12,7 +12,7 @@ on:
       makine:
         description: iPhone için Mac. GitHub birini 15 dakikada veremezse iş iptal olur, öbürü denenir
         type: choice
-        options: [macos-26-intel, macos-26, macos-15]
+        options: [macos-26-intel, macos-26, macos-15, macos-15-intel]
       filter:
         description: Yalnızca bu parçalardan birini içeren hikâyeler, virgülle ayrılmış. Boşsa hepsi. Örnek dialog--,--overview
 permissions:
@@ -113,7 +113,7 @@ jobs:
   ios-derle:
     name: iOS, derle
     if: ${{ inputs.platform != 'android' }}
-    # Üç makinede de Xcode 26 ve iPhone 17 var. GitHub makine veremezse iş 15 dakikada iptal olur: `makine` ile öbürü seçilir
+    # Dört makinede de Xcode 26 ve iPhone 17 var. GitHub makine veremezse iş 15 dakikada iptal olur: `makine` ile öbürü seçilir
     # ya da çalışmanın sayfasında "Re-run failed jobs" denir, biten işler yeniden koşmaz.
     runs-on: ${{ inputs.makine || 'macos-26-intel' }}
     timeout-minutes: 90
