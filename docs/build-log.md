@@ -6,6 +6,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 **Yayını kusur değil süre durdurdu.** Öbür markaların site denetimi makineye göre 24 ile 30 dakika sürüyordu, sınır da 30 dakikaydı. Bir gönderim bu yüzden yayınlanmadı. Uzun denetimler artık birkaç makineye bölünüyor, toplamı aynı denetim. Kural: bir iş kendi süre sınırına yaklaşınca sınır uzatılmaz, iş bölünür.
 
+**Canlı site denetimi istenenden azına bakıyordu.** Dört kapı yalnızca masaüstünde ve açık temada açılıyordu. Görev dosyası telefon eni, koyu mod ve ses de istiyor. Artık her kapı iki genişlikte açılır, görsel ve font sayılır, ses stüdyosundaki 42 an canlı adreste oynatılır.
+
 **Yeşil yanan testin arkasındaki test kilitlendi.** Köke durum çubuğunu ekleyince onun testleri geçti, bütün testler koşunca dört dosya süre sınırına takıldı. Önce makinenin yüküne yordum, yanlıştı: tek başına da düştü. React Native'in durum çubuğu bekleyen işini modülde tutar. Sahte saatin işini gerçek saatle silmek Node'un kuyruğunu bozar ve sonraki test hiç bitmez. Aynı tuzak geliştiricinin testinde de çıkar, sık sorulanlara yazıldı. Kural: "yük altındaydı" sözü ölçülmeden söylenmez.
 
 **Deneme düzeneği kusuru örtüyordu.** Android'de saat ve pil açık zeminde beyaz kalıyor, okunmuyordu. Hikâyelerin hepsinde doğruydu, çünkü rengi hikâyeleri çizen kendi kabım veriyordu. O kabı kullanmayan tek sayfanın görüntüsüne bakınca gördüm. Kitaptaki kök kodunu kopyalayan geliştirici de aynı şeyi görecekti. Rengi artık kütüphanenin kökü veriyor. Kural: deneme kabı kütüphanenin yapmadığı bir işi yapmaz.

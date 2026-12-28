@@ -189,5 +189,5 @@ jobs:
       - run: node scripts/live.ts --commit "$GITHUB_SHA"
       - name: Canlı kitabın sayfaları
         run: node apps/kitap/src/denetim.ts --base "$(node -p "require('./docs/yayin.json').site")"
-      - name: Canlı soru ekranı iki platformda oynanır, araç çubuğu denenir
-        run: node scripts/acceptance.ts --base "$(node -p "require('./docs/yayin.json').site")" --only ekranlar,cubuk --yalniz soru
+      - name: Canlı soru ekranı iki platformda oynanır, araç çubuğu denenir, bütün sesler çalınır
+        run: node scripts/acceptance.ts --base "$(node -p "require('./docs/yayin.json').site")" --only ekranlar,cubuk,studyo --yalniz soru
