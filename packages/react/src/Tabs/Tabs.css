@@ -79,8 +79,7 @@
 }
 
 .ds-tabs__tab::after {
-  inset-block: auto 0;
-  transform: translateX(-50%);
+  inset-block: min(0px, 100% - var(--ds-size-touch)) 0;
 }
 
 /* Kayan satır taşanı keser: halka sekmenin içindedir. */

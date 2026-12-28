@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Sağdan sola yazıda butonların dokunma alanı yanlarına kaydı.** Alan `inset-inline-start: 50%` ile ortalanıyor, `translate(-50%)` ile geri çekiliyordu. Yazı yönü dönünce ilki yön değiştirir, ikincisi değiştirmez: alan butonun dışına çıktı ve sayfa 312 piksel taştı. Alan artık iki yana eşit taşan bir `inset` ile kurulur. Kural: mantıksal kenar ile fiziksel kaydırma aynı kutuda kullanılmaz.
+
 **Üstteki şıkka basınca sayfa boşuna kaydı.** Tofy büyüyünce çubuğun üstünde ona ayrılan yer en büyük boya göre yazılmıştı: telefonda 77 piksel taşan Tofy için 168 piksel. Çubuğun altında kalmayan şık da kalıyor sanılıyor, sayfa 58 piksel kayıyor, ilerleme çubuğu ekrandan çıkıyordu. Taşan boy artık Tofy'nin kendi kutusundan ölçülür. Test eksik yeri arıyordu, fazlasını da arar oldu. Kural: "en az şu kadar" diyen denetim bir de "en çok" ister.
 
 **Resmin kenarı oyuğun altından sızdı.** Dinle butonu sahnenin köşesindeki oyuğa oturuyor. Buton ile resim aynı pikseli ayrı ayrı yumuşattığı için aralarında ince bir çizgi görünüyordu; 126 en ve yoğunluk birleşiminin hepsinde vardı. Kırpma sahnenin kendi kutusuna alındı, oyuk bir piksel taşırıldı, aynı 126 ölçüm yinelendi. Kural: üst üste binen iki kenar kesirli yoğunlukta da ölçülür.

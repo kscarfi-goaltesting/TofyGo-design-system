@@ -111,6 +111,21 @@ describe('Button', () => {
     }
   });
 
+  it.each(['ltr', 'rtl'] as const)('küçük butonun dokunma alanı butonun çevresindedir, yanına kaymaz (%s)', async (dir) => {
+    const { getByRole } = await render(
+      <div dir={dir} style={{ padding: 96 }}>
+        <Button size="xs">Go</Button>
+      </div>,
+    );
+    const button = getByRole('button').element();
+    const { left, right, top, bottom } = button.getBoundingClientRect();
+    const [x, y] = [(left + right) / 2, (top + bottom) / 2];
+    const hits = (across: number, down: number) => button.contains(document.elementFromPoint(across, down));
+    // Görünen kutu 32, dokunma alanı 48 pikseldir: üstte ve altta sekizer piksel daha basılır.
+    expect([hits(x, top - 7), hits(x, bottom + 7)]).toEqual([true, true]);
+    expect([hits(left - 16, y), hits(right + 16, y)]).toEqual([false, false]);
+  });
+
   it('yanında ikon varken bölünen yazı ikonun yanından başlar, araları açılmaz', async () => {
     const { getByTestId } = await render(
       <div style={{ inlineSize: 240 }}>
