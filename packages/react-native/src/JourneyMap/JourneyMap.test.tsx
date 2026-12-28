@@ -1,6 +1,7 @@
 import { act, fireEvent } from '@testing-library/react-native';
 import { Dimensions, StyleSheet, type TextStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { RevealContext } from '../internal/screen.ts';
 import { JourneyMap } from './JourneyMap.tsx';
 
 const stops = [
@@ -21,6 +22,27 @@ describe('JourneyMap', () => {
     expect(getByLabelText('Your journey')).toBeOnTheScreen();
     for (const said of ['Istanbul, visited', 'London, you are here', 'Tokyo, next stop', 'Van, later on the road']) expect(getByLabelText(said)).toBeOnTheScreen();
     expect(queryByRole('button')).toBeNull();
+  });
+
+  it('istenirse açılınca bulunulan durağı ekranın ortasına getirir; istenmediyse hiçbir şey oynamaz', async () => {
+    const reveal = jest.fn();
+    const open = async (scrollToCurrent?: boolean) => {
+      const { getByLabelText, unmount } = await render(
+        <RevealContext value={reveal}>
+          <JourneyMap label="Your journey" stops={stops} current="tokyo" scrollToCurrent={scrollToCurrent} />
+        </RevealContext>,
+      );
+      let outer = getByLabelText('Your journey');
+      while (!outer.props.onLayout) outer = outer.parent!;
+      await fireEvent(outer, 'layout', { nativeEvent: { layout: { width: 342, height: 600 } } });
+      await fireEvent(outer, 'layout', { nativeEvent: { layout: { width: 340, height: 600 } } });
+      await unmount();
+    };
+    await open();
+    expect(reveal).not.toHaveBeenCalled();
+    await open(true);
+    // Kap yeniden ölçülünce ikinci kez kaymaz.
+    expect(reveal.mock.calls).toEqual([[expect.anything(), 'middle']]);
   });
 
   it('yürür ve varınca bir kez haber verir', async () => {

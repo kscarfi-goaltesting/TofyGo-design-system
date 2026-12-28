@@ -4,18 +4,12 @@
     "max-width": {
       "$type": "dimension",
       "$description": "Aşağı inen yol en çok bu kadar genişler",
-      "$value": {
-        "value": 360,
-        "unit": "px"
-      }
+      "$value": "{ref.size.360}"
     },
     "column": {
       "$type": "dimension",
       "$description": "Geniş kapta bir durağın payı en çok bu kadardır; damga bunun yedide dördüdür",
-      "$value": {
-        "value": 280,
-        "unit": "px"
-      }
+      "$value": "{ref.size.280}"
     },
     "text-gap": {
       "$type": "dimension",

@@ -46,13 +46,17 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, classNam
   const [seen, setSeen] = useState<CityName | null>(null);
   const entering = phase === 'entering';
 
+  // Hareketin bitişi ile dokunuş aynı ana düşebilir: içeri bir kez girilir.
+  const entered = useRef(false);
   const enter = () => {
+    if (entered.current) return;
+    entered.current = true;
     setSeen(city);
     setPhase('inside');
     onEnter();
   };
   const { props } = usePress<HTMLButtonElement>({
-    sound: 'button',
+    moment: 'press',
     ref,
     id,
     // Yürüyen hareketi bitiren dokunuş ikinci kez içeri sokmaz. Aynı şehirde hareket bir daha oynamaz.
@@ -67,7 +71,10 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, classNam
   // Uygulama başka ekrana geçmediyse pencere eski hâline döner.
   useEffect(() => {
     if (phase !== 'inside') return;
-    const timer = setTimeout(() => setPhase('idle'), timing.cityWait);
+    const timer = setTimeout(() => {
+      entered.current = false;
+      setPhase('idle');
+    }, timing.cityWait);
     return () => clearTimeout(timer);
   }, [phase]);
 
@@ -83,7 +90,8 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, classNam
       <span ref={scene} className="ds-city-window__scene" aria-hidden="true">
         <span
           className="ds-city-window__view"
-          data-lit
+          // Resimli pencere her temada gündüz gibi parlaktır. Dar yerdeki düz amblem temanın renklerini alır: koyu zeminde kaybolmaz.
+          data-lit={isWide || undefined}
           style={goal}
           onAnimationEnd={({ animationName }) => {
             if (animationName === 'ds-city-window-enter') enter();

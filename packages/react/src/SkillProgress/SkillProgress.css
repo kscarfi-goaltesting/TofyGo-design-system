@@ -143,11 +143,12 @@
   }
 }
 
-.ds-skill-progress__labels {
+.ds-skill-progress__labels,
+.ds-skill-progress__pair {
   max-inline-size: 100%;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ds-skill-progress-gap);
+  gap: var(--ds-skill-progress-names-gap);
   justify-content: center;
 }
 
@@ -159,6 +160,22 @@
   color: var(--ds-text-soft);
   font: var(--ds-type-helper);
   overflow-wrap: anywhere;
+}
+
+/* Ad kalınlaşınca yanındakiler kaymaz: kalın hâlinin eni baştan ayrılır. */
+.ds-skill-progress__name {
+  display: grid;
+  max-inline-size: 100%;
+  justify-items: center;
+  text-align: center;
+}
+
+.ds-skill-progress__name::after {
+  content: attr(data-name);
+  block-size: 0;
+  overflow: hidden;
+  font: var(--ds-type-helper-strong);
+  visibility: hidden;
 }
 
 /* Bitenin ikonu parçasıyla aynı renktedir. Bekleyenin ikonu adının rengini alır: boş parçanın rengi zeminde seçilmez. */

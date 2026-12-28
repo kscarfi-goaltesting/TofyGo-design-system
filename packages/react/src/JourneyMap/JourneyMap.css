@@ -197,3 +197,15 @@
     display: grid;
   }
 }
+
+/* Yüksek karşıtlıkta gidilen yol yazının, kalan yol kapalı yazının rengindedir. */
+@media (forced-colors: active) {
+  .ds-journey-map__print {
+    opacity: 1;
+    --_empty: GrayText;
+  }
+
+  .ds-journey-map__print:where([data-walked]) {
+    --_empty: CanvasText;
+  }
+}

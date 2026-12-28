@@ -1,7 +1,7 @@
 import { TaskStarsTexts, useMessages, type TaskStarsProps as CoreTaskStarsProps } from '@ds/core';
 import { StarIcon } from '@ds/icons';
 import { cx } from '../internal/cx.ts';
-import { useMoment } from '../internal/moment.ts';
+import { usePlaying } from '../internal/playing.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
@@ -13,7 +13,7 @@ const shape = StarIcon.paths[0]!.d;
 export function TaskStars({ value, size = 'md', animated, testID, className, id, ref }: TaskStarsProps) {
   const messages = useMessages(TaskStarsTexts);
   const reduced = useReducedMotion();
-  const { playing, end } = useMoment(animated ? 'stars' : null);
+  const { playing, end } = usePlaying(animated ? 'stars' : null);
   return (
     <span
       ref={ref}
@@ -24,8 +24,9 @@ export function TaskStars({ value, size = 'md', animated, testID, className, id,
       data-testid={testID}
       role="img"
       aria-label={messages.stars(value)}
-      onAnimationEnd={({ target }) => {
-        if ((target as Element).getAttribute('data-star') === String(value)) end();
+      onAnimationEnd={({ target, animationName }) => {
+        // Son yıldızın iki hareketinden uzun süreni beklenir; ilk bitende kapansaydı yıldız havada kesilirdi.
+        if (animationName === (reduced ? 'ds-fade' : 'ds-settle') && (target as Element).getAttribute('data-star') === String(value)) end();
       }}
     >
       {stars.map((star) => (

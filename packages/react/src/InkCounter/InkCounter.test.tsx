@@ -9,20 +9,43 @@ const shown = (container: Element) => container.querySelector('.ds-ink-counter__
 
 describe('InkCounter', () => {
   it('sayıyı neyin sayısı olduğuyla okur, ilk değeri duyurmaz', async () => {
-    const { container, getByText, getByRole, onSound } = await render(<InkCounter value={1240} />);
+    const { container, getByText, getByRole, play } = await render(<InkCounter value={1240} />);
     await expect.element(getByText('1,240 ink drops')).toBeInTheDocument();
     expect(shown(container)).toBe('1,240');
     expect(getByRole('status').element().textContent).toBe('');
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
     await expectNoAxeProblems(container);
   });
 
   it('art arda gelen artışı bir kez duyurur', async () => {
-    const { getByRole, onSound, update } = await render(<InkCounter value={10} />);
+    const { getByRole, play, update } = await render(<InkCounter value={10} />);
     await update(<InkCounter value={12} />);
     await update(<InkCounter value={15} />);
     await expect.element(getByRole('status')).toHaveTextContent('5 more ink drops. 15 in all.');
-    expect(onSound.mock.calls).toEqual([['ink'], ['ink']]);
+    expect(play.mock.calls).toEqual([['ink'], ['ink']]);
+  });
+
+  it('eski sayı yenisi gelirken söner: sayaç hiç boş kalmaz, yer değiştirmez', async () => {
+    const { container, update } = await render(<InkCounter value={10} />);
+    expect(container.querySelector('[data-last]')).toBeNull();
+    await update(<InkCounter value={12} />);
+    const [fresh, last] = container.querySelectorAll<HTMLElement>('.ds-ink-counter__shown');
+    expect([fresh!.textContent, last!.textContent]).toEqual(['12', '10']);
+    // Hareketin başında yalnızca eskisi, sonunda yalnızca yenisi görünür.
+    const [value, leaving] = [fresh!.querySelector('.ds-ink-counter__value')!, last!];
+    const seen = (time: number) => {
+      for (const motion of container.getAnimations({ subtree: true })) {
+        motion.pause();
+        motion.currentTime = time;
+      }
+      return [value, leaving].map((part) => Number(getComputedStyle(part).opacity));
+    };
+    expect(seen(0)).toEqual([0, 1]);
+    expect(seen(600)).toEqual([1, 0]);
+    expect(last!.getBoundingClientRect().left).toBe(fresh!.getBoundingClientRect().left);
+    expect(container.querySelector('.ds-ink-counter')!.getBoundingClientRect().width).toBe(fresh!.getBoundingClientRect().width);
+    await update(<InkCounter value={15} />);
+    expect([...container.querySelectorAll('.ds-ink-counter__value')].map((part) => part.textContent)).toEqual(['15', '12']);
   });
 
   it('azalmaz', async () => {

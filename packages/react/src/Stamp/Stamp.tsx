@@ -1,10 +1,9 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { loadPrintedStamp, loadStamp } from '@ds/art';
-import { stampBox, stampOutline, StampTexts, stampTurn, useCityName, useMessages, type StampProps as CoreStampProps } from '@ds/core';
-import { useEffects } from '../AppProvider/context.ts';
+import { isDrawnCity, stampBox, stampFrame, stampOutline, StampTexts, stampTurn, stampWords, useCityName, useMessages, useMoment, type StampProps as CoreStampProps } from '@ds/core';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
-import { useMoment } from '../internal/moment.ts';
+import { usePlaying } from '../internal/playing.ts';
 import { EmblemGlyph } from '../internal/emblem.tsx';
 import { SvgArt } from '../internal/SvgArt.tsx';
 import type { WebProps } from '../internal/web-props.ts';
@@ -13,10 +12,13 @@ export interface StampProps extends CoreStampProps, WebProps<HTMLSpanElement> {}
 
 export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, decorative, testID, className, id, ref }: StampProps) {
   const messages = useMessages(StampTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const name = useCityName()(city);
   const stamped = state === 'stamped';
-  const { playing, end } = useMoment(animated && stamped ? city : null);
+  const { playing, end } = usePlaying(animated && stamped ? city : null);
+  // Boş yer, damganın çizimi inene kadar durur: damganın yeri bir an bile boş kalmaz. Baştan basılı duran damga boş yer göstermez.
+  const [waited, setWaited] = useState(false);
+  if ((!stamped || playing) && !waited) setWaited(true);
   // Büyük boyda baskının titrek kenarı ve eksik mürekkebi görünür.
   const [load, art] = size === 'xl' ? [loadPrintedStamp, `printed-${city}`] : [loadStamp, city];
   return (
@@ -31,14 +33,13 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
       style={{ '--_turn': stampTurn(city, tilt) } as CSSProperties}
       onAnimationEnd={({ animationName }) => {
         if (animationName === 'ds-stamp-press') {
-          effects.sound('stamp');
-          effects.haptic('stamp');
+          moment('stamp');
         }
         if (animationName === 'ds-stamp-ring') end();
       }}
     >
       <span className="ds-stamp__body" {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': stamped ? messages.stamped(name) : messages.empty(name) })}>
-        {(!stamped || playing) && (
+        {waited && (
           <span className="ds-stamp__place">
             <svg viewBox={`0 0 ${stampBox} ${stampBox}`} aria-hidden="true" focusable="false">
               <path d={stampOutline} />
@@ -46,7 +47,7 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
             <EmblemGlyph flat />
           </span>
         )}
-        {stamped && <SvgArt className="ds-stamp__print" name={art} load={() => load(city)} />}
+        {stamped && (isDrawnCity(city) ? <SvgArt className="ds-stamp__print" name={art} load={() => load(city)} /> : <Plain name={name} />)}
         {playing && (
           <svg className="ds-stamp__ring" viewBox={`0 0 ${stampBox} ${stampBox}`} aria-hidden="true" focusable="false">
             <path d={stampOutline} />
@@ -55,5 +56,21 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
       </span>
       {animated && stamped && <Announce text={messages.pressed(name)} />}
     </span>
+  );
+}
+
+/** Markanın çizmediği yer: damganın biçimi durur, içinde adı yazar. */
+function Plain({ name }: { name: string }) {
+  const { size, lines } = stampWords(name);
+  return (
+    <svg className="ds-stamp__print" data-plain="" data-ready="" viewBox={`0 0 ${stampBox} ${stampBox}`} aria-hidden="true" focusable="false">
+      <path d={stampOutline} />
+      <path d={stampOutline} transform={stampFrame} />
+      {lines.map(({ text, y }) => (
+        <text key={y} x={stampBox / 2} y={y} style={{ fontSize: size }}>
+          {text}
+        </text>
+      ))}
+    </svg>
   );
 }

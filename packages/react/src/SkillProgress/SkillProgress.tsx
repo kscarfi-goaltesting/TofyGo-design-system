@@ -1,10 +1,9 @@
 import { useEffect, useEffectEvent, type CSSProperties } from 'react';
-import { SkillProgressTexts, skillNames, timing, useMessages, useSkillProgress, type SkillProgressProps as CoreSkillProgressProps, type Skill } from '@ds/core';
+import { SkillProgressTexts, skillNames, timing, useMessages, useSkillProgress, useMoment, type SkillProgressProps as CoreSkillProgressProps, type Skill } from '@ds/core';
 import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
-import { useMoment } from '../internal/moment.ts';
+import { usePlaying } from '../internal/playing.ts';
 import { EmblemGlyph } from '../internal/emblem.tsx';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import type { WebProps } from '../internal/web-props.ts';
@@ -12,23 +11,24 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface SkillProgressProps extends CoreSkillProgressProps, WebProps<HTMLSpanElement> {}
 
 const icons = { reading: ReadingIcon, listening: ListeningIcon, speaking: SpeakingIcon, writing: WritingIcon };
+/** Dar kapta adlar ikişer iner: hiçbiri alt satırda tek kalmaz. */
+const pairs = [skillNames.slice(0, 2), skillNames.slice(2)];
 
 export function SkillProgress({ skills, current, size = 'md', city, cityId, showLabels, testID, className, id, ref }: SkillProgressProps) {
   const messages = useMessages(SkillProgressTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const reduced = useReducedMotion();
   const { done, filling, duration, isDone, has } = useSkillProgress({ skills, cityId });
   // Gövde son parçadan sonra dolar.
-  const { playing } = useMoment(filling.length > 0 ? `${cityId}|${done.join()}` : null, duration + (isDone ? timing.emblemFill : 0));
+  const { playing } = usePlaying(filling.length > 0 ? `${cityId}|${done.join()}` : null, duration + (isDone ? timing.emblemFill : 0));
 
   const press = useEffectEvent((skill: Skill) => {
-    effects.sound(`skill-${skill}`);
-    effects.haptic('stamp');
+    moment(`skill-${skill}`);
   });
   useEffect(() => {
     if (!playing) return;
-    // Nota parça yere değerken çalar: kalkış ve basışın ortası.
-    const timers = filling.map(({ skill, delay }) => setTimeout(press, delay + timing.emblemFill / 2, skill));
+    // Ses parçayla birlikte kalkar, notası o yere değerken duyulur (`beat.skill`).
+    const timers = filling.map(({ skill, delay }) => setTimeout(press, delay, skill));
     return () => timers.forEach(clearTimeout);
   }, [playing, filling]);
 
@@ -60,12 +60,18 @@ export function SkillProgress({ skills, current, size = 'md', city, cityId, show
       </span>
       {showLabels && (
         <span className="ds-skill-progress__labels">
-          {skillNames.map((skill) => (
-            <span key={skill} className="ds-skill-progress__label" data-full={has(skill) || undefined} data-next={isNext(skill) || undefined}>
-              <span className="ds-skill-progress__icon">
-                <Icon icon={icons[skill]} tone="inherit" />
-              </span>
-              {messages[skill]}
+          {pairs.map((pair) => (
+            <span key={pair[0]} className="ds-skill-progress__pair">
+              {pair.map((skill) => (
+                <span key={skill} className="ds-skill-progress__label" data-full={has(skill) || undefined} data-next={isNext(skill) || undefined}>
+                  <span className="ds-skill-progress__icon">
+                    <Icon icon={icons[skill]} tone="inherit" />
+                  </span>
+                  <span className="ds-skill-progress__name" data-name={messages[skill]}>
+                    {messages[skill]}
+                  </span>
+                </span>
+              ))}
             </span>
           ))}
         </span>

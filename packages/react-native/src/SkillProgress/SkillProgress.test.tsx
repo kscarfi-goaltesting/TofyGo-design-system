@@ -18,19 +18,19 @@ describe('SkillProgress', () => {
 
   it('yeni parçalar sırayla kendi notasını çalar, ilk çizim sessizdir', async () => {
     jest.useFakeTimers();
-    const { onSound, update } = await render(<SkillProgress skills={{ reading: true }} />);
+    const { play, update } = await render(<SkillProgress skills={{ reading: true }} />);
     await update(<SkillProgress skills={all} />);
     await act(() => jest.advanceTimersByTimeAsync(1500));
-    expect(onSound.mock.calls.flat()).toEqual(['skill-listening', 'skill-speaking', 'skill-writing']);
+    expect(play.mock.calls.flat()).toEqual(['skill-listening', 'skill-speaking', 'skill-writing']);
   });
 
   it('dokunuş dolumu bitirir, kalan notalar susar', async () => {
     jest.useFakeTimers();
-    const { onSound, update, getByTestId, getByRole } = await render(<SkillProgress skills={{}} testID="emblem" />);
+    const { play, update, getByTestId, getByRole } = await render(<SkillProgress skills={{}} testID="emblem" />);
     await update(<SkillProgress skills={all} testID="emblem" />);
     await fireEvent(getByTestId('emblem'), 'startShouldSetResponderCapture');
     await act(() => jest.advanceTimersByTimeAsync(1500));
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
     expect(getByRole('img', { name: 'Reading, listening, speaking and writing done.' })).toBeOnTheScreen();
   });
 
@@ -43,6 +43,17 @@ describe('SkillProgress', () => {
     await update(<SkillProgress skills={{}} cityId="tokyo" />);
     expect(getByRole('img', { name: /^Reading, listening, speaking and writing next/ })).toBeOnTheScreen();
     warn.mockRestore();
+  });
+
+  it('adı kalınlaşan beceri yanındakileri kaydırmaz: kalın hâlinin eni baştan ayrılır', async () => {
+    const { getAllByText } = await render(<SkillProgress skills={{ reading: true }} current="listening" showLabels />);
+    for (const name of ['Reading', 'Listening', 'Speaking', 'Writing']) {
+      const [room, word] = getAllByText(name, { includeHiddenElements: true }).map((part) => StyleSheet.flatten(part.props.style as never) as { fontFamily: string; position?: string; opacity?: number });
+      expect(room).toMatchObject({ fontFamily: getTokens().type.helperStrong.fontFamily, opacity: 0 });
+      expect(room!.position).toBeUndefined();
+      // Görünen ad ayrılan yerin üstünde durur, eni o belirlemez.
+      expect(word!.position).toBe('absolute');
+    }
   });
 
   it('sıradaki becerinin adı kalın ve tam renktir, dolan beceri sıradaki değildir', async () => {

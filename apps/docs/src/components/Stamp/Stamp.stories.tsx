@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { cityNames } from '@ds/art';
+import { cityNames, type CityName } from '@ds/art';
 import { stampSizes } from '@ds/core';
 import { Button, Stack, Stamp, Surface } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -15,6 +15,16 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+/** Markanın çizmediği yer: damganın içinde adı yazar. */
+export const Undrawn: Story = {
+  render: (args) => (
+    <Stack direction="horizontal" gap="lg" align="center" justify="center" wrap>
+      {['ankara', 'san-pedro-de-atacama'].map((city) => (
+        <Stamp key={city} {...args} city={city as CityName} />
+      ))}
+    </Stack>
+  ),
+};
 export const Empty: Story = { args: { city: 'tokyo', state: 'empty' } };
 /** Damga basılır. Buton yeni bir şehirle yeniden gösterir. */
 export const Pressing: Story = { render: () => <PressingDemo /> };

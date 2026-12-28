@@ -21,8 +21,9 @@
   margin-block-start: var(--ds-passport-page-row-gap);
   padding: 0;
   list-style: none;
+  --_fall: var(--ds-passport-page-drop-narrow);
   --_stamp: var(--ds-stamp-size-md);
-  --_line: var(--ds-stamp-line-md);
+  --_stroke: var(--ds-stamp-line-md);
   --_column: var(--ds-passport-page-column-md);
   --_between: var(--ds-passport-page-gap-md);
   --_gap: var(--ds-passport-page-text-gap-md);
@@ -32,7 +33,7 @@
 
 .ds-passport-page:where([data-size='lg']) .ds-passport-page__stamps {
   --_stamp: var(--ds-stamp-size-lg);
-  --_line: var(--ds-stamp-line-lg);
+  --_stroke: var(--ds-stamp-line-lg);
   --_column: var(--ds-passport-page-column-lg);
   --_between: var(--ds-passport-page-gap-lg);
   --_gap: var(--ds-passport-page-text-gap-lg);
@@ -44,7 +45,7 @@
 .ds-passport-page__spot {
   inline-size: var(--_side);
   min-inline-size: 0;
-  margin-block-start: calc(var(--_drop) * var(--_stamp));
+  margin-block-start: calc(var(--_drop) * var(--_fall) * var(--_stamp));
   margin-inline-start: calc((100% - var(--_side)) * var(--_shift));
   /* Kendi yerini tam doldurmaz: kayacak pay kalır. */
   --_side: min(var(--_stamp), var(--ds-passport-page-fill) * 100%);
@@ -76,9 +77,9 @@
   --ds-stamp-size-md: var(--_stamp);
   --ds-stamp-size-lg: var(--_stamp);
   --ds-stamp-size-xl: var(--_stamp);
-  --ds-stamp-line-md: var(--_line);
-  --ds-stamp-line-lg: var(--_line);
-  --ds-stamp-line-xl: var(--_line);
+  --ds-stamp-line-md: var(--_stroke);
+  --ds-stamp-line-lg: var(--_stroke);
+  --ds-stamp-line-xl: var(--_stroke);
 }
 
 /* Son damganın mürekkebi daha kurumamıştır: çevresinde bir halka kalır. Damga inince belirir. */
@@ -118,22 +119,36 @@
 /* Sayfa genişledikçe damga da büyür: geniş ekranın yarısı boş kalmaz. */
 @container ds (min-width: token(breakpoint.md)) {
   .ds-passport-page__stamps {
+    --_fall: var(--ds-passport-page-drop-wide);
     --_stamp: var(--ds-stamp-size-lg);
-    --_line: var(--ds-stamp-line-lg);
+    --_stroke: var(--ds-stamp-line-lg);
     --_column: var(--ds-passport-page-column-lg);
     --_between: var(--ds-passport-page-gap-lg);
     --_gap: var(--ds-passport-page-text-gap-lg);
     --_name: var(--ds-passport-page-name-lg);
     --_note: var(--ds-passport-page-note-lg);
   }
+
+  .ds-passport-page:where([data-size='lg']) .ds-passport-page__stamps:where([data-few]) {
+    --_fall: var(--ds-passport-page-drop-narrow);
+    --_stamp: var(--ds-stamp-size-xl);
+    --_stroke: var(--ds-stamp-line-xl);
+    --_column: 100%;
+    --_between: var(--ds-passport-page-gap-lg);
+    --_gap: var(--ds-passport-page-text-gap-xl);
+    --_name: var(--ds-passport-page-name-xl);
+    --_note: var(--ds-passport-page-note-xl);
+  }
 }
 
 /* Eşik `passport-page.wide` ile aynıdır: çizimi seçen kod onu okur. */
 @container ds (min-width: token(breakpoint.lg)) {
   .ds-passport-page__stamps,
-  .ds-passport-page:where([data-size='lg']) .ds-passport-page__stamps {
+  .ds-passport-page:where([data-size='lg']) .ds-passport-page__stamps,
+  .ds-passport-page:where([data-size='lg']) .ds-passport-page__stamps:where([data-few]) {
+    --_fall: var(--ds-passport-page-drop-wide);
     --_stamp: var(--ds-stamp-size-xl);
-    --_line: var(--ds-stamp-line-xl);
+    --_stroke: var(--ds-stamp-line-xl);
     --_column: var(--ds-passport-page-column-xl);
     --_between: var(--ds-passport-page-gap-xl);
     --_gap: var(--ds-passport-page-text-gap-xl);

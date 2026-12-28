@@ -112,11 +112,22 @@
   transform: translate(calc((0.5 - var(--_x)) * 100%), calc((0.5 - var(--_y)) * 100%)) scale(var(--_scale));
 }
 
+/* Büyüyen ad pencerenin kenarında kesilmesin: şehre girilirken silinir. */
+.ds-city-window:where([data-phase='entering'], [data-phase='inside']) :where(.ds-emblem-window) ~ .ds-city-window__name {
+  opacity: 0;
+  transition: opacity var(--ds-motion-fade);
+}
+
 .ds-city-window__character {
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
+  align-content: center;
+}
+
+/* Karakter pencerenin bir ucundan girer, öbür ucundan çıkar. */
+.ds-city-window__character > .ds-character-stage {
+  inline-size: 100%;
 }
 
 @keyframes ds-city-window-enter {

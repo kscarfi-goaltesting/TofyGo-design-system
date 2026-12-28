@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import type { CityName } from '@ds/art';
@@ -8,9 +8,10 @@ import { enterScale, timing, useCityName, windowHeight, windowLabel, windowSegme
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { useDisplayType } from '../internal/font-line.ts';
+import { useRowItem } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { Lit, useLitTokens } from '../internal/lit.tsx';
-import { animate, type Keyframes } from '../internal/motion.ts';
+import { animate, fadeOut, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint } from '../internal/emblem.tsx';
 import { EmblemWindow } from '../internal/emblem-window.tsx';
@@ -40,13 +41,15 @@ const reveal: Keyframes = { '0%': { opacity: 0 }, '65%': { opacity: 0 }, '85%': 
 
 export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, ref }: CityWindowProps) {
   const t = useTokens();
-  // Pencere her temada gündüz gibi parlaktır.
-  const token = useLitTokens(true).cityWindow;
   const reduced = useReducedMotion();
+  // Yazının yanında daralır, yazıyı sıfıra indirmez.
+  const rowItem = useRowItem();
   const name = useCityName()(city);
   // Pencere yeterince geniş mi? Dar yerde şehirler seçilmez, düz amblem kalır. Ölçülene kadar hiçbiri çizilmez.
   const [width, setWidth] = useState(0);
   const isWide = width >= emblemWindow.minWidth;
+  // Resimli pencere her temada gündüz gibi parlaktır. Dar yerdeki düz amblem temanın renklerini alır: koyu zeminde kaybolmaz.
+  const token = useLitTokens(isWide).cityWindow;
   const nameType = useDisplayType(t.type.title[width >= t.breakpoint.md ? 'wide' : 'narrow']);
   const belowType = useDisplayType(t.type.title.narrow);
   // Kelime bölünmez: yazı büyüyünce amblemin gövdesine sığmayan ad alta iner. En uzun kelimenin eni ve adın boyu ayrı ölçülür.
@@ -58,7 +61,11 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
   const entering = phase === 'entering';
   const motion = t.motion.enter;
 
+  // Hareketin bitişi ile dokunuş aynı ana düşebilir: içeri bir kez girilir.
+  const entered = useRef(false);
   const enter = () => {
+    if (entered.current) return;
+    entered.current = true;
     setSeen(city);
     setPhase('inside');
     onEnter();
@@ -68,7 +75,14 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
   const arrives = useEffectEvent(enter);
   useEffect(() => {
     if (phase === 'idle' || (entering && !isWide)) return;
-    const timer = setTimeout(() => (entering ? arrives() : setPhase('idle')), entering ? motion.duration : timing.cityWait);
+    const timer = setTimeout(
+      () => {
+        if (entering) return arrives();
+        entered.current = false;
+        setPhase('idle');
+      },
+      entering ? motion.duration : timing.cityWait,
+    );
     return () => clearTimeout(timer);
   }, [phase, entering, isWide, motion]);
 
@@ -79,7 +93,7 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
       ref={ref}
       testID={testID}
       aria-label={label}
-      sound="button"
+      moment="press"
       pressedFill="transparent"
       radius={token.radius}
       // Yürüyen hareketi bitiren dokunuş ikinci kez içeri sokmaz. Aynı şehirde hareket bir daha oynamaz.
@@ -89,17 +103,18 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
         if (reduced || seen === city || (!hasCharacter && !isWide)) enter();
         else setPhase('entering');
       }}
-      style={[styles.window, { width: token.width[size] }, style]}
+      style={[styles.window, { width: token.width[size] }, rowItem, style]}
     >
       <View aria-hidden style={[styles.scene, { borderRadius: token.radius }]} onLayout={({ nativeEvent }) => setWidth((last) => Math.round(nativeEvent.layout.width) || last)}>
         <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: origin }, isWide && phase === 'inside' && inside, isWide && entering && animate([zoom, motion])]}>
           {width > 0 && (
-            <Lit on>
+            <Lit on={isWide}>
               {isWide ? <EmblemWindow city={city} width={width} base={token.emblem} /> : <EmblemPrint size={width} color={token.emblem} segments={[token.day.morning, token.day.noon, token.day.afternoon, token.day.evening]} />}
             </Lit>
           )}
           {width > 0 && (
-            <View style={[styles.label, !isInside && { opacity: t.opacity.hidden }]}>
+            // Büyüyen ad pencerenin kenarında kesilmesin: şehre girilirken silinir.
+            <Animated.View style={[styles.label, (!isInside || (isWide && phase === 'inside')) && { opacity: t.opacity.hidden }, isWide && isInside && entering && animate([fadeOut, t.motion.fade])]}>
               <View style={styles.ruler}>
                 <Text onLayout={({ nativeEvent }) => setWord(nativeEvent.layout.width)} style={nameType}>
                   {name.replaceAll(' ', '\n')}
@@ -108,7 +123,7 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
               <Text onLayout={({ nativeEvent }) => setTall(nativeEvent.layout.height)} style={[nameType, styles.name, { color: token.text }]}>
                 {name}
               </Text>
-            </View>
+            </Animated.View>
           )}
         </Animated.View>
         {isWide && phase !== 'idle' && (
@@ -118,7 +133,8 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
         )}
         {entering && !isWide && (
           <View style={styles.character}>
-            <CharacterStage motion="pass-by" size="lg" alt="" onEnd={enter} />
+            {/* Karakter pencerenin bir ucundan girer, öbür ucundan çıkar. */}
+            <CharacterStage motion="pass-by" size="lg" alt="" onEnd={enter} style={styles.across} />
           </View>
         )}
       </View>
@@ -153,4 +169,5 @@ const styles = StyleSheet.create({
   // Yalnızca ölçülür, görünmez. Kabı gövdeden çok geniştir, kelime satır başında bölünmez.
   ruler: { position: 'absolute', width: '1000%', alignItems: 'flex-start', opacity: 0 },
   character: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
+  across: { width: '100%' },
 });

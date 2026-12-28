@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { TaskStarsTexts, useMessages, type TaskStarsProps as CoreTaskStarsProps } from '@ds/core';
 import { StarIcon } from '@ds/icons';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
-import { useMoment } from '../internal/moment.ts';
+import { usePlaying } from '../internal/playing.ts';
 import { animate, fade, settleFrom } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { fromTokens } from '../internal/styles.ts';
@@ -26,7 +26,7 @@ export function TaskStars({ value, size = 'md', animated, testID, style, ref }: 
   const token = t.taskStars;
   const reduced = useReducedMotion();
   const turn = reduced ? 0 : t.delay.segment;
-  const { playing } = useMoment(animated ? 'stars' : null, turn * (value - 1) + Math.max(t.motion.place.duration, t.motion.fade.duration));
+  const { playing } = usePlaying(animated ? 'stars' : null, turn * (value - 1) + Math.max(t.motion.place.duration, t.motion.fade.duration));
   const side = token.size[size];
   const rise = token.rise[size];
   return (

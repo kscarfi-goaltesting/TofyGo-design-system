@@ -1,6 +1,7 @@
 import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 import { fireEvent } from '@testing-library/react-native';
-import { cityNames } from '@ds/art';
+import { cityNames, type CityName } from '@ds/art';
+import { isDrawnCity } from '@ds/core';
 import { render } from '../../test/render.tsx';
 import { Stamp } from './Stamp.tsx';
 
@@ -30,20 +31,47 @@ describe('Stamp', () => {
     }
   });
 
+  it('markanın çizmediği yerin damgasında adı yazar; altında boş yer kalmaz', async () => {
+    const { getByRole, toJSON, update } = await render(<Stamp city={'new-carthage' as CityName} />);
+    expect(getByRole('img', { name: 'New Carthage stamp' })).toBeOnTheScreen();
+    const words = () => [...JSON.stringify(toJSON()).matchAll(/"content":"([^"]+)"/g)].map(([, text]) => text);
+    expect(words()).toEqual(['New', 'Carthage']);
+    await update(<Stamp city={'new-carthage' as CityName} state="empty" />);
+    expect(JSON.stringify(toJSON())).toContain('strokeDasharray');
+    await update(<Stamp city={'new-carthage' as CityName} />);
+    expect(JSON.stringify(toJSON())).not.toContain('strokeDasharray');
+  });
+
   it('basınca ses ve titreşim ister, şehri duyurur; dokunuş keser', async () => {
     const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockClear();
     jest.useFakeTimers();
     const first = await render(<Stamp city="london" animated />);
     await jest.advanceTimersByTimeAsync(400);
-    expect(first.onSound.mock.calls).toEqual([['stamp']]);
-    expect(first.onHaptic.mock.calls).toEqual([['stamp']]);
+    expect(first.play.mock.calls).toEqual([['stamp']]);
     expect(say).toHaveBeenCalledWith('London is in your passport.', { queue: true });
 
     const second = await render(<Stamp city="tokyo" animated testID="stamp" />);
     await fireEvent(second.getByTestId('stamp'), 'startShouldSetResponderCapture');
     await jest.advanceTimersByTimeAsync(1000);
-    expect(second.onSound).not.toHaveBeenCalled();
+    expect(second.play).not.toHaveBeenCalled();
     jest.useRealTimers();
+  });
+
+  (isDrawnCity('cairo') ? it : it.skip)('boş yer, damganın çizimi açılana kadar durur; baştan basılı duran damga boş yer göstermez', async () => {
+    const { container, update } = await render(<Stamp city="cairo" />);
+    const place = () => container.queryAll((node) => node.props['strokeDasharray'] !== undefined).length > 0;
+    const print = () => container.queryAll((node) => node.type === 'Image')[0]!;
+    expect(place()).toBe(false);
+    await update(<Stamp city="cairo" state="empty" />);
+    expect(place()).toBe(true);
+    await update(<Stamp city="cairo" />);
+    expect(place()).toBe(true);
+    await fireEvent(print(), 'load');
+    expect(place()).toBe(false);
+    // Yeniden boşalan yer, yeniden basılınca yine bekler.
+    await update(<Stamp city="cairo" state="empty" />);
+    await update(<Stamp city="cairo" />);
+    expect(place()).toBe(true);
   });
 
   it('boyunu ölçekten alır', async () => {
@@ -51,15 +79,15 @@ describe('Stamp', () => {
     expect(StyleSheet.flatten(getByTestId('stamp').props.style)).toMatchObject({ width: 160, maxWidth: '100%' });
   });
 
-  it('dar kapta boş yerin amblemi de küçülür, çizgisi incelmez', async () => {
+  it.each([80, 320])('kap boş yeri %d px yapınca amblemi de uyar, çizgisi aynı kalınlıkta görünür', async (width) => {
     const { getByTestId, toJSON } = await render(<Stamp city="rio" state="empty" size="lg" testID="stamp" />);
     const drawn = () => {
       const json = JSON.stringify(toJSON());
       return { emblem: Number(json.match(/"bbWidth":"?(\d+)"?[,}]/)?.[1]), line: Number(json.match(/"strokeWidth":"?([\d.]+)/)?.[1]) };
     };
-    const wide = drawn();
-    expect(wide.emblem).toBe(64);
-    await fireEvent(getByTestId('stamp'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 80, height: 80 } } });
-    expect(drawn()).toEqual({ emblem: 32, line: wide.line * 2 });
+    const first = drawn();
+    expect(first.emblem).toBe(64);
+    await fireEvent(getByTestId('stamp'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: width } } });
+    expect(drawn()).toEqual({ emblem: width * 0.4, line: (first.line * 160) / width });
   });
 });

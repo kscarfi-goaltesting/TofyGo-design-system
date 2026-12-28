@@ -2,15 +2,17 @@ import { userEvent } from 'vitest/browser';
 import type { ReactNode } from 'react';
 import { cities, dayTimes } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
-import { windowLabel } from '@ds/core';
+import { isDrawnCity, windowLabel } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it, vi } from 'vitest';
+import { rgbOf } from '../../test/color.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { CityWindow } from './CityWindow.tsx';
 
 const Wide = ({ children, width = 600 }: { children: ReactNode; width?: number }) => <div style={{ inlineSize: width }}>{children}</div>;
 
 describe('CityWindow', () => {
-  it('geniş yerde dört parçada dört şehir görünür', async () => {
+  it.skipIf(!isDrawnCity('rio'))('geniş yerde dört parçada dört şehir görünür', async () => {
     const { container, getByRole } = await render(
       <Wide>
         <CityWindow city="rio" label="Open Rio de Janeiro" onEnter={() => {}} />
@@ -42,6 +44,38 @@ describe('CityWindow', () => {
     expect(enter).toHaveBeenCalledTimes(2);
   });
 
+  it('şehre girilirken ad silinir: büyüyen yazı pencerenin kenarında kesilmez', async () => {
+    const { container, getByRole } = await render(
+      <Wide>
+        <CityWindow city="london" label="Open London" onEnter={() => {}} />
+      </Wide>,
+    );
+    await expect.poll(() => container.querySelectorAll('image').length).toBe(4);
+    const shown = () => getComputedStyle(container.querySelector('.ds-city-window__name')!).opacity;
+    expect(shown()).toBe('1');
+    await getByRole('button').click();
+    await expect.poll(shown).toBe('0');
+    expect(container.querySelector('[data-phase="entering"]')).not.toBeNull();
+    // İçeri girilip geri dönülünce ad yerindedir.
+    await getByRole('button').click();
+    await expect.poll(shown).toBe('1');
+  });
+
+  it('hareketin bittiği anda dokunulursa da bir kez içeri girilir', async () => {
+    const enter = vi.fn();
+    const { container, getByRole } = await render(
+      <Wide>
+        <CityWindow city="london" label="Open London" onEnter={enter} />
+      </Wide>,
+    );
+    await expect.poll(() => container.querySelectorAll('image').length).toBe(4);
+    await getByRole('button').click();
+    await expect.poll(() => container.querySelector('[data-phase="entering"]')).not.toBeNull();
+    container.querySelector('.ds-city-window__view')!.dispatchEvent(new AnimationEvent('animationend', { animationName: 'ds-city-window-enter', bubbles: true }));
+    window.dispatchEvent(new PointerEvent('pointerdown'));
+    expect(enter).toHaveBeenCalledOnce();
+  });
+
   it('kapanıp açılan sekmede şehirler yeniden yüklenmez', async () => {
     const { container } = await render(
       <Wide>
@@ -68,7 +102,14 @@ describe('CityWindow', () => {
     await expect.poll(() => container.querySelector('.ds-emblem')).not.toBeNull();
     expect(container.querySelector('image')).toBeNull();
     await getByRole('button').click();
-    expect(container.querySelector('[data-motion-name="pass-by"]') !== null).toBe(hasCharacter);
+    const character = container.querySelector('[data-motion-name="pass-by"]');
+    expect(character !== null).toBe(hasCharacter);
+    // Pencerenin bir ucundan girer, öbür ucundan çıkar; görünmeyen bir çizgide kesilmez.
+    if (character) {
+      const [stage, scene] = [character, container.querySelector('.ds-city-window__scene')!].map((element) => element.getBoundingClientRect());
+      expect([stage!.left, stage!.right]).toEqual([scene!.left, scene!.right]);
+      expect(stage!.top + stage!.height / 2).toBeCloseTo(scene!.top + scene!.height / 2, 0);
+    }
     // Maskotu olmayan markada beklenecek yürüyüş yoktur, kapı hemen açılır.
     expect(enter).toHaveBeenCalledTimes(hasCharacter ? 0 : 1);
     await userEvent.click(document.body);
@@ -123,5 +164,25 @@ describe('CityWindow', () => {
     } finally {
       at(1);
     }
+  });
+
+  it('resimli pencere koyu temada da aydınlıktır, dar yerdeki amblem temanın renklerini alır', async () => {
+    const { container, update } = await render(
+      <Wide width={300}>
+        <CityWindow city="london" label="Open London" onEnter={() => {}} />
+      </Wide>,
+      { theme: 'dark' },
+    );
+    const { day } = getTokens({ theme: 'dark' }).cityWindow;
+    await expect.poll(() => container.querySelectorAll('.ds-city-window__day [data-segment]').length).toBe(4);
+    const fills = [...container.querySelectorAll('.ds-city-window__day [data-segment]')].map((toe) => getComputedStyle(toe).fill);
+    expect(fills).toEqual([day.morning, day.noon, day.afternoon, day.evening].map(rgbOf));
+    expect(container.querySelector('[data-lit]')).toBeNull();
+    await update(
+      <Wide>
+        <CityWindow city="london" label="Open London" onEnter={() => {}} />
+      </Wide>,
+    );
+    await expect.poll(() => container.querySelector('[data-lit]')).not.toBeNull();
   });
 });

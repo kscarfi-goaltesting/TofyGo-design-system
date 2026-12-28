@@ -1,5 +1,6 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { JourneyMap } from './JourneyMap.tsx';
 
@@ -23,6 +24,41 @@ describe('JourneyMap', () => {
     expect(walked(container)).toBe(6);
     expect(container.querySelector('button')).toBeNull();
     await expectNoAxeProblems(container);
+  });
+
+  it.skipIf(!canForceColors)('yüksek karşıtlıkta gidilen yol kalandan ayrılır', () =>
+    withForcedColors(async () => {
+      const { container } = await render(<JourneyMap label="Your journey" stops={stops} current="london" />);
+      const ink = (print: Element) => getComputedStyle(print.querySelector('svg :is(path, ellipse, use)')!).fill;
+      const prints = [...container.querySelectorAll('.ds-journey-map__print')];
+      const [done, left] = [prints.filter((print) => print.matches('[data-walked]')), prints.filter((print) => !print.matches('[data-walked]'))].map((part) => new Set(part.map(ink)));
+      expect([done!.size, left!.size]).toEqual([1, 1]);
+      expect(done).not.toEqual(left);
+      expect(new Set(prints.map((print) => getComputedStyle(print).opacity))).toEqual(new Set(['1']));
+    }),
+  );
+
+  it('istenirse açılınca bulunulan durağa kayar; görünüyorsa ve istenmediyse hiçbir şey oynamaz', async () => {
+    const map = (current: string, scrollToCurrent?: boolean) => (
+      <div data-testid="scroller" style={{ blockSize: 400, overflow: 'auto' }}>
+        <JourneyMap label="Your journey" stops={more} current={current} scrollToCurrent={scrollToCurrent} />
+      </div>
+    );
+    const opened = async (current: string, wanted?: boolean) => {
+      const { getByTestId, container, unmount } = await render(map(current, wanted));
+      const scroller = getByTestId('scroller').element();
+      const box = container.querySelectorAll('li')[more.findIndex(({ id }) => id === current)]!.getBoundingClientRect();
+      const around = scroller.getBoundingClientRect();
+      const result = { top: scroller.scrollTop, seen: box.top >= around.top && box.bottom <= around.bottom };
+      await unmount();
+      return result;
+    };
+    expect(await opened('seoul')).toEqual({ top: 0, seen: false });
+    expect(await opened('istanbul', true)).toEqual({ top: 0, seen: true });
+    const far = await opened('tokyo', true);
+    expect(far.seen).toBe(true);
+    expect(far.top).toBeGreaterThan(0);
+    expect((await opened('seoul', true)).seen).toBe(true);
   });
 
   it('yalnızca yeni yolu adım adım yürür, varınca bir kez haber verir', async () => {

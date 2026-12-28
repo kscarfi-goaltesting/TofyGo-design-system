@@ -25,10 +25,9 @@ describe('SkillProgress', () => {
   });
 
   it('yeni parça kendi notasını çalar, ilk çizim sessizdir', async () => {
-    const { onSound, onHaptic, update } = await render(<SkillProgress skills={{ reading: true }} />);
+    const { play, update } = await render(<SkillProgress skills={{ reading: true }} />);
     await update(<SkillProgress skills={{ reading: true, listening: true, speaking: true }} />);
-    await expect.poll(() => onSound.mock.calls.flat()).toEqual(['skill-listening', 'skill-speaking']);
-    expect(onHaptic).toHaveBeenCalledWith('stamp');
+    await expect.poll(() => play.mock.calls.flat()).toEqual(['skill-listening', 'skill-speaking']);
   });
 
   it('dokunuş dolumu bitirir, renk kalır', async () => {
@@ -86,6 +85,31 @@ describe('SkillProgress', () => {
     // Dolan parça artık sıradaki değildir.
     await update(<SkillProgress skills={{ reading: true, listening: true, writing: true }} current="writing" showLabels />);
     expect(next()).toEqual([false, false, false, false]);
+  });
+
+  it.each([
+    [320, 1],
+    [240, 2],
+  ])('%s px kapta adlar %s sıradadır, alt satırda tek ad kalmaz', async (width, rows) => {
+    const { container } = await render(
+      <div style={{ inlineSize: width }}>
+        <SkillProgress skills={all} showLabels />
+      </div>,
+    );
+    const tops = [...container.querySelectorAll('.ds-skill-progress__label')].map((label) => Math.round(label.getBoundingClientRect().top));
+    expect(new Set(tops).size).toBe(rows);
+    expect(tops[0]).toBe(tops[1]);
+    expect(tops[2]).toBe(tops[3]);
+  });
+
+  it('adı kalınlaşan beceri yanındakileri kaydırmaz', async () => {
+    const { container, update } = await render(<SkillProgress skills={{}} current="reading" showLabels />);
+    const places = () => [...container.querySelectorAll('.ds-skill-progress__label')].map((label) => [label.getBoundingClientRect().left, label.getBoundingClientRect().width]);
+    const before = places();
+    await update(<SkillProgress skills={{ reading: true }} current="listening" showLabels />);
+    expect(places()).toEqual(before);
+    await update(<SkillProgress skills={all} showLabels />);
+    expect(places()).toEqual(before);
   });
 
   it.each(['light', 'dark'] as const)('%s temada bekleyen becerinin ikonu yazısıyla aynı renktedir', async (theme) => {

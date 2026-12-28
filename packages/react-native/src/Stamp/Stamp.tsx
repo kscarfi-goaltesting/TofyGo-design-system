@@ -1,12 +1,12 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Path, Text as SvgText } from 'react-native-svg';
 import { printedStampSources, stampSources } from '@ds/art/native';
-import { stampBox, stampOutline, StampTexts, stampTurn, useCityName, useMessages, type StampProps as CoreStampProps } from '@ds/core';
-import { useEffects, useTokens } from '../AppProvider/context.ts';
+import { isDrawnCity, stampBox, stampFrame, stampOutline, StampTexts, stampTurn, stampWords, useCityName, useMessages, useMoment, type StampProps as CoreStampProps } from '@ds/core';
+import { useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
-import { useMoment } from '../internal/moment.ts';
+import { usePlaying } from '../internal/playing.ts';
 import { animate, fade, fadeOut, settleFrom, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint } from '../internal/emblem.tsx';
@@ -24,17 +24,16 @@ const viewBox = `0 0 ${stampBox} ${stampBox}`;
 
 export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, decorative, testID, style, ref }: StampProps) {
   const messages = useMessages(StampTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const t = useTokens();
   const token = t.stamp;
   const name = useCityName()(city);
   const stamped = state === 'stamped';
   const { stampPress, stampRing } = t.motion;
-  const { playing } = useMoment(animated && stamped ? city : null, stampRing.delay + stampRing.duration + t.motion.fade.duration);
+  const { playing } = usePlaying(animated && stamped ? city : null, stampRing.delay + stampRing.duration + t.motion.fade.duration);
 
   const land = useEffectEvent(() => {
-    effects.sound('stamp');
-    effects.haptic('stamp');
+    moment('stamp');
     announce(messages.pressed(name));
   });
   const landsAt = stampPress.delay + stampPress.duration;
@@ -44,24 +43,30 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
     return () => clearTimeout(timer);
   }, [playing, landsAt]);
 
+  // Boş yer, damganın çizimi açılana kadar durur: damganın yeri bir an bile boş kalmaz. Baştan basılı duran damga boş yer göstermez.
+  const art = `${city}|${size === 'xl'}`;
+  const [waited, setWaited] = useState(false);
+  const [opened, setOpened] = useState<string | null>(null);
+  if ((!stamped || playing) && !waited) setWaited(true);
+  if (!stamped && opened !== null) setOpened(null);
+
   const side = token.size[size];
-  // Dar kapta damga boyundan küçük durur; içindeki amblem ve çizgi görünen boya göre çizilir.
-  const [seen, setSeen] = useState(side);
-  const drawn = Math.min(seen, side);
+  // Kap damgayı küçültür, harita büyütür. İçindeki amblem ve çizgi görünen boya göre çizilir.
+  const [drawn, setDrawn] = useState(side);
   // Çizgi ve kesik çizimin biriminde yazılır: ekranda her boyda aynı kalınlıkta görünür.
   const unit = stampBox / drawn;
   return (
     <View
       ref={ref}
       testID={testID}
-      onLayout={stamped ? undefined : ({ nativeEvent: { layout } }) => setSeen(layout.width || side)}
+      onLayout={stamped ? undefined : ({ nativeEvent: { layout } }) => setDrawn(layout.width || side)}
       style={[{ width: side, maxWidth: '100%' }, style]}
     >
       <View
         style={[styles.square, { transform: [{ rotate: `${stampTurn(city, tilt) * t.tilt.stamp}deg` }] }]}
         {...(decorative ? { 'aria-hidden': true } : { role: 'img', accessible: true, 'aria-label': stamped ? messages.stamped(name) : messages.empty(name) })}
       >
-        {(!stamped || playing) && (
+        {(!stamped || playing || (waited && isDrawnCity(city) && opened !== art)) && (
           // Damga inerken boş yer altında silinir, kesik çizgi kenardan taşmaz.
           <Animated.View style={[StyleSheet.absoluteFill, styles.center, playing && animate([fadeOut, stampPress])]}>
             <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={viewBox}>
@@ -79,11 +84,34 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
         )}
         {stamped && (
           <Animated.View style={[StyleSheet.absoluteFill, playing && animate([press(t), stampPress], [fade, t.motion.fade])]}>
-            <Image source={(size === 'xl' ? printedStampSources : stampSources)[city] as never} style={styles.fill} resizeMode="contain" accessible={false} />
+            {isDrawnCity(city) ? (
+              <Image source={(size === 'xl' ? printedStampSources : stampSources)[city] as never} style={styles.fill} resizeMode="contain" accessible={false} onLoad={() => setOpened(art)} />
+            ) : (
+              <Plain name={name} />
+            )}
           </Animated.View>
         )}
       </View>
     </View>
+  );
+}
+
+/** Markanın çizmediği yer: damganın biçimi durur, içinde adı yazar. */
+function Plain({ name }: { name: string }) {
+  const t = useTokens();
+  const { plain, onPlain, frame } = t.stamp;
+  const { size, lines } = stampWords(name);
+  const { fontFamily } = t.type.title.narrow;
+  return (
+    <Svg width="100%" height="100%" viewBox={viewBox}>
+      <Path d={stampOutline} fill={plain} />
+      <Path d={stampOutline} fill="none" stroke={onPlain} strokeWidth={frame} transform={stampFrame} />
+      {lines.map(({ text, y }) => (
+        <SvgText key={y} x={stampBox / 2} y={y} fill={onPlain} fontFamily={fontFamily} fontSize={size} textAnchor="middle">
+          {text}
+        </SvgText>
+      ))}
+    </Svg>
   );
 }
 
