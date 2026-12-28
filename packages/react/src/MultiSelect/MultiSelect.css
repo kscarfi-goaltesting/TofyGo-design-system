@@ -1,0 +1,44 @@
+/*
+ * Salt okunurken liste açılmaz: seçimlerin hepsi alanda görünür, sığmayan alt satıra iner.
+ * Boyu yazının görünmeyen kopyası verir: ilk çizimde de doğrudur.
+ */
+.ds-multi-select__all {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-inline-size: 0;
+  --_space: var(--ds-option-list-value-padding-md);
+}
+
+.ds-field__box:where([data-size='xs']) .ds-multi-select__all {
+  --_space: var(--ds-option-list-value-padding-xs);
+}
+
+.ds-multi-select__all::after {
+  grid-area: 1 / 1;
+  padding-block: var(--_space);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  visibility: hidden;
+  content: attr(data-text);
+}
+
+.ds-multi-select__text {
+  display: block;
+  grid-area: 1 / 1;
+  padding-block: var(--_space);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  resize: none;
+}
+
+/* iPhone ve iPad çok satırlı girişin iki yanına kendiliğinden 3 px ekler. Geri alınmazsa son satır kopyanın altına taşar. */
+@supports (-webkit-touch-callout: none) {
+  .ds-multi-select__text {
+    /* token-dışı: tarayıcının eklediği boşluğun kendisi */
+    inline-size: calc(100% + 6px);
+    /* token-dışı: tarayıcının eklediği boşluğun kendisi */
+    margin-inline: -3px;
+  }
+}
