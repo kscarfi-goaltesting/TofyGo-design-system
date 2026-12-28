@@ -1,0 +1,84 @@
+/* Kart ve kareler her temada aynı renktedir: ters ya da soluk kodu telefon okumaz. Sistemin yüksek karşıtlığı da onları değiştirmez. */
+.ds-qrcode {
+  container: ds / inline-size;
+  flex: none;
+  inline-size: var(--_size);
+  max-inline-size: 100%;
+  margin: 0;
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-qrcode-fill);
+  color: var(--ds-qrcode-ink);
+  forced-color-adjust: none;
+  --_size: var(--ds-qrcode-size-md);
+  --_padding: var(--ds-qrcode-padding-md);
+  --_type: var(--ds-qrcode-type-md);
+}
+
+.ds-qrcode:where([data-size='sm']) {
+  --_size: var(--ds-qrcode-size-sm);
+  --_padding: var(--ds-qrcode-padding-sm);
+  --_type: var(--ds-qrcode-type-sm);
+}
+
+.ds-qrcode:where([data-size='lg']) {
+  --_size: var(--ds-qrcode-size-lg);
+  --_padding: var(--ds-qrcode-padding-lg);
+  --_type: var(--ds-qrcode-type-lg);
+}
+
+.ds-qrcode:where([data-empty]) {
+  background-color: var(--ds-qrcode-place-fill);
+  color: var(--ds-qrcode-place-text);
+  forced-color-adjust: auto;
+}
+
+.ds-qrcode__code {
+  display: block;
+  inline-size: 100%;
+  fill: currentcolor;
+}
+
+/* Karelerin kenarı piksele oturur, bulanıklaşmaz. Köşelerin yuvarlağı pürüzsüz kalsın diye onlar ayrı çizilir. */
+.ds-qrcode__squares {
+  shape-rendering: crispedges;
+}
+
+/* Kod gelince hiçbir şey kaymaz: yeri aynı karedir. Cümle büyük yazıda sığmazsa kare uzar, yazı kesilmez. */
+.ds-qrcode__place {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: var(--_padding);
+  --ds-inset: calc(2 * var(--_padding));
+}
+
+.ds-qrcode__place > *,
+.ds-qrcode__place::after {
+  grid-area: 1 / 1;
+}
+
+.ds-qrcode__place::after {
+  aspect-ratio: 1;
+  inline-size: 100%;
+  content: '';
+}
+
+/* Son harfin arkasındaki aralık başa da konur: yazı kodun tam ortasında durur. */
+.ds-qrcode__caption {
+  padding-block-end: var(--_padding);
+  padding-inline: calc(var(--_padding) + var(--ds-qrcode-tracking)) var(--_padding);
+  overflow-wrap: break-word;
+  user-select: all;
+  text-align: center;
+  text-wrap: balance;
+  font: var(--_type);
+  letter-spacing: var(--ds-qrcode-tracking);
+  --ds-inset: calc(2 * var(--_padding) + var(--ds-qrcode-tracking));
+}
+
+@media (forced-colors: active) {
+  .ds-qrcode:where([data-empty]) {
+    outline: var(--ds-line-width-control) solid GrayText;
+    outline-offset: calc(-1 * var(--ds-line-width-control));
+  }
+}
