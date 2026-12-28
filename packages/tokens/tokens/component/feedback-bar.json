@@ -26,34 +26,17 @@
       },
       "rise": {
         "$type": "dimension",
-        "$value": {
-          "value": 56,
-          "unit": "px"
-        },
+        "$value": "{ref.size.56}",
         "$description": "Çubuğun üstünde karaktere ayrılan yer"
-      },
-      "trim": {
-        "$type": "number",
-        "$description": "karakter karesinin saydam payı, karenin oranı olarak. Kırpılınca ayakları satıra basar, gövdesi butonla aynı sol hizada başlar",
-        "start": {
-          "$value": 0.28
-        },
-        "end": {
-          "$value": 0.25,
-          "$description": "Uzattığı ambleme yer kalır"
-        },
-        "bottom": {
-          "$value": 0.1
-        }
       }
     },
     "text-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 120,
-        "unit": "px"
-      },
-      "$description": "Cümle bundan dar kalacaksa karakterin altına iner"
+      "$value": "{ref.size.160}",
+      "$description": "İkonun ve cümlenin en dar yeri. Kalan yer bundan azsa karakterin altına iner",
+      "$extensions": {
+        "ds.with-text": true
+      }
     },
     "$type": "color",
     "fill": {

@@ -36,7 +36,7 @@ function Question() {
   const [checked, setChecked] = useState(false);
   return (
     <Stack gap="md" align="stretch">
-      <QuestionHeader position="Question 4 of 10">Put the pictures in order.</QuestionHeader>
+      <QuestionHeader position={{ value: 4, total: 10 }}>Put the pictures in order.</QuestionHeader>
       <ProcessFrames label="How Lake Van was made" frames={mixed} answer={answer} checked={checked} onOrder={() => setChecked(false)} />
       <Button onPress={() => setChecked(true)}>Check</Button>
     </Stack>

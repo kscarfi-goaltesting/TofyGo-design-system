@@ -29,7 +29,7 @@ export default {
     { topic: 'Pati izleri', text: 'On soruya kadar her biten soru bir iz bırakır. Daha uzun görevde izler sıkışır; o zaman çubuk çentiklere bölünür.' },
     { topic: 'Yeni ders', text: '`lessonId` değişince çubuk baştan başlar.' },
     { topic: 'Kenar hizası', text: 'Çarpı, altındaki içeriğin sol kenarıyla aynı dikey çizgidedir. Basılı tonu kenara taşar.' },
-    { topic: 'Dar kap', text: 'Çubuk kısalır, sayı tam görünür. İki basamaklı sayı gelince çubuk zıplamaz.' },
+    { topic: 'Dar kap', text: 'Çubuk kısalır, izleri onunla küçülür, sayı bütün kalır. Satırda kalan yeri alır ve 48 pikselin altına inmez. İki basamaklı sayı gelince çubuk zıplamaz.' },
     { topic: 'Uzun metin', text: 'Yoktur: yalnızca sayı yazar. `label` görünmez, ekran okuyucu söyler.' },
     { topic: 'Boş hâl', text: 'Derse başlarken çubuk boştur ve “0 / 10” yazar.' },
     { topic: 'Hata hâli', text: 'Yoktur: yanlış cevap çubuğu geri götürmez, rengini değiştirmez.' },

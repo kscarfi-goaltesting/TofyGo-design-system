@@ -11,7 +11,7 @@ export default {
   anatomy: {
     parts: [
       { name: 'Dinle butonu', selector: '.ds-audio-button', text: 'Cümleyi okur. Çalarken çevresinde izi açılır. Ses verilmezse çizilmez.' },
-      { name: 'Soru', selector: '.ds-question-header__text', text: 'Ekranın başlığıdır. 20 px, kalın ve Atkinson.' },
+      { name: 'Soru', selector: '.ds-question-header__text', text: 'Ekranın başlığıdır, kalın ve Atkinson. Telefonda 20 px, 600 px ve daha geniş kapta 28 px.' },
     ],
   },
   rules: [
@@ -27,11 +27,17 @@ export default {
     { topic: 'Uzun soru', text: 'Cümle alt satıra iner, buton ortada kalır. Satırlar dengeli bölünür.' },
     { topic: 'Sorunun sırası', text: '`position` ekranda görünmez, okuyucu sorudan önce söyler. Görünen sıra LessonProgress içindedir.' },
     { topic: 'Yeniden dinleme', text: 'Çalarken basınca cümle baştan başlar. Sınırı ve sayacı yoktur.' },
-    { topic: 'Dar kap', text: 'Buton solda kalır, cümle yanındaki yere sarılır.' },
+    { topic: 'Dar kap', text: 'Buton solda kalır, cümle yanındaki yere sarılır. Büyük yazıda o yer yetmezse cümle butonun altına iner.' },
     { topic: 'Boş hâl', text: 'Ses verilmezse buton çizilmez ve cümle başa gelir. Soru cümlesi her zaman vardır.' },
     { topic: 'Hata hâli', text: 'Ses gelmezse buton bunu söyler ve dokununca yeniden dener. Soru yazıyla okunur kalır.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'NextQuestion',
+    moments: [
+      { when: 'Yeni soru gelince', what: 'Cümle alttan yükselir ve belirir. Dinle butonu yerinde kalır.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Ekranla birlikte gelince', what: 'Ayrıca oynamaz; girişi ScreenTransition yapar.', tokens: [] },
+    ],
+  },
   writing: {
     rules: ['En fazla sekiz kelime ve tek cümle.', 'Soru doğrudan sorulur: "Look and choose" gibi yönergeyle başlamaz.'],
     examples: [

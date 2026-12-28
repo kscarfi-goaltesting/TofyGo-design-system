@@ -93,7 +93,7 @@ describe('HintButton', () => {
     await userEvent.click(getByRole('button', { name: 'Show a hint' }));
     const words = getByText(hint, { exact: true });
     await expect.element(words).toBeVisible();
-    await expect.element(getByText(said)).toBeInTheDocument();
+    await expect.element(getByRole('status').filter({ hasText: said })).toBeInTheDocument();
     const bottom = () => getByTestId('screen').element().getBoundingClientRect().bottom - words.element().getBoundingClientRect().bottom;
     await expect.poll(bottom).toBeGreaterThanOrEqual(0);
   });

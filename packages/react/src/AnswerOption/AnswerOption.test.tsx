@@ -9,10 +9,10 @@ import { AnswerOption } from './AnswerOption.tsx';
 describe('AnswerOption', () => {
   it('dokunuş cevaptır: kendi değerini haber verir', async () => {
     const onChoose = vi.fn();
-    const { getByRole, onSound } = await render(<AnswerOption value="apple" label="an apple" onChoose={onChoose} />);
+    const { getByRole, play } = await render(<AnswerOption value="apple" label="an apple" onChoose={onChoose} />);
     await getByRole('radio', { name: 'an apple' }).click();
     expect(onChoose.mock.calls).toEqual([['apple']]);
-    expect(onSound).toHaveBeenCalledExactlyOnceWith('select');
+    expect(play).toHaveBeenCalledExactlyOnceWith('select');
   });
 
   it('klavyeyle de cevap verilir', async () => {
@@ -31,6 +31,18 @@ describe('AnswerOption', () => {
     const ink = Object.fromEntries([...container.querySelectorAll('.ds-answer-option')].map((option) => [option.querySelector('.ds-answer-option__label')!.textContent, getComputedStyle(option.querySelector('.ds-answer-option__label')!).color]));
     for (const status of ['correct', 'not-yet', 'revealed']) expect(ink[status]).toBe(rgbOf(getTokens({ theme: 'light' }).text.default));
     for (const status of ['idle', 'selected']) expect(ink[status]).toBe(rgbOf(getTokens({ theme: 'dark' }).text.default));
+  });
+
+  it('denenmiş şık iki temada da öbürlerinden ayrılır', async () => {
+    for (const theme of ['light', 'dark'] as const) {
+      const { container, unmount } = await render(
+        (['idle', 'disabled'] as const).map((status) => <AnswerOption key={status} value={status} label={status} status={status} />),
+        { theme },
+      );
+      const [idle, tried] = [...container.querySelectorAll('.ds-answer-option')].map((option) => getComputedStyle(option).backgroundColor);
+      expect(tried).not.toBe(idle);
+      await unmount();
+    }
   });
 
   it('sonucu yalnızca renkle değil, kelimeyle de söyler', async () => {

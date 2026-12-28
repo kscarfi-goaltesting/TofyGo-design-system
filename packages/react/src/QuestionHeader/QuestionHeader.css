@@ -1,5 +1,6 @@
 .ds-question-header {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--ds-question-header-gap);
   align-items: center;
   min-inline-size: 0;
@@ -10,14 +11,29 @@
   order: -1;
 }
 
+/* Kalan yer sınırdan ya da sorunun en uzun kelimesinden darsa soru dinle butonunun altına iner. */
 .ds-question-header__text {
   position: relative;
-  flex: 1 1 0;
-  min-inline-size: 0;
-  max-inline-size: var(--ds-size-content-narrow);
+  flex: 1 1 var(--ds-question-header-text-width);
+  max-inline-size: min(100%, var(--ds-size-content-narrow));
   margin: 0;
   color: var(--ds-text-default);
-  font: var(--ds-question-header-type);
+  font: var(--ds-question-header-type-narrow);
   text-wrap: balance;
   overflow-wrap: break-word;
+}
+
+/* Başlık yerindeyken gelen yeni soru: cümle alttan gelir. Ekranla birlikte gelen soru ayrıca oynamaz. */
+.ds-question-header__sentence:where([data-fresh]) {
+  display: block;
+  animation:
+    ds-rise var(--ds-motion-open),
+    ds-fade var(--ds-motion-fade);
+}
+
+/* Uzaktan bakılan geniş ekranda soru da büyür. */
+@container ds (min-width: token(breakpoint.md)) {
+  .ds-question-header__text {
+    font: var(--ds-question-header-type-wide);
+  }
 }

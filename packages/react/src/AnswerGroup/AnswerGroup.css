@@ -4,12 +4,22 @@
   display: grid;
   gap: var(--ds-space-sm);
   min-inline-size: 0;
-  animation: ds-fade var(--ds-motion-fade) backwards;
+}
+
+.ds-answer-group:where(:not([data-fresh])),
+.ds-answer-group:where([data-fresh]) > .ds-answer-option {
+  animation: ds-fade var(--ds-motion-fade);
 }
 
 .ds-answer-group:where([data-layout='grid']) {
   /* Sütun yazıyla birlikte genişler; büyük yazıda kelime bölünmez, kartlar tek sütuna iner */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ds-answer-option-tile-min)), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(var(--_tile), 1fr));
+  --_tile: min(100%, var(--ds-answer-option-tile-min));
+}
+
+/* Dört kart ya ikişer durur ya tek sıra: üç kartın altında tek başına bir kart kalmaz. */
+.ds-answer-group:where([data-layout='grid'][data-count='4']) {
+  --_tile: max(min(100%, var(--ds-answer-option-tile-min)), min((100% - var(--ds-space-sm)) / 2, (var(--ds-answer-option-row) - 100%) * 999));
 }
 
 /* Dokunuş hareketi yarıda keser: her şey son hâline geçer. */

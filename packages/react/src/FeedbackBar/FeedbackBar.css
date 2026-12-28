@@ -8,6 +8,20 @@
   min-inline-size: 0;
 }
 
+/* Kapalıyken de yerini tutar. Boş duran yer altındaki içeriğe dokunmayı engellemez. */
+.ds-feedback-bar:where([data-space]) {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-block-size: calc(var(--ds-feedback-bar-padding) + var(--ds-feedback-bar-character-room) + max(var(--ds-feedback-bar-padding), env(safe-area-inset-bottom)) + var(--ds-space-md) + var(--ds-line-width-divider));
+  pointer-events: none;
+}
+
+/* Duyurunun gizli kutusu çubuğun başında durur. Sonunda dursa sayfayı 1 px uzatır, sığan ekranda kaydırma çubuğu çıkardı. */
+.ds-feedback-bar > .ds-hidden {
+  inset-block-start: 0;
+}
+
 /* Büyük yazıda ekranın yarısını geçen çubuk yapışmaz, sayfanın sonunda durur. */
 .ds-feedback-bar:where([data-loose]) {
   position: static;
@@ -28,7 +42,7 @@
 /* Renk geldikten 100 ms sonra başlar. */
 .ds-feedback-bar__panel {
   padding-block: var(--_padding) max(var(--_padding), env(safe-area-inset-bottom));
-  padding-inline: max(var(--ds-feedback-bar-padding), env(safe-area-inset-left)) max(var(--ds-feedback-bar-padding), env(safe-area-inset-right));
+  padding-inline: max(var(--_edge), env(safe-area-inset-left)) max(var(--_edge), env(safe-area-inset-right));
   border-block-start: var(--ds-line-width-divider) solid var(--ds-feedback-bar-border);
   border-start-start-radius: var(--ds-feedback-bar-radius);
   border-start-end-radius: var(--ds-feedback-bar-radius);
@@ -39,6 +53,7 @@
     ds-fade var(--ds-motion-fade) var(--ds-delay-answer) both;
   pointer-events: auto;
   --_padding: var(--ds-feedback-bar-padding);
+  --_edge: var(--ds-bar-side, var(--ds-feedback-bar-padding));
 }
 
 .ds-feedback-bar__panel:where([data-settled]) {
@@ -56,7 +71,7 @@
   flex-wrap: wrap;
   gap: var(--ds-feedback-bar-gap);
   align-items: center;
-  max-inline-size: var(--ds-size-content-default);
+  max-inline-size: var(--ds-bar-width, var(--ds-size-content-default));
   margin-inline: auto;
 }
 
@@ -64,16 +79,16 @@
 .ds-feedback-bar__character {
   flex: none;
   align-self: flex-end;
-  margin-block: calc(var(--ds-feedback-bar-character-room) - var(--_side) * (1 - var(--ds-feedback-bar-character-trim-bottom))) calc(var(--_side) * var(--ds-feedback-bar-character-trim-bottom) * -1);
-  margin-inline: calc(var(--_side) * var(--ds-feedback-bar-character-trim-start) * -1) calc(var(--_side) * var(--ds-feedback-bar-character-trim-end) * -1);
+  margin-block: calc(var(--ds-feedback-bar-character-room) - var(--_side) * (1 - var(--_bottom))) calc(var(--_side) * var(--_bottom) * -1);
+  margin-inline: calc(var(--_side) * var(--_start) * -1) calc(var(--_side) * var(--_end) * -1);
   pointer-events: none;
   --_side: var(--ds-character-stage-size-md);
 }
 
+/* Sınır yazıyla birlikte büyür: büyük yazıda cümle kelime kelime inmez, karakterin altına geçer. */
 .ds-feedback-bar__text {
   flex: 1 1 0%;
-  /* token-dışı: sınır yazıyla birlikte büyür, büyük yazıda cümle harf harf inmez, karakterin altına geçer */
-  min-inline-size: min(100%, max(var(--ds-feedback-bar-text-width), 7em));
+  min-inline-size: min(100%, var(--ds-feedback-bar-text-width));
 }
 
 .ds-feedback-bar__title {
@@ -84,10 +99,19 @@
   text-wrap: balance;
 }
 
-/* İkon yazının ilk satırıyla ortalanır. */
+/* İkon yazının ilk satırıyla ortalanır: kısa olan aşağı iner. */
+.ds-feedback-bar__title > .ds-icon {
+  margin-block-start: max(0px, (1lh - var(--ds-size-icon-md)) / 2);
+}
+
 .ds-feedback-bar__words {
   min-inline-size: 0;
   margin-block-start: max(0px, (var(--ds-size-icon-md) - 1lh) / 2);
+}
+
+/* Satır cümlenin sonunda bölünür: "Not yet." üstte, "Listen once more." altta kalır. */
+.ds-feedback-bar__sentence {
+  display: inline-block;
 }
 
 .ds-feedback-bar__message {

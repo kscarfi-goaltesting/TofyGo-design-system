@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { hasCharacter } from '@ds/brand';
-import { HintButtonTexts, SpeechBubbleTexts, timing, useDisclosure, useMessages, usePresence, type HintButtonProps as CoreHintButtonProps } from '@ds/core';
+import { HintButtonTexts, PlayerContext, SpeechBubbleTexts, timing, useDisclosure, useMessages, usePresence, type HintButtonProps as CoreHintButtonProps } from '@ds/core';
 import { LightbulbIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { SpeechBubble } from '../SpeechBubble/SpeechBubble.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { Announce } from '../internal/announce.tsx';
+import { trimOf } from '../internal/character-trim.ts';
 import { cx } from '../internal/cx.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import type { WebProps } from '../internal/web-props.ts';
@@ -27,14 +28,17 @@ export function HintButton({ hint, open, defaultOpen, onOpenChange, size = 'md',
   }, [isOpen, quiet, reduced]);
   return (
     <div className={cx('ds-hint-button', className)} data-size={size}>
-      <Button ref={ref} id={id} testID={testID} variant="secondary" size={size} icon={LightbulbIcon} onPress={toggle} disabled={disabled}>
+      <Button ref={ref} id={id} testID={testID} variant="secondary" size={size} icon={LightbulbIcon} moment={isOpen ? 'tap' : 'hint'} onPress={toggle} disabled={disabled}>
         {isOpen ? messages.hide : messages.show}
       </Button>
       {isMounted && (
         <div ref={bubble} className="ds-hint-button__hint" data-phase={phase} inert={phase === 'closing'}>
           {hasCharacter && (
-            <div className="ds-hint-button__character">
-              <CharacterStage motion="think" alt="" />
+            <div className="ds-hint-button__character" style={trimOf('think')}>
+              {/* İpucunun sesi çalar, karakter susar. */}
+              <PlayerContext value={null}>
+                <CharacterStage motion="think" alt="" />
+              </PlayerContext>
             </div>
           )}
           <div className="ds-hint-button__bubble">

@@ -34,11 +34,18 @@
     },
     "picture-size": {
       "$type": "dimension",
-      "$value": {
-        "value": 96,
-        "unit": "px"
-      },
-      "$description": "Yan yana duran şıkta yazının üstündeki çizim"
+      "$value": "{ref.size.96}",
+      "$description": "Yan yana duran şıkta yazının üstündeki çizimin en küçük hâli"
+    },
+    "picture-wide": {
+      "$type": "dimension",
+      "$value": "{ref.size.160}",
+      "$description": "O çizimin geniş karttaki en büyük hâli"
+    },
+    "picture-share": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "İki sınırın arasında çizim kartın iç eninin bu kadarıdır"
     },
     "picture-padding": {
       "$type": "dimension",
@@ -67,7 +74,8 @@
         "$value": "{fill.not-yet.subtle}"
       },
       "disabled": {
-        "$value": "{fill.disabled}"
+        "$value": "{surface.sunken}",
+        "$description": "Denenmiş şık iki temada da öbür şıklardan çukurda durur"
       }
     },
     "border": {
@@ -93,14 +101,16 @@
     },
     "tile-min": {
       "$type": "dimension",
-      "$value": {
-        "value": 128,
-        "unit": "px"
-      },
+      "$value": "{ref.size.128}",
       "$description": "Yan yana duran şıkkın en dar hâli. Kap daralınca alt satıra iner",
       "$extensions": {
         "ds.with-text": true
       }
+    },
+    "row": {
+      "$type": "dimension",
+      "$value": "{breakpoint.lg}",
+      "$description": "Dört kart bu genişlikte tek sıraya dizilir, daha darında ikişer durur"
     }
   }
 }

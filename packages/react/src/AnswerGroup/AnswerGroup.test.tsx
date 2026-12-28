@@ -67,11 +67,11 @@ describe('AnswerGroup', () => {
 
   it('doğru cevapta odak "Next" butonuna geçer, sonuç bir kez duyurulur', async () => {
     const onResult = vi.fn();
-    const { getByRole, onSound } = await render(<Question onResult={onResult} />);
+    const { getByRole, play } = await render(<Question onResult={onResult} />);
     await getByRole('radio', { name: 'a cat' }).click();
     await expect.element(getByRole('button', { name: 'Next' })).toHaveFocus();
     await expect.element(getByRole('status').first()).toHaveTextContent('Yes! That’s the one.');
-    expect(onSound.mock.calls.map(([name]) => name)).toEqual(['select', 'correct']);
+    expect(play.mock.calls.map(([name]) => name)).toEqual(['select', 'correct']);
     await expect.poll(() => onResult.mock.calls.length).toBe(1);
   });
 
@@ -90,6 +90,42 @@ describe('AnswerGroup', () => {
     await userEvent.tab();
     await userEvent.keyboard('{ArrowDown}');
     await expect.element(getByRole('radio', { name: 'bus' })).toHaveFocus();
+  });
+
+  it('dört kart ikişer durur, geniş kapta tek sıra olur; çizim kartla birlikte büyür', async () => {
+    const four = ['apple', 'ball', 'bus', 'hat'].map((word) => ({ value: word, label: word, word: word as 'apple' }));
+    const seen: [number, number][] = [];
+    for (const [width, options] of [[342, four], [680, four], [680, four.slice(0, 3)], [1232, four]] as const) {
+      const { container, getByRole, unmount } = await render(
+        <div style={{ width }}>
+          <AnswerGroup label="Which one can you eat?" options={options} answer="apple" layout="grid" />
+        </div>,
+      );
+      const art = container.querySelector('.ds-answer-option__art')!.getBoundingClientRect();
+      seen.push([getComputedStyle(getByRole('radiogroup').element()).gridTemplateColumns.split(' ').filter((track) => track !== '0px').length, Math.round(art.height)]);
+      await unmount();
+    }
+    expect(seen).toEqual([
+      [2, 96],
+      [2, 160],
+      [3, 110],
+      [4, 158],
+    ]);
+  });
+
+  it('yazısı alt satıra inen kartın yanında çizimler hizalı kalır', async () => {
+    const pictures = [
+      { value: 'hat', label: 'a hat', word: 'hat' },
+      { value: 'umbrella', label: 'a big yellow umbrella', word: 'umbrella' },
+    ] as const;
+    const { container } = await render(
+      <div style={{ width: 342 }}>
+        <AnswerGroup label="Which one keeps you dry?" options={pictures} answer="umbrella" layout="grid" />
+      </div>,
+    );
+    const [labels, arts] = ['label', 'art'].map((part) => [...container.querySelectorAll(`.ds-answer-option__${part}`)].map((element) => element.getBoundingClientRect()));
+    expect(labels![1]!.height).toBeGreaterThan(labels![0]!.height * 1.5);
+    expect(arts![0]!.top).toBe(arts![1]!.top);
   });
 
   it('erişilebilirlik sorunu yok', async () => {

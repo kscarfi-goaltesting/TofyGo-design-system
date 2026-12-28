@@ -46,7 +46,8 @@ describe('HintButton', () => {
       </RevealContext>,
     );
     expect(say).toHaveBeenCalledWith(label, { queue: true });
-    await fireEvent(getByLabelText(label).parent!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 120 } } });
+    // Balonun kutusu ve onu karakterle yan yana tutan satır.
+    await fireEvent(getByLabelText(label).parent!.parent!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 120 } } });
     expect(reveal).toHaveBeenCalledTimes(1);
     say.mockRestore();
   });

@@ -20,7 +20,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
   const { tag } = useLocale();
   const grid = layout === 'grid';
   const open = status === 'idle' && onChoose !== undefined;
-  const { props } = usePress({ onPress: () => onChoose?.(value), inactive: !open, sound: 'select', ref, id });
+  const { props } = usePress({ onPress: () => onChoose?.(value), inactive: !open, moment: 'select', ref, id });
   const found = status === 'correct' || status === 'revealed';
   const missed = status === 'not-yet';
   return (
@@ -28,7 +28,7 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       {...props}
       type="button"
       role="radio"
-      className={cx('ds-answer-option', 'ds-press', className)}
+      className={cx('ds-answer-option', 'ds-wide', 'ds-press', className)}
       data-size={size}
       data-layout={layout}
       data-status={status}
@@ -66,8 +66,8 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
             </span>
           )}
           <span className="ds-answer-option__marks">
-            <Mark icon={CheckIcon} visible={found} tone="correct" />
-            <Mark icon={NotYetIcon} visible={missed} tone="not-yet" turn />
+            <Mark icon={CheckIcon} visible={found} tone="correct" enter />
+            <Mark icon={NotYetIcon} visible={missed} tone="not-yet" turn enter />
           </span>
         </span>
       )}

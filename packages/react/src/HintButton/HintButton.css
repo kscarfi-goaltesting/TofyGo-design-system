@@ -23,8 +23,10 @@
 
 .ds-hint-button__character {
   flex: none;
-  margin-block: calc(var(--ds-hint-button-trim-block) * -1);
-  margin-inline: calc(var(--ds-hint-button-trim-inline) * -1);
+  /* Karenin saydam payı kırpılır: gövde butonla aynı hizada başlar, ayaklar balonun altıyla biter. */
+  margin-block: calc(var(--_side) * var(--_top) * -1) calc(var(--_side) * var(--_bottom) * -1);
+  margin-inline: calc(var(--_side) * var(--_start) * -1) calc(var(--ds-hint-button-beside) - var(--_side) * var(--_end));
+  --_side: var(--ds-character-stage-size-md);
 }
 
 .ds-hint-button__hint:where([data-phase='closing']) {

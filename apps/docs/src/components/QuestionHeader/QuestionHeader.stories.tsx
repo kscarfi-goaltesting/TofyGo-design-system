@@ -1,4 +1,5 @@
-import { AnswerGroup, Card, LearningImage, QuestionHeader, Stack, AppProvider } from '@ds/ui';
+import { useState } from 'react';
+import { AnswerGroup, Button, Card, LearningImage, QuestionHeader, Stack, AppProvider } from '@ds/ui';
 import { silentAudio } from '../../media/demo-sound.ts';
 import { pictures } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -9,7 +10,7 @@ const meta = {
   id: 'question-header',
   title: 'Bileşenler/Soru/QuestionHeader',
   component: QuestionHeader,
-  args: { children: 'What is the talk about?', audio: 'talk.mp3', position: 'Question 6 of 10' },
+  args: { children: 'What is the talk about?', audio: 'talk.mp3', position: { value: 6, total: 10 } },
   decorators: [
     (Story) => (
       <AppProvider createAudio={sentence}>
@@ -38,7 +39,7 @@ const options = [
 function Question() {
   return (
     <Stack gap="md" align="stretch">
-      <QuestionHeader audio="where.mp3" position="Question 3 of 10">
+      <QuestionHeader audio="where.mp3" position={{ value: 3, total: 10 }}>
         Where is the family?
       </QuestionHeader>
       <LearningImage source={pictures.museum} alt="Three people look at a big stone statue" />
@@ -46,6 +47,22 @@ function Question() {
     </Stack>
   );
 }
+
+const questions = ['Where is the family?', 'What do they look at?', 'Who has a red hat?'];
+/** Yeni soru alttan gelir, dinle butonu yerinde kalır. */
+export const NextQuestion: Story = {
+  render: function Render(args) {
+    const [turn, setTurn] = useState(0);
+    return (
+      <Stack>
+        <QuestionHeader {...args} position={{ value: turn + 1, total: 3 }}>
+          {questions[turn]!}
+        </QuestionHeader>
+        <Button onPress={() => setTurn((turn + 1) % questions.length)}>Next question</Button>
+      </Stack>
+    );
+  },
+};
 
 /** Sorunun yeri: başlık, görsel, şıklar. */
 export const Overview: Story = {

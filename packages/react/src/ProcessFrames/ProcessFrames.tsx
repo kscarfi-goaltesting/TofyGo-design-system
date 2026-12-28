@@ -1,8 +1,7 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as PressEvent, type ReactNode } from 'react';
-import { ProcessFramesTexts, useFrameOrder, useMessages, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps } from '@ds/core';
+import { ProcessFramesTexts, useFrameOrder, useMessages, useMoment, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps } from '@ds/core';
 import { ArrowDownIcon, ArrowUpIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { useEffects } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import { Picture } from '../internal/picture.tsx';
 import { withWord } from '../internal/spoken.tsx';
@@ -72,7 +71,7 @@ interface Held {
 /** Sıralama sorusu: butonla ya da görselden sürükleyerek. */
 function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) {
   const messages = useMessages(ProcessFramesTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const game = useFrameOrder({ ids: frames.map((frame) => frame.id), answer, checked, onOrder });
   const { order, free } = game;
   const [note, setNote] = useState<ReactNode>(null);
@@ -135,7 +134,7 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
     if (to === order.indexOf(now.id)) return;
     remember();
     game.place(now.id, to);
-    effects.haptic('tap');
+    moment('step');
   });
   const release = useEffectEvent((kept: boolean) => {
     const now = drag.current;
@@ -145,7 +144,7 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
     setHeld(null);
     if (!kept) return game.apply(now.from);
     if (now.from.every((id, index) => id === order[index])) return;
-    effects.sound('select');
+    moment('select');
     game.commit(order);
     setNote(withWord((name) => messages.moved(name, order.indexOf(now.id) + 1, order.length), nameOf(byId(now.id))));
   });

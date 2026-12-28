@@ -13,7 +13,7 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, on
   const { close } = useMessages(commonTexts);
   const { value, total, ratio } = useLessonProgress({ value: asked, total: count, lessonId });
   return (
-    <div ref={ref} id={id} className={cx('ds-lesson-progress', className)} data-testid={testID}>
+    <div ref={ref} id={id} className={cx('ds-lesson-progress', 'ds-wide', className)} data-testid={testID}>
       {onClose && (
         <span className="ds-lesson-progress__close">
           <IconButton icon={CloseIcon} label={close} size="md" onPress={onClose} />
@@ -27,7 +27,7 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, on
         aria-valuemax={total}
         aria-valuenow={value}
         aria-valuetext={messages.value(value, total)}
-        style={{ '--_ratio': ratio } as CSSProperties}
+        style={{ '--_ratio': ratio, '--_total': total } as CSSProperties}
       >
         <span className="ds-lesson-progress__fill" />
         {total <= mostPrints

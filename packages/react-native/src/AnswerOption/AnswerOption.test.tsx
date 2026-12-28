@@ -1,8 +1,10 @@
-import { userEvent } from '@testing-library/react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
+import { wordNames } from '@ds/art';
 import { answerOptionStatuses } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
+import { Grid } from '../Grid/Grid.tsx';
 import { AnswerOption } from './AnswerOption.tsx';
 
 const user = userEvent.setup();
@@ -10,10 +12,10 @@ const user = userEvent.setup();
 describe('AnswerOption', () => {
   it('dokunuş cevaptır: kendi değerini haber verir', async () => {
     const onChoose = jest.fn();
-    const { getByRole, onSound } = await render(<AnswerOption value="apple" label="an apple" onChoose={onChoose} />);
+    const { getByRole, play } = await render(<AnswerOption value="apple" label="an apple" onChoose={onChoose} />);
     await user.press(getByRole('radio', { name: 'an apple' }));
     expect(onChoose.mock.calls).toEqual([['apple']]);
-    expect(onSound).toHaveBeenCalledWith('select');
+    expect(play).toHaveBeenCalledWith('select');
   });
 
   it('koyu temada bekleyen şık koyudur, sonuçlanan şıkkın ışığı yanar', async () => {
@@ -72,6 +74,31 @@ describe('AnswerOption', () => {
     expect(short.flexShrink).toBe(0);
     expect(long.width).toBeGreaterThan(short.width * 1.5);
     expect((await least('a cat and a dog and a bird')).width).toBe(short.width);
+  });
+
+  (wordNames.length ? it : it.skip)('ızgaranın gözünü doldurur, çizimi kart genişledikçe büyür', async () => {
+    const screen = await render(
+      <Grid itemWidth="xs" maxColumns={2}>
+        <AnswerOption value="apple" label="an apple" word="apple" layout="grid" onChoose={() => {}} />
+      </Grid>,
+    );
+    expect(screen.getByRole('radio')).toHaveStyle({ flex: 1, minWidth: 0 });
+    const caption = screen.getByText('an apple').parent!;
+    const picture = () => (StyleSheet.flatten(screen.container.queryAll((node) => node.type === 'Image')[0]!.props.style) as { width: number }).width;
+    const seen: number[] = [];
+    for (const width of [127, 232, 400]) {
+      await fireEvent(caption, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 26 } } });
+      seen.push(picture());
+    }
+    expect(seen).toEqual([96, 139, 160]);
+  });
+
+  (wordNames.length ? it : it.skip)('aynı sıradaki çizimler hizalı dursun diye resimli kart üstten başlar, resimsiz kart ortalanır', async () => {
+    for (const [word, place] of [['apple', 'flex-start'], [undefined, 'center']] as const) {
+      const { getByRole, unmount } = await render(<AnswerOption value="apple" label="an apple" word={word} layout="grid" />);
+      expect(getByRole('radio')).toHaveStyle({ justifyContent: place });
+      await unmount();
+    }
   });
 
   it('uygulamanın açtığı cevap seçili sayılmaz, sözü iki dizilişte de okunur', async () => {

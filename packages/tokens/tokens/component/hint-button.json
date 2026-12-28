@@ -6,23 +6,10 @@
       "$value": "{space.sm}",
       "$description": "Buton ile ipucunun arası"
     },
-    "trim": {
-      "inline": {
-        "$type": "dimension",
-        "$value": {
-          "value": 24,
-          "unit": "px"
-        },
-        "$description": "karakter karesinin yandaki saydam payı. Balon karakterin 16 px yanında kalır"
-      },
-      "block": {
-        "$type": "dimension",
-        "$value": {
-          "value": 16,
-          "unit": "px"
-        },
-        "$description": "karakter karesinin üst ve alt saydam payı"
-      }
+    "beside": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Karakterin gövdesi ile balonun arası"
     }
   }
 }

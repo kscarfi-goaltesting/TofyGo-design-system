@@ -21,6 +21,9 @@
   --_fill: var(--ds-answer-option-fill-default);
   --_border: var(--ds-answer-option-border-default);
   --_pressed: var(--ds-answer-option-fill-pressed);
+}
+
+.ds-answer-option :where(.ds-mark, .ds-face-badge) {
   --_delay: var(--ds-delay-answer);
 }
 
@@ -90,7 +93,7 @@
 }
 
 .ds-answer-option__word {
-  animation: ds-fade var(--ds-motion-fade) var(--_delay) backwards;
+  animation: ds-fade var(--ds-motion-fade) var(--ds-delay-answer) backwards;
 }
 
 /* Cevap yokken sonucun yeri de yoktur: dar kapta boş bir satır açıp yazıyı yukarı itmez. */
@@ -115,13 +118,21 @@
 .ds-answer-option:where([data-layout='grid']) {
   flex-flow: column nowrap;
   justify-content: center;
+  container-type: inline-size;
   padding-block: calc(var(--ds-answer-option-picture-padding) - var(--_line));
   text-align: center;
 }
 
+/* Aynı sıradaki çizimler hizalı durur: yazısı kısa kartta boşluk altta kalır. */
+.ds-answer-option:where([data-layout='grid']:has(.ds-answer-option__art)) {
+  justify-content: start;
+}
+
 .ds-answer-option:where([data-layout='grid']) .ds-answer-option__art {
-  inline-size: min(100%, var(--ds-answer-option-picture-size));
-  block-size: var(--ds-answer-option-picture-size);
+  inline-size: min(100%, var(--_picture));
+  block-size: var(--_picture);
+  /* Kart genişledikçe çizim de büyür. */
+  --_picture: clamp(var(--ds-answer-option-picture-size), var(--ds-answer-option-picture-share) * 100cqi, var(--ds-answer-option-picture-wide));
 }
 
 .ds-answer-option:where([data-layout='grid']) .ds-answer-option__label {
