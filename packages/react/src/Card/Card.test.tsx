@@ -3,7 +3,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
+import { Grid } from '../Grid/Grid.tsx';
 import { Heading } from '../Heading/Heading.tsx';
+import { Stack } from '../Stack/Stack.tsx';
+import { Text } from '../Text/Text.tsx';
 import { Card } from './Card.tsx';
 
 describe('Card', () => {
@@ -69,5 +72,27 @@ describe('Card', () => {
     await getByRole('button', { name: 'Play' }).click();
     expect(onButton).toHaveBeenCalledOnce();
     expect(onCard).not.toHaveBeenCalled();
+  });
+
+  it('yan yana kartlar eşit boydadır; `Stack grow` kartı doldurur, butonlar aynı hizada durur', async () => {
+    const page = (title: string, more?: string) => (
+      <Card>
+        <Stack justify="between" grow>
+          <Stack>
+            <Heading level={3}>{title}</Heading>
+            {more && <Text>{more}</Text>}
+          </Stack>
+          <Button>{`Print ${title}`}</Button>
+        </Stack>
+      </Card>
+    );
+    const { getByRole } = await render(
+      <Grid itemWidth="sm" maxColumns={2}>
+        {page('letters')}
+        {page('cards', 'Cut them out, then find the picture for each word. '.repeat(4))}
+      </Grid>,
+    );
+    const bottom = (name: string) => getByRole('button', { name }).element().getBoundingClientRect().bottom;
+    expect(bottom('Print letters')).toBeCloseTo(bottom('Print cards'), 0);
   });
 });

@@ -81,6 +81,7 @@ export const ways: Readonly<Record<string, Way>> = {
   NumberPad: { screen: 'FamilyAccount', press: ['Start'], when: 'Ebeveyn kapısının içinde durur.' },
   OfflineState: { at: '.ds-empty-state', screen: 'Games', story: 'offline', when: 'Bağlantı yoksa oyunun yerinde durur.' },
   ParentGate: { screen: 'FamilyAccount', press: ['Start'], when: '“Start” butonuna basınca sorar.' },
+  PagePreview: { press: ['To print'], when: '“To print” sayfasında, basılacak kâğıtların ilk yüzüdür.' },
   PasswordField: { at: 'div:has(> .ds-password-field__rules)', screen: 'FamilyAccount', story: 'offline', when: 'Kurulumun ilk adımında durur.' },
   PinInput: { screen: 'FamilyAccount', story: 'offline', press: ['Send me a code', 'Send me a code'], when: 'Kod gönderilince gelir.' },
   Popover: { press: ['Tasks', 'Who finished'], wide: true, when: '“Who finished” butonuna basınca açılır.' },

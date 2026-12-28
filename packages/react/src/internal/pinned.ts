@@ -1,4 +1,5 @@
-import { useLayoutEffect, type RefObject } from 'react';
+import { useLayoutEffect, useState, type RefObject } from 'react';
+import { breakpoints } from '@ds/tokens';
 
 /** Bir kayan kutunun dibine yapışan çubuklar ve örttükleri boy. */
 interface Pinned {
@@ -71,6 +72,15 @@ export function showInMiddle(part: Element) {
   if (above < 0 || below > 0) moveBy(scroller, middle);
 }
 
+/** Üstünde bir bölüm kapanınca basılan parça parmağın altından kaymaz. Basınca çağrılır; dönen işlev yeni düzende aradaki fark kadar kaydırır. */
+export function holdPlace(part: Element): () => void {
+  const before = part.getBoundingClientRect().top;
+  return () => {
+    const by = part.getBoundingClientRect().top - before;
+    if (by !== 0) moveBy(scrollerOf(part), by);
+  };
+}
+
 /**
  * Parça görünüyor mu, değiştikçe söyler. Kayan kutunun yapışkan başlığa ve çubuğa ayırdığı payın (`scroll-padding`) altında kalan
  * parça görünmez sayılır. Kendisi yapışkan bir parçanın içindeyse o pay onu örtmez.
@@ -120,6 +130,14 @@ function report(scroller: HTMLElement, bar: HTMLElement, covered: number) {
   for (const own of known.bars.keys()) own.style.setProperty('--ds-pinned', `calc(-1 * ${room})`);
 }
 
+/** Firefox yarısı görünen öğeye odaklanınca kaydırmaz, öğe yapışan parçanın arkasında kalır. Öbürleri kendisi kaydırır: bir kare sonra bakılınca iş kalmamıştır. */
+function revealFocused(scroller: HTMLElement, pinnedPart: HTMLElement) {
+  requestAnimationFrame(() => {
+    const focused = document.activeElement;
+    if (focused?.matches(':focus-visible') && !pinnedPart.contains(focused) && scrollerOf(focused) === scroller) focused.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+}
+
 /**
  * Alta yapışan çubuk kendi boyunu ölçer ve kayan kutuya bildirir: Tab ile gelinen öğe çubuğun arkasında kalmaz (WCAG 2.4.11).
  * Ekranın yarısından yüksek çubuk (büyük yazı, küçük ekran) yapışmaz, `data-loose` alır ve sayfanın sonunda durur.
@@ -137,12 +155,7 @@ export function usePinned(ref: RefObject<HTMLElement | null>, enabled = true): v
       report(scroller, bar, loose || !height ? 0 : height - Math.min(0, bar.querySelector<HTMLElement>('[data-covers]')?.offsetTop ?? 0));
     };
     measure();
-    // Firefox yarısı görünen öğeye odaklanınca kaydırmaz, öğenin altı çubuğun arkasında kalır. Öbürleri kendisi kaydırır: bir kare sonra bakılınca iş kalmamıştır.
-    const reveal = () =>
-      requestAnimationFrame(() => {
-        const focused = document.activeElement;
-        if (focused?.matches(':focus-visible') && !bar.contains(focused) && scrollerOf(focused) === scroller) focused.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      });
+    const reveal = () => revealFocused(scroller, bar);
     scroller.addEventListener('focusin', reveal);
     const observer = new ResizeObserver(measure);
     observer.observe(bar);
@@ -155,4 +168,114 @@ export function usePinned(ref: RefObject<HTMLElement | null>, enabled = true): v
       report(scroller, bar, 0);
     };
   }, [ref, enabled]);
+}
+
+/** Kayan kutunun başına yapışanlar: sayfanın şeridi (`strip`) ve onun altına yapışan sütun adları (`head`). */
+type TopRole = 'strip' | 'head';
+interface PinnedTop {
+  parts: Map<HTMLElement, { role: TopRole; covers: number }>;
+  inline: string;
+  base: string;
+}
+const pinnedTop = new WeakMap<HTMLElement, PinnedTop>();
+
+/** Odak halkasının yapışan parçayla arasında kalan yer. */
+const RING = 'var(--ds-offset-focus) + var(--ds-line-width-focus)';
+
+/** Kaydırma kutusunda parçaya bırakılan pay. Yapışan bir şey yoksa kendi payı geçerlidir. */
+const leaveRoom = (part: HTMLElement | null, room: string | null) => (room === null ? part?.style.removeProperty('--ds-strip-room') : part?.style.setProperty('--ds-strip-room', room));
+
+function settleTop(scroller: HTMLElement, { parts, inline, base }: PinnedTop) {
+  const most = (role: TopRole) => Math.max(0, ...[...parts.values()].filter((part) => part.role === role).map((part) => part.covers));
+  const strip = most('strip');
+  // Kısa pencerede ve büyük yazıda yapışan parçalar okunacak yeri yer. O zaman hiçbiri yapışmaz.
+  const holds = scroller.clientHeight >= breakpoints.md && strip + most('head') <= scroller.clientHeight / 3;
+  const covered = holds ? strip : 0;
+  scroller.style.setProperty('--ds-strip', `${covered}px`);
+  scroller.style.scrollPaddingBlockStart = covered ? `calc(${base === 'auto' ? '0px' : base} + ${covered}px + ${RING})` : inline;
+  for (const [part, { role, covers }] of parts) {
+    const pins = holds && covers > 0;
+    part.toggleAttribute('data-pinned', pins);
+    // Yapışan parçanın kendi butonu o payın içindedir. Payı geri vermezse tarayıcı ona odaklanınca sayfayı boşuna kaydırır (`base.css`).
+    leaveRoom(part, pins ? `calc(-1 * (${covered}px + ${RING}))` : null);
+    // Sütun adlarının altından geçen satırlar bir de onların boyu kadar aşağıda durur.
+    if (role === 'head') leaveRoom(part.parentElement, pins ? `calc(${covers}px + ${RING})` : null);
+  }
+}
+
+/**
+ * Üste yapışan parça ne kadar yer örttüğünü bildirir: Tab ile gelinen satır onun arkasında kalmaz (WCAG 2.4.11).
+ * Yapışacağı zaman `data-pinned` alır; hiçbir yer örtmeyen parça yapışmaz. Şeridin örttüğü boy kayan kutuda `--ds-strip` olur, sütun adları onun altına yapışır.
+ */
+export function usePinnedTop(ref: RefObject<HTMLElement | null>, role: TopRole, enabled: boolean, coversOf: (part: HTMLElement) => number): void {
+  useLayoutEffect(() => {
+    const part = ref.current;
+    if (!part || !enabled) return;
+    const scroller = scrollerOf(part);
+    const known = pinnedTop.get(scroller) ?? { parts: new Map(), inline: scroller.style.scrollPaddingBlockStart, base: getComputedStyle(scroller).scrollPaddingBlockStart };
+    pinnedTop.set(scroller, known);
+    let room = 0;
+    const measure = () => {
+      const covers = coversOf(part);
+      if (known.parts.get(part)?.covers === covers && room === scroller.clientHeight) return;
+      room = scroller.clientHeight;
+      known.parts.set(part, { role, covers });
+      settleTop(scroller, known);
+    };
+    measure();
+    const reveal = () => revealFocused(scroller, part);
+    scroller.addEventListener('focusin', reveal);
+    const observer = new ResizeObserver(measure);
+    observer.observe(part);
+    if (scroller !== document.documentElement) observer.observe(scroller);
+    window.addEventListener('resize', measure);
+    return () => {
+      scroller.removeEventListener('focusin', reveal);
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+      known.parts.delete(part);
+      part.removeAttribute('data-pinned');
+      leaveRoom(part, null);
+      if (role === 'head') leaveRoom(part.parentElement, null);
+      settleTop(scroller, known);
+      if (known.parts.size > 0) return;
+      pinnedTop.delete(scroller);
+      scroller.style.removeProperty('--ds-strip');
+      scroller.style.scrollPaddingBlockStart = known.inline;
+    };
+    // Ölçü işlevi modülün başında durur, değişmez.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ref, role, enabled]);
+}
+
+/** Parça yapıştığı çizgide mi duruyor? Çizginin bir piksel altına bakılır: parçanın başı oradan yukarıdaysa yapışmıştır. */
+export function useStuck(ref: RefObject<HTMLElement | null>, enabled: boolean): boolean {
+  const [stuck, setStuck] = useState(false);
+  useLayoutEffect(() => {
+    const part = ref.current;
+    if (!part || !enabled) return;
+    const scroller = scrollerOf(part);
+    let watcher: IntersectionObserver | undefined;
+    const watch = () => {
+      watcher?.disconnect();
+      const line = Math.ceil(parseFloat(getComputedStyle(part).insetBlockStart) || 0) + 1;
+      watcher = new IntersectionObserver(
+        (entries) => {
+          const { boundingClientRect, rootBounds } = entries.at(-1)!;
+          setStuck(part.hasAttribute('data-pinned') && rootBounds !== null && boundingClientRect.top < rootBounds.top);
+        },
+        { root: scroller === document.documentElement ? document : scroller, rootMargin: `-${line}px 0px 0px`, threshold: 1 },
+      );
+      watcher.observe(part);
+    };
+    watch();
+    // Yapışma pencerenin boyuyla açılıp kapanır.
+    const pins = new MutationObserver(watch);
+    pins.observe(part, { attributeFilter: ['data-pinned'] });
+    return () => {
+      watcher?.disconnect();
+      pins.disconnect();
+    };
+  }, [ref, enabled]);
+  return enabled && stuck;
 }

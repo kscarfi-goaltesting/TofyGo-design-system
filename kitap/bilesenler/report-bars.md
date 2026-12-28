@@ -4,8 +4,8 @@ icon: chart-simple
 tone: notice
 keywords:
   - "ReportBars"
-  - "çubuk grafik karşılaştırma"
-  - "bar chart graph statistics compare"
+  - "çubuk grafik karşılaştırma basılan satır sayılan kareler"
+  - "bar chart graph statistics compare drill down"
   - "Rapor"
   - "Yetişkin"
 uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
@@ -15,7 +15,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Rapor](grup-rapor.md) | React ve React Native | Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/report-bars--belge) |
+| [Rapor](grup-rapor.md) | React ve React Native | Yetişkin | [Storybook'ta 10 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/report-bars--belge) |
 
 ## Ne zaman kullanılır
 
@@ -47,6 +47,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 - Çocuğun dört becerisi gösteriliyorsa: [SkillProgress](skill-progress.md)
 - Tek bir işin ne kadarı bittiği gösteriliyorsa: [ProgressBar](progress-bar.md)
 - Sekizden çok satır varsa: [Table](table.md)
+- Satırlar yalnızca bir listeyi açıyorsa, sayıları karşılaştırılmıyorsa: [Accordion](accordion.md)
 
 ## Doğru ve yanlış
 
@@ -136,7 +137,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 1. **Neyin sayısı.** Çubukların neyi saydığını söyler. Birim burada yazar.
 2. **Ad.** Dar kapta çubuğun üstünde, geniş kapta solundadır.
 3. **Çubuk.** En uzunu belirgin mor, kalanı daha sakin bir tondadır.
-4. **Sayı.** Çubuğun ya da son izin yanında yazar. Bu yüzden eksen ve ızgara gerekmez.
+4. **Sayı.** Çubuğun ya da son karenin yanında yazar. Bu yüzden eksen ve ızgara gerekmez.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -153,23 +154,28 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **Ölçek** | En büyük sayı bütün yeri kaplar. `max` verilirse çubuklar ona göre uzar. |
-| **Pati izi** | `marks="emblem"` her işi bir izle gösterir, sayı son izin hemen yanındadır. Ölçek ondan büyükse ya da sayı kesirliyse satır yine çubukla çizilir. |
+| **Sayılan kareler** | `marks="count"` her işi küçük bir kareyle gösterir. Boş kareler ölçeği söyler. Beşinciden sonra aralık açılır, göz beşerli sayar. |
+| **Ne zaman kare** | On ve altındaki tam sayılarda. Ölçek ondan büyükse ya da sayı kesirliyse satır yine çubukla çizilir. |
+| **Amblemli çizim** | `marks="emblem"` kare yerine markanın amblemini basar. Amblem imzadır, sayı birimi değildir. Yeni ekranda `count` seçilir. |
+| **Basılan satır** | `selected` verilince satırın tamamı bir butondur. Seçili satırın zemini ve kalın yazısı onu ayırır, koyu çubuk da ona geçer. |
+| **Ayrıntı** | Yandaki kartta duruyorsa biri hep seçilidir. Yanda yer yoksa `detail` ayrıntıyı satırın altında açar, yeniden basınca kapanır. |
 | **Eşitlik** | En büyük sayı iki satırda varsa ikisi de koyu olur. |
 | **Boş hâl** | Satır yoksa “The bars start after the first lesson.” yazar. Sıfır olan satırda çubuk çizilmez, yalnızca 0 yazar. |
 | **Küçük değer** | Sıfırdan büyük en küçük sayının çubuğu 8 px olur. Sıfırla karışmaz. |
 | **Sıra** | Satırlar verildiği sırada çizilir. Çoktan aza sıralamak uygulamanın işidir. |
 | **Uzun ad** | Alt satıra iner, kesilmez. Çubuklar yine aynı yerden başlar ve aynı ölçekte kalır. |
 | **Boylar** | `md` kartın içindir. `lg` çubukları ve aralarını büyütür, sayfanın ana raporunda kullanılır. |
-| **Dar kap** | Çubuklar kapla kısalır, oranları korunur. Pati izleri birlikte küçülür. Sayı bölünmez. |
+| **Dar kap** | Çubuklar kapla kısalır, oranları korunur. Kareler birlikte küçülür. Sayı bölünmez. |
 | **Geniş kap** | 480 px’ten sonra ad 200 px’lik sütunda, çubuk hemen yanında durur. Kap genişledikçe yalnızca çubuk uzar. |
-| **Hata hâli** | Yoktur: yalnızca okunur. Sayılar gelemezse çubukların yerine `Alert` konur. |
+| **Hata hâli** | Yoktur. Sayılar gelemezse çubukların yerine `Alert` konur. |
 
 ## Hareket
 
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **İlk açılışta** | Çubuklar 60 ms arayla soldan kayarak bir kez uzar. Azaltılmış harekette yerinde belirir. | `motion.progress` `motion.fade` `delay.bar` |
-| **`marks="emblem"` ile açılışta** | İzler soldan sağa birer birer basılır. | `motion.place` `motion.fade` `delay.bar` |
+| **`marks` ile açılışta** | Kareler ya da amblemler soldan sağa birer birer gelir. | `motion.place` `motion.fade` `delay.bar` |
+| **Satır açılınca** | Ayrıntı yerinde belirir, yükseklik canlanmaz. Üstünde kapanan satır basılanı yerinden oynatmaz. | `motion.fade` |
 
 {% tabs %}
 
@@ -182,7 +188,12 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
   animation: tg-fade var(--tg-motion-fade) backwards;
 }
 
-/* marks="emblem" ile açılışta */
+/* marks ile açılışta */
+.report-bars {
+  animation: tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Satır açılınca */
 .report-bars {
   animation: tg-fade var(--tg-motion-fade) backwards;
 }
@@ -252,7 +263,10 @@ const t = useTokens(); // bileşenin içinde
 // İlk açılışta
 <Animated.View style={animate([fade, t.motion.fade])} />
 
-// marks="emblem" ile açılışta
+// marks ile açılışta
+<Animated.View style={animate([fade, t.motion.fade])} />
+
+// Satır açılınca
 <Animated.View style={animate([fade, t.motion.fade])} />
 ```
 {% endcode %}
@@ -349,10 +363,20 @@ export default function Toes() {
 > Minutes this week, table
 >
 > Reading, 25 min
+>
+> Words in context, 5, toggle button, pressed
+>
+> Main idea, 3, button, collapsed
 
-- Web'de gerçek bir tablodur: ekran okuyucu satır satır gezer. Çubuklar ve izler süstür, okunmaz.
+| Tuş | Ne yapar |
+| --- | --- |
+| <kbd>Tab</kbd> | Basılan satırlar arasında gezer. Basılmayan çubuklarda durmaz. |
+| <kbd>Enter ya da Boşluk</kbd> | Satırı seçer ya da ayrıntısını açar. |
+
+- Yalnızca okunan çubuklar web'de gerçek bir tablodur: ekran okuyucu satır satır gezer. Çubuklar ve kareler süstür, okunmaz.
+- Basılan satırlar bir listedir. Her biri adını ve sayısını birlikte söyler.
 - iOS ve Android'de her satır tek seferde okunur.
-- Renk tek işaret değildir: çubuğun boyu ve yanındaki sayı aynı şeyi söyler.
+- Renk tek işaret değildir: çubuğun boyu ve yanındaki sayı aynı şeyi söyler. Seçili satır zemini ve kalın yazısıyla da ayrılır.
 
 ## Kod
 
@@ -415,7 +439,10 @@ export default function Example() {
 | `caption` (zorunlu) | `string` |  | Neyin sayısı: "Minutes this week". |
 | `items` (zorunlu) | `readonly { id: string; label: string; value: number; valueLabel?: string \| undefined }[]` |  | Çubuklar: kimlik, ad ve değer. |
 | `max` | `number` |  | Çubukların ölçeği. Verilmezse en büyük değer. |
-| `marks` | `'bar' \| 'emblem'` | `'bar'` | Sayının çizimi. `emblem`: her biri bir amblem. Ölçek ondan büyükse ya da sayı kesirliyse yine çubuk çizilir. |
+| `marks` | `'bar' \| 'count' \| 'emblem'` | `'bar'` | Sayının çizimi. `count`: her biri küçük bir kare, bir bakışta sayılır. `emblem`: her biri bir amblem. Ölçek ondan büyükse ya da sayı kesirliyse yine çubuk çizilir. |
+| `selected` | `string \| null` |  | Seçili satırın kimliği, yoksa `null`. Verilirse satırlar basılır. |
+| `onSelectedChange` | `(id: string \| null) => void` |  | Satıra basılınca kimliğiyle çalışır. `detail` varken açık satıra yeniden basınca `null` verir. |
+| `detail` | `(id: string) => ReactNode` |  | Seçili satırın hemen altında açılan parça. Ayrıntı yandaki kartta duruyorsa verilmez. |
 | `loading` | `boolean` |  | Veri beklenirken `true`. Yeri baştan ayrılır, sayfa zıplamaz. |
 | `emptyText` | `string` |  | Veri yokken görünen cümle. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
@@ -441,7 +468,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ReportBars okur: 22 bileşen token'ı</summary>
+<summary>ReportBars okur: 39 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -451,12 +478,29 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `report-bars.bar-radius.lg` | 12 px | `radius.control.xs` |
 | `report-bars.caption` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `report-bars.caption-gap` | 16 px | `space.sm` |
+| `report-bars.count.empty` | açık `#8066b4`, koyu `#9c86cc` | `border.control` |
+| `report-bars.count.five` | 8 px | `ref.size.8` |
+| `report-bars.count.full` | açık `#8350da`, koyu `#b596e9` | `chart.first` |
+| `report-bars.count.gap` | 4 px | `ref.size.4` |
+| `report-bars.count.radius.md` | 4 px | `radius.inline` |
+| `report-bars.count.radius.lg` | 8 px | `radius.mark` |
+| `report-bars.count.size.md` | 20 px | `ref.size.20` |
+| `report-bars.count.size.lg` | 28 px | `ref.size.28` |
 | `report-bars.fill.first` | açık `#8350da`, koyu `#b596e9` | `chart.first` |
 | `report-bars.fill.rest` | açık `#9c86cc`, koyu `#876eba` | `chart.rest` |
 | `report-bars.label` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `report-bars.label-gap` | 4 px | `inner.xs` |
 | `report-bars.least` | 8 px | `ref.size.8` |
 | `report-bars.name` | 200 px | `ref.size.200` |
+| `report-bars.press.bleed` | 12 px | `ref.size.12` |
+| `report-bars.press.border` | açık `#8350da`, koyu `#b596e9` | `border.selected` |
+| `report-bars.press.detail` | 16 px | `space.sm` |
+| `report-bars.press.gap` | 8 px | `offset.touch` |
+| `report-bars.press.padding` | 12 px | `ref.size.12` |
+| `report-bars.press.pressed` | açık `#efe8fb`, koyu `#4a3175` | `fill.neutral.default` |
+| `report-bars.press.radius` | 16 px | `radius.inner` |
+| `report-bars.press.selected` | açık `#efe8fb`, koyu `#4a3175` | `surface.selected` |
+| `report-bars.press.selected-pressed` | açık `#e3ddfc`, koyu `#3a2462` | `surface.selected-pressed` |
 | `report-bars.print.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `report-bars.print.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `report-bars.print.gap` | 4 px | `inner.xs` |
@@ -470,7 +514,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.bar` `line-width.control` `motion.fade` `motion.place` `motion.progress` `text.default` `text.soft`
+Doğrudan okuduğu anlamsal değerler: `delay.bar` `line-width.control` `line-width.selected` `motion.fade` `motion.place` `motion.progress` `size.touch` `text.default` `text.soft`
 
 ## Yakın bileşenler
 

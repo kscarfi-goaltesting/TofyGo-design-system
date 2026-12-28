@@ -1576,8 +1576,8 @@
         "lg"
       ],
       "states": [],
-      "motion": "Yok: sayfanın sabit yeridir, kaydırınca küçülmez",
-      "note": "Başlık, geri ve en fazla bir ikincil eylem."
+      "motion": "Yapışınca açıklama ve kısa bilgi 150 ms’de yer değiştirir; başlık küçülmez",
+      "note": "Başlık, geri ve en fazla bir ikincil eylem. İstenirse kayan sayfada 64 px’lik şerit olarak üstte kalır; 600 px’ten kısa ekranda yapışmaz."
     },
     {
       "name": "Tabs",
@@ -2027,7 +2027,7 @@
       "group": "Veri ve içerik",
       "layer": "composite",
       "web": "`table`",
-      "native": "Kart listesi",
+      "native": "Geniş kapta satırlar, dar kapta kart ya da sıkı satır",
       "audience": [
         "adult"
       ],
@@ -2044,7 +2044,7 @@
         "empty"
       ],
       "motion": "Sıralamada satırlar `flow` 280 ms ile kayar, yeni satır 150 ms’de belirir",
-      "note": "Dar kapta kart listesi. Çocuk adıyla başarı sıralaması yapılmaz."
+      "note": "Dar kapta kart listesi ya da 72 px’lik sıkı satır. Kalabalık listede sütun adları üstte kalır. Çocuk adıyla başarı sıralaması yapılmaz."
     },
     {
       "name": "Accordion",
@@ -2347,6 +2347,26 @@
       ],
       "motion": "Boy `flow` 360 ms ile kayar. Giden yüz 150 ms solar, gelen onun ardından belirir",
       "note": "Bitince tek satıra katlanan kart: özet ve \"Change\". Altındaki kart kenarına tutunur."
+    },
+    {
+      "name": "PagePreview",
+      "list": "E",
+      "group": "Veri ve içerik",
+      "layer": "base",
+      "web": "`div`, rol img; çizgiler SVG",
+      "native": "`View`, rol img; çizgiler `react-native-svg`",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "states": [
+        "empty"
+      ],
+      "motion": "Yok: basılacak kâğıttır, kıpırdamaz",
+      "note": "Basılacak kâğıdın ilk yüzü, A4 oranında. Her temada beyazdır. Resmi olmayan kelimenin kartında yalnızca yazı durur."
     },
     {
       "name": "QuestionHeader",
@@ -3212,7 +3232,7 @@
       "list": "D",
       "group": "Rapor",
       "layer": "product",
-      "web": "`table` + SVG",
+      "web": "`table`; satırlar basılıyorsa `ul` içinde `button`",
       "native": "`View` + erişilebilir özet",
       "audience": [
         "adult"
@@ -3222,11 +3242,15 @@
         "lg"
       ],
       "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "selected",
         "loading",
         "empty"
       ],
       "motion": "`translateX`, `flow` 360 ms, bir kez",
-      "note": "En uzun çubuk Passport, kalanı koyu Dusk. Sayı yanında, eksen ve ızgara yok. Sıfırda çubuk çizilmez."
+      "note": "En uzun çubuk Passport, kalanı koyu Dusk. Sayı yanında, eksen ve ızgara yok. Sıfırda çubuk çizilmez. Sayılan iş küçük karedir, amblem değildir. Satır basılırsa ayrıntısı yanda ya da altında açılır."
     },
     {
       "name": "ChildRow",

@@ -95,7 +95,7 @@ describe('Table', () => {
     const { getByRole, getByTestId } = await render(<Table {...base} rows={[]} selected={[]} onSelectedChange={() => {}} loading />, adult);
     await fireEvent(getByTestId('table'), 'layout', layout(900));
     const head = up(getByRole('checkbox', { name: 'Select all rows' }), 'row');
-    const first = head.parent!.children[1] as TestInstance;
+    const first = up(head, 'table').children[1] as TestInstance;
     expect(first.children).toHaveLength(head.children.length);
     expect(first.children[0]).toHaveStyle({ width: getTokens(adult).choice.box.sm });
   });
@@ -132,5 +132,92 @@ describe('Table', () => {
     expect(queryByRole('combobox')).toBeNull();
     await user.press(getByRole('button', { name: 'Sort by Word list, Word list, ascending order' }));
     expect(getByRole('button', { name: 'Sort by Word list, Word list, descending order' })).toBeTruthy();
+  });
+});
+
+describe('Table, dar kapta sıkı satır', () => {
+  interface Child {
+    id: string;
+    name: string;
+    words: string;
+  }
+  const children: Child[] = [
+    { id: '1', name: 'Ada', words: 'island, seal' },
+    { id: '2', name: 'Ceren', words: '' },
+  ];
+  const facts: TableColumn<Child>[] = [
+    { id: 'name', header: 'Child', cell: (row) => row.name, primary: true, sortable: true },
+    { id: 'task', header: 'Last task', cell: () => 'The blue boat', mark: (row) => (row.id === '2' ? { label: 'On its way', tone: 'correct' } : null) },
+    { id: 'words', header: 'Words', cell: (row) => row.words, none: 'None', strong: true },
+  ];
+  const Lines = (props: { selects?: boolean; sorts?: boolean; loading?: boolean; rows?: Child[] }) => {
+    const [selected, setSelected] = useState<string[]>([]);
+    return (
+      <Table
+        testID="table"
+        caption="Children"
+        columns={facts}
+        rows={props.rows ?? children}
+        rowId={(row) => row.id}
+        rowLabel={(row) => row.name}
+        narrow="rows"
+        loading={props.loading}
+        {...(props.selects !== false && { selected, onSelectedChange: setSelected })}
+        {...(props.sorts && { sort: { column: 'name', direction: 'ascending' }, onSortChange: () => {} })}
+      />
+    );
+  };
+  const show = async (width: number, props = {}) => {
+    const screen = await render(<Lines {...props} />, adult);
+    await fireEvent(screen.getByTestId('table'), 'layout', layout(width));
+    return screen;
+  };
+
+  it('başlıkta hepsini seçen kutu ile sıralama butonunun dokunma alanları birbirine değmez', async () => {
+    const { getByRole } = await show(342, { sorts: true });
+    const { table, choice, size, offset } = getTokens(adult);
+    const { left, right } = getByRole('checkbox', { name: 'Select all rows' }).props.hitSlop as { left: number; right: number };
+    // Alan kartın kenarından başlar, 48 px sürer.
+    expect([left, left + choice.box.md + right]).toEqual([table.padding, size.touch]);
+    expect(table.gap - right).toBeGreaterThanOrEqual(offset.touch);
+    expect(getByRole('button', { name: /Child/ })).toHaveStyle({ paddingStart: 0 });
+  });
+
+  it('satırın tamamı tek seçme kutusudur: adı, durumu ve bilgileri birlikte okunur, boş bilgi okunmaz', async () => {
+    const { getByRole, getByText, queryByText } = await show(342);
+    const ada = getByRole('checkbox', { name: 'Select Ada, Last task: The blue boat, Words: island, seal' });
+    expect(getByRole('checkbox', { name: 'Select Ceren, On its way, Last task: The blue boat' })).toBeTruthy();
+    expect(queryByText('None')).toBeNull();
+    await user.press(ada);
+    expect(getByRole('checkbox', { name: /^Select Ada/ })).toBeChecked();
+    expect(getByText('1 row selected')).toBeTruthy();
+    await user.press(getByRole('checkbox', { name: 'Select all rows' }));
+    expect(getByText('2 rows selected')).toBeTruthy();
+  });
+
+  it('satır 72 px’tir, üstündeki çizgi buna dahildir; beklerken de aynı yer ayrılır', async () => {
+    const { getByRole, getAllByTestId, update } = await show(342);
+    const height = (item: TestInstance) => {
+      const { minHeight, borderTopWidth = 0 } = StyleSheet.flatten(item.props.style);
+      return [minHeight, borderTopWidth];
+    };
+    const row = getByRole('checkbox', { name: /^Select Ada/ });
+    expect(height(row)[0]! + height(up(row, 'listitem'))[1]!).toBe(72);
+    await update(<Lines rows={[]} loading />);
+    // Yer tutucunun kutusu çizgisini içinde taşır.
+    for (const waiting of getAllByTestId('waiting')) expect(height(waiting)).toEqual([72, 1]);
+  });
+
+  it('seçme yoksa satır yalnızca okunur', async () => {
+    const { getByLabelText, queryAllByRole } = await show(342, { selects: false });
+    expect(getByLabelText('Ada, Last task: The blue boat, Words: island, seal')).toHaveProp('accessible', true);
+    expect(queryAllByRole('checkbox')).toHaveLength(0);
+  });
+
+  it('geniş kapta durum değerin yanındadır, boş hücrede `none` yazar', async () => {
+    const { getByText } = await show(900);
+    const cell = up(getByText('On its way'), 'cell');
+    expect(up(getByText('None'), 'row')).toBe(up(cell, 'row'));
+    expect(getByText('None')).toHaveStyle({ color: getTokens(adult).table.soft });
   });
 });

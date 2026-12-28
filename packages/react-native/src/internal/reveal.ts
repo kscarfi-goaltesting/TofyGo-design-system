@@ -3,11 +3,12 @@ import type { HostInstance, ScrollViewInstance } from 'react-native';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 
 /**
+ * `hold`: `room`, parçanın basıldığı andaki yeridir. Üstünde bir bölüm kapanınca parça parmağın altından kaymaz.
  * `middle`: ekran açılırken, görünmeyen parça ortada durur. `start`: yeni ekran gelirken yukarıda kalan başı görünür, başı görünen parça yerinde kalır.
  * İkisinde de kaydırma görünmez: ekran zaten değişmektedir. `room`: başından gösterilen parçanın üstünde kalan yer.
  * `then` ne kadar kaydırıldığını öğrenir.
  */
-export type Reveal = (part: HostInstance | null, how?: 'middle' | 'start', room?: number, then?: (by: number) => void) => void;
+export type Reveal = (part: HostInstance | null, how?: 'middle' | 'start' | 'hold', room?: number, then?: (by: number) => void) => void;
 
 /** Kayan kutunun dışında kalan parçayı görünür yere getirir: sonradan gelen ipucuna iner, hatalı alana çıkar. `room`: parçanın altında kalacak yer. */
 export function useReveal(room?: number): {
@@ -35,7 +36,7 @@ export function useReveal(room?: number): {
           const below = top + height + clear - (start + tall);
           const hidden = below > 0 || top < start;
           const move =
-            how === 'start' ? Math.min(0, top - over - start) : how === 'middle' ? Number(hidden) * (top + height / 2 - start - tall / 2) : Math.min(Math.max(0, below), top - above - start);
+            how === 'hold' ? top - over : how === 'start' ? Math.min(0, top - over - start) : how === 'middle' ? Number(hidden) * (top + height / 2 - start - tall / 2) : Math.min(Math.max(0, below), top - above - start);
           if (move === 0) return;
           then?.(move);
           ref.current?.scrollTo({ y: Math.max(0, at.current + move), animated: !reduced && how === undefined });

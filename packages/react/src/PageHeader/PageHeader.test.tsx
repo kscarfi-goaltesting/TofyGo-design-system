@@ -119,3 +119,89 @@ describe('PageHeader', () => {
     expect(container.scrollWidth).toBeLessThanOrEqual(container.clientWidth);
   });
 });
+
+describe('PageHeader, yapışan başlık', () => {
+  afterEach(async () => {
+    document.documentElement.style.fontSize = '';
+    await page.viewport(414, 896);
+  });
+  const show = async (width: number, height: number) => {
+    await page.viewport(width, height);
+    const onPress = vi.fn();
+    const screen = await render(
+      <SafeAreaScreen scroll width="wide">
+        <PageHeader sticky title="Class 4B" description="28 children" note="3 children picked" action={<Button size="md">Give a task</Button>} />
+        <button type="button" onClick={onPress} style={{ blockSize: 60, flex: 'none' }}>
+          Altından geçen
+        </button>
+        <div style={{ blockSize: 2000, flex: 'none' }} />
+      </SafeAreaScreen>,
+      { audience: 'adult' },
+    );
+    const scroller = document.documentElement;
+    const header = screen.container.querySelector<HTMLElement>('.ds-page-header')!;
+    const shown = (part: string) => getComputedStyle(header.querySelector(`.ds-page-header__${part}`)!).opacity;
+    return { ...screen, scroller, header, onPress, shown };
+  };
+
+  it('kayınca başlık ve iş 64 px’lik şeritte kalır, açıklamanın yerine `note` gelir', async () => {
+    const { container, scroller, header, shown, getByRole } = await show(1280, 800);
+    expect([shown('description'), shown('note')]).toEqual(['1', '0']);
+    const rest = getByRole('button', { name: 'Give a task' }).element().getBoundingClientRect().top;
+    scroller.scrollTo(0, 400);
+    await expect.poll(() => [shown('description'), shown('note')]).toEqual(['0', '1']);
+    // Bir pikseli markanın başlık satırı verir.
+    expect(Math.abs(parseFloat(getComputedStyle(header, '::before').blockSize) - 64)).toBeLessThanOrEqual(1);
+    const button = getByRole('button', { name: 'Give a task' }).element().getBoundingClientRect();
+    expect({ top: button.top, height: button.height }).toEqual({ top: 8, height: 48 });
+    expect(Math.abs(middle(container.querySelector('h1')!) - middle(getByRole('button', { name: 'Give a task' }).element()))).toBeLessThan(1);
+    // Notun aynısı sayfada da yazar: ekran okuyucu ikinci kez okumaz.
+    expect(container.querySelector('.ds-page-header__note')!.getAttribute('aria-hidden')).toBe('true');
+    await expectNoAxeProblems(container);
+    scroller.scrollTo(0, 0);
+    await expect.poll(() => [shown('description'), shown('note')]).toEqual(['1', '0']);
+    expect(getByRole('button', { name: 'Give a task' }).element().getBoundingClientRect().top).toBe(rest);
+  });
+
+  it('karakterle duran başlık yapışmaz, sayfayla kayar', async () => {
+    const { container } = await render(<PageHeader sticky title="Games" character={<CharacterStage motion="hello" grounded paused />} />);
+    expect(container.querySelector('.ds-page-header')!.hasAttribute('data-sticky')).toBe(!hasCharacter);
+  });
+
+  it('görünmeyen açıklamanın yeri dokunuşu tutmaz: altındaki buton basılır', async () => {
+    const { container, scroller, header, onPress } = await show(1280, 800);
+    const under = container.querySelector<HTMLElement>('button[style]')!;
+    scroller.scrollTo(0, under.getBoundingClientRect().top - 66);
+    await expect.poll(() => header.hasAttribute('data-stuck')).toBe(true);
+    const about = header.querySelector('.ds-page-header__description')!.getBoundingClientRect();
+    expect(under.contains(document.elementFromPoint(about.left + 4, Math.max(68, about.top + about.height / 2)))).toBe(true);
+    await userEvent.click(under);
+    expect(onPress).toHaveBeenCalledOnce();
+  });
+
+  it('iş başlığın altına inince yapışmaz: buton kayan içeriğin üstünde yüzmez', async () => {
+    const { header, scroller, getByRole, container } = await show(320, 800);
+    const button = getByRole('button', { name: 'Give a task' }).element();
+    expect(button.getBoundingClientRect().top).toBeGreaterThan(container.querySelector('h1')!.getBoundingClientRect().bottom);
+    expect(header.hasAttribute('data-pinned')).toBe(false);
+    scroller.scrollTo(0, 400);
+    await expect.poll(() => button.getBoundingClientRect().bottom).toBeLessThan(0);
+    // Yer açılınca buton başlığın yanına döner, şerit yeniden yapışır.
+    await page.viewport(1280, 800);
+    await expect.poll(() => button.getBoundingClientRect().top).toBe(8);
+  });
+
+  it('600 px’ten kısa pencerede ve şerit ekranın üçte birini geçince yapışmaz', async () => {
+    const short = await show(1280, 590);
+    expect(short.header.hasAttribute('data-pinned')).toBe(false);
+    short.scroller.scrollTo(0, 400);
+    await expect.poll(() => short.header.getBoundingClientRect().bottom).toBeLessThan(0);
+    await page.viewport(1280, 800);
+    await expect.poll(() => short.header.hasAttribute('data-pinned')).toBe(true);
+    await short.unmount();
+    // Dar ekranda ve çok büyük yazıda başlık birkaç satırdır.
+    document.documentElement.style.fontSize = '400%';
+    const big = await show(320, 640);
+    expect(big.header.hasAttribute('data-pinned')).toBe(false);
+  });
+});

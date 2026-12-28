@@ -54,6 +54,45 @@
         "$value": "{fill.progress.full}"
       }
     },
+    "count": {
+      "$description": "`marks=\"count\"`: her sayı küçük bir kare. Dolu ve boş kare rengiyle birlikte biçimiyle de ayrılır: boşun yalnızca kenarı vardır",
+      "size": {
+        "$type": "dimension",
+        "md": {
+          "$value": "{ref.size.20}"
+        },
+        "lg": {
+          "$value": "{ref.size.28}"
+        }
+      },
+      "radius": {
+        "$type": "dimension",
+        "md": {
+          "$value": "{radius.inline}"
+        },
+        "lg": {
+          "$value": "{radius.mark}"
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{ref.size.4}"
+      },
+      "five": {
+        "$type": "dimension",
+        "$value": "{ref.size.8}",
+        "$description": "Her beş kareden sonra eklenen boşluk: göz beşerli sayar"
+      },
+      "full": {
+        "$type": "color",
+        "$value": "{chart.first}"
+      },
+      "empty": {
+        "$type": "color",
+        "$value": "{border.control}",
+        "$description": "Boş karenin kenarı"
+      }
+    },
     "name": {
       "$type": "dimension",
       "$value": "{ref.size.200}",
@@ -84,6 +123,49 @@
       "$value": "{space.sm}",
       "$description": "Çubukların neyi saydığı ile ilk satır arası"
     },
+    "press": {
+      "$description": "`selected` verilince satır basılır",
+      "bleed": {
+        "$type": "dimension",
+        "$value": "{ref.size.12}",
+        "$description": "Basılı ve seçili zemin yazının hizasından bu kadar taşar"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{ref.size.12}",
+        "$description": "Satırın üstünde ve altında kalan pay"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{offset.touch}",
+        "$description": "Basılan iki satır arası"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.inner}"
+      },
+      "detail": {
+        "$type": "dimension",
+        "$value": "{space.sm}",
+        "$description": "Açılan parçanın altında kalan pay"
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{fill.neutral.default}"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{surface.selected}"
+      },
+      "selected-pressed": {
+        "$type": "color",
+        "$value": "{surface.selected-pressed}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.selected}"
+      }
+    },
     "caption": {
       "$type": "typography",
       "$value": "{type.helper}"
@@ -104,6 +186,7 @@
       "rest": {
         "$value": "{chart.rest}"
       }
-    }
+    },
+    "$description": "ReportBars: yatay çubuklar, sayılan kareler ya da amblemler. En uzun çubuk ana renkte, kalanı ondan ayrılan bir ton"
   }
 }

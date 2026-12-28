@@ -5,9 +5,11 @@
   color: var(--ds-text-default);
   text-align: start;
   --_bar: var(--ds-report-bars-bar-md);
-  --_radius: var(--ds-report-bars-bar-radius-md);
+  --_bar-radius: var(--ds-report-bars-bar-radius-md);
   --_row-gap: var(--ds-report-bars-row-gap-md);
   --_print: var(--ds-report-bars-print-size-md);
+  --_square: var(--ds-report-bars-count-size-md);
+  --_square-radius: var(--ds-report-bars-count-radius-md);
   --_space: var(--ds-report-bars-space);
   --_columns: minmax(0, 1fr) auto;
   --_align: end;
@@ -15,13 +17,15 @@
 
 .ds-report-bars:where([data-size='lg']) {
   --_bar: var(--ds-report-bars-bar-lg);
-  --_radius: var(--ds-report-bars-bar-radius-lg);
+  --_bar-radius: var(--ds-report-bars-bar-radius-lg);
   --_row-gap: var(--ds-report-bars-row-gap-lg);
   --_print: var(--ds-report-bars-print-size-lg);
+  --_square: var(--ds-report-bars-count-size-lg);
+  --_square-radius: var(--ds-report-bars-count-radius-lg);
 }
 
 /* İzler kendi boyları kadar yer tutar, sayı son izin yanındadır. Bütün satırlarda iz sayısı aynıdır, sayılar alt alta gelir. */
-.ds-report-bars:where([data-emblems]) {
+.ds-report-bars:where([data-counted]) {
   --_space: var(--ds-report-bars-print-value-gap);
   --_columns: minmax(0, max-content) 1fr;
   --_align: start;
@@ -78,7 +82,7 @@
   display: block;
   inline-size: max(calc(var(--_ratio) * 100%), var(--ds-report-bars-least));
   block-size: 100%;
-  border-radius: var(--_radius);
+  border-radius: var(--_bar-radius);
   background-color: var(--ds-report-bars-fill-rest);
   animation:
     ds-report-bars-grow var(--ds-motion-progress) backwards,
@@ -90,7 +94,7 @@
   background-color: var(--ds-report-bars-fill-first);
 }
 
-/* Her iş bir amblem. Dar kapta izler birlikte küçülür, alt satıra inmez. */
+/* Her sayı bir iz: kare ya da amblem. Dar kapta izler birlikte küçülür, alt satıra inmez. */
 .ds-report-bars__prints {
   display: flex;
   gap: var(--ds-report-bars-print-gap);
@@ -115,11 +119,101 @@
   opacity: 1;
 }
 
+/* Kare sayılır: beşte bir boşluk, dolu kare içi boyalı, boş karenin yalnızca kenarı. */
+.ds-report-bars__prints:where([data-marks='count']) {
+  gap: var(--ds-report-bars-count-gap);
+}
+
+.ds-report-bars__prints:where([data-marks='count']) > .ds-report-bars__print {
+  inline-size: var(--_square);
+  aspect-ratio: 1;
+  border: var(--ds-line-width-control) solid var(--ds-report-bars-count-empty);
+  border-radius: var(--_square-radius);
+}
+
+.ds-report-bars__prints:where([data-marks='count']) > .ds-report-bars__print:nth-child(5n):not(:last-child) {
+  margin-inline-end: var(--ds-report-bars-count-five);
+}
+
+.ds-report-bars__prints:where([data-marks='count']) > .ds-report-bars__print:where([data-full]) {
+  border-color: var(--ds-report-bars-count-full);
+  background-color: var(--ds-report-bars-count-full);
+}
+
 .ds-report-bars__value {
   font: var(--ds-report-bars-value);
   font-variant-numeric: tabular-nums;
   text-align: var(--_align);
   white-space: nowrap;
+}
+
+/*
+ * Basılan satırlar. Zemin ve çerçeve satırla birlikte altında açılan parçayı da sarar. Yazı ve çubuk kabın öbür içeriğiyle hizalı kalır:
+ * zemin iki yana taşar. Seçili satır renginin yanında kalın çerçevesiyle de ayrılır.
+ */
+ul.ds-report-bars__rows {
+  margin: 0;
+  padding: 0;
+  row-gap: var(--ds-report-bars-press-gap);
+  list-style: none;
+}
+
+.ds-report-bars__item,
+.ds-report-bars__press {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  margin-inline: calc(-1 * var(--ds-report-bars-press-bleed));
+  padding-inline: var(--ds-report-bars-press-bleed);
+  --_radius: var(--ds-report-bars-press-radius);
+}
+
+.ds-report-bars__item {
+  position: relative;
+  isolation: isolate;
+  --_state-fill: var(--ds-report-bars-press-selected);
+  --_state-border: var(--ds-report-bars-press-border);
+  --_state-line: var(--ds-line-width-selected);
+}
+
+.ds-report-bars__press {
+  row-gap: var(--ds-report-bars-label-gap);
+  align-items: center;
+  min-block-size: var(--ds-size-touch);
+  padding-block: var(--ds-report-bars-press-padding);
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  color: inherit;
+  text-align: start;
+  transform: none;
+  --_pressed: var(--ds-report-bars-press-pressed);
+}
+
+.ds-report-bars__item:where([data-selected]) > .ds-report-bars__press {
+  --_pressed: var(--ds-report-bars-press-selected-pressed);
+  --_within: var(--ds-line-width-selected);
+}
+
+.ds-report-bars__detail {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+  padding-block-end: var(--ds-report-bars-press-detail);
+}
+
+/* Açılan satırın oku kendi sütunundadır: ad iki satıra inse de sayılar alt alta kalır. */
+.ds-report-bars:where([data-opens]) {
+  --_columns: minmax(0, 1fr) auto auto;
+}
+
+.ds-report-bars:where([data-opens]) :is(.ds-report-bars__label, .ds-report-bars__cell) {
+  grid-column: 1 / -2;
+}
+
+.ds-report-bars__press > .ds-section__arrow {
+  grid-row: 1 / span 2;
+  grid-column: -2 / -1;
+  color: var(--ds-text-soft);
 }
 
 @container (min-width: token(breakpoint.sm)) {
@@ -134,6 +228,18 @@
 
   .ds-report-bars__cell {
     grid-column: 2 / -1;
+  }
+
+  .ds-report-bars:where([data-opens]) .ds-report-bars__label {
+    grid-column: 1;
+  }
+
+  .ds-report-bars:where([data-opens]) .ds-report-bars__cell {
+    grid-column: 2 / -2;
+  }
+
+  .ds-report-bars__press > .ds-section__arrow {
+    grid-row: 1;
   }
 
   /* İzler çubukların başladığı hizadadır: sayıya olan dar aralık adla aralarına geçmez. */
@@ -157,5 +263,14 @@
 
   .ds-report-bars__bar:where([data-first]) {
     background-color: Highlight;
+  }
+
+  .ds-report-bars__prints:where([data-marks='count']) > .ds-report-bars__print {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+
+  .ds-report-bars__prints:where([data-marks='count']) > .ds-report-bars__print:where([data-full]) {
+    background-color: CanvasText;
   }
 }

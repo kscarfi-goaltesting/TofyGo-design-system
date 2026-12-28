@@ -1,0 +1,52 @@
+{
+  "$description": "PagePreview: basılacak kâğıdın ilk yüzü. Kâğıt ve mürekkep her temada aynı renktedir",
+  "page-preview": {
+    "height": {
+      "$type": "dimension",
+      "$description": "Kâğıdın boyu. Eni A4 oranından gelir: 240 px boyda 170 px",
+      "sm": {
+        "$value": "{ref.size.120}"
+      },
+      "md": {
+        "$value": "{ref.size.240}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.inline}",
+      "$description": "Kâğıdın köşesi"
+    },
+    "behind": {
+      "$type": "dimension",
+      "$value": "{ref.size.8}",
+      "$description": "Birden çok sayfada arkadaki kâğıdın görünen payı"
+    },
+    "line": {
+      "$type": "dimension",
+      "$value": "{ref.size.2}",
+      "$description": "Kâğıdın kenarı"
+    },
+    "paper": {
+      "$type": "color",
+      "$value": "{surface.scan}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{text.on-scan}"
+    },
+    "edge": {
+      "$type": "color",
+      "$value": "{border.divider}"
+    },
+    "soft": {
+      "$type": "number",
+      "$value": "{opacity.rest}",
+      "$description": "Kesme çizgisi, yazı çizgisi ve üstünden gidilecek harf mürekkebin açığıdır"
+    },
+    "type": {
+      "$type": "typography",
+      "$value": "{type.body-strong}",
+      "$description": "Kâğıttaki yazı. Boyu kâğıdın milimetresinden gelir"
+    }
+  }
+}

@@ -35,6 +35,17 @@
   --_line: var(--ds-line-width-control);
 }
 
+/* Yan yana kartlar eşit boydadır. İçteki `Stack grow` o boyu doldurur: butonlar aynı hizada durur. */
+.ds-card:where(:has(> .ds-card__content > .ds-stack[data-grow])),
+.ds-card__content:where(:has(> .ds-stack[data-grow])) {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-card__content:where(:has(> .ds-stack[data-grow])) {
+  flex: 1 0 auto;
+}
+
 .ds-card__content:where([data-marked]) {
   padding-inline-end: calc(var(--ds-size-icon-sm) + var(--ds-space-xs));
 }

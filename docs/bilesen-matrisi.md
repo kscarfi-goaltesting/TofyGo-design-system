@@ -105,7 +105,7 @@ Web'de 138, native'de 140 bileşen var. Temel: 44, Birleşik: 56, Ürün: 41.
 | Bileşen | Katman | Web | Native | Kitle | Boylar | Biçim | Durumlar | Hareket | Not |
 |---|---|---|---|---|---|---|---|---|---|
 | **NavigationBar** | Birleşik | `nav` | `View`, rol tablist | Çocuk, Yetişkin | md, lg | - | hover, focus, pressed, selected | Seçilen ikon en çok 420 ms | Altta üç ile beş öğe, hepsinde kelime var. Geniş kapta SideNavigation olur. |
-| **PageHeader** | Birleşik | `header` | `View` | Çocuk, Yetişkin | md, lg | - | - | Yok: sayfanın sabit yeridir, kaydırınca küçülmez | Başlık, geri ve en fazla bir ikincil eylem. |
+| **PageHeader** | Birleşik | `header` | `View` | Çocuk, Yetişkin | md, lg | - | - | Yapışınca açıklama ve kısa bilgi 150 ms’de yer değiştirir; başlık küçülmez | Başlık, geri ve en fazla bir ikincil eylem. İstenirse kayan sayfada 64 px’lik şerit olarak üstte kalır; 600 px’ten kısa ekranda yapışmaz. |
 | **Tabs** | Birleşik | Davranış katmanı | `Pressable`, rol tab | Çocuk, Yetişkin | sm, md, lg | rounded, pill | hover, focus, pressed, disabled, selected | İşaret kayar, `flow` 280 ms | Sığmazsa kayar, gizlenmez. Panel değişimi odağı çalmaz. |
 | **Breadcrumbs** | Birleşik | `nav`, `ol` | Geri başlığı | Yetişkin | sm, md | - | hover, focus, pressed | Link gibi | Native'de bir üst sayfaya dönen başlık. |
 | **Pagination** | Birleşik | `nav` | `View` | Yetişkin | xs, sm, md | rounded, pill | hover, focus, pressed, disabled, selected | Seçili sayfanın zemini kayar, `flow` 280 ms | Dar kapta "3 / 12" ve iki ok. |
@@ -136,7 +136,7 @@ Web'de 138, native'de 140 bileşen var. Temel: 44, Birleşik: 56, Ürün: 41.
 | Bileşen | Katman | Web | Native | Kitle | Boylar | Biçim | Durumlar | Hareket | Not |
 |---|---|---|---|---|---|---|---|---|---|
 | **ListItem** | Birleşik | `li`, `a` ya da `button` | `Pressable` | Çocuk, Yetişkin | sm, md, lg | - | hover, focus, pressed, disabled, selected | Basış 100 ms | Tek satır, tek iş. Satırın tamamı dokunulur. |
-| **Table** | Birleşik | `table` | Kart listesi | Yetişkin | xs, sm, md | - | hover, focus, selected, loading, empty | Sıralamada satırlar `flow` 280 ms ile kayar, yeni satır 150 ms’de belirir | Dar kapta kart listesi. Çocuk adıyla başarı sıralaması yapılmaz. |
+| **Table** | Birleşik | `table` | Geniş kapta satırlar, dar kapta kart ya da sıkı satır | Yetişkin | xs, sm, md | - | hover, focus, selected, loading, empty | Sıralamada satırlar `flow` 280 ms ile kayar, yeni satır 150 ms’de belirir | Dar kapta kart listesi ya da 72 px’lik sıkı satır. Kalabalık listede sütun adları üstte kalır. Çocuk adıyla başarı sıralaması yapılmaz. |
 | **Accordion** | Birleşik | `details` ya da davranış katmanı | `Pressable` + ölçülen yükseklik | Çocuk, Yetişkin | md, lg | - | hover, focus, pressed, disabled, open | İçerik `opacity`, ok döner: 280 ms | Yükseklik canlanmaz, içerik belirir. |
 | **ProgressBar** | Temel | `progress` ya da rol progressbar | `View`, rol progressbar | Çocuk, Yetişkin | sm, md, lg | - | indeterminate, done, danger | `translateX`, `flow` 360 ms | Yanında sayı durur. Yüzde yalnızca `adult` ekranında. |
 | **Spinner** | Temel | SVG | SVG + Reanimated | Çocuk, Yetişkin | sm, md, lg | - | loading | Dört parmak sırayla dolar, parmak başına 480 ms | İlk 1 saniye hiçbir şey göstermez. Dönen halka yok. |
@@ -151,6 +151,7 @@ Web'de 138, native'de 140 bileşen var. Temel: 44, Birleşik: 56, Ürün: 41.
 | **Timestamp** | Temel | `time` | `Text` | Yetişkin | body, label, helper | - | - | Yok: metin yerinde tazelenir | Yakın an sözle, uzak an tarihle yazılır. Tam tarih ekran okuyucuya da söylenir. Bütün anlar tek saatten tazelenir. |
 | **QRCode** | Temel | SVG | `react-native-svg` | Yetişkin | sm, md, lg | - | empty | Yok: okunurken kıpırdamaz | Zemini her temada beyazdır. Altında elle yazılacak kod durur. Ürettiği kod testte ayrı bir okuyucuyla geri okunur. |
 | **FoldCard** | Birleşik | `div`, `inert` | `View`, `onLayout` | Yetişkin | - | - | open, closing | Boy `flow` 360 ms ile kayar. Giden yüz 150 ms solar, gelen onun ardından belirir | Bitince tek satıra katlanan kart: özet ve "Change". Altındaki kart kenarına tutunur. |
+| **PagePreview** | Temel | `div`, rol img; çizgiler SVG | `View`, rol img; çizgiler `react-native-svg` | Yetişkin | sm, md | - | empty | Yok: basılacak kâğıttır, kıpırdamaz | Basılacak kâğıdın ilk yüzü, A4 oranında. Her temada beyazdır. Resmi olmayan kelimenin kartında yalnızca yazı durur. |
 
 ## Soru
 
@@ -224,6 +225,6 @@ Web'de 138, native'de 140 bileşen var. Temel: 44, Birleşik: 56, Ürün: 41.
 | Bileşen | Katman | Web | Native | Kitle | Boylar | Biçim | Durumlar | Hareket | Not |
 |---|---|---|---|---|---|---|---|---|---|
 | **ReportCard** | Ürün | `article` | `View` | Yetişkin | md, lg | - | loading, empty | ReportBars gibi; yüklenen özet 150 ms’de belirir, sayı baştan yazılıdır | Yapılacak tek işle biter. Kayıp dili, düşen ok ve Tofy yok. |
-| **ReportBars** | Ürün | `table` + SVG | `View` + erişilebilir özet | Yetişkin | md, lg | - | loading, empty | `translateX`, `flow` 360 ms, bir kez | En uzun çubuk Passport, kalanı koyu Dusk. Sayı yanında, eksen ve ızgara yok. Sıfırda çubuk çizilmez. |
+| **ReportBars** | Ürün | `table`; satırlar basılıyorsa `ul` içinde `button` | `View` + erişilebilir özet | Yetişkin | md, lg | - | hover, focus, pressed, selected, loading, empty | `translateX`, `flow` 360 ms, bir kez | En uzun çubuk Passport, kalanı koyu Dusk. Sayı yanında, eksen ve ızgara yok. Sıfırda çubuk çizilmez. Sayılan iş küçük karedir, amblem değildir. Satır basılırsa ayrıntısı yanda ya da altında açılır. |
 | **ChildRow** | Ürün | `li` içinde `a` ya da `button` | `Pressable` | Yetişkin | sm, md, lg | - | hover, focus, pressed, disabled, selected | Basış 100 ms | Ad ve son yapılan iş. Sıralama ve karşılaştırma yok. |
 | **ActivityRow** | Ürün | `li` içinde `a` ya da `button` | `View` ya da `Pressable` | Yetişkin | sm, md, lg | - | hover, focus, pressed | Basış 100 ms | Ne yapıldı, ne zaman. Sonuç kelimeyle yazılır. |

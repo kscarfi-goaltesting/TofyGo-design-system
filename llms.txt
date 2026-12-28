@@ -1,6 +1,6 @@
 # TofyGo Design System
 
-> The design system of TofyGo, a free English app for children aged 8 and up. 141 components with the same names and props for React and React Native, 323 semantic design tokens, 227 icons and 16 motions of Tofy the bear.
+> The design system of TofyGo, a free English app for children aged 8 and up. 142 components with the same names and props for React and React Native, 323 semantic design tokens, 227 icons and 16 motions of Tofy the bear.
 
 The book is written in Turkish; code, props, tokens and child-facing copy are English. Every page below is raw Markdown.
 
@@ -94,7 +94,7 @@ Rules to know before writing anything:
 ## Components: Navigation
 
 - [NavigationBar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/navigation-bar.md): The menu at the bottom of the screen, between the main pages of the app.
-- [PageHeader](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/page-header.md): The name of the screen, a back button and at most one side action.
+- [PageHeader](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/page-header.md): The name of the screen, a back button and at most one side action; can stay on top while the page scrolls.
 - [Tabs](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/tabs.md): Moves between parts of the same screen.
 - [Breadcrumbs](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/breadcrumbs.md): The path of the current page on an adult screen. Adult screens only.
 - [Pagination](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/pagination.md): Splits a long list into pages. Adult screens only.
@@ -121,7 +121,7 @@ Rules to know before writing anything:
 ## Components: Data and content
 
 - [ListItem](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/list-item.md): One row in a list: has a name and does one thing when pressed.
-- [Table](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/table.md): Shows records of the same kind in columns; in a narrow container each row becomes a card. Adult screens only.
+- [Table](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/table.md): Shows records of the same kind in columns; in a narrow container each row becomes a card or a compact row. Adult screens only.
 - [Accordion](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/accordion.md): Titles one under another; the chosen section opens in place.
 - [ProgressBar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/progress-bar.md): Shows with a bar and a number how much of a job is done.
 - [Spinner](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/spinner.md): Fills the four fingers of the paw print one by one while something is awaited.
@@ -136,6 +136,7 @@ Rules to know before writing anything:
 - [Timestamp](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/timestamp.md): A moment in the reader’s own time that keeps itself fresh: “12 minutes ago”, “Yesterday, 17:40”. Adult screens only.
 - [QRCode](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/qrcode.md): A code that a phone camera reads, always dark on white, with the text to type under it. Adult screens only.
 - [FoldCard](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/fold-card.md): A finished form or card folds into one row with a summary and "Change"; the next step opens below. Adult screens only.
+- [PagePreview](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/page-preview.md): The first page of something to print, drawn small on white paper: word cards, writing lines or empty stamps. Adult screens only.
 
 ## Components: Questions
 
@@ -195,7 +196,7 @@ Rules to know before writing anything:
 ## Components: Reports
 
 - [ReportCard](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/report-card.md): Tells a parent or a teacher about one subject and ends with one thing to do. Adult screens only.
-- [ReportBars](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/report-bars.md): Horizontal bars that compare a few numbers and bring out the largest. Adult screens only.
+- [ReportBars](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/report-bars.md): Horizontal bars or countable squares that compare a few numbers and bring out the largest; rows can be pressed for details. Adult screens only.
 - [ChildRow](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/child-row.md): The row of one child in a list: name and the last thing they did. Adult screens only.
 - [ActivityRow](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/activity-row.md): The row of one finished job: what, when and its result in words. Adult screens only.
 
@@ -248,7 +249,7 @@ Rules to know before writing anything:
 
 ## Bileşenler
 
-- [Bütün bileşenler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/README.md): React ve React Native için aynı ad ve aynı prop'larla 141 bileşen.
+- [Bütün bileşenler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/README.md): React ve React Native için aynı ad ve aynı prop'larla 142 bileşen.
 
 ## Örnek ekranlar
 
@@ -260,12 +261,12 @@ Rules to know before writing anything:
 - [Oyunlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/oyunlar.md): Ders bitince çocuk günün kelimeleriyle oynar. Her kart kendi sayfasını açar, oradan buraya dönülür.
 - [Pasaport](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/pasaport.md): Çocuğun üç sayfası: bugünkü şehir, pasaport ve yol. Kazanılan hiçbir şey eksilmez.
 - [Gün sonu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/gun-sonu.md): Günün sonu: önce bugünün izi, sonra veda. Kapatmak ödüldür.
-- [Ebeveyn raporu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ebeveyn-raporu.md)
+- [Ebeveyn raporu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ebeveyn-raporu.md): Ebeveynin haftalık raporu. Haftanın cümlesiyle başlar, evde yapılacak tek işle biter: arasını okumayan da haftayı bilir. Yüzde, sıralama ve kıyas yoktur.
 - [Ayarlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ayarlar.md): Ebeveynin ayarları: ses, hatırlatma, görünüm ve silme. Çocuk buraya ParentGate'ten geçmeden gelmez.
 - [Aile hesabı](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/aile-hesabi.md): Aile hesabının kurulumu: önce kapı, sonra üç kısa adım. Geri dönülünce yazılanlar yerinde durur.
 - [Öğretmen paneli](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ogretmen-paneli.md): Öğretmenin paneli. Çocuklar yalnızca ada göre dizilir; puan sütunu ve kıyas yoktur.
 - [Sınıf sayfası](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/sinif.md): Tek sınıf: çocukları, görevleri, dosyaları ve geçmişi. Çocuklar yalnızca ada göre dizilir; puan ve kıyas yoktur.
-- [Sınıf formu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/sinif-formu.md)
+- [Sınıf formu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/sinif-formu.md): Öğretmenin sınıf formu. Önce hata, sonra kayıt. Kaydedilen form tek satıra katlanır, altından çocukların sınıfa girdiği kart çıkar. "Change" formu geri açar; silme de oradadır, formun altında.
 
 ## Metin
 

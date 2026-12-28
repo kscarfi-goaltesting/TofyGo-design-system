@@ -171,7 +171,7 @@ export function FamilyReport({ name, weeks, body: Body = Fragment }: FamilyRepor
                   <Heading level={2} size="card">
                     {finished} {finished === 1 ? 'task' : 'tasks'} {week.when}
                   </Heading>
-                  <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />
+                  <ReportBars marks="count" caption="Tasks by skill" items={week.skills} />
                 </Stack>
               </Card>
               <Card size="lg">
@@ -299,7 +299,7 @@ export function FamilyReport({ name, weeks, body: Body = Fragment }: FamilyRepor
                   <Heading level={2} size="card">
                     {finished} {finished === 1 ? 'task' : 'tasks'} {week.when}
                   </Heading>
-                  <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />
+                  <ReportBars marks="count" caption="Tasks by skill" items={week.skills} />
                 </Stack>
               </Card>
               <Card size="lg">

@@ -1,27 +1,82 @@
-import { useState } from 'react';
-import { ChartIcon, ClassIcon, PrinterIcon } from '@ds/icons';
-import { ActionBar, Button, Card, Dialog, EmptyState, Grid, Heading, List, ListItem, Logo, NavigationBar, PageHeader, ReportBars, ReportCard, SafeAreaScreen, Select, SideNavigation, Stack, Surface, Table, Text, useAtLeast, useToast, type TableColumn, type TableSort } from '@ds/ui';
+import { useState, type ReactNode } from 'react';
+import { ChartIcon, CheckIcon, ClassIcon, PrinterIcon } from '@ds/icons';
+import {
+  ActionBar,
+  Badge,
+  Button,
+  Card,
+  Chip,
+  Dialog,
+  EmptyState,
+  Fieldset,
+  Grid,
+  Heading,
+  List,
+  ListItem,
+  Logo,
+  NavigationBar,
+  PageHeader,
+  PagePreview,
+  RadioGroup,
+  ReportBars,
+  ReportCard,
+  SafeAreaScreen,
+  sheetsFor,
+  SideNavigation,
+  Stack,
+  Surface,
+  Table,
+  Text,
+  useAtLeast,
+  VisuallyHidden,
+  type PageCard,
+  type PageFace,
+  type TableColumn,
+  type TableSort,
+} from '@ds/ui';
 
 export interface ClassChild {
   id: string;
   name: string;
+  /** Son yaptığı ya da en son verilen görev. */
   lastTask: string;
   /** Yeniden bakılacak kelimeler. Puan ya da sıra değildir. */
-  words: string;
+  words: readonly PageCard[];
 }
+
+export interface QuestionType {
+  id: string;
+  label: string;
+  /** Bu tür soruda bir kez daha dinlemek ya da okumak isteyenler. */
+  childIds: readonly string[];
+  /** Bu tür için tek öneri. */
+  nextLesson: string;
+}
+
+export interface Worksheet {
+  id: string;
+  title: string;
+  pages: number;
+  face: PageFace;
+  /** İlk sayfada ne olduğu: ekran okuyucu kâğıdın yerine bunu okur. */
+  shows: string;
+}
+
+/** Verilen iş: hazır görevlerden biri ya da seçilen kelimelerin kartları. */
+export type GivenTask = { kind: 'task'; id: string } | { kind: 'cards'; words: string[] };
 
 export interface TeacherPanelProps {
   className: string;
   subject: string;
   children: ClassChild[];
-  questionTypes: { id: string; label: string; value: number }[];
-  /** Raporun sonundaki tek iş. */
-  nextLesson: string;
+  /** Çoktan aza. */
+  questionTypes: QuestionType[];
   /** İyi giden şey. Rapor yalnızca eksikleri saymaz. */
-  goodNews: string;
+  goodNews?: string;
   tasks: { id: string; title: string }[];
-  worksheets: { id: string; title: string; pages: string }[];
-  onGiveTask: (task: string, childIds: string[]) => void;
+  /** Her sınıfta aynı olan sayfalar. Kelime kartları sınıfın kelimelerinden kendiliğinden çıkar. */
+  worksheets: Worksheet[];
+  onGiveTask: (task: GivenTask, childIds: string[]) => void;
   onPrint: (worksheet: string) => void;
 }
 
@@ -31,39 +86,66 @@ const pages = [
   { id: 'print', label: 'To print', icon: PrinterIcon },
 ];
 
-const columns: TableColumn<ClassChild>[] = [
-  { id: 'name', header: 'Child', cell: (child) => child.name, primary: true, sortable: true, share: 1 },
-  { id: 'last', header: 'Last task', cell: (child) => child.lastTask },
-  { id: 'words', header: 'Words to look at again', cell: (child) => child.words },
-];
+/** Pencerede sorulan kelime en çok bu kadardır: hepsi bir bakışta okunur. */
+const MOST_WORDS = 10;
+/** Raporda ilk bakışta görünen ad. Fazlası istenince açılır. */
+const FIRST_NAMES = 5;
+/** Seçilen kelimelerin kartları. Öbür görevlerin kimliği uygulamadan gelir. */
+const CARDS = 'cards';
+
+const count = (number: number, one: string, many: string) => `${number} ${number === 1 ? one : many}`;
+const childCount = (number: number) => count(number, 'child', 'children');
+const together = (names: readonly string[]) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : (names[0] ?? ''));
+const byName = (a: ClassChild, b: ClassChild) => a.name.localeCompare(b.name);
+
+/** Çocukların kelimeleri, her biri bir kez. En çok çocukta olan başta gelir. */
+function wordsOf(children: readonly ClassChild[]): PageCard[] {
+  const seen = new Map<string, { card: PageCard; times: number }>();
+  for (const card of children.flatMap(({ words }) => words)) seen.set(card.text, { card, times: (seen.get(card.text)?.times ?? 0) + 1 });
+  return [...seen.values()].sort((a, b) => b.times - a.times).map(({ card }) => card);
+}
+
+/** Pencerede hazırlanan iş: kime, hangi görev, hangi kelimeler olmadan. */
+interface Draft {
+  childIds: readonly string[];
+  task: string;
+  dropped: readonly string[];
+}
 
 /** Öğretmenin paneli. Çocuklar yalnızca ada göre dizilir; puan sütunu ve kıyas yoktur. */
-export function TeacherPanel({ className, subject, children, questionTypes, nextLesson, goodNews, tasks, worksheets, onGiveTask, onPrint }: TeacherPanelProps) {
+export function TeacherPanel({ className, subject, children: roster, questionTypes, goodNews, tasks, worksheets, onGiveTask, onPrint }: TeacherPanelProps) {
   const wide = useAtLeast('lg');
-  const toast = useToast();
+  // Basılacak kâğıtlar. Pencereye buradan bakılır: iki platformda aynı yerleşim çıkar. Yan yatmış telefonda yan yana sığmazlar.
+  const [roomy, broad, tall] = [useAtLeast('xl'), useAtLeast('md'), useAtLeast('md', 'height')];
   const [page, setPage] = useState('class');
-  const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
-  const [selected, setSelected] = useState<string[]>([]);
+  const [picked, setPicked] = useState<string[]>([]);
+  /** Bu oturumda verilenler. Tablo ve rapor aynı yerden okur. */
+  const [given, setGiven] = useState<Given>({});
+  const [said, setSaid] = useState('');
   const [isGiving, setGiving] = useState(false);
-  const [task, setTask] = useState(tasks[0]!.id);
-  const turn = sort.direction === 'ascending' ? 1 : -1;
-  const isEmpty = children.length === 0;
-  const count = selected.length || children.length;
-  const who = `${count} ${count === 1 ? 'child' : 'children'}`;
+  // Seçimden ayrı durur: pencere kapanırken seçim boşalır, penceredeki adlar yerinde kalır.
+  const [draft, setDraft] = useState<Draft>({ childIds: [], task: CARDS, dropped: [] });
+  const children = roster.map((child) => ({ ...child, lastTask: given[child.id] ?? child.lastTask }));
+  const recipients = children.filter(({ id }) => draft.childIds.includes(id)).sort(byName);
   const menu = { items: pages, value: page, onChange: setPage };
-  // Telefonda ekranın dibinde durur: çocuk seçildikçe sayısı değişir, liste kayarken de görünür.
-  const giveTask = !isEmpty && <Button size="md" onPress={() => setGiving(true)}>{`Give a task to ${who}`}</Button>;
 
-  const give = () => {
-    setGiving(false);
-    setSelected([]);
-    onGiveTask(task, selected.length > 0 ? selected : children.map(({ id }) => id));
-    toast.show({ title: `The task is on its way to ${who}.`, tone: 'correct' });
+  const giveTo = (childIds: readonly string[]) => {
+    const open = () => {
+      const hasWords = roster.some(({ id, words }) => childIds.includes(id) && words.length > 0);
+      setDraft({ childIds, task: hasWords ? CARDS : tasks[0]!.id, dropped: [] });
+      setGiving(true);
+    };
+    return <Button size="md" onPress={open}>{`Give a task to ${childCount(childIds.length)}`}</Button>;
   };
+  // Telefonda ekranın dibinde durur: çocuk seçildikçe sayısı değişir, liste kayarken de görünür.
+  const giveTask = children.length > 0 && giveTo(picked.length > 0 ? picked : children.map(({ id }) => id));
 
-  const print = (id: string, title: string) => {
-    onPrint(id);
-    toast.show({ title: `${title} is on its way to the printer.`, tone: 'correct' });
+  const give = (task: GivenTask, title: string) => {
+    onGiveTask(task, [...draft.childIds]);
+    setGiven({ ...given, ...Object.fromEntries(draft.childIds.map((id) => [id, title])) });
+    setSaid(`${title} is on its way to ${childCount(draft.childIds.length)}.`);
+    setGiving(false);
+    setPicked([]);
   };
 
   return (
@@ -84,91 +166,286 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
       >
         {page === 'class' && (
           <>
-            <PageHeader title={className} description={isEmpty ? subject : `${children.length} children · ${subject}`} action={wide && giveTask} />
-            {isEmpty ? (
-              <EmptyState icon={ClassIcon} title="No children in this class yet." description="They join with the class code. Their names come here." />
-            ) : (
-              <Table
-                caption="Children"
-                columns={columns}
-                rows={[...children].sort((a, b) => turn * a.name.localeCompare(b.name))}
-                rowId={(child) => child.id}
-                rowLabel={(child) => child.name}
-                sort={sort}
-                onSortChange={setSort}
-                selected={selected}
-                onSelectedChange={setSelected}
-              />
-            )}
+            <PageHeader
+              title={className}
+              description={children.length > 0 ? `${childCount(children.length)} · ${subject}` : subject}
+              sticky={wide}
+              note={picked.length > 0 ? `${childCount(picked.length)} picked` : undefined}
+              action={wide && giveTask}
+            />
+            <ClassList children={children} given={given} picked={picked} onPickedChange={setPicked} />
           </>
         )}
         {page === 'report' && (
           <>
             <PageHeader title={`${className}, this week`} />
-            <Grid itemWidth="lg" maxColumns={2} gap="lg">
-              <ReportCard
-                title="Question types to look at again"
-                summary="How many children asked to listen or read once more."
-                nextStep={nextLesson}
-                action={
-                  !isEmpty && (
-                    <Button size="md" onPress={() => setGiving(true)}>
-                      Give a task
-                    </Button>
-                  )
-                }
-              >
-                <ReportBars caption="Children" items={questionTypes} />
-              </ReportCard>
-              {/* Yanındaki uzun raporla aynı boya gerilmez: iyi haber kısa bir karttır. */}
-              <Stack>
-                <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
-                  <Stack gap="xs">
-                    <Text strong>Good news</Text>
-                    <Heading level={2} size="title">
-                      {goodNews}
-                    </Heading>
-                  </Stack>
-                </Surface>
-              </Stack>
-            </Grid>
+            {goodNews && (
+              <Surface tone="success" padding="md" rounded>
+                <Stack direction="horizontal" align="baseline" gap="sm" wrap>
+                  <Text strong>Good news</Text>
+                  <Heading level={2} size={wide ? 'title' : 'card'}>
+                    {goodNews}
+                  </Heading>
+                </Stack>
+              </Surface>
+            )}
+            <ClassReport questionTypes={questionTypes} children={children} given={given} giveTo={giveTo} />
           </>
         )}
         {page === 'print' && (
           <>
             <PageHeader title="To print" description="Pages for the desk. No screen needed." />
-            <Card>
-              <List label="To print" divided>
-                {worksheets.map(({ id, title, pages: length }) => (
-                  <ListItem
-                    key={id}
-                    title={title}
-                    description={length}
-                    trailing={
-                      <Button size="sm" variant="secondary" accessibilityLabel={`Print ${title}`} onPress={() => print(id, title)}>
-                        Print
-                      </Button>
-                    }
-                  />
-                ))}
-              </List>
-            </Card>
+            <PrintPages words={wordsOf(children)} worksheets={worksheets} onPrint={onPrint} beside={broad && tall} roomy={roomy} />
           </>
         )}
-        <Dialog
-          open={isGiving}
-          onOpenChange={setGiving}
-          title={`Give a task to ${who}`}
-          description="They see it when they open TofyGo. There is no time limit."
-          actions={
-            <Button size="md" onPress={give}>
-              Give the task
-            </Button>
-          }
-        >
-          <Select label="Task" options={tasks.map(({ id, title }) => ({ value: id, label: title }))} value={task} onChange={setTask} />
-        </Dialog>
+        <VisuallyHidden live="polite">{said}</VisuallyHidden>
+        <GiveTask open={isGiving} onOpenChange={setGiving} recipients={recipients} draft={draft} onDraftChange={setDraft} tasks={tasks} onGive={give} />
       </SafeAreaScreen>
     </Stack>
+  );
+}
+
+/** Çocuğun kimliği ve ona verilen görevin adı. */
+type Given = Readonly<Record<string, string>>;
+
+interface ClassListProps {
+  children: ClassChild[];
+  given: Given;
+  picked: string[];
+  onPickedChange: (ids: string[]) => void;
+}
+
+function ClassList({ children, given, picked, onPickedChange }: ClassListProps) {
+  const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
+  if (children.length === 0) return <EmptyState icon={ClassIcon} title="No children in this class yet." description="They join with the class code. Their names come here." />;
+  const turn = sort.direction === 'ascending' ? 1 : -1;
+  const columns: TableColumn<ClassChild>[] = [
+    { id: 'name', header: 'Child', cell: ({ name }) => name, primary: true, sortable: true, share: 2 },
+    { id: 'last', header: 'Last task', cell: ({ lastTask }) => lastTask, mark: ({ id }) => (given[id] ? { label: 'On its way', tone: 'correct' } : null), share: 3 },
+    { id: 'words', header: 'Words to look at again', cell: ({ words }) => words.map(({ text }) => text).join(', '), none: 'None', strong: true, share: 2 },
+  ];
+  return (
+    <Table
+      caption="Children"
+      columns={columns}
+      rows={[...children].sort((a, b) => turn * byName(a, b))}
+      rowId={({ id }) => id}
+      rowLabel={({ name }) => name}
+      sort={sort}
+      onSortChange={setSort}
+      selected={picked}
+      onSelectedChange={onPickedChange}
+      stickyHeader
+      narrow="rows"
+    />
+  );
+}
+
+interface GiveTaskProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  recipients: ClassChild[];
+  draft: Draft;
+  onDraftChange: (draft: Draft) => void;
+  tasks: TeacherPanelProps['tasks'];
+  onGive: (task: GivenTask, title: string) => void;
+}
+
+/** Görev penceresi: seçili çocukların kelimeleri ve verilecek iş. */
+function GiveTask({ open, onOpenChange, recipients, draft, onDraftChange, tasks, onGive }: GiveTaskProps) {
+  const known = wordsOf(recipients);
+  const words = known.slice(0, MOST_WORDS);
+  const rest = known.length - words.length;
+  const kept = words.filter(({ text }) => !draft.dropped.includes(text)).map(({ text }) => text);
+  const who = recipients.length > 3 ? 'They' : together(recipients.map(({ name }) => name));
+  const cards = { value: CARDS, label: kept.length === 1 ? 'Cards with this word' : `Cards with these ${kept.length} words`, disabled: kept.length === 0 };
+  const options = [...(words.length > 0 ? [cards] : []), ...tasks.map(({ id, title }) => ({ value: id, label: title }))];
+
+  const keep = (text: string, isKept: boolean) => {
+    const dropped = isKept ? draft.dropped.filter((word) => word !== text) : [...draft.dropped, text];
+    // Kelimeye dokunan kart istiyordur. Hiç kelime kalmayınca sıradaki görev seçilir.
+    onDraftChange({ ...draft, dropped, task: dropped.length < words.length ? CARDS : tasks[0]!.id });
+  };
+  const give = () => (draft.task === CARDS ? onGive({ kind: 'cards', words: kept }, `Cards with ${count(kept.length, 'word', 'words')}`) : onGive({ kind: 'task', id: draft.task }, tasks.find(({ id }) => id === draft.task)!.title));
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title={`Give a task to ${childCount(recipients.length)}`}
+      description={`${who} will see it in TofyGo. There is no time limit.`}
+      actions={
+        <Button size="md" onPress={give}>
+          Give the task
+        </Button>
+      }
+    >
+      <Stack gap="lg">
+        {words.length > 0 && (
+          <Fieldset legend="Words to look at again" description={rest > 0 ? `The ${words.length} words most of them share. ${rest} more ${rest === 1 ? 'is' : 'are'} in the list.` : undefined}>
+            <Stack direction="horizontal" gap="xs" wrap>
+              {words.map(({ text }) => (
+                <Chip key={text} size="md" selected={kept.includes(text)} onChange={(isKept) => keep(text, isKept)}>
+                  {text}
+                </Chip>
+              ))}
+            </Stack>
+          </Fieldset>
+        )}
+        <Fieldset legend="Task">
+          <RadioGroup hideLabel label="Pick one task" options={options} value={draft.task} onChange={(task) => onDraftChange({ ...draft, task })} />
+        </Fieldset>
+      </Stack>
+    </Dialog>
+  );
+}
+
+interface ClassReportProps {
+  questionTypes: QuestionType[];
+  children: ClassChild[];
+  given: Given;
+  giveTo: (childIds: string[]) => ReactNode;
+}
+
+/** Hangi soru türüne yeniden bakılacağı ve o türde kimin yardım istediği. Geniş ekranda adlar yandaki kartta, dar ekranda çubuğun altındadır. */
+function ClassReport({ questionTypes, children, given, giveTo }: ClassReportProps) {
+  const wide = useAtLeast('lg');
+  const [pressed, setPressed] = useState<string | null>(null);
+  const askedIn = ({ childIds }: QuestionType) => children.filter(({ id }) => childIds.includes(id)).sort(byName);
+  // Yandaki kart boş kalmaz: basılana kadar en çok yardım istenen tür açıktır.
+  const shown = questionTypes.find(({ id }) => id === pressed) ?? (wide ? questionTypes[0] : undefined);
+  const items = questionTypes.map((type) => ({ id: type.id, label: type.label, value: askedIn(type).length }));
+
+  if (items.length === 0) return <EmptyState icon={ChartIcon} title="No report yet." description="It starts after the first lesson." />;
+
+  const under = (id: string) => {
+    const type = questionTypes.find((one) => one.id === id)!;
+    const asked = askedIn(type);
+    return (
+      <Stack gap="sm">
+        <Names key={id} children={asked} given={given} />
+        <Text>{type.nextLesson}</Text>
+        {giveTo(asked.map((child) => child.id))}
+      </Stack>
+    );
+  };
+
+  return (
+    <Grid itemWidth="lg" maxColumns={wide ? 2 : 1} gap="lg">
+      <Card size="lg">
+        <Stack gap="md">
+          <Stack gap="xs">
+            <Heading level={2} size="card">
+              Question types to look at again
+            </Heading>
+            <Text>Press a bar to see the names.</Text>
+          </Stack>
+          <ReportBars caption="Children who asked to listen or read again" items={items} selected={shown?.id ?? null} onSelectedChange={setPressed} detail={wide ? undefined : under} />
+        </Stack>
+      </Card>
+      {wide && shown && (
+        <ReportCard title={shown.label} summary={`${childCount(askedIn(shown).length)} asked to listen or read again.`} nextStep={shown.nextLesson} action={giveTo(askedIn(shown).map(({ id }) => id))}>
+          <Names key={shown.id} children={askedIn(shown)} given={given} />
+        </ReportCard>
+      )}
+    </Grid>
+  );
+}
+
+/** Adlar alfabe sırasında, son hikâyeleriyle. Sayı ve puan yazmaz. */
+function Names({ children, given }: { children: ClassChild[]; given: Given }) {
+  const [isAll, setAll] = useState(false);
+  // Tek bir ad için "Show all" yazmaz.
+  const isLong = children.length > FIRST_NAMES + 1;
+  const shown = isLong && !isAll ? children.slice(0, FIRST_NAMES) : children;
+  return (
+    <Stack gap="xs" align="start">
+      <List label="Children">
+        {shown.map(({ id, name, lastTask }) => (
+          <ListItem
+            key={id}
+            size="sm"
+            title={name}
+            trailing={
+              given[id] ? (
+                <Stack direction="horizontal" align="center" gap="xs" wrap>
+                  <Text size="helper" tone="soft">
+                    {lastTask}
+                  </Text>
+                  <Badge size="sm" tone="correct">
+                    On its way
+                  </Badge>
+                </Stack>
+              ) : (
+                <Text size="helper" tone="soft">
+                  {lastTask}
+                </Text>
+              )
+            }
+          />
+        ))}
+      </List>
+      {isLong && (
+        <Button variant="quiet" size="sm" onPress={() => setAll(!isAll)}>
+          {isAll ? 'Show fewer' : `Show all ${children.length}`}
+        </Button>
+      )}
+    </Stack>
+  );
+}
+
+/** Basılacak sayfalar: her kartta kâğıdın ilk yüzü. */
+function PrintPages({ words, worksheets, onPrint, beside, roomy }: { words: PageCard[]; beside: boolean; roomy: boolean } & Pick<TeacherPanelProps, 'worksheets' | 'onPrint'>) {
+  const [sent, setSent] = useState<string[]>([]);
+  const cards: Worksheet = { id: CARDS, title: 'Word cards: this week', pages: sheetsFor(words.length), face: { kind: 'cards', cards: words }, shows: `Cards to cut out: ${together(words.map(({ text }) => text))}.` };
+  const sheets = words.length > 0 ? [cards, ...worksheets] : worksheets;
+  return (
+    <>
+      <Grid itemWidth={beside ? 'sm' : 'lg'} maxColumns={beside ? 3 : 1} gap={beside ? 'md' : 'sm'}>
+        {sheets.map(({ id, title, pages: length, face, shows }) => {
+          const isSent = sent.includes(id);
+          // Sayı ile birimi ayrı satırlara düşmez.
+          const amount = [id === CARDS && count(words.length, 'word', 'words'), count(length, 'page', 'pages')].filter((part) => part !== false).map((part) => part.replace(' ', '\u00A0'));
+          const paper = <PagePreview label={shows} face={face} pages={length} size={beside ? 'md' : 'sm'} />;
+          const print = () => {
+            onPrint(id);
+            setSent([...sent.filter((one) => one !== id), id]);
+          };
+          return (
+            <Card key={id} size={roomy ? 'lg' : 'md'}>
+              <Stack direction={beside ? 'vertical' : 'horizontal'} gap="md" align={beside ? 'stretch' : 'center'} grow>
+                {beside ? (
+                  <Surface tone="calm" padding="none" rounded>
+                    <Stack align="center" padding={roomy ? 'lg' : 'sm'}>
+                      {paper}
+                    </Stack>
+                  </Surface>
+                ) : (
+                  paper
+                )}
+                <Stack gap="sm" align="start" justify="between" grow>
+                  <Stack gap="xs" align="start">
+                    <Heading level={2} size="card">
+                      {title}
+                    </Heading>
+                    {isSent ? (
+                      <Badge size="sm" tone="correct" icon={CheckIcon}>
+                        Sent to the printer
+                      </Badge>
+                    ) : (
+                      <Text tone="soft">{amount.join(' · ')}</Text>
+                    )}
+                  </Stack>
+                  <Button size="md" variant="secondary" icon={PrinterIcon} accessibilityLabel={`${isSent ? 'Print again' : 'Print'}, ${title}`} onPress={print}>
+                    {isSent ? 'Print again' : 'Print'}
+                  </Button>
+                </Stack>
+              </Stack>
+            </Card>
+          );
+        })}
+      </Grid>
+      <VisuallyHidden live="polite">{sent.length > 0 && `${sheets.find(({ id }) => id === sent.at(-1))!.title}, sent to the printer.`}</VisuallyHidden>
+    </>
   );
 }

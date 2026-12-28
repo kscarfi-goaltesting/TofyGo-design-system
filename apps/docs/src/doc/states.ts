@@ -72,6 +72,7 @@ export const stateRows: Record<string, StateRow> = {
   PinInput: { target: '.ds-pin-input', active: '.ds-pin-input__cell', field: true },
   RadioGroup: { close: 240 },
   RangeSlider: slider,
+  ReportBars: { story: 'Selecting', target: '.ds-report-bars__press:not([aria-pressed="true"])', close: 320 },
   SearchField: field,
   SegmentedControl: { target: '.ds-segmented-control__segment:not([data-selected])' },
   Select: field,

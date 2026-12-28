@@ -18,6 +18,8 @@ export interface PressBoxProps extends Omit<AccessibilityProps, 'role' | 'aria-d
   children?: ReactNode | ((presses: number) => ReactNode);
   onPress?: (() => void) | undefined;
   onLongPress?: (() => void) | undefined;
+  /** Parmak değdi, daha basılmadı: parçanın basılmadan önceki yeri burada ölçülür. */
+  onDown?: (() => void) | undefined;
   /** Kapalıyken ya da iş sürerken `true`: odak kalır, dokunuş sayılmaz. */
   inactive?: boolean | undefined;
   /** Dokunulunca istenen an. Sonucu olan dokunuşta `null`: an sonucundur, dokunuş araya girmez. */
@@ -32,9 +34,11 @@ export interface PressBoxProps extends Omit<AccessibilityProps, 'role' | 'aria-d
   within?: number | undefined;
   /**
    * Kutunun görünen boyu. 48 px'ten küçükse dokunma alanı dışarı taşar. Yalnızca yükseklik için `height` verilir.
-   * `backward`: yanda yalnızca başa doğru taşar. Kendi kutusunun sonunda duran buton, dışarıdaki dokunuşu üstüne almaz.
+   * `backward`: yanda yalnızca başa doğru taşar. Kendi kutusunun sonunda duran buton, dışarıdaki dokunuşu üstüne almaz. Sayıysa başa o kadar, kalanı sona taşar.
    */
-  touch?: { width?: number | undefined; height?: number | undefined; backward?: boolean | undefined } | undefined;
+  touch?: { width?: number | undefined; height?: number | undefined; backward?: boolean | number | undefined } | undefined;
+  /** Basılı ton kutunun başından bu kadar taşar: yazısı kutunun başında duran butonun dokunma alanı komşusuna değmez. */
+  bleed?: number | undefined;
   /** Basınca yerinde kalsın mı? Kartın içindeki satır inmez, yalnızca tonu değişir. */
   still?: boolean | undefined;
   role?: Role | undefined;
@@ -73,7 +77,7 @@ export const touchSlop = (touch: number, size: number | undefined): number => (s
  * Basılan her öğenin ortak kutusu: 2 px iner, bir ton koyulaşır, bırakınca döner. Hareket arayüz iş parçacığında oynar.
  * Öğe bir Popover ya da menünün içindeyse onun tetikleyicisi olur.
  */
-export function PressBox({ children, onPress, onLongPress, inactive = false, moment: name = 'tap', pressedFill, radius, line = 0, within = 0, touch, still, role = 'button', style, focusable = true, onFocusChange, ring = true, ref, ...rest }: PressBoxProps) {
+export function PressBox({ children, onPress, onLongPress, onDown, inactive = false, moment: name = 'tap', pressedFill, radius, line = 0, within = 0, touch, bleed = 0, still, role = 'button', style, focusable = true, onFocusChange, ring = true, ref, ...rest }: PressBoxProps) {
   const t = useTokens();
   const moment = useMoment();
   const trigger = useTrigger();
@@ -93,7 +97,8 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, mom
   // Bitişik grupta dokunma alanı komşuya taşmaz.
   const vertical = joint?.vertical ? 0 : touchSlop(t.size.touch, touch?.height);
   const horizontal = joint && !joint.vertical ? 0 : touchSlop(t.size.touch, touch?.width);
-  const [before, after] = touch?.backward ? [2 * horizontal, 0] : [horizontal, horizontal];
+  const before = touch?.backward ? Math.min(2 * horizontal, touch.backward === true ? Infinity : touch.backward) : horizontal;
+  const after = 2 * horizontal - before;
   const box = useRef<HostInstance>(null);
   const press = () => {
     if (inactive || leaving) return;
@@ -122,7 +127,10 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, mom
       hitSlop={{ top: vertical, bottom: vertical, left: I18nManager.isRTL ? after : before, right: I18nManager.isRTL ? before : after }}
       onPress={press}
       onLongPress={hold && (() => !inactive && !leaving && hold())}
-      onPressIn={() => setPressed(true)}
+      onPressIn={() => {
+        onDown?.();
+        setPressed(true);
+      }}
       onPressOut={() => setPressed(false)}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}
@@ -139,7 +147,7 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, mom
         style={[
           styles.tone,
           cornersOf(radius, joint, line + within),
-          { top: within, bottom: within, left: within, right: within, backgroundColor: pressedFill, opacity: down ? t.opacity.pressed : hovered && !inactive ? t.opacity.hover : t.opacity.hidden, ...transition(down ? t.motion.pressIn : t.motion.trace, 'opacity') },
+          { top: within, bottom: within, left: within - (I18nManager.isRTL ? 0 : bleed), right: within - (I18nManager.isRTL ? bleed : 0), backgroundColor: pressedFill, opacity: down ? t.opacity.pressed : hovered && !inactive ? t.opacity.hover : t.opacity.hidden, ...transition(down ? t.motion.pressIn : t.motion.trace, 'opacity') },
         ]}
       />
       {typeof children === 'function' ? children(presses) : children}

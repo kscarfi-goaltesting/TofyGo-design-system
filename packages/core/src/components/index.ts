@@ -81,6 +81,7 @@ export * from './NumberInput.ts';
 export * from './NumberPad.ts';
 export * from './OfflineState.ts';
 export * from './PageHeader.ts';
+export * from './PagePreview.ts';
 export * from './Pagination.ts';
 export * from './ParentGate.ts';
 export * from './PassportPage.ts';

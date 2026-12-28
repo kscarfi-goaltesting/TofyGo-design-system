@@ -270,6 +270,9 @@
           "$ref": "./component/page-header.json"
         },
         {
+          "$ref": "./component/page-preview.json"
+        },
+        {
           "$ref": "./component/pagination.json"
         },
         {

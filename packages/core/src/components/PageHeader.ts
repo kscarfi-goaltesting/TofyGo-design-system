@@ -21,6 +21,10 @@ export interface PageHeaderProps extends CommonProps {
    * başlık bu yüzden `SafeAreaScreen`in içinde ilk sıradadır.
    */
   character?: ReactNode | undefined;
+  /** Sayfa kayarken başlık ve sağdaki iş ekranın üstünde kalır, açıklama gider. 600 pikselden kısa ekranda, iş başlığın altına inince ve `character` varken yapışmaz. */
+  sticky?: boolean | undefined;
+  /** Başlık yapışınca yanında yazan kısa bilgi: "3 children picked". Aynısı sayfada da yazar, ekran okuyucu ikinci kez okumaz. */
+  note?: string | undefined;
   /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: PageHeaderSize | undefined;
 }

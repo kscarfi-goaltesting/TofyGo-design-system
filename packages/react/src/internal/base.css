@@ -49,6 +49,11 @@
   scroll-margin-block-end: var(--ds-pinned);
 }
 
+/* Üste yapışan parçaların içi ve altından geçen satırlar: odak ne onların arkasında kalır ne de sayfayı boşuna kaydırır. */
+:where([style*='--ds-strip-room']) :where(*) {
+  scroll-margin-block-start: var(--ds-strip-room);
+}
+
 /* Yalnızca ekran okuyucunun okuduğu yazı. `clip-path` yer kaplamaz ve taşma yaratmaz. */
 :where(.ds-hidden) {
   position: absolute;

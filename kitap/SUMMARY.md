@@ -158,6 +158,7 @@
   * [Timestamp](bilesenler/timestamp.md)
   * [QRCode](bilesenler/qrcode.md)
   * [FoldCard](bilesenler/fold-card.md)
+  * [PagePreview](bilesenler/page-preview.md)
 * [Soru](bilesenler/grup-soru.md)
   * [QuestionHeader](bilesenler/question-header.md)
   * [LearningImage](bilesenler/learning-image.md)

@@ -1,5 +1,7 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { useState } from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
 import { ReportBars, type ReportBarsProps } from './ReportBars.tsx';
 
 const items = [
@@ -166,5 +168,172 @@ describe('ReportBars', () => {
     await screen.update(<ReportBars caption="Minutes" items={items} loading />);
     await expect.element(screen.getByText('Minutes')).toBeVisible();
     await expect.poll(() => screen.getByRole('status').element().textContent, { timeout: 2500 }).toBe('Loading the numbers');
+  });
+
+  it('`count` her sayıyı bir kareyle gösterir: dolu kare boyalı, boş kare yalnızca kenardır, beşinciden sonra ara açılır', async () => {
+    const screen = await render(<ReportBars caption="Tasks" marks="count" max={7} items={[...items.slice(2), { id: 'writing', label: 'Writing', value: 6 }]} />, adult);
+    await settled(screen.container);
+    const rows = [...screen.container.querySelectorAll('.ds-report-bars__prints')].map((row) => [...row.children]);
+    expect(rows.map((row) => row.length)).toEqual([7, 7]);
+    const fill = (square: Element) => getComputedStyle(square).backgroundColor;
+    expect(rows[1]!.map((square) => fill(square) !== 'rgba(0, 0, 0, 0)')).toEqual([true, true, true, true, true, true, false]);
+    for (const square of rows[1]!) expect(getComputedStyle(square).borderTopWidth).toBe('2px');
+    const box = rows[1]!.map((square) => square.getBoundingClientRect());
+    const gaps = box.slice(1).map(({ left }, index) => Math.round(left - box[index]!.right));
+    expect(gaps).toEqual([4, 4, 4, 4, 12, 4]);
+    for (const { width, height } of box) expect(width).toBeCloseTo(height, 0);
+    // Karede amblem yoktur.
+    expect(screen.container.querySelector('.ds-report-bars__prints svg')).toBeNull();
+    expect(screen.getByRole('cell').elements().map((cell) => cell.textContent)).toEqual(['0', '6']);
+    await expectNoAxeProblems(screen.container);
+  });
+
+  it('kareler dar kapta birlikte küçülür, tek sırada kalır', async () => {
+    const screen = await render(
+      <div style={{ width: 200, containerType: 'inline-size', containerName: 'ds-box' }}>
+        <ReportBars caption="Tasks" marks="count" size="lg" max={10} items={[{ id: 'writing', label: 'Writing', value: 7 }]} />
+      </div>,
+      adult,
+    );
+    await settled(screen.container);
+    const squares = [...screen.container.querySelectorAll('.ds-report-bars__print')].map((square) => square.getBoundingClientRect());
+    expect(new Set(squares.map(({ top }) => Math.round(top))).size).toBe(1);
+    expect(screen.container.scrollWidth).toBeLessThanOrEqual(screen.container.clientWidth);
+    for (const { width, height } of squares) expect(width).toBeCloseTo(height, 0);
+  });
+});
+
+describe('ReportBars, basılan satırlar', () => {
+  const asked = [
+    { id: 'context', label: 'Words in context', value: 5 },
+    { id: 'main', label: 'Main idea', value: 3 },
+    { id: 'purpose', label: 'Purpose', value: 0 },
+  ];
+  /** Uygulamanın yaptığı: seçimi tutar. */
+  function Picking({ onChange, first = null, ...props }: Partial<ReportBarsProps> & { first?: string | null; onChange?: (id: string | null) => void }) {
+    const [selected, setSelected] = useState(first);
+    return (
+      <ReportBars
+        caption="Children"
+        items={asked}
+        {...props}
+        selected={selected}
+        onSelectedChange={(id) => {
+          onChange?.(id);
+          setSelected(id);
+        }}
+      />
+    );
+  }
+
+  it('her satır adını ve sayısını söyleyen bir butondur; seçili olan basılı okunur', async () => {
+    const onChange = vi.fn();
+    const screen = await render(<Picking first="context" onChange={onChange} />, adult);
+    await expect.element(screen.getByRole('list', { name: 'Children' })).toBeVisible();
+    const pressed = () => screen.getByRole('button').elements().map((button) => [button.getAttribute('aria-label'), button.getAttribute('aria-pressed')]);
+    expect(pressed()).toEqual([['Words in context, 5', 'true'], ['Main idea, 3', 'false'], ['Purpose, 0', 'false']]);
+    await userEvent.click(screen.getByRole('button', { name: 'Main idea, 3' }));
+    expect(pressed().map(([, state]) => state)).toEqual(['false', 'true', 'false']);
+    // Seçili satıra yeniden basmak seçimi boşaltmaz: yandaki kart boş kalmaz.
+    await userEvent.click(screen.getByRole('button', { name: 'Main idea, 3' }));
+    expect(onChange.mock.calls).toEqual([['main']]);
+    await settled(screen.container);
+    await expectNoAxeProblems(screen.container);
+  });
+
+  it('klavyeyle de seçilir: Enter ve Boşluk', async () => {
+    const screen = await render(<Picking />, adult);
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(screen.getByRole('button', { name: /^Words/ })).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.tab();
+    await userEvent.keyboard(' ');
+    await expect.element(screen.getByRole('button', { name: /^Main/ })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('seçili satır biçimiyle de ayrılır: 3 px çerçeve ve koyu çubuk; seçim yokken koyu olan en uzunudur', async () => {
+    const screen = await render(<Picking />, adult);
+    const first = () => [...screen.container.querySelectorAll('.ds-report-bars__bar')].map((bar) => bar.hasAttribute('data-first'));
+    expect(first()).toEqual([true, false]);
+    await userEvent.click(screen.getByRole('button', { name: /^Main/ }));
+    await settled(screen.container);
+    expect(first()).toEqual([false, true]);
+    const [off, on] = [...screen.container.querySelectorAll('.ds-state')].map((state) => getComputedStyle(state));
+    expect([off!.opacity, on!.opacity]).toEqual(['0', '1']);
+    expect(on!.borderTopWidth).toBe('3px');
+  });
+
+  it('satır en az 48 px’tir, araları 8 px’tir; yazısı ve çubuğu basılmayan hâliyle aynı hizada başlar', async () => {
+    const screen = await render(<Picking />, adult);
+    const caption = screen.container.querySelector('.ds-report-bars__caption')!.getBoundingClientRect();
+    const buttons = screen.getByRole('button').elements();
+    for (const [index, button] of buttons.entries()) {
+      expect(touchSize(button).height).toBeGreaterThanOrEqual(48);
+      expect(button.querySelector('.ds-report-bars__label')!.getBoundingClientRect().left).toBeCloseTo(caption.left, 0);
+      if (index > 0) expect(button.getBoundingClientRect().top - buttons[index - 1]!.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(8);
+    }
+    // Satırın köşesi çubuğa geçmez: çubuk basılan ve basılmayan satırda aynı biçimdedir.
+    const corner = () => getComputedStyle(screen.container.querySelector('.ds-report-bars__bar')!).borderRadius;
+    const pressable = corner();
+    await screen.update(<ReportBars caption="Children" items={[{ id: 'main', label: 'Main idea', value: 3 }]} />);
+    await expect.poll(() => screen.getByRole('button').elements().length).toBe(0);
+    expect(pressable).toBe(corner());
+  });
+
+  it('`detail` seçili satırın altında açılır, yeniden basınca kapanır; aynı anda bir satır açıktır', async () => {
+    const onChange = vi.fn();
+    const screen = await render(<Picking onChange={onChange} detail={(id) => <p>{`Names for ${id}`}</p>} />, adult);
+    const main = screen.getByRole('button', { name: 'Main idea, 3' });
+    await expect.element(main).toHaveAttribute('aria-expanded', 'false');
+    expect(main.element().hasAttribute('aria-pressed')).toBe(false);
+    await userEvent.click(main);
+    await expect.element(main).toHaveAttribute('aria-expanded', 'true');
+    const group = screen.getByRole('group', { name: 'Main idea' });
+    await expect.element(group).toHaveTextContent('Names for main');
+    expect(main.element().getAttribute('aria-controls')).toBe(group.element().id);
+    await userEvent.click(screen.getByRole('button', { name: /^Words/ }));
+    expect(screen.getByRole('group').elements()).toHaveLength(1);
+    await expect.element(screen.getByRole('group', { name: 'Words in context' })).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: /^Words/ }));
+    expect(screen.getByRole('group').query()).toBeNull();
+    expect(onChange.mock.calls).toEqual([['main'], ['context'], [null]]);
+    await settled(screen.container);
+    await expectNoAxeProblems(screen.container);
+  });
+
+  it('üstteki satır kapanınca basılan satır parmağın altından kaymaz', async () => {
+    const screen = await render(
+      <div style={{ blockSize: 2400 }}>
+        <Picking first="context" detail={() => <div style={{ blockSize: 400 }} />} />
+      </div>,
+      adult,
+    );
+    window.scrollTo(0, 450);
+    const main = screen.getByRole('button', { name: /^Main/ }).element();
+    const before = main.getBoundingClientRect().top;
+    (main as HTMLElement).click();
+    await expect.poll(() => main.getAttribute('aria-expanded')).toBe('true');
+    expect(main.getBoundingClientRect().top).toBeCloseTo(before, 0);
+    window.scrollTo(0, 0);
+  });
+
+  it('ayrıntı ekranla birlikte açık gelirse belirmez, sonradan açılan 150 ms’de belirir', async () => {
+    const screen = await render(<Picking first="context" detail={(id) => id} />, adult);
+    const animations = () => screen.getByRole('group').element().getAnimations().length;
+    expect(animations()).toBe(0);
+    await userEvent.click(screen.getByRole('button', { name: /^Main/ }));
+    expect(getComputedStyle(screen.getByRole('group').element()).animationDuration).toBe('0.15s');
+  });
+
+  it('büyük yazıda ve dar kapta satır taşmaz', async () => {
+    document.documentElement.style.fontSize = '200%';
+    const screen = await render(
+      <div style={{ width: 296, padding: 16 }}>
+        <Picking first="context" detail={(id) => id} />
+      </div>,
+      adult,
+    );
+    expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(document.documentElement.clientWidth);
+    for (const button of screen.getByRole('button').elements()) expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth);
   });
 });

@@ -75,6 +75,70 @@
   align-self: center;
 }
 
+/*
+ * Yapışan başlık: ekranın üstünde başlığın satırı ve sağdaki iş kalır. Açıklama yerini korur ama görünmez; altından geçen içerik
+ * hem görünür hem basılır. Zemin yalnızca şerit kadardır, sayfanın rengindedir.
+ */
+.ds-page-header:where([data-sticky]) {
+  position: relative;
+  isolation: isolate;
+}
+
+.ds-page-header:where([data-pinned]) {
+  position: sticky;
+  z-index: var(--ds-layer-sticky);
+  inset-block-start: calc(var(--ds-page-header-strip) + env(safe-area-inset-top, 0px));
+}
+
+.ds-page-header:where([data-pinned])::before {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: calc(-1 * (var(--ds-page-header-strip) + env(safe-area-inset-top, 0px)));
+  /* Altından geçenin odak halkası da şeridin iki yanından görünmez. */
+  inset-inline: calc(-1 * (var(--ds-offset-focus) + var(--ds-line-width-focus)));
+  block-size: calc(var(--_strip, 0px) + env(safe-area-inset-top, 0px));
+  background-color: var(--ds-ground, var(--ds-page-header-fill));
+  content: '';
+}
+
+.ds-page-header:where([data-stuck]) {
+  pointer-events: none;
+}
+
+.ds-page-header:where([data-stuck]) > :where(.ds-page-header__back, .ds-page-header__action) {
+  pointer-events: auto;
+}
+
+.ds-page-header__line {
+  display: flex;
+  gap: var(--ds-page-header-action-gap);
+  align-items: baseline;
+}
+
+.ds-page-header__note {
+  display: none;
+  flex: 1 1 0;
+  min-inline-size: min-content;
+  color: var(--ds-page-header-text);
+  font: var(--ds-page-header-description);
+}
+
+.ds-page-header__note,
+.ds-page-header:where([data-sticky]) .ds-page-header__description {
+  transition: opacity var(--ds-motion-fade);
+}
+
+.ds-page-header:where(:not([data-stuck])) .ds-page-header__note,
+.ds-page-header:where([data-stuck]) .ds-page-header__description {
+  opacity: 0;
+}
+
+@container (min-width: token(breakpoint.md)) {
+  .ds-page-header__note {
+    display: block;
+  }
+}
+
 @container (min-width: token(breakpoint.lg)) {
   .ds-page-header {
     font: var(--ds-type-title-wide);

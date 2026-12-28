@@ -42,7 +42,7 @@ export function Card({ children, size = 'lg', onPress, selected, disabled, acces
       <TokensContext value={disabled ? inactiveTokens(t) : t}>
         <InkContext value={disabled ? t.card.disabledText : t.text.default}>
           {selectable && <StateLayer under visible={selected} fill={t.card.selectedFill} border={t.card.selectedBorder} line={t.lineWidth.selected} radius={t.card.radius} boxLine={line} />}
-          <View style={selectable && { paddingEnd: t.size.icon.sm + t.space.xs }}>
+          <View style={[styles.content, selectable && { paddingEnd: t.size.icon.sm + t.space.xs }]}>
             <SurfaceContext value={null}>{children}</SurfaceContext>
           </View>
           {selectable && (
@@ -69,4 +69,8 @@ export function Card({ children, size = 'lg', onPress, selected, disabled, acces
   );
 }
 
-const styles = StyleSheet.create({ mark: { position: 'absolute' } });
+const styles = StyleSheet.create({
+  // Yan yana kartlar eşit boydadır. İçteki `Stack grow` o boyu doldurur: butonlar aynı hizada durur.
+  content: { flexGrow: 1 },
+  mark: { position: 'absolute' },
+});
