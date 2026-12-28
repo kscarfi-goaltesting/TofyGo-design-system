@@ -1,0 +1,4 @@
+/* Yazısı ve rengi `internal/field.css` içinde, hazır alanların etiketiyle birliktedir. */
+.ds-label {
+  display: block;
+}
