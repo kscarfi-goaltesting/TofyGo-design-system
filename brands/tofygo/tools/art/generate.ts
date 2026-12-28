@@ -1,11 +1,11 @@
 /**
- * TofyGo'nun çizimlerini, simgelerini ve fontlarını marka kitinden çıkarır:
+ * TofyGo'nun çizimlerini, simgelerini, fontlarını ve seslerini marka kitinden çıkarır:
  *
  *   pnpm --filter @brand/tofygo-tools generate:art && pnpm marka
  *
  * Kit yalnızca okunur. Yazdıkları bu marka klasöründedir: `pictures/`, `logo/`, `character/pose/`, `app-icon/`,
- * `emblem/emblem.svg`, `fonts/` ve `sources.json`. Adları veren JSON dosyalarına dokunmaz. Denemek için başka bir
- * yere yazdırılır: JSON dosyalarını `<klasör>/tofygo` altına kopyala, komutun başına `DS_BRANDS=<klasör>` koy.
+ * `emblem/emblem.svg`, `fonts/`, `sounds/`, `music/` ve `sources.json`. Adları veren JSON dosyalarına dokunmaz. Denemek için
+ * başka bir yere yazdırılır: JSON dosyalarını `<klasör>/tofygo` altına kopyala, komutun başına `DS_BRANDS=<klasör>` koy.
  */
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -14,7 +14,7 @@ import { compareDrawings, fileUri, openBrowser, sizeOf, svgUri } from '../../../
 import { familiesOf } from '../../../../packages/brand/build/art.ts';
 import { writeFonts } from '../../../../packages/brand/build/fonts.ts';
 import { toFlatWebp, toWebp } from '../../../../packages/brand/build/webp.ts';
-import { assertKitCommit, brand, drawings, emblemFile, fontSource, iconFiles, kitRepository, pictures, readKit } from './kit.ts';
+import { assertKitCommit, brand, drawings, emblemFile, fontSource, iconFiles, kitRepository, pictures, readKit, recordings } from './kit.ts';
 import { appearanceLimits, compareGround } from './limits.ts';
 import { sha256, type SourceEntry, type Sources } from './sources.ts';
 import { aspectRatio, prepareSvg, referenceSvg } from './svg.ts';
@@ -78,7 +78,9 @@ for (const drawing of drawings) {
 
   if (drawing.nativeSize !== undefined) {
     const box = nativeBoxFor(ratio, drawing.nativeSize);
-    add(`${path}.webp`, await toFlatWebp(page, svgUri(reference), box.width, box.height), source, `drawn at ${box.width} × ${box.height}, 256 colours, lossless WebP`);
+    // Sahnenin zemini kenara kadar doludur. Kutunun oranı binde bir şaşar; çizim ona gerilmezse kenarda saydam bir çizgi kalır.
+    const drawn = family === 'scene' ? reference.replace('<svg ', '<svg preserveAspectRatio="none" ') : reference;
+    add(`${path}.webp`, await toFlatWebp(page, svgUri(drawn), box.width, box.height), source, `drawn at ${box.width} × ${box.height}, 256 colours, lossless WebP`);
   }
 }
 
@@ -104,7 +106,10 @@ for (const { face: { file }, base, extended, native } of await writeFonts(brand.
   add(`fonts/${file}.ttf`, native, fontSource(file), 'subset: all Latin letters');
 }
 
-// 5. Hepsi hazır olunca yazılır: yarıda kalan üretim klasörü bozmaz. Adı kalmayan çizim silinir.
+// 5. Sesler ve müzik: olduğu gibi. Ne zaman çalacakları ve ölçüleri elle yazılan iki JSON'dadır.
+for (const [file, source] of Object.entries(recordings())) add(file, readKit(source), source, 'copied');
+
+// 6. Hepsi hazır olunca yazılır: yarıda kalan üretim klasörü bozmaz. Adı kalmayan çizim silinir.
 for (const [file, content] of files) {
   mkdirSync(dirname(brand.path(file)), { recursive: true });
   writeFileSync(brand.path(file), content);

@@ -1,0 +1,72 @@
+{
+  "theme": {
+    "file": "tema",
+    "when": "Ana ekran, tanıtım",
+    "duration": 61440,
+    "level": -20,
+    "peak": -5.5
+  },
+  "calm": {
+    "file": "tema-sakin",
+    "when": "Okuma ve dinleme arası, mola",
+    "duration": 30720,
+    "level": -26,
+    "peak": -10
+  },
+  "istanbul": {
+    "file": "istanbul",
+    "when": "İstanbul görevleri",
+    "duration": 30720,
+    "level": -20,
+    "peak": -5.7
+  },
+  "london": {
+    "file": "londra",
+    "when": "Londra görevleri",
+    "duration": 30720,
+    "level": -20.5,
+    "peak": -4.6
+  },
+  "new-york": {
+    "file": "new-york",
+    "when": "New York görevleri",
+    "duration": 30720,
+    "level": -20,
+    "peak": -5.3
+  },
+  "tokyo": {
+    "file": "tokyo",
+    "when": "Tokyo görevleri",
+    "duration": 30720,
+    "level": -21.5,
+    "peak": -6.6
+  },
+  "lisbon": {
+    "file": "lizbon",
+    "when": "Lizbon görevleri",
+    "duration": 30720,
+    "level": -20.5,
+    "peak": -6.8
+  },
+  "cairo": {
+    "file": "kahire",
+    "when": "Kahire görevleri",
+    "duration": 30720,
+    "level": -20.5,
+    "peak": -5.9
+  },
+  "rio": {
+    "file": "rio",
+    "when": "Rio de Janeiro görevleri",
+    "duration": 30720,
+    "level": -20,
+    "peak": -4.7
+  },
+  "seoul": {
+    "file": "seul",
+    "when": "Seul görevleri",
+    "duration": 30720,
+    "level": -21.5,
+    "peak": -7.4
+  }
+}

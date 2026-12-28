@@ -3,12 +3,10 @@
  *   pnpm --filter @brand/tofygo-tools generate:motion               → hepsi, yaklaşık 2 dakika işlemci süresi
  *   pnpm --filter @brand/tofygo-tools generate:motion walk correct  → yalnızca adı verilenler
  * Yazdıkları: `character/` ve `emblem/` içinde `lottie/`, `svg/`, `still/`, bir de iki JSON'daki ölçüler: süre, kare sayısı, duran kare.
- * Ad, cümle, ses ve vuruş anları JSON'a elle yazılır. Paketin dosyaları bunlardan çıkar: ardından `pnpm marka`.
- * Hepsi üretilirken sesler de marka deposundan yenilenir. Depo yoksa duran ses dosyaları kalır.
+ * Ad, cümle, an ve vuruş yerleri JSON'a elle yazılır. Paketin dosyaları bunlardan çıkar: ardından `pnpm marka`.
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
-import { join } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { gzipSync } from 'node:zlib';
 import { PNG } from 'pngjs';
@@ -16,7 +14,7 @@ import type { MotionEntry } from '../../../../packages/brand/build/read.ts';
 import { openBrowser, openPlayer, renderCells } from './browser.ts';
 import type { Motion } from './ir.ts';
 import { toLottie } from './lottie.ts';
-import { type Entry, brand, kit, measuresOf, pick } from './motions.ts';
+import { type Entry, brand, measuresOf, pick } from './motions.ts';
 import { liveSvg, stillSvg } from './svg.ts';
 
 const names = process.argv.slice(2);
@@ -75,17 +73,6 @@ for (const folder of ['character', 'emblem'] as const) {
   const file = JSON.parse(readFileSync(brand.path(folder, `${folder}.json`), 'utf8')) as { motions: Record<string, MotionEntry> };
   for (const [entry, motion] of drawn) if (entry.folder === folder) Object.assign(file.motions[entry.name]!, measuresOf(motion));
   save(`${folder}/${folder}.json`, `${JSON.stringify(file, null, 2)}\n`);
-}
-
-// m4a (AAC) iOS'ta, Android'de ve bütün tarayıcılarda çalar. ogg yüzde 14 küçüktür ama eski iPhone ve iPad'de çalmaz.
-const recordings = join(kit, 'site/kit/ses/m4a');
-if (names.length === 0 && existsSync(recordings)) {
-  const sources = readdirSync(recordings, { recursive: true, encoding: 'utf8' });
-  for (const file of new Set(Object.values(brand.sounds!).flatMap((sound) => sound.files))) {
-    const source = sources.find((path) => path.endsWith(`/TofyGo-ses-${file}.m4a`));
-    if (!source) throw new Error(`Marka deposunda ses yok: ${file}`);
-    save(`sounds/${file}.m4a`, readFileSync(join(recordings, source)));
-  }
 }
 
 console.log(changed ? `\n${changed} dosya değişti. Sırada: pnpm marka` : '\nDeğişen dosya yok.');

@@ -1,8 +1,8 @@
 {
   "name": "@ds/motion",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Karakterin 16 hareketi, amblemin hareketleri ve sesler: Lottie, canlı SVG, duran kare, m4a ve liste dosyası. Dosyalar markadan üretilir.",
+  "description": "Karakterin 16 hareketi ve amblemin hareketleri: Lottie, canlı SVG, duran kare ve liste dosyası. Dosyalar markadan üretilir.",
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": false,
@@ -16,7 +16,6 @@
     "./dotlottie/*": "./generated/assets/dotlottie/*",
     "./svg/*": "./generated/assets/svg/*",
     "./still/*": "./generated/assets/still/*",
-    "./sound/*": "./generated/assets/sound/*",
     "./native": {
       "types": "./native/index.d.ts",
       "react-native": "./generated/native/index.js",
@@ -31,11 +30,6 @@
       "types": "./native/stills.d.ts",
       "react-native": "./generated/native/stills.js",
       "default": "./generated/native/stills.web.js"
-    },
-    "./native/sounds": {
-      "types": "./native/sounds.d.ts",
-      "react-native": "./generated/native/sounds.js",
-      "default": "./generated/native/sounds.web.js"
     },
     "./metro": {
       "types": "./metro.d.cts",
@@ -58,7 +52,6 @@
       "./dotlottie/*": "./generated/assets/dotlottie/*",
       "./svg/*": "./generated/assets/svg/*",
       "./still/*": "./generated/assets/still/*",
-      "./sound/*": "./generated/assets/sound/*",
       "./native": {
         "types": "./native/index.d.ts",
         "react-native": "./generated/native/index.js",
@@ -73,11 +66,6 @@
         "types": "./native/stills.d.ts",
         "react-native": "./generated/native/stills.js",
         "default": "./generated/native/stills.web.js"
-      },
-      "./native/sounds": {
-        "types": "./native/sounds.d.ts",
-        "react-native": "./generated/native/sounds.js",
-        "default": "./generated/native/sounds.web.js"
       },
       "./metro": {
         "types": "./metro.d.cts",

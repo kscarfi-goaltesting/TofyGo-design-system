@@ -3,7 +3,7 @@
  * Adları marka klasörü verir (pictures.json, character.json, logo.json); burada kitteki karşılıkları ve küçültme ayarları durur.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { familiesOf } from '../../../../packages/brand/build/art.ts';
 import { readBrand, root } from '../../../../packages/brand/build/read.ts';
@@ -60,6 +60,8 @@ interface Named<F extends string> {
 export interface Drawing extends Named<Family> {
   readonly simplify?: Simplify;
   readonly crop?: Crop;
+  /** Üstten ve alttan kırpılan birim; yanlardan orana göre. Kitteki sahnelerin son satırında ve sütununda alttaki zemin görünür. */
+  readonly trim?: number;
   /** Çizimden tek parça alınıyorsa: ilk çizim öğesi olan simge ve kutusu. */
   readonly part?: 'icon';
   /** Özgünle karşılaştırılırken en uzun kenar (piksel). */
@@ -74,10 +76,10 @@ export interface Picture extends Named<'emblem-window' | 'teaching'> {
   readonly height: number;
 }
 
-/** Ailenin marka klasöründeki her adı için bir kaynak. */
+/** Ailenin marka klasöründeki her çizimi için bir kaynak. Adı başka bir dosyayı gösteriyorsa kaynak o dosyadır. */
 function all<F extends string, T>(family: F, settings: (name: string) => T): (T & Omit<Named<F>, 'source'>)[] {
-  const { names, from } = familiesOf(brand).find(({ name }) => name === family)!;
-  return names.map((name) => ({ family, name, path: `${from}/${name}`, ...settings(name) }));
+  const { names, files, from } = familiesOf(brand).find(({ name }) => name === family)!;
+  return [...new Set(names.map((name) => files?.[name] ?? name))].map((name) => ({ family, name, path: `${from}/${name}`, ...settings(name) }));
 }
 /** Adın kitteki karşılığı. Yeni ad önce buradaki tabloya eklenir. */
 function inKit(files: Readonly<Record<string, string>>, name: string): string {
@@ -155,8 +157,8 @@ export const drawings: readonly Drawing[] = [
   ...all('printed-stamp', (name) => ({ source: `damga/TofyGo-damga-${inKit(cityFiles, name)}.svg`, ...stampSimplify(name), compareSize: 800, nativeSize: 720 })),
   ...all('scene', (name) => ({
     ...(name in cityFiles
-      ? { source: `sahne/TofyGo-sahne-${inKit(cityFiles, name)}.svg`, simplify: { tolerance: 0.3, grid: 2 } }
-      : { source: `sahne/TofyGo-${inKit({ 'night-train': 'gece-treni', 'world-map': 'dunya-haritasi' }, name)}.svg`, simplify: { tolerance: 0.45, grid: 1.5 } }),
+      ? { source: `sahne/TofyGo-sahne-${inKit(cityFiles, name)}.svg`, simplify: { tolerance: 0.3, grid: 2 }, trim: 3 }
+      : { source: `sahne/TofyGo-${inKit({ 'night-train': 'gece-treni', 'world-map': 'dunya-haritasi' }, name)}.svg`, simplify: { tolerance: 0.45, grid: 1.5 }, trim: 4.5 }),
     compareSize: 1672,
     nativeSize: 1674,
   })),
@@ -190,6 +192,22 @@ export const iconFiles: Readonly<Record<string, string>> = {
   'icon-maskable-192.png': 'favicon/icon-maskable-192.png',
   'icon-maskable-512.png': 'favicon/icon-maskable-512.png',
 };
+
+/**
+ * Sesler ve müzik, marka klasöründeki adlarıyla. Olduğu gibi kopyalanır: `.m4a` (AAC) iPhone'da, Android'de ve bütün tarayıcılarda çalar.
+ * `.ogg` beşte bir küçüktür ama eski iPhone ve iPad'de çalmaz.
+ */
+export function recordings(): Record<string, string> {
+  const inside = readdirSync(join(kitRoot, 'ses/m4a'), { recursive: true, encoding: 'utf8' });
+  const sourceOf = (file: string): string => {
+    const found = inside.find((path) => path.endsWith(`/TofyGo-${file}.m4a`));
+    if (!found) throw new Error(`Kitte ses yok: TofyGo-${file}.m4a`);
+    return `ses/m4a/${found}`;
+  };
+  const sounds = new Set(Object.values(brand.sounds ?? {}).flatMap(({ files }) => files));
+  const music = Object.values(brand.music ?? {}).map(({ file }) => file);
+  return Object.fromEntries([...[...sounds].map((file) => [`sounds/${file}.m4a`, sourceOf(`ses-${file}`)]), ...music.map((file) => [`music/${file}.m4a`, sourceOf(`muzik-${file}`)])]);
+}
 
 /** Pati izi. Sayıları emblem/emblem.json içindedir. */
 export const emblemFile = 'pati/TofyGo-pati-koyu.svg';

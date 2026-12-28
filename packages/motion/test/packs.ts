@@ -1,4 +1,4 @@
-// Denenen hareket paketleri: depodaki her markanınki ve karakteri, amblemi, sesi olmayan bir uydurmanınki.
+// Denenen hareket paketleri: depodaki her markanınki ve karakteri, amblemi olmayan bir uydurmanınki.
 // Yayımlanan pakette olduğu gibi kod aynıdır, yalnızca `generated` klasörü değişir.
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -55,14 +55,14 @@ async function packOf(name: string, brand: Brand, dir: string, brandDir: string)
   return { name, brand, dir, manifest: JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')) as MotionManifest, motion: web.motion, read: { web: web.read, native: native.read }, said };
 }
 
-/** Adı ve renkleri varsayılan markanındır; karakteri, amblemi, sesi ve kendi sözü yoktur. */
-const mute: Brand = { ...readBrand(defaultBrand), character: undefined, emblem: undefined, sounds: undefined, messages: { en: {}, tr: {} } };
-const folder = mkdtempSync(join(tmpdir(), 'ds-motion-mute-'));
+/** Adı ve renkleri varsayılan markanındır; karakteri, amblemi ve kendi sözü yoktur. */
+const still: Brand = { ...readBrand(defaultBrand), character: undefined, emblem: undefined, messages: { en: {}, tr: {} } };
+const folder = mkdtempSync(join(tmpdir(), 'ds-motion-still-'));
 after(() => rmSync(folder, { recursive: true, force: true }));
-writeFiles(join(folder, 'motion'), motionFiles(mute));
-writeFiles(join(folder, 'brand'), runtimeFiles(mute));
+writeFiles(join(folder, 'motion'), motionFiles(still));
+writeFiles(join(folder, 'brand'), runtimeFiles(still));
 
 export const packs: readonly Pack[] = await Promise.all([
   ...brandIds().map((id) => packOf(id, readBrand(id), outputOf(id, 'motion'), outputOf(id, 'brand'))),
-  packOf('hareketsiz ve sessiz marka', mute, join(folder, 'motion'), join(folder, 'brand')),
+  packOf('hareketsiz marka', still, join(folder, 'motion'), join(folder, 'brand')),
 ]);

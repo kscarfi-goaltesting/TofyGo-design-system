@@ -5,9 +5,10 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { crc32, gzipSync, inflateRawSync } from 'node:zlib';
+import { marginsOf } from '../../brand/build/margins.ts';
 import type { Brand } from '../../brand/build/read.ts';
 import { outputOf } from '../../brand/build/write.ts';
-import { characterMotionNames, soundNames, type CharacterMotion, type SoundName } from '../../brand/src/names.ts';
+import { characterMotionNames, momentNames, type CharacterMotion } from '../../brand/src/names.ts';
 import type { EmblemMotion } from '../src/types.ts';
 import { packs } from './packs.ts';
 
@@ -104,10 +105,9 @@ for (const { name: pack, brand, dir, manifest, motion, read, said } of packs) {
   const bytes = (path: string): Buffer => readFileSync(join(dir, path));
   const text = (path: string): string => bytes(path).toString();
   const lottieOf = (name: string): Lottie => JSON.parse(text(`assets/lottie/${clipOf((characterNames as string[]).includes(name) ? 'character' : 'emblem', name)}.json`)) as Lottie;
-  // Karakteri, amblemi ya da sesi olmayan markada bu listeler boştur; aşağıda paketteki karşılıklarının da boş olduğu denetlenir.
+  // Karakteri ya da amblemi olmayan markada bu listeler boştur; aşağıda paketteki karşılıklarının da boş olduğu denetlenir.
   const characterNames: CharacterMotion[] = brand.character ? [...characterMotionNames] : [];
   const emblemNames = Object.keys(brand.emblem?.motions ?? {}) as EmblemMotion[];
-  const recordingsOf = (name: SoundName): string[] => brand.sounds?.[name]?.files ?? [];
   /** Adın markanın klasöründeki klibi: kendi dosyası yoksa `file` ile gösterilen. Birkaç ad aynı klibi paylaşabilir. */
   const clipOf = (folder: 'character' | 'emblem', name: string): string => {
     const { file } = brand[folder]!.motions![name]!;
@@ -118,18 +118,16 @@ for (const { name: pack, brand, dir, manifest, motion, read, said } of packs) {
     assert.deepEqual(manifest.motions.map((m) => m.name), [...characterNames, ...emblemNames]);
     assert.deepEqual(Object.keys(motion.characterMotions), characterNames);
     assert.deepEqual(Object.keys(motion.emblemMotions), emblemNames);
-    assert.deepEqual(manifest.sounds.map((s) => s.name), [...soundNames]);
-    assert.deepEqual(Object.keys(motion.sounds), [...soundNames]);
-    for (const { name, sound } of manifest.motions) assert.ok(sound === undefined || (soundNames as readonly string[]).includes(sound), `${name}: "${sound}" diye bir ses adı yok`);
+    for (const { name, moment } of manifest.motions) assert.ok(moment === undefined || (momentNames as readonly string[]).includes(moment), `${name}: "${moment}" diye bir an yok`);
   });
 
-  test(`${pack}: native girişi hiçbir hareket ya da ses verisine bağlı değil`, () => {
+  test(`${pack}: native girişi hiçbir hareket verisine bağlı değil`, () => {
     // Metro parça ayırmaz: buradan ulaşılan her dosya uygulamanın içine girer.
     assert.deepEqual(read.native, ['generated/index.js', 'src/index.native.ts', 'src/shared.ts']);
     for (const path of read.native) assert.doesNotMatch(readFileSync(join(import.meta.dirname, '..', path), 'utf8'), /\bimport\(|\brequire\(/, path);
   });
 
-  test(`${pack}: giriş dosyası hiçbir hareketi ve sesi baştan yüklemez`, () => {
+  test(`${pack}: giriş dosyası hiçbir hareketi baştan yüklemez`, () => {
     assert.deepEqual(read.web, ['generated/files.js', 'generated/index.js', 'src/index.ts', 'src/shared.ts']);
   });
 
@@ -139,15 +137,12 @@ for (const { name: pack, brand, dir, manifest, motion, read, said } of packs) {
     // Birkaç adın paylaştığı klip pakete bir kez girer.
     const characterClips = [...new Set(characterNames.map((name) => clipOf('character', name)))];
     const clips = [...characterClips, ...new Set(emblemNames.map((name) => clipOf('emblem', name)))];
-    const recordings = [...new Set(soundNames.flatMap(recordingsOf))];
     assert.deepEqual(listing('assets/lottie'), expected(clips, '.json'));
     assert.deepEqual(listing('assets/dotlottie'), expected(clips, '.lottie'));
     assert.deepEqual(listing('assets/svg'), expected(clips, '.svg'));
     assert.deepEqual(listing('assets/still'), expected(clips, '.svg', '.png'));
-    assert.deepEqual(listing('assets/sound'), expected(recordings, '.m4a'));
     assert.deepEqual(listing('data/lottie'), expected(clips, '.js'));
     assert.deepEqual(listing('data/still'), expected(characterClips, '.js'));
-    assert.deepEqual(listing('data/sound'), expected(recordings, '.js'));
   });
 
   for (const { name, files, size: listed, ...entry } of manifest.motions) {
@@ -156,8 +151,10 @@ for (const { name: pack, brand, dir, manifest, motion, read, said } of packs) {
 
     test(`${pack}, ${name}: süre, boyut ve dosyalar listeyle aynı`, () => {
       const { file, use, avoid, ...info } = brand[folder]!.motions![name]!;
-      assert.deepEqual(entry, { ...info, use, avoid, ...(file && { brandFile: file }) });
-      assert.deepEqual((isCharacter ? motion.characterMotions : motion.emblemMotions)[name as never], { ...info, file: file ?? name });
+      // Karakterin kenar payı markanın listesinde yazmaz, paketteki duruş görüntüsünden ölçülür.
+      const measured = isCharacter ? { trim: marginsOf(bytes(`assets/${files.png}`)) } : {};
+      assert.deepEqual(entry, { ...info, ...measured, use, avoid, ...(file && { brandFile: file }) });
+      assert.deepEqual((isCharacter ? motion.characterMotions : motion.emblemMotions)[name as never], { ...info, ...measured, file: file ?? name });
       const clip = clipOf(folder, name);
       assert.deepEqual(files, { lottie: `lottie/${clip}.json`, dotLottie: `dotlottie/${clip}.lottie`, svg: `svg/${clip}.svg`, still: `still/${clip}.svg`, png: `still/${clip}.png` });
       for (const [path, source] of [[files.lottie, `lottie/${clip}.json`], [files.svg, `svg/${clip}.svg`], [files.still, `still/${clip}.svg`], [files.png, `still/${clip}.png`]] as const)
@@ -283,34 +280,14 @@ for (const { name: pack, brand, dir, manifest, motion, read, said } of packs) {
       else await assert.rejects(motion.loadEmblemMotion(name), missing, name);
   });
 
-  test(`${pack}: sesler çeşitleri sırayla verir, dosyası olmayan ad sessizdir`, async () => {
-    for (const [at, name] of soundNames.entries()) {
-      const files = recordingsOf(name);
-      const { name: _, size: total, ...listed } = manifest.sounds[at]!;
-      const info = motion.sounds[name];
-      assert.deepEqual(info, files.length ? brand.sounds![name] : { ...info, files: [], duration: 0, audible: 0 }, name);
-      assert.deepEqual(listed, { ...info, files: files.map((file) => `sound/${file}.m4a`) }, name);
-      assert.equal(total, files.reduce((sum, file) => sum + bytes(`assets/sound/${file}.m4a`).length, 0), name);
-      if (files.length === 0) assert.equal(await motion.loadSound(name), undefined, name);
-      else assert.ok(info.kind !== '' && info.gain > 0 && info.gain <= 1 && info.audible > 0 && info.audible <= info.duration, `${name}: türü, kazancı ya da süresi yanlış`);
-      for (const file of files.length ? [...files, files[0]!] : []) {
-        const url = await motion.loadSound(name);
-        const content = bytes(`assets/sound/${file}.m4a`);
-        assert.equal(url, `data:audio/mp4;base64,${content.toString('base64')}`, `${name} → ${file}`);
-        assert.equal(content.toString('latin1', 4, 8), 'ftyp', file);
-      }
-    }
-  });
-
   test(`${pack}: native ve web girişlerinde her ad var, her yol duruyor`, async () => {
     const doors: Record<string, Record<string, readonly string[]>> = {
       motions: { characterMotionSources: characterNames, emblemMotionSources: emblemNames },
       stills: { characterStillSources: characterNames },
-      sounds: { soundSources: soundNames },
     };
     for (const [door, lists] of Object.entries(doors)) {
       const native = text(`native/${door}.js`);
-      const web = (await import(pathToFileURL(join(dir, `native/${door}.web.js`)).href)) as Record<string, Record<string, { uri: string } | { uri: string }[]>>;
+      const web = (await import(pathToFileURL(join(dir, `native/${door}.web.js`)).href)) as Record<string, Record<string, { uri: string }>>;
       assert.deepEqual(Object.keys(web), Object.keys(lists), door);
       for (const [list, names] of Object.entries(lists)) {
         const body = native.split(`export const ${list} = {`)[1]?.split('\n};')[0];
@@ -319,12 +296,12 @@ for (const { name: pack, brand, dir, manifest, motion, read, said } of packs) {
         assert.deepEqual(getters.map((m) => m[1]), [...names], `${door}.js ${list}`);
         assert.deepEqual(Object.keys(web[list]!), [...names], `${door}.web.js ${list}`);
         for (const [, name = '', value = ''] of getters) {
-          const clip = door === 'sounds' ? '' : clipOf(list.startsWith('character') ? 'character' : 'emblem', name);
-          const files = door === 'sounds' ? recordingsOf(name as SoundName).map((file) => `sound/${file}.m4a`) : [door === 'stills' ? `still/${clip}.png` : `dotlottie/${clip}.lottie`];
-          assert.deepEqual([...value.matchAll(/require\('([^']+)'\)/g)].map((m) => m[1]), files.map((file) => `../assets/${file}`), `${door}.js ${name}`);
-          const played = files.map((file) => file.replace(/^dotlottie\/(.*)\.lottie$/, 'lottie/$1.json'));
-          assert.deepEqual([web[list]![name]!].flat().map(({ uri }) => fileURLToPath(uri)), played.map((file) => join(dir, 'assets', file)), `${door}.web.js ${name}`);
-          for (const file of [...files, ...played]) assert.ok(existsSync(join(dir, 'assets', file)), file);
+          const clip = clipOf(list.startsWith('character') ? 'character' : 'emblem', name);
+          const file = door === 'stills' ? `still/${clip}.png` : `dotlottie/${clip}.lottie`;
+          assert.equal(value, `require('../assets/${file}')`, `${door}.js ${name}`);
+          const played = file.replace(/^dotlottie\/(.*)\.lottie$/, 'lottie/$1.json');
+          assert.equal(fileURLToPath(web[list]![name]!.uri), join(dir, 'assets', played), `${door}.web.js ${name}`);
+          for (const each of [file, played]) assert.ok(existsSync(join(dir, 'assets', each)), each);
         }
       }
     }

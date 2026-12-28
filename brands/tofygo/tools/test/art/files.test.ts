@@ -1,4 +1,4 @@
-// Marka klasöründeki çizim, simge ve fontlar kitten çıktıkları gibi mi duruyor? Listesi: sources.json
+// Marka klasöründeki çizim, simge, font ve sesler kitten çıktıkları gibi mi duruyor? Listesi: sources.json
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -27,7 +27,7 @@ test('liste klasördeki dosyalarla aynı, hiçbiri elle değişmemiş', () => {
   assert.equal(repository, kitRepository);
   assert.ok(commit.startsWith(kitCommit));
   // JSON dosyaları elle yazılır, fonts.css üç fontun ortak dosyasıdır; tek bir kaynakları yoktur.
-  const found = ['app-icon', 'character/pose', 'fonts', 'logo', 'pictures'].flatMap(filesIn).filter((file) => !/\.(?:json|css)$/.test(file));
+  const found = ['app-icon', 'character/pose', 'fonts', 'logo', 'music', 'pictures', 'sounds'].flatMap(filesIn).filter((file) => !/\.(?:json|css)$/.test(file));
   assert.deepEqual([...found, 'emblem/emblem.svg'].sort(), files.map(({ file }) => file).sort());
   for (const entry of files) {
     const bytes = readFileSync(brand.path(entry.file));

@@ -1,4 +1,4 @@
-import type { SoundName } from '@ds/brand/names';
+import type { MomentName } from '@ds/brand/names';
 import type { emblemMotionNames } from '../generated/index.js';
 
 export interface MotionInfo {
@@ -10,7 +10,7 @@ export interface MotionInfo {
   frames: number;
   /** En anlamlı kare: azaltılmış harekette bu duruş gösterilir. */
   stillFrame: number;
-  /** Hareketin vurduğu anlar, ms: ses ve titreşim burada başlar. Döngüde ses yalnızca ilk turda çalar; adım sesi her turda. */
+  /** Hareketin vurduğu yerler, ms: anı burada başlar. Döngüde an yalnızca ilk turda istenir; adımınki her turda. */
   cues: readonly number[];
   /** Duruşu tek cümleyle anlatır. */
   alt: { en: string; tr: string };
@@ -19,31 +19,25 @@ export interface MotionInfo {
 export interface CharacterMotionInfo extends MotionInfo {
   /** Markanın dosya adı. `assets/` altındaki dosyalar bu paketin adıyla (`hello.json`) durur. */
   file: string;
-  /** Hareketle birlikte istenen ses. Yoksa hareket sessizdir. */
-  sound?: SoundName;
+  /** Hareketle birlikte istenen an. Yoksa hareket sessizdir. */
+  moment?: MomentName;
+  /** Duruşun karedeki saydam payı, karenin oranı olarak. Markanın çiziminden ölçülür; bileşen kırpar, ayaklar satıra basar. */
+  trim: { top: number; end: number; bottom: number; start: number };
+  /** Karakter bu harekette öbürlerindekinden küçük ya da kayık duruyorsa farkı: boyun oranı ve kayması, karenin oranı olarak. Koluna ya da zıplamasına yer açan harekette olur. */
+  stand?: Stand;
+}
+
+/** Karakterin karedeki boyu ve yeri: 1 ve 0, öbür hareketlerdeki gibidir. */
+export interface Stand {
+  scale: number;
+  x: number;
+  y: number;
 }
 
 /** Amblemin hareketleri: dört parçanın dolması, bekleme, damganın basılması. Listeyi marka verir. */
 export type EmblemMotion = (typeof emblemMotionNames)[number];
 export interface EmblemMotionInfo extends MotionInfo {
   file: string;
-}
-
-export interface SoundInfo {
-  /** Çeşitler. Birden fazlaysa sırayla çalınır. Boşsa marka bu anı sessiz bırakmıştır. */
-  files: readonly string[];
-  /** Ses neyden çıkar: tahta, kâğıt, mürekkep, ses gibi. Öbekleri marka adlandırır. */
-  kind: string;
-  /** Dosyanın hazırlandığı düzey, LUFS. Kelime sesi −16'dır; her efekt ona göre kısıktır. */
-  level: number;
-  /** Çalarken verilecek kazanç, 0-1. Dosyalar düzeyine göre hazır olduğu için 1'dir: ayrıca kısma. */
-  gain: number;
-  /** Dosyanın süresi, ms */
-  duration: number;
-  /** Duyulan kısmın süresi, ms */
-  audible: number;
-  /** Ne zaman çalar */
-  when: string;
 }
 
 export interface MotionSize {
@@ -55,7 +49,10 @@ export interface MotionManifestEntry extends MotionInfo {
   name: string;
   /** Markanın dosya adı */
   brandFile?: string;
-  sound?: string;
+  moment?: string;
+  /** Yalnızca karakterin hareketinde vardır. */
+  trim?: CharacterMotionInfo['trim'];
+  stand?: Stand;
   use: string;
   avoid: string;
   files: { lottie: string; dotLottie: string; svg: string; still: string; png: string };
@@ -65,5 +62,4 @@ export interface MotionManifestEntry extends MotionInfo {
 /** `manifest.json`: araçlar ve belge için. Uygulama kodu `characterMotions` listesini okur. */
 export interface MotionManifest {
   motions: readonly MotionManifestEntry[];
-  sounds: readonly (SoundInfo & { name: string; size: number })[];
 }

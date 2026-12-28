@@ -3,14 +3,17 @@
     "files": [
       "dokun"
     ],
-    "kind": "paper",
+    "kind": "wood",
     "level": -38,
     "gain": 1,
     "duration": 156,
     "audible": 22,
+    "beats": [
+      0
+    ],
     "when": "Her dokunuş"
   },
-  "button": {
+  "press": {
     "files": [
       "buton"
     ],
@@ -19,6 +22,9 @@
     "gain": 1,
     "duration": 230,
     "audible": 101,
+    "beats": [
+      0
+    ],
     "when": "Ana buton"
   },
   "select": {
@@ -30,6 +36,9 @@
     "gain": 1,
     "duration": 203,
     "audible": 65,
+    "beats": [
+      0
+    ],
     "when": "Şık ya da kart seçimi"
   },
   "back": {
@@ -41,6 +50,10 @@
     "gain": 1,
     "duration": 269,
     "audible": 161,
+    "beats": [
+      20,
+      80
+    ],
     "when": "Bir önceki ekran"
   },
   "screen-change": {
@@ -58,44 +71,60 @@
     "files": [
       "anahtar-acik"
     ],
-    "kind": "paper",
+    "kind": "wood",
     "level": -31,
     "gain": 1,
     "duration": 234,
     "audible": 93,
+    "beats": [
+      0,
+      68
+    ],
     "when": "Ayar açıldı"
   },
   "switch-off": {
     "files": [
       "anahtar-kapali"
     ],
-    "kind": "paper",
+    "kind": "wood",
     "level": -31,
     "gain": 1,
     "duration": 235,
     "audible": 98,
+    "beats": [
+      0,
+      68
+    ],
     "when": "Ayar kapandı"
   },
-  "mic-on": {
+  "your-turn": {
     "files": [
       "mikrofon-acik"
     ],
-    "kind": "wood",
+    "kind": "ink",
     "level": -26,
     "gain": 1,
     "duration": 354,
     "audible": 206,
-    "when": "Kayıt başladı"
+    "beats": [
+      0,
+      120
+    ],
+    "when": "Sıra sende: bitince mikrofon açılır"
   },
-  "mic-off": {
+  "recorded": {
     "files": [
       "mikrofon-kapali"
     ],
-    "kind": "wood",
+    "kind": "ink",
     "level": -26,
     "gain": 1,
     "duration": 364,
     "audible": 202,
+    "beats": [
+      0,
+      120
+    ],
     "when": "Kayıt bitti"
   },
   "correct": {
@@ -110,6 +139,10 @@
     "gain": 1,
     "duration": 1054,
     "audible": 421,
+    "beats": [
+      0,
+      116
+    ],
     "when": "Doğru cevap"
   },
   "not-yet": {
@@ -121,6 +154,9 @@
     "gain": 1,
     "duration": 561,
     "audible": 260,
+    "beats": [
+      0
+    ],
     "when": "Henüz değil"
   },
   "hint": {
@@ -132,6 +168,11 @@
     "gain": 1,
     "duration": 1155,
     "audible": 680,
+    "beats": [
+      0,
+      88,
+      268
+    ],
     "when": "İpucu açıldı"
   },
   "skill-reading": {
@@ -143,6 +184,9 @@
     "gain": 1,
     "duration": 1314,
     "audible": 608,
+    "beats": [
+      200
+    ],
     "when": "Reading görevi bitti"
   },
   "skill-listening": {
@@ -154,6 +198,9 @@
     "gain": 1,
     "duration": 1113,
     "audible": 507,
+    "beats": [
+      200
+    ],
     "when": "Listening görevi bitti"
   },
   "skill-speaking": {
@@ -165,6 +212,9 @@
     "gain": 1,
     "duration": 1085,
     "audible": 531,
+    "beats": [
+      200
+    ],
     "when": "Speaking görevi bitti"
   },
   "skill-writing": {
@@ -176,6 +226,9 @@
     "gain": 1,
     "duration": 1230,
     "audible": 576,
+    "beats": [
+      200
+    ],
     "when": "Writing görevi bitti"
   },
   "ink": {
@@ -187,6 +240,11 @@
     "gain": 1,
     "duration": 398,
     "audible": 239,
+    "beats": [
+      0,
+      84,
+      168
+    ],
     "when": "XP kazanıldı"
   },
   "stamp": {
@@ -198,6 +256,9 @@
     "gain": 1,
     "duration": 861,
     "audible": 196,
+    "beats": [
+      0
+    ],
     "when": "Damga basıldı"
   },
   "task-done": {
@@ -209,6 +270,11 @@
     "gain": 1,
     "duration": 1408,
     "audible": 649,
+    "beats": [
+      0,
+      160,
+      320
+    ],
     "when": "Görev bitti"
   },
   "city-done": {
@@ -220,6 +286,15 @@
     "gain": 1,
     "duration": 3064,
     "audible": 1499,
+    "from": 760,
+    "beats": [
+      760,
+      1080,
+      1232,
+      1380,
+      1536,
+      1700
+    ],
     "when": "Şehir bitti"
   },
   "passport-open": {
@@ -242,6 +317,10 @@
     "gain": 1,
     "duration": 208,
     "audible": 114,
+    "beats": [
+      0,
+      84
+    ],
     "when": "Kart döndü (Flashcards, Memory Game)"
   },
   "match": {
@@ -253,17 +332,24 @@
     "gain": 1,
     "duration": 1028,
     "audible": 433,
+    "beats": [
+      0,
+      36
+    ],
     "when": "Çift eşleşti (Match the Words)"
   },
   "letter": {
     "files": [
       "harf"
     ],
-    "kind": "paper",
+    "kind": "wood",
     "level": -33,
     "gain": 1,
     "duration": 179,
     "audible": 41,
+    "beats": [
+      0
+    ],
     "when": "Harf yerleşti (Spell Sprint)"
   },
   "object-found": {
@@ -275,6 +361,11 @@
     "gain": 1,
     "duration": 945,
     "audible": 485,
+    "beats": [
+      0,
+      68,
+      152
+    ],
     "when": "Nesne bulundu (Hidden Objects)"
   },
   "character-hello": {
@@ -352,6 +443,11 @@
     "gain": 1,
     "duration": 1366,
     "audible": 893,
+    "beats": [
+      0,
+      128,
+      588
+    ],
     "when": "Tofy şehir bitince zıplıyor"
   },
   "character-high-five": {
@@ -363,6 +459,9 @@
     "gain": 1,
     "duration": 887,
     "audible": 280,
+    "beats": [
+      0
+    ],
     "when": "Tofy pati çakıyor"
   },
   "character-walk": {
@@ -377,6 +476,9 @@
     "gain": 1,
     "duration": 163,
     "audible": 36,
+    "beats": [
+      0
+    ],
     "when": "Tofy adım atıyor, 480 ms arayla"
   },
   "signature": {
@@ -388,6 +490,13 @@
     "gain": 1,
     "duration": 2210,
     "audible": 1325,
+    "beats": [
+      0,
+      240,
+      480,
+      720,
+      960
+    ],
     "when": "Video sonu ve reklam"
   },
   "signature-short": {
@@ -399,7 +508,14 @@
     "gain": 1,
     "duration": 1712,
     "audible": 841,
-    "when": "Uygulama açılışı ve kısa video"
+    "beats": [
+      0,
+      120,
+      240,
+      360,
+      480
+    ],
+    "when": "Kısa video"
   },
   "app-open": {
     "files": [
@@ -410,9 +526,18 @@
     "gain": 1,
     "duration": 1970,
     "audible": 1188,
+    "beats": [
+      56,
+      200,
+      400,
+      508,
+      624,
+      708,
+      864
+    ],
     "when": "Logo açılış hareketi"
   },
-  "notification": {
+  "notice": {
     "files": [
       "bildirim"
     ],

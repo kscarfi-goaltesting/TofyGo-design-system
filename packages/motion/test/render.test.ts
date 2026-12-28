@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import type { Page } from 'playwright';
 import { launch } from '../../icons/build/lib/browser.ts';
+import type { Stand } from '../src/types.ts';
 import { packs } from './packs.ts';
 
 const SIZE = 512;
@@ -16,7 +17,7 @@ const COLUMNS = moments.length;
 const LIMIT = Math.round(SIZE * SIZE * 0.001);
 
 /** Tek dosya: Lottie bir karede, SVG bir saniyede ya da PNG. */
-type Cell = { lottie: object; frame: number } | { svg: string; time?: number } | { png: string };
+type Cell = { lottie: object; frame: number; stand?: Stand | undefined } | { svg: string; time?: number } | { png: string };
 
 const player = readFileSync(createRequire(import.meta.url).resolve('lottie-web/build/player/lottie_light.min.js'), 'utf8');
 const browser = await launch(['--force-color-profile=srgb']);
@@ -59,7 +60,10 @@ async function draw(page: Page, cells: Cell[]): Promise<Buffer> {
           }
         }
       } else {
-        const animation = lottie.loadAnimation({ container: box, renderer: 'svg', loop: false, autoplay: false, animationData: structuredClone(cell.lottie) });
+        const layer = box.appendChild(document.createElement('div'));
+        // Karakter öbür hareketlerdeki boyuna ve yerine geri getirilir.
+        layer.style.cssText = `width:100%;height:100%;${cell.stand ? `transform:scale(${1 / cell.stand.scale}) translate(${-100 * cell.stand.x}%,${-100 * cell.stand.y}%)` : ''}`;
+        const animation = lottie.loadAnimation({ container: layer, renderer: 'svg', loop: false, autoplay: false, animationData: structuredClone(cell.lottie) });
         for (const event of ['data_failed', 'error']) animation.addEventListener(event, () => failed.push(`Lottie: ${event}`));
         animation.goToAndStop(cell.frame, true);
       }
@@ -121,3 +125,17 @@ for (const { name: pack, dir, manifest } of packs)
       for (const part of [0, 0.3, 0.7]) assert.ok((await draw(reduced, [{ svg: live, time: (part * duration) / 1000 }])).equals(expected), `${part * duration} ms`);
     });
   }
+
+for (const { name: pack, dir, manifest } of packs) {
+  const lottieOf = (path: string) => JSON.parse(readFileSync(join(dir, 'assets', path)).toString()) as object;
+  const breathe = manifest.motions.find(({ name }) => name === 'breathe');
+  const standing = manifest.motions.filter(({ loop, trim }) => trim && !loop && trim.start > 0);
+  test(`${pack}: bir kez oynayan hareketler nefesteki karakterin boyunda ve yerinde başlar`, { skip: !breathe }, async () => {
+    const start: Cell = { lottie: lottieOf(breathe!.files.lottie), frame: 0 };
+    for (const { name, files, stand } of standing) {
+      const [, found] = await measure(await draw(sheet, [start, { lottie: lottieOf(files.lottie), frame: 0, stand }]), [0, 0]);
+      // Yeniden ölçeklenen kenarlar yarım piksel kayabilir: sınır iki dosyanın aynı karesindekinden geniştir.
+      assert.ok(found!.changed <= 6 * LIMIT, `${name}: ${found!.changed} px farklı. Karakter başka boyda ya da yerde duruyorsa farkını character.json içindeki \`stand\` alanına yaz.`);
+    }
+  });
+}

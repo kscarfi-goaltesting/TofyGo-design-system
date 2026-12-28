@@ -13,7 +13,7 @@ abstract class Phone {
   playing = false;
   currentTime = 0;
   duration = 3;
-  removed = false;
+  released = false;
   #tell: (status: Status) => void = () => {};
   abstract get isLoaded(): boolean;
   /** Durum haberindeki "yüklendi" sözü; Android'de özellikten ayrıdır. */
@@ -34,12 +34,14 @@ abstract class Phone {
     this.#tell({ isLoaded: this.told, duration: this.duration, playing: this.playing, isBuffering: false, didJustFinish: false, currentTime: this.currentTime, ...extra });
   }
   play() {
-    assert.equal(this.removed, false, 'bırakılmış çalıcıya "çal" denmez');
+    assert.equal(this.released, false, 'bırakılmış çalıcıya "çal" denmez');
     this.start();
   }
   setPlaybackRate() {}
-  remove() {
-    this.removed = true;
+  /** Yalnızca listeden siler: ses çözücüsü açık kalır. */
+  remove() {}
+  release() {
+    this.released = true;
   }
 }
 
@@ -214,6 +216,6 @@ for (const Kind of [IPhone, Android]) {
     adapter.play();
     adapter.dispose();
     await settle();
-    assert.equal(phone.removed, true);
+    assert.equal(phone.released, true);
   });
 }
