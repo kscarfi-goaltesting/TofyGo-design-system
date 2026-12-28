@@ -1,0 +1,29 @@
+/* Birlikte gönderilen alanlar. Hatalar üstte, sonuç butonların hemen üstünde durur. */
+.ds-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-form-gap);
+  min-inline-size: 0;
+}
+
+.ds-form__foot {
+  display: flex;
+  flex-direction: column;
+  font: var(--ds-type-helper);
+}
+
+.ds-form__foot > :first-child:not(:empty) {
+  margin-block-end: var(--ds-form-actions-gap);
+}
+
+/* Araları form açar: cümle bir kontrolün altında değil, butonların üstündedir. */
+.ds-form__foot .ds-field__said {
+  margin-block-start: 0;
+}
+
+.ds-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-form-actions-gap);
+}

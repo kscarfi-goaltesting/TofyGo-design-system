@@ -1,0 +1,15 @@
+{
+  "$description": "Form: birlikte gönderilen alanlar",
+  "form": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "İki alan arası"
+    },
+    "actions-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Butonlar arası"
+    }
+  }
+}
