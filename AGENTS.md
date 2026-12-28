@@ -393,7 +393,7 @@ Pairs that are often mixed up:
 Hooks with the logic already written, exported by both libraries. Also `useAudio`, `useAtLeast`, `useEffects`, `useReducedMotion` and `useApp`; `useScope` only in React, `useTokens` only in React Native:
 
 <!-- ds:begin hooks -->
-`useAnswerFlow`, `useAudioPlayer`, `useCelebration`, `useDayDone`, `useDisclosure`, `useFileUpload`, `useForm`, `useFormError`, `useHiddenObjects`, `useJourney`, `useLoadingDelay`, `useMatchPairs`, `useMemoryGame`, `useMessages`, `useMoment`, `usePagination`, `useReorder`, `useSelection`, `useSkillProgress`, `useSoundSettings`, `useSpeaking`, `useSpeech`, `useSpell`, `useStepper`, `useStopwatch`.
+`useAnswerFlow`, `useAudioPlayer`, `useCelebration`, `useDayDone`, `useDisclosure`, `useFileUpload`, `useForm`, `useFormError`, `useHiddenObjects`, `useJourney`, `useLoadingDelay`, `useMatchPairs`, `useMemoryGame`, `useMessages`, `useMoment`, `usePagination`, `useReorder`, `useSelection`, `useSkillProgress`, `useSoundSettings`, `useSpeaking`, `useSpeech`, `useSpell`, `useSpokenPart`, `useStepper`, `useStopwatch`.
 <!-- ds:end -->
 
 ## Never

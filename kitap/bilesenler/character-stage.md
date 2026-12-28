@@ -21,7 +21,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 ## Ne zaman kullanılır
 
 - Karşılamada, boş ekranda, ipucunda ve gün sonunda.
-- Cevapta ve kutlamada: FeedbackBar ile Celebration onu kendisi getirir.
+- Cevapta, kutlamada ve çocuk konuşurken: FeedbackBar, Celebration ve SpeakButton onu kendisi getirir.
 - Tam ekran anda bir pozla: elinde valiz ya da harita.
 
 ## Canlı örnek
@@ -158,6 +158,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Tek hareket** | Aynı anda bir Tofy oynar. İkincisi varsa duran karede bekler. |
 | **Beklerken** | Çizim inerken ve `delay` süresince Tofy hareketin başladığı duruşta durur. `peek-in` ve `pass-by` kenardan gelir: gelene kadar sahne boştur. |
+| **Çocuk konuşurken** | Tofy çocuk konuşurken dinler: yüzü cevabı göstermez. `SpeakButton` onu mikrofonun yanına getirir, söz duyulunca götürür. |
 | **Bitince** | Tofy bir tur nefes alır. `stamp`, `jump`, `peek-in` ve `pass-by` son karesinde kalır: basılan iz silinmez, Tofy’nin boyu sıçramaz. |
 | **Dokununca** | Süren hareket hemen biter, `onEnd` çağrılır. `interactive` ise Tofy el sallar; ödülü ve sayacı yoktur. |
 | **Okurken** | `paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur. |
@@ -365,4 +366,4 @@ Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.place` `radius.card
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>SpeechBubble</strong></td><td>Tofy'nin sözünü taşıyan, kuyruksuz ve sıcak renkli kutu.</td><td><a href="speech-bubble.md">speech-bubble.md</a></td><td></td></tr><tr><td><strong>FeedbackBar</strong></td><td>Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.</td><td><a href="feedback-bar.md">feedback-bar.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>SpeechBubble</strong></td><td>Tofy'nin sözünü taşıyan, kuyruksuz ve sıcak renkli kutu.</td><td><a href="speech-bubble.md">speech-bubble.md</a></td><td></td></tr><tr><td><strong>FeedbackBar</strong></td><td>Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.</td><td><a href="feedback-bar.md">feedback-bar.md</a></td><td></td></tr><tr><td><strong>SpeakButton</strong></td><td>Çocuğun konuşmasını dinleyen büyük mikrofon butonu.</td><td><a href="speak-button.md">speak-button.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr></tbody></table>

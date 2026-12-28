@@ -303,11 +303,13 @@ Longest time for a moment:
 
 ## Tofy
 
-Tofy is a bear who travels with the child. He comes only through `CharacterStage` and the components that already show him: `FeedbackBar`, `HintButton`, `EmptyState`, `Celebration`, `DayDone`. Never draw him, stretch him or change his colors.
+Tofy is a bear who travels with the child. He comes only through `CharacterStage` and the components that already show him: `FeedbackBar`, `HintButton`, `SpeakButton`, `EmptyState`, `Celebration`, `DayDone`. Never draw him, stretch him or change his colors.
 
-He stands: on the welcome screen, on an empty screen, in a hint, after an answer, at the end of a task or a city, at the end of the day.
+He stands: on the welcome screen, on an empty screen, in a hint, beside the microphone while the child speaks, after an answer, at the end of a task or a city, at the end of the day.
 
 He does not stand: next to a question before it is answered, in reports, in errors and delete warnings, in legal text.
+
+Tofy listens while the child speaks: his face does not show the answer. `SpeakButton` brings him when the recording starts and lets him go when the words are heard. The microphone does not move for him, and he stays away when there is no room.
 
 He stands still, holding his map, on the child's full-size `OfflineState`, and with his suitcase on the child's full-size `LoadingState`. In a card and on adult screens an icon takes his place. He never looks sad there, and the sentence blames no one.
 

@@ -637,4 +637,4 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 ## Bileşen token’ları
 
-1675 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
+1683 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
