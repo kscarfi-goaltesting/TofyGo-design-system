@@ -36,18 +36,12 @@
     "width": {
       "md": {
         "$type": "dimension",
-        "$value": {
-          "value": 280,
-          "unit": "px"
-        },
+        "$value": "{ref.size.280}",
         "$description": "En geniş hâli"
       },
       "lg": {
         "$type": "dimension",
-        "$value": {
-          "value": 360,
-          "unit": "px"
-        }
+        "$value": "{ref.size.360}"
       }
     },
     "type": {

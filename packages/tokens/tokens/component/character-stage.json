@@ -4,44 +4,18 @@
     "size": {
       "$type": "dimension",
       "sm": {
-        "$value": {
-          "value": 96,
-          "unit": "px"
-        },
+        "$value": "{ref.size.96}",
         "$description": "Tam figürün en küçük boyu"
       },
       "md": {
-        "$value": {
-          "value": 160,
-          "unit": "px"
-        }
+        "$value": "{ref.size.160}"
       },
       "lg": {
-        "$value": {
-          "value": 280,
-          "unit": "px"
-        }
+        "$value": "{ref.size.280}"
       },
       "xl": {
-        "$value": {
-          "value": 480,
-          "unit": "px"
-        },
+        "$value": "{ref.size.480}",
         "$description": "Tam ekran anları. Kısa ekranda küçülür"
-      }
-    },
-    "trim": {
-      "$type": "number",
-      "$description": "Karenin saydam payı, karenin boyuna oranı. Tam ekranda bu pay yer tutmaz; poz da figürün yerine oturur",
-      "inline": {
-        "$value": 0.16,
-        "$description": "Sağ ve sol, her biri. Kalkan amblem bu payın içinde kalır"
-      },
-      "top": {
-        "$value": 0.12
-      },
-      "bottom": {
-        "$value": 0.08
       }
     },
     "tallest": {

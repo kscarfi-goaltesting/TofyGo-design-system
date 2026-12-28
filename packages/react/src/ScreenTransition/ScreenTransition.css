@@ -22,7 +22,7 @@
   display: flex;
   flex-direction: column;
   min-inline-size: 0;
-  transition: opacity var(--ds-motion-fade);
+  --_side: 1;
 }
 
 /* Başlık yalnızca okuyucu için odaklanır, basılacak bir yer değildir. */
@@ -44,9 +44,18 @@
 }
 
 .ds-screen-transition:where([data-playing='page']) .ds-screen-transition__screen:where([data-leaving]) {
-  animation:
-    ds-screen-transition-out var(--ds-motion-screen) both,
-    ds-fade-out var(--ds-motion-screen) both;
+  /* Giden sayfa solmaz: altından uygulamanın zemini parlar, krem ekrandan geceye geçerken beyaz bir şerit görünürdü. */
+  animation: ds-screen-transition-out var(--ds-motion-screen) both;
+}
+
+/* Menü sayfanın değil uygulamanındır: iki ekranda da varsa sayfa kayar, çubuk aynı hızla karşı yöne gidip yerinde durur. */
+.ds-screen-transition:where([data-playing='page']) .ds-navigation-bar {
+  animation: ds-screen-transition-in var(--ds-motion-screen);
+  --_side: -1;
+}
+
+.ds-screen-transition:where([data-playing='page']) :where([data-leaving]) .ds-navigation-bar {
+  animation: ds-screen-transition-out var(--ds-motion-screen) both;
 }
 
 /* Sağdan sola yazılan dilde sayfa öbür yana kayar. */
@@ -60,13 +69,13 @@
 
 @keyframes ds-screen-transition-in {
   from {
-    transform: translateX(calc(100% * var(--_way)));
+    transform: translateX(calc(100% * var(--_way) * var(--_side)));
   }
 }
 
 @keyframes ds-screen-transition-out {
   to {
-    transform: translateX(calc(-100% * var(--_way)));
+    transform: translateX(calc(-100% * var(--_way) * var(--_side)));
   }
 }
 
@@ -88,7 +97,7 @@
   inline-size: var(--ds-screen-transition-steps-size);
   opacity: 0;
   rotate: 90deg;
-  animation: ds-screen-transition-step var(--ds-motion-fade) calc(var(--ds-delay-pair) * var(--_turn) * 0.8);
+  animation: ds-screen-transition-step var(--ds-motion-fade) calc(var(--ds-delay-bar) * var(--_turn));
 }
 
 .ds-screen-transition__step:nth-child(even) {
@@ -106,20 +115,31 @@
   position: absolute;
   z-index: var(--ds-layer-raised);
   inset: 0;
-  display: grid;
-  place-items: center;
   overflow: clip;
   background-color: var(--ds-screen-transition-walk);
   animation: ds-fade var(--ds-motion-fade);
 }
 
+/* Karakter geçince zemini açılır. Altında yeni ekran hazırdır, dokunuşu o alır. */
+.ds-screen-transition__walk:where([data-lifting]) {
+  pointer-events: none;
+  animation: ds-fade-out var(--ds-motion-fade) both;
+}
+
+/* Yeni sayfa ekrandan uzunsa karakter sayfanın değil ekranın ortasında yürür. */
+.ds-screen-transition__scene {
+  display: grid;
+  place-items: center;
+  /* token-dışı: ekranın kendi boyu. Bir çerçevenin içinde `--ds-screen-height: 100%` verilir */
+  block-size: min(100%, var(--ds-screen-height, 100dvh));
+}
+
 /* Karakter kabın bir ucundan girer, öbür ucundan çıkar. */
-.ds-screen-transition__walk > .ds-character-stage {
+.ds-screen-transition__scene > .ds-character-stage {
   inline-size: 100%;
 }
 
 /* Yeni şehir, karakter geçene kadar görünmez; odağı alır ve okunur. */
 .ds-screen-transition:where([data-playing='walk']) .ds-screen-transition__screen:where(:not([data-leaving])) {
   opacity: 0;
-  transition: none;
 }

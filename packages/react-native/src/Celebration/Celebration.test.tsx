@@ -1,9 +1,11 @@
 import { cityNames, type CityName } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
-import { enMessages, isCharacterPose } from '@ds/core';
+import { celebrationMotion, celebrationTimeline, enMessages, isCharacterPose } from '@ds/core';
+import { characterMotions } from '@ds/motion';
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { Text } from '../Text/Text.tsx';
 import { Celebration } from './Celebration.tsx';
 
 /** Ekranın bir yerine dokunur: sahne son karesine gider. */
@@ -24,9 +26,29 @@ describe('Celebration', () => {
   it('anlar sırayla gelir, sonunda hepsi görünür', async () => {
     const { getByText } = await render(<Celebration kind="task" title="Task done!" stars={1} ink={2} onAction={() => {}} />);
     expect(getByText('Task done!')).not.toBeVisible();
-    await wait(1000);
+    // Karakterin vuruş anı markanındır: damganın geldiği yer ona göre kayar.
+    const motion = celebrationMotion('task');
+    await wait(celebrationTimeline(motion, hasCharacter ? characterMotions[motion].cues[0] : undefined, 1).ink + 250);
     expect(getByText('Task done!')).toBeVisible();
     expect(getByText('2 more ink drops')).toBeVisible();
+  });
+
+  it('ezgi bir kez istenir, içindeki damga ve karakter ayrıca ses istemez; atlanınca kesilir', async () => {
+    const { getByText, play, stop } = await render(<Celebration kind="city" city="london" title="We were here!" onAction={() => {}} />);
+    await wait(1200);
+    expect(play.mock.calls).toEqual([['city-done']]);
+    expect(stop).not.toHaveBeenCalled();
+    await skip(getByText('We were here!'));
+    expect(stop).toHaveBeenCalledTimes(1);
+    expect(play).toHaveBeenCalledTimes(1);
+  });
+
+  it('azaltılmış harekette ezgi hemen başlar; kutlama ekrandan kalkınca susar', async () => {
+    const { play, stop, update } = await render(<Celebration kind="task" title="Task done!" stars={3} onAction={() => {}} />, { motion: 'reduce' });
+    expect(play.mock.calls).toEqual([['task-done', true]]);
+    expect(stop).not.toHaveBeenCalled();
+    await update(<Text>Next</Text>);
+    expect(stop).toHaveBeenCalledTimes(1);
   });
 
   it('okuyucunun imleci başlığa ancak başlık görününce geçer', async () => {
@@ -54,6 +76,17 @@ describe('Celebration', () => {
     if (!plain) return;
     await update(at(plain));
     await skip(getByText('We were here!'));
+    expect(stands('correct')).toBe(hasCharacter);
+  });
+
+  it('damgadan sonra iz silinmez, beşlikten sonra sevinen kare kalır', async () => {
+    const task = (taskNumber: number) => <Celebration key={taskNumber} kind="task" taskNumber={taskNumber} title="Task done!" onAction={() => {}} />;
+    const { queryByLabelText, getByText, update } = await render(task(1));
+    const stands = (as: keyof typeof enMessages.CharacterStage) => queryByLabelText(enMessages.CharacterStage[as]) !== null;
+    await skip(getByText('Task done!'));
+    expect(stands('stamp')).toBe(hasCharacter);
+    await update(task(2));
+    await skip(getByText('Task done!'));
     expect(stands('correct')).toBe(hasCharacter);
   });
 

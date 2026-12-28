@@ -1,23 +1,36 @@
-import { useEffect, useEffectEvent, useState } from 'react';
+import { use, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import { AppState, Image, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import LottieView from 'lottie-react-native';
-import { shouldCharacterPlay, timing, CharacterStageTexts, useMessages, useCharacterStage, type CharacterMotion, type CharacterStageProps as CoreCharacterStageProps } from '@ds/core';
+import { characterStages, shouldCharacterPlay, timing, CharacterStageTexts, useMessages, useCharacterStage, useMoment, useStore, type CharacterMotion, type CharacterStageProps as CoreCharacterStageProps } from '@ds/core';
 import { poseSources } from '@ds/art/native';
 import { hasCharacter } from '@ds/brand';
-import { characterMotions } from '@ds/motion';
+import { characterFrame as trim, characterMotions, standIn, widePoses } from '@ds/motion';
 import { characterMotionSources } from '@ds/motion/native/motions';
 import { characterStillSources } from '@ds/motion/native/stills';
-import { useEffects, useReducedMotion, useTokens } from '../AppProvider/context.ts';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { useAtLeast } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
-import { animate, settleFrom } from '../internal/motion.ts';
+import { animate, settleFrom, travel } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { inScene, SceneContext } from '../internal/scene.ts';
 
 export interface CharacterStageProps extends CoreCharacterStageProps, NativeProps {}
 
 /** Sakin döngüler bir tur atıp durur: kendiliğinden başlayan hareket beş saniyeyi geçmez (WCAG 2.2.2). */
 const calm: readonly CharacterMotion[] = ['breathe', 'think', 'rest'];
+
+/** Karakteri başka boyda, başka yerde ya da bastığı izle bırakan hareketler. Bitince son karede kalırlar: nefese dönse karakter sıçrar, iz silinirdi. */
+const stays: readonly CharacterMotion[] = ['peek-in', 'stamp', 'jump', 'pass-by'];
+
+/** Çizimi karenin kenarına dayanan hareket: karakter kenardan gelir. */
+const fromEdge = (motion: CharacterMotion) => characterMotions[motion].trim.start === 0;
+
+/**
+ * Hareketin başladığı duruş. Çizim açılana ve sırası gelene kadar bu kare durur, hareket onun üstünden başlar: karakter duruş atlamaz.
+ * Bir kez oynayan hareket ayakta başlar, döngü kendi duruşunda. Kenardan gelen karakter baştan görünmez.
+ */
+const startOf = (motion: CharacterMotion): CharacterMotion | undefined => (fromEdge(motion) ? undefined : characterMotions[motion].loop && motion !== 'speak' ? motion : 'breathe');
 
 /** Uygulama arka plandayken karakter durur. */
 function useForeground(): boolean {
@@ -45,7 +58,7 @@ function Nobody({ motion, playKey, delay = 0, onEnd }: CharacterStageProps) {
 
 function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, alt, interactive, onEnd, testID, style, ref }: CharacterStageProps) {
   const messages = useMessages(CharacterStageTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const t = useTokens();
   const reducedMotion = useReducedMotion();
   const isVisible = useForeground();
@@ -60,13 +73,19 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
 
   // Poz, hareket bitince gelir ve kalır. Oynayacak hareket yoksa baştan durur.
   const turn = `${asked}|${greets}`;
+  const played = greets > 0 ? 'hello' : motion;
   const [ended, setEnded] = useState<string | null>(null);
-  const moves = shouldCharacterPlay({ isVisible: true, reducedMotion, paused }) && (greets > 0 || (wanted !== undefined && !characterMotions[wanted].loop));
+  /** Oynamayacak tur: çizimi açılmadı ya da kenardan gelen karakter yarıda kesildi. Karakter duran karesinde kalır. */
+  const [halted, setHalted] = useState<string | null>(null);
+  /** Kendi bitip son karesinde kalan tur. */
+  const [rested, setRested] = useState<string | null>(null);
+  const goes = shouldCharacterPlay({ isVisible: true, reducedMotion, paused }) && halted !== turn;
+  const moves = goes && (greets > 0 || (wanted !== undefined && !characterMotions[wanted].loop));
   const posed = pose !== undefined && (!moves || ended === turn);
 
-  const canPlay = shouldCharacterPlay({ isVisible, reducedMotion, paused }) && !posed;
+  const canPlay = goes && isVisible && !posed;
   const stage = useCharacterStage({
-    motion: greets > 0 ? 'hello' : motion,
+    motion: played,
     playKey: turn,
     paused: !canPlay,
     delay: greets > 0 ? 0 : delay,
@@ -75,15 +94,24 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
       onEnd?.(done);
     },
   });
-  const { loop, sound, cues } = characterMotions[stage.motion];
   const plays = stage.phase !== 'still';
-  const run = `${stage.motion}|${turn}|${plays}`;
-  const [drawn, setDrawn] = useState<string | null>(null);
+  const now = stage.phase === 'breathing' && rested === turn ? played : stage.motion;
+  // Bütün çizimler sahnenin asıl hareketindeki boyda ve yerdedir.
+  const scene = use(SceneContext) ?? played;
+  /** Damga ve zıplama karakteri küçük çizer: sahne değişince karakter eski boyunda başlar, yenisine oturur. */
+  const [stood, setStood] = useState({ scene, before: scene });
+  if (stood.scene !== scene) setStood({ scene, before: stood.scene });
+  const { loop, moment: own, cues } = characterMotions[now];
+  const run = `${now}|${turn}`;
+  /** Çizimi açılıp ekrana gelen son hareket. Hareket değişince yenisi açılana kadar yerinde durur: karakter bir an bile kaybolmaz. */
+  const [drawn, setDrawn] = useState<{ run: string; motion: CharacterMotion } | null>(null);
+  if (!plays && drawn) setDrawn(null);
+  const layers = [...(drawn && drawn.run !== run ? [drawn] : []), { run, motion: now }];
 
   const cue = useEffectEvent(() => {
-    if (sound) effects.sound(sound);
+    if (own) moment(own);
   });
-  const started = drawn === run;
+  const started = drawn?.run === run;
   useEffect(() => {
     if (!started) return;
     const timers = cues.map((at) => setTimeout(cue, at));
@@ -99,19 +127,29 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
     return () => clearTimeout(timer);
   }, [skips, asked, delay]);
 
-  useInterrupt(stage.phase === 'playing' && !loop, stage.end);
+  useInterrupt(stage.phase === 'playing' && !loop, () => {
+    if (fromEdge(played)) setHalted(turn);
+    stage.end();
+  });
 
-  const shown = plays ? stage.motion : motion;
+  const waitsTurn = useStore(characterStages) !== null && !stage.isActive;
+  const still = canPlay && !waitsTurn ? startOf(now) : motion;
+  const shown = plays ? now : motion;
   const label = alt ?? messages[pose ?? shown];
-  const { size: sizes, trim, tallest } = t.characterStage;
+  const { size: sizes, tallest } = t.characterStage;
   const full = size === 'xl';
   // Tam ekranda karenin saydam payı yer tutmaz, figür kutusunu doldurur. Kısa ekranda başlık ve buton da sığsın diye küçülür.
   const side = full ? Math.min(sizes.xl, tallest[wide ? 'wide' : 'narrow'] * screen) : sizes[size];
-  const across = !full || shown === 'pass-by' || shown === 'peek-in' || pose === 'suitcase' ? 1 : 1 - 2 * trim.inline;
-  const down = full ? 1 - trim.top - trim.bottom : 1;
+  const across = !full || shown === 'pass-by' || shown === 'peek-in' || (pose && widePoses.includes(pose)) ? 1 : 1 - 2 * trim.inline;
+  // Kenardan bakan, karenin altından çıkar: altta kırpılacak pay yoktur.
+  const down = full ? 1 - trim.top - (shown === 'peek-in' ? 0 : trim.bottom) : 1;
   // Kare kutuya göre ölçülür: dar kapta kutuyla birlikte daralır. Saydam payı yandan taşar, bu pencere onu keser; üstü ve altı serbesttir.
   const view = full ? ({ top: `${(-100 * trim.top) / down}%`, height: `${100 / down}%` } as const) : styles.fill;
   const frame = full ? ({ left: `${50 - 50 / across}%`, width: `${100 / across}%`, height: '100%' } as const) : styles.fill;
+  const resize = useMemo(() => {
+    const from = standIn(stood.before, stood.scene);
+    return from && travel({ away: [{ translateX: `${(100 * from.x) / across}%` }, { translateY: `${100 * from.y}%` }, { scale: from.scale }], home: [{ translateX: '0%' }, { translateY: '0%' }, { scale: 1 }] });
+  }, [stood, across]);
   const place = full ? styles.fill : ({ position: 'absolute', left: 0, right: 0, top: `${100 * trim.top}%`, bottom: `${100 * trim.bottom}%` } as const);
   return (
     <View
@@ -122,28 +160,37 @@ function Stage({ motion: wanted, pose, size = 'md', playKey, paused, delay = 0, 
     >
       {/* Oran içeridedir: sınırlanan kutunun kendisinde Yoga yalnızca eni küçültür, boyu ilk enden hesaplar. */}
       <View style={{ width: '100%', aspectRatio: across / down }}>
-        <View style={[styles.view, view]}>
-          {/* Hareket gelene kadar ve azaltılmış harekette en anlamlı kare durur. */}
-          {!started && !posed && <Image source={characterStillSources[shown] as never} style={[styles.layer, frame]} resizeMode="contain" accessible={false} />}
-          {plays && (
-            <LottieView
-              key={run}
-              source={characterMotionSources[stage.motion] as never}
-              autoPlay
-              loop={loop && !calm.includes(stage.motion)}
-              resizeMode="contain"
-              onAnimationLoaded={() => setDrawn(run)}
-              onAnimationFinish={(cancelled) => {
-                if (!cancelled && !loop) stage.end();
-              }}
-              style={[styles.layer, frame, !started && styles.waiting]}
-            />
-          )}
-        </View>
+        <Animated.View style={[styles.view, view, resize && !reducedMotion && animate([resize, t.motion.place])]}>
+          {/* Hareket gelene kadar onun ilk duruşu, oynamayacaksa en anlamlı kare durur. Belirerek gelmez: hareket yarı saydam bir karenin yerini almaz. */}
+          {!drawn && !posed && still && <Image source={characterStillSources[still] as never} fadeDuration={0} style={[styles.layer, frame, inScene(scene, still)]} resizeMode="contain" accessible={false} />}
+          {plays &&
+            layers.map((layer) => (
+              <LottieView
+                key={layer.run}
+                source={characterMotionSources[layer.motion] as never}
+                autoPlay
+                loop={characterMotions[layer.motion].loop && !calm.includes(layer.motion)}
+                resizeMode="contain"
+                onAnimationLoaded={() => setDrawn(layer)}
+                onAnimationFailure={() => {
+                  // Çizim açılmazsa bekleyen uygulama takılmaz.
+                  if (layer.run !== run || now !== played) return;
+                  setHalted(turn);
+                  if (!loop) onEnd?.(played);
+                }}
+                onAnimationFinish={(cancelled) => {
+                  if (layer.run !== run || cancelled || loop) return;
+                  if (stays.includes(now)) setRested(turn);
+                  stage.end();
+                }}
+                style={[styles.layer, frame, inScene(scene, layer.motion), layer.run !== drawn?.run && styles.waiting]}
+              />
+            ))}
+        </Animated.View>
         {pose && (
           // Çizim baştan hazır bekler: hareket bitince araya boşluk girmez.
           <Animated.View style={[place, !posed && styles.waiting, posed && moves && animate([settleFrom(t.scale.pressed), t.motion.place])]}>
-            <Image source={poseSources[pose] as never} style={styles.fill} resizeMode="contain" accessible={false} />
+            <Image source={poseSources[pose] as never} style={[styles.fill, inScene(scene)]} resizeMode="contain" accessible={false} />
           </Animated.View>
         )}
         {interactive && <Pressable android_disableSound role="button" aria-label={messages.greet} onPress={() => setGreeting({ asked, count: greets + 1 })} style={[styles.fill, { borderRadius: t.radius.card }]} />}

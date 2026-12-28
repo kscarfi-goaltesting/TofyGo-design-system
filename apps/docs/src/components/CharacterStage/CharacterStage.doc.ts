@@ -2,7 +2,7 @@ import type { ComponentDoc } from '../../doc.ts';
 
 export default {
   summary: 'Tofy’nin sahnesi: on altı hareketinden birini bir kez oynatır ya da onu on bir pozdan birinde tutar.',
-  when: ['Karşılamada, boş ekranda, ipucunda ve gün sonunda.', 'Cevaptan sonra, FeedbackBar içinde kendiliğinden.', 'Görev ve şehir kutlamasında, Celebration içinde kendiliğinden.', 'Tam ekran anlarda bir pozla: elinde pasaport, valiz ya da harita.'],
+  when: ['Karşılamada, boş ekranda, ipucunda ve gün sonunda.', 'Cevapta ve kutlamada: FeedbackBar ile Celebration onu kendisi getirir.', 'Tam ekran anda bir pozla: elinde valiz ya da harita.'],
   whenNot: [
     { text: 'Bir şey bekleniyorsa', use: 'Spinner' },
     { text: 'Bağlantı koptuysa: haritalı Tofy onun içindedir', use: 'OfflineState' },
@@ -12,7 +12,7 @@ export default {
   anatomy: {
     story: 'Interactive',
     parts: [
-      { name: 'Duran kare', selector: '.ds-character-stage__still', text: 'Hareket inene kadar ve azaltılmış harekette görünür.', frame: true },
+      { name: 'Duran kare', selector: '.ds-character-stage__still', text: 'Hareket inene kadar onun ilk duruşu, azaltılmış harekette en anlamlı karesi.', frame: true },
       { name: 'Hareket', selector: '.ds-character-stage__motion', text: 'Lottie. Bir kez oynar, sonra Tofy sakince nefes alır.' },
     ],
   },
@@ -23,9 +23,11 @@ export default {
   ],
   behavior: [
     { topic: 'Tek hareket', text: 'Aynı anda bir Tofy oynar. İkincisi varsa duran karede bekler.' },
-    { topic: 'Dokununca', text: 'Süren hareket son karesine gider. `interactive` ise Tofy el sallar; ödülü ve sayacı yoktur.' },
+    { topic: 'Beklerken', text: 'Çizim inerken ve `delay` süresince Tofy hareketin başladığı duruşta durur. `peek-in` ve `pass-by` kenardan gelir: gelene kadar sahne boştur.' },
+    { topic: 'Bitince', text: 'Tofy bir tur nefes alır. `stamp`, `jump`, `peek-in` ve `pass-by` son karesinde kalır: basılan iz silinmez, Tofy’nin boyu sıçramaz.' },
+    { topic: 'Dokununca', text: 'Süren hareket hemen biter, `onEnd` çağrılır. `interactive` ise Tofy el sallar; ödülü ve sayacı yoktur.' },
     { topic: 'Okurken', text: '`paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur.' },
-    { topic: 'Hata hâli', text: 'Hareket inemezse duran kare kalır, Tofy hiç kaybolmaz. Yavaş ağda önce 4 KB’lık bu kare çizilir.' },
+    { topic: 'Hata hâli', text: 'Hareket inemezse en anlamlı karesi kalır ve `onEnd` yine çağrılır; uygulama beklemez. Yavaş ağda önce 4 KB’lık duran kare çizilir.' },
     { topic: 'Poz', text: '`pose` verilince Tofy elinde eşyasıyla durur: pasaport, kitap, kalem ya da şehrin simidi. `motion` da varsa önce o oynar.' },
     { topic: 'Boylar', text: '96, 160, 280 ve 480 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür.' },
     { topic: 'Dar kap', text: 'Kabını aşmaz, oranını koruyarak küçülür.' },

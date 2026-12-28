@@ -32,6 +32,7 @@ export default {
     { topic: 'Dar kap', text: 'Ekranı doldurur, buton altta başparmağın yanındadır.' },
     { topic: 'Geniş kap', text: '600 px üstünde buton yazının altına gelir, dev iz küçülüp köşesine çekilir.' },
     { topic: 'Boş hâl', text: '`stars` ya da `ink` verilmezse yeri de ayrılmaz.' },
+    { topic: 'Yatay telefon', text: 'Ekran 480 pikselden kısaysa çizim başlığın yanına geçer. Buton ilk ekranda kalır.' },
     { topic: 'Uzun metin', text: 'Başlık alt satıra iner. Ekran içeriğiyle uzar, buton altında kalır.' },
     { topic: 'Hata hâli', text: 'Yoktur: kutlama yalnızca biten işte çıkar. Kayıt yarıda kalırsa kutlama beklemez, uygulama sonra yeniden gönderir.' },
   ],
