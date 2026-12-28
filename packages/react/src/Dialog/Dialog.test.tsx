@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { configure } from 'vitest-browser-react/pure';
-import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { expectNoAxeProblems, layerSettled, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Dialog, type DialogProps } from './Dialog.tsx';
 
@@ -142,7 +142,7 @@ describe('Dialog', () => {
   async function holdClosing() {
     const layer = document.querySelector('.ds-overlay')!;
     const moving = () => layer.getAnimations({ subtree: true });
-    await expect.poll(() => moving().length).toBe(0);
+    await layerSettled();
     (page.getByRole('button', { name: 'Save' }).element() as HTMLElement).focus();
     const held = new MutationObserver(() => moving().forEach((motion) => motion.pause()));
     held.observe(layer, { attributes: true, attributeFilter: ['data-exiting'] });

@@ -4,7 +4,9 @@
 - Klavyeyle gezerken markanın odak halkası yerine tarayıcınınki çıkıyordu.
 - Yolculuk haritası, pasaport sayfası ve soru başlığı geniş ekrandaki düzenine geçmiyordu.
 
-React Native paketi bundan etkilenmedi. README'de telefonun `metro.config.js` adımı eksikti, eklendi. Performans sayfasında telefonda ölçülen boylar da var.
+Pencerelerde iki hata daha kapandı: dokunmatik ekranda açılır açılmaz kapanan pencere görünmeden sayfada kalıyordu, arka arkaya iki Enter da işi iki kez yapabiliyordu.
+
+React Native paketi bunlardan etkilenmedi. README'de telefonun `metro.config.js` adımı eksikti, eklendi. Performans sayfasında telefonda ölçülen boylar da var.
 
 Ses, titreşim ve marka artık sistemin parçası. Kırmızı `danger` rolü geldi, yeni bileşenler eklendi ve her bileşen iki platformda baştan gözden geçirildi.
 

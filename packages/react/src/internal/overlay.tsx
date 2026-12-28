@@ -25,7 +25,7 @@ import { Text } from '../Text/Text.tsx';
 import { cx } from './cx.ts';
 import { useDragAway } from './drag.ts';
 import { useInterrupt } from './interrupt.ts';
-import { useLayer } from './layer.ts';
+import { useExitKey, useLayer } from './layer.ts';
 import { PreviewContext } from './preview.ts';
 import { useMergedRef } from './refs.ts';
 import { SurfaceContext } from './surface.ts';
@@ -82,6 +82,7 @@ export function AnchoredLayer(props: AnchoredLayerProps) {
   const titled = header || (narrow && !preview);
   const titleId = useId();
   const popover = useMergedRef(layer.ref, ref);
+  const exitKey = useExitKey(anchor?.isOpen ?? inherited?.isOpen ?? false, layer.ref);
   const body = useRef<HTMLDivElement>(null);
   const close = () => (anchor ? anchor.onOpenChange(false) : inherited?.close());
   useKeyboardFocus(anchor?.isOpen ?? false);
@@ -100,6 +101,7 @@ export function AnchoredLayer(props: AnchoredLayerProps) {
   return (
     <I18nProvider locale={layer.locale}>
       <Popover
+        key={exitKey}
         {...root}
         {...(anchor && { triggerRef: anchor.ref, isOpen: anchor.isOpen, onOpenChange: anchor.onOpenChange, restoreFocus: (anchor.returnTo ?? anchor.ref) as RefObject<HTMLElement | null> })}
         ref={popover}
@@ -146,6 +148,7 @@ export function ModalLayer(props: ModalLayerProps) {
   const titleId = useId();
   const descriptionId = useId();
   useKeyboardFocus(open);
+  const exitKey = useExitKey(open, layer.ref);
   // Pencere, onu açan öğenin yönünden büyür ve oraya döner. Odakta öğe yoksa ortasından.
   useLayoutEffect(() => {
     const from = open && document.querySelector(':focus')?.getBoundingClientRect();
@@ -171,7 +174,7 @@ export function ModalLayer(props: ModalLayerProps) {
     ) : null;
   return (
     <I18nProvider locale={layer.locale}>
-      <ModalOverlay {...root} ref={layer.ref as Ref<HTMLDivElement>} isOpen={open} onOpenChange={onOpenChange} isDismissable={closeOnOutsidePress}>
+      <ModalOverlay key={exitKey} {...root} ref={layer.ref as Ref<HTMLDivElement>} isOpen={open} onOpenChange={onOpenChange} isDismissable={closeOnOutsidePress}>
         <WayBack open={open} />
         <Settle root={layer.ref} />
         <span className="ds-overlay__scrim" />

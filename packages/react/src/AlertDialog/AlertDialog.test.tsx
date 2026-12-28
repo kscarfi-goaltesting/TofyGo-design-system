@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { expectNoAxeProblems, layerSettled, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { OverlayPreview } from '../OverlayPreview/OverlayPreview.tsx';
 import { AlertDialog, type AlertDialogProps } from './AlertDialog.tsx';
@@ -138,6 +138,7 @@ describe('AlertDialog', () => {
     fail();
     await expect.element(page.getByRole('alert')).toHaveTextContent('It did not work. Try again.');
     expect(failure()).toHaveTextContent('It did not work. Try again.');
+    await layerSettled();
     const place = () => confirm().element().getBoundingClientRect().top;
     const before = place();
     await userEvent.click(confirm());
@@ -156,7 +157,7 @@ describe('AlertDialog', () => {
     await page.viewport(390, 700);
     const { update } = await render(<Page open />, adult);
     const top = (button: ReturnType<typeof cancel>) => button.element().getBoundingClientRect().top;
-    await expect.element(window()).toBeVisible();
+    await layerSettled();
     expect(top(cancel())).toBe(top(confirm()));
     await update(<Page open confirmLabel="Delete class with all of its reports" />);
     expect(top(cancel())).toBeGreaterThan(top(page.getByRole('button', { name: 'Delete class with all of its reports' })));

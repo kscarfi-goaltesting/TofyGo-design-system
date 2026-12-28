@@ -145,6 +145,20 @@ describe('açılan katman', () => {
       expect(lookOf()).toEqual(open);
     });
 
+    it(`${name}: kapanış geçişi yarıda iptal olursa katman yine kalkar, odak döner`, async () => {
+      const { container } = await render(middle(ui));
+      const button = container.querySelector<HTMLElement>(trigger)!;
+      button.focus();
+      button.click();
+      await expect.poll(() => layerOf() && motionsOf(layerOf()!).length).toBe(0);
+      await expect.poll(() => name === 'Combobox' || layerOf()!.contains(document.activeElement)).toBe(true);
+      escape();
+      await freeze(80);
+      for (const motion of layerOf()!.getAnimations()) motion.cancel();
+      await gone();
+      await expect.poll(() => document.activeElement).toBe(container.querySelector(returnsTo));
+    });
+
     it(`${name}: azaltılmış harekette yerinde belirir`, async () => {
       const { container } = await render(middle(ui), { motion: 'reduce' });
       container.querySelector<HTMLElement>(trigger)!.click();
@@ -197,6 +211,18 @@ describe('açılan katman', () => {
     await freeze(0, tip);
     expect(Number(getComputedStyle(tip()!).opacity)).toBeCloseTo(halfway, 1);
     motionsOf(tip()!).forEach((motion) => motion.play());
+    await expect.poll(tip).toBeNull();
+  });
+
+  it('Tooltip: kapanış geçişi yarıda iptal olursa açıklama yine kalkar', async () => {
+    const { container } = await render(middle(<Tooltip content="Your words from the last task."><Button>Report</Button></Tooltip>));
+    const tip = () => document.querySelector<HTMLElement>('.ds-tooltip');
+    await userEvent.tab();
+    await expect.element(container.querySelector('button')!).toHaveFocus();
+    await expect.poll(() => tip() && motionsOf(tip()!).length).toBe(0);
+    escape();
+    await freeze(0, tip);
+    for (const motion of tip()!.getAnimations()) motion.cancel();
     await expect.poll(tip).toBeNull();
   });
 

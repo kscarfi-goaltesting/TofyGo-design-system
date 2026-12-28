@@ -23,7 +23,9 @@ Web’de 2.0.0 yerine bunu kurun. 2.0.0’ın stil dosyası hatalıydı:
 - Klavyeyle gezerken markanın odak halkası yerine tarayıcınınki çıkıyordu.
 - Yolculuk haritası, pasaport sayfası ve soru başlığı geniş ekrandaki düzenine geçmiyordu.
 
-React Native paketi bundan etkilenmedi. README’de telefonun `metro.config.js` adımı eksikti, eklendi. [Performans](temeller/performans.md) sayfasında telefonda ölçülen boylar da var.
+Pencerelerde iki hata daha kapandı: dokunmatik ekranda açılır açılmaz kapanan pencere görünmeden sayfada kalıyordu, arka arkaya iki Enter da işi iki kez yapabiliyordu.
+
+React Native paketi bunlardan etkilenmedi. README’de telefonun `metro.config.js` adımı eksikti, eklendi. [Performans](temeller/performans.md) sayfasında telefonda ölçülen boylar da var.
 
 ## 1.0.0'dan geçiş
 
