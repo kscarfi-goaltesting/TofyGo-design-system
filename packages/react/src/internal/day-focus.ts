@@ -9,11 +9,12 @@ export function useDayFocus(calendar: RefObject<HTMLElement | null>) {
     const day = preview ? null : calendar.current?.querySelector<HTMLElement>('.ds-calendar__day[tabindex="0"]');
     if (!day) return;
     day.focus({ preventScroll: true });
-    // Odak bu günden ayrılınca takip biter: sonrasında sayfayı kişi kaydırır.
     const stop = keepInMiddle(day);
-    day.addEventListener('blur', stop, { once: true });
+    // İlk tuşta ya da dokunuşta takip biter: sonrasında paneli kişi kaydırır.
+    const hands = ['keydown', 'pointerdown', 'wheel'];
+    for (const hand of hands) document.addEventListener(hand, stop, true);
     return () => {
-      day.removeEventListener('blur', stop);
+      for (const hand of hands) document.removeEventListener(hand, stop, true);
       stop();
     };
   }, [calendar, preview]);

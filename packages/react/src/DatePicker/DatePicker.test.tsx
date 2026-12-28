@@ -203,5 +203,15 @@ describe('DatePicker', () => {
       return day.matches('.ds-calendar__day') && day.textContent === '28' && top >= body.top - 1 && bottom <= body.bottom + 1;
     };
     await expect.poll(isSeen).toBe(true);
+    // Panelin boyu değişince gün yine görünür: tarayıcılar son boyu farklı karelerde bulur.
+    await page.viewport(844, 260);
+    await expect.poll(isSeen).toBe(true);
+    // Kişi paneli kaydırdıysa yerinden oynatılmaz.
+    const body = document.querySelector('.ds-overlay__body')!;
+    body.dispatchEvent(new WheelEvent('wheel', { bubbles: true }));
+    body.scrollTop = 0;
+    await page.viewport(844, 300);
+    await new Promise((done) => setTimeout(done, 300));
+    expect(body.scrollTop).toBe(0);
   });
 });
