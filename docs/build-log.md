@@ -2,6 +2,12 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
+## Seçilen öneriler (28-29 Aralık)
+
+**Kuralı ekran bozuyordu, bileşen değil.** "Yetişkin ekranında Tofy yok" kuralı on ekranda tutuyordu, öğretmenin ilk ziyaretinde ise tanıtım balonu Tofy'yi gösteriyordu. Balonun kendi testi geçiyordu, çünkü hiçbir test ona ekranın kimin için olduğunu sormuyordu. Tofy büyüyünce görüntüde göze çarptı. Balon artık kitleye bakıyor, iki platformda denemesi var. Kural: marka kuralı bileşenin içinde uygulanır, ekranı yazan kişinin hatırlamasına bırakılmaz.
+
+**Deneme, geçişin içindeki ekranı geçiş sandı.** Patileri sayan deneme, patiyi hangi bileşenin içinde bulduysa işini o bileşenden okuyordu. Geçiş bileşeni bütün ekranı sardığı için karşılamanın kapağı "geçiş patisi" sayıldı ve deneme olmayan bir kusur yazdı. Artık patinin çizildiği yere bakıyor. Kural: yeni deneme önce kusurlu hâle, sonra düzgün hâle karşı koşar; ikisinde de doğru söylüyorsa kabul edilir.
+
 ## Son tur (25-28 Aralık)
 
 **Denetledikten sonra dosyayı değiştiren adım.** `pnpm verify` önce üretilen dosyaların tazeliğine bakıyor, sonra boyları ölçüp `docs/boyutlar.json` dosyasına yazıyordu. Koruma 40 bayt büyüyünce kitabın performans sayfası bir ondalık geride kaldı, burada "geçti" yazdı, GitHub'da düştü. Ölçüm artık tazelikten önce koşuyor. Aynı dosya her işlemcide birkaç bayt farklı sıkıştığı için yazılı boy da ancak 0,1 KB'lık farkta değişiyor. Kural: dosya yazan adım, o dosyadan üretileni denetleyen adımdan önce gelir.
