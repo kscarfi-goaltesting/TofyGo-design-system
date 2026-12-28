@@ -4,6 +4,14 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25-28 Aralık)
 
+**Yayını kusur değil süre durdurdu.** Öbür markaların site denetimi makineye göre 24 ile 30 dakika sürüyordu, sınır da 30 dakikaydı. Bir gönderim bu yüzden yayınlanmadı. Uzun denetimler artık birkaç makineye bölünüyor, toplamı aynı denetim. Kural: bir iş kendi süre sınırına yaklaşınca sınır uzatılmaz, iş bölünür.
+
+**Yeşil yanan testin arkasındaki test kilitlendi.** Köke durum çubuğunu ekleyince onun testleri geçti, bütün testler koşunca dört dosya süre sınırına takıldı. Önce makinenin yüküne yordum, yanlıştı: tek başına da düştü. React Native'in durum çubuğu bekleyen işini modülde tutar. Sahte saatin işini gerçek saatle silmek Node'un kuyruğunu bozar ve sonraki test hiç bitmez. Aynı tuzak geliştiricinin testinde de çıkar, sık sorulanlara yazıldı. Kural: "yük altındaydı" sözü ölçülmeden söylenmez.
+
+**Deneme düzeneği kusuru örtüyordu.** Android'de saat ve pil açık zeminde beyaz kalıyor, okunmuyordu. Hikâyelerin hepsinde doğruydu, çünkü rengi hikâyeleri çizen kendi kabım veriyordu. O kabı kullanmayan tek sayfanın görüntüsüne bakınca gördüm. Kitaptaki kök kodunu kopyalayan geliştirici de aynı şeyi görecekti. Rengi artık kütüphanenin kökü veriyor. Kural: deneme kabı kütüphanenin yapmadığı bir işi yapmaz.
+
+**Sayı doğruydu, adı yanlıştı.** README'de "1.430 kontrast çifti, her biri dört modda ölçülür" yazıyordu. Doğrusu 371 çift ve 1.430 ölçüm. Sayı kaynaktan geliyordu, yanındaki söz elle yazılmıştı. İkon belgesinde de iki ikon eski sayı duruyordu. Kural: bir sayı nereden geliyorsa neyi saydığı da oradan yazılır.
+
 **Zamanlayıcıya güvenmeyip saate de sorduk.** Tofy iki hareket arasında 400 ms nefes alır. Süre dolunca zamanlayıcı haber veriyor, kod bir de saate bakıyordu. İki sayaç aynı ana bakmaz: zamanlayıcı bir milisaniye erken çalınca karakter sıradaki hareketi hiç oynatmıyordu. Öbür markaların testinde bir kez düşen testi ölçünce gördüm. Kural: ara sıra düşen test yinelenip geçilmez, nedeni ölçülür.
 
 **Sözleşme tek alanla denenmişti.** Formun zorunlu alan denetimini metin alanıyla yazdım, testi de onunla geçti. Sayı, tarih, saat, etiket ve liste alanlarında form boşken de gidiyordu. Bunu, örnek ekrana olmayan bir tarih yazıp hemen kaydedince gördüm. Kural: bütün alanların tuttuğu bir söz, bütün alanlara tek tabloda sorulur; adı olanla olmayan ayrı ayrı.

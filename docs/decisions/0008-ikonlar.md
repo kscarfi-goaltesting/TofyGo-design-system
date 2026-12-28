@@ -2,7 +2,7 @@
 
 **Durum:** Onaylandı. Kullanıcı kararları bana bıraktı (23 Aralık 2026)
 
-**24 Aralık 2026:** İkon bir veri nesnesidir, onu `Icon` çizer: `<Icon icon={ListenIcon} />`. Böylece aynı ikon web'de ve native'de aynı dosyadan gelir. Pakette 225 ikon var; 60'ının kendi küçük hareketi var. Solar'da olmayan ikon için üretici: [ikonlar](../ikonlar.md).
+**24 Aralık 2026:** İkon bir veri nesnesidir, onu `Icon` çizer: `<Icon icon={ListenIcon} />`. Böylece aynı ikon web'de ve native'de aynı dosyadan gelir. O gün pakette 225 ikon vardı, 60'ının kendi küçük hareketi vardı. Bugünkü sayılar ve Solar'da olmayan ikon için üretici: [ikonlar](../ikonlar.md).
 
 ## Karar
 

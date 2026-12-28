@@ -14,8 +14,8 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 2 | `pnpm verify`, `taze` | Üretilen dosyalar eskiydi | `node scripts/verify.ts --only taze` | bugün yok, 25 Aralık'ta geçti |
 | 3 | `pnpm verify`, `tip` | `apps/kitap` kaynağı depoda yoktu | `node scripts/verify.ts --only tip` | bugün yok, kaynak `apps/kitap/src` içinde |
 | 4 | `.github/workflows` | Siteyi yayınlayan iş akışı yoktu | Actions, "Denetim ve yayın" | bugün yok, `denetim.yml` her push'ta yayınlıyor |
-| 5 | Görsel karşılaştırma | Referans görüntüleri yoktu | `gorsel-referans` dalı | bugün yok, 1008 görüntü duruyor; yeni görünümle yenilenecek |
-| 6 | `docs/kabul-listesi.md` | Sonuç sütunu boştu | Dosyanın kendisi | bugün yok; kırmızı ve faz satırları yenilenecek |
+| 5 | Görsel karşılaştırma | Referans görüntüleri yoktu | `gorsel-referans` dalı | bugün yok; referans yeni görünümle yenilendi, 1.320 görüntü |
+| 6 | `docs/kabul-listesi.md` | Sonuç sütunu boştu | Dosyanın kendisi | bugün yok; son turun denemeleriyle yeniden dolduruldu |
 | 7 | Cevap ekranı, web, 375 × 667 px, %200 yazı | Seçilen şıkkın "Not yet" etiketi ekranın üstünden kesiliyor | `ekranlar-cevap--default`, alt sıradan bir şık seç | düzeltildi. Yakalayan: `SafeAreaScreen` testi "basılan şık çubuk gelince bütünüyle görünür kalır" |
 | 8 | Cevap ekranı, native, 375 × 667 px | Alt sıradaki şıkkın kelimesi geri bildirim çubuğunun altında kalıyor, sayfa kaymıyor | Native önizlemede aynı ekran | düzeltildi, aynı test iki platformda. Cihazda henüz bakılmadı |
 | 9 | Yan yana şıklar | Durum yazısı çıkınca kelimeler kayıyordu | Dört şık, 375 ve 390 px, %100 ve %200 yazı | bugün yok, kayma 0 px ölçüldü |
@@ -326,5 +326,6 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 309 | Form | Adı olmayan tarih alanına olmayan gün yazılıp hemen "Save" denince form "Saved." diyor, tarih kayboluyor | Sınıf formu, 390×844 | düzeldi, iki platformda |
 | 310 | Soru ekranı, masaüstü | İpucu açılınca üç şık da 64 px'ten 86 px'e uzuyor ve 33 px yukarı kayıyor | 1280×800, iki yanlıştan sonra "Show a hint" | düzeldi: şıklar kendi boyunda, yerinde durur |
 | 311 | Tofy, iki hareketin arası | Nefesten sonra gelen hareket ara sıra hiç oynamıyor, onu bekleyen ekran da açılmıyor | Zamanlayıcı saatten 1 ms erken çalınca; testlerin koştuğu ortamda on zamanlayıcıdan biri | düzeldi, ortak kancada |
+| 312 | Uygulamanın kökü, Android | Saat ve pil açık zeminde beyaz kalıyor, okunmuyor. Kitaptaki kök kodunu kopyalayan herkeste çıkardı | Açık temada `tofygo://sound` | düzeltildi: rengi kök verir; `AppProvider` ve `SafeAreaScreen` testleri |
 
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.
