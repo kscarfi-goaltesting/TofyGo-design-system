@@ -128,7 +128,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
-<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/parcalar.png" alt="LessonProgress bileşeninin numaralı parçaları: 1 Kapatma, 2 Çubuk, 3 Dolan kısım, 4 Pati izi, 5 Sayı"></picture></figure>
+<figure><picture><source srcset="../.gitbook/assets/bilesen/lesson-progress/parcalar-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/lesson-progress/parcalar.png" alt="LessonProgress bileşeninin numaralı parçaları: 1 Kapatma, 2 Çubuk, 3 Dolan kısım, 4 Yürüyen pati, 5 Sayı"></picture></figure>
 
 {% endcolumn %}
 
@@ -137,7 +137,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 1. **Kapatma.** `onClose` verilince çıkar. Soru ekranından buradan çıkılır.
 2. **Çubuk.** 20 px yüksekliğinde. Boyu görevdeki soru sayısına bölünür.
 3. **Dolan kısım.** Yalnızca ileri gider.
-4. **Pati izi.** Biten her soru bir iz bırakır. Ondan çok soruda izin yerini ince bir çentik alır.
+4. **Yürüyen pati.** Dolan kısmın ucunda durur. Kaç soru biterse bitsin bir tanedir.
 5. **Sayı.** "6 / 10" gibi. Yüzde yazılmaz.
 
 {% endcolumn %}
@@ -148,10 +148,10 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **Geri gitmez** | Daha küçük bir `value` gelirse çubuk olduğu yerde kalır. |
-| **Pati izleri** | On soruya kadar her biten soru bir iz bırakır. Daha uzun görevde izler sıkışır; o zaman çubuk çentiklere bölünür. |
+| **Yürüyen pati** | Çubuk ilerleyince pati de ilerler. İlk soruda dolan kısım en az pati kadardır, uzun görevde de kesilmez. |
 | **Yeni ders** | `lessonId` değişince çubuk baştan başlar. |
 | **Kenar hizası** | Çarpı, altındaki içeriğin sol kenarıyla aynı dikey çizgidedir. Basılı tonu kenara taşar. |
-| **Dar kap** | Çubuk kısalır, izleri onunla küçülür, sayı bütün kalır. Satırda kalan yeri alır ve 48 pikselin altına inmez. İki basamaklı sayı gelince çubuk zıplamaz. |
+| **Dar kap** | Çubuk kısalır, pati ve sayı bütün kalır. Satırda kalan yeri alır ve 48 pikselin altına inmez. İki basamaklı sayı gelince çubuk zıplamaz. |
 | **Uzun metin** | Yoktur: yalnızca sayı yazar. `label` görünmez, ekran okuyucu söyler. |
 | **Boş hâl** | Derse başlarken çubuk boştur ve “0 / 10” yazar. |
 | **Hata hâli** | Yoktur: yanlış cevap çubuğu geri götürmez, rengini değiştirmez. |
@@ -161,7 +161,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Soru bitince** | Dolan kısım yeni yerine kayar. | `motion.progress` |
-| **Yerine varınca** | Biten sorunun pati izi belirir. | `motion.notch` |
+| **Yerine varınca** | Uçtaki pati bir kez basar. | `motion.notch` |
 | **Azaltılmış harekette** | Çubuk kaymadan yeni hâlini alır. | `motion.reduced` |
 
 {% tabs %}
@@ -171,8 +171,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% code title="lesson-progress.css" %}
 ```css
 /* Yerine varınca */
-.lesson-progress__notch {
-  animation: tg-fade var(--tg-motion-notch) backwards;
+.lesson-progress__walker {
+  animation: tg-pat var(--tg-motion-notch) backwards;
 }
 ```
 {% endcode %}
@@ -206,12 +206,12 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, useTokens } from '@tofygo/react-native';
+import { animate, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
 // Yerine varınca
-<Animated.View style={animate([fade, t.motion.notch])} />
+<Animated.View style={animate([pat(t), t.motion.notch])} />
 ```
 {% endcode %}
 
@@ -362,27 +362,23 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>LessonProgress okur: 13 bileşen token'ı</summary>
+<summary>LessonProgress okur: 9 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `lesson-progress.least` | 48 px | `ref.size.48` |
-| `lesson-progress.print-share` | 0.8 |  |
 | `progress.close-pull` | 16 px | `ref.size.16` |
 | `progress.empty` | açık `#d7cbf7`, koyu `#5b4386` | `fill.progress.empty` |
 | `progress.full` | açık `#8350da`, koyu `#b596e9` | `fill.progress.full` |
 | `progress.height.lg` | 20 px | `ref.size.20` |
-| `progress.notch.height` | 8 px | `ref.size.8` |
-| `progress.notch.width` | 2 px | `ref.size.2` |
-| `progress.notch-color` | açık `#7345c4`, koyu `#a98ae0` | `fill.primary.pressed` |
-| `progress.print.size` | 16 px | `ref.size.16` |
-| `progress.print.sway` | 2 px | `ref.size.2` |
-| `progress.print-color` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 | `progress.radius` | 9999 px | `radius.bar` |
+| `progress.walker.inset` | 2 px | `ref.size.2` |
+| `progress.walker.size` | 16 px | `ref.size.16` |
+| `progress.walker-color` | açık `#ffffff`, koyu `#3a2462` | `text.on-primary` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.notch` `motion.progress` `scale.stamp` `space.xs` `space.sm` `text.default` `type.helper-strong`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.notch` `motion.progress` `space.xs` `space.sm` `text.default` `type.helper-strong`
 
 ## Yakın bileşenler
 

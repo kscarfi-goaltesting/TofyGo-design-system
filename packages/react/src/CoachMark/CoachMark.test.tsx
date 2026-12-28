@@ -171,6 +171,17 @@ describe('CoachMark', () => {
     else expect(box(shell).right - box(words).right).toBeCloseTo(inner, 0);
   });
 
+  it('yetişkin ekranında karakter yoktur, yazı balonun iki kenarına uzanır', async () => {
+    await render(<Page />, { audience: 'adult' });
+    const root = await settled();
+    const [shell, words] = ['.ds-coach-mark__balloon', '.ds-coach-mark__words'].map((name) => root.querySelector(name)) as [Element, Element];
+    const { paddingLeft, borderLeftWidth } = getComputedStyle(shell);
+    const inner = parseFloat(paddingLeft) + parseFloat(borderLeftWidth);
+    expect(root.querySelector('.ds-character-stage')).toBeNull();
+    expect(box(words).left - box(shell).left).toBeCloseTo(inner, 0);
+    expect(box(shell).right - box(words).right).toBeCloseTo(inner, 0);
+  });
+
   it('çerçeve öğeyi 8 px dışından sarar, sayfa kayınca ikisi de öğeyle gider; öğe gizlenince balon kapanır, görününce geri gelir', async () => {
     await render(
       <div data-testid="scroller" style={{ height: 300, overflow: 'auto' }}>

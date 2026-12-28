@@ -373,6 +373,7 @@ export const recipes = [
   { id: 'basis', title: 'Basış', text: 'İner ve koyulaşır. Bırakınca döner, koyu ton biraz geç silinir.', when: 'Dokunulan her parçada: buton, şık, kart.', alt: 'Buton iner ve geri döner.' },
   { id: 'belirme', title: 'Yerine kayma', text: 'Balon, ipucu ve kart 16 px alttan gelir. Yazı beklemeden okunur.', when: 'Ekrana sonradan gelen parçada.', alt: 'Kart alttan yerine kayar.' },
   { id: 'sirayla', title: 'Sırayla gelme', text: 'Parmak arası 110 ms, harf arası 40 ms, çubuk arası 60 ms.', when: 'Yan yana duran küçük parçalarda.', alt: 'Dört parmak sırayla basar.' },
+  { id: 'uzun-yol', title: 'Uzun yol', text: '64 px’ten uzağa giden harf ya da kart kalkar, ötekilerin üstünden kayar, varınca oturur. Sesi o an duyulur.', when: 'Bir parça yerinden uzağa gidince: harf yuvasına, kart sırasına.', alt: 'Harf ötekilerin üstünden kayar, yerine oturur.' },
   { id: 'isaret', title: 'İşaretin basması', text: 'Tik eğik gelir, düz oturur. Yetişkin ekranında eğim yoktur.', when: 'Seçimde ve cevap anında.', alt: 'Tik eğik gelir, düz oturur.' },
   { id: 'kart', title: 'Kartın dönmesi', text: 'Kart ortasından döner. Yarıda dokunulursa oradan geri döner.', when: 'Kelime kartında ve hafıza oyununda.', alt: 'Kart döner, arkası görünür.' },
   { id: 'cubuk', title: 'Çubuğun dolması', text: 'Genişlik değil konum değişir; ekran yeniden dizilmez, takılmaz.', when: 'İlerleme çubuğunda.', alt: 'Çubuk soldan sağa dolar.' },

@@ -3,8 +3,8 @@ import type { Placement } from './Popover.ts';
 import type { CommonProps } from './shared.ts';
 
 /**
- * İlk kez gelen kişiye tek bir şeyi gösterir. Karakter varsa o gösterir, yoksa balon tek başına durur. Gösterilen öğe kullanılabilir
- * kalır: ona dokunmak da balonu kapatır. Ekranda aynı anda bir tane olur.
+ * İlk kez gelen kişiye tek bir şeyi gösterir. Çocuk ekranında karakter gösterir; yetişkin ekranında ve karakteri olmayan markada balon
+ * tek başına durur. Gösterilen öğe kullanılabilir kalır: ona dokunmak da balonu kapatır. Ekranda aynı anda bir tane olur.
  */
 export interface CoachMarkProps extends CommonProps {
   /** Gösterilen öğe: Button, IconButton, SpeakButton. */

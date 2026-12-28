@@ -1,5 +1,5 @@
 ---
-description: "Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı."
+description: "Oyun seçme kartı: tek renkli büyük yüzey, damga biçiminde ikon ve oyunun adı."
 icon: gamepad
 tone: success
 keywords:
@@ -135,7 +135,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% column width="50%" %}
 
 1. **Yüzey.** Dört renk sırayla döner. Renk yalnızca süstür.
-2. **İkon ya da çizim.** Oyunun ikonu ya da bir kelime çizimi.
+2. **İkon ya da çizim.** Oyunun ikonu damga biçiminde bir yerde durur. Kelime çizimi verilirse yalnız çizim görünür.
 3. **Ad.** Baloo ile yazılan oyun adı.
 4. **Açıklama.** En çok sekiz kelime.
 5. **İşaret.** Bugün oynandıysa sağ üst köşede "Done" yazar.
@@ -145,23 +145,23 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 ## Boylar
 
-| Boy | Yükseklik | En geniş | Köşe | İç boşluk | Yazı | Çizim | Varsayılan |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| **md** | 192 px | 320 px | 24 px | 20 px | 22 px kalın Baloo | 80 px | Çocuk |
-| **lg** | 200 px | 680 px | 24 px | 24 px | 28 px kalın Baloo | 96 px |  |
+| Boy | Yükseklik | En geniş | Köşe | İç boşluk | Yazı | İkonun yeri | Çizim | Varsayılan |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **md** | 192 px | 320 px | 24 px | 20 px | 22 px kalın Baloo | 56 px | 80 px | Çocuk |
+| **lg** | 200 px | 680 px | 24 px | 24 px | 28 px kalın Baloo | 96 px | 96 px |  |
 
 ## Davranış
 
 | Durum | Ne olur |
 | --- | --- |
 | **Boylar** | `md` ikon üstte, yazı altta durur; ızgara içindir. `lg` satırı kaplar, yazı solda, çizim sağdadır. |
-| **Pati izi** | Yazının durmadığı köşededir: `md` boyda sağ üstte, `lg` boyda çizimin altında. Yer kalmayınca çizilmez. |
+| **İkonun yeri** | Markanın damga biçimindedir, kartın renginin bir ton yanındadır. Kart basılınca bu tona gelir. |
 | **Dokunulmayan kart** | `onPress` ve `href` verilmezse kart sakin zeminde durur, basılmaz ama okunur. |
 | **Koyu tema** | Açık oyunun kartı ışıklı kalır, sırası gelmemiş oyunun kartı geceye karışır. Hangi oyunun oynandığı ilk bakışta görünür. |
 | **Biten oyun** | İşaret alır ve yeniden oynanabilir. Kart darsa ya da yazı büyükse işaretin yalnızca ikonu kalır. |
 | **Uzun ad** | Ad alt satıra iner, kart uzar. |
 | **Bağlantı** | Web’de `href` verilince kart bağlantı olur. Çocuk ekranında uygulama dışına çıkan adres açılmaz. |
-| **Dar kap** | Kabını doldurur, yazısı alt satıra iner. Geniş kartta çizimin yanına sığmayan ad altına geçer. Yer kalmayınca pati izi çizilmez. |
+| **Dar kap** | Kabını doldurur, yazısı alt satıra iner. Geniş kartta çizimin yanına sığmayan ad altına geçer. |
 | **Boş hâl** | Açıklama ve çizim istenirse gelir. Verilmezse yalnızca oyunun adı durur. |
 | **Hata hâli** | Yoktur: açılamayan oyunun nedenini oyunun kendi ekranı söyler. |
 
@@ -394,7 +394,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>GameCard okur: 26 bileşen token'ı</summary>
+<summary>GameCard okur: 28 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -421,13 +421,15 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `game-card.padding.lg` | 24 px | `space.md` |
 | `game-card.radius` | 24 px | `radius.card` |
 | `game-card.text-gap` | 4 px | `inner.xs` |
+| `game-card.tile.md` | 56 px | `ref.size.56` |
+| `game-card.tile.lg` | 96 px | `ref.size.96` |
 | `game-card.title.md` | Baloo 2 700, 22/1.2 | `type.card.narrow` |
 | `game-card.title.lg` | Baloo 2 700, 28/1.1 | `type.title.narrow` |
 | `word-face.lift` | 8 px | `ref.size.8` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.place` `opacity.waiting` `size.icon.lg` `text.default`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.place` `opacity.waiting` `text.default`
 
 ## Yakın bileşenler
 

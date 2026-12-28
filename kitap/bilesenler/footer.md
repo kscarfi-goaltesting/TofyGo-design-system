@@ -1,5 +1,5 @@
 ---
-description: "Tanıtım sayfasının ve ayarların sonu: bağlantı öbekleri, hak satırı ve markanın izi."
+description: "Tanıtım sayfasının ve ayarların sonu: logo, bağlantı öbekleri ve hak satırı."
 icon: compass
 tone: success
 keywords:
@@ -137,7 +137,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 1. **Logo.** Tek renktir, `logo` ile gelir. Geniş kapta yan sütunun üstündedir.
 2. **Öbek.** Başlığı ve bağlantıları. Ekran okuyucuda adıyla bir gezinme bölgesidir.
 3. **Ek parça.** `LanguageSwitch`, `ThemeSwitch`. İsteğe bağlı.
-4. **Hak satırı.** Yıl ve sürüm. En küçük yazıdır, izin üstüne binmez.
+4. **Hak satırı.** Yıl ve sürüm. En küçük yazıdır.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -146,13 +146,13 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dar kap** | Öbekler alt alta iner. İz sağ alt köşeden taşar, hak satırı yanında durur. |
+| **Dar kap** | Öbekler alt alta iner, hak satırı en altta durur. |
 | **Orta kap** | Öbekler iki sütundur, geniş yazıda teke iner. Bir sütun en az 200 px kalır. |
-| **Geniş kap** | 840 px ve üstünde logo ile iz yan sütuna geçer. İçerik 1280 px genişlikte durur, zemin kenara gider. |
-| **Uzun metin** | Bağlantı ve başlık alt satıra iner. Hak satırı izin yanına sığmazsa üstüne çıkar. |
-| **Boş hâl** | Verilmeyen parçanın yeri kalmaz. Yalnızca hak satırı verilirse logo ve iz onunla durur. |
+| **Geniş kap** | 840 px ve üstünde logo yan sütuna geçer. İçerik 1280 px genişlikte durur, zemin kenara gider. |
+| **Uzun metin** | Bağlantı, başlık ve hak satırı alt satıra iner. |
+| **Boş hâl** | Verilmeyen parçanın yeri kalmaz. Yalnızca hak satırı verilirse tek başına durur. |
 | **Hata hâli** | Yoktur: bu alan yalnızca bağlantı taşır. Açılmayan sayfayı gidilen ekran anlatır. |
-| **Amblemsiz marka** | İz çizilmez, ona ayrılan yer de kalmaz. Logo da yoksa öbekler bütün eni alır. |
+| **Logosuz marka** | Logo çizilmez, ona ayrılan yer de kalmaz. Öbekler bütün eni alır. |
 
 ## Hareket
 
@@ -187,7 +187,6 @@ Bu bileşen kıpırdamaz. Göz, ekrandaki asıl harekete kalır.
 | <kbd>Enter</kbd> | Bağlantıyı açar. |
 
 - Web'de `footer` öğesidir: ekran okuyucu "content information" der.
-- İz süstür, okunmaz. Zorunlu renk modunda çizilmez.
 - Bağlantının dokunma alanı 48 px, iki bağlantının arası 8 pikseldir.
 
 ## Kod
@@ -328,7 +327,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Footer okur: 18 bileşen token'ı</summary>
+<summary>Footer okur: 14 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -341,20 +340,16 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `footer.padding.block` | 48 px | `space.xl` |
 | `footer.padding.inline.narrow` | 24 px | `space.md` |
 | `footer.padding.inline.wide` | 32 px | `space.lg` |
-| `footer.print.color` | açık `#d7cbf7`, koyu `#241640` | `tone.calm.emblem` |
-| `footer.print.narrow` | 240 px | `ref.size.240` |
-| `footer.print.wide` | 400 px | `ref.size.400` |
 | `footer.side` | 240 px | `ref.size.240` |
 | `footer.title-gap` | 4 px | `inner.xs` |
 | `footer.width` | 1280 px | `size.content.wide` |
 | `grid.item.sm` | 160 px | `ref.size.160` |
 | `link.type` | Atkinson Hyperlegible Next 700, 18/1.3 | `type.label` |
-| `logo.height.md` | 48 px | `ref.size.48` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `size.control.md` `space.sm` `space.md` `tilt.emblem`
+Doğrudan okuduğu anlamsal değerler: `size.control.md` `space.sm` `space.md`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="navigation-bar.md">navigation-bar.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr><tr><td><strong>Link</strong></td><td>Başka bir sayfaya ya da belgeye götürür.</td><td><a href="link.md">link.md</a></td><td></td></tr><tr><td><strong>LanguageSwitch</strong></td><td>Arayüzün dilini değiştirir; üç dile kadar hepsi görünür, fazlası listededir.</td><td><a href="language-switch.md">language-switch.md</a></td><td></td></tr><tr><td><strong>ThemeSwitch</strong></td><td>Açık, koyu ya da cihazın ayarı; yetişkinin ayarlar ekranında durur.</td><td><a href="theme-switch.md">theme-switch.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>NavigationBar</strong></td><td>Uygulamanın ana sayfaları arasında geçiş yapan, ekranın altında duran menü.</td><td><a href="navigation-bar.md">navigation-bar.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş. Çocuğun ana sayfasında yanında Tofy durur.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr><tr><td><strong>Link</strong></td><td>Başka bir sayfaya ya da belgeye götürür.</td><td><a href="link.md">link.md</a></td><td></td></tr><tr><td><strong>LanguageSwitch</strong></td><td>Arayüzün dilini değiştirir; üç dile kadar hepsi görünür, fazlası listededir.</td><td><a href="language-switch.md">language-switch.md</a></td><td></td></tr><tr><td><strong>ThemeSwitch</strong></td><td>Açık, koyu ya da cihazın ayarı; yetişkinin ayarlar ekranında durur.</td><td><a href="theme-switch.md">theme-switch.md</a></td><td></td></tr></tbody></table>

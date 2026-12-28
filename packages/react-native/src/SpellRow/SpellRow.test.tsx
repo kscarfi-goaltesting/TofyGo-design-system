@@ -1,6 +1,7 @@
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 import { timing } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
 import { SpellRow } from './SpellRow.tsx';
@@ -36,7 +37,9 @@ describe('SpellRow', () => {
     for (const letter of 'cat') await user.press(getByRole('button', { name: `Letter ${letter}` }));
     expect(getByText('Yes! That’s the word.')).toBeTruthy();
     expect(onCorrect.mock.calls).toEqual([[1]]);
-    expect(play).toHaveBeenLastCalledWith('correct');
+    // Önce son harfin sesi duyulur, sonra kelimeninki.
+    await act(() => jest.advanceTimersByTime(timing.land));
+    expect(play.mock.calls.map(([moment]) => moment)).toEqual(['letter', 'letter', 'letter', 'correct']);
   });
 
   it('henüz değilse doğru harf kalır, öbürleri tepsiye döner', async () => {
@@ -50,7 +53,7 @@ describe('SpellRow', () => {
   });
 
   it('henüz değilin sesi işaretle gelir: azaltılmış harekette ikisi de beklemez', async () => {
-    for (const [motion, wait] of [['auto', timing.answerColor], ['reduce', 0]] as const) {
+    for (const [motion, wait] of [['auto', timing.land + timing.answerColor], ['reduce', 0]] as const) {
       const { getByRole, play, unmount } = await render(<SpellRow word="cat" letters={letters} />, { motion });
       for (const letter of 'cta') await user.press(getByRole('button', { name: `Letter ${letter}` }));
       if (wait) expect(play.mock.lastCall?.[0]).not.toBe('not-yet');
@@ -74,9 +77,26 @@ describe('SpellRow', () => {
     await place(tray!);
     await place(halves[1]!, 64);
     await user.press(getByRole('button', { name: 'Letter a' }));
-    type Fly = { animationName?: [{ from: { transform: object[] } }] };
-    const [flying] = word!.queryAll((node) => Boolean((styleOf(node) as Fly).animationName?.[0].from.transform));
-    expect((styleOf(flying!) as Fly).animationName![0].from.transform).toContainEqual({ translateY: 64 });
+    type Fly = { animationName?: [{ from?: { transform: object[] } }] };
+    const [flying] = word!.queryAll((node) => Boolean((styleOf(node) as Fly).animationName?.[0].from?.transform));
+    expect((styleOf(flying!) as Fly).animationName![0].from!.transform).toContainEqual({ translateY: 64 });
+  });
+
+  it('harf kalkar, kayar ve yerine oturur; sesi basınca değil, varınca gelir', async () => {
+    const { container, getByRole, play } = await render(<SpellRow word="cat" letters={letters} />);
+    for (const node of container.queryAll((held) => Boolean(held.props['onLayout']))) await fireEvent(node, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 64, height: 80 } } });
+    await user.press(getByRole('button', { name: 'Letter c' }));
+    expect(play).not.toHaveBeenCalled();
+    const { motion, scale } = getTokens();
+    type Moves = { animationName?: [Record<string, { transform: { scale?: number }[] }>]; animationDuration?: number[] };
+    const moves = container.queryAll((node) => Boolean((styleOf(node) as Moves).animationName?.[0])).map((node) => styleOf(node) as Moves);
+    const way = motion.slide.duration;
+    expect(moves.map((move) => move.animationDuration)).toEqual([[way], [way + motion.land.duration]]);
+    // Yolun yarısında sayfanın basılma payı kadar büyüktür, varana kadar öyle kalır.
+    const up = Object.values(moves[1]!.animationName![0]).filter(({ transform }) => transform[0]!.scale === 1 / scale.page);
+    expect(up).toHaveLength(2);
+    await act(() => jest.advanceTimersByTime(timing.land));
+    expect(play.mock.calls.map(([moment]) => moment)).toEqual(['letter']);
   });
 
   it('dinle butonunun adı kelimeyi söylemez', async () => {

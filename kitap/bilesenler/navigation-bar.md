@@ -327,7 +327,7 @@ export default function Example() {
   const items = pages.map((item) => (item.id === page ? { ...item, notice: undefined } : item));
   return (
     <Stack gap="none" align="stretch">
-      <Surface tone="calm" emblem="bottom-right">
+      <Surface tone="calm">
         <Heading level={1}>{pages.find((item) => item.id === page)?.label}</Heading>
       </Surface>
       <NavigationBar items={items} value={page} onChange={setPage} />
@@ -359,7 +359,7 @@ export default function Example() {
   const items = pages.map((item) => (item.id === page ? { ...item, notice: undefined } : item));
   return (
     <Stack gap="none" align="stretch">
-      <Surface tone="calm" emblem="bottom-right">
+      <Surface tone="calm">
         <Heading level={1}>{pages.find((item) => item.id === page)?.label}</Heading>
       </Surface>
       <NavigationBar items={items} value={page} onChange={setPage} />
@@ -441,4 +441,4 @@ Doğrudan okuduğu anlamsal değerler: `layer.sticky` `line-width.divider` `size
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>SideNavigation</strong></td><td>iPad ve masaüstünde ekranın solunda duran, ana sayfalar arasında geçiş yapan menü.</td><td><a href="side-navigation.md">side-navigation.md</a></td><td></td></tr><tr><td><strong>Tabs</strong></td><td>Aynı ekranın bölümleri arasında, ekrandan ayrılmadan geçiş.</td><td><a href="tabs.md">tabs.md</a></td><td></td></tr><tr><td><strong>Indicator</strong></td><td>Bir parçanın köşesinde duran ve orada yeni bir şey olduğunu söyleyen küçük nokta.</td><td><a href="indicator.md">indicator.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>SideNavigation</strong></td><td>iPad ve masaüstünde ekranın solunda duran, ana sayfalar arasında geçiş yapan menü.</td><td><a href="side-navigation.md">side-navigation.md</a></td><td></td></tr><tr><td><strong>Tabs</strong></td><td>Aynı ekranın bölümleri arasında, ekrandan ayrılmadan geçiş.</td><td><a href="tabs.md">tabs.md</a></td><td></td></tr><tr><td><strong>Indicator</strong></td><td>Bir parçanın köşesinde duran ve orada yeni bir şey olduğunu söyleyen küçük nokta.</td><td><a href="indicator.md">indicator.md</a></td><td></td></tr><tr><td><strong>PageHeader</strong></td><td>Ekranın adı, geri butonu ve en fazla bir yan iş. Çocuğun ana sayfasında yanında Tofy durur.</td><td><a href="page-header.md">page-header.md</a></td><td></td></tr></tbody></table>

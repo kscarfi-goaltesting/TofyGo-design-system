@@ -38,7 +38,7 @@ Kare, çizimin saydam payını da taşır. Figürün boyu karenin yaklaşık yü
 |---|---|---|
 | `FeedbackBar` | 160 px kare | Telefonda 200, geniş kapta 240. Kısa ekranda ekran boyunun yüzde 24'ü |
 | `HintButton` | 160 | 200 |
-| `CoachMark` | 96 | 160, başı balondan taşar |
+| `CoachMark` | 96, yetişkin ekranında da | 160, ayağı balonun alt kenarına basar. Yetişkin ekranında yok |
 | `SoundWelcome` | Ekran boyunun yüzde 30'u | Başlık ile iki cevap arasında kalan yer (`fill`) |
 | `JourneyMap` | Durağın 0,9 katı | 1,5 katı, durağın üstünde ayakta |
 | `Celebration` | Damganın 0,78 katı | Damganın 1,1 katı, geniş kapta 1,2 katı. Orada damga da büyüdü: 320'den 400'e |

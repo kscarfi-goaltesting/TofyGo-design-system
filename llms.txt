@@ -1,6 +1,6 @@
 # TofyGo Design System
 
-> The design system of TofyGo, a free English app for children aged 8 and up. 140 components with the same names and props for React and React Native, 320 semantic design tokens, 227 icons and 16 motions of Tofy the bear.
+> The design system of TofyGo, a free English app for children aged 8 and up. 140 components with the same names and props for React and React Native, 322 semantic design tokens, 227 icons and 16 motions of Tofy the bear.
 
 The book is written in Turkish; code, props, tokens and child-facing copy are English. Every page below is raw Markdown.
 
@@ -38,7 +38,7 @@ Rules to know before writing anything:
 - [SplitView](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/split-view.md): A list of records on the left, the details of the chosen one on the right. Adult screens only.
 - [VisuallyHidden](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/visually-hidden.md): Text that only the screen reader reads.
 - [SafeAreaScreen](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/safe-area-screen.md): The outermost container of a screen: surface color, safe area, side padding and the part fixed at the bottom.
-- [Surface](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/surface.md): The large one-color brand surface with a giant paw print at one corner.
+- [Surface](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/surface.md): The large one-color brand surface of a cover, a message or a card.
 - [Logo](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/logo.md): The TofyGo logo. Its shape comes from the brand file, its color from the surface.
 
 ## Components: Actions
@@ -229,7 +229,7 @@ Rules to know before writing anything:
 - [Ekran okuyucu denetimi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ekran-okuyucu.md): VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur.
 - [Performans](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/performans.md): Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.
 - [Tokenlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/tokenlar.md): Bütün kararlar tek yerde. Bir değer değişir, iki platform birlikte değişir.
-- [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 320 anlamsal değer, adı ve karşılığıyla.
+- [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 322 anlamsal değer, adı ve karşılığıyla.
 
 ## Hareket tarifleri
 
@@ -237,6 +237,7 @@ Rules to know before writing anything:
 - [Basış](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/basis.md): İner ve koyulaşır. Bırakınca döner, koyu ton biraz geç silinir.
 - [Yerine kayma](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/belirme.md): Balon, ipucu ve kart 16 px alttan gelir. Yazı beklemeden okunur.
 - [Sırayla gelme](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/sirayla.md): Parmak arası 110 ms, harf arası 40 ms, çubuk arası 60 ms.
+- [Uzun yol](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/uzun-yol.md): 64 px’ten uzağa giden harf ya da kart kalkar, ötekilerin üstünden kayar, varınca oturur. Sesi o an duyulur.
 - [İşaretin basması](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/isaret.md): Tik eğik gelir, düz oturur. Yetişkin ekranında eğim yoktur.
 - [Kartın dönmesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/kart.md): Kart ortasından döner. Yarıda dokunulursa oradan geri döner.
 - [Çubuğun dolması](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/cubuk.md): Genişlik değil konum değişir; ekran yeniden dizilmez, takılmaz.

@@ -90,6 +90,14 @@
       },
       "$description": "Seçim işareti kayar, ay değişir"
     },
+    "land": {
+      "$value": {
+        "duration": "{ref.duration.120}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.settle}"
+      },
+      "$description": "Uzaktan kayan harf ya da kart yerine oturur. Beklemesini `delay.land` verir"
+    },
     "screen": {
       "$value": {
         "duration": "{ref.duration.280}",
@@ -270,6 +278,10 @@
     "answer": {
       "$value": "{ref.duration.100}",
       "$description": "Şıkkın rengi gelir, işaret ve çubuk ondan sonra başlar"
+    },
+    "land": {
+      "$value": "{ref.duration.280}",
+      "$description": "64 px'ten uzağa giden harf ya da kart bu kadar yolda kalır (`motion.slide`), sonra yerine oturur. Harfin sesi o an duyulur"
     },
     "spinner": {
       "$value": "{ref.duration.1000}",

@@ -21,6 +21,8 @@ export const timing = {
   close: 180,
   /** Bir parçanın yerine oturması. `motion.place` */
   place: 240,
+  /** Uzağa giden harf ya da kart yerine varır, sesi o an duyulur. `delay.land` */
+  land: 280,
   /** Anahtarın topuzu karşı uca kayar. `motion.toggle` */
   toggle: 240,
   /** Hafıza taşının dönmesi. Çift, ikinci taş yüzünü gösterince bulunmuş sayılır. `motion.flip-small` */

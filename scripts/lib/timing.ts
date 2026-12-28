@@ -15,6 +15,7 @@ const rows: readonly [name: string, tokens: string, text: string][] = [
   ['answerBar', 'motion.open', 'Geri bildirim çubuğunun gelişi.'],
   ['close', 'motion.close', 'Kapanan katmanın çıkışı.'],
   ['place', 'motion.place', 'Bir parçanın yerine oturması.'],
+  ['land', 'delay.land', 'Uzağa giden harf ya da kart yerine varır, sesi o an duyulur.'],
   ['toggle', 'motion.toggle', 'Anahtarın topuzu karşı uca kayar.'],
   ['memoryTurn', 'motion.flip-small', 'Hafıza taşının dönmesi. Çift, ikinci taş yüzünü gösterince bulunmuş sayılır.'],
   ['reduced', 'motion.reduced', 'Azaltılmış harekette son durumun belirmesi.'],

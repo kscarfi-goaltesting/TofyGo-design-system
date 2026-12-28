@@ -7,6 +7,7 @@ import noDeepImport from './rules/no-deep-import.js';
 import noForbiddenCopy from './rules/no-forbidden-copy.js';
 import noForbiddenStyle from './rules/no-forbidden-style.js';
 import noRawValue from './rules/no-raw-value.js';
+import oneEmblem from './rules/one-emblem.js';
 import onePrimaryButton from './rules/one-primary-button.js';
 import preferComponent from './rules/prefer-component.js';
 import { named, space } from './space.js';
@@ -21,6 +22,7 @@ export const plugin = {
     'no-forbidden-copy': noForbiddenCopy,
     'no-forbidden-style': noForbiddenStyle,
     'no-raw-value': noRawValue,
+    'one-emblem': oneEmblem,
     'one-primary-button': onePrimaryButton,
     'prefer-component': preferComponent,
   },
@@ -50,6 +52,7 @@ export const recommended = [
       'no-forbidden-copy': 'error',
       'no-forbidden-style': 'error',
       'no-raw-value': 'error',
+      'one-emblem': 'warn',
       'one-primary-button': 'error',
       'prefer-component': 'warn',
     }),
@@ -71,6 +74,7 @@ export const system = [
       'no-forbidden-copy': ['error', { counterExamples }],
       'no-forbidden-style': ['error', { excusable: true, counterExamples }],
       'no-raw-value': ['error', { counterExamples }],
+      'one-emblem': ['error', { counterExamples }],
       'one-primary-button': ['error', { counterExamples }],
     }),
   },

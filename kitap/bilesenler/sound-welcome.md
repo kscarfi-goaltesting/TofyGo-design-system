@@ -146,8 +146,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Boy | Karakter | Varsayılan |
 | --- | --- | --- |
-| **md** | 160 px |  |
-| **full** | 480 px | Çocuk |
+| **md** | 200 px |  |
+| **full** | 960 px | Çocuk |
 
 ## Davranış
 
@@ -158,7 +158,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **İlk ses** | Sesi açan çocuk anahtarın açılma sesini duyar. Dosyası o anda iner; bir saniyede gelmezse hiç çalmaz. |
 | **Sesi olmayan uygulama** | Oynatıcıda efekt sesi yoksa soru çizilmez, `onDone(false)` hemen çalışır ve geliştirici uyarılır. |
 | **Örnek** | Efekt kapalıyken de bir kez çalar ve ayarı değiştirmez. Yeniden basınca baştan başlar. |
-| **Dar ekran** | Çizim üstte, cevaplar altta, başparmağın yanında durur. 375 × 667 pikselde hepsi ilk ekrandadır. |
+| **Dar ekran** | Çizim üstte kalan yeri doldurur, cevaplar altta, başparmağın yanında durur. 375 × 667 pikselde hepsi ilk ekrandadır. |
 | **Geniş ekran** | 840 pikselden sonra karakter sorunun yanına geçer ve büyür. Kart hâli bunu 600 pikselde yapar. |
 | **Yatay telefon** | Ekran 480 pikselden kısaysa soru küçülür, karakter yanına geçer, iki cevap yan yana gelir. Hepsi ilk ekrandadır. |
 | **Karaktersiz marka** | Karakterin yerinde ses dalgası durur; örnek çalarken kıpırdar. |
@@ -352,19 +352,17 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>SoundWelcome okur: 10 bileşen token'ı</summary>
+<summary>SoundWelcome okur: 8 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `character-stage.size.xl` | 480 px | `ref.size.480` |
-| `character-stage.tallest.narrow` | 0.6 |  |
+| `character-stage.size.xl` | 640 px | `ref.size.640` |
 | `sound-welcome.answer` | 160 px | `ref.size.160` |
 | `sound-welcome.answer-gap` | 16 px | `space.sm` |
 | `sound-welcome.column` | 360 px | `ref.size.360` |
 | `sound-welcome.column-short` | 480 px | `size.content.narrow` |
 | `sound-welcome.gap` | 32 px | `space.lg` |
 | `sound-welcome.gap-short` | 24 px | `space.md` |
-| `sound-welcome.tallest` | 0.3 |  |
 | `sound-welcome.text-gap` | 8 px | `space.xs` |
 
 </details>

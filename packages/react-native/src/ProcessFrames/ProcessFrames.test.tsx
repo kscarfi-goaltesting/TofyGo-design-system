@@ -2,7 +2,10 @@ import { AccessibilityInfo, Dimensions, StyleSheet } from 'react-native';
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
+import { timing } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { ProcessFrames, type ProcessFramesProps } from './ProcessFrames.tsx';
 
 const frame = (id: string) => ({ id, source: '', alt: `picture ${id}` });
@@ -23,6 +26,10 @@ const drag = (to: number, end: State = State.END) =>
   );
 
 describe('ProcessFrames', () => {
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
   it('okunan süreçte numara görünür ve adım okunur', async () => {
     const { getByLabelText, getByText, queryByRole } = await render(<ProcessFrames label="How it grows" frames={[{ ...frame('a'), caption: 'It rains.' }, { ...frame('b'), caption: 'It grows.' }]} />);
     expect(getByLabelText('How it grows')).toBeOnTheScreen();
@@ -50,6 +57,24 @@ describe('ProcessFrames', () => {
     expect(onOrder.mock.calls).toEqual([[answer]]);
     expect(say).toHaveBeenCalledWith('Place 2 of 4: picture b', { queue: true });
     say.mockRestore();
+  });
+
+  it('taşınan kare ötekilerin üstünden kalkık geçer, varınca iner; azaltılmış harekette yol yoktur', async () => {
+    const { layer, scale } = getTokens();
+    for (const motion of ['auto', 'reduce'] as const) {
+      const { container, getByRole, getAllByLabelText, unmount } = await render(<ProcessFrames {...props('bacd')} />, { motion });
+      const lifted = () => container.queryAll((node) => (styleOf(node).transform as { scale?: number }[] | undefined)?.[0]?.scale === 1 / scale.page).length;
+      const above = () => getAllByLabelText(/^Place/).map((item) => styleOf(item).zIndex === layer.raised);
+      jest.useFakeTimers();
+      await fireEvent.press(getByRole('button', { name: 'Move later: picture b' }));
+      expect(lifted()).toBe(motion === 'auto' ? 1 : 0);
+      expect(above()).toEqual([false, motion === 'auto', false, false]);
+      await act(() => jest.advanceTimersByTime(timing.land));
+      expect(lifted()).toBe(0);
+      expect(above()).toEqual([false, false, false, false]);
+      await unmount();
+      jest.useRealTimers();
+    }
   });
 
   it('görselin yanındaki yazının tabanı en uzun kelimesidir: sığmazsa bölünmez, altına iner', async () => {

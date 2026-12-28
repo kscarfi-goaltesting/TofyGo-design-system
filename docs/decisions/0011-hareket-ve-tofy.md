@@ -54,6 +54,8 @@ Marka kitabı hareket konusunda net, ama dört yerde kurallar birbirine sığmı
 
 **Nefes durdurulabilir.** Metin okunan ekranda Tofy bir turdan (4 sn) sonra durur. `CharacterStage` ayrıca `paused` alır (WCAG 2.2.2).
 
+*Ek, 28 Aralık 2026, uzun yol:* 64 pikselden uzağa giden harf ve kart yolda **görünür**. Kalkar, ötekilerin üstünden kayar (280 ms, `motion.slide`), varınca basıp oturur (120 ms, `motion.land`). Eskiden öbür parçaların altından geçiyordu ve göz onu yolda yitiriyordu. Harfin sesi ve titreşimi basınca değil **varınca** gelir (`delay.land`): iki uzak nokta tek harekette birleşir. Azaltılmış harekette yol yoktur, harf yerinde 150 ms'de belirir ve sesi beklemez. Kodu "Uzun yol" tarifindedir.
+
 ## Teknik
 
 - `CharacterStage` web'de de Lottie kullanır. Oynatıcı `lottie-web`'in hafif sürümüdür ve paketle gelir; çalışırken dış adresten bir şey indirilmez. Markanın iskelet koduyla karşılaştırması ve sonucu [0013](0013-tofy-oynatici.md) kaydındadır.

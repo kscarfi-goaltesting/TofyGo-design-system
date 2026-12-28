@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, type KeyboardEvent } from 'react';
-import { AudioButtonTexts, formatDuration, inHalves, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, useMoment, type SpellRowProps as CoreSpellRowProps } from '@ds/core';
+import { AudioButtonTexts, formatDuration, inHalves, LetterTileTexts, spellGroups, SpellRowTexts, timing, useLandingMoment, useMessages, useSpell, useStopwatch, useMoment, type SpellRowProps as CoreSpellRowProps } from '@ds/core';
 import { ClockIcon } from '@ds/icons';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -32,6 +32,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   const audioButtonMessages = useMessages(AudioButtonTexts);
   const moment = useMoment();
   const reduced = useReducedMotion();
+  const land = useLandingMoment('letter', reduced);
   const spell = useSpell({ word, letters, onCorrect, onNotYet });
   const { slots, phase, isDone, settle } = spell;
   const groups = spellGroups(word);
@@ -41,7 +42,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   // "Henüz değil" cümlesi yeni bir harf konana kadar okunur kalır.
   const outcome = isDone ? 'correct' : spell.attempts > 0 && slots.every((held, slot) => phase === 'not-yet' || held === null || spell.fixed[slot]) ? 'not-yet' : null;
 
-  // Harf uçar: eski yuvasının yeri ölçülür, taş oradan kalkıp yeni yuvasına basar.
+  // Harf yuvadan yuvaya gider: eski yuvasının yeri ölçülür, taş oradan kalkıp yeni yuvasına basar.
   const nodes = useRef(new Map<string, HTMLElement>());
   const before = useRef(slots);
   const hold = (key: string) => (node: HTMLElement | null) => {
@@ -72,13 +73,14 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
     moment(now);
   });
   const send = useEffectEvent(settle);
-  // İşaret renkten sonra belirir. "Henüz değil"in tek notası onu bekler; "doğru"nun ikinci notası zaten ona düşer.
-  // Azaltılmış harekette işaret beklemez, ses de beklemez.
-  const wait = useEffectEvent(() => (reduced ? 0 : timing.answerColor));
+  // Sonuç son harfin inişini bekler: önce harfin sesi duyulur, sonra kelimeninki.
+  // İşaret renkten sonra belirir. "Henüz değil"in tek notası onu da bekler; "doğru"nun ikinci notası zaten ona düşer.
+  // Azaltılmış harekette harf yol almaz, işaret beklemez; ses de beklemez.
+  const wait = useEffectEvent((time: number) => (reduced ? 0 : time));
   useEffect(() => {
     if (phase === 'filling') return;
-    if (phase === 'correct') return answered(phase);
-    const timers = [setTimeout(answered, wait(), phase), setTimeout(send, timing.memoryHold)];
+    const timers = [setTimeout(answered, wait(phase === 'correct' ? timing.land : timing.land + timing.answerColor), phase)];
+    if (phase === 'not-yet') timers.push(setTimeout(send, wait(timing.land) + timing.memoryHold));
     return () => timers.forEach(clearTimeout);
   }, [phase]);
 
@@ -92,8 +94,8 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
       spell.back();
     } else if (letters.some(({ id: letter, letter: text }) => text.toLowerCase() === event.key.toLowerCase() && (phase === 'not-yet' || !spell.isPlaced(letter)))) {
       event.preventDefault();
-      moment('letter');
       spell.type(event.key);
+      land();
     }
   };
 
@@ -106,7 +108,9 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
       data-timed={showTime || undefined}
       onKeyDown={type}
       onAnimationEnd={(event) => {
-        if ((event.target as HTMLElement).classList.contains('ds-letter__face')) delete (event.target as HTMLElement).parentElement?.dataset['flying'];
+        // Yol biter, oturma sürer: iz ancak ikisi de bitince silinir.
+        const face = event.target as HTMLElement;
+        if (face.classList.contains('ds-letter__face') && face.getAnimations().length === 0) delete face.parentElement?.dataset['flying'];
       }}
     >
       {showTime && <Time running={!isDone} />}
@@ -134,7 +138,11 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
                       }
                       next={slot === next}
                       wave={isDone ? position(slot) - 1 : undefined}
-                      onPress={() => spell.remove(slot)}
+                      flies
+                      onPress={() => {
+                        spell.remove(slot);
+                        land();
+                      }}
                     />
                   );
                 })}
@@ -155,7 +163,11 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
                   letter={text}
                   status={placed ? 'placed' : isDone ? 'disabled' : 'idle'}
                   name={withWord((own) => (placed ? `${letterTileMessages.letter(own)}, ${letterTileMessages.placed}` : letterTileMessages.letter(own)), text)}
-                  onPress={() => spell.place(letter)}
+                  flies
+                  onPress={() => {
+                    spell.place(letter);
+                    land();
+                  }}
                 />
               );
             })}

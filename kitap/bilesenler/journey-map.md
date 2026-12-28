@@ -367,26 +367,24 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>JourneyMap okur: 12 bileşen token'ı</summary>
+<summary>JourneyMap okur: 10 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `character-stage.size.sm` | 96 px | `ref.size.96` |
+| `character-stage.size.sm` | 128 px | `ref.size.128` |
+| `journey-map.character` | 96 px | `ref.size.96` |
 | `journey-map.column` | 280 px | `ref.size.280` |
 | `journey-map.here` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `journey-map.max-width` | 360 px | `ref.size.360` |
-| `journey-map.place` | açık `#7345c4`, koyu `#633da4` | `tone.brand.emblem` |
+| `journey-map.on-here` | açık `#8350da`, koyu `#7345c4` | `tone.brand.surface` |
 | `journey-map.text-gap` | 8 px | `space.xs` |
 | `journey-map.walked` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
 | `stamp.border` | açık `#8066b4`, koyu `#9c86cc` | `border.placeholder` |
-| `stamp.dash` | 8 px | `ref.size.8` |
-| `stamp.dash-gap` | 8 px | `ref.size.8` |
-| `stamp.line.md` | 2 px | `line-width.control` |
 | `stamp.size.md` | 96 px | `ref.size.96` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.placeholder` `fill.progress.empty` `motion.fade` `motion.place` `motion.trace` `opacity.rest` `opacity.waiting` `radius.card` `text.default` `tone.brand.emblem` `type.body-strong`
+Doğrudan okuduğu anlamsal değerler: `border.placeholder` `motion.fade` `motion.place` `motion.trace` `opacity.rest` `opacity.waiting` `radius.card` `text.default` `type.body-strong`
 
 ## Yakın bileşenler
 

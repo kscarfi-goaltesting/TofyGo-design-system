@@ -27,6 +27,7 @@ export * from './hidden-objects.ts';
 export * from './ink-counter.ts';
 export * from './journey.ts';
 export * from './journey-path.ts';
+export * from './landing.ts';
 export * from './lesson-progress.ts';
 export * from './loading-delay.ts';
 export * from './locale.ts';

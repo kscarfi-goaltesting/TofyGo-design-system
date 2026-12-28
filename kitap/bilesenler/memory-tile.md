@@ -133,7 +133,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 {% column width="50%" %}
 
-1. **Taş.** Kapalı yüzünde dev pati izi vardır. Bütün kapalı taşlar aynıdır.
+1. **Taş.** Kapalı yüzünde damga biçimi vardır. Bütün kapalı taşlar aynıdır.
 2. **Çizim.** Yalnızca taş açıkken görünür. Eşi çizim yerine kelime taşır.
 3. **Kelime.** Çift bulununca çizimin altında belirir.
 4. **İşaret.** Bulunan çiftin sağ üst köşesindeki onay.
@@ -143,10 +143,10 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 ## Boylar
 
-| Boy | Yükseklik | En geniş | Köşe | İç boşluk | Varsayılan |
-| --- | --- | --- | --- | --- | --- |
-| **md** | 128 px | 200 px | 16 px | 12 px | Çocuk |
-| **lg** | 192 px | 240 px | 24 px | 16 px |  |
+| Boy | Yükseklik | En geniş | Köşe | İç boşluk | İkonun yeri | Varsayılan |
+| --- | --- | --- | --- | --- | --- | --- |
+| **md** | 128 px | 200 px | 16 px | 12 px | 64 px | Çocuk |
+| **lg** | 192 px | 240 px | 24 px | 16 px | 96 px |  |
 
 ## Davranış
 
@@ -445,12 +445,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>MemoryTile okur: 15 bileşen token'ı</summary>
+<summary>MemoryTile okur: 17 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `memory-tile.back.emblem` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
 | `memory-tile.back.fill` | açık `#b596e9`, koyu `#4a3175` | `tone.welcome.surface` |
+| `memory-tile.back.place` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
 | `memory-tile.back.pressed` | açık `#a98ae0`, koyu `#5b4386` | `tone.welcome.emblem` |
 | `memory-tile.height.md` | 128 px | `ref.size.128` |
 | `memory-tile.height.lg` | 192 px | `ref.size.192` |
@@ -458,6 +458,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `memory-tile.max-width.lg` | 240 px | `ref.size.240` |
 | `memory-tile.padding.md` | 12 px | `inner.md` |
 | `memory-tile.padding.lg` | 16 px | `space.sm` |
+| `memory-tile.place.md` | 64 px | `ref.size.64` |
+| `memory-tile.place.lg` | 96 px | `ref.size.96` |
 | `memory-tile.radius.md` | 16 px | `radius.inner` |
 | `memory-tile.radius.lg` | 24 px | `radius.card` |
 | `word-face.border.correct` | açık `#2f6b3b`, koyu `#57b269` | `border.correct` |
@@ -467,8 +469,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.pair` `line-width.control` `line-width.selected` `motion.flip-small` `motion.place` `motion.press-in` `motion.trace` `opacity.hover` `opacity.pressed`
+Doğrudan okuduğu anlamsal değerler: `delay.pair` `line-width.control` `line-width.selected` `motion.flip-small` `motion.place` `motion.press-in` `motion.trace` `opacity.hover` `opacity.pressed` `tilt.mark`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>MatchPair</strong></td><td>Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur.</td><td><a href="match-pair.md">match-pair.md</a></td><td></td></tr><tr><td><strong>FlashCard</strong></td><td>Dokununca dönen büyük kelime kartı: önünde çizim ve kelime, arkasında anlamı ya da örnek cümlesi.</td><td><a href="flash-card.md">flash-card.md</a></td><td></td></tr><tr><td><strong>WordCard</strong></td><td>Bir kelimenin her oyunda aynı duran kartı: çizim üstte ve büyük, kelime altında.</td><td><a href="word-card.md">word-card.md</a></td><td></td></tr><tr><td><strong>GameCard</strong></td><td>Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı.</td><td><a href="game-card.md">game-card.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>MatchPair</strong></td><td>Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur.</td><td><a href="match-pair.md">match-pair.md</a></td><td></td></tr><tr><td><strong>FlashCard</strong></td><td>Dokununca dönen büyük kelime kartı: önünde çizim ve kelime, arkasında anlamı ya da örnek cümlesi.</td><td><a href="flash-card.md">flash-card.md</a></td><td></td></tr><tr><td><strong>WordCard</strong></td><td>Bir kelimenin her oyunda aynı duran kartı: çizim üstte ve büyük, kelime altında.</td><td><a href="word-card.md">word-card.md</a></td><td></td></tr><tr><td><strong>GameCard</strong></td><td>Oyun seçme kartı: tek renkli büyük yüzey, damga biçiminde ikon ve oyunun adı.</td><td><a href="game-card.md">game-card.md</a></td><td></td></tr></tbody></table>

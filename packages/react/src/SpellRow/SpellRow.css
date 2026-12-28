@@ -9,6 +9,8 @@
   max-inline-size: var(--ds-spell-row-max-width);
   min-inline-size: 0;
   color: var(--ds-spell-row-text);
+  /* Harfler yuvadan yuvaya gider: sonucun rengi son harfin inişini bekler (`letter.css`). */
+  --_way: var(--ds-delay-land);
 }
 
 /* Süre köşede ve sakindir: ileri sayar, hiçbir şeyi kısıtlamaz. */
@@ -56,7 +58,8 @@
 
 .ds-spell-row__message > :where(span:not(.ds-hidden)) {
   display: block;
+  /* Cümle de harfin inişini bekler: "Yes!" harf yoldayken söylenmez. */
   animation:
-    ds-rise var(--ds-motion-open) both,
-    ds-fade var(--ds-motion-fade) both;
+    ds-rise var(--ds-motion-open) var(--ds-delay-land) both,
+    ds-fade var(--ds-motion-fade) var(--ds-delay-land) both;
 }

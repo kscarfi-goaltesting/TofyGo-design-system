@@ -37,8 +37,8 @@ export default {
   motion: {
     story: 'Playable',
     moments: [
-      { when: 'Kare yer değiştirince', what: 'İki kare birbirinin yerine kayar ve oturur.', tokens: ['motion.place'] },
-      { when: 'Kare tutulunca', what: 'Kart hafifçe büyür. Boşalan yer kesik çizgiyle bekler.', tokens: ['motion.lift'] },
+      { when: 'Kare butonla taşınınca', what: 'Hafifçe büyür, ötekilerin üstünden kayar, varınca basıp oturur. Yer verenler altından geçer.', tokens: ['motion.lift', 'motion.slide', 'motion.land'] },
+      { when: 'Kare tutulunca', what: 'Kart aynı boyda kalkar ve parmağı izler. Boşalan yer kesik çizgiyle bekler.', tokens: ['motion.lift'] },
       { when: 'Sıra tamamlanınca', what: 'Kareler soldan sağa birer kez basar, süreç oynamış gibi olur.', tokens: ['motion.place', 'delay.segment'] },
     ],
   },

@@ -36,6 +36,7 @@ const columns: [key: string, label: string][] = [
   ['column', 'Sütun'],
   ['box', 'Kutu'],
   ['circle', 'Daire'],
+  ['spot', 'Yer'],
   ['track', 'Şerit'],
   ['bar', 'Çubuk'],
   ['thumb', 'Topuz'],

@@ -41,6 +41,7 @@
 * [Basış](hareket/basis.md)
 * [Yerine kayma](hareket/belirme.md)
 * [Sırayla gelme](hareket/sirayla.md)
+* [Uzun yol](hareket/uzun-yol.md)
 * [İşaretin basması](hareket/isaret.md)
 * [Kartın dönmesi](hareket/kart.md)
 * [Çubuğun dolması](hareket/cubuk.md)

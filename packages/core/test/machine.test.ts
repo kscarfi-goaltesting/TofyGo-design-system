@@ -84,6 +84,9 @@ describe('süreler token ile aynıdır', () => {
     ['cityWait', ms(delay.breath.$value)],
     ['answerColor', ms(motion.state.$value.duration)],
     ['answerBar', ms(motion.open.$value.duration)],
+    // Ses, kayan parça durduğu anda gelir.
+    ['land', ms(motion.slide.$value.duration)],
+    ['land', ms(delay.land.$value)],
     ['answerRetryTurn', ms(budget.icon.$value)],
     ['characterCorrect', ms(budget.correct.$value)],
     ['characterNotYet', ms(budget['not-yet'].$value)],

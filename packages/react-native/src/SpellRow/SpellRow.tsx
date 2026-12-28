@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { AudioButtonTexts, formatDuration, inHalves, LetterTileTexts, spellGroups, SpellRowTexts, timing, useMessages, useSpell, useStopwatch, useMoment, type SpellRowProps as CoreSpellRowProps } from '@ds/core';
+import { AudioButtonTexts, formatDuration, inHalves, LetterTileTexts, spellGroups, SpellRowTexts, timing, useLandingMoment, useMessages, useSpell, useStopwatch, useMoment, type SpellRowProps as CoreSpellRowProps } from '@ds/core';
 import { ClockIcon } from '@ds/icons';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -40,6 +40,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   const t = useTokens();
   const moment = useMoment();
   const reduced = useReducedMotion();
+  const land = useLandingMoment('letter', reduced);
   const token = t.spellRow;
   const upTo = useUpTo(token.maxWidth);
   const spell = useSpell({ word, letters, onCorrect, onNotYet });
@@ -51,7 +52,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   // "Henüz değil" cümlesi yeni bir harf konana kadar okunur kalır.
   const outcome = isDone ? 'correct' : spell.attempts > 0 && slots.every((held, slot) => phase === 'not-yet' || held === null || spell.fixed[slot]) ? 'not-yet' : null;
 
-  // Harf uçar: yuvaların yeri `onLayout` ile bilinir, taş eski yuvasından kalkıp yenisine basar.
+  // Harf yuvadan yuvaya gider: yuvaların yeri `onLayout` ile bilinir, taş eski yuvasından kalkıp yenisine basar.
   const places = useRef(new Map<string, { x: number; y: number }>());
   const hold = (key: string) => (event: LayoutChangeEvent) => {
     places.current.set(key, event.nativeEvent.layout);
@@ -79,7 +80,7 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
       return now;
     });
   }, [slots, letters, word]);
-  // Tepsi kelimenin altında ve sonra çizilir; kelimeye uçan harf onun üstünden geçsin.
+  // Tepsi kelimenin altında ve sonra çizilir; kelimeye giden harf onun üstünden geçsin.
   const last = slots.reduce((held, letter, slot) => (letter !== null && !spell.fixed[slot] ? slot : held), -1);
   const rising = last >= 0 || isDone;
 
@@ -92,13 +93,14 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
     moment(now);
   });
   const send = useEffectEvent(settle);
-  // İşaret renkten sonra belirir. "Henüz değil"in tek notası onu bekler; "doğru"nun ikinci notası zaten ona düşer.
-  // Azaltılmış harekette işaret beklemez, ses de beklemez.
-  const wait = useEffectEvent(() => (reduced ? 0 : timing.answerColor));
+  // Sonuç son harfin inişini bekler: önce harfin sesi duyulur, sonra kelimeninki.
+  // İşaret renkten sonra belirir. "Henüz değil"in tek notası onu da bekler; "doğru"nun ikinci notası zaten ona düşer.
+  // Azaltılmış harekette harf yol almaz, işaret beklemez; ses de beklemez.
+  const wait = useEffectEvent((time: number) => (reduced ? 0 : time));
   useEffect(() => {
     if (phase === 'filling') return;
-    if (phase === 'correct') return answered(phase);
-    const timers = [setTimeout(answered, wait(), phase), setTimeout(send, timing.memoryHold)];
+    const timers = [setTimeout(answered, wait(phase === 'correct' ? timing.land : timing.land + timing.answerColor), phase)];
+    if (phase === 'not-yet') timers.push(setTimeout(send, wait(timing.land) + timing.memoryHold));
     return () => timers.forEach(clearTimeout);
   }, [phase]);
 
@@ -127,7 +129,11 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
                       next={slot === next}
                       wave={isDone ? position(slot) - 1 : undefined}
                       flight={held ? flights[held.id] : undefined}
-                      onPress={() => spell.remove(slot)}
+                      flies
+                      onPress={() => {
+                        spell.remove(slot);
+                        land();
+                      }}
                     />
                   );
                 })}
@@ -150,17 +156,21 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
                   status={placed ? 'placed' : isDone ? 'disabled' : 'idle'}
                   name={placed ? `${letterTileMessages.letter(letter)}, ${letterTileMessages.placed}` : letterTileMessages.letter(letter)}
                   flight={flights[id]}
-                  onPress={() => spell.place(id)}
+                  flies
+                  onPress={() => {
+                    spell.place(id);
+                    land();
+                  }}
                 />
               );
             })}
           </View>
         ))}
       </View>
-      {/* Cümlenin yeri hep hazırdır: gelince ekran kaymaz. */}
+      {/* Cümlenin yeri hep hazırdır: gelince ekran kaymaz. O da harfin inişini bekler: "Yes!" harf yoldayken söylenmez. */}
       <View style={{ minHeight: token.message.lineHeight }}>
         {outcome && (
-          <Animated.Text key={outcome + spell.attempts} textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" style={[token.message, styles.message, { color: token.text }, animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])]}>
+          <Animated.Text key={outcome + spell.attempts} textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" style={[token.message, styles.message, { color: token.text }, animate([rise(t.offset.enter), t.motion.open, { delay: t.delay.land }], [fade, t.motion.fade, { delay: t.delay.land }])]}>
             {messages[outcome]}
           </Animated.Text>
         )}

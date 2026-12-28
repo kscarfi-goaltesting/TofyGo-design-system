@@ -147,6 +147,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Sıra** | Önce şıkkın rengi, sonra işareti, sonra bu çubuk, en son Tofy. Hiçbiri çocuğu bekletmez. |
 | **Dokununca** | Ekrana dokunmak süren hareketi son hâline getirir. Sonraki soruya yalnızca buton geçirir. |
+| **Tofy’nin boyu** | Ayağı çubukta, başı üstündedir: ekran yükseldikçe büyür, çubuk uzamaz. 600 pikselden geniş kapta yazının yanındaki boş yere geçer. |
 | **Dar kap** | Buton sözün altına iner ve satırı doldurur. Geniş kapta sağda durur. |
 | **Yatay telefon** | Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır. |
 | **Örtmemek** | Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan şıkkı görünür tutar. İşi biten mikrofon için ekran kaymaz, örtülen mikrofon solar. |
@@ -352,14 +353,19 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>FeedbackBar okur: 10 bileşen token'ı</summary>
+<summary>FeedbackBar okur: 15 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
-| `character-stage.size.md` | 160 px | `ref.size.160` |
+| `character-stage.size.sm` | 128 px | `ref.size.128` |
 | `feedback-bar.border` | açık `#d7cbf7`, koyu `#5b4386` | `border.divider` |
-| `feedback-bar.character.rise` | 56 px | `ref.size.56` |
+| `feedback-bar.character.rise` | 192 px | `ref.size.192` |
 | `feedback-bar.character.room` | 56 px | `size.control.lg` |
+| `feedback-bar.character.share.beside` | 0.36 |  |
+| `feedback-bar.character.share.in-row` | 0.24 |  |
+| `feedback-bar.character.size.beside` | 320 px | `character-stage.size.lg` |
+| `feedback-bar.character.size.narrow` | 200 px | `character-stage.size.md` |
+| `feedback-bar.character.size.wide` | 240 px | `ref.size.240` |
 | `feedback-bar.fill` | açık `#ffffff`, koyu `#3a2462` | `surface.raised` |
 | `feedback-bar.gap` | 16 px | `space.sm` |
 | `feedback-bar.padding` | 24 px | `space.md` |

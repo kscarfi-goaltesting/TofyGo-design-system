@@ -14,6 +14,7 @@ import { PNG } from 'pngjs';
 import { Graph } from '../apps/docs/src/doc/graph.ts';
 import { readLinks } from '../apps/docs/src/doc/links.ts';
 import { ways } from '../apps/docs/src/doc/screen-ways.ts';
+import { EmblemIcon } from '../packages/icons/generated/icons/Emblem.js';
 import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
 import { readApi } from './lib/api.ts';
 import { components, kebab } from './lib/components.ts';
@@ -22,6 +23,7 @@ import { meanings } from './lib/meanings.ts';
 import { showStory } from './lib/story.ts';
 import { serve } from './lib/serve.ts';
 import { brandIds, defaultBrand } from '../packages/brand/build/read.ts';
+import { emblemShape } from '../packages/brand/src/index.ts';
 import { momentNames, type MomentName } from '../packages/brand/src/names.ts';
 import { branded, root } from './lib/site.ts';
 
@@ -1086,7 +1088,58 @@ async function brandsTogether(): Promise<Outcome> {
   return { summary: `${seen.screens} örnek ekran ${brands.length} markada yan yana çizildi: web ve native, açık ve koyu, ${seen.frames} canlı çerçeve. Her markanın yazısı ve rengi kendisinin`, problems };
 }
 
-const tests: Record<string, () => Promise<Outcome>> = { kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, markalar: brandsTogether, studyo: studio, cubuk: toolbar, uzun: stress };
+/** Dev izin durduğu tek ekran: uygulamanın kapağı. */
+const cover = 'ekranlar-karsilama--default';
+/** Patinin iş gördüğü yerler (karar 0019). */
+const emblemJobs = {
+  'dört beceri': '.ds-skill-progress',
+  'iki şehir arasındaki yol': '.ds-journey-map__road',
+  'çocuğun bulunduğu yer': '.ds-lesson-progress__walker',
+  'bulunan nesnenin izi': '.ds-hidden-object__trace',
+  bekleme: '.ds-spinner, .ds-loading-state',
+  geçiş: '.ds-screen-transition__steps, .ds-app-opening__stage',
+  'adı yazılmamış çocuk': '.ds-avatar',
+  'boş durum': '.ds-empty-state',
+};
+/** Pati imzadır, duvar kâğıdı değildir: dev iz yalnızca kapakta durur, örnek ekranda patinin tek işi olur, yetişkin ekranında hiç pati yoktur. */
+async function emblems(): Promise<Outcome> {
+  const problems: string[] = [];
+  const { entries } = (await (await patientFetch(`${base}/storybook/index.json`)).json()) as { entries: Record<string, { id: string; importPath: string }> };
+  const adults = new Set(Object.values(entries).filter(({ id, importPath }) => id.startsWith('ekranlar-') && importPath.endsWith('.stories.tsx') && readFileSync(join(root, 'apps/docs', importPath), 'utf8').includes("audience: 'adult'")).map(({ id }) => id.split('--')[0]!));
+  const jobs = (await Promise.all((['storybook', 'native'] as const).map(async (platform) => (await listed(platform)).filter((id) => id.startsWith('ekranlar-')).map((id) => ({ platform, id }))))).flat();
+  const here = new WeakMap<Page, Platform>();
+  let seen = 0;
+  await each(jobs, async ({ platform, id }, page) => {
+    const adult = adults.has(id.split('--')[0]!);
+    if (here.get(page) === platform) {
+      const failed = await showStory(page, { id, globals: { theme: 'light', motion: 'reduce' } });
+      if (failed) return void problems.push(`${names[platform]} ${id}: ${failed}`);
+    } else {
+      await open(page, story(platform, id, 'theme:light;motion:reduce'));
+      here.set(page, platform);
+    }
+    for (const [width, height] of [[390, 844], [1280, 900]] as const) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(150);
+      const marks = await page.evaluate(({ shapes, jobs }) => {
+        const drawn = new Set([...document.querySelectorAll('#storybook-root path')].filter((path) => shapes.includes(path.getAttribute('d')!)).map((path) => path.closest('svg')!));
+        return [...drawn]
+          .filter((mark) => mark.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+          .map((mark) => ({ job: Object.entries(jobs).find(([, place]) => mark.closest(place))?.[0], giant: mark.getBoundingClientRect().width >= 160 && !mark.closest('[role="img"], [role="progressbar"], button') }));
+      }, { shapes: [emblemShape.base!, EmblemIcon.paths.at(-1)!.d], jobs: emblemJobs });
+      seen++;
+      const at = `${names[platform]} ${id}, ${width} px`;
+      if (marks.some(({ giant, job }) => giant && !job) !== (id === cover)) problems.push(`${at}: ${id === cover ? 'kapakta dev iz yok' : 'zeminde dev iz var, o yalnızca kapaktadır'}`);
+      if (adult && marks.length) problems.push(`${at}: yetişkin ekranında ${marks.length} pati var`);
+      if (platform !== 'storybook') continue;
+      const work = new Set(marks.filter(({ giant }) => !giant).map(({ job }) => job ?? 'işi belli olmayan bir yer'));
+      if (work.size > 1 || work.has('işi belli olmayan bir yer')) problems.push(`${at}: patinin tek işi olmalı, burada ${[...work].join(' ve ')}`);
+    }
+  }, { viewport: { width: 390, height: 844 } });
+  return { summary: `${jobs.length} ekran hâli telefonda ve bilgisayarda (${seen} görünüm, iki platform): dev iz yalnızca kapakta, patinin ekranda tek işi var, yetişkin ekranında pati yok`, problems };
+}
+
+const tests: Record<string, () => Promise<Outcome>> = { kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, amblem: emblems, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, markalar: brandsTogether, studyo: studio, cubuk: toolbar, uzun: stress };
 const left = values.haric?.split(',') ?? [];
 const chosen = (values.only?.split(',') ?? Object.keys(tests)).filter((id) => !left.includes(id));
 const results: Record<string, Outcome> = {};

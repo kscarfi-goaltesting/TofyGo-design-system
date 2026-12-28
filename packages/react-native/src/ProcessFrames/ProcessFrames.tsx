@@ -3,11 +3,11 @@ import { StyleSheet, Text, View, type LayoutRectangle } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, LinearTransition, useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { letterWidth, longestWord, ProcessFramesTexts, useFrameOrder, useMessages, useMoment, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps, type ProcessFramesSize } from '@ds/core';
+import { letterWidth, longestWord, ProcessFramesTexts, useCarried, useFrameOrder, useMessages, useMoment, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps, type ProcessFramesSize } from '@ds/core';
 import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon } from '@ds/icons';
 import type { Tokens } from '@ds/tokens/native';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { useTokens } from '../AppProvider/context.ts';
+import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { announce, useAnnounce } from '../internal/announce.ts';
 import { ContainerScope, useContainer, useUpTo } from '../internal/container.tsx';
 import { Lit } from '../internal/lit.tsx';
@@ -107,7 +107,7 @@ function Steps({ label, frames, column }: ContentProps) {
   );
 }
 
-const land = fromTokens((t: Tokens) => ({ easing: Easing.bezier(...t.motion.place.easing), duration: t.motion.place.duration }));
+const slide = fromTokens((t: Tokens) => ({ easing: Easing.bezier(...t.motion.slide.easing), duration: t.motion.slide.duration }));
 
 /** Sıralama sorusu: butonla ya da basılı tutup sürükleyerek. */
 function Order({ label, frames, answer, onOrder, checked, size, strip, column }: ContentProps) {
@@ -121,7 +121,9 @@ function Order({ label, frames, answer, onOrder, checked, size, strip, column }:
   const [held, setHeld] = useState<{ id: string; box: LayoutRectangle } | null>(null);
   /** Süren sürükleme. Parmak çizimden hızlıdır: sıra burada her zaman güncel durur. */
   const drag = useRef<{ id: string; box: LayoutRectangle; from: readonly string[]; order: readonly string[] } | null>(null);
-  /** Bırakılan kart parmağın yerinden kendi yerine oturur. */
+  /** Butonla taşınan ya da parmaktan bırakılan kart, yerine varana kadar kalkık durur. */
+  const [carried, carry] = useCarried(useReducedMotion());
+  /** Bırakılan kart parmağın yerinden kendi yerine kayar. */
   const [landed, setLanded] = useState<{ id: string; frames: Keyframes } | null>(null);
   /** Yerlerin kutuları, sıra numarasıyla. */
   const [slots] = useState(() => new Map<number, LayoutRectangle>());
@@ -138,6 +140,7 @@ function Order({ label, frames, answer, onOrder, checked, size, strip, column }:
   const step = (id: string, to: number | undefined) => {
     if (to === undefined) return;
     setLanded(null);
+    carry(id);
     game.commit(game.place(id, to));
     moved(id, to);
   };
@@ -176,6 +179,7 @@ function Order({ label, frames, answer, onOrder, checked, size, strip, column }:
       frames: { from: { transform: [{ translateX: now.box.x + dx - box.x }, { translateY: now.box.y + dy - box.y }] }, to: { transform: [{ translateX: 0 }, { translateY: 0 }] } },
     });
     setHeld(null);
+    carry(now.id);
     if (!kept) return game.apply(now.from);
     if (now.from.every((id, index) => id === now.order[index])) return;
     moment('select');
@@ -205,7 +209,7 @@ function Order({ label, frames, answer, onOrder, checked, size, strip, column }:
 
   // Tutulan kart hep ilk çocuktur: sıra değişince görünümü yerinden sökülmez, parmak kopmaz.
   const rows = held ? [held.id, ...order.map((id) => (id === held.id ? null : id))] : order;
-  const { easing, duration } = land(t);
+  const { easing, duration } = slide(t);
   const settle = duration > 0 ? LinearTransition.duration(duration).easing(easing) : undefined;
   return (
     <GestureHandlerRootView style={styles.root}>
@@ -221,6 +225,7 @@ function Order({ label, frames, answer, onOrder, checked, size, strip, column }:
             const name = nameOf(frame);
             const status = game.status(id);
             const isHeld = held?.id === id;
+            const isUp = isHeld || carried === id;
             return (
               <Animated.View
                 key={id}
@@ -228,7 +233,7 @@ function Order({ label, frames, answer, onOrder, checked, size, strip, column }:
                 aria-label={[messages.place(index + 1, order.length), status && messages[status]].filter(Boolean).join('. ')}
                 onLayout={isHeld ? undefined : measure}
                 layout={isHeld || landed?.id === id ? undefined : settle}
-                style={[{ width: column }, isHeld && [styles.held, { left: held.box.x, top: held.box.y, width: held.box.width, height: held.box.height, zIndex: t.layer.raised }], landed?.id === id && animate([landed.frames, t.motion.place])]}
+                style={[{ width: column }, isHeld && [styles.held, { left: held.box.x, top: held.box.y, width: held.box.width, height: held.box.height }], isUp && { zIndex: t.layer.raised }, landed?.id === id && animate([landed.frames, t.motion.slide])]}
               >
                 <Follow on={isHeld} x={x} y={y}>
                   {/* Sonuçlanan kart ışıklıdır: içindeki yazı ve buton açık temanın rengini alır. */}
@@ -239,12 +244,12 @@ function Order({ label, frames, answer, onOrder, checked, size, strip, column }:
                           styles.card,
                           cardStyle(t),
                           !strip && styles.beside,
-                          { transform: [{ scale: isHeld ? 1 / t.scale.page : 1 }] },
+                          { transform: [{ scale: isUp ? 1 / t.scale.page : 1 }] },
                           // Sıra tamamlanınca kareler soldan sağa birer kez basar: süreç oynamış gibi.
-                          game.isDone ? animate([pat(t), t.motion.place, { delay: t.delay.segment * index }]) : transition(isHeld ? t.motion.lift : t.motion.place, 'transform'),
+                          game.isDone ? animate([pat(t), t.motion.place, { delay: t.delay.segment * index }]) : transition(isUp ? t.motion.lift : t.motion.land, 'transform'),
                         ]}
                       >
-                        <StateLayer {...faceState(t, isHeld ? 'selected' : status)} radius={token.radius} />
+                        <StateLayer {...faceState(t, isUp ? 'selected' : status)} radius={token.radius} />
                         <View style={[styles.grip, { gap: token.innerGap }, !strip && [styles.beside, styles.wrap]]}>
                           <Body frame={frame} beside={strip ? undefined : token.picture[size]} />
                         </View>

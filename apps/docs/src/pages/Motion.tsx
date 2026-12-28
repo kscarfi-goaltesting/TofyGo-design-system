@@ -230,6 +230,7 @@ export function MotionPage() {
         <Recipe id="basis" title="Basış" text="İner ve koyulaşır. Bırakınca döner, koyu ton biraz geç silinir." replay={false} />
         <Recipe id="belirme" title="Yerine kayma" text="Balon, ipucu ve kart 16 px alttan gelir. Yazı beklemeden okunur." />
         <Recipe id="sirayla" title="Sırayla gelme" text="Parmak arası 110 ms, harf arası 40 ms, çubuk arası 60 ms." />
+        <Recipe id="uzun-yol" title="Uzun yol" text="64 px'ten uzağa giden harf ya da kart kalkar, ötekilerin üstünden kayar, varınca oturur. Sesi o an duyulur." />
         <Recipe id="isaret" title="İşaretin basması" text="Tik eğik gelir, düz oturur. Yetişkin ekranında eğim yoktur." />
         <Recipe id="kart" title="Kartın dönmesi" text="Kart ortasından döner. Yarıda dokunulursa oradan geri döner." replay={false} />
         <Recipe id="cubuk" title="Çubuğun dolması" text="Genişlik değil konum değişir; ekran yeniden dizilmez, takılmaz." replay={false} />

@@ -272,7 +272,8 @@ Motion tokens carry their duration and curve together:
 | `motion.open` | 280 ms flow | A panel, list or bar opens |
 | `motion.close` | 180 ms lift | A panel closes |
 | `motion.sheet` | 360 ms flow | A bottom sheet opens |
-| `motion.slide` | 280 ms flow | The selection mark slides |
+| `motion.slide` | 280 ms flow | The selection mark slides; a letter or card travels over the others |
+| `motion.land` | 120 ms settle | What travelled far presses into its place |
 | `motion.screen` | 280 ms flow | The screen slides sideways like a passport page |
 | `motion.progress` | 360 ms flow | A bar fills |
 | `motion.flip` | 360 ms flow | A word card turns |

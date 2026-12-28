@@ -1,5 +1,5 @@
 ---
-description: "Ekranın adı, geri butonu ve en fazla bir yan iş."
+description: "Ekranın adı, geri butonu ve en fazla bir yan iş. Çocuğun ana sayfasında yanında Tofy durur."
 icon: compass
 tone: success
 keywords:
@@ -16,7 +16,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/page-header--belge) |
+| [Gezinme](grup-gezinme.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/page-header--belge) |
 
 ## Ne zaman kullanılır
 
@@ -158,6 +158,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dar kap** | Yazılı yan iş sığmıyorsa başlığın altına iner. İkon butonu yanda kalır. |
 | **Büyük yazı** | Başlığın kelimesi bölünmez. Yer kalmazsa web’de ikon butonu alta iner, native’de yazı sığana kadar küçülür. |
 | **Kenar hizası** | Geri oku ve sağdaki ikon sayfanın içeriğiyle aynı dikey çizgidedir. Basılı tonları kenara taşar. |
+| **Tofy** | `character` ile çocuğun ana sayfasında başlığın yanında durur. Ayağı alttaki ilk kartın kenarına basar. Büyük yazıda yer başlığındır, Tofy küçülür. Yetişkin ekranında verilmez. |
 | **Boylar** | `md` çoğu ekran, `lg` yolculuğun büyük anları içindir. İkisi de kap genişledikçe büyür. |
 | **Boş hâl** | Geri butonu ve yan iş verilmezse yeri de kalmaz. Başlık her zaman vardır. |
 | **Hata hâli** | Yoktur: başlık sonuç söylemez. Sayfanın sorununu altındaki `Banner` ya da `Alert` anlatır. |
@@ -265,6 +266,7 @@ export default function Example() {
 | `onBack` | `() => void` |  | Verilirse geri butonu çıkar. |
 | `backLabel` | `string` |  | Geri butonunun adı. Verilmezse "Back". |
 | `action` | `ReactNode` |  | Sağdaki tek iş. |
+| `character` | `ReactNode` |  | Çocuk ekranında başlığın yanında duran `CharacterStage`, `grounded` ile. Ayakları başlığın altındaki ilk parçanın kenarına basar: başlık bu yüzden `SafeAreaScreen`in içinde ilk sıradadır. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 <details>
@@ -288,7 +290,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>PageHeader okur: 8 bileşen token'ı</summary>
+<summary>PageHeader okur: 9 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -297,6 +299,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `page-header.description` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
 | `page-header.description-gap` | 8 px | `space.xs` |
 | `page-header.gap` | 4 px | `inner.xs` |
+| `page-header.ground` | 24 px | `safe-area-screen.gap` |
 | `page-header.pull` | 12 px | `ref.size.12` |
 | `page-header.text` | açık `#5f5180`, koyu `#d7cbf7` | `text.soft` |
 | `page-header.text-basis` | 160 px | `ref.size.160` |

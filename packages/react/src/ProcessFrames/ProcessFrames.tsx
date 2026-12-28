@@ -1,9 +1,10 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as PressEvent, type ReactNode } from 'react';
-import { ProcessFramesTexts, useFrameOrder, useMessages, useMoment, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps } from '@ds/core';
+import { ProcessFramesTexts, useCarried, useFrameOrder, useMessages, useMoment, type ProcessFrame, type ProcessFramesProps as CoreProcessFramesProps } from '@ds/core';
 import { ArrowDownIcon, ArrowUpIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { cx } from '../internal/cx.ts';
 import { Picture } from '../internal/picture.tsx';
+import { useReducedMotion } from '../internal/reduced-motion.ts';
 import { withWord } from '../internal/spoken.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 import { FaceBadge } from '../internal/word-face.tsx';
@@ -76,6 +77,8 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
   const { order, free } = game;
   const [note, setNote] = useState<ReactNode>(null);
   const [held, setHeld] = useState<Held | null>(null);
+  /** Butonla taşınan ya da parmaktan bırakılan kart, yerine varana kadar kalkık durur. */
+  const [carried, carry] = useCarried(useReducedMotion());
   const list = useRef<HTMLOListElement>(null);
   const items = useRef(new Map<string, HTMLLIElement>());
   /** Yer değişmeden önceki görüntü: kartlar oradan yeni yerlerine oturur. */
@@ -108,6 +111,7 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
   const step = (id: string, to: number | undefined) => {
     if (to === undefined) return;
     remember();
+    carry(id);
     game.commit(game.place(id, to));
     setNote(withWord((name) => messages.moved(name, to + 1, order.length), nameOf(byId(id))));
   };
@@ -142,6 +146,7 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
     if (!now?.begun) return;
     remember();
     setHeld(null);
+    carry(now.id);
     if (!kept) return game.apply(now.from);
     if (now.from.every((id, index) => id === order[index])) return;
     moment('select');
@@ -173,6 +178,7 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
           const frame = byId(id);
           const status = game.status(id);
           const isHeld = held?.id === id;
+          const isUp = isHeld || carried === id;
           const name = nameOf(frame);
           const card = (
             <li
@@ -183,13 +189,14 @@ function Order({ label, frames, answer, onOrder, checked }: ProcessFramesProps) 
               }}
               className="ds-process-frames__item"
               data-held={isHeld || undefined}
+              data-up={isUp || undefined}
               style={isHeld ? { insetInlineStart: held.left, insetBlockStart: held.top, inlineSize: held.width, blockSize: held.height } : undefined}
             >
               <span className="ds-hidden">
                 {messages.place(index + 1, order.length)}. {status && `${messages[status]}. `}
               </span>
               <div className="ds-process-frames__card" data-status={status ?? undefined} data-lit={status ? true : undefined} style={{ '--_turn': index } as CSSProperties}>
-                <span className="ds-state" data-visible={status || isHeld ? true : undefined} />
+                <span className="ds-state" data-visible={status || isUp ? true : undefined} />
                 <span className="ds-process-frames__grip" onPointerDown={status === 'correct' ? undefined : grab(id)}>
                   <Body frame={frame} />
                 </span>

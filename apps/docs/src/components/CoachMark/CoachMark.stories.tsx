@@ -85,7 +85,7 @@ export const Steps: Story = {
     );
   },
 };
-/** Uzun cümle alt satıra iner. Yazı büyüyünce karakterin üstüne çıkar. */
+/** Yetişkin ekranında karakter yoktur, balon sözüyle durur. Uzun cümle alt satıra iner. */
 export const LongText: Story = {
   args: { message: 'Sınıfının değerlendirme raporlarını bu butondan indirebilirsin.', step: { index: 1, count: 2 }, onNext: none },
   parameters: { audience: 'adult' },

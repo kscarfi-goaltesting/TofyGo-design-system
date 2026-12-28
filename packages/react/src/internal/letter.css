@@ -22,6 +22,8 @@
   --_line: var(--ds-line-width-control);
   --_pressed: transparent;
   --_order: 0;
+  /* Rengin, işaretin ve dalganın geldiği an. Harfin yolu varsa (`--_way`, SpellRow) sonuç inişini bekler. */
+  --_result: calc(var(--_way, 0ms) + var(--ds-delay-answer) + var(--_order) * var(--ds-delay-letter));
 }
 
 .ds-letter:where([data-size='xl']) {
@@ -71,7 +73,7 @@
 
 .ds-letter__face,
 .ds-letter__face :where(.ds-face-badge) {
-  --_delay: calc(var(--ds-delay-answer) + var(--_order) * var(--ds-delay-letter));
+  --_delay: var(--_result);
 }
 
 .ds-letter:where([data-status='not-yet']) .ds-letter__face {
@@ -108,13 +110,16 @@
   transition: opacity var(--ds-motion-press-in);
 }
 
-/* Uçan harf: eski yerinden kalkar, yenisine basar. Uzaklığı bileşen ölçer. */
+/* Giden harf eski yerinden kalkar, ötekilerin üstünden kayar, varınca basıp oturur. Uzaklığı bileşen ölçer; en kısası 80 px'tir. */
 .ds-letter:where([data-flying]) {
   z-index: 1;
 }
 
 .ds-letter:where([data-flying]) .ds-letter__face {
-  animation: ds-letter-fly var(--ds-motion-place) backwards;
+  animation:
+    ds-letter-fly var(--ds-motion-slide) backwards,
+    ds-letter-lift var(--ds-motion-slide),
+    ds-letter-land var(--ds-motion-land) var(--ds-delay-land);
 }
 
 .ds-letter:where([data-flying='fade']) .ds-letter__face {
@@ -127,13 +132,27 @@
   }
 }
 
-/* Denetim: renk son harf inerken gelir. Kelime tamamsa soldan sağa bir dalga geçer. */
+/* Yolun ilk yarısında sayfanın basılma payı kadar büyür, varana kadar öyle kalır. */
+@keyframes ds-letter-lift {
+  50%,
+  100% {
+    scale: calc(1 / var(--ds-scale-page));
+  }
+}
+
+@keyframes ds-letter-land {
+  from {
+    scale: calc(1 / var(--ds-scale-page));
+  }
+}
+
+/* Denetim: renk son harf oturunca gelir. Kelime tamamsa soldan sağa bir dalga geçer. */
 .ds-letter :where(.ds-state[data-visible]) {
   animation: ds-fade var(--ds-motion-state) var(--_delay) backwards;
 }
 
 .ds-letter:where([data-wave]) {
-  animation: ds-pat var(--ds-motion-place) calc(var(--ds-delay-answer) + var(--_order) * var(--ds-delay-letter));
+  animation: ds-pat var(--ds-motion-place) var(--_result);
 }
 
 /* Kesik çerçeve boş yuvanındır: harfi olan taşın kendi kenarı görünür. */

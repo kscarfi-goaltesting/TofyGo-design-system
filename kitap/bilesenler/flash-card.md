@@ -134,7 +134,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 {% column width="50%" %}
 
-1. **Kart.** Tek renkli büyük yüzey. Sağ alt köşesinden pati izi taşar.
+1. **Kart.** Tek renkli büyük yüzey. Üstünde yalnızca öğretilen kelime durur.
 2. **Çizim.** Kelimenin çizimi. Çalarken kalkar.
 3. **Kelime.** Öğretilen kelime, Atkinson ile.
 4. **Dönme işareti.** Kartın arkası olduğunu gösterir.
@@ -149,7 +149,6 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Dokunma** | Kartın her yeri çevirir. Yeniden dokununca ön yüze döner. |
 | **Boy** | En az 400 px yüksektir. Alçak ekranda ekranın yarısına iner ve çizimi küçülür, alttaki butona yer kalır. |
-| **Pati izi** | Yazının altında kalan boşluktadır, yazıya ve butona değmez. Yazı uzayınca küçülür, yer kalmayınca çizilmez. |
 | **Dar kap** | Kart kabını doldurur ve onunla daralır. Geniş yerde 400 px’te durur. |
 | **Dil** | Arka yüz Türkçeyse `backLang="tr"` verilir; ekran okuyucu onu Türkçe okur. |
 | **Deste** | "Again" ve "I know it" butonları kartın dışındadır; sırayı uygulama yönetir. |
@@ -444,15 +443,13 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>FlashCard okur: 15 bileşen token'ı</summary>
+<summary>FlashCard okur: 13 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `audio-button.size.md` | 56 px | `size.control.lg` |
-| `flash-card.back.emblem` | açık `#d7cbf7`, koyu `#241640` | `tone.calm.emblem` |
 | `flash-card.back.fill` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
 | `flash-card.back-type` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
-| `flash-card.front.emblem` | açık `#ffe292`, koyu `#241640` | `tone.notice.emblem` |
 | `flash-card.front.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.notice.surface` |
 | `flash-card.gap` | 16 px | `space.sm` |
 | `flash-card.height` | 400 px | `ref.size.400` |
@@ -466,8 +463,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.flip` `space.xs` `space.sm` `text.default`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.fade` `motion.flip` `space.sm` `text.default`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>WordCard</strong></td><td>Bir kelimenin her oyunda aynı duran kartı: çizim üstte ve büyük, kelime altında.</td><td><a href="word-card.md">word-card.md</a></td><td></td></tr><tr><td><strong>MemoryTile</strong></td><td>Hafıza oyununun taşı: kapalı durur, dokununca döner, eşini bulunca yeşil kalır.</td><td><a href="memory-tile.md">memory-tile.md</a></td><td></td></tr><tr><td><strong>GameCard</strong></td><td>Oyun seçme kartı: tek renkli büyük yüzey, köşeden taşan pati izi ve oyunun adı.</td><td><a href="game-card.md">game-card.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>WordCard</strong></td><td>Bir kelimenin her oyunda aynı duran kartı: çizim üstte ve büyük, kelime altında.</td><td><a href="word-card.md">word-card.md</a></td><td></td></tr><tr><td><strong>MemoryTile</strong></td><td>Hafıza oyununun taşı: kapalı durur, dokununca döner, eşini bulunca yeşil kalır.</td><td><a href="memory-tile.md">memory-tile.md</a></td><td></td></tr><tr><td><strong>GameCard</strong></td><td>Oyun seçme kartı: tek renkli büyük yüzey, damga biçiminde ikon ve oyunun adı.</td><td><a href="game-card.md">game-card.md</a></td><td></td></tr></tbody></table>

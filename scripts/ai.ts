@@ -98,6 +98,7 @@ const recipeWords: Record<string, string> = {
   basis: 'press button tap down',
   belirme: 'enter appear slide in rise',
   sirayla: 'stagger sequence list one by one',
+  'uzun-yol': 'move travel fly over long way drag drop reorder letter card',
   isaret: 'check mark stamp tick',
   kart: 'flip card turn 3d',
   cubuk: 'progress bar fill',
