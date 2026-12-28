@@ -29,38 +29,23 @@
       "$description": "Yazı ile dışarı çıkan ok arası"
     },
     "icon-size": {
-      "$value": {
-        "value": 20,
-        "unit": "px"
-      },
+      "$value": "{ref.size.20}",
       "$description": "Ok yazının boyunda durur, satırı açmaz"
     },
     "icon-drop": {
-      "$value": {
-        "value": 4,
-        "unit": "px"
-      },
+      "$value": "{ref.size.4}",
       "$description": "Cümlenin içindeki ok yazının taban çizgisinden bu kadar iner, harflerle ortalanır"
     },
     "underline": {
       "default": {
-        "$value": {
-          "value": 2,
-          "unit": "px"
-        },
+        "$value": "{ref.size.2}",
         "$description": "Yalnızca web. Native'de çizginin kalınlığını sistem verir"
       },
       "hover": {
-        "$value": {
-          "value": 3,
-          "unit": "px"
-        }
+        "$value": "{ref.size.3}"
       },
       "offset": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{ref.size.4}"
       }
     },
     "text": {

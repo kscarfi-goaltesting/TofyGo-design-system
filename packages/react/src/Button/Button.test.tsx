@@ -1,5 +1,5 @@
 import { userEvent } from 'vitest/browser';
-import { controlSizes, resetWarnings } from '@ds/core';
+import { ControlGroupContext, controlSizes, FormContext, resetWarnings, type FormScope } from '@ds/core';
 import { ListenIcon, TrashIcon } from '@ds/icons';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
@@ -10,19 +10,18 @@ const heights = { xs: 32, sm: 40, md: 48, lg: 56, xl: 64 };
 describe('Button', () => {
   it('dokunuş, Boşluk ve Enter aynı işi yapar, sesi ve titreşimi ister', async () => {
     const onPress = vi.fn();
-    const { getByRole, onSound, onHaptic } = await render(<Button onPress={onPress}>Continue</Button>);
+    const { getByRole, play } = await render(<Button onPress={onPress}>Continue</Button>);
     await getByRole('button', { name: 'Continue' }).click();
     await userEvent.keyboard(' ');
     await userEvent.keyboard('{Enter}');
     expect(onPress).toHaveBeenCalledTimes(3);
-    expect(onSound.mock.calls).toEqual([['button'], ['button'], ['button']]);
-    expect(onHaptic).toHaveBeenLastCalledWith('press');
+    expect(play.mock.calls).toEqual([['press'], ['press'], ['press']]);
   });
 
   it('ikincil buton hafif ses ister', async () => {
-    const { getByRole, onSound } = await render(<Button variant="secondary">Listen</Button>);
+    const { getByRole, play } = await render(<Button variant="secondary">Listen</Button>);
     await getByRole('button').click();
-    expect(onSound).toHaveBeenCalledExactlyOnceWith('tap');
+    expect(play).toHaveBeenCalledExactlyOnceWith('tap');
   });
 
   it('kapalıyken okunur ve odaklanır ama basılmaz', async () => {
@@ -41,7 +40,7 @@ describe('Button', () => {
     const onSubmit = vi.fn((event: Event) => event.preventDefault());
     const { container, getByRole } = await render(
       <form>
-        <Button type="submit" disabled>
+        <Button submit disabled>
           Send
         </Button>
       </form>,
@@ -49,6 +48,28 @@ describe('Button', () => {
     container.querySelector('form')!.addEventListener('submit', onSubmit);
     await getByRole('button').click({ force: true });
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('form kaydederken yalnız gönder butonu bekler', async () => {
+    const scope = { errors: {}, saving: true, submit: () => {}, register: () => () => {}, report: () => () => {}, focus: () => false, changed: () => {} } satisfies FormScope;
+    const { getByRole } = await render(
+      <FormContext value={scope}>
+        <Button submit>Save</Button>
+        <Button variant="quiet">Cancel</Button>
+      </FormContext>,
+    );
+    await expect.element(getByRole('button', { name: 'Save' })).toHaveAttribute('aria-disabled', 'true');
+    await expect.element(getByRole('button', { name: 'Save' })).toHaveAttribute('data-loading');
+    await expect.element(getByRole('button', { name: 'Cancel' })).not.toHaveAttribute('aria-disabled');
+  });
+
+  it('grubun boyu butonun kendi boyunun önüne geçer', async () => {
+    const { getByRole } = await render(
+      <ControlGroupContext value={{ shape: 'rounded', size: 'sm' }}>
+        <Button size="xl">Save</Button>
+      </ControlGroupContext>,
+    );
+    expect(getByRole('button').element().getBoundingClientRect().height).toBe(heights.sm);
   });
 
   it('iş sürerken basılmaz, durumunu söyler', async () => {
@@ -59,6 +80,28 @@ describe('Button', () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
+  it('iş başlayınca ve bitince iki söz üst üste okunmaz: giden beklemez, gelen belirir', async () => {
+    const button = (loading: boolean) => <Button loading={loading} loadingLabel="Saving…">Save</Button>;
+    const { container, update } = await render(button(false));
+    const opacity = (part: string) => Number(getComputedStyle(container.querySelector(`.ds-button__${part}`)!).opacity);
+    expect([opacity('content'), opacity('loading')]).toEqual([1, 0]);
+    await update(button(true));
+    expect(opacity('content')).toBe(0);
+    await expect.poll(() => opacity('loading')).toBe(1);
+    await update(button(false));
+    expect(opacity('loading')).toBe(0);
+    await expect.poll(() => opacity('content')).toBe(1);
+  });
+
+  it('sürerken amblem butonun ortasında durur, yazı satırına oturmaz', async () => {
+    const { container, getByRole } = await render(<Button loading loadingLabel="Saving…">Save</Button>);
+    const middle = (element: Element) => {
+      const { top, height } = element.getBoundingClientRect();
+      return top + height / 2;
+    };
+    expect(middle(container.querySelector('.ds-spinner')!)).toBeCloseTo(middle(getByRole('button').element()), 0);
+  });
+
   it('beş boy tam yükseklikte, dokunma alanı en az 48 px', async () => {
     const { getByTestId } = await render(controlSizes.map((size) => <Button key={size} size={size} testID={size} icon={ListenIcon}>Go</Button>));
     for (const size of controlSizes) {
@@ -66,6 +109,35 @@ describe('Button', () => {
       expect(element.getBoundingClientRect().height).toBe(heights[size]);
       expect(touchSize(element).height).toBeGreaterThanOrEqual(48);
     }
+  });
+
+  it('yanında ikon varken bölünen yazı ikonun yanından başlar, araları açılmaz', async () => {
+    const { getByTestId } = await render(
+      <div style={{ inlineSize: 240 }}>
+        <Button testID="ikonlu" variant="secondary" icon={ListenIcon}>
+          Listen to the word one more time
+        </Button>
+        <Button testID="ikonsuz" variant="secondary">
+          Listen to the word one more time
+        </Button>
+      </div>,
+    );
+    await document.fonts.ready;
+    /** Yazının satırları, kutunun değil. */
+    const lines = (name: string) => {
+      const words = document.createRange();
+      words.selectNodeContents(getByTestId(name).element().querySelector('.ds-button__label')!);
+      return [...words.getClientRects()];
+    };
+    const button = getByTestId('ikonlu').element();
+    const { right } = button.querySelector('.ds-icon')!.getBoundingClientRect();
+    const gap = Number.parseFloat(getComputedStyle(button.querySelector('.ds-button__content')!).columnGap);
+    expect(lines('ikonlu').length).toBeGreaterThan(1);
+    for (const line of lines('ikonlu')) expect(line.left).toBeCloseTo(right + gap, 0);
+    // İkonsuz yazı ortadadır: satırların ortası butonun ortasıdır.
+    const alone = getByTestId('ikonsuz').element().getBoundingClientRect();
+    expect(lines('ikonsuz').length).toBeGreaterThan(1);
+    for (const line of lines('ikonsuz')) expect(Math.abs(line.left + line.width / 2 - alone.left - alone.width / 2)).toBeLessThanOrEqual(1);
   });
 
   it('erişilebilirlik sorunu yok', async () => {

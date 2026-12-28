@@ -90,7 +90,7 @@ export function Toolbar({ label, items, size = 'md', testID, className, id, ref 
       id={id}
       role="toolbar"
       aria-label={label}
-      className={cx('ds-toolbar', className)}
+      className={cx('ds-toolbar', 'ds-wide', className)}
       data-size={size}
       data-measuring={count === null || undefined}
       data-testid={testID}

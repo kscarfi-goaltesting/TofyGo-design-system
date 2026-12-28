@@ -6,34 +6,22 @@
     },
     "reach": {
       "$type": "dimension",
-      "$value": {
-        "value": 80,
-        "unit": "px"
-      },
+      "$value": "{ref.size.80}",
       "$description": "Sayfa bu kadar inince dördüncü parça dolar ve bırakınca yenilenir"
     },
     "most": {
       "$type": "dimension",
-      "$value": {
-        "value": 96,
-        "unit": "px"
-      },
+      "$value": "{ref.size.96}",
       "$description": "Sayfanın inebileceği en çok yer"
     },
     "height": {
       "$type": "dimension",
-      "$value": {
-        "value": 120,
-        "unit": "px"
-      },
+      "$value": "{ref.size.120}",
       "$description": "amblemin ve kelimenin durduğu alan. Yenileme satırının üstüne kadar uzanır"
     },
     "emblem": {
       "$type": "dimension",
-      "$value": {
-        "value": 48,
-        "unit": "px"
-      }
+      "$value": "{ref.size.48}"
     },
     "gap": {
       "$type": "dimension",

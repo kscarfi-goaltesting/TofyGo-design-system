@@ -1,7 +1,7 @@
-/* Sıra kabının bütün genişliğini alır: kaç butonun sığdığı bu genişlikten bulunur. */
+/* Sıra kabının bütün genişliğini alır: kaç butonun sığdığı bu genişlikten bulunur. Yanında yazı varsa önce sıra daralır. */
 .ds-toolbar {
   display: flex;
-  flex: 1 1 auto;
+  flex-shrink: 99999;
   gap: var(--_gap);
   align-items: center;
   inline-size: 100%;

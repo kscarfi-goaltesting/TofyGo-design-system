@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { chipSizes } from '@ds/core';
 import { BookIcon, CatIcon, ListeningIcon, PizzaIcon, RocketIcon, SpeakingIcon } from '@ds/icons';
-import { Card, Chip, Stack, Text } from '@ds/ui';
+import { Button, Card, Chip, Stack, Text, type ChipProps } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const topics = [
@@ -9,6 +9,22 @@ const topics = [
   { name: 'Food', icon: PizzaIcon },
   { name: 'Space', icon: RocketIcon },
 ];
+
+/** Kaldırılabilen sınıflar. Hepsi gidince geri getiren buton yalnızca örnektedir. */
+function Classes({ names, ...chip }: Omit<ChipProps, 'children' | 'onRemove'> & { names: string[] }) {
+  const [left, setLeft] = useState(names);
+  if (left.length === 0)
+    return (
+      <Button variant="secondary" size="sm" onPress={() => setLeft(names)}>
+        Show again
+      </Button>
+    );
+  return left.map((name) => (
+    <Chip key={name} {...chip} onRemove={() => setLeft(left.filter((other) => other !== name))}>
+      {name}
+    </Chip>
+  ));
+}
 
 const meta = {
   id: 'chip',
@@ -45,7 +61,15 @@ export const Filter: Story = {
 export const Action: Story = { args: { onChange: undefined, onPress: () => {}, icon: ListeningIcon, children: 'Listen first' } };
 /** Dokunulmayan çip yalnızca okunur, kenarı yoktur. */
 export const ReadOnly: Story = { args: { onChange: undefined, icon: BookIcon, children: '12 pages' } };
-export const Removable: Story = { args: { onChange: undefined, onRemove: () => {}, children: 'Class 4B' }, parameters: { audience: 'adult' } };
+/** Kaldırılan çip listeden çıkar, yanındakiler yerini alır. */
+export const Removable: Story = {
+  render: ({ children: _children, onChange: _onChange, ...args }) => (
+    <Stack direction="horizontal" gap="xs" wrap>
+      <Classes {...args} names={['Class 4B', 'Class 5A']} />
+    </Stack>
+  ),
+  parameters: { audience: 'adult' },
+};
 export const Disabled: Story = { args: { disabled: true, icon: RocketIcon, children: 'Space' } };
 export const LongText: Story = {
   args: { children: 'Things that we saw at the station', defaultSelected: true },
@@ -88,12 +112,8 @@ export const Overview: Story = {
             <Chip size={size} icon={BookIcon}>
               12 pages
             </Chip>
-            <Chip size={size} onRemove={() => {}}>
-              Class 4B
-            </Chip>
-            <Chip size={size} defaultSelected onRemove={() => {}}>
-              Class 5A
-            </Chip>
+            <Classes size={size} names={['Class 4B']} />
+            <Classes size={size} names={['Class 5A']} defaultSelected />
           </Stack>
         </Stack>
       ))}

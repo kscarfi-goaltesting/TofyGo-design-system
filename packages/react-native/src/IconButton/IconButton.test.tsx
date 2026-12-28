@@ -10,10 +10,10 @@ const user = userEvent.setup();
 describe('IconButton', () => {
   it('adı vardır, basılınca haber verir', async () => {
     const onPress = jest.fn();
-    const { getByRole, onSound } = await render(<IconButton icon={ListenIcon} label="Listen to apple" onPress={onPress} />);
+    const { getByRole, play } = await render(<IconButton icon={ListenIcon} label="Listen to apple" onPress={onPress} />);
     await user.press(getByRole('button', { name: 'Listen to apple' }));
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(onSound).toHaveBeenCalledWith('tap');
+    expect(play).toHaveBeenCalledWith('tap');
   });
 
   it('seçim butonu durumunu söyler', async () => {
@@ -51,19 +51,14 @@ describe('IconButton', () => {
     }
   });
 
-  it('çocuk ekranında "xs" ve "danger" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
+  it('çocuk ekranında "xs" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
     resetWarnings();
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
-    const parts = (
-      <>
-        <IconButton icon={StarIcon} label="Close" size="xs" />
-        <IconButton icon={StarIcon} label="Delete" variant="danger" />
-      </>
-    );
-    await render(parts, { audience: 'adult' });
+    const small = <IconButton icon={StarIcon} label="Close" size="xs" />;
+    await render(small, { audience: 'adult' });
     expect(warn).not.toHaveBeenCalled();
-    await render(parts);
-    expect(warn).toHaveBeenCalledTimes(2);
+    await render(small);
+    expect(warn).toHaveBeenCalledTimes(1);
     warn.mockRestore();
   });
 });

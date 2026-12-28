@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { commonTexts, useMessages, type IconButtonProps as CoreIconButtonProps } from '@ds/core';
+import { commonTexts, useGroupSize, useMessages, type IconButtonProps as CoreIconButtonProps } from '@ds/core';
+import { ButtonIcon } from '../Button/ButtonIcon.tsx';
 import { buttonColors } from '../Button/colors.ts';
-import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
@@ -13,10 +13,10 @@ import { PressBox, pressedState } from '../internal/press.tsx';
 
 export interface IconButtonProps extends CoreIconButtonProps, NativeProps {}
 
-export function IconButton({ icon, label, onPress, variant = 'quiet', size, shape, selected, selectedIcon, playing, loading, sound, disabled: off, testID, style, ref }: IconButtonProps) {
+export function IconButton({ icon, label, onPress, variant = 'quiet', size: own, shape, selected, selectedIcon, playing, loading, moment = 'tap', disabled: off, testID, style, ref }: IconButtonProps) {
   const disabled = useDisabled(off);
+  const size = useGroupSize(own);
   useAdultOnly('xs', size === 'xs');
-  useAdultOnly('danger', variant === 'danger');
   const messages = useMessages(commonTexts);
   const t = useTokens();
   const key = size ?? 'default';
@@ -31,7 +31,7 @@ export function IconButton({ icon, label, onPress, variant = 'quiet', size, shap
       testID={testID}
       onPress={onPress}
       inactive={disabled || loading}
-      sound={sound}
+      moment={moment}
       pressedFill={colors.pressed}
       radius={radius}
       touch={{ width: side, height: side }}
@@ -42,7 +42,7 @@ export function IconButton({ icon, label, onPress, variant = 'quiet', size, shap
     >
       {(presses) => (
         <InkContext value={ink}>
-          {loading ? <Spinner size="sm" delayed={false} label="" tone="inherit" /> : <Icon icon={(selected && selectedIcon) || icon} tone="inherit" playing={playing} playKey={presses} />}
+          {loading ? <Spinner size="sm" delayed={false} label="" tone="inherit" /> : <ButtonIcon icon={(selected && selectedIcon) || icon} playing={playing} presses={presses} />}
         </InkContext>
       )}
     </PressBox>

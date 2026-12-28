@@ -4,7 +4,7 @@
     "height": {
       "$type": "dimension",
       "$extensions": {
-        "ds.default-size": true
+        "ds.default-size": "button"
       },
       "xs": {
         "$value": "{size.control.xs}"
@@ -25,7 +25,7 @@
     "radius": {
       "$type": "dimension",
       "$extensions": {
-        "ds.default-size": true
+        "ds.default-size": "button"
       },
       "xs": {
         "$value": "{radius.control.xs}"
@@ -46,7 +46,7 @@
     "type": {
       "$type": "typography",
       "$extensions": {
-        "ds.default-size": true
+        "ds.default-size": "button"
       },
       "xs": {
         "$value": "{type.control.xs}"
@@ -68,7 +68,7 @@
       "$type": "dimension",
       "$description": "Yan boşluk",
       "$extensions": {
-        "ds.default-size": true
+        "ds.default-size": "button"
       },
       "xs": {
         "$value": "{inner.md}"
@@ -80,10 +80,7 @@
         "$value": "{inner.xl}"
       },
       "lg": {
-        "$value": {
-          "value": 28,
-          "unit": "px"
-        }
+        "$value": "{ref.size.28}"
       },
       "xl": {
         "$value": "{space.lg}"
@@ -93,7 +90,7 @@
       "$type": "dimension",
       "$description": "Yazı iki satıra inince üstte ve altta kalan boşluk",
       "$extensions": {
-        "ds.default-size": true
+        "ds.default-size": "button"
       },
       "xs": {
         "$value": "{inner.xs}"

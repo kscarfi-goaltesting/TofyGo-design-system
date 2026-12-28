@@ -12,7 +12,7 @@ export default {
   anatomy: {
     story: 'Secondary',
     parts: [
-      { name: 'Zemin', selector: '.ds-button', text: 'Rengi önemi anlatır. Köşesi yüksekliğin üçte biri kadardır.' },
+      { name: 'Zemin', selector: '.ds-button', text: 'Rengi önemi anlatır. Köşesi yuvarlak biçimde yüksekliğin üçte biri, hap biçimde yarısı kadardır.' },
       { name: 'İkon', selector: '.ds-icon', text: 'İsteğe bağlı. Yazıyı destekler, yerine geçmez.' },
       { name: 'Yazı', selector: '.ds-button__label', text: 'Fiille başlar. En fazla üç kelime.' },
     ],
@@ -26,7 +26,7 @@ export default {
   behavior: [
     { topic: 'Dar kap', text: 'Genişliği yazısı kadardır ve kabını aşmaz. `fullWidth` verilirse kabı doldurur.' },
     { topic: 'Uzun metin', text: 'Yazı ikinci satıra iner, kesilmez. Buton yüksekliği birlikte uzar. Yan yana iki butonun dizisine `wrap` verin: büyük yazıda alt alta geçerler.' },
-    { topic: 'İş sürerken', text: 'Yazının yerine dört parmak gelir. Genişlik değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz.' },
+    { topic: 'İş sürerken', text: 'Yazının yerine dört parmak gelir. Butonun eni ve boyu değişmez, ikinci dokunuş sayılmaz, odak kaybolmaz.' },
     { topic: 'Kapalıyken', text: 'Yazı okunur kalır. Klavyeyle gelinir ama basılmaz.' },
     { topic: 'Boy', text: 'Verilmezse kitle belirler: çocukta 56 px, yetişkinde 48 px. Dokunma alanı her boyda en az 48 px. `xs` ve `danger` çocuk ekranında geliştiriciyi uyarır.' },
     { topic: 'Boş hâl', text: 'Yoktur: yazısız buton olmaz. Yalnızca ikon görünecekse `IconButton` kullanılır.' },
@@ -37,7 +37,7 @@ export default {
     moments: [
       { when: 'Basınca', what: '2 px iner, zemin bir ton koyulaşır.', tokens: ['motion.press-in', 'offset.press'] },
       { when: 'Bırakınca', what: 'Yerine döner. Koyu ton biraz geç silinir, iz bırakır.', tokens: ['motion.press-out', 'motion.trace'] },
-      { when: 'İş başlayınca', what: 'Yazı solar, dört parmak sırayla dolar.', tokens: ['motion.fade', 'motion.loading'] },
+      { when: 'İş başlayınca', what: 'Yazı yerini dört parmağa bırakır, parmaklar sırayla dolar.', tokens: ['motion.fade', 'motion.loading'] },
     ],
   },
   writing: {

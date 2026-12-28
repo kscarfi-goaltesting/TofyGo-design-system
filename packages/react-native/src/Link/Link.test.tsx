@@ -1,5 +1,5 @@
 import { enMessages } from '@ds/core';
-import { userEvent } from '@testing-library/react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
 import { fontLines, getTokens } from '@ds/tokens/native';
 import { Dimensions, Linking, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
@@ -16,15 +16,28 @@ describe('Link', () => {
 
   it('cümlenin içinde bağlantı olarak okunur, dokununca bir kez haber verir', async () => {
     const onPress = jest.fn();
-    const { getByRole, onSound, onHaptic } = await render(
+    const { getByRole, play } = await render(
       <Text>
         Your stamps live in <Link onPress={onPress}>My Passport</Link>.
       </Text>,
     );
     await user.press(getByRole('link', { name: 'My Passport' }));
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(onSound).toHaveBeenCalledWith('tap');
-    expect(onHaptic).toHaveBeenCalledWith('tap');
+    expect(play).toHaveBeenCalledWith('tap');
+  });
+
+  it('cümlenin içindeki bağlantı basılıyken koyulaşır, bırakınca geri döner', async () => {
+    const { getByRole } = await render(
+      <Text>
+        Your stamps live in <Link onPress={() => {}}>My Passport</Link>.
+      </Text>,
+    );
+    const { text } = getTokens().link;
+    expect(getByRole('link')).toHaveStyle({ color: text.default });
+    await fireEvent(getByRole('link'), 'pressIn');
+    expect(getByRole('link')).toHaveStyle({ color: text.pressed });
+    await fireEvent(getByRole('link'), 'pressOut');
+    expect(getByRole('link')).toHaveStyle({ color: text.default });
   });
 
   it('altı çizilidir: renk tek başına yetmez', async () => {

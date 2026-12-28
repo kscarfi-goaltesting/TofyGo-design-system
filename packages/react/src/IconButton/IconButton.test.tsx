@@ -37,19 +37,14 @@ describe('IconButton', () => {
     await expectNoAxeProblems(container);
   });
 
-  it('çocuk ekranında "xs" ve "danger" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
+  it('çocuk ekranında "xs" geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {
     resetWarnings();
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const both = (
-      <>
-        <IconButton icon={CloseIcon} label="Close" size="xs" />
-        <IconButton icon={CloseIcon} label="Delete" variant="danger" />
-      </>
-    );
-    await render(both, { audience: 'adult' });
+    const small = <IconButton icon={CloseIcon} label="Close" size="xs" />;
+    await render(small, { audience: 'adult' });
     expect(warn).not.toHaveBeenCalled();
-    await render(both);
-    expect(warn).toHaveBeenCalledTimes(2);
+    await render(small);
+    expect(warn).toHaveBeenCalledTimes(1);
     warn.mockRestore();
   });
 });

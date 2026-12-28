@@ -25,7 +25,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
     if (selectable) setOn(!on);
     onPress?.();
   };
-  const { props } = usePress<HTMLElement>({ onPress: press, inactive: disabled, sound: selectable ? 'select' : 'tap', ref: split ? undefined : ref, id: split ? undefined : id });
+  const { props } = usePress<HTMLElement>({ onPress: press, inactive: disabled, moment: selectable ? 'select' : 'tap', ref: split ? undefined : ref, id: split ? undefined : id });
   const remove = usePress({ onPress: onRemove, inactive: disabled });
 
   const button = { ...props, type: 'button', 'aria-pressed': selectable ? on : undefined, 'aria-disabled': disabled || undefined } as const;
@@ -40,7 +40,7 @@ export function Chip({ children, selected, defaultSelected = false, onChange, on
     'data-disabled': disabled || undefined,
     'data-testid': testID,
   };
-  const state = selectable && <span className="ds-state ds-chip__state" data-visible={(on && !disabled) || undefined} />;
+  const state = selectable && <span className="ds-state ds-chip__state" data-under data-visible={(on && !disabled) || undefined} />;
   const content = (
     <>
       {(icon || selectable) && (

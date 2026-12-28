@@ -1,11 +1,11 @@
 import { use, useState } from 'react';
 import { Linking, StyleSheet, Text as NativeText, View, type TextStyle } from 'react-native';
-import { LinkTexts, useMessages, warnOnce, type LinkProps as CoreLinkProps } from '@ds/core';
+import { LinkTexts, useMessages, warnOnce, useMoment, type LinkProps as CoreLinkProps } from '@ds/core';
 import { ExternalLinkIcon, type IconData } from '@ds/icons';
 import type { Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
 import { Text } from '../Text/Text.tsx';
-import { TokensContext, useEffects, useApp, useTokens } from '../AppProvider/context.ts';
+import { TokensContext, useApp, useTokens } from '../AppProvider/context.ts';
 import { useDanger } from '../internal/adult-only.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { useSunkenBy } from '../internal/font-line.ts';
@@ -31,7 +31,7 @@ async function openOutside(href: string) {
 export function Link({ children, href, onPress, tone = 'default', icon, external = isOutside(href), standalone: alone, accessibilityLabel, testID, style, ref }: LinkProps) {
   const t = useTokens();
   const messages = useMessages(LinkTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const { audience } = useApp();
   const fitItem = useFitItem();
   const [pressed, setPressed] = useState(false);
@@ -101,8 +101,7 @@ export function Link({ children, href, onPress, tone = 'default', icon, external
       suppressHighlighting
       // Android burada kendi dokunma sesini çalar: React Native `android_disableSound` değerini `Text`ten geçirmiyor (0.88).
       onPress={() => {
-        effects.sound('tap');
-        effects.haptic('tap');
+        moment('tap');
         go();
       }}
       onPressIn={() => setPressed(true)}

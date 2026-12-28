@@ -22,12 +22,11 @@ describe('Link', () => {
 
   it('adını ve adresini söyler, dokununca hafif ses ister', async () => {
     const clicks = watchClicks();
-    const { getByRole, onSound, onHaptic } = await render(<Link href="/help">Help pages</Link>);
+    const { getByRole, play } = await render(<Link href="/help">Help pages</Link>);
     const link = getByRole('link', { name: 'Help pages' });
     await expect.element(link).toHaveAttribute('href', '/help');
     await link.click();
-    expect(onSound).toHaveBeenCalledExactlyOnceWith('tap');
-    expect(onHaptic).toHaveBeenCalledExactlyOnceWith('tap');
+    expect(play).toHaveBeenCalledExactlyOnceWith('tap');
     expect(clicks.prevented).toEqual([false]);
     clicks.stop();
   });
@@ -126,6 +125,33 @@ describe('Link', () => {
     );
     const height = (id: string) => getByTestId(id).element().getBoundingClientRect().height;
     expect(height('linked')).toBeCloseTo(height('plain'), 0);
+  });
+
+  it('dışarı oku hiçbir genişlikte son kelimeden ayrılıp alt satıra inmez', async () => {
+    const { container } = await render(
+      <div>
+        <Text>
+          We keep only what the app needs. The{' '}
+          <Link external href="/privacy">
+            privacy notice
+          </Link>{' '}
+          lists every item, and you can read it.
+        </Text>
+      </div>,
+      adult,
+    );
+    const [box, link] = [container.querySelector('div')!, container.querySelector('a')!];
+    const [word, arrow] = [document.createRange(), link.querySelector('svg')!];
+    const text = link.firstChild as globalThis.Text;
+    word.setStart(text, text.length - 1);
+    word.setEnd(text, text.length);
+    const apart: number[] = [];
+    for (let width = 140; width <= 420; width += 2) {
+      box.style.width = `${width}px`;
+      const [line, icon] = [word.getBoundingClientRect(), arrow.getBoundingClientRect()];
+      if (icon.top > line.bottom) apart.push(width);
+    }
+    expect(apart).toEqual([]);
   });
 
   it('erişilebilirlik sorunu yok', async () => {

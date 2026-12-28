@@ -20,12 +20,12 @@ describe('Toolbar', () => {
   beforeEach(() => onPress.mockClear());
 
   it('adıyla okunur; hepsi sığıyorsa menü yoktur, basınca iş yapılır', async () => {
-    const { getByRole, getByLabelText, getAllByRole, onSound } = await render(<Toolbar label="Lesson actions" items={items} testID="bar" />);
+    const { getByRole, getByLabelText, getAllByRole, play } = await render(<Toolbar label="Lesson actions" items={items} testID="bar" />);
     await fireEvent(getByLabelText('Lesson actions'), 'layout', layout(400));
     expect(getAllByRole('button').map((button) => button.props['aria-label'] ?? button.props.accessibilityLabel)).toEqual(['Pin', 'Copy', 'Share', 'Delete']);
     await user.press(getByRole('button', { name: 'Copy' }));
     expect(onPress).toHaveBeenCalledWith('copy');
-    expect(onSound).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('tap');
     expect(getByRole('button', { name: 'Pin' })).toBeSelected();
     await user.press(getByRole('button', { name: 'Delete' }));
     expect(onPress).toHaveBeenCalledTimes(1);
@@ -33,9 +33,11 @@ describe('Toolbar', () => {
 
   it('ölçülene kadar görünmez, yeri ayrılıdır', async () => {
     const { getByTestId } = await render(<Toolbar label="Lesson actions" items={items} testID="bar" />);
-    expect(getByTestId('bar')).toHaveStyle({ opacity: 0, minHeight: 48 });
+    expect(getByTestId('bar')).toHaveStyle({ opacity: 0, minHeight: 48, overflow: 'hidden' });
     await fireEvent(getByTestId('bar'), 'layout', layout(400));
-    expect(getByTestId('bar')).toHaveStyle({ opacity: 1 });
+    // Ölçülünce sıra kesmez: odak halkası butonun dışına taşar.
+    const { opacity, overflow } = StyleSheet.flatten(getByTestId('bar').props.style) as { opacity?: number; overflow?: string };
+    expect([opacity, overflow]).toEqual([undefined, undefined]);
   });
 
   it('sığmayan işler "More" menüsündedir ve oradan çalışır', async () => {

@@ -3,19 +3,20 @@ import { Pressable, StyleSheet, Text, View, type AccessibilityActionEvent } from
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { warnOnce, type SwipeActionsProps as CoreSwipeActionsProps } from '@ds/core';
+import { warnOnce, useMoment, type SwipeActionsProps as CoreSwipeActionsProps } from '@ds/core';
 import { MoreHorizontalIcon } from '@ds/icons';
-import type { Motion } from '@ds/tokens/native';
+import type { Motion, Tokens } from '@ds/tokens/native';
 import { DropdownMenu } from '../DropdownMenu/DropdownMenu.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
-import { useEffects, useTokens } from '../AppProvider/context.ts';
+import { TokensContext, useTokens } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { restOfRow } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { ListContext } from '../internal/list.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
+import { fromTokens } from '../internal/styles.ts';
 import { useTextScale } from '../internal/text-scale.ts';
 import { TriggerProvider, type TriggerValue } from '../internal/trigger.tsx';
 
@@ -34,6 +35,9 @@ const withMotion = (to: number, { duration, easing }: Motion) => {
   return withTiming(to, { duration, easing: Easing.bezier(...easing) });
 };
 
+/** Satır kabının kenarında kesilir. Odak halkası bu yüzden satırın içinde çizilir. */
+const ringInside = fromTokens((t): Tokens => ({ ...t, offset: { ...t.offset, focus: -t.lineWidth.focus } }));
+
 /** Kaydırınca gelen buton klavye durağı değildir. Web görünümü yalnızca `tabIndex` okur. */
 const outOfReach = { focusable: false, tabIndex: -1 } as const;
 
@@ -43,7 +47,7 @@ let closeOpenRow: (() => void) | null = null;
 export function SwipeActions({ children, actions: all, menuLabel, testID, style, ref }: SwipeActionsProps) {
   const t = useTokens();
   const token = t.swipeActions;
-  const effects = useEffects();
+  const moment = useMoment();
   const listed = use(ListContext);
   if (all.length > 2) warnOnce(`swipe-actions:${menuLabel}`, `SwipeActions en fazla iki işi kaydırınca gösterir (${menuLabel}). Öbürleri yalnızca menüdedir.`);
   useAdultOnly('danger', all.some((action) => action.tone === 'danger'));
@@ -80,7 +84,7 @@ export function SwipeActions({ children, actions: all, menuLabel, testID, style,
     };
   }, [isOpen]);
 
-  const cross = () => effects.haptic('tap');
+  const cross = () => moment('step');
   const pan = usePanGesture({
     testID: 'swipe',
     // Kapalı satır yalnızca açılacağı yöne bakar: öbür yön telefonun geri hareketine kalır.
@@ -115,6 +119,7 @@ export function SwipeActions({ children, actions: all, menuLabel, testID, style,
     onAccessibilityAction: ({ nativeEvent }: AccessibilityActionEvent) => actions.find(({ id }) => id === nativeEvent.actionName)?.onPress(),
   };
   const rowActions: TriggerValue = { props: reader };
+  const clipped = ringInside(t);
 
   return (
     <GestureHandlerRootView style={[styles.root, style]}>
@@ -125,14 +130,20 @@ export function SwipeActions({ children, actions: all, menuLabel, testID, style,
             <View style={[styles.row, { gap: token.bleed }]}>
               <View style={styles.content} accessibilityActions={reader.accessibilityActions} onAccessibilityAction={reader.onAccessibilityAction}>
                 <ListContext value={false}>
-                  <TriggerProvider value={rowActions}>{children}</TriggerProvider>
+                  <TriggerProvider value={rowActions}>
+                    <TokensContext value={clipped}>{children}</TokensContext>
+                  </TriggerProvider>
                 </ListContext>
               </View>
               {/* Üç nokta sayfanın içeriğiyle aynı kenarda biter, kutusu taşma payına girer. */}
               <View style={{ marginRight: -token.bleed }}>
                 <DropdownMenu
                   label={menuLabel}
-                  trigger={<IconButton icon={MoreHorizontalIcon} label={menuLabel} size="md" />}
+                  trigger={
+                    <TokensContext value={clipped}>
+                      <IconButton icon={MoreHorizontalIcon} label={menuLabel} size="md" />
+                    </TokensContext>
+                  }
                   items={actions.map(({ id, label, icon, tone, onPress }) => ({ id, label, icon, tone, onPress }))}
                 />
               </View>
@@ -171,7 +182,8 @@ export function SwipeActions({ children, actions: all, menuLabel, testID, style,
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 0 },
+  // react-native-web `flex: 0`ı sıfır taban sayar ve satırı sıfır yüksekliğe indirir.
+  root: { flex: 0, flexBasis: 'auto' },
   clip: { overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center' },
   content: restOfRow,

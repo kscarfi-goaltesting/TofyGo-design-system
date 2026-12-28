@@ -52,15 +52,12 @@
     },
     "remove-size": {
       "$type": "dimension",
-      "$value": {
-        "value": 32,
-        "unit": "px"
-      },
+      "$value": "{ref.size.32}",
       "$description": "Kaldırma butonunun görünen yuvarlağı. Dokunma alanı 48 px"
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.full}"
+      "$value": "{radius.tag}"
     },
     "type": {
       "$type": "typography",
@@ -85,7 +82,7 @@
         "$description": "Basılı tonla aynı renk: seçim basışın izidir"
       },
       "selected-pressed": {
-        "$value": "{fill.neutral.pressed}"
+        "$value": "{surface.selected-pressed}"
       },
       "plain": {
         "$value": "{fill.secondary.default}",
