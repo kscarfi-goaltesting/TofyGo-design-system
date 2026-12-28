@@ -46,6 +46,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 - Ekranın ya da bölümün adı yazılacaksa: [Heading](heading.md)
 - Yalnızca bir kelime çalınacaksa: [AudioButton](audio-button.md)
+- Konuşmanın geçtiği yer ve konuşan da görünecekse: [SceneCard](scene-card.md)
 - Uzun bir konuşma dinletilecekse: [AudioPlayer](audio-player.md)
 
 ## Doğru ve yanlış
@@ -158,7 +159,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% column width="50%" %}
 
 1. **Dinle butonu.** Cümleyi okur. Çalarken çevresinde izi açılır. Ses verilmezse çizilmez.
-2. **Soru.** Ekranın başlığıdır, kalın ve Atkinson. Telefonda 20 px, 600 px ve daha geniş kapta 28 px.
+2. **Soru.** Ekranın başlığıdır, kalın ve Atkinson. Telefonda 28 px, 600 px ve daha geniş kapta 36 px.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -170,7 +171,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Ses** | `audio` dosyanın yeridir, bileşen kendisi çalar. Telefonda `require` de olur. |
 | **Çubukla aynı ses** | Çubuktaki "Listen" aynı sesi çalacaksa `audio` yerine `useAudio` sonucu verilir. İki buton tek sesi paylaşır. |
 | **Kendi çalıcınız** | Sesi başka bir çalıcı çalıyorsa `onListen` ve `playing` verilir. |
-| **Uzun soru** | Cümle alt satıra iner, buton ortada kalır. Satırlar dengeli bölünür. |
+| **Uzun soru** | Cümle alt satıra iner, buton ortada kalır. Satırlar dengeli bölünür, tek başına sığmayan kelime bölünmez, küçülür. |
 | **Sorunun sırası** | `position` ekranda görünmez, okuyucu sorudan önce söyler. Görünen sıra LessonProgress içindedir. |
 | **Yeniden dinleme** | Çalarken basınca cümle baştan başlar. Sınırı ve sayacı yoktur. |
 | **Dar kap** | Buton solda kalır, cümle yanındaki yere sarılır. Büyük yazıda o yer yetmezse cümle butonun altına iner. |
@@ -365,19 +366,20 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>QuestionHeader okur: 4 bileşen token'ı</summary>
+<summary>QuestionHeader okur: 5 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `question-header.gap` | 16 px | `space.sm` |
+| `question-header.max-width` | 560 px | `ref.size.560` |
 | `question-header.text-width` | 120 px | `ref.size.120` |
-| `question-header.type.narrow` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
-| `question-header.type.wide` | çocuk Atkinson Hyperlegible Next 700, 28/1.2, yetişkin Atkinson Hyperlegible Next 700, 22/1.2 | `type.question-wide` |
+| `question-header.type.narrow` | çocuk Atkinson Hyperlegible Next 700, 28/1.2, yetişkin Atkinson Hyperlegible Next 700, 22/1.2 | `type.question-narrow` |
+| `question-header.type.wide` | çocuk Atkinson Hyperlegible Next 700, 36/1.2, yetişkin Atkinson Hyperlegible Next 700, 28/1.2 | `type.question-wide` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.open` `size.content.narrow` `text.default`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.open` `text.default`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td></td></tr><tr><td><strong>LearningImage</strong></td><td>Sorunun ya da metnin büyük görseli ve altındaki tek cümle.</td><td><a href="learning-image.md">learning-image.md</a></td><td></td></tr><tr><td><strong>LessonProgress</strong></td><td>Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir.</td><td><a href="lesson-progress.md">lesson-progress.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>SceneCard</strong></td><td>Konuşmanın geçtiği yer: şehrin sahnesi, konuşan komşu ve dinle butonu.</td><td><a href="scene-card.md">scene-card.md</a></td><td></td></tr><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td></td></tr><tr><td><strong>LearningImage</strong></td><td>Sorunun ya da metnin büyük görseli ve altındaki tek cümle.</td><td><a href="learning-image.md">learning-image.md</a></td><td></td></tr><tr><td><strong>LessonProgress</strong></td><td>Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir.</td><td><a href="lesson-progress.md">lesson-progress.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="hint-button.md">hint-button.md</a></td><td></td></tr></tbody></table>

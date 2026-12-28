@@ -31,8 +31,9 @@ Soru ekranını açın ve ilk soruyu baştan sona çözün. Soru ve şıklar iki
 
 | Hareket | Beklenen okuma, EN | Beklenen okuma, TR | iOS | Android |
 | --- | --- | --- | --- | --- |
-| Ekranı aç | Question 1 of 3. What is the talk about?, heading | 1. soru, toplam 3. What is the talk about?, başlık | Denenmedi | Denenmedi |
-| Sağa kaydır | Listen to the question, button | Soruyu dinle, düğme | Denenmedi | Denenmedi |
+| Ekranı aç, sahneye gel | Cairo: A woman counts coins at the market., image | Kahire: Pazarda para sayan bir kadın., görüntü | Denenmedi | Denenmedi |
+| Sağa kaydır | Listen to the talk, button | Konuşmayı dinle, düğme | Denenmedi | Denenmedi |
+| Sağa kaydır | Question 1 of 3. What is the talk about?, heading | 1. soru, toplam 3. What is the talk about?, başlık | Denenmedi | Denenmedi |
 | Sağa kaydır, ikinci şıkka gel | A science fair, radio button, not checked | A science fair, radyo düğmesi, işaretli değil | Denenmedi | Denenmedi |
 | İki kez dokun | Not yet. Listen once more. Listen, button | Henüz değil. Bir daha dinle. Dinle, düğme | Denenmedi | Denenmedi |
 | Butona bas, aynı şıkka dön | A science fair Tried, radio button, dimmed | A science fair Denendi, radyo düğmesi, kapalı | Denenmedi | Denenmedi |

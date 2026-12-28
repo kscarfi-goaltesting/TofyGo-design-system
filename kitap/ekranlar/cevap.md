@@ -1,5 +1,5 @@
 ---
-description: "Cevap anı. Sıra değişmez: önce renk, sonra işaret ve cümle, en son Tofy. Şıklar yerinden oynamaz."
+description: "Cevap anı. Sıra değişmez: önce renk, sonra işaret ve cümle, en son Tofy. Sahne de şıklar da yerinden oynamaz."
 icon: check
 tone: success
 keywords:
@@ -82,9 +82,9 @@ React Native sekmesi tarayıcıdaki önizlemedir. Ekrandaki veri örnektir.
 
 ## Kullandığı bileşenler
 
-Ekran 6 hazır bileşenden kurulur. Kendi rengi ve ölçüsü yoktur.
+Ekran 8 hazır bileşenden kurulur. Kendi rengi ve ölçüsü yoktur.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="../bilesenler/answer-group.md">../bilesenler/answer-group.md</a></td><td></td></tr><tr><td><strong>FeedbackBar</strong></td><td>Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.</td><td><a href="../bilesenler/feedback-bar.md">../bilesenler/feedback-bar.md</a></td><td></td></tr><tr><td><strong>LessonProgress</strong></td><td>Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir.</td><td><a href="../bilesenler/lesson-progress.md">../bilesenler/lesson-progress.md</a></td><td></td></tr><tr><td><strong>QuestionHeader</strong></td><td>Soru cümlesi ve onu okuyan dinle butonu.</td><td><a href="../bilesenler/question-header.md">../bilesenler/question-header.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="../bilesenler/answer-group.md">../bilesenler/answer-group.md</a></td><td></td></tr><tr><td><strong>FeedbackBar</strong></td><td>Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.</td><td><a href="../bilesenler/feedback-bar.md">../bilesenler/feedback-bar.md</a></td><td></td></tr><tr><td><strong>Grid</strong></td><td>Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen.</td><td><a href="../bilesenler/grid.md">../bilesenler/grid.md</a></td><td></td></tr><tr><td><strong>LessonProgress</strong></td><td>Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir.</td><td><a href="../bilesenler/lesson-progress.md">../bilesenler/lesson-progress.md</a></td><td></td></tr><tr><td><strong>QuestionHeader</strong></td><td>Soru cümlesi ve onu okuyan dinle butonu.</td><td><a href="../bilesenler/question-header.md">../bilesenler/question-header.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>SceneCard</strong></td><td>Konuşmanın geçtiği yer: şehrin sahnesi, konuşan komşu ve dinle butonu.</td><td><a href="../bilesenler/scene-card.md">../bilesenler/scene-card.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr></tbody></table>
 
 ## Kod
 
@@ -97,11 +97,15 @@ Kopyalayın, verileri kendi verinizle değiştirin.
 {% code title="Answer.tsx" %}
 ```tsx
 import { useEffect, useEffectEvent } from 'react';
-import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type WordName } from '@tofygo/react';
+import { AnswerGroup, FeedbackBar, Grid, hasScene, LessonProgress, QuestionHeader, SafeAreaScreen, SceneCard, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName, type NeighbourName, type WordName } from '@tofygo/react';
 
 export interface AnswerProps {
   title: string;
   audio: AudioSource;
+  /** Sorunun geçtiği şehir. Marka o şehrin sahnesini çizmemişse ekran düz açılır. */
+  city: CityName;
+  /** Soruyu soran komşu. Elindeki ve başındaki, şıklardan biri olmasın. */
+  speaker?: NeighbourName;
   options: { value: WordName; label: string }[];
   answer: WordName;
   /** Verilirse ekran bu şıkka basılmış olarak açılır. Belge iki anı böyle yan yana gösterir. */
@@ -112,14 +116,18 @@ export interface AnswerProps {
   onClose: () => void;
 }
 
-/** Cevap anı. Sıra değişmez: önce renk, sonra işaret ve cümle, en son Tofy. Şıklar yerinden oynamaz. */
-export function Answer({ title, audio, options, answer, start, progress, onNext, onClose }: AnswerProps) {
+/** Cevap anı. Sıra değişmez: önce renk, sonra işaret ve cümle, en son Tofy. Sahne de şıklar da yerinden oynamaz. */
+export function Answer({ title, audio, city, speaker, options, answer, start, progress, onNext, onClose }: AnswerProps) {
   const talk = useAudio(audio);
   const flow = useAnswerFlow({ answer, hasHint: false });
   const tall = useAtLeast('md', 'height');
-  // Tablette kartlar ikişer durur ve büyür, daha geniş ekranda tek sıra olur. İkisinde de ekranın ortasındadırlar.
+  const high = useAtLeast('lg', 'height');
+  // Tablette her şey ekranın ortasında durur. Daha geniş ekranda sahne solda, soru ile şıkları sağdadır.
   const centered = useAtLeast('md') && tall;
   const wide = useAtLeast('lg') && tall;
+  // Sahne, şıklar ekranda kaldıkça görünür: yatay telefonda ve kısa pencerede dinle butonu sorunun yanına geçer.
+  const scene = hasScene(city) && tall && (high || wide || !centered);
+  const beside = wide && scene;
   const choose = useEffectEvent(() => start && flow.choose(start));
   useEffect(() => {
     choose();
@@ -132,11 +140,25 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
   };
 
   return (
-    <SafeAreaScreen emblem="bottom-right" width={wide ? 'wide' : 'default'} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}>
+    <SafeAreaScreen width={beside || !tall ? 'wide' : 'default'} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}>
       <LessonProgress value={progress.done + (flow.isFinished ? 1 : 0)} total={progress.total} onClose={onClose} />
-      <Stack gap={centered ? 'lg' : 'md'} grow justify={centered ? 'center' : 'start'}>
-        <QuestionHeader audio={talk}>{title}</QuestionHeader>
-        <AnswerGroup label={title} layout="grid" size={tall ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
+      <Stack grow justify={centered ? 'center' : 'start'}>
+        <Grid maxColumns={beside ? 2 : 1} itemWidth="md" gap={beside ? 'xl' : 'md'}>
+          {scene && (
+            <Stack justify="center">
+              <SceneCard city={city} speaker={speaker} audio={talk} size={wide ? 'lg' : 'md'} />
+            </Stack>
+          )}
+          <Stack justify={beside ? 'center' : 'start'}>
+            {/* Yatay telefonda soru solda, şıklar sağdadır. */}
+            <Grid maxColumns={tall ? 1 : 2} itemWidth="md" gap="md">
+              <Stack>
+                <QuestionHeader audio={scene ? undefined : talk}>{title}</QuestionHeader>
+              </Stack>
+              <AnswerGroup label={title} layout="grid" size={tall ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
+            </Grid>
+          </Stack>
+        </Grid>
       </Stack>
     </SafeAreaScreen>
   );
@@ -151,11 +173,15 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
 {% code title="Answer.tsx" %}
 ```tsx
 import { useEffect, useEffectEvent } from 'react';
-import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type WordName } from '@tofygo/react-native';
+import { AnswerGroup, FeedbackBar, Grid, hasScene, LessonProgress, QuestionHeader, SafeAreaScreen, SceneCard, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName, type NeighbourName, type WordName } from '@tofygo/react-native';
 
 export interface AnswerProps {
   title: string;
   audio: AudioSource;
+  /** Sorunun geçtiği şehir. Marka o şehrin sahnesini çizmemişse ekran düz açılır. */
+  city: CityName;
+  /** Soruyu soran komşu. Elindeki ve başındaki, şıklardan biri olmasın. */
+  speaker?: NeighbourName;
   options: { value: WordName; label: string }[];
   answer: WordName;
   /** Verilirse ekran bu şıkka basılmış olarak açılır. Belge iki anı böyle yan yana gösterir. */
@@ -166,14 +192,18 @@ export interface AnswerProps {
   onClose: () => void;
 }
 
-/** Cevap anı. Sıra değişmez: önce renk, sonra işaret ve cümle, en son Tofy. Şıklar yerinden oynamaz. */
-export function Answer({ title, audio, options, answer, start, progress, onNext, onClose }: AnswerProps) {
+/** Cevap anı. Sıra değişmez: önce renk, sonra işaret ve cümle, en son Tofy. Sahne de şıklar da yerinden oynamaz. */
+export function Answer({ title, audio, city, speaker, options, answer, start, progress, onNext, onClose }: AnswerProps) {
   const talk = useAudio(audio);
   const flow = useAnswerFlow({ answer, hasHint: false });
   const tall = useAtLeast('md', 'height');
-  // Tablette kartlar ikişer durur ve büyür, daha geniş ekranda tek sıra olur. İkisinde de ekranın ortasındadırlar.
+  const high = useAtLeast('lg', 'height');
+  // Tablette her şey ekranın ortasında durur. Daha geniş ekranda sahne solda, soru ile şıkları sağdadır.
   const centered = useAtLeast('md') && tall;
   const wide = useAtLeast('lg') && tall;
+  // Sahne, şıklar ekranda kaldıkça görünür: yatay telefonda ve kısa pencerede dinle butonu sorunun yanına geçer.
+  const scene = hasScene(city) && tall && (high || wide || !centered);
+  const beside = wide && scene;
   const choose = useEffectEvent(() => start && flow.choose(start));
   useEffect(() => {
     choose();
@@ -186,11 +216,25 @@ export function Answer({ title, audio, options, answer, start, progress, onNext,
   };
 
   return (
-    <SafeAreaScreen emblem="bottom-right" width={wide ? 'wide' : 'default'} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}>
+    <SafeAreaScreen width={beside || !tall ? 'wide' : 'default'} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}>
       <LessonProgress value={progress.done + (flow.isFinished ? 1 : 0)} total={progress.total} onClose={onClose} />
-      <Stack gap={centered ? 'lg' : 'md'} grow justify={centered ? 'center' : 'start'}>
-        <QuestionHeader audio={talk}>{title}</QuestionHeader>
-        <AnswerGroup label={title} layout="grid" size={tall ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
+      <Stack grow justify={centered ? 'center' : 'start'}>
+        <Grid maxColumns={beside ? 2 : 1} itemWidth="md" gap={beside ? 'xl' : 'md'}>
+          {scene && (
+            <Stack justify="center">
+              <SceneCard city={city} speaker={speaker} audio={talk} size={wide ? 'lg' : 'md'} />
+            </Stack>
+          )}
+          <Stack justify={beside ? 'center' : 'start'}>
+            {/* Yatay telefonda soru solda, şıklar sağdadır. */}
+            <Grid maxColumns={tall ? 1 : 2} itemWidth="md" gap="md">
+              <Stack>
+                <QuestionHeader audio={scene ? undefined : talk}>{title}</QuestionHeader>
+              </Stack>
+              <AnswerGroup label={title} layout="grid" size={tall ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
+            </Grid>
+          </Stack>
+        </Grid>
       </Stack>
     </SafeAreaScreen>
   );

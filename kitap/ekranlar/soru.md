@@ -40,9 +40,9 @@ React Native sekmesi tarayıcıdaki önizlemedir. Ekrandaki veri örnektir.
 
 ## Kullandığı bileşenler
 
-Ekran 10 hazır bileşenden kurulur. Kendi rengi ve ölçüsü yoktur.
+Ekran 11 hazır bileşenden kurulur. Kendi rengi ve ölçüsü yoktur.
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="../bilesenler/answer-group.md">../bilesenler/answer-group.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="../bilesenler/celebration.md">../bilesenler/celebration.md</a></td><td></td></tr><tr><td><strong>FeedbackBar</strong></td><td>Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.</td><td><a href="../bilesenler/feedback-bar.md">../bilesenler/feedback-bar.md</a></td><td></td></tr><tr><td><strong>Grid</strong></td><td>Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen.</td><td><a href="../bilesenler/grid.md">../bilesenler/grid.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="../bilesenler/hint-button.md">../bilesenler/hint-button.md</a></td><td></td></tr><tr><td><strong>LessonProgress</strong></td><td>Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir.</td><td><a href="../bilesenler/lesson-progress.md">../bilesenler/lesson-progress.md</a></td><td></td></tr><tr><td><strong>QuestionHeader</strong></td><td>Soru cümlesi ve onu okuyan dinle butonu.</td><td><a href="../bilesenler/question-header.md">../bilesenler/question-header.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>ScreenTransition</strong></td><td>Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir.</td><td><a href="../bilesenler/screen-transition.md">../bilesenler/screen-transition.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="../bilesenler/answer-group.md">../bilesenler/answer-group.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="../bilesenler/celebration.md">../bilesenler/celebration.md</a></td><td></td></tr><tr><td><strong>FeedbackBar</strong></td><td>Cevaptan sonra alttan gelen çubuk: sonucu söyler ve sıradaki işi gösterir.</td><td><a href="../bilesenler/feedback-bar.md">../bilesenler/feedback-bar.md</a></td><td></td></tr><tr><td><strong>Grid</strong></td><td>Eşit genişlikte parçaları kaba göre bir ya da birkaç sütuna dizen düzen.</td><td><a href="../bilesenler/grid.md">../bilesenler/grid.md</a></td><td></td></tr><tr><td><strong>HintButton</strong></td><td>İkinci denemeden sonra çocuğa bakılacak yeri söyleyen, bedelsiz ipucu.</td><td><a href="../bilesenler/hint-button.md">../bilesenler/hint-button.md</a></td><td></td></tr><tr><td><strong>LessonProgress</strong></td><td>Dersin kaçıncı sorusunda olunduğunu çubuk ve sayıyla gösterir.</td><td><a href="../bilesenler/lesson-progress.md">../bilesenler/lesson-progress.md</a></td><td></td></tr><tr><td><strong>QuestionHeader</strong></td><td>Soru cümlesi ve onu okuyan dinle butonu.</td><td><a href="../bilesenler/question-header.md">../bilesenler/question-header.md</a></td><td></td></tr><tr><td><strong>SafeAreaScreen</strong></td><td>Ekranın dış kabı: zemin rengi, güvenli alan payı, kenar boşluğu ve altta duran parça.</td><td><a href="../bilesenler/safe-area-screen.md">../bilesenler/safe-area-screen.md</a></td><td></td></tr><tr><td><strong>SceneCard</strong></td><td>Konuşmanın geçtiği yer: şehrin sahnesi, konuşan komşu ve dinle butonu.</td><td><a href="../bilesenler/scene-card.md">../bilesenler/scene-card.md</a></td><td></td></tr><tr><td><strong>ScreenTransition</strong></td><td>Yeni ekranı pasaport sayfası gibi yana kaydırarak getirir, eskisini gönderir.</td><td><a href="../bilesenler/screen-transition.md">../bilesenler/screen-transition.md</a></td><td></td></tr><tr><td><strong>Stack</strong></td><td>Parçaları alt alta ya da yan yana, hep aynı boşluklarla dizer.</td><td><a href="../bilesenler/stack.md">../bilesenler/stack.md</a></td><td></td></tr></tbody></table>
 
 ## Kod
 
@@ -55,7 +55,7 @@ Kopyalayın, verileri kendi verinizle değiştirin.
 {% code title="Question.tsx" %}
 ```tsx
 import { useState } from 'react';
-import { AnswerGroup, Celebration, FeedbackBar, Grid, HintButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName } from '@tofygo/react';
+import { AnswerGroup, Celebration, FeedbackBar, Grid, hasScene, HintButton, LessonProgress, QuestionHeader, SafeAreaScreen, SceneCard, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName, type NeighbourName } from '@tofygo/react';
 
 export interface TalkQuestion {
   id: string;
@@ -70,21 +70,27 @@ export interface TalkQuestion {
 
 export interface QuestionProps {
   questions: TalkQuestion[];
-  /** Dersin geçtiği şehir. Dev izin parmaklarından görünür. */
+  /** Konuşmanın geçtiği şehir. Marka o şehrin sahnesini çizmemişse ekran düz açılır. */
   city: CityName;
+  /** Konuşan komşu. Elindeki ve başındaki, sorulardan birinin cevabı olmasın. */
+  speaker?: NeighbourName;
   onClose: () => void;
 }
 
 /** Dinleme görevi. Yanlışta önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir. */
-export function Question({ questions, city, onClose }: QuestionProps) {
+export function Question({ questions, city, speaker, onClose }: QuestionProps) {
   const [index, setIndex] = useState(0);
   const [firstTries, setFirstTries] = useState(0);
-  // Yer varken şıklar büyür ve dev izin parmakları pencere olur. Yatay telefonda iz düz kalır.
   const tall = useAtLeast('md', 'height');
-  // Tablette soru ile şıklar ekranın ortasında durur. Daha geniş ekranda soru solda, şıklar sağdadır.
+  const high = useAtLeast('lg', 'height');
+  // Tablette her şey ekranın ortasında durur. Daha geniş ekranda sahne solda, soru ile şıkları sağdadır.
   const centered = useAtLeast('md') && tall;
   const wide = useAtLeast('lg') && tall;
   const question = questions[Math.min(index, questions.length - 1)]!;
+  // Sahne, şıklar ekranda kaldıkça görünür: yatay telefonda ve kısa pencerede dinle butonu sorunun yanına geçer.
+  const scene = hasScene(city) && tall && (high || wide || !centered);
+  const beside = wide && scene;
+  const roomy = !scene || high || question.options.length <= 3;
   const talk = useAudio(question.audio);
   const flow = useAnswerFlow({
     questionId: question.id,
@@ -107,43 +113,37 @@ export function Question({ questions, city, onClose }: QuestionProps) {
     flow.proceed();
   };
 
-  const header = (
-    <QuestionHeader audio={talk} position={{ value: index + 1, total: questions.length }}>
-      {question.title}
-    </QuestionHeader>
-  );
-  const answers = <AnswerGroup label={question.title} options={question.options} flow={flow} size={tall ? 'xl' : 'lg'} />;
   const hint = hinting && <HintButton hint={question.hint} defaultOpen />;
 
   return (
-    <SafeAreaScreen
-      emblem={wide ? 'bottom-left' : 'bottom-right'}
-      city={tall && !hinting ? city : undefined}
-      width={wide ? 'wide' : 'default'}
-      scroll
-      footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}
-    >
+    <SafeAreaScreen width={beside || !tall ? 'wide' : 'default'} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}>
       <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} onClose={onClose} />
-      <ScreenTransition screenKey={question.id}>
-        <Stack gap="md" grow justify={centered ? 'center' : 'start'}>
-          {wide ? (
-            <Grid maxColumns={2} itemWidth="lg" gap="xl">
-              <Stack gap="md">
-                {header}
-                {hint}
-              </Stack>
-              {/* Kendi boyunda ve ortada durur: solda ipucu açılınca şıklar ne uzar ne yer değiştirir. */}
-              <Stack justify="center">{answers}</Stack>
-            </Grid>
-          ) : (
-            <>
-              {header}
-              {answers}
-              {hint}
-            </>
+      <Stack grow justify={centered ? 'center' : 'start'}>
+        <Grid maxColumns={beside ? 2 : 1} itemWidth="md" gap={beside ? 'xl' : 'md'}>
+          {scene && (
+            // Sahne geçişin dışındadır: soru değişir, konuşmanın geçtiği yer değişmez.
+            <Stack gap="md" justify="center">
+              <SceneCard city={city} speaker={speaker} audio={talk} size={centered || (high && question.options.length <= 3) ? 'lg' : 'md'} />
+              {/* Sahnenin altında açılır: şıklar ne uzar ne yer değiştirir. */}
+              {beside && hint}
+            </Stack>
           )}
-        </Stack>
-      </ScreenTransition>
+          <ScreenTransition screenKey={question.id}>
+            <Stack gap="md" grow justify={centered ? 'center' : 'start'}>
+              {/* Yatay telefonda soru solda, şıklar sağdadır: hepsi ekrana sığar. */}
+              <Grid maxColumns={tall ? 1 : 2} itemWidth="md" gap="md">
+                <Stack>
+                  <QuestionHeader audio={scene ? undefined : talk} position={{ value: index + 1, total: questions.length }}>
+                    {question.title}
+                  </QuestionHeader>
+                </Stack>
+                <AnswerGroup label={question.title} options={question.options} flow={flow} size={tall && roomy ? 'xl' : 'lg'} />
+              </Grid>
+              {!beside && hint}
+            </Stack>
+          </ScreenTransition>
+        </Grid>
+      </Stack>
     </SafeAreaScreen>
   );
 }
@@ -157,7 +157,7 @@ export function Question({ questions, city, onClose }: QuestionProps) {
 {% code title="Question.tsx" %}
 ```tsx
 import { useState } from 'react';
-import { AnswerGroup, Celebration, FeedbackBar, Grid, HintButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName } from '@tofygo/react-native';
+import { AnswerGroup, Celebration, FeedbackBar, Grid, hasScene, HintButton, LessonProgress, QuestionHeader, SafeAreaScreen, SceneCard, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName, type NeighbourName } from '@tofygo/react-native';
 
 export interface TalkQuestion {
   id: string;
@@ -172,21 +172,27 @@ export interface TalkQuestion {
 
 export interface QuestionProps {
   questions: TalkQuestion[];
-  /** Dersin geçtiği şehir. Dev izin parmaklarından görünür. */
+  /** Konuşmanın geçtiği şehir. Marka o şehrin sahnesini çizmemişse ekran düz açılır. */
   city: CityName;
+  /** Konuşan komşu. Elindeki ve başındaki, sorulardan birinin cevabı olmasın. */
+  speaker?: NeighbourName;
   onClose: () => void;
 }
 
 /** Dinleme görevi. Yanlışta önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir. */
-export function Question({ questions, city, onClose }: QuestionProps) {
+export function Question({ questions, city, speaker, onClose }: QuestionProps) {
   const [index, setIndex] = useState(0);
   const [firstTries, setFirstTries] = useState(0);
-  // Yer varken şıklar büyür ve dev izin parmakları pencere olur. Yatay telefonda iz düz kalır.
   const tall = useAtLeast('md', 'height');
-  // Tablette soru ile şıklar ekranın ortasında durur. Daha geniş ekranda soru solda, şıklar sağdadır.
+  const high = useAtLeast('lg', 'height');
+  // Tablette her şey ekranın ortasında durur. Daha geniş ekranda sahne solda, soru ile şıkları sağdadır.
   const centered = useAtLeast('md') && tall;
   const wide = useAtLeast('lg') && tall;
   const question = questions[Math.min(index, questions.length - 1)]!;
+  // Sahne, şıklar ekranda kaldıkça görünür: yatay telefonda ve kısa pencerede dinle butonu sorunun yanına geçer.
+  const scene = hasScene(city) && tall && (high || wide || !centered);
+  const beside = wide && scene;
+  const roomy = !scene || high || question.options.length <= 3;
   const talk = useAudio(question.audio);
   const flow = useAnswerFlow({
     questionId: question.id,
@@ -209,43 +215,37 @@ export function Question({ questions, city, onClose }: QuestionProps) {
     flow.proceed();
   };
 
-  const header = (
-    <QuestionHeader audio={talk} position={{ value: index + 1, total: questions.length }}>
-      {question.title}
-    </QuestionHeader>
-  );
-  const answers = <AnswerGroup label={question.title} options={question.options} flow={flow} size={tall ? 'xl' : 'lg'} />;
   const hint = hinting && <HintButton hint={question.hint} defaultOpen />;
 
   return (
-    <SafeAreaScreen
-      emblem={wide ? 'bottom-left' : 'bottom-right'}
-      city={tall && !hinting ? city : undefined}
-      width={wide ? 'wide' : 'default'}
-      scroll
-      footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}
-    >
+    <SafeAreaScreen width={beside || !tall ? 'wide' : 'default'} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}>
       <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} onClose={onClose} />
-      <ScreenTransition screenKey={question.id}>
-        <Stack gap="md" grow justify={centered ? 'center' : 'start'}>
-          {wide ? (
-            <Grid maxColumns={2} itemWidth="lg" gap="xl">
-              <Stack gap="md">
-                {header}
-                {hint}
-              </Stack>
-              {/* Kendi boyunda ve ortada durur: solda ipucu açılınca şıklar ne uzar ne yer değiştirir. */}
-              <Stack justify="center">{answers}</Stack>
-            </Grid>
-          ) : (
-            <>
-              {header}
-              {answers}
-              {hint}
-            </>
+      <Stack grow justify={centered ? 'center' : 'start'}>
+        <Grid maxColumns={beside ? 2 : 1} itemWidth="md" gap={beside ? 'xl' : 'md'}>
+          {scene && (
+            // Sahne geçişin dışındadır: soru değişir, konuşmanın geçtiği yer değişmez.
+            <Stack gap="md" justify="center">
+              <SceneCard city={city} speaker={speaker} audio={talk} size={centered || (high && question.options.length <= 3) ? 'lg' : 'md'} />
+              {/* Sahnenin altında açılır: şıklar ne uzar ne yer değiştirir. */}
+              {beside && hint}
+            </Stack>
           )}
-        </Stack>
-      </ScreenTransition>
+          <ScreenTransition screenKey={question.id}>
+            <Stack gap="md" grow justify={centered ? 'center' : 'start'}>
+              {/* Yatay telefonda soru solda, şıklar sağdadır: hepsi ekrana sığar. */}
+              <Grid maxColumns={tall ? 1 : 2} itemWidth="md" gap="md">
+                <Stack>
+                  <QuestionHeader audio={scene ? undefined : talk} position={{ value: index + 1, total: questions.length }}>
+                    {question.title}
+                  </QuestionHeader>
+                </Stack>
+                <AnswerGroup label={question.title} options={question.options} flow={flow} size={tall && roomy ? 'xl' : 'lg'} />
+              </Grid>
+              {!beside && hint}
+            </Stack>
+          </ScreenTransition>
+        </Grid>
+      </Stack>
     </SafeAreaScreen>
   );
 }

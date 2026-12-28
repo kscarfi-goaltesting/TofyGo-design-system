@@ -1,5 +1,5 @@
 ---
-description: "Kodda ve tasarımda kullanılan 323 anlamsal değer, adı ve karşılığıyla."
+description: "Kodda ve tasarımda kullanılan 324 anlamsal değer, adı ve karşılığıyla."
 icon: list
 tone: calm
 keywords:
@@ -288,8 +288,9 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `type.helper-strong` | Atkinson Hyperlegible Next 700, 15/1.4 | Etiket ve sayaç |
 | `type.label` | Atkinson Hyperlegible Next 700, 18/1.3 | Form etiketi, liste satırının adı |
 | `type.number` | Atkinson Hyperlegible Next 700, 28/1.2 | Büyük sayı: tuş takımı, rapor, sayaç |
-| `type.question` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | Soru cümlesi |
-| `type.question-wide` | çocuk Atkinson Hyperlegible Next 700, 28/1.2, yetişkin Atkinson Hyperlegible Next 700, 22/1.2 | Soru cümlesi, 600 px ve daha geniş kapta |
+| `type.question` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | Şık, kelime ve konuşma balonu |
+| `type.question-narrow` | çocuk Atkinson Hyperlegible Next 700, 28/1.2, yetişkin Atkinson Hyperlegible Next 700, 22/1.2 | Ekranın sorusu, dar kapta |
+| `type.question-wide` | çocuk Atkinson Hyperlegible Next 700, 36/1.2, yetişkin Atkinson Hyperlegible Next 700, 28/1.2 | Ekranın sorusu, 600 px ve daha geniş kapta |
 | `type.title.narrow` | Baloo 2 700, 28/1.1 | Bölüm başlığı |
 | `type.title.wide` | çocuk Baloo 2 700, 44/1.1, yetişkin Baloo 2 700, 28/1.1 | Ekran başlığı, 840 px ve üstü kapta |
 | `type.word` | Atkinson Hyperlegible Next 700, 36/1.2 | Öğretilen kelime |
@@ -636,4 +637,4 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 ## Bileşen token’ları
 
-1670 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
+1675 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
