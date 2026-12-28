@@ -49,12 +49,6 @@
           "unit": "px"
         }
       },
-      "48": {
-        "$value": {
-          "value": 48,
-          "unit": "px"
-        }
-      },
       "64": {
         "$value": {
           "value": 64,
@@ -89,14 +83,7 @@
           "unit": "px"
         }
       },
-      "$type": "dimension",
-      "wide": {
-        "$value": {
-          "value": 1,
-          "unit": "px"
-        },
-        "$description": "Harf harf okunan kod ve kelime"
-      }
+      "$type": "dimension"
     }
   }
 }

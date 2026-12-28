@@ -22,8 +22,8 @@ const rem = (d: Dimension): string => `${round(d.value / 16)}rem`;
 const ms = (v: number): string => (v !== 0 && v % 100 === 0 ? `${round(v / 1000)}s` : `${v}ms`);
 const bezier = (v: number[]): string => `cubic-bezier(${v.map((n) => round(n)).join(',')})`;
 
-/** CSS'e yazılmayanlar: kırılım (değişken `@container` içinde çalışmaz), ses, titreşim, yalnızca telefonda olan bileşenler ve yalnızca kodun okuduğu süreler. Bunlar JavaScript çıktısındadır. */
-export const inCss = (t: TokenRecord): boolean => t.layer !== 'ref' && !t.outOfCss && !/^(breakpoint|sound|haptic)\./.test(t.id) && t.type !== 'string';
+/** CSS'e yazılmayanlar: kırılım (değişken `@container` içinde çalışmaz), ses düzeyi, yalnızca telefonda olan bileşenler ve yalnızca kodun okuduğu süreler. Bunlar JavaScript çıktısındadır. */
+export const inCss = (t: TokenRecord): boolean => t.layer !== 'ref' && !t.outOfCss && !/^breakpoint\./.test(t.id) && t.type !== 'string';
 
 function literal(token: TokenRecord, key: ModeKey, table: TokenTable): string {
   const v = token.values[key];
@@ -84,7 +84,8 @@ export function buildCss(table: TokenTable): string {
   const byColor = tokens.filter((t) => t.dependsOn === 'color' && t.id !== ring);
   const byAudience = tokens.filter((t) => t.dependsOn === 'audience');
   const audience = (a: Audience) => byAudience.map((t) => line(cssName(t.id), value(t, `light|${a}`, table))).join('');
-  const reduced = tokens.filter((t) => t.type === 'transition' && !keptWhenReduced.has(t.id) && !t.alias['light|child']).map((t) => line(cssName(t.id), '0ms')).join('');
+  // Beklemeler de sıfırlanır: son kare en geç 150 ms'de belirir, sırası gelmesini beklemez.
+  const reduced = tokens.filter((t) => (t.type === 'transition' && !keptWhenReduced.has(t.id) && !t.alias['light|child']) || t.id.startsWith('delay.')).map((t) => line(cssName(t.id), '0ms')).join('');
 
   const light = '--ds-l:initial;--ds-d: ;';
   const dark = '--ds-l: ;--ds-d:initial;';

@@ -35,7 +35,7 @@
     },
     "header": {
       "$value": "{ref.layer.200}",
-      "$description": "Sayfanın üst çubuğu"
+      "$description": "Uygulamanın kendi üst çubuğu"
     },
     "overlay": {
       "$value": "{ref.layer.1000}",
@@ -75,11 +75,11 @@
     },
     "lifted": {
       "$value": "{ref.scale.112}",
-      "$description": "Parmak, damla ya da çizim kalkınca"
+      "$description": "Amblemin parçası, damla ya da çizim kalkınca"
     },
     "pressed": {
       "$value": "{ref.scale.92}",
-      "$description": "Parmak basınca"
+      "$description": "Amblemin parçası basınca"
     },
     "stamp": {
       "$value": "{ref.scale.140}",
@@ -88,6 +88,10 @@
     "page": {
       "$value": "{ref.scale.96}",
       "$description": "Damga basınca sayfa birlikte esner"
+    },
+    "layer": {
+      "$value": "{ref.scale.96}",
+      "$description": "Açılır katman bu boyuttan büyür, kapanırken ona döner"
     },
     "rest": {
       "$value": "{ref.scale.80}",
@@ -99,70 +103,6 @@
       "$type": "number",
       "$value": 0.125,
       "$description": "Hap biçimde iki yana eklenen pay, kontrol boyunun oranı: yuvarlak uç yazıya yaklaşmaz"
-    }
-  },
-  "sound": {
-    "$type": "number",
-    "$description": "Ses düzeyi, LUFS. Varsayılan kapalıdır, İngilizce kelime çalarken efekt çalmaz.",
-    "voice": {
-      "$value": "{ref.loudness.minus-16}",
-      "$description": "Kelime sesi. Ölçünün başlangıcı"
-    },
-    "city-done": {
-      "$value": "{ref.loudness.minus-15}",
-      "$description": "Şehir bitti"
-    },
-    "task-done": {
-      "$value": "{ref.loudness.minus-18}",
-      "$description": "Görev bitti"
-    },
-    "music": {
-      "$value": "{ref.loudness.minus-20}",
-      "$description": "Kelime çalarken 12 dB iner"
-    },
-    "correct": {
-      "$value": "{ref.loudness.minus-22}",
-      "$description": "Doğru cevap"
-    },
-    "not-yet": {
-      "$value": "{ref.loudness.minus-28}",
-      "$description": "\"Henüz değil\""
-    },
-    "button": {
-      "$value": "{ref.loudness.minus-30}",
-      "$description": "Buton basışı"
-    },
-    "tap": {
-      "$value": "{ref.loudness.minus-38}",
-      "$description": "Küçük dokunuş"
-    }
-  },
-  "haptic": {
-    "$type": "string",
-    "$description": "Titreşim türü. Varsayılan kapalıdır.",
-    "tap": {
-      "$value": "selection",
-      "$description": "Küçük bir seçimde"
-    },
-    "press": {
-      "$value": "impact-light",
-      "$description": "Ana butona basınca"
-    },
-    "correct": {
-      "$value": "notification-success",
-      "$description": "Doğru cevapta"
-    },
-    "not-yet": {
-      "$value": "impact-light",
-      "$description": "Uyarı titreşimi değil: yanlış cevap cezalandırılmaz"
-    },
-    "stamp": {
-      "$value": "impact-heavy",
-      "$description": "Damga basılınca"
-    },
-    "celebrate": {
-      "$value": "notification-success",
-      "$description": "Görev ya da şehir bitince"
     }
   }
 }

@@ -43,21 +43,9 @@
           "unit": "px"
         }
       },
-      "7": {
-        "$value": {
-          "value": 28,
-          "unit": "px"
-        }
-      },
       "8": {
         "$value": {
           "value": 32,
-          "unit": "px"
-        }
-      },
-      "10": {
-        "$value": {
-          "value": 40,
           "unit": "px"
         }
       },
@@ -305,12 +293,6 @@
       "$description": "Tam yuvarlak"
     },
     "line-width": {
-      "0": {
-        "$value": {
-          "value": 0,
-          "unit": "px"
-        }
-      },
       "2": {
         "$value": {
           "value": 2,

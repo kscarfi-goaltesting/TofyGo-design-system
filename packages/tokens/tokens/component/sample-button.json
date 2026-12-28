@@ -1,0 +1,15 @@
+{
+  "$description": "Örnek butonu: SoundSettings ve SoundWelcome. Ölçüsü ve rengi button.json içindedir",
+  "sample-button": {
+    "halo": {
+      "$type": "dimension",
+      "$value": "{ref.size.8}",
+      "$description": "Örnek çalınca butonun çevresinde açılan izin payı"
+    },
+    "trace": {
+      "$type": "color",
+      "$value": "{fill.secondary.pressed}",
+      "$description": "Açılan iz"
+    }
+  }
+}

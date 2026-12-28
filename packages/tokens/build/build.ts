@@ -12,6 +12,7 @@ import { buildCss } from './css.ts';
 import { buildModes, buildNative, buildWeb } from './js.ts';
 import { loadTokens, TokenError } from './load.ts';
 import { buildFigma, buildMeta } from './meta.ts';
+import { assertSurfaces } from './surfaces.ts';
 
 /** Token CSS'i için sınır, gzip düzey 9 (karar 0004). Her marka kendi başına bu sınırın altındadır. */
 const LIMIT = 15 * 1024;
@@ -20,6 +21,7 @@ export async function outputs(brand = defaultBrand): Promise<{ files: Record<str
   const table = await loadTokens({ brand, writeResolver: true });
   assertBrand(table, brand);
   const pairs = assertContrast(table);
+  assertSurfaces(table);
   const css = buildCss(table);
   const size = gzipSync(css, { level: 9 }).length;
   if (size > LIMIT) throw new TokenError(`tokens.css ${size} bayt. Sınır ${LIMIT}.`);

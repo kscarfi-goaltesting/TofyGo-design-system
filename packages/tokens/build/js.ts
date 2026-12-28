@@ -132,10 +132,11 @@ export const overrideColors = (tokens, colors) => {
   for (const name in colors) for (const path of [name, ...(dependents[name] ?? [])]) out = put(out, path.split('.'), colors[name]);
   return out;
 };
-/** Azaltılmış hareket: belirme ve durum rengi dışındaki süreler 0 olur. \`data-motion=reduce\` karşılığı. */
+/** Azaltılmış hareket: belirme ve durum rengi dışındaki süreler ve bütün beklemeler 0 olur. \`data-motion=reduce\` karşılığı. */
 export const reduceMotion = (tokens) => ({
   ...tokens,
   motion: Object.fromEntries(Object.entries(tokens.motion).map(([name, value]) => [name, ${JSON.stringify([...keptWhenReduced].map((id) => jsPath(id).at(-1)))}.includes(name) ? value : { ...value, duration: 0, delay: 0 }])),
+  delay: Object.fromEntries(Object.keys(tokens.delay).map((name) => [name, 0])),
 });
 `;
   const dts = `${HEADER}import type { Audience, ColorScheme, Contrast } from './modes.js';
@@ -152,7 +153,7 @@ export declare const fontLines: Readonly<Record<string, { readonly line: number;
 export type ColorName = ${semanticColors.map((t) => `'${jsPath(t.id).join('.')}'`).join(' | ')};
 /** Anlamsal rengi ve onu gösteren bütün bileşen token'larını değiştirir. CSS değişkenini bir kapsamda ezmenin karşılığı. */
 export declare const overrideColors: (tokens: Tokens, colors: Partial<Record<ColorName, string>>) => Tokens;
-/** Azaltılmış hareket: belirme ve durum rengi dışındaki süreler 0 olur. \`data-motion=reduce\` karşılığı. */
+/** Azaltılmış hareket: belirme ve durum rengi dışındaki süreler ve bütün beklemeler 0 olur. \`data-motion=reduce\` karşılığı. */
 export declare const reduceMotion: (tokens: Tokens) => Tokens;
 export type { Audience, ColorScheme, Contrast } from './modes.js';
 `;

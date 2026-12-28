@@ -60,10 +60,16 @@
           "$ref": "./component/action-bar.json"
         },
         {
+          "$ref": "./component/alert-dialog.json"
+        },
+        {
           "$ref": "./component/alert.json"
         },
         {
           "$ref": "./component/answer-option.json"
+        },
+        {
+          "$ref": "./component/app-opening.json"
         },
         {
           "$ref": "./component/audio-button.json"
@@ -82,6 +88,9 @@
         },
         {
           "$ref": "./component/breadcrumbs.json"
+        },
+        {
+          "$ref": "./component/button-group.json"
         },
         {
           "$ref": "./component/button.json"
@@ -111,10 +120,19 @@
           "$ref": "./component/city-window.json"
         },
         {
+          "$ref": "./component/coach-mark.json"
+        },
+        {
           "$ref": "./component/collapsible.json"
         },
         {
+          "$ref": "./component/copy-button.json"
+        },
+        {
           "$ref": "./component/date-picker.json"
+        },
+        {
+          "$ref": "./component/date-range-picker.json"
         },
         {
           "$ref": "./component/description-list.json"
@@ -127,6 +145,9 @@
         },
         {
           "$ref": "./component/empty-state.json"
+        },
+        {
+          "$ref": "./component/error-summary.json"
         },
         {
           "$ref": "./component/feedback-bar.json"
@@ -144,10 +165,19 @@
           "$ref": "./component/file-upload.json"
         },
         {
+          "$ref": "./component/filter-bar.json"
+        },
+        {
           "$ref": "./component/flash-card.json"
         },
         {
           "$ref": "./component/flip.json"
+        },
+        {
+          "$ref": "./component/footer.json"
+        },
+        {
+          "$ref": "./component/form.json"
         },
         {
           "$ref": "./component/game-card.json"
@@ -180,6 +210,9 @@
           "$ref": "./component/learning-image.json"
         },
         {
+          "$ref": "./component/lesson-progress.json"
+        },
+        {
           "$ref": "./component/letter-tile.json"
         },
         {
@@ -202,6 +235,9 @@
         },
         {
           "$ref": "./component/menu.json"
+        },
+        {
+          "$ref": "./component/multi-select.json"
         },
         {
           "$ref": "./component/navigation-bar.json"
@@ -264,6 +300,9 @@
           "$ref": "./component/pull-to-refresh.json"
         },
         {
+          "$ref": "./component/qrcode.json"
+        },
+        {
           "$ref": "./component/question-header.json"
         },
         {
@@ -274,6 +313,9 @@
         },
         {
           "$ref": "./component/safe-area-screen.json"
+        },
+        {
+          "$ref": "./component/sample-button.json"
         },
         {
           "$ref": "./component/screen-transition.json"
@@ -303,6 +345,12 @@
           "$ref": "./component/slider.json"
         },
         {
+          "$ref": "./component/sound-settings.json"
+        },
+        {
+          "$ref": "./component/sound-welcome.json"
+        },
+        {
           "$ref": "./component/speak-button.json"
         },
         {
@@ -316,6 +364,9 @@
         },
         {
           "$ref": "./component/split-view.json"
+        },
+        {
+          "$ref": "./component/stack.json"
         },
         {
           "$ref": "./component/stamp.json"
@@ -354,7 +405,13 @@
           "$ref": "./component/time-picker.json"
         },
         {
+          "$ref": "./component/timeline.json"
+        },
+        {
           "$ref": "./component/toast.json"
+        },
+        {
+          "$ref": "./component/toggle-button.json"
         },
         {
           "$ref": "./component/toolbar.json"

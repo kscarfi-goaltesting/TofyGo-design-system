@@ -3,11 +3,8 @@
   "option-list": {
     "min-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 200,
-        "unit": "px"
-      },
-      "$description": "Liste alanla aynı genişliktedir; dar alanda bundan küçülmez"
+      "$value": "{ref.size.240}",
+      "$description": "Liste alanla aynı genişliktedir; dar alanda bundan küçülmez: kutu, ikon ve bir kelime yan yana sığar"
     },
     "value-padding": {
       "$type": "dimension",
@@ -16,16 +13,25 @@
         "$value": "{inner.xs}"
       },
       "sm": {
-        "$value": "{inner.sm}"
+        "$value": "{inner.sm}",
+        "$extensions": {
+          "ds.platform": "native"
+        }
       },
       "md": {
         "$value": "{inner.sm}"
       },
       "lg": {
-        "$value": "{inner.sm}"
+        "$value": "{inner.sm}",
+        "$extensions": {
+          "ds.platform": "native"
+        }
       },
       "xl": {
-        "$value": "{inner.sm}"
+        "$value": "{inner.sm}",
+        "$extensions": {
+          "ds.platform": "native"
+        }
       }
     }
   }

@@ -160,7 +160,7 @@
         "delay": "{ref.duration.0}",
         "timingFunction": "{ref.easing.lift}"
       },
-      "$description": "Parmak basmadan önce kalkar"
+      "$description": "Amblemin parçası basmadan önce kalkar"
     },
     "emblem-press": {
       "$value": {
@@ -168,7 +168,7 @@
         "delay": "{ref.duration.120}",
         "timingFunction": "{ref.easing.press}"
       },
-      "$description": "Parmak basar. Kalkışın ardından başlar"
+      "$description": "Amblemin parçası basar. Kalkışın ardından başlar"
     },
     "emblem-settle": {
       "$value": {
@@ -176,7 +176,10 @@
         "delay": "{ref.duration.200}",
         "timingFunction": "{ref.easing.settle}"
       },
-      "$description": "settle alt sınırının tek istisnası (karar 0011)"
+      "$description": "settle alt sınırının tek istisnası (karar 0011)",
+      "$extensions": {
+        "ds.platform": "script"
+      }
     },
     "lift": {
       "$value": {
@@ -225,6 +228,22 @@
         "timingFunction": "{ref.easing.lift}"
       },
       "$description": "Çubuk ilerledikten sonra çentik belirir"
+    },
+    "launch-letter": {
+      "$value": {
+        "duration": "{ref.duration.120}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.press}"
+      },
+      "$description": "Uygulama açılışında harf yerine iner. Beklemesini `beat.launch-word` ve `beat.launch-end` verir"
+    },
+    "launch-print": {
+      "$value": {
+        "duration": "{ref.duration.280}",
+        "delay": "{ref.duration.200}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Basan amblem, zemindeki dev izine dönüşür"
     }
   },
   "ease": {
@@ -243,7 +262,7 @@
     },
     "flow": {
       "$value": "{ref.easing.flow}",
-      "$description": "Akar"
+      "$description": "Akar. Bileşen eğriyi hareketin içinden okur; bu ad uygulamanın kendi hareketi içindir"
     }
   },
   "delay": {
@@ -280,9 +299,16 @@
         "ds.platform": "script"
       }
     },
+    "passport": {
+      "$value": "{ref.duration.200}",
+      "$description": "Pasaport açılır, kâğıt yatışır; yeni damga bundan sonra iner",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
     "breath": {
       "$value": "{ref.duration.400}",
-      "$description": "karakterin iki hareketi arası",
+      "$description": "Karakterin iki hareketi arası",
       "$extensions": {
         "ds.platform": "script"
       }
@@ -292,12 +318,12 @@
       "$description": "İki parça arası"
     },
     "pair": {
-      "$value": "{ref.duration.80}",
-      "$description": "Eşleşen iki kart arası: iki amblem arka arkaya basar"
+      "$value": "{ref.duration.40}",
+      "$description": "Eşleşen iki kart arası: iki amblem sesin iki tıkında basar"
     },
     "bar": {
       "$value": "{ref.duration.60}",
-      "$description": "Raporda iki çubuk arası"
+      "$description": "Raporda iki çubuk, ekran geçişinde iki iz arası"
     },
     "letter": {
       "$value": "{ref.duration.40}",
@@ -321,6 +347,13 @@
     "memory": {
       "$value": "{ref.duration.1200}",
       "$description": "Eşleşmeyen iki kart bu kadar açık kalır",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "copied": {
+      "$value": "{ref.duration.1500}",
+      "$description": "Kopyalama butonunun \"Copied\" sözü bu kadar durur, sonra buton eski yazısına döner",
       "$extensions": {
         "ds.platform": "script"
       }
@@ -349,6 +382,94 @@
     "typeahead": {
       "$value": "{ref.duration.1000}",
       "$description": "Listede yazarak aramada harfler bu süre içinde birleşir",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "speech-start": {
+      "$value": "{ref.duration.10000}",
+      "$description": "Mikrofon açıldı, çocuk daha başlamadı: bu kadar beklenir",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "speech-pause": {
+      "$value": "{ref.duration.3000}",
+      "$description": "Çocuk konuşurken durdu: düşünüyor olabilir, bu kadar beklenir",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "speech-start-adult": {
+      "$value": "{ref.duration.6000}",
+      "$description": "Yetişkin için aynı bekleme",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "speech-pause-adult": {
+      "$value": "{ref.duration.1500}",
+      "$description": "Yetişkin için aynı duraksama",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    }
+  },
+  "beat": {
+    "$type": "duration",
+    "$description": "Vuruş anı: an istendikten bu kadar sonra ses, titreşim ve görüntü aynı karede vurur. Ses dosyası buna göre kesilir.",
+    "skill": {
+      "$value": "{ref.duration.200}",
+      "$description": "Parça yere değer, becerinin notası duyulur",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "task": {
+      "$value": "{ref.duration.320}",
+      "$description": "Damga kâğıda değer ya da karakterle el çakılır, görev ezgisinin son akoru duyulur",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "city": {
+      "$value": "{ref.duration.760}",
+      "$description": "Şehrin damgası kâğıda değer",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "city-rise": {
+      "$value": "{ref.duration.1080}",
+      "$description": "Karakter yerden kalkar, dört notanın ilki duyulur",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "city-land": {
+      "$value": "{ref.duration.1700}",
+      "$description": "Karakter yere basar, son akor duyulur, başlık sayfaya basılır",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "launch": {
+      "$value": "{ref.duration.200}",
+      "$description": "Uygulama açılışında amblemin bastığı an",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "launch-word": {
+      "$value": "{ref.duration.400}",
+      "$description": "İlk harfin yerine oturduğu an",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "launch-end": {
+      "$value": "{ref.duration.860}",
+      "$description": "Son harfin yerine oturduğu an, açılış sesinin son notası",
       "$extensions": {
         "ds.platform": "script"
       }
@@ -402,6 +523,13 @@
     "icon": {
       "$value": "{ref.duration.420}",
       "$description": "Bir ikonun kendi hareketi",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "launch": {
+      "$value": "{ref.duration.1200}",
+      "$description": "Uygulamanın açılışı",
       "$extensions": {
         "ds.platform": "script"
       }

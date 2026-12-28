@@ -36,6 +36,16 @@
       "$value": "{ref.ink.600}",
       "$description": "Seçili satır ve şık zemini"
     },
+    "selected-pressed": {
+      "$type": "color",
+      "$value": "{ref.ink.700}",
+      "$description": "Seçili satıra, çipe ve karta yeniden basılınca. Bir basamak koyulaşır: açılsaydı yardımcı yazı yüksek kontrastta okunmazdı"
+    },
+    "layer-selected-pressed": {
+      "$type": "color",
+      "$value": "{ref.ink.600}",
+      "$description": "Açılır katmanda seçili satıra yeniden basılınca: seçimin tonu bir basamak geri çekilir"
+    },
     "record": {
       "$type": "color",
       "$value": "{ref.ink.700}",
@@ -53,8 +63,13 @@
     },
     "picture": {
       "$type": "color",
-      "$value": "{ref.ink.600}",
+      "$value": "{ref.soft.650}",
       "$description": "Kelime çiziminin arkasındaki leke. Krem kenar beyaz kartta silinmesin diye"
+    },
+    "scan": {
+      "$type": "color",
+      "$value": "{ref.white}",
+      "$description": "Kameranın okuduğu kart: kare kod. Temayla değişmez, ters kodu bazı telefonlar okumaz"
     }
   },
   "text": {
@@ -163,6 +178,11 @@
       "$type": "color",
       "$value": "{ref.white}",
       "$description": "Video ve görsel üstündeki kontrol"
+    },
+    "on-scan": {
+      "$type": "color",
+      "$value": "{ref.ink.700}",
+      "$description": "Kameranın okuduğu kareler ve altındaki yazı. Temayla değişmez"
     }
   },
   "fill": {
@@ -195,6 +215,11 @@
         "$type": "color",
         "$value": "{ref.soft.700}",
         "$description": "İkincil buton"
+      },
+      "on-calm": {
+        "$type": "color",
+        "$value": "{ref.soft.700}",
+        "$description": "İkincil butonun sakin zemindeki dolgusu. Açık temada zemin butonla aynı renktedir, buton orada beyazdır"
       },
       "pressed": {
         "$type": "color",
@@ -471,8 +496,8 @@
       },
       "emblem": {
         "$type": "color",
-        "$value": "{ref.ink.800}",
-        "$description": "Yüzeyin dev izi: zeminin bir ton yanı"
+        "$value": "{ref.ink.950}",
+        "$description": "Yüzeyin dev izi: zeminden bir ton koyu. Kart onun üstünde kaybolmaz"
       }
     },
     "calm": {
@@ -483,7 +508,8 @@
       },
       "emblem": {
         "$type": "color",
-        "$value": "{ref.ink.700}"
+        "$value": "{ref.ink.900}",
+        "$description": "Zeminden bir ton koyu: üstündeki kart izin içinde kaybolmaz"
       }
     },
     "welcome": {
@@ -505,7 +531,7 @@
       },
       "emblem": {
         "$type": "color",
-        "$value": "{ref.ink.700}"
+        "$value": "{ref.ink.900}"
       }
     },
     "notice": {
@@ -516,7 +542,7 @@
       },
       "emblem": {
         "$type": "color",
-        "$value": "{ref.ink.700}"
+        "$value": "{ref.ink.900}"
       }
     },
     "success": {
@@ -527,7 +553,7 @@
       },
       "emblem": {
         "$type": "color",
-        "$value": "{ref.ink.700}"
+        "$value": "{ref.ink.900}"
       }
     },
     "play": {
@@ -538,7 +564,7 @@
       },
       "emblem": {
         "$type": "color",
-        "$value": "{ref.ink.700}"
+        "$value": "{ref.ink.900}"
       }
     },
     "brand": {
@@ -573,6 +599,28 @@
         "$type": "color",
         "$value": "{ref.accent.500}"
       }
+    }
+  },
+  "day": {
+    "morning": {
+      "$type": "color",
+      "$value": "{ref.accent.400}",
+      "$description": "Günün dört saati: sabah"
+    },
+    "noon": {
+      "$type": "color",
+      "$value": "{ref.soft.400}",
+      "$description": "Günün dört saati: öğle"
+    },
+    "afternoon": {
+      "$type": "color",
+      "$value": "{ref.play.200}",
+      "$description": "Günün dört saati: öğleden sonra"
+    },
+    "evening": {
+      "$type": "color",
+      "$value": "{ref.soft.600}",
+      "$description": "Günün dört saati: akşam. Koyu temada zeminden ayrılacak kadar açıktır"
     }
   },
   "person": {

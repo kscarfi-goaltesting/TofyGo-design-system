@@ -176,10 +176,20 @@
       "$value": "{ref.radius.5}",
       "$description": "Kartın içindeki parça"
     },
+    "tag": {
+      "$type": "dimension",
+      "$value": "{ref.radius.tag}",
+      "$description": "Çip, sayaç ve \"Not yet\" gibi durum etiketi"
+    },
+    "bar": {
+      "$type": "dimension",
+      "$value": "{ref.radius.bar}",
+      "$description": "İlerleme, kaydırıcının izi, ayıraç, iskelet satırı"
+    },
     "full": {
       "$type": "dimension",
       "$value": "{ref.radius-full}",
-      "$description": "Etiket, çip, ilerleme"
+      "$description": "Her markada daire kalan parça: radyo, avatar, nokta, mikrofon"
     },
     "label": {
       "$type": "dimension",
