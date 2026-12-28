@@ -14,7 +14,7 @@ import { buildFromSource, compare } from './lib/twin.ts';
 import { brandOf, catalog, defaultBrand, packageNames, root, tarball, type PackageName } from './lib/site.ts';
 
 /**
- * Paketleri boş bir web ve boş bir telefon projesine kurar: `node scripts/install-test.ts [--web] [--native] [--lint] [--dir klasör] [--brand ad]`.
+ * Paketleri boş bir web ve boş bir telefon projesine kurar: `node scripts/install-test.ts [--web] [--native] [--lint] [--dir klasör] [--brand ad] [--yaz]`.
  * Belgedeki her örnek kurulan paketle derlenir. Web'de örnekler sunucuda çizilir, tarayıcıda canlanır, soru ekranı oynanır, her öğe kaynaktaki hâliyle karşılaştırılır.
  * Uygulamanın kökü ve telefonun kurulumu elle yazılmaz: belgede ne yazıyorsa o yapılır. Belgede eksik olan adım burada da eksik kalır ve denemeyi düşürür.
  */
@@ -281,7 +281,7 @@ document.documentElement.dataset.ready = 'true';
     const source = `${dir}-kaynak`;
     await buildFromSource(dir, 'all.html', brand.id, neutralWith(brand), source);
     const { found, parts, stops, pressed, opened } = await compare(browser, 'all.html', source, join(dir, 'dist'), brand.prefix);
-    if (found.length) throw new Error(found.join('\n'));
+    if (found.length) throw new Error([`${found.length} fark`, ...found.slice(0, 20)].join('\n'));
     console.log(`  ${parts} öğe, ${stops} odak durağı, ${pressed} buton, ${opened} katman`);
   });
   const app = await serve(join(dir, 'dist'));
@@ -369,7 +369,32 @@ async function native(dir: string) {
     });
   }
   cpSync(join(dir, 'dist-android/metadata.json'), join(work, 'metadata.json'));
+  if (brand.id === defaultBrand.id) await weigh(dir, modules);
   await bare(`${dir}-duz`);
+}
+
+/**
+ * Kütüphanenin telefon uygulamasına eklediği yük: boş uygulama, istenen paketlerle, README'deki tek butonla. Belge sayıyı `docs/boyut-telefon.json`
+ * dosyasından okur. Ölçüm ondan 0,1 MB'tan çok saparsa deneme düşer, `--yaz` yenisini yazar.
+ */
+async function weigh(dir: string, modules: string[]) {
+  const apps: Record<string, string> = { empty: '', modules: modules.map((name) => `import '${name}';\n`).join(''), library: `import App from './src/readme/start.tsx';\n` };
+  const mb = (files: string[]) => Math.round(files.reduce((sum, file) => sum + statSync(file).size, 0) / 1024 / 102.4) / 10;
+  const file = join(root, 'docs/boyut-telefon.json');
+  await step('Telefon: kütüphanenin uygulamaya eklediği boy belgede yazan kadar', async () => {
+    const measured: Record<string, Record<string, number>> = {};
+    for (const [name, code] of Object.entries(apps)) {
+      writeFileSync(join(dir, 'index.js'), `import { registerRootComponent } from 'expo';\n${code}\nregisterRootComponent(${code.includes('App') ? 'App' : '() => null'});\n`);
+      const out = `boy-${name}`;
+      await run(dir, 'npx', 'expo', 'export', '--platform', 'android', '--output-dir', out);
+      const inside = (pattern: string) => globSync(pattern, { cwd: join(dir, out) }).map((path) => join(dir, out, path)).filter((path) => statSync(path).isFile());
+      measured[name] = { code: mb(inside('_expo/static/js/**/*')), assets: mb(inside('assets/**/*')) };
+    }
+    if (args.includes('--yaz')) writeFileSync(file, `${JSON.stringify(measured, null, 1)}\n`);
+    const written = JSON.parse(readFileSync(file, 'utf8')) as typeof measured;
+    const far = Object.entries(measured).flatMap(([name, sizes]) => Object.entries(sizes).filter(([kind, size]) => Math.abs(size - written[name]![kind]!) > 0.11).map(([kind, size]) => `${name}.${kind}: ölçülen ${size} MB, yazan ${written[name]![kind]} MB`));
+    if (far.length) throw new Error(`${far.join('\n')}\nBüyüme bilerekse: node scripts/install-test.ts --native --yaz`);
+  });
 }
 
 /** Belgedeki kod denetçisi: iki ayar dosyası sayfadan olduğu gibi kopyalanır. Bozuk ekranı yakalamalı, doğrusuna dokunmamalıdır. */

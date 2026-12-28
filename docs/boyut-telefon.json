@@ -1,0 +1,14 @@
+{
+ "empty": {
+  "code": 1.4,
+  "assets": 0
+ },
+ "modules": {
+  "code": 3.1,
+  "assets": 0
+ },
+ "library": {
+  "code": 4.3,
+  "assets": 4.3
+ }
+}
