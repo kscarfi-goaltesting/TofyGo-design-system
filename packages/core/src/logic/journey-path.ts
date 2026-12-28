@@ -15,6 +15,10 @@ export interface Road {
   /** Durağın ve izin boyu. */
   stop: number;
   print: number;
+  /** Karakterin karesi: haritanın en büyük figürüdür, yola ve adlara değmeden durabildiği en büyük boydur. */
+  character: number;
+  /** Duraklardan birinin yanında duran karakterin ayağının indiği en alt çizgi. Harita bundan kısa olmaz. */
+  floor: number;
   stops: Spot[];
   /** İki durak arasındaki izler: `prints[0]` ilk duraktan ikinciye gider. Alt sıraya dönen yolda iki katıdır. */
   prints: Spot[][];
@@ -29,6 +33,10 @@ export const printsPerRoad = 6;
 export const roadColumn = 280;
 
 type Point = readonly [number, number];
+
+/** Karakterin karesinde ayağın altı saydamdır: beden ortadan bu kadar aşağı iner. */
+const feet = 0.42;
+const floorOf = (beside: Road['beside'], character: number) => Math.max(0, ...beside.map(({ y }) => y + character * feet));
 
 /** Durağın adı durağının en çok bu katı kadar genişler; karakter bu payın dışında durur. */
 export const stopNameRoom = 1.75;
@@ -63,14 +71,19 @@ function tallRoad(count: number): Road {
   const width = 320;
   const stop = 96;
   const step = 224;
+  const character = 144;
   // Yol damgaya bu uzaklıkta başlar ve biter.
   const reach = stop / 2 + 14;
   const stops = Array.from({ length: count }, (_, index): Spot => ({ x: index % 2 ? width - 84 : 84, y: stop / 2 + index * step, turn: 0 }));
+  // Son duraktan yol çıkmaz: karakter yukarıda, damganın hizasında durur.
+  const beside = stops.map(({ x, y }, index) => ({ x: x + (index % 2 ? -122 : 122), y: y + (index === count - 1 ? 44 : 80) }));
   return {
     width,
     height: Math.max(0, count - 1) * step + stop,
     stop,
     print: 24,
+    character,
+    floor: floorOf(beside, character),
     stops,
     prints: stops.slice(1).map((next, index) => {
       const from = stops[index]!;
@@ -78,8 +91,7 @@ function tallRoad(count: number): Road {
       const corner: Point = [next.x + way * 44, from.y];
       return printsAlong([[from.x + way * reach, from.y], corner, corner, [next.x + way * 28, next.y - reach + 1]], 8 * way);
     }),
-    // Son duraktan yol çıkmaz: karakter yukarıda, damganın hizasında durur ve haritanın altına taşmaz.
-    beside: stops.map(({ x, y }, index) => ({ x: x + (index % 2 ? -122 : 122), y: y + (index === count - 1 ? 41 : 80) })),
+    beside,
   };
 }
 
@@ -89,6 +101,7 @@ const columnsOf = (count: number) => (count <= 4 ? Math.max(2, count) : count <=
 /** Geniş kapta duraklar bir yukarı bir aşağı dizilir. Sıra bitince yol dışarıdan döner, alt sırada geri gelir. */
 function wideRoad(count: number): Road {
   const stop = 160;
+  const character = 192;
   const reach = stop / 2 + 22;
   // Üstteki duraktan yol omuz hizasının altından çıkar, alttakine üstünden varır: karakterin ayağı ve başı ize değmez.
   const shoulder = 18;
@@ -96,19 +109,23 @@ function wideRoad(count: number): Road {
   const columns = columnsOf(count);
   const side = count > columns ? 88 : 0;
   const width = columns * roadColumn + side * 2;
-  // Üstte 40 birim boştur: ilk sıradaki karakter damgadan yüksek durur.
+  // Üstte 76 birim boştur: ilk sıradaki karakter damgadan yüksek durur.
   const places = Array.from({ length: count }, (_, index) => {
     const line = Math.floor(index / columns);
     const way = line % 2 ? -1 : 1;
     const at = way === 1 ? index % columns : columns - 1 - (index % columns);
     const low = at % 2 === 1;
-    return { x: count === 1 ? width / 2 : side + (at + 0.5) * roadColumn, y: 40 + stop / 2 + line * 320 + (low ? 120 : 0), way, low, line };
+    return { x: count === 1 ? width / 2 : side + (at + 0.5) * roadColumn, y: 76 + stop / 2 + line * 320 + (low ? 120 : 0), way, low, line };
   });
+  // Üstteki durağın üst köşesi, alttakinin yolun geldiği yandaki alt köşesi hep boştur. Altta karakter uzun adın da dışında kalır.
+  const beside = places.map(({ x, y, way, low }) => (low ? { x: x - way * 130, y: y + 83 } : { x: x + way * 122, y: y - 93 }));
   return {
     width,
     height: Math.max(...places.map(({ y }) => y), 0) + stop / 2,
     stop,
     print: 32,
+    character,
+    floor: floorOf(beside, character),
     stops: places.map(({ x, y }) => ({ x, y, turn: 0 })),
     prints: places.slice(1).map((next, index) => {
       const from = places[index]!;
@@ -121,8 +138,7 @@ function wideRoad(count: number): Road {
       const end: Point = [next.x - from.way * reach, landing];
       return printsAlong([start, [end[0], start[1]], [start[0], end[1]], end], foot * from.way);
     }),
-    // Üstteki durağın üst köşesi, alttakinin yolun geldiği yandaki alt köşesi hep boştur. Altta karakter uzun adın da dışında kalır.
-    beside: places.map(({ x, y, way, low }) => (low ? { x: x - way * 148, y: y + 66 } : { x: x + way * 118, y: y - 72 })),
+    beside,
   };
 }
 

@@ -63,6 +63,16 @@ const settled = (container: Element) =>
       .map((animation) => animation.finished),
   );
 
+/** Açılan katman yerine oturunca döner. Kayarken art arda ölçülen iki öğe WebKit'te iki ayrı anın yerini verir. */
+export const layerSettled = () =>
+  expect
+    .poll(() => {
+      const layer = document.querySelector('.ds-overlay');
+      const moving = layer?.getAnimations({ subtree: true }).filter((animation) => Number.isFinite(animation.effect!.getComputedTiming().endTime));
+      return layer && getComputedStyle(layer).opacity === '1' && moving!.length === 0;
+    })
+    .toBe(true);
+
 /** WCAG 2.2 AA denetimi. Bir sorun varsa hangi öğede olduğunu yazar. */
 export async function expectNoAxeProblems(container: Element) {
   await document.fonts.ready;

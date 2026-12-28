@@ -13,7 +13,22 @@ keywords:
 
 <figure><img src=".gitbook/assets/sema/surumler/numara.svg" alt="Büyük, küçük ve yama sürüm"></figure>
 
-Bütün paketler bugün `2.0.0` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v2.0.0); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
+Bütün paketler bugün `2.0.1` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v2.0.1); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
+
+## 2.0.1
+
+Web’de 2.0.0 yerine bunu kurun. 2.0.0’ın stil dosyası hatalıydı:
+
+- Bileşenlerin iç payı genişliğe ekleniyordu, dar ekranda taşanlar vardı.
+- Klavyeyle gezerken markanın odak halkası yerine tarayıcınınki çıkıyordu.
+- Yolculuk haritası, pasaport sayfası ve soru başlığı geniş ekrandaki düzenine geçmiyordu.
+
+Ekrandan giden parçalarda iki hata daha kapandı:
+
+- Dokunmatik ekranda açılır açılmaz kapanan pencere, görünmeden sayfada kalıyordu.
+- Arka arkaya iki Enter işi iki kez yapabiliyordu, sonuç çubuğunda bir soru atlanabilirdi. Bu hata React Native’de de vardı.
+
+README’de telefonun `metro.config.js` adımı eksikti, eklendi. [Performans](temeller/performans.md) sayfasında telefonda ölçülen boylar da var.
 
 ## 1.0.0'dan geçiş
 

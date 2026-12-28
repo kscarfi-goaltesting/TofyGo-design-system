@@ -178,18 +178,6 @@
         "$type": "color",
         "$value": "{border.not-yet}"
       }
-    },
-    "emblem": {
-      "top": {
-        "$type": "dimension",
-        "$value": "{ref.size.128}",
-        "$description": "Küçük kartın üst köşesi: iki satırlı başlıkta da tek satırlıda da iz aynı boydadır"
-      },
-      "bottom": {
-        "$type": "dimension",
-        "$value": "{ref.size.240}",
-        "$description": "Köşeden taşan izin en büyük eni. Yarısı kadarı görünür"
-      }
     }
   }
 }

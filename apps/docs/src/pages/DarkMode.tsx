@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRightIcon, FlashcardsIcon, MemoryGameIcon, SpellSprintIcon } from '@ds/icons';
+import { ArrowRightIcon, FlashcardsIcon, MemoryGameIcon, MoonIcon, SpellSprintIcon } from '@ds/icons';
 import { AnswerOption, Button, Card, GameCard, Grid, Heading, LessonProgress, QuestionHeader, SpeechBubble, Stack, Surface, Text } from '@ds/react';
 import { Snippet } from '../doc/motion.tsx';
 import { List, PageRules } from '../doc/kit.tsx';
@@ -48,7 +48,7 @@ export function DarkModePage() {
   return (
     <Page
       hero={
-        <Hero tone="finale" group="Temeller" title="Koyu mod">
+        <Hero tone="finale" group="Temeller" title="Koyu mod" icon={MoonIcon}>
           <p>Gece treninde de aynı ekran: aynı yer, aynı anlam, dinlenen göz.</p>
         </Hero>
       }
@@ -119,7 +119,7 @@ export function DarkModePage() {
             <li key={tone}>
               {(['light', 'dark'] as const).map((theme) => (
                 <Live key={theme} theme={theme} bleed>
-                  <Surface tone={tone} emblem="bottom-right" fill>
+                  <Surface tone={tone} fill>
                     <strong>{theme === 'light' ? 'Açık' : 'Koyu'}</strong>
                   </Surface>
                 </Live>

@@ -7,7 +7,7 @@ import { InfoIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { cx } from '../internal/cx.ts';
 import { listenAll } from '../internal/interrupt.ts';
-import { useLayer } from '../internal/layer.ts';
+import { useExitKey, useLayer } from '../internal/layer.ts';
 import { PreviewContext } from '../internal/preview.ts';
 import { useMergedRef } from '../internal/refs.ts';
 import { TriggerProvider } from '../internal/trigger.tsx';
@@ -99,6 +99,7 @@ export function Tooltip({ content, children, label, placement = 'top', testID, c
   const toggle = () => (state.isOpen && !button.current?.matches(':hover') ? state.close(true) : state.open(true));
   const box = { ...layer.root, id, 'data-testid': testID, className: cx('ds-tooltip ds-scope', className) };
   const bubbleRef = useMergedRef(layer.ref, ref);
+  const exitKey = useExitKey(state.isOpen, layer.ref);
   const trigger = (
     <>
       <TriggerProvider value={{ ref: attach, onPress: children ? undefined : toggle, props: { 'aria-describedby': descriptionId } }}>{children ?? <IconButton icon={InfoIcon} label={label ?? messages.label} size="sm" />}</TriggerProvider>
@@ -127,7 +128,7 @@ export function Tooltip({ content, children, label, placement = 'top', testID, c
       {trigger}
       <I18nProvider locale={layer.locale}>
         <TooltipTriggerStateContext value={state}>
-          <AriaTooltip {...box} ref={bubbleRef} triggerRef={button} placement={placement} style={{ zIndex: 'var(--ds-layer-tooltip)' }}>
+          <AriaTooltip key={exitKey} {...box} ref={bubbleRef} triggerRef={button} placement={placement} style={{ zIndex: 'var(--ds-layer-tooltip)' }}>
             {content}
           </AriaTooltip>
         </TooltipTriggerStateContext>

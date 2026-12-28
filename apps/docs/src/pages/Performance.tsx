@@ -2,15 +2,18 @@ import { useState } from 'react';
 import { characterMotionNames } from '@ds/core';
 import { Button, SegmentedControl } from '@ds/react';
 import manifest from '@ds/motion/manifest.json';
+import { SpeedIcon } from '@ds/icons';
+import phone from '../../../../docs/boyut-telefon.json';
 import sizes from '../../../../docs/boyutlar.json';
 import { kebab } from '../doc/data.ts';
-import { List } from '../doc/kit.tsx';
+import { Facts, List } from '../doc/kit.tsx';
 import { DocLink, Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
 import { plainCode } from '../doc/tables.tsx';
 
 const { totals } = sizes;
 const kb = (value: number) => `${value.toLocaleString('tr', { maximumFractionDigits: 1 })} KB`;
+const mb = (value: number) => `${value.toLocaleString('tr', { maximumFractionDigits: 1 })} MB`;
 const budgets: { id: keyof typeof totals; name: string; note: string }[] = [
   { id: 'question', name: 'Soru ekranının tamamı', note: 'Çocuğun en çok gördüğü ekran.' },
   { id: 'button', name: 'Yalnızca Button', note: 'Basış, ses ve titreşim dahil.' },
@@ -18,7 +21,7 @@ const budgets: { id: keyof typeof totals; name: string; note: string }[] = [
   { id: 'fonts', name: 'Fontlar', note: 'İngilizce ve Türkçe için üç dosya.' },
   { id: 'styles', name: 'Bütün stiller', note: 'Token’lar içinde. Bir kez iner, önbellekte kalır.' },
   { id: 'player', name: 'Tofy’nin oynatıcısı', note: 'Yalnızca Tofy ekrana gelince iner.' },
-  { id: 'library', name: 'Kütüphanenin tamamı', note: 'Hiçbir uygulama bunu indirmez.' },
+  { id: 'library', name: 'Kütüphanenin tamamı', note: 'Webde hiçbir uygulama bunu indirmez.' },
 ];
 const longest = Math.max(...budgets.map(({ id }) => totals[id].limit));
 
@@ -82,16 +85,16 @@ export function PerformancePage() {
   return (
     <Page
       hero={
-        <Hero tone="success" group="Temeller" title="Performans">
+        <Hero tone="success" group="Temeller" title="Performans" icon={SpeedIcon}>
           <p>Çocuk beklemez. Ekran önce açılır, süs sonra gelir.</p>
         </Hero>
       }
     >
-      <Section id="butce" title="Bütçe" lead={`Çocuğun soru ekranı bütün koduyla ${kb(totals.question.kb)}. Her sayının bir sınırı var, aşılırsa yayın durur.`} panel>
+      <Section id="butce" title="Bütçe" lead={`Webde çocuğun soru ekranı bütün koduyla ${kb(totals.question.kb)}. Her sayının bir sınırı var, aşılırsa yayın durur.`} panel>
         <Budgets />
       </Section>
 
-      <Section id="ne-zaman" title="Ne zaman ne iner">
+      <Section id="ne-zaman" title="Webde ne zaman ne iner">
         <ol className="doc-flow">
           {when.map(({ title, items }) => (
             <li key={title}>
@@ -111,6 +114,16 @@ export function PerformancePage() {
           <Snippet title="Web" text={"const Report = lazy(() => import('./Report.tsx'));\n\n<Suspense fallback={<LoadingState />}>\n  <Report />\n</Suspense>"} />
           <Snippet title="Expo Router" text={"// app/family/report.tsx\n// Her rota kendi dosyasıdır; ekran açılınca yüklenir.\nexport { Report as default } from '@/screens/Report';"} />
         </div>
+      </Section>
+
+      <Section id="telefon" title="Telefon uygulamasına ne ekler" lead="Telefonun paketleyicisi kullanılmayan bileşeni atmaz: tek buton alsanız da kütüphanenin tamamı girer. Çizim ancak ekrana gelince açılır.">
+        <Facts
+          items={[
+            { value: mb(phone.library.code - phone.modules.code), label: 'kütüphanenin kodu' },
+            { value: mb(phone.library.assets - phone.modules.assets), label: 'çizim, hareket ve font' },
+            { value: mb(phone.modules.code - phone.empty.code), label: 'istenen paketler: Reanimated, SVG, Lottie ve öbürleri' },
+          ]}
+        />
       </Section>
 
       <Section id="akici" title="Hareket neden takılmaz">

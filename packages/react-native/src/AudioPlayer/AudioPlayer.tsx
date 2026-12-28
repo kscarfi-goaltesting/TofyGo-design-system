@@ -43,7 +43,7 @@ export function AudioPlayer({ title, level = 3, source, transcript, speeds = aud
   return (
     <View ref={ref} testID={testID} role="group" aria-label={title} style={[upTo, style]}>
       <RowContext value={false}>
-        <Surface tone="record" emblem="top-right" rounded padding={size}>
+        <Surface tone="record" rounded padding={size}>
           <View style={{ gap: token.gap }}>
             <Heading level={level} size={size === 'lg' ? 'title' : 'card'}>
               {title}

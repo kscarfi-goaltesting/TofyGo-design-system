@@ -36,26 +36,12 @@
   inset: 0;
 }
 
-.ds-stamp__place {
-  display: grid;
-  place-items: center;
-  --_empty: var(--ds-stamp-emblem);
-}
-
-.ds-stamp__place > :where(svg) {
-  grid-area: 1 / 1;
-}
-
-.ds-stamp__place > :where(svg:first-child) {
+.ds-stamp__place :where(svg) {
+  display: block;
   inline-size: 100%;
-  block-size: 100%;
 }
 
-.ds-stamp__place :where(.ds-emblem) {
-  inline-size: 40%;
-}
-
-.ds-stamp__place :where(svg:first-child) path {
+.ds-stamp__place path {
   fill: none;
   stroke: var(--ds-stamp-border);
   stroke-dasharray: var(--ds-stamp-dash) var(--ds-stamp-dash-gap);
@@ -114,13 +100,9 @@
   animation: ds-stamp-ring var(--ds-motion-stamp-ring) both;
 }
 
-/* Zorunlu renkte boş yer yazının rengiyle beklenir: kesik kenar ve ortasında amblem. */
+/* Zorunlu renkte boş yerin kesik kenarı yazının rengindedir. */
 @media (forced-colors: active) {
-  .ds-stamp__place {
-    --_empty: currentcolor;
-  }
-
-  .ds-stamp__place :where(svg:first-child) path {
+  .ds-stamp__place path {
     stroke: currentcolor;
   }
 }

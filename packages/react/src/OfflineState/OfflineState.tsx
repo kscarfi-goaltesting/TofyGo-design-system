@@ -56,7 +56,6 @@ export function OfflineState({ title, description, icon = WifiOffIcon, onRetry, 
           {...root}
           className={cx('ds-offline-state', className)}
           tone={audience === 'child' ? 'notice' : 'page'}
-          emblem="top-right"
           labelledBy={titleId}
           art={<EmptyArt size="lg" icon={icon} character={hasCharacter && audience === 'child' && drawn ? 'offline' : undefined} />}
           action={retry}

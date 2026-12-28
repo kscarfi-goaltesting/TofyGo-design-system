@@ -1,4 +1,5 @@
 import { isValidElement } from 'react';
+import { hasCharacter } from '@ds/brand';
 import { commonTexts, useMessages, type PageHeaderProps as CorePageHeaderProps } from '@ds/core';
 import { ArrowLeftIcon } from '@ds/icons';
 import { Heading } from '../Heading/Heading.tsx';
@@ -8,7 +9,7 @@ import type { WebProps } from '../internal/web-props.ts';
 
 export interface PageHeaderProps extends CorePageHeaderProps, WebProps {}
 
-export function PageHeader({ title, description, onBack, backLabel, action, size = 'md', testID, className, id, ref }: PageHeaderProps) {
+export function PageHeader({ title, description, onBack, backLabel, action, character, size = 'md', testID, className, id, ref }: PageHeaderProps) {
   const messages = useMessages(commonTexts);
   // Zeminsiz ikon butonunun kutusu değil ikonu sayfanın kenarıyla hizalanır, geri okundaki gibi.
   const bare = isValidElement<IconButtonProps>(action) && action.type === IconButton && (action.props.variant ?? 'quiet') === 'quiet';
@@ -26,6 +27,7 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
         {description && <p className="ds-page-header__description">{description}</p>}
       </div>
       {action && <div className="ds-page-header__action" data-bare={bare || undefined}>{action}</div>}
+      {character && hasCharacter && <div className="ds-page-header__character">{character}</div>}
     </header>
   );
 }

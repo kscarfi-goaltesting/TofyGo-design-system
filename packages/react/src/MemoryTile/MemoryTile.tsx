@@ -4,8 +4,9 @@ import { cx } from '../internal/cx.ts';
 import { Flip, useTurn } from '../internal/flip.tsx';
 import { usePress } from '../internal/press.ts';
 import { withWord } from '../internal/spoken.tsx';
+import { StampShape } from '../internal/stamp-shape.tsx';
 import type { WebProps } from '../internal/web-props.ts';
-import { FaceBadge, FaceEmblem, WordFace } from '../internal/word-face.tsx';
+import { FaceBadge, WordFace } from '../internal/word-face.tsx';
 
 export interface MemoryTileProps extends CoreMemoryTileProps, WebProps<HTMLButtonElement> {}
 
@@ -33,7 +34,9 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
           front={
             <span className="ds-memory-tile__face ds-memory-tile__face--closed">
               <span className="ds-memory-tile__tone" />
-              <FaceEmblem />
+              <span className="ds-memory-tile__place">
+                <StampShape />
+              </span>
             </span>
           }
           back={

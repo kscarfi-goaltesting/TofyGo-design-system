@@ -4,7 +4,7 @@ export default function Example() {
   return (
     <Stack gap="xs">
       <AspectRatio ratio="16:9">
-        <Surface tone="calm" emblem="bottom-right" rounded>
+        <Surface tone="calm" rounded>
           <Text size="word">Istanbul</Text>
         </Surface>
       </AspectRatio>

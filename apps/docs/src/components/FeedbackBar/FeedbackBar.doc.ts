@@ -26,6 +26,7 @@ export default {
   behavior: [
     { topic: 'Sıra', text: 'Önce şıkkın rengi, sonra işareti, sonra bu çubuk, en son Tofy. Hiçbiri çocuğu bekletmez.' },
     { topic: 'Dokununca', text: 'Ekrana dokunmak süren hareketi son hâline getirir. Sonraki soruya yalnızca buton geçirir.' },
+    { topic: 'Tofy’nin boyu', text: 'Ayağı çubukta, başı üstündedir: ekran yükseldikçe büyür, çubuk uzamaz. 600 pikselden geniş kapta yazının yanındaki boş yere geçer.' },
     { topic: 'Dar kap', text: 'Buton sözün altına iner ve satırı doldurur. Geniş kapta sağda durur.' },
     { topic: 'Yatay telefon', text: 'Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır.' },
     { topic: 'Örtmemek', text: 'Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan şıkkı görünür tutar. İşi biten mikrofon için ekran kaymaz, örtülen mikrofon solar.' },

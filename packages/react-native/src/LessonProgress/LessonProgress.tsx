@@ -1,29 +1,32 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { commonTexts, LessonProgressTexts, mostPrints, useLessonProgress, useMessages, type LessonProgressProps as CoreLessonProgressProps } from '@ds/core';
+import { commonTexts, LessonProgressTexts, useLessonProgress, useMessages, type LessonProgressProps as CoreLessonProgressProps } from '@ds/core';
 import { CloseIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { useWideItem } from '../internal/container.tsx';
-import { transition, transitions } from '../internal/motion.ts';
+import { animate, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint } from '../internal/emblem.tsx';
+import { pat } from '../internal/word-face.tsx';
 
 export interface LessonProgressProps extends CoreLessonProgressProps, NativeProps {}
 
-/** Çubuk "Next" ile ilerler, cevap anında kıpırdamaz. Biten her soru bir amblem bırakır; doğru ve henüz değil aynıdır. */
+/** Çubuk "Next" ile ilerler, cevap anında kıpırdamaz. Dolu kısmın ucunda tek bir amblem yürür; doğru ve henüz değil aynı adımdır. */
 export function LessonProgress({ value: asked, total: count, label, lessonId, onClose, testID, style, ref }: LessonProgressProps) {
   const messages = useMessages(LessonProgressTexts);
   const { close } = useMessages(commonTexts);
   const t = useTokens();
   const { value, total, ratio } = useLessonProgress({ value: asked, total: count, lessonId });
-  const { closePull, height, notch, print, radius, empty, full, notchColor, printColor } = t.progress;
+  const { closePull, height, walker, radius, empty, full, walkerColor } = t.progress;
+  // Açılışta duran amblem kıpırdamaz, yalnızca ilerleyen çubukla birlikte basar.
+  const [first] = useState(value);
   // Çubuğun kendi eni yoktur: satırda, ızgarada ve ortalanan dizide kalan yeri alır.
   const wideItem = useWideItem();
   const [width, setWidth] = useState(Infinity);
-  // İz sorusunun payını aşmaz: dar çubukta küçülür, yanındakine binmez.
-  const size = Math.min(print.size, (t.lessonProgress.printShare * width) / total);
+  // Uzun derste ilk adım da amblemi sığdırır.
+  const shown = value > 0 ? Math.max(ratio, height.lg / width) : 0;
   const number = [t.type.helperStrong, styles.number, { color: t.text.default }];
   return (
     <View ref={ref} testID={testID} style={[styles.row, { gap: t.space.xs }, wideItem, styles.whole, style]}>
@@ -44,47 +47,14 @@ export function LessonProgress({ value: asked, total: count, label, lessonId, on
         style={[styles.row, styles.bar, { gap: t.space.sm }]}
       >
         <View onLayout={({ nativeEvent: { layout } }) => setWidth(layout.width)} style={[styles.track, { minWidth: t.lessonProgress.least, height: height.lg, borderRadius: radius, backgroundColor: empty }]}>
-          <Animated.View style={[StyleSheet.absoluteFill, { borderRadius: radius, backgroundColor: full, transform: [{ translateX: `${(ratio - 1) * 100}%` }] }, transition(t.motion.progress, 'transform')]} />
-          {total <= mostPrints &&
-            Array.from({ length: total }, (_, index) => {
-              const done = index < value;
-              // Yolun yönüne basar: parçalar ileri bakar. İzler bir yukarı bir aşağı durur.
-              const place = [{ translateY: index % 2 ? print.sway : -print.sway }, { rotate: '90deg' }];
-              return (
-                <Animated.View
-                  key={index}
-                  style={[
-                    styles.print,
-                    {
-                      width: size,
-                      height: size,
-                      // İz her sorunun payının ortasına basar: dar çubukta da uçta kesilmez.
-                      left: `${((index + 0.5) / total) * 100}%`,
-                      top: (height.lg - size) / 2,
-                      marginLeft: -size / 2,
-                      opacity: done ? 1 : t.opacity.hidden,
-                      transform: [...place, { scale: done ? 1 : t.scale.stamp }],
-                    },
-                    done && transitions([t.motion.notch, 'opacity'], [t.motion.notch, 'transform']),
-                  ]}
-                >
-                  <EmblemPrint size={size} color={printColor} />
-                </Animated.View>
-              );
-            })}
-          {Array.from({ length: total <= mostPrints ? 0 : total - 1 }, (_, index) => {
-            const passed = index + 1 < value;
-            return (
-              <Animated.View
-                key={index}
-                style={[
-                  styles.notch,
-                  { width: notch.width, height: notch.height, borderRadius: radius, backgroundColor: notchColor, left: `${((index + 1) / total) * 100}%`, top: (height.lg - notch.height) / 2, marginLeft: -notch.width / 2, opacity: passed ? 1 : t.opacity.hidden },
-                  passed && transition(t.motion.notch, 'opacity'),
-                ]}
-              />
-            );
-          })}
+          <Animated.View style={[StyleSheet.absoluteFill, { borderRadius: radius, backgroundColor: full, transform: [{ translateX: `${(shown - 1) * 100}%` }] }, transition(t.motion.progress, 'transform')]}>
+            {/* Yolun yönüne bakar. Çubuk yerine varınca bir kez basar. */}
+            <Animated.View key={value} style={[styles.walker, { top: (height.lg - walker.size) / 2, right: walker.inset, width: walker.size, height: walker.size }, value !== first && animate([pat(t), t.motion.notch])]}>
+              <View style={styles.ahead}>
+                <EmblemPrint size={walker.size} color={walkerColor} />
+              </View>
+            </Animated.View>
+          </Animated.View>
         </View>
         {/* En uzun sayının yeri baştan ayrılır: "10 / 10" gelince çubuk kısalmaz. */}
         <View aria-hidden>
@@ -102,8 +72,8 @@ const styles = StyleSheet.create({
   whole: { flexShrink: 0, width: 'auto' },
   bar: { flexGrow: 1, flexShrink: 1 },
   track: { flex: 1, overflow: 'hidden' },
-  notch: { position: 'absolute' },
-  print: { position: 'absolute', justifyContent: 'center' },
+  walker: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
+  ahead: { transform: [{ rotate: '90deg' }] },
   number: { fontVariant: ['tabular-nums'], textAlign: 'right' },
   over: { position: 'absolute', right: 0, left: 0 },
 });

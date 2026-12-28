@@ -32,7 +32,7 @@
 }
 
 /* Uzaktan bakılan geniş ekranda soru da büyür. */
-@container ds (min-width: token(breakpoint.md)) {
+@container ds-box (min-width: token(breakpoint.md)) {
   .ds-question-header__text {
     font: var(--ds-question-header-type-wide);
   }

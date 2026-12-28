@@ -1,0 +1,25 @@
+/* Damga biçimi: oyun kartında ikonun karosu, haftada gün, kapalı taşta ve haritada damgasını bekleyen yer. */
+.ds-stamp-shape {
+  display: block;
+  inline-size: 100%;
+  overflow: visible;
+  fill: var(--_shape);
+}
+
+.ds-stamp-shape:where([data-waiting]) {
+  fill: none;
+  stroke: var(--_shape);
+  stroke-dasharray: var(--ds-stamp-dash) var(--ds-stamp-dash-gap);
+  stroke-width: var(--ds-stamp-line-md);
+}
+
+.ds-stamp-shape > path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Zorunlu renkte bekleyen yer yazının rengiyle çizilir. */
+@media (forced-colors: active) {
+  .ds-stamp-shape:where([data-waiting]) {
+    stroke: currentcolor;
+  }
+}

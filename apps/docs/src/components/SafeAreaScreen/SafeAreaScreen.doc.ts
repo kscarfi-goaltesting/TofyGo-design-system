@@ -18,7 +18,7 @@ export default {
   rules: [
     { id: 'one-screen', do: 'Ekranda tek dış kap var.', dont: 'Kabın içinde ikinci bir kap.', why: 'İkinci kap kenar boşluğunu bir daha bırakır ve içerik daralır.' },
     { id: 'color-to-the-edge', do: 'Renk ekranın kenarına kadar uzanıyor.', dont: 'Renk ekranın içinde bir kutu.', why: 'Markanın yüzeyi tek renk ve büyüktür. Kutuya girince sıradan bir kart olur.' },
-    { id: 'one-emblem', do: 'Ekranda tek büyük pati izi.', dont: 'Ekranda ve içindeki yüzeyde iki iz.', why: 'İki iz birbirini bastırır ve içerikten dikkat çalar.' },
+    { id: 'one-emblem', do: 'Kapak ekranında tek büyük pati izi.', dont: 'Ekranda ve içindeki kartta iki iz.', why: 'İz kapağın imzasıdır. İkincisi onu bastırır ve içerikten dikkat çalar.' },
   ],
   behavior: [
     { topic: 'Güvenli alan', text: 'Çentik, alt çubuk ve yatay telefonun yan payı bırakılır. `edges` ile kenar seçilir.' },

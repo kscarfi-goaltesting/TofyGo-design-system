@@ -42,20 +42,12 @@
       "fill": {
         "$type": "color",
         "$value": "{tone.notice.surface}"
-      },
-      "emblem": {
-        "$type": "color",
-        "$value": "{tone.notice.emblem}"
       }
     },
     "back": {
       "fill": {
         "$type": "color",
         "$value": "{tone.calm.surface}"
-      },
-      "emblem": {
-        "$type": "color",
-        "$value": "{tone.calm.emblem}"
       }
     }
   }

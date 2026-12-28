@@ -4,7 +4,7 @@ import { Button, Heading, Stack, Surface, CharacterStage } from '@ds/ui';
 export default function Example() {
   const [greeted, setGreeted] = useState(false);
   return (
-    <Surface tone="welcome" emblem="top-right" rounded>
+    <Surface tone="welcome" rounded>
       <Stack align="center" gap="sm">
         <CharacterStage motion="hello" onEnd={() => setGreeted(true)} />
         <Heading level={2}>Hi! I’m Tofy.</Heading>

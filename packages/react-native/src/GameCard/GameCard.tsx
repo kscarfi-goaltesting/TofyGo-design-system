@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { wordSources } from '@ds/art/native';
@@ -12,10 +12,11 @@ import { Lit, useLitTokens } from '../internal/lit.tsx';
 import { animate, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
+import { StampShape } from '../internal/stamp-shape.tsx';
 import { fromTokens } from '../internal/styles.ts';
 import { useTextScale } from '../internal/text-scale.ts';
 import { useWholeWords } from '../internal/whole-words.ts';
-import { FaceBadge, FaceEmblem } from '../internal/word-face.tsx';
+import { FaceBadge } from '../internal/word-face.tsx';
 
 export interface GameCardProps extends CoreGameCardProps, NativeProps {}
 
@@ -37,16 +38,24 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
   const titleType = useDisplayType(type);
   const grown = useTextScale(token.title[size].fontSize);
   const upTo = useUpTo(size === 'md' ? token.maxWidth.md * grown : token.maxWidth.lg);
-  // Satırda yalnız kalan çizimin kutusu satırı doldurur: iz, adın altına indiğini bundan anlar.
-  const [stage, setStage] = useState<number>();
   const large = size === 'lg';
   const side = token.art[size];
   const padding = token.padding[size];
-  const under = large && stage !== undefined && Math.abs(stage - side) > 1;
   const ink = t.text.default;
-  // İz kendi zemininin bir ton yanıdır. Kart basılınca zemin de bu tona gelir.
-  const emblem = token.emblem[onPress ? color : 'waiting'];
-  const art: ReactNode = word ? <Image source={wordSources[word]} style={{ width: side, height: side }} resizeMode="contain" accessible={false} /> : icon && <Icon icon={icon} size="lg" tone="inherit" />;
+  // İkon da bir damgadır: markanın damga biçiminde, kartın renginin bir ton yanında durur. Kart basılınca zemin de bu tona gelir.
+  const near = token.emblem[onPress ? color : 'waiting'];
+  const art: ReactNode = word ? (
+    <Image source={wordSources[word]} style={{ width: side, height: side }} resizeMode="contain" accessible={false} />
+  ) : (
+    icon && (
+      <View style={styles.tile}>
+        <StampShape size={token.tile[size]} color={near} />
+        <View style={[StyleSheet.absoluteFill, styles.tile]}>
+          <Icon icon={icon} size={large ? 'lg' : 'md'} tone="inherit" />
+        </View>
+      </View>
+    )
+  );
   const box = [
     upTo,
     styles.card,
@@ -63,24 +72,12 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
   ];
   const inside = (presses: number) => (
     <Lit on={lit}>
-      {/* Çizimin yeri: iz de buradadır, yazı buraya hiç girmez. Küçük kartta yazının üstü, geniş kartta sağıdır. */}
-      <View style={large ? [styles.beside, { flexBasis: side }] : styles.above} onLayout={large ? ({ nativeEvent: { layout } }) => setStage(layout.width) : undefined}>
-        <FaceEmblem
-          corner={large ? 'bottom' : 'top'}
-          color={emblem}
-          radius={token.radius}
-          style={[
-            { top: -padding, bottom: large && !under ? -padding : 0, end: -padding },
-            { start: under ? stage - side : large ? 0 : (word ? side : icon ? t.size.icon.lg : 0) + token.textGap },
-          ]}
-        />
-        {art && (
-          // Geniş kartta ikon da çizimin yerinde ortalanır: alt alta duran kartlarda hepsi aynı eksendedir.
-          <Animated.View style={[large && [styles.art, { minWidth: side }], !onPress && { opacity: t.opacity.waiting }, presses > 0 && animate([lags[presses % 2 ? 0 : 1](t), t.motion.place])]}>
-            {art}
-          </Animated.View>
-        )}
-      </View>
+      {art && (
+        // Geniş kartta ikon da çizimin yerinde ortalanır: alt alta duran kartlarda hepsi aynı eksendedir.
+        <Animated.View style={[large && [styles.art, { minWidth: side }], !onPress && { opacity: t.opacity.waiting }, presses > 0 && animate([lags[presses % 2 ? 0 : 1](t), t.motion.place])]}>
+          {art}
+        </Animated.View>
+      )}
       <View style={[styles.text, large && [styles.fill, { flexBasis: BESIDE * longestWord(title) * titleLetterWidth * token.title[size].fontSize * grown }], { gap: token.textGap }]}>
         <Text {...lines} style={[titleType, { color: ink }]}>
           {title}
@@ -98,7 +95,7 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
       </View>
     );
   return (
-    <PressBox ref={ref} testID={testID} onPress={onPress} pressedFill={emblem} radius={token.radius} style={box}>
+    <PressBox ref={ref} testID={testID} onPress={onPress} pressedFill={near} radius={token.radius} style={box}>
       {inside}
     </PressBox>
   );
@@ -107,9 +104,9 @@ export function GameCard({ title, description, icon, word, color = 1, done, onPr
 const styles = StyleSheet.create({
   card: { alignItems: 'flex-start', justifyContent: 'space-between' },
   wide: { flexDirection: 'row-reverse', flexWrap: 'wrap', alignItems: 'center', alignContent: 'stretch' },
-  above: { flexGrow: 1, alignSelf: 'stretch', alignItems: 'flex-start' },
-  beside: { flexGrow: 1, flexShrink: 1, alignSelf: 'stretch', alignItems: 'flex-end', justifyContent: 'center' },
+  tile: { alignItems: 'center', justifyContent: 'center' },
   art: { alignItems: 'center' },
-  text: { flexShrink: 1, maxWidth: '100%' },
-  fill: { flexGrow: 999 },
+  // Çizimi olmayan kartta da ad altta durur.
+  text: { flexShrink: 1, maxWidth: '100%', marginTop: 'auto' },
+  fill: { flexGrow: 999, marginBottom: 'auto' },
 });

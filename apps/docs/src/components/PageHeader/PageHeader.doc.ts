@@ -1,7 +1,7 @@
 import type { ComponentDoc } from '../../doc.ts';
 
 export default {
-  summary: 'Ekranın adı, geri butonu ve en fazla bir yan iş.',
+  summary: 'Ekranın adı, geri butonu ve en fazla bir yan iş. Çocuğun ana sayfasında yanında Tofy durur.',
   when: ['Her ekranın en üstünde bir kez.', 'Kullanıcı nerede olduğunu ilk bakışta okumalıdır.', 'Bir önceki ekrana dönülebiliyorsa geri butonu da buradadır.'],
   whenNot: [
     { text: 'Sayfanın içindeki bölümün adı için', use: 'Heading' },
@@ -27,6 +27,7 @@ export default {
     { topic: 'Dar kap', text: 'Yazılı yan iş sığmıyorsa başlığın altına iner. İkon butonu yanda kalır.' },
     { topic: 'Büyük yazı', text: 'Başlığın kelimesi bölünmez. Yer kalmazsa web’de ikon butonu alta iner, native’de yazı sığana kadar küçülür.' },
     { topic: 'Kenar hizası', text: 'Geri oku ve sağdaki ikon sayfanın içeriğiyle aynı dikey çizgidedir. Basılı tonları kenara taşar.' },
+    { topic: 'Tofy', text: '`character` ile çocuğun ana sayfasında başlığın yanında durur. Ayağı alttaki ilk kartın kenarına basar. Büyük yazıda yer başlığındır, Tofy küçülür. Yetişkin ekranında verilmez.' },
     { topic: 'Boylar', text: '`md` çoğu ekran, `lg` yolculuğun büyük anları içindir. İkisi de kap genişledikçe büyür.' },
     { topic: 'Boş hâl', text: 'Geri butonu ve yan iş verilmezse yeri de kalmaz. Başlık her zaman vardır.' },
     { topic: 'Hata hâli', text: 'Yoktur: başlık sonuç söylemez. Sayfanın sorununu altındaki `Banner` ya da `Alert` anlatır.' },

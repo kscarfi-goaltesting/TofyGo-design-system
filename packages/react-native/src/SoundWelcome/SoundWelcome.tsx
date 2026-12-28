@@ -9,8 +9,8 @@ import { Heading } from '../Heading/Heading.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Waveform } from '../Waveform/Waveform.tsx';
-import { TokensContext, useTokens } from '../AppProvider/context.ts';
-import { RowContext, useAtLeast, useShort } from '../internal/container.tsx';
+import { useTokens } from '../AppProvider/context.ts';
+import { equalPart, RowContext, useAtLeast, useShort } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useSample } from '../internal/sample.ts';
 import { SampleButton } from '../internal/sample-button.tsx';
@@ -70,22 +70,19 @@ function Body({ onDone, size = 'full', store }: CoreSoundWelcomeProps) {
   };
   const align = beside ? 'start' : 'center';
   const across = beside ? styles.start : styles.center;
-  const low = { ...t, characterStage: { ...t.characterStage, tallest: { ...t.characterStage.tallest, narrow: token.tallest } } };
   return (
     <View style={[full && styles.grow, beside ? styles.beside : styles.stacked, (roomy || short) && styles.middle, { gap }]}>
-      <View style={[styles.art, !beside && styles.wide, short ? styles.firm : beside && full && { flexBasis: t.characterStage.size.xl }]}>
+      {/* Tam ekranda soru ile cevaplar yerini alır, kalan yerin hepsi karakterindir: ayakları sorunun üstüne basar. */}
+      <View style={[styles.art, full && (beside ? [styles.stage, { width: t.characterStage.size.xl }] : styles.rest), short && styles.share]}>
         <RowContext value="aligned">
           {hasCharacter ? (
-            <TokensContext value={low}>
-              <CharacterStage size={full ? 'xl' : 'md'} motion={playing ? 'listen' : heard ? 'breathe' : 'hello'} />
-            </TokensContext>
+            <CharacterStage size={full ? 'fill' : 'lg'} motion={playing ? 'listen' : heard ? 'breathe' : 'hello'} />
           ) : (
             <Waveform size="lg" tone="inherit" state={playing ? 'playing' : 'idle'} />
           )}
         </RowContext>
       </View>
-      {/* Dar kapta cevaplar altta, başparmağın yanında durur. */}
-      <View style={[styles.side, full && !roomy && !short && styles.grow, { gap, maxWidth: short ? token.columnShort : token.column }]}>
+      <View style={[styles.side, beside && styles.shrinks, { gap, maxWidth: short ? token.columnShort : token.column }]}>
         <RowContext value="aligned">
           <View style={[across, { gap }]}>
             <View style={{ gap: token.textGap, maxWidth: '100%' }}>
@@ -126,10 +123,13 @@ const styles = StyleSheet.create({
   stacked: { alignItems: 'center' },
   beside: { flexDirection: 'row-reverse', alignItems: 'center' },
   middle: { justifyContent: 'center' },
-  art: { flexGrow: 0, flexShrink: 1, alignItems: 'center' },
-  firm: { flexShrink: 0 },
+  art: { flexGrow: 0, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
+  rest: { alignSelf: 'stretch', flexGrow: 1, flexShrink: 1, flexBasis: 0 },
+  stage: { alignSelf: 'stretch', flexShrink: 1 },
+  share: equalPart,
   wide: { width: '100%' },
-  side: { width: '100%', flexShrink: 1, justifyContent: 'space-between' },
+  side: { width: '100%', flexShrink: 0 },
+  shrinks: { flexShrink: 1 },
   start: { alignItems: 'flex-start' },
   center: { alignItems: 'center' },
   pair: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'stretch' },

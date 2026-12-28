@@ -1,9 +1,13 @@
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { hasCharacter } from '@ds/brand';
 import { PrinterIcon } from '@ds/icons';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
+import { Card } from '../Card/Card.tsx';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
+import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
 import { PageHeader } from './PageHeader.tsx';
 
 const print = <IconButton icon={PrinterIcon} label="Print" size="md" />;
@@ -34,6 +38,26 @@ describe('PageHeader', () => {
     await expect.element(getByRole('button', { name: 'Back' })).toBeVisible();
     await update(<PageHeader title="Deniz" />);
     expect(getByRole('button').elements()).toHaveLength(0);
+  });
+
+  it('karakter alttaki kartın kenarına basar; büyük yazıda başlık yerini korur, karakter küçülür', async () => {
+    await page.viewport(390, 844);
+    const { container } = await render(
+      <SafeAreaScreen>
+        <PageHeader title="Games" description="Play with today’s words." character={<CharacterStage motion="hello" grounded paused />} />
+        <Card>Flashcards</Card>
+      </SafeAreaScreen>,
+    );
+    const box = (part: string) => container.querySelector(part)?.getBoundingClientRect();
+    if (!hasCharacter) return expect(box('.ds-page-header__character')).toBeUndefined();
+    expect(Math.abs(box('.ds-character-stage')!.bottom - box('.ds-card')!.top)).toBeLessThan(1);
+    const { width } = box('.ds-character-stage')!;
+    await page.viewport(320, 844);
+    document.documentElement.style.fontSize = '200%';
+    await expect.poll(() => box('.ds-character-stage')!.width).toBeLessThan(width);
+    expect(box('h1')!.right).toBeLessThanOrEqual(box('.ds-character-stage')!.left);
+    expect(Math.abs(box('.ds-character-stage')!.bottom - box('.ds-card')!.top)).toBeLessThan(1);
+    expect(document.documentElement.scrollWidth).toBe(320);
   });
 
   it('uzun başlık iki satıra iner; geri butonu ve sağdaki iş ilk satırın ortasında kalır', async () => {

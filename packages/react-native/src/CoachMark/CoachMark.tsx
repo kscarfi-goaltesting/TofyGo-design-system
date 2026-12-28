@@ -12,6 +12,7 @@ import { announce, moveFocus, useFocusWhenSeen } from '../internal/announce.ts';
 import { RowContext, useRowItem } from '../internal/container.tsx';
 import { Float } from '../internal/float.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
+import { Leaving } from '../internal/leaving.tsx';
 import { Lit, useLitTokens } from '../internal/lit.tsx';
 import type { Path as Way } from '../internal/motion.ts';
 import { useWay } from '../internal/moving.tsx';
@@ -298,7 +299,7 @@ function Balloon({ message, position, action, onPress, onClose, place, placement
   }, [isHere, said, preview, takes]);
 
   const limit = Math.min(token.width, (room?.width ?? window.width - 2 * t.overlay.edge) - (preview && sideways ? token.offset + (target?.width ?? 0) : 0));
-  const figure = t.characterStage.size.sm;
+  const figure = token.character;
   // Yanda durunca karakter öğeye bir adım yaklaşır: yazıyla arasında yer kalır, balonun eni değişmez.
   const step = side === 'start' ? token.gap : 0;
   // Yazı karakterin yanına sığmazsa üstüne çıkar: karakter her zaman balonun alt kenarına basar.
@@ -334,7 +335,7 @@ function Balloon({ message, position, action, onPress, onClose, place, placement
           alt=""
           paused={preview}
           delay={timing.answerBar}
-          style={[styles.character, { marginTop: -figure * trim.top, marginBottom: -token.padding - figure * trim.bottom, marginLeft: step - figure * trim.start, marginRight: token.gap - step - figure * trim.end }]}
+          style={[styles.character, { width: figure, marginTop: -figure * trim.top, marginBottom: -token.padding - figure * trim.bottom, marginLeft: step - figure * trim.start, marginRight: token.gap - step - figure * trim.end }]}
         />
       )}
       <View style={[!stacked && styles.words, { gap: token.gap }]}>
@@ -343,11 +344,13 @@ function Balloon({ message, position, action, onPress, onClose, place, placement
         </Text>
         <View style={[styles.end, { columnGap: token.gap, rowGap: t.space.xs }]}>
           {position && <Text style={[token.stepType, { color: token.soft }]}>{position}</Text>}
-          <Apart>
-            <Button variant="secondary" size="sm" onPress={onPress}>
-              {action}
-            </Button>
-          </Apart>
+          <Leaving when={closing}>
+            <Apart>
+              <Button variant="secondary" size="sm" onPress={onPress}>
+                {action}
+              </Button>
+            </Apart>
+          </Leaving>
         </View>
       </View>
       {size && (

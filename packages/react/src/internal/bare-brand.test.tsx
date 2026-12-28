@@ -46,7 +46,7 @@ const places: Readonly<Record<string, ReactNode>> = {
 describe('Maskotu olmayan marka', () => {
   it.each(Object.keys(places))('%s maskota yer ayırmaz, köşeye amblem basmaz, sözü kalır', async (name) => {
     const { container } = await render(places[name]);
-    expect(container.querySelector('.ds-character-stage, [class*="character"]:empty, .ds-surface__emblem, .ds-face-emblem[data-corner]')).toBeNull();
+    expect(container.querySelector('.ds-character-stage, [class*="character"]:empty, .ds-surface__emblem')).toBeNull();
     expect(container.textContent).not.toBe('');
     await expectNoAxeProblems(container);
   });

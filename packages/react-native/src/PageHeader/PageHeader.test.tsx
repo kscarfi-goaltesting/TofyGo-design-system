@@ -1,10 +1,13 @@
 import type { ReactElement } from 'react';
 import { userEvent } from '@testing-library/react-native';
 import type { TestInstance } from 'test-renderer';
+import { hasCharacter } from '@ds/brand';
 import { PrinterIcon } from '@ds/icons';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
 import { Button } from '../Button/Button.tsx';
+import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { PageHeader } from './PageHeader.tsx';
 
@@ -26,6 +29,14 @@ describe('PageHeader', () => {
     expect(queryByRole('button')).toBeNull();
     await update(<PageHeader title="Hi, Deniz!" onBack={() => {}} />);
     expect(getByRole('button', { name: 'Back' })).toBeTruthy();
+  });
+
+  it('karakter ekranın iki bölümü arasındaki boşluğu aşar, alttaki parçanın kenarına basar', async () => {
+    const { getByTestId } = await render(<PageHeader title="Games" character={<CharacterStage motion="hello" grounded paused testID="character" />} testID="header" />);
+    const header = getByTestId('header');
+    if (!hasCharacter) return expect(header.children).toHaveLength(1);
+    const { marginBottom } = styleOf(header.children.at(-1) as TestInstance);
+    expect(marginBottom).toBe(-(getTokens().safeAreaScreen.gap + Number(styleOf(header).paddingVertical)));
   });
 
   it('zeminsiz yan ikon alt satıra inse de sağ kenarda durur; yazılı buton başlığın altından başlar', async () => {

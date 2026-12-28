@@ -179,6 +179,30 @@ const comesFromEdge = hasCharacter && characterMotions['pass-by'].trim.start ===
     expect(below()).toBeGreaterThan(1);
   });
 
+  it('kenara basan karakterin saydam payı yer tutmaz: kutusu karesinden kısadır', async () => {
+    const ratio = (screen: Screen) => Number(styleOf(screen.container.queryAll((node) => styleOf(node).aspectRatio !== undefined)[0]!).aspectRatio);
+    const screen = await render(<CharacterStage motion="hello" size="sm" paused testID="character" />);
+    expect(ratio(screen)).toBe(1);
+    expect(styleOf(screen.getByTestId('character')).width).toBe(getTokens().characterStage.size.sm);
+    await screen.update(<CharacterStage motion="hello" size="sm" grounded paused testID="character" />);
+    const { width } = styleOf(screen.getByTestId('character'));
+    expect(Number(width) / ratio(screen)).toBeLessThan(getTokens().characterStage.size.sm);
+  });
+
+  it('kalan yeri doldurur: ölçülen kutuya sığan en büyük boydadır', async () => {
+    const { getByTestId, container } = await render(<CharacterStage motion="hello" size="fill" paused testID="room" />);
+    const room = getByTestId('room');
+    expect(styleOf(room)).toMatchObject({ flexGrow: 1, flexShrink: 1, flexBasis: 0 });
+    const figure = () => styleOf(container.queryAll((node) => node.parent === room)[0]!);
+    await fireEvent(room, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 360, height: 400 } } });
+    const tall = figure();
+    await fireEvent(room, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 360, height: 200 } } });
+    const short = figure();
+    expect(Number(short.height)).toBeCloseTo(200, 0);
+    expect(Number(tall.height)).toBeGreaterThan(Number(short.height));
+    expect(Number(tall.width)).toBeLessThanOrEqual(360);
+  });
+
   it('hareketsiz verilen poz baştan durur', async () => {
     const { queryByTestId, getByRole } = await render(<CharacterStage pose="loading" />);
     expect(queryByTestId('lottie', hidden)).toBeNull();

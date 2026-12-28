@@ -8,8 +8,6 @@ import {
   longestWord,
   printsPerRoad,
   roadColumn,
-  stampBox,
-  stampOutline,
   characterSpot,
   useJourney,
   useMessages,
@@ -17,6 +15,8 @@ import {
   type Road,
 } from '@ds/core';
 import { hasCharacter } from '@ds/brand';
+import { CheckIcon } from '@ds/icons';
+import { Icon } from '../Icon/Icon.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
@@ -27,6 +27,7 @@ import { EmblemGlyph } from '../internal/emblem.tsx';
 import { showInMiddle } from '../internal/pinned.ts';
 import { usePress } from '../internal/press.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
+import { StampShape } from '../internal/stamp-shape.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface JourneyMapProps extends CoreJourneyMapProps, WebProps<HTMLDivElement> {}
@@ -76,8 +77,12 @@ export function JourneyMap({ label, stops, current, reached, onPressStop, scroll
   const sizes = {
     '--_tall-place': part(tall, tall.stop),
     '--_tall-print': part(tall, tall.print),
+    '--_tall-character': part(tall, tall.character),
+    '--_tall-floor': part(tall, tall.floor),
     '--_wide-place': part(wide, wide.stop),
     '--_wide-print': part(wide, wide.print),
+    '--_wide-character': part(wide, wide.character),
+    '--_wide-floor': part(wide, wide.floor),
     '--_wide-columns': wide.width / roadColumn,
     // Bütün adlar aynı boydadır: en uzun kelime neye sığıyorsa öbürleri de ona iner.
     '--_longest': longestWord(stops.map(({ name }) => name).join(' ')) * letterWidth,
@@ -139,13 +144,11 @@ export function JourneyMap({ label, stops, current, reached, onPressStop, scroll
   );
 }
 
-/** Damgası çizilmemiş durak: aynı biçim, düz. */
+/** Damgası çizilmemiş durak: aynı biçim, düz. Gelineni dolar ve tik taşır. */
 const PlainPlace = ({ full }: { full: boolean }) => (
   <span className="ds-journey-map__plain" data-full={full || undefined}>
-    <svg viewBox={`0 0 ${stampBox} ${stampBox}`} focusable="false">
-      <path d={stampOutline} />
-    </svg>
-    <EmblemGlyph flat />
+    <StampShape waiting={!full} />
+    {full && <Icon icon={CheckIcon} size="lg" tone="inherit" />}
   </span>
 );
 

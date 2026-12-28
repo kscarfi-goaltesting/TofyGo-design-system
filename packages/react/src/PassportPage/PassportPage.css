@@ -117,7 +117,7 @@
 }
 
 /* Sayfa genişledikçe damga da büyür: geniş ekranın yarısı boş kalmaz. */
-@container ds (min-width: token(breakpoint.md)) {
+@container ds-box (min-width: token(breakpoint.md)) {
   .ds-passport-page__stamps {
     --_fall: var(--ds-passport-page-drop-wide);
     --_stamp: var(--ds-stamp-size-lg);
@@ -142,7 +142,7 @@
 }
 
 /* Eşik `passport-page.wide` ile aynıdır: çizimi seçen kod onu okur. */
-@container ds (min-width: token(breakpoint.lg)) {
+@container ds-box (min-width: token(breakpoint.lg)) {
   .ds-passport-page__stamps,
   .ds-passport-page:where([data-size='lg']) .ds-passport-page__stamps,
   .ds-passport-page:where([data-size='lg']) .ds-passport-page__stamps:where([data-few]) {

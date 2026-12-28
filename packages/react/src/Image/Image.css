@@ -7,7 +7,7 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  container: ds / inline-size;
+  container: ds-box / inline-size;
   inline-size: 100%;
   overflow: clip;
   border-radius: var(--_radius);

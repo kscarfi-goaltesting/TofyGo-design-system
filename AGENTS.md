@@ -18,8 +18,8 @@ The packages are not on a registry. They install from the GitHub release page of
 React:
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0
-npm install $R/tofygo-react-2.0.0.tgz $R/tofygo-icons-2.0.0.tgz $R/tofygo-art-2.0.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1
+npm install $R/tofygo-react-2.0.1.tgz $R/tofygo-icons-2.0.1.tgz $R/tofygo-art-2.0.1.tgz
 ```
 
 ```tsx
@@ -37,11 +37,21 @@ export default function Root() {
 }
 ```
 
-React Native:
+React Native, with Expo:
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0
-npm install $R/tofygo-react-native-2.0.0.tgz $R/tofygo-icons-2.0.0.tgz $R/tofygo-art-2.0.0.tgz $R/tofygo-motion-2.0.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1
+npm install $R/tofygo-react-native-2.0.1.tgz $R/tofygo-icons-2.0.1.tgz $R/tofygo-art-2.0.1.tgz $R/tofygo-motion-2.0.1.tgz
+npx expo install expo-font lottie-react-native react-native-gesture-handler react-native-keyboard-controller react-native-reanimated react-native-safe-area-context react-native-svg react-native-worklets
+```
+
+Metro must know the `.lottie` files of Tofy, in `metro.config.js`:
+
+```js
+const { getDefaultConfig } = require('expo/metro-config');
+const { withCharacterMotion } = require('@tofygo/motion/metro');
+
+module.exports = withCharacterMotion(getDefaultConfig(__dirname));
 ```
 
 ```tsx
@@ -70,8 +80,8 @@ If the app shows messages with `useToast`, put `<ToastProvider>` right inside `A
 Sound and haptics are one more package. Make the player once, outside of any component; everything stays off until the user turns it on.
 
 ```bash
-R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.0
-npm install $R/tofygo-player-2.0.0.tgz
+R=https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1
+npm install $R/tofygo-player-2.0.1.tgz
 ```
 
 ```tsx
@@ -84,12 +94,10 @@ const player = createPlayer();
 <!-- ds:end -->
 
 <!-- ds:begin peers -->
-The app also installs these native modules: `lottie-react-native` ^7.5.0, `react` ^19.0.0, `react-native` 0.88.x, `react-native-gesture-handler` ^3.3.0, `react-native-keyboard-controller` ^1.22.0, `react-native-reanimated` ~4.7.0, `react-native-safe-area-context` ^5.11.0, `react-native-svg` ^15.16.0, `react-native-worklets` 0.13.x.
+The ranges of the native modules: `lottie-react-native` ^7.5.0, `react` ^19.0.0, `react-native` 0.88.x, `react-native-gesture-handler` ^3.3.0, `react-native-keyboard-controller` ^1.22.0, `react-native-reanimated` ~4.7.0, `react-native-safe-area-context` ^5.11.0, `react-native-svg` ^15.16.0, `react-native-worklets` 0.13.x.
 <!-- ds:end -->
 
 Two settings that are easy to miss in React Native. Without `"userInterfaceStyle": "automatic"` in `app.json` the dark theme never comes. Import icons one by one, `import { ListenIcon } from '@tofygo/icons/icons/Listen'`: Metro keeps all of them when you import from the root.
-
-Metro must know the `.lottie` files of Tofy: `module.exports = withCharacterMotion(getDefaultConfig(__dirname))` in `metro.config.js`, with `withCharacterMotion` from `@tofygo/motion/metro`.
 
 What `AppProvider` decides:
 

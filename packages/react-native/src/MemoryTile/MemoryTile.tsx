@@ -10,9 +10,10 @@ import { Lit, useLitTokens } from '../internal/lit.tsx';
 import { animate, fade } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
+import { StampShape } from '../internal/stamp-shape.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
 import { useTextScale } from '../internal/text-scale.ts';
-import { FaceBadge, FaceEmblem, faceState, pat, WordFace } from '../internal/word-face.tsx';
+import { FaceBadge, faceState, pat, WordFace } from '../internal/word-face.tsx';
 
 export interface MemoryTileProps extends CoreMemoryTileProps, NativeProps {}
 
@@ -64,8 +65,8 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
             turning={turning}
             motion={t.motion.flipSmall}
             front={
-              <View style={[side, { backgroundColor: token.back.fill }]}>
-                <FaceEmblem color={token.back.emblem} radius={radius - line} />
+              <View style={[side, styles.closed, { backgroundColor: token.back.fill }]}>
+                <StampShape size={token.place[size]} color={token.back.place} style={{ transform: [{ rotate: `${-t.tilt.mark}deg` }] }} />
               </View>
             }
             back={
@@ -90,5 +91,6 @@ export function MemoryTile({ text, word, source, position, status, onPress, size
 
 const styles = StyleSheet.create({
   face: { justifyContent: 'center' },
+  closed: { alignItems: 'center', justifyContent: 'center' },
   grow: { flexGrow: 1 },
 });

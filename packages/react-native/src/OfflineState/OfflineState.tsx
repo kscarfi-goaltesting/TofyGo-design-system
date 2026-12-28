@@ -39,7 +39,6 @@ export function OfflineState({ title, description, icon = WifiOffIcon, onRetry, 
       <StateScreen
         {...root}
         tone={audience === 'child' ? 'notice' : 'page'}
-        emblem="top-right"
         art={
           <Animated.View style={[styles.part, arriving]}>
             <EmptyArt size="lg" icon={icon} character={hasCharacter && audience === 'child' ? 'offline' : undefined} />

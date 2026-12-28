@@ -11,7 +11,7 @@ export default {
   anatomy: {
     story: 'Default',
     parts: [
-      { name: 'Gece yüzeyi', selector: '.ds-surface', text: 'Her temada aynı koyu renktir. Köşesinden dev pati izi taşar.' },
+      { name: 'Gece yüzeyi', selector: '.ds-surface', text: 'Her temada aynı koyu renktir. Üstünde Tofy’den başka çizim durmaz.' },
       { name: 'Tofy', selector: '.ds-character-stage', text: 'Dinlenir. Bir kez kıpırdar, sonra durur.' },
       { name: 'Başlık', selector: '.ds-heading', text: 'Günün bittiğini söyler. Ekranın en büyük yazısıdır.' },
       { name: 'Buton', selector: '.ds-button', text: 'Tek butondur ve kapatır. Yeni ders butonu yoktur.' },

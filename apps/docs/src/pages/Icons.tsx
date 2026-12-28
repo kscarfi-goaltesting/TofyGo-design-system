@@ -157,7 +157,7 @@ export function IconsPage() {
   return (
     <Page
       hero={
-        <Hero tone="success" group="Temeller" title="İkonlar">
+        <Hero tone="success" group="Temeller" title="İkonlar" icon={icons.StarIcon}>
           <p>Dolu, yuvarlak, tek renk. Uzaktan bakınca bile tanınır.</p>
         </Hero>
       }

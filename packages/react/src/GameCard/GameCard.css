@@ -25,6 +25,7 @@
   --_max: var(--ds-game-card-max-width-md);
   --_padding: var(--ds-game-card-padding-md);
   --_art: var(--ds-game-card-art-md);
+  --_tile: var(--ds-game-card-tile-md);
   --_title: var(--ds-game-card-title-md);
   --_description: var(--ds-game-card-description-md);
   --_fill: var(--ds-game-card-fill-1);
@@ -33,7 +34,7 @@
   --ds-inset: 0px;
 }
 
-/* Geniş kart: yazı solda, çizim sağda dev izin üstünde. Büyük yazıda ad çizimin yanına sığmıyorsa altına iner. */
+/* Geniş kart: yazı solda, çizim sağda. Büyük yazıda ad çizimin yanına sığmıyorsa altına iner. */
 .ds-game-card:where([data-size='lg']) {
   flex-flow: row-reverse wrap;
   align-items: center;
@@ -41,6 +42,7 @@
   --_max: var(--ds-game-card-max-width-lg);
   --_padding: var(--ds-game-card-padding-lg);
   --_art: var(--ds-game-card-art-lg);
+  --_tile: var(--ds-game-card-tile-lg);
   --_title: var(--ds-game-card-title-lg);
   --_description: var(--ds-game-card-description-lg);
   --ds-inset: calc(var(--_art) + var(--ds-game-card-gap));
@@ -72,46 +74,6 @@
   --_empty: var(--ds-game-card-emblem-waiting);
 }
 
-/* Çizimin yeri: iz de buradadır, yazı buraya hiç girmez. Küçük kartta yazının üstü, geniş kartta sağıdır. */
-.ds-game-card__stage {
-  position: relative;
-  display: flex;
-  flex: 1 0 auto;
-  align-items: flex-start;
-  align-self: stretch;
-  --_drawing: 0px;
-}
-
-.ds-game-card__stage:where([data-art='drawing']) {
-  --_drawing: var(--_art);
-}
-
-.ds-game-card__stage:where([data-art='icon']) {
-  --_drawing: var(--ds-size-icon-lg);
-}
-
-/* Boş yer kartın kenarına kadar açılır; iz çizimin sağında kalır. */
-.ds-game-card__stage .ds-face-emblem {
-  inset-block: calc(var(--_padding) * -1) 0;
-  inset-inline: calc(var(--_drawing) + var(--ds-game-card-text-gap)) calc(var(--_padding) * -1);
-}
-
-/* Satırda yalnız kalan çizimin kutusu satırı doldurur, eni çizimin eninden ayrılır: iz, adın alta indiğini bundan anlar. */
-.ds-game-card:where([data-size='lg']) .ds-game-card__stage {
-  container-type: inline-size;
-  flex: 1 1 var(--_art);
-  align-items: center;
-  justify-content: flex-end;
-  min-inline-size: min(100%, var(--_art));
-}
-
-/* İz kartın altına kadar iner. Ad çizimin altındaysa çizimin kutusunda kalır, yazının altına girmez. */
-.ds-game-card:where([data-size='lg']) .ds-face-emblem {
-  /* token-dışı: 1 px, satırı paylaşan kutunun yuvarlama payıdır */
-  inset-block-end: clamp(var(--_padding) * -1, (max(100cqi - var(--_art), var(--_art) - 100cqi) - 1px) * 999, 0px);
-  inset-inline-start: calc(100% - var(--_art));
-}
-
 .ds-game-card__art {
   display: grid;
   flex: none;
@@ -121,6 +83,18 @@
 .ds-game-card:where([data-size='lg']) .ds-game-card__art {
   justify-items: center;
   min-inline-size: var(--_art);
+}
+
+/* İkonun karosu markanın damga biçimidir, rengi kartın bir ton yanıdır. */
+.ds-game-card__tile {
+  display: grid;
+  place-items: center;
+  inline-size: var(--_tile);
+  --_shape: var(--_empty);
+}
+
+.ds-game-card__tile > * {
+  grid-area: 1 / 1;
 }
 
 .ds-game-card:where([data-waiting]) .ds-game-card__art {
@@ -160,11 +134,14 @@
   gap: var(--ds-game-card-text-gap);
   min-inline-size: 0;
   max-inline-size: 100%;
+  /* Çizimi olmayan kartta da ad altta durur. */
+  margin-block-start: auto;
 }
 
 .ds-game-card:where([data-size='lg']) .ds-game-card__text {
   flex: 999 1 0%;
   min-inline-size: auto;
+  margin-block: auto;
 }
 
 .ds-game-card__title {

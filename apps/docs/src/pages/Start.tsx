@@ -58,6 +58,7 @@ export function StartPage() {
     <Page
       hero={
         <Hero
+          cover
           tone="calm"
           title="TofyGo Design System"
           aside={
@@ -85,7 +86,7 @@ export function StartPage() {
         <ul className="doc-paths">
           {paths.map((path, index) => (
             <li key={path.title}>
-              <Surface tone={(['notice', 'success', 'play'] as const)[index]!} emblem="bottom-right" rounded>
+              <Surface tone={(['notice', 'success', 'play'] as const)[index]!} rounded>
                 <div className="doc-paths__card">
                   <h3 className="doc-h3">{path.title}</h3>
                   <p>{path.text}</p>

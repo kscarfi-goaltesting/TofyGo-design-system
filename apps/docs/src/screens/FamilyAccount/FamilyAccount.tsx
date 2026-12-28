@@ -138,11 +138,9 @@ function Page({ title, text, step, action, onBack, children }: PageProps) {
   const button = action && <Button size="xl" fullWidth={!split} {...action} />;
   // Uygulamada telefonun altında durur. Geniş ekranda ve sitede içeriğin hemen ardından gelir: orada sayfa kayar.
   const isLast = !split && !site;
-  // Adımlarda iz geniş ekranın boş yarısındadır. Telefonda orası formun, sitede iz Footer'ındır. Alçak ekranda yazının altına girerdi.
-  const hasEmblem = !low && (!!action || (wide && !site));
   return (
     // Tek işi olan sahne tam renktir, form sakin zeminde beyaz kartta durur.
-    <SafeAreaScreen tone={action ? 'calm' : 'page'} emblem={!hasEmblem ? undefined : split ? 'bottom-left' : 'bottom-right'} width={split ? 'wide' : 'default'} scroll={Body === Fragment}>
+    <SafeAreaScreen tone={action ? 'calm' : 'page'} width={split ? 'wide' : 'default'} scroll={Body === Fragment}>
       {!split && header}
       <Body>
         <Stack direction={split ? 'horizontal' : 'vertical'} align="stretch" gap={gap} grow>

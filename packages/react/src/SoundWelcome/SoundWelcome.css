@@ -18,20 +18,28 @@
   align-items: center;
   --_way: column;
   --_align: center;
-  --_art: 100%;
 }
 
 .ds-sound-welcome__art {
   display: grid;
+  flex: none;
   justify-items: center;
-  inline-size: var(--_art);
-  --ds-character-stage-tallest-narrow: var(--ds-sound-welcome-tallest);
 }
 
-/* Dar kapta cevaplar altta, başparmağın yanında durur. */
+/* Tam ekranda soru ile cevaplar yerini alır, kalan yerin hepsi karakterindir: ayakları sorunun üstüne basar. */
+.ds-sound-welcome:where([data-size='full']) .ds-sound-welcome__art {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+}
+
 .ds-sound-welcome__side {
   display: flex;
-  flex: 1 0 auto;
+  flex: none;
   flex-direction: column;
   gap: var(--ds-sound-welcome-gap);
   justify-content: space-between;
@@ -66,23 +74,29 @@
     justify-content: center;
   }
 
-  .ds-sound-welcome__side {
-    flex-grow: 0;
-  }
-
   .ds-sound-welcome:where([data-size='md']) .ds-sound-welcome__body {
     --_way: row-reverse;
     --_align: start;
-    --_art: auto;
+  }
+
+  .ds-sound-welcome:where([data-size='md']) .ds-sound-welcome__side {
+    flex: 0 1 var(--ds-sound-welcome-column);
   }
 }
 
-/* Geniş ekranda karakter sorunun yanına geçer ve büyür. */
+/* Geniş ekranda karakter sorunun yanına geçer, ekranın tabanında durur. */
 @container (min-width: token(breakpoint.lg)) {
   .ds-sound-welcome:where([data-size='full']) .ds-sound-welcome__body {
     --_way: row-reverse;
     --_align: start;
-    --_art: var(--ds-character-stage-size-xl);
+  }
+
+  .ds-sound-welcome:where([data-size='full']) .ds-sound-welcome__art {
+    flex: 0 1 var(--ds-character-stage-size-xl);
+  }
+
+  .ds-sound-welcome:where([data-size='full']) .ds-sound-welcome__side {
+    flex: 0 1 var(--ds-sound-welcome-column);
   }
 }
 
@@ -94,12 +108,16 @@
       justify-content: center;
       --_way: row-reverse;
       --_align: start;
-      --_art: auto;
       --ds-sound-welcome-gap: var(--ds-sound-welcome-gap-short);
       --ds-sound-welcome-column: var(--ds-sound-welcome-column-short);
     }
 
-    .ds-sound-welcome__side {
+    /* Sorudan kalan yer karakterindir: soru sütunu daralıp uzamaz. */
+    .ds-sound-welcome:where([data-size='full']) .ds-sound-welcome__art {
+      flex: 1 1 0;
+    }
+
+    .ds-sound-welcome .ds-sound-welcome__side {
       flex: 0 1 var(--ds-sound-welcome-column);
     }
 

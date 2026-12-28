@@ -30,7 +30,7 @@ export default {
     { topic: 'İlk ses', text: 'Sesi açan çocuk anahtarın açılma sesini duyar. Dosyası o anda iner; bir saniyede gelmezse hiç çalmaz.' },
     { topic: 'Sesi olmayan uygulama', text: 'Oynatıcıda efekt sesi yoksa soru çizilmez, `onDone(false)` hemen çalışır ve geliştirici uyarılır.' },
     { topic: 'Örnek', text: 'Efekt kapalıyken de bir kez çalar ve ayarı değiştirmez. Yeniden basınca baştan başlar.' },
-    { topic: 'Dar ekran', text: 'Çizim üstte, cevaplar altta, başparmağın yanında durur. 375 × 667 pikselde hepsi ilk ekrandadır.' },
+    { topic: 'Dar ekran', text: 'Çizim üstte kalan yeri doldurur, cevaplar altta, başparmağın yanında durur. 375 × 667 pikselde hepsi ilk ekrandadır.' },
     { topic: 'Geniş ekran', text: '840 pikselden sonra karakter sorunun yanına geçer ve büyür. Kart hâli bunu 600 pikselde yapar.' },
     { topic: 'Yatay telefon', text: 'Ekran 480 pikselden kısaysa soru küçülür, karakter yanına geçer, iki cevap yan yana gelir. Hepsi ilk ekrandadır.' },
     { topic: 'Karaktersiz marka', text: 'Karakterin yerinde ses dalgası durur; örnek çalarken kıpırdar.' },

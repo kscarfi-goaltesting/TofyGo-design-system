@@ -35,7 +35,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-/** Markanın büyük yüzeyi ekranın tamamını kaplar; pay yüzeyin içindedir. */
+/** Uygulamanın kapağı: markanın büyük yüzeyi ekranın tamamını kaplar, dev iz yalnız burada durur. Pay yüzeyin içindedir. */
 export const BrandScreen: Story = {
   args: {
     tone: 'brand',
@@ -67,7 +67,6 @@ export const CityEmblem: Story = {
 /** Alt menü ekranın kenarına kadar uzanır, güvenli payı kendi bırakır. */
 export const Overview: Story = {
   args: {
-    emblem: 'top-right',
     footer: <Tabs />,
     children: (
       <>

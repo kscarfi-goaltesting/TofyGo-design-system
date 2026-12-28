@@ -1,6 +1,6 @@
 /* Kendi genişliğine bakar, sütunların genişliğine değil: adı bu yüzden ayrıdır. Dar kapta tek sütun: ya liste ya ayrıntı. */
 .ds-split-view {
-  container: ds ds-split / inline-size;
+  container: ds-box ds-split / inline-size;
   contain-intrinsic-inline-size: var(--ds-size-content-default);
   min-inline-size: 0;
   --_list: var(--ds-split-view-list-sm);
@@ -20,7 +20,7 @@
 .ds-split-view__detail {
   flex: 1 1 0%;
   min-inline-size: 0;
-  container: ds / inline-size;
+  container: ds-box / inline-size;
   --ds-screen-height: auto;
   --ds-inset: 0px;
   --_way: 1;

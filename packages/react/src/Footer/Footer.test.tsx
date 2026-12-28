@@ -3,7 +3,6 @@ import { page, userEvent } from 'vitest/browser';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resetWarnings } from '@ds/core';
 import { expectNoAxeProblems, render, touchGap, touchSize } from '../../test/render.tsx';
-import { Button } from '../Button/Button.tsx';
 import { Footer } from './Footer.tsx';
 
 const groups = [
@@ -13,7 +12,6 @@ const groups = [
 ];
 const adult = { audience: 'adult' } as const;
 const box = (container: Element, selector: string) => container.querySelector(selector)!.getBoundingClientRect();
-const meets = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
 describe('Footer', () => {
   afterEach(() => page.viewport(414, 896));
@@ -71,20 +69,6 @@ describe('Footer', () => {
     await page.viewport(1024, 900);
     expect(extra!().left).toBeCloseTo(nav!().left, 0);
     expect(extra!().bottom).toBeLessThanOrEqual(legal!().top);
-  });
-
-  it('hiçbir genişlikte yazı izin üstüne binmez', async () => {
-    const legal = '© 2026. Version 1.4. All of the words on this page are examples.';
-    const children = <Button size="md">Language</Button>;
-    for (const props of [{ groups, legal, children }, { groups: [], legal }, { groups: groups.slice(2), legal }, { groups: groups.slice(0, 2) }]) {
-      const { container, unmount } = await render(<Footer logo {...props} />, adult);
-      for (const width of [320, 390, 640, 840, 1280, 1920]) {
-        await page.viewport(width, 900);
-        const print = [...container.querySelectorAll('.ds-emblem :is(path, ellipse)')].map((shape) => shape.getBoundingClientRect());
-        for (const text of container.querySelectorAll('.ds-logo, a, button, .ds-footer__legal')) expect(print.some((shape) => meets(shape, text.getBoundingClientRect())), `${width} px, ${text.textContent}`).toBe(false);
-      }
-      await unmount();
-    }
   });
 
   it('verilmeyen parça yer tutmaz; sunucuda da çizilir', async () => {

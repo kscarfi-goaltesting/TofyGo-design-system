@@ -79,15 +79,14 @@ describe('Stamp', () => {
     expect(StyleSheet.flatten(getByTestId('stamp').props.style)).toMatchObject({ width: 160, maxWidth: '100%' });
   });
 
-  it.each([80, 320])('kap boş yeri %d px yapınca amblemi de uyar, çizgisi aynı kalınlıkta görünür', async (width) => {
+  it.each([80, 320])('kap boş yeri %d px yapınca çizgisi aynı kalınlıkta görünür; boş yerde amblem yoktur', async (width) => {
     const { getByTestId, toJSON } = await render(<Stamp city="rio" state="empty" size="lg" testID="stamp" />);
-    const drawn = () => {
-      const json = JSON.stringify(toJSON());
-      return { emblem: Number(json.match(/"bbWidth":"?(\d+)"?[,}]/)?.[1]), line: Number(json.match(/"strokeWidth":"?([\d.]+)/)?.[1]) };
-    };
-    const first = drawn();
-    expect(first.emblem).toBe(64);
+    const lines = () => [...JSON.stringify(toJSON()).matchAll(/"strokeWidth":"?([\d.]+)/g)].map(([, line]) => Number(line));
+    const paths = () => JSON.stringify(toJSON()).match(/"type":"RNSVGPath"/g);
+    const [first] = lines();
+    expect(paths()).toHaveLength(1);
     await fireEvent(getByTestId('stamp'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: width } } });
-    expect(drawn()).toEqual({ emblem: width * 0.4, line: (first.line * 160) / width });
+    expect(lines()).toEqual([(first! * 160) / width]);
+    expect(paths()).toHaveLength(1);
   });
 });

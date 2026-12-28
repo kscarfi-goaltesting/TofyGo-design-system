@@ -1,5 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { SearchField, SegmentedControl, Select } from '@ds/react';
+import { TuningIcon } from '@ds/icons';
 import { setHash, useHash } from '../doc/anchor.ts';
 import { ValueNow } from '../doc/chain.tsx';
 import { useTokenMeta, type TokenMeta } from '../doc/data.ts';
@@ -118,7 +119,7 @@ export function TokensPage() {
   return (
     <Page
       hero={
-        <Hero tone="calm" group="Temeller" title="Tokenlar">
+        <Hero tone="calm" group="Temeller" title="Tokenlar" icon={TuningIcon}>
           <p>Bütün kararlar tek yerde. Bir değer değişir, iki platform birlikte değişir.</p>
         </Hero>
       }

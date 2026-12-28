@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { cities, cityNames, logoNames, lockupNames, neighbourNames, sceneNames, wordNames } from '@ds/art';
-import { DownloadIcon } from '@ds/icons';
+import { DownloadIcon, PaintBrushIcon } from '@ds/icons';
 import { Icon } from '@ds/react';
 import { CopyTile, List, PageRules } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
@@ -48,7 +48,7 @@ export function ArtworkPage() {
   return (
     <Page
       hero={
-        <Hero tone="play" group="Temeller" title="Çizimler">
+        <Hero tone="play" group="Temeller" title="Çizimler" icon={PaintBrushIcon}>
           <p>Sekiz şehir, yirmi dört kelime, sekiz komşu. Hepsi aynı elden.</p>
         </Hero>
       }

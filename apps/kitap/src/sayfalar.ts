@@ -16,7 +16,7 @@ import { catalog, rootCode, turkishWords } from '../../../scripts/lib/ai-catalog
 import { readApi, type ComponentApi, type PropApi, type TypeApi } from '../../../scripts/lib/api.ts';
 import { components, kebab, root, type Component } from '../../../scripts/lib/components.ts';
 import { site } from '../../../scripts/lib/site.ts';
-import { drawings, kb, manifest, sounds, tokens, weightNames, weights, type TokenRow } from './sema.ts';
+import { drawings, kb, manifest, phoneWeights, sounds, tokens, weightNames, weights, type TokenRow } from './sema.ts';
 
 /** Sitenin yayınlandığı adres. GitBook içindeki canlı örnekler de buradan açılır. */
 export const address = `${site}/`;
@@ -494,16 +494,18 @@ function performance(): string {
   const heavy = Object.entries(weights.components).sort(([, a], [, b]) => b - a);
   const motions = manifest.motions.filter(({ name }) => !isEmblem(name)).map(({ size }) => size.lottie.gzip / 1024);
   const path = 'temeller/performans.md';
+  const { empty, modules, library } = phoneWeights;
+  const mb = (value: number) => `${value.toLocaleString('tr', { maximumFractionDigits: 1 })} MB`;
   return page(
     front({ description: 'Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.', icon: 'gauge-high', tone: 'success', keywords: ['boyut', 'yükleme', 'hız'] }) + '\n# Performans',
     `[Her bileşenin ağırlığını Storybook'ta görün](${storybook('temel-performans--belge', 'bilesenler')})`,
     '## Bütçe',
-    `Çocuğun soru ekranı bütün koduyla ${kb(weights.totals.question!.kb)}. Her sayının bir sınırı var, aşılırsa yayın durur.`,
+    `Web’de çocuğun soru ekranı bütün koduyla ${kb(weights.totals.question!.kb)}. Her sayının bir sınırı var, aşılırsa yayın durur.`,
     `<figure><img src="../.gitbook/assets/sema/performans/butce.svg" alt="${drawings['performans/butce']!.alt}"></figure>`,
     table(['Ne', 'Ölçülen', 'Sınır', 'Not'], weightNames.map(([id, name, note]) => [name, kb(weights.totals[id]!.kb), kb(weights.totals[id]!.limit), note])),
     '## Ne zaman ne iner',
     table(
-      ['Ne zaman', 'Ne iner'],
+      ['Ne zaman', 'Web’de ne iner'],
       [
         ['İlk açılışta', 'Ekrandaki bileşenlerin kodu, tek stil dosyası, üç font dosyası'],
         ['Ekrana gelince', `Tofy’nin oynatıcısı ve bir hareketi (${kb(Math.min(...motions))} ile ${kb(Math.max(...motions))} arası), damga ve şehir çizimi, aşağıda kalan fotoğraf`],
@@ -513,12 +515,22 @@ function performance(): string {
     '## Ağır ekranı ayrı yükleyin',
     'Takvim, tablo ve uzun listeli seçim yetişkin ekranındadır. Çocuğun indirdiği dosyaya girmesin.',
     "{% tabs %}\n\n{% tab title=\"React\" %}\n\n```tsx\nconst Report = lazy(() => import('./Report.tsx'));\n\n<Suspense fallback={<LoadingState />}>\n  <Report />\n</Suspense>;\n```\n\n{% endtab %}\n\n{% tab title=\"Expo Router\" %}\n\n```tsx\n// app/family/report.tsx: her rota kendi dosyasıdır, ekran açılınca yüklenir.\nexport { Report as default } from '@/screens/Report';\n```\n\n{% endtab %}\n\n{% endtabs %}",
+    '## Telefon uygulamasına ne ekler',
+    'Telefonda kod, çizim ve font uygulamayla birlikte kurulur, ekran açılırken ağ beklenmez. Telefonun paketleyicisi kullanılmayan bileşeni atmaz: tek buton alsanız da kütüphanenin tamamı girer.',
+    table(
+      ['Boş Expo uygulamasına eklenen', 'Kod', 'Çizim, hareket, font'],
+      [
+        ['İstenen paketler: Reanimated, SVG, Lottie ve öbürleri', mb(modules.code - empty.code), mb(modules.assets - empty.assets)],
+        ['TofyGo kütüphanesi', mb(library.code - modules.code), mb(library.assets - modules.assets)],
+      ],
+    ),
+    `Boş uygulamanın kodu ${mb(empty.code)}. Sayılar Android paketindeki sıkıştırılmamış dosyalardır. Çizim ancak ekrana gelince açılır.`,
     '## Hareket neden takılmaz',
     list(['Yalnızca `transform` ve `opacity` canlanır. Tarayıcı sayfayı yeniden dizmez.', 'React Native’de hareket arayüz iş parçacığında koşar. JavaScript meşgulken de akar.', 'Ekrandan çıkan ya da arka sekmede kalan Tofy durur.', 'Ekranda aynı anda tek Tofy ve tek hareket vardır.']),
     '## En ağır on bileşen',
     'Tek başına alındığında web’de kaç KB geldiği. Bileşenler ortak parçaları paylaşır, bu sayılar toplanmaz.',
     table(['Bileşen', 'Boy'], heavy.slice(0, 10).map(([name, size]) => [link(path, name), kb(size)])),
-    '{% hint style="info" %}\nSayılar elle yazılmaz. Derlenmiş paket küçültülür, gzip 9 ile sıkıştırılır, React sayılmaz: `pnpm build && pnpm size`.\n{% endhint %}',
+    '{% hint style="info" %}\nSayılar elle yazılmaz. Web’de derlenmiş paket küçültülür, gzip 9 ile sıkıştırılır, React sayılmaz: `pnpm build && pnpm size`. Telefonda boş projeye kurulup ölçülür: `pnpm test:install`.\n{% endhint %}',
   );
 }
 function sample(value: unknown): string {
@@ -596,13 +608,15 @@ export async function pages(): Promise<Map<string, string>> {
   return files;
 }
 
-/** Kurulum sayfası elle yazılır, kök kodları ve sürüm aralıkları tek kaynaktan dolar: sırasıyla React ve React Native. */
+/** Kurulum sayfası elle yazılır; kök kodları (sırasıyla React ve React Native), Metro ayarı ve sürüm aralıkları tek kaynaktan dolar. */
 function withRoots(source: string): string {
   const codes = [rootCode.web, rootCode.native];
   const { peerDependencies } = JSON.parse(readFileSync(`${root}packages/react-native/package.json`, 'utf8')) as { peerDependencies: Record<string, string> };
   // Tablodaki aralık paketin kendi aralığıdır.
   const ranged = source.replace(/^\| `([\w-]+)` \| `[^`]*` \|/gm, (row, name: string) => (peerDependencies[name] ? `| \`${name}\` | \`${peerDependencies[name]}\` |` : row));
-  return ranged.replace(/(\{% code title="Root\.tsx" %\}\n```tsx\n)[\s\S]*?(\n```)/g, (_, head: string, end: string) => `${head}${codes.shift()!}${end}`);
+  return ranged
+    .replace(/(\{% code title="Root\.tsx" %\}\n```tsx\n)[\s\S]*?(\n```)/g, (_, head: string, end: string) => `${head}${codes.shift()!}${end}`)
+    .replace(/(\{% code title="metro\.config\.js" %\}\n```js\n)[\s\S]*?(\n```)/, (_, head: string, end: string) => `${head}${rootCode.metro}${end}`);
 }
 
 /** İlk ekranın tam kodu, Storybook'ta oynanan ve tip denetiminden geçen dosyadır: sırasıyla React ve React Native. */

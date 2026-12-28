@@ -12,6 +12,7 @@ import { ContainerProvider, RowContext, useFitItem } from '../internal/container
 import { DisabledContext } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import { useInterrupt } from '../internal/interrupt.tsx';
+import { Leaving } from '../internal/leaving.tsx';
 import type { Path } from '../internal/motion.ts';
 import { useWay } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -213,19 +214,21 @@ function ToastSpot({ content, arrives, closing, queue }: { content: ToastContent
             style={[styles.hold, follow]}
           >
             <Animated.View style={[styles.hold, way]}>
-              <Toast
-                {...content}
-                onClose={close}
-                action={
-                  action && {
-                    label: action.label,
-                    onPress: () => {
-                      action.onPress();
-                      close();
-                    },
+              <Leaving when={closing}>
+                <Toast
+                  {...content}
+                  onClose={close}
+                  action={
+                    action && {
+                      label: action.label,
+                      onPress: () => {
+                        action.onPress();
+                        close();
+                      },
+                    }
                   }
-                }
-              />
+                />
+              </Leaving>
             </Animated.View>
           </Animated.View>
         </GestureDetector>

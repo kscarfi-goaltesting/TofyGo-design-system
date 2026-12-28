@@ -1,15 +1,10 @@
 {
-  "$description": "LessonProgress: dersin çubuğu. Kalınlık, renk ve izler progress.json içindedir",
+  "$description": "LessonProgress: dersin çubuğu. Kalınlık ve renk progress.json içindedir",
   "lesson-progress": {
     "least": {
       "$type": "dimension",
       "$value": "{ref.size.48}",
       "$description": "Çubuğun en kısa boyu: yanında uzun yazı dursa da kaybolmaz"
-    },
-    "print-share": {
-      "$type": "number",
-      "$value": 0.8,
-      "$description": "Dar çubukta izin, sorusunun payından aldığı yer. Kalanı iki izin arasıdır"
     }
   }
 }

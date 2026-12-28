@@ -1,3 +1,16 @@
+**2.0.1, 2.0.0'ın yerine geçer.** Web'de 2.0.0 kurmayın, stil dosyası hatalıydı:
+
+- Bileşenlerin iç payı genişliğe ekleniyordu, dar ekranda taşanlar vardı.
+- Klavyeyle gezerken markanın odak halkası yerine tarayıcınınki çıkıyordu.
+- Yolculuk haritası, pasaport sayfası ve soru başlığı geniş ekrandaki düzenine geçmiyordu.
+
+Ekrandan giden parçalarda iki hata daha kapandı:
+
+- Dokunmatik ekranda açılır açılmaz kapanan pencere, görünmeden sayfada kalıyordu.
+- Arka arkaya iki Enter işi iki kez yapabiliyordu, sonuç çubuğunda bir soru atlanabilirdi. Bu hata React Native'de de vardı.
+
+README'de telefonun `metro.config.js` adımı eksikti, eklendi. Performans sayfasında telefonda ölçülen boylar da var.
+
 Ses, titreşim ve marka artık sistemin parçası. Kırmızı `danger` rolü geldi, yeni bileşenler eklendi ve her bileşen iki platformda baştan gözden geçirildi.
 
 <!-- ds:begin sayilar -->

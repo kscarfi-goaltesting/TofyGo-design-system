@@ -99,7 +99,7 @@ export const shared: Record<string, Record<string, Source>> = {
   RangeSlider: { Yükseklik: 'slider.height.*', Şerit: 'slider.track.*', Topuz: 'slider.thumb.*' },
   SearchField: field,
   Select: field,
-  SoundWelcome: { Karakter: { md: 'character-stage.size.md', full: 'character-stage.size.xl' } },
+  SoundWelcome: { Karakter: { md: 'character-stage.size.md', full: 'character-stage.size.fill' } },
   Switch: { 'Satır yüksekliği': 'choice.height.*', Genişlik: 'switch.width.*', Yükseklik: 'switch.height.*', Topuz: 'switch.knob.*', Yazı: 'choice.type.*' },
   TagInput: { Yükseklik: 'field.height.*', 'Etiketin boyu': 'tag-input.tag-height.*', Köşe: 'field.radius.*', Yazı: 'field.type.*' },
   Text: { Yazı: 'type.*' },

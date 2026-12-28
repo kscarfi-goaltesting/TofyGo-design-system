@@ -149,8 +149,11 @@ describe('sonradan gelen parça', () => {
     const { container, getByRole } = await render(<><SkipLink href="#main" /><Button>Menu</Button></>);
     const link = getByRole('link', { name: 'Skip to content' }).element();
     expect(link.getAnimations()).toEqual([]);
+    // Kayış kısa sürer: tuşun cevabı gecikirse bitmiş olur. Başladığını tarayıcının kendisi söyler.
+    const moved: string[] = [];
+    link.addEventListener('transitionrun', (event) => moved.push((event as TransitionEvent).propertyName));
     await userEvent.tab();
-    expect(link.getAnimations().some(travels)).toBe(true);
+    await expect.poll(() => moved).toContain('transform');
     await settled(container);
     expect(link.getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
     await userEvent.tab();

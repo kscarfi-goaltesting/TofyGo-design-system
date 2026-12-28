@@ -22,7 +22,6 @@ export function DayDone({ reason = 'day', title, description, actionLabel, onClo
       className={className}
       testID={testID}
       tone="finale"
-      emblem="top-right"
       labelledBy={titleId}
       art={hasCharacter ? <CharacterStage motion="rest" size="xl" /> : <EmptyArt icon={MoonStarsIcon} character={undefined} size="lg" />}
       action={

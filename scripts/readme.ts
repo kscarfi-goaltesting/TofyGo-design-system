@@ -6,6 +6,7 @@ import { checkCopy } from '@ds/lint/words';
 import { slugFor } from '../apps/kitap/src/kitap.ts';
 import { iconMeta } from '../packages/icons/generated/meta.js';
 import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
+import { rootCode } from './lib/ai-catalog.ts';
 import { components } from './lib/components.ts';
 import { branded, catalog, defaultBrand, packageNames, release, repository, root, site, tarball, type PackageName } from './lib/site.ts';
 import { browserSupport, phoneSupport } from './lib/support.ts';
@@ -34,8 +35,19 @@ function blocks(): Record<string, string> {
   // React'in kendisi uygulamada zaten vardır.
   const native = Object.keys(peers).filter((name) => name !== 'react' && name !== 'react-native');
   return {
-    'kur-web': `\`\`\`bash\n${install('react', 'icons', 'art')}\n\`\`\`\n\n${example('start.web')}`,
-    'kur-telefon': `\`\`\`bash\n${install('react-native', 'icons', 'art', 'motion')}\nnpx expo install expo-font \\\n  ${native.join(' \\\n  ')}\n\`\`\`\n\n${example('start.native')}`,
+    'kur-web': [
+      `\`\`\`bash\n${install('react', 'icons', 'art')}\n\`\`\``,
+      '`src/App.tsx`:',
+      example('start.web'),
+      "Vite projesi hazır bir `src/index.css` ile gelir. `src/main.tsx` içindeki satırıyla birlikte silin: kendi rengi ve ortalaması ekranı bozar.",
+    ].join('\n\n'),
+    'kur-telefon': [
+      `\`\`\`bash\n${install('react-native', 'icons', 'art', 'motion')}\nnpx expo install expo-font \\\n  ${native.join(' \\\n  ')}\n\`\`\``,
+      '`metro.config.js`, karakterin hareket dosyaları için:',
+      `\`\`\`js\n${rootCode.metro}\n\`\`\``,
+      '`App.tsx`:',
+      example('start.native'),
+    ].join('\n\n'),
     sayilar: table(
       ['', 'Kaç', 'Ne işe yarar'],
       [

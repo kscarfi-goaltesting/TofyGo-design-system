@@ -1,5 +1,6 @@
 import { isValidElement } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { hasCharacter } from '@ds/brand';
 import { commonTexts, useMessages, type PageHeaderProps as CorePageHeaderProps } from '@ds/core';
 import { ArrowLeftIcon } from '@ds/icons';
 import { Heading } from '../Heading/Heading.tsx';
@@ -10,7 +11,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 
 export interface PageHeaderProps extends CorePageHeaderProps, NativeProps {}
 
-export function PageHeader({ title, description, onBack, backLabel, action, size = 'md', testID, style, ref }: PageHeaderProps) {
+export function PageHeader({ title, description, onBack, backLabel, action, character, size = 'md', testID, style, ref }: PageHeaderProps) {
   const t = useTokens();
   const messages = useMessages(commonTexts);
   const wide = useAtLeast('lg');
@@ -23,8 +24,10 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
   const beside = [styles.beside, { minHeight: token.control, marginVertical: -overhang }];
   // Zeminsiz ikon butonunun kutusu değil ikonu sayfanın kenarıyla hizalanır, geri okundaki gibi.
   const bare = isValidElement<IconButtonProps>(action) && action.type === IconButton && (action.props.variant ?? 'quiet') === 'quiet';
+  const padding = Math.max(0, overhang);
+  const accompanied = !!character && hasCharacter;
   return (
-    <View ref={ref} testID={testID} style={[styles.header, { gap: token.actionGap, paddingVertical: Math.max(0, overhang) }, style]}>
+    <View ref={ref} testID={testID} style={[styles.header, { gap: token.actionGap, paddingVertical: padding }, accompanied && styles.accompanied, style]}>
       {onBack && (
         <View style={[styles.fixed, { marginLeft: -token.pull, marginRight: token.gap - token.actionGap }]}>
           <View style={beside}>
@@ -32,7 +35,7 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
           </View>
         </View>
       )}
-      <View style={[styles.text, { flexBasis: token.textBasis }]}>
+      <View style={[styles.text, { flexBasis: token.textBasis }, accompanied && [styles.yielding, { minWidth: token.textBasis }, !onBack && styles.centered]]}>
         <RowContext value={false}>
           <Heading level={1} size={kind}>
             {title}
@@ -48,6 +51,8 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
           </View>
         </View>
       )}
+      {/* Ekranın iki bölümü arasındaki boşluğu aşar, alttaki parçanın kenarına basar. */}
+      {accompanied && <View style={[styles.character, { marginBottom: -(token.ground + padding) }]}>{character}</View>}
     </View>
   );
 }
@@ -60,4 +65,9 @@ const styles = StyleSheet.create({
   action: { maxWidth: '100%' },
   // Daralabilseydi Yoga tabanını 0 sayar, sığmayan iş alta inmek yerine başlığı ezerdi.
   text: { flexGrow: 1, flexShrink: 0, maxWidth: '100%' },
+  accompanied: { flexWrap: 'nowrap' },
+  yielding: { flexShrink: 1 },
+  // Geri butonu yoksa yazı karakterin boyuna ortalanır.
+  centered: { alignSelf: 'center' },
+  character: { flexShrink: 1, alignSelf: 'flex-end' },
 });

@@ -7,7 +7,7 @@ export default {
   'closing-wins': {
     do: <DayDone onClose={nothing} />,
     dont: (
-      <Surface tone="finale" emblem="top-right">
+      <Surface tone="finale">
         <Stack gap="md" align="stretch">
           <Heading level={1} align="center">
             That’s all for today!

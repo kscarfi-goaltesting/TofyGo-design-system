@@ -30,6 +30,11 @@
       "$value": "{ref.size.160}",
       "$description": "Başlığın istediği en dar yer. Sığmazsa sağdaki iş alt satıra iner"
     },
+    "ground": {
+      "$type": "dimension",
+      "$value": "{safe-area-screen.gap}",
+      "$description": "Karakterin aştığı boşluk: ayakları alttaki parçanın kenarına basar"
+    },
     "description": {
       "$type": "typography",
       "$value": "{type.body}"

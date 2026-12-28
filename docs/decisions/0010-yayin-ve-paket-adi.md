@@ -35,6 +35,7 @@ GitHub Packages'ta adın başındaki `@...`, paketin duracağı hesabın ya da k
 
 - `pnpm verify`, `private: true` satırı olmayan paketi görürse durur.
 - Paketler boş bir projeye dosyadan kurulup denenir (`pnpm test:install`). Kayda hiçbir şey yüklenmez.
+- Web'de kurulan paket, depodaki kaynakla karşılaştırılır. Her örnek iki kez çizilir, her öğenin hesaplanan stili aynı olmalıdır: üç genişlik, açık ve koyu tema, odak halkası, basınca açılan parçalar.
 
 ## Kaynak
 

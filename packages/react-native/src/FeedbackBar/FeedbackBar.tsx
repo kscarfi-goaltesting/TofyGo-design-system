@@ -11,9 +11,10 @@ import { Icon } from '../Icon/Icon.tsx';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { announce, moveFocus } from '../internal/announce.ts';
-import { ContainerProvider, useAtLeast } from '../internal/container.tsx';
+import { ContainerScope, useAtLeast, useContainer } from '../internal/container.tsx';
 import { useDisplayType } from '../internal/font-line.ts';
 import { useInterrupt } from '../internal/interrupt.tsx';
+import { Leaving } from '../internal/leaving.tsx';
 import { BesideLine } from '../internal/line-box.tsx';
 import { animate, fade, fadeOut, slideDown, slideUp } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -53,20 +54,29 @@ export function FeedbackBar({ keepSpace = false, testID, style, ref, ...content 
   }, [leaveHeadroom, tall]);
   // Kapalıyken de yerini tutar: tek satırlık çubuğun boyu kadar.
   const space = keepSpace && { minHeight: above + padding + room + Math.max(padding, insets?.bottom ?? 0) + t.lineWidth.divider };
+  const container = useContainer();
   if (!isMounted) return space ? <View style={[styles.space, space]} /> : null;
   return (
     // Alttan gelen çubuk ekranı uzatmasın diye taşan kısmı kesilir. Karakterin başı çubuğun üst kenarından taşar: kesilen kutu onun kadar yukarı uzanır, dokunuşu geçirir.
-    <ContainerProvider ref={ref} style={[styles.clip, roomy && { marginTop: above - rise, paddingTop: rise }, space && { minHeight: space.minHeight + (roomy ? rise - above : 0), justifyContent: 'flex-end' }, style]}>
-      <Animated.View testID={testID} aria-hidden={phase === 'closing'} style={[phase === 'closing' && [styles.closing, animate([slideDown, t.motion.close], [fadeOut, t.motion.fade])]]}>
-        <Panel key={playKey} {...content} />
-      </Animated.View>
-    </ContainerProvider>
+    <View
+      ref={ref}
+      onLayout={container.onLayout}
+      style={[styles.clip, roomy && { marginTop: above - rise, paddingTop: rise }, space && { minHeight: space.minHeight + (roomy ? rise - above : 0), justifyContent: 'flex-end' }, style]}
+    >
+      <ContainerScope reached={container.reached}>
+        <Animated.View testID={testID} aria-hidden={phase === 'closing'} style={[phase === 'closing' && [styles.closing, animate([slideDown, t.motion.close], [fadeOut, t.motion.fade])]]}>
+          <Leaving when={phase === 'closing'}>
+            <Panel key={playKey} across={container.width} {...content} />
+          </Leaving>
+        </Animated.View>
+      </ContainerScope>
+    </View>
   );
 }
 
 /** Kapanırken son içeriğiyle kalır: `kind` boşalınca yeniden çizilmez. */
 const Panel = memo(
-  function Panel({ kind, onAction, character = true, ...content }: Omit<FeedbackBarProps, 'keepSpace' | 'testID' | 'style' | 'ref'>) {
+  function Panel({ kind, onAction, character = true, across, ...content }: Omit<FeedbackBarProps, 'keepSpace' | 'testID' | 'style' | 'ref'> & { across: number | null }) {
     const messages = useMessages(FeedbackBarTexts);
     const moment = useMoment();
     const reduced = useReducedMotion();
@@ -75,7 +85,9 @@ const Panel = memo(
     const window = useWindowDimensions();
     // Yatay telefon: çubuk tek satıra iner ve incelir, içeriğe yer kalır.
     const short = window.height <= t.breakpoint.sm && window.width >= t.breakpoint.sm;
-    const wide = useAtLeast('md') || short;
+    const spacious = useAtLeast('md');
+    const vast = useAtLeast('xl');
+    const wide = spacious || short;
     const insets = use(SafeAreaInsetsContext);
     const place = use(BarContext);
     const most = place?.width ?? t.size.content.default;
@@ -110,10 +122,14 @@ const Panel = memo(
     const turn = answerTimeline(kind).steps.find((step) => step.part === 'character');
     const delay = t.delay.answer;
     const padding = short ? token.paddingShort : token.padding;
-    const side = t.characterStage.size.md;
+    const { size: figure, share } = token.character;
+    // En küçük boyun altına inmez, orada yüzü okunmaz.
+    const side = Math.max(t.characterStage.size.sm, Math.min(figure[vast ? 'beside' : spacious ? 'wide' : 'narrow'], share[vast ? 'beside' : 'inRow'] * window.height));
     const motion = hasCharacter && character && (kind === 'correct' || kind === 'not-yet') ? kind : null;
     const { room } = token.character;
     const trim = motion && characterMotions[motion].trim;
+    // Satırın iki yanında yer kalıyorsa karakter oraya çıkar: şıkların önünde durmaz, cümle içerikle aynı hizada başlar.
+    const aside = trim && spacious ? Math.min(side * (1 - trim.start - trim.end) + token.gap, Math.max(0, ((across ?? window.width) - most) / 2 - t.space.md)) : 0;
     return (
       // Renk geldikten 100 ms sonra başlar.
       <Animated.View
@@ -137,7 +153,7 @@ const Panel = memo(
             // Karenin saydam payı kırpılır: ayaklar satıra basar, gövde butonla aynı hizada başlar. Kalan boy yukarı taşar.
             // Cevap anında tek ses vardır, sonucunki: karakter susar.
             <PlayerContext value={null}>
-              <CharacterStage motion={motion} delay={turn.start} alt="" style={{ alignSelf: 'flex-end', marginTop: room - side * (1 - trim.bottom), marginBottom: -side * trim.bottom, marginLeft: -side * trim.start, marginRight: -side * trim.end, flexShrink: 0 }} />
+              <CharacterStage motion={motion} delay={turn.start} alt="" style={{ alignSelf: 'flex-end', marginTop: room - side * (1 - trim.bottom), marginBottom: -side * trim.bottom, marginLeft: -aside - side * trim.start, marginRight: -side * trim.end, flexShrink: 0, width: side }} />
             </PlayerContext>
           )}
           {/* Sınır yazıyla birlikte büyür: büyük yazıda cümle kelime kelime inmez, karakterin altına geçer. */}

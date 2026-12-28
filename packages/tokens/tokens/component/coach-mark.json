@@ -6,6 +6,11 @@
       "$value": "{ref.size.320}",
       "$description": "En büyük genişlik. Kısa cümlede balon da kısalır"
     },
+    "character": {
+      "$type": "dimension",
+      "$value": "{ref.size.160}",
+      "$description": "Karakter karesinin boyu. Ayakları balonun alt kenarına basar"
+    },
     "padding": {
       "$type": "dimension",
       "$value": "{inner.lg}"

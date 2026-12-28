@@ -1,7 +1,8 @@
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import { getTokens } from '@ds/tokens/native';
-import { StyleSheet } from 'react-native';
+import type { TestInstance } from 'test-renderer';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { Grid } from '../Grid/Grid.tsx';
 import { Stack } from '../Stack/Stack.tsx';
 import { LessonProgress } from './LessonProgress.tsx';
@@ -20,31 +21,36 @@ describe('LessonProgress', () => {
     expect(getByRole('progressbar')).toHaveAccessibilityValue({ now: 1 });
   });
 
-  it('biten her soru bir amblem izi bırakır; on sorudan uzunsa çubuk çentiklere bölünür', async () => {
+  /** Dolan kısım: içinde tek bir amblem durur, onun ucunda. */
+  const fillOf = (bar: TestInstance) => (bar.children[0] as TestInstance).children[0] as TestInstance;
+  const walkerOf = (bar: TestInstance) => styleOf(fillOf(bar).children[0] as TestInstance);
+
+  it('kaç soru biterse bitsin çubukta tek amblem vardır, dolan kısmın ucunda durur', async () => {
     const { getByRole, update } = await render(<LessonProgress value={6} total={10} lessonId="a" />);
-    // İlk parça dolan kısımdır, kalanı izler ya da çentiklerdir.
-    const marks = () => (getByRole('progressbar').children[0] as unknown as { children: { props: { style: unknown } }[] }).children.slice(1).map(({ props }) => StyleSheet.flatten(props.style as never) as { opacity: number });
-    expect(marks()).toHaveLength(10);
-    expect(marks().filter(({ opacity }) => opacity === 1)).toHaveLength(6);
-    await update(<LessonProgress value={6} total={12} lessonId="b" />);
-    expect(marks()).toHaveLength(11);
-    expect(marks().filter(({ opacity }) => opacity === 1)).toHaveLength(5);
+    const { walker } = getTokens().progress;
+    for (const [value, total, id] of [[6, 10, 'a'], [9, 12, 'b'], [1, 40, 'c']] as const) {
+      await update(<LessonProgress value={value} total={total} lessonId={id} />);
+      const fill = fillOf(getByRole('progressbar'));
+      expect(fill.children).toHaveLength(1);
+      expect(walkerOf(getByRole('progressbar'))).toMatchObject({ width: walker.size, right: walker.inset });
+    }
   });
 
-  it('iz her sorunun payının ortasına basar: ilk ve son iz uçta kesilmez', async () => {
-    const { getByRole } = await render(<LessonProgress value={10} total={10} />);
-    const prints = (getByRole('progressbar').children[0] as unknown as { children: { props: { style: unknown } }[] }).children.slice(1).map(({ props }) => StyleSheet.flatten(props.style as never) as { left: string; width: number; marginLeft: number });
-    expect(prints.map(({ left }) => Math.round(parseFloat(left)))).toEqual([5, 15, 25, 35, 45, 55, 65, 75, 85, 95]);
-    const { size } = getTokens().progress.print;
-    for (const { width, marginLeft } of prints) expect([width, marginLeft]).toEqual([size, -size / 2]);
+  it('uzun dersin ilk adımı da amblemi sığdırır, başlamamış ders boştur', async () => {
+    const { getByRole, update } = await render(<LessonProgress value={1} total={40} lessonId="a" />);
+    const track = getByRole('progressbar').children[0] as TestInstance;
+    await fireEvent(track, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 200, height: 20 } } });
+    const shown = () => 100 + parseFloat((styleOf(fillOf(getByRole('progressbar'))).transform as { translateX: string }[])[0]!.translateX);
+    expect((shown() * 200) / 100).toBeCloseTo(getTokens().progress.height.lg);
+    await update(<LessonProgress value={0} total={40} lessonId="b" />);
+    expect(shown()).toBe(0);
   });
 
-  it('dar çubukta iz sorusunun payına sığacak kadar küçülür', async () => {
-    const { getByRole } = await render(<LessonProgress value={10} total={10} />);
-    const track = () => getByRole('progressbar').children[0] as unknown as Parameters<typeof fireEvent>[0] & { children: { props: { style: unknown } }[] };
-    await fireEvent(track(), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 100, height: 20 } } });
-    const print = StyleSheet.flatten(track().children[1]!.props.style as never) as { width: number; height: number; top: number };
-    expect([print.width, print.height, print.top]).toEqual([8, 8, 6]);
+  it('amblem açılışta kıpırdamaz, çubuk ilerleyince bir kez basar', async () => {
+    const { getByRole, update } = await render(<LessonProgress value={6} total={10} />);
+    expect(walkerOf(getByRole('progressbar')).animationName).toBeUndefined();
+    await update(<LessonProgress value={7} total={10} />);
+    expect(walkerOf(getByRole('progressbar')).animationName).toHaveLength(1);
   });
 
   it('satırda kalan yeri alır, ızgarada gözünü, ortalanan dizide kabını doldurur; hiçbirinde kaybolmaz', async () => {

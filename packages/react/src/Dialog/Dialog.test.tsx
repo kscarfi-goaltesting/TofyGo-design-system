@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { configure } from 'vitest-browser-react/pure';
-import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { expectNoAxeProblems, layerSettled, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Dialog, type DialogProps } from './Dialog.tsx';
 
@@ -138,6 +138,22 @@ describe('Dialog', () => {
     await expect.element(page.getByRole('dialog', { name: 'Give a task to 6 children' })).toBeVisible();
   });
 
+  /** Açılış bitince döner. Kapanış, `release` çağrılana kadar yarıda durur: makinenin hızı sonucu değiştirmez. */
+  async function holdClosing() {
+    const layer = document.querySelector('.ds-overlay')!;
+    const moving = () => layer.getAnimations({ subtree: true });
+    await layerSettled();
+    (page.getByRole('button', { name: 'Save' }).element() as HTMLElement).focus();
+    const held = new MutationObserver(() => moving().forEach((motion) => motion.pause()));
+    held.observe(layer, { attributes: true, attributeFilter: ['data-exiting'] });
+    const release = async () => {
+      held.disconnect();
+      moving().forEach((motion) => motion.play());
+      await expect.poll(() => layer.isConnected).toBe(false);
+    };
+    return { layer, release };
+  }
+
   it('kapanırken ikinci Enter işi yinelemez', async () => {
     const save = vi.fn();
     function Save() {
@@ -149,20 +165,26 @@ describe('Dialog', () => {
       return <Dialog open={open} onOpenChange={setOpen} title="Save the class?" actions={<Button onPress={finish}>Save</Button>} />;
     }
     await render(<Save />, { audience: 'adult' });
-    const layer = document.querySelector('.ds-overlay')!;
-    const moving = () => layer.getAnimations({ subtree: true });
-    await expect.poll(() => moving().length).toBe(0);
-    (page.getByRole('button', { name: 'Save' }).element() as HTMLElement).focus();
-    // Kapanış, ikinci basış gelene kadar yarıda durur: makinenin hızı sonucu değiştirmez.
-    const held = new MutationObserver(() => moving().forEach((motion) => motion.pause()));
-    held.observe(layer, { attributes: true, attributeFilter: ['data-exiting'] });
+    const { layer, release } = await holdClosing();
     await userEvent.keyboard('{Enter}');
     await expect.poll(() => layer.hasAttribute('data-exiting')).toBe(true);
     await userEvent.keyboard('{Enter}');
     expect(save).toHaveBeenCalledTimes(1);
-    held.disconnect();
-    moving().forEach((motion) => motion.play());
-    await expect.poll(() => layer.isConnected).toBe(false);
+    await release();
+  });
+
+  it('pencere kalkmakta gecikse de basış içerideki butona ulaşmaz', async () => {
+    const save = vi.fn();
+    const at = (open: boolean) => <Dialog open={open} onOpenChange={() => {}} title="Save the class?" actions={<Button onPress={save}>Save</Button>} />;
+    const { update } = await render(at(true), { audience: 'adult' });
+    const { layer, release } = await holdClosing();
+    await update(at(false));
+    const finish = vi.spyOn(Animation.prototype, 'finish').mockImplementation(() => {});
+    await userEvent.keyboard('{Enter}{ }');
+    finish.mockRestore();
+    expect(layer.isConnected).toBe(true);
+    expect(save).not.toHaveBeenCalled();
+    await release();
   });
 
   it.each([false, true])('açan satır silinince odak kalan listeye geçer (geliştirme kipi: %s)', async (reactStrictMode) => {

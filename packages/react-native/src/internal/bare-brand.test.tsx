@@ -50,8 +50,8 @@ const places: Readonly<Record<string, ReactElement>> = {
     </T.Surface>
   ),
 };
-/** Yalın işaret buralarda iş görür, süs değildir: kutlamanın izi, yoldaki yer, dolan parçalar. */
-const marked = ['Celebration', 'Celebration, şehir', 'JourneyMap', 'LoadingState'];
+/** Yalın işaret buralarda iş görür, süs değildir: yoldaki adımlar, dolan parçalar. */
+const marked = ['JourneyMap', 'LoadingState'];
 
 /** Dev iz ve pencere ancak ölçü gelince çizilir: ölçüsünü bekleyen her kaba yer verilir. */
 async function layOut(root: Root, width = 340) {

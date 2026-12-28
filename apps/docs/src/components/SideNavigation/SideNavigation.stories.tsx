@@ -51,7 +51,7 @@ export const InScreen: Story = {
     <Stack direction="horizontal" align="stretch" gap="none">
       <Live {...args} />
       <Stack grow gap="none">
-        <Surface tone="page" emblem="bottom-right" fill>
+        <Surface tone="page" fill>
           <Stack gap="lg">
             <Heading level={1}>Hi, Deniz!</Heading>
             <Card>

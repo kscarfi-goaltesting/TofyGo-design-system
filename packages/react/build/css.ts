@@ -34,6 +34,14 @@ function namesInCode(): RegExp {
   return new RegExp(`^(?:${[...names].map((name) => name.replaceAll(/\$\{[^}]*\}/g, '[a-z0-9-]+')).join('|')})$`);
 }
 
+/** En kısa adlar, sırayla: a, b, … z, aa, ab … Hepsi harfle başlar: paketleyici markanın önekini ancak harfin önünde tanır. */
+function* briefs(): Generator<string, never> {
+  for (let next = 10; ; next++) {
+    const brief = next.toString(36);
+    if (/^[a-z]/.test(brief)) yield brief;
+  }
+}
+
 /**
  * Yalnızca stil dosyasının içinde yaşayan `--_ad`'lar kısalır, JavaScript küçültücünün yerel değişkenlere yaptığı gibi: her uygulama daha az indirir.
  * Kodun verdiği adlar olduğu gibi kalır. Sonuç geri açılıp karşılaştırılır; tek ad karışsa derleme durur.
@@ -47,11 +55,11 @@ function shorten(css: string): string {
   const free = [...count].filter(([name]) => !kept.test(name)).sort(([a, times], [b, others]) => others - times || (a < b ? -1 : 1));
   const taken = new Set([...count.keys()].filter((name) => kept.test(name)));
   const short = new Map<string, string>();
-  let next = 0;
+  const next = briefs();
   for (const [name] of free) {
     let brief;
-    do brief = `--_${(10 + next++).toString(36)}`;
-    while (taken.has(brief) || /^--_\d/.test(brief));
+    do brief = `--_${next.next().value}`;
+    while (taken.has(brief));
     short.set(name, brief);
   }
   const result = css.replace(own, (name) => short.get(name) ?? name);
@@ -67,7 +75,8 @@ function shortenFrames(css: string): string {
   // Sınıf (`.ds-fade`) ve değişken (`--ds-fade`) aynı adı taşısa da kalır.
   const swap = (text: string, pairs: Map<string, string>) =>
     text.replace(new RegExp(`(?<![\\w.-])(?:${[...pairs.keys()].sort((a, b) => b.length - a.length).join('|')})(?![\\w-])`, 'g'), (name) => pairs.get(name)!);
-  const short = new Map(names.map((name, index) => [name, `ds-${(10 + index).toString(36)}`]));
+  const next = briefs();
+  const short = new Map(names.map((name) => [name, `ds-${next.next().value}`]));
   const result = swap(css, short);
   assert.equal(swap(result, new Map([...short].map(([name, brief]) => [brief, name]))), css, 'Kısaltılan kare adları geri açılınca aynı stil çıkmadı.');
   return result;

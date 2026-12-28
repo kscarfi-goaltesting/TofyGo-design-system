@@ -16,16 +16,20 @@
   --_size: var(--ds-character-stage-size-lg);
 }
 
+/* Tam ekran. Kısa ekranda başlık ve buton da sığsın diye küçülür. */
+.ds-character-stage:where([data-size='xl']) {
+  --_tallest: var(--ds-character-stage-tallest-narrow);
+  --_size: min(var(--ds-character-stage-size-xl), var(--_tallest) * 100dvh); /* token-dışı: ekranın kendi boyu */
+}
+
 /*
- * Tam ekran: karenin saydam payı yer tutmaz, figür kutusunu doldurur. Kısa ekranda başlık ve buton da sığsın diye küçülür.
+ * Karenin saydam payı yer tutmaz: figür kutusunu doldurur, ayakları alt kenardadır.
  * Kare kutuya göre ölçülür: dar kapta kutuyla birlikte daralır. Saydam pay yandan taşar ama sayfayı genişletmez.
  */
-.ds-character-stage:where([data-size='xl']) {
+.ds-character-stage:where([data-cropped]) {
   inline-size: calc(var(--_size) * var(--_across));
   aspect-ratio: var(--_across) / var(--_down);
   overflow-x: clip;
-  --_tallest: var(--ds-character-stage-tallest-narrow);
-  --_size: min(var(--ds-character-stage-size-xl), var(--_tallest) * 100dvh); /* token-dışı: ekranın kendi boyu */
   --_across: calc(1 - 2 * var(--_inline));
   --_down: calc(1 - var(--_top) - var(--_bottom));
 }
@@ -36,14 +40,36 @@
   }
 }
 
+/*
+ * Kalan yer: sahne, başlık ile butondan artan yeri alır ve figür oraya sığan en büyük boyda durur. Ayakları alt kenara basar.
+ * Çizimin boyu düzene girmez (`container-type`): başlık uzayınca karakter kısalır, buton yerinden oynamaz.
+ */
+.ds-character-stage:where([data-size='fill']) {
+  flex: 1 1 0;
+  align-self: stretch;
+  inline-size: 100%;
+  min-block-size: var(--ds-character-stage-size-sm);
+  aspect-ratio: auto;
+  overflow-x: clip;
+  container-type: size;
+  --_share: var(--ds-character-stage-share-narrow);
+  --_across: calc(1 - 2 * var(--_inline));
+  --_down: calc(1 - var(--_top) - var(--_bottom));
+}
+
+@container (min-width: token(breakpoint.md)) {
+  .ds-character-stage:where([data-size='fill']) {
+    --_share: var(--ds-character-stage-share-wide);
+  }
+}
+
 /* Kenardan bakan, yürüyüp geçen ve geniş çizilen karakter karenin tamamını kullanır. */
-.ds-character-stage:where([data-size='xl'][data-motion-name='pass-by'], [data-size='xl'][data-motion-name='peek-in']),
-.ds-character-stage:where([data-size='xl'][data-wide]) {
+.ds-character-stage:where([data-cropped], [data-size='fill']):where([data-motion-name='pass-by'], [data-motion-name='peek-in'], [data-wide]) {
   --_across: 1;
 }
 
 /* Kenardan bakan, karenin altından çıkar: altta kırpılacak pay yoktur. */
-.ds-character-stage:where([data-size='xl'][data-motion-name='peek-in']) {
+.ds-character-stage:where([data-cropped], [data-size='fill']):where([data-motion-name='peek-in']) {
   --_down: calc(1 - var(--_top));
 }
 
@@ -72,7 +98,7 @@
     scale var(--ds-motion-place);
 }
 
-.ds-character-stage:where([data-size='xl']) :where(.ds-character-stage__still, .ds-character-stage__motion > *) {
+.ds-character-stage:where([data-cropped]) :where(.ds-character-stage__still, .ds-character-stage__motion > *) {
   inset: calc(-100% * var(--_top) / var(--_down)) auto auto calc(50% - 50% / var(--_across));
   inline-size: calc(100% / var(--_across));
   block-size: auto;
@@ -86,7 +112,7 @@
   visibility: hidden;
 }
 
-.ds-character-stage:where([data-size='xl']) .ds-character-stage__pose {
+.ds-character-stage:where([data-cropped]) .ds-character-stage__pose {
   inset: 0;
 }
 
@@ -120,4 +146,21 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   appearance: none;
+}
+
+/* Kutunun kendi birimi (`cqi`, `cqb`) yalnızca içindekilerde okunur, bu yüzden kare burada ölçülür. */
+.ds-character-stage:where([data-size='fill']) :where(.ds-character-stage__still, .ds-character-stage__motion > *, .ds-character-stage__pose, .ds-character-stage__greet) {
+  --_size: min(var(--ds-character-stage-size-fill), 100cqi * var(--_share) / var(--_across), 100cqb / var(--_down));
+}
+
+.ds-character-stage:where([data-size='fill']) :where(.ds-character-stage__still, .ds-character-stage__motion > *) {
+  inset: auto auto calc(var(--_size) * (1 - var(--_top) - var(--_down)) * -1) calc(50% - var(--_size) / 2);
+  inline-size: var(--_size);
+  block-size: var(--_size);
+}
+
+.ds-character-stage:where([data-size='fill']) :where(.ds-character-stage__pose, .ds-character-stage__greet) {
+  inset: auto auto 0 calc(50% - var(--_size) * var(--_across) / 2);
+  inline-size: calc(var(--_size) * var(--_across));
+  block-size: calc(var(--_size) * var(--_down));
 }

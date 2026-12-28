@@ -8,7 +8,7 @@ const meta = {
   component: AspectRatio,
   args: {
     children: (
-      <Surface tone="calm" emblem="bottom-right" rounded>
+      <Surface tone="calm" rounded>
         <Text size="word">4:3</Text>
       </Surface>
     ),
@@ -35,7 +35,7 @@ export const Overview: Story = {
     <Grid itemWidth="sm">
       {imageRatios.map((ratio, index) => (
         <AspectRatio key={ratio} ratio={ratio}>
-          <Surface tone={(['calm', 'notice', 'success', 'play'] as const)[index]!} emblem="bottom-right" padding="md" rounded>
+          <Surface tone={(['calm', 'notice', 'success', 'play'] as const)[index]!} padding="md" rounded>
             <Text strong>{ratio}</Text>
           </Surface>
         </AspectRatio>

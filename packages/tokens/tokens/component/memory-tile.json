@@ -49,15 +49,26 @@
         "$value": "{radius.card}"
       }
     },
+    "place": {
+      "$type": "dimension",
+      "$description": "Kapalı yüzün ortasındaki damga biçimi",
+      "md": {
+        "$value": "{ref.size.64}"
+      },
+      "lg": {
+        "$value": "{ref.size.96}"
+      }
+    },
     "back": {
       "fill": {
         "$type": "color",
         "$value": "{tone.welcome.surface}",
         "$description": "Kapalı taşın yüzü"
       },
-      "emblem": {
+      "place": {
         "$type": "color",
-        "$value": "{tone.welcome.emblem}"
+        "$value": "{tone.welcome.emblem}",
+        "$description": "Yüzün bir ton koyusu: süstür, bilgi taşımaz"
       },
       "pressed": {
         "$type": "color",

@@ -33,6 +33,16 @@ const noSelectionSpeech = {
   load: (id: string) => id === '\0selection-speech' ? 'export const useGridSelectionAnnouncement = () => {};' : null,
 };
 
+/**
+ * Listelerin satırlarını React Aria'nın bileşenleri toplar ve hazır verir. React Stately'nin eski toplayıcısı hiç çalışmaz, pakete girmez.
+ * Bir gün çağrılırsa sessizce boş liste çizmez, hata verir.
+ */
+const oneCollector = {
+  name: 'ds-toplayici',
+  resolveId: (id: string, from?: string) => /\/CollectionBuilder\.m?js$/.test(id) && from?.includes('/react-stately/') ? '\0stately-collector' : null,
+  load: (id: string) => id === '\0stately-collector' ? 'export class CollectionBuilder {}' : null,
+};
+
 /** React Aria gölge DOM desteğini bir anahtarla açar, biz hiç açmayız. Anahtarın yerine `false` yazılır, kullanılmayan kolları pakete girmez. */
 const noShadowDom = {
   name: 'ds-golge-dom',
@@ -82,7 +92,7 @@ export default defineConfig({
   deps: { onlyBundle: bundled },
   // Geliştirme uyarılarını uygulamanın derleyicisi ayıklar.
   define: { 'process.env.NODE_ENV': 'process.env.NODE_ENV' },
-  plugins: [devOnly, nativeStore, oneCalendar, noSelectionSpeech, noShadowDom, optimizeLocales.rolldown({ locales: ['tr-TR', 'en-US'] }), noEmptyLocales, licences],
+  plugins: [devOnly, nativeStore, oneCalendar, noSelectionSpeech, oneCollector, noShadowDom, optimizeLocales.rolldown({ locales: ['tr-TR', 'en-US'] }), noEmptyLocales, licences],
   banner: { js: "'use client';" },
   outputOptions: { entryFileNames: ({ name }) => `${place(name.replace('\0', ''))}.js`, chunkFileNames: ({ name }) => `${place(name.replace('\0', ''))}.js` },
 });

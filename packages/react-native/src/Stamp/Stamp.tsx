@@ -9,7 +9,6 @@ import { announce } from '../internal/announce.ts';
 import { usePlaying } from '../internal/playing.ts';
 import { animate, fade, fadeOut, settleFrom, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { EmblemPrint } from '../internal/emblem.tsx';
 import { fromTokens } from '../internal/styles.ts';
 
 export interface StampProps extends CoreStampProps, NativeProps {}
@@ -51,7 +50,7 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
   if (!stamped && opened !== null) setOpened(null);
 
   const side = token.size[size];
-  // Kap damgayı küçültür, harita büyütür. İçindeki amblem ve çizgi görünen boya göre çizilir.
+  // Kap damgayı küçültür, harita büyütür. Kesik çizgi görünen boya göre çizilir.
   const [drawn, setDrawn] = useState(side);
   // Çizgi ve kesik çizimin biriminde yazılır: ekranda her boyda aynı kalınlıkta görünür.
   const unit = stampBox / drawn;
@@ -68,11 +67,10 @@ export function Stamp({ city, state = 'stamped', tilt, size = 'md', animated, de
       >
         {(!stamped || playing || (waited && isDrawnCity(city) && opened !== art)) && (
           // Damga inerken boş yer altında silinir, kesik çizgi kenardan taşmaz.
-          <Animated.View style={[StyleSheet.absoluteFill, styles.center, playing && animate([fadeOut, stampPress])]}>
+          <Animated.View style={[StyleSheet.absoluteFill, playing && animate([fadeOut, stampPress])]}>
             <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={viewBox}>
               <Path d={stampOutline} fill="none" stroke={token.border} strokeWidth={token.line[size] * unit} strokeDasharray={[token.dash * unit, token.dashGap * unit]} />
             </Svg>
-            <EmblemPrint size={drawn * 0.4} color={token.emblem} />
           </Animated.View>
         )}
         {playing && (
@@ -119,6 +117,5 @@ const styles = StyleSheet.create({
   // Oran içteki kutudadır: dıştakinde dursaydı Yoga boyu, dar kapta daralmadan önceki genişlikten hesaplardı.
   square: { width: '100%', aspectRatio: 1 },
   over: { overflow: 'visible' },
-  center: { alignItems: 'center', justifyContent: 'center' },
   fill: { width: '100%', height: '100%' },
 });

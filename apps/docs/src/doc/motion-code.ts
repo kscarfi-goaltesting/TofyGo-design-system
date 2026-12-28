@@ -190,7 +190,7 @@ export function momentCode(component: string, { what, tokens }: Moment): MomentC
       native.push('// İşaret eğik ve küçük gelir, düz oturur.\nconst press: Keyframes = {\n  from: { transform: [{ rotate: `${-t.tilt.mark}deg` }, { scale: t.scale.mark }] },\n  to: { transform: [{ rotate: \'0deg\' }, { scale: 1 }] },\n};\n\n' + view(`animate([press, t.motion.check${late}])`));
     } else settle('mark', 'motion.check');
   }
-  if (has('motion.notch')) enter(`${name}__notch`, 'ds-fade', 'fade', 'motion.notch');
+  if (has('motion.notch')) enter(`${name}__walker`, 'ds-pat', 'pat(t)', 'motion.notch');
   if (has('motion.icon')) {
     if (says(/tekrar|sırayla/)) {
       web.push('<Icon icon={StarIcon} playing={playing} />');

@@ -14,7 +14,7 @@ export default function Example() {
   const items = pages.map((item) => (item.id === page ? { ...item, notice: undefined } : item));
   return (
     <Stack gap="none" align="stretch">
-      <Surface tone="calm" emblem="bottom-right">
+      <Surface tone="calm">
         <Heading level={1}>{pages.find((item) => item.id === page)?.label}</Heading>
       </Surface>
       <NavigationBar items={items} value={page} onChange={setPage} />

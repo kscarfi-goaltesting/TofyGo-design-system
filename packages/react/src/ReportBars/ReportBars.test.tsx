@@ -72,7 +72,7 @@ describe('ReportBars', () => {
     ];
     for (const width of [272, 640]) {
       const screen = await render(
-        <div style={{ width, containerType: 'inline-size', containerName: 'ds' }}>
+        <div style={{ width, containerType: 'inline-size', containerName: 'ds-box' }}>
           <ReportBars caption="Sınıf 4B" items={long} testID="bars" />
         </div>,
         adult,
@@ -90,7 +90,7 @@ describe('ReportBars', () => {
     const place = async (width: number, text = '100%') => {
       document.documentElement.style.fontSize = text;
       const screen = await render(
-        <div style={{ width, containerType: 'inline-size', containerName: 'ds' }}>
+        <div style={{ width, containerType: 'inline-size', containerName: 'ds-box' }}>
           <ReportBars caption="Sınıf 4B" items={[{ id: 'long', label: 'Değerlendirebilme', value: 9 }]} />
         </div>,
         adult,
@@ -129,7 +129,7 @@ describe('ReportBars', () => {
   it('izlerde sayı son izin 12 px yanında, bütün satırlarda aynı hizadadır; ad daralmaz', async () => {
     for (const [width, max, size] of [[272, 5, 'md'], [272, 10, 'lg'], [480, 10, 'lg'], [900, 5, 'md']] as const) {
       const screen = await render(
-        <div style={{ width, containerType: 'inline-size', containerName: 'ds' }}>
+        <div style={{ width, containerType: 'inline-size', containerName: 'ds-box' }}>
           <ReportBars caption="Tasks" marks="emblem" size={size} max={max} items={[items[2]!, { id: 'all', label: 'Kelimenin anlamını çıkarma', value: max }]} />
         </div>,
         adult,

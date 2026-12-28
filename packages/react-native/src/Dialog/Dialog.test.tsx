@@ -38,6 +38,24 @@ describe('Dialog', () => {
     expect(onOpenChange.mock.calls).toEqual([[false]]);
   });
 
+  it('kapanırken klavyenin ya da ekran okuyucunun ikinci basışı işi yinelemez', async () => {
+    const save = jest.fn();
+    const Save = () => {
+      const [open, setOpen] = useState(true);
+      const finish = () => {
+        save();
+        setOpen(false);
+      };
+      return <Dialog open={open} onOpenChange={setOpen} title="Save the class?" actions={<Button onPress={finish}>Save</Button>} />;
+    };
+    const { findByRole } = await render(<Save />, { audience: 'adult' });
+    const button = await findByRole('button', { name: 'Save', ...hidden });
+    // Android bu basışları `click` olarak yollar: dokunuşa kapalı panel onları durdurmaz.
+    await fireEvent(button, 'click', { nativeEvent: {} });
+    await fireEvent(button, 'click', { nativeEvent: {} });
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+
   it('kapanınca okuyucunun imleci onu açan butona döner', async () => {
     const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
     const Page = () => {

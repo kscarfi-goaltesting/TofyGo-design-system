@@ -1,7 +1,6 @@
 import { use, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View, type HostInstance, type TextStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
-import Svg, { Path } from 'react-native-svg';
 import {
   isStamped,
   isWalked,
@@ -9,8 +8,6 @@ import {
   journeyRoad,
   printsPerRoad,
   roadColumn,
-  stampBox,
-  stampOutline,
   stopNameRoom,
   characterSpot,
   useJourney,
@@ -20,19 +17,23 @@ import {
   type Spot,
 } from '@ds/core';
 import { hasCharacter } from '@ds/brand';
+import { CheckIcon } from '@ds/icons';
 import { overrideColors, type Tokens, type TypeStyle } from '@ds/tokens/native';
+import { Icon } from '../Icon/Icon.tsx';
 import { Stamp } from '../Stamp/Stamp.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { TokensContext, useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { announce } from '../internal/announce.ts';
 import { RowContext, useAtLeast, useBasisItem } from '../internal/container.tsx';
+import { InkContext } from '../internal/ink.ts';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, fade, settleFrom, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint, emblemRatio } from '../internal/emblem.tsx';
 import { PressBox } from '../internal/press.tsx';
 import { RevealContext } from '../internal/screen.ts';
+import { StampShape } from '../internal/stamp-shape.tsx';
 import { fromTokens } from '../internal/styles.ts';
 import { useTextScale } from '../internal/text-scale.ts';
 import { fitType } from '../internal/whole-words.ts';
@@ -40,7 +41,7 @@ import { fitType } from '../internal/whole-words.ts';
 export interface JourneyMapProps extends CoreJourneyMapProps, NativeProps {}
 
 /** Damganın boş yeri mor zeminde de okunsun diye yazının rengini alır. */
-const roadTokens = fromTokens((t: Tokens) => overrideColors(t, { 'border.placeholder': t.text.default, 'fill.progress.empty': t.tone.brand.emblem }));
+const roadTokens = fromTokens((t: Tokens) => overrideColors(t, { 'border.placeholder': t.text.default }));
 const settle = fromTokens((t) => settleFrom(t.scale.mark));
 
 export function JourneyMap({ testID, style, ref, ...map }: JourneyMapProps) {
@@ -114,13 +115,13 @@ function Road({ label, stops, current, reached, onPressStop, scrollToCurrent = f
   const nameType = fitType(t.type.bodyStrong, fontScale, wordScale(names, nameWidth, t.type.bodyStrong.fontSize * grown));
   // En alttaki durakların adı haritanın boyunu belirler: yazı büyüyünce son ad kesilmez.
   const lowest = stops.filter((_, index) => road.stops[index]!.y + road.stop / 2 === road.height).reduce((longest, { name }) => (name.length > longest.length ? name : longest), '');
-  const walker = Math.max(t.characterStage.size.sm, place * 0.9);
+  const walker = Math.max(token.character, road.character * scale);
 
   const at = ({ x, y }: Pick<Spot, 'x' | 'y'>, box: number, boxHeight = box) => ({ left: x * scale - box / 2, top: y * scale - boxHeight / 2 });
   const character = characterSpot(road, trip, steps);
 
   const drawing = (
-    <View style={[styles.road, { width: road.width * scale, paddingTop: road.height * scale + token.textGap }]}>
+    <View style={[styles.road, { width: road.width * scale, minHeight: road.floor * scale, paddingTop: road.height * scale + token.textGap }]}>
       <StopName type={nameType} width={nameWidth} style={styles.room}>
         {lowest}
       </StopName>
@@ -203,20 +204,19 @@ const StopName = ({ children, type, width, style }: { children: string; type: Ty
   </Text>
 );
 
-/** Damgası çizilmemiş durak: aynı biçim, düz. */
+/** Damgası çizilmemiş durak: aynı biçim, düz. Gelineni dolar ve tik taşır. */
 function PlainPlace({ size, full }: { size: number; full: boolean }) {
   const t = useTokens();
-  const token = t.stamp;
-  const unit = stampBox / size;
   return (
-    <View style={[styles.plain, { width: size, height: size }]}>
-      <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={`0 0 ${stampBox} ${stampBox}`}>
-        <Path
-          d={stampOutline}
-          {...(full ? { fill: t.journeyMap.here } : { fill: 'none', stroke: token.border, strokeWidth: token.line.md * unit, strokeDasharray: [token.dash * unit, token.dashGap * unit] })}
-        />
-      </Svg>
-      <EmblemPrint size={size * 0.4} color={t.journeyMap.place} />
+    <View style={styles.plain}>
+      <StampShape waiting={!full} size={size} color={full ? t.journeyMap.here : t.stamp.border} />
+      {full && (
+        <View style={[StyleSheet.absoluteFill, styles.plain]}>
+          <InkContext value={t.journeyMap.onHere}>
+            <Icon icon={CheckIcon} size="lg" tone="inherit" />
+          </InkContext>
+        </View>
+      )}
     </View>
   );
 }

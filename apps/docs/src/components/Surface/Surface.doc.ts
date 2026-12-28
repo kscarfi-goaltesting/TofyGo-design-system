@@ -1,7 +1,7 @@
 import type { ComponentDoc } from '../../doc.ts';
 
 export default {
-  summary: 'Markanın tek renkli büyük yüzeyi ve köşesinden taşan dev pati izi.',
+  summary: 'Markanın tek renkli büyük yüzeyi. Kapakta köşesinden dev pati izi taşar.',
   when: ['Karşılama, kutlama ve gün sonu gibi bir anı tam ekran anlatmak için.', 'Uzun bir ekranda en önemli tek parçayı öne çıkarmak için.', 'Bir şehrin ya da oyunun kendi rengini vermek için.'],
   whenNot: [
     { text: 'İlgili bilgiler bir kutuda toplanacaksa', use: 'Card' },
@@ -12,17 +12,18 @@ export default {
     story: 'Brand',
     parts: [
       { name: 'Yüzey', selector: '.ds-surface', text: 'Tek renk. Geçişli renk ve gölge yoktur.' },
-      { name: 'Dev iz', selector: '.ds-surface__emblem', text: 'Bir köşeden taşar. Yüzeyde bir tanedir, yazının altına gelmez.' },
+      { name: 'Dev iz', selector: '.ds-surface__emblem', text: 'İsteğe bağlıdır ve yalnız kapakta kullanılır. Bir köşeden taşar, yazının altına gelmez.' },
       { name: 'İçerik', selector: '.ds-surface__content', text: 'Yüzeyin temasına kendiliğinden geçer.' },
     ],
   },
   rules: [
     { id: 'one-yellow', do: 'Ekranda tek sarı alan.', dont: 'İki sarı alan üst üste.', why: 'Street Light gece yanan tek lambadır. İkincisi birincisini söndürür.' },
-    { id: 'one-print', do: 'Yüzeyde tek iz, köşeden taşıyor.', dont: 'İçteki yüzeyde ikinci bir iz var.', why: 'Tek büyük iz bir imzadır. Çoğalınca desene döner ve yazıyla yarışır.' },
+    { id: 'one-print', do: 'Kartlar düz, renkleri yeter.', dont: 'Her kartın köşesinden bir iz taşıyor.', why: 'Tek büyük iz bir imzadır. Çoğalınca desene döner, gözü yorar ve yazıyla yarışır.' },
     { id: 'other-tone', do: 'İçteki kart başka bir tonda.', dont: 'Kart, zeminle aynı tonda.', why: 'Aynı tondaki kart görünmez. Bileşen onu düz içerik gibi çizer, öne çıkan bir şey kalmaz.' },
     { id: 'let-theme-follow', do: 'Koyu yüzeyde butonlar kendiliğinden uyuyor.', dont: 'Yazı ve buton yüzeyin dışında, açık zeminde bırakılmış.', why: 'Yüzey içindekilere kendi modunu verir. Dışarıda kalan parça hangi renkte duracağını bilemez.' },
   ],
   behavior: [
+    { topic: 'Dev iz nerede', text: 'Uygulamada yalnızca karşılamanın ilk ekranında durur. Kartta, listede, kutlamada ve yetişkin ekranında verilmez.' },
     { topic: 'Dar kap', text: 'İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür.' },
     { topic: 'Şehir penceresi', text: '`city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır. Dik ekranda alt yarıda kalır, ortadaki içeriğin altına girmez.' },
     { topic: 'Koyu ve açık yüzey', text: '`brand` ve `finale` içindeki her bileşen koyu moda, `accent` içindeki açık moda geçer.' },

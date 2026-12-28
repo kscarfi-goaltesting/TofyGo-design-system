@@ -58,6 +58,8 @@ export async function packAll(out: string, base: string, brandId?: string): Prom
         if (!text.test(path)) continue;
         const before = readFileSync(join(inside, path), 'utf8');
         const after = named(before);
+        const [left] = after.match(/.{0,40}(?:--|(?<![\w-]))ds-.{0,40}/) ?? [];
+        if (left) throw new Error(`${name}/${path}: depodaki ad pakette kaldı: ${left}`);
         if (after !== before) writeFileSync(join(inside, path), after);
       }
       // Aynı içerik hep aynı dosyayı verir: kilit dosyasındaki özet boşuna değişmez.

@@ -2,7 +2,6 @@ import { wordNames } from '@ds/art';
 import type { AudioAdapterEvent, CreateAudio } from '@ds/core';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
-import { emblemHits, expectEmblem } from '../../test/emblem.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { FlashCard } from './FlashCard.tsx';
 
@@ -137,26 +136,5 @@ describe('FlashCard', () => {
     } finally {
       document.documentElement.style.fontSize = '';
     }
-  });
-
-  it('amblem izi hiçbir yüzde yazının ve dinle butonunun altına girmez', async () => {
-    const createAudio: CreateAudio = () => ({ play: vi.fn(), pause: vi.fn(), seek: vi.fn(), setRate: vi.fn(), dispose: vi.fn() });
-    const long = 'It is raining, so we take the small yellow umbrella and we walk to the station together.';
-    const cards = [
-      <FlashCard text="umbrella" word="umbrella" back="It keeps you dry." />,
-      <FlashCard text="umbrella" word="umbrella" back={long} audio="umbrella.mp3" />,
-      <FlashCard text="because" back={long} />,
-      <FlashCard text={long} back="It keeps you dry." audio="umbrella.mp3" />,
-    ];
-    for (const width of [280, 342])
-      for (const [index, ui] of cards.entries()) {
-        const { container, unmount } = await render(<div style={{ width }}>{ui}</div>, { createAudio });
-        const faces = [...container.querySelectorAll('.ds-flash-card__face')];
-        expect(faces.map((face) => emblemHits(face, '.ds-word-face__text, .ds-flash-card__meaning'))).toEqual([[], []]);
-        expect(emblemHits(container, '.ds-audio-button__press')).toEqual([]);
-        // Kısa yazıda iz iki yüzde de görünür.
-        if (width === 342 && index === 0) faces.forEach(expectEmblem);
-        await unmount();
-      }
   });
 });

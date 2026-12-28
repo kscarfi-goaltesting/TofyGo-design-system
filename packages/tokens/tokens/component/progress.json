@@ -1,6 +1,7 @@
 {
   "$description": "ProgressBar ve LessonProgress",
   "progress": {
+    "$type": "color",
     "height": {
       "$type": "dimension",
       "sm": {
@@ -18,42 +19,27 @@
       "$type": "dimension",
       "$value": "{radius.bar}"
     },
-    "notch": {
-      "$type": "dimension",
-      "width": {
-        "$value": "{ref.size.2}"
-      },
-      "height": {
-        "$value": "{ref.size.8}"
-      },
-      "$description": "Geçilen sorunun çubukta bıraktığı çentik"
-    },
-    "$type": "color",
     "full": {
       "$value": "{fill.progress.full}"
     },
     "empty": {
       "$value": "{fill.progress.empty}"
     },
-    "notch-color": {
-      "$value": "{fill.primary.pressed}",
-      "$description": "Dolu çubuğun bir ton koyusu. Süstür, bilgiyi sayı taşır"
-    },
-    "print": {
+    "walker": {
       "$type": "dimension",
-      "$description": "Biten sorunun dolu kısımda bıraktığı amblem",
+      "$description": "Dolu kısmın ucunda yürüyen amblem",
       "size": {
         "$value": "{ref.size.16}",
-        "$description": "amblemin görünen eni 14 px kadardır, kalanı çizimin kendi payıdır"
+        "$description": "Amblemin görünen eni 14 px kadardır, kalanı çizimin kendi payıdır"
       },
-      "sway": {
+      "inset": {
         "$value": "{ref.size.2}",
-        "$description": "İzler bir yukarı bir aşağı basar"
+        "$description": "Amblemin çubuğun ucuna uzaklığı"
       }
     },
-    "print-color": {
+    "walker-color": {
       "$value": "{text.on-primary}",
-      "$description": "amblem. Süstür, bilgiyi sayı taşır"
+      "$description": "Amblem. Süstür, bilgiyi sayı taşır"
     },
     "close-pull": {
       "$type": "dimension",

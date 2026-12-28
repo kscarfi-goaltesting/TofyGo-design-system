@@ -3,7 +3,7 @@ import { createRef } from 'react';
 import { renderToString } from 'react-dom/server';
 import { datePickerSizes, resetWarnings, type DateRangePickerProps as CoreProps } from '@ds/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { expectNoAxeProblems, render, touchSize } from '../../test/render.tsx';
+import { expectNoAxeProblems, layerSettled, render, touchSize } from '../../test/render.tsx';
 import { AppProvider } from '../AppProvider/AppProvider.tsx';
 import { DateRangePicker, type DateRangePickerProps } from './DateRangePicker.tsx';
 
@@ -165,6 +165,7 @@ describe('DateRangePicker', () => {
   it('şerit hafta içinde kesintisizdir, uç günün altına girer; haftanın kenarında yuvarlanır', async () => {
     await render(picker({ defaultValue: { start: '2026-12-03', end: '2026-12-08' } }), adult);
     await userEvent.click(opener());
+    await layerSettled();
     const [thursday, friday, sunday, monday] = ['2026-12-03', '2026-12-04', '2026-12-06', '2026-12-07'].map((iso) => band(iso)!.getBoundingClientRect()) as [DOMRect, DOMRect, DOMRect, DOMRect];
     const start = cell('2026-12-03').getBoundingClientRect();
     expect(thursday.left).toBeCloseTo(start.left + start.width / 2, 0);
@@ -213,6 +214,7 @@ describe('DateRangePicker', () => {
     await render(picker(), adult);
     await userEvent.click(opener());
     await expect.poll(() => cell('2026-12-10').querySelector<HTMLElement>('.ds-calendar__name')?.dataset.word).toBe('Thu');
+    await layerSettled();
     const boxes = ['2026-12-01', '2026-12-02'].map((iso) => cell(iso).getBoundingClientRect());
     expect(boxes[0]!.width).toBeGreaterThanOrEqual(48);
     expect(boxes[1]!.left - boxes[0]!.right).toBeGreaterThanOrEqual(8);

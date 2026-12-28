@@ -24,6 +24,8 @@ export default {
     'declaration-empty-line-before': null,
   },
   overrides: [
+    // Paketlenirken her ad markanın önekini alır, önekten tanınır. Öneksiz kap ya da kare adı pakette eski hâliyle kalır ve kuralı sessizce düşer.
+    { files: ['packages/**/*.css'], rules: { 'container-name-pattern': '^ds-[a-z]+(-[a-z]+)*$', 'keyframes-name-pattern': '^ds-[a-z]+(-[a-z]+)*$' } },
     // `token(...)` derlemede token değerine döner; kural değeri çözülmeden okur.
     { files: ['packages/react/src/{InkCounter,SkillProgress,Spinner}/*.css'], rules: { 'value-no-invalid': null } },
   ],

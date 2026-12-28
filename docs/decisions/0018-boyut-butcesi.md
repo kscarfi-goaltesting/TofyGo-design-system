@@ -14,7 +14,7 @@ Kütüphanenin toplamı 190 KB'ta, stillerin toplamı 50 KB'ta donmuştu. İki s
 | Bütün stiller, token'lar dahil | 49,6 KB | 50,0 KB | +0,4 KB |
 | Token CSS'i | 12,0 KB | 12,0 KB | Yeni renkler girdi, yalnızca kodun okuduğu 18 süre CSS'ten çıktı |
 
-**Önce küçültmeye bakıldı.** Kütüphanenin yarıya yakını React Aria'dır ve yalnızca kullanılan dosyaları girer. Geliştirici uyarıları, iki dil dışındaki metinler, öbür takvimler ve gölge DOM desteği zaten elenmiş durumda. Geriye bileşenlerin kendisi kalıyor.
+**Önce küçültmeye bakıldı.** Kütüphanenin yarıya yakını React Aria'dır ve yalnızca kullanılan dosyaları girer. Geliştirici uyarıları, iki dil dışındaki metinler, öbür takvimler, eski liste toplayıcısı ve gölge DOM desteği elenmiş durumda. Geriye bileşenlerin kendisi kalıyor.
 
 ## Karar
 
@@ -54,6 +54,16 @@ Bu yüzden pay 0,01 KB arttı. Dosya bir kez iner ve önbellekte kalır.
 
 **Ad kısaltma son düzeltmelerden sonra geldi.** Jüri gezisinin düzeltmeleri stilleri 60,5 KB'a çıkarınca sınır yeniden düştü. Sınır gevşetilmedi: kısaltmayla dosya 59,7 KB'a indi. JavaScript küçültücü yerel değişkenlere aynı şeyi yapar. Kodun `style` ile verdiği adlar kısalmaz, derleme de sonucu geri açıp aslıyla karşılaştırır (`packages/react/build/css.ts`). Bedeli: tarayıcının geliştirici araçlarında bu iç adlar kısa görünür. Dışa açık `--tg-…` token'larına dokunulmaz.
 
-**Çocuğun cihazına inen sınırlar değişmedi:** Button 6 KB, tek ikon 1 KB, soru ekranı 55 KB, karakterin oynatıcısı 50 KB, marka başına token CSS'i 15 KB, fontlar 55 KB. Kütüphanenin tamamını hiçbir uygulama indirmez, kullanılmayan bileşen pakete girmez.
+**Çocuğun cihazına inen sınırlar değişmedi:** Button 6 KB, tek ikon 1 KB, soru ekranı 55 KB, karakterin oynatıcısı 50 KB, marka başına token CSS'i 15 KB, fontlar 55 KB. Web'de kütüphanenin tamamını hiçbir uygulama indirmez, kullanılmayan bileşen pakete girmez.
+
+**Telefonda hesap başkadır (28 Aralık 2026).** Metro kullanılmayan bileşeni atmaz, tek buton alan uygulamaya da kütüphanenin tamamı girer. Boş Expo projesinde ölçüldü, sıkıştırılmamış Android dosyaları:
+
+| Uygulama | Kod | Çizim, hareket, font |
+|---|---|---|
+| Boş Expo uygulaması | 1,4 MB | 0 |
+| İstenen paketlerle: Reanimated, SVG, Lottie ve öbürleri | 3,1 MB | 0 |
+| README'deki tek butonla | 4,3 MB | 4,3 MB |
+
+TofyGo'nun kendi payı 1,2 MB kod ve 4,3 MB çizimdir. Çizimleri kütüphanenin kendi bileşenleri kullanır: kelime kartı, sahne, damga, şehir penceresi ve Tofy'nin duruşları. Bu yüzden ayrı kapıya bölmek bir şey kazandırmaz. Expo'nun deneysel budama ayarı da denendi: kod 4,1 MB'a indi, çizimler aynı kaldı. Deneysel olduğu için önerilmedi. Ölçüm `docs/boyut-telefon.json` içindedir. Kurulum denemesi her gönderimde yeniden ölçer, 0,1 MB'tan çok saparsa düşer.
 
 **Kitabın görselleri de aynı kurala uyar.** 120 bileşende hepsinin sınırı 24 MB'tı, yani bileşen başına 200 KB. Pay aynı kaldı (`apps/kitap/src/gorsel-siniri.ts`). Küçültme önce denendi: görseller zaten 48 renkli paletle yazılıyor. Rastgele 160 görselde öbür sıkıştırma ayarları yalnızca %0,5 kazandırdı. Rengi komşusuna çok yakın piksel komşusunun rengini alınca 28,6 MB 27,3 MB'a indi. Bir sayfa yalnızca kendi görsellerini indirir.

@@ -7,12 +7,11 @@ import { Text } from '../Text/Text.tsx';
 import { LessonProgress } from './LessonProgress.tsx';
 
 const box = (element: Element) => element.getBoundingClientRect();
-/** İzlerin görünen kısmı: çizimin saydam payı değil, gövdenin ve parçaların kapladığı yer. */
-const printsOf = (track: Element) =>
-  [...track.querySelectorAll('.ds-lesson-progress__print')].map((print) => {
-    const shapes = [...print.querySelectorAll('path, ellipse')].map(box);
-    return { left: Math.min(...shapes.map(({ left }) => left)), right: Math.max(...shapes.map(({ right }) => right)), top: Math.min(...shapes.map(({ top }) => top)), bottom: Math.max(...shapes.map(({ bottom }) => bottom)) };
-  });
+/** Amblemin görünen kısmı: çizimin saydam payı değil, gövdenin ve parçaların kapladığı yer. */
+const walkerOf = (track: Element) => {
+  const shapes = [...track.querySelectorAll('.ds-lesson-progress__walker :is(path, ellipse)')].map(box);
+  return { left: Math.min(...shapes.map(({ left }) => left)), right: Math.max(...shapes.map(({ right }) => right)), top: Math.min(...shapes.map(({ top }) => top)), bottom: Math.max(...shapes.map(({ bottom }) => bottom)) };
+};
 
 describe('LessonProgress', () => {
   afterEach(() => page.viewport(414, 896));
@@ -33,15 +32,14 @@ describe('LessonProgress', () => {
     await expect.element(getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1');
   });
 
-  it('biten her soru bir amblem izi bırakır; on sorudan uzunsa çubuk çentiklere bölünür', async () => {
-    const { container, update } = await render(<LessonProgress value={6} total={10} lessonId="a" />);
-    const seen = (part: string) => container.querySelectorAll(`.ds-lesson-progress__${part}[data-visible]`).length;
-    expect(container.querySelectorAll('.ds-lesson-progress__print')).toHaveLength(10);
-    expect(seen('print')).toBe(6);
-    await update(<LessonProgress value={6} total={12} lessonId="b" />);
-    expect(container.querySelectorAll('.ds-lesson-progress__print')).toHaveLength(0);
-    expect(container.querySelectorAll('.ds-lesson-progress__notch')).toHaveLength(11);
-    expect(seen('notch')).toBe(5);
+  it('kaç soru biterse bitsin çubukta tek amblem vardır; açılışta durur, çubuk ilerleyince bir kez basar', async () => {
+    const { container, update } = await render(<LessonProgress value={6} total={10} />);
+    const walkers = () => container.querySelectorAll<HTMLElement>('.ds-lesson-progress__walker');
+    expect(walkers()).toHaveLength(1);
+    expect(walkers()[0]!.getAnimations()).toEqual([]);
+    await update(<LessonProgress value={7} total={10} />);
+    expect(walkers()).toHaveLength(1);
+    expect(walkers()[0]!.getAnimations()).toHaveLength(1);
   });
 
   it('kapatma butonu yalnızca kapatılacak ekranda çıkar; 48 px kalır, çarpısı içeriğin kenarındadır', async () => {
@@ -66,28 +64,26 @@ describe('LessonProgress', () => {
     expect(getByRole('button').elements()).toHaveLength(0);
   });
 
-  it('on iz 320 px ekrana sığar: kesilmez, üst üste binmez, çubuğun ortasında durur', async () => {
+  it('amblem her adımda çubuğun içindedir: ucunda durur, ilk adımda ve uzun derste kesilmez', async () => {
     await page.viewport(320, 640);
-    const { container } = await render(
-      <div style={{ paddingInline: 24 }}>
-        <LessonProgress value={10} total={10} onClose={() => {}} />
-      </div>,
-    );
-    const track = box(container.querySelector('.ds-lesson-progress__track')!);
-    const prints = printsOf(container);
-    expect(prints).toHaveLength(10);
-    for (const [index, print] of prints.entries()) {
-      expect(print.left).toBeGreaterThanOrEqual(track.left - 0.5);
-      expect(print.right).toBeLessThanOrEqual(track.right + 0.5);
-      expect(print.top).toBeGreaterThanOrEqual(track.top);
-      expect(print.bottom).toBeLessThanOrEqual(track.bottom);
-      if (index) expect(print.left).toBeGreaterThanOrEqual(prints[index - 1]!.right);
+    const { container, update } = await render(<div />);
+    for (const [value, total] of [[1, 10], [6, 10], [10, 10], [1, 40]] as const) {
+      await update(
+        <div style={{ paddingInline: 24 }}>
+          <LessonProgress value={value} total={total} lessonId={`${value}/${total}`} onClose={() => {}} />
+        </div>,
+      );
+      const track = container.querySelector('.ds-lesson-progress__track')!;
+      for (const motion of track.getAnimations({ subtree: true })) motion.finish();
+      const [frame, fill, walker] = [box(track), box(container.querySelector('.ds-lesson-progress__fill')!), walkerOf(track)];
+      const inside = { left: walker.left >= frame.left - 0.5, right: walker.right <= fill.right + 0.5, top: walker.top >= frame.top, bottom: walker.bottom <= frame.bottom };
+      expect({ value, total, ...inside }).toEqual({ value, total, left: true, right: true, top: true, bottom: true });
+      expect(fill.right - walker.right).toBeLessThan(6);
+      expect(Math.abs((walker.top + walker.bottom) / 2 - (frame.top + frame.bottom) / 2)).toBeLessThan(1.5);
     }
-    const middle = prints.reduce((sum, { top, bottom }) => sum + (top + bottom) / 2, 0) / prints.length;
-    expect(Math.abs(middle - (track.top + track.bottom) / 2)).toBeLessThan(0.5);
   });
 
-  it('satırda, ızgarada ve ortalanan dizide de çubuk görünür; izler payına sığar, sayı yanındaki yazıya binmez', async () => {
+  it('satırda, ızgarada ve ortalanan dizide de çubuk görünür; sayı yanındaki yazıya binmez', async () => {
     await page.viewport(390, 844);
     const bar = <LessonProgress value={9} total={10} />;
     const { container } = await render(
@@ -118,11 +114,6 @@ describe('LessonProgress', () => {
     for (const root of roots) {
       const next = root.nextElementSibling;
       if (next && box(next).top < box(root).bottom) expect(box(root.querySelector('.ds-lesson-progress__count')!).right).toBeLessThanOrEqual(box(next).left);
-    }
-    for (const track of tracks) {
-      const prints = printsOf(track);
-      for (const [index, print] of prints.entries()) if (index) expect(print.left).toBeGreaterThan(prints[index - 1]!.right);
-      expect(prints[0]!.left).toBeGreaterThan(box(track).left);
     }
   });
 

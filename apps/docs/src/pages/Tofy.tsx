@@ -45,7 +45,7 @@ function Gallery() {
     <div className="doc-gallery">
       <div className="doc-gallery__stage">
         <Live audience="child" bleed>
-          <Surface tone="calm" emblem="bottom-left" padding="lg">
+          <Surface tone="calm" padding="lg">
             <div className="doc-gallery__bear">
               <CharacterStage motion={name} size="lg" playKey={turn} />
             </div>
@@ -105,7 +105,16 @@ export function CharacterPage() {
   return (
     <Page
       hero={
-        <Hero tone="page" group="Temeller" title="Tofy">
+        <Hero
+          tone="page"
+          group="Temeller"
+          title="Tofy"
+          aside={
+            <div className="doc-hero__bear">
+              <CharacterStage motion="hello" size="lg" />
+            </div>
+          }
+        >
           <p>Yol arkadaşı. Öğretmez, yargılamaz; yanında yürür.</p>
         </Hero>
       }

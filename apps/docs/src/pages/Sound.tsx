@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MomentName } from '@ds/core';
-import { PlayIcon, StopIcon } from '@ds/icons';
+import { MusicIcon, PlayIcon, StopIcon } from '@ds/icons';
 import { createPlayer } from '@ds/player';
 import manifest from '@ds/player/manifest.json';
 import { IconButton } from '@ds/react';
@@ -78,7 +78,7 @@ export function SoundPage() {
   return (
     <Page
       hero={
-        <Hero tone="notice" group="Temeller" title="Ses ve titreşim">
+        <Hero tone="notice" group="Temeller" title="Ses ve titreşim" icon={MusicIcon}>
           <p>Önce kelime duyulur. Efekt onun arkasında kalır.</p>
         </Hero>
       }

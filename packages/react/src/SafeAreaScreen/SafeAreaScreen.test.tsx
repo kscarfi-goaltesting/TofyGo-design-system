@@ -107,7 +107,8 @@ describe('SafeAreaScreen', () => {
     await page.viewport(390, 800);
     await screen.update(<SafeAreaScreen footer={menu}>{stamps}</SafeAreaScreen>);
     expect(getComputedStyle(screen.getByTestId('menu').element()).position).toBe('sticky');
-    expect(box('menu').bottom).toBeCloseTo(window.innerHeight, 0);
+    // Pencerenin boyu yeni değişti: WebKit yapışan çubuğun yerini bir sonraki karede verir.
+    await expect.poll(() => box('menu').bottom).toBeCloseTo(window.innerHeight, 0);
     await expect.poll(kept).toBeCloseTo(one + 7, 0);
     await screen.update(<SafeAreaScreen footer={both}>{stamps}</SafeAreaScreen>);
     await expect.poll(kept).toBeCloseTo(two + 7, 0);

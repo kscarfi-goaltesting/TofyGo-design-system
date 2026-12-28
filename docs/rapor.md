@@ -10,7 +10,7 @@
 | Storybook | https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/ |
 | React Native önizlemesi | https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/ |
 | Öneriler | https://kscarfi-goaltesting.github.io/TofyGo-design-system/oneriler/ |
-| Kurulabilir paketler | https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v2.0.0 |
+| Kurulabilir paketler | https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v2.0.1 |
 | Emülatör ve simülatör görüntüleri | https://github.com/kscarfi-goaltesting/TofyGo-design-system/tree/native-goruntuler |
 
 ## Sonuç
@@ -19,13 +19,13 @@ Sistem bitti ve yayında. Son turun bütün bölümleri uygulandı. 20 isteğin 
 
 - **Ödül düzeyi (13):** Kendi jüri gezimde belge sitesi 7,8, arayüz 7,2, ses 7,5 aldı. Farkı kapatacak işler öneriler sayfasında. İnsan tasarımcı bakmadı.
 - **iPhone (14):** Son değişiklikler iPhone simülatöründe denenmedi: GitHub 28 Aralık öğleden sonra boş Mac vermedi. Android'de son kod temiz geçti.
-- **Kütüphane boyutu (17):** Bütün kütüphane 223 KB, görev dosyasındaki hedef 110 KB idi. Bir soru ekranı 34 KB indirir.
+- **Kütüphane boyutu (17):** Web'de bütün kütüphane 222 KB, görev dosyasındaki hedef 110 KB idi. Bir soru ekranı 34 KB indirir. Telefon uygulamasına kütüphane 1,2 MB kod ve 4,3 MB çizim ekler.
 
 Gerçek telefon, ekran okuyucu ve kulakla dinleme de denenmedi.
 
 ### Son turda ne değişti
 
-- **Arayüz:** Gösterdiğiniz ekranlardaki kusurlar ve aynı hatanın öbür yerleri kapandı. [312 bulgu](son-tur/bulgular.md) tek tek yazıldı, tekrarını yakalayan denetim eklendi.
+- **Arayüz:** Gösterdiğiniz ekranlardaki kusurlar ve aynı hatanın öbür yerleri kapandı. [320 bulgu](son-tur/bulgular.md) tek tek yazıldı, tekrarını yakalayan denetim eklendi.
 - **Kırmızı:** `danger` rolü geldi: silme ve hata, yalnızca yetişkinde, her zaman ikon ve kelimeyle. Çocuğun yanlış cevabı sarı kaldı.
 - **Yeni marka:** TofyGo artık tek klasör. Kerte ve Pırpır adlı iki deneme markası aynı kodla, yalnızca kendi klasörüyle çalışıyor.
 - **Bileşen ve ekran:** 20 yeni bileşen, yedi yeni örnek ekran ve hap biçim. Her bileşen iki platformda yedi ölçüyle [karnelendi](son-tur/bilesen-karnesi.md).
@@ -34,13 +34,13 @@ Gerçek telefon, ekran okuyucu ve kulakla dinleme de denenmedi.
 
 ## Kalite kapıları
 
-Emülatör ve simülatör turu elle başlatılır. Kalanı `pnpm verify` içinde, GitHub'da her gönderimde koşar.
+Emülatör ve simülatör turu her pazartesi kendiliğinden, istenince elle başlar. Kalanı `pnpm verify` içinde, GitHub'da her gönderimde koşar.
 
 | Kapı | İstenen | Bugün |
 |---|---|---|
 | Tip ve lint | Hata 0, ham değer 0 | ✅ 0. Bileşen kodunda markaya özel ad, renk ya da çizim de yok |
 | Kontrast | Her modda AA | ✅ 371 renk çifti, dört modda 1.430 ölçüm: hepsi geçiyor |
-| Bileşen testi | Fare, dokunma, klavye, ekran okuyucu adı, yarıda kesme | ✅ Web 1.807, React Native 1.136 test. Web testleri Chromium, Firefox ve Safari'nin motorunda koşuyor |
+| Bileşen testi | Fare, dokunma, klavye, ekran okuyucu adı, yarıda kesme | ✅ Web 1.828, React Native 1.146 test. Web testleri Chromium, Firefox ve Safari'nin motorunda koşuyor |
 | axe | Her hikâyede 0 ihlal, dört modda | ✅ Web'de 828, React Native önizlemesinde 838 hikâye, dört modda: 0. Belgenin 172 sayfası da temiz |
 | Görsel test | Onaylı referansla karşılaştırma | ✅ 1.320 görüntü. Referansları ben seçtim, siz henüz onaylamadınız |
 | Taşma | Altı genişlik, uzun metin, %200 yazı | ✅ Yedi genişlikte (320-1920 px) ve %200 yazıda 0. Uzun metin, tek harf ve boş veri de deneniyor |
@@ -49,7 +49,7 @@ Emülatör ve simülatör turu elle başlatılır. Kalanı `pnpm verify` içinde
 | Native | Birim testi, cihazda Storybook, elle VoiceOver ve TalkBack | ⚠️ Android emülatöründe son kodla 837 hikâye ve 15 dokunma denemesi: hata 0. iPhone simülatöründe son tur 26 Aralık'ta: 14 dokunma denemesi ve 650 görüntü temiz. Sonraki değişiklikler orada denenmedi. Ekran okuyucu elle denenmedi |
 | Kapsam | Her bileşenin kodu, belgesi, hikâyesi, testi | ✅ 140 bileşen |
 | Örnekler | Belgedeki her kod bloğu derleniyor | Kitaptaki 517 kod kutusu kütüphanenin tipleriyle derlenir. Bileşen örnekleri ayrıca boş web, Expo ve düz React Native projesinde kurulan paketle derlenir |
-| Paket | Boş web ve telefon projesinde çalışıyor | ✅ Boş Vite, Expo ve düz React Native projesinde. Web'de Kerte ve Pırpır'ın paketleri de |
+| Paket | Boş web ve telefon projesinde çalışıyor | ✅ Boş Vite, Expo ve düz React Native projesinde. Web'de Kerte ve Pırpır'ın paketleri de. Web'de kurulan paket, kaynakla öğe öğe karşılaştırılıyor: 17.618 öğede fark 0 |
 | Yayın | Açık adres her yayından sonra denenir | ✅ Kitap, iki Storybook ve öneriler açık adreste, telefon ve masaüstü eninde, açık ve koyu temada açılır. Soru ekranı oynanır, 42 anın sesi çalınır |
 
 ## Görev dosyasına göre
@@ -80,7 +80,7 @@ Emülatör ve simülatör turu elle başlatılır. Kalanı `pnpm verify` içinde
 | Yalnızca Button | 6 KB | 5,4 KB |
 | Tek ikon | 1 KB | 0,5 KB |
 | Soru ekranının tamamı | 55 KB | 34,4 KB |
-| Bütün kütüphane | 223,3 KB, görev dosyasında 110 KB | 223,1 KB |
+| Bütün kütüphane | 223,3 KB, görev dosyasında 110 KB | 222,2 KB |
 | Karakter oynatıcısı | 50 KB | 47,3 KB |
 | Ses ve titreşim oynatıcısı | 4 KB | 3,9 KB |
 | Token CSS | 15 KB | 13,2 KB |
@@ -136,7 +136,7 @@ Puanı kıran her alanın karşısında bir öneri var: [öneriler sayfasında](
 
 | Görev dosyası | Bugün | Neden |
 |---|---|---|
-| Kütüphanenin tamamı 110 KB | 223,1 KB, sınırı 223,3 KB | React Aria seçildi; klavye ve ekran okuyucu davranışı hazır geliyor ([0004](decisions/0004-web-davranis-katmani.md)). Sınır bileşen sayısıyla büyür. Bu turda stil payı bileşen başına 0,43 KB'tan 0,44 KB'a çıktı; küçültmeler bir yere kadar yetti ([0018](decisions/0018-boyut-butcesi.md)) |
+| Kütüphanenin tamamı 110 KB | 222,2 KB, sınırı 223,3 KB | React Aria seçildi; klavye ve ekran okuyucu davranışı hazır geliyor ([0004](decisions/0004-web-davranis-katmani.md)). Sınır bileşen sayısıyla büyür. Bu turda stil payı bileşen başına 0,43 KB'tan 0,44 KB'a çıktı; küçültmeler bir yere kadar yetti ([0018](decisions/0018-boyut-butcesi.md)) |
 | Doğru 900 ms, "henüz değil" 1500 ms | 1,3 ve 2,0 saniye; çocuk beklemez | Tofy'nin dosyası tek başına 900 ms ([0011](decisions/0011-hareket-ve-tofy.md)) |
 | 115 bileşen | 140 | Belge ve ekranlarda gereken beş, galeri karşılaştırmasında eksik çıkan 20 bileşen eklendi |
 | 19 TofyGo ikonu | 20 TofyGo, 156 Solar, 51 yeni çizim | Yetmeyen yerde Solar düzeninde çizildi ([ikonlar](ikonlar.md)) |
@@ -165,6 +165,7 @@ Hepsi düzeltildi, ayrıntıları [hata günlüğünde](build-log.md). Size söy
 - **"120 bileşen yayında" dedim, erkendi.** O sırada bir bölümü daha bitmemişti.
 - **"Storybook'lar temiz derlendi" dedim, ikisi de hatayla durmuştu.** Hemen düzelttim.
 - **"Sınırı yükseltmeyeceğim" dedim, stil sınırını 48 KB'tan 50 KB'a çıkardım.** Bugün sınırlar bileşen sayısına bağlı.
+- **2.0.0'ın web paketi hatalı çıktı.** Dar ekranda taşma, yanlış odak halkası ve geçmeyen tablet düzeni vardı. Storybook doğruydu, kurulan paket değildi. 2.0.1 ile düzeldi.
 - **İlk sürümdeki paketlerde hatalar vardı.** Form sıfırlama çalışmıyordu, dinle butonu gerçek sesle susuyordu, Android'de açıklamalı liste satırı ekran boyu uzuyordu.
 - **Kitaptaki örnek ses kodu iki kez yanlıştı.** İlk hâli iPhone'da kelimeyi ikinci kez çalmayabiliyordu; düzeltmem Android'de ikinci dinlemeyi yaklaşık bir saat bozdu, çünkü Android'de denemeden yayımladım. Kodu 25 Aralık 02.00'den önce kopyaladıysanız yeniden alın.
 - **Proje adı iki kez npm'e gitti.** En başta adın boş olup olmadığına altı sorguyla baktım. Geliştirici denemesinde de ilk kurulumda npm'in güvenlik denetimi açık kalmıştı; paket listesi `@tofygo` adlarıyla gitmiş olabilir. Gizli bir bilgi gitmedi.

@@ -49,6 +49,16 @@
       "$value": "{inner.xs}",
       "$description": "Oyunun adı ile açıklaması arası"
     },
+    "tile": {
+      "$type": "dimension",
+      "$description": "İkonun damga biçimli karosu",
+      "md": {
+        "$value": "{ref.size.56}"
+      },
+      "lg": {
+        "$value": "{ref.size.96}"
+      }
+    },
     "art": {
       "md": {
         "$type": "dimension",

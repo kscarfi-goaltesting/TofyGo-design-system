@@ -55,6 +55,26 @@
   text-wrap: pretty;
 }
 
+/*
+ * Karakter başlığın sağında durur, ekranın iki bölümü arasındaki boşluğu aşıp alttaki parçanın kenarına basar.
+ * Büyük yazıda başlık yerini korur, küçülen karakterdir.
+ */
+.ds-page-header:where(:has(> .ds-page-header__character)) {
+  flex-wrap: nowrap;
+}
+
+.ds-page-header__character {
+  flex: 0 1 auto;
+  align-self: flex-end;
+  min-inline-size: 0;
+  margin-block-end: calc(-1 * (var(--ds-page-header-ground) + max(0px, var(--_overhang))));
+}
+
+/* Geri butonu yoksa yazı karakterin boyuna ortalanır. */
+.ds-page-header:where(:has(> .ds-page-header__character)) > .ds-page-header__text:first-child {
+  align-self: center;
+}
+
 @container (min-width: token(breakpoint.lg)) {
   .ds-page-header {
     font: var(--ds-type-title-wide);
