@@ -4,7 +4,7 @@ Kullanıcının 23-24 Aralık 2026'da yazdığı istekler. İş, bu listenin ve 
 
 ## Yetki
 
-- DUR noktaları kalktı. Kararları ben veririm, yapılamayanlar en sonda raporlanır.
+- Kararları ben veririm, yapılamayanlar en sonda raporlanır.
 - Depo herkese açık. Kitap ve Storybook GitHub Pages'te yayınlanabilir. `main` dalına doğrudan yazılır.
 - Paket kaydına (npm ya da başka) yayın istenmedi. Paketler bu depoda durur.
 

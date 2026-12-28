@@ -25,16 +25,16 @@ GitHub Packages'ta adın başındaki `@...`, paketin duracağı hesabın ya da k
 - Ücretsiz hesapta 500 MB depolama ve ayda 1 GB indirme vardır. 500 MB, Actions'ın çıktı dosyalarıyla ortaktır.
 - Paketi kuran herkes, `read:packages` yetkili bir GitHub erişim anahtarı ister.
 
-## Karar gelene kadar
+## Bugünkü yol
 
 - Kod içinde `@tofygo/...` adı kullanılır. Paketler depo içinde birbirini `workspace:` ile bulur, yayın gerekmez.
 - Her `package.json` dosyasında `"private": true` durur. Bu satır yanlışlıkla yayını engeller.
-- Yayın yalnızca DUR 3 onayından sonra yapılır. O zamana kadar depoda yayın komutu ve yayın anahtarı bulunmaz.
+- npm'e ya da GitHub Packages'a yayın yoktur. Paketler GitHub sürümünden `.tgz` dosyası olarak kurulur. Depoda yayın anahtarı bulunmaz.
 
 ## Denetim
 
 - `pnpm verify`, `private: true` satırı olmayan paketi görürse durur.
-- DUR 3'ten önce paketler boş bir projeye dosyadan kurulup denenir; hiçbir şey yüklenmez.
+- Paketler boş bir projeye dosyadan kurulup denenir (`pnpm test:install`). Kayda hiçbir şey yüklenmez.
 
 ## Kaynak
 

@@ -46,7 +46,7 @@ node scripts/shot.ts x--overview --out KLASÖR --native --widths 390
 node scripts/shot.ts x--default --out KLASÖR --press 'button' --one     # basılı an; --hover, --focus da var
 ```
 
-- İki Storybook zaten açık: web 6006, native 6007. Yenisini başlatma, durdurma.
+- Denetim betikleri önizlemeyi kendileri derler ve iş bitince kapatır. Açık bir Storybook varsa onu kullanır: web 6006, native 6007.
 - Bir komutun çıktısı uzunsa dosyaya yaz ve yalnızca `✗`, `FAIL`, `error` satırlarına bak.
 - `check` ağır adımları sıraya koyar. Elle ağır komut koşacaksan başına `scripts/slot.sh` yaz.
 - Görüntüler scratchpad'e yazılır, depoya değil.
@@ -72,7 +72,7 @@ import type { WebProps } from '../internal/web-props.ts';
 export interface ChipProps extends CoreChipProps, WebProps<HTMLButtonElement> {}
 
 export function Chip({ children, selected, onPress, size = 'md', disabled, testID, className, id, ref }: ChipProps) {
-  const { props } = usePress({ onPress, inactive: disabled, sound: 'select', ref, id });
+  const { props } = usePress({ onPress, inactive: disabled, moment: 'select', ref, id });
   return (
     <button {...props} type="button" className={cx('ds-chip ds-press', className)} data-size={size} data-disabled={disabled || undefined} data-testid={testID} aria-pressed={selected} aria-disabled={disabled || undefined}>
       …
@@ -97,15 +97,17 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - Gölge, gradyan, `filter`, `backdrop-filter` yok. Yükseklik zemin rengiyle anlatılır: `surface.canvas` → `default` → `raised` → `overlay`.
 - Üzerine gelme `@media (hover: hover)` içinde; basılı tonun yarısıdır. Yalnızca üzerine gelince görünen bilgi yok.
 - `@media (forced-colors: active)`: renkle anlatılan her durumun bir kenarı olur.
-- Kırılım ekrana değil kaba bakar: `@container (min-width: token(breakpoint.md))`. Kap olan bileşen `container: tg / inline-size` alır.
+- Kırılım ekrana değil kaba bakar: `@container (min-width: token(breakpoint.md))`. Kap olan bileşen `container: ds / inline-size` alır.
 - Sabit boyda taşma olmasın: `inline-size: var(--_size); max-inline-size: 100%`. Esneyen parçada `min-inline-size: 0`.
 - Başka bileşenin kök sınıfını ezme. Onu bir kaba koy, kabı düzenle. İçindeki rengi değiştirmek için anlamsal değişkeni ez; bileşen token'ları ancak aynı öğede `data-theme` varsa yeniden hesaplanır.
 - **Işıklı parça:** sarı, yeşil, mercan ya da kâğıt zeminli kart ve sonuçlanan şık koyu temada da açık temanın rengini taşır. Web'de zemini çizen öğeye `data-lit` ver; yazı rengini de o öğede yaz, yoksa dıştaki temanınkini alır. Native'de `useLitTokens(on)` kartın kendi rengini, `<Lit on>` içindekilerinkini verir; `PressBox` sağlayıcının dışında kalır, halkası çevrenin rengindedir. Tam ekran zemin ışıklı olmaz (0007).
 - Bileşen CSS dosyası TypeScript'ten alınmaz.
-- Kap olan bileşen (`container: tg / inline-size`) `contain-intrinsic-inline-size` satırından sonra `min-inline-size: 0` alır. Yoksa ızgaranın içinde daralmaz.
+- Basılan parça (`ds-press`) kenarını, tonunu ve seçim çizgisini kendisinde yazar: `--_line`, `--_pressed`, `--_within`, `--_state-…`. Bileşenin dış parçasında yazılan değer ona ulaşmaz; ortak kural onu keser ki içinde durduğu kartınkini almasın. Bunu denetçinin `lost` kuralı bulur.
+- Kap olan bileşen (`container: ds / inline-size`) `contain-intrinsic-inline-size` satırından sonra `min-inline-size: 0` alır. Yoksa ızgaranın içinde daralmaz.
 - Tam ekran boyu `min-block-size: var(--ds-screen-height, 100dvh)`. Çerçeve ve bölme içinde bu değişken yeniden verilir.
 - `useAtLeast('lg')` web'de pencereye bakar ve sunucuda `false` döner. Yalnızca düzen seçerken kullanılır, bileşen kendi kabına bakar.
 - `useAtLeast('md', 'height')` iki platformda da ekranın boyunu sorar. Yatay telefonda büyük çizim küçülür ya da yana geçer, ana buton görünür kalır.
+- Alta yapışan çubuğun içi `var(--ds-bar-width, var(--ds-size-content-default))` genişliğinde durur. Bu değişkeni `SafeAreaScreen` verir: `width="wide"` ekranda çubuğun içi, içerikle aynı iki kenarda başlar ve biter.
 - Alta yapışan her web bileşeni `usePinned` kullanır: çubuk kendi boyunu ölçer ve sayfaya bildirir, klavyeyle gelinen yer altında kalmaz.
 
 ### Hazır parçalar
@@ -134,19 +136,21 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 | `useSection`, `SectionArrow`, `ds-section__panel` | Açılıp kapanan bölüm. Kapalı içerik sayfada aranınca bulunur |
 | `useEdges(ref, yön)` | Kayan kutunun hangi yana devam ettiğini söyler |
 | `useDragAway` | Kutuyu iterek kapatma: Sheet ve Toast |
+| `moving(seçici, { opens, wraps })` | Sonradan gelen, giden ve yeri değişen öğenin hareketi. `opens`: kabın boyu da kayarak değişir, altındaki buton zıplamaz. `wraps`: satır değiştiren etiket öbürlerinin üstünden geçmez |
+| `toStart`, `showInMiddle` | Parçayı yalnızca kendi kayan kutusunda görünür yapar. `scrollIntoView` kullanma: çerçevenin durduğu sayfayı da kaydırır |
 | `SliderBox` | Slider ve RangeSlider'ın şeridi |
 | `Scrubber`, `PlayButton`, `JumpButton` | Ses ve video oynatıcısının ortak parçaları |
 | `WordFace`, `FaceBadge`, `Flip`, `LetterBox` | Oyunların kart yüzü, durum damgası, dönen kart, harf kutusu |
-| `useMoment(key, süre)` | Bir kez oynayan uzun hareket. Aynı `key` bir daha oynamaz |
+| `usePlaying(key, süre)` | Bir kez oynayan uzun hareket. Aynı `key` bir daha oynamaz |
 | `Announce` | Ekran okuyucuya tek cümle |
 | `Slide` | Seçilenin altında kayan zemin |
 | `useDisabled(disabled)` | Kapalı bir `Fieldset` içindeki kontrol de kapanır |
 | `useScope()` | Gövdeye çizilen katmana tetikleyicinin modlarını taşır |
-| `useEffects()` | `sound(ad)`, `haptic(ad)` |
+| `useMoment()` | Anı isteyen işlev: sesi ve titreşimi oynatıcı verir |
 | `ds-hidden` | Yalnızca ekran okuyucunun okuduğu yazı |
 | `ds-fade`, `ds-rise`, `ds-settle`, `ds-slide-up`, `ds-turn` | Ortak anahtar kareler |
 
-Native'de aynı adlı karşılıkları vardır. Ayrıca: `announce(text)`, `useAnnounceChange(text)` (butonun değiştirdiği değer okunur), `moveFocus`, `EmblemPrint`, `rise`, `settleFrom`, `slideUp`, `fade`.
+Native'de aynı adlı karşılıkları vardır. Ayrıca: `announce(text)`, `useAnnounceChange(text)` (butonun değiştirdiği değer okunur), `moveFocus`, `EmblemPrint`, `rise`, `settleFrom`, `slideUp`, `fade`. Gelen, giden ve kayan öğe `useMoves` ve `MovingGroup`, boyu kayarak değişen kap `Opening`, sırası değişen liste `useShuffle` alır. Kayan ekrandan bir yeri göstermesi `RevealContext` ile istenir: `reveal(parça)`, `reveal(parça, 'start')`, `reveal(parça, 'middle')`.
 
 Davranışı zor olanlar `react-aria-components` alt yolundan gelir: `import { Select } from 'react-aria-components/Select'`. Hangileri olduğu ve kendi eklememiz gerekenler: `docs/decisions/0004-web-davranis-katmani.md`. Denenmiş örnekler `docs/olcumler/davranis-katmani/src/` içinde. RAC'ın `className` ve `data-*` durumlarını bizim sınıf adlarımızla kullan. RAC kendi olay adını kullansa da bizim prop adımız `onPress` kalır. Yeni bir alt yol alırsan `packages/react/vitest.config.ts` içindeki `behaviors` listesinde olduğuna bak; yoksa test sırasında "Vite unexpectedly reloaded" hatası çıkar.
 
@@ -167,7 +171,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
   const t = useTokens();
   const fitItem = useFitItem();
   return (
-    <PressBox ref={ref} testID={testID} onPress={onPress} inactive={disabled} sound="select" pressedFill={t.chip.pressed} radius={t.chip.radius} touch={{ height: t.chip.height[size] }} {...pressedState(selected)} style={[fitItem, { minHeight: t.chip.height[size], backgroundColor: t.chip.fill }, style]}>
+    <PressBox ref={ref} testID={testID} onPress={onPress} inactive={disabled} moment="select" pressedFill={t.chip.pressed} radius={t.chip.radius} touch={{ height: t.chip.height[size] }} {...pressedState(selected)} style={[fitItem, { minHeight: t.chip.height[size], backgroundColor: t.chip.fill }, style]}>
       …
     </PressBox>
   );
@@ -180,7 +184,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - **Dizinin içinde** kök öğe `useRowItem()` alır: yan yana dizide daralır, hizalı dizide kabını aşmaz. Yazısı kadar duran parça (çip, etiket, bağlantı) `useFitItem()`, yazılan kutu ve kaydırıcı `useWideItem()` alır. `fit-content` telefonda çalışmaz.
 - **Kendi sınırı olan parça** `useUpTo(sınır)` alır. `width: '100%'` ile sayı olan `maxWidth` birlikte yazılmaz: iç içe dizide parça ekrandan taşar.
 - **Satırda kalan yeri alan yazı** `restOfRow` alır, `flex: 1` almaz: hizalı kapta harfler alt alta iner. Sarılan satırda büyüyen yazıya `flexShrink: 0, maxWidth: '100%'` yazılır, yoksa satır bölünmez.
-- **Kap kırılımı** `useAtLeast('md')`. Kendi kabını ölçen bileşen `useContainer()` ve `ContainerScope` kullanır.
+- **Kap kırılımı** `useAtLeast('md')`. Kendi kabını ölçen bileşen `useContainer()` ve `ContainerScope` kullanır. Web'de aynı ad pencereye bakar: ekranın düzenini iki platformda aynı yerde seçmek için karar, menünün ve geçişin dışında verilir.
 - **Roller:** `role`, `aria-label`, `aria-selected`, `aria-checked`, `aria-expanded`, `aria-disabled`, `aria-busy`, `accessibilityHint`. Duyuru `announce(text)`, imleç taşıma `moveFocus(ref.current)`.
 - **Dokunma alanı** `hitSlop`: `PressBox touch={{ width, height }}` kendisi hesaplar.
 - **Hareket** Reanimated'in CSS motorunda, web'dekiyle aynı token'larla: durum değişince `transition(t.motion.state, 'opacity')`, ekrana girince `animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])`. Anahtar kareyi `fromTokens` içinde ya da modül düzeyinde kur; her çizimde yeni nesne hareketi baştan başlatır. `useSharedValue` yalnızca parmağı izleyen harekette. `setState` ile kare kare hareket yok.
@@ -202,7 +206,7 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 
 - Bileşenin ölçüsü, köşesi, boşluğu, zemini, kenarı ve yazısı burada adlanır. Böylece tek satır değişince iki platform birlikte değişir.
 - **Renk** yalnızca anlamsal ada bağlanır: `{fill.primary.default}`. Ham renk yazılmaz, her modda aynı ad kullanılır.
-- **Ölçü** anlamsal ada bağlanır: `{space.sm}`, `{size.control.md}`, `{radius.card}`. Karşılığı yoksa ölçekten sayı: 0, 2, 3, 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 72, 80, 96, 120, 128, 160, 192, 200, 240, 280, 320, 360, 400, 480, 560, 600, 640, 680, 720, 840, 960, 1280.
+- **Ölçü** anlamsal ada bağlanır: `{space.sm}`, `{size.control.md}`, `{radius.card}`. Karşılığı yoksa ham ölçeğe: `{ref.size.280}`. Sayı elle yazılmaz. Basamaklar: 2, 3, 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 72, 80, 96, 120, 128, 160, 192, 200, 240, 280, 320, 360, 400, 480, 560, 600, 640, 680, 720, 840, 960, 1280.
 - Süre, eğri, geçiş ve yazı stili yalnızca takma addır. Çoğu bileşen `motion.*` adını doğrudan kullanır, kendi token'ını açmaz.
 - Aynı ad iki dosyada geçemez, kullanılmayan token açılmaz.
 - Metin ve zemin çiftleri `packages/tokens/tokens/contrast.json` içinde ölçülür. Yeni bir çift açtıysan istek olarak yaz.
@@ -230,7 +234,8 @@ Ağır kalkar, hızlı basar, iz bırakır.
 | Damga | `motion.stamp-lift`, `stamp-press`, `stamp-ring` |
 | Sırayla gelme | `delay.segment`, `pair`, `bar`, `letter`, `step` |
 
-- Yalnızca `transform` ve `opacity` canlanır. Yükseklik, genişlik, renk ve `clip-path` canlanmaz.
+- Yalnızca `transform` ve `opacity` canlanır. Yükseklik, genişlik, renk ve `clip-path` canlanmaz. İki yazılı istisna vardır, nedeni satırın üstüne yazılır: boyu içeriğiyle değişen kap (`opens`, `Opening`) ve yerinde duran parçanın boyası ([0011](decisions/0011-hareket-ve-tofy.md)).
+- Sonradan gelen parçanın altında başka bir şey duruyorsa yeri birden açılmaz: alttaki buton parmağın altından kaçar.
 - `settle` eğrisi yalnızca konum, dönme ve boyutta; `opacity` ile kullanılmaz.
 - Giren parça iki animasyonu birlikte alır: `animation: ds-rise var(--ds-motion-open), ds-fade var(--ds-motion-fade)`. Azaltılmış harekette ilki 0 ms olur, 150 ms'lik belirme kalır. `both` yazma: hareket bitmiş sayılmaz, testler ve denetim beklemede kalır. Gecikmeli hareket `backwards`, zincirin sonraki halkaları `forwards` alır.
 - Anahtar karenin içindeki eğri `token(ease.press)` diye yazılır. Chromium orada `var()` okumaz.
@@ -241,24 +246,34 @@ Ağır kalkar, hızlı basar, iz bırakır.
 
 ## Ses ve titreşim
 
-| İş | Ses | Titreşim |
-|---|---|---|
-| Ana buton | `button` | `press` |
-| Öbür butonlar, satır, sekme | `tap` | `tap` |
-| Şık, seçilebilir kart, etiket | `select` | `tap` |
-| Geri | `back` | `tap` |
-| Anahtar | `switch-on`, `switch-off` | `tap` |
-| Kart çevirme, eşleşme, harf, nesne | `card-flip`, `match`, `letter`, `object-found` | `tap` |
-| Damga, parmak, mürekkep | `stamp`, `skill-reading`…, `ink` | `stamp` |
-| Doğru, henüz değil, ipucu | FeedbackBar ister | FeedbackBar ister |
+Bileşen ses ya da titreşim adı vermez, bir **an** ister. Görüntü, ses ve titreşim aynı anda oradan başlar. Hangi anın hangi dosyayı çaldığını marka söyler; karşılığı olmayan an sessiz geçer ([0016](decisions/0016-an-ve-oynatici.md)).
 
-Bileşen dosya çalmaz, yalnızca adını verir. Sesin söylediği her şey ekranda da görünür.
+| İş | An |
+|---|---|
+| Ana buton | `press` |
+| Öbür butonlar, bağlantı, satır | `tap` |
+| Şık, seçilebilir kart, sekme, kutu | `select` |
+| Geri | `back` |
+| Anahtar | `switch-on`, `switch-off` |
+| Kaydırıcının adımı, sürüklenen kart | `step` |
+| Basılı tutunca açılan menü | `hold` |
+| Kelimeyi çalan buton | `listen` |
+| Geri alınamayan işin onayı, yetişkinde | `danger` |
+| Kart çevirme, eşleşme, harf, nesne | `card-flip`, `match`, `letter`, `object-found` |
+| Damga, dolan parça, mürekkep | `stamp`, `skill-reading`…, `ink` |
+| Doğru, henüz değil, ipucu | `correct`, `not-yet`, `hint`. `FeedbackBar` ister, şık istemez |
+
+- Basılan parça anı prop ile alır: `usePress({ moment: 'select' })`, `<PressBox moment="select">`.
+- Basıştan sonra gelen an `useMoment()` ile istenir ve hareketin vurduğu kareyi bekler. Süreler `packages/core/src/logic/timing.ts` içindedir, token'dan üretilir.
+- Kendiliğinden olan ve kaydırılan hiçbir şey titremez.
+- Sesin söylediği her şey ekranda da görünür.
 
 ## Görünüş
 
 TofyGo bir yolculuktur: büyük tek renkli yüzeyler, köşeden taşan dev pati izi, kalın ve sıcak başlık, sade beyaz kart. Bileşen küçük kutucuklarla dolu bir panel gibi görünmez.
 
-- **Boşluk cömerttir.** Kart içi 24, kartlar arası 16, bölümler arası 32 ve üstü.
+- **Boşluk cömerttir.** Kart içi 24, kart içindeki satırlar 16, kartlar arası 32, bölümler arası 48. Adları sırayla `space.md`, `sm`, `lg`, `xl`. Bir seçimin basılan kartları tek gruptur, 16 px arayla durur.
+- **Biçimi marka seçer.** Tek satırlık buton ve alan `shape` alır; web'de `usePill(shape)` sınıfı, native'de `usePill(shape, boy, köşe)` köşeyi ve yan payı verir. Köşeyi elle yazma, hikâyeye `Pill` örneği ekle.
 - **Tek vurgu.** Ekranda en fazla bir Street Light alanı ve tek ana buton.
 - **Biçim pati izinden gelir:** yastık gibi yumuşak zemin, parmak gibi damla, damga gibi hafif eğim. Yeni bir süs uydurma.
 - **Durum hep üç şeyle anlatılır:** ikon ya da biçim, kelime ve renk. Gri tonda da ayırt edilir.
@@ -313,6 +328,28 @@ export const Overview: Story = { render: () => <Stack gap="lg">…</Stack> };
 - **Hâl sırası** (duran, üzerinde, basılı, odaklı, kapalı, bekleyen) bileşenin kendi stilinden çizilir. Basılan ya da yazılan yeni bileşen `apps/docs/src/doc/states.ts` listesine eklenir.
 - **Hareket anının** her token'ı vardır; belgedeki kod o token'lardan kurulur.
 
+Sayfanın çizimleri gerçek bileşenden ve koddan üretilir. Elle çizim, ekran görüntüsü ve elle tutulan liste yoktur; yeni bileşen bunları kendiliğinden alır:
+
+| Sayfadaki parça | Nereden gelir | Yazarken |
+|---|---|---|
+| İlk ekran | `when`, `whenNot` ve ilk hikâye | Satır kısa olsun. Örnek ile "ne zaman" 390×844 ve 1280×800 ekranda kaydırmadan görünür |
+| Parçaları (`anatomy.tsx`) | `anatomy.parts` | `selector` o parçayı çizen öğeyi gösterir. Aynı seçiciler ölçü çiziminde ve token izinde de kullanılır. Sığmayan çizim küçülmez: önce bütün satırı alır, sonra yana kayar |
+| Ölçüler (`measure.tsx`) | Çizilmiş bileşen tarayıcıda ölçülür, token adı o özelliği yazan kuraldan okunur | Ölçülecek kutusu olmayan bileşen nedenini `measure-read.ts` içindeki `unmeasurable` listesine yazar |
+| Tek bakışta (`glance.tsx`) | Prop tipleri, `sizes.ts`, `states.ts` | `variant`, `tone`, `status`, `kind`, `state` satır olur. Cümlesi olmadan çizilmeyen değer `looks.ts` içine eklenir |
+| Token izi (`token-trace.tsx`) | Bileşenin stilindeki `var(--ds-…)` ve `meta.json` | Değer token'dan okunuyorsa zinciri de görünür. `--_ad` ara değişkenleri izlenir |
+| Ses ve titreşim (`moments.tsx`) | Koddaki `moment('…')`, `usePress({ moment })` ve `moment="…"`; süreler ses listesinden | Ayrıca yazılmaz. Anı bir `use…` kancası istiyorsa örnek (`X.example.tsx`) o kancayı kullanır |
+| Harita, Bağlar (`graph.ts`, `lineage.tsx`) | İçe aktarmalar ve stiller | Paylaşılan iç parça `internal/ad.tsx` ya da `internal/ad.css` dosyasıdır; araç işlevleri haritaya girmez |
+| Kod (`code.tsx`) | `X.example.tsx` | Geniş yerde iki platform yan yana, darda sekmedir. Öbüründe bulunmayan satır işaretlenir |
+
+Sayfaya kendi bölümünü ekliyorsan:
+
+- `<Section id title short>`: `id` kalıcı bağlantıdır (`#kod`), değişmez. `short` yapışkan gezintide yazan addır, en çok iki kelime.
+- İkincil ayrıntı `<More title>` içine girer. Kapalıyken de sayfada aranınca bulunur. Telefonda uzayan liste `<Folded>`, uzun sahne `<Peek>` ile kısalır.
+- Token adı `<TokenLink id>`, sayfa adı `<DocLink to>` ile yazılır. Denetim, bağlantının gittiği yerin var olduğuna da bakar.
+- Prop açıklaması adını tekrar etmez. `align` için "Yazının hizası." yazmak boş satırdır; hangi değerin ne zaman seçileceği ya da verilmeyince ne olduğu yazılır.
+
+Metinde:
+
 - Hiç kod bilmeyen bir ürün yöneticisi de anlasın: kısa cümle (en çok 22 kelime), düz kelime. Önce ne olduğu, sonra nedeni.
 - "Ne zaman kullanılmaz" satırı yerine ne kullanılacağını söyler.
 - **Doğru ve yanlış** en az üç çift. Gerçek hata olur, karikatür olmaz: bu sistemi kullanan birinin gerçekten yapacağı yanlış. `why` nedenini anlatır, kuralı tekrar etmez.
@@ -353,10 +390,12 @@ Test bir kuralı anlatır ve adı Türkçe bir cümledir: "ilk yanlışta doğru
 
 ## Ekran kurarken
 
-Altı örnek `apps/docs/src/screens/` içindedir. Hepsi tek dosyadır ve iki platformda çalışır.
+Örnekler `apps/docs/src/screens/` içindedir. Hepsi tek dosyadır ve iki platformda çalışır.
 
 - Dış kap `SafeAreaScreen`. Yetişkinin geniş ekranında `width="wide"`.
 - Alttaki ana iş `footer` ile verilir: `ActionBar`, `FeedbackBar` ya da `NavigationBar`.
+- Telefon ve geniş ekran düzeni aynı öğe ağacıyla kurulur, yalnızca dizilişi değişir. İki ayrı ağaç yazılırsa telefon çevrilince ekran yeniden kurulur: odak, açık bölüm ve yarım kalan yazı gider.
+- Şıklar ekranın ortasında duruyorsa `FeedbackBar`'a `keepSpace` verilir. Çubuk kapalıyken de yerini tutar, gelince şıklar kıpırdamaz.
 - Sorudan soruya geçerken `useAnswerFlow({ questionId })` verilir, `key` gerekmez.
 - Lila ve renkli yüzeyde ikinci iş `quiet` butondur. Ana buton yine tektir.
 - Tofy'nin karesinde saydam pay vardır. `sm` Tofy'nin yanında `Stack gap="none"` kullanılır.
@@ -368,6 +407,7 @@ Altı örnek `apps/docs/src/screens/` içindedir. Hepsi tek dosyadır ve iki pla
 - Esnek kutudaki yazıya `min-inline-size: 0` verildi, iki kat yazıda kelime harf ortasından bölündü. Doğrusu: kaba `flex-wrap: wrap`, yazıya `flex: 1 1 0%; min-inline-size: auto; max-inline-size: 100%`. Yazının kabı ızgaraysa `minmax(0, 1fr)` en uzun kelimeyi gizler, `flex-direction: column` kullanılır. Alta inecek yer yoksa `internal/whole.tsx` yazıyı küçültür. `node scripts/audit.ts --rules word` ölçer.
 - Native'de sarılan satırın hücrelerine taban 0 verildi (`flex: 1`), ikinci satır kabın dışına düştü. Hücreler sığmıyorsa her birine kendi en az eni `width` ile verilir (`NavigationBar`).
 - Native'de ölçüden gelen genişlik `flexBasis` ile verildi, ilk düzenden sonra okunmadı. `width` ile verilir (`internal/container.tsx`, `equalPart`).
+- Yan yana dizinin ortak kuralı değişti, birim testleri geçti, dört bileşenin görünüşü bozuldu: avatar bir noktaya indi, kapalı taşın kenarı kayboldu. Ortak bir kural değişince bütün hikâyelerin önceki ve sonraki görüntüsü karşılaştırılır (`scripts/visual.ts`), birim testi yetmez.
 - Sayı ile birimi iki satıra düştü ("10 / MB"). Araya bölünmez boşluk (`\u00a0`) konur.
 - Sekmenin kimliği gösterilen addan üretildi. Addaki boşluk `aria-controls`'u bozdu: kimlik sıra numarasıyla kurulur.
 - Küçük boyun dokunma alanı kayan bir kutuda kesildi. Pay kutunun kendi dolgusuna konur.

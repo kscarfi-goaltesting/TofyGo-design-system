@@ -25,8 +25,6 @@ Dialog, Select ve Calendar gibi bileşenler odak, klavye, dokunma ve ekran okuyu
 
 **Radix dersen** sınır 120 KB, soru ekranında 48 KB olur. O zaman Calendar, DatePicker, TimePicker, Combobox ve TagInput'un klavye ve ekran okuyucu davranışını biz yazarız. 110 KB kesinse tek aday Radix'tir ve o da sınırdadır.
 
-Bu seçim Faz 1'i durdurmaz: Faz 1'deki 13 bileşenin hiçbiri bu katmanı kullanmıyor.
-
 ## Dört yol
 
 Yalnızca JavaScript, gzip ile sıkıştırılmış, React hariç. Basit kontroller dört yolda da yerel HTML.
@@ -97,7 +95,7 @@ Radix'te kalan üç test son satırdandır: Dialog, Select ve DropdownMenu kapan
 
 - **İlk üç satır yalnızca JavaScript'i sayar.** Stiller ve token CSS'i (15 KB) ayrı sınırdadır. Üç sınırın toplamı 215 KB'tır.
 - **Ölçü gzip'tir:** düzey 9, esbuild ile küçültülmüş, React hariç. Görev dosyasının denetlenebilen boyutları da gzip çıkıyor. brotli bu sayılardan yüzde 11-17 küçüktür.
-- **Tofy'nin oynatıcısı bu sayıların dışındadır** ve Tofy ekrana gelince yüklenir. `lottie-web` hafif sürümü 46 KB, markanın `tofy.js` dosyası 20 KB. Hangisi olacağı Faz 2'de ölçülür. Radix seçilse de bu yük aynıdır.
+- **Tofy'nin oynatıcısı bu sayıların dışındadır** ve Tofy ekrana gelince yüklenir. `lottie-web` hafif sürümü 46 KB, markanın `tofy.js` dosyası 20 KB. `lottie-web` seçildi ([0013](0013-tofy-oynatici.md)). Radix seçilse de bu yük aynıdır.
 
 ### İlk ölçüm: 24 Aralık 2026
 
@@ -146,7 +144,7 @@ Sayılar derlenmiş paketten geliyor, betik `packages/react/build/size.ts`. Her 
 
 ## Kararı ne değiştirir
 
-- **Faz 3 başlarken gerçek cihaz denemesi yapılır.** Dialog, Sheet, Select, Popover ve TimePicker, iPhone'da VoiceOver ve Android'de TalkBack ile denenir. Bunun için bir iPhone ve bir Android telefon gerekir.
+- **Gerçek cihaz denemesi açık duruyor.** Dialog, Sheet, Select, Popover ve TimePicker, iPhone'da VoiceOver ve Android'de TalkBack ile denenmeli. Bunun için bir iPhone ve bir Android telefon gerekir; bu ortamda yoktu.
 - **React Aria orada sorun çıkarırsa karar yeniden açılır.** Prop tipleri `core` içinde durduğu için uygulamanın kodu değişmez.
 - **Geçiş parça parça yapılabilir.** İçteki katman pencerenin içindeki kaba çizilince iki kütüphane iç içe çalıştı: 6 davranıştan bir yönde 5'i, öbür yönde 6'sı. Kap verilmeyince 2'si ve 1'i çalışıyordu. Kalan sorun Escape'tir: liste ile pencereyi birlikte kapatıyor.
 - **Geçiş dışında tek kütüphane kullanılır.** İkisini birden taşımak boyutu büyütür.
@@ -162,5 +160,5 @@ Sayılar derlenmiş paketten geliyor, betik `packages/react/build/size.ts`. Her 
 ## Denetim
 
 - Testler, dört yol ve tahminin hesabı depoda: `docs/olcumler/davranis-katmani`. Yukarıdaki boyut, davranış ve hız ölçümleri oradaki `sonuc-*.json` dosyalarındandır.
-- Faz 3'te bu testler gerçek bileşenlere taşınır. Dışına dokunma testi, alttaki butona basılırsa kalır.
+- Aynı davranışlar bileşenlerin kendi testlerinde de sınanır, üç tarayıcıda. Dışına dokunma testi, alttaki butona basılırsa kalır.
 - `pnpm verify` dört bütçeyi de ölçer, aşan derlemeyi durdurur. Boyut, paketin kurulduğu boş projede de ölçülür; dil süzgeci çalışmazsa orada görünür.

@@ -2,7 +2,145 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
-## Son tur (25 Aralık)
+## Son tur (25-28 Aralık)
+
+**Zamanlayıcıya güvenmeyip saate de sorduk.** Tofy iki hareket arasında 400 ms nefes alır. Süre dolunca zamanlayıcı haber veriyor, kod bir de saate bakıyordu. İki sayaç aynı ana bakmaz: zamanlayıcı bir milisaniye erken çalınca karakter sıradaki hareketi hiç oynatmıyordu. Öbür markaların testinde bir kez düşen testi ölçünce gördüm. Kural: ara sıra düşen test yinelenip geçilmez, nedeni ölçülür.
+
+**Sözleşme tek alanla denenmişti.** Formun zorunlu alan denetimini metin alanıyla yazdım, testi de onunla geçti. Sayı, tarih, saat, etiket ve liste alanlarında form boşken de gidiyordu. Bunu, örnek ekrana olmayan bir tarih yazıp hemen kaydedince gördüm. Kural: bütün alanların tuttuğu bir söz, bütün alanlara tek tabloda sorulur; adı olanla olmayan ayrı ayrı.
+
+**Bizim tarayıcı kusuru örtüyordu.** Alçak ekranda takvim, seçili günü göstererek açılsın diye paneli kaydırdım ve test geçti. Safari ve Firefox'ta gün görünmüyordu. Panel ölçülürken bir an büyüyor; bu iki tarayıcı kaydırılan yeri unutuyor, Chromium hatırlıyor. İlk iki düzeltmem tahmindi, ikisi de tutmadı. Nedeni, ölçümü o tarayıcılarda koşunca gördüm. Kural: yalnızca bir tarayıcıda düşen test önce o tarayıcıda ölçülür, sonra düzeltilir.
+
+**Kapanan pencere işi iki kez yaptı.** Pencere kapanırken içi boşalmasın diye son açık hâlini ekranda tuttum. Butonun işi de o hâlle birlikte kaldı: giderken ikinci kez basılınca iş yinelendi. Pencerenin kendi testi geçiyordu, bütün testler koşunca çıktı. Kural: bir parça ekranda bekletiliyorsa basılıp basılamadığı da sorulur.
+
+**Tek başına doğru duran parça, komşusuyla bozuldu.** Her bileşen kendi sayfasında temizdi. Bir butonun yanına konunca metin alanı 40 piksele, bekleme satırı sıfıra indi. Bunu ancak bütün parçaları kullanan bir ekran yazınca gördük. Kural: bileşen yalnız başına değil, bir komşuyla da ölçülür.
+
+**Dışarıdaki bileşenin ölçüsü içeriye sızdı.** Stil dosyalarındaki özel değişkenler iç içe bileşenlere miras kalır. Aynı kısa adı kullanan iki bileşenden içtekisi dıştakinin genişliğini aldı ve 466 piksel taştı. Kural: bileşen okuduğu her özel değişkeni önce kendi kökünde kurar. Artık bir deneme bunu bütün bileşenlerde arıyor.
+
+**İçe aktarması unutulan bir satır yedi testi düşürdü.** Bir bileşene yeni bir ölçü ekledim, testini yazdım, koşturmadan öbür işe geçtim. Kural: kod değişince önce tip denetimi koşar, test ondan sonra yazılır.
+
+**Belge yapmadığımız bir şeyi söylüyordu.** Duyuru şeridinin sayfası "kaydırınca sayfayla birlikte gider" diyordu, telefonda yerinde kalıyordu. Cümle web'e bakılarak yazılmıştı. Kural: davranış cümlesi iki platformda da denenmeden yazılmaz.
+
+**Kırk birinci ses çalmadı.** Android emülatöründe markanın 54 ses dosyasını art arda açtım; 41. ve 42. açılmadı. Android bir uygulamaya 40 ses kanalı verir. Bıraktığımızı sandığımız oynatıcılar yalnızca listeden siliniyordu, kanalları açık kalıyordu. Testlerimiz bunu göremedi, çünkü sahte telefon `remove()` çağrısını bırakma sayıyordu. Kural: sahte cihazın her davranışı kitaplığın kaynağından okunur, adından tahmin edilmez.
+
+**Görüntü ile ses iki ayrı saatle yürüyordu.** Tofy yürürken ayağı yere sesten önce basıyordu, bazen 50 ms. Ses, çizim yerine konunca kurulan bir zamanlayıcıdan sayılıyordu. Çizimin kendi saati ise kurulurken de işliyordu. Ses şimdi vuruşun çizildiği karede başlıyor. Kural: iki şey aynı anda olacaksa ikisi de aynı saatten okunur.
+
+**Sahte saat gerçeğe dönünce çizim durdu.** Zaman çizgisi testlerinde ilk hareketten sonraki dokuz hareket hiç yürümedi. Ürün doğruydu. Test sahte saati, çizimin beklediği kare gelmeden kapatıyordu. Kural: test, kurduğu saati bırakmadan önce o saatle çalışan her şeyi durdurur.
+
+**Eski önizleme yeni kusur gösterdi.** Bir sayfanın açılmamasını makinenin yüküne bağladık. Önizleme, eklentisi değişmeden önce açılmıştı ve eski kuralla çiziyordu. Kural: açılmayan sayfanın önce kendi hatası okunur; eklenti dosyası değişince önizleme yeniden başlatılır.
+
+**Yeni denetim önce kusurlu derlemede koşar.** Ekran kartlarının küçük çizilmesini arayan kural önce resmin kutusunu ölçüyordu ve eski kusuru görmedi. Çizilen genişliği ölçünce on kartı yakaladı. Kural: denetim önce kusurun durduğu derlemede düşmeli, sonra yenisinde geçmelidir.
+
+**Görünmeyen kopya kusur sanıldı.** Bölünen kelimeyi arayan kural, sayfada görünmeyen bir kopyayı da sayıyordu. Kural: bulgu rapora yazılmadan önce ekranda görülür.
+
+**"Hiçbir ekranda yok" demek de bir iddiadır.** Örnek ekranlarda parçayı adıyla aramak yanıltıyordu: kullandığımız kitaplığın da `Popover` adlı bir parçası var. Kural: bir şeyin olmadığı, ikinci bir yolla da sınanır.
+
+**Dar yerde daralan, butonun kendisiydi.** Bantta buton yazının hizasından başlasın diye verilen pay butonu sıkıştırıyor, kelimesini ortadan bölüyordu. Şimdi pay daralıyor. Kural: yer yetmeyince neyin küçüleceği baştan yazılır; okunan şey en son küçülür.
+
+**Ortak dosyadaki düzeltme üç kez silindi.** İki kişi aynı dosyaya aynı anda yazınca sonra kaydeden öncekini sildi. Kural: ortak dosyaya küçük betikle, oku, değiştir, yaz diye girilir; ayrı iş ayrı işleve konur.
+
+**Denetim hiçbir şeyi denetlemiyordu.** Stil dosyasındaki iç adlar kısaltılınca görünüş aynı mı diye her sayfayı iki kez çektim ve hepsi aynı çıktı. Sonuca "kısaltılan ad 0" yazmıştı: yanlış yazılmış bir kalıp bütün adları koruyordu. Kural: karşılaştırma, gerçekten fark yaratıp yaratmadığını da yazar; sıfırsa sonuç sayılmaz.
+
+**Tarayıcının kendi balonu butonu örtüyordu.** Firefox testi "Save"e basıyor, form gitmiyordu. Testi üç kez yanlış yerden düzelttim: önce iletiyi, sonra hareketi bekledim. Sorun testte değildi. Firefox kendi hata balonunu, değer yazma olayından önce düzelmemişse açık bırakıyor. Kural: bekleme eklemek iki kez işe yaramadıysa sorun zamanda değildir.
+
+**Bir dokunuş iki kez içeri soktu.** Şehir penceresinde hareketin bitişi ile dokunuş aynı ana denk gelince ekran iki kez açılıyordu. Yavaş bir makinedeki test bunu bir kez gösterdi. Kural: iki yoldan bitebilen her iş, bittiğini ilk satırında sorar.
+
+**Ekran kaydı olmayan bir kusur gösterdi.** Yük altındaki bilgisayar, kayan alan ile açılan kutuyu iki ayrı kareden birleştirmişti. Aynı anı sayfanın içinden ölçünce ikisi birlikte gidiyordu. Kural: iki parçanın birlikte hareket edip etmediği görüntüden değil, sayfanın kendi saatinden okunur.
+
+**Kapalı bir deneme, ürün değişince eskidi.** Kabul denemesi "ad yazılınca hata satırı kalkar" diyordu; satır artık kalıyor ve tik alıyor. Ürün doğruydu, deneme düştü. Kural: davranış değişince onu anlatan deneme aynı gün değişir.
+
+**Yardım eden kural, işi biten parçada zarar verdi.** Alttan gelen çubuk basılan şıkkı örtmesin diye ekran onu yukarı kaydırıyor. Aynı kural sözü bitmiş mikrofona da uygulandı ve konuşma ekranı 205 px kaydı, kapatma butonu ekrandan çıktı. Kural: basılan şey görünür kalır, işi biten şey için ekran oynamaz.
+
+**Ayrı ayrı doğru olan iki hareket üst üste bindi.** Sıralanan kartların her biri yeni yerine düzgün kayıyordu, ama yolun ortasında hepsi tek yığına giriyordu. Kural: listede hareket öğeye değil listeye bakılarak seçilir; birbirinin üstünden geçecek öğe kaymaz, yeni yerinde belirir.
+
+**Yeri birden açılan ileti butonu parmağın altından kaçırdı.** İletinin belirmesi yumuşaktı, açtığı yer değildi. Kendi testinde yalnızca iletiye bakmıştım. Kural: gelen parçanın yanında, altında kalanın kaç piksel ve kaç karede oynadığı da ölçülür.
+
+**Gizli çizim gerçek iş yapıyordu.** React Aria, kapalı listeyi de görünmeyen bir ağaçta bir kez çiziyor. Odağın döneceği yeri saklayan kod orada da çalıştı ve odağı sayfaya verdi. Kural: katmanın içindeki kod, katman açık değilse hiçbir şey saklamaz.
+
+**İki platformda aynı ad, ayrı soru.** `useAtLeast` web'de pencereyi, native'de kabı soruyor. Ekranın düzenini menünün içinde seçince web'de yazı bir harflik sütuna indi, native doğru durdu. Kural: ekranın düzeni menünün ve geçişin dışında seçilir, iki platformda sekiz boyda görüntüye bakılır.
+
+**Telefonda satır kendiliğinden daralmaz.** Şehir penceresi satırda kendi enini koruyor, yanındaki yazı sıfıra iniyordu. Tarayıcı bunu kendisi yaptığı için web'de görünmedi. Otuz sekiz parça aynı dar satırda ölçüldü, başka örneği çıkmadı. Kural: sabit enli her bileşen dar satırda, yanında uzun yazıyla ölçülür.
+
+**Kaydırma payı olmayan boyda ölçüm hiçbir şey kanıtlamadı.** Yeni sorunun başından açılıp açılmadığına 480 px yükseklikte baktım, sorun görünmedi: ekran zaten kaymıyordu. 360 px'te yeni soru öncekinin kaydığı yerde açıldı. Kural: ölçüm, kusurun çıkabileceği bir düzende yapılır.
+
+**`scrollIntoView` çerçevenin dışını da kaydırdı.** Haritadaki durağı ortaya getirirken belge sayfası da yerinden oynadı. Artık parça yalnızca kendi kayan kutusunda kaydırılır.
+
+**Test, ilk kare çizilmeden ekranı değiştiriyordu.** Dört hareket testi bir koşuda geçti, sonrakinde düştü. Kapla birlikte gelen parça ile sonradan gelen parçayı ilk kare ayırıyor; hızlı makinede o kare daha gelmemişti. Test yardımcısı artık ilk kareyi bekler, çünkü çocuk da görmediği ekranı değiştiremez.
+
+**Örneklerdeki butonlar süs olmuştu.** Belgede "Close", "Remove" ve "Bring it back" hiçbir şey yapmıyordu, çünkü örneğin durumu yoktu. Kural: canlı örnekteki her buton sonucunu gösterir; denetleyen kişi hepsine basar.
+
+**Safari'de bütün testler tek satır yüzünden düştü.** Testler, çizmeden önce markanın fontlarını yüklüyor. Yedek font yalnızca bilgisayarda varsa yüklenir, Safari'de yoktu ve bekleyen satır hepsini durdurdu. Kural: olmayabilen bir şey, hepsi birden beklenenlerin arasına konmaz.
+
+**Test tam sınırdaki sayıyı seçmişti.** Üç test burada geçti, GitHub'da öbür markalarda düştü. Aynı font orada 1 ile 2 piksel farklı ölçülüyor, kap da tam o kadar yer bırakıyordu. Kural: test sınırın iki yanında, uzağında durur ya da yazının enini kendisi ölçer.
+
+**Ses adları değişti, kurulum denemesi eskisini aradı.** Paketteki dosyalara yeni ad verince yalnızca kodu taradım. Denemenin içinde elle yazılmış bir dosya yolu kalmıştı. Kural: ad değişince betiklerin içindeki yollar da aranır.
+
+**İki ölçü aynı anda gelir sanmıştım.** Telefon önizlemesinde dizinin yeni eni, butonun ölçüsünden 11 ms sonra geliyor. Arada yapılan çizim dar ölçüyü eski geniş ekrana yazdı ve buton bir daha ölçülmedi. Yalnızca yük altında, beş denemede bir çıkıyordu. Denetçinin adımlarını aynı sırayla yineleyip her ölçümü yazdırınca göründü. Kural: ara sıra çıkan kusur "geçici" sayılmaz, sırası yakalanana kadar yinelenir.
+
+**Tek başına Button büyümüştü, ben toplama bakıyordum.** Marka paketi ayrılınca logonun yolu, modülün başında çalışan bir hesap yüzünden her uygulamaya girdi. Kütüphanenin toplamı sınırın altındaydı, Button'ınki değildi. Kural: boyut değişince bütün sınırlar koşulur, yalnızca şüpheli olan değil.
+
+**Yazı tipi inmeden ölçen testler yavaş makinede düştü.** Aynı üç test burada geçiyor, GitHub'da düşüyordu. Yazı önce yedek fontla çiziliyor, ölçü ondan alınıyordu. Artık test ekranı markanın fontları inince çizer.
+
+**Hızlı makinede geçen hareket testi, yavaşında zamanı kaçırdı.** Test, hareketi durdurmadan önce odağı bekliyordu; o sırada hareket bitiyordu. Kural: önce hareket durdurulur, sonra beklenir.
+
+**İlk ölçü kalıcı sanılmıştı.** Telefon ekranı açılırken ya da dönerken kap bir an sıfır ene iniyor. O an ölçülen yazı hep dar kaldı: "Mon" ortadan bölündü, buton yazısı yarı boyda durdu. Üç ayrı bileşende çıktı. Kural: ölçü ya eni sınırsız bir yerde alınır ya da kap değişince yeniden alınır; test önce dar, sonra geniş kapla koşar.
+
+**%200 yazı denetimi yazıyı büyütmüyordu.** Native önizlemede ayar sayfa açılırken siliniyordu, denetim 821 hikâyede "sorun yok" dedi. Ayar düzelince gerçek kusurlar çıktı. Kural: denetçi neyi değiştirdiğini kendisi doğrular; yazı hiçbir hikâyede büyümezse düşer.
+
+**Sayıyı sabit yazan test eskidi.** Üretilen dosyadaki süre ve renk sayısını elle yazmıştım, bir token eklenince test düştü. Belgede de "44 renk" yazıyordu. Kural: sayılan şey sabit yazılmaz; sayı gerekiyorsa kaynaktan okunur.
+
+**Kısa nottan yazılan bulgu yanlış çıktı.** Üç bulgu satırını kendi özetimden yazdım, rapordaki ölçümle uyuşmuyordu. Kural: sayı, ölçümün kendisinden alınır.
+
+**Kuru sandığım komut gerçekten çalıştı.** `--yaz` bayrağı olmayan bir betiği deneme diye koşturdum, dosyaları değiştirdi. Kaybolan iş olmadı. Kural: betiğin başı okunmadan "kuru koşu" denmez.
+
+**Geçen denetim hiçbir şeyi ölçmüyormuş.** Native örnekler "yüzde 200 yazıda taşmıyor" diye geçiyordu. Oysa ayar sayfanın kök yazı boyunu değiştiriyor, native önizleme pikselle çiziyordu: ekranda tek harf büyümüyordu. Önizlemeye telefonun yazı boyunu verince 28 örnekte bölünen kelime ve taşan satır çıktı. Kural: bir denetim ilk kez geçince, ölçtüğü şeyin ekranda gerçekten değiştiğini gözle gör.
+
+**Tek sütunda ölçülen kayma yanılttı.** Yeni başlık fontunun satır kaymasını ekranın tek bir sütununda ölçtüm; harfin eğik kenarına denk gelen sütun yanlış sayı verdi. Kural: hiza, yazının birçok yerinde ölçülür ve ortancası alınır.
+
+**Eksik harf gözle görünmüyordu.** Pırpır'ın başlık fontunda Ş, ğ ve İ yoktu. Tarayıcı bu harfleri başka bir fontla tamamladığı için ekranda bir boşluk kalmadı, yalnızca ince duruyorlardı. Derleme artık fontun taşıdığı harfleri okuyor ve Türkçe harfi eksik olanı kabul etmiyor. Kural: font, ekrana bakarak değil, içindeki harf listesiyle denetlenir.
+
+**Toplu test komutunun dışında kalan paket sessizce bozuldu.** Günlük test komutum çizim paketini koşmuyordu. Ayrıca denediğimde 23 test düştü. Bir kısmı gerçek kusurdu: telefon resimlerinde saydam çizgi, ilk yükte gereksiz kod. Kural: "bütün testler" diyen komut, depodaki test klasörlerini kendisi sayar.
+
+**Kutunun eni aynı kaldı, içindeki değişti.** Buton grubu, sığıp sığmadığını kutunun boyu değişince ölçüyordu. Butonun yazısı uzayınca kutu aynı ende kaldı ve ölçü hiç yenilenmedi. Kural: ölçüm, kabın değil içindekinin değişmesine de bağlanır.
+
+**Sıra bekleyen denetimler rastgele seçiliyordu.** Ağır komutlar aynı anda en çok üç tane koşuyor. Boşalan yeri kim kaparsa o giriyordu; kimi 38 dakika bekledi. Artık her bekleyen numara alıyor, sıra geliş sırasıyla işliyor.
+
+**README'deki örnek kimsede çalışmazdı.** Kısa örnekler, yalnızca bu deponun içinde bilinen bir paket adını yazıyordu. Tip denetimi depoda koştuğu için geçti. Kitabın elle yazılan kodu ise hiç denetlenmiyordu; kancalar sayfası kaldırılmış bir işlevi anlatıyordu. Şimdi README'nin kodu boş projede açılıyor, kitaptaki her parça kütüphanenin tipleriyle derleniyor. Kural: kopyalanacak kod, kopyalayanın durduğu yerde denenir.
+
+**Kılavuz eski sözcüklerle konuşuyordu.** Bileşenler "an" istemeye geçti, yazım kılavuzu hâlâ sesi ve titreşimi ayrı anlatıyordu. Denetim artık kılavuzun andığı her işlevi, bileşeni ve sınıfı kodda arıyor.
+
+**Yuvarlak köşeli markada onay kutusu radyoya dönüştü.** Köşe kutunun yarısını geçince kare kalmıyor. Çocuk, biri çok seçimli öbürü tek seçimli iki kontrolü ayıramazdı. Köşe artık kutunun üçte birinde duruyor. Test de markanın sayısını beklemiyor, iki kontrolün ayrı biçimde durduğunu ölçüyor. Kural: sınırı olan ölçü, sınırıyla birlikte token olur.
+
+**Hata cümlesi gelince buton kaydı.** Kopyalama başarısız olunca butonun yanına cümle geliyor. Buton satırın sonundaysa cümle onu itiyor, basılacak yer parmağın altından kaçıyor. Kelimeli butonda cümle alta indi; yalnızca ikonlu olanda sınır olarak yazıldı. Kural: sonradan gelen yazının yeri, basılan şeyi oynatmaz.
+
+**Uydurma marka, gerçek kusurları buldu.** Pırpır'ın geniş kollu maskotu yazının üstüne bindi, döngüye giren geçişi şehir penceresini kilitledi. Kerte'nin renklerinde "doğru" kutusu sayfadan ayrılmadı. Hepsi TofyGo'da görünmüyordu, çünkü kod TofyGo'nun çizimine ve renklerine göre ayarlanmıştı. Kural: bir bileşen en az iki ayrı markayla çizilmeden bitmiş sayılmaz.
+
+**Testler geçti, resim bozuktu.** Dar kartta çizimin arkasındaki daire elips oluyordu. Native'de resme `aspectRatio` verince bütün testler geçti ama daire upuzun bir hapa döndü: dosyanın kendi boyu öne geçiyor. Kare artık resmin kabındadır. Kural: boyuta dokunan değişikliğe testten sonra gözle bakılır.
+
+**Ortak sandığımız sayı tek markanın sayısıydı.** Ses ile görüntü TofyGo'da 25 ms içindeydi, çünkü hareketler onun ses dosyasına bakılarak ayarlanmıştı. Kendi sesi olan Pırpır'da dört yer 28-80 ms ayrı düştü. Şimdi görüntünün vuruşu tek listede durur, sekerek oturan eğrinin değdiği yer markadan hesaplanır, sesi uymayan markada derleme durur. Kural: ortak kodda bir ölçü varsa nereden geldiği yazar ve ikinci markayla denenir.
+
+**Seçili öge yeniden basılınca susuyordu.** Seçimin rengi ile basılı ton aynıydı; seçili çipe basınca hiçbir şey değişmiyordu. Gözle bakınca kolay kaçıyor, çünkü seçili hâl zaten renkli. Derleme artık her zeminin basılı tonunu kendi zemininden ayırt edilir mi diye ölçüyor ve Kerte'de iki yer daha buldu.
+
+**Ses ile görüntü ayrı ayrı doğruydu, birlikte değildi.** Her bileşenin sesi ve hareketi kendi testinden geçiyordu. İkisi aynı zaman çizgisine konunca dört yer ayrı düştü: eşleşen kartlar 44 ms, "henüz değil" 100 ms, listedeki işaret bir nota, hızlı tanınan söz ise bütün bir ses kadar. Kural: iki kanalın testi, ikisini aynı saatle ölçer.
+
+**Azaltılmış harekette bekleme kalmıştı.** Süreler sıfırlanıyor, gecikmeler kalıyordu: kutu hareketsiz ama 100 ms geç beliriyordu. Şimdi ikisi de sıfır.
+
+**Düşen komutun nedeni görünmüyordu.** Paketleme betiği alt komutun yalnızca hata çıktısını yazıyordu; derleyici hatayı öbür çıktıya yazar. Artık ikisi de yazılıyor.
+
+**Odak ikinci kutuya hiç gitmiyordu.** Native'de kutu kendi yerine yenisini koyunca hareket kütüphanesi değişen `ref`'i çağırmıyor. Ref artık hep aynı işlev, hangi kutuda durduğunu kendi içinde tutuyor.
+
+**Marka adı bir kelimenin içinden çıktı.** Deneme markası Kerte depoya girince denetçi 22 yerde sızıntı buldu. Aradığı harfler `PickerTexts` adının içindeydi. Arama artık sözcük sınırına bakıyor ve bunun kendi testi var. Kural: ad arayan denetim, adı içinde taşıyan masum bir sözcükle de denenir.
+
+**Sesin vurduğu yer yanlış yazılmıştı.** Titreşim, sesin başladığı an vuruyordu. Oysa görev sesinde damga 320, şehir sesinde 760 ms sonra iniyor. Vuruşlar artık dosyanın kendisinden ölçülüyor ve her sesin yanında yazıyor. Titreşim 25 ms'den fazla ayrılırsa derleme duruyor.
+
+**İlk "yavaş çal" yavaş değildi.** Çocuk kelimeyi hiç dinlemeden yavaş isterse ses olağan hızda çalıyordu, çünkü hız yalnızca hazır oynatıcıya yazılıyordu. Kural: ayar, oynatıcı doğmadan önce istense de saklanır.
+
+**Görünmeyen bir sayaç bütün harfleri yeniden çiziyordu.** SpellRow süreyi göstermese de her saniye baştan çiziliyordu. "Dokunulmadan geçen bir saniyede React çizmez" sorusu yakaladı. Sayaç kendi parçasına taşındı.
+
+**Boşa geçen deneme.** Yeni denetçinin iki sorusu ilk koşuda bütün bileşenlerde geçti; menüler hiç açılmamıştı. Artık katman açılmazsa deneme düşüyor. Kural: deneme, baktığı şeyi gerçekten gördüğünü önce kanıtlar.
+
+**Aynı değer değişiklik sayıldı.** "Yeniden çizince sayfa değişmesin" sorusu elli bileşeni suçladı. React giriş kutusunun `name` değerini her çizimde silip aynısını yazıyor. Denetçi artık özelliğin ilk ve son değerini karşılaştırıyor.
+
+**Örnekteki saat sunucuda başka, tarayıcıda başkaydı.** İki belge örneği `Date.now()` kullanıyordu. Sunucuda çizilen sayfa tarayıcıda uyarı verirdi. Örnekler artık veritabanından gelen gibi sabit bir an yazıyor.
 
 **Kitabın 35 görseli yeni adıyla yoktu.** Bileşenlerin ve örneklerin adı değişti, sayfalar yeni adı anıyordu, görseller eski adla duruyordu. Site ancak derlenirken, on dakika sonra düştü. Tazelik denetimi artık kitapta anılan her görselin dosyasını arıyor ve eksiği saniyede söylüyor. Kural: ad değişince o adı taşıyan dosyalar da listeye girer, yalnızca kod değil.
 
@@ -492,7 +630,7 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 
 **Ortak token dosyaları commit dışında kalmıştı.** Gönderme betiği dosyayı bileşenin adıyla arıyordu, ortak dosyaların adı başkaydı. Depoyu sıfırdan kuran biri derleyemezdi. Kural: her dalganın sonunda `git status` boş olmalı.
 
-## Faz 0
+## Keşif
 
 **Doğru sayı, yanlış ad.** Onay sayfası "çocuğun soru ekranı 38 KB" diyordu. Sayı doğruydu, ama ölçülen ekran değil, altı çıplak bileşendi. Şıklar, geri bildirim çubuğu ve Tofy içinde yoktu; tamamı için tahmin 48 KB. Koyduğum 45 KB sınırı ilk günden aşılacaktı. Aynı incelemede çıkan öbür dersler:
 
@@ -517,7 +655,7 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 - *GitHub'ın paket kuralını yanlış yazmıştım.* Deponun paket adıyla aynı hesapta durması gerektiğini söylüyordum; bu şart yok. Eski sunucu sürümünün belgesini güncel sanmışım. Kural: belge okurken hangi sürüm için yazıldığına bakılır.
 - *Tutulamayacak bir süre yazmıştım.* Cevap anı "toplam 900 ms" diyordu, oysa Tofy'nin dosyası tek başına 900 ms. Kural: süre bütçesi yazılırken parçaların süresi toplanır.
 - *"En iyi hâliyle" sözü doğru değildi.* Alışılmış CSS yolunun 9.864 yanlış verdiğini yazmıştım. Daha iyi kurulunca iki katmanda sıfıra iniyor, üç katmanda yine yanılıyor. Kural: bir seçenek elenirken en güçlü hâli denenir, denenmediyse öyle yazılır.
-- *Koyu mod eksikti.* Silme, doğru, henüz değil ve odak renkleri yalnızca açık mod için yazılmıştı. Faz 1 ikisini de istiyor.
+- *Koyu mod eksikti.* Silme, doğru, henüz değil ve odak renkleri yalnızca açık mod için yazılmıştı. ilk dilim ikisini de istiyordu.
 
 **Sayfa tablette taşıyordu.** Onay sayfasını 1280, 390 ve 320 px'te denemiştim; 761 ile 995 px arasında tablo dışarı çıkıyordu. Kural: sayfa 320, 390, 600, 768, 840, 1024 ve 1280 px'in hepsinde ölçülür. Sonradan dört sütunlu bir tabloda hücreler telefonda bir kelimelik genişliğe indi. Taşma olmadığı için ölçüm geçti, görüntüye bakınca gördüm. Artık hücre genişliği de ölçülüyor.
 
@@ -528,3 +666,7 @@ Bileşenler GitHub'daki Android emülatöründe ve iPhone simülatöründe çizi
 **Haksız karşılaştırma.** İç içe mod denemesinde alışılmış CSS yolunu eksik seçicilerle kurmuştum, 729 yerleşimin 604'ünde yanlış çıktı. Örnek hataya bakınca yöntemin değil denemenin bozuk olduğunu gördüm. Yolu daha iyi kurup kökü de on iki modda denedim. Kural: bir seçenek çok kötü çıkarsa önce ölçümden şüphelen.
 
 **Yarıda kalan komut zinciri.** Leeward dosyalarını sayarken `wc` bir klasöre takıldı ve `&&` zincirinin geri kalanı çalışmadı. Eksik çıktıyı görünce kalan komutları ayrı çalıştırdım. Kural: dosya sayan komuta yalnızca dosya ver (`find -type f`).
+
+**Ortak kural, uzaktaki bileşen.** 26 Aralık'ta iki ortak kuralı değiştirdim: yan yana dizide kim daralır ve basılan parça dışarıdan ne alır. Bütün birim testleri geçti. Önceki ve sonraki görüntüleri karşılaştırınca iki bileşenin bozulduğunu gördüm: `Skeleton` avatarı bir noktaya inmişti, `MemoryTile` kenarını yitirmişti. Aynı kusuru bütün hikâyelerde aratınca iki tane daha çıktı: silinebilen `Chip` basılınca ton göstermiyordu, basılabilen pasaport sayfası çizgi kalınlığını alamıyordu. Kural: ortak bir kural değişince görüntüler karşılaştırılmadan iş bitmiş sayılmaz. Aramanın kendisi de artık denetçide duruyor (`lost`).
+
+**Gerçek ekran, bileşen denemesinin görmediğini buldu.** Aile hesabı ekranını kurarken on dört kusur çıktı, on beşincisini onları düzeltirken kodda gördüm. Hiçbiri tek bileşenin sayfasında görünmüyordu: koyu temada renkli zeminin üstünde kaybolan kart, kapalı bölümde kalan hatalı alan, pencerenin içindeki formun arkadaki ekranı kaydırması. Kural: yeni bileşen, kullanılacağı ekranın içinde de denenir.

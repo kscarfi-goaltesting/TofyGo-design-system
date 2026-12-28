@@ -18,7 +18,7 @@
         "card"
       ],
       "states": [],
-      "motion": "Yok",
+      "motion": "Yok: okunan başlık yerinde durur, girişini ScreenTransition yapar",
       "note": "Baloo 2, yalnızca ekran başlığı ve kart adı. En fazla iki satır, 60 karakter. Boyu kabın genişliği belirler. Görünen boy ile başlık düzeyi ayrı prop."
     },
     {
@@ -39,7 +39,7 @@
         "helper"
       ],
       "states": [],
-      "motion": "Yok",
+      "motion": "Yok: okunan satır yerinden oynamaz",
       "note": "Atkinson Next. En küçük 15 px. Satır `child` için en fazla 45 karakter, `adult` için 680 px. Öğretilen kelime `word` boyuyla yazılır."
     },
     {
@@ -75,7 +75,7 @@
       ],
       "sizes": [],
       "states": [],
-      "motion": "Yok",
+      "motion": "Yok: yalnızca düzen kurar, kendisi görünmez",
       "note": "Boşluk yalnızca token adıyla verilir. Yön, kabın genişliğine göre değişebilir."
     },
     {
@@ -116,7 +116,7 @@
       ],
       "sizes": [],
       "states": [],
-      "motion": "Yok",
+      "motion": "Yok: iki bölümü ayıran sabit çizgidir",
       "note": "`#D7CBF7` yalnızca burada, süs çizgisinde ve ilerlemenin boş kısmında kalır."
     },
     {
@@ -157,7 +157,7 @@
       "states": [
         "empty"
       ],
-      "motion": "Yok",
+      "motion": "Resim yüklenince 150 ms `opacity`, yalnızca web’de; native’de resim paketin içindedir",
       "note": "Fotoğraf yok. Çocuk damga çerçevesi, eldeki nesne ve mürekkep rengiyle kişiselleşir; Tofy değişmez."
     },
     {
@@ -176,7 +176,7 @@
         "lg"
       ],
       "states": [],
-      "motion": "Yok",
+      "motion": "Yok: sıra sabittir, resmin belirmesi Avatar’ındır",
       "note": "Sınıf ya da aile. Sıralama anlamı taşımaz, taşan kişi sayıyla yazılır."
     },
     {
@@ -194,8 +194,8 @@
         "sm",
         "md"
       ],
-      "states": [],
-      "motion": "Yok",
+      "states": ["danger"],
+      "motion": "Yazısı değişince yeni yazı `settle` 180 ms",
       "note": "Kısa durum etiketi. İkon ya da kelimeyle, yalnızca renkle değil."
     },
     {
@@ -214,7 +214,7 @@
         "md"
       ],
       "states": [],
-      "motion": "Yok",
+      "motion": "Görününce ve sayısı değişince `settle` 180 ms",
       "note": "Yeni bir şey var noktası. Anlamı ekran okuyucuya da söylenir, kırmızı değildir."
     },
     {
@@ -230,7 +230,7 @@
       ],
       "sizes": [],
       "states": [],
-      "motion": "Yok",
+      "motion": "Yok: sütun sayısı kapla değişir, o sırada kart uçuşmaz",
       "note": "Sütun sayısı kabın genişliğinden çıkar."
     },
     {
@@ -246,7 +246,7 @@
       ],
       "sizes": [],
       "states": [],
-      "motion": "Yok",
+      "motion": "Yok: yalnızca yer ayırır, belirme içindeki resmindir",
       "note": "Soru görselinde varsayılan 4:3."
     },
     {
@@ -264,7 +264,7 @@
       "states": [
         "focus"
       ],
-      "motion": "Yok",
+      "motion": "Uçtaki devam çizgisi 150 ms `opacity`",
       "note": "Kaydırma çubuğu yeniden çizilmez. Klavyeyle kaydırılır."
     },
     {
@@ -283,7 +283,7 @@
         "focus",
         "pressed"
       ],
-      "motion": "Yok",
+      "motion": "Dar kapta sütun yandan `flow` 280 ms ile gelir, geniş kapta durur",
       "note": "Liste ve ayrıntı. Dar kapta tek sütuna iner."
     },
     {
@@ -299,7 +299,7 @@
       ],
       "sizes": [],
       "states": [],
-      "motion": "Yok",
+      "motion": "Yok: ekranda görünmez",
       "note": "Yalnızca ekran okuyucu metni. Taşma yaratmadığı 320 px'te test edilir."
     },
     {
@@ -315,7 +315,7 @@
       ],
       "sizes": [],
       "states": [],
-      "motion": "Yok",
+      "motion": "Yok: ekranın iskeletidir, geçişi ScreenTransition yapar",
       "note": "Çentik, alt çubuk ve yatay telefon payı. Ekranın dış kabı. Görev dosyasında yalnızca native; aynı ekran kodu iki platformda çalışsın diye web'e de yazıldı."
     },
     {
@@ -331,7 +331,7 @@
       ],
       "sizes": [],
       "states": [],
-      "motion": "Yok",
+      "motion": "Yok: zemindir, üstündeki okunurken kıpırdamaz",
       "note": "Markanın tek renkli büyük yüzeyi. Köşeden taşan dev pati izi yüzeyde bir tane olur, metnin altına gelmez. Koyu tonların içi kendiliğinden koyu moda geçer."
     },
     {
@@ -351,7 +351,7 @@
         "lg"
       ],
       "states": [],
-      "motion": "Yok",
+      "motion": "Yok: logo oynatılmaz, açılış hareketi AppOpening’dedir",
       "note": "Dosyadan gelir; rengi, oranı ve yazısı değişmez. Koyu zemine uygun olanı tema seçer."
     },
     {
@@ -381,7 +381,8 @@
         "focus",
         "pressed",
         "disabled",
-        "loading"
+        "loading",
+        "danger"
       ],
       "motion": "Basış 100 ms: 2 px iner, `settle` ile döner",
       "note": "Ana, ikincil, sessiz; `danger` yalnızca `adult`. Ekranda tek ana buton, en altta."
@@ -435,9 +436,10 @@
         "hover",
         "focus",
         "pressed",
-        "visited"
+        "visited",
+        "danger"
       ],
-      "motion": "Yok",
+      "motion": "Basınca yazının arkasında ton: 60 ms gelir, 180 ms silinir",
       "note": "Çocukta yalnızca uygulama içi. Dış bağlantı `adult` ve ParentGate arkasında."
     },
     {
@@ -483,7 +485,7 @@
       "states": [
         "focus"
       ],
-      "motion": "Yok",
+      "motion": "Butonların basışı 100 ms; sığmayan buton hareketsiz taşınır",
       "note": "Ok tuşlarıyla gezilir. Sığmayan eylem menüye geçer."
     },
     {
@@ -499,7 +501,8 @@
       "sizes": [],
       "states": [
         "pressed",
-        "open"
+        "open",
+        "danger"
       ],
       "motion": "`flow` 280 ms, parmağı izler",
       "note": "Aynı eylem görünen bir butonla da yapılabilir; kaydırma tek yol değildir."
@@ -521,6 +524,99 @@
       ],
       "motion": "Parmaklar çekildikçe dolar",
       "note": "Sistemin dönen halkası gösterilmez. Yenileme butonu da bulunur."
+    },
+    {
+      "name": "ButtonGroup",
+      "list": "E",
+      "group": "Eylem",
+      "layer": "composite",
+      "web": "`div`, rol group",
+      "native": "`View`, grup adı",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "shapes": [
+        "rounded",
+        "pill"
+      ],
+      "states": [
+        "selected",
+        "disabled"
+      ],
+      "motion": "Yok: hareket içindeki butonundur",
+      "note": "Aynı şey üstünde çalışan butonlar. Bitişik grupta iç köşeler küçüktür. Satıra sığmazsa dikey olur. Bir seçim için SegmentedControl."
+    },
+    {
+      "name": "ToggleButton",
+      "list": "E",
+      "group": "Eylem",
+      "layer": "base",
+      "web": "`button`, `aria-pressed`",
+      "native": "`Pressable`, seçili durumu",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "shapes": [
+        "rounded",
+        "pill"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "selected",
+        "disabled"
+      ],
+      "motion": "Basış 100 ms. İkon `settle` 180 ms ile değişir",
+      "note": "Adı açılınca değişmez. Açık olduğu ikonla da görünür. Ayar ekranında Switch."
+    },
+    {
+      "name": "CopyButton",
+      "list": "E",
+      "group": "Eylem",
+      "layer": "base",
+      "web": "`button`, `navigator.clipboard`",
+      "native": "`Pressable`; panoya `AppProvider` yazar",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "shapes": [
+        "rounded",
+        "pill"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "done",
+        "danger",
+        "disabled"
+      ],
+      "motion": "İkon onay işaretine `settle` 180 ms ile döner, 1500 ms sonra geri gelir",
+      "note": "Genişliği iki yazının uzununa göre baştan ayrılır. Kopyalanamazsa elle nasıl alınacağı yazar."
     },
     {
       "name": "TextField",
@@ -549,11 +645,12 @@
         "focus",
         "filled",
         "not-yet",
+        "danger",
         "correct",
         "read-only",
         "disabled"
       ],
-      "motion": "Yok; odak halkası anında gelir",
+      "motion": "İleti `settle` 240 ms ile iner, 180 ms’de döner. Kenar 100 ms, odak halkası anında",
       "note": "Etiket hep görünür. Yazı 16 px altına inmez, yoksa iOS Safari sayfayı büyütür."
     },
     {
@@ -576,11 +673,12 @@
         "focus",
         "filled",
         "not-yet",
+        "danger",
         "correct",
         "read-only",
         "disabled"
       ],
-      "motion": "Yok",
+      "motion": "TextField gibi; kutu yazıyla birlikte hemen uzar",
       "note": "İçerikle uzar. Sınır varsa kalan karakter yazıyla."
     },
     {
@@ -612,7 +710,7 @@
         "empty",
         "disabled"
       ],
-      "motion": "Yok",
+      "motion": "Sil butonu `settle` 240 ms ile gelir, 180 ms’de gider. İleti TextField gibi",
       "note": "Sonuç yoksa bir sonraki adımı önerir. Arama Türkçe harfleri tanır."
     },
     {
@@ -640,7 +738,7 @@
         "focus",
         "pressed",
         "filled",
-        "not-yet",
+        "danger",
         "correct",
         "read-only",
         "disabled"
@@ -671,7 +769,9 @@
         "disabled",
         "checked",
         "indeterminate",
-        "not-yet"
+        "correct",
+        "not-yet",
+        "danger"
       ],
       "motion": "İşaret `settle` 180 ms",
       "note": "Satırın tamamı dokunulur."
@@ -693,10 +793,12 @@
         "lg"
       ],
       "states": [
+        "correct",
         "not-yet",
+        "danger",
         "disabled"
       ],
-      "motion": "Yok",
+      "motion": "İşaret `settle` 180 ms. İleti TextField gibi",
       "note": "Soru başlığı grubun adıdır."
     },
     {
@@ -721,7 +823,9 @@
         "pressed",
         "disabled",
         "checked",
-        "not-yet"
+        "correct",
+        "not-yet",
+        "danger"
       ],
       "motion": "Nokta `settle` 180 ms",
       "note": "Ok tuşları çalışır. Soru şıkkı için AnswerGroup kullanılır."
@@ -837,12 +941,13 @@
         "focus",
         "filled",
         "not-yet",
+        "danger",
         "correct",
         "read-only",
         "disabled",
         "open"
       ],
-      "motion": "Liste `flow` 280 ms",
+      "motion": "Liste alandan büyür, `flow` 280 ms",
       "note": "Dar kapta liste Sheet olur. Türkçe harfle yazarak arama çalışır."
     },
     {
@@ -869,7 +974,7 @@
         "hover",
         "focus",
         "filled",
-        "not-yet",
+        "danger",
         "correct",
         "read-only",
         "disabled",
@@ -877,7 +982,7 @@
         "loading",
         "empty"
       ],
-      "motion": "Liste `flow` 280 ms",
+      "motion": "Liste alandan büyür, `flow` 280 ms; native’de alttan panel, 360 ms",
       "note": "Uzun listede yazarak seçim. \"ışık\" ve \"İstanbul\" doğru eşleşir. Web'de liste dar pencerede de alanın yanında durur: alttan panel, yazılan harfi ve klavyeyi örterdi."
     },
     {
@@ -903,7 +1008,7 @@
         "today"
       ],
       "motion": "Ay geçişi `flow` 280 ms",
-      "note": "Hafta pazartesi başlar. Yedi gün 48 px ile 384 px ister; daha dar kapta gün, ay ve yıl ayrı seçilir. Çocuğun günleri için VisitedDays kullanılır."
+      "note": "Hafta pazartesi başlar. Yedi gün 48 px ile 336 px ister; daha dar kapta gün, ay ve yıl ayrı seçilir. Çocuğun günleri için VisitedDays kullanılır."
     },
     {
       "name": "DatePicker",
@@ -929,13 +1034,13 @@
         "hover",
         "focus",
         "filled",
-        "not-yet",
+        "danger",
         "correct",
         "read-only",
         "disabled",
         "open"
       ],
-      "motion": "Panel `flow` 280 ms",
+      "motion": "Panel alandan büyür, `flow` 280 ms",
       "note": "Elle de yazılır. Çocuğun doğum tarihi çocuktan istenmez."
     },
     {
@@ -951,10 +1056,12 @@
       ],
       "sizes": [],
       "states": [
+        "correct",
         "not-yet",
+        "danger",
         "disabled"
       ],
-      "motion": "Yok",
+      "motion": "Grup durur; iletisi TextField gibi",
       "note": "İlgili alanları tek başlıkta toplar."
     },
     {
@@ -978,10 +1085,10 @@
         "disabled",
         "dragging",
         "loading",
-        "not-yet",
+        "danger",
         "filled"
       ],
-      "motion": "İlerleme `flow`",
+      "motion": "İlerleme `flow` 360 ms. Satır `settle` 240 ms ile gelir, kalanlar kayar",
       "note": "Yalnızca `adult`. Çocuk fotoğrafı yüklemek için kullanılmaz."
     },
     {
@@ -1007,7 +1114,7 @@
         "hover",
         "focus",
         "filled",
-        "not-yet",
+        "danger",
         "correct",
         "read-only",
         "disabled",
@@ -1040,6 +1147,7 @@
         "focus",
         "filled",
         "not-yet",
+        "danger",
         "correct",
         "read-only",
         "disabled"
@@ -1071,13 +1179,13 @@
         "hover",
         "focus",
         "filled",
-        "not-yet",
+        "danger",
         "correct",
         "read-only",
         "disabled",
         "open"
       ],
-      "motion": "Panel `flow` 280 ms",
+      "motion": "Panel alandan büyür, `flow` 280 ms",
       "note": "Bildirim saati. 24 saat biçimi. Mola süresi dakikadır, NumberInput ile seçilir."
     },
     {
@@ -1098,13 +1206,13 @@
         "hover",
         "focus",
         "filled",
-        "not-yet",
+        "danger",
         "correct",
         "read-only",
         "disabled",
         "open"
       ],
-      "motion": "Yok",
+      "motion": "Etiket `settle` 240 ms ile oturur, 180 ms’de gider. Kalanlar `flow` 280 ms ile kayar",
       "note": "Geri tuşu son etiketi siler, silinen duyurulur. Web'de öneriler dar pencerede de alanın yanında durur."
     },
     {
@@ -1151,7 +1259,6 @@
         "hover",
         "focus",
         "pressed",
-        "disabled",
         "selected",
         "open"
       ],
@@ -1177,7 +1284,6 @@
         "hover",
         "focus",
         "pressed",
-        "disabled",
         "selected"
       ],
       "motion": "SegmentedControl gibi",
@@ -1225,6 +1331,212 @@
       "note": "Büyük rakam tuşları ve yazılan sayı. ParentGate bunu kullanır. Klavyeden rakam da yazılır."
     },
     {
+      "name": "Form",
+      "list": "E",
+      "group": "Form",
+      "layer": "composite",
+      "web": "`form`",
+      "native": "`View` + bağlam",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "loading",
+        "done",
+        "danger"
+      ],
+      "motion": "Sonuç cümlesi `settle` 240 ms ile yerine iner",
+      "note": "Hatayı `name` ile alanına götürür. Bir hatada odak alana, çok hatada özete gider. Düzelen alanın hatası hemen kalkar."
+    },
+    {
+      "name": "ErrorSummary",
+      "list": "E",
+      "group": "Form",
+      "layer": "composite",
+      "web": "`div`, rol group; satırlar `button`",
+      "native": "`View` + `Pressable` satırlar",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "danger",
+        "hover",
+        "focus",
+        "pressed"
+      ],
+      "motion": "`flow` 280 ms ile açılır, düzelen satır toplanır",
+      "note": "Satıra basınca odak alana gider. Cümle alanın altındakiyle aynıdır."
+    },
+    {
+      "name": "MultiSelect",
+      "list": "E",
+      "group": "Form",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "`Pressable` + Sheet",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "shapes": [
+        "rounded",
+        "pill"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "filled",
+        "not-yet",
+        "correct",
+        "danger",
+        "read-only",
+        "disabled",
+        "open",
+        "selected",
+        "empty"
+      ],
+      "motion": "Liste `flow` 280 ms, kutu `settle` 180 ms",
+      "note": "Seçim listeyi kapatmaz. Kutuda ilk seçim ve kalanın sayısı yazar. Beşten az seçenekte CheckboxGroup."
+    },
+    {
+      "name": "DateRangePicker",
+      "list": "E",
+      "group": "Form",
+      "layer": "composite",
+      "web": "Davranış katmanı",
+      "native": "Sheet + Calendar",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "shapes": [
+        "rounded",
+        "pill"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "filled",
+        "correct",
+        "danger",
+        "read-only",
+        "disabled",
+        "open"
+      ],
+      "motion": "Panel `flow` 280 ms",
+      "note": "Elle de yazılır. Ters seçilen iki gün kendiliğinden sıraya girer. Hazır aralıklar takvimin yanındadır."
+    },
+    {
+      "name": "FilterBar",
+      "list": "E",
+      "group": "Form",
+      "layer": "composite",
+      "web": "`div`, rol group + MenuLayer",
+      "native": "`View` + Sheet",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "selected",
+        "open"
+      ],
+      "motion": "Liste `flow` 280 ms. Temizle butonu `flow` 180 ms ile gelir ve gider",
+      "note": "Seçilen hemen uygulanır, kalan sonuç duyurulur. Dar kapta tek butona iner, bütün süzgeçler panelde açılır."
+    },
+    {
+      "name": "Label",
+      "list": "E",
+      "group": "Form",
+      "layer": "base",
+      "web": "`label`",
+      "native": "`Text`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [],
+      "motion": "Yok: alanın adı yerinde durur",
+      "note": "Kendi alanını kuran içindir, hazır alanın etiketiyle aynı parçadır."
+    },
+    {
+      "name": "HintText",
+      "list": "E",
+      "group": "Form",
+      "layer": "base",
+      "web": "`p`",
+      "native": "`Text`",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [],
+      "motion": "Yok: doldurmadan önce okunur, yerinde durur",
+      "note": "Kendi alanını kuran içindir, hazır alanın açıklamasıyla aynı parçadır."
+    },
+    {
+      "name": "FieldMessage",
+      "list": "E",
+      "group": "Form",
+      "layer": "base",
+      "web": "`span`, canlı bölge",
+      "native": "`View`, canlı bölge",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "correct",
+        "not-yet",
+        "danger"
+      ],
+      "motion": "TextField iletisi gibi: `settle` 240 ms ile iner, 180 ms’de döner",
+      "note": "İkon ve cümle birlikte gelir. Hazır alanın sonuç satırıyla aynı parçadır."
+    },
+    {
+      "name": "SoundSettings",
+      "list": "E",
+      "group": "Form",
+      "layer": "composite",
+      "web": "Switch + Button",
+      "native": "Switch + Button",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "checked",
+        "playing",
+        "disabled"
+      ],
+      "motion": "Switch gibi",
+      "note": "Efekt, titreşim ve müzik ayrı ayrı açılır; üçü de kapalı başlar. Dene butonu kapalı kanaldan da bir örnek verir. Kelimenin sesi bunlara bağlı değildir."
+    },
+    {
       "name": "NavigationBar",
       "list": "A",
       "group": "Gezinme",
@@ -1264,7 +1576,7 @@
         "lg"
       ],
       "states": [],
-      "motion": "Yok",
+      "motion": "Yok: sayfanın sabit yeridir, kaydırınca küçülmez",
       "note": "Başlık, geri ve en fazla bir ikincil eylem."
     },
     {
@@ -1316,7 +1628,7 @@
         "focus",
         "pressed"
       ],
-      "motion": "Yok",
+      "motion": "Link gibi",
       "note": "Native'de bir üst sayfaya dönen başlık."
     },
     {
@@ -1345,7 +1657,7 @@
         "disabled",
         "selected"
       ],
-      "motion": "Yok",
+      "motion": "Seçili sayfanın zemini kayar, `flow` 280 ms",
       "note": "Dar kapta \"3 / 12\" ve iki ok."
     },
     {
@@ -1385,7 +1697,7 @@
       "states": [
         "focus"
       ],
-      "motion": "Yok",
+      "motion": "Odakla üstten iner, `flow` 280 ms",
       "note": "Yalnızca web. Klavyeyle ilk durak."
     },
     {
@@ -1426,8 +1738,23 @@
       ],
       "sizes": [],
       "states": [],
-      "motion": "Yok",
+      "motion": "Sonradan gelince alttan `flow` 280 ms, boşalınca 180 ms’de iner",
       "note": "Ekranın altındaki tek ana iş. Yanında en fazla bir ikincil buton durur."
+    },
+    {
+      "name": "Footer",
+      "list": "E",
+      "group": "Gezinme",
+      "layer": "composite",
+      "web": "`footer`, `nav`",
+      "native": "`View` + Link",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [],
+      "states": [],
+      "motion": "Yok: sayfanın sonunda durur",
+      "note": "Tanıtım sayfasının ve ayarların sonu. Dar kapta öbekler alt alta iner."
     },
     {
       "name": "Dialog",
@@ -1449,7 +1776,7 @@
         "open",
         "closing"
       ],
-      "motion": "`flow` 280 ms, dokunuş keser",
+      "motion": "Açanın yönünden büyür, `flow` 280 ms; 180 ms’de döner, yarıda kesilir",
       "note": "Odak içeride kalır, kapanınca geri döner. Çocukta \"Emin misin?\" için kullanılmaz."
     },
     {
@@ -1473,7 +1800,7 @@
         "dragging",
         "closing"
       ],
-      "motion": "`flow` 360 ms, parmağı izler",
+      "motion": "Alttan `flow` 360 ms, parmağı izler, yarıda kesilir",
       "note": "Sürükleyerek de, butonla da kapanır."
     },
     {
@@ -1495,7 +1822,7 @@
         "open",
         "closing"
       ],
-      "motion": "`flow` 280 ms",
+      "motion": "Bağlı olduğu butondan büyür, `flow` 280 ms; 180 ms’de döner, yarıda kesilir",
       "note": "Dar kapta Sheet olur."
     },
     {
@@ -1517,9 +1844,10 @@
         "open",
         "focus",
         "pressed",
-        "disabled"
+        "disabled",
+        "danger"
       ],
-      "motion": "`flow` 280 ms",
+      "motion": "Bağlı olduğu butondan büyür, `flow` 280 ms; 180 ms’de döner, yarıda kesilir",
       "note": "Silme maddesi en sonda, `danger` ve ikonlu."
     },
     {
@@ -1539,7 +1867,7 @@
       "states": [
         "open"
       ],
-      "motion": "150 ms `opacity`",
+      "motion": "Butonuna bakan kenardan büyür, `lift` 180 ms",
       "note": "Bilgi yalnızca üzerine gelince açılmaz: dokunma ve odakla da açılır."
     },
     {
@@ -1558,9 +1886,10 @@
       ],
       "states": [
         "open",
-        "closing"
+        "closing",
+        "danger"
       ],
-      "motion": "`flow` 280 ms",
+      "motion": "Üstten `flow` 280 ms, 180 ms’de döner, parmağı izler",
       "note": "Kısa haber. Tek yol olamaz: içindeki eylem ekranda da bulunur. Dokunulurken kapanmaz."
     },
     {
@@ -1577,8 +1906,8 @@
       "sizes": [
         "md"
       ],
-      "states": [],
-      "motion": "Yok",
+      "states": ["danger"],
+      "motion": "`live` ise üstten `flow` 280 ms, ikonu `settle` 240 ms",
       "note": "Sayfanın içindeki bilgi. İkon ve başlık birlikte. Tofy burada görünmez."
     },
     {
@@ -1596,7 +1925,8 @@
         "md"
       ],
       "states": [
-        "closing"
+        "closing",
+        "danger"
       ],
       "motion": "Kapanınca `flow` 280 ms",
       "note": "Ekranın üstünde, bütün ekranı ilgilendiren haber. Satış için kullanılmaz."
@@ -1620,10 +1950,50 @@
         "open",
         "focus",
         "pressed",
-        "disabled"
+        "disabled",
+        "danger"
       ],
-      "motion": "`flow` 280 ms",
+      "motion": "Sağ tıkta basılan noktadan, uzun basışta butondan büyür, `flow` 280 ms; yarıda kesilir",
       "note": "Aynı eylemler görünen bir menü butonunda da bulunur."
+    },
+    {
+      "name": "AlertDialog",
+      "list": "E",
+      "group": "Açılır katman",
+      "layer": "composite",
+      "web": "Davranış katmanı, rol alertdialog",
+      "native": "`Modal`",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "open",
+        "closing",
+        "loading",
+        "danger"
+      ],
+      "motion": "Dialog gibi",
+      "note": "İki çıkışı vardır. Dışına dokununca kapanmaz, odak zararsız butondadır. İş bitene kadar açık kalır."
+    },
+    {
+      "name": "CoachMark",
+      "list": "E",
+      "group": "Açılır katman",
+      "layer": "product",
+      "web": "Davranış katmanı",
+      "native": "`View`, yeri ölçülür",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "open",
+        "closing"
+      ],
+      "motion": "Balon `flow` 280 ms. Karakter bir kez gösterir (`point`)",
+      "note": "Gösterilen öğe kullanılabilir kalır. En çok üç adım. Ekranda aynı anda bir tane."
     },
     {
       "name": "ListItem",
@@ -1673,7 +2043,7 @@
         "loading",
         "empty"
       ],
-      "motion": "Yok",
+      "motion": "Sıralamada satırlar `flow` 280 ms ile kayar, yeni satır 150 ms’de belirir",
       "note": "Dar kapta kart listesi. Çocuk adıyla başarı sıralaması yapılmaz."
     },
     {
@@ -1719,7 +2089,8 @@
       ],
       "states": [
         "indeterminate",
-        "done"
+        "done",
+        "danger"
       ],
       "motion": "`translateX`, `flow` 360 ms",
       "note": "Yanında sayı durur. Yüzde yalnızca `adult` ekranında."
@@ -1765,7 +2136,7 @@
       "states": [
         "loading"
       ],
-      "motion": "Yok",
+      "motion": "Bir saniyeyi geçen beklemede `opacity` nefesi, 2,4 sn. Parlama yok",
       "note": "Sabit açık lila. Parlama yok."
     },
     {
@@ -1784,7 +2155,7 @@
         "lg"
       ],
       "states": [],
-      "motion": "Yok; `child` için isteğe bağlı `giris`",
+      "motion": "Alttan `flow` 280 ms; `child` için isteğe bağlı `giris`",
       "note": "Eksik değil, başlangıç: tek cümle ve bir sonraki adım. \"No data\" yazılmaz."
     },
     {
@@ -1842,7 +2213,7 @@
       "states": [
         "empty"
       ],
-      "motion": "Yok",
+      "motion": "Yok: okunan kayıttır, yerinde durur",
       "note": "Ad ve değer çiftleri. Dar kapta alt alta."
     },
     {
@@ -1900,6 +2271,66 @@
       "note": "Altyazı zorunlu. Kendiliğinden başlamaz."
     },
     {
+      "name": "Timeline",
+      "list": "E",
+      "group": "Veri ve içerik",
+      "layer": "composite",
+      "web": "`ol`",
+      "native": "`View`, liste",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md"
+      ],
+      "states": [
+        "empty"
+      ],
+      "motion": "Yeni olay `settle` 240 ms ile yerine iner, öbürleri `flow` 280 ms ile kayar",
+      "note": "Olanların sırası, en yenisi başta. Aynı günün olayları tek gün başlığında toplanır. Yapılacak adımlar için Stepper."
+    },
+    {
+      "name": "Timestamp",
+      "list": "E",
+      "group": "Veri ve içerik",
+      "layer": "base",
+      "web": "`time`",
+      "native": "`Text`",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "body",
+        "label",
+        "helper"
+      ],
+      "states": [],
+      "motion": "Yok: metin yerinde tazelenir",
+      "note": "Yakın an sözle, uzak an tarihle yazılır. Tam tarih ekran okuyucuya da söylenir. Bütün anlar tek saatten tazelenir."
+    },
+    {
+      "name": "QRCode",
+      "list": "E",
+      "group": "Veri ve içerik",
+      "layer": "base",
+      "web": "SVG",
+      "native": "`react-native-svg`",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "empty"
+      ],
+      "motion": "Yok: okunurken kıpırdamaz",
+      "note": "Zemini her temada beyazdır. Altında elle yazılacak kod durur. Ürettiği kod testte ayrı bir okuyucuyla geri okunur."
+    },
+    {
       "name": "QuestionHeader",
       "list": "D",
       "group": "Soru",
@@ -1913,8 +2344,8 @@
         "lg"
       ],
       "states": [],
-      "motion": "Yok",
-      "note": "Soru cümlesi ve dinle butonu. Soru 20 px, en fazla 8 kelime."
+      "motion": "Yeni soru alttan `flow` 280 ms; ekranla gelen soru durur",
+      "note": "Soru cümlesi ve dinle butonu. Soru 20 px, 600 px ve daha geniş kapta 28 px; en fazla 8 kelime."
     },
     {
       "name": "LearningImage",
@@ -2011,7 +2442,7 @@
         "hint",
         "revealed"
       ],
-      "motion": "Yok",
+      "motion": "Şıklar birlikte belirir, 150 ms `opacity`",
       "note": "Deneme sayısını ve sırayı yönetir: yeniden dinle, ipucu, cevap."
     },
     {
@@ -2123,9 +2554,16 @@
         "hover",
         "focus",
         "pressed",
+        "idle",
+        "asking",
         "listening",
-        "loading",
+        "processing",
+        "heard",
+        "not-heard",
+        "noisy",
+        "offline",
         "denied",
+        "unavailable",
         "disabled"
       ],
       "motion": "Ses düzeyini izler, `scale`",
@@ -2524,7 +2962,7 @@
       "list": "D",
       "group": "Tofy",
       "layer": "base",
-      "web": "Lottie; iskelet kodu Faz 2'de ölçülür",
+      "web": "Lottie (`lottie-web`)",
       "native": "Lottie",
       "audience": [
         "child",
@@ -2645,7 +3083,7 @@
         "offline",
         "retrying"
       ],
-      "motion": "Yok",
+      "motion": "EmptyState gibi; bağlantı dönünce içerik 150 ms’de belirir",
       "note": "\"No internet right now.\" ve \"Try again\". Suçlu ve teknik kelime yok. Tofy görünmez."
     },
     {
@@ -2684,8 +3122,51 @@
         "not-yet",
         "passed"
       ],
-      "motion": "`flow` 280 ms",
+      "motion": "Dialog gibi",
       "note": "Çocuk ekranında açılır, yetişkin geçer. Mağaza, dış bağlantı ve ayarların önünde."
+    },
+    {
+      "name": "AppOpening",
+      "list": "E",
+      "group": "Durum",
+      "layer": "product",
+      "web": "SVG",
+      "native": "SVG + Reanimated",
+      "audience": [
+        "child",
+        "adult"
+      ],
+      "sizes": [
+        "full"
+      ],
+      "states": [
+        "playing",
+        "waiting",
+        "ended",
+        "still"
+      ],
+      "motion": "1200 ms: amblem basar, harfler oturur",
+      "note": "Açılışta bir kez görünür, dokununca atlanır. Sesi ve titreşimi hareketin vurduğu karededir. Amblemi olmayan markada yalnız ad gelir."
+    },
+    {
+      "name": "SoundWelcome",
+      "list": "E",
+      "group": "Durum",
+      "layer": "product",
+      "web": "CharacterStage + Button",
+      "native": "CharacterStage + Button",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "md",
+        "full"
+      ],
+      "states": [
+        "playing"
+      ],
+      "motion": "Karakter selam verir (`hello`), örnek çalarken dinler (`listen`)",
+      "note": "İlk açılışta bir kez. Önce örnek duyulur, sonra seçilir. İki cevap da aynı ağırlıktadır, seçim ayarlardan değişir."
     },
     {
       "name": "ReportCard",
@@ -2705,7 +3186,7 @@
         "loading",
         "empty"
       ],
-      "motion": "Yok",
+      "motion": "ReportBars gibi; yüklenen özet 150 ms’de belirir, sayı baştan yazılıdır",
       "note": "Yapılacak tek işle biter. Kayıp dili, düşen ok ve Tofy yok."
     },
     {

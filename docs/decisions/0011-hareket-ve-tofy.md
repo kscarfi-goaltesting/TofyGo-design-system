@@ -24,7 +24,7 @@ Marka kitabı hareket konusunda net, ama dört yerde kurallar birbirine sığmı
 
 **Görev dosyasındaki 900 ve 1500 ms, Tofy'nin hareketinin süresi sayılır.** Bu yüzden toplam ondan uzundur. Çocuk beklemez: buton çubukla gelir ve ilk andan başlayarak dokunulur.
 
-İki seçenek daha var: Tofy'nin hareketini kısaltmak ya da çubukla üst üste bindirmek. Üçü DUR 2'de ekranda gösterilecek.
+İki seçenek daha vardı: Tofy'nin hareketini kısaltmak ya da çubukla üst üste bindirmek. İlki markanın çizimini bozar, ikincisi aynı anda iki büyük hareket demektir.
 
 **Cevap dokunuşla, fareyle, Boşluk ya da Enter ile verilir.** Ayrı bir "kontrol et" butonu yoktur.
 
@@ -60,6 +60,9 @@ Marka kitabı hareket konusunda net, ama dört yerde kurallar birbirine sığmı
 - **Dört parmak ve damga Lottie değil, SVG'dir.** Dört parmağın rengi token'dan gelir. Damga marka dosyasındaki çizimdir, rengi değişmez. Native'de ikisini de Reanimated oynatır.
 - Basılı ton ve dolu parmak, ayrı bir katmanın `opacity` değeriyle gelir. Böylece yalnızca `transform` ve `opacity` canlanır.
 - Tofy dosyalarında yol biçimi canlanır. Bu dosyalar yukarıdaki kuralın yazılı istisnasıdır.
+- **İkinci istisna kabın boyudur.** Alanın altına ileti, listeye dosya, kutuya etiket gelince ardından gelenler uygulamanındır; onlara `transform` verilemez. Boy birden değişince alttaki buton tek karede 29 px zıplıyor, parmağın altından kaçıyordu. Artık kabın boyu `motion.slide` ile kayar, en büyük adım 4,9 px'tir (390 px, web ve native). Yalnızca içerik değişince ve bir kez oynar; dururken boy serbesttir, azaltılmış harekette oynamaz. Web'de `internal/moving.ts` (`opens`), native'de `internal/moving.tsx` (`Opening`) yapar.
+- **Üçüncü istisna boyadır.** Rengi yerinde dönen parça (alanın kenarı, düzelen hata satırı, sayfa numarası) `color` ailesini `motion.state` ile değiştirir. Yer değiştirmez; her birinin nedeni stil dosyasında yazar.
+- **Sıra değişince satırlar kaymaz.** Birbirinin üstünden geçen satırlar okunmaz. Yeri değişen satır yeni yerinde belirir, yeri aynı kalan durur.
 - Parmağın dolması 340 ms sürer: `lift` 120, `press` 80, `settle` 140 (`tofygo-tasarim-sistemi-tr.md:271`). 140 ms, `settle` için yazılan 180 ms alt sınırının tek istisnasıdır.
 
 ## Süre bütçesini aşan anlar

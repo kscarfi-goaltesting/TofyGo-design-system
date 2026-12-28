@@ -7,8 +7,8 @@
 ## Karar
 
 - Hareket Reanimated ve Gesture Handler ile yazılır; ikisi de arayüz iş parçacığında çalışır.
-- Kütüphane Expo'ya bağlanmaz. Expo'ya özgü paket istemez, düz React Native uygulamasına da kurulur.
-- **Efekt ve titreşimi kütüphane çalmaz.** `onSound` ve `onHaptic` uygulamaya haber verir.
+- Bileşenler Expo'ya bağlanmaz. Expo'ya özgü paket istemez, düz React Native uygulamasına da kurulur. Tek ayrık yer oynatıcıdır: `@ds/player` telefonda `expo-audio` ve `expo-haptics` ister, kurmayan uygulama sessiz çalışır.
+- **Efekt ve titreşimi bileşen çalmaz, an ister.** Çalan `@ds/player` paketidir ve sağlayıcıya tek satırla verilir: [0016](0016-an-ve-oynatici.md).
 - **Kelime ve hikâye sesini uygulamanın verdiği çalıcı oynatır.** İki platformda da böyledir. Web'de çalıcı verilmezse tarayıcının `audio` öğesi kullanılır.
 - Native modüller eş bağımlılıktır, sürümünü uygulama belirler: Reanimated, Worklets, Gesture Handler, SVG, Lottie ve klavye için `react-native-keyboard-controller`.
 
@@ -65,14 +65,14 @@ Android'de dördüncü bir parça `overview` hikâyelerini ve örnek ekranları 
 
 **Mac sırası.** GitHub'ın Mac makineleri ara ara tükeniyor; 15 dakikada makine çıkmazsa GitHub işi iptal eder. Çalışmanın sayfasındaki "Re-run failed jobs" yalnızca iptal olanları yeniden sıraya koyar: biten işler yeniden koşmaz, iPhone görüntüleri Android'inkilerin yanına eklenir.
 
-**Ekran görüntüleri depoda ayrı bir dala konur** (`native-goruntuler`). Actions'ın çıktı dosyaları `*.blob.core.windows.net` adresinden iner ve bu ortamın ağ ayarı orayı kapatıyor. Ayrı dal, ağ izni istemez. Dal `main` ile birleşmez, her çalışmada tek commit olarak baştan yazılır; depo büyümez. Yalnızca bir telefon gezildiyse öbürünün son görüntüleri yerinde kalır; hangi koddan geldiği `sonuc.json` içindeki özette yazar.
+**Ekran görüntüleri depoda ayrı bir dala konur** (`native-goruntuler`). Actions'ın çıktı dosyaları `*.blob.core.windows.net` adresinden iner ve bu ortamın ağ ayarı orayı kapatıyor. Ayrı dal, ağ izni istemez. Dal `main` ile birleşmez, her çalışmada tek commit olarak baştan yazılır; depo büyümez. Yalnızca bir telefon gezildiyse öbürünün son görüntüleri yerinde kalır; hangi koddan geldiği `sonuc.json` içindeki özette yazar. Görüntüler WebP olarak girer: depoyu kopyalayan herkes bu dalı da indirir. Dal 150 MB'ı geçerse iş düşer.
 
 **Ücret riski.** Hesapta kart kayıtlıysa pay aşılınca ücret kesilir. Bunu durdurmak için GitHub'da bir bütçe açıp "Stop usage when budget limit is reached" seçeneği işaretlenir.
 
-**Sınırı:** Simülatör dokunma hissini, titreşimi ve orta sınıf bir telefonun hızını göstermez. İki noktada gerçek cihaz gerekir:
+**Sınırı:** Simülatör dokunma hissini, titreşimi ve orta sınıf bir telefonun hızını göstermez. İki deneme gerçek cihaz ister, ikisi de açık duruyor:
 
-- **Faz 3 başında** bir iPhone ve bir Android telefon: ekran okuyucu denemesi ([0004](0004-web-davranis-katmani.md)).
-- **Faz 5'te** bir Android telefon ve bir iPad: saniyede 60 kare ölçümü ve cihaz videosu.
+- Bir iPhone ve bir Android telefon: ekran okuyucu denemesi ([0004](0004-web-davranis-katmani.md)).
+- Bir Android telefon ve bir iPad: saniyede 60 kare ölçümü ve cihaz videosu.
 
 ## Denetim
 

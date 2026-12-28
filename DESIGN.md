@@ -197,7 +197,9 @@ Corners and lines:
 | `radius.inner` | 16 px | A part inside a card |
 | `radius.control.md` | 16 px | Corner of a medium control |
 | `radius.control.lg` | 20 px | Corner of a large control |
-| `radius.full` | 9999 px | Badge, chip, progress bar |
+| `radius.tag` | 9999 px | Chip, count, status tag |
+| `radius.bar` | 9999 px | Progress bar, slider track, divider |
+| `radius.full` | 9999 px | A part that stays a circle in every brand |
 | `line-width.control` | 2 px | Input, answer option, quiet button |
 | `line-width.selected` | 3 px | Selected, or with a result |
 | `line-width.focus` | 4 px | Focus ring |
@@ -231,7 +233,7 @@ Corners and lines:
 ## Icons
 
 <!-- ds:begin icons -->
-There are 225 icons in `@tofygo/icons`. Pass the icon itself, not its name: `<Icon icon={ListenIcon} />`.
+There are 227 icons in `@tofygo/icons`. Pass the icon itself, not its name: `<Icon icon={ListenIcon} />`.
 <!-- ds:end -->
 
 - Icons are solid shapes in one color, never smaller than `size.icon.sm`. No thin outline icons, no emoji.
@@ -300,7 +302,9 @@ Tofy is a bear who travels with the child. He comes only through `CharacterStage
 
 He stands: on the welcome screen, on an empty screen, in a hint, after an answer, at the end of a task or a city, at the end of the day.
 
-He does not stand: next to a question before it is answered, in reports, in errors and delete warnings, on the offline screen, in legal text.
+He does not stand: next to a question before it is answered, in reports, in errors and delete warnings, in legal text.
+
+He stands still, holding his map, on the child's full-size `OfflineState`, and with his suitcase on the child's full-size `LoadingState`. In a card and on adult screens an icon takes his place. He never looks sad there, and the sentence blames no one.
 
 <!-- ds:begin character -->
 | Motion | Length | What he does |
@@ -329,14 +333,17 @@ He does not stand: next to a question before it is answered, in reports, in erro
 ## Sound
 
 - Sounds are wood, paper, ink and the whistle of Tofy. Tofy does not say words.
-- Effects and haptics are off until the app turns them on with `onSound` and `onHaptic`.
+- A component names a moment, such as `correct`; the player starts its sound and its vibration together, on the frame where the motion lands.
+- Effects, vibration and music are three separate settings, and all three start off. The word being taught belongs to none of them.
 - No effect plays while an English word is playing.
 - Every sound also has something to see.
 
 <!-- ds:begin sound -->
-Names given to `onSound`: `tap`, `button`, `select`, `back`, `screen-change`, `switch-on`, `switch-off`, `mic-on`, `mic-off`, `correct`, `not-yet`, `hint`, `skill-reading`, `skill-listening`, `skill-speaking`, `skill-writing`, `ink`, `stamp`, `task-done`, `city-done`, `passport-open`, `card-flip`, `match`, `letter`, `object-found`, `character-hello`, `character-correct`, `character-not-yet`, `character-found`, `character-think`, `character-rest`, `character-jump`, `character-high-five`, `character-walk`, `signature`, `signature-short`, `app-open`, `notification`.
+Names of the moments: `tap`, `press`, `select`, `back`, `switch-on`, `switch-off`, `step`, `hold`, `listen`, `danger`, `screen-change`, `notice`, `correct`, `not-yet`, `hint`, `your-turn`, `recorded`, `skill-reading`, `skill-listening`, `skill-speaking`, `skill-writing`, `ink`, `stamp`, `task-done`, `city-done`, `passport-open`, `card-flip`, `match`, `letter`, `object-found`, `character-hello`, `character-correct`, `character-not-yet`, `character-found`, `character-think`, `character-rest`, `character-jump`, `character-high-five`, `character-walk`, `app-open`, `signature`, `signature-short`.
 
-Names given to `onHaptic`: `celebrate`, `correct`, `not-yet`, `press`, `stamp`, `tap`.
+The ones that can also be felt: `tap`, `press`, `select`, `back`, `switch-on`, `switch-off`, `step`, `hold`, `danger`, `correct`, `not-yet`, `your-turn`, `recorded`, `skill-reading`, `skill-listening`, `skill-speaking`, `skill-writing`, `stamp`, `task-done`, `city-done`, `card-flip`, `match`, `letter`, `object-found`.
+
+The ones that have no sound: `step`, `hold`, `listen`, `danger`.
 <!-- ds:end -->
 
 ## Writing
@@ -406,4 +413,4 @@ Ready requests for tools that build interfaces. Each one names the surface, the 
 
 **Parent report.** Build a weekly report inside `<AppProvider audience="adult">`. Use `PageHeader`, one `ReportCard` with a plain sentence, `ReportBars` for the four skills and one next step to do at home. No Tofy, no stars, no comparison with other children. Mark the numbers as sample data.
 
-**Class list.** Build a teacher screen for desktop with `SideNavigation`, `SearchField` and a `Table` of the class. In a narrow container the rows become cards. Deleting uses the `danger` variant and a `Dialog` that names the class.
+**Class list.** Build a teacher screen for desktop with `SideNavigation`, `SearchField` and a `Table` of the class. In a narrow container the rows become cards. Deleting opens an `AlertDialog` that names the class; its red button says "Delete class 4B".

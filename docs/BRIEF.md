@@ -92,7 +92,7 @@ apps/
 
 ## 6. Token sistemi
 
-Biçim: DTCG 2025.10. Önek: `--tg-`.
+Biçim: DTCG 2025.10. Önek: kaynakta `--ds-`, yayımlanan TofyGo paketinde `--tg-` ([0015](decisions/0015-marka-paketi.md)).
 
 | Katman | Örnek | Kim kullanır |
 |---|---|---|
@@ -228,7 +228,7 @@ Bütçeler: basış 100 ms, ekran geçişi 280, doğru 900, henüz değil 1500, 
 5. Her hareketin liste dosyasında adı, süresi, döngüsü, boyutu, ne zaman kullanılacağı ve sesi yazar.
 6. Her dosyayı oynatıcıda açan ve beş karesini iskeletin karesiyle karşılaştıran test yaz.
 
-**Ses ve titreşim:** Bileşenler `onSound` ve `onHaptic` adlarını verir, varsayılan kapalıdır. İngilizce kelime çalarken efekt çalmaz.
+**Ses ve titreşim:** Bileşen ne olduğunu söyler, `AppProvider`'a verilen `player` sesi ve titreşimi birlikte başlatır. Üç kanal da kapalı başlar ([0016](decisions/0016-an-ve-oynatici.md)). İngilizce kelime çalarken efekt çalmaz.
 
 ## 11. İkonlar
 

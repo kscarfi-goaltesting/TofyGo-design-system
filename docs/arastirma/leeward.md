@@ -1,6 +1,6 @@
 # Leeward'dan alınanlar ve dersler
 
-> Faz 0 okuma notu. Araştırma ajanlarının raporundan üretildi; kararlarda kullanılan satırlara kaynağından bakıldı, kalanına bakılmadı. Bir satırı uygulamadan önce kaynağını aç. Karar kayıtlarıyla çelişirse karar geçerlidir.
+> İlk okuma notu. Araştırma ajanlarının raporundan üretildi; kararlarda kullanılan satırlara kaynağından bakıldı, kalanına bakılmadı. Bir satırı uygulamadan önce kaynağını aç. Karar kayıtlarıyla çelişirse karar geçerlidir.
 
 Kaynak: `kscarfi/leeward-design-system`, commit `95af844`. Yollar o deponun içindedir.
 

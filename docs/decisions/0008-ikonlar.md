@@ -19,7 +19,7 @@ Marka ince çizgi ikonu yasaklıyor. Linear, Outline ve Broken stilleri bu kural
 
 **Neden adla çağrılmıyor:** Leeward'da ikon adla seçiliyor. Bu yüzden yalnızca `Button` alan uygulamaya bütün ikonlar geliyor: 62,8 KB (gzip). Aynı buton, modüller ayrı derlenip çizimler çıkarılınca 1,3 KB. Her ikon ayrı dışa aktarılınca web paketine yalnızca kullanılan çizim girer.
 
-Native'de de aynı yazılır, ama orada kullanılmayan ikon kendiliğinden atılmaz; Expo'da bu özellik deneysel. İkonlar bu yüzden tek tek yoldan alınır, boyut Faz 2'de ölçülür.
+Native'de de aynı yazılır, ama orada kullanılmayan ikon kendiliğinden atılmaz; Expo'da bu özellik deneysel. İkonlar bu yüzden tek tek yoldan alınır.
 
 ## Dikkat
 
@@ -27,6 +27,6 @@ Native'de de aynı yazılır, ama orada kullanılmayan ikon kendiliğinden atıl
 - Marka ızgarası 96 birim, Solar'ınki 24. Marka kuralı (kenar payı 8, iç boşluk en az 6) 24'lük ızgarada 2 ve 1,5 birime denk gelir. İki kural çelişmiyor.
 - **19 ikonun birkaçı bu kurala uymuyor.** Denetleyici yeni ikonda hata, bu 19'da uyarı verir. Çizimleri değiştirmek markanın işi.
 - Yoğunluğu 1 olan ekranda 24 px'te `passport` içindeki pati seçilmiyor; telefon ve tablette (yoğunluk 2 ve üstü) seçiliyor. Baktım.
-- İki setin ağırlığı Faz 2'de yan yana basılıp ölçülür. Fark görünürse düzeltme önerilir.
+- İki setin ağırlığı `pnpm icons:sheet` ile yan yana basılır, `pnpm icons:check` ölçer.
 - Çocuk ekranında kilit simgesi kullanılmaz. Yazısız ikon orada yalnızca kapat, geri ve dinle içindir.
 - "Tek ikon 1 KB altı" sınırı sıkıştırılmış boyutla ölçülür; Solar çizimlerinin çoğu ham hâlde 1 KB'ı geçiyor.

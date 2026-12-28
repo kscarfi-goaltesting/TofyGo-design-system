@@ -112,4 +112,4 @@ Bu sayfadaki bütün sayılar `node docs/olcumler/renk.mjs` ile yeniden hesaplan
 
 Kontrast çözücü her modda her gerekli çifti ölçer, biri düşerse derleme durur. Düzeltmeyi önerir, marka rengini kendisi değiştirmez.
 
-**Görülmedi:** Yeni tonlar ve koyu mod henüz bir ekranda denenmedi. Son karar DUR 2'de.
+Yeni tonlar ve koyu mod bütün bileşenlerde ve örnek ekranlarda çizilir; görsel karşılaştırma iki temada da koşar.

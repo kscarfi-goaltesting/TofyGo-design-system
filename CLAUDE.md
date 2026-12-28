@@ -54,7 +54,8 @@ Bir kural işi durduruyorsa sessizce dolanma: hangisi olduğunu yaz, seçenek ö
 
 ## Token
 
-- DTCG 2025.10, önek `--tg-`. Üç katman: ham → anlamsal → bileşen. Ham katmanı yalnızca anlamsal katman okur.
+- DTCG 2025.10. Katmanlar: marka paketi (`brands/<ad>/`) → ham → anlamsal → bileşen. Ham katmanı yalnızca anlamsal katman okur.
+- Kaynakta önek `--ds-`, kapsam `@ds/`. Yayımlanan TofyGo paketinde `--tg-` ve `@tofygo/` olur. `packages/` içinde marka adı geçmez ([0015](docs/decisions/0015-marka-paketi.md)).
 - Renk, yazı, boşluk, boyut, köşe, kenarlık, katman sırası, kırılım, opaklık, hareket, ses ve titreşim elle yazılmaz.
 - Roller: `primary`, `secondary`, `neutral`, `correct`, `not-yet`, `info`, `accent`, `danger`, `inverse`.
 - Modlar: tema × kitle × kontrast. Bileşen kodu hangi modda olduğunu bilmez. En yakın mod kazanır.
@@ -76,7 +77,7 @@ Bir kural işi durduruyorsa sessizce dolanma: hangisi olduğunu yaz, seçenek ö
 - Dokunuş hareketi yarıda keser. Yalnızca `transform` ve `opacity` canlanır. Native'de JavaScript iş parçacığında hareket yok.
 - Azaltılmış harekette son kare 150 ms'de belirir. Titreme, kırmızı parlama ve her doğruda konfeti yok.
 - Ekranda aynı anda tek Tofy ve tek hareket.
-- `onSound` ve `onHaptic` varsayılan kapalıdır. İngilizce kelime çalarken efekt çalmaz.
+- Bileşen ses değil an ister: `moment('correct')`. Sesi ve titreşimi `player` verir, üç kanal da kapalı başlar ([0016](docs/decisions/0016-an-ve-oynatici.md)). İngilizce kelime çalarken efekt çalmaz.
 
 ## Erişilebilirlik alt sınırı
 

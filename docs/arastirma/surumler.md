@@ -1,6 +1,6 @@
 # Paket sürümleri
 
-> Faz 0 okuma notu. Araştırma ajanlarının raporundan üretildi; kararlarda kullanılan satırlara kaynağından bakıldı, kalanına bakılmadı. Bir satırı uygulamadan önce kaynağını aç. Karar kayıtlarıyla çelişirse karar geçerlidir.
+> İlk okuma notu. Araştırma ajanlarının raporundan üretildi; kararlarda kullanılan satırlara kaynağından bakıldı, kalanına bakılmadı. Bir satırı uygulamadan önce kaynağını aç. Karar kayıtlarıyla çelişirse karar geçerlidir.
 
 23 Aralık 2026'daki durum. Kurmadan önce güncel sürüme yeniden bakılır.
 
