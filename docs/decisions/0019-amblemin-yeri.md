@@ -38,6 +38,7 @@ Bir imza her satırın sonuna atılınca imza olmaktan çıkar. Marka kitabı da
 | Yer | Eskiden | Şimdi |
 |---|---|---|
 | Görev ekranlarının zemini | Köşede dev iz | Düz renk. Görsel iş sahnede, çizimde ve Tofy'dedir |
+| Soru ve cevap ekranı | Köşede dev iz, solda iki şehir penceresi | Konuşmanın geçtiği yer ve konuşan komşu (`SceneCard`) |
 | Kutlama, veda, çevrimdışı | Köşede dev iz | Düz renk, daha büyük Tofy ([0020](0020-karakterin-boyu.md)) |
 | `GameCard` | Köşede iz | İkon damga biçimli bir yere oturur |
 | `MemoryTile`, kapalı yüz | Köşede iz | Ortada damga biçimi, ton üstüne ton |

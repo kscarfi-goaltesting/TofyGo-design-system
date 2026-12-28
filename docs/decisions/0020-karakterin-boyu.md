@@ -52,4 +52,4 @@ Kare, çizimin saydam payını da taşır. Figürün boyu karenin yaklaşık yü
 
 - `EmptyState`, `OfflineState`, `DayDone`: `xl` zaten ekranın yarısını alıyor.
 - `ScreenTransition` ve `CityWindow`: geçen Tofy kabın tam enindedir.
-- Soru ekranı: cevaptan önce Tofy yoktur, çocuğun dikkati şıklardadır.
+- Soru ekranı: cevaptan önce Tofy yoktur, çocuğun dikkati şıklardadır. Ekrandaki kişi konuşan komşudur.

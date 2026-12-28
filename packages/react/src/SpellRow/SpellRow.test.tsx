@@ -28,11 +28,11 @@ describe('SpellRow', () => {
     await userEvent.tab();
     await userEvent.keyboard('ct{Backspace}xat');
     expect(texts(container)).toBe('c|a|t');
-    // Sonuç çubuğu bu haberle açılır: harf yoldayken gelmez.
-    expect(onCorrect).not.toHaveBeenCalled();
     // Son harf yerine değince önce onun sesi duyulur, sonra kelimeninki.
     await vi.waitFor(() => expect(play.mock.calls.map(([sound]) => sound)).toEqual(['letter', 'letter', 'letter', 'letter', 'correct']));
     expect(onCorrect).toHaveBeenCalledExactlyOnceWith(1);
+    // Sonuç çubuğu bu haberle açılır: son harfin sesinden sonra gelir, harf yoldayken değil.
+    expect(onCorrect.mock.invocationCallOrder[0]).toBeGreaterThan(play.mock.invocationCallOrder[3]!);
     await vi.waitFor(() => expect(container.querySelector('[role=status]')!.textContent).toBe('Yes! That’s the word.'));
     await vi.waitFor(() => expectNoAxeProblems(container));
   });

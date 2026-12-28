@@ -261,12 +261,17 @@ describe('alta yapışan çubuk', { timeout: 30_000 }, () => {
       </Fragment>,
     ]) {
       const { container, unmount } = await render(<SafeAreaScreen footer={footer}>{rows}</SafeAreaScreen>);
-      const top = container.querySelector('[data-covers]')!.getBoundingClientRect().top;
-      const bar = page.getByTestId('feedback').element().getBoundingClientRect().top;
+      const figure = container.querySelector<HTMLElement>('[data-covers]');
+      const bar = page.getByTestId('feedback').element();
       // Maskotu olmayan markada çubuktan taşan bir şey yoktur.
-      if (hasCharacter) expect(top).toBeLessThan(bar);
-      else expect(top).toBe(bar);
-      expect(pad()).toBeGreaterThanOrEqual(Math.floor(window.innerHeight - top));
+      expect(figure !== null).toBe(hasCharacter);
+      // Kutu çubukla birlikte alttan gelir: durduğu yer hareketi bitince ölçülür.
+      await Promise.all(bar.getAnimations({ subtree: true }).map((move) => move.finished));
+      const top = (figure ?? bar).getBoundingClientRect().top;
+      if (figure) expect(top).toBeLessThan(bar.getBoundingClientRect().top);
+      // Fazlası da kusurdur: ayrılan boş yer, çubuğun altında kalmayan şık için sayfayı kaydırırdı.
+      expect(pad() - (window.innerHeight - top)).toBeGreaterThanOrEqual(-1);
+      expect(pad() - (window.innerHeight - top)).toBeLessThan(16);
       await unmount();
       expect(document.documentElement.style.scrollPaddingBlockEnd).toBe('');
     }
