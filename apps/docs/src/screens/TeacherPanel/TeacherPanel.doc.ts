@@ -1,16 +1,31 @@
 import type { ScreenDoc } from '../../doc.ts';
 
 export default {
-  summary: 'Öğretmenin paneli: sınıf listesi, sınıfın ortak ihtiyacı ve görev verme.',
+  summary: 'Öğretmenin paneli: sınıf listesi, kimin nerede yardım istediği, görev verme ve basılacak sayfalar.',
   tone: 'calm',
   device: 'desktop',
-  tryIt: ['Birkaç çocuk seçin. Butondaki sayı değişir.', 'Görevi verin. Sonuç bildirimle söylenir, liste yerinde kalır.', '“Report” sayfasını açın. Rapor tek bir ders önerisiyle biter.', '“To print” sayfasında bir satırı yazdırın. Bildirim hangi sayfanın gittiğini söyler.', 'Cihazı telefona alın. Tablo kartlara dönüşür, görev butonu ve menü alta iner.'],
+  views: [
+    { story: 'Default', label: 'Altı çocuk' },
+    { story: 'FullClass', label: 'Yirmi sekiz çocuk' },
+  ],
+  tryIt: [
+    'Birkaç çocuk seçin. Butondaki sayı değişir. Kalabalık sınıfta sayfayı kaydırınca seçim üstteki şeritte yazar.',
+    'Görev penceresinde bir kelimeye dokunun. Seçimden çıkar ve kart sayısı azalır.',
+    'Görevi verin. Çocuğun satırında görevin adı ve “On its way” görünür.',
+    '“Report” sayfasında bir çubuğa basın. O soruda yardım isteyenler son hikâyeleriyle gelir.',
+    '“To print” sayfasında yazdırın. Kart “Sent to the printer” der, buton “Print again” olur.',
+    'Cihazı telefona alın. Satırlar sıkışır, adlar çubuğun altında açılır, görev butonu ekranın dibine iner.',
+  ],
   why: [
     { topic: 'Yalnızca ada göre dizilir', text: 'Puan sütunu ve puana göre sıralama yoktur. Çocuklar birbiriyle karşılaştırılmaz.' },
     { topic: 'Buton ne yapacağını söyler', text: '“Give a task to 3 children” kimi etkileyeceğini açıkça yazar. Telefonda ekranın dibinde durur, liste kayarken de görünür.' },
-    { topic: 'Rapor derse dönüşür', text: 'En çok yardım istenen soru türü önce gelir. Altında tek öneri ve tek buton durur.' },
+    { topic: 'Kalabalık sınıf', text: 'Yirmi sekiz çocukta sayfa uzar. Sınıfın adı, seçim ve görev butonu üstte kalır, seçmek için geri çıkılmaz.' },
+    { topic: 'Görev kelimelerle gelir', text: 'Pencere, seçilen çocukların takıldığı kelimelerle açılır. En çok on kelime görünür, ortak olanlar öndedir. Öğretmen istemediğini tek dokunuşla çıkarır.' },
+    { topic: 'Çubuktan çocuğa', text: 'Sayının arkasında kimin olduğu bir basış uzaktadır. Adlar alfabe sırasındadır ve yanlarında yalnızca son hikâyeleri yazar.' },
+    { topic: 'Rapor derse dönüşür', text: 'Her soru türü tek bir ders önerisiyle ve o çocuklara görev butonuyla biter.' },
+    { topic: 'Kâğıdı basmadan görmek', text: 'Her kartta basılacak ilk sayfa durur. Kelime kartları o haftanın kelimelerinden kendiliğinden çıkar.' },
+    { topic: 'Her basışın cevabı yerinde', text: 'Verilen görev satırda, basılan sayfa kendi kartında söylenir. Kişi ikinci kez basmaz.' },
     { topic: 'Yeni sınıf', text: 'Henüz kimse katılmadıysa görev butonu görünmez. Ekran çocukların nasıl katılacağını söyler.' },
-    { topic: 'Her basışın cevabı var', text: 'Yazdır butonuna basınca sayfanın yola çıktığı söylenir. Kişi ikinci kez basmaz.' },
-    { topic: 'İyi haber de rapordur', text: 'Yeşil kart, sınıfta iyi giden şeyi söyler. Rapor yalnızca eksikleri saymaz.' },
+    { topic: 'İyi haber de rapordur', text: 'Yeşil şerit, sınıfta iyi giden şeyi söyler. Rapor yalnızca eksikleri saymaz.' },
   ],
 } satisfies ScreenDoc;

@@ -521,7 +521,14 @@ sinif: [
       ['dil yerinde değişir', async (p) => { await p.waitForTimeout(500); for (const [language, title] of [['Türkçe', 'Seçtikleriniz'], ['English', 'Your choices']] as const) { await p.getByRole('radio', { name: language }).click({ force: true }); await see(p, title); } }],
       ['hesap kurulur, sıra çocuktadır', async (p) => { await press(p, 'Create the account'); await see(p, 'Ada is next.'); await p.waitForTimeout(600); if (!(await uncovered(p, /^Open the map$/))) throw new Error('"Open the map" ilk ekranda görünmüyor'); }],
     ],
-    'ogretmen-paneli': [['sınıf', (p) => see(p, /Class|4B/)], ['görev verilir', async (p) => { await press(p, /Give a task to/); await press(p, 'Give the task'); }], ['rapor', async (p) => { await p.waitForTimeout(600); await press(p, 'Report'); }], ['baskı', (p) => press(p, 'To print')]],
+    'ogretmen-paneli': [
+      ['sınıf görünür', (p) => see(p, /^6 children/)],
+      ['görev, seçilen çocuğun kelimeleriyle gelir', async (p) => { await hit(p, p.getByRole('checkbox', { name: /^Select Deniz/ }).first()); await press(p, 'Give a task to 1 child'); await see(p, 'Cards with these 2 words'); }],
+      ['kelime tek dokunuşla çıkar', async (p) => { await hit(p, p.getByText('museum', { exact: true }).last()); await see(p, 'Cards with this word'); }],
+      ['görev verilir, çocuğun satırında yazar', async (p) => { await answer(p, 'Give the task'); await see(p, /^On its way$/); }],
+      ['çubuğa basılır, o soruda yardım isteyenler gelir', async (p) => { await p.waitForTimeout(600); await press(p, 'Report'); await press(p, /^Main idea/); await see(p, 'Tell the story in one sentence.'); await see(p, 'Give a task to 3 children'); }],
+      ['sayfa basılır, sonucu kartında yazar', async (p) => { await press(p, 'To print'); await press(p, /^Print, Word cards/); await see(p, /^Sent to the printer$/); await p.getByRole('button', { name: /^Print again, Word cards/ }).waitFor(); }],
+    ],
   };
   let steps = 0;
   // Koyu mod düzeni değiştirmez: yatay telefon ve tablet yalnızca açık modda oynanır.

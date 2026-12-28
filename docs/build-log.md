@@ -4,6 +4,12 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Yapışan başlığın içi, sayfayı boşuna kaydırdı.** Başlık ekranın üstünde kalınca tarayıcı, odaklanan satır arkada kalmasın diye sayfada pay bırakıyor. Aynı pay başlığın kendi butonuna da uygulandı: butona gelince sayfa 70 px kayıyordu. Yapışan parça payı kendi içi için geri veriyor. Kural: yapışan her parça iki yönden denenir, altından geçen satıra Tab ile gelince ve kendi butonuna gelince.
+
+**Telefonda ikinci basış ilkinin yerini hatırladı.** Rapor çubuğuna basınca üstteki açık liste kapanıyor, basılan satır parmağın altında kalsın diye fark kadar kaydırılıyor. Ölçülen yer silinmediği için sonraki basış eski yeri kullandı ve ekran başa sıçradı. Tek basışlık deneme bunu görmedi. Kural: ölçüp saklayan her iş art arda iki kez denenir.
+
+**Göz doğru gördü, kulak bitişik duydu.** Raporun butonunda ad ile sayı arasında yalnızca boşluk payı vardı. Ekran okuyucu "Words in context5" okuyordu. Araya görünmeyen ayraç kondu. Bunu axe değil, adın kendisini yazdıran deneme yakaladı.
+
 **Listenin adı, listenin kendisini susturdu.** Silme penceresi gidecekleri tek tek yazıyordu: "3 stamps, 48 words, 6 reports". Ekran okuyucu ise yalnızca "What is deleted" diyordu. Pencerenin açıklaması listeyi gösteriyordu, listede de bir ad vardı; ad varsa tarayıcı içindekini okumaz. Uyarı penceresindeki liste artık adını yazmıyor. Korumayı kaldırınca denemenin düştüğü görüldü. Kural: açıklama olarak gösterilen öğede ad olmaz.
 
 **Katlanan kart bir kare sıçrıyordu.** Form tek satıra inerken sayfa zıplıyor, giden ve gelen parça üst üste biniyor, telefonda giden form 355 px aşağıda beliriyordu. Başı ve sonu doğruydu, hata yalnızca ara karelerdeydi. Yerler hareketten önce ölçülüp sabitlendi, ara kareler iki platformda tek tek açılıp bakıldı.

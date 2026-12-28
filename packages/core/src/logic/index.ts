@@ -41,6 +41,7 @@ export * from './monotonic.ts';
 export * from './number.ts';
 export * from './number-input.ts';
 export * from './overflow.ts';
+export * from './page-sheet.ts';
 export * from './pagination.ts';
 export * from './place.ts';
 export * from './parent-gate.ts';

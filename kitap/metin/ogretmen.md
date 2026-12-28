@@ -15,6 +15,8 @@ tone: record
 - Cümle en çok yirmi iki kelime.
 - Sayı verilir ama çocuklar sıralanmaz. Liste ada göre dizilir.
 - Her bölüm yapılacak işle biter.
+- Buton kaç kişiyi etkileyeceğini söyler: *Give a task to 3 children*.
+- İşin sonucu yapıldığı yerde yazar: *On its way*, *Sent to the printer*.
 - Kısaltma ve teknik ad açıklanır.
 
 ## Önce ve sonra

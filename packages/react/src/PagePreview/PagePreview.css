@@ -1,0 +1,113 @@
+/*
+ * Kâğıt her temada beyazdır. İçindeki her ölçü kâğıdın milimetresidir: `--_mm` kâğıdın eninin 210'da biridir.
+ * Kâğıt dar yerde küçülür, içindekiler onunla birlikte küçülür. Büyük yazı ayarı baskıyı değiştirmez, resmi de değiştirmez.
+ */
+.ds-page-preview {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  inline-size: calc(var(--_height) * 210 / 297);
+  max-inline-size: 100%;
+  --_height: var(--ds-page-preview-height-md);
+}
+
+.ds-page-preview:where([data-size='sm']) {
+  --_height: var(--ds-page-preview-height-sm);
+}
+
+.ds-page-preview__paper,
+.ds-page-preview__behind {
+  display: block;
+  border: var(--ds-page-preview-line) solid var(--ds-page-preview-edge);
+  border-radius: var(--ds-page-preview-radius);
+  background-color: var(--ds-page-preview-paper);
+}
+
+.ds-page-preview__paper {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 210 / 297;
+  overflow: hidden;
+  color: var(--ds-page-preview-ink);
+  --_mm: calc(100cqi / 210);
+}
+
+/* İkinci kâğıt birincinin arkasından taşar; yer istemez, kâğıtlar yan yana hep aynı hizadadır. */
+.ds-page-preview__behind {
+  position: absolute;
+  z-index: -1;
+  inset-block: var(--ds-page-preview-behind) calc(-1 * var(--ds-page-preview-behind));
+  inset-inline: var(--ds-page-preview-behind) calc(-1 * var(--ds-page-preview-behind));
+}
+
+.ds-page-preview__rules {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1;
+  opacity: var(--ds-page-preview-soft);
+}
+
+.ds-page-preview__rules > [data-cut] {
+  stroke-dasharray: 4 3;
+}
+
+.ds-page-preview__cards {
+  position: absolute;
+  inset: calc(10 * var(--_mm)); /* token-dışı: kâğıdın milimetresi */
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+}
+
+.ds-page-preview__card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(3 * var(--_mm)); /* token-dışı: kâğıdın milimetresi */
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-page-preview__picture {
+  inline-size: calc(54 * var(--_mm)); /* token-dışı: kâğıdın milimetresi */
+  block-size: calc(54 * var(--_mm)); /* token-dışı: kâğıdın milimetresi */
+}
+
+.ds-page-preview__word {
+  font: var(--ds-page-preview-type);
+  font-size: calc(var(--_at) * var(--_mm)); /* token-dışı: yazı kâğıdın milimetresiyle büyür */
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ds-page-preview__title {
+  position: absolute;
+  inset-block-start: calc(14 * var(--_mm)); /* token-dışı: kâğıdın milimetresi */
+  inset-inline: calc(10 * var(--_mm)); /* token-dışı: kâğıdın milimetresi */
+}
+
+/* Harf iki çizginin arasını doldurur. İlki örnektir, öbürlerinin üstünden gidilir. */
+.ds-page-preview__line {
+  position: absolute;
+  inset-block-start: calc(var(--_at) * var(--_mm)); /* token-dışı: kâğıdın milimetresi */
+  inset-inline: calc(10 * var(--_mm)); /* token-dışı: kâğıdın milimetresi */
+  display: flex;
+  justify-content: space-around;
+  font: var(--ds-page-preview-type);
+  font-size: calc(42 * var(--_mm)); /* token-dışı: yazı kâğıdın milimetresiyle büyür */
+  line-height: calc(30 * var(--_mm)); /* token-dışı: kâğıdın milimetresi */
+}
+
+.ds-page-preview__line > :not(:first-child) {
+  opacity: var(--ds-page-preview-soft);
+}
+
+@media (forced-colors: active) {
+  .ds-page-preview__paper,
+  .ds-page-preview__behind {
+    border-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}
