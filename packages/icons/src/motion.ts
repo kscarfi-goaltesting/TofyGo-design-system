@@ -281,6 +281,64 @@ export const iconMotions: Record<IconMotionName, IconMotion> = {
       },
     ],
   },
+
+  // Kutu bir kez basar, pes bir vuruş gibi.
+  thump: {
+    duration: 320,
+    tracks: [
+      {
+        part: 'all',
+        property: 'scaleY',
+        keyframes: [
+          { at: 0, value: 1 },
+          { at: 0.36, value: 0.88 },
+          { at: 1, value: 1 },
+        ],
+        easing: 'settle',
+        origin: [12, 22],
+      },
+    ],
+  },
+
+  // Telefon bir kez basar, izi iki yana açılır. Sallanmaz: his de tek vuruştur.
+  vibrate: {
+    duration: 380,
+    tracks: [
+      {
+        part: 'phone',
+        property: 'scale',
+        keyframes: [
+          { at: 0, value: 1 },
+          { at: 0.32, value: 0.88 },
+          { at: 1, value: 1 },
+        ],
+        easing: 'settle',
+      },
+      ...(['wave-left', 'wave-right'] as const).flatMap((part): IconMotionTrack[] => [
+        {
+          part,
+          property: 'translateX',
+          keyframes: [
+            { at: 0, value: part === 'wave-left' ? 2.5 : -2.5 },
+            { at: 0.32, value: part === 'wave-left' ? 2.5 : -2.5 },
+            { at: 1, value: 0 },
+          ],
+          easing: 'settle',
+        },
+        {
+          part,
+          property: 'opacity',
+          keyframes: [
+            { at: 0, value: 0 },
+            { at: 0.32, value: 0 },
+            { at: 0.6, value: 1 },
+            { at: 1, value: 1 },
+          ],
+          easing: 'flow',
+        },
+      ]),
+    ],
+  },
 };
 
 export interface ResolvedIconMotion {

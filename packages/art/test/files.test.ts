@@ -4,10 +4,21 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { test } from 'node:test';
 import { appIcons, familiesOf } from '../../brand/build/art.ts';
+import { draftMark } from '../../brand/build/city.ts';
 import { brandIds, readBrand } from '../../brand/build/read.ts';
+import { flatten, parsePath } from '../../icons/build/lib/path.ts';
 import { loadersOf, packs } from './packs.ts';
 
 const keys = (record: object | undefined): string[] => Object.keys(record ?? {});
+/** Pakete giren çizim: taslağın imzası marka klasöründe kalır. */
+const shipped = (svg: Buffer): Buffer => Buffer.from(svg.toString('utf8').replace(draftMark, ''));
+/** Yolun kapladığı biçimler, yazılış sırasından bağımsız. */
+const shapesIn = (d: string): string[] =>
+  flatten(parsePath(d))
+    .map((polygon) => polygon.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' '))
+    .sort();
+/** Damga ve şehir kesiti şehrin verisiyle istenir; markanın çizmediği şehirde boş döner. */
+const cityFamilies = ['stamp', 'printed-stamp', 'city-view'];
 const filesIn = (dir: string): string[] =>
   readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
@@ -50,18 +61,20 @@ for (const { name: pack, brand, dir, web: { art } } of packs) {
     assert.deepEqual(filesIn(dir), [...drawn, ...written, ...icons, ...code, 'LICENSE-THIRD-PARTY.md', 'assets/font/fonts.css'].sort());
   });
 
-  test(`${pack}: yüklenen çizim marka klasöründeki dosyadır, çizilmemiş ad hata verir`, async () => {
+  test(`${pack}: yüklenen çizim marka klasöründeki dosyadır; çizilmemiş ad hata verir, çizilmemiş şehir boş döner`, async () => {
     const loaders = loadersOf(art);
     const later = families.filter(({ inline }) => !inline);
     assert.deepEqual(later.map((family) => family.name).sort(), keys(loaders).sort());
     for (const { name: family, from, names, files, pixels } of later) {
       for (const name of names) {
-        const own = readFileSync(brand.path(from, `${files?.[name] ?? name}.${pixels ? 'webp' : 'svg'}`));
+        const file = readFileSync(brand.path(from, `${files?.[name] ?? name}.${pixels ? 'webp' : 'svg'}`));
+        const own = pixels ? file : shipped(file);
         const value = await loaders[family]!(name);
         assert.equal(value, pixels ? `data:image/webp;base64,${own.toString('base64')}` : own.toString('utf8'), `${family}/${name}`);
         assert.deepEqual(read(`assets/${family}/${name}.${pixels ? 'webp' : 'svg'}`), own, `${family}/${name}`);
       }
-      await assert.rejects(loaders[family]!('olmayan-ad'), /"olmayan-ad" bu markada çizilmemiş/, family);
+      if (cityFamilies.includes(family)) assert.equal(await loaders[family]!('olmayan-ad'), '', family);
+      else await assert.rejects(loaders[family]!('olmayan-ad'), /"olmayan-ad" bu markada çizilmemiş/, family);
     }
     for (const [name, svg] of Object.entries(art.arrows)) assert.equal(svg, readFileSync(brand.path('pictures/arrow', `${name}.svg`), 'utf8'), name);
   });
@@ -69,7 +82,7 @@ for (const { name: pack, brand, dir, web: { art } } of packs) {
   test(`${pack}: logolar marka klasöründeki dosyayla aynı harfler ve renklerdir`, () => {
     const parts = (svg: string): unknown => ({
       viewBox: /viewBox="([^"]+)"/.exec(svg)?.[1],
-      paths: [...svg.matchAll(/<path ([^>]+)\/>/g)].map(([, attributes]) => Object.fromEntries([...attributes!.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, name, value]) => [name, value]))),
+      paths: [...svg.matchAll(/<path ([^>]+)\/>/g)].map(([, attributes]) => Object.fromEntries([...attributes!.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, name, value]) => [name, name === 'd' ? shapesIn(value!) : value]))),
     });
     for (const [name, svg] of Object.entries(art.logos)) assert.deepEqual(parts(svg), parts(readFileSync(brand.path('logo', `${name}.svg`), 'utf8')), name);
   });

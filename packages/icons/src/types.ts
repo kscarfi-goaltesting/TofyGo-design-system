@@ -25,7 +25,9 @@ export type IconMotionName =
   | 'favorite'
   | 'toggle'
   | 'select'
-  | 'download';
+  | 'download'
+  | 'thump'
+  | 'vibrate';
 
 export type IconMotionProperty = 'rotate' | 'scale' | 'scaleX' | 'scaleY' | 'translateX' | 'translateY' | 'opacity';
 

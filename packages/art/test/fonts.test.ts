@@ -2,12 +2,12 @@
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference -- `subset-font` kendi türleriyle gelmez
 /// <reference path="../../brand/build/subset-font.d.ts" />
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { globSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
-import { extendedCharacters, fallbackFamily } from '../../brand/build/fonts.ts';
-import { brandIds, readBrand } from '../../brand/build/read.ts';
+import { europeanCharacters, extendedCharacters, fallbackFamily, lackingCharacters, neededCharacters } from '../../brand/build/fonts.ts';
+import { brandIds, brandsDir, readBrand } from '../../brand/build/read.ts';
 import { readFont, type SfntFont } from '../../brand/build/sfnt.ts';
 import { outputOf } from '../../brand/build/write.ts';
 import { openBrowser } from '../../brand/build/canvas.ts';
@@ -15,9 +15,14 @@ import { openBrowser } from '../../brand/build/canvas.ts';
 // Alt küme aracı font aracının bağımlılığıdır, onun yerinden alınır.
 const subsetFont = createRequire(new URL('../../brand/build/fonts.ts', import.meta.url))('subset-font') as (typeof import('subset-font'))['default'];
 
-const letters = 'İıŞşĞğÇçÖöÜüâîûéñß“”’…–×';
-const keyboard = Array.from({ length: 95 }, (_, index) => String.fromCharCode(32 + index)).join('');
-const lacking = (font: SfntFont, text: string): string[] => [...text].filter((letter) => !font.codepoints.has(letter.codePointAt(0)!));
+test('hazır metinlerde geçen her harf, markanın fontundan istenenlerin içindedir', () => {
+  const texts = [...globSync('packages/core/src/messages/{en,tr}.ts', { cwd: new URL('../../../', import.meta.url).pathname }).map((file) => new URL(`../../../${file}`, import.meta.url).pathname), ...globSync(join(brandsDir, '*/messages/*.json'))];
+  assert.ok(texts.length > 2, 'metin dosyası bulunamadı');
+  for (const file of texts) {
+    const words = [...readFileSync(file, 'utf8').matchAll(/(['"`])((?:(?!\1)[^\\\n]|\\.)*)\1/g)].map((match) => match[2]!).join('');
+    assert.deepEqual([...new Set(words)].filter((letter) => !neededCharacters.includes(letter)), [], file);
+  }
+});
 
 const { browser, pages: [page] } = await openBrowser();
 after(() => browser.close());
@@ -30,18 +35,18 @@ for (const id of brandIds()) {
   const open = async (file: string): Promise<SfntFont> => readFont(await subsetFont(readFileSync(join(folder, file)), '', { targetFormat: 'sfnt', keepAllGlyphs: true }));
 
   test(`${id}: ilk inen dosyada Türkçe, İngilizce ve Batı Avrupa harfleri tam`, async () => {
-    for (const { file } of faces) assert.deepEqual(lacking(await open(`${file}.woff2`), letters + keyboard), [], file);
+    for (const { file } of faces) assert.deepEqual(lackingCharacters(await open(`${file}.woff2`), `${neededCharacters}éñß`), [], file);
   });
 
   test(`${id}: ek dosya öteki Latin harflerini taşır`, async () => {
-    for (const { file } of faces) assert.deepEqual(lacking(await open(`${file}-ext.woff2`), 'ąćęłńśźżčěřšůžőűățșāēīūģķļņ'), [], file);
+    for (const { file } of faces) assert.deepEqual(lackingCharacters(await open(`${file}-ext.woff2`), europeanCharacters), [], file);
   });
 
   test(`${id}: native dosya TrueType'tır ve bütün Latin harfleri içindedir`, () => {
     for (const { file } of faces) {
       const bytes = readFileSync(join(folder, 'native', `${file}.ttf`));
       assert.equal(bytes.readUInt32BE(0), 0x00010000, `${file} TrueType değil`);
-      assert.deepEqual(lacking(readFont(bytes), `${letters}ąćęłńśźżčěřšůžőűățș`), [], file);
+      assert.deepEqual(lackingCharacters(readFont(bytes), `${neededCharacters}éñß${europeanCharacters}`), [], file);
     }
   });
 
@@ -67,7 +72,7 @@ for (const id of brandIds()) {
     };
     faces.forEach(({ file, family }, index) => {
       const [base, extended] = [codes(web[index * 2]!), codes(web[index * 2 + 1]!)];
-      assert.ok([...letters].every((letter) => base.has(letter.codePointAt(0)!)), file);
+      assert.ok([...neededCharacters].every((letter) => base.has(letter.codePointAt(0)!)), file);
       assert.deepEqual([...extended].filter((code) => base.has(code)), [], file);
       assert.ok(extended.size > 60 && extended.size <= [...extendedCharacters].length, `${file}: ek dosyada ${extended.size} harf`);
       for (const name of [family, fallbackFamily(family)]) assert.ok(css.includes(`font-family: "${name}";`), name);
@@ -90,16 +95,21 @@ for (const id of brandIds()) {
     await page.goto(site);
     const rows = await page.evaluate(
       async ([list, texts]) => {
-        const box = (family: string, weight: number, text: string): { width: number; height: number; line: number } => {
+        const box = (family: string, weight: number, text: string): { width: number; line: number; lines: number[] } => {
           const [span, block] = [document.createElement('span'), document.createElement('p')];
           span.style.cssText = `font:${weight} 18px/normal "${family}";white-space:nowrap;display:inline-block`;
-          block.style.cssText = `font:${weight} 18px/normal "${family}";width:326px;margin:0`;
+          block.style.cssText = `font:${weight} 18px/normal "${family}";margin:0`;
           for (const element of [span, block]) element.textContent = text;
           document.body.append(span, block);
-          const [one, all] = [span.getBoundingClientRect(), block.getBoundingClientRect()];
+          const { width, height: line } = span.getBoundingClientRect();
+          // 240 ile 400 px arasındaki her sütunda kaç satır?
+          const lines = Array.from({ length: 21 }, (_, step) => {
+            block.style.width = `${240 + step * 8}px`;
+            return Math.round(block.getBoundingClientRect().height / line);
+          });
           span.remove();
           block.remove();
-          return { width: one.width, height: all.height, line: one.height };
+          return { width, line, lines };
         };
         const found = [];
         for (const { file, family, fallback, weight } of list) {
@@ -117,8 +127,10 @@ for (const id of brandIds()) {
       assert.ok(Math.abs(real.width / instead.width - 1) <= 0.04, `${file}: "${text}" ${real.width} / ${instead.width}`);
     }
     // Yedek font makineden makineye değişir (Arial, Liberation Sans, Roboto). Satır sonuna tam denk gelen
-    // bir cümle birinde kayabilir; ikincisi kayıyorsa ölçek yanlıştır.
-    const moved = rows.filter(({ real, instead }) => Math.abs(real.height - instead.height) > 2);
-    assert.ok(moved.length <= 1, moved.map(({ file, text }) => `${file}: ${text}`).join('\n'));
+    // cümle bir sütunda kayabilir; yirmide birden çoğu kayıyorsa ölçek yanlıştır.
+    const moved = rows.map(({ file, text, real, instead }) => ({ file, text, count: real.lines.filter((lines, step) => lines !== instead.lines[step]).length }));
+    const share = moved.reduce((sum, { count }) => sum + count, 0) / rows.reduce((sum, { real }) => sum + real.lines.length, 0);
+    t.diagnostic(`satırı kayan sütun: %${(share * 100).toFixed(1)}`);
+    assert.ok(share <= 0.05, `%${(share * 100).toFixed(1)}\n${moved.filter(({ count }) => count).map(({ file, text, count }) => `${count} sütun, ${file}: ${text}`).join('\n')}`);
   });
 }
