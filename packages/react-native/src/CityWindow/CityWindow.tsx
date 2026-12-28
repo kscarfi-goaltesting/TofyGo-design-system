@@ -11,7 +11,7 @@ import { useDisplayType } from '../internal/font-line.ts';
 import { useRowItem } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { Lit, useLitTokens } from '../internal/lit.tsx';
-import { animate, type Keyframes } from '../internal/motion.ts';
+import { animate, fadeOut, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint } from '../internal/emblem.tsx';
 import { EmblemWindow } from '../internal/emblem-window.tsx';
@@ -113,7 +113,8 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
             </Lit>
           )}
           {width > 0 && (
-            <View style={[styles.label, !isInside && { opacity: t.opacity.hidden }]}>
+            // Büyüyen ad pencerenin kenarında kesilmesin: şehre girilirken silinir.
+            <Animated.View style={[styles.label, (!isInside || (isWide && phase === 'inside')) && { opacity: t.opacity.hidden }, isWide && isInside && entering && animate([fadeOut, t.motion.fade])]}>
               <View style={styles.ruler}>
                 <Text onLayout={({ nativeEvent }) => setWord(nativeEvent.layout.width)} style={nameType}>
                   {name.replaceAll(' ', '\n')}
@@ -122,7 +123,7 @@ export function CityWindow({ city, label, onEnter, size = 'lg', testID, style, r
               <Text onLayout={({ nativeEvent }) => setTall(nativeEvent.layout.height)} style={[nameType, styles.name, { color: token.text }]}>
                 {name}
               </Text>
-            </View>
+            </Animated.View>
           )}
         </Animated.View>
         {isWide && phase !== 'idle' && (

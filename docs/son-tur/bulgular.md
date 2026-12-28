@@ -281,7 +281,7 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 264 | SafeAreaScreen ve belge sayfaları, web | Sayfanın `main` bölgesi yoktu, ekran okuyucu menüyü atlayıp içeriğe gidemiyordu | Örnek ekranlar, bölge listesi | düzeltildi: `audit.ts` ekranlarda, `audit-docs.ts` belge sayfalarında arar |
 | 265 | Oyunlar ekranı | Oyun hangi nedenle açılmazsa açılmasın "No internet right now." yazıyordu | Oyunlar, açılmayan oyun | düzeltildi: bağlantı varken neden olarak oyunun açılmadığını söyler |
 | 266 | OfflineState, EmptyState, SafeAreaScreen belgeleri | Gelemeyen içeriğin yerine ne konacağını üç sayfa üç ayrı biçimde anlatıyordu | "Hata hâli" ve "Boylar" satırları | düzeltildi: çocukta `OfflineState`, yetişkinin kayıtlarında `Alert`; `full` ekranın yerine geçer |
-| 267 | Toast, masaüstü | Haber birkaç saniye sayfa başlığının üstünde durur | Öğretmen paneli, 1280×800, görev gönder | bilerek bırakıldı: altta sonuç çubuğu ve ana buton vardır, haber onları örtmemeli |
+| 267 | Toast, masaüstü | Haber birkaç saniye sayfa başlığının üstünde durur | Öğretmen paneli, 1280×800, görev gönder | bilerek bırakıldı: sağ üste almayı denedik, haber ana butonu ve odağın döndüğü yeri örttü |
 | 268 | Tek bakışta bölümü | Hâller bileşenden dar çiziliyordu: tabloya 704 yerine 379 px kalıyor, bekleyen satırlar görünmüyordu | `table--belge`, `calendar--belge`, `number-pad--belge` | düzeltildi, `audit-docs.ts` `drawings` |
 | 269 | Tek bakışta bölümü | Pencere odak halkasını kesiyordu. CityWindow’da halka basılmayan bir parmaktaydı | `city-window--belge` | düzeltildi, aynı denetim |
 | 270 | Parçaları bölümü | Dar yerde numaralar çizimin dışında kalıyor, geniş yerde iki aylık takvim tek ayla çiziliyordu | `date-range-picker--belge`, 390 ve 1600 px | düzeltildi: sığmayan çizim yana kayar ve bunu yazar, aynı denetim |
@@ -303,5 +303,23 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 286 | Parçaları listesi, telefon | %200 yazıda sınıf adı satırdan yarım piksel taşıyordu | `copy-button--belge`, 390 px, %200 yazı | düzeltildi, `audit-docs.ts` |
 | 287 | Markalar sayfası | Kapağın yazısı ilk karta 13 piksel kalana kadar uzuyordu | `temel-markalar--belge`, 1280 px | düzeltildi: yazı kısaldı, alçak kapakta kart daha az biner |
 | 288 | SearchField testi | Firefox’ta kapanan cümlenin gitmesi beklenmeden bakılıyordu | "Öbür tarayıcılar" koşusu | düzeltildi, bileşende kusur yoktu |
+| 289 | ScreenTransition, web ve telefon | Giden sayfa solarken altından uygulamanın zemini parlıyordu: krem gün sonundan geceye geçerken beyaz bir şerit | Gün sonu, 390 px, "Finish the day" | düzeltildi: giden sayfa solmaz, yalnızca kayar; testi iki platformda |
+| 290 | CityWindow, geniş ekran | Şehre girerken büyüyen ad pencerenin alt kenarında kesiliyordu | Pasaport, 820×1180, Tokyo’nun patisi | düzeltildi: ad silinir; testi iki platformda |
+| 291 | OfflineState, Oyunlar ekranı | Açılmayan oyunda "internet yok" ikonu duruyordu | `ekranlar-oyunlar--default`, açılmayan oyun | düzeltildi: `icon` prop’u, örneği ve testi iki platformda |
+| 292 | Pasaport ekranı, telefon ve tablet | Sayfanın adı ile bölümün adı aynı boydaydı | 390 ve 820 px | düzeltildi: sayfanın adı bir basamak büyük |
+| 293 | Öğretmen paneli, rapor, masaüstü | Kısa "Good news" kartı yanındaki uzun raporun boyuna gerilip boş kalıyordu | 1280 px, "Report" | düzeltildi: kart kendi boyunda durur |
+| 294 | Storybook araması | Bileşenin Türkçe adını yazan hiçbir şey bulamıyordu | "takvim" yaz | düzeltildi: kitapla aynı sözlüğü kullanır, `apps/kitap/test/belge.test.ts` |
+| 295 | Token izi | Bileşenin iç parçaları stil sınıfının adıyla yazıyordu | Bir bileşen sayfası, "Token izi" | düzeltildi: her parçanın Türkçe adı var; eksik adı test yakalar |
+| 296 | Kitap, telefon | "Bu sayfada" butonu okunan kodun ve tablonun üstünü örtüyordu | "30 dakikada soru ekranı", 390 px | düzeltildi: aşağı okurken çekilir, yukarı kaydırınca geri gelir |
+| 297 | Kitap, %200 yazı | Adım numarası patinin tabanından taşıyordu | "30 dakikada soru ekranı", 1280 px | düzeltildi: pati yazıyla birlikte büyür |
+| 298 | Storybook belgesi, telefon | Kapaktaki "Kitapta aç" bağlantısı 21 px yüksekti | Bir bileşen sayfası, 390 px | düzeltildi: görünmeyen payıyla 48 px |
+| 299 | Markalar sayfası | "Beş komutla" diyordu, kılavuzu yedi adım sayıyordu | `temel-markalar--belge` | düzeltildi, iki sayıyı bir test karşılaştırır |
+| 300 | Ekran denemesi | Yüklü makinede pencere kayarken ölçüp odağı örtülü sayıyordu | GitHub koşusu, aile hesabı kapısı | düzeltildi: ölçüm hareketin bitmesini bekler; bileşende kusur yoktu |
+| 301 | `DESIGN.md`, karakter kuralı | "Bağlantı yok ekranında durmaz" diyordu; bileşen çocuğa haritalı Tofy’yi gösteriyordu | Dosyanın kendisi | düzeltildi: kural 0011 kararıyla aynı şeyi söyler |
+| 302 | Pasaport ekranı, tablet | Aynı şehre patiyle üç saniyede, butonla hemen giriliyor | 820×1180, Tokyo | bilerek bırakıldı: buton hızlı yoldur, dalışı görmek isteyen patiye basar |
+| 303 | Alt menü, %200 yazı | "Passport" yastığın iki kenarına değiyor | Pasaport, 390 px | bilerek bırakıldı: pay verilirse kelime ikiye bölünür |
+| 304 | Karşılama ve gün sonu, masaüstü | Ekran büyüyünce Tofy ve pati küçülüyor | 1280×800 | öneriler sayfasında, 8 numara |
+| 305 | AppOpening | Logo durduktan sonra ekran tek karede açılıyor | `app-opening--ended`, 390 px | öneriler sayfasında, 22 numara |
+| 306 | Yeni şehre yürüyüş, telefon | Boş zeminde iki buçuk saniye yalnızca Tofy yürüyor | Pasaport, 390 px, "Go to Tokyo" | öneriler sayfasında, 11 numara |
 
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.

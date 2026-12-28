@@ -86,7 +86,7 @@ export function BrandsPage() {
         <Table title="Üç markanın klasörü" head={['Parça', ...brands.map(({ name }) => name)]} rows={rows.map(([name, show]) => [name, ...brands.map((brand) => show(brand))])} />
         <p>{trials.map(({ name }) => name).join(' ve ')} sistemi denemek için uydurulmuş markalardır. Elma gibi örnek resimler uygulamanın içeriğidir, üçünde de aynıdır.</p>
       </Section>
-      <Section id="yeni" title="Yeni marka" lead="Boş bir klasörden çalışan markaya beş komutla gidilir." panel>
+      <Section id="yeni" title="Yeni marka" lead="Boş bir klasörden çalışan markaya yedi adımda gidilir." panel>
         <p>
           Adımlar kitapta:{' '}
           <a className="doc-link" href="../baslangic/yeni-marka/" target="_top">

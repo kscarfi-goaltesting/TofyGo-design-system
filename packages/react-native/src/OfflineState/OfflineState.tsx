@@ -17,7 +17,7 @@ import { StateScreen } from '../internal/state-screen.tsx';
 
 export interface OfflineStateProps extends CoreOfflineStateProps, NativeProps {}
 
-export function OfflineState({ title, description, onRetry, retrying = false, size = 'md', testID, style, ref }: OfflineStateProps) {
+export function OfflineState({ title, description, icon = WifiOffIcon, onRetry, retrying = false, size = 'md', testID, style, ref }: OfflineStateProps) {
   const messages = useMessages(OfflineStateTexts);
   const t = useTokens();
   const { audience } = useApp();
@@ -42,7 +42,7 @@ export function OfflineState({ title, description, onRetry, retrying = false, si
         emblem="top-right"
         art={
           <Animated.View style={[styles.part, arriving]}>
-            <EmptyArt size="lg" icon={WifiOffIcon} character={hasCharacter && audience === 'child' ? 'offline' : undefined} />
+            <EmptyArt size="lg" icon={icon} character={hasCharacter && audience === 'child' ? 'offline' : undefined} />
           </Animated.View>
         }
         action={retry}
@@ -55,7 +55,7 @@ export function OfflineState({ title, description, onRetry, retrying = false, si
         </Animated.View>
       </StateScreen>
     );
-  return <EmptyState {...root} icon={WifiOffIcon} title={name} description={description} action={retry} />;
+  return <EmptyState {...root} icon={icon} title={name} description={description} action={retry} />;
 }
 
 const styles = StyleSheet.create({

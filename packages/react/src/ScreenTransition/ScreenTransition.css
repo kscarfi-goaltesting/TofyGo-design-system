@@ -44,9 +44,8 @@
 }
 
 .ds-screen-transition:where([data-playing='page']) .ds-screen-transition__screen:where([data-leaving]) {
-  animation:
-    ds-screen-transition-out var(--ds-motion-screen) both,
-    ds-fade-out var(--ds-motion-screen) both;
+  /* Giden sayfa solmaz: altından uygulamanın zemini parlar, krem ekrandan geceye geçerken beyaz bir şerit görünürdü. */
+  animation: ds-screen-transition-out var(--ds-motion-screen) both;
 }
 
 /* Menü sayfanın değil uygulamanındır: iki ekranda da varsa sayfa kayar, çubuk aynı hızla karşı yöne gidip yerinde durur. */

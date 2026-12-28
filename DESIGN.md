@@ -302,7 +302,9 @@ Tofy is a bear who travels with the child. He comes only through `CharacterStage
 
 He stands: on the welcome screen, on an empty screen, in a hint, after an answer, at the end of a task or a city, at the end of the day.
 
-He does not stand: next to a question before it is answered, in reports, in errors and delete warnings, on the offline screen, in legal text.
+He does not stand: next to a question before it is answered, in reports, in errors and delete warnings, in legal text.
+
+He stands still, holding his map, on the child's full-size `OfflineState`, and with his suitcase on the child's full-size `LoadingState`. In a card and on adult screens an icon takes his place. He never looks sad there, and the sentence blames no one.
 
 <!-- ds:begin character -->
 | Motion | Length | What he does |

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { hasCharacter } from '@ds/brand';
 import { offlineStateSizes } from '@ds/core';
+import { GamepadIcon, WifiOffIcon } from '@ds/icons';
 import { page, userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { OfflineState } from './OfflineState.tsx';
@@ -92,6 +93,17 @@ describe('OfflineState', () => {
     const gap = parseFloat(getComputedStyle(screen.container.querySelector('.ds-state-screen__side')!).rowGap);
     // Yazı alttan gelerek yerine oturur.
     await expect.poll(() => box('.ds-button').top - box('.ds-state-screen__text').bottom).toBeCloseTo(gap, 0);
+  });
+
+  it('sorun internet değilse verilen ikonu taşır', async () => {
+    const drawn = (container: Element) => container.querySelector('.ds-empty-state__place svg')!.innerHTML;
+    const usual = await render(<OfflineState onRetry={() => {}} />);
+    const net = drawn(usual.container);
+    await usual.unmount();
+    const other = await render(<OfflineState title="This game did not open." icon={GamepadIcon} onRetry={() => {}} />);
+    expect(drawn(other.container)).not.toBe(net);
+    await other.update(<OfflineState title="This game did not open." icon={WifiOffIcon} onRetry={() => {}} />);
+    expect(drawn(other.container)).toBe(net);
   });
 
   it('haritalı karakter yalnızca çocuğun tam ekranında durur', async () => {

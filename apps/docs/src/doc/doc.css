@@ -184,6 +184,19 @@
   text-underline-offset: 0.25em; /* token-dışı: yazıyla büyür */
 }
 
+/* Kapaktaki kısa bağlantı küçük görünür ama parmak kadar yer tutar. */
+.doc-hero__group a {
+  position: relative;
+}
+
+.doc-hero__group a::after {
+  content: '';
+  position: absolute;
+  inset: 50% calc(var(--ds-space-xs) * -1) auto;
+  block-size: var(--ds-size-touch);
+  transform: translateY(-50%);
+}
+
 .doc-link {
   color: var(--ds-text-link);
   font-weight: 600;

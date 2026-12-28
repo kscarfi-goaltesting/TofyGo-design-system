@@ -6,6 +6,7 @@ import { Chains, type ChainEntry } from './chain.tsx';
 import { rows } from './data.ts';
 import { kebab } from '../kebab.ts';
 import { rootOf } from './measure-read.ts';
+import { numbered, partName } from './part-names.ts';
 import type { Box } from './place.ts';
 import { propertyName } from './property-names.ts';
 import { Ring } from './threads.tsx';
@@ -16,7 +17,7 @@ import './token-trace.css';
 interface Pick {
   /** Parçanın sınıfı: `ds-button__label`. Aynı sınıftan birkaç öğe olabilir. */
   name: string;
-  /** Parça çizimindeki adı, yoksa bileşenin adı. İkisi de yoksa sınıfın kendisi okunur. */
+  /** Parça çizimindeki adı, yoksa bileşenin ya da iç parçanın adı. Başka bileşenin iç parçasında yoktur. */
   title: string | undefined;
   box: Box;
   mode: Mode;
@@ -59,13 +60,13 @@ function picksIn(live: Element, corner: DOMRect, id: string, parts: ComponentDoc
   const cascade = new Cascade();
   const root = rootOf(live, id, parts.map(({ selector }) => selector));
   if (!root) return [];
-  const title = (element: Element) => parts.find(({ selector }) => element.matches(selector))?.name ?? [...element.classList].map((name) => names.get(name)).find(Boolean);
+  const title = (element: Element, own: string) => parts.find(({ selector }) => element.matches(selector))?.name ?? [...element.classList].map((name) => names.get(name)).find(Boolean) ?? (own.startsWith(`ds-${id}__`) ? partName(own) : undefined);
   return [root, ...root.querySelectorAll('[class*="ds-"]')].filter((element) => !element.parentElement?.closest('svg') && !element.matches('.ds-scope') && visible(element)).flatMap((element): Pick[] => {
     const name = [...element.classList].find((one) => one.startsWith('ds-') && !/^ds-(?:press|pill|hidden)$/.test(one));
     const { x, y, width, height } = element.getBoundingClientRect();
     if (!name || width < 2 || height < 2) return [];
     const entries = entriesOf(element, cascade, table);
-    return entries.length ? [{ name, title: title(element), box: { x: x - corner.x, y: y - corner.y, width, height }, mode: modeOf(element), entries }] : [];
+    return entries.length ? [{ name, title: title(element, name), box: { x: x - corner.x, y: y - corner.y, width, height }, mode: modeOf(element), entries }] : [];
   });
 }
 
@@ -109,6 +110,7 @@ export function useTokenTrace({ id, parts, on }: { id: string; parts: ComponentD
   const pointed = over === null ? undefined : picks[over];
   // İçerideki başka bileşenin iç parçaları kendi sayfasındadır; burada yalnızca adıyla durur.
   const listed = picks.filter((pick, index) => (pick.title || pick.name.startsWith(`ds-${id}`)) && picks.findIndex(({ name }) => name === pick.name) === index);
+  const titles = numbered(listed.map(({ title }) => title));
   return {
     veil: on && (
       // Yalnızca fare ve parmak içindir; klavyenin yolu alttaki parça düğmeleridir.
@@ -123,10 +125,10 @@ export function useTokenTrace({ id, parts, on }: { id: string; parts: ComponentD
           <>
             <fieldset className="doc-chips">
               <legend>Örnekte ya da burada bir parçaya dokunun</legend>
-              {listed.map(({ name, title }) => (
+              {listed.map(({ name }, index) => (
                 <label key={name}>
                   <input type="radio" name={group} checked={now.name === name} onChange={() => setChosen(picks.findIndex((pick) => pick.name === name))} />
-                  <span>{title ?? <code>{branded(`.${name}`)}</code>}</span>
+                  <span>{titles[index] ?? <code>{branded(`.${name}`)}</code>}</span>
                 </label>
               ))}
             </fieldset>

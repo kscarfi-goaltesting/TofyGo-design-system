@@ -4,12 +4,16 @@ import type { ThemeVarsPartial } from 'storybook/theming/create';
 import type * as Tokens from '@ds/tokens/native';
 import { readBrand } from '../../../packages/brand/build/read.ts';
 import { outputOf } from '../../../packages/brand/build/write.ts';
+import { turkishWords } from '../../../scripts/lib/ai-catalog.ts';
+import { components } from '../../../scripts/lib/components.ts';
 
 /** Storybook'un kendi arayüzünün giysisi. Derlemede markanın token'larından okunur, sayfaya veri olarak yazılır: hangi markayla derlenirse onun olur. */
 export interface Shell {
   name: string;
   light: Look;
   dark: Look;
+  /** Bileşenlerin Türkçe arama sözleri. Kitabın araması da aynı listeyi okur. */
+  words: [id: string, name: string, words: string][];
 }
 interface Look {
   /** Ağaçtaki ikonların tek rengi. */
@@ -72,7 +76,7 @@ export async function shellHead(brand: string): Promise<string> {
   const tokens = (await import(pathToFileURL(join(outputOf(brand, 'tokens'), 'native.js')).href)) as typeof Tokens;
   const font = fontOf(brand);
   const { name } = readBrand(brand).json;
-  const shell: Shell = { name, light: lookOf('light', tokens, name, font), dark: lookOf('dark', tokens, name, font) };
+  const shell: Shell = { name, light: lookOf('light', tokens, name, font), dark: lookOf('dark', tokens, name, font), words: components.map((one) => [one.id, one.name, turkishWords[one.name] ?? '']) };
   return `
     ${favicon}
     <link rel="stylesheet" href="./fonts/fonts.css" />
@@ -85,5 +89,8 @@ export async function shellHead(brand: string): Promise<string> {
       .sidebar-container svg[viewBox="0 0 14 14"] { color: var(--doc-tree-icon); }
       [data-selected="true"] > svg[viewBox="0 0 14 14"], [data-selected="true"] svg[viewBox="0 0 14 14"] { color: inherit; }
       .sidebar-subheading { letter-spacing: 0 !important; text-transform: none !important; font-size: 15px !important; }
+      [data-ds-offer] { display: grid; gap: 4px; margin-block-start: 8px; }
+      [data-ds-offer] a { padding: 8px 12px; border-radius: 10px; color: inherit; font-size: 15px; font-weight: 700; }
+      [data-ds-offer] a:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
     </style>`;
 }

@@ -44,6 +44,23 @@ describe('CityWindow', () => {
     expect(enter).toHaveBeenCalledTimes(2);
   });
 
+  it('şehre girilirken ad silinir: büyüyen yazı pencerenin kenarında kesilmez', async () => {
+    const { container, getByRole } = await render(
+      <Wide>
+        <CityWindow city="london" label="Open London" onEnter={() => {}} />
+      </Wide>,
+    );
+    await expect.poll(() => container.querySelectorAll('image').length).toBe(4);
+    const shown = () => getComputedStyle(container.querySelector('.ds-city-window__name')!).opacity;
+    expect(shown()).toBe('1');
+    await getByRole('button').click();
+    await expect.poll(shown).toBe('0');
+    expect(container.querySelector('[data-phase="entering"]')).not.toBeNull();
+    // İçeri girilip geri dönülünce ad yerindedir.
+    await getByRole('button').click();
+    await expect.poll(shown).toBe('1');
+  });
+
   it('hareketin bittiği anda dokunulursa da bir kez içeri girilir', async () => {
     const enter = vi.fn();
     const { container, getByRole } = await render(

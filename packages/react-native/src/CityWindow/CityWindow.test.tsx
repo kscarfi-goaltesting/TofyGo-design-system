@@ -4,6 +4,7 @@ import { act, fireEvent } from '@testing-library/react-native';
 import { getTokens } from '@ds/tokens/native';
 import { processColor, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { CityWindow } from './CityWindow.tsx';
 
 type Element = Parameters<typeof fireEvent>[0];
@@ -38,6 +39,20 @@ describe('CityWindow', () => {
     await fireEvent.press(button);
     await fireEvent(button, 'startShouldSetResponderCapture');
     expect(enter).toHaveBeenCalledTimes(1);
+  });
+
+  it('şehre girilirken ad silinir: büyüyen yazı pencerenin kenarında kesilmez', async () => {
+    const { button, getAllByText } = await show(600, () => {});
+    /** Pencerenin içindeki adın kutusu: adı ölçen görünmez kopyayı da o taşır. */
+    const label = () => styleOf(getAllByText('London', { includeHiddenElements: true })[0]!.parent!.parent!);
+    // Ad, eni ve boyu ölçülünce görünür.
+    for (const text of getAllByText('London', { includeHiddenElements: true })) await fireEvent(text, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 120, height: 48 } } });
+    expect(label().opacity).toBeUndefined();
+    await fireEvent.press(button);
+    expect(label().animationName).toEqual([expect.objectContaining({ to: { opacity: 0 } })]);
+    // Dokunuş hareketi bitirir: içeride ad görünmez.
+    await fireEvent(button, 'startShouldSetResponderCapture');
+    expect(label()).toMatchObject({ opacity: getTokens().opacity.hidden });
   });
 
   it('hareketin bittiği anda dokunulursa da bir kez içeri girilir', async () => {

@@ -215,8 +215,14 @@ openTarget();
 const links = all<HTMLAnchorElement>('.icindekiler a');
 const heads = links.map((link) => document.getElementById(link.hash.slice(1))!);
 let waiting = false;
+let last = scrollY;
 function track(): void {
   waiting = false;
+  // Parmağın ufak titremesi yön sayılmaz.
+  if (Math.abs(scrollY - last) > 8) {
+    root.toggleAttribute('data-okuyor', scrollY > last && scrollY > innerHeight / 4);
+    last = scrollY;
+  }
   const line = innerHeight * 0.35;
   const end = scrollY + innerHeight >= root.scrollHeight - 2;
   const at = end ? heads.length - 1 : heads.findLastIndex((head) => head.getBoundingClientRect().top <= line);

@@ -86,8 +86,9 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
       }} style={[styles.box, playing && styles.clip, rowItem, style]}>
       {/* İçindeki ekran kırılımını kendi kabından alır; geçiş araya yeni bir kap koymaz. */}
       <RowContext value={false}>
+        {/* Giden sayfa solmaz: altından uygulamanın zemini parlardı. */}
         {leaving && (
-          <Animated.View key={leaving.key} aria-hidden style={[styles.leaving, held.tall > 0 && { height: held.tall }, scrolled.run === run && { top: scrolled.by }, isPage && animate([page.leave, t.motion.screen], [fadeOut, t.motion.screen])]}>
+          <Animated.View key={leaving.key} aria-hidden style={[styles.leaving, held.tall > 0 && { height: held.tall }, scrolled.run === run && { top: scrolled.by }, isPage && animate([page.leave, t.motion.screen])]}>
             {/* Gelen ekranla aynı kutudadır: giden ekran geçişte yeniden kurulmaz, yazısı ve sesi yarıda kesilmez. */}
             <View style={[styles.screen, styles.plain]}>
               <CharacterHoldContext value>

@@ -117,6 +117,14 @@ describe('ScreenTransition', () => {
     expect(styleOf(leaving)).toMatchObject({ position: 'absolute', top: -184, height: 700 });
   });
 
+  it('giden ekran solmaz, yalnızca kayar: altından uygulamanın zemini parlamaz', async () => {
+    const { getByText, update } = await render(screen('one'));
+    await update(screen('two'));
+    const motions = JSON.stringify(styleOf(getByText('Screen one', hidden).parent!.parent!).animationName);
+    expect(motions).toContain('translateX');
+    expect(motions).not.toContain('opacity');
+  });
+
   it('sayfa kayarken alttaki menü yerinde durur: aynı süre ve eğriyle karşı yöne gider', async () => {
     const items = ['Today', 'Passport', 'Journey'].map((label) => ({ id: label, label, icon: HomeIcon }));
     const at = (key: string) => (

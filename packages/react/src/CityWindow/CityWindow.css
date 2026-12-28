@@ -112,6 +112,12 @@
   transform: translate(calc((0.5 - var(--_x)) * 100%), calc((0.5 - var(--_y)) * 100%)) scale(var(--_scale));
 }
 
+/* Büyüyen ad pencerenin kenarında kesilmesin: şehre girilirken silinir. */
+.ds-city-window:where([data-phase='entering'], [data-phase='inside']) :where(.ds-emblem-window) ~ .ds-city-window__name {
+  opacity: 0;
+  transition: opacity var(--ds-motion-fade);
+}
+
 .ds-city-window__character {
   position: absolute;
   inset: 0;

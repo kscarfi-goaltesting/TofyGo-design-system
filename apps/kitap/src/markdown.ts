@@ -5,6 +5,7 @@ import manifest from '@ds/motion/manifest.json' with { type: 'json' };
 import MarkdownIt from 'markdown-it';
 import { createCssVariablesTheme, createHighlighter } from 'shiki';
 import { root } from '../../../scripts/lib/components.ts';
+import { fold } from '../../../scripts/lib/fold.ts';
 import { emblemMarkup } from './amblem.ts';
 import { address, type Tone } from './sayfalar.ts';
 import { isLit } from './sema.ts';
@@ -237,8 +238,8 @@ const highlight = (code: string, lang: string) =>
       return `<span class="satir"${indent ? ` style="--g:${indent}"` : ''}>${line}${end}</span>`;
     });
 
-/** Türkçe harfleri sadeleştirir: `Yazı ve düzen` → `yazi-ve-duzen`. Arama da aynı işi görür. */
-export const fold = (text: string) => text.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
+export { fold };
+/** `Yazı ve düzen` → `yazi-ve-duzen` */
 export const slugOf = (text: string) => fold(text).replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function pageAt(context: Context, href: string): Page {

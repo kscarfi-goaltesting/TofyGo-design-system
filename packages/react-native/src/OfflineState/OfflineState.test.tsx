@@ -1,6 +1,7 @@
 import { userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 import { offlineStateSizes } from '@ds/core';
+import { GamepadIcon, WifiOffIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
 import { OfflineState } from './OfflineState.tsx';
@@ -31,6 +32,19 @@ describe('OfflineState', () => {
     };
     expect(await pad('full')).toEqual([]);
     expect(await pad('md')).toEqual([expect.any(Number)]);
+  });
+
+  it('sorun internet değilse verilen ikonu taşır', async () => {
+    const paths = async (icon?: typeof GamepadIcon) => {
+      const screen = await render(<OfflineState title="This game did not open." {...(icon && { icon })} onRetry={() => {}} />);
+      const drawn = screen.container.queryAll((node) => typeof node.props.d === 'string').map((node) => node.props.d);
+      await screen.unmount();
+      return drawn;
+    };
+    const net = await paths();
+    expect(net.length).toBeGreaterThan(0);
+    expect(await paths(WifiOffIcon)).toEqual(net);
+    expect(await paths(GamepadIcon)).not.toEqual(net);
   });
 
   it('denerken ikinci dokunuşu saymaz; deneme sonuçsuz bitince cümle yeniden söylenir', async () => {

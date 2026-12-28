@@ -76,6 +76,14 @@ describe('ScreenTransition', () => {
     expect(onEnd).toHaveBeenCalledOnce();
   });
 
+  it('giden ekran solmaz, yalnızca kayar: altından uygulamanın zemini parlamaz', async () => {
+    const { container, update } = await render(screen('one'));
+    await update(screen('two'));
+    const properties = container.querySelector('[data-leaving]')!.getAnimations().flatMap((motion) => (motion.effect as KeyframeEffect).getKeyframes().flatMap((frame) => Object.keys(frame)));
+    expect(properties).toContain('transform');
+    expect(properties).not.toContain('opacity');
+  });
+
   it('kendi odağını seçen ekranın odağı yerinde kalır', async () => {
     const field = (key: string) => (
       <ScreenTransition screenKey={key}>

@@ -62,7 +62,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
         )}
         {page === 'passport' && (
           <SafeAreaScreen key="passport" tone="record" width="wide" {...screen}>
-            <PageHeader size={wide ? 'lg' : 'md'} title="My passport" />
+            <PageHeader size="lg" title="My passport" />
             <PassportPage
               title="First trip"
               stamps={stops.slice(0, 4).map(({ id, stampedOn }, index) => ({ city: id, stamped: index < reached, note: stampedOn }))}
@@ -81,7 +81,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
         )}
         {page === 'journey' && (
           <SafeAreaScreen key="journey" tone="brand" width="wide" {...screen}>
-            <PageHeader size={wide ? 'lg' : 'md'} title="My journey" />
+            <PageHeader size="lg" title="My journey" />
             <JourneyMap label="My journey" stops={stops.map(({ id, name }) => ({ id, name, city: id }))} current={stop} reached={current} onPressStop={setStop} scrollToCurrent />
           </SafeAreaScreen>
         )}

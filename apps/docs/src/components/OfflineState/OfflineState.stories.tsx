@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { GamepadIcon } from '@ds/icons';
 import { Button, Card, Heading, OfflineState, Stack, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
@@ -34,6 +35,12 @@ export const InCard: Story = {
       <OfflineState {...args} />
     </Card>
   ),
+};
+
+/** Bağlantı var ama içerik gelmedi: başlık ne olduğunu söyler, ikon gelmeyen işi gösterir. */
+export const AnotherReason: Story = {
+  args: { size: 'md', title: 'This game did not open.', description: 'Your words are still here.', icon: GamepadIcon },
+  parameters: { bleed: false },
 };
 
 /** Bağlantı dönünce içerik, hâlin yerinde belirir. */

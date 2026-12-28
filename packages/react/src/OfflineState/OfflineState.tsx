@@ -34,7 +34,7 @@ if (hasCharacter && globalThis.document) {
   else addEventListener('load', fetchDrawing, { once: true });
 }
 
-export function OfflineState({ title, description, onRetry, retrying = false, size = 'md', testID, className, id, ref }: OfflineStateProps) {
+export function OfflineState({ title, description, icon = WifiOffIcon, onRetry, retrying = false, size = 'md', testID, className, id, ref }: OfflineStateProps) {
   const messages = useMessages(OfflineStateTexts);
   const { audience } = useApp();
   const titleId = useId();
@@ -58,7 +58,7 @@ export function OfflineState({ title, description, onRetry, retrying = false, si
           tone={audience === 'child' ? 'notice' : 'page'}
           emblem="top-right"
           labelledBy={titleId}
-          art={<EmptyArt size="lg" icon={WifiOffIcon} character={hasCharacter && audience === 'child' && drawn ? 'offline' : undefined} />}
+          art={<EmptyArt size="lg" icon={icon} character={hasCharacter && audience === 'child' && drawn ? 'offline' : undefined} />}
           action={retry}
         >
           <div className="ds-state-screen__text">
@@ -69,7 +69,7 @@ export function OfflineState({ title, description, onRetry, retrying = false, si
           </div>
         </StateScreen>
       ) : (
-        <EmptyState {...root} icon={WifiOffIcon} title={name} description={description} action={retry} />
+        <EmptyState {...root} icon={icon} title={name} description={description} action={retry} />
       )}
       {/* Deneme sonuçsuz bitince ekranda hiçbir şey değişmez; okuyucu cümleyi yeniden duyar. */}
       <Announce text={retrying ? '' : name} />

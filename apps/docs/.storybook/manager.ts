@@ -23,4 +23,4 @@ wear(new URLSearchParams(location.search).get('globals')?.match(/(?:^|;)theme:(\
 addons.register('ds-docs/tema', (api) => {
   api.on('globalsUpdated', ({ globals }: { globals: { theme?: string } }) => wear(globals.theme));
 });
-addons.register('ds-docs/kabuk', (api) => dressShell(api, shell.name));
+addons.register('ds-docs/kabuk', (api) => dressShell(api, shell));

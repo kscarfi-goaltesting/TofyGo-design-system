@@ -308,7 +308,10 @@ async function hiddenFocus(page: Page): Promise<string[]> {
   for (let i = 0; i < 40; i++) {
     await page.keyboard.press('Tab');
     await page.waitForTimeout(30);
-    const stop = await page.evaluate(() => {
+    const stop = await page.evaluate(async () => {
+      // Yüklü makinede pencere hâlâ kayıyor olabilir: örtülen, ekran durunca da örtülü kalandır.
+      const moving = document.getAnimations().filter((motion) => motion.playState === 'running' && motion.effect?.getComputedTiming().iterations !== Infinity);
+      await Promise.race([Promise.allSettled(moving.map((motion) => motion.finished)), new Promise((done) => setTimeout(done, 2000))]);
       const el = document.activeElement;
       if (!el || el === document.body) return null;
       const face = (el.matches('input') && el.closest('label')) || el;

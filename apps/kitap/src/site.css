@@ -1011,7 +1011,8 @@ figcaption {
   display: grid;
   flex: none;
   place-items: end center;
-  inline-size: var(--ds-size-control-xl);
+  /* token-dışı: yazı büyüyünce pati de büyür, numara tabanından taşmaz */
+  inline-size: max(var(--ds-size-control-xl), 3.2em);
   aspect-ratio: 5 / 4;
   padding-block-end: 0.1em; /* token-dışı: yazının boyuyla büyür */
   font: var(--ds-type-card-narrow);
@@ -1738,6 +1739,17 @@ tr:target {
   inset-block-end: var(--ds-space-sm);
   justify-self: end;
   margin-inline-end: var(--ds-space-sm);
+  transition:
+    transform var(--ds-motion-open),
+    opacity var(--ds-motion-fade),
+    visibility var(--ds-motion-fade);
+}
+
+/* Aşağı okurken kodun ve tablonun üstünden çekilir; yukarı kaydırınca, odaklanınca ya da sayfanın başında geri gelir. */
+[data-okuyor] .icindekiler__ac:not(:focus-visible) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(100% + var(--ds-space-sm)));
 }
 
 @media (hover: hover) {

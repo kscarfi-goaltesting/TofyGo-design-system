@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
-import { FlashcardsIcon, HiddenObjectsIcon, ListenIcon, MatchTheWordsIcon, MemoryGameIcon, PlayIcon, SortIcon, SpellSprintIcon } from '@ds/icons';
+import { FlashcardsIcon, GamepadIcon, HiddenObjectsIcon, ListenIcon, MatchTheWordsIcon, MemoryGameIcon, PlayIcon, SortIcon, SpellSprintIcon } from '@ds/icons';
 import { ActionBar, AppOpening, AspectRatio, AudioPlayer, Button, Card, Carousel, dealLetters, dealMemoryCards, FeedbackBar, FlashCard, GameCard, Grid, Heading, HiddenObject, Icon, Image, LearningImage, LoadingState, MatchPair, MemoryTile, OfflineState, PageHeader, ProcessFrames, ProgressBar, SafeAreaScreen, ScreenTransition, shuffle, SoundWelcome, SpellRow, Stack, Surface, Text, useAtLeast, useMemoryGame, VideoPlayer, type AudioSource, type FeedbackBarProps, type HiddenObjectProps, type ImageSource, type ProcessFramesProps, type ProgressBarProps, type SafeAreaScreenProps, type VideoPlayerProps, type WordName } from '@ds/ui';
 
 /** Dersin kelimesi. Kelime oyunlarının hepsi aynı listeden kurulur. */
@@ -202,7 +202,7 @@ function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, 
           {ready ? (
             children
           ) : opened ? (
-            <OfflineState title={opened === 'failed' ? 'This game did not open.' : undefined} description="Your words are still here." retrying={isTrying} onRetry={retry} />
+            <OfflineState title={opened === 'failed' ? 'This game did not open.' : undefined} icon={opened === 'failed' ? GamepadIcon : undefined} description="Your words are still here." retrying={isTrying} onRetry={retry} />
           ) : (
             <LoadingState size="md" />
           )}

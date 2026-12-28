@@ -2,14 +2,15 @@
 import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { tabTitle } from '../../docs/.storybook/shell.ts';
+import { suggest, tabTitle } from '../../docs/.storybook/shell.ts';
 import type { ComponentDoc } from '../../docs/src/doc.ts';
 import { momentCode, nativeSetup, recipeNames } from '../../docs/src/doc/motion-code.ts';
+import { numbered, partName } from '../../docs/src/doc/part-names.ts';
 import { placeNumbers } from '../../docs/src/doc/place.ts';
 import { byScale, sizeTable, sizeText, type Token } from '../../docs/src/doc/sizes.ts';
 import { forced } from '../../docs/src/doc/states.ts';
 import { subjects } from '../../docs/src/pages/screen-reader.ts';
-import { rootCode } from '../../../scripts/lib/ai-catalog.ts';
+import { rootCode, turkishWords } from '../../../scripts/lib/ai-catalog.ts';
 import { components, root } from '../../../scripts/lib/components.ts';
 import { checkViews, missingTopics, tightCards, unknownNames } from '../../../scripts/lib/docs-check.ts';
 import { branded } from '../../../scripts/lib/site.ts';
@@ -105,6 +106,29 @@ test('anatomide grup kesik çerçeve alır, numara çerçevenin kenarına bağla
   assert.ok(spot!.group);
   const { x, y } = spot!.to;
   assert.ok(x <= 0 || y <= 0 || x >= 200 || y >= 120, `numara içeriye bağlandı: ${x},${y}`);
+});
+
+test('Storybook aramasında Türkçe söz bileşeni bulur', () => {
+  const words = components.map((one): [string, string, string] => [one.id, one.name, turkishWords[one.name]!]);
+  const found = (query: string) => suggest(query, words).map(([, name]) => name);
+  assert.deepEqual(found('takvim').slice(0, 2), ['Calendar', 'DatePicker']);
+  assert.ok(found('Şifre').includes('PasswordField'), 'büyük harf ve Türkçe karakter fark etmez');
+  assert.ok(found('sifre').includes('PasswordField'));
+  assert.ok(found('dosya yükle').includes('FileUpload'), 'iki söz birlikte aranır');
+  assert.deepEqual(found('zürafa'), []);
+  assert.deepEqual(found('  '), []);
+});
+
+test('token izinde her iç parçanın Türkçe adı var, aynı adı alan ikincisi numaralanır', () => {
+  const sources = globSync('packages/react/src/**/*.{css,ts,tsx}', { cwd: root }).filter((path) => !path.includes('.test.'));
+  collect(sources.flatMap((path) => read(path).match(/ds-[a-z-]+__[a-z-]+/g) ?? []).filter((name) => !partName(name)));
+  assert.deepEqual(numbered(['Kart', 'Yazı', 'Kart', undefined, 'Kart']), ['Kart', 'Yazı', 'Kart 2', undefined, 'Kart 3']);
+});
+
+test('Markalar sayfası ile kılavuz aynı sayıda adım söyler', () => {
+  const steps = read('kitap/baslangic/yeni-marka.md').match(/\{% step %\}/g)!.length;
+  assert.equal(steps, 7);
+  assert.match(read('apps/docs/src/pages/Brands.tsx'), /çalışan markaya yedi adımda gidilir/);
 });
 
 test('sekmede "Button · TofyGo" yazar', () => {
