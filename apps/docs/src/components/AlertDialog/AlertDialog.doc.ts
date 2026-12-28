@@ -25,6 +25,7 @@ export default {
     { id: 'undo-first', audience: 'adult', do: 'Arşivlenen sınıf hemen gidiyor, üstteki haber "Bring it back" sunuyor.', dont: 'Arşivlemeden önce de pencere açılıp soruyor.', why: 'Her işe soran ekranda kişi okumadan basmaya alışır. Soruyu geri alınamayan işe sakla.' },
   ],
   behavior: [
+    { topic: 'Silineceklerin listesi', text: '`children` olarak verilir: `List` ve birkaç kısa `ListItem`. Satırlar pencerenin açıklamasıdır, cümleyle birlikte okunur.' },
     { topic: 'İş sürerken', text: '`onConfirm` bir Promise dönerse onay butonu bekler. İkinci basış, vazgeç, Esc ve geri tuşu o sırada çalışmaz.' },
     { topic: 'Hata hâli', text: 'Promise reddedilirse pencere açık kalır, ne olduğu butonların üstünde yazar ve hemen okunur. Onay butonuna yeniden basılabilir.' },
     { topic: 'Dışarı dokunma', text: 'Pencereyi kapatmaz, kapatma butonu da yoktur: iki çıkışı vardır.' },
@@ -41,10 +42,11 @@ export default {
     ],
   },
   writing: {
-    rules: ['Başlık bir sorudur ve silinenin adını söyler.', 'Onay butonu başlıktaki fiili yineler, "Yes" ya da "OK" yazılmaz.', 'Vazgeç butonu kalanı söyleyebilir: "Keep class".'],
+    rules: ['Başlık bir sorudur ve silinenin adını söyler.', 'Onay butonu başlıktaki fiili yineler, "Yes" ya da "OK" yazılmaz.', 'Sayılan şey listede durur, cümle yalnızca geri gelip gelmeyeceğini söyler.', 'Vazgeç butonu kalanı söyleyebilir: "Keep class".'],
     examples: [
       { audience: 'adult', good: 'Delete Class 4B?', bad: 'Are you sure?' },
       { audience: 'adult', good: 'Its reports are deleted too. This cannot be undone.', bad: 'Warning! This is a dangerous action!' },
+      { audience: 'adult', good: '48 words', bad: 'All your progress' },
     ],
   },
   accessibility: {
@@ -53,11 +55,12 @@ export default {
       { keys: 'Tab', does: 'Vazgeç ile onay arasında gezer, pencereden çıkmaz.' },
       { keys: 'Escape', does: 'Vazgeçer. Odak pencereyi açan butona döner.' },
     ],
-    says: ['Delete Class 4B?, alert dialog, Its reports are deleted too. This cannot be undone. Keep class, button.', 'It did not work. Try again.'],
+    says: ['Delete Class 4B?, alert dialog, Its reports are deleted too. This cannot be undone. Keep class, button.', 'Delete Deniz’s map?, alert dialog, You cannot get these back. 3 stamps, 48 words, 6 reports. Keep the map, button.', 'It did not work. Try again.'],
     notes: [
       'Onaydan sonra pencereyi açan buton da silindiyse odak onun durduğu yerde kalır: okuyucu orada yazan sonucu okur, sonraki Tab oradan sürer.',
       'Onay sürerken okuyucu "Loading" der. İş yapılamazsa hata cümlesi araya girer ve her denemede yeniden okunur.',
-      'Native’de ekran okuyucu başlıktan başlar. Android geri tuşu ve iOS’ta iki parmakla Z çizmek vazgeçer.',
+      'Penceredeki listeye verilen `label` okunmaz: tarayıcı adı görünce satırları atlardı.',
+      'Native’de ekran okuyucu başlıktan başlar, sonra cümleyi ve her satırı sırayla okur. Android geri tuşu ve iOS’ta iki parmakla Z çizmek vazgeçer.',
       'Onayda yetişkinin telefonu kısaca titreyebilir. Ses çıkmaz.',
     ],
   },

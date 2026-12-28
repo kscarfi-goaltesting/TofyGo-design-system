@@ -26,6 +26,7 @@ import { cx } from './cx.ts';
 import { useDragAway } from './drag.ts';
 import { useInterrupt } from './interrupt.ts';
 import { useExitKey, useLayer } from './layer.ts';
+import { DescribesContext } from './list.ts';
 import { PreviewContext } from './preview.ts';
 import { useMergedRef } from './refs.ts';
 import { SurfaceContext } from './surface.ts';
@@ -147,6 +148,7 @@ export function ModalLayer(props: ModalLayerProps) {
   const preview = use(PreviewContext);
   const titleId = useId();
   const descriptionId = useId();
+  const bodyId = useId();
   useKeyboardFocus(open);
   const exitKey = useExitKey(open, layer.ref);
   // Pencere, onu açan öğenin yönünden büyür ve oraya döner. Odakta öğe yoksa ortasından.
@@ -155,11 +157,12 @@ export function ModalLayer(props: ModalLayerProps) {
     const box = layer.ref.current?.querySelector<HTMLElement>('.ds-overlay__panel');
     if (from && box) box.style.transformOrigin = `${from.x + from.width / 2 - box.offsetLeft}px ${from.y + from.height / 2 - box.offsetTop}px`;
   }, [open, layer.ref]);
-  const labels = { 'aria-labelledby': titleId, 'aria-describedby': description ? descriptionId : undefined };
+  // Uyarı penceresinde silineceklerin listesi de açıklamadır: odak butondayken cümleyle birlikte okunur.
+  const labels = { 'aria-labelledby': titleId, 'aria-describedby': alert && children ? bodyId : description ? descriptionId : undefined };
   const root = { ...layer.root, className: 'ds-overlay ds-scope', 'data-form': form, 'data-modal': '' };
   const panel = { id, 'data-size': size, 'data-testid': testID, className: cx('ds-overlay__panel', className) };
   const content = (
-    <Frame title={title} titleId={titleId} description={description} descriptionId={descriptionId} actions={actions} onClose={() => onOpenChange(false)} fixed={alert} drag={form === 'sheet'}>
+    <Frame title={title} titleId={titleId} description={description} descriptionId={descriptionId} bodyId={bodyId} actions={actions} onClose={() => onOpenChange(false)} fixed={alert} drag={form === 'sheet'}>
       {children}
     </Frame>
   );
@@ -279,6 +282,7 @@ interface FrameProps {
   titleId: string;
   description?: string | undefined;
   descriptionId?: string | undefined;
+  bodyId?: string | undefined;
   actions?: ReactNode;
   drag: boolean;
   /** Başlık satırında kapatma butonu olmasın. */
@@ -288,7 +292,7 @@ interface FrameProps {
 }
 
 /** Panelin içi: başlık satırı, kayan içerik, altta sabit butonlar. */
-function Frame({ body: outer, title, titleId, description, descriptionId, actions, drag, fixed, onClose, children }: FrameProps) {
+function Frame({ body: outer, title, titleId, description, descriptionId, bodyId, actions, drag, fixed, onClose, children }: FrameProps) {
   const messages = useMessages(commonTexts);
   const head = useDragAway({ box: '.ds-overlay__panel', scrim: '.ds-overlay__scrim', toward: 'down', onClose });
   const own = useRef<HTMLDivElement>(null);
@@ -312,14 +316,16 @@ function Frame({ body: outer, title, titleId, description, descriptionId, action
           </div>
         )}
         {(description || children) && (
-          <div ref={body} className="ds-overlay__body" data-titled={title === undefined ? undefined : fixed ? '' : 'closes'} {...(scrolls && { tabIndex: 0, role: 'region', 'aria-labelledby': title === undefined ? undefined : titleId })}>
+          <div ref={body} id={bodyId} className="ds-overlay__body" data-titled={title === undefined ? undefined : fixed ? '' : 'closes'} {...(scrolls && { tabIndex: 0, role: 'region', 'aria-labelledby': title === undefined ? undefined : titleId })}>
             {description && (
               <Text id={descriptionId} tone="soft">
                 {description}
               </Text>
             )}
             {/* Panel kendi zeminini çizer. */}
-            <SurfaceContext value={null}>{children}</SurfaceContext>
+            <SurfaceContext value={null}>
+              <DescribesContext value={fixed === true}>{children}</DescribesContext>
+            </SurfaceContext>
           </div>
         )}
         {actions && (

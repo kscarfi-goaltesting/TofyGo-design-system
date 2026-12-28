@@ -3,6 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, layerSettled, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
+import { List, ListItem } from '../ListItem/ListItem.tsx';
 import { OverlayPreview } from '../OverlayPreview/OverlayPreview.tsx';
 import { AlertDialog, type AlertDialogProps } from './AlertDialog.tsx';
 
@@ -59,6 +60,20 @@ describe('AlertDialog', () => {
     await expect.element(window()).not.toBeInTheDocument();
     await expect.element(getByRole('button', { name: 'Open' })).toHaveFocus();
     expect(remove).not.toHaveBeenCalled();
+  });
+
+  it('silineceklerin listesi açıklamayla birlikte okunur: listenin adı satırların yerine geçmez', async () => {
+    const goes = (
+      <List label="What is deleted">
+        <ListItem title="12 reports" />
+        <ListItem title="3 word lists" />
+      </List>
+    );
+    await render(<Page>{goes}</Page>, adult);
+    await userEvent.keyboard('{Tab}{Enter}');
+    await expect.element(window()).toHaveAccessibleDescription('Its reports are deleted too. 12 reports 3 word lists');
+    await expect.element(cancel()).toHaveFocus();
+    await expectNoAxeProblems(document.body);
   });
 
   it('dışarıya dokunmak kapatmaz, erişilebilirlik sorunu yok', async () => {

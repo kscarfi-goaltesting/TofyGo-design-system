@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { TrashIcon } from '@ds/icons';
-import { Alert, AlertDialog, AppProvider, Button, Card, Heading, PageHeader, SafeAreaScreen, SegmentedControl, SoundSettings, Stack, Switch, Text, TimePicker, useAtLeast } from '@ds/ui';
+import { ChartIcon, FlashcardsIcon, TrashIcon, VerifiedIcon } from '@ds/icons';
+import { Alert, AlertDialog, AppProvider, Button, Card, Heading, List, ListItem, PageHeader, SafeAreaScreen, SegmentedControl, SoundSettings, Stack, Switch, Text, TimePicker, useAtLeast } from '@ds/ui';
 
 const looks = [
   { value: 'auto', label: 'Automatic' },
@@ -8,21 +8,32 @@ const looks = [
   { value: 'dark', label: 'Dark' },
 ];
 
+/** Haritada duranlar. Damganın ikonu mühürdür: pati izi yetişkin ekranında durmaz (karar 0019). */
+const kept = [
+  { id: 'stamps', one: 'stamp', many: 'stamps', icon: VerifiedIcon },
+  { id: 'words', one: 'word', many: 'words', icon: FlashcardsIcon },
+  { id: 'reports', one: 'report', many: 'reports', icon: ChartIcon },
+] as const;
+
 export interface SettingsProps {
   /** Haritası silinebilecek çocuk. */
   name: string;
+  /** Haritada kaç damga, kelime ve rapor var? Kart ve silme penceresi aynı sayıları yazar. */
+  map: Record<(typeof kept)[number]['id'], number>;
   onDelete: () => Promise<void>;
   onBack: () => void;
 }
 
 /** Ebeveynin ayarları: ses, hatırlatma, görünüm ve silme. Çocuk buraya ParentGate'ten geçmeden gelmez. */
-export function Settings({ name, onDelete, onBack }: SettingsProps) {
+export function Settings({ name, map, onDelete, onBack }: SettingsProps) {
   const [reminder, setReminder] = useState(false);
   const [look, setLook] = useState('auto');
   const [asking, setAsking] = useState(false);
   const [deleted, setDeleted] = useState(false);
   // Tek sütunda kartlar okuma sütunu kadardır: anahtar adından uzağa düşmez, satırlar aynı kenarda biter.
   const wide = useAtLeast('lg');
+  // Sıfır olan yazılmaz: olmayan şey silinmez.
+  const things = kept.filter(({ id }) => map[id] > 0).map(({ id, one, many, icon }) => <ListItem key={id} icon={icon} title={`${map[id]} ${map[id] === 1 ? one : many}`} />);
 
   return (
     <AppProvider theme={look === 'light' || look === 'dark' ? look : undefined}>
@@ -68,9 +79,11 @@ export function Settings({ name, onDelete, onBack }: SettingsProps) {
                   <Alert live tone="correct" title="The map is deleted.">
                     {name} starts a new one next time.
                   </Alert>
+                ) : things.length === 0 ? (
+                  <Text>Nothing is on the map yet.</Text>
                 ) : (
                   <Stack gap="sm" align="start">
-                    <Text>The map keeps stamps, words and reports.</Text>
+                    <List label="On the map">{things}</List>
                     <Button variant="secondary" icon={TrashIcon} onPress={() => setAsking(true)}>
                       Delete the map
                     </Button>
@@ -84,14 +97,16 @@ export function Settings({ name, onDelete, onBack }: SettingsProps) {
           open={asking}
           onOpenChange={setAsking}
           title={`Delete ${name}’s map?`}
-          description="Stamps, words and reports are deleted too. This cannot be undone."
+          description="You cannot get these back."
           confirmLabel="Delete the map"
           cancelLabel="Keep the map"
           onConfirm={async () => {
             await onDelete();
             setDeleted(true);
           }}
-        />
+        >
+          <List label="What is deleted">{things}</List>
+        </AlertDialog>
       </SafeAreaScreen>
     </AppProvider>
   );
