@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { FlashcardsIcon, GamepadIcon, HiddenObjectsIcon, ListenIcon, MatchTheWordsIcon, MemoryGameIcon, PlayIcon, SortIcon, SpellSprintIcon } from '@ds/icons';
-import { ActionBar, AppOpening, AspectRatio, AudioPlayer, Button, Card, Carousel, dealLetters, dealMemoryCards, FeedbackBar, FlashCard, GameCard, Grid, Heading, HiddenObject, Icon, Image, LearningImage, LoadingState, MatchPair, MemoryTile, OfflineState, PageHeader, ProcessFrames, ProgressBar, SafeAreaScreen, ScreenTransition, shuffle, SoundWelcome, SpellRow, Stack, Surface, Text, useAtLeast, useMemoryGame, VideoPlayer, type AudioSource, type FeedbackBarProps, type HiddenObjectProps, type ImageSource, type ProcessFramesProps, type ProgressBarProps, type SafeAreaScreenProps, type VideoPlayerProps, type WordName } from '@ds/ui';
+import { ActionBar, AppOpening, AspectRatio, AudioPlayer, Button, Card, Carousel, CharacterStage, dealLetters, dealMemoryCards, FeedbackBar, FlashCard, GameCard, Grid, Heading, HiddenObject, Icon, Image, LearningImage, LoadingState, MatchPair, MemoryTile, OfflineState, PageHeader, ProcessFrames, ProgressBar, SafeAreaScreen, ScreenTransition, shuffle, SoundWelcome, SpellRow, Stack, Surface, Text, useAtLeast, useMemoryGame, VideoPlayer, type AudioSource, type FeedbackBarProps, type HiddenObjectProps, type ImageSource, type ProcessFramesProps, type ProgressBarProps, type VideoPlayerProps, type WordName } from '@ds/ui';
 
 /** Dersin kelimesi. Kelime oyunlarının hepsi aynı listeden kurulur. */
 export interface GameWord {
@@ -74,7 +74,7 @@ export function Games({ words, hunt, steps, clips, game, onOpen }: GamesProps) {
         <ClipPage clip={clip} onBack={onBack} />
       ) : (
         <SafeAreaScreen width={wide ? 'wide' : 'default'} scroll>
-          <PageHeader title="Games" description="Play with today’s words." />
+          <PageHeader title="Games" description="Play with today’s words." character={<CharacterStage motion={played.length > 0 ? 'breathe' : 'hello'} size={!tall ? 'sm' : roomy ? 'lg' : 'md'} grounded interactive />} />
           <Grid itemWidth="xs" maxColumns={wide ? 6 : 3} gap="sm">
             {games.map(({ id, title, description, icon }, index) => (
               <GameCard key={id} title={title} description={description} icon={icon} color={((index % 4) + 1) as 1 | 2 | 3 | 4} done={played.includes(id)} onPress={() => setPage(id)} />
@@ -110,7 +110,7 @@ function ClipCard({ clip, onPress }: { clip: Clip; onPress: () => void }) {
       <Stack gap="xs">
         {clip.cover === undefined ? (
           <AspectRatio ratio="16:9">
-            <Surface tone="play" emblem="bottom-right" rounded>
+            <Surface tone="play" rounded>
               <Text size="question">{clip.question}</Text>
             </Surface>
           </AspectRatio>
@@ -163,13 +163,11 @@ interface GamePageProps {
   footer?: ReactNode;
   /** İş bitince gelen sonuç çubuğu. Başka bir iş yazılmadıysa butonu oyunlara döndürür. */
   bar: Partial<FeedbackBarProps> & Pick<FeedbackBarProps, 'kind'>;
-  /** Kartların kendi izi varsa `none`: ekranda ikinci bir dev iz durmaz. */
-  emblem?: SafeAreaScreenProps['emblem'];
   children: ReactNode;
 }
 
 /** Bir oyunun sayfası. Adı ve geri butonu baştan durur: oyun yoldayken de, bağlantı yokken de geri dönülür. */
-function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, emblem, children }: GamePageProps) {
+function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, children }: GamePageProps) {
   const [centered, beside] = [layout === 'center', layout === 'beside'];
   const [opened, setOpened] = useState<Opened>();
   const [isTrying, setTrying] = useState(true);
@@ -188,7 +186,6 @@ function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, 
 
   return (
     <SafeAreaScreen
-      emblem={emblem ?? (beside ? 'bottom-left' : 'bottom-right')}
       width={beside ? 'wide' : 'default'}
       scroll
       footer={ready && (bar.kind === null && footer ? footer : <FeedbackBar actionLabel="Back to games" onAction={onBack} keepSpace={centered} {...bar} />)}
@@ -235,7 +232,6 @@ function Cards({ words, shell, onDone }: BoardProps) {
   return (
     <GamePage
       {...shell}
-      emblem="none"
       progress={{ label: 'Words you know', value: at - (queue.length - words.length), max: words.length }}
       footer={
         <ActionBar
@@ -267,7 +263,6 @@ function Memory({ words, shell, onDone }: BoardProps) {
   return (
     <GamePage
       {...shell}
-      emblem="none"
       progress={{ label: 'Pairs found', value: game.matched.length, max: cards.length / 2 }}
       bar={{ kind: game.done ? 'correct' : null, title: 'You found all the pairs.' }}
     >

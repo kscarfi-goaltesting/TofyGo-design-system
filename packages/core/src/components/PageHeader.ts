@@ -16,6 +16,11 @@ export interface PageHeaderProps extends CommonProps {
   backLabel?: string | undefined;
   /** Sağdaki tek iş. */
   action?: ReactNode | undefined;
+  /**
+   * Çocuk ekranında başlığın yanında duran `CharacterStage`, `grounded` ile. Ayakları başlığın altındaki ilk parçanın kenarına basar:
+   * başlık bu yüzden `SafeAreaScreen`in içinde ilk sıradadır.
+   */
+  character?: ReactNode | undefined;
   /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: PageHeaderSize | undefined;
 }

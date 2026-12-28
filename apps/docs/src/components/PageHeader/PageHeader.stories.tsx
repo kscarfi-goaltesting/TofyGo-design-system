@@ -1,5 +1,5 @@
-import { PrinterIcon, SettingsIcon } from '@ds/icons';
-import { Button, Card, IconButton, PageHeader, Stack, Surface, Text } from '@ds/ui';
+import { FlashcardsIcon, MemoryGameIcon, PrinterIcon, SettingsIcon } from '@ds/icons';
+import { Button, Card, CharacterStage, GameCard, Grid, IconButton, PageHeader, SafeAreaScreen, Stack, Surface, Text } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const back = () => {};
@@ -32,6 +32,20 @@ export const TextAction: Story = {
   parameters: { audience: 'adult' },
 };
 
+/** Çocuğun ana sayfasında karakter başlığın yanındadır, ayakları ilk kartın kenarına basar. */
+export const WithCharacter: Story = {
+  render: () => (
+    <SafeAreaScreen>
+      <PageHeader title="Games" description="Play with today’s words." character={<CharacterStage motion="hello" grounded interactive />} />
+      <Grid itemWidth="xs" maxColumns={2}>
+        <GameCard icon={FlashcardsIcon} title="Flashcards" description="Turn a card." color={1} onPress={back} />
+        <GameCard icon={MemoryGameIcon} title="Memory Game" description="Find two cards." color={2} onPress={back} />
+      </Grid>
+    </SafeAreaScreen>
+  ),
+  parameters: { bleed: true },
+};
+
 /** İki boy, geri butonlu ve butonsuz, uzun başlıklı; renkli yüzeyde. */
 export const Overview: Story = {
   render: () => (
@@ -39,7 +53,7 @@ export const Overview: Story = {
       <PageHeader title="My passport" onBack={back} />
       <PageHeader size="lg" title="Where next?" description="Pick a city on the map." onBack={back} />
       <PageHeader title="Bu haftanın okuma ve dinleme raporu" onBack={back} action={<IconButton icon={PrinterIcon} label="Yazdır" size="md" />} />
-      <Surface tone="brand" emblem="top-right" rounded>
+      <Surface tone="brand" rounded>
         <Stack gap="lg" align="stretch">
           <PageHeader title="Istanbul" onBack={back} />
           <Card>

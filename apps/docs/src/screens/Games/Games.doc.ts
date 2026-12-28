@@ -20,6 +20,7 @@ export default {
     { topic: 'Önce oyunlar', text: 'Çocuk buraya oynamaya gelir: altı oyun birden görünür. Öykü ve film isteyene kalır, altta kayan rafta durur.' },
     { topic: 'Aynı kelimeler, başka işler', text: 'Dersin altı kelimesi dört oyunda yeniden gelir. Çocuk onları görür, duyar, eşler ve yazar.' },
     { topic: 'Oyun bir ekrana sığar', text: 'Eşlenecek kartlar aynı anda görünür, çocuk hatırlarken sayfa kaydırmaz. Yatay telefonda oyunun adı yana geçer.' },
+    { topic: 'Tofy kartların üstünde', text: 'İlk ekranda selam verir, dokununca yeniden selamlar. Ayağı kartın kenarına basar. Oyun sürerken görünmez, çocuk işine bakar.' },
     { topic: 'Bitiş sakindir', text: 'Oyun kısa bir ödüldür, tam ekran kutlama açmaz. Tofy tek cümle söyler, bitmiş oyun arkasında görünür.' },
     { topic: 'Yanlış durdurmaz', text: 'Uymayan parça sarı olur, çocuk hemen yeniden dener. Can, süre ve puan yoktur, ilerleme yalnızca artar.' },
     { topic: 'Dönüş yolu hep açık', text: 'Geri butonu oyun yüklenirken ve bağlantı yokken de durur. Yarım kalan oyun için soru sorulmaz.' },
