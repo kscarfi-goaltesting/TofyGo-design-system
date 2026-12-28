@@ -85,8 +85,12 @@ const totals = [
 for (const { what, bytes, limit } of totals) console.log(`${bytes / 1024 > limit ? 'AŞTI' : 'tamam'}  ${what}: ${kb(bytes)} KB (sınır ${limit})`);
 const heaviest = Object.entries(components).sort(([, a], [, b]) => b - a);
 console.log(`En ağır bileşenler: ${heaviest.slice(0, 8).map(([name, bytes]) => `${name} ${kb(bytes)}`).join(', ')}`);
-writeFileSync(join(root, 'docs/boyutlar.json'), `${JSON.stringify({
-  totals: Object.fromEntries(totals.map(({ id, bytes, limit }) => [id, { kb: kb(bytes), limit }])),
-  components: Object.fromEntries(Object.keys(components).sort().map((name) => [name, kb(components[name] ?? 0)])),
+const table = join(root, 'docs/boyutlar.json');
+const known = existsSync(table) ? (JSON.parse(readFileSync(table, 'utf8')) as { totals: Record<string, { kb: number }>; components: Record<string, number> }) : undefined;
+/** Aynı dosya her işlemcide birkaç bayt farklı sıkışır. Yazılı boy, ölçü ondan 0,1 KB ayrılınca değişir; sınıra her zaman ölçünün kendisi bakar. */
+const settled = (bytes: number, written?: number) => (written !== undefined && Math.abs(bytes / 1024 - written) < 0.1 ? written : kb(bytes));
+writeFileSync(table, `${JSON.stringify({
+  totals: Object.fromEntries(totals.map(({ id, bytes, limit }) => [id, { kb: settled(bytes, known?.totals[id]?.kb), limit }])),
+  components: Object.fromEntries(Object.keys(components).sort().map((name) => [name, settled(components[name] ?? 0, known?.components[name])])),
 }, null, 1)}\n`);
 if (totals.some(({ bytes, limit }) => bytes / 1024 > limit)) process.exit(1);

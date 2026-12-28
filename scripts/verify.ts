@@ -29,6 +29,8 @@ const empty = join(root, '.gorsel/bos-marka');
 const audit = (base: string, ...rest: string[]) => node('scripts/audit.ts', '--base', base, '--jobs', values.jobs, ...rest);
 const everyMode = ['--every-mode', '--rules', 'axe'];
 const steps: Step[] = [
+  // Ölçtüğü boyları `docs/boyutlar.json` dosyasına yazar, kitap o dosyadan üretilir: tazelik ondan sonra denetlenir.
+  { id: 'boyut', what: 'Paket derlemesi, dışa açılan yollar ve boyut bütçeleri', run: [['pnpm', 'build'], node('scripts/packages.ts', '--exports'), ['pnpm', 'size']] },
   { id: 'taze', what: 'Üretilen dosyalar kaynağıyla aynı', run: [node('scripts/index.ts', '--check'), node('scripts/matris.mjs', '--check'), node('scripts/ai.ts', '--check'), node('scripts/readme.ts', '--check'), node('scripts/kitap.ts', '--check')] },
   { id: 'tip', what: 'Tip denetimi', run: [['pnpm', 'typecheck']] },
   { id: 'lint', what: 'Lint: ham değer, yasak desen, yasak kelime', run: [['pnpm', 'lint']] },
@@ -42,7 +44,6 @@ const steps: Step[] = [
   { id: 'native', what: 'React Native bileşen testleri', run: tested().slice(1) },
   { id: 'markalar', what: `Bileşen testleri öbür markalarla: ${others.join(', ')}`, run: others.flatMap((id) => tested(`BRAND=${id}`)), separate: true },
   { id: 'bos-marka', what: 'Bileşen testleri, kılavuzla boş klasörden kurulan ve hiçbir çizimi olmayan markayla', run: [node('packages/brand/build/guide.ts', empty), ...tested(`BRAND=${guideBrand}`, `DS_BRANDS=${empty}`)], separate: true },
-  { id: 'boyut', what: 'Paket derlemesi, dışa açılan yollar ve boyut bütçeleri', run: [['pnpm', 'build'], node('scripts/packages.ts', '--exports'), ['pnpm', 'size']] },
   { id: 'denetci', what: 'Denetçi bilerek bozulmuş örnekleri yakalıyor', run: [node('scripts/audit.ts', '--self-test')] },
   { id: 'site', what: 'Site: kitap ve iki Storybook', run: [node('scripts/build-site.ts', '--out', site)] },
   { id: 'kitap', what: 'Kitap: kırık bağlantı, taşma, erişilebilirlik', needsSite: true, run: [node('apps/kitap/src/denetim.ts', '--base', '{site}', '--hepsi', '--jobs', values.jobs)] },

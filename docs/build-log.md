@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25-28 Aralık)
 
+**Denetledikten sonra dosyayı değiştiren adım.** `pnpm verify` önce üretilen dosyaların tazeliğine bakıyor, sonra boyları ölçüp `docs/boyutlar.json` dosyasına yazıyordu. Koruma 40 bayt büyüyünce kitabın performans sayfası bir ondalık geride kaldı, burada "geçti" yazdı, GitHub'da düştü. Ölçüm artık tazelikten önce koşuyor. Aynı dosya her işlemcide birkaç bayt farklı sıkıştığı için yazılı boy da ancak 0,1 KB'lık farkta değişiyor. Kural: dosya yazan adım, o dosyadan üretileni denetleyen adımdan önce gelir.
+
 **Koruma, koruduğundan geniş bir şeye bakıyordu.** Ekrandan giden butona ikinci basışı durdurmak için `inert` olan her butonu durdurdum. Belge de çizimlerini `inert` tutar ve butonlarına kendisi basar: ses stüdyosunda anlar oynamadı, VideoPlayer kendi ekranında bulunamadı. Bileşen testleri geçti, çünkü hiçbiri belgeye bakmıyor. İki site denetimi GitHub'da düşürdü. Koruma artık yalnızca giden parçanın kendi işaretine bakıyor. Kural: ortak bir parça değişince belgenin denetimleri de burada koşar, sonra gönderilir.
 
 **Sınırın tam üstünde bırakmak sınırı aşmaktır.** Kütüphane burada sınırın son baytındaydı, "tamam" yazıyordu. GitHub'ın makinesi aynı dosyayı birkaç bayt farklı sıkıştırdı ve gönderim düştü, yayın yarım saat gecikti. Sınır yükselmedi: React Aria'nın hiç çalışmayan eski liste toplayıcısı paketten çıktı, 1,1 KB pay kaldı. Kural: ölçü sınıra değiyorsa iş bitmemiştir, önce pay açılır.
