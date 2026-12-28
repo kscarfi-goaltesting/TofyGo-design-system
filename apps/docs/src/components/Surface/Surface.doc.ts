@@ -1,7 +1,7 @@
 import type { ComponentDoc } from '../../doc.ts';
 
 export default {
-  summary: 'Markanın tek renkli büyük yüzeyi. Kapakta köşesinden dev pati izi taşar.',
+  summary: 'Markanın tek renkli büyük yüzeyi: kapakta köşesinden dev pati izi taşar.',
   when: ['Karşılama, kutlama ve gün sonu gibi bir anı tam ekran anlatmak için.', 'Uzun bir ekranda en önemli tek parçayı öne çıkarmak için.', 'Bir şehrin ya da oyunun kendi rengini vermek için.'],
   whenNot: [
     { text: 'İlgili bilgiler bir kutuda toplanacaksa', use: 'Card' },

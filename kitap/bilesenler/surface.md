@@ -1,5 +1,5 @@
 ---
-description: "Markanın tek renkli büyük yüzeyi. Kapakta köşesinden dev pati izi taşar."
+description: "Markanın tek renkli büyük yüzeyi: kapakta köşesinden dev pati izi taşar."
 icon: align-left
 tone: record
 keywords:

@@ -170,6 +170,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
+| **Silineceklerin listesi** | `children` olarak verilir: `List` ve birkaç kısa `ListItem`. Satırlar pencerenin açıklamasıdır, cümleyle birlikte okunur. |
 | **İş sürerken** | `onConfirm` bir Promise dönerse onay butonu bekler. İkinci basış, vazgeç, Esc ve geri tuşu o sırada çalışmaz. |
 | **Hata hâli** | Promise reddedilirse pencere açık kalır, ne olduğu butonların üstünde yazar ve hemen okunur. Onay butonuna yeniden basılabilir. |
 | **Dışarı dokunma** | Pencereyi kapatmaz, kapatma butonu da yoktur: iki çıkışı vardır. |
@@ -268,18 +269,22 @@ const t = useTokens(); // bileşenin içinde
 
 - Başlık bir sorudur ve silinenin adını söyler.
 - Onay butonu başlıktaki fiili yineler, "Yes" ya da "OK" yazılmaz.
+- Sayılan şey listede durur, cümle yalnızca geri gelip gelmeyeceğini söyler.
 - Vazgeç butonu kalanı söyleyebilir: "Keep class".
 
 | Kime | Yazın | Yazmayın |
 | --- | --- | --- |
 | Yetişkin | *Delete Class 4B?* | *Are you sure?* |
 | Yetişkin | *Its reports are deleted too. This cannot be undone.* | *Warning! This is a dangerous action!* |
+| Yetişkin | *48 words* | *All your progress* |
 
 ## Erişilebilirlik
 
 **Ekran okuyucu şöyle okur:**
 
 > Delete Class 4B?, alert dialog, Its reports are deleted too. This cannot be undone. Keep class, button.
+>
+> Delete Deniz’s map?, alert dialog, You cannot get these back. 3 stamps, 48 words, 6 reports. Keep the map, button.
 >
 > It did not work. Try again.
 
@@ -291,7 +296,8 @@ const t = useTokens(); // bileşenin içinde
 
 - Onaydan sonra pencereyi açan buton da silindiyse odak onun durduğu yerde kalır: okuyucu orada yazan sonucu okur, sonraki Tab oradan sürer.
 - Onay sürerken okuyucu "Loading" der. İş yapılamazsa hata cümlesi araya girer ve her denemede yeniden okunur.
-- Native’de ekran okuyucu başlıktan başlar. Android geri tuşu ve iOS’ta iki parmakla Z çizmek vazgeçer.
+- Penceredeki listeye verilen `label` okunmaz: tarayıcı adı görünce satırları atlardı.
+- Native’de ekran okuyucu başlıktan başlar, sonra cümleyi ve her satırı sırayla okur. Android geri tuşu ve iOS’ta iki parmakla Z çizmek vazgeçer.
 - Onayda yetişkinin telefonu kısaca titreyebilir. Ses çıkmaz.
 
 ## Kod
@@ -392,7 +398,7 @@ export default function Example() {
 | `description` (zorunlu) | `string` |  | Neyin gideceği ve geri gelip gelmeyeceği. Pencere açılınca okunur. |
 | `confirmLabel` (zorunlu) | `string` |  | Onay butonu ne yapacağını söyler: "Delete class". "Yes" ya da "OK" yazılmaz. |
 | `onConfirm` (zorunlu) | `() => void \| Promise<void>` |  | İşi yapar. Promise dönerse bitene kadar buton bekler ve pencere kapanmaz; reddedilirse pencere açık kalır, ne olduğu yazar. |
-| `children` | `ReactNode` |  | Ek ayrıntı: silineceklerin listesi. |
+| `children` | `ReactNode` |  | Ek ayrıntı: silineceklerin listesi. Açıklamayla birlikte okunur, birkaç kısa satırdır. |
 | `confirmIcon` | `IconData` |  | Onay butonunun ikonu. `danger` tonunda verilmezse çöp kutusudur. |
 | `cancelLabel` | `string` |  | Zararsız butonun yazısı. Verilmezse "Cancel". |
 | `failedMessage` | `string` |  | İş yapılamayınca pencerede görünen cümle. Verilmezse hazır metin. |

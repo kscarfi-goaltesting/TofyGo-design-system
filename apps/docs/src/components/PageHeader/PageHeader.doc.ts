@@ -1,7 +1,7 @@
 import type { ComponentDoc } from '../../doc.ts';
 
 export default {
-  summary: 'Ekranın adı, geri butonu ve en fazla bir yan iş. Çocuğun ana sayfasında yanında Tofy durur.',
+  summary: 'Ekranın adı, geri butonu ve en fazla bir yan iş; çocuğun ana sayfasında yanında Tofy durur.',
   when: ['Her ekranın en üstünde bir kez.', 'Kullanıcı nerede olduğunu ilk bakışta okumalıdır.', 'Bir önceki ekrana dönülebiliyorsa geri butonu da buradadır.'],
   whenNot: [
     { text: 'Sayfanın içindeki bölümün adı için', use: 'Heading' },

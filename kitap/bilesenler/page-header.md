@@ -1,5 +1,5 @@
 ---
-description: "Ekranın adı, geri butonu ve en fazla bir yan iş. Çocuğun ana sayfasında yanında Tofy durur."
+description: "Ekranın adı, geri butonu ve en fazla bir yan iş; çocuğun ana sayfasında yanında Tofy durur."
 icon: compass
 tone: success
 keywords:

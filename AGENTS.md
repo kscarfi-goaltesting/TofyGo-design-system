@@ -194,7 +194,7 @@ const next = () => {
 Sentences come from the component list. For props, rules and examples use `get_component`, or `apps/docs/src/components/<Name>/<Name>.doc.ts`.
 
 <!-- ds:begin components -->
-The system has 140 components.
+The system has 141 components.
 
 ### Text and layout
 
@@ -312,6 +312,7 @@ The system has 140 components.
 - `Timeline`: What happened, newest first, gathered under the names of the days. Adult screens only.
 - `Timestamp`: A moment in the reader’s own time that keeps itself fresh: “12 minutes ago”, “Yesterday, 17:40”. Adult screens only.
 - `QRCode`: A code that a phone camera reads, always dark on white, with the text to type under it. Adult screens only.
+- `FoldCard`: A finished form or card folds into one row with a summary and "Change"; the next step opens below. Adult screens only.
 
 ### Questions
 

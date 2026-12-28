@@ -16,7 +16,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/image--belge) |
+| [Yazı ve düzen](grup-yazi-ve-duzen.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/image--belge) |
 
 ## Ne zaman kullanılır
 
@@ -149,6 +149,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Süs görseli** | `alt=""` verilir. Okunmaz, gelmezse yerine bir şey yazılmaz. |
 | **Yükleme** | Ekrana yaklaşınca yüklenir. İlk ekranda görünen görsele `priority` verilir. |
 | **Dar kap** | Kabını doldurur ve oranını korur. Daralınca yüksekliği de birlikte küçülür. |
+| **Yazının yanında** | `width` verilen görsel satırda 128, 160, 240 ya da 320 px durur, kalan yer yazınındır. Yer darsa küçülür. |
 | **Uzun metin** | Yalnızca alt metin yazıdır. Ekran okuyucu tamamını söyler, görsel gelmezse çerçeve ona göre uzar. |
 
 ## Hareket
@@ -275,6 +276,7 @@ export default function Example() {
 | `source` (zorunlu) | `ImageSource` |  | Görselin yeri: web’de adres, native’de adres ya da `require`. |
 | `alt` (zorunlu) | `string` |  | Görselde ne olduğu, bir cümle. Süs görselinde boş dizgi verilir. |
 | `ratio` | `'1:1' \| '4:3' \| '3:2' \| '16:9'` | `'4:3'` | Genişlik ve yükseklik oranı. Yükleme sürerken de bu yer ayrılır. |
+| `width` | `'xs' \| 'sm' \| 'md' \| 'lg'` |  | Yazının yanında duran görselin eni: 128, 160, 240 ya da 320 px. Yer darsa küçülür. Verilmezse kabını doldurur. |
 | `fit` | `'cover' \| 'contain'` | `'cover'` | `cover` kırpar, `contain` tamamını gösterir. |
 | `corner` | `'none' \| 'inner' \| 'card'` | `'inner'` | Kartın içinde `inner`, kart gibi tek başına `card`, ekranın kenarına dayanınca `none`. |
 | `fallback` | `ReactNode` |  | Yüklenemezse görünen parça. Verilmezse açık lila zeminde alt metin yazar. |
@@ -303,7 +305,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>Image okur: 7 bileşen token'ı</summary>
+<summary>Image okur: 11 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -314,6 +316,10 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `image.radius.card` | 24 px | `radius.card` |
 | `image.radius.inner` | 16 px | `radius.inner` |
 | `image.text` | açık `#3a2462`, koyu `#f7f5ff` | `text.on-neutral` |
+| `image.width.xs` | 128 px | `ref.size.128` |
+| `image.width.sm` | 160 px | `ref.size.160` |
+| `image.width.md` | 240 px | `ref.size.240` |
+| `image.width.lg` | 320 px | `ref.size.320` |
 
 </details>
 
