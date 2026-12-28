@@ -60,7 +60,8 @@ export function SideNavigation({ label, items, value, onChange, collapsed, defau
           </View>
           {((footer && !isCollapsed) || onCollapsedChange) && (
             <View style={[styles.end, { gap: token.gap }]}>
-              {!isCollapsed && footer}
+              {/* Logo, ikonlar ve alt bölüm tek çizgide başlar; basılan satırın zemini yastıkla aynı yerde biter. */}
+              {footer && !isCollapsed && <View style={{ gap: token.gap, paddingHorizontal: row.padding }}>{footer}</View>}
               {/* Buton altta, ikonların hizasında durur: menü daralınca yerinden oynamaz, art arda basılabilir. */}
               {onCollapsedChange && (
                 <NavigationButton

@@ -28,7 +28,11 @@ export default {
     { topic: 'Boş hâl', text: 'Tek sayfa varsa üst sayfa yoktur ve yol çizilmez.' },
     { topic: 'Hata hâli', text: 'Yoktur: yol yalnızca gösterir. Silinmiş bir üst sayfa listeden çıkarılır.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    moments: [
+      { when: 'Bağlantıya basınca', what: 'Link ile aynı: yazının arkasında bir ton belirir, bırakınca yavaşça silinir.', tokens: ['motion.press-in', 'motion.trace'] },
+    ],
+  },
   writing: {
     rules: ['Sayfanın başlığıyla aynı ad kullanılır.', 'Kısa tutulur: "Class 4B".'],
     examples: [{ audience: 'adult', good: 'Raporlar', bad: 'Raporlar sayfasına dön' }],

@@ -31,7 +31,7 @@ export function SideNavigation({ label, items, value, onChange, collapsed, defau
         <NavigationList items={items} value={value} onChange={onChange} {...row} className="ds-side-navigation__list" />
         {((footer && !isCollapsed) || onCollapsedChange) && (
           <div className="ds-side-navigation__end">
-            {!isCollapsed && footer}
+            {footer && !isCollapsed && <div className="ds-side-navigation__footer">{footer}</div>}
             {/* Buton altta, ikonların hizasında durur: menü daralınca yerinden oynamaz, art arda basılabilir. */}
             {onCollapsedChange && (
               <NavigationButton

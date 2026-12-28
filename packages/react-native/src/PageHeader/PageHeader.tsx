@@ -28,7 +28,7 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
       {onBack && (
         <View style={[styles.fixed, { marginLeft: -token.pull, marginRight: token.gap - token.actionGap }]}>
           <View style={beside}>
-            <IconButton icon={ArrowLeftIcon} label={backLabel ?? messages.back} size="md" sound="back" onPress={onBack} />
+            <IconButton icon={ArrowLeftIcon} label={backLabel ?? messages.back} size="md" moment="back" onPress={onBack} />
           </View>
         </View>
       )}
@@ -41,7 +41,8 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
         </RowContext>
       </View>
       {action && (
-        <View style={[styles.fixed, bare ? { marginRight: -token.pull } : styles.action]}>
+        // Alt satıra inen ikon da sağ kenarda kalır.
+        <View style={[styles.fixed, bare ? { marginLeft: 'auto', marginRight: -token.pull } : styles.action]}>
           <View style={beside}>
             <RowContext value>{action}</RowContext>
           </View>

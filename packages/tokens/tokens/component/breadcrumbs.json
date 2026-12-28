@@ -43,10 +43,7 @@
     },
     "arrow-size": {
       "$type": "dimension",
-      "$value": {
-        "value": 16,
-        "unit": "px"
-      },
+      "$value": "{ref.size.16}",
       "$description": "İki sayfa arasındaki ok"
     },
     "radius": {

@@ -16,7 +16,7 @@ export function PageHeader({ title, description, onBack, backLabel, action, size
     <header ref={ref} id={id} className={cx('ds-page-header', className)} data-size={size} data-testid={testID}>
       {onBack && (
         <span className="ds-page-header__back">
-          <IconButton icon={ArrowLeftIcon} label={backLabel ?? messages.back} size="md" sound="back" onPress={onBack} />
+          <IconButton icon={ArrowLeftIcon} label={backLabel ?? messages.back} size="md" moment="back" onPress={onBack} />
         </span>
       )}
       <div className="ds-page-header__text">

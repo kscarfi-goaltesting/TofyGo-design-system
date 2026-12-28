@@ -1,10 +1,12 @@
 import { use, useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { NavigationBarTexts, useMessages, warnOnce, type NavigationBarProps as CoreNavigationBarProps } from '@ds/core';
 import { useTokens } from '../AppProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { NavigationButton, useNavigationSize } from '../internal/navigation.tsx';
+import { SteadyContext } from '../internal/screen.ts';
 
 export interface NavigationBarProps extends CoreNavigationBarProps, NativeProps {}
 
@@ -13,6 +15,7 @@ export function NavigationBar({ label, items, value, onChange, size: asked, test
   const messages = useMessages(NavigationBarTexts);
   const size = useNavigationSize(asked);
   const insets = use(SafeAreaInsetsContext);
+  const steady = use(SteadyContext);
   const token = t.navigationBar;
   const [words, setWords] = useState<Readonly<Record<string, number>>>({});
   const [listWidth, setListWidth] = useState<number>();
@@ -25,7 +28,7 @@ export function NavigationBar({ label, items, value, onChange, size: asked, test
   const wraps = needs.reduce((sum, need) => sum + need, token.gap * (items.length - 1)) > (listWidth ?? Math.min(width - start - end, t.size.content.default));
   if (items.length < 3 || items.length > 5) warnOnce('NavigationBar:items', `NavigationBar üç ile beş öğe taşır, ${items.length} öğe verildi. Fazlası sayfanın içinde durur.`);
   return (
-    <View
+    <Animated.View
       ref={ref}
       testID={testID}
       style={[
@@ -38,6 +41,7 @@ export function NavigationBar({ label, items, value, onChange, size: asked, test
           borderTopColor: t.navigation.border,
           backgroundColor: t.navigation.fill,
         },
+        steady,
         style,
       ]}
     >
@@ -73,7 +77,7 @@ export function NavigationBar({ label, items, value, onChange, size: asked, test
           </View>
         ))}
       </View>
-    </View>
+    </Animated.View>
   );
 }
 

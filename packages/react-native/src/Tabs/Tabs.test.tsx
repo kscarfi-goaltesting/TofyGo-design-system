@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { userEvent } from '@testing-library/react-native';
+import { fireEvent, userEvent } from '@testing-library/react-native';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { Button } from '../Button/Button.tsx';
 import { Tabs } from './Tabs.tsx';
 
@@ -26,23 +28,39 @@ describe('Tabs', () => {
 
   it('dokununca değişir, ses verir; gizlenen panel hâlini korur', async () => {
     const onChange = jest.fn();
-    const { getByRole, onSound } = await render(<Tabs label="My passport" tabs={tabs} onChange={onChange} />);
+    const { getByRole, play } = await render(<Tabs label="My passport" tabs={tabs} onChange={onChange} />);
     await user.press(getByRole('tab', { name: 'Stamps' }));
     expect(onChange.mock.calls).toEqual([['stamps']]);
-    expect(onSound.mock.calls).toEqual([['select']]);
+    expect(play.mock.calls).toEqual([['select']]);
     await user.press(getByRole('button', { name: 'Pressed 0' }));
     await user.press(getByRole('tab', { name: 'Words' }));
     await user.press(getByRole('tab', { name: 'Stamps' }));
     expect(getByRole('button', { name: 'Pressed 1' })).toBeTruthy();
   });
 
+  it('uçta yalnızca sekmenin kendi payı gizliyken devam çizgisi çıkmaz, sekme kesilince çıkar', async () => {
+    const { getByLabelText, getByRole, getByTestId } = await render(<Tabs label="My passport" tabs={tabs} testID="tabs" />);
+    let scroller = getByLabelText('My passport').parent!;
+    while (scroller.props.onContentSizeChange === undefined) scroller = scroller.parent!;
+    const padding = styleOf(getByRole('tab', { name: 'Words' })).paddingHorizontal as number;
+    const lines = () =>
+      getByTestId('tabs')
+        .queryAll((node) => styleOf(node).width === getTokens().tabs.line && styleOf(node).position === 'absolute')
+        .map((line) => styleOf(line).opacity);
+    await fireEvent(scroller, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 48 } } });
+    await fireEvent(scroller, 'contentSizeChange', 300 + padding - 4, 48);
+    expect(lines()).toEqual([0, 0]);
+    await fireEvent(scroller, 'contentSizeChange', 300 + padding + 8, 48);
+    expect(lines()).toEqual([0, 1]);
+  });
+
   it('kapalı sekme açılmaz, seçiliye dokunmak bir şey yapmaz', async () => {
     const onChange = jest.fn();
-    const { getByRole, onSound } = await render(<Tabs label="My passport" tabs={tabs} onChange={onChange} />);
+    const { getByRole, play } = await render(<Tabs label="My passport" tabs={tabs} onChange={onChange} />);
     expect(getByRole('tab', { name: 'Closed' })).toBeDisabled();
     await user.press(getByRole('tab', { name: 'Closed' }));
     await user.press(getByRole('tab', { name: 'Words' }));
     expect(onChange).not.toHaveBeenCalled();
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
   });
 });

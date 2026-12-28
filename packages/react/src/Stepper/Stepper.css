@@ -1,14 +1,11 @@
 /*
- * Daireler üstte bir sırada, adları altta. Dar kapta yalnızca bulunulan adımın adı yazar; öbürlerini ekran okuyucu okur.
- * Satırlar kutu çizmez (`display: contents`): daire ile ad aynı sütunda durur.
+ * Daireler üstte bir sırada, adları altta. Yalnızca bulunulan adımın adı yazar; öbürlerini ekran okuyucu okur. Hepsinin adı
+ * adımlar genişleyince yazar. Buna dıştaki kap değil kendi eni karar verir: geniş ekranın dar sütununda adlar sıkışmaz.
  */
 .ds-stepper {
-  display: grid;
-  grid-template-columns: repeat(var(--_lines), minmax(0, 1fr)) auto;
-  row-gap: var(--ds-stepper-gap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  container: ds / inline-size;
+  contain-intrinsic-inline-size: var(--ds-size-content-narrow);
+  min-inline-size: 0;
   --_circle: var(--ds-stepper-circle-md);
   --_number: var(--ds-stepper-number-md);
   --_label: var(--ds-stepper-label-md);
@@ -18,6 +15,17 @@
   --_circle: var(--ds-stepper-circle-lg);
   --_number: var(--ds-stepper-number-lg);
   --_label: var(--ds-stepper-label-lg);
+}
+
+/* Satırlar kutu çizmez (`display: contents`): daire ile ad aynı sütunda durur. */
+.ds-stepper__steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--_lines), minmax(0, 1fr)) auto;
+  row-gap: var(--ds-stepper-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .ds-stepper__step {
@@ -48,8 +56,8 @@
   display: grid;
   flex: none;
   place-items: center;
-  min-inline-size: var(--_circle);
-  min-block-size: var(--_circle);
+  min-inline-size: var(--_side);
+  min-block-size: var(--_side);
   border: var(--_line) solid var(--_border);
   border-radius: var(--_radius);
   background-color: var(--_fill);
@@ -57,8 +65,11 @@
   font: var(--_number);
   font-variant-numeric: tabular-nums;
   --_radius: var(--ds-radius-full);
+  /* Eni de boyu da yazıyla birlikte büyür: büyük yazıda daire ovalleşmez. */
+  --_side: max(var(--_circle), calc(1lh + 2 * var(--_line)));
   --_state-fill: var(--ds-stepper-fill-done);
   --_state-border: var(--ds-stepper-fill-done);
+  --_state-line: var(--_line);
 }
 
 .ds-stepper__circle > * {
@@ -80,7 +91,7 @@
   block-size: var(--ds-stepper-line);
   margin-inline: var(--ds-stepper-gap);
   overflow: hidden;
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   background-color: var(--ds-stepper-line-color-empty);
 }
 
@@ -89,7 +100,8 @@
   block-size: 100%;
   border-radius: inherit;
   background-color: var(--ds-stepper-line-color-full);
-  transform: translateX(-100%);
+  /* Bir piksel fazla çekilir: kesirli genişlikte başında ince bir dolu çizgi kalırdı. */
+  transform: translateX(calc(-100% - 1px)); /* token-dışı: yuvarlama payı */
   transition: transform var(--ds-motion-progress);
 }
 
@@ -132,7 +144,7 @@
 }
 
 @container (min-width: token(breakpoint.md)) {
-  .ds-stepper {
+  .ds-stepper__steps {
     grid-template-columns: repeat(var(--_count), minmax(0, 1fr));
   }
 

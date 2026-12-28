@@ -25,7 +25,7 @@ export default {
   ],
   behavior: [
     { topic: 'Dar kap', text: 'Daireler tek sırada kalır, altında yalnızca bulunulan adımın adı ve "Step 2 of 4" yazar.' },
-    { topic: 'Geniş kap', text: '600 px’ten genişte her adımın adı kendi dairesinin altındadır.' },
+    { topic: 'Geniş kap', text: '600 px’ten genişte her adımın adı kendi dairesinin altındadır. Buna pencere değil adımların kendi eni karar verir.' },
     { topic: 'Geri dönmek', text: 'Adımlara basılmaz. Geri ve ileri, ekranın butonlarıyla gidilir; doldurulan bilgi silinmez.' },
     { topic: 'Bitiş', text: '`done` verilince bütün daireler dolar ve "Done" yazar.' },
     { topic: 'Uzun metin', text: 'Adımın adı alt satıra iner, daireler aynı hizada kalır.' },

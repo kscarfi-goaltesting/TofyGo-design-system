@@ -52,10 +52,7 @@
     },
     "short-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 80,
-        "unit": "px"
-      },
+      "$value": "{ref.size.80}",
       "$description": "\"3 / 12\" yazısının yeri. Sayı uzayınca oklar kaymaz"
     },
     "$type": "color",

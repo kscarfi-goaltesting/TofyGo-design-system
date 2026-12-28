@@ -3,10 +3,7 @@
   "side-navigation": {
     "width": {
       "$type": "dimension",
-      "$value": {
-        "value": 280,
-        "unit": "px"
-      }
+      "$value": "{ref.size.280}"
     },
     "height": {
       "md": {

@@ -21,7 +21,12 @@ export default {
     { topic: 'Boş hâl', text: 'Yoktur: odak gelene kadar görünmez ve yer kaplamaz.' },
     { topic: 'Hata hâli', text: '`href` sayfada olmayan bir yeri gösterirse odak taşınmaz. Bu yüzden hedef her sayfada bulunmalı.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Default',
+    moments: [
+      { when: 'Tab ile gelince ve gidince', what: 'Ekranın üstünden iner ve belirir. Odak gidince aynı yoldan döner.', tokens: ['motion.open', 'motion.fade'] },
+    ],
+  },
   writing: {
     rules: ['Fiille başlar ve varılan yeri söyler.'],
     examples: [

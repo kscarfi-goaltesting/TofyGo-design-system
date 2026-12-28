@@ -24,11 +24,11 @@ describe('NavigationBar', () => {
 
   it('dokununca haber verir ve ses ister; bulunulan sayfaya basınca da haber verir', async () => {
     const onChange = jest.fn();
-    const { getByRole, onSound } = await render(<NavigationBar items={items} value="home" onChange={onChange} />);
+    const { getByRole, play } = await render(<NavigationBar items={items} value="home" onChange={onChange} />);
     await user.press(getByRole('tab', { name: 'Games' }));
     await user.press(getByRole('tab', { name: 'Home' }));
     expect(onChange.mock.calls).toEqual([['games'], ['home']]);
-    expect(onSound.mock.calls).toEqual([['tap'], ['tap']]);
+    expect(play.mock.calls).toEqual([['tap'], ['tap']]);
   });
 
   it('telefonun alt çizgisi kadar pay bırakır', async () => {

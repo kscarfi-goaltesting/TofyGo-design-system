@@ -6,6 +6,7 @@ import { Button } from '../Button/Button.tsx';
 import { ActionBar } from './ActionBar.tsx';
 
 const user = userEvent.setup();
+const next = <Button>Next</Button>;
 
 describe('ActionBar', () => {
   it('ikincil buton ana butondan önce gelir, ikisi de çalışır', async () => {
@@ -24,18 +25,18 @@ describe('ActionBar', () => {
   });
 
   it('güvenli pay kendi boşluğundan büyükse onu bırakır', async () => {
-    const { getByTestId, update } = await render(<ActionBar testID="bar">{null}</ActionBar>);
+    const { getByTestId, update } = await render(<ActionBar testID="bar">{next}</ActionBar>);
     expect(getByTestId('bar')).toHaveStyle({ paddingBottom: 24, paddingLeft: 24 });
     await update(
       <SafeAreaInsetsContext value={{ top: 0, bottom: 34, left: 0, right: 0 }}>
-        <ActionBar testID="bar">{null}</ActionBar>
+        <ActionBar testID="bar">{next}</ActionBar>
       </SafeAreaInsetsContext>,
     );
     expect(getByTestId('bar')).toHaveStyle({ paddingBottom: 34, paddingLeft: 24 });
   });
 
   it('sticky kapalıysa zemini ve çizgisi yoktur', async () => {
-    const { getByTestId } = await render(<ActionBar testID="bar" sticky={false}>{null}</ActionBar>);
+    const { getByTestId } = await render(<ActionBar testID="bar" sticky={false}>{next}</ActionBar>);
     expect(StyleSheet.flatten(getByTestId('bar').props.style)).not.toHaveProperty('borderTopWidth');
   });
 });

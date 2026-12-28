@@ -33,7 +33,7 @@
   inset-block-end: 0;
   inset-inline: 0;
   block-size: var(--ds-tabs-line);
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   background-color: var(--ds-tabs-line-color);
   content: '';
 }
@@ -44,6 +44,8 @@
   padding-block-start: var(--_reach);
   overflow: auto hidden;
   overscroll-behavior-x: contain;
+  /* Uçtaki sekmenin yalnızca kendi payı gizliyken kenardaki çizgi çıkmaz. */
+  scroll-padding-inline: calc(var(--_padding) + var(--_room));
   scrollbar-width: none;
 }
 

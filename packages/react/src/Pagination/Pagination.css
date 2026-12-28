@@ -22,13 +22,24 @@
   --_gap: var(--ds-pagination-gap-xs);
 }
 
+/* Geçerli sayfanın zemini numaraların arkasında kayar (`internal/slide.css`). */
 .ds-pagination__row {
+  position: relative;
+  isolation: isolate;
   display: flex;
   gap: var(--_gap);
   align-items: center;
   justify-content: center;
+  --_slide-fill: var(--ds-pagination-current-fill);
+  --_slide-radius: var(--_radius);
+  --_slide-forced: Highlight;
 }
 
+.ds-pagination__row:where(:has([data-disabled][aria-current])) {
+  --_slide-fill: var(--ds-fill-disabled);
+}
+
+.ds-pagination__row > .ds-slide,
 .ds-pagination__pages {
   display: none;
   gap: var(--_gap);
@@ -46,6 +57,7 @@
 
 /* Numaralar ancak hepsi tek satıra sığınca görünür. */
 @container (min-width: token(breakpoint.md)) {
+  .ds-pagination__row > .ds-slide,
   .ds-pagination__pages {
     display: flex;
   }
@@ -71,7 +83,7 @@
 
 .ds-pagination__page {
   --_pressed: var(--ds-pagination-pressed);
-  --_state-fill: var(--ds-pagination-current-fill);
+  --_late: 0s;
 
   padding: 0;
   border: 0;
@@ -79,8 +91,14 @@
   background: none;
 }
 
+.ds-pagination__number {
+  /* stylelint-disable-next-line ds/motion-properties -- Renk, zemin arkasına gelirken ve giderken değişir: beyaz sayı boş kâğıtta okunmaz. Yalnızca boyanır. */
+  transition: color var(--ds-motion-state) var(--_late);
+}
+
 .ds-pagination__page:where([aria-current]) {
   --_pressed: transparent;
+  --_late: var(--ds-delay-answer);
 
   color: var(--ds-pagination-current-text);
   cursor: default;
@@ -88,8 +106,4 @@
 
 .ds-pagination__page:where([data-disabled]) {
   color: var(--ds-pagination-disabled);
-}
-
-.ds-pagination__page:where([data-disabled][aria-current]) {
-  --_state-fill: var(--ds-fill-disabled);
 }

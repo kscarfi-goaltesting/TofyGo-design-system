@@ -1,6 +1,8 @@
 import { fireEvent } from '@testing-library/react-native';
 import { Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
+import { Stack } from '../Stack/Stack.tsx';
 import { Stepper } from './Stepper.tsx';
 
 const steps = [
@@ -28,6 +30,15 @@ describe('Stepper', () => {
     jest.restoreAllMocks();
   });
 
+  it('biten adımın dolgusu dairenin kenarını da örter: çevresinde başka renkte halka kalmaz', async () => {
+    const { getByText } = await render(<Stepper label="Set up" steps={steps} current="children" />);
+    const circle = getByText('1', { includeHiddenElements: true }).parent!;
+    const { borderWidth } = StyleSheet.flatten(circle.props.style) as { borderWidth: number };
+    const [layer] = circle.queryAll((node) => styleOf(node).position === 'absolute' && styleOf(node).borderWidth !== undefined);
+    const { top, left, right, bottom, opacity } = styleOf(layer!);
+    expect({ top, left, right, bottom, opacity }).toEqual({ top: -borderWidth, left: -borderWidth, right: -borderWidth, bottom: -borderWidth, opacity: 1 });
+  });
+
   it('dar kapta yalnızca bulunulan adımın adı yazar, geniş kapta hepsi', async () => {
     const hidden = { includeHiddenElements: true };
     const { getByTestId, queryByText } = await render(<Stepper label="Set up" steps={steps} current="children" testID="steps" />);
@@ -44,5 +55,14 @@ describe('Stepper', () => {
     await fireEvent(getByTestId('steps'), 'layout', layout(358));
     expect(getByText('Done', hidden)).toBeTruthy();
     expect(getByLabelText('Step 3 of 3, Print the letter, Done')).toBeTruthy();
+  });
+
+  it('yan yana dizide kalan yeri alır: çizgileri olan bir yoldur, bir nokta kadar daralmaz', async () => {
+    const { getByTestId } = await render(
+      <Stack direction="horizontal">
+        <Stepper label="Set up" steps={steps} current="children" testID="steps" />
+      </Stack>,
+    );
+    expect(styleOf(getByTestId('steps')).flexGrow).toBe(1);
   });
 });

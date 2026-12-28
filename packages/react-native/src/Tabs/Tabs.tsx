@@ -36,8 +36,7 @@ function Tab({ tab: { label, icon, disabled }, size, shape, selected, onSelect }
       aria-selected={selected}
       inactive={disabled}
       onPress={() => !selected && onSelect()}
-      sound={selected ? null : 'select'}
-      haptic={selected ? null : 'tap'}
+      moment={selected ? null : 'select'}
       still={selected}
       pressedFill={selected ? 'transparent' : token.pressed}
       radius={radius}
@@ -67,8 +66,9 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, size = 'md', 
   const token = t.tabs;
   const { active, select, isSeen, hasMoved } = useTabs({ tabs, value, defaultValue, onChange });
   const slide = useSlide(active);
-  const { pill, radius } = usePill(shape, token.height[size], token.radius);
-  const { before, after, seen, view } = useEdges(false);
+  const { pill, radius, room } = usePill(shape, token.height[size], token.radius);
+  // Uçtaki sekmenin yalnızca kendi payı gizliyken kenardaki çizgi çıkmaz.
+  const { before, after, seen, view } = useEdges(false, token.padding[size] + room);
   const scroller = useRef<ScrollViewInstance>(null);
   const reach = Math.max(0, t.size.touch - token.height[size]);
   const line = { width: token.line, backgroundColor: t.border.control };
@@ -88,7 +88,7 @@ export function Tabs({ label, tabs, value, defaultValue, onChange, size = 'md', 
     <View ref={ref} testID={testID} style={[rowItem, style]}>
       <View>
         {/* Sekmelerin durduğu çizgi. İşaret bunun üstünde kayar. Hap biçimde çizgi yoktur: seçilenin arkasına dolu hap kayar. */}
-        {!pill && <View style={[styles.line, { height: token.line, borderRadius: t.radius.full, backgroundColor: token.lineColor }]} />}
+        {!pill && <View style={[styles.line, { height: token.line, borderRadius: t.radius.bar, backgroundColor: token.lineColor }]} />}
         <ScrollView ref={scroller} style={{ marginTop: -reach }} contentContainerStyle={{ paddingTop: reach }} horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" {...view}>
           <View role="tablist" aria-label={label} style={styles.list}>
             {pill ? <Slide slide={slide} fill={token.pill.fill} radius={radius} /> : <Slide slide={slide} fill={token.mark} radius={token.markHeight / 2} inset={{ top: box ? box.height - token.markHeight : 0, side: token.markInset }} />}

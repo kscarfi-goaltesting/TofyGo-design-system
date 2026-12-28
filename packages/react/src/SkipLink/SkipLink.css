@@ -16,6 +16,7 @@
   text-decoration: none;
   overflow-wrap: anywhere;
   transform: translateY(calc(-100% - 2 * var(--ds-skip-link-inset)));
+  transition: transform var(--ds-motion-open);
   --_height: var(--ds-skip-link-height);
   --_radius: var(--ds-skip-link-radius);
   --_room: 0px;

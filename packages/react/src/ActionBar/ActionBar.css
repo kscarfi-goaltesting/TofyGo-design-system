@@ -1,7 +1,14 @@
 .ds-action-bar {
   container: ds / inline-size;
-  padding: var(--ds-action-bar-padding);
+  padding: var(--ds-action-bar-padding) var(--ds-bar-side, var(--ds-action-bar-padding));
   padding-block-end: max(var(--ds-action-bar-padding), env(safe-area-inset-bottom));
+  --_from: translateY(100%);
+}
+
+.ds-action-bar:where([data-fresh]) {
+  animation:
+    ds-rise var(--ds-motion-open),
+    ds-fade var(--ds-motion-fade);
 }
 
 .ds-action-bar:where([data-sticky]) {
@@ -10,6 +17,11 @@
   inset-block-end: 0;
   border-block-start: var(--ds-line-width-divider) solid var(--ds-action-bar-border);
   background-color: var(--ds-action-bar-fill);
+}
+
+/* FeedbackBar'da karakterin başına bırakılan yer. */
+.ds-action-bar:where([data-space]) {
+  margin-block-start: var(--ds-space-md);
 }
 
 /* Büyük yazıda ekranın yarısını geçen çubuk yapışmaz, sayfanın sonunda durur. */
@@ -22,7 +34,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--ds-action-bar-gap);
-  max-inline-size: var(--ds-size-content-default);
+  max-inline-size: var(--ds-bar-width, var(--ds-size-content-default));
   margin-inline: auto;
 }
 

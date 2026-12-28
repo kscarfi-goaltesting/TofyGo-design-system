@@ -32,7 +32,15 @@ export default {
     { topic: 'Uzun metin', text: 'Yoktur: yalnızca sayılar yazar. Binlerce sayfada da buton sayısı değişmez.' },
     { topic: 'Hata hâli', text: 'Sayfa gelemezse uygulama eski sayfayı ve numarasını korur. Nedenini listenin üstündeki `Alert` söyler.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Default',
+    moments: [
+      { when: 'Sayfa değişince', what: 'Seçili zemin eski numaradan yenisine kayar.', tokens: ['motion.slide'] },
+      { when: 'Zemin numaraya varınca', what: 'Numaranın rengi o anda döner: açık sayı boş kâğıtta kalmaz.', tokens: ['motion.state', 'delay.answer'] },
+      { when: 'Numaraya basınca', what: 'Numara 2 px iner, bırakınca yerine döner.', tokens: ['motion.press-in', 'motion.press-out'] },
+      { when: 'Azaltılmış harekette', what: 'Zemin kaymaz, yeni yerinde belirir.', tokens: ['motion.reduced'] },
+    ],
+  },
   writing: {
     rules: ['Ad, neyin sayfaları olduğunu söyler.', 'Ada "pages" yazma, bileşen kendisi ekler.'],
     examples: [{ audience: 'adult', good: 'Reports', bad: 'Page navigation' }],

@@ -25,12 +25,31 @@ describe('NavigationBar', () => {
 
   it('dokununca haber verir ve ses ister; bulunulan sayfaya basınca da haber verir', async () => {
     const onChange = vi.fn();
-    const { getByRole, onSound, onHaptic } = await render(<NavigationBar items={items} value="home" onChange={onChange} />);
+    const { getByRole, play } = await render(<NavigationBar items={items} value="home" onChange={onChange} />);
     await userEvent.click(getByRole('button', { name: 'Games' }));
     await userEvent.click(getByRole('button', { name: 'Home' }));
     expect(onChange.mock.calls).toEqual([['games'], ['home']]);
-    expect(onSound.mock.calls).toEqual([['tap'], ['tap']]);
-    expect(onHaptic).toHaveBeenCalledWith('tap');
+    expect(play.mock.calls).toEqual([['tap'], ['tap']]);
+  });
+
+  it('menüden açılan sayfa başından başlar; adresi olan öğede bunu yönlendirici yapar', async () => {
+    const page = (href?: string) => (
+      <div data-testid="scroller" style={{ blockSize: 300, overflow: 'auto' }}>
+        <div style={{ blockSize: 900 }} />
+        <NavigationBar items={items.map((item) => ({ ...item, href }))} value="home" onChange={() => {}} />
+      </div>
+    );
+    const { getByTestId, getByRole, update } = await render(page());
+    const scroller = getByTestId('scroller').element();
+    // Doğrudan basılır: Safari'yi süren araç, yapışkan öğeye basmadan önce kutuyu kendisi kaydırıyor.
+    const press = (role: 'button' | 'link') => (getByRole(role, { name: 'Games' }).element() as HTMLElement).click();
+    scroller.scrollTop = 200;
+    press('button');
+    expect(scroller.scrollTop).toBe(0);
+    await update(page('#games'));
+    scroller.scrollTop = 200;
+    press('link');
+    expect(scroller.scrollTop).toBe(200);
   });
 
   it('klavyeyle gezilir: Tab her öğede durur, Enter ve Boşluk açar', async () => {

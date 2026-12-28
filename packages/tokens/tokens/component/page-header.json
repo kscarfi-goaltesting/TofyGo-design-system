@@ -8,10 +8,7 @@
     },
     "pull": {
       "$type": "dimension",
-      "$value": {
-        "value": 12,
-        "unit": "px"
-      },
+      "$value": "{ref.size.12}",
       "$description": "Geri okunun kendi kutusundaki boşluk: bu kadar dışarı çekilince ok sayfanın kenarına hizalanır"
     },
     "gap": {
@@ -30,10 +27,7 @@
     },
     "text-basis": {
       "$type": "dimension",
-      "$value": {
-        "value": 160,
-        "unit": "px"
-      },
+      "$value": "{ref.size.160}",
       "$description": "Başlığın istediği en dar yer. Sığmazsa sağdaki iş alt satıra iner"
     },
     "description": {

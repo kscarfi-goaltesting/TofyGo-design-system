@@ -5,6 +5,7 @@ import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { usePill } from '../internal/pill.ts';
 import { usePress } from '../internal/press.ts';
+import { Slide } from '../internal/slide.tsx';
 import type { WebProps } from '../internal/web-props.ts';
 
 export interface PaginationProps extends CorePaginationProps, WebProps<HTMLElement> {}
@@ -18,8 +19,9 @@ export function Pagination({ label, page, pageCount: given, onChange, size = 'md
   // Tek sayfada gidilecek yer yoktur.
   if (pageCount <= 1) return null;
   return (
-    <nav ref={ref} id={id} aria-label={messages.label(label)} className={cx('ds-pagination', pill, className)} data-size={size} data-testid={testID}>
+    <nav ref={ref} id={id} aria-label={messages.label(label)} className={cx('ds-pagination', 'ds-wide', pill, className)} data-size={size} data-testid={testID}>
       <div className="ds-pagination__row">
+        <Slide at={`${pages.page}`} />
         <IconButton icon={ChevronLeftIcon} label={messages.previous} size={size} shape={shape} disabled={disabled || !pages.canPrevious} onPress={pages.previous} />
         <ol className="ds-pagination__pages">
           {pages.items.map((item) => (
@@ -44,9 +46,8 @@ function Page({ page, current, disabled, onPress }: { page: number; current: boo
   const messages = useMessages(PaginationTexts);
   const { props } = usePress({ onPress, inactive: disabled || current });
   return (
-    <button {...props} type="button" className="ds-pagination__page ds-press" aria-label={messages.page(page)} aria-current={current ? 'page' : undefined} aria-disabled={disabled || undefined} data-disabled={disabled || undefined}>
-      <span className="ds-state" data-visible={current || undefined} />
-      {page}
+    <button {...props} type="button" className="ds-pagination__page ds-press" aria-label={messages.page(page)} aria-current={current ? 'page' : undefined} aria-disabled={disabled || undefined} data-disabled={disabled || undefined} data-selected={current || undefined}>
+      <span className="ds-pagination__number">{page}</span>
     </button>
   );
 }
