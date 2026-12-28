@@ -1,4 +1,4 @@
-// Küçük paletli PNG. Arayüz görselinde birkaç düz renk ve onların yumuşak kenarları vardır; çoğuna 48 renk yeter.
+// Küçük paletli PNG. Arayüz görselinde birkaç düz renk ve onların yumuşak kenarları vardır; çoğuna 32 renk yeter.
 // Kayıplı WebP düz zeminde leke, buton kenarında koyulaşma bırakıyordu: gölgesiz bir marka gölgeli görünüyordu.
 import { crc32, deflateSync } from 'node:zlib';
 
@@ -22,8 +22,8 @@ function palette(counts: readonly (readonly [pixel: number, count: number])[], t
   return picked;
 }
 
-/** Palet boyları ve kabul edilen sapma (0-255). Sapma aşılırsa sıradaki denenir; renk geçişli resim sonuncuya gider. Damga, şehir ve kart çizimine 128 renk yeter. */
-const sizes = [[48, 0.15], [64, 0.15], [128, 0.5], [255, Infinity]] as const;
+/** Palet boyları ve kabul edilen sapma (0-255). Sapma aşılırsa sıradaki denenir; renk geçişli resim sonuncuya gider. Damga, şehir ve kart çizimine 48-96 renk yeter. */
+const sizes = [[32, 0.15], [48, 0.2], [64, 0.3], [96, 0.4], [128, 0.9], [255, Infinity]] as const;
 /** Komşusundan bu kadar az ayrılan piksel komşusunun rengini alır (0-255): göz görmez, dosya küçülür. */
 const close = 3;
 /** Görselin bu kadarını kaplayan renk zemindir, hiç değişmez. */
