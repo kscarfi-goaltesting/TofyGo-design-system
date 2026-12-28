@@ -157,6 +157,7 @@
   * [Timeline](bilesenler/timeline.md)
   * [Timestamp](bilesenler/timestamp.md)
   * [QRCode](bilesenler/qrcode.md)
+  * [FoldCard](bilesenler/fold-card.md)
 * [Soru](bilesenler/grup-soru.md)
   * [QuestionHeader](bilesenler/question-header.md)
   * [LearningImage](bilesenler/learning-image.md)

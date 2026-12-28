@@ -1,6 +1,6 @@
 # TofyGo Design System
 
-> The design system of TofyGo, a free English app for children aged 8 and up. 140 components with the same names and props for React and React Native, 322 semantic design tokens, 227 icons and 16 motions of Tofy the bear.
+> The design system of TofyGo, a free English app for children aged 8 and up. 141 components with the same names and props for React and React Native, 323 semantic design tokens, 227 icons and 16 motions of Tofy the bear.
 
 The book is written in Turkish; code, props, tokens and child-facing copy are English. Every page below is raw Markdown.
 
@@ -135,6 +135,7 @@ Rules to know before writing anything:
 - [Timeline](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/timeline.md): What happened, newest first, gathered under the names of the days. Adult screens only.
 - [Timestamp](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/timestamp.md): A moment in the reader’s own time that keeps itself fresh: “12 minutes ago”, “Yesterday, 17:40”. Adult screens only.
 - [QRCode](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/qrcode.md): A code that a phone camera reads, always dark on white, with the text to type under it. Adult screens only.
+- [FoldCard](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/fold-card.md): A finished form or card folds into one row with a summary and "Change"; the next step opens below. Adult screens only.
 
 ## Components: Questions
 
@@ -229,7 +230,7 @@ Rules to know before writing anything:
 - [Ekran okuyucu denetimi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ekran-okuyucu.md): VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur.
 - [Performans](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/performans.md): Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.
 - [Tokenlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/tokenlar.md): Bütün kararlar tek yerde. Bir değer değişir, iki platform birlikte değişir.
-- [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 322 anlamsal değer, adı ve karşılığıyla.
+- [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 323 anlamsal değer, adı ve karşılığıyla.
 
 ## Hareket tarifleri
 
@@ -247,7 +248,7 @@ Rules to know before writing anything:
 
 ## Bileşenler
 
-- [Bütün bileşenler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/README.md): React ve React Native için aynı ad ve aynı prop'larla 140 bileşen.
+- [Bütün bileşenler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/README.md): React ve React Native için aynı ad ve aynı prop'larla 141 bileşen.
 
 ## Örnek ekranlar
 
@@ -259,12 +260,12 @@ Rules to know before writing anything:
 - [Oyunlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/oyunlar.md): Ders bitince çocuk günün kelimeleriyle oynar. Her kart kendi sayfasını açar, oradan buraya dönülür.
 - [Pasaport](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/pasaport.md): Çocuğun üç sayfası: bugünkü şehir, pasaport ve yol. Kazanılan hiçbir şey eksilmez.
 - [Gün sonu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/gun-sonu.md): Günün sonu: önce bugünün izi, sonra veda. Kapatmak ödüldür.
-- [Ebeveyn raporu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ebeveyn-raporu.md): Ebeveynin haftalık raporu. Yüzde, sıralama ve kıyas yoktur; her hafta evde yapılacak tek işle biter.
+- [Ebeveyn raporu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ebeveyn-raporu.md)
 - [Ayarlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ayarlar.md): Ebeveynin ayarları: ses, hatırlatma, görünüm ve silme. Çocuk buraya ParentGate'ten geçmeden gelmez.
 - [Aile hesabı](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/aile-hesabi.md): Aile hesabının kurulumu: önce kapı, sonra üç kısa adım. Geri dönülünce yazılanlar yerinde durur.
 - [Öğretmen paneli](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ogretmen-paneli.md): Öğretmenin paneli. Çocuklar yalnızca ada göre dizilir; puan sütunu ve kıyas yoktur.
 - [Sınıf sayfası](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/sinif.md): Tek sınıf: çocukları, görevleri, dosyaları ve geçmişi. Çocuklar yalnızca ada göre dizilir; puan ve kıyas yoktur.
-- [Sınıf formu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/sinif-formu.md): Öğretmenin sınıf formu. Önce hata, sonra kayıt, en sonda silme; üçü de ne olduğunu yazıyla söyler.
+- [Sınıf formu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/sinif-formu.md)
 
 ## Metin
 

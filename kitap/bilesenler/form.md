@@ -177,6 +177,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Kendi kurduğun alan** | `useFormError(name, focus, label)` hatayı verir, odağı ve listedeki adı bağlar. |
 | **Kayıt sürerken** | `onSubmit` bir Promise dönerse buton bekler ve ikinci basış kaydı yinelemez. Alanlar açık kalır, yazılan kaybolmaz. |
 | **Kaydederken yazan söz** | "Saving…" yazar. İş kaydetmek değilse `savingMessage` ne yapıldığını söyler: "Sending the code…". |
+| **Sonucu ekran söylüyorsa** | Kaydedilen form katlanıyor ya da yerini başka bir ekrana bırakıyorsa `savedMessage=""` verilir. Sonucu gelen parça duyurur. |
 | **Kapalı bölümdeki alan** | Hatalı alan kapalı bir `Accordion` ya da `Collapsible` içindeyse bölüm kendiliğinden açılır, sonra alana gidilir. |
 | **Sunucunun hatası** | `onSubmit` hatayı döndürebilir: `return { code: 'This code is taken.' }`. Hata durum olarak geliyorsa `errors` verilir. |
 | **Zorunlu alan** | Web’de `required` yazılan ama boş kalan alan `validate` olmadan da bulunur. Native’de `required` yoktur, `validate` yazılır. |
@@ -402,7 +403,7 @@ export default function Example({ onSave }: { onSave?: (value: NewClass) => Prom
 | `errors` | `FormErrors` |  | Hataları sunucu durum olarak veriyorsa: `useActionState`, sayfayla gelen cevap. Nesne değişince yenileri yazılır. |
 | `phase` | `'idle' \| 'saving' \| 'saved' \| 'failed'` |  | Kaydın hâli. Verilirse siz yönetirsiniz. |
 | `savingMessage` | `string` |  | Kaydedilirken görünen söz: "Sending the code…". Verilmezse "Saving…" |
-| `savedMessage` | `string` |  | Kaydedilince görünen söz. Verilmezse "Saved." |
+| `savedMessage` | `string` |  | Kaydedilince görünen söz. Verilmezse "Saved." Sonucu ekranın kendisi söylüyorsa boş verilir: söz çıkmaz. |
 | `failedMessage` | `string` |  | Kaydedilemeyince görünen cümle. Verilmezse hazır metin. |
 
 <details>

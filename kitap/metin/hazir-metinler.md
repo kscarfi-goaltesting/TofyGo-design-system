@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Hazır metinler
 
-Bileşenler 398 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `AppProvider` bileşenine `messages` verin.
+Bileşenler 400 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `AppProvider` bileşenine `messages` verin.
 
 ## Kendi butonunuzda
 
@@ -875,3 +875,10 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `on` | Turn sounds on | Sesleri aç |
 | `off` | Not now | Şimdi değil |
 | `later` | You can change this later. | Bunu sonra değiştirebilirsin. |
+
+## FoldCard
+
+| Anahtar | English | Türkçe |
+| --- | --- | --- |
+| `change` | Change | Değiştir |
+| `changeLabel` | Change 3 | Değiştir: 3 |
