@@ -1,0 +1,25 @@
+{
+  "$description": "SoundSettings: ses, titreşim ve müziğin satırları",
+  "sound-settings": {
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.content.default}",
+      "$description": "Geniş kapta anahtar adından uzaklaşmaz"
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "İki satır arası. Süs çizgisi tam ortasındadır"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Anahtar ile altındaki buton arası"
+    },
+    "column-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Geniş kapta buton ile adın arası"
+    }
+  }
+}
