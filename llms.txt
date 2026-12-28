@@ -236,7 +236,7 @@ Rules to know before writing anything:
 
 ## Hareket tarifleri
 
-- [Tarifler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/README.md): Kopyalanacak dokuz hareket. Süre ve eğri token’dan gelir.
+- [Tarifler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/README.md): Kopyalanacak on hareket. Süre ve eğri token’dan gelir.
 - [Basış](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/basis.md): İner ve koyulaşır. Bırakınca döner, koyu ton biraz geç silinir.
 - [Yerine kayma](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/belirme.md): Balon, ipucu ve kart 16 px alttan gelir. Yazı beklemeden okunur.
 - [Sırayla gelme](https://kscarfi-goaltesting.github.io/TofyGo-design-system/hareket/sirayla.md): Parmak arası 110 ms, harf arası 40 ms, çubuk arası 60 ms.
