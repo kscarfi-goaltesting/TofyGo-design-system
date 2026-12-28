@@ -160,7 +160,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Sürükleme** | Web'de görselden tutulur. Native'de kart kısa bir an basılı tutulunca kalkar, ekran kaydırması bozulmaz. |
 | **Uzun metin** | Karenin altındaki yazı alt satıra iner. Aynı sıradaki kareler birlikte uzar. |
 | **Boş hâl** | Yoktur: en az iki kare verilir. Çizimi olmayan karede yalnızca yazı durur. |
-| **Hata hâli** | Yanlış sıra kırmızı olmaz. Yerini bulan kareler kalır, öbürleri yeniden taşınır. |
+| **Hata hâli** | Yanlış sıra kırmızı olmaz, yumuşak bir ses duyulur. Yerini bulan kareler kalır, öbürleri yeniden taşınır. |
 
 ## Hareket
 

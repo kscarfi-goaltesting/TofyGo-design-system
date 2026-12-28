@@ -159,7 +159,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dar kap** | 600 px altında her satır bir karttır. Başlığı `primary` sütunudur, öbür sütunların adı değerin yanında yazar. Seçme ve sıralama kartların üstünde tek satırdır. |
 | **Sütunların eni** | `primary` sütunu iki, öbürleri birer pay alır. Başka bir oran için sütuna `share` ver. En, içerikten gelmediği için satırlar yüklenince başlıklar kaymaz. |
 | **Boylar** | Satır 40, 48 ya da 56 px’tir. İçine konan bir Badge satırı uzatmaz. |
-| **Sıralama** | Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Büyük yazıda bu ikisi alt satıra iner. Satırları uygulama sıralar. |
+| **Sıralama** | Geniş kapta başlığa basılır. Dar kapta sütun listeden, yön yanındaki butondan seçilir. Büyük yazıda bu ikisi alt satıra iner. Sıralanan tek sütun varsa yerlerinde başlığın kendi butonu durur. Satırları uygulama sıralar. |
 | **Seçme** | `selected` verilince kutular gelir. Hepsini seçen kutu, satırların kutularıyla aynı sütunda en üsttedir. Başka sayfada seçilen satırlar korunur. |
 | **Yüklenirken** | Satır yoksa dört yer tutucu durur, gelecek satır ya da kartla aynı boyda. Satır varsa yenisi gelene kadar yerinde kalır. |
 | **Boş hâl** | Kayıt yoksa `empty` görünür. Verilmezse “No rows yet.” yazar. |

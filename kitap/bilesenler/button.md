@@ -160,7 +160,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 {% column width="50%" %}
 
-1. **Zemin.** Rengi önemi anlatır. Köşesi yüksekliğin üçte biri kadardır.
+1. **Zemin.** Rengi önemi anlatır. Köşesi yuvarlak biçimde yüksekliğin üçte biri, hap biçimde yarısı kadardır.
 2. **İkon.** İsteğe bağlı. Yazıyı destekler, yerine geçmez.
 3. **Yazı.** Fiille başlar. En fazla üç kelime.
 

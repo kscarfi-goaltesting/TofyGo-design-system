@@ -158,6 +158,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Kaç bölüm** | Bir bölüm açılınca öbürü kapanır. `multiple` ile hepsi açık kalabilir. |
 | **Uzun başlık** | Kesilmez, ok yerinde kalır ve yazı alt satıra iner. Kelime bölünmez, sığana kadar küçülür. |
 | **Arama** | Kapalı yazı tarayıcının sayfada aramasıyla bulunur ve bölümü kendiliğinden açılır. |
+| **Kapanınca** | İçine yazılan silinmez, yeniden açılınca yerindedir. Formda hatalı alan kapalı bölümdeyse form bölümü kendisi açar. |
 | **Başlık düzeyi** | Bölüm adları web’de gerçek başlıktır. `level` sayfanın başlık sırasına göre verilir. |
 | **Boylar** | Çocuk ekranında `lg`, yetişkin ekranında `md`. Satır yüksekliği aynı boydaki butonla aynıdır. |
 | **Dar kap** | Kabını doldurur. Başlık kalan yere sarılır, ok sonda kalır. |

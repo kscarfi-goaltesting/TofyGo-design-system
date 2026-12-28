@@ -277,6 +277,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Home ve End</kbd> | Başa ya da sona gider. |
 | <kbd>Enter ya da Boşluk</kbd> | Üstünde durulan butona basar. |
 
+- Web’de başlığın sırası `level` ile sayfaya uyar, varsayılanı 3’tür. Boyu değişmez.
 - Yer her saniye duyurulmaz, okuyucu sesin üstüne konuşmaz.
 - Native'de çubuk parmakla yukarı ya da aşağı kaydırılınca 5 saniye atlar.
 
@@ -345,6 +346,7 @@ export default function Example({ onNext }: { onNext?: () => void }) {
 | `title` (zorunlu) | `string` |  | Hikâyenin ya da şarkının adı: "The little seal". Çaların başlığı olur. |
 | `source` (zorunlu) | `AudioSource` |  | Ses dosyasının yeri. |
 | `transcript` (zorunlu) | `string` |  | Sesin yazılı hâli. Ekranda açılıp okunur; duymayan çocuk için zorunludur. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | Yalnızca web'de etkilidir: başlığın sayfadaki sırası. Telefonda başlığın düzeyi yoktur. |
 | `speeds` | `readonly number[]` | `audioRates` | Seçilebilen hızlar. |
 | `onEnd` | `() => void` |  | Sonuna gelince çalışır. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |

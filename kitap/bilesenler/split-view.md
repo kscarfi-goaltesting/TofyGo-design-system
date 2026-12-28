@@ -404,7 +404,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.slide` `offset.enter` `size.content.default`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.slide` `offset.enter` `size.content.default` `space.md`
 
 ## Yakın bileşenler
 

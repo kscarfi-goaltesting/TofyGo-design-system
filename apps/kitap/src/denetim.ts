@@ -28,12 +28,13 @@ const problems: string[] = [];
 let checked = 0;
 if (options.resim) mkdirSync(options.resim, { recursive: true });
 
-/** Yana taşan öğeler. Kendi içinde kayan kutu sorun değildir. */
+/** Yana taşan öğeler. Kendi içinde kayan ya da taşanı kesen kutunun içi sayılmaz. */
 const overflow = (page: Page) =>
   page.evaluate(() => {
     const width = document.documentElement.clientWidth;
     if (document.documentElement.scrollWidth <= width) return [];
-    return [...document.querySelectorAll('body *')].filter((element) => element.getBoundingClientRect().right > width + 1).slice(0, 4).map((element) => `${element.tagName.toLowerCase()}.${element.getAttribute('class') ?? ''}`);
+    const held = (element: Element | null): boolean => !!element && element !== document.body && (getComputedStyle(element).overflowX !== 'visible' || held(element.parentElement));
+    return [...document.querySelectorAll('body *')].filter((element) => element.getBoundingClientRect().right > width + 1 && !held(element.parentElement)).slice(0, 4).map((element) => `${element.tagName.toLowerCase()}.${element.getAttribute('class') ?? ''}`);
   });
 /** 15 px altında yazı ve 24 px altında hedef (WCAG 2.5.8); çubuk ve menüde 40 px. */
 const small = (page: Page) =>
@@ -150,7 +151,8 @@ const browser = await chromium.launch(chromiumOptions);
 const looks: Look[] = [
   ...(['light', 'dark'] as const).flatMap((theme) => [390, 1280].flatMap((width) => paths.map((path) => ({ path, theme, width })))),
   ...paths.map((path) => ({ path, theme: 'light' as const, width: 320 })),
-  ...paths.map((path) => ({ path, theme: 'light' as const, width: 390, zoom: 2 })),
+  // Büyük yazı her düzende denenir: telefonda, tek sütunlu tablette ve menünün göründüğü masaüstünde.
+  ...[390, 820, 1280].flatMap((width) => paths.map((path) => ({ path, theme: 'light' as const, width, zoom: 2 }))),
 ];
 await Promise.all(Array.from({ length: Number(options.jobs) }, async () => {
   for (let look = looks.shift(); look; look = looks.shift()) await visit(browser, look);
@@ -230,6 +232,18 @@ for (const colorScheme of ['light', 'dark'] as const) {
   if (!(await page.locator('.canli iframe').first().getAttribute('src'))?.includes('theme:dark')) problems.push('canlı: tema çerçeveye geçmedi');
   await page.getByRole('tab', { name: 'React Native' }).first().click();
   if ((await page.locator('.canli:visible').getAttribute('data-telefon')) === null) problems.push('canlı: React Native sekmesi açılmadı');
+}
+
+// Sayfadan sayfaya ve Storybook'a geçiş: ikisi de hata yazmaz.
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  page.on('pageerror', (error) => problems.push(`geçiş: ${page.url().slice(home.length)}: ${error.message}`));
+  await page.goto(`${home}bilesenler/button/`);
+  await page.locator('.menu a', { hasText: 'IconButton' }).click();
+  await page.waitForURL(/icon-button\/$/);
+  await page.locator('a[href*="storybook/?path"]').first().click();
+  await page.waitForURL(/storybook\/\?path=/);
+  await page.frameLocator('#storybook-preview-iframe').locator('#storybook-docs h1').waitFor({ timeout: 60_000 });
 }
 await browser.close();
 served?.close();

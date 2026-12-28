@@ -308,7 +308,7 @@
     },
     "breath": {
       "$value": "{ref.duration.400}",
-      "$description": "karakterin iki hareketi arası",
+      "$description": "Karakterin iki hareketi arası",
       "$extensions": {
         "ds.platform": "script"
       }

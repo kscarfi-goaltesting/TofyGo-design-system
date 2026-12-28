@@ -18,6 +18,13 @@ const say = (text: string) => {
   one('[data-soz]')!.textContent = text;
 };
 
+// Yumuşak geçiş yalnızca kitabın sayfaları arasındadır. Storybook'a giderken bırakılır: karşılığı olmayan geçişi tarayıcı orada hata diye yazar.
+addEventListener('pageswap', ({ viewTransition, activation }) => {
+  if (!viewTransition || !/\/(storybook|native|oneriler)\//.test(activation?.entry.url ?? '')) return;
+  viewTransition.ready.catch(() => {});
+  viewTransition.skipTransition();
+});
+
 // ─── Tema ──────────────────────────────────────────────────────────
 const themes = ['auto', 'light', 'dark'];
 const themeNames: Record<string, string> = { auto: 'cihazla aynı', light: 'açık', dark: 'koyu' };

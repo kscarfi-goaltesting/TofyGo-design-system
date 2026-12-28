@@ -149,6 +149,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Boy** | `md` ekranın yarısını, `lg` onda dokuzunu, `full` tamamını geçmez. Kısa içerikte panel kısalır. |
 | **Çekme** | Üçte biri indiyse ya da hızla atıldıysa kapanır, yoksa yerine döner. Uygulama kapatmazsa panel yine yerine çıkar. |
+| **Kapanırken** | Son göründüğü hâliyle iner. Seçim aynı anda temizlense de içerik gözün önünde değişmez. |
 | **Geniş pencere** | En çok 680 px genişler ve altta ortalı durur. |
 | **Ekran klavyesi** | Panel klavyenin üstüne çıkar. |
 | **Dar kap** | Panel ekranın genişliğini doldurur. Kenar boşluğu 24 pikselde kalır. |

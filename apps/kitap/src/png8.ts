@@ -22,9 +22,8 @@ function palette(counts: readonly (readonly [pixel: number, count: number])[], t
   return picked;
 }
 
-/** Palet boyları. Küçüğünde sapma `enough` değerini aşarsa sıradaki denenir; resim gibi çok renkli görsel sonuncuya gider. */
-const sizes = [48, 64, 128, 255] as const;
-const enough = 0.15;
+/** Palet boyları ve kabul edilen sapma (0-255). Sapma aşılırsa sıradaki denenir; renk geçişli resim sonuncuya gider. Damga, şehir ve kart çizimine 128 renk yeter. */
+const sizes = [[48, 0.15], [64, 0.15], [128, 0.5], [255, Infinity]] as const;
 /** Komşusundan bu kadar az ayrılan piksel komşusunun rengini alır (0-255): göz görmez, dosya küçülür. */
 const close = 3;
 /** Görselin bu kadarını kaplayan renk zemindir, hiç değişmez. */
@@ -38,6 +37,9 @@ const chunk = (type: string, data: Uint8Array): Buffer => {
   out.writeUInt32BE(crc32(out.subarray(4, 8 + data.length)), 8 + data.length);
   return out;
 };
+
+/** Görselin paletinde kaç renk var? Tek renkli görsel boştur: tarayıcı, sayfa kayınca çizimi yetiştirememiştir. */
+export const colorsIn = (file: Buffer): number => file.readUInt32BE(file.indexOf('PLTE', 0, 'latin1') - 4) / 3;
 
 export interface Png8 {
   file: Buffer;
@@ -58,7 +60,7 @@ export function png8(pixels: Uint32Array, width: number, height: number, clear =
   let colors: Color[] = [];
   let error = Infinity;
   const nearest = new Map<number, number>();
-  for (const size of sizes) {
+  for (const [size, enough] of sizes) {
     colors = palette(counts, pixels.length, size);
     error = 0;
     for (const [pixel, count] of counts) {

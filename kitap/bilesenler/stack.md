@@ -147,6 +147,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dar kap** | `horizontalFrom` verilirse kap o genişliğe gelene kadar parçalar alt alta durur. |
 | **Boşluklar** | Yalnızca ölçekteki adlar: xs 8, sm 16, md 24, lg 32, xl 48, 2xl 64 px. |
 | **Uzun yazı** | Yan yana dizide yazı kalan yere sarılır, satırı taşırmaz. |
+| **Yan yana** | Yazı alanı, liste ve kart boş yeri alır. Yer daralınca önce onlar küçülür; butonun yazısı en son bölünür. |
 | **Kalan yer** | `grow` alan parça boş yeri doldurur. İkisi birden alırsa yer eşit bölünür. |
 | **Boş hâl** | İçinde parça yoksa yer kaplamaz. Yalnızca `padding` verildiyse o boşluk kalır. |
 | **Hata hâli** | Yoktur: yalnızca dizer. Hatayı içindeki parça gösterir. |
@@ -263,7 +264,17 @@ export default function Example() {
 
 ## Token'lar
 
-Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>Stack okur: 1 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `stack.basis` | 200 px | `ref.size.200` |
+
+</details>
 
 Doğrudan okuduğu anlamsal değerler: `space.2xl` `space.xs` `space.sm` `space.md` `space.lg` `space.xl`
 

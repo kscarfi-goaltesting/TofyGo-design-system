@@ -159,6 +159,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dar pencere** | 600 px altında alta yaslanır ve ekranın genişliğini alır. |
 | **Dışarı dokunma** | Pencereyi kapatır. Doldurulan bir form kaybolacaksa `closeOnOutsidePress={false}` ver. |
 | **Uzun içerik** | İçerik kayar, başlık ve butonlar yerinde kalır. |
+| **Kapanırken** | Son göründüğü hâliyle gider. Seçim aynı anda temizlense de başlık ve içerik gözün önünde değişmez. |
 | **Ekran klavyesi** | Pencere klavyenin üstüne çıkar, yazılan alan görünür. |
 | **Boş hâl** | Başlık zorunludur, açıklama ve butonlar istenirse gelir. Verilmeyenin yeri kalmaz. |
 | **Hata hâli** | İş yarıda kalırsa pencere açık kalır. Nedeni içine konan `Alert` söyler, yazılanlar durur. |

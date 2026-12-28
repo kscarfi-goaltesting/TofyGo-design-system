@@ -195,8 +195,10 @@ function WayBack({ open }: { open: boolean | undefined }) {
     for (let at = opener?.parentElement; at && at !== document.body; at = at.parentElement) boxes.push(at);
     return boxes;
   });
+  // Bir kez okunur: geliştirme kipi etkiyi yeniden koşturduğunda odak çoktan pencerenin içindedir.
+  const found = useRef<HTMLElement[]>(null);
   useLayoutEffect(() => {
-    const boxes = around();
+    const boxes = (found.current ??= around());
     const settle = () => {
       const place = boxes.find((box) => box.isConnected);
       if (document.activeElement !== document.body || !place) return;
@@ -241,6 +243,7 @@ function useKeyboardFocus(isOpen: boolean) {
 /**
  * Açılış sürerken panele dokunulursa ya da içinde tuşa basılırsa panel beklemeden yerine oturur.
  * Kapatan iş (Escape, dışarıya dokunmak) oturtmaz: panel bulunduğu yerden geri döner.
+ * Kapanan panelde tuşa basılırsa panel o anda kalkar, basış içerideki butona ulaşmaz: iş iki kez yapılmaz.
  */
 function Settle({ root }: { root: RefObject<HTMLElement | null> }) {
   useInterrupt(true, (event) => {

@@ -418,11 +418,11 @@ function tokenList(): string {
   return page(
     front({ description: `Kodda ve tasarımda kullanılan ${semantic.length} anlamsal değer, adı ve karşılığıyla.`, icon: 'list', tone: 'calm', keywords: ['token listesi', 'css değişkeni'], suzgec: 'fill.primary, #8350da, köşe' }) + '\n# Token listesi',
     tokensThere,
-    'Web’de adın başına `--ds-` gelir, nokta tire olur: `space.md` için `--ds-space-md`. React Native’de `useTokens()` aynı adı verir: `t.space.md`.',
+    'Web’de adın başına `--ds-` gelir, nokta tire olur: `space.md` için `--ds-space-md`. React Native’de `useTokens()` aynı adı verir: `t.space.md`. Satırında “CSS’te yok” yazan değer yalnızca kodda okunur.',
     // Aile kapalı gelir: sayfa bütün listesiyle bir ekranda gezilir, aranan aile dokununca açılır. Betik gerekmez.
     ...Object.entries(tokenFamilies).flatMap(([kind, families]) => [
       `## ${kind}`,
-      ...Object.entries(families).map(([family, name]) => `<details>\n\n<summary>${name} (${family})</summary>\n\n${table(['Token', 'Değer', 'Ne için'], byScale(semantic.filter((token) => familyOf(token) === family)).map((token) => [`\`${token.id}\``, tokenText(token), token.description ?? '']))}\n\n</details>`),
+      ...Object.entries(families).map(([family, name]) => `<details>\n\n<summary>${name} (${family})</summary>\n\n${table(['Token', 'Değer', 'Ne için'], byScale(semantic.filter((token) => familyOf(token) === family)).map((token) => [`\`${token.id}\``, tokenText(token), `${token.description ?? ''}${token.css ? '' : '. CSS’te yok'}`]))}\n\n</details>`),
     ]),
     '## Bileşen token’ları',
     `${tokens.filter((token) => token.layer === 'component').length} bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.`,

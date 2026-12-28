@@ -156,7 +156,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dar pencere** | 600 px ve altında alttan açılan panele dönüşür, içerik aynı kalır. |
 | **Yer yoksa** | İstenen yöne sığmazsa karşı yana geçer, pencerenin dışına taşmaz. |
 | **Uzun içerik** | Panelin içi kayar. Başlık ve kapatma butonu yerinde durur. |
-| **Kapanınca** | Odak, paneli açan butona döner. |
+| **Kapanınca** | Panel son göründüğü hâliyle gider. Odak, paneli açan butona döner. |
 | **Boş hâl** | Yoktur: söyleyecek bir şey yoksa buton da konmaz. |
 | **Hata hâli** | Kendi hata hâli yoktur. İçerik gelemezse panelin içine bir cümle yazılır. |
 

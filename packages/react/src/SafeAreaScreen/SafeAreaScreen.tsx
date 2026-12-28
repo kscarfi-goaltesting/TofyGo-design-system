@@ -10,8 +10,8 @@ export interface SafeAreaScreenProps extends CoreSafeAreaScreenProps, WebProps<H
 export function SafeAreaScreen({ children, tone, emblem, city, banner, footer, width = 'default', edges = screenEdges, testID, className, id, ref }: SafeAreaScreenProps) {
   const bars = useRef<HTMLDivElement>(null);
   usePinned(bars, !!footer);
-  /** Ekranın içeriği sayfanın ana bölgesidir: okuyucu menüyü atlayıp oraya gider. Sayfanın kendi `main`i varsa ikincisi açılmaz. */
-  const content = useRef<HTMLDivElement>(null);
+  /** Ekranın içeriği sayfanın ana bölgesidir: okuyucu menüyü atlayıp oraya gider. Sayfanın kendi `main`i varsa ikincisi açılmaz. `section` içindeki sayfa başlığı ayrı bir bölge sayılmaz. */
+  const content = useRef<HTMLElement>(null);
   const [isMain, setMain] = useState(true);
   useLayoutEffect(() => setMain(!content.current?.parentElement?.closest('main, [role="main"]')), []);
   return (
@@ -21,9 +21,9 @@ export function SafeAreaScreen({ children, tone, emblem, city, banner, footer, w
           {banner}
         </div>
       )}
-      <div ref={content} role={isMain ? 'main' : undefined} className="ds-safe-area-screen__content" data-width={width} data-edges={edges.join(' ')} data-banner={banner ? true : undefined} data-footer={footer ? true : undefined}>
+      <section ref={content} role={isMain ? 'main' : undefined} className="ds-safe-area-screen__content" data-width={width} data-edges={edges.join(' ')} data-banner={banner ? true : undefined} data-footer={footer ? true : undefined}>
         {children}
-      </div>
+      </section>
       {footer && (
         <div ref={bars} className="ds-safe-area-screen__footer" data-width={width}>
           {footer}

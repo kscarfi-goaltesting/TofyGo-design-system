@@ -127,7 +127,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Durum | Ne olur |
 | --- | --- |
-| **Odaktaki alan** | Klavyenin ya da alttaki butonun en az 24 piksel üstüne kayar. Uzun yazıda imleç izlenir. |
+| **Odaktaki alan** | Klavyenin ya da alttaki butonun en az 24 piksel üstüne kayar. Altındaki bir satırlık ileti de görünür. Uzun yazıda imleç izlenir. |
 | **Alt parça** | Klavyeyle birlikte yükselir ve iner. Güvenli alan payı klavyenin arkasında kalır. |
 | **Butona dokunmak** | Klavye açıkken ilk dokunuş sayılır. Önce klavyeyi kapatmak gerekmez. |
 | **Ekranın içinde** | `SafeAreaScreen` içinde kenardan kenara uzanır. Ekranın `scroll` seçeneği açılmaz, form kendisi kayar. |

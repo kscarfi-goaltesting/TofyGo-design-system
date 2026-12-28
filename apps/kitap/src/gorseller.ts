@@ -19,7 +19,7 @@ import { basePath } from '../../../scripts/lib/site.ts';
 import { firstStory, screens } from '../../../scripts/kitap.ts';
 import { brandsPage } from './markalar.ts';
 import { pictureLimit } from './gorsel-siniri.ts';
-import { png8 } from './png8.ts';
+import { colorsIn, png8 } from './png8.ts';
 import { valueOf } from './sema.ts';
 
 const { values: options, positionals: only } = parseArgs({
@@ -63,8 +63,17 @@ const ground = ['light', 'dark'].map((mode) => valueOf('surface.canvas', mode));
 /**
  * Görsel küçük paletli PNG'dir (`png8.ts`): düz renk düz kalır, dosya yine küçüktür.
  * Zemin saydamlaşır, onu sayfa kendi rengiyle çizer. Zemin, sol üst köşedeki renktir.
+ * Sayfa yeni kaydıysa tarayıcı boş bir kare verebilir: çizim gelene kadar yeniden çekilir, gelmezse iş düşer.
  */
-async function save(page: Page, png: Buffer, file: string): Promise<void> {
+async function save(page: Page, take: () => Promise<Buffer>, file: string): Promise<void> {
+  for (let turn = 0; turn < 12; turn++) {
+    if (await write(page, await take(), file)) return;
+    await page.waitForTimeout(300);
+  }
+  throw new Error(`${file}: çizim boş kaldı`);
+}
+/** Görseli yazar. Boş çıkan görseli yazmaz, `false` döner. */
+async function write(page: Page, png: Buffer, file: string): Promise<boolean> {
   const [raw, width, height] = await page.evaluate(async (data) => {
     const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
     // Kesirli yükseklikte son sıra yarım boyanır; kenardan 1 px kırpılır.
@@ -79,14 +88,16 @@ async function save(page: Page, png: Buffer, file: string): Promise<void> {
   const bytes = Buffer.from(raw, 'base64');
   const corner = `#${bytes.toString('hex', 0, 3)}`;
   const { file: small, error } = png8(new Uint32Array(new Uint8Array(bytes).buffer), width, height, ground.includes(corner));
+  if (colorsIn(small) < 2) return false;
   if (error > worst.error) worst = { file, error };
   taken.add(file);
-  if (existsSync(assets + file) && looksSame(readFileSync(assets + file), small)) return;
+  if (existsSync(assets + file) && looksSame(readFileSync(assets + file), small)) return true;
   mkdirSync(dirname(assets + file), { recursive: true });
   writeFileSync(assets + file, small);
   written++;
+  return true;
 }
-const shoot = async (page: Page, target: Locator, file: string) => save(page, await target.screenshot({ animations: 'disabled' }), file);
+const shoot = (page: Page, target: Locator, file: string) => save(page, () => target.screenshot({ animations: 'disabled' }), file);
 
 interface Channel {
   emit: (event: string, value: unknown) => void;
@@ -147,7 +158,7 @@ async function nativeRules(page: Page, name: string, id: string, audience: strin
       await settle(page);
       await healthy(page, `${name}--${rule}`);
       await page.setViewportSize({ width: 360, height: await page.evaluate(() => Math.min(480, document.documentElement.scrollHeight)) });
-      await save(page, await page.screenshot({ animations: 'disabled' }), `bilesen/${id}/${named(`${rule}-${ending}`, theme)}`);
+      await save(page, () => page.screenshot({ animations: 'disabled' }), `bilesen/${id}/${named(`${rule}-${ending}`, theme)}`);
     }
 }
 /** Bileşenin belge sayfası: yap/yapma çiftleri iki sütun genişliğinde, parça çizimi telefon genişliğinde. */
@@ -183,6 +194,11 @@ async function poster(page: Page, story: string, theme: Theme, native: boolean, 
     await page.setViewportSize({ width, height: min });
     if (index === 0) await open(page, native ? books.native : books.web, story, 'story', theme);
     await page.waitForFunction(() => document.querySelector('#storybook-root')?.childElementCount, null, { timeout: 30_000 });
+    // Bekleme ekranının ilk saniyesi boştur: kapağın boyu, içerik belirince ölçülür. Ne yazısı ne çizimi olan bileşen (Skeleton) beklemeden sonra da çekilir.
+    await page.waitForFunction(() => {
+      const root = document.querySelector<HTMLElement>('#storybook-root')!;
+      return root.innerText.trim() || [...root.querySelectorAll('svg, img, canvas')].some((part) => part.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+    }, null, { timeout: 2500 }).catch(() => undefined);
     await settle(page);
     await healthy(page, story);
     // Ekranı kaplayan bileşen pencere yükselince Tofy'yi büyütür ve daha çok yer ister: boyu oturana kadar yeniden ölçülür.
@@ -195,7 +211,7 @@ async function poster(page: Page, story: string, theme: Theme, native: boolean, 
     }
     // Cevaptan sonra odak butona gider ve klavyede olduğu gibi halkası görünür. Dokunan çocuk o halkayı görmez.
     if (min === max) await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
-    await save(page, await page.screenshot({ animations: 'disabled' }), `kapak/${named(`${story}${ending}`, theme)}`);
+    await save(page, () => page.screenshot({ animations: 'disabled' }), `kapak/${named(`${story}${ending}`, theme)}`);
   }
 }
 
@@ -252,36 +268,39 @@ async function foundation(page: Page, id: string, theme: Theme): Promise<void> {
 /** Aynı ekran bütün markalarda, yan yana. Her marka kendi derlemesinden gelir. */
 async function brandsTogether(page: Page, theme: Theme): Promise<void> {
   await brandsPage(page, served.url, 'ekranlar-cevap--correct', theme, { width: 1200, height: 760, scale: 0.86 });
-  await save(page, await page.screenshot({ animations: 'disabled' }), `marka/${named('uc-marka', theme)}`);
+  await save(page, () => page.screenshot({ animations: 'disabled' }), `marka/${named('uc-marka', theme)}`);
 }
 
-/** `file` işin yazdığı ilk dosyadır: `--eksik` ona bakar. */
-type Job = { name: string; file: string; native?: boolean; run: (page: Page) => Promise<void> };
+/** `files` işin yazdığı dosyalardır: `--eksik` onlara bakar. */
+type Job = { name: string; files: string[]; native?: boolean; run: (page: Page) => Promise<void> };
+/** Bileşenin doğru ve yanlış çizimleri. */
+const ruleFiles = (name: string, id: string, theme: Theme) => docs.get(name)!.rules.flatMap((rule) => ['yap', 'yapma'].map((side) => `bilesen/${id}/${named(`${rule.id}-${side}`, theme)}`));
 const wanted = (id: string) => only.length === 0 || only.includes(id);
 const kind = (name: string) => !options.yalniz || options.yalniz === name;
 const jobs: Job[] = [];
 const cover = (story: string, native: boolean, theme: Theme, size: readonly [number, number], phone = false) =>
-  jobs.push({ name: `${story} ${native ? 'native ' : ''}${theme}`, file: `kapak/${named(`${story}${coverSizes(native, phone)[0][0]}`, theme)}`, native, run: (page) => poster(page, story, theme, native, phone, size) });
+  jobs.push({ name: `${story} ${native ? 'native ' : ''}${theme}`, files: [`kapak/${named(`${story}${coverSizes(native, phone)[0][0]}`, theme)}`], native, run: (page) => poster(page, story, theme, native, phone, size) });
 for (const theme of themes) {
   for (const { name, id, web, native, audience } of components.filter((component) => wanted(component.id))) {
-    if (web && (kind('kural') || kind('parca'))) jobs.push({ name: `${id} belge ${theme}`, file: `bilesen/${id}/${named('parcalar', theme)}`, run: (page) => componentPage(page, name, id, theme) });
-    if (!web && kind('kural')) jobs.push({ name: `${id} kurallar ${theme}`, file: `bilesen/${id}/${named(`${docs.get(name)!.rules.at(-1)!.id}-yapma`, theme)}`, native: true, run: (page) => nativeRules(page, name, id, audience.includes('child') ? 'child' : 'adult', theme) });
+    if (web && (kind('kural') || kind('parca'))) jobs.push({ name: `${id} belge ${theme}`, files: [`bilesen/${id}/${named('parcalar', theme)}`, ...ruleFiles(name, id, theme)], run: (page) => componentPage(page, name, id, theme) });
+    if (!web && kind('kural')) jobs.push({ name: `${id} kurallar ${theme}`, files: ruleFiles(name, id, theme), native: true, run: (page) => nativeRules(page, name, id, audience.includes('child') ? 'child' : 'adult', theme) });
     if (!kind('kapak')) continue;
     const story = `${id}--${firstStory(name)}`;
-    if (web) cover(story, false, theme, [120, 640]);
-    // Ekranı kaplayan iki native bileşenin boyu pencereden gelir.
-    if (native) cover(story, true, theme, [name === 'KeyboardAwareForm' || name === 'PullToRefresh' ? 360 : 120, 640]);
+    // Ekranı kaplayan bu üç bileşenin boyu pencereden gelir.
+    const least = ['KeyboardAwareForm', 'LoadingState', 'PullToRefresh'].includes(name) ? 360 : 120;
+    if (web) cover(story, false, theme, [least, 640]);
+    if (native) cover(story, true, theme, [least, 640]);
   }
   if (kind('sahne'))
     for (const id of Object.keys(foundations).filter((page) => wanted(`temel-${page}`)))
-      jobs.push({ name: `temel-${id} ${theme}`, file: `temel/${id}/${named(foundations[id]!.at(-1)!.names.findLast(Boolean)!, theme)}`, run: (page) => foundation(page, id, theme) });
-  if (kind('marka') && wanted('marka')) jobs.push({ name: `üç marka ${theme}`, file: `marka/${named('uc-marka', theme)}`, run: (page) => brandsTogether(page, theme) });
+      jobs.push({ name: `temel-${id} ${theme}`, files: foundations[id]!.flatMap(({ names }) => names.filter(Boolean).map((shot) => `temel/${id}/${named(shot, theme)}`)), run: (page) => foundation(page, id, theme) });
+  if (kind('marka') && wanted('marka')) jobs.push({ name: `üç marka ${theme}`, files: [`marka/${named('uc-marka', theme)}`], run: (page) => brandsTogether(page, theme) });
   if (kind('kapak'))
     for (const screen of screens().filter(({ id }) => wanted(id)))
       // Bütün ekranlar aynı telefon boyundadır: yan yana duran kapaklar tek hizada kalır. Uzun ekranın devamı alttaki çubuğun arkasındadır.
-      for (const { id: story } of screen.stories) for (const native of [false, true]) cover(story, native, theme, [760, 760], screen.phone);
+      for (const { id: story, web, native } of screen.stories) for (const phone of [false, true]) if (phone ? native : web) cover(story, phone, theme, [760, 760], screen.phone);
 }
-if (options.eksik) jobs.splice(0, jobs.length, ...jobs.filter(({ file }) => !existsSync(assets + file) && !existsSync(assets + file.replace('-native', '').replace(/(-koyu)?\.png$/, '-dar$1.png'))));
+if (options.eksik) jobs.splice(0, jobs.length, ...jobs.filter(({ files }) => files.some((file) => !existsSync(assets + file) && !existsSync(assets + file.replace('-native', '').replace(/(-koyu)?\.png$/, '-dar$1.png')))));
 // Bir sekme web'de, öteki native'de başlar: Storybook'lar arasında gidip gelinmez.
 jobs.sort((a, b) => Number(a.native ?? false) - Number(b.native ?? false));
 

@@ -148,7 +148,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **Dokunma** | Kartın her yeri çevirir. Yeniden dokununca ön yüze döner. |
-| **Boy** | En az 400 px yüksektir. Uzun cümlede iki yüz birlikte uzar. |
+| **Boy** | En az 400 px yüksektir. Alçak ekranda ekranın yarısına iner ve çizimi küçülür, alttaki butona yer kalır. |
 | **Pati izi** | Yazının altında kalan boşluktadır, yazıya ve butona değmez. Yazı uzayınca küçülür, yer kalmayınca çizilmez. |
 | **Dar kap** | Kart kabını doldurur ve onunla daralır. Geniş yerde 400 px’te durur. |
 | **Dil** | Arka yüz Türkçeyse `backLang="tr"` verilir; ekran okuyucu onu Türkçe okur. |
@@ -444,21 +444,24 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>FlashCard okur: 12 bileşen token'ı</summary>
+<summary>FlashCard okur: 15 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
 | `audio-button.size.md` | 56 px | `size.control.lg` |
-| `flash-card.back.emblem` | açık `#d7cbf7`, koyu `#3a2462` | `tone.calm.emblem` |
+| `flash-card.back.emblem` | açık `#d7cbf7`, koyu `#241640` | `tone.calm.emblem` |
 | `flash-card.back.fill` | açık `#e3ddfc`, koyu `#2f1d52` | `tone.calm.surface` |
 | `flash-card.back-type` | Atkinson Hyperlegible Next 700, 28/1.2 | `type.number` |
-| `flash-card.front.emblem` | açık `#ffe292`, koyu `#3a2462` | `tone.notice.emblem` |
+| `flash-card.front.emblem` | açık `#ffe292`, koyu `#241640` | `tone.notice.emblem` |
 | `flash-card.front.fill` | açık `#ffecb3`, koyu `#2f1d52` | `tone.notice.surface` |
 | `flash-card.gap` | 16 px | `space.sm` |
 | `flash-card.height` | 400 px | `ref.size.400` |
 | `flash-card.max-width` | 400 px | `ref.size.400` |
 | `flash-card.padding` | 32 px | `space.lg` |
 | `flash-card.radius` | 24 px | `radius.card` |
+| `flash-card.tallest.card` | 0.5 |  |
+| `flash-card.tallest.picture` | 0.25 |  |
+| `word-face.art.lg` | 200 px | `ref.size.200` |
 | `word-face.message` | 56 px | `ref.size.56` |
 
 </details>

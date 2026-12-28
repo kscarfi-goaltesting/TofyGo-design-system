@@ -31,7 +31,7 @@ Soru ekranını açın ve ilk soruyu baştan sona çözün. Soru ve şıklar iki
 
 | Hareket | Beklenen okuma, EN | Beklenen okuma, TR | iOS | Android |
 | --- | --- | --- | --- | --- |
-| Ekranı aç | Question 1 of 3. What is the talk about?, heading | Question 1 of 3. What is the talk about?, başlık | Denenmedi | Denenmedi |
+| Ekranı aç | Question 1 of 3. What is the talk about?, heading | 1. soru, toplam 3. What is the talk about?, başlık | Denenmedi | Denenmedi |
 | Sağa kaydır | Listen to the question, button | Soruyu dinle, düğme | Denenmedi | Denenmedi |
 | Sağa kaydır, ikinci şıkka gel | A science fair, radio button, not checked | A science fair, radyo düğmesi, işaretli değil | Denenmedi | Denenmedi |
 | İki kez dokun | Not yet. Listen once more. Listen, button | Henüz değil. Bir daha dinle. Dinle, düğme | Denenmedi | Denenmedi |

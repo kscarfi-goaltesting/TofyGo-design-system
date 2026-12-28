@@ -345,8 +345,17 @@ export default function Example() {
 | `letter` (zorunlu) | `string` |  | Taşta yazan karakter: "c". Büyük ya da küçük, nasıl verilirse öyle çizilir. |
 | `status` | `'idle' \| 'placed' \| 'correct' \| 'not-yet' \| 'disabled'` | `'idle'` | `placed`: harf kelimedeki yerine gitti, tepside boşluğu kaldı. |
 | `onPress` | `() => void` |  | Verilirse taş buton olur. Doğru ve kapalı taş basılmaz. |
-| `position` | `string` |  | Harfin yeri: "Letter 2 of 5". |
+| `position` | `Place \| string` |  | Harfin yeri: `{ value: 2, total: 5 }`. Ekran okuyucu harften sonra "2 of 5" der. Kendi cümlenizi de verebilirsiniz. |
 | `size` | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+### Place
+
+Sıradaki yer: üçüncü soru, toplam on. Cümlesini bileşen ekranın dilinde kurar.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `value` (zorunlu) | `number` |  |  |
+| `total` (zorunlu) | `number` |  |  |
 
 <details>
 

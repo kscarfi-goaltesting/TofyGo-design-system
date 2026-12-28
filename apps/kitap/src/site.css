@@ -235,6 +235,7 @@ body {
 }
 
 .ust {
+  container: ust / inline-size;
   position: sticky;
   z-index: var(--ds-layer-header);
   inset-block-start: 0;
@@ -319,7 +320,10 @@ kbd {
     gap: var(--ds-space-sm);
     padding-inline: var(--ds-space-md);
   }
+}
 
+/* Büyük yazıda ad ile arama yan yana sığmaz: ikisi de çubuğun yazıya göre genişliğine bakar. */
+@container ust (width >= token(breakpoint.md)) {
   .ust__ad {
     display: block;
   }

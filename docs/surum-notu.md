@@ -4,12 +4,12 @@ Ses, titreşim ve marka artık sistemin parçası. Kırmızı `danger` rolü gel
 |  | Kaç | Ne işe yarar |
 | --- | --- | --- |
 | **Bileşen** | 140 | Butondan oyun kartına. Web ve telefonda aynı ad, aynı prop, aynı boylar |
-| **Token** | 2.123 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
+| **Token** | 2.130 | Renk, yazı, boşluk, köşe ve süre. CSS, React Native ve Figma çıktısı aynı kaynaktan çıkar |
 | **Kontrast çifti** | 1.430 | Her biri dört modda ölçülür. Biri düşerse derleme durur |
 | **İkon** | 227 | Solar Bold, TofyGo’nun kendi ikonları ve aynı dilde yeni ikon çizen araç |
 | **Hareket** | 19 | Tofy ve pati izi. Lottie ve SVG olarak |
 | **Ses** | 38 + 10 | Dokunuşun ve sonucun sesi, on dakikalık derse müzik. Görüntüyle aynı karede başlar |
-| **Örnek ekran** | 10 | Karşılamadan gün sonuna, kopyalanıp çalıştırılan ekranlar |
+| **Örnek ekran** | 13 | Karşılamadan gün sonuna, kopyalanıp çalıştırılan ekranlar |
 <!-- ds:end -->
 
 **[Kurulum](https://kscarfi-goaltesting.github.io/TofyGo-design-system/baslangic/kurulum/)** · **[Web bileşenleri](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/)** · **[Telefon önizlemesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/)**

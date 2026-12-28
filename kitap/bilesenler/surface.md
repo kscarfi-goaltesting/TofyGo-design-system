@@ -171,10 +171,11 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür. |
-| **Şehir penceresi** | `city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır. |
+| **Şehir penceresi** | `city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır. Dik ekranda alt yarıda kalır, ortadaki içeriğin altına girmez. |
 | **Koyu ve açık yüzey** | `brand` ve `finale` içindeki her bileşen koyu moda, `accent` içindeki açık moda geçer. |
 | **Koyu temada kart** | `record`, `notice`, `success` ve `play` kart ışıklı kalır: zemini, yazısı ve butonu açık temanındır. Karartılmış sarı ve yeşil çamura döner. |
 | **Koyu temada tam ekran** | Aynı ton `fill` ile bütün ekranı kaplayınca geceye döner. Geniş ve parlak alan gözü yorar. |
+| **Koyu temada üstündeki kart** | Renkli yüzeydeki kart bir ton açılır, iz zeminden koyu kalır. Kart hiçbir zeminde kaybolmaz. |
 | **`brand` üstünde ana buton** | Zeminin tersine, beyaza yakın bir renge geçer. Lila buton mor zeminde kapalı gibi durur, zemine kontrastı 2,11 kalırdı. |
 | **İç içe** | En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır. |
 | **Aynı tonun içinde** | Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir. |
@@ -312,7 +313,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.control` `border.correct` `border.danger` `border.info` `border.not-yet` `border.placeholder` `border.selected` `fill.inverse.default` `fill.inverse.pressed` `fill.primary.default` `fill.primary.pressed` `fill.secondary.default` `fill.secondary.on-calm` `icon.correct` `icon.danger` `icon.info` `icon.not-yet` `icon.primary` `icon.reward` `icon.soft` `line-width.control` `logo.first` `logo.second` `size.content.narrow` `text.danger` `text.default` `text.link` `text.soft` `tilt.emblem` `tone.accent.emblem` `tone.accent.surface` `tone.brand.emblem` `tone.brand.surface` `tone.calm.emblem` `tone.calm.surface` `tone.finale.emblem` `tone.finale.surface` `tone.notice.emblem` `tone.notice.surface` `tone.page.emblem` `tone.page.surface` `tone.play.emblem` `tone.play.surface` `tone.record.emblem` `tone.record.surface` `tone.success.emblem` `tone.success.surface` `tone.welcome.emblem` `tone.welcome.surface`
+Doğrudan okuduğu anlamsal değerler: `border.control` `border.correct` `border.danger` `border.info` `border.not-yet` `border.placeholder` `border.selected` `fill.inverse.default` `fill.inverse.pressed` `fill.primary.default` `fill.primary.pressed` `fill.secondary.default` `fill.secondary.on-calm` `icon.correct` `icon.danger` `icon.info` `icon.not-yet` `icon.primary` `icon.reward` `icon.soft` `line-width.control` `logo.first` `logo.second` `size.content.narrow` `surface.default` `surface.raised` `text.danger` `text.default` `text.link` `text.soft` `tilt.emblem` `tone.accent.emblem` `tone.accent.surface` `tone.brand.emblem` `tone.brand.surface` `tone.calm.emblem` `tone.calm.surface` `tone.finale.emblem` `tone.finale.surface` `tone.notice.emblem` `tone.notice.surface` `tone.page.emblem` `tone.page.surface` `tone.play.emblem` `tone.play.surface` `tone.record.emblem` `tone.record.surface` `tone.success.emblem` `tone.success.surface` `tone.welcome.emblem` `tone.welcome.surface`
 
 ## Yakın bileşenler
 

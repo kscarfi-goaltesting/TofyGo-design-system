@@ -148,7 +148,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Yer** | İçerik butonun altında açılır. Sayfa kaymaz, odak butonda kalır. |
 | **Arama** | Kapalı yazı tarayıcının sayfada aramasıyla bulunur ve kendiliğinden açılır. |
-| **Native** | Kapalı içerik hiç çizilmez. Yeniden açılınca baştan kurulur; içindeki girişin değeri ekranda tutulur. |
+| **Kapanınca** | İçine yazılan silinmez, yeniden açılınca yerindedir. Native’de içerik ilk açılana kadar kurulmaz. |
+| **Formun içinde** | Kapalı bölümde hatalı alan varsa form bölümü kendisi açar. |
 | **Dar kap** | Kabını doldurur. Butonun yazısı alt satıra iner, ok yerinde kalır. |
 | **Uzun metin** | İçerik ne kadar uzunsa o kadar açılır, sayfa birlikte uzar. Butonun kelimesi bölünmez, sığana kadar küçülür. |
 | **Boş hâl** | Yoktur: devamı olmayan içeriğe buton konmaz. |

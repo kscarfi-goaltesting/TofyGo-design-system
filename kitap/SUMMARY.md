@@ -212,12 +212,15 @@
 * [Soru](ekranlar/soru.md)
 * [Doğru ve henüz değil](ekranlar/cevap.md)
 * [Konuşma](ekranlar/konusma.md)
+* [Oyunlar](ekranlar/oyunlar.md)
 * [Pasaport](ekranlar/pasaport.md)
 * [Gün sonu](ekranlar/gun-sonu.md)
 * [Ebeveyn raporu](ekranlar/ebeveyn-raporu.md)
 * [Ayarlar](ekranlar/ayarlar.md)
-* [Sınıf formu](ekranlar/sinif-formu.md)
+* [Aile hesabı](ekranlar/aile-hesabi.md)
 * [Öğretmen paneli](ekranlar/ogretmen-paneli.md)
+* [Sınıf sayfası](ekranlar/sinif.md)
+* [Sınıf formu](ekranlar/sinif-formu.md)
 
 ## Metin
 

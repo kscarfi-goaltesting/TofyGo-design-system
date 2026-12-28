@@ -435,7 +435,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `passport-page.note.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `passport-page.note.lg` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `passport-page.note.xl` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
-| `passport-page.pressed` | açık `#ffe7bf`, koyu `#3a2462` | `tone.record.emblem` |
+| `passport-page.pressed` | açık `#ffe7bf`, koyu `#241640` | `tone.record.emblem` |
 | `passport-page.radius` | 16 px | `radius.inner` |
 | `passport-page.row-gap` | 24 px | `space.md` |
 | `passport-page.text-gap.md` | 8 px | `space.xs` |

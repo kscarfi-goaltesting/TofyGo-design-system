@@ -153,7 +153,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Hata hâli** | Video gelmezse şeritte ne olduğu yazar. Oynat butonu yeniden dener. |
 | **`full`** | Kabını doldurur. Kabın yüksekliğini sen verirsin. |
 | **Tam ekran** | Web'de çerçevenin tamamı büyür, altyazı bizim kalır. iPhone'daki Safari buna izin vermez; orada buton görünmez. |
-| **Native** | Videoyu uygulama oynatır: `AppProvider`’a `createVideo` verilir. Tam ekran butonu yalnızca uygulama `fullScreen` verirse görünür. |
+| **Native** | Videoyu uygulama oynatır: `AppProvider`’a `createVideo` verilir. Uygulamanın içindeki film `require('./film.mp4')` ile, sunucudaki adresiyle yazılır. |
+| **Tam ekran, native** | Buton yalnızca uygulamanın bağdaştırıcısı `fullScreen` verirse görünür. |
 | **Dar kap** | Çerçeve oranını koruyarak küçülür. Butonların dokunma alanı küçülmez. |
 | **Uzun metin** | Altyazı kutusunda alt satıra iner, kesilmez. Başlığın kelimesi bölünmez, sığana kadar küçülür. Uzun sözü altyazı dosyasında kısa parçalara bölün. |
 | **Boş hâl** | Oynatılana kadar `poster` görünür. Verilmezse gece renginde bir zemin ve pati izi durur. |
@@ -246,6 +247,7 @@ const t = useTokens(); // bileşenin içinde
 | <kbd>Ok tuşları</kbd> | Çubuktayken 5 saniye geri ya da ileri gider. |
 | <kbd>Esc</kbd> | Tam ekrandan çıkar. |
 
+- Web’de başlığın sırası `level` ile sayfaya uyar, varsayılanı 3’tür. Boyu değişmez.
 - Altyazı duyurulmaz, okuyucu videonun sesiyle yarışmaz.
 - Native'de VoiceOver ya da TalkBack açıksa kontroller hiç çekilmez.
 - Görüntüde olup da söylenmeyen önemli bir şey varsa onu ekrandaki metinde de anlat.
@@ -319,8 +321,9 @@ export default function Example({ onNext }: { onNext?: () => void }) {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `title` (zorunlu) | `string` |  | Neyi anlattığı: "How do ants carry food?" Görüntünün altında başlık olarak durur. |
-| `source` (zorunlu) | `string` |  | Videonun adresi. |
+| `source` (zorunlu) | `VideoSource` |  | Videonun yeri: adres ya da native'de `require('./film.mp4')`. |
 | `captions` (zorunlu) | `readonly { source: string; lang: ContentLanguage; label: string }[]` |  | Altyazı dosyaları (WebVTT). En az biri zorunludur. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | Yalnızca web'de etkilidir: başlığın sayfadaki sırası. Telefonda başlığın düzeyi yoktur. |
 | `poster` | `ImageSource` |  | Başlamadan önce görünen kare. |
 | `onEnd` | `() => void` |  | Video sonuna gelince çalışır. |
 | `size` | `'md' \| 'full'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |

@@ -176,6 +176,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Alanın bağı** | Alana `name` ver, gerisini form yapar: hata cümlesi, sonuç rengi ve odak o adla bulunur. |
 | **Kendi kurduğun alan** | `useFormError(name, focus, label)` hatayı verir, odağı ve listedeki adı bağlar. |
 | **Kayıt sürerken** | `onSubmit` bir Promise dönerse buton bekler ve ikinci basış kaydı yinelemez. Alanlar açık kalır, yazılan kaybolmaz. |
+| **Kaydederken yazan söz** | "Saving…" yazar. İş kaydetmek değilse `savingMessage` ne yapıldığını söyler: "Sending the code…". |
+| **Kapalı bölümdeki alan** | Hatalı alan kapalı bir `Accordion` ya da `Collapsible` içindeyse bölüm kendiliğinden açılır, sonra alana gidilir. |
 | **Sunucunun hatası** | `onSubmit` hatayı döndürebilir: `return { code: 'This code is taken.' }`. Hata durum olarak geliyorsa `errors` verilir. |
 | **Zorunlu alan** | Web’de `required` yazılan ama boş kalan alan `validate` olmadan da bulunur. Native’de `required` yoktur, `validate` yazılır. |
 | **Dar kap** | Alanlar kabın eninde durur, butonlar sığmazsa alt alta iner. |
@@ -394,11 +396,12 @@ export default function Example({ onSave }: { onSave?: (value: NewClass) => Prom
 | --- | --- | --- | --- |
 | `label` (zorunlu) | `string` |  | Formun adı: "New class". Ekranda görünmez, ekran okuyucu söyler. |
 | `children` (zorunlu) | `ReactNode` |  | Alanlar. Hatası gösterilecek alanın `name` değeri olur. |
-| `onSubmit` (zorunlu) | `() => void \| FormErrors \| Promise<void \| FormErrors>` |  | Denetimden geçen form gönderilince çalışır. Promise dönerse bitene kadar "Saving…", sonra "Saved" ya da "Not saved" yazar. Sunucunun bulduğu hata döndürülür: `return { code: 'This code is taken.' }`. |
+| `onSubmit` (zorunlu) | `() => void \| FormErrors \| Promise<void \| FormErrors>` |  | Denetimden geçen form gönderilince çalışır. Promise dönerse bitene kadar `savingMessage`, sonra `savedMessage` ya da `failedMessage` yazar. Sunucunun bulduğu hata döndürülür: `return { code: 'This code is taken.' }`. |
 | `actions` | `ReactNode` |  | Alttaki butonlar. Gönderen buton `submit` alır: `<Button submit>Save</Button>`. |
 | `validate` | `() => FormErrors` |  | Yanlış alanların adını ve cümlesini verir. Gönderince çalışır. Sonra yalnızca düzelen alanın hatası kaybolur, yazarken yeni hata çıkmaz. |
 | `errors` | `FormErrors` |  | Hataları sunucu durum olarak veriyorsa: `useActionState`, sayfayla gelen cevap. Nesne değişince yenileri yazılır. |
 | `phase` | `'idle' \| 'saving' \| 'saved' \| 'failed'` |  | Kaydın hâli. Verilirse siz yönetirsiniz. |
+| `savingMessage` | `string` |  | Kaydedilirken görünen söz: "Sending the code…". Verilmezse "Saving…" |
 | `savedMessage` | `string` |  | Kaydedilince görünen söz. Verilmezse "Saved." |
 | `failedMessage` | `string` |  | Kaydedilemeyince görünen cümle. Verilmezse hazır metin. |
 

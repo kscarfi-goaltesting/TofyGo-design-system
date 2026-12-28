@@ -22,6 +22,7 @@ Aklınızdaki bileşen soldaysa ve durum buna uyuyorsa sağdakini alın.
 | [LoadingState](loading-state.md) | Ne kadarının bittiği sayılabiliyorsa | [ProgressBar](progress-bar.md) |
 | [LoadingState](loading-state.md) | Bağlantı yoksa | [OfflineState](offline-state.md) |
 | [OfflineState](offline-state.md) | Ekran çalışıyor, yalnızca bağlantı zayıfsa | [Banner](banner.md) |
+| [OfflineState](offline-state.md) | Yetişkin ekranında kayıtlar bağlantı varken gelmediyse | [Alert](alert.md) |
 | [OfflineState](offline-state.md) | İçerik henüz hiç yoksa | [EmptyState](empty-state.md) |
 | [OfflineState](offline-state.md) | Cevap hâlâ bekleniyorsa | [LoadingState](loading-state.md) |
 | [DayDone](day-done.md) | Tek bir görev bittiyse | [Celebration](celebration.md) |

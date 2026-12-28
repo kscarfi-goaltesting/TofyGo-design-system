@@ -22,6 +22,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 - Ekranın içeriği internetten gelecekken bağlantı yoksa.
 - Kartın içeriği gelmediyse ama ekranın kalanı çalışıyorsa.
+- Çocuğun ekranında içerik başka bir nedenle gelmediyse, kendi başlığıyla.
 
 ## Canlı örnek
 
@@ -46,6 +47,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 ## Başkasını seçin
 
 - Ekran çalışıyor, yalnızca bağlantı zayıfsa: [Banner](banner.md)
+- Yetişkin ekranında kayıtlar bağlantı varken gelmediyse: [Alert](alert.md)
 - İçerik henüz hiç yoksa: [EmptyState](empty-state.md)
 - Cevap hâlâ bekleniyorsa: [LoadingState](loading-state.md)
 
@@ -145,7 +147,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
-| **Boylar** | `md` kartın içindir. `full` bulunduğu alanı kaplar; buton dar kapta altta durur. |
+| **Boylar** | `md` kartın içindir. `full` ekranın yerine geçer ve kendi zeminini getirir, `SafeAreaScreen` içine konmaz. Buton dar kapta altta durur. |
+| **Başka bir neden** | Bağlantı varken içerik gelmediyse hazır başlık yanlış olur. `title` ne olduğunu söyler: "This game did not open." |
 | **Denerken** | `retrying` verilince buton bekler, ikinci dokunuş sayılmaz. Ekranda başka hiçbir şey yerinden oynamaz. |
 | **Bağlantı gelince** | Ekranı uygulama değiştirir. Çocuğun butona basmasını beklemeden içerik açılmalı. |
 | **Kitle** | Çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur. |
@@ -235,6 +238,7 @@ const t = useTokens(); // bileşenin içinde
 
 - Ekran belirince cümle kendiliğinden söylenir.
 - Deneme sonuç vermezse ekran değişmez; cümle bu yüzden yeniden söylenir.
+- Bağlantı dönünce odağı gelen içeriğin başlığına ScreenTransition götürür. Kullanmıyorsan uygulama taşır.
 
 ## Kod
 

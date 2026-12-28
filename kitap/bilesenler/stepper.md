@@ -155,7 +155,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **Dar kap** | Daireler tek sırada kalır, altında yalnızca bulunulan adımın adı ve "Step 2 of 4" yazar. |
-| **Geniş kap** | 600 px’ten genişte her adımın adı kendi dairesinin altındadır. |
+| **Geniş kap** | 600 px’ten genişte her adımın adı kendi dairesinin altındadır. Buna pencere değil adımların kendi eni karar verir. |
 | **Geri dönmek** | Adımlara basılmaz. Geri ve ileri, ekranın butonlarıyla gidilir; doldurulan bilgi silinmez. |
 | **Bitiş** | `done` verilince bütün daireler dolar ve "Done" yazar. |
 | **Uzun metin** | Adımın adı alt satıra iner, daireler aynı hizada kalır. |
@@ -441,7 +441,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected` `motion.progress` `radius.bar` `radius.full` `space.sm`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected` `motion.progress` `radius.bar` `radius.full` `size.content.narrow` `space.sm`
 
 ## Yakın bileşenler
 

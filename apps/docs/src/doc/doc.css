@@ -946,8 +946,9 @@
   display: grid;
   flex: none;
   place-items: center;
-  inline-size: var(--ds-space-lg);
-  block-size: var(--ds-space-lg);
+  /* token-dışı: yazı büyüyünce iki basamaklı numara dairenin içinde kalır */
+  inline-size: max(var(--ds-space-lg), 2em);
+  aspect-ratio: 1;
   border-radius: var(--ds-radius-full);
   background-color: var(--ds-text-default);
   color: var(--ds-surface-canvas);
@@ -955,8 +956,11 @@
   font-weight: 600;
 }
 
+/* Çizim bir resimdir, ölçüsü yazıyla büyümez: numara dairesinde kalır. Aynı numara yanındaki listede yazıyla büyür. */
 .doc-anatomy__stage .doc-anatomy__number {
   position: absolute;
+  inline-size: var(--ds-space-lg);
+  font-size: min(0.9375rem, var(--ds-space-lg) * 0.55); /* token-dışı: iki basamak dairenin içinde kalır */
   transform: translate(-50%, -50%);
 }
 

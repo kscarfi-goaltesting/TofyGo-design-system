@@ -1,7 +1,0 @@
-{
-  "name": "@ds/oneriler",
-  "version": "0.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": { "dev": "vite --port 6040", "build": "vite build" }
-}

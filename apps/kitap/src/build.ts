@@ -50,7 +50,8 @@ const rendered = pages.map((page) => {
 // ─── Stil ve betik ─────────────────────────────────────────────────
 const art = `${root}packages/art/generated/assets/`;
 const inside = (text: string) => text.replace(/token\(([\w.-]+)\)/g, (_, id: string) => valueOf(id).replace(' ', ''));
-const site = inside(readFileSync(new URL('./site.css', import.meta.url), 'utf8'));
+/** Kap koşulu yazı boyuyla ölçülür: yazısını iki katına çıkaran okurda 800 px'lik sütun dar sayılır, tablo karta döner. */
+const site = inside(readFileSync(new URL('./site.css', import.meta.url), 'utf8')).replace(/@container [^{]+/g, (rule) => rule.replace(/(\d+)px/g, (_, px: string) => `${Number(px) / 16}rem`));
 const fonts = readFileSync(`${art}font/fonts.css`, 'utf8').replaceAll('url("./', 'url("');
 const tokens = prune(readFileSync(`${root}packages/tokens/dist/tokens.css`, 'utf8'), [site, ...rendered.map(({ html }) => html)].join('\n'));
 const small = async (code: string) => (await transform(code, { loader: 'css', minify: true, target: ['chrome120', 'safari17', 'firefox128'] })).code;

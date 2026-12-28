@@ -32,7 +32,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 {% endtabs %}
 
-### QuietWeek
+### Sessiz hafta
 
 Görevsiz hafta: sıfır yazılmaz, suçlayan söz de yoktur.
 
@@ -47,6 +47,20 @@ Görevsiz hafta: sıfır yazılmaz, suçlayan söz de yoktur.
 {% tab title="React Native" %}
 
 {% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-ebeveyn-raporu--quiet-week&viewMode=story&example=1" %}
+
+{% endtab %}
+
+{% endtabs %}
+
+### Aşağı çekince yenilenir
+
+Telefon uygulamasında rapor aşağı çekilince ya da butonuyla yenilenir.
+
+{% tabs %}
+
+{% tab title="React Native" %}
+
+{% embed url="https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/iframe.html?id=ekranlar-ebeveyn-raporu--refreshed&viewMode=story&example=1" %}
 
 {% endtab %}
 
@@ -77,7 +91,7 @@ Kopyalayın, verileri kendi verinizle değiştirin.
 {% code title="FamilyReport.tsx" %}
 ```tsx
 import type { IconData } from '@tofygo/icons';
-import { useState } from 'react';
+import { Fragment, useState, type ComponentType, type ReactNode } from 'react';
 import { ActivityRow, Card, Chip, Grid, Heading, Image, type ImageSource, List, PageHeader, ReportBars, SafeAreaScreen, SegmentedControl, Sheet, Stack, Surface, Text, useAtLeast } from '@tofygo/react';
 
 export interface FamilyWeek {
@@ -96,10 +110,12 @@ export interface FamilyWeek {
 export interface FamilyReportProps {
   name: string;
   weeks: FamilyWeek[];
+  /** Telefon uygulamasında haftayı saran ve kaydıran parça: `PullToRefresh`. */
+  body?: ComponentType<{ children: ReactNode }>;
 }
 
 /** Ebeveynin haftalık raporu. Yüzde, sıralama ve kıyas yoktur; her hafta evde yapılacak tek işle biter. */
-export function FamilyReport({ name, weeks }: FamilyReportProps) {
+export function FamilyReport({ name, weeks, body: Body = Fragment }: FamilyReportProps) {
   const [weekId, setWeekId] = useState(weeks[0]!.id);
   const [taskId, setTaskId] = useState('');
   const [isOpen, setOpen] = useState(false);
@@ -110,64 +126,66 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
   const quiet = week.tasks.length === 0;
 
   return (
-    <SafeAreaScreen width="wide" scroll>
+    <SafeAreaScreen width="wide" scroll={Body === Fragment}>
       <PageHeader size="lg" title={`${name}’s week`} />
-      <SegmentedControl label="Week" hideLabel fullWidth={!wide} options={weeks.map(({ id, label }) => ({ value: id, label }))} value={weekId} onChange={setWeekId} />
-      <Stack gap="md" horizontalFrom="lg">
-        <Stack gap="md" grow>
-          <Card size="lg">
-            <Stack gap="sm">
-              <Heading level={2} size="card">
-                {quiet ? 'A quiet week' : 'Tasks finished'}
-              </Heading>
-              <Text>{week.summary}</Text>
-              {!quiet && <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />}
-            </Stack>
-          </Card>
-          {!quiet && (
+      <Body>
+        <SegmentedControl label="Week" hideLabel fullWidth={!wide} options={weeks.map(({ id, label }) => ({ value: id, label }))} value={weekId} onChange={setWeekId} />
+        <Stack gap="lg" horizontalFrom="lg">
+          <Stack gap="lg" grow>
             <Card size="lg">
               <Stack gap="sm">
                 <Heading level={2} size="card">
-                  Newest tasks
+                  {quiet ? 'A quiet week' : 'Tasks finished'}
                 </Heading>
-                <List label="Newest tasks" divided>
-                  {week.tasks.map(({ id, title, time, result, icon }) => (
-                    <ActivityRow
-                      key={id}
-                      title={title}
-                      time={time}
-                      result={result}
-                      icon={icon}
-                      onPress={() => {
-                        setTaskId(id);
-                        setOpen(true);
-                      }}
-                    />
-                  ))}
-                </List>
+                <Text>{week.summary}</Text>
+                {!quiet && <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />}
               </Stack>
             </Card>
-          )}
-        </Stack>
-        {/* Rapor tek işle biter. Raporda Tofy durmaz (karar 0011); kartı çizimler ve iz taşır. */}
-        <Stack grow>
-          <Surface tone="notice" emblem="bottom-right" padding="md" rounded>
-            <Stack gap="md">
-              <Stack gap="xs">
-                <Heading level={2} size="title">
-                  Try this at home
-                </Heading>
-                <Text>{week.atHome}</Text>
+            {!quiet && (
+              <Card size="lg">
+                <Stack gap="sm">
+                  <Heading level={2} size="card">
+                    Newest tasks
+                  </Heading>
+                  <List label="Newest tasks" divided>
+                    {week.tasks.map(({ id, title, time, result, icon }) => (
+                      <ActivityRow
+                        key={id}
+                        title={title}
+                        time={time}
+                        result={result}
+                        icon={icon}
+                        onPress={() => {
+                          setTaskId(id);
+                          setOpen(true);
+                        }}
+                      />
+                    ))}
+                  </List>
+                </Stack>
+              </Card>
+            )}
+          </Stack>
+          {/* Rapor tek işle biter. Raporda Tofy durmaz (karar 0011); kartı çizimler ve iz taşır. */}
+          <Stack grow>
+            <Surface tone="notice" emblem="bottom-right" padding="md" rounded>
+              <Stack gap="md">
+                <Stack gap="xs">
+                  <Heading level={2} size="title">
+                    Try this at home
+                  </Heading>
+                  <Text>{week.atHome}</Text>
+                </Stack>
+                <Grid itemWidth="xs" maxColumns={2} gap="sm">
+                  {week.pictures.map((picture, index) => (
+                    <Image key={index} source={picture} alt="" ratio="1:1" fit="contain" corner="none" />
+                  ))}
+                </Grid>
               </Stack>
-              <Grid itemWidth="xs" maxColumns={2} gap="sm">
-                {week.pictures.map((picture, index) => (
-                  <Image key={index} source={picture} alt="" ratio="1:1" fit="contain" corner="none" />
-                ))}
-              </Grid>
-            </Stack>
-          </Surface>
+            </Surface>
+          </Stack>
         </Stack>
-      </Stack>
+      </Body>
       <Sheet open={isOpen} onOpenChange={setOpen} title={task?.title ?? ''} description={task && `${task.time}. ${task.detail ?? task.result}.`}>
         <Stack gap="sm">
           <Text strong>New words in this task</Text>
@@ -191,7 +209,7 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
 {% code title="FamilyReport.tsx" %}
 ```tsx
 import type { IconData } from '@tofygo/icons';
-import { useState } from 'react';
+import { Fragment, useState, type ComponentType, type ReactNode } from 'react';
 import { ActivityRow, Card, Chip, Grid, Heading, Image, type ImageSource, List, PageHeader, ReportBars, SafeAreaScreen, SegmentedControl, Sheet, Stack, Surface, Text, useAtLeast } from '@tofygo/react-native';
 
 export interface FamilyWeek {
@@ -210,10 +228,12 @@ export interface FamilyWeek {
 export interface FamilyReportProps {
   name: string;
   weeks: FamilyWeek[];
+  /** Telefon uygulamasında haftayı saran ve kaydıran parça: `PullToRefresh`. */
+  body?: ComponentType<{ children: ReactNode }>;
 }
 
 /** Ebeveynin haftalık raporu. Yüzde, sıralama ve kıyas yoktur; her hafta evde yapılacak tek işle biter. */
-export function FamilyReport({ name, weeks }: FamilyReportProps) {
+export function FamilyReport({ name, weeks, body: Body = Fragment }: FamilyReportProps) {
   const [weekId, setWeekId] = useState(weeks[0]!.id);
   const [taskId, setTaskId] = useState('');
   const [isOpen, setOpen] = useState(false);
@@ -224,64 +244,66 @@ export function FamilyReport({ name, weeks }: FamilyReportProps) {
   const quiet = week.tasks.length === 0;
 
   return (
-    <SafeAreaScreen width="wide" scroll>
+    <SafeAreaScreen width="wide" scroll={Body === Fragment}>
       <PageHeader size="lg" title={`${name}’s week`} />
-      <SegmentedControl label="Week" hideLabel fullWidth={!wide} options={weeks.map(({ id, label }) => ({ value: id, label }))} value={weekId} onChange={setWeekId} />
-      <Stack gap="md" horizontalFrom="lg">
-        <Stack gap="md" grow>
-          <Card size="lg">
-            <Stack gap="sm">
-              <Heading level={2} size="card">
-                {quiet ? 'A quiet week' : 'Tasks finished'}
-              </Heading>
-              <Text>{week.summary}</Text>
-              {!quiet && <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />}
-            </Stack>
-          </Card>
-          {!quiet && (
+      <Body>
+        <SegmentedControl label="Week" hideLabel fullWidth={!wide} options={weeks.map(({ id, label }) => ({ value: id, label }))} value={weekId} onChange={setWeekId} />
+        <Stack gap="lg" horizontalFrom="lg">
+          <Stack gap="lg" grow>
             <Card size="lg">
               <Stack gap="sm">
                 <Heading level={2} size="card">
-                  Newest tasks
+                  {quiet ? 'A quiet week' : 'Tasks finished'}
                 </Heading>
-                <List label="Newest tasks" divided>
-                  {week.tasks.map(({ id, title, time, result, icon }) => (
-                    <ActivityRow
-                      key={id}
-                      title={title}
-                      time={time}
-                      result={result}
-                      icon={icon}
-                      onPress={() => {
-                        setTaskId(id);
-                        setOpen(true);
-                      }}
-                    />
-                  ))}
-                </List>
+                <Text>{week.summary}</Text>
+                {!quiet && <ReportBars marks="emblem" caption="Tasks by skill" items={week.skills} />}
               </Stack>
             </Card>
-          )}
-        </Stack>
-        {/* Rapor tek işle biter. Raporda Tofy durmaz (karar 0011); kartı çizimler ve iz taşır. */}
-        <Stack grow>
-          <Surface tone="notice" emblem="bottom-right" padding="md" rounded>
-            <Stack gap="md">
-              <Stack gap="xs">
-                <Heading level={2} size="title">
-                  Try this at home
-                </Heading>
-                <Text>{week.atHome}</Text>
+            {!quiet && (
+              <Card size="lg">
+                <Stack gap="sm">
+                  <Heading level={2} size="card">
+                    Newest tasks
+                  </Heading>
+                  <List label="Newest tasks" divided>
+                    {week.tasks.map(({ id, title, time, result, icon }) => (
+                      <ActivityRow
+                        key={id}
+                        title={title}
+                        time={time}
+                        result={result}
+                        icon={icon}
+                        onPress={() => {
+                          setTaskId(id);
+                          setOpen(true);
+                        }}
+                      />
+                    ))}
+                  </List>
+                </Stack>
+              </Card>
+            )}
+          </Stack>
+          {/* Rapor tek işle biter. Raporda Tofy durmaz (karar 0011); kartı çizimler ve iz taşır. */}
+          <Stack grow>
+            <Surface tone="notice" emblem="bottom-right" padding="md" rounded>
+              <Stack gap="md">
+                <Stack gap="xs">
+                  <Heading level={2} size="title">
+                    Try this at home
+                  </Heading>
+                  <Text>{week.atHome}</Text>
+                </Stack>
+                <Grid itemWidth="xs" maxColumns={2} gap="sm">
+                  {week.pictures.map((picture, index) => (
+                    <Image key={index} source={picture} alt="" ratio="1:1" fit="contain" corner="none" />
+                  ))}
+                </Grid>
               </Stack>
-              <Grid itemWidth="xs" maxColumns={2} gap="sm">
-                {week.pictures.map((picture, index) => (
-                  <Image key={index} source={picture} alt="" ratio="1:1" fit="contain" corner="none" />
-                ))}
-              </Grid>
-            </Stack>
-          </Surface>
+            </Surface>
+          </Stack>
         </Stack>
-      </Stack>
+      </Body>
       <Sheet open={isOpen} onOpenChange={setOpen} title={task?.title ?? ''} description={task && `${task.time}. ${task.detail ?? task.result}.`}>
         <Stack gap="sm">
           <Text strong>New words in this task</Text>

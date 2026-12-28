@@ -11,6 +11,7 @@ import { tokenPage } from '../src/ara.ts';
 import { pictureLimit } from '../src/gorsel-siniri.ts';
 import { files, folder, frontMatter, read, summary } from '../src/kitap.ts';
 import { parse, render, resolve, textOf, type Rendered } from '../src/markdown.ts';
+import { colorsIn } from '../src/png8.ts';
 import { address, screens } from '../src/sayfalar.ts';
 import { tokens } from '../src/sema.ts';
 
@@ -258,6 +259,12 @@ test('koyu temada sarı, yeşil, mercan ve kâğıt kart ışıklı kalır; öte
   const plain = pages.flatMap(({ path }) => (path === 'README.md' ? [] : [...render(byPath.get(path)!, byPath, '/').html.matchAll(/<a class="kart" data-tur="(?:yazi|resim)"[^>]*>/g)].map(([tag]) => tag)));
   assert.ok(plain.length > 0);
   assert.deepEqual(plain.filter((tag) => tag.includes('data-lit')), []);
+});
+
+test('çekilen hiçbir görsel boş değil', () => {
+  const pictures = globSync('kitap/.gitbook/assets/{bilesen,kapak,marka,temel}/**/*.png', { cwd: root });
+  assert.ok(pictures.length > 2000, `${pictures.length} görsel bulundu`);
+  collect(pictures.filter((file) => colorsIn(readFileSync(root + file)) < 2).sort());
 });
 
 test('çekilen görsellerin toplamı bileşen başına 200 KB payın altında', () => {

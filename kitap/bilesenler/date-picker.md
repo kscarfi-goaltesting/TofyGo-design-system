@@ -188,7 +188,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dil** | Türkçede gün önce yazılır: 23.12.2026. İngilizcede ay önce yazılır: 12/23/2026. |
 | **Dar pencere** | Takvim alttan gelen panelde açılır. Haftanın yedi günü 360 px telefonda da yan yanadır. 336 px altında gün, ay ve yıl ayrı seçilir. |
 | **Sınırlar** | `min` ve `max` hem yazılan tarihte hem takvimde geçerlidir. |
-| **Genişlik** | En çok 280 px olur, büyük yazıda yazıyla uzar. Tarih kısadır, uzun alan başka bir şey bekletir. |
+| **Genişlik** | Telefonda öbür alanlarla aynı yerde biter. 480 px’ten geniş kapta en çok 280 px olur: tarih kısadır, uzun alan başka bir şey bekletir. |
+| **Alçak ekran** | Yatay telefonda takvimin tamamı sığmaz. Panel seçili günü, seçim yoksa bugünü göstererek açılır. |
 | **Çocuk bilgisi** | Çocuğun doğum tarihi çocuktan istenmez. |
 | **Uzun metin** | Yazılan tarih kısadır, tek satırda kalır. Etiket ve mesaj alt satıra iner. |
 | **Boş hâl** | Alanda örnek biçim görünür: MM/DD/YYYY. Uygulamaya `null` gider. |

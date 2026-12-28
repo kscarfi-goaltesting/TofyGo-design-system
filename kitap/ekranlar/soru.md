@@ -108,7 +108,7 @@ export function Question({ questions, city, onClose }: QuestionProps) {
   };
 
   const header = (
-    <QuestionHeader audio={talk} position={`Question ${index + 1} of ${questions.length}`}>
+    <QuestionHeader audio={talk} position={{ value: index + 1, total: questions.length }}>
       {question.title}
     </QuestionHeader>
   );
@@ -209,7 +209,7 @@ export function Question({ questions, city, onClose }: QuestionProps) {
   };
 
   const header = (
-    <QuestionHeader audio={talk} position={`Question ${index + 1} of ${questions.length}`}>
+    <QuestionHeader audio={talk} position={{ value: index + 1, total: questions.length }}>
       {question.title}
     </QuestionHeader>
   );

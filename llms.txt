@@ -255,12 +255,15 @@ Rules to know before writing anything:
 - [Soru](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/soru.md): Dinleme görevi. Yanlışta önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir.
 - [Doğru ve henüz değil](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/cevap.md): Cevap anı. Sıra değişmez: önce renk, sonra işaret ve cümle, en son Tofy. Şıklar yerinden oynamaz.
 - [Konuşma](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/konusma.md): Konuşma görevi. Duyulmayan söz yanlış değildir: örnek yeniden çalar, sonra kelime parçalanır, sonra başka bir yol önerilir.
+- [Oyunlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/oyunlar.md): Ders bitince çocuk günün kelimeleriyle oynar. Her kart kendi sayfasını açar, oradan buraya dönülür.
 - [Pasaport](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/pasaport.md): Çocuğun üç sayfası: bugünkü şehir, pasaport ve yol. Kazanılan hiçbir şey eksilmez.
 - [Gün sonu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/gun-sonu.md): Günün sonu: önce bugünün izi, sonra veda. Kapatmak ödüldür.
 - [Ebeveyn raporu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ebeveyn-raporu.md): Ebeveynin haftalık raporu. Yüzde, sıralama ve kıyas yoktur; her hafta evde yapılacak tek işle biter.
 - [Ayarlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ayarlar.md): Ebeveynin ayarları: ses, hatırlatma, görünüm ve silme. Çocuk buraya ParentGate'ten geçmeden gelmez.
-- [Sınıf formu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/sinif-formu.md): Öğretmenin sınıf formu. Önce hata, sonra kayıt, en sonda silme; üçü de ne olduğunu yazıyla söyler.
+- [Aile hesabı](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/aile-hesabi.md): Aile hesabının kurulumu: önce kapı, sonra üç kısa adım. Geri dönülünce yazılanlar yerinde durur.
 - [Öğretmen paneli](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/ogretmen-paneli.md): Öğretmenin paneli. Çocuklar yalnızca ada göre dizilir; puan sütunu ve kıyas yoktur.
+- [Sınıf sayfası](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/sinif.md): Tek sınıf: çocukları, görevleri, dosyaları ve geçmişi. Çocuklar yalnızca ada göre dizilir; puan ve kıyas yoktur.
+- [Sınıf formu](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/sinif-formu.md): Öğretmenin sınıf formu. Önce hata, sonra kayıt, en sonda silme; üçü de ne olduğunu yazıyla söyler.
 
 ## Metin
 

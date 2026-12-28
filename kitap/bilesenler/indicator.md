@@ -79,6 +79,30 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% columns %}
 {% column width="50%" %}
 
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/by-the-name-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/by-the-name-yap.png" alt="Yap: Nokta, yeni olanın adının başında."></picture></figure>
+
+{% hint style="success" %}
+**Yap.** Nokta, yeni olanın adının başında.
+{% endhint %}
+
+{% endcolumn %}
+
+{% column width="50%" %}
+
+<figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/by-the-name-yapma-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/by-the-name-yapma.png" alt="Yapma: Nokta, yazılı butonun uzak köşesinde."></picture></figure>
+
+{% hint style="danger" %}
+**Yapma.** Nokta, yazılı butonun uzak köşesinde.
+{% endhint %}
+
+{% endcolumn %}
+{% endcolumns %}
+
+**Neden?** Yazılı butonun köşesi yazısından uzaktır. Nokta neyin yeni olduğunu söylemez.
+
+{% columns %}
+{% column width="50%" %}
+
 <figure><picture><source srcset="../.gitbook/assets/bilesen/indicator/no-number-yap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/bilesen/indicator/no-number-yap.png" alt="Yap: Çocuk ekranında yalnızca nokta var."></picture></figure>
 
 {% hint style="success" %}

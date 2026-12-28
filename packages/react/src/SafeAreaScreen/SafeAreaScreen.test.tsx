@@ -6,6 +6,7 @@ import { Banner } from '../Banner/Banner.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { NavigationBar } from '../NavigationBar/NavigationBar.tsx';
+import { PageHeader } from '../PageHeader/PageHeader.tsx';
 import { Text } from '../Text/Text.tsx';
 import { HomeIcon, PassportIcon } from '@ds/icons';
 import { getTokens } from '@ds/tokens/native';
@@ -161,5 +162,14 @@ describe('SafeAreaScreen', () => {
     expect(getByRole('main').element().contains(getByRole('navigation').element())).toBe(false);
     await update(<main>{screen}</main>);
     expect(container.querySelectorAll('main, [role="main"]')).toHaveLength(1);
+  });
+
+  it('ekranın sayfa başlığı ikinci bir üst bölge sayılmaz', async () => {
+    const { container } = await render(
+      <SafeAreaScreen>
+        <PageHeader title="My passport" />
+      </SafeAreaScreen>,
+    );
+    await expectNoAxeProblems(container);
   });
 });

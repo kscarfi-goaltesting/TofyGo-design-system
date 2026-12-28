@@ -146,7 +146,7 @@ for (const file of pictures) {
   const fits = png.readUInt32BE(20) <= tallest;
   const next = fits ? file.replace(/png$/, 'webp') : file;
   if (fits) {
-    writeFileSync(next, await webp(page, png, 0.82));
+    writeFileSync(next, await webp(page, png, 0.72));
     rmSync(file);
   }
   stored.push(next);

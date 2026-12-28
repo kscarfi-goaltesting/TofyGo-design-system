@@ -158,7 +158,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dar kap** | Ortalı durur, yazı kalan yere sarılır. Buton yazısı uzunsa iki satıra iner. |
 | **Uzun metin** | Başlık ve açıklama alt satıra iner, kesilmez. Başlığın kelimesi bölünmez, sığana kadar küçülür. Açıklama iki cümleyi geçmez. |
 | **Boş hâl** | Bileşenin işi budur: henüz içerik yokken ilk adımı gösterir. |
-| **Hata hâli** | Hata için kullanılmaz. Gelemeyen içeriği `Alert`, kopan bağlantıyı `OfflineState` anlatır. |
+| **Hata hâli** | Hata için kullanılmaz. Bağlantı yoksa `OfflineState`, yetişkin ekranında kayıtlar gelemediyse `Alert` konur. |
 
 ## Hareket
 
@@ -229,6 +229,7 @@ const t = useTokens(); // bileşenin içinde
 > Pick a city, button
 
 - Çizim süstür, okunmaz.
+- Web’de adı cümlesi olan bir bölgedir. Telefonda bölge yoktur, cümle başlık olarak okunur.
 
 ## Kod
 

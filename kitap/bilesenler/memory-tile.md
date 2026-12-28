@@ -155,6 +155,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Oyunun kuralı** | Taş kendi başına karar vermez. Hangi taşın açık olduğunu `useMemoryGame` söyler. |
 | **Eşleşmezse** | İki taş kısa süre açık kalır, sonra sessizce kapanır. Ses, kırmızı ve ceza yoktur. |
 | **Üçüncü dokunuş** | İki taş açıkken başka taşa dokununca beklenmez: ikisi kapanır, yenisi açılır. |
+| **Oyunun sonu** | `useMemoryGame` bitişi son taş dönünce haber verir. Sonuç taşın önüne geçmez. |
 | **Dar kap** | Taş sütununu doldurur. `md` 128, `lg` 192 px yüksektir. |
 | **Uzun kelime** | Kelime alt satıra iner. |
 | **Sunucuda çizim** | Karışık sıra veriyle gelir: `dealMemoryCards` sunucuda ya da oyun başlarken bir kez çağrılır. Çizerken karıştırılmaz. |
@@ -349,7 +350,7 @@ export default function Example() {
             key={card.id}
             text={card.pairId}
             word={card.id.endsWith('-a') ? (card.pairId as WordName) : undefined}
-            position={`Card ${index + 1} of ${cards.length}`}
+            position={{ value: index + 1, total: cards.length }}
             status={game.status(card)}
             onPress={() => game.flip(card.id)}
           />
@@ -385,7 +386,7 @@ export default function Example() {
             key={card.id}
             text={card.pairId}
             word={card.id.endsWith('-a') ? (card.pairId as WordName) : undefined}
-            position={`Card ${index + 1} of ${cards.length}`}
+            position={{ value: index + 1, total: cards.length }}
             status={game.status(card)}
             onPress={() => game.flip(card.id)}
           />
@@ -407,12 +408,21 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `text` (zorunlu) | `string` |  | Taşın kelimesi. Kapalıyken söylenmez. |
-| `position` (zorunlu) | `string` |  | Taşın yeri: "Card 3 of 8". |
+| `position` (zorunlu) | `Place \| string` |  | Taşın yeri: `{ value: 3, total: 8 }`. Ekran okuyucu "Card 3 of 8" der. Kendi cümlenizi de verebilirsiniz. |
 | `status` (zorunlu) | `'hidden' \| 'flipped' \| 'matched'` |  | Kapalı, açık ya da eşi bulunmuş. |
 | `onPress` (zorunlu) | `() => void` |  | Kapalı taş çevrilince çalışır. Açık taş yeniden basılmaz. |
 | `word` | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Verilirse yüzünde kelime yerine çizim durur. |
 | `source` | `ImageSource` |  | Yüzünde duran kendi görseliniz. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+
+### Place
+
+Sıradaki yer: üçüncü soru, toplam on. Cümlesini bileşen ekranın dilinde kurar.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `value` (zorunlu) | `number` |  |  |
+| `total` (zorunlu) | `number` |  |  |
 
 <details>
 

@@ -186,8 +186,14 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/maestro
       - uses: ./.github/actions/iphone
+      # Yardımcı hiç açılmazsa sonuç dosyası yazılmaz: yalnızca o zaman bir kez daha denenir. Düşen akış ikinci kez koşmaz.
       - name: Dokunma denemesi
-        run: maestro test apps/mobile/touch --format junit --output tur/sonuc/dokunma/ios/sonuc.xml --test-output-dir tur/sonuc/dokunma/ios --no-ansi
+        run: |
+          dene() { maestro test apps/mobile/touch --format junit --output tur/sonuc/dokunma/ios/sonuc.xml --test-output-dir tur/sonuc/dokunma/ios --no-ansi; }
+          dene && exit 0
+          test ! -s tur/sonuc/dokunma/ios/sonuc.xml
+          echo "Maestro'nun yardımcısı açılmadı, bir kez daha deneniyor."
+          dene
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

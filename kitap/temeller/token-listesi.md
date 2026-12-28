@@ -13,7 +13,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 Storybook'ta [token gezgini](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-tokenlar--belge#gezgin) değerin yolunu, [harita](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/temel-harita--belge) onu okuyan parçaları gösterir.
 
-Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-space-md`. React Native’de `useTokens()` aynı adı verir: `t.space.md`.
+Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-space-md`. React Native’de `useTokens()` aynı adı verir: `t.space.md`. Satırında “CSS’te yok” yazan değer yalnızca kodda okunur.
 
 ## Renk
 
@@ -164,19 +164,19 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `tone.accent.surface` | `#ffd966` | Tek vurgu alanı. İçi açık mod sayılır |
 | `tone.brand.emblem` | açık `#7345c4`, koyu `#633da4` | Marka zemininin dev izi |
 | `tone.brand.surface` | açık `#8350da`, koyu `#7345c4` | Yolculuk ekranı. İçi koyu mod sayılır |
-| `tone.calm.emblem` | açık `#d7cbf7`, koyu `#3a2462` | Lila zeminin dev izi |
+| `tone.calm.emblem` | açık `#d7cbf7`, koyu `#241640` | Lila zeminin dev izi |
 | `tone.calm.surface` | açık `#e3ddfc`, koyu `#2f1d52` | Yükleniyor ekranı |
 | `tone.finale.emblem` | `#4a3175` | Gece zemininin dev izi |
 | `tone.finale.surface` | `#3a2462` | İlk damga ve gün bitti ekranı. İçi koyu mod sayılır |
-| `tone.notice.emblem` | açık `#ffe292`, koyu `#3a2462` | Sarı zeminin dev izi |
+| `tone.notice.emblem` | açık `#ffe292`, koyu `#241640` | Sarı zeminin dev izi |
 | `tone.notice.surface` | açık `#ffecb3`, koyu `#2f1d52` | Ebeveyn kapısı ve bağlantı yok ekranı |
 | `tone.page.emblem` | açık `#efe8fb`, koyu `#1c0d36` | Yüzeyin dev izi: zeminin bir ton yanı |
 | `tone.page.surface` | açık `#f7f5ff`, koyu `#241640` | Marka yüzeyi |
-| `tone.play.emblem` | açık `#ffc2b7`, koyu `#3a2462` | Mercan zeminin dev izi |
+| `tone.play.emblem` | açık `#ffc2b7`, koyu `#241640` | Mercan zeminin dev izi |
 | `tone.play.surface` | açık `#ffd4cc`, koyu `#2f1d52` | Mercan zemin |
-| `tone.record.emblem` | açık `#ffe7bf`, koyu `#3a2462` | Pasaport kâğıdının dev izi |
+| `tone.record.emblem` | açık `#ffe7bf`, koyu `#241640` | Pasaport kâğıdının dev izi |
 | `tone.record.surface` | açık `#fff4e0`, koyu `#2f1d52` | Pasaport ve boş ekran |
-| `tone.success.emblem` | açık `#b0e4bb`, koyu `#3a2462` | Yeşil zeminin dev izi |
+| `tone.success.emblem` | açık `#b0e4bb`, koyu `#241640` | Yeşil zeminin dev izi |
 | `tone.success.surface` | açık `#c8f0d0`, koyu `#2f1d52` | Yeşil zemin |
 | `tone.welcome.emblem` | açık `#a98ae0`, koyu `#5b4386` | Karşılama zemininin dev izi |
 | `tone.welcome.surface` | açık `#b596e9`, koyu `#4a3175` | Karşılama ekranı |
@@ -365,9 +365,9 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `default-size.button` | çocuk lg, yetişkin md | `size` verilmeyen Button ve IconButton |
-| `default-size.navigation` | çocuk lg, yetişkin md | `size` verilmeyen NavigationBar ve SideNavigation |
-| `default-size.row` | çocuk lg, yetişkin md | `size` verilmeyen liste satırı |
+| `default-size.button` | çocuk lg, yetişkin md | `size` verilmeyen Button ve IconButton. CSS’te yok |
+| `default-size.navigation` | çocuk lg, yetişkin md | `size` verilmeyen NavigationBar ve SideNavigation. CSS’te yok |
+| `default-size.row` | çocuk lg, yetişkin md | `size` verilmeyen liste satırı. CSS’te yok |
 
 </details>
 
@@ -448,10 +448,10 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `breakpoint.sm` | 480 px | Büyük telefon, yatay telefon |
-| `breakpoint.md` | 600 px | Küçük tablet |
-| `breakpoint.lg` | 840 px | Tablet ve pencere |
-| `breakpoint.xl` | 1280 px | Masaüstü |
+| `breakpoint.sm` | 480 px | Büyük telefon, yatay telefon. CSS’te yok |
+| `breakpoint.md` | 600 px | Küçük tablet. CSS’te yok |
+| `breakpoint.lg` | 840 px | Tablet ve pencere. CSS’te yok |
+| `breakpoint.xl` | 1280 px | Masaüstü. CSS’te yok |
 
 </details>
 
@@ -468,7 +468,7 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `motion.close` | 180 ms lift | Panel kapanır |
 | `motion.emblem-lift` | 120 ms lift | Amblemin parçası basmadan önce kalkar |
 | `motion.emblem-press` | 80 ms press, 120 ms sonra | Amblemin parçası basar. Kalkışın ardından başlar |
-| `motion.emblem-settle` | 140 ms settle, 200 ms sonra | settle alt sınırının tek istisnası (karar 0011) |
+| `motion.emblem-settle` | 140 ms settle, 200 ms sonra | settle alt sınırının tek istisnası (karar 0011). CSS’te yok |
 | `motion.enter` | 3000 ms flow | Parmağın içinden şehre girilir |
 | `motion.fade` | 150 ms lift | Belirme, görsel yüklenmesi |
 | `motion.flip` | 360 ms flow | Kelime kartı döner |
@@ -515,14 +515,14 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `budget.city-done` | 2800 ms | Şehir bitti kutlaması |
-| `budget.correct` | 900 ms | Doğru cevap |
-| `budget.icon` | 420 ms | Bir ikonun kendi hareketi |
-| `budget.launch` | 1200 ms | Uygulamanın açılışı |
-| `budget.not-yet` | 1500 ms | "Henüz değil": ok döner, karakter düşünür |
-| `budget.press` | 100 ms | Basış: dokununca hemen görülür |
-| `budget.screen` | 280 ms | Ekran değişimi |
-| `budget.task-done` | 1900 ms | Görev bitti kutlaması |
+| `budget.city-done` | 2800 ms | Şehir bitti kutlaması. CSS’te yok |
+| `budget.correct` | 900 ms | Doğru cevap. CSS’te yok |
+| `budget.icon` | 420 ms | Bir ikonun kendi hareketi. CSS’te yok |
+| `budget.launch` | 1200 ms | Uygulamanın açılışı. CSS’te yok |
+| `budget.not-yet` | 1500 ms | "Henüz değil": ok döner, karakter düşünür. CSS’te yok |
+| `budget.press` | 100 ms | Basış: dokununca hemen görülür. CSS’te yok |
+| `budget.screen` | 280 ms | Ekran değişimi. CSS’te yok |
+| `budget.task-done` | 1900 ms | Görev bitti kutlaması. CSS’te yok |
 
 </details>
 
@@ -532,14 +532,14 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `beat.city` | 760 ms | Şehrin damgası kâğıda değer |
-| `beat.city-land` | 1700 ms | Karakter yere basar, son akor duyulur, başlık sayfaya basılır |
-| `beat.city-rise` | 1080 ms | Karakter yerden kalkar, dört notanın ilki duyulur |
-| `beat.launch` | 200 ms | Uygulama açılışında amblemin bastığı an |
-| `beat.launch-end` | 860 ms | Son harfin yerine oturduğu an, açılış sesinin son notası |
-| `beat.launch-word` | 400 ms | İlk harfin yerine oturduğu an |
-| `beat.skill` | 200 ms | Parça yere değer, becerinin notası duyulur |
-| `beat.task` | 320 ms | Damga kâğıda değer ya da karakterle el çakılır, görev ezgisinin son akoru duyulur |
+| `beat.city` | 760 ms | Şehrin damgası kâğıda değer. CSS’te yok |
+| `beat.city-land` | 1700 ms | Karakter yere basar, son akor duyulur, başlık sayfaya basılır. CSS’te yok |
+| `beat.city-rise` | 1080 ms | Karakter yerden kalkar, dört notanın ilki duyulur. CSS’te yok |
+| `beat.launch` | 200 ms | Uygulama açılışında amblemin bastığı an. CSS’te yok |
+| `beat.launch-end` | 860 ms | Son harfin yerine oturduğu an, açılış sesinin son notası. CSS’te yok |
+| `beat.launch-word` | 400 ms | İlk harfin yerine oturduğu an. CSS’te yok |
+| `beat.skill` | 200 ms | Parça yere değer, becerinin notası duyulur. CSS’te yok |
+| `beat.task` | 320 ms | Damga kâğıda değer ya da karakterle el çakılır, görev ezgisinin son akoru duyulur. CSS’te yok |
 
 </details>
 
@@ -551,28 +551,28 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | --- | --- | --- |
 | `delay.answer` | 100 ms | Şıkkın rengi gelir, işaret ve çubuk ondan sonra başlar |
 | `delay.bar` | 60 ms | Raporda iki çubuk, ekran geçişinde iki iz arası |
-| `delay.breath` | 400 ms | karakterin iki hareketi arası |
-| `delay.copied` | 1500 ms | Kopyalama butonunun "Copied" sözü bu kadar durur, sonra buton eski yazısına döner |
-| `delay.found` | 1500 ms | Bulunan nesnenin cümlesi bu kadar durur, sonra sıradaki sorulur |
-| `delay.ink` | 600 ms | Arka arkaya gelen damlalar tek sayımda toplanır |
+| `delay.breath` | 400 ms | Karakterin iki hareketi arası. CSS’te yok |
+| `delay.copied` | 1500 ms | Kopyalama butonunun "Copied" sözü bu kadar durur, sonra buton eski yazısına döner. CSS’te yok |
+| `delay.found` | 1500 ms | Bulunan nesnenin cümlesi bu kadar durur, sonra sıradaki sorulur. CSS’te yok |
+| `delay.ink` | 600 ms | Arka arkaya gelen damlalar tek sayımda toplanır. CSS’te yok |
 | `delay.letter` | 40 ms | Biten kelimede iki harf arası |
 | `delay.loading-segment` | 480 ms | Beklemede parça başına |
-| `delay.long` | 8000 ms | Uzun beklemede ne yapılabileceği söylenir |
-| `delay.memory` | 1200 ms | Eşleşmeyen iki kart bu kadar açık kalır |
+| `delay.long` | 8000 ms | Uzun beklemede ne yapılabileceği söylenir. CSS’te yok |
+| `delay.memory` | 1200 ms | Eşleşmeyen iki kart bu kadar açık kalır. CSS’te yok |
 | `delay.pair` | 40 ms | Eşleşen iki kart arası: iki amblem sesin iki tıkında basar |
-| `delay.passport` | 200 ms | Pasaport açılır, kâğıt yatışır; yeni damga bundan sonra iner |
+| `delay.passport` | 200 ms | Pasaport açılır, kâğıt yatışır; yeni damga bundan sonra iner. CSS’te yok |
 | `delay.segment` | 110 ms | İki parça arası |
-| `delay.speech-pause` | 3000 ms | Çocuk konuşurken durdu: düşünüyor olabilir, bu kadar beklenir |
-| `delay.speech-pause-adult` | 1500 ms | Yetişkin için aynı duraksama |
-| `delay.speech-start` | 10000 ms | Mikrofon açıldı, çocuk daha başlamadı: bu kadar beklenir |
-| `delay.speech-start-adult` | 6000 ms | Yetişkin için aynı bekleme |
-| `delay.spinner` | 1000 ms | İlk saniyede bekleme göstergesi çıkmaz |
+| `delay.speech-pause` | 3000 ms | Çocuk konuşurken durdu: düşünüyor olabilir, bu kadar beklenir. CSS’te yok |
+| `delay.speech-pause-adult` | 1500 ms | Yetişkin için aynı duraksama. CSS’te yok |
+| `delay.speech-start` | 10000 ms | Mikrofon açıldı, çocuk daha başlamadı: bu kadar beklenir. CSS’te yok |
+| `delay.speech-start-adult` | 6000 ms | Yetişkin için aynı bekleme. CSS’te yok |
+| `delay.spinner` | 1000 ms | İlk saniyede bekleme göstergesi çıkmaz. CSS’te yok |
 | `delay.step` | 170 ms | Haritada iki adım arası |
-| `delay.toast` | 6000 ms | Haberin ekranda kaldığı süre |
-| `delay.toast-action` | 10000 ms | Butonu olan haberin ekranda kaldığı süre |
-| `delay.tooltip` | 500 ms | Fare durduktan sonra açıklamanın açılması |
-| `delay.typeahead` | 1000 ms | Listede yazarak aramada harfler bu süre içinde birleşir |
-| `delay.video-controls` | 3000 ms | Oynayan videonun kontrolleri dokunulmazsa çekilir |
+| `delay.toast` | 6000 ms | Haberin ekranda kaldığı süre. CSS’te yok |
+| `delay.toast-action` | 10000 ms | Butonu olan haberin ekranda kaldığı süre. CSS’te yok |
+| `delay.tooltip` | 500 ms | Fare durduktan sonra açıklamanın açılması. CSS’te yok |
+| `delay.typeahead` | 1000 ms | Listede yazarak aramada harfler bu süre içinde birleşir. CSS’te yok |
+| `delay.video-controls` | 3000 ms | Oynayan videonun kontrolleri dokunulmazsa çekilir. CSS’te yok |
 
 </details>
 
@@ -633,4 +633,4 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 ## Bileşen token’ları
 
-1614 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
+1617 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.

@@ -341,7 +341,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `footer.padding.block` | 48 px | `space.xl` |
 | `footer.padding.inline.narrow` | 24 px | `space.md` |
 | `footer.padding.inline.wide` | 32 px | `space.lg` |
-| `footer.print.color` | açık `#d7cbf7`, koyu `#3a2462` | `tone.calm.emblem` |
+| `footer.print.color` | açık `#d7cbf7`, koyu `#241640` | `tone.calm.emblem` |
 | `footer.print.narrow` | 240 px | `ref.size.240` |
 | `footer.print.wide` | 400 px | `ref.size.400` |
 | `footer.side` | 240 px | `ref.size.240` |

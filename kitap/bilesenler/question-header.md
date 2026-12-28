@@ -259,7 +259,7 @@ import { AnswerGroup, QuestionHeader, Stack } from '@tofygo/react';
 export default function Example({ onResult }: { onResult?: (isCorrect: boolean) => void }) {
   return (
     <Stack gap="md" align="stretch">
-      <QuestionHeader audio="/audio/where-is-the-cat.mp3" position="Question 3 of 10">
+      <QuestionHeader audio="/audio/where-is-the-cat.mp3" position={{ value: 3, total: 10 }}>
         Where is the cat?
       </QuestionHeader>
       <AnswerGroup
@@ -288,7 +288,7 @@ import { AnswerGroup, QuestionHeader, Stack } from '@tofygo/react-native';
 export default function Example({ onResult }: { onResult?: (isCorrect: boolean) => void }) {
   return (
     <Stack gap="md" align="stretch">
-      <QuestionHeader audio={require('./audio/where-is-the-cat.mp3')} position="Question 3 of 10">
+      <QuestionHeader audio={require('./audio/where-is-the-cat.mp3')} position={{ value: 3, total: 10 }}>
         Where is the cat?
       </QuestionHeader>
       <AnswerGroup
@@ -318,7 +318,7 @@ export default function Example({ onResult }: { onResult?: (isCorrect: boolean) 
 | `audio` | `AudioSource \| SharedAudio` |  | Sorunun sesi: dosyanın yeri ya da `useAudio`'nun verdiği ses. Verilirse dinle butonu çıkar. |
 | `onListen` | `() => void` |  | Butona basılınca. Sesi uygulama kendi çalıcısıyla çalıyorsa `playing` ile birlikte verilir. |
 | `playing` | `boolean` |  | Uygulama sesi çalarken `true`. |
-| `position` | `string` |  | Görevdeki yeri: "Question 3 of 10". Ekran okuyucu başta söyler. |
+| `position` | `Place \| string` |  | Görevdeki yeri: `{ value: 3, total: 10 }`. Ekran okuyucu başta "Question 3 of 10" der. Soru değilse kendi cümlenizi verin: "Word 3 of 10". |
 
 ### SharedAudio
 
@@ -334,6 +334,15 @@ export default function Example({ onResult }: { onResult?: (isCorrect: boolean) 
 | `toggle` (zorunlu) | `() => void` |  | Çalıyorsa durur, duruyorsa çalar. |
 | `replay` (zorunlu) | `(speed?: 'normal' \| 'slow') => void` |  | Baştan çalar. Hız verilirse o hızla: `replay('slow')`. `SpeakButton`'ın `onSample`'ına olduğu gibi verilir. |
 | `setRate` (zorunlu) | `(rate: number) => void` |  | Hızı değiştirir; `audioRates[0]` yavaş dinlemedir. Sesin perdesi değişmez. |
+
+### Place
+
+Sıradaki yer: üçüncü soru, toplam on. Cümlesini bileşen ekranın dilinde kurar.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `value` (zorunlu) | `number` |  |  |
+| `total` (zorunlu) | `number` |  |  |
 
 <details>
 

@@ -151,6 +151,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Doğru cevap** | Pencere kapanır, `onPass` çalışır. Odak kapıyı açan butona döner. |
 | **Hata hâli** | Tutmayan cevapta ceza, bekletme ve deneme sınırı yoktur. Sade bir cümle ve yeni bir soru gelir. |
 | **Dar pencere** | Ekranın altına yaslanır, tuşlar başparmağın yetiştiği yerde durur. |
+| **Alçak ekran** | Yatay telefonda pencerenin içi kayar. Yeni soru gelince pencere ona geri döner, yetişkin soruyu aramaz. |
 | **Güvenlik** | Bu bir şifre değildir, küçük çocuğu durduran bir eşiktir. Satın alma ayrıca mağazanın kendi onayını ister. |
 | **Test** | `createQuestion` sabit bir soru verir. Ürün ekranında verilmez. |
 | **Uzun metin** | Açıklama alt satıra iner. Pencere sığmazsa içi kayar, başlık yerinde kalır. |

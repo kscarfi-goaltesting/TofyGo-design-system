@@ -145,10 +145,12 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **Dokunma** | Geçiş hiç bekletmez. Ekrana dokunulunca yeni ekran hemen yerindedir ve dokunuş ona gider. |
-| **Eski ekran** | Gözden çıkana kadar durur, basılamaz ve okunmaz. İçindeki yazı gittiği hâliyle gider. |
-| **Kaydırılmış sayfa** | Yeni ekran başından başlar. Çocuk aşağı kaydırıp cevap verdiyse sıradaki sorunun başı yine görünür. |
+| **Eski ekran** | Gözden çıkana kadar durur, basılamaz ve okunmaz. İçindeki yazı gittiği hâliyle gider, ekran yeniden kurulmaz. |
+| **Kaydırılmış sayfa** | Yeni ekran başından başlar, eskisi görüldüğü yerden gider. Çocuk aşağı kaydırıp cevap verdiyse sıradaki sorunun başı yine görünür. Geri dönüşte eski yeri uygulamanın rotası tutar. |
+| **Alttaki menü** | `NavigationBar` uygulamanındır, sayfanın değil: sayfa kayarken yerinde durur. `ActionBar` ise kendi sayfasıyla gider. |
 | **Yön** | `back` geri dönüştür, sayfa öbür yana kayar. |
-| **Yeni şehir** | `kind="city"` dar kapta Tofy'yi 2,4 saniye yürütür. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir. |
+| **Yeni şehir** | `kind="city"` dar kapta Tofy'yi 2,4 saniye yürütür. Sayfa ne kadar uzun olursa olsun Tofy ekranın ortasındadır. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir. |
+| **Öbür karakterler** | Tofy yürürken iki ekrandaki Tofy de bekler. Yeni ekrandaki, o geçince başlar. |
 | **Boy** | Bulunduğu alanı doldurur. İçindeki ekran kendi zeminini getirir. |
 | **Dar kap** | Alanı ne kadarsa sayfa o kadar kayar. |
 | **Uzun metin** | Yoktur: kendi yazısı yoktur. Metni içindeki ekran taşır. |
@@ -160,7 +162,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Ne zaman | Ne olur | Token'lar |
 | --- | --- | --- |
 | **Ekran değişince** | İki sayfa birlikte yana kayar. Çocuk ekranında yola üç pati izi düşer ve silinir. | `motion.screen` `motion.fade` |
-| **Yeni şehre geçince** | Tek renk zemin gelir, Tofy baştan başa yürür. Yeni şehir o geçince belirir. | `motion.fade` |
+| **Yeni şehre geçince** | Tek renk zemin gelir, Tofy baştan başa yürür. O geçince zemin yeni şehrin üstünden açılır. | `motion.fade` |
 
 {% tabs %}
 

@@ -1,2 +1,0 @@
-# İş: üç ses ikonunun hareketi
-`SpeakerIcon, VibrationIcon, MusicIcon` basınca oynasın. Var olan ikon hareketlerinin yazımına uy (`packages/icons/build`, `packages/icons/test/motion.test.ts`). Hareket işi anlatır: hoparlörde dalga bir kez çıkar, titreşimde telefon bir kez basar (sallanmaz), müzikte nota kalkar ve oturur. Yalnızca `transform` ve `opacity`; azaltılmış harekette yok. İki platform, test, ikon sayfası.

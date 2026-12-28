@@ -149,7 +149,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
-| **Yeri** | Uygulama başlığının altında, sayfa içeriğinin üstünde durur. Kaydırınca sayfayla birlikte gider. |
+| **Yeri** | `SafeAreaScreen` içinde `banner` alanına verilir. Saatin altından başlar, kaydırınca sayfayla birlikte gider. |
 | **Kapanma** | Butona basılınca sayfa hemen yukarı gelir, şerit onun üstünden kayıp çekilir. Hareket bitince `onClose` çağrılır. |
 | **Yeniden gösterme** | Uygulama `onClose` gelince şeridi kaldırır, gerekirse sonra yeniden çizer. Şerit kendi kendine geri gelmez. |
 | **Dar kap** | Eylem yazının altına iner, kapatma butonu sağ üstte kalır. |

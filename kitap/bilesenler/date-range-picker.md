@@ -191,6 +191,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Sınırlar** | `min` ve `max` yazılan günde, takvimde ve hazır aralıklarda geçerlidir. Sınırı aşan hazır aralık kapanır. |
 | **Seçilemeyen gün** | Uç olamaz ama aralığın içinde kalabilir. Orada üstü çizilmez, yalnızca soluktur. Basınca nedeni yazar. |
 | **Dar kap** | Kutu daralınca iki uç küçük yazıyla tek satırda kalır; 264 px’ten darda ikincisi alt satıra iner. 600 px altında panel alttan gelir, tek ay ve en altta "Tamam" vardır. Yedi gün sığmazsa günler sığdığı kadar dizilir. |
+| **Alçak ekran** | Panel sığmazsa seçili aralığın ilk gününü göstererek açılır. Seçim yoksa bugünü gösterir. |
 | **Geniş pencere** | İki ay 840 px’ten sonra yan yana durur. Hazır aralık varsa web’de bu 1280 px’tir. Yazısını büyüten kişiye tek ay kalır. |
 | **Uzun metin** | Ad, açıklama ve mesaj alt satıra iner. Tarihler kısalmaz. |
 | **Boş hâl** | Web’de iki ucun biçimi görünür: MM/DD/YYYY. Panelde "Pick the first day." yazar. |

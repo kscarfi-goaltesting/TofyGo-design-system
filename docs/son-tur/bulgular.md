@@ -289,5 +289,14 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 272 | Doğru ve yanlış resimleri | Telefonda FilterBar ve Table’ın yanlış resmi, cümlenin söylediği yanlışı göstermiyordu | `filter-bar--belge`, `table--belge`, 390 px | düzeltildi, resimler yeniden kuruldu |
 | 273 | Belge sayfaları, koyu tema | Kod parçalarının, zaman çizgilerinin ve cihaz sahnelerinin zemini sayfayla aynı renkteydi | `button--belge`, koyu | düzeltildi: belgenin çökük zemini koyuda bir ton açıktır |
 | 274 | Indicator belgesi | Yazılı butonun uzak köşesindeki noktanın neden yanlış olduğunu söylemiyordu | `indicator--belge` | düzeltildi, yeni doğru ve yanlış çifti |
+| 275 | Kitabın resimleri | 37 "Doğru, yanlış" resmi ve 4 kapak boş çekilmişti: çerçevede yalnızca düz renk vardı | `bilesenler/number-input/`, "Yap, yapma" | düzeltildi: çekim boş kareyi yazmaz, yeniden dener; `kitap.test.ts` boş resimde düşer |
+| 276 | Kitap, büyük yazı | 40 sayfada tablo yana taşıyordu | 820 ve 1280 px, %200 yazı, `temeller/renk/` | düzeltildi: düzen yazı boyuna bakar; `denetim.ts` büyük yazıyı üç genişlikte dener |
+| 277 | Kitabın üst çubuğu | Büyük yazıda "Design System" yazısı arama alanının altında kalıyordu | Kapak, 820 px, %200 yazı | düzeltildi: ad ile arama ancak ikisine de yer varken yazılır |
+| 278 | Kitaptan Storybook’a geçiş | Tarayıcı konsola hata yazıyordu: yumuşak geçişin karşılığı orada yok | Button sayfası, "Storybook’ta" | düzeltildi: geçiş yalnızca kitabın içinde; `denetim.ts` konsolu dinler |
+| 279 | Açılır pencereler, web | Geliştirme kipinde pencereyi açan satır silinince odak sayfanın başına düşüyordu | StrictMode, Dialog’dan satırı sil | düzeltildi, `Dialog` testi iki kipte de koşar |
+| 280 | SafeAreaScreen, web | Ekranın sayfa başlığı ikinci bir üst bölge sayılıyordu | 23 hikâye, axe `landmark-banner-is-top-level` | düzeltildi, bileşen testi ve `audit.ts` |
+| 281 | Parçaları çizimi | Büyük yazıda numara dairesinden taşıyordu | `button--belge`, %200 yazı | düzeltildi: çizimdeki numara dairesinde kalır, listedeki yazıyla büyür |
+| 282 | Token listesi | Sayfa her adın CSS değişkeni olduğunu söylüyordu; 41 süre ve eşik yalnızca kodda okunur | `temeller/token-listesi/`, Bekleme | düzeltildi: satırında yazar |
+| 283 | Native kanıt iş akışı | Yavaş makinede test yardımcısı açılmayınca dokunma denemesi hiç koşmadan düşüyordu; görüntüler 150 MB sınırına dayanmıştı | 28 Aralık zamanlı koşusu | düzeltildi: yalnızca o durumda bir kez daha denenir, görüntüler küçüldü |
 
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.

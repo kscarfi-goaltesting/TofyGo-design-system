@@ -183,6 +183,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Geniş ekran** | Öğeler 680 pikselden fazla açılmaz, ortada toplanır. |
 | **Güvenli alan** | Telefonun alt çizgisi ve yan çentiği için pay çubuğun içindedir. Ekranın kendisi ayrıca pay bırakmaz. |
 | **Sayfa değişince** | Web’de yeni sayfa başından açılır; `href` verilen öğede bunu yönlendirici yapar. Native’de her sayfa kendi ekranıyla gelir. |
+| **Ekran kayarken** | `ScreenTransition` içindeki çubuk yerinde durur, yalnızca sayfa kayar. |
 | **Bulunulan sayfaya basınca** | `onChange` yine çağrılır, uygulama ilk ekranına dönebilir. Web’de sayfa başına kayar, native’de bunu uygulama yapar. |
 | **Boylar** | Boy verilmezse çocukta `lg`, yetişkinde `md` olur. |
 | **İki platformun farkı** | Web’de `href` verilen öğe gerçek bağlantıdır ve yeni sekmede açılabilir. Native’de `href` okunmaz. |

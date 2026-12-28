@@ -161,6 +161,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Liste** | Seçili saat ortada açılır. Seçim yoksa şu ana en yakın saat ortadadır. Alttaki satır yarım görünür: liste devam ediyor. |
 | **Aralık** | Liste yarım saatte birdir, `step` değiştirir. Aradaki saat yine yazılabilir. |
 | **Dil** | Her dilde 24 saat biçimindedir. |
+| **Genişlik** | Telefonda öbür alanlarla aynı yerde biter. 480 px’ten geniş kapta en çok 240 px olur. |
 | **Dar pencere** | Liste alttan gelen panelde açılır. |
 | **Uzun metin** | Yazılan saat kısadır, tek satırda kalır. Etiket ve mesaj alt satıra iner. |
 | **Boş hâl** | Alanda örnek biçim görünür: HH:MM. Uygulamaya `null` gider. |

@@ -149,7 +149,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Dar kap** | Ana buton satırda kalan yeri doldurur. İkincil buton sığmazsa üst satıra çıkar. |
 | **Geniş kap** | Butonlar içerik sütununa hizalanır: ikincil buton başta, ana buton sonda. |
-| **Cevaptan sonra** | FeedbackBar aynı yere gelir ve butonu aynı noktada durur. Çocuk elini oynatmadan devam eder. |
+| **Cevaptan sonra** | FeedbackBar aynı yere gelir ve butonu aynı noktada durur. Ortalanmış içerik de oynamasın diye iki çubuğa da `keepSpace` verilir. |
 | **Web’de altta kalma** | Kayan kabın son çocuğu olmalı. `sticky={false}` verilirse akışta durur, zemini ve çizgisi kalkar. |
 | **Büyük yazı** | Web’de çubuk kayan kabın yarısını geçerse yapışmaz, içeriğin sonunda durur. |
 | **Native’de altta kalma** | SafeAreaScreen ya da KeyboardAwareForm’un `footer` alanına koy. Güvenli payı kendi bırakır, klavye açılınca onun üstüne çıkar. |
@@ -305,6 +305,7 @@ export default function Example() {
 | `children` (zorunlu) | `ReactNode` |  | Ana buton. Bir tane. Boşsa çubuk çizilmez; dolunca alttan gelir. |
 | `secondary` | `ReactNode` |  | Ana butondan önce gelen ikincil ya da sessiz buton. |
 | `sticky` | `boolean` | `true` | İçerik kayarken altta kalır. |
+| `keepSpace` | `boolean` | `false` | Yerini FeedbackBar alacaksa karakterin başına yer bırakır: çubuklar değişince ortadaki içerik zıplamaz. |
 
 <details>
 
@@ -338,7 +339,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `layer.sticky` `line-width.divider` `motion.fade` `motion.open` `size.content.default`
+Doğrudan okuduğu anlamsal değerler: `layer.sticky` `line-width.divider` `motion.fade` `motion.open` `size.content.default` `space.md`
 
 ## Yakın bileşenler
 

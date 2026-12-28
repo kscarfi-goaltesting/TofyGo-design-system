@@ -2,7 +2,9 @@
 
 Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
-## Son tur (25 ve 26 Aralık)
+## Son tur (25-28 Aralık)
+
+**Kapanan pencere işi iki kez yaptı.** Pencere kapanırken içi boşalmasın diye son açık hâlini ekranda tuttum. Butonun işi de o hâlle birlikte kaldı: giderken ikinci kez basılınca iş yinelendi. Pencerenin kendi testi geçiyordu, bütün testler koşunca çıktı. Kural: bir parça ekranda bekletiliyorsa basılıp basılamadığı da sorulur.
 
 **Tek başına doğru duran parça, komşusuyla bozuldu.** Her bileşen kendi sayfasında temizdi. Bir butonun yanına konunca metin alanı 40 piksele, bekleme satırı sıfıra indi. Bunu ancak bütün parçaları kullanan bir ekran yazınca gördük. Kural: bileşen yalnız başına değil, bir komşuyla da ölçülür.
 

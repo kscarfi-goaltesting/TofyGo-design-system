@@ -402,9 +402,9 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `game-card.art.lg` | 96 px | `ref.size.96` |
 | `game-card.description.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `game-card.description.lg` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
-| `game-card.emblem.1` | açık `#ffe292`, koyu `#3a2462` | `tone.notice.emblem` |
-| `game-card.emblem.2` | açık `#b0e4bb`, koyu `#3a2462` | `tone.success.emblem` |
-| `game-card.emblem.3` | açık `#ffc2b7`, koyu `#3a2462` | `tone.play.emblem` |
+| `game-card.emblem.1` | açık `#ffe292`, koyu `#241640` | `tone.notice.emblem` |
+| `game-card.emblem.2` | açık `#b0e4bb`, koyu `#241640` | `tone.success.emblem` |
+| `game-card.emblem.3` | açık `#ffc2b7`, koyu `#241640` | `tone.play.emblem` |
 | `game-card.emblem.4` | açık `#d7cbf7`, koyu `#6b529b` | `fill.secondary.pressed` |
 | `game-card.emblem.waiting` | açık `#efe8fb`, koyu `#3a2462` | `fill.primary.subtlest` |
 | `game-card.fill.1` | açık `#ffecb3`, koyu `#3a2462` | `game.1` |
