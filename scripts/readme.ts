@@ -35,7 +35,12 @@ function blocks(): Record<string, string> {
   // React'in kendisi uygulamada zaten vardır.
   const native = Object.keys(peers).filter((name) => name !== 'react' && name !== 'react-native');
   return {
-    'kur-web': `\`\`\`bash\n${install('react', 'icons', 'art')}\n\`\`\`\n\n${example('start.web')}`,
+    'kur-web': [
+      `\`\`\`bash\n${install('react', 'icons', 'art')}\n\`\`\``,
+      '`src/App.tsx`:',
+      example('start.web'),
+      "Vite projesi hazır bir `src/index.css` ile gelir. `src/main.tsx` içindeki satırıyla birlikte silin: kendi rengi ve ortalaması ekranı bozar.",
+    ].join('\n\n'),
     'kur-telefon': [
       `\`\`\`bash\n${install('react-native', 'icons', 'art', 'motion')}\nnpx expo install expo-font \\\n  ${native.join(' \\\n  ')}\n\`\`\``,
       '`metro.config.js`, karakterin hareket dosyaları için:',

@@ -23,22 +23,28 @@ npm install \
   https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/download/v2.0.1/tofygo-art-2.0.1.tgz
 ```
 
+`src/App.tsx`:
+
 ```tsx
 import '@tofygo/react/styles.css';
 import '@tofygo/art/fonts.css';
 import { ListenIcon } from '@tofygo/icons';
-import { AppProvider, Button } from '@tofygo/react';
+import { AppProvider, Button, SafeAreaScreen } from '@tofygo/react';
 
 export default function App() {
   return (
     <AppProvider>
-      <Button icon={ListenIcon} onPress={() => console.log('Listen')}>
-        Listen
-      </Button>
+      <SafeAreaScreen>
+        <Button icon={ListenIcon} onPress={() => console.log('Listen')}>
+          Listen
+        </Button>
+      </SafeAreaScreen>
     </AppProvider>
   );
 }
 ```
+
+Vite projesi hazır bir `src/index.css` ile gelir. `src/main.tsx` içindeki satırıyla birlikte silin: kendi rengi ve ortalaması ekranı bozar.
 <!-- ds:end -->
 
 ### React Native
