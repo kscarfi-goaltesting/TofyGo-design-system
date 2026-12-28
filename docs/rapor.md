@@ -19,7 +19,7 @@ Sistem bitti ve yayında. Son turun bütün bölümleri uygulandı. 20 isteğin 
 
 - **Ödül düzeyi (13):** Kendi jüri gezimde belge sitesi 7,8, arayüz 7,2, ses 7,5 aldı. Farkı kapatacak işler öneriler sayfasında. İnsan tasarımcı bakmadı.
 - **iPhone (14):** Son değişiklikler iPhone simülatöründe denenmedi: GitHub 28 Aralık öğleden sonra boş Mac vermedi. Android'de son kod temiz geçti.
-- **Kütüphane boyutu (17):** Web'de bütün kütüphane 223 KB, görev dosyasındaki hedef 110 KB idi. Bir soru ekranı 34 KB indirir. Telefon uygulamasına kütüphane 1,2 MB kod ve 4,3 MB çizim ekler.
+- **Kütüphane boyutu (17):** Web'de bütün kütüphane 222 KB, görev dosyasındaki hedef 110 KB idi. Bir soru ekranı 34 KB indirir. Telefon uygulamasına kütüphane 1,2 MB kod ve 4,3 MB çizim ekler.
 
 Gerçek telefon, ekran okuyucu ve kulakla dinleme de denenmedi.
 
@@ -80,7 +80,7 @@ Emülatör ve simülatör turu her pazartesi kendiliğinden, istenince elle baş
 | Yalnızca Button | 6 KB | 5,4 KB |
 | Tek ikon | 1 KB | 0,5 KB |
 | Soru ekranının tamamı | 55 KB | 34,4 KB |
-| Bütün kütüphane | 223,3 KB, görev dosyasında 110 KB | 223,3 KB |
+| Bütün kütüphane | 223,3 KB, görev dosyasında 110 KB | 222,2 KB |
 | Karakter oynatıcısı | 50 KB | 47,3 KB |
 | Ses ve titreşim oynatıcısı | 4 KB | 3,9 KB |
 | Token CSS | 15 KB | 13,2 KB |
@@ -136,7 +136,7 @@ Puanı kıran her alanın karşısında bir öneri var: [öneriler sayfasında](
 
 | Görev dosyası | Bugün | Neden |
 |---|---|---|
-| Kütüphanenin tamamı 110 KB | 223,3 KB, sınırı da bu | React Aria seçildi; klavye ve ekran okuyucu davranışı hazır geliyor ([0004](decisions/0004-web-davranis-katmani.md)). Sınır bileşen sayısıyla büyür. Bu turda stil payı bileşen başına 0,43 KB'tan 0,44 KB'a çıktı; küçültmeler bir yere kadar yetti ([0018](decisions/0018-boyut-butcesi.md)) |
+| Kütüphanenin tamamı 110 KB | 222,2 KB, sınırı 223,3 KB | React Aria seçildi; klavye ve ekran okuyucu davranışı hazır geliyor ([0004](decisions/0004-web-davranis-katmani.md)). Sınır bileşen sayısıyla büyür. Bu turda stil payı bileşen başına 0,43 KB'tan 0,44 KB'a çıktı; küçültmeler bir yere kadar yetti ([0018](decisions/0018-boyut-butcesi.md)) |
 | Doğru 900 ms, "henüz değil" 1500 ms | 1,3 ve 2,0 saniye; çocuk beklemez | Tofy'nin dosyası tek başına 900 ms ([0011](decisions/0011-hareket-ve-tofy.md)) |
 | 115 bileşen | 140 | Belge ve ekranlarda gereken beş, galeri karşılaştırmasında eksik çıkan 20 bileşen eklendi |
 | 19 TofyGo ikonu | 20 TofyGo, 156 Solar, 51 yeni çizim | Yetmeyen yerde Solar düzeninde çizildi ([ikonlar](ikonlar.md)) |

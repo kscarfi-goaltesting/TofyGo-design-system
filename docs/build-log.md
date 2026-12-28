@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25-28 Aralık)
 
+**Sınırın tam üstünde bırakmak sınırı aşmaktır.** Kütüphane burada sınırın son baytındaydı, "tamam" yazıyordu. GitHub'ın makinesi aynı dosyayı birkaç bayt farklı sıkıştırdı ve gönderim düştü, yayın yarım saat gecikti. Sınır yükselmedi: React Aria'nın hiç çalışmayan eski liste toplayıcısı paketten çıktı, 1,1 KB pay kaldı. Kural: ölçü sınıra değiyorsa iş bitmemiştir, önce pay açılır.
+
 **"Etkilenmedi" yazıp denemedim.** Web'de kapanan pencerede ikinci Enter'ı kapatınca sürüm notuna React Native'in bundan etkilenmediğini yazdım. Dayanağım, giden panelin dokunuşa kapalı olmasıydı. Klavye ve ekran okuyucu ise basışı dokunuşla yollamıyor. Denemeyi yazınca telefonda yedi parça düştü. Aynı tabloyu web'de koşunca sonuç çubuğu da düştü: iki Enter bir soruyu atlatabiliyordu. Kural: "etkilenmedi" de bir iddiadır, denenmeden yazılmaz. Bir hata tek parçada bulununca aynı deneme öbür parçalarda da koşar.
 
 **Yayımladığım web paketi, gösterdiğim kütüphane değildi.** Paketlenirken sınıf ve değişken adları markanın önekini alır. Çeviri kuralı `ds-`den sonra harf arıyordu, `[class^='ds-']` seçicisini tanımadı: `box-sizing` ve odak halkası pakette hiç işlemedi. Aynı adımda `container: ds/inline-size` satırını lint kuralı sanıp çevirdi, geniş ekran düzenleri de düştü. Hata 25 Aralık'ta girdi ve 2.0.0 ile yayımlandı. Storybook, denetimler ve görsel karşılaştırma hep kaynağa baktığı için hiçbiri görmedi. Boş projenin ekran görüntüsüne bakınca gördüm. Artık kurulan paket her gönderimde kaynakla öğe öğe karşılaştırılıyor, pakette depodaki ad kalırsa paketleme duruyor. Kural: denetim, kullanıcının kurduğu dosyaya da bakar.

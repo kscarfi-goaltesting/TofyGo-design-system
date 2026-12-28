@@ -14,7 +14,7 @@ Kütüphanenin toplamı 190 KB'ta, stillerin toplamı 50 KB'ta donmuştu. İki s
 | Bütün stiller, token'lar dahil | 49,6 KB | 50,0 KB | +0,4 KB |
 | Token CSS'i | 12,0 KB | 12,0 KB | Yeni renkler girdi, yalnızca kodun okuduğu 18 süre CSS'ten çıktı |
 
-**Önce küçültmeye bakıldı.** Kütüphanenin yarıya yakını React Aria'dır ve yalnızca kullanılan dosyaları girer. Geliştirici uyarıları, iki dil dışındaki metinler, öbür takvimler ve gölge DOM desteği zaten elenmiş durumda. Geriye bileşenlerin kendisi kalıyor.
+**Önce küçültmeye bakıldı.** Kütüphanenin yarıya yakını React Aria'dır ve yalnızca kullanılan dosyaları girer. Geliştirici uyarıları, iki dil dışındaki metinler, öbür takvimler, eski liste toplayıcısı ve gölge DOM desteği elenmiş durumda. Geriye bileşenlerin kendisi kalıyor.
 
 ## Karar
 
