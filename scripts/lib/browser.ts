@@ -6,6 +6,21 @@ const ready = process.env.CHROMIUM ?? '/opt/pw-browsers/chromium';
 export const { chromium } = createRequire(new URL('../../packages/react/package.json', import.meta.url))('playwright') as typeof import('playwright');
 export const chromiumOptions = existsSync(ready) ? { executablePath: ready, args: ['--no-sandbox'] } : {};
 
+/**
+ * Tarayıcı ekrandan uzun bir görüntüyü çekerken pencereyi bir an 1×1 piksele indirir. Kendini ölçen parçalar o ana göre küçülür,
+ * düzelmeleri bir kare sürer ve görüntü arada kalabilir. O an sayfaya hiç duyurulmaz. İlk sayfadan önce çağrılır.
+ */
+export const steadyWindow = (target: Pick<import('playwright').Page, 'addInitScript'>) =>
+  target.addInitScript(() => {
+    const collapsed = () => innerWidth <= 1;
+    for (const source of [window, window.visualViewport]) source?.addEventListener('resize', (event) => collapsed() && event.stopImmediatePropagation(), true);
+    window.ResizeObserver = class extends ResizeObserver {
+      constructor(tell: ResizeObserverCallback) {
+        super((entries, observer) => collapsed() || tell(entries, observer));
+      }
+    };
+  });
+
 /** PNG'yi tarayıcının kendi kodlayıcısıyla WebP'ye çevirir: ek araç kurulmaz. */
 export async function webp(page: import('playwright').Page, png: Buffer, quality = 0.8): Promise<Buffer> {
   const text = await page.evaluate(

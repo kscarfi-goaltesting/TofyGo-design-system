@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25-28 Aralık)
 
+**Onay görüntüsünün kendisi yanlıştı.** Görsel karşılaştırma iki native hikâyede düştü, kodda değişen bir şey yoktu. Tarayıcı ekrandan uzun bir görüntüyü çekerken pencereyi bir an 1×1 piksele indiriyor. Kendini ölçen yazı o an küçülüyor, bir kare sonra düzeliyor, görüntü bazen arada kalıyor. Kare kodun referansı da böyle çekilmişti. Çeken araç o anı artık sayfaya duyurmuyor. Kural: karşılaştırma düşünce önce referansa bakılır, yeni referans da gözle görülmeden onaylanmaz.
+
 **Yayını kusur değil süre durdurdu.** Öbür markaların site denetimi makineye göre 24 ile 30 dakika sürüyordu, sınır da 30 dakikaydı. Bir gönderim bu yüzden yayınlanmadı. Uzun denetimler artık birkaç makineye bölünüyor, toplamı aynı denetim. Kural: bir iş kendi süre sınırına yaklaşınca sınır uzatılmaz, iş bölünür.
 
 **Canlı site denetimi istenenden azına bakıyordu.** Dört kapı yalnızca masaüstünde ve açık temada açılıyordu. Görev dosyası telefon eni, koyu mod ve ses de istiyor. Artık her kapı iki genişlikte açılır, görsel ve font sayılır, ses stüdyosundaki 42 an canlı adreste oynatılır.
