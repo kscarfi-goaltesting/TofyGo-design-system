@@ -48,6 +48,7 @@ export const DescriptionListTexts: Texts<'DescriptionList'> = { group: 'Descript
 export const TableTexts: Texts<'Table'> = { group: 'Table', en: en.Table, tr: tr.Table, own: own.Table };
 export const AudioPlayerTexts: Texts<'AudioPlayer'> = { group: 'AudioPlayer', en: en.AudioPlayer, tr: tr.AudioPlayer, own: own.AudioPlayer };
 export const VideoPlayerTexts: Texts<'VideoPlayer'> = { group: 'VideoPlayer', en: en.VideoPlayer, tr: tr.VideoPlayer, own: own.VideoPlayer };
+export const SceneCardTexts: Texts<'SceneCard'> = { group: 'SceneCard', en: en.SceneCard, tr: tr.SceneCard, own: own.SceneCard };
 export const QuestionHeaderTexts: Texts<'QuestionHeader'> = { group: 'QuestionHeader', en: en.QuestionHeader, tr: tr.QuestionHeader, own: own.QuestionHeader };
 export const ProcessFramesTexts: Texts<'ProcessFrames'> = { group: 'ProcessFrames', en: en.ProcessFrames, tr: tr.ProcessFrames, own: own.ProcessFrames };
 export const AnswerGroupTexts: Texts<'AnswerGroup'> = { group: 'AnswerGroup', en: en.AnswerGroup, tr: tr.AnswerGroup, own: own.AnswerGroup };

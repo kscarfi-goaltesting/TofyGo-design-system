@@ -4,6 +4,12 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Üstteki şıkka basınca sayfa boşuna kaydı.** Tofy büyüyünce çubuğun üstünde ona ayrılan yer en büyük boya göre yazılmıştı: telefonda 77 piksel taşan Tofy için 168 piksel. Çubuğun altında kalmayan şık da kalıyor sanılıyor, sayfa 58 piksel kayıyor, ilerleme çubuğu ekrandan çıkıyordu. Taşan boy artık Tofy'nin kendi kutusundan ölçülür. Test eksik yeri arıyordu, fazlasını da arar oldu. Kural: "en az şu kadar" diyen denetim bir de "en çok" ister.
+
+**Resmin kenarı oyuğun altından sızdı.** Dinle butonu sahnenin köşesindeki oyuğa oturuyor. Buton ile resim aynı pikseli ayrı ayrı yumuşattığı için aralarında ince bir çizgi görünüyordu; 126 en ve yoğunluk birleşiminin hepsinde vardı. Kırpma sahnenin kendi kutusuna alındı, oyuk bir piksel taşırıldı, aynı 126 ölçüm yinelendi. Kural: üst üste binen iki kenar kesirli yoğunlukta da ölçülür.
+
+**Sonuç, harf yoldayken açıldı.** Uzağa giden harf artık yolda görünüyor ve sesi yerine varınca çalıyor. Oyunun sonuç çubuğu ise eski anda, basınca açılıyordu: göz çubuğa kayınca son harfin yerine değdiği görülmüyordu. Haberi uygulamaya ileten olay da inişi bekliyor; iki platformdaki aynı kod tek yerde toplandı. Kural: bir hareketin süresi değişince o hareketin ardından gelen her iş yeniden sıraya bakar.
+
 **Yapışan başlığın içi, sayfayı boşuna kaydırdı.** Başlık ekranın üstünde kalınca tarayıcı, odaklanan satır arkada kalmasın diye sayfada pay bırakıyor. Aynı pay başlığın kendi butonuna da uygulandı: butona gelince sayfa 70 px kayıyordu. Yapışan parça payı kendi içi için geri veriyor. Kural: yapışan her parça iki yönden denenir, altından geçen satıra Tab ile gelince ve kendi butonuna gelince.
 
 **Telefonda ikinci basış ilkinin yerini hatırladı.** Rapor çubuğuna basınca üstteki açık liste kapanıyor, basılan satır parmağın altında kalsın diye fark kadar kaydırılıyor. Ölçülen yer silinmediği için sonraki basış eski yeri kullandı ve ekran başa sıçradı. Tek basışlık deneme bunu görmedi. Kural: ölçüp saklayan her iş art arda iki kez denenir.

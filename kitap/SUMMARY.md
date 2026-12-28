@@ -161,6 +161,7 @@
   * [PagePreview](bilesenler/page-preview.md)
 * [Soru](bilesenler/grup-soru.md)
   * [QuestionHeader](bilesenler/question-header.md)
+  * [SceneCard](bilesenler/scene-card.md)
   * [LearningImage](bilesenler/learning-image.md)
   * [ProcessFrames](bilesenler/process-frames.md)
   * [AnswerOption](bilesenler/answer-option.md)

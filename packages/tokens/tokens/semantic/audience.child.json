@@ -46,9 +46,9 @@
         "lineHeight": "{ref.line-height.130}",
         "letterSpacing": "{ref.letter-spacing.0}"
       },
-      "$description": "Soru cümlesi"
+      "$description": "Şık, kelime ve konuşma balonu"
     },
-    "question-wide": {
+    "question-narrow": {
       "$value": {
         "fontFamily": "{ref.font-family.text}",
         "fontSize": "{ref.font-size.28}",
@@ -56,7 +56,17 @@
         "lineHeight": "{ref.line-height.120}",
         "letterSpacing": "{ref.letter-spacing.0}"
       },
-      "$description": "Soru cümlesi, 600 px ve daha geniş kapta"
+      "$description": "Ekranın sorusu, dar kapta"
+    },
+    "question-wide": {
+      "$value": {
+        "fontFamily": "{ref.font-family.text}",
+        "fontSize": "{ref.font-size.36}",
+        "fontWeight": "{ref.font-weight.bold}",
+        "lineHeight": "{ref.line-height.120}",
+        "letterSpacing": "{ref.letter-spacing.0}"
+      },
+      "$description": "Ekranın sorusu, 600 px ve daha geniş kapta"
     }
   },
   "measure": {

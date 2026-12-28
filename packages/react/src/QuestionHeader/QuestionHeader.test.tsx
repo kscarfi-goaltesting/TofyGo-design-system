@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { trMessages, type AudioAdapterEvent, type CreateAudio } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { useAudio } from '../internal/use-audio.ts';
 import { QuestionHeader } from './QuestionHeader.tsx';
@@ -32,6 +33,42 @@ describe('QuestionHeader', () => {
     await expect.element(getByRole('heading', { name: `${trMessages.QuestionHeader.position(6, 10)}. Say the word.` })).toBeVisible();
     await update(<QuestionHeader position="Word 2 of 3">Say the word.</QuestionHeader>);
     await expect.element(getByRole('heading', { name: 'Word 2 of 3. Say the word.' })).toBeVisible();
+  });
+
+  it('soru telefonda da büyüktür, geniş kapta bir basamak daha büyür', async () => {
+    const { type } = getTokens().questionHeader;
+    for (const [width, { fontSize }] of [[342, type.narrow], [700, type.wide]] as const) {
+      const { getByRole, unmount } = await render(
+        <div style={{ width, container: 'ds-box / inline-size' }}>
+          <QuestionHeader>What is the talk about?</QuestionHeader>
+        </div>,
+      );
+      expect(getComputedStyle(getByRole('heading').element()).fontSize, `${width} px`).toBe(`${fontSize}px`);
+      await unmount();
+    }
+    expect(type.wide.fontSize).toBeGreaterThan(type.narrow.fontSize);
+  });
+
+  it('yazı iki katına çıkınca satıra sığmayan kelime bölünmez, taşmaz', async () => {
+    document.documentElement.style.fontSize = '200%';
+    try {
+      const { getByRole } = await render(
+        <div style={{ width: 272, container: 'ds-box / inline-size' }}>
+          <QuestionHeader onListen={() => {}}>Is the photographer thirteen?</QuestionHeader>
+        </div>,
+      );
+      const words = document.createRange();
+      const text = getByRole('heading').element().querySelector('.ds-whole')!.firstChild!;
+      for (const word of ['photographer', 'thirteen']) {
+        const start = text.textContent!.indexOf(word);
+        words.setStart(text, start);
+        words.setEnd(text, start + word.length);
+        expect(words.getClientRects(), word).toHaveLength(1);
+        expect(words.getBoundingClientRect().right, word).toBeLessThanOrEqual(getByRole('heading').element().getBoundingClientRect().left + 272 + 0.5);
+      }
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
   });
 
   it('sayfanın üst bölümü sayılmaz', async () => {

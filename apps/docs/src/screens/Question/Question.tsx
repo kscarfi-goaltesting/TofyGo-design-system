@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnswerGroup, Celebration, FeedbackBar, Grid, HintButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName } from '@ds/ui';
+import { AnswerGroup, Celebration, FeedbackBar, Grid, hasScene, HintButton, LessonProgress, QuestionHeader, SafeAreaScreen, SceneCard, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName, type NeighbourName } from '@ds/ui';
 
 export interface TalkQuestion {
   id: string;
@@ -14,21 +14,27 @@ export interface TalkQuestion {
 
 export interface QuestionProps {
   questions: TalkQuestion[];
-  /** Dersin geçtiği şehir. Dev izin parmaklarından görünür. */
+  /** Konuşmanın geçtiği şehir. Marka o şehrin sahnesini çizmemişse ekran düz açılır. */
   city: CityName;
+  /** Konuşan komşu. Elindeki ve başındaki, sorulardan birinin cevabı olmasın. */
+  speaker?: NeighbourName;
   onClose: () => void;
 }
 
 /** Dinleme görevi. Yanlışta önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir. */
-export function Question({ questions, city, onClose }: QuestionProps) {
+export function Question({ questions, city, speaker, onClose }: QuestionProps) {
   const [index, setIndex] = useState(0);
   const [firstTries, setFirstTries] = useState(0);
-  // Yer varken şıklar büyür ve dev izin parmakları pencere olur. Yatay telefonda iz düz kalır.
   const tall = useAtLeast('md', 'height');
-  // Tablette soru ile şıklar ekranın ortasında durur. Daha geniş ekranda soru solda, şıklar sağdadır.
+  const high = useAtLeast('lg', 'height');
+  // Tablette her şey ekranın ortasında durur. Daha geniş ekranda sahne solda, soru ile şıkları sağdadır.
   const centered = useAtLeast('md') && tall;
   const wide = useAtLeast('lg') && tall;
   const question = questions[Math.min(index, questions.length - 1)]!;
+  // Sahne, şıklar ekranda kaldıkça görünür: yatay telefonda ve kısa pencerede dinle butonu sorunun yanına geçer.
+  const scene = hasScene(city) && tall && (high || wide || !centered);
+  const beside = wide && scene;
+  const roomy = !scene || high || question.options.length <= 3;
   const talk = useAudio(question.audio);
   const flow = useAnswerFlow({
     questionId: question.id,
@@ -51,43 +57,37 @@ export function Question({ questions, city, onClose }: QuestionProps) {
     flow.proceed();
   };
 
-  const header = (
-    <QuestionHeader audio={talk} position={{ value: index + 1, total: questions.length }}>
-      {question.title}
-    </QuestionHeader>
-  );
-  const answers = <AnswerGroup label={question.title} options={question.options} flow={flow} size={tall ? 'xl' : 'lg'} />;
   const hint = hinting && <HintButton hint={question.hint} defaultOpen />;
 
   return (
-    <SafeAreaScreen
-      emblem={wide ? 'bottom-left' : 'bottom-right'}
-      city={tall && !hinting ? city : undefined}
-      width={wide ? 'wide' : 'default'}
-      scroll
-      footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}
-    >
+    <SafeAreaScreen width={beside || !tall ? 'wide' : 'default'} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}>
       <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} onClose={onClose} />
-      <ScreenTransition screenKey={question.id}>
-        <Stack gap="md" grow justify={centered ? 'center' : 'start'}>
-          {wide ? (
-            <Grid maxColumns={2} itemWidth="lg" gap="xl">
-              <Stack gap="md">
-                {header}
-                {hint}
-              </Stack>
-              {/* Kendi boyunda ve ortada durur: solda ipucu açılınca şıklar ne uzar ne yer değiştirir. */}
-              <Stack justify="center">{answers}</Stack>
-            </Grid>
-          ) : (
-            <>
-              {header}
-              {answers}
-              {hint}
-            </>
+      <Stack grow justify={centered ? 'center' : 'start'}>
+        <Grid maxColumns={beside ? 2 : 1} itemWidth="md" gap={beside ? 'xl' : 'md'}>
+          {scene && (
+            // Sahne geçişin dışındadır: soru değişir, konuşmanın geçtiği yer değişmez.
+            <Stack gap="md" justify="center">
+              <SceneCard city={city} speaker={speaker} audio={talk} size={centered || (high && question.options.length <= 3) ? 'lg' : 'md'} />
+              {/* Sahnenin altında açılır: şıklar ne uzar ne yer değiştirir. */}
+              {beside && hint}
+            </Stack>
           )}
-        </Stack>
-      </ScreenTransition>
+          <ScreenTransition screenKey={question.id}>
+            <Stack gap="md" grow justify={centered ? 'center' : 'start'}>
+              {/* Yatay telefonda soru solda, şıklar sağdadır: hepsi ekrana sığar. */}
+              <Grid maxColumns={tall ? 1 : 2} itemWidth="md" gap="md">
+                <Stack>
+                  <QuestionHeader audio={scene ? undefined : talk} position={{ value: index + 1, total: questions.length }}>
+                    {question.title}
+                  </QuestionHeader>
+                </Stack>
+                <AnswerGroup label={question.title} options={question.options} flow={flow} size={tall && roomy ? 'xl' : 'lg'} />
+              </Grid>
+              {!beside && hint}
+            </Stack>
+          </ScreenTransition>
+        </Grid>
+      </Stack>
     </SafeAreaScreen>
   );
 }

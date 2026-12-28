@@ -155,6 +155,11 @@ export function artFiles(brand: Brand): Files {
   files.set('files.js', `${source}// Her satır ayrı bir parçadır: çizim ancak istendiğinde iner.\n\n${loaders.join('\n')}`);
   files.set('files.d.ts', `${source}type Loaders = Readonly<Record<string, () => Promise<{ readonly default: string }>>>\n${families.filter((f) => !f.inline).map((f) => `export declare const ${camel(f.name)}Files: Loaders\n`).join('')}`);
 
+  /** Komşunun eni bölü boyu. Çizimin kenarında saydam pay yoktur, oranı dosyasının oranıdır. */
+  const ratioOf = (name: string): number => {
+    const { width = 1, height = 1 } = native.find((file) => file.family === 'neighbour' && file.name === name)?.size ?? {};
+    return Math.round((width / height) * 1e4) / 1e4;
+  };
   const lists: Record<string, readonly string[]> = {
     cityNames: names(pictures.cities),
     firstCities: pictures.firstCities,
@@ -176,7 +181,7 @@ export function artFiles(brand: Brand): Files {
     sceneAspectRatio: pictures.sceneAspectRatio,
     stampOutline: pictures.stampOutline ?? stampOutline(radiusOf(brand)),
     words: pictures.words,
-    neighbours: pictures.neighbours ?? {},
+    neighbours: Object.fromEntries(Object.entries(pictures.neighbours ?? {}).map(([name, neighbour]) => [name, { ...neighbour, aspectRatio: ratioOf(name) }])),
     poses: Object.fromEntries(Object.entries(character?.poses ?? {}).map(([name, { file: _, ...pose }]) => [name, pose])),
     teachingPictures: pictures.teaching ?? {},
     teachingSeries: pictures.teachingSeries ?? {},

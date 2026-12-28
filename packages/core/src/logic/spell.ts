@@ -1,5 +1,8 @@
+import { useEffect, useEffectEvent } from 'react';
+import { useMoment } from './effects.ts';
 import { useMachine, type MachineSpec } from './machine.ts';
 import { shuffle, type Random } from './random.ts';
+import { timing } from './timing.ts';
 
 /** Tepsideki bir harf. */
 export interface SpellLetter {
@@ -136,4 +139,38 @@ export function useSpell(options: SpellOptions) {
     back: () => send({ type: 'back' }),
     settle: () => send({ type: 'settle' }),
   };
+}
+
+/**
+ * Sonuç son harfin inişini bekler: önce harfin sesi duyulur, sonra kelimeninki, uygulamaya da o an haber gider.
+ * Sonuç çubuğu böylece harf yoldayken açılmaz.
+ */
+export function useSpellOutcome(
+  { phase, attempts, settle }: Pick<ReturnType<typeof useSpell>, 'phase' | 'attempts' | 'settle'>,
+  { onCorrect, onNotYet, still }: Pick<SpellOptions, 'onCorrect' | 'onNotYet'> & { still: boolean },
+): void {
+  const moment = useMoment();
+  const play = useEffectEvent((outcome: 'correct' | 'not-yet') => {
+    moment(outcome);
+  });
+  const tell = useEffectEvent((outcome: 'correct' | 'not-yet') => (outcome === 'correct' ? onCorrect : onNotYet)?.(attempts));
+  const send = useEffectEvent(settle);
+  // Azaltılmış harekette harf yol almaz, işaret beklemez; ses ve haber de beklemez.
+  const wait = useEffectEvent((time: number) => (still ? 0 : time));
+  useEffect(() => {
+    if (phase === 'filling') return;
+    let told = false;
+    const report = () => {
+      if (!told) tell(phase);
+      told = true;
+    };
+    // İşaret renkten sonra belirir. "Henüz değil"in tek notası onu da bekler; "doğru"nun ikinci notası zaten ona düşer.
+    const timers = [setTimeout(report, wait(timing.land)), setTimeout(play, wait(phase === 'correct' ? timing.land : timing.land + timing.answerColor), phase)];
+    if (phase === 'not-yet') timers.push(setTimeout(send, wait(timing.land) + timing.memoryHold));
+    return () => {
+      timers.forEach(clearTimeout);
+      // Beklemeden yeni harf koyan çocuğun denemesi de sayılır.
+      report();
+    };
+  }, [phase]);
 }

@@ -38,7 +38,7 @@ export function FeedbackBar({ keepSpace = false, testID, className, id, ref, ...
       {/* Her zaman sayfada durur; sonuç ancak böyle duyurulur. Odak butona geçtikten sonra söylenir, sonra silinir: cümle iki kez okunmaz. */}
       <Announce key={playKey} text={text ?? ''} />
       {isMounted && (
-        <div className="ds-feedback-bar__clip" data-covers="" data-phase={phase} inert={phase === 'closing'} onAnimationEnd={(event) => phase === 'closing' && event.animationName === 'ds-fade-out' && finish()}>
+        <div className="ds-feedback-bar__clip" data-phase={phase} inert={phase === 'closing'} onAnimationEnd={(event) => phase === 'closing' && event.animationName === 'ds-fade-out' && finish()}>
           <Panel key={playKey} {...content} pressed={pressed} />
         </div>
       )}
@@ -124,7 +124,7 @@ const Panel = memo(
       <div ref={panel} className="ds-feedback-bar__panel" data-kind={kind} data-character={motion !== null || undefined} data-settled={settled || undefined}>
         <div className="ds-feedback-bar__row">
           {motion && turn && (
-            <div className="ds-feedback-bar__character" style={trimOf(motion)}>
+            <div className="ds-feedback-bar__character" data-covers="" style={trimOf(motion)}>
               {/* Cevap anında tek ses vardır, sonucunki: karakter susar. */}
               <PlayerContext value={null}>
                 <CharacterStage motion={motion} delay={turn.start} alt="" />

@@ -48,7 +48,8 @@ export function Waveform({ state = 'idle', level = 0, progress, size = 'md', ton
           index={index}
           color={progress !== undefined && (index + 0.5) / bars.length > progress ? token.empty : full}
           level={shown}
-          motion={state === 'playing' ? 'play' : state === 'idle' && played ? 'settle' : undefined}
+          // Azaltılmış harekette çubuklar tam boyda durur: kareler atlanınca uçlar gövdenin içinde kalırdı.
+          motion={reduced ? undefined : state === 'playing' ? 'play' : state === 'idle' && played ? 'settle' : undefined}
         />
       ))}
     </View>

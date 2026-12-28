@@ -11,6 +11,7 @@ import { RowContext, useAtLeast } from '../internal/container.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useGround, usePin } from '../internal/pinned.tsx';
 import { useMergedRef } from '../internal/refs.ts';
+import { useTextScale } from '../internal/text-scale.ts';
 import { withMotion } from '../internal/with-motion.ts';
 
 export interface PageHeaderProps extends CorePageHeaderProps, NativeProps {}
@@ -21,7 +22,9 @@ export function PageHeader({ title, description, onBack, backLabel, action, char
   const [wide, noted] = [useAtLeast('lg'), useAtLeast('md')];
   const token = t.pageHeader;
   const kind = size === 'lg' ? 'display' : 'title';
-  const firstLine = t.type[kind][wide ? 'wide' : 'narrow'].lineHeight;
+  const { fontSize, lineHeight } = t.type[kind][wide ? 'wide' : 'narrow'];
+  // Büyük yazıda satır da büyür: buton yine onun ortasındadır.
+  const firstLine = lineHeight * useTextScale(fontSize);
   // Geri butonu ve sağdaki iş başlığın ilk satırının ortasındadır; başlık iki satıra inince yerlerinden oynamazlar.
   const overhang = (token.control - firstLine) / 2;
   // Eksi pay içteki kutudadır: Yoga, bölünebilen satırın kendi çocuğunda onu yer hesabına katmaz.

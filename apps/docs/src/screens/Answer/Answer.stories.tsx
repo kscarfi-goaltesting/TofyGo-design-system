@@ -12,6 +12,9 @@ const meta = {
   args: {
     title: 'It is raining. What do you need?',
     audio: 'question-rain.mp3',
+    city: 'london',
+    // Şemsiyesi, şapkası ve çantası yok: elindeki cevabı söylemez.
+    speaker: 'teen-with-ball',
     options: [
       { value: 'umbrella', label: 'umbrella' },
       { value: 'suitcase', label: 'suitcase' },

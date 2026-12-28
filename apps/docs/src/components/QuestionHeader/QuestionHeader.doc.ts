@@ -6,12 +6,13 @@ export default {
   whenNot: [
     { text: 'Ekranın ya da bölümün adı yazılacaksa', use: 'Heading' },
     { text: 'Yalnızca bir kelime çalınacaksa', use: 'AudioButton' },
+    { text: 'Konuşmanın geçtiği yer ve konuşan da görünecekse', use: 'SceneCard' },
     { text: 'Uzun bir konuşma dinletilecekse', use: 'AudioPlayer' },
   ],
   anatomy: {
     parts: [
       { name: 'Dinle butonu', selector: '.ds-audio-button', text: 'Cümleyi okur. Çalarken çevresinde izi açılır. Ses verilmezse çizilmez.' },
-      { name: 'Soru', selector: '.ds-question-header__text', text: 'Ekranın başlığıdır, kalın ve Atkinson. Telefonda 20 px, 600 px ve daha geniş kapta 28 px.' },
+      { name: 'Soru', selector: '.ds-question-header__text', text: 'Ekranın başlığıdır, kalın ve Atkinson. Telefonda 28 px, 600 px ve daha geniş kapta 36 px.' },
     ],
   },
   rules: [
@@ -24,7 +25,7 @@ export default {
     { topic: 'Ses', text: '`audio` dosyanın yeridir, bileşen kendisi çalar. Telefonda `require` de olur.' },
     { topic: 'Çubukla aynı ses', text: 'Çubuktaki "Listen" aynı sesi çalacaksa `audio` yerine `useAudio` sonucu verilir. İki buton tek sesi paylaşır.' },
     { topic: 'Kendi çalıcınız', text: 'Sesi başka bir çalıcı çalıyorsa `onListen` ve `playing` verilir.' },
-    { topic: 'Uzun soru', text: 'Cümle alt satıra iner, buton ortada kalır. Satırlar dengeli bölünür.' },
+    { topic: 'Uzun soru', text: 'Cümle alt satıra iner, buton ortada kalır. Satırlar dengeli bölünür, tek başına sığmayan kelime bölünmez, küçülür.' },
     { topic: 'Sorunun sırası', text: '`position` ekranda görünmez, okuyucu sorudan önce söyler. Görünen sıra LessonProgress içindedir.' },
     { topic: 'Yeniden dinleme', text: 'Çalarken basınca cümle baştan başlar. Sınırı ve sayacı yoktur.' },
     { topic: 'Dar kap', text: 'Buton solda kalır, cümle yanındaki yere sarılır. Büyük yazıda o yer yetmezse cümle butonun altına iner.' },
@@ -50,5 +51,5 @@ export default {
     says: ['Question 6 of 10. What is the talk about?, heading level 1', 'Listen to the question, button'],
     notes: ['Ekranın birinci düzey başlığıdır. Ekran değişince ScreenTransition odağı buraya getirir.', 'Buton solda görünür ama sorudan sonra okunur.'],
   },
-  related: ['AnswerGroup', 'AudioButton', 'LearningImage', 'LessonProgress', 'HintButton'],
+  related: ['SceneCard', 'AnswerGroup', 'AudioButton', 'LearningImage', 'LessonProgress', 'HintButton'],
 } satisfies ComponentDoc;

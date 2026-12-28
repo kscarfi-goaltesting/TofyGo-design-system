@@ -376,6 +376,9 @@ export const VideoPlayer = {
 };
 
 // Soru
+/** Konuşmanın geçtiği yer: `SceneCard`. */
+export const SceneCard = { listen: 'Listen to the talk' };
+
 export const QuestionHeader = {
   listen: 'Listen to the question',
   position: (question: number, count: number) => `Question ${question} of ${count}`,
@@ -653,7 +656,7 @@ export const english = {
   SpeakButton, WordCard, FlashCard, MemoryTile, MatchPair, LetterTile, SpellRow, HiddenObject, GameCard, SkillProgress, TaskStars, Stamp,
   PassportPage, JourneyMap, VisitedDays, InkCounter, CharacterStage, SpeechBubble, Celebration, LoadingState, OfflineState, DayDone, ParentGate,
   ReportCard, ReportBars, CopyButton, Form, ErrorSummary, MultiSelect, FilterBar, DateRangePicker, AlertDialog, CoachMark, Timestamp, Timeline,
-  QRCode, SoundSettings, SoundWelcome, FoldCard,
+  QRCode, SoundSettings, SoundWelcome, FoldCard, SceneCard,
 };
 
 /** Hazır metinlerin tipi. Her dil aynı anahtarları taşır. */

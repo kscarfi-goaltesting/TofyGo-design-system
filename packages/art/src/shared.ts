@@ -1,7 +1,7 @@
 /** İki girişin ortak kısmı: adlar, metinler ve birkaç satırlık çizimler. Hepsi marka klasöründen gelir. */
 import { logoShape } from '@ds/brand';
 import * as own from '../generated/index.js';
-import type { ArrowName, City, CityName, DayTime, LogoName, LogoSurface, NeighbourName, Pose, PoseName, Scene, SceneName, SvgText, TeachingName, TeachingPicture, Word, WordName } from './types.ts';
+import type { ArrowName, City, CityName, DayTime, LogoName, LogoSurface, Neighbour, NeighbourName, Pose, PoseName, Scene, SceneName, SvgText, TeachingName, TeachingPicture, Word, WordName } from './types.ts';
 
 export type * from './types.ts';
 export { svgToUrl } from './url.ts';
@@ -17,7 +17,7 @@ export const sceneAspectRatio = own.sceneAspectRatio as number;
 export const stampOutline = own.stampOutline as string;
 export const words = own.words as Readonly<Record<WordName, Word>>;
 /** Komşular: şehirlerde yaşayan insanlar. */
-export const neighbours = own.neighbours as Readonly<Record<NeighbourName, Scene>>;
+export const neighbours = own.neighbours as Readonly<Record<NeighbourName, Neighbour>>;
 /** Karakterin duran pozları. */
 export const poses = own.poses as Readonly<Record<PoseName, Pose>>;
 /** Örnek öğretim çizimleri. Uygulamada soru görselleri içerikle birlikte gelir. */

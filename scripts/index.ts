@@ -11,11 +11,11 @@ import { defaultSizeFile, timingFile } from './lib/timing.ts';
 const note = 'scripts/index.ts yazar, elle değiştirme.';
 /** Ekranı kuranın kullandığı kancalar ve tipler. İki kütüphaneden de gelir; `@ds/core` ayrıca kurulmaz. */
 const kit = [
-  `export { acceptNames, answerTimeline, commonTexts, createToastQueue, dealLetters, dealMemoryCards, enMessages, formatDay, formatDuration, formatFileSize, formatNumber, formatPercent, searchItems, shuffle, sortPickedFiles, today, trMessages, useAnswerFlow, useAudioPlayer, useCelebration, useDayDone, useDisclosure, useFileUpload, useForm, useFormError, useHiddenObjects, useJourney, useLoadingDelay, useMatchPairs, useMemoryGame, useMessages, useMoment, usePagination, useReorder, useSelection, useSkillProgress, useSoundSettings, useSpeaking, useSpeech, useSpell, useStepper, useStopwatch } from '@ds/core';`,
+  `export { acceptNames, answerTimeline, commonTexts, createToastQueue, dealLetters, dealMemoryCards, enMessages, formatDay, formatDuration, formatFileSize, formatNumber, formatPercent, hasScene, searchItems, shuffle, sortPickedFiles, today, trMessages, useAnswerFlow, useAudioPlayer, useCelebration, useDayDone, useDisclosure, useFileUpload, useForm, useFormError, useHiddenObjects, useJourney, useLoadingDelay, useMatchPairs, useMemoryGame, useMessages, useMoment, usePagination, useReorder, useSelection, useSkillProgress, useSoundSettings, useSpeaking, useSpeech, useSpell, useStepper, useStopwatch } from '@ds/core';`,
   `export type { AnswerFlow, AnswerFlowOptions, AudioAdapter, AudioAdapterEvent, CreateAudio, CreateSpeech, CreateVideo, DayRange, DayString, FilterValue, FormErrors, FormProblem, Instant, Locale, MemoryCard, MessageOverrides, Messages, MomentName, Player, Skill, SpeechAdapter, SoundChannel, SoundSettingsStore, SpeechAdapterEvent, TimeString, ToastQueue, ToastShowOptions, CharacterMotion, VideoAdapter, WriteClipboard } from '@ds/core';`,
   // Prop'larda geçen yardımcı tipler: TableColumn, NavigationItem, ButtonVariant… `XProps` kütüphanenin kendi tipidir.
   `export type { ${helperTypes().join(', ')} } from '@ds/core';`,
-  `export type { CityName, WordName } from '@ds/art';`,
+  `export type { CityName, NeighbourName, WordName } from '@ds/art';`,
   `export { hasCharacter } from '@ds/brand';`,
 ];
 function helperTypes(): string[] {

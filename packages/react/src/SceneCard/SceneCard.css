@@ -1,0 +1,101 @@
+/*
+ * Konuşmanın geçtiği yer. Kart yazıya göre dar kalınca resim görünmez: soru, şıklar ve buton ekranda kalır.
+ * Okuyucu cümlesini, çocuk dinle butonunu yine bulur.
+ */
+.ds-scene-card {
+  container-type: inline-size;
+  inline-size: var(--ds-size-content-default);
+  max-inline-size: 100%;
+}
+
+.ds-scene-card__picture {
+  position: relative;
+  aspect-ratio: var(--_ratio);
+  border-radius: var(--ds-image-radius-card);
+  background-color: var(--ds-image-fill);
+}
+
+/* Buton resmin alt köşesine oturur. */
+.ds-scene-card__picture:where(:not(:only-child)) {
+  margin-block-end: calc(-1 * var(--ds-audio-button-size-lg));
+}
+
+/* Ses gelmezse nedeni kartın altında, baştan yazar: buton yerinden oynamaz. */
+.ds-scene-card__listen {
+  justify-items: start;
+}
+
+.ds-scene-card__place {
+  block-size: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/*
+ * Oyuk butondan ve çalarken açılan izinden büyük değildir: iz karta tam yaslanır.
+ * Resmin dışına bir piksel taşar: kesirli yoğunlukta altından resmin kenarı sızmaz.
+ */
+.ds-scene-card__notch {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline-start: -1px;
+  inline-size: calc(var(--ds-audio-button-size-lg) + var(--ds-audio-button-halo-lg) + 1px);
+  aspect-ratio: 1;
+  border-start-end-radius: calc(var(--ds-audio-button-radius-lg) + var(--ds-audio-button-halo-lg));
+  background-color: var(--_ground);
+}
+
+.ds-scene-card__corner {
+  position: absolute;
+  inline-size: var(--ds-radius-inner);
+  fill: var(--_ground);
+}
+
+.ds-scene-card__corner:where(:dir(rtl)) {
+  transform: scaleX(-1);
+}
+
+.ds-scene-card__speaker {
+  position: absolute;
+  inset-block-end: calc(100% * var(--ds-scene-card-speaker-inset));
+  inset-inline-end: calc(100% * var(--ds-scene-card-speaker-inset));
+  display: flex;
+  gap: var(--ds-space-sm);
+  align-items: start;
+  block-size: calc(100% * var(--ds-scene-card-speaker-height));
+}
+
+/* Ağır kalkar, hızlı basar: komşu söze başlarken bir adım öne çıkar. */
+.ds-scene-card__person {
+  block-size: 100%;
+  transform-origin: bottom;
+  transition: transform var(--ds-motion-press-in);
+}
+
+.ds-scene-card__person:where([data-speaking] > *) {
+  transform: scale(var(--ds-scale-lifted));
+  transition: transform var(--ds-motion-lift);
+}
+
+/* Sahnenin rengi temayla değişmez, balonun da değişmez. */
+.ds-scene-card__voice {
+  display: flex;
+  padding: var(--ds-inner-sm);
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-fill-knob);
+  color: var(--ds-text-on-accent);
+  opacity: 0;
+  transition: opacity var(--ds-motion-fade);
+}
+
+.ds-scene-card__voice:where([data-visible]) {
+  opacity: 1;
+}
+
+@container not (min-width: 15rem) { /* token-dışı: scene-card.min-width, koşulda token okunmaz */
+  .ds-scene-card__picture {
+    position: absolute;
+    inline-size: 1px; /* token-dışı: görünmez, okuyucu için sıfır olamaz */
+    clip-path: inset(50%);
+  }
+}

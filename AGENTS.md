@@ -194,7 +194,7 @@ const next = () => {
 Sentences come from the component list. For props, rules and examples use `get_component`, or `apps/docs/src/components/<Name>/<Name>.doc.ts`.
 
 <!-- ds:begin components -->
-The system has 142 components.
+The system has 143 components.
 
 ### Text and layout
 
@@ -318,6 +318,7 @@ The system has 142 components.
 ### Questions
 
 - `QuestionHeader`: The question sentence and the listen button that reads it.
+- `SceneCard`: The place of a talk: the city scene, the speaking neighbour and the listen button.
 - `LearningImage`: The large picture of a question or a text, with one sentence under it.
 - `ProcessFrames`: Shows the steps of a process frame by frame; the child can also put them in order.
 - `AnswerOption`: One option of a question; pressing it is answering.

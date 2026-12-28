@@ -1,6 +1,6 @@
 # TofyGo Design System
 
-> The design system of TofyGo, a free English app for children aged 8 and up. 142 components with the same names and props for React and React Native, 323 semantic design tokens, 227 icons and 16 motions of Tofy the bear.
+> The design system of TofyGo, a free English app for children aged 8 and up. 143 components with the same names and props for React and React Native, 324 semantic design tokens, 227 icons and 16 motions of Tofy the bear.
 
 The book is written in Turkish; code, props, tokens and child-facing copy are English. Every page below is raw Markdown.
 
@@ -141,6 +141,7 @@ Rules to know before writing anything:
 ## Components: Questions
 
 - [QuestionHeader](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/question-header.md): The question sentence and the listen button that reads it.
+- [SceneCard](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/scene-card.md): The place of a talk: the city scene, the speaking neighbour and the listen button.
 - [LearningImage](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/learning-image.md): The large picture of a question or a text, with one sentence under it.
 - [ProcessFrames](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/process-frames.md): Shows the steps of a process frame by frame; the child can also put them in order.
 - [AnswerOption](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/answer-option.md): One option of a question; pressing it is answering.
@@ -231,7 +232,7 @@ Rules to know before writing anything:
 - [Ekran okuyucu denetimi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/ekran-okuyucu.md): VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur.
 - [Performans](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/performans.md): Ekran önce açılır, süs sonra gelir. Her dosyanın bir boy sınırı var.
 - [Tokenlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/tokenlar.md): Bütün kararlar tek yerde. Bir değer değişir, iki platform birlikte değişir.
-- [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 323 anlamsal değer, adı ve karşılığıyla.
+- [Token listesi](https://kscarfi-goaltesting.github.io/TofyGo-design-system/temeller/token-listesi.md): Kodda ve tasarımda kullanılan 324 anlamsal değer, adı ve karşılığıyla.
 
 ## Hareket tarifleri
 
@@ -249,14 +250,14 @@ Rules to know before writing anything:
 
 ## Bileşenler
 
-- [Bütün bileşenler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/README.md): React ve React Native için aynı ad ve aynı prop'larla 142 bileşen.
+- [Bütün bileşenler](https://kscarfi-goaltesting.github.io/TofyGo-design-system/bilesenler/README.md): React ve React Native için aynı ad ve aynı prop'larla 143 bileşen.
 
 ## Örnek ekranlar
 
 - [Örnek ekranlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/README.md): Bileşenlerin bir araya gelmiş hâli. Kopyalayın, kendi verinizi koyun.
 - [Karşılama](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/karsilama.md): İlk iki dakika: tanış, şehrini seç, ilk damganı bas. Form ve hesap sorulmaz.
 - [Soru](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/soru.md): Dinleme görevi. Yanlışta önce yeniden dinlenir, sonra ipucu gelir, en son cevap gösterilir.
-- [Doğru ve henüz değil](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/cevap.md): Cevap anı. Sıra değişmez: önce renk, sonra işaret ve cümle, en son Tofy. Şıklar yerinden oynamaz.
+- [Doğru ve henüz değil](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/cevap.md): Cevap anı. Sıra değişmez: önce renk, sonra işaret ve cümle, en son Tofy. Sahne de şıklar da yerinden oynamaz.
 - [Konuşma](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/konusma.md): Konuşma görevi. Duyulmayan söz yanlış değildir: örnek yeniden çalar, sonra kelime parçalanır, sonra başka bir yol önerilir.
 - [Oyunlar](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/oyunlar.md): Ders bitince çocuk günün kelimeleriyle oynar. Her kart kendi sayfasını açar, oradan buraya dönülür.
 - [Pasaport](https://kscarfi-goaltesting.github.io/TofyGo-design-system/ekranlar/pasaport.md): Çocuğun üç sayfası: bugünkü şehir, pasaport ve yol. Kazanılan hiçbir şey eksilmez.

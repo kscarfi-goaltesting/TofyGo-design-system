@@ -138,10 +138,21 @@ function revealFocused(scroller: HTMLElement, pinnedPart: HTMLElement) {
   });
 }
 
+/** `[data-covers]` parçasının çubuğun üst kenarından taşan boyu. Hareket bunu değiştirmez; aradaki kutular da konumlu olabildiği için üst kenarlar çubuğa dek toplanır. */
+function riseOf(bar: HTMLElement): number {
+  let top = 0;
+  let part = bar.querySelector<HTMLElement>('[data-covers]');
+  while (part && part !== bar && bar.contains(part)) {
+    top += part.offsetTop;
+    part = part.offsetParent as HTMLElement | null;
+  }
+  return Math.max(0, -top);
+}
+
 /**
  * Alta yapışan çubuk kendi boyunu ölçer ve kayan kutuya bildirir: Tab ile gelinen öğe çubuğun arkasında kalmaz (WCAG 2.4.11).
  * Ekranın yarısından yüksek çubuk (büyük yazı, küçük ekran) yapışmaz, `data-loose` alır ve sayfanın sonunda durur.
- * `[data-covers]`: çubuğun kökünden yukarı taşan bir parçası varsa taşan boy da örtülür. Birden çok çubuğu taşıyan kap da böyle ölçülür.
+ * Çubuğun kökünden yukarı taşan parçası (`[data-covers]`) da örter. Birden çok çubuğu taşıyan kap da böyle ölçülür.
  */
 export function usePinned(ref: RefObject<HTMLElement | null>, enabled = true): void {
   useLayoutEffect(() => {
@@ -152,7 +163,7 @@ export function usePinned(ref: RefObject<HTMLElement | null>, enabled = true): v
       const height = bar.offsetHeight;
       const loose = height > scroller.clientHeight / 2;
       bar.toggleAttribute('data-loose', loose);
-      report(scroller, bar, loose || !height ? 0 : height - Math.min(0, bar.querySelector<HTMLElement>('[data-covers]')?.offsetTop ?? 0));
+      report(scroller, bar, loose || !height ? 0 : height + riseOf(bar));
     };
     measure();
     const reveal = () => revealFocused(scroller, bar);

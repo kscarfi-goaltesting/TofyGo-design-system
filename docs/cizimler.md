@@ -73,6 +73,7 @@ export function CityStamp({ city }: { city: CityName }) {
 | CityWindow | `loadCityView`, `cityViewBox`, `emblemWindow` | `cityViewSources`, `cityViewBox`, `emblemWindow` |
 | WordCard, FlashCard, MemoryTile, MatchPair, AnswerOption, GameCard | `loadWord`, `words` | `wordSources`, `words` |
 | HiddenObject | `loadScene` | `sceneSources` |
+| SceneCard | `loadScene`, `loadNeighbour` | `sceneSources`, `neighbourSources` |
 | LearningImage, ProcessFrames | Uygulamanın görseli; örnek için `loadTeachingPicture` | Örnek için `teachingSources` |
 | Surface | `emblemShape`, `loadPattern` | `emblemShape`, `patternSources` |
 | SkillProgress, Spinner, LoadingState | `emblemShape` | `emblemShape` |
@@ -173,7 +174,7 @@ Hazır görsel gerekiyorsa `loadEmblemWindow('empty' | 'tofy' | 'tofy-light-pad'
 - **Her zeminde aynı dosya çalışır.** Çevresinde krem kâğıt payı vardır.
 - **Saklı nesne oyununda** kâğıt payı nesneyi ele verir. Orada sahnenin içinde çizili nesneyi arat.
 
-Sekiz komşu, şehirlerde yaşayan insanlardır: `loadNeighbour`, `neighbourSources`. Kimse kostüm giymez, herkes bir işin ortasındadır.
+Sekiz komşu, şehirlerde yaşayan insanlardır: `loadNeighbour`, `neighbourSources`. Kimse kostüm giymez, herkes bir işin ortasındadır. Dinleme sorusunda konuşan odur: `SceneCard` onu şehrin sahnesine yerleştirir. Elindeki nesne sorunun cevabı olmasın.
 
 ## Soru görselleri
 
