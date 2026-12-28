@@ -7,7 +7,7 @@ import { CoachMarkTexts, ControlGroupContext, createStore, timing, useLatest, us
 import { characterMotions } from '@ds/motion';
 import { Button } from '../Button/Button.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
-import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
+import { useApp, useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { announce, moveFocus, useFocusWhenSeen } from '../internal/announce.ts';
 import { RowContext, useRowItem } from '../internal/container.tsx';
 import { Float } from '../internal/float.tsx';
@@ -257,6 +257,7 @@ interface BalloonProps extends Pick<CoreCoachMarkProps, 'message' | 'testID'> {
 
 function Balloon({ message, position, action, onPress, onClose, place, placement, closing, inside, testID, style, ref }: BalloonProps) {
   const preview = use(PreviewContext);
+  const { audience } = useApp();
   const t = useLitTokens(true);
   const window = useWindowDimensions();
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
@@ -303,7 +304,7 @@ function Balloon({ message, position, action, onPress, onClose, place, placement
   // Yanda durunca karakter öğeye bir adım yaklaşır: yazıyla arasında yer kalır, balonun eni değişmez.
   const step = side === 'start' ? token.gap : 0;
   // Yazı karakterin yanına sığmazsa üstüne çıkar: karakter her zaman balonun alt kenarına basar.
-  const trim = hasCharacter && characterMotions.point.trim;
+  const trim = hasCharacter && audience === 'child' && characterMotions.point.trim;
   const taken = trim ? figure * (1 - trim.start - trim.end) + token.gap : 0;
   const stacked = limit - 2 * (token.padding + line) - taken < token.wordsWidth * textScale(token.type.fontSize, window.fontScale);
   const balloon = (

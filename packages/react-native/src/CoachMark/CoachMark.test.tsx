@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { AccessibilityInfo, BackHandler, Platform, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { hasCharacter } from '@ds/brand';
 import { resetWarnings } from '@ds/core';
 import { ListenIcon } from '@ds/icons';
 import { escapeOf } from '../../test/escape-of.ts';
@@ -132,6 +133,17 @@ describe('CoachMark', () => {
     await settle(screen);
     const [halo] = screen.container.queryAll((node) => styleOf(node).width === 160 + 2 * 8);
     expect(styleOf(halo!).borderRadius).toBe(around);
+  });
+
+  it('karakter çocuk ekranında durur, yetişkin ekranında yoktur', async () => {
+    placeAt(200, 200);
+    for (const audience of ['child', 'adult'] as const) {
+      const screen = await render(mark(), { audience });
+      await settle(screen);
+      // Duran karesi hemen, hareketi biraz sonra gelir.
+      expect(JSON.stringify(screen.toJSON()).includes('"type":"Image"')).toBe(hasCharacter && audience === 'child');
+      await screen.unmount();
+    }
   });
 
   it('kayan ekranda öğeyi izler; öğe pencereden çıkınca kapanır, dönünce geri gelir', async () => {

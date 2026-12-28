@@ -1,6 +1,7 @@
 import { use, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react';
 import { hasCharacter } from '@ds/brand';
 import { CoachMarkTexts, ControlGroupContext, createStore, timing, useMessages, usePresence, useStore, warnOnce, type CoachMarkProps as CoreCoachMarkProps, type Placement } from '@ds/core';
+import { useApp } from '../AppProvider/context.ts';
 import { Button } from '../Button/Button.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { Announce } from '../internal/announce.tsx';
@@ -90,6 +91,7 @@ let handed = false;
 
 export function CoachMark({ children, open, onOpenChange, message, step, onNext, placement = 'bottom', testID, className, id, ref }: CoachMarkProps) {
   const messages = useMessages(CoachMarkTexts);
+  const { audience } = useApp();
   const preview = use(PreviewContext);
   const reduced = useReducedMotion();
   const messageId = useId();
@@ -210,7 +212,7 @@ export function CoachMark({ children, open, onOpenChange, message, step, onNext,
       data-testid={testID}
     >
       <div className="ds-coach-mark__balloon">
-        {hasCharacter && (
+        {hasCharacter && audience === 'child' && (
           <div className="ds-coach-mark__character" style={trimOf('point')}>
             <CharacterStage motion="point" size="sm" alt="" paused={preview} delay={timing.answerBar} />
           </div>
