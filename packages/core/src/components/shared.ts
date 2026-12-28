@@ -62,6 +62,12 @@ export interface SharedAudio {
   replay: (speed?: 'normal' | 'slow') => void;
   /** Hızı değiştirir; `audioRates[0]` yavaş dinlemedir. Sesin perdesi değişmez. */
   setRate: (rate: number) => void;
+  /** Bulunduğu saniye. Hız değişse de kaydın kendi saniyesidir. */
+  position?: number | undefined;
+  /** Toplam saniye; daha bilinmiyorsa `null`. */
+  duration?: number | null | undefined;
+  /** Çalma hızı: 1 olağan, 0,75 yavaş. */
+  rate?: number | undefined;
 }
 
 /** Her bileşende bulunan prop'lar. */

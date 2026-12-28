@@ -11,7 +11,7 @@ import { FaceBadge, faceState, WordFace } from '../internal/word-face.tsx';
 
 export interface WordCardProps extends CoreWordCardProps, NativeProps {}
 
-export function WordCard({ text, word, source, onPress, status = 'idle', audio, size = 'md', testID, style, ref }: WordCardProps) {
+export function WordCard({ text, word, source, onPress, status = 'idle', audio, parts, spokenPart, size = 'md', testID, style, ref }: WordCardProps) {
   const messages = useMessages(WordCardTexts);
   const lit = status === 'correct' || status === 'not-yet';
   const t = useLitTokens(lit);
@@ -41,7 +41,7 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
   const inside = (
     <Lit on={lit}>
       <StateLayer {...faceState(t, mark)} radius={token.radius} boxLine={line} />
-      <WordFace text={text} word={word} source={source} size={size} speaking={sound.speaking} spot={!lit} />
+      <WordFace text={text} word={word} source={source} size={size} speaking={sound.speaking} spot={!lit} parts={parts} spokenPart={spokenPart} />
     </Lit>
   );
   return (

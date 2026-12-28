@@ -2,7 +2,7 @@ import type { ComponentDoc } from '../../doc.ts';
 
 export default {
   summary: 'Bir kelimenin her oyunda aynı duran kartı: çizim üstte ve büyük, kelime altında.',
-  when: ['Yeni bir kelime tanıtılırken.', 'Çocuk çizimler arasından bir kelime seçecekse.', 'Ders sonunda öğrenilen kelimeler gösterilirken.'],
+  when: ['Yeni bir kelime tanıtılırken.', 'Çocuk çizimler arasından bir kelime seçecekse.', 'Ders sonunda öğrenilen kelimeler gösterilirken.', 'Söylenemeyen kelime hecelerine ayrılacaksa.'],
   whenNot: [
     { text: 'Kart dönüp arkasında anlamını gösterecekse', use: 'FlashCard' },
     { text: 'Bir sorunun şıklarıysa', use: 'AnswerGroup' },
@@ -25,6 +25,8 @@ export default {
   behavior: [
     { topic: 'Dar kap', text: 'Kart kabını doldurur, çizim onunla küçülür. Geniş kapta `md` 240, `lg` 400 px’te durur.' },
     { topic: 'Uzun kelime', text: 'Kelime alt satıra iner, kesilmez. Aynı sıradaki kartların çizimleri hizalı kalır.' },
+    { topic: 'Parçalarına ayrılınca', text: '`parts` verilince kelime yerinde ayrılır, kaldırılınca birleşir. Kartın boyu ve çizimin yeri değişmez; parçalar sığmazsa harf küçülür.' },
+    { topic: 'Duyulan parça', text: '`spokenPart` hangi parçanın duyulduğunu söyler, o parça sarıdır. Sesin yerinden `useSpokenPart` hesaplar: süre verilmezse kayıt harf sayısına bölünür.' },
     { topic: 'Boş hâl', text: 'Çizim yoksa kelime kartın ortasında durur.' },
     { topic: 'Sonuç', text: 'Seçili, doğru ve "henüz değil" işareti sağ üst köşeye basılır. Kartın boyu değişmez. Kart darsa ya da yazı büyükse yalnızca ikonu kalır.' },
     { topic: 'Hata hâli', text: 'Ses gelmezse butonun altında “No sound right now. Try again.” yazar. Çocuk yeniden dokunur.' },
@@ -34,6 +36,8 @@ export default {
     moments: [
       { when: 'Basınca', what: 'Kart 2 px iner ve bir ton koyulaşır, bırakınca döner.', tokens: ['motion.press-in', 'motion.press-out'] },
       { when: 'Kelime çalarken', what: 'Çizim hafifçe kalkar, ses bitince yerine basar.', tokens: ['motion.lift', 'motion.press-in'] },
+      { when: 'Kelime parçalanınca', what: 'Harfler bütün kelimenin yerinden ayrılır, zeminleri belirir. Birleşince aynı yere döner.', tokens: ['motion.place', 'motion.fade'] },
+      { when: 'Parça duyulunca', what: 'Vurgu rengi o parçaya geçer. Hiçbir şey yerinden oynamaz.', tokens: ['motion.state'] },
       { when: 'Durum değişince', what: 'Zemin rengi gelir, işaret eğik basılıp düz oturur.', tokens: ['motion.state', 'motion.check'] },
     ],
   },
@@ -50,7 +54,7 @@ export default {
       { keys: 'Enter ya da Boşluk', does: 'Kartı seçer ya da kelimeyi çalar.' },
     ],
     says: ['umbrella, button', 'umbrella Picked, button', 'Listen: umbrella, button'],
-    notes: ['Çizim ayrıca okunmaz: kelime zaten altında yazar.', 'Basılan kartta kelimeyi yalnızca buton söyler, kartın içi ikinci kez okunmaz.', 'Durum renkten başka işaret ve kelimeyle de söylenir.', 'Native’de çalıcıyı uygulama verir: `AppProvider` içindeki `createAudio`.'],
+    notes: ['Çizim ayrıca okunmaz: kelime zaten altında yazar.', 'Parçalarına ayrılan kelimeyi okuyucu hep bütün okur.', 'Basılan kartta kelimeyi yalnızca buton söyler, kartın içi ikinci kez okunmaz.', 'Durum renkten başka işaret ve kelimeyle de söylenir.', 'Native’de çalıcıyı uygulama verir: `AppProvider` içindeki `createAudio`.'],
   },
-  related: ['FlashCard', 'MemoryTile', 'MatchPair', 'AnswerGroup'],
+  related: ['FlashCard', 'MemoryTile', 'MatchPair', 'SpeakButton', 'AnswerGroup'],
 } satisfies ComponentDoc;

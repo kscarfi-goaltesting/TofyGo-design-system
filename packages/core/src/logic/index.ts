@@ -1,5 +1,6 @@
 export * from './answer-flow.ts';
 export * from './audio-player.ts';
+export * from './beside.ts';
 export * from './calendar-view.ts';
 export * from './carousel.ts';
 export * from './celebration.ts';
@@ -81,3 +82,4 @@ export * from './typed-value.ts';
 export * from './upload-text.ts';
 export * from './visited-days.ts';
 export * from './word-fit.ts';
+export * from './word-parts.ts';

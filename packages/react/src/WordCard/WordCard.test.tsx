@@ -1,5 +1,5 @@
 import { wordNames } from '@ds/art';
-import type { AudioAdapter, AudioAdapterEvent, CreateAudio } from '@ds/core';
+import { timing, type AudioAdapter, type AudioAdapterEvent, type CreateAudio } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
@@ -221,5 +221,105 @@ describe('WordCard', () => {
     await expect.poll(lifted).toBe(0);
     expect(calls).toContain('dispose');
     expect(card.isConnected).toBe(true);
+  });
+});
+
+describe('parçalarına ayrılan kelime', () => {
+  const parts = ['um', 'brel', 'la'];
+  /** 390 piksellik telefondaki kart. */
+  const Card = ({ text = 'umbrella', inline = 342, ...props }: { text?: string; inline?: number; parts?: readonly string[]; spokenPart?: number | null }) => (
+    <div style={{ inlineSize: inline }}>
+      <WordCard text={text} word="umbrella" size="lg" {...props} />
+    </div>
+  );
+  const rect = (container: Element, part: string) => container.querySelector(part)!.getBoundingClientRect();
+  const all = (container: Element) => [...container.querySelectorAll<HTMLElement>('.ds-word-face__part')];
+  /** Harflerin kendisinin iki ucu: kutunun payı sayılmaz. */
+  const ends = (...elements: Element[]) => {
+    const range = document.createRange();
+    const boxes = elements.map((element) => (range.selectNodeContents(element.firstChild!), range.getBoundingClientRect()));
+    return [Math.min(...boxes.map((box) => box.left)), Math.max(...boxes.map((box) => box.right))] as const;
+  };
+
+  it('kelime yerinde ayrılır: kartın ve çizimin yeri değişmez, okuyucu kelimeyi bütün okur', async () => {
+    const { container, getByRole, update } = await render(<Card />);
+    const places = () => ['.ds-word-card', '.ds-word-face__art', '.ds-word-face__text'].map((part) => rect(container, part).toJSON());
+    const before = places();
+    await update(<Card parts={parts} />);
+    expect(places()).toEqual(before);
+    expect(all(container).map((part) => part.textContent)).toEqual(parts);
+    await expect.element(getByRole('article', { name: 'umbrella', exact: true })).toBeVisible();
+    expect(container.querySelector('.ds-word-face__parts')!.getAttribute('aria-hidden')).toBe('true');
+    await expectNoAxeProblems(container);
+    await update(<Card />);
+    await expect.poll(() => all(container)).toEqual([]);
+    expect(container.querySelector('.ds-word-face__text')!.textContent).toBe('umbrella');
+    expect(places()).toEqual(before);
+  });
+
+  it('parçalar bütün kelimenin harflerinin üstünden başlar: yazı bir karede zıplamaz', async () => {
+    for (const [text, split] of [['umbrella', parts], ['watermelon', ['wa', 'ter', 'mel', 'on']]] as const) {
+      const { container, unmount, update } = await render(<Card text={text} />);
+      const whole = ends(container.querySelector('.ds-word-face__text')!);
+      await update(<Card text={text} parts={split} />);
+      for (const motion of container.querySelector('.ds-word-face__parts')!.getAnimations({ subtree: true })) {
+        motion.pause();
+        motion.currentTime = 0;
+      }
+      ends(...all(container)).forEach((edge, index) => expect(Math.abs(edge - whole[index]!), text).toBeLessThan(1.5));
+      await unmount();
+    }
+  });
+
+  it('parçalar karta sığar: hece arttıkça harf küçülür, karttan taşmaz', async () => {
+    const sizes: number[] = [];
+    for (const [text, split] of [['umbrella', parts], ['watermelon', ['wa', 'ter', 'mel', 'on']], ['hippopotamus', ['hip', 'po', 'pot', 'a', 'mus']]] as const) {
+      const { container, unmount } = await render(<Card text={text} parts={split} />);
+      await vi.waitFor(() => expect(container.getAnimations({ subtree: true }).filter((one) => one instanceof CSSAnimation && one.playState === 'running')).toEqual([]));
+      const card = rect(container, '.ds-word-card');
+      const boxes = all(container).map((part) => part.getBoundingClientRect());
+      expect(boxes[0]!.left, text).toBeGreaterThanOrEqual(card.left + 24);
+      expect(boxes.at(-1)!.right, text).toBeLessThanOrEqual(card.right - 24);
+      boxes.slice(1).forEach((box, index) => expect(box.left - boxes[index]!.right, text).toBeCloseTo(4, 0));
+      sizes.push(parseFloat(getComputedStyle(all(container)[0]!).fontSize));
+      await unmount();
+    }
+    expect(sizes[0]).toBe(36);
+    expect(sizes[1]).toBeLessThan(36);
+    expect(sizes[2]).toBeLessThanOrEqual(sizes[1]!);
+    expect(sizes[2]).toBeGreaterThan(26);
+  });
+
+  it('duyulan parça vurgu rengindedir; koyu temada da üstündeki yazı koyudur', async () => {
+    const { container, update } = await render(<Card parts={parts} spokenPart={1} />, { theme: 'dark' });
+    const lit = () => all(container).map((part) => getComputedStyle(part, '::after').opacity);
+    await expect.poll(lit).toEqual(['0', '1', '0']);
+    const tokens = getTokens();
+    expect(getComputedStyle(all(container)[1]!, '::after').backgroundColor).toBe(rgbOf(tokens.tone.accent.surface));
+    expect(getComputedStyle(all(container)[1]!).color).toBe(rgbOf(tokens.text.default));
+    expect(getComputedStyle(all(container)[0]!).color).not.toBe(rgbOf(tokens.text.default));
+    await update(<Card parts={parts} spokenPart={null} />);
+    await expect.poll(lit).toEqual(['0', '0', '0']);
+  });
+
+  it('sağdan sola sayfada da soldan başlar', async () => {
+    const { container } = await render(
+      <div dir="rtl">
+        <Card parts={parts} />
+      </div>,
+    );
+    const lefts = all(container).map((part) => part.getBoundingClientRect().left);
+    expect(lefts).toEqual([...lefts].sort((one, other) => one - other));
+  });
+
+  it('azaltılmış harekette yol almaz, zemini belirir; tek parça ayrılmış sayılmaz', async () => {
+    const { container, update } = await render(<Card />, { motion: 'reduce' });
+    await update(<Card parts={parts} />);
+    const row = container.querySelector('.ds-word-face__parts')!;
+    const moving = row.getAnimations({ subtree: true }).filter((one): one is CSSAnimation => one instanceof CSSAnimation && Number(one.effect!.getComputedTiming().activeDuration) > 0);
+    expect(new Set(moving.map((one) => one.animationName))).toEqual(new Set(['ds-fade']));
+    expect(Math.max(...moving.map((one) => Number(one.effect!.getComputedTiming().duration)))).toBe(timing.reduced);
+    await update(<Card parts={['umbrella']} />);
+    await expect.poll(() => all(container)).toEqual([]);
   });
 });

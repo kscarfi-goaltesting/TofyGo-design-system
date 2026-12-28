@@ -35,6 +35,37 @@
         "$value": "{type.word}"
       }
     },
+    "part": {
+      "$description": "Kelimenin kartta ayrılan parçası: um, brel, la",
+      "padding": {
+        "$type": "dimension",
+        "$value": "{inner.sm}"
+      },
+      "padding-tight": {
+        "$type": "dimension",
+        "$value": "{inner.xs}",
+        "$description": "Beş ve daha çok parçada: önce boşluk küçülür, sonra harf"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{inner.xs}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control.sm}"
+      },
+      "fill": {
+        "default": {
+          "$type": "color",
+          "$value": "{fill.neutral.default}"
+        },
+        "spoken": {
+          "$type": "color",
+          "$value": "{tone.accent.surface}",
+          "$description": "Şu an duyulan parça. İçi açık mod sayılır"
+        }
+      }
+    },
     "message": {
       "$type": "dimension",
       "$value": "{ref.size.56}",

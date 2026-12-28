@@ -44,11 +44,84 @@
 }
 
 .ds-word-face__text {
+  position: relative;
   max-inline-size: 100%;
   /* token-dışı: yazı boyu token'dan gelir, kelime karta sığmazsa sığacağı kadar küçülür */
   font-size: min(1em, 100cqi / var(--_longest));
   overflow-wrap: anywhere;
   transition: opacity var(--ds-motion-fade);
+}
+
+/* Parçalarına ayrılan kelime: bütünü yerinde durur ve okunur ama görünmez, parçalar onun üstündedir. */
+.ds-word-face__whole {
+  opacity: 0;
+}
+
+.ds-word-face__parts {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: var(--ds-word-face-part-gap);
+  align-items: center;
+  justify-content: center;
+  /* İngilizce kelime sağdan sola sayfada da soldan başlar. */
+  direction: ltr;
+  /* token-dışı: yazı boyu token'dan gelir; parçalar ve araları karta sığmazsa sığacağı kadar küçülür */
+  font-size: min(1em, (100cqi - var(--_count) * var(--_step) + var(--ds-word-face-part-gap)) / var(--_longest));
+  white-space: nowrap;
+  --_from: scale(var(--_whole, 1));
+  --_padding: var(--ds-word-face-part-padding);
+  --_step: calc(2 * var(--_padding) + var(--ds-word-face-part-gap));
+}
+
+.ds-word-face__parts:where([data-tight]) {
+  --_padding: var(--ds-word-face-part-padding-tight);
+}
+
+.ds-word-face__part {
+  position: relative;
+  isolation: isolate;
+  padding-inline: var(--_padding);
+  color: var(--ds-text-default);
+  /* Parçanın bütün kelimedeki yerine uzaklığı. */
+  --_from: translateX(calc(((var(--_count) - 1) / 2 - var(--_index)) * var(--_step)));
+}
+
+/* Harfler bütün kelimenin yerinden ayrılır, birleşince oraya döner. */
+.ds-word-face__parts,
+.ds-word-face__part {
+  animation: ds-rise var(--ds-motion-place);
+  transition: transform var(--ds-motion-place);
+}
+
+.ds-word-face__parts:where([data-phase='closing']),
+.ds-word-face__parts:where([data-phase='closing']) .ds-word-face__part {
+  transform: var(--_from);
+}
+
+/* Altta parçanın kendi zemini, üstünde duyulunca beliren vurgu. */
+.ds-word-face__part::before,
+.ds-word-face__part::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: var(--ds-word-face-part-radius);
+  transition: opacity var(--ds-motion-state);
+}
+
+.ds-word-face__part::before {
+  background-color: var(--ds-word-face-part-fill-default);
+  animation: ds-fade var(--ds-motion-fade);
+}
+
+.ds-word-face__part::after {
+  background-color: var(--ds-word-face-part-fill-spoken);
+}
+
+.ds-word-face__part:where(:not([data-lit]))::after,
+.ds-word-face__parts:where([data-phase='closing']) .ds-word-face__part::before {
+  opacity: 0;
 }
 
 .ds-word-face:where([data-quiet]) .ds-word-face__art {
@@ -193,5 +266,13 @@
 @media (forced-colors: active) {
   .ds-face-badge__pill {
     border: var(--ds-line-width-control) solid Highlight;
+  }
+
+  .ds-word-face__part::before {
+    border: var(--ds-line-width-control) solid CanvasText;
+  }
+
+  .ds-word-face__part::after {
+    border: var(--ds-line-width-selected) solid Highlight;
   }
 }

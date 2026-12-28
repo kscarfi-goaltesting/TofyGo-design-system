@@ -20,6 +20,13 @@ export interface WordCardProps extends CommonProps {
   status?: WordCardStatus | undefined;
   /** Kelimenin sesi. Verilirse kartta dinle butonu çıkar. */
   audio?: AudioSource | undefined;
+  /**
+   * Kelimenin parçaları: `['um', 'brel', 'la']`. Verilince kelime yerinde parçalarına ayrılır, kaldırılınca birleşir; kartın boyu değişmez.
+   * Ekran okuyucu kelimeyi hep bütün okur.
+   */
+  parts?: readonly string[] | undefined;
+  /** Şu an duyulan parçanın sırası, sıfırdan sayılır. O parça vurgu renginde durur. Sesin yerinden `useSpokenPart` hesaplar. */
+  spokenPart?: number | null | undefined;
   /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: WordCardSize | undefined;
 }

@@ -194,11 +194,14 @@ export function useAudioPlayer(options: AudioPlayerOptions) {
 }
 
 /** Çalıcının ekrana verilen yüzü. Dinle butonu kendi sesini de, `useAudio`'nun sesini de böyle okur. */
-export function toSharedAudio({ phase, isBusy, play, pause, toggle, seek, setRate }: ReturnType<typeof useAudioPlayer>): SharedAudio {
+export function toSharedAudio({ phase, position, duration, rate, isBusy, play, pause, toggle, seek, setRate }: ReturnType<typeof useAudioPlayer>): SharedAudio {
   return {
     playing: phase === 'playing',
     loading: phase === 'loading',
     failed: phase === 'error',
+    position,
+    duration,
+    rate,
     play,
     pause,
     toggle,
