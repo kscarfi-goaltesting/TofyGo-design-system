@@ -1,4 +1,4 @@
-import { AccessibilityInfo, StyleSheet, Text as NativeText } from 'react-native';
+import { AccessibilityInfo, Appearance, StatusBar, StyleSheet, Text as NativeText } from 'react-native';
 import { act, render as renderAlone } from '@testing-library/react-native';
 import { useMoment, type CreateAudio } from '@ds/core';
 import { getTokens, overrideColors } from '@ds/tokens/native';
@@ -41,6 +41,38 @@ describe('AppProvider', () => {
     expect(colorOf(getByText('Outer'))).toBe(dark);
     // Yoğun zeminde ikinci yazı tonu da ana metnin rengindedir.
     expect(colorOf(getByText('Inner'))).toBe(light);
+  });
+
+  it('saat ve pil kökün zemininde okunur: tema değişince renk de değişir, iç kapsam dokunmaz, uygulamanın içerideki rengi geçerlidir', async () => {
+    const [set, changed] = [jest.spyOn(StatusBar, 'pushStackEntry'), jest.spyOn(StatusBar, 'replaceStackEntry')];
+    const colors = (calls: typeof set | typeof changed) => calls.mock.calls.splice(0).map((call) => (call.at(-1) as { barStyle?: string }).barStyle);
+    const at = (theme: 'light' | 'dark', inside = <Text>hello</Text>) => (
+      <AppProvider theme={theme}>
+        <AppProvider theme={theme === 'dark' ? 'light' : 'dark'}>{inside}</AppProvider>
+      </AppProvider>
+    );
+    const { rerender, unmount } = await renderAlone(at('light'));
+    expect(colors(set)).toEqual(['dark-content']);
+    await rerender(at('dark'));
+    expect(colors(changed).at(-1)).toBe('light-content');
+    await unmount();
+    await renderAlone(at('light', <StatusBar barStyle="light-content" />));
+    expect(colors(set)).toEqual(['dark-content', 'light-content']);
+    set.mockRestore();
+    changed.mockRestore();
+  });
+
+  it('tema telefona bırakılınca saat ve pil telefonun temasına uyar', async () => {
+    const [set, changed] = [jest.spyOn(StatusBar, 'pushStackEntry'), jest.spyOn(StatusBar, 'replaceStackEntry')];
+    const listen = jest.spyOn(Appearance, 'addChangeListener');
+    await renderAlone(<AppProvider>{null}</AppProvider>);
+    expect(set.mock.calls.at(-1)![0].barStyle).toBe('dark-content');
+    const tell = listen.mock.calls.at(-1)![0];
+    await act(async () => tell({ colorScheme: 'dark' }));
+    expect(changed.mock.calls.at(-1)!.at(-1)).toMatchObject({ barStyle: 'light-content' });
+    await act(async () => tell({ colorScheme: 'light' }));
+    expect(changed.mock.calls.at(-1)!.at(-1)).toMatchObject({ barStyle: 'dark-content' });
+    for (const spy of [set, changed, listen]) spy.mockRestore();
   });
 
   it('iç kapsam sesi ve kitleyi dıştan alır', async () => {

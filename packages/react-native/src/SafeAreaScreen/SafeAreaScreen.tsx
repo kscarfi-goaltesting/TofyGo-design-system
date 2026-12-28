@@ -9,13 +9,11 @@ import { useEdges } from '../internal/edges.ts';
 import { noRing, useScrollRing } from '../internal/focus-ring.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useReveal } from '../internal/reveal.ts';
-import { BarContext, PressedPartContext, RevealContext, ScreenContext, useWindowInsets, WindowInsetsContext, type PressedPart } from '../internal/screen.ts';
+import { BarContext, PressedPartContext, RevealContext, ScreenContext, statusBar, useWindowInsets, WindowInsetsContext, type PressedPart } from '../internal/screen.ts';
 
 export interface SafeAreaScreenProps extends CoreSafeAreaScreenProps, NativeProps {}
 
 const none: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
-/** Saat ve pil, temasını kendi seçen zeminde okunan renktedir. Öteki zeminlerde rengi uygulama verir. */
-const statusBar = { light: 'dark-content', dark: 'light-content' } as const;
 
 export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, banner, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
   const t = useTokens();
@@ -40,6 +38,7 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, b
 
   return (
     <WindowInsetsContext value={windowInsets}>
+      {/* Temasını kendi seçen zemin saatin ve pilin rengini de seçer. Öteki zeminlerde kökün verdiği renk kalır. */}
       {ground && <StatusBar barStyle={statusBar[ground]} />}
       <Surface ref={ref} testID={testID} tone={tone} emblem={emblem} city={city} padding="none" fill style={[styles.screen, style]}>
         {/* Mutlak durur: Surface'in içi içeriğiyle uzar, burada boyu ekrandır ve uzun içerik kayar. */}

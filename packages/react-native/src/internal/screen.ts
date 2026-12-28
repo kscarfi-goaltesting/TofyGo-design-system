@@ -5,6 +5,9 @@ import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-c
 import { useTokens } from '../AppProvider/context.ts';
 import type { Reveal } from './reveal.ts';
 
+/** Saatin ve pilin rengi, altındaki zeminin temasına göre. */
+export const statusBar = { light: 'dark-content', dark: 'light-content' } as const;
+
 /** SafeAreaScreen bıraktığı payı içeridekine sıfır gösterir. Pencerenin gerçek payı burada kalır. */
 export const WindowInsetsContext = createContext<EdgeInsets | null>(null);
 
