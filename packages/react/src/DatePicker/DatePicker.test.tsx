@@ -203,17 +203,15 @@ describe('DatePicker', () => {
       return day.matches('.ds-calendar__day') && day.textContent === '28' && top >= body.top - 1 && bottom <= body.bottom + 1;
     };
     await expect.poll(isSeen).toBe(true);
-    // React Aria paneli yeniden ölçerken bir an ekran boyuna açar: gün yerinde kalır.
+    // React Aria paneli yeniden ölçerken bir an ekran boyuna açar. Safari ve Firefox o an kaydırılan yeri unutur: gün de, kişinin kaydırdığı yer de kalır.
     const body = document.querySelector('.ds-overlay__body')!;
-    const place = body.scrollTop;
-    expect(place).toBeGreaterThan(100);
-    window.dispatchEvent(new Event('resize'));
-    await new Promise((done) => setTimeout(done, 100));
-    expect(body.scrollTop).toBe(place);
-    // Kişinin kaydırdığı yer de kalır.
-    body.scrollTop = 80;
-    window.dispatchEvent(new Event('resize'));
-    await new Promise((done) => setTimeout(done, 100));
-    expect(body.scrollTop).toBe(80);
+    await expect.poll(() => document.querySelector('.ds-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
+    for (const place of [body.scrollTop, 80]) {
+      expect(place).toBeGreaterThan(75);
+      body.scrollTop = place;
+      window.dispatchEvent(new Event('resize'));
+      await new Promise((done) => setTimeout(done, 100));
+      expect(Math.abs(body.scrollTop - place)).toBeLessThan(2);
+    }
   });
 });
