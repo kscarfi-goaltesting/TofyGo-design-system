@@ -16,6 +16,8 @@ export interface DocGlobals {
   /** Renk görüşü. Storybook'un kendi `vision` ayarıyla karışmasın diye adı ayrıdır. */
   sight?: string;
   text?: string;
+  /** Ses ve titreşim. Kapalı başlar. */
+  sound?: 'off' | 'on';
 }
 
 const GlobalsContext = createContext<DocGlobals>({ platform: 'web', theme: 'light', audience: 'child', contrast: 'normal', motion: 'auto', locale: 'en' });

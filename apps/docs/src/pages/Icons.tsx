@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo, useState } from 'react';
+import { Fragment, useDeferredValue, useId, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react';
 import * as icons from '@ds/icons';
 import type { IconData } from '@ds/icons';
 import { iconCategories, iconMeta, type IconMeta } from '@ds/icons/meta';
@@ -13,13 +13,16 @@ const drawing = (meta: IconMeta) => (icons as unknown as Record<string, IconData
 const sources = { brand: 'TofyGo çizimi', solar: 'Solar Bold', new: 'Yeni çizim' };
 const plain = (text: string) => text.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
 
+/** Kaynaktaki her hareket ve onu oynayan ilk ikon. */
+const motions = Object.entries(icons.iconMotions).map(([name, { duration }]) => ({ name, duration, meta: iconMeta.find((meta) => meta.motion === name)! }));
+
 /** İkon üstüne gelince ya da odaklanınca kendi hareketini bir kez oynar. */
-function Tile({ meta, size, picked, onPick }: { meta: IconMeta; size: 'sm' | 'md' | 'lg'; picked: boolean; onPick: () => void }) {
+function Tile({ meta, size, detail, onPick }: { meta: IconMeta; size: 'sm' | 'md' | 'lg'; detail: string | undefined; onPick: (top: number) => void }) {
   const [turn, setTurn] = useState(0);
   const play = () => meta.motion && setTurn((count) => count + 1);
   return (
     <li>
-      <button type="button" className="doc-icon" aria-pressed={picked} onClick={onPick} onPointerEnter={play} onFocus={play}>
+      <button type="button" className="doc-icon" aria-expanded={Boolean(detail)} aria-controls={detail} onClick={({ currentTarget }) => onPick(currentTarget.getBoundingClientRect().top)} onPointerEnter={play} onFocus={play}>
         <Icon icon={drawing(meta)} size={size} playKey={turn} />
         <span>{meta.name}</span>
       </button>
@@ -27,11 +30,36 @@ function Tile({ meta, size, picked, onPick }: { meta: IconMeta; size: 'sm' | 'md
   );
 }
 
-function Picked({ meta }: { meta: IconMeta }) {
+/** Hareketi oynatan karo. Fareyle üstüne gelmek yeter; parmakla ve klavyeyle basınca oynar. */
+function MotionTile({ name, duration, meta }: (typeof motions)[number]) {
+  const [turn, setTurn] = useState(0);
+  const play = () => setTurn((count) => count + 1);
+  return (
+    <li>
+      <button type="button" className="doc-icon" onClick={play} onPointerEnter={({ pointerType }) => pointerType === 'mouse' && play()}>
+        <Icon icon={drawing(meta)} size="lg" playKey={turn} />
+        <span>{name}</span>
+        <span>{duration} ms</span>
+      </button>
+    </li>
+  );
+}
+
+/** Escape kapatır, odak ikona döner. */
+function Detail({ meta, id, onClose, ref }: { meta: IconMeta; id: string; onClose: () => void; ref: Ref<HTMLLIElement> }) {
   const [turn, setTurn] = useState(0);
   const code = `import { ${meta.exportName} } from '@ds/icons';\n\n<Icon icon={${meta.exportName}} />`;
   return (
-    <aside className="doc-icon-detail" aria-label={`${meta.name} ikonu`}>
+    <li
+      className="doc-icon-detail"
+      id={id}
+      ref={ref}
+      onKeyDown={({ key, currentTarget }) => {
+        if (key !== 'Escape') return;
+        currentTarget.previousElementSibling?.querySelector('button')?.focus();
+        onClose();
+      }}
+    >
       <div className="doc-icon-grid" aria-hidden="true">
         <svg className="doc-icon-grid__lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.06">
           <path d={Array.from({ length: 25 }, (_, at) => `M${at} 0V24M0 ${at}H24`).join('')} />
@@ -44,7 +72,7 @@ function Picked({ meta }: { meta: IconMeta }) {
         <p>
           {sources[meta.source]}. {meta.childAllowed ? 'Çocuk ekranında kullanılabilir.' : 'Yalnızca yetişkin ekranında.'} {meta.motion && `Hareketi: ${meta.motion}.`}
         </p>
-        <CodeText text={code} className="doc-icon-detail__code" />
+        <CodeText text={code} />
         <div className="doc-switchrow">
           <CopyButton text={code} />
           {meta.motion && (
@@ -57,7 +85,7 @@ function Picked({ meta }: { meta: IconMeta }) {
           </a>
         </div>
       </div>
-    </aside>
+    </li>
   );
 }
 
@@ -65,7 +93,18 @@ function Finder() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [size, setSize] = useState<'sm' | 'md' | 'lg'>('md');
-  const [picked, setPicked] = useState<IconMeta>(() => iconMeta.find((meta) => meta.name === 'listen') ?? iconMeta[0]!);
+  const [picked, setPicked] = useState<string>();
+  const detailId = useId();
+  const detail = useRef<HTMLLIElement>(null);
+  /** Dokunulan karonun ekrandaki yeri. */
+  const touched = useRef(0);
+  // Yukarıdaki ayrıntı kapanınca karo parmağın altında kalır, sonra yeni ayrıntının tamamı ekrana alınır.
+  useLayoutEffect(() => {
+    const tile = detail.current?.previousElementSibling;
+    if (!tile) return;
+    window.scrollBy(0, tile.getBoundingClientRect().top - touched.current);
+    detail.current?.scrollIntoView({ block: 'nearest' });
+  }, [picked]);
   const text = plain(useDeferredValue(query));
   const found = useMemo(
     () => iconMeta.filter((meta) => (category === 'all' || meta.category === category) && (!text || [meta.name, ...meta.tags.tr, ...meta.tags.en].some((word) => plain(word).includes(text)))),
@@ -90,11 +129,24 @@ function Finder() {
         />
       </div>
       <p>{found.length} ikon</p>
-      <Picked key={picked.name} meta={picked} />
       <ul className="doc-icons">
-        {found.map((meta) => (
-          <Tile key={meta.name} meta={meta} size={size} picked={meta.name === picked.name} onPick={() => setPicked(meta)} />
-        ))}
+        {found.map((meta) => {
+          const open = meta.name === picked;
+          return (
+            <Fragment key={meta.name}>
+              <Tile
+                meta={meta}
+                size={size}
+                detail={open ? detailId : undefined}
+                onPick={(top) => {
+                  touched.current = top;
+                  setPicked(open ? undefined : meta.name);
+                }}
+              />
+              {open && <Detail meta={meta} id={detailId} ref={detail} onClose={() => setPicked(undefined)} />}
+            </Fragment>
+          );
+        })}
       </ul>
     </div>
   );
@@ -110,7 +162,7 @@ export function IconsPage() {
         </Hero>
       }
     >
-      <Section id="bul" title="İkon bul">
+      <Section id="bul" title="İkon bul" lead="Bir ikona dokunun: adı, kodu ve SVG dosyası hemen altında açılır.">
         <Finder />
       </Section>
 
@@ -124,7 +176,12 @@ export function IconsPage() {
         />
       </Section>
 
-      <Section id="hareket" title="İkonun küçük hareketi" lead="Dokuz hareket var. Bir kez oynar, en çok 420 ms sürer.">
+      <Section id="hareket" title="İkonun küçük hareketi" lead={`${motions.length} hareket var. Bir kez oynar, en çok ${Math.max(...motions.map(({ duration }) => duration))} ms sürer.`}>
+        <ul className="doc-icons" aria-label="İkon hareketleri, dokununca oynar">
+          {motions.map((motion) => (
+            <MotionTile key={motion.name} {...motion} />
+          ))}
+        </ul>
         <div className="doc-pair">
           <Snippet title="Bir kez oynat" text={`<Icon icon={BookmarkIcon} playKey={saveCount} />`} />
           <Snippet title="Sürerken oynat" text={`<Icon icon={ListenIcon} playing={isPlaying} />`} />

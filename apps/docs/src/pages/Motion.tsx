@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { answerMoment } from '@ds/core';
+import { answerTimeline } from '@ds/core';
 import { PlayIcon } from '@ds/icons';
 import { AnswerGroup, Button, FeedbackBar, SegmentedControl, Stack, Text, useAnswerFlow, useReducedMotion } from '@ds/react';
 import { useTokenMeta, type TokenMeta } from '../doc/data.ts';
@@ -114,7 +114,7 @@ const partNames = { color: 'Renk', mark: 'İşaret', bar: 'Çubuk', character: '
 /** Cevap anının zaman çizgisi. Değerler ortak çekirdekten okunur; iki platform da onu uygular. */
 function Moment() {
   const [kind, setKind] = useState<'correct' | 'not-yet'>('correct');
-  const { steps, total } = answerMoment(kind);
+  const { steps, total } = answerTimeline(kind);
   return (
     <>
       <SegmentedControl
@@ -188,7 +188,7 @@ function MotionTile({ token }: { token: TokenMeta }) {
         <span className="doc-motiontile__name">
           <code>{token.id}</code> <span>{String(token.value)}</span>
         </span>
-        <span className="doc-motiontile__text">{token.description}</span>
+        <span className="doc-motiontile__text">{plainCode(token.description ?? '')}</span>
       </button>
     </li>
   );

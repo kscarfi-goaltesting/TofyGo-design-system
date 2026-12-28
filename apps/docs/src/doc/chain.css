@@ -1,0 +1,139 @@
+/* Token zinciri */
+.doc-now {
+  display: inline-flex;
+  gap: var(--ds-space-xs);
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-chains {
+  container: chains / inline-size;
+}
+
+.doc-chains__table {
+  display: grid;
+  font: var(--ds-type-helper);
+}
+
+.doc-chains :is(code, .doc-code) {
+  font-size: inherit;
+}
+
+.doc-chains__head {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Dar yerde: önce nerede ve kaç, altında yol. */
+.doc-chains__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-xs);
+  align-items: center;
+  padding-block: var(--ds-space-xs);
+  border-block-start: var(--ds-line-width-divider) solid var(--ds-border-divider);
+}
+
+.doc-chains__cell {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-xs);
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.doc-chains__cell[data-empty] {
+  display: none;
+}
+
+.doc-chains__cell > code {
+  color: var(--ds-text-soft);
+}
+
+.doc-chains__end {
+  order: -1;
+}
+
+.doc-chains__end > code {
+  display: none;
+}
+
+.doc-chains__cell > .doc-token-link::before {
+  display: inline-block;
+  margin-inline-end: var(--ds-space-xs);
+  color: var(--ds-text-soft);
+  content: '→';
+}
+
+/* Geniş yerde her katman kendi sütunundadır; çizgi ham değerden özelliğe kadar gider. */
+@container chains (min-width: token(breakpoint.lg)) {
+  .doc-chains__table {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
+    column-gap: var(--ds-space-lg);
+  }
+
+  .doc-chains__head,
+  .doc-chains__row {
+    position: relative;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .doc-chains__head {
+    padding-block-end: var(--ds-space-xs);
+    color: var(--ds-text-soft);
+  }
+
+  .doc-chains__row {
+    min-block-size: var(--ds-size-control-md);
+    padding-block: 0;
+  }
+
+  .doc-chains__cell {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    block-size: 100%;
+    padding-block: var(--ds-space-xs);
+  }
+
+  .doc-chains__cell[data-empty] {
+    display: block;
+  }
+
+  .doc-chains__end {
+    order: 0;
+  }
+
+  .doc-chains__end > code {
+    display: block;
+  }
+
+  .doc-chains__cell > .doc-token-link::before {
+    content: none;
+  }
+
+  /* Sütunlar arasındaki ok: atlanan katmanda boydan boya sürer. */
+  .doc-chains__cell + .doc-chains__cell::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(var(--ds-space-lg) * -1 + var(--ds-space-xs) / 2);
+    inline-size: calc(var(--ds-space-lg) - var(--ds-space-xs));
+    border-block-start: var(--ds-line-width-divider) solid var(--ds-border-control);
+    content: '';
+  }
+
+  .doc-chains__cell + .doc-chains__cell[data-empty]::after {
+    inline-size: calc(100% + var(--ds-space-lg));
+  }
+}

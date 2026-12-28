@@ -20,7 +20,8 @@ export function ScreenReaderPage() {
         <List
           items={[
             'Gerçek telefonda deneyin. Simülatör sesi ve titreşimi tam vermez.',
-            'Telefonun dilini bir kez İngilizce, bir kez Türkçe yapın.',
+            'Telefonun dilini ve araç çubuğundaki “Dil” ayarını bir kez İngilizce, bir kez Türkçe yapın.',
+            'Örneklerin kendi yazısı iki dilde de İngilizce kalır. Değişen, hazır sözler ve rol adlarıdır.',
             'Gözünüzü kapatın. Yalnızca duyduğunuzla ilerleyin.',
             'Rol adını telefon söyler. Sözcük farklı olabilir, anlamı aynı olmalı.',
             'Sonucu cihazın adı ve günüyle yazın. Denenmeyen satır “Denenmedi” kalır.',

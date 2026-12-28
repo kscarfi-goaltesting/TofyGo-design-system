@@ -149,7 +149,8 @@ export function LanguagePage() {
         </div>
         <List
           items={[
-            'Çocuk ekranının dili İngilizcedir. `locale` yetişkin ekranını ve ekran okuyucuyu etkiler.',
+            'Soru, şık ve öğretilen kelime İngilizce kalır; onları siz yazarsınız.',
+            '`locale` bileşenlerin hazır sözlerini değiştirir, çocuk ekranında da: buton, ileti ve ekran okuyucu metni.',
             'En yakın sağlayıcının dili geçerlidir. Bir ekranda iki dil yan yana durabilir.',
             'İngilizce kelime `lang="en"` ile işaretlenir; ekran okuyucu doğru seslendirir.',
             'Tarih, sayı ve sıralama dile göre biçimlenir. Elle biçimlendirilmez.',

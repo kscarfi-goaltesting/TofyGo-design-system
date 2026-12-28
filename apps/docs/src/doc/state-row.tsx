@@ -1,7 +1,5 @@
-import { useEffect, useRef, type ReactNode } from 'react';
-import type { TypeApi } from './data.ts';
-import { forced, stateNames, stateRows, type StateName } from './states.ts';
-import { LiveView, type LiveStory } from './story.tsx';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { forced, type StateName, type StateRow } from './states.ts';
 
 const read = new WeakSet<CSSStyleSheet>();
 /** Sayfadaki her stil dosyasına, hâli sınıf gibi çağıran ikiz kurallar ekler. Kural özgün yerinin hemen arkasına girer, sıra bozulmaz. */
@@ -35,25 +33,38 @@ function onStyles(place: () => void): () => void {
   };
 }
 
-/** Parçanın çevresinde kalan pay: odak halkası da sığar. */
+/** Kesilen yanda parçanın çevresinde kalan pay: odak halkası da sığar. */
 const inset = 16;
+/** Penceresinin kenarı ve iç payıyla bileşenin eni. `glance.css` ile aynıdır. */
+const paneOf = (close: number) => close + 20;
+/** Bütün duran çizim en çok buraya kadar küçülür: üstündeki yazı okunur kalır. */
+const smallest = 0.7;
+/** Hücrenin istediği en. Kendi eni olmayan satırda `undefined`. */
+export const cellOf = ({ close, whole }: StateRow) => (close ? paneOf(close) : whole && whole * smallest);
 const focusable = 'button, a[href], input, textarea, [tabindex]';
 
-/** Tek hâl: hareketsiz, basılamayan bir kopya. */
-function Cell({ state, target, focus, active, close, children }: { state: StateName; target: string; focus?: string | undefined; active?: string | undefined; close?: true | 'wide' | undefined; children: ReactNode }) {
+/** Bileşenin tek hâldeki kopyası: hareketsizdir, basılamaz. Hâl gerçekten yaşanmaz, bileşenin kendi stili çağrılır. */
+export function StateView({ state, row: { target = '.ds-press', narrow, focus, active, close, whole }, children }: { state: StateName; row: StateRow; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const window = box.current!;
+    let last: HTMLElement | undefined;
     const place = () => {
       openStates();
-      const part = [...window.querySelectorAll<HTMLElement>(target)].find((element) => element.getClientRects().length > 0);
+      if (whole) {
+        const scale = window.clientWidth / whole;
+        window.querySelector<HTMLElement>('.doc-live')!.style.zoom = scale < 1 && scale >= smallest ? String(scale) : '';
+      }
+      const part = [target, narrow].flatMap((selector) => (selector ? [...window.querySelectorAll<HTMLElement>(selector)] : [])).find((element) => element.getClientRects().length > 0);
       if (!part) return;
+      // Bileşen biçim değiştirince (dar hâli) hâl yeni parçaya geçer, eskisinde kalmaz.
+      if (last && last !== part) for (const element of window.querySelectorAll<HTMLElement>('[data-doc-state]')) for (const name of ['docState', 'pressed', 'held']) delete element.dataset[name];
+      last = part;
       if (close) {
+        // Bileşen başından görünür: adı ve başlığı da okunur. Parça aşağıda kalıyorsa pencere yalnızca onu alacak kadar iner.
         const [outer, inner] = [window.getBoundingClientRect(), part.getBoundingClientRect()];
-        // Pencereden geniş parça ortalanmaz, başından gösterilir: yazısı baştan okunur.
-        const room = Math.min(inner.x - outer.x - inset, inner.x + inner.width / 2 - (outer.x + outer.width / 2));
-        window.scrollLeft += room;
-        window.scrollTop += inner.y + inner.height / 2 - (outer.y + outer.height / 2);
+        const top = inner.top - outer.top - window.clientTop + window.scrollTop;
+        window.scrollTop = Math.max(0, Math.min(top - inset, top + inner.height + inset - window.clientHeight));
       }
       if (state === 'focused' && active) window.querySelector<HTMLElement>(active)!.dataset.active = 'true';
       if (state === 'focused') ((focus && window.querySelector<HTMLElement>(focus)) || (part.matches(focusable) ? part : (part.querySelector<HTMLElement>(focusable) ?? part))).dataset.docState = state;
@@ -78,35 +89,14 @@ function Cell({ state, target, focus, active, close, children }: { state: StateN
       forget();
       globalThis.clearTimeout(late);
     };
-  }, [state, target, focus, active, close]);
+  }, [state, target, narrow, focus, active, close, whole]);
+  const own = close ? paneOf(close) : whole;
   return (
-    <li className="doc-state" data-state={state}>
-      <div className="doc-state__view" ref={box} inert data-close={close}>
-        {children}
-      </div>
-      <span className="doc-state__name">{stateNames[state]}</span>
-    </li>
-  );
-}
-
-/** Bileşenin hâlleri yan yana. Basılmayan ve yazılmayan bileşende çizilmez. */
-export function StateStrip({ name, part, stories, audience }: { name: string; part: TypeApi; stories: LiveStory[]; audience: 'child' | 'adult' }) {
-  const row = stateRows[name];
-  const story = stories.find((entry) => entry.key === row?.story) ?? stories[0];
-  if (!row || !story) return null;
-  const takes = (prop: string) => !story.fixed && part.props.some((entry) => entry.name === prop && !entry.only);
-  const states: StateName[] = ['rest', 'hover', ...(row.field ? [] : (['pressed'] as const)), 'focused', ...(takes('disabled') ? (['disabled'] as const) : []), ...(takes('loading') ? (['loading'] as const) : [])];
-  return (
-    <div className="doc-states">
-      <h3 className="doc-h3">Hâller</h3>
-      {row.close && <p>Pencere, hâli değişen parçaya yakından bakar.</p>}
-      <ul className="doc-states__row" data-size={row.close ? 'close' : story.small ? 'small' : 'wide'}>
-        {states.map((state) => (
-          <Cell key={state} state={state} target={row.target ?? '.ds-press'} focus={row.focus} active={row.active} close={row.close}>
-            <LiveView story={story} args={state === 'disabled' || state === 'loading' ? { [state]: true } : {}} audience={audience} />
-          </Cell>
-        ))}
-      </ul>
+    <div className="doc-state" ref={box} inert data-close={close && ''} style={own ? ({ '--_own': `${own}px` } as CSSProperties) : undefined}>
+      {children}
     </div>
   );
 }
+
+/** Bileşenin yaşayabildiği hâller. Yazı alanının basılı hâli yoktur. */
+export const statesOf = (row: StateRow, takes: (prop: string) => boolean): StateName[] => ['rest', 'hover', ...(row.field ? [] : (['pressed'] as const)), 'focused', ...(takes('disabled') ? (['disabled'] as const) : []), ...(takes('loading') ? (['loading'] as const) : [])];

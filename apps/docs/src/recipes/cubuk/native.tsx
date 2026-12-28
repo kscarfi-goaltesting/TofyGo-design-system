@@ -14,12 +14,12 @@ export default function Bar() {
         accessibilityLabel="Lesson"
         accessibilityValue={{ min: 0, max: 10, now: done }}
         // token-dışı: örneğin ölçüsü
-        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.full, backgroundColor: t.fill.progress.empty }}
+        style={{ width: 256, height: 20, overflow: 'hidden', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.empty }}
       >
         <Animated.View
           style={[
             // Genişlik değil konum canlanır: ekran yeniden dizilmez.
-            { height: '100%', borderRadius: t.radius.full, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
+            { height: '100%', borderRadius: t.radius.bar, backgroundColor: t.fill.progress.full, transform: [{ translateX: `${(done / 10 - 1) * 100}%` }] },
             transition(t.motion.progress, 'transform'),
           ]}
         />

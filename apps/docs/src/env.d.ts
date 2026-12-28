@@ -2,6 +2,7 @@
 
 /** Bu derlemenin markası ve bütün markalar: `.storybook/main.ts` yazar. */
 declare const __BRAND__: string;
+declare const __HOME__: string;
 declare const __BRANDS__: readonly { id: string; name: string; description: string }[];
 
 declare module 'virtual:ds/api' {

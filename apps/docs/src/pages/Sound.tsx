@@ -1,43 +1,80 @@
 import { useEffect, useRef, useState } from 'react';
-import type { SoundName } from '@ds/core';
+import type { MomentName } from '@ds/core';
 import { PlayIcon, StopIcon } from '@ds/icons';
-import { loadSound, sounds } from '@ds/motion';
+import { createPlayer } from '@ds/player';
+import manifest from '@ds/player/manifest.json';
 import { IconButton } from '@ds/react';
-import { useTokenMeta } from '../doc/data.ts';
 import { List, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
+import { Studio, type StudioSound } from '../doc/studio.tsx';
 import { plainCode } from '../doc/tables.tsx';
 
 const kinds = [
   { id: 'wood', name: 'Tahta', text: 'Sonuç. Tok ve kısa: bir şey tamamlandı.' },
   { id: 'paper', name: 'Kâğıt', text: 'Hareket. Sayfa, kart, adım.' },
-  { id: 'ink', name: 'Mürekkep', text: 'Kazanım. Damla ve seçim.' },
+  { id: 'ink', name: 'Mürekkep', text: 'Kazanım, seçim, kayıt.' },
   { id: 'voice', name: 'Islık', text: 'Tofy. Kelime söylemez, sesini duyurur.' },
 ];
 const loudest = -14;
 const softest = -40;
 
+const sounds = manifest.sounds;
+const feels = Object.entries(manifest.haptics.feels);
+const momentsOf = (feel: string) => Object.entries(manifest.haptics.moments).flatMap(([moment, wanted]) => (wanted === feel ? [moment] : []));
+
+/** Sayfanın tek oynatıcısı. Kanallar kapalı başlar; ilk oynat dokunuşu yalnızca bu sayfanınkini açar. */
 function useSample() {
-  const audio = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState<SoundName | null>(null);
-  useEffect(() => () => audio.current?.pause(), []);
-  const toggle = async (name: SoundName) => {
-    audio.current?.pause();
-    if (playing === name) return setPlaying(null);
-    const next = new Audio(await loadSound(name));
-    audio.current = next;
-    next.addEventListener('ended', () => setPlaying((now) => (now === name ? null : now)));
-    setPlaying(name);
-    await next.play().catch(() => setPlaying(null));
+  const [player] = useState(() => createPlayer());
+  const [playing, setPlaying] = useState<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const holder = useRef<() => void>(undefined);
+  const turns = useRef(new Map<string, number>());
+  useEffect(
+    () => () => {
+      holder.current?.();
+      player.settings.set({ effects: false, haptics: false });
+    },
+    [player],
+  );
+  const sound: StudioSound = {
+    take(leave) {
+      const last = holder.current;
+      holder.current = leave;
+      player.stop();
+      last?.();
+    },
+    load(moment) {
+      player.settings.set({ effects: true, haptics: true });
+      return player.load(moment);
+    },
+    play(moment, still) {
+      const length = player.play(moment, still);
+      if (length) turns.current.set(moment, sound.turn(moment) + 1);
+      return length;
+    },
+    turn: (moment) => turns.current.get(moment) ?? 0,
   };
-  return { playing, toggle };
+  const toggle = async (name: MomentName) => {
+    if (playing === name) return sound.take();
+    let isMine = true;
+    sound.take(() => {
+      isMine = false;
+      clearTimeout(timer.current);
+      setPlaying(null);
+    });
+    await sound.load(name);
+    if (!isMine) return;
+    // Listede görüntü yoktur: ses de ilk vuruşundan başlar.
+    const length = sound.play(name, true);
+    setPlaying(length ? name : null);
+    timer.current = setTimeout(() => setPlaying(null), length);
+  };
+  return { playing, toggle, sound };
 }
 
 export function SoundPage() {
-  const { playing, toggle } = useSample();
-  const haptics = useTokenMeta().filter((token) => token.id.startsWith('haptic.'));
-  const names = Object.keys(sounds) as SoundName[];
+  const { playing, toggle, sound } = useSample();
   return (
     <Page
       hero={
@@ -46,13 +83,17 @@ export function SoundPage() {
         </Hero>
       }
     >
-      {kinds.map((kind, index) => (
-        <Section key={kind.id} id={`ses-${kind.id}`} title={kind.name} lead={kind.text} panel={index === 0}>
+      <Section id="studyo" title="Stüdyo" lead="Her anın hareketi, sesi ve titreşimi aynı eksende." panel>
+        <Studio sound={sound} />
+      </Section>
+
+      {kinds.map((kind) => (
+        <Section key={kind.id} id={`ses-${kind.id}`} title={kind.name} lead={kind.text}>
           <ul className="doc-sounds">
-            {names
-              .filter((name) => sounds[name].kind === kind.id)
-              .map((name) => {
-                const sound = sounds[name];
+            {sounds
+              .filter((sound) => sound.kind === kind.id)
+              .map((sound) => {
+                const name = sound.name as MomentName;
                 return (
                   <li key={name}>
                     <IconButton icon={playing === name ? StopIcon : PlayIcon} label={playing === name ? `Durdur: ${name}` : `Dinle: ${name}`} variant="secondary" onPress={() => void toggle(name)} />
@@ -72,8 +113,8 @@ export function SoundPage() {
         </Section>
       ))}
 
-      <Section id="titresim" title="Titreşim" lead="Altı titreşim vardır. Yanlış cevapta uyarı titreşimi yoktur.">
-        <Table title="Titreşimler" head={['Ad', 'Cihazdaki karşılığı', 'Not']} rows={haptics.map((token) => [<code key="i" className="doc-code">{token.id.slice(7)}</code>, String(token.value), token.description ?? ''])} />
+      <Section id="titresim" title="Titreşim" lead="Vuruş, sesin vuruşuyla aynı yerdedir. Yanlış cevapta uyarı titreşimi yoktur.">
+        <Table title="Titreşimler" head={['His', 'Anlar', 'iPhone']} rows={feels.map(([name, { ios }]) => [<code key="i" className="doc-code">{name}</code>, momentsOf(name).join(', '), ios.map(([at, how]) => `${at} ms ${how}`).join(', ')])} />
       </Section>
 
       <Section id="kurallar" title="Kurallar">
@@ -88,42 +129,32 @@ export function SoundPage() {
         />
       </Section>
 
-      <Section id="kod" title="Kod" lead="Bileşen sesin adını ister, uygulama çalar.">
+      <Section id="kod" title="Kod" lead="Bileşen bir an ister, oynatıcı onu duyurur ve hissettirir.">
         <div className="doc-pair">
           <Snippet
             title="React"
-            text={`import { loadSound } from '@ds/motion';
+            text={`import { createPlayer } from '@ds/player';
 import { AppProvider } from '@ds/react';
 
-<AppProvider
-  onSound={async (name) => {
-    await new Audio(await loadSound(name)).play();
-  }}
->
+const player = createPlayer();
+
+<AppProvider player={player}>
   <App />
 </AppProvider>`}
           />
           <Snippet
             title="React Native"
-            text={`import { createAudioPlayer } from 'expo-audio';
-import { soundSources } from '@ds/motion/native/sounds';
-import { AppProvider, type SoundName } from '@ds/react-native';
+            text={`import { createPlayer } from '@ds/player/native';
+import { AppProvider } from '@ds/react-native';
 
-/** Efekti çalar, bitince çalıcıyı bırakır. Bırakılmayan çalıcılar bellekte birikir. */
-const playSound = (name: SoundName) => {
-  const player = createAudioPlayer(soundSources[name][0]);
-  player.addListener('playbackStatusUpdate', (status) => {
-    if (status.didJustFinish || status.error) player.remove();
-  });
-  player.play();
-};
+const player = createPlayer();
 
-<AppProvider onSound={playSound}>
+<AppProvider player={player}>
   <App />
 </AppProvider>`}
           />
         </div>
-        <p>{plainCode('Titreşim için `onHaptic` aynı yolla verilir.')}</p>
+        <p>{plainCode('Kullanıcı açınca `player.settings.set({ effects: true, haptics: true })` çağrılır.')}</p>
       </Section>
     </Page>
   );

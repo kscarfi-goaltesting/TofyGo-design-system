@@ -1,0 +1,288 @@
+/* Harita: katmanlar şerit şerit, adlar kutu kutu, seçilenin bağları çizgi çizgi */
+.doc-map-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-md);
+}
+
+.doc-map__top {
+  scroll-margin-block-start: calc(var(--ds-size-control-md) + var(--ds-space-sm));
+}
+
+.doc-map__picked {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-sm) var(--ds-space-xl);
+  align-items: center;
+  padding: var(--ds-space-sm) var(--ds-space-md);
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-surface-raised);
+}
+
+.doc-map__who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-md);
+  align-items: center;
+}
+
+/* Geniş yerde seçim, bölüm şeridinin altında haritayla birlikte kalır. */
+@container doc (min-width: 58rem) { /* token-dışı: haritanın çizildiği en dar yer, `Map.tsx` ile aynı */
+  .doc-map__top {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: calc(var(--ds-size-touch) + var(--ds-space-xs));
+  }
+
+  .doc-map__picked {
+    grid-template-columns: minmax(0, 1fr) var(--doc-w-xl);
+    border: var(--ds-line-width-divider) solid var(--ds-border-divider);
+  }
+}
+
+.doc-map__layer,
+.doc-map__none,
+.doc-map__rest {
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+}
+
+.doc-map__name {
+  font: var(--ds-type-card-wide);
+  overflow-wrap: anywhere;
+}
+
+.doc-map__name > a {
+  display: inline-flex;
+  gap: var(--ds-space-xs);
+  align-items: center;
+  min-block-size: var(--ds-size-touch);
+  color: var(--ds-text-link);
+  text-decoration-thickness: var(--ds-line-width-control);
+  text-underline-offset: 0.25em; /* token-dışı: yazıyla büyür */
+}
+
+.doc-map__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-xs) var(--ds-space-lg);
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+}
+
+.doc-map__legend > span {
+  display: inline-flex;
+  gap: var(--ds-space-xs);
+  align-items: center;
+}
+
+.doc-map__legend path,
+.doc-map > .doc-threads {
+  fill: none;
+  stroke: var(--ds-border-selected);
+  stroke-width: 2;
+}
+
+:is(.doc-threads, .doc-map__legend) [data-dashed] {
+  stroke-dasharray: 5 4;
+}
+
+.doc-map {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border: var(--ds-line-width-divider) solid var(--ds-border-divider);
+  border-radius: var(--ds-radius-card);
+}
+
+.doc-map__band {
+  display: grid;
+  grid-template-columns: var(--doc-w-md) minmax(0, 1fr);
+  gap: var(--ds-space-lg);
+  padding: var(--ds-space-md);
+}
+
+.doc-map__band + .doc-map__band {
+  border-block-start: var(--ds-line-width-divider) solid var(--ds-border-divider);
+}
+
+.doc-map__about {
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+}
+
+.doc-map__title {
+  display: flex;
+  gap: var(--ds-space-xs);
+  color: var(--ds-text-default);
+  font: var(--ds-type-label);
+}
+
+.doc-map__title > span {
+  color: var(--ds-text-soft);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Satırların arası ray içindir. */
+.doc-map__band > ul,
+.doc-map__group > ul,
+.doc-map__all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-sm) var(--ds-space-xs);
+  align-items: center;
+  align-content: start;
+}
+
+/* Ad 32 px görünür, dokunma alanı aradaki boşlukla 48 px'e tamamlanır. */
+.doc-map__node {
+  position: relative;
+  z-index: 1;
+  display: block;
+  min-block-size: var(--ds-size-control-xs);
+  padding: 0 var(--ds-space-sm);
+  border: var(--ds-line-width-divider) solid var(--ds-border-divider);
+  border-radius: var(--ds-radius-control-xs);
+  background-color: var(--ds-surface-raised);
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.doc-map__node::before {
+  position: absolute;
+  inset: calc((var(--ds-size-touch) - 100%) / -2) 0;
+  content: '';
+}
+
+/* Kalın hâlinin yeri baştan ayrılır: seçim değişince adlar yerinden oynamaz. */
+.doc-map__node::after {
+  display: block;
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font: var(--ds-type-helper-strong);
+  content: attr(data-name) / '';
+}
+
+.doc-map__node[data-lit] {
+  border-color: var(--ds-border-selected);
+  background-color: var(--ds-surface-selected);
+  color: var(--ds-text-default);
+  font: var(--ds-type-helper-strong);
+}
+
+.doc-map__node[aria-pressed='true'] {
+  border-color: var(--ds-fill-primary-default);
+  background-color: var(--ds-fill-primary-default);
+  color: var(--ds-text-on-primary);
+  font: var(--ds-type-helper-strong);
+}
+
+.doc-map__node:focus-visible {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
+}
+
+@media (hover: hover) {
+  .doc-map__node:not([aria-pressed='true']):hover {
+    border-color: var(--ds-border-control);
+    color: var(--ds-text-default);
+  }
+}
+
+/* Bağlar yazıyla */
+.doc-map__sides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-md);
+}
+
+.doc-map__sides > div {
+  display: grid;
+  gap: var(--ds-space-sm);
+  align-content: start;
+  padding: var(--ds-space-md);
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-surface-raised);
+}
+
+@container doc (min-width: token(breakpoint.md)) {
+  .doc-map__sides {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.doc-map__group {
+  display: grid;
+  gap: var(--ds-space-xs);
+}
+
+.doc-map__all {
+  margin-block-start: var(--ds-space-xs);
+}
+
+/* En çok yeri etkileyenler */
+.doc-map__impact {
+  display: grid;
+  gap: var(--ds-space-xs);
+}
+
+/* Dar yerde ad ile sayı sığarsa aynı satırdadır, çubuk altlarında durur. */
+.doc-map__impact > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-md);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ds-space-xs) var(--ds-space-md);
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-surface-raised);
+}
+
+.doc-map__impact a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-block-size: var(--ds-size-control-sm);
+}
+
+.doc-map__bar {
+  flex: 0 0 100%;
+  order: 1;
+}
+
+.doc-map__bar > span {
+  display: block;
+  block-size: var(--ds-space-xs);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-fill-progress-full);
+}
+
+@container doc (min-width: token(breakpoint.md)) {
+  .doc-map__impact > li {
+    display: grid;
+    grid-template-columns: var(--doc-w-lg) minmax(0, 1fr) var(--doc-w-lg);
+  }
+
+  .doc-map__bar {
+    order: 0;
+  }
+}
+
+/* Alçak kapağın yanındaki sayılar */
+.doc-hero__in[data-compact] > .doc-numbers {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: var(--ds-space-sm) var(--ds-space-xl);
+  justify-content: start;
+}
+
+@container doc (min-width: token(breakpoint.md)) {
+  .doc-hero__in[data-compact] > .doc-numbers {
+    display: flex;
+  }
+}

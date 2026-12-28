@@ -19,7 +19,7 @@ export const split = (web: string): { css: string; jsx: string } => {
 
 /** Native satırların bir kez istediği baş. */
 export const nativeSetup = (code: string): string => {
-  const helpers = ['animate', 'fade', 'fadeOut', 'rise', 'settleFrom', 'slideUp', 'transition', 'transitions'].filter((name) => new RegExp(`\\b${name}\\b`).test(code));
+  const helpers = ['animate', 'fade', 'fadeOut', 'rise', 'settleFrom', 'slideUp', 'transition', 'transitions'].filter((name) => new RegExp(`(?<![.\\w])${name}\\b`).test(code));
   const keyframes = /\bKeyframes\b/.test(code);
   const parts = ['Icon', 'ProgressBar', 'Spinner', 'CharacterStage'].filter((name) => code.includes(`<${name} `));
   return [
@@ -84,6 +84,16 @@ export function momentCode(component: string, { what, tokens }: Moment): MomentC
     );
     const frames = side === 'Y' ? `rise(${from})` : `{ from: { transform: [{ translateX: ${from} }] }, to: { transform: [{ translateX: 0 }] } }`;
     native.push(view(`animate([${frames}, ${camel(id)}]${fades ? ', [fade, t.motion.fade]' : ''})`));
+  };
+  /** Açılan katman: tetikleyicisinin yönünden büyür, kapanırken aynı yere küçülür. */
+  const unfold = () => {
+    used = true;
+    const away = ['opacity: 0;', `transform: scale(${css('overlay.scale')});`];
+    web.push(
+      block(`${name}__panel`, ['transform-origin: var(--trigger-anchor-point, center);', 'transition:', `  transform ${css('motion.open')},`, `  opacity ${css('motion.fade')};`, '', '@starting-style {', ...away.map((line) => `  ${line}`), '}']),
+      block(`${name}__panel[data-closing]`, [...away, 'transition:', `  transform ${css('motion.close')},`, `  opacity ${css('motion.fade')};`]),
+    );
+    native.push(view('{ transformOrigin: origin, opacity: open ? 1 : 0, transform: [{ scale: open ? 1 : t.overlay.scale }] }', "transitions([open ? t.motion.open : t.motion.close, 'transform'], [t.motion.fade, 'opacity'])"));
   };
   const settle = (part: string, id: string) => enter(`${name}__${part}`, 'ds-settle', 'settleFrom(t.scale.mark)', id);
   /** Yeni yer, değişkenle verilir; geçiş yalnızca `transform` üstündedir. */
@@ -159,8 +169,11 @@ export function momentCode(component: string, { what, tokens }: Moment): MomentC
     if (says(/^Ok /)) turn('motion.open');
     else if (says(/^Parmağı izler/)) move('panel', 'motion.open', 'Y');
     else if (says(/yukarı kayar/)) move('panel', 'motion.open', 'Y');
-    else if (says(/durağa|nokta/)) move('track', 'motion.open');
-    else {
+    else if (says(/durağa|nokta/) && !says(/büyür/)) move('track', 'motion.open');
+    else if (says(/büyü/)) {
+      unfold();
+      if (says(/ok (?:yukarı )?döner/) && !has('motion.toggle')) turn('motion.open');
+    } else {
       arrive(`${name}__panel`, 'motion.open');
       if (says(/ok (?:yukarı )?döner/) && !has('motion.toggle')) turn('motion.open');
     }
@@ -198,7 +211,7 @@ export function momentCode(component: string, { what, tokens }: Moment): MomentC
   }
 
   // Gidiş ve tek başına belirme.
-  if (has('motion.close')) {
+  if (has('motion.close') && !(has('motion.open') && says(/büyü/))) {
     used = true;
     web.push(block(`${name}[data-closing]`, ['opacity: 0;', `transform: translateY(${says(/yukarı çıkar/i) ? `calc(${css('offset.enter')} * -1)` : css('offset.enter')});`, 'transition:', `  transform ${css('motion.close')},`, `  opacity ${css('motion.close')};`]));
     native.push(view(`{ opacity: open ? 1 : 0, transform: [{ translateY: open ? 0 : ${says(/yukarı çıkar/i) ? '-' : ''}t.offset.enter }] }`, "transitions([t.motion.close, 'transform'], [t.motion.close, 'opacity'])"));

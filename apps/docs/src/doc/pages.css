@@ -51,6 +51,11 @@
   align-items: center;
 }
 
+/* Dar yerde daralan alandır: butonun kelimesi ortasından bölünmez. */
+.doc-inline > .ds-button {
+  flex: none;
+}
+
 .doc-numbers {
   display: flex;
   flex-wrap: wrap;
@@ -349,7 +354,9 @@
 }
 
 .doc-tones > li > * > .doc-live {
+  display: grid;
   overflow: clip;
+  min-block-size: var(--doc-w-sm);
 }
 
 .doc-tones > li > :first-child > .doc-live {
@@ -358,10 +365,6 @@
 
 .doc-tones > li > :nth-child(2) > .doc-live {
   border-radius: 0 var(--ds-radius-card) var(--ds-radius-card) 0;
-}
-
-.doc-tones .ds-surface {
-  min-block-size: var(--doc-w-sm);
 }
 
 .doc-tones p {
@@ -820,6 +823,7 @@
 }
 
 .doc-recipe__code pre {
+  overflow-y: auto;
   max-block-size: var(--doc-w-2xl);
 }
 
@@ -1010,7 +1014,7 @@
   overflow-wrap: anywhere;
 }
 
-:is(.doc-gallery__list button, .doc-icon)[aria-pressed='true'] {
+:is(.doc-gallery__list button[aria-pressed='true'], .doc-icon[aria-expanded='true']) {
   border-color: var(--ds-border-selected);
   background-color: var(--ds-surface-selected);
   font: var(--ds-type-helper-strong);
@@ -1083,8 +1087,10 @@
   gap: var(--ds-space-md);
 }
 
+/* Ayrıntı dokunulan satırın altına iner, sonraki karolar satırda kalan yeri doldurur. */
 .doc-icons {
   display: grid;
+  grid-auto-flow: dense;
   gap: var(--ds-space-xs);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--doc-w-xs)), 1fr));
 }
@@ -1097,6 +1103,9 @@
 .doc-icon-detail {
   display: flex;
   flex-wrap: wrap;
+  grid-column: 1 / -1;
+  /* Ekrandan uzunsa başı, dar ekranın yapışan satırının altında başlar. */
+  scroll-margin-block: calc(var(--ds-size-control-md) + var(--ds-space-md)) var(--ds-space-md);
   gap: var(--ds-space-lg);
   align-items: center;
   padding: var(--ds-space-lg);
@@ -1355,44 +1364,6 @@
 }
 
 /* Tokenlar */
-.doc-tokens > li {
-  display: grid;
-  gap: var(--ds-space-xs) var(--ds-space-md);
-  align-items: center;
-  padding-block: var(--ds-space-xs);
-  border-block-end: var(--ds-line-width-divider) solid var(--ds-border-divider);
-}
-
-@container doc (min-width: token(breakpoint.lg)) {
-  .doc-tokens > li {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 5fr);
-  }
-}
-
-.doc-tokens {
-  max-block-size: var(--doc-w-4xl);
-  overflow: auto;
-}
-
-.doc-tokens__name {
-  padding: var(--ds-space-xs) 0;
-  overflow-wrap: anywhere;
-}
-
-.doc-tokens__name code {
-  font-weight: 700;
-}
-
-.doc-tokens__name span:not(.doc-tile__done),
-.doc-tokens__note {
-  color: var(--ds-text-soft);
-  font: var(--ds-type-helper);
-}
-
-.doc-tokens__note {
-  display: grid;
-}
-
 .doc-flow {
   display: grid;
   gap: var(--ds-space-md);
@@ -1452,7 +1423,8 @@
 }
 
 .doc-principles .doc-h3,
-.doc-paths__card .doc-h3 {
+.doc-paths__card .doc-h3,
+.doc-icon-detail .doc-h3 {
   margin-block-start: 0 !important;
 }
 
@@ -1546,6 +1518,7 @@
 
 .doc-steplist > li {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--ds-space-md);
   counter-increment: step;
 }
