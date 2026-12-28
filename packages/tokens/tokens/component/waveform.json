@@ -4,47 +4,29 @@
     "height": {
       "$type": "dimension",
       "md": {
-        "$value": {
-          "value": 32,
-          "unit": "px"
-        }
+        "$value": "{ref.size.32}"
       },
       "lg": {
-        "$value": {
-          "value": 56,
-          "unit": "px"
-        }
+        "$value": "{ref.size.56}"
       }
     },
     "bar": {
       "$type": "dimension",
       "$description": "Çubuğun kalınlığı ve sessizken kalan noktanın çapı",
       "md": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{ref.size.4}"
       },
       "lg": {
-        "$value": {
-          "value": 8,
-          "unit": "px"
-        }
+        "$value": "{ref.size.8}"
       }
     },
     "gap": {
       "$type": "dimension",
       "md": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{ref.size.4}"
       },
       "lg": {
-        "$value": {
-          "value": 4,
-          "unit": "px"
-        }
+        "$value": "{ref.size.4}"
       }
     },
     "dip": {

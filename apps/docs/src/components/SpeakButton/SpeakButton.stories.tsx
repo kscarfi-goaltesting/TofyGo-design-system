@@ -1,6 +1,6 @@
 import { speakPhases } from '@ds/core';
-import { AudioButton, Card, Grid, SpeakButton, Stack, Surface, Text, AppProvider, useSpeech } from '@ds/ui';
-import { pretendSpeech, silentAudio } from '../../media/demo-sound.ts';
+import { AudioButton, Card, Grid, SpeakButton, Stack, Surface, Text, AppProvider, useAudio, useSpeech } from '@ds/ui';
+import { pretendSpeech, pretendSpeechAfter, silentAudio } from '../../media/demo-sound.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const nothing = () => {};
@@ -41,6 +41,37 @@ function Try() {
 /** Dokun, konuş, yeniden dokun. Örnek mikrofon gerçek değildir, ses yüksekliğini kendisi üretir. */
 export const Interactive: Story = { render: () => <Try /> };
 
+const parts = ['um', 'brel', 'la'];
+const long = silentAudio(1.2);
+const deaf = /* @__PURE__ */ pretendSpeechAfter(3);
+function HelpTry() {
+  const sample = useAudio('umbrella.mp3');
+  const speech = useSpeech({ createSpeech: deaf });
+  return (
+    <Surface tone="record" emblem="top-right" rounded>
+      <Stack gap="lg" align="center">
+        <Stack direction="horizontal" gap="sm" align="center">
+          <AudioButton text="umbrella" source={sample} size="md" />
+          <Text size="question">umbrella</Text>
+        </Stack>
+        <SpeakButton text="umbrella" parts={parts} phase={speech.phase} misses={speech.misses} level={speech.level} onSample={sample.replay} onStart={speech.start} onStop={speech.stop} onSkip={nothing} />
+      </Stack>
+    </Surface>
+  );
+}
+/** Üç kez duyulmayan kelime. Örnek yeniden çalar, sonra yavaş çalar ve kelime parçalanır, sonra başka bir yol önerilir. */
+export const Help: Story = {
+  render: () => (
+    <AppProvider createAudio={long}>
+      <HelpTry />
+    </AppProvider>
+  ),
+};
+/** İkinci yardım: kelime parçalara ayrıldı. */
+export const Parts: Story = { args: { text: 'umbrella', phase: 'not-heard', misses: 2, parts } };
+/** Üçüncü yardım: başka bir yol. Mikrofon açık kalır, isteyen yeniden dener. */
+export const OtherWay: Story = { args: { text: 'umbrella', phase: 'not-heard', misses: 3, parts } };
+
 /** Konuşmanın bütün hâlleri ve küçük boy. */
 export const Overview: Story = {
   render: () => (
@@ -49,6 +80,13 @@ export const Overview: Story = {
         <Card key={phase}>
           <Stack align="center">
             <SpeakButton text={`${phase}: I like cats.`} phase={phase} level={0.6} onStart={nothing} onStop={nothing} onSkip={nothing} />
+          </Stack>
+        </Card>
+      ))}
+      {[2, 3].map((misses) => (
+        <Card key={misses}>
+          <Stack align="center">
+            <SpeakButton text={`${misses} misses: umbrella`} phase="not-heard" misses={misses} parts={parts} onStart={nothing} onStop={nothing} onSkip={nothing} />
           </Stack>
         </Card>
       ))}

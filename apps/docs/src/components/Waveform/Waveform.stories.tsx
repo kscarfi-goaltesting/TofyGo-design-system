@@ -32,10 +32,10 @@ export const Overview: Story = {
       </Card>
       <Card>
         <Stack gap="md">
-          {[0, 0.25, 0.6, 1].map((level) => (
-            <Stack key={level} direction="horizontal" gap="md" align="center">
+          {Object.entries({ Quiet: 0, Soft: 0.25, Speaking: 0.6, Loud: 1 }).map(([name, level]) => (
+            <Stack key={name} direction="horizontal" gap="md" align="center">
               <Waveform state="listening" level={level} />
-              <Text>{level === 0 ? 'Quiet' : level === 1 ? 'Loud' : 'Speaking'}</Text>
+              <Text>{name}</Text>
             </Stack>
           ))}
         </Stack>

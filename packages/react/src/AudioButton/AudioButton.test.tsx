@@ -47,9 +47,9 @@ describe('AudioButton', () => {
     expect(audio.calls).not.toContain('pause');
   });
 
-  it('kendi tıklama sesi yoktur ve çalarken öbür efektler de susar', async () => {
+  it('dokunuş yalnızca hissedilir, sesi kelimenin kendisidir; çalarken öbür anlar da susar', async () => {
     const audio = fakeAudio();
-    const { getByRole, onSound, onHaptic } = await render(
+    const { getByRole, play } = await render(
       <>
         <AudioButton text="cat" source="cat.mp3" />
         <Button>Next</Button>
@@ -57,13 +57,12 @@ describe('AudioButton', () => {
       { createAudio: audio.createAudio },
     );
     await getByRole('button', { name: 'Listen: cat' }).click();
-    expect(onHaptic).toHaveBeenCalledWith('tap');
     await getByRole('button', { name: 'Next' }).click();
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play.mock.calls).toEqual([['listen']]);
     await audio.send({ type: 'playing' });
     await audio.send({ type: 'ended' });
     await getByRole('button', { name: 'Next' }).click();
-    expect(onSound).toHaveBeenCalledExactlyOnceWith('button');
+    expect(play.mock.calls).toEqual([['listen'], ['press']]);
   });
 
   it('başka bir kelime başlayınca öncekini durdurur', async () => {
@@ -104,16 +103,41 @@ describe('AudioButton', () => {
     expect(audio.calls.filter((call) => call.startsWith('create'))).toHaveLength(2);
   });
 
+  it.each([
+    ['en', 'No sound right now. Try again.'],
+    ['tr', 'Şu an ses yok. Yeniden dene.'],
+  ] as const)('ses gelmeyince söz iki satırdır (%s): buton parmağın altında kalır, yanındaki soru sıkışmaz', async (locale, words) => {
+    const audio = fakeAudio();
+    const { container, getByRole } = await render(
+      <div style={{ display: 'flex', alignItems: 'center' }}>
+        <AudioButton text="cat" source="cat.mp3" />
+        <p style={{ flex: 1 }}>Where is the cat?</p>
+      </div>,
+      { createAudio: audio.createAudio, locale },
+    );
+    const question = container.querySelector('p')!;
+    const button = getByRole('button').element();
+    const { left, top, width, height } = button.getBoundingClientRect();
+    const before = question.offsetWidth;
+    await getByRole('button').click();
+    await audio.send({ type: 'error' });
+    await expect.element(getByRole('status')).toHaveTextContent(words);
+    const message = getByRole('status').element() as HTMLElement;
+    expect(message.offsetHeight / parseFloat(getComputedStyle(message).lineHeight)).toBe(2);
+    expect(button.contains(document.elementFromPoint(left + width / 4, top + height / 2))).toBe(true);
+    expect(before - question.offsetWidth).toBeLessThan(width / 2);
+  });
+
   it('sesi uygulama çalıyorsa haber verir ve o sürede efektleri susturur', async () => {
     const onPress = vi.fn();
     const { getByRole, update } = await render(<AudioButton text="cat" onPress={onPress} />);
     await getByRole('button').click();
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(soundGate.get()).toBe(false);
+    expect(soundGate.get()).toBeNull();
     await update(<AudioButton text="cat" onPress={onPress} playing />);
-    expect(soundGate.get()).toBe(true);
+    expect(soundGate.get()).toBe('word');
     await update(<AudioButton text="cat" onPress={onPress} />);
-    expect(soundGate.get()).toBe(false);
+    expect(soundGate.get()).toBeNull();
   });
 
   it('kapalıyken odaklanır ama çalmaz', async () => {

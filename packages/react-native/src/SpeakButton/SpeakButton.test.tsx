@@ -1,7 +1,12 @@
-import { act, userEvent } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import { createRef } from 'react';
+import { act, userEvent, waitFor } from '@testing-library/react-native';
+import { AccessibilityInfo, StyleSheet, type HostInstance } from 'react-native';
+import { getAnimatedStyle } from 'react-native-reanimated';
 import { speakButtonSizes, useSpeech, type CreateSpeech, type SpeechAdapterEvent } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
+import { PressedPartContext, type PressedPart } from '../internal/screen.ts';
 import { SpeakButton } from './SpeakButton.tsx';
 
 const user = userEvent.setup();
@@ -23,21 +28,103 @@ function Talk({ createSpeech, onSkip }: { createSpeech: CreateSpeech; onSkip?: (
 }
 
 describe('SpeakButton', () => {
+  it('çubuk gelince altındaki cümle de görünür kalır: ekrana mikrofon değil bütünü bildirilir', async () => {
+    const pressed = createRef<PressedPart>();
+    const button = createRef<HostInstance>();
+    const start = jest.fn();
+    const { getByRole } = await render(
+      <PressedPartContext value={pressed}>
+        <SpeakButton ref={button} text="cat" phase="idle" onStart={start} onStop={nothing} />
+      </PressedPartContext>,
+    );
+    await user.press(getByRole('button', { name: 'Tap and say: cat' }));
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(button.current).not.toBeNull();
+    expect(pressed.current?.box).toBeTruthy();
+    expect(pressed.current?.box).not.toBe(button.current);
+  });
+
   it('dokunca dinler, yeniden dokununca biter; her hâli söyler', async () => {
     const said = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(nothing);
     const mic = fakeSpeech();
-    const { getByRole, getByText, onSound } = await render(<Talk createSpeech={mic.createSpeech} />);
+    const { getByRole, getByText, play } = await render(<Talk createSpeech={mic.createSpeech} />);
     await user.press(getByRole('button', { name: 'Tap and say: I like cats.' }));
-    expect(onSound).toHaveBeenCalledWith('mic-on');
+    expect(play.mock.calls).toEqual([['your-turn']]);
     await mic.send({ type: 'listening' });
-    expect(getByText('I’m listening.')).toBeTruthy();
+    expect(getByText('Your turn. I’m listening.')).toBeTruthy();
     await mic.send({ type: 'level', level: 0.6 });
     await user.press(getByRole('button', { name: 'Tap when you finish' }));
     expect(mic.calls).toEqual(['start', 'stop']);
+    expect(play).toHaveBeenCalledTimes(1);
+    await mic.send({ type: 'processing' });
+    expect(play.mock.calls).toEqual([['your-turn'], ['recorded']]);
     await mic.send({ type: 'heard', text: 'I like cats.' });
     expect(getByText('I heard you.')).toBeTruthy();
-    expect(said.mock.calls.map(([sentence]) => sentence)).toEqual(['One moment…', 'I’m listening.', 'One moment…', 'I heard you.']);
+    expect(said.mock.calls.map(([sentence]) => sentence)).toEqual(['One moment…', 'Your turn. I’m listening.', 'One moment…', 'I heard you.']);
     said.mockRestore();
+  });
+
+  it('önceki yüz yenisi gelirken söner: butonun içi boş kalmaz', async () => {
+    const at = (phase: 'idle' | 'listening') => <SpeakButton text="cat" phase={phase} onStart={nothing} onStop={nothing} />;
+    const { container, update } = await render(at('idle'));
+    const leaving = () => container.queryAll((node) => styleOf(node).position === 'absolute' && styleOf(node).animationName !== undefined);
+    expect(leaving()).toHaveLength(0);
+    await update(at('listening'));
+    expect(leaving().map(styleOf)).toMatchObject([{ opacity: 0, animationName: [{ from: { opacity: 1 }, to: { opacity: 0 } }] }]);
+    // Sönünce kalkar: görünmeyen bir şey oynamaz.
+    await waitFor(() => expect(leaving()).toHaveLength(0));
+  });
+
+  it('dinleme bitince zemin bir karede kaybolmaz: butonun arkasına iner', async () => {
+    jest.useFakeTimers();
+    const { ring: color, ringFull } = getTokens().speakButton;
+    const at = (phase: 'idle' | 'listening') => <SpeakButton text="cat" phase={phase} level={1} onStart={nothing} onStop={nothing} />;
+    const { container, update } = await render(at('listening'));
+    const ring = () => {
+      const [node] = container.queryAll((one) => styleOf(one).backgroundColor === color);
+      // Tip kaynağı `void` der ama işlev stili döndürür.
+      return (getAnimatedStyle as unknown as (one: typeof node) => { transform: { scale: number }[] })(node).transform[0]!.scale;
+    };
+    expect(ring()).toBeCloseTo(ringFull);
+    await update(at('idle'));
+    await act(() => jest.advanceTimersByTimeAsync(32));
+    expect(ring()).toBeGreaterThan(1.05);
+    expect(ring()).toBeLessThan(ringFull);
+    await act(() => jest.advanceTimersByTimeAsync(400));
+    expect(ring()).toBeCloseTo(1);
+    jest.useRealTimers();
+  });
+
+  it('duyulmayınca basamak basamak yardım eder: örnek, yavaş örnek ve parçalar, sonra başka yol', async () => {
+    const mic = fakeSpeech();
+    const onSample = jest.fn();
+    function Lesson() {
+      const speech = useSpeech({ createSpeech: mic.createSpeech });
+      return <SpeakButton text="umbrella" parts={['um', 'brel', 'la']} phase={speech.phase} misses={speech.misses} onSample={onSample} onStart={speech.start} onStop={speech.stop} onSkip={nothing} />;
+    }
+    const { container, getByRole, getByText, queryByText, queryByRole } = await render(<Lesson />);
+    // Parçaların yeri ve üstündeki ara baştan ayrılır: renkli parçalar cümleye yapışmaz, altındaki kaymaz.
+    const { part, textGap } = getTokens().speakButton;
+    const reserved = () => container.queryAll((node) => (StyleSheet.flatten(node.props.style) as { marginTop?: number } | undefined)?.marginTop === part.above - textGap);
+    expect(reserved()).toHaveLength(1);
+    const miss = async () => {
+      await user.press(getByRole('button', { name: 'Tap and say: umbrella' }));
+      await mic.send({ type: 'listening' });
+      await mic.send({ type: 'not-heard' });
+    };
+    await miss();
+    expect(getByText('Let’s say it once more.')).toBeTruthy();
+    expect(queryByText('brel', { includeHiddenElements: true })).toBeNull();
+    await waitFor(() => expect(onSample.mock.calls).toEqual([['normal']]));
+    await miss();
+    expect(getByText('Let’s say it slowly.')).toBeTruthy();
+    expect(getByText('brel', { includeHiddenElements: true })).toBeTruthy();
+    expect(reserved()).toHaveLength(1);
+    await waitFor(() => expect(onSample.mock.calls).toEqual([['normal'], ['slow']]));
+    expect(queryByRole('button', { name: 'Listen instead' })).toBeNull();
+    await miss();
+    expect(getByText('That’s okay. Let’s try another way.')).toBeTruthy();
+    expect(getByRole('button', { name: 'Listen instead' })).toBeTruthy();
   });
 
   it('izin yoksa başka yol önerir, ayar açılınca yeniden denenir', async () => {

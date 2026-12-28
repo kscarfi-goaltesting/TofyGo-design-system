@@ -1,6 +1,8 @@
 import { act, userEvent } from '@testing-library/react-native';
 import { audioButtonSizes, soundGate, type AudioAdapterEvent, type CreateAudio } from '@ds/core';
+import { Dimensions } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
 import { Button } from '../Button/Button.tsx';
 import { AudioButton } from './AudioButton.tsx';
 
@@ -41,9 +43,9 @@ describe('AudioButton', () => {
     expect(audio.calls).not.toContain('pause');
   });
 
-  it('kendi tıklama sesi yoktur ve çalarken öbür efektler de susar', async () => {
+  it('dokunuş yalnızca hissedilir, sesi kelimenin kendisidir; çalarken öbür anlar da susar', async () => {
     const audio = fakeAudio();
-    const { getByRole, onSound, onHaptic } = await render(
+    const { getByRole, play } = await render(
       <>
         <AudioButton text="cat" source="cat.mp3" />
         <Button>Next</Button>
@@ -51,13 +53,12 @@ describe('AudioButton', () => {
       { createAudio: audio.createAudio },
     );
     await user.press(getByRole('button', { name: 'Listen: cat' }));
-    expect(onHaptic).toHaveBeenCalledWith('tap');
     await user.press(getByRole('button', { name: 'Next' }));
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play.mock.calls).toEqual([['listen']]);
     await audio.send({ type: 'playing' });
     await audio.send({ type: 'ended' });
     await user.press(getByRole('button', { name: 'Next' }));
-    expect(onSound).toHaveBeenCalledTimes(1);
+    expect(play.mock.calls).toEqual([['listen'], ['press']]);
   });
 
   it('yavaş dinleme hızı düşürür ve adında söyler', async () => {
@@ -80,15 +81,28 @@ describe('AudioButton', () => {
     warn.mockRestore();
   });
 
+  it.each([
+    [1, 105],
+    [2, 210],
+  ])('ses gelmeyince söz iki kısa satıra sarılır, yanındaki soru sıkışmaz: yazı %d kat, en çok %d px', async (fontScale, width) => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
+    const { getByRole, getByText } = await render(<AudioButton text="cat" source="cat.mp3" />);
+    await user.press(getByRole('button'));
+    expect(styleOf(getByText('No sound right now. Try again.')).maxWidth).toBe(width);
+    window.mockRestore();
+    warn.mockRestore();
+  });
+
   it('sesi uygulama çalıyorsa o sürede efektleri susturur', async () => {
     const onPress = jest.fn();
     const { getByRole, update } = await render(<AudioButton text="cat" onPress={onPress} />);
     await user.press(getByRole('button'));
     expect(onPress).toHaveBeenCalledTimes(1);
     await update(<AudioButton text="cat" onPress={onPress} playing />);
-    expect(soundGate.get()).toBe(true);
+    expect(soundGate.get()).toBe('word');
     await update(<AudioButton text="cat" onPress={onPress} />);
-    expect(soundGate.get()).toBe(false);
+    expect(soundGate.get()).toBeNull();
   });
 
   it('kapalıyken çalmaz', async () => {

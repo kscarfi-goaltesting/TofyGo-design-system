@@ -36,7 +36,7 @@ export function AudioButton({ text, label, source, onPress, playing: given, load
 
   const { props } = usePress({
     // Buton efekt istemez: tıklama sesi kelimenin ilk harfini örterdi.
-    sound: null,
+    moment: 'listen',
     inactive: disabled,
     ref,
     id,

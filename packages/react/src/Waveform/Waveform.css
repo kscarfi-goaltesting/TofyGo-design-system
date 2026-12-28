@@ -58,7 +58,7 @@
 .ds-waveform__bar::before,
 .ds-waveform__bar::after {
   block-size: var(--_bar);
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   content: '';
   transform: translateY(calc(var(--_grown) * var(--_way) * var(--_reach)));
   --_way: -1;

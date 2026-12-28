@@ -28,7 +28,7 @@ export function Waveform({ state = 'idle', level = 0, progress, size = 'md', ton
   const t = useTokens();
   const token = t.waveform;
   const ink = useInk();
-  const fitItem = useFitItem();
+  const fitItem = useFitItem(false);
   const reduced = useReducedMotion();
   const listening = state === 'listening' && !reduced;
   const shown = useLevel(listening ? level : 1, listening && level !== 0 ? t.motion.state : t.motion.place);
@@ -84,7 +84,7 @@ function Piece({ part, width, reach, gain, index, color, level, motion }: Omit<B
   const grow = useAnimatedStyle(() => pose(part, Math.min(1, level.value * gain), reach));
   // Her çizimde yeni kare nesnesi hareketi baştan başlatırdı.
   const frames = useMemo(() => (motion === 'play' ? sway(part, dip, reach) : settle(part, t.scale.mark, reach)), [motion, part, dip, reach, t]);
-  const box = { width, height: part === 'body' ? 2 * reach : width, borderRadius: part === 'body' ? 0 : t.radius.full, backgroundColor: color };
+  const box = { width, height: part === 'body' ? 2 * reach : width, borderRadius: part === 'body' ? 0 : t.radius.bar, backgroundColor: color };
   if (!motion) return <Animated.View style={[styles.piece, box, grow]} />;
   return <Animated.View style={[styles.piece, box, motion === 'play' ? animate([frames, { ...icon, duration: icon.duration * 2 }, { loop: true, delay: -index * t.delay.step }]) : animate([frames, place])]} />;
 }

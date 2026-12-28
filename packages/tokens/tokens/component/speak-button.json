@@ -4,16 +4,10 @@
     "size": {
       "$type": "dimension",
       "lg": {
-        "$value": {
-          "value": 96,
-          "unit": "px"
-        }
+        "$value": "{ref.size.96}"
       },
       "xl": {
-        "$value": {
-          "value": 120,
-          "unit": "px"
-        }
+        "$value": "{ref.size.120}"
       }
     },
     "gap": {
@@ -28,10 +22,7 @@
     },
     "width": {
       "$type": "dimension",
-      "$value": {
-        "value": 320,
-        "unit": "px"
-      },
+      "$value": "{ref.size.320}",
       "$description": "Cümlelerin en geniş hâli"
     },
     "ring-rest": {
@@ -71,6 +62,43 @@
     "ring": {
       "$type": "color",
       "$value": "{fill.secondary.pressed}"
+    },
+    "part": {
+      "$description": "Kelimenin parçası: um, brel, la",
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.control.sm}",
+        "$description": "Parça verildiyse satırın yeri baştan ayrılır"
+      },
+      "above": {
+        "$type": "dimension",
+        "$value": "{inner.md}",
+        "$description": "Cümle ile parçalar arası: renkli parçalar cümleye yapışmaz"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{inner.sm}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{inner.xs}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control.xs}"
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.number}"
+      },
+      "fill": {
+        "$type": "color",
+        "$value": "{fill.neutral.default}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{text.default}"
+      }
     },
     "off": {
       "$type": "color",
