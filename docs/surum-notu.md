@@ -1,4 +1,10 @@
-**2.0.1 yalnızca kurulum anlatımını düzeltir.** README'de telefonun `metro.config.js` adımı eksikti. Bileşenlerin kodu 2.0.0 ile aynıdır.
+**2.0.1, 2.0.0'ın yerine geçer.** Web'de 2.0.0 kurmayın, stil dosyası hatalıydı:
+
+- Bileşenlerin iç payı genişliğe ekleniyordu, dar ekranda taşanlar vardı.
+- Klavyeyle gezerken markanın odak halkası yerine tarayıcınınki çıkıyordu.
+- Yolculuk haritası, pasaport sayfası ve soru başlığı geniş ekrandaki düzenine geçmiyordu.
+
+React Native paketi bundan etkilenmedi. README'de telefonun `metro.config.js` adımı eksikti, eklendi. Performans sayfasında telefonda ölçülen boylar da var.
 
 Ses, titreşim ve marka artık sistemin parçası. Kırmızı `danger` rolü geldi, yeni bileşenler eklendi ve her bileşen iki platformda baştan gözden geçirildi.
 

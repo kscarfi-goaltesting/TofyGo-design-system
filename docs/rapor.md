@@ -19,13 +19,13 @@ Sistem bitti ve yayında. Son turun bütün bölümleri uygulandı. 20 isteğin 
 
 - **Ödül düzeyi (13):** Kendi jüri gezimde belge sitesi 7,8, arayüz 7,2, ses 7,5 aldı. Farkı kapatacak işler öneriler sayfasında. İnsan tasarımcı bakmadı.
 - **iPhone (14):** Son değişiklikler iPhone simülatöründe denenmedi: GitHub 28 Aralık öğleden sonra boş Mac vermedi. Android'de son kod temiz geçti.
-- **Kütüphane boyutu (17):** Bütün kütüphane 223 KB, görev dosyasındaki hedef 110 KB idi. Bir soru ekranı 34 KB indirir.
+- **Kütüphane boyutu (17):** Web'de bütün kütüphane 223 KB, görev dosyasındaki hedef 110 KB idi. Bir soru ekranı 34 KB indirir. Telefon uygulamasına kütüphane 1,2 MB kod ve 4,3 MB çizim ekler.
 
 Gerçek telefon, ekran okuyucu ve kulakla dinleme de denenmedi.
 
 ### Son turda ne değişti
 
-- **Arayüz:** Gösterdiğiniz ekranlardaki kusurlar ve aynı hatanın öbür yerleri kapandı. [313 bulgu](son-tur/bulgular.md) tek tek yazıldı, tekrarını yakalayan denetim eklendi.
+- **Arayüz:** Gösterdiğiniz ekranlardaki kusurlar ve aynı hatanın öbür yerleri kapandı. [317 bulgu](son-tur/bulgular.md) tek tek yazıldı, tekrarını yakalayan denetim eklendi.
 - **Kırmızı:** `danger` rolü geldi: silme ve hata, yalnızca yetişkinde, her zaman ikon ve kelimeyle. Çocuğun yanlış cevabı sarı kaldı.
 - **Yeni marka:** TofyGo artık tek klasör. Kerte ve Pırpır adlı iki deneme markası aynı kodla, yalnızca kendi klasörüyle çalışıyor.
 - **Bileşen ve ekran:** 20 yeni bileşen, yedi yeni örnek ekran ve hap biçim. Her bileşen iki platformda yedi ölçüyle [karnelendi](son-tur/bilesen-karnesi.md).
@@ -49,7 +49,7 @@ Emülatör ve simülatör turu elle başlatılır. Kalanı `pnpm verify` içinde
 | Native | Birim testi, cihazda Storybook, elle VoiceOver ve TalkBack | ⚠️ Android emülatöründe son kodla 837 hikâye ve 15 dokunma denemesi: hata 0. iPhone simülatöründe son tur 26 Aralık'ta: 14 dokunma denemesi ve 650 görüntü temiz. Sonraki değişiklikler orada denenmedi. Ekran okuyucu elle denenmedi |
 | Kapsam | Her bileşenin kodu, belgesi, hikâyesi, testi | ✅ 140 bileşen |
 | Örnekler | Belgedeki her kod bloğu derleniyor | Kitaptaki 517 kod kutusu kütüphanenin tipleriyle derlenir. Bileşen örnekleri ayrıca boş web, Expo ve düz React Native projesinde kurulan paketle derlenir |
-| Paket | Boş web ve telefon projesinde çalışıyor | ✅ Boş Vite, Expo ve düz React Native projesinde. Web'de Kerte ve Pırpır'ın paketleri de |
+| Paket | Boş web ve telefon projesinde çalışıyor | ✅ Boş Vite, Expo ve düz React Native projesinde. Web'de Kerte ve Pırpır'ın paketleri de. Web'de kurulan paket, kaynakla öğe öğe karşılaştırılıyor: 17.618 öğede fark 0 |
 | Yayın | Açık adres her yayından sonra denenir | ✅ Kitap, iki Storybook ve öneriler açık adreste, telefon ve masaüstü eninde, açık ve koyu temada açılır. Soru ekranı oynanır, 42 anın sesi çalınır |
 
 ## Görev dosyasına göre
@@ -165,6 +165,7 @@ Hepsi düzeltildi, ayrıntıları [hata günlüğünde](build-log.md). Size söy
 - **"120 bileşen yayında" dedim, erkendi.** O sırada bir bölümü daha bitmemişti.
 - **"Storybook'lar temiz derlendi" dedim, ikisi de hatayla durmuştu.** Hemen düzelttim.
 - **"Sınırı yükseltmeyeceğim" dedim, stil sınırını 48 KB'tan 50 KB'a çıkardım.** Bugün sınırlar bileşen sayısına bağlı.
+- **2.0.0'ın web paketi hatalı çıktı.** Dar ekranda taşma, yanlış odak halkası ve geçmeyen tablet düzeni vardı. Storybook doğruydu, kurulan paket değildi. 2.0.1 ile düzeldi.
 - **İlk sürümdeki paketlerde hatalar vardı.** Form sıfırlama çalışmıyordu, dinle butonu gerçek sesle susuyordu, Android'de açıklamalı liste satırı ekran boyu uzuyordu.
 - **Kitaptaki örnek ses kodu iki kez yanlıştı.** İlk hâli iPhone'da kelimeyi ikinci kez çalmayabiliyordu; düzeltmem Android'de ikinci dinlemeyi yaklaşık bir saat bozdu, çünkü Android'de denemeden yayımladım. Kodu 25 Aralık 02.00'den önce kopyaladıysanız yeniden alın.
 - **Proje adı iki kez npm'e gitti.** En başta adın boş olup olmadığına altı sorguyla baktım. Geliştirici denemesinde de ilk kurulumda npm'in güvenlik denetimi açık kalmıştı; paket listesi `@tofygo` adlarıyla gitmiş olabilir. Gizli bir bilgi gitmedi.

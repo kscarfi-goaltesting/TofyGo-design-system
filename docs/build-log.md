@@ -4,6 +4,12 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25-28 Aralık)
 
+**Yayımladığım web paketi, gösterdiğim kütüphane değildi.** Paketlenirken sınıf ve değişken adları markanın önekini alır. Çeviri kuralı `ds-`den sonra harf arıyordu, `[class^='ds-']` seçicisini tanımadı: `box-sizing` ve odak halkası pakette hiç işlemedi. Aynı adımda `container: ds/inline-size` satırını lint kuralı sanıp çevirdi, geniş ekran düzenleri de düştü. Hata 25 Aralık'ta girdi ve 2.0.0 ile yayımlandı. Storybook, denetimler ve görsel karşılaştırma hep kaynağa baktığı için hiçbiri görmedi. Boş projenin ekran görüntüsüne bakınca gördüm. Artık kurulan paket her gönderimde kaynakla öğe öğe karşılaştırılıyor, pakette depodaki ad kalırsa paketleme duruyor. Kural: denetim, kullanıcının kurduğu dosyaya da bakar.
+
+**Kısa süren hareketi sonradan aramak denemeyi şansa bırakır.** Firefox'ta bir koşu düştü: bağlantının kayışı 300 ms, deneme ona tuşun cevabı gelince bakıyordu. Cevap gecikince kayış bitmişti. Deneme artık tarayıcının `transitionrun` olayını dinliyor. Kural: hareketin başladığı olaydan okunur, o andaki hâlinden değil.
+
+**Web'de doğru olan cümle telefonda yanlıştı.** Performans sayfası "hiçbir uygulama kütüphanenin tamamını indirmez" diyordu. Telefonun paketleyicisi kullanılmayan bileşeni atmaz: tek butonlu uygulamaya 1,2 MB kod ve 4,3 MB çizim giriyor. Telefonda bunu hiç ölçmemiştim. Kurulum denemesi artık her gönderimde ölçüyor. Kural: iki platformu anlatan sayfada her sayının nerede ölçüldüğü yazar.
+
 **Deneme belgeyi değil kendi kopyasını izliyordu.** Boş telefon projesi denemesi `metro.config.js` dosyasını kendisi yazıyor ve geçiyordu. README'de o adım yoktu. Paketleri sürüm sayfasından README'yi izleyerek kurunca uygulama paketlenemedi. Deneme artık paketleri, Expo komutunu ve Metro ayarını README'den okuyor. Elle yazdığım ilk deneme de hatayı yutmuştu: çıktıyı süzünce komutun çıkış kodu kayboldu. Kural: kurulum denemesi, belgenin söylemediği hiçbir şeyi kendisi yapmaz.
 
 **Canlı denetim, sitenin değil sunucunun kusurunda düştü.** Yayından hemen sonra GitHub Pages 1.760 istekten üçüne 503 verdi, her seferinde başka bir dosyaya. Dosyalar yerindeydi, ikinci istekte geldi. Denetim artık 5xx yanıtını en çok dört kez ister ve bunu yazar. Bilerek hata veren bir sunucuda denendi: geçici hata geçiyor, olmayan dosya ve hiç gelmeyen font yine düşürüyor. İlk yazdığım hâli hiç gelmeyen fontu kaçırıyordu, çünkü bekleyen istek bitmeden sayfayı kapatıyordu. Kural: sabırlı bir denetim, sabrının sınırında da denenir.
