@@ -4,10 +4,12 @@ import { minutesOf, parseTypedTime, timeOptions, TimePickerTexts, timeString, us
 import { ClockIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { useTokens } from '../AppProvider/context.ts';
+import { useAtLeast } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useFieldLabel, useWrongStatus } from '../internal/field.tsx';
+import { useFormProps } from '../internal/form-props.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { OptionList } from '../internal/option-list.tsx';
 import { AnchoredLayer, PreviewContext } from '../internal/overlay.tsx';
@@ -18,7 +20,7 @@ export interface TimePickerProps extends CoreTimePickerProps, Omit<NativeProps, 
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function TimePicker({ value, defaultValue, onChange, min, max, step = 30, size = 'md', shape, disabled: off, readOnly, testID, style, ref, ...given }: TimePickerProps) {
+export function TimePicker({ value, defaultValue, onChange, min, max, step = 30, size = 'md', shape, disabled: off, readOnly, testID, style, ref, ...shell }: TimePickerProps) {
   const disabled = useDisabled(off);
   const messages = useMessages(TimePickerTexts);
   const t = useTokens();
@@ -26,11 +28,13 @@ export function TimePicker({ value, defaultValue, onChange, min, max, step = 30,
   const button = useRef<HostInstance>(null);
   const box = useRef<HostInstance>(null);
   const input = useFieldInput({ ref, disabled, readOnly });
+  const given = useFormProps({ ...shell, onChange }, input.focus);
   const typed = useTypedValue({
+    name: given.formKey,
     wrong: useWrongStatus(),
     value,
     defaultValue,
-    onChange,
+    onChange: given.onChange,
     read: parseTypedTime,
     write: (time) => time,
     refuse: (time) => (min !== undefined && time < min ? messages.tooEarly(min) : max !== undefined && time > max ? messages.tooLate(max) : undefined),
@@ -42,14 +46,16 @@ export function TimePicker({ value, defaultValue, onChange, min, max, step = 30,
     setOpen(false);
   };
   const { fontFamily, fontSize } = t.field.type[size];
+  // Dar kapta öbür alanlarla aynı yerde biter. Genişte içindeki kadar yer tutar.
+  const roomy = useAtLeast('sm');
   return (
     <>
-      <FieldShell {...field} style={style}>
-        <View ref={box} style={{ width: t.timePicker.maxWidth, maxWidth: '100%' }}>
+      <FieldShell {...field} hug style={style}>
+        <View ref={box} style={{ width: t.timePicker.maxWidth, minWidth: roomy ? 0 : '100%', maxWidth: '100%' }}>
           <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
             <TextInput
               {...input.props}
-              {...useFieldLabel(field)}
+              {...useFieldLabel({ ...field, readOnly })}
               testID={testID}
               // Rakam klavyesinde ayraç yoktur; "1830" da okunur.
               inputMode="numeric"
@@ -101,8 +107,9 @@ function Times({ label, value, onChange, times, size }: TimesProps) {
     <ScrollView
       ref={list}
       nestedScrollEnabled
-      style={{ maxHeight: t.timePicker.listHeight }}
-      onLayout={({ nativeEvent }) => list.current?.scrollTo({ y: Math.max(0, middle * row - (nativeEvent.layout.height - row) / 2), animated: false })}
+      style={{ maxHeight: t.timePicker.listRows * row }}
+      // Üstten tam satırla başlar, alttaki satır yarım kalır: liste 20:00'de bitmiş görünmesin.
+      onLayout={({ nativeEvent }) => list.current?.scrollTo({ y: Math.max(0, middle - Math.round((nativeEvent.layout.height / row - 1) / 2)) * row, animated: false })}
     >
       <OptionList label={label} options={times.map((time) => ({ value: time, label: time }))} value={value} size={size} onChoose={onChange} />
     </ScrollView>

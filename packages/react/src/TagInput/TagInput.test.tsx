@@ -6,7 +6,8 @@ import { TagInput, type TagInputProps } from './TagInput.tsx';
 
 const tagInput = (props: Partial<TagInputProps> = {}) => <TagInput label="Subjects" placeholder="Type a subject" {...props} />;
 const field = () => page.getByLabelText('Subjects', { exact: true }).and(page.elementLocator(document.querySelector('.ds-field__control')!));
-const tags = () => [...document.querySelectorAll('.ds-tag-input__text')].map((tag) => tag.textContent);
+/** Alandaki etiketler. Çıkan etiketin solan görüntüsü (`inert`) sayılmaz. */
+const tags = () => [...document.querySelectorAll('.ds-tag-input__tag:not([inert]) .ds-tag-input__text')].map((tag) => tag.textContent);
 const said = () => document.querySelector('.ds-field__foot [role="status"]')!.textContent;
 const paste = (text: string) => {
   const clipboardData = new DataTransfer();
@@ -23,12 +24,11 @@ describe('TagInput', () => {
 
   it('Enter ve virgül ekler, ses verir ve okunur; alan boşalır', async () => {
     const onChange = vi.fn();
-    const { onSound, onHaptic } = await render(tagInput({ onChange }));
+    const { play } = await render(tagInput({ onChange }));
     await userEvent.type(field(), 'Art{Enter}');
     expect(onChange).toHaveBeenLastCalledWith(['Art']);
     await expect.poll(said).toBe('Added: Art');
-    expect(onSound).toHaveBeenLastCalledWith('select');
-    expect(onHaptic).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('select');
     await userEvent.type(field(), 'Food,');
     expect(onChange).toHaveBeenLastCalledWith(['Art', 'Food']);
     await expect.element(field()).toHaveValue('');
@@ -46,13 +46,13 @@ describe('TagInput', () => {
   });
 
   it('boş alanda geri tuşu son etiketi kaldırır ve okunur; yazı varken yalnızca yazıyı siler', async () => {
-    const { onSound } = await render(tagInput({ defaultValue: ['Art', 'Food'] }));
+    const { play } = await render(tagInput({ defaultValue: ['Art', 'Food'] }));
     await userEvent.type(field(), 'x{Backspace}');
     expect(tags()).toEqual(['Art', 'Food']);
     await userEvent.keyboard('{Backspace}');
     await expect.poll(tags).toEqual(['Art']);
     await expect.poll(said).toBe('Removed: Food');
-    expect(onSound).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('tap');
     await expect.element(field()).toHaveFocus();
   });
 
@@ -214,6 +214,20 @@ describe('TagInput', () => {
       </div>,
     );
     for (const box of container.querySelectorAll('.ds-field__box')) expect(touchGap([...box.querySelectorAll('button')])).toBeGreaterThanOrEqual(8);
+  });
+
+  it('dolu satırın sonuna dokununca son kelime silinmez, yazılan yer açılır', async () => {
+    const { container } = await render(
+      <div style={{ inlineSize: 260 }}>
+        <TagInput label="Subjects" defaultValue={['Animals', 'Weather']} />
+      </div>,
+    );
+    const last = [...container.querySelectorAll('.ds-tag-input__tag')].at(-1)!.getBoundingClientRect();
+    const past = document.elementFromPoint(last.right + 3, last.top + last.height / 2)!;
+    expect(past.closest('button')).toBeNull();
+    await userEvent.click(past);
+    await expect.element(field()).toHaveFocus();
+    expect(tags()).toEqual(['Animals', 'Weather']);
   });
 
   it('salt okunurken de ref, id ve testID aynı öğededir', async () => {

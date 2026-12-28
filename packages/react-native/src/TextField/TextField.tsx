@@ -7,6 +7,7 @@ import { useAnnounce } from '../internal/announce.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { useRoomyInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
+import { useFormProps } from '../internal/form-props.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useMergedRef } from '../internal/refs.ts';
 
@@ -23,15 +24,16 @@ const kinds: Record<TextFieldKind, TextInputProps> = {
   url: { inputMode: 'url', autoCapitalize: 'none', autoCorrect: false },
 };
 
-export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit, placeholder, kind = 'text', autoComplete, maxLength: most, icon, suffix, lang, size = 'md', shape, disabled: off, readOnly, testID, style, ref, ...field }: TextFieldProps) {
+export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit, placeholder, kind = 'text', autoComplete, maxLength: most, icon, suffix, lang, size = 'md', shape, disabled: off, readOnly, testID, style, ref, ...given }: TextFieldProps) {
   const disabled = useDisabled(off);
   const maxLength = realLimit(most);
   const messages = useMessages(TextFieldTexts);
   const { audience } = useApp();
   const t = useTokens();
   const input = useRef<TextInputInstance>(null);
+  const field = useFormProps({ ...given, onChange }, () => input.current?.focus());
   const [focused, setFocused] = useState(false);
-  const [text, setText] = useControllableState({ value, defaultValue, onChange });
+  const [text, setText] = useControllableState({ value, defaultValue, onChange: field.onChange });
   const left = maxLength === undefined ? undefined : messages.charactersLeft(Math.max(0, maxLength - text.length));
   // Her harfte değil, yalnızca alan dolunca söylenir: yazılan harfin neden gelmediği anlaşılsın.
   useAnnounce(maxLength !== undefined && text.length >= maxLength ? left : undefined, useRef(false));
@@ -43,7 +45,7 @@ export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit
         {icon && <Icon icon={icon} tone={disabled ? 'inherit' : 'soft'} />}
         <TextInput
           {...kinds[kind]}
-          {...useFieldLabel(field, [suffix, left].filter(Boolean).join(' '))}
+          {...useFieldLabel({ ...field, readOnly }, [suffix, left].filter(Boolean).join(' '))}
           ref={useMergedRef(input, ref)}
           testID={testID}
           value={text}
@@ -56,7 +58,7 @@ export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit
             onBlur?.(text);
           }}
           placeholder={placeholder}
-          placeholderTextColor={t.field.placeholder}
+          placeholderTextColor={disabled ? t.field.disabledText : t.field.placeholder}
           selectionColor={t.border.focus}
           // Çocuk ekranında klavye eski yanıtları önermesin.
           autoComplete={(autoComplete ?? (audience === 'child' ? 'off' : undefined)) as TextInputProps['autoComplete']}
@@ -70,7 +72,7 @@ export function TextField({ value, defaultValue = '', onChange, onBlur, onSubmit
         />
         {suffix && (
           // Birim yazıldığı kadar yer alır, daralan giriştir. Yalnızca kutunun yarısını aşan birim alt satıra iner.
-          <Text style={[t.field.type[size], styles.suffix, { color: t.text.soft }]} aria-hidden>
+          <Text style={[t.field.type[size], styles.suffix, { color: disabled ? t.field.disabledText : t.text.soft }]} aria-hidden>
             {suffix}
           </Text>
         )}

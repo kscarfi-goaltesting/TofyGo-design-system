@@ -30,7 +30,7 @@ export function Switch({ label, description, checked, defaultChecked = false, on
         size={size}
         disabled={disabled}
         onPress={() => setOn(!on)}
-        sound={on ? 'switch-off' : 'switch-on'}
+        moment={on ? 'switch-off' : 'switch-on'}
         controlAt="end"
         control={<Track on={on} size={size} disabled={disabled} />}
       />

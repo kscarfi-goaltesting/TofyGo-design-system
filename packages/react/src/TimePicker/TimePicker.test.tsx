@@ -41,18 +41,21 @@ describe('TimePicker', () => {
 
   it('liste seçili saati ortada açar, oklarla gezilir, Enter seçip kapatır', async () => {
     const onChange = vi.fn();
-    const { getByRole, onSound } = await render(<TimePicker label="Reminder" defaultValue="18:30" onChange={onChange} />, adult);
+    const { getByRole, play } = await render(<TimePicker label="Reminder" defaultValue="18:30" onChange={onChange} />, adult);
     const button = getByRole('button', { name: 'Open the list of times: Reminder' });
     (button.element() as HTMLElement).focus();
     await userEvent.keyboard('{Enter}');
     const selected = page.getByRole('option', { selected: true });
     await expect.element(selected).toHaveFocus();
-    const list = page.getByRole('listbox', { name: 'Reminder' }).element().getBoundingClientRect();
-    const row = selected.element().getBoundingClientRect();
-    expect(Math.abs(row.top + row.height / 2 - (list.top + list.height / 2))).toBeLessThan(2);
+    const list = page.getByRole('listbox', { name: 'Reminder' }).element();
+    const row = selected.element() as HTMLElement;
+    expect(Math.abs(row.offsetTop + row.offsetHeight / 2 - list.scrollTop - list.clientHeight / 2)).toBeLessThanOrEqual(row.offsetHeight / 2);
+    // Üst kenarda satır tamdır, alttaki yarım kalır: listenin devam ettiği görünür.
+    expect(list.scrollTop % row.offsetHeight).toBe(0);
+    expect((list.clientHeight / row.offsetHeight) % 1).toBeCloseTo(0.5);
     await userEvent.keyboard('{ArrowDown}{Enter}');
     expect(onChange).toHaveBeenCalledExactlyOnceWith('19:00');
-    expect(onSound).toHaveBeenLastCalledWith('select');
+    expect(play).toHaveBeenLastCalledWith('select');
     await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
     await expect.element(button).toHaveFocus();
   });
@@ -96,7 +99,7 @@ describe('TimePicker', () => {
     const { getByLabelText, getByRole } = await render(
       <form ref={(form) => form?.addEventListener('submit', onSubmit)}>
         <TimePicker label="Reminder" name="when" min="08:00" />
-        <Button type="submit">Save</Button>
+        <Button submit>Save</Button>
       </form>,
       adult,
     );
@@ -111,6 +114,9 @@ describe('TimePicker', () => {
       expect(control.validationMessage).not.toBe('');
     }
     await userEvent.fill(input, '18:30');
+    // Cümle kalkarken altındaki buton yukarı kayar; ona, yerine oturunca basılır.
+    await expect.poll(() => document.querySelector('.ds-field__said')).toBeNull();
+    await expect.poll(() => document.getAnimations().length).toBe(0);
     await userEvent.click(getByRole('button', { name: 'Save' }));
     expect(control.validationMessage).toBe('');
     expect(onSubmit).toHaveBeenCalledOnce();

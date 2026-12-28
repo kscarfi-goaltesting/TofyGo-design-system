@@ -14,12 +14,12 @@ const show = async (width: number, props: Partial<CalendarProps> = {}) => {
 describe('Calendar', () => {
   it('geniş kapta ay ızgarasıdır, basılan gün seçilir', async () => {
     const onChange = jest.fn();
-    const { getByRole, getByText, queryByRole, onSound } = await show(400, { onChange });
+    const { getByRole, getByText, queryByRole, play } = await show(400, { onChange });
     expect(getByText('Mon', { includeHiddenElements: true })).toBeOnTheScreen();
     expect(queryByRole('radio')).toBeNull();
     await user.press(getByRole('button', { name: 'Monday, December 21, 2026' }));
     expect(onChange).toHaveBeenCalledWith('2026-12-21');
-    expect(onSound).toHaveBeenLastCalledWith('select');
+    expect(play).toHaveBeenLastCalledWith('select');
     expect(getByRole('button', { name: 'Monday, December 21, 2026' })).toBeSelected();
   });
 
@@ -37,13 +37,41 @@ describe('Calendar', () => {
     expect(queryByRole('radio')).toBeNull();
   });
 
+  it.each([
+    [400, 56],
+    [342, 49],
+    [312, 48],
+  ])('`lg` kutusu dar kapta eniyle birlikte kısalır (%i px)', async (width, height) => {
+    const { getByRole } = await show(width, { size: 'lg' });
+    const { minHeight } = StyleSheet.flatten(getByRole('button', { name: 'Thursday, December 31, 2026' }).props.style);
+    expect(Math.round(minHeight as number)).toBe(height);
+  });
+
   it('iki kat yazıda gün adı kısaltılmaz, yedisi birlikte küçülür', async () => {
     jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 360, height: 800, scale: 3, fontScale: 2 });
     const { getByText } = await show(312);
     const sizes = ['Mon', 'Tue', 'Wed', 'Sun'].map((name): number => StyleSheet.flatten(getByText(name, { includeHiddenElements: true }).props.style).fontSize);
     expect(new Set(sizes).size).toBe(1);
-    // Kutu 48 px, en geniş ad yazı boyunun 2,1 katı.
-    expect(sizes[0]! * 2 * 2.1).toBeCloseTo(48);
+    // Kutu 48 px, en geniş ad yazı boyunun 2,2 katı.
+    expect(sizes[0]! * 2 * 2.2).toBeCloseTo(48);
+    jest.restoreAllMocks();
+  });
+
+  it.each([
+    [1, { top: 10, right: 3 }],
+    [2, { top: 2, alignSelf: 'center' }],
+  ] as const)('dar kapta sayı ve ad yastığın içindedir, nokta sayıya değmez (yazı %i kat)', async (fontScale, spot) => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 320, height: 800, scale: 3, fontScale });
+    const { root, getByRole, getAllByText } = await show(272, { defaultValue: null });
+    const shown = (text: string): number => StyleSheet.flatten(getAllByText(text, { includeHiddenElements: true })[0]!.props.style).fontSize * fontScale;
+    // Kutu 48 px. İki haneli sayı yazı boyunun 1,65, en geniş ad 2,2 katı yer ister; ad bugünün çerçevesinin de içindedir.
+    expect(Math.round(shown('30') * 1.65)).toBeLessThanOrEqual(48);
+    expect(Math.round(shown('Wed') * 2.2)).toBeLessThanOrEqual(40);
+    const dots = root!.queryAll(({ props }) => StyleSheet.flatten(props.style)?.width === 4);
+    expect(dots).toHaveLength(1);
+    expect(dots[0]).toHaveStyle(spot);
+    // Nokta üste çıkınca yazı da o kadar iner, kutu onunla uzar.
+    expect(getByRole('button', { name: /, Today$/ })).toHaveStyle({ paddingVertical: fontScale === 2 ? 8 : 0 });
     jest.restoreAllMocks();
   });
 

@@ -2,26 +2,27 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type Clip
 import { ComboBox as AriaCombobox, Input } from 'react-aria-components/ComboBox';
 import { ListBox } from 'react-aria-components/ListBox';
 import { Button, Tag, TagGroup, TagList } from 'react-aria-components/TagGroup';
-import { searchItems, TagInputTexts, useMessages, useTagInput, type TagInputProps as CoreTagInputProps } from '@ds/core';
+import { searchItems, TagInputTexts, useMessages, useTagInput, useMoment, type TagInputProps as CoreTagInputProps } from '@ds/core';
 import { CloseIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useField, useWrongStatus } from '../internal/field.tsx';
 import { useAfterPress, useFormField } from '../internal/form-field.ts';
+import { useFormProps } from '../internal/form-props.ts';
 import { optionRows } from '../internal/option-list.tsx';
 import { OptionLayer, OptionStatus, useFieldBox } from '../internal/typed-options.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
 export interface TagInputProps extends CoreTagInputProps, WebProps<HTMLInputElement>, WebFieldProps {}
 
-export function TagInput({ value, defaultValue, onChange, suggestions, max, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: TagInputProps) {
+export function TagInput({ value, defaultValue, onChange, suggestions, max, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...given }: TagInputProps) {
+  const field = useFormProps({ ...given, id, name, onChange });
   const disabled = useDisabled(off);
   const messages = useMessages(TagInputTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const [box, attachBox] = useFieldBox();
   const input = useRef<HTMLInputElement>(null);
-  const { tags, text, news, isFull, write, add, remove, back, reset } = useTagInput({ tags: value, defaultTags: defaultValue, onChange: onChange && ((next) => onChange([...next])), max });
+  const { tags, text, news, isFull, write, add, remove, back, reset } = useTagInput({ tags: value, defaultTags: defaultValue, onChange: (next) => field.onChange?.([...next]), max });
   const inputRef = useFormField(reset, [input, ref, attachBox]);
 
   // Eklenmeyen etiketin nedeni herkese yazar. Eklenen ve silinen zaten görünür, yalnızca okunur.
@@ -29,7 +30,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   const wrong = useWrongStatus();
   const refused = news?.type === 'duplicate' && text === '' ? messages.duplicate(news.tags) : isFull && text !== '' ? messages.full(max!) : undefined;
   const shell = { ...field, description: field.description ?? (readOnly ? undefined : messages.hint), message: refused ?? field.message, status: refused ? wrong : field.status };
-  const { ids, aria } = useField({ ...shell, id }, { extra: field.description !== undefined });
+  const { ids, aria } = useField(shell, { extra: field.description !== undefined });
 
   // Kaldırma butonu etiketiyle birlikte gider: odak komşu etikete, son etiket de gittiyse yazılan yere geçer.
   const removed = useRef<number | null>(null);
@@ -37,7 +38,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
     const at = removed.current;
     removed.current = null;
     if (at === null || (box.current?.contains(document.activeElement) && document.activeElement !== box.current)) return;
-    const rows = box.current?.querySelectorAll<HTMLElement>('[role="row"]') ?? [];
+    const rows = box.current?.querySelectorAll<HTMLElement>('[role="row"]:not([inert])') ?? [];
     (rows[Math.min(at, rows.length - 1)] ?? input.current)?.focus();
   }, [tags, box]);
   const drop = (tag: string) => {
@@ -53,8 +54,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   // Etiket virgülle, Enter ile ya da yapıştırınca da eklenir: ses yola değil sonuca bağlıdır.
   const happened = useEffectEvent(() => {
     if (news?.type !== 'added' && news?.type !== 'removed') return;
-    effects.sound(news.type === 'added' ? 'select' : 'tap');
-    effects.haptic('tap');
+    moment(news.type === 'added' ? 'select' : 'tap');
   });
   useEffect(() => happened(), [news]);
 
@@ -102,7 +102,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   if (readOnly)
     return (
       <FieldShell {...shell} ids={ids} group className={className}>
-        <FieldBox size={size} status={field.status} disabled={disabled} readOnly multiline>
+        <FieldBox size={size} status={field.status} disabled={disabled} readOnly multiline tags>
           <ul {...row} ref={inputRef as never} id={ids.control} data-testid={testID} tabIndex={-1} role="list" aria-labelledby={ids.label} aria-describedby={aria['aria-describedby']}>
             {tags.map((tag) => (
               <li key={tag} className="ds-tag-input__tag" data-fixed="">
@@ -137,7 +137,7 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
         </>
       }
     >
-      <FieldBox size={size} status={shell.status} disabled={disabled} multiline>
+      <FieldBox size={size} status={shell.status} disabled={disabled} multiline tags>
         <div {...row}>
           {filled && (
             <TagGroup aria-label={field.label} className="ds-tag-input__tags" onRemove={(keys) => [...keys].forEach((key) => !disabled && drop(String(key)))}>

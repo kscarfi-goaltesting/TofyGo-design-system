@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
-import { FileUploadTexts, useMessages, useUploadText, type FileUploadProps as CoreFileUploadProps, type UploadItem } from '@ds/core';
+import { FileUploadTexts, useMessages, useUploadText, useMoment, type FileUploadProps as CoreFileUploadProps, type UploadItem } from '@ds/core';
 import { CheckCircleIcon, CloseIcon, FileIcon, FileTableIcon, FileTextIcon, FileUploadIcon, RetryIcon, WarningIcon, type IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { ProgressBar } from '../ProgressBar/ProgressBar.tsx';
-import { useEffects } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell, useField } from '../internal/field.tsx';
+import { useFormProps } from '../internal/form-props.ts';
+import { moving } from '../internal/moving.ts';
 import { useMergedRef } from '../internal/refs.ts';
 import type { WebProps } from '../internal/web-props.ts';
 
@@ -19,20 +20,22 @@ export interface FileUploadProps extends CoreFileUploadProps, WebProps<HTMLInput
 const picked = (files: FileList | null) => Array.from(files ?? [], (file) => ({ name: file.name, bytes: file.size, mimeType: file.type, file }));
 
 const icons: Record<string, IconData> = { csv: FileTableIcon, xls: FileTableIcon, xlsx: FileTableIcon, pdf: FileTextIcon, doc: FileTextIcon, docx: FileTextIcon, txt: FileTextIcon };
+const rows = moving('.ds-file-upload__row', { opens: true });
 const iconOf = (name: string) => icons[name.split('.').pop()?.toLowerCase() ?? ''] ?? FileIcon;
 
-export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onRemove, onRetry, openPicker: _native, size = 'md', disabled: off, readOnly, testID, className, id, ref, ...given }: FileUploadProps) {
+export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onRemove, onRetry, openPicker: _native, size = 'md', disabled: off, readOnly, testID, className, id, ref, ...shell }: FileUploadProps) {
+  const given = useFormProps({ ...shell, id, onChange: onPick });
   const disabled = useDisabled(off);
   useAdultOnly('FileUpload');
   const messages = useMessages(FileUploadTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const [isOver, setOver] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const removed = useRef<number | null>(null);
-  const text = useUploadText({ accept, multiple, maxBytes, files, onPick, status: given.status, message: given.message });
+  const text = useUploadText({ accept, multiple, maxBytes, files, onPick: given.onChange, status: given.status, message: given.message });
   const field = { ...given, ...text.result };
-  const { ids, aria } = useField({ ...field, id }, { suffix: text.limits !== '' });
+  const { ids, aria } = useField(field, { suffix: text.limits !== '' });
   const mergedRef = useMergedRef(input, ref);
   const open = !text.full && !readOnly;
 
@@ -41,9 +44,8 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
     const at = removed.current;
     removed.current = null;
     if (document.activeElement !== document.body || at === null) return;
-    const rows = list.current?.children;
-    const next = rows && rows[Math.min(at, rows.length - 1)];
-    (next?.querySelector<HTMLElement>('button') ?? input.current)?.focus();
+    const rows = list.current?.querySelectorAll('li:not([inert])') ?? [];
+    (rows[Math.min(at, rows.length - 1)]?.querySelector<HTMLElement>('button') ?? input.current)?.focus();
   }, [files.length]);
 
   const drag = (event: DragEvent) => {
@@ -54,7 +56,7 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
     else setOver(true);
   };
   return (
-    <FieldShell {...field} ids={ids} group={!open} className={cx('ds-file-upload', className)}>
+    <FieldShell {...field} ref={rows} ids={ids} group={!open} className={cx('ds-file-upload', className)}>
       {open && (
         <span
           className="ds-file-upload__zone ds-press"
@@ -84,8 +86,7 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
             disabled={disabled}
             data-testid={testID}
             onClick={() => {
-              effects.sound('tap');
-              effects.haptic('tap');
+              moment('tap');
             }}
             onChange={(event) => {
               const chosen = picked(event.target.files);
@@ -100,7 +101,7 @@ export function FileUpload({ accept, multiple, maxBytes, files = [], onPick, onR
           </span>
           <span className="ds-file-upload__ways" aria-hidden="true">
             <span className="ds-file-upload__choose">{multiple ? messages.chooseMany : messages.choose}</span>
-            <span className="ds-file-upload__drop">{messages.drop}</span>
+            {!disabled && <span className="ds-file-upload__drop">{multiple ? messages.dropMany : messages.drop}</span>}
           </span>
           {text.limits && (
             <span id={ids.suffix} className="ds-file-upload__limits">
@@ -159,7 +160,7 @@ function Row({ file: { name, state, progress, message }, text, disabled, onRetry
         {state === 'loading' ? (
           <ProgressBar label={messages.loading(name)} hideLabel size="sm" value={progress ?? null} max={1} valueLabel={text} />
         ) : (
-          <span className="ds-file-upload__note">{failed ? (message ?? messages.stopped(name)) : text}</span>
+          <span className="ds-file-upload__note">{failed ? (message ?? messages.stopped) : text}</span>
         )}
       </span>
       <span className="ds-file-upload__acts">

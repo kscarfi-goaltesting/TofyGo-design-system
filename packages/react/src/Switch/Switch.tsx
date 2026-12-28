@@ -26,7 +26,7 @@ export function Switch({ label, description, checked, defaultChecked = false, on
       size={size}
       checked={on}
       onChange={setOn}
-      sound={on ? 'switch-off' : 'switch-on'}
+      moment={on ? 'switch-off' : 'switch-on'}
       controlAt="end"
       control={
         <span className="ds-switch" data-size={size} data-on={on || undefined} aria-hidden="true">

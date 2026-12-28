@@ -19,7 +19,7 @@ export default {
     ],
   },
   rules: [
-    { id: 'label-stays', audience: 'adult', do: 'Etiket kutunun üstünde.', dont: 'Etiket yok, yalnızca örnek yazı var.', why: 'Örnek yazı ilk harfte silinir. Çocuk ne yazdığını unutunca geri dönüp bakamaz.' },
+    { id: 'label-stays', audience: 'adult', do: 'Etiket kutunun üstünde.', dont: 'Etiket yok, yalnızca örnek yazı var.', why: 'Örnek yazı ilk harfte silinir. Yazan kişi ne istendiğini unutunca dönüp bakamaz.' },
     { id: 'say-the-fix', do: 'Mesaj ne yapılacağını söylüyor.', dont: 'Mesaj yalnızca "geçersiz" diyor.', why: 'Suçlayan kelime yardım etmez. Kısa bir örnek hatayı hemen düzelttirir.' },
     { id: 'width-fits', do: 'Birim kutunun içinde yazıyor.', dont: 'Birim etikette unutulmuş, sayı çıplak.', why: 'Yazan kişi 12’nin dakika mı kelime mi olduğunu o an görmeli.' },
   ],
@@ -33,7 +33,14 @@ export default {
     { topic: 'Uyarı zamanı', text: '`onBlur` alandan çıkınca çalışır. Uyarıyı orada göster; yazarken çıkan uyarı kişiyi böler.' },
     { topic: 'Boş hâl', text: '`placeholder` yalnızca örnek gösterir, etiketin yerini tutmaz. Yazınca kaybolur.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Checking',
+    moments: [
+      { when: 'Sonuç gelince', what: 'Cümle kutunun altından iner ve belirir, ikonu bir kez oturur. Kenarın rengi geçişle değişir.', tokens: ['motion.place', 'motion.fade', 'motion.state'] },
+      { when: 'Düzelince', what: 'Cümle geldiği yere döner ve solar.', tokens: ['motion.close'] },
+      { when: 'Alana girince', what: 'Odak halkası anında gelir; geçiş beklemez.', tokens: [] },
+    ],
+  },
   writing: {
     rules: ['Etiket bir addır: "Class name".', 'Örnek, gerçek bir örnektir ve açıkça örnek olduğu anlaşılır.', 'Mesaj önce ne yapılacağını söyler.'],
     examples: [

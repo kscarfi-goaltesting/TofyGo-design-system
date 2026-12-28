@@ -25,7 +25,7 @@ export default {
   ],
   behavior: [
     { topic: 'Dar pencere', text: 'Liste ekranın altından gelir. Başlığı ve kapatma butonu vardır, aşağı çekince kapanır.' },
-    { topic: 'Uzun liste', text: 'Liste kayar ve seçili satır görünür açılır. Native’de liste baştan açılır. Elliden çok seçenek `Combobox` ister; geliştirme sırasında konsol bunu söyler.' },
+    { topic: 'Uzun liste', text: 'Liste kayar ve seçili satır görünür açılır. Elliden çok seçenek `Combobox` ister; geliştirme sırasında konsol bunu söyler.' },
     { topic: 'Uzun ad', text: 'Kesilmez: hem kutuda hem listede alt satıra iner, kutu da onunla uzar.' },
     { topic: 'Salt okunur', text: 'Değer bir yazı olur: seçilir ve kopyalanır. Ok kalkar, liste açılmaz.' },
     { topic: 'Geri alma', text: 'Seçim boşaltılamaz. Boş kalabilecekse "No class" gibi bir seçenek ekle.' },
@@ -35,7 +35,7 @@ export default {
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Liste açılınca', what: 'Alanın altından iner, ok yukarı döner.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Liste açılınca', what: 'Alandan büyüyerek açılır, ok yukarı döner.', tokens: ['motion.open', 'motion.fade'] },
       { when: 'Dar pencerede', what: 'Panel ekranın altından gelir.', tokens: ['motion.sheet', 'motion.fade'] },
       { when: 'Seçince', what: 'Tik satıra basılır, liste geri çekilir.', tokens: ['motion.check', 'motion.close'] },
     ],
@@ -56,7 +56,7 @@ export default {
       { keys: 'Esc', does: 'Değiştirmeden kapatır.' },
     ],
     says: ['City, Istanbul, pop-up button', 'City, list, London, 2 of 6', 'Istanbul, selected'],
-    notes: ['Liste açıkken arkadaki sayfa okunmaz. Kapanınca imleç alana döner.', 'Web’de `name` verilirse değer formla birlikte gönderilir.'],
+    notes: ['Liste açıkken arkadaki sayfa okunmaz. Kapanınca imleç alana döner.', 'Native’de ok tuşu yoktur: okuyucu satırları sırayla gezer, çift dokununca seçer.', 'Web’de `name` verilirse değer formla birlikte gönderilir.'],
   },
   related: ['Combobox', 'RadioGroup', 'SegmentedControl', 'DropdownMenu'],
 } satisfies ComponentDoc;

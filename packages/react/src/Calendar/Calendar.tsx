@@ -1,15 +1,15 @@
-import { useLayoutEffect, useRef, useState, type Ref, type RefObject } from 'react';
+import { useLayoutEffect, useRef, type Ref, type RefObject } from 'react';
 import { parseDate } from '@internationalized/date';
 import { Calendar as AriaCalendar, CalendarCell, CalendarGrid, CalendarGridBody, CalendarGridHeader, CalendarHeaderCell } from 'react-aria-components/Calendar';
 import { I18nProvider } from 'react-aria-components/I18nProvider';
-import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, type CalendarPart, type CalendarProps as CoreCalendarProps, type DayString } from '@ds/core';
+import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, useMoment, type CalendarPart, type CalendarProps as CoreCalendarProps, type DayString } from '@ds/core';
 import { ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@ds/icons';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { SegmentedControl } from '../SegmentedControl/SegmentedControl.tsx';
-import { useEffects } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
+import { useNarrowBox, weekWidth } from '../internal/narrow.ts';
 import { usePress } from '../internal/press.ts';
 import { useMergedRef } from '../internal/refs.ts';
 import { useRoving } from '../internal/roving.ts';
@@ -35,7 +35,11 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   const root = useRef<HTMLDivElement>(null);
   /** Odaktaki kutu kaybolacak: ay ya da yıl seçildi, ya da kap değişince biçim değişti. Odak yeni ızgaraya geçer. */
   const refocus = useRef(false);
-  const narrow = useNarrow(root, refocus);
+  const narrow = useNarrowBox(root, weekWidth);
+  useLayoutEffect(() => {
+    if (refocus.current) root.current?.querySelector<HTMLElement>('.ds-calendar__day[tabindex="0"]')?.focus({ preventScroll: true });
+    refocus.current = false;
+  }, [narrow]);
   const view = useCalendarView({ value, defaultValue, onChange, min, max, isUnavailable }, locale);
   const part = narrow ? view.part : 'day';
   const { previousMonth, nextMonth } = messages;
@@ -79,30 +83,6 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   );
 }
 
-/** Yedi gün kutusu, kabın iki yanına taşabildiği payla birlikte de sığmıyor mu? Ölçü token'dandır; ekran çizilmeden bir kez, sonra kap değiştikçe bakılır. */
-function useNarrow(root: RefObject<HTMLElement | null>, refocus: RefObject<boolean>): boolean {
-  const [narrow, setNarrow] = useState(false);
-  useLayoutEffect(() => {
-    const box = root.current;
-    if (!box) return;
-    const measure = () => {
-      if (box.offsetWidth === 0) return;
-      const style = getComputedStyle(box);
-      const [day, overhang] = ['--ds-calendar-day-md', '--ds-calendar-overhang'].map((name) => parseFloat(style.getPropertyValue(name))) as [number, number];
-      setNarrow(box.offsetWidth + 2 * overhang < 7 * day);
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(box);
-    return () => observer.disconnect();
-  }, [root]);
-  useLayoutEffect(() => {
-    if (refocus.current) root.current?.querySelector<HTMLElement>('.ds-calendar__day[tabindex="0"]')?.focus({ preventScroll: true });
-    refocus.current = false;
-  }, [narrow, root, refocus]);
-  return narrow;
-}
-
 /** Izgara sökülürken odak bir günündeyse bunu yazar: açılan panelde odak kaybolan güne değil yenisine geçer. */
 function useHandover(root: RefObject<HTMLElement | null>, refocus: RefObject<boolean>) {
   useLayoutEffect(
@@ -121,7 +101,7 @@ function DayFace({ day, view, weekday }: { day: DayString; view: View; weekday?:
     <>
       <span className="ds-state" data-visible={selected || undefined} />
       {today && <span className="ds-calendar__today" />}
-      {Number(day.slice(8))}
+      <span className="ds-calendar__number">{Number(day.slice(8))}</span>
       {/* Butonun adında zaten vardır; yazı CSS'ten gelir, iki kez okunmaz. */}
       {weekday && <span className="ds-calendar__name" data-word={weekday} />}
     </>
@@ -131,7 +111,7 @@ function DayFace({ day, view, weekday }: { day: DayString; view: View; weekday?:
 /** Geniş biçim: haftanın günleriyle ay ızgarası. Klavye, odak ve okuyucu React Aria'dan gelir. */
 function Month({ root, refocus, view, label, min, max, isUnavailable }: GridProps & { label: string } & Pick<CoreCalendarProps, 'min' | 'max' | 'isUnavailable'>) {
   useHandover(root, refocus);
-  const effects = useEffects();
+  const moment = useMoment();
   return (
     <AriaCalendar
       aria-label={label}
@@ -149,8 +129,7 @@ function Month({ root, refocus, view, label, min, max, isUnavailable }: GridProp
       focusedValue={parseDate(view.cursor)}
       onFocusChange={(date) => view.look(date.toString())}
       onChange={(date) => {
-        effects.sound('select');
-        effects.haptic('tap');
+        moment('select');
         view.pick(date.toString());
       }}
     >
@@ -255,7 +234,7 @@ interface PartProps {
 
 function Part({ name, open, unavailable, selected, onPress, onFocus, tabIndex, ref, children }: PartProps) {
   const inactive = !open || unavailable;
-  const { props } = usePress<HTMLButtonElement>({ onPress, inactive, sound: 'select', ref });
+  const { props } = usePress<HTMLButtonElement>({ onPress, inactive, moment: 'select', ref });
   return (
     <button
       {...props}

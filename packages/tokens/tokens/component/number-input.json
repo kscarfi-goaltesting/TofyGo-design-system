@@ -3,10 +3,7 @@
   "number-input": {
     "max-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 240,
-        "unit": "px"
-      },
+      "$value": "{ref.size.240}",
       "$description": "İki buton birbirine yakın kalır, el uzağa gitmez. Yazıyla birlikte büyür",
       "$extensions": {
         "ds.with-text": true

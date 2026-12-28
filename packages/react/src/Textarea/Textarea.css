@@ -19,7 +19,8 @@
   min-inline-size: 0;
   min-block-size: calc(var(--_rows) * 1lh + var(--_space) * 2);
   max-block-size: calc(var(--_most) * 1lh + var(--_space) * 2);
-  overflow: hidden;
+  /* `hidden` burayı kayan kutu yapardı: odaklanınca sayfa kaymaz, alanın altı yapışkan çubuğun arkasında kalırdı. */
+  overflow: clip;
 }
 
 .ds-textarea__grow::after {

@@ -37,6 +37,15 @@ describe('Checkbox', () => {
     await expect.element(getByRole('checkbox')).toBeChecked();
   });
 
+  it('odak halkası cümlesi olan satırda ikisini birlikte sarar, cümlenin üstünden geçmez', async () => {
+    const { container } = await render(<Checkbox label="I agree" status="danger" message="Tick this box." />);
+    await userEvent.keyboard('{Tab}');
+    const [root, row] = ['.ds-checkbox', '.ds-choice'].map((name) => container.querySelector(name)!);
+    expect([getComputedStyle(root!, '::after').outlineStyle, getComputedStyle(row!).outlineStyle]).toEqual(['solid', 'none']);
+    // Halka satırınkiyle aynı enden geçer.
+    expect(parseFloat(getComputedStyle(root!, '::after').width)).toBeCloseTo(row!.getBoundingClientRect().width, 0);
+  });
+
   it('denetimli kullanımda değeri ekran belirler', async () => {
     const onChange = vi.fn();
     const { getByRole, update } = await render(<Checkbox label="Weekly report" checked={false} onChange={onChange} />);
@@ -60,21 +69,20 @@ describe('Checkbox', () => {
   });
 
   it('seçme sesi ve hafif titreşim ister', async () => {
-    const { getByRole, onSound, onHaptic } = await render(<Checkbox label="Show the words too" />);
+    const { getByRole, play } = await render(<Checkbox label="Show the words too" />);
     await userEvent.click(getByRole('checkbox'));
-    expect(onSound.mock.calls).toEqual([['select']]);
-    expect(onHaptic.mock.calls).toEqual([['tap']]);
+    expect(play.mock.calls).toEqual([['select']]);
   });
 
   it('kapalıyken işaretlenmez, ses çıkarmaz ve Tab onu atlar', async () => {
     const onChange = vi.fn();
-    const { getByRole, onSound, container } = await render(<Checkbox label="Show the words too" disabled onChange={onChange} />);
+    const { getByRole, play, container } = await render(<Checkbox label="Show the words too" disabled onChange={onChange} />);
     await userEvent.click(container.querySelector('.ds-choice')!, { force: true });
     await userEvent.tab();
     await expect.element(getByRole('checkbox')).toBeDisabled();
     await expect.element(getByRole('checkbox')).not.toHaveFocus();
     expect(onChange).not.toHaveBeenCalled();
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
   });
 
   it('form gönderilince değeri gider, boş kutu gitmez, zorunlu kutu formu tutar', async () => {
@@ -95,6 +103,11 @@ describe('Checkbox', () => {
     const { container } = await render(checkboxSizes.map((size) => <Checkbox key={size} size={size} label={size} />));
     expect([...container.querySelectorAll('.ds-choice')].map((row) => row.getBoundingClientRect().height)).toEqual([48, 48, 56]);
     expect([...container.querySelectorAll('.ds-choice-box')].map((box) => box.getBoundingClientRect().width)).toEqual([24, 28, 32]);
+  });
+
+  it('köşesi yuvarlak markada da kutu daireye dönmez', async () => {
+    const { container } = await render(checkboxSizes.map((size) => <Checkbox key={size} size={size} label={size} defaultChecked />));
+    for (const box of container.querySelectorAll<HTMLElement>('.ds-choice-box')) expect(parseFloat(getComputedStyle(box).borderTopLeftRadius) / box.offsetWidth).toBeLessThan(0.35);
   });
 
   it('kutu öbür alanlarla aynı hizada durur, basılı ton taşınca sayfa kaymaz', async () => {

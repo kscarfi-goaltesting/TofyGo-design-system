@@ -5,6 +5,7 @@ export default {
   when: ['Formda tek bir gün sorulur: rapor günü, ilk ders.', 'Kişi tarihi ezbere bilebilir ya da takvime bakmak isteyebilir.', 'Seçilebilecek günlerin bir sınırı vardır.'],
   whenNot: [
     { text: 'Takvim hep açık duracaksa', use: 'Calendar' },
+    { text: 'İki gün arasındaki aralık sorulacaksa', use: 'DateRangePicker' },
     { text: 'Günün saati sorulacaksa', use: 'TimePicker' },
     { text: '"Bu hafta" ve "geçen hafta" gibi hazır seçenekler yetiyorsa', use: 'SegmentedControl' },
     { text: 'Çocuğun gezdiği günler gösterilecekse', use: 'VisitedDays' },
@@ -32,7 +33,8 @@ export default {
     { topic: 'Dil', text: 'Türkçede gün önce yazılır: 23.12.2026. İngilizcede ay önce yazılır: 12/23/2026.' },
     { topic: 'Dar pencere', text: 'Takvim alttan gelen panelde açılır. Haftanın yedi günü 360 px telefonda da yan yanadır. 336 px altında gün, ay ve yıl ayrı seçilir.' },
     { topic: 'Sınırlar', text: '`min` ve `max` hem yazılan tarihte hem takvimde geçerlidir.' },
-    { topic: 'Genişlik', text: 'En çok 280 px olur. Tarih kısadır, uzun alan başka bir şey bekletir.' },
+    { topic: 'Genişlik', text: 'Telefonda öbür alanlarla aynı yerde biter. 480 px’ten geniş kapta en çok 280 px olur: tarih kısadır, uzun alan başka bir şey bekletir.' },
+    { topic: 'Alçak ekran', text: 'Yatay telefonda takvimin tamamı sığmaz. Panel seçili günü, seçim yoksa bugünü göstererek açılır.' },
     { topic: 'Çocuk bilgisi', text: 'Çocuğun doğum tarihi çocuktan istenmez.' },
     { topic: 'Uzun metin', text: 'Yazılan tarih kısadır, tek satırda kalır. Etiket ve mesaj alt satıra iner.' },
     { topic: 'Boş hâl', text: 'Alanda örnek biçim görünür: MM/DD/YYYY. Uygulamaya `null` gider.' },
@@ -40,7 +42,7 @@ export default {
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Takvim açılınca', what: 'Panel alandan aşağı iner. Dar pencerede alttan gelir.', tokens: ['motion.open', 'motion.sheet', 'motion.fade'] },
+      { when: 'Takvim açılınca', what: 'Panel alandan büyüyerek açılır. Dar pencerede alttan gelir.', tokens: ['motion.open', 'motion.sheet', 'motion.fade'] },
       { when: 'Gün seçilince', what: 'Panel geldiği yere döner, odak butonda kalır.', tokens: ['motion.close'] },
       { when: 'Azaltılmış harekette', what: 'Panel yerinde belirir.', tokens: ['motion.reduced'] },
     ],

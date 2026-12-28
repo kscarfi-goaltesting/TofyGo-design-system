@@ -3,6 +3,7 @@ import type { TextFieldKind, TextFieldProps as CoreTextFieldProps } from '@ds/co
 import { Icon } from '../Icon/Icon.tsx';
 import { CharactersLeft, FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { useTextEntry } from '../internal/form-field.ts';
+import { useFormProps } from '../internal/form-props.ts';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
 export interface TextFieldProps extends CoreTextFieldProps, WebProps<HTMLInputElement>, WebFieldProps {}
@@ -15,13 +16,14 @@ const kinds: Record<TextFieldKind, InputHTMLAttributes<HTMLInputElement>> = {
   url: { type: 'url', autoCapitalize: 'none', spellCheck: false },
 };
 
-export function TextField({ defaultValue = '', kind = 'text', autoComplete, icon, suffix, size, className, id, ref, ...field }: TextFieldProps) {
+export function TextField({ defaultValue = '', kind = 'text', autoComplete, icon, suffix, size, className, id, ref, ...given }: TextFieldProps) {
+  const field = useFormProps({ ...given, id });
   const { left, disabled, props } = useTextEntry({ ...field, defaultValue }, [ref]);
-  const { ids, aria } = useField({ ...field, id }, { suffix: Boolean(suffix), extra: left !== undefined });
+  const { ids, aria } = useField(field, { suffix: Boolean(suffix), extra: left !== undefined });
   return (
     <FieldShell {...field} ids={ids} className={className} aside={<CharactersLeft id={ids.extra} left={left} />}>
       <FieldBox size={size} shape={field.shape} status={field.status} disabled={disabled} readOnly={field.readOnly}>
-        {icon && <Icon icon={icon} tone="soft" />}
+        {icon && <Icon icon={icon} tone={disabled ? 'inherit' : 'soft'} />}
         <input
           {...kinds[kind]}
           {...aria}

@@ -15,6 +15,14 @@ const pointer = (type: string, x: number, kind = 'touch') => {
   const { top } = lane().getBoundingClientRect();
   lane().dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 7, pointerType: kind, button: type === 'pointermove' ? -1 : 0, clientX: x, clientY: top + 10 }));
 };
+/** İki rengin WCAG kontrastı. Renkler tarayıcının yazdığı `rgb()` biçimindedir. */
+const contrastOf = (...colors: [string, string]) => {
+  const light = colors.map((color) => {
+    const [r, g, b] = color.match(/[\d.]+/g)!.map((part) => (Number(part) / 255 <= 0.04045 ? Number(part) / 255 / 12.92 : ((Number(part) / 255 + 0.055) / 1.055) ** 2.4)) as [number, number, number];
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  });
+  return (Math.max(...light) + 0.05) / (Math.min(...light) + 0.05);
+};
 const quiet = () => vi.spyOn(Element.prototype, 'setPointerCapture').mockImplementation(() => {});
 
 describe('Slider', () => {
@@ -29,18 +37,17 @@ describe('Slider', () => {
     await expectNoAxeProblems(container);
   });
 
-  it('klavyeyle adım adım değişir; iş tuş kalkınca bir kez bildirilir', async () => {
+  it('klavyeyle adım adım değişir, her adım hissedilir; iş tuş kalkınca bir kez bildirilir', async () => {
     const onChange = vi.fn();
     const onChangeEnd = vi.fn();
-    const { getByRole, onSound, onHaptic } = await render(<Slider label="Daily goal" min={5} max={30} step={5} defaultValue={10} onChange={onChange} onChangeEnd={onChangeEnd} />);
+    const { getByRole, play } = await render(<Slider label="Daily goal" min={5} max={30} step={5} defaultValue={10} onChange={onChange} onChangeEnd={onChangeEnd} />);
     await userEvent.tab();
     await userEvent.keyboard('{ArrowRight>3/}');
     await userEvent.keyboard('{End}');
     await expect.element(getByRole('slider')).toHaveAttribute('aria-valuetext', '30');
     expect(onChange.mock.calls.map(([value]) => value)).toEqual([15, 20, 25, 30]);
     expect(onChangeEnd.mock.calls).toEqual([[25], [30]]);
-    expect(onHaptic).toHaveBeenCalledTimes(4);
-    expect(onSound.mock.calls).toEqual([['select'], ['select']]);
+    expect(play.mock.calls.flat()).toEqual(['step', 'step', 'step', 'select', 'step', 'select']);
   });
 
   it('şeride basınca topuz oraya gider', async () => {
@@ -103,6 +110,17 @@ describe('Slider', () => {
     await expect.element(getByRole('slider')).toBeDisabled();
     await userEvent.click(lane(), { force: true, position: { x: 200, y: 20 } });
     await expect.element(getByRole('slider')).toHaveAttribute('aria-valuetext', '20');
+  });
+
+  it('dolu kısımdaki adımlar her temada ve kontrastta görünür', async () => {
+    for (const theme of ['light', 'dark'] as const) {
+      for (const contrast of ['normal', 'high'] as const) {
+        const { container, unmount } = await render(<Slider label="Daily goal" min={5} max={30} step={5} defaultValue={20} />, { theme, contrast });
+        const [notch, fill] = ['.ds-slider__notch[data-full]', '.ds-slider__fill'].map((name) => getComputedStyle(container.querySelector(name)!).backgroundColor) as [string, string];
+        expect(contrastOf(notch, fill), `${theme} ${contrast}`).toBeGreaterThanOrEqual(3);
+        await unmount();
+      }
+    }
   });
 
   it('dokunma alanı her boyda en az 48 px, sayfa taşmaz', async () => {

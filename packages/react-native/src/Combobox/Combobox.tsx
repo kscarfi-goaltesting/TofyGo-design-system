@@ -1,26 +1,31 @@
-import { use, useEffect, useId, useRef, useState } from 'react';
-import { Keyboard, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance, type TextInputInstance } from 'react-native';
-import { ComboboxTexts, firstRows, SearchFieldTexts, searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps } from '@ds/core';
+import { use, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { Keyboard, ScrollView, StyleSheet, useWindowDimensions, View, type HostInstance, type ScrollViewInstance, type TextInputInstance } from 'react-native';
+import { ComboboxTexts, firstRows, SearchFieldTexts, searchItems, useControllableState, useLoadingDelay, useMessages, useMoment, type ChoiceOption, type ComboboxProps as CoreComboboxProps } from '@ds/core';
 import { CloseCircleIcon } from '@ds/icons';
 import { SearchField } from '../SearchField/SearchField.tsx';
-import { useEffects, useTokens } from '../AppProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
+import { moveFocus } from '../internal/announce.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldShell } from '../internal/field.tsx';
+import { useFormProps } from '../internal/form-props.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { OptionField, OptionList, OptionNotice } from '../internal/option-list.tsx';
 import { ModalLayer, PreviewContext, useTypeOnOpen } from '../internal/overlay.tsx';
+import { useMergedRef } from '../internal/refs.ts';
 import { useScreenReader } from '../internal/screen-reader.ts';
 
 export interface ComboboxProps extends CoreComboboxProps, NativeProps {}
 
-export function Combobox({ options, value, defaultValue = null, onChange, onSearch, loading = false, emptyMessage, placeholder, size = 'md', shape, disabled: off, testID, style, ref, ...field }: ComboboxProps) {
+export function Combobox({ options, value, defaultValue = null, onChange, onSearch, loading = false, emptyMessage, placeholder, size = 'md', shape, disabled: off, testID, style, ref, ...given }: ComboboxProps) {
+  const control = useRef<HostInstance>(null);
+  const field = useFormProps({ ...given, onChange }, () => moveFocus(control.current));
   const disabled = useDisabled(off);
   const messages = useMessages(ComboboxTexts);
   const t = useTokens();
-  const effects = useEffects();
+  const moment = useMoment();
   const preview = use(PreviewContext);
-  const [chosen, setChosen] = useControllableState<string | null>({ value, defaultValue, onChange });
+  const [chosen, setChosen] = useControllableState<string | null>({ value, defaultValue, onChange: field.onChange });
   const panelId = useId();
   const [isOpen, setOpen] = useState(preview);
 
@@ -30,16 +35,25 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
   if (listed && listed !== held) setHeld(listed);
 
   const open = () => {
-    effects.sound('tap');
-    effects.haptic('tap');
+    moment('tap');
     setOpen(true);
   };
-  const clear = chosen !== null && !disabled && !field.readOnly && <FieldAction icon={CloseCircleIcon} at="middle" label={messages.clear} size={size} onPress={() => setChosen(null)} />;
+  // Temizleme butonu basılınca kalkar: okuyucunun imleci alana geçer ve boşalan değeri okur.
+  const cleared = useRef(false);
+  useLayoutEffect(() => {
+    if (cleared.current && chosen === null) moveFocus(control.current);
+    cleared.current = false;
+  }, [chosen]);
+  const wipe = () => {
+    cleared.current = true;
+    setChosen(null);
+  };
+  const clear = chosen !== null && !disabled && !field.readOnly && <FieldAction icon={CloseCircleIcon} at="middle" label={messages.clear} size={size} onPress={wipe} />;
   return (
     <FieldShell {...field} style={style}>
       <OptionField
         {...field}
-        ref={ref}
+        ref={useMergedRef(control, ref)}
         testID={testID}
         disabled={disabled}
         option={held?.value === chosen ? held : undefined}

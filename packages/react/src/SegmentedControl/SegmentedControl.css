@@ -50,7 +50,8 @@
   --_type: var(--ds-segmented-control-type-xl);
 }
 
-.ds-segmented-control__track:where([data-full-width]) {
+/* Yan boşluğu daralan parçalar da kabın enini bölüşür: büyük boy dar yerde küçüğünden kısa görünmez. */
+.ds-segmented-control__track:where([data-full-width], [data-fit='close']) {
   align-self: stretch;
 }
 
@@ -95,17 +96,17 @@
   min-inline-size: calc(var(--ds-size-touch) - 2 * (var(--_padding) + var(--_room)));
 }
 
-/* Tek satıra sığmayınca ikonlar gider (`internal/fit.ts`): anlamı yazı taşır, yazının iki yanı ezilmez. */
+/* Tek satıra sığmayınca ikonlar gider (`internal/fit.ts`): anlamı yazı taşır, yazının iki yanı ezilmez. Yer dar olduğunda hapın fazladan payı da gider; yazı ortadadır, yuvarlak uca değmez. */
 .ds-segmented-control__track:where([data-fit='plain'], [data-fit='close'], [data-fit='tight']) .ds-segmented-control__segment > .ds-icon {
   display: none;
 }
 
 .ds-segmented-control__track:where([data-fit='snug'], [data-fit='close']) {
-  --_padding: var(--ds-segmented-control-padding-snug);
+  --_padding: calc(var(--ds-segmented-control-padding-snug) - var(--_room));
 }
 
 .ds-segmented-control__track:where([data-fit='tight']) {
-  --_padding: var(--ds-space-xs);
+  --_padding: calc(var(--ds-space-xs) - var(--_room));
 }
 
 .ds-segmented-control__track:where([data-measure]) {

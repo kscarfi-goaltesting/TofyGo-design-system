@@ -3,6 +3,10 @@ import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { resetWarnings, type UploadItem } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { ActionBar } from '../ActionBar/ActionBar.tsx';
+import { Button } from '../Button/Button.tsx';
+import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
+import { TextField } from '../TextField/TextField.tsx';
 import { FileUpload } from './FileUpload.tsx';
 
 const adult = { audience: 'adult' } as const;
@@ -31,6 +35,43 @@ describe('FileUpload', () => {
     await expectNoAxeProblems(container);
   });
 
+  it.each(['light', 'dark'] as const)('dosya yerinin zemini öbür alanlarınkiyle aynıdır, kapalıyken de; içindeki buton basılınca da zeminden ayrılır (%s)', async (theme) => {
+    const { container } = await render(
+      <>
+        <TextField label="Class" />
+        <FileUpload label="Class list" onPick={() => {}} />
+        <TextField label="School" disabled />
+        <FileUpload label="School list" disabled onPick={() => {}} />
+      </>,
+      { ...adult, theme },
+    );
+    const [open, closed] = container.querySelectorAll('.ds-file-upload__zone');
+    const [field, closedField] = container.querySelectorAll('.ds-field__box');
+    const ground = (element: Element, layer?: string) => getComputedStyle(element, layer).backgroundColor;
+    expect(ground(open!)).toBe(ground(field!));
+    expect(ground(closed!)).toBe(ground(closedField!));
+    expect([ground(open!), ground(open!, '::before')]).not.toContain(ground(open!.querySelector('.ds-file-upload__choose')!));
+  });
+
+  it.each(['100%', '200%'])('içindeki buton Button ile aynı boydadır, yazısı kenarına değmez: yazı %s', async (scale) => {
+    document.documentElement.style.fontSize = scale;
+    try {
+      const { container } = await render(
+        <>
+          <Button size="sm">Choose a file</Button>
+          <FileUpload label="Class list" onPick={() => {}} />
+          <Button size="md">Choose a file</Button>
+          <FileUpload label="Word list" size="lg" onPick={() => {}} />
+        </>,
+        adult,
+      );
+      const heights = (selector: string) => [...container.querySelectorAll(selector)].map((element) => Math.round(element.getBoundingClientRect().height));
+      expect(heights('.ds-file-upload__choose')).toEqual(heights('.ds-button'));
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
   it('seçilen dosya uygulamaya gider, uymayan dosya ne yapılacağını söyler', async () => {
     const onPick = vi.fn();
     const { container, getByLabelText } = await render(<FileUpload label="Class list" multiple accept={['.csv']} maxBytes={100} onPick={onPick} />, adult);
@@ -53,6 +94,46 @@ describe('FileUpload', () => {
     drop(container, [csv()]).drop();
     expect(onPick).toHaveBeenCalledOnce();
     expect(inputOf(container).disabled).toBe(true);
+    // Kapalı alan dosyayı buraya bırakmayı önermez.
+    expect(container.querySelector('.ds-file-upload__drop')).toBeNull();
+  });
+
+  it('odaklanınca kenarı ve halkası da görünür: üstte ekranın ucunda, altta yapışkan çubuğun önünde', async () => {
+    await page.viewport(390, 664);
+    const far = <div style={{ blockSize: 900 }} />;
+    const { container } = await render(
+      <SafeAreaScreen
+        footer={
+          <ActionBar testID="bar">
+            <Button>Save</Button>
+          </ActionBar>
+        }
+      >
+        {far}
+        <FileUpload label="Class list" onPick={() => {}} />
+        {far}
+      </SafeAreaScreen>,
+      adult,
+    );
+    const input = inputOf(container);
+    const zone = input.parentElement!;
+    const box = () => zone.getBoundingClientRect();
+    const bar = page.getByTestId('bar').element().getBoundingClientRect().top;
+    await userEvent.tab();
+    const { outlineOffset, outlineWidth } = getComputedStyle(zone);
+    const ring = parseFloat(outlineOffset) + parseFloat(outlineWidth);
+    for (const [hide, shown] of [
+      [() => box().bottom - bar - 40, () => bar - box().bottom],
+      [() => box().top + 40, () => box().top],
+    ] as const) {
+      input.blur();
+      window.scrollBy(0, hide());
+      input.focus();
+      // Tarayıcı kutuları kesirli çizer: yarım piksele kadar pay bırakılır.
+      await expect.poll(shown).toBeGreaterThan(ring - 0.5);
+    }
+    window.scrollTo(0, 0);
+    await page.viewport(414, 896);
   });
 
   it('tek dosyalık alana iki dosya bırakılınca ilki alınır, sınır söylenir', async () => {
@@ -70,7 +151,7 @@ describe('FileUpload', () => {
     expect(getByRole('listitem').elements()).toHaveLength(3);
     await expect.element(getByRole('progressbar', { name: 'Uploading grade-4.csv' })).toHaveAttribute('aria-valuenow', '0.5');
     await expect.element(getByText('2 / 4 KB')).toBeVisible();
-    await expect.element(getByText('grade-5.csv stopped halfway. Try again.')).toBeVisible();
+    await expect.element(getByText('Stopped halfway. Try again.')).toBeVisible();
     await userEvent.click(getByRole('button', { name: 'Try again: grade-5.csv' }));
     expect(onRetry).toHaveBeenCalledExactlyOnceWith('c');
     await userEvent.click(getByRole('button', { name: 'Remove grade-3.csv' }));

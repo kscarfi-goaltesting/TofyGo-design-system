@@ -1,3 +1,4 @@
+import { getTokens } from '@ds/tokens/native';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -68,5 +69,12 @@ describe('PinInput', () => {
     const widths = [...container.querySelectorAll('.ds-pin-input__cell')].map((cell) => Math.round(cell.getBoundingClientRect().width));
     expect(new Set(widths).size).toBe(1);
     expect(container.querySelector('.ds-pin-input')!.getBoundingClientRect().width).toBeLessThanOrEqual(240);
+  });
+
+  it('sayfa alana kayınca odak halkası kesilmez', async () => {
+    const { getByRole } = await render(<PinInput label="Class code" />);
+    const { offset, lineWidth } = getTokens();
+    const { scrollMarginBlockStart, scrollMarginBlockEnd } = getComputedStyle(getByRole('textbox').element());
+    expect([scrollMarginBlockStart, scrollMarginBlockEnd].map(parseFloat)).toEqual([offset.focus + lineWidth.focus, offset.focus + lineWidth.focus]);
   });
 });

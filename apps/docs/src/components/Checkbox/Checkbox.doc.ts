@@ -41,6 +41,7 @@ export default {
       { when: 'Basınca', what: 'Satır 2 px iner, arkasına yumuşak bir ton gelir.', tokens: ['motion.press-in', 'offset.press'] },
       { when: 'İşaretlenince', what: 'Kutu dolar. Onay damga gibi eğik gelir, düz oturur. Yetişkin ekranında eğim yoktur.', tokens: ['motion.state', 'motion.check', 'tilt.mark'] },
       { when: 'İşaret kalkınca', what: 'Onay ve dolgu birlikte solar.', tokens: ['motion.fade', 'motion.state'] },
+      { when: 'Sonuç gelince', what: 'Cümle adın altından iner ve belirir. Düzelince geldiği yere döner.', tokens: ['motion.place', 'motion.fade'] },
       { when: 'Bırakınca', what: 'Satır yerine döner. Ton biraz geç silinir, iz bırakır.', tokens: ['motion.press-out', 'motion.trace'] },
     ],
   },

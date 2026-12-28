@@ -19,14 +19,14 @@ describe('Combobox', () => {
   it('yazdıkça süzer, ok tuşu ve Enter ile seçer', async () => {
     const onChange = vi.fn();
     const onSearch = vi.fn();
-    const { onSound } = await render(combobox({ onChange }));
+    const { play } = await render(combobox({ onChange }));
     await userEvent.type(field(), 'ank');
     await expect.poll(names).toEqual(['Ankara']);
     await userEvent.keyboard('{ArrowDown}');
     await expect.element(field()).toHaveAttribute('aria-activedescendant');
     await userEvent.keyboard('{Enter}');
     expect(onChange).toHaveBeenCalledExactlyOnceWith('Ankara');
-    expect(onSound).toHaveBeenLastCalledWith('select');
+    expect(play).toHaveBeenLastCalledWith('select');
     await expect.element(field()).toHaveValue('Ankara');
     await closed();
     await expect.element(field()).toHaveFocus();
@@ -154,6 +154,15 @@ describe('Combobox', () => {
     expect(container.querySelector('button')).toBeNull();
   });
 
+  it('kapalı alanın oku açık alandakiyle aynı hizadadır, hapta da', async () => {
+    const { container } = await render(
+      (['rounded', 'pill'] as const).flatMap((shape) => [false, true].map((disabled) => <Combobox key={`${shape} ${disabled}`} label="City" options={options} shape={shape} disabled={disabled} />)),
+    );
+    const ends = [...container.querySelectorAll('.ds-field__box')].map((box) => Math.round(box.getBoundingClientRect().right - box.querySelector('svg')!.getBoundingClientRect().right));
+    expect(ends[1]).toBe(ends[0]);
+    expect(ends[3]).toBe(ends[2]);
+  });
+
   it('formda seçilenin değeri gönderilir', async () => {
     const { container } = await render(<form>{combobox({ name: 'city', options: [{ value: '06', label: 'Ankara' }], defaultValue: '06' })}</form>);
     expect(new FormData(container.querySelector('form')!).get('city')).toBe('06');
@@ -172,7 +181,7 @@ describe('Combobox', () => {
   });
 
   it('temizle ile aç arasında 8 px, ok ile kenar arasında 28 px kalır', async () => {
-    const { container } = await render(<Combobox label="City" options={[{ value: 'van', label: 'Van' }]} defaultValue="van" />);
+    const { container } = await render(<Combobox label="City" shape="rounded" options={[{ value: 'van', label: 'Van' }]} defaultValue="van" />);
     const buttons = [...container.querySelectorAll('.ds-field__box button')];
     expect(buttons).toHaveLength(2);
     expect(touchGap(buttons)).toBeGreaterThanOrEqual(8);

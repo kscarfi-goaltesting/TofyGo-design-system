@@ -32,7 +32,7 @@ export const Overview: Story = {
       ))}
       <TagInput label="Empty" placeholder="Type a subject" />
       <TagInput label="Two lines" defaultValue={['Animals', 'Food', 'Music', 'Weather', 'Family', 'School']} />
-      <TagInput label="Long tag" defaultValue={['Kahramanmaraş ile Diyarbakır arasındaki yol', 'Art']} />
+      <TagInput label="Long tag" defaultValue={['Şanlıurfa ile Diyarbakır arasındaki yol', 'Art']} />
       <TagInput label="Needs a change" status="danger" message="Add at least one subject." />
       <TagInput label="Correct" status="correct" message="Your class is ready." defaultValue={['Colours']} />
       <TagInput label="Read only" readOnly defaultValue={['Animals', 'Food']} />

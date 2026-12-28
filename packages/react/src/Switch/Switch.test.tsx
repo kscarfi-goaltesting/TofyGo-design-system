@@ -22,12 +22,14 @@ describe('Switch', () => {
 
   it('satırın neresine dokunulsa döner, açılış ve kapanış sesi ayrıdır', async () => {
     const onChange = vi.fn();
-    const { getByRole, onSound } = await render(<Switch label="Sound" onChange={onChange} />);
+    const { getByRole, play } = await render(<Switch label="Sound" onChange={onChange} />);
     const row = getByRole('switch').element().closest('label')!;
     await userEvent.click(row, { position: { x: 12, y: 12 } });
     await userEvent.click(row);
     expect(onChange.mock.calls).toEqual([[true], [false]]);
-    expect(onSound.mock.calls).toEqual([['switch-on'], ['switch-off']]);
+    expect(play.mock.calls).toEqual([['switch-on'], ['switch-off']]);
+    // Ses değişiklikten sonra istenir: efektleri açan anahtarın kendi sesi de duyulur.
+    expect(play.mock.invocationCallOrder[0]).toBeGreaterThan(onChange.mock.invocationCallOrder[0]!);
   });
 
   it('klavyede Boşluk açar', async () => {

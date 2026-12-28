@@ -1,7 +1,6 @@
 import { useId, useRef, useState, type InputHTMLAttributes } from 'react';
-import { useControllableState, type SegmentedControlProps as CoreSegmentedControlProps } from '@ds/core';
+import { useControllableState, useMoment, type SegmentedControlProps as CoreSegmentedControlProps } from '@ds/core';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../AppProvider/context.ts';
 import { useAdultOnly } from '../internal/adult-only.ts';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
@@ -21,7 +20,7 @@ interface SegmentProps extends InputHTMLAttributes<HTMLInputElement> {
 
 /** Bir parça: gerçek radyo düğmesi görünmez durur ve bütün parçayı kaplar. Klavye ve form davranışı tarayıcınındır. */
 function Segment({ option, onChoose, ...input }: SegmentProps) {
-  const effects = useEffects();
+  const moment = useMoment();
   const [picks, setPicks] = useState(0);
   const { checked, disabled } = input;
   return (
@@ -33,8 +32,7 @@ function Segment({ option, onChoose, ...input }: SegmentProps) {
         value={option.value}
         onChange={() => {
           setPicks((count) => count + 1);
-          effects.sound('select');
-          effects.haptic('tap');
+          moment('select');
           onChoose();
         }}
       />
@@ -54,7 +52,7 @@ export function SegmentedControl({ label, hideLabel, options, value: given, defa
   const track = useRef<HTMLDivElement>(null);
   useFit(track, fullWidth ? wideSegmentForms : segmentForms);
   return (
-    <FieldShell ids={ids} group label={label} hideLabel={hideLabel} className={cx('ds-segmented-control', className)}>
+    <FieldShell ids={ids} group hug label={label} hideLabel={hideLabel} className={cx('ds-segmented-control', className)}>
       <div
         ref={useFormField(reset, [track, ref])}
         id={ids.control}

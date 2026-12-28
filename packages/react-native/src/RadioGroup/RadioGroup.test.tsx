@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
+import { giveRoom } from '../../test/room.ts';
 import { RadioGroup } from './RadioGroup.tsx';
 
 type Host = Parameters<typeof fireEvent>[0];
@@ -25,11 +26,11 @@ describe('RadioGroup', () => {
 
   it('seçili olana ve kapalı olana dokunuş ses çıkarmaz', async () => {
     const onChange = jest.fn();
-    const { getByRole, onSound } = await render(<RadioGroup label="How hard?" options={levels} defaultValue="easy" onChange={onChange} />);
+    const { getByRole, play } = await render(<RadioGroup label="How hard?" options={levels} defaultValue="easy" onChange={onChange} />);
     await user.press(getByRole('radio', { name: 'Easy' }));
     await user.press(getByRole('radio', { name: 'Hard' }));
     expect(onChange).not.toHaveBeenCalled();
-    expect(onSound).not.toHaveBeenCalled();
+    expect(play).not.toHaveBeenCalled();
   });
 
   it('doğru rengi yalnızca seçilendedir; "not-yet" kutuları değil grubu işaretler', async () => {
@@ -57,10 +58,10 @@ describe('RadioGroup', () => {
   it('yan yana seçenekler ya tek satırdadır ya alt alta', async () => {
     const three = ['One', 'Two', 'Three'].map((label) => ({ value: label, label }));
     for (const [room, direction] of [[500, 'row'], [300, undefined]] as const) {
-      const { getByTestId, unmount } = await render(<RadioGroup testID="row" label="Pick" orientation="horizontal" options={three} />);
+      const { container, getByTestId, unmount } = await render(<RadioGroup testID="row" label="Pick" orientation="horizontal" options={three} />);
       const resize = (host: Host, width: number) => fireEvent(host, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: 48 } } });
-      for (const cell of [...getByTestId('row').children] as Host[]) await resize(cell, 120);
-      await resize(getByTestId('row'), room);
+      for (const cell of [...getByTestId('row').children] as Host[]) await resize(cell.children.at(-1) as Host, 120);
+      await giveRoom(container, room);
       expect(StyleSheet.flatten(getByTestId('row').props.style).flexDirection).toBe(direction);
       await unmount();
     }

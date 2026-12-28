@@ -29,7 +29,13 @@ export default {
     { topic: 'Uzun metin', text: 'Başlık ve açıklama alt satıra iner, kesilmez.' },
     { topic: 'Boş hâl', text: 'Yoktur: içinde alan olmayan grup konmaz.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Checking',
+    moments: [
+      { when: 'Sonuç gelince', what: 'Cümle alanların altından iner ve belirir, ikonu bir kez oturur. Grubun kendisi durur.', tokens: ['motion.place', 'motion.fade'] },
+      { when: 'Düzelince', what: 'Cümle geldiği yere döner ve solar.', tokens: ['motion.close'] },
+    ],
+  },
   writing: {
     rules: ['Başlık bir addır, cümle değildir.', 'İçindeki etiketler başlığı yinelemez.'],
     examples: [

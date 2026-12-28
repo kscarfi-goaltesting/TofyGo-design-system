@@ -2,13 +2,14 @@ import { use, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'reac
 import { ListBox } from 'react-aria-components/ListBox';
 import { setInteractionModality } from 'react-aria/useFocusVisible';
 import { Button, Select as AriaSelect } from 'react-aria-components/Select';
-import { SelectTexts, timing, useControllableState, useMessages, useTypeahead, warnOnce, type SelectProps as CoreSelectProps } from '@ds/core';
+import { SelectTexts, timing, useControllableState, useMessages, useTypeahead, warnOnce, useMoment, type SelectProps as CoreSelectProps } from '@ds/core';
 import { ChevronDownIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../AppProvider/context.ts';
+import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { useFormField } from '../internal/form-field.ts';
+import { useFormProps } from '../internal/form-props.ts';
 import { optionRows, optionSizes } from '../internal/option-list.tsx';
 import { AnchoredLayer } from '../internal/overlay.tsx';
 import { PreviewContext } from '../internal/preview.ts';
@@ -16,30 +17,29 @@ import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
 export interface SelectProps extends CoreSelectProps, WebProps<HTMLButtonElement>, WebFieldProps {}
 
-export function Select({ options, value, defaultValue = null, onChange, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: SelectProps) {
+export function Select({ options, value, defaultValue = null, onChange, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...given }: SelectProps) {
+  const field = useFormProps({ ...given, id, name, onChange });
   warnOnce(options.length > 50 && `select:${field.label}`, `Select "${field.label}" ${options.length} seçenek taşıyor. 50'den uzun liste yazarak aranır: Combobox kullan.`);
   const disabled = useDisabled(off);
   const messages = useMessages(SelectTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const preview = use(PreviewContext);
-  const { ids, aria } = useField({ ...field, id });
+  const { ids, aria } = useField(field);
   const valueId = `${ids.control}-value`;
   const button = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
-  const [chosen, setChosen, reset] = useControllableState<string | null>({ value, defaultValue, onChange: onChange && ((next) => next !== null && onChange(next)) });
+  const [chosen, setChosen, reset] = useControllableState<string | null>({ value, defaultValue, onChange: (next) => next !== null && field.onChange?.(next) });
   const buttonRef = useFormField(reset, [button, ref]);
   const [isOpen, setIsOpen] = useState(preview);
   const option = options.find((held) => held.value === chosen);
 
   const choose = (next: string) => {
-    effects.sound('select');
-    effects.haptic('tap');
+    moment('select');
     setChosen(next);
   };
   const setOpen = (open: boolean) => {
     if (open) {
-      effects.sound('tap');
-      effects.haptic('tap');
+      moment('tap');
     }
     setIsOpen(open);
   };
@@ -101,7 +101,7 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
       </FieldShell>
     );
   return (
-    <AriaSelect className={className ?? ''} aria-labelledby={ids.label} name={name} form={form} isRequired={required} value={chosen} defaultValue={chosen} onChange={(key) => key !== null && choose(String(key))} isOpen={isOpen} onOpenChange={setOpen}>
+    <AriaSelect data-field={field.formKey} className={cx('ds-wide', className)} aria-labelledby={ids.label} name={name} form={form} isRequired={required} value={chosen} defaultValue={chosen} onChange={(key) => key !== null && choose(String(key))} isOpen={isOpen} onOpenChange={setOpen}>
       <div role="presentation" onPointerDownCapture={() => (pointed.current = !isOpen)} onKeyDownCapture={type}>
         <FieldShell {...field} ids={ids}>
           <FieldBox {...box}>

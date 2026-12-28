@@ -46,7 +46,7 @@ export default {
       { keys: 'Tab', does: 'Alana gelir, sonra çıkar. Butonlara uğramaz: aynı işi ok tuşları yapar.' },
     ],
     says: ['Daily time, 20 minutes, spin button', 'Increase: Daily time, button'],
-    notes: ['Butona basınca yeni değer okunur.'],
+    notes: ['Butona basınca yeni değer okunur.', 'Native’de ok tuşu yoktur: azalt ve artır butonları okuyucunun sırasında durur.'],
   },
   related: ['Slider', 'NumberPad', 'TextField', 'SegmentedControl'],
 } satisfies ComponentDoc;

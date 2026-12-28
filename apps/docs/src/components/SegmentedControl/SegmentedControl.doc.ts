@@ -24,7 +24,7 @@ export default {
     { id: 'short-words', do: 'Her parça tek kelime.', dont: 'Parçalar cümle gibi.', why: 'Uzun yazı parçayı büyütür, satırı böler. Kısa kelime tek bakışta okunur.' },
   ],
   behavior: [
-    { topic: 'Dar kap', text: 'Sığmayınca önce ikonlar gider, sonra yan boşluk 12 px’e iner. Yine sığmayan parça alt satıra geçer.' },
+    { topic: 'Dar kap', text: 'Sığmayınca önce ikonlar gider. Sonra parçalar kabın enini bölüşür, yan boşluk en çok 12 px’e iner. Yine sığmayan parça alt satıra geçer.' },
     { topic: 'Bütün genişlik', text: '`fullWidth` ile parçalar eşitlenir. Yazısı sığmayan parça kendi yazısı kadar yer alır.' },
     { topic: 'Başlangıç', text: 'Seçim hiç boş kalmaz. Değer verilmezse açık olan ilk seçenek seçilidir.' },
     { topic: 'Boylar', text: 'Beş boyun hepsi Button ile aynı yüksekliktedir. `xs` yalnızca yetişkin ekranındadır.' },
@@ -53,7 +53,11 @@ export default {
       { keys: 'Ok tuşları', does: 'Komşu parçayı seçer, kapalı olanı atlar.' },
     ],
     says: ['Level, radio group', 'Easy, radio button, selected, 1 of 3'],
-    notes: ['Web’de gerçek radyo düğmeleridir, formla birlikte gönderilir.', 'Kapalı parça ince yazıyla da ayrılır.'],
+    notes: [
+      'Web’de gerçek radyo düğmeleridir, formla birlikte gönderilir.',
+      'Native’de ok tuşu yoktur: okuyucu parçaları sırayla gezer, çift dokununca seçer.',
+      'Kapalı parça ince yazıyla da ayrılır.',
+    ],
   },
   related: ['RadioGroup', 'Select', 'Tabs', 'Chip'],
 } satisfies ComponentDoc;

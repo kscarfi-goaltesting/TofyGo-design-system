@@ -3,26 +3,17 @@
   "time-picker": {
     "max-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 240,
-        "unit": "px"
-      }
+      "$value": "{ref.size.240}"
     },
     "list-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 200,
-        "unit": "px"
-      },
-      "$description": "Geniş pencerede açılan listenin genişliği"
+      "$value": "{ref.size.240}",
+      "$description": "Geniş pencerede açılan listenin genişliği: alanınkiyle aynıdır"
     },
-    "list-height": {
-      "$type": "dimension",
-      "$value": {
-        "value": 320,
-        "unit": "px"
-      },
-      "$description": "Son satır yarım görünür: liste devam ediyor"
+    "list-rows": {
+      "$type": "number",
+      "$value": 6.5,
+      "$description": "Listede bir arada görünen satır sayısı. Sonuncusu yarımdır: liste devam ediyor"
     }
   }
 }

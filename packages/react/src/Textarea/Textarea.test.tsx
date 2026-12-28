@@ -1,7 +1,10 @@
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { textareaSizes } from '@ds/core';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { ActionBar } from '../ActionBar/ActionBar.tsx';
+import { Button } from '../Button/Button.tsx';
+import { SafeAreaScreen } from '../SafeAreaScreen/SafeAreaScreen.tsx';
 import { TextField } from '../TextField/TextField.tsx';
 import { Textarea } from './Textarea.tsx';
 
@@ -49,6 +52,35 @@ describe('Textarea', () => {
     const { container, getByLabelText } = await render(<Textarea label="Story" size="lg" />);
     await userEvent.click(container.querySelector('.ds-field__box')!, { position: { x: 4, y: 20 } });
     await expect.element(getByLabelText('Story')).toHaveFocus();
+  });
+
+  it('Tab ile gelinen kutunun hiçbir satırı yapışkan çubuğun arkasında kalmaz', async () => {
+    await page.viewport(390, 664);
+    await render(
+      <SafeAreaScreen
+        footer={
+          <ActionBar testID="bar">
+            <Button>Save</Button>
+          </ActionBar>
+        }
+      >
+        {[1, 2, 3, 4, 5, 6].map((day) => (
+          <Textarea key={day} label={`Day ${day}`} />
+        ))}
+      </SafeAreaScreen>,
+    );
+    const bar = page.getByTestId('bar').element();
+    const hidden: number[] = [];
+    for (let day = 1; day <= 6; day++) {
+      await userEvent.tab();
+      // Yarısı görünen alan bir sonraki karede yerine kayar.
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const box = document.activeElement!.closest('.ds-field__box')!;
+      hidden.push(Math.max(0, Math.round(box.getBoundingClientRect().bottom - bar.getBoundingClientRect().top)));
+    }
+    expect(hidden).toEqual([0, 0, 0, 0, 0, 0]);
+    window.scrollTo(0, 0);
+    await page.viewport(414, 896);
   });
 
   it('kalan harfi yazar, alan dolunca bir kez söyler', async () => {

@@ -1,5 +1,6 @@
 import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
+import type { TestInstance } from 'test-renderer';
 import { render } from '../../test/render.tsx';
 import { TextField } from './TextField.tsx';
 
@@ -20,6 +21,11 @@ describe('TextField', () => {
     expect(getByLabelText('Email').props.accessibilityHint).toBe('One report a week. Add the part after the @ sign.');
   });
 
+  it('salt okunur alan bunu ekran okuyucuya söyler', async () => {
+    const { getByLabelText } = await render(<TextField label="School code" defaultValue="4A-RIVER" readOnly />);
+    expect(getByLabelText('School code').props.accessibilityHint).toBe('Read-only.');
+  });
+
   it('yazılanı bildirir ve kalan harfi söyler', async () => {
     const onChange = jest.fn();
     const { getByLabelText, getByText } = await render(<TextField label="Class" maxLength={12} onChange={onChange} />);
@@ -38,6 +44,12 @@ describe('TextField', () => {
   it('doğru klavyeyi açar, çocukta eski yanıt önermez', async () => {
     const { getByLabelText } = await render(<TextField label="Email" kind="email" />);
     expect(getByLabelText('Email').props).toMatchObject({ inputMode: 'email', autoCapitalize: 'none', autoComplete: 'off' });
+  });
+
+  it('kapalıyken birim yazıyla birlikte solar', async () => {
+    const { getByLabelText, getByText } = await render(<TextField label="Goal" suffix="words" defaultValue="20" disabled />, { theme: 'dark' });
+    const inkOf = (part: TestInstance) => StyleSheet.flatten(part.props.style).color;
+    expect(inkOf(getByText('words', { includeHiddenElements: true }))).toBe(inkOf(getByLabelText('Goal')));
   });
 
   it('girişin kendi eni vardır, dar kutuda daralır', async () => {

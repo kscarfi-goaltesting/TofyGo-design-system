@@ -6,6 +6,8 @@ import { useApp, useTokens } from '../AppProvider/context.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldShell, statusBorder, useFieldLabel } from '../internal/field.tsx';
+import { focusRing } from '../internal/focus-ring.tsx';
+import { useFormProps } from '../internal/form-props.ts';
 import { animate, fade, settleFrom } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { usePill } from '../internal/pill.ts';
@@ -16,14 +18,15 @@ export interface PinInputProps extends CorePinInputProps, Omit<NativeProps, 'ref
 }
 
 /** Tek gerçek giriş kutuların üstünde durur, yazısı saydamdır. `opacity: 0` olsaydı iOS onu okumazdı. */
-export function PinInput({ length = 4, value, defaultValue, onChange, onComplete, kind = 'digits', secret, size = 'lg', shape, disabled: off, readOnly, testID, style, ref, ...field }: PinInputProps) {
+export function PinInput({ length = 4, value, defaultValue, onChange, onComplete, kind = 'digits', secret, size = 'lg', shape, disabled: off, readOnly, testID, style, ref, ...given }: PinInputProps) {
   const messages = useMessages(PinInputTexts);
   const { audience } = useApp();
   const t = useTokens();
   const token = t.pinInput;
   const disabled = useDisabled(off);
-  const pin = usePinInput({ length, value, defaultValue, onChange, onComplete, kind });
   const input = useFieldInput({ ref, disabled, readOnly });
+  const field = useFormProps({ ...given, onChange }, input.focus);
+  const pin = usePinInput({ length, value, defaultValue, onChange: field.onChange, onComplete, kind });
   // Kutularda imleç yoktur: dokunulan yer neresi olursa olsun yazı sona eklenir. Seçilen aralık kalır, üstüne yeni kod yapıştırılır.
   const end = pin.value.length;
   const [range, setRange] = useState({ start: end, end });
@@ -39,12 +42,11 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
     borderRadius: radius,
     backgroundColor: disabled ? t.field.disabledFill : readOnly ? t.field.readOnlyFill : t.field.fill,
   };
-  const ring = { outlineWidth: t.lineWidth.focus, outlineOffset: t.offset.focus, outlineColor: t.border.focus, outlineStyle: 'solid' as const };
   return (
     <FieldShell {...field} hug style={style}>
       <View style={[styles.row, { gap: token.gap, width: length * width + (length - 1) * token.gap }]}>
         {pin.cells.map((character, index) => (
-          <View key={index} style={[styles.cell, cell, input.focused && index === pin.active && ring]} aria-hidden>
+          <View key={index} style={[styles.cell, cell, input.focused && index === pin.active && focusRing(t)]} aria-hidden>
             {character !== null && (
               // Yazılan karakter kutusuna oturur. Alan dolu açıldıysa hareket oynamaz.
               <Animated.View key={character} style={input.focused && animate([settleFrom(t.scale.mark), t.motion.check], [fade, t.motion.fade])}>
@@ -59,7 +61,7 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
         ))}
         <TextInput
           {...input.props}
-          {...useFieldLabel(field, messages[kind](length))}
+          {...useFieldLabel({ ...field, readOnly }, messages[kind](length))}
           testID={testID}
           inputMode={kind === 'digits' ? 'numeric' : 'text'}
           // Telefon mesajla gelen kodu yalnızca yetişkine önerir.
@@ -72,6 +74,8 @@ export function PinInput({ length = 4, value, defaultValue, onChange, onComplete
             setRange({ start: end, end });
             pin.write(text);
           }}
+          // Kod son karakterle birlikte `onComplete` ile gider. Tarayıcıda çalışan uygulamada Enter formu sayfayla birlikte yenilerdi.
+          onSubmitEditing={() => {}}
           selection={range.start === range.end ? { start: end, end } : range}
           onSelectionChange={({ nativeEvent }) => setRange(nativeEvent.selection)}
           caretHidden

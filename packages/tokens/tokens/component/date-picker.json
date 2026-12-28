@@ -3,11 +3,11 @@
   "date-picker": {
     "max-width": {
       "$type": "dimension",
-      "$value": {
-        "value": 280,
-        "unit": "px"
-      },
-      "$description": "Tarih kısadır; alan geniş formda uzayıp gitmez"
+      "$value": "{ref.size.280}",
+      "$description": "Tarih kısadır; alan geniş formda uzayıp gitmez. Yazıyla birlikte büyür: büyük yazıda tarih kesilmez",
+      "$extensions": {
+        "ds.with-text": true
+      }
     },
     "panel-padding": {
       "$type": "dimension",

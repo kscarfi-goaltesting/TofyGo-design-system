@@ -21,7 +21,7 @@ describe('RadioGroup', () => {
 
   it('Tab gruba bir kez uğrar, ok tuşu seçer ve kapalı olanı atlar', async () => {
     const onChange = vi.fn();
-    const { getByRole, onSound } = await render(
+    const { getByRole, play } = await render(
       <>
         <RadioGroup label="How hard?" options={levels} defaultValue="easy" onChange={onChange} />
         <button type="button">After</button>
@@ -32,7 +32,7 @@ describe('RadioGroup', () => {
     await userEvent.keyboard('{ArrowDown}{ArrowDown}');
     await expect.element(getByRole('radio', { name: 'Mixed' })).toBeChecked();
     expect(onChange.mock.calls).toEqual([['medium'], ['mixed']]);
-    expect(onSound.mock.calls).toEqual([['select'], ['select']]);
+    expect(play.mock.calls).toEqual([['select'], ['select']]);
     await userEvent.tab();
     await expect.element(getByRole('button', { name: 'After' })).toHaveFocus();
   });

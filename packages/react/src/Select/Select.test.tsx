@@ -17,19 +17,32 @@ describe('Select', () => {
 
   it('adı ve değeriyle okunur, dokununca liste açılır, seçince kapanır ve odak alana döner', async () => {
     const onChange = vi.fn();
-    const { getByRole, onSound, onHaptic } = await render(select({ onChange }));
+    const { getByRole, play } = await render(select({ onChange }));
     const field = getByRole('button', { name: 'City Pick a city' });
     await expect.element(field).toHaveAttribute('aria-haspopup', 'listbox');
     await userEvent.click(field);
-    expect(onSound).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('tap');
     await expect.element(field).toHaveAttribute('aria-expanded', 'true');
     await expect.element(page.getByRole('listbox', { name: 'City' })).toBeVisible();
     await userEvent.click(row('Sivas'));
     expect(onChange).toHaveBeenCalledExactlyOnceWith('Sivas');
-    expect(onSound).toHaveBeenLastCalledWith('select');
-    expect(onHaptic).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('select');
     await expect.element(page.getByRole('listbox')).not.toBeInTheDocument();
     await expect.element(getByRole('button', { name: 'City Sivas' })).toHaveFocus();
+  });
+
+  it('odak halkası klavyede çizilir, fareyle seçince çizilmez', async () => {
+    const { container, getByRole } = await render(select());
+    const ring = () => getComputedStyle(container.querySelector('.ds-field__box')!).outlineStyle;
+    await userEvent.click(getByRole('button', { name: 'City Pick a city' }));
+    await userEvent.click(row('Sivas'));
+    await expect.element(getByRole('button', { name: 'City Sivas' })).toHaveFocus();
+    expect(ring()).toBe('none');
+    await userEvent.keyboard('{Enter}');
+    await expect.element(row('Sivas')).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(getByRole('button', { name: 'City Sivas' })).toHaveFocus();
+    expect(ring()).toBe('solid');
   });
 
   it('seçili satırdan açılır, ok tuşlarıyla gezilir, Enter seçer, Esc değiştirmeden kapatır', async () => {

@@ -1,4 +1,4 @@
-import { Keyboard, Platform, StyleSheet, TextInput } from 'react-native';
+import { AccessibilityInfo, Keyboard, Platform, StyleSheet, TextInput } from 'react-native';
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { render } from '../../test/render.tsx';
 import { Combobox } from './Combobox.tsx';
@@ -10,16 +10,16 @@ const hidden = { includeHiddenElements: true };
 describe('Combobox', () => {
   it('basınca aramalı panel açılır; yazdıkça süzer, seçince kapanır', async () => {
     const onChange = jest.fn();
-    const { getByRole, getByLabelText, queryByRole, queryByLabelText, onSound } = await render(<Combobox label="City" options={options} onChange={onChange} />);
+    const { getByRole, getByLabelText, queryByRole, queryByLabelText, play } = await render(<Combobox label="City" options={options} onChange={onChange} />);
     await user.press(getByRole('combobox', { name: 'City' }));
-    expect(onSound).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('tap');
     await waitFor(() => expect(getByRole('searchbox', hidden)).toBeTruthy());
     await user.type(getByRole('searchbox', hidden), 'ank');
     expect(getByLabelText('Ankara', hidden)).toBeTruthy();
     expect(queryByLabelText('Isparta', hidden)).toBeNull();
     await user.press(getByRole('button', { name: 'Ankara', ...hidden }));
     expect(onChange).toHaveBeenCalledWith('Ankara');
-    expect(onSound).toHaveBeenLastCalledWith('select');
+    expect(play).toHaveBeenLastCalledWith('select');
     await waitFor(() => expect(queryByRole('searchbox', hidden)).toBeNull());
     expect(getByRole('combobox')).toHaveAccessibilityValue({ text: 'Ankara' });
   });
@@ -79,13 +79,16 @@ describe('Combobox', () => {
     jest.useRealTimers();
   });
 
-  it('temizleme butonu seçimi siler ve paneli açmaz', async () => {
+  it('temizleme butonu seçimi siler ve paneli açmaz; buton kalkınca okuyucunun imleci alana geçer', async () => {
     const onChange = jest.fn();
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
     const { getByRole, queryByRole } = await render(<Combobox label="City" options={options} defaultValue="Ankara" onChange={onChange} />);
     await user.press(getByRole('button', { name: 'Clear' }));
     expect(onChange).toHaveBeenCalledWith(null);
     expect(queryByRole('button', { name: 'Clear' })).toBeNull();
     expect(queryByRole('searchbox', hidden)).toBeNull();
+    expect((focus.mock.lastCall![0] as unknown as { props: { role?: string } }).props.role).toBe('combobox');
+    focus.mockRestore();
   });
 
   it('sonuç yokken ne yapılacağını söyler', async () => {

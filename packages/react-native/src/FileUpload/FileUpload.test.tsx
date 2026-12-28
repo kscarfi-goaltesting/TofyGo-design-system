@@ -1,5 +1,8 @@
+import { useState } from 'react';
+import { AccessibilityInfo, StyleSheet, type ViewStyle } from 'react-native';
 import { userEvent, waitFor } from '@testing-library/react-native';
 import { resetWarnings, type PickedFile, type UploadItem } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { FileUpload } from './FileUpload.tsx';
 
@@ -32,13 +35,24 @@ describe('FileUpload', () => {
     expect(getByRole('button', { name: /^Class list: Choose/ })).toBeDisabled();
   });
 
+  it.each(['light', 'dark'] as const)('dosya yerinin zemini öbür alanlarınkiyle aynıdır, kapalıyken de; içindeki buton basılınca da zeminden ayrılır (%s)', async (theme) => {
+    const { field, fileUpload } = getTokens({ theme, audience: 'adult' });
+    const drawn = (disabled: boolean) => <FileUpload label="Class list" disabled={disabled} onPick={() => {}} openPicker={async () => []} />;
+    const { getByRole, update } = await render(drawn(false), { ...adult, theme });
+    const ground = () => (StyleSheet.flatten(getByRole('button', { name: /^Class list: Choose/ }).props['style'] as ViewStyle) as ViewStyle).backgroundColor;
+    expect(ground()).toBe(field.fill);
+    await update(drawn(true));
+    expect(ground()).toBe(field.disabledFill);
+    expect([fileUpload.fill, fileUpload.pressed]).not.toContain(fileUpload.chooseFill);
+  });
+
   it('her dosya bir satırdır: süren iş çubukla, yarıda kalan yeniden dene butonuyla', async () => {
     const onRetry = jest.fn();
     const onRemove = jest.fn();
     const { getByRole, getByText } = await render(<FileUpload label="Class list" multiple files={items} onPick={() => {}} onRetry={onRetry} onRemove={onRemove} />, adult);
     expect(getByRole('progressbar', { name: 'Uploading grade-4.csv' })).toBeTruthy();
     expect(getByText('2 / 4 KB', hidden)).toBeTruthy();
-    expect(getByText('grade-5.csv stopped halfway. Try again.')).toBeTruthy();
+    expect(getByText('Stopped halfway. Try again.')).toBeTruthy();
     await user.press(getByRole('button', { name: 'Try again: grade-5.csv' }));
     expect(onRetry).toHaveBeenCalledWith('c');
     await user.press(getByRole('button', { name: 'Remove grade-3.csv' }));
@@ -50,6 +64,23 @@ describe('FileUpload', () => {
     expect(queryByRole('button', { name: /^Class list: Choose/ })).toBeNull();
     await update(<FileUpload label="Class list" files={[]} onPick={() => {}} openPicker={() => Promise.resolve([])} />);
     expect(queryByRole('button', { name: /^Class list: Choose/ })).toBeTruthy();
+  });
+
+  it('kaldırma butonu satırıyla gidince okuyucunun imleci sıradaki satıra, satır kalmayınca dosya yerine geçer', async () => {
+    const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
+    const focused = () => (focus.mock.lastCall![0] as unknown as { props: { accessibilityLabel?: string } }).props.accessibilityLabel;
+    function Live() {
+      const [files, setFiles] = useState(items);
+      return <FileUpload label="Class list" multiple files={files} onPick={() => {}} openPicker={async () => []} onRemove={(id) => setFiles((held) => held.filter((file) => file.id !== id))} />;
+    }
+    const { getByRole } = await render(<Live />, adult);
+    await user.press(getByRole('button', { name: 'Remove grade-4.csv' }));
+    expect(focused()).toBe('Remove grade-5.csv');
+    await user.press(getByRole('button', { name: 'Remove grade-5.csv' }));
+    expect(focused()).toBe('Remove grade-3.csv');
+    await user.press(getByRole('button', { name: 'Remove grade-3.csv' }));
+    expect(focused()).toMatch(/^Class list: Choose files/);
+    focus.mockRestore();
   });
 
   it('çocuk ekranında durmaz: geliştiriciyi bir kez uyarır, yetişkin ekranında susar', async () => {

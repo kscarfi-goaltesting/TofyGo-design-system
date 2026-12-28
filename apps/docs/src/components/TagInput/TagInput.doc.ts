@@ -36,10 +36,12 @@ export default {
     { topic: 'Boş hâl', text: 'Etiket yokken `placeholder` ve altında “Press Enter after each one.” görünür.' },
   ],
   motion: {
-    story: 'Suggestions',
+    story: 'Filled',
     moments: [
-      { when: 'Eklenince ya da kaldırılınca', what: 'Hareket yoktur; yazan kişi beklemez.', tokens: [] },
-      { when: 'Öneri çıkınca', what: 'Web’de liste alanın altından iner.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Etiket eklenince ya da geri gelince', what: 'Yerine küçükten büyüyüp oturur. Sonrakiler ona yer açar.', tokens: ['motion.place', 'motion.fade'] },
+      { when: 'Etiket kaldırılınca', what: 'Küçülür ve solar. Boşalan satır kayarak kapanır.', tokens: ['motion.close', 'motion.slide'] },
+      { when: 'Etiketler yer değiştirince', what: 'Aynı satırda kalan etiket yeni yerine kayar, satır değiştiren yeni yerinde belirir. Hızlı eklemede hareket yarıda kesilir, zıplamaz.', tokens: ['motion.slide', 'motion.fade'] },
+      { when: 'Öneri çıkınca', what: 'Web’de liste alandan büyüyerek açılır.', tokens: ['motion.open', 'motion.fade'] },
     ],
   },
   writing: {

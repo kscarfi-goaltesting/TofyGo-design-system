@@ -1,6 +1,14 @@
+/* Dar kapta öbür alanlarla aynı yerde biter. Genişte içindeki kadar yer tutar. */
 .ds-time-picker__box {
-  inline-size: 100%;
-  max-inline-size: var(--ds-time-picker-max-width);
+  inline-size: var(--ds-time-picker-max-width);
+  min-inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+@container (min-width: token(breakpoint.sm)) {
+  .ds-time-picker__box {
+    min-inline-size: 0;
+  }
 }
 
 .ds-time-picker__panel:where([data-form='anchored']) {
@@ -9,9 +17,14 @@
 
 .ds-time-picker__list {
   position: relative;
-  max-block-size: var(--ds-time-picker-list-height);
+  max-block-size: calc(var(--ds-time-picker-list-rows) * max(var(--_row), var(--ds-size-touch)));
   overflow: hidden auto;
   overscroll-behavior: contain;
+  --_row: var(--ds-option-height-md);
+}
+
+.ds-time-picker__list:where([data-size='lg']) {
+  --_row: var(--ds-option-height-lg);
 }
 
 /* Esneyen dizide satırlar ezilmesin: liste kayar. */

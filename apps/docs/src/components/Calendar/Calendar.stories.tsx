@@ -23,7 +23,7 @@ export const Empty: Story = { args: { defaultValue: null } };
 /** İki boy, seçilemeyen günler ve kartın içi. Telefonda kartın içine yedi gün sığmaz: gün, ay ve yıl ayrı seçilir. */
 export const Overview: Story = {
   render: () => (
-    <Grid itemWidth="lg" maxColumns={2} gap="xl">
+    <Grid itemWidth="lg" gap="lg">
       {calendarSizes.map((size) => (
         <Stack key={size} gap="sm">
           <Text strong>Size {size}</Text>

@@ -58,7 +58,7 @@ export default {
       { keys: 'Home ve End', does: 'En küçük ve en büyük değere gider.' },
     ],
     says: ['Volume, slider, 60%', 'Daily goal, adjustable, 10 minutes'],
-    notes: ['Web’de gerçek bir `input type="range"` alanıdır, formla birlikte gönderilir.', 'Telefonda ekran okuyucu yukarı ve aşağı kaydırarak değiştirir. Çok adımlı şeritte her kaydırış yolun yirmide biridir.'],
+    notes: ['Web’de gerçek bir `input type="range"` alanıdır, formla birlikte gönderilir.', 'Native’de ok tuşu yoktur: ekran okuyucu yukarı ve aşağı kaydırarak değiştirir. Çok adımlı şeritte her kaydırış yolun yirmide biridir.'],
   },
   related: ['RangeSlider', 'NumberInput', 'SegmentedControl', 'ProgressBar'],
 } satisfies ComponentDoc;

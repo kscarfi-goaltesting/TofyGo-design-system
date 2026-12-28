@@ -2,8 +2,11 @@ import { useState } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { datePickerSizes } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
+import { Card } from '../Card/Card.tsx';
+import { TimePicker } from '../TimePicker/TimePicker.tsx';
 import { DatePicker } from './DatePicker.tsx';
 
 const adult = { audience: 'adult' } as const;
@@ -79,6 +82,8 @@ describe('DatePicker', () => {
     await userEvent.keyboard('{Escape}');
     await expect.element(dialog).not.toBeInTheDocument();
     await userEvent.click(button);
+    // Panel hâlâ kayarken basılan yer, bırakılınca başka yerdedir.
+    await expect.poll(() => dialog.element().getAnimations({ subtree: true }).length).toBe(0);
     await userEvent.click(page.getByRole('button', { name: 'Clear the date' }));
     expect(onChange).toHaveBeenCalledExactlyOnceWith(null);
     await expect.element(dialog).not.toBeInTheDocument();
@@ -90,6 +95,24 @@ describe('DatePicker', () => {
     await userEvent.click(getByRole('button', { name: 'Open the calendar: Report day' }));
     await expect.element(page.getByRole('radio', { name: 'Year' })).toBeVisible();
     await expect.element(page.getByRole('button', { name: 'Thursday, December 17, 2026' })).toHaveFocus();
+  });
+
+  it('iki kat yazıda istenen yazım kesilmez, alan yazıyla birlikte uzar', async () => {
+    document.documentElement.style.fontSize = '200%';
+    try {
+      for (const width of [1024, 390]) {
+        await page.viewport(width, 900);
+        const { getByLabelText, unmount } = await render(<DatePicker label="Report day" />, adult);
+        const input = getByLabelText('Report day', { exact: true }).element() as HTMLInputElement;
+        const { font, paddingLeft, paddingRight } = getComputedStyle(input);
+        const ink = document.createElement('canvas').getContext('2d')!;
+        ink.font = font;
+        expect(ink.measureText(input.placeholder).width, `${width} px`).toBeLessThanOrEqual(input.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight));
+        await unmount();
+      }
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
   });
 
   it('dışarıdan yönetilir: uygulama değeri değiştirince yazılan yarım metin gider', async () => {
@@ -129,7 +152,7 @@ describe('DatePicker', () => {
     const { getByLabelText, getByRole } = await render(
       <form ref={(form) => form?.addEventListener('submit', onSubmit)}>
         <DatePicker label="Report day" name="when" min="2026-01-01" />
-        <Button type="submit">Save</Button>
+        <Button submit>Save</Button>
       </form>,
       adult,
     );
@@ -144,8 +167,51 @@ describe('DatePicker', () => {
       expect(control.validationMessage).not.toBe('');
     }
     await userEvent.fill(input, '12/23/2026');
+    // Cümle kalkarken altındaki buton yukarı kayar; ona, yerine oturunca basılır.
+    await expect.poll(() => document.querySelector('.ds-field__said')).toBeNull();
+    await expect.poll(() => document.getAnimations().length).toBe(0);
     await userEvent.click(getByRole('button', { name: 'Save' }));
     expect(control.validationMessage).toBe('');
     expect(onSubmit).toHaveBeenCalledOnce();
+  });
+
+  it('dar kapta öbür alanlarla aynı yerde biter, genişte tarih kadar yer tutar', async () => {
+    const { container } = await render(
+      [342, 640].map((inlineSize) => (
+        <div key={inlineSize} style={{ inlineSize }}>
+          <Card>
+            <DatePicker label="First day" />
+            <TimePicker label="First hour" />
+          </Card>
+        </div>
+      )),
+    );
+    const { card, datePicker, timePicker } = getTokens();
+    const narrow = 342 - 2 * card.padding.lg;
+    const widths = [...container.querySelectorAll('.ds-field__box')].map((box) => Math.round(box.getBoundingClientRect().width));
+    expect(widths).toEqual([narrow, narrow, datePicker.maxWidth, timePicker.maxWidth]);
+  });
+
+  it('alçak ekranda takvim seçili günü göstererek açılır', async () => {
+    await page.viewport(844, 300);
+    const { getByRole } = await render(<DatePicker label="First day" defaultValue="2026-12-28" />);
+    await userEvent.click(getByRole('button', { name: 'Open the calendar: First day' }));
+    const isSeen = () => {
+      const day = document.activeElement!;
+      const { top, bottom } = day.getBoundingClientRect();
+      const body = document.querySelector('.ds-overlay__body')!.getBoundingClientRect();
+      return day.matches('.ds-calendar__day') && day.textContent === '28' && top >= body.top - 1 && bottom <= body.bottom + 1;
+    };
+    await expect.poll(isSeen).toBe(true);
+    // React Aria paneli yeniden ölçerken bir an ekran boyuna açar. Safari ve Firefox o an kaydırılan yeri unutur: gün de, kişinin kaydırdığı yer de kalır.
+    const body = document.querySelector('.ds-overlay__body')!;
+    await expect.poll(() => document.querySelector('.ds-overlay')!.getAnimations({ subtree: true }).length).toBe(0);
+    for (const place of [body.scrollTop, 80]) {
+      expect(place).toBeGreaterThan(75);
+      body.scrollTop = place;
+      window.dispatchEvent(new Event('resize'));
+      await new Promise((done) => setTimeout(done, 100));
+      expect(Math.abs(body.scrollTop - place)).toBeLessThan(2);
+    }
   });
 });

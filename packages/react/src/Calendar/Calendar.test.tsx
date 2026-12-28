@@ -7,19 +7,31 @@ import { Calendar } from './Calendar.tsx';
 const adult = { audience: 'adult' } as const;
 const still = (container: Element) => expect.poll(() => container.getAnimations({ subtree: true }).length).toBe(0);
 
+/** Harflerin kendi kutusu: satırın boş payı sayılmaz. */
+function inkOf(element: Element) {
+  const style = getComputedStyle(element);
+  const ink = document.createElement('canvas').getContext('2d')!;
+  ink.font = style.font;
+  const text = ink.measureText(element.textContent!);
+  const box = element.getBoundingClientRect();
+  const start = (box.left + box.right - text.width) / 2;
+  const base = box.top + parseFloat(style.paddingTop) + (parseFloat(style.lineHeight) + text.fontBoundingBoxAscent - text.fontBoundingBoxDescent) / 2;
+  return { left: start - text.actualBoundingBoxLeft, right: start + text.actualBoundingBoxRight, top: base - text.actualBoundingBoxAscent, bottom: base + text.actualBoundingBoxDescent };
+}
+
 describe('Calendar', () => {
   afterEach(() => page.viewport(390, 800));
 
   it('geniş kapta hafta pazartesi başlar, gün kutusu 48 px’tir ve basınca seçilir', async () => {
     await page.viewport(900, 800);
     const onChange = vi.fn();
-    const { container, getByRole, onSound } = await render(<Calendar label="Report day" defaultValue="2026-12-17" onChange={onChange} />, adult);
+    const { container, getByRole, play } = await render(<Calendar label="Report day" defaultValue="2026-12-17" onChange={onChange} />, adult);
     expect([...container.querySelectorAll('th')].map((each) => each.textContent)).toEqual(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
     const day = getByRole('button', { name: /December 21, 2026/ });
     expect(day.element().getBoundingClientRect()).toMatchObject({ width: 48, height: 48 });
     await userEvent.click(day);
     expect(onChange).toHaveBeenCalledExactlyOnceWith('2026-12-21');
-    expect(onSound).toHaveBeenLastCalledWith('select');
+    expect(play).toHaveBeenLastCalledWith('select');
     await expect.element(getByRole('gridcell', { selected: true })).toHaveTextContent('21');
     await still(container);
     await expectNoAxeProblems(container);
@@ -94,6 +106,21 @@ describe('Calendar', () => {
     expect(document.documentElement.scrollWidth).toBe(360);
   });
 
+  it('`lg` kutusu dar kapta eniyle birlikte kısalır, geniş kapta 56 px’tir', async () => {
+    await page.viewport(390, 900);
+    const { getByRole } = await render(
+      <div style={{ paddingInline: 24 }}>
+        <Calendar label="Report day" size="lg" defaultValue="2026-12-17" />
+      </div>,
+      adult,
+    );
+    const box = () => getByRole('button', { name: /December 17, 2026/ }).element().getBoundingClientRect();
+    expect(box().width).toBeLessThan(50);
+    expect(box().height).toBeCloseTo(box().width, 0);
+    await page.viewport(900, 900);
+    await expect.poll(() => [box().width, box().height].map(Math.round)).toEqual([56, 56]);
+  });
+
   it('yedi gün sığmayan kapta günün adı sayının altında yazar', async () => {
     await page.viewport(303, 900);
     const { container, getByRole } = await render(<Calendar label="Report day" defaultValue="2026-12-17" />, adult);
@@ -141,6 +168,56 @@ describe('Calendar', () => {
     await expect.element(getByRole('button', { name: /Today/ })).toHaveTextContent(String(Number(today().slice(8))));
     expect(container.textContent).not.toContain('Today');
     expect(container.querySelectorAll('.ds-calendar__today')).toHaveLength(1);
+  });
+
+  it.each([
+    [342, 100],
+    [342, 200],
+    [272, 100],
+    [272, 120],
+    [272, 200],
+  ])('sayı ve gün adı yastığın içindedir, bugünün noktasına değmez (%i px, yazı %i)', async (width, text) => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 30, 12) });
+    document.documentElement.style.fontSize = `${text}%`;
+    try {
+      for (const defaultValue of ['2026-12-30', '2026-12-17']) {
+        const { container, unmount } = await render(<div style={{ inlineSize: width }}><Calendar label="Report day" defaultValue={defaultValue} /></div>, adult);
+        await document.fonts.ready;
+        await still(container);
+        const frame = container.querySelector('.ds-calendar__today')!;
+        const number = inkOf(frame.parentElement!.querySelector('.ds-calendar__number')!);
+        const box = frame.getBoundingClientRect();
+        const { borderTopWidth, borderTopLeftRadius } = getComputedStyle(frame);
+        // Yuvarlak köşe: sayının köşesi yayın dışında kalmaz.
+        const corner = Math.min(parseFloat(borderTopLeftRadius), box.width / 2, box.height / 2);
+        for (const x of [number.left - box.left, box.right - number.right])
+          for (const y of [number.top - box.top, box.bottom - number.bottom]) {
+            expect(Math.min(x, y)).toBeGreaterThan(0);
+            expect(Math.hypot(Math.max(0, corner - x), Math.max(0, corner - y))).toBeLessThan(corner || 1);
+          }
+        const dot = getComputedStyle(frame, '::after');
+        const [left, top, size] = [box.left + parseFloat(borderTopWidth) + parseFloat(dot.left), box.top + parseFloat(borderTopWidth) + parseFloat(dot.top), parseFloat(dot.width)];
+        // Arada en az bir piksel; yarısı yuvarlama payıdır.
+        expect(Math.max(left - number.right, number.left - left - size, top - number.bottom, number.top - top - size)).toBeGreaterThan(0.5);
+        for (const name of container.querySelectorAll<HTMLElement>('.ds-calendar__name')) {
+          const ink = document.createElement('canvas').getContext('2d')!;
+          ink.font = getComputedStyle(name, '::before').font;
+          expect(ink.measureText(name.dataset.word!).width, name.dataset.word).toBeLessThanOrEqual(frame.clientWidth);
+        }
+        await unmount();
+      }
+    } finally {
+      document.documentElement.style.fontSize = '';
+      vi.useRealTimers();
+    }
+  });
+
+  it('seçilemeyen günde çizgi sayınındır, günün adına inmez', async () => {
+    const { container } = await render(<div style={{ inlineSize: 272 }}><Calendar label="Lesson day" defaultValue="2026-12-17" isUnavailable={(day) => day === '2026-12-18'} /></div>, adult);
+    const day = container.querySelector('[data-unavailable]')!;
+    expect(getComputedStyle(day).textDecorationLine).toBe('line-through');
+    // Üst öğenin çizgisi satır içi kutunun içine geçmez.
+    expect(getComputedStyle(day.querySelector('.ds-calendar__name')!, '::before').display).toBe('inline-block');
   });
 
   it('değer dışarıdan değişince o aya geçer', async () => {

@@ -52,4 +52,9 @@ describe('PinInput', () => {
     expect(getByLabelText('Parent code')).toHaveProp('secureTextEntry', true);
     expect(getByLabelText('Parent code')).toHaveProp('autoComplete', 'one-time-code');
   });
+
+  it('klavyenin bitti tuşu formu sayfayla birlikte yenilemez', async () => {
+    const { getByLabelText } = await render(<PinInput label="Class code" />);
+    expect(getByLabelText('Class code')).toHaveProp('onSubmitEditing', expect.any(Function));
+  });
 });

@@ -27,9 +27,10 @@ export default {
     { topic: 'Yazınca', text: 'Alandan çıkınca ya da Enter ile okur. "18:30", "18.30", "1830" ve "9" okunur.' },
     { topic: 'Hata hâli', text: 'Okunamayan yazı silinmez, yerinde kalır. Altında örnek bir saat yazar ve uygulamaya `null` gider.' },
     { topic: 'Form', text: 'Okunamayan saatle form gönderilmez. Tarayıcı altta yazan cümleyi söyler ve odağı alana getirir.' },
-    { topic: 'Liste', text: 'Seçili saat ortada açılır. Seçim yoksa şu ana en yakın saat ortadadır.' },
+    { topic: 'Liste', text: 'Seçili saat ortada açılır. Seçim yoksa şu ana en yakın saat ortadadır. Alttaki satır yarım görünür: liste devam ediyor.' },
     { topic: 'Aralık', text: 'Liste yarım saatte birdir, `step` değiştirir. Aradaki saat yine yazılabilir.' },
     { topic: 'Dil', text: 'Her dilde 24 saat biçimindedir.' },
+    { topic: 'Genişlik', text: 'Telefonda öbür alanlarla aynı yerde biter. 480 px’ten geniş kapta en çok 240 px olur.' },
     { topic: 'Dar pencere', text: 'Liste alttan gelen panelde açılır.' },
     { topic: 'Uzun metin', text: 'Yazılan saat kısadır, tek satırda kalır. Etiket ve mesaj alt satıra iner.' },
     { topic: 'Boş hâl', text: 'Alanda örnek biçim görünür: HH:MM. Uygulamaya `null` gider.' },
@@ -37,7 +38,7 @@ export default {
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Liste açılınca', what: 'Panel alandan aşağı iner. Dar pencerede alttan gelir.', tokens: ['motion.open', 'motion.sheet', 'motion.fade'] },
+      { when: 'Liste açılınca', what: 'Panel alandan büyüyerek açılır. Dar pencerede alttan gelir.', tokens: ['motion.open', 'motion.sheet', 'motion.fade'] },
       { when: 'Saat seçilince', what: 'Panel geldiği yere döner.', tokens: ['motion.close'] },
       { when: 'Azaltılmış harekette', what: 'Panel yerinde belirir.', tokens: ['motion.reduced'] },
     ],

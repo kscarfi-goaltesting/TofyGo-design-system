@@ -1,8 +1,8 @@
-import { use, useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { CalendarTexts, DatePickerTexts, formatDay, isDayInRange, parseTypedDay, useLocale, useMessages, type CalendarProps as CoreCalendarProps, type DatePickerProps as CoreDatePickerProps } from '@ds/core';
 import { CalendarIcon } from '@ds/icons';
 import { Calendar } from '../Calendar/Calendar.tsx';
-import { PreviewContext } from '../internal/preview.ts';
+import { useDayFocus } from '../internal/day-focus.ts';
 import { TypedPicker } from '../internal/typed-picker.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
@@ -32,12 +32,9 @@ export function DatePicker({ min, max, isUnavailable, size = 'md', ...field }: D
   );
 }
 
-/** Açılan takvim. Odak seçili güne geçer: ok tuşları hemen çalışır. */
+/** Açılan takvim. */
 function Panel(props: Pick<CoreCalendarProps, 'label' | 'value' | 'onChange' | 'min' | 'max' | 'isUnavailable'>) {
   const calendar = useRef<HTMLDivElement>(null);
-  const preview = use(PreviewContext);
-  useEffect(() => {
-    if (!preview) calendar.current?.querySelector<HTMLElement>('.ds-calendar__day[tabindex="0"]')?.focus({ preventScroll: true });
-  }, [preview]);
+  useDayFocus(calendar);
   return <Calendar {...props} ref={calendar} />;
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { comboboxSizes, searchItems, type ChoiceOption } from '@ds/core';
-import { Combobox, Grid, OverlayPreview, Stack } from '@ds/ui';
+import { Combobox, Grid, OverlayPreview, Stack, Text } from '@ds/ui';
 import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
@@ -72,19 +72,24 @@ export const Open: Story = {
 /** Boylar ve durumlar. */
 export const Overview: Story = {
   render: () => (
-    <Stack>
+    <Grid itemWidth="md" gap="lg">
       {comboboxSizes.map((size) => (
         <Combobox key={size} size={size} label={`Size ${size}`} options={provinces} defaultValue="İzmir" />
       ))}
       <Combobox label="Nothing picked yet" options={provinces} placeholder="Type a city" />
       <Combobox label="Home city" optional description="We use it for the map." options={provinces} placeholder="Type a city" />
-      <Combobox label="Hidden label" hideLabel options={provinces} defaultValue="Rize" />
+      <Stack gap="xs">
+        <Text size="helper" tone="soft">
+          The label is hidden
+        </Text>
+        <Combobox label="Hidden label" hideLabel options={provinces} defaultValue="Rize" />
+      </Stack>
       <Combobox label="Needs a change" status="danger" message="Choose the city of the school." options={provinces} />
       <Combobox label="Correct" status="correct" message="The school is on the list." options={provinces} defaultValue="Van" />
       <Combobox label="Waiting" loading options={provinces} defaultValue="Van" />
       <Combobox label="Read only" readOnly options={provinces} defaultValue="Sivas" />
       <Combobox label="Disabled" disabled options={provinces} defaultValue="Sivas" />
-    </Stack>
+    </Grid>
   ),
 };
 

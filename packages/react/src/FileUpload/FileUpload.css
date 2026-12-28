@@ -1,3 +1,7 @@
+.ds-file-upload {
+  position: relative;
+}
+
 .ds-file-upload__zone {
   --_radius: var(--ds-file-upload-radius);
   --_line: var(--ds-line-width-control);
@@ -36,6 +40,7 @@
 
 .ds-file-upload__zone:where([data-disabled]) {
   border-color: var(--ds-file-upload-disabled-border);
+  background-color: var(--ds-file-upload-disabled-fill);
   color: var(--ds-file-upload-disabled-text);
 }
 
@@ -48,6 +53,8 @@
   block-size: 100%;
   opacity: 0;
   cursor: inherit;
+  /* Halkayı alan çizer, odak girişindedir: sayfa kayınca kenar da halka da görünür. */
+  scroll-margin-block: calc(var(--_line) + var(--_ring)) var(--ds-pinned, calc(var(--_line) + var(--_ring)));
 }
 
 .ds-file-upload__zone:has(:focus-visible) {
@@ -78,15 +85,16 @@
   display: inline-flex;
   align-items: center;
   min-block-size: var(--_choose-height);
-  padding-inline: var(--ds-file-upload-choose-padding);
+  padding: var(--ds-file-upload-choose-padding-block) var(--ds-file-upload-choose-padding);
   border-radius: var(--_choose-radius);
   background-color: var(--ds-file-upload-choose-fill);
   color: var(--ds-file-upload-choose-text);
   font: var(--_choose-type);
 }
 
-.ds-file-upload__zone:where([data-disabled]) .ds-file-upload__choose {
-  background-color: var(--ds-fill-disabled);
+/* Kapalı alanda basılacak bir şey yoktur: simgenin yeri de buton da zemine karışır. */
+.ds-file-upload__zone:where([data-disabled]) :is(.ds-file-upload__place, .ds-file-upload__choose) {
+  background-color: transparent;
   color: inherit;
 }
 
@@ -158,9 +166,7 @@
   border-radius: var(--ds-file-upload-row-radius);
   background-color: var(--ds-file-upload-row-fill);
   color: var(--ds-text-default);
-  animation:
-    ds-rise var(--ds-motion-open),
-    ds-fade var(--ds-motion-fade);
+  --_from: translateY(var(--ds-offset-enter));
 }
 
 .ds-file-upload__about {

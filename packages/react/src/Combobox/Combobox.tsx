@@ -1,15 +1,16 @@
 import { use, useRef, useState } from 'react';
 import { Button, ComboBox as AriaCombobox, ComboBoxStateContext, Input } from 'react-aria-components/ComboBox';
 import { ListBox } from 'react-aria-components/ListBox';
-import { ComboboxTexts, firstRows, searchItems, useControllableState, useLoadingDelay, useMessages, type ChoiceOption, type ComboboxProps as CoreComboboxProps, type ComboboxSize } from '@ds/core';
+import { ComboboxTexts, firstRows, searchItems, useControllableState, useLoadingDelay, useMessages, useMoment, type ChoiceOption, type ComboboxProps as CoreComboboxProps, type ComboboxSize } from '@ds/core';
 import { ChevronDownIcon, CloseCircleIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
-import { useEffects } from '../AppProvider/context.ts';
+import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { useFormField } from '../internal/form-field.ts';
+import { useFormProps } from '../internal/form-props.ts';
 import { optionRows } from '../internal/option-list.tsx';
 import { PreviewContext } from '../internal/preview.ts';
 import { OptionLayer, OptionStatus, useFieldBox } from '../internal/typed-options.tsx';
@@ -17,15 +18,16 @@ import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
 export interface ComboboxProps extends CoreComboboxProps, WebProps<HTMLInputElement>, WebFieldProps {}
 
-export function Combobox({ options, value, defaultValue = null, onChange, onSearch, loading = false, emptyMessage, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: ComboboxProps) {
+export function Combobox({ options, value, defaultValue = null, onChange, onSearch, loading = false, emptyMessage, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...given }: ComboboxProps) {
+  const field = useFormProps({ ...given, id, name, onChange });
   const disabled = useDisabled(off);
   const messages = useMessages(ComboboxTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const preview = use(PreviewContext);
-  const { ids, aria } = useField({ ...field, id });
+  const { ids, aria } = useField(field);
   const [box, attachBox] = useFieldBox();
   const input = useRef<HTMLInputElement>(null);
-  const [chosen, setChosen, reset] = useControllableState<string | null>({ value, defaultValue, onChange });
+  const [chosen, setChosen, reset] = useControllableState<string | null>({ value, defaultValue, onChange: field.onChange });
   /** Yazılan arama. `null`: liste butonla açıldı, seçeneklerin hepsi görünür. */
   const [query, setQuery] = useState<string | null>(null);
   const search = (text: string) => {
@@ -49,7 +51,7 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
 
   return (
     <AriaCombobox
-      className={className ?? ''}
+      className={cx('ds-wide', className)}
       aria-labelledby={ids.label}
       name={name}
       isRequired={required}
@@ -61,15 +63,13 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
       onChange={(key) => {
         const next = key === null ? null : String(key);
         if (next !== null && next !== chosen) {
-          effects.sound('select');
-          effects.haptic('tap');
+          moment('select');
         }
         setChosen(next);
       }}
       onOpenChange={(open, trigger) => {
         if (!open || trigger === 'input') return;
-        effects.sound('tap');
-        effects.haptic('tap');
+        moment('tap');
         if (query) onSearch?.('');
         setQuery(null);
       }}
@@ -99,13 +99,11 @@ export function Combobox({ options, value, defaultValue = null, onChange, onSear
               }}
             />
           )}
-          {readOnly ? null : waiting ? (
-            // Amblem butonun yerini tutar: gelince ve gidince temizleme butonu kaymaz.
-            <span className="ds-field-action" data-size={size} data-at="end">
-              <Spinner size="sm" delayed={false} label="" />
+          {readOnly ? null : waiting || disabled ? (
+            // Basılmayan işaret de butonun yerini tutar: bekleme gelip gidince hiçbir şey kaymaz, hapın ucunda ok aynı hizadadır.
+            <span className="ds-field-action" data-size={size} data-at="end" data-disabled={disabled || undefined}>
+              {waiting ? <Spinner size="sm" delayed={false} label="" /> : <Icon icon={ChevronDownIcon} tone="inherit" />}
             </span>
-          ) : disabled ? (
-            <Icon icon={ChevronDownIcon} tone="inherit" />
           ) : (
             <Button className="ds-field-action ds-combobox__open ds-press" data-size={size} data-look="quiet" data-at="end" data-shown={preview || undefined} aria-label={messages.open}>
               <Icon icon={ChevronDownIcon} tone="inherit" className="ds-combobox__arrow" />

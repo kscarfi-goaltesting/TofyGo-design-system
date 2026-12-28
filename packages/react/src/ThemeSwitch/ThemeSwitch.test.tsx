@@ -1,3 +1,4 @@
+import { ControlGroupContext, controlShapes } from '@ds/core';
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -32,7 +33,9 @@ describe('ThemeSwitch', () => {
     for (const [size, padding] of [['md', 16], ['lg', 20]] as const) {
       const { container, unmount } = await render(
         <div style={{ inlineSize: 342 }}>
-          <ThemeSwitch label="Look" value="light" onChange={() => {}} size={size} />
+          <ControlGroupContext value={{ shape: 'rounded' }}>
+            <ThemeSwitch label="Look" value="light" onChange={() => {}} size={size} />
+          </ControlGroupContext>
         </div>,
       );
       const parts = [...container.querySelectorAll('label')];
@@ -46,11 +49,13 @@ describe('ThemeSwitch', () => {
     }
   });
 
-  it('320 px telefonda da tek satırdır', async () => {
+  it.each(controlShapes)('320 px telefonda da tek satırdır: %s', async (shape) => {
     const { container } = await render(
       <div style={{ inlineSize: 272 }}>
-        <ThemeSwitch label="Look" value="light" onChange={() => {}} />
-        <ThemeSwitch label="Look" value="light" onChange={() => {}} size="lg" />
+        <ControlGroupContext value={{ shape }}>
+          <ThemeSwitch label="Look" value="light" onChange={() => {}} />
+          <ThemeSwitch label="Look" value="light" onChange={() => {}} size="lg" />
+        </ControlGroupContext>
       </div>,
     );
     for (const track of container.querySelectorAll('.ds-segmented-control__track')) expect(new Set([...track.querySelectorAll('label')].map((part) => part.getBoundingClientRect().top)).size).toBe(1);

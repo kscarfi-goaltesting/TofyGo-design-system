@@ -1,21 +1,24 @@
 import { useState } from 'react';
 import { PasswordFieldTexts, useMessages, type PasswordFieldProps as CorePasswordFieldProps } from '@ds/core';
 import { CheckCircleIcon, EyeIcon, EyeOffIcon } from '@ds/icons';
+import { cx } from '../internal/cx.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useField } from '../internal/field.tsx';
 import { Mark } from '../internal/Mark.tsx';
 import { useTextEntry } from '../internal/form-field.ts';
+import { useFormProps } from '../internal/form-props.ts';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
 export interface PasswordFieldProps extends CorePasswordFieldProps, WebProps<HTMLInputElement>, WebFieldProps {}
 
-export function PasswordField({ defaultValue = '', purpose = 'current', rules, size = 'md', className, id, ref, ...field }: PasswordFieldProps) {
+export function PasswordField({ defaultValue = '', purpose = 'current', rules, size = 'md', className, id, ref, ...given }: PasswordFieldProps) {
+  const field = useFormProps({ ...given, id });
   const messages = useMessages(PasswordFieldTexts);
   const { disabled, props } = useTextEntry({ ...field, defaultValue }, [ref]);
   const [shown, setShown] = useState<boolean>();
-  const { ids, aria } = useField({ ...field, id }, { extra: rules !== undefined });
+  const { ids, aria } = useField(field, { extra: rules !== undefined });
   return (
-    <div className={className}>
+    <div className={cx('ds-wide', className)}>
       <FieldShell
         {...field}
         ids={ids}

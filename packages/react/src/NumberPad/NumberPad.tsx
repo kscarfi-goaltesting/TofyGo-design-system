@@ -40,6 +40,7 @@ export function NumberPad({ label, defaultValue = '', onSubmit, size = 'md', cla
     <FieldShell
       label={label}
       ids={ids}
+      hug
       className={className}
       aside={
         <span className="ds-hidden" role="status">
@@ -99,7 +100,7 @@ interface KeyProps {
 }
 
 function Key({ label, look, inactive, onPress, children }: KeyProps) {
-  const { props, presses } = usePress({ onPress, inactive, sound: look ? 'button' : 'tap', haptic: look ? 'press' : 'tap' });
+  const { props, presses } = usePress({ onPress, inactive, moment: look ? 'press' : 'tap' });
   return (
     <button {...props} type="button" className="ds-number-pad__key ds-press" data-look={look} data-disabled={inactive || undefined} aria-label={label} aria-disabled={inactive || undefined}>
       {typeof children === 'function' ? children(presses) : children}

@@ -7,6 +7,7 @@ export default {
     { text: 'Yalnızca biri seçilebiliyorsa', use: 'RadioGroup' },
     { text: 'Tek bir evet ya da hayır soruluyorsa', use: 'Checkbox' },
     { text: 'Seçenekler dokunulunca listeyi süzüyorsa', use: 'Chip' },
+    { text: 'Yediden çok seçenek varsa', use: 'MultiSelect' },
     { text: 'Bir sorunun şıklarıysa', use: 'AnswerGroup' },
   ],
   anatomy: {
@@ -31,7 +32,12 @@ export default {
     { topic: 'Uzun metin', text: 'Seçeneğin adı alt satıra iner. Kutu ilk satırın hizasında kalır.' },
     { topic: 'Boş hâl', text: 'Hiçbir kutu seçili olmayabilir, `onChange` boş liste verir. Seçenek yoksa grup konmaz.' },
   ],
-  motion: { moments: [{ when: 'Kutu işaretlenince', what: 'Checkbox ile aynı: onay damga gibi oturur.', tokens: ['motion.state', 'motion.check'] }] },
+  motion: {
+    moments: [
+      { when: 'Kutu işaretlenince', what: 'Checkbox ile aynı: onay damga gibi oturur.', tokens: ['motion.state', 'motion.check'] },
+      { when: 'Sonuç gelince', what: 'Cümle kutuların altından iner ve belirir. Düzelince geldiği yere döner.', tokens: ['motion.place', 'motion.fade'] },
+    ],
+  },
   writing: {
     rules: ['Grubun adı soru ya da istek cümlesidir.', 'Seçenekler aynı türden kelimelerle kurulur: hepsi ad ya da hepsi eylem.'],
     examples: [

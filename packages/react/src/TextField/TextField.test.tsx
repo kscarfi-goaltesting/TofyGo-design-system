@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { userEvent } from 'vitest/browser';
 import { controlSizes } from '@ds/core';
+import { MailIcon } from '@ds/icons';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { TextField } from './TextField.tsx';
@@ -64,6 +65,12 @@ describe('TextField', () => {
     const { container } = await render(controlSizes.map((size) => <TextField key={size} size={size} label={size} />));
     const heights = [...container.querySelectorAll('.ds-field__box')].map((box) => box.getBoundingClientRect().height);
     expect(heights).toEqual([32, 40, 48, 56, 64]);
+  });
+
+  it('kapalıyken ikon ve birim yazıyla birlikte solar', async () => {
+    const { container } = await render(<TextField label="Goal" icon={MailIcon} suffix="words" defaultValue="20" disabled />, { theme: 'dark' });
+    const inks = ['input', 'svg', '.ds-field__suffix'].map((part) => getComputedStyle(container.querySelector(part)!).color);
+    expect(new Set(inks).size, inks.join(' ')).toBe(1);
   });
 
   it('erişilebilirlik sorunu yok', async () => {

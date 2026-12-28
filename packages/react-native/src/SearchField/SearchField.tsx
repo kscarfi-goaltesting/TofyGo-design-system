@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { StyleSheet, TextInput, View, type TextInputInstance } from 'react-native';
-import { SearchFieldTexts, useControllableState, useLoadingDelay, useMessages, type SearchFieldProps as CoreSearchFieldProps } from '@ds/core';
+import { SearchFieldTexts, useControllableState, useFresh, useLoadingDelay, useMessages, type SearchFieldProps as CoreSearchFieldProps } from '@ds/core';
 import { CloseCircleIcon, SearchIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { Spinner } from '../Spinner/Spinner.tsx';
@@ -10,6 +10,7 @@ import { useDisabled } from '../internal/disabled.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { useFieldInput, useRoomyInput } from '../internal/field-input.ts';
 import { FieldBox, FieldShell, useFieldLabel } from '../internal/field.tsx';
+import { Passing } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface SearchFieldProps extends CoreSearchFieldProps, Omit<NativeProps, 'ref'> {
@@ -28,6 +29,8 @@ export function SearchField({ label, hideLabel, value, defaultValue = '', onChan
   const searching = phase === 'loading' || phase === 'long';
   const message = resultCount === 0 && text !== '' && !searching ? (emptyMessage ?? messages.empty) : undefined;
   useAnnounce(searching ? messages.loading : resultCount ? messages.results(resultCount) : undefined, useRef(false));
+  const clears = text !== '' && !disabled;
+  const turn = useFresh(clears);
   const { fontFamily, fontSize } = t.field.type[size];
   const lead = { width: t.size.icon.sm, height: t.size.icon.sm };
   return (
@@ -52,17 +55,19 @@ export function SearchField({ label, hideLabel, value, defaultValue = '', onChan
           autoCapitalize="none"
           style={[roomyInput, { fontFamily, fontSize, color: input.color }]}
         />
-        {text !== '' && !disabled && (
-          <FieldAction
-            icon={CloseCircleIcon}
-            label={messages.clear}
-            size={size}
-            onPress={() => {
-              setText('');
-              // Buton yazıyla birlikte gider; klavye açık kalır, hemen yeni bir şey aranır.
-              input.focus();
-            }}
-          />
+        {clears && (
+          <Passing turn={turn}>
+            <FieldAction
+              icon={CloseCircleIcon}
+              label={messages.clear}
+              size={size}
+              onPress={() => {
+                setText('');
+                // Buton yazıyla birlikte gider; klavye açık kalır, hemen yeni bir şey aranır.
+                input.focus();
+              }}
+            />
+          </Passing>
         )}
       </FieldBox>
     </FieldShell>

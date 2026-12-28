@@ -18,11 +18,11 @@ describe('SearchField', () => {
 
   it('silme butonu yalnızca yazı varken durur; silince imleç alanda kalır', async () => {
     const onChange = vi.fn();
-    const { getByRole, onSound } = await render(<SearchField label="Search words" defaultValue="cat" onChange={onChange} />);
+    const { getByRole, play } = await render(<SearchField label="Search words" defaultValue="cat" onChange={onChange} />);
     const clear = getByRole('button', { name: 'Clear search' });
     await clear.click();
     expect(onChange).toHaveBeenCalledExactlyOnceWith('');
-    expect(onSound).toHaveBeenCalledWith('tap');
+    expect(play).toHaveBeenCalledWith('tap');
     await expect.element(clear).not.toBeInTheDocument();
     await expect.element(getByRole('searchbox')).toHaveFocus();
   });
@@ -64,8 +64,8 @@ describe('SearchField', () => {
     expect(container.querySelector('.ds-spinner')).toBeNull();
     await expect.element(getByText('Searching…')).toBeInTheDocument();
     expect(container.querySelector('.ds-spinner')).not.toBeNull();
-    // Eski aramanın "sonuç yok" cümlesi yeni arama sürerken kalmaz.
-    expect(container.querySelector('.ds-field__message')!.textContent).toBe('');
+    // Eski aramanın "sonuç yok" cümlesi yeni arama sürerken kalmaz, yeri kapanınca gider.
+    await expect.poll(() => container.querySelector('.ds-field__message')!.textContent).toBe('');
   });
 
   it('butonla aynı yüksekliktedir, silme butonu her boyda 48 px alandan basılır', async () => {

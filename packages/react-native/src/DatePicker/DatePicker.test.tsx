@@ -1,5 +1,8 @@
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
+import { Dimensions, ScrollView, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { styleOf } from '../../test/style-of.ts';
+import { ContainerScope } from '../internal/container.tsx';
 import { DatePicker } from './DatePicker.tsx';
 
 const user = userEvent.setup();
@@ -41,6 +44,17 @@ describe('DatePicker', () => {
     expect(getByLabelText('Report day')).toHaveProp('value', '12/21/2026');
   });
 
+  it.each([
+    [1, 280],
+    [2, 560],
+  ])('%s kat yazıda alan %s px ister, kabını aşmaz: tarih kesilmez', async (fontScale, wanted) => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale });
+    const { root } = await render(<DatePicker label="Report day" />, adult);
+    const [box] = root!.queryAll(({ props }) => StyleSheet.flatten(props.style)?.maxWidth === '100%');
+    expect(StyleSheet.flatten(box!.props.style).width).toBe(wanted);
+    jest.restoreAllMocks();
+  });
+
   it('boş bırakılabilen alan panelden silinir, kapalı alan açılmaz', async () => {
     const onChange = jest.fn();
     const { getByRole, update, queryByText } = await render(<DatePicker label="Report day" optional defaultValue="2026-12-17" onChange={onChange} />, adult);
@@ -50,5 +64,39 @@ describe('DatePicker', () => {
     await waitFor(() => expect(queryByText('December 2026', hidden)).toBeNull());
     await update(<DatePicker label="Report day" disabled />);
     expect(getByRole('button', { name: 'Open the calendar: Report day' })).toBeDisabled();
+  });
+
+  it('dar kapta öbür alanlarla aynı yerde biter, genişte tarih kadar yer tutar', async () => {
+    const box = (screen: Awaited<ReturnType<typeof render>>) => styleOf(screen.getByLabelText('First day').parent!.parent!);
+    const narrow = await render(
+      <ContainerScope reached={[]}>
+        <DatePicker label="First day" />
+      </ContainerScope>,
+    );
+    expect(box(narrow)).toMatchObject({ minWidth: '100%', maxWidth: '100%' });
+    await narrow.unmount();
+    const wide = await render(
+      <ContainerScope reached={['sm']}>
+        <DatePicker label="First day" />
+      </ContainerScope>,
+    );
+    expect(box(wide)).toMatchObject({ minWidth: 0, maxWidth: '100%' });
+  });
+
+  it('alçak ekranda takvim seçili günü göstererek açılır', async () => {
+    type Box = { scrollTo: (to: object) => void; measureInWindow: (done: (x: number, y: number, width: number, height: number) => void) => void };
+    const scrollTo = jest.spyOn(ScrollView.prototype as unknown as Box, 'scrollTo').mockImplementation(() => {});
+    // Sahte ölçü bütün kutularda ortaktır: kayan kutu ile gün, kaydırma işlevinden ayrılır.
+    const measure = jest.spyOn(ScrollView.prototype as unknown as Box, 'measureInWindow').mockImplementation(function (this: object, done) {
+      if ('scrollTo' in this) done(0, 100, 375, 200);
+      else done(0, 500, 48, 48);
+    });
+    const { container, getByRole } = await render(<DatePicker label="Report day" defaultValue="2026-12-28" />, adult);
+    await user.press(getByRole('button', { name: 'Open the calendar: Report day' }));
+    await fireEvent(container.queryAll((node) => node.type === 'RCTScrollView')[0]!, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 375, height: 200 } } });
+    // Panelin 100-300 arası görünür, gün 500-548 arasındadır: ortaya gelir.
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 324, animated: false });
+    scrollTo.mockRestore();
+    measure.mockRestore();
   });
 });

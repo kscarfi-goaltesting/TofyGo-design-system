@@ -110,8 +110,7 @@ function Key({ label, look, size, inactive, onPress, children }: KeyProps) {
     <PressBox
       onPress={onPress}
       inactive={inactive}
-      sound={look ? 'button' : 'tap'}
-      haptic={look ? 'press' : 'tap'}
+      moment={look ? 'press' : 'tap'}
       pressedFill={colors.pressed}
       radius={radius}
       aria-label={label}

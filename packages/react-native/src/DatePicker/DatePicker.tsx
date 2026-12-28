@@ -5,12 +5,16 @@ import { CalendarIcon } from '@ds/icons';
 import { Button } from '../Button/Button.tsx';
 import { Calendar } from '../Calendar/Calendar.tsx';
 import { useTokens } from '../AppProvider/context.ts';
+import { FirstDayContext } from '../internal/calendar-day.tsx';
+import { useAtLeast } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { bareInput, useFieldInput } from '../internal/field-input.ts';
 import { FieldAction } from '../internal/field-action.tsx';
 import { FieldBox, FieldShell, useFieldLabel, useWrongStatus } from '../internal/field.tsx';
+import { useFormProps } from '../internal/form-props.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { AnchoredLayer, PreviewContext } from '../internal/overlay.tsx';
+import { useTextScale } from '../internal/text-scale.ts';
 import { TriggerProvider } from '../internal/trigger.tsx';
 
 export interface DatePickerProps extends CoreDatePickerProps, Omit<NativeProps, 'ref'> {
@@ -18,7 +22,7 @@ export interface DatePickerProps extends CoreDatePickerProps, Omit<NativeProps, 
   ref?: React.Ref<TextInputInstance> | undefined;
 }
 
-export function DatePicker({ value, defaultValue, onChange, min, max, isUnavailable, size = 'md', shape, disabled: off, readOnly, testID, style, ref, ...given }: DatePickerProps) {
+export function DatePicker({ value, defaultValue, onChange, min, max, isUnavailable, size = 'md', shape, disabled: off, readOnly, testID, style, ref, ...shell }: DatePickerProps) {
   const disabled = useDisabled(off);
   const messages = useMessages(DatePickerTexts);
   const calendarMessages = useMessages(CalendarTexts);
@@ -28,11 +32,13 @@ export function DatePicker({ value, defaultValue, onChange, min, max, isUnavaila
   const button = useRef<HostInstance>(null);
   const box = useRef<HostInstance>(null);
   const input = useFieldInput({ ref, disabled, readOnly });
+  const given = useFormProps({ ...shell, onChange }, input.focus);
   const typed = useTypedValue({
+    name: given.formKey,
     wrong: useWrongStatus(),
     value,
     defaultValue,
-    onChange,
+    onChange: given.onChange,
     read: (text) => parseTypedDay(text, locale),
     write: (day) => formatDay(day, locale, 'numeric'),
     refuse: (day) => {
@@ -48,16 +54,21 @@ export function DatePicker({ value, defaultValue, onChange, min, max, isUnavaila
     setOpen(false);
   };
   const { fontFamily, fontSize } = t.field.type[size];
+  // Büyük yazıda tarih kesilmesin diye alan da yazıyla uzar.
+  const grow = Math.max(1, useTextScale(fontSize));
+  // Dar kapta öbür alanlarla aynı yerde biter. Genişte içindeki kadar yer tutar.
+  const roomy = useAtLeast('sm');
+  const day = useRef<HostInstance>(null);
   const { panelPadding } = t.datePicker;
   const width = 7 * t.calendar.day.md + 2 * (panelPadding + t.lineWidth.control);
   return (
     <>
-      <FieldShell {...field} style={style}>
-        <View ref={box} style={{ width: t.datePicker.maxWidth, maxWidth: '100%' }}>
+      <FieldShell {...field} hug style={style}>
+        <View ref={box} style={{ width: t.datePicker.maxWidth * grow, minWidth: roomy ? 0 : '100%', maxWidth: '100%' }}>
           <FieldBox size={size} shape={shape} status={field.status} disabled={disabled} readOnly={readOnly} focused={input.focused} onPress={input.focus}>
             <TextInput
               {...input.props}
-              {...useFieldLabel(field)}
+              {...useFieldLabel({ ...field, readOnly })}
               testID={testID}
               // Rakam klavyesinde ayraç yoktur; "12232026" da okunur.
               inputMode="numeric"
@@ -79,8 +90,10 @@ export function DatePicker({ value, defaultValue, onChange, min, max, isUnavaila
         </View>
       </FieldShell>
       {/* Panel kutuya hizalanır, kapanınca okuyucunun imleci butona döner. Gün kutusunun kendi payı vardır, panelinki küçülür. */}
-      <AnchoredLayer anchor={{ ref: isOpen ? box : button, isOpen, onOpenChange: setOpen }} title={field.label} width={width} padding={panelPadding} align="start">
-        <Calendar label={field.label} value={typed.value} onChange={choose} min={min} max={max} isUnavailable={isUnavailable} />
+      <AnchoredLayer anchor={{ ref: isOpen ? box : button, isOpen, onOpenChange: setOpen }} title={field.label} width={width} padding={panelPadding} align="start" startPart={day}>
+        <FirstDayContext value={day}>
+          <Calendar label={field.label} value={typed.value} onChange={choose} min={min} max={max} isUnavailable={isUnavailable} />
+        </FirstDayContext>
         {field.optional && typed.value !== null && (
           <Button variant="quiet" size="sm" onPress={() => choose(null)}>
             {messages.clear}

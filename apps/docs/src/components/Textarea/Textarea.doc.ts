@@ -33,7 +33,14 @@ export default {
     { topic: 'Boş hâl', text: '`minRows` kadar satır açık durur. `placeholder` örnek gösterir, yazınca kaybolur.' },
     { topic: 'Hata hâli', text: 'Çocuk ekranında `status="not-yet"`, yetişkin ekranında `status="danger"` ile kenar, ikon ve `message` birlikte gelir. Yazılan silinmez.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Checking',
+    moments: [
+      { when: 'Sonuç gelince', what: 'Cümle kutunun altından iner ve belirir, ikonu bir kez oturur. Kenarın rengi geçişle değişir.', tokens: ['motion.place', 'motion.fade', 'motion.state'] },
+      { when: 'Düzelince', what: 'Cümle geldiği yere döner ve solar.', tokens: ['motion.close'] },
+      { when: 'Yazı uzayınca', what: 'Hareket yoktur; kutu yazıyla birlikte hemen uzar.', tokens: [] },
+    ],
+  },
   writing: {
     rules: ['Etiket soru ya da fiildir: "What did you see?", "Describe the problem".', 'Açıklama ne kadar yazılacağını söyler, neyin yazılacağını değil.', 'Yer tutucu cümlenin başını verir: "I saw a…".', 'Sonuç cümlesi bir sonraki adımı söyler.'],
     examples: [

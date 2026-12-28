@@ -6,22 +6,25 @@ import { useDisabled } from '../internal/disabled.ts';
 import { FieldShell, useField } from '../internal/field.tsx';
 import { usePill } from '../internal/pill.ts';
 import { useFormField } from '../internal/form-field.ts';
+import { useFormProps } from '../internal/form-props.ts';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
 export interface PinInputProps extends CorePinInputProps, WebProps<HTMLInputElement>, WebFieldProps {}
 
 /** Tek gerçek giriş kutuların üstünde durur ve görünmez. Yapıştırma, tek kullanımlık kod ve ekran okuyucu bu yüzden çalışır. */
-export function PinInput({ length = 4, value, defaultValue, onChange, onComplete, kind = 'digits', secret, size = 'lg', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: PinInputProps) {
+export function PinInput({ length = 4, value, defaultValue, onChange, onComplete, kind = 'digits', secret, size = 'lg', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...given }: PinInputProps) {
+  const field = useFormProps({ ...given, id, name, onChange });
   const messages = useMessages(PinInputTexts);
   const { audience } = useApp();
   const disabled = useDisabled(off);
-  const pin = usePinInput({ length, value, defaultValue, onChange, onComplete, kind });
-  const { ids, aria } = useField({ ...field, id }, { extra: true });
+  const pin = usePinInput({ length, value, defaultValue, onChange: field.onChange, onComplete, kind });
+  const { ids, aria } = useField(field, { extra: true });
   const pill = usePill(field.shape);
   return (
     <FieldShell
       {...field}
       ids={ids}
+      hug
       className={className}
       aside={
         <span id={ids.extra} className="ds-hidden">

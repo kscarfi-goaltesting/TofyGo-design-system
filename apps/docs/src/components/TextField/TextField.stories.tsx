@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { controlSizes } from '@ds/core';
 import { MailIcon, SearchIcon } from '@ds/icons';
-import { Stack, TextField } from '@ds/ui';
+import { Button, Grid, Stack, TextField } from '@ds/ui';
 import { AdultOnly, ChildOnly } from '../../adult-only.tsx';
 import { inPill } from '../../pill.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -22,9 +23,33 @@ export const WithLimit: Story = { args: { label: 'Class name', kind: 'text', ico
 export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'name@example.com' } };
 export const Disabled: Story = { args: { disabled: true, defaultValue: 'name@example.com' } };
 
+/** Butona basınca sonuç kutunun altından iner. Yazı değişince solar. */
+export const Checking: Story = {
+  render: function Render(args) {
+    const [value, setValue] = useState('name@');
+    const [checked, setChecked] = useState(false);
+    const result = value.endsWith('@') ? ({ status: 'danger', message: 'Add the part after the @ sign.' } as const) : ({ status: 'correct', message: 'This address works.' } as const);
+    return (
+      <Stack>
+        <TextField
+          {...args}
+          {...(checked && result)}
+          value={value}
+          onChange={(next) => {
+            setValue(next);
+            setChecked(false);
+          }}
+        />
+        <Button onPress={() => setChecked(true)}>Check</Button>
+      </Stack>
+    );
+  },
+};
+
+/** Boylar, sonuçlar, sınır, salt okunur ve kapalı hâller. */
 export const Overview: Story = {
   render: () => (
-    <Stack gap="md">
+    <Grid itemWidth="md" gap="lg">
       {controlSizes.filter((size) => size !== 'xs').map((size) => (
         <TextField key={size} size={size} label={`Size ${size}`} placeholder="Example" icon={size === 'md' ? SearchIcon : undefined} suffix={size === 'lg' ? 'words' : undefined} />
       ))}
@@ -39,7 +64,7 @@ export const Overview: Story = {
       <ChildOnly>
         <TextField label="The word you hear" status="not-yet" message="Not yet. One letter is missing." defaultValue="brige" />
       </ChildOnly>
-    </Stack>
+    </Grid>
   ),
 };
 
