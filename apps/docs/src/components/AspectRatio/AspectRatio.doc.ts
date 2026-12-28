@@ -17,6 +17,7 @@ export default {
     { topic: 'Oran', text: '`1:1`, `4:3`, `3:2` ve `16:9`. Varsayılan 4:3, öğretim görsellerinin oranıdır.' },
     { topic: 'Uzun içerik', text: 'Oran en küçük boydur. İçerik sığmazsa kap uzar, hiçbir şey kesilmez.' },
     { topic: 'Dar kap', text: 'Kabının genişliğini alır, yüksekliği orandan gelir. Daralınca birlikte küçülür.' },
+    { topic: 'Uzun komşu', text: 'Aynı satırda daha uzun bir kart olsa da uzamaz, oranı aynı kalır.' },
     { topic: 'Boş hâl', text: 'Oran yerini korur, bu yüzden içerik gelmeden de sayfa kaymaz.' },
     { topic: 'Hata hâli', text: 'Yoktur: boş bir çerçevedir. Gelmeyen görseli içindeki `Image` anlatır.' },
   ],

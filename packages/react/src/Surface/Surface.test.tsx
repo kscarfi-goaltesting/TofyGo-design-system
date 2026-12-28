@@ -1,13 +1,15 @@
 import { emblemShape } from '@ds/brand';
-import { surfaceTones } from '@ds/core';
+import { denseTones, isDrawnCity, surfaceTones } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it } from 'vitest';
 import { rgbOf } from '../../test/color.ts';
+import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Card } from '../Card/Card.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { Text } from '../Text/Text.tsx';
+import { TextField } from '../TextField/TextField.tsx';
 import { Surface } from './Surface.tsx';
 
 const [light, dark] = [getTokens({ theme: 'light' }), getTokens({ theme: 'dark' })];
@@ -27,6 +29,56 @@ describe('Surface', () => {
       { theme },
     );
     await expectNoAxeProblems(container);
+  });
+
+  it.each(['light', 'dark'] as const)('%s temada yetişkin alanının hata cümlesi on tonun hepsinde okunur', async (theme) => {
+    const { container } = await render(
+      surfaceTones.map((tone) => (
+        <Surface key={tone} tone={tone}>
+          <TextField label={`Class name on ${tone}`} status="danger" message="Write a class name." />
+        </Surface>
+      )),
+      { theme, audience: 'adult' },
+    );
+    await expectNoAxeProblems(container);
+    // Kendisi koyu ya da canlı zeminde hata cümlesi ana metnin rengindedir; anlamı ikon ve cümle taşır.
+    const words = [...container.querySelectorAll('.ds-field-message__text, .ds-field__message')].map((message) => getComputedStyle(message).color);
+    expect(words.length).toBeGreaterThanOrEqual(surfaceTones.length);
+    for (const [index, tone] of surfaceTones.entries()) {
+      const surface = container.querySelector(`.ds-surface[data-tone="${tone}"] > .ds-surface__content`)!;
+      const style = getComputedStyle(surface);
+      expect([index, style.getPropertyValue('--ds-text-danger') === style.getPropertyValue('--ds-text-default')]).toEqual([index, denseTones.includes(tone)]);
+    }
+  });
+
+  it('sakin zeminde ikincil buton zeminle aynı renkte kalmaz', async () => {
+    const { getByRole } = await render(
+      <>
+        <Surface tone="calm">
+          <Button variant="secondary">Listen</Button>
+        </Surface>
+        <Button variant="secondary">Repeat</Button>
+      </>,
+      { theme: 'light' },
+    );
+    const fill = (name: string) => getComputedStyle(getByRole('button', { name }).element()).backgroundColor;
+    expect(fill('Listen')).toBe(rgbOf(light.fill.secondary.onCalm));
+    expect(fill('Repeat')).toBe(rgbOf(light.fill.secondary.default));
+    expect(light.fill.secondary.onCalm).not.toBe(light.tone.calm.surface);
+  });
+
+  it.skipIf(!canForceColors)('sistemin yüksek karşıtlık renklerinde kart gibi duran alanın sınırı çizgiyle görünür', async () => {
+    const { getByTestId } = await render(
+      <>
+        <Surface tone="notice" rounded testID="card">The train leaves at nine.</Surface>
+        <Surface tone="notice" testID="screen">The train leaves at nine.</Surface>
+      </>,
+    );
+    const lines = () => ['card', 'screen'].map((id) => getComputedStyle(getByTestId(id).element()).outlineStyle);
+    expect(lines()).toEqual(['none', 'none']);
+    await withForcedColors(async () => {
+      expect(lines()).toEqual(['solid', 'none']);
+    });
   });
 
   it('en yakın yüzey kazanır: koyu yüzeydeki açık yüzey açık temadadır', async () => {
@@ -74,7 +126,7 @@ describe('Surface', () => {
     expect(colors('Start')).toEqual([dark.fill.primary.default, dark.text.onPrimary].map(rgbOf));
   });
 
-  it('şehir verilince dev izin parçaları dört ayrı pencere olur, okuyucu onları atlar', async () => {
+  it.skipIf(!isDrawnCity('london'))('şehir verilince dev izin parçaları dört ayrı pencere olur, okuyucu onları atlar', async () => {
     const { container, rerender } = await render(
       <Surface emblem="bottom-right" city="london">
         We were here!
@@ -90,6 +142,17 @@ describe('Surface', () => {
     await rerender(<Surface emblem="bottom-right">We were here!</Surface>);
     expect(container.querySelector('.ds-emblem-window')).toBeNull();
     expect(container.querySelector('.ds-surface__emblem svg') !== null).toBe(emblemShape.own);
+  });
+
+  it.skipIf(!isDrawnCity('london')).each([[600, 800, 506.88], [834, 844, 534.76], [1024, 768, 737.28], [390, 844, 480]])('şehir penceresi ekrana göre büyür, dik ekranda alt yarıda kalır (%i × %i)', async (width, height, size) => {
+    const { container } = await render(
+      <div style={{ display: 'grid', inlineSize: width, blockSize: height }}>
+        <Surface fill emblem="bottom-right" city="london">
+          We were here!
+        </Surface>
+      </div>,
+    );
+    expect(Number.parseFloat(getComputedStyle(container.querySelector('.ds-emblem-window')!).inlineSize)).toBeCloseTo(size, 0);
   });
 
   it('aynı tonun içindeki kart çizilmez: girintisi, köşesi ve izi kalkar', async () => {
@@ -124,5 +187,31 @@ describe('Surface', () => {
     expect(look('again')).toEqual(card);
     // Card kendi zeminini çizer: içindeki yüzey yine karttır.
     expect(look('card')).toEqual(card);
+  });
+
+  it('koyu temada kart hiçbir zeminde kaybolmaz: rengi zeminden de izden de ayrıdır', async () => {
+    const { getByTestId } = await render(
+      surfaceTones.map((tone) => (
+        <Surface key={tone} tone={tone} fill testID={tone}>
+          <Card testID={`card on ${tone}`}>Your week</Card>
+        </Surface>
+      )),
+      { theme: 'dark' },
+    );
+    for (const tone of surfaceTones) {
+      const card = getComputedStyle(getByTestId(`card on ${tone}`).element()).backgroundColor;
+      expect([dark.tone[tone].surface, dark.tone[tone].emblem].map(rgbOf), tone).not.toContain(card);
+    }
+  });
+
+  it('dolu yüzeyin yüksekliği içindeki yüzeye geçmez: iç yüzeyin parçaları kendi enini korur', async () => {
+    const { getByTestId } = await render(
+      <Surface fill>
+        <Surface tone="calm" testID="inside">
+          <Text>Privacy notice</Text>
+        </Surface>
+      </Surface>,
+    );
+    expect(getComputedStyle(getByTestId('inside').element().querySelector('.ds-surface__content')!).display).toBe('block');
   });
 });

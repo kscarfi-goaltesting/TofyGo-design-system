@@ -1,4 +1,5 @@
-import { clampNumber, warnOnce, type IndicatorProps as CoreIndicatorProps } from '@ds/core';
+import { useState } from 'react';
+import { clampNumber, useFresh, warnOnce, type IndicatorProps as CoreIndicatorProps } from '@ds/core';
 import { useApp } from '../AppProvider/context.ts';
 import { cx } from '../internal/cx.ts';
 import type { WebProps } from '../internal/web-props.ts';
@@ -11,9 +12,17 @@ export function Indicator({ label, children, count: given, size = 'md', visible 
   const counted = count !== undefined && audience === 'adult';
   warnOnce(count !== undefined && !counted && 'indicator:count', `Çocuk ekranında sayı kullanılmaz, yalnızca nokta çizildi: ${label}.`);
   const shown = visible && count !== 0;
+  // Rozet giderken son sayı durur, "0" yazılmaz.
+  const [seen, setSeen] = useState(count);
+  if (count && count !== seen) setSeen(count);
+  const [key, fresh] = useFresh(seen);
   const dot = (
     <span className="ds-indicator__dot" data-count={counted || undefined} aria-hidden="true">
-      {counted && (count > 9 ? '9+' : count)}
+      {counted && (
+        <span key={key} data-fresh={fresh}>
+          {seen! > 9 ? '9+' : seen}
+        </span>
+      )}
     </span>
   );
   return (

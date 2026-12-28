@@ -20,7 +20,7 @@ export const Item: Story = { args: { name: 'Ada', item: SuitcaseIcon, color: 4, 
 /** Ad henüz yazılmadıysa pati izi durur. */
 export const Unnamed: Story = { args: { name: '', color: 2 } };
 
-/** Boylar, mürekkepler, damgalar ve nesneler. */
+/** Boylar, kişi renkleri, damgalar ve nesneler. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="md">

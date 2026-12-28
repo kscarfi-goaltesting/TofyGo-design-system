@@ -21,18 +21,23 @@ export default {
     { id: 'say-it', do: 'Kelime durumu söylüyor.', dont: 'Yeşil zemin bittiğini anlatsın diye bekleniyor.', why: 'Renk körü bir çocuk açık yeşil ile açık sarıyı ayıramaz. Ekran okuyucu da rengi hiç söylemez.' },
     { id: 'one-strong', do: 'Yalnızca yeni olan dolu renkte.', dont: 'Üç etiket birden dolu renkte.', why: 'Dolu zemin gözü çağırır. Üçü birden çağırınca göz hiçbirine gitmez.' },
     { id: 'two-words', do: 'Etiket iki kelime, açıklama altında.', dont: 'Etiketin içinde bir cümle var.', why: 'Etiket göz ucuyla okunur. Cümle, başlığın yerini daraltır ve kart iki kez okunur.' },
-    { id: 'kind-status', do: 'Yarım kalan iş "Not yet" diyor.', dont: 'Yarım kalan iş uyarı gibi duruyor.', why: 'Koyu kenar ve ünlem silme içindir. Çocuk onu görünce yanlış bir şey yaptığını sanır.' },
+    { id: 'kind-status', do: 'Yarım kalan iş "Not yet" diyor.', dont: 'Yarım kalan iş uyarı gibi duruyor.', why: 'Kırmızı ve ünlem yetişkine hata bildirir. Çocuk onu görünce yanlış bir şey yaptığını sanır.' },
   ],
   behavior: [
     { topic: 'Dar kap', text: 'Yan yana dizide daralmaz, yanındaki başlık alt satıra iner. Kabından geniş olamaz.' },
     { topic: 'Uzun metin', text: 'Kelimeler alt satıra iner, ortadan bölünmez. Köşe büyümez, yazıya binmez.' },
     { topic: 'Vurgu', text: '`strong` dolu zemindir. `inverse` hep doludur ve resmin üstü içindir.' },
-    { topic: 'Koyu mod', text: 'Durum zemini koyu kalır. Yeşil ve sarı, kenarda ve ikonda görünür.' },
+    { topic: 'Koyu mod', text: 'Yeşil ve sarı rozet açık kalır, uzaktan da seçilir. Öbür `subtle` zeminler koyulaşır.' },
     { topic: 'Aynı sarı', text: '`accent` ile `not-yet` aynı sarıdır. Soru ekranında sarı "henüz değil" demektir, orada `accent` kullanılmaz.' },
     { topic: 'Boş hâl', text: 'Yoktur: söyleyecek bir durum yoksa etiket konmaz.' },
     { topic: 'Hata hâli', text: 'Etiket hatayı kendisi anlatmaz. Çocukta `not-yet`, yetişkinde `danger` tonu ikon ve kelimeyle gelir, renk tek başına kalmaz.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Counting',
+    moments: [
+      { when: 'Yazısı yerinde değişince', what: 'Yeni yazı küçükten büyüyüp oturur. Etiketin kendisi durur.', tokens: ['motion.check'] },
+    ],
+  },
   writing: {
     rules: ['Bir ya da iki kelime.', 'Fiille başlamaz: bir iş değil, bir durum söyler.', 'Yalnızca ilk harfi büyüktür, sonunda nokta olmaz.', 'Eksik kalanı "eksik" diye adlandırmaz.'],
     examples: [

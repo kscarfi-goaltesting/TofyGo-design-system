@@ -1,7 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { clampNumber, warnOnce, type IndicatorProps as CoreIndicatorProps } from '@ds/core';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { clampNumber, useFresh, warnOnce, type IndicatorProps as CoreIndicatorProps } from '@ds/core';
 import { useApp, useTokens } from '../AppProvider/context.ts';
 import { useFitItem } from '../internal/container.tsx';
+import { transitions } from '../internal/motion.ts';
+import { renew } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useTextScale } from '../internal/text-scale.ts';
 
@@ -14,23 +18,36 @@ export function Indicator({ label, children, count: given, size = 'md', visible 
   const fitItem = useFitItem();
   const token = t.indicator;
   const grown = useTextScale(token.type.fontSize);
+  const line = token.type.lineHeight * useTextScale(token.type.lineHeight);
   const counted = count !== undefined && audience === 'adult';
   if (count !== undefined && !counted) warnOnce('indicator:count', `Çocuk ekranında sayı kullanılmaz, yalnızca nokta çizildi: ${label}.`);
   const shown = visible && count !== 0;
   const gap = children ? token.gap : 0;
-  const side = (counted ? token.count[size] : token.size[size]) + 2 * gap;
-  const reach = -(counted ? (side / 2 + token.padding) * grown : side / 2);
+  const own = counted ? token.count[size] : token.size[size];
+  // Büyük yazıda satır rozeti uzatır. En de onunla büyür, tek haneli rozet yuvarlak kalır.
+  const side = Math.max(own, counted ? line : 0) + 2 * gap;
+  const reach = -(counted ? (own / 2 + gap + token.padding) * grown : side / 2);
+  // Rozet giderken son sayı durur, "0" yazılmaz.
+  const [seen, setSeen] = useState(count);
+  if (count && count !== seen) setSeen(count);
+  const [key, fresh] = useFresh(seen);
   const dot = (
-    <View
+    <Animated.View
       {...(shown ? { accessible: true, role: 'img' as const, 'aria-label': counted ? `${label}: ${count}` : label } : { 'aria-hidden': true })}
       style={[
         styles.dot,
-        { minWidth: side, minHeight: side, borderWidth: gap, borderColor: token.paper, borderRadius: token.radius, backgroundColor: token.fill, opacity: shown ? 1 : t.opacity.hidden },
+        { minWidth: side, minHeight: side, borderWidth: gap, borderColor: token.paper, borderRadius: token.radius, backgroundColor: token.fill },
         counted && { paddingHorizontal: token.padding },
+        { opacity: shown ? 1 : t.opacity.hidden, transform: [{ scale: shown ? 1 : t.scale.mark }] },
+        transitions([t.motion.check, 'transform'], [t.motion.fade, 'opacity']),
       ]}
     >
-      {counted && <Text style={[token.type, { color: token.text }]}>{count > 9 ? '9+' : count}</Text>}
-    </View>
+      {counted && (
+        <Animated.Text key={key} style={[token.type, { color: token.text }, fresh && renew(t)]}>
+          {seen! > 9 ? '9+' : seen}
+        </Animated.Text>
+      )}
+    </Animated.View>
   );
   return (
     <View ref={ref} testID={testID} style={[fitItem, styles.box, style]}>

@@ -11,6 +11,7 @@
   background-color: var(--_surface);
   --_radius: 0px;
   --_padding: 0px;
+  --_window: var(--_emblem);
 }
 
 .ds-surface:where([data-rounded]) {
@@ -50,6 +51,37 @@
   --ds-logo-second: var(--ds-text-default);
 }
 
+/* Zeminin kendisi koyu ya da canlıysa durum renkleri de okunmaz: hata, doğru ve seçim ana metnin rengindedir. Anlamı ikon ve kelime taşır. */
+.ds-surface__content:where([data-solid='dense']) {
+  --ds-text-danger: var(--ds-text-default);
+  --ds-icon-danger: var(--ds-text-default);
+  --ds-icon-not-yet: var(--ds-text-default);
+  --ds-icon-correct: var(--ds-text-default);
+  --ds-icon-info: var(--ds-text-default);
+  --ds-icon-reward: var(--ds-text-default);
+  --ds-border-danger: var(--ds-text-default);
+  --ds-border-not-yet: var(--ds-text-default);
+  --ds-border-correct: var(--ds-text-default);
+  --ds-border-info: var(--ds-text-default);
+  --ds-border-selected: var(--ds-text-default);
+  --ds-border-placeholder: var(--ds-text-default);
+}
+
+/* Gelmesi beklenen görselin yeri zeminin kendi tonundadır, izle aynı renkte. */
+.ds-surface:where(:not([data-tone='page'])) > .ds-surface__content {
+  --ds-image-fill: var(--_emblem);
+}
+
+/* Koyu temada bu zeminler kartla aynı renktedir: üstlerindeki kart, tablo ve harf taşı bir basamak açılır. Açık temada iki yüzey de beyazdır. */
+.ds-surface:where([data-tone='calm'], [data-tone='record'], [data-tone='notice'], [data-tone='success'], [data-tone='play']) > .ds-surface__content {
+  --ds-surface-default: var(--ds-surface-raised);
+}
+
+/* Sakin zemin açık temada ikincil butonla aynı renktedir: buton burada zeminden ayrılan dolgusunu alır. */
+.ds-surface:where([data-tone='calm']) > .ds-surface__content {
+  --ds-fill-secondary-default: var(--ds-fill-secondary-on-calm);
+}
+
 /* Koyu temanın ana butonu marka zemininde kapalı buton gibi durur. Burada ana dolgu zeminin tersidir. */
 .ds-surface:where([data-tone='brand']) > .ds-surface__content {
   --ds-fill-primary-default: var(--ds-fill-inverse-default);
@@ -57,7 +89,7 @@
 }
 
 /* Dolu yüzeyde içerik bütün yüksekliği kullanır: ana buton altta kalabilir. */
-.ds-surface:where([data-fill]) .ds-surface__content {
+.ds-surface:where([data-fill]) > .ds-surface__content {
   display: flex;
   flex-direction: column;
 }
@@ -76,36 +108,44 @@
 
 .ds-surface__emblem :where(.ds-emblem) {
   position: absolute;
-  inline-size: 120cqmin;
+  inline-size: calc(1.2 * var(--_side));
+  --_side: 100cqmin;
 }
 
 /* Parçalarında şehir olan iz kendini gösterir: biraz küçüktür, gövdesi bir ton koyudur. 480 pikselden dar amblemde şehirler seçilmez. */
 .ds-surface__emblem :where(.ds-emblem-window) {
-  inline-size: max(96cqmin, var(--ds-city-window-width-lg));
-  --_empty: var(--_window, var(--_emblem));
+  inline-size: max(0.96 * var(--_side), var(--ds-city-window-width-lg));
+  --_empty: var(--_window);
+}
+
+/* Dik ekranda pencereler alt yarıda kalır, ortada duran şıkların altına girmez. */
+@container (orientation: portrait) {
+  .ds-surface__emblem :where(.ds-emblem-window) {
+    --_side: min(100cqi, 66cqb);
+  }
 }
 
 .ds-surface__emblem:where([data-corner='top-left']) .ds-emblem {
-  inset-block-start: -22cqmin;
-  inset-inline-start: -34cqmin;
+  inset-block-start: calc(-0.22 * var(--_side));
+  inset-inline-start: calc(-0.34 * var(--_side));
   transform: rotate(calc(var(--ds-tilt-emblem) * 1deg));
 }
 
 .ds-surface__emblem:where([data-corner='top-right']) .ds-emblem {
-  inset-block-start: -22cqmin;
-  inset-inline-end: -34cqmin;
+  inset-block-start: calc(-0.22 * var(--_side));
+  inset-inline-end: calc(-0.34 * var(--_side));
   transform: rotate(calc(var(--ds-tilt-emblem) * -1deg));
 }
 
 .ds-surface__emblem:where([data-corner='bottom-left']) .ds-emblem {
-  inset-block-end: -28cqmin;
-  inset-inline-start: -34cqmin;
+  inset-block-end: calc(-0.28 * var(--_side));
+  inset-inline-start: calc(-0.34 * var(--_side));
   transform: rotate(calc(var(--ds-tilt-emblem) * 1deg));
 }
 
 .ds-surface__emblem:where([data-corner='bottom-right']) .ds-emblem {
-  inset-block-end: -28cqmin;
-  inset-inline-end: -34cqmin;
+  inset-block-end: calc(-0.28 * var(--_side));
+  inset-inline-end: calc(-0.34 * var(--_side));
   transform: rotate(calc(var(--ds-tilt-emblem) * -1deg));
 }
 
@@ -169,5 +209,11 @@
 @media (forced-colors: active) {
   .ds-surface__emblem {
     display: none;
+  }
+
+  /* Kart gibi duran alanın sınırı kaybolmasın. */
+  .ds-surface:where([data-rounded]:not([data-plain])) {
+    outline: var(--ds-line-width-control) solid CanvasText;
+    outline-offset: calc(-1 * var(--ds-line-width-control));
   }
 }

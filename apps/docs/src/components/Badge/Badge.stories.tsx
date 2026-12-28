@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { badgeTones } from '@ds/core';
 import { BookIcon, CheckCircleIcon, InfoIcon, ListeningIcon, NotYetIcon, ReadingIcon, StarIcon, WarningIcon, WifiOffIcon } from '@ds/icons';
-import { Badge, Card, Heading, Stack, Surface, Text } from '@ds/ui';
+import { Badge, Button, Card, Heading, Stack, Surface, Text } from '@ds/ui';
 import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
@@ -33,6 +34,21 @@ export const OnSurface: Story = {
       </Stack>
     </Surface>
   ),
+};
+
+/** Yazı yerinde değişince yenisi oturur. */
+export const Counting: Story = {
+  render: function Render(args) {
+    const [pages, setPages] = useState(12);
+    return (
+      <Stack direction="horizontal" align="center" wrap>
+        <Badge {...args} icon={BookIcon}>{`${pages} pages`}</Badge>
+        <Button size="md" variant="secondary" onPress={() => setPages(pages + 1)}>
+          Read a page
+        </Button>
+      </Stack>
+    );
+  },
 };
 
 /** Bütün görünümler ve boylar. */

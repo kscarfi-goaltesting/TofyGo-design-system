@@ -34,6 +34,16 @@ describe('Image', () => {
     expect(screen.getByText('Picture is on its way')).toBeTruthy();
   });
 
+  it('alçak çerçevede ikon çizilmez, yer yazıya kalır', async () => {
+    const screen = await render(<Image source="" alt="A clock on a station wall" ratio="16:9" testID="frame" />);
+    const icons = async (width: number) => {
+      await fireEvent(screen.getByTestId('frame'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height: (width * 9) / 16 } } });
+      return screen.container.queryAll((node) => node.type === 'RNSVGSvgView').length;
+    };
+    expect(await icons(176)).toBe(0);
+    expect(await icons(320)).toBe(1);
+  });
+
   it('süs görseli okunmaz', async () => {
     const { queryByRole } = await render(<Image source={1} alt="" />);
     expect(queryByRole('img')).toBeNull();

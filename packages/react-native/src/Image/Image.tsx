@@ -27,6 +27,7 @@ export function Image({ source, alt, ratio = '4:3', fit = 'cover', corner = 'inn
   const state = source === '' ? 'empty' : known?.source === source ? known.outcome : typeof source === 'number' ? 'ready' : 'loading';
   const settle = (outcome: Outcome) => setKnown({ source, outcome });
   const [across, down] = ratio.split(':').map(Number) as [number, number];
+  const tall = width === null || (width * down) / across > t.image.iconFrom;
   const replaced = state === 'empty' && fallback !== undefined;
   const change = transition(t.motion.fade, 'opacity');
   return (
@@ -40,7 +41,8 @@ export function Image({ source, alt, ratio = '4:3', fit = 'cover', corner = 'inn
     >
       {/* Oran bir en küçük yüksekliktir: görselin yerine gelen yazı sığmazsa çerçeve uzar. `aspectRatio` uzamaya izin vermezdi. */}
       <View style={{ paddingBottom: `${(100 * down) / across}%` }} />
-      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: t.image.fill, opacity: state === 'ready' ? 0 : 1 }, change]} />
+      {/* Köşesiz çizimin yeri de yuvarlaktır. */}
+      <Animated.View style={[StyleSheet.absoluteFill, { borderRadius: t.image.radius.inner, backgroundColor: t.image.fill, opacity: state === 'ready' ? 0 : 1 }, change]} />
       {state !== 'empty' && (
         <Animated.View style={[StyleSheet.absoluteFill, { opacity: state === 'ready' ? 1 : 0 }, change]} aria-hidden>
           <NativeImage
@@ -67,7 +69,7 @@ export function Image({ source, alt, ratio = '4:3', fit = 'cover', corner = 'inn
             <ContainerScope reached={reached}>
               {fallback === undefined ? (
                 <>
-                  {(width === null || width >= t.image.iconFrom) && <Icon icon={ImageIcon} tone="soft" />}
+                  {tall && <Icon icon={ImageIcon} tone="soft" />}
                   <Text size="helper" align="center">
                     {alt}
                   </Text>

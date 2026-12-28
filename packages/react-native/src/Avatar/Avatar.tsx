@@ -1,24 +1,31 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
-import { capitalize, useLocale, type AvatarProps as CoreAvatarProps } from '@ds/core';
+import { Image, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { capitalize, isDrawnCity, useLocale, type AvatarProps as CoreAvatarProps } from '@ds/core';
 import { stampSources } from '@ds/art/native';
 import { EmblemIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
 import { useTokens } from '../AppProvider/context.ts';
 import { InkContext } from '../internal/ink.ts';
 import type { NativeProps } from '../internal/native-props.ts';
+import { textScale } from '../internal/text-scale.ts';
+import { fitType } from '../internal/whole-words.ts';
 
 export interface AvatarProps extends CoreAvatarProps, NativeProps {}
 
 export function Avatar({ name, size = 'md', color = 1, city, item, decorative, testID, style, ref }: AvatarProps) {
   const t = useTokens();
   const { locale } = useLocale();
+  const { fontScale } = useWindowDimensions();
   const [initial] = capitalize(name.trim(), locale);
   const picture = item ?? (initial ? undefined : EmblemIcon);
-  const stamp = item ? undefined : city;
+  // Markanın çizmediği şehirde adın baş harfi durur.
+  const stamp = !item && city && isDrawnCity(city) ? city : undefined;
   const side = t.avatar.size[size];
   const radius = t.avatar.radius[size];
   const text = t.avatar.text[color];
   const inset = size === 'sm' ? null : t.avatar.ring[size];
+  // Büyük yazıda harf de büyür, halkaya değmeden durur: damganın boyu sabittir.
+  const { fontSize } = t.avatar.type[size];
+  const type = fitType(t.avatar.type[size], fontScale, t.avatar.initialMost[size] / (fontSize * textScale(fontSize, fontScale)));
   return (
     <View
       ref={ref}
@@ -32,7 +39,7 @@ export function Avatar({ name, size = 'md', color = 1, city, item, decorative, t
         <>
           {inset !== null && <View style={[styles.ring, { inset, borderWidth: t.avatar.ringLine, borderColor: text, borderRadius: radius - inset }]} />}
           <InkContext value={text}>
-            {picture ? <Icon icon={picture} size={size === 'lg' ? 'lg' : 'sm'} tone="inherit" /> : <Text style={[t.avatar.type[size], { color: text }]}>{initial}</Text>}
+            {picture ? <Icon icon={picture} size={size === 'lg' ? 'lg' : 'sm'} tone="inherit" /> : <Text style={[type, { color: text }]}>{initial}</Text>}
           </InkContext>
         </>
       )}

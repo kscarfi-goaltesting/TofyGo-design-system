@@ -18,6 +18,7 @@ export default {
     { topic: 'Dar kap', text: '`horizontalFrom` verilirse kap o genişliğe gelene kadar parçalar alt alta durur.' },
     { topic: 'Boşluklar', text: 'Yalnızca ölçekteki adlar: xs 8, sm 16, md 24, lg 32, xl 48, 2xl 64 px.' },
     { topic: 'Uzun yazı', text: 'Yan yana dizide yazı kalan yere sarılır, satırı taşırmaz.' },
+    { topic: 'Yan yana', text: 'Yazı alanı, liste ve kart boş yeri alır. Yer daralınca önce onlar küçülür; butonun yazısı en son bölünür.' },
     { topic: 'Kalan yer', text: '`grow` alan parça boş yeri doldurur. İkisi birden alırsa yer eşit bölünür.' },
     { topic: 'Boş hâl', text: 'İçinde parça yoksa yer kaplamaz. Yalnızca `padding` verildiyse o boşluk kalır.' },
     { topic: 'Hata hâli', text: 'Yoktur: yalnızca dizer. Hatayı içindeki parça gösterir.' },

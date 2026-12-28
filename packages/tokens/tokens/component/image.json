@@ -22,11 +22,8 @@
     },
     "icon-from": {
       "$type": "dimension",
-      "$value": {
-        "value": 160,
-        "unit": "px"
-      },
-      "$description": "Bundan dar çerçevede ikon çizilmez, yer yazıya kalır"
+      "$value": "{ref.size.120}",
+      "$description": "İkon ancak bundan yüksek çerçevede çizilir: altına iki satır yazı sığar. Alçakta yer yazıya kalır"
     },
     "$type": "color",
     "fill": {

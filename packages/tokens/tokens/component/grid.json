@@ -5,37 +5,25 @@
       "$type": "dimension",
       "$description": "Bir parçanın en küçük genişliği. Yazıyla birlikte büyür: büyük yazıda sütun azalır, kelime ortadan bölünmez",
       "xs": {
-        "$value": {
-          "value": 128,
-          "unit": "px"
-        },
+        "$value": "{ref.size.128}",
         "$extensions": {
           "ds.with-text": true
         }
       },
       "sm": {
-        "$value": {
-          "value": 160,
-          "unit": "px"
-        },
+        "$value": "{ref.size.160}",
         "$extensions": {
           "ds.with-text": true
         }
       },
       "md": {
-        "$value": {
-          "value": 240,
-          "unit": "px"
-        },
+        "$value": "{ref.size.240}",
         "$extensions": {
           "ds.with-text": true
         }
       },
       "lg": {
-        "$value": {
-          "value": 320,
-          "unit": "px"
-        },
+        "$value": "{ref.size.320}",
         "$extensions": {
           "ds.with-text": true
         }

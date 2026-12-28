@@ -42,18 +42,28 @@
   border: var(--_gap) solid var(--ds-indicator-paper);
   border-radius: var(--ds-indicator-radius);
   background-color: var(--ds-indicator-fill);
-  visibility: hidden;
+  opacity: 0;
+  transform: scale(var(--ds-scale-mark));
+  transition:
+    transform var(--ds-motion-check),
+    opacity var(--ds-motion-fade);
 }
 
 .ds-indicator:where([data-visible]) .ds-indicator__dot {
-  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.ds-indicator__dot :where([data-fresh]) {
+  animation: ds-settle var(--ds-motion-check);
 }
 
 .ds-indicator__dot:where([data-count]) {
   display: grid;
   place-items: center;
   inline-size: auto;
-  min-inline-size: calc(var(--_count) - 2 * var(--ds-indicator-padding));
+  /* Büyük yazıda satır sayının kutusunu uzatır. En de onunla büyür, tek haneli rozet yuvarlak kalır. */
+  min-inline-size: calc(max(var(--_count), 1lh) - 2 * var(--ds-indicator-padding));
   block-size: auto;
   min-block-size: var(--_count);
   padding-inline: var(--ds-indicator-padding);

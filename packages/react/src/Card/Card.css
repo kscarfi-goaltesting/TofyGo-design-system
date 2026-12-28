@@ -21,6 +21,11 @@
   --ds-inset: 0px;
 }
 
+.ds-card:where([data-selected]) {
+  --_pressed: var(--ds-card-selected-pressed);
+  --_within: calc(var(--_state-line) - var(--_line));
+}
+
 .ds-card:where([data-size='md']) {
   --_padding: var(--ds-card-padding-md);
 }
@@ -70,5 +75,6 @@
 
   .ds-card:where([data-disabled]) {
     border-color: GrayText;
+    color: GrayText;
   }
 }

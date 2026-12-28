@@ -12,17 +12,18 @@ export interface CardProps extends CoreCardProps, WebProps<HTMLDivElement> {}
 export function Card({ children, size = 'lg', onPress, selected, disabled, accessibilityLabel, testID, className, id, ref }: CardProps) {
   const contentId = useId();
   const selectable = selected !== undefined;
-  const { props } = usePress({ onPress, inactive: disabled, sound: selectable ? 'select' : 'tap' });
+  const { props } = usePress({ onPress, inactive: disabled, moment: selectable ? 'select' : 'tap' });
   return (
     <div
       ref={ref}
       id={id}
       className={cx('ds-card', onPress && 'ds-press', className)}
       data-size={size}
+      data-selected={selected || undefined}
       data-disabled={disabled || undefined}
       data-testid={testID}
     >
-      {selectable && <span className="ds-state" data-visible={selected || undefined} />}
+      {selectable && <span className="ds-state" data-under data-visible={selected || undefined} />}
       <div id={contentId} className="ds-card__content" data-marked={selectable || undefined}>
         <SurfaceContext value={null}>{children}</SurfaceContext>
       </div>

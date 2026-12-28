@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { IconProps as CoreIconProps } from '@ds/core';
 import { iconEasings, motionFor, type IconData } from '@ds/icons';
+import { useAdultOnly } from '../internal/adult-only.ts';
 import { cx } from '../internal/cx.ts';
 import { useMergedRef } from '../internal/refs.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
@@ -38,6 +39,7 @@ function play(svg: SVGSVGElement, icon: IconData, forever: boolean): Animation[]
 }
 
 export function Icon({ icon, size = 'sm', tone, label, playing = false, playKey, testID, className, id, ref }: IconProps) {
+  useAdultOnly('danger', tone === 'danger');
   const svg = useRef<SVGSVGElement>(null);
   const reduced = useReducedMotion();
   const lastKey = useRef(playKey);

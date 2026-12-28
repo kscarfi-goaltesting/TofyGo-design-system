@@ -4,17 +4,11 @@
     "list": {
       "sm": {
         "$type": "dimension",
-        "$value": {
-          "value": 280,
-          "unit": "px"
-        }
+        "$value": "{ref.size.280}"
       },
       "md": {
         "$type": "dimension",
-        "$value": {
-          "value": 360,
-          "unit": "px"
-        }
+        "$value": "{ref.size.360}"
       }
     },
     "gap": {

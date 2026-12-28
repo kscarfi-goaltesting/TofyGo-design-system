@@ -5,7 +5,7 @@ import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { List, ListItem } from '../ListItem/ListItem.tsx';
 import { SplitView } from './SplitView.tsx';
 
-function Reports({ listWidth }: { listWidth?: 'sm' | 'md' }) {
+function Reports({ listWidth, length }: { listWidth?: 'sm' | 'md'; length?: number }) {
   const [picked, setPicked] = useState('Deniz');
   const [open, setOpen] = useState(false);
   const pick = (name: string) => () => {
@@ -26,7 +26,11 @@ function Reports({ listWidth }: { listWidth?: 'sm' | 'md' }) {
           ))}
         </List>
       }
-      detail={<button type="button">{`Print ${picked}`}</button>}
+      detail={
+        <div style={{ blockSize: length }}>
+          <button type="button">{`Print ${picked}`}</button>
+        </div>
+      }
     />
   );
 }
@@ -45,6 +49,32 @@ describe('SplitView', () => {
     await expectNoAxeProblems(container);
     await userEvent.keyboard('{Tab}{Enter}');
     await expect.element(getByRole('button', { name: 'Ada' })).toHaveFocus();
+  });
+
+  it('kaydırılmış listeden açılan ayrıntı başından görünür; dönünce basılan satır yerindedir', async () => {
+    await page.viewport(390, 600);
+    const { getByRole, getByTestId } = await render(
+      <div data-testid="screen" style={{ blockSize: 400, overflow: 'auto' }}>
+        <div style={{ blockSize: 300 }} />
+        <Reports length={900} />
+        <div style={{ blockSize: 400 }} />
+      </div>,
+      adult,
+    );
+    const screen = getByTestId('screen').element();
+    const seen = (part: Element) => {
+      const [box, room] = [part.getBoundingClientRect(), screen.getBoundingClientRect()];
+      return box.top >= room.top && box.bottom <= room.bottom;
+    };
+    const row = getByRole('button', { name: 'Can' });
+    row.element().scrollIntoView({ block: 'start' });
+    expect(seen(row.element())).toBe(true);
+    await userEvent.click(row);
+    const back = getByRole('button', { name: 'Back to Reports' });
+    await expect.poll(() => seen(back.element())).toBe(true);
+    await userEvent.click(back);
+    await expect.element(row).toHaveFocus();
+    expect(seen(row.element())).toBe(true);
   });
 
   it('geniş kapta ikisi yan yanadır, geri butonu yoktur ve odak listede kalır', async () => {

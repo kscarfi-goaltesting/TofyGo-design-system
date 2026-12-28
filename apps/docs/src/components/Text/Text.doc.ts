@@ -19,6 +19,7 @@ export default {
     { topic: 'Dar kap', text: 'Yazı kabına sarılır, harfler küçülmez. Çok uzun kelime gerekirse bölünür. Öğretilen kelime (`word`) bölünmez, küçülür.' },
     { topic: 'Geniş kap', text: 'Satır okunur uzunlukta kalır, ekranın sonuna kadar gitmez.' },
     { topic: 'Büyük yazı ayarı', text: 'Telefonun ya da tarayıcının yazı boyu büyüyünce yazı da büyür, içinde durduğu kutu uzar.' },
+    { topic: 'Cümlenin içi', text: 'Vurgulanan parça da `Text`tir ve boyunu cümleden alır. Web’de `as="span"` ister.' },
     { topic: 'Kesilen metin', text: '`maxLines` fazlasını üç noktayla keser. Tamamı başka bir yerde okunabilmelidir.' },
     { topic: 'Uzun metin', text: 'Alt satıra iner ve kutusu uzar. Yalnızca `maxLines` verilirse kesilir.' },
     { topic: 'Boş hâl', text: 'Yoktur: yazı yoksa bileşen de konmaz.' },

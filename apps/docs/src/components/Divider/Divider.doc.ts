@@ -16,7 +16,7 @@ export default {
     { id: 'line-not-sign', do: 'İki bilginin arasında dikey çizgi var.', dont: 'Araya klavyeden çubuk işareti yazılmış.', why: 'Ekran okuyucu işareti "dikey çubuk" diye okur. İşaret yazıyla birlikte alt satıra da kayar.' },
   ],
   behavior: [
-    { topic: 'Dar kap', text: 'Yatay çizgi kabın genişliği kadardır, taşmaz.' },
+    { topic: 'Dar kap', text: 'Yatay çizgi kabın genişliği kadardır, taşmaz. Dikey çizginin iki yanına kısa değer konur: dizi alt satıra inmez.' },
     { topic: 'Uzun metin', text: 'Dikey çizgi dizinin yüksekliğini alır. Yazı iki satıra inince birlikte uzar.' },
     { topic: 'Yönü değişen dizi', text: '`Stack` geniş kapta yan yana geçse de çizgi dönmez. Böyle bir dizide yalnızca boşluk kullan.' },
     { topic: 'Koyu yüzey', text: 'Rengi durduğu yüzeyin temasına uyar, ayrıca renk verilmez.' },

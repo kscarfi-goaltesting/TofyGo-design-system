@@ -43,6 +43,11 @@
   overflow-wrap: break-word;
 }
 
+/* Etiket yerinde değişince yeni yazı oturur. */
+.ds-badge__label:where([data-fresh]) {
+  animation: ds-settle var(--ds-motion-check);
+}
+
 .ds-badge:where([data-tone='primary']) {
   --_fill: var(--ds-badge-subtle-primary-fill);
   --_border: var(--ds-badge-subtle-primary-border);

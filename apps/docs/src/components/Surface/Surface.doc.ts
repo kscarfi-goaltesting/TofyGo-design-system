@@ -9,7 +9,7 @@ export default {
     { text: 'Görev ya da şehir bittiyse', use: 'Celebration' },
   ],
   anatomy: {
-    story: 'Passport',
+    story: 'Brand',
     parts: [
       { name: 'Yüzey', selector: '.ds-surface', text: 'Tek renk. Geçişli renk ve gölge yoktur.' },
       { name: 'Dev iz', selector: '.ds-surface__emblem', text: 'Bir köşeden taşar. Yüzeyde bir tanedir, yazının altına gelmez.' },
@@ -24,17 +24,19 @@ export default {
   ],
   behavior: [
     { topic: 'Dar kap', text: 'İz kısa kenara göre ölçülür. Dar telefonda da en az iki parmağı görünür.' },
-    { topic: 'Şehir penceresi', text: '`city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır.' },
-    { topic: 'Koyu ve açık yüzey', text: '`passport` ve `night` içindeki her bileşen koyu moda, `street-light` içindeki açık moda geçer.' },
-    { topic: 'Koyu temada kart', text: '`paper`, `sun`, `mint` ve `coral` kart ışıklı kalır: zemini, yazısı ve butonu açık temanındır. Karartılmış sarı ve yeşil çamura döner.' },
+    { topic: 'Şehir penceresi', text: '`city` verilince izin parmaklarından bir günün dört şehri görünür. Verilen şehir kendi saatinin parmağındadır. İz en az 480 pikseldir, bu yüzden yalnızca tam ekranda kullanılır. Dik ekranda alt yarıda kalır, ortadaki içeriğin altına girmez.' },
+    { topic: 'Koyu ve açık yüzey', text: '`brand` ve `finale` içindeki her bileşen koyu moda, `accent` içindeki açık moda geçer.' },
+    { topic: 'Koyu temada kart', text: '`record`, `notice`, `success` ve `play` kart ışıklı kalır: zemini, yazısı ve butonu açık temanındır. Karartılmış sarı ve yeşil çamura döner.' },
     { topic: 'Koyu temada tam ekran', text: 'Aynı ton `fill` ile bütün ekranı kaplayınca geceye döner. Geniş ve parlak alan gözü yorar.' },
-    { topic: 'Passport üstünde ana buton', text: 'Zeminin tersine, beyaza yakın bir renge geçer. Lila buton mor zeminde kapalı gibi durur, zemine kontrastı 2,11 kalırdı.' },
+    { topic: 'Koyu temada üstündeki kart', text: 'Renkli yüzeydeki kart bir ton açılır, iz zeminden koyu kalır. Kart hiçbir zeminde kaybolmaz.' },
+    { topic: '`brand` üstünde ana buton', text: 'Zeminin tersine, beyaza yakın bir renge geçer. Lila buton mor zeminde kapalı gibi durur, zemine kontrastı 2,11 kalırdı.' },
     { topic: 'İç içe', text: 'En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır.' },
     { topic: 'Aynı tonun içinde', text: 'Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir.' },
     { topic: 'Tam ekran', text: '`fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir.' },
     { topic: 'Uzun metin', text: 'Yazı izin üstüne gelse de okunur, çünkü iz zeminin yalnızca bir ton farklısıdır. Yüzey içerikle uzar.' },
     { topic: 'Boş hâl', text: 'Yoktur: boş yüzey yalnızca renkli bir alandır. İçinde her zaman bir söz ya da iş durur.' },
-    { topic: 'Hata hâli', text: 'Yoktur: yüzeyin rengi sonuç anlatmaz.' },
+    { topic: 'Hata hâli', text: 'Yüzeyin rengi sonuç anlatmaz. İçindeki formun hata cümlesi `welcome`, `brand` ve `accent` üstünde yazının rengine geçer, çünkü kırmızı orada okunmaz. Hatayı ikon ve cümle söyler.' },
+    { topic: '`calm` üstünde ikincil buton', text: 'Açık temada beyaz dolguya geçer. Kendi lila dolgusu zeminle aynı renktir ve buton kaybolurdu.' },
   ],
   motion: { moments: [] },
   writing: {

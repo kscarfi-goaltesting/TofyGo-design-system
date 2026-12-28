@@ -4,16 +4,10 @@
     "height": {
       "$type": "dimension",
       "sm": {
-        "$value": {
-          "value": 28,
-          "unit": "px"
-        }
+        "$value": "{ref.size.28}"
       },
       "md": {
-        "$value": {
-          "value": 32,
-          "unit": "px"
-        }
+        "$value": "{ref.size.32}"
       }
     },
     "padding": {
@@ -40,10 +34,7 @@
       "$type": "dimension",
       "$description": "Yazı iki satıra inince üstte ve altta kalan boşluk",
       "sm": {
-        "$value": {
-          "value": 2,
-          "unit": "px"
-        }
+        "$value": "{ref.size.2}"
       },
       "md": {
         "$value": "{inner.xs}"

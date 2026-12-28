@@ -49,11 +49,12 @@
   grid-area: 1 / 1;
 }
 
-/* Beklerken düz bir yüzey. Görsel gelince silinir: saydam çizim kartın kendi zemininde durur. */
+/* Beklerken düz bir yüzey. Görsel gelince silinir: saydam çizim kartın kendi zemininde durur. Köşesiz çizimin yeri de yuvarlaktır. */
 .ds-image::before {
   content: '';
   position: absolute;
   inset: 0;
+  border-radius: var(--ds-image-radius-inner);
   background-color: var(--ds-image-fill);
   opacity: var(--_ground);
   transition: opacity var(--ds-motion-fade);
@@ -82,16 +83,17 @@
   animation: ds-fade var(--ds-motion-fade) backwards;
 }
 
-/* Kap sorgusu bileşenin token'ını okuyamaz. Çerçeve `icon-from`dan darsa bu hesap sıfıra iner, ikonun yeri yazıya kalır. */
+/* Kap sorgusu bileşenin token'ını okuyamaz. Çerçeve `icon-from`dan alçaksa bu hesap sıfıra iner, ikonun yeri yazıya kalır. */
 .ds-image__icon {
   flex: none;
-  block-size: clamp(0px, (100cqi - var(--ds-image-icon-from)) * 99, var(--ds-size-icon-sm) + var(--ds-image-gap));
+  block-size: clamp(0px, (100cqi / (var(--_ratio)) - var(--ds-image-icon-from)) * 99, var(--ds-size-icon-sm) + var(--ds-image-gap));
   overflow: hidden;
 }
 
+/* Sistem zemini siler: yer çizgiyle görünür. Çizgi zeminin üstündedir, çerçevede dursa zemin onu örterdi. */
 @media (forced-colors: active) {
-  .ds-image:where([data-state='empty']) {
-    outline: var(--ds-line-width-control) solid CanvasText;
-    outline-offset: calc(-1 * var(--ds-line-width-control));
+  .ds-image::before {
+    border: var(--ds-line-width-control) solid CanvasText;
+    border-radius: inherit;
   }
 }

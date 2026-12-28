@@ -2,9 +2,13 @@ import { flushSync } from 'react-dom';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { describe, expect, it, vi } from 'vitest';
 import { CityIcon } from '@ds/icons';
+import { getTokens } from '@ds/tokens/native';
+import { rgbOf } from '../../test/color.ts';
+import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Card } from '../Card/Card.tsx';
 import { Icon } from '../Icon/Icon.tsx';
+import { Surface } from '../Surface/Surface.tsx';
 import { Image, type ImageProps } from './Image.tsx';
 
 const picture = (color: string) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90"><rect width="160" height="90" fill="${color}"/></svg>`)}`;
@@ -46,6 +50,21 @@ describe('Image', () => {
     await expect.poll(() => onLoad.mock.calls.length).toBe(1);
   });
 
+  it('köşesiz çizimin yeri de yuvarlaktır ve durduğu zeminin tonundadır', async () => {
+    const { image, tone } = getTokens({ theme: 'light' });
+    const picture = <Image source={scene} alt={apple} corner="none" />;
+    const { container, update } = await render(picture);
+    const ground = () => getComputedStyle(frame(container), '::before');
+    expect(parseFloat(ground().borderTopLeftRadius)).toBe(image.radius.inner);
+    expect(ground().backgroundColor).toBe(rgbOf(image.fill));
+    await update(
+      <Surface tone="notice" rounded>
+        {picture}
+      </Surface>,
+    );
+    expect(ground().backgroundColor).toBe(rgbOf(tone.notice.emblem));
+  });
+
   it('yüklenemezse alt metin ekranda okunur, ekran okuyucu yine bir görsel duyar', async () => {
     const onError = vi.fn();
     const { container, getByRole, getByText } = await render(<Image source={broken} alt={apple} onError={onError} />);
@@ -66,13 +85,28 @@ describe('Image', () => {
     expect(text.bottom).toBeLessThanOrEqual(box.bottom);
   });
 
-  it('dar çerçevede ikon yer kaplamaz, geniş çerçevede yazının üstündedir', async () => {
+  it('alçak çerçevede ikon yer kaplamaz: iki satır yazı çerçeveyi uzatmaz; yüksek çerçevede ikon yazının üstündedir', async () => {
     const icon = (container: Element) => container.querySelector('.ds-image__icon')!.getBoundingClientRect().height;
-    const { container, update } = await render(<Narrow width={120} source="" alt={apple} />);
+    const clock = 'A clock on a station wall';
+    const { container, update } = await render(<Narrow width={176} source="" alt={clock} ratio="16:9" />);
     expect(icon(container)).toBe(0);
-    await update(<Narrow width={320} source="" alt={apple} />);
+    expect(frame(container).getBoundingClientRect().height).toBe(99);
+    await update(<Narrow width={140} source="" alt={clock} ratio="1:1" />);
+    expect(icon(container)).toBe(32);
+    expect(frame(container).getBoundingClientRect().height).toBe(140);
+    await update(<Narrow width={320} source="" alt={clock} />);
     expect(icon(container)).toBe(32);
   });
+
+  it.skipIf(!canForceColors)('sistemin yüksek karşıtlık renklerinde boş çerçeve çizgiyle görünür, görsel gelince çizgi gider', () =>
+    withForcedColors(async () => {
+      const { container, update } = await render(<Image source="" alt={apple} />);
+      const ground = () => getComputedStyle(frame(container), '::before');
+      expect([ground().borderTopStyle, ground().opacity]).toEqual(['solid', '1']);
+      await update(<Image source={scene} alt={apple} />);
+      await expect.poll(() => ground().opacity).toBe('0');
+    }),
+  );
 
   it('verilen parça alt metnin yerine görünür, görselin adı kaybolmaz', async () => {
     const { container, getByRole, getByText } = await render(<Image source={broken} alt={apple} fallback={<Icon icon={CityIcon} testID="own" />} />);

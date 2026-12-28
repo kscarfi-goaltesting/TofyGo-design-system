@@ -20,6 +20,12 @@ describe('AvatarGroup', () => {
     await expect.element(screen.getByText('3 more people')).toBeInTheDocument();
   });
 
+  it.each(['sm', 'md', 'lg'] as const)('%s boyda sayı yanındaki harfin yanında küçük kalmaz', async (size) => {
+    const screen = await render(<AvatarGroup label="Class 4A" avatars={people} max={2} size={size} />, { audience: 'adult' });
+    const typeOf = (selector: string) => parseFloat(getComputedStyle(screen.container.querySelector(selector)!).fontSize);
+    expect(typeOf('.ds-avatar-group__more')).toBeGreaterThan(typeOf('.ds-avatar__initial') * 0.75);
+  });
+
   it('dar kapta alt satıra iner, taşmaz', async () => {
     const screen = await render(
       <div style={{ width: 160 }}>

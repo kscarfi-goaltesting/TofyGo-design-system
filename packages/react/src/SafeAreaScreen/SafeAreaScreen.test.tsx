@@ -2,11 +2,14 @@ import { page } from 'vitest/browser';
 import { afterEach, describe, expect, it } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { ActionBar } from '../ActionBar/ActionBar.tsx';
+import { Banner } from '../Banner/Banner.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Heading } from '../Heading/Heading.tsx';
 import { NavigationBar } from '../NavigationBar/NavigationBar.tsx';
+import { PageHeader } from '../PageHeader/PageHeader.tsx';
 import { Text } from '../Text/Text.tsx';
 import { HomeIcon, PassportIcon } from '@ds/icons';
+import { getTokens } from '@ds/tokens/native';
 import { SafeAreaScreen } from './SafeAreaScreen.tsx';
 
 const items = [
@@ -43,6 +46,30 @@ describe('SafeAreaScreen', () => {
     );
     expect(document.documentElement.scrollHeight).toBeGreaterThan(window.innerHeight);
     expect(Math.round(screen.getByTestId('menu').element().getBoundingClientRect().bottom)).toBeLessThanOrEqual(window.innerHeight);
+  });
+
+  it('tepedeki haber kenardan kenara durur ve sayfayla kayar, gidince içerik onun yerine gelir', async () => {
+    await page.viewport(1400, 800);
+    const at = (banner: boolean) => (
+      <SafeAreaScreen testID="screen" banner={banner && <Banner title="No internet right now." testID="banner" />}>
+        {Array.from({ length: 40 }, (_, index) => (
+          <Text key={index}>Stamp {index + 1}</Text>
+        ))}
+      </SafeAreaScreen>
+    );
+    const { container, update } = await render(at(true));
+    const place = (selector: string) => container.querySelector(selector)!.getBoundingClientRect();
+    const first = place('.ds-safe-area-screen__content .ds-text');
+    expect(place('.ds-banner').width).toBe(place('.ds-safe-area-screen').width);
+    expect(place('.ds-banner').top).toBe(0);
+    expect(first.top - place('.ds-banner').bottom).toBe(getTokens({ theme: 'light' }).safeAreaScreen.padding.wide);
+    window.scrollTo({ top: 200, behavior: 'instant' });
+    expect(place('.ds-banner').top).toBe(-200);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const text = container.querySelector('.ds-safe-area-screen__content .ds-text');
+    await update(at(false));
+    expect(container.querySelector('.ds-safe-area-screen__content .ds-text')).toBe(text);
+    expect(place('.ds-safe-area-screen__content .ds-text').top).toBe(getTokens({ theme: 'light' }).safeAreaScreen.padding.wide);
   });
 
   it('iki alt çubuk alt alta durur, sayfa kayarken ikisi de ekranın dibinde kalır', async () => {
@@ -103,6 +130,46 @@ describe('SafeAreaScreen', () => {
         <div data-testid="inside">Class 4B</div>
       </SafeAreaScreen>,
     );
-    expect(screen.getByTestId('inside').element().getBoundingClientRect().width).toBe(1280 - 2 * 24);
+    expect(screen.getByTestId('inside').element().getBoundingClientRect().width).toBe(1280 - 2 * getTokens({ theme: 'light' }).safeAreaScreen.padding.wide);
+  });
+
+  it('tablette kenar genişler, yatay telefonda dar kalır; alttaki çubuk içerikle aynı kenarda başlar', async () => {
+    const { narrow, wide } = getTokens({ theme: 'light' }).safeAreaScreen.padding;
+    expect(wide).toBeGreaterThan(narrow);
+    for (const [width, height, side] of [[390, 800, narrow], [844, 390, narrow], [640, 900, wide]] as const) {
+      await page.viewport(width, height);
+      await expect.poll(() => [window.innerWidth, window.innerHeight]).toEqual([width, height]);
+      const screen = await render(
+        <SafeAreaScreen width="wide" footer={<ActionBar testID="bar" children={<Button testID="action">Check</Button>} secondary={<Button variant="quiet" testID="skip">Skip</Button>} />}>
+          <div data-testid="inside">Istanbul</div>
+        </SafeAreaScreen>,
+      );
+      expect(screen.getByTestId('inside').element().getBoundingClientRect().left).toBe(side);
+      const bar = getComputedStyle(screen.getByTestId('bar').element());
+      expect([bar.paddingInlineStart, bar.paddingInlineEnd]).toEqual([`${side}px`, `${side}px`]);
+      await screen.unmount();
+    }
+  });
+
+  it('içerik sayfanın ana bölgesidir, menü dışındadır; sayfanın kendi ana bölgesi varsa ikincisi açılmaz', async () => {
+    const screen = (
+      <SafeAreaScreen footer={menu}>
+        <Heading level={1}>My passport</Heading>
+      </SafeAreaScreen>
+    );
+    const { container, getByRole, update } = await render(screen);
+    expect(getByRole('main').element().contains(getByRole('heading').element())).toBe(true);
+    expect(getByRole('main').element().contains(getByRole('navigation').element())).toBe(false);
+    await update(<main>{screen}</main>);
+    expect(container.querySelectorAll('main, [role="main"]')).toHaveLength(1);
+  });
+
+  it('ekranın sayfa başlığı ikinci bir üst bölge sayılmaz', async () => {
+    const { container } = await render(
+      <SafeAreaScreen>
+        <PageHeader title="My passport" />
+      </SafeAreaScreen>,
+    );
+    await expectNoAxeProblems(container);
   });
 });

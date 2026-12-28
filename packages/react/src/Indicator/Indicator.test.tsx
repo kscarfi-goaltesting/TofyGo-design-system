@@ -37,7 +37,7 @@ describe('Indicator', () => {
     const before = container.querySelector('.ds-indicator')!.getBoundingClientRect();
     await update(<Indicator label="New" testID="dot" visible={false} />);
     await expect.element(getByText('New')).not.toBeInTheDocument();
-    expect(getComputedStyle(dotOf(container)).visibility).toBe('hidden');
+    await expect.poll(() => getComputedStyle(dotOf(container)).opacity).toBe('0');
     expect(container.querySelector('.ds-indicator')!.getBoundingClientRect().width).toBe(before.width);
   });
 
@@ -45,6 +45,30 @@ describe('Indicator', () => {
     const { container, getByText } = await render(<Indicator label="New messages" count={12} />, { audience: 'adult' });
     expect(dotOf(container)).toHaveTextContent('9+');
     await expect.element(getByText('New messages: 12')).toBeInTheDocument();
+  });
+
+  it('büyük yazıda da tek haneli rozet yuvarlaktır', async () => {
+    document.documentElement.style.fontSize = '200%';
+    try {
+      const { container } = await render(indicatorSizes.map((size) => <Indicator key={size} label="New messages" count={3} size={size} />), { audience: 'adult' });
+      for (const dot of container.querySelectorAll('.ds-indicator__dot')) {
+        const { width, height } = dot.getBoundingClientRect();
+        expect(height).toBeGreaterThan(30);
+        expect(Math.abs(width - height)).toBeLessThan(1);
+      }
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
+  });
+
+  it('sayı sıfıra inince rozet son sayısıyla gider, "0" yazılmaz', async () => {
+    const { container, update, getByText } = await render(<Indicator label="New messages" count={2} />, { audience: 'adult' });
+    await update(<Indicator label="New messages" count={0} />);
+    expect(dotOf(container)).toHaveTextContent('2');
+    await expect.element(getByText('New messages: 2')).not.toBeInTheDocument();
+    await expect.poll(() => getComputedStyle(dotOf(container)).opacity).toBe('0');
+    await update(<Indicator label="New messages" count={3} />);
+    expect(dotOf(container)).toHaveTextContent('3');
   });
 
   it('çocuk ekranında sayı yazılmaz, geliştirici uyarılır', async () => {

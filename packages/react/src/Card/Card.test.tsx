@@ -1,5 +1,6 @@
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
+import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Heading } from '../Heading/Heading.tsx';
@@ -34,6 +35,27 @@ describe('Card', () => {
     await update(<Card selected onPress={() => {}}>Memory Game</Card>);
     await expect.element(getByRole('button')).toHaveAttribute('aria-pressed', 'true');
     await expectNoAxeProblems(container);
+  });
+
+  it('seçili kart basılıyken kenarı incelmez: basılı ton kenarın içinde durur', async () => {
+    const { container } = await render(<Card selected onPress={() => {}}>Flashcards</Card>);
+    const card = container.querySelector('.ds-card')!;
+    const own = parseFloat(getComputedStyle(card).borderTopWidth);
+    const chosen = parseFloat(getComputedStyle(card.querySelector('.ds-state')!).borderTopWidth);
+    expect(parseFloat(getComputedStyle(card, '::before').top) + own).toBe(chosen);
+  });
+
+  it.skipIf(!canForceColors)('sistemin yüksek karşıtlık renklerinde kapalı kartın yazısı da soluktur', async () => {
+    const { getByText } = await render(
+      <>
+        <Card disabled onPress={() => {}}>Closed</Card>
+        <span style={{ color: 'GrayText' }}>Gray</span>
+      </>,
+    );
+    const color = (text: string) => getComputedStyle(getByText(text).element()).color;
+    await withForcedColors(async () => {
+      expect(color('Closed')).toBe(color('Gray'));
+    });
   });
 
   it('içindeki buton kartla karışmaz', async () => {

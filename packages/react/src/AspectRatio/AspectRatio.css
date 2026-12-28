@@ -7,6 +7,8 @@
   display: grid;
   grid-template: minmax(min-content, 1fr) / minmax(0, 1fr);
   inline-size: 100%;
+  /* Izgarada ya da satırda komşusu uzunsa onunla uzamaz: oran bozulurdu. */
+  block-size: fit-content;
   --ds-screen-height: 100%;
 }
 

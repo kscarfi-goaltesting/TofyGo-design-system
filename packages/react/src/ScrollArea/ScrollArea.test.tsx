@@ -1,6 +1,8 @@
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
+import { pixelOf } from '../../test/pixel.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { List, ListItem } from '../ListItem/ListItem.tsx';
 import { Text } from '../Text/Text.tsx';
 import { ScrollArea } from './ScrollArea.tsx';
 
@@ -34,12 +36,71 @@ describe('ScrollArea', () => {
     await expect.poll(() => edge('end').hasAttribute('data-visible')).toBe(false);
   });
 
+  it('odakta devam çizgisinin yerini halka alır', async () => {
+    const { container } = await render(<ScrollArea label="Word list">{lines(40)}</ScrollArea>);
+    const line = () => getComputedStyle(container.querySelector(`[data-at='end']`)!).opacity;
+    await expect.poll(line).toBe('1');
+    await userEvent.tab();
+    await expect.poll(line).toBe('0');
+  });
+
+  it('kenara gelen seçili satır odak halkasını örtmez, basılabilir kalır', async () => {
+    const { container, getByRole } = await render(
+      <div style={{ padding: 24 }}>
+        <ScrollArea label="Class 4B">
+          <List>
+            {Array.from({ length: 20 }, (_, index) => (
+              <ListItem key={index} title={`Student ${index + 1}`} selected={index === 5} onPress={() => {}} />
+            ))}
+          </List>
+        </ScrollArea>
+      </div>,
+    );
+    const area = getByRole('group', { name: 'Class 4B' });
+    await expect.element(area).toHaveAttribute('tabindex', '0');
+    await userEvent.tab();
+    await expect.element(area).toHaveFocus();
+    const view = area.element();
+    const row = container.querySelectorAll('.ds-list-item__row')[5]!;
+    view.scrollTop = row.getBoundingClientRect().top - view.getBoundingClientRect().top + 20;
+    expect(await pixelOf(view, (width) => [width / 2, 1])).toBe(getComputedStyle(view).outlineColor);
+    const { left, width, bottom } = row.getBoundingClientRect();
+    expect(row.contains(document.elementFromPoint(left + width / 2, bottom - 10))).toBe(true);
+  });
+
   it('yana kayan alan sayfayı taşırmaz', async () => {
     const { container } = await render(
       <ScrollArea label="Cities" orientation="horizontal">
         <div style={{ width: 2000 }}>Istanbul</div>
       </ScrollArea>,
     );
+    expect(container.scrollWidth).toBeLessThanOrEqual(container.clientWidth);
+  });
+
+  it('satırın seçili zemini ve odak halkası kenarda kesilmez, içerik yerinden oynamaz', async () => {
+    const { container } = await render(
+      <div style={{ padding: 24 }}>
+        <ScrollArea label="Class 4B">
+          <List>
+            {Array.from({ length: 20 }, (_, index) => (
+              <ListItem key={index} title={`Student ${index + 1}`} selected={index === 0} onPress={() => {}} />
+            ))}
+          </List>
+        </ScrollArea>
+      </div>,
+    );
+    const box = (selector: string) => container.querySelector(selector)!.getBoundingClientRect();
+    const row = getComputedStyle(container.querySelector('.ds-list-item__row')!);
+    const ring = Number.parseFloat(row.getPropertyValue('--ds-offset-focus')) + Number.parseFloat(row.getPropertyValue('--ds-line-width-focus'));
+    const [area, seen, first] = [box('.ds-scroll-area'), box('.ds-scroll-area__view'), box('.ds-list-item__row')];
+    expect(first.left - seen.left).toBeGreaterThanOrEqual(ring);
+    expect(first.top - seen.top).toBeGreaterThanOrEqual(ring);
+    const list = box('.ds-list');
+    expect([list.left, list.top]).toEqual([area.left, area.top]);
+  });
+
+  it('ekranın kenarına dayanınca da sayfayı yana kaydırmaz', async () => {
+    const { container } = await render(<ScrollArea label="Word list">{lines(40)}</ScrollArea>);
     expect(container.scrollWidth).toBeLessThanOrEqual(container.clientWidth);
   });
 });

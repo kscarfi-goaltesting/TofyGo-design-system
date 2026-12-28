@@ -1,12 +1,13 @@
 import { fireEvent } from '@testing-library/react-native';
 import { emblemShape } from '@ds/brand';
-import { surfaceTones } from '@ds/core';
+import { denseTones, surfaceTones } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Card } from '../Card/Card.tsx';
 import { Text } from '../Text/Text.tsx';
+import { TextField } from '../TextField/TextField.tsx';
 import { Surface } from './Surface.tsx';
 
 const layout = (width: number, height: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width, height } } });
@@ -44,6 +45,35 @@ describe('Surface', () => {
     expect([flat(getByTestId('screen')).backgroundColor, flat(getByText('screen')).color]).toEqual([dark.tone.success.surface, dark.text.default]);
   });
 
+  it('yetişkin alanının hata cümlesi koyu ve canlı zeminde ana metnin rengindedir, öbürlerinde kırmızıdır', async () => {
+    const { getByText } = await render(
+      <>
+        {surfaceTones.map((tone) => (
+          <Surface key={tone} tone={tone}>
+            <Text>{`words on ${tone}`}</Text>
+            <TextField label={`Class name on ${tone}`} status="danger" message={`Write a name on ${tone}.`} />
+          </Surface>
+        ))}
+      </>,
+      { audience: 'adult' },
+    );
+    for (const tone of surfaceTones) {
+      const same = flat(getByText(`Write a name on ${tone}.`, { includeHiddenElements: true })).color === flat(getByText(`words on ${tone}`)).color;
+      expect([tone, same]).toEqual([tone, denseTones.includes(tone)]);
+    }
+  });
+
+  it('sakin zeminde ikincil buton zeminle aynı renkte kalmaz', async () => {
+    const t = getTokens();
+    const { getByRole } = await render(
+      <Surface tone="calm">
+        <Button variant="secondary">Listen</Button>
+      </Surface>,
+    );
+    expect(flat(getByRole('button', { name: 'Listen' })).backgroundColor).toBe(t.fill.secondary.onCalm);
+    expect(t.fill.secondary.onCalm).not.toBe(t.tone.calm.surface);
+  });
+
   it('dev iz ölçü gelince çizilir, okuyucu onu atlar', async () => {
     const { getByTestId, toJSON } = await render(
       <Surface emblem="bottom-right" testID="surface">
@@ -66,6 +96,17 @@ describe('Surface', () => {
     const drawn = JSON.stringify(toJSON());
     expect(drawn.match(/"type":"RNSVGImage"/g)).toHaveLength(4);
     expect(drawn).toContain('"bbWidth":480');
+  });
+
+  it.each([[600, 800, 506.88], [834, 844, 534.7584], [1024, 768, 737.28]])('şehir penceresi ekrana göre büyür, dik ekranda alt yarıda kalır (%i × %i)', async (width, height, size) => {
+    const { getByTestId, toJSON } = await render(
+      <Surface emblem="bottom-right" city="london" testID="surface">
+        <Text>We were here!</Text>
+      </Surface>,
+    );
+    await fireEvent(getByTestId('surface'), 'layout', layout(width, height));
+    const drawn = Number(/"bbWidth":([\d.]+)/.exec(JSON.stringify(toJSON()))?.[1]);
+    expect(drawn).toBeCloseTo(size, 2);
   });
 
   it('tam ekranda köşe düzdür, kart gibi durunca yuvarlanır', async () => {
@@ -124,5 +165,23 @@ describe('Surface', () => {
     expect(flat(getByTestId('same'))).toMatchObject({ backgroundColor: 'transparent', borderRadius: 0 });
     expect(flat(getByTestId('again')).backgroundColor).toBe(getTokens().tone.record.surface);
     expect(flat(getByTestId('again')).borderRadius).toBe(getTokens().surface.radius);
+  });
+
+  it('koyu temada kart hiçbir zeminde kaybolmaz: rengi zeminden de izden de ayrıdır', async () => {
+    const { tone } = getTokens({ theme: 'dark' });
+    const { getByTestId } = await render(
+      <>
+        {surfaceTones.map((name) => (
+          <Surface key={name} tone={name} fill>
+            <Card testID={`card on ${name}`}>
+              <Text>Your week</Text>
+            </Card>
+          </Surface>
+        ))}
+      </>,
+      { theme: 'dark' },
+    );
+    const lost = surfaceTones.filter((name) => [tone[name].surface, tone[name].emblem].includes(flat(getByTestId(`card on ${name}`)).backgroundColor));
+    expect(lost).toEqual([]);
   });
 });

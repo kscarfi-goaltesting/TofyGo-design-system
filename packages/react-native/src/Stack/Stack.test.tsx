@@ -1,11 +1,19 @@
 import { fireEvent } from '@testing-library/react-native';
 import { StyleSheet, type ViewStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { getTokens } from '@ds/tokens/native';
+import { Alert } from '../Alert/Alert.tsx';
+import { Button } from '../Button/Button.tsx';
 import { Card } from '../Card/Card.tsx';
 import { Chip } from '../Chip/Chip.tsx';
+import { EmptyState } from '../EmptyState/EmptyState.tsx';
 import { Grid } from '../Grid/Grid.tsx';
+import { List } from '../ListItem/ListItem.tsx';
 import { ScrollArea } from '../ScrollArea/ScrollArea.tsx';
+import { Slider } from '../Slider/Slider.tsx';
 import { Text } from '../Text/Text.tsx';
+import { Textarea } from '../Textarea/Textarea.tsx';
+import { TextField } from '../TextField/TextField.tsx';
 import { Waveform } from '../Waveform/Waveform.tsx';
 import { WordCard } from '../WordCard/WordCard.tsx';
 import { Stack } from './Stack.tsx';
@@ -70,7 +78,37 @@ describe('Stack', () => {
         <Text>Then say the word that you hear in the last sentence.</Text>
       </Stack>,
     );
-    expect(style(getByText(/Then say/))).toMatchObject({ flexShrink: 1, minWidth: 0 });
+    expect(style(getByText(/Then say/)).flexShrink).toBeGreaterThan(1000);
+    expect(style(getByText(/Then say/)).minWidth).toBe(0);
+  });
+
+  it('yan yana dizide alan ve liste kalan yeri alır, en son buton daralır', async () => {
+    const parts = {
+      field: <TextField label="Class name" testID="part" />,
+      textarea: <Textarea label="Note" />,
+      slider: <Slider label="Volume" defaultValue={40} />,
+      alert: <Alert title="Saved" />,
+      empty: <EmptyState title="No classes yet" />,
+      list: <List label="Children">{null}</List>,
+    };
+    const { getByTestId } = await render(
+      <>
+        {Object.entries(parts).map(([name, part]) => (
+          <Stack key={name} direction="horizontal" testID={name}>
+            {part}
+            <Button>Save</Button>
+          </Stack>
+        ))}
+      </>,
+    );
+    for (const name of Object.keys(parts)) {
+      const [part, button] = getByTestId(name).children.map((child) => style(child as never));
+      expect([name, part]).toEqual([name, expect.objectContaining({ flexGrow: 1, minWidth: 0 })]);
+      // Tabanı yazıyla büyür: sarmalı dizide sığmayınca alta iner.
+      expect(part!.width).toBeGreaterThanOrEqual(getTokens().stack.basis);
+      expect(part!.flexShrink).toBeGreaterThan(1000);
+      expect(button!.flexShrink).toBe(1);
+    }
   });
 
   it('hizalı dizide satır kabını aşmaz, yatay kayan alanda sıkışmaz', async () => {

@@ -24,6 +24,7 @@ export default {
   ],
   behavior: [
     { topic: 'Dar kap', text: 'Kabının genişliğini doldurur. Yan yana durması için `Grid` kullanılır.' },
+    { topic: 'Satırın içinde', text: 'Tek harfli kart da komşusu kadar yer ister. Yer daralınca kartlar birlikte küçülür.' },
     { topic: 'Dokunulan kart', text: '`onPress` verilince kenarı görünür, basınca 2 px iner.' },
     { topic: 'Seçilen kart', text: 'Kenar kalınlaşır ve onay işareti çıkar. Kart kıpırdamaz, boyu değişmez.' },
     { topic: 'Boylar', text: 'Boy yalnızca iç boşluktur: `md` 16 px, `lg` 24 px.' },

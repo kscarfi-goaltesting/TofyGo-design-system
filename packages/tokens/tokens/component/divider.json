@@ -7,8 +7,8 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.full}",
-      "$description": "Çizginin iki ucu yuvarlaktır"
+      "$value": "{radius.bar}",
+      "$description": "Çizginin iki ucu"
     },
     "fill": {
       "$type": "color",

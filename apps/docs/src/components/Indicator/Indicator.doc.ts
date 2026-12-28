@@ -16,6 +16,7 @@ export default {
   },
   rules: [
     { id: 'visible-edge', do: 'Nokta, zemini görünen butonun kenarında.', dont: 'Nokta, zemini olmayan butonun köşesinde havada.', why: 'Sessiz butonun kenarı görünmez. Nokta ikondan kopar ve ayrı bir şey sanılır.' },
+    { id: 'by-the-name', do: 'Nokta, yeni olanın adının başında.', dont: 'Nokta, yazılı butonun uzak köşesinde.', why: 'Yazılı butonun köşesi yazısından uzaktır. Nokta neyin yeni olduğunu söylemez.' },
     { id: 'no-number', do: 'Çocuk ekranında yalnızca nokta var.', dont: 'Çocuk ekranında okunmamış sayısı var.', why: 'Sayı biriken bir iş gibi durur ve baskı kurar. Nokta yalnızca "burada yeni bir şey var" der.' },
     { id: 'few-dots', do: 'Yalnızca yeni şehirde nokta var.', dont: 'Her şehirde nokta var.', why: 'Her satırda duran nokta haber vermez, süse döner. Görülen şeyin noktası kalkmalı.' },
   ],
@@ -29,7 +30,13 @@ export default {
     { topic: 'Uzun metin', text: 'Yoktur: noktanın yazısı görünmez. Sayı en fazla “9+” olur.' },
     { topic: 'Hata hâli', text: 'Yoktur: nokta yalnızca yeniyi haber verir. Hata `Alert` ile anlatılır.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Counting',
+    moments: [
+      { when: 'Yeni bir şey olunca ve okununca', what: 'Köşesinde küçükten büyüyüp oturur. Okununca son sayısıyla küçülür ve solar.', tokens: ['motion.check', 'motion.fade'] },
+      { when: 'Sayı değişince', what: 'Yalnızca sayı oturur, rozet yerinde kalır.', tokens: ['motion.check'] },
+    ],
+  },
   writing: {
     rules: ['`label` neyin yeni olduğunu söyler: "New stamp".', 'Noktanın kendisini anlatmaz: "Notification" ya da "Red dot" yazılmaz.', 'Çocuğu acele ettirmez.'],
     examples: [

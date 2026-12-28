@@ -16,7 +16,7 @@ export function AvatarGroup({ label, avatars, max = Infinity, size = 'md', testI
   const names = joinList([...shown.map(({ name }) => name).filter(Boolean), ...(rest > 0 ? [messages.more(rest)] : [])], locale);
   const side = t.avatar.size[size];
   const gap = t.avatar.gap[size];
-  const type = size === 'sm' ? t.type.helperStrong : size === 'md' ? t.type.label : t.type.question;
+  const type = size === 'sm' ? t.type.helperStrong : size === 'md' ? t.type.label : t.type.number;
   return (
     <View ref={ref} testID={testID} accessible role="img" aria-label={`${label}: ${names}`} style={[styles.row, { gap }, style]}>
       {shown.map(({ id, ...person }) => (

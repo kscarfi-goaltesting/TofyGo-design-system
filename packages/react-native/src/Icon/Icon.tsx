@@ -5,6 +5,7 @@ import Svg, { Path } from 'react-native-svg';
 import type { IconProps as CoreIconProps } from '@ds/core';
 import { iconEasings, motionFor, type IconData, type IconPath } from '@ds/icons';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
+import { useAdultOnly } from '../internal/adult-only.ts';
 import { useInk } from '../internal/ink.ts';
 import { animate, curve, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -24,6 +25,7 @@ function framesOf(track: Track, scale: number): Keyframes {
 }
 
 export function Icon({ icon, size = 'sm', tone = 'default', label, playing = false, playKey, testID, style, ref }: IconProps) {
+  useAdultOnly('danger', tone === 'danger');
   const t = useTokens();
   const ink = useInk();
   const reduced = useReducedMotion();

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { use, type ReactNode } from 'react';
 import { Text as NativeText, type StyleProp, type TextProps as NativeTextProps, type TextStyle } from 'react-native';
 import { letterWidth, realLimit, type TextProps as CoreTextProps, type TextSize } from '@ds/core';
 import type { Tokens, TypeStyle } from '@ds/tokens/native';
@@ -16,6 +16,10 @@ const typeOf = (t: Tokens, size: TextSize, strong: boolean | undefined): TypeSty
   return t.type[size];
 };
 
+/** Çevresi zaten kalınsa vurgu bir şey değiştirmez: başlığın içindeki parça başlığın yazısında kalır. */
+const partOf = (t: Tokens, around: TypeStyle, strong: boolean | undefined): TypeStyle =>
+  strong && around.fontFamily === t.type.body.fontFamily ? { ...around, fontFamily: t.type.bodyStrong.fontFamily } : around;
+
 interface WordProps extends Omit<NativeTextProps, 'style'>, NativeProps<TextStyle> {
   children: ReactNode;
   type: TypeStyle;
@@ -24,9 +28,9 @@ interface WordProps extends Omit<NativeTextProps, 'style'>, NativeProps<TextStyl
 
 /** Öğretilen kelime ortadan bölünmez: sığmazsa yazı küçülür. */
 function Word({ children, type: given, styleOf, ...rest }: WordProps) {
-  const { type, onTextLayout } = useWholeWords(children, given, letterWidth);
+  const { type, lines } = useWholeWords(children, given, letterWidth);
   return (
-    <NativeText {...rest} onTextLayout={onTextLayout} style={styleOf(type)}>
+    <NativeText {...rest} {...lines} style={styleOf(type)}>
       <InTextContext value={type}>{children}</InTextContext>
     </NativeText>
   );
@@ -36,7 +40,9 @@ export function Text({ children, size = 'body', strong, tone = 'default', align 
   const t = useTokens();
   const ink = useInk();
   const rowItem = useRowItem();
-  const type = typeOf(t, size, strong);
+  // Cümlenin içindeki parça boyunu çevresinden alır: sorudaki vurgu soru boyunda kalır.
+  const around = use(InTextContext);
+  const type = around && size === 'body' ? partOf(t, around, strong) : typeOf(t, size, strong);
   const styleOf = (shown: TypeStyle): StyleProp<TextStyle> => [
     rowItem,
     shown,
