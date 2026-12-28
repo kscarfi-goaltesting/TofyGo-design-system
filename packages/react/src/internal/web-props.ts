@@ -16,6 +16,6 @@ export interface WebFieldProps {
   name?: string | undefined;
   /** Bağlı olduğu formun kimliği, form dışındaysa. */
   form?: string | undefined;
-  /** Tarayıcının zorunlu alan denetimi. */
+  /** Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. */
   required?: boolean | undefined;
 }

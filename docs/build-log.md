@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25-28 Aralık)
 
+**Sözleşme tek alanla denenmişti.** Formun zorunlu alan denetimini metin alanıyla yazdım, testi de onunla geçti. Sayı, tarih, saat, etiket ve liste alanlarında form boşken de gidiyordu. Bunu, örnek ekrana olmayan bir tarih yazıp hemen kaydedince gördüm. Kural: bütün alanların tuttuğu bir söz, bütün alanlara tek tabloda sorulur; adı olanla olmayan ayrı ayrı.
+
 **Bizim tarayıcı kusuru örtüyordu.** Alçak ekranda takvim, seçili günü göstererek açılsın diye paneli kaydırdım ve test geçti. Safari ve Firefox'ta gün görünmüyordu. Panel ölçülürken bir an büyüyor; bu iki tarayıcı kaydırılan yeri unutuyor, Chromium hatırlıyor. İlk iki düzeltmem tahmindi, ikisi de tutmadı. Nedeni, ölçümü o tarayıcılarda koşunca gördüm. Kural: yalnızca bir tarayıcıda düşen test önce o tarayıcıda ölçülür, sonra düzeltilir.
 
 **Kapanan pencere işi iki kez yaptı.** Pencere kapanırken içi boşalmasın diye son açık hâlini ekranda tuttum. Butonun işi de o hâlle birlikte kaldı: giderken ikinci kez basılınca iş yinelendi. Pencerenin kendi testi geçiyordu, bütün testler koşunca çıktı. Kural: bir parça ekranda bekletiliyorsa basılıp basılamadığı da sorulur.

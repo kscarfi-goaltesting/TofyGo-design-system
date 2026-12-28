@@ -27,7 +27,7 @@ export default {
   behavior: [
     { topic: 'Ne zaman denetler', text: 'Gönderince. Yazarken hata göstermez; daha önce gösterdiği hata, alan düzelir düzelmez kalkar ve listedeki satırı yeşile döner.' },
     { topic: 'Odak', text: 'Tek hatada odak alana gider. Birden çok hatada listeye gider ve kaç şeyin düzeltileceği okunur.' },
-    { topic: 'Alanın bağı', text: 'Alana `name` ver, gerisini form yapar: hata cümlesi, sonuç rengi ve odak o adla bulunur.' },
+    { topic: 'Alanın bağı', text: 'Alana `name` ver: hata cümlesi, sonuç rengi ve odak o adla bulunur. Adı olmayan alan da boş ya da yarım kalınca formu durdurur.' },
     { topic: 'Kendi kurduğun alan', text: '`useFormError(name, focus, label)` hatayı verir, odağı ve listedeki adı bağlar.' },
     { topic: 'Kayıt sürerken', text: '`onSubmit` bir Promise dönerse buton bekler ve ikinci basış kaydı yinelemez. Alanlar açık kalır, yazılan kaybolmaz.' },
     { topic: 'Kaydederken yazan söz', text: '"Saving…" yazar. İş kaydetmek değilse `savingMessage` ne yapıldığını söyler: "Sending the code…".' },

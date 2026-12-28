@@ -348,7 +348,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.enter` `motion.lift` `text.default` `type.title.narrow` `type.title.wide`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `motion.enter` `motion.fade` `motion.lift` `text.default` `type.title.narrow` `type.title.wide`
 
 ## Yakın bileşenler
 

@@ -198,14 +198,17 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
               >
                 <ReportBars caption="Children" items={questionTypes} />
               </ReportCard>
-              <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
-                <Stack gap="xs">
-                  <Text strong>Good news</Text>
-                  <Heading level={2} size="title">
-                    {goodNews}
-                  </Heading>
-                </Stack>
-              </Surface>
+              {/* Yanındaki uzun raporla aynı boya gerilmez: iyi haber kısa bir karttır. */}
+              <Stack>
+                <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
+                  <Stack gap="xs">
+                    <Text strong>Good news</Text>
+                    <Heading level={2} size="title">
+                      {goodNews}
+                    </Heading>
+                  </Stack>
+                </Surface>
+              </Stack>
             </Grid>
           </>
         )}
@@ -378,14 +381,17 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
               >
                 <ReportBars caption="Children" items={questionTypes} />
               </ReportCard>
-              <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
-                <Stack gap="xs">
-                  <Text strong>Good news</Text>
-                  <Heading level={2} size="title">
-                    {goodNews}
-                  </Heading>
-                </Stack>
-              </Surface>
+              {/* Yanındaki uzun raporla aynı boya gerilmez: iyi haber kısa bir karttır. */}
+              <Stack>
+                <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
+                  <Stack gap="xs">
+                    <Text strong>Good news</Text>
+                    <Heading level={2} size="title">
+                      {goodNews}
+                    </Heading>
+                  </Stack>
+                </Surface>
+              </Stack>
             </Grid>
           </>
         )}

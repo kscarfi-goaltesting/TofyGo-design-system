@@ -8,7 +8,7 @@ export default {
   why: [
     { topic: 'Bekleyen ekran sakindir', text: 'Cevap verilmeden önce Tofy görünmez, hiçbir şey kıpırdamaz. Tofy yalnızca geri bildirim çubuğunda ve ipucunda durur.' },
     { topic: 'Dersin şehri pencerede', text: 'Dev izin parmaklarından bir günün dört şehri görünür, dersin şehri aralarındadır. Pencere kıpırdamaz ve cevabı ele vermez.' },
-    { topic: 'İpucu çocuk denerken durur', text: 'Çubuktaki “Show a hint” ipucunu şıkların altına açar. Çocuk yeniden dinlerken ve seçerken onu görür.' },
+    { topic: 'İpucu çocuk denerken durur', text: 'Çubuktaki “Show a hint” ipucunu telefonda şıkların, masaüstünde sorunun altına açar. Çocuk yeniden dinlerken ve seçerken onu görür.' },
     { topic: 'Ekranda tek Tofy', text: 'Çubuk açılınca ipucu gider. İpucu açıkken pencere düz ize döner, göz Tofy’nin sözünde kalır.' },
     { topic: 'Yol görünür', text: 'Biten her soru üstteki çubukta bir pati izi bırakır. Kalan sorular sayılabilir, yüzde yazmaz.' },
     { topic: 'Yanlış diye bir şey yok', text: 'İlk denemede doğru şık açılmaz. Sıra hep aynıdır: yeniden dinle, ipucu, cevap.' },

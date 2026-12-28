@@ -321,5 +321,9 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 304 | Karşılama ve gün sonu, masaüstü | Ekran büyüyünce Tofy ve pati küçülüyor | 1280×800 | öneriler sayfasında, 8 numara |
 | 305 | AppOpening | Logo durduktan sonra ekran tek karede açılıyor | `app-opening--ended`, 390 px | öneriler sayfasında, 22 numara |
 | 306 | Yeni şehre yürüyüş, telefon | Boş zeminde iki buçuk saniye yalnızca Tofy yürüyor | Pasaport, 390 px, "Go to Tokyo" | öneriler sayfasında, 11 numara |
+| 307 | Alçak ekranda açılan takvim | Seçili günün odak halkasının altı panelin kenarında kesiliyor | 667×375, `date-picker--default` | düzeldi: halka da sayılır, açılan panel varacağı boyda ölçülür |
+| 308 | Form | `required` verilen sayı, tarih, saat, etiket ve liste alanı boşken de form gönderiliyor | web, 15 alan adlı ve adsız sorularak | düzeldi: her hazır alan formda kendi adıyla bulunur |
+| 309 | Form | Adı olmayan tarih alanına olmayan gün yazılıp hemen "Save" denince form "Saved." diyor, tarih kayboluyor | Sınıf formu, 390×844 | düzeldi, iki platformda |
+| 310 | Soru ekranı, masaüstü | İpucu açılınca üç şık da 64 px'ten 86 px'e uzuyor ve 33 px yukarı kayıyor | 1280×800, iki yanlıştan sonra "Show a hint" | düzeldi: şıklar kendi boyunda, yerinde durur |
 
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.

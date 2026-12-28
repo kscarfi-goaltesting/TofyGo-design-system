@@ -25,7 +25,7 @@ export function Checkbox({ label, hideLabel, description, checked, defaultChecke
   };
   useEffect(syncIndeterminate);
   return (
-    <div className={cx('ds-checkbox', className)} data-size={size}>
+    <div className={cx('ds-checkbox', className)} data-field={field.formKey} data-size={size}>
       <Choice
         {...aria}
         ref={useFormField(reset, [input, ref])}

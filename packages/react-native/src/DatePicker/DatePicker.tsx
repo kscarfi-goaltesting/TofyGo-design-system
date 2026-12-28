@@ -34,7 +34,7 @@ export function DatePicker({ value, defaultValue, onChange, min, max, isUnavaila
   const input = useFieldInput({ ref, disabled, readOnly });
   const given = useFormProps({ ...shell, onChange }, input.focus);
   const typed = useTypedValue({
-    name: given.name,
+    name: given.formKey,
     wrong: useWrongStatus(),
     value,
     defaultValue,

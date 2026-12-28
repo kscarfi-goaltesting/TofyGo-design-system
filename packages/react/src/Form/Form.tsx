@@ -9,12 +9,13 @@ import type { WebProps } from '../internal/web-props.ts';
 
 export interface FormProps extends CoreFormProps, WebProps<HTMLFormElement> {}
 
-/** `required` yazılıp boş kalan ya da yarım yazılan alanlar. Biçim denetimi `validate` işidir. */
+/** `required` yazılıp boş kalan ya da yarım yazılan alanlar. Hazır alan kökünde adını taşır (`data-field`), kendi alanını kuranın girişi `name`iyle bulunur. Biçim denetimi `validate` işidir. */
 const missingIn = (form: HTMLFormElement | null, required: string): FormErrors =>
   Object.fromEntries(
     [...(form?.elements ?? [])].flatMap((element) => {
       const { name, validity, validationMessage } = element as HTMLInputElement;
-      return name && (validity?.valueMissing || validity?.customError) ? [[name, validity.customError ? validationMessage : required]] : [];
+      const key = element.closest<HTMLElement>('[data-field]')?.dataset.field ?? name;
+      return key && (validity?.valueMissing || validity?.customError) ? [[key, validity.customError ? validationMessage : required]] : [];
     }),
   );
 

@@ -132,7 +132,8 @@ export function Question({ questions, city, onClose }: QuestionProps) {
                 {header}
                 {hint}
               </Stack>
-              {answers}
+              {/* Kendi boyunda ve ortada durur: solda ipucu açılınca şıklar ne uzar ne yer değiştirir. */}
+              <Stack justify="center">{answers}</Stack>
             </Grid>
           ) : (
             <>
@@ -233,7 +234,8 @@ export function Question({ questions, city, onClose }: QuestionProps) {
                 {header}
                 {hint}
               </Stack>
-              {answers}
+              {/* Kendi boyunda ve ortada durur: solda ipucu açılınca şıklar ne uzar ne yer değiştirir. */}
+              <Stack justify="center">{answers}</Stack>
             </Grid>
           ) : (
             <>

@@ -173,7 +173,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Ne zaman denetler** | Gönderince. Yazarken hata göstermez; daha önce gösterdiği hata, alan düzelir düzelmez kalkar ve listedeki satırı yeşile döner. |
 | **Odak** | Tek hatada odak alana gider. Birden çok hatada listeye gider ve kaç şeyin düzeltileceği okunur. |
-| **Alanın bağı** | Alana `name` ver, gerisini form yapar: hata cümlesi, sonuç rengi ve odak o adla bulunur. |
+| **Alanın bağı** | Alana `name` ver: hata cümlesi, sonuç rengi ve odak o adla bulunur. Adı olmayan alan da boş ya da yarım kalınca formu durdurur. |
 | **Kendi kurduğun alan** | `useFormError(name, focus, label)` hatayı verir, odağı ve listedeki adı bağlar. |
 | **Kayıt sürerken** | `onSubmit` bir Promise dönerse buton bekler ve ikinci basış kaydı yinelemez. Alanlar açık kalır, yazılan kaybolmaz. |
 | **Kaydederken yazan söz** | "Saving…" yazar. İş kaydetmek değilse `savingMessage` ne yapıldığını söyler: "Sending the code…". |

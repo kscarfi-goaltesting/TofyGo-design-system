@@ -77,6 +77,26 @@ describe('kendi kutusunda kayan parça', () => {
     expect(scroller.scrollTop).toBe(600);
   });
 
+  it('odak halkası kesilen parça da ortaya gelir', async () => {
+    const { scroller, part } = await show();
+    // Parçanın sonu tam kutunun açık yerinin sonunda: kendisi görünür, 6 px'lik halkasına yer kalmaz.
+    scroller.scrollTop = 500;
+    showInMiddle(part);
+    expect(scroller.scrollTop).toBe(500);
+    part.setAttribute('style', `${part.getAttribute('style')}; scroll-margin-block: 6px`);
+    showInMiddle(part);
+    expect(scroller.scrollTop).toBe(600);
+  });
+
+  it('açılırken küçük duran panel varacağı boyda ölçülür', async () => {
+    const { scroller, part } = await show();
+    scroller.style.transform = 'scale(0.9)';
+    // Sonu 15 px aşağıda kalır; küçükken ölçülse sığıyor sanılırdı.
+    scroller.scrollTop = 485;
+    showInMiddle(part);
+    expect(scroller.scrollTop).toBe(600);
+  });
+
   it('başı yukarıda kalan parça başından görünür, başı görünen parça yerinde kalır', async () => {
     const { scroller, part } = await show();
     scroller.scrollTop = 720;

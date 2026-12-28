@@ -727,7 +727,9 @@ Tofy is a bear who travels with the child. He comes only through `CharacterStage
 
 He stands: on the welcome screen, on an empty screen, in a hint, after an answer, at the end of a task or a city, at the end of the day.
 
-He does not stand: next to a question before it is answered, in reports, in errors and delete warnings, on the offline screen, in legal text.
+He does not stand: next to a question before it is answered, in reports, in errors and delete warnings, in legal text.
+
+He stands still, holding his map, on the child's full-size `OfflineState`, and with his suitcase on the child's full-size `LoadingState`. In a card and on adult screens an icon takes his place. He never looks sad there, and the sentence blames no one.
 
 | Motion | Length | What he does |
 | --- | --- | --- |
@@ -4347,7 +4349,7 @@ Related: Textarea, PasswordField, SearchField, Fieldset
 | shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 Also takes: testID, className, id, ref.
 
@@ -4490,7 +4492,7 @@ Related: TextField, SpellRow, AnswerGroup
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 Also takes: testID, className, id, ref.
 
@@ -4651,7 +4653,7 @@ Related: TextField, Combobox, ListItem, EmptyState
 | shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 Also takes: testID, className, id, ref.
 
@@ -4791,7 +4793,7 @@ Related: Slider, NumberPad, TextField, SegmentedControl
 | shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 Also takes: testID, className, id, ref.
 
@@ -4896,7 +4898,7 @@ Related: CheckboxGroup, Switch, RadioGroup, Fieldset
 | value | `string` |  | Form gönderilince giden değer. Verilmezse tarayıcı "on" gönderir. React only. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -5195,7 +5197,7 @@ Related: CheckboxGroup, SegmentedControl, Select, AnswerGroup
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 #### ChoiceOption
 
@@ -5551,7 +5553,7 @@ Related: RadioGroup, Select, Tabs, Chip
 | shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 #### ChoiceOption
 
@@ -5697,7 +5699,7 @@ Related: Combobox, RadioGroup, SegmentedControl, DropdownMenu
 | shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 #### ChoiceOption
 
@@ -5857,7 +5859,7 @@ Related: Select, SearchField, TagInput, TextField
 | shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 #### ChoiceOption
 
@@ -6183,7 +6185,7 @@ Related: Calendar, TimePicker, TextField, NumberInput
 | shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 Also takes: testID, className, id, ref.
 
@@ -6634,7 +6636,7 @@ Related: TextField, PinInput, Fieldset
 | shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 Also takes: testID, className, id, ref.
 
@@ -6769,7 +6771,7 @@ Related: TextField, PasswordField, NumberPad, ParentGate
 | shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 Also takes: testID, className, id, ref.
 
@@ -6899,7 +6901,7 @@ Related: DatePicker, NumberInput, Select, Switch
 | shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 Also takes: testID, className, id, ref.
 
@@ -7029,7 +7031,7 @@ Related: Chip, Combobox, CheckboxGroup, TextField
 | readOnly | `boolean` |  | Değer okunur ve kopyalanır, değiştirilmez. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 Also takes: testID, className, id, ref.
 
@@ -7299,7 +7301,7 @@ Related: ThemeSwitch, SegmentedControl, Select, ParentGate
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -7405,7 +7407,7 @@ Related: LanguageSwitch, SegmentedControl, Switch, ParentGate
 | size | `'sm' \| 'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -7704,7 +7706,7 @@ Also takes: testID, className, id, ref, style.
 
 - Ne zaman denetler: Gönderince. Yazarken hata göstermez; daha önce gösterdiği hata, alan düzelir düzelmez kalkar ve listedeki satırı yeşile döner.
 - Odak: Tek hatada odak alana gider. Birden çok hatada listeye gider ve kaç şeyin düzeltileceği okunur.
-- Alanın bağı: Alana `name` ver, gerisini form yapar: hata cümlesi, sonuç rengi ve odak o adla bulunur.
+- Alanın bağı: Alana `name` ver: hata cümlesi, sonuç rengi ve odak o adla bulunur. Adı olmayan alan da boş ya da yarım kalınca formu durdurur.
 - Kendi kurduğun alan: `useFormError(name, focus, label)` hatayı verir, odağı ve listedeki adı bağlar.
 - Kayıt sürerken: `onSubmit` bir Promise dönerse buton bekler ve ikinci basış kaydı yinelemez. Alanlar açık kalır, yazılan kaybolmaz.
 - Kaydederken yazan söz: "Saving…" yazar. İş kaydetmek değilse `savingMessage` ne yapıldığını söyler: "Sending the code…".
@@ -8006,7 +8008,7 @@ Related: Select, CheckboxGroup, TagInput, FilterBar
 | shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 #### ChoiceOption
 
@@ -8189,7 +8191,7 @@ Related: DatePicker, Calendar, FilterBar, SegmentedControl
 | shape | `'rounded' \| 'pill'` | `markanın seçtiği biçim` | Köşe biçimi. `pill` iki ucu tam yuvarlak olan haptır. Bir ekranda tek biçim kullanılır, grubun içinde hep grubunki geçerlidir. |
 | name | `string` |  | Form gönderilince değerin adı. Form sıfırlanınca alan ilk değerine döner. React only. |
 | form | `string` |  | Bağlı olduğu formun kimliği, form dışındaysa. React only. |
-| required | `boolean` |  | Tarayıcının zorunlu alan denetimi. React only. |
+| required | `boolean` |  | Boşken form gönderilmez: `Form` bizim cümlemizi yazar, düz `form` tarayıcının uyarısını gösterir. React only. |
 
 #### DayRange
 
@@ -11140,7 +11142,7 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Kurulum: `ToastProvider` uygulamanın kökünde bir kez durur. Haber `useToast().show(...)` ile verilir.
-- Yer: Ekranın üstünde, ortada durur. Ana buton her zaman alttadır, haber onu örtmez.
+- Yer: Ekranın üstünde, ortada durur. Telefonda ana buton alttadır, haber onu örtmez. Geniş ekranda da ortadadır: sağ üstte sayfanın ana butonu durur, pencere kapanınca odak ona döner.
 - Süre: Altı saniye. Dokunurken, üstündeyken ya da odaktayken beklenir. `duration` verilirse o geçerlidir.
 - İçinde iş varsa: Web’de kapatılana kadar durur. Native’de on saniye durur, ekran okuyucu açıkken o da kapanmaz.
 - Sıra: Aynı anda tek haber görünür, öbürleri sırada bekler. Aynı kimlikle verilen haber yerinde yenilenir.
@@ -17871,6 +17873,7 @@ Related: EmptyState, LoadingState, Banner, Toast
 | onRetry (required) | `() => void` |  | “Try again” butonuna basılınca çalışır. |
 | title | `string` |  | Verilmezse "No internet right now." |
 | description | `string` |  | Bağlantı olmadan yapılabilecek şey: "Your stamps are still here." |
+| icon | `IconData` | `WifiOffIcon` | Bağlantı varken gelmeyen içeriğin ikonu: oyunda `GamepadIcon`. Verilmezse kopuk bağlantı ikonu durur. |
 | retrying | `boolean` | `false` | Yeniden denenirken `true`. |
 | size | `'md' \| 'full'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -17885,7 +17888,7 @@ Also takes: testID, className, id, ref, style.
 ### Behavior
 
 - Boylar: `md` kartın içindir. `full` ekranın yerine geçer ve kendi zeminini getirir, `SafeAreaScreen` içine konmaz. Buton dar kapta altta durur.
-- Başka bir neden: Bağlantı varken içerik gelmediyse hazır başlık yanlış olur. `title` ne olduğunu söyler: "This game did not open."
+- Başka bir neden: Bağlantı varken içerik gelmediyse hazır başlık yanlış olur. `title` ne olduğunu söyler: "This game did not open." `icon` da kopuk bağlantıyı değil gelmeyen işi gösterir.
 - Denerken: `retrying` verilince buton bekler, ikinci dokunuş sayılmaz. Ekranda başka hiçbir şey yerinden oynamaz.
 - Bağlantı gelince: Ekranı uygulama değiştirir. Çocuğun butona basmasını beklemeden içerik açılmalı.
 - Kitle: Çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur.
@@ -21118,7 +21121,7 @@ Uses: Heading, Text, Icon, Stack, Card, Image, Grid, AspectRatio, SafeAreaScreen
 
 ```tsx
 import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
-import { FlashcardsIcon, HiddenObjectsIcon, ListenIcon, MatchTheWordsIcon, MemoryGameIcon, PlayIcon, SortIcon, SpellSprintIcon } from '@tofygo/icons';
+import { FlashcardsIcon, GamepadIcon, HiddenObjectsIcon, ListenIcon, MatchTheWordsIcon, MemoryGameIcon, PlayIcon, SortIcon, SpellSprintIcon } from '@tofygo/icons';
 import { ActionBar, AppOpening, AspectRatio, AudioPlayer, Button, Card, Carousel, dealLetters, dealMemoryCards, FeedbackBar, FlashCard, GameCard, Grid, Heading, HiddenObject, Icon, Image, LearningImage, LoadingState, MatchPair, MemoryTile, OfflineState, PageHeader, ProcessFrames, ProgressBar, SafeAreaScreen, ScreenTransition, shuffle, SoundWelcome, SpellRow, Stack, Surface, Text, useAtLeast, useMemoryGame, VideoPlayer, type AudioSource, type FeedbackBarProps, type HiddenObjectProps, type ImageSource, type ProcessFramesProps, type ProgressBarProps, type SafeAreaScreenProps, type VideoPlayerProps, type WordName } from '@tofygo/react';
 
 /** Dersin kelimesi. Kelime oyunlarının hepsi aynı listeden kurulur. */
@@ -21321,7 +21324,7 @@ function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, 
           {ready ? (
             children
           ) : opened ? (
-            <OfflineState title={opened === 'failed' ? 'This game did not open.' : undefined} description="Your words are still here." retrying={isTrying} onRetry={retry} />
+            <OfflineState title={opened === 'failed' ? 'This game did not open.' : undefined} icon={opened === 'failed' ? GamepadIcon : undefined} description="Your words are still here." retrying={isTrying} onRetry={retry} />
           ) : (
             <LoadingState size="md" />
           )}
@@ -21577,7 +21580,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
         )}
         {page === 'passport' && (
           <SafeAreaScreen key="passport" tone="record" width="wide" {...screen}>
-            <PageHeader size={wide ? 'lg' : 'md'} title="My passport" />
+            <PageHeader size="lg" title="My passport" />
             <PassportPage
               title="First trip"
               stamps={stops.slice(0, 4).map(({ id, stampedOn }, index) => ({ city: id, stamped: index < reached, note: stampedOn }))}
@@ -21596,7 +21599,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
         )}
         {page === 'journey' && (
           <SafeAreaScreen key="journey" tone="brand" width="wide" {...screen}>
-            <PageHeader size={wide ? 'lg' : 'md'} title="My journey" />
+            <PageHeader size="lg" title="My journey" />
             <JourneyMap label="My journey" stops={stops.map(({ id, name }) => ({ id, name, city: id }))} current={stop} reached={current} onPressStop={setStop} scrollToCurrent />
           </SafeAreaScreen>
         )}
@@ -21713,7 +21716,7 @@ Uses: Stack, Grid, SafeAreaScreen, QuestionHeader, AnswerGroup, FeedbackBar, Hin
 
 - Bekleyen ekran sakindir: Cevap verilmeden önce Tofy görünmez, hiçbir şey kıpırdamaz. Tofy yalnızca geri bildirim çubuğunda ve ipucunda durur.
 - Dersin şehri pencerede: Dev izin parmaklarından bir günün dört şehri görünür, dersin şehri aralarındadır. Pencere kıpırdamaz ve cevabı ele vermez.
-- İpucu çocuk denerken durur: Çubuktaki “Show a hint” ipucunu şıkların altına açar. Çocuk yeniden dinlerken ve seçerken onu görür.
+- İpucu çocuk denerken durur: Çubuktaki “Show a hint” ipucunu telefonda şıkların, masaüstünde sorunun altına açar. Çocuk yeniden dinlerken ve seçerken onu görür.
 - Ekranda tek Tofy: Çubuk açılınca ipucu gider. İpucu açıkken pencere düz ize döner, göz Tofy’nin sözünde kalır.
 - Yol görünür: Biten her soru üstteki çubukta bir pati izi bırakır. Kalan sorular sayılabilir, yüzde yazmaz.
 - Yanlış diye bir şey yok: İlk denemede doğru şık açılmaz. Sıra hep aynıdır: yeniden dinle, ipucu, cevap.
@@ -21800,7 +21803,8 @@ export function Question({ questions, city, onClose }: QuestionProps) {
                 {header}
                 {hint}
               </Stack>
-              {answers}
+              {/* Kendi boyunda ve ortada durur: solda ipucu açılınca şıklar ne uzar ne yer değiştirir. */}
+              <Stack justify="center">{answers}</Stack>
             </Grid>
           ) : (
             <>
@@ -22155,14 +22159,17 @@ export function TeacherPanel({ className, subject, children, questionTypes, next
               >
                 <ReportBars caption="Children" items={questionTypes} />
               </ReportCard>
-              <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
-                <Stack gap="xs">
-                  <Text strong>Good news</Text>
-                  <Heading level={2} size="title">
-                    {goodNews}
-                  </Heading>
-                </Stack>
-              </Surface>
+              {/* Yanındaki uzun raporla aynı boya gerilmez: iyi haber kısa bir karttır. */}
+              <Stack>
+                <Surface tone="success" emblem="bottom-right" padding="lg" rounded>
+                  <Stack gap="xs">
+                    <Text strong>Good news</Text>
+                    <Heading level={2} size="title">
+                      {goodNews}
+                    </Heading>
+                  </Stack>
+                </Surface>
+              </Stack>
             </Grid>
           </>
         )}

@@ -90,7 +90,11 @@ export async function shellHead(brand: string): Promise<string> {
       [data-selected="true"] > svg[viewBox="0 0 14 14"], [data-selected="true"] svg[viewBox="0 0 14 14"] { color: inherit; }
       .sidebar-subheading { letter-spacing: 0 !important; text-transform: none !important; font-size: 15px !important; }
       [data-ds-offer] { display: grid; gap: 4px; margin-block-start: 8px; }
+      [data-ds-offer] > strong { padding-inline: 20px; font-size: 13px; }
       [data-ds-offer] a { padding: 8px 12px; border-radius: 10px; color: inherit; font-size: 15px; font-weight: 700; }
+      [data-ds-offer]:has(> strong) { margin-block: 0 8px; }
+      [data-ds-offer] > strong ~ a { margin-inline: 8px; }
       [data-ds-offer] a:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+      [data-ds-offer] a:focus-visible { outline: 2px solid var(--doc-tree-icon); outline-offset: -2px; }
     </style>`;
 }

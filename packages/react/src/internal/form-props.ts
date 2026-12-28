@@ -24,17 +24,23 @@ const focusInside = (id: string) => {
   if (field) showWhole(field);
 };
 
-/** Alanın formdaki yeri: formun o ada yazdığı hata alanın sonucu olur, değer değişince form haberdar olur. */
-export function useFormProps<P extends FormBound>(props: P): P & { id: string } {
+/**
+ * Alanın formdaki yeri: formun o ada yazdığı hata alanın sonucu olur, değer değişince form haberdar olur.
+ * Adı olmayan alanı form kimliğiyle tanır: boş kalan zorunlu alan ve yarım yazılan tarih onu yine durdurur.
+ * `formKey` bu iki addır; alanın köküne `data-field` olarak yazılır, formun dışında yoktur.
+ */
+export function useFormProps<P extends FormBound>(props: P): P & { id: string; formKey?: string | undefined } {
   const auto = useId();
   const id = props.id ?? auto;
   const wrong = useWrongStatus();
-  const { error, changed } = useFormError(props.name, () => focusInside(id), props.label);
+  const formKey = props.name ?? id;
+  const { error, changed } = useFormError(formKey, () => focusInside(id), props.label);
   return {
     ...props,
     id,
     ...(error && { status: wrong, message: error }),
     ...(changed && {
+      formKey,
       onChange: (value: never) => {
         changed();
         props.onChange?.(value);

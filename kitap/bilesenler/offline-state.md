@@ -16,7 +16,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/offline-state--belge) |
+| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/offline-state--belge) |
 
 ## Ne zaman kullanılır
 
@@ -148,7 +148,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | Durum | Ne olur |
 | --- | --- |
 | **Boylar** | `md` kartın içindir. `full` ekranın yerine geçer ve kendi zeminini getirir, `SafeAreaScreen` içine konmaz. Buton dar kapta altta durur. |
-| **Başka bir neden** | Bağlantı varken içerik gelmediyse hazır başlık yanlış olur. `title` ne olduğunu söyler: "This game did not open." |
+| **Başka bir neden** | Bağlantı varken içerik gelmediyse hazır başlık yanlış olur. `title` ne olduğunu söyler: "This game did not open." `icon` da kopuk bağlantıyı değil gelmeyen işi gösterir. |
 | **Denerken** | `retrying` verilince buton bekler, ikinci dokunuş sayılmaz. Ekranda başka hiçbir şey yerinden oynamaz. |
 | **Bağlantı gelince** | Ekranı uygulama değiştirir. Çocuğun butona basmasını beklemeden içerik açılmalı. |
 | **Kitle** | Çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur. |
@@ -299,6 +299,7 @@ export default function Example({ load = () => new Promise<boolean>((done) => se
 | `onRetry` (zorunlu) | `() => void` |  | “Try again” butonuna basılınca çalışır. |
 | `title` | `string` |  | Verilmezse "No internet right now." |
 | `description` | `string` |  | Bağlantı olmadan yapılabilecek şey: "Your stamps are still here." |
+| `icon` | `IconData` | `WifiOffIcon` | Bağlantı varken gelmeyen içeriğin ikonu: oyunda `GamepadIcon`. Verilmezse kopuk bağlantı ikonu durur. |
 | `retrying` | `boolean` | `false` | Yeniden denenirken `true`. |
 | `size` | `'md' \| 'full'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 

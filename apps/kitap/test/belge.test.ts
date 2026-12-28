@@ -117,6 +117,10 @@ test('Storybook aramasında Türkçe söz bileşeni bulur', () => {
   assert.ok(found('dosya yükle').includes('FileUpload'), 'iki söz birlikte aranır');
   assert.deepEqual(found('zürafa'), []);
   assert.deepEqual(found('  '), []);
+  // Storybook da bir şey bulduysa öneri ancak söz tam yazılınca gelir: İngilizce "list" yazana Select önerilmez.
+  const whole = (query: string) => suggest(query, words, true).map(([, name]) => name);
+  assert.ok(whole('açılır liste').includes('Select'));
+  assert.ok(!whole('list').includes('Select'));
 });
 
 test('token izinde her iç parçanın Türkçe adı var, aynı adı alan ikincisi numaralanır', () => {

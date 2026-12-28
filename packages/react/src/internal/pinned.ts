@@ -22,38 +22,40 @@ export const toTop = (part: Element) => scrollerOf(part).scrollTo({ top: 0, beha
  * Aşağıdaki üçü `scrollIntoView` kullanmaz: o, çerçevede duran bir ekranla birlikte çerçevenin durduğu sayfayı da kaydırır.
  * Burada yalnızca parçanın kendi kutusu kayar.
  */
+/** Parça kutunun görünen yerine göre nerede? `above` eksiyse başı, `below` artıysa sonu görünmüyor; kendi `scroll-margin`'i (odak halkası) da sayılır. */
 function placeIn(scroller: HTMLElement, part: Element) {
-  const { top, bottom, height } = part.getBoundingClientRect();
+  const box = scroller === document.documentElement ? { top: 0, height: 0 } : scroller.getBoundingClientRect();
+  // Açılırken küçük duran panel, varacağı boyda ölçülür.
+  const scale = box.height / scroller.offsetHeight || 1;
+  const [top, bottom] = (['top', 'bottom'] as const).map((side) => (part.getBoundingClientRect()[side] - box.top) / scale) as [number, number];
   const { scrollPaddingBlockStart, scrollPaddingBlockEnd } = getComputedStyle(scroller);
-  const start = (scroller === document.documentElement ? 0 : scroller.getBoundingClientRect().top) + (parseFloat(scrollPaddingBlockStart) || 0);
-  const end = start + scroller.clientHeight - (parseFloat(scrollPaddingBlockStart) || 0) - (parseFloat(scrollPaddingBlockEnd) || 0);
-  return { top, bottom, height, start, end };
+  const { scrollMarginBlockStart, scrollMarginBlockEnd } = getComputedStyle(part);
+  const px = (value: string) => parseFloat(value) || 0;
+  const start = px(scrollPaddingBlockStart);
+  const end = scroller.clientHeight - px(scrollPaddingBlockEnd);
+  return { above: top - px(scrollMarginBlockStart) - start, below: bottom + px(scrollMarginBlockEnd) - end, middle: (top + bottom - start - end) / 2 };
 }
 const moveBy = (scroller: HTMLElement, by: number) => scroller.scrollTo({ top: scroller.scrollTop + by, behavior: 'instant' });
 
 /** Başı yukarıda kalan parçayı başından gösterir, üstünde kendi `scroll-margin`'i kadar yer bırakır. Başı görünüyorsa hiçbir şey oynamaz. */
 export function toStart(part: Element) {
   const scroller = scrollerOf(part);
-  const { top, start } = placeIn(scroller, part);
-  const above = parseFloat(getComputedStyle(part).scrollMarginBlockStart) || 0;
-  if (top - above < start) moveBy(scroller, top - above - start);
+  const { above } = placeIn(scroller, part);
+  if (above < 0) moveBy(scroller, above);
 }
 
 /** Parçanın bütününü görünür yere getirir, altında `scroll-margin`'i kadar yer bırakır. Sığmayanın başı görünür. */
 export function showWhole(part: Element) {
   const scroller = scrollerOf(part);
-  const { top, bottom, start, end } = placeIn(scroller, part);
-  const { scrollMarginBlockStart, scrollMarginBlockEnd } = getComputedStyle(part);
-  const below = bottom + (parseFloat(scrollMarginBlockEnd) || 0) - end;
-  const above = top - (parseFloat(scrollMarginBlockStart) || 0) - start;
+  const { above, below } = placeIn(scroller, part);
   if (below > 0 || above < 0) moveBy(scroller, Math.min(Math.max(0, below), above));
 }
 
-/** Bütünüyle görünmeyen parçayı ortaya getirir. Görünüyorsa hiçbir şey oynamaz. */
+/** Kendisi ya da odak halkası bütünüyle görünmeyen parçayı ortaya getirir. Görünüyorsa hiçbir şey oynamaz. */
 export function showInMiddle(part: Element) {
   const scroller = scrollerOf(part);
-  const { top, bottom, height, start, end } = placeIn(scroller, part);
-  if (top < start || bottom > end) moveBy(scroller, top + height / 2 - (start + end) / 2);
+  const { above, below, middle } = placeIn(scroller, part);
+  if (above < 0 || below > 0) moveBy(scroller, middle);
 }
 
 /**

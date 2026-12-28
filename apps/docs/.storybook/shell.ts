@@ -34,14 +34,17 @@ export function tabTitle(story: { title: string } | undefined, brand: string): s
   return name ? `${name} · ${brand}` : brand;
 }
 
-/** Türkçe sözün karşılığı olan bileşenler: "takvim" → Calendar, DatePicker. Yazılan her söz, bileşenin sözlerinden birinin başını tutar; önde duran söz önce gelir. */
-export function suggest(query: string, words: Shell['words']): Shell['words'] {
+/**
+ * Türkçe sözün karşılığı olan bileşenler: "takvim" → Calendar, DatePicker. Yazılan her söz, bileşenin sözlerinden birinin başını tutar; önde duran söz önce gelir.
+ * `whole`: söz sonuna kadar yazılmış olmalı. "list" İngilizcedir, "liste" Türkçe.
+ */
+export function suggest(query: string, words: Shell['words'], whole = false): Shell['words'] {
   const asked = fold(query).split(/\s+/).filter(Boolean);
   if (asked.length === 0) return [];
   return words
     .flatMap((row) => {
       const own = fold(row[2]).split(/\s+/);
-      const places = asked.map((one) => own.findIndex((word) => word.startsWith(one)));
+      const places = asked.map((one) => own.findIndex((word) => (whole ? word === one : word.startsWith(one))));
       return places.includes(-1) ? [] : [{ row, place: Math.min(...places) }];
     })
     .sort((a, b) => a.place - b.place)
@@ -52,24 +55,30 @@ export function suggest(query: string, words: Shell['words']): Shell['words'] {
 type Reader = Pick<API, 'getCurrentStoryData' | 'getData' | 'selectStory'>;
 const field = () => document.querySelector<HTMLInputElement>('#storybook-explorer-searchfield');
 
-/** Storybook yalnızca İngilizce adlarda arar. Hiçbir şey bulamayınca yazılan Türkçe sözün bileşenleri aynı yerde bağlantı olarak gelir. */
+const maybe = 'Bunlardan biri olabilir';
+
+/**
+ * Storybook yalnızca İngilizce adlarda arar; yazılan Türkçe sözün bileşenleri bağlantı olarak gelir.
+ * Hiçbir şey bulunamadıysa o yazının altında, benzer harfli başka şeyler bulunduysa listenin üstünde: "açılır liste" → Select.
+ */
 function offer(api: Reader, words: Shell['words']): void {
-  const box = document.querySelector('[role="listbox"] > li > div > strong')?.parentElement;
-  const title = box?.querySelector('strong')?.firstChild;
-  if (!box || !title) return;
-  const found = suggest(field()?.value ?? '', words).flatMap(([id, name]) => {
+  const results = document.querySelector('[role="listbox"]');
+  const empty = results?.querySelector(':scope > li > div > strong')?.firstChild;
+  const seen = [...(results?.querySelectorAll('.search-result-item--label > :first-child') ?? [])].map((label) => label.textContent);
+  const found = suggest(results ? (field()?.value ?? '') : '', words, !empty).flatMap(([id, name]) => {
     const page = [`${id}--belge`, `${id}--overview`].find((one) => api.getData(one));
-    return page ? [{ page, name }] : [];
+    return page && !seen.includes(name) ? [{ page, name }] : [];
   });
-  const text = found.length ? 'Bunlardan biri olabilir' : 'Bulunamadı';
-  if (title.nodeValue !== text) title.nodeValue = text;
-  const old = box.querySelector('[data-ds-offer]');
+  const text = found.length ? maybe : 'Bulunamadı';
+  if (empty && empty.nodeValue !== text) empty.nodeValue = text;
+  const old = document.querySelector('[data-ds-offer]');
   const pages = found.map(({ page }) => page).join(' ');
   if ((old?.getAttribute('data-ds-offer') ?? '') === pages) return;
   old?.remove();
-  if (found.length === 0) return;
-  const list = document.createElement('span');
+  if (!results || found.length === 0) return;
+  const list = document.createElement('div');
   list.setAttribute('data-ds-offer', pages);
+  if (!empty) list.append(Object.assign(document.createElement('strong'), { textContent: maybe }));
   for (const { page, name } of found) {
     const link = document.createElement('a');
     link.href = `?path=/${page.endsWith('--belge') ? 'docs' : 'story'}/${page}`;
@@ -83,7 +92,8 @@ function offer(api: Reader, words: Shell['words']): void {
     });
     list.append(link);
   }
-  box.append(list);
+  if (empty) empty.parentElement!.parentElement!.append(list);
+  else results.before(list);
 }
 
 /** Storybook iki yeri de her gezinmede yeniden yazar. Bu yüzden değişince bir daha bakılır; aynı değeri yazmak yeni bir değişiklik doğurmaz. */
@@ -105,6 +115,6 @@ export function dressShell(api: Reader, { name: brand, words }: Pick<Shell, 'nam
     if (event.target === field()) setTimeout(() => offer(api, words));
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' && event.target === field()) document.querySelector<HTMLElement>('[data-ds-offer] a')?.click();
+    if (event.key === 'Enter' && event.target === field()) document.querySelector<HTMLElement>('[role="listbox"] [data-ds-offer] a')?.click();
   });
 }

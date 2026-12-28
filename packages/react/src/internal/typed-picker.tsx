@@ -39,7 +39,7 @@ export function TypedPicker({ value, defaultValue, onChange, read, write, refuse
   const [isOpen, setOpen] = useState(use(PreviewContext));
   const button = useRef<HTMLElement>(null);
   const panel = useId();
-  const typed = useTypedValue({ name, value, defaultValue, onChange: given.onChange, read, write, refuse, invalid: messages.invalid, wrong: useWrongStatus(), say: useAfterPress() });
+  const typed = useTypedValue({ name: given.formKey, value, defaultValue, onChange: given.onChange, read, write, refuse, invalid: messages.invalid, wrong: useWrongStatus(), say: useAfterPress() });
   const field = { ...given, ...typed.result(given) };
   const { ids, aria } = useField(field);
   const close = () => setOpen(false);

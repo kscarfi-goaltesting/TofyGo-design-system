@@ -101,7 +101,7 @@ export function Select({ options, value, defaultValue = null, onChange, placehol
       </FieldShell>
     );
   return (
-    <AriaSelect className={cx('ds-wide', className)} aria-labelledby={ids.label} name={name} form={form} isRequired={required} value={chosen} defaultValue={chosen} onChange={(key) => key !== null && choose(String(key))} isOpen={isOpen} onOpenChange={setOpen}>
+    <AriaSelect data-field={field.formKey} className={cx('ds-wide', className)} aria-labelledby={ids.label} name={name} form={form} isRequired={required} value={chosen} defaultValue={chosen} onChange={(key) => key !== null && choose(String(key))} isOpen={isOpen} onOpenChange={setOpen}>
       <div role="presentation" onPointerDownCapture={() => (pointed.current = !isOpen)} onKeyDownCapture={type}>
         <FieldShell {...field} ids={ids}>
           <FieldBox {...box}>

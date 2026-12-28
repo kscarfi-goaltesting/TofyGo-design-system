@@ -210,7 +210,7 @@ async function poster(page: Page, story: string, theme: Theme, native: boolean, 
       shown = height;
     }
     // Cevaptan sonra odak butona gider ve klavyede olduğu gibi halkası görünür. Dokunan çocuk o halkayı görmez.
-    if (min === max) await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
+    if (min === max || story.startsWith('feedback-bar--')) await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
     await save(page, () => page.screenshot({ animations: 'disabled' }), `kapak/${named(`${story}${ending}`, theme)}`);
   }
 }

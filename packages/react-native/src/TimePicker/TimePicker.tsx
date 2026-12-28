@@ -30,7 +30,7 @@ export function TimePicker({ value, defaultValue, onChange, min, max, step = 30,
   const input = useFieldInput({ ref, disabled, readOnly });
   const given = useFormProps({ ...shell, onChange }, input.focus);
   const typed = useTypedValue({
-    name: given.name,
+    name: given.formKey,
     wrong: useWrongStatus(),
     value,
     defaultValue,

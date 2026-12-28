@@ -86,7 +86,24 @@ describe('hazır alan forma adıyla bağlanır', () => {
     expect(changed).toHaveBeenLastCalledWith('mine');
   });
 
-  it('formun dışında ve adı olmayan alanda hiçbir şey değişmez', async () => {
+  it('adı olmayan tarih alanı da forma bağlıdır: olmayan gün formu durdurur, düzelince form gider', async () => {
+    const sent = jest.fn();
+    const { getByTestId, getByText, getByRole } = await render(
+      <T.Form label="Form" onSubmit={sent} actions={<T.Button submit>Send</T.Button>}>
+        <T.DatePicker label="Report day" testID="field" />
+      </T.Form>,
+      { audience: 'adult' },
+    );
+    await type('12/40/2026')({ getByTestId } as Screen);
+    await user.press(getByRole('button', { name: 'Send' }));
+    expect(getByText('Enter the date as MM/DD/YYYY.', { includeHiddenElements: true })).toBeTruthy();
+    expect(sent).not.toHaveBeenCalled();
+    await type('12/23/2026')({ getByTestId } as Screen);
+    await user.press(getByRole('button', { name: 'Send' }));
+    expect(sent).toHaveBeenCalledTimes(1);
+  });
+
+  it('formun dışında alan forma bağlanmaz, adı olmayan alana başkasının hatası yazılmaz', async () => {
     const { scope } = scopeOf({ mine: 'Fix this.' });
     const { getByText, queryByText } = await render(
       <>

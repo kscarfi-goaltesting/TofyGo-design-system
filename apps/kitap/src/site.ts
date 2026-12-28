@@ -72,6 +72,19 @@ async function ready(box: HTMLElement, frame: HTMLIFrameElement, focus: boolean)
   box.dataset.hal = 'hazir';
   if (focus) frame.focus();
 }
+/** Storybook kitabın temasıyla açılır: koyu okuyan kişi orada da koyu görür. */
+for (const press of ['click', 'auxclick'])
+  document.addEventListener(
+    press,
+    ({ target }) => {
+      const link = target instanceof Element && target.closest<HTMLAnchorElement>('a[href*="/storybook/"], a[href*="/native/"]');
+      if (!link) return;
+      const to = new URL(link.href);
+      to.searchParams.set('globals', `theme:${isDark() ? 'dark' : 'light'}`);
+      link.href = to.href;
+    },
+    true,
+  );
 function retheme(): void {
   for (const frame of all<HTMLIFrameElement>('.canli iframe')) frame.src = frame.src.replace(/theme:\w+/, `theme:${isDark() ? 'dark' : 'light'}`);
 }

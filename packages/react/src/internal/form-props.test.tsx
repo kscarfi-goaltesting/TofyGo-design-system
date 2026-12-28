@@ -84,7 +84,66 @@ describe('hazır alan forma adıyla bağlanır', () => {
     expect(changed).toHaveBeenLastCalledWith('mine');
   });
 
-  it('formun dışında ve adı olmayan alanda hiçbir şey değişmez', async () => {
+  /** Zorunlu olabilen her alan. */
+  const needed: Record<string, (props: { name?: string | undefined }) => ReactElement> = {
+    TextField: (props) => <T.TextField {...props} required label="Field" />,
+    Textarea: (props) => <T.Textarea {...props} required label="Field" />,
+    PasswordField: (props) => <T.PasswordField {...props} required label="Field" />,
+    NumberInput: (props) => <T.NumberInput {...props} required label="Field" />,
+    PinInput: (props) => <T.PinInput {...props} required label="Field" />,
+    DatePicker: (props) => <T.DatePicker {...props} required label="Field" />,
+    DateRangePicker: (props) => <T.DateRangePicker {...props} required label="Field" />,
+    TimePicker: (props) => <T.TimePicker {...props} required label="Field" />,
+    TagInput: (props) => <T.TagInput {...props} required label="Field" />,
+    Combobox: (props) => <T.Combobox {...props} required label="Field" options={options} />,
+    Select: (props) => <T.Select {...props} required label="Field" options={options} />,
+    MultiSelect: (props) => <T.MultiSelect {...props} required label="Field" options={options} />,
+    RadioGroup: (props) => <T.RadioGroup {...props} required label="Field" options={options} />,
+    Checkbox: (props) => <T.Checkbox {...props} required label="Field" />,
+  };
+  it.each(Object.keys(needed).flatMap((component) => [[component, 'mine'], [component, undefined]] as const))('%s zorunlu ve boşken form gönderilmez, cümle altında yazar, odak alana gider (adı: %s)', async (component, name) => {
+    const sent = vi.fn();
+    const { container, getByRole } = await render(
+      <T.Form label="Form" onSubmit={sent} actions={<T.Button submit>Send</T.Button>}>
+        {needed[component]!({ name })}
+      </T.Form>,
+      { audience: 'adult' },
+    );
+    await getByRole('button', { name: 'Send' }).click();
+    expect(sent).not.toHaveBeenCalled();
+    const field = container.querySelector('.ds-form [data-field]')!;
+    await expect.poll(() => field.textContent).toContain('Fill this in.');
+    expect(field.contains(document.activeElement)).toBe(true);
+    expect(container.querySelector('.ds-error-summary')).toBeNull();
+  });
+
+  it('adı olmayan tarih alanı da forma bağlıdır: olmayan gün formu durdurur, değişen alan "Saved" sözünü kaldırır', async () => {
+    const sent = vi.fn(async () => {});
+    const { container, getByRole, getByText } = await render(
+      <T.Form label="Form" onSubmit={sent} actions={<T.Button submit>Send</T.Button>}>
+        <T.DateRangePicker label="Term" />
+      </T.Form>,
+      { audience: 'adult' },
+    );
+    const first = container.querySelector('input')!;
+    const send = getByRole('button', { name: 'Send' });
+    await userEvent.fill(first, '12/40/2026');
+    // Alandan doğrudan butona basılır: cümle basış bitince gelir, form onu beklemeden durur.
+    await send.click();
+    await expect.element(getByText('Enter the date as MM/DD/YYYY.')).toBeVisible();
+    expect(sent).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(first);
+
+    await userEvent.fill(first, '12/01/2026');
+    await userEvent.fill(container.querySelectorAll('input')[1]!, '12/23/2026');
+    await send.click();
+    await expect.element(getByText('Saved.')).toBeVisible();
+    await userEvent.fill(first, '12/02/2026');
+    await userEvent.click(document.body);
+    await expect.poll(() => container.textContent).not.toContain('Saved.');
+  });
+
+  it('formun dışında alan forma bağlanmaz, adı olmayan alana başkasının hatası yazılmaz', async () => {
     const { scope } = scopeOf({ mine: 'Fix this.' });
     const { container, getByText } = await render(
       <>
@@ -96,5 +155,6 @@ describe('hazır alan forma adıyla bağlanır', () => {
     );
     await expect.element(getByText('Own words.')).toBeVisible();
     expect(container.textContent).not.toContain('Fix this.');
+    expect(container.querySelectorAll('[data-field]')).toHaveLength(1);
   });
 });

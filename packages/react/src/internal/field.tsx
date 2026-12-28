@@ -44,6 +44,8 @@ export function useStatusRules(status: FieldProps['status'], message: string | u
 
 export interface FieldShellProps extends FieldText {
   ids: ReturnType<typeof useField>['ids'];
+  /** Alanın formdaki adı (`useFormProps`). */
+  formKey?: string | undefined;
   /** Birden çok girişi olan alan: etiket `label` değil, grubun adıdır. */
   group?: boolean | undefined;
   /** Mesajın sağında duran kısa yazı. Örnek: kalan karakter. */
@@ -92,9 +94,9 @@ export function FieldLabel({ optional, children, ref, ...label }: ComponentProps
 }
 
 /** Bütün alanların ortak iskeleti: etiket, açıklama, kutu, sonuç cümlesi. */
-export function FieldShell({ ids, group, label, hideLabel, description, message, status, optional, aside, hug, className, children, ref }: FieldShellProps) {
+export function FieldShell({ ids, formKey, group, label, hideLabel, description, message, status, optional, aside, hug, className, children, ref }: FieldShellProps) {
   return (
-    <div ref={ref} className={cx('ds-field', !hug && 'ds-wide', className)}>
+    <div ref={ref} data-field={formKey} className={cx('ds-field', !hug && 'ds-wide', className)}>
       <FieldLabel id={ids.label} htmlFor={group ? undefined : ids.control} optional={optional} className={hideLabel ? 'ds-hidden' : 'ds-field__label'}>
         {label}
       </FieldLabel>
