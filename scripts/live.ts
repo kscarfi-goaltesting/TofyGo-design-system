@@ -64,18 +64,37 @@ const doors: [name: string, path: string, words: string][] = [
   ['React Native önizlemesi', 'native/?path=/story/ekranlar-soru--default', 'What is the talk about?'],
   ...(proposals ? [['Öneriler', 'oneriler/', 'Öneriler'] satisfies [string, string, string]] : []),
 ];
-for (const [name, path, words] of doors) {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const looks = [{ width: 1280, height: 900, colorScheme: 'light' }, { width: 390, height: 844, colorScheme: 'dark' }] as const;
+for (const [door, path, words] of doors) for (const { width, height, colorScheme } of looks) {
+  const name = `${door}, ${width} px, ${colorScheme === 'dark' ? 'koyu' : 'açık'}`;
+  const page = await browser.newPage({ viewport: { width, height }, colorScheme });
   const broken = new Set<string>();
   page.on('pageerror', (error) => broken.add(error.message));
   page.on('response', (response) => { if (response.status() >= 400) broken.add(`${response.status()} ${response.url()}`); });
   try {
-    await page.goto(`${base}/${path}`);
-    // Storybook'ta menü dışarıda, sayfanın kendisi çerçevenin içindedir.
+    // Storybook'ta menü dışarıda, sayfanın kendisi çerçevenin içindedir. Temasını cihazdan değil, kitaptaki bağlantı gibi adresten alır.
     const storybook = /^(?:storybook|native)\//.test(path);
+    await page.goto(`${base}/${path}${storybook ? `${path.includes('?') ? '&' : '?'}globals=theme:${colorScheme}` : ''}`);
     await (storybook ? page.frameLocator('#storybook-preview-iframe') : page).getByText(words, { exact: true }).first().waitFor({ timeout: 60_000 });
-    if (storybook) await page.locator('#storybook-explorer-tree [data-item-id]').first().waitFor({ timeout: 30_000 });
+    // Telefon eninde menü bir çekmecededir.
+    if (storybook && width > 600) await page.locator('#storybook-explorer-tree [data-item-id]').first().waitFor({ timeout: 30_000 });
     await page.waitForTimeout(1500);
+    const inside = storybook ? page.frames().find((frame) => frame.name() === 'storybook-preview-iframe')! : page.mainFrame();
+    const { ground, empty, fonts } = await inside.evaluate(async () => {
+      await document.fonts.ready;
+      // Zemin, ekranın ortasından yukarı doğru ilk boyalı kutudur.
+      let element = document.elementFromPoint(4, innerHeight / 2);
+      while (element && getComputedStyle(element).backgroundColor === 'rgba(0, 0, 0, 0)') element = element.parentElement;
+      return {
+        ground: (getComputedStyle(element ?? document.body).backgroundColor.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number),
+        empty: [...document.images].filter((image) => image.complete && !image.naturalWidth && image.checkVisibility()).map((image) => image.currentSrc || image.src),
+        fonts: [...document.fonts].filter(({ status }) => status === 'loaded').length,
+      };
+    });
+    const bright = ground.length === 3 && ground.reduce((sum, value) => sum + value, 0) > 384;
+    if (bright !== (colorScheme === 'light')) problems.push(`${name}: zemin rgb(${ground.join(', ')}), cihazın temasına uymuyor`);
+    if (!fonts) problems.push(`${name}: hiçbir font yüklenmedi`);
+    for (const address of empty) problems.push(`${name}: görsel boş: ${address}`);
     console.log(`✓ ${name} tarayıcıda açılıyor: "${words}"`);
   } catch (error) {
     problems.push(`${name} tarayıcıda açılmadı: ${(error as Error).message.split('\n')[0]}`);

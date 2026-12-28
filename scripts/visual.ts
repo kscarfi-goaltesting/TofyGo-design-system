@@ -9,7 +9,7 @@ import { parseArgs } from 'node:util';
 import pixelmatch from 'pixelmatch';
 import type { Page } from 'playwright';
 import { PNG } from 'pngjs';
-import { chromium, chromiumOptions } from './lib/browser.ts';
+import { chromium, chromiumOptions, steadyWindow } from './lib/browser.ts';
 import { root } from './lib/site.ts';
 
 interface Image { width: number; height: number; data: Buffer }
@@ -70,6 +70,7 @@ const problems: string[] = [];
 let written = 0;
 await Promise.all(Array.from({ length: Number(values.jobs) }, async () => {
   const context = await browser.newContext({ reducedMotion: 'reduce', timezoneId: 'Europe/Istanbul', locale: 'en-US' });
+  await steadyWindow(context);
   const page = await context.newPage();
   // Takvim ve "bugün" her gün aynı günü göstersin.
   await page.clock.setFixedTime(new Date('2026-12-24T09:00:00+03:00'));

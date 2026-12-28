@@ -11,7 +11,7 @@ import { dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { Browser, Locator, Page } from 'playwright';
 import { PNG } from 'pngjs';
-import { chromium, chromiumOptions } from '../../../scripts/lib/browser.ts';
+import { chromium, chromiumOptions, steadyWindow } from '../../../scripts/lib/browser.ts';
 import type { ComponentDoc } from '../../docs/src/doc.ts';
 import { components, root } from '../../../scripts/lib/components.ts';
 import { serve } from '../../../scripts/lib/serve.ts';
@@ -305,7 +305,11 @@ if (options.eksik) jobs.splice(0, jobs.length, ...jobs.filter(({ files }) => fil
 jobs.sort((a, b) => Number(a.native ?? false) - Number(b.native ?? false));
 
 async function worker(browser: Browser, next: () => Job | undefined): Promise<void> {
-  const fresh = () => browser.newPage({ viewport: { width: 800, height: 900 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+  const fresh = async () => {
+    const page = await browser.newPage({ viewport: { width: 800, height: 900 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+    await steadyWindow(page);
+    return page;
+  };
   let page = await fresh();
   for (let job = next(); job; job = next()) {
     for (let turn = 1; ; turn++) {

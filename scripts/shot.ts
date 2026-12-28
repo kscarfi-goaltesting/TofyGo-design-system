@@ -6,7 +6,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { chromium, chromiumOptions } from './lib/browser.ts';
+import { chromium, chromiumOptions, steadyWindow } from './lib/browser.ts';
 import { previewOf } from './lib/preview.ts';
 
 const { values: o, positionals: stories } = parseArgs({
@@ -40,6 +40,7 @@ for (const story of stories) {
   for (const width of widths) {
     for (const theme of themes) {
       const page = await browser.newPage({ viewport: { width, height: 700 }, deviceScaleFactor: 1 });
+      await steadyWindow(page);
       const problems: string[] = [];
       page.on('pageerror', (error: Error) => problems.push(error.message));
       page.on('console', (message: { type(): string; text(): string }) => message.type() === 'error' && !message.text().includes('404') && problems.push(message.text()));

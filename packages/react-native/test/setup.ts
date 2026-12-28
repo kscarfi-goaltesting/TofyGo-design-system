@@ -13,3 +13,7 @@ jest.mock('lottie-react-native', () => {
   };
   return { __esModule: true, default: Lottie };
 });
+
+// Durum çubuğu bekleyen işini modülde tutar. Sahte saatle kurulan işi gerçek saatle silmek Node'un kuyruğunu bozar: sonraki test hiç bitmez.
+const { StatusBar } = jest.requireActual<typeof import('react-native')>('react-native');
+Object.assign(StatusBar, { _updatePropsStack: () => {} });

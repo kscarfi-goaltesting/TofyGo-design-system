@@ -144,8 +144,9 @@ export function useCharacterStage(options: CharacterStageOptions): CharacterStag
   const { next, endedAt } = state;
   useEffect(() => {
     if (next === null || endedAt === null) return;
-    const left = Math.max(0, endedAt + timing.characterBreath - clock.now());
-    const timer = clock.setTimeout(() => send({ type: 'breathed', at: clock.now() }), left);
+    const due = endedAt + timing.characterBreath;
+    // Zamanlayıcı saatten bir milisaniye erken çalabilir. Nefes yine bitmiştir: yoksa karakter takılır, onu bekleyen uygulama da.
+    const timer = clock.setTimeout(() => send({ type: 'breathed', at: Math.max(due, clock.now()) }), Math.max(0, due - clock.now()));
     return () => clock.clearTimeout(timer);
   }, [next, endedAt, clock, send]);
 

@@ -1,12 +1,16 @@
 # İkonlar
 
-Pakette 225 ikon var. Hepsi dolu lekedir, tek renktir ve en küçük boyu 24 px'tir.
+Hepsi dolu lekedir, tek renktir ve en küçük boyu 24 px'tir.
+
+<!-- ds:begin ikon-kaynaklari -->
+Pakette 227 ikon var; 63 tanesinin kendi küçük hareketi var.
 
 | Kaynak | Sayı | Ne zaman kullanılır |
-|---|---:|---|
-| TofyGo | 20 | Her zaman önce bunlar. Markanın 19 çizimi değişmeden durur. "Henüz değil", yeniden çiziminin sakin hareketli hâlidir: şekli aynı, adı ve hareketi ayrıdır. |
+| --- | --- | --- |
+| TofyGo | 20 | Her zaman önce bunlar. Markanın 19 çizimi değişmeden durur. "Henüz değil", yeniden çiziminin sakin hareketli hâlidir: şekli aynı, adı ve hareketi ayrıdır |
 | Solar Bold | 156 | Markada karşılığı olmayan genel işler |
-| Yeni çizim | 49 | Solar'da olmayan ya da ince kalan işaretler: ok, artı, arama, mikrofon, pati izi, pasaport damgası |
+| Yeni çizim | 51 | Solar'da olmayan ya da ince kalan işaretler: ok, artı, arama, mikrofon, pati izi, pasaport damgası |
+<!-- ds:end -->
 
 Bütün ikonları açık ve koyu temada tek sayfaya basmak için: `pnpm icons:sheet`.
 
@@ -31,7 +35,7 @@ import { ListenIcon } from '@tofygo/icons';
 
 ## Hareket
 
-Dokuz hareket var. Hepsi en çok 420 ms sürer ve bir kez oynar. Azaltılmış harekette ikon yerinde durur.
+Her hareket en çok 420 ms sürer ve bir kez oynar. Azaltılmış harekette ikon yerinde durur.
 
 | Hareket | Ne olur | İkonlar |
 |---|---|---|
@@ -44,6 +48,8 @@ Dokuz hareket var. Hepsi en çok 420 ms sürer ve bir kez oynar. Azaltılmış h
 | `download` | Ok kalkar, tablaya basar | indir |
 | `toggle` | Ok yarım tur döner ve orada kalır | aşağı ok |
 | `select` | İkon kalkar, basar, oturur | sekme ve kart ikonları |
+| `thump` | Kutu bir kez basar, pes bir vuruş gibi | hoparlör kutusu |
+| `vibrate` | Telefon bir kez basar, izi iki yana açılır | titreşim |
 
 ```tsx
 <Icon icon={ListenIcon} playing={isPlaying} />  {/* sürerken döner */}
@@ -52,7 +58,7 @@ Dokuz hareket var. Hepsi en çok 420 ms sürer ve bir kez oynar. Azaltılmış h
 
 Hareketin verisi `packages/icons/src/motion.ts` içindedir. İki kütüphane de aynı veriyi okur.
 
-60 ikonun kendi başına oynayan dosyası da var: `packages/icons/generated/svg/live/`. İçinde betik yoktur, en çok 5 saniye oynar ve durur. Sayfaya şöyle koy:
+Hareketi olan her ikonun kendi başına oynayan dosyası da var: `packages/icons/generated/svg/live/`. İçinde betik yoktur, en çok 5 saniye oynar ve durur. Sayfaya şöyle koy:
 
 ```html
 <picture>

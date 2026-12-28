@@ -93,6 +93,14 @@ Gereken paketlerin hepsi Expo Go 58 içinde var. Biz kendi derlememizde deniyoru
 
 <details>
 
+<summary>React Native testim süre sınırına takılıyor. Neden?</summary>
+
+Aynı dosyada sahte ve gerçek saat karışmış olabilir: React Native’in durum çubuğu bekleyen işini testler arasında taşır. Dosyanın bütününde tek saat kullanın, ya hep `jest.useFakeTimers()` ya hiç.
+
+</details>
+
+<details>
+
 <summary>Kuralları bir araç denetleyebilir mi?</summary>
 
 Evet, `@tofygo/lint`. Elle yazılan rengi, olmayan token’ı ve çocuğa söylenmeyen sözü yakalar. [Kurulum](kurulum.md) sayfasında.

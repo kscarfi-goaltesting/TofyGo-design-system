@@ -104,20 +104,23 @@ describe('SafeAreaScreen', () => {
     }
   });
 
-  it('saat ve pil marka zemininde okunan renge geçer, öteki zeminde uygulamanın verdiği renk kalır', async () => {
+  it('saat ve pil marka zemininde okunan renge geçer, öteki zeminde kökün verdiği renk kalır', async () => {
     const colored = jest.spyOn(StatusBar, 'pushStackEntry');
     const screen = (tone?: 'brand' | 'accent' | 'calm') => (
       <SafeAreaScreen tone={tone}>
         <Text>Istanbul</Text>
       </SafeAreaScreen>
     );
+    const colors = () => colored.mock.calls.splice(0).map(([entry]) => entry.barStyle);
     await render(screen());
     await render(screen('calm'));
-    expect(colored).not.toHaveBeenCalled();
+    expect(colors()).toEqual(['dark-content', 'dark-content']);
+    await render(screen(), { theme: 'dark' });
+    expect(colors()).toEqual(['light-content']);
     await render(screen('brand'));
-    expect(colored).toHaveBeenLastCalledWith(expect.objectContaining({ barStyle: 'light-content' }));
-    await render(screen('accent'));
-    expect(colored).toHaveBeenLastCalledWith(expect.objectContaining({ barStyle: 'dark-content' }));
+    expect(colors()).toEqual(['dark-content', 'light-content']);
+    await render(screen('accent'), { theme: 'dark' });
+    expect(colors()).toEqual(['light-content', 'dark-content']);
     colored.mockRestore();
   });
 

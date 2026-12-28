@@ -42,11 +42,13 @@ describe('CityWindow', () => {
   });
 
   it('şehre girilirken ad silinir: büyüyen yazı pencerenin kenarında kesilmez', async () => {
+    // Amblemi yazıya yer bırakmayan markada ad hep altta durur, pencereyle büyümez.
+    if (!windowLabel) return;
     const { button, getAllByText } = await show(600, () => {});
     /** Pencerenin içindeki adın kutusu: adı ölçen görünmez kopyayı da o taşır. */
     const label = () => styleOf(getAllByText('London', { includeHiddenElements: true })[0]!.parent!.parent!);
     // Ad, eni ve boyu ölçülünce görünür.
-    for (const text of getAllByText('London', { includeHiddenElements: true })) await fireEvent(text, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 120, height: 48 } } });
+    for (const text of getAllByText('London', { includeHiddenElements: true })) await fireEvent(text, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 60, height: 24 } } });
     expect(label().opacity).toBeUndefined();
     await fireEvent.press(button);
     expect(label().animationName).toEqual([expect.objectContaining({ to: { opacity: 0 } })]);

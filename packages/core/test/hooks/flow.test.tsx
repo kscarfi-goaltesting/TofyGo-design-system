@@ -297,6 +297,18 @@ describe('useCharacterStage', () => {
     expect(warn).not.toHaveBeenCalled();
   });
 
+  it('zamanlayıcı saatten erken çalsa da nefes biter: karakter takılıp kalmaz', async () => {
+    const real = fakeClock();
+    // Zamanlayıcı ile saat aynı sayaçtan okumaz: Node'da on zamanlayıcıdan biri bir milisaniye erken çalar.
+    const clock = { ...real, setTimeout: (run: () => void, ms: number) => real.setTimeout(run, ms - 1) };
+    const registry = createCharacterStageRegistry();
+    const { result, rerender, act } = await renderHook((motion?: CharacterStageOptions['motion']) => useCharacterStage({ motion: motion ?? 'breathe', registry, clock }), { initialProps: 'hello' });
+    await act(() => result.current.end());
+    await rerender('correct');
+    await act(() => real.advance(1000));
+    expect(result.current).toMatchObject({ phase: 'playing', motion: 'correct' });
+  });
+
   it('arayüz durana kadar bekler, bekleme bitmeden durdurulursa hiç oynamaz', async () => {
     const clock = fakeClock();
     const registry = createCharacterStageRegistry();

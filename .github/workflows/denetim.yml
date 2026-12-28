@@ -93,7 +93,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        adim: [axe-web, axe-native, axe-belge, kitap, kabul, kabul-akis, her, marka-axe --shard 1/2, marka-axe --shard 2/2]
+        # Her iş kendi makinesinde koşar. Uzunlar bölünür: yayın en uzun işi bekler, sınıra dayanan iş yayını durdurur.
+        adim:
+          - axe-web
+          - axe-native --shard 1/2
+          - axe-native --shard 2/2
+          - axe-belge
+          - kitap
+          - kabul
+          - kabul-akis
+          - her --shard 1/2
+          - her --shard 2/2
+          - marka-axe --shard 1/4
+          - marka-axe --shard 2/4
+          - marka-axe --shard 3/4
+          - marka-axe --shard 4/4
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/hazirla
@@ -175,5 +189,5 @@ jobs:
       - run: node scripts/live.ts --commit "$GITHUB_SHA"
       - name: Canlı kitabın sayfaları
         run: node apps/kitap/src/denetim.ts --base "$(node -p "require('./docs/yayin.json').site")"
-      - name: Canlı soru ekranı iki platformda oynanır, araç çubuğu denenir
-        run: node scripts/acceptance.ts --base "$(node -p "require('./docs/yayin.json').site")" --only ekranlar,cubuk --yalniz soru
+      - name: Canlı soru ekranı iki platformda oynanır, araç çubuğu denenir, bütün sesler çalınır
+        run: node scripts/acceptance.ts --base "$(node -p "require('./docs/yayin.json').site")" --only ekranlar,cubuk,studyo --yalniz soru
