@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CloseIcon, ListenIcon } from '@ds/icons';
+import { CloseIcon, ColumnsIcon, ListenIcon } from '@ds/icons';
 import { Button, IconButton, TextField } from '@ds/react';
 import { useTokenMeta } from '../doc/data.ts';
 import { List, PageRules, Table } from '../doc/kit.tsx';
@@ -19,7 +19,7 @@ export function SizingPage() {
   return (
     <Page
       hero={
-        <Hero tone="calm" group="Temeller" title="Boşluk ve boyut">
+        <Hero tone="calm" group="Temeller" title="Boşluk ve boyut" icon={ColumnsIcon}>
           <p>Boşluklar 8'in katıdır. Kontrolün kendi içinde 4, 12 ve 20 de olur.</p>
         </Hero>
       }

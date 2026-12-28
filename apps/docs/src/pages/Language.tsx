@@ -1,6 +1,7 @@
 import { Fragment, useMemo, useState } from 'react';
 import { enMessages, trMessages } from '@ds/core';
 import { AppProvider, AnswerOption, Button, SearchField, Stack, Text, TextField } from '@ds/react';
+import { TranslateIcon } from '@ds/icons';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
@@ -76,7 +77,7 @@ export function LanguagePage() {
   return (
     <Page
       hero={
-        <Hero tone="brand" group="Temeller" title="Dil">
+        <Hero tone="brand" group="Temeller" title="Dil" icon={TranslateIcon}>
           <p>Kısa, sıcak, dürüst. Sekiz yaşındaki çocuk da anlar.</p>
         </Hero>
       }

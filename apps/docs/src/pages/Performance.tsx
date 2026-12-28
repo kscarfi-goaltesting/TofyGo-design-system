@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { characterMotionNames } from '@ds/core';
 import { Button, SegmentedControl } from '@ds/react';
 import manifest from '@ds/motion/manifest.json';
+import { SpeedIcon } from '@ds/icons';
 import phone from '../../../../docs/boyut-telefon.json';
 import sizes from '../../../../docs/boyutlar.json';
 import { kebab } from '../doc/data.ts';
@@ -84,7 +85,7 @@ export function PerformancePage() {
   return (
     <Page
       hero={
-        <Hero tone="success" group="Temeller" title="Performans">
+        <Hero tone="success" group="Temeller" title="Performans" icon={SpeedIcon}>
           <p>Çocuk beklemez. Ekran önce açılır, süs sonra gelir.</p>
         </Hero>
       }

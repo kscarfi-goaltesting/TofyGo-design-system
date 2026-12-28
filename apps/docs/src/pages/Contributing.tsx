@@ -1,3 +1,4 @@
+import { BlocksIcon } from '@ds/icons';
 import { List, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
@@ -7,7 +8,7 @@ export function ContributingPage() {
   return (
     <Page
       hero={
-        <Hero tone="record" title="Katkı">
+        <Hero tone="record" title="Katkı" icon={BlocksIcon}>
           <p>Yeni bir ize yer var. Önce var olana bakın, sonra ekleyin.</p>
         </Hero>
       }

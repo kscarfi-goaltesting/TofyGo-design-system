@@ -1,4 +1,5 @@
 import { enMessages, trMessages } from '@ds/core';
+import { AccessibilityIcon } from '@ds/icons';
 import { List, Table } from '../doc/kit.tsx';
 import { DocLink, Hero, Page, Section } from '../doc/layout.tsx';
 import { gestures, resultText, sayEnglish, sayTurkish, subjects } from './screen-reader.ts';
@@ -11,7 +12,7 @@ export function ScreenReaderPage() {
   return (
     <Page
       hero={
-        <Hero tone="success" group="Temeller" title="Ekran okuyucu denetimi">
+        <Hero tone="success" group="Temeller" title="Ekran okuyucu denetimi" icon={AccessibilityIcon}>
           <p>VoiceOver ve TalkBack ile elle bakılacak liste: ne yapılır, ne duyulur.</p>
         </Hero>
       }

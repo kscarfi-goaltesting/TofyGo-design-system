@@ -1,4 +1,4 @@
-import { ListenIcon } from '@ds/icons';
+import { LightbulbIcon, ListenIcon } from '@ds/icons';
 import { AnswerOption, Button, Card, Heading, Stack, Surface, Text } from '@ds/react';
 import { PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
@@ -16,7 +16,7 @@ export function PrinciplesPage() {
   return (
     <Page
       hero={
-        <Hero tone="accent" group="Temeller" title="İlkeler">
+        <Hero tone="accent" group="Temeller" title="İlkeler" icon={LightbulbIcon}>
           <p>Karar veremediğinizde buraya bakın.</p>
         </Hero>
       }

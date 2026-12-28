@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useState } from 'react';
-import { CheckCircleIcon, CloseCircleIcon, ListenIcon } from '@ds/icons';
+import { CheckCircleIcon, CloseCircleIcon, ListenIcon, PaletteIcon } from '@ds/icons';
 import { AnswerOption, Button, Icon, Select, Stack, Surface, Text, TextField } from '@ds/react';
 import { useTokenMeta, type TokenMeta } from '../doc/data.ts';
 import { CopyTile, List, PageRules, Table } from '../doc/kit.tsx';
@@ -123,7 +123,7 @@ export function ColorPage() {
   return (
     <Page
       hero={
-        <Hero tone="brand" group="Temeller" title="Renk">
+        <Hero tone="brand" group="Temeller" title="Renk" icon={PaletteIcon}>
           <p>Bir ekranda tek renk konuşur, ötekiler susar.</p>
         </Hero>
       }

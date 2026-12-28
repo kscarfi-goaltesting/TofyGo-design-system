@@ -103,6 +103,35 @@
   }
 }
 
+/* Sayfanın kendi damgası, zeminin bir ton yanında ve elle basılmış gibi hafif eğik. Dar sayfada başlığa yer bırakır. */
+.doc-hero__stamp {
+  display: none;
+  place-items: center;
+  align-self: center;
+  rotate: calc(var(--ds-tilt-mark) * 1deg);
+}
+
+.doc-hero__stamp > * {
+  grid-area: 1 / 1;
+}
+
+.doc-hero__stamp > svg:first-child {
+  inline-size: 100%;
+  fill: var(--doc-stamp);
+}
+
+.doc-hero__stamp > .ds-icon {
+  inline-size: 44%;
+  block-size: auto;
+}
+
+@container doc (min-width: token(breakpoint.lg)) {
+  .doc-hero__stamp {
+    display: grid;
+    inline-size: calc(var(--doc-w-xl) * 0.72);
+  }
+}
+
 .doc-hero__text {
   flex: 1 1 var(--doc-w-xl);
   max-inline-size: var(--doc-w-4xl);

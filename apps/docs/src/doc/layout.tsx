@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import type { SurfaceTone } from '@ds/core';
-import { ChevronDownIcon, LinkIcon } from '@ds/icons';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { stampBox, stampOutline, type SurfaceTone } from '@ds/core';
+import { ChevronDownIcon, LinkIcon, type IconData } from '@ds/icons';
 import { Icon, Surface } from '@ds/react';
 import { site } from '../../../../docs/yayin.json';
 import { goTo, sectionUrl, useArrival } from './anchor.ts';
@@ -16,14 +16,25 @@ const bookUrl = (): string | null => {
   return path && `${import.meta.env.DEV ? `${site}/` : '../'}${path}`;
 };
 
-/**
- * Sayfanın büyük renkli başı: tek ton, köşeden taşan dev pati, kalın başlık.
- * `compact`: alçak baş. Altındaki canlı örnek de ilk ekrana sığar; yanında kısa bir kart durur.
- */
-export function Hero({ tone, group, title, children, aside, compact }: { tone: SurfaceTone; group?: string | undefined; title: string; children?: ReactNode; aside?: ReactNode; compact?: boolean }) {
+export interface HeroProps {
+  tone: SurfaceTone;
+  group?: string | undefined;
+  title: string;
+  /** Sayfanın kendi damgası. Kitaptaki eşinin kapağında da aynı ikon durur. */
+  icon?: IconData;
+  children?: ReactNode;
+  aside?: ReactNode;
+  /** Alçak baş: altındaki canlı örnek de ilk ekrana sığar, yanında kısa bir kart durur. */
+  compact?: boolean;
+  /** İlk sayfa. Dev iz yalnız kapakta durur, öbür sayfaların kendi damgası vardır. */
+  cover?: boolean;
+}
+
+/** Sayfanın büyük renkli başı: tek ton, kalın başlık ve sayfanın kendi damgası. */
+export function Hero({ tone, group, title, icon, children, aside, compact, cover }: HeroProps) {
   const book = bookUrl();
   return (
-    <Surface tone={tone} emblem="bottom-right" padding="none" className="doc-hero">
+    <Surface tone={tone} emblem={cover ? 'bottom-right' : 'none'} padding="none" className="doc-hero">
       <header className="doc-hero__in" data-compact={compact || undefined}>
         <div className="doc-hero__text">
           <p className="doc-hero__group">
@@ -38,6 +49,14 @@ export function Hero({ tone, group, title, children, aside, compact }: { tone: S
           <div className="doc-hero__lead">{children}</div>
         </div>
         {aside}
+        {icon && (
+          <div className="doc-hero__stamp" style={{ '--doc-stamp': `var(--ds-tone-${tone}-emblem)` } as CSSProperties} aria-hidden="true">
+            <svg viewBox={`0 0 ${stampBox} ${stampBox}`} focusable="false">
+              <path d={stampOutline} />
+            </svg>
+            <Icon icon={icon} tone="inherit" />
+          </div>
+        )}
       </header>
     </Surface>
   );
