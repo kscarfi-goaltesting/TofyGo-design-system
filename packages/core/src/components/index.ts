@@ -98,6 +98,7 @@ export * from './RangeSlider.ts';
 export * from './ReportBars.ts';
 export * from './ReportCard.ts';
 export * from './SafeAreaScreen.ts';
+export * from './SceneCard.ts';
 export * from './ScreenTransition.ts';
 export * from './ScrollArea.ts';
 export * from './SearchField.ts';

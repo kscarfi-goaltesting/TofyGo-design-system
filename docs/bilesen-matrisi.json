@@ -2383,7 +2383,27 @@
       ],
       "states": [],
       "motion": "Yeni soru alttan `flow` 280 ms; ekranla gelen soru durur",
-      "note": "Soru cümlesi ve dinle butonu. Soru 20 px, 600 px ve daha geniş kapta 28 px; en fazla 8 kelime."
+      "note": "Soru cümlesi ve dinle butonu. Soru 28 px, 600 px ve daha geniş kapta 36 px; en fazla 8 kelime."
+    },
+    {
+      "name": "SceneCard",
+      "list": "E",
+      "group": "Soru",
+      "layer": "product",
+      "web": "`div`, rol img + `button`",
+      "native": "`View`, rol img + `Pressable`",
+      "audience": [
+        "child"
+      ],
+      "sizes": [
+        "md",
+        "lg"
+      ],
+      "states": [
+        "playing"
+      ],
+      "motion": "Ses çalarken konuşan `lift` ile 1,12 katına büyür, susunca `press-in` ile iner. Dalga 150 ms `opacity`",
+      "note": "Konuşmanın geçtiği şehir, konuşan komşu ve dinle butonu. Dinleme sorusunda çocuk kimi, nerede dinlediğini görmüyordu. Çizimi olmayan markada yalnızca buton kalır."
     },
     {
       "name": "LearningImage",

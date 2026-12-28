@@ -14,10 +14,18 @@
         "ds.with-text": true
       }
     },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{ref.size.560}",
+      "$description": "Geniş kapta soru tek uzun satıra yayılmaz, gözün bir kerede alacağı ende kalır",
+      "$extensions": {
+        "ds.with-text": true
+      }
+    },
     "type": {
       "$type": "typography",
       "narrow": {
-        "$value": "{type.question}"
+        "$value": "{type.question-narrow}"
       },
       "wide": {
         "$value": "{type.question-wide}",

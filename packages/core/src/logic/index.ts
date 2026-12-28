@@ -55,6 +55,7 @@ export * from './timestamp.ts';
 export * from './reorder.ts';
 export * from './report-prints.ts';
 export * from './roving.ts';
+export * from './scene-card.ts';
 export * from './scene-hit.ts';
 export * from './screens.ts';
 export * from './search.ts';

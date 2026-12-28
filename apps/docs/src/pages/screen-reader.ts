@@ -1,3 +1,4 @@
+import { cities, neighbours } from '@ds/art';
 import type { Messages } from '@ds/core';
 
 /**
@@ -41,8 +42,9 @@ export const subjects: Subject[] = [
     page: 'ekranlar-soru--belge',
     start: 'Soru ekranını açın ve ilk soruyu baştan sona çözün. Soru ve şıklar iki dilde de İngilizcedir.',
     steps: [
-      step('Ekranı aç', (m, say) => `${m.QuestionHeader.position(1, 3)}. What is the talk about?, ${say('heading', 'başlık')}`),
-      step('Sağa kaydır', (m, say) => `${m.QuestionHeader.listen}, ${say('button', 'düğme')}`),
+      step('Ekranı aç, sahneye gel', (_, say) => `${say(`${cities.cairo.name}: ${neighbours['woman-at-market'].alt}`, `${cities.cairo.nameTr}: ${neighbours['woman-at-market'].altTr}`)}, ${say('image', 'görüntü')}`),
+      step('Sağa kaydır', (m, say) => `${m.SceneCard.listen}, ${say('button', 'düğme')}`),
+      step('Sağa kaydır', (m, say) => `${m.QuestionHeader.position(1, 3)}. What is the talk about?, ${say('heading', 'başlık')}`),
       step('Sağa kaydır, ikinci şıkka gel', (_, say) => `A science fair, ${say('radio button, not checked', 'radyo düğmesi, işaretli değil')}`),
       step('İki kez dokun', (m, say) => `${m.FeedbackBar['not-yet']} ${m.FeedbackBar['not-yet-action']}, ${say('button', 'düğme')}`),
       step('Butona bas, aynı şıkka dön', (m, say) => `A science fair ${m.AnswerOption.disabled}, ${say('radio button, dimmed', 'radyo düğmesi, kapalı')}`),

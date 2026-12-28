@@ -239,6 +239,8 @@ export const VideoPlayer: Messages['VideoPlayer'] = {
   exitFullScreen: 'Tam ekrandan çık',
 };
 
+export const SceneCard: Messages['SceneCard'] = { listen: 'Konuşmayı dinle' };
+
 export const QuestionHeader: Messages['QuestionHeader'] = { listen: 'Soruyu dinle', position: (question, count) => `${question}. soru, toplam ${count}` };
 
 export const ProcessFrames: Messages['ProcessFrames'] = {
@@ -540,5 +542,5 @@ export const turkish: Messages = {
   SpeakButton, WordCard, FlashCard, MemoryTile, MatchPair, LetterTile, SpellRow, HiddenObject, GameCard, SkillProgress, TaskStars, Stamp,
   PassportPage, JourneyMap, VisitedDays, InkCounter, CharacterStage, SpeechBubble, Celebration, LoadingState, OfflineState, DayDone, ParentGate,
   ReportCard, ReportBars, CopyButton, Form, ErrorSummary, MultiSelect, FilterBar, DateRangePicker, AlertDialog, CoachMark, Timestamp, Timeline,
-  QRCode, SoundSettings, SoundWelcome, FoldCard,
+  QRCode, SoundSettings, SoundWelcome, FoldCard, SceneCard,
 };

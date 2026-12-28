@@ -28,9 +28,10 @@ describe('QuestionHeader', () => {
     expect(turkish.getByRole('heading', { name: `${trMessages.QuestionHeader.position(6, 10)}. Say the word.` })).toBeOnTheScreen();
   });
 
-  it('geniş ekranda soru tek uzun satıra yayılmaz', async () => {
+  it('geniş ekranda soru tek uzun satıra yayılmaz, sınır yazıyla büyür', async () => {
+    // Jest'in penceresinde yazı iki katıdır.
     const { getByRole } = await render(<QuestionHeader>What will the girl do after her music lesson?</QuestionHeader>);
-    expect(getByRole('heading')).toHaveStyle({ maxWidth: getTokens().size.content.narrow });
+    expect(getByRole('heading')).toHaveStyle({ maxWidth: 2 * getTokens().questionHeader.maxWidth });
   });
 
   it('sorunun en dar yeri yazıyla birlikte büyür: kalan yer ondan azsa dinle butonunun altına iner', async () => {

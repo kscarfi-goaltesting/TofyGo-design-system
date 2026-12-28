@@ -72,6 +72,9 @@ export interface Pose extends Scene {
   readonly aspectRatio: number;
 }
 
+/** Şehirde yaşayan bir insan. Kenarında saydam pay yoktur. */
+export type Neighbour = Pose;
+
 export interface TeachingPicture extends Scene {
   /** Sıralı karede resmin altına yazılan cümle. */
   readonly caption?: string;

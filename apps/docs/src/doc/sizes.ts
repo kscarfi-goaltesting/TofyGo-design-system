@@ -116,6 +116,7 @@ export const shared: Record<string, Record<string, Source>> = {
 /** Boyu ölçü token'ına bağlı olmayanlar. Bunların dışında boyu olan her bileşende tablo çıkar. */
 export const unmeasured: Record<string, string> = {
   OfflineState: 'Boy, yerleşimi seçer: kartın içi ya da bütün ekran.',
+  SceneCard: 'Boy, sahnenin ne kadarının görüneceğidir: tamamı ya da alçak bir şerit.',
   Sheet: 'Boy, ekranın ne kadarını kaplayacağıdır.',
   VideoPlayer: 'Boy, kabın genişliği ya da kabın tamamıdır.',
 };

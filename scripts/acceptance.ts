@@ -343,6 +343,8 @@ async function screens(): Promise<Outcome> {
   const see = (page: Page, text: string | RegExp) => page.getByText(text).first().waitFor({ timeout: 8000 });
   /** Kaydırmadan bakılınca öğenin ortası görünüyor mu? */
   const uncovered = async (page: Page, name: RegExp) => page.getByRole('button', { name }).or(page.getByRole('radio', { name })).first().evaluate((el) => { const box = el.getBoundingClientRect(); const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2); return !!hit && el.contains(hit); });
+  /** Sahne kartı kimin nerede konuştuğunu söyler. Yatay telefonda çizilmez: orada yer şıklarındır. */
+  const scene = async (page: Page, name: RegExp) => { if (page.viewportSize()!.height >= 600) await page.getByRole('img', { name }).waitFor({ timeout: 8000 }); };
   type Step = [string, (page: Page) => Promise<unknown>];
   const flows: Record<string, Step[]> = {
     karsilama: [
@@ -355,12 +357,13 @@ async function screens(): Promise<Outcome> {
     ],
     soru: [
       ['soru görünür', (p) => see(p, 'What is the talk about?')],
+      ['kimin nerede konuştuğu görünür', (p) => scene(p, /^Cairo: A woman/)],
       // Yeri basışın hemen ardından ölçülür: sonraki adımlardan önce odak gezdirilir, sayfa kayar.
       ['yanlış şık, çubuğun altında kalmaz', async (p) => { await press(p, /A science fair/); for (let tries = 0; !(await uncovered(p, /A science fair/)); tries++) { if (tries === 12) throw new Error('geri bildirim çubuğu basılan şıkkı örtüyor'); await p.waitForTimeout(250); } }],
       ['"Not yet" der, cevabı söylemez', async (p) => { await see(p, /Not yet/); if (await p.locator('[data-status=correct], [data-status=revealed]').count()) throw new Error('ilk yanlışta doğru şık açıldı'); }],
       ['yeniden dinler', (p) => answer(p, 'Listen')],
       ['doğru şık', async (p) => { await p.waitForTimeout(500); await press(p, /A school trip/); }],
-      ['sonraki soru', async (p) => { await press(p, 'Next'); await see(p, 'When does the bus leave?'); }],
+      ['sonraki soru, sahne yerinde kalır', async (p) => { await press(p, 'Next'); await see(p, 'When does the bus leave?'); await scene(p, /^Cairo: A woman/); }],
       ['ipucu daha görünmez', async (p) => { await p.waitForTimeout(500); if (await p.getByRole('button', { name: 'Show a hint' }).count()) throw new Error('ilk yanlıştan önce ipucu butonu var'); }],
       ['ilk yanlış', async (p) => { await press(p, /At eight/); await see(p, /Not yet/); }],
       ['yeniden dinler', (p) => answer(p, 'Listen')],
@@ -373,7 +376,7 @@ async function screens(): Promise<Outcome> {
     ],
     cevap: [
       ['Tofy cevaptan önce ekranda değil', async (p) => { await see(p, 'It is raining. What do you need?'); if (await p.locator('.ds-character-stage').count()) throw new Error('Tofy cevap verilmeden ekranda'); }],
-      ['doğru şık', async (p) => { await press(p, 'umbrella'); await p.getByRole('button', { name: 'Next', exact: true }).waitFor(); }],
+      ['doğru şık, sahne yerinde kalır', async (p) => { await press(p, 'umbrella'); await p.getByRole('button', { name: 'Next', exact: true }).waitFor(); await scene(p, /^London: /); }],
       ['geçilir', (p) => press(p, 'Next')],
     ],
     konusma: [

@@ -20,21 +20,24 @@ export function QuestionHeader({ children, audio, onListen, playing, position, t
   const row = use(RowContext);
   const rowItem = useRowItem();
   const token = t.questionHeader;
-  // Uzaktan bakılan geniş ekranda soru da büyür.
+  // Uzaktan bakılan geniş ekranda soru bir basamak daha büyür.
   const given = token.type[useAtLeast('md') ? 'wide' : 'narrow'];
   const { type, lines } = useWholeWords(children, given, letterWidth);
   const listens = audio !== undefined || onListen !== undefined;
   // Kalan yer sınırdan ya da en uzun kelimeden darsa soru dinle butonunun altına iner. Eni içindekinden gelen dizide sınır
   // yazılmaz: dizi ona kadar daralırdı.
-  const least = Math.max(token.textWidth, longestWord(children) * letterWidth * given.fontSize) * useTextScale(given.fontSize);
+  const grown = useTextScale(given.fontSize);
+  const least = Math.max(token.textWidth, longestWord(children) * letterWidth * given.fontSize) * grown;
   const wraps = listens && (row === false || row === 'cell');
-  const roomy = useAtLeast('sm');
+  // Geniş ekranda soru tek uzun satıra yayılmaz, gözün bir kerede alacağı ende kalır. Sarılan satırda sınır satırındır: orada soru
+  // küçülmez, kendi sınırı kabından geniş olsaydı ekrandan taşardı.
+  const most = token.maxWidth * grown;
   // Başlık yerindeyken gelen yeni soru alttan gelir. Ekranla birlikte gelen soru ayrıca oynamaz.
   const [key, fresh] = useFresh(children);
   const { arriving } = useMoves('rise');
   return (
     // Okuyucu önce soruyu söyler: yazı önde yazılır, buton `row-reverse` ile solda, `wrap-reverse` ile üstte durur.
-    <View ref={ref} testID={testID} style={[styles.row, wraps && styles.wrap, { gap: token.gap }, rowItem, style]}>
+    <View ref={ref} testID={testID} style={[styles.row, wraps && [styles.wrap, { maxWidth: t.audioButton.size.lg + token.gap + most }], { gap: token.gap }, rowItem, style]}>
       <Animated.Text
         key={key}
         role="heading"
@@ -44,8 +47,7 @@ export function QuestionHeader({ children, audio, onListen, playing, position, t
         textBreakStrategy="balanced"
         lineBreakStrategyIOS="push-out"
         {...lines}
-        // Geniş ekranda soru tek uzun satıra yayılmaz, gözün bir kerede alacağı ende kalır. Dar kapta sınırı kaptır.
-        style={[type, styles.text, wraps && [styles.rest, { width: least }], { color: ink, maxWidth: wraps && !roomy ? '100%' : t.size.content.narrow }, fresh && arriving]}
+        style={[type, styles.text, wraps && [styles.rest, { width: least }], { color: ink, maxWidth: wraps ? '100%' : most }, fresh && arriving]}
       >
         {children}
       </Animated.Text>

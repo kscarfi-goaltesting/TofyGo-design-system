@@ -12,6 +12,7 @@ export default {
   why: [
     { topic: 'İki anın ağırlığı eşit', text: 'Doğruda konfeti, henüz değilde kırmızı ve titreme yoktur. İkisi de aynı çubukla, aynı yerde olur.' },
     { topic: 'Tofy çubuğun arkasından bakar', text: 'Tofy şıkların yanında durmaz, cevaptan sonra çubuğun üstünden uzanır. İki cevapta da aynı yerdedir, yalnızca yüzü değişir.' },
+    { topic: 'Sahne yerinde kalır', text: 'Soruyu soran komşu ve şehir cevaptan sonra da durur. Tofy sahneye girmez, yalnızca çubukta gelir.' },
     { topic: 'Renk tek başına konuşmaz', text: 'Yeşilin yanında tik ve “Yes”, sarının yanında dönen ok ve “Not yet” durur.' },
     { topic: 'Buton bekletmez', text: 'Hareket sürerken de basılabilir. Klavye kullanan çocukta odak kendiliğinden butona geçer.' },
     { topic: 'Cümle yolu gösterir', text: '“Not yet. Listen once more.” hem durumu hem yapılacak işi söyler. Çocuğa “wrong” denmez.' },

@@ -1,0 +1,32 @@
+{
+  "$description": "SceneCard: konuşmanın geçtiği yer, konuşan komşu ve dinle butonunun oyuğu",
+  "scene-card": {
+    "min-width": {
+      "$type": "dimension",
+      "$value": "{ref.size.240}",
+      "$description": "Kart yazıya göre bundan darsa resim görünmez, soru ve şıklar ekranda kalır. Web bu eni kap koşulunda yazar",
+      "$extensions": {
+        "ds.with-text": true,
+        "ds.platform": "native"
+      }
+    },
+    "ratio": {
+      "$type": "number",
+      "md": {
+        "$value": 2.5,
+        "$description": "Alçak kartın eni bölü boyu. `lg` kart sahnenin kendi oranındadır"
+      }
+    },
+    "speaker": {
+      "$type": "number",
+      "$description": "Komşunun yeri, kartın oranı olarak. Konuşurken büyüyünce de kartın içinde kalır",
+      "height": {
+        "$value": 0.84
+      },
+      "inset": {
+        "$value": 0.05,
+        "$description": "Kartın altına ve yanına uzaklığı"
+      }
+    }
+  }
+}

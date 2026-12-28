@@ -8,10 +8,10 @@
 | C. Eksik genel bileşenler | 20 |
 | C. Yalnızca native | 4 |
 | D. TofyGo'ya özgü | 38 |
-| E. Ekranlar için eklediklerimiz | 26 |
-| **Toplam** | **141** |
+| E. Ekranlar için eklediklerimiz | 28 |
+| **Toplam** | **143** |
 
-Web'de 138, native'de 140 bileşen var. Temel: 44, Birleşik: 56, Ürün: 41.
+Web'de 140, native'de 142 bileşen var. Temel: 45, Birleşik: 56, Ürün: 42.
 
 **Nasıl okunur**
 
@@ -157,7 +157,8 @@ Web'de 138, native'de 140 bileşen var. Temel: 44, Birleşik: 56, Ürün: 41.
 
 | Bileşen | Katman | Web | Native | Kitle | Boylar | Biçim | Durumlar | Hareket | Not |
 |---|---|---|---|---|---|---|---|---|---|
-| **QuestionHeader** | Ürün | `header` | `View` | Çocuk | lg | - | - | Yeni soru alttan `flow` 280 ms; ekranla gelen soru durur | Soru cümlesi ve dinle butonu. Soru 20 px, 600 px ve daha geniş kapta 28 px; en fazla 8 kelime. |
+| **QuestionHeader** | Ürün | `header` | `View` | Çocuk | lg | - | - | Yeni soru alttan `flow` 280 ms; ekranla gelen soru durur | Soru cümlesi ve dinle butonu. Soru 28 px, 600 px ve daha geniş kapta 36 px; en fazla 8 kelime. |
+| **SceneCard** | Ürün | `div`, rol img + `button` | `View`, rol img + `Pressable` | Çocuk | md, lg | - | playing | Ses çalarken konuşan `lift` ile 1,12 katına büyür, susunca `press-in` ile iner. Dalga 150 ms `opacity` | Konuşmanın geçtiği şehir, konuşan komşu ve dinle butonu. Dinleme sorusunda çocuk kimi, nerede dinlediğini görmüyordu. Çizimi olmayan markada yalnızca buton kalır. |
 | **LearningImage** | Ürün | `figure` | `Image` + `Text` | Çocuk | md, lg | - | loading, empty | Yüklenince 150 ms `opacity` | Cümle görselin altında metin olarak durur. Alt metin cevabı söylemez. Görselde Tofy bulunmaz. |
 | **ProcessFrames** | Ürün | `ol` | `FlatList` ya da `View` | Çocuk | md, lg | - | hover, selected, focus, pressed, dragging, correct, not-yet | Kart yerine `settle` 240 ms | Süreç kareleri. Sıralama sorusunda numara gösterilmez, sürüklemenin buton karşılığı var. |
 | **AnswerOption** | Ürün | `input type=radio` + `label` | `Pressable`, rol radio | Çocuk | lg, xl | - | hover, focus, pressed, selected, correct, not-yet, revealed, disabled | Renk 100 ms içinde, sonra işaret; henüz değilde ok bir tur, 420 ms | Dokunuş, Boşluk ve Enter cevaptır; ok tuşu yalnızca odağı taşır. İlk yanlışta doğru şık açılmaz. Durum ikon, kelime ve en az 3:1 kenarla okunur. Kart sallanmaz. |
