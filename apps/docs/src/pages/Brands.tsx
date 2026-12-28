@@ -75,7 +75,7 @@ export function BrandsPage() {
     <Page
       hero={
         <Hero compact tone="calm" group="Temeller" title="Markalar">
-          <p>Bileşen kodu tektir. Marka klasörü değişince renk, yazı, köşe, maskot, ses ve titreşim değişir. Elma gibi örnek resimler uygulamanın içeriğidir, üçünde de aynıdır. Bir ekran seçin, üçünü de deneyin.</p>
+          <p>Bileşen kodu tektir. Marka klasörü değişince renk, yazı, köşe, maskot, ses ve titreşim değişir. Bir ekran seçin, üçünü de deneyin.</p>
         </Hero>
       }
     >
@@ -84,7 +84,7 @@ export function BrandsPage() {
       </Section>
       <Section id="klasor" title="Klasörde ne var" lead="Sayılar marka klasörlerinden okunur. Olmayan parça ekranda boşluk bırakmaz." panel>
         <Table title="Üç markanın klasörü" head={['Parça', ...brands.map(({ name }) => name)]} rows={rows.map(([name, show]) => [name, ...brands.map((brand) => show(brand))])} />
-        <p>{trials.map(({ name }) => name).join(' ve ')} sistemi denemek için uydurulmuş markalardır.</p>
+        <p>{trials.map(({ name }) => name).join(' ve ')} sistemi denemek için uydurulmuş markalardır. Elma gibi örnek resimler uygulamanın içeriğidir, üçünde de aynıdır.</p>
       </Section>
       <Section id="yeni" title="Yeni marka" lead="Boş bir klasörden çalışan markaya beş komutla gidilir." panel>
         <p>

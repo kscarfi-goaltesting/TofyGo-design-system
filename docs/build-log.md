@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25-28 Aralık)
 
+**Bizim tarayıcı kusuru örtüyordu.** Alçak ekranda takvim, seçili günü göstererek açılsın diye paneli kaydırdım ve test geçti. Safari ve Firefox'ta gün görünmüyordu. Panel ölçülürken bir an büyüyor; bu iki tarayıcı kaydırılan yeri unutuyor, Chromium hatırlıyor. İlk iki düzeltmem tahmindi, ikisi de tutmadı. Nedeni, ölçümü o tarayıcılarda koşunca gördüm. Kural: yalnızca bir tarayıcıda düşen test önce o tarayıcıda ölçülür, sonra düzeltilir.
+
 **Kapanan pencere işi iki kez yaptı.** Pencere kapanırken içi boşalmasın diye son açık hâlini ekranda tuttum. Butonun işi de o hâlle birlikte kaldı: giderken ikinci kez basılınca iş yinelendi. Pencerenin kendi testi geçiyordu, bütün testler koşunca çıktı. Kural: bir parça ekranda bekletiliyorsa basılıp basılamadığı da sorulur.
 
 **Tek başına doğru duran parça, komşusuyla bozuldu.** Her bileşen kendi sayfasında temizdi. Bir butonun yanına konunca metin alanı 40 piksele, bekleme satırı sıfıra indi. Bunu ancak bütün parçaları kullanan bir ekran yazınca gördük. Kural: bileşen yalnız başına değil, bir komşuyla da ölçülür.

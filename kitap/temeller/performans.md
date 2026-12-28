@@ -81,10 +81,10 @@ Tek başına alındığında web’de kaç KB geldiği. Bileşenler ortak parça
 | --- | --- |
 | [TagInput](../bilesenler/tag-input.md) | 72,4 KB |
 | [Combobox](../bilesenler/combobox.md) | 67,4 KB |
-| [Table](../bilesenler/table.md) | 66,6 KB |
+| [Table](../bilesenler/table.md) | 66,7 KB |
 | [LanguageSwitch](../bilesenler/language-switch.md) | 64,6 KB |
-| [Select](../bilesenler/select.md) | 63,1 KB |
-| [MultiSelect](../bilesenler/multi-select.md) | 61,4 KB |
+| [Select](../bilesenler/select.md) | 63,2 KB |
+| [MultiSelect](../bilesenler/multi-select.md) | 61,5 KB |
 | [FilterBar](../bilesenler/filter-bar.md) | 60,8 KB |
 | [DateRangePicker](../bilesenler/date-range-picker.md) | 58,1 KB |
 | [DatePicker](../bilesenler/date-picker.md) | 57,8 KB |

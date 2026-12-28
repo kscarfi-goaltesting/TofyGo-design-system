@@ -232,6 +232,11 @@
   .doc-page:not([data-strip]) .doc-main > .doc-section:first-child {
     margin-block-start: calc(var(--ds-space-xl) * -1);
   }
+
+  /* Alçak kapağın altında daha az yer vardır: bölüm yazıya değmeden biner. */
+  .doc-page:not([data-strip]):has(> .doc-hero [data-compact]) .doc-main > .doc-section:first-child {
+    margin-block-start: calc(var(--ds-space-md) * -1);
+  }
 }
 
 /* Kâğıdı olmayan ilk bölümün adı görünmez, okunur: sayfa zaten onunla başlar. Bileşen sayfasında adı hemen üstündeki gezinti yazar, canlı örnek ilk ekrana sığar. */
@@ -972,7 +977,7 @@
 
 .doc-anatomy__item {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: var(--ds-space-sm);
   padding: var(--ds-space-sm);
   border-radius: var(--ds-radius-inner);
@@ -1019,7 +1024,7 @@
 
   .doc-anatomy__selector {
     display: inline-block;
-    max-inline-size: 100%;
+    max-inline-size: calc(100% - 0.25em); /* token-dışı: baştaki aralık da satıra sığar */
     margin-block-start: 0;
     margin-inline-start: 0.25em; /* token-dışı: yazıyla büyür */
   }

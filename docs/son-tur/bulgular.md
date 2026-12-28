@@ -216,7 +216,7 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 199 | Harita ve token gezgini | Seçim bir dokunuş geriden geliyordu: kart önceki parçayı gösteriyordu | `temel-harita`, `temel-tokenlar`, Storybook penceresinde | düzeltildi, `acceptance.ts` `harita` |
 | 200 | Bölüm bağlantısı | `#kod` ile açılan sayfada canlı örneğin kutusu 14.748 piksele uzuyordu | `button--belge#kod` | düzeltildi, `audit-docs.ts` `linked` |
 | 201 | Canlı örnek | NavigationBar, CoachMark ve Tofy örnekleri sayfanın yapışkan çubuğunun üstüne çıkıyordu | `navigation-bar--belge`, sayfayı kaydır | düzeltildi, `audit-docs.ts` `underBar` |
-| 202 | Bağları bölümü | 22 sayfada ekran vardı ama bileşen o karede görünmüyordu, 86 sayfada ekran hiç yoktu | `filter-bar--belge` | düzeltildi, bileşen ekranda işaretlenir ya da ne zaman geleceği yazılır; hiçbir ekranda olmayan bunu açıkça söyler; `acceptance.ts` `sayfalar` |
+| 202 | Bağları bölümü | 22 sayfada ekran vardı ama bileşen o karede görünmüyordu, 86 sayfada ekran hiç yoktu | `filter-bar--belge` | düzeltildi: 140 bileşenin hepsi en az bir gerçek ekranla bağlı; o karede görünmüyorsa ne zaman geleceği yazılır; `acceptance.ts` `sayfalar` |
 | 203 | Gerçek ekran altyazısı | TextField ekranın en üstünde dururken altyazı "ilk karede görünmez" diyordu | `text-field--belge` | düzeltildi, aynı deneme |
 | 204 | Token izi | Çerçeve butonun ilk ve son harfinin üstünden geçiyordu | `button--belge`, Token izi | düzeltildi, `acceptance.ts` `iz` |
 | 205 | Ses stüdyosu | Ölçülmüş an her seçimde yeniden ölçülüyor, ses dört saniye sonra geliyordu | `temel-ses--belge`, Şehir bitti | düzeltildi, ölçü bellekte durur; `acceptance.ts` `studyo` |
@@ -298,5 +298,10 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 281 | Parçaları çizimi | Büyük yazıda numara dairesinden taşıyordu | `button--belge`, %200 yazı | düzeltildi: çizimdeki numara dairesinde kalır, listedeki yazıyla büyür |
 | 282 | Token listesi | Sayfa her adın CSS değişkeni olduğunu söylüyordu; 41 süre ve eşik yalnızca kodda okunur | `temeller/token-listesi/`, Bekleme | düzeltildi: satırında yazar |
 | 283 | Native kanıt iş akışı | Yavaş makinede test yardımcısı açılmayınca dokunma denemesi hiç koşmadan düşüyordu; görüntüler 150 MB sınırına dayanmıştı | 28 Aralık zamanlı koşusu | düzeltildi: yalnızca o durumda bir kez daha denenir, görüntüler küçüldü |
+| 284 | DatePicker, DateRangePicker, web | Safari ve Firefox’ta alçak ekranda takvim seçili günü göstermeden açılıyordu | 844×300, 28 Aralık seçili | düzeltildi: panel yeniden ölçülürken kaydırılan yer kalır, bütün açılır panellerde; test üç tarayıcıda koşar |
+| 285 | Kitabın resimleri | LoadingState’in dört kapağı kesikti; toplam 28 MB sınırını 0,12 MB aşmıştı | `bilesenler/loading-state/` | düzeltildi: çekim içeriği bekler, palet inceldi; toplam 27,6 MB |
+| 286 | Parçaları listesi, telefon | %200 yazıda sınıf adı satırdan yarım piksel taşıyordu | `copy-button--belge`, 390 px, %200 yazı | düzeltildi, `audit-docs.ts` |
+| 287 | Markalar sayfası | Kapağın yazısı ilk karta 13 piksel kalana kadar uzuyordu | `temel-markalar--belge`, 1280 px | düzeltildi: yazı kısaldı, alçak kapakta kart daha az biner |
+| 288 | SearchField testi | Firefox’ta kapanan cümlenin gitmesi beklenmeden bakılıyordu | "Öbür tarayıcılar" koşusu | düzeltildi, bileşende kusur yoktu |
 
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.
