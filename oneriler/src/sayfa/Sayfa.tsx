@@ -3,13 +3,17 @@ import { Accordion, Badge, Button, Heading, SegmentedControl, Surface, Switch, T
 import { Canli, Karsilastir, type Boy, type Tema } from './Cerceve.tsx';
 import { alanlar, olculer, toplam, type Alan } from './alanlar.ts';
 import { ornekler, ornekNotu } from './ornekler.ts';
-import { bul, fikirler, oneriler, siram, vazgecilenler, type Oneri } from './veri.ts';
+import { bul, fikirler, oneriler, sistemde, siram, vazgecilenler, type Oneri } from './veri.ts';
 import './sayfa.css';
 
 const boylar = [{ value: 'telefon', label: 'Telefon' }, { value: 'tablet', label: 'Tablet' }, { value: 'masaustu', label: 'Masaüstü' }];
 const temalar = [{ value: 'light', label: 'Açık' }, { value: 'dark', label: 'Koyu' }];
 
 const ortalama = (satirlar: Alan[]) => (Math.round((satirlar.reduce((sum, { puan }) => sum + puan, 0) / satirlar.length) * 10) / 10).toLocaleString('tr');
+
+const kalanlar = [...fikirler, ...oneriler].filter(({ id }) => !sistemde.has(id));
+/** Sıradan sistemde olanlar çıkar. */
+const sirada = siram.filter(({ id }) => !sistemde.has(id));
 
 /** Bir alana ya da örneğe cevap veren önerilerin numaraları. */
 function Cevaplar({ liste }: { liste: string[] }) {
@@ -51,6 +55,7 @@ function Kart({ oneri, buyuk }: { oneri: Oneri; buyuk?: boolean }) {
         <div>
           <Heading level={3} id={`ad-${no}`}><span className="oneri__sayi">{`${no}. `}</span>{ad}</Heading>
           <Text>{ozet}</Text>
+          {sistemde.has(id) && <p className="oneri__hal"><Badge tone="correct">Sistemde</Badge></p>}
         </div>
       </header>
       <div className="oneri__ayar">
@@ -88,11 +93,11 @@ export function Sayfa() {
       <Surface tone="finale" padding="none" className="sayfa__kapak">
         <header className="sayfa__ic">
           <Heading level={1}>Öneriler</Heading>
-          <Text>Hepsi burada çalışıyor. Beğendiklerinin numarasını yazman yeter.</Text>
+          <Text>{`${sistemde.size} öneri artık sistemde. Kalan ${kalanlar.length} öneri burada çalışıyor: ${kalanlar.map(({ no }) => no).join(', ')}. Beğendiğinin numarasını yazman yeter.`}</Text>
           <nav aria-label="Bölümler">
             <a href="#fikirler">Üç büyük fikir</a>
             {oneriler.length > 0 && <a href="#oneriler">Öneriler</a>}
-            {siram.length > 0 && <a href="#siram">Benim sıram</a>}
+            {sirada.length > 0 && <a href="#siram">Benim sıram</a>}
             {alanlar.length > 0 && <a href="#puanlar">Puanlar</a>}
             <a href="#ornekler">Ödüllü örnekler</a>
           </nav>
@@ -107,16 +112,16 @@ export function Sayfa() {
         {oneriler.length > 0 && (
           <section id="oneriler" aria-labelledby="b-oneri">
             <Heading level={2} id="b-oneri">Öneriler, etkisi büyükten küçüğe</Heading>
-            <Text tone="soft">Tutamağı kaydır: solda bugün, sağda öneri. İkisi de çalışan ekrandır.</Text>
+            <Text tone="soft">Tutamağı kaydır: solda önerinin yazıldığı günkü ekran, sağda öneri. İkisi de çalışan ekrandır.</Text>
             {oneriler.map((oneri) => <Kart key={oneri.id} oneri={oneri} />)}
           </section>
         )}
-        {siram.length > 0 && (
+        {sirada.length > 0 && (
           <section id="siram" aria-labelledby="b-sira">
             <Heading level={2} id="b-sira">Ben olsam bu sırayla yapardım</Heading>
-            <Text tone="soft">Yukarıdan aşağıya. Dairedeki sayı önerinin numarasıdır; bu on ikisini seçtim, kalanı bekleyebilir.</Text>
+            <Text tone="soft">Kalanlardan önce bunları yapardım, yukarıdan aşağıya. Dairedeki sayı önerinin numarasıdır.</Text>
             <ol className="sayfa__sira">
-              {siram.map(({ id, neden }) => {
+              {sirada.map(({ id, neden }) => {
                 const { no, ad } = bul(id)!;
                 return (
                   <li key={id}>

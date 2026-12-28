@@ -75,5 +75,8 @@ export const fikirler: Oneri[] = [
 
 export const oneriler: Oneri[] = sirali.map((oneri, sira) => ({ ...oneri, no: fikirler.length + 1 + sira }));
 
+/** Seçilip ana sisteme giren öneriler. Kartları burada kalır: ne değiştiği ve neden değiştiği okunur. */
+export const sistemde = new Set(['damga', 'sahne', 'dinleyen', 'gece', 'pasaport', 'kahraman', 'duvar', 'kalabalik', 'cubuk', 'katilma', 'rapor', 'gorev', 'rontgen', 'atolye', 'arama', 'hece', 'uzun-yol', 'silme', 'yazdir', 'kurulur', 'cevaplar', 'dalga', 'bank']);
+
 /** Kimlikten öneriye. Listeden çıkan öneri `undefined` döner. */
 export const bul = (id: string) => [...fikirler, ...oneriler].find((oneri) => oneri.id === id);

@@ -1,6 +1,6 @@
 # Öneriler
 
-Görsel ve deneyim önerileri. Hepsi burada çalışır, ana sisteme uygulanmadı.
+Görsel ve deneyim önerileri. Hepsi burada çalışır. 32 önerinin 23'ü seçildi ve ana sisteme girdi, sayfada “Sistemde” etiketiyle durur.
 
 Canlı sayfa: https://kscarfi-goaltesting.github.io/TofyGo-design-system/oneriler/
 

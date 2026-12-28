@@ -473,7 +473,7 @@ export const siram: { id: string; neden: string }[] = [
   },
   {
     id: 'pati',
-    neden: 'Gün sonu ekranına 5. adımda zaten dokunuluyor. İkisi birlikte yapılırsa bir kez denenir.'
+    neden: 'Gün sonu ekranı yeni düzenine kavuştu, pati orada artık tek iş görüyor. Günün parmağını göstermek o işi güçlendirir.'
   },
   {
     id: 'damga',
@@ -497,7 +497,7 @@ export const siram: { id: string; neden: string }[] = [
   },
   {
     id: 'sokak',
-    neden: 'Şehirlerin gece hâlini marka ekibi onaylamalı. Onay beklenirken yukarıdakiler biter.'
+    neden: 'Şehirlerin gece hâlini marka ekibi onaylamalı. Onay gelince başlanır.'
   }
 ];
 
