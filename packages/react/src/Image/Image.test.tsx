@@ -9,6 +9,7 @@ import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Card } from '../Card/Card.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { Surface } from '../Surface/Surface.tsx';
+import { Stack } from '../Stack/Stack.tsx';
 import { Image, type ImageProps } from './Image.tsx';
 
 const picture = (color: string) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90"><rect width="160" height="90" fill="${color}"/></svg>`)}`;
@@ -20,26 +21,42 @@ const frame = (container: Element) => container.querySelector<HTMLElement>('.ds-
 const art = (container: Element) => container.querySelector<HTMLImageElement>('.ds-image__art')!;
 const state = (container: Element) => expect.element(frame(container));
 /** Yalnızca bu genişlikte bir kap. */
-const Narrow = ({ width, ...props }: { width: number } & ImageProps) => (
-  <div style={{ width }}>
+const Narrow = ({ room, ...props }: { room: number } & ImageProps) => (
+  <div style={{ width: room }}>
     <Image {...props} />
   </div>
 );
 
 describe('Image', () => {
   it('yer baştan ayrılır: beklerken, gelince ve gelemeyince boy aynıdır', async () => {
-    const { container, update } = await render(<Narrow width={320} source={scene} alt={apple} ratio="16:9" />);
+    const { container, update } = await render(<Narrow room={320} source={scene} alt={apple} ratio="16:9" />);
     expect(frame(container).getBoundingClientRect().height).toBe(180);
     await state(container).toHaveAttribute('data-state', 'ready');
     expect(frame(container).getBoundingClientRect().height).toBe(180);
-    await update(<Narrow width={320} source={broken} alt={apple} ratio="16:9" />);
+    await update(<Narrow room={320} source={broken} alt={apple} ratio="16:9" />);
     await state(container).toHaveAttribute('data-state', 'empty');
     expect(frame(container).getBoundingClientRect().height).toBe(180);
   });
 
   it('oran verilmezse 4:3 ayrılır', async () => {
-    const { container } = await render(<Narrow width={320} source={scene} alt={apple} />);
+    const { container } = await render(<Narrow room={320} source={scene} alt={apple} />);
     expect(frame(container).getBoundingClientRect().height).toBe(240);
+  });
+
+  it('eni verilen görsel yan yana dizide o ende durur, dar yerde eşit küçülür', async () => {
+    const pair = (room: number) => (
+      <div style={{ width: room }}>
+        <Stack direction="horizontal" gap="sm">
+          <Image source={scene} alt={apple} ratio="1:1" width="sm" />
+          <Image source={scene} alt={apple} ratio="1:1" width="sm" />
+        </Stack>
+      </div>
+    );
+    const { container, update } = await render(pair(600));
+    const sizes = () => [...container.querySelectorAll('.ds-image')].map((image) => [image.getBoundingClientRect().width, image.getBoundingClientRect().height]);
+    expect(sizes()).toEqual([[160, 160], [160, 160]]);
+    await update(pair(216));
+    expect(sizes()).toEqual([[100, 100], [100, 100]]);
   });
 
   it('gelince belirir, beklerken görünen zemin silinir', async () => {
@@ -76,7 +93,7 @@ describe('Image', () => {
   });
 
   it('uzun alt metin küçük çerçevede kesilmez, çerçeve uzar', async () => {
-    const { container, getByText } = await render(<Narrow width={120} source={broken} ratio="1:1" alt="It is night. A boy is at a telescope. His grandfather is with him." />);
+    const { container, getByText } = await render(<Narrow room={120} source={broken} ratio="1:1" alt="It is night. A boy is at a telescope. His grandfather is with him." />);
     await expect.element(getByText(/telescope/)).toBeVisible();
     const box = frame(container).getBoundingClientRect();
     const text = getByText(/telescope/).element().getBoundingClientRect();
@@ -88,13 +105,13 @@ describe('Image', () => {
   it('alçak çerçevede ikon yer kaplamaz: iki satır yazı çerçeveyi uzatmaz; yüksek çerçevede ikon yazının üstündedir', async () => {
     const icon = (container: Element) => container.querySelector('.ds-image__icon')!.getBoundingClientRect().height;
     const clock = 'A clock on a station wall';
-    const { container, update } = await render(<Narrow width={176} source="" alt={clock} ratio="16:9" />);
+    const { container, update } = await render(<Narrow room={176} source="" alt={clock} ratio="16:9" />);
     expect(icon(container)).toBe(0);
     expect(frame(container).getBoundingClientRect().height).toBe(99);
-    await update(<Narrow width={140} source="" alt={clock} ratio="1:1" />);
+    await update(<Narrow room={140} source="" alt={clock} ratio="1:1" />);
     expect(icon(container)).toBe(32);
     expect(frame(container).getBoundingClientRect().height).toBe(140);
-    await update(<Narrow width={320} source="" alt={clock} />);
+    await update(<Narrow room={320} source="" alt={clock} />);
     expect(icon(container)).toBe(32);
   });
 

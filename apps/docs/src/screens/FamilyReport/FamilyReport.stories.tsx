@@ -13,6 +13,7 @@ const meta = {
       {
         id: 'this',
         label: 'This week',
+        when: 'this week',
         summary: 'Deniz can follow a short talk about a trip.',
         atHome: 'Ask Deniz what is in the fridge.',
         pictures: [words.apple, words.orange],
@@ -32,6 +33,7 @@ const meta = {
       {
         id: 'last',
         label: 'Last week',
+        when: 'last week',
         summary: 'Deniz can name the rooms of a house.',
         atHome: 'Ask Deniz to name two things in the kitchen.',
         pictures: [words.tea, words.clock],
@@ -53,6 +55,10 @@ const meta = {
 export default meta;
 
 export const Default: StoryObj<typeof meta> = {};
+/** Sınırı aşan cümle kesilmez ve küçülmez: alt satıra iner, kartlar aşağı kayar. */
+export const LongSentence: StoryObj<typeof meta> = {
+  args: { weeks: meta.args.weeks.map((week, index) => (index === 0 ? { ...week, summary: 'Deniz can follow a short talk about a trip, find the bus on a map and say what comes next.' } : week)) },
+};
 /** Görevsiz hafta: sıfır yazılmaz, suçlayan söz de yoktur. */
 export const QuietWeek: StoryObj<typeof meta> = {
   args: {

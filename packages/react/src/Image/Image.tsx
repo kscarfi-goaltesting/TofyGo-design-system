@@ -10,7 +10,7 @@ export interface ImageProps extends CoreImageProps, WebProps<HTMLDivElement> {}
 
 type Outcome = 'ready' | 'empty';
 
-export function Image({ source, alt, ratio = '4:3', fit = 'cover', corner = 'inner', fallback, priority, onLoad, onError, testID, className, id, ref }: ImageProps) {
+export function Image({ source, alt, ratio = '4:3', width, fit = 'cover', corner = 'inner', fallback, priority, onLoad, onError, testID, className, id, ref }: ImageProps) {
   const [known, setKnown] = useState<{ source: ImageSource; outcome: Outcome }>();
   const state = source === '' ? 'empty' : known?.source === source ? known.outcome : 'loading';
   const settle = useCallback((outcome: Outcome) => setKnown((last) => (last?.source === source && last.outcome === outcome ? last : { source, outcome })), [source]);
@@ -33,6 +33,7 @@ export function Image({ source, alt, ratio = '4:3', fit = 'cover', corner = 'inn
       className={cx('ds-image', className)}
       style={{ '--_ratio': ratio.replace(':', '/') } as CSSProperties}
       data-state={state}
+      data-width={width}
       data-fit={fit}
       data-corner={corner}
       data-priority={priority || undefined}

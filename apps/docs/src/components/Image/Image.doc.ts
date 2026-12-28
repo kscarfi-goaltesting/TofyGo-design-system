@@ -24,6 +24,7 @@ export default {
     { topic: 'Süs görseli', text: '`alt=""` verilir. Okunmaz, gelmezse yerine bir şey yazılmaz.' },
     { topic: 'Yükleme', text: 'Ekrana yaklaşınca yüklenir. İlk ekranda görünen görsele `priority` verilir.' },
     { topic: 'Dar kap', text: 'Kabını doldurur ve oranını korur. Daralınca yüksekliği de birlikte küçülür.' },
+    { topic: 'Yazının yanında', text: '`width` verilen görsel satırda 128, 160, 240 ya da 320 px durur, kalan yer yazınındır. Yer darsa küçülür.' },
     { topic: 'Uzun metin', text: 'Yalnızca alt metin yazıdır. Ekran okuyucu tamamını söyler, görsel gelmezse çerçeve ona göre uzar.' },
   ],
   motion: { moments: [{ when: 'Yüklenince', what: 'Zemin silinir, görsel belirir. Yeri değişmez.', tokens: ['motion.fade'] }] },

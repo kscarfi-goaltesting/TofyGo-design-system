@@ -1,6 +1,21 @@
 {
   "$description": "Image",
   "image": {
+    "width": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "{ref.size.128}"
+      },
+      "sm": {
+        "$value": "{ref.size.160}"
+      },
+      "md": {
+        "$value": "{ref.size.240}"
+      },
+      "lg": {
+        "$value": "{ref.size.320}"
+      }
+    },
     "radius": {
       "$type": "dimension",
       "inner": {

@@ -1,5 +1,8 @@
 import { fireEvent } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
+import { Grid } from '../Grid/Grid.tsx';
+import { Stack } from '../Stack/Stack.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Image } from './Image.tsx';
 
@@ -42,6 +45,19 @@ describe('Image', () => {
     };
     expect(await icons(176)).toBe(0);
     expect(await icons(320)).toBe(1);
+  });
+
+  it('eni verilen görsel dizide o ende durur ve daralabilir, ızgarada göz kadar olur; verilmezse kabını doldurur', async () => {
+    const picture = <Image source={1} alt="A cat" ratio="1:1" width="sm" testID="frame" />;
+    const screen = await render(<Stack direction="horizontal">{picture}</Stack>);
+    const style = () => StyleSheet.flatten(screen.getByTestId('frame').props.style);
+    expect(style()).toMatchObject({ width: 160, maxWidth: '100%', minWidth: 0 });
+    expect(style().flexShrink).toBeGreaterThan(0);
+    await screen.update(<Grid>{picture}</Grid>);
+    expect(style()).toMatchObject({ width: '100%', maxWidth: 160 });
+    await screen.update(<Image source={1} alt="A cat" testID="frame" />);
+    expect(style()).toMatchObject({ width: '100%' });
+    expect(style().maxWidth).toBeUndefined();
   });
 
   it('süs görseli okunmaz', async () => {
