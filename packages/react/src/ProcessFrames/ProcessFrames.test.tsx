@@ -51,6 +51,24 @@ describe('ProcessFrames', () => {
     await expect.element(getByRole('status')).toHaveTextContent('Place 2 of 4: picture b');
   });
 
+  it('taşınan kare ötekilerin üstünden kalkık geçer, varınca iner; azaltılmış harekette yol yoktur', async () => {
+    const later = (container: Element) => container.querySelector<HTMLElement>('[aria-label="Move later: picture b"]')!;
+    const { container } = await render(<ProcessFrames {...props('bacd')} />);
+    const item = () => container.querySelectorAll('li')[1]!;
+    // Basış burada verilir: tıklamanın dönmesini beklerken kare yerine varmış olabilir.
+    later(container).click();
+    await vi.waitFor(() => expect(item().dataset['up']).toBe('true'));
+    expect(getComputedStyle(item()).zIndex).toBe(getComputedStyle(container.firstElementChild!).getPropertyValue('--ds-layer-raised').trim());
+    expect(container.querySelectorAll('[data-up]')).toHaveLength(1);
+    await vi.waitFor(() => expect(container.querySelector('[data-up]')).toBeNull());
+    await vi.waitFor(() => expect(getComputedStyle(item().querySelector('.ds-process-frames__card')!).scale).toBe('none'));
+
+    const still = await render(<ProcessFrames {...props('bacd')} />, { motion: 'reduce' });
+    later(still.container).click();
+    await vi.waitFor(() => expect(sorted(still.container)).toBe('abcd'));
+    expect(still.container.querySelector('[data-up]')).toBeNull();
+  });
+
   it('klavyeyle taşınca odak aynı butonda kalır, uçta buton iş yapmaz', async () => {
     const onOrder = vi.fn();
     const { getByRole, container } = await render(<ProcessFrames {...props('abcd', { onOrder })} />);

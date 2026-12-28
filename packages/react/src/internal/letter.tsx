@@ -16,6 +16,8 @@ export interface LetterBoxProps {
   next?: boolean | undefined;
   /** Kelime tamamlanınca basma sırası, soldan sağa. */
   wave?: number | undefined;
+  /** Harf yuvadan yuvaya gider: sesi basınca değil, varınca gelir ve onu satır ister. */
+  flies?: boolean | undefined;
   testID?: string | undefined;
   className?: string | undefined;
   id?: string | undefined;
@@ -26,10 +28,10 @@ export interface LetterBoxProps {
  * Harfin yuvası ve üstündeki taş. LetterTile ile SpellRow aynı parçayı çizer.
  * Harf gidince yuva yerinde kalır: ne tepsi kayar ne de odak kaybolur.
  */
-export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress, next, wave, testID, className, id, ref }: LetterBoxProps) {
+export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress, next, wave, flies, testID, className, id, ref }: LetterBoxProps) {
   const away = letter === null || status === 'placed';
   const inactive = away || status === 'correct' || status === 'disabled';
-  const { props } = usePress<HTMLElement>({ onPress, inactive, moment: 'letter', ref, id });
+  const { props } = usePress<HTMLElement>({ onPress, inactive, moment: flies ? null : 'letter', ref, id });
   const mark = status === 'correct' || status === 'not-yet' ? status : null;
   const nameId = useId();
   const inside = (

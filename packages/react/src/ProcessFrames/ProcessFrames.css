@@ -38,7 +38,7 @@
   position: relative;
   display: grid;
   min-inline-size: 0;
-  transition: transform var(--ds-motion-place);
+  transition: transform var(--ds-motion-slide);
 }
 
 .ds-process-frames__card {
@@ -137,19 +137,23 @@
   --_state-border: var(--ds-word-face-border-not-yet);
 }
 
-/* Tutulan kart kalkar ve parmağı izler. Yeri kesik çizgiyle bekler: damganın boş yeri gibi. */
+/* Tutulan kart parmağı izler. Yeri kesik çizgiyle bekler: damganın boş yeri gibi. */
 .ds-process-frames__item:where([data-held]) {
   position: absolute;
-  z-index: var(--ds-layer-raised);
   transition: none;
   cursor: grabbing;
 }
 
-.ds-process-frames__item :where(.ds-process-frames__card) {
-  transition: scale var(--ds-motion-place);
+/* Taşınan kart kalkar, ötekilerin üstünden kayar, varınca basıp oturur. */
+.ds-process-frames__item:where([data-up]) {
+  z-index: var(--ds-layer-raised);
 }
 
-.ds-process-frames__item:where([data-held]) .ds-process-frames__card {
+.ds-process-frames__item :where(.ds-process-frames__card) {
+  transition: scale var(--ds-motion-land);
+}
+
+.ds-process-frames__item:where([data-up]) .ds-process-frames__card {
   /* Sayfanın basılma payı kadar büyür. */
   scale: calc(1 / var(--ds-scale-page));
   transition: scale var(--ds-motion-lift);

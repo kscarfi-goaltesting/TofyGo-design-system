@@ -1,5 +1,6 @@
 import { userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
+import { timing } from '@ds/core';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { SpellRow } from './SpellRow.tsx';
 
@@ -28,7 +29,8 @@ describe('SpellRow', () => {
     await userEvent.keyboard('ct{Backspace}xat');
     expect(texts(container)).toBe('c|a|t');
     expect(onCorrect).toHaveBeenCalledExactlyOnceWith(1);
-    expect(play.mock.calls.map(([sound]) => sound)).toEqual(['letter', 'letter', 'letter', 'letter', 'correct']);
+    // Son harf yerine değince önce onun sesi duyulur, sonra kelimeninki.
+    await vi.waitFor(() => expect(play.mock.calls.map(([sound]) => sound)).toEqual(['letter', 'letter', 'letter', 'letter', 'correct']));
     await vi.waitFor(() => expect(container.querySelector('[role=status]')!.textContent).toBe('Yes! That’s the word.'));
     await vi.waitFor(() => expectNoAxeProblems(container));
   });
@@ -79,6 +81,27 @@ describe('SpellRow', () => {
       const rows = [...container.querySelectorAll<HTMLElement>(`.ds-spell-row__${group} .ds-letter`)].map((slot) => slot.getBoundingClientRect().top);
       expect(rows.filter((top) => top === rows[0]).length, group).toBe(4);
     }
+  });
+
+  it('harf kalkar, kayar ve yerine oturur; sesi basınca değil, varınca gelir', async () => {
+    const { container, getByRole, play } = await render(<SpellRow word="cat" letters={letters} />);
+    let pressed = 0;
+    let heard = 0;
+    container.addEventListener('click', () => (pressed = performance.now()), true);
+    play.mockImplementation(() => (heard = performance.now()));
+    const slot = container.querySelector<HTMLElement>('.ds-spell-row__word .ds-letter')!;
+    // Uzun yol 64 px'te başlar. Tepsinin en yakın harfi bile bundan uzaktadır.
+    const near = [...container.querySelectorAll('.ds-spell-row__tray .ds-letter')].map((letter) => letter.getBoundingClientRect().y - slot.getBoundingClientRect().y);
+    expect(Math.min(...near)).toBeGreaterThan(64);
+    await userEvent.click(getByRole('button', { name: 'Letter c' }));
+    const face = slot.querySelector('.ds-letter__face')!;
+    const times = face.getAnimations().map((animation) => animation.effect!.getTiming());
+    if (slot.dataset['flying']) expect(times.map(({ delay, duration }) => [delay, duration])).toContainEqual([timing.land, 120]);
+    await vi.waitFor(() => expect(play.mock.calls).toEqual([['letter']]));
+    // Zamanlayıcı erken çalmaz (saatin yuvarlaması dışında), birkaç kare gecikebilir.
+    expect(heard - pressed).toBeGreaterThan(timing.land - 2);
+    // Oturma da bitince iz silinir: gizlenip gösterilen satırda harf yeniden yola çıkmaz.
+    await vi.waitFor(() => expect(slot.dataset['flying']).toBeUndefined());
   });
 
   it('azaltılmış harekette henüz değilin sesi beklemez: işaret ilk karede durur', async () => {

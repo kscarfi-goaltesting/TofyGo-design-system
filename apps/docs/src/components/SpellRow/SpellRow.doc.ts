@@ -36,9 +36,10 @@ export default {
   ],
   motion: {
     moments: [
-      { when: 'Harfe dokununca', what: 'Taş yuvasından kalkıp yerine uçar. Azaltılmış harekette yerinde belirir.', tokens: ['motion.place', 'motion.fade'] },
-      { when: 'Kelime tamamlanınca', what: 'Harfler soldan sağa sırayla basar ve yeşile döner.', tokens: ['delay.letter', 'motion.place', 'motion.state'] },
-      { when: 'Henüz değilse', what: 'Yerinde olmayan harfler tepsiye geri uçar. Titreme yoktur.', tokens: ['delay.memory', 'motion.place'] },
+      { when: 'Harfe dokununca', what: 'Taş kalkar, ötekilerin üstünden kayar ve yerine basıp oturur. Harfin sesi ve titreşimi varınca gelir.', tokens: ['motion.slide', 'delay.land', 'motion.land'] },
+      { when: 'Kelime tamamlanınca', what: 'Son harf oturur, sonra harfler soldan sağa sırayla basar ve yeşile döner.', tokens: ['delay.letter', 'motion.place', 'motion.state'] },
+      { when: 'Henüz değilse', what: 'Yerinde olmayan harfler tepsiye geri kayar. Titreme yoktur.', tokens: ['delay.memory', 'motion.slide', 'motion.land'] },
+      { when: 'Azaltılmış harekette', what: 'Harf yol almaz, yeni yerinde belirir. Sesi de beklemez.', tokens: ['motion.fade'] },
     ],
   },
   writing: {

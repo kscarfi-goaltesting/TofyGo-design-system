@@ -38,9 +38,10 @@ const recipes: [token: RegExp, recipe: string][] = [
   [/^motion\.flip/, 'kart'],
   [/^motion\.progress$/, 'cubuk'],
   [/^motion\.sheet$/, 'panel'],
+  [/^(?:motion|delay)\.land$/, 'uzun-yol'],
   [/^(?:motion\.emblem-|delay\.(?:segment|letter|bar)$)/, 'sirayla'],
 ];
-export const recipeNames: Record<string, string> = { damga: 'Damganın basması', kart: 'Kartın dönmesi', cubuk: 'Çubuğun dolması', panel: 'Alttan gelen panel', sirayla: 'Sırayla gelme' };
+export const recipeNames: Record<string, string> = { damga: 'Damganın basması', kart: 'Kartın dönmesi', cubuk: 'Çubuğun dolması', panel: 'Alttan gelen panel', 'uzun-yol': 'Uzun yol', sirayla: 'Sırayla gelme' };
 
 const camel = (id: string) => `t.${id.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase())}`;
 const css = (id: string) => `var(--ds-${id.replace('.', '-')})`;
@@ -49,6 +50,9 @@ const view = (...style: string[]) => (style.length === 1 ? `<Animated.View style
 
 /** Anın kodu. Süresi olmayan, parmağı izleyen ya da kendiliğinden azalan anlarda `null`. */
 export function momentCode(component: string, { what, tokens }: Moment): MomentCode | null {
+  const recipe = recipes.find(([pattern]) => tokens.some((id) => pattern.test(id)))?.[1];
+  // Üç parçalı hareketin kodu tarifin kendisidir.
+  if (recipe === 'uzun-yol') return { web: '', native: '', recipe };
   const has = (id: string) => tokens.includes(id);
   const says = (pattern: RegExp) => pattern.test(what);
   const name = `.${component}`;
@@ -162,7 +166,6 @@ export function momentCode(component: string, { what, tokens }: Moment): MomentC
   if (has('motion.screen')) move('page', 'motion.screen');
 
   // Gelişler.
-  const recipe = recipes.find(([pattern]) => tokens.some((id) => pattern.test(id)))?.[1];
   const inSheet = has('motion.sheet') && !has('motion.open');
   if (has('motion.appear')) arrive(name, 'motion.appear');
   if (has('motion.open')) {

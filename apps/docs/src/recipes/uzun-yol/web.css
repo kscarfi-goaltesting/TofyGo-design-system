@@ -1,0 +1,48 @@
+.way {
+  display: flex;
+  gap: var(--ds-space-xs);
+  padding-inline-end: var(--step);
+  --step: calc(var(--ds-size-touch) + var(--ds-space-xs));
+}
+
+.way__tile {
+  display: grid;
+  place-items: center;
+  inline-size: var(--ds-size-touch);
+  block-size: var(--ds-size-control-lg);
+  border: var(--ds-line-width-control) solid var(--ds-border-control);
+  border-radius: var(--ds-radius-control-md);
+  background-color: var(--ds-surface-raised);
+  color: var(--ds-text-default);
+  font: var(--ds-type-label);
+}
+
+/* 64 px'ten uzağa giden parça ötekilerin üstünden geçer: kalkar, kayar, varınca oturur. */
+.way__tile[data-far] {
+  position: relative;
+  z-index: var(--ds-layer-raised);
+  animation:
+    way-slide var(--ds-motion-slide) backwards,
+    way-lift var(--ds-motion-slide),
+    way-land var(--ds-motion-land) var(--ds-delay-land);
+}
+
+@keyframes way-slide {
+  from {
+    transform: translateX(calc(var(--step) * 4));
+  }
+}
+
+/* Büyüme, sayfanın basılınca küçülme payının tersidir. */
+@keyframes way-lift {
+  50%,
+  100% {
+    scale: calc(1 / var(--ds-scale-page));
+  }
+}
+
+@keyframes way-land {
+  from {
+    scale: calc(1 / var(--ds-scale-page));
+  }
+}
