@@ -8,7 +8,8 @@ TofyGo is a journey through cities, made for children aged 8 and up. A bear name
 
 - **Everything comes from the paw print.** Soft pads, drop-shaped fingers, a slight tilt like a stamp. Do not invent other ornaments.
 - **Four fingers are four skills, always in this order:** reading, listening, speaking, writing.
-- **Large, flat and warm.** Wide one-color surfaces, one giant paw print running off a corner, thick headings, plain white cards. Not a dashboard of small boxes.
+- **The paw print is a signature, not wallpaper.** It stands only where it does a job, and a screen gives it one job at a time.
+- **Large, flat and warm.** Wide one-color surfaces, a large Tofy or a large drawing, thick headings, plain white cards. Not a dashboard of small boxes.
 - **One thing at a time.** One main action, one highlight, one motion.
 - **Calm while the child thinks.** Nothing moves and Tofy stays away until the answer is given.
 - **Adults get the same language, quieter:** denser layout, no tilt, no character.
@@ -226,7 +227,9 @@ Corners and lines:
 
 - Height is told with color: `surface.canvas`, then `surface.default`, then `surface.raised`. In dark mode a higher surface is lighter.
 - No shadow, elevation, gradient, glow, glass or blur.
-- One giant paw print on a surface at most. It runs off one corner and never goes under text: `<SafeAreaScreen tone="welcome" paw="top-right">`.
+- The giant paw print belongs to the cover, the first Welcome screen: `<SafeAreaScreen tone="welcome" paw="bottom-right">`. Every other surface is plain.
+- Anywhere else a paw does a job: the four skills, the road on the map, your place on the lesson bar, an empty stamp place, loading, a transition. One of these jobs on a screen.
+- Parts that repeat (cards, rows, days, menu items) and adult screens never carry a paw.
 - Inside `brand` and `finale` every part turns to dark mode by itself; inside `accent`, to light mode.
 - Cards are plain and flat. Do not put a card inside a card; use a `Divider` or a gap.
 
@@ -327,7 +330,8 @@ He stands still, holding his map, on the child's full-size `OfflineState`, and w
 | `rest` | 4000 ms, loops | Tofy sits and rests, eyes closed. |
 <!-- ds:end -->
 
-- One Tofy on a screen, never smaller than 96 px.
+- One Tofy on a screen, never smaller than 96 px. He is large: he fills the room the task leaves, and never pushes a question, an answer or the main button away.
+- Tofy stands on the interface, not in a box: his feet on the edge of a bar, a card or a balloon, his head above it.
 - Tofy never looks sad or angry. A child must not read their miss in his face.
 
 ## Sound
@@ -407,7 +411,7 @@ Ready requests for tools that build interfaces. Each one names the surface, the 
 
 **Question screen.** Build a listening question for a child on a phone with TofyGo. Use `SafeAreaScreen`. At the top a close button and `LessonProgress` at 3 of 10. Then `QuestionHeader` with "Which one is a dog?" and three options in `AnswerGroup`, run by `useAnswerFlow`. `FeedbackBar` goes into the footer. No Tofy before the answer.
 
-**Welcome screen.** Build the first screen on the `welcome` tone with a paw print at the top right. Tofy waves with `<CharacterStage motion="hello" />`. Heading: "Hello! I am Tofy." One primary button at the bottom: "Start".
+**Welcome screen.** Build the first screen on the `welcome` tone with the giant paw print at the bottom right. Tofy waves with `<CharacterStage motion="hello" />`. Heading: "Hello! I am Tofy." One primary button at the bottom: "Start".
 
 **Empty passport.** Build a passport with no stamps on the `record` tone with `EmptyState`. Say "Your first stamp comes here." One button: "Open Istanbul".
 

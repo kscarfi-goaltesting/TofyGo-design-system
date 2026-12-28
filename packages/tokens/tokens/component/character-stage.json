@@ -4,17 +4,17 @@
     "size": {
       "$type": "dimension",
       "sm": {
-        "$value": "{ref.size.96}",
-        "$description": "Tam figürün en küçük boyu"
+        "$value": "{ref.size.128}",
+        "$description": "Tam figürün en küçük boyu: figür 98 px. Markada 96 px altında yalnızca baş çizilir"
       },
       "md": {
-        "$value": "{ref.size.160}"
+        "$value": "{ref.size.200}"
       },
       "lg": {
-        "$value": "{ref.size.280}"
+        "$value": "{ref.size.320}"
       },
       "xl": {
-        "$value": "{ref.size.480}",
+        "$value": "{ref.size.640}",
         "$description": "Tam ekran anları. Kısa ekranda küçülür"
       }
     },
@@ -25,7 +25,7 @@
         "$value": 0.6
       },
       "wide": {
-        "$value": 0.5,
+        "$value": 0.62,
         "$description": "Geniş kapta başlık büyüktür ve ekran yatıktır: buton da görünsün diye daha kısadır"
       }
     }
