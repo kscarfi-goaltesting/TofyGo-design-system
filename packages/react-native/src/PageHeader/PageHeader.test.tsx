@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import { Dimensions } from 'react-native';
 import { userEvent } from '@testing-library/react-native';
 import type { TestInstance } from 'test-renderer';
 import { hasCharacter } from '@ds/brand';
@@ -9,6 +10,7 @@ import { styleOf } from '../../test/style-of.ts';
 import { Button } from '../Button/Button.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
+import { textScale } from '../internal/text-scale.ts';
 import { PageHeader } from './PageHeader.tsx';
 
 const user = userEvent.setup();
@@ -37,6 +39,19 @@ describe('PageHeader', () => {
     if (!hasCharacter) return expect(header.children).toHaveLength(1);
     const { marginBottom } = styleOf(header.children.at(-1) as TestInstance);
     expect(marginBottom).toBe(-(getTokens().safeAreaScreen.gap + Number(styleOf(header).paddingVertical)));
+  });
+
+  it('büyük yazıda geri butonu başlığın ilk satırının ortasında kalır', async () => {
+    const { pageHeader, type } = getTokens();
+    const { fontSize, lineHeight } = type.title.narrow;
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 2 });
+    const { getByRole, getByTestId } = await render(<PageHeader title="Deniz" onBack={() => {}} testID="header" />);
+    let beside = getByRole('button', { name: 'Back' }) as TestInstance;
+    while (styleOf(beside).marginVertical === undefined) beside = beside.parent as TestInstance;
+    window.mockRestore();
+    // Satır butondan uzunsa buton o kadar aşağı iner.
+    expect(styleOf(beside).marginVertical).toBeCloseTo((lineHeight * textScale(fontSize, 2) - pageHeader.control) / 2);
+    expect(styleOf(getByTestId('header')).paddingVertical).toBe(0);
   });
 
   it('karakterle duran başlık yapışmaz, sayfayla kayar', async () => {
