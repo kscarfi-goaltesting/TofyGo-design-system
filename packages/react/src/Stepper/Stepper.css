@@ -3,7 +3,7 @@
  * adımlar genişleyince yazar. Buna dıştaki kap değil kendi eni karar verir: geniş ekranın dar sütununda adlar sıkışmaz.
  */
 .ds-stepper {
-  container: ds / inline-size;
+  container: ds-box / inline-size;
   contain-intrinsic-inline-size: var(--ds-size-content-narrow);
   min-inline-size: 0;
   --_circle: var(--ds-stepper-circle-md);

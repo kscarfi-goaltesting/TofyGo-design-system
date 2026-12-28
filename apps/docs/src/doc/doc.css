@@ -544,7 +544,7 @@
 
 /* Canlı örnek. Kendi katman sırası vardır: içindeki yapışkan bileşen sayfanın yapışkan çubuğunun altından geçer. */
 .doc-live {
-  container: ds / inline-size;
+  container: ds-box / inline-size;
   position: relative;
   isolation: isolate;
   padding: var(--ds-space-lg) var(--ds-space-md) calc(var(--ds-space-lg) + var(--doc-hang, 0px));

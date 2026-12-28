@@ -174,7 +174,7 @@
 }
 
 /* Geniş kapta yol sıra sıra kıvrılır. Yazı büyüdükçe adlar daha çok yer ister: ikinci eşik yazıyla birlikte büyür. */
-@container ds (min-width: token(breakpoint.md)) and (min-width: 37.5rem) { /* token-dışı: breakpoint.md, yazı boyuyla büyüyen birimde */
+@container ds-box (min-width: token(breakpoint.md)) and (min-width: 37.5rem) { /* token-dışı: breakpoint.md, yazı boyuyla büyüyen birimde */
   .ds-journey-map__road {
     max-inline-size: calc(var(--_wide-columns) * var(--ds-journey-map-column));
   }

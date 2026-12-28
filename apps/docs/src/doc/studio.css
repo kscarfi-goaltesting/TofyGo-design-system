@@ -159,7 +159,7 @@
 /* Telefon: ekran kendi ölçüsünde çizilir, sonra küçülür. `sheet` onun alt yarısıdır, üstü sahnenin dışında kalır. */
 .doc-studio__scene:is([data-form='phone'], [data-form='sheet']) {
   box-sizing: content-box;
-  container: ds / inline-size;
+  container: ds-box / inline-size;
   inline-size: min(22.5rem, 100%); /* token-dışı: telefonun kendi ölçüsü */
   block-size: var(--ds-screen-height);
   overflow: clip;

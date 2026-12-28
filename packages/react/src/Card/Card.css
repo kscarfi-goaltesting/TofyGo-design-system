@@ -2,7 +2,7 @@
 .ds-card {
   position: relative;
   isolation: isolate;
-  container: ds / inline-size;
+  container: ds-box / inline-size;
   contain-intrinsic-inline-size: var(--ds-card-basis);
   min-inline-size: 0;
   padding: calc(var(--_padding) - var(--_line));

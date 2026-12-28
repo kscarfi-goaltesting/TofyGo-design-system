@@ -36,7 +36,7 @@
  * `contain-intrinsic-inline-size`: kap içeriğinden genişlik almaz; ortalanmış bir düzende sıfıra inmesin.
  */
 :where(.ds-root) {
-  container: ds / inline-size;
+  container: ds-box / inline-size;
   contain-intrinsic-inline-size: var(--ds-size-content-default);
   min-block-size: 100%;
   background-color: var(--ds-surface-canvas);

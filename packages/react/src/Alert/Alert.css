@@ -1,7 +1,7 @@
 /* Zemin `danger` dışında her tonda aynıdır: anlamı ikonun yastığı ve başlık taşır. */
 .ds-alert {
   position: relative;
-  container: ds / inline-size;
+  container: ds-box / inline-size;
   contain-intrinsic-inline-size: var(--ds-alert-basis);
   min-inline-size: 0;
   max-inline-size: var(--ds-alert-max-width);

@@ -1,6 +1,6 @@
 /* Kart ve kareler her temada aynı renktedir: ters ya da soluk kodu telefon okumaz. Sistemin yüksek karşıtlığı da onları değiştirmez. */
 .ds-qrcode {
-  container: ds / inline-size;
+  container: ds-box / inline-size;
   flex: none;
   inline-size: var(--_size);
   max-inline-size: 100%;

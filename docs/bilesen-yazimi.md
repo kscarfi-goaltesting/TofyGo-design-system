@@ -97,13 +97,13 @@ export function Chip({ children, selected, onPress, size = 'md', disabled, testI
 - Gölge, gradyan, `filter`, `backdrop-filter` yok. Yükseklik zemin rengiyle anlatılır: `surface.canvas` → `default` → `raised` → `overlay`.
 - Üzerine gelme `@media (hover: hover)` içinde; basılı tonun yarısıdır. Yalnızca üzerine gelince görünen bilgi yok.
 - `@media (forced-colors: active)`: renkle anlatılan her durumun bir kenarı olur.
-- Kırılım ekrana değil kaba bakar: `@container (min-width: token(breakpoint.md))`. Kap olan bileşen `container: ds / inline-size` alır.
+- Kırılım ekrana değil kaba bakar: `@container (min-width: token(breakpoint.md))`. Kap olan bileşen `container: ds-box / inline-size` alır. Kabın ve karelerin adı `ds-` ile başlar: paketlenirken marka adını önekten tanır, öneksiz ad kuralı sessizce düşürür.
 - Sabit boyda taşma olmasın: `inline-size: var(--_size); max-inline-size: 100%`. Esneyen parçada `min-inline-size: 0`.
 - Başka bileşenin kök sınıfını ezme. Onu bir kaba koy, kabı düzenle. İçindeki rengi değiştirmek için anlamsal değişkeni ez; bileşen token'ları ancak aynı öğede `data-theme` varsa yeniden hesaplanır.
 - **Işıklı parça:** sarı, yeşil, mercan ya da kâğıt zeminli kart ve sonuçlanan şık koyu temada da açık temanın rengini taşır. Web'de zemini çizen öğeye `data-lit` ver; yazı rengini de o öğede yaz, yoksa dıştaki temanınkini alır. Native'de `useLitTokens(on)` kartın kendi rengini, `<Lit on>` içindekilerinkini verir; `PressBox` sağlayıcının dışında kalır, halkası çevrenin rengindedir. Tam ekran zemin ışıklı olmaz (0007).
 - Bileşen CSS dosyası TypeScript'ten alınmaz.
 - Basılan parça (`ds-press`) kenarını, tonunu ve seçim çizgisini kendisinde yazar: `--_line`, `--_pressed`, `--_within`, `--_state-…`. Bileşenin dış parçasında yazılan değer ona ulaşmaz; ortak kural onu keser ki içinde durduğu kartınkini almasın. Bunu denetçinin `lost` kuralı bulur.
-- Kap olan bileşen (`container: ds / inline-size`) `contain-intrinsic-inline-size` satırından sonra `min-inline-size: 0` alır. Yoksa ızgaranın içinde daralmaz.
+- Kap olan bileşen (`container: ds-box / inline-size`) `contain-intrinsic-inline-size` satırından sonra `min-inline-size: 0` alır. Yoksa ızgaranın içinde daralmaz.
 - Tam ekran boyu `min-block-size: var(--ds-screen-height, 100dvh)`. Çerçeve ve bölme içinde bu değişken yeniden verilir.
 - `useAtLeast('lg')` web'de pencereye bakar ve sunucuda `false` döner. Yalnızca düzen seçerken kullanılır, bileşen kendi kabına bakar.
 - `useAtLeast('md', 'height')` iki platformda da ekranın boyunu sorar. Yatay telefonda büyük çizim küçülür ya da yana geçer, ana buton görünür kalır.

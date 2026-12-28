@@ -10,11 +10,12 @@ import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
 import { chromium, chromiumOptions } from './lib/browser.ts';
 import { packAll } from './pack.ts';
 import { serve } from './lib/serve.ts';
+import { buildFromSource, compare } from './lib/twin.ts';
 import { brandOf, catalog, defaultBrand, packageNames, root, tarball, type PackageName } from './lib/site.ts';
 
 /**
  * Paketleri boş bir web ve boş bir telefon projesine kurar: `node scripts/install-test.ts [--web] [--native] [--lint] [--dir klasör] [--brand ad]`.
- * Belgedeki her örnek kurulan paketle derlenir. Web'de örnekler sunucuda çizilir, tarayıcıda canlanır, soru ekranı oynanır.
+ * Belgedeki her örnek kurulan paketle derlenir. Web'de örnekler sunucuda çizilir, tarayıcıda canlanır, soru ekranı oynanır, her öğe kaynaktaki hâliyle karşılaştırılır.
  * Uygulamanın kökü ve telefonun kurulumu elle yazılmaz: belgede ne yazıyorsa o yapılır. Belgede eksik olan adım burada da eksik kalır ve denemeyi düşürür.
  */
 const args = process.argv.slice(2);
@@ -165,7 +166,7 @@ async function web(dir: string) {
   const write = (path: string, text: string) => writeFileSync(join(dir, path), branded(text));
   write('package.json', JSON.stringify({ name: 'deneme-web', private: true, type: 'module', dependencies: { ...own('react', 'icons', 'art', 'player'), ...versions('react', 'react-dom') }, devDependencies: versions('vite', '@vitejs/plugin-react', 'typescript', '@types/react', '@types/react-dom') }, null, 2));
   write('tsconfig.json', JSON.stringify({ compilerOptions: { target: 'es2022', lib: ['es2023', 'dom', 'dom.iterable'], module: 'esnext', moduleResolution: 'bundler', jsx: 'react-jsx', strict: true, noEmit: true, allowImportingTsExtensions: true, skipLibCheck: false, types: ['vite/client'] }, include: ['src'] }));
-  write('vite.config.js', `import react from '@vitejs/plugin-react';\nexport default { plugins: [react()], build: { rollupOptions: { input: process.env.SSR ? undefined : ['index.html', 'examples.html', 'readme.html'] } } };\n`);
+  write('vite.config.js', `import react from '@vitejs/plugin-react';\nexport default { plugins: [react()], build: { rollupOptions: { input: process.env.SSR ? undefined : ['index.html', 'examples.html', 'readme.html', 'all.html'] } } };\n`);
   write('index.html', '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Question</title><div id="root"></div><script type="module" src="/src/main.tsx"></script></html>');
   copyRoot(join(dir, 'src'), 'web');
   copyReadme(join(dir, 'src'), 'web');
@@ -228,6 +229,25 @@ for (const { name, audience, Example } of examples) {
 }
 document.documentElement.dataset.ready = 'true';
 `);
+  write('all.html', '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>All</title><body><script type="module" src="/src/all.tsx"></script></body></html>');
+  write('src/all.tsx', `import '@ds/react/styles.css';
+import '@ds/art/fonts.css';
+import { AppProvider, ToastProvider, type CreateSpeech } from '@ds/react';
+import type { ComponentType } from 'react';
+import { createRoot } from 'react-dom/client';
+import { createSpeech, examples } from './examples.ts';
+
+const asked = new URLSearchParams(location.search);
+const theme = asked.get('theme') === 'dark' ? 'dark' : 'light';
+const only = asked.get('only');
+for (const { name, audience, Example } of examples.filter((each) => !only || each.name === only)) {
+  const View = Example as ComponentType<{ createSpeech: CreateSpeech }>;
+  const section = document.body.appendChild(document.createElement('section'));
+  section.dataset.example = name;
+  createRoot(section).render(<AppProvider audience={audience} theme={theme}><ToastProvider><View createSpeech={createSpeech} /></ToastProvider></AppProvider>);
+}
+document.documentElement.dataset.ready = 'true';
+`);
   await step('Web: boş projeye npm ile kuruldu', () => install(dir));
   await step('Web: kurulan pakette depodaki tarafsız ad ve başka markanın izi yok', () => {
     const installed = join(dir, 'node_modules', brand.scope);
@@ -249,7 +269,7 @@ document.documentElement.dataset.ready = 'true';
   // pnpm, adresle gelen iç paketleri kendiliğinden kabul etmez: ayar belgede yazan ayardır.
   const other = `${dir}-pnpm`;
   mkdirSync(other, { recursive: true });
-  for (const name of ['package.json', 'tsconfig.json', 'vite.config.js', 'index.html', 'examples.html', 'readme.html', 'src']) cpSync(join(dir, name), join(other, name), { recursive: true });
+  for (const name of ['package.json', 'tsconfig.json', 'vite.config.js', 'index.html', 'examples.html', 'readme.html', 'all.html', 'src']) cpSync(join(dir, name), join(other, name), { recursive: true });
   writeFileSync(join(other, 'pnpm-workspace.yaml'), 'blockExoticSubdeps: false\n');
   await step('Web: boş projeye pnpm ile de kuruldu ve derlendi', async () => {
     await run(other, 'pnpm', 'install', '--ignore-scripts');
@@ -257,6 +277,13 @@ document.documentElement.dataset.ready = 'true';
   });
 
   const browser = await chromium.launch(chromiumOptions);
+  await step(`Web: ${rows.length} örnek kurulan paketle ve kaynakla aynı çizildi: üç en, iki tema, odak halkası, basınca açılan`, async () => {
+    const source = `${dir}-kaynak`;
+    await buildFromSource(dir, 'all.html', brand.id, neutralWith(brand), source);
+    const { found, parts, stops, pressed, opened } = await compare(browser, 'all.html', source, join(dir, 'dist'), brand.prefix);
+    if (found.length) throw new Error(found.join('\n'));
+    console.log(`  ${parts} öğe, ${stops} odak durağı, ${pressed} buton, ${opened} katman`);
+  });
   const app = await serve(join(dir, 'dist'));
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
