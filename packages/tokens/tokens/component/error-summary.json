@@ -1,0 +1,38 @@
+{
+  "$description": "ErrorSummary: formun üstünde düzeltilecekler",
+  "error-summary": {
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.inner}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Başlık ile liste, ikon ile yazı, iki satır arası: parmak komşu satıra basmaz"
+    },
+    "row-padding": {
+      "$type": "dimension",
+      "$value": "{inner.xs}",
+      "$description": "Satırın üstü ve altı"
+    },
+    "bleed": {
+      "$type": "dimension",
+      "$value": "{inner.sm}",
+      "$description": "Basılı zemin yazının iki yanına bu kadar taşar"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.content.default}",
+      "$description": "Tek başınayken okuma sütununu aşmaz. Formda alanlar kadar geniştir"
+    },
+    "pressed": {
+      "$type": "color",
+      "$value": "{surface.default}",
+      "$description": "Basılan satırın zemini"
+    }
+  }
+}
