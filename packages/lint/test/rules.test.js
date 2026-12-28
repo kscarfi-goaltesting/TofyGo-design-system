@@ -124,6 +124,15 @@ const cases = {
       `<Stack><Button variant="danger" icon={TrashIcon}>Delete the account</Button><Dialog title="Delete the account"><Button variant="danger" icon={TrashIcon}>Delete the account</Button></Dialog></Stack>`,
     ],
   },
+  'one-emblem': {
+    fails: [
+      `<Stack>{cards.map((one) => <Surface key={one.id} emblem="top-right" tone="play" />)}</Stack>`,
+      `<Card><Surface emblem="bottom-right" /></Card>`,
+      `<SafeAreaScreen emblem="top-right"><Surface emblem="bottom-right" /></SafeAreaScreen>`,
+      `<SafeAreaScreen emblem={wide ? 'bottom-left' : undefined}><Surface emblem="bottom-right" /></SafeAreaScreen>`,
+    ],
+    passes: [`<SafeAreaScreen emblem="bottom-right" />`, `<SafeAreaScreen emblem="bottom-right"><Surface tone="calm" /></SafeAreaScreen>`, `<Stack><Surface emblem={undefined} /><Surface emblem="top-right" /></Stack>`],
+  },
   'one-primary-button': {
     fails: [`<Stack><Button>Start</Button><Button>Listen</Button></Stack>`, `<><Button variant="primary">Start</Button><FeedbackBar status="correct" /></>`],
     passes: [

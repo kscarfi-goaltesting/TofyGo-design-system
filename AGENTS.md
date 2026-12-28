@@ -215,7 +215,7 @@ The system has 140 components.
 - `SplitView`: A list of records on the left, the details of the chosen one on the right. Adult screens only.
 - `VisuallyHidden`: Text that only the screen reader reads.
 - `SafeAreaScreen`: The outermost container of a screen: surface color, safe area, side padding and the part fixed at the bottom.
-- `Surface`: The large one-color brand surface with a giant paw print at one corner.
+- `Surface`: The large one-color brand surface of a cover, a message or a card.
 - `Logo`: The TofyGo logo. Its shape comes from the brand file, its color from the surface.
 
 ### Actions
@@ -450,6 +450,7 @@ export { recommended as default } from '@tofygo/lint/stylelint';
 | `no-forbidden-copy` | Words children never read, spelling of the name, long dash, emoji, long sentences |
 | `no-deep-import` | Importing a file inside a package |
 | `one-primary-button` | Two primary buttons on one screen |
+| `one-emblem` | The giant paw print anywhere but once, on the cover of the app (warning) |
 | `danger-button` | A red button that has no icon, does not name what it deletes, is an icon with no words, or is the second one on a screen |
 | `prefer-component` | Bare HTML or React Native parts that have a TofyGo component (warning) |
 

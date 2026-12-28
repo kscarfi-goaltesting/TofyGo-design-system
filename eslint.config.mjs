@@ -64,6 +64,7 @@ export default tseslint.config(
       'ds/no-forbidden-copy': copy({ ignore: ['length'] }),
       // `Overview` bütün görünümleri yan yana çizer.
       'ds/one-primary-button': 'off',
+      'ds/one-emblem': 'off',
     },
   },
   // Hikâye, örnek ve ekran telefonda da çizilir; orada HTML etiketi yoktur.

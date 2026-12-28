@@ -55,5 +55,5 @@ Bir imza her satırın sonuna atılınca imza olmaktan çıkar. Marka kitabı da
 
 ## Tekrarını yakalayan denetim
 
-- `@ds/lint` içindeki `one-emblem` kuralı: bir dosyada ikinci `emblem` ya da kartın, listenin içinde `emblem` uyarı verir.
-- `scripts/acceptance.ts`in ekran turu: örnek ekranların her durumunda görünen patileri sayar. Dev iz yalnızca karşılamanın ilk ekranında kabul edilir, öbür patilerin tek bir işi olur.
+- `@ds/lint` içindeki `one-emblem` kuralı: bir dosyada ikinci `emblem` ya da kartın, listenin içinde `emblem` uygulamada uyarı, bu depoda hata verir.
+- `node scripts/acceptance.ts --only amblem`: örnek ekranların her hâlinde, iki platformda, telefonda ve bilgisayarda patileri sayar. Dev iz yalnızca karşılamanın ilk ekranında kabul edilir, öbür patilerin ekranda tek işi olur, yetişkin ekranında hiç pati olmaz. Deneme bu karardan önceki siteye karşı koşuldu ve patili ekranların hepsini yakaladı.
