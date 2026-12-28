@@ -40,7 +40,7 @@ Emülatör ve simülatör turu her pazartesi kendiliğinden, istenince elle baş
 |---|---|---|
 | Tip ve lint | Hata 0, ham değer 0 | ✅ 0. Bileşen kodunda markaya özel ad, renk ya da çizim de yok |
 | Kontrast | Her modda AA | ✅ 371 renk çifti, dört modda 1.430 ölçüm: hepsi geçiyor |
-| Bileşen testi | Fare, dokunma, klavye, ekran okuyucu adı, yarıda kesme | ✅ Web 1.807, React Native 1.136 test. Web testleri Chromium, Firefox ve Safari'nin motorunda koşuyor |
+| Bileşen testi | Fare, dokunma, klavye, ekran okuyucu adı, yarıda kesme | ✅ Web 1.819, React Native 1.136 test. Web testleri Chromium, Firefox ve Safari'nin motorunda koşuyor |
 | axe | Her hikâyede 0 ihlal, dört modda | ✅ Web'de 828, React Native önizlemesinde 838 hikâye, dört modda: 0. Belgenin 172 sayfası da temiz |
 | Görsel test | Onaylı referansla karşılaştırma | ✅ 1.320 görüntü. Referansları ben seçtim, siz henüz onaylamadınız |
 | Taşma | Altı genişlik, uzun metin, %200 yazı | ✅ Yedi genişlikte (320-1920 px) ve %200 yazıda 0. Uzun metin, tek harf ve boş veri de deneniyor |
@@ -80,7 +80,7 @@ Emülatör ve simülatör turu her pazartesi kendiliğinden, istenince elle baş
 | Yalnızca Button | 6 KB | 5,4 KB |
 | Tek ikon | 1 KB | 0,5 KB |
 | Soru ekranının tamamı | 55 KB | 34,4 KB |
-| Bütün kütüphane | 223,3 KB, görev dosyasında 110 KB | 223,1 KB |
+| Bütün kütüphane | 223,3 KB, görev dosyasında 110 KB | 223,3 KB |
 | Karakter oynatıcısı | 50 KB | 47,3 KB |
 | Ses ve titreşim oynatıcısı | 4 KB | 3,9 KB |
 | Token CSS | 15 KB | 13,2 KB |
@@ -136,7 +136,7 @@ Puanı kıran her alanın karşısında bir öneri var: [öneriler sayfasında](
 
 | Görev dosyası | Bugün | Neden |
 |---|---|---|
-| Kütüphanenin tamamı 110 KB | 223,1 KB, sınırı 223,3 KB | React Aria seçildi; klavye ve ekran okuyucu davranışı hazır geliyor ([0004](decisions/0004-web-davranis-katmani.md)). Sınır bileşen sayısıyla büyür. Bu turda stil payı bileşen başına 0,43 KB'tan 0,44 KB'a çıktı; küçültmeler bir yere kadar yetti ([0018](decisions/0018-boyut-butcesi.md)) |
+| Kütüphanenin tamamı 110 KB | 223,3 KB, sınırı da bu | React Aria seçildi; klavye ve ekran okuyucu davranışı hazır geliyor ([0004](decisions/0004-web-davranis-katmani.md)). Sınır bileşen sayısıyla büyür. Bu turda stil payı bileşen başına 0,43 KB'tan 0,44 KB'a çıktı; küçültmeler bir yere kadar yetti ([0018](decisions/0018-boyut-butcesi.md)) |
 | Doğru 900 ms, "henüz değil" 1500 ms | 1,3 ve 2,0 saniye; çocuk beklemez | Tofy'nin dosyası tek başına 900 ms ([0011](decisions/0011-hareket-ve-tofy.md)) |
 | 115 bileşen | 140 | Belge ve ekranlarda gereken beş, galeri karşılaştırmasında eksik çıkan 20 bileşen eklendi |
 | 19 TofyGo ikonu | 20 TofyGo, 156 Solar, 51 yeni çizim | Yetmeyen yerde Solar düzeninde çizildi ([ikonlar](ikonlar.md)) |
