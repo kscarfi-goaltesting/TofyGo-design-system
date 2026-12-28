@@ -46,7 +46,11 @@ export function Notice({ tone, icon = icons[tone], title, titleId, children, act
         </div>
         {action && <div className="ds-notice__action">{action}</div>}
       </div>
-      {onClose && <IconButton icon={CloseIcon} label={common.close} size="sm" onPress={onClose} />}
+      {onClose && (
+        <div className="ds-notice__close">
+          <IconButton icon={CloseIcon} label={common.close} size="sm" onPress={onClose} />
+        </div>
+      )}
     </div>
   );
 }

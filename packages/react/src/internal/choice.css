@@ -12,6 +12,7 @@
   padding: 0;
   border: 0;
   contain: layout;
+  --_frame: var(--ds-choice-border-not-yet);
 }
 
 /* İki basılı tonun arasında da dokunma boşluğu kalır. */
@@ -54,6 +55,17 @@
 
 .ds-choice:where([data-control-at='end']) {
   grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* Adı görünmeyen kutuda basılı ton yalnızca kutuyu sarar: yanında duran yazıya binmez. Dokunma alanı tondan geniştir. */
+.ds-choice:where([data-bare]) {
+  column-gap: 0;
+  inline-size: fit-content;
+}
+
+.ds-choice:where([data-bare]) > .ds-choice__input {
+  inset-inline: calc((100% - var(--ds-size-touch)) / 2);
+  inline-size: var(--ds-size-touch);
 }
 
 .ds-choice:where([data-size='sm']) {
@@ -127,7 +139,7 @@
   position: absolute;
   inset-block: 0;
   inset-inline: calc(-1 * var(--ds-choice-bleed));
-  border: var(--ds-line-width-control) solid var(--_frame, var(--ds-choice-border-not-yet));
+  border: var(--ds-line-width-control) solid var(--_frame);
   border-radius: var(--ds-choice-radius);
   content: '';
   pointer-events: none;
@@ -145,6 +157,16 @@
 }
 
 .ds-choice:where(:has(.ds-choice__input:focus-visible)) {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: var(--ds-offset-focus);
+}
+
+/* Yazısı gizliyken (tablo satırı) halka yalnızca kutuyu sarar: 48 px'lik alan yandaki yazının üstüne biner. */
+.ds-choice:where(:has(> .ds-choice__text.ds-hidden)):where(:has(.ds-choice__input:focus-visible)) {
+  outline: none;
+}
+
+.ds-choice:where(:has(> .ds-choice__text.ds-hidden)) .ds-choice__input:focus-visible ~ .ds-choice__control > .ds-choice-box {
   outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
   outline-offset: var(--ds-offset-focus);
 }
@@ -175,6 +197,15 @@
   display: none;
 }
 
+/* Kutunun rengini satırı verir. Satır onu dışarıdan almaz. */
+:where(.ds-choice, .ds-option) {
+  --_box-border: initial;
+  --_box-fill: initial;
+  --_box-mark: initial;
+  --_box-selected: initial;
+  --_box-selected-border: initial;
+}
+
 /* Kutunun kendisi. Satırın dışında, örneğin bir tablo hücresinde de tek başına durur. */
 .ds-choice-box {
   position: relative;
@@ -192,7 +223,7 @@
   --_size: var(--ds-choice-box-md);
   --_dot: var(--ds-choice-dot-md);
   --_scale: var(--ds-choice-mark-scale-md);
-  --_radius: var(--ds-choice-box-radius);
+  --_radius: min(var(--ds-choice-box-radius), var(--_size) * var(--ds-choice-box-roundest));
   --_line: var(--ds-line-width-control);
   --_state-fill: var(--_box-selected, var(--ds-choice-fill-selected));
   --_state-border: var(--_box-selected-border, transparent);

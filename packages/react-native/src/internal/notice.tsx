@@ -1,5 +1,6 @@
 import { Children, isValidElement, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { AlertTexts, commonTexts, useMessages, type MessageTone } from '@ds/core';
 import { CheckCircleIcon, CloseIcon, InfoIcon, NotYetIcon, WarningIcon, type IconData } from '@ds/icons';
 import { overrideColors, type Tokens } from '@ds/tokens/native';
@@ -11,8 +12,11 @@ import { restOfRow, useAtLeast } from './container.tsx';
 import { InkContext } from './ink.ts';
 import { BesideLine } from './line-box.tsx';
 import { useLitTokens } from './lit.tsx';
+import { useMoves } from './moving.tsx';
+import { useTight } from './room.tsx';
 import { fromTokens } from './styles.ts';
 import { useTextScale } from './text-scale.ts';
+import { useWordWidth, wordOrBelow } from './word-width.ts';
 
 export type NoticeTone = MessageTone | 'neutral';
 
@@ -32,19 +36,22 @@ export interface NoticeProps {
   onClose?: (() => void) | undefined;
   /** Satır içeriği kadar geniştir: Toast. Verilmezse kabını doldurur. */
   hug?: boolean | undefined;
+  /** Sonradan geldi: ikonu bir kez oturur. */
+  arrives?: boolean | undefined;
 }
 
 /**
  * Alert, Banner ve Toast'un ortak satırı. Zemini, köşesi ve yeri bileşenin kendisinindir.
  * Dar kapta eylem yazının altına iner ve onunla aynı hizada başlar, geniş kapta sağına geçer.
  */
-export function Notice({ tone, icon = icons[tone], title, children, action, onClose, hug }: NoticeProps) {
+export function Notice({ tone, icon = icons[tone], title, children, action, onClose, hug, arrives }: NoticeProps) {
   const messages = useMessages(AlertTexts);
   const common = useMessages(commonTexts);
   const t = useTokens();
   useAdultOnly('danger', tone === 'danger');
   const wide = useAtLeast('md');
   const token = t.notice;
+  const { arriving } = useMoves('settle');
   const grown = useTextScale(token.type.title.lineHeight);
   const key = tone === 'not-yet' ? 'notYet' : tone;
   // Sonucun yastığı her temada ışıklıdır.
@@ -56,31 +63,44 @@ export function Notice({ tone, icon = icons[tone], title, children, action, onCl
   const parts = Children.toArray(children);
   const grow = hug ? styles.hug : styles.grow;
   const inline = parts.some((part) => typeof part === 'string' || typeof part === 'number');
+  // En uzun kelime ikonun yanına sığmıyorsa yazı ikonun altına iner. İçeriği kadar geniş olan satır bunu ancak yerini bulunca bilir.
+  const word = useWordWidth();
+  const least = Math.max(word(title, token.type.title), ...parts.map((part) => word(part, token.type.text)));
+  const { tight, probe } = useTight(least);
+  const wraps = icon !== undefined && (!hug || tight);
   return (
     <TokensContext value={inner}>
       <InkContext value={ink}>
         <View style={[styles.row, { gap: token.gap }, wide && styles.middle]}>
           <View style={[grow, { gap: token.gap }, wide && [styles.row, styles.middle]]}>
-            <View style={[styles.row, { gap: token.gap, minHeight: token.iconSize, paddingTop: lead }, wide && grow]}>
+            <View style={[styles.row, wraps && styles.wrap, { gap: token.gap, minHeight: token.iconSize, paddingTop: lead }, wide && grow]}>
               {icon && (
                 <BesideLine type={token.type.title}>
-                  <View style={[styles.icon, { width: token.iconSize, height: token.iconSize, borderRadius: t.radius.full, backgroundColor: cushion[key] }]}>
+                  <Animated.View style={[styles.icon, { width: token.iconSize, height: token.iconSize, borderRadius: t.radius.full, backgroundColor: cushion[key] }, arrives && arriving]}>
                     <InkContext value={inks[key]}>
                       <Icon icon={icon} tone="inherit" />
                     </InkContext>
-                  </View>
+                  </Animated.View>
                 </BesideLine>
               )}
-              <View style={[grow, { gap: token.textGap, maxWidth: t.measure }]}>
+              <View style={[wraps ? wordOrBelow(least) : grow, { gap: token.textGap, maxWidth: t.measure }]}>
+                {hug && probe}
                 <Text aria-label={tone === 'neutral' ? undefined : `${messages[tone]}: ${title}`} style={[token.type.title, { color: ink }]}>
                   {title}
                 </Text>
                 {parts.length > 0 && (inline ? <Text style={[token.type.text, { color: ink }]}>{children}</Text> : <View>{children}</View>)}
               </View>
             </View>
-            {action && <View style={[styles.action, !wide && icon && { paddingStart: token.iconSize + token.gap }]}>{action}</View>}
+            {/* Buton yazının hizasından başlar. Sığmazsa daralan bu girintidir, butonun kelimesi değil. */}
+            {action && (
+              <View style={[styles.action, wide && styles.whole]}>
+                {!wide && icon && <View style={{ flexShrink: 1, width: token.iconSize + token.gap }} />}
+                <View style={styles.whole}>{action}</View>
+              </View>
+            )}
           </View>
-          {onClose && <IconButton icon={CloseIcon} label={common.close} size="sm" onPress={onClose} />}
+          {/* Kapatma butonunun boşluğu dokunma alanıdır: işareti kutunun iç kenarında dursun diye kutusu dışarı taşar, yazıdan yer almaz. */}
+          {onClose && <IconButton icon={CloseIcon} label={common.close} size="sm" onPress={onClose} style={{ marginEnd: (t.size.icon.sm - t.button.height.sm) / 2 }} />}
         </View>
       </InkContext>
     </TokensContext>
@@ -108,9 +128,11 @@ const textOf = (node: ReactNode): string => {
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start' },
+  wrap: { flexWrap: 'wrap' },
   middle: { alignItems: 'center' },
   grow: restOfRow,
   hug: { flexShrink: 1 },
   icon: { flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
-  action: { flexShrink: 0 },
+  action: { flexDirection: 'row' },
+  whole: { flexShrink: 0, maxWidth: '100%' },
 });

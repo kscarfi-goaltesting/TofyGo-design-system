@@ -13,7 +13,7 @@ const easing = /cubic-bezier\(|(?<![\w.-])ease(?:-in|-out|-in-out)?(?![\w.(-])/g
 
 /** Hata kırmızısı diye okunan renkler: tonu 345 ile 12 derece arasında, canlı ve ne çok açık ne çok koyu. */
 const redNames = /^(?:red|crimson|darkred|firebrick|indianred|maroon|tomato|orangered)$/i;
-/** @param {string} color `#c62838`, `rgb(198 40 56)`, `hsl(353 66% 47%)` ya da `crimson` */
+/** @param {string} color `#c4202f`, `rgb(196 32 47)`, `hsl(353 66% 47%)` ya da `crimson` */
 export function isRed(color) {
   if (redNames.test(color.trim())) return true;
   const code = /^#([\da-f]{3,8})$/i.exec(color.trim())?.[1];

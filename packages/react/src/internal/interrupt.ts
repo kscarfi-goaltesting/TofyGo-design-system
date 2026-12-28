@@ -8,7 +8,7 @@ export function listenAll<Name extends keyof WindowEventMap>(names: readonly Nam
 }
 
 /** Hareket sürerken ekrana dokunulursa ya da tuşa basılırsa haber verir. Dokunuş hareketi son durumuna getirir. */
-export function useInterrupt(active: boolean, onInterrupt: () => void): void {
+export function useInterrupt(active: boolean, onInterrupt: (event: PointerEvent | KeyboardEvent) => void): void {
   const interrupt = useEffectEvent(onInterrupt);
-  useEffect(() => (active ? listenAll(['pointerdown', 'keydown'], () => interrupt()) : undefined), [active]);
+  useEffect(() => (active ? listenAll(['pointerdown', 'keydown'], (event) => interrupt(event)) : undefined), [active]);
 }

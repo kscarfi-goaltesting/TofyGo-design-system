@@ -1,6 +1,6 @@
 {
   "name": "@ds/react",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Bileşenler, web için (React). React Native paketiyle aynı adlar ve prop'lar.",
   "license": "UNLICENSED",
@@ -54,6 +54,7 @@
     "@vitest/browser-playwright": "catalog:",
     "axe-core": "catalog:",
     "esbuild": "catalog:",
+    "jsqr": "catalog:",
     "lightningcss": "catalog:",
     "lottie-web": "catalog:",
     "playwright": "catalog:",

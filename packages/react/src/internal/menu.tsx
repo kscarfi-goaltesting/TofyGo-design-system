@@ -1,9 +1,8 @@
 import { use, type Ref, type RefObject } from 'react';
 import { Header, Menu, MenuItem, MenuSection } from 'react-aria-components/Menu';
-import { menuGroups, type MenuAction, type MenuEntry, type MenuSize } from '@ds/core';
+import { menuGroups, useMoment, type MenuAction, type MenuEntry, type MenuSize } from '@ds/core';
 import { CheckIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../AppProvider/context.ts';
 import { useDanger } from './adult-only.ts';
 import { cx } from './cx.ts';
 import { Mark } from './Mark.tsx';
@@ -32,15 +31,14 @@ export interface MenuLayerProps {
 
 /** DropdownMenu ile ContextMenu'nün açılan menüsü. Dar pencerede alttan gelir. */
 export function MenuLayer({ button, label, items, size, open, onOpenChange, start, placement = 'bottom start', getTargetRect, returnTo, className, id, testID, ref }: MenuLayerProps) {
-  const effects = useEffects();
+  const moment = useMoment();
   const preview = use(PreviewContext);
   const groups = menuGroups(items);
   const risky = groups.flatMap((group) => group.items).find((item) => item.tone === 'danger');
   useDanger(risky !== undefined, risky?.icon);
   const hasIcons = groups.some((group) => group.items.some((item) => item.icon));
   const press = (item: MenuAction) => {
-    effects.sound(item.selected === undefined ? 'tap' : 'select');
-    effects.haptic('tap');
+    moment(item.selected === undefined ? 'tap' : 'select');
     item.onPress();
   };
   return (

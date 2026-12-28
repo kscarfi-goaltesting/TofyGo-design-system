@@ -1,7 +1,9 @@
 import { createContext, use, type RefObject } from 'react';
 import type { HostInstance, ViewStyle } from 'react-native';
+import type { CSSAnimationProperties } from 'react-native-reanimated';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { useTokens } from '../AppProvider/context.ts';
+import type { Reveal } from './reveal.ts';
 
 /** SafeAreaScreen bıraktığı payı içeridekine sıfır gösterir. Pencerenin gerçek payı burada kalır. */
 export const WindowInsetsContext = createContext<EdgeInsets | null>(null);
@@ -21,11 +23,32 @@ export interface ScreenRoom {
 
 export const ScreenContext = createContext<ScreenRoom | null>(null);
 
+/** Ekranın altındaki çubuğun yeri. Çubuğun içi ekranın içeriğiyle aynı iki kenarda başlar ve biter. */
+export interface BarPlace {
+  /** İçeriğin eni. Yoksa okunan genişlik geçerlidir. */
+  width?: number;
+  /** İki yandaki pay. */
+  side: number;
+  /** Karakterin başı çubuktan taşar: ekran içeriğin sonunda ona da yer bırakır. Öteki çubuklar bunu istemez. */
+  leaveHeadroom?: (on: boolean) => void;
+}
+
+export const BarContext = createContext<BarPlace | null>(null);
+
+/** Sayfa kayarken yerinde duran parçanın karşı hareketi. Menü sayfanın değil uygulamanındır: iki ekranda da varsa sayfa kayar, çubuk durur. */
+export const SteadyContext = createContext<CSSAnimationProperties | undefined>(undefined);
+
 /** Kayan ekran, sonradan gelen bir parçayı görünür yere kaydırır. Kaymayan ekranda yoktur. */
-export const RevealContext = createContext<((part: HostInstance | null) => void) | null>(null);
+export const RevealContext = createContext<Reveal | null>(null);
 
 /** Kayan ekranda son basılan parça. Alttan çubuk gelince ekran onu bütünüyle görünür tutar. */
-export const PressedPartContext = createContext<RefObject<HostInstance | null> | null>(null);
+export interface PressedPart {
+  box: HostInstance | null;
+  /** Parçanın işi bitmiştir. Ekran onun için kaymaz; çubuk onu örtüyorsa bu çağrılır, parça çekilir. */
+  leave?: () => void;
+}
+
+export const PressedPartContext = createContext<RefObject<PressedPart | null> | null>(null);
 
 /**
  * Ekranın içinde kendi kayan kutu ekranın kenarına kadar uzanır: içerik kenar boşluğunda kesilmez, kaydırma çubuğu kenarda durur.

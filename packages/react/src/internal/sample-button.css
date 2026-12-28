@@ -1,0 +1,34 @@
+/* Buton çalarken çevresinde izi açılır, sonra silinir. İz butonun köşesini izler. */
+.ds-sample-button {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  --_height: var(--ds-button-height-default);
+  --_radius: var(--ds-button-radius-default);
+}
+
+.ds-sample-button:where([data-size='md']) {
+  --_height: var(--ds-button-height-md);
+  --_radius: var(--ds-button-radius-md);
+}
+
+.ds-sample-button__halo {
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--ds-sample-button-halo));
+  border-radius: calc(var(--_radius) + var(--ds-sample-button-halo));
+  background-color: var(--ds-sample-button-trace);
+  opacity: 0;
+  transform: scale(var(--ds-scale-rest));
+  transition:
+    opacity var(--ds-motion-fade),
+    transform var(--ds-motion-place);
+  pointer-events: none;
+}
+
+.ds-sample-button:where([data-playing]) .ds-sample-button__halo {
+  opacity: 1;
+  transform: none;
+}

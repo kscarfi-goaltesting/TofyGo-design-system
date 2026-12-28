@@ -61,7 +61,7 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
   // Boş yerde bir yazı çizgisi durur: kaç harf gerektiği renge bakmadan sayılır.
   const blank = letter === null && (
     <View
-      style={[styles.line, { width: token.well.line, height: token.well.lineHeight, bottom: token.well.lineInset - (next ? line : 0), borderRadius: t.radius.full, backgroundColor: token.well.ink }]}
+      style={[styles.line, { width: token.well.line, height: token.well.lineHeight, bottom: token.well.lineInset - (next ? line : 0), borderRadius: t.radius.bar, backgroundColor: token.well.ink }]}
     />
   );
   const face = !away && (
@@ -95,7 +95,7 @@ export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress,
   return (
     <Animated.View onLayout={onLayout} style={[flight && !away && styles.flying, wave !== undefined && animate([pat(t), t.motion.place, { delay }]), style]}>
       {onPress ? (
-        <PressBox ref={ref} testID={testID} onPress={onPress} inactive={away || status === 'correct' || off} sound="letter" pressedFill="transparent" radius={radius} focusable={!away} aria-label={name} style={well}>
+        <PressBox ref={ref} testID={testID} onPress={onPress} inactive={away || status === 'correct' || off} moment="letter" pressedFill="transparent" radius={radius} focusable={!away} aria-label={name} style={well}>
           {blank}
           {face}
         </PressBox>

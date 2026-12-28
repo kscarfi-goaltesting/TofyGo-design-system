@@ -12,7 +12,7 @@ const local = '/opt/pw-browsers/chromium';
 /** Başka markayla: `BRAND=acme pnpm test`. Test aynıdır, üretilen dosyalar o markadan okunur. */
 const brand = chosenBrand();
 /** React Aria'dan alınan parçalar baştan hazırlanır; test sırasında bulunursa sayfa yenilenir ve test düşer. */
-const behaviors = ['Dialog', 'Disclosure', 'DisclosureGroup', 'I18nProvider', 'Menu', 'Modal', 'Popover', 'Tabs', 'Toast', 'Tooltip', 'Slider', 'Select', 'ComboBox', 'ListBox', 'Calendar', 'DatePicker', 'TimeField', 'TagGroup', 'Toolbar'];
+const behaviors = ['Autocomplete', 'Dialog', 'Disclosure', 'DisclosureGroup', 'I18nProvider', 'Menu', 'Modal', 'Popover', 'Tabs', 'Toast', 'Tooltip', 'Slider', 'Select', 'ComboBox', 'ListBox', 'Calendar', 'RangeCalendar', 'DatePicker', 'TimeField', 'TagGroup', 'Toolbar'];
 
 export default defineConfig({
   plugins: [brandPlugin(brand), react()],
@@ -20,7 +20,7 @@ export default defineConfig({
   resolve: { alias: brandAliases(brand), dedupe: ['react', 'react-dom', 'vitest-browser-react', 'vitest'] },
   server: { fs: { allow: ['../..', brandsDir] } },
   optimizeDeps: {
-    include: ['react', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'vitest-browser-react', 'vitest-browser-react/pure', 'axe-core', 'lottie-web/build/player/lottie_light.js', 'react-aria/useFocusVisible', 'react-aria/private/live-announcer/LiveAnnouncer', 'react-stately/useTooltipTriggerState', ...behaviors.map((name) => `react-aria-components/${name}`)],
+    include: ['react', 'react-dom/client', 'react-dom/server', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'vitest-browser-react', 'vitest-browser-react/pure', 'axe-core', 'jsqr', 'lottie-web/build/player/lottie_light.js', 'react-aria/useFocusVisible', 'react-aria/private/live-announcer/LiveAnnouncer', 'react-stately/useTooltipTriggerState', ...behaviors.map((name) => `react-aria-components/${name}`)],
   },
   test: {
     include: ['src/**/*.test.tsx', 'test/**/*.test.tsx', '../core/test/hooks/**/*.test.tsx'],

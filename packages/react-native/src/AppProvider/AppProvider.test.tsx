@@ -1,11 +1,12 @@
 import { AccessibilityInfo, StyleSheet, Text as NativeText } from 'react-native';
-import { act } from '@testing-library/react-native';
+import { act, render as renderAlone } from '@testing-library/react-native';
+import { useMoment, type CreateAudio } from '@ds/core';
 import { getTokens, overrideColors } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { Text } from '../Text/Text.tsx';
 import { AppProvider } from './AppProvider.tsx';
-import { useReducedMotion, useTokens } from './context.ts';
+import { useApp, useReducedMotion, useTokens } from './context.ts';
 
 const [light, dark] = [getTokens({ theme: 'light' }).text.default, getTokens({ theme: 'dark' }).text.default];
 const colorOf = (element: { props: { style?: unknown } }) => (StyleSheet.flatten(element.props.style as never) as { color?: string }).color;
@@ -64,6 +65,51 @@ describe('AppProvider', () => {
     expect(getByText(/^false 2/)).toBeOnTheScreen();
     await act(() => listener(true));
     expect(getByText(/^true 0 1/)).toBeOnTheScreen();
+  });
+
+  it('kelimenin sesini oynatıcıyla kendisi uyuşturur; oynatıcı değişince eskisi susar', async () => {
+    const word: CreateAudio = () => ({ play() {}, pause() {}, seek() {}, setRate() {}, dispose() {} });
+    const heard: CreateAudio = () => word('', () => {});
+    const player = (stop: () => void) => ({ play: () => 0, stop, aloud: jest.fn(() => heard) });
+    const stops = [jest.fn(), jest.fn()] as const;
+    const [first, second] = [player(stops[0]), player(stops[1])];
+    let given: CreateAudio | undefined;
+    const Probe = () => {
+      given = useApp().createAudio;
+      return null;
+    };
+    const { rerender } = await renderAlone(
+      <AppProvider createAudio={word} player={first}>
+        <Probe />
+      </AppProvider>,
+    );
+    expect(first.aloud).toHaveBeenCalledWith(word);
+    expect(given).toBe(heard);
+    await rerender(
+      <AppProvider createAudio={word} player={second}>
+        <Probe />
+      </AppProvider>,
+    );
+    expect([stops[0].mock.calls.length, stops[1].mock.calls.length]).toEqual([1, 0]);
+  });
+
+  it('hareket azaltılınca an, ilk vuruşundan başlasın diye oynatıcıya bunu söyler; içteki sağlayıcı da geçerlidir', async () => {
+    const play = jest.fn(() => 0);
+    const asks: ((moment: 'stamp') => number)[] = [];
+    const Probe = ({ at }: { at: number }) => {
+      asks[at] = useMoment();
+      return null;
+    };
+    await renderAlone(
+      <AppProvider player={{ play }}>
+        <Probe at={0} />
+        <AppProvider motion="reduce">
+          <Probe at={1} />
+        </AppProvider>
+      </AppProvider>,
+    );
+    asks.forEach((ask) => ask('stamp'));
+    expect(play.mock.calls).toEqual([['stamp'], ['stamp', true]]);
   });
 
   it('ezilen anlamsal renk bileşen renklerine de geçer', async () => {

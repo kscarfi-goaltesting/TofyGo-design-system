@@ -29,7 +29,7 @@ export interface LetterBoxProps {
 export function LetterBox({ letter, name, status = 'idle', size = 'lg', onPress, next, wave, testID, className, id, ref }: LetterBoxProps) {
   const away = letter === null || status === 'placed';
   const inactive = away || status === 'correct' || status === 'disabled';
-  const { props } = usePress<HTMLElement>({ onPress, inactive, sound: 'letter', ref, id });
+  const { props } = usePress<HTMLElement>({ onPress, inactive, moment: 'letter', ref, id });
   const mark = status === 'correct' || status === 'not-yet' ? status : null;
   const nameId = useId();
   const inside = (

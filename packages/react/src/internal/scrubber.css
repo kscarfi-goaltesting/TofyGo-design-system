@@ -18,7 +18,7 @@
   grid-area: 1 / 1;
   block-size: var(--ds-player-scrubber-track);
   overflow: hidden;
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   background-color: var(--ds-player-scrubber-empty);
 }
 

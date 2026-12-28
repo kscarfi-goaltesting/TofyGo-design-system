@@ -5,7 +5,7 @@ import { useInterrupt } from './interrupt.ts';
  * Bir kez oynayan uzun hareket. `key` yeni bir değer alınca başlar; süresi dolunca, `end` çağrılınca ya da ekrana
  * dokununca biter. Aynı `key` bir daha oynamaz.
  */
-export function useMoment(key: string | number | null, duration?: number): { playing: boolean; end: () => void } {
+export function usePlaying(key: string | number | null, duration?: number): { playing: boolean; end: () => void } {
   const [ended, setEnded] = useState<string | number | null>(null);
   const playing = key !== null && ended !== key;
   const end = () => setEnded(key);

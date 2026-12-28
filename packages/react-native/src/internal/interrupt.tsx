@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { FloatArea } from './float.tsx';
 
 const listeners = new Set<() => void>();
 
@@ -13,7 +14,7 @@ export function InterruptArea({ children }: { children: ReactNode }) {
         return false;
       }}
     >
-      {children}
+      <FloatArea>{children}</FloatArea>
     </View>
   );
 }

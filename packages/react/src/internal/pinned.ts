@@ -15,12 +15,84 @@ function scrollerOf(bar: Element): HTMLElement {
   return document.documentElement;
 }
 
+/** Parçanın içinde durduğu kutuyu başına alır: menüden açılan sayfa, öncekinin kaldığı yerden başlamaz. */
+export const toTop = (part: Element) => scrollerOf(part).scrollTo({ top: 0, behavior: 'instant' });
+
+/*
+ * Aşağıdaki üçü `scrollIntoView` kullanmaz: o, çerçevede duran bir ekranla birlikte çerçevenin durduğu sayfayı da kaydırır.
+ * Burada yalnızca parçanın kendi kutusu kayar.
+ */
+/** Parça kutunun görünen yerine göre nerede? `above` eksiyse başı, `below` artıysa sonu görünmüyor; kendi `scroll-margin`'i (odak halkası) da sayılır. */
+function placeIn(scroller: HTMLElement, part: Element) {
+  const box = scroller === document.documentElement ? { top: 0, height: 0 } : scroller.getBoundingClientRect();
+  // Açılırken küçük duran panel, varacağı boyda ölçülür.
+  const scale = box.height / scroller.offsetHeight || 1;
+  const [top, bottom] = (['top', 'bottom'] as const).map((side) => (part.getBoundingClientRect()[side] - box.top) / scale) as [number, number];
+  const { scrollPaddingBlockStart, scrollPaddingBlockEnd } = getComputedStyle(scroller);
+  const { scrollMarginBlockStart, scrollMarginBlockEnd } = getComputedStyle(part);
+  const px = (value: string) => parseFloat(value) || 0;
+  const start = px(scrollPaddingBlockStart);
+  const end = scroller.clientHeight - px(scrollPaddingBlockEnd);
+  return { above: top - px(scrollMarginBlockStart) - start, below: bottom + px(scrollMarginBlockEnd) - end, middle: (top + bottom - start - end) / 2 };
+}
+const moveBy = (scroller: HTMLElement, by: number) => scroller.scrollTo({ top: scroller.scrollTop + by, behavior: 'instant' });
+
+/** Başı yukarıda kalan parçayı başından gösterir, üstünde kendi `scroll-margin`'i kadar yer bırakır. Başı görünüyorsa hiçbir şey oynamaz. */
+export function toStart(part: Element) {
+  const scroller = scrollerOf(part);
+  const { above } = placeIn(scroller, part);
+  if (above < 0) moveBy(scroller, above);
+}
+
+/** Parçanın bütününü görünür yere getirir, altında `scroll-margin`'i kadar yer bırakır. Sığmayanın başı görünür. */
+export function showWhole(part: Element) {
+  const scroller = scrollerOf(part);
+  const { above, below } = placeIn(scroller, part);
+  if (below > 0 || above < 0) moveBy(scroller, Math.min(Math.max(0, below), above));
+}
+
+/** Kendisi ya da odak halkası bütünüyle görünmeyen parçayı ortaya getirir. Görünüyorsa hiçbir şey oynamaz. */
+export function showInMiddle(part: Element) {
+  const scroller = scrollerOf(part);
+  const { above, below, middle } = placeIn(scroller, part);
+  if (above < 0 || below > 0) moveBy(scroller, middle);
+}
+
+/**
+ * Parça görünüyor mu, değiştikçe söyler. Kayan kutunun yapışkan başlığa ve çubuğa ayırdığı payın (`scroll-padding`) altında kalan
+ * parça görünmez sayılır. Kendisi yapışkan bir parçanın içindeyse o pay onu örtmez.
+ */
+export function watchSight(part: Element, onChange: (isSeen: boolean) => void): () => void {
+  const views: { root: Element | Document | null; rootMargin?: string }[] = [{ root: null }];
+  let isHeld = false;
+  for (let box: Element | null = part; box; box = box.parentElement) {
+    const { overflowY, position, scrollPaddingBlockStart, scrollPaddingBlockEnd } = getComputedStyle(box);
+    if (box !== part && (box === document.documentElement || /auto|scroll|hidden/.test(overflowY))) {
+      const [start, end] = [scrollPaddingBlockStart, scrollPaddingBlockEnd].map((value) => parseFloat(value) || 0);
+      if (!isHeld && (start || end)) views.push({ root: box === document.documentElement ? document : box, rootMargin: `-${start}px 0px -${end}px` });
+      isHeld = false;
+    }
+    if (position === 'fixed') break;
+    isHeld ||= position === 'sticky';
+  }
+  const seen = views.map(() => false);
+  const watchers = views.map((view, index) => {
+    const watcher = new IntersectionObserver((entries) => {
+      seen[index] = entries.at(-1)?.isIntersecting ?? false;
+      onChange(seen.every(Boolean));
+    }, view);
+    watcher.observe(part);
+    return watcher;
+  });
+  return () => watchers.forEach((watcher) => watcher.disconnect());
+}
+
 function report(scroller: HTMLElement, bar: HTMLElement, covered: number) {
   const known = pinned.get(scroller) ?? { bars: new Map<HTMLElement, number>(), inline: scroller.style.scrollPaddingBlockEnd, base: getComputedStyle(scroller).scrollPaddingBlockEnd };
   if (covered > 0) known.bars.set(bar, covered);
   else {
     known.bars.delete(bar);
-    bar.style.removeProperty('--_pinned');
+    bar.style.removeProperty('--ds-pinned');
   }
   if (known.bars.size === 0) {
     if (pinned.delete(scroller)) scroller.style.scrollPaddingBlockEnd = known.inline;
@@ -32,7 +104,7 @@ function report(scroller: HTMLElement, bar: HTMLElement, covered: number) {
   const room = `(${known.base === 'auto' ? '0px' : known.base} + ${most}px + var(--ds-offset-focus) + var(--ds-line-width-focus))`;
   scroller.style.scrollPaddingBlockEnd = `calc${room}`;
   // Çubuğun kendi butonu o payın içindedir. Payı geri vermezse tarayıcı ona odaklanınca sayfayı boşuna kaydırır (`base.css`).
-  for (const own of known.bars.keys()) own.style.setProperty('--_pinned', `calc(-1 * ${room})`);
+  for (const own of known.bars.keys()) own.style.setProperty('--ds-pinned', `calc(-1 * ${room})`);
 }
 
 /**

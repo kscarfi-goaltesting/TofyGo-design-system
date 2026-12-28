@@ -19,3 +19,10 @@ export const latestPress = (): readonly HostInstance[] => (last && Date.now() - 
 
 /** Zincirde ekranda duran ilk öğe: menü satırından açılan Dialog kapanınca satır yoktur, odak menünün butonuna döner. */
 export const stillThere = (chain: readonly HostInstance[]): HostInstance | null => chain.find((target) => target.isConnected !== false) ?? null;
+
+/** Öğenin ekrandaki ortası. Ölçü bilmeyen test ortamında boştur. */
+export function centerOf(target: HostInstance | null) {
+  if (!target || !('getBoundingClientRect' in target)) return;
+  const { x, y, width, height } = target.getBoundingClientRect();
+  return { x: x + width / 2, y: y + height / 2 };
+}

@@ -2,14 +2,38 @@ import type { LottiePlayer } from 'lottie-web';
 
 /** Oynatıcının hafif sürümü yalnızca gerektiğinde iner: ayrı bir parça olarak derlenir, ana pakete girmez. */
 let player: Promise<LottiePlayer> | undefined;
-const loadPlayer = () => (player ??= import('lottie-web/build/player/lottie_light.js').then((m) => m.default as LottiePlayer));
+export const loadPlayer = () =>
+  (player ??= import('lottie-web/build/player/lottie_light.js').then(
+    (m) => m.default as LottiePlayer,
+    (error: unknown) => {
+      // İnmeyen oynatıcı saklanmaz: bağlantı gelince sıradaki hareket yeniden ister.
+      player = undefined;
+      throw error;
+    },
+  ));
+
+interface Place {
+  translate?: string | number | undefined;
+  scale?: string | number | undefined;
+}
 
 export interface PlayOptions {
   loop: boolean;
-  /** İlk kare çizildi. */
+  /** Çizimin yeri ve boyu. Kapta önceki hareket dururken yenisininki değişmesin diye katmanın kendisine yazılır. */
+  place?: Place | undefined;
+  /** Önceki sahnedeki yeri ve boyu. Verilirse çizim orada belirir, sonra kendi yerine oturur: karakter tek karede boy değiştirmez. */
+  before?: Place | undefined;
+  /** Çizim hazır olunca sorulur: hareket kaçıncı milisaniyesinden başlasın? */
+  from?: (() => number) | undefined;
+  /** Çizim yerine kondu: önceki katman kalkabilir. */
   onStart?: (() => void) | undefined;
+  /**
+   * Çizilen her karede: hareketin kaçıncı milisaniyesi. Oynatıcının saati çizim kurulurken de işler ve sonraki karede birden ileri
+   * atlar; sesi ayrı bir saatten saymak onu görüntünün gerisinde bırakır.
+   */
+  onFrame?: ((at: number) => void) | undefined;
   /** Döngünün her yeni turunda. */
-  onLoop?: (() => void) | undefined;
+  onLoop?: (() => unknown) | undefined;
   /** Döngü olmayan hareket bitti. */
   onEnd?: (() => void) | undefined;
 }
@@ -19,6 +43,7 @@ export async function playLottie(box: HTMLElement, data: Promise<object>, option
   const [lottie, animationData] = await Promise.all([loadPlayer(), data]);
   if (signal.aborted) return;
   const layer = box.appendChild(document.createElement('div'));
+  Object.assign(layer.style, options.before ?? options.place);
   const item = lottie.loadAnimation({
     container: layer,
     renderer: 'svg',
@@ -28,7 +53,16 @@ export async function playLottie(box: HTMLElement, data: Promise<object>, option
     animationData: structuredClone(animationData),
     rendererSettings: { preserveAspectRatio: 'xMidYMid meet', focusable: false },
   });
-  item.addEventListener('DOMLoaded', () => options.onStart?.());
+  const from = options.from?.() ?? 0;
+  if (from > 0) item.goToAndPlay(from);
+  item.addEventListener('enterFrame', () => options.onFrame?.((item.currentRawFrame / item.frameRate) * 1000));
+  item.addEventListener('DOMLoaded', () => {
+    options.onStart?.();
+    if (!options.before) return;
+    // İlk yeri çizilmiş sayılsın ki tarayıcı oradan başlatsın.
+    layer.getBoundingClientRect();
+    Object.assign(layer.style, { translate: 'none', scale: 'none' }, options.place);
+  });
   item.addEventListener('loopComplete', () => options.onLoop?.());
   item.addEventListener('complete', () => options.onEnd?.());
   signal.addEventListener(

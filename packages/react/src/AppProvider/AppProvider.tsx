@@ -1,12 +1,14 @@
-import { use, useMemo } from 'react';
-import { LocaleProvider, localeTag, MessagesProvider, useLocale, type AppProviderProps as CoreAppProviderProps } from '@ds/core';
+import { use, useCallback, useEffect, useMemo } from 'react';
+import { ClipboardContext, LocaleProvider, localeTag, MessagesProvider, PlayerContext, StillContext, useLocale, type AppProviderProps as CoreAppProviderProps } from '@ds/core';
 import { cx } from '../internal/cx.ts';
+import { devicePrefersLess } from '../internal/reduced-motion.ts';
+import { useSteadyColors } from '../internal/steady-colors.ts';
 import type { WebProps } from '../internal/web-props.ts';
 import { fallback, AppContext, type AppContextValue } from './context.ts';
 
 export interface AppProviderProps extends CoreAppProviderProps, WebProps<HTMLDivElement> {}
 
-export function AppProvider({ children, theme, audience, contrast, motion, locale, messages, onSound, onHaptic, createAudio, createSpeech, className, id, ref }: AppProviderProps) {
+export function AppProvider({ children, theme, audience, contrast, motion, locale, messages, player, createAudio, createSpeech, clipboard, className, id, ref }: AppProviderProps) {
   const parent = use(AppContext);
   const base = parent ?? fallback;
   const inherited = useLocale();
@@ -16,16 +18,21 @@ export function AppProvider({ children, theme, audience, contrast, motion, local
       contrast: contrast ?? (parent ? base.contrast : 'auto'),
       audience: audience ?? base.audience,
       motion: motion ?? base.motion,
-      onSound: onSound ?? base.onSound,
-      onHaptic: onHaptic ?? base.onHaptic,
       createAudio: createAudio ?? base.createAudio,
       createSpeech: createSpeech ?? base.createSpeech,
     }),
-    [parent, base, theme, contrast, audience, motion, onSound, onHaptic, createAudio, createSpeech],
+    [parent, base, theme, contrast, audience, motion, createAudio, createSpeech],
   );
+  useSteadyColors(`${value.theme} ${value.contrast} ${value.audience}`, !parent);
   // İçteki sağlayıcı yalnızca değiştirdiğini yazar; gerisi en yakın üst kapsamdan miras kalır.
   const own = parent ? { theme, contrast, audience, motion } : value;
-  const inside = messages ? <MessagesProvider messages={messages}>{children}</MessagesProvider> : children;
+  const isStill = useCallback(() => value.motion === 'reduce' || devicePrefersLess(), [value.motion]);
+  // Oynatıcı değişince eskisi susar: iki ses üst üste binmez.
+  useEffect(() => () => player?.stop?.(), [player]);
+  const played = player ? <PlayerContext value={player}>{children}</PlayerContext> : children;
+  const copied = clipboard ? <ClipboardContext value={clipboard}>{played}</ClipboardContext> : played;
+  const worded = messages ? <MessagesProvider messages={messages}>{copied}</MessagesProvider> : copied;
+  const inside = <StillContext value={isStill}>{worded}</StillContext>;
   return (
     <AppContext value={value}>
       <div

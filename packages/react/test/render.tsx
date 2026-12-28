@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import axe from 'axe-core';
 import { expect, vi } from 'vitest';
 import { render as renderPlain } from 'vitest-browser-react';
-import { AppProvider, type AppProviderProps } from '../src/index.ts';
+import { AppProvider, type AppProviderProps, type MomentName } from '../src/index.ts';
 import '@ds/art/fonts.css';
 import '../src/styles.css';
 
@@ -21,18 +21,37 @@ async function takeKeyboard() {
   if (!holds()) throw new Error('Testin sayfası klavyeyi alamadı: Tab dıştaki sayfaya gider.');
 }
 
-/** Bileşeni sağlayıcının içinde çizer; istenen ses ve titreşimleri de toplar. */
+/** Sahte saat bunu durdurmaz. */
+const nextFrame = window.requestAnimationFrame.bind(window);
+
+let fonts: Promise<unknown> | undefined;
+/** Markanın yazı tipleri ilk çizimden önce iner: yavaş makinede ölçüler yedek yazı tipiyle alınmaz. Ölçüsü ayarlı yedek (`local`) her makinede bulunmaz, WebKit onu yükleyemeyince söz bozulur. */
+const loadFonts = () => (fonts ??= Promise.allSettled([...document.fonts].map((face) => face.load())));
+
+/** Bileşeni sağlayıcının içinde çizer. İstenen anlar `play` içinde toplanır; hiçbiri çalmaz, süre 0 döner. Yarıda kesilen an `stop` ister. */
 export async function render(ui: ReactNode, provider: Omit<AppProviderProps, 'children'> = {}) {
-  const onSound = vi.fn();
-  const onHaptic = vi.fn();
+  const play = vi.fn((_moment: MomentName) => 0);
+  const stop = vi.fn();
+  const player = { play, stop };
   const wrap = (children: ReactNode) => (
-    <AppProvider theme="light" contrast="normal" onSound={onSound} onHaptic={onHaptic} {...provider}>
+    <AppProvider theme="light" contrast="normal" player={player} {...provider}>
       {children}
     </AppProvider>
   );
+  await loadFonts();
   const screen = await renderPlain(wrap(ui));
+  // Kimse ekranı görmeden değiştiremez. Kapla birlikte gelen ile sonradan gelen parça ilk kareyle ayrılır.
+  const seen = new Promise(nextFrame);
   await takeKeyboard();
-  return { ...screen, onSound, onHaptic, update: (next: ReactNode) => screen.rerender(wrap(next)) };
+  return {
+    ...screen,
+    play,
+    stop,
+    update: async (next: ReactNode) => {
+      await seen;
+      return screen.rerender(wrap(next));
+    },
+  };
 }
 
 /** Süren, sonu olan hareketlerin bitişi. Belirirken yarı saydam duran yazının kontrastı bir an düşük ölçülür. */

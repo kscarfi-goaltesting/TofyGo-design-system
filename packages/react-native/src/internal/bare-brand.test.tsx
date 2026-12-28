@@ -30,6 +30,11 @@ const stops = [
 const places: Readonly<Record<string, ReactElement>> = {
   Celebration: <T.Celebration kind="task" title="Task done!" stars={3} ink={2} onAction={noop} />,
   'Celebration, şehir': <T.Celebration kind="city" city="london" title="We were here!" onAction={noop} />,
+  CoachMark: (
+    <T.CoachMark open onOpenChange={noop} message="Tap here to listen.">
+      <T.Button>Listen</T.Button>
+    </T.CoachMark>
+  ),
   DayDone: <T.DayDone onClose={noop} />,
   EmptyState: <T.EmptyState title="No friends yet" character="peek-in" />,
   FeedbackBar: <T.FeedbackBar kind="correct" onAction={noop} />,

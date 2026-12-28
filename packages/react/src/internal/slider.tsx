@@ -1,6 +1,5 @@
 import { useEffect, useEffectEvent, useId, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
-import { nearestThumb, ratioOf, sliderNotches, sliderValue, useSliderMoves, type SliderLimits, type SliderSize } from '@ds/core';
-import { useEffects } from '../AppProvider/context.ts';
+import { nearestThumb, ratioOf, sliderNotches, sliderValue, useSliderMoves, useMoment, type SliderLimits, type SliderSize } from '@ds/core';
 import { cx } from './cx.ts';
 import { useFormField } from './form-field.ts';
 import type { WebFieldProps, WebProps } from './web-props.ts';
@@ -42,9 +41,19 @@ interface Grab {
  * Slider ve RangeSlider'ın şeridi. Klavye, form ve ekran okuyucu görünmeyen gerçek `input type="range"` ile çalışır;
  * sürükleme burada yapılır: topuz parmağı izler, bırakınca en yakın adıma oturur.
  */
+/**
+ * Parmağın ya da farenin verdiği odak: halka çizilmez, sayfa yerinden oynamaz. Ardından tuşa basılırsa halka gelir.
+ * Kimin verdiği `data-by` ile yazılır: Safari tuştan sonra fareyle tutulan topuzu hâlâ klavyenin sanır.
+ */
+function focusByHand(input: HTMLInputElement | null | undefined): void {
+  if (!input) return;
+  input.dataset.by = 'hand';
+  input.focus({ preventScroll: true, focusVisible: false });
+}
+
 export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset, limits, format, text, size, disabled, name, form, testID, className, id, ref }: SliderBoxProps) {
   const root = useId();
-  const effects = useEffects();
+  const moment = useMoment();
   const lane = useRef<HTMLDivElement>(null);
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
   const grab = useRef<Grab | null>(null);
@@ -66,23 +75,23 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset
     if (now.thumb === null) {
       if (x === now.x) return;
       now.thumb = x < now.x ? 0 : 1;
-      inputs.current[now.thumb]?.focus({ preventScroll: true });
+      focusByHand(inputs.current[now.thumb]);
     }
     const { thumb } = now;
     const { from, length } = measure();
     const ratio = Math.min(ratios[thumb + 1] ?? 1, Math.max(ratios[thumb - 1] ?? 0, (x - now.offset - from) / length));
     setHeld({ thumb, ratio });
     // Az adımlı kaydırıcıda her adım elde hissedilir.
-    if (moves.move(thumb, sliderValue(ratio, limits)) && notches.length > 0) effects.haptic('tap');
+    if (moves.move(thumb, sliderValue(ratio, limits)) && notches.length > 0) moment('step');
   };
   const begin = (now: Grab, node: HTMLElement, x: number) => {
     now.active = true;
     node.setPointerCapture(now.pointer);
-    if (now.thumb !== null) inputs.current[now.thumb]?.focus({ preventScroll: true });
+    if (now.thumb !== null) focusByHand(inputs.current[now.thumb]);
     follow(now, x);
   };
   const settle = () => {
-    if (moves.settle()) effects.sound('select');
+    if (moves.settle()) moment('select');
   };
   const release = (event: PointerEvent<HTMLElement>, canceled: boolean) => {
     const now = grab.current;
@@ -97,7 +106,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset
   };
 
   return (
-    <div ref={useFormField(onReset, [ref])} id={id} role={names && 'group'} aria-labelledby={names && `${root}label`} className={cx('ds-slider', className)} data-size={size} data-disabled={disabled || undefined} data-testid={testID}>
+    <div ref={useFormField(onReset, [ref])} id={id} role={names && 'group'} aria-labelledby={names && `${root}label`} className={cx('ds-slider', 'ds-wide', className)} data-size={size} data-disabled={disabled || undefined} data-testid={testID}>
       <div className="ds-slider__head">
         {names ? (
           <span id={`${root}label`} className="ds-slider__label">
@@ -141,8 +150,13 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset
         onPointerCancel={(event) => release(event, true)}
       >
         <span className="ds-slider__track">
-          <span className="ds-slider__fill" />
-          {names && <span className="ds-slider__cover" />}
+          {names ? (
+            <span className="ds-slider__window">
+              <span className="ds-slider__fill" />
+            </span>
+          ) : (
+            <span className="ds-slider__fill" />
+          )}
         </span>
         {notches.map((at) => (
           <span key={at} className="ds-slider__notch" data-full={(at >= start && at <= end) || undefined} style={{ '--_at': at } as CSSProperties} />
@@ -166,7 +180,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, onReset
             disabled={disabled}
             onMove={(next) => {
               setSettling(false);
-              if (moves.move(index, next) && notches.length > 0) effects.haptic('tap');
+              if (moves.move(index, next) && notches.length > 0) moment('step');
             }}
             onSettle={settle}
           />
@@ -227,11 +241,15 @@ function Thumb({ id, attach, name, form, label, value, text, limits: { min, max,
         aria-label={label}
         aria-valuetext={text}
         onChange={(event) => onMove(event.target.valueAsNumber)}
-        onKeyDown={() => {
+        onKeyDown={(event) => {
           typing.current = true;
+          event.currentTarget.dataset.by = 'keys';
         }}
         onKeyUp={release}
-        onBlur={release}
+        onBlur={(event) => {
+          delete event.currentTarget.dataset.by;
+          release();
+        }}
       />
       <span className="ds-slider__rail" data-held={held || undefined} style={place}>
         <span className="ds-slider__thumb" />

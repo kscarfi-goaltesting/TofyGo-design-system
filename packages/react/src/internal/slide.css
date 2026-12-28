@@ -11,6 +11,11 @@
   pointer-events: none;
 }
 
+:where(.ds-slide) {
+  --_slide-border: transparent;
+  --_slide-line: 0px;
+}
+
 .ds-slide:where([data-placed]) {
   visibility: visible;
 }
@@ -25,8 +30,8 @@
   top: 0;
   left: 0;
   block-size: var(--_slide-height, 0);
-  border: 0 solid var(--_slide-border, transparent);
-  border-block-width: var(--_slide-line, 0);
+  border: 0 solid var(--_slide-border);
+  border-block-width: var(--_slide-line);
   background-color: var(--_slide-fill);
   transform-origin: 0 0;
 }
@@ -35,7 +40,7 @@
   inline-size: var(--_slide-radius);
   border-start-start-radius: var(--_slide-radius);
   border-end-start-radius: var(--_slide-radius);
-  border-inline-start-width: var(--_slide-line, 0);
+  border-inline-start-width: var(--_slide-line);
 }
 
 .ds-slide__part:where(:nth-child(2)) {
@@ -46,7 +51,7 @@
   inline-size: var(--_slide-radius);
   border-start-end-radius: var(--_slide-radius);
   border-end-end-radius: var(--_slide-radius);
-  border-inline-end-width: var(--_slide-line, 0);
+  border-inline-end-width: var(--_slide-line);
 }
 
 .ds-slide:where([data-moving]) .ds-slide__part {

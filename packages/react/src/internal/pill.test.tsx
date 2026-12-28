@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { GroupShapeContext, type ShapedProps } from '@ds/core';
+import { ControlGroupContext, type ShapedProps } from '@ds/core';
 import { ListenIcon } from '@ds/icons';
 import { describe, expect, it } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -37,7 +37,9 @@ describe('Hap biçim', () => {
     expect(radiusOf(box())).toBeCloseTo(heightOf(box()) / 2, 0);
     const height = heightOf(box());
     await update(draw({ shape: 'rounded' }));
-    expect(radiusOf(box())).toBeLessThan(height / 2);
+    // Köşe markanın kendi ölçeğine döner. Çok yuvarlak ölçekte iki biçimin köşesi buluşabilir, payı buluşmaz.
+    expect(container.querySelector('.ds-pill')).toBeNull();
+    expect(radiusOf(box())).toBeLessThanOrEqual(height / 2);
     // Biçim boyu değiştirmez: aynı satırdaki iki biçim aynı yüksekliktedir.
     expect(heightOf(box())).toBe(height);
   });
@@ -77,32 +79,32 @@ describe('Hap biçim', () => {
 
   it('grubun biçimi içindekilerin hepsinde geçer', async () => {
     const { container } = await render(
-      <GroupShapeContext value="pill">
+      <ControlGroupContext value={{ shape: 'pill' }}>
         <T.Button shape="rounded">One</T.Button>
         <T.Button>Two</T.Button>
-      </GroupShapeContext>,
+      </ControlGroupContext>,
     );
     for (const button of container.querySelectorAll('.ds-button')) expect(radiusOf(button)).toBeCloseTo(heightOf(button) / 2, 0);
   });
 
   it('çok satırlı alan, etiket alanı ve şık hap olmaz', async () => {
     const { container } = await render(
-      <GroupShapeContext value="pill">
+      <ControlGroupContext value={{ shape: 'pill' }}>
         <T.Textarea label="Note" />
         <T.TagInput label="Words" />
         <T.AnswerGroup label="Which one is a cat?" options={[{ value: 'a', label: 'cat' }, { value: 'b', label: 'dog' }]} />
-      </GroupShapeContext>,
+      </ControlGroupContext>,
     );
     expect(container.querySelectorAll('.ds-pill')).toHaveLength(0);
   });
 
   it('erişilebilirlik sorunu yok', async () => {
     const { container } = await render(
-      <GroupShapeContext value="pill">
+      <ControlGroupContext value={{ shape: 'pill' }}>
         {shaped.map(([name, , draw]) => (
           <div key={name}>{draw({})}</div>
         ))}
-      </GroupShapeContext>,
+      </ControlGroupContext>,
     );
     await expectNoAxeProblems(container);
   });

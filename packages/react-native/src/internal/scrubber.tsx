@@ -106,7 +106,7 @@ export function Scrubber({ label, position, duration, describe, onSeek, inline }
           onLayout={({ nativeEvent }) => lane.set(Math.max(0, nativeEvent.layout.width - thumb))}
           style={[styles.lane, inline && styles.grow, { height: touch }]}
         >
-          <View style={[styles.track, { height: track, borderRadius: t.radius.full, backgroundColor: empty }]}>
+          <View style={[styles.track, { height: track, borderRadius: t.radius.bar, backgroundColor: empty }]}>
             <Animated.View style={[styles.fill, { backgroundColor: full }, fillAt]} />
           </View>
           <Animated.View style={[styles.rail, thumbAt]}>

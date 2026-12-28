@@ -1,5 +1,5 @@
-import { createContext, use, useMemo } from 'react';
-import { canPlayEffect, type CreateAudio, type CreateSpeech, type CreateVideo, type HapticName, type SoundName, type AppProviderProps } from '@ds/core';
+import { createContext, use } from 'react';
+import type { AppProviderProps, CreateAudio, CreateSpeech, CreateVideo } from '@ds/core';
 import { getTokens, reduceMotion, type Tokens } from '@ds/tokens/native';
 import type { DeviceSettings } from './device.ts';
 
@@ -9,8 +9,6 @@ export interface AppContextValue {
   contrast: NonNullable<AppProviderProps['contrast']>;
   audience: NonNullable<AppProviderProps['audience']>;
   motion: NonNullable<AppProviderProps['motion']>;
-  onSound: ((name: SoundName) => void) | undefined;
-  onHaptic: ((name: HapticName) => void) | undefined;
   createAudio: CreateAudio | undefined;
   createVideo: CreateVideo | undefined;
   createSpeech: CreateSpeech | undefined;
@@ -21,8 +19,6 @@ export const fallback: AppContextValue = {
   contrast: 'normal',
   audience: 'child',
   motion: 'auto',
-  onSound: undefined,
-  onHaptic: undefined,
   createAudio: undefined,
   createVideo: undefined,
   createSpeech: undefined,
@@ -48,18 +44,4 @@ export function resolveTokens({ theme, contrast, audience }: Pick<AppContextValu
   const known = reduced.get(tokens) ?? reduceMotion(tokens);
   reduced.set(tokens, known);
   return known;
-}
-
-/** Ses ve titreşim isteği. Uygulama işlev vermediyse ya da kelime çalıyorsa hiçbir şey olmaz. */
-export function useEffects() {
-  const { onSound, onHaptic } = useApp();
-  return useMemo(
-    () => ({
-      sound: (name: SoundName) => {
-        if (onSound && canPlayEffect(true)) onSound(name);
-      },
-      haptic: (name: HapticName) => onHaptic?.(name),
-    }),
-    [onSound, onHaptic],
-  );
 }

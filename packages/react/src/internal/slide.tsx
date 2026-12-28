@@ -12,7 +12,7 @@ export interface SlideProps {
 const overlap = 1;
 
 /** Öğenin kaptaki yeri. `offsetLeft` toplanır, çünkü basılı öğenin inişi (`transform`) ölçüye karışmamalı. */
-function boxIn(host: Element, item: HTMLElement) {
+export function boxIn(host: Element, item: HTMLElement) {
   let [x, y] = [0, 0];
   for (let node: Element | null = item; node instanceof HTMLElement && node !== host; node = node.offsetParent) {
     x += node.offsetLeft;

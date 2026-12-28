@@ -21,6 +21,7 @@
   --_type: var(--ds-letter-tile-type-lg);
   --_line: var(--ds-line-width-control);
   --_pressed: transparent;
+  --_order: 0;
 }
 
 .ds-letter:where([data-size='xl']) {
@@ -40,7 +41,7 @@
   z-index: 0;
   inline-size: var(--ds-letter-tile-well-line);
   block-size: var(--ds-letter-tile-well-line-height);
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   background-color: var(--ds-letter-tile-well-ink);
   opacity: 1;
   transform: translateX(-50%);
@@ -66,7 +67,11 @@
   --_state-line: var(--ds-line-width-selected);
   --_state-fill: var(--ds-letter-tile-fill-correct);
   --_state-border: var(--ds-letter-tile-border-correct);
-  --_delay: calc(var(--ds-delay-answer) + var(--_order, 0) * var(--ds-delay-letter));
+}
+
+.ds-letter__face,
+.ds-letter__face :where(.ds-face-badge) {
+  --_delay: calc(var(--ds-delay-answer) + var(--_order) * var(--ds-delay-letter));
 }
 
 .ds-letter:where([data-status='not-yet']) .ds-letter__face {
@@ -128,11 +133,12 @@
 }
 
 .ds-letter:where([data-wave]) {
-  animation: ds-pat var(--ds-motion-place) calc(var(--ds-delay-answer) + var(--_order, 0) * var(--ds-delay-letter));
+  animation: ds-pat var(--ds-motion-place) calc(var(--ds-delay-answer) + var(--_order) * var(--ds-delay-letter));
 }
 
+/* Kesik çerçeve boş yuvanındır: harfi olan taşın kendi kenarı görünür. */
 @media (forced-colors: active) {
-  .ds-letter {
+  .ds-letter:where(:not(:has(> .ds-letter__face))) {
     border: var(--ds-line-width-control) dashed GrayText;
   }
 

@@ -97,6 +97,8 @@
 .ds-option__text {
   display: grid;
   flex: 1 1 0%;
+  /* Sütun kabından geniş olmaz: uzun tek kelime de satırın içinde bölünür. */
+  grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
   overflow-wrap: break-word;
 }

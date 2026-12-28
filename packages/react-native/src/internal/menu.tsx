@@ -56,7 +56,7 @@ export function MenuLayer({ button, label, items, size, open, onOpenChange, alig
                   aria-label={item.label}
                   onPress={() => press(item)}
                   inactive={item.disabled}
-                  sound={group.isChoice ? 'select' : 'tap'}
+                  moment={group.isChoice ? 'select' : 'tap'}
                   still
                   pressedFill={danger ? t.option.dangerPressed : t.option.pressed}
                   radius={t.option.radius}

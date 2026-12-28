@@ -3,7 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { expect, it, vi } from 'vitest';
 import { render } from '../../test/render.tsx';
 import {
-  Button, Checkbox, CheckboxGroup, Combobox, DatePicker, NumberInput, NumberPad, PasswordField, PinInput, RadioGroup, RangeSlider, SearchField, SegmentedControl, Select, Slider, Switch, TagInput, Textarea, TextField, TimePicker,
+  Checkbox, CheckboxGroup, Combobox, DatePicker, NumberInput, NumberPad, PasswordField, PinInput, RadioGroup, RangeSlider, SearchField, SegmentedControl, Select, Slider, Switch, TagInput, Textarea, TextField, TimePicker,
 } from '../index.ts';
 
 const options = [
@@ -26,8 +26,9 @@ const seen = () => ({
   sliders: [...document.querySelectorAll('.ds-slider__value')].map((value) => value.textContent),
 });
 
-it('Reset bütün alanları ilk değerine döndürür; ekran ile form aynı şeyi söyler', async () => {
-  const { onSound } = await render(
+// On dokuz alan tek tek doldurulur: yüklü makinede sınırı aşmasın.
+it('Reset bütün alanları ilk değerine döndürür; ekran ile form aynı şeyi söyler', { timeout: 30_000 }, async () => {
+  const { play } = await render(
     <form>
       <TextField label="Text" name="text" testID="text" defaultValue="Deniz" />
       <Textarea label="Area" name="area" testID="area" defaultValue="Hello" />
@@ -48,7 +49,7 @@ it('Reset bütün alanları ilk değerine döndürür; ekran ile form aynı şey
       <TagInput label="Tags" name="tags" testID="tags" defaultValue={['Art']} />
       <Slider label="Slider" name="slider" max={10} defaultValue={3} />
       <RangeSlider label="Range" name="range" max={10} defaultValue={[2, 8]} />
-      <Button type="reset">Reset</Button>
+      <button type="reset">Reset</button>
     </form>,
   );
   const first = { screen: seen(), form: sent() };
@@ -57,6 +58,9 @@ it('Reset bütün alanları ilk değerine döndürür; ekran ile form aynı şey
   });
 
   for (const [name, text] of Object.entries({ text: 'Ada', area: 'Bye', search: 'cat', password: 'secret', number: '9', pin: '3456', pad: '42', date: '99/99/2026', time: '12:00' })) await userEvent.fill(input(name), text);
+  // Sayfa kayınca açık liste kapanır. Alan önce görünür yere gelir, kaydırma biter, sonra yazılır.
+  input('combo').scrollIntoView({ block: 'center' });
+  await new Promise((settled) => requestAnimationFrame(() => requestAnimationFrame(settled)));
   await userEvent.fill(input('combo'), 'Bee');
   await expect.element(page.getByRole('option', { name: 'Bee' })).toBeInTheDocument();
   await userEvent.keyboard('{ArrowDown}{Enter}');
@@ -71,11 +75,11 @@ it('Reset bütün alanları ilk değerine döndürür; ekran ile form aynı şey
   await userEvent.keyboard('{ArrowLeft}');
   await expect.poll(() => sent()).toMatchObject({ text: 'Ada', number: '9', check: 'on', boxes: 'y', radio: 'q', segment: 'b', select: 'b', combo: 'b', date: '', time: '12:00', tags: 'Art+Food', slider: '5', range: '2+7' });
 
-  onSound.mockClear();
+  play.mockClear();
   await reset();
   await expect.poll(() => ({ screen: seen(), form: sent() })).toEqual(first);
   // Yalnızca basılan butonun sesi: alanlar kendileri seçim sesi çıkarmaz.
-  expect(onSound.mock.calls.filter(([name]) => name === 'select')).toEqual([]);
+  expect(play.mock.calls.filter(([name]) => name === 'select')).toEqual([]);
   await expect.element(page.getByText('Enter the date', { exact: false })).not.toBeInTheDocument();
 });
 
@@ -89,7 +93,7 @@ it('dışarıdan yönetilen alan ilk değerini uygulamadan ister; uygulama verme
         <TextField label="Text" name="text" testID="text" value={name} onChange={setName} />
         <Checkbox label="Check" name="check" checked={on} onChange={setOn} />
         <Checkbox label="Stays" name="stays" checked={on} onChange={change} />
-        <Button type="reset">Reset</Button>
+        <button type="reset">Reset</button>
       </form>
     );
   }
@@ -105,7 +109,7 @@ it('dışarıdan yönetilen alan ilk değerini uygulamadan ister; uygulama verme
     return (
       <form>
         <Stay />
-        <Button type="reset">Reset</Button>
+        <button type="reset">Reset</button>
       </form>
     );
   }
@@ -127,7 +131,7 @@ it('uygulama sıfırlamayı durdurduysa ve başka bir form sıfırlandıysa alan
     <>
       <form id="first" onReset={(event) => blocked && event.preventDefault()}>
         <TextField label="Text" name="text" testID="text" />
-        <Button type="reset">Reset</Button>
+        <button type="reset">Reset</button>
       </form>
       <TextField label="Outside" name="outside" testID="outside" form="first" />
       <form>

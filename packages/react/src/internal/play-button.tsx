@@ -21,7 +21,7 @@ export function PlayButton({ phase, words, onPress, size = 'md', accent, testID,
   const busy = phase === 'playing' || phase === 'loading';
   const late = !['idle', 'waiting'].includes(useLoadingDelay(phase === 'loading'));
   // Tıklama sesi istenmez: hemen ardından ses başlar.
-  const { props, presses } = usePress({ onPress, sound: null, ref });
+  const { props, presses } = usePress({ onPress, moment: 'listen', ref });
   const face = late ? 'wait' : busy ? 'pause' : phase === 'ended' ? 'again' : 'play';
   const icon = { pause: PauseIcon, again: RetryIcon, play: PlayIcon, wait: PauseIcon }[face];
   return (

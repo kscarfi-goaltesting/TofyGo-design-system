@@ -4,7 +4,7 @@ module.exports = {
   preset: '@react-native/jest-preset',
   resolver: '<rootDir>/test/resolver.cjs',
   setupFilesAfterEnv: ['<rootDir>/test/setup.ts'],
-  testMatch: ['<rootDir>/src/**/*.test.tsx'],
+  testMatch: ['<rootDir>/src/**/*.test.tsx', '<rootDir>/test/moments/**/*.test.tsx'],
   // Kendi paketlerimiz kaynaktan gelir; geri kalanını React Native'in kendi kuralı çevirir.
   transformIgnorePatterns: ['node_modules/(?!(.pnpm/)?((jest-)?react-native|@react-native|expo|@expo|@ds|react-native-.*|lottie-react-native))'],
   moduleNameMapper: {

@@ -26,10 +26,12 @@ test.skipIf(!navigator.userAgent.includes('Chrome'))('her stil satırı, token d
   const invalid: string[] = [];
   let checked = 0;
   for (const [path, source] of Object.entries(files)) {
-    const css = source.replace(/\/\*[\s\S]*?\*\//g, '');
+    // `@property` bir özelliği tanımlar, bir öğeye stil yazmaz.
+    const css = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@property[^}]*\}/g, '');
     for (const [, property, value] of css.matchAll(/(?<=[{;]\s*)([a-z-]+)\s*:\s*([^;{}]+);/g)) {
       if (property!.startsWith('-') || value!.includes('token(')) continue;
-      const real = resolve(value!.trim(), root);
+      // Öncelik (`!important`) değerin parçası değildir.
+      const real = resolve(value!.replace('!important', '').trim(), root);
       if (real === undefined) continue;
       checked++;
       if (!CSS.supports(property!, real)) invalid.push(`${path.split('/').at(-1)}: ${property}: ${value!.trim()} → ${real}`);

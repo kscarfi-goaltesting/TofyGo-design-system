@@ -31,7 +31,8 @@ export function useFieldInput({ ref, disabled, readOnly }: Pick<FieldProps, 'dis
       ref: useMergedRef(input, ref),
       onFocus: () => setFocused(true),
       onBlur: () => setFocused(false),
-      placeholderTextColor: t.field.placeholder,
+      // Boş kapalı alan da dolusu kadar soluktur.
+      placeholderTextColor: disabled ? t.field.disabledText : t.field.placeholder,
       selectionColor: t.border.focus,
       readOnly: disabled || readOnly,
       'aria-disabled': disabled,

@@ -25,6 +25,8 @@ export interface WordFaceProps {
   word?: WordName | undefined;
   source?: ImageSource | undefined;
   size: WordFaceSize;
+  /** Çizimin eni. Verilmezse `size` belirler. */
+  art?: number | undefined;
   /** Çizimin altındaki kelime. `false`: yalnızca çizim görünür, kelimenin yeri hazır bekler. Çizimsiz yüzde kelime hep görünür. */
   caption?: boolean | undefined;
   /** Kelime çalıyor: çizim kalkar, susunca yerine basar. */
@@ -34,7 +36,7 @@ export interface WordFaceProps {
 }
 
 /** Kelimenin yüzü: çizim üstte ve büyük, kelime altında. WordCard, MemoryTile, FlashCard ve MatchPair aynı yüzü taşır. */
-export function WordFace({ text, word, source, size, caption = true, speaking, spot }: WordFaceProps) {
+export function WordFace({ text, word, source, size, art, caption = true, speaking, spot }: WordFaceProps) {
   const t = useTokens();
   const token = t.wordFace;
   const { fontScale } = useWindowDimensions();
@@ -51,8 +53,8 @@ export function WordFace({ text, word, source, size, caption = true, speaking, s
     <View onLayout={({ nativeEvent: { layout } }) => setWidth(layout.width)} style={[styles.face, { gap: token.gap }]}>
       {image !== undefined && (
         // Ağır kalkar, hızlı basar: çizim adını söylüyor gibi.
-        <Animated.View style={[styles.art, spot && source === undefined && { borderRadius: t.radius.full, backgroundColor: t.surface.picture }, { transform }, transition(speaking || quiet ? t.motion.lift : t.motion.pressIn, 'transform')]}>
-          <Image source={image} style={{ width: token.art[size], height: token.art[size], maxWidth: '100%' }} resizeMode="contain" fadeDuration={0} accessible={false} />
+        <Animated.View style={[styles.art, { width: art ?? token.art[size] }, spot && source === undefined && { borderRadius: t.radius.full, backgroundColor: t.surface.picture }, { transform }, transition(speaking || quiet ? t.motion.lift : t.motion.pressIn, 'transform')]}>
+          <Image source={image} style={styles.fill} resizeMode="contain" fadeDuration={0} accessible={false} />
         </Animated.View>
       )}
       <Animated.View style={[styles.text, { opacity: quiet ? t.opacity.hidden : 1 }, transition(t.motion.fade, 'opacity')]}>
@@ -110,7 +112,7 @@ export function FaceBadge({ status, label, plain, size = 'md', delay = 0 }: Face
         key={status}
         style={[
           styles.pill,
-          { gap: badge.gap, minWidth: badge.height[size], minHeight: badge.height[size], borderRadius: t.radius.full, backgroundColor: badge.fill[faceKey(status)] },
+          { gap: badge.gap, minWidth: badge.height[size], minHeight: badge.height[size], borderRadius: t.radius.tag, backgroundColor: badge.fill[faceKey(status)] },
           worded && { paddingStart: plain ? badge.padding : badge.paddingIcon, paddingEnd: badge.padding },
           !settled && animate([stampIn(t), t.motion.check, { delay }], [fade, t.motion.fade, { delay }]),
         ]}
@@ -174,7 +176,9 @@ export function FaceEmblem({ color, radius, corner, style }: FaceEmblemProps) {
 
 const styles = StyleSheet.create({
   face: { alignItems: 'center', justifyContent: 'center', width: '100%' },
-  art: { maxWidth: '100%' },
+  // Dar kartta iki yandan birden küçülür: arkasındaki leke yuvarlak kalır.
+  art: { maxWidth: '100%', aspectRatio: 1 },
+  fill: { width: '100%', height: '100%' },
   text: { maxWidth: '100%' },
   center: { textAlign: 'center' },
   // Yüksekliği yoktur: kartın içini itmez.

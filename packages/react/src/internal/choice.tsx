@@ -1,13 +1,13 @@
 import { useId, useRef, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
-import type { CheckboxGroupProps, FieldStatus, SoundName } from '@ds/core';
+import { useMoment, type CheckboxGroupProps, type FieldStatus, type MomentName } from '@ds/core';
 import { CheckIcon, MinusIcon, type IconData } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
-import { useEffects } from '../AppProvider/context.ts';
 import { cx } from './cx.ts';
 import { useDisabled } from './disabled.ts';
 import { FieldShell, useField } from './field.tsx';
 import { choiceForms, useFit } from './fit.ts';
 import { useFormField } from './form-field.ts';
+import { useFormProps } from './form-props.ts';
 import { Mark } from './Mark.tsx';
 import type { WebFieldProps, WebProps } from './web-props.ts';
 
@@ -49,7 +49,7 @@ export interface ChoiceProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
   size?: ChoiceSize | undefined;
   status?: FieldStatus | undefined;
   onChange: (checked: boolean) => void;
-  sound?: SoundName | undefined;
+  moment?: MomentName | undefined;
   /** Kutu, yuvarlak ya da anahtar. Yalnızca çizimdir. */
   control: ReactNode;
   /** Kutu yazıdan önce, anahtar sonra durur. */
@@ -61,8 +61,8 @@ export interface ChoiceProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
  * Seçilen satır: çizim, ad ve açıklama. Gerçek giriş satırın bütün üstünü kaplar ve görünmez;
  * dokunma, klavye, form ve ekran okuyucu onunla çalışır.
  */
-export function Choice({ type, label, hideLabel, description, icon, size = 'md', status, checked, onChange, sound = 'select', control, controlAt = 'start', readOnly, id, className, 'aria-describedby': describedBy, ...input }: ChoiceProps) {
-  const effects = useEffects();
+export function Choice({ type, label, hideLabel, description, icon, size = 'md', status, checked, onChange, moment: name = 'select', control, controlAt = 'start', readOnly, id, className, 'aria-describedby': describedBy, ...input }: ChoiceProps) {
+  const moment = useMoment();
   const auto = useId();
   const own = id ?? auto;
   const labelId = `${own}-label`;
@@ -74,7 +74,7 @@ export function Choice({ type, label, hideLabel, description, icon, size = 'md',
     </span>
   );
   return (
-    <label className={cx('ds-choice', 'ds-press', className)} data-size={size} data-status={status} data-control-at={controlAt} data-readonly={readOnly || undefined}>
+    <label className={cx('ds-choice', 'ds-press', className)} data-size={size} data-status={status} data-control-at={controlAt} data-bare={hideLabel || undefined} data-readonly={readOnly || undefined}>
       <input
         {...input}
         type={type}
@@ -84,9 +84,9 @@ export function Choice({ type, label, hideLabel, description, icon, size = 'md',
         onChange={(event) => {
           // Salt okunur kutu tarayıcıda yoktur: değer verilmeyince React işareti yerine koyar.
           if (readOnly) return;
-          effects.sound(sound);
-          effects.haptic('tap');
           onChange(event.target.checked);
+          // An değişiklikten sonra istenir: efektleri açan anahtarın kendi sesi de duyulur.
+          moment(name);
         }}
         aria-labelledby={labelId}
         aria-describedby={[description && descriptionId, describedBy].filter(Boolean).join(' ') || undefined}
@@ -119,16 +119,17 @@ export interface ChoiceGroupProps extends Omit<CheckboxGroupProps, 'value' | 'de
 }
 
 /** RadioGroup ve CheckboxGroup'un ortak gövdesi. Klavye, tek Tab durağı ve form değeri tarayıcının kendi girişlerindendir. */
-export function ChoiceGroup({ type, options, isPicked, onPick, onReset, children, orientation = 'vertical', size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...field }: ChoiceGroupProps) {
+export function ChoiceGroup({ type, options, isPicked, onPick, onReset, children, orientation = 'vertical', size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...given }: ChoiceGroupProps) {
   const disabled = useDisabled(off);
-  const { ids, aria } = useField({ ...field, id });
+  const field = useFormProps({ ...given, id, name, onChange: onPick });
+  const { ids, aria } = useField(field);
   const row = useRef<HTMLFieldSetElement>(null);
   useFit(row, choiceForms, orientation === 'horizontal');
   const radio = type === 'radio';
   // Radyo grubu sonucu bir kez, grubun kendisiyle söyler. Kutuların grubu bunu taşıyamaz, her kutu kendisi söyler.
   const invalid = { 'aria-invalid': aria['aria-invalid'] };
   return (
-    <FieldShell {...field} ids={ids} group className={className}>
+    <FieldShell {...field} ids={ids} group hug className={className}>
       <fieldset
         ref={useFormField(onReset, [row, ref])}
         form={form}
@@ -154,7 +155,7 @@ export function ChoiceGroup({ type, options, isPicked, onPick, onReset, children
             size={size}
             status={field.status}
             checked={isPicked(value)}
-            onChange={() => onPick(value)}
+            onChange={() => field.onChange?.(value)}
             control={<ChoiceBox kind={type} checked={isPicked(value)} size={size} />}
             disabled={closed}
             readOnly={readOnly}

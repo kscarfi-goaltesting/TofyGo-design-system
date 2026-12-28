@@ -3,9 +3,9 @@ import { StyleSheet, Text, View } from 'react-native';
 import { GestureDetector, GestureHandlerRootView, useExclusiveGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { sliderJump, sliderNotches, sliderRatio, sliderValue, useSliderMoves, type SliderLimits, type SliderSize } from '@ds/core';
+import { sliderJump, sliderNotches, sliderRatio, sliderValue, useSliderMoves, useMoment, type SliderLimits, type SliderSize } from '@ds/core';
 import type { Motion } from '@ds/tokens/native';
-import { useEffects, useTokens } from '../AppProvider/context.ts';
+import { useTokens } from '../AppProvider/context.ts';
 import { useWideItem } from './container.tsx';
 import { transition } from './motion.ts';
 import type { NativeProps } from './native-props.ts';
@@ -36,7 +36,7 @@ export interface SliderBoxProps extends NativeProps {
  */
 export function SliderBox({ label, names, values, onChange, onChangeEnd, limits, format, text, size, disabled, testID, style, ref }: SliderBoxProps) {
   const t = useTokens();
-  const effects = useEffects();
+  const moment = useMoment();
   const wideItem = useWideItem();
   const token = t.slider;
   const thumb = token.thumb[size];
@@ -54,6 +54,8 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, limits,
   /** Tutulan topuz ve parmağın onun ortasına uzaklığı. */
   const picked = useSharedValue(0);
   const offset = useSharedValue(0);
+  /** Parmağın ilk değdiği yer. Sürükleme başlarken `translationX` sıfırlanır, yön ondan okunmaz. */
+  const down = useSharedValue(0);
 
   // Bırakınca `settle` ile adıma oturur; değer başka yoldan değiştiyse kayarak gider.
   const settling = useRef(false);
@@ -67,11 +69,11 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, limits,
 
   const move = (index: number, ratio: number) => {
     // Az adımlı kaydırıcıda her adım elde hissedilir.
-    if (moves.move(index, sliderValue(ratio, limits)) && notches.length > 0) effects.haptic('tap');
+    if (moves.move(index, sliderValue(ratio, limits)) && notches.length > 0) moment('step');
   };
   const release = (canceled: boolean) => {
     if (canceled) moves.cancel();
-    else if (moves.settle()) effects.sound('select');
+    else if (moves.settle()) moment('select');
     settling.current = true;
     setHeld(null);
   };
@@ -107,9 +109,13 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, limits,
     testID: 'slider-drag',
     activeOffsetX: [-START, START],
     failOffsetY: [-GIVE_UP, GIVE_UP],
+    onBegin: (event) => {
+      'worklet';
+      down.value = event.x;
+    },
     onActivate: (event) => {
       'worklet';
-      pick(event.x - event.translationX, event.translationX);
+      pick(down.value, event.x - down.value);
       follow(event.x);
     },
     onUpdate: (event) => {
@@ -133,12 +139,13 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, limits,
   });
   const gesture = useExclusiveGestures(pan, tap);
 
-  // Dolu kısım son topuzun ortasında biter. Baştaki topuza kadar olan yeri boş renkli ikinci katman örter.
-  const fillAt = useAnimatedStyle(() => ({ transform: [{ translateX: (end.value - 1) * lane.value - thumb / 2 }] }));
-  const coverAt = useAnimatedStyle(() => ({ transform: [{ translateX: (start.value - 1) * lane.value - thumb / 2 }] }));
+  const state = disabled ? 'disabled' : 'default';
+  // Dolu kısım son topuzun ortasında biter. İki topuzlu şeritte ilk topuzdan başlayan bir pencerenin içinde kayar; pencere öncesini keser.
+  const windowAt = useAnimatedStyle(() => ({ transform: [{ translateX: start.value * lane.value + thumb / 2 }] }));
+  const fillAt = useAnimatedStyle(() => ({ transform: [{ translateX: pair ? (end.value - start.value - 1) * lane.value - thumb : (end.value - 1) * lane.value - thumb / 2 }] }));
+  const fill = <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: token.full[state] }, fillAt]} />;
   const height = token.height[size];
   const track = token.track[size];
-  const state = disabled ? 'disabled' : 'default';
   const ink = disabled ? token.text.disabled : token.text.label;
   const jump = sliderJump(limits);
   return (
@@ -153,9 +160,8 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, limits,
       <GestureHandlerRootView style={styles.root}>
         <GestureDetector gesture={gesture}>
           <View testID={testID && `${testID}-lane`} onLayout={({ nativeEvent }) => lane.set(Math.max(0, nativeEvent.layout.width - thumb))} hitSlop={{ top: (t.size.touch - height) / 2, bottom: (t.size.touch - height) / 2 }} style={[styles.lane, { height }]}>
-            <View style={[styles.track, { height: track, borderRadius: t.radius.full, backgroundColor: token.empty[state] }]}>
-              <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: token.full[state] }, fillAt]} />
-              {pair && <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: token.empty[state] }, coverAt]} />}
+            <View style={[styles.track, { height: track, borderRadius: t.radius.bar, backgroundColor: token.empty[state] }]}>
+              {pair ? <Animated.View style={[StyleSheet.absoluteFill, styles.track, windowAt]}>{fill}</Animated.View> : fill}
             </View>
             {notches.length > 0 && (
               <View style={[styles.notches, { left: thumb / 2, right: thumb / 2 }]}>
@@ -180,7 +186,7 @@ export function SliderBox({ label, names, values, onChange, onChangeEnd, limits,
                 max={values[index + 1] ?? limits.max}
                 onStep={(direction) => {
                   moves.move(index, value + direction * jump);
-                  if (moves.settle()) effects.sound('select');
+                  if (moves.settle()) moment('select');
                 }}
               />
             ))}

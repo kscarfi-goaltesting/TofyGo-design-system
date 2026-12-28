@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
-import { GroupShapeContext, type ShapedProps } from '@ds/core';
+import { ControlGroupContext, type ShapedProps } from '@ds/core';
 import { ListenIcon } from '@ds/icons';
+import { getTokens } from '@ds/tokens/native';
 import { StyleSheet, type ViewStyle } from 'react-native';
 import { render } from '../../test/render.tsx';
 import * as T from '../index.ts';
@@ -30,6 +31,9 @@ interface Node {
   props: { style?: unknown };
   children: (Node | string)[];
 }
+const { radius, size } = getTokens();
+const half = size.control.md / 2;
+
 /** Ağaçtaki bütün köşeler. */
 function radiiOf(node: Node | string): number[] {
   if (typeof node === 'string') return [];
@@ -42,9 +46,10 @@ const radii = async (ui: ReactElement) => {
 };
 
 describe('Hap biçim', () => {
-  it.each(shaped)('%s: köşe boyun yarısıdır, "rounded" eski köşesinde kalır', async (_, draw) => {
-    expect(await radii(draw({ shape: 'pill' }))).toContain(24);
-    expect(await radii(draw({ shape: 'rounded' }))).not.toContain(24);
+  it.each(shaped)('%s: köşe boyun yarısıdır, "rounded" markanın köşesinde kalır', async (_, draw) => {
+    expect(await radii(draw({ shape: 'pill' }))).toContain(half);
+    // Köşesi zaten boyun yarısı olan markada iki biçimin köşesi aynıdır; fark yan boşluktadır.
+    if (radius.control.md !== half && radius.field.md !== half) expect(await radii(draw({ shape: 'rounded' }))).not.toContain(half);
   });
 
   it('yan boşluk artar: yuvarlak uç yazıya yaklaşmaz', async () => {
@@ -60,19 +65,19 @@ describe('Hap biçim', () => {
 
   it('grubun biçimi içindekilerin hepsinde geçer', async () => {
     const { getByTestId } = await render(
-      <GroupShapeContext value="pill">
+      <ControlGroupContext value={{ shape: 'pill' }}>
         <T.Button shape="rounded" size="md" testID="one">One</T.Button>
-      </GroupShapeContext>,
+      </ControlGroupContext>,
     );
-    expect(getByTestId('one')).toHaveStyle({ borderRadius: 24 });
+    expect(getByTestId('one')).toHaveStyle({ borderRadius: half });
   });
 
   it('çok satırlı alan ve etiket alanı hap olmaz', async () => {
     const shapes = async (value: 'pill' | 'rounded') =>
       radii(
-        <GroupShapeContext value={value}>
+        <ControlGroupContext value={value && { shape: value }}>
           <T.Textarea label="Note" />
-        </GroupShapeContext>,
+        </ControlGroupContext>,
       );
     expect(await shapes('pill')).toEqual(await shapes('rounded'));
   });

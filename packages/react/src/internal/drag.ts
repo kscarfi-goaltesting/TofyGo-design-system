@@ -33,13 +33,9 @@ export function useDragAway({ box, toward, onClose, scrim: scrimSelector }: Drag
     drag.current = null;
     const offset = Math.max(0, (now.last - now.start) * sign);
     const rested = timeStamp - now.time > 100;
-    if (!canClose || offset === 0 || !(place(handle, offset, false) > 1 / 3 || (!rested && now.speed > FLICK))) {
-      place(handle, 0, false);
-      return;
-    }
-    onClose();
-    // Uygulama kapatmadıysa kutu yarı yolda kalmasın.
-    requestAnimationFrame(() => handle.closest('[data-exiting]') || place(handle, 0, false));
+    if (canClose && offset > 0 && (place(handle, offset, false) > 1 / 3 || (!rested && now.speed > FLICK))) onClose();
+    // Kutunun gideceği yeri CSS söyler: kapandıysa bırakıldığı yerden çıkar, kapanmadıysa yerine döner.
+    place(handle, 0, false);
   };
   return {
     onPointerDown: (event) => {

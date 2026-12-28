@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from 'react';
 import { StyleSheet, Text, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import type { FieldStatus, SoundName } from '@ds/core';
+import { commonTexts, useMessages, useMoment, type FieldStatus, type MomentName } from '@ds/core';
 import { CheckIcon, MinusIcon, type IconData } from '@ds/icons';
 import { overrideColors, type Tokens } from '@ds/tokens/native';
 import { Icon } from '../Icon/Icon.tsx';
@@ -37,7 +37,7 @@ export function ChoiceBox({ kind = 'checkbox', checked, indeterminate = false, s
   const filled = checked || indeterminate;
   const side = token.box[size];
   const line = t.lineWidth.control;
-  const radius = radio ? side / 2 : token.boxRadius;
+  const radius = radio ? side / 2 : Math.min(token.boxRadius, side * token.boxRoundest);
   // Doğru rengi yalnızca seçilendedir: boş kutu yeşil olsaydı yanlış şık doğru görünürdü.
   const correct = status === 'correct' && filled;
   const ink = disabled ? token.mark.disabled : correct ? token.mark.correct : token.mark.default;
@@ -100,23 +100,33 @@ export interface ChoiceProps {
   disabled?: boolean | undefined;
   readOnly?: boolean | undefined;
   onPress: () => void;
-  sound?: SoundName | null | undefined;
+  moment?: MomentName | null | undefined;
   /** Kutu, yuvarlak ya da anahtar. Yalnızca çizimdir. */
   control: ReactNode;
   /** Kutu yazıdan önce, anahtar sonra durur. */
   controlAt?: 'start' | 'end' | undefined;
   /** Yan yana dizide satır yazısı kadar yer tutar. */
   inline?: boolean | undefined;
+  onFocusChange?: ((focused: boolean) => void) | undefined;
+  /** `false`: odak halkasını, satırı ve altındaki cümleyi birlikte saran çevre çizer. */
+  ring?: boolean | undefined;
   testID?: string | undefined;
   ref?: Ref<HostInstance> | undefined;
 }
 
 /** Seçilen satır: çizim, ad ve açıklama. Satırın tamamı basılır ve ekran okuyucu için tek öğedir. */
-export function Choice({ role, checked, label, hideLabel, description, hint, position, icon, size = 'md', disabled, readOnly, onPress, sound = 'select', control, controlAt = 'start', inline, testID, ref }: ChoiceProps) {
+export function Choice({ role, checked, label, hideLabel, description, hint, position, icon, size = 'md', disabled, readOnly, onPress, moment = 'select', control, controlAt = 'start', inline, onFocusChange, ring, testID, ref }: ChoiceProps) {
+  const ask = useMoment();
+  const messages = useMessages(commonTexts);
   const outer = useTokens();
   const t = disabled ? inactiveTokens(outer) : outer;
   const token = t.choice;
   const type = token.type[size];
+  // An değişiklikten sonra istenir: efektleri açan anahtarın kendi sesi de duyulur.
+  const press = () => {
+    onPress();
+    ask(moment);
+  };
   // Kutu yazının ilk satırıyla ortalanır; yazı uzayınca kutu aşağı kaymaz.
   const side = (
     <BesideLine type={type} gap={token.gap}>
@@ -132,13 +142,14 @@ export function Choice({ role, checked, label, hideLabel, description, hint, pos
         role={role}
         aria-checked={checked}
         aria-label={label}
-        accessibilityHint={[description, hint].filter(Boolean).join(' ') || undefined}
+        accessibilityHint={[description, hint, readOnly && messages.readOnly].filter(Boolean).join(' ') || undefined}
         accessibilityValue={position ? { text: position } : undefined}
-        onPress={readOnly ? undefined : onPress}
+        onPress={readOnly ? undefined : press}
         inactive={disabled}
+        onFocusChange={onFocusChange}
+        ring={ring}
         still={readOnly}
-        sound={readOnly ? null : sound}
-        haptic={readOnly ? null : 'tap'}
+        moment={null}
         pressedFill={readOnly ? 'transparent' : token.pressed}
         radius={token.radius}
         style={[
@@ -157,9 +168,9 @@ export function Choice({ role, checked, label, hideLabel, description, hint, pos
         <View style={[styles.content, { gap: token.gap }]}>
           {controlAt === 'start' && side}
           {!hideLabel && (
-            <View style={[controlAt === 'end' ? styles.text : styles.fit, { gap: token.textGap, maxWidth: t.measure }]}>
-              <Text style={[type, { color: disabled ? t.text.disabled : t.text.default }]}>{label}</Text>
-              {description && <Text style={[t.type.helper, { color: t.text.soft }]}>{description}</Text>}
+            <View style={[controlAt === 'end' ? styles.text : styles.fit, { gap: token.textGap }]}>
+              <Text style={[type, { maxWidth: t.measure, color: disabled ? t.text.disabled : t.text.default }]}>{label}</Text>
+              {description && <Text style={[t.type.helper, { maxWidth: t.measure, color: t.text.soft }]}>{description}</Text>}
             </View>
           )}
           {controlAt === 'end' && side}

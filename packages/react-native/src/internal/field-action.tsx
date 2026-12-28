@@ -31,7 +31,7 @@ export function FieldAction({ icon, label, onPress, size, look = 'quiet', at = '
   const pull = look === 'step' || pill ? edge - t.field.padding[size] - room : (t.size.icon.sm - side) / 2;
   // Arkasından buton geliyorsa 48 px'lik iki dokunma alanının arasında da boşluk kalır.
   const margin = { start: { marginStart: pull }, middle: { marginEnd: t.size.touch - side + t.offset.touch - t.field.gap }, end: { marginEnd: pull } }[at];
-  const fill = look === 'quiet' ? 'transparent' : inactive ? disabled.fill : step.fill;
+  const fill = look === 'quiet' || inactive ? 'transparent' : step.fill;
   return (
     <PressBox
       onPress={onPress}

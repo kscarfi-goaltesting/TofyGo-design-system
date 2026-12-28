@@ -27,8 +27,12 @@
 
 .ds-word-face__art {
   flex: none;
+  /* Dar kartta iki yandan birden küçülür: arkasındaki leke yuvarlak kalır. */
   inline-size: min(100%, var(--_art));
-  block-size: var(--_art);
+  block-size: auto;
+  /* Uzun çizim kutuyu büyütmez: kendi oranını kutunun içinde korur. */
+  min-block-size: 0;
+  aspect-ratio: 1;
   object-fit: contain;
   transition: transform var(--ds-motion-lift);
 }
@@ -92,6 +96,11 @@
   --_text: var(--ds-word-face-badge-text-selected);
 }
 
+/* Gecikmeyi işareti çizen bileşen verir. */
+:where(.ds-face-badge) {
+  --_delay: 0ms;
+}
+
 /* Harf taşında ortası tam kenar çizgisinin üstündedir: yükselen harflerin tepesine değmez. */
 .ds-face-badge:where([data-size='sm']) {
   --_center: calc(var(--ds-line-width-control) * -1);
@@ -122,13 +131,13 @@
   justify-content: center;
   min-inline-size: var(--_size);
   min-block-size: var(--_size);
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-tag);
   background-color: var(--_fill);
   color: var(--_text);
   white-space: nowrap;
   animation:
-    ds-stamp-in var(--ds-motion-check) var(--_delay, 0ms) backwards,
-    ds-fade var(--ds-motion-fade) var(--_delay, 0ms) backwards;
+    ds-stamp-in var(--ds-motion-check) var(--_delay) backwards,
+    ds-fade var(--ds-motion-fade) var(--_delay) backwards;
 }
 
 .ds-face-badge__icon {
@@ -165,7 +174,7 @@
 
 /* "Henüz değil" oku bir tur döner. */
 .ds-face-badge:where([data-status='not-yet']) .ds-face-badge__icon {
-  animation: ds-turn var(--ds-motion-icon) var(--_delay, 0ms) backwards;
+  animation: ds-turn var(--ds-motion-icon) var(--_delay) backwards;
 }
 
 /* Dev iz: yazısız kart yüzünde köşeden taşar. */
