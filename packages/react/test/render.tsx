@@ -82,18 +82,24 @@ export async function expectNoAxeProblems(container: Element) {
 }
 
 /** Öğenin dokunma alanı: görünen kutu ve `::after` ile genişletilen alan. */
-export function touchSize(element: Element) {
+function touchArea(element: Element) {
   const box = element.getBoundingClientRect();
   const after = getComputedStyle(element, '::after');
   const grows = after.content !== 'none' && after.position === 'absolute';
   return { width: grows ? Math.max(box.width, parseFloat(after.width)) : box.width, height: grows ? Math.max(box.height, parseFloat(after.height)) : box.height };
 }
 
+/** Dokunma alanının boyu. Tarayıcı kutuları 1/64 piksele yuvarlar: 47,98 kırk sekizdir. */
+export function touchSize(element: Element) {
+  const { width, height } = touchArea(element);
+  return { width: Math.round(width * 10) / 10, height: Math.round(height * 10) / 10 };
+}
+
 /** Yan yana ya da alt alta duran dokunma alanlarının arasındaki en küçük boşluk. Görünen kutu değil, basılan alan ölçülür. */
 export function touchGap(elements: Element[]) {
   const areas = elements.map((element) => {
     const box = element.getBoundingClientRect();
-    const { width, height } = touchSize(element);
+    const { width, height } = touchArea(element);
     const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
     return { left: x - width / 2, right: x + width / 2, top: y - height / 2, bottom: y + height / 2 };
   });

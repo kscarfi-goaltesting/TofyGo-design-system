@@ -8,6 +8,7 @@ import { Waveform } from '../Waveform/Waveform.tsx';
 import { cx } from '../internal/cx.ts';
 import { useDisabled } from '../internal/disabled.ts';
 import { useLevel } from '../internal/level.ts';
+import { ListeningCharacter } from '../internal/listening-character.tsx';
 import { usePress } from '../internal/press.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
 import { withWord } from '../internal/spoken.tsx';
@@ -18,10 +19,11 @@ export interface SpeakButtonProps extends CoreSpeakButtonProps, WebProps<HTMLBut
 const icons = { mic: MicrophoneIcon, heard: SpeakingIcon, off: MicrophoneOffIcon };
 type Face = keyof typeof icons | 'wave' | 'wait';
 
-export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onStop, level = 0, onSkip, size = 'xl', disabled: off, privacyNote, testID, className, id, ref }: SpeakButtonProps) {
+export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onStop, level = 0, onSkip, character = true, size = 'xl', disabled: off, privacyNote, testID, className, id, ref }: SpeakButtonProps) {
   const messages = useMessages(SpeakButtonTexts);
   const disabled = useDisabled(off);
   const root = useRef<HTMLDivElement>(null);
+  const [stage, setStage] = useState<HTMLElement | null>(null);
   const reduced = useReducedMotion();
   const listening = phase === 'listening';
   const follows = listening && !reduced;
@@ -48,7 +50,7 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
   if (now !== face) setShown({ now: face, last: now });
   return (
     <div ref={root} className={cx('ds-speak-button', className)} data-size={size} data-phase={phase} data-follows={follows || undefined} data-disabled={disabled || undefined} data-finished={phase === 'heard' || undefined}>
-      <span className="ds-speak-button__stage">
+      <div ref={setStage} className="ds-speak-button__stage">
         <span className="ds-speak-button__ring" />
         <button
           {...props}
@@ -79,7 +81,8 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
             </span>
           ))}
         </button>
-      </span>
+        {character && <ListeningCharacter phase={phase} stage={stage} />}
+      </div>
       <span className="ds-speak-button__text">
         <span role="status" className="ds-speak-button__label">
           {messages[sentence]}

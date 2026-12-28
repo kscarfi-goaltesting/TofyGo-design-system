@@ -394,16 +394,15 @@
 .ds-table__lines-head .ds-choice:where([data-bare]) {
   margin-inline: calc(-1 * var(--ds-table-sort-pad));
   padding-inline: var(--ds-table-sort-pad);
+  --_edge: calc(var(--ds-table-sort-pad) - var(--ds-table-padding));
 }
 
-.ds-table__lines-head .ds-choice:where([data-bare]) > .ds-choice__input,
+.ds-table__lines-head .ds-choice:where([data-bare]) > .ds-choice__input {
+  inset-inline: var(--_edge) auto;
+}
+
 .ds-table__lines-head .ds-choice:where([data-bare])::after {
-  inset-inline: calc(var(--ds-table-sort-pad) - var(--ds-table-padding)) auto;
-}
-
-.ds-table__lines-head .ds-choice:where([data-bare])::after,
-.ds-table__lines-head .ds-table__sort::after {
-  transform: translateY(-50%);
+  inset-inline: var(--_edge) calc(min(0px, 100% - var(--ds-size-touch)) - var(--_edge));
 }
 
 .ds-table__lines-head .ds-table__sort {
@@ -419,7 +418,7 @@
 }
 
 .ds-table__lines-head .ds-table__sort::after {
-  inset-inline-start: 0;
+  inset-inline: 0 min(0px, 100% - var(--ds-size-touch));
 }
 
 .ds-table__line {

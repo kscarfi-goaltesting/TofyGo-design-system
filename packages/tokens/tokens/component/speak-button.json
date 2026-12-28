@@ -35,6 +35,18 @@
       "$value": 1.4,
       "$description": "En yüksek seste zeminin boyu. Yeri baştan ayrılır"
     },
+    "character": {
+      "$type": "dimension",
+      "$description": "Çocuk konuşurken mikrofonun yanında dinleyen karakter. Boyu o an yanında kalan boşluktur, en çok character-stage.size.lg",
+      "least": {
+        "$value": "{ref.size.96}",
+        "$description": "Figür bundan dar kalacaksa hiç gelmez"
+      },
+      "gap": {
+        "$value": "{inner.sm}",
+        "$description": "Figürün mikrofona, komşularına ve ekranın kenarına uzaklığı"
+      }
+    },
     "label": {
       "$type": "typography",
       "$value": "{type.control.xl}"

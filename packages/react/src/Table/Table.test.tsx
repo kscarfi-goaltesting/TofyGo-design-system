@@ -284,8 +284,9 @@ describe('Table, yapışan başlık', () => {
     const at = boxOf(head());
     const strip = parseFloat(getComputedStyle(container.querySelector('.ds-page-header')!, '::before').blockSize);
     expect({ top: at.top, height: at.height }).toEqual({ top: strip, height: 56 });
-    for (const x of [at.left + 1, at.left + at.width / 2, at.right - 1])
-      for (const y of [strip + 1, strip + 55]) expect(head()!.contains(document.elementFromPoint(x, y))).toBe(true);
+    // Yapıştığı gözlemciden öğrenilir, köşeleri ondan sonra örtülür.
+    const spots = [at.left + 1, at.left + at.width / 2, at.right - 1].flatMap((x) => [strip + 1, strip + 55].map((y) => [x, y] as const));
+    await expect.poll(() => spots.map(([x, y]) => head()!.contains(document.elementFromPoint(x, y)))).toEqual(spots.map(() => true));
     // Son satırın altında tablo biter, sütun adları da onunla gider.
     scroller.scrollTo(0, 99999);
     await frames();

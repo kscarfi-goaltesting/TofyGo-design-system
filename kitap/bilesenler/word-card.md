@@ -15,13 +15,14 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Oyun](grup-oyun.md) | React ve React Native | Çocuk | [Storybook'ta 12 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/word-card--belge) |
+| [Oyun](grup-oyun.md) | React ve React Native | Çocuk | [Storybook'ta 14 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/word-card--belge) |
 
 ## Ne zaman kullanılır
 
 - Yeni bir kelime tanıtılırken.
 - Çocuk çizimler arasından bir kelime seçecekse.
 - Ders sonunda öğrenilen kelimeler gösterilirken.
+- Söylenemeyen kelime hecelerine ayrılacaksa.
 
 ## Canlı örnek
 
@@ -155,6 +156,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Dar kap** | Kart kabını doldurur, çizim onunla küçülür. Geniş kapta `md` 240, `lg` 400 px’te durur. |
 | **Uzun kelime** | Kelime alt satıra iner, kesilmez. Aynı sıradaki kartların çizimleri hizalı kalır. |
+| **Parçalarına ayrılınca** | `parts` verilince kelime yerinde ayrılır, kaldırılınca birleşir. Kartın boyu ve çizimin yeri değişmez; parçalar sığmazsa harf küçülür. |
+| **Duyulan parça** | `spokenPart` hangi parçanın duyulduğunu söyler, o parça sarıdır. Sesin yerinden `useSpokenPart` hesaplar: süre verilmezse kayıt harf sayısına bölünür. |
 | **Boş hâl** | Çizim yoksa kelime kartın ortasında durur. |
 | **Sonuç** | Seçili, doğru ve "henüz değil" işareti sağ üst köşeye basılır. Kartın boyu değişmez. Kart darsa ya da yazı büyükse yalnızca ikonu kalır. |
 | **Hata hâli** | Ses gelmezse butonun altında “No sound right now. Try again.” yazar. Çocuk yeniden dokunur. |
@@ -165,6 +168,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- | --- |
 | **Basınca** | Kart 2 px iner ve bir ton koyulaşır, bırakınca döner. | `motion.press-in` `motion.press-out` |
 | **Kelime çalarken** | Çizim hafifçe kalkar, ses bitince yerine basar. | `motion.lift` `motion.press-in` |
+| **Kelime parçalanınca** | Harfler bütün kelimenin yerinden ayrılır, zeminleri belirir. Birleşince aynı yere döner. | `motion.place` `motion.fade` |
+| **Parça duyulunca** | Vurgu rengi o parçaya geçer. Hiçbir şey yerinden oynamaz. | `motion.state` |
 | **Durum değişince** | Zemin rengi gelir, işaret eğik basılıp düz oturur. | `motion.state` `motion.check` |
 
 {% tabs %}
@@ -198,6 +203,23 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
   transition: transform var(--tg-motion-lift);
 }
 
+/* Kelime parçalanınca */
+.word-card__mark {
+  animation:
+    tg-settle var(--tg-motion-place) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
+/* Parça duyulunca */
+.word-card__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.word-card[data-selected] .word-card__fill {
+  opacity: 1;
+}
+
 /* Durum değişince */
 .word-card__fill {
   opacity: 0;
@@ -225,7 +247,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, transition, useTokens, type Keyframes } from '@tofygo/react-native';
+import { animate, fade, settleFrom, transition, useTokens, type Keyframes } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -249,6 +271,17 @@ const t = useTokens(); // bileşenin içinde
   style={[
     { transform: [{ scale: lifted ? t.scale.lifted : 1 }] },
     transition(lifted ? t.motion.lift : t.motion.pressIn, 'transform'),
+  ]}
+/>
+
+// Kelime parçalanınca
+<Animated.View style={animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])} />
+
+// Parça duyulunca
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
   ]}
 />
 
@@ -301,6 +334,7 @@ const press: Keyframes = {
 | <kbd>Enter ya da Boşluk</kbd> | Kartı seçer ya da kelimeyi çalar. |
 
 - Çizim ayrıca okunmaz: kelime zaten altında yazar.
+- Parçalarına ayrılan kelimeyi okuyucu hep bütün okur.
 - Basılan kartta kelimeyi yalnızca buton söyler, kartın içi ikinci kez okunmaz.
 - Durum renkten başka işaret ve kelimeyle de söylenir.
 - Native’de çalıcıyı uygulama verir: `AppProvider` içindeki `createAudio`.
@@ -381,6 +415,8 @@ export default function Example() {
 | `onPress` | `() => void` |  | Verilirse kartın tamamı dokunulur. |
 | `status` | `'idle' \| 'selected' \| 'correct' \| 'not-yet'` | `'idle'` | Kartın durumu: seçili, doğru ya da henüz değil. |
 | `audio` | `AudioSource` |  | Kelimenin sesi. Verilirse kartta dinle butonu çıkar. |
+| `parts` | `readonly string[]` |  | Kelimenin parçaları: `['um', 'brel', 'la']`. Verilince kelime yerinde parçalarına ayrılır, kaldırılınca birleşir; kartın boyu değişmez. Ekran okuyucu kelimeyi hep bütün okur. |
+| `spokenPart` | `number \| null` |  | Şu an duyulan parçanın sırası, sıfırdan sayılır. O parça vurgu renginde durur. Sesin yerinden `useSpokenPart` hesaplar. |
 | `size` | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 <details>
@@ -430,4 +466,4 @@ Doğrudan okuduğu anlamsal değerler: `border.focus` `line-width.control` `line
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Telefonda sesi bağlamak</strong></td><td>React Native’de çalıcıyı uygulama verir. Hazır kodu burada.</td><td><a href="../baslangic/ses-ve-video.md">../baslangic/ses-ve-video.md</a></td><td></td></tr><tr><td><strong>FlashCard</strong></td><td>Dokununca dönen büyük kelime kartı: önünde çizim ve kelime, arkasında anlamı ya da örnek cümlesi.</td><td><a href="flash-card.md">flash-card.md</a></td><td></td></tr><tr><td><strong>MemoryTile</strong></td><td>Hafıza oyununun taşı: kapalı durur, dokununca döner, eşini bulunca yeşil kalır.</td><td><a href="memory-tile.md">memory-tile.md</a></td><td></td></tr><tr><td><strong>MatchPair</strong></td><td>Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur.</td><td><a href="match-pair.md">match-pair.md</a></td><td></td></tr><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Telefonda sesi bağlamak</strong></td><td>React Native’de çalıcıyı uygulama verir. Hazır kodu burada.</td><td><a href="../baslangic/ses-ve-video.md">../baslangic/ses-ve-video.md</a></td><td></td></tr><tr><td><strong>FlashCard</strong></td><td>Dokununca dönen büyük kelime kartı: önünde çizim ve kelime, arkasında anlamı ya da örnek cümlesi.</td><td><a href="flash-card.md">flash-card.md</a></td><td></td></tr><tr><td><strong>MemoryTile</strong></td><td>Hafıza oyununun taşı: kapalı durur, dokununca döner, eşini bulunca yeşil kalır.</td><td><a href="memory-tile.md">memory-tile.md</a></td><td></td></tr><tr><td><strong>MatchPair</strong></td><td>Eşleme oyunu: çocuk soldaki çizime, sonra sağdaki kelimeye dokunur.</td><td><a href="match-pair.md">match-pair.md</a></td><td></td></tr><tr><td><strong>SpeakButton</strong></td><td>Çocuğun konuşmasını dinleyen büyük mikrofon butonu.</td><td><a href="speak-button.md">speak-button.md</a></td><td></td></tr><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr></tbody></table>

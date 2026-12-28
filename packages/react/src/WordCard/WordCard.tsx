@@ -8,7 +8,7 @@ import { FaceBadge, WordFace } from '../internal/word-face.tsx';
 
 export interface WordCardProps extends CoreWordCardProps, WebProps<HTMLElement> {}
 
-export function WordCard({ text, word, source, onPress, status = 'idle', audio, size = 'md', testID, className, id, ref }: WordCardProps) {
+export function WordCard({ text, word, source, onPress, status = 'idle', audio, parts, spokenPart, size = 'md', testID, className, id, ref }: WordCardProps) {
   const messages = useMessages(WordCardTexts);
   const wordId = useId();
   const stateId = useId();
@@ -31,7 +31,7 @@ export function WordCard({ text, word, source, onPress, status = 'idle', audio, 
       <span className="ds-state" data-visible={mark ? true : undefined} />
       {/* Basılan kartta kelimeyi buton söyler. Aynı yazı okuyucuya ikinci kez gelmez. */}
       <span id={wordId} className="ds-word-card__content" lang="en" aria-hidden={onPress ? true : undefined}>
-        <WordFace text={text} word={word} source={source} size={size} speaking={sound.speaking} spot={mark !== 'correct' && mark !== 'not-yet'} />
+        <WordFace text={text} word={word} source={source} size={size} speaking={sound.speaking} spot={mark !== 'correct' && mark !== 'not-yet'} parts={parts} spokenPart={spokenPart} />
       </span>
       {mark && !onPress && (
         <span id={stateId} className="ds-hidden">

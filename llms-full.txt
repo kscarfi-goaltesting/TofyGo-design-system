@@ -386,7 +386,7 @@ Pairs that are often mixed up:
 
 Hooks with the logic already written, exported by both libraries. Also `useAudio`, `useAtLeast`, `useEffects`, `useReducedMotion` and `useApp`; `useScope` only in React, `useTokens` only in React Native:
 
-`useAnswerFlow`, `useAudioPlayer`, `useCelebration`, `useDayDone`, `useDisclosure`, `useFileUpload`, `useForm`, `useFormError`, `useHiddenObjects`, `useJourney`, `useLoadingDelay`, `useMatchPairs`, `useMemoryGame`, `useMessages`, `useMoment`, `usePagination`, `useReorder`, `useSelection`, `useSkillProgress`, `useSoundSettings`, `useSpeaking`, `useSpeech`, `useSpell`, `useStepper`, `useStopwatch`.
+`useAnswerFlow`, `useAudioPlayer`, `useCelebration`, `useDayDone`, `useDisclosure`, `useFileUpload`, `useForm`, `useFormError`, `useHiddenObjects`, `useJourney`, `useLoadingDelay`, `useMatchPairs`, `useMemoryGame`, `useMessages`, `useMoment`, `usePagination`, `useReorder`, `useSelection`, `useSkillProgress`, `useSoundSettings`, `useSpeaking`, `useSpeech`, `useSpell`, `useSpokenPart`, `useStepper`, `useStopwatch`.
 
 ## Never
 
@@ -740,11 +740,13 @@ Longest time for a moment:
 
 ## Tofy
 
-Tofy is a bear who travels with the child. He comes only through `CharacterStage` and the components that already show him: `FeedbackBar`, `HintButton`, `EmptyState`, `Celebration`, `DayDone`. Never draw him, stretch him or change his colors.
+Tofy is a bear who travels with the child. He comes only through `CharacterStage` and the components that already show him: `FeedbackBar`, `HintButton`, `SpeakButton`, `EmptyState`, `Celebration`, `DayDone`. Never draw him, stretch him or change his colors.
 
-He stands: on the welcome screen, on an empty screen, in a hint, after an answer, at the end of a task or a city, at the end of the day.
+He stands: on the welcome screen, on an empty screen, in a hint, beside the microphone while the child speaks, after an answer, at the end of a task or a city, at the end of the day.
 
 He does not stand: next to a question before it is answered, in reports, in errors and delete warnings, in legal text.
+
+Tofy listens while the child speaks: his face does not show the answer. `SpeakButton` brings him when the recording starts and lets him go when the words are heard. The microphone does not move for him, and he stays away when there is no room.
 
 He stands still, holding his map, on the child's full-size `OfflineState`, and with his suitcase on the child's full-size `LoadingState`. In a card and on adult screens an icon takes his place. He never looks sad there, and the sentence blames no one.
 
@@ -14171,6 +14173,9 @@ Related: SceneCard, AnswerGroup, AudioButton, LearningImage, LessonProgress, Hin
 | toggle (required) | `() => void` |  | Çalıyorsa durur, duruyorsa çalar. |
 | replay (required) | `(speed?: 'normal' \| 'slow') => void` |  | Baştan çalar. Hız verilirse o hızla: `replay('slow')`. `SpeakButton`'ın `onSample`'ına olduğu gibi verilir. |
 | setRate (required) | `(rate: number) => void` |  | Hızı değiştirir; `audioRates[0]` yavaş dinlemedir. Sesin perdesi değişmez. |
+| position | `number` |  | Bulunduğu saniye. Hız değişse de kaydın kendi saniyesidir. |
+| duration | `number \| null` |  | Toplam saniye; daha bilinmiyorsa `null`. |
+| rate | `number` |  | Çalma hızı: 1 olağan, 0,75 yavaş. |
 
 #### Place
 
@@ -14317,6 +14322,9 @@ Related: QuestionHeader, AudioButton, Waveform, FeedbackBar, LearningImage
 | toggle (required) | `() => void` |  | Çalıyorsa durur, duruyorsa çalar. |
 | replay (required) | `(speed?: 'normal' \| 'slow') => void` |  | Baştan çalar. Hız verilirse o hızla: `replay('slow')`. `SpeakButton`'ın `onSample`'ına olduğu gibi verilir. |
 | setRate (required) | `(rate: number) => void` |  | Hızı değiştirir; `audioRates[0]` yavaş dinlemedir. Sesin perdesi değişmez. |
+| position | `number` |  | Bulunduğu saniye. Hız değişse de kaydın kendi saniyesidir. |
+| duration | `number \| null` |  | Toplam saniye; daha bilinmiyorsa `null`. |
+| rate | `number` |  | Çalma hızı: 1 olağan, 0,75 yavaş. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -15329,6 +15337,9 @@ Related: AudioPlayer, SpeakButton, Waveform, IconButton
 | toggle (required) | `() => void` |  | Çalıyorsa durur, duruyorsa çalar. |
 | replay (required) | `(speed?: 'normal' \| 'slow') => void` |  | Baştan çalar. Hız verilirse o hızla: `replay('slow')`. `SpeakButton`'ın `onSample`'ına olduğu gibi verilir. |
 | setRate (required) | `(rate: number) => void` |  | Hızı değiştirir; `audioRates[0]` yavaş dinlemedir. Sesin perdesi değişmez. |
+| position | `number` |  | Bulunduğu saniye. Hız değişse de kaydın kendi saniyesidir. |
+| duration | `number \| null` |  | Toplam saniye; daha bilinmiyorsa `null`. |
+| rate | `number` |  | Çalma hızı: 1 olağan, 0,75 yavaş. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -15426,7 +15437,7 @@ Group: Sound and speech. Platforms: React, React Native. Audience: child. Sizes:
 - Cevap seçerek verilebiliyorsa: use AnswerGroup
 - Dinlenen ses yalnızca gösterilecekse: use Waveform
 
-Related: AudioButton, Waveform, AnswerGroup
+Related: AudioButton, WordCard, Waveform, AnswerGroup
 
 ### Props
 
@@ -15438,10 +15449,11 @@ Related: AudioButton, Waveform, AnswerGroup
 | onStop (required) | `() => void` |  | İkinci dokunuş: söz bitti. |
 | misses | `number` |  | Arka arkaya kaç kez duyulmadı. Yardım bununla artar: örnek yeniden çalar, sonra yavaş çalar ve kelime parçalanır, sonra başka bir yol önerilir. |
 | onSample | `(speed: 'normal' \| 'slow') => void` |  | Örneği çalar. Duyulmayınca kendiliğinden istenir; ikincide yavaş. |
-| parts | `readonly string[]` |  | Kelimenin parçaları: `['um', 'brel', 'la']`. İkinci kez duyulmayınca ayrı ayrı görünür. |
+| parts | `readonly string[]` |  | Kelimenin parçaları: `['um', 'brel', 'la']`. İkinci kez duyulmayınca mikrofonun altında ayrı ayrı görünür. Ekranda `WordCard` varsa parçaları o gösterir, burada verilmez. |
 | level | `SoundLevel` | `0` | Sesin yüksekliği, 0 ile 1 arası. Halka bununla büyür. `useSpeech().level` de verilebilir. |
 | onSkip | `() => void` |  | Öbür yol. Mikrofon kullanılamıyorken ve üçüncü kez duyulmayınca görünür. |
 | privacyNote | `string` |  | Kaydın saklanıp saklanmadığını ebeveyne söyleyen cümle. Doğrusunu uygulama bilir; verilmezse hiçbir şey yazılmaz. |
+| character | `boolean` | `true` | Çocuk konuşurken karakter mikrofonun yanında dinler. Yer baştan ayrılmaz: boyu o an yanında kalan boşluktur, dar kalırsa hiç gelmez. Yetişkin ekranında ve karakteri olmayan markada yoktur. İstenmezse `false`. |
 | size | `'lg' \| 'xl'` | `'xl'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | disabled | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
 
@@ -15468,8 +15480,10 @@ Also takes: testID, className, id, ref, style.
 - İzin: İlk dokunuşta istenir, daha önce değil.
 - Sıra: Çalan kelime susar, “sıra sende” sesi biter, kayıt ancak ondan sonra başlar. Kayıt kapanınca “kayıt bitti” duyulur.
 - Dinlerken: Basılı tutmak gerekmez. Yeniden dokununca söz biter. Çocuk düşünürken sessizlikte uzun beklenir.
+- Tofy: Tofy çocuk konuşurken dinler: yüzü cevabı göstermez. Ayakları mikrofonun altıyla bir hizadadır, boyu yanında kalan yerdir. Hiçbir yazının üstüne gelmez, mikrofonu oynatmaz.
+- Tofy yoksa: 96 px’ten küçük kalacaksa gelmez. Yetişkin ekranında, karakteri olmayan markada ve `character={false}` verilince de yoktur; geri kalan her şey aynıdır.
 - Birinci kez duyulmazsa: Örnek kendiliğinden yeniden çalar. Mikrofon kendiliğinden açılmaz.
-- İkinci kez duyulmazsa: Örnek yavaş çalar ve `parts` verildiyse kelime parçalara ayrılır.
+- İkinci kez duyulmazsa: Örnek yavaş çalar. Kelime WordCard içinde parçalarına ayrılır; ekranda kart yoksa `parts` verilir ve parçalar butonun altında durur.
 - Üçüncü kez duyulmazsa: “Listen instead” mikrofonun altında belirir. Mikrofon açık kalır, isteyen yeniden dener.
 - Hata hâli: İzin yoksa cümle suçlamaz ve öbür yolu gösterir. Butona dokununca izin yeniden istenir.
 - Söz bitince: İşi biten mikrofon için ekran kaymaz. Alttan gelen çubuk onu örterse mikrofon solarak çekilir.
@@ -15500,6 +15514,7 @@ Also takes: testID, className, id, ref, style.
 - Odak hep aynı butonda kalır.
 - Azaltılmış harekette zemin ve çubuklar durur, cümle aynı kalır.
 - Hiçbir durum yalnızca renkle anlatılmaz: ikon ve cümle de değişir.
+- Tofy süstür: ekran okuyucu onu okumaz, dokunuşu almaz.
 - Butonun adında kelime İngilizce, gerisi arayüzün dilinde okunur. Native’de ad tek dil taşır.
 
 ### Example
@@ -15706,6 +15721,7 @@ Group: Games. Platforms: React, React Native. Audience: child. Sizes: md, lg.
 - Yeni bir kelime tanıtılırken.
 - Çocuk çizimler arasından bir kelime seçecekse.
 - Ders sonunda öğrenilen kelimeler gösterilirken.
+- Söylenemeyen kelime hecelerine ayrılacaksa.
 
 ### When not to use
 
@@ -15713,7 +15729,7 @@ Group: Games. Platforms: React, React Native. Audience: child. Sizes: md, lg.
 - Bir sorunun şıklarıysa: use AnswerGroup
 - Oyunda kapalı duracaksa: use MemoryTile
 
-Related: FlashCard, MemoryTile, MatchPair, AnswerGroup
+Related: FlashCard, MemoryTile, MatchPair, SpeakButton, AnswerGroup
 
 ### Props
 
@@ -15725,6 +15741,8 @@ Related: FlashCard, MemoryTile, MatchPair, AnswerGroup
 | onPress | `() => void` |  | Verilirse kartın tamamı dokunulur. |
 | status | `'idle' \| 'selected' \| 'correct' \| 'not-yet'` | `'idle'` | Kartın durumu: seçili, doğru ya da henüz değil. |
 | audio | `AudioSource` |  | Kelimenin sesi. Verilirse kartta dinle butonu çıkar. |
+| parts | `readonly string[]` |  | Kelimenin parçaları: `['um', 'brel', 'la']`. Verilince kelime yerinde parçalarına ayrılır, kaldırılınca birleşir; kartın boyu değişmez. Ekran okuyucu kelimeyi hep bütün okur. |
+| spokenPart | `number \| null` |  | Şu an duyulan parçanın sırası, sıfırdan sayılır. O parça vurgu renginde durur. Sesin yerinden `useSpokenPart` hesaplar. |
 | size | `'md' \| 'lg'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
 Also takes: testID, className, id, ref, style.
@@ -15739,6 +15757,8 @@ Also takes: testID, className, id, ref, style.
 
 - Dar kap: Kart kabını doldurur, çizim onunla küçülür. Geniş kapta `md` 240, `lg` 400 px’te durur.
 - Uzun kelime: Kelime alt satıra iner, kesilmez. Aynı sıradaki kartların çizimleri hizalı kalır.
+- Parçalarına ayrılınca: `parts` verilince kelime yerinde ayrılır, kaldırılınca birleşir. Kartın boyu ve çizimin yeri değişmez; parçalar sığmazsa harf küçülür.
+- Duyulan parça: `spokenPart` hangi parçanın duyulduğunu söyler, o parça sarıdır. Sesin yerinden `useSpokenPart` hesaplar: süre verilmezse kayıt harf sayısına bölünür.
 - Boş hâl: Çizim yoksa kelime kartın ortasında durur.
 - Sonuç: Seçili, doğru ve "henüz değil" işareti sağ üst köşeye basılır. Kartın boyu değişmez. Kart darsa ya da yazı büyükse yalnızca ikonu kalır.
 - Hata hâli: Ses gelmezse butonun altında “No sound right now. Try again.” yazar. Çocuk yeniden dokunur.
@@ -15759,6 +15779,7 @@ Also takes: testID, className, id, ref, style.
 - Tab: Dokunulan karta, sonra dinle butonuna gelir.
 - Enter ya da Boşluk: Kartı seçer ya da kelimeyi çalar.
 - Çizim ayrıca okunmaz: kelime zaten altında yazar.
+- Parçalarına ayrılan kelimeyi okuyucu hep bütün okur.
 - Basılan kartta kelimeyi yalnızca buton söyler, kartın içi ikinci kez okunmaz.
 - Durum renkten başka işaret ve kelimeyle de söylenir.
 - Native’de çalıcıyı uygulama verir: `AppProvider` içindeki `createAudio`.
@@ -17707,7 +17728,7 @@ Group: Tofy. Platforms: React, React Native. Audience: child, adult. Sizes: sm, 
 ### When to use
 
 - Karşılamada, boş ekranda, ipucunda ve gün sonunda.
-- Cevapta ve kutlamada: FeedbackBar ile Celebration onu kendisi getirir.
+- Cevapta, kutlamada ve çocuk konuşurken: FeedbackBar, Celebration ve SpeakButton onu kendisi getirir.
 - Tam ekran anda bir pozla: elinde valiz ya da harita.
 
 ### When not to use
@@ -17717,7 +17738,7 @@ Group: Tofy. Platforms: React, React Native. Audience: child, adult. Sizes: sm, 
 - Bir hata ya da silme uyarısı varsa: use Alert
 - Tofy bir cümle söyleyecekse, yanına: use SpeechBubble
 
-Related: SpeechBubble, FeedbackBar, Celebration, HintButton
+Related: SpeechBubble, FeedbackBar, SpeakButton, Celebration, HintButton
 
 ### Props
 
@@ -17746,6 +17767,7 @@ Also takes: testID, className, id, ref, style.
 
 - Tek hareket: Aynı anda bir Tofy oynar. İkincisi varsa duran karede bekler.
 - Beklerken: Çizim inerken ve `delay` süresince Tofy hareketin başladığı duruşta durur. `peek-in` ve `pass-by` kenardan gelir: gelene kadar sahne boştur.
+- Çocuk konuşurken: Tofy çocuk konuşurken dinler: yüzü cevabı göstermez. `SpeakButton` onu mikrofonun yanına getirir, söz duyulunca götürür.
 - Bitince: Tofy bir tur nefes alır. `stamp`, `jump`, `peek-in` ve `pass-by` son karesinde kalır: basılan iz silinmez, Tofy’nin boyu sıçramaz.
 - Dokununca: Süren hareket hemen biter, `onEnd` çağrılır. `interactive` ise Tofy el sallar; ödülü ve sayacı yoktur.
 - Okurken: `paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur.
@@ -19350,6 +19372,7 @@ export default function Example({ onOpen }: { onOpen?: (id: string) => void }) {
 - `useSpeaking(gate: SoundGate = soundGate)`: Şu an kelime çalıyor mu ya da çocuk konuşuyor mu?
 - `useSpeech(options: SpeechOptions)`: Konuşmayı yürütür.
 - `useSpell(options: SpellOptions)`: Harf dizme oyununu yürütür.
+- `useSpokenPart(audio: SharedAudio, parts: readonly string[] | undefined, seconds?: readonly number[], clock: Clock = systemClock)`: Şu an duyulan parçanın sırası; ses çalmıyorsa `null`.
 - `useStepper(options: StepperOptions)`: Kurulum adımları.
 - `useStopwatch(options: { running: boolean; clock?: Clock | undefined })`: Geçen saniye.
 
@@ -20250,7 +20273,7 @@ export default function MyScene() {
 - hello: Tofy smiles and waves. 2200 ms, plays once, moment character-hello. Where: Karşılama ekranında ve uygulama açılırken. Not: Her ekran açılışında yinelenmez.
 - peek-in: Tofy peeks over the edge. 2000 ms, plays once. Where: Kartın, hikâyenin ya da boş ekranın kenarında. Not: Cevap verilmeden önce soru ve şıkların yanında.
 - breathe: Tofy stands and smiles. 4000 ms, loops. Where: CharacterStage içinde, iki hareketin arasında. Not: Okunan ekranda 4 saniyeden uzun sürmez.
-- listen: Tofy holds a paw to one ear. 2400 ms, loops. Where: Ses çalarken, ekranda soru ve şık yokken. Not: Cevap verilmeden önce soru ve şıkların yanında.
+- listen: Tofy holds a paw to one ear. 2400 ms, loops. Where: SpeakButton içinde, çocuk konuşurken. Ses çalarken de, ekranda soru ve şık yokken. Not: Cevap verilmeden önce soru ve şıkların yanında.
 - speak: Tofy is talking, paws open. 2400 ms, loops. Where: Kayıtlı bir İngilizce cümle çalarken. Not: Sessiz ekranda ya da soru ve şık görünürken.
 - point: Tofy points to one side. 1900 ms, plays once. Where: Sıradaki adımı ya da ilk kez görülen butonu gösterirken. Not: Soru ve şık görünürken: cevabı gösterdiği sanılır.
 - correct: Tofy smiles with joy. 900 ms, plays once, moment character-correct. Where: Yalnızca FeedbackBar içinde, doğru cevaptan sonra. Not: Görev ya da şehir bitince. Orada damga, pati çakma ve zıplama var.
@@ -22633,13 +22656,15 @@ Uses: Stack, Grid, SafeAreaScreen, QuestionHeader, FeedbackBar, LessonProgress, 
 
 - Duyulmamak yanlış değildir: Mikrofonun duymadığı söz sarı ya da kırmızı olmaz. Çocuğa “Let’s say it once more.” denir, deneme sayılmaz.
 - Yardım basamak basamak artar: Önce örnek yeniden çalar, sonra yavaş çalar ve kelime parçalanır, sonra başka bir yol önerilir.
+- Tofy dinler, cevabı göstermez: Çocuk konuşurken birinin onu dinlediğini görür. Dinleyen yüz doğruyu da yanlışı da söylemez, mikrofon da yerinden oynamaz.
+- Heceler baktığı yerde: Kelime kartın içinde parçalarına ayrılır. Çocuk gözünü çizimden ayırmadan hangi heceyi duyduğunu görür.
 - Dokun, konuş, dokun: Parmağı basılı tutmak gerekmez. Küçük el, tek parmakla ve oturduğu yerden konuşur.
 - Mikrofon başparmağın yanında: Telefonda mikrofon ekranın alt yarısındadır. Kelime ve çizim konuşurken görünür kalır.
 - İzin yerinde istenir: Mikrofon izni ekran açılınca değil, çocuk ilk kez bastığında istenir. İzin yoksa görev dinlemeyle sürer.
 
 ```tsx
 import { useState } from 'react';
-import { FeedbackBar, Grid, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, SpeakButton, Stack, useAtLeast, useAudio, useSpeech, WordCard, type AudioSource, type CreateSpeech, type WordName } from '@tofygo/react';
+import { FeedbackBar, Grid, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, SpeakButton, Stack, useAtLeast, useAudio, useSpeech, useSpokenPart, WordCard, type AudioSource, type CreateSpeech, type WordName } from '@tofygo/react';
 
 export interface SpeakingWord {
   id: string;
@@ -22647,8 +22672,10 @@ export interface SpeakingWord {
   picture: WordName;
   /** Web'de adres, telefonda `require('./umbrella.mp3')`. */
   audio: AudioSource;
-  /** Kelime ikinci kez duyulmayınca bu parçalarla söylenir. */
+  /** Kelime ikinci kez duyulmayınca kartta bu parçalara ayrılır. */
   parts: string[];
+  /** Her parçanın kayıttaki süresi, saniye. Verilmezse kayıt harf sayısına bölünür. */
+  partSeconds?: number[];
 }
 
 export interface SpeakingProps {
@@ -22663,41 +22690,53 @@ export interface SpeakingProps {
 export function Speaking({ words, createSpeech, onDone, onClose }: SpeakingProps) {
   const [index, setIndex] = useState(0);
   const word = words[index]!;
-  // Kelime üstte, mikrofon başparmağın yanında durur. Geniş ekranda ve yatay telefonda yan yanadırlar.
+  // Kelime üstte, mikrofon başparmağın yanında durur. Geniş ekranda ve yatay telefonda yan yanadırlar: aralarında karakter dinler.
   const tall = useAtLeast('md', 'height');
   const roomy = useAtLeast('md');
   const wide = useAtLeast('lg');
   const centered = roomy && tall;
   const beside = roomy && (wide || !tall);
+  const landscape = beside && !tall;
+  const stacked = centered && !beside;
   // Kısa telefonda çizim ve aralar küçülür: mikrofon ve yardımın yeri kaydırmadan ekrandadır.
   const high = useAtLeast('lg', 'height');
+  const gap = centered && beside ? 'lg' : high ? 'md' : 'sm';
   const sample = useAudio(word.audio);
   const speech = useSpeech({ createSpeech, resetKey: word.id });
   const heard = speech.phase === 'heard';
+  // İkinci kez duyulmayınca kelime kartta parçalarına ayrılır. Yavaş ses hangisindeyse o parlar.
+  const parts = speech.misses >= 2 ? word.parts : undefined;
+  const spokenPart = useSpokenPart(sample, parts, word.partSeconds);
 
   const next = () => (index === words.length - 1 ? onDone() : setIndex(index + 1));
 
+  const header = (
+    <QuestionHeader audio={sample} position={`Word ${index + 1} of ${words.length}`}>
+      Listen, then say it.
+    </QuestionHeader>
+  );
+
   return (
     <SafeAreaScreen
-      emblem={beside ? 'bottom-left' : 'top-right'}
       width={beside ? 'wide' : 'default'}
       scroll
       footer={<FeedbackBar kind={heard ? 'correct' : null} title={`That’s “${word.text}”!`} onAction={next} keepSpace={centered} />}
     >
       <LessonProgress value={index + (heard ? 1 : 0)} total={words.length} onClose={onClose} />
       <ScreenTransition screenKey={word.id}>
-        <Stack gap={centered ? 'lg' : high ? 'md' : 'sm'} grow justify={centered ? 'center' : 'start'}>
-          <QuestionHeader audio={sample} position={`Word ${index + 1} of ${words.length}`}>
-            Listen, then say it.
-          </QuestionHeader>
-          <Grid maxColumns={beside ? 2 : 1} itemWidth={tall ? 'lg' : 'sm'} gap={centered ? 'xl' : high || beside ? 'md' : 'sm'}>
-            <Stack align={beside ? 'stretch' : 'center'} justify="center">
-              <WordCard size={centered || high ? 'lg' : 'md'} text={word.text} word={word.picture} />
+        <Stack grow justify={centered ? 'center' : 'start'} gap={gap}>
+          {!landscape && <Stack align={centered ? 'center' : 'stretch'}>{header}</Stack>}
+          <Grid maxColumns={beside ? 2 : 1} itemWidth={tall ? 'lg' : 'sm'} gap={centered ? '2xl' : landscape ? 'md' : gap}>
+            <Stack align={landscape ? 'start' : beside ? 'end' : 'center'}>
+              {/* Yatay telefonda mikrofonun üstü boş kalsın: başlık kartın sütunundadır. */}
+              {landscape && header}
+              <WordCard size={centered || high ? 'lg' : 'md'} text={word.text} word={word.picture} parts={parts} spokenPart={spokenPart} />
             </Stack>
-            <Stack align="center" justify="center">
+            {/* Yan yanayken sözün alt kenarı kartınkiyle bir hizadadır. Tablette kartın altında, boş bir satır karakterin başına yer açar. */}
+            <Stack align="center" justify="end" gap="lg">
+              {stacked && <Stack>{null}</Stack>}
               <SpeakButton
                 text={word.text}
-                parts={word.parts}
                 phase={speech.phase}
                 misses={speech.misses}
                 level={speech.level}

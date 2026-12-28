@@ -31,8 +31,7 @@
 .ds-app-opening__print {
   position: absolute;
   inline-size: var(--ds-app-opening-print);
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
+  inset: 50% auto auto 50%;
   translate: -50% -50%;
   /* Marka filmindeki gibi sola yatar. */
   rotate: calc(var(--ds-tilt-emblem) * -1deg);

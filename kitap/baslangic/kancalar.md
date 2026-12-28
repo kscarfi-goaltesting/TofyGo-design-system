@@ -33,6 +33,7 @@ keywords:
   - "useSpeaking"
   - "useSpeech"
   - "useSpell"
+  - "useSpokenPart"
   - "useStepper"
   - "useStopwatch"
   - "useToast"
@@ -96,6 +97,7 @@ const talk = useAudio(question.audio);
 | `pause()` | Durur, yerini unutmaz |
 | `toggle()` | Çalıyorsa durur, duruyorsa çalar |
 | `playing`, `loading`, `failed` | Çalıyor, geliyor, gelmedi |
+| `position`, `duration`, `rate` | Kaçıncı saniyede, kaç saniye sürüyor, hangi hızda |
 
 Telefonda çalıcıyı uygulama verir: [Ses, video ve mikrofon](ses-ve-video.md).
 
@@ -143,6 +145,7 @@ Hazır bileşenler anını kendisi ister, siz eklemezsiniz. Kelime çalarken ve 
 | Kanca | Ne yapar | Nerede |
 | --- | --- | --- |
 | `useSpeech` | Konuşmayı yürütür. Dinlerken çalan kelime durur | [SpeakButton](../bilesenler/speak-button.md) |
+| `useSpokenPart` | Yavaş okunan kelimenin hangi parçası duyuluyor, söyler | [WordCard](../bilesenler/word-card.md) |
 | `useAudioPlayer` | Sesi yeri ve hızıyla yürütür | [AudioPlayer](../bilesenler/audio-player.md) |
 | `useSpeaking` | Şu an kelime çalıyor mu, söyler | Kendi ses efektiniz |
 | `useSoundSettings` | Efekt, müzik ve titreşim açık mı, söyler | [SoundSettings](../bilesenler/sound-settings.md) |

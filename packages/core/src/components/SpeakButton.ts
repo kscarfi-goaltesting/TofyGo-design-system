@@ -16,7 +16,7 @@ export interface SpeakButtonProps extends CommonProps {
   misses?: number | undefined;
   /** Örneği çalar. Duyulmayınca kendiliğinden istenir; ikincide yavaş. */
   onSample?: ((speed: 'normal' | 'slow') => void) | undefined;
-  /** Kelimenin parçaları: `['um', 'brel', 'la']`. İkinci kez duyulmayınca ayrı ayrı görünür. */
+  /** Kelimenin parçaları: `['um', 'brel', 'la']`. İkinci kez duyulmayınca mikrofonun altında ayrı ayrı görünür. Ekranda `WordCard` varsa parçaları o gösterir, burada verilmez. */
   parts?: readonly string[] | undefined;
   /** İlk dokunuş: dinlemeye başlar. İzin ancak şimdi istenir. */
   onStart: () => void;
@@ -28,6 +28,12 @@ export interface SpeakButtonProps extends CommonProps {
   onSkip?: (() => void) | undefined;
   /** Kaydın saklanıp saklanmadığını ebeveyne söyleyen cümle. Doğrusunu uygulama bilir; verilmezse hiçbir şey yazılmaz. */
   privacyNote?: string | undefined;
+  /**
+   * Çocuk konuşurken karakter mikrofonun yanında dinler. Yer baştan ayrılmaz: boyu o an yanında kalan boşluktur, dar kalırsa hiç gelmez.
+   * Yetişkin ekranında ve karakteri olmayan markada yoktur. İstenmezse `false`.
+   * @default true
+   */
+  character?: boolean | undefined;
   /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: SpeakButtonSize | undefined;
   /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */

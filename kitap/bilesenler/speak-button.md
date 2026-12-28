@@ -15,7 +15,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Ses ve konuşma](grup-ses-ve-konusma.md) | React ve React Native | Çocuk | [Storybook'ta 10 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/speak-button--belge) |
+| [Ses ve konuşma](grup-ses-ve-konusma.md) | React ve React Native | Çocuk | [Storybook'ta 11 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/speak-button--belge) |
 
 ## Ne zaman kullanılır
 
@@ -136,7 +136,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 1. **Buton.** 96 ya da 120 px. Bir dokunuş başlatır, bir dokunuş bitirir.
 2. **Zemin.** Dinlerken görünür, sesle birlikte büyür.
 3. **Cümle.** Şu an ne olduğunu söyler.
-4. **Yardımcı satır.** Ne zaman dokunulacağını ya da kimin yardım edeceğini söyler. Kelime parçalanınca parçalar burada durur.
+4. **Yardımcı satır.** Ne zaman dokunulacağını ya da kimin yardım edeceğini söyler. Ekranda WordCard yoksa kelimenin parçaları burada durur.
 
 {% endcolumn %}
 {% endcolumns %}
@@ -155,8 +155,10 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **İzin** | İlk dokunuşta istenir, daha önce değil. |
 | **Sıra** | Çalan kelime susar, “sıra sende” sesi biter, kayıt ancak ondan sonra başlar. Kayıt kapanınca “kayıt bitti” duyulur. |
 | **Dinlerken** | Basılı tutmak gerekmez. Yeniden dokununca söz biter. Çocuk düşünürken sessizlikte uzun beklenir. |
+| **Tofy** | Tofy çocuk konuşurken dinler: yüzü cevabı göstermez. Ayakları mikrofonun altıyla bir hizadadır, boyu yanında kalan yerdir. Hiçbir yazının üstüne gelmez, mikrofonu oynatmaz. |
+| **Tofy yoksa** | 96 px’ten küçük kalacaksa gelmez. Yetişkin ekranında, karakteri olmayan markada ve `character={false}` verilince de yoktur; geri kalan her şey aynıdır. |
 | **Birinci kez duyulmazsa** | Örnek kendiliğinden yeniden çalar. Mikrofon kendiliğinden açılmaz. |
-| **İkinci kez duyulmazsa** | Örnek yavaş çalar ve `parts` verildiyse kelime parçalara ayrılır. |
+| **İkinci kez duyulmazsa** | Örnek yavaş çalar. Kelime WordCard içinde parçalarına ayrılır; ekranda kart yoksa `parts` verilir ve parçalar butonun altında durur. |
 | **Üçüncü kez duyulmazsa** | “Listen instead” mikrofonun altında belirir. Mikrofon açık kalır, isteyen yeniden dener. |
 | **Hata hâli** | İzin yoksa cümle suçlamaz ve öbür yolu gösterir. Butona dokununca izin yeniden istenir. |
 | **Söz bitince** | İşi biten mikrofon için ekran kaymaz. Alttan gelen çubuk onu örterse mikrofon solarak çekilir. |
@@ -176,7 +178,9 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- | --- |
 | **Dinleme başlayınca** | Mikrofon sönerken yerine çubuklar gelir, arkasında zemin açılır. Butonun içi hiç boş kalmaz. | `motion.check` `motion.fade` |
 | **Konuşunca** | Zemin ve çubuklar sesle büyüyüp küçülür. | `motion.state` |
+| **Kayıt başlayınca** | Tofy yerinde yükselerek belirir ve dinler. Azaltılmış harekette tek karesi belirir. | `motion.open` `motion.fade` |
 | **Söz bitince** | Çubuklar noktalı çizgiye, zemin butonun arkasına iner. | `motion.place` |
+| **Söz duyulunca** | Tofy renkle aynı sürede söner. Çubuktaki Tofy ondan sonra gelir. | `motion.state` |
 | **Kelime parçalanınca** | Parçalar yerlerinde belirir. Altlarındaki hiçbir şey kaymaz. | `motion.fade` |
 
 {% tabs %}
@@ -198,10 +202,27 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
   transition: transform var(--tg-motion-state);
 }
 
+/* Kayıt başlayınca */
+.speak-button__panel {
+  animation:
+    tg-rise var(--tg-motion-open) backwards,
+    tg-fade var(--tg-motion-fade) backwards;
+}
+
 /* Söz bitince */
 .speak-button__item {
   transform: translateY(var(--y));
   transition: transform var(--tg-motion-place);
+}
+
+/* Söz duyulunca */
+.speak-button__fill {
+  opacity: 0;
+  transition: opacity var(--tg-motion-state);
+}
+
+.speak-button[data-selected] .speak-button__fill {
+  opacity: 1;
 }
 
 /* Kelime parçalanınca */
@@ -218,7 +239,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, settleFrom, transition, useTokens } from '@tofygo/react-native';
+import { animate, fade, rise, settleFrom, transition, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -233,11 +254,22 @@ const t = useTokens(); // bileşenin içinde
   ]}
 />
 
+// Kayıt başlayınca
+<Animated.View style={animate([rise(t.offset.enter), t.motion.open], [fade, t.motion.fade])} />
+
 // Söz bitince
 <Animated.View
   style={[
     { transform: [{ translateY: y }] },
     transition(t.motion.place, 'transform'),
+  ]}
+/>
+
+// Söz duyulunca
+<Animated.View
+  style={[
+    { opacity: selected ? 1 : 0 },
+    transition(t.motion.state, 'opacity'),
   ]}
 />
 
@@ -279,6 +311,7 @@ const t = useTokens(); // bileşenin içinde
 - Odak hep aynı butonda kalır.
 - Azaltılmış harekette zemin ve çubuklar durur, cümle aynı kalır.
 - Hiçbir durum yalnızca renkle anlatılmaz: ikon ve cümle de değişir.
+- Tofy süstür: ekran okuyucu onu okumaz, dokunuşu almaz.
 - Butonun adında kelime İngilizce, gerisi arayüzün dilinde okunur. Native’de ad tek dil taşır.
 
 ## Kod
@@ -389,10 +422,11 @@ export default function Example({ audio = require('./words/umbrella.mp3'), creat
 | `onStop` (zorunlu) | `() => void` |  | İkinci dokunuş: söz bitti. |
 | `misses` | `number` |  | Arka arkaya kaç kez duyulmadı. Yardım bununla artar: örnek yeniden çalar, sonra yavaş çalar ve kelime parçalanır, sonra başka bir yol önerilir. |
 | `onSample` | `(speed: 'normal' \| 'slow') => void` |  | Örneği çalar. Duyulmayınca kendiliğinden istenir; ikincide yavaş. |
-| `parts` | `readonly string[]` |  | Kelimenin parçaları: `['um', 'brel', 'la']`. İkinci kez duyulmayınca ayrı ayrı görünür. |
+| `parts` | `readonly string[]` |  | Kelimenin parçaları: `['um', 'brel', 'la']`. İkinci kez duyulmayınca mikrofonun altında ayrı ayrı görünür. Ekranda `WordCard` varsa parçaları o gösterir, burada verilmez. |
 | `level` | `SoundLevel` | `0` | Sesin yüksekliği, 0 ile 1 arası. Halka bununla büyür. `useSpeech().level` de verilebilir. |
 | `onSkip` | `() => void` |  | Öbür yol. Mikrofon kullanılamıyorken ve üçüncü kez duyulmayınca görünür. |
 | `privacyNote` | `string` |  | Kaydın saklanıp saklanmadığını ebeveyne söyleyen cümle. Doğrusunu uygulama bilir; verilmezse hiçbir şey yazılmaz. |
+| `character` | `boolean` | `true` | Çocuk konuşurken karakter mikrofonun yanında dinler. Yer baştan ayrılmaz: boyu o an yanında kalan boşluktur, dar kalırsa hiç gelmez. Yetişkin ekranında ve karakteri olmayan markada yoktur. İstenmezse `false`. |
 | `size` | `'lg' \| 'xl'` | `'xl'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 | `disabled` | `boolean` |  | Şimdilik kullanılamaz. Nedeni yakınında yazılır. |
 
@@ -461,8 +495,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected` `motion.check` `motion.close` `motion.fade` `motion.place` `motion.state` `radius.full` `text.default` `text.soft`
+Doğrudan okuduğu anlamsal değerler: `line-width.control` `line-width.selected` `motion.check` `motion.close` `motion.fade` `motion.open` `motion.place` `motion.state` `radius.full` `text.default` `text.soft`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Telefonda sesi bağlamak</strong></td><td>React Native’de mikrofonu uygulama verir. Hazır kodu burada.</td><td><a href="../baslangic/ses-ve-video.md">../baslangic/ses-ve-video.md</a></td><td></td></tr><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td></td></tr><tr><td><strong>Waveform</strong></td><td>Sesin sürdüğünü gösteren çubuklar.</td><td><a href="waveform.md">waveform.md</a></td><td></td></tr><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Telefonda sesi bağlamak</strong></td><td>React Native’de mikrofonu uygulama verir. Hazır kodu burada.</td><td><a href="../baslangic/ses-ve-video.md">../baslangic/ses-ve-video.md</a></td><td></td></tr><tr><td><strong>AudioButton</strong></td><td>Bir kelimeyi ya da cümleyi çalan büyük buton.</td><td><a href="audio-button.md">audio-button.md</a></td><td></td></tr><tr><td><strong>WordCard</strong></td><td>Bir kelimenin her oyunda aynı duran kartı: çizim üstte ve büyük, kelime altında.</td><td><a href="word-card.md">word-card.md</a></td><td></td></tr><tr><td><strong>Waveform</strong></td><td>Sesin sürdüğünü gösteren çubuklar.</td><td><a href="waveform.md">waveform.md</a></td><td></td></tr><tr><td><strong>AnswerGroup</strong></td><td>Bir sorunun şıklarını, denemelerini ve sırasını yönetir: yeniden dinle, ipucu, cevap.</td><td><a href="answer-group.md">answer-group.md</a></td><td></td></tr></tbody></table>

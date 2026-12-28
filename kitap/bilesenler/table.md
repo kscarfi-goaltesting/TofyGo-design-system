@@ -501,7 +501,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `border.focus` `layer.raised` `line-width.control` `line-width.focus` `line-width.selected` `motion.fade` `motion.place` `size.control.xs` `type.helper`
+Doğrudan okuduğu anlamsal değerler: `border.focus` `layer.raised` `line-width.control` `line-width.focus` `line-width.selected` `motion.fade` `motion.place` `size.control.xs` `size.touch` `type.helper`
 
 ## Yakın bileşenler
 

@@ -1,13 +1,23 @@
 import { createRef } from 'react';
 import { act, userEvent, waitFor } from '@testing-library/react-native';
-import { AccessibilityInfo, StyleSheet, type HostInstance } from 'react-native';
+import { AccessibilityInfo, StyleSheet, View, type HostInstance } from 'react-native';
 import { getAnimatedStyle } from 'react-native-reanimated';
-import { speakButtonSizes, useSpeech, type CreateSpeech, type SpeechAdapterEvent } from '@ds/core';
+import { hasCharacter } from '@ds/brand';
+import { speakButtonSizes, timing, useSpeech, type BesideOptions, type CreateSpeech, type SpeechAdapterEvent, type SpeechPhase } from '@ds/core';
+import { characterMotions } from '@ds/motion';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
+import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
 import { PressedPartContext, type PressedPart } from '../internal/screen.ts';
 import { SpeakButton } from './SpeakButton.tsx';
+
+/** Testte yerleşim yoktur: mikrofonun yanında kalan yeri test söyler. Hesabı çekirdekte denenir. */
+const mockRoom = jest.fn((_box: unknown, _options: BesideOptions) => 113);
+jest.mock('@ds/core', () => ({
+  ...jest.requireActual<typeof import('@ds/core')>('@ds/core'),
+  roomBeside: (box: unknown, options: BesideOptions) => mockRoom(box, options),
+}));
 
 const user = userEvent.setup();
 const nothing = () => {};
@@ -159,5 +169,94 @@ describe('SpeakButton', () => {
     expect(getByTestId('lg')).toHaveStyle({ width: 96 });
     expect(getByTestId('xl')).toHaveStyle({ width: 120 });
     expect(getAllByText('Your voice is not saved.')).toHaveLength(2);
+  });
+});
+
+describe('dinleyen karakter', () => {
+  const hidden = { includeHiddenElements: true };
+  type Screen = Awaited<ReturnType<typeof render>>;
+  const Mic = ({ phase, character }: { phase: SpeechPhase; character?: boolean }) => <SpeakButton text="cat" phase={phase} character={character} onStart={nothing} onStop={nothing} />;
+  /** Karakterin mikrofona göre duran kutusu. */
+  const boxOf = ({ container }: Screen) => container.queryAll((node) => node.props['aria-hidden'] === true && styleOf(node).position === 'absolute' && styleOf(node).end !== undefined)[0];
+  const measured = View.prototype as { getBoundingClientRect?: () => unknown };
+
+  beforeEach(() => {
+    measured.getBoundingClientRect = () => ({});
+    mockRoom.mockReset().mockReturnValue(113);
+  });
+  afterEach(() => {
+    delete measured.getBoundingClientRect;
+  });
+
+  (hasCharacter ? it : it.skip)('kayıt başlayınca mikrofonun yanında belirir: ayakları onun altıyla bir hizadadır, söz duyulunca renkle aynı sürede söner', async () => {
+    const t = getTokens();
+    const screen = await render(<Mic phase="idle" />);
+    expect(boxOf(screen)).toBeUndefined();
+    expect(mockRoom).not.toHaveBeenCalled();
+    await screen.update(<Mic phase="asking" />);
+    expect(boxOf(screen)).toBeUndefined();
+    const { trim } = characterMotions.listen;
+    const [side, inset] = [t.speakButton.size.xl, (t.speakButton.size.xl * (t.speakButton.ringFull - 1)) / 2];
+    const across = 1 - trim.start - trim.end;
+    const options = mockRoom.mock.calls[0]![1];
+    expect(options).toMatchObject({ gap: 8, least: 96, rtl: false });
+    expect(options.inset).toBeCloseTo(inset);
+    expect(options.ratio).toBeCloseTo((1 - trim.top - trim.bottom) / across);
+    expect(options.most).toBeCloseTo(t.characterStage.size.lg * across);
+    await screen.update(<Mic phase="listening" />);
+    const place = styleOf(boxOf(screen)!);
+    const square = place.width as number;
+    expect(square * across).toBeCloseTo(113);
+    expect((place.bottom as number) + square * trim.bottom).toBeCloseTo(inset);
+    expect((place.end as number) + square * trim.end).toBeCloseTo(inset + side + 8);
+    expect(place.pointerEvents).toBe('none');
+    expect(screen.getByTestId('lottie', hidden)).toBeTruthy();
+    await screen.update(<Mic phase="processing" />);
+    expect(boxOf(screen)).toBeTruthy();
+    await screen.update(<Mic phase="heard" />);
+    const leaves = styleOf(boxOf(screen)!);
+    expect(leaves.animationName).toEqual([{ from: { opacity: 1 }, to: { opacity: 0 } }]);
+    expect(leaves.animationDuration).toEqual([t.motion.state.duration]);
+    await waitFor(() => expect(boxOf(screen)).toBeUndefined());
+  });
+
+  it('karakteri olmayan markada, yetişkin ekranında, istenmeyince ve yer kalmayınca mikrofon tek başınadır', async () => {
+    const screen = await render(<Mic phase="listening" />);
+    expect(boxOf(screen) !== undefined).toBe(hasCharacter);
+    await screen.update(<Mic phase="listening" character={false} />);
+    expect(boxOf(screen)).toBeUndefined();
+    expect(boxOf(await render(<Mic phase="listening" />, { audience: 'adult' }))).toBeUndefined();
+    mockRoom.mockReturnValue(0);
+    expect(boxOf(await render(<Mic phase="listening" />))).toBeUndefined();
+  });
+
+  it('ölçü vermeyen ortamda karakter gelmez: bir yazının üstüne gelebilirdi', async () => {
+    delete measured.getBoundingClientRect;
+    expect(boxOf(await render(<Mic phase="listening" />))).toBeUndefined();
+    expect(mockRoom).not.toHaveBeenCalled();
+  });
+
+  (hasCharacter ? it : it.skip)('azaltılmış harekette tek kare durur: yol almadan belirir', async () => {
+    const screen = await render(<Mic phase="listening" />, { motion: 'reduce' });
+    expect(screen.queryByTestId('lottie', hidden)).toBeNull();
+    const { animationName, animationDuration } = styleOf(boxOf(screen)!);
+    expect(animationName).toEqual([{ from: { opacity: 0 }, to: { opacity: 1 } }]);
+    expect(animationDuration).toEqual([timing.reduced]);
+  });
+
+  (hasCharacter ? it : it.skip)('çubuktaki karakter gelirken buradaki sahnesini bırakmıştır: ikisi aynı anda istenmez', async () => {
+    const warned = jest.spyOn(console, 'warn').mockImplementation(nothing);
+    const at = (phase: SpeechPhase) => (
+      <>
+        <Mic phase={phase} />
+        <FeedbackBar kind={phase === 'heard' ? 'correct' : null} onAction={nothing} />
+      </>
+    );
+    const screen = await render(at('listening'));
+    await screen.update(at('heard'));
+    await waitFor(() => expect(boxOf(screen)).toBeUndefined());
+    await waitFor(() => expect(screen.getAllByTestId('lottie', hidden)).toHaveLength(1));
+    expect(warned).not.toHaveBeenCalled();
+    warned.mockRestore();
   });
 });

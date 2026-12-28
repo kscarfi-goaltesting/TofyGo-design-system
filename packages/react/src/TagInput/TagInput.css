@@ -98,8 +98,7 @@
 
 /* Dokunma alanı etiketin kendi yazısına doğru büyür. Dışına taşsaydı, dolu satırın sonuna yazmak için dokunan parmak son kelimeyi silerdi. */
 .ds-tag-input__remove::after {
-  inset-inline: auto 0;
-  transform: translateY(-50%);
+  inset-inline: min(0px, 100% - var(--ds-size-touch)) 0;
 }
 
 /* Yazılan yer etiketle aynı satırda, onunla aynı yüksekliktedir. */

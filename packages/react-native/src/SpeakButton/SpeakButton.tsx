@@ -13,6 +13,7 @@ import { useUpTo } from '../internal/container.tsx';
 import { useDisabled } from '../internal/disabled.ts';
 import { InkContext } from '../internal/ink.ts';
 import { useLevel } from '../internal/level.ts';
+import { ListeningCharacter } from '../internal/listening-character.tsx';
 import { animate, fade, fadeOut, settleFrom, transition } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox } from '../internal/press.tsx';
@@ -25,7 +26,7 @@ const arrive = fromTokens((t) => settleFrom(t.scale.mark));
 const icons = { mic: MicrophoneIcon, heard: SpeakingIcon, off: MicrophoneOffIcon };
 type Face = keyof typeof icons | 'wave' | 'wait';
 
-export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onStop, level = 0, onSkip, size = 'xl', disabled: off, privacyNote, testID, style, ref }: SpeakButtonProps) {
+export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onStop, level = 0, onSkip, character = true, size = 'xl', disabled: off, privacyNote, testID, style, ref }: SpeakButtonProps) {
   const messages = useMessages(SpeakButtonTexts);
   const disabled = useDisabled(off);
   const t = useTokens();
@@ -63,6 +64,7 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
   }, [last, face, leaves]);
   const hint = listening || phase === 'denied';
   const root = useRef<HostInstance>(null);
+  const [stage, setStage] = useState<HostInstance | null>(null);
   const pressedPart = use(PressedPartContext);
   const press = () => {
     // Çubuk gelince yalnızca mikrofon değil, altındaki cümle de görünür kalır.
@@ -79,7 +81,7 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
   useAnnounce(sentence, useRef(false));
   return (
     <Animated.View ref={root as never} collapsable={false} aria-hidden={gone || undefined} style={[upTo, styles.root, { gap: token.gap, opacity: gone ? 0 : 1, pointerEvents: gone ? 'none' : 'auto' }, transition(t.motion.close, 'opacity'), style]}>
-      <View style={[styles.stage, { width: side * full, height: side * full }]}>
+      <View ref={setStage} style={[styles.stage, { width: side * full, height: side * full }]}>
         <Animated.View aria-hidden style={[styles.ring, { width: side, height: side, borderRadius: t.radius.full, backgroundColor: token.ring, opacity: listening ? 1 : t.opacity.hidden }, transition(t.motion.fade, 'opacity'), grow]} />
         <PressBox
           ref={ref}
@@ -110,6 +112,7 @@ export function SpeakButton({ text, phase, misses, onSample, parts, onStart, onS
             </InkContext>
           )}
         </PressBox>
+        {character && <ListeningCharacter phase={phase} stage={stage} side={side} />}
       </View>
       <View style={[styles.words, { gap: token.textGap }]}>
         <Text textBreakStrategy="balanced" lineBreakStrategyIOS="push-out" style={[token.label, styles.text, { color: t.text.default }]}>{sentence}</Text>

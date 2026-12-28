@@ -43,6 +43,8 @@ const config: StorybookConfig = {
     config.resolve.alias = [...aliasList(config.resolve.alias), { find: '@ds/ui', replacement: '@ds/react' }, ...brandAliases(brand)];
     config.plugins = [brandPlugin(brand), brandWords(brand), dsData(brand), argTypes('web'), directImports('react'), ...(config.plugins ?? [])];
     config.define = { ...config.define, __BRAND__: JSON.stringify(brand), __HOME__: JSON.stringify(defaultBrand), __BRANDS__: JSON.stringify(brandList()) };
+    // Vite'ın varsayılan hedefi `:dir(rtl)` kuralını dil listesine çevirir, yön `dir` özniteliğinden okunmaz olurdu.
+    config.build = { ...config.build, cssTarget: ['chrome120', 'edge120', 'firefox121', 'safari16.4'] };
     config.css ??= {};
     config.css.postcss = { plugins: [dsTokens()] };
     return config;

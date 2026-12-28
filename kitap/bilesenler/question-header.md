@@ -335,6 +335,9 @@ export default function Example({ onResult }: { onResult?: (isCorrect: boolean) 
 | `toggle` (zorunlu) | `() => void` |  | Çalıyorsa durur, duruyorsa çalar. |
 | `replay` (zorunlu) | `(speed?: 'normal' \| 'slow') => void` |  | Baştan çalar. Hız verilirse o hızla: `replay('slow')`. `SpeakButton`'ın `onSample`'ına olduğu gibi verilir. |
 | `setRate` (zorunlu) | `(rate: number) => void` |  | Hızı değiştirir; `audioRates[0]` yavaş dinlemedir. Sesin perdesi değişmez. |
+| `position` | `number` |  | Bulunduğu saniye. Hız değişse de kaydın kendi saniyesidir. |
+| `duration` | `number \| null` |  | Toplam saniye; daha bilinmiyorsa `null`. |
+| `rate` | `number` |  | Çalma hızı: 1 olağan, 0,75 yavaş. |
 
 ### Place
 

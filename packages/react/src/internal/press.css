@@ -39,11 +39,7 @@
 /* Dokunma alanı: küçük boylar da en az 48 px'lik alandan basılır. */
 :where(.ds-press)::after {
   position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  inline-size: max(100%, var(--ds-size-touch));
-  block-size: max(100%, var(--ds-size-touch));
-  transform: translate(-50%, -50%);
+  inset: min(0px, (100% - var(--ds-size-touch)) / 2);
   content: '';
 }
 

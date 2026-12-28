@@ -23,6 +23,7 @@ keywords:
 ### Durur
 
 - Karşılama, şehir bitişi, gün sonu ve boş ekran
+- Çocuk konuşurken mikrofonun yanında
 - Cevaptan sonra gelen çubukta
 - İpucu açılırken
 - Haritada yeni şehre yürürken
@@ -44,6 +45,7 @@ keywords:
 ## Sahnenin kuralları
 
 - Ekranda aynı anda tek Tofy olur. İkincisi açılırsa duran karesi görünür.
+- Tofy çocuk konuşurken dinler: yüzü cevabı göstermez. Söz duyulunca çekilir, sonra çubuktaki Tofy gelir.
 - Bir kez oynar, sonra sakince nefes alır, sonra durur.
 - Sekme arkadayken ve ekranın dışındayken durur.
 - Azaltılmış harekette en anlamlı karesi görünür.
