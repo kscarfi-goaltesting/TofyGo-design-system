@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{A as t}from"./styles-BePx8hRl.js";var n=e(t(),1);function r(e,t){let n=new AbortController;for(let r of e)window.addEventListener(r,t,{capture:!0,signal:n.signal});return()=>n.abort()}function i(e,t){let i=n.useEffectEvent(t);n.useEffect(()=>e?r([`pointerdown`,`keydown`],e=>i(e)):void 0,[e])}export{i as n,r as t};

@@ -1,0 +1,1 @@
+import{l as e,n as t}from"./styles-BePx8hRl.js";var n=e();function r({children:e,live:r,testID:i,className:a,id:o,ref:s}){return n.jsx(`span`,{ref:s,id:o,className:t(`ds-hidden`,a),"aria-live":r,"aria-atomic":r?!0:void 0,"data-testid":i,children:e})}export{r as t};

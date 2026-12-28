@@ -1,0 +1,73 @@
+/* Bu dosya Storybook'un sayfasına eklenir. Bugünkü düzey çubuğunun yerine dalga gelir. */
+.doc-sounds__level {
+  display: none;
+}
+
+/* Çizginin tamamı her satırda 1600 ms'dir. */
+.on-dalga {
+  position: relative;
+  display: block;
+  overflow-x: clip;
+  block-size: var(--ds-waveform-height-md);
+  margin-block-start: calc(var(--ds-space-xs) / 2);
+}
+
+.on-dalga > * {
+  position: absolute;
+  inset: 0;
+}
+
+.on-dalga > hr {
+  inset-block: calc((100% - var(--ds-line-width-divider)) / 2);
+  margin: 0;
+  border: 0;
+  background-color: var(--ds-border-divider);
+}
+
+.on-dalga > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: var(--ds-chart-first); /* stüdyodaki dalganın rengi */
+}
+
+/* Vuruş, dalganın altında kısa bir işarettir. Boydan boya çizilince kısa sesin dalgasını örtüyordu. */
+.on-dalga > i {
+  inset-block: auto 0;
+  inset-inline: calc(var(--_at) * 100%) auto;
+  inline-size: var(--ds-line-width-control);
+  block-size: var(--ds-space-xs);
+  background-color: var(--ds-text-default);
+}
+
+/* İmleç. Süresi token değil, sesin kendi süresidir: zamanı gösterir, bu yüzden hızı da değişmez. */
+.on-dalga > b {
+  border-inline-start: var(--ds-line-width-control) solid var(--ds-text-default);
+  animation: on-dalga-yol calc(var(--_long) * 1ms) linear both;
+}
+
+@keyframes on-dalga-yol {
+  from {
+    transform: translateX(calc(var(--_at) * 100%));
+  }
+
+  to {
+    transform: translateX(calc(var(--_to) * 100%));
+  }
+}
+
+.on-dalga__anahtar {
+  margin-block: calc(var(--ds-space-xs) * -1) var(--ds-space-md);
+  color: var(--ds-text-soft);
+  font: var(--ds-type-helper);
+}
+
+@media (forced-colors: active) {
+  .on-dalga > svg {
+    fill: CanvasText;
+  }
+
+  .on-dalga > :not(svg) {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}

@@ -1,0 +1,56 @@
+.on-gece {
+  position: relative;
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  /* token-dışı: ekranın kendi boyu */
+  min-block-size: var(--ds-screen-height, 100dvh);
+}
+
+.on-gece__gece,
+.on-gece__gun,
+.on-gece__ekran {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.on-gece__gece h1:focus {
+  outline: none; /* odak okuyucu içindir, başlık basılacak bir yer değildir */
+}
+
+.on-gece__ekran {
+  position: relative;
+  flex: 1 0 auto;
+}
+
+/* Hareket bitmeden gelen dokunuş yalnızca hareketi bitirir, altından çıkan butona basmaz. */
+.on-gece:where([data-phase="falling"], [data-phase="covered"]) > .on-gece__gece {
+  pointer-events: none;
+}
+
+/* Gün gecenin üstünde durur, perde inince kalkar. */
+.on-gece:where([data-phase="falling"], [data-phase="covered"]) > .on-gece__gun {
+  position: absolute;
+  z-index: var(--ds-layer-raised);
+  inset-block-start: 0;
+  inset-inline: 0;
+  overflow: clip;
+}
+
+/* Günün izinin tam üstünde duran eşi. Köşe, boy ve yatış yüzeyin kendi izinden gelir, rengi gecenin zeminidir. */
+.ds-surface__emblem.on-gece__perde {
+  z-index: var(--ds-layer-raised);
+  overflow: visible;
+}
+
+.on-gece__iz {
+  position: absolute;
+  inset: 0;
+}
+
+.on-gece__perde svg {
+  overflow: visible;
+  fill: var(--ds-tone-finale-surface);
+}

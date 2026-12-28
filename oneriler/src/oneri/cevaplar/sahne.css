@@ -1,0 +1,31 @@
+/*
+ * Sahne, sınıf ekranının üst kesitidir ve boyu sabittir. Haber açılınca liste aşağı iner, son çocuk ortasından kesilirdi.
+ * Burada liste kalan yere sığar: tam sığmayan satır yandaki sütuna geçer, orası da görünmez.
+ */
+.on-cevaplar__sinif {
+  block-size: 100dvh; /* token-dışı: çerçevenin boyu */
+}
+
+.on-cevaplar__sinif > .ds-surface__content,
+.on-cevaplar__sinif > .ds-surface__content > .ds-safe-area-screen__content,
+.on-cevaplar__sinif > .ds-surface__content > .ds-safe-area-screen__content > .ds-stack {
+  flex: 1 1 0;
+  min-block-size: 0;
+}
+
+/* Son satır sahnenin kenarına kadar inebilir: kesitte ekranın alt payı görünmez. */
+.on-cevaplar__sinif > .ds-surface__content > .ds-safe-area-screen__content {
+  padding-block-end: 0;
+}
+
+.on-cevaplar__sinif > .ds-surface__content > .ds-safe-area-screen__content > .ds-stack > .ds-list {
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-content: start;
+  min-block-size: 0;
+  overflow: clip;
+}
+
+.on-cevaplar__sinif > .ds-surface__content > .ds-safe-area-screen__content > .ds-stack > .ds-list > li {
+  inline-size: 100%;
+}

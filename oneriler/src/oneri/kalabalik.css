@@ -1,0 +1,188 @@
+.on-kalabalik {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-safe-area-screen-gap);
+}
+
+/* Bugünkü başlık satırı, 8 piksellik kendi payıyla 64 piksel. Dururken yeri bugünküyle aynıdır, zemini sayfanınkidir. */
+.on-kalabalik__bar {
+  position: relative;
+  z-index: var(--ds-layer-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-xs) var(--ds-space-md);
+  align-items: center;
+  justify-content: space-between;
+  margin-block: calc(-1 * var(--ds-space-xs));
+  margin-inline: calc(var(--ds-inset) / -2);
+  padding: var(--ds-space-xs) calc(var(--ds-inset) / 2);
+}
+
+.on-kalabalik__bar[data-stuck] {
+  background-color: var(--ds-tone-page-surface);
+}
+
+.on-kalabalik__title {
+  display: flex;
+  gap: var(--ds-space-sm);
+  align-items: baseline;
+}
+
+/* Açıklama bugünkü yerinde durur. `1lh` başlığın bir satırıdır, kap onun yazısını bu yüzden taşır. */
+.on-kalabalik__about {
+  margin-block: calc(var(--ds-page-header-description-gap) - var(--_over) - var(--ds-safe-area-screen-gap)) var(--_over);
+  font: var(--ds-type-title-wide);
+  --_over: calc((var(--ds-size-control-md) - 1lh) / 2);
+}
+
+/* Dar şeritte ve büyük yazıda yer adın ve butonundur: seçimin sayısı butonda zaten yazar. `rem` yazıyla büyür. */
+.on-kalabalik__picked {
+  display: none;
+  color: var(--ds-text-soft);
+  font: var(--ds-type-body);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--ds-motion-fade);
+}
+
+.on-kalabalik[data-away] .on-kalabalik__picked {
+  opacity: 1;
+  visibility: visible;
+}
+
+@container (min-width: 44rem) {
+  .on-kalabalik__picked {
+    display: block;
+  }
+}
+
+/* Sütun adları şeridin hemen altında durur. Köşesinin dışı sayfanın zeminidir: satırlar yuvarlak köşenin arkasından görünmez. */
+.on-kalabalik .ds-table__head > * {
+  position: relative;
+  z-index: calc(var(--ds-layer-raised) + 1);
+  background-color: var(--ds-tone-page-surface);
+}
+
+.on-kalabalik:not([data-loose]) :is(.on-kalabalik__bar, .ds-table__head > *) {
+  position: sticky;
+  inset-block-start: 0;
+}
+
+.on-kalabalik:not([data-loose]) .ds-table__head > * {
+  inset-block-start: var(--_top, 0px);
+}
+
+/* 2 piksellik çizgi ilk satırın 1 piksellik çizgisinin üstüne oturur, yanına eklenmez. */
+.on-kalabalik .ds-table__head > *::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -1px;
+  border-block-end: var(--ds-line-width-divider) solid var(--ds-table-divider);
+  background-color: var(--ds-table-fill);
+  content: '';
+}
+
+.on-kalabalik .ds-table__head > *:first-child::after {
+  border-start-start-radius: var(--ds-table-radius);
+}
+
+.on-kalabalik .ds-table__head > *:last-child::after {
+  border-start-end-radius: var(--ds-table-radius);
+}
+
+.on-kalabalik [style*='--_back'] :is(button, input) {
+  scroll-margin-block-start: var(--_back);
+}
+
+/* Dar kap: tek beyaz kart, 56 piksellik başlık, 72 piksellik satırlar. */
+.on-kalabalik__sheet {
+  overflow: clip;
+  border-radius: var(--ds-table-radius);
+  background-color: var(--ds-table-fill);
+}
+
+.on-kalabalik__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.on-kalabalik__row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: 72px;
+  padding: var(--ds-inner-sm) var(--ds-table-padding);
+}
+
+.on-kalabalik__row + .on-kalabalik__row {
+  border-block-start: 1px solid var(--ds-table-divider);
+}
+
+.on-kalabalik__row[data-selected] {
+  background-color: var(--ds-table-selected);
+}
+
+/* Satırın tamamı kutunun dokunma alanıdır: adın üstüne basmak da seçer, basılı ton bütün satırı kaplar. */
+.on-kalabalik__rows .ds-checkbox {
+  contain: none;
+}
+
+.on-kalabalik__rows :is(.ds-table__select, .ds-choice) {
+  position: static;
+  isolation: auto;
+  transform: none;
+  --_radius: 0px;
+}
+
+.on-kalabalik__rows .ds-choice__input {
+  inset: 0;
+  inline-size: 100%;
+}
+
+.on-kalabalik__row--head {
+  min-block-size: var(--ds-table-row-md);
+  padding-block: 0;
+  border-block-end: var(--ds-line-width-divider) solid var(--ds-table-divider);
+  color: var(--ds-table-soft);
+  font: var(--ds-type-helper);
+}
+
+/* Sıralama butonu geniş tablonunkidir. Yüksekliği yazısı kadardır: iki satır 56 piksele sığar, dokunma alanı 48 piksel kalır. */
+.on-kalabalik__row--head .ds-table__sort {
+  min-block-size: 0;
+  font: var(--ds-table-header);
+}
+
+/* Butonun basılı tonu altındaki satırın yazısını örtmez. */
+.on-kalabalik__row--head .on-kalabalik__text > span {
+  position: relative;
+}
+
+.on-kalabalik__row--head .on-kalabalik__text {
+  gap: 0;
+}
+
+.on-kalabalik__text {
+  display: grid;
+  flex: 1;
+  gap: var(--ds-inner-xs);
+  justify-items: start;
+  min-inline-size: 0;
+}
+
+.on-kalabalik__name {
+  font: var(--ds-table-strong-md);
+}
+
+.on-kalabalik__facts {
+  color: var(--ds-text-soft);
+  font: var(--ds-type-field-sm);
+}
+
+.on-kalabalik__facts > strong {
+  color: var(--ds-text-default);
+}

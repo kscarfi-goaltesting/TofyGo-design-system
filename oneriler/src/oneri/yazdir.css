@@ -1,0 +1,178 @@
+/* Kart da bir kaptır, içindekiler onun enine bakar. Düzeni belirleyen ise kartların durduğu yerin enidir: o kendi adını taşır. */
+.on-yazdir {
+  container: on-yazdir / inline-size;
+}
+
+/* Üç kart yan yana. Dar yerde alt alta durur: kâğıt solda, yarı boyunda. */
+.on-yazdir__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: var(--ds-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.on-yazdir__cards > li {
+  display: grid;
+}
+
+.on-yazdir__card > .ds-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-sm);
+  block-size: 100%;
+}
+
+.on-yazdir__desk {
+  display: grid;
+  place-items: center;
+  padding-block: var(--ds-space-md);
+  border-radius: var(--ds-radius-inner);
+  background-color: var(--ds-fill-neutral-default);
+}
+
+.on-yazdir__about {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.on-yazdir__note {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--ds-badge-height-sm);
+  margin-block: var(--ds-inner-xs) var(--ds-inner-md);
+}
+
+.on-yazdir__note > .ds-badge {
+  animation: ds-fade var(--ds-motion-fade) both;
+}
+
+.on-yazdir__about > :last-child {
+  margin-block-start: auto;
+}
+
+/* Kâğıt. Ölçüleri yazıyla değil kendi birimiyle büyür: o bir sayfanın resmidir. */
+.on-yazdir__pile {
+  position: relative;
+  isolation: isolate;
+  --_u: 1px;
+  --_line: 2px;
+}
+
+/* Birden çok sayfa: arkadaki kâğıdın kenarı görünür. */
+.on-yazdir__pile[data-more]::before {
+  position: absolute;
+  z-index: -1;
+  inset: calc(-6 * var(--_u)) calc(-6 * var(--_u)) calc(6 * var(--_u)) calc(6 * var(--_u));
+  background-color: var(--ds-border-divider);
+  content: '';
+}
+
+.on-yazdir__paper {
+  box-sizing: border-box;
+  display: grid;
+  inline-size: calc(170 * var(--_u));
+  block-size: calc(240 * var(--_u));
+  padding: calc(12 * var(--_u));
+  background-color: var(--ds-surface-scan);
+  color: var(--ds-text-on-scan);
+  font: 700 calc(15 * var(--_u)) / 1.2 var(--ds-font-text);
+}
+
+.on-yazdir__paper--words {
+  grid-template: repeat(3, 1fr) / repeat(2, 1fr);
+  gap: calc(6 * var(--_u));
+}
+
+.on-yazdir__word {
+  display: grid;
+  gap: calc(2 * var(--_u));
+  place-content: center;
+  justify-items: center;
+  border: var(--_line) solid var(--ds-border-divider);
+  border-radius: min(var(--ds-radius-mark), calc(8 * var(--_u)));
+}
+
+.on-yazdir__word > img {
+  inline-size: calc(46 * var(--_u));
+  block-size: calc(38 * var(--_u));
+  object-fit: contain;
+}
+
+.on-yazdir__paper--letters {
+  grid-auto-rows: 1fr;
+  gap: calc(8 * var(--_u));
+}
+
+.on-yazdir__line {
+  display: flex;
+  gap: calc(12 * var(--_u));
+  align-items: flex-end;
+  border-block-end: var(--_line) solid var(--ds-border-control);
+  font-size: calc(26 * var(--_u));
+  line-height: 1.1;
+}
+
+.on-yazdir__line > span + span {
+  color: var(--ds-border-control);
+  font-weight: 400;
+}
+
+.on-yazdir__paper--passport {
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+}
+
+.on-yazdir__title {
+  font: 700 calc(22 * var(--_u)) / 1.2 var(--ds-font-title);
+}
+
+.on-yazdir__paper .ds-stamp {
+  --_size: calc(120 * var(--_u));
+}
+
+.on-yazdir__name {
+  justify-self: stretch;
+  border-block-end: var(--_line) solid var(--ds-border-control);
+}
+
+/* Tablette üç kart da sığar, kâğıt biraz küçülür: kenarları zeminin kenarına değmesin. */
+@container on-yazdir (max-width: 839px) {
+  .on-yazdir__pile {
+    --_u: 0.9px;
+  }
+}
+
+/* Üç kart ancak 43,5rem yere sığar (3 × 13,5 + 2 × 1,5). Daha darında ya da büyük yazıda kartlar alt alta iner, tek kart alt satırda kalmaz. */
+@container on-yazdir (max-width: 43.49rem) {
+  .on-yazdir__cards {
+    grid-template-columns: 1fr;
+    gap: var(--ds-space-sm);
+  }
+
+  .on-yazdir__card {
+    --_padding: var(--ds-card-padding-md);
+  }
+
+  .on-yazdir__card > .ds-card__content {
+    flex-direction: row;
+  }
+
+  .on-yazdir__desk {
+    flex: none;
+    padding: var(--ds-space-xs) var(--ds-space-sm);
+  }
+
+  .on-yazdir__pile {
+    --_u: 0.5px;
+    --_line: 1px;
+  }
+}
+
+/* Yalnızca denemenin başlangıcı: ekran bu bölüm açıkken gelir. */
+.on-yazdir-start .ds-root * {
+  transition: none;
+}

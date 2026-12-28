@@ -1,0 +1,146 @@
+.sokak {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--ds-space-md);
+}
+
+.sokak[data-layout='short'] {
+  gap: var(--ds-space-sm);
+}
+
+/* Sahne, altındaki sözden ve mikrofondan kalan bütün yeri alır. */
+.sokak__sahne {
+  /* Büyüme payı sözünkinden çok yüksektir: boş yeri önce sahne doldurur, son sözde boyuna varınca kalanı söze bırakır. */
+  flex: 999 1 0;
+  /* token-dışı: iki sıra pencere bundan alçakta seçilmez. Daha azı kalırsa ekran kayar */
+  min-block-size: calc(var(--ds-size-touch) * 2.25);
+  margin-inline: calc(var(--ds-space-md) * -1);
+  container-type: size;
+}
+
+/* token-dışı: lambanın tepesinden alt pencerelere sokağın en geniş kesiti 6684 × 2080 birimdir. Kart bundan yassı olmaz, lamba kesilmez. */
+.sokak__kart {
+  position: relative;
+  inline-size: min(100cqi, 321cqb);
+  block-size: 100%;
+  margin-inline: auto;
+  border-radius: var(--ds-radius-card);
+  overflow: clip;
+}
+
+.sokak__kart > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Kelime duyulunca ışık bir basamak büyür. Konuşurken sesi hızlı adımlarla izler: mikrofonun halkasıyla aynı süre. */
+.sokak-isik {
+  transition: transform var(--ds-motion-appear);
+}
+
+.sokak__kart[data-follows] .sokak-isik {
+  transition: transform var(--ds-motion-state);
+}
+
+/* Yanan cam, çizimdeki sönük camın üstünde belirir. Rengi sahnenin gece dosyasındandır. Camlar lambadan uzaklaştıkça birer harf payı gecikir. */
+.sokak-cam {
+  fill: var(--yanik);
+  opacity: 0;
+  transition: opacity var(--ds-motion-state);
+}
+
+.sokak-cam[data-lit] {
+  opacity: 1;
+  transition-delay: calc(var(--ds-delay-letter) * var(--sira, 0));
+}
+
+.sokak__alt {
+  display: grid;
+  gap: var(--ds-space-md);
+  justify-items: center;
+  text-align: center;
+}
+
+.sokak[data-layout='short'] .sokak__alt {
+  gap: var(--ds-space-sm);
+}
+
+.sokak[data-done] .sokak__alt {
+  flex: 1 1 auto;
+  align-content: center;
+}
+
+.sokak__soz {
+  display: grid;
+  gap: var(--ds-space-xs);
+  align-content: center;
+  justify-items: center;
+}
+
+.sokak__yonerge {
+  margin: 0;
+  color: var(--ds-text-soft);
+  font: var(--ds-type-body);
+  text-wrap: balance;
+}
+
+/* Yazı büyütülünce mikrofonun cümlesi iki satır olur. İkinci satırın yeri baştan ayrılır: dokunulan mikrofon yerinden oynamaz. */
+.sokak__mikrofon {
+  align-content: start;
+  /* token-dışı: "Your turn. I'm listening." 13,8rem'dir, mikrofonun eni en çok 320 piksel. Olağan yazıda sığar ve sonuç sıfırdır */
+  min-block-size: clamp(0px, (1rem - min(320px, 100cqi - 2 * var(--ds-space-md)) / 13.8) * 999, 163px + 4.6875rem);
+}
+
+.sokak:not([data-done])[data-layout='wide'] .sokak__alt {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ds-space-xl);
+}
+
+.sokak:not([data-done])[data-layout='wide'] .sokak__soz {
+  justify-items: end;
+  justify-self: end;
+  text-align: end;
+}
+
+.sokak:not([data-done])[data-layout='wide'] .sokak__soz + * {
+  justify-self: start;
+}
+
+/* Yatay telefon: sahne solda, söz ve mikrofon sağda. Yazı büyütülünce yan yana sığmazlar, alt alta dizilirler. */
+@container (min-width: 37.5rem) { /* token-dışı: breakpoint.md, yazı boyuyla büyüyen birimde */
+  .sokak[data-layout='side'] {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+    gap: var(--ds-space-sm) var(--ds-space-md);
+  }
+
+  .sokak[data-layout='side'] > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .sokak[data-layout='side'] .sokak__sahne {
+    margin-inline: 0;
+  }
+
+  .sokak[data-layout='side'] .sokak__alt {
+    /* token-dışı: en uzun kelimenin ve mikrofonun tek satırlık cümlesinin eni. Kelime değişince sahne boy değiştirmez, dinlerken mikrofon kaymaz */
+    grid-template-columns: 12rem 14rem;
+    gap: var(--ds-space-sm);
+    align-content: center;
+  }
+
+  .sokak[data-layout='side'] .sokak__alt > :only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.sokak__tofy {
+  position: absolute;
+  inset-block-end: 0;
+  /* token-dışı: lambanın yanı, sahnenin enine göre */
+  inset-inline-end: 12%;
+}

@@ -1,0 +1,76 @@
+/* Uzun yolda taş kalkar, ötekilerin üstünden kayar, varınca basıp oturur. */
+.on-uzun-yol {
+  /* Kalkan taşın boyu: sayfanın basılma payı kadar, 1,04. Tutulan kartın boyuyla aynıdır. */
+  --_lifted: calc(1 / var(--ds-scale-page));
+  /* token-dışı: yerine oturma 120 ms sürer. Sistemdeki en kısa oturma 140 ms'dir (damganın); yolla birlikte toplam 400 ms'yi geçmesin */
+  --_landing: 120ms var(--ds-ease-settle) 280ms;
+}
+
+/* Son harfte sonucun rengi, işareti ve dalgası inişten sonra gelir: 280 ms yol ile bugünkü 100 ms. */
+.on-uzun-yol[data-slides] .ds-spell-row {
+  --ds-delay-answer: 380ms;
+}
+
+/* Cümle de harfi bekler: "Yes!" harf yoldayken söylenmez. */
+.on-uzun-yol[data-slides] .ds-spell-row__message > span:not(.ds-hidden) {
+  animation-delay: 280ms;
+}
+
+.on-uzun-yol .ds-letter[data-far] {
+  z-index: 1;
+  animation: on-uzun-yol-in var(--_landing);
+}
+
+.on-uzun-yol .ds-letter[data-far][data-wave] {
+  animation:
+    on-uzun-yol-in var(--_landing),
+    ds-pat var(--ds-motion-place) calc(var(--ds-delay-answer) + var(--_order, 0) * var(--ds-delay-letter));
+}
+
+.on-uzun-yol .ds-letter[data-far][data-flying] .ds-letter__face {
+  animation:
+    ds-letter-fly var(--ds-motion-slide) backwards,
+    on-uzun-yol-kalk var(--ds-motion-slide) both;
+}
+
+.on-uzun-yol .ds-process-frames__item {
+  transition: transform var(--ds-motion-slide);
+}
+
+.on-uzun-yol .ds-process-frames__item[data-held] {
+  transition: none;
+}
+
+.on-uzun-yol .ds-process-frames__item[data-carried] {
+  z-index: var(--ds-layer-raised);
+}
+
+.on-uzun-yol .ds-process-frames__item[data-carried] .ds-process-frames__card {
+  animation:
+    on-uzun-yol-kalk var(--ds-motion-slide) backwards,
+    on-uzun-yol-in var(--_landing);
+}
+
+/* Butonla taşınan kart, parmakla tutulan kart gibi görünür: beyaz kart beyaz kartın üstünden geçerken kenarı seçilir. */
+.on-uzun-yol .ds-process-frames__item[data-carried] .ds-process-frames__card > .ds-state {
+  opacity: 1;
+  animation: ds-fade var(--ds-motion-state) backwards;
+}
+
+/* Yolun ilk yarısında kalkar, sonuna kadar yukarıda kalır. */
+@keyframes on-uzun-yol-kalk {
+  from {
+    scale: 1;
+  }
+
+  50%,
+  to {
+    scale: var(--_lifted);
+  }
+}
+
+@keyframes on-uzun-yol-in {
+  from {
+    scale: var(--_lifted);
+  }
+}

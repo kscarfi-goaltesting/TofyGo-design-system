@@ -1,0 +1,46 @@
+.on-yol {
+  position: relative;
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+}
+
+/* Yolun iki ucu. Yürüyüş ekranın ortasındadır: çizimin üst kenarı ortadan 140, Tofy'nin kulağı 30 piksel yukarıdadır. Uçlar kulağın üstünde biter. */
+.on-yol__uclar {
+  position: absolute;
+  z-index: var(--ds-layer-raised);
+  inset-block-end: calc(50% + var(--ds-space-xl));
+  inset-inline: var(--ds-space-md);
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-sm);
+  pointer-events: none;
+}
+
+/* Yürüyüşün zemini eski sayfayı örtünce belirirler, iki yazı üst üste binmez. Sonra kıpırdamazlar. */
+.on-yol:has(> .ds-screen-transition[data-playing="walk"]) > .on-yol__uclar {
+  display: grid;
+  animation: ds-fade var(--ds-motion-fade) var(--ds-delay-answer) backwards;
+}
+
+.on-yol__uc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-xs);
+  justify-items: center;
+  align-content: start;
+  color: var(--ds-text-default);
+  font: var(--ds-type-title-narrow);
+  text-align: center;
+}
+
+/* Büyük yazıda ve kısa telefonda damga küçülür: iki satırlık ad ve üst boşluk ekranın üst yarısında kalır. */
+.on-yol__uc > .ds-stamp {
+  max-inline-size: min(100%, 50dvh - var(--ds-space-xl) - var(--ds-space-md) - var(--ds-space-xs) - 2lh);
+}
+
+/* Bekleyen pati, kesik çizgiyle aynı renktedir: lila zeminde soluk hâli 1,16:1 kalıyordu. */
+.on-yol__uc .ds-stamp__place {
+  --_empty: var(--ds-stamp-border);
+}

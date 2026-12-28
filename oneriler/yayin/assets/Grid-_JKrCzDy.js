@@ -1,0 +1,1 @@
+import{C as e,l as t,n}from"./styles-BePx8hRl.js";var r=t();function i({children:t,itemWidth:i=`md`,maxColumns:a,gap:o=`sm`,as:s=`div`,testID:c,className:l,id:u,ref:d}){let f=e(a);return r.jsx(s,{ref:d,id:u,className:n(`ds-grid`,l),style:f?{"--_most":f}:void 0,"data-item":i,"data-gap":o,"data-testid":c,children:t})}export{i as t};

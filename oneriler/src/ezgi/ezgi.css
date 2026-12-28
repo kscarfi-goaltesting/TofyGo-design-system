@@ -1,0 +1,238 @@
+/* Söz üstte, pati ortada, notalar altta. Pati, ikisinden kalan yeri doldurur. */
+.ezgi {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template: 'bas' auto 'calgi' 1fr 'alt' auto / minmax(0, 1fr);
+  gap: var(--ds-space-sm);
+  justify-items: center;
+}
+
+.ezgi[data-roomy] {
+  gap: var(--ds-space-md);
+  padding-block-start: var(--ds-space-md);
+}
+
+/* Yatay telefonda pati sağa geçer, söz ve notalar solunda, ortada durur. */
+.ezgi[data-layout='side'] {
+  grid-template: '. calgi' 1fr 'bas calgi' auto 'alt calgi' auto '. calgi' 1fr / minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.ezgi__bas {
+  display: grid;
+  grid-area: bas;
+  inline-size: 100%;
+}
+
+.ezgi__soz {
+  display: grid;
+  grid-area: 1 / 1;
+  gap: var(--ds-space-xs);
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  visibility: hidden;
+}
+
+.ezgi__soz[data-shown] {
+  visibility: visible;
+}
+
+.ezgi__calgi {
+  display: grid;
+  grid-area: calgi;
+  place-items: center;
+  inline-size: 100%;
+  /* token-dışı: patinin parmağı bu boyda 48 pikselin altına inmez. Daha azı kalırsa ekran kayar */
+  min-block-size: calc(var(--ds-size-touch) * 4.4);
+  container-type: size;
+}
+
+/* Amblem en çok kendi çizim boyundadır: bir birimi bir piksel. */
+.ezgi__pati {
+  display: block;
+  inline-size: min(100cqi, 1px * var(--en), 100cqb * var(--en) / var(--boy));
+  overflow: visible;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ezgi__pati [role='button'] {
+  cursor: pointer;
+  outline: none;
+}
+
+.ezgi__pati [role='button']:focus-visible .ezgi__zemin {
+  stroke: var(--ds-border-focus);
+  /* Yarısını parçanın kendi zemini örter. */
+  stroke-width: calc(var(--ds-line-width-focus) * 2);
+  paint-order: stroke;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Basınca çöker, bırakınca oturur. Ezgi çalarken aynı hareketi her vuruşta kendisi yapar. */
+.ezgi__yuz {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+  transition: transform var(--ds-motion-press-out);
+}
+
+.ezgi__pati [role='button']:active .ezgi__yuz {
+  transform: scale(var(--ds-scale-pressed));
+}
+
+.ezgi__yuz[data-hit] {
+  animation: ezgi-bas var(--ds-motion-press-out);
+}
+
+@keyframes ezgi-bas {
+  from {
+    transform: scale(var(--ds-scale-pressed));
+  }
+}
+
+.ezgi__zemin {
+  fill: var(--ds-fill-primary-default);
+}
+
+/* Vurulan parça o an sarı olur, vuruş bitince söner. Ekranda aynı anda tek sarı parça vardır. */
+.ezgi__isik {
+  fill: var(--ds-fill-accent-default);
+  opacity: 0;
+  transition: opacity var(--ds-motion-fade);
+}
+
+.ezgi__yuz[data-lit] .ezgi__isik {
+  opacity: 1;
+  transition: none;
+}
+
+/* Ses, basılan parçanın altından halka olup yayılır. Damganın halkasıyla aynı süre, beklemeden. */
+.ezgi__halka {
+  fill: none;
+  stroke: var(--ds-fill-accent-default);
+  stroke-width: var(--ds-line-width-focus);
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ezgi-yay var(--ds-motion-stamp-ring);
+  animation-delay: 0s;
+}
+
+@keyframes ezgi-yay {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(var(--ds-scale-stamp));
+  }
+}
+
+.ezgi__ikon {
+  color: var(--ds-text-on-primary);
+  pointer-events: none;
+}
+
+.ezgi__ikon > * {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Tofy notaların solunda durur ve dinler. */
+.ezgi__alt {
+  display: flex;
+  grid-area: alt;
+  gap: var(--ds-space-sm);
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  --_kare: var(--ds-character-stage-size-md);
+  --_nota: var(--ds-size-control-sm);
+}
+
+.ezgi__alt[data-size='lg'] {
+  --_kare: var(--ds-character-stage-size-lg);
+  --_nota: var(--ds-size-control-lg);
+}
+
+.ezgi__tofy {
+  flex: none;
+}
+
+/* token-dışı: karenin saydam payı. Nefeste, dinlerken ve pati çakarken ortak olanı: üstte yüzde 13, altta 8, solda 26, sağda 17. */
+.ezgi__tofy > * {
+  max-inline-size: none;
+  margin: calc(var(--_kare) * -0.13) calc(var(--_kare) * -0.17) calc(var(--_kare) * -0.08) calc(var(--_kare) * -0.26);
+}
+
+.ezgi__nota {
+  display: flex;
+  gap: var(--ds-space-xs);
+  align-items: center;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ds-icon-primary);
+}
+
+/* Notanın yüksekliği sesinin yüksekliğidir: dört basamak. */
+.ezgi__nota li {
+  display: grid;
+  place-items: center;
+  inline-size: var(--_nota);
+  min-inline-size: 0;
+  block-size: var(--_nota);
+  transform: translateY(calc((1.5 - var(--h)) * var(--ds-space-xs)));
+  transition: transform var(--ds-motion-place);
+}
+
+/* Çalan nota büyür, çalınmış nota beyaz kalır. */
+.ezgi__nota li[data-on] {
+  color: var(--ds-icon-default);
+}
+
+.ezgi__nota li[data-now] {
+  transform: translateY(calc((1.5 - var(--h)) * var(--ds-space-xs))) scale(var(--ds-scale-stamp));
+}
+
+/* token-dışı: taban, notanın yanında küçük bir nokta */
+.ezgi__son {
+  inline-size: 40%;
+  aspect-ratio: 1;
+  border-radius: var(--ds-radius-full);
+  background-color: currentcolor;
+}
+
+/* Yazı büyütülünce başlık bir boy küçülür ve telefonda Tofy çekilir: pati ekranda bütün durur. */
+@container (max-width: 21rem) { /* token-dışı: yazı boyuyla büyüyen birimde. Olağan yazıda 336 pikselden dar telefondur */
+  .ezgi .ezgi__baslik {
+    font: var(--ds-type-title-narrow);
+  }
+
+  .ezgi__tofy {
+    display: none;
+  }
+}
+
+@container (min-width: token(breakpoint.lg)) and (max-width: 52rem) { /* token-dışı: breakpoint.lg, yazı boyuyla büyüyen birimde. Olağan yazıda hiç olmaz */
+  .ezgi .ezgi__baslik {
+    font: var(--ds-type-title-wide);
+  }
+}
+
+/* Geniş ama alçak pencere. Pati küçülmesin diye yine Tofy çekilir. */
+/* stylelint-disable-next-line media-query-no-invalid -- `token(...)` derlemede değerine döner, kural çözülmeden okur. */
+@media (min-width: token(breakpoint.md)) and (height < 700px) { /* token-dışı: söz, pati, Tofy ve çubuk bundan alçağa sığmaz */
+  .ezgi__tofy {
+    display: none;
+  }
+
+  .ezgi[data-roomy] {
+    padding-block-start: 0;
+  }
+}

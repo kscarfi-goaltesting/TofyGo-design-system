@@ -1,0 +1,27 @@
+.on-kahraman {
+  display: contents;
+}
+
+/*
+ * Tofy ekranla büyür. Sahnenin eni boyunun 0,68'i, çizimin yüksekliği 0,8'idir.
+ * Tablet: kabın eninin yüzde 80'i. Kısa pencerede söz ve buton sığsın diye kalan boya iner.
+ */
+@container (min-width: token(breakpoint.md)) {
+  .on-kahraman__sahne {
+    --ds-character-stage-size-xl: min(80cqi / 0.68, (100dvh - 18rem) / 0.8);
+    --ds-character-stage-tallest-wide: 1;
+  }
+
+  /* Başlık büyük basamağına 840 yerine 600 pikselde geçer. */
+  .on-kahraman .ds-heading[data-size='display'] {
+    font: var(--ds-type-display-wide);
+  }
+}
+
+/* Söz ile karakter yan yana: karakter kendi yarısının ortasında durur, eni o yarıyı geçmez. */
+@container (min-width: token(breakpoint.lg)) {
+  .on-kahraman__sahne {
+    --ds-character-stage-size-xl: 60rem;
+    --ds-character-stage-tallest-wide: 0.95;
+  }
+}

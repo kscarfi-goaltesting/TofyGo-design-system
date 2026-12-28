@@ -1,0 +1,22 @@
+{
+  "$description": "Londra sahnesinin gecesi. Marka paketinin parçasıdır: sisteme alınırken `brands/<ad>/pictures/pictures.json` içinde `scenes.london.night` olur, bileşende hiçbir değeri kalmaz. Renklerin hepsi markanın ham paletindedir (`tokens/color.json`). Yerler çizimin kendi birimiyledir.",
+  "size": [6684, 3764],
+  "colors": {
+    "#fff4e0": "#9c86cc",
+    "#b596e9": "#5b4386",
+    "#ffd966": "#6b529b",
+    "#8350da": "#633da4",
+    "#f2695a": "#f2695a",
+    "#3a2462": "#241640"
+  },
+  "sky": "#2f1d52",
+  "light": { "x": 4660, "y": 1040, "rings": [[2100, "#3a2462"], [1360, "#4a3175"], [760, "#6b529b"]] },
+  "glass": { "lit": "#ffd966", "dark": "#241640", "lamp": "#5b4386" },
+  "parts": [
+    { "name": "sky", "color": "#b596e9", "within": [0, 0, 6684, 1520] },
+    { "name": "lamp", "color": "#ffd966", "within": [4400, 880, 4900, 1200] },
+    { "name": "panes", "color": "#3a2462", "within": [0, 1360, 6684, 1760], "narrower": 120 },
+    { "name": "panes", "color": "#3a2462", "within": [1600, 2040, 6684, 2510], "narrower": 130, "taller": 90 }
+  ],
+  "view": { "sky": 420, "lamp": 560, "panes": 2640, "tallest": 3200 }
+}

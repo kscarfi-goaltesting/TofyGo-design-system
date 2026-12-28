@@ -1,0 +1,9 @@
+/* Yalnızca denemenin başlangıcı: ekran, silme penceresi açıkken gelir. */
+.on-silme-start .ds-overlay,
+.on-silme-start .ds-overlay * {
+  transition: none;
+}
+
+.on-silme-quiet :focus-visible {
+  outline: none;
+}

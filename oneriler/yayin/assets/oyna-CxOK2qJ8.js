@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{A as t}from"./styles-BePx8hRl.js";var n=e(t(),1);function r(e){let t=n.useEffectEvent(e);n.useEffect(()=>{let e=({data:e,origin:n})=>n===location.origin&&e===`oyna`&&t();return addEventListener(`message`,e),()=>removeEventListener(`message`,e)},[])}export{r as t};

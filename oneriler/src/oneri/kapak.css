@@ -1,0 +1,36 @@
+/* Kitabın sayfasına eklenir. Kapağın boyu bugünkü kadardır; bileşen bugün boş duran sağ yarıya gelir. */
+.on-kapak {
+  margin-block-start: var(--ds-space-sm);
+}
+
+.on-kapak__parca {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-surface-canvas);
+  cursor: pointer;
+}
+
+.on-kapak__resim {
+  inline-size: 100%;
+}
+
+@container ana (width >= token(breakpoint.md)) {
+  .yuz__ic.on-kapak__ic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--ds-space-lg);
+    align-content: center;
+  }
+
+  .on-kapak {
+    grid-row: 1 / span 4;
+    grid-column: 2;
+    align-self: center;
+    inline-size: 17rem; /* token-dışı: 272 px, 3:2 kesimle kapağın bugünkü boyuna sığar */
+    margin-block-start: 0;
+  }
+}

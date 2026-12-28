@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{A as t}from"./styles-BePx8hRl.js";import{n}from"./interrupt-DkPKdiDJ.js";var r=e(t(),1);function i(e,t){let[i,a]=r.useState(null),o=e!==null&&i!==e,s=()=>a(e);return r.useEffect(()=>{if(!o||t===void 0)return;let n=setTimeout(()=>a(e),t);return()=>clearTimeout(n)},[o,e,t]),n(o,s),{playing:o,end:s}}export{i as t};

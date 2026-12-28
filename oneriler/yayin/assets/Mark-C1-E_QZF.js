@@ -1,0 +1,1 @@
+import{r as e}from"./pill-DDTpwSgq.js";import{l as t,n}from"./styles-BePx8hRl.js";var r=t();function i({icon:t,visible:i,tone:a=`inherit`,size:o=`sm`,turn:s,enter:c,className:l}){return r.jsx(`span`,{className:n(`ds-mark`,l),"data-visible":i||void 0,"data-turn":s||void 0,"data-enter":c||void 0,"aria-hidden":`true`,children:r.jsx(e,{icon:t,size:o,tone:a})})}export{i as t};

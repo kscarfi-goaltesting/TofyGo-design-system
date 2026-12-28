@@ -1,0 +1,1 @@
+import{t as e}from"./monotonic-DuIJbFB_.js";import{x as t}from"./styles-BePx8hRl.js";function n(n){let{value:r,total:i,lessonId:a}=n;return function(e,n){let r=Math.floor(t(n,{min:1})),i=Math.floor(t(e,{min:0,max:r}));return{value:i,total:r,ratio:i/r,done:i===r}}(e(r,{resetKey:a,name:`LessonProgress`}),i)}export{n as t};

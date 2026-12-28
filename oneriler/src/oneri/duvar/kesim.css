@@ -1,0 +1,16 @@
+/* Kapağın içinden 3:2 bir yer. Payların yüzdesi kutunun enine göredir: her boyda aynı yer görünür. */
+.on-duvar__kesim {
+  display: block;
+  place-items: start;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+.on-duvar__kesim > img {
+  inline-size: calc(100% * var(--en));
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  margin-block-start: calc(100% * var(--y));
+  margin-inline-start: calc(100% * var(--x));
+}

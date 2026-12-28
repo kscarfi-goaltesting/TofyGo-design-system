@@ -1,0 +1,51 @@
+/* Sıra her genişlikte aynıdır: yapılanlar, son görevler, evdeki tek iş. */
+.on-rapor__week {
+  display: grid;
+  gap: var(--ds-space-md);
+}
+
+/* Yazı ile iki resim sığarsa yan yana durur. Sığmazsa, büyük yazıda da, resimler alta iner ve satırı doldurur. */
+.on-rapor__home-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-md);
+  align-items: center;
+}
+
+.on-rapor__home-text {
+  flex: 99999 1 var(--ds-stack-basis);
+}
+
+.on-rapor__pictures {
+  flex: 1 1 calc(2 * var(--ds-grid-item-sm) + var(--ds-space-sm));
+}
+
+@container (min-width: token(breakpoint.md)) {
+  /* Haftanın haberi sayfanın en büyük yazısıdır: telefonda 28, buradan sonra 36 piksel. */
+  .on-rapor__news {
+    font: var(--ds-type-display-narrow);
+  }
+
+  .on-rapor__week {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .on-rapor__home {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Masaüstünde üç parça tek satırdır. Görevsiz haftada evdeki iş yalnız kalır, şerit gibi durur. */
+@container (min-width: token(breakpoint.xl)) {
+  .on-rapor__week {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .on-rapor__home {
+    grid-column: auto;
+  }
+
+  .on-rapor__home:only-child {
+    grid-column: span 2;
+  }
+}

@@ -1,0 +1,27 @@
+.on-dalga__belge {
+  display: block;
+  inline-size: 100%;
+  block-size: 100dvh; /* token-dışı: ekranın boyu */
+  border: 0;
+  background-color: var(--ds-surface-canvas);
+}
+
+/* Dalgalar yerine konana kadar görünmez: bugünkü çubuk bir an görünüp değişmez. */
+.on-dalga__belge:not([data-hazir]) {
+  opacity: var(--ds-opacity-hidden);
+}
+
+.on-dalga__yok {
+  display: grid;
+  gap: var(--ds-space-sm);
+  max-inline-size: var(--ds-size-content-narrow);
+  margin: 0;
+  padding: var(--ds-space-xl) var(--ds-space-md);
+  color: var(--ds-text-default);
+  font: var(--ds-type-body);
+}
+
+.on-dalga__yok a {
+  overflow-wrap: anywhere;
+  color: var(--ds-text-link);
+}

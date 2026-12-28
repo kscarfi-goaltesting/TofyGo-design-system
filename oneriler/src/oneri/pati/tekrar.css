@@ -1,0 +1,8 @@
+/* Yalnızca denemenin "Oynat"ı içindir, öneriye dahil değildir: krem zemin durur, ekranın içi yeniden belirir. */
+.on-pati__tur {
+  display: contents;
+}
+
+.on-pati__tur[data-again] .ds-safe-area-screen[data-tone='record'] .ds-safe-area-screen__content {
+  animation: ds-fade var(--ds-motion-fade);
+}

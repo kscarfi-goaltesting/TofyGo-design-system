@@ -1,0 +1,12 @@
+{
+  "name": "@ds/oneriler",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bag": "ln -sfn ../apps/docs/node_modules node_modules",
+    "dev": "npm run bag && node_modules/.bin/vite --port 6040",
+    "tip": "npm run bag && node_modules/.bin/tsc -p tsconfig.json",
+    "build": "npm run tip && node_modules/.bin/vite build"
+  }
+}

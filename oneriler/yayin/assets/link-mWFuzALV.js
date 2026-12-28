@@ -1,0 +1,1 @@
+var e=e=>e!==void 0&&/^\s*(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(e),t=e=>e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey,n=(e,n)=>r=>{e&&t(r)||(e&&r.preventDefault(),n(r))};export{n,e as t};

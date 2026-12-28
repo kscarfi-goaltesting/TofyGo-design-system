@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{A as t,l as n}from"./styles-BePx8hRl.js";var r=e(t(),1),i=n(),a=``,o=(e,t,n=`en`)=>e(a).split(a).map((e,a)=>i.jsxs(r.Fragment,{children:[a>0&&i.jsx(`span`,{lang:n,children:t}),e]},a));export{o as t};

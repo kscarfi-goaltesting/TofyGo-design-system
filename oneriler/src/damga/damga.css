@@ -1,0 +1,375 @@
+.damga {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--ds-space-md);
+}
+
+.damga__ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.damga-kitap {
+  display: grid;
+  flex: 1 0 auto;
+  padding: var(--ds-space-xs);
+  border-radius: calc(var(--ds-radius-card) + var(--ds-space-xs));
+  background-color: var(--ds-fill-primary-default);
+  /* token-dışı: bakış uzaklığı. Kapak dönerken kenarı ekrandan taşmaz */
+  perspective: 1800px;
+}
+
+.damga[data-layout='book'] .damga-kitap {
+  grid-template-columns: 1fr 1fr;
+}
+
+.damga-sayfa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  border-radius: var(--ds-radius-card);
+}
+
+/* Kâğıt, kitaplığın kayıt yüzeyidir: koyu modu ve kontrastı oradan gelir. */
+.damga-yuz,
+.damga-yuz > .ds-surface__content {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  border-radius: inherit;
+}
+
+.damga[data-layout='book'] .damga-sayfa--sag {
+  border-inline-start: var(--ds-line-width-divider) dashed var(--ds-border-placeholder);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.damga-sayfa--sol {
+  overflow: visible;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  transform-origin: 100% 50%;
+  transform-style: preserve-3d;
+  animation: damga-ac var(--ds-motion-flip) backwards;
+}
+
+@keyframes damga-ac {
+  from {
+    transform: rotateY(180deg);
+  }
+}
+
+.damga-kapak {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--ds-radius-card);
+  background-color: var(--ds-fill-primary-default);
+  color: var(--ds-text-on-primary);
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+/* token-dışı: kapaktaki amblem, kapağın enine göre */
+.damga-kapak .damga-amblem {
+  inline-size: 38%;
+}
+
+.damga-amblem {
+  fill: currentcolor;
+}
+
+.damga-sehir {
+  position: relative;
+  flex: 1 1 0;
+  min-block-size: 0;
+  overflow: clip;
+  border-start-start-radius: inherit;
+}
+
+.damga-sehir > svg {
+  position: absolute;
+  inset: 0;
+}
+
+.damga-sehir__yazi {
+  padding: var(--ds-space-lg);
+}
+
+.kart-cizim {
+  display: block;
+}
+
+.kart-cizim > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.damga-sayfa__bas {
+  display: grid;
+  padding: var(--ds-space-lg) var(--ds-space-lg) 0;
+}
+
+.damga-sayfa__bas > * {
+  grid-area: 1 / 1;
+}
+
+.damga-sayfa__bas > :not([data-now]) {
+  visibility: hidden;
+}
+
+/* Telefonda başlık tek satıra, büyük yazıda iki satıra sığar; kalan yer damganındır. */
+.damga:not([data-layout='book']) .damga-sayfa__bas {
+  padding: var(--ds-space-sm) var(--ds-space-sm) 0;
+}
+
+.damga[data-layout='short'] {
+  gap: var(--ds-space-sm);
+}
+
+/* Yan duran telefon: "Close", sayfa ve sayaç aynı sıradadır, sayfanın yazısı da kâğıdın yanına geçer. */
+.damga[data-layout='side'] {
+  flex-direction: row;
+  gap: var(--ds-space-sm);
+}
+
+.damga[data-layout='side'] .damga__ust {
+  display: contents;
+}
+
+.damga[data-layout='side'] .damga__ust > * {
+  align-self: flex-start;
+}
+
+.damga[data-layout='side'] .damga__ust > :last-child {
+  order: 1;
+}
+
+.damga[data-layout='side'] .damga-kitap {
+  flex: 1 1 0;
+}
+
+.damga[data-layout='side'] .damga-sayfa .damga-yuz > .ds-surface__content {
+  flex-direction: row;
+}
+
+.damga[data-layout='side'] .damga-sayfa__bas {
+  /* token-dışı: yazı ile kâğıdın payı */
+  flex: 0 0 40%;
+}
+
+/* Kâğıt: dokunulan yer. Basınca sayfa birlikte esner, bırakınca yerine oturur. */
+.damga-kagit {
+  position: relative;
+  flex: 1 1 0;
+  /* token-dışı: en kısa kâğıt dört dokunma boyudur, içine üç damga üst üste binmeden sığar. Daha azı kalırsa ekran kayar */
+  min-block-size: calc(var(--ds-size-touch) * 4);
+  container: kagit / size;
+  border-radius: var(--ds-radius-card);
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform var(--ds-motion-press-out);
+}
+
+.damga-kagit:focus-visible {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: calc(var(--ds-line-width-focus) * -1);
+}
+
+.damga[data-phase='down'] .damga-kagit {
+  cursor: grabbing;
+  transform: scale(var(--ds-scale-page));
+  transition: transform var(--ds-motion-press-in);
+}
+
+.damga:not([data-phase='ready'], [data-phase='down']) .damga-kagit {
+  cursor: default;
+}
+
+/* Kâğıtta kalan her şey: mürekkep halkası kâğıdın kenarında biter, köşedeki karakterin saydam payı sayfayı genişletmez. */
+.damga-kagit__iz {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: inherit;
+}
+
+/*
+ * Damganın boyu sayfanın enine de boyuna da bağlıdır.
+ * token-dışı: sayfanın yüzdeleri. Asılı gövde kendi boyunun %79'u kadar yukarı çıkar; boyun %44'ünde eski damgaların altında kalır.
+ */
+.damga-iz,
+.damga-govde {
+  position: absolute;
+  inset-block-start: calc(var(--y) * 100%);
+  inset-inline-start: calc(var(--x) * 100%);
+  inline-size: min(46cqi, 44cqb, var(--ds-stamp-size-xl));
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(var(--turn));
+}
+
+.damga-iz {
+  color: var(--ds-text-default);
+}
+
+.damga-iz:not([data-fresh]) {
+  inline-size: min(33cqi, 30cqb, var(--ds-stamp-size-lg));
+}
+
+/* Yeni iz gövdenin altında belirir. Hareket azaltılınca gövde uçmaz, iz bu kısa belirmeyle gelir. */
+.damga-iz[data-fresh] {
+  animation: damga-belir var(--ds-motion-fade);
+}
+
+@keyframes damga-belir {
+  from {
+    opacity: 0;
+  }
+}
+
+.damga-iz > * {
+  position: absolute;
+  inset: 0;
+}
+
+.damga-iz__halka {
+  overflow: visible;
+  fill: none;
+  stroke: var(--ds-stamp-ink);
+  stroke-width: var(--ds-stamp-ring);
+  opacity: 0;
+  animation: damga-halka var(--ds-motion-stamp-ring);
+  /* Basış parmaktadır: halka onu beklemez. */
+  animation-delay: 0s;
+}
+
+@keyframes damga-halka {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(var(--ds-scale-stamp));
+  }
+}
+
+/* Gövde kâğıdın üstünde asılı durur. Gölge yok: yüksekliği, altındaki kesik çizgi anlatır. */
+.damga-govde {
+  pointer-events: none;
+}
+
+.damga-govde > * {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.damga-govde__yer {
+  fill: none;
+  stroke: var(--ds-stamp-border);
+  stroke-dasharray: var(--ds-stamp-dash) var(--ds-stamp-dash-gap);
+  stroke-width: var(--ds-stamp-line-md);
+  transition: opacity var(--ds-motion-state);
+}
+
+.damga-govde__yer > path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Mürekkep basılı kaldıkça gövdenin çevresinden yayılır. Süresi kâğıda işlemesi kadardır. */
+.damga-govde__murekkep {
+  fill: var(--ds-stamp-ink);
+  opacity: 0;
+}
+
+.damga[data-phase='down'] .damga-govde__murekkep {
+  opacity: 1;
+  /* token-dışı: gövdenin çevresinde görünen mürekkebin payı */
+  transform: scale(1.07);
+  transition: transform var(--soak) var(--ds-ease-lift);
+}
+
+.damga-govde__kalkis {
+  /* token-dışı: gövdenin yüksekliği, kendi boyunun altıda biri */
+  transform: translateY(-17%) scale(var(--ds-scale-lifted));
+  transition: transform var(--ds-motion-press-in);
+  /* İki kez yükselip iner, sonra durur: kendiliğinden başlayan hareket beş saniyeyi geçmez (WCAG 2.2.2). */
+  animation: damga-bekle var(--ds-motion-loading) 2 alternate;
+}
+
+@keyframes damga-bekle {
+  to {
+    transform: translateY(-22%) scale(var(--ds-scale-lifted));
+  }
+}
+
+.damga-govde__cizim {
+  display: block;
+  overflow: visible;
+}
+
+.damga-govde__taban {
+  fill: var(--ds-fill-accent-default);
+}
+
+.damga-govde__sap {
+  fill: var(--ds-fill-accent-pressed);
+}
+
+.damga-govde__cizim .damga-amblem {
+  fill: var(--ds-text-on-accent);
+}
+
+.damga[data-phase='down'] .damga-govde__kalkis {
+  transform: none;
+  animation: none;
+}
+
+.damga:is([data-phase='down'], [data-phase='up']) .damga-govde__yer {
+  opacity: 0;
+}
+
+/* Kalkınca sayfanın dışına uçar, yolun sonunda silinir: altındaki iz açılır. */
+.damga[data-phase='up'] .damga-govde__kalkis {
+  animation: damga-git var(--ds-motion-icon) forwards;
+}
+
+@keyframes damga-git {
+  0% {
+    transform: none;
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  /* token-dışı: gövdenin yolu ve dönüşü, kendi boyuna göre */
+  100% {
+    opacity: 0;
+    transform: translateY(-190%) scale(var(--ds-scale-stamp)) rotate(16deg);
+  }
+}
+
+/* Karakterin kutusunda iki yanda saydam pay var. Köşeye bakan pay kâğıdın kenarında kesilir: Tofy köşede durur, damganın üstüne gelmez. */
+.damga-tofy {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  /* token-dışı: zıplayan karakterin yanındaki saydam pay, kutusunun dörtte biri */
+  transform: translateX(25%);
+}
+
+.damga-tofy[data-side='left'] {
+  inset-inline: 0 auto;
+  transform: translateX(-25%);
+}

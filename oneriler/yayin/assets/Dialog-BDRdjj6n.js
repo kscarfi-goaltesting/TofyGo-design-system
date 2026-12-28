@@ -1,0 +1,1 @@
+import{l as e,n as t}from"./styles-BePx8hRl.js";import{n}from"./overlay-Cg9SlNAU.js";var r=e();function i({size:e=`md`,className:i,...a}){return r.jsx(n,{...a,form:`window`,size:e,className:t(`ds-dialog`,i)})}export{i as t};

@@ -1,0 +1,50 @@
+.on-acilis {
+  position: relative;
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  /* token-dışı: ekranın kendi boyu */
+  min-block-size: var(--ds-screen-height, 100dvh);
+}
+
+.on-acilis__ilk {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+/* Açılış ilk ekranın üstünde durur, iş bitince kalkar. */
+.on-acilis__ust {
+  position: absolute;
+  z-index: var(--ds-layer-raised);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  block-size: 100dvh;
+  overflow: clip;
+}
+
+/* İlk ekran belirirken buton hemen basılır: dokunuş örtüden geçer, hareketi de bitirir. */
+.on-acilis[data-phase="covered"] > .on-acilis__ust {
+  pointer-events: none;
+}
+
+/* Açılıştaki dev izin tam üstünde duran eşi: aynı yer, aynı boy, aynı yatış. Rengi ilk ekranın zeminidir. */
+.on-acilis__iz {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: var(--ds-app-opening-print);
+  opacity: 0;
+  pointer-events: none; /* dokunuş alttaki açılışındır: atlar */
+  translate: -50% -50%;
+  rotate: calc(var(--ds-tilt-emblem) * -1deg);
+}
+
+.on-acilis__iz > svg {
+  display: block;
+  inline-size: 100%;
+  overflow: visible;
+  fill: var(--_zemin);
+}

@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{A as t}from"./styles-BePx8hRl.js";var n=e(t(),1);function r(e){let[t,r]=n.useState({value:e,times:0});return t.value!==e&&r({value:e,times:t.times+1}),[t.times,t.times>0||void 0]}function i(e,t){let[r,i]=n.useState(t);return e&&!Object.is(r,t)&&i(()=>t),e?t:r}export{i as n,r as t};
