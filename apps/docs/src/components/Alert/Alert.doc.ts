@@ -35,7 +35,15 @@ export default {
     { topic: 'Boş hâl', text: 'Yoktur: söylenecek durum yoksa kutu çizilmez, yeri de ayrılmaz.' },
     { topic: 'Hata hâli', text: 'Hatayı anlatmanın yolu budur: çocukta `not-yet`, yetişkinde `danger` tonu, bir cümle ve bir iş.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Live',
+    moments: [
+      { when: '`live` ile sonradan gelince', what: 'Yukarıdan iner ve belirir, ikonu bir kez oturur. Web’de önce yeri açılır.', tokens: ['motion.open', 'motion.fade', 'motion.place', 'delay.answer'] },
+      { when: 'Kalkınca', what: 'Web’de geldiği yoldan döner. Native’de hemen gider, ekranı bekletmez.', tokens: ['motion.close'] },
+      { when: 'Altındakiler', what: 'Web’de eski yerinden yenisine kayar, sayfa zıplamaz.', tokens: ['motion.slide'] },
+      { when: 'Sayfayla birlikte gelince', what: 'Hareket yoktur; ilk okunan şey yerindedir.', tokens: [] },
+    ],
+  },
   writing: {
     rules: ['Başlık olanı söyler, açıklama ne yapılacağını.', 'Suçlu aranmaz, teknik kelime geçmez.', 'Başlığın sonunda nokta olmaz.', 'İçinde Tofy ve şaka bulunmaz.'],
     examples: [

@@ -33,8 +33,8 @@ export default {
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Açılınca', what: 'Menü tıklanan yerden 16 px yol alarak gelir.', tokens: ['motion.open', 'motion.fade'] },
-      { when: 'Kapanınca', what: 'Geldiği yere daha hızlı döner.', tokens: ['motion.close', 'motion.fade'] },
+      { when: 'Açılınca', what: 'Sağ tıkta basılan noktadan, uzun basışta ve butonla menü butonundan büyür.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Kapanınca', what: 'Çıktığı yere doğru daha hızlı küçülür. Açılırken kapatılırsa bulunduğu yerden döner.', tokens: ['motion.close', 'motion.fade'] },
     ],
   },
   writing: {

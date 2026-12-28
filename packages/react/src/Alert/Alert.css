@@ -16,6 +16,21 @@
   background-color: var(--ds-alert-danger-fill);
 }
 
+/*
+ * Sonradan ortaya çıkan uyarı yukarıdan iner, ikonu bir kez oturur ve aynı yoldan gider. Sayfayla birlikte gelen durur.
+ * Önce yeri açılır, sonra kendisi görünür: iki yazı birbirinin üstünden geçmez.
+ */
+.ds-alert:where([data-live]) {
+  animation:
+    ds-rise var(--ds-motion-open) var(--ds-delay-answer) backwards,
+    ds-fade var(--ds-motion-fade) var(--ds-delay-answer) backwards;
+  --_from: translateY(calc(-1 * var(--ds-offset-enter)));
+}
+
+.ds-alert:where([data-live]) .ds-notice__icon {
+  animation: ds-settle var(--ds-motion-place) var(--ds-delay-answer) backwards;
+}
+
 @media (forced-colors: active) {
   .ds-alert {
     border: var(--ds-line-width-control) solid CanvasText;

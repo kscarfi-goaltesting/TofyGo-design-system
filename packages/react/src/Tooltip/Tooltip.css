@@ -10,18 +10,23 @@
   color: var(--ds-tooltip-text);
   font: var(--ds-tooltip-type);
   overflow-wrap: break-word;
+  /* Butonuna bakan kenarından büyür, ona doğru küçülür. */
+  transform-origin: var(--trigger-anchor-point);
+  transition:
+    transform var(--ds-motion-close),
+    opacity var(--ds-motion-fade);
 }
 
 .ds-tooltip:where([data-placement='left'], [data-placement='right']) {
   margin: 0 var(--ds-tooltip-gap);
 }
 
-.ds-tooltip:where([data-entering]) {
-  animation: ds-fade var(--ds-motion-fade) backwards;
+.ds-tooltip:where([data-entering], [data-exiting]) {
+  opacity: 0;
 }
 
-.ds-tooltip:where([data-exiting]) {
-  animation: ds-fade-out var(--ds-motion-fade) both;
+.ds-tooltip:where([data-entering], [data-exiting]):where(:not([data-motion='reduce'])) {
+  transform: scale(var(--ds-overlay-scale));
 }
 
 /* Belgede açıklama bulunduğu yere çizilir. */

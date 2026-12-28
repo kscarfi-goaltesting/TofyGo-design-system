@@ -26,15 +26,15 @@ export default {
     { topic: 'Dar pencere', text: '600 px ve altında alttan açılan panele dönüşür, içerik aynı kalır.' },
     { topic: 'Yer yoksa', text: 'İstenen yöne sığmazsa karşı yana geçer, pencerenin dışına taşmaz.' },
     { topic: 'Uzun içerik', text: 'Panelin içi kayar. Başlık ve kapatma butonu yerinde durur.' },
-    { topic: 'Kapanınca', text: 'Odak, paneli açan butona döner.' },
+    { topic: 'Kapanınca', text: 'Panel son göründüğü hâliyle gider. Odak, paneli açan butona döner.' },
     { topic: 'Boş hâl', text: 'Yoktur: söyleyecek bir şey yoksa buton da konmaz.' },
     { topic: 'Hata hâli', text: 'Kendi hata hâli yoktur. İçerik gelemezse panelin içine bir cümle yazılır.' },
   ],
   motion: {
     story: 'Default',
     moments: [
-      { when: 'Açılınca', what: 'Butonun tarafından 16 px yol alarak gelir ve belirir.', tokens: ['motion.open', 'motion.fade'] },
-      { when: 'Kapanınca', what: 'Geldiği yere daha hızlı döner.', tokens: ['motion.close', 'motion.fade'] },
+      { when: 'Açılınca', what: 'Bağlı olduğu butondan büyür ve belirir.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Kapanınca', what: 'Butona doğru daha hızlı küçülür. Açılırken kapatılırsa bulunduğu yerden döner.', tokens: ['motion.close', 'motion.fade'] },
       { when: 'Dar pencerede', what: 'Alttan yükselir, başlığından tutulup aşağı çekilince kapanır.', tokens: ['motion.sheet'] },
     ],
   },

@@ -1,8 +1,8 @@
 import { createContext, use, useEffect, useMemo, useRef, useState, type FocusEvent, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { createToastQueue, timing, ToastTexts, useMessages, usePresence, useToastQueue, type ToastActions, type ToastContent, type ToastProps as CoreToastProps, type ToastProviderProps, type ToastQueue } from '@ds/core';
+import { createToastQueue, timing, ToastTexts, useMessages, usePresence, useToastQueue, useMoment, type ToastActions, type ToastContent, type ToastProps as CoreToastProps, type ToastProviderProps, type ToastQueue } from '@ds/core';
+import { AppContext, useApp } from '../AppProvider/context.ts';
 import { Button } from '../Button/Button.tsx';
-import { useEffects } from '../AppProvider/context.ts';
 import { Announce } from '../internal/announce.tsx';
 import { cx } from '../internal/cx.ts';
 import { useDragAway } from '../internal/drag.ts';
@@ -44,7 +44,9 @@ const ToastContext = createContext<ToastActions | null>(null);
 export function useToast(): ToastActions {
   const toast = use(ToastContext);
   if (!toast) throw new Error('useToast: ekranın üstünde ToastProvider yok. Uygulamanın köküne, AppProvider’ın içine bir kez koy.');
-  return toast;
+  // Haberi kök çizer ama çağıran ekran söyler: boyunu, sözünü ve kırmızıya izni onun kitlesi belirler.
+  const { audience } = useApp();
+  return useMemo(() => ({ ...toast, show: (content, options) => toast.show({ audience, ...content }, options) }), [toast, audience]);
 }
 
 /** Haberlerin çizildiği yer. Uygulamanın kökünde, AppProvider'ın içinde bir kez durur. */
@@ -70,6 +72,9 @@ function ToastRegion({ queue }: { queue: ToastQueue<ToastContent> }) {
   const { phase, isMounted, finish } = usePresence(isOpen, reduced ? timing.reduced : timing.close);
   if (held !== current && (isOpen || !isMounted)) setHeld(current);
   useInterrupt(phase === 'closing', finish);
+  const app = useApp();
+  const audience = held?.content.audience ?? app.audience;
+  const scope = useMemo(() => ({ ...app, audience }), [app, audience]);
 
   // Sekme arkadayken haber görülmez, süresi de işlemez.
   useEffect(() => {
@@ -78,17 +83,23 @@ function ToastRegion({ queue }: { queue: ToastQueue<ToastContent> }) {
     return () => document.removeEventListener('visibilitychange', look);
   }, [queue]);
 
-  return held && <ToastSpot key={held.id} content={held.content} isTimed={held.isTimed} closing={phase === 'closing'} queue={queue} />;
+  return (
+    held && (
+      <AppContext value={scope}>
+        <ToastSpot key={held.id} content={held.content} isTimed={held.isTimed} closing={phase === 'closing'} queue={queue} />
+      </AppContext>
+    )
+  );
 }
 
 function ToastSpot({ content, isTimed, closing, queue }: { content: ToastContent; isTimed: boolean; closing: boolean; queue: ToastQueue<ToastContent> }) {
   const messages = useMessages(ToastTexts);
-  const effects = useEffects();
+  const moment = useMoment();
   const layer = useLayer();
   const said = useNoticeText(content.tone ?? 'neutral', content.title, content.description);
   const cameFrom = useRef<Element | null>(null);
-  const sound = useRef(effects.sound);
-  useEffect(() => sound.current('notification'), []);
+  const arrived = useRef(moment);
+  useEffect(() => void arrived.current('notice'), []);
 
   // Klavyeyle ve ekran okuyucuyla habere ulaşmak zaman alır: içinde iş olan haber kapatılana kadar durur (WCAG 2.2.1).
   // Uygulama kendi süresini verdiyse o geçerlidir.

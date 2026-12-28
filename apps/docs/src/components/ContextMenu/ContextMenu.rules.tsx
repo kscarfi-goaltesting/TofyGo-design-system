@@ -6,7 +6,7 @@ import type { RuleExamples } from '../../doc.ts';
 const onPress = () => {};
 const rename: MenuEntry = { id: 'rename', label: 'Rename', icon: EditIcon, onPress };
 const send: MenuEntry = { id: 'send', label: 'Send report', icon: SendIcon, onPress };
-const remove: MenuEntry = { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress };
+const remove: MenuEntry = { id: 'delete', label: 'Delete class', icon: TrashIcon, tone: 'danger', onPress };
 const row = (name: string, label: string, note: string) => (
   <Stack key={name} gap="none">
     <ContextMenu label={label} items={[rename, remove]}>

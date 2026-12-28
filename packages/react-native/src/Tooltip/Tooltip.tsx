@@ -32,7 +32,7 @@ export function Tooltip({ content, children, label, placement = 'top', testID, s
       title={content}
       placement={placement}
       stay
-      still
+      quick
       width={t.tooltip.width}
       padding={0}
       style={[{ width: 'auto', maxWidth: t.tooltip.width, borderRadius: t.tooltip.radius, borderColor: t.tooltip.fill, backgroundColor: t.tooltip.fill }, preview && { alignSelf: 'flex-start' }, style]}

@@ -60,4 +60,16 @@ describe('Dialog', () => {
     expect(focused()).toBe('ask');
     focus.mockRestore();
   });
+
+  it('kapanırken son göründüğü hâliyle gider: aynı anda temizlenen seçim başlığını değiştirmez', async () => {
+    const at = (open: boolean, count: number) => <Dialog open={open} onOpenChange={() => {}} title={`Give a task to ${count} children`} actions={<Button>{`Send to ${count}`}</Button>} />;
+    const { getByText, queryByText, update } = await render(at(true, 2), { audience: 'adult' });
+    await waitFor(() => expect(getByText('Give a task to 2 children', hidden)).toBeTruthy());
+    await update(at(false, 6));
+    expect(getByText('Give a task to 2 children', hidden)).toBeTruthy();
+    expect(getByText('Send to 2', hidden)).toBeTruthy();
+    await waitFor(() => expect(queryByText(/Give a task/, hidden)).toBeNull());
+    await update(at(true, 6));
+    await waitFor(() => expect(getByText('Give a task to 6 children', hidden)).toBeTruthy());
+  });
 });

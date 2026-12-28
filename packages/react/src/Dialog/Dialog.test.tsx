@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { configure } from 'vitest-browser-react/pure';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Dialog, type DialogProps } from './Dialog.tsx';
@@ -115,5 +116,84 @@ describe('Dialog', () => {
     await expect.element(page.getByRole('button', { name: 'Keep class' })).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     expect(remove).not.toHaveBeenCalled();
+  });
+
+  it('kapanırken son göründüğü hâliyle gider: aynı anda temizlenen seçim başlığını değiştirmez', async () => {
+    const at = (open: boolean, count: number) => (
+      <Dialog open={open} onOpenChange={() => {}} title={`Give a task to ${count} children`} actions={<Button>{`Send to ${count}`}</Button>}>
+        {count === 2 && <p>Ada and Ece</p>}
+      </Dialog>
+    );
+    const { update } = await render(at(true, 2), { audience: 'adult' });
+    await expect.element(page.getByRole('dialog')).toBeVisible();
+    const leaving = document.querySelector('.ds-overlay')!;
+    await expect.poll(() => leaving.getAnimations({ subtree: true }).length).toBe(0);
+    await update(at(false, 6));
+    expect(leaving.hasAttribute('data-exiting')).toBe(true);
+    expect(leaving.textContent).toContain('Give a task to 2 children');
+    expect(leaving.textContent).toContain('Ada and Ece');
+    expect(leaving.textContent).toContain('Send to 2');
+    await expect.poll(() => document.querySelector('.ds-overlay')).toBeNull();
+    await update(at(true, 6));
+    await expect.element(page.getByRole('dialog', { name: 'Give a task to 6 children' })).toBeVisible();
+  });
+
+  it('kapanırken ikinci Enter işi yinelemez', async () => {
+    const save = vi.fn();
+    function Save() {
+      const [open, setOpen] = useState(true);
+      const finish = () => {
+        save();
+        setOpen(false);
+      };
+      return <Dialog open={open} onOpenChange={setOpen} title="Save the class?" actions={<Button onPress={finish}>Save</Button>} />;
+    }
+    await render(<Save />, { audience: 'adult' });
+    const layer = document.querySelector('.ds-overlay')!;
+    const moving = () => layer.getAnimations({ subtree: true });
+    await expect.poll(() => moving().length).toBe(0);
+    (page.getByRole('button', { name: 'Save' }).element() as HTMLElement).focus();
+    // Kapanış, ikinci basış gelene kadar yarıda durur: makinenin hızı sonucu değiştirmez.
+    const held = new MutationObserver(() => moving().forEach((motion) => motion.pause()));
+    held.observe(layer, { attributes: true, attributeFilter: ['data-exiting'] });
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(() => layer.hasAttribute('data-exiting')).toBe(true);
+    await userEvent.keyboard('{Enter}');
+    expect(save).toHaveBeenCalledTimes(1);
+    held.disconnect();
+    moving().forEach((motion) => motion.play());
+    await expect.poll(() => layer.isConnected).toBe(false);
+  });
+
+  it.each([false, true])('açan satır silinince odak kalan listeye geçer (geliştirme kipi: %s)', async (reactStrictMode) => {
+    configure({ reactStrictMode });
+    try {
+      function Classes() {
+        const [rows, setRows] = useState(['Class 4B', 'Class 5A']);
+        const [open, setOpen] = useState(false);
+        const remove = () => {
+          setOpen(false);
+          setRows(['Class 5A']);
+        };
+        return (
+          <section data-testid="classes">
+            {rows.map((row) => (
+              <p key={row}>
+                <Button onPress={() => setOpen(true)}>{`Delete ${row}`}</Button>
+              </p>
+            ))}
+            <Dialog open={open} onOpenChange={setOpen} title="Delete Class 4B?" actions={<Button onPress={remove}>Delete it</Button>} />
+          </section>
+        );
+      }
+      await render(<Classes />, { audience: 'adult' });
+      await userEvent.keyboard('{Tab}{Enter}');
+      await expect.element(dialog()).toBeVisible();
+      await userEvent.click(page.getByRole('button', { name: 'Delete it' }));
+      await expect.element(dialog()).not.toBeInTheDocument();
+      await expect.poll(() => document.activeElement?.getAttribute('data-testid')).toBe('classes');
+    } finally {
+      configure({ reactStrictMode: false });
+    }
   });
 });

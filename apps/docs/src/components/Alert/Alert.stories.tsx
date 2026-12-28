@@ -54,8 +54,8 @@ export const Live: Story = {
     const [saved, setSaved] = useState(false);
     return (
       <Stack>
-        <Button variant="secondary" onPress={() => setSaved(true)}>
-          Save the word
+        <Button variant="secondary" onPress={() => setSaved(!saved)}>
+          {saved ? 'Take it out' : 'Save the word'}
         </Button>
         {saved && (
           <Alert {...args} live tone="correct" title="Saved to your notebook">
@@ -82,33 +82,33 @@ export const Overview: Story = {
           <Alert tone="not-yet" title="One word to go">
             Pick one more word first.
           </Alert>
-          <AdultOnly>
-            <Alert
-              tone="danger"
-              title="Your changes are not saved"
-              action={
-                <Button variant="quiet" size="sm">
-                  Save again
-                </Button>
-              }
-            >
-              The connection stopped halfway. Everything you wrote is still here.
-            </Alert>
-          </AdultOnly>
+          <Alert
+            icon={MicrophoneOffIcon}
+            title="Your microphone is off"
+            action={
+              <Button variant="quiet" size="sm">
+                Try again
+              </Button>
+            }
+          >
+            You can still listen and read.
+          </Alert>
         </Stack>
       </Stack>
-      <Alert
-        icon={MicrophoneOffIcon}
-        title="Your microphone is off"
-        action={
-          <Button variant="quiet" size="sm">
-            Try again
-          </Button>
-        }
-      >
-        You can still listen and read.
-      </Alert>
       <Alert title="Lessons work without internet" />
+      <AdultOnly>
+        <Alert
+          tone="danger"
+          title="Your changes are not saved"
+          action={
+            <Button variant="quiet" size="sm">
+              Save again
+            </Button>
+          }
+        >
+          The connection stopped halfway. Everything you wrote is still here.
+        </Alert>
+      </AdultOnly>
       <Card>
         <Stack>
           <Heading level={3}>Weekly report</Heading>

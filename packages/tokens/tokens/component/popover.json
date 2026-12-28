@@ -4,16 +4,10 @@
     "width": {
       "$type": "dimension",
       "sm": {
-        "$value": {
-          "value": 280,
-          "unit": "px"
-        }
+        "$value": "{ref.size.280}"
       },
       "md": {
-        "$value": {
-          "value": 360,
-          "unit": "px"
-        }
+        "$value": "{ref.size.360}"
       }
     },
     "padding": {

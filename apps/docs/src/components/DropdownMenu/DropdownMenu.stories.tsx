@@ -1,5 +1,5 @@
-import type { MenuEntry } from '@ds/core';
-import { menuSizes } from '@ds/core';
+import { useState } from 'react';
+import { menuSizes, type MenuEntry } from '@ds/core';
 import { ChevronDownIcon, DownloadIcon, EditIcon, PrinterIcon, SendIcon, TrashIcon } from '@ds/icons';
 import { Button, DropdownMenu, Grid, OverlayPreview, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
@@ -9,7 +9,7 @@ const items: MenuEntry[] = [
   { id: 'rename', label: 'Rename', icon: EditIcon, onPress },
   { id: 'send', label: 'Send to parents', icon: SendIcon, onPress },
   { id: 'print', label: 'Print', icon: PrinterIcon, onPress, disabled: true },
-  { id: 'delete', label: 'Delete', icon: TrashIcon, tone: 'danger', onPress },
+  { id: 'delete', label: 'Delete this report', icon: TrashIcon, tone: 'danger', onPress },
 ];
 const view: MenuEntry[] = [
   { type: 'heading', id: 'show', label: 'Show' },
@@ -40,8 +40,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-/** Açılıp kapanan seçimler. Satıra basınca menü açık kalır. */
-export const Choices: Story = { args: { trigger: list, label: 'View', items: view } };
+/** Açılıp kapanan seçimler. Satıra basınca işareti değişir, menü açık kalır. */
+export const Choices: Story = {
+  args: { trigger: list, label: 'View', items: view },
+  render: function Choices(args) {
+    const [on, setOn] = useState<readonly string[]>(['names']);
+    const flip = (id: string) => setOn(on.includes(id) ? on.filter((other) => other !== id) : [...on, id]);
+    return <DropdownMenu {...args} items={view.map((item) => ('selected' in item ? { ...item, selected: on.includes(item.id), onPress: () => flip(item.id) } : item))} />;
+  },
+};
 
 /** Boylar, bölümler, seçimler, kapalı satır ve silme maddesi. */
 export const Overview: Story = {

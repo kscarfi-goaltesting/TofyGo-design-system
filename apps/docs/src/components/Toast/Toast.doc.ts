@@ -25,11 +25,12 @@ export default {
   ],
   behavior: [
     { topic: 'Kurulum', text: '`ToastProvider` uygulamanın kökünde bir kez durur. Haber `useToast().show(...)` ile verilir.' },
-    { topic: 'Yer', text: 'Ekranın üstünde, ortada durur. Ana buton her zaman alttadır, haber onu örtmez.' },
+    { topic: 'Yer', text: 'Ekranın üstünde, ortada durur. Telefonda ana buton alttadır, haber onu örtmez. Geniş ekranda da ortadadır: sağ üstte sayfanın ana butonu durur, pencere kapanınca odak ona döner.' },
     { topic: 'Süre', text: 'Altı saniye. Dokunurken, üstündeyken ya da odaktayken beklenir. `duration` verilirse o geçerlidir.' },
     { topic: 'İçinde iş varsa', text: 'Web’de kapatılana kadar durur. Native’de on saniye durur, ekran okuyucu açıkken o da kapanmaz.' },
     { topic: 'Sıra', text: 'Aynı anda tek haber görünür, öbürleri sırada bekler. Aynı kimlikle verilen haber yerinde yenilenir.' },
     { topic: 'Kapatma', text: 'Kapat butonu, Esc ya da yukarı itmek kapatır.' },
+    { topic: 'Kitle', text: 'Haber, onu çağıran ekranın kitlesiyle görünür. Yetişkin ekranından gelen büyük yazılmaz, çocuk ekranında kırmızı haber uyarır.' },
     { topic: 'Pencere açıkken', text: 'Haber en üstteki pencerenin üstünde görünür. Pencere kapanınca süresi baştan başlamadan sayfada kalır.' },
     { topic: 'React dışından', text: '`createToastQueue()` ile açılan sıra `queue` olarak verilir; haber bir servis dosyasından da gösterilir.' },
     { topic: 'Dar kap', text: 'Ekranın iki kenarından içeride durur, iş butonu yazının altına iner.' },
@@ -41,7 +42,8 @@ export default {
     story: 'Live',
     moments: [
       { when: 'Gelince', what: 'Yukarıdan iner ve belirir.', tokens: ['motion.open', 'motion.fade'] },
-      { when: 'Gidince', what: 'Yukarı çıkar ve solar.', tokens: ['motion.close', 'motion.fade'] },
+      { when: 'Gidince', what: 'Yukarı çıkar ve solar. İnerken kapatılırsa bulunduğu yerden döner.', tokens: ['motion.close', 'motion.fade'] },
+      { when: 'Sırada haber varsa', what: 'Öndeki gidince sıradaki yukarıdan iner. İki haber üst üste durmaz.', tokens: ['motion.open', 'motion.fade'] },
       { when: 'Parmakla itince', what: 'Parmağı izler. Üçte biri gittiyse kapanır, yoksa yerine döner.', tokens: ['motion.open'] },
       { when: 'Azaltılmış harekette', what: 'Kaymaz, yerinde belirir ve solar.', tokens: ['motion.fade'] },
     ],

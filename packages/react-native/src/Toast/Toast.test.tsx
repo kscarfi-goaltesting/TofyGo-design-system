@@ -1,11 +1,13 @@
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, StyleSheet } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
-import { createToastQueue, type ToastContent } from '@ds/core';
+import { createToastQueue, resetWarnings, type ToastContent } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import type { TestInstance } from 'test-renderer';
 import { escapeOf } from '../../test/escape-of.ts';
 import { render } from '../../test/render.tsx';
+import { AppProvider } from '../AppProvider/AppProvider.tsx';
 import { Button } from '../Button/Button.tsx';
 import { Dialog } from '../Dialog/Dialog.tsx';
 import { pickStage, putLayer, type StageLayer } from '../internal/toast-stage.ts';
@@ -48,11 +50,11 @@ describe('Toast', () => {
 
   it('gösterilince belirir, okuyucuya söylenir ve ses verir; kapatınca gider', async () => {
     const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => {});
-    const { getByRole, getByText, queryByText, onSound } = await render(<ToastProvider><Save /></ToastProvider>);
+    const { getByRole, getByText, queryByText, play } = await render(<ToastProvider><Save /></ToastProvider>);
     await user.press(getByRole('button', { name: 'Save' }));
     expect(getByText('Report saved')).toBeTruthy();
     expect(say).toHaveBeenCalledWith('Done: Report saved', { queue: true });
-    expect(onSound).toHaveBeenCalledWith('notification');
+    expect(play).toHaveBeenCalledWith('notice');
     await user.press(getByRole('button', { name: 'Close' }));
     await waitFor(() => expect(queryByText('Report saved')).toBeNull());
     say.mockRestore();
@@ -82,6 +84,28 @@ describe('Toast', () => {
     expect(pause).not.toHaveBeenCalled();
   });
 
+  it('kitlesini çağıran ekrandan alır: çocuk ekranından gelen kırmızı haber uyarır, yetişkininki uyarmaz', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const failed = { title: 'The report was not saved', tone: 'danger' } as const;
+    for (const [root, screen, warned] of [['adult', 'child', 1], ['child', 'adult', 0]] as const) {
+      resetWarnings();
+      warn.mockClear();
+      const { getByRole, getByText, unmount } = await render(
+        <ToastProvider>
+          <AppProvider audience={screen}>
+            <Save content={failed} />
+          </AppProvider>
+        </ToastProvider>,
+        { audience: root },
+      );
+      await user.press(getByRole('button', { name: 'Save' }));
+      expect(StyleSheet.flatten(getByText(failed.title).props.style).fontSize).toBe(getTokens({ audience: screen }).notice.type.title.fontSize);
+      expect([root, screen, warn.mock.calls.length]).toEqual([root, screen, warned]);
+      await unmount();
+    }
+    warn.mockRestore();
+  });
+
   it('yukarı itilince gider', async () => {
     const { getByText } = await render(<ToastProvider queue={queue}><Text>Page</Text></ToastProvider>);
     await act(async () => void queue.show({ title: 'Report saved' }, { duration: null }));
@@ -105,7 +129,7 @@ describe('Toast', () => {
   it('ekrandayken pencere açılıp kapanınca yer değiştirir; süresi, sesi ve cümlesi baştan başlamaz', async () => {
     const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => {});
     say.mockClear();
-    const { getByText, queryByText, update, onSound } = await render(layered(queue, false));
+    const { getByText, queryByText, update, play } = await render(layered(queue, false));
     await act(async () => void queue.show({ title: 'Report saved' }, { duration: 1500 }));
     expect(windowOf(getByText('Report saved'))).toBeNull();
     await wait(400);
@@ -114,7 +138,7 @@ describe('Toast', () => {
     await update(layered(queue, false));
     await wait(400);
     expect(windowOf(getByText('Report saved'))).toBeNull();
-    expect(onSound.mock.calls).toEqual([['notification']]);
+    expect(play.mock.calls).toEqual([['notice']]);
     expect(say.mock.calls.filter(([text]) => text === 'Report saved')).toHaveLength(1);
     await wait(1200);
     expect(queryByText('Report saved')).toBeNull();

@@ -26,7 +26,8 @@ describe('Sheet', () => {
     const { getByRole, getByText, getByTestId } = await render(words(onOpenChange));
     await waitFor(() => expect(getByRole('heading', { name: 'New words', ...hidden })).toBeTruthy());
     expect(getByText('suitcase, ticket, map', hidden)).toBeTruthy();
-    expect(getByTestId('words', hidden)).toHaveStyle({ maxHeight: '50%' });
+    // Parmağı izleyen kutu panelin boyudur.
+    expect(getByTestId('words', hidden).parent).toHaveStyle({ maxHeight: '50%' });
     await user.press(getByRole('button', { name: 'Close', ...hidden }));
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });

@@ -33,7 +33,9 @@ export default {
   ],
   motion: {
     story: 'Default',
-    moments: [{ when: 'Açılınca ve kapanınca', what: 'Yerinde belirir ve silinir. Yol almaz.', tokens: ['motion.fade'] }],
+    moments: [
+      { when: 'Açılınca ve kapanınca', what: 'Butonuna bakan kenarından büyür ve belirir. Kapanınca oraya doğru küçülür.', tokens: ['motion.close', 'motion.fade'] },
+    ],
   },
   writing: {
     rules: ['Tek cümle yazılır, sonuna nokta konur.', 'Butonun adı balonda yinelenmez.'],

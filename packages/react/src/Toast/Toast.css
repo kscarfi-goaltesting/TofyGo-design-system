@@ -26,16 +26,36 @@
   pointer-events: none;
 }
 
+/* Üstten iner, geldiği yere döner. Geçiş yarıda kesilir: itilen ya da inerken kapatılan haber bulunduğu yerden gider. */
 .ds-toasts__hold {
   display: grid;
   justify-items: center;
   min-inline-size: 0;
   max-inline-size: 100%;
-  transition: transform var(--ds-motion-open);
+  transition:
+    transform var(--_move),
+    opacity var(--ds-motion-fade);
+  --_move: var(--ds-motion-open);
 }
 
 .ds-toasts__hold:where([data-dragging]) {
   transition: none;
+}
+
+.ds-toasts:where([data-exiting]) .ds-toasts__hold {
+  opacity: 0;
+  --_move: var(--ds-motion-close);
+}
+
+.ds-toasts:where([data-exiting]:not([data-motion='reduce'])) .ds-toasts__hold {
+  transform: translateY(-100%);
+}
+
+@starting-style {
+  .ds-toasts__hold {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
 }
 
 /* Yukarı itilince gider: parmak haberin üstündeyken sayfa kaymaz. */
@@ -43,23 +63,6 @@
   pointer-events: auto;
   touch-action: none;
   user-select: none;
-  animation: ds-toast-in var(--ds-motion-open), ds-fade var(--ds-motion-fade);
-}
-
-.ds-toasts:where([data-exiting]) .ds-toast {
-  animation: ds-toast-out var(--ds-motion-close) both, ds-fade-out var(--ds-motion-fade) both;
-}
-
-@keyframes ds-toast-in {
-  from {
-    transform: translateY(-100%);
-  }
-}
-
-@keyframes ds-toast-out {
-  to {
-    transform: translateY(-100%);
-  }
 }
 
 @media (forced-colors: active) {
