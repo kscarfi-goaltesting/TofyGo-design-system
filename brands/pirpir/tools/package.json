@@ -1,0 +1,18 @@
+{
+  "name": "@brand/pirpir-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pırpır'ın çizimlerini, seslerini ve titreşimini üreten araç. Yayımlanmaz, uygulama kullanmaz. `ses` için ffmpeg gerekir.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "generate:art": "node build.ts cizim",
+    "generate:sound": "node build.ts ses",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "playwright": "catalog:",
+    "typescript": "catalog:"
+  }
+}

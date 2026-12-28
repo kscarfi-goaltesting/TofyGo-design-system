@@ -1,0 +1,33 @@
+{
+  "$description": "Yazı yüzleri. `source` özgün dosyayı gösterir (fonts/ klasörüne göre), `axes` değişken fontta sabitlenen eksendir.",
+  "faces": [
+    {
+      "file": "Gabarito-Bold",
+      "family": "Gabarito",
+      "weight": 700,
+      "source": "source/Gabarito.ttf",
+      "axes": {
+        "wght": 800
+      }
+    },
+    {
+      "file": "Nunito-Regular",
+      "family": "Nunito",
+      "weight": 400,
+      "source": "source/Nunito.ttf",
+      "axes": {
+        "wght": 400
+      }
+    },
+    {
+      "file": "Nunito-Bold",
+      "family": "Nunito",
+      "weight": 700,
+      "source": "source/Nunito.ttf",
+      "axes": {
+        "wght": 700
+      }
+    }
+  ],
+  "licence": "Gabarito: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL\nNunito: This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL"
+}
