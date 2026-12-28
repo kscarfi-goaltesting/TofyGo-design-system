@@ -441,6 +441,8 @@ export const ReportCard: Messages['ReportCard'] = { nextStep: 'Sıradaki adım',
 
 export const ReportBars: Messages['ReportBars'] = { loading: 'Sayılar yükleniyor', empty: 'Çubuklar ilk dersten sonra dolar.' };
 
+export const FoldCard: Messages['FoldCard'] = { change: 'Değiştir', changeLabel: (label) => `Değiştir: ${label}` };
+
 export const CopyButton: Messages['CopyButton'] = { copied: 'Kopyalandı', failed: 'Kopyalanamadı. Yazıyı seçip kopyala.' };
 
 export const Form: Messages['Form'] = {
@@ -538,5 +540,5 @@ export const turkish: Messages = {
   SpeakButton, WordCard, FlashCard, MemoryTile, MatchPair, LetterTile, SpellRow, HiddenObject, GameCard, SkillProgress, TaskStars, Stamp,
   PassportPage, JourneyMap, VisitedDays, InkCounter, CharacterStage, SpeechBubble, Celebration, LoadingState, OfflineState, DayDone, ParentGate,
   ReportCard, ReportBars, CopyButton, Form, ErrorSummary, MultiSelect, FilterBar, DateRangePicker, AlertDialog, CoachMark, Timestamp, Timeline,
-  QRCode, SoundSettings, SoundWelcome,
+  QRCode, SoundSettings, SoundWelcome, FoldCard,
 };

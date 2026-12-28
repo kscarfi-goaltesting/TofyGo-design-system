@@ -63,17 +63,17 @@
   content: '';
 }
 
-/* Son harfin arkasındaki aralık başa da konur: yazı kodun tam ortasında durur. */
+/* Son harfin arkasındaki aralık başa da konur: yazı kodun tam ortasında durur. Yanlarda payın yarısı yeter: kısa kod dar telefonda da bölünmez. */
 .ds-qrcode__caption {
   padding-block-end: var(--_padding);
-  padding-inline: calc(var(--_padding) + var(--ds-qrcode-tracking)) var(--_padding);
+  padding-inline: calc(var(--_padding) / 2 + var(--ds-qrcode-tracking)) calc(var(--_padding) / 2);
   overflow-wrap: break-word;
   user-select: all;
   text-align: center;
   text-wrap: balance;
   font: var(--_type);
   letter-spacing: var(--ds-qrcode-tracking);
-  --ds-inset: calc(2 * var(--_padding) + var(--ds-qrcode-tracking));
+  --ds-inset: calc(var(--_padding) + var(--ds-qrcode-tracking));
 }
 
 @media (forced-colors: active) {

@@ -58,6 +58,7 @@ export const ways: Readonly<Record<string, Way>> = {
   Fieldset: { screen: 'FamilyAccount', story: 'offline', when: 'Kurulumun ilk adımında durur.' },
   FileUpload: { press: ['Files'], when: '“Files” sekmesinde durur.' },
   FlashCard: { screen: 'Games', press: ['Flashcards'], when: '“Flashcards” oyununda durur.' },
+  FoldCard: { screen: 'ClassForm', story: 'saved', when: 'Sınıf kaydedilince form buraya katlanır, altında katılma kodu durur.' },
   Footer: { screen: 'FamilyAccount', story: 'web-page', when: 'Web sitesinde sayfanın sonunda durur.' },
   Grid: { press: ['Tasks'], wide: true, when: '“Tasks” sekmesinde takvimi ve iki kartı dizer.' },
   HiddenObject: { screen: 'Games', press: ['Hidden Objects'], when: '“Hidden Objects” oyununda durur.' },

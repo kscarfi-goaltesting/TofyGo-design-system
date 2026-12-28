@@ -36,7 +36,7 @@ export function Form({ label, children, actions, validate, onSubmit, errors, pha
     if (missed > 0) goToFirst();
   }, [missed]);
 
-  const said = { idle: undefined, saving: savingMessage ?? messages.saving, saved: savedMessage ?? messages.saved, failed: failedMessage ?? messages.failed }[phase];
+  const said = { idle: undefined, saving: savingMessage ?? messages.saving, saved: savedMessage ?? messages.saved, failed: failedMessage ?? messages.failed }[phase] || undefined;
   const turn = useFresh(said);
   const shown = useRef(false);
   useAnnounce(said, shown);

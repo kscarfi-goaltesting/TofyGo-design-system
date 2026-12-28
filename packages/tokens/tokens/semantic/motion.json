@@ -114,6 +114,14 @@
       },
       "$description": "Alt panel"
     },
+    "fold": {
+      "$value": {
+        "duration": "{ref.duration.360}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Dolu kart tek satıra katlanır, satır karta açılır"
+    },
     "progress": {
       "$value": {
         "duration": "{ref.duration.360}",

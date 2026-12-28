@@ -2331,6 +2331,24 @@
       "note": "Zemini her temada beyazdır. Altında elle yazılacak kod durur. Ürettiği kod testte ayrı bir okuyucuyla geri okunur."
     },
     {
+      "name": "FoldCard",
+      "list": "E",
+      "group": "Veri ve içerik",
+      "layer": "composite",
+      "web": "`div`, `inert`",
+      "native": "`View`, `onLayout`",
+      "audience": [
+        "adult"
+      ],
+      "sizes": [],
+      "states": [
+        "open",
+        "closing"
+      ],
+      "motion": "Boy `flow` 360 ms ile kayar. Giden yüz 150 ms solar, gelen onun ardından belirir",
+      "note": "Bitince tek satıra katlanan kart: özet ve \"Change\". Altındaki kart kenarına tutunur."
+    },
+    {
       "name": "QuestionHeader",
       "list": "D",
       "group": "Soru",

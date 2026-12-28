@@ -60,6 +60,12 @@ export const PullToRefresh = {
 
 export const Toolbar = { more: 'More actions' };
 
+export const FoldCard = {
+  change: 'Change',
+  /** Butonun okunuşu: neyin değişeceğini de söyler. */
+  changeLabel: (label: string) => `Change ${label}`,
+};
+
 export const CopyButton = {
   copied: 'Copied',
   /** Butonun yanında görünür: yazı elle de alınabilir. */
@@ -647,7 +653,7 @@ export const english = {
   SpeakButton, WordCard, FlashCard, MemoryTile, MatchPair, LetterTile, SpellRow, HiddenObject, GameCard, SkillProgress, TaskStars, Stamp,
   PassportPage, JourneyMap, VisitedDays, InkCounter, CharacterStage, SpeechBubble, Celebration, LoadingState, OfflineState, DayDone, ParentGate,
   ReportCard, ReportBars, CopyButton, Form, ErrorSummary, MultiSelect, FilterBar, DateRangePicker, AlertDialog, CoachMark, Timestamp, Timeline,
-  QRCode, SoundSettings, SoundWelcome,
+  QRCode, SoundSettings, SoundWelcome, FoldCard,
 };
 
 /** Hazır metinlerin tipi. Her dil aynı anahtarları taşır. */

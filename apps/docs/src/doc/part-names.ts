@@ -214,6 +214,7 @@ const names: Record<string, string> = {
   stop: 'Durak',
   stops: 'Duraklar',
   suffix: 'Birim',
+  summary: 'Özet',
   switch: 'Anahtar',
   tab: 'Sekme',
   tag: 'Etiket',

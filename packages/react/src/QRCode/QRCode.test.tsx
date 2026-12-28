@@ -94,6 +94,15 @@ describe('QRCode', () => {
     expect(await width('lg', 160)).toBe(160);
   });
 
+  it('kısa kod 320 px telefonun kartında da tek satırda kalır', async () => {
+    const { container } = await render(
+      <div style={{ width: 224 }}>
+        <QRCode size="lg" value="https://example.com/join/4B" label="Scan to join Class 4B" caption="RIVER 27" />
+      </div>,
+    );
+    expect(container.querySelector('.ds-qrcode__caption .ds-whole')!.getClientRects()).toHaveLength(1);
+  });
+
   it('uzun alt yazı kartın içinde kalır', async () => {
     const { container } = await render(<QRCode value={link} label={label} size="sm" caption="example.com/join/RIVERBANK-27" />, adult);
     await document.fonts.ready;

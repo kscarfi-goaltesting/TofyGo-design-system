@@ -31,7 +31,7 @@ export interface FormProps extends CommonProps {
   phase?: FormPhase | undefined;
   /** Kaydedilirken görünen söz: "Sending the code…". Verilmezse "Saving…" */
   savingMessage?: string | undefined;
-  /** Kaydedilince görünen söz. Verilmezse "Saved." */
+  /** Kaydedilince görünen söz. Verilmezse "Saved." Sonucu ekranın kendisi söylüyorsa boş verilir: söz çıkmaz. */
   savedMessage?: string | undefined;
   /** Kaydedilemeyince görünen cümle. Verilmezse hazır metin. */
   failedMessage?: string | undefined;

@@ -315,7 +315,9 @@ export function screens(): Screen[] {
       const own = `${base}${name}/${name}${platform}.stories.tsx`;
       return existsSync(own) ? [...readFileSync(own, 'utf8').matchAll(/(?:\/\*\* ([^\n]*?) \*\/\n)?export const (\w+)/g)].map(([, text, story]) => ({ id: `ekranlar-${id}--${kebab(story!)}`, name: story!, text: text ?? '', web, native })) : [];
     });
-    const text = new RegExp(`/\\*\\* ([^\\n]*?) \\*/\\nexport function ${name}\\b`).exec(readFileSync(file, 'utf8'))?.[1] ?? '';
+    // Ekranın üstündeki açıklama sayfanın da açıklamasıdır; bir satır da olabilir, birkaç satır da.
+    const text = new RegExp(`/\\*\\*((?:(?!\\*/)[^])*)\\*/\\nexport function ${name}\\b`).exec(readFileSync(file, 'utf8'))?.[1]?.replace(/\s*\n\s*\*?\s*/g, ' ').trim();
+    if (!text) throw new Error(`${file}: ${name} bileşeninin üstünde açıklama yok, kitaptaki sayfası açıklamasız kalırdı.`);
     const phone = readFileSync(`${base}${name}/${name}.doc.ts`, 'utf8').includes("device: 'phone'");
     return [{ id, title, story: stories[0]!.id, file, text, phone, stories }];
   });
@@ -328,12 +330,17 @@ const storyNames: Record<string, string> = {
   NotYet: 'Henüz değil',
   Loading: 'Yüklenirken',
   Offline: 'Bağlantı yokken',
+  EmptyMap: 'Boş harita',
   FirstOpen: 'İlk açılış',
   FirstVisit: 'İlk ziyaret',
+  FullClass: 'Kalabalık sınıf',
   LastStep: 'Son adım',
+  LongSentence: 'Uzun cümle',
   NewClass: 'Yeni sınıf',
+  NotLoaded: 'Ekran açılmayınca',
   QuietWeek: 'Sessiz hafta',
   Refreshed: 'Aşağı çekince yenilenir',
+  Saved: 'Kaydedilmiş sınıf',
   Swipe: 'Satır kaydırılır',
   WithKeyboard: 'Klavye açıkken',
   WebPage: 'Web sitesinde',

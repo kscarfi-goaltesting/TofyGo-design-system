@@ -31,6 +31,7 @@ export default {
     { topic: 'Kendi kurduğun alan', text: '`useFormError(name, focus, label)` hatayı verir, odağı ve listedeki adı bağlar.' },
     { topic: 'Kayıt sürerken', text: '`onSubmit` bir Promise dönerse buton bekler ve ikinci basış kaydı yinelemez. Alanlar açık kalır, yazılan kaybolmaz.' },
     { topic: 'Kaydederken yazan söz', text: '"Saving…" yazar. İş kaydetmek değilse `savingMessage` ne yapıldığını söyler: "Sending the code…".' },
+    { topic: 'Sonucu ekran söylüyorsa', text: 'Kaydedilen form katlanıyor ya da yerini başka bir ekrana bırakıyorsa `savedMessage=""` verilir. Sonucu gelen parça duyurur.' },
     { topic: 'Kapalı bölümdeki alan', text: 'Hatalı alan kapalı bir `Accordion` ya da `Collapsible` içindeyse bölüm kendiliğinden açılır, sonra alana gidilir.' },
     { topic: 'Sunucunun hatası', text: '`onSubmit` hatayı döndürebilir: `return { code: \'This code is taken.\' }`. Hata durum olarak geliyorsa `errors` verilir.' },
     { topic: 'Zorunlu alan', text: 'Web’de `required` yazılan ama boş kalan alan `validate` olmadan da bulunur. Native’de `required` yoktur, `validate` yazılır.' },
