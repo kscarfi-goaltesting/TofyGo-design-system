@@ -1,4 +1,6 @@
-import { Card, ReportBars, Stack } from '@ds/ui';
+import { useState } from 'react';
+import type { ReportBarsProps } from '@ds/core';
+import { Card, List, ListItem, ReportBars, Stack } from '@ds/ui';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const looksAgain = [
@@ -50,31 +52,70 @@ export const LongLabels: Story = {
     ],
   },
 };
-/** Her iş bir pati izi: sayı küçükken saymak, çubuğu ölçmekten kolaydır. */
-export const Emblems: Story = {
-  args: {
-    caption: 'Tasks finished this week, Deniz',
-    marks: 'emblem',
-    max: 5,
-    items: [
-      { id: 'reading', label: 'Reading', value: 5 },
-      { id: 'listening', label: 'Listening', value: 4 },
-      { id: 'speaking', label: 'Speaking', value: 3 },
-      { id: 'writing', label: 'Writing', value: 0 },
-    ],
+const tasks: Partial<ReportBarsProps> = {
+  caption: 'Tasks finished this week, Deniz',
+  max: 5,
+  items: [
+    { id: 'reading', label: 'Reading', value: 5 },
+    { id: 'listening', label: 'Listening', value: 4 },
+    { id: 'speaking', label: 'Speaking', value: 3 },
+    { id: 'writing', label: 'Writing', value: 0 },
+  ],
+};
+/** Her iş küçük bir kare: sayı küçükken saymak, çubuğu ölçmekten kolaydır. Boş kareler ölçeği gösterir. */
+export const Count: Story = { args: { ...tasks, marks: 'count' } };
+/** Her iş bir amblem. Amblem markanın imzasıdır, sayı birimi değildir: yeni ekranda `count` seçilir. */
+export const Emblems: Story = { args: { ...tasks, marks: 'emblem' } };
+
+const asked: Partial<ReportBarsProps> = {
+  caption: 'Children who asked to listen or read again',
+  items: [
+    { id: 'context', label: 'Words in context', value: 5 },
+    { id: 'main', label: 'Main idea', value: 3 },
+    { id: 'between', label: 'Between the lines', value: 2 },
+  ],
+};
+const names: Record<string, string[]> = { context: ['Alya', 'Beren', 'Cem', 'Ece', 'Kaan'], main: ['Ada', 'Defne', 'Umut'], between: ['Beren', 'Naz'] };
+const Asked = ({ id }: { id: string }) => (
+  <List label="Children">
+    {names[id]!.map((name) => (
+      <ListItem key={name} size="sm" title={name} />
+    ))}
+  </List>
+);
+/** Satıra basılınca adları yandaki parça gösterir. Biri her zaman seçilidir: o parça boş kalmaz. */
+export const Selecting: Story = {
+  args: asked,
+  render: function Render(args) {
+    const [id, setId] = useState<string | null>('context');
+    return (
+      <Stack gap="md">
+        <ReportBars {...args} selected={id} onSelectedChange={setId} />
+        <Asked id={id!} />
+      </Stack>
+    );
+  },
+};
+/** Yanda yer yoksa ayrıntı satırın altında açılır. Yeniden basınca kapanır. */
+export const Opening: Story = {
+  args: asked,
+  render: function Render(args) {
+    const [id, setId] = useState<string | null>('main');
+    return <ReportBars {...args} selected={id} onSelectedChange={setId} detail={(open) => <Asked id={open} />} />;
   },
 };
 export const Loading: Story = { args: { loading: true } };
 export const Empty: Story = { args: { items: [] } };
 
-/** İki boy, sıfır, eşit en uzun, pati izi, yükleme ve boş hâl. */
+/** İki boy, sıfır, eşit en uzun, sayılan kareler, basılan satırlar, yükleme ve boş hâl. */
 export const Overview: Story = {
   render: (args) => (
     <Stack gap="xl" align="stretch">
       <ReportBars {...args} />
       <ReportBars {...args} {...Equal.args} size="lg" />
-      <ReportBars {...args} {...Emblems.args} />
-      <ReportBars {...args} {...Emblems.args} size="lg" />
+      <ReportBars {...args} {...Count.args} />
+      <ReportBars {...args} {...Count.args} size="lg" />
+      <ReportBars {...args} {...asked} selected="context" />
       <ReportBars caption="Class 4B, speaking" items={[]} loading />
       <ReportBars caption="Class 4B, writing" items={[]} />
     </Stack>
