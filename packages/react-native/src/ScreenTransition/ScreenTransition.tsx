@@ -8,6 +8,7 @@ import { useReducedMotion, useApp, useTokens } from '../AppProvider/context.ts';
 import { useFocusWhenSeen } from '../internal/announce.ts';
 import { RowContext, useContainer, useRowItem } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
+import { Leaving } from '../internal/leaving.tsx';
 import { animate, fade, fadeOut, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { EmblemPrint } from '../internal/emblem.tsx';
@@ -92,7 +93,9 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
             {/* Gelen ekranla aynı kutudadır: giden ekran geçişte yeniden kurulmaz, yazısı ve sesi yarıda kesilmez. */}
             <View style={[styles.screen, styles.plain]}>
               <CharacterHoldContext value>
-                <SteadyContext value={isPage ? animate([against.leave, t.motion.screen]) : undefined}>{leaving.children}</SteadyContext>
+                <Leaving>
+                  <SteadyContext value={isPage ? animate([against.leave, t.motion.screen]) : undefined}>{leaving.children}</SteadyContext>
+                </Leaving>
               </CharacterHoldContext>
             </View>
           </Animated.View>
@@ -100,7 +103,9 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
         <Animated.View key={now.key} style={[styles.screen, { opacity: isWalk ? 0 : 1 }, isPage && animate([page.enter, t.motion.screen], [fade, t.motion.fade])]}>
           <View ref={screen} tabIndex={run > 0 ? -1 : undefined} style={[styles.screen, styles.plain]}>
             <CharacterHoldContext value={isWalk}>
-              <SteadyContext value={isPage ? animate([against.enter, t.motion.screen]) : undefined}>{now.children}</SteadyContext>
+              <Leaving when={false}>
+                <SteadyContext value={isPage ? animate([against.enter, t.motion.screen]) : undefined}>{now.children}</SteadyContext>
+              </Leaving>
             </CharacterHoldContext>
           </View>
         </Animated.View>

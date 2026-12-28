@@ -12,6 +12,7 @@ import { announce, moveFocus, useFocusWhenSeen } from '../internal/announce.ts';
 import { RowContext, useRowItem } from '../internal/container.tsx';
 import { Float } from '../internal/float.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
+import { Leaving } from '../internal/leaving.tsx';
 import { Lit, useLitTokens } from '../internal/lit.tsx';
 import type { Path as Way } from '../internal/motion.ts';
 import { useWay } from '../internal/moving.tsx';
@@ -343,11 +344,13 @@ function Balloon({ message, position, action, onPress, onClose, place, placement
         </Text>
         <View style={[styles.end, { columnGap: token.gap, rowGap: t.space.xs }]}>
           {position && <Text style={[token.stepType, { color: token.soft }]}>{position}</Text>}
-          <Apart>
-            <Button variant="secondary" size="sm" onPress={onPress}>
-              {action}
-            </Button>
-          </Apart>
+          <Leaving when={closing}>
+            <Apart>
+              <Button variant="secondary" size="sm" onPress={onPress}>
+                {action}
+              </Button>
+            </Apart>
+          </Leaving>
         </View>
       </View>
       {size && (

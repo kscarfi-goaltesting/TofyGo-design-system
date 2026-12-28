@@ -35,7 +35,8 @@ export function usePress<T extends HTMLElement = HTMLButtonElement>({ onPress, i
       ref: useMergedRef<T>(ref, trigger?.ref as Ref<T> | undefined),
       id: id ?? rest.id,
       onClick: (event: MouseEvent<HTMLElement>) => {
-        if (inactive) {
+        // Ekrandan giden parça da basılmaz: tarayıcı odağı bir sonraki karede bırakır, arada gelen ikinci Enter işi yinelerdi.
+        if (inactive || event.currentTarget.closest('[inert]')) {
           event.preventDefault();
           return;
         }

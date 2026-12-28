@@ -4,6 +4,7 @@ import Animated from 'react-native-reanimated';
 import { useMoment, type MomentName } from '@ds/core';
 import { useTokens } from '../AppProvider/context.ts';
 import { focusRing, isKeyboardFocus } from './focus-ring.tsx';
+import { LeavingContext } from './leaving.tsx';
 import { transition } from './motion.ts';
 import { OpenerContext, rememberPress } from './opener.ts';
 import { useMergedRef } from './refs.ts';
@@ -77,6 +78,7 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, mom
   const moment = useMoment();
   const trigger = useTrigger();
   const around = use(OpenerContext);
+  const leaving = use(LeavingContext);
   const pressedPart = use(PressedPartContext);
   const joint = use(JointContext);
   const [pressed, setPressed] = useState(false);
@@ -94,7 +96,7 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, mom
   const [before, after] = touch?.backward ? [2 * horizontal, 0] : [horizontal, horizontal];
   const box = useRef<HostInstance>(null);
   const press = () => {
-    if (inactive) return;
+    if (inactive || leaving) return;
     if (box.current) rememberPress(box.current, around.current);
     if (pressedPart) pressedPart.current = { box: box.current };
     setPresses((count) => count + 1);
@@ -119,7 +121,7 @@ export function PressBox({ children, onPress, onLongPress, inactive = false, mom
       {...(Platform.OS === 'web' && !focusable && { tabIndex: -1 as const })}
       hitSlop={{ top: vertical, bottom: vertical, left: I18nManager.isRTL ? after : before, right: I18nManager.isRTL ? before : after }}
       onPress={press}
-      onLongPress={hold && (() => !inactive && hold())}
+      onLongPress={hold && (() => !inactive && !leaving && hold())}
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
       onHoverIn={() => setHovered(true)}

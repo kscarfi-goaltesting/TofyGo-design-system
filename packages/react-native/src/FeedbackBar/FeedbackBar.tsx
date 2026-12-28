@@ -14,6 +14,7 @@ import { announce, moveFocus } from '../internal/announce.ts';
 import { ContainerProvider, useAtLeast } from '../internal/container.tsx';
 import { useDisplayType } from '../internal/font-line.ts';
 import { useInterrupt } from '../internal/interrupt.tsx';
+import { Leaving } from '../internal/leaving.tsx';
 import { BesideLine } from '../internal/line-box.tsx';
 import { animate, fade, fadeOut, slideDown, slideUp } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -58,7 +59,9 @@ export function FeedbackBar({ keepSpace = false, testID, style, ref, ...content 
     // Alttan gelen çubuk ekranı uzatmasın diye taşan kısmı kesilir. Karakterin başı çubuğun üst kenarından taşar: kesilen kutu onun kadar yukarı uzanır, dokunuşu geçirir.
     <ContainerProvider ref={ref} style={[styles.clip, roomy && { marginTop: above - rise, paddingTop: rise }, space && { minHeight: space.minHeight + (roomy ? rise - above : 0), justifyContent: 'flex-end' }, style]}>
       <Animated.View testID={testID} aria-hidden={phase === 'closing'} style={[phase === 'closing' && [styles.closing, animate([slideDown, t.motion.close], [fadeOut, t.motion.fade])]]}>
-        <Panel key={playKey} {...content} />
+        <Leaving when={phase === 'closing'}>
+          <Panel key={playKey} {...content} />
+        </Leaving>
       </Animated.View>
     </ContainerProvider>
   );

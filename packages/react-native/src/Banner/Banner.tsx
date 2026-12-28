@@ -6,6 +6,7 @@ import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { useAnnounce } from '../internal/announce.ts';
 import { ContainerScope, useBasisItem, useContainer } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
+import { Leaving } from '../internal/leaving.tsx';
 import { animate, fadeOut, type Keyframes } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { Notice, useNoticeText } from '../internal/notice.tsx';
@@ -48,11 +49,13 @@ export function Banner({ title, description, tone = 'info', icon, action, onClos
           ]}
         >
           <View style={[styles.content, { maxWidth: token.maxWidth }]}>
-            <ContainerScope reached={reached}>
-              <Notice tone={tone} icon={icon} title={title} action={action} onClose={onClose && (() => setOpen(false))}>
-                {description}
-              </Notice>
-            </ContainerScope>
+            <Leaving when={closing}>
+              <ContainerScope reached={reached}>
+                <Notice tone={tone} icon={icon} title={title} action={action} onClose={onClose && (() => setOpen(false))}>
+                  {description}
+                </Notice>
+              </ContainerScope>
+            </Leaving>
           </View>
         </Animated.View>
       </View>

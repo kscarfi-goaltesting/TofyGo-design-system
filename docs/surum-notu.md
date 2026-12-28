@@ -4,9 +4,12 @@
 - Klavyeyle gezerken markanın odak halkası yerine tarayıcınınki çıkıyordu.
 - Yolculuk haritası, pasaport sayfası ve soru başlığı geniş ekrandaki düzenine geçmiyordu.
 
-Pencerelerde iki hata daha kapandı: dokunmatik ekranda açılır açılmaz kapanan pencere görünmeden sayfada kalıyordu, arka arkaya iki Enter da işi iki kez yapabiliyordu.
+Ekrandan giden parçalarda iki hata daha kapandı:
 
-React Native paketi bunlardan etkilenmedi. README'de telefonun `metro.config.js` adımı eksikti, eklendi. Performans sayfasında telefonda ölçülen boylar da var.
+- Dokunmatik ekranda açılır açılmaz kapanan pencere, görünmeden sayfada kalıyordu.
+- Arka arkaya iki Enter işi iki kez yapabiliyordu, sonuç çubuğunda bir soru atlanabilirdi. Bu hata React Native'de de vardı.
+
+README'de telefonun `metro.config.js` adımı eksikti, eklendi. Performans sayfasında telefonda ölçülen boylar da var.
 
 Ses, titreşim ve marka artık sistemin parçası. Kırmızı `danger` rolü geldi, yeni bileşenler eklendi ve her bileşen iki platformda baştan gözden geçirildi.
 

@@ -25,6 +25,7 @@ import { moveFocus, useFocusWhenSeen } from './announce.ts';
 import { ContainerProvider, RowContext, useAtLeast } from './container.tsx';
 import { InkContext } from './ink.ts';
 import { InterruptArea, useInterrupt } from './interrupt.tsx';
+import { Leaving } from './leaving.tsx';
 import { animate, fade, settleFrom, slideUp, type Path } from './motion.ts';
 import { useWay } from './moving.tsx';
 import { centerOf, latestPress, OpenerContext, stillThere } from './opener.ts';
@@ -321,7 +322,9 @@ function Room({ closing, scrim, onClose, onOutsidePress, children }: { closing: 
         <KeyboardAvoidingView behavior="padding" onAccessibilityEscape={onClose} style={[styles.fill, closing ? styles.leaving : styles.open]}>
           <LayerContext value={toast.id}>
             <PhaseContext value={phase}>
-              <Lifted>{children}</Lifted>
+              <Leaving when={closing}>
+                <Lifted>{children}</Lifted>
+              </Leaving>
             </PhaseContext>
           </LayerContext>
         </KeyboardAvoidingView>

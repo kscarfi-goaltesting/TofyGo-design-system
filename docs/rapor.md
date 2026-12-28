@@ -25,7 +25,7 @@ Gerçek telefon, ekran okuyucu ve kulakla dinleme de denenmedi.
 
 ### Son turda ne değişti
 
-- **Arayüz:** Gösterdiğiniz ekranlardaki kusurlar ve aynı hatanın öbür yerleri kapandı. [319 bulgu](son-tur/bulgular.md) tek tek yazıldı, tekrarını yakalayan denetim eklendi.
+- **Arayüz:** Gösterdiğiniz ekranlardaki kusurlar ve aynı hatanın öbür yerleri kapandı. [320 bulgu](son-tur/bulgular.md) tek tek yazıldı, tekrarını yakalayan denetim eklendi.
 - **Kırmızı:** `danger` rolü geldi: silme ve hata, yalnızca yetişkinde, her zaman ikon ve kelimeyle. Çocuğun yanlış cevabı sarı kaldı.
 - **Yeni marka:** TofyGo artık tek klasör. Kerte ve Pırpır adlı iki deneme markası aynı kodla, yalnızca kendi klasörüyle çalışıyor.
 - **Bileşen ve ekran:** 20 yeni bileşen, yedi yeni örnek ekran ve hap biçim. Her bileşen iki platformda yedi ölçüyle [karnelendi](son-tur/bilesen-karnesi.md).
@@ -40,7 +40,7 @@ Emülatör ve simülatör turu her pazartesi kendiliğinden, istenince elle baş
 |---|---|---|
 | Tip ve lint | Hata 0, ham değer 0 | ✅ 0. Bileşen kodunda markaya özel ad, renk ya da çizim de yok |
 | Kontrast | Her modda AA | ✅ 371 renk çifti, dört modda 1.430 ölçüm: hepsi geçiyor |
-| Bileşen testi | Fare, dokunma, klavye, ekran okuyucu adı, yarıda kesme | ✅ Web 1.819, React Native 1.136 test. Web testleri Chromium, Firefox ve Safari'nin motorunda koşuyor |
+| Bileşen testi | Fare, dokunma, klavye, ekran okuyucu adı, yarıda kesme | ✅ Web 1.827, React Native 1.146 test. Web testleri Chromium, Firefox ve Safari'nin motorunda koşuyor |
 | axe | Her hikâyede 0 ihlal, dört modda | ✅ Web'de 828, React Native önizlemesinde 838 hikâye, dört modda: 0. Belgenin 172 sayfası da temiz |
 | Görsel test | Onaylı referansla karşılaştırma | ✅ 1.320 görüntü. Referansları ben seçtim, siz henüz onaylamadınız |
 | Taşma | Altı genişlik, uzun metin, %200 yazı | ✅ Yedi genişlikte (320-1920 px) ve %200 yazıda 0. Uzun metin, tek harf ve boş veri de deneniyor |
