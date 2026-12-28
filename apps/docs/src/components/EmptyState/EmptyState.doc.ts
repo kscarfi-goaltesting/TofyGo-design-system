@@ -26,13 +26,16 @@ export default {
     { topic: 'Çizim', text: 'İkon verilmezse pati izi durur. `character` verilirse çocuk ekranında ikonun yerine Tofy gelir: bir hareket ya da bir poz.' },
     { topic: 'Butonsuz', text: 'İçerik kendiliğinden gelecekse buton konmaz, ne zaman geleceği yazılır.' },
     { topic: 'Dar kap', text: 'Ortalı durur, yazı kalan yere sarılır. Buton yazısı uzunsa iki satıra iner.' },
-    { topic: 'Uzun metin', text: 'Başlık ve açıklama alt satıra iner, kesilmez. Açıklama iki cümleyi geçmez.' },
+    { topic: 'Uzun metin', text: 'Başlık ve açıklama alt satıra iner, kesilmez. Başlığın kelimesi bölünmez, sığana kadar küçülür. Açıklama iki cümleyi geçmez.' },
     { topic: 'Boş hâl', text: 'Bileşenin işi budur: henüz içerik yokken ilk adımı gösterir.' },
-    { topic: 'Hata hâli', text: 'Hata için kullanılmaz. Gelemeyen içeriği `Alert`, kopan bağlantıyı `OfflineState` anlatır.' },
+    { topic: 'Hata hâli', text: 'Hata için kullanılmaz. Bağlantı yoksa `OfflineState`, yetişkin ekranında kayıtlar gelemediyse `Alert` konur.' },
   ],
   motion: {
     story: 'PeekIn',
-    moments: [{ when: 'Tofy bir hareketle açılınca', what: 'Tofy bir kez bakar ve durur. İkonlu ve pozlu hâli kıpırdamaz.', tokens: ['motion.fade'] }],
+    moments: [
+      { when: 'Liste boşalınca', what: 'Çizim, yazı ve buton alttan tek parça gelir.', tokens: ['motion.open', 'motion.fade'] },
+      { when: 'Tofy bir hareketle açılınca', what: 'Yalnızca Tofy oynar: bir kez bakar ve durur. Yazı yerinde belirir.', tokens: ['motion.fade'] },
+    ],
   },
   writing: {
     rules: ['Bir cümle ve bir sonraki adım. Özür dilenmez.', '"No data", "Nothing found", "Empty" yazılmaz.'],
@@ -44,7 +47,7 @@ export default {
   accessibility: {
     keyboard: [],
     says: ['No stamps yet. Where first?, region', 'Pick a city, button'],
-    notes: ['Çizim süstür, okunmaz.'],
+    notes: ['Çizim süstür, okunmaz.', 'Web’de adı cümlesi olan bir bölgedir. Telefonda bölge yoktur, cümle başlık olarak okunur.'],
   },
   related: ['OfflineState', 'Skeleton', 'CharacterStage', 'PassportPage'],
 } satisfies ComponentDoc;

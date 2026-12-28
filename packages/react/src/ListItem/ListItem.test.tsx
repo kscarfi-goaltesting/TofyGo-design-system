@@ -25,7 +25,7 @@ describe('ListItem', () => {
 
   it('satırın tamamı basılır, kenarındaki boşluk da', async () => {
     const onPress = vi.fn();
-    const { getByRole, onSound, onHaptic } = await render(
+    const { getByRole, play } = await render(
       <Stack padding="md">
         <List>
           <ListItem title="Flashcards" onPress={onPress} />
@@ -37,8 +37,7 @@ describe('ListItem', () => {
     await row.click({ position: { x: width - 3, y: height / 2 } });
     await row.click({ position: { x: 3, y: height / 2 } });
     expect(onPress).toHaveBeenCalledTimes(2);
-    expect(onSound).toHaveBeenLastCalledWith('tap');
-    expect(onHaptic).toHaveBeenLastCalledWith('tap');
+    expect(play).toHaveBeenLastCalledWith('tap');
   });
 
   it('klavyeyle gelinir, Enter ve Boşluk aynı işi yapar', async () => {
@@ -95,10 +94,10 @@ describe('ListItem', () => {
   });
 
   it('seçim söylenir, seçilen satırda ok yerine onay işareti durur', async () => {
-    const { container, getByRole, onSound, update } = await render(<ListItem title="Memory Game" selected={false} onPress={noop} />);
+    const { container, getByRole, play, update } = await render(<ListItem title="Memory Game" selected={false} onPress={noop} />);
     await expect.element(getByRole('button')).toHaveAttribute('aria-pressed', 'false');
     await getByRole('button').click();
-    expect(onSound).toHaveBeenCalledExactlyOnceWith('select');
+    expect(play).toHaveBeenCalledExactlyOnceWith('select');
     await update(<ListItem title="Memory Game" selected onPress={noop} />);
     await expect.element(getByRole('button')).toHaveAttribute('aria-pressed', 'true');
     expect(container.querySelector('.ds-mark')?.hasAttribute('data-visible')).toBe(true);
@@ -108,6 +107,15 @@ describe('ListItem', () => {
     await update(<ListItem title="Memory Game" selected />);
     await expect.element(getByRole('button')).not.toBeInTheDocument();
     expect(container.textContent).toContain('(selected)');
+  });
+
+  it('seçili satır basılıyken kenarı kaybolmaz: basılı ton kenarın içinde durur', async () => {
+    const { getByRole } = await render(<ListItem title="Memory Game" selected onPress={noop} />);
+    const row = getByRole('button').element();
+    const line = getComputedStyle(row.querySelector('.ds-state')!).borderTopWidth;
+    expect(parseFloat(line)).toBeGreaterThan(0);
+    const { top, left, bottom, right } = getComputedStyle(row, '::before');
+    expect([top, right, bottom, left]).toEqual([line, line, line, line]);
   });
 
   it('yalnızca okunan satır kontrol değildir, oku yoktur', async () => {
@@ -152,6 +160,23 @@ describe('ListItem', () => {
       </List>,
     );
     for (const row of getByRole('button').elements()) expect(row.getBoundingClientRect().height).toBe(48);
+  });
+
+  it('en uzun kelime ikonun yanına sığmıyorsa yazı ikonun altına iner, bölünmez', async () => {
+    const row = (width: string) => (
+      <div style={{ inlineSize: width }}>
+        <ListItem title="Değerlendirmeler" icon={ListenIcon} onPress={noop} />
+      </div>
+    );
+    const { container, getByText, update } = await render(row('max-content'));
+    const box = (element: Element) => element.getBoundingClientRect();
+    const icon = () => box(container.querySelector('.ds-list-item__leading')!);
+    const title = () => box(getByText('Değerlendirmeler').element());
+    const { height } = title();
+    expect(title().left).toBeGreaterThan(icon().right);
+    await update(row('min-content'));
+    expect(title().top).toBeGreaterThanOrEqual(icon().bottom);
+    expect(title().height).toBe(height);
   });
 
   it('satırın yazısı kabın öbür içeriğiyle aynı hizadadır', async () => {

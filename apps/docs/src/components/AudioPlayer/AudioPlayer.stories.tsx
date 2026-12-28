@@ -1,6 +1,6 @@
 import { audioPlayerSizes, type AudioPlayerProps, type CreateAudio } from '@ds/core';
 import { AudioPlayer, Grid, AppProvider } from '@ds/ui';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type Ref } from 'react';
 import { silentAudio } from '../../media/demo-sound.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 
@@ -23,8 +23,14 @@ interface ListeningProps extends AudioPlayerProps {
  * Aynı anda tek ses çalar: sayfadaki başka bir örnek bunu durdurduysa ikinci basış yapılmaz. Çalan örnek ise
  * sayfa açılırken durdurulduysa yeniden başlar; sonra durduran kişidir, ona karışmaz.
  */
-function Listening({ playing = false, open = false, ...props }: ListeningProps) {
+function Listening({ playing = false, open = false, ref, ...props }: ListeningProps & { ref?: Ref<unknown> }) {
   const root = useRef<HTMLDivElement>(null);
+  // Hikâye kendi butonlarını bulmak için çalıcıyı tutar; dışarıdan verilen `ref` de onu alır.
+  const both = useCallback((part: HTMLDivElement | null) => {
+    root.current = part;
+    if (typeof ref === 'function') ref(part);
+    else if (ref) ref.current = part;
+  }, [ref]);
   const stopped = useRef(false);
   const [step, setStep] = useState(0);
   const [createAudio] = useState((): CreateAudio => {
@@ -64,7 +70,7 @@ function Listening({ playing = false, open = false, ...props }: ListeningProps) 
   }, [step, open, playing]);
   return (
     <AppProvider createAudio={createAudio}>
-      <AudioPlayer {...props} ref={root as never} />
+      <AudioPlayer {...props} ref={both as never} />
     </AppProvider>
   );
 }
@@ -74,7 +80,7 @@ const meta = {
   title: 'Bileşenler/Veri ve içerik/AudioPlayer',
   component: AudioPlayer,
   args: { title: 'The little seal', source: 'the-little-seal.mp3', transcript },
-  render: (args) => <Listening {...args} />,
+  render: (args) => <Listening {...(args as ListeningProps)} />,
 } satisfies Meta<typeof AudioPlayer>;
 export default meta;
 type Story = StoryObj<typeof meta>;

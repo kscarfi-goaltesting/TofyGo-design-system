@@ -19,6 +19,7 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
   const messageId = useId();
   const stopped = status === 'danger';
   useAdultOnly('danger', stopped);
+  warnOnce(stopped && !message && 'progress-bar:message', `Duran işin nedeni yazmıyor: "${label}". Renk tek başına anlatmaz, \`message\` ile ne olduğunu ve ne yapılacağını yaz.`);
   // Boş ders ya da daha gelmemiş sayı: çubuk boş durur.
   const max = clampNumber(whole, { min: 0 });
   const number = value === null ? null : clampNumber(value, { min: 0, max });
@@ -27,12 +28,13 @@ export function ProgressBar({ label, hideLabel, value, max: whole = 100, valueLa
   const done = max > 0 && number === max;
   warnOnce(audience === 'child' && !!valueLabel?.includes('%') && 'progress-bar:percent', `Çocuk ekranında yüzde yazılmaz: "${valueLabel}". "6 / 10" gibi sayılabilen bir şey yaz.`);
   return (
-    <div ref={ref} id={id} className={cx('ds-progress-bar', className)} data-size={size} data-beside={hideLabel || undefined} data-status={status} data-testid={testID}>
+    <div ref={ref} id={id} className={cx('ds-progress-bar', 'ds-wide', className)} data-size={size} data-beside={hideLabel || undefined} data-status={status} data-testid={testID}>
       <span id={labelId} className={hideLabel ? 'ds-hidden' : 'ds-progress-bar__label'}>
         {label}
       </span>
       <span className="ds-progress-bar__value" aria-hidden="true">
-        <Mark icon={CheckCircleIcon} visible={done} tone="correct" />
+        {/* İşaretin yeri baştan ayrılır. Çubuğun yanında o yer boşluk gibi görünürdü; dolu çubukla sayı orada yeter. */}
+        {!hideLabel && <Mark icon={CheckCircleIcon} visible={done} tone="correct" />}
         {text}
       </span>
       <div

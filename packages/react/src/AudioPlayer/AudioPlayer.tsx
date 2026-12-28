@@ -17,7 +17,7 @@ export interface AudioPlayerProps extends CoreAudioPlayerProps, WebProps<HTMLDiv
 /** Tek dokunuşta atlanan süre, saniye. */
 const JUMP = 10;
 
-export function AudioPlayer({ title, source, transcript, speeds = audioRates, onEnd, size = 'md', testID, className, id, ref }: AudioPlayerProps) {
+export function AudioPlayer({ title, level = 3, source, transcript, speeds = audioRates, onEnd, size = 'md', testID, className, id, ref }: AudioPlayerProps) {
   const messages = useMessages(AudioPlayerTexts);
   const { createAudio = browserAudio } = useApp();
   const player = useAudioPlayer({ source, createAudio, onPhaseChange: (phase) => phase === 'ended' && onEnd?.() });
@@ -38,7 +38,7 @@ export function AudioPlayer({ title, source, transcript, speeds = audioRates, on
     <div ref={ref} id={id} role="group" aria-label={title} className={cx('ds-audio-player', className)} data-size={size} data-testid={testID}>
       <Surface tone="record" emblem="top-right" rounded padding={size}>
         <div className="ds-audio-player__body">
-          <Heading level={3} size={size === 'lg' ? 'title' : 'card'}>
+          <Heading level={level} size={size === 'lg' ? 'title' : 'card'}>
             {title}
           </Heading>
           <Scrubber label={messages.position} position={position} duration={duration} describe={messages.time} onSeek={player.seek} />

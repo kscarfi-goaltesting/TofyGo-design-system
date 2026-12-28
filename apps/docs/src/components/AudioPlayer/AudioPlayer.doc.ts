@@ -55,7 +55,7 @@ export default {
       { keys: 'Enter ya da Boşluk', does: 'Üstünde durulan butona basar.' },
     ],
     says: ['The little seal, group', 'Position, slider, 0:12 of 1:45', 'Play, button', 'Back 10 seconds, button', 'Speed, 1×, button', 'Show the words, button, collapsed'],
-    notes: ['Yer her saniye duyurulmaz, okuyucu sesin üstüne konuşmaz.', 'Native\'de çubuk parmakla yukarı ya da aşağı kaydırılınca 5 saniye atlar.'],
+    notes: ['Web’de başlığın sırası `level` ile sayfaya uyar, varsayılanı 3’tür. Boyu değişmez.', 'Yer her saniye duyurulmaz, okuyucu sesin üstüne konuşmaz.', 'Native\'de çubuk parmakla yukarı ya da aşağı kaydırılınca 5 saniye atlar.'],
   },
   related: ['AudioButton', 'VideoPlayer', 'ProgressBar', 'Waveform'],
 } satisfies ComponentDoc;

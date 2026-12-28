@@ -6,7 +6,9 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
-import { transitions } from '../internal/motion.ts';
+import { RowContext } from '../internal/container.tsx';
+import { noRing, useScrollRing } from '../internal/focus-ring.tsx';
+import { transition, transitions } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 
 export interface CarouselProps extends CoreCarouselProps, NativeProps {}
@@ -80,6 +82,8 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
     if (target.current === null) setPassing(indexNow());
     waitForRest(STILL);
   };
+  // Kayan alan odak çizgisinin payı kadar dışarı taşar, altı kabın hizasındadır.
+  const { focus, ring } = useScrollRing({ top: -token.bleed, left: -token.bleed, right: -token.bleed, bottom: 0, borderRadius: t.radius.card });
   const saying = (item: Item, position: number) => `${item.label}, ${messages.position(position + 1, items.length)}`;
   const move = (to: number) => {
     setPassing(null);
@@ -106,6 +110,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
             getItemLayout={(_data, position) => ({ length: step, offset: step * position, index: position })}
             horizontal
             tabIndex={last > 0 ? 0 : undefined}
+            {...focus}
             showsHorizontalScrollIndicator={false}
             scrollEnabled={last > 0}
             snapToInterval={step}
@@ -118,18 +123,19 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
               target.current = null;
             }}
             scrollEventThrottle={16}
-            style={{ margin: -token.bleed, marginBottom: 0 }}
+            style={[noRing, { margin: -token.bleed, marginBottom: 0 }]}
             contentContainerStyle={{ gap: token.gap, padding: token.bleed }}
           />
         )}
+        {ring}
       </View>
       {last > 0 && (
         <View style={[styles.controls, { gap: token.controlsGap }]}>
           <IconButton icon={ChevronLeftIcon} label={common.previous} variant="secondary" shape="pill" disabled={!canPrevious} onPress={() => move(index - 1)} />
           {last < MOST_DOTS ? (
-            <View aria-hidden style={styles.dots}>
+            <View aria-hidden style={[styles.dots, { gap: token.dot, paddingHorizontal: (token.dotWide - token.dot) / 2 }]}>
               {Array.from({ length: last + 1 }, (_, dot) => (
-                <Dot key={dot} current={dot === at} />
+                <Dot key={dot} side={Math.sign(dot - at)} />
               ))}
             </View>
           ) : (
@@ -144,7 +150,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   );
 }
 
-/** Ucu görünen kart da kapalıdır: ekran okuyucu yarım karta girmez, dokunuş kaydırmaya gider. */
+/** Ucu görünen kart da kapalıdır: ekran okuyucu yarım karta girmez, dokunuş kaydırmaya gider. Kısa yazılı kart da en uzununun boyundadır. */
 function Slide({ label, width, hidden, children }: { label: string; width: number; hidden: boolean; children: ReactNode }) {
   const slide = useRef<HostInstance>(null);
   // Web görünümünde gizli kartın butonları Tab ile odak almasın.
@@ -153,27 +159,30 @@ function Slide({ label, width, hidden, children }: { label: string; width: numbe
   }, [hidden]);
   return (
     <View ref={slide} role="group" aria-label={label} aria-hidden={hidden} style={[{ width }, hidden && styles.closed]}>
-      {children}
+      <RowContext value="cell">{children}</RowContext>
     </View>
   );
 }
 
-/** Bulunulan nokta genişler: yeri baştan ayrılmıştır, komşusu kaymaz. */
-function Dot({ current }: { current: boolean }) {
+/** Aralık hep bir nokta kadardır. Bulunulan nokta genişler, öbürleri iki yana açılıp ona yer verir. `side`: bulunulanın solunda -1, sağında 1. */
+function Dot({ side }: { side: number }) {
   const t = useTokens();
   const token = t.carousel;
-  const radius = t.radius.full;
+  const radius = t.radius.bar;
+  const aside = (token.dotWide - token.dot) / 2;
+  const current = side === 0;
   return (
-    <View style={[styles.dot, { width: token.dotWide, height: token.dot }]}>
-      <View style={{ width: token.dot, height: token.dot, borderRadius: radius, backgroundColor: token.dotFill }} />
+    <Animated.View
+      style={[{ width: token.dot, height: token.dot, borderRadius: radius, backgroundColor: token.dotFill, transform: [{ translateX: side * aside }] }, transition(t.motion.open, 'transform')]}
+    >
       <Animated.View
         style={[
-          StyleSheet.absoluteFill,
-          { borderRadius: radius, backgroundColor: token.dotCurrent, opacity: current ? 1 : 0, transform: [{ scaleX: current ? 1 : token.dotScale }] },
+          styles.wide,
+          { left: -aside, right: -aside, borderRadius: radius, backgroundColor: token.dotCurrent, opacity: current ? 1 : 0, transform: [{ scaleX: current ? 1 : token.dotScale }] },
           transitions([t.motion.open, 'transform'], [t.motion.fade, 'opacity']),
         ]}
       />
-    </View>
+    </Animated.View>
   );
 }
 
@@ -181,6 +190,6 @@ const styles = StyleSheet.create({
   root: { width: '100%' },
   controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   dots: { flexDirection: 'row' },
-  dot: { alignItems: 'center', justifyContent: 'center' },
+  wide: { position: 'absolute', top: 0, bottom: 0 },
   closed: { pointerEvents: 'none' },
 });

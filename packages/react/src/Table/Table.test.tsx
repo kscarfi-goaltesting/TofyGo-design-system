@@ -23,6 +23,14 @@ const columns: TableColumn<List>[] = [
 ];
 const base = { caption: 'Word lists', columns, rows: lists, rowId: (row: List) => row.id, rowLabel: (row: List) => row.name };
 
+/** Süren hareketleri bu paya getirip durdurur. */
+const stopAt = (share: number) => {
+  for (const animation of document.getAnimations()) {
+    animation.pause();
+    animation.currentTime = share * Number(animation.effect!.getComputedTiming().duration);
+  }
+};
+
 const App = () => {
   const [selected, setSelected] = useState<string[]>([]);
   const [sort, setSort] = useState<TableSort | null>({ column: 'name', direction: 'ascending' });
@@ -50,6 +58,33 @@ describe('Table', () => {
     const wanted = parseFloat(getComputedStyle(container.querySelector('.ds-table')!).getPropertyValue(`--ds-table-row-${size}`));
     expect(wanted).toBe({ xs: 40, sm: 48, md: 56 }[size]);
     expect([...container.querySelectorAll('tr')].map((row) => row.getBoundingClientRect().height)).toEqual([wanted, wanted, wanted]);
+  });
+
+  it('satırlar gelince başlıklar yerinden oynamaz: sütunun eni payından gelir', async () => {
+    const places = () => [...document.querySelectorAll('thead th')].map((cell) => Math.round(cell.getBoundingClientRect().left));
+    const { update } = await render(<Table {...base} rows={[]} loading />, adult);
+    const waiting = places();
+    await update(<Table {...base} />);
+    await expect.poll(() => document.querySelectorAll('tbody [role="row"], tbody tr').length).toBe(lists.length);
+    expect(places()).toEqual(waiting);
+    const wide = (share: number) => Math.round((share * document.querySelector('table')!.clientWidth) / 4);
+    expect([waiting[1]! - waiting[0]!, waiting[2]! - waiting[1]!].map((width, index) => Math.abs(width - wide([2, 1][index]!)) <= 1)).toEqual([true, true]);
+    await update(<Table {...base} columns={columns.map((column) => ({ ...column, share: 1 }))} />);
+    expect(Math.abs(places()[1]! - places()[0]! - (places()[2]! - places()[1]!))).toBeLessThanOrEqual(1);
+  });
+
+  it.each([1000, 390])('seçme kutusunun basılı tonu yandaki ada binmez (%i px)', async (width) => {
+    await page.viewport(width, 800);
+    await render(<App />, adult);
+    const boxes = [...document.querySelectorAll('.ds-table__select .ds-choice')];
+    expect(boxes.length).toBeGreaterThan(2);
+    for (const box of boxes) {
+      const name = document.createRange();
+      const beside = box.closest('.ds-table__select')!.nextElementSibling;
+      if (!beside) continue;
+      name.selectNodeContents(beside);
+      expect(name.getBoundingClientRect().left).toBeGreaterThanOrEqual(box.getBoundingClientRect().right);
+    }
   });
 
   it('başlığa basınca sıralama değişir, aynı başlıkta ters döner ve duyurulur', async () => {
@@ -138,6 +173,46 @@ describe('Table', () => {
     expect(getByText('Select all rows').element().getBoundingClientRect().width).toBeGreaterThan(48);
   });
 
+  it.each([false, true])('dar kapta beklerken kartların ve üstteki satırın yeri ayrılır: satırlar gelince hiçbir şey kaymaz (seçme: %s)', async (selects) => {
+    await page.viewport(390, 800);
+    const props = { ...base, sort: { column: 'name', direction: 'ascending' } as const, onSortChange: () => {}, ...(selects && { selected: [], onSelectedChange: () => {} }) };
+    const { container, getByRole, update } = await render(<Table {...props} rows={[]} loading />, adult);
+    const cards = () => [...container.querySelectorAll('.ds-table__card')].map((card) => card.getBoundingClientRect()).map(({ top, height }) => ({ top, height }));
+    const waiting = cards();
+    expect(waiting).toHaveLength(4);
+    await expect.element(getByRole('button', { name: 'Word list, ascending order' })).toBeVisible();
+    if (selects) await expect.element(getByRole('checkbox', { name: 'Select all rows' })).toBeDisabled();
+    await expectNoAxeProblems(container);
+    await update(<Table {...props} rows={[0, 1, 2, 3].map((row) => ({ id: `${row}`, name: 'Animals', words: row }))} />);
+    await expect.poll(() => document.getAnimations().length).toBe(0);
+    expect(cards()).toEqual(waiting);
+  });
+
+  it('kartlar gelince yer tutucu olduğu yerde solar: küçülmez, çizgisi kaymaz', async () => {
+    await page.viewport(390, 800);
+    const { container, update } = await render(<Table {...base} rows={[]} loading />, adult);
+    const lines = () => [...container.querySelectorAll('.ds-skeleton')].map((line) => line.getBoundingClientRect()).flatMap(({ top, width }) => [top, width]);
+    const waiting = lines();
+    await update(<Table {...base} />);
+    expect(container.querySelector('[inert]')).not.toBeNull();
+    for (const share of [0, 0.9]) {
+      stopAt(share);
+      // Görüntünün yeri tam piksele yuvarlanır.
+      expect(Math.max(...lines().map((at, index) => Math.abs(at - waiting[index]!)))).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('odaklanan satır öne gelir: halkasını alttaki satır örtmez', async () => {
+    const { container } = await render(<App />, adult);
+    const [head, first, second] = container.querySelectorAll('tr');
+    const over = (row: Element) => getComputedStyle(row).zIndex;
+    await userEvent.tab();
+    expect(head!.contains(document.activeElement)).toBe(true);
+    expect([head!, first!, second!].map(over)).toEqual(['10', 'auto', 'auto']);
+    while (!first!.contains(document.activeElement)) await userEvent.tab();
+    expect([head!, first!, second!].map(over)).toEqual(['auto', '10', 'auto']);
+  });
+
   it.each([1000, 390])('beklerken yer tutucu, boşken cümle görünür (%i px)', async (width) => {
     await page.viewport(width, 800);
     const { getByText, getByRole, update } = await render(<Table {...base} rows={[]} loading />, adult);
@@ -149,5 +224,21 @@ describe('Table', () => {
     // Eldeki satırlar yeni veri beklenirken durur.
     await update(<Table {...base} loading />);
     await expect.element(getByText('Animals')).toBeVisible();
+  });
+
+  it('dar kapta sıralanan tek sütun varsa liste açılmaz: başlıktaki buton durur, basınca yön döner', async () => {
+    await page.viewport(390, 800);
+    const One = () => {
+      const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
+      return <Table {...base} columns={columns.map((column) => ({ ...column, sortable: column.id === 'name' }))} selected={[]} onSelectedChange={() => {}} sort={sort} onSortChange={setSort} />;
+    };
+    const { container, getByRole, getByText } = await render(<One />, adult);
+    const button = getByRole('button', { name: 'Sort by Word list' });
+    await expect.element(button).toBeVisible();
+    expect(container.querySelector('.ds-select')).toBeNull();
+    expect(touchSize(button.element()).height).toBeGreaterThanOrEqual(48);
+    await userEvent.click(button);
+    await expect.element(getByText('Word list, descending order')).toBeInTheDocument();
+    await expectNoAxeProblems(container);
   });
 });

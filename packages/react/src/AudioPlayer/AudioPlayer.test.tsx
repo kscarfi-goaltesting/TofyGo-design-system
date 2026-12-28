@@ -23,6 +23,16 @@ const setUp = async (props: Partial<Parameters<typeof AudioPlayer>[0]> = {}) => 
 };
 
 describe('AudioPlayer', () => {
+  it('başlığın sayfadaki sırası verilir, boyu değişmez', async () => {
+    const { getByRole, update } = await render(<AudioPlayer title="The little seal" source="a.mp3" transcript="Deniz has a boat." />);
+    const size = () => getComputedStyle(getByRole('heading').element()).fontSize;
+    await expect.element(getByRole('heading', { level: 3 })).toBeInTheDocument();
+    const before = size();
+    await update(<AudioPlayer title="The little seal" source="a.mp3" transcript="Deniz has a boat." level={2} />);
+    await expect.element(getByRole('heading', { level: 2 })).toBeInTheDocument();
+    expect(size()).toBe(before);
+  });
+
   it('kendiliğinden başlamaz; oynatır, durdurur, bitince baştan çalar', async () => {
     const onEnd = vi.fn();
     const { audio, getByRole } = await setUp({ onEnd });
@@ -50,6 +60,23 @@ describe('AudioPlayer', () => {
     await back.click();
     await back.click();
     expect(audio.calls.filter((call) => call.startsWith('seek'))).toEqual(['seek 40', 'seek 30', 'seek 20']);
+  });
+
+  it('atlama butonu yazıyla büyür: ikon ve sayı kenarına dayanmaz', async () => {
+    const { getByRole } = await setUp();
+    const back = getByRole('button', { name: 'Back 10 seconds' }).element();
+    const size = () => [back.clientWidth, back.clientHeight];
+    expect(size()).toEqual([56, 56]);
+    document.documentElement.style.fontSize = '200%';
+    try {
+      const outer = back.getBoundingClientRect();
+      const inner = [...back.children].map((child) => child.getBoundingClientRect());
+      expect(outer.height).toBeGreaterThan(56);
+      expect(Math.min(...inner.map(({ top }) => top)) - outer.top).toBeGreaterThanOrEqual(4);
+      expect(outer.bottom - Math.max(...inner.map(({ bottom }) => bottom))).toBeGreaterThanOrEqual(4);
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
   });
 
   it('çubuk klavyeyle beşer saniye gider ve yerini söyler', async () => {

@@ -2,6 +2,7 @@ import { videoPlayerSizes } from '@ds/core';
 import { Stack, VideoPlayer } from '@ds/ui';
 import type { ReactNode } from 'react';
 import { demoCaptions } from '../../media/demo-video.tsx';
+import { film } from '../../media/film.ts';
 import { scenes } from '../../media/index.ts';
 import type { Meta, StoryObj } from '../../story.ts';
 
@@ -9,7 +10,7 @@ const meta = {
   id: 'video-player',
   title: 'Bileşenler/Veri ve içerik/VideoPlayer',
   component: VideoPlayer,
-  args: { title: 'A morning in Istanbul', source: 'a-morning-in-istanbul.mp4', captions: demoCaptions, poster: scenes.istanbul },
+  args: { title: 'A morning in Istanbul', source: film, captions: demoCaptions, poster: scenes.istanbul },
 } satisfies Meta<typeof VideoPlayer>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -25,7 +26,7 @@ const Room = ({ children }: { children: ReactNode }) =>
     <div style={{ display: 'flex', flexDirection: 'column', height: 560 }}>{children}</div>
   );
 
-/** Depoda örnek video yoktur: web'de oynatınca "video yok" cümlesi görünür, native önizlemesi tek kareyle ilerler. */
+/** On iki saniyelik örnek film. Sesi yoktur, altyazısı iki dildedir. */
 export const Default: Story = {};
 /** Kapak görseli yoksa gece zemini ve dev pati izi. */
 export const NoPoster: Story = { args: { poster: undefined } };
@@ -46,10 +47,10 @@ export const Overview: Story = {
   render: () => (
     <Stack gap="lg" align="stretch">
       {videoPlayerSizes.map((size) => {
-        const video = <VideoPlayer key={size} size={size} title={`Size ${size}`} source={`${size}.mp4`} captions={demoCaptions} poster={scenes[size === 'full' ? 'london' : 'istanbul']} />;
+        const video = <VideoPlayer key={size} size={size} title={`Size ${size}`} source={film} captions={demoCaptions} poster={scenes.istanbul} />;
         return size === 'full' ? <Room key={size}>{video}</Room> : video;
       })}
-      <VideoPlayer title="No poster" source="ants.mp4" captions={demoCaptions} />
+      <VideoPlayer title="No poster" source={film} captions={demoCaptions} />
     </Stack>
   ),
 };

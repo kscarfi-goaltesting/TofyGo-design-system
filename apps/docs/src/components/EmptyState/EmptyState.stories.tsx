@@ -13,15 +13,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 /** Çocuğun boş ekranı: Tofy oturup bekler. */
-export const WithCharacter: Story = { args: { icon: undefined, character: 'waiting', size: 'lg' } };
-/** Kartın içinde. Tofy bir kez bakar ve durur. */
+export const WithCharacter: Story = { args: { icon: undefined, character: 'empty', size: 'lg' } };
+/** Boş kelime defteri: Tofy bir kez bakar ve durur. */
 export const PeekIn: Story = { args: { title: 'No words here yet', icon: undefined, character: 'peek-in', action: <Button>Play a game</Button> } };
 /** Kartın içinde ve bütün ekranda. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="md" align="stretch">
       <Surface tone="record" emblem="bottom-right" rounded>
-        <EmptyState size="lg" character="waiting" title="No stamps yet. Where first?" action={<Button>Pick a city</Button>} />
+        <EmptyState size="lg" character="empty" title="No stamps yet. Where first?" action={<Button>Pick a city</Button>} />
       </Surface>
       <Grid itemWidth="md">
         <Card>

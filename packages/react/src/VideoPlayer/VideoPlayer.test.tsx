@@ -46,6 +46,16 @@ afterEach(() => {
 });
 
 describe('VideoPlayer', () => {
+  it('başlığın sayfadaki sırası verilir, boyu değişmez', async () => {
+    const { getByRole, update } = await render(<VideoPlayer title="How do ants carry food?" source="a.mp4" captions={[{ source: 'a.vtt', lang: 'en', label: 'English' }]} />);
+    const size = () => getComputedStyle(getByRole('heading').element()).fontSize;
+    await expect.element(getByRole('heading', { level: 3 })).toBeInTheDocument();
+    const before = size();
+    await update(<VideoPlayer title="How do ants carry food?" source="a.mp4" captions={[{ source: 'a.vtt', lang: 'en', label: 'English' }]} level={2} />);
+    await expect.element(getByRole('heading', { level: 2 })).toBeInTheDocument();
+    expect(size()).toBe(before);
+  });
+
   it('kendiliğinden başlamaz ve önceden indirilmez; başlamadan önce tek buton vardır', async () => {
     const { video, getByRole } = await setUp();
     expect(play).not.toHaveBeenCalled();
@@ -150,5 +160,32 @@ describe('VideoPlayer', () => {
     await start();
     await cue(0, 'This is Istanbul.');
     await expectNoAxeProblems(container);
+  });
+
+  it('kartın koyusu görüntünün köşesinden görünmez', async () => {
+    const { container, start } = await setUp({ poster: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=' });
+    const styleOf = (selector: string) => getComputedStyle(container.querySelector(selector)!);
+    const corner = (selector: string) => Number.parseFloat(styleOf(selector).borderTopLeftRadius);
+    // Köşesiz markada ikisi de düzdür.
+    const isUnder = () => corner('.ds-surface') > corner('.ds-video-player__picture') || corner('.ds-video-player__picture') === 0;
+    expect(isUnder()).toBe(true);
+    expect(styleOf('.ds-video-player__picture').backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    await start();
+    expect(isUnder()).toBe(true);
+  });
+
+  it('uzun kelime dar yerde ortadan bölünmez, yazı küçülür', async () => {
+    const { container } = await render(
+      <div style={{ containerType: 'inline-size', width: 200 }}>
+        <VideoPlayer title="Öğretmenlerinizin notları" source="yok.mp4" captions={[]} />
+      </div>,
+    );
+    await document.fonts.ready;
+    const words = container.querySelector('.ds-heading .ds-whole')!.firstChild!;
+    const range = document.createRange();
+    range.selectNodeContents(words);
+    range.setEnd(words, 'Öğretmenlerinizin'.length);
+    expect(range.getClientRects()).toHaveLength(1);
+    expect(Number.parseFloat(getComputedStyle(words.parentElement!).fontSize)).toBeGreaterThanOrEqual(15);
   });
 });

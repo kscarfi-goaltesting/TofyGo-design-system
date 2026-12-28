@@ -13,7 +13,7 @@ import type { WebProps } from '../internal/web-props.ts';
 
 export interface VideoPlayerProps extends CoreVideoPlayerProps, WebProps<HTMLDivElement> {}
 
-export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md', testID, className, id, ref }: VideoPlayerProps) {
+export function VideoPlayer({ title, level = 3, source, captions, poster, onEnd, size = 'md', testID, className, id, ref }: VideoPlayerProps) {
   const messages = useMessages(VideoPlayerTexts);
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -32,12 +32,13 @@ export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md
   const full = size === 'full' || screen.active;
   // Satırlar arasındaki sessizlikte başlık geri gelmez, şerit boş bekler.
   const speaking = started && caption !== undefined && phase !== 'ended';
+  const covered = started || poster !== undefined;
   return (
     <div ref={useMergedRef(ref, root)} id={id} role="group" aria-label={title} className={cx('ds-video-player', className)} data-full={full || undefined} data-testid={testID} onPointerMove={wake} onPointerDown={wake}>
       {/* Kapak görseli yoksa bütün kart tek gece yüzeyidir ve köşesinden dev amblem taşar. */}
-      <Surface tone="finale" emblem={poster === undefined && !started ? 'top-right' : 'none'} rounded={!full} fill={full} padding="none">
-        <div className="ds-video-player__picture" data-started={started || undefined} data-poster={poster !== undefined || undefined}>
-          <video ref={video} className="ds-video-player__video" src={source} poster={poster === undefined ? undefined : String(poster)} preload="none" playsInline muted={muted} aria-hidden="true" tabIndex={-1}>
+      <Surface tone="finale" emblem={covered ? 'none' : 'top-right'} rounded={!full} fill={full} padding="none" className={covered ? 'ds-video-player__under' : undefined}>
+        <div className="ds-video-player__picture" data-started={started || undefined}>
+          <video ref={video} className="ds-video-player__video" src={String(source)} poster={poster === undefined ? undefined : String(poster)} preload="none" playsInline muted={muted} aria-hidden="true" tabIndex={-1}>
             {captions.map(({ source: file, lang, label }) => (
               <track key={file} kind="captions" src={file} srcLang={lang} label={label} />
             ))}
@@ -71,7 +72,7 @@ export function VideoPlayer({ title, source, captions, poster, onEnd, size = 'md
           </div>
         </div>
         <div className="ds-video-player__words">
-          <Heading level={3} className={cx((speaking || phase === 'error') && 'ds-hidden')}>
+          <Heading level={level} size="card" className={cx((speaking || phase === 'error') && 'ds-hidden')}>
             {title}
           </Heading>
           {phase === 'error' ? <p>{messages.error}</p> : speaking && <p lang={caption.lang}>{words}</p>}

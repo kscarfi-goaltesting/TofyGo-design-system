@@ -9,6 +9,12 @@ import { Table } from './Table.tsx';
 
 const user = userEvent.setup();
 const adult = { audience: 'adult' } as const;
+/** Öğenin içinde durduğu, bu roldeki en yakın kap. */
+const up = (item: TestInstance, role: string) => {
+  let box = item;
+  while (box.props.role !== role) box = box.parent!;
+  return box;
+};
 const layout = (width: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width, height: 400 } } });
 interface List {
   id: string;
@@ -49,8 +55,7 @@ describe('Table', () => {
     await fireEvent(getByTestId('table'), 'layout', layout(900));
     const token = getTokens(adult);
     for (const words of ['Word list', 'Animals']) {
-      let row = getByText(words).parent!;
-      while (row.props.role !== 'row') row = row.parent!;
+      const row = up(getByText(words), 'row');
       const { minHeight, paddingVertical, paddingTop = paddingVertical, borderTopWidth = 0 } = StyleSheet.flatten(row.props.style);
       expect(minHeight).toBe({ xs: 40, sm: 48, md: 56 }[size]);
       expect(paddingTop + paddingVertical + borderTopWidth + token.badge.height.md).toBeLessThanOrEqual(minHeight);
@@ -86,11 +91,46 @@ describe('Table', () => {
     jest.restoreAllMocks();
   });
 
+  it('geniş kapta beklerken seçme sütununun yeri durur: yer tutucular başlıkların altındadır', async () => {
+    const { getByRole, getByTestId } = await render(<Table {...base} rows={[]} selected={[]} onSelectedChange={() => {}} loading />, adult);
+    await fireEvent(getByTestId('table'), 'layout', layout(900));
+    const head = up(getByRole('checkbox', { name: 'Select all rows' }), 'row');
+    const first = head.parent!.children[1] as TestInstance;
+    expect(first.children).toHaveLength(head.children.length);
+    expect(first.children[0]).toHaveStyle({ width: getTokens(adult).choice.box.sm });
+  });
+
+  it('dar kapta beklerken kartın kutusu, satırları ve üstteki satır yerindedir', async () => {
+    const props = { ...base, sort: { column: 'name', direction: 'ascending' } as const, onSortChange: () => {}, selected: [], onSelectedChange: () => {} };
+    const { getAllByTestId, getByRole, getByTestId, getByText, update } = await render(<Table {...props} rows={[]} loading />, adult);
+    await fireEvent(getByTestId('table'), 'layout', layout(340));
+    expect(getAllByTestId('waiting')).toHaveLength(4);
+    const [waiting] = getAllByTestId('waiting');
+    expect(getByRole('button', { name: 'Word list, ascending order' })).toBeTruthy();
+    expect(getByRole('checkbox', { name: 'Select all rows' })).toBeDisabled();
+    await update(<Table {...props} />);
+    const card = up(getByText('Animals'), 'listitem');
+    expect(card).toHaveStyle(StyleSheet.flatten(waiting!.props.style));
+    expect(card.children).toHaveLength(waiting!.children.length);
+  });
+
   it('beklerken yer tutucu, boşken cümle görünür', async () => {
     const { findByLabelText, getByText, update } = await render(<Table {...base} rows={[]} loading />, adult);
     // Yer tutucu bir saniye susar, sonra söyler.
     expect(await findByLabelText('Loading the table', {}, { timeout: 3000 })).toBeTruthy();
     await update(<Table {...base} rows={[]} />);
     expect(getByText('No rows yet.')).toBeTruthy();
+  });
+
+  it('dar kapta sıralanan tek sütun varsa liste açılmaz: başlıktaki buton durur, basınca yön döner', async () => {
+    const One = () => {
+      const [sort, setSort] = useState<TableSort>({ column: 'name', direction: 'ascending' });
+      return <Table {...base} columns={columns.map((column) => ({ ...column, sortable: column.id === 'name' }))} sort={sort} onSortChange={setSort} />;
+    };
+    const { getByRole, getByTestId, queryByRole } = await render(<One />, adult);
+    await fireEvent(getByTestId('table'), 'layout', layout(350));
+    expect(queryByRole('combobox')).toBeNull();
+    await user.press(getByRole('button', { name: 'Sort by Word list, Word list, ascending order' }));
+    expect(getByRole('button', { name: 'Sort by Word list, Word list, descending order' })).toBeTruthy();
   });
 });

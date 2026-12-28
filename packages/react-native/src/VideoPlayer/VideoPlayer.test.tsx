@@ -69,6 +69,13 @@ describe('VideoPlayer', () => {
     expect(getByRole('button', { name: 'Watch again' })).toBeTruthy();
   });
 
+  it('uygulamanın içindeki film sayıyla gelir, çalıcıya olduğu gibi verilir', async () => {
+    // Metro `require('./film.mp4')` yerine dosyanın sayısını koyar.
+    const { calls, getByRole } = await setUp({ source: 7 });
+    await userEvent.setup().press(getByRole('button', { name: 'Play' }));
+    expect(calls[0]).toBe('create 7');
+  });
+
   it('oran ile en küçük boy aynı kutuda durmaz: dar telefonda görüntü karttan taşmaz', async () => {
     const { getByTestId } = await setUp();
     const { props, parent } = getByTestId('ratio');
@@ -143,5 +150,19 @@ describe('VideoPlayer', () => {
     const { getByRole, getByText } = await render(<VideoPlayer {...film} />);
     await userEvent.setup().press(getByRole('button', { name: 'Play' }));
     expect(getByText('No video right now. Try again.')).toBeTruthy();
+  });
+
+  it('kartın koyusu görüntünün köşesinden görünmez', async () => {
+    const { getByTestId, getByRole, send } = await setUp({ poster: 'kapak.webp' });
+    const picture = () => getByTestId('ratio').parent!;
+    const card = () => getByTestId('video').children[0] as ReturnType<typeof picture>;
+    const corner = (node: ReturnType<typeof picture>) => Number(StyleSheet.flatten(node.props.style).borderTopLeftRadius);
+    // Köşesiz markada ikisi de düzdür.
+    const isUnder = () => corner(card()) > corner(picture()) || corner(picture()) === 0;
+    expect(isUnder()).toBe(true);
+    expect(picture()).not.toHaveStyle({ backgroundColor: expect.any(String) });
+    await fireEvent.press(getByRole('button', { name: 'Play' }));
+    await send(...begin);
+    expect(isUnder()).toBe(true);
   });
 });

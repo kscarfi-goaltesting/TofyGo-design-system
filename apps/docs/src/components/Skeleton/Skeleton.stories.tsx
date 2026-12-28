@@ -67,7 +67,7 @@ export const Overview: Story = {
         </Card>
       </Grid>
       <Text size="helper" tone="soft">
-        The shapes stay still. Nothing blinks.
+        The shapes stay in place. Nothing flashes.
       </Text>
     </Stack>
   ),

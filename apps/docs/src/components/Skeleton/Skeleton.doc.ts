@@ -30,7 +30,14 @@ export default {
     { topic: 'Boş hâl', text: 'İçerik boş gelirse kalkar ve yerine `EmptyState` konur.' },
     { topic: 'Hata hâli', text: 'İçerik gelemezse kalkar ve yerine `Alert` konur. Sonsuza kadar beklemez, bunu uygulama yapar.' },
   ],
-  motion: { moments: [] },
+  motion: {
+    story: 'Arriving',
+    moments: [
+      { when: 'Bekleme bir saniyeyi geçince', what: 'Yer tutucu yavaşça solup geri gelir: ekran donmamıştır. Üstünden parlama geçmez.', tokens: ['motion.loading', 'skeleton.breath'] },
+      { when: 'İçerik gelince', what: 'İçerik yerinde görünür, hiçbir satır kaymaz. Web’de yer tutucu onun üstünden solar.', tokens: ['motion.close'] },
+      { when: 'Azaltılmış harekette', what: 'Nefes almaz, sabit durur.', tokens: [] },
+    ],
+  },
   writing: {
     rules: ['`label` neyin geldiğini söyler, "Please wait" demez.'],
     examples: [

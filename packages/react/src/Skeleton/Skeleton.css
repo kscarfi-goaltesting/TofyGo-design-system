@@ -2,6 +2,19 @@
 .ds-skeleton {
   position: relative;
   min-inline-size: 0;
+  /* İçerik altında yerinde durur, yer tutucu onun üstünden solar. */
+  --_from: none;
+}
+
+/* Yükleme uzarsa yer tutucu yavaşça nefes alır: ekran donmamıştır. Hızlı gelen içerik bunu hiç görmez. */
+.ds-skeleton:where([data-long]) {
+  animation: ds-skeleton-breath var(--ds-motion-loading) infinite;
+}
+
+@keyframes ds-skeleton-breath {
+  50% {
+    opacity: var(--ds-skeleton-breath);
+  }
 }
 
 /* Satırın boyu yazının satır yüksekliğidir, çizgi ortasında durur. */
@@ -12,12 +25,13 @@
   font: var(--_type);
   --_type: var(--ds-type-body);
   --_line: var(--ds-skeleton-line);
+  --_width: 100%;
 }
 
 .ds-skeleton__line::before {
-  inline-size: var(--_width, 100%);
+  inline-size: var(--_width);
   block-size: var(--_line);
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   background-color: var(--ds-skeleton-fill);
   content: '';
 }
@@ -56,6 +70,10 @@
   block-size: auto;
   aspect-ratio: 4 / 3;
   --_radius: var(--ds-radius-inner);
+}
+
+.ds-skeleton:where([data-kind='avatar'], [data-kind='button']) {
+  flex: none;
 }
 
 .ds-skeleton:where([data-kind='avatar']) {

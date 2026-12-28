@@ -13,7 +13,7 @@
   inset-block-start: calc((var(--ds-list-item-row-gap) + var(--ds-line-width-divider)) / -2);
   inset-inline: 0;
   block-size: var(--ds-line-width-divider);
-  border-radius: var(--ds-radius-full);
+  border-radius: var(--ds-radius-bar);
   background-color: var(--ds-list-item-border-divider);
   content: '';
 }
@@ -88,6 +88,11 @@
   --_state-fill: var(--ds-list-item-fill-selected);
   --_state-border: var(--ds-list-item-border-selected);
   --_state-line: var(--ds-line-width-selected);
+}
+
+.ds-list-item__row:where([data-selected]) {
+  --_pressed: var(--ds-list-item-fill-selected-pressed);
+  --_within: var(--_state-line);
 }
 
 .ds-list-item__leading {

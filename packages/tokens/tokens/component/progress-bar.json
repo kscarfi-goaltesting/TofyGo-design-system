@@ -12,10 +12,7 @@
     },
     "least": {
       "$type": "dimension",
-      "$value": {
-        "value": 64,
-        "unit": "px"
-      },
+      "$value": "{ref.size.64}",
       "$description": "Sayının yanındaki çubuğun en kısa boyu. Bu kadar yer kalmazsa sayı alta iner"
     },
     "wait-width": {

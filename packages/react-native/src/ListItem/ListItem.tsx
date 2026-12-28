@@ -6,14 +6,16 @@ import { overrideColors, type Tokens } from '@ds/tokens/native';
 import { Divider } from '../Divider/Divider.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { TokensContext, useTokens } from '../AppProvider/context.ts';
-import { restOfRow, RowContext, useRowItem } from '../internal/container.tsx';
-import { InkContext } from '../internal/ink.ts';
+import { restOfRow, RowContext, useWideItem } from '../internal/container.tsx';
+import { InkContext, InTextContext } from '../internal/ink.ts';
 import { ListContext } from '../internal/list.ts';
 import { Mark } from '../internal/Mark.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PressBox, pressedState } from '../internal/press.tsx';
+import { useTight } from '../internal/room.tsx';
 import { StateLayer } from '../internal/StateLayer.tsx';
 import { fromTokens } from '../internal/styles.ts';
+import { useWordWidth } from '../internal/word-width.ts';
 
 export interface ListProps extends CoreListProps, NativeProps {}
 export interface ListItemProps extends CoreListItemProps, NativeProps {}
@@ -26,11 +28,11 @@ const disabledTokens = fromTokens((t: Tokens) => {
 
 export function List({ children, label, divided, testID, style, ref }: ListProps) {
   const t = useTokens();
-  const rowItem = useRowItem();
+  const wideItem = useWideItem();
   const gap = t.listItem.rowGap;
   return (
     <ListContext value={true}>
-      <View ref={ref} testID={testID} role="list" aria-label={label} style={[{ gap: divided ? (gap - t.lineWidth.divider) / 2 : gap }, rowItem, style]}>
+      <View ref={ref} testID={testID} role="list" aria-label={label} style={[{ gap: divided ? (gap - t.lineWidth.divider) / 2 : gap }, wideItem, style]}>
         {divided
           ? Children.toArray(children).map((row, index) => (
               // Süs çizgisi iki satırın tam ortasındadır, satırların yerini değiştirmez.
@@ -47,7 +49,7 @@ export function List({ children, label, divided, testID, style, ref }: ListProps
 
 export function ListItem({ title, description, icon, leading, trailing, onPress, selected, disabled, size, accessibilityLabel, testID, style, ref }: ListItemProps) {
   const t = useTokens();
-  const rowItem = useRowItem();
+  const wideItem = useWideItem();
   const listed = use(ListContext);
   const key = size ?? 'default';
   const token = t.listItem;
@@ -56,11 +58,18 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
   const soft = disabled ? token.text.disabled : token.text.description;
   const words = typeof trailing === 'string' || typeof trailing === 'number';
   const hasTrailing = trailing !== undefined && trailing !== null && trailing !== false;
+  const leads = onPress && !selectable && !disabled;
+  const word = useWordWidth();
+  const end = selectable || leads ? token.gap[key] + t.size.icon.sm - (leads ? token.arrowPull : 0) : 0;
+  const least = Math.max(word(title, token.title[key]), word(description, token.description[key]), word(trailing, token.trailing)) + end;
+  const { tight, probe } = useTight(least);
 
   const box = [
     styles.row,
+    tight && styles.wrap,
     {
-      gap: token.gap[key],
+      columnGap: token.gap[key],
+      rowGap: token.wrapGap,
       // Basılan satırlar aralıksız dizilir: dokunma alanı komşuya taşamaz, satırın kendisi 48 px olur.
       minHeight: onPress ? Math.max(token.height[key], t.size.touch) : token.height[key],
       paddingVertical: description ? token.paddingBlock[key] : token.inset,
@@ -73,30 +82,36 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
   const inside = (
     <TokensContext value={disabled ? disabledTokens(t) : t}>
       <InkContext value={ink}>
-        {selectable && <StateLayer visible={selected} fill={token.fill.selected} border={token.border.selected} line={t.lineWidth.selected} radius={token.radius} />}
+        {selectable && <StateLayer under visible={selected} fill={token.fill.selected} border={token.border.selected} line={t.lineWidth.selected} radius={token.radius} />}
         {(leading || icon) && (
           <View style={[styles.center, { minWidth: token.tile[key] }, !leading && { height: token.tile[key], borderRadius: token.tileRadius, backgroundColor: size === 'sm' ? 'transparent' : token.fill.tile }]}>{leading ? <RowContext value="aligned">{leading}</RowContext> : <Icon icon={icon!} />}</View>
         )}
-        {/* Başlık tek satırda kalırsa sondaki bilgi yanında durur, kalmazsa altına iner. Kural her boyda aynıdır; ok satırın sonunda kalır. */}
-        <View style={[styles.body, { columnGap: token.gap[key], rowGap: token.wrapGap }]}>
-          <View style={[styles.text, description ? { minWidth: token.textBasis } : undefined]}>
-            <NativeText style={[token.title[key], { color: ink }]}>{title}</NativeText>
-            {description && (
-              <View style={styles.across}>
-                <NativeText style={[token.description[key], styles.quiet, { color: soft }]}>{description}</NativeText>
-              </View>
-            )}
+        {/* En uzun kelime ikonun yanına sığmıyorsa yazı ikonun altına iner; işaret ve ok yazının yanında kalır. */}
+        <View style={[styles.main, { gap: token.gap[key] }, tight && [styles.whole, { width: least }]]}>
+          {(leading || icon) && probe}
+          {/* Başlık tek satırda kalırsa sondaki bilgi yanında durur, kalmazsa altına iner. Kural her boyda aynıdır; ok satırın sonunda kalır. */}
+          <View style={[styles.body, { columnGap: token.gap[key], rowGap: token.wrapGap }]}>
+            <View style={[styles.text, description ? { minWidth: token.textBasis } : undefined]}>
+              <NativeText style={[token.title[key], { color: ink }]}>{title}</NativeText>
+              {description && (
+                <View style={styles.across}>
+                  <NativeText style={[token.description[key], styles.quiet, { color: soft }]}>
+                    <InTextContext value={token.description[key]}>{description}</InTextContext>
+                  </NativeText>
+                </View>
+              )}
+            </View>
+            {hasTrailing && <View style={styles.shrink}>{words ? <NativeText style={[token.trailing, { color: soft }]}>{trailing}</NativeText> : trailing}</View>}
           </View>
-          {hasTrailing && <View style={styles.shrink}>{words ? <NativeText style={[token.trailing, { color: soft }]}>{trailing}</NativeText> : trailing}</View>}
+          {selectable && <Mark icon={CheckCircleIcon} visible={selected} tone="primary" />}
+          {leads && <Icon icon={ChevronRightIcon} tone="soft" style={{ marginEnd: -token.arrowPull }} />}
         </View>
-        {selectable && <Mark icon={CheckCircleIcon} visible={selected} tone="primary" />}
-        {onPress && !selectable && !disabled && <Icon icon={ChevronRightIcon} tone="soft" style={{ marginEnd: -token.arrowPull }} />}
       </InkContext>
     </TokensContext>
   );
 
   return (
-    <View role={listed ? 'listitem' : undefined} style={[rowItem, style]}>
+    <View role={listed ? 'listitem' : undefined} style={[wideItem, style]}>
       {onPress ? (
         <PressBox
           ref={ref}
@@ -104,9 +119,10 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
           still
           onPress={onPress}
           inactive={disabled}
-          sound={selectable ? 'select' : 'tap'}
-          pressedFill={token.fill.pressed}
+          moment={selectable ? 'select' : 'tap'}
+          pressedFill={selected ? token.fill.selectedPressed : token.fill.pressed}
           radius={token.radius}
+          within={selected ? t.lineWidth.selected : 0}
           aria-label={accessibilityLabel}
           {...pressedState(selected)}
           style={box}
@@ -125,6 +141,11 @@ export function ListItem({ title, description, icon, leading, trailing, onPress,
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
+  // Dar kap bir kez ölçülünce en, en uzun kelimeninkidir: Yoga yazıyı ancak o da sığmazsa alta indirir. Baştan yazılmaz,
+  // yazısı kadar duran kapta uzun ad kelime kelime bölünürdü.
+  wrap: { flexWrap: 'wrap', alignContent: 'center' },
+  whole: { flexShrink: 0, maxWidth: '100%' },
+  main: { ...restOfRow, flexDirection: 'row', alignItems: 'center' },
   center: { flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
   body: { ...restOfRow, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   text: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto' },

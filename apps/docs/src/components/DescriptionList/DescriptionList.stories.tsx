@@ -13,6 +13,7 @@ const meta = {
   title: 'Bileşenler/Veri ve içerik/DescriptionList',
   component: DescriptionList,
   args: { items },
+  parameters: { audience: 'adult' },
 } satisfies Meta<typeof DescriptionList>;
 export default meta;
 type Story = StoryObj<typeof meta>;

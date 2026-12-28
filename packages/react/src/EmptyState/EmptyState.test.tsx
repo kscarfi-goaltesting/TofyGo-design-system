@@ -33,4 +33,19 @@ describe('EmptyState', () => {
     );
     expect(screen.getByTestId('empty').element().scrollWidth).toBeLessThanOrEqual(200);
   });
+
+  it('uzun kelime dar yerde ortadan bölünmez, yazı küçülür', async () => {
+    const { container } = await render(
+      <div style={{ containerType: 'inline-size', width: 170 }}>
+        <EmptyState title="Öğretmenlerinizin notları" />
+      </div>,
+    );
+    await document.fonts.ready;
+    const words = container.querySelector('.ds-heading .ds-whole')!.firstChild!;
+    const range = document.createRange();
+    range.selectNodeContents(words);
+    range.setEnd(words, 'Öğretmenlerinizin'.length);
+    expect(range.getClientRects()).toHaveLength(1);
+    expect(Number.parseFloat(getComputedStyle(words.parentElement!).fontSize)).toBeGreaterThanOrEqual(15);
+  });
 });
