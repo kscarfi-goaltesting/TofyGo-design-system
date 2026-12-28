@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { Browser, Page } from 'playwright';
-import { chromium, chromiumOptions } from '../../../scripts/lib/browser.ts';
+import { launch, patientFetch } from '../../../scripts/lib/live-site.ts';
 import { serve } from '../../../scripts/lib/serve.ts';
 import { basePath, root } from '../../../scripts/lib/site.ts';
 import { read } from './kitap.ts';
@@ -131,9 +131,9 @@ const addresses = (page: Page) =>
 
 /** Her adres açılır: dosya yerindedir, sayfadaki başlık ve Storybook'taki hikâye gerçekten vardır. */
 async function follow(): Promise<number> {
-  const stories = Object.fromEntries(await Promise.all((['storybook', 'native'] as const).map(async (name) => [name, new Set(Object.keys(((await (await fetch(`${home}${name}/index.json`)).json()) as { entries: object }).entries))] as const)));
+  const stories = Object.fromEntries(await Promise.all((['storybook', 'native'] as const).map(async (name) => [name, new Set(Object.keys(((await (await patientFetch(`${home}${name}/index.json`)).json()) as { entries: object }).entries))] as const)));
   const files = new Map<string, Promise<{ status: number; text: string }>>();
-  const load = (address: string) => files.get(address) ?? files.set(address, fetch(address).then(async (answer) => ({ status: answer.status, text: /html/.test(answer.headers.get('content-type') ?? '') ? await answer.text() : '' }))).get(address)!;
+  const load = (address: string) => files.get(address) ?? files.set(address, patientFetch(address).then(async (answer) => ({ status: answer.status, text: /html/.test(answer.headers.get('content-type') ?? '') ? await answer.text() : '' }))).get(address)!;
   for (const [address, from] of linked) {
     const { pathname, searchParams, hash, origin } = new URL(address);
     const { status, text } = await load(origin + pathname);
@@ -147,7 +147,7 @@ async function follow(): Promise<number> {
   return linked.size;
 }
 
-const browser = await chromium.launch(chromiumOptions);
+const browser = await launch(home);
 const looks: Look[] = [
   ...(['light', 'dark'] as const).flatMap((theme) => [390, 1280].flatMap((width) => paths.map((path) => ({ path, theme, width })))),
   ...paths.map((path) => ({ path, theme: 'light' as const, width: 320 })),

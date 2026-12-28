@@ -4,7 +4,7 @@
 // GitHub Pages yeni dosyaları birkaç dakikada dağıtır. Bu yüzden önce kimliğin değişmesi beklenir, sonra ötekilere bakılır.
 import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
-import { chromium, chromiumOptions } from './lib/browser.ts';
+import { launch, patientFetch } from './lib/live-site.ts';
 import { site } from './lib/site.ts';
 
 const { values } = parseArgs({ options: { base: { type: 'string', default: site }, commit: { type: 'string', default: process.env.GITHUB_SHA ?? '' }, minutes: { type: 'string', default: '6' } } });
@@ -15,7 +15,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Adresin sonundaki kimlik, aradaki önbellekte duran eski kopyayı atlar. */
 const get = async (path: string) => {
-  const response = await fetch(`${base}/${path}?gonderim=${values.commit.slice(0, 12)}-${Date.now()}`, { signal: AbortSignal.timeout(20_000) });
+  const response = await patientFetch(`${base}/${path}?gonderim=${values.commit.slice(0, 12)}-${Date.now()}`, { signal: AbortSignal.timeout(20_000) });
   return { status: response.status, type: response.headers.get('content-type') ?? '', body: Buffer.from(await response.arrayBuffer()) };
 };
 
@@ -55,7 +55,7 @@ if (home) {
 }
 
 // İnen dosya açılan sayfa demek değildir: ziyaretçinin gördüğü üç kapı tarayıcıda açılır.
-const browser = await chromium.launch(chromiumOptions);
+const browser = await launch(base);
 /** Öneriler kendi dalında durur; dal varsa sayfası da yayındadır. */
 const proposals = execFileSync('git', ['ls-remote', '--heads', 'origin', 'oneriler']).toString().trim() !== '';
 const doors: [name: string, path: string, words: string][] = [
@@ -78,7 +78,8 @@ for (const [door, path, words] of doors) for (const { width, height, colorScheme
     await (storybook ? page.frameLocator('#storybook-preview-iframe') : page).getByText(words, { exact: true }).first().waitFor({ timeout: 60_000 });
     // Telefon eninde menü bir çekmecededir.
     if (storybook && width > 600) await page.locator('#storybook-explorer-tree [data-item-id]').first().waitFor({ timeout: 30_000 });
-    await page.waitForTimeout(1500);
+    // Yinelenen istek sürerken karar verilmez: gelmeyen dosya da burada görünür.
+    await page.waitForLoadState('networkidle', { timeout: 60_000 });
     const inside = storybook ? page.frames().find((frame) => frame.name() === 'storybook-preview-iframe')! : page.mainFrame();
     const { ground, empty, fonts } = await inside.evaluate(async () => {
       await document.fonts.ready;

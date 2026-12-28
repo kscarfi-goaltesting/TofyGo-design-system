@@ -16,8 +16,8 @@ import { readLinks } from '../apps/docs/src/doc/links.ts';
 import { ways } from '../apps/docs/src/doc/screen-ways.ts';
 import { platformCode } from '../packages/mcp-server/src/platform-code.ts';
 import { readApi } from './lib/api.ts';
-import { chromium, chromiumOptions } from './lib/browser.ts';
 import { components, kebab } from './lib/components.ts';
+import { launch, patientFetch } from './lib/live-site.ts';
 import { meanings } from './lib/meanings.ts';
 import { showStory } from './lib/story.ts';
 import { serve } from './lib/serve.ts';
@@ -29,7 +29,7 @@ import { branded, root } from './lib/site.ts';
 const { values } = parseArgs({ options: { base: { type: 'string' }, 'native-base': { type: 'string' }, only: { type: 'string' }, haric: { type: 'string' }, yalniz: { type: 'string' }, json: { type: 'string' }, jobs: { type: 'string', default: '4' } } });
 if (!values.base) throw new Error('Derlenmiş sitenin adresi gerekli: --base http://127.0.0.1:…');
 const { base } = values;
-const browser = await chromium.launch(chromiumOptions);
+const browser = await launch(base);
 
 type Platform = 'storybook' | 'native';
 interface Outcome { summary: string; problems: string[] }
@@ -50,7 +50,7 @@ async function each<T>(items: T[], work: (item: T, page: Page) => Promise<void>,
   }));
 }
 /** Derlenmiş Storybook'taki hikâyeler. */
-const listed = async (platform: Platform) => Object.values(((await (await fetch(`${base}/${platform}/index.json`)).json()) as { entries: Record<string, { id: string; type: string }> }).entries).filter(({ type }) => type === 'story').map(({ id }) => id);
+const listed = async (platform: Platform) => Object.values(((await (await patientFetch(`${base}/${platform}/index.json`)).json()) as { entries: Record<string, { id: string; type: string }> }).entries).filter(({ type }) => type === 'story').map(({ id }) => id);
 /** Bileşenin en sade hikâyesi. Adı her bileşende `default` değildir. */
 const plainest = (stories: string[], id: string) => ['default', 'primary'].map((end) => `${id}--${end}`).find((name) => stories.includes(name)) ?? stories.find((name) => name.startsWith(`${id}--`))!;
 async function open(page: Page, url: string) {
@@ -563,7 +563,7 @@ async function keyboard(): Promise<Outcome> {
 
 /** Sayfa denemeleri `--yalniz Button,Chip` verilirse yalnızca bu bileşenlere bakar. Sayfası olmayan bileşen sorun olarak yazılır, ötekilerin denemesi sürer. */
 async function documented(problems: string[]) {
-  const { entries } = (await (await fetch(`${at('storybook')}/index.json`)).json()) as { entries: Record<string, unknown> };
+  const { entries } = (await (await patientFetch(`${at('storybook')}/index.json`)).json()) as { entries: Record<string, unknown> };
   const wanted = values.yalniz ? components.filter(({ name }) => values.yalniz!.split(',').includes(name)) : components;
   const written = wanted.filter(({ name }) => `${kebab(name)}--belge` in entries);
   problems.push(...wanted.filter((item) => !written.includes(item)).map(({ name }) => `${name}: belge sayfası yok`));
