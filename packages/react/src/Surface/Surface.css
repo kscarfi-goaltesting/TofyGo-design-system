@@ -40,6 +40,11 @@
   --ds-inset: calc(2 * var(--_padding));
 }
 
+/* Üste yapışan parçanın zemini üstünde durduğu yüzeyindir. */
+.ds-surface:where(:not([data-plain])) > .ds-surface__content {
+  --ds-ground: var(--_surface);
+}
+
 /* Yoğun zeminde ikinci yazı tonu ve ince kenar okunmaz: ikisi de ana metnin rengine geçer. */
 .ds-surface__content:where([data-solid]) {
   --ds-text-soft: var(--ds-text-default);

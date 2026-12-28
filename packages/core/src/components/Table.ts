@@ -1,8 +1,20 @@
 import type { ReactNode } from 'react';
+import type { BadgeTone } from './Badge.ts';
 import type { CommonProps } from './shared.ts';
 
 export const tableSizes = ['xs', 'sm', 'md'] as const;
 export type TableSize = (typeof tableSizes)[number];
+
+export const tableNarrowForms = ['cards', 'rows'] as const;
+export type TableNarrowForm = (typeof tableNarrowForms)[number];
+
+/** Değerin yanındaki kısa durum: "On its way". */
+export interface TableMark {
+  /** Bir ile üç kelime. */
+  label: string;
+  /** Badge tonu. Anlamı kelime taşır. */
+  tone?: BadgeTone | undefined;
+}
 
 export interface TableColumn<Row> {
   /** Sütunun kimliği. */
@@ -19,6 +31,12 @@ export interface TableColumn<Row> {
   sortable?: boolean | undefined;
   /** Geniş kapta sütunun payı. Verilmezse satırın adı olan sütun iki, öbürleri bir pay alır. Satırlar gelince sütunlar yerinden oynamaz. */
   share?: number | undefined;
+  /** Hücre boşsa geniş kapta ve kartta yazan kelime: "None". Sıkı satırda boş bilgi hiç yazılmaz. */
+  none?: string | undefined;
+  /** Değerin yanındaki kısa durum. Sıkı satırda adın yanında durur, satır uzamaz. */
+  mark?: ((row: Row) => TableMark | null | undefined) | undefined;
+  /** Sıkı satırda kalın yazılır: adı yazmayan iki bilgi birbirinden böyle ayrılır. */
+  strong?: boolean | undefined;
 }
 export interface TableSort {
   /** Sıralanan sütunun kimliği. */
@@ -55,4 +73,8 @@ export interface TableProps<Row> extends CommonProps {
   empty?: ReactNode | undefined;
   /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: TableSize | undefined;
+  /** Sayfa kayarken sütun adları ekranın üstünde kalır. Yalnızca geniş kapta; 600 pikselden kısa ekranda yapışmaz. */
+  stickyHeader?: boolean | undefined;
+  /** Dar kaptaki biçim. `cards`: her satır bir kart. `rows`: ad üstte, bilgiler altında tek satırda. Kalabalık liste için. */
+  narrow?: TableNarrowForm | undefined;
 }

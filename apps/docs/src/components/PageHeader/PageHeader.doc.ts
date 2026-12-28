@@ -24,15 +24,18 @@ export default {
   ],
   behavior: [
     { topic: 'Uzun başlık', text: 'İki satıra iner, kesilmez. Geri butonu ve yan iş ilk satırın hizasında kalır.' },
-    { topic: 'Dar kap', text: 'Yazılı yan iş sığmıyorsa başlığın altına iner. İkon butonu yanda kalır.' },
+    { topic: 'Dar kap', text: 'Yazılı yan iş sığmıyorsa başlığın altına iner, o zaman başlık yapışmaz. İkon butonu yanda kalır.' },
     { topic: 'Büyük yazı', text: 'Başlığın kelimesi bölünmez. Yer kalmazsa web’de ikon butonu alta iner, native’de yazı sığana kadar küçülür.' },
+    { topic: 'Yapışan başlık', text: '`sticky` ile sayfa kayarken başlık ve yan iş 64 px’lik şeritte üstte kalır. Seçilen satır sayısı gibi işe bağlı uzun listelerde kullanılır.' },
+    { topic: 'Şeritteki bilgi', text: 'Yapışınca açıklama gider, `note` başlığın yanında belirir: “3 children picked”. Yer kalmazsa yazılmaz, aynısı sayfada da durur.' },
+    { topic: 'Kısa ekran', text: '600 px’ten kısa ekranda başlık yapışmaz. Telefonda ana iş zaten ekranın dibindeki `ActionBar` içindedir.' },
     { topic: 'Kenar hizası', text: 'Geri oku ve sağdaki ikon sayfanın içeriğiyle aynı dikey çizgidedir. Basılı tonları kenara taşar.' },
     { topic: 'Tofy', text: '`character` ile çocuğun ana sayfasında başlığın yanında durur. Ayağı alttaki ilk kartın kenarına basar. Büyük yazıda yer başlığındır, Tofy küçülür. Yetişkin ekranında verilmez.' },
     { topic: 'Boylar', text: '`md` çoğu ekran, `lg` yolculuğun büyük anları içindir. İkisi de kap genişledikçe büyür.' },
     { topic: 'Boş hâl', text: 'Geri butonu ve yan iş verilmezse yeri de kalmaz. Başlık her zaman vardır.' },
     { topic: 'Hata hâli', text: 'Yoktur: başlık sonuç söylemez. Sayfanın sorununu altındaki `Banner` ya da `Alert` anlatır.' },
   ],
-  motion: { moments: [] },
+  motion: { story: 'Sticky', moments: [{ when: 'Başlık yapışınca', what: 'Açıklama solar, `note` aynı anda belirir. Başlık küçülmez, yerinden oynamaz.', tokens: ['motion.fade'] }] },
   writing: {
     rules: ['Yerin ya da kaydın adı: "My passport", "Class 4B".', 'En çok 60 karakter.', 'Sonuna nokta konmaz.'],
     examples: [
@@ -46,7 +49,7 @@ export default {
       { keys: 'Enter ya da Boşluk', does: 'Bir önceki ekrana döner.' },
     ],
     says: ['Back, button', 'My passport, heading level 1'],
-    notes: ['`backLabel` verilirse nereye dönüldüğü söylenir: "Back to Reports".'],
+    notes: ['`backLabel` verilirse nereye dönüldüğü söylenir: "Back to Reports".', '`note` ekran okuyucuya okunmaz: aynı sayı listenin kendi duyurusundadır.', 'Klavyeyle gelinen öğe şeridin altında kalmaz.'],
   },
   related: ['Heading', 'Breadcrumbs', 'NavigationBar', 'IconButton'],
 } satisfies ComponentDoc;

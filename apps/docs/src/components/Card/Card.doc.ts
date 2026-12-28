@@ -27,6 +27,7 @@ export default {
     { topic: 'Satırın içinde', text: 'Tek harfli kart da komşusu kadar yer ister. Yer daralınca kartlar birlikte küçülür.' },
     { topic: 'Dokunulan kart', text: '`onPress` verilince kenarı görünür, basınca 2 px iner.' },
     { topic: 'Seçilen kart', text: 'Kenar kalınlaşır ve onay işareti çıkar. Kart kıpırdamaz, boyu değişmez.' },
+    { topic: 'Eşit boy', text: 'Yan yana kartlar en uzununun boyundadır. İçeriği `Stack grow` ise kartı doldurur, butonlar aynı hizada durur.' },
     { topic: 'Boylar', text: 'Boy yalnızca iç boşluktur: `md` 16 px, `lg` 24 px.' },
     { topic: 'Uzun metin', text: 'İçerik alt satıra iner ve kart uzar. Hiçbir şey kesilmez.' },
     { topic: 'Boş hâl', text: 'Boş kart çizilmez. İçerik henüz yoksa içine `EmptyState`, bekleniyorsa `Skeleton` konur.' },

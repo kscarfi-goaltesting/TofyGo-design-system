@@ -1,22 +1,28 @@
-import { useRef, type ReactNode } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View, type TextStyle } from 'react-native';
+import { Fragment, useRef, useState, type ReactNode } from 'react';
+import { StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent, type TextStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { TableTexts, useFresh, useMessages, useTable, type TableColumn, type TableProps as CoreTableProps, type TableSize } from '@ds/core';
+import { TableTexts, useFresh, useMessages, useTable, type TableColumn, type TableMark, type TableProps as CoreTableProps, type TableSize } from '@ds/core';
 import { ArrowDownIcon, ArrowUpIcon, SortIcon } from '@ds/icons';
+import type { Tokens } from '@ds/tokens/native';
+import { Badge } from '../Badge/Badge.tsx';
 import { Checkbox } from '../Checkbox/Checkbox.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { Select } from '../Select/Select.tsx';
 import { Skeleton } from '../Skeleton/Skeleton.tsx';
-import { useTokens } from '../AppProvider/context.ts';
+import { TokensContext, useTokens } from '../AppProvider/context.ts';
 import { useAnnounce, useLiveRegion } from '../internal/announce.ts';
 import { ChoiceBox } from '../internal/choice.tsx';
 import { RowContext, useContainer, useWideItem } from '../internal/container.tsx';
 import { InkContext } from '../internal/ink.ts';
 import { LineBox } from '../internal/line-box.tsx';
+import { animate, fade, settleFrom } from '../internal/motion.ts';
 import { MovingGroup, Passing, useLate, useMoves, useShuffle } from '../internal/moving.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
+import { useGround, usePin } from '../internal/pinned.tsx';
 import { PressBox } from '../internal/press.tsx';
+import { StateLayer } from '../internal/StateLayer.tsx';
+import { fromTokens } from '../internal/styles.ts';
 import { textScale } from '../internal/text-scale.ts';
 import { useWordWidth, wordOrBelow } from '../internal/word-width.ts';
 
@@ -25,7 +31,10 @@ export interface TableProps<Row> extends CoreTableProps<Row>, NativeProps {}
 /** Beklerken çizilen satır sayısı. */
 const WAITING = [0, 1, 2, 3];
 
-export function Table<Row>({ caption, hideCaption, empty, size = 'md', testID, style, ref, ...data }: TableProps<Row>) {
+/** Sıkı satırlar kartın kenarında kesilir. Odak halkası bu yüzden satırın içinde çizilir. */
+const ringInside = fromTokens((t): Tokens => ({ ...t, offset: { ...t.offset, focus: -t.lineWidth.focus } }));
+
+export function Table<Row>({ caption, hideCaption, empty, size = 'md', stickyHeader = false, narrow = 'cards', testID, style, ref, ...data }: TableProps<Row>) {
   const messages = useMessages(TableTexts);
   const t = useTokens();
   const token = t.table;
@@ -36,8 +45,9 @@ export function Table<Row>({ caption, hideCaption, empty, size = 'md', testID, s
   const count = table.count > 0 ? messages.selected(table.count) : '';
   useAnnounce(table.news, spoken);
   const countRegion = useLiveRegion(count);
-  const narrow = width === null ? !reached.includes('md') : width < token.narrow;
+  const isNarrow = width === null ? !reached.includes('md') : width < token.narrow;
   const form = { ...data, table, size, caption };
+  const Narrow = narrow === 'rows' ? Lines : Cards;
   return (
     <View ref={ref} testID={testID} onLayout={onLayout} style={[styles.root, { gap: token.gap }, wideItem, style]}>
       {(!hideCaption || count !== '') && (
@@ -52,19 +62,19 @@ export function Table<Row>({ caption, hideCaption, empty, size = 'md', testID, s
         <View style={{ padding: token.padding, borderRadius: token.radius, backgroundColor: token.fill }}>
           <Value style={[token.type[size], { color: token.text }]}>{empty ?? messages.empty}</Value>
         </View>
-      ) : narrow ? (
-        <Cards {...form} />
+      ) : isNarrow ? (
+        <Narrow {...form} />
       ) : (
         // Hücredeki parçanın yatay yerini sütun verir.
         <RowContext value="aligned">
-          <Rows {...form} />
+          <Rows {...form} stickyHeader={stickyHeader} />
         </RowContext>
       )}
     </View>
   );
 }
 
-interface FormProps<Row> extends CoreTableProps<Row> {
+interface FormProps<Row> extends Omit<CoreTableProps<Row>, 'narrow'> {
   table: ReturnType<typeof useTable<Row>>;
   size: TableSize;
 }
@@ -72,6 +82,35 @@ interface FormProps<Row> extends CoreTableProps<Row> {
 /** Hücre yazıysa rengini ve boyunu tablodan alır; bileşense olduğu gibi durur. */
 function Value({ children, style }: { children: ReactNode; style: (TextStyle | false | undefined)[] }) {
   return typeof children === 'string' || typeof children === 'number' ? <Text style={style}>{children}</Text> : children;
+}
+
+/** Durum sonradan geldiyse gözün önünde yerine oturur; ekranla birlikte gelen durur. */
+function MarkBadge({ mark }: { mark: TableMark | null | undefined }) {
+  const t = useTokens();
+  const [, fresh] = useFresh(mark?.label);
+  return (
+    mark && (
+      <Animated.View style={fresh && animate([settleFrom(t.scale.mark), t.motion.place], [fade, t.motion.fade])}>
+        <Badge size="sm" tone={mark.tone}>
+          {mark.label}
+        </Badge>
+      </Animated.View>
+    )
+  );
+}
+
+/** Hücrenin içeriği ve yanındaki durum. Durum yanına sığmıyorsa altına iner. */
+function Content<Row>({ column, row, table, style }: { column: TableColumn<Row>; row: Row; table: FormProps<Row>['table']; style: (TextStyle | false | undefined)[] }) {
+  const token = useTokens().table;
+  const { value, isBlank } = table.valueOf(column, row);
+  const written = <Value style={[...style, isBlank && { color: token.soft }]}>{value}</Value>;
+  if (!column.mark) return written;
+  return (
+    <View style={[styles.marked, { columnGap: token.cardGap, rowGap: token.line.textGap }]}>
+      <View style={styles.shrink}>{written}</View>
+      <MarkBadge mark={column.mark(row)} />
+    </View>
+  );
 }
 
 /** Sonradan gelen satır yerinde belirir, giden solar, kalan kayar. Sıralanınca hepsi yeni yerinde belirir. Tablonun biçimi değişince kimse oynamaz. */
@@ -87,7 +126,7 @@ function useRowMoves<Row>({ rows, rowId }: Pick<CoreTableProps<Row>, 'rows' | 'r
 const placeOf = <Row,>(column: TableColumn<Row>, table: FormProps<Row>['table']) => ({ flex: table.shareOf(column), alignItems: column.align === 'end' ? ('flex-end' as const) : ('flex-start' as const) });
 
 /** Geniş kap: satırlar ve sütunlar. */
-function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, size }: FormProps<Row>) {
+function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, size, stickyHeader = false }: FormProps<Row>) {
   const messages = useMessages(TableTexts);
   const t = useTokens();
   const token = t.table;
@@ -97,10 +136,22 @@ function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, si
   const line = [styles.line, { minHeight: token.row[size], gap: token.cellGap, paddingHorizontal: token.padding, paddingVertical: token.cellBlock[size] }];
   // Çizgi satırın payından yer alır, yüksekliğine eklenmez.
   const divider = { paddingTop: token.cellBlock[size] - 1, borderTopWidth: 1, borderTopColor: token.divider };
+  // Sütun adları ekranın üstüne yapışır, satırlar altındaki çizgiden içeri girer. Yuvarlak köşenin dışında sayfanın zemini durur.
+  const [headHeight, setHeadHeight] = useState(token.row[size]);
+  const pin = usePin('head', stickyHeader, { covers: headHeight, within: true });
+  const ground = useGround(token.ground);
+  const headLine = stickyHeader && { paddingBottom: token.cellBlock[size] - token.headLine, borderBottomWidth: token.headLine, borderBottomColor: token.divider };
+  const crown = { borderTopStartRadius: token.radius, borderTopEndRadius: token.radius, backgroundColor: token.fill };
   return (
     <MovingGroup>
-      <View role="table" aria-label={caption} aria-busy={loading} style={[styles.sheet, { borderRadius: token.radius, backgroundColor: token.fill }]}>
-        <View role="row" style={line}>
+      <View ref={pin.ref} {...(stickyHeader && { onLayout: pin.onLayout })} role="table" aria-label={caption} aria-busy={loading} style={[styles.sheet, { borderRadius: token.radius, backgroundColor: token.fill }]}>
+        <Animated.View
+          role="rowgroup"
+          testID="head"
+          {...(stickyHeader && { onFocus: pin.onFocus, onLayout: ({ nativeEvent }: LayoutChangeEvent) => setHeadHeight(nativeEvent.layout.height) })}
+          style={stickyHeader && [styles.head, { backgroundColor: ground }, pin.slide]}
+        >
+        <View role="row" style={[line, headLine, stickyHeader && crown]}>
           {table.selects && (
             <View role="columnheader">
               <SelectBox label={messages.selectAll} checked={table.some ? 'mixed' : table.all} disabled={rows.length === 0} onPress={() => table.toggleAll(!table.all)} />
@@ -116,6 +167,7 @@ function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, si
             </View>
           ))}
         </View>
+        </Animated.View>
         {table.isWaiting ? (
           WAITING.map((index) => (
               <View key={index} style={[line, divider]}>
@@ -129,11 +181,11 @@ function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, si
             ))
         ) : (
           <MovingGroup key={order}>
-            {rows.map((row) => {
+            {rows.map((row, at) => {
               const key = rowId(row);
               const selected = table.isSelected(key);
               return (
-                <Animated.View key={key} {...stays} role="row" style={[line, divider, { backgroundColor: selected ? token.selected : token.fill }, arrive(key)]}>
+                <Animated.View key={key} {...stays} role="row" style={[line, divider, stickyHeader && at === 0 && styles.first, { backgroundColor: selected ? token.selected : token.fill }, arrive(key)]}>
                   {table.selects && (
                     <View role="cell">
                       <SelectBox label={messages.select(rowLabel(row))} checked={selected} onPress={() => table.toggle(key, !selected)} />
@@ -141,7 +193,7 @@ function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, si
                   )}
                   {columns.map((column) => (
                     <View key={column.id} role={column === table.primary ? 'rowheader' : 'cell'} style={placeOf(column, table)}>
-                      <Value style={[column === table.primary ? token.strong[size] : token.type[size], { color: token.text }, column.align === 'end' && styles.end]}>{column.cell(row)}</Value>
+                      <Content column={column} row={row} table={table} style={[column === table.primary ? token.strong[size] : token.type[size], { color: token.text }, column.align === 'end' && styles.end]} />
                     </View>
                   ))}
                 </Animated.View>
@@ -154,21 +206,24 @@ function Rows<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, si
   );
 }
 
-function SelectBox({ label, checked, size = 'sm', disabled = false, onPress }: { label: string; checked: boolean | 'mixed'; size?: 'sm' | 'md'; disabled?: boolean; onPress: () => void }) {
+/** `edge`: kutunun kartın kenarına uzaklığı. Dokunma alanı kenara yaslanır, yanındaki sıralama butonunun alanına değmez. */
+function SelectBox({ label, checked, size = 'sm', edge, disabled = false, onPress }: { label: string; checked: boolean | 'mixed'; size?: 'sm' | 'md'; edge?: number; disabled?: boolean; onPress: () => void }) {
   const t = useTokens();
   const side = t.choice.box[size];
   return (
-    <PressBox role="checkbox" aria-label={label} aria-checked={checked} onPress={onPress} inactive={disabled} moment="select" pressedFill={t.table.pressed} radius={t.choice.boxRadius} touch={{ width: side, height: side }}>
+    <PressBox role="checkbox" aria-label={label} aria-checked={checked} onPress={onPress} inactive={disabled} moment="select" pressedFill={t.table.pressed} radius={t.choice.boxRadius} touch={{ width: side, height: side, backward: edge }}>
       <ChoiceBox checked={checked === true} indeterminate={checked === 'mixed'} size={size} disabled={disabled} />
     </PressBox>
   );
 }
 
-function SortButton({ label, direction, end, onPress }: { label: string; direction: ReturnType<ReturnType<typeof useTable>['directionOf']>; end: boolean; onPress: () => void }) {
+/** `flush`: kutusu yazısının başında başlar, yalnızca basılı tonu taşar. */
+function SortButton({ label, direction, end, flush = false, onPress }: { label: string; direction: ReturnType<ReturnType<typeof useTable>['directionOf']>; end: boolean; flush?: boolean; onPress: () => void }) {
   const messages = useMessages(TableTexts);
   const t = useTokens();
   const token = t.table;
   const height = t.size.control.xs;
+  const start = flush ? 0 : token.sortPad;
   return (
     <PressBox
       aria-label={direction ? `${messages.sortBy(label)}, ${messages[direction](label)}` : messages.sortBy(label)}
@@ -176,7 +231,8 @@ function SortButton({ label, direction, end, onPress }: { label: string; directi
       pressedFill={token.pressed}
       radius={token.sortRadius}
       touch={{ width: t.size.touch, height }}
-      style={[styles.line, { flexDirection: end ? 'row-reverse' : 'row', minHeight: height, gap: token.sortGap, paddingHorizontal: token.sortPad, marginHorizontal: -token.sortPad }]}
+      bleed={token.sortPad - start}
+      style={[styles.line, { flexDirection: end ? 'row-reverse' : 'row', minHeight: height, gap: token.sortGap, paddingStart: start, paddingEnd: token.sortPad, marginStart: -start, marginEnd: -token.sortPad }]}
     >
       <Text style={[token.header, styles.shrink, { color: direction ? token.text : token.soft }]}>{label}</Text>
       <InkContext value={direction ? token.sorted : token.soft}>
@@ -186,21 +242,180 @@ function SortButton({ label, direction, end, onPress }: { label: string; directi
   );
 }
 
+/** Sıralanan birden çok sütun varsa sütun listeden, yönü yanındaki butondan seçilir. Büyük yazıda kutunun yanına sığmaz, alt satıra iner. */
+function Order<Row>({ table, size }: { table: FormProps<Row>['table']; size: TableSize }) {
+  const messages = useMessages(TableTexts);
+  const token = useTokens().table;
+  const { fontSize } = token.type[size];
+  const { fontScale } = useWindowDimensions();
+  const { sorted } = table;
+  return (
+    <View style={[styles.order, { width: token.orderBasis * fontSize * textScale(fontSize, fontScale), gap: token.cardGap }]}>
+      <View style={styles.grow}>
+        <Select hideLabel label={messages.sort} size="md" options={table.sortOptions} value={sorted?.id ?? null} onChange={table.chooseSort} />
+      </View>
+      {sorted && <IconButton icon={table.directionOf(sorted) === 'descending' ? ArrowDownIcon : ArrowUpIcon} label={table.written} variant="secondary" size="md" onPress={() => table.sortBy(sorted)} />}
+    </View>
+  );
+}
+
+/**
+ * Dar kapta sıkı satır: ad üstte, bilgiler altında tek satırda. Sütun adları listenin başında bir kez yazar, satırda yalnızca okunur.
+ * Satırın tamamı seçme kutusunun dokunma alanıdır.
+ */
+function Lines<Row>({ caption, rows, rowId, rowLabel, loading, table, size }: FormProps<Row>) {
+  const messages = useMessages(TableTexts);
+  const t = useTokens();
+  const token = t.table;
+  const { facts, primary, onlySort } = table;
+  const { stays, order, arrive } = useRowMoves({ rows, rowId });
+  const turn = useFresh(table.isWaiting);
+  const box = [styles.line, { minHeight: token.line.row, gap: token.gap, paddingHorizontal: token.padding, paddingVertical: token.cellBlock.md }];
+  // Çizgi satırın payından yer alır, yüksekliğine eklenmez.
+  const line = [box, { minHeight: token.line.row - 1 }];
+  const divider = { borderTopWidth: 1, borderTopColor: token.divider };
+  const text = [styles.lineText, { gap: token.line.textGap }];
+  const soft = { color: token.soft };
+  const fact = [token.line.fact, soft];
+  const strong = [token.line.strong, { color: token.text }];
+  const all = <SelectBox size="md" edge={token.padding} label={messages.selectAll} checked={table.some ? 'mixed' : table.all} disabled={rows.length === 0} onPress={() => table.toggleAll(!table.all)} />;
+  // Sıralama butonunun kutusu yazısından uzundur, başlığın satırını uzatmaz.
+  const slack = (token.header.lineHeight - t.size.control.xs) / 2;
+  return (
+    <MovingGroup>
+      <View style={{ gap: token.gap }}>
+        {table.sortOptions.length > 1 && (
+          <View testID="tools" style={styles.tools}>
+            <Order table={table} size={size} />
+          </View>
+        )}
+        <View style={[styles.sheet, { borderRadius: token.radius, backgroundColor: token.fill }]}>
+          <View style={box}>
+            {table.selects && all}
+            <View style={text}>
+              {onlySort ? (
+                <View style={{ marginVertical: slack }}>
+                  <SortButton flush label={onlySort.header} direction={table.directionOf(onlySort)} end={false} onPress={() => table.sortBy(onlySort)} />
+                </View>
+              ) : (
+                <Text style={[token.header, soft]}>{primary?.header}</Text>
+              )}
+              {/* Her satırda sütunun adı değerden önce okunur; burada ikinci kez okunmaz. */}
+              <Text aria-hidden style={[t.type.helper, soft]}>
+                {facts.map((column, index) => (
+                  <Fragment key={column.id}>
+                    {index > 0 && ' · '}
+                    <Text style={column.strong && token.header}>{column.header}</Text>
+                  </Fragment>
+                ))}
+              </Text>
+            </View>
+          </View>
+          {table.isWaiting ? (
+            <Passing turn={turn} way="still">
+              {WAITING.map((index) => (
+                <View key={index} testID="waiting" style={[box, divider]}>
+                  {table.selects && <ChoiceBox checked={false} />}
+                  <View style={text}>
+                    <View style={styles.name}>
+                      <LineBox type={token.line.name}>
+                        <Skeleton count={1} label={index === 0 ? messages.loading : undefined} />
+                      </LineBox>
+                    </View>
+                    <View style={styles.name}>
+                      <LineBox type={token.line.fact}>
+                        <Skeleton count={1} />
+                      </LineBox>
+                    </View>
+                  </View>
+                </View>
+              ))}
+            </Passing>
+          ) : (
+            <View role="list" aria-label={caption} aria-busy={loading}>
+              <MovingGroup key={order}>
+                {rows.map((row) => {
+                  const key = rowId(row);
+                  const selected = table.isSelected(key);
+                  const written = facts.flatMap((column) => {
+                    const { value, isBlank } = table.valueOf(column, row);
+                    return isBlank ? [] : [{ column, value }];
+                  });
+                  const spoken = table.spokenOf(row);
+                  const body = (
+                    <View style={text}>
+                      <View style={[styles.lineTop, { columnGap: token.cardGap, rowGap: token.line.textGap }]}>
+                        <View style={styles.shrink}>
+                          <Value style={[token.line.name, { color: token.text }]}>{primary?.cell(row)}</Value>
+                        </View>
+                        {table.columnsWithMark.map((column) => (
+                          // Rozet yazıdan uzundur, satırı uzatmaz.
+                          <View key={column.id} style={{ marginVertical: (token.line.name.lineHeight - t.badge.height.sm) / 2 }}>
+                            <MarkBadge mark={column.mark?.(row)} />
+                          </View>
+                        ))}
+                      </View>
+                      {written.length > 0 && (
+                        <Text style={fact}>
+                          {written.map(({ column, value }, index) => (
+                            <Fragment key={column.id}>
+                              {index > 0 && ' · '}
+                              <Text style={column.strong && strong}>{value}</Text>
+                            </Fragment>
+                          ))}
+                        </Text>
+                      )}
+                    </View>
+                  );
+                  return (
+                    <Animated.View key={key} {...stays} role="listitem" style={[divider, { backgroundColor: token.fill }, arrive(key)]}>
+                      {table.selects ? (
+                        <TokensContext value={ringInside(t)}>
+                          <PressBox
+                            still
+                            role="checkbox"
+                            aria-label={[messages.select(rowLabel(row)), spoken].filter(Boolean).join(', ')}
+                            aria-checked={selected}
+                            onPress={() => table.toggle(key, !selected)}
+                            moment="select"
+                            pressedFill={selected ? token.selectedPressed : token.pressed}
+                            radius={0}
+                            style={line}
+                          >
+                            <StateLayer under visible={selected} fill={token.selected} radius={0} />
+                            <ChoiceBox checked={selected} />
+                            {body}
+                          </PressBox>
+                        </TokensContext>
+                      ) : (
+                        <View accessible aria-label={[rowLabel(row), spoken].filter(Boolean).join(', ')} style={line}>
+                          {body}
+                        </View>
+                      )}
+                    </Animated.View>
+                  );
+                })}
+              </MovingGroup>
+            </View>
+          )}
+        </View>
+      </View>
+    </MovingGroup>
+  );
+}
+
 /** Dar kap: her satır bir kart. Sütun adı değerin yanında yazar. Tümünü seçme ve sıralama, tablonun başlığındaki gibi üstte tek satırdır. */
-function Cards<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, size }: FormProps<Row>) {
+function Cards<Row>({ caption, rows, rowId, rowLabel, loading, table, size }: FormProps<Row>) {
   const messages = useMessages(TableTexts);
   const t = useTokens();
   const token = t.table;
   const sorts = table.sortOptions.length > 0;
-  const { sorted } = table;
-  const { fontSize } = token.type[size];
-  const { fontScale } = useWindowDimensions();
+  const { facts } = table;
   const { stays, order, arrive } = useRowMoves({ rows, rowId });
   const turn = useFresh(table.isWaiting);
   const box = [styles.line, { width: token.select, height: token.select }];
   const none = rows.length === 0;
   const toggleAll = () => table.toggleAll(!table.all);
-  const facts = columns.filter((column) => column !== table.primary);
   const word = useWordWidth();
   const card = (selected: boolean) => ({
     gap: token.cardGap,
@@ -225,15 +440,7 @@ function Cards<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, s
                 <Checkbox label={messages.selectAll} checked={table.all} indeterminate={table.some} disabled={none} onChange={toggleAll} />
               ))}
             {table.onlySort && <SortButton label={table.onlySort.header} direction={table.directionOf(table.onlySort)} end={false} onPress={() => table.sortBy(table.onlySort!)} />}
-            {sorts && !table.onlySort && (
-              // Büyük yazıda kutunun yanına sığmaz, alt satıra iner.
-              <View style={[styles.order, { width: token.orderBasis * fontSize * textScale(fontSize, fontScale), gap: token.cardGap }]}>
-                <View style={styles.grow}>
-                  <Select hideLabel label={messages.sort} size="md" options={table.sortOptions} value={sorted?.id ?? null} onChange={table.chooseSort} />
-                </View>
-                {sorted && <IconButton icon={table.directionOf(sorted) === 'descending' ? ArrowDownIcon : ArrowUpIcon} label={table.written} variant="secondary" size="md" onPress={() => table.sortBy(sorted)} />}
-              </View>
-            )}
+            {sorts && !table.onlySort && <Order table={table} size={size} />}
           </View>
         )}
         {table.isWaiting ? (
@@ -278,15 +485,15 @@ function Cards<Row>({ caption, columns, rows, rowId, rowLabel, loading, table, s
                         </View>
                       )}
                       <View style={styles.grow}>
-                        <Value style={[token.strong[size], { color: token.text }]}>{table.primary?.cell(row)}</Value>
+                        {table.primary && <Content column={table.primary} row={row} table={table} style={[token.strong[size], { color: token.text }]} />}
                       </View>
                     </View>
                     {facts.map((column) => (
                       // Ad ve değer tek durakta okunur. Değer, adın en uzun kelimesinin yanına sığmıyorsa altına iner.
-                      <View key={column.id} accessible={isText(column.cell(row))} style={[styles.line, styles.fact, { columnGap: token.cellGap }]}>
+                      <View key={column.id} accessible={isText(table.valueOf(column, row).value)} style={[styles.line, styles.fact, { columnGap: token.cellGap }]}>
                         <Text style={[t.type.helper, wordOrBelow(word(column.header, t.type.helper)), { color: token.soft }]}>{column.header}</Text>
                         <View style={styles.value}>
-                          <Value style={[token.type[size], styles.end, { color: token.text }]}>{column.cell(row)}</Value>
+                          <Content column={column} row={row} table={table} style={[token.type[size], styles.end, { color: token.text }]} />
                         </View>
                       </View>
                     ))}
@@ -307,6 +514,12 @@ const styles = StyleSheet.create({
   root: { width: '100%' },
   top: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between' },
   sheet: { overflow: 'hidden' },
+  // Kayan satırların üstündedir.
+  head: { zIndex: 1 },
+  first: { borderTopColor: 'transparent' },
+  marked: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', maxWidth: '100%' },
+  lineText: { flex: 1, alignItems: 'flex-start' },
+  lineTop: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', alignSelf: 'stretch' },
   line: { flexDirection: 'row', alignItems: 'center' },
   tools: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   // Daralabilseydi Yoga tabanını 0 sayar, sıralama alta inmek yerine ezilirdi.

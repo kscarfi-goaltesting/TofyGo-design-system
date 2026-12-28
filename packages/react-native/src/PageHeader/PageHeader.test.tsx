@@ -39,6 +39,12 @@ describe('PageHeader', () => {
     expect(marginBottom).toBe(-(getTokens().safeAreaScreen.gap + Number(styleOf(header).paddingVertical)));
   });
 
+  it('karakterle duran başlık yapışmaz, sayfayla kayar', async () => {
+    const { getByTestId } = await render(<PageHeader sticky title="Games" character={<CharacterStage motion="hello" grounded paused />} testID="header" />);
+    // Yapışan başlık kayan içeriğin üstünde durur, bu yüzden katman ister.
+    expect(styleOf(getByTestId('header')).zIndex).toBe(hasCharacter ? undefined : 1);
+  });
+
   it('zeminsiz yan ikon alt satıra inse de sağ kenarda durur; yazılı buton başlığın altından başlar', async () => {
     const side = async (action: ReactElement) => {
       const { getByTestId, unmount } = await render(<PageHeader title="Deniz" action={action} testID="header" />);

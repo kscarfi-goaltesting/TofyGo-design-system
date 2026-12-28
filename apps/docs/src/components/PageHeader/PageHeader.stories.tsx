@@ -46,6 +46,25 @@ export const WithCharacter: Story = {
   parameters: { bleed: true },
 };
 
+const weeks = ['The airport', 'A day in Cairo', 'The night train', 'Lunch in Tokyo', 'The blue boat', 'Lost in the park', 'A letter home', 'The museum', 'Snow in Oslo', 'The last stop'];
+/** Uzun sayfada iş elinin altında kalır: kaydırınca başlık ve buton ince bir şeritte durur, açıklamanın yerine seçilen sayı yazar. */
+export const Sticky: Story = {
+  parameters: { audience: 'adult', bleed: true },
+  render: () => (
+    <SafeAreaScreen scroll>
+      <PageHeader sticky title="Stories" description="Ten stories for this term." note="2 picked" action={<Button size="md">Give to the class</Button>} />
+      <Stack gap="lg" align="stretch">
+        {weeks.map((title, index) => (
+          <Card key={title}>
+            <Text strong>{title}</Text>
+            <Text tone="soft">{`Week ${index + 1}`}</Text>
+          </Card>
+        ))}
+      </Stack>
+    </SafeAreaScreen>
+  ),
+};
+
 /** İki boy, geri butonlu ve butonsuz, uzun başlıklı; renkli yüzeyde. */
 export const Overview: Story = {
   render: () => (

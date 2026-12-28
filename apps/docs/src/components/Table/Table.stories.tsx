@@ -1,5 +1,5 @@
 import { tableSizes, type TableColumn, type TableProps, type TableSort } from '@ds/core';
-import { Badge, Button, EmptyState, Stack, Table } from '@ds/ui';
+import { Badge, Button, EmptyState, PageHeader, SafeAreaScreen, Stack, Table, useAtLeast } from '@ds/ui';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '../../story.ts';
 
@@ -50,6 +50,50 @@ export const Loading: Story = { args: { rows: [], loading: true } };
 /** Satır yokken ne yapılacağı yazar. */
 export const Empty: Story = {
   args: { rows: [], empty: <EmptyState title="No word lists yet." description="Add a list, then pick the class." action={<Button>Add a list</Button>} /> },
+};
+
+interface Unit {
+  id: string;
+  name: string;
+  lesson: string;
+  words: string;
+  isNew: boolean;
+}
+const units: Unit[] = ['Airport', 'Animals', 'Birthday', 'Breakfast', 'City', 'Clothes', 'Colours', 'Family', 'Farm', 'Hotel', 'House', 'Kitchen', 'Market', 'Museum', 'Music', 'Park', 'Picnic', 'School', 'Sea', 'Snow', 'Sports', 'Train', 'Weather', 'Zoo'].map((name, index) => ({
+  id: name,
+  name,
+  lesson: ['Find the gate', 'Meet the crew', 'A letter home', 'The long way round'][index % 4]!,
+  words: ['ticket, map', '', 'letter', 'bridge, boat'][index % 4]!,
+  isNew: index % 9 === 4,
+}));
+const unitColumns: TableColumn<Unit>[] = [
+  { id: 'name', header: 'Unit', cell: (row) => row.name, primary: true, share: 2 },
+  { id: 'lesson', header: 'Lesson', cell: (row) => row.lesson, mark: (row) => (row.isNew ? { label: 'New', tone: 'primary' } : null), share: 3 },
+  { id: 'words', header: 'New words', cell: (row) => row.words, none: 'None', strong: true, share: 2 },
+];
+/** Kalabalık liste: masaüstünde başlık ve sütun adları üstte kalır, telefonda satırlar sıkışır. */
+export const Crowded: Story = {
+  parameters: { bleed: true },
+  render: function Render() {
+    const [selected, setSelected] = useState(['City']);
+    const wide = useAtLeast('lg');
+    return (
+      <SafeAreaScreen width="wide" scroll>
+        <PageHeader
+          title="Units"
+          description="24 units, in order of name."
+          sticky={wide}
+          note={selected.length > 0 ? `${selected.length} picked` : undefined}
+          action={
+            <Button size="md" disabled={selected.length === 0}>
+              Give to the class
+            </Button>
+          }
+        />
+        <Table caption="All units" columns={unitColumns} rows={units} rowId={(row) => row.id} rowLabel={(row) => row.name} selected={selected} onSelectedChange={setSelected} stickyHeader narrow="rows" />
+      </SafeAreaScreen>
+    );
+  },
 };
 
 /** Üç boy, bekleme ve boş hâl. */

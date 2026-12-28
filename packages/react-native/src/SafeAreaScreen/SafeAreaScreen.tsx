@@ -1,5 +1,5 @@
-import { use, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ScrollView, StatusBar, StyleSheet, View, type GestureResponderEvent, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { use, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
+import { ScrollView, StatusBar, StyleSheet, View, type GestureResponderEvent, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { screenEdges, surfaceThemes, type SafeAreaScreenProps as CoreSafeAreaScreenProps } from '@ds/core';
 import { Surface } from '../Surface/Surface.tsx';
@@ -8,6 +8,8 @@ import { useAtLeast } from '../internal/container.tsx';
 import { useEdges } from '../internal/edges.ts';
 import { noRing, useScrollRing } from '../internal/focus-ring.tsx';
 import type { NativeProps } from '../internal/native-props.ts';
+import { PinboardContext, usePinboard } from '../internal/pinned.tsx';
+import { useMergedRef } from '../internal/refs.ts';
 import { useReveal } from '../internal/reveal.ts';
 import { BarContext, PressedPartContext, RevealContext, ScreenContext, statusBar, useWindowInsets, WindowInsetsContext, type PressedPart } from '../internal/screen.ts';
 
@@ -116,14 +118,15 @@ function useTouchedInView() {
       if (below > 0) ref.current?.scrollTo({ y: at.current + below, animated: !reduced });
     },
   };
-  return { reveal, pressed, handlers };
+  return { reveal, pressed, at, handlers };
 }
 
 /** Kayarken yalnızca bu parça yenilenir. */
 function Scroller({ bottom, children }: { bottom: number; children: ReactNode }) {
   const { scrolls, view } = useEdges(true);
-  const { reveal, pressed, handlers: touched } = useTouchedInView();
+  const { reveal, pressed, at, handlers: touched } = useTouchedInView();
   const { focus, ring } = useScrollRing();
+  const { board, scroller, throttle, onSeen, onContent, uncover } = usePinboard({ ref: touched.ref, at });
   return (
     <>
       {/* Kayan ekran klavyeyle de kayar. Sığan ekranda boş bir durak olmaz. */}
@@ -135,6 +138,16 @@ function Scroller({ bottom, children }: { bottom: number; children: ReactNode })
         tabIndex={scrolls ? 0 : undefined}
         {...view}
         {...touched}
+        ref={useMergedRef(touched.ref, scroller as Ref<ScrollViewInstance>)}
+        scrollEventThrottle={throttle ?? view.scrollEventThrottle}
+        onFocus={(event) => {
+          focus.onFocus(event);
+          uncover(event);
+        }}
+        onContentSizeChange={(width, height) => {
+          view.onContentSizeChange(width, height);
+          onContent();
+        }}
         onScroll={(event) => {
           view.onScroll(event);
           touched.onScroll(event);
@@ -142,10 +155,13 @@ function Scroller({ bottom, children }: { bottom: number; children: ReactNode })
         onLayout={(event) => {
           view.onLayout(event);
           touched.onLayout(event);
+          onSeen(event.nativeEvent.layout.height);
         }}
       >
         <RevealContext value={reveal}>
-          <PressedPartContext value={pressed}>{children}</PressedPartContext>
+          <PressedPartContext value={pressed}>
+            <PinboardContext value={board}>{children}</PinboardContext>
+          </PressedPartContext>
         </RevealContext>
       </ScrollView>
       {ring}

@@ -119,6 +119,10 @@
     "selected": {
       "$value": "{surface.selected}"
     },
+    "selected-pressed": {
+      "$type": "color",
+      "$value": "{surface.selected-pressed}"
+    },
     "selected-border": {
       "$value": "{border.selected}"
     },
@@ -133,6 +137,42 @@
     },
     "pressed": {
       "$value": "{fill.neutral.default}"
+    },
+    "head-line": {
+      "$type": "dimension",
+      "$value": "{line-width.divider}",
+      "$description": "Yapışan sütun adlarının altındaki çizgi: kayan satır başlığın altına girer"
+    },
+    "ground": {
+      "$type": "color",
+      "$value": "{surface.canvas}",
+      "$description": "Yapışan başlığın yuvarlak köşesinin dışında kalan yer: kayan satır oradan görünmez"
+    },
+    "line": {
+      "$description": "`narrow=\"rows\"`: dar kapta ad üstte, bilgiler altında tek satırda",
+      "row": {
+        "$type": "dimension",
+        "$value": "{ref.size.72}",
+        "$description": "Satırın en küçük boyu. Satırın tamamı seçme kutusunun dokunma alanıdır"
+      },
+      "text-gap": {
+        "$type": "dimension",
+        "$value": "{ref.size.4}",
+        "$description": "Ad ile altındaki bilgiler arası"
+      },
+      "name": {
+        "$type": "typography",
+        "$value": "{type.control.md}"
+      },
+      "fact": {
+        "$type": "typography",
+        "$value": "{type.field.sm}"
+      },
+      "strong": {
+        "$type": "typography",
+        "$value": "{type.control.sm}",
+        "$description": "`strong` sütunun bilgisi"
+      }
     }
   }
 }

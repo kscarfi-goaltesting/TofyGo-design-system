@@ -42,6 +42,16 @@
     "text": {
       "$type": "color",
       "$value": "{text.soft}"
+    },
+    "strip": {
+      "$type": "dimension",
+      "$value": "{ref.size.8}",
+      "$description": "Yapışan başlığın altında ve üstünde kalan pay. 48 px butonla şerit 64 px olur"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{surface.canvas}",
+      "$description": "Yapışan başlığın zemini: kayan içerik arkasından görünmez"
     }
   }
 }

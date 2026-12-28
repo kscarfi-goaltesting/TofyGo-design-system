@@ -136,6 +136,72 @@
   border-end-end-radius: var(--ds-table-radius);
 }
 
+/* Yapışan sütun adları: altındaki çizgi birlikte gelir, ilk satır kendi çizgisini bırakır. */
+.ds-table__sheet:where([data-sticky]) :where(thead) > tr > * {
+  border-block-end: var(--ds-table-head-line) solid var(--ds-table-divider);
+}
+
+.ds-table__sheet:where([data-sticky]) .ds-table__row:first-child > * {
+  border-block-start-color: transparent;
+}
+
+.ds-table__sheet > :where(thead[data-pinned]) {
+  position: sticky;
+  /* Odaklanan satırın halkası da altından geçer. */
+  z-index: calc(var(--ds-layer-raised) + 1);
+  inset-block-start: max(var(--ds-strip, 0px), env(safe-area-inset-top, 0px));
+}
+
+.ds-table__sheet > :where(thead[data-pinned]) > tr > * {
+  background-color: var(--ds-table-fill);
+}
+
+/* Yuvarlak köşenin dışında sayfanın zemini durur: kayan satır oradan görünmez. */
+.ds-table__sheet > :where(thead[data-pinned]) > tr > :where(:first-child, :last-child) {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--ds-ground, var(--ds-table-ground));
+}
+
+.ds-table__sheet > :where(thead[data-pinned]) > tr > :where(:first-child, :last-child)::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-color: var(--ds-table-fill);
+  content: '';
+}
+
+.ds-table__sheet > :where(thead[data-pinned]) > tr > :first-child::after {
+  border-start-start-radius: var(--ds-table-radius);
+}
+
+.ds-table__sheet > :where(thead[data-pinned]) > tr > :last-child::after {
+  border-start-end-radius: var(--ds-table-radius);
+}
+
+/* Değerin yanındaki durum: yanına sığmıyorsa altına iner. */
+.ds-table__marked {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--ds-table-line-text-gap) var(--ds-table-card-gap);
+  align-items: center;
+}
+
+.ds-table__mark {
+  display: inline-flex;
+}
+
+/* Sonradan gelen durum gözün önünde yerine oturur. */
+.ds-table__mark:where([data-fresh]) {
+  animation:
+    ds-settle var(--ds-motion-place) backwards,
+    ds-fade var(--ds-motion-fade) backwards;
+}
+
+.ds-table__none {
+  color: var(--ds-table-soft);
+}
+
 .ds-table__select {
   position: relative;
   flex: none;
@@ -296,6 +362,168 @@
   overflow-wrap: break-word;
 }
 
+/* Sıkı satırlar: tek beyaz kart, içinde ince çizgilerle ayrılan satırlar. */
+.ds-table__lines {
+  border-radius: var(--ds-table-radius);
+  background-color: var(--ds-table-fill);
+}
+
+.ds-table__lines-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-table__lines-head,
+.ds-table__line-box {
+  --_radius: 0px;
+
+  display: flex;
+  gap: var(--ds-table-gap);
+  align-items: center;
+  min-block-size: var(--ds-table-line-row);
+  padding: var(--ds-table-cell-block-md) var(--ds-table-padding);
+}
+
+.ds-table__lines-head {
+  color: var(--ds-table-soft);
+  font: var(--ds-table-header);
+}
+
+/* Hepsini seçen kutu sıralama butonunun alanına değmez: tonu kutuya yaklaşır, dokunma alanı kartın kenarına yaslanır. */
+.ds-table__lines-head .ds-choice:where([data-bare]) {
+  margin-inline: calc(-1 * var(--ds-table-sort-pad));
+  padding-inline: var(--ds-table-sort-pad);
+}
+
+.ds-table__lines-head .ds-choice:where([data-bare]) > .ds-choice__input,
+.ds-table__lines-head .ds-choice:where([data-bare])::after {
+  inset-inline: calc(var(--ds-table-sort-pad) - var(--ds-table-padding)) auto;
+}
+
+.ds-table__lines-head .ds-choice:where([data-bare])::after,
+.ds-table__lines-head .ds-table__sort::after {
+  transform: translateY(-50%);
+}
+
+.ds-table__lines-head .ds-table__sort {
+  margin-block: calc((1lh - var(--ds-size-control-xs)) / 2);
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+/* Basılı ton yazının başından taşar, dokunma alanı taşmaz. */
+.ds-table__lines-head .ds-table__sort::before {
+  inset-inline-start: calc(-1 * var(--ds-table-sort-pad));
+  pointer-events: none;
+}
+
+.ds-table__lines-head .ds-table__sort::after {
+  inset-inline-start: 0;
+}
+
+.ds-table__line {
+  --_from: none;
+
+  border-block-start: 1px solid var(--ds-table-divider);
+}
+
+/* Çizgi satırın payından yer alır, yüksekliğine eklenmez. */
+.ds-table__line-box {
+  min-block-size: calc(var(--ds-table-line-row) - 1px);
+}
+
+.ds-table__line-box:where(.ds-press) {
+  --_pressed: var(--ds-table-pressed);
+  --_state-fill: var(--ds-table-selected);
+
+  transform: none;
+}
+
+.ds-table__line-box:where([data-selected]) {
+  --_pressed: var(--ds-table-selected-pressed);
+}
+
+/* Son satırın zemini kartın köşesine uyar. */
+.ds-table__line:last-child .ds-table__line-box {
+  --_radius: 0 0 var(--ds-table-radius) var(--ds-table-radius);
+
+  border-radius: var(--_radius);
+}
+
+.ds-table__line:last-child .ds-table__line-box::before {
+  border-radius: var(--_radius);
+}
+
+/* Giriş bütün satırı kaplar: nereye dokunulsa seçer, ekran okuyucunun çerçevesi de satırdır. */
+.ds-table__line-input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* Halka satırın içindedir: komşu satırın üstüne binmez, kartın köşesinden taşmaz. */
+.ds-table__line-box:where(:has(:focus-visible)) {
+  outline: var(--ds-line-width-focus) solid var(--ds-border-focus);
+  outline-offset: calc(-1 * var(--ds-line-width-focus));
+}
+
+.ds-table__line-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ds-table-line-text-gap);
+  align-items: flex-start;
+  min-inline-size: 0;
+}
+
+.ds-table__line-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-table-line-text-gap) var(--ds-table-card-gap);
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  font: var(--ds-table-line-name);
+}
+
+.ds-table__line-name {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Rozet yazıdan uzundur, satırı uzatmaz. */
+.ds-table__line-top > .ds-table__mark {
+  margin-block: calc((1lh - var(--ds-badge-height-sm)) / 2);
+}
+
+.ds-table__line-facts {
+  inline-size: 100%;
+  color: var(--ds-table-soft);
+  font: var(--ds-table-line-fact);
+  overflow-wrap: break-word;
+}
+
+.ds-table__line-facts :where([data-strong]) {
+  color: var(--ds-table-text);
+  font: var(--ds-table-line-strong);
+}
+
+.ds-table__lines-head .ds-table__line-facts,
+.ds-table__lines-head .ds-table__line-facts :where([data-strong]) {
+  color: inherit;
+  font: var(--ds-type-helper);
+}
+
+.ds-table__lines-head .ds-table__line-facts :where([data-strong]) {
+  font: var(--ds-table-header);
+}
+
 /* Beklenen yazının yeri, yazının kendi satırı kadar yüksektir: gelince kartın boyu değişmez. Konumludur: kart solarken çizgi yerinde kalır. */
 .ds-table__blank {
   position: relative;
@@ -313,6 +541,7 @@
 
 @media (forced-colors: active) {
   .ds-table__card,
+  .ds-table__lines,
   .ds-table__empty {
     border: var(--ds-line-width-control) solid CanvasText;
   }
