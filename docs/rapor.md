@@ -40,7 +40,7 @@ Emülatör ve simülatör turu her pazartesi kendiliğinden, istenince elle baş
 |---|---|---|
 | Tip ve lint | Hata 0, ham değer 0 | ✅ 0. Bileşen kodunda markaya özel ad, renk ya da çizim de yok |
 | Kontrast | Her modda AA | ✅ 371 renk çifti, dört modda 1.430 ölçüm: hepsi geçiyor |
-| Bileşen testi | Fare, dokunma, klavye, ekran okuyucu adı, yarıda kesme | ✅ Web 1.827, React Native 1.146 test. Web testleri Chromium, Firefox ve Safari'nin motorunda koşuyor |
+| Bileşen testi | Fare, dokunma, klavye, ekran okuyucu adı, yarıda kesme | ✅ Web 1.828, React Native 1.146 test. Web testleri Chromium, Firefox ve Safari'nin motorunda koşuyor |
 | axe | Her hikâyede 0 ihlal, dört modda | ✅ Web'de 828, React Native önizlemesinde 838 hikâye, dört modda: 0. Belgenin 172 sayfası da temiz |
 | Görsel test | Onaylı referansla karşılaştırma | ✅ 1.320 görüntü. Referansları ben seçtim, siz henüz onaylamadınız |
 | Taşma | Altı genişlik, uzun metin, %200 yazı | ✅ Yedi genişlikte (320-1920 px) ve %200 yazıda 0. Uzun metin, tek harf ve boş veri de deneniyor |

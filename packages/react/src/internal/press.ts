@@ -36,7 +36,8 @@ export function usePress<T extends HTMLElement = HTMLButtonElement>({ onPress, i
       id: id ?? rest.id,
       onClick: (event: MouseEvent<HTMLElement>) => {
         // Ekrandan giden parça da basılmaz: tarayıcı odağı bir sonraki karede bırakır, arada gelen ikinci Enter işi yinelerdi.
-        if (inactive || event.currentTarget.closest('[inert]')) {
+        // `inert`e bakılmaz: belge ve uygulama, dokunulmaz bir örneğin butonuna kendisi basabilir.
+        if (inactive || event.currentTarget.closest('[data-phase=closing], [data-leaving]')) {
           event.preventDefault();
           return;
         }

@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Son tur (25-28 Aralık)
 
+**Koruma, koruduğundan geniş bir şeye bakıyordu.** Ekrandan giden butona ikinci basışı durdurmak için `inert` olan her butonu durdurdum. Belge de çizimlerini `inert` tutar ve butonlarına kendisi basar: ses stüdyosunda anlar oynamadı, VideoPlayer kendi ekranında bulunamadı. Bileşen testleri geçti, çünkü hiçbiri belgeye bakmıyor. İki site denetimi GitHub'da düşürdü. Koruma artık yalnızca giden parçanın kendi işaretine bakıyor. Kural: ortak bir parça değişince belgenin denetimleri de burada koşar, sonra gönderilir.
+
 **Sınırın tam üstünde bırakmak sınırı aşmaktır.** Kütüphane burada sınırın son baytındaydı, "tamam" yazıyordu. GitHub'ın makinesi aynı dosyayı birkaç bayt farklı sıkıştırdı ve gönderim düştü, yayın yarım saat gecikti. Sınır yükselmedi: React Aria'nın hiç çalışmayan eski liste toplayıcısı paketten çıktı, 1,1 KB pay kaldı. Kural: ölçü sınıra değiyorsa iş bitmemiştir, önce pay açılır.
 
 **"Etkilenmedi" yazıp denemedim.** Web'de kapanan pencerede ikinci Enter'ı kapatınca sürüm notuna React Native'in bundan etkilenmediğini yazdım. Dayanağım, giden panelin dokunuşa kapalı olmasıydı. Klavye ve ekran okuyucu ise basışı dokunuşla yollamıyor. Denemeyi yazınca telefonda yedi parça düştü. Aynı tabloyu web'de koşunca sonuç çubuğu da düştü: iki Enter bir soruyu atlatabiliyordu. Kural: "etkilenmedi" de bir iddiadır, denenmeden yazılmaz. Bir hata tek parçada bulununca aynı deneme öbür parçalarda da koşar.
