@@ -24,6 +24,11 @@
   gap: var(--ds-report-card-text-gap);
 }
 
+/* Başlık yerinde durur; yüklenen özet çubuklarla birlikte belirir. */
+.ds-report-card:where([data-fresh]) .ds-report-card__head > * + * {
+  animation: ds-fade var(--ds-motion-fade);
+}
+
 /*
  * Kart yapılacak tek işle biter. Yan yana dizilen kartlarda hepsinin son satırı aynı hizadadır.
  * Buton yazısını bölmeden cümlenin yanına sığıyorsa orada durur, sığmıyorsa altına iner.
@@ -38,9 +43,13 @@
   border-radius: var(--ds-report-card-next-radius);
   background-color: var(--ds-report-card-next-fill);
   color: var(--ds-report-card-next-text);
+  /* Beklerken duran kutu olduğu yerde solar. */
+  --_from: none;
 }
 
+/* Konumludur: kutu solarken içindeki çizgiler yerinde kalır. */
 .ds-report-card__step {
+  position: relative;
   display: grid;
   flex: 1 1 var(--ds-report-card-next-text-basis);
   grid-template-columns: minmax(0, 1fr);

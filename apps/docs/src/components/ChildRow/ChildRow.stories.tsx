@@ -58,7 +58,7 @@ export const Overview: Story = {
       <List label="States">
         <ChildRow name="Mira" activity="Writing in Seoul, today" avatar={{ item: BackpackIcon, color: 3 }} selected onPress={() => {}} />
         <ChildRow name="Ada" activity="Joins the class on Monday" avatar={{ color: 2 }} disabled onPress={() => {}} />
-        <ChildRow name="Zeynep Nur" activity="Istanbul’da okuma görevini bitirdi ve Londra yolculuğuna başladı, dün" avatar={{ color: 5 }} />
+        <ChildRow name="Zeynep Nur" activity="İstanbul’da okuma görevini bitirdi ve Londra yolculuğuna başladı, dün" avatar={{ color: 5 }} />
       </List>
     </Stack>
   ),

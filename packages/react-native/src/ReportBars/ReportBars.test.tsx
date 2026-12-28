@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { fireEvent } from '@testing-library/react-native';
 import type { TestInstance } from 'test-renderer';
 import { render } from '../../test/render.tsx';
@@ -59,6 +59,18 @@ describe('ReportBars', () => {
     // On iz, aralarında dokuz kez 4 px, sonra 12 px ve sayı.
     await measure(272);
     expect(size() * 10 + 9 * 4 + 12 + 18).toBeCloseTo(272);
+  });
+
+  it.each([
+    [1, 200],
+    [2, 400],
+  ])('yan yana dizilince ad kendi sütunundadır, kalan yer çubuğundur (yazı %s kat, ad %s px)', async (fontScale, width) => {
+    jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1024, height: 768, scale: 2, fontScale });
+    const screen = await render(<ReportBars caption="Minutes" items={items} />, adult);
+    const hidden = { includeHiddenElements: true };
+    expect(screen.getByText('Reading', hidden)).toHaveStyle({ width, maxWidth: '40%' });
+    expect(screen.getAllByTestId('cell', hidden)[0]).toHaveStyle({ flex: 1 });
+    jest.restoreAllMocks();
   });
 
   it('boşken cümle, yüklenirken yer tutucu durur', async () => {

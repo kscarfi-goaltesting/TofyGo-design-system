@@ -45,10 +45,7 @@
       },
       "text-basis": {
         "$type": "dimension",
-        "$value": {
-          "value": 240,
-          "unit": "px"
-        },
+        "$value": "{ref.size.240}",
         "$description": "Cümlenin istediği en dar yer. Sığmazsa buton alt satıra iner"
       },
       "radius": {

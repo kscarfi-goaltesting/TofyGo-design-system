@@ -23,7 +23,7 @@ describe('ChildRow', () => {
     await userEvent.keyboard('{Tab}{Enter}');
     await userEvent.click(row);
     expect(onPress).toHaveBeenCalledTimes(2);
-    expect(screen.onSound).toHaveBeenLastCalledWith('tap');
+    expect(screen.play).toHaveBeenLastCalledWith('tap');
     await expectNoAxeProblems(screen.container);
   });
 
