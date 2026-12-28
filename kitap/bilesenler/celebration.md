@@ -1,6 +1,6 @@
 ---
 description: "Görev ya da şehir bitince bir kez oynayan tam ekran an."
-icon: emblem
+icon: face-smile
 tone: page
 keywords:
   - "Celebration"

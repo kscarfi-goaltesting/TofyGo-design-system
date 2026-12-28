@@ -101,6 +101,7 @@ Açık, koyu, 390 px ve 1280 px. Testten geçmek yetmez.
 - Öteki sayfalar `kitap/` klasöründe düz Markdown’dır. Doğrudan düzeltin.
 - Bir sayfanın üretilip üretilmediği dosyanın başındaki `uretildi` satırında yazar.
 - Yeni hikâyenin kapağı önizleme açıkken çekilir: `node apps/kitap/src/gorseller.ts button --eksik --onizleme`.
+- Yeni bileşenin duvardaki kesimini `node scripts/kitap.ts --check` ölçer ve yazar. O satırı `apps/kitap/src/kesimler.ts` dosyasına ekleyin.
 
 ## Göndermek
 

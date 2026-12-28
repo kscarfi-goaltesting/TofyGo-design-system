@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { litTones, type SurfaceTone } from '../../../packages/core/src/components/Surface.ts';
 import { answerTimeline } from '../../../packages/core/src/logic/answer-flow.ts';
 /* eslint-enable ds/no-deep-import */
+import { stampOutline } from '@ds/art';
 import { emblemShape } from '@ds/brand';
 import { iconCategories, iconMeta } from '@ds/icons/meta';
 import { components, root } from '../../../scripts/lib/components.ts';
@@ -121,6 +122,11 @@ const segment = (index: number, fill: string, extra = '') => segmentMarkup(index
 /** Pati izi, `width` genişliğinde, ortasından `turn` derece dönük. */
 export const emblem = (x: number, y: number, width: number, fill: string, turn = 0) =>
   `<g transform="translate(${n(x)} ${n(y)}) scale(${n(width / 480)}) rotate(${turn} 240 192) translate(0 8)">${emblemMarkup(` fill="${fill}"`)}</g>`;
+
+/** Damga biçimi, `size` genişliğinde, işaretlerin eğiminde. İçindeki ikon onunla birlikte eğilir. */
+const tilt = Number(valueOf('tilt.mark', 'child'));
+const stamp = (x: number, y: number, size: number, fill: string, name = '', front = ink) =>
+  `<g transform="rotate(${tilt} ${n(x + size / 2)} ${n(y + size / 2)})"><path transform="translate(${n(x)} ${n(y)}) scale(${n(size / 400)})" d="${stampOutline}" fill="${fill}"/>${name ? icon(name, x + size * 0.28, y + size * 0.28, size * 0.44, front) : ''}</g>`;
 
 /** İkonun çizimi, `size` px'lik kutuda. */
 const iconFile = new Map<string, { box: number; body: string }>();
@@ -283,32 +289,6 @@ const scene = (alt: string, style: string, body: (middle: number) => string, hei
 const button = (x: number, y: number, width: number, label: string, extra = '') =>
   `<g${extra}>${rect(x, y, width, 56, color('fill.primary.default'), 20)}${text(x + width / 2, y + 35, label, { bold: true, size: 20, fill: color('text.on-primary'), anchor: 'middle' })}</g>`;
 
-const chapterIcon: Record<string, [tone: (typeof tones)[number], icon: string]> = {
-  baslangic: ['calm', 'play'],
-  temeller: ['brand', 'emblem'],
-  hareket: ['welcome', 'emblem-trail'],
-  bilesenler: ['success', 'blocks'],
-  ekranlar: ['finale', 'smartphone'],
-  metin: ['play', 'chat'],
-  'yapay-zeka': ['calm', 'code'],
-  // Kart kapakları. Ton, sayfanın kendi tonudur.
-  'baslangic-yeni-marka': ['play', 'palette'],
-  'temel-ilkeler': ['accent', 'lightbulb'],
-  'temel-renk': ['brand', 'palette'],
-  'temel-koyu-mod': ['finale', 'moon'],
-  'temel-yazi': ['record', 'text'],
-  'temel-bosluk': ['calm', 'columns'],
-  'temel-hareket': ['welcome', 'emblem-trail'],
-  'temel-tofy': ['page', 'smile'],
-  'temel-ikonlar': ['success', 'star'],
-  'temel-cizimler': ['play', 'paint-brush'],
-  'temel-ses': ['notice', 'music'],
-  'temel-dil': ['brand', 'translate'],
-  'temel-erisilebilirlik': ['success', 'accessibility'],
-  'temel-performans': ['success', 'speed'],
-  'temel-tokenlar': ['calm', 'tuning'],
-};
-
 /** İlk sayfadaki sayıların altında duran küçük örnekler: sayının neyi saydığı görünür. */
 const samples: Record<'bileşen' | 'token' | 'ikon' | 'hareket', (x: number, y: number) => string> = {
   bileşen: (x, y) => rect(x, y, 56, 24, color('fill.primary.default'), 9) + icon('play', x + 20, y + 4, 16, color('text.on-primary')) + rect(x + 65, y + 1, 42, 22, color('fill.primary.default'), 11) + `<circle cx="${n(x + 96)}" cy="${n(y + 12)}" r="8" fill="${color('fill.knob')}"/>`,
@@ -317,7 +297,7 @@ const samples: Record<'bileşen' | 'token' | 'ikon' | 'hareket', (x: number, y: 
     return dot(13.5, color('tone.calm.surface')) + card(tone, dot(10.5, color(`tone.${tone}.surface`)));
   }).join(''),
   ikon: (x, y) => ['listen', 'reading', 'passport', 'star'].map((name, index) => icon(name, x + index * 28, y, 24)).join(''),
-  hareket: (x, y) => [0, 1, 2, 3].map((index) => emblem(x + index * 28, y + (index % 2 ? 0 : 5), 22, color('fill.primary.default'), 90)).join(''),
+  hareket: (x, y) => `<path d="M${n(x + 3)} ${n(y + 22)}q16 -38 32 0q12 -28 24 0q9 -18 18 0" fill="none" stroke="${color('fill.primary.default')}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><circle cx="${n(x + 90)}" cy="${n(y + 14)}" r="10" fill="${color('fill.primary.default')}"/>`,
 };
 
 export const drawings: Record<string, Drawing> = {
@@ -472,7 +452,7 @@ export const drawings: Record<string, Drawing> = {
       grid(tones, narrow ? 1 : 2, width, narrow ? 12 : 16, 112, (tone, x, y, w) => {
         const half = (mode: string, from: number, id: string) => {
           const back = valueOf(`tone.${tone}.surface`, mode);
-          return clipped(from, y, w / 2, 72, 0, rect(from, y, w / 2, 72, back) + emblem(from + w / 2 - 72, y + 14, 110, valueOf(`tone.${tone}.emblem`, mode), -16)) + text(from + 16, y + 42, id, { bold: true, fill: readableOn(back) });
+          return clipped(from, y, w / 2, 72, 0, rect(from, y, w / 2, 72, back) + stamp(from + w / 2 - 68, y + 10, 52, valueOf(`tone.${tone}.emblem`, mode))) + text(from + 16, y + 42, id, { bold: true, fill: readableOn(back) });
         };
         return clipped(x, y, w, 72, 20, half('light', x, 'Açık') + half('dark', x + w / 2, 'Koyu')) + text(x, y + 96, tone, { bold: true }) + text(x + widthOf(tone, 17, true) + 12, y + 96, toneUse[tone], { fill: soft });
       }),
@@ -781,7 +761,7 @@ export const drawings: Record<string, Drawing> = {
       const h = 64;
       if (narrow) return { height: 104 + 40 + targets.length * (h + 8), body: rect(0, 0, width, 96, color('fill.primary.default'), 24) + text(24, 44, 'Tek kaynak', { title: true, size: 28, fill: color('text.on-primary') }) + text(24, 72, 'belge, token, tip', { fill: color('text.on-primary') }) + icon('arrow-down', width / 2 - 14, 104, 28) + targets.map(([name, use], index) => rect(0, 144 + index * (h + 8), width, h, color('fill.primary.subtlest'), 20) + text(20, 144 + index * (h + 8) + 28, name, { bold: true }) + text(20, 144 + index * (h + 8) + 50, use, { size: 15, fill: soft })).join('') };
       const height = targets.length * (h + 8) - 8;
-      return { height, body: rect(0, 0, 240, height, color('fill.primary.default'), 24) + emblem(30, height - 160, 240, color('fill.primary.pressed'), -16) + text(28, 60, 'Tek kaynak', { title: true, size: 32, fill: color('text.on-primary') }) + text(28, 92, 'belge, token, tip', { fill: color('text.on-primary') }) + targets.map(([name, use], index) => icon('arrow-right', 256, index * (h + 8) + 18, 28) + rect(300, index * (h + 8), width - 300, h, color('fill.primary.subtlest'), 20) + text(324, index * (h + 8) + 39, name, { bold: true, size: 18 }) + text(width - 24, index * (h + 8) + 39, use, { fill: soft, anchor: 'end' })).join('') };
+      return { height, body: rect(0, 0, 240, height, color('fill.primary.default'), 24) + stamp(28, height - 172, 144, color('fill.primary.pressed'), 'document', color('text.on-primary')) + text(28, 60, 'Tek kaynak', { title: true, size: 32, fill: color('text.on-primary') }) + text(28, 92, 'belge, token, tip', { fill: color('text.on-primary') }) + targets.map(([name, use], index) => icon('arrow-right', 256, index * (h + 8) + 18, 28) + rect(300, index * (h + 8), width - 300, h, color('fill.primary.subtlest'), 20) + text(324, index * (h + 8) + 39, name, { bold: true, size: 18 }) + text(width - 24, index * (h + 8) + 39, use, { fill: soft, anchor: 'end' })).join('') };
     },
   },
   'surumler/numara': {
@@ -814,14 +794,11 @@ export const drawings: Record<string, Drawing> = {
   },
 };
 
-/** Bölüm, grup ve kart kapakları: tek renkli yüzey, köşeden taşan pati, tek ikon. */
+/** Bölüm, grup ve kart kapakları: tek renkli yüzey, ortasında sayfanın damgası. Ortada durur, GitBook kapağı kendi oranına kırpar. */
 export const cover = (tone: string, name: string): string => {
   const front = tone === 'brand' || tone === 'finale' ? white : valueOf('text.default');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">${rect(0, 0, 640, 320, valueOf(`tone.${tone}.surface`))}${emblem(330, 60, 440, valueOf(`tone.${tone}.emblem`), -16)}${icon(name, 56, 96, 128, front)}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">${rect(0, 0, 640, 320, valueOf(`tone.${tone}.surface`))}${stamp(208, 48, 224, valueOf(`tone.${tone}.emblem`), name, front)}</svg>\n`;
 };
-export const chapters = chapterIcon;
-/** Kapak dosyası → ikonu. Site kapağı dosyadan değil, yüzey renginden çizer. */
-export const marks = new Map<string, string>(Object.entries(chapterIcon).map(([name, [, mark]]) => [name, mark]));
 
 /** İkon sayfaları: her kategori tek çizim. */
 for (const category of iconCategories) {

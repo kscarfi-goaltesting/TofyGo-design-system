@@ -1,6 +1,6 @@
 ---
 description: "Tofy'nin sözünü taşıyan, kuyruksuz ve sıcak renkli kutu."
-icon: emblem
+icon: face-smile
 tone: page
 keywords:
   - "SpeechBubble"

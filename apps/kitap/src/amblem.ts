@@ -11,4 +11,3 @@ export function segmentMarkup(index: number, attributes = ''): string {
 export const baseMarkup = (attributes = '') => (emblemShape.base ? `<path d="${emblemShape.base}"${attributes}/>` : '');
 /** İzin tamamı. Rengi verilmezse yazının rengini alır. */
 export const emblemMarkup = (attributes = '') => emblemShape.segments.map((_, index) => segmentMarkup(index, attributes)).join('') + baseMarkup(attributes);
-export const emblemFile = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${emblemShape.viewBox}" fill="currentColor">${emblemMarkup()}</svg>`;

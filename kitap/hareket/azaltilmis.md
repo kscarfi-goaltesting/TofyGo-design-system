@@ -1,6 +1,6 @@
 ---
 description: "Token okuyan her hareket kendiliğinden azalır. Kendi oynatıcınız varsa sorun."
-icon: wand-magic-sparkles
+icon: pause
 tone: welcome
 keywords:
   - "hareket"

@@ -20,6 +20,7 @@ import { firstStory, screens } from '../../../scripts/kitap.ts';
 import { brandsPage } from './markalar.ts';
 import { pictureLimit } from './gorsel-siniri.ts';
 import { colorsIn, png8 } from './png8.ts';
+import { cardOf, cardStep, type Screen } from './sayfalar.ts';
 import { valueOf } from './sema.ts';
 
 const { values: options, positionals: only } = parseArgs({
@@ -215,6 +216,21 @@ async function poster(page: Page, story: string, theme: Theme, native: boolean, 
   }
 }
 
+/** Kartında sonraki adımı duran ekran. Hikâye her seferinde baştan açılır: basılmış hâli öteki çekime kalmaz. */
+async function nextStep(page: Page, screen: Screen, theme: Theme): Promise<void> {
+  await page.goto('about:blank');
+  await page.setViewportSize({ width: 358, height: 760 });
+  await open(page, books.web, screen.story, 'story', theme);
+  const button = page.getByRole('button', { name: cardStep[screen.id]! });
+  await button.click();
+  await button.waitFor({ state: 'detached' });
+  await settle(page);
+  await healthy(page, screen.story);
+  await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
+  await save(page, () => page.screenshot({ animations: 'disabled' }), named(cardOf(screen).replace('.png', ''), theme));
+  await page.goto('about:blank');
+}
+
 /** Temel sayfalardan alınan gerçek bileşenli çizimler. Boş adın çizimi kitapta kullanılmaz. Ölçek ve palet gibi şemalar SVG'dir, onları scripts/kitap.ts çizer. */
 const foundations: Record<string, { selector: string; names: string[]; width: number; press?: string }[]> = {
   // Ekran cevaplanmış hâliyle durur: ilerleme, doğru şık ve çubuktaki Tofy birlikte görünür.
@@ -296,9 +312,11 @@ for (const theme of themes) {
       jobs.push({ name: `temel-${id} ${theme}`, files: foundations[id]!.flatMap(({ names }) => names.filter(Boolean).map((shot) => `temel/${id}/${named(shot, theme)}`)), run: (page) => foundation(page, id, theme) });
   if (kind('marka') && wanted('marka')) jobs.push({ name: `üç marka ${theme}`, files: [`marka/${named('uc-marka', theme)}`], run: (page) => brandsTogether(page, theme) });
   if (kind('kapak'))
-    for (const screen of screens().filter(({ id }) => wanted(id)))
+    for (const screen of screens().filter(({ id }) => wanted(id))) {
       // Bütün ekranlar aynı telefon boyundadır: yan yana duran kapaklar tek hizada kalır. Uzun ekranın devamı alttaki çubuğun arkasındadır.
       for (const { id: story, web, native } of screen.stories) for (const phone of [false, true]) if (phone ? native : web) cover(story, phone, theme, [760, 760], screen.phone);
+      if (cardStep[screen.id]) jobs.push({ name: `${screen.id} kart ${theme}`, files: [named(cardOf(screen).replace('.png', ''), theme)], run: (page) => nextStep(page, screen, theme) });
+    }
 }
 if (options.eksik) jobs.splice(0, jobs.length, ...jobs.filter(({ files }) => files.some((file) => !existsSync(assets + file) && !existsSync(assets + file.replace('-native', '').replace(/(-koyu)?\.png$/, '-dar$1.png')))));
 // Bir sekme web'de, öteki native'de başlar: Storybook'lar arasında gidip gelinmez.

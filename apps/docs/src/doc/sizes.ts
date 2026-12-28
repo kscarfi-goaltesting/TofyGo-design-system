@@ -9,7 +9,7 @@ type Audience = 'child' | 'adult';
 
 const scale = ['xs', 'sm', 'md', 'lg', 'xl'];
 /** Varsayılan, sonra küçükten büyüğe. Ölçekte olmayan parça alfabe sırasında kalır. */
-const place = (part: string) => ['default', ...scale].indexOf(part);
+const place = (part: string) => ['default', 'none', ...scale, '2xl'].indexOf(part);
 /** Token'lar ölçek sırasıyla: `button.height.xs`, `sm`, `md`, `lg`, `xl`. */
 export function byScale<T extends { id: string }>(tokens: readonly T[]): T[] {
   return [...tokens].sort((a, b) => {

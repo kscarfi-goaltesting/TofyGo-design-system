@@ -315,13 +315,13 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 | Token | Değer | Ne için |
 | --- | --- | --- |
-| `space.2xl` | 64 px | Geniş ekranda bölümler arası |
+| `space.none` | 0 px | Bitişik |
 | `space.xs` | 8 px | İkon ile yazı, iki küçük parça arası |
 | `space.sm` | 16 px | Kart içi satırlar |
 | `space.md` | 24 px | Kart iç boşluğu, telefonda ekran kenarı |
 | `space.lg` | 32 px | Kartlar arası, tablette ekran kenarı |
-| `space.none` | 0 px | Bitişik |
 | `space.xl` | 48 px | Bölümler arası |
+| `space.2xl` | 64 px | Geniş ekranda bölümler arası |
 
 </details>
 
@@ -395,11 +395,11 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `radius.inner` | 16 px | Kartın içindeki parça |
 | `radius.label` | 16 px | Rozet gibi küçük, dolu etiketin köşesi |
 | `radius.mark` | 8 px | Onay kutusu ve grafik çubuğu gibi küçük işaretin köşesi |
-| `radius.place.2xl` | 40 px | Daha büyüğü |
 | `radius.place.sm` | 12 px | 40 px’e kadar |
 | `radius.place.md` | 20 px | 64 px’e kadar |
 | `radius.place.lg` | 28 px | 96 px’e kadar |
 | `radius.place.xl` | 32 px | 120 px’e kadar |
+| `radius.place.2xl` | 40 px | Daha büyüğü |
 | `radius.tag` | 9999 px | Çip, sayaç ve "Not yet" gibi durum etiketi |
 
 </details>

@@ -1,6 +1,6 @@
 ---
 description: "Açılırken akar, kapanırken daha hızlı gider."
-icon: wand-magic-sparkles
+icon: window-maximize
 tone: welcome
 keywords:
   - "hareket"

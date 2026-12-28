@@ -1,6 +1,6 @@
 ---
 description: "Görüntü, ses ve titreşim aynı karede başlar. Önce kelime duyulur."
-icon: volume-high
+icon: music
 tone: notice
 keywords:
   - "efekt"

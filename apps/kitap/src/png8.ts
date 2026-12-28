@@ -41,6 +41,9 @@ const chunk = (type: string, data: Uint8Array): Buffer => {
 /** Görselin paletinde kaç renk var? Tek renkli görsel boştur: tarayıcı, sayfa kayınca çizimi yetiştirememiştir. */
 export const colorsIn = (file: Buffer): number => file.readUInt32BE(file.indexOf('PLTE', 0, 'latin1') - 4) / 3;
 
+/** CSS pikseliyle boyu: görseller iki kat yoğunlukta çekilir. */
+export const pngBox = (file: Buffer): [width: number, height: number] => [Math.round(file.readUInt32BE(16) / 2), Math.round(file.readUInt32BE(20) / 2)];
+
 export interface Png8 {
   file: Buffer;
   /** Ortalama renk sapması, 0-255. Arayüzde 1'in altındadır. */

@@ -1,7 +1,8 @@
 // Sayfanın kabuğu: baş, menü, kapak, içindekiler, önceki ve sonraki.
 import { emblemShape } from '@ds/brand';
 import { baseMarkup, segmentMarkup } from './amblem.ts';
-import { icon, emblem, emblemSymbol, type Heading, type Page } from './markdown.ts';
+import { chapterSign, poseOf } from './isaret.ts';
+import { icon, stamp, type Heading, type Page } from './markdown.ts';
 import type { Tone } from './sayfalar.ts';
 
 export interface Shell {
@@ -49,7 +50,7 @@ function menu({ page, pages, up }: Shell): string {
       const active = entry === page || children.includes(page);
       return `<li>${item(entry)}${active && children.length ? `<ul>${children.map((child) => `<li>${item(child)}</li>`).join('')}</ul>` : ''}</li>`;
     });
-    return `<li data-ton="${first.tone}"${open ? ' data-acik' : ''}><a class="menu__bolum" href="${link(up, first)}"${first === page ? ' aria-current="page"' : ''}><svg class="pati" data-ton="${first.tone}" data-theme="light" viewBox="0 0 480 384" aria-hidden="true"><use href="#pati"/></svg>${group}</a>${open && list.length ? `<ul>${list.join('')}</ul>` : ''}</li>`;
+    return `<li data-ton="${first.tone}"${open ? ' data-acik' : ''}><a class="menu__bolum" href="${link(up, first)}"${first === page ? ' aria-current="page"' : ''}>${stamp(chapterSign(group, first.sign), first.tone)}${group}</a>${open && list.length ? `<ul>${list.join('')}</ul>` : ''}</li>`;
   });
   return `<nav class="menu" id="menu" popover aria-label="Kitap"><div class="menu__ust"><strong>Kitap</strong><button type="button" class="dugme dugme--ikon" popovertarget="menu" popovertargetaction="hide" aria-label="Menüyü kapat">${icon('close')}</button></div><ul class="menu__liste">${chapters.join('')}</ul><p class="menu__alt"><a href="${up}${twinOf(page) ?? 'storybook/'}" data-disari>${twinOf(page) ? 'Bu sayfa Storybook’ta' : 'Storybook'}</a><a href="${up}native/" data-disari>React Native önizlemesi</a></p></nav>`;
 }
@@ -57,7 +58,7 @@ function menu({ page, pages, up }: Shell): string {
 const contents = (headings: Heading[]) =>
   headings.length < 2
     ? ''
-    : `<nav class="icindekiler" id="icindekiler" popover aria-labelledby="icindekiler-ad"><p class="icindekiler__ad" id="icindekiler-ad">Bu sayfada</p><ol>${headings.map(({ id, text }) => `<li><a href="#${id}"><svg class="pati" viewBox="0 0 480 384" aria-hidden="true"><use href="#pati"/></svg><span>${escape(text)}</span></a></li>`).join('')}</ol></nav><button type="button" class="dugme icindekiler__ac" popovertarget="icindekiler">${icon('list')} Bu sayfada</button>`;
+    : `<nav class="icindekiler" id="icindekiler" popover aria-labelledby="icindekiler-ad"><p class="icindekiler__ad" id="icindekiler-ad">Bu sayfada</p><ol>${headings.map(({ id, text }) => `<li><a href="#${id}">${escape(text)}</a></li>`).join('')}</ol></nav><button type="button" class="dugme icindekiler__ac" popovertarget="icindekiler">${icon('list')} Bu sayfada</button>`;
 
 /** Bileşen sayfasının künyesi: ilk tablodan okunur, kapağa çıkar. Grubu üstündeki yol söyler. İki platformda da olanı sekmeler gösterir, dar kapakta yer tutmaz. */
 function facts(body: string): [string, string] {
@@ -77,7 +78,7 @@ function twin(body: string): [string, string] {
 
 const footer = ({ up, pages }: Shell) => {
   const chapters = pages.filter((entry, index) => entry.group && pages.findIndex(({ group }) => group === entry.group) === index);
-  return `<footer class="alt" data-ton="finale" data-theme="dark">${emblem}<div class="alt__ic"><img src="${up}varlik/logo-koyu.svg" alt="TofyGo" width="139" height="32" loading="lazy"><p>Çocuk bir izi takip eder. Bu kitap o izi herkes için aynı tutar.</p><ul>${chapters.map((entry) => `<li><a href="${link(up, entry)}">${entry.group}</a></li>`).join('')}<li><a href="${up}storybook/" data-disari>Storybook</a></li><li><a href="${up}llms.txt" data-disari>llms.txt</a></li></ul></div></footer>`;
+  return `<footer class="alt" data-theme="dark"><div class="alt__ic"><div class="alt__soz"><img src="${up}varlik/logo-koyu.svg" alt="TofyGo" width="139" height="32" loading="lazy"><p>Çocuk bir izi takip eder. Bu kitap o izi herkes için aynı tutar.</p></div><ul>${chapters.map((entry) => `<li><a href="${link(up, entry)}">${entry.group}</a></li>`).join('')}<li><a href="${up}storybook/" data-disari>Storybook</a></li><li><a href="${up}llms.txt" data-disari>llms.txt</a></li></ul></div></footer>`;
 };
 
 /** Kapağın dev patisi: dört parmak sırayla basar. Her parmak bir beceridir. */
@@ -93,8 +94,8 @@ export function shell(options: Shell): string {
   const { page, up, body, headings, previous, next } = options;
   const landing = page.slug === '' && page.path === 'README.md';
   const title = landing ? 'TofyGo Design System' : `${page.title} | TofyGo Design System`;
-  const start = `<!doctype html><html lang="tr" data-theme="auto" data-audience="child"${landing ? ' data-kapak' : ''}><head>${head(options, title)}</head><body>${emblemSymbol}`;
-  const last = `<dialog class="ara" aria-label="Kitapta ara"><form method="dialog" class="ara__ust">${icon('search')}<input type="search" role="combobox" aria-expanded="false" aria-controls="ara-sonuc" aria-autocomplete="list" aria-label="Kitapta ara" placeholder="Bileşen, renk, kural…" autocomplete="off" spellcheck="false" enterkeyhint="go"><button class="dugme dugme--ikon" aria-label="Aramayı kapat">${icon('close')}</button></form><p class="ara__soz" role="status"></p><ul class="ara__sonuc" id="ara-sonuc" role="listbox" aria-label="Sonuçlar"></ul></dialog><p class="gizli" role="status" data-soz></p></body></html>\n`;
+  const start = `<!doctype html><html lang="tr" data-theme="auto" data-audience="child"${landing ? ' data-kapak' : ''}><head>${head(options, title)}</head><body>`;
+  const last = `<dialog class="ara" aria-label="Kitapta ara"><form method="dialog" class="ara__ust"><button class="dugme dugme--ikon" aria-label="Aramayı kapat">${icon('close')}</button>${icon('search')}<input type="search" role="combobox" aria-haspopup="grid" aria-expanded="false" aria-controls="ara-sonuc" aria-autocomplete="list" aria-label="Kitapta ara" placeholder="Bileşen, renk, ikon, kural…" autocomplete="off" spellcheck="false" enterkeyhint="go" autofocus></form><p class="ara__soz" role="status"></p><div class="ara__sonuc" id="ara-sonuc" role="grid" aria-label="Sonuçlar"></div><p class="gizli" role="status" data-soz></p></dialog><p class="gizli" role="status" data-soz></p></body></html>\n`;
   if (landing) {
     // Kapağın cümlesi README'nin ilk paragrafıdır.
     const [, lead, rest] = /^\s*<p>(.*?)<\/p>([\s\S]*)$/.exec(body)!;
@@ -106,9 +107,10 @@ export function shell(options: Shell): string {
   const chapter = options.pages.find(({ group }) => group === page.group && group !== '');
   const trail = [chapter, parent].filter((entry): entry is Page => entry !== undefined && entry !== page);
   const step = (entry: Page | undefined, label: string, side: string) => (entry ? `<a class="sira__yon" data-yon="${side}" data-ton="${entry.tone}" href="${link(up, entry)}"><span>${label}</span><strong>${entry.title}</strong></a>` : '');
+  const pose = poseOf(page.path);
   // Künyesi olan sayfa bileşen sayfasıdır: kapağı kısadır, ne zaman kullanıldığı ve örneği ilk ekrana sığar.
-  return `${start}${header(options, '')}<div class="duzen">${menu(options)}<main id="icerik"><div class="yuz" data-ton="${page.tone}"${card ? ' data-kisa' : ''}>${emblem}<div class="yuz__ic"${themeOf(page.tone)}>${trail.length ? `<nav class="yol" aria-label="Yol"><ol>${trail.map((entry) => `<li><a href="${link(up, entry)}">${entry === chapter ? entry.group : entry.title}</a></li>`).join('')}</ol></nav>` : ''}<h1${page.title.length > 14 ? ' data-uzun' : ''}>${page.title.replace(/(?<=[a-z])(?=[A-Z])/g, '<wbr>')}</h1><p class="yuz__soz">${escape(page.description)}</p>${there}</div></div><div class="ic"><article class="govde"${card ? ' data-bilesen' : ''}>${rest}${page.path === '404.md' ? '' : `<p class="kaynak yalniz-ekran"><a href="${up}${page.path}" data-disari>Bu sayfanın Markdown hâli</a></p>`}<nav class="sira" aria-label="Önceki ve sonraki">${step(previous, 'Önceki', 'geri')}${step(next, 'Sonraki', 'ileri')}</nav></article>${contents(headings)}</div></main></div>${footer(options)}${last}`;
+  return `${start}${header(options, '')}<div class="duzen">${menu(options)}<main id="icerik"><div class="yuz" data-ton="${page.tone}"${card ? ' data-kisa' : ''}${pose ? ' data-tofy' : ''}${page.path === '404.md' ? ' data-kayip' : ''}>${pose ? `<span class="yuz__tofy"><img src="${up}gorsel/tofy/poz/${pose}.svg" alt="">${pose === 'sign' ? icon(page.sign) : ''}</span>` : stamp(page.sign)}<div class="yuz__ic"${themeOf(page.tone)}>${trail.length ? `<nav class="yol" aria-label="Yol"><ol>${trail.map((entry) => `<li><a href="${link(up, entry)}">${entry === chapter ? entry.group : entry.title}</a></li>`).join('')}</ol></nav>` : ''}<h1${page.title.length > 14 ? ' data-uzun' : ''}>${page.title.replace(/(?<=[a-z])(?=[A-Z])/g, '<wbr>')}</h1><p class="yuz__soz">${escape(page.description)}</p>${there}</div></div><div class="ic"><article class="govde"${card ? ' data-bilesen' : ''}>${rest}${page.path === '404.md' ? '' : `<p class="kaynak yalniz-ekran"><a href="${up}${page.path}" data-disari>Bu sayfanın Markdown hâli</a></p>`}<nav class="sira" aria-label="Önceki ve sonraki">${step(previous, 'Önceki', 'geri')}${step(next, 'Sonraki', 'ileri')}</nav></article>${contents(headings)}</div></main></div>${footer(options)}${last}`;
 }
 
 /** 404: Tofy yolu gösterir. Adres nerede olursa olsun bağlantılar kökten yazılır. */
-export const missing = (): Page => ({ path: '404.md', slug: '404', title: 'Bu iz burada bitiyor', group: '', parent: undefined, description: 'Aradığınız sayfa taşınmış ya da hiç olmamış olabilir.', icon: 'emblem', tone: 'calm', generated: true, filter: undefined, keywords: [], source: '' });
+export const missing = (): Page => ({ path: '404.md', slug: '404', title: 'Bu iz burada bitiyor', group: '', parent: undefined, description: 'Aradığınız sayfa taşınmış ya da hiç olmamış olabilir.', icon: 'route', sign: 'my-journey', tone: 'calm', generated: true, filter: undefined, keywords: [], source: '' });

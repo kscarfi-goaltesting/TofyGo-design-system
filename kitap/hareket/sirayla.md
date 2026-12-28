@@ -1,6 +1,6 @@
 ---
 description: "Parmak arası 110 ms, harf arası 40 ms, çubuk arası 60 ms."
-icon: wand-magic-sparkles
+icon: list-ol
 tone: welcome
 keywords:
   - "hareket"

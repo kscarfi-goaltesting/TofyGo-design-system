@@ -1,6 +1,6 @@
 ---
 description: "Tek sınıf: çocukları, görevleri, dosyaları ve geçmişi. Çocuklar yalnızca ada göre dizilir; puan ve kıyas yoktur."
-icon: child
+icon: users
 tone: record
 keywords:
   - "Sınıf sayfası"

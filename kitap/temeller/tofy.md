@@ -1,6 +1,6 @@
 ---
 description: "Yol arkadaşı. Öğretmez, yargılamaz; yanında yürür."
-icon: paw
+icon: face-smile
 tone: page
 keywords:
   - "karakter"

@@ -1,6 +1,7 @@
 // `kitap/` klasörünü okur: SUMMARY.md sırası, ön bilgi, gövde.
 import { readdirSync, readFileSync } from 'node:fs';
 import { root } from '../../../scripts/lib/components.ts';
+import { signOf } from './isaret.ts';
 import type { Page } from './markdown.ts';
 import type { Tone } from './sayfalar.ts';
 
@@ -49,7 +50,7 @@ export function read(): { pages: Page[]; byPath: Map<string, Page> } {
     const { data, keywords, body } = frontMatter(readFileSync(folder + path, 'utf8'), path);
     const heading = /^\s*# (.*)\n/.exec(body);
     if (!heading) throw new Error(`${path}: ilk satır "# Başlık" olmalı`);
-    return { path, slug: slugFor(path), title, group, parent, description: data.description ?? '', icon: data.icon ?? '', tone: (data.tone ?? 'record') as Tone, generated: 'uretildi' in data, filter: data.suzgec, keywords, source: body.slice(heading[0].length) };
+    return { path, slug: slugFor(path), title, group, parent, description: data.description ?? '', icon: data.icon ?? '', sign: signOf(data.icon ?? ''), tone: (data.tone ?? 'record') as Tone, generated: 'uretildi' in data, filter: data.suzgec, keywords, source: body.slice(heading[0].length) };
   });
   return { pages, byPath: new Map(pages.map((page) => [page.path, page])) };
 }

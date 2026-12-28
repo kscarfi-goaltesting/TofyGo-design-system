@@ -25,25 +25,24 @@ export type Tone = 'page' | 'calm' | 'welcome' | 'record' | 'notice' | 'success'
 interface Group {
   name: string;
   tone: Tone;
+  /** GitBook'taki ikon. Bizdeki karşılığı `isaret.ts` içindedir. */
   icon: string;
-  /** Kapak çiziminde duran TofyGo ikonu. */
-  mark: string;
   text: string;
 }
 export const groups: Group[] = [
-  { name: 'Yazı ve düzen', tone: 'record', icon: 'align-left', mark: 'text', text: 'Ekranın iskeleti: başlık, metin, kutu, yüzey ve boşluk.' },
-  { name: 'Eylem', tone: 'accent', icon: 'hand-pointer', mark: 'hand', text: 'Dokununca bir iş yapan parçalar. Ekranda tek ana iş vardır.' },
-  { name: 'Form', tone: 'calm', icon: 'pen-to-square', mark: 'edit', text: 'Yazma, seçme ve ayarlama. Alanın adı hep görünür.' },
-  { name: 'Gezinme', tone: 'success', icon: 'compass', mark: 'compass', text: 'Nerede olduğunu gösterir, başka yere götürür.' },
-  { name: 'Açılır katman', tone: 'welcome', icon: 'layer-group', mark: 'full-screen', text: 'Ekranın üstünde açılan parçalar. Kapanınca kaldığınız yere dönersiniz.' },
-  { name: 'Veri ve içerik', tone: 'notice', icon: 'table', mark: 'table', text: 'Liste, tablo, görsel ve kart. Bilgiyi okunur hâle getirir.' },
-  { name: 'Soru', tone: 'brand', icon: 'circle-question', mark: 'chat-question', text: 'Sorunun kendisi, şıkları, ipucu ve cevap anı.' },
-  { name: 'Ses ve konuşma', tone: 'play', icon: 'volume-high', mark: 'listen', text: 'Dinleme ve konuşma. Her sesin yanında görünen bir işaret vardır.' },
-  { name: 'Oyun', tone: 'success', icon: 'gamepad', mark: 'gamepad', text: 'Kelime oyunlarının parçaları.' },
-  { name: 'Yolculuk', tone: 'finale', icon: 'passport', mark: 'passport', text: 'Harita, pasaport, damga ve pati. Kazanılan hiçbir şey eksilmez.' },
-  { name: 'Tofy', tone: 'page', icon: 'emblem', mark: 'emblem', text: 'Yol arkadaşının sahnesi ve sözleri.' },
-  { name: 'Durum', tone: 'record', icon: 'hourglass-half', mark: 'clock', text: 'Beklerken, boşken ve bağlantı yokken ekranda duranlar.' },
-  { name: 'Rapor', tone: 'notice', icon: 'chart-simple', mark: 'chart', text: 'Ebeveyn ve öğretmen için sakin özetler. Sıralama ve kıyas yoktur.' },
+  { name: 'Yazı ve düzen', tone: 'record', icon: 'align-left', text: 'Ekranın iskeleti: başlık, metin, kutu, yüzey ve boşluk.' },
+  { name: 'Eylem', tone: 'accent', icon: 'hand-pointer', text: 'Dokununca bir iş yapan parçalar. Ekranda tek ana iş vardır.' },
+  { name: 'Form', tone: 'calm', icon: 'pen-to-square', text: 'Yazma, seçme ve ayarlama. Alanın adı hep görünür.' },
+  { name: 'Gezinme', tone: 'success', icon: 'compass', text: 'Nerede olduğunu gösterir, başka yere götürür.' },
+  { name: 'Açılır katman', tone: 'welcome', icon: 'layer-group', text: 'Ekranın üstünde açılan parçalar. Kapanınca kaldığınız yere dönersiniz.' },
+  { name: 'Veri ve içerik', tone: 'notice', icon: 'table', text: 'Liste, tablo, görsel ve kart. Bilgiyi okunur hâle getirir.' },
+  { name: 'Soru', tone: 'brand', icon: 'circle-question', text: 'Sorunun kendisi, şıkları, ipucu ve cevap anı.' },
+  { name: 'Ses ve konuşma', tone: 'play', icon: 'volume-high', text: 'Dinleme ve konuşma. Her sesin yanında görünen bir işaret vardır.' },
+  { name: 'Oyun', tone: 'success', icon: 'gamepad', text: 'Kelime oyunlarının parçaları.' },
+  { name: 'Yolculuk', tone: 'finale', icon: 'passport', text: 'Harita, pasaport, damga ve pati. Kazanılan hiçbir şey eksilmez.' },
+  { name: 'Tofy', tone: 'page', icon: 'face-smile', text: 'Yol arkadaşının sahnesi ve sözleri.' },
+  { name: 'Durum', tone: 'record', icon: 'hourglass-half', text: 'Beklerken, boşken ve bağlantı yokken ekranda duranlar.' },
+  { name: 'Rapor', tone: 'notice', icon: 'chart-simple', text: 'Ebeveyn ve öğretmen için sakin özetler. Sıralama ve kıyas yoktur.' },
 ];
 export const groupPath = (name: string) =>
   `bilesenler/grup-${name.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i').replace(/\W+/g, '-')}.md`;
@@ -273,7 +272,7 @@ function groupPage(group: Group, docs: Map<string, ComponentDoc>): string {
 
 // ─── Örnek ekranlar ────────────────────────────────────────────────
 
-interface Screen {
+export interface Screen {
   id: string;
   title: string;
   story: string;
@@ -293,12 +292,16 @@ const screenLook: Record<string, { tone: Tone; icon: string; rules: string[] }> 
   pasaport: { tone: 'finale', icon: 'passport', rules: ['Basılan damga hiç silinmez.', 'Gidilmeyen şehir kilitli görünmez.', 'Gelinmeyen gün boş kalır, eksik sayılmaz.'] },
   'gun-sonu': { tone: 'finale', icon: 'moon', rules: ['“Bir tane daha” denmez; kapatmak ödüldür.', 'Yalnızca bugün bitenler söylenir.', 'Tofy ancak veda ederken gelir ve dinlenir.'] },
   'ebeveyn-raporu': { tone: 'notice', icon: 'house', rules: ['Yüzde, sıralama ve kıyas yoktur.', 'Rapor yapılacak tek işle biter.', 'Tofy bu ekranda durmaz.'] },
-  ayarlar: { tone: 'calm', icon: 'settings', rules: ['Sesler kapalı başlar; karar vermeden önce örnek dinlenir.', 'Çocuk bu ekrana ebeveyn kapısından geçmeden gelmez.', 'Silme en sonda durur, buton ne sileceğini söyler.'] },
+  ayarlar: { tone: 'calm', icon: 'gear', rules: ['Sesler kapalı başlar; karar vermeden önce örnek dinlenir.', 'Çocuk bu ekrana ebeveyn kapısından geçmeden gelmez.', 'Silme en sonda durur, buton ne sileceğini söyler.'] },
   'aile-hesabi': { tone: 'calm', icon: 'user-plus', rules: ['Kurulum ebeveyn kapısının arkasındadır.', 'Çocuğun gerçek adı ve fotoğrafı istenmez.', 'Hata yalnızca yazılan alandan çıkınca söylenir.'] },
   'ogretmen-paneli': { tone: 'record', icon: 'chalkboard-user', rules: ['Çocuklar ada göre dizilir; puan sütunu yoktur.', 'Her sayının arkasındaki çocuklar bir basış uzaktadır.', 'Tofy ve amblem bu ekranda durmaz.'] },
-  sinif: { tone: 'record', icon: 'child', rules: ['Çocuklar ada göre dizilir; puan, sıra ve yüzde yoktur.', 'Görev butonu kime gideceğini basmadan önce yazar.', 'Geri alınabilen iş sorulmaz, bildirim geri getirir.'] },
-  'sinif-formu': { tone: 'page', icon: 'class', rules: ['Hata yalnızca gönderince çıkar, düzelince hemen kalkar.', 'Her hata alanının altında ve üstteki özette aynı cümledir.', 'Silme buton üstünde ne sileceğini söyler.'] },
+  sinif: { tone: 'record', icon: 'users', rules: ['Çocuklar ada göre dizilir; puan, sıra ve yüzde yoktur.', 'Görev butonu kime gideceğini basmadan önce yazar.', 'Geri alınabilen iş sorulmaz, bildirim geri getirir.'] },
+  'sinif-formu': { tone: 'page', icon: 'people-group', rules: ['Hata yalnızca gönderince çıkar, düzelince hemen kalkar.', 'Her hata alanının altında ve üstteki özette aynı cümledir.', 'Silme buton üstünde ne sileceğini söyler.'] },
 };
+/** Karttaki resmi açılışı değil, sonraki adımı olan ekran ve oraya götüren buton. Karşılama Tofy ile açılır; sayfanın başında zaten bir Tofy durur. */
+export const cardStep: Record<string, string> = { karsilama: 'Open it' };
+/** Ekranın Örnek ekranlar sayfasındaki resmi. */
+export const cardOf = ({ id, story }: Pick<Screen, 'id' | 'story'>) => `kapak/${story}${cardStep[id] ? '-adim' : ''}-dar.png`;
 export function screens(): Screen[] {
   const base = `${root}apps/docs/src/screens/`;
   if (!existsSync(base)) return [];
@@ -377,24 +380,24 @@ function screenPage(screen: Screen): string {
 // ─── Hareket tarifleri ─────────────────────────────────────────────
 
 export const recipes = [
-  { id: 'basis', title: 'Basış', text: 'İner ve koyulaşır. Bırakınca döner, koyu ton biraz geç silinir.', when: 'Dokunulan her parçada: buton, şık, kart.', alt: 'Buton iner ve geri döner.' },
-  { id: 'belirme', title: 'Yerine kayma', text: 'Balon, ipucu ve kart 16 px alttan gelir. Yazı beklemeden okunur.', when: 'Ekrana sonradan gelen parçada.', alt: 'Kart alttan yerine kayar.' },
-  { id: 'sirayla', title: 'Sırayla gelme', text: 'Parmak arası 110 ms, harf arası 40 ms, çubuk arası 60 ms.', when: 'Yan yana duran küçük parçalarda.', alt: 'Dört parmak sırayla basar.' },
-  { id: 'uzun-yol', title: 'Uzun yol', text: '64 px’ten uzağa giden harf ya da kart kalkar, ötekilerin üstünden kayar, varınca oturur. Sesi o an duyulur.', when: 'Bir parça yerinden uzağa gidince: harf yuvasına, kart sırasına.', alt: 'Harf ötekilerin üstünden kayar, yerine oturur.' },
-  { id: 'isaret', title: 'İşaretin basması', text: 'Tik eğik gelir, düz oturur. Yetişkin ekranında eğim yoktur.', when: 'Seçimde ve cevap anında.', alt: 'Tik eğik gelir, düz oturur.' },
-  { id: 'kart', title: 'Kartın dönmesi', text: 'Kart ortasından döner. Yarıda dokunulursa oradan geri döner.', when: 'Kelime kartında ve hafıza oyununda.', alt: 'Kart döner, arkası görünür.' },
-  { id: 'cubuk', title: 'Çubuğun dolması', text: 'Genişlik değil konum değişir; ekran yeniden dizilmez, takılmaz.', when: 'İlerleme çubuğunda.', alt: 'Çubuk soldan sağa dolar.' },
-  { id: 'damga', title: 'Damganın basması', text: 'Yukarıda bekler, hızlı basar, mürekkep halkası açılır.', when: 'Görev ya da şehir bitince.', alt: 'Damga basılır, halkası açılır.' },
-  { id: 'panel', title: 'Alttan gelen panel', text: 'Açılırken akar, kapanırken daha hızlı gider.', when: 'Seçim ve ayrıntı ekranın üstünde açılınca.', alt: 'Panel alttan gelir.' },
-  { id: 'azaltilmis', title: 'Azaltılmış hareket', text: 'Token okuyan her hareket kendiliğinden azalır. Kendi oynatıcınız varsa sorun.', when: 'Kendi videonuzu ya da çiziminizi oynatırken.', alt: 'Tam ve azaltılmış hareket yan yana.' },
+  { id: 'basis', icon: 'hand-pointer', title: 'Basış', text: 'İner ve koyulaşır. Bırakınca döner, koyu ton biraz geç silinir.', when: 'Dokunulan her parçada: buton, şık, kart.', alt: 'Buton iner ve geri döner.' },
+  { id: 'belirme', icon: 'arrow-up', title: 'Yerine kayma', text: 'Balon, ipucu ve kart 16 px alttan gelir. Yazı beklemeden okunur.', when: 'Ekrana sonradan gelen parçada.', alt: 'Kart alttan yerine kayar.' },
+  { id: 'sirayla', icon: 'list-ol', title: 'Sırayla gelme', text: 'Parmak arası 110 ms, harf arası 40 ms, çubuk arası 60 ms.', when: 'Yan yana duran küçük parçalarda.', alt: 'Dört parmak sırayla basar.' },
+  { id: 'uzun-yol', icon: 'route', title: 'Uzun yol', text: '64 px’ten uzağa giden harf ya da kart kalkar, ötekilerin üstünden kayar, varınca oturur. Sesi o an duyulur.', when: 'Bir parça yerinden uzağa gidince: harf yuvasına, kart sırasına.', alt: 'Harf ötekilerin üstünden kayar, yerine oturur.' },
+  { id: 'isaret', icon: 'check', title: 'İşaretin basması', text: 'Tik eğik gelir, düz oturur. Yetişkin ekranında eğim yoktur.', when: 'Seçimde ve cevap anında.', alt: 'Tik eğik gelir, düz oturur.' },
+  { id: 'kart', icon: 'clone', title: 'Kartın dönmesi', text: 'Kart ortasından döner. Yarıda dokunulursa oradan geri döner.', when: 'Kelime kartında ve hafıza oyununda.', alt: 'Kart döner, arkası görünür.' },
+  { id: 'cubuk', icon: 'bars-progress', title: 'Çubuğun dolması', text: 'Genişlik değil konum değişir; ekran yeniden dizilmez, takılmaz.', when: 'İlerleme çubuğunda.', alt: 'Çubuk soldan sağa dolar.' },
+  { id: 'damga', icon: 'stamp', title: 'Damganın basması', text: 'Yukarıda bekler, hızlı basar, mürekkep halkası açılır.', when: 'Görev ya da şehir bitince.', alt: 'Damga basılır, halkası açılır.' },
+  { id: 'panel', icon: 'window-maximize', title: 'Alttan gelen panel', text: 'Açılırken akar, kapanırken daha hızlı gider.', when: 'Seçim ve ayrıntı ekranın üstünde açılınca.', alt: 'Panel alttan gelir.' },
+  { id: 'azaltilmis', icon: 'pause', title: 'Azaltılmış hareket', text: 'Token okuyan her hareket kendiliğinden azalır. Kendi oynatıcınız varsa sorun.', when: 'Kendi videonuzu ya da çiziminizi oynatırken.', alt: 'Tam ve azaltılmış hareket yan yana.' },
 ] as const;
-function recipePage({ id, title, text, when, alt }: (typeof recipes)[number]): string {
+function recipePage({ id, icon, title, text, when, alt }: (typeof recipes)[number]): string {
   const read = (file: string) => (existsSync(`${root}apps/docs/src/recipes/${id}/${file}`) ? readFileSync(`${root}apps/docs/src/recipes/${id}/${file}`, 'utf8') : undefined);
   const [web, css, native] = [read('web.tsx')!, read('web.css'), read('native.tsx')!];
   const names = [...new Set([...`${css ?? ''}${web}`.matchAll(/--ds-((?:motion|delay|offset|scale|tilt|opacity)-[\w-]+)/g)].map(([, name]) => name!))];
   const used = names.map((name) => tokens.find((token) => token.css === `--ds-${name}`)).filter((token): token is TokenRow => Boolean(token));
   return page(
-    front({ description: text, icon: 'wand-magic-sparkles', tone: 'welcome', keywords: ['hareket', 'animasyon', title] }) + `\n# ${title}`,
+    front({ description: text, icon, tone: 'welcome', keywords: ['hareket', 'animasyon', title] }) + `\n# ${title}`,
     `[Hareketi Storybook'ta deneyin](${storybook('temel-hareket--belge', 'tarif')})`,
     `<figure><img src="../.gitbook/assets/sema/hareket/${id}.svg" alt="${alt}"></figure>`,
     `**Yeri:** ${when}`,
@@ -596,7 +599,7 @@ export async function pages(): Promise<Map<string, string>> {
     page(
       front({ description: 'Bileşenlerin bir araya gelmiş hâli. Kopyalayın, kendi verinizi koyun.', icon: 'mobile-screen', tone: 'finale' }) + '\n# Örnek ekranlar',
       'Bir bileşenin nasıl durduğunu en iyi ekran anlatır. Buradaki ekranlar iki platformda da aynı koddan çizilir.',
-      cards('ekranlar/README.md', ready.map(({ id, title, text, story }) => ({ title, text, to: `ekranlar/${id}.md`, cover: `kapak/${story}-dar.png` }))),
+      cards('ekranlar/README.md', ready.map((screen) => ({ title: screen.title, text: screen.text, to: `ekranlar/${screen.id}.md`, cover: cardOf(screen) }))),
       '## Ekranların ortak kuralları',
       list(['Ekranda tek ana iş vardır, butonu en alttadır.', 'Renk, ölçü ve hareket bileşenden gelir. Ekran kodunda ham değer yoktur.', 'Aynı ekran telefonda, tablette ve masaüstünde kabına göre yerleşir.', 'Ekrandaki ad ve sayılar örnektir.']),
     ),

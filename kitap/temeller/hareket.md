@@ -1,6 +1,6 @@
 ---
 description: "Ağır kalkar, hızlı basar, iz bırakır."
-icon: wave-square
+icon: person-running
 tone: welcome
 keywords:
   - "animasyon"

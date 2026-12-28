@@ -1,6 +1,6 @@
 ---
 description: "64 px’ten uzağa giden harf ya da kart kalkar, ötekilerin üstünden kayar, varınca oturur. Sesi o an duyulur."
-icon: wand-magic-sparkles
+icon: route
 tone: welcome
 keywords:
   - "hareket"
