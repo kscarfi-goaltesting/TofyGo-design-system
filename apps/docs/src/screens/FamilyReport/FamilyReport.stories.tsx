@@ -53,3 +53,9 @@ const meta = {
 export default meta;
 
 export const Default: StoryObj<typeof meta> = {};
+/** Görevsiz hafta: sıfır yazılmaz, suçlayan söz de yoktur. */
+export const QuietWeek: StoryObj<typeof meta> = {
+  args: {
+    weeks: meta.args.weeks.map((week, index) => (index === 0 ? { ...week, summary: 'No tasks this week. The map is waiting where Deniz left it.', skills: [], tasks: [] } : week)),
+  },
+};

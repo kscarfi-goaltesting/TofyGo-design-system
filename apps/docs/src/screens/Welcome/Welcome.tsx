@@ -27,7 +27,7 @@ export function Welcome({ onDone }: WelcomeProps) {
       {step === 'hello' && (
         <Scene tone="welcome" title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
           {/* Önce el sallar, sonra pasaportu uzatır. Söz ikisinde de doğrudur: pasaport henüz görünmüyorken “This is” denmez. */}
-          <CharacterStage motion="hello" pose="passport" size="xl" />
+          <CharacterStage motion="hello" pose="welcome" size="xl" />
         </Scene>
       )}
       {step === 'where' && (
@@ -66,7 +66,7 @@ export function Welcome({ onDone }: WelcomeProps) {
         >
           <Stamp city={city.id} size={tall ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
           {/* Damga oturur, Tofy zıplar, sonra şehrin eşyasıyla durur: simit, şemsiye, top, öğle yemeği. */}
-          <CharacterStage motion={stamped ? 'jump' : 'breathe'} pose={stamped ? city.id : undefined} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
+          <CharacterStage motion={stamped ? 'stamp' : 'breathe'} pose={stamped ? city.id : undefined} delay={stamped ? 900 : 0} size={tall ? 'lg' : 'md'} alt="" />
         </Scene>
       )}
     </ScreenTransition>
@@ -92,7 +92,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
         <Stack direction="horizontal" align="center" gap="xl" padding={tall ? 'xl' : 'none'} grow>
           <Stack align="start" gap="lg" grow>
             {words}
-            <Button {...action} />
+            <Button size="xl" {...action} />
           </Stack>
           <Stack direction={tall ? 'vertical' : 'horizontal'} align="center" justify="center" grow>
             {children}
@@ -104,7 +104,7 @@ function Scene({ tone, title, text, action, children }: { tone: 'welcome' | 'fin
           <Stack align="center" justify="end" grow>
             {children}
           </Stack>
-          <Button {...action} fullWidth />
+          <Button size="xl" {...action} fullWidth />
         </Stack>
       )}
     </SafeAreaScreen>

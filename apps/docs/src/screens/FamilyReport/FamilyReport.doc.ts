@@ -9,6 +9,7 @@ export default {
     { topic: 'Kıyas yok', text: 'Yüzde, sıralama ve düşen ok bulunmaz. Pati izleri yalnızca biten görevleri sayar.' },
     { topic: 'Kısa sonuç', text: 'Satırın sonunda bir iki kelime yazar. Ayrıntısı satıra basınca açılır.' },
     { topic: 'Tek işle biter', text: 'Raporun sonunda yapılacak tek iş vardır. Ebeveyn uzun bir listeyle baş başa kalmaz.' },
+    { topic: 'Sessiz hafta', text: 'Görev yapılmayan haftada sıfır yazılmaz, boş kart çizilmez. Tek cümle ve evde yapılacak iş kalır.' },
     { topic: 'Evde, ekransız', text: 'Sarı kart uygulama istemeyen küçük bir iş önerir. Ekrandaki tek vurgu odur.' },
     { topic: 'Raporda Tofy yok', text: 'Rapor yetişkinle yetişkin gibi konuşur. Ev kartını kelimelerin kendi çizimleri anlatır.' },
   ],

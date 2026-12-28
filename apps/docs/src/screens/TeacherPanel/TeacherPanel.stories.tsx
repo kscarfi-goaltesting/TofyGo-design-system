@@ -52,3 +52,5 @@ const meta = {
 export default meta;
 
 export const Default: StoryObj<typeof meta> = {};
+/** Yeni açılan sınıf: verilecek görev de, göreve basılacak buton da yoktur. */
+export const NewClass: StoryObj<typeof meta> = { args: { children: [] } };

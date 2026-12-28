@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnswerGroup, Celebration, FeedbackBar, HintButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName } from '@ds/ui';
+import { AnswerGroup, Celebration, FeedbackBar, Grid, HintButton, LessonProgress, QuestionHeader, SafeAreaScreen, ScreenTransition, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName } from '@ds/ui';
 
 export interface TalkQuestion {
   id: string;
@@ -25,6 +25,9 @@ export function Question({ questions, city, onClose }: QuestionProps) {
   const [firstTries, setFirstTries] = useState(0);
   // Yer varken şıklar büyür ve dev izin parmakları pencere olur. Yatay telefonda iz düz kalır.
   const tall = useAtLeast('md', 'height');
+  // Tablette soru ile şıklar ekranın ortasında durur. Daha geniş ekranda soru solda, şıklar sağdadır.
+  const centered = useAtLeast('md') && tall;
+  const wide = useAtLeast('lg') && tall;
   const question = questions[Math.min(index, questions.length - 1)]!;
   const talk = useAudio(question.audio);
   const flow = useAnswerFlow({
@@ -48,16 +51,41 @@ export function Question({ questions, city, onClose }: QuestionProps) {
     flow.proceed();
   };
 
+  const header = (
+    <QuestionHeader audio={talk} position={{ value: index + 1, total: questions.length }}>
+      {question.title}
+    </QuestionHeader>
+  );
+  const answers = <AnswerGroup label={question.title} options={question.options} flow={flow} size={tall ? 'xl' : 'lg'} />;
+  const hint = hinting && <HintButton hint={question.hint} defaultOpen />;
+
   return (
-    <SafeAreaScreen emblem="bottom-right" city={tall && !hinting ? city : undefined} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} />}>
+    <SafeAreaScreen
+      emblem={wide ? 'bottom-left' : 'bottom-right'}
+      city={tall && !hinting ? city : undefined}
+      width={wide ? 'wide' : 'default'}
+      scroll
+      footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}
+    >
       <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} onClose={onClose} />
       <ScreenTransition screenKey={question.id}>
-        <Stack gap="md" grow>
-          <QuestionHeader audio={talk} position={`Question ${index + 1} of ${questions.length}`}>
-            {question.title}
-          </QuestionHeader>
-          <AnswerGroup label={question.title} options={question.options} flow={flow} size={tall ? 'xl' : 'lg'} />
-          {hinting && <HintButton hint={question.hint} defaultOpen />}
+        <Stack gap="md" grow justify={centered ? 'center' : 'start'}>
+          {wide ? (
+            <Grid maxColumns={2} itemWidth="lg" gap="xl">
+              <Stack gap="md">
+                {header}
+                {hint}
+              </Stack>
+              {/* Kendi boyunda ve ortada durur: solda ipucu açılınca şıklar ne uzar ne yer değiştirir. */}
+              <Stack justify="center">{answers}</Stack>
+            </Grid>
+          ) : (
+            <>
+              {header}
+              {answers}
+              {hint}
+            </>
+          )}
         </Stack>
       </ScreenTransition>
     </SafeAreaScreen>
