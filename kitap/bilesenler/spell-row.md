@@ -491,8 +491,8 @@ export default function Example() {
 | `word` (zorunlu) | `string` |  | Kurulacak kelime. |
 | `letters` (zorunlu) | `readonly SpellLetter[]` |  | Tepsideki harfler: `dealLetters('cat')`. |
 | `audio` | `AudioSource` |  | Kelimenin sesi. |
-| `onCorrect` | `(attempts: number) => void` |  | Kelime doğru yazılınca deneme sayısıyla çalışır. |
-| `onNotYet` | `(attempts: number) => void` |  | Harfler yerleşip kelime henüz tutmayınca deneme sayısıyla çalışır. |
+| `onCorrect` | `(attempts: number) => void` |  | Kelime doğru yazılınca, son harf yerine değdiği an, deneme sayısıyla çalışır. |
+| `onNotYet` | `(attempts: number) => void` |  | Son harf yerine değip kelime henüz tutmayınca deneme sayısıyla çalışır. |
 | `showTime` | `boolean` |  | İleri sayan süre. Geri sayım yoktur. |
 
 ### SpellLetter
