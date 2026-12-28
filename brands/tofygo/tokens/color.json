@@ -234,6 +234,18 @@
           "hex": "#241640"
         },
         "$description": "Koyu modda sayfa zemini"
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1098,
+            0.051,
+            0.2118
+          ],
+          "hex": "#1c0d36"
+        },
+        "$description": "Koyu modda sayfanın dev izi. Zeminden koyudur: üstüne gelen kart kaybolmaz"
       }
     },
     "accent": {

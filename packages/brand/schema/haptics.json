@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Markanın titreşim dili",
+  "description": "Hisler ve onları isteyen anlar. Burada yazmayan an titremez. Denetim: pnpm marka",
+  "type": "object",
+  "required": [
+    "feels",
+    "moments"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "feels": {
+      "type": "object",
+      "description": "Her his üç cihazın kendi vuruşlarıyla yazılır, vuruşlar sırayladır",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "web",
+          "ios",
+          "android"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "web": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Vuruşun yeri: anın başından ms"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 60,
+                  "description": "Titreşimin süresi, ms"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "description": "Android'deki tarayıcı. Güç ayarı yoktur, uzun olan güçlü gelir"
+          },
+          "ios": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Vuruşun yeri: anın başından ms"
+                },
+                {
+                  "enum": [
+                    "selection",
+                    "light",
+                    "soft",
+                    "medium",
+                    "rigid",
+                    "heavy"
+                  ]
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "description": "iPhone: hafiften ağıra dizili stiller"
+          },
+          "android": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Vuruşun yeri: anın başından ms"
+                },
+                {
+                  "enum": [
+                    "segment-frequent-tick",
+                    "clock-tick",
+                    "text-handle-move",
+                    "toggle-off",
+                    "toggle-on",
+                    "segment-tick",
+                    "context-click",
+                    "gesture-end",
+                    "keyboard-release",
+                    "virtual-key-release",
+                    "virtual-key",
+                    "confirm",
+                    "gesture-start",
+                    "keyboard-tap",
+                    "keyboard-press",
+                    "long-press",
+                    "drag-start"
+                  ]
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "description": "Android uygulaması: sistemin hazır titreşimleri"
+          }
+        }
+      }
+    },
+    "moments": {
+      "type": "object",
+      "description": "An → his",
+      "propertyNames": {
+        "enum": [
+          "tap",
+          "press",
+          "select",
+          "back",
+          "switch-on",
+          "switch-off",
+          "step",
+          "hold",
+          "listen",
+          "danger",
+          "screen-change",
+          "notice",
+          "correct",
+          "not-yet",
+          "hint",
+          "your-turn",
+          "recorded",
+          "skill-reading",
+          "skill-listening",
+          "skill-speaking",
+          "skill-writing",
+          "ink",
+          "stamp",
+          "task-done",
+          "city-done",
+          "passport-open",
+          "card-flip",
+          "match",
+          "letter",
+          "object-found",
+          "character-hello",
+          "character-correct",
+          "character-not-yet",
+          "character-found",
+          "character-think",
+          "character-rest",
+          "character-jump",
+          "character-high-five",
+          "character-walk",
+          "app-open",
+          "signature",
+          "signature-short"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}

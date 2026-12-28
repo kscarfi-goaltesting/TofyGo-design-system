@@ -1,9 +1,11 @@
 // `@ds/brand` paketinin üretilen yarısı: kimlik, amblem, karakter, logo ve markanın kendi cümleleri.
+import { byLetter } from './glyphs.ts';
 import * as en from '../../core/src/messages/en.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import type { LetterShape } from '../src/types.ts';
 import { BrandError, type Brand, type MessagesFile, type Segment } from './read.ts';
 import { letterWidths } from './sfnt.ts';
+import { settleTouchOf } from './strike.ts';
 import { header, literal, type Files } from './write.ts';
 
 /** Amblemi olmayan markanın işareti: ikişer ikişer dört kare. İşini görür, markaya ait bir şey söylemez. */
@@ -55,9 +57,11 @@ function lettersOf(brand: Brand): LetterShape {
   return { strong: up(text.small * 1.01), title: up(title.small * 1.01), narrow: group('narrow'), slim: group('slim'), small: 1, digit: group('digit'), capital: group('capital'), wide: group('wide') };
 }
 
+const groups = en as unknown as Record<string, Record<string, unknown>>;
+/** Metni olan her öbeğin adı. */
+const names = Object.keys(groups).filter((name) => name !== 'english' && typeof groups[name] === 'object');
+
 function messagesModule(brand: Brand): string {
-  const groups = en as unknown as Record<string, Record<string, unknown>>;
-  const names = Object.keys(groups).filter((name) => name !== 'english' && typeof groups[name] === 'object');
   const own: Record<string, Record<string, MessagesFile[string]>> = {};
   const { motions = {}, poses = {} } = brand.character ?? {};
   // Adı ve duruş cümleleri tek yerde yazılıdır: brand.json ve character.json.
@@ -81,15 +85,17 @@ function messagesModule(brand: Brand): string {
       const where = `brands/${brand.id}/messages/${locale}.json, ${group}`;
       if (!known || !names.includes(group)) throw new BrandError(`${where}: böyle bir metin öbeği yok.`);
       for (const [name, text] of Object.entries(entries)) {
-        if (!(name in known)) throw new BrandError(`${where}: "${name}" diye bir metin yok. Olanlar: ${Object.keys(known).join(', ')}.`);
+        // Markanın kendi pozu hazır listede olmaz, cümlesi `character.json`'dan gelir.
+        if (!(name in known) && !(group === 'CharacterStage' && name in poses)) throw new BrandError(`${where}: "${name}" diye bir metin yok. Olanlar: ${Object.keys(known).join(', ')}.`);
         const parameters = typeof known[name] === 'function' ? parametersOf(known[name] as never) : [];
         const line = typeof text === 'string' ? numbered(`${where}.${name}`, text, parameters) : { one: numbered(`${where}.${name}`, text.one, parameters), other: numbered(`${where}.${name}`, text.other, parameters) };
         ((own[group] ??= {})[locale] ??= {})[name] = line;
       }
     }
   }
-  // Her öbek ayrı bir ad taşır: bileşen yalnızca kendi öbeğini alır.
-  return `${header(`brands/${brand.id}/messages`)}${names.map((name) => `export const ${name} = ${own[name] ? literal(own[name]) : 'undefined'};\n`).join('')}`;
+  // Her öbek ayrı bir ad taşır: bileşen yalnızca kendi öbeğini alır. Markanın dokunmadığı öbekler tek değeri paylaşır, pakette yer tutmaz.
+  const untouched = names.filter((name) => !own[name]).map((name) => `none as ${name}`);
+  return `${header(`brands/${brand.id}/messages`)}const none = undefined;\nexport { ${untouched.join(', ')} };\n${names.flatMap((name) => (own[name] ? [`export const ${name} = ${literal(own[name])};\n`] : [])).join('')}`;
 }
 
 export function runtimeFiles(brand: Brand): Files {
@@ -99,8 +105,9 @@ export function runtimeFiles(brand: Brand): Files {
     brand: { id: json.id, name: json.name, prefix: json.prefix, scope: json.scope, shape: json.shape },
     emblem: { own: emblem !== undefined, viewBox, base, segments },
     emblemWindow: { ...(window ?? plainWindow), view: view ?? plainView },
-    logo: { viewBox: logo.viewBox, letters: logo.letters, width: logo.width, height: logo.height, gap: logo.gap, icon: logo.icon, ...(logo.fillRule && { fillRule: logo.fillRule }) },
+    logo: { viewBox: logo.viewBox, letters: Object.fromEntries(Object.entries(logo.letters).map(([part, d]) => [part, byLetter(d)])), width: logo.width, height: logo.height, gap: logo.gap, icon: logo.icon, ...(logo.fillRule && { fillRule: logo.fillRule }) },
     letters: lettersOf(brand),
+    settleTouch: settleTouchOf(brand),
   };
   const source = header(`brands/${brand.id}`);
   const messages = messagesModule(brand);
@@ -109,6 +116,6 @@ export function runtimeFiles(brand: Brand): Files {
     ['index.d.ts', `${source}${[...Object.keys(own), 'character'].map((name) => `export declare const ${name}: unknown;\n`).join('')}`],
     ['language.json', `${JSON.stringify({ name: json.name, about: json.about, ...(character && { character: character.name }), ...Object.fromEntries(Object.entries(brand.language).filter(([name]) => !name.startsWith('$'))) }, null, 2)}\n`],
     ['messages.js', messages],
-    ['messages.d.ts', `${source}import type { BrandTexts } from '@ds/brand/messages';\n\n${[...messages.matchAll(/^export const (\w+)/gm)].map(([, name]) => `export declare const ${name}: BrandTexts;\n`).join('')}`],
+    ['messages.d.ts', `${source}import type { BrandTexts } from '@ds/brand/messages';\n\n${names.map((name) => `export declare const ${name}: BrandTexts;\n`).join('')}`],
   ]);
 }

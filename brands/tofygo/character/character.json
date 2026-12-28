@@ -15,7 +15,7 @@
         "en": "Tofy smiles and waves.",
         "tr": "Tofy gülümseyerek el sallıyor."
       },
-      "sound": "character-hello",
+      "moment": "character-hello",
       "use": "Karşılama ekranında ve uygulama açılırken.",
       "avoid": "Her ekran açılışında yinelenmez."
     },
@@ -108,7 +108,7 @@
         "en": "Tofy smiles with joy.",
         "tr": "Tofy sevinçle gülümsüyor."
       },
-      "sound": "character-correct",
+      "moment": "character-correct",
       "use": "Yalnızca FeedbackBar içinde, doğru cevaptan sonra.",
       "avoid": "Görev ya da şehir bitince. Orada damga, pati çakma ve zıplama var."
     },
@@ -126,7 +126,7 @@
         "en": "Tofy holds out a paw, smiling.",
         "tr": "Tofy gülümsüyor ve patisini uzatıyor."
       },
-      "sound": "character-not-yet",
+      "moment": "character-not-yet",
       "use": "Yalnızca FeedbackBar içinde, “henüz değil” cevabından sonra.",
       "avoid": "Hata mesajında ve silme uyarısında."
     },
@@ -144,7 +144,7 @@
         "en": "Tofy thinks, paw on the chin.",
         "tr": "Tofy patisi çenesinde, düşünüyor."
       },
-      "sound": "character-think",
+      "moment": "character-think",
       "use": "HintButton içinde, ipucu açılırken.",
       "avoid": "Yükleme ekranında."
     },
@@ -162,7 +162,7 @@
         "en": "Tofy looks surprised and happy.",
         "tr": "Tofy şaşırmış ve sevinmiş."
       },
-      "sound": "character-found",
+      "moment": "character-found",
       "use": "Yalnızca Hidden Objects oyununda, nesne bulununca.",
       "avoid": "Sıradan bir doğru cevapta."
     },
@@ -176,11 +176,12 @@
       "cues": [
         320
       ],
+      "stand": { "scale": 0.9, "x": -0.077, "y": 0.04 },
       "alt": {
         "en": "Tofy presses a yellow paw print.",
         "tr": "Tofy sarı bir pati izi basıyor."
       },
-      "sound": "stamp",
+      "moment": "stamp",
       "use": "Celebration içinde, görev bitince. Pati çakmayla dönüşümlü.",
       "avoid": "Her soruda."
     },
@@ -198,7 +199,7 @@
         "en": "Tofy holds up a paw to high-five.",
         "tr": "Tofy pati çakmak için patisini kaldırmış."
       },
-      "sound": "character-high-five",
+      "moment": "character-high-five",
       "use": "Celebration içinde, görev bitince. Damgayla dönüşümlü.",
       "avoid": "Her soruda."
     },
@@ -212,11 +213,12 @@
       "cues": [
         270
       ],
+      "stand": { "scale": 0.86, "x": 0, "y": 0.0557 },
       "alt": {
         "en": "Tofy jumps with both paws up.",
         "tr": "Tofy iki patisi havada zıplıyor."
       },
-      "sound": "character-jump",
+      "moment": "character-jump",
       "use": "Yalnızca şehir bitince.",
       "avoid": "Görev ya da soru bitince."
     },
@@ -235,7 +237,7 @@
         "en": "Tofy is walking.",
         "tr": "Tofy yürüyor."
       },
-      "sound": "character-walk",
+      "moment": "character-walk",
       "use": "JourneyMap üstünde, yeni şehre yürürken.",
       "avoid": "Yüklemede. Orada dolan pati var."
     },
@@ -258,7 +260,7 @@
         "en": "Tofy walks past, leaving paw prints.",
         "tr": "Tofy iz bırakarak yürüyüp geçiyor."
       },
-      "sound": "character-walk",
+      "moment": "character-walk",
       "use": "480 px’ten dar ekranda, yeni şehre geçerken.",
       "avoid": "Sıradan ekran geçişinde."
     },
@@ -276,31 +278,35 @@
         "en": "Tofy sits and rests, eyes closed.",
         "tr": "Tofy oturmuş, gözleri kapalı dinleniyor."
       },
-      "sound": "character-rest",
+      "moment": "character-rest",
       "use": "DayDone ekranında: gün sonu ve 20 dakikalık mola.",
       "avoid": "Çocuk çıkarken. Tofy geri çağırmaz."
     }
   },
   "poses": {
-    "passport": {
+    "welcome": {
       "alt": "Tofy holds out a purple passport.",
       "altTr": "Tofy mor bir pasaport uzatıyor.",
-      "aspectRatio": 0.6836
+      "aspectRatio": 0.6836,
+      "file": "passport"
     },
-    "suitcase": {
+    "loading": {
       "alt": "Tofy packs a purple suitcase.",
       "altTr": "Tofy mor bir valiz hazırlıyor.",
-      "aspectRatio": 1.0109
+      "aspectRatio": 1.0109,
+      "file": "suitcase"
     },
-    "map": {
+    "offline": {
       "alt": "Tofy looks at a map.",
       "altTr": "Tofy haritaya bakıyor.",
-      "aspectRatio": 0.7137
+      "aspectRatio": 0.7137,
+      "file": "map"
     },
-    "waiting": {
+    "empty": {
       "alt": "Tofy sits and looks up.",
       "altTr": "Tofy oturmuş, yukarı bakıyor.",
-      "aspectRatio": 0.7067
+      "aspectRatio": 0.7067,
+      "file": "waiting"
     },
     "reading": {
       "alt": "Tofy reads a purple book.",

@@ -18,7 +18,7 @@ export function chosenBrand(): string {
 /** Araç çubuğundaki ve karşılaştırma sayfalarındaki liste. */
 export const brandList = (): { id: string; name: string; description: string }[] => brandIds().map((id) => ({ id, name: readBrand(id).json.name, description: readBrand(id).json.description }));
 
-const own = /^packages\/(?:(brand|art|motion|icons)\/generated|(tokens)\/dist)\/(.+)$/;
+const own = /^packages\/(?:(brand|art|motion|player|icons)\/generated|(tokens)\/dist)\/(.+)$/;
 /** Paketteki üretilen dosyanın o markadaki karşılığı. Üretilen dosya değilse boş döner. */
 export function brandFile(file: string, id: string): string | undefined {
   const [, first, second, path] = own.exec(relative(root, file)) ?? [];

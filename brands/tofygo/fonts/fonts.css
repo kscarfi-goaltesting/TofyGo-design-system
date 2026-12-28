@@ -1,6 +1,6 @@
-/* build/generate.ts yazar, elle değiştirme.
-   Yazı ailesi sırası: "Baloo 2", "Baloo 2 Fallback" ve
-   "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback".
+/* Elle değiştirilmez, yazan: pnpm marka:font. Yazı ailesi sırası:
+   "Baloo 2", "Baloo 2 Fallback"
+   "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback"
    Yedek yüzler asıl fontla aynı yeri kaplar; font inince satırlar kaymaz. */
 @font-face {
   font-family: "Baloo 2";

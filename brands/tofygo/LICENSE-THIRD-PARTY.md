@@ -10,6 +10,12 @@ Logo, Tofy, damgalar, sahneler, kelime ve öğretim çizimleri, desenler, pati i
 
 Bu paketteki açık lisanslı parçalar yalnızca aşağıdaki iki fonttur. Bu deponun herkese açık olması çizimlere kullanım izni vermez.
 
+## Sesler ve müzik
+
+44 ses ve 10 müzik dosyası da açık kaynak değildir, yukarıdaki "kalan her şey" cümlesine girer. Marka deposundan değiştirilmeden kopyalandılar. Her dosyanın geldiği yer ve özeti `brands/tofygo/sources.json` içindedir. Bu deponun herkese açık olması seslere de kullanım izni vermez.
+
+Marka deposu bu dosyaların bestecisini ya da yapıldığı aracı yazmaz. Lisansı sorulursa kaynağı marka ekibi doğrular.
+
 ## Fontlar
 
 Üç yüz de özgün dosyadan alındı ve yalnızca harf sayısı azaltıldı. Harf çizimleri değişmedi. İki font da SIL Open Font License 1.1 ile gelir; bu metin fontlarla birlikte dağıtılır.

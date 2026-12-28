@@ -73,8 +73,11 @@ export interface MotionEntry {
   fps: number;
   frames: number;
   stillFrame: number;
-  sound?: string;
+  /** Hareketle birlikte istenen an */
+  moment?: string;
   cues: number[];
+  /** Karakter bu harekette öbürlerindekinden küçük ya da kayık duruyorsa farkı: boyun oranı ve kayması, karenin oranı olarak. Koluna ya da zıplamasına yer açan harekette olur. Verilmezse öbürleriyle aynıdır. */
+  stand?: { scale: number; x: number; y: number };
   alt: Text;
   use: string;
   avoid: string;
@@ -99,6 +102,8 @@ export interface PoseEntry {
 }
 export interface CharacterFile {
   name: string;
+  /** Kollar hareket sırasında duruştan yana en çok bu kadar açılır, karenin oranı olarak. Verilmezse 0,01. Tam ekranda bu yer bırakılır, kol kesilmez. */
+  reach?: number;
   motions: Record<string, MotionEntry>;
   poses: Record<string, PoseEntry>;
 }
@@ -140,7 +145,37 @@ export interface SoundEntry {
   gain: number;
   duration: number;
   audible: number;
+  /** Duyulmaya başladığı yer, ms. Yazılmazsa dosyanın başıdır. */
+  from?: number;
+  /** Sesin vurduğu yerler, ms. Süzülen seste başladığı yer. Titreşim bunların üstüne düşer. */
+  beats?: number[];
   when: string;
+}
+/** Bir hissin üç dili. Vuruşlar sırayladır, ilk sayı anın başından ms'dir. */
+export interface FeelEntry {
+  /** `[at, süre]`: titreşimin kaç ms sürdüğü */
+  web: [at: number, length: number][];
+  /** `[at, stil]`: `rigid`, `soft`, `selection` gibi */
+  ios: [at: number, style: string][];
+  /** `[at, sabit]`: `virtual-key`, `confirm` gibi */
+  android: [at: number, effect: string][];
+}
+/** Markanın titreşim dili. Burada yazmayan an titremez. */
+export interface HapticsFile {
+  feels: Record<string, FeelEntry>;
+  /** An → his */
+  moments: Record<string, string>;
+}
+export interface MusicEntry {
+  file: string;
+  /** Ne zaman çalar */
+  when: string;
+  /** Bir turun süresi, ms. Dosya bu kadarda başına döner. */
+  duration: number;
+  /** Düzeyi, LUFS */
+  level: number;
+  /** En yüksek noktası, dBTP */
+  peak: number;
 }
 /** Markanın kendi cümleleri: öbek → anahtar → cümle. Sayıya göre değişen cümle iki satırdır. */
 export type MessagesFile = Record<string, Record<string, string | { one: string; other: string }>>;
@@ -158,6 +193,8 @@ export interface Brand {
   character?: CharacterFile;
   pictures: PicturesFile;
   sounds?: Record<string, SoundEntry>;
+  haptics?: HapticsFile;
+  music?: Record<string, MusicEntry>;
   messages: { en: MessagesFile; tr: MessagesFile };
   language: LanguageFile;
 }
@@ -182,6 +219,8 @@ export function readBrand(id: string, folder = brandsDir): Brand {
   const emblem = read<EmblemFile>('emblem/emblem.json');
   const character = read<CharacterFile>('character/character.json');
   const sounds = read<Record<string, SoundEntry>>('sounds/sounds.json');
+  const haptics = read<HapticsFile>('haptics/haptics.json');
+  const music = read<Record<string, MusicEntry>>('music/music.json');
   return {
     id,
     dir,
@@ -194,6 +233,8 @@ export function readBrand(id: string, folder = brandsDir): Brand {
     ...(character && { character }),
     pictures: { cities: {}, firstCities: [], dayTimes: ['morning', 'noon', 'afternoon', 'evening'], scenes: {}, sceneAspectRatio: 1.777, words: {}, ...read<PicturesFile>('pictures/pictures.json') },
     ...(sounds && { sounds }),
+    ...(haptics && { haptics }),
+    ...(music && { music }),
     messages: { en: read<MessagesFile>('messages/en.json') ?? {}, tr: read<MessagesFile>('messages/tr.json') ?? {} },
     language: read<LanguageFile>('language.json') ?? {},
   };

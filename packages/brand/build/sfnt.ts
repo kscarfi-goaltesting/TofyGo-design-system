@@ -6,6 +6,35 @@ export interface SfntFont {
   codepoints: ReadonlySet<number>;
   /** Harfin genişliği, yazı boyunun katı. Harf yoksa `null`. */
   advance: (codepoint: number) => number | null;
+  /** 400 normal, 700 kalın. Değişken fontta varsayılan duruşun ağırlığı. */
+  weight: number;
+  /** Değişken fontun eksenleri: `wght` → en az, varsayılan, en çok. Durağan fontta boştur. */
+  axes: ReadonlyMap<string, readonly [least: number, usual: number, most: number]>;
+  /** Fontun kendi ağzından ailesi, telifi ve lisansı. Yazmıyorsa boş. */
+  about: { family: string; copyright: string; licence: string; licenceUrl: string };
+}
+
+/** `name` tablosunun İngilizce satırları: 0 telif, 1 ve 16 aile, 13 lisans, 14 lisansın adresi. */
+function readNames(bytes: Uint8Array, view: DataView, table: number | undefined): Map<number, string> {
+  const names = new Map<number, string>();
+  if (table === undefined) return names;
+  const texts = table + view.getUint16(table + 4);
+  for (let index = 0; index < view.getUint16(table + 2); index += 1) {
+    const [platform, , language, id, length, offset] = [0, 2, 4, 6, 8, 10].map((more) => view.getUint16(table + 6 + index * 12 + more)) as [number, number, number, number, number, number];
+    if (platform !== 3 || (names.has(id) && language !== 0x409)) continue;
+    names.set(id, new TextDecoder('utf-16be').decode(bytes.subarray(texts + offset, texts + offset + length)).trim());
+  }
+  return names;
+}
+
+function readAxes(view: DataView, table: number | undefined): SfntFont['axes'] {
+  if (table === undefined) return new Map();
+  const [start, count, size] = [4, 8, 10].map((more) => view.getUint16(table + more)) as [number, number, number];
+  const fixed = (offset: number) => view.getInt32(offset) / 65536;
+  return new Map(Array.from({ length: count }, (_, index) => {
+    const at = table + start + index * size;
+    return [String.fromCharCode(...[0, 1, 2, 3].map((more) => view.getUint8(at + more))), [fixed(at + 4), fixed(at + 8), fixed(at + 12)]] as const;
+  }));
 }
 
 export function readFont(bytes: Uint8Array): SfntFont {
@@ -21,7 +50,11 @@ export function readFont(bytes: Uint8Array): SfntFont {
   const modern = view.getUint16(os2) >= 2;
   const glyphs = readLetters(view, table('cmap'));
   const wide = view.getUint16(hhea + 34);
+  const names = readNames(bytes, view, tables.get('name'));
   return {
+    weight: view.getUint16(os2 + 4),
+    axes: readAxes(view, tables.get('fvar')),
+    about: { family: names.get(16) ?? names.get(1) ?? '', copyright: names.get(0) ?? '', licence: names.get(13) ?? '', licenceUrl: names.get(14) ?? '' },
     metrics: {
       unitsPerEm,
       ascent: view.getInt16(hhea + 4),

@@ -6,7 +6,7 @@ import { brandsDir, defaultBrand, root } from './read.ts';
 /** Yol → içerik. `copy` verilen dosya olduğu gibi kopyalanır. */
 export type Files = Map<string, Content>;
 
-export type Pkg = 'brand' | 'art' | 'motion' | 'icons' | 'tokens';
+export type Pkg = 'brand' | 'art' | 'motion' | 'player' | 'icons' | 'tokens';
 
 /** Markanın o pakete yazdığı klasör. Varsayılan marka paketin içindedir, öbürleri kendi klasöründedir. */
 export const outputOf = (brand: string, pkg: Pkg): string =>

@@ -1,13 +1,9 @@
 import * as own from '../generated/index.js';
-import { brandedWith } from './branded.ts';
 import type { Brand, Character, EmblemShape, EmblemWindow, LetterShape, LogoShape, Segment } from './types.ts';
 
 export type { Brand, Character, EmblemShape, EmblemWindow, LetterShape, LogoShape, Segment } from './types.ts';
 
 export const brand = own.brand as Brand;
-
-/** Koddaki tarafsız adları yayımlanan paketteki adlarla yazar. Belge ve araçlar içindir, bileşen kullanmaz. */
-export const branded = /* @__PURE__ */ brandedWith(brand);
 
 /** İmza biçim. Amblemi olmayan markada dört parçalı yalın bir işarettir (`own: false`). */
 export const emblemShape = own.emblem as EmblemShape;
@@ -20,6 +16,14 @@ export const character = own.character as Character | null;
 export const hasCharacter: boolean = own.character !== null;
 
 export const logoShape = own.logo as LogoShape;
+
+const glyphsOf = (logo: LogoShape) => (['first', 'second'] as const).flatMap((part) => (logo.letters[part]?.match(/M[^M]*/g) ?? []).map((d) => ({ part, d })));
+
+/** Logonun harfleri, soldan sağa. Derleme her harfi `M` ile, içindeki deliği `m` ile başlatır. İşaretli çağrı: logoyu çizmeyen uygulamaya logonun yolu girmez. */
+export const logoGlyphs: readonly { readonly part: 'first' | 'second'; readonly d: string }[] = /* @__PURE__ */ glyphsOf(logoShape);
+
+/** Yerine oturan parça hedefine sürenin neresinde değer (0-1)? Vuruş anı bununla hesaplanır: ses o karede duyulur. */
+export const settleTouch = own.settleTouch as number;
 
 /** Harflerin eni: kelimenin sığıp sığmadığı bununla hesaplanır. */
 export const letterShape = own.letters as LetterShape;
