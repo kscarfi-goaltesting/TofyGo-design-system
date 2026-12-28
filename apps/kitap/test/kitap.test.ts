@@ -168,7 +168,7 @@ test('kod satırları tek tek durur: alta inen satır kendi girintisinden sürer
 test('telefon için çizilen ekran kitapta da telefon genişliğinde durur', () => {
   const phones = screens().filter(({ phone }) => phone);
   assert.ok(phones.length >= 9);
-  for (const { id, stories } of phones) assert.equal((render(byPath.get(`ekranlar/${id}.md`)!, byPath, '/').html.match(/ data-telefon>/g) ?? []).length, 2 * stories.length, id);
+  for (const { id, stories } of phones) assert.equal((render(byPath.get(`ekranlar/${id}.md`)!, byPath, '/').html.match(/ data-telefon>/g) ?? []).length, stories.reduce((sum, { web, native }) => sum + Number(web) + Number(native), 0), id);
 });
 
 // ─── Söz ve sayı ───────────────────────────────────────────────────
