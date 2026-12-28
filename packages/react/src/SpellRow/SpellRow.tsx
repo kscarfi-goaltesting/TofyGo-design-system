@@ -1,5 +1,5 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, type KeyboardEvent } from 'react';
-import { AudioButtonTexts, formatDuration, inHalves, LetterTileTexts, spellGroups, SpellRowTexts, timing, useLandingMoment, useMessages, useSpell, useStopwatch, useMoment, type SpellRowProps as CoreSpellRowProps } from '@ds/core';
+import { useLayoutEffect, useRef, type KeyboardEvent } from 'react';
+import { AudioButtonTexts, formatDuration, inHalves, LetterTileTexts, spellGroups, SpellRowTexts, useLandingMoment, useMessages, useSpell, useSpellOutcome, useStopwatch, type SpellRowProps as CoreSpellRowProps } from '@ds/core';
 import { ClockIcon } from '@ds/icons';
 import { AudioButton } from '../AudioButton/AudioButton.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -30,11 +30,11 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   const messages = useMessages(SpellRowTexts);
   const letterTileMessages = useMessages(LetterTileTexts);
   const audioButtonMessages = useMessages(AudioButtonTexts);
-  const moment = useMoment();
   const reduced = useReducedMotion();
   const land = useLandingMoment('letter', reduced);
-  const spell = useSpell({ word, letters, onCorrect, onNotYet });
-  const { slots, phase, isDone, settle } = spell;
+  const spell = useSpell({ word, letters });
+  const { slots, phase, isDone } = spell;
+  useSpellOutcome(spell, { onCorrect, onNotYet, still: reduced });
   const groups = spellGroups(word);
   const order = groups.flat(2);
   const count = order.length;
@@ -68,21 +68,6 @@ export function SpellRow({ word, letters, audio, onCorrect, onNotYet, showTime, 
   // Odaklı buton adını değiştirince okuyucu onu her zaman söylemez; konan harf ayrıca duyurulur.
   const last = slots.reduce((held, letter, slot) => (letter !== null && !spell.fixed[slot] ? slot : held), -1);
   const said = outcome === null && last >= 0 && withWord((text) => `${text}, ${letterTileMessages.position(position(last), count)}`, spell.letterAt(last)?.letter);
-
-  const answered = useEffectEvent((now: 'correct' | 'not-yet') => {
-    moment(now);
-  });
-  const send = useEffectEvent(settle);
-  // Sonuç son harfin inişini bekler: önce harfin sesi duyulur, sonra kelimeninki.
-  // İşaret renkten sonra belirir. "Henüz değil"in tek notası onu da bekler; "doğru"nun ikinci notası zaten ona düşer.
-  // Azaltılmış harekette harf yol almaz, işaret beklemez; ses de beklemez.
-  const wait = useEffectEvent((time: number) => (reduced ? 0 : time));
-  useEffect(() => {
-    if (phase === 'filling') return;
-    const timers = [setTimeout(answered, wait(phase === 'correct' ? timing.land : timing.land + timing.answerColor), phase)];
-    if (phase === 'not-yet') timers.push(setTimeout(send, wait(timing.land) + timing.memoryHold));
-    return () => timers.forEach(clearTimeout);
-  }, [phase]);
 
   function position(slot: number) {
     return order.indexOf(slot) + 1;

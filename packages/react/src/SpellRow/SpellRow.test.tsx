@@ -28,9 +28,11 @@ describe('SpellRow', () => {
     await userEvent.tab();
     await userEvent.keyboard('ct{Backspace}xat');
     expect(texts(container)).toBe('c|a|t');
-    expect(onCorrect).toHaveBeenCalledExactlyOnceWith(1);
+    // Sonuç çubuğu bu haberle açılır: harf yoldayken gelmez.
+    expect(onCorrect).not.toHaveBeenCalled();
     // Son harf yerine değince önce onun sesi duyulur, sonra kelimeninki.
     await vi.waitFor(() => expect(play.mock.calls.map(([sound]) => sound)).toEqual(['letter', 'letter', 'letter', 'letter', 'correct']));
+    expect(onCorrect).toHaveBeenCalledExactlyOnceWith(1);
     await vi.waitFor(() => expect(container.querySelector('[role=status]')!.textContent).toBe('Yes! That’s the word.'));
     await vi.waitFor(() => expectNoAxeProblems(container));
   });
@@ -40,7 +42,7 @@ describe('SpellRow', () => {
     const { container, getByRole } = await render(<SpellRow word="cat" letters={letters} onNotYet={onNotYet} />);
     await userEvent.tab();
     await userEvent.keyboard('cta');
-    expect(onNotYet).toHaveBeenCalledWith(1);
+    await vi.waitFor(() => expect(onNotYet).toHaveBeenCalledExactlyOnceWith(1));
     await expect.element(getByRole('button', { name: 'Letter c, in place' })).toBeVisible();
     await expect.element(getByRole('button', { name: 'Letter t, not yet' })).toBeVisible();
     await vi.waitFor(() => expect(texts(container)).toBe('c||'), { timeout: 3000 });
@@ -51,10 +53,14 @@ describe('SpellRow', () => {
   });
 
   it('beklemeden yazan çocuk bekletilmez: yanlış harfler hemen döner', async () => {
-    const { container } = await render(<SpellRow word="cat" letters={letters} />);
+    const [onCorrect, onNotYet] = [vi.fn(), vi.fn()];
+    const { container } = await render(<SpellRow word="cat" letters={letters} onCorrect={onCorrect} onNotYet={onNotYet} />);
     await userEvent.tab();
     await userEvent.keyboard('ctaat');
     expect(texts(container)).toBe('c|a|t');
+    // Harf inmeden yenisi konunca da deneme sayılır, bir kez.
+    await vi.waitFor(() => expect(onCorrect).toHaveBeenCalledExactlyOnceWith(2));
+    expect(onNotYet).toHaveBeenCalledExactlyOnceWith(1);
   });
 
   it('dinle butonunun adı kelimeyi söylemez', async () => {

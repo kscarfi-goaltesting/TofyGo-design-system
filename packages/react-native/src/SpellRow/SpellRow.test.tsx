@@ -36,9 +36,11 @@ describe('SpellRow', () => {
     const { getByRole, getByText, play } = await render(<SpellRow word="cat" letters={letters} onCorrect={onCorrect} />);
     for (const letter of 'cat') await user.press(getByRole('button', { name: `Letter ${letter}` }));
     expect(getByText('Yes! That’s the word.')).toBeTruthy();
-    expect(onCorrect.mock.calls).toEqual([[1]]);
+    // Sonuç çubuğu bu haberle açılır: harf yoldayken gelmez.
+    expect(onCorrect).not.toHaveBeenCalled();
     // Önce son harfin sesi duyulur, sonra kelimeninki.
     await act(() => jest.advanceTimersByTime(timing.land));
+    expect(onCorrect.mock.calls).toEqual([[1]]);
     expect(play.mock.calls.map(([moment]) => moment)).toEqual(['letter', 'letter', 'letter', 'correct']);
   });
 

@@ -9,9 +9,9 @@ export interface SpellRowProps extends CommonProps {
   letters: readonly SpellLetter[];
   /** Kelimenin sesi. */
   audio?: AudioSource | undefined;
-  /** Kelime doğru yazılınca deneme sayısıyla çalışır. */
+  /** Kelime doğru yazılınca, son harf yerine değdiği an, deneme sayısıyla çalışır. */
   onCorrect?: ((attempts: number) => void) | undefined;
-  /** Harfler yerleşip kelime henüz tutmayınca deneme sayısıyla çalışır. */
+  /** Son harf yerine değip kelime henüz tutmayınca deneme sayısıyla çalışır. */
   onNotYet?: ((attempts: number) => void) | undefined;
   /** İleri sayan süre. Geri sayım yoktur. */
   showTime?: boolean | undefined;
