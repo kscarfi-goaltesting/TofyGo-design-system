@@ -10,12 +10,16 @@ export const litTones: readonly SurfaceTone[] = ['record', 'notice', 'success', 
 export const surfaceThemes: Partial<Record<SurfaceTone, 'light' | 'dark'>> = { brand: 'dark', finale: 'dark', accent: 'light' };
 /** Yoğun tonlar: ikinci yazı tonu ve ince kenar bu zeminlerde okunmaz, ana metnin rengine geçer. */
 export const solidTones: readonly SurfaceTone[] = ['calm', 'welcome', 'success', 'play', 'brand', 'accent'];
+/** Zeminin kendisi koyu ya da canlı olan yoğun tonlar: durum renkleri de okunmaz. Orada hata, doğru ve seçim ana metnin rengindedir; anlamı ikon ve kelime taşır. */
+export const denseTones: readonly SurfaceTone[] = ['welcome', 'brand', 'accent'];
+/** Koyu temada kartla aynı renge gelen tonlar: üstlerindeki kart, tablo ve harf taşı bir basamak açılır. */
+export const cardTones: readonly SurfaceTone[] = ['calm', 'record', 'notice', 'success', 'play'];
 export const surfaceEmblems = ['none', 'top-left', 'top-right', 'bottom-left', 'bottom-right'] as const;
 export type SurfaceEmblem = (typeof surfaceEmblems)[number];
 
 /** Markanın tek renkli büyük yüzeyi ve üstündeki dev amblem. */
 export interface SurfaceProps extends CommonProps {
-  /** İçerik. */
+  /** Zeminin üstünde duran her şey. Yazı ve ikon rengi zemine göre kendiliğinden değişir. */
   children: ReactNode;
   /** Yüzeyin işi: `page` sayfa zemini, `calm` bekleme, `welcome` karşılama, `record` kalıcı kayıt, `notice` haber, `success` başarı, `play` oyun, `brand` markanın kendisi, `finale` kapanış, `accent` tek vurgu. `brand` ve `finale` içindeki her bileşen kendiliğinden koyu moda geçer. */
   tone?: SurfaceTone | undefined;
@@ -23,7 +27,7 @@ export interface SurfaceProps extends CommonProps {
   emblem?: SurfaceEmblem | undefined;
   /** Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. Tam ekranda, `emblem` ile birlikte verilir. */
   city?: CityName | undefined;
-  /** İç boşluk. */
+  /** Kenar ile içerik arası. Kendi payını veren bir parça sarılıyorsa `none`. */
   padding?: 'none' | 'md' | 'lg' | undefined;
   /** Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. */
   rounded?: boolean | undefined;

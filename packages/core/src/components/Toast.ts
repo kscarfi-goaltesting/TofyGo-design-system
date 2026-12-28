@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { IconData } from '@ds/icons';
 import type { ToastQueue, ToastShowOptions } from '../logic/toast-queue.ts';
+import type { AppProviderProps } from './AppProvider.ts';
 import type { CommonProps, MessageTone } from './shared.ts';
 
 /** `useToast().show(...)` ile verilen haber. */
@@ -15,10 +16,12 @@ export interface ToastContent {
   icon?: IconData | undefined;
   /** Haberin içindeki iş. Aynı iş ekranda da bulunur. */
   action?: { label: string; onPress: () => void } | undefined;
+  /** Kime söyleniyor? `useToast`, onu çağıran ekranın kitlesini kendi yazar. React dışından gösterilen haberde uygulamanınki geçerlidir. */
+  audience?: AppProviderProps['audience'];
 }
 
 /** Kısa haber. Aynı anda bir tane görünür; dokunulurken kapanmaz. */
-export interface ToastProps extends CommonProps, ToastContent {
+export interface ToastProps extends CommonProps, Omit<ToastContent, 'audience'> {
   /** Kapatma butonuna basılınca. */
   onClose?: (() => void) | undefined;
 }

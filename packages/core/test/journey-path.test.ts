@@ -98,4 +98,23 @@ describe('haritanın yolu', () => {
       }
     });
   });
+
+  it.each(['tall', 'wide'] as const)('%s yolda karakter attığı adıma bakar; bir yolda en çok bir kez, yol geri kıvrılınca döner', (shape) => {
+    for (const count of [3, 5, 8]) {
+      const road = journeyRoad(count, shape);
+      for (let at = 0; at < count; at += 1) {
+        for (let to = 0; to < count; to += 1) {
+          if (at === to) continue;
+          const roads = Math.abs(to - at);
+          const steps = printsPerRoad * roads;
+          const spots = Array.from({ length: steps }, (_, step) => characterSpot(road, { at, to, step, reached: count, ratio: 0 }, steps));
+          spots.forEach(({ x, faces }, step) => {
+            const way = x - (spots[step - 1] ?? road.stops[at]!).x;
+            if (Math.abs(way) > road.print) expect(faces).toBe(Math.sign(way));
+          });
+          expect(spots.filter(({ faces }, step) => step > 0 && faces !== spots[step - 1]!.faces).length).toBeLessThanOrEqual(roads);
+        }
+      }
+    }
+  });
 });

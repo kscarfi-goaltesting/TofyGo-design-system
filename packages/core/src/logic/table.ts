@@ -19,9 +19,14 @@ export function useTable<Row>({ columns, rows, rowId, sort, onSortChange, select
   const ids = rows.map(rowId);
   const chosen = ids.filter((id) => selected?.includes(id));
   const sortable = columns.filter((column) => column.sortable && onSortChange);
+  const primary = columns.find((column) => column.primary) ?? columns[0];
+  const shareOf = (column: TableColumn<Row>) => column.share ?? (column === primary ? 2 : 1);
   return {
     /** Kartın başlığı olan sütun. Verilmediyse ilki. */
-    primary: columns.find((column) => column.primary) ?? columns[0],
+    primary,
+    /** Sütunun geniş kaptaki payı ve bütün payların toplamı. */
+    shareOf,
+    whole: columns.reduce((sum, column) => sum + shareOf(column), 0),
     /** Eldeki satırlar yeni veri beklenirken durur; yer tutucu yalnızca hiç satır yokken çizilir. */
     isWaiting: loading && rows.length === 0,
     isEmpty: !loading && rows.length === 0,
@@ -33,6 +38,8 @@ export function useTable<Row>({ columns, rows, rowId, sort, onSortChange, select
     sortBy: (column: TableColumn<Row>) => onSortChange?.({ column: column.id, direction: sort?.column === column.id && sort.direction === 'ascending' ? 'descending' : 'ascending' }),
     /** Dar kapta başlık yoktur: sütun listeden, yönü yanındaki butondan seçilir. */
     sortOptions: sortable.map(({ id, header: name }) => ({ value: id, label: name })),
+    /** Sıralanan tek sütun. Seçilecek bir şey yoktur: liste açılmaz, başlıktaki sıralama butonu durur. */
+    onlySort: sortable.length === 1 ? sortable[0] : undefined,
     sorted: sortable.find((column) => column.id === sort?.column),
     written,
     chooseSort: (column: string) => onSortChange?.({ column, direction: sort?.direction ?? 'ascending' }),

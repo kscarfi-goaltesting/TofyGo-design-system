@@ -1,4 +1,4 @@
-import type { AudioSource, CommonProps, SharedAudio } from './shared.ts';
+import type { AudioSource, CommonProps, Place, SharedAudio } from './shared.ts';
 
 /** Soru cümlesi ve dinle butonu. */
 export interface QuestionHeaderProps extends CommonProps {
@@ -10,6 +10,6 @@ export interface QuestionHeaderProps extends CommonProps {
   onListen?: (() => void) | undefined;
   /** Uygulama sesi çalarken `true`. */
   playing?: boolean | undefined;
-  /** Görevdeki yeri: "Question 3 of 10". Ekran okuyucu başta söyler. */
-  position?: string | undefined;
+  /** Görevdeki yeri: `{ value: 3, total: 10 }`. Ekran okuyucu başta "Question 3 of 10" der. Soru değilse kendi cümlenizi verin: "Word 3 of 10". */
+  position?: Place | string | undefined;
 }

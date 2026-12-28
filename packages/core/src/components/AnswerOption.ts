@@ -16,7 +16,7 @@ export interface AnswerOptionProps extends CommonProps {
   status?: AnswerFlowOptionStatus | undefined;
   /** Şıkka basılınca değeriyle çalışır. */
   onChoose?: ((value: string) => void) | undefined;
-  /** Markanın kelime çizimi. */
+  /** Markanın hazır çizimi: `apple`. `source` verilirse o görünür. */
   word?: WordName | undefined;
   /** Uygulamanın görseli. */
   source?: ImageSource | undefined;

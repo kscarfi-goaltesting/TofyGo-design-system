@@ -3,9 +3,9 @@ import type { CommonProps } from './shared.ts';
 
 /** Solda liste, sağda ayrıntı. Dar kapta tek sütuna iner. @adult */
 export interface SplitViewProps extends CommonProps {
-  /** Liste sütunu. */
+  /** Baştaki sütun, çoğunlukla ListItem satırları. Dar kapta tek başına durur. */
   list: ReactNode;
-  /** Seçilenin ayrıntısı. */
+  /** Listede seçilen satırın içeriği. Dar kapta listenin yerine geçer, üstünde geri butonu olur. */
   detail: ReactNode;
   /** Listenin adı. Ekran okuyucu bölgeyi bununla bulur. */
   listLabel: string;

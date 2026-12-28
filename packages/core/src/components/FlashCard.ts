@@ -5,7 +5,7 @@ import type { AudioSource, CommonProps, ImageSource } from './shared.ts';
 export interface FlashCardProps extends CommonProps {
   /** Ön yüzdeki kelime. */
   text: string;
-  /** Markanın kelime çizimi. */
+  /** Markanın hazır çizimi: `apple`. `source` verilirse o görünür. */
   word?: WordName | undefined;
   /** Kendi görseliniz. */
   source?: ImageSource | undefined;

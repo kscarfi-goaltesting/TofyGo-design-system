@@ -2,7 +2,7 @@ import type { ChoiceOption, CommonProps, ControlSize, ShapedProps } from './shar
 
 /** İki ile beş seçenek, hepsi görünür. Fazlası için Select. */
 export interface SegmentedControlProps extends CommonProps, ShapedProps {
-  /** Seçimin adı. */
+  /** Neyin seçildiği: "Level". Gizlense de ekran okuyucu okur. */
   label: string;
   /** Etiketi görünmez yapar. */
   hideLabel?: boolean | undefined;

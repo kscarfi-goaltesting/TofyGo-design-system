@@ -5,7 +5,7 @@ export type SliderSize = (typeof sliderSizes)[number];
 
 /** Aralıktan bir değer. Kesin sayı gerekiyorsa NumberInput kullanılır. */
 export interface SliderProps extends CommonProps {
-  /** Ayarın adı. */
+  /** Neyin ayarlandığı: "Daily goal". Çizginin üstünde yazar. */
   label: string;
   /** Şimdiki değer. Verilirse siz yönetirsiniz. */
   value?: number | undefined;

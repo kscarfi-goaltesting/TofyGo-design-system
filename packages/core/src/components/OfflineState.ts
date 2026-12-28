@@ -1,3 +1,4 @@
+import type { IconData } from '@ds/icons';
 import type { CommonProps } from './shared.ts';
 
 export const offlineStateSizes = ['md', 'full'] as const;
@@ -9,6 +10,8 @@ export interface OfflineStateProps extends CommonProps {
   title?: string | undefined;
   /** Bağlantı olmadan yapılabilecek şey: "Your stamps are still here." */
   description?: string | undefined;
+  /** Bağlantı varken gelmeyen içeriğin ikonu: oyunda `GamepadIcon`. Verilmezse kopuk bağlantı ikonu durur. */
+  icon?: IconData | undefined;
   /** “Try again” butonuna basılınca çalışır. */
   onRetry: () => void;
   /** Yeniden denenirken `true`. */

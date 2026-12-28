@@ -13,7 +13,7 @@ export type ScreenWidth = (typeof screenWidths)[number];
 export interface SafeAreaScreenProps extends CommonProps {
   /** Ekranın içeriği. */
   children: ReactNode;
-  /** Ekranın zemini. */
+  /** Ekranın işi: `page` okunan ekran, `welcome` karşılama, `finale` kapanış. Bütün adları Surface sayfasında. */
   tone?: SurfaceTone | undefined;
   /** Köşeden taşan dev amblem. Ekranda bir tane bulunur. */
   emblem?: SurfaceEmblem | undefined;
@@ -21,6 +21,8 @@ export interface SafeAreaScreenProps extends CommonProps {
   city?: CityName | undefined;
   /** Yalnızca native'de etkilidir: içerik uzunsa kayar. Web'de sayfa zaten kayar. */
   scroll?: boolean | undefined;
+  /** Ekranın tepesinde kenardan kenara duran haber: Banner. Güvenli payın altından başlar, sayfayla birlikte kayar. */
+  banner?: ReactNode | undefined;
   /** Altta sabit duran parça, çoğunlukla ActionBar. */
   footer?: ReactNode | undefined;
   /** İçeriğin en çok genişliği: okunan ekran 680, tablolu yetişkin ekranı 1280 piksel. */

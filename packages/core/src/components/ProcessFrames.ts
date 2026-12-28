@@ -9,7 +9,7 @@ export interface ProcessFrame {
   id: string;
   /** Kendi görseliniz. */
   source?: ImageSource | undefined;
-  /** Markanın kelime çizimi. */
+  /** Markanın hazır çizimi: `apple`. `source` verilirse o görünür. */
   word?: WordName | undefined;
   /** Markanın şehir sahnesi. */
   scene?: SceneName | undefined;

@@ -16,7 +16,7 @@ export function useUploadText({ accept, multiple = false, maxBytes, files = [], 
   const types = acceptNames(accept);
   const biggest = maxBytes === undefined ? '' : formatFileSize(maxBytes, locale);
 
-  const about = ({ name, state, message: stopped }: UploadItem) => (state === 'loading' ? messages.loading(name) : state === 'done' ? messages.done(name) : (stopped ?? messages.stopped(name)));
+  const about = ({ name, state, message: stopped }: UploadItem) => (state === 'loading' ? messages.loading(name) : state === 'done' ? messages.done(name) : (stopped ?? messages.stoppedFile(name)));
   // İlk çizimde duran dosyalar haber değildir.
   const lines = files.map(({ id, state }) => `${id} ${state}`);
   const [seen, setSeen] = useState(lines);

@@ -6,7 +6,7 @@ export type ReportCardSize = (typeof reportCardSizes)[number];
 
 /** Raporun bir kartı. Yapılacak tek işle biter. Kayıp dili, düşen ok ve karakter yoktur. @adult */
 export interface ReportCardProps extends CommonProps {
-  /** Raporun adı. */
+  /** Kimin neyi: "Deniz’s week". Kartın başlığı olur, ekran okuyucu kartı bununla söyler. */
   title: string;
   /** Ne öğrenildiği, bir cümle. */
   summary?: string | undefined;
@@ -16,7 +16,7 @@ export interface ReportCardProps extends CommonProps {
   nextStep: string;
   /** O işi başlatan buton. */
   action?: ReactNode | undefined;
-  /** Veri beklenirken `true`. Yeri baştan ayrılır, sayfa zıplamaz. */
+  /** Veri beklenirken `true`. Başlık yazar; özetin, içeriğin ve yapılacak işin yerini çizgiler tutar. */
   loading?: boolean | undefined;
   /** Bilgi yokken görünen cümle. Verilirse `children` yerine yazılır. */
   emptyText?: string | undefined;

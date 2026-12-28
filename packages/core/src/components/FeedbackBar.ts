@@ -42,4 +42,9 @@ export interface FeedbackBarProps extends CommonProps {
    * @default true
    */
   character?: boolean | undefined;
+  /**
+   * Kapalıyken de yerini tutar. Şıklar ekranın ortasında duruyorsa verilir: çubuk gelince yerlerinden oynamazlar.
+   * @default false
+   */
+  keepSpace?: boolean | undefined;
 }

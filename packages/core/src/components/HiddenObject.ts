@@ -20,7 +20,7 @@ export interface HiddenObjectTarget {
 export interface HiddenObjectProps extends CommonProps {
   /** Oyunun adı: "Find the objects". */
   label: string;
-  /** Markanın sahnesi. */
+  /** Nesnelerin saklandığı hazır çizim: `istanbul`, `night-train`. */
   scene?: SceneName | undefined;
   /** Sahne yerine kendi görseliniz. */
   source?: ImageSource | undefined;

@@ -14,7 +14,7 @@ export interface ChildRowProps extends CommonProps {
   onPress?: (() => void) | undefined;
   /** Yalnızca web: satır bağlantı olur. */
   href?: string | undefined;
-  /** Seçili mi? */
+  /** Verilirse satır seçilebilir olur. Seçilince zemini dolar, sonunda tik belirir. */
   selected?: boolean | undefined;
   /** Şimdilik kullanılamaz. Nedeni yakınında yazılır. */
   disabled?: boolean | undefined;

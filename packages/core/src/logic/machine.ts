@@ -1,36 +1,10 @@
 import { useCallback, useInsertionEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { createStore, type Store } from './store.ts';
 
 /** Bir durum makinesi: ilk durum ve olaydan yeni durum üreten saf işlev. Değişiklik yoksa aynı nesne döner. */
 export interface MachineSpec<S, E> {
   initial: S;
   reduce(state: S, event: E): S;
-}
-
-/** Değeri tutan, değişince haber veren küçük depo. React dışından da kullanılır; işlevleri tek başına da verilebilir. */
-export interface Store<S> {
-  get: () => S;
-  set: (next: S) => void;
-  subscribe: (listener: () => void) => () => void;
-}
-
-/** Yeni depo açar. */
-export function createStore<S>(initial: S): Store<S> {
-  let value = initial;
-  const listeners = new Set<() => void>();
-  return {
-    get: () => value,
-    set(next) {
-      if (Object.is(next, value)) return;
-      value = next;
-      for (const listener of [...listeners]) listener();
-    },
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
-  };
 }
 
 /** Deponun değerini okur, değişince bileşeni yeniler. */

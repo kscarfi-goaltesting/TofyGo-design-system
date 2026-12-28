@@ -1,12 +1,22 @@
 import { createContext, useContext } from 'react';
 import { brand } from '@ds/brand';
-import type { ControlShape } from '../components/shared.ts';
+import type { ControlShape, ControlSize } from '../components/shared.ts';
 
-/** Grubun biçimi. İçindeki butonun kendi `shape` değeri sayılmaz: bir grupta iki biçim karışmaz. */
-export const GroupShapeContext = createContext<ControlShape | null>(null);
+/** Butonların grubundan içindekilere gelen. */
+export interface ControlGroup {
+  shape: ControlShape;
+  /** Verilmezse her buton kendi boyunu kullanır. */
+  size?: ControlSize | undefined;
+}
+
+/** Grubun biçimi ve boyu. İçindeki butonun kendi `shape` ve `size` değeri sayılmaz: bir grupta iki biçim ve iki boy karışmaz. */
+export const ControlGroupContext = createContext<ControlGroup | null>(null);
 
 /** Kontrolün köşesi: önce grubunki, sonra kendi prop'u, sonra markanın seçtiği. */
-export const useShape = (own?: ControlShape | undefined): ControlShape => useContext(GroupShapeContext) ?? own ?? brand.shape;
+export const useShape = (own?: ControlShape | undefined): ControlShape => useContext(ControlGroupContext)?.shape ?? own ?? brand.shape;
+
+/** Butonun boyu: önce grubunki, sonra kendi prop'u. */
+export const useGroupSize = (own?: ControlSize | undefined): ControlSize | undefined => useContext(ControlGroupContext)?.size ?? own;
 
 /**
  * Hapın ölçüsü. Köşe tek satırlık boyun yarısıdır: yazı ikinci satıra inince de o kadar kalır, kutu yumurtaya dönmez.

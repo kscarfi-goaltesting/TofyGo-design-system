@@ -1,8 +1,9 @@
-import { useEffect, useId, useState } from 'react';
+import { createContext, use, useEffect, useId, useState } from 'react';
 import type { CharacterMotion } from '../names/character.ts';
 import { systemClock, type Clock } from './clock.ts';
 import { warnOnce } from './dev.ts';
-import { createStore, useMachine, useStore, type MachineSpec, type Store } from './machine.ts';
+import { useMachine, useStore, type MachineSpec } from './machine.ts';
+import { createStore, type Store } from './store.ts';
 import { timing } from './timing.ts';
 
 /** Sayfadaki sahnelerin defteri. Son açılan sahne oynar, öbürleri durur. */
@@ -35,6 +36,9 @@ export function createCharacterStageRegistry(): CharacterStageRegistry {
 
 /** Bütün sayfanın ortak defteri. */
 export const characterStages: CharacterStageRegistry = /* @__PURE__ */ createCharacterStageRegistry();
+
+/** Bu parçanın içindeki karakterler sahneye çıkmaz: ekranları gidiyordur ya da önlerinden başka bir karakter geçiyordur. */
+export const CharacterHoldContext = /* @__PURE__ */ createContext(false);
 
 /** Sahnenin durumu. */
 export interface CharacterStageState {
@@ -119,7 +123,8 @@ export function useCharacterStage(options: CharacterStageOptions): CharacterStag
     if (event.type === 'end' && previous.motion !== null) onEnd?.(previous.motion);
   });
 
-  useEffect(() => registry.open(id), [registry, id]);
+  const isHeld = use(CharacterHoldContext);
+  useEffect(() => (isHeld ? undefined : registry.open(id)), [registry, id, isHeld]);
 
   const playable = isActive && !paused;
   useEffect(() => {
@@ -139,8 +144,9 @@ export function useCharacterStage(options: CharacterStageOptions): CharacterStag
   const { next, endedAt } = state;
   useEffect(() => {
     if (next === null || endedAt === null) return;
-    const left = Math.max(0, endedAt + timing.characterBreath - clock.now());
-    const timer = clock.setTimeout(() => send({ type: 'breathed', at: clock.now() }), left);
+    const due = endedAt + timing.characterBreath;
+    // Zamanlayıcı saatten bir milisaniye erken çalabilir. Nefes yine bitmiştir: yoksa karakter takılır, onu bekleyen uygulama da.
+    const timer = clock.setTimeout(() => send({ type: 'breathed', at: Math.max(due, clock.now()) }), Math.max(0, due - clock.now()));
     return () => clock.clearTimeout(timer);
   }, [next, endedAt, clock, send]);
 

@@ -1,3 +1,4 @@
+import type { PoseName } from '@ds/art';
 import { capitalize, formatNumber, joinList, plural } from '../logic/locale.ts';
 import { skillNames, type Skill } from '../names/skills.ts';
 
@@ -17,6 +18,8 @@ export const common = {
   loading: 'Loading',
   /** Boş bırakılabilen alanın adının yanında durur. */
   optional: 'optional',
+  /** Telefonun ekran okuyucusu için: web'de bunu tarayıcı söyler. */
+  readOnly: 'Read-only.',
   selected: 'selected',
   today: 'Today',
   /** Listedeki yeri: seçenek, menü satırı, sayfa. */
@@ -56,6 +59,12 @@ export const PullToRefresh = {
 };
 
 export const Toolbar = { more: 'More actions' };
+
+export const CopyButton = {
+  copied: 'Copied',
+  /** Butonun yanında görünür: yazı elle de alınabilir. */
+  failed: 'It did not copy. Select the text and copy it.',
+};
 
 // Form
 export const TextField = {
@@ -129,6 +138,7 @@ export const FileUpload = {
   choose: 'Choose a file',
   chooseMany: 'Choose files',
   drop: 'or drop it here',
+  dropMany: 'or drop them here',
   dropActive: 'Drop to add',
   /** Kabul edilen türler: "PDF or CSV". */
   types: (types: readonly string[]) => joinList(types, 'en', 'or'),
@@ -140,7 +150,10 @@ export const FileUpload = {
   refusedCount: (max: number) => `You can add up to ${counted(max, 'file', 'files')}.`,
   loading: (name: string, percent?: string) => (percent === undefined ? `Uploading ${name}` : `Uploading ${name}, ${percent}`),
   done: (name: string) => `${name} is uploaded.`,
-  stopped: (name: string) => `${name} stopped halfway. Try again.`,
+  /** Dosyanın kendi satırında: ad hemen üstünde yazar. */
+  stopped: 'Stopped halfway. Try again.',
+  /** Ekran okuyucuya söylenen: hangi dosya olduğu duyulur. */
+  stoppedFile: (name: string) => `${name} stopped halfway. Try again.`,
   retry: (name: string) => `Try again: ${name}`,
   remove: (name: string) => `Remove ${name}`,
 };
@@ -174,6 +187,58 @@ export const LanguageSwitch = { label: 'Language' };
 export const ThemeSwitch = { label: 'Theme', light: 'Light', dark: 'Dark', auto: 'Automatic' };
 
 export const NumberPad = { delete: 'Delete', submit: 'Check', empty: 'Empty' };
+
+export const Form = {
+  saving: 'Saving…',
+  saved: 'Saved.',
+  /** Zorunlu ama boş alan. Tarayıcının kendi cümlesi kişinin diline uymaz. */
+  required: 'Fill this in.',
+  failed: 'Not saved. What you wrote is still here. Try again.',
+};
+
+/** Hata sayısı. Bir hatada özet çizilmez, odak alana gider; yine de tek başına kullanılabilir. */
+export const ErrorSummary = {
+  title: (count: number) => `${counted(count, 'thing', 'things')} to fix`,
+  /** Düzelen satırın tikinin adı. */
+  fixed: 'Fixed',
+  /** Hepsi düzelince başlık. */
+  allFixed: 'All fixed',
+};
+
+export const MultiSelect = {
+  placeholder: 'Pick one or more',
+  /** İlk seçimin yanında: "Reading, 2 more". */
+  more: (first: string, count: number) => `${first}, ${num(count)} more`,
+  selected: (count: number) => `${num(count)} picked`,
+  search: 'Search the list',
+  empty: 'No match. Try fewer letters.',
+  full: (max: number) => `You can pick up to ${num(max)}.`,
+};
+
+export const FilterBar = {
+  /** Dar kaptaki tek buton. */
+  open: (count: number) => (count === 0 ? 'Filters' : `Filters: ${num(count)}`),
+  /** Süzgecin butonu: "Skill: Reading". */
+  chosen: (filter: string, choice: string) => `${filter}: ${choice}`,
+  more: (choice: string, count: number) => `${choice}, ${num(count)} more`,
+  clear: 'Clear all',
+  cleared: 'All filters are clear.',
+};
+
+export const DateRangePicker = {
+  open: 'Open the calendar',
+  clear: 'Clear the dates',
+  start: 'First day',
+  end: 'Last day',
+  value: (start: string, end: string) => `${start} to ${end}`,
+  /** İlk gün seçilince söylenir ve takvimin üstünde yazar. */
+  pickStart: 'Pick the first day.',
+  pickEnd: 'Now pick the last day.',
+  incomplete: 'Pick both days.',
+  reversed: 'The last day comes before the first. Change one of them.',
+  presets: 'Quick picks',
+  days: (count: number) => counted(count, 'day', 'days'),
+};
 
 // Gezinme
 /** Menünün adı. SideNavigation da bunu kullanır. */
@@ -214,6 +279,15 @@ export const Alert = { info: 'Note', correct: 'Done', 'not-yet': 'Not yet', dang
 
 export const Tooltip = { label: 'More info' };
 
+/** Onay butonunun yazısı hazır değildir: ne yapacağını uygulama yazar. */
+export const AlertDialog = { failed: 'It did not work. Try again.' };
+
+export const CoachMark = {
+  position: (index: number, count: number) => `${index} of ${count}`,
+  next: 'Next',
+  done: 'Got it',
+};
+
 // Veri ve içerik
 export const Carousel = {
   role: 'carousel',
@@ -245,6 +319,21 @@ export const Table = {
   loading: 'Loading the table',
   empty: 'No rows yet.',
 };
+
+/** Anın sözü. Timeline da bunu kullanır. */
+export const Timestamp = {
+  now: 'Just now',
+  minutes: (count: number) => `${counted(count, 'minute', 'minutes')} ago`,
+  today: 'Today',
+  yesterday: 'Yesterday',
+  tomorrow: 'Tomorrow',
+  /** Gün ve saat birlikte: "Yesterday, 17:40". */
+  at: (day: string, time: string) => `${day}, ${time}`,
+};
+
+export const Timeline = { empty: 'The first event will show here.' };
+
+export const QRCode = { tooLong: 'This link is too long for a code. Use a shorter one.' };
 
 export const AudioPlayer = {
   play: 'Play',
@@ -340,16 +429,45 @@ export const AudioButton = {
 export const SpeakButton = {
   idle: 'Tap and speak',
   asking: 'One moment…',
-  listening: 'I’m listening.',
+  listening: 'Your turn. I’m listening.',
   processing: 'One moment…',
   heard: 'I heard you.',
   'not-heard': 'Let’s say it once more.',
   denied: 'The microphone is off. Let’s listen instead.',
   unavailable: 'Speaking is not ready here. Let’s listen.',
+  noisy: 'It’s loud here. Let’s find a quiet place.',
+  offline: 'No internet now. Let’s listen instead.',
+  slow: 'Let’s say it slowly.',
+  'other-way': 'That’s okay. Let’s try another way.',
   start: (text: string) => `Tap and say: ${text}`,
   stop: 'Tap when you finish',
   skip: 'Listen instead',
   help: 'A grown-up can turn it on.',
+};
+
+/** Ses ayarlarını hem çocuk hem yetişkin görür. */
+export const SoundSettings = {
+  effects: 'Sound effects',
+  effectsHint: 'Short sounds for taps and answers.',
+  haptics: 'Vibration',
+  hapticsHint: 'Small taps you can feel.',
+  music: 'Music',
+  musicHint: 'Quiet music between lessons.',
+  try: 'Try',
+  /** Dene butonunun okunuşu: "Try: Music". */
+  tryChannel: (channel: string) => `Try: ${channel}`,
+  /** Bu cihazda olmayan kanalın yanında yazar. */
+  unavailable: 'Not on this device.',
+  words: 'Words always play when you tap Listen.',
+};
+
+export const SoundWelcome = {
+  title: 'Do you want sounds?',
+  body: 'Tap to hear one first.',
+  try: 'Hear a sound',
+  on: 'Turn sounds on',
+  off: 'Not now',
+  later: 'You can change this later.',
 };
 
 // Oyun
@@ -460,8 +578,7 @@ export const InkCounter = {
 };
 
 // Karakter
-/** Karakterin duruşu, tek cümle: `[motion]`. Markanın kendi cümleleri `character.json` içindedir. */
-export const CharacterStage = {
+const CharacterStageLines = {
   hello: 'The character smiles and waves.',
   'peek-in': 'The character peeks over the edge.',
   breathe: 'The character stands and smiles.',
@@ -478,20 +595,15 @@ export const CharacterStage = {
   walk: 'The character is walking.',
   'pass-by': 'The character walks past.',
   rest: 'The character rests, eyes closed.',
-  passport: 'The character holds out a passport.',
-  suitcase: 'The character packs a suitcase.',
-  map: 'The character looks at a map.',
-  waiting: 'The character waits and looks up.',
-  reading: 'The character reads a book.',
-  writing: 'The character writes with a pencil.',
-  sign: 'The character holds a blank sign.',
-  istanbul: 'The character holds up a simit.',
-  london: 'The character holds an umbrella.',
-  'new-york': 'The character holds a basketball.',
-  tokyo: 'The character holds a wrapped lunch.',
+  welcome: 'The character welcomes you.',
+  loading: 'The character gets things ready.',
+  empty: 'The character waits and looks up.',
+  offline: 'The character looks for the way.',
   /** Dokununca selam veren karakterin buton adı. */
   greet: 'Say hi',
 };
+/** Karakterin duruşu, tek cümle: `[motion]` ya da `[pose]`. Markanın kendi cümleleri ve kendi pozları `character.json` içindedir. */
+export const CharacterStage = CharacterStageLines as typeof CharacterStageLines & Readonly<Record<PoseName, string>>;
 
 export const SpeechBubble = { says: 'Hint:' };
 
@@ -534,7 +646,8 @@ export const english = {
   AudioPlayer, VideoPlayer, QuestionHeader, ProcessFrames, AnswerGroup, AnswerOption, FeedbackBar, HintButton, LessonProgress, AudioButton,
   SpeakButton, WordCard, FlashCard, MemoryTile, MatchPair, LetterTile, SpellRow, HiddenObject, GameCard, SkillProgress, TaskStars, Stamp,
   PassportPage, JourneyMap, VisitedDays, InkCounter, CharacterStage, SpeechBubble, Celebration, LoadingState, OfflineState, DayDone, ParentGate,
-  ReportCard, ReportBars,
+  ReportCard, ReportBars, CopyButton, Form, ErrorSummary, MultiSelect, FilterBar, DateRangePicker, AlertDialog, CoachMark, Timestamp, Timeline,
+  QRCode, SoundSettings, SoundWelcome,
 };
 
 /** Hazır metinlerin tipi. Her dil aynı anahtarları taşır. */

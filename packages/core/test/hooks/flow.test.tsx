@@ -1,21 +1,28 @@
-import { useEffect } from 'react';
+import { settleTouch } from '@ds/brand';
+import { useEffect, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, renderHook } from 'vitest-browser-react';
 import { configure } from 'vitest-browser-react/pure';
 import {
-  celebrationMoments,
+  celebrationTimeline,
+  CharacterHoldContext,
   createCharacterStageRegistry,
+  PlayerContext,
+  type Player,
   resetWarnings,
+  timing,
   useAnswerFlow,
   useBreathLimit,
   useCelebration,
-  useCelebrationMoments,
+  useCelebrationTimeline,
   useDayDone,
   useFrameOrder,
+  useHeldMoment,
   useInkCounter,
   useJourney,
   useLessonProgress,
   useLoadingDelay,
+  useMomentWhenLoaded,
   useSkillProgress,
   useScreens,
   useStopwatch,
@@ -290,6 +297,18 @@ describe('useCharacterStage', () => {
     expect(warn).not.toHaveBeenCalled();
   });
 
+  it('zamanlayıcı saatten erken çalsa da nefes biter: karakter takılıp kalmaz', async () => {
+    const real = fakeClock();
+    // Zamanlayıcı ile saat aynı sayaçtan okumaz: Node'da on zamanlayıcıdan biri bir milisaniye erken çalar.
+    const clock = { ...real, setTimeout: (run: () => void, ms: number) => real.setTimeout(run, ms - 1) };
+    const registry = createCharacterStageRegistry();
+    const { result, rerender, act } = await renderHook((motion?: CharacterStageOptions['motion']) => useCharacterStage({ motion: motion ?? 'breathe', registry, clock }), { initialProps: 'hello' });
+    await act(() => result.current.end());
+    await rerender('correct');
+    await act(() => real.advance(1000));
+    expect(result.current).toMatchObject({ phase: 'playing', motion: 'correct' });
+  });
+
   it('arayüz durana kadar bekler, bekleme bitmeden durdurulursa hiç oynamaz', async () => {
     const clock = fakeClock();
     const registry = createCharacterStageRegistry();
@@ -335,6 +354,26 @@ describe('useCharacterStage', () => {
     expect(views['first']).toMatchObject({ isActive: true, phase: 'playing' });
     await screen.unmount();
     expect(registry.get()).toBeNull();
+  });
+
+  it('tutulan karakter sahneye çıkmaz: öndeki tek başına oynar, bırakılınca sıradaki kendi hareketine başlar', async () => {
+    const clock = fakeClock();
+    const registry = createCharacterStageRegistry();
+    const both = (walks: boolean) => (
+      <>
+        {walks && <Stage name="walker" motion="walk" registry={registry} clock={clock} />}
+        <CharacterHoldContext value={walks}>
+          <Stage name="waiting" motion="hello" registry={registry} clock={clock} />
+        </CharacterHoldContext>
+      </>
+    );
+    const screen = await render(both(true));
+    expect(views['walker']).toMatchObject({ isActive: true, phase: 'playing' });
+    expect(views['waiting']).toMatchObject({ isActive: false, phase: 'still' });
+    expect(warn).not.toHaveBeenCalled();
+    await screen.rerender(both(false));
+    expect(views['waiting']).toMatchObject({ isActive: true, phase: 'playing' });
+    expect(warn).not.toHaveBeenCalled();
   });
 
   it('okunan ekranda nefes bir turdan sonra durur, yeni hareketten sonra yeniden sayılır', async () => {
@@ -383,16 +422,84 @@ describe('sıralama, ekran geçişi ve kutlamanın anları', () => {
     expect(result.current).toMatchObject({ run: 1, playing: false, leaving: null });
   });
 
-  it('anlar vuruştan sayılır; hareket atlanırsa hemen son kare görünür', async () => {
-    expect(celebrationMoments('stamp', 400, 3)).toEqual({ first: 480, title: 810, ink: 1030 });
-    expect(celebrationMoments('jump', 500, 0)).toEqual({ first: 600, title: 1100, ink: 1320 });
+  it('görev ezgisi son akoru damganın ve karakterin elinin vurduğu karede çalacak kadar erken başlar', () => {
+    // Damga 320. ms'de basar: ezgi onunla birlikte başlar. Karakter 1060. ms'de el çakar: ezgi onu bekler.
+    expect(celebrationTimeline('stamp', 320, 3)).toEqual({ melody: 0, stamp: 0, first: 400, title: 730, ink: 950 });
+    expect(celebrationTimeline('high-five', 1060, 1)).toEqual({ melody: 740, stamp: 740, first: 1140, title: 1250, ink: 1470 });
+    // Karakteri olmayan markada bekleyecek vuruş yoktur.
+    expect(celebrationTimeline('high-five', undefined, 1)).toMatchObject({ melody: 0, first: 400 });
+  });
+
+  it('şehir ezgisinde damga 760, kalkış 1080, iniş ve başlık 1700. ms’de vurur', () => {
+    const { melody, stamp, first, title } = celebrationTimeline('jump', 270, 0);
+    // Başlık yerine oturmadan değer: markanın eğrisi hedefi ilk geçtiği anda vurur.
+    expect([melody, stamp + timing.stampLand, first + 270, Math.round(title + timing.place * settleTouch)]).toEqual([0, 760, 1080, 1700]);
+  });
+
+  it('süren sonuç bitmeden açılan kutlama onu bekler; oynatıcı yoksa beklemez', async () => {
     vi.useFakeTimers();
-    const { result, rerender, act } = await renderHook((playing?: boolean) => useCelebrationMoments({ first: 100, title: 200, ink: 300 }, playing ?? true), { initialProps: true });
-    expect(result.current.shown).toBe(0);
-    await act(() => vi.advanceTimersByTime(200));
-    expect(result.current.shown).toBe(2);
+    let left = 250;
+    const wrapper = ({ children }: { children: ReactNode }) => <PlayerContext value={{ play: () => 0, wait: () => left }}>{children}</PlayerContext>;
+    const { result, act } = await renderHook(() => useHeldMoment('task-done'), { wrapper });
+    expect(result.current).toBe(true);
+    await act(() => vi.advanceTimersByTime(249));
+    expect(result.current).toBe(true);
+    left = 0;
+    await act(() => vi.advanceTimersByTime(1));
+    expect(result.current).toBe(false);
+    const alone = await renderHook(() => useHeldMoment('task-done'));
+    expect(alone.result.current).toBe(false);
+    vi.useRealTimers();
+  });
+
+  it('sesi yeni açılan an dosyası gelince istenir; bir saniyede gelmezse istenmez', async () => {
+    vi.useFakeTimers();
+    const play = vi.fn(() => 200);
+    let land = () => {};
+    const load = () => new Promise<void>((done) => (land = done));
+    const ask = async (player: Player) => {
+      play.mockClear();
+      const { result, act, unmount } = await renderHook(() => useMomentWhenLoaded(), { wrapper: ({ children }: { children: ReactNode }) => <PlayerContext value={player}>{children}</PlayerContext> });
+      await act(() => result.current('switch-on'));
+      // Cevaptan sonra ekran değişir.
+      await unmount();
+    };
+    await ask({ play, load });
+    await vi.advanceTimersByTimeAsync(300);
+    expect(play).not.toHaveBeenCalled();
+    land();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(play.mock.calls).toEqual([['switch-on']]);
+    await ask({ play, load });
+    await vi.advanceTimersByTimeAsync(1000);
+    land();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(play).not.toHaveBeenCalled();
+    await ask({ play, load: () => Promise.reject(new Error('inmedi')) });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(play).not.toHaveBeenCalled();
+    // Yüklemeyi bilmeyen oynatıcıdan hemen istenir.
+    await ask({ play });
+    expect(play.mock.calls).toEqual([['switch-on']]);
+    vi.useRealTimers();
+  });
+
+  it('ezgi vaktinde bir kez istenir; hareket atlanırsa istenmez, son kare hemen görünür', async () => {
+    vi.useFakeTimers();
+    const onMelody = vi.fn();
+    const timeline = { melody: 150, stamp: 0, first: 100, title: 200, ink: 300 };
+    const { result, rerender, act } = await renderHook((playing?: boolean) => useCelebrationTimeline(timeline, playing ?? true, onMelody), { initialProps: true });
+    expect(result.current('stamp')).toBe(false);
+    await act(() => vi.advanceTimersByTime(100));
+    expect([result.current('stamp'), result.current('first'), result.current('title')]).toEqual([true, true, false]);
+    expect(onMelody).not.toHaveBeenCalled();
     await rerender(false);
-    expect(result.current).toEqual({ reached: 2, shown: 3 });
+    expect(result.current('ink')).toBe(true);
+    await act(() => vi.advanceTimersByTime(400));
+    expect(onMelody).not.toHaveBeenCalled();
+    await rerender(true);
+    await act(() => vi.advanceTimersByTime(400));
+    expect(onMelody).toHaveBeenCalledTimes(1);
     vi.useRealTimers();
   });
 });

@@ -5,7 +5,7 @@ import type { CommonProps, ImageSource } from './shared.ts';
 export interface MatchPairItem extends MatchItem {
   /** Yazı. Çizimli parçada da ekran okuyucu bunu söyler. */
   text: string;
-  /** Markanın kelime çizimi. */
+  /** Markanın hazır çizimi: `apple`. `source` verilirse o görünür. */
   word?: WordName | undefined;
   /** Kendi görseliniz. */
   source?: ImageSource | undefined;

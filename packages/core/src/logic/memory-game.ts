@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { systemClock, type Clock } from './clock.ts';
 import { useMachine, type MachineSpec } from './machine.ts';
 import { shuffle, type Random } from './random.ts';
@@ -69,22 +69,32 @@ export function memoryCardStatus(state: MemoryGameState, card: MemoryCard): Memo
 /** `useMemoryGame` ayarları. */
 export interface MemoryGameOptions {
   cards: readonly MemoryCard[];
+  /** Çiftin ikinci kartı dönünce çalışır. */
   onMatch?: ((pairId: string) => void) | undefined;
+  /** Son çiftin ikinci kartı dönünce, açılan çift sayısıyla çalışır. */
   onDone?: ((turns: number) => void) | undefined;
   /** Eşleşmeyen iki kartın açık kaldığı süre. */
   hold?: number | undefined;
   clock?: Clock | undefined;
 }
 
-/** Hafıza oyununu yürütür. */
+/** Hafıza oyununu yürütür. Çift, ikinci kart dönüp yüzünü gösterince bulunmuş sayılır: sonuç dönen kartın önüne geçmez. */
 export function useMemoryGame(options: MemoryGameOptions) {
   const { cards, onMatch, onDone, hold = timing.memoryHold, clock = systemClock } = options;
-  const [state, send] = useMachine(memoryGame(cards), (next, previous) => {
-    const found = next.matched[previous.matched.length];
-    if (found !== undefined) onMatch?.(found);
-    if (next.done && !previous.done) onDone?.(next.turns);
+  const [state, send] = useMachine(memoryGame(cards));
+  const { open, matched, done, turns } = state;
+  /** Yüzü dönmüş çiftlerin sayısı. */
+  const [seen, setSeen] = useState(0);
+  const tell = useEffectEvent(() => {
+    setSeen(matched.length);
+    for (const pairId of matched.slice(seen)) onMatch?.(pairId);
+    if (done) onDone?.(turns);
   });
-  const { open } = state;
+  useEffect(() => {
+    if (matched.length === seen) return;
+    const timer = clock.setTimeout(tell, timing.memoryTurn);
+    return () => clock.clearTimeout(timer);
+  }, [matched, seen, clock]);
   useEffect(() => {
     if (open.length < 2) return;
     const timer = clock.setTimeout(() => send({ type: 'close' }), hold);
@@ -92,6 +102,7 @@ export function useMemoryGame(options: MemoryGameOptions) {
   }, [open, hold, clock, send]);
   return {
     ...state,
+    done: done && matched.length === seen,
     status: (card: MemoryCard) => memoryCardStatus(state, card),
     flip: (id: string) => send({ type: 'flip', id }),
   };

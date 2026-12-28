@@ -60,7 +60,7 @@ const samples: Samples = {
     refusedCount: counts,
     loading: [['report.pdf'], ['report.pdf', '60%']],
     done: [['report.pdf']],
-    stopped: [['report.pdf']],
+    stoppedFile: [['report.pdf']],
     retry: [['report.pdf']],
     remove: [['report.pdf']],
   },
@@ -78,6 +78,13 @@ const samples: Samples = {
   ProcessFrames: { step: [[2]], place: [[2, 4]], moved: [['The seed', 2, 4]], earlier: [['The seed']], later: [['The seed']], result: [[2, 4], [4, 4]] },
   LessonProgress: { value: [[6, 10]], short: [[6, 10]] },
   AudioButton: { playText: [['ice cream']], slowText: [['ice cream']] },
+  ErrorSummary: { title: counts },
+  MultiSelect: { more: [['Reading', 1], ['Reading', 12]], selected: counts, full: counts },
+  FilterBar: { open: [[0], ...counts], chosen: [['Skill', 'Reading']], more: [['Reading', 2]] },
+  DateRangePicker: { value: [['Dec 1', 'Dec 23, 2026']], days: counts },
+  CoachMark: { position: [[2, 3]] },
+  Timestamp: { minutes: counts, at: [['Yesterday', '17:40']] },
+  SoundSettings: { tryChannel: [['Music']] },
   SpeakButton: { start: [['I like cats.']] },
   MemoryTile: { position: [[3, 8]], hidden: [['Card 3 of 8']], flipped: [['ice cream', 'Card 3 of 8']], matched: [['ice cream']] },
   MatchPair: { selected: [['ice cream']], matched: [['ice cream']] },
@@ -120,19 +127,20 @@ const adultOnly = new Set(matrix.components.filter((item) => !item.audience.incl
 const sentences = (text: string) => text.split(/(?<=[.!?…])\s+/);
 const words = (text: string) => text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
 
-describe.each(brands)('$id: iki dil', ({ messages }) => {
+describe.each(brands)('$id: iki dil', ({ brand, messages }) => {
   const en = linesOf(messages.en, 'en');
   const tr = linesOf(messages.tr, 'tr');
 
-  it('aynı anahtarları aynı türde taşır, marka yenisini eklemez', () => {
+  it('aynı anahtarları aynı türde taşır; marka yalnızca kendi pozlarının cümlesini ekler', () => {
     const shape = (texts: Messages) => Object.entries(texts).flatMap(([group, words]) => Object.entries(words).map(([key, text]) => `${group}.${key}:${typeof text}`)).sort();
-    expect(shape(messages.en)).toEqual(shape(english));
-    expect(shape(messages.tr)).toEqual(shape(english));
+    const all = shape({ ...english, CharacterStage: { ...Object.fromEntries(Object.keys(brand.character?.poses ?? {}).map((name) => [name, ''])), ...english.CharacterStage } });
+    expect(shape(messages.en)).toEqual(all);
+    expect(shape(messages.tr)).toEqual(all);
   });
 
   it('Türkçede İngilizce söz kalmaz', () => {
     // Ad, işaret ya da yalnızca verilen değerlerden kurulan metinler.
-    const alike = new Set(['Logo.alt', 'Pagination.short', 'ProgressBar.short', 'Carousel.short', 'LessonProgress.short', 'AudioPlayer.rate', 'MemoryTile.flipped']);
+    const alike = new Set(['Logo.alt', 'Pagination.short', 'ProgressBar.short', 'Carousel.short', 'LessonProgress.short', 'AudioPlayer.rate', 'MemoryTile.flipped', 'FilterBar.chosen', 'Timestamp.at']);
     const words = new Map(en.map((line) => [`${line.id.slice(3)}|${JSON.stringify(line.values)}`, line.text]));
     const same = tr.filter((line) => !alike.has(line.id.slice(3)) && words.get(`${line.id.slice(3)}|${JSON.stringify(line.values)}`) === line.text);
     expect(same.map((line) => line.id)).toEqual([]);

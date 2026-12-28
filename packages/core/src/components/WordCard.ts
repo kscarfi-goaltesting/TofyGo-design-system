@@ -10,7 +10,7 @@ export type WordCardStatus = (typeof wordCardStatuses)[number];
 export interface WordCardProps extends CommonProps {
   /** İngilizce kelime. */
   text: string;
-  /** Markanın kelime çizimi. */
+  /** Markanın hazır çizimi: `apple`. `source` verilirse o görünür. */
   word?: WordName | undefined;
   /** Uygulamanın görseli. */
   source?: ImageSource | undefined;

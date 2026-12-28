@@ -28,6 +28,7 @@ import {
   useHighest,
   useTypedValue,
 } from '../../src/logic/index.ts';
+import { timing } from '../../src/logic/timing.ts';
 import { fakeClock, fixedRandom } from '../helpers.ts';
 
 configure({ reactStrictMode: true });
@@ -235,8 +236,13 @@ describe('oyunlar', () => {
     await act(() => result.current.flip('dog-a'));
     await act(() => result.current.flip('cat-a'));
     await act(() => result.current.flip('cat-b'));
+    // Son kart daha dönerken oyun bitmez: sonuç onun önüne geçmez.
+    expect(onMatch).not.toHaveBeenCalled();
+    expect(result.current.done).toBe(false);
+    await act(() => clock.advance(timing.memoryTurn));
     expect(onMatch.mock.calls).toEqual([['dog'], ['cat']]);
     expect(onDone).toHaveBeenCalledTimes(1);
+    expect(result.current.done).toBe(true);
   });
 
   it('eşleme: her sonuç bir kez bildirilir', async () => {

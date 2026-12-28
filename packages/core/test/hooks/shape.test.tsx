@@ -2,9 +2,9 @@ import type { ReactNode } from 'react';
 import { brand } from '@ds/brand';
 import { describe, expect, it } from 'vitest';
 import { renderHook } from 'vitest-browser-react';
-import { GroupShapeContext, pillOf, useShape, type ControlShape } from '../../src/index.ts';
+import { ControlGroupContext, pillOf, useGroupSize, useShape, type ControlGroup, type ControlShape } from '../../src/index.ts';
 
-const inGroup = (shape: ControlShape) => ({ wrapper: ({ children }: { children: ReactNode }) => <GroupShapeContext value={shape}>{children}</GroupShapeContext> });
+const inGroup = (group: ControlGroup) => ({ wrapper: ({ children }: { children: ReactNode }) => <ControlGroupContext value={group}>{children}</ControlGroupContext> });
 
 describe('kontrolün biçimi', () => {
   it('kimse bir şey söylemediyse markanın seçtiğidir', async () => {
@@ -15,8 +15,14 @@ describe('kontrolün biçimi', () => {
   it('prop markanın, grup ikisinin de önüne geçer: bir grupta iki biçim karışmaz', async () => {
     const other: ControlShape = brand.shape === 'pill' ? 'rounded' : 'pill';
     expect((await renderHook(() => useShape(other))).result.current).toBe(other);
-    expect((await renderHook(() => useShape(other), inGroup(brand.shape))).result.current).toBe(brand.shape);
-    expect((await renderHook(() => useShape(), inGroup(other))).result.current).toBe(other);
+    expect((await renderHook(() => useShape(other), inGroup({ shape: brand.shape }))).result.current).toBe(brand.shape);
+    expect((await renderHook(() => useShape(), inGroup({ shape: other }))).result.current).toBe(other);
+  });
+
+  it('boyu grup verir; grup boy vermediyse butonunki geçer', async () => {
+    expect((await renderHook(() => useGroupSize('sm'))).result.current).toBe('sm');
+    expect((await renderHook(() => useGroupSize('sm'), inGroup({ shape: 'pill' }))).result.current).toBe('sm');
+    expect((await renderHook(() => useGroupSize('sm'), inGroup({ shape: 'pill', size: 'lg' }))).result.current).toBe('lg');
   });
 
   it('köşe tek satırın yarısı, iki yana eklenen pay boyun oranıdır', () => {

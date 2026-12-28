@@ -41,6 +41,9 @@ export type ImageSource = string | number;
 /** Sesin yeri. Web'de adres; native'de adres ya da `require('./cat.mp3')`. */
 export type AudioSource = string | number;
 
+/** Videonun yeri. Web'de adres; native'de adres ya da `require('./film.mp4')`. */
+export type VideoSource = string | number;
+
 /** `useAudio`'nun verdiği ses. Ekranın kendisi çalar: soru ile çubuktaki "Listen" aynı sesi paylaşır. */
 export interface SharedAudio {
   /** Şu an çalıyor. */
@@ -55,8 +58,10 @@ export interface SharedAudio {
   pause: () => void;
   /** Çalıyorsa durur, duruyorsa çalar. */
   toggle: () => void;
-  /** Baştan çalar. */
-  replay: () => void;
+  /** Baştan çalar. Hız verilirse o hızla: `replay('slow')`. `SpeakButton`'ın `onSample`'ına olduğu gibi verilir. */
+  replay: (speed?: 'normal' | 'slow') => void;
+  /** Hızı değiştirir; `audioRates[0]` yavaş dinlemedir. Sesin perdesi değişmez. */
+  setRate: (rate: number) => void;
 }
 
 /** Her bileşende bulunan prop'lar. */
@@ -77,6 +82,8 @@ export type FieldStatus = (typeof fieldStatuses)[number];
 
 /** Bütün form alanlarının ortak prop'ları. */
 export interface FieldProps extends CommonProps {
+  /** Formdaki adı. `Form` hatayı bu ada göre alana götürür; web'de gönderilen değerin de adıdır. */
+  name?: string | undefined;
   /** Alanın adı. Hep görünür; kaybolan yer tutucu etiketin yerine geçmez. */
   label: string;
   /** Etiketi görünmez yapar, ekran okuyucuya bırakır. Yalnızca anlamı çevresinden belli olan alanda. */
@@ -128,6 +135,12 @@ export interface NavigationItem {
   href?: string | undefined;
   /** Yeni bir şey olduğunu gösteren nokta. Yazı ekran okuyucuya söylenir. */
   notice?: string | undefined;
+}
+
+/** Sıradaki yer: üçüncü soru, toplam on. Cümlesini bileşen ekranın dilinde kurar. */
+export interface Place {
+  value: number;
+  total: number;
 }
 
 /** Menüde bir satır, ayırıcı ya da başlık. */

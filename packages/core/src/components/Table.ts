@@ -17,6 +17,8 @@ export interface TableColumn<Row> {
   primary?: boolean | undefined;
   /** Başlığına basınca sıralansın mı? */
   sortable?: boolean | undefined;
+  /** Geniş kapta sütunun payı. Verilmezse satırın adı olan sütun iki, öbürleri bir pay alır. Satırlar gelince sütunlar yerinden oynamaz. */
+  share?: number | undefined;
 }
 export interface TableSort {
   /** Sıralanan sütunun kimliği. */
@@ -31,7 +33,7 @@ export interface TableProps<Row> extends CommonProps {
   caption: string;
   /** Yanında aynı başlık varsa adı görünmez yapar. */
   hideCaption?: boolean | undefined;
-  /** Sütunlar, soldan sağa. */
+  /** Soldan sağa dizilir. Dar kapta `primary` olan kartın başlığı, kalanı altındaki satırlardır. */
   columns: readonly TableColumn<Row>[];
   /** Satırların verisi. Sıralamayı siz yaparsınız. */
   rows: readonly Row[];

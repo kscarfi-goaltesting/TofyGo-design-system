@@ -9,9 +9,9 @@ export type LearningImageSize = (typeof learningImageSizes)[number];
 export interface LearningImageProps extends CommonProps {
   /** Uygulamanın görseli. */
   source?: ImageSource | undefined;
-  /** Markanın kelime çizimi. */
+  /** Markanın hazır çizimi: `apple`. `source` verilirse o görünür. */
   word?: WordName | undefined;
-  /** Markanın sahne çizimi. */
+  /** Hazır şehir ya da yolculuk çizimi: `istanbul`, `night-train`. 16:9 yer ayrılır. */
   scene?: SceneName | undefined;
   /** Görselde ne olduğu. Cevabı söylemez. */
   alt: string;

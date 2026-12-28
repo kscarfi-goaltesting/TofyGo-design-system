@@ -22,7 +22,7 @@ export interface TabItem {
 export interface TabsProps extends CommonProps, ShapedProps {
   /** Sekmelerin adı: "City skills". */
   label: string;
-  /** Sekmeler, sırayla. */
+  /** Adları ve panelleri. İçeriği görülen sekme bellekte kalır, dönünce yeri kaybolmaz. */
   tabs: readonly TabItem[];
   /** Açık sekmenin kimliği. Verilirse siz yönetirsiniz. */
   value?: string | undefined;

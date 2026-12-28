@@ -7,7 +7,7 @@ export interface CelebrationProps extends CommonProps {
   kind: 'task' | 'city';
   /** Kısa söz: "Task done!" En fazla bir ünlem. */
   title: string;
-  /** Görevin yıldızları. */
+  /** Kaç yıldızın dolduğu. Yalnızca `task` kutlamasında görünür, eksiği söylenmez. */
   stars?: 1 | 2 | 3 | 4 | undefined;
   /** Basılan damga. `city` için zorunludur. */
   city?: CityName | undefined;

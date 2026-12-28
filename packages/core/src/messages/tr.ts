@@ -18,6 +18,7 @@ export const common: Messages['common'] = {
   retry: 'Yeniden dene',
   loading: 'Yükleniyor',
   optional: 'isteğe bağlı',
+  readOnly: 'Salt okunur.',
   selected: 'seçili',
   today: 'Bugün',
   position: (index, count) => `${count} içinden ${index}.`,
@@ -108,6 +109,7 @@ export const FileUpload: Messages['FileUpload'] = {
   choose: 'Dosya seç',
   chooseMany: 'Dosyaları seç',
   drop: 'ya da buraya bırak',
+  dropMany: 'ya da buraya bırak',
   dropActive: 'Eklemek için bırak',
   types: (types) => joinList(types, 'tr', 'or'),
   maxSize: (size) => `En çok ${size}`,
@@ -118,7 +120,8 @@ export const FileUpload: Messages['FileUpload'] = {
   refusedCount: (max) => `En çok ${num(max)} dosya ekleyebilirsin.`,
   loading: (name, percent) => (percent === undefined ? `${name} yükleniyor` : `${name} yükleniyor, ${percent}`),
   done: (name) => `${name} yüklendi.`,
-  stopped: (name) => `${name} yarıda kaldı. Yeniden dene.`,
+  stopped: 'Yarıda kaldı. Yeniden dene.',
+  stoppedFile: (name) => `${name} yarıda kaldı. Yeniden dene.`,
   retry: (name) => `Yeniden dene: ${name}`,
   remove: (name) => `Kaldır: ${name}`,
 };
@@ -281,12 +284,16 @@ export const AudioButton: Messages['AudioButton'] = {
 export const SpeakButton: Messages['SpeakButton'] = {
   idle: 'Dokun ve konuş',
   asking: 'Bir saniye…',
-  listening: 'Seni dinliyorum.',
+  listening: 'Sıra sende. Seni dinliyorum.',
   processing: 'Bir saniye…',
   heard: 'Seni duydum.',
   'not-heard': 'Bir kez daha söyleyelim.',
   denied: 'Mikrofon kapalı. Onun yerine dinleyelim.',
   unavailable: 'Burada konuşma açık değil. Haydi dinleyelim.',
+  noisy: 'Burası gürültülü. Sessiz bir yer bulalım.',
+  offline: 'Şu an internet yok. Onun yerine dinleyelim.',
+  slow: 'Yavaş yavaş söyleyelim.',
+  'other-way': 'Sorun değil. Başka bir yol deneyelim.',
   start: (text) => `Dokun ve söyle: ${text}`,
   stop: 'Bitince dokun',
   skip: 'Onun yerine dinle',
@@ -388,7 +395,7 @@ export const InkCounter: Messages['InkCounter'] = {
   gained: (count, total) => `${num(count)} damla daha. Toplam ${num(total)}.`,
 };
 
-export const CharacterStage: Messages['CharacterStage'] = {
+export const CharacterStage = {
   hello: 'Karakter gülümseyerek el sallıyor.',
   'peek-in': 'Karakter kenardan merakla bakıyor.',
   breathe: 'Karakter ayakta duruyor, gülümsüyor.',
@@ -405,19 +412,12 @@ export const CharacterStage: Messages['CharacterStage'] = {
   walk: 'Karakter yürüyor.',
   'pass-by': 'Karakter yürüyüp geçiyor.',
   rest: 'Karakter gözleri kapalı dinleniyor.',
-  passport: 'Karakter bir pasaport uzatıyor.',
-  suitcase: 'Karakter valiz hazırlıyor.',
-  map: 'Karakter haritaya bakıyor.',
-  waiting: 'Karakter bekliyor, yukarı bakıyor.',
-  reading: 'Karakter kitap okuyor.',
-  writing: 'Karakter kalemle yazıyor.',
-  sign: 'Karakter boş bir levha tutuyor.',
-  istanbul: 'Karakter bir simit kaldırıyor.',
-  london: 'Karakter bir şemsiye tutuyor.',
-  'new-york': 'Karakter bir basketbol topu tutuyor.',
-  tokyo: 'Karakter bohçaya sarılı yemek tutuyor.',
+  welcome: 'Karakter seni karşılıyor.',
+  loading: 'Karakter hazırlık yapıyor.',
+  empty: 'Karakter bekliyor, yukarı bakıyor.',
+  offline: 'Karakter yolu arıyor.',
   greet: 'Selam ver',
-};
+} as Messages['CharacterStage'];
 
 export const SpeechBubble: Messages['SpeechBubble'] = { says: 'İpucu:' };
 
@@ -441,6 +441,91 @@ export const ReportCard: Messages['ReportCard'] = { nextStep: 'Sıradaki adım',
 
 export const ReportBars: Messages['ReportBars'] = { loading: 'Sayılar yükleniyor', empty: 'Çubuklar ilk dersten sonra dolar.' };
 
+export const CopyButton: Messages['CopyButton'] = { copied: 'Kopyalandı', failed: 'Kopyalanamadı. Yazıyı seçip kopyala.' };
+
+export const Form: Messages['Form'] = {
+  saving: 'Kaydediliyor…',
+  saved: 'Kaydedildi.',
+  required: 'Burayı doldur.',
+  failed: 'Kaydedilemedi. Yazdıkların duruyor. Yeniden dene.',
+};
+
+export const ErrorSummary: Messages['ErrorSummary'] = {
+  title: (count) => `Düzeltilecek ${num(count)} şey var`,
+  fixed: 'Düzeldi',
+  allFixed: 'Hepsi düzeldi',
+};
+
+export const MultiSelect: Messages['MultiSelect'] = {
+  placeholder: 'Bir ya da daha çok seç',
+  more: (first, count) => `${first}, ${num(count)} seçim daha`,
+  selected: (count) => `${num(count)} seçili`,
+  search: 'Listede ara',
+  empty: 'Sonuç yok. Daha az harf yaz.',
+  full: (max) => `En çok ${num(max)} seçim yapabilirsin.`,
+};
+
+export const FilterBar: Messages['FilterBar'] = {
+  open: (count) => (count === 0 ? 'Süzgeçler' : `Süzgeçler: ${num(count)}`),
+  chosen: (filter, choice) => `${filter}: ${choice}`,
+  more: (choice, count) => `${choice}, ${num(count)} seçim daha`,
+  clear: 'Hepsini temizle',
+  cleared: 'Bütün süzgeçler temiz.',
+};
+
+export const DateRangePicker: Messages['DateRangePicker'] = {
+  open: 'Takvimi aç',
+  clear: 'Tarihleri temizle',
+  start: 'İlk gün',
+  end: 'Son gün',
+  value: (start, end) => `${start} ile ${end} arası`,
+  pickStart: 'İlk günü seç.',
+  pickEnd: 'Şimdi son günü seç.',
+  incomplete: 'İki günü de seç.',
+  reversed: 'Son gün ilk günden önce. Birini değiştir.',
+  presets: 'Hazır aralıklar',
+  days: (count) => `${num(count)} gün`,
+};
+
+export const AlertDialog: Messages['AlertDialog'] = { failed: 'Olmadı. Yeniden dene.' };
+
+export const CoachMark: Messages['CoachMark'] = { position: (index, count) => `${count} içinden ${index}.`, next: 'Sonraki', done: 'Anladım' };
+
+export const Timestamp: Messages['Timestamp'] = {
+  now: 'Az önce',
+  minutes: (count) => `${num(count)} dakika önce`,
+  today: 'Bugün',
+  yesterday: 'Dün',
+  tomorrow: 'Yarın',
+  at: (day, time) => `${day}, ${time}`,
+};
+
+export const Timeline: Messages['Timeline'] = { empty: 'İlk olay burada görünecek.' };
+
+export const QRCode: Messages['QRCode'] = { tooLong: 'Bu bağlantı koda sığmıyor. Daha kısasını kullan.' };
+
+export const SoundSettings: Messages['SoundSettings'] = {
+  effects: 'Ses efektleri',
+  effectsHint: 'Dokunuş ve cevapların kısa sesleri.',
+  haptics: 'Titreşim',
+  hapticsHint: 'Elinde duyduğun küçük vuruşlar.',
+  music: 'Müzik',
+  musicHint: 'Dersler arasında sakin müzik.',
+  try: 'Dene',
+  tryChannel: (channel) => `Dene: ${channel}`,
+  unavailable: 'Bu cihazda yok.',
+  words: 'Dinle butonuna basınca kelime her zaman çalar.',
+};
+
+export const SoundWelcome: Messages['SoundWelcome'] = {
+  title: 'Sesler açılsın mı?',
+  body: 'Önce birini dinle.',
+  try: 'Bir ses dinle',
+  on: 'Sesleri aç',
+  off: 'Şimdi değil',
+  later: 'Bunu sonra değiştirebilirsin.',
+};
+
 /**
  * Türkçe hazır metinler. Eksik ya da fazla anahtar derlenmez.
  * Değişen ada ek getirilmez: "Kaldır: Deniz" yazılır, "Deniz'i kaldır" yazılmaz; ekin sesi ada göre değişir.
@@ -452,5 +537,6 @@ export const turkish: Messages = {
   AudioPlayer, VideoPlayer, QuestionHeader, ProcessFrames, AnswerGroup, AnswerOption, FeedbackBar, HintButton, LessonProgress, AudioButton,
   SpeakButton, WordCard, FlashCard, MemoryTile, MatchPair, LetterTile, SpellRow, HiddenObject, GameCard, SkillProgress, TaskStars, Stamp,
   PassportPage, JourneyMap, VisitedDays, InkCounter, CharacterStage, SpeechBubble, Celebration, LoadingState, OfflineState, DayDone, ParentGate,
-  ReportCard, ReportBars,
+  ReportCard, ReportBars, CopyButton, Form, ErrorSummary, MultiSelect, FilterBar, DateRangePicker, AlertDialog, CoachMark, Timestamp, Timeline,
+  QRCode, SoundSettings, SoundWelcome,
 };

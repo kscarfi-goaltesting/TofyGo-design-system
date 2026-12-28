@@ -1,5 +1,6 @@
-import { cities, dayTimes, firstCities, type CityName } from '@ds/art';
+import { dayTimes, firstCities, type CityName } from '@ds/art';
 import { cityViewBox, emblemShape, emblemWindow, type Segment } from '@ds/brand';
+import { cityOf } from './city.ts';
 
 const [, , boxWidth = 1, boxHeight = 1] = emblemShape.viewBox.split(' ').map(Number);
 export const windowWidth = boxWidth;
@@ -27,12 +28,12 @@ const grown = (segment: Segment, rx: number, ry: number): GrownSegment => ({ ...
 
 /** Soldan sağa sabah, öğle, öğleden sonra, akşam. Şehir kendi saatinin parçasında durur, öbürleri ilk şehirlerdir. */
 export function windowSegments(city: CityName): WindowSegment[] {
-  const own = dayTimes.indexOf(cities[city].time);
+  const own = Math.max(0, dayTimes.indexOf(cityOf(city).time));
   const { segmentScale, frame } = emblemWindow;
   return emblemShape.segments.map((segment, index) => {
     const [rx, ry] = [segment.rx * segmentScale, segment.ry * segmentScale];
     return {
-      city: index === own ? city : firstCities[index]!,
+      city: index === own ? city : (firstCities[index] ?? city),
       segment: grown(segment, rx, ry),
       frame: grown(segment, rx + frame, ry + frame),
       view: cityViewBox(segment),

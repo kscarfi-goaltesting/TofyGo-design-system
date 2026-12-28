@@ -112,17 +112,17 @@ export function answerOption(state: AnswerFlowState, id: string): { status: Answ
 }
 
 /** Cevap anının bir adımı: ne zaman başlar, ne kadar sürer. */
-export interface AnswerMomentStep {
+export interface AnswerTimelineStep {
   part: 'color' | 'mark' | 'bar' | 'character';
   start: number;
   duration: number;
 }
 
 /** Cevap anının sırası: renk, işaret ve çubuk, en son karakter. Karakter arayüz durunca başlar. */
-export function answerMoment(kind: AnswerFeedbackKind): { steps: readonly AnswerMomentStep[]; total: number } {
+export function answerTimeline(kind: AnswerFeedbackKind): { steps: readonly AnswerTimelineStep[]; total: number } {
   const mark = kind === 'not-yet' || kind === 'hint' ? timing.answerRetryTurn : timing.answerBar;
   const character = kind === 'correct' ? timing.characterCorrect : kind === 'not-yet' ? timing.characterNotYet : 0;
-  const steps: AnswerMomentStep[] = [
+  const steps: AnswerTimelineStep[] = [
     { part: 'color', start: 0, duration: timing.answerColor },
     { part: 'mark', start: timing.answerColor, duration: mark },
     { part: 'bar', start: timing.answerColor, duration: timing.answerBar },
@@ -172,7 +172,7 @@ export function useAnswerFlow(options: AnswerFlowOptions = {}): AnswerFlow {
   const { settled, attempts } = state;
   useEffect(() => {
     if (feedback === null || settled) return;
-    const timer = clock.setTimeout(() => send({ type: 'settle' }), answerMoment(feedback).total);
+    const timer = clock.setTimeout(() => send({ type: 'settle' }), answerTimeline(feedback).total);
     return () => clock.clearTimeout(timer);
   }, [feedback, settled, attempts, clock, send]);
   return {
