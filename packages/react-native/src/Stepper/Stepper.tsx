@@ -82,7 +82,7 @@ export function Stepper({ label, steps, current, done, orientation = 'horizontal
                 <Circle number={index + 1} state={state} size={size} />
                 {!last && (
                   <View style={[styles.drop, { width: token.line, minHeight: token.stepGap, marginVertical: token.gap, borderRadius: t.radius.bar, backgroundColor: token.lineColor.empty }]}>
-                    <Animated.View style={[styles.fill, { borderRadius: t.radius.bar, backgroundColor: token.lineColor.full, transform: [{ translateY: state === 'done' ? '0%' : '-100%' }, { translateY: state === 'done' ? 0 : -1 }] }, transition(t.motion.progress, 'transform')]} />
+                    <Animated.View style={[styles.poured, { borderRadius: t.radius.bar, backgroundColor: token.lineColor.full, transform: [{ translateY: state === 'done' ? '0%' : '-100%' }, { translateY: state === 'done' ? 0 : -1 }] }, transition(t.motion.progress, 'transform')]} />
                   </View>
                 )}
               </View>
@@ -134,4 +134,6 @@ const styles = StyleSheet.create({
   mark: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   line: { flex: 1, overflow: 'hidden' },
   fill: { height: '100%' },
+  // Boyunu adımın yüksekliğinden alır. `height: '100%'` olsaydı telefon onu ekranın boyu sayar, adımların arası ekran kadar açılırdı.
+  poured: { ...StyleSheet.absoluteFill },
 });
