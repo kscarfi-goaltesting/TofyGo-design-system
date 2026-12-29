@@ -7,7 +7,7 @@ export default {
     { text: 'Damgaların tamamı gösterilecekse', use: 'PassportPage' },
     { text: 'Kazanılan damgayı çocuk basacaksa', use: 'StampPress' },
     { text: 'Şehir daha bitmediyse ve ilerleme gösterilecekse', use: 'SkillProgress' },
-    { text: 'Şehrin büyük resmi gerekiyorsa', use: 'CityWindow' },
+    { text: 'Şehrin büyük resmi gerekiyorsa', use: 'LearningImage' },
   ],
   anatomy: {
     story: 'Overview',

@@ -117,9 +117,6 @@
           "$ref": "./component/choice.json"
         },
         {
-          "$ref": "./component/city-window.json"
-        },
-        {
           "$ref": "./component/coach-mark.json"
         },
         {
@@ -175,9 +172,6 @@
         },
         {
           "$ref": "./component/fold-card.json"
-        },
-        {
-          "$ref": "./component/footer.json"
         },
         {
           "$ref": "./component/form.json"

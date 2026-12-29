@@ -1,8 +1,6 @@
 import { cities, cityNames } from '@ds/art';
-import { emblemShape } from '@ds/brand';
 import { describe, expect, it } from 'vitest';
 import { cityOf, isDrawnCity } from '../src/logic/city.ts';
-import { windowSegments } from '../src/logic/city-window.ts';
 import { stampTurn, stampWords } from '../src/logic/stamp.ts';
 
 describe('şehir', () => {
@@ -15,10 +13,6 @@ describe('şehir', () => {
     expect(isDrawnCity(unknown)).toBe(false);
     expect(cityOf(unknown)).toMatchObject({ name: 'New Carthage', nameTr: 'New Carthage' });
     expect(Math.abs(stampTurn(unknown))).toBeLessThanOrEqual(1);
-    const own = windowSegments(unknown).filter(({ isOwn }) => isOwn);
-    expect(own).toHaveLength(1);
-    expect(own[0]!.city).toBe(unknown);
-    expect(windowSegments(unknown)).toHaveLength(emblemShape.segments.length);
   });
 
   it('damgaya yazılan ad en büyük duracağı satırlara bölünür, uzun ad küçülür', () => {

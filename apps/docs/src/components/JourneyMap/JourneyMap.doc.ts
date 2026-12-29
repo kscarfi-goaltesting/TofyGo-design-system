@@ -53,5 +53,5 @@ export default {
     says: ['Your journey, list, 4 items', 'Istanbul, visited', 'London, you are here', 'Tokyo, next stop', 'You are in Tokyo.'],
     notes: ['İzler ve Tofy okunmaz, sıra listeden anlaşılır.', 'Hareketi azaltan çocukta Tofy yürümez, yeni durakta belirir.'],
   },
-  related: ['PassportPage', 'Stamp', 'CityWindow', 'SkillProgress'],
+  related: ['PassportPage', 'Stamp', 'SkillProgress'],
 } satisfies ComponentDoc;

@@ -194,7 +194,9 @@
         "sm",
         "md"
       ],
-      "states": ["danger"],
+      "states": [
+        "danger"
+      ],
       "motion": "Yazısı değişince yeni yazı `settle` 180 ms",
       "note": "Kısa durum etiketi. İkon ya da kelimeyle, yalnızca renkle değil."
     },
@@ -1742,21 +1744,6 @@
       "note": "Ekranın altındaki tek ana iş. Yanında en fazla bir ikincil buton durur."
     },
     {
-      "name": "Footer",
-      "list": "E",
-      "group": "Gezinme",
-      "layer": "composite",
-      "web": "`footer`, `nav`",
-      "native": "`View` + Link",
-      "audience": [
-        "adult"
-      ],
-      "sizes": [],
-      "states": [],
-      "motion": "Yok: sayfanın sonunda durur",
-      "note": "Tanıtım sayfasının ve ayarların sonu. Dar kapta öbekler alt alta iner."
-    },
-    {
       "name": "Dialog",
       "list": "A",
       "group": "Açılır katman",
@@ -1906,7 +1893,9 @@
       "sizes": [
         "md"
       ],
-      "states": ["danger"],
+      "states": [
+        "danger"
+      ],
       "motion": "`live` ise üstten `flow` 280 ms, ikonu `settle` 240 ms",
       "note": "Sayfanın içindeki bilgi. İkon ve başlık birlikte. Tofy burada görünmez."
     },
@@ -2944,28 +2933,6 @@
       ],
       "motion": "Adım başına 170 ms; Tofy yürürken `yuru`",
       "note": "Üç soru: neredeydim, neredeyim, sırada ne var. Tofy çocuğun bulunduğu yerde durur. Ülke adı, sınır ve bayrak yok."
-    },
-    {
-      "name": "CityWindow",
-      "list": "D",
-      "group": "Yolculuk",
-      "layer": "product",
-      "web": "`button` + SVG maske",
-      "native": "`Pressable` + SVG maske",
-      "audience": [
-        "child"
-      ],
-      "sizes": [
-        "lg",
-        "xl"
-      ],
-      "states": [
-        "hover",
-        "focus",
-        "pressed"
-      ],
-      "motion": "Parmağın içine girilir, 3000 ms, dokununca biter",
-      "note": "480 px altında düz pati kullanılır: dik telefonda şehirler görünmez, yerine `gecis` oynar. Soldan sağa sabah, öğle, öğleden sonra, akşam."
     },
     {
       "name": "VisitedDays",

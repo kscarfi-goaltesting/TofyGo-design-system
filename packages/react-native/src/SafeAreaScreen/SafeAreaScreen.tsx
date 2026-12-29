@@ -17,7 +17,7 @@ export interface SafeAreaScreenProps extends CoreSafeAreaScreenProps, NativeProp
 
 const none: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
 
-export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, banner, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
+export function SafeAreaScreen({ children, tone, emblem, scroll = false, banner, footer, width = 'default', edges = screenEdges, testID, style, ref }: SafeAreaScreenProps) {
   const t = useTokens();
   const { padding: paddings, gap, width: widths } = t.safeAreaScreen;
   const [wide, tall] = [useAtLeast('md'), useAtLeast('md', 'height')];
@@ -31,10 +31,10 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, b
   const hasFooter = footer !== undefined && footer !== null && footer !== false;
   const safe = hasFooter ? 0 : kept.bottom;
   // Alttaki çubuktan karakter taşıyorsa son öğe onun başının arkasında kalmaz.
-  const [headroom, leaveHeadroom] = useState(false);
+  const [headroom, leaveHeadroom] = useState(0);
   // Yerini tutan kapalı çubuk: yeri içeriğin sonundadır.
   const [empty, leaveRoom] = useState(0);
-  const bottom = padding + (hasFooter && headroom ? t.space.md : safe) + empty;
+  const bottom = padding + (hasFooter && headroom ? headroom : safe) + empty;
   const room = useMemo(() => ({ side: padding, bottom, safe }), [padding, bottom, safe]);
   const opened = useRef<BarPlace['onOpen']>(undefined);
   const bar = useMemo<BarPlace>(() => ({ width: widths[width], side: padding, leaveHeadroom, leaveRoom, onOpen: (head) => opened.current?.(head) }), [widths, width, padding]);
@@ -48,7 +48,7 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, b
     <WindowInsetsContext value={windowInsets}>
       {/* Temasını kendi seçen zemin saatin ve pilin rengini de seçer. Öteki zeminlerde kökün verdiği renk kalır. */}
       {ground && <StatusBar barStyle={statusBar[ground]} />}
-      <Surface ref={ref} testID={testID} tone={tone} emblem={emblem} city={city} padding="none" fill style={[styles.screen, style]}>
+      <Surface ref={ref} testID={testID} tone={tone} emblem={emblem} padding="none" fill style={[styles.screen, style]}>
         {/* Mutlak durur: Surface'in içi içeriğiyle uzar, burada boyu ekrandır ve uzun içerik kayar. */}
         <View style={StyleSheet.absoluteFill}>
           <View style={[styles.fill, { paddingTop: kept.top, paddingLeft: kept.left, paddingRight: kept.right }]}>

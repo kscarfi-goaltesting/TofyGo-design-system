@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { HomeIcon, ListeningIcon, MyJourneyIcon, PassportIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@ds/icons';
-import { Button, CityWindow, Heading, Icon, JourneyMap, LearningImage, Logo, NavigationBar, OfflineState, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, StampPress, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type OfflineStateProps, type Skill, type StampMark } from '@ds/ui';
+import { HomeIcon, MyJourneyIcon, PassportIcon } from '@ds/icons';
+import { Button, Heading, JourneyMap, LearningImage, Logo, NavigationBar, OfflineState, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, StampPress, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type OfflineStateProps, type Skill, type StampMark } from '@ds/ui';
 
 const pages = [
   { id: 'today', label: 'Today', icon: HomeIcon },
@@ -8,7 +8,6 @@ const pages = [
   { id: 'journey', label: 'Journey', icon: MyJourneyIcon },
 ];
 
-const skillIcons = { reading: ReadingIcon, listening: ListeningIcon, speaking: SpeakingIcon, writing: WritingIcon };
 
 export interface PassportProps {
   /** Yolun durakları, gezilme sırasıyla. `stampedOn`: damganın basıldığı gün. `mark`: çocuğun bastığı iz. */
@@ -131,7 +130,7 @@ export function Passport({ stops, current, view, skills, next, newStamp, onStamp
 interface TodayLayout {
   /** Söz solda, şehir sağda. Değilse alt alta dururlar. */
   beside: boolean;
-  /** Şehrin penceresine yer var mı? 480 px altında pencere şehir göstermez, yerine şehrin sahnesi durur. */
+  /** Sahne geniş mi? Genişse yanında Tofy’ye yer kalmaz: ekranın konusu şehirdir. */
   roomy: boolean;
 }
 
@@ -164,11 +163,10 @@ function Today({ city, view, skills, next, isInside, onEnter, onStart, ...layout
         <Moment
           {...layout}
           title={`You are in ${city.name}.`}
-          art={layout.roomy ? <CityWindow city={city.id} label={`Open ${city.name}`} size="xl" onEnter={onEnter} /> : <LearningImage scene={city.id} alt={view} />}
+          art={<LearningImage scene={city.id} alt={view} />}
           note={
             <Stack direction="horizontal" align="center" gap="sm">
-              {/* Pencerenin kendisi patidir: yanında ikinci pati değil, becerinin ikonu durur. */}
-              {layout.roomy ? <Icon icon={skillIcons[next.skill]} size="lg" tone="primary" /> : <SkillProgress skills={skills} current={next.skill} />}
+              <SkillProgress skills={skills} current={next.skill} />
               <Text size="question">{next.title}</Text>
             </Stack>
           }

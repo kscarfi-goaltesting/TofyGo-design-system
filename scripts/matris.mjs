@@ -23,10 +23,12 @@ const brief = {
 // E: görev dosyasında adı geçmeyen, ekranlar kurulurken gereken parçalar. Gerekçesi satırındadır.
 const extra = components.filter((c) => c.list === 'E');
 const lists = [...Object.keys(brief), 'E'];
+/** Görev dosyasında adı geçen, sonra istek üzerine kaldırılan parçalar: docs/decisions/0022. */
+const removed = ['CityWindow'];
 for (const c of components) if (!lists.includes(c.list)) problems.push(`${c.name}: "${c.list}" diye bir liste yok`);
 for (const [list, wanted] of Object.entries(brief)) {
   const have = components.filter((c) => c.list === list).map((c) => c.name);
-  for (const n of wanted) if (!have.includes(n)) problems.push(`${list}: ${n} matriste yok`);
+  for (const n of wanted) if (!removed.includes(n) && !have.includes(n)) problems.push(`${list}: ${n} matriste yok`);
   for (const n of have) if (!wanted.includes(n)) problems.push(`${list}: ${n} görev dosyasında yok`);
 }
 

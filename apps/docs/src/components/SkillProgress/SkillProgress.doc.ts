@@ -54,5 +54,5 @@ export default {
     says: ['London. Reading and listening done, speaking and writing next, image'],
     notes: ['Zorunlu renk modunda dolu parmak yazının rengiyle dolar, boş parmak yalnızca kenardır.', 'Pati tek bir çizim olarak okunur, parmaklar tek tek gezilmez.', 'Dolan parmak kendiliğinden duyurulmaz: biten görevin ekranı bunu zaten söyler.'],
   },
-  related: ['Stamp', 'LessonProgress', 'LoadingState', 'CityWindow'],
+  related: ['Stamp', 'LessonProgress', 'LoadingState'],
 } satisfies ComponentDoc;

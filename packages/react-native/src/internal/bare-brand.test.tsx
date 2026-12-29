@@ -1,13 +1,12 @@
 import type { ReactElement } from 'react';
 import { poseSources } from '@ds/art/native';
-import { emblemShape, emblemWindow } from '@ds/brand';
+import { emblemShape } from '@ds/brand';
 import { FlashcardsIcon } from '@ds/icons';
 import { characterStillSources } from '@ds/motion/native/stills';
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
 import { Text, View } from 'react-native';
 import { render } from '../../test/render.tsx';
 import * as T from '../index.ts';
-import { EmblemWindow } from './emblem-window.tsx';
 import { EmblemPrint } from './emblem.tsx';
 
 // Maskotu ve amblemi olmayan marka: hareket listesi boştur, ona bakan bileşen düşer. Amblemin yerini tutan işaret dört yoldur,
@@ -85,20 +84,16 @@ describe('Maskotu olmayan marka', () => {
     await waitFor(() => expect(onEnd.mock.calls).toEqual([['hello']]));
   });
 
-  it('dar yerde şehre yürüyen olmaz: pencere hemen açılır, sayfa kayar', async () => {
-    const enter = jest.fn();
+  it('dar yerde şehre yürüyen olmaz: sayfa kayar', async () => {
     const city = (screen: string) => (
       <View>
-        <T.CityWindow city="london" label="Open London" onEnter={enter} />
         <T.ScreenTransition screenKey={screen} kind="city">
           <Text>{screen}</Text>
         </T.ScreenTransition>
       </View>
     );
-    const { root, getByRole, getByText, update } = await render(city('one'));
+    const { root, getByText, update } = await render(city('one'));
     await layOut(root!);
-    await fireEvent.press(getByRole('button', { name: 'Open London' }));
-    expect(enter).toHaveBeenCalledTimes(1);
     await update(city('two'));
     // Karakter yürüseydi yeni ekran altında saydam beklerdi.
     expect(getByText('two')).toBeVisible();
@@ -138,20 +133,5 @@ describe('Yolu olan, gövdesiz amblem', () => {
     const { root } = await render(<EmblemPrint size={240} color="#000" />);
     expect(boxesOf(root!, 'RNSVGGroup')).toEqual(grownBy((radius) => radius));
     expect(root!.queryAll(({ type }) => type === 'RNSVGEllipse')).toHaveLength(0);
-  });
-
-  it('şehir penceresinde parça ve çerçevesi kendi ortasından büyür', async () => {
-    const { root } = await render(<EmblemWindow city="london" width={480} base="#000" />);
-    const { segmentScale, frame } = emblemWindow;
-    expect(boxesOf(root!, 'RNSVGClipPath')).toEqual(grownBy((radius) => radius * segmentScale));
-    expect(boxesOf(root!, 'RNSVGGroup')).toEqual(grownBy((radius) => radius * segmentScale + frame));
-  });
-
-  it('şehrin adı pencerenin altında durur', async () => {
-    const { root, getByRole } = await render(<T.CityWindow city="london" label="Open London" onEnter={noop} />);
-    await layOut(root!, 600);
-    expect(boxesOf(root!, 'RNSVGClipPath')).toHaveLength(4);
-    const below = getByRole('button', { name: 'Open London' }).children.at(-1) as Root;
-    expect([below.type, below.children]).toEqual(['Text', ['London']]);
   });
 });

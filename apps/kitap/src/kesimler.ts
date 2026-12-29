@@ -148,7 +148,6 @@ const rows: Record<string, Row> = {
   'passport-page': [-37, 12, 432],
   'stamp-press': [43, 127, 270, { picture: 'bilesen/stamp-press/own-hand-yap' }],
   'journey-map': [-76, 12, 510],
-  'city-window': [-5, 25, 368],
   'visited-days': [12, -29, 330],
   'ink-counter': [-28, -20, 204],
   'task-stars': [16, -28, 264],

@@ -8,10 +8,10 @@
 | C. Eksik genel bileşenler | 20 |
 | C. Yalnızca native | 4 |
 | D. TofyGo'ya özgü | 38 |
-| E. Ekranlar için eklediklerimiz | 29 |
-| **Toplam** | **144** |
+| E. Ekranlar için eklediklerimiz | 28 |
+| **Toplam** | **142** |
 
-Web'de 141, native'de 143 bileşen var. Temel: 45, Birleşik: 56, Ürün: 43.
+Web'de 139, native'de 141 bileşen var. Temel: 45, Birleşik: 55, Ürün: 42.
 
 **Nasıl okunur**
 
@@ -113,7 +113,6 @@ Web'de 141, native'de 143 bileşen var. Temel: 45, Birleşik: 56, Ürün: 43.
 | **SkipLink** | Temel | `a` | Yok | Çocuk, Yetişkin | - | - | focus | Odakla üstten iner, `flow` 280 ms | Yalnızca web. Klavyeyle ilk durak. |
 | **SideNavigation** | Birleşik | `nav` | `View` | Çocuk, Yetişkin | md, lg | - | hover, focus, pressed, selected, collapsed | Açılma `flow` 280 ms | iPad ve masaüstü. NavigationBar ile aynı öğe listesini kullanır. |
 | **ActionBar** | Birleşik | `div` | `View`, güvenli alan payı | Çocuk, Yetişkin | - | - | - | Sonradan gelince alttan `flow` 280 ms, boşalınca 180 ms’de iner | Ekranın altındaki tek ana iş. Yanında en fazla bir ikincil buton durur. |
-| **Footer** | Birleşik | `footer`, `nav` | `View` + Link | Yetişkin | - | - | - | Yok: sayfanın sonunda durur | Tanıtım sayfasının ve ayarların sonu. Dar kapta öbekler alt alta iner. |
 
 ## Açılır katman
 
@@ -197,7 +196,6 @@ Web'de 141, native'de 143 bileşen var. Temel: 45, Birleşik: 56, Ürün: 43.
 | **PassportPage** | Ürün | `section`, `ul` | `View` | Çocuk | md, lg | - | empty, stamped | Damga basılır, en çok 2800 ms | Zemin Paper. Damga silinmez. Ülke, şehirlerinin damgalarını toplar. |
 | **StampPress** | Ürün | `section`, `button` | `View` + Gesture Handler | Çocuk | - | - | focus, pressed, stamped | Damga kâğıda iner, basılı durdukça mürekkep yayılır, bırakınca kalkar | Damgayı çocuk basar: yer, açı ve mürekkep onundur. Her basış bir iz verir, iz silinmez. “Stamp it” butonu yeri kendisi seçer. |
 | **JourneyMap** | Ürün | SVG + `ol` | SVG + `View` | Çocuk | full | - | done, current, next | Adım başına 170 ms; Tofy yürürken `yuru` | Üç soru: neredeydim, neredeyim, sırada ne var. Tofy çocuğun bulunduğu yerde durur. Ülke adı, sınır ve bayrak yok. |
-| **CityWindow** | Ürün | `button` + SVG maske | `Pressable` + SVG maske | Çocuk | lg, xl | - | hover, focus, pressed | Parmağın içine girilir, 3000 ms, dokununca biter | 480 px altında düz pati kullanılır: dik telefonda şehirler görünmez, yerine `gecis` oynar. Soldan sağa sabah, öğle, öğleden sonra, akşam. |
 | **VisitedDays** | Ürün | `ol` | `View` | Çocuk, Yetişkin | md, lg | - | visited, empty, today | Yeni iz `settle` 240 ms | Pazartesiden pazara yedi iz. Toplam gün sayılır, zincir değil. Gelinmeyen gün boş kalır, adlandırılmaz. |
 | **InkCounter** | Ürün | `span`, canlı bölge | `Text` | Çocuk, Yetişkin | sm, md, lg | - | increasing | Damla `lift` + `settle` | Yalnızca artar. Sayı değişimi bir kez duyurulur. |
 | **TaskStars** | Ürün | SVG, rol img | `react-native-svg` | Çocuk, Yetişkin | sm, md, lg | - | 1-4 yıldız | Görev biterken yıldızlar 110 ms arayla `settle` ile oturur | Görevin yıldızları. Boş yıldız açık liladır, eksik diye adlandırılmaz. |

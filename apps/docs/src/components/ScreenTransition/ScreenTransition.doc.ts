@@ -23,7 +23,7 @@ export default {
     { topic: 'Kaydırılmış sayfa', text: 'Yeni ekran başından başlar, eskisi görüldüğü yerden gider. Çocuk aşağı kaydırıp cevap verdiyse sıradaki sorunun başı yine görünür. Geri dönüşte eski yeri uygulamanın rotası tutar.' },
     { topic: 'Alttaki menü', text: '`NavigationBar` uygulamanındır, sayfanın değil: sayfa kayarken yerinde durur. `ActionBar` ise kendi sayfasıyla gider.' },
     { topic: 'Yön', text: '`back` geri dönüştür, sayfa öbür yana kayar.' },
-    { topic: 'Yeni şehir', text: '`kind="city"` dar kapta Tofy\'yi 2,4 saniye yürütür. Sayfa ne kadar uzun olursa olsun Tofy ekranın ortasındadır. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir.' },
+    { topic: 'Yeni şehir', text: '`kind="city"` dar kapta Tofy\'yi 2,4 saniye yürütür. Sayfa ne kadar uzun olursa olsun Tofy ekranın ortasındadır. 600 px ve üstünde sayfa kayar.' },
     { topic: 'Kapak', text: '`kind="cover"` Tofy\'nin karşılama pozunda uzattığı pasaportu büyütür ve açar, 660 ms sürer. Yeni ekran pasaportun sayfasında durur. Yalnızca uygulamanın ilk ekranında kullanılır.' },
     { topic: 'Gece', text: '`kind="night"` geceyi ekrandaki `SkillProgress` izinden büyütür, 426 ms sürer. İz yoksa damgadan, o da yoksa basılan butondan başlar. Yalnızca gün biterken kullanılır.' },
     { topic: 'Büyüyen parça', text: 'Ekran yalnızca `kind` verir, `ref` ya da ölçü yazmaz. Parçayı geçiş bulur; kaydırılıp ekranın dışında kalsa da oradan başlar.' },
@@ -61,5 +61,5 @@ export default {
       'Azaltılmış harekette hiçbir şey kaymaz ve büyümez, yeni ekran 150 ms içinde belirir. Tofy yürümez.',
     ],
   },
-  related: ['QuestionHeader', 'CityWindow', 'Celebration', 'CharacterStage'],
+  related: ['QuestionHeader', 'Celebration', 'CharacterStage'],
 } satisfies ComponentDoc;

@@ -8,7 +8,6 @@
 @import './internal/field.css';
 @import './internal/overlay.css';
 @import './internal/choice.css';
-@import './internal/emblem-window.css';
 @import './internal/field-action.css';
 @import './internal/flip.css';
 @import './internal/icon-swap.css';
@@ -30,6 +29,7 @@
 @import './internal/slider.css';
 @import './internal/stamp-shape.css';
 @import './internal/state-screen.css';
+@import './internal/time-line.css';
 @import './internal/whole.css';
 @import './internal/word-face.css';
 @import './Accordion/Accordion.css';
@@ -56,7 +56,6 @@
 @import './CharacterStage/CharacterStage.css';
 @import './Checkbox/Checkbox.css';
 @import './Chip/Chip.css';
-@import './CityWindow/CityWindow.css';
 @import './CoachMark/CoachMark.css';
 @import './Collapsible/Collapsible.css';
 @import './Combobox/Combobox.css';
@@ -76,7 +75,6 @@
 @import './FilterBar/FilterBar.css';
 @import './FlashCard/FlashCard.css';
 @import './FoldCard/FoldCard.css';
-@import './Footer/Footer.css';
 @import './Form/Form.css';
 @import './GameCard/GameCard.css';
 @import './Grid/Grid.css';

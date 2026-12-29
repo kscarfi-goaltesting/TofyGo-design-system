@@ -43,7 +43,6 @@ export const stateRows: Record<string, StateRow> = {
   CheckboxGroup: { close: 240 },
   ChildRow: {},
   Chip: {},
-  CityWindow: { whole: 480 },
   Collapsible: {},
   Combobox: field,
   CopyButton: {},

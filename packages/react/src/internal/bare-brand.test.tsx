@@ -1,11 +1,10 @@
 import type { ReactNode } from 'react';
-import { emblemShape, emblemWindow } from '@ds/brand';
+import { emblemShape } from '@ds/brand';
 import { FlashcardsIcon } from '@ds/icons';
 import { describe, expect, it, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import * as T from '../index.ts';
-import { EmblemWindow } from './emblem-window.tsx';
 import { EmblemGlyph } from './emblem.tsx';
 
 // Maskotu ve amblemi olmayan marka: hareket listesi boştur, ona bakan bileşen düşer. Amblemin yerini tutan işaret dört yoldur,
@@ -67,20 +66,15 @@ describe('Maskotu olmayan marka', () => {
     await expect.poll(() => onEnd.mock.calls).toEqual([['hello']]);
   });
 
-  it('dar yerde şehre yürüyen olmaz: pencere hemen açılır, sayfa kayar', async () => {
-    const enter = vi.fn();
+  it('dar yerde şehre yürüyen olmaz: sayfa kayar', async () => {
     const city = (screen: string) => (
       <div style={{ width: 340 }}>
-        <T.CityWindow city="london" label="Open London" onEnter={enter} />
         <T.ScreenTransition screenKey={screen} kind="city">
           <h1>{screen}</h1>
         </T.ScreenTransition>
       </div>
     );
-    const { container, getByRole, update } = await render(city('one'));
-    await expect.poll(() => container.querySelector('.ds-city-window__day')).not.toBeNull();
-    await getByRole('button', { name: 'Open London' }).click();
-    expect(enter).toHaveBeenCalledOnce();
+    const { container, update } = await render(city('one'));
     await update(city('two'));
     expect(container.querySelector('.ds-screen-transition')!.getAttribute('data-playing')).toBe('page');
   });
@@ -122,28 +116,5 @@ describe('Yolu olan, gövdesiz amblem', () => {
     );
     expect(boxesOf(container, '.ds-emblem path')).toEqual(grownBy((radius) => radius));
     expect(container.querySelector('ellipse')).toBeNull();
-  });
-
-  it('şehir penceresinde parça ve çerçevesi kendi ortasından büyür', async () => {
-    const { container } = await render(
-      <div style={{ width: 480 }}>
-        <EmblemWindow city="london" />
-      </div>,
-    );
-    const { segmentScale, frame } = emblemWindow;
-    expect(boxesOf(container, '.ds-emblem-window__wait')).toEqual(grownBy((radius) => radius * segmentScale));
-    expect(boxesOf(container, '.ds-emblem-window__frame')).toEqual(grownBy((radius) => radius * segmentScale + frame));
-    expect(container.querySelectorAll('clipPath path')).toHaveLength(4);
-  });
-
-  it('şehrin adı pencerenin altında durur', async () => {
-    const { container } = await render(
-      <div style={{ width: 720 }}>
-        <T.CityWindow city="london" label="Open London" onEnter={noop} />
-      </div>,
-    );
-    await expect.poll(() => container.querySelectorAll('image').length).toBe(4);
-    expect(container.querySelector('.ds-city-window__below')!.textContent).toBe('London');
-    expect(container.querySelector('.ds-city-window__name[data-visible]')).toBeNull();
   });
 });

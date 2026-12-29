@@ -1,4 +1,3 @@
-import type { CityName } from '@ds/art';
 import type { ReactNode } from 'react';
 import type { CommonProps } from './shared.ts';
 
@@ -25,8 +24,6 @@ export interface SurfaceProps extends CommonProps {
   tone?: SurfaceTone | undefined;
   /** Dev izin taştığı köşe. Yüzeyde tek iz olur, metnin altına gelmez. Amblemi olmayan markada iz çizilmez. */
   emblem?: SurfaceEmblem | undefined;
-  /** Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. Tam ekranda, `emblem` ile birlikte verilir. */
-  city?: CityName | undefined;
   /** Kenar ile içerik arası. Kendi payını veren bir parça sarılıyorsa `none`. */
   padding?: 'none' | 'md' | 'lg' | undefined;
   /** Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. */
