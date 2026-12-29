@@ -790,6 +790,11 @@
   --ds-screen-height: 40rem;
 }
 
+.doc-brand-frame[data-opened] {
+  /* token-dışı: takvim, uzun liste ve onay penceresi bu boyda kesilmeden durur */
+  min-block-size: 32.5rem;
+}
+
 .doc-brand-frame[data-whole] {
   /* token-dışı: tek başına açılan hikâye pencerenin kendisidir */
   block-size: 100dvh;

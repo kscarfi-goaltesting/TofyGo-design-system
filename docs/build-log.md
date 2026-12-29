@@ -4,6 +4,22 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Kitapta açılan liste kesik çıktı.** Canlı örneğin çerçevesi kapağın boyunda, yaklaşık 190 pikseldi. Listeyi ya da onay penceresini açan okur ancak ilk satırı görüyordu. Çerçeve artık bir katman açılınca 520 piksele uzar ve öyle kalır. Denetim çerçevenin yüklendiğine bakıyordu, içinde bir şeye basmıyordu.
+
+**Üç kapak eksik çekilmişti.** Tanıtım balonunun kapağında yalnızca balonun üst kenarı vardı, çünkü sabit duran parça sayfanın boyuna girmez. Açılış ekranı ince bir şeritti. Oyunun bekleme ekranında Tofy yoktu: çekim, başlığı görünce ekranı hazır sandı. Kapaklar tek tek değil, hepsi bir tabloda yan yana durunca göze çarptı.
+
+**Sayfadan çıkarken hata yazıldı.** Örneğin genişlik tutamağı, yanında duracağı yeri bir gözlemciyle ölçer. Okur başka sayfaya geçerken tutamak ekrandan kalkıyor, gözlemci bir kez daha çalışıyor, olmayan tutamağın enini istiyordu. Ekranda bir şey bozulmuyor, tarayıcının konsolu 99 sayfada hata yazıyordu. Tek sayfa açan denemeler görmedi, sayfadan sayfaya geçen denetim buldu. Kütüphanenin kendi gözlemcilerine de bakıldı, hiçbirinde aynı yazım yok.
+
+**Aynı cümle iki kez indi.** Tofy'nin duruşlarını anlatan yazılar hem çizim listesinde hem hareket listesinde yazılıydı. Tek bir oran isteyen `CharacterStage` bütün listeyi çekiyor, kütüphane sınırını 0,5 KB aşıyordu. Sınırı büyütmeden önce paketin içine modül modül bakıldı. Bileşenler artık cümlesiz listeyi okuyor (`characterClips`, `poseRatios`), kütüphane sınırın altında. Kural: sınır aşılınca önce ne indiğine bakılır.
+
+**Şıkka basınca ekran kaydı.** Sonuç çubuğu gelince seçilen şık görünsün diye ekran kayıyordu. Şık zaten görünüyorken de 86 piksel kayıyor, çocuk nereye bastığını kaybediyordu. Ekran artık yalnızca çubuk şıkkı örtüyorsa, örttüğü kadar kayar. Dört telefon boyunda kayma sıfır ölçüldü.
+
+**Genişlik "390" yazıyor, örnek 366 çıkıyordu.** Storybook'ta örneğin kenarındaki tutamak kendi yerini örneğin eninden alıyordu. Seçilen genişlik artık örneğin kendisidir, tutamak dışında durur.
+
+**Eski seçenek yeni örnekte duruyordu.** `marks="emblem"` eski ekranlar kırılmasın diye duruyor, yeni ekranda kullanılmıyor. Canlı örnek ve kitap onu öbürleriyle yan yana gösteriyordu. Belge artık böyle değerleri `retired` ile bilir: çalışır, ama örnekte seçilmez.
+
+**Kitap hızlı kaydırılınca hata yazdı.** Ekran okudukça kurulur, her geçiş tarayıcının kendi geçişiyle oynar. Yeni geçiş öncekini kesince tarayıcı bunu hata sayıyordu. Kesilen geçiş beklenen bir sonuçtur, artık öyle karşılanıyor.
+
 **Uzun telefonda soru sahnesinden koptu.** Sahne kalan yeri alıyordu ama en çok kendi boyu kadar uzuyordu. 430 piksellik telefonda artan 110 piksel sahne ile sorunun arasında kaldı. 390 pikselde fark edilmiyordu. Sahne artık 4:3'e kadar uzuyor, on sahnenin kırpılmış hâline tek tek bakıldı. Kural: telefonun en küçüğü kadar en uzunu da denenir.
 
 **Birleşen iki düzeltme lekeyi ezdi.** Safari için çizimin kutusu genişletildi, arkasındaki yuvarlak leke ovalleşti. Denemeler çizimin sığdığına bakıyordu, lekeye bakmıyordu. Kusuru göz buldu, deneme artık kutunun kare kaldığını ölçüyor.

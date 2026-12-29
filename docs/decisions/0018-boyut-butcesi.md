@@ -90,14 +90,14 @@ Bu yüzden pay 0,47 KB oldu, sınır 66,3 KB. Dosya bir kez iner ve önbellekte 
 
 ## Telefonda ve kitapta
 
-**Telefonda hesap başkadır (28 Aralık 2026).** Metro kullanılmayan bileşeni atmaz, tek buton alan uygulamaya da kütüphanenin tamamı girer. Boş Expo projesinde ölçüldü, sıkıştırılmamış Android dosyaları:
+**Telefonda hesap başkadır (29 Aralık 2026).** Metro kullanılmayan bileşeni atmaz, tek buton alan uygulamaya da kütüphanenin tamamı girer. Boş Expo projesinde ölçüldü, sıkıştırılmamış Android dosyaları:
 
 | Uygulama | Kod | Çizim, hareket, font |
 |---|---|---|
 | Boş Expo uygulaması | 1,4 MB | 0 |
 | İstenen paketlerle: Reanimated, SVG, Lottie ve öbürleri | 3,1 MB | 0 |
-| README'deki tek butonla | 4,3 MB | 4,3 MB |
+| README'deki tek butonla | 4,5 MB | 4,3 MB |
 
-TofyGo'nun kendi payı 1,2 MB kod ve 4,3 MB çizimdir. Çizimleri kütüphanenin kendi bileşenleri kullanır: kelime kartı, sahne, damga, şehir penceresi ve Tofy'nin duruşları. Bu yüzden ayrı kapıya bölmek bir şey kazandırmaz. Expo'nun deneysel budama ayarı da denendi: kod 4,1 MB'a indi, çizimler aynı kaldı. Deneysel olduğu için önerilmedi. Ölçüm `docs/boyut-telefon.json` içindedir. Kurulum denemesi her gönderimde yeniden ölçer, 0,1 MB'tan çok saparsa düşer.
+TofyGo'nun kendi payı 1,4 MB kod ve 4,3 MB çizimdir. 2.0.1'de kod payı 1,2 MB'tı; dört yeni bileşen ve seçilen önerilerin parçaları 0,2 MB ekledi. Çizimleri kütüphanenin kendi bileşenleri kullanır: kelime kartı, sahne, damga, şehir penceresi ve Tofy'nin duruşları. Bu yüzden ayrı kapıya bölmek bir şey kazandırmaz. Expo'nun deneysel budama ayarı da denendi: kod 0,2 MB indi, çizimler aynı kaldı. Deneysel olduğu için önerilmedi. Ölçüm `docs/boyut-telefon.json` içindedir. Kurulum denemesi her gönderimde yeniden ölçer, 0,1 MB'tan çok saparsa düşer.
 
 **Kitabın görselleri de aynı kurala uyar.** 120 bileşende hepsinin sınırı 24 MB'tı, yani bileşen başına 200 KB. Pay aynı kaldı (`apps/kitap/src/gorsel-siniri.ts`). Küçültme önce denendi: görseller zaten 48 renkli paletle yazılıyor. Rastgele 160 görselde öbür sıkıştırma ayarları yalnızca %0,5 kazandırdı. Rengi komşusuna çok yakın piksel komşusunun rengini alınca 28,6 MB 27,3 MB'a indi. Bir sayfa yalnızca kendi görsellerini indirir.

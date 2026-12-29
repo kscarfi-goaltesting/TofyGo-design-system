@@ -120,5 +120,8 @@ await Promise.all(Array.from({ length: Number(values.jobs) }, async () => {
 }));
 await browser.close();
 for (const problem of problems.sort()) console.log(`✗ ${problem}`);
+// Günlük uzun listeyi ortadan keser: farkı olan hikâyelerin adı sonda bir satırda durur.
+const stories = [...new Set(problems.map((problem) => problem.replace(/-(?:light|dark)-\d+\.png.*$/s, '')))];
+if (stories.length > 1) console.log(`${stories.length} hikâye: ${stories.join(', ')}`);
 console.log(values.update ? `${written} referans yazıldı → ${reference}` : `${total} görüntü karşılaştırıldı, ${problems.length} fark. Fark görüntüleri: ${difference}`);
 process.exitCode = problems.length ? 1 : 0;
