@@ -22,8 +22,9 @@
   --_line: var(--ds-line-width-control);
   --_pressed: transparent;
   --_order: 0;
-  /* Rengin, işaretin ve dalganın geldiği an. Harfin yolu varsa (`--_way`, SpellRow) sonuç inişini bekler. */
-  --_result: calc(var(--_way, 0ms) + var(--ds-delay-answer) + var(--_order) * var(--ds-delay-letter));
+  /* Rengin, işaretin ve dalganın geldiği an. Harfin yolu varsa (`--_land`, SpellRow) sonuç inişini bekler. */
+  --_land: 0ms;
+  --_result: calc(var(--_land) + var(--ds-delay-answer) + var(--_order) * var(--ds-delay-letter));
 }
 
 .ds-letter:where([data-size='xl']) {
