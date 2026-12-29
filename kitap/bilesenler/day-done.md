@@ -150,6 +150,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Düzen** | Bulunduğu alanı kaplar. Dar kapta buton altta, geniş kapta başlığın hemen altındadır. |
 | **Tema** | Açık temada da gecedir. İçindeki buton ve yazı kendiliğinden koyu moda geçer. |
 | **Dar kap** | Alanı doldurur, buton altta kalır. |
+| **Alçak pencere** | Tofy cümle ile butondan kalan yere sığar. Yer azalınca küçülen odur, buton ilk ekranda kalır. |
 | **Yatay telefon** | Ekran 480 pikselden kısaysa karakter cümlenin yanına geçer. Buton ilk ekranda kalır. |
 | **Uzun metin** | Cümle alt satıra iner, alan içeriğiyle uzar. |
 | **Maskotu olmayan marka** | Maskotun yerinde bir ay durur. Düzen aynıdır. |

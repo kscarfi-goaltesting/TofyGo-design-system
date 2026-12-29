@@ -22,6 +22,7 @@ export function DayDone({ reason = 'day', title, description, actionLabel, onClo
       testID={testID}
       style={style}
       tone="finale"
+      figure={hasCharacter}
       art={hasCharacter ? <CharacterStage motion="rest" size="xl" /> : <EmptyArt icon={MoonStarsIcon} character={undefined} size="lg" />}
       action={
         <Button variant="accent" size="xl" fullWidth onPress={onClose}>

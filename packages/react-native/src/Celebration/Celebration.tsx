@@ -89,6 +89,7 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
         tone={tone}
         width="default"
         style={styles.clear}
+        figure={hasCharacter && !isCity}
         art={
           // Şehirde karakter damganın bir adım önünde, köşesinde durur ve onunla birlikte küçülür.
           <View style={isCity ? (short ? { width: widest } : { width: '100%', maxWidth: widest }) : styles.scene}>

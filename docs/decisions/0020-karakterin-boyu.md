@@ -17,10 +17,10 @@ Kare, çizimin saydam payını da taşır. Figürün boyu karenin yaklaşık yü
 | `sm` | 96 | 128 | 98 | Haritada, resmin içinde, yatay telefonda |
 | `md` | 160 | 200 | 153 | Cümlenin ve başlığın yanında |
 | `lg` | 280 | 320 | 244 | Ekranın bir parçasında |
-| `xl` | 480 | 640 | 490'a kadar | Tam ekran an |
+| `xl` | 480 | 640 | Pencerenin en çok yarısı | Tam ekran an |
 | `fill` | Yoktu | Kalan yer, en çok 960 | Kalan yer kadar | Başlık ile buton arasında |
 
-`xl` ekrana göre kısalır: Tofy pencerenin boyunun yarısını aşmaz. `fill` ekranı ölçmez, kendi kutusunu ölçer: başlık uzayınca Tofy kısalır, buton yerinden oynamaz. Selam veren kol kutudan biraz taşabilir, yandan kesilmez.
+`xl` ekrana göre kısalır: Tofy pencerenin boyunun yarısını aşmaz. Kutlama, veda ve beklemede cümle ile butondan kalan yere de sığar. 650 piksellik dizüstü penceresinde buton bu yüzden 18 ile 42 piksel arası kesiliyordu; şimdi küçülen Tofy'dir, en az 128 piksellik yeri kalır. `fill` ekranı ölçmez, kendi kutusunu ölçer: başlık uzayınca Tofy kısalır, buton yerinden oynamaz. Selam veren kol kutudan biraz taşabilir, yandan kesilmez.
 
 `grounded` prop'u saydam payı keser. Tofy böylece altındaki kartın, çubuğun ya da başlık satırının kenarına basar.
 

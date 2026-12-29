@@ -4,6 +4,12 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Alçak pencerede buton ekranın altında kaldı.** Tam ekran kutlamada Tofy'nin boyu pencerenin yarısıydı, cümle ile butona kalan yere bakmıyordu. 650 piksellik dizüstü penceresinde kutlamanın butonu 18, uzun beklemenin 42 piksel kesikti. Telefon ve tablet görüntülerinde kusur yoktu. Tofy artık kalan yere sığar, iki platformda alçak pencerelerle denenir. Kural: tam ekran düzen dizüstünün alçak penceresinde de denenir.
+
+**Boş şerit şıkka dokunmayı yuttu.** Tofy'nin başı taşsın diye sonuç çubuğunun kutusu panelden 24 piksel uzundur. Firefox'taki deneme, yatay telefonda şıkkın alt sırasının bu görünmeyen şeridin altında kaldığını buldu. Şerit artık dokunuşu her zaman geçirir.
+
+**Önizleme yana kaydı.** Tofy'nin çiziminin çevresi saydamdır, kalan yeri doldururken bu pay ekranın dışına taşar. Telefonda taşan çizim yer tutmaz, tarayıcıdaki önizlemede sayfayı yana kaydırıyordu. Sahne artık taşan payı kendi içinde sayar, yana taşma denetimi 13 hikâyede sıfır buluyor.
+
 **Tofy'nin saçı kamera adasına değdi.** Ses sorusu ekranı bir `SafeAreaScreen` içinde durmaz, zeminini kendisi kaplar. Tofy büyüyüp kalan yeri doldurunca iPhone'da başı saatin hizasına çıktı. Tarayıcıda çentik olmadığı için hiçbir denetim görmedi, iPhone simülatörünün görüntüsü gösterdi. Tam ekran yüzey artık içeriği güvenli alanda tutar, iki platformda denemesi var. Kural: ekranı dolduran parça gerçek telefon görüntüsünde de okunur.
 
 **Sıfır deneme "geçti" yazdı.** Bütün bileşenlere aynı soruları soran denetim, tanımadığı adı sessizce geçiyordu. Adı yanlış yazınca hiçbir şey denemedi ve yeşil yandı; sonundaki "0 deneme" okununca anlaşıldı. Artık tanımadığı adda durur, öbür iki denetim zaten böyleydi. Kural: denetimin yalnız sonucuna değil, kaç şeye baktığına da bakılır.

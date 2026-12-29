@@ -153,6 +153,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dar kap** | Ekranı doldurur, buton altta başparmağın yanındadır. |
 | **Geniş kap** | 600 px üstünde buton yazının altına gelir. |
 | **Boş hâl** | `stars` ya da `ink` verilmezse yeri de ayrılmaz. |
+| **Alçak pencere** | Tofy cümle ile butondan kalan yere sığar. Yer azalınca küçülen odur, buton ilk ekranda kalır. |
 | **Yatay telefon** | Ekran 480 pikselden kısaysa çizim başlığın yanına geçer. Buton ilk ekranda kalır. |
 | **Uzun metin** | Başlık alt satıra iner. Ekran içeriğiyle uzar, buton altında kalır. |
 | **Hata hâli** | Yoktur: kutlama yalnızca biten işte çıkar. Kayıt yarıda kalırsa kutlama beklemez, uygulama sonra yeniden gönderir. |

@@ -41,6 +41,17 @@
   max-inline-size: var(--_width);
 }
 
+/* Tam ekran karakter cümle ile butondan kalan yere sığar: alçak pencerede kısalan odur, buton ilk ekranda kalır. Kalan yer bittikten sonra boşluk iki yana bölünür. */
+.ds-state-screen__art:where([data-figure]) {
+  flex: 1000 0 var(--ds-character-stage-size-sm);
+  justify-content: flex-end;
+  max-block-size: calc(var(--_tallest) * 100dvh); /* token-dışı: ekranın kendi boyu */
+  container-type: size;
+  --_tallest: var(--ds-character-stage-tallest-narrow);
+  /* Büyük ekranda da payı kadardır: tek başına duran `xl` karesi burada sınır değildir. */
+  --ds-character-stage-size-xl: var(--ds-character-stage-size-fill);
+}
+
 .ds-state-screen__side {
   display: flex;
   flex: 1 0 auto;
@@ -86,6 +97,10 @@
   .ds-state-screen__side {
     flex-grow: 0;
   }
+
+  .ds-state-screen__art {
+    --_tallest: var(--ds-character-stage-tallest-wide);
+  }
 }
 
 /* Yatay telefon: çizim cümlenin yanına geçer, buton ilk ekranda kalır. */
@@ -103,7 +118,10 @@
     }
 
     .ds-state-screen__art {
+      flex: none;
       inline-size: auto;
+      max-block-size: none;
+      container-type: normal;
       --ds-character-stage-tallest-narrow: var(--ds-state-screen-tallest-short);
       --ds-character-stage-tallest-wide: var(--ds-state-screen-tallest-short);
     }

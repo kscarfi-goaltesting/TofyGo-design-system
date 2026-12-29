@@ -84,6 +84,7 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
       tone={isCity ? 'record' : 'brand'}
       width="default"
       labelledBy={titleId}
+      figure={hasCharacter && !isCity}
       art={
         <div className="ds-celebration__scene" data-kind={kind}>
           {/* Damganın tok sesi de karakterin ıslığı da ezginin içindedir: ikisi ayrıca ses istemez. */}

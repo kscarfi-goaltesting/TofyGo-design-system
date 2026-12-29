@@ -2845,7 +2845,7 @@ Related: Card, Celebration, DayDone, EmptyState
 | city | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Dev izin parçaları pencere olur: bir günün dört şehri. Verilen şehir kendi saatinin parçasındadır. Tam ekranda, `emblem` ile birlikte verilir. |
 | padding | `'none' \| 'md' \| 'lg'` | `'lg'` | Kenar ile içerik arası. Kendi payını veren bir parça sarılıyorsa `none`. |
 | rounded | `boolean` |  | Kart gibi yuvarlak köşe. Tam ekran yüzeyde kapalıdır. |
-| fill | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar. Tam ekran zemin koyu temada gecedir. |
+| fill | `boolean` |  | Bulunduğu alanın bütün yüksekliğini kaplar, içeriği telefonun çentiğinden ve alt çizgisinden uzak tutar. Tam ekran zemin koyu temada gecedir. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -2869,6 +2869,7 @@ Also takes: testID, className, id, ref, style.
 - İç içe: En yakın yüzey kazanır. Koyu yüzeyin içindeki açık yüzey yine açıktır.
 - Aynı tonun içinde: Kart görünmezdi, yalnızca girintisi kalırdı. Bu yüzden zemini, köşesi, iç boşluğu ve izi çizilmez. Araya Card girerse kart yine çizilir.
 - Tam ekran: `fill` bulunduğu alanı doldurur. Tam ekranda köşe yuvarlanmaz, kart gibi durunca `rounded` verilir.
+- Çentik ve alt çizgi: Tam ekran yüzeyde içerik telefonun güvenli alanında kalır, zemin kenara kadar uzanır. `SafeAreaScreen` içindeyse payı o verir, ikinci kez eklenmez.
 - Uzun metin: Yazı izin üstüne gelse de okunur, çünkü iz zeminin yalnızca bir ton farklısıdır. Yüzey içerikle uzar.
 - Boş hâl: Yoktur: boş yüzey yalnızca renkli bir alandır. İçinde her zaman bir söz ya da iş durur.
 - Hata hâli: Yüzeyin rengi sonuç anlatmaz. İçindeki formun hata cümlesi `welcome`, `brand` ve `accent` üstünde yazının rengine geçer, çünkü kırmızı orada okunmaz. Hatayı ikon ve cümle söyler.
@@ -14307,7 +14308,7 @@ Related: QuestionHeader, AudioButton, Waveform, FeedbackBar, LearningImage
 | onListen | `() => void` |  | Butona basılınca. Sesi uygulama kendi çalıcısıyla çalıyorsa `playing` ile birlikte verilir. |
 | playing | `boolean` |  | Uygulama sesi çalarken `true`. |
 | alt | `string` |  | Kim, nerede: ekran okuyucunun cümlesi. Verilmezse çizimin kendi anlatımı okunur. O cümle cevabı söylüyorsa sizinki verilir. |
-| size | `'md' \| 'lg'` | `'lg'` | Boy. `lg` sahnenin tamamını gösterir (16:9). `md` alçaktır (5:2): dört şıklı soruda ve kısa telefonda. |
+| size | `'md' \| 'lg' \| 'fill'` | `'lg'` | Boy. `lg` sahnenin tamamını gösterir (16:9). `md` alçaktır (5:2). `fill` telefonda sorudan ve şıklardan kalan yeri alır: en çok `lg` kadar, en az buton kadar. Yer iyice azalınca resim butonun yanına geçer. Kabı esnek bir dikey dizidir (`Stack grow`). |
 
 #### SharedAudio
 
@@ -14341,7 +14342,7 @@ Also takes: testID, className, id, ref, style.
 - Ses: `audio` dosyanın yeridir, kart kendisi çalar. Telefonda `require` de olur.
 - Çubukla aynı ses: Çubuktaki “Listen” aynı sesi çalacaksa `audio` yerine `useAudio` sonucu verilir. Hangi butona basılırsa basılsın komşu konuşur.
 - Kendi çalıcınız: Sesi başka bir çalıcı çalıyorsa `onListen` ve `playing` verilir.
-- İki boy: `lg` sahnenin tamamıdır. `md` alçaktır, göğün üstü ve yerin altı kırpılır. Dört şıkta ve kısa telefonda `md` kullanın.
+- Üç boy: `lg` sahnenin tamamıdır. `md` alçaktır, göğün üstü ve yerin altı kırpılır. `fill` telefon içindir: `Stack grow` içinde sorudan ve şıklardan kalan yeri alır. Yer iyice azalınca resim dinle butonunun yanına geçer.
 - Yeni soru: Kartı ScreenTransition’ın dışına koyun. Soru değişirken sahne ve konuşan yerinde kalır.
 - Dar kap: Kart 240 px’ten darsa resim çekilir, dinle butonu kalır. Sınır yazıyla büyür: %200 yazıda telefonda yer şıklara kalır.
 - Uzun metin: Kartta yazı durmaz. Tek cümlesi ses hatasıdır, o da kartın altında alt satıra iner.
@@ -14696,7 +14697,7 @@ Related: AnswerGroup, FeedbackBar, QuestionHeader, RadioGroup
 | onChoose | `(value: string) => void` |  | Şıkka basılınca değeriyle çalışır. |
 | word | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
 | source | `ImageSource` |  | Uygulamanın görseli. |
-| size | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| size | `'lg' \| 'xl' \| 'fill'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. `fill` boyunu kabından alır: çizim karta kalan yer kadardır, en az 48 px. |
 | layout | `'list' \| 'grid'` | `'list'` | `grid` içinde çizim üstte, yazı altta durur. `AnswerGroup` kendisi verir. |
 | lang | `'en' \| 'tr'` | `'en'` | Şıkkın dili. Verilmezse `en`: öğretilen dil. |
 | tabIndex | `number` |  | Grubun tek Tab durağı. `AnswerGroup` kendisi verir. React only. |
@@ -14717,7 +14718,7 @@ Also takes: testID, className, id, ref, style.
 - Uzun yazı: İkinci satıra iner, kutu uzar. Sonuç kelimesi yazının üstüne binmez.
 - Koyu tema: Bekleyen şık koyudur. Sonuçlanan şıkkın ışığı yanar: zemini açık yeşil ya da açık sarı, yazısı koyu olur.
 - Denenmiş şık: Bir daha seçilmez ama okunur. Öbür şıklar açık kalır.
-- Boylar: `lg` 56 px, `xl` 64 px. İkisi de çocuk parmağı içindir.
+- Boylar: `lg` 56 px, `xl` 64 px. İkisi de çocuk parmağı içindir. `fill` boyunu kabından alır, çizimli kartta kelimeden kalan yer çizimindir.
 - Dar kap: Kabını doldurur. Sonuç kelimesi sığmazsa yazının altına iner, ikon yerinde kalır.
 - Boş hâl: Yoktur: şıkkın her zaman bir yazısı vardır. Çizim verilmezse yeri kalmaz.
 - Hata hâli: Yanlış seçim “Not yet” der ve sarı görünür. Kırmızı, çarpı ve ceza yoktur.
@@ -14819,7 +14820,7 @@ Related: AnswerOption, FeedbackBar, QuestionHeader, HintButton
 | onChoose | `(value: string) => void` |  | Şıkka basılınca değeriyle çalışır. |
 | onResult | `(attempts: number, correct: boolean) => void` |  | Soru bitince bir kez. |
 | layout | `'list' \| 'grid'` | `'list'` | Görselli şıkta yan yana durur, dar kapta ikişer iner. |
-| size | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| size | `'lg' \| 'xl' \| 'fill'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. `fill` telefonda sorudan ve alttaki çubuktan kalan yeri doldurur: yer darsa çizimler küçülür, dört kart kaydırmadan görünür. Kabı esnek bir dikey dizidir (`Stack grow`). |
 | answer | `string` |  | Doğru şık. Sonuç sunucudan geliyorsa verilmez; o zaman `resolve` çağrılır. |
 | hasHint | `boolean` |  | Bu soruda ipucu var mı? Yoksa ikinci yanlışta da yeniden dinlenir. |
 | hintAfter | `number` |  | İpucunun geldiği yanlış sayısı. |
@@ -14858,6 +14859,7 @@ Also takes: testID, className, id, ref, style.
 
 - Sıra: Birinci yanlışta "yeniden dinle", ikincide ipucu, üçüncüde cevap sakince gösterilir. Sınırlar `hintAfter` ve `revealAfter` ile değişir.
 - Çizimli şıklar: `layout="grid"` ile yan yana durur. Dört kart 840 px’ten dar kapta ikişer iner, daha genişinde tek sıra olur. Kart genişledikçe çizim de büyür. Yazı büyütülünce tek sütuna iner, kelime bölünmez.
+- Telefonda dört kart: `size="fill"` sorudan ve alttaki çubuktan kalan yeri doldurur. Yer daraldıkça çizim 48 px’e kadar küçülür, dört kart kaydırmadan görünür. Yatay telefonda çizim kelimenin yanına geçer.
 - Dil: `lang` sorunun ve şıkların dilidir, varsayılanı `en`. Klavye ipucu arayüzün dilinde kalır.
 - Sonuç sunucudaysa: `answer` verilmez. Şık "Checking…" der, sonuç gelince `flow.resolve` çağrılır.
 - Birlikte çalışma: `useAnswerFlow` sonucunu hem buna hem FeedbackBar’a verin. İkisi aynı anda, doğru sırayla oynar.
@@ -14971,7 +14973,7 @@ Related: AnswerGroup, HintButton, Celebration, CharacterStage
 | hasAudio | `boolean` | `true` | Sorunun sesi var mı? `false` ise "Not yet. Look once more." yazar ve buton "Try again" olur. |
 | playKey | `string \| number` |  | Aynı sonuç arka arkaya gelirse değişir: `flow.attempts`. Çubuk ve ses baştan başlar. |
 | character | `boolean` | `true` | Karakter görünmesin istenirse `false`. |
-| keepSpace | `boolean` | `false` | Kapalıyken de yerini tutar. Şıklar ekranın ortasında duruyorsa verilir: çubuk gelince yerlerinden oynamazlar. |
+| keepSpace | `boolean` | `false` | Kapalıyken de yerini tutar. Şıklar ekranın ortasında duruyorsa ya da kalan yeri dolduruyorsa verilir: çubuk gelince yerlerinden oynamazlar. |
 
 Also takes: testID, className, id, ref, style.
 
@@ -14986,16 +14988,16 @@ Also takes: testID, className, id, ref, style.
 - Sıra: Önce şıkkın rengi, sonra işareti, sonra bu çubuk, en son Tofy. Hiçbiri çocuğu bekletmez.
 - Dokununca: Ekrana dokunmak süren hareketi son hâline getirir. Sonraki soruya yalnızca buton geçirir.
 - Tofy’nin boyu: Ayağı çubukta, başı üstündedir: ekran yükseldikçe büyür, çubuk uzamaz. 600 pikselden geniş kapta yazının yanındaki boş yere geçer.
-- Dar kap: Buton sözün altına iner ve satırı doldurur. Geniş kapta sağda durur.
+- Dar kap: Buton sözün altına iner ve satırı doldurur, Tofy onun kenarına basar. Söz iki satırda kalsın diye 390 px’ten dar telefonda Tofy biraz küçülür. Geniş kapta buton sağda durur.
 - Yatay telefon: Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır.
-- Örtmemek: Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan şıkkı görünür tutar. İşi biten mikrofon için ekran kaymaz, örtülen mikrofon solar.
+- Örtmemek: Basılan şık görünüyorsa ekran kımıldamaz. Çubuğun ya da Tofy’nin arkasında kalıyorsa üstüne çıkar. Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan şıkkı görünür tutar. İşi biten mikrofon için ekran kaymaz, örtülen mikrofon solar.
 - Büyük yazı: Söz Tofy’nin yanına sığmazsa altına iner. Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar.
 - İpucu: İki yol var. İpucu tek cümleyse `message` ile çubukta yazar, buton "Try again" olur. `message` verilmezse buton "Show a hint" der ve ekran HintButton’ı açar.
 - Sesi olmayan soru: `hasAudio={false}` verilir. Çubuk "Not yet. Look once more." yazar, buton "Try again" olur.
 - Aynı sonuç: Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar.
 - Kapanınca: Aşağı iner. Odak, geldiği şıkka döner.
 - Uzun metin: Söz alt satıra iner ve çubuk uzar. İçerik onun kadar yukarı çıkar.
-- Boş hâl: `kind={null}` iken çubuk çizilmez ve yer kaplamaz. Şıklar ekranın ortasında duruyorsa `keepSpace` verilir: yeri baştan ayrılır, çubuk gelince şıklar kıpırdamaz.
+- Boş hâl: `kind={null}` iken çubuk çizilmez ve yer kaplamaz. Şıklar ekranın ortasında duruyorsa ya da kalan yeri dolduruyorsa `keepSpace` verilir: çubuğun boyu baştan ayrılır, gelince hiçbir şey kıpırdamaz.
 - Hata hâli: Yanlış cevabın dili budur: “Not yet. Listen once more.” ve bir iş. Suçlayan söz yoktur.
 
 ### Writing
@@ -15105,7 +15107,7 @@ Also takes: testID, className, id, ref, style.
 
 - Ne zaman görünür: İkinci denemeden sonra. `flow.isHintReady` bunu söyler, bileşen deneme saymaz.
 - Çubukla birlikte: Çubuktaki "Show a hint" çubuğu kapatır, ipucu `defaultOpen` ile açık gelir. Çocuk denerken ekranda durur.
-- Alçak ekran: İpucu ekranın altında kalırsa ekran ona iner.
+- Alçak ekran: İpucu ekranın altında kalırsa ekran ona iner. Yatay telefonda Tofy en küçük boyuna iner, ipucu sorunun altına sığar.
 - Kapatma: Aynı butonla kapanır, yazısı "Hide the hint" olur. Yeniden açmanın sınırı yoktur.
 - Boylar: `md` şıkların altında, `lg` tablette. Söz de aynı boya geçer.
 - Dar kap: Tofy küçülmez, söz alt satıra iner. En uzun kelime yanına sığmazsa balon Tofy’nin altına geçer.
@@ -17965,7 +17967,7 @@ Also takes: testID, className, id, ref, style.
 - Okurken: `paused` verilince durur. Ekrandan çıkınca ve sekme arkada kalınca da durur.
 - Hata hâli: Hareket inemezse en anlamlı karesi kalır ve `onEnd` yine çağrılır; uygulama beklemez. Yavaş ağda önce 4 KB’lık duran kare çizilir.
 - Poz: `pose` verilince Tofy elinde eşyasıyla durur: pasaport, kitap, kalem ya da şehrin simidi. `motion` da varsa önce o oynar.
-- Boylar: `sm` 128, `md` 200, `lg` 320, `xl` 640 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür. Zıplayan Tofy’nin başı da kutunun içindedir, ekranın kenarında kesilmez.
+- Boylar: `sm` 128, `md` 200, `lg` 320, `xl` 640 px. `xl` tam ekran içindir: karenin saydam payı yer tutmaz, kısa ekranda küçülür. Kutlama, veda ve beklemede cümle ile butondan kalan yere sığar. Zıplayan Tofy’nin başı da kutunun içindedir, ekranın kenarında kesilmez.
 - Kalan yer: `fill` çizim ile yazının üst üste durduğu ekranda verilir. Tofy yazıdan ve butondan kalan yeri doldurur, onları aşağı itmez. Verilen poz da kabın enine kadar büyür. Kabı esnek bir dikey dizidir.
 - Kenara basınca: `grounded` verilince Tofy altındaki kartın ya da çubuğun üst kenarında durur, arada boşluk kalmaz. `xl` ve `fill` hep böyledir. `interactive` de verildiyse dokunma alanı ayaklarından 8 px yukarıda biter: alttaki karta basan parmak ona değmez.
 - Dar kap: Kabını aşmaz, oranını koruyarak küçülür.
@@ -18185,6 +18187,7 @@ Also takes: testID, className, id, ref, style.
 - Dar kap: Ekranı doldurur, buton altta başparmağın yanındadır.
 - Geniş kap: 600 px üstünde buton yazının altına gelir.
 - Boş hâl: `stars` ya da `ink` verilmezse yeri de ayrılmaz.
+- Alçak pencere: Tofy cümle ile butondan kalan yere sığar. Yer azalınca küçülen odur, buton ilk ekranda kalır.
 - Yatay telefon: Ekran 480 pikselden kısaysa çizim başlığın yanına geçer. Buton ilk ekranda kalır.
 - Uzun metin: Başlık alt satıra iner. Ekran içeriğiyle uzar, buton altında kalır.
 - Hata hâli: Yoktur: kutlama yalnızca biten işte çıkar. Kayıt yarıda kalırsa kutlama beklemez, uygulama sonra yeniden gönderir.
@@ -18430,6 +18433,7 @@ Also takes: testID, className, id, ref, style.
 - Geri: "You can wait or go back" yazıyorsa ekranda gerçekten bir geri yolu olmalı: `action` ya da üstteki geri butonu.
 - `phase`: Yalnızca belge ve görsel test içindir: saati beklemeden o anı çizer. Ürün ekranında verilmez.
 - Dar kap: Ortalı durur, cümle kalan yere sarılır. Pati küçülmez.
+- Alçak pencere: Tofy cümle ile butondan kalan yere sığar. Yer azalınca küçülen odur, buton ilk ekranda kalır.
 - Yatay telefon: Ekran 480 pikselden kısaysa çizim başlığın yanına geçer.
 - Uzun metin: Başlık ve yardım cümlesi alt satıra iner, kesilmez.
 
@@ -18661,6 +18665,7 @@ Also takes: testID, className, id, ref, style.
 - Düzen: Bulunduğu alanı kaplar. Dar kapta buton altta, geniş kapta başlığın hemen altındadır.
 - Tema: Açık temada da gecedir. İçindeki buton ve yazı kendiliğinden koyu moda geçer.
 - Dar kap: Alanı doldurur, buton altta kalır.
+- Alçak pencere: Tofy cümle ile butondan kalan yere sığar. Yer azalınca küçülen odur, buton ilk ekranda kalır.
 - Yatay telefon: Ekran 480 pikselden kısaysa karakter cümlenin yanına geçer. Buton ilk ekranda kalır.
 - Uzun metin: Cümle alt satıra iner, alan içeriğiyle uzar.
 - Maskotu olmayan marka: Maskotun yerinde bir ay durur. Düzen aynıdır.
@@ -20494,10 +20499,11 @@ export default function MyScene() {
 
 Cevap anının iki hâli yan yana: doğru ve henüz değil.
 
-Uses: Stack, Grid, SafeAreaScreen, QuestionHeader, SceneCard, AnswerGroup, FeedbackBar, LessonProgress.
+Uses: Stack, SafeAreaScreen, QuestionHeader, SceneCard, AnswerGroup, FeedbackBar, LessonProgress.
 
 - İki anın ağırlığı eşit: Doğruda konfeti, henüz değilde kırmızı ve titreme yoktur. İkisi de aynı çubukla, aynı yerde olur.
-- Tofy çubuğun arkasından bakar: Tofy şıkların yanında durmaz, cevaptan sonra çubuğun üstünden uzanır. İki cevapta da aynı yerdedir, yalnızca yüzü değişir.
+- Tofy çubuğun arkasından bakar: Tofy şıkların yanında durmaz, cevaptan sonra çubuğun üstünden uzanır. İki cevapta da aynı yerdedir, yalnızca yüzü değişir. Seçilen kartın resmini ve kelimesini örtmez.
+- Basınca ekran kaymaz: Çubuğun yeri baştan ayrılır. Telefonda sahne dinle butonunun yanında bir şeride iner, kart çizimleri kalan yeri doldurur: dört kart çubuk açıkken de görünür. Kısa ve yatay telefonda sahne çekilir, dinle butonu sorunun yanına geçer.
 - Sahne yerinde kalır: Soruyu soran komşu ve şehir cevaptan sonra da durur. Tofy sahneye girmez, yalnızca çubukta gelir.
 - Renk tek başına konuşmaz: Yeşilin yanında tik ve “Yes”, sarının yanında dönen ok ve “Not yet” durur.
 - Buton bekletmez: Hareket sürerken de basılabilir. Klavye kullanan çocukta odak kendiliğinden butona geçer.
@@ -20505,7 +20511,7 @@ Uses: Stack, Grid, SafeAreaScreen, QuestionHeader, SceneCard, AnswerGroup, Feedb
 
 ```tsx
 import { useEffect, useEffectEvent } from 'react';
-import { AnswerGroup, FeedbackBar, Grid, hasScene, LessonProgress, QuestionHeader, SafeAreaScreen, SceneCard, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName, type NeighbourName, type WordName } from '@tofygo/react';
+import { AnswerGroup, FeedbackBar, hasScene, LessonProgress, QuestionHeader, SafeAreaScreen, SceneCard, Stack, useAnswerFlow, useAtLeast, useAudio, type AudioSource, type CityName, type NeighbourName, type WordName } from '@tofygo/react';
 
 export interface AnswerProps {
   title: string;
@@ -20531,11 +20537,14 @@ export function Answer({ title, audio, city, speaker, options, answer, start, pr
   const tall = useAtLeast('md', 'height');
   const high = useAtLeast('lg', 'height');
   // Tablette her şey ekranın ortasında durur. Daha geniş ekranda sahne solda, soru ile şıkları sağdadır.
-  const centered = useAtLeast('md') && tall;
+  const roomy = useAtLeast('md');
+  const centered = roomy && tall;
   const wide = useAtLeast('lg') && tall;
-  // Sahne, şıklar ekranda kaldıkça görünür: yatay telefonda ve kısa pencerede dinle butonu sorunun yanına geçer.
-  const scene = hasScene(city) && tall && (high || wide || !centered);
+  // Dört şıkla birlikte sığmadığı ekranda sahne çekilir, dinle butonu sorunun yanına geçer.
+  const scene = hasScene(city) && tall && (high || wide);
   const beside = wide && scene;
+  // Dikey telefonda sahne butonun boyuna iner, kalan yer çizimli şıklarındır.
+  const phone = !roomy;
   const choose = useEffectEvent(() => start && flow.choose(start));
   useEffect(() => {
     choose();
@@ -20548,25 +20557,25 @@ export function Answer({ title, audio, city, speaker, options, answer, start, pr
   };
 
   return (
-    <SafeAreaScreen width={beside || !tall ? 'wide' : 'default'} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}>
+    <SafeAreaScreen width={beside || !tall ? 'wide' : 'default'} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace />}>
       <LessonProgress value={progress.done + (flow.isFinished ? 1 : 0)} total={progress.total} onClose={onClose} />
       <Stack grow justify={centered ? 'center' : 'start'}>
-        <Grid maxColumns={beside ? 2 : 1} itemWidth="md" gap={beside ? 'xl' : 'md'}>
+        <Stack direction={beside ? 'horizontal' : 'vertical'} gap={beside ? 'xl' : phone ? 'sm' : 'md'} grow={phone}>
           {scene && (
-            <Stack justify="center">
-              <SceneCard city={city} speaker={speaker} audio={talk} size={wide ? 'lg' : 'md'} />
+            <Stack grow={beside}>
+              <SceneCard city={city} speaker={speaker} audio={talk} size={phone ? 'fill' : wide ? 'lg' : 'md'} />
             </Stack>
           )}
-          <Stack justify={beside ? 'center' : 'start'}>
-            {/* Yatay telefonda soru solda, şıklar sağdadır. */}
-            <Grid maxColumns={tall ? 1 : 2} itemWidth="md" gap="md">
-              <Stack>
-                <QuestionHeader audio={scene ? undefined : talk}>{title}</QuestionHeader>
-              </Stack>
-              <AnswerGroup label={title} layout="grid" size={tall ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
-            </Grid>
+          {/* Yatay telefonda soru solda, şıklar sağdadır. */}
+          <Stack direction={roomy && !tall ? 'horizontal' : 'vertical'} align={roomy && !tall ? 'start' : 'stretch'} gap={phone ? 'sm' : 'md'} grow={beside || phone}>
+            <Stack grow={roomy && !tall}>
+              <QuestionHeader audio={scene ? undefined : talk}>{title}</QuestionHeader>
+            </Stack>
+            <Stack grow={!centered}>
+              <AnswerGroup label={title} layout="grid" size={phone ? 'fill' : tall ? 'xl' : 'lg'} options={options.map((option) => ({ ...option, word: option.value }))} flow={flow} />
+            </Stack>
           </Stack>
-        </Grid>
+        </Stack>
       </Stack>
     </SafeAreaScreen>
   );
@@ -22736,13 +22745,13 @@ Uses: Stack, Grid, SafeAreaScreen, QuestionHeader, SceneCard, AnswerGroup, Feedb
 - Kim, nerede konuşuyor: Sahne konuşmanın geçtiği şehri, sağdaki komşu konuşanı gösterir. Ses çalarken komşu öne çıkar. İkisi de cevabı ele vermez.
 - Sahne yerinde kalır: Soru değişir, cevap gelir, sahne durur. Çocuk aynı konuşmanın sürdüğünü görür.
 - Soru şıkların hemen üstünde: Soru telefonda 28, geniş ekranda 36 px yazılır. Göz sorudan şıklara tek adımda iner.
-- Şıklar hep ekranda: Dört şıkta ve kısa telefonda sahne alçalır. Yazı iki katına çıkınca resim çekilir, dinle butonu kalır. Yatay telefonda resim yoktur, şıklar sorunun sağına geçer.
-- İpucu çocuk denerken durur: Çubuktaki “Show a hint” ipucunu telefonda şıkların, masaüstünde sahnenin altına açar. Çocuk yeniden dinlerken ve seçerken onu görür.
+- Şıklar hep ekranda: Telefonda sahne sorudan ve şıklardan kalan yeri alır, yer azalınca dinle butonunun yanında bir şeride iner. Yazı iki katına çıkınca resim çekilir, dinle butonu kalır. Yatay telefonda resim yoktur, şıklar sorunun sağına geçer.
+- İpucu çocuk denerken durur: Çubuktaki “Show a hint” ipucunu telefonda şıkların, yatay telefonda sorunun, masaüstünde sahnenin altına açar. Çocuk yeniden dinlerken ve seçerken onu görür.
 - Ekranda tek Tofy: Çubuk açılınca ipucu gider. Göz tek bir Tofy’nin sözünde kalır.
 - Yol görünür: Üstteki çubuk her soruyla uzar, yanında kaçıncı soruda olunduğu yazar. Yüzde yazmaz.
 - Yanlış diye bir şey yok: İlk denemede doğru şık açılmaz. Sıra hep aynıdır: yeniden dinle, ipucu, cevap.
 - Süre yok: Geri sayım, can ve puan kaybı bulunmaz. Kapatınca “Emin misin?” diye sorulmaz.
-- Yerler sabit: Geri bildirim altta açılır, şıklar yerinden oynamaz. Çocuk basacağı yeri yeniden aramaz.
+- Yerler sabit: Geri bildirimin yeri baştan ayrılır: çubuk açılınca şıklar yerinden oynamaz, ekran kaymaz. Çocuk basacağı yeri yeniden aramaz.
 - Geniş ekran boş kalmaz: Tablette sahne, soru ve şıklar ortada durur. Masaüstünde sahne solda büyür, soru ile şıkları sağındadır.
 
 ```tsx
@@ -22776,13 +22785,16 @@ export function Question({ questions, city, speaker, onClose }: QuestionProps) {
   const tall = useAtLeast('md', 'height');
   const high = useAtLeast('lg', 'height');
   // Tablette her şey ekranın ortasında durur. Daha geniş ekranda sahne solda, soru ile şıkları sağdadır.
-  const centered = useAtLeast('md') && tall;
+  const roomy = useAtLeast('md');
+  const centered = roomy && tall;
   const wide = useAtLeast('lg') && tall;
+  // Dikey telefonda sahne sorudan ve şıklardan kalan yeri alır.
+  const phone = !roomy;
   const question = questions[Math.min(index, questions.length - 1)]!;
   // Sahne, şıklar ekranda kaldıkça görünür: yatay telefonda ve kısa pencerede dinle butonu sorunun yanına geçer.
-  const scene = hasScene(city) && tall && (high || wide || !centered);
+  const few = question.options.length <= 3;
+  const scene = hasScene(city) && tall && (high || wide || (phone && few));
   const beside = wide && scene;
-  const roomy = !scene || high || question.options.length <= 3;
   const talk = useAudio(question.audio);
   const flow = useAnswerFlow({
     questionId: question.id,
@@ -22808,33 +22820,39 @@ export function Question({ questions, city, speaker, onClose }: QuestionProps) {
   const hint = hinting && <HintButton hint={question.hint} defaultOpen />;
 
   return (
-    <SafeAreaScreen width={beside || !tall ? 'wide' : 'default'} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered} />}>
+    <SafeAreaScreen width={beside || !tall ? 'wide' : 'default'} scroll footer={<FeedbackBar kind={flow.feedback} playKey={flow.attempts} onAction={next} keepSpace={centered || !hinting} />}>
       <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} onClose={onClose} />
       <Stack grow justify={centered ? 'center' : 'start'}>
-        <Grid maxColumns={beside ? 2 : 1} itemWidth="md" gap={beside ? 'xl' : 'md'}>
+        <Stack direction={beside ? 'horizontal' : 'vertical'} gap={beside ? 'xl' : phone ? 'sm' : 'md'} grow={phone}>
           {scene && (
             // Sahne geçişin dışındadır: soru değişir, konuşmanın geçtiği yer değişmez.
-            <Stack gap="md" justify="center">
-              <SceneCard city={city} speaker={speaker} audio={talk} size={centered || (high && question.options.length <= 3) ? 'lg' : 'md'} />
+            <Stack gap="md" grow={beside || phone}>
+              <SceneCard city={city} speaker={speaker} audio={talk} size={phone ? 'fill' : 'lg'} />
               {/* Sahnenin altında açılır: şıklar ne uzar ne yer değiştirir. */}
               {beside && hint}
             </Stack>
           )}
-          <ScreenTransition screenKey={question.id}>
-            <Stack gap="md" grow justify={centered ? 'center' : 'start'}>
-              {/* Yatay telefonda soru solda, şıklar sağdadır: hepsi ekrana sığar. */}
-              <Grid maxColumns={tall ? 1 : 2} itemWidth="md" gap="md">
-                <Stack>
-                  <QuestionHeader audio={scene ? undefined : talk} position={{ value: index + 1, total: questions.length }}>
-                    {question.title}
-                  </QuestionHeader>
-                </Stack>
-                <AnswerGroup label={question.title} options={question.options} flow={flow} size={tall && roomy ? 'xl' : 'lg'} />
-              </Grid>
-              {!beside && hint}
-            </Stack>
-          </ScreenTransition>
-        </Grid>
+          <Stack grow={beside}>
+            <ScreenTransition screenKey={question.id}>
+              <Stack gap={phone ? 'sm' : 'md'}>
+                {/* Yatay telefonda soru solda, şıklar sağdadır: hepsi ekrana sığar. */}
+                <Grid maxColumns={tall ? 1 : 2} itemWidth="md" gap={phone ? 'sm' : 'md'}>
+                  <Stack gap="sm">
+                    <QuestionHeader audio={scene ? undefined : talk} position={{ value: index + 1, total: questions.length }}>
+                      {question.title}
+                    </QuestionHeader>
+                    {/* Sorunun altında açılır: dinle butonu ve şıklar ekranda kalır. */}
+                    {roomy && !tall && hint}
+                  </Stack>
+                  <Stack>
+                    <AnswerGroup label={question.title} options={question.options} flow={flow} size={tall && (high || (roomy && (few || !scene))) ? 'xl' : 'lg'} />
+                  </Stack>
+                </Grid>
+                {!beside && (tall || phone) && hint}
+              </Stack>
+            </ScreenTransition>
+          </Stack>
+        </Stack>
       </Stack>
     </SafeAreaScreen>
   );
