@@ -394,5 +394,6 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 370 | Kitap ana sayfası, betiksiz | Basılacak bir şey yokken "Oynata basın" yazıyor | JavaScript kapalı | düzeldi: parça inene kadar "Storybook'ta deneyin." yazıyor |
 | 371 | `SceneCard`, Kerte ve Pırpır paketi | Örneği boş projede derlenmiyor | Komşu çizmeyen marka | düzeldi: o markada her ad yazılabilir, kurulum denemesi üç markayla geçti |
 | 372 | `ButtonGroup` kapağı | İki buton bir makinede yan yana, öbüründe alt alta | 320 px telefon | düzeldi: örnek ikonsuz, çekimde harf yuvarlaması kapalı |
+| 373 | Kitap, "30 dakikada soru ekranı" ve üç marka resmi | Resimler bir gün önceki kodu gösteriyor, denetim uyarmıyor | Yeniden çekip karşılaştırınca | düzeldi: resimler yenilendi. Yakalayan: `gorseller.ts --denetle` artık bütün görsellere bakıyor |
 
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.

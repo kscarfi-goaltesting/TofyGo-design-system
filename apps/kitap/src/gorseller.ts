@@ -6,14 +6,14 @@
 //   --onizleme                                                derleme yerine açık önizleme (6006 ve 6007): yeni hikâyenin kapağı derleme beklemez
 //   --yalniz kapak|kural|parca|sahne|marka                    yalnızca bir tür
 //   --eksik                                                   yalnızca dosyası olmayanlar
-//   --denetle                                                 hiçbir şey yazmaz: açık temadaki kapaklar bugünkü hâlleriyle aynı mı, eskiyeni söyler
+//   --denetle                                                 hiçbir şey yazmaz: açık temadaki görseller bugünkü hâlleriyle aynı mı, eskiyeni söyler
 // Gözle aynı kalan görsel yeniden yazılmaz: depo her çekimde büyümez. Hepsi çekilince artık yazılmayan eski görseller silinir.
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import type { Browser, Locator, Page } from 'playwright';
 import { PNG } from 'pngjs';
-import { chromium, chromiumOptions, steadyWindow } from '../../../scripts/lib/browser.ts';
+import { chromium, chromiumOptions, pictureDay, picturePlace, steadyWindow } from '../../../scripts/lib/browser.ts';
 import type { ComponentDoc } from '../../docs/src/doc.ts';
 import { components, root } from '../../../scripts/lib/components.ts';
 import { serve } from '../../../scripts/lib/serve.ts';
@@ -37,7 +37,6 @@ const { values: options, positionals: only } = parseArgs({
     denetle: { type: 'boolean', default: false },
   },
 });
-if (options.denetle) options.yalniz = 'kapak';
 const served = await serve(resolve(root, options.site), 0, basePath);
 const books = options.onizleme ? { web: 'http://127.0.0.1:6006', native: 'http://127.0.0.1:6007' } : { web: `${served.url}/storybook`, native: `${served.url}/native` };
 const assets = `${root}kitap/.gitbook/assets/`;
@@ -58,9 +57,11 @@ const taken = new Set<string>();
 
 /** Denetimde bugünkü hâlinden ayrılan görseller. */
 const stale: string[] = [];
+/** Her sekmenin, elindeki işte ayrı bulduğu görseller. Temiz sekmede de ayrılırsa eskimiş sayılır. */
+const suspects = new Map<Page, string[]>();
 /** Eskimiş sayılmayanların en çok ayrılanı: eşiğe ne kadar yer kaldığını söyler. */
 let nearest = { file: '', share: 0 };
-/** İki makinede aynı kapak nokta nokta aynı çıkar; pay, yarım kare geç gelen bir çizim içindir. */
+/** İki makinede aynı görsel nokta nokta aynı çıkar; pay, yarım kare geç gelen bir çizim içindir. */
 const staleFrom = 0.01;
 
 /** İki görselde ayrılan noktaların payı. Boyları başkaysa hepsi ayrıdır. */
@@ -87,10 +88,23 @@ const ground = ['light', 'dark'].map((mode) => valueOf('surface.canvas', mode));
  */
 async function save(page: Page, take: () => Promise<Buffer>, file: string): Promise<void> {
   for (let turn = 0; turn < 12; turn++) {
-    if (await write(page, await take(), file)) return;
+    if (await write(page, await steady(page, take, file), file)) return;
     await page.waitForTimeout(300);
   }
   throw new Error(`${file}: çizim boş kaldı`);
+}
+/** Sayfa hâlâ boyanıyorsa altı boş bir kare çıkabilir: art arda iki çekim aynı olana kadar beklenir. */
+async function steady(page: Page, take: () => Promise<Buffer>, file: string): Promise<Buffer> {
+  // Fare son basılan yerde kalır: altına gelen parça, üzerine gelinmiş gibi çizilirdi.
+  await page.mouse.move(-10, -10);
+  let last = await take();
+  for (let turn = 0; turn < 12; turn++) {
+    await page.waitForTimeout(120);
+    const next = await take();
+    if (next.equals(last)) return next;
+    last = next;
+  }
+  throw new Error(`${file}: çizim durmuyor`);
 }
 /** Görseli yazar. Boş çıkan görseli yazmaz, `false` döner. */
 async function write(page: Page, png: Buffer, file: string): Promise<boolean> {
@@ -112,10 +126,10 @@ async function write(page: Page, png: Buffer, file: string): Promise<boolean> {
   if (error > worst.error) worst = { file, error };
   taken.add(file);
   if (options.denetle) {
-    // Eşiyle aynı olduğu için saklanmayan kapağın yerinde eşi durur, ona ayrıca bakılır.
+    // Eşiyle aynı olduğu için saklanmayan görselin yerinde eşi durur, ona ayrıca bakılır.
     if (!existsSync(assets + file)) return true;
     const { share } = difference(readFileSync(assets + file), small);
-    if (share > staleFrom) stale.push(`${file}: %${(share * 100).toFixed(1)} farklı`);
+    if (share > staleFrom) suspects.get(page)!.push(`${file}: %${(share * 100).toFixed(1)} farklı`);
     else if (share > nearest.share) nearest = { file, share };
     return true;
   }
@@ -125,7 +139,24 @@ async function write(page: Page, png: Buffer, file: string): Promise<boolean> {
   written++;
   return true;
 }
-const shoot = (page: Page, target: Locator, file: string) => save(page, () => target.screenshot({ animations: 'disabled' }), file);
+/** Üstündeki bölümün yüksekliği ya da kaydırma kesirliyse çizim yarım piksel kayık çıkar. İkisi de tam piksele oturur. */
+async function onWholePixel(target: Locator): Promise<void> {
+  await target.scrollIntoViewIfNeeded();
+  await target.evaluate((element) => {
+    scrollTo(Math.round(scrollX), Math.round(scrollY));
+    const { style } = element as HTMLElement;
+    style.left = style.top = '0px';
+    if (getComputedStyle(element).position === 'static') style.position = 'relative';
+    const { left, top } = element.getBoundingClientRect();
+    style.left = `${Math.round(left) - left}px`;
+    style.top = `${Math.round(top) - top}px`;
+  });
+}
+const shoot = (page: Page, target: Locator, file: string) =>
+  save(page, async () => {
+    await onWholePixel(target);
+    return target.screenshot({ animations: 'disabled' });
+  }, file);
 
 interface Channel {
   emit: (event: string, value: unknown) => void;
@@ -394,18 +425,23 @@ jobs.sort((a, b) => Number(a.native ?? false) - Number(b.native ?? false));
 
 async function worker(browser: Browser, next: () => Job | undefined): Promise<void> {
   const fresh = async () => {
-    const page = await browser.newPage({ viewport: { width: 800, height: 900 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
+    const page = await browser.newPage({ viewport: { width: 800, height: 900 }, deviceScaleFactor: 2, reducedMotion: 'reduce', ...picturePlace });
     await steadyWindow(page);
+    await page.clock.setFixedTime(pictureDay);
     return page;
   };
   let page = await fresh();
   for (let job = next(); job; job = next()) {
     for (let turn = 1; ; turn++) {
       try {
+        suspects.set(page, []);
         await job.run(page);
+        const found = suspects.get(page)!;
+        if (found.length && turn < 2) throw new Error('ayrılan görsel ikinci kez çekilir');
+        stale.push(...found);
         break;
       } catch (error) {
-        // Geliştirme sunucusu ilk istekte yavaş kalabilir; temiz bir sekmede bir kez daha denenir.
+        // Geliştirme sunucusu ilk istekte yavaş kalabilir; temiz bir sekmede bir kez daha denenir. Eskimiş görsel ikisinde de ayrılır.
         if (turn < 2) {
           await page.close();
           page = await fresh();
@@ -465,7 +501,8 @@ const browser = await chromium.launch({ ...chromiumOptions, args: [...(chromiumO
 // Bilgisayarda başka işler de çalışır: aynı anda en çok üç sayfa.
 await Promise.all([worker(browser, () => jobs.shift()), worker(browser, () => jobs.shift()), worker(browser, () => jobs.pop())]);
 if (!options.denetle) await dropTwins(await browser.newPage());
-if (!failed && only.length === 0 && !options.yalniz && !options.eksik)
+// Denetim yalnızca bakar: koyu temayı çekmediği için burada kalsa onu fazlalık sanıp silerdi.
+if (!options.denetle && !failed && only.length === 0 && !options.yalniz && !options.eksik)
   for (const entry of readdirSync(assets, { withFileTypes: true, recursive: true })) {
     const file = `${entry.parentPath}/${entry.name}`.replaceAll('//', '/');
     if (entry.isFile() && entry.name.endsWith('.png') && !taken.has(file.slice(assets.length))) unlinkSync(file);
@@ -473,7 +510,7 @@ if (!failed && only.length === 0 && !options.yalniz && !options.eksik)
 await browser.close();
 served.close();
 if (options.denetle) {
-  console.log(stale.length ? `${stale.length} görsel eskimiş:\n${stale.map((what) => `✗ ${what}`).join('\n')}\nYeniden çekin: node apps/kitap/src/gorseller.ts --site ${options.site}` : `${taken.size} kapağın hepsi bugünkü hâliyle aynı. En çok ayrılan: %${(nearest.share * 100).toFixed(1)} ${nearest.file}`);
+  console.log(stale.length ? `${stale.length} görsel eskimiş:\n${stale.map((what) => `✗ ${what}`).join('\n')}\nYeniden çekin: node apps/kitap/src/gorseller.ts --site ${options.site}` : `${taken.size} görselin hepsi bugünkü hâliyle aynı. En çok ayrılan: %${(nearest.share * 100).toFixed(1)} ${nearest.file}`);
   process.exit(failed || stale.length ? 1 : 0);
 }
 const total = size(assets);
