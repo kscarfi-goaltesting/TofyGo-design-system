@@ -13,9 +13,13 @@ keywords:
 
 <figure><img src=".gitbook/assets/sema/surumler/numara.svg" alt="Büyük, küçük ve yama sürüm"></figure>
 
-Bütün paketler bugün `3.0.0` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v3.0.0); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
+Bütün paketler bugün `3.0.1` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v3.0.1); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
 
 Bileşen token’ı bu kuralın dışındadır: boyadığı parça kalkınca küçük sürümde de kalkabilir. Kalkanların adını bu sayfa yazar.
+
+## 3.0.1
+
+Telefonda dikey [Stepper](bilesenler/stepper.md) düzeldi: 3.0.0’da adımların arası ekran boyu kadar açılıyordu. Web paketinin kodu aynıdır. TofyGo paketleri artık [lisans metnini](https://github.com/kscarfi-goaltesting/TofyGo-design-system/blob/main/LICENSE) de taşır.
 
 ## 3.0.0
 
