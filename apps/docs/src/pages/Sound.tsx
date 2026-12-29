@@ -9,6 +9,7 @@ import { Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
 import { Studio, type StudioSound } from '../doc/studio.tsx';
 import { plainCode } from '../doc/tables.tsx';
+import { Wave, WaveKey } from '../doc/wave.tsx';
 
 const kinds = [
   { id: 'wood', name: 'Tahta', text: 'Sonuç. Tok ve kısa: bir şey tamamlandı.' },
@@ -16,17 +17,16 @@ const kinds = [
   { id: 'ink', name: 'Mürekkep', text: 'Kazanım, seçim, kayıt.' },
   { id: 'voice', name: 'Islık', text: 'Tofy. Kelime söylemez, sesini duyurur.' },
 ];
-const loudest = -14;
-const softest = -40;
 
-const sounds = manifest.sounds;
+type Sound = { name: string; kind: string; level: number; audible: number; from?: number; beats?: number[]; when: string };
+const sounds: Sound[] = manifest.sounds;
 const feels = Object.entries(manifest.haptics.feels);
 const momentsOf = (feel: string) => Object.entries(manifest.haptics.moments).flatMap(([moment, wanted]) => (wanted === feel ? [moment] : []));
 
 /** Sayfanın tek oynatıcısı. Kanallar kapalı başlar; ilk oynat dokunuşu yalnızca bu sayfanınkini açar. */
 function useSample() {
   const [player] = useState(() => createPlayer());
-  const [playing, setPlaying] = useState<string | null>(null);
+  const [playing, setPlaying] = useState<{ name: string; left: number } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const holder = useRef<() => void>(undefined);
   const turns = useRef(new Map<string, number>());
@@ -56,7 +56,7 @@ function useSample() {
     turn: (moment) => turns.current.get(moment) ?? 0,
   };
   const toggle = async (name: MomentName) => {
-    if (playing === name) return sound.take();
+    if (playing?.name === name) return sound.take();
     let isMine = true;
     sound.take(() => {
       isMine = false;
@@ -66,11 +66,27 @@ function useSample() {
     await sound.load(name);
     if (!isMine) return;
     // Listede görüntü yoktur: ses de ilk vuruşundan başlar.
-    const length = sound.play(name, true);
-    setPlaying(length ? name : null);
-    timer.current = setTimeout(() => setPlaying(null), length);
+    const left = sound.play(name, true);
+    setPlaying(left ? { name, left } : null);
+    timer.current = setTimeout(() => setPlaying(null), left);
   };
   return { playing, toggle, sound };
+}
+
+function SoundRow({ sound: { name, when, audible, level, from = 0, beats = [] }, left, onPress }: { sound: Sound; left?: number; onPress: () => void }) {
+  return (
+    <li data-playing={left ? true : undefined}>
+      <IconButton icon={left ? StopIcon : PlayIcon} label={left ? `Durdur: ${name}` : `Dinle: ${name}`} variant="secondary" onPress={onPress} />
+      <strong>{when}</strong>
+      <span className="doc-sounds__facts">
+        <code className="doc-code">{name}</code>
+        <span>
+          {audible} ms, {level.toLocaleString('tr')} LUFS
+        </span>
+      </span>
+      <Wave name={name} length={audible} beats={beats.map((beat) => beat - from)} left={left} />
+    </li>
+  );
 }
 
 export function SoundPage() {
@@ -87,34 +103,37 @@ export function SoundPage() {
         <Studio sound={sound} />
       </Section>
 
-      {kinds.map((kind) => (
-        <Section key={kind.id} id={`ses-${kind.id}`} title={kind.name} lead={kind.text}>
-          <ul className="doc-sounds">
-            {sounds
-              .filter((sound) => sound.kind === kind.id)
-              .map((sound) => {
-                const name = sound.name as MomentName;
-                return (
-                  <li key={name}>
-                    <IconButton icon={playing === name ? StopIcon : PlayIcon} label={playing === name ? `Durdur: ${name}` : `Dinle: ${name}`} variant="secondary" onPress={() => void toggle(name)} />
-                    <div>
-                      <strong>{sound.when}</strong>
-                      <span>
-                        <code className="doc-code">{name}</code> {sound.audible} ms, {sound.level} LUFS
-                      </span>
-                      <span className="doc-sounds__level" aria-hidden="true">
-                        <i style={{ inlineSize: `${((sound.level - softest) / (loudest - softest)) * 100}%` }} />
-                      </span>
-                    </div>
-                  </li>
-                );
-              })}
-          </ul>
+      {sounds.length > 0 ? (
+        <Section id="dalga" title="Dalga nasıl okunur">
+          <WaveKey />
         </Section>
-      ))}
+      ) : (
+        <Section id="sesler" title="Sesler">
+          <p>{plainCode('Bu markanın sesi yok. Uygulama sessiz çalışır, her anın görsel karşılığı durur. Eklemek için dosyaları markanın `sounds/` klasörüne koyun, `sounds/sounds.json` dosyasında anlarına bağlayın ve `pnpm marka` komutunu çalıştırın.')}</p>
+        </Section>
+      )}
 
-      <Section id="titresim" title="Titreşim" lead="Vuruş, sesin vuruşuyla aynı yerdedir. Yanlış cevapta uyarı titreşimi yoktur.">
-        <Table title="Titreşimler" head={['His', 'Anlar', 'iPhone']} rows={feels.map(([name, { ios }]) => [<code key="i" className="doc-code">{name}</code>, momentsOf(name).join(', '), ios.map(([at, how]) => `${at} ms ${how}`).join(', ')])} />
+      {kinds.map((kind) => {
+        const own = sounds.filter((sound) => sound.kind === kind.id);
+        return (
+          own.length > 0 && (
+            <Section key={kind.id} id={`ses-${kind.id}`} title={kind.name} lead={kind.text}>
+              <ul className="doc-sounds">
+                {own.map((sound) => (
+                  <SoundRow key={sound.name} sound={sound} left={playing?.name === sound.name ? playing.left : undefined} onPress={() => void toggle(sound.name as MomentName)} />
+                ))}
+              </ul>
+            </Section>
+          )
+        );
+      })}
+
+      <Section id="titresim" title="Titreşim" lead={feels.length ? 'Vuruş, sesin vuruşuyla aynı yerdedir. Yanlış cevapta uyarı titreşimi yoktur.' : undefined}>
+        {feels.length ? (
+          <Table title="Titreşimler" head={['His', 'Anlar', 'iPhone']} rows={feels.map(([name, { ios }]) => [<code key="i" className="doc-code">{name}</code>, momentsOf(name).join(', '), ios.map(([at, how]) => `${at} ms ${how}`).join(', ')])} />
+        ) : (
+          <p>{plainCode('Bu markanın titreşimi yok. Eklemek için hangi anın nasıl titreyeceğini markanın `haptics/haptics.json` dosyasına yazın ve `pnpm marka` komutunu çalıştırın.')}</p>
+        )}
       </Section>
 
       <Section id="kurallar" title="Kurallar">

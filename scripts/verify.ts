@@ -31,7 +31,7 @@ const everyMode = ['--every-mode', '--rules', 'axe'];
 const steps: Step[] = [
   // Ölçtüğü boyları `docs/boyutlar.json` dosyasına yazar, kitap o dosyadan üretilir: tazelik ondan sonra denetlenir.
   { id: 'boyut', what: 'Paket derlemesi, dışa açılan yollar ve boyut bütçeleri', run: [['pnpm', 'build'], node('scripts/packages.ts', '--exports'), ['pnpm', 'size']] },
-  { id: 'taze', what: 'Üretilen dosyalar kaynağıyla aynı', run: [node('scripts/index.ts', '--check'), node('scripts/matris.mjs', '--check'), node('scripts/ai.ts', '--check'), node('scripts/readme.ts', '--check'), node('scripts/kitap.ts', '--check')] },
+  { id: 'taze', what: 'Üretilen dosyalar kaynağıyla aynı', run: [node('scripts/index.ts', '--check'), node('scripts/matris.mjs', '--check'), node('scripts/ai.ts', '--check'), node('scripts/readme.ts', '--check'), node('scripts/kitap.ts', '--check'), node('scripts/peaks.ts', '--check')] },
   { id: 'tip', what: 'Tip denetimi', run: [['pnpm', 'typecheck']] },
   { id: 'lint', what: 'Lint: ham değer, yasak desen, yasak kelime', run: [['pnpm', 'lint']] },
   { id: 'belge', what: 'Her bileşenin belgesi, örneği ve prop açıklaması tam', run: [node('scripts/check.ts', '--only', 'raw,docs'), node('scripts/lib/api.ts', '--described'), node('scripts/tables.ts')] },

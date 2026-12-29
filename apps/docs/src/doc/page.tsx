@@ -2,7 +2,7 @@ import bytes from '../../../../docs/boyutlar.json';
 import { repository } from '../../../../docs/yayin.json';
 import { Suspense, use, useRef } from 'react';
 import type { SurfaceTone } from '@ds/core';
-import { ArrowRightIcon, CheckCircleIcon, CheckIcon, CloseCircleIcon } from '@ds/icons';
+import { ArrowRightIcon, ChartIcon, ChatQuestionIcon, CheckCircleIcon, CheckIcon, ClockIcon, CloseCircleIcon, CompassIcon, EditIcon, FullScreenIcon, GamepadIcon, HandIcon, ListenIcon, PassportIcon, SmileIcon, TableIcon, TextIcon, type IconData } from '@ds/icons';
 import { Icon } from '@ds/react';
 import { DocsContext, useOf } from '@storybook/addon-docs/blocks';
 import { Anatomy } from './anatomy.tsx';
@@ -39,6 +39,22 @@ export const groupTones: Record<string, SurfaceTone> = {
   Tofy: 'calm',
   Durum: 'record',
   Rapor: 'notice',
+};
+/** Grubun kitaptaki kapağında duran ikon. Pati yalnızca ilk sayfada büyük durur, Tofy'nin grubu gülen yüzü taşır. */
+const groupIcons: Record<string, IconData> = {
+  'Yazı ve düzen': TextIcon,
+  Eylem: HandIcon,
+  Form: EditIcon,
+  Gezinme: CompassIcon,
+  'Açılır katman': FullScreenIcon,
+  'Veri ve içerik': TableIcon,
+  Soru: ChatQuestionIcon,
+  'Ses ve konuşma': ListenIcon,
+  Oyun: GamepadIcon,
+  Yolculuk: PassportIcon,
+  Tofy: SmileIcon,
+  Durum: ClockIcon,
+  Rapor: ChartIcon,
 };
 export const audienceNames = { child: 'Çocuk', adult: 'Yetişkin' } as const;
 const sourceUrl = `${repository}/tree/main/packages`;
@@ -99,7 +115,7 @@ function Component({ name, data, stories }: { name: string; data: ComponentData;
     <Page
       strip
       hero={
-        <Hero compact tone={groupTones[row.group] ?? 'record'} group={`${row.group}, ${audiences.map((value) => audienceNames[value].toLocaleLowerCase('tr')).join(' ve ')} ekranı`} title={name} aside={<When doc={doc} />}>
+        <Hero compact tone={groupTones[row.group] ?? 'record'} group={`${row.group}, ${audiences.map((value) => audienceNames[value].toLocaleLowerCase('tr')).join(' ve ')} ekranı`} title={name} icon={groupIcons[row.group]} aside={<When doc={doc} />}>
           <p>{plainCode(doc.summary)}</p>
         </Hero>
       }
@@ -214,7 +230,7 @@ const twoLists = 480;
 /** Ne zaman kullanılır, ne zaman yerine başkası: kapağın yanındaki kart. Okur önce bunu arar; ilk ekranda görünür. */
 function When({ doc }: { doc: ComponentData['doc'] }) {
   const box = useRef<HTMLElement>(null);
-  const wide = useWide(box, twoLists);
+  const wide = useWide(box, twoLists, true);
   const others = (
     <ul>
       {doc.whenNot.map(({ text, use }) => (

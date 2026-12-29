@@ -2,6 +2,7 @@
 // Bağlantının ucundaki yere de bakılır: `#kod` o sayfada var mı, `#fill.primary.default` bir token mı, `#Button` haritada mı?
 // Prop açıklaması adını tekrar ediyorsa o da sorundur: `align`, "Yazının hizası." okura bir şey söylemez.
 // Okunan ad kurulan paketin adıdır. Kod satırı kesilmez, buton yazısı kelimenin ortasından bölünmez.
+// Sayfanın başlığı da kesilmez ve kelimesi bölünmez.
 // Tek bakışta ve Parçaları çizimlerinde parça hücresinden taşmaz, yazı kesilmez, odak halkası bütündür, numaralar görünür.
 // Örnekler sayfanın yapışkan çubuğunun altından geçer. Bölüm bağlantısıyla açılan sayfada canlı örnek aynı boydadır.
 // Sayfadaki canlı örnekler `audit.ts` ile hikâye olarak denetlenir; burada atlanır, çünkü "yanlış" örnekler bilerek bozuktur.
@@ -242,6 +243,29 @@ const splitWords = (page: Page, examples: boolean) =>
     return split.size ? `butonda bölünen kelime: ${[...split].join(', ')}` : null;
   }, examples ? '[data-side="dont"]' : '.doc-live');
 
+/** Başlığın şeridi taşanı keser ve sayfa yana kaymaz: taşma ölçümü onu görmez. Bu yüzden başlıktaki her kelimenin yerine tek tek bakılır. */
+const heroWords = (page: Page) =>
+  page.evaluate(() => {
+    const hero = document.querySelector('.doc-hero');
+    if (!hero) return null;
+    const strip = hero.getBoundingClientRect();
+    const range = document.createRange();
+    const [split, cut] = [new Set<string>(), new Set<string>()];
+    const walker = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const text = walker.currentNode as Text;
+      if (text.parentElement?.closest('.ds-hidden') || !text.parentElement?.checkVisibility({ visibilityProperty: true })) continue;
+      for (const { 0: word, index } of text.data.matchAll(/[\p{L}\p{N}]{2,}/gu)) {
+        range.setStart(text, index);
+        range.setEnd(text, index + word.length);
+        const boxes = [...range.getClientRects()].filter(({ width }) => width > 0);
+        if (text.parentElement.closest('h1') && new Set(boxes.map(({ top }) => Math.round(top))).size > 1) split.add(word);
+        if (boxes.some(({ left, right }) => left < strip.left - 1 || right > strip.right + 1)) cut.add(word);
+      }
+    }
+    return [split.size && `başlıkta bölünen kelime: ${[...split].join(', ')}`, cut.size && `başlıkta kesilen yazı: ${[...cut].join(', ')}`].filter(Boolean).join('; ') || null;
+  });
+
 /**
  * Tek bakışta, Parçaları ve Ölçüler çizimleri. Parça hücresinden taşmaz, yazısı kesilmez, başka yazının üstüne binmez, odak halkası bütündür.
  * Her numara görünür ya da çizimin yana kaydığı yazar; numara bileşenin üstüne binmez, çizgisi boşlukta bitmez.
@@ -458,7 +482,7 @@ async function settledDrawings(page: Page): Promise<string[]> {
   return found;
 }
 
-const fits = async (page: Page, examples: boolean) => [await overflow(page), await cutCode(page), await splitWords(page, examples)];
+const fits = async (page: Page, examples: boolean) => [await overflow(page), await cutCode(page), await splitWords(page, examples), await heroWords(page)];
 
 /** Sayfanın yapışkan çubuğu her örneğin üstünde kalır: örneklerin başı, ortası ve sonu çubuğun altından geçirilir. */
 const underBar = (page: Page) =>

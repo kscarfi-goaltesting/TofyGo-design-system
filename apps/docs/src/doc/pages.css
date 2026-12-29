@@ -391,7 +391,7 @@
 .doc-hero__glyphs {
   display: flex;
   gap: 0.2em; /* token-dışı: yazıyla büyür */
-  font-size: clamp(6rem, 18cqi, 15rem); /* token-dışı: yazı sayfasının dev harfi */
+  font-size: min(clamp(6rem, 18cqi, 15rem), 32cqi); /* token-dışı: yazı sayfasının dev harfi, büyük yazıda dar ekrana iki örnek sığar */
   line-height: 0.9;
 }
 
@@ -1031,7 +1031,9 @@
   outline-offset: var(--ds-offset-focus);
 }
 
+/* Telefonda sütun Tofy'nin kendi boyundan dardır: orada sütununa sığar. */
 .doc-poses {
+  --ds-character-stage-size-md: min(12.5rem, 43cqi); /* token-dışı: character-stage.size.md, dar kapta kabın yarısından az */
   display: grid;
   gap: var(--ds-space-lg) var(--ds-space-md);
   /* Telefonda iki sütun, büyük yazıda tek. */
@@ -1337,43 +1339,155 @@
   filter: hue-rotate(120deg) saturate(2) drop-shadow(0 8px 8px #0006);
 }
 
-/* Ses */
+/* Ses. Yan yana duran satırlarda yazılar ve dalgalar aynı hizadadır. Çalan satırın çerçevesi başlığın hizasından dışarı taşar. */
 .doc-sounds {
+  --_rim: calc(var(--ds-space-xs) + var(--ds-line-width-selected));
   display: grid;
-  gap: var(--ds-space-sm) var(--ds-space-lg);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--doc-w-xl)), 1fr));
+  gap: var(--ds-space-xs);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--doc-w-2xl)), 1fr));
+  margin-inline: calc(var(--_rim) * -1);
 }
 
 .doc-sounds > li {
-  display: flex;
-  gap: var(--ds-space-sm);
-  align-items: center;
-}
-
-.doc-sounds > li > div {
   display: grid;
-  flex: 1;
-  min-inline-size: 0;
+  grid-row: span 3;
+  grid-template: subgrid / auto minmax(0, 1fr);
+  gap: 0 var(--ds-space-sm);
+  padding: var(--ds-space-sm) var(--ds-space-xs);
+  border: var(--ds-line-width-selected) solid transparent;
+  border-radius: var(--ds-radius-inner);
 }
 
-.doc-sounds > li > div > span {
+.doc-sounds > li > * {
+  grid-column: 2;
+}
+
+.doc-sounds > li > :first-child {
+  grid-area: 1 / 1 / span 2;
+}
+
+/* Çalan satır çerçevesiyle ve durdurma ikonuyla bellidir: imlecin yürümediği azaltılmış harekette de. */
+.doc-sounds > li[data-playing] {
+  --_ground: var(--ds-surface-selected);
+  border-color: var(--ds-border-selected);
+  background-color: var(--_ground);
+}
+
+.doc-sounds__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-xs);
+  align-items: baseline;
   color: var(--ds-text-soft);
   font: var(--ds-type-helper);
 }
 
-.doc-sounds__level {
-  overflow: clip;
-  block-size: var(--ds-space-xs);
-  margin-block-start: calc(var(--ds-space-xs) / 2);
-  border-radius: var(--ds-radius-full);
-  background-color: var(--ds-fill-neutral-default);
+.doc-sounds__facts > span {
+  white-space: nowrap;
 }
 
-.doc-sounds__level i {
+/* Sesin izi. Çizginin tamamı her satırda aynı süredir, vuruşlar dalganın altında kısa işaretlerdir. */
+.doc-wave {
+  --_beat: var(--ds-space-xs);
+  position: relative;
   display: block;
+  overflow: clip;
+  block-size: calc(var(--ds-waveform-height-md) + var(--_beat));
+  margin-block-start: var(--ds-space-xs);
+}
+
+.doc-wave::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc((var(--ds-waveform-height-md) - var(--ds-line-width-divider)) / 2);
+  block-size: var(--ds-line-width-divider);
+  background-color: var(--ds-waveform-empty);
+}
+
+/* Çizgiden uzun süren sesin sonunda sürdüğünü söyleyen ok durur. */
+.doc-wave[data-longer]::after {
+  content: '›';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  padding-inline-start: 0.25em; /* token-dışı: yazıyla büyür */
+  color: var(--ds-text-default);
+  background-color: var(--_ground, var(--ds-surface-canvas));
+  font: var(--ds-type-label);
+  line-height: var(--ds-waveform-height-md);
+}
+
+.doc-wave > * {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+.doc-wave > svg {
+  inline-size: 100%;
+  block-size: var(--ds-waveform-height-md);
+  fill: var(--ds-chart-first);
+}
+
+.doc-wave > i {
+  inset-block: auto 0;
+  inset-inline-start: calc(var(--_at) * 100%);
+  inline-size: var(--ds-line-width-control);
+  block-size: calc(var(--_beat) - 2px); /* token-dışı: dalga ile işaretin arası */
+  background-color: var(--ds-text-default);
+}
+
+/* İmleç zamanı gösterir: süresi sesin kendi süresidir. */
+.doc-wave > b {
+  inline-size: 100%;
   block-size: 100%;
-  border-radius: inherit;
-  background-color: var(--ds-fill-progress-full);
+  border-inline-start: var(--ds-line-width-control) solid var(--ds-text-default);
+  animation: doc-wave-play calc(var(--_left) * 1ms) linear both; /* token-dışı: sesin süresi */
+}
+
+@keyframes doc-wave-play {
+  from {
+    transform: translateX(calc(var(--_at) * 100%));
+  }
+
+  to {
+    transform: translateX(calc(var(--_to) * 100%));
+  }
+}
+
+.doc-wave-key {
+  display: grid;
+  gap: var(--ds-space-md) var(--ds-space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--doc-w-md)), 1fr));
+}
+
+.doc-wave-key > li {
+  display: grid;
+  grid-template-columns: var(--ds-space-2xl) minmax(0, 1fr);
+  gap: var(--ds-space-sm);
+  align-items: center;
+  font: var(--ds-type-helper);
+}
+
+.doc-wave-key .doc-wave {
+  margin-block-start: 0;
+}
+
+@media (forced-colors: active) {
+  .doc-wave > svg {
+    fill: CanvasText;
+  }
+
+  .doc-wave::before,
+  .doc-wave > i {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+
+  .doc-sounds > li[data-playing] {
+    border-color: Highlight;
+  }
 }
 
 /* Dil */

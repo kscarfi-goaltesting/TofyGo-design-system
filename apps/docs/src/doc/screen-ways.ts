@@ -40,7 +40,7 @@ export const ways: Readonly<Record<string, Way>> = {
   Celebration: { press: solved, when: 'Son sorudan sonra gelir.' },
   Checkbox: { at: '.ds-checkbox .ds-choice-box' },
   CheckboxGroup: { at: '.ds-field:has(.ds-choice [type=checkbox])', screen: 'FamilyAccount', story: 'last-step', press: week, when: 'Hesap kurulurken, öğrenme günlerinde durur.' },
-  ChildRow: { at: '.ds-list-item' },
+  ChildRow: { at: '.ds-list-item:has(.ds-avatar)' },
   Chip: { screen: 'FamilyReport', press: ['The school trip'], when: 'Göreve basınca açılan panelde durur.' },
   CityWindow: { screen: 'Passport', press: ['Today'], wide: true, when: 'Geniş ekranda, “Today” sayfasında durur.' },
   CoachMark: { screen: 'ClassPage', story: 'first-visit', when: 'Sınıf ilk kez açılınca gelir.' },

@@ -337,6 +337,7 @@ Sayfanın çizimleri gerçek bileşenden ve koddan üretilir. Elle çizim, ekran
 | Ölçüler (`measure.tsx`) | Çizilmiş bileşen tarayıcıda ölçülür, token adı o özelliği yazan kuraldan okunur | Ölçülecek kutusu olmayan bileşen nedenini `measure-read.ts` içindeki `unmeasurable` listesine yazar |
 | Tek bakışta (`glance.tsx`) | Prop tipleri, `sizes.ts`, `states.ts` | `variant`, `tone`, `status`, `kind`, `state` satır olur. Cümlesi olmadan çizilmeyen değer `looks.ts` içine eklenir |
 | Token izi (`token-trace.tsx`) | Bileşenin stilindeki `var(--ds-…)` ve `meta.json` | Değer token'dan okunuyorsa zinciri de görünür. `--_ad` ara değişkenleri izlenir |
+| Ekran sayfasında Parçaları göster (`screen-parts.tsx`) | Canlı ekrandaki `.ds-<ad>` öğeleri tarayıcıda ölçülür | Ayrıca yazılmaz. Öğe başka bir sınıf taşıyorsa ya da sınıfını iki bileşen paylaşıyorsa yolu `screen-ways.ts` içine eklenir |
 | Ses ve titreşim (`moments.tsx`) | Koddaki `moment('…')`, `usePress({ moment })` ve `moment="…"`; süreler ses listesinden | Ayrıca yazılmaz. Anı bir `use…` kancası istiyorsa örnek (`X.example.tsx`) o kancayı kullanır |
 | Harita, Bağlar (`graph.ts`, `lineage.tsx`) | İçe aktarmalar ve stiller | Paylaşılan iç parça `internal/ad.tsx` ya da `internal/ad.css` dosyasıdır; araç işlevleri haritaya girmez |
 | Kod (`code.tsx`) | `X.example.tsx` | Geniş yerde iki platform yan yana, darda sekmedir. Öbüründe bulunmayan satır işaretlenir |
