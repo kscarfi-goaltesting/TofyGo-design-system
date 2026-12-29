@@ -57,7 +57,7 @@ describe('SpeechBubble', () => {
     const { container, getByTestId } = await render(
       <div data-testid="row" style={{ width: 328 }}>
         <Stack direction="horizontal" gap="none" align="center">
-          {side === 'start' ? parts : parts.toReversed()}
+          {side === 'start' ? parts : [...parts].reverse()}
         </Stack>
       </div>,
     );
