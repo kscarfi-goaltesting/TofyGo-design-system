@@ -350,8 +350,8 @@ async function screens(): Promise<Outcome> {
     karsilama: [
       ['Tofy selam verir', (p) => see(p, /^Hi! I.m Tofy/)],
       ['pasaport açılır', async (p) => { await press(p, 'Open it'); await see(p, 'Where first?'); }],
-      ['şehir seçilir', async (p) => { await press(p, 'London'); await see(p, 'Press your first stamp!'); }],
-      ['damga basılır', async (p) => { await press(p, 'Press'); await see(p, 'London is in your passport.'); }],
+      ['şehir seçilir', async (p) => { await press(p, 'London'); await see(p, 'Press your stamp'); }],
+      ['damgayı basar', async (p) => { await press(p, 'Stamp it'); await see(p, 'London is in!'); }],
       ['söz verilen pasaport açılır', async (p) => { await press(p, 'Open passport'); await see(p, 'My passport'); }],
       ['sıradaki şehre gidilir', async (p) => { await p.waitForTimeout(500); await press(p, 'Go to Istanbul'); await see(p, 'Reading is first.'); }],
     ],
@@ -401,7 +401,7 @@ async function screens(): Promise<Outcome> {
       ['gün biter, "bir tane daha" denmez', async (p) => { await press(p, 'Finish the day'); await see(p, /That.s all for today!/); if (await p.getByText(/one more|again|keep going/i).count()) throw new Error('günü uzatan söz var'); }],
       ['veda', (p) => press(p, /^Bye/)],
     ],
-    pasaport: [['pasaport', (p) => see(p, /Deniz|passport|Passport/)], ['yolculuk', (p) => press(p, 'Journey')], ['bugün', (p) => press(p, 'Today')], ['şehre girer', (p) => press(p, 'Open Tokyo')]],
+    pasaport: [['pasaport', (p) => see(p, /Deniz|passport|Passport/)], ['damgayı basar', async (p) => { await press(p, 'Stamp it'); await see(p, 'New York is in!'); }], ['yolculuk', (p) => press(p, 'Journey')], ['bugün', (p) => press(p, 'Today')], ['şehre girer', (p) => press(p, 'Open Tokyo')]],
     'ebeveyn-raporu': [
       ['haftanın cümlesi ve biten görevlerin sayısı', async (p) => { await see(p, 'Deniz can follow a short talk about a trip.'); await see(p, '14 tasks this week'); }],
       ['geçen hafta kendi cümlesi ve sayısıyla gelir', async (p) => {
@@ -1133,6 +1133,7 @@ const emblemJobs = {
   'iki şehir arasındaki yol': '.ds-journey-map__road',
   'çocuğun bulunduğu yer': '.ds-lesson-progress__walker',
   'bulunan nesnenin izi': '.ds-hidden-object__trace',
+  'damganın sapı': '.ds-stamp-press',
   bekleme: '.ds-spinner, .ds-loading-state',
   geçiş: '.ds-screen-transition__steps, .ds-app-opening__stage',
   'adı yazılmamış çocuk': '.ds-avatar',

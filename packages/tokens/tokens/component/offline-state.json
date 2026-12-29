@@ -1,0 +1,24 @@
+{
+  "$description": "OfflineState: içerik gelmedi. Düzeni `state-screen` verir",
+  "offline-state": {
+    "drawing": {
+      "$description": "Açılmayan sayfadaki mola çizimi. Eni sabit, boyu orandan gelir",
+      "width": {
+        "$type": "dimension",
+        "narrow": {
+          "$value": "{ref.size.280}",
+          "$description": "Telefon, yatay telefon da"
+        },
+        "wide": {
+          "$value": "{ref.size.360}",
+          "$description": "Tablet ve geniş pencere"
+        }
+      },
+      "ratio": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "Eninin boyuna oranı. Başka oranda çizimi olan marka kutunun ortasında kalır"
+      }
+    }
+  }
+}

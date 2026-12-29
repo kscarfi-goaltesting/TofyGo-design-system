@@ -31,6 +31,61 @@
         "$value": 1
       }
     },
+    "paired": {
+      "fill": {
+        "$type": "number",
+        "$description": "Çocuğun bastığı sayfada damga yerinin bu kadarını doldurur; kalanında çocuk yerini seçer",
+        "$value": 0.84
+      },
+      "tallest": {
+        "$type": "number",
+        "$description": "Damga ekran boyunun en çok bu kadarıdır: iki sıra, adları, başlık ve iş ilk ekrana sığar. Yatay telefonda ve geniş ekranda iş yana geçtiği için pay büyür",
+        "narrow": {
+          "$value": 0.16
+        },
+        "short": {
+          "$value": 0.2
+        },
+        "wide": {
+          "$value": 0.27
+        }
+      }
+    },
+    "work": {
+      "width": {
+        "$type": "dimension",
+        "$description": "Yanda duran işin en genişi. Karakterin karesi de bundan büyük olmaz",
+        "$value": "{ref.size.360}"
+      },
+      "text-width": {
+        "$type": "dimension",
+        "$description": "İşin karakterin yanında alabileceği en dar yer. Daha azı kalırsa karakter işin üstüne çıkar",
+        "$value": "{ref.size.160}",
+        "$extensions": {
+          "ds.with-text": true
+        }
+      },
+      "beside": {
+        "$type": "number",
+        "$description": "İş yandayken damgalar sayfanın en çok bu kadarını alır",
+        "$value": 0.6
+      }
+    },
+    "character": {
+      "tallest": {
+        "$type": "number",
+        "$description": "İşin yanındaki karakterin karesi ekran boyunun en çok bu kadarıdır, işi ekranın dışına itmez. Sevinirken zıplar: karesinde yukarıda yer kalır. Tablette ve iş yana geçince büyür",
+        "narrow": {
+          "$value": 0.22
+        },
+        "medium": {
+          "$value": 0.3
+        },
+        "wide": {
+          "$value": 0.45
+        }
+      }
+    },
     "column": {
       "$type": "dimension",
       "$description": "Bir damganın en dar yeri. Sayfa genişledikçe damga büyür ve sayısı artar",
@@ -121,6 +176,11 @@
       "$type": "number",
       "$description": "O mürekkebin kalınlığı, 400 birimlik damga kutusunda",
       "$value": 40
+    },
+    "new-ring-thin": {
+      "$type": "number",
+      "$description": "Çocuk damgaya kısa bastıysa o mürekkep bu kadar incedir; bastıkça kalınlaşır",
+      "$value": 16
     }
   }
 }

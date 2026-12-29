@@ -8,8 +8,8 @@ export interface SvgArtProps {
   /** Çizim bilgi taşıyorsa anlatımı. Verilmezse süstür, ekran okuyucu atlar. */
   label?: string | undefined;
   className?: string | undefined;
-  /** Yalnızca çizimin yeri, boyu ve oranı: `translate`, `scale`, `aspectRatio`. */
-  place?: Pick<CSSProperties, 'translate' | 'scale' | 'aspectRatio'> | undefined;
+  /** Yalnızca çizimin yeri, boyu, oranı ve görünürlüğü. */
+  place?: Pick<CSSProperties, 'translate' | 'scale' | 'aspectRatio' | 'opacity'> | undefined;
 }
 
 /**

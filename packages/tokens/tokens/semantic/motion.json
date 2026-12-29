@@ -366,6 +366,17 @@
         "ds.platform": "script"
       }
     },
+    "stamp-hold": {
+      "$value": "{ref.duration.150}",
+      "$description": "Parmak kâğıtta bu kadar durunca damga basar. Daha kısa dokunuş da bir basıştır",
+      "$extensions": {
+        "ds.platform": "script"
+      }
+    },
+    "stamp-soak": {
+      "$value": "{ref.duration.900}",
+      "$description": "Mürekkebin kâğıda işlemesi: bu kadar basılı duran damga dolu iz bırakır"
+    },
     "breath": {
       "$value": "{ref.duration.400}",
       "$description": "Karakterin iki hareketi arası",

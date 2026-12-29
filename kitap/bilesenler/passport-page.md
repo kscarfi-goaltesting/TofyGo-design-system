@@ -15,12 +15,12 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/passport-page--belge) |
+| [Yolculuk](grup-yolculuk.md) | React ve React Native | Çocuk | [Storybook'ta 6 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/passport-page--belge) |
 
 ## Ne zaman kullanılır
 
 - Çocuğun pasaport ekranında.
-- Yeni kazanılan damga sayfaya basılırken.
+- Çocuğun bastığı izler yeniden gösterilirken.
 - Raporda bitirilen şehirler gösterilirken.
 
 ## Canlı örnek
@@ -45,6 +45,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 ## Başkasını seçin
 
+- Yeni kazanılan damgayı çocuk basacaksa: [StampPress](stamp-press.md)
 - Tek bir damga gösterilecekse: [Stamp](stamp.md)
 - Şehirler arası yol gösterilecekse: [JourneyMap](journey-map.md)
 - Gelinen günler gösterilecekse: [VisitedDays](visited-days.md)
@@ -159,10 +160,14 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Kâğıt ekranın içinde** | Sayfa kart gibi durmaz. Zemini, köşesi ve iç boşluğu kalkar, yazılar ekranın başlığıyla hizalanır. |
 | **Yeni damga** | `newStamp` verildikçe mürekkep halkası kalır. Çocuk sayfayı gördükten sonra verilmez. |
 | **Damganın yeri** | Sırasından gelir ve hep aynıdır. Yeni şehir eklenince eskiler yerinde kalır. |
+| **Çocuğun izi** | `mark` verilen damga çocuğun bastığı yerde, açıda ve mürekkeple durur. O zaman sayfa her ekranda iki sütundur, iz her boyda aynı yere düşer. İzi olmayan damgalar kalan yerlere sırayla gelir. |
+| **Sayfanın işi** | `children` damgaların altına sayfanın tek işini koyar: sıradaki şehre giden buton. Tofy yanında durur, büyük yazıda butonun üstüne çıkar. Karakteri olmayan markada buton satırı doldurur. |
+| **Ekran değişirken** | Gelen sayfanın Tofy'si geçiş bitince belirir, giden sayfanınki hemen çekilir. Ekranda hep tek Tofy vardır, buton yerinden oynamaz. |
+| **Yatay ekran** | İşi olan sayfada buton ve Tofy damgaların yanına geçer. Yatay telefonda iki sıra damga ilk ekrana sığar. |
 | **Dokunma** | `onPressStamp` verilirse basılan damgalar buton olur. Boş yer buton olmaz. |
 | **Boş hâl** | Damga yoksa sayı yerine “No stamps yet. Where first?” yazar. |
 | **Uzun metin** | Sayfanın adı alt satıra iner, damgalar aşağı kayar. Şehrin adı damgadan genişse biraz küçülür, kelime bölünmez. |
-| **Hata hâli** | Yoktur: kazanılan damga geri alınmaz. Kayıt gelemezse sayfanın yerine `OfflineState` konur. |
+| **Hata hâli** | Yoktur: kazanılan damga geri alınmaz. Kayıt gelemezse sayfanın yerine `OfflineState` konur, bağlantı varsa `reason="not-loaded"` ile. |
 
 ## Hareket
 
@@ -248,7 +253,7 @@ import Animated from 'react-native-reanimated';
 import { stampSources } from '@tofygo/art/native';
 import { animate, fade, useTokens, type Keyframes } from '@tofygo/react-native';
 
-export default function StampPress() {
+export default function StampLands() {
   const t = useTokens();
   // Yukarıda bekler, hızlı basar. Bekleme token'ın içindedir.
   const press: Keyframes = {
@@ -386,10 +391,33 @@ export default function Example() {
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `title` (zorunlu) | `string` |  | Sayfanın adı, çoğunlukla ülke. |
-| `stamps` (zorunlu) | `readonly { city: CityName; stamped: boolean; note?: string \| undefined }[]` |  | Damgalar ve boş yerler. |
-| `newStamp` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Az önce kazanılan damga. Gözün önünde basılır. |
+| `stamps` (zorunlu) | `readonly PassportStamp[]` |  | Damgalar ve boş yerler. İçlerinden birinde `mark` varsa sayfa elle basılmış durur: damgalar her ekran boyunda ikişerdir. |
+| `newStamp` | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  | Az önce kazanılan damga. Gözün önünde kendiliğinden basılır. Çocuk basacaksa `StampPress` kullanılır. |
 | `onPressStamp` | `(city: CityName) => void` |  | Damgaya dokununca. |
+| `children` | `ReactNode` |  | Sayfanın altındaki tek iş: sıradaki şehre giden buton. Markanın karakteri yanında durur, geniş ekranda ikisi sayfanın yanına geçer. |
 | `size` | `'md' \| 'lg'` | `'lg'` | Boy. `lg` varsayılandır; `md` damgaların sık durduğu sayfadır, örneğin raporda. |
+
+### PassportStamp
+
+Pasaport sayfasında bir yer: basılmış damga ya da sıradaki şehrin boş yeri.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `city` (zorunlu) | `'cairo' \| 'istanbul' \| 'lisbon' \| 'london' \| 'new-york' \| 'rio' \| 'seoul' \| 'tokyo'` |  |  |
+| `stamped` (zorunlu) | `boolean` |  |  |
+| `note` | `string` |  | Damganın basıldığı gün. Boş yerde yazmaz. |
+| `mark` | `StampMark` |  | Çocuğun kendi eliyle bastığı iz: `StampPress` verir. Verilmezse damga listedeki sırasına düşer. |
+
+### StampMark
+
+Çocuğun elinden çıkan iz: dört sayı. Uygulama saklar, her ekran boyunda aynı yere düşer.
+
+| Prop | Tip | Varsayılan | Ne yapar |
+| --- | --- | --- | --- |
+| `x` (zorunlu) | `number` |  | Sayfadaki yeri, soldan sağa: 0 ile 1 arası. |
+| `y` (zorunlu) | `number` |  | Sayfadaki yeri, yukarıdan aşağı: 0 ile 1 arası. |
+| `turn` (zorunlu) | `number` |  | Açısı, derece: -9 ile 9 arası. |
+| `ink` (zorunlu) | `number` |  | Mürekkebi: kısa basışta 0'a yakındır ve kâğıdın dokusu görünür, uzun basışta 1'dir ve iz dolar. |
 
 <details>
 
@@ -412,10 +440,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>PassportPage okur: 31 bileşen token'ı</summary>
+<summary>PassportPage okur: 43 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `character-stage.size.md` | 200 px | `ref.size.200` |
+| `passport-page.character.tallest.medium` | 0.3 |  |
+| `passport-page.character.tallest.narrow` | 0.22 |  |
+| `passport-page.character.tallest.wide` | 0.45 |  |
 | `passport-page.column.md` | 128 px | `ref.size.128` |
 | `passport-page.column.lg` | 160 px | `ref.size.160` |
 | `passport-page.column.xl` | 200 px | `ref.size.200` |
@@ -432,15 +464,23 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `passport-page.name.xl` | çocuk Atkinson Hyperlegible Next 700, 20/1.3, yetişkin Atkinson Hyperlegible Next 700, 18/1.3 | `type.question` |
 | `passport-page.new` | `#ffd966` | `fill.accent.default` |
 | `passport-page.new-ring` | 40 |  |
+| `passport-page.new-ring-thin` | 16 |  |
 | `passport-page.note.md` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `passport-page.note.lg` | Atkinson Hyperlegible Next 400, 15/1.4 | `type.helper` |
 | `passport-page.note.xl` | Atkinson Hyperlegible Next 400, 18/1.5 | `type.body` |
+| `passport-page.paired.fill` | 0.84 |  |
+| `passport-page.paired.tallest.narrow` | 0.16 |  |
+| `passport-page.paired.tallest.short` | 0.2 |  |
+| `passport-page.paired.tallest.wide` | 0.27 |  |
 | `passport-page.pressed` | açık `#ffe7bf`, koyu `#241640` | `tone.record.emblem` |
 | `passport-page.radius` | 16 px | `radius.inner` |
 | `passport-page.row-gap` | 24 px | `space.md` |
 | `passport-page.text-gap.md` | 8 px | `space.xs` |
 | `passport-page.text-gap.lg` | 12 px | `inner.md` |
 | `passport-page.text-gap.xl` | 16 px | `space.sm` |
+| `passport-page.work.beside` | 0.6 |  |
+| `passport-page.work.text-width` | 160 px | `ref.size.160` |
+| `passport-page.work.width` | 360 px | `ref.size.360` |
 | `stamp.line.md` | 2 px | `line-width.control` |
 | `stamp.line.lg` | 3 px | `line-width.selected` |
 | `stamp.line.xl` | 3 px | `line-width.selected` |
@@ -450,8 +490,8 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `motion.stamp-ring` `offset.press` `text.default` `text.soft` `tilt.stamp`
+Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.stamp-ring` `offset.press` `space.xs` `space.sm` `space.md` `space.lg` `text.default` `text.soft` `tilt.stamp`
 
 ## Yakın bileşenler
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td></td></tr><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="journey-map.md">journey-map.md</a></td><td></td></tr><tr><td><strong>VisitedDays</strong></td><td>Bu haftanın yedi gününü damgalarla, bugüne kadarki toplam günü yazıyla gösterir.</td><td><a href="visited-days.md">visited-days.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>StampPress</strong></td><td>Kazanılan damgayı çocuğun kendi eliyle bastığı pasaport sayfası.</td><td><a href="stamp-press.md">stamp-press.md</a></td><td></td></tr><tr><td><strong>Stamp</strong></td><td>Biten bir şehrin damgası ve henüz basılmamış damganın yeri.</td><td><a href="stamp.md">stamp.md</a></td><td></td></tr><tr><td><strong>JourneyMap</strong></td><td>Şehirler arası yol: gezilen şehirler, çocuğun bulunduğu yer ve sıradaki durak.</td><td><a href="journey-map.md">journey-map.md</a></td><td></td></tr><tr><td><strong>VisitedDays</strong></td><td>Bu haftanın yedi gününü damgalarla, bugüne kadarki toplam günü yazıyla gösterir.</td><td><a href="visited-days.md">visited-days.md</a></td><td></td></tr><tr><td><strong>Celebration</strong></td><td>Görev ya da şehir bitince bir kez oynayan tam ekran an.</td><td><a href="celebration.md">celebration.md</a></td><td></td></tr></tbody></table>

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Button, Card, Grid, Heading, SafeAreaScreen, ScreenTransition, Stack, Stamp, Text, CharacterStage, hasCharacter, useAtLeast, type ButtonProps, type CityName } from '@ds/ui';
+import { Button, Card, Grid, Heading, SafeAreaScreen, ScreenTransition, Stack, Stamp, StampPress, Text, CharacterStage, hasCharacter, useAtLeast, type ButtonProps, type CityName, type StampMark } from '@ds/ui';
 
 const cities = [
   { id: 'istanbul', name: 'Istanbul' },
@@ -9,37 +9,34 @@ const cities = [
 ] as const;
 
 export interface WelcomeProps {
-  /** İlk damga basıldıktan sonra. Pasaport ekranı açılır. */
-  onDone: (city: CityName) => void;
+  /** Çocuk ilk damgasını bastı, pasaportu açılır. `mark`: bıraktığı iz. Saklanır, pasaportta aynı yerde durur. */
+  onDone: (city: CityName, mark: StampMark) => void;
 }
 
 /** İlk iki dakika: tanış, şehrini seç, ilk damganı bas. Form ve hesap sorulmaz. */
 export function Welcome({ onDone }: WelcomeProps) {
   const [step, setStep] = useState<'hello' | 'where' | 'stamp'>('hello');
   const [city, setCity] = useState<(typeof cities)[number]>(cities[0]);
-  const [stamped, setStamped] = useState(false);
+  const [mark, setMark] = useState<StampMark>();
   const wide = useAtLeast('lg');
   const roomy = useAtLeast('md');
   const tall = useAtLeast('md', 'height');
-  const short = !useAtLeast('sm', 'height');
-  // Tablette kartlar büyür ve sayfanın ortasında durur.
+  // Tablette kartlar büyür, ikişer durur.
   const page = roomy && tall;
-  // Kısa ekranda damga ve Tofy küçülür: ana buton kaydırmadan görünür.
-  const large = useAtLeast(wide ? 'md' : 'lg', 'height');
 
   return (
     // “Open it”: pasaport Tofy'nin elinden kalkıp açılır, altından ikinci ekran çıkar.
     <ScreenTransition screenKey={step} kind={step === 'where' ? 'cover' : 'page'}>
       {step === 'hello' && (
-        <Scene cover tone="welcome" title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
+        <Cover title="Hi! I’m Tofy." text="I have a passport for you." action={{ children: 'Open it', onPress: () => setStep('where') }}>
           {/* Önce el sallar, sonra pasaportu uzatır. Söz ikisinde de doğrudur: pasaport henüz görünmüyorken “This is” denmez. */}
           <CharacterStage motion="hello" pose="welcome" size="fill" />
-        </Scene>
+        </Cover>
       )}
       {step === 'where' && (
         // Açılan pasaportun sayfası: krem kâğıt.
         <SafeAreaScreen tone="record" width={page && wide ? 'wide' : 'default'} scroll>
-          <Stack grow justify={page ? 'center' : 'start'} gap="lg">
+          <Stack grow justify="center" gap="lg">
             <Heading level={1} size="display">
               Where first?
             </Heading>
@@ -67,34 +64,32 @@ export function Welcome({ onDone }: WelcomeProps) {
         </SafeAreaScreen>
       )}
       {step === 'stamp' && (
-        <Scene
-          tone="finale"
-          title={stamped ? `${city.name} is in your passport.` : 'Press your first stamp!'}
-          action={stamped ? { children: 'Open passport', onPress: () => onDone(city.id) } : { children: 'Press', variant: 'accent', onPress: () => setStamped(true) }}
-        >
-          <Stack direction={short ? 'horizontal' : 'vertical'} align="center" justify="center" gap={large ? 'sm' : 'xs'} grow>
-            <Stamp city={city.id} size={large ? 'xl' : 'lg'} state={stamped ? 'stamped' : 'empty'} animated={stamped} />
-            {/* Damga oturur, Tofy zıplar, sonra şehrin eşyasıyla durur: simit, şemsiye, top, öğle yemeği. İkisi aynı boydadır. */}
-            <CharacterStage motion={stamped ? 'stamp' : 'breathe'} pose={stamped ? city.id : undefined} delay={stamped ? 900 : 0} size={large ? 'lg' : 'md'} grounded alt="" />
+        // İlk iz çocuğun kendi elinden çıkar. Basınca aynı yerde pasaportunu açan buton durur.
+        <SafeAreaScreen tone="record" width="wide" scroll>
+          <Stack grow justify="center">
+            <StampPress city={city.id} stamps={cities.map(({ id }) => ({ city: id, stamped: false }))} value={mark} onStamp={setMark}>
+              {mark && (
+                <Button fullWidth onPress={() => onDone(city.id, mark)}>
+                  Open passport
+                </Button>
+              )}
+            </StampPress>
           </Stack>
-        </Scene>
+        </SafeAreaScreen>
       )}
     </ScreenTransition>
   );
 }
 
-interface SceneProps {
-  /** Uygulamanın kapağı: dev pati izinin durduğu tek ekran. */
-  cover?: boolean;
-  tone: 'welcome' | 'finale';
+interface CoverProps {
   title: string;
-  text?: string;
+  text: string;
   action: ButtonProps;
   children: ReactNode;
 }
 
-/** Tek renk ekran: söz üstte, tek buton altta, kalan yer Tofy'nin. Geniş ekranda ve yatay telefonda söz ile buton solda durur. */
-function Scene({ cover, tone, title, text, action, children }: SceneProps) {
+/** Uygulamanın kapağı: dev pati izi yalnızca burada durur. Söz üstte, tek buton altta, kalan yer Tofy'nin. Geniş ekranda ve yatay telefonda söz ile buton solda durur. */
+function Cover({ title, text, action, children }: CoverProps) {
   const wide = useAtLeast('lg');
   const long = useAtLeast('sm');
   const tall = useAtLeast('md', 'height');
@@ -104,12 +99,12 @@ function Scene({ cover, tone, title, text, action, children }: SceneProps) {
       <Heading level={1} size={short ? 'title' : 'display'}>
         {title}
       </Heading>
-      {text && <Text size="question">{text}</Text>}
+      <Text size="question">{text}</Text>
     </Stack>
   );
   return (
     // Maskotu olmayan markada kapağı şehir penceresi doldurur.
-    <SafeAreaScreen tone={tone} emblem={cover ? 'bottom-right' : undefined} city={cover && !hasCharacter ? 'istanbul' : undefined} width="wide" scroll>
+    <SafeAreaScreen tone="welcome" emblem="bottom-right" city={hasCharacter ? undefined : 'istanbul'} width="wide" scroll>
       {wide || (long && short) ? (
         <Stack direction="horizontal" align="stretch" gap={short ? 'md' : 'none'} padding={tall ? 'xl' : 'sm'} grow>
           <Stack align="start" justify="center" gap={short ? 'md' : 'lg'} grow>
@@ -121,8 +116,8 @@ function Scene({ cover, tone, title, text, action, children }: SceneProps) {
       ) : (
         <Stack gap="md" grow>
           {words}
-          <Stack gap={cover ? 'none' : 'md'} grow>
-            {/* Maskotu olmayan markada da yer tutar: buton altta kalır. Kapakta Tofy butonun kenarına basar. */}
+          <Stack gap="none" grow>
+            {/* Tofy butonun kenarına basar. Maskotu olmayan markada da yer tutar: buton altta kalır. */}
             <Stack grow>{children}</Stack>
             <Button size="xl" {...action} fullWidth />
           </Stack>

@@ -41,6 +41,12 @@ export const timing = {
   stampPress: 80,
   /** Damganın inmeye başladığı andan kâğıda değdiği ana kadar. `motion.stamp-press.delay + motion.stamp-press` */
   stampLand: 320,
+  /** Parmak kâğıtta bu kadar durunca damga basar. Daha kısa dokunuş da bir basıştır. `delay.stamp-hold` */
+  stampHold: 150,
+  /** Mürekkebin kâğıda işlemesi: bu kadar basılı duran damga dolu iz bırakır. `delay.stamp-soak` */
+  stampSoak: 900,
+  /** Basan damga kalkar ve gider. `motion.icon` */
+  stampAway: 420,
   /** Görev ezgisinin son akoru: damga kâğıda değer ya da iki el çakışır. `beat.task` */
   beatTask: 320,
   /** Şehir ezgisinde damganın kâğıda değdiği an. `beat.city` */

@@ -30,7 +30,7 @@ for (const theme of ['light', 'dark'] as const) {
   </style>
   <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${emblem(820, 120, 980, valueOf(`tone.${tone}.emblem`), -16)}</svg>
   ${device('ekranlar-ogretmen-paneli--default', theme, [1280, 900], 0.72, 'left:64px;top:106px', 20)}
-  ${device('ekranlar-pasaport--default', theme, [390, 800], 0.8, 'left:836px;top:64px', 36)}
+  ${device('ekranlar-pasaport--stamped', theme, [390, 800], 0.8, 'left:836px;top:64px', 36)}
   ${device('ekranlar-cevap--correct', theme, [390, 800], 0.8, 'left:1208px;top:140px', 36)}`);
   for (const frame of await page.locator('iframe').all()) await frame.contentFrame().locator('#storybook-root > *').first().waitFor({ timeout: 30_000 });
   // Cevap ekranı odağı butona taşır. Tanıtımda klavye halkası görünmez.

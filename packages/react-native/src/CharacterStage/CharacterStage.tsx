@@ -13,7 +13,7 @@ import { useAtLeast } from '../internal/container.tsx';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { animate, settleFrom, travel } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
-import { useOrigin } from '../internal/origin.tsx';
+import { useCharacterTaken, useOrigin } from '../internal/origin.tsx';
 import { useMergedRef } from '../internal/refs.ts';
 import { inScene, SceneContext } from '../internal/scene.ts';
 
@@ -70,6 +70,7 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
   // Marka bu pozu çizmemişse karakter hareketiyle kalır, ekrandan kaybolmaz.
   const pose = wantedPose && isCharacterPose(wantedPose) ? wantedPose : undefined;
   const held = useOrigin(pose === 'welcome' ? 'passport' : null);
+  const isAway = useCharacterTaken();
 
   // Dokununca selam: istenen hareket ya da `playKey` değişince yeniden uygulamanın dediği oynar.
   const asked = `${motion}|${playKey ?? ''}`;
@@ -166,7 +167,7 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
       ref={useMergedRef(room.ref, ref)}
       onLayout={room.onLayout}
       testID={testID}
-      style={[fills ? [styles.room, { minHeight: sizes.sm }] : [styles.box, { width: side * across }], style]}
+      style={[fills ? [styles.room, { minHeight: sizes.sm }] : [styles.box, { width: side * across }], isAway && styles.waiting, style]}
       {...(interactive ? {} : label ? { role: 'img', 'aria-label': label, accessible: true } : { 'aria-hidden': true })}
     >
       {/* Oran içeridedir: sınırlanan kutunun kendisinde Yoga yalnızca eni küçültür, boyu ilk enden hesaplar. */}

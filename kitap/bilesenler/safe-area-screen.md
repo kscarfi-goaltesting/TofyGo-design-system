@@ -159,7 +159,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Dar kap** | Telefonda kenar boşluğu 24 pikseldir, içerik ekranı doldurur. Yatayda çentiğin payı da bırakılır. |
 | **Uzun metin** | İçerik uzayınca ekran kayar, alt parça yerinde kalır. |
 | **Boş hâl** | Zemin ekranı doldurur, içerik az olsa da altta başka renk görünmez. Boş ekranı `EmptyState` anlatır. |
-| **Hata hâli** | Kendi hata hâli yoktur. Ekranın bütünü gelemediyse yerine `OfflineState` geçer (`full`), içine konmaz. Yalnızca bir bölümü gelemediyse o bölümün yerine `md` konur. |
+| **Hata hâli** | Kendi hata hâli yoktur. Ekranın bütünü gelemediyse yerine `OfflineState` geçer (`full`). Alt menü kalacaksa içine konur. Yalnızca bir bölümü gelemediyse o bölümün yerine `md` konur. |
 
 ## Hareket
 

@@ -23,6 +23,7 @@ const told: Readonly<Record<string, readonly MomentName[]>> = {
   ProcessFrames: ['not-yet'],
   SpeakButton: ['your-turn', 'recorded'],
   SpellRow: ['correct', 'not-yet'],
+  StampPress: ['passport-open', 'stamp', 'step'],
   Toast: ['notice'],
 };
 /** Uygulamada çalmayan sesler. */

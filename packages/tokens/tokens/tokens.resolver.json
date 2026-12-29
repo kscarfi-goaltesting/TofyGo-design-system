@@ -258,6 +258,9 @@
           "$ref": "./component/number-pad.json"
         },
         {
+          "$ref": "./component/offline-state.json"
+        },
+        {
           "$ref": "./component/option-list.json"
         },
         {
@@ -376,6 +379,9 @@
         },
         {
           "$ref": "./component/stack.json"
+        },
+        {
+          "$ref": "./component/stamp-press.json"
         },
         {
           "$ref": "./component/stamp.json"

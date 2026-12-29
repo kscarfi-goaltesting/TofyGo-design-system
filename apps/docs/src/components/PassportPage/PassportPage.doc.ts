@@ -2,8 +2,9 @@ import type { ComponentDoc } from '../../doc.ts';
 
 export default {
   summary: 'Pasaportun bir sayfası: basılan damgalar ve sıradaki şehirlerin yerleri.',
-  when: ['Çocuğun pasaport ekranında.', 'Yeni kazanılan damga sayfaya basılırken.', 'Raporda bitirilen şehirler gösterilirken.'],
+  when: ['Çocuğun pasaport ekranında.', 'Çocuğun bastığı izler yeniden gösterilirken.', 'Raporda bitirilen şehirler gösterilirken.'],
   whenNot: [
+    { text: 'Yeni kazanılan damgayı çocuk basacaksa', use: 'StampPress' },
     { text: 'Tek bir damga gösterilecekse', use: 'Stamp' },
     { text: 'Şehirler arası yol gösterilecekse', use: 'JourneyMap' },
     { text: 'Gelinen günler gösterilecekse', use: 'VisitedDays' },
@@ -30,10 +31,14 @@ export default {
     { topic: 'Kâğıt ekranın içinde', text: 'Sayfa kart gibi durmaz. Zemini, köşesi ve iç boşluğu kalkar, yazılar ekranın başlığıyla hizalanır.' },
     { topic: 'Yeni damga', text: '`newStamp` verildikçe mürekkep halkası kalır. Çocuk sayfayı gördükten sonra verilmez.' },
     { topic: 'Damganın yeri', text: 'Sırasından gelir ve hep aynıdır. Yeni şehir eklenince eskiler yerinde kalır.' },
+    { topic: 'Çocuğun izi', text: '`mark` verilen damga çocuğun bastığı yerde, açıda ve mürekkeple durur. O zaman sayfa her ekranda iki sütundur, iz her boyda aynı yere düşer. İzi olmayan damgalar kalan yerlere sırayla gelir.' },
+    { topic: 'Sayfanın işi', text: '`children` damgaların altına sayfanın tek işini koyar: sıradaki şehre giden buton. Tofy yanında durur, büyük yazıda butonun üstüne çıkar. Karakteri olmayan markada buton satırı doldurur.' },
+    { topic: 'Ekran değişirken', text: 'Gelen sayfanın Tofy\'si geçiş bitince belirir, giden sayfanınki hemen çekilir. Ekranda hep tek Tofy vardır, buton yerinden oynamaz.' },
+    { topic: 'Yatay ekran', text: 'İşi olan sayfada buton ve Tofy damgaların yanına geçer. Yatay telefonda iki sıra damga ilk ekrana sığar.' },
     { topic: 'Dokunma', text: '`onPressStamp` verilirse basılan damgalar buton olur. Boş yer buton olmaz.' },
     { topic: 'Boş hâl', text: 'Damga yoksa sayı yerine “No stamps yet. Where first?” yazar.' },
     { topic: 'Uzun metin', text: 'Sayfanın adı alt satıra iner, damgalar aşağı kayar. Şehrin adı damgadan genişse biraz küçülür, kelime bölünmez.' },
-    { topic: 'Hata hâli', text: 'Yoktur: kazanılan damga geri alınmaz. Kayıt gelemezse sayfanın yerine `OfflineState` konur.' },
+    { topic: 'Hata hâli', text: 'Yoktur: kazanılan damga geri alınmaz. Kayıt gelemezse sayfanın yerine `OfflineState` konur, bağlantı varsa `reason="not-loaded"` ile.' },
   ],
   motion: {
     story: 'NewStamp',
@@ -58,5 +63,5 @@ export default {
     says: ['My passport, region', '3 stamps', 'London stamp, image', 'A space for the Tokyo stamp, image'],
     notes: ['Damgalar bir liste olarak okunur, dağınık durmaları okuma sırasını değiştirmez.'],
   },
-  related: ['Stamp', 'JourneyMap', 'VisitedDays', 'Celebration'],
+  related: ['StampPress', 'Stamp', 'JourneyMap', 'VisitedDays', 'Celebration'],
 } satisfies ComponentDoc;

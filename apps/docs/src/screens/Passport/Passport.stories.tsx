@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '../../story.ts';
 import { Passport } from './Passport.tsx';
 
@@ -7,8 +8,8 @@ const meta = {
   component: Passport,
   args: {
     stops: [
-      { id: 'istanbul', name: 'Istanbul', stampedOn: '24 May' },
-      { id: 'london', name: 'London', stampedOn: '2 June' },
+      { id: 'istanbul', name: 'Istanbul', stampedOn: '24 May', mark: { x: 0.2, y: 0.14, turn: -6, ink: 1 } },
+      { id: 'london', name: 'London', stampedOn: '2 June', mark: { x: 0.84, y: 0.36, turn: 5, ink: 0.2 } },
       { id: 'new-york', name: 'New York', stampedOn: '19 December' },
       { id: 'tokyo', name: 'Tokyo' },
       { id: 'seoul', name: 'Seoul' },
@@ -29,3 +30,20 @@ const meta = {
 export default meta;
 
 export const Default: StoryObj<typeof meta> = {};
+
+/** Yeni damga yokken pasaport: çocuğun bastığı izler yerindedir, sıradaki şehir bekler. */
+export const Stamped: StoryObj<typeof meta> = {
+  args: { newStamp: undefined, stops: meta.args.stops.map((stop) => (stop.id === 'new-york' ? { ...stop, mark: { x: 0.12, y: 0.84, turn: 4, ink: 0.7 } } : stop)) },
+};
+
+/** İnternet var ama pasaport açılmadı. “Try again” butonuna basın: buton bekler, sonra sayfa açılır. */
+export const NotLoaded: StoryObj<typeof meta> = {
+  render: function Render(args) {
+    const [state, setState] = useState<'missing' | 'trying' | 'open'>('missing');
+    const onRetry = () => {
+      setState('trying');
+      setTimeout(() => setState('open'), 2500);
+    };
+    return <Passport {...args} missing={state === 'open' ? undefined : { onRetry, retrying: state === 'trying' }} />;
+  },
+};

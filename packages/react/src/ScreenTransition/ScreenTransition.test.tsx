@@ -197,6 +197,39 @@ describe('ScreenTransition', () => {
     }
   });
 
+  it('giden ekranda menü yoksa gelen menü sayfasıyla kayar: giden ekranın butonunu örtmez', async () => {
+    const items = ['Today', 'Passport', 'Journey'].map((label) => ({ id: label, label, icon: HomeIcon }));
+    const at = (key: string, menu: boolean) => (
+      <div style={{ inlineSize: 360 }}>
+        <ScreenTransition screenKey={key}>
+          <h1>Screen {key}</h1>
+          {menu && <NavigationBar items={items} value="Today" onChange={() => {}} />}
+        </ScreenTransition>
+      </div>
+    );
+    const { container, update } = await render(at('one', false));
+    await update(at('two', true));
+    expect(box(container).getAttribute('data-playing')).toBe('page');
+    expect(getComputedStyle(container.querySelector('nav')!).animationName).toBe('none');
+  });
+
+  it('geçişin içindeki geçiş kendi başınadır: dıştaki kayarken içteki ekran bir kez daha kaymaz', async () => {
+    const at = (key: string) => (
+      <div style={{ inlineSize: 360 }}>
+        <ScreenTransition screenKey={key}>
+          <ScreenTransition screenKey="same">
+            <h1>Screen {key}</h1>
+          </ScreenTransition>
+        </ScreenTransition>
+      </div>
+    );
+    const { container, update } = await render(at('one'));
+    await update(at('two'));
+    const inner = [...container.querySelectorAll('.ds-screen-transition .ds-screen-transition > .ds-screen-transition__screen')];
+    expect(inner).toHaveLength(2);
+    expect(inner.map((page) => getComputedStyle(page).animationName)).toEqual(['none', 'none']);
+  });
+
   describe.skipIf(!hasCharacter)('yeni şehre yürürken', () => {
     const city = (key: string, inside?: ReactNode) => (
       <div style={{ inlineSize: 360 }}>
@@ -208,6 +241,13 @@ describe('ScreenTransition', () => {
       </div>
     );
     const find = (container: Element, name: string) => container.querySelector(`.ds-screen-transition__${name}`)!;
+
+    it('giden sayfadaki karakter hemen çekilir: ekranda iki karakter görünmez', async () => {
+      const { container, update } = await render(city('one', <CharacterStage motion="breathe" alt="" />));
+      await update(city('two'));
+      expect(getComputedStyle(container.querySelector('[data-leaving] .ds-character-stage')!).visibility).toBe('hidden');
+      expect(getComputedStyle(find(container, 'walk').querySelector('.ds-character-stage')!).visibility).toBe('visible');
+    });
 
     it('karakter uzun sayfanın değil ekranın ortasındadır', async () => {
       const { container, update } = await render(city('one'));

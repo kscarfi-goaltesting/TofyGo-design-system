@@ -1,5 +1,6 @@
 import { userEvent } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
+import { wordSources } from '@ds/art/native';
 import { offlineStateSizes } from '@ds/core';
 import { GamepadIcon, WifiOffIcon } from '@ds/icons';
 import { render } from '../../test/render.tsx';
@@ -60,5 +61,34 @@ describe('OfflineState', () => {
     await screen.update(<OfflineState onRetry={onRetry} />);
     expect(say.mock.calls.map(([text]) => text)).toEqual(['No internet right now.', 'Looking…', 'No internet right now.']);
     say.mockRestore();
+  });
+
+  describe('internet varken açılmayan sayfa', () => {
+    const images = (screen: Awaited<ReturnType<typeof render>>) => screen.container.queryAll((node) => node.type === 'Image').map((node) => node.props.source as unknown);
+
+    it('mola çizimi ve kendi cümlesi vardır, karakter yoktur', async () => {
+      const screen = await render(<OfflineState reason="not-loaded" size="full" onRetry={() => {}} />);
+      expect(screen.getByRole('heading', { name: 'This page did not open.' })).toBeOnTheScreen();
+      expect(screen.getByText('Your stamps are safe.')).toBeOnTheScreen();
+      expect(images(screen)).toEqual([wordSources.bench]);
+    });
+
+    it('mola çizimi olmayan markada kesik çizgili yer ve ikon durur', async () => {
+      const bench = jest.spyOn(wordSources, 'bench', 'get').mockReturnValue(undefined as never);
+      const screen = await render(<OfflineState reason="not-loaded" size="full" onRetry={() => {}} />);
+      bench.mockRestore();
+      expect(images(screen)).toEqual([]);
+      expect(screen.container.queryAll((node) => styleOf(node).borderStyle === 'dashed')).toHaveLength(1);
+    });
+
+    it('hazır açıklama yalnızca çocuğa yazılır, verilen söz onun yerine geçer', async () => {
+      const adult = await render(<OfflineState reason="not-loaded" size="full" onRetry={() => {}} />, { audience: 'adult' });
+      expect(adult.queryByText('Your stamps are safe.')).toBeNull();
+      expect(images(adult)).toEqual([]);
+      await adult.unmount();
+      const given = await render(<OfflineState reason="not-loaded" title="The map did not open." description="Your road is still here." onRetry={() => {}} />);
+      expect(given.getByRole('heading', { name: 'The map did not open.' })).toBeOnTheScreen();
+      expect(given.queryByText('Your stamps are safe.')).toBeNull();
+    });
   });
 });

@@ -19,6 +19,13 @@ export function standIn(scene: CharacterMotion, drawn?: CharacterMotion): Stand 
   const scale = to.scale / from.scale;
   return { scale, x: to.x - from.x * scale, y: to.y - from.y * scale };
 }
+/** Çizimin o sahnede dururken kalan saydam payı: küçük duran karakterin üstünde daha çok yer kalır. */
+export function trimIn(scene: CharacterMotion, drawn: CharacterMotion): CharacterMotionInfo['trim'] {
+  const { trim } = characterMotions[drawn];
+  const { scale, x, y } = standIn(scene, drawn) ?? upright;
+  const moved = (part: number, shift: number) => 0.5 + (part - 0.5) * scale + shift;
+  return { top: moved(trim.top, y), end: moved(trim.end, -x), bottom: moved(trim.bottom, -y), start: moved(trim.start, x) };
+}
 /** Bütün hareketlerin ortak saydam payı: karakter tam ekranda bu payı kırpılmış kutuyu doldurur. */
 export const characterFrame: Readonly<{ top: number; inline: number; bottom: number }> = own.characterFrame;
 /** Figürün penceresinden geniş çizilen pozlar: tam ekranda karenin bütün enini kullanırlar. */

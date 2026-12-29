@@ -155,6 +155,35 @@ describe('Button', () => {
     for (const line of lines('ikonsuz')) expect(Math.abs(line.left + line.width / 2 - alone.left - alone.width / 2)).toBeLessThanOrEqual(1);
   });
 
+  it('uygulamanın kendi satırında daralırken kelimesi ortadan bölünmez, kutudan dar yerde ise taşmaz', async () => {
+    const { getByTestId } = await render(
+      <>
+        <div style={{ display: 'flex', inlineSize: 240, gap: 8 }}>
+          <p style={{ margin: 0 }}>A long sentence that takes the room of the row and wraps</p>
+          <Button testID="satır">Continue</Button>
+          <Button testID="süren" loadingLabel="Saving">
+            Continue
+          </Button>
+        </div>
+        <div style={{ inlineSize: 96 }}>
+          <Button testID="dar">Extraordinarily</Button>
+        </div>
+      </>,
+    );
+    await document.fonts.ready;
+    const lines = (name: string) => {
+      const words = document.createRange();
+      words.selectNodeContents(getByTestId(name).element().querySelector('.ds-button__label')!);
+      return words.getClientRects().length;
+    };
+    expect(lines('satır')).toBe(1);
+    expect(getByTestId('dar').element().getBoundingClientRect().width).toBeLessThanOrEqual(96);
+    expect(lines('dar')).toBeGreaterThan(1);
+    // Sürerken okunacak söz butonun içindedir: buton onun kadar geniştir, sözü taşmaz.
+    const busy = getByTestId('süren').element();
+    expect(busy.scrollWidth).toBeLessThanOrEqual(busy.clientWidth);
+  });
+
   it('erişilebilirlik sorunu yok', async () => {
     const { container } = await render(
       <>

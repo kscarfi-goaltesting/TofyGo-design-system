@@ -19,6 +19,19 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+/** Çocuğun bastığı izler ve altında sayfanın tek işi. Yer, açı ve mürekkep her ekranda aynıdır. */
+export const Pressed: Story = {
+  args: {
+    stamps: [
+      { ...stamps[0], mark: { x: 0.2, y: 0.14, turn: -6, ink: 1 } },
+      { ...stamps[1], mark: { x: 0.84, y: 0.36, turn: 5, ink: 0.2 } },
+      { ...stamps[2], mark: { x: 0.32, y: 0.7, turn: 3, ink: 0.7 } },
+      stamps[3],
+    ],
+    children: <Button fullWidth>Go to Tokyo</Button>,
+  },
+};
+
 /** Yeni damga sayfanın üstünde basılır, sayfa onunla 2 px iner. */
 export const NewStamp: Story = { render: () => <NewStampDemo /> };
 

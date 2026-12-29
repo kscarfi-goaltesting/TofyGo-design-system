@@ -12,7 +12,7 @@ Oynatıcının kuralları: [0016](../decisions/0016-an-ve-oynatici.md).
 
 | Dosya | Kod adı | Çalan bileşen | An | Titreşim | Web | Native |
 | --- | --- | --- | --- | --- | --- | --- |
-| dokun.m4a | `tap` | Accordion, AudioPlayer, Breadcrumbs (web), Button, Card, Chip, Collapsible, Combobox, ContextMenu, CopyButton, DatePicker, DateRangePicker, DropdownMenu, ErrorSummary, FileUpload, FilterBar, GameCard, HintButton, IconButton, JourneyMap, Link, ListItem, MultiSelect, NavigationBar, NumberInput, NumberPad, Pagination, PassportPage, PasswordField, SearchField, Select, SideNavigation, SwipeActions (native), Table, TagInput, TimePicker, Toolbar (web), VideoPlayer | Her dokunuş | `tick` | çalar | çalar |
+| dokun.m4a | `tap` | Accordion, AudioPlayer, Breadcrumbs (web), Button, Card, Chip, Collapsible, Combobox, ContextMenu, CopyButton, DatePicker, DateRangePicker, DropdownMenu, ErrorSummary, FileUpload, FilterBar, GameCard, HintButton, IconButton, JourneyMap, Link, ListItem, MultiSelect, NavigationBar, NumberInput, NumberPad, Pagination, PassportPage, PasswordField, SearchField, Select, SideNavigation, StampPress, SwipeActions (native), Table, TagInput, TimePicker, Toolbar (web), VideoPlayer | Her dokunuş | `tick` | çalar | çalar |
 | buton.m4a | `press` | Button, CityWindow, NumberPad | Ana buton | `press` | çalar | çalar |
 | secim.m4a | `select` | AnswerOption, Calendar, Card, Checkbox, CheckboxGroup (native), Chip, Combobox, ContextMenu, DateRangePicker, DropdownMenu, FilterBar, HiddenObject, ListItem, MatchPair, MultiSelect, ProcessFrames, RadioGroup (native), RangeSlider, ReportBars, SegmentedControl, Select, Slider, Table, Tabs, TagInput, TimePicker, ToggleButton, WordCard | Şık ya da kart seçimi | `tick` | çalar | çalar |
 | geri.m4a | `back` | Breadcrumbs (native), PageHeader | Bir önceki ekran | `tick` | çalar | çalar |
@@ -33,10 +33,10 @@ Oynatıcının kuralları: [0016](../decisions/0016-an-ve-oynatici.md).
 | parmak-speaking.m4a | `skill-speaking` | SkillProgress | Speaking görevi bitti | `segment` | çalar | çalar |
 | parmak-writing.m4a | `skill-writing` | SkillProgress | Writing görevi bitti | `segment` | çalar | çalar |
 | xp-murekkep.m4a | `ink` | InkCounter | XP kazanıldı | yok | çalar | çalar |
-| damga.m4a | `stamp` | Stamp | Damga basıldı | `stamp` | çalar | çalar |
+| damga.m4a | `stamp` | Stamp, StampPress | Damga basıldı | `stamp` | çalar | çalar |
 | gorev-bitti.m4a | `task-done` | Celebration | Görev bitti | `task-done` | çalar | çalar |
 | sehir-bitti.m4a | `city-done` | Celebration | Şehir bitti | `city-done` | çalar | çalar |
-| pasaport-acilis.m4a | `passport-open` | PassportPage | Pasaport açıldı | yok | çalar | çalar |
+| pasaport-acilis.m4a | `passport-open` | PassportPage, StampPress | Pasaport açıldı | yok | çalar | çalar |
 | kart-cevir.m4a | `card-flip` | FlashCard, MemoryTile | Kart döndü (Flashcards, Memory Game) | `tick` | çalar | çalar |
 | eslesti.m4a | `match` | MatchPair, MemoryTile | Çift eşleşti (Match the Words) | `match` | çalar | çalar |
 | harf.m4a | `letter` | LetterTile, SpellRow | Harf yerleşti (Spell Sprint) | `tick` | çalar | çalar |
@@ -93,7 +93,7 @@ Vuruşlar anın başından sayılır: `116: 24`, 116. ms'de 24 ms. Web'de yalnı
 
 | Kod adı | İsteyen bileşen | Titreşim |
 | --- | --- | --- |
-| `step` | ProcessFrames, PullToRefresh (native), RangeSlider, Slider, SoundWelcome, SwipeActions (native) | `tick` |
+| `step` | ProcessFrames, PullToRefresh (native), RangeSlider, Slider, SoundWelcome, StampPress, SwipeActions (native) | `tick` |
 | `hold` | ContextMenu (native), ProcessFrames (native) | `hold` |
 | `listen` | AudioButton, AudioPlayer, SoundSettings, SoundWelcome, VideoPlayer | yok |
 | `danger` | AlertDialog | `danger` |

@@ -1,5 +1,5 @@
 ---
-description: "Kodda ve tasarımda kullanılan 329 anlamsal değer, adı ve karşılığıyla."
+description: "Kodda ve tasarımda kullanılan 331 anlamsal değer, adı ve karşılığıyla."
 icon: list
 tone: calm
 keywords:
@@ -576,6 +576,8 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 | `delay.speech-start` | 10000 ms | Mikrofon açıldı, çocuk daha başlamadı: bu kadar beklenir. CSS’te yok |
 | `delay.speech-start-adult` | 6000 ms | Yetişkin için aynı bekleme. CSS’te yok |
 | `delay.spinner` | 1000 ms | İlk saniyede bekleme göstergesi çıkmaz. CSS’te yok |
+| `delay.stamp-hold` | 150 ms | Parmak kâğıtta bu kadar durunca damga basar. Daha kısa dokunuş da bir basıştır. CSS’te yok |
+| `delay.stamp-soak` | 900 ms | Mürekkebin kâğıda işlemesi: bu kadar basılı duran damga dolu iz bırakır |
 | `delay.step` | 170 ms | Haritada iki adım arası |
 | `delay.toast` | 6000 ms | Haberin ekranda kaldığı süre. CSS’te yok |
 | `delay.toast-action` | 10000 ms | Butonu olan haberin ekranda kaldığı süre. CSS’te yok |
@@ -642,4 +644,4 @@ Web’de adın başına `--tg-` gelir, nokta tire olur: `space.md` için `--tg-s
 
 ## Bileşen token’ları
 
-1687 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.
+1702 bileşen token'ı daha var. Her biri kendi bileşeninin sayfasında, en alttadır.

@@ -5,6 +5,7 @@ export default {
   when: ['Çocuk bir şehri bitirince.', 'Pasaportta, haritada ya da raporda bir şehir gösterilirken.'],
   whenNot: [
     { text: 'Damgaların tamamı gösterilecekse', use: 'PassportPage' },
+    { text: 'Kazanılan damgayı çocuk basacaksa', use: 'StampPress' },
     { text: 'Şehir daha bitmediyse ve ilerleme gösterilecekse', use: 'SkillProgress' },
     { text: 'Şehrin büyük resmi gerekiyorsa', use: 'CityWindow' },
   ],
@@ -23,6 +24,7 @@ export default {
   behavior: [
     { topic: 'Eğim', text: 'Şehrin adından gelir, 4 ile 9 derece arasıdır. Aynı şehir her yerde aynı açıyla durur.' },
     { topic: 'Büyük boy', text: '240 px boyda baskının titrek kenarı ve yer yer eksik mürekkebi görünür.' },
+    { topic: 'Mürekkep', text: '`ink` izin ne kadar dolu olduğunu söyler, 0 ile 1 arası. Az mürekkepli izde baskının dokusu görünür.' },
     { topic: 'Dar kap', text: 'Damga kabın genişliğine küçülür, oranı bozulmaz.' },
     { topic: 'Yetişkin ekranı', text: 'Damga orada da eğik durur: eğim damganın kendi biçimidir, süs hareketi değil.' },
     { topic: 'Yeniden açılınca', text: '`animated` yalnızca kazanıldığı anda verilir. Aynı şehir bir daha basılmaz.' },
@@ -52,5 +54,5 @@ export default {
     says: ['London stamp, image', 'A space for the Tokyo stamp, image', 'London is in your passport.'],
     notes: ['Yanında şehrin adı yazıyorsa `decorative` verilir, ad iki kez okunmaz.', 'Hareketi azaltan çocukta damga 150 ms içinde belirir.'],
   },
-  related: ['PassportPage', 'JourneyMap', 'SkillProgress', 'Celebration'],
+  related: ['PassportPage', 'StampPress', 'JourneyMap', 'SkillProgress', 'Celebration'],
 } satisfies ComponentDoc;

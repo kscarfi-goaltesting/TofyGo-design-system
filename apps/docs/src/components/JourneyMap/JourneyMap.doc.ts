@@ -30,7 +30,7 @@ export default {
     { topic: 'Eski şehre dönüş', text: '`reached` verilirse sonraki şehirler gezilmiş kalır. Tofy damganın yanında, yolun açıklığında durur.' },
     { topic: 'Dokunma', text: '`onPressStop` verilirse gezilen ve bulunulan şehir buton olur. İleridekiler olmaz.' },
     { topic: 'Boş hâl', text: '`city` verilmeyen durak düz bir damga yeri olarak görünür. Yol en az bir durak ister.' },
-    { topic: 'Hata hâli', text: 'Yoktur: yarım kalan görev çocuğu geri götürmez. Yol gelemezse yerine `OfflineState` konur.' },
+    { topic: 'Hata hâli', text: 'Yoktur: yarım kalan görev çocuğu geri götürmez. Yol gelemezse yerine `OfflineState` konur, bağlantı varsa `reason="not-loaded"` ile.' },
   ],
   motion: {
     story: 'Walking',

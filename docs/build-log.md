@@ -4,6 +4,16 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**İlk damgada kâğıt yarım sayfaydı.** Kâğıdın boyu o an çizilen damgalardan hesaplanıyordu. Çocuk ilk damgasını basmadan önce ekranda tek damga vardır: kâğıt bir satırdı, dokunulan yer ise iki satıra göre okunuyordu. Damga başka yere inebiliyor, basınca bütün sayfa kayıyordu. Denemelerin hepsi üç damgalı pasaportla yazılmıştı. Kâğıt artık bütün yerleri baştan tutar. Kural: bir yer hesabı, ilk ve tek öğeyle de denenir.
+
+**Satırdaki buton kelimeyi böldü.** Yanındaki uzun yazıyla daralan buton "Con-tin-ue" yazıyordu. İçindeki kutunun kendi en küçük eni vardı; ızgara o sayıyı görünce kelimenin enini hesaba katmıyor. Buton artık ızgara değil, kendi satırında da en uzun kelimesinden dar olmaz.
+
+**İçteki geçiş, dıştakiyle birlikte oynadı.** Karşılamadan pasaporta geçerken web'de ekran bir an bembeyaz kalıyordu. Geçişin kuralları içindeki her ekrana değiyordu, pasaportun kendi geçişi de onlara uyuyordu. Kurallar yalnızca kendi ekranlarına iner. Aynı turda bir kusur daha çıktı: yalnızca gelen sayfada bulunan alt menü yerinde duruyor, giden sayfanın butonunu örtüyordu. O menü artık sayfasıyla birlikte kayar.
+
+**Telefonda yolda iki Tofy vardı.** Pasaporttan şehre yürürken geçişin Tofy'si ile giden sayfanınki aynı anda görünüyordu. Web bu denemeden yukarıdaki kusur sayesinde geçiyordu: içteki ekranı yanlışlıkla gizliyordu. Giden sayfanın Tofy'si artık iki platformda da yürüyüş başlayınca çekilir.
+
+**Kalkan parmak damgayı kâğıtta bıraktı.** Basıp hemen bırakınca iki olay aynı çizime düşüyor, ikincisi eski hâli okuyordu. Kimin bastığı çizimi beklemeden tutuluyor. Telefon dönünce damganın eski yerinden kâğıdın dışına yol alması da burada düzeldi: yer değişince kayar, ekran değişince yeni yerinde bulunur.
+
 **Biten hareket, bitmemiş sayıldı.** Pasaportun kapağı açılınca geçiş sona ermiyor, eski ekran altta kalıyordu. Geçiş "ekranda hareket kalmadı" olunca bitiyordu; son karesinde duran hareket ise tarayıcının listesinde kalır. Şimdi listede hareket olup olmadığına değil, hepsinin bitip bitmediğine bakılıyor.
 
 **Gecenin altında ikinci bir Tofy vardı.** Geniş ekranda gün sonunun Tofy'si gecenin altında tam görünür duruyor, üstünde vedanın Tofy'si beliriyordu. Gözle görülmüyordu, "aynı anda tek Tofy" denemesi yakaladı. Gece ekranı örtünce giden ekran kalkıyor. Kural: örtülen ekran saklanmaz, kaldırılır.

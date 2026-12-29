@@ -1,11 +1,11 @@
 ---
-description: "Bağlantı olmadığını kimseyi suçlamadan söyler ve yeniden denetir."
+description: "Bağlantı olmadığını ya da sayfanın açılmadığını kimseyi suçlamadan söyler ve yeniden denetir."
 icon: hourglass-half
 tone: record
 keywords:
   - "OfflineState"
-  - "çevrimdışı internet yok bağlantı yok"
-  - "offline no internet connection error retry"
+  - "çevrimdışı internet yok bağlantı yok sayfa açılmadı"
+  - "offline no internet connection error retry not loaded"
   - "Durum"
   - "Çocuk"
   - "Yetişkin"
@@ -16,13 +16,13 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 7 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/offline-state--belge) |
+| [Durum](grup-durum.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 8 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/offline-state--belge) |
 
 ## Ne zaman kullanılır
 
 - Ekranın içeriği internetten gelecekken bağlantı yoksa.
 - Kartın içeriği gelmediyse ama ekranın kalanı çalışıyorsa.
-- Çocuğun ekranında içerik başka bir nedenle gelmediyse, kendi başlığıyla.
+- Bağlantı varken çocuğun sayfası açılmadıysa, `reason="not-loaded"` ile.
 
 ## Canlı örnek
 
@@ -147,16 +147,17 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
-| **Boylar** | `md` kartın içindir. `full` ekranın yerine geçer ve kendi zeminini getirir, `SafeAreaScreen` içine konmaz. Buton dar kapta altta durur. |
-| **Başka bir neden** | Bağlantı varken içerik gelmediyse hazır başlık yanlış olur. `title` ne olduğunu söyler: "This game did not open." `icon` da kopuk bağlantıyı değil gelmeyen işi gösterir. |
+| **Boylar** | `md` kartın içindir. `full` ekranın yerine geçer ve kendi zeminini getirir. Ekranın alt menüsü varsa `SafeAreaScreen` içine konur, menü yerinde kalır. |
+| **Açılmayan sayfa** | `reason="not-loaded"` bağlantı varken gelmeyen sayfadır. "This page did not open." yazar, çocuğa damgalarının durduğunu söyler. Tam ekranda pasaportun kâğıdında boş bir bank durur, Tofy görünmez. |
+| **Kendi başlığı** | Gelmeyenin adı belliyse `title` onu söyler: "This game did not open." `icon` da o işi gösterir. |
 | **Denerken** | `retrying` verilince buton bekler, ikinci dokunuş sayılmaz. Ekranda başka hiçbir şey yerinden oynamaz. |
 | **Bağlantı gelince** | Ekranı uygulama değiştirir. Çocuğun butona basmasını beklemeden içerik açılmalı. |
-| **Kitle** | Çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur. |
-| **Çizim** | Web’de sayfa yüklenince, bağlantı varken iner. İnmeden bağlantı kesildiyse yerinde bir ikon durur. |
+| **Kitle** | Bağlantısız çocukta sıcak sarı bir yüzey ve haritalı Tofy vardır. Yetişkinde uygulamanın sakin zemininde bir ikon durur. |
+| **Çizim** | Web’de sayfa yüklenince, bağlantı varken iner. İnmeden bağlantı kesildiyse yerinde bir ikon durur. Çizimi olmayan markada da öyledir. |
 | **Dar kap** | Kabı doldurur. `full` boyda buton altta, başparmağın yanındadır. |
 | **Yatay telefon** | `full` boyda ekran 480 pikselden kısaysa çizim cümlenin yanına geçer. Buton ilk ekranda kalır. |
 | **Uzun metin** | Başlık ve açıklama alt satıra iner, alan içeriğiyle uzar. |
-| **Boş hâl** | Yoktur: bağlantı varsa bileşen çizilmez. Başlık verilmezse hazır cümlesi yazar. |
+| **Boş hâl** | Yoktur: içerik geldiyse bileşen çizilmez. Başlık verilmezse hazır cümlesi yazar. |
 | **Hata hâli** | Bileşenin işi budur. Yeniden denemek yine olmazsa aynı ekran sessizce kalır. |
 
 ## Hareket
@@ -226,6 +227,8 @@ const t = useTokens(); // bileşenin içinde
 **Ekran okuyucu şöyle okur:**
 
 > No internet right now.
+>
+> This page did not open.
 >
 > Try again, button
 >
@@ -297,9 +300,10 @@ export default function Example({ load = () => new Promise<boolean>((done) => se
 | Prop | Tip | Varsayılan | Ne yapar |
 | --- | --- | --- | --- |
 | `onRetry` (zorunlu) | `() => void` |  | “Try again” butonuna basılınca çalışır. |
-| `title` | `string` |  | Verilmezse "No internet right now." |
-| `description` | `string` |  | Bağlantı olmadan yapılabilecek şey: "Your stamps are still here." |
-| `icon` | `IconData` | `WifiOffIcon` | Bağlantı varken gelmeyen içeriğin ikonu: oyunda `GamepadIcon`. Verilmezse kopuk bağlantı ikonu durur. |
+| `reason` | `'offline' \| 'not-loaded'` | `'offline'` | Neden: `offline` bağlantı yok, `not-loaded` bağlantı var ama sayfa açılmadı. Çizim, zemin ve hazır cümleler buna göre gelir. |
+| `title` | `string` |  | Verilmezse nedenin cümlesi yazar: "No internet right now." ya da "This page did not open." |
+| `description` | `string` |  | Bağlantı olmadan yapılabilecek şey: "Your stamps are still here." Açılmayan sayfada verilmezse "Your stamps are safe." yazar. |
+| `icon` | `IconData` | `reason === 'offline' ? WifiOffIcon : RetryIcon` | Gelmeyen içeriğin ikonu: oyunda `GamepadIcon`. Verilmezse kopuk bağlantı, açılmayan sayfada yeniden deneme ikonu durur. |
 | `retrying` | `boolean` | `false` | Yeniden denenirken `true`. |
 | `size` | `'md' \| 'full'` | `'md'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
 
@@ -320,7 +324,19 @@ export default function Example({ load = () => new Promise<boolean>((done) => se
 
 ## Token'lar
 
-Kendi token'ı yoktur. Anlamsal değerleri doğrudan okur.
+Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `packages/tokens/tokens/component`.
+
+<details>
+
+<summary>OfflineState okur: 3 bileşen token'ı</summary>
+
+| Token | Değer | Bağlı olduğu |
+| --- | --- | --- |
+| `offline-state.drawing.ratio` | 1.5 |  |
+| `offline-state.drawing.width.narrow` | 280 px | `ref.size.280` |
+| `offline-state.drawing.width.wide` | 360 px | `ref.size.360` |
+
+</details>
 
 Doğrudan okuduğu anlamsal değerler: `motion.fade` `motion.open` `offset.enter`
 

@@ -565,6 +565,18 @@ export const PassportPage = {
   empty: 'No stamps yet. Where first?',
 };
 
+export const StampPress = {
+  title: 'Press your stamp',
+  help: 'Touch the page. Hold. Let go.',
+  /** Yeri ve süreyi kendi seçen buton. */
+  press: 'Stamp it',
+  /** Eldeki damganın okunuşu ve klavyeyle basılışı. */
+  stamp: (city: string) => `Press the ${city} stamp`,
+  keys: 'Arrow keys move it. Hold Space. Let go.',
+  done: (city: string) => `${city} is in!`,
+  kept: 'It stays in your passport.',
+};
+
 /** Durağın okunuşu, hâline göre: `[status](city)`. */
 export const JourneyMap = {
   done: (city: string) => `${city}, visited`,
@@ -626,7 +638,14 @@ export const Celebration = {
 // Durum
 export const LoadingState = { title: 'Getting ready…', long: 'Still getting ready. You can wait or go back.' };
 
-export const OfflineState = { title: 'No internet right now.', retry: 'Try again', retrying: 'Looking…' };
+export const OfflineState = {
+  title: 'No internet right now.',
+  /** Bağlantı varken açılmayan sayfa. Kazanılanın durduğu hemen söylenir. */
+  notLoaded: 'This page did not open.',
+  safe: 'Your stamps are safe.',
+  retry: 'Try again',
+  retrying: 'Looking…',
+};
 
 export const DayDone = { day: 'That’s all for today!', break: 'Time for a break.', action: 'Bye for now' };
 
@@ -656,7 +675,7 @@ export const english = {
   SideNavigation, Breadcrumbs, Pagination, Stepper, SkipLink, Toast, Alert, Tooltip, Carousel, ProgressBar, DescriptionList, Table,
   AudioPlayer, VideoPlayer, QuestionHeader, ProcessFrames, AnswerGroup, AnswerOption, FeedbackBar, HintButton, LessonProgress, AudioButton,
   SpeakButton, WordCard, FlashCard, MemoryTile, MatchPair, LetterTile, SpellRow, HiddenObject, GameCard, SkillProgress, TaskStars, Stamp,
-  PassportPage, JourneyMap, VisitedDays, InkCounter, CharacterStage, SpeechBubble, Celebration, LoadingState, OfflineState, DayDone, ParentGate,
+  PassportPage, StampPress, JourneyMap, VisitedDays, InkCounter, CharacterStage, SpeechBubble, Celebration, LoadingState, OfflineState, DayDone, ParentGate,
   ReportCard, ReportBars, CopyButton, Form, ErrorSummary, MultiSelect, FilterBar, DateRangePicker, AlertDialog, CoachMark, Timestamp, Timeline,
   QRCode, SoundSettings, SoundWelcome, FoldCard, SceneCard,
 };

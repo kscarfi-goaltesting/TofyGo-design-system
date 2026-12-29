@@ -1,0 +1,140 @@
+/* Odak buraya yalnızca butonu giden sayfada kaybolmasın diye gelir. */
+.ds-stamp-press:focus-visible {
+  outline: none;
+}
+
+.ds-stamp-press__words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* İkisi de aynı gözdedir. */
+.ds-stamp-press__words > * {
+  display: grid;
+  grid-area: 1 / 1;
+  gap: var(--ds-space-xs);
+  align-content: start;
+  transition: opacity var(--ds-motion-fade);
+}
+
+.ds-stamp-press__words > :where(:not([data-now])) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Kâğıda dokunup kaydıran sayfayı kaydırır; damgayı tutan damgayı taşır. Kaptır: damganın yeri kâğıdın enine ve boyuna orandır. */
+.ds-stamp-press__paper {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Damga her boyda ineceği yerin tam üstünde durur. */
+.ds-stamp-press__hand {
+  position: absolute;
+  inline-size: var(--_side);
+  translate: calc(var(--_column) * (100cqi + var(--_between)) / 2 + var(--_shift) * ((100cqi - var(--_between)) / 2 - var(--_side))) calc(var(--_row) * (100cqb + var(--_apart)) / var(--_rows) + var(--_drop) * var(--_fall) * var(--_side));
+  transition: translate var(--ds-motion-place);
+  --_side: min(var(--_stamp), var(--_fill) * (100cqi - var(--_between)) / 2);
+}
+
+.ds-stamp-press__hand:where([data-free]) {
+  transition: none;
+}
+
+.ds-stamp-press__stamp {
+  display: block;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-card);
+  background: none;
+  aspect-ratio: 1;
+  cursor: grab;
+  rotate: calc(var(--_turn) * 1deg);
+  touch-action: none;
+  animation: ds-fade var(--ds-motion-fade);
+}
+
+.ds-stamp-press__stamp > *,
+.ds-stamp-press__body > * {
+  position: absolute;
+  inset: 0;
+}
+
+/* Elde: kâğıdın üstünde durur, ineceği yer altından görünür. İki kez kâğıda yaklaşıp kalkar, ne yapılacağını gösterir. */
+.ds-stamp-press__body {
+  fill: var(--ds-fill-primary-default);
+  transform: translateY(calc(var(--ds-stamp-press-rise) * -100%)) scale(var(--ds-scale-lifted));
+  transition: transform var(--ds-motion-press-out);
+  animation: ds-stamp-press-wait var(--ds-motion-loading) 2;
+}
+
+.ds-stamp-press__body circle {
+  fill: var(--ds-fill-primary-pressed);
+}
+
+.ds-stamp-press__body :where(.ds-emblem) {
+  inset: 31%;
+  inline-size: 38%;
+  --_empty: var(--ds-text-on-primary);
+}
+
+/* Mürekkep gövdenin altındadır, basmadan görünmez. Basılı durdukça çevreye yayılır; kalan halka da aynı ölçüdedir. 400, damganın kutusudur. */
+.ds-stamp-press__ink {
+  overflow: visible;
+  fill: var(--ds-passport-page-new);
+  transform: scale(calc(1 + var(--_ring) / 400));
+  visibility: hidden;
+  --_ring: var(--ds-passport-page-new-ring-thin);
+}
+
+.ds-stamp-press__paper:where([data-phase='down']) .ds-stamp-press__ink {
+  visibility: visible;
+  transition: transform var(--ds-delay-stamp-soak) var(--ds-ease-lift);
+  --_ring: var(--ds-passport-page-new-ring);
+}
+
+.ds-stamp-press__paper:where([data-phase='down']) .ds-stamp-press__body {
+  transform: none;
+  transition-duration: var(--ds-motion-press-in);
+  animation: none;
+}
+
+/* Bırakınca damga kalkıp gider, izi altında kalır. */
+.ds-stamp-press__paper:where([data-phase='up']) .ds-stamp-press__body {
+  opacity: 0;
+  transform: translateY(-100%) scale(var(--ds-scale-stamp));
+  transition: transform var(--ds-motion-icon);
+  animation: ds-stamp-press-away var(--ds-motion-icon);
+}
+
+/* Mürekkep damgayla birlikte yayıldı: kalan halka yeniden belirmez, olduğu yerde durur. */
+.ds-stamp-press .ds-passport-page__ink {
+  animation: none;
+}
+
+@media (forced-colors: active) {
+  .ds-stamp-press__body {
+    stroke: currentcolor;
+    stroke-width: 8;
+  }
+}
+
+@keyframes ds-stamp-press-wait {
+  50% {
+    transform: translateY(calc(var(--ds-stamp-press-rise) * -25%)) scale(1);
+  }
+}
+
+/* Damga önce kalkar, sonra silinir. */
+@keyframes ds-stamp-press-away {
+  0%,
+  60% {
+    opacity: 1;
+  }
+}

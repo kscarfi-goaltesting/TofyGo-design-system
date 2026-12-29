@@ -6,6 +6,8 @@ import { NavigationBarTexts, useMessages, warnOnce, type NavigationBarProps as C
 import { useTokens } from '../AppProvider/context.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { NavigationButton, useNavigationSize } from '../internal/navigation.tsx';
+import { useOrigin } from '../internal/origin.tsx';
+import { useMergedRef } from '../internal/refs.ts';
 import { SteadyContext } from '../internal/screen.ts';
 
 export interface NavigationBarProps extends CoreNavigationBarProps, NativeProps {}
@@ -29,7 +31,7 @@ export function NavigationBar({ label, items, value, onChange, size: asked, test
   if (items.length < 3 || items.length > 5) warnOnce('NavigationBar:items', `NavigationBar üç ile beş öğe taşır, ${items.length} öğe verildi. Fazlası sayfanın içinde durur.`);
   return (
     <Animated.View
-      ref={ref}
+      ref={useMergedRef(ref, useOrigin('bar').ref)}
       testID={testID}
       style={[
         {

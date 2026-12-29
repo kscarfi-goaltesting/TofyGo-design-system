@@ -42,6 +42,22 @@ describe('Stamp', () => {
     expect(angles.at(-1)).toBe('9deg');
   });
 
+  it('mürekkep: az basılan iz dokulu, çok basılan dolu durur; dokunun üstüne dolusu basıldığı kadar iner', async () => {
+    const layers = async (ink?: number) => {
+      const { container, unmount } = await render(<Stamp city="london" ink={ink} />);
+      const prints = () => [...container.querySelectorAll<HTMLElement>('.ds-stamp__print')];
+      await expect.poll(() => prints().every((print) => 'ready' in print.dataset)).toBe(true);
+      const found = prints().map((print) => print.style.opacity);
+      await unmount();
+      return found;
+    };
+    expect(await layers()).toEqual(['']);
+    expect(await layers(0)).toEqual(['']);
+    expect(await layers(1)).toEqual(['']);
+    // Adı yazılan damganın dokusu yoktur, mürekkebi değişmez.
+    expect(await layers(0.4)).toEqual(isDrawnCity('london') ? ['', '0.4'] : ['']);
+  });
+
   it('markanın çizmediği yerin damgasında adı yazar, ad çerçeveye sığar', async () => {
     const { container, getByRole, update } = await render(<Stamp city={'new-carthage' as CityName} size="xl" />);
     await expect.element(getByRole('img', { name: 'New Carthage stamp' })).toBeVisible();

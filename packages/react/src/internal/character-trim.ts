@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react';
 import type { CharacterMotion } from '@ds/core';
-import { characterFrame, characterMotions } from '@ds/motion';
+import { characterFrame, trimIn } from '@ds/motion';
 
-/** Duruşun karedeki saydam payı, CSS değişkeni olarak. Kaynağı markanın çizimidir: başka oranda bir maskot da satıra basar, yazıya aynı uzaklıkta durur. */
-export function trimOf(motion: CharacterMotion): CSSProperties {
-  const { top, end, bottom, start } = characterMotions[motion].trim;
+/** Duruşun karedeki saydam payı, CSS değişkeni olarak. Kaynağı markanın çizimidir: başka oranda bir maskot da satıra basar, yazıya aynı uzaklıkta durur. `scene`: başka bir hareketi bekleyen çizim. */
+export function trimOf(motion: CharacterMotion, scene = motion): CSSProperties {
+  const { top, end, bottom, start } = trimIn(scene, motion);
   return { '--_top': top, '--_end': end, '--_bottom': bottom, '--_start': start } as CSSProperties;
 }
 /** Bütün hareketlerin ortak payı: tam ekranda karakter bu payı kırpılmış kutuyu doldurur. */

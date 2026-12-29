@@ -199,7 +199,7 @@ function GamePage({ title, task, layout, onOpen, onBack, progress, footer, bar, 
           {ready ? (
             children
           ) : opened ? (
-            <OfflineState title={opened === 'failed' ? 'This game did not open.' : undefined} icon={opened === 'failed' ? GamepadIcon : undefined} description="Your words are still here." retrying={isTrying} onRetry={retry} />
+            <OfflineState reason={opened === 'failed' ? 'not-loaded' : 'offline'} title={opened === 'failed' ? 'This game did not open.' : undefined} icon={opened === 'failed' ? GamepadIcon : undefined} description="Your words are still here." retrying={isTrying} onRetry={retry} />
           ) : (
             <LoadingState size="md" />
           )}

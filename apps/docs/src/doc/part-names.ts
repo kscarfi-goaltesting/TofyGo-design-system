@@ -98,6 +98,7 @@ const names: Record<string, string> = {
   groups: 'Öbekler',
   grow: 'Büyüyen alan',
   halo: 'Hale',
+  hand: 'Damganın yeri',
   handle: 'Tutamak',
   head: 'Üst satır',
   header: 'Üst bölüm',
@@ -111,6 +112,7 @@ const names: Record<string, string> = {
   input: 'Yazı alanı',
   inside: 'İç alan',
   item: 'Madde',
+  job: 'Sıradaki iş',
   key: 'Tuş',
   keys: 'Tuşlar',
   knob: 'Topuz',
@@ -278,6 +280,7 @@ const names: Record<string, string> = {
   window: 'Pencere',
   word: 'Kelime',
   words: 'Sözler',
+  work: 'İş satırı',
   zone: 'Bölge',
 };
 

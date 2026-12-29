@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { HomeIcon, MyJourneyIcon, PassportIcon } from '@ds/icons';
-import { Button, Card, CityWindow, Heading, JourneyMap, LearningImage, Logo, NavigationBar, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type Skill } from '@ds/ui';
+import { Button, Card, CityWindow, Heading, JourneyMap, LearningImage, Logo, NavigationBar, OfflineState, PageHeader, PassportPage, SafeAreaScreen, ScreenTransition, SideNavigation, SkillProgress, Stack, StampPress, Text, CharacterStage, useAtLeast, VisitedDays, type CityName, type DayString, type OfflineStateProps, type Skill, type StampMark } from '@ds/ui';
 
 const pages = [
   { id: 'today', label: 'Today', icon: HomeIcon },
@@ -9,8 +9,8 @@ const pages = [
 ];
 
 export interface PassportProps {
-  /** Yolun durakları, gezilme sırasıyla. `stampedOn`: damganın basıldığı gün. */
-  stops: { id: CityName; name: string; stampedOn?: string }[];
+  /** Yolun durakları, gezilme sırasıyla. `stampedOn`: damganın basıldığı gün. `mark`: çocuğun bastığı iz. */
+  stops: { id: CityName; name: string; stampedOn?: string; mark?: StampMark }[];
   /** Çocuğun bulunduğu şehir. Öncekilerin damgası basılmıştır. */
   current: CityName;
   /** O şehrin sahnesinde ne göründüğü, tek cümle. */
@@ -18,26 +18,33 @@ export interface PassportProps {
   /** Bu şehirde biten beceriler ve sıradaki. */
   skills: { reading?: boolean; listening?: boolean; speaking?: boolean; writing?: boolean };
   next: { skill: Skill; title: string; action: string };
-  /** Son girişten sonra kazanılan damga. Pasaport ilk açılınca gözün önünde basılır. */
+  /** Son girişten sonra kazanılan şehir. Damgasını pasaportta çocuk basar. Basmadan çıkarsa damga onu bekler. */
   newStamp?: CityName;
+  /** Çocuk bastı: iz saklanır, sonra `stops` içinde `mark` olarak gelir. */
+  onStamp?: (city: CityName, mark: StampMark) => void;
   days: DayString[];
   today: DayString;
   totalDays: number;
   onStart: () => void;
+  /** İnternet var ama damgaların kaydı gelmedi: pasaportun yerinde mola ekranı durur. Menü yerinde kalır, öbür sayfalar açılır. */
+  missing?: Pick<OfflineStateProps, 'onRetry' | 'retrying'>;
 }
 
 /** Çocuğun üç sayfası: bugünkü şehir, pasaport ve yol. Kazanılan hiçbir şey eksilmez. */
-export function Passport({ stops, current, view, skills, next, newStamp, days, today: day, totalDays, onStart }: PassportProps) {
-  const wide = useAtLeast('lg');
+export function Passport({ stops, current, view, skills, next, newStamp, onStamp, days, today: day, totalDays, onStart, missing }: PassportProps) {
+  const [roomy, wide] = [useAtLeast('md'), useAtLeast('lg')];
   const today = useTodayLayout();
   const [page, setPage] = useState('passport');
   const [stop, setStop] = useState<string>(current);
   const [isInside, setInside] = useState(false);
+  /** Yeni basılan iz. Sayfa değişene kadar çocuk onu sevinciyle görür, sonra öbür damgaların arasındadır. */
+  const [mark, setMark] = useState<StampMark>();
   const [isFresh, setFresh] = useState(true);
   /** Kaçıncı kez şehre gidildi. Menüde sayfa yerinde değişir; şehre ise yol gidilir: dar ekranda Tofy yürür. */
   const [trip, setTrip] = useState(0);
   const city = stops.find(({ id }) => id === current)!;
   const reached = stops.indexOf(city);
+  const stamps = stops.slice(0, 4).map(({ id, stampedOn, mark: old }, index) => ({ city: id, stamped: index < reached, note: stampedOn, mark: id === newStamp ? mark : old }));
   const enter = () => setInside(true);
   const open = (id: string) => {
     setPage(id);
@@ -49,6 +56,16 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
     setTrip(trip + 1);
   };
   const menu = { items: pages, value: page, onChange: open };
+  const visited = <VisitedDays days={days} today={day} total={totalDays} size={wide ? 'lg' : 'md'} />;
+  /** Boş yer sıradaki şehirdir, tek ana buton oraya götürür. Tablette ve masaüstünde gelinen günler de yanına sığar. */
+  const go = (
+    <>
+      <Button fullWidth onPress={travel}>
+        {`Go to ${city.name}`}
+      </Button>
+      {roomy && visited}
+    </>
+  );
   const screen = { scroll: true, footer: wide ? undefined : <NavigationBar {...menu} /> };
 
   return (
@@ -62,21 +79,40 @@ export function Passport({ stops, current, view, skills, next, newStamp, days, t
         )}
         {page === 'passport' && (
           <SafeAreaScreen key="passport" tone="record" width="wide" {...screen}>
-            <PageHeader size="lg" title="My passport" />
-            <PassportPage
-              title="First trip"
-              stamps={stops.slice(0, 4).map(({ id, stampedOn }, index) => ({ city: id, stamped: index < reached, note: stampedOn }))}
-              newStamp={isFresh ? newStamp : undefined}
-              onPressStamp={(pressed) => {
-                setStop(pressed);
-                open('journey');
-              }}
-            />
-            {/* Boş yer sıradaki şehirdir. Tek ana buton onun altındadır ve oraya götürür. */}
-            <Button fullWidth={!wide} onPress={travel}>
-              {`Go to ${city.name}`}
-            </Button>
-            <VisitedDays days={days} today={day} total={totalDays} size={wide ? 'lg' : 'md'} />
+            <ScreenTransition screenKey={missing ? 'missing' : 'sheet'}>
+              {missing ? (
+                <OfflineState reason="not-loaded" size="full" {...missing} />
+              ) : (
+                <Stack gap="md">
+                  <PageHeader size="lg" title="My passport" />
+                  {newStamp && (isFresh || !mark) ? (
+                    <StampPress
+                      city={newStamp}
+                      stamps={stamps}
+                      value={mark}
+                      onStamp={(print) => {
+                        setMark(print);
+                        onStamp?.(newStamp, print);
+                      }}
+                    >
+                      {go}
+                    </StampPress>
+                  ) : (
+                    <PassportPage
+                      title="First trip"
+                      stamps={stamps}
+                      onPressStamp={(pressed) => {
+                        setStop(pressed);
+                        open('journey');
+                      }}
+                    >
+                      {go}
+                    </PassportPage>
+                  )}
+                  {!roomy && visited}
+                </Stack>
+              )}
+            </ScreenTransition>
           </SafeAreaScreen>
         )}
         {page === 'journey' && (
@@ -137,9 +173,12 @@ function Today({ city, view, skills, next, isInside, onEnter, onStart, ...layout
               <Card size="md">
                 <Stack gap="xs">
                   <Text size="question">{next.title}</Text>
-                  <Stack direction="horizontal" align="center" justify="between" gap="xs">
-                    <SkillProgress size="lg" skills={skills} current={next.skill} />
-                    <CharacterStage motion="breathe" size="md" alt="" />
+                  <Stack direction="horizontal" align="center" gap="xs">
+                    <SkillProgress skills={skills} current={next.skill} />
+                    {/* Tofy kalan yeri doldurur: dar telefonda küçülür, karttan taşmaz. */}
+                    <Stack grow align="end">
+                      <CharacterStage motion="breathe" size="md" alt="" />
+                    </Stack>
                   </Stack>
                 </Stack>
               </Card>

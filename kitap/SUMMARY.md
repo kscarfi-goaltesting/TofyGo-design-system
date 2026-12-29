@@ -186,6 +186,7 @@
   * [SkillProgress](bilesenler/skill-progress.md)
   * [Stamp](bilesenler/stamp.md)
   * [PassportPage](bilesenler/passport-page.md)
+  * [StampPress](bilesenler/stamp-press.md)
   * [JourneyMap](bilesenler/journey-map.md)
   * [CityWindow](bilesenler/city-window.md)
   * [VisitedDays](bilesenler/visited-days.md)

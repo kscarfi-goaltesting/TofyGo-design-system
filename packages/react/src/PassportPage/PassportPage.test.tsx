@@ -1,7 +1,10 @@
+import { hasCharacter } from '@ds/brand';
 import { stampSpot } from '@ds/core';
 import { getTokens } from '@ds/tokens/native';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
+import { Button } from '../Button/Button.tsx';
+import { ScreenTransition } from '../ScreenTransition/ScreenTransition.tsx';
 import { Surface } from '../Surface/Surface.tsx';
 import { PassportPage } from './PassportPage.tsx';
 
@@ -97,6 +100,103 @@ describe('PassportPage', () => {
     const inks = container.querySelectorAll('.ds-passport-page__ink');
     expect(inks).toHaveLength(1);
     expect(inks[0]!.closest('li')!.textContent).toContain('Istanbul');
+  });
+
+  it('çocuğun izi bastığı yerdedir, öbürleri kalan yerlere sırayla gelir', async () => {
+    const mark = { x: 0.7, y: 0.75, turn: 4, ink: 0.5 };
+    for (const width of [342, 700, 1100]) {
+      const { container, unmount } = await render(
+        <div style={{ inlineSize: width }}>
+          <PassportPage title="My passport" stamps={[stamps[0], { ...stamps[1], mark }, stamps[2]]} />
+        </div>,
+      );
+      const [london, tokyo, istanbul] = [...container.querySelectorAll('li')];
+      expect([london, tokyo, istanbul].map((item) => item!.querySelector('.ds-passport-page__name')!.textContent.trim())).toEqual(['London', 'Tokyo', 'Istanbul']);
+      const [sheet, print] = [container.querySelector('ul')!, istanbul!.querySelector('.ds-stamp')!].map((node) => node.getBoundingClientRect());
+      expect(print!.left, `${width}`).toBeGreaterThan(sheet!.left + sheet!.width / 2);
+      expect(getComputedStyle(istanbul!.querySelector('.ds-stamp__body')!).rotate).toBe('4deg');
+      const page = container.querySelector('.ds-surface')!;
+      expect(page.scrollWidth).toBeLessThanOrEqual(page.clientWidth);
+      await unmount();
+    }
+  });
+
+  it('sayfanın tek işi altında durur, karakter yanındadır; okunuşa karışmaz', async () => {
+    const { container, getByRole } = await render(
+      <PassportPage title="My passport" stamps={stamps}>
+        <Button fullWidth>Go to Tokyo</Button>
+      </PassportPage>,
+    );
+    const [list, button] = [container.querySelector('ul')!, getByRole('button', { name: 'Go to Tokyo' }).element()].map((node) => node.getBoundingClientRect());
+    expect(button!.top).toBeGreaterThan(list!.top);
+    expect(container.querySelectorAll('.ds-character-stage')).toHaveLength(hasCharacter ? 1 : 0);
+    expect(container.querySelectorAll('[role=img]')).toHaveLength(3);
+    await expectNoAxeProblems(container);
+  });
+
+  it('önceki ekran kayıp giderken ikinci karakter görünmez: sayfanınki kayma bitince gelir, hiçbir şey yerinden oynamaz', async () => {
+    if (!hasCharacter) return;
+    const screens = (screenKey: string) => (
+      <ScreenTransition screenKey={screenKey}>
+        {screenKey === 'before' ? (
+          <h1>Welcome</h1>
+        ) : (
+          <PassportPage title="My passport" stamps={stamps}>
+            <Button fullWidth>Go to Tokyo</Button>
+          </PassportPage>
+        )}
+      </ScreenTransition>
+    );
+    const { container, update } = await render(screens('before'));
+    await update(screens('passport'));
+    const [character, row] = ['.ds-character-stage', '.ds-passport-page__work'].map((name) => container.querySelector<HTMLElement>(name)!);
+    expect(container.querySelector('[data-playing="page"]')).not.toBeNull();
+    expect(character!.checkVisibility()).toBe(false);
+    const height = row!.offsetHeight;
+    await expect.poll(() => container.querySelector('[data-playing]'), { timeout: 5000 }).toBeNull();
+    expect(character!.checkVisibility()).toBe(true);
+    expect(row!.offsetHeight).toBe(height);
+  });
+
+  it('şehre yürünürken sayfanın karakteri hemen çekilir, yeri durur: ekranda iki karakter olmaz', async () => {
+    if (!hasCharacter) return;
+    const { container, update } = await render(
+      <ScreenTransition screenKey="passport" kind="city">
+        <PassportPage title="My passport" stamps={stamps}>
+          <Button fullWidth>Go to Tokyo</Button>
+        </PassportPage>
+      </ScreenTransition>,
+    );
+    const row = container.querySelector<HTMLElement>('.ds-passport-page__work')!;
+    const height = row.offsetHeight;
+    await update(
+      <ScreenTransition screenKey="today" kind="city">
+        <h1>Today</h1>
+      </ScreenTransition>,
+    );
+    expect(container.querySelector('[data-playing="walk"]')).not.toBeNull();
+    expect(row.querySelector('.ds-character-stage')!.checkVisibility()).toBe(false);
+    expect(row.offsetHeight).toBe(height);
+  });
+
+  it('büyük yazıda butonun kelimesi bölünmez, karakter butonun üstüne çıkar', async () => {
+    if (!hasCharacter) return;
+    document.documentElement.style.fontSize = '200%';
+    try {
+      const { container, getByRole } = await render(
+        <div style={{ width: 260 }}>
+          <PassportPage title="My passport" stamps={stamps}>
+            <Button fullWidth>Go to Tokyo</Button>
+          </PassportPage>
+        </div>,
+      );
+      const parts = [getByRole('button', { name: 'Go to Tokyo' }).element(), ...['.ds-passport-page__character', '.ds-passport-page__work'].map((name) => container.querySelector(name)!)];
+      const [button, character, row] = parts.map((node) => node.getBoundingClientRect());
+      expect(character!.top).toBeLessThan(button!.top);
+      expect(button!.width).toBeCloseTo(row!.width, 0);
+    } finally {
+      document.documentElement.style.fontSize = '';
+    }
   });
 
   it('kâğıt ekranın içinde yazılar ekranın başlığıyla aynı yerden başlar', async () => {
