@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Aynı kapak iki makinede başka çıktı.** Kitabın kapakları burada çekiliyor, GitHub'da yeniden çekilip karşılaştırılıyor. Oradaki tarayıcı harfi tam piksele oturtuyor, yazının eni yarım piksel oynuyordu. 24 kapak eskimiş göründü. `ButtonGroup`un telefon kapağında iki buton burada yan yana, orada alt altaydı. Eşiği büyütmek gerçek değişikliği de gizlerdi. Çekim artık yuvarlamayı kapatıyor, 501 kapağın hepsi iki tarayıcıda nokta nokta aynı. Eşik %3'ten %1'e indi. `ButtonGroup`un örneği de ikonsuz oldu, dar telefonda yan yana duruyor.
+
 **Komşusu olmayan markada paket derlenmedi.** `SceneCard` yan komşunun adını markanın çizimlerinden alır. Kerte ve Pırpır komşu çizmez, ad tipi hiçbir değeri kabul etmiyordu. Paketin içindeki örnek boş projede derlenince ortaya çıktı. Depodaki tip denetimi yalnızca TofyGo'nun çizimlerini gördüğü için geçiyordu. Çizimi olmayan markada artık her ad yazılabilir, ekranda komşunun yeri görünür. Şehirlerde aynı kural zaten vardı; yeni çizim türü eklerken üç markayla kurulum denenir.
 
 **Kitapta açılan liste kesik çıktı.** Canlı örneğin çerçevesi kapağın boyunda, yaklaşık 190 pikseldi. Listeyi ya da onay penceresini açan okur ancak ilk satırı görüyordu. Çerçeve artık bir katman açılınca 520 piksele uzar ve öyle kalır. Denetim çerçevenin yüklendiğine bakıyordu, içinde bir şeye basmıyordu.

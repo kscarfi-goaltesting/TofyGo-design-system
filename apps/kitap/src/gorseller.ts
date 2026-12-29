@@ -58,8 +58,10 @@ const taken = new Set<string>();
 
 /** Denetimde bugünkü hâlinden ayrılan görseller. */
 const stale: string[] = [];
-/** Başka makinede yazının kenarı bir iki nokta oynar. Taşınan, büyüyen ya da kalkan bir parça bundan çok yer tutar. */
-const staleFrom = 0.03;
+/** Eskimiş sayılmayanların en çok ayrılanı: eşiğe ne kadar yer kaldığını söyler. */
+let nearest = { file: '', share: 0 };
+/** İki makinede aynı kapak nokta nokta aynı çıkar; pay, yarım kare geç gelen bir çizim içindir. */
+const staleFrom = 0.01;
 
 /** İki görselde ayrılan noktaların payı. Boyları başkaysa hepsi ayrıdır. */
 function difference(old: Buffer, next: Buffer): { count: number; share: number } {
@@ -113,7 +115,8 @@ async function write(page: Page, png: Buffer, file: string): Promise<boolean> {
     // Eşiyle aynı olduğu için saklanmayan kapağın yerinde eşi durur, ona ayrıca bakılır.
     if (!existsSync(assets + file)) return true;
     const { share } = difference(readFileSync(assets + file), small);
-    if (share > staleFrom) stale.push(`${file}: %${(share * 100).toFixed(0)} farklı`);
+    if (share > staleFrom) stale.push(`${file}: %${(share * 100).toFixed(1)} farklı`);
+    else if (share > nearest.share) nearest = { file, share };
     return true;
   }
   if (existsSync(assets + file) && looksSame(readFileSync(assets + file), small)) return true;
@@ -457,7 +460,8 @@ async function dropTwins(page: Page): Promise<void> {
 const size = (folder: string): number =>
   existsSync(folder) ? readdirSync(folder, { withFileTypes: true, recursive: true }).reduce((sum, entry) => sum + (entry.name.endsWith('.png') ? statSync(`${entry.parentPath}/${entry.name}`).size : 0), 0) : 0;
 
-const browser = await chromium.launch(chromiumOptions);
+// Tarayıcı harfi tam piksele oturtunca yazının eni makineye göre değişir: aynı kapak iki makinede başka çıkar, sığan satır taşar.
+const browser = await chromium.launch({ ...chromiumOptions, args: [...(chromiumOptions.args ?? []), '--font-render-hinting=none'] });
 // Bilgisayarda başka işler de çalışır: aynı anda en çok üç sayfa.
 await Promise.all([worker(browser, () => jobs.shift()), worker(browser, () => jobs.shift()), worker(browser, () => jobs.pop())]);
 if (!options.denetle) await dropTwins(await browser.newPage());
@@ -469,7 +473,7 @@ if (!failed && only.length === 0 && !options.yalniz && !options.eksik)
 await browser.close();
 served.close();
 if (options.denetle) {
-  console.log(stale.length ? `${stale.length} görsel eskimiş:\n${stale.map((what) => `✗ ${what}`).join('\n')}\nYeniden çekin: node apps/kitap/src/gorseller.ts --site ${options.site}` : `${taken.size} kapağın hepsi bugünkü hâliyle aynı.`);
+  console.log(stale.length ? `${stale.length} görsel eskimiş:\n${stale.map((what) => `✗ ${what}`).join('\n')}\nYeniden çekin: node apps/kitap/src/gorseller.ts --site ${options.site}` : `${taken.size} kapağın hepsi bugünkü hâliyle aynı. En çok ayrılan: %${(nearest.share * 100).toFixed(1)} ${nearest.file}`);
   process.exit(failed || stale.length ? 1 : 0);
 }
 const total = size(assets);
