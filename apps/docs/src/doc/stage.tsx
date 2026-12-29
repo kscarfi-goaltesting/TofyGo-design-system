@@ -18,8 +18,8 @@ function argsText(args: Record<string, unknown>): string {
 export const nativeUrl = (id: string, globals: DocGlobals, args: Record<string, unknown> = {}): string =>
   `${previewFolder('native', globals.brand ?? __BRAND__)}iframe.html?id=${id}&viewMode=story&example=1&globals=${globalsText(['theme', 'audience', 'contrast', 'motion', 'locale', 'text', 'sound'], globals)}${argsText(args)}`;
 
-/** Başka markanın canlı örneği: kendi derlemesinden gelir, boyu içeriğine uyar. */
-export function OtherBrand({ id, args, theme, audience, title }: { id: string; args?: Record<string, unknown> | undefined; theme?: DocGlobals['theme'] | undefined; audience?: DocGlobals['audience'] | undefined; title: string }) {
+/** Başka markanın canlı örneği: kendi derlemesinden gelir. Belgede boyu içeriğine uyar, tek başına açılan hikâyede (`whole`) pencereyi doldurur. */
+export function OtherBrand({ id, args, theme, audience, title, whole }: { id: string; args?: Record<string, unknown> | undefined; theme?: DocGlobals['theme'] | undefined; audience?: DocGlobals['audience'] | undefined; title: string; whole?: boolean }) {
   const globals = useDocGlobals();
   const [height, setHeight] = useState(240);
   const watch = useRef<ResizeObserver>(undefined);
@@ -27,7 +27,9 @@ export function OtherBrand({ id, args, theme, audience, title }: { id: string; a
   const fit = (frame: HTMLIFrameElement) => {
     // Hikâye çerçeve yüklendikten sonra çizilir; boyu değiştikçe çerçeve de değişir.
     const root = frame.contentDocument?.querySelector('#storybook-root');
-    if (!root) return;
+    if (!root || whole) return;
+    // Ekranı dolduran örnek boyunu çerçeveden, çerçeve de örnekten alır: ekranın boyu verilmezse ikisi de kısa kalır.
+    frame.contentDocument!.documentElement.style.setProperty('--ds-screen-height', getComputedStyle(frame).getPropertyValue('--ds-screen-height'));
     watch.current?.disconnect();
     watch.current = new ResizeObserver(() => setHeight(Math.ceil(root.getBoundingClientRect().height) || 240));
     watch.current.observe(root);
@@ -38,7 +40,7 @@ export function OtherBrand({ id, args, theme, audience, title }: { id: string; a
         Geliştirirken her marka ayrı açılır: <code className="doc-code">BRAND={globals.brand} pnpm storybook</code>
       </p>
     );
-  return <iframe className="doc-brand-frame" style={{ blockSize: `${height}px` } as CSSProperties} src={webUrl(id, { ...globals, theme: theme ?? globals.theme, audience: audience ?? globals.audience }, args)} title={title} loading="lazy" onLoad={(event) => fit(event.currentTarget)} />;
+  return <iframe className="doc-brand-frame" data-whole={whole || undefined} style={whole ? undefined : ({ blockSize: `${height}px` } as CSSProperties)} src={webUrl(id, { ...globals, theme: theme ?? globals.theme, audience: audience ?? globals.audience }, args)} title={title} loading="lazy" onLoad={(event) => fit(event.currentTarget)} />;
 }
 
 /** React Native bileşeninin önizlemesi, telefon genişliğinde. Görünüşü gösterir; kanıt cihaz görüntüsüdür. */

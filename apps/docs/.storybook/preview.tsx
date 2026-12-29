@@ -74,7 +74,7 @@ const preview: Preview = {
       if (globals.brand !== __BRAND__)
         return (
           <Globals value={globals as DocGlobals}>
-            <OtherBrand id={id} audience={audience} title="Başka markayla" />
+            <OtherBrand whole id={id} audience={audience} title="Başka markayla" />
           </Globals>
         );
       const { outer, inner } = nestedModes(globals.nested, { theme: globals.theme, audience, contrast: globals.contrast, motion: globals.motion });
