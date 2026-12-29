@@ -63,7 +63,7 @@ export function StartPage() {
           title="TofyGo Design System"
           aside={
             <div className="doc-hero__bear">
-              <CharacterStage motion="hello" size="lg" />
+              <CharacterStage motion="hello" size="lg" grounded />
             </div>
           }
         >

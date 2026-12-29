@@ -162,16 +162,8 @@ export function CharacterPage() {
   return (
     <Page
       hero={
-        <Hero
-          tone="page"
-          group="Temeller"
-          title="Tofy"
-          aside={
-            <div className="doc-hero__bear">
-              <CharacterStage motion="hello" size="lg" />
-            </div>
-          }
-        >
+        // Tofy'nin kendisi hemen alttaki sahnededir: kapakta ikincisi durmaz.
+        <Hero compact tone="calm" group="Temeller" title="Tofy">
           <p>Yol arkadaşı. Öğretmez, yargılamaz; yanında yürür.</p>
         </Hero>
       }
