@@ -12,7 +12,7 @@ export default {
     story: 'NotYet',
     args: { message: 'Listen to the first sound.' },
     parts: [
-      { name: 'Tofy', selector: '.ds-feedback-bar__character', text: 'Cevaptan önce görünmez. Başı çubuğun üst kenarından taşar, böylece büyür ama çubuğu büyütmez.' },
+      { name: 'Tofy', selector: '.ds-feedback-bar__character', text: 'Cevaptan önce görünmez. Çubuğun arkasından çıkar, böylece büyür ama çubuğu büyütmez ve sözden yer almaz.' },
       { name: 'Sonuç', selector: '.ds-feedback-bar__title', text: 'Bir ikon ve bir cümle. Zemin beyaz kalır, renk ikondadır.' },
       { name: 'Açıklama', selector: '.ds-feedback-bar__message', text: 'İsteğe bağlı. Kısa ipucu burada yazar.' },
       { name: 'Ana buton', selector: '.ds-feedback-bar__action', text: 'İlk andan çalışır. Odak kendiliğinden buraya gelir.' },
@@ -26,11 +26,11 @@ export default {
   behavior: [
     { topic: 'Sıra', text: 'Önce şıkkın rengi, sonra işareti, sonra bu çubuk, en son Tofy. Hiçbiri çocuğu bekletmez.' },
     { topic: 'Dokununca', text: 'Ekrana dokunmak süren hareketi son hâline getirir. Sonraki soruya yalnızca buton geçirir.' },
-    { topic: 'Tofy’nin boyu', text: 'Ayağı çubukta, başı üstündedir: ekran yükseldikçe büyür, çubuk uzamaz. 600 pikselden geniş kapta yazının yanındaki boş yere geçer.' },
-    { topic: 'Dar kap', text: 'Buton sözün altına iner ve satırı doldurur, Tofy onun kenarına basar. Söz iki satırda kalsın diye 390 px’ten dar telefonda Tofy biraz küçülür. Geniş kapta buton sağda durur.' },
+    { topic: 'Tofy’nin boyu', text: 'Gövdesi çubuğun arkasındadır, başı ve omuzları üstünde görünür. Ekran yükseldikçe büyür. 640 px’lik kısa telefonda yalnız gözleri görünür: üstündeki şıkkın kelimesini örtmez. 600 pikselden geniş kapta satırın yanındaki boş yere geçer.' },
+    { topic: 'Dar kap', text: 'Buton sözün altına iner ve satırı doldurur. Söz satırın tamamını alır. Geniş kapta buton sağda durur.' },
     { topic: 'Yatay telefon', text: 'Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır.' },
     { topic: 'Örtmemek', text: 'Basılan şık görünüyorsa ekran kımıldamaz. Çubuğun ya da Tofy’nin arkasında kalıyorsa üstüne çıkar. Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan şıkkı görünür tutar. İşi biten mikrofon için ekran kaymaz, örtülen mikrofon solar.' },
-    { topic: 'Büyük yazı', text: 'Söz Tofy’nin yanına sığmazsa altına iner. Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar.' },
+    { topic: 'Büyük yazı', text: 'Söz satırın tamamını kullanır, kelime kelime inmez. Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar.' },
     { topic: 'İpucu', text: 'İki yol var. İpucu tek cümleyse `message` ile çubukta yazar, buton "Try again" olur. `message` verilmezse buton "Show a hint" der ve ekran HintButton’ı açar.' },
     { topic: 'Sesi olmayan soru', text: '`hasAudio={false}` verilir. Çubuk "Not yet. Look once more." yazar, buton "Try again" olur.' },
     { topic: 'Aynı sonuç', text: 'Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar.' },
@@ -43,7 +43,7 @@ export default {
     story: 'Correct',
     moments: [
       { when: 'Gelirken', what: 'Çubuk alttan kayar.', tokens: ['delay.answer', 'motion.slide', 'motion.fade'] },
-      { when: 'Çubuk durunca', what: 'Tofy başını sallar ya da patisini uzatır. Bir kez.', tokens: ['budget.correct', 'budget.not-yet'] },
+      { when: 'Çubuk durunca', what: 'Tofy arkasından yükselir, başını sallar ya da patisini uzatır. Bir kez.', tokens: ['motion.open', 'budget.correct', 'budget.not-yet'] },
       { when: 'Kapanırken', what: 'Belirdiğinden hızlı çekilir.', tokens: ['motion.close'] },
       { when: 'Azaltılmış harekette', what: 'Çubuk kaymadan belirir, Tofy tek karede durur. Ses onlarla birlikte başlar.', tokens: ['motion.reduced'] },
     ],

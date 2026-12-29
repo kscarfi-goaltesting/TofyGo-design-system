@@ -15,7 +15,8 @@
   color: var(--ds-text-default);
   font: var(--ds-answer-option-type);
   text-align: start;
-  --_height: var(--ds-answer-option-height-lg);
+  /* token-dışı: ekranın kendi boyu. Kısa ekranda bütün şıklar sığsın diye alçalır. */
+  --_height: clamp(var(--ds-answer-option-height-short-lg), var(--ds-answer-option-height-share-lg) * 100dvh, var(--ds-answer-option-height-lg));
   --_radius: var(--ds-answer-option-radius);
   --_line: var(--ds-line-width-control);
   --_fill: var(--ds-answer-option-fill-default);
@@ -28,7 +29,12 @@
 }
 
 .ds-answer-option:where([data-size='xl']) {
-  --_height: var(--ds-answer-option-height-xl);
+  --_height: clamp(var(--ds-answer-option-height-short-xl), var(--ds-answer-option-height-share-xl) * 100dvh, var(--ds-answer-option-height-xl)); /* token-dışı: ekranın kendi boyu */
+}
+
+/* Parmak şıkkın biraz dışına da basabilir. */
+.ds-answer-option::after {
+  inset: calc((var(--ds-answer-option-reach) + var(--_line)) * -1);
 }
 
 @media (hover: hover) {

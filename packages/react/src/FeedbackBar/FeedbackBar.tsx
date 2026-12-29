@@ -145,7 +145,9 @@ const Panel = memo(
             <div className="ds-feedback-bar__character" data-covers="" style={trimOf(motion)}>
               {/* Cevap anında tek ses vardır, sonucunki: karakter susar. */}
               <PlayerContext value={null}>
-                <CharacterStage motion={motion} delay={turn.start} alt="" />
+                <div className="ds-feedback-bar__rise">
+                  <CharacterStage motion={motion} delay={turn.start} alt="" />
+                </div>
               </PlayerContext>
             </div>
           )}

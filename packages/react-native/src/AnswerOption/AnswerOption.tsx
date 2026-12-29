@@ -1,5 +1,5 @@
 import { use, useState } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { AnswerOptionTexts, letterWidth, longestWord, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@ds/core';
 import { wordSources } from '@ds/art/native';
@@ -36,6 +36,9 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
   const grid = layout === 'grid';
   const open = status === 'idle' && onChoose !== undefined;
   const line = t.lineWidth.control;
+  // Kısa ekranda bütün şıklar sığsın diye alçalır.
+  const screen = useWindowDimensions().height;
+  const tall = size === 'fill' ? token.height.fill : Math.min(token.height[size], Math.max(token.height[size === 'xl' ? 'shortXl' : 'shortLg'], token.heightShare[size] * screen));
   const state =
     status === 'selected'
       ? { fill: token.fill.selected, border: token.border.selected, line: t.lineWidth.selected }
@@ -72,12 +75,12 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
       pressedFill={token.fill.pressed}
       radius={token.radius}
       line={line}
-      touch={{ height: token.height[size] }}
+      touch={{ height: tall, reach: token.reach }}
       style={[
         styles.box,
         {
           gap: token.gap,
-          minHeight: token.height[size],
+          minHeight: tall,
           paddingHorizontal: token.padding - line,
           paddingVertical: (grid && !lying ? token.picturePadding : token.paddingBlock) - line,
           paddingBottom: (fills ? t.inner.md : grid && !lying ? token.picturePadding : token.paddingBlock) - line,

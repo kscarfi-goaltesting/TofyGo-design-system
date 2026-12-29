@@ -21,7 +21,7 @@
 
 /* FeedbackBar'da karakterin başına bırakılan yer. */
 .ds-action-bar:where([data-space]) {
-  margin-block-start: var(--ds-space-md);
+  margin-block-start: var(--_headroom);
 }
 
 /* Büyük yazıda ekranın yarısını geçen çubuk yapışmaz, sayfanın sonunda durur. */

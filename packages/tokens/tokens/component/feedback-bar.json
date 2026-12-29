@@ -22,7 +22,7 @@
       "room": {
         "$type": "dimension",
         "$value": "{size.control.lg}",
-        "$description": "karakterin satırda tuttuğu yükseklik: butonunki kadar. Kalanı çubuğun üst kenarından yukarı taşar, çubuk büyümez"
+        "$description": "Çubuğun yazı satırı: butonunki kadar. Boş duran yer de buna göre ayrılır"
       },
       "rise": {
         "$type": "dimension",
@@ -33,40 +33,80 @@
         "$type": "dimension",
         "$description": "Karakterin karesi. Kısa ekranda `share` kadarına iner",
         "narrow": {
-          "$value": "{character-stage.size.md}"
+          "$value": "{ref.size.240}"
         },
         "wide": {
-          "$value": "{ref.size.240}",
-          "$description": "Geniş kapta satırın başında"
+          "$value": "{character-stage.size.lg}",
+          "$description": "Geniş kapta"
         },
         "beside": {
           "$value": "{character-stage.size.lg}",
-          "$description": "Satırın yanında boş yer varsa karakter oraya çıkar ve büyür: cümle içerikle aynı hizada başlar"
+          "$description": "Satırın yanında boş yer varsa karakter oraya çıkar: şıkların önünde durmaz"
         }
       },
       "share": {
         "$type": "number",
-        "$description": "Karakterin karesi ekran boyunun en çok bu kadarı",
-        "in-row": {
-          "$value": 0.24
-        },
+        "$description": "Geniş ekranda karakterin karesi ekran boyunun en çok bu kadarı",
         "beside": {
           "$value": 0.36
         }
+      },
+      "peek": {
+        "$type": "number",
+        "$description": "Karakter çubuğun arkasından çıkar: boyunun en çok bu kadarı üst kenarın üstünde görünür",
+        "behind": {
+          "$value": 0.6
+        },
+        "beside": {
+          "$value": 0.75,
+          "$description": "Satırın yanında dururken şıkların önüne gelmez, daha çok görünür"
+        }
+      },
+      "free": {
+        "$type": "dimension",
+        "$value": "{ref.size.360}",
+        "$description": "Telefonda çubuğa ve soruya kalan yer. Karakterin karesi ekranın ondan artan boyunun `free-share` kadarıdır"
+      },
+      "free-share": {
+        "$type": "number",
+        "$value": 0.5
+      },
+      "peek-least": {
+        "$type": "dimension",
+        "$value": "{ref.size.48}",
+        "$description": "Kısa telefonda yalnız gözleri görünür: üstündeki şıkkın kelimesini örtmez"
+      },
+      "peek-from": {
+        "$type": "dimension",
+        "$value": "{ref.size.640}",
+        "$description": "Ekran bu boydan uzunsa karakter her pikselde `peek-share` kadar yükselir"
+      },
+      "peek-share": {
+        "$type": "number",
+        "$value": 0.3
+      },
+      "headroom": {
+        "$type": "dimension",
+        "$description": "Son şıkla çubuğun arasında karaktere ayrılan yer. Ekran `from` boyundan uzunsa artanın `headroom-share` kadarı eklenir",
+        "least": {
+          "$value": "{space.md}"
+        },
+        "most": {
+          "$value": "{ref.size.48}"
+        },
+        "from": {
+          "$value": "{ref.size.720}"
+        }
+      },
+      "headroom-share": {
+        "$type": "number",
+        "$value": 0.4
       }
     },
     "text-width": {
       "$type": "dimension",
       "$value": "{ref.size.160}",
       "$description": "İkonun ve cümlenin en dar yeri. Kalan yer bundan azsa karakterin altına iner",
-      "$extensions": {
-        "ds.with-text": true
-      }
-    },
-    "text-room": {
-      "$type": "dimension",
-      "$value": "{ref.size.280}",
-      "$description": "Dar telefonda cümlenin iki satırda kalması için çubuğun eninden ayrılan yer, paylar içinde. Karakter kalanına sığacak kadar küçülür",
       "$extensions": {
         "ds.with-text": true
       }

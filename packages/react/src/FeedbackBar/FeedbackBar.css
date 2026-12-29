@@ -24,7 +24,7 @@
 
 /* Dar kapta buton alt satırdadır, yeri onunla birlikte ayrılır. Görünmeyen harf sözün yazı tipini baştan indirir: söz ilk karede de son boyundadır. */
 .ds-feedback-bar:where([data-space])::before {
-  block-size: calc(var(--ds-space-md) + var(--ds-line-width-divider) + var(--_padding) + var(--ds-feedback-bar-character-room) + var(--_action) + max(var(--_padding), env(safe-area-inset-bottom)));
+  block-size: calc(var(--_headroom) + var(--ds-line-width-divider) + var(--_padding) + var(--ds-feedback-bar-character-room) + var(--_action) + max(var(--_padding), env(safe-area-inset-bottom)));
   font: var(--ds-type-card-narrow);
   content: 'a';
   visibility: hidden;
@@ -49,7 +49,7 @@
 
 /* Karakterin başı çubuğun üst kenarından taşar: kesilen kutu onun kadar yukarı uzanır. */
 .ds-feedback-bar__clip:where(:has(> [data-character])) {
-  margin-block-start: calc(var(--ds-space-md) - var(--ds-feedback-bar-character-rise));
+  margin-block-start: calc(var(--_headroom) - var(--ds-feedback-bar-character-rise));
   padding-block-start: var(--ds-feedback-bar-character-rise);
 }
 
@@ -81,6 +81,7 @@
 }
 
 .ds-feedback-bar__row {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: var(--ds-feedback-bar-gap);
@@ -89,28 +90,43 @@
   margin-inline: auto;
 }
 
-/* Karenin saydam payı kırpılır: ayaklar satıra basar, gövde butonla aynı hizada başlar. Kalan boy yukarı taşar. Dar kapta alttaki butonun kenarına basar. */
+/*
+ * Karakter çubuğun arkasından çıkar: gövdesinin altı çubuğun üst kenarında biter, söz satırın tamamını alır.
+ * Karenin saydam payı yer tutmaz, gövde butonla aynı hizada başlar.
+ */
 .ds-feedback-bar__character {
-  flex: none;
-  align-self: flex-end;
-  margin-block: calc(var(--ds-feedback-bar-character-room) + var(--_drop) - var(--_side) * (1 - var(--_bottom))) calc(var(--_side) * var(--_bottom) * -1 - var(--_drop));
-  margin-inline: calc(max(0px, min(var(--_lack), (var(--ds-space-sm) - var(--_lack)) * 999)) * -1 - var(--_side) * var(--_start)) calc(var(--_side) * var(--_end) * -1);
+  position: absolute;
+  inset-block-end: calc(100% + var(--_padding) + var(--ds-line-width-divider) - var(--_hidden));
+  inset-inline-start: calc(var(--_side) * var(--_start) * -1);
+  inline-size: var(--_side);
+  block-size: var(--_side);
+  clip-path: inset(-100vmax -100vmax var(--_hidden)); /* token-dışı: yalnızca alttan kesilir */
   pointer-events: none;
-  --_drop: var(--ds-feedback-bar-gap);
-  /* token-dışı: ekranın ve çubuğun kendi boyu. En küçük boyun altına inmez, orada yüzü okunmaz */
-  --_side: clamp(var(--ds-character-stage-size-sm), min(var(--_share) * 100dvh, (100cqi - var(--ds-feedback-bar-text-room)) / (1 - var(--_start) - var(--_end))), var(--_most));
-  --_share: var(--ds-feedback-bar-character-share-in-row);
+  /* token-dışı: ekranın kendi boyu. En küçük boyun altına inmez, orada yüzü okunmaz. Kısa ekranda daha az çıkar, üstündeki şıkkın kelimesini örtmez. */
+  --_side: clamp(var(--ds-character-stage-size-sm), var(--_tall), var(--_most));
+  --_shown: clamp(var(--ds-feedback-bar-character-peek-least), var(--ds-feedback-bar-character-peek-least) + (100dvh - var(--ds-feedback-bar-character-peek-from)) * var(--ds-feedback-bar-character-peek-share), var(--_figure) * var(--_peek)); /* token-dışı: ekranın kendi boyu */
+  --_tall: calc((100dvh - var(--ds-feedback-bar-character-free)) * var(--ds-feedback-bar-character-free-share)); /* token-dışı: ekranın kendi boyu */
+  --_peek: var(--ds-feedback-bar-character-peek-behind);
+  --_figure: calc(var(--_side) * (1 - var(--_top) - var(--_bottom)));
   --_most: var(--ds-feedback-bar-character-size-narrow);
   --_body: calc(var(--_side) * (1 - var(--_start) - var(--_end)));
-  /* En küçük boyda söze yer kalmıyorsa karakter kenar payına girer. O pay da yetmiyorsa yerinde durur. */
-  --_lack: calc(var(--_body) + var(--ds-feedback-bar-text-room) - 100cqi); /* token-dışı: çubuğun eni */
+  --_hidden: calc(var(--_side) * var(--_bottom) + var(--_figure) - var(--_shown));
 }
 
-.ds-feedback-bar__character > .ds-character-stage {
-  inline-size: var(--_side);
+/* Çubuk yerine oturunca arkasından yükselir. */
+.ds-feedback-bar__rise {
+  animation: ds-slide-up var(--ds-motion-open) calc(var(--ds-delay-answer) * 2) backwards;
 }
 
-/* Sınır yazıyla birlikte büyür: büyük yazıda cümle kelime kelime inmez, karakterin altına geçer. */
+.ds-feedback-bar__panel:where([data-settled]) .ds-feedback-bar__rise {
+  animation: none;
+}
+
+.ds-feedback-bar__character .ds-character-stage {
+  inline-size: 100%;
+}
+
+/* Sınır yazıyla birlikte büyür: geniş kapta cümle butonun yanında kelime kelime inmez. */
 .ds-feedback-bar__text {
   flex: 1 1 0%;
   min-inline-size: min(100%, var(--ds-feedback-bar-text-width));
@@ -161,17 +177,17 @@
     flex: none;
   }
 
-  /* Satırın iki yanında yer kalıyorsa karakter oraya çıkar: şıkların önünde durmaz, cümle içerikle aynı hizada başlar. */
+  /* Satırın iki yanında yer kalıyorsa karakter oraya çıkar: şıkların önünde durmaz. */
   .ds-feedback-bar__character {
-    margin-inline-start: calc(min(var(--_body) + var(--ds-feedback-bar-gap), max(0px, (100cqi - 100%) / 2 - var(--ds-space-md))) * -1 - var(--_side) * var(--_start));
-    --_drop: 0px;
+    inset-inline-start: calc(min(var(--_body) + var(--ds-feedback-bar-gap), max(0px, (100cqi - 100%) / 2 - var(--ds-space-md))) * -1 - var(--_side) * var(--_start));
     --_most: var(--ds-feedback-bar-character-size-wide);
   }
 }
 
 @container (min-width: token(breakpoint.xl)) {
   .ds-feedback-bar__character {
-    --_share: var(--ds-feedback-bar-character-share-beside);
+    --_tall: calc(var(--ds-feedback-bar-character-share-beside) * 100dvh); /* token-dışı: ekranın kendi boyu */
+    --_shown: calc(var(--_figure) * var(--ds-feedback-bar-character-peek-beside));
     --_most: var(--ds-feedback-bar-character-size-beside);
   }
 }
@@ -186,10 +202,6 @@
 
   .ds-feedback-bar__panel {
     --_padding: var(--ds-feedback-bar-padding-short);
-  }
-
-  .ds-feedback-bar__character {
-    --_drop: 0px;
   }
 
   .ds-feedback-bar__row {

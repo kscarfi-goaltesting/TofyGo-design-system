@@ -3,10 +3,17 @@
   "answer-option": {
     "height": {
       "$type": "dimension",
+      "$description": "Şıkkın boyu. Uzun ekranda `lg` ve `xl` kadardır; kısa ekranda bütün şıklar sığsın diye `share` kadarına, en çok `short-` boyuna iner",
       "lg": {
-        "$value": "{size.control.lg}"
+        "$value": "{ref.size.64}"
       },
       "xl": {
+        "$value": "{ref.size.72}"
+      },
+      "short-lg": {
+        "$value": "{size.control.lg}"
+      },
+      "short-xl": {
         "$value": "{size.control.xl}"
       },
       "fill": {
@@ -93,10 +100,10 @@
     "border": {
       "$type": "color",
       "default": {
-        "$value": "{border.control}"
+        "$value": "{border.soft}"
       },
       "hover": {
-        "$value": "{border.control-hover}"
+        "$value": "{border.soft-hover}"
       },
       "selected": {
         "$value": "{border.selected}"
@@ -123,6 +130,21 @@
       "$type": "dimension",
       "$value": "{breakpoint.lg}",
       "$description": "Dört kart bu genişlikte tek sıraya dizilir, daha darında ikişer durur"
+    },
+    "height-share": {
+      "$type": "number",
+      "$description": "Şıkkın boyu ekran boyunun en çok bu kadarı",
+      "lg": {
+        "$value": 0.0875
+      },
+      "xl": {
+        "$value": 0.1
+      }
+    },
+    "reach": {
+      "$type": "dimension",
+      "$value": "{ref.size.4}",
+      "$description": "Dokunma alanı şıkkın dışına bu kadar taşar. İki şıkkın alanı arasında yine 8 px kalır"
     }
   }
 }
