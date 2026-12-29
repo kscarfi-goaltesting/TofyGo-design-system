@@ -14,7 +14,7 @@ export default {
     story: 'Default',
     width: 440,
     parts: [
-      { name: 'Ay ve yıl', selector: '.ds-calendar__title', text: 'Gösterilen ay ve yıl, iki ayrı buton. Basınca seçenekleri günlerin yerinde açılır.' },
+      { name: 'Ay ve yıl', selector: '.ds-calendar__switches', text: 'Gösterilen ay ve yıl, iki ayrı buton. Basınca seçenekleri günlerin yerinde açılır.' },
       { name: 'Oklar', selector: '.ds-calendar__head .ds-icon-button', text: 'Önceki ve sonraki ay. Sınıra gelince kapanır.' },
       { name: 'Hafta günü', selector: '.ds-calendar__weekday', text: 'Her sütunun başında durur. Hafta pazartesi başlar.' },
       { name: 'Seçili gün', selector: '.ds-calendar__day[data-selected]', text: 'Dolu Passport yastık.' },
