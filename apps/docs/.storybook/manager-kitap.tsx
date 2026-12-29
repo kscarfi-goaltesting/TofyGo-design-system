@@ -4,8 +4,7 @@ import { useStorybookState } from 'storybook/manager-api';
 import { site } from '../../../docs/yayin.json';
 import { bookPath, bookRoot } from '../src/doc/urls.ts';
 
-/** Geliştirirken kitap yanda değildir, yayındaki açılır. Storybook bu değeri çerçevenin sayfasına yazar. */
-const root = (window as unknown as { CONFIG_TYPE?: string }).CONFIG_TYPE === 'DEVELOPMENT' ? `${site}/` : bookRoot(location.pathname);
+const root = bookRoot(location.pathname, site);
 
 /** Araç çubuğundaki "Kitap": açık sayfanın kitaptaki eşi. Kitabın üst çubuğundaki "Atölye" bunun karşılığıdır; ikisi de `bookPath` kuralını okur. */
 export function BookLink() {

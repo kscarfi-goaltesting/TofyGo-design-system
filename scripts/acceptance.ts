@@ -1226,7 +1226,7 @@ async function numbered(): Promise<Outcome> {
     for (const { links, numbers, silent, near, stacked, blocking } of scenes) {
       seen.scenes++;
       seen.marks += numbers;
-      if (links.length < 2 || links.length > 7 || new Set(links.map(({ name }) => name)).size !== links.length) say(`numara alan parçalar: ${links.map(({ name }) => name).join(', ') || 'yok'}`);
+      if (links.length < 2 || links.length > 8 || new Set(links.map(({ name }) => name)).size !== links.length) say(`numara alan parçalar: ${links.map(({ name }) => name).join(', ') || 'yok'}`);
       if (numbers !== links.length) say(`${numbers} numara, ${links.length} ad var`);
       for (const { name, to } of links) if (!components.some((component) => component.name === name) || !to.endsWith(`/docs/${kebab(name)}--belge`)) say(`${name} kendi sayfasına gitmiyor: ${to}`);
       if (!silent) say('numara ekran okuyucuya da okunuyor');

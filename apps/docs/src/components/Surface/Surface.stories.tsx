@@ -39,6 +39,23 @@ export const Accent: Story = {
   },
 };
 
+/** Uygulamanın kapağı. Dev iz yalnızca burada durur. */
+export const Cover: Story = {
+  args: {
+    tone: 'welcome',
+    emblem: 'bottom-right',
+    padding: 'lg',
+    children: (
+      <Stack gap="sm">
+        <Heading level={2}>Hi! I’m Tofy.</Heading>
+        <Stack direction="horizontal">
+          <Button>Open it</Button>
+        </Stack>
+      </Stack>
+    ),
+  },
+};
+
 /** Kapağın dev izi dört köşeden taşabilir. Söz izin karşısında durur, altında kalmaz. */
 export const Corners: Story = {
   render: () => (

@@ -9,7 +9,7 @@ export default {
     { text: 'Görev ya da şehir bittiyse', use: 'Celebration' },
   ],
   anatomy: {
-    story: 'Brand',
+    story: 'Cover',
     parts: [
       { name: 'Yüzey', selector: '.ds-surface', text: 'Tek renk. Geçişli renk ve gölge yoktur.' },
       { name: 'Dev iz', selector: '.ds-surface__emblem', text: 'İsteğe bağlıdır ve yalnız kapakta kullanılır. Bir köşeden taşar, yazının altına gelmez.' },

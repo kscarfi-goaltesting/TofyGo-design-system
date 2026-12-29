@@ -146,10 +146,28 @@ export const settled = (root: Element) =>
     wait(longest);
   });
 
-/** Kesilen ya da bileşenden taşan yazı sayısı. Kendi içinde kayan sıranın (kart dizisi) kenarı sayılmaz. */
+/** Ortasından bölünüp alt satıra geçen kelime sayısı. */
+function splitIn(root: Element): number {
+  let split = 0;
+  const texts = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) {
+    const text = texts.currentNode;
+    if (isSpoken(text.parentElement!, root)) continue;
+    for (const { index, 0: word } of text.textContent!.matchAll(/[\p{L}\p{N}]+/gu)) {
+      const range = root.ownerDocument.createRange();
+      range.setStart(text, index);
+      range.setEnd(text, index + word.length);
+      const lines = range.getClientRects();
+      if (lines.length > 1 && lines[lines.length - 1]!.top > lines[0]!.top + 2) split++;
+    }
+  }
+  return split;
+}
+
+/** Bölünen, kesilen ya da bileşenden taşan yazı sayısı. Kendi içinde kayan sıranın (kart dizisi) kenarı sayılmaz. */
 function brokenIn(root: Element): number {
   const own = root.getBoundingClientRect();
-  return inkOf(root).filter(({ element, box }) => {
+  return splitIn(root) + inkOf(root).filter(({ element, box }) => {
     if (element.matches('svg, img')) return false;
     for (let up = element; up !== root && up.parentElement; up = up.parentElement) {
       const { overflowX } = getComputedStyle(up);

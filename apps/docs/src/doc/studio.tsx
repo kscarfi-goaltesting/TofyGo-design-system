@@ -580,7 +580,7 @@ const scenes: Record<MomentName, () => Promise<Scene>> = {
       zoom: 1.25,
       View: () => <SpellRow word="cat" letters={letters} />,
       play: (hand) => hand.tap('.ds-spell-row__tray button', 2),
-      strikes: [{ part: '.ds-letter__face', at: 'starts' }],
+      strikes: [{ part: '.ds-letter__face', at: 'lands' }],
     };
   },
   async 'object-found'() {
