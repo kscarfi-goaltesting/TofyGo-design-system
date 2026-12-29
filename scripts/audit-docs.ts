@@ -561,6 +561,12 @@ async function linked(page: Page, address: string, height: number) {
     await page.waitForTimeout(200);
     now = await read();
   }
+  // Çerçevedeki örnekler sonradan yüklenir ve sayfayı o zaman kaydırabilir: hepsi çizilene kadar beklenir, sonra yeniden bakılır.
+  await page
+    .waitForFunction(() => [...document.querySelectorAll('iframe')].every(({ contentDocument: inside }) => !inside || inside.URL === 'about:blank' || inside.querySelector('#storybook-root > *')), null, { timeout: 10_000 })
+    .catch(() => {});
+  await page.waitForTimeout(800);
+  now = await read();
   if (now.height > height + 1) return `"#kod" bağlantısıyla açılınca canlı örnek ${now.height} px, bağlantısız ${height} px`;
   return now.top < 0 || now.top > 200 ? `"#kod" bağlantısı bölümün başına inmedi: ${Math.round(now.top)} px` : null;
 }
