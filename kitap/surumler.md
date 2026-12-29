@@ -15,9 +15,11 @@ keywords:
 
 Bütün paketler bugün `2.1.0` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v2.1.0); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
 
+Bileşen token’ı bu kuralın dışındadır: boyadığı parça kalkınca küçük sürümde de kalkabilir. Kalkanların adını bu sayfa yazar.
+
 ## 2.1.0
 
-Tofy büyüdü, pati izi zeminlerden kalktı, seçilen 23 öneri sisteme girdi. Hiçbir ad kalkmadı, 2.0.1 ile yazılan kod çalışır. Ekranda üç şey kendiliğinden değişir:
+Tofy büyüdü, pati izi zeminlerden kalktı, seçilen 23 öneri sisteme girdi. Hiçbir bileşen, prop ve işlev adı kalkmadı, 2.0.1 ile yazılan ekran çalışır. Ekranda üç şey kendiliğinden değişir:
 
 - **Tofy büyüdü.** Dört boyu da daha geniş yer tutar. Dar bir kutuya koyduysanız oraya bir bakın.
 - **Konuşurken Tofy gelir.** [SpeakButton](bilesenler/speak-button.md) kayıttayken yanında dinler. İstemezseniz `character={false}` verin.
@@ -43,6 +45,24 @@ Var olanlara eklenenler:
 | [OfflineState](bilesenler/offline-state.md) | `reason="not-loaded"` |
 
 Dev pati izi artık yalnız kapaktadır, bir ekranda tek işte görünür. Bunu [lint kuralı](baslangic/kurulum.md) `one-emblem` da söyler.
+
+### Kalkan token’lar
+
+Pati izi ve Tofy’nin eski boyları kalkınca onları boyayan bileşen token’ları da kalktı. Kodunuzda `--tg-stamp-emblem` gibi bir adı doğrudan okuyorsanız bu tabloya bakın. Marka, anlamsal ve ham token’ların hepsi duruyor.
+
+| Bileşen | Kalkan token | Bugün |
+| --- | --- | --- |
+| Celebration | `celebration` içinde `character`, `stamp`, `tallest`, `tallest-short`, `aside` | Dar ve geniş ekranın değeri ayrı: `stamp.narrow`, `stamp.wide`. `aside` yerine `beside`, `tallest-short` yerine `tallest.short` |
+| FlashCard | `flash-card` içinde `back.emblem`, `front.emblem` | Kartın zemininde pati yok |
+| MemoryTile | `memory-tile` içinde `back.emblem` | `back.place`: kapalı taştaki damganın rengi |
+| Footer | `footer` içinde `print.color`, `print.narrow`, `print.wide` | Alt bilgide dev iz yok |
+| JourneyMap | `journey-map` içinde `place` | Çizimi olmayan durak düz daire ve tiktir |
+| LessonProgress | `lesson-progress` içinde `print-share` | Çubuğun ucunda tek pati var |
+| ProgressBar | `progress` içinde `notch-color`, `notch.height`, `notch.width`, `print-color`, `print.size`, `print.sway` | Çubukta pati ve çentik yok |
+| SoundWelcome | `sound-welcome` içinde `tallest` | Tofy kalan yeri doldurur |
+| Stamp | `stamp` içinde `emblem` | Boş yer kesik çizgili bir daire, içinde pati yok |
+| VisitedDays | `visited-days` içinde `emblem.md`, `emblem.lg`, `sway.md`, `sway.lg` | Gün, tikli bir damgadır |
+| WordCard | `word-face` içinde `emblem.top`, `emblem.bottom` | Kelimenin arkasında pati yok |
 
 ## 2.0.1
 
