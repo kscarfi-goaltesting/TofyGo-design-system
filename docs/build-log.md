@@ -4,6 +4,20 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Kopyala butonunda iki söz yan yana duruyordu.** Buton "Copy class code" ile "Copied" yazısını aynı yerde üst üste tutar, basınca eni değişmez. Satırda daralan butonu düzeltirken ortak düzen ızgaradan satıra çevrildi. Bu düzeni kullanan kopyala butonuna bakılmadı: buton 209 yerine 300 piksel oldu. Üç tarayıcı motoru ve eskiyen kitap resimleri söyledi. Kural: ortak parçanın düzeni değişince onu kullanan bütün bileşenlere bakılır.
+
+**Harfin sonucu ekran geçişinde erken geldi.** Harf, inişini bekleyeceği süreyi `--_way` adıyla dışarıdan okuyordu. Ekran geçişi aynı adı başka bir iş için kullanır. Geçişin içinde duran harfte süre geçersiz kaldı, renk beklemeden açıldı. Süre artık harfin kendisindedir. Kural: iç değişken, ilk değerini kendi öğesinde alır.
+
+**Damga yumuşak inmiyordu.** Hareket token'ı süreyi ve eğriyi birlikte taşır, burada yalnızca süre isteyen özelliğe yazılmıştı. Tarayıcı satırı attı, damga bir karede indi. Değerleri tek tek okuyan `css-values` denemesi yakaladı; yerelde o an yalnızca bileşenin kendi testleri koşmuştu.
+
+**İki deneme yalnızca Chromium'da geçiyordu.** Biri masaüstü Firefox'ta bulunmayan `TouchEvent` ile dokunuyordu. Öbürü Safari'de geçiş başlamadan sonucuna bakıyordu. Bileşenler doğruydu, denemeler düzeldi.
+
+**Çizimi olmayan markada denemeler düştü.** Yeni marka paketi şehir sahnesi ve mola çizimi olmadan da kurulur. Yeni denemeler o çizimleri var sayıyordu. Artık çizim varsa çizimi, yoksa yerine duranı dener.
+
+**Büyüyen Tofy yanındaki kelimeyi böldü.** 360 piksellik telefonda, %200 yazıda konuşma balonuna kalan yer "Istanbul?" için dar geldi. Web'de önce balon daralır, en uzun kelimesine inince Tofy yer verir. Telefonda yazı kelime sığana kadar küçülür.
+
+**İki derleme ayrı görünüyordu, ikisi de doğruydu.** Kurulum denemesi, paketle kurulan ekranı kaynaktan derlenenle karşılaştırır. Damganın mürekkebi parmağın kâğıtta kaldığı süredir; iki basış birkaç milisaniye farklı sürünce iki koyuluk çıktı. Parmak artık mürekkep dolana kadar kalıyor.
+
 **Storybook hiç açılmıyordu, denetimler geçiyordu.** Araç çubuğuna eklenen "Kitap" butonu kabuğu düşürdü, menünün yerine hata sayfası geldi. Kabuk JSX'i eski biçimde derler ve sayfada `React` adını arar. Hiçbir denetim görmedi, çünkü hepsi hikâyeyi çerçevesiz açıyordu. Bağımsız gözden geçirme buldu. Kabul denetimi artık her markanın iki kabuğunu kapıdan girerek açıyor.
 
 **Pasaportun kapağı web'de açılmıyordu.** Kapak düz büyüyor, sonra tek karede yeni ekran geliyordu. Hareketi durdurup bakınca kare doğruydu, bu yüzden görülmedi. Chromium, karelerin içindeki `perspective(var(…))` değerini canlı oynatırken çizmiyor. Derinlik artık kitabın kendi özelliğinde durur. Yeni denetim ekranı filme alır ve aynı karede solda kapak, sağda sayfa arar.
