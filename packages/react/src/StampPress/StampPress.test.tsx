@@ -128,7 +128,8 @@ describe('StampPress', () => {
 
   it('kâğıda dokunup kaydıran sayfayı kaydırır, damga eldeyken sayfa kaymaz', async () => {
     const { paper, onStamp, send, phase } = await open();
-    const move = () => paper().dispatchEvent(new TouchEvent('touchmove', { bubbles: true, cancelable: true }));
+    // Bilgisayardaki Firefox'ta `TouchEvent` adı yoktur; bileşen yalnız olayın adına bakar.
+    const move = () => paper().dispatchEvent(new Event('touchmove', { bubbles: true, cancelable: true }));
     send('pointerdown', 0.8, 0.8);
     expect(move()).toBe(true);
     // Tarayıcı kaydırmaya başlayınca basış yarıda kalır, damga basılmaz.
