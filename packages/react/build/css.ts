@@ -5,6 +5,7 @@ import { dirname, resolve } from 'node:path';
 import postcss from 'postcss';
 import { transform } from 'lightningcss';
 import dsTokens from '@ds/tokens/postcss';
+import { squeeze } from './squeeze.ts';
 
 const require = createRequire(import.meta.url);
 const srcDir = resolve(import.meta.dirname, '../src');
@@ -82,15 +83,18 @@ function shortenFrames(css: string): string {
   return result;
 }
 
-/** Bütün bileşenlerin stili, tek dosya. `tokens`: başka bir markanın `tokens.css` dosyası. */
-export async function buildStyles(tokens?: string): Promise<Uint8Array> {
+/** Bütün bileşenlerin küçültülmüş stili. Sırası ve adları kaynaktaki gibidir. */
+export async function minified(tokens?: string): Promise<string> {
   const entry = resolve(srcDir, 'styles.css');
   const raw = inline(readFileSync(entry, 'utf8'), srcDir, new Set([entry]), tokens);
   const result = await postcss([dsTokens()]).process(raw, { from: entry });
   // Hedef verilmezse Safari'nin istediği `-webkit-user-select` silinir ve basılan yazı seçilir. 18 onu ister, başka bir şeyi eskitmez.
   const { code } = transform({ filename: 'styles.css', code: Buffer.from(result.css), minify: true, sourceMap: false, targets: { safari: 18 << 16 } });
-  return Buffer.from(shortenFrames(shorten(new TextDecoder().decode(code))));
+  return shortenFrames(shorten(new TextDecoder().decode(code)));
 }
+
+/** Bütün bileşenlerin stili, tek dosya. `tokens`: başka bir markanın `tokens.css` dosyası. */
+export const buildStyles = async (tokens?: string): Promise<Uint8Array> => Buffer.from(squeeze(await minified(tokens)));
 
 if (import.meta.main) {
   const code = await buildStyles();
