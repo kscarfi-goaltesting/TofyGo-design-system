@@ -15,6 +15,20 @@ keywords:
 
 <figure><img src="../.gitbook/assets/tofy/hello.svg" alt="Tofy gülümseyerek el sallıyor."></figure>
 
+## Beş boy
+
+Tofy kalan yeri doldurur. Soruyu, şıkkı ve butonu itmez.
+
+| Boy | Karenin eni | Nerede |
+| --- | --- | --- |
+| `sm` | 128 px | Haritada, resmin içinde, yan çevrilmiş telefonda |
+| `md` | 200 px | Cümlenin ve başlığın yanında |
+| `lg` | 320 px | Ekranın bir parçasında |
+| `xl` | 640 px | Tam ekran anda |
+| `fill` | Kalan yer kadar, en çok 960 px | Başlık ile buton arasında kalan yerde |
+
+`fill` ekranı değil, kendi kutusunu ölçer: telefon uzadıkça Tofy büyür, başlık ve buton yerinde kalır.
+
 ## Nerede durur, nerede durmaz
 
 {% columns %}
@@ -23,6 +37,7 @@ keywords:
 ### Durur
 
 - Karşılama, şehir bitişi, gün sonu ve boş ekran
+- Oyunların başlığında
 - Çocuk konuşurken mikrofonun yanında
 - Cevaptan sonra gelen çubukta
 - İpucu açılırken
@@ -35,6 +50,7 @@ keywords:
 ### Durmaz
 
 - Cevap verilmeden önce soru ve şıkların yanında
+- Yetişkin ekranında
 - Raporda, hatada ve silme uyarısında
 - Hukuk metninde
 - Çocuk çıkarken: geri çağırmaz
@@ -49,7 +65,8 @@ keywords:
 - Bir kez oynar, sonra sakince nefes alır, sonra durur.
 - Sekme arkadayken ve ekranın dışındayken durur.
 - Azaltılmış harekette en anlamlı karesi görünür.
-- En küçük boyu 96 px. Yeniden çizilmez, rengi ve oranı değişmez.
+- Ayağı bir kenara basar: kartın, çubuğun ya da başlık satırının üstünde durur.
+- Figürün boyu 96 px'in altına inmez. Yeniden çizilmez, rengi ve oranı değişmez.
 - Oynatıcı ve hareket yalnızca gerektiğinde iner. İlk yüklemeye girmez.
 
 ## Doğru ve yanlış

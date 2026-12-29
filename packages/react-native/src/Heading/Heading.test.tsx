@@ -42,6 +42,24 @@ describe('Heading', () => {
     expect(px(getByText('inside'))).toBeLessThan(wide);
   });
 
+  it('ekranın başlığı 600 px\'te, bölüm başlığı 840 px\'te büyür', async () => {
+    const { getByTestId, getByText } = await render(
+      <Card testID="card">
+        <Heading level={1}>screen</Heading>
+        <Heading level={2}>section</Heading>
+      </Card>,
+    );
+    const at = async (width: number) => {
+      await fireEvent(getByTestId('card'), 'layout', layout(width));
+      return ['screen', 'section'].map((name) => px(getByText(name))) as [number, number];
+    };
+    const narrow = await at(590);
+    const tablet = await at(700);
+    expect(tablet[0]).toBeGreaterThan(narrow[0]);
+    expect(tablet[1]).toBe(narrow[1]);
+    expect((await at(900))[1]).toBeGreaterThan(narrow[1]);
+  });
+
   it('kelimeyi ortadan bölen satır yazıyı küçültür, sığan başlığın boyu değişmez', async () => {
     const lines = (...parts: [string, number][]) => ({ nativeEvent: { lines: parts.map(([text, width]) => ({ text, width })) } });
     const { getByText } = await render(<Heading level={1}>My passport</Heading>);

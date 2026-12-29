@@ -16,13 +16,15 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Tofy](grup-tofy.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 3 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/screen-transition--belge) |
+| [Tofy](grup-tofy.md) | React ve React Native | Çocuk ve Yetişkin | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/screen-transition--belge) |
 
 ## Ne zaman kullanılır
 
 - Soru sorudan sonra gelirken.
 - Uygulamada bir ekrandan öbürüne geçilirken.
 - Dar ekranda yeni bir şehre gidilirken.
+- Uygulamanın ilk ekranından içeri girilirken: pasaport açılır.
+- Gün biterken: gece iner.
 
 ## Canlı örnek
 
@@ -144,12 +146,16 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 
 | Durum | Ne olur |
 | --- | --- |
-| **Dokunma** | Geçiş hiç bekletmez. Ekrana dokunulunca yeni ekran hemen yerindedir ve dokunuş ona gider. |
+| **Dokunma** | Geçiş hiç bekletmez. Ekrana dokunulunca yeni ekran hemen yerindedir ve dokunuş ona gider. Kapakta ve gecede yeni ekran yerine oturmadan gelen dokunuş yalnızca hareketi keser, altından çıkan butona basmaz. |
 | **Eski ekran** | Gözden çıkana kadar durur, basılamaz ve okunmaz. İçindeki yazı gittiği hâliyle gider, ekran yeniden kurulmaz. |
 | **Kaydırılmış sayfa** | Yeni ekran başından başlar, eskisi görüldüğü yerden gider. Çocuk aşağı kaydırıp cevap verdiyse sıradaki sorunun başı yine görünür. Geri dönüşte eski yeri uygulamanın rotası tutar. |
 | **Alttaki menü** | `NavigationBar` uygulamanındır, sayfanın değil: sayfa kayarken yerinde durur. `ActionBar` ise kendi sayfasıyla gider. |
 | **Yön** | `back` geri dönüştür, sayfa öbür yana kayar. |
 | **Yeni şehir** | `kind="city"` dar kapta Tofy'yi 2,4 saniye yürütür. Sayfa ne kadar uzun olursa olsun Tofy ekranın ortasındadır. 600 px ve üstünde sayfa kayar, çünkü şehre `CityWindow` içinden girilir. |
+| **Kapak** | `kind="cover"` Tofy'nin karşılama pozunda uzattığı pasaportu büyütür ve açar, 660 ms sürer. Yeni ekran pasaportun sayfasında durur. Yalnızca uygulamanın ilk ekranında kullanılır. |
+| **Gece** | `kind="night"` geceyi ekrandaki `SkillProgress` izinden büyütür, 426 ms sürer. İz yoksa damgadan, o da yoksa basılan butondan başlar. Yalnızca gün biterken kullanılır. |
+| **Büyüyen parça** | Ekran yalnızca `kind` verir, `ref` ya da ölçü yazmaz. Parçayı geçiş bulur; kaydırılıp ekranın dışında kalsa da oradan başlar. |
+| **Başka marka** | Maskotu pasaport tutmayan markada kapak, kendi amblemi olmayan markada gece oynamaz. Yeni ekran 150 ms içinde belirir. |
 | **Öbür karakterler** | Tofy yürürken iki ekrandaki Tofy de bekler. Yeni ekrandaki, o geçince başlar. |
 | **Boy** | Bulunduğu alanı doldurur. İçindeki ekran kendi zeminini getirir. |
 | **Dar kap** | Alanı ne kadarsa sayfa o kadar kayar. |
@@ -163,6 +169,8 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- | --- |
 | **Ekran değişince** | İki sayfa birlikte yana kayar. Çocuk ekranında yola üç pati izi düşer ve silinir. | `motion.screen` `motion.fade` |
 | **Yeni şehre geçince** | Tek renk zemin gelir, Tofy baştan başa yürür. O geçince zemin yeni şehrin üstünden açılır. | `motion.fade` |
+| **Uygulamanın kapağı açılınca** | Pasaport Tofy'nin elinden kalkar, büyüyüp ekranı kaplar ve sol kenarından açılır. | `motion.cover-lift` `motion.cover-grow` `motion.cover-open` |
+| **Gün bitince** | Günün izi gecenin rengine döner ve büyüyüp ekranı kaplar. Veda onun üstünde belirir. | `motion.night-grow` `motion.night-reveal` |
 
 {% tabs %}
 
@@ -187,6 +195,13 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 ```
 {% endcode %}
 
+{% code title="Bileşenle" %}
+```tsx
+<ScreenTransition screenKey={step} kind="cover">{page}</ScreenTransition>
+<ScreenTransition screenKey={step} kind="night">{page}</ScreenTransition>
+```
+{% endcode %}
+
 {% endtab %}
 
 {% tab title="React Native" %}
@@ -194,7 +209,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 {% code title="Reanimated" %}
 ```tsx
 import Animated from 'react-native-reanimated';
-import { animate, fade, fadeOut, transition, useTokens } from '@tofygo/react-native';
+import { ScreenTransition, animate, fade, fadeOut, transition, useTokens } from '@tofygo/react-native';
 
 const t = useTokens(); // bileşenin içinde
 
@@ -210,6 +225,12 @@ const t = useTokens(); // bileşenin içinde
 
 // Yeni şehre geçince
 <Animated.View style={animate([fade, t.motion.fade])} />
+
+// Uygulamanın kapağı açılınca
+<ScreenTransition screenKey={step} kind="cover">{page}</ScreenTransition>
+
+// Gün bitince
+<ScreenTransition screenKey={step} kind="night">{page}</ScreenTransition>
 ```
 {% endcode %}
 
@@ -240,7 +261,7 @@ const t = useTokens(); // bileşenin içinde
 - Odak yeni ekranın ilk başlığına gider. Ekran kendi odağını seçtiyse yerinde kalır.
 - Telefonda odak, geçiş bitip ekran yerine oturunca gider.
 - Eski ekran geçiş sürerken okuyucuya kapalıdır.
-- Azaltılmış harekette hiçbir şey kaymaz, yeni ekran 150 ms içinde belirir. Tofy yürümez.
+- Azaltılmış harekette hiçbir şey kaymaz ve büyümez, yeni ekran 150 ms içinde belirir. Tofy yürümez.
 
 ## Kod
 
@@ -313,7 +334,7 @@ export default function Example() {
 | `screenKey` (zorunlu) | `string` |  | Değişince geçiş oynar. |
 | `children` (zorunlu) | `ReactNode` |  | Şimdiki ekran. |
 | `direction` | `'forward' \| 'back'` |  | İleri mi, geri mi gidiliyor? |
-| `kind` | `'page' \| 'city'` |  | `city`: yeni şehre geçerken karakter geçer, 2,4 saniye. |
+| `kind` | `'page' \| 'city' \| 'cover' \| 'night'` | `'page'` | `city`: yeni şehre geçerken karakter geçer, 2,4 saniye. `cover`: karakterin uzattığı pasaport büyür ve açılır, yeni ekran altından çıkar. `night`: gün biterken gece ekrandaki izden büyür. Pasaport ya da amblem yoksa yeni ekran 150 ms'de belirir. |
 | `onEnd` | `() => void` |  | Geçiş bitince çalışır. |
 
 <details>
@@ -337,10 +358,14 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>ScreenTransition okur: 5 bileşen token'ı</summary>
+<summary>ScreenTransition okur: 9 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `screen-transition.cover.fill` | açık `#8350da`, koyu `#7345c4` | `tone.brand.surface` |
+| `screen-transition.cover.paper` | açık `#fff4e0`, koyu `#2f1d52` | `tone.record.surface` |
+| `screen-transition.cover.shade` | açık `#3a2462`, koyu `#f7f5ff` | `text.default` |
+| `screen-transition.night` | `#3a2462` | `tone.finale.surface` |
 | `screen-transition.steps.bottom` | 96 px | `ref.size.96` |
 | `screen-transition.steps.fill` | açık `#8350da`, koyu `#b596e9` | `icon.primary` |
 | `screen-transition.steps.gap` | 16 px | `inner.lg` |
@@ -349,7 +374,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.bar` `layer.raised` `motion.fade` `motion.screen`
+Doğrudan okuduğu anlamsal değerler: `delay.bar` `layer.raised` `motion.cover-grow` `motion.cover-lift` `motion.cover-open` `motion.fade` `motion.night-grow` `motion.night-reveal` `motion.reduced` `motion.screen` `motion.state` `opacity.rest` `radius.full` `scale.lifted`
 
 ## Yakın bileşenler
 

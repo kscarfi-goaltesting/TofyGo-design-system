@@ -211,6 +211,7 @@ function emblem(brand: Brand, error: Say, note: Say): void {
   if (own.viewBox !== '0 0 480 384') error('emblem/emblem.json → viewBox', `"0 0 480 384" olmalı, "${own.viewBox}" yazıyor. Bileşenlerin ayırdığı yer bu orandadır.`);
   if (own.segments?.length !== 4) error('emblem/emblem.json → segments', 'dört parça ister, sırasıyla: reading, listening, speaking, writing.');
   else own.segments.forEach((segment, index) => fits(segment, shapes.segment, `emblem/emblem.json → segments[${index}].`, error));
+  if (own.core !== undefined) fits(own.core, shapes.core, 'emblem/emblem.json → core.', error);
   for (const name of ['emblem-fill', 'emblem-loading', 'stamp-press']) {
     if (!own.motions?.[name]) note(`emblem/emblem.json → motions.${name}`, 'hareket yok: bileşen aynı işi kendi çizimiyle yapar.');
     else {
@@ -242,6 +243,9 @@ function character(brand: Brand, error: Say, note: Say): void {
   for (const [name, pose] of Object.entries(own.poses ?? {})) {
     if ([...characterMotionNames, 'greet'].includes(name)) error(`character/character.json → poses.${name}`, 'bu ad bir hareketin. Poza başka bir ad ver.');
     fits(pose, shapes.pose, `character/character.json → poses.${name}.`, error);
+    if (pose.passport === undefined) continue;
+    if (name === 'welcome') fits(pose.passport, shapes.passport, `character/character.json → poses.${name}.passport.`, error);
+    else error(`character/character.json → poses.${name}.passport`, 'pasaportun yeri yalnızca `welcome` pozunda okunur. Buradan sil.');
   }
 }
 

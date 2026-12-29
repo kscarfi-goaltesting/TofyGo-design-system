@@ -21,7 +21,7 @@ export const split = (web: string): { css: string; jsx: string } => {
 export const nativeSetup = (code: string): string => {
   const helpers = ['animate', 'fade', 'fadeOut', 'rise', 'settleFrom', 'slideUp', 'transition', 'transitions'].filter((name) => new RegExp(`(?<![.\\w])${name}\\b`).test(code));
   const keyframes = /\bKeyframes\b/.test(code);
-  const parts = ['Icon', 'ProgressBar', 'Spinner', 'CharacterStage'].filter((name) => code.includes(`<${name} `));
+  const parts = ['Icon', 'ProgressBar', 'Spinner', 'CharacterStage', 'ScreenTransition'].filter((name) => code.includes(`<${name} `));
   return [
     code.includes('Animated.') && "import Animated from 'react-native-reanimated';",
     code.includes('{StarIcon}') && "import { StarIcon } from '@ds/icons';",
@@ -164,6 +164,13 @@ export function momentCode(component: string, { what, tokens }: Moment): MomentC
     else move('knob', 'motion.toggle');
   }
   if (has('motion.screen')) move('page', 'motion.screen');
+  // Kapak ve gece ekrandaki parçadan büyür: yerini bileşen bulur, uygulama yalnızca türünü yazar.
+  const kind = ['cover', 'night'].find((name) => tokens.some((id) => id.startsWith(`motion.${name}-`)));
+  if (kind) {
+    const change = `<ScreenTransition screenKey={step} kind="${kind}">{page}</ScreenTransition>`;
+    web.push(change);
+    native.push(change);
+  }
 
   // Gelişler.
   const inSheet = has('motion.sheet') && !has('motion.open');

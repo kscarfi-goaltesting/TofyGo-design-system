@@ -148,6 +148,7 @@ export const TagInput: Messages['TagInput'] = {
   duplicate: (tags) => `Zaten listede: ${tags.join(', ')}`,
   full: (max) => `En çok ${num(max)} tane ekleyebilirsin.`,
   remove: (tag) => `Kaldır: ${tag}`,
+  removeKey: 'Kaldırmak için Delete’e bas.',
 };
 
 export const LanguageSwitch: Messages['LanguageSwitch'] = { label: 'Dil' };

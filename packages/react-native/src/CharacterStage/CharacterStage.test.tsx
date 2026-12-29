@@ -209,6 +209,12 @@ const comesFromEdge = hasCharacter && characterMotions['pass-by'].trim.start ===
     expect(getByRole('img').props['aria-label']).toBe(enMessages.CharacterStage.loading);
   });
 
+  it('markanın çizmediği pozda hareketiyle kalır, kaybolmaz', async () => {
+    const { queryByTestId, getByRole } = await render(<CharacterStage motion="breathe" pose={'atlantis' as never} />);
+    expect(queryByTestId('lottie', hidden)).not.toBeNull();
+    expect(getByRole('img').props['aria-label']).toBe(enMessages.CharacterStage.breathe);
+  });
+
   it('duruşunu anlatır; süs olunca okuyucu atlar', async () => {
     const { getByRole, getByTestId, update } = await render(<CharacterStage motion="rest" paused testID="character" />);
     expect(getByRole('img').props['aria-label']).toBe(enMessages.CharacterStage.rest);

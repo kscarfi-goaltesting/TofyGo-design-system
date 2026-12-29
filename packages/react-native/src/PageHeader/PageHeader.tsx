@@ -19,9 +19,11 @@ export interface PageHeaderProps extends CorePageHeaderProps, NativeProps {}
 export function PageHeader({ title, description, onBack, backLabel, action, character, sticky: asked = false, note, size = 'md', testID, style, ref }: PageHeaderProps) {
   const t = useTokens();
   const messages = useMessages(commonTexts);
-  const [wide, noted] = [useAtLeast('lg'), useAtLeast('md')];
+  const noted = useAtLeast('md');
   const token = t.pageHeader;
   const kind = size === 'lg' ? 'display' : 'title';
+  // Basamağı içindeki `Heading` ile aynıdır.
+  const wide = useAtLeast(kind === 'display' ? 'md' : 'lg');
   const { fontSize, lineHeight } = t.type[kind][wide ? 'wide' : 'narrow'];
   // Büyük yazıda satır da büyür: buton yine onun ortasındadır.
   const firstLine = lineHeight * useTextScale(fontSize);

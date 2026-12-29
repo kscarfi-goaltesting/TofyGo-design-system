@@ -72,11 +72,24 @@ describe('TagInput', () => {
     await render(tagInput({ defaultValue: ['Art', 'Food', 'Music'] }));
     await userEvent.tab();
     await expect.element(page.getByRole('row', { name: 'Art' })).toHaveFocus();
+    await expect.element(page.getByRole('row', { name: 'Art' })).toHaveAccessibleDescription('Press Delete to remove it.');
     await userEvent.keyboard('{ArrowRight}{Delete}');
     await expect.poll(tags).toEqual(['Art', 'Music']);
     await expect.element(page.getByRole('row', { name: 'Music' })).toHaveFocus();
     await userEvent.tab();
     await expect.element(field()).toHaveFocus();
+  });
+
+  it('Home ve End uçlara götürür, geri tuşu da kaldırır; basılı tutulan tuş tek etiket kaldırır', async () => {
+    await render(tagInput({ defaultValue: ['Art', 'Food', 'Music', 'Farm'] }));
+    await userEvent.tab();
+    await userEvent.keyboard('{End}');
+    await expect.element(page.getByRole('row', { name: 'Farm' })).toHaveFocus();
+    await userEvent.keyboard('{Home}{Backspace}');
+    await expect.poll(tags).toEqual(['Food', 'Music', 'Farm']);
+    await expect.element(page.getByRole('row', { name: 'Food' })).toHaveFocus();
+    document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', repeat: true, bubbles: true, cancelable: true }));
+    expect(tags()).toEqual(['Food', 'Music', 'Farm']);
   });
 
   it('aynı etiket ve sınır eklenmez, nedeni yazar; yazılan kaybolmaz', async () => {

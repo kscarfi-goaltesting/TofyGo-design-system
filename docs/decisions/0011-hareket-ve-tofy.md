@@ -77,6 +77,8 @@ Marka kitabı hareket konusunda net, ama dört yerde kurallar birbirine sığmı
 | Gizli nesne bulundu | 900 ms | `sasir` 1,5 sn | Yalnızca `HiddenObject` içinde |
 | Şehir bitti | 2800 ms | `damga` 1,9 ve `zipla` 2,2 sn | Arka arkaya 4,1 sn sürerdi. Damgayı arayüz basar, ardından `zipla` gelir: bütçeye sığar |
 | Yeni şehre giriş | yok | 3 sn | 480 px ve üstünde parmağın içine girilir, kitabın süresi kalır. Dar ekranda pencere yoktur (`tofygo-marka-tr.md:500`), yerine `gecis` oynar. İkisi birlikte oynamaz |
+| Uygulamanın kapağı açılıyor | 280 ms | Dosyası yok, 660 ms | `ScreenTransition kind="cover"`. Pasaport karakterin elinden 120 ms'de kalkar, 480 ms'de büyür ve açılır. Kısalınca kapağın açıldığı seçilmiyor. Yalnızca ilk ekranda, bir kez |
+| Gün bitiyor | 280 ms | Dosyası yok, 426 ms | `ScreenTransition kind="night"`. Gece günün izinden büyür. Veda 276 ms'de belirmeye başlar, çocuk boş geceye bakmaz. Günde bir kez |
 
 Hepsi dokununca kesilir.
 

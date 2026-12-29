@@ -2,7 +2,7 @@ import { use, useEffect, useEffectEvent, useRef, useState, type RefObject } from
 import { loadPose } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
 import { loadCharacterMotion, loadCharacterStill, characterMotions, widePoses } from '@ds/motion';
-import { characterStages, shouldCharacterPlay, timing, CharacterStageTexts, useMessages, useCharacterStage, useMoment, useStore, type CharacterMotion, type CharacterStageProps as CoreCharacterStageProps } from '@ds/core';
+import { characterStages, isCharacterPose, shouldCharacterPlay, timing, CharacterStageTexts, useMessages, useCharacterStage, useMoment, useStore, type CharacterMotion, type CharacterStageProps as CoreCharacterStageProps } from '@ds/core';
 import { frame } from '../internal/character-trim.ts';
 import { cx } from '../internal/cx.ts';
 import { useInterrupt } from '../internal/interrupt.ts';
@@ -65,7 +65,7 @@ function Nobody({ motion, playKey, delay = 0, onEnd }: CharacterStageProps) {
   return null;
 }
 
-function Stage({ motion: wanted, pose, size = 'md', grounded, playKey, paused, delay = 0, alt, interactive, onEnd, testID, className, id, ref }: CharacterStageProps) {
+function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKey, paused, delay = 0, alt, interactive, onEnd, testID, className, id, ref }: CharacterStageProps) {
   const messages = useMessages(CharacterStageTexts);
   const moment = useMoment();
   const reducedMotion = useReducedMotion();
@@ -73,6 +73,8 @@ function Stage({ motion: wanted, pose, size = 'md', grounded, playKey, paused, d
   const box = useRef<HTMLDivElement>(null);
   const isVisible = useVisible(holder);
   const motion = wanted ?? 'breathe';
+  // Marka bu pozu çizmemişse karakter hareketiyle kalır, ekrandan kaybolmaz.
+  const pose = wantedPose && isCharacterPose(wantedPose) ? wantedPose : undefined;
   const cropped = size === 'xl' || (grounded && size !== 'fill');
 
   // Dokununca selam: istenen hareket ya da `playKey` değişince yeniden uygulamanın dediği oynar.

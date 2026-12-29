@@ -288,7 +288,16 @@
       "alt": "Tofy holds out a purple passport.",
       "altTr": "Tofy mor bir pasaport uzatıyor.",
       "aspectRatio": 0.6836,
-      "file": "passport"
+      "file": "passport",
+      "passport": {
+        "x": 0.7302,
+        "y": 0.6193,
+        "width": 0.29,
+        "height": 0.278,
+        "turn": -8,
+        "lean": 7,
+        "corner": 0.0277
+      }
     },
     "loading": {
       "alt": "Tofy packs a purple suitcase.",

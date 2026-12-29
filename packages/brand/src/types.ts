@@ -34,6 +34,8 @@ export interface EmblemShape {
   readonly base?: string;
   /** Sıra değişmez: reading, listening, speaking, writing. */
   readonly segments: readonly [reading: Segment, listening: Segment, speaking: Segment, writing: Segment];
+  /** Gövdenin, gövde yoksa ilk parçanın içine sığan elips. Ekranı kaplayan iz bunun ortasından büyür. */
+  readonly core: Pick<Segment, 'cx' | 'cy' | 'rx' | 'ry'>;
 }
 
 /** Şehir penceresinin ölçüleri, amblemin biriminde. */
@@ -53,6 +55,24 @@ export interface EmblemWindow {
 /** Maskot. Maskotu olmayan markada `null` durur, hiçbir bileşen ona yer ayırmaz. */
 export interface Character {
   readonly name: string;
+  /** Karşılama pozunda elinde pasaport varsa çizimdeki yeri. Ekran geçişi pasaportu oradan kaldırır. */
+  readonly passport?: HeldPassport;
+}
+
+/** Karakterin uzattığı pasaport, pozun çiziminde. Uzunluk, çizimin eninin ya da boyunun payıdır. */
+export interface HeldPassport {
+  /** Çizimin eni bölü boyu */
+  readonly aspectRatio: number;
+  /** Pasaportun ortası */
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  /** Eğimi ve yana yatışı, derece */
+  readonly turn: number;
+  readonly lean: number;
+  /** Köşesinin yuvarlağı, çizimin eninin payı */
+  readonly corner: number;
 }
 
 /** Harflerin eni, markanın fontlarında ölçülür. */

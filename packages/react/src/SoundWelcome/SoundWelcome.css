@@ -123,7 +123,7 @@
 
     .ds-sound-welcome__text {
       --ds-type-display-narrow: var(--ds-type-title-narrow);
-      --ds-type-display-wide: var(--ds-type-title-wide);
+      --ds-type-display-wide: var(--ds-type-title-narrow);
     }
 
     .ds-sound-welcome__answers {
@@ -132,6 +132,12 @@
 
     .ds-sound-welcome__answers > :last-child {
       grid-column: 1 / -1;
+    }
+  }
+
+  @container (min-width: token(breakpoint.lg)) {
+    .ds-sound-welcome__text {
+      --ds-type-display-wide: var(--ds-type-title-wide);
     }
   }
 }

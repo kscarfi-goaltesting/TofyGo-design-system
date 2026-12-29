@@ -73,13 +73,13 @@ export function TypographyPage() {
         </ul>
       </Section>
 
-      <Section id="olcek" title="Ölçek" lead="Dokuz boy bütün ekranlara yeter. Başlık, kendi kabının genişliğine göre büyür.">
+      <Section id="olcek" title="Ölçek" lead="Dokuz boy bütün ekranlara yeter. Başlık kendi kabının genişliğine göre büyür: `display` 600 px'te, öbürleri 840 px'te.">
         <div className="doc-switchrow">
           <Button size="sm" variant={narrow ? 'quiet' : 'secondary'} onPress={() => setNarrow(false)}>
             Geniş kap
           </Button>
           <Button size="sm" variant={narrow ? 'secondary' : 'quiet'} onPress={() => setNarrow(true)}>
-            Dar kap (840 px altı)
+            Dar kap
           </Button>
         </div>
         <ul className="doc-scale">

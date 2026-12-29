@@ -1,4 +1,4 @@
-import { hasCharacter } from '@ds/brand';
+import { character, emblemShape, hasCharacter } from '@ds/brand';
 import { useEffect } from 'react';
 import { AccessibilityInfo, Dimensions, Text, View } from 'react-native';
 import { act, fireEvent } from '@testing-library/react-native';
@@ -6,10 +6,17 @@ import { HomeIcon } from '@ds/icons';
 import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { styleOf } from '../../test/style-of.ts';
+import { Button } from '../Button/Button.tsx';
 import { NavigationBar } from '../NavigationBar/NavigationBar.tsx';
+import { SkillProgress } from '../SkillProgress/SkillProgress.tsx';
+import { Stamp } from '../Stamp/Stamp.tsx';
 import { ContainerScope, useAtLeast } from '../internal/container.tsx';
+import { boxOf, useOrigin } from '../internal/origin.tsx';
 import { RevealContext } from '../internal/screen.ts';
 import { ScreenTransition, type ScreenTransitionProps } from './ScreenTransition.tsx';
+
+// Testte ölçü yoktur: kutuyu test söyler.
+jest.mock('../internal/origin.tsx', () => ({ ...jest.requireActual<object>('../internal/origin.tsx'), boxOf: jest.fn(() => null) }));
 
 const screen = (key: string, extra: Partial<ScreenTransitionProps> = {}) => (
   <ScreenTransition screenKey={key} {...extra}>
@@ -161,5 +168,139 @@ describe('ScreenTransition', () => {
     expect(styleOf(ground()[0]!).pointerEvents).toBe('none');
     await wait(300);
     expect(ground()).toHaveLength(0);
+  });
+
+  describe('kapak ve gece', () => {
+    const passport = character?.passport;
+    const measured = jest.mocked(boxOf);
+    const page = { x: 0, y: 0, width: 360, height: 640 };
+    const own = { x: 100, y: 200, width: 160, height: 128 };
+    /** İlk ölçülen geçişin kutusudur, sonra parçası. */
+    const measure = () => {
+      measured.mockReset();
+      measured.mockImplementation((part) => (part ? own : null)).mockReturnValueOnce(page);
+    };
+    afterEach(() => measured.mockReset());
+    /** CharacterStage'in pozu yerine: kendini bildiren bir kutu. */
+    const Held = () => <View ref={useOrigin('passport').ref} />;
+    const kinds = ['cover', 'night'] as const;
+    const plays = { cover: passport !== undefined, night: emblemShape.own };
+    const lasts = { cover: 660, night: 426 };
+    const source = { cover: <Held />, night: <SkillProgress skills={{ reading: true }} /> };
+    const go = jest.fn();
+    const at = (key: string, kind: (typeof kinds)[number], from = source[kind], extra: Partial<ScreenTransitionProps> = {}) => (
+      <ScreenTransition screenKey={key} kind={kind} testID="box" {...extra}>
+        <Text>Screen {key}</Text>
+        {key === 'one' ? from : <Button onPress={go}>Next</Button>}
+      </ScreenTransition>
+    );
+    type Show = Awaited<ReturnType<typeof render>>;
+    /** Ekrandaki her hareketin kareleri. */
+    const frames = ({ root }: Show) => root!.queryAll(() => true).map((part) => ({ part, name: JSON.stringify(styleOf(part).animationName) ?? '' }));
+    const grows = (show: Show) => frames(show).filter(({ name }) => name.includes('"scale"') && !name.includes('translateX'));
+    const coming = (show: Show) => styleOf(show.getByText('Screen two').parent!.parent!);
+
+    it.each(kinds)('%s: hareketi markada varsa oynar, yoksa 150 ms\'de belirir; ses ve bitiş bir kezdir', async (kind) => {
+      const onEnd = jest.fn();
+      const show = await render(at('one', kind, source[kind], { onEnd }));
+      measure();
+      await show.update(at('two', kind, source[kind], { onEnd }));
+      const length = plays[kind] ? lasts[kind] : 150;
+      const { animationDuration, animationDelay, pointerEvents } = coming(show);
+      if (plays[kind]) {
+        // Daha görünmeyen ekranın butonuna basılmaz.
+        expect(pointerEvents).toBe('none');
+      } else {
+        expect([animationDuration, animationDelay]).toEqual([[150], [0]]);
+      }
+      expect(show.queryByText('Screen one')).toBeNull();
+      // Yarısında sorulur: yüklü makinede beklemenin kendisi uzar.
+      await wait(length / 2);
+      expect(onEnd).not.toHaveBeenCalled();
+      await wait(length / 2 + 120);
+      expect(onEnd).toHaveBeenCalledTimes(1);
+      expect(show.queryByText('Screen one', hidden)).toBeNull();
+      expect(coming(show).pointerEvents).toBeUndefined();
+      expect(show.play.mock.calls.filter(([moment]) => moment === 'screen-change')).toHaveLength(1);
+    });
+
+    it.each(kinds)('%s: azaltılmış harekette ölçülmez, 150 ms\'de belirir', async (kind) => {
+      const onEnd = jest.fn();
+      const show = await render(at('one', kind, source[kind], { onEnd }), { motion: 'reduce' });
+      measure();
+      await show.update(at('two', kind, source[kind], { onEnd }));
+      expect(coming(show)).toMatchObject({ animationDuration: [150], animationName: [{ from: { opacity: 0 }, to: { opacity: 1 } }] });
+      expect(measured).not.toHaveBeenCalled();
+      await wait(210);
+      expect(onEnd).toHaveBeenCalledTimes(1);
+    });
+
+    it.each(kinds)('%s: dokunuş hareketi keser', async (kind) => {
+      const onEnd = jest.fn();
+      const show = await render(at('one', kind, source[kind], { onEnd }));
+      measure();
+      await show.update(at('two', kind, source[kind], { onEnd }));
+      await fireEvent(show.getByTestId('box'), 'startShouldSetResponderCapture');
+      expect(show.queryByText('Screen one', hidden)).toBeNull();
+      expect(onEnd).toHaveBeenCalledTimes(1);
+      await wait(700);
+      expect(onEnd).toHaveBeenCalledTimes(1);
+    });
+
+    (passport ? it : it.skip)('yeni ekran yerine oturunca, kapak dönmeyi bitirmeden de basılır', async () => {
+      const show = await render(at('one', 'cover'));
+      measure();
+      await show.update(at('two', 'cover'));
+      await wait(570);
+      expect(coming(show).pointerEvents).toBe('none');
+      await wait(50);
+      expect(show.queryByText('Screen one', hidden)).not.toBeNull();
+      expect(coming(show).pointerEvents).toBeUndefined();
+    });
+
+    it('pasaportu bildiren parça yoksa kapak açılmaz, yeni ekran belirir', async () => {
+      const show = await render(at('one', 'cover', <Text>No one</Text>));
+      measure();
+      await show.update(at('two', 'cover'));
+      expect(coming(show)).toMatchObject({ animationDuration: [150] });
+      expect(frames(show).some(({ name }) => name.includes('rotateY'))).toBe(false);
+    });
+
+    (passport ? it : it.skip)('kapak sol kenarından açılır, yeni ekran pasaportla aynı yolda büyür', async () => {
+      const show = await render(at('one', 'cover'));
+      measure();
+      await show.update(at('two', 'cover'));
+      const front = frames(show).find(({ name }) => name.includes('rotateY'))!;
+      expect(styleOf(front.part)).toMatchObject({ transformOrigin: '0% 50%', animationDuration: [480], animationDelay: [180] });
+      const paths = frames(show).filter(({ name }) => name.includes('skewX'));
+      // Arka kapak, yeni ekran ve ön kapak: üçü tek parça gibi büyür.
+      expect(paths).toHaveLength(3);
+      expect(new Set(paths.map(({ part }) => JSON.stringify((styleOf(part).animationName as object[])[0]))).size).toBe(1);
+    });
+
+    (emblemShape.own ? it : it.skip)('gece günün izinden, damgalı günde damganın ortasından büyür; izin kendisi söner', async () => {
+      const show = await render(at('one', 'night'));
+      measure();
+      await show.update(at('two', 'night'));
+      const [print] = grows(show);
+      const { left, width, animationName, transformOrigin } = styleOf(print!.part) as unknown as { left: number; width: number; animationName: { from: { transform: [{ scale: number }] } }[]; transformOrigin: number[] };
+      const start = animationName[0]!.from.transform[0].scale;
+      expect(width * start).toBeCloseTo(own.width, 0);
+      // Ölçek çekirdekten büyür: izin ortası baştaki izin ortasındadır.
+      const core = left + transformOrigin[0]!;
+      expect(core + (left + width / 2 - core) * start).toBeCloseTo(own.x + own.width / 2, 0);
+      expect(frames(show).filter(({ name }) => name === JSON.stringify([{ from: { opacity: 1 }, to: { opacity: 0 } }]))).toHaveLength(1);
+      // Gece her yeri örtünce giden ekran kalkar: iki ekranın karakteri aynı anda görünmez.
+      const [away] = frames(show).filter(({ name }) => name.includes('"1%":{"opacity":0}'));
+      expect(styleOf(away!.part)).toMatchObject({ animationDelay: [276], animationFillMode: ['both'] });
+      expect(coming(show)).toMatchObject({ animationDelay: [276] });
+      await show.unmount();
+
+      const stamped = await render(at('one', 'night', <Stamp city="london" />));
+      measure();
+      await stamped.update(at('two', 'night'));
+      const onStamp = styleOf(grows(stamped)[0]!.part) as unknown as { width: number; animationName: { from: { transform: [{ scale: number }] } }[] };
+      expect(onStamp.width * onStamp.animationName[0]!.from.transform[0].scale).toBeCloseTo(own.height / 2, 0);
+    });
   });
 });

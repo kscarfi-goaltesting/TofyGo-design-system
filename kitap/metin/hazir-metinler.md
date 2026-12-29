@@ -11,7 +11,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 # Hazır metinler
 
-Bileşenler 401 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `AppProvider` bileşenine `messages` verin.
+Bileşenler 402 sözü hazır taşır. Sayı ve şehir adı geçen satırlarda örnek değer vardır. Birini değiştirmek için `AppProvider` bileşenine `messages` verin.
 
 ## Kendi butonunuzda
 
@@ -257,6 +257,7 @@ export function CloseButton({ onClose }: { onClose: () => void }) {
 | `duplicate` | Already on the list: PDF, CSV | Zaten listede: PDF, CSV |
 | `full` | You can add up to 3. | En çok 3 tane ekleyebilirsin. |
 | `remove` | Remove 3 | Kaldır: 3 |
+| `removeKey` | Press Delete to remove it. | Kaldırmak için Delete’e bas. |
 
 ## LanguageSwitch
 

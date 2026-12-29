@@ -4,6 +4,16 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Biten hareket, bitmemiş sayıldı.** Pasaportun kapağı açılınca geçiş sona ermiyor, eski ekran altta kalıyordu. Geçiş "ekranda hareket kalmadı" olunca bitiyordu; son karesinde duran hareket ise tarayıcının listesinde kalır. Şimdi listede hareket olup olmadığına değil, hepsinin bitip bitmediğine bakılıyor.
+
+**Gecenin altında ikinci bir Tofy vardı.** Geniş ekranda gün sonunun Tofy'si gecenin altında tam görünür duruyor, üstünde vedanın Tofy'si beliriyordu. Gözle görülmüyordu, "aynı anda tek Tofy" denemesi yakaladı. Gece ekranı örtünce giden ekran kalkıyor. Kural: örtülen ekran saklanmaz, kaldırılır.
+
+**Telefonda pasaport başka yere kaydı.** Yol iki ayrı `translateY` ile yazılmıştı; Reanimated aynı adlı ikincisini ilkinin yerine koyuyor. Yol tek kaydırmada yazıldı. Kural: native dönüşüm dizisinde bir ad bir kez geçer.
+
+**Öbür markada Tofy ekrandan kayboldu.** Damgadan sonra Tofy şehrin eşyasıyla durur. Pırpır'ın o şehir için pozu yok: bileşen olmayan pozu çizmeye çalışıyor, hareketi de gizliyordu. Çizilmemiş poz artık yok sayılır, karakter hareketiyle kalır. İki platformda denemesi var.
+
+**Testler, yayınlanandan başka bir kodu deniyordu.** React Aria'nın kullanılmayan dalları yalnızca paket derlenirken ayıklanıyordu. Bileşen testleri ve Storybook ise ayıklanmamış hâli çalıştırıyordu: ayıklama bir şeyi bozsa hiçbiri düşmezdi. Ayıklama listesi tek dosyaya alındı, üçü de onu kullanıyor. Kural: derlemede değişen kod, denemede de değişmiş hâliyle koşar.
+
 **Görsel ağırlığını ölçen denetim hep geçiyordu.** `content-length` başlığını okuyordu; yerel sunucu o başlığı hiç göndermez, toplam 0 çıkıyordu. Şimdi inen dosyanın kendisi ölçülüyor. Kural: üst sınır arayan ölçüm, sonucun sıfırdan büyük olduğunu da ister.
 
 **Yolculuk haritası sağdan sola yazıda yana kaydı.** Duraklar soldan ölçülüyor ama hücrenin başına, yani sağa yaslanıyordu; harita 73 px taşıyordu. Harita bir çizimdir, yönü yazıyla değişmez: yerler artık her yazıda soldan başlar. Bütün hikâyeler iki yönde tarandı, başka taşma yok.

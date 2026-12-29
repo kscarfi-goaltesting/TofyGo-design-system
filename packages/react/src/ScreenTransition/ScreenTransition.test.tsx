@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
-import { hasCharacter } from '@ds/brand';
+import { character, emblemShape, hasCharacter } from '@ds/brand';
 import { resetWarnings } from '@ds/core';
 import { HomeIcon } from '@ds/icons';
 import { describe, expect, it, vi } from 'vitest';
@@ -7,6 +7,8 @@ import { userEvent } from 'vitest/browser';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { NavigationBar } from '../NavigationBar/NavigationBar.tsx';
+import { SkillProgress } from '../SkillProgress/SkillProgress.tsx';
+import { Stamp } from '../Stamp/Stamp.tsx';
 import { ScreenTransition, type ScreenTransitionProps } from './ScreenTransition.tsx';
 
 const screen = (key: string, extra: Partial<ScreenTransitionProps> = {}) => (
@@ -237,6 +239,193 @@ describe('ScreenTransition', () => {
       await expect.poll(() => container.querySelector('[data-testid="next"]')!.hasAttribute('data-playing'), { timeout: 5000 }).toBe(true);
       expect(warn).not.toHaveBeenCalled();
       warn.mockRestore();
+    });
+  });
+
+  describe('kapak ve gece', () => {
+    const passport = character?.passport;
+    const kinds = ['cover', 'night'] as const;
+    /** Markada oynayan tür. Öbüründe yeni ekran yalnızca belirir. */
+    const plays = { cover: passport !== undefined, night: emblemShape.own };
+    const go = vi.fn();
+    const source = {
+      cover: hasCharacter ? <CharacterStage pose="welcome" size="lg" alt="" /> : null,
+      night: <SkillProgress skills={{ reading: true }} />,
+    };
+    const at = (key: string, kind: (typeof kinds)[number], from: ReactNode = source[kind], extra: Partial<ScreenTransitionProps> = {}) => (
+      <div style={{ inlineSize: 360, '--ds-screen-height': '600px' } as CSSProperties}>
+        <ScreenTransition screenKey={key} kind={kind} {...extra}>
+          <h1>Screen {key}</h1>
+          {key === 'one' ? from : <button type="button" onClick={go}>Next</button>}
+        </ScreenTransition>
+      </div>
+    );
+    const look = (container: Element) => box(container).getAttribute('data-playing');
+    const coming = '.ds-screen-transition__screen:not([data-leaving])';
+    /** Geçişin kendi hareketleri. Durur ve istenen ana gider. */
+    const motionsAt = (container: Element, time: number) => {
+      const motions = box(container)
+        .getAnimations({ subtree: true })
+        .filter((motion): motion is CSSAnimation => motion instanceof CSSAnimation && !(motion.effect as KeyframeEffect).target!.closest('.ds-character-stage'));
+      motions.forEach((motion) => {
+        motion.pause();
+        motion.currentTime = time;
+      });
+      return motions;
+    };
+    const middle = (part: Element) => {
+      const { x, y, width, height } = part.getBoundingClientRect();
+      return { x: x + width / 2, y: y + height / 2, width, height };
+    };
+    const near = (seen: number, wanted: number) => expect(Math.abs(seen - wanted), `${seen} yerine ${wanted}`).toBeLessThan(1.5);
+    const lasts = (container: Element) => Math.round(Math.max(...motionsAt(container, 0).map((motion) => Number(motion.effect!.getComputedTiming().endTime))));
+
+    it.each(kinds)('%s: odak başlığa gider, giden ekran basılamaz, ses ve bitiş bir kezdir', async (kind) => {
+      const onEnd = vi.fn();
+      const { container, getByRole, play, update } = await render(at('one', kind, source[kind], { onEnd }));
+      await update(at('two', kind, source[kind], { onEnd }));
+      expect(look(container)).toBe(plays[kind] ? kind : 'fade');
+      expect(container.querySelector('[data-leaving]')!.hasAttribute('inert')).toBe(true);
+      await expect.element(getByRole('heading', { name: 'Screen two' })).toHaveFocus();
+      // Büyüyen parça tek işarettir, yola ayrıca iz basılmaz.
+      expect(container.querySelector('.ds-screen-transition__steps')).toBeNull();
+      await expect.poll(() => container.querySelector('[data-leaving]')).toBeNull();
+      expect(look(container)).toBeNull();
+      expect(onEnd).toHaveBeenCalledOnce();
+      expect(play.mock.calls.filter(([moment]) => moment === 'screen-change')).toHaveLength(1);
+      await expectNoAxeProblems(container);
+    });
+
+    it.each(kinds)('%s: azaltılmış harekette yeni ekran 150 ms\'de belirir', async (kind) => {
+      const onEnd = vi.fn();
+      const { container, update } = await render(at('one', kind, source[kind], { onEnd }), { motion: 'reduce' });
+      await update(at('two', kind, source[kind], { onEnd }));
+      expect(look(container)).toBe('fade');
+      expect(lasts(container)).toBe(150);
+      motionsAt(container, 0).forEach((motion) => motion.play());
+      await expect.poll(() => container.querySelector('[data-leaving]')).toBeNull();
+      expect(onEnd).toHaveBeenCalledOnce();
+    });
+
+    it.each(kinds)('%s: kesen dokunuş hareketi bitirir, altından çıkan butona basmaz', async (kind) => {
+      go.mockClear();
+      const { container, update } = await render(at('one', kind));
+      await update(at('two', kind));
+      const next = container.querySelector<HTMLElement>(`${coming} button`)!;
+      next.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      next.click();
+      await expect.poll(() => container.querySelector('[data-leaving]')).toBeNull();
+      expect(go).not.toHaveBeenCalled();
+      next.click();
+      expect(go).toHaveBeenCalledOnce();
+    });
+
+    it.skipIf(!passport)('yeni ekran yerine oturduysa kapağın son dönüşünü kesen dokunuş butona basar', async () => {
+      go.mockClear();
+      const { container, update } = await render(at('one', 'cover'));
+      await update(at('two', 'cover'));
+      motionsAt(container, 601);
+      const next = container.querySelector<HTMLElement>(`${coming} button`)!;
+      next.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+      next.click();
+      expect(go).toHaveBeenCalledOnce();
+      await expect.poll(() => container.querySelector('[data-leaving]')).toBeNull();
+    });
+
+    it('pasaport tutan karakter yoksa kapak açılmaz, yeni ekran belirir', async () => {
+      const { container, update } = await render(at('one', 'cover', passport ? null : source.cover));
+      await update(at('two', 'cover'));
+      expect(look(container)).toBe('fade');
+      expect(container.querySelector('.ds-screen-transition__book')).toBeNull();
+      expect(lasts(container)).toBe(150);
+    });
+
+    it.skipIf(!passport)('pasaport karakterin elindeki yerden kalkar, 660 ms\'de yeni ekran olur', async () => {
+      const { container, update } = await render(at('one', 'cover'));
+      const pose = middle(container.querySelector('.ds-character-stage__pose')!);
+      await update(at('two', 'cover'));
+      expect(lasts(container)).toBe(660);
+      const { aspectRatio, x, y, width } = passport!;
+      const drawn = Math.min(pose.width, pose.height * aspectRatio);
+      const book = middle(container.querySelector('.ds-screen-transition__back')!);
+      near(book.x, pose.x + (x - 0.5) * drawn);
+      near(book.y, pose.y + ((y - 0.5) * drawn) / aspectRatio);
+      // Eğik durduğu için kutusu kendi eninden biraz geniştir, karakterin boyunu aşmaz.
+      expect(book.width).toBeGreaterThan(width * drawn);
+      expect(book.width).toBeLessThan(width * drawn * 1.5);
+      expect(getComputedStyle(container.querySelector(coming)!).opacity).toBe('0');
+      motionsAt(container, 659.9);
+      const [page, screenBox] = [box(container), container.querySelector(coming)!].map(middle);
+      for (const side of ['x', 'y', 'width', 'height'] as const) near(screenBox![side], page![side]);
+      expect(getComputedStyle(container.querySelector(coming)!).opacity).toBe('1');
+    });
+
+    it.skipIf(!emblemShape.own)('gece günün izinden büyür: tam onun üstünde başlar, iz söner, veda gece kaplayınca belirir', async () => {
+      const { container, update } = await render(at('one', 'night'));
+      const mark = container.querySelector('.ds-skill-progress__emblem')!;
+      const own = middle(mark);
+      await update(at('two', 'night'));
+      expect(lasts(container)).toBe(426);
+      const print = middle(container.querySelector('.ds-screen-transition__night')!);
+      for (const side of ['x', 'y', 'width'] as const) near(print[side], own[side]);
+      motionsAt(container, 100);
+      expect(getComputedStyle(mark).opacity).toBe('0');
+      motionsAt(container, 270);
+      expect(getComputedStyle(container.querySelector(coming)!).opacity).toBe('0');
+      motionsAt(container, 425.9);
+      expect(Number(getComputedStyle(container.querySelector(coming)!).opacity)).toBeGreaterThan(0.99);
+    });
+
+    it.skipIf(!emblemShape.own)('gece her yeri örtünce giden ekran kalkar, iki ekranın karakteri aynı anda görünmez', async () => {
+      const { container, update } = await render(at('one', 'night'));
+      await update(at('two', 'night'));
+      const seen = (time: number) => {
+        motionsAt(container, time);
+        return ['[data-leaving]', coming].map((part) => Number(getComputedStyle(container.querySelector(part)!).opacity));
+      };
+      expect(seen(270)).toEqual([1, 0]);
+      expect(seen(277)[0]).toBe(0);
+      expect(seen(420)[0]).toBe(0);
+    });
+
+    it.skipIf(!emblemShape.own)('gece damgalı günde damganın, izi olmayan ekranda basılan butonun ortasından büyür', async () => {
+      const shown = await render(at('one', 'night', <Stamp city="london" />));
+      const stamp = middle(shown.container.querySelector('.ds-stamp')!);
+      await shown.update(at('two', 'night'));
+      motionsAt(shown.container, 0);
+      const onStamp = middle(shown.container.querySelector('.ds-screen-transition__night')!);
+      near(onStamp.x, stamp.x);
+      near(onStamp.y, stamp.y);
+      near(onStamp.width, stamp.width / 2);
+      await shown.unmount();
+
+      const finish = (
+        <button type="button" style={{ marginBlockStart: 300, blockSize: 60, inlineSize: 200 }}>
+          Finish the day
+        </button>
+      );
+      const { container, getByRole, update } = await render(at('one', 'night', finish));
+      await getByRole('button', { name: 'Finish the day' }).click();
+      const button = middle(container.querySelector('button')!);
+      await update(at('two', 'night'));
+      motionsAt(container, 0);
+      const onButton = middle(container.querySelector('.ds-screen-transition__night')!);
+      near(onButton.x, button.x);
+      near(onButton.y, button.y);
+    });
+
+    it.skipIf(!emblemShape.own)('kaydırılıp ekranın dışında kalan iz de geceyi başlatır, gece dört köşeyi örter', async () => {
+      const { container, update } = await render(at('one', 'night', <div style={{ position: 'absolute', insetBlockStart: -500 }}>{source.night}</div>));
+      await update(at('two', 'night'));
+      expect(look(container)).toBe('night');
+      motionsAt(container, 276);
+      const print = container.querySelector('.ds-screen-transition__night')!;
+      const shape = print.querySelector<SVGGraphicsElement>('.ds-emblem__base path, .ds-emblem__segment > *')!;
+      const { left, top, right, bottom } = box(container).getBoundingClientRect();
+      for (const [x, y] of [[left, top], [right, top], [left, bottom], [right, bottom]] as const) {
+        const local = new DOMPoint(x, y).matrixTransform(shape.getScreenCTM()!.inverse());
+        expect((shape as SVGGeometryElement).isPointInFill(local), `${x} ${y}`).toBe(true);
+      }
     });
   });
 });

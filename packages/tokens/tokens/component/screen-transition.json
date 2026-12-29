@@ -26,6 +26,28 @@
       "$type": "color",
       "$value": "{tone.calm.surface}",
       "$description": "karakterin geçtiği tek renk zemin"
+    },
+    "cover": {
+      "fill": {
+        "$type": "color",
+        "$value": "{tone.brand.surface}",
+        "$description": "Pasaportun kapağı. Çizimdeki pasaportla aynı renktir: koyu temada da açık temanınki okunur"
+      },
+      "paper": {
+        "$type": "color",
+        "$value": "{tone.record.surface}",
+        "$description": "Sayfaların kenarı, sırt çizgisi ve kapaktaki amblem"
+      },
+      "shade": {
+        "$type": "color",
+        "$value": "{text.default}",
+        "$description": "Dönen kapağın üstüne inen koyuluk"
+      }
+    },
+    "night": {
+      "$type": "color",
+      "$value": "{tone.finale.surface}",
+      "$description": "Büyüyen iz. Yeni ekranın gece zeminiyle aynı renktir"
     }
   }
 }

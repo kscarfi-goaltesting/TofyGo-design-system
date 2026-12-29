@@ -1,13 +1,17 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { characterPoseNames, type CharacterMotion } from '@ds/core';
 import { DownloadIcon, PlayIcon } from '@ds/icons';
-import { Button, Icon, Surface, CharacterStage } from '@ds/react';
+import { Button, CharacterStage, Icon, Surface } from '@ds/react';
 import manifest from '@ds/motion/manifest.json';
 import type { MotionManifestEntry } from '@ds/motion';
+import { useTokenMeta } from '../doc/data.ts';
 import { List, PageRules, Table } from '../doc/kit.tsx';
 import { Hero, Page, Section } from '../doc/layout.tsx';
 import { poseUses } from '../doc/poses.ts';
 import { Snippet } from '../doc/motion.tsx';
+import { Device } from '../doc/screen.tsx';
+import { useDocGlobals } from '../doc/scope.tsx';
+import { webUrl } from '../doc/stage.tsx';
 import { Live } from '../doc/story.tsx';
 
 const all = manifest.motions as unknown as MotionManifestEntry[];
@@ -88,6 +92,59 @@ function Gallery() {
   );
 }
 
+const sizes = [
+  { size: 'sm', place: 'Haritada, resmin içinde, yan çevrilmiş telefonda' },
+  { size: 'md', place: 'Cümlenin ve başlığın yanında' },
+  { size: 'lg', place: 'Ekranın bir parçasında' },
+  { size: 'xl', place: 'Tam ekran anda' },
+  { size: 'fill', place: 'Başlık ile buton arasında kalan yerde' },
+] as const;
+
+const screens = [
+  { label: 'Küçük telefon', width: 360, height: 640 },
+  { label: 'Telefon', width: 390, height: 844 },
+  { label: 'Tablet', width: 834, height: 1112 },
+];
+
+/** Dört sabit boy yarı ölçekte aynı çizgiye basar. `fill` ayrı durur: boyu ekrandan gelir. */
+function Sizes() {
+  const tokens = useTokenMeta();
+  const globals = useDocGlobals();
+  const side = (size: string) => parseFloat(String(tokens.find((token) => token.id === `character-stage.size.${size}`)?.value));
+  return (
+    <>
+      <ul className="doc-bears" aria-label="Dört boy, yarı ölçekte">
+        {sizes.slice(0, 4).map(({ size }) => (
+          <li key={size} style={{ '--side': `${side(size)}px` } as CSSProperties}>
+            <img src="./hareket/still/hello.svg" alt="" width={160} height={160} loading="lazy" />
+            <strong lang="en">{size}</strong>
+            <span>{side(size)} px</span>
+          </li>
+        ))}
+      </ul>
+      <Table
+        title="Hangi boy nerede"
+        head={['Boy', 'Karenin eni', 'Nerede']}
+        rows={sizes.map(({ size, place }) => [<code key="s">{size}</code>, size === 'fill' ? `Kalan yer kadar, en çok ${side(size)} px` : `${side(size)} px`, place])}
+      />
+      <h3 className="doc-h3">Aynı ekran, üç cihaz</h3>
+      <p>
+        Karşılama ekranında boy <code>fill</code>’dir. Ekran büyüdükçe Tofy büyür, buton yerinde kalır.
+      </p>
+      <div className="doc-fill">
+        {screens.map(({ label, width, height }) => (
+          <figure key={label}>
+            <Device src={webUrl('ekranlar-karsilama--default', { ...globals, audience: 'child' })} title={`Karşılama, ${label.toLocaleLowerCase('tr')}`} width={width} height={height} />
+            <figcaption className="doc-screens__caption">
+              <strong>{label}</strong>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </>
+  );
+}
+
 /** Canlı SVG bir kez oynar ve durur. Dokununca baştan oynar. */
 function Replay({ entry }: { entry: (typeof emblems)[number] }) {
   const [turn, setTurn] = useState(0);
@@ -137,15 +194,19 @@ export function CharacterPage() {
         </Live>
       </Section>
 
+      <Section id="boylar" title="Beş boy" lead="Tofy kalan yeri doldurur. Soruyu, şıkkı ve butonu itmez.">
+        <Sizes />
+      </Section>
+
       <Section id="nerede" title="Nerede durur, nerede durmaz">
         <div className="doc-pair">
           <div>
             <h3 className="doc-h4">Durur</h3>
-            <List items={['Karşılama, şehir bitişi, gün sonu ve boş ekran', 'Cevaptan sonra gelen çubukta', 'İpucu açılırken', 'Haritada yeni şehre yürürken']} />
+            <List items={['Karşılama, şehir bitişi, gün sonu ve boş ekran', 'Oyunların başlığında', 'Çocuk konuşurken mikrofonun yanında', 'Cevaptan sonra gelen çubukta', 'İpucu açılırken', 'Haritada yeni şehre yürürken']} />
           </div>
           <div>
             <h3 className="doc-h4">Durmaz</h3>
-            <List items={['Cevap verilmeden önce soru ve şıkların yanında', 'Raporda, hatada ve silme uyarısında', 'Hukuk metninde', 'Çocuk çıkarken: geri çağırmaz']} />
+            <List items={['Cevap verilmeden önce soru ve şıkların yanında', 'Yetişkin ekranında', 'Raporda, hatada ve silme uyarısında', 'Hukuk metninde', 'Çocuk çıkarken: geri çağırmaz']} />
           </div>
         </div>
       </Section>
@@ -157,7 +218,8 @@ export function CharacterPage() {
             'Bir kez oynar, sonra sakince nefes alır, sonra durur.',
             'Sekme arkadayken ve ekranın dışındayken durur.',
             'Azaltılmış harekette en anlamlı karesi görünür.',
-            'En küçük boyu 96 px. Yeniden çizilmez, rengi ve oranı değişmez.',
+            'Ayağı bir kenara basar: kartın, çubuğun ya da başlık satırının üstünde durur.',
+            'Figürün boyu 96 px’in altına inmez. Yeniden çizilmez, rengi ve oranı değişmez.',
             'Oynatıcı ve hareket yalnızca gerektiğinde iner. İlk yüklemeye girmez.',
           ]}
         />

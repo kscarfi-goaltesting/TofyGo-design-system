@@ -25,11 +25,14 @@
     font: var(--ds-type-title-wide);
   }
 
-  .ds-heading:where([data-size='display']) {
-    font: var(--ds-type-display-wide);
-  }
-
   .ds-heading:where([data-size='card']) {
     font: var(--ds-type-card-wide);
+  }
+}
+
+/* Ekranın başlığı tablette büyür: satırın bütün eni onundur. Bölüm ve kart başlığı daha geniş kabı bekler. */
+@container (min-width: token(breakpoint.md)) {
+  .ds-heading:where([data-size='display']) {
+    font: var(--ds-type-display-wide);
   }
 }

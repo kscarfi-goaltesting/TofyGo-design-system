@@ -58,6 +58,23 @@ export const shapes = {
     x: number('ne kadar yanda durduğunu yaz, karenin oranı olarak. Ortadaysa 0, soldaysa eksi.', -1, 1),
     y: number('ne kadar aşağıda durduğunu yaz, karenin oranı olarak. Ayakları aynı çizgide tutar.', -1, 1),
   },
+  /** Gövdenin içine sığan elips. Ekranı kaplayan iz bunun ortasından büyür. */
+  core: {
+    cx: number('elipsin ortasını yaz: soldan uzaklığı.'),
+    cy: number('elipsin ortasını yaz: üstten uzaklığı.'),
+    rx: above('elipsin yarı enini yaz. Gövdeden taşarsa gece ekranın köşesini açıkta bırakır.'),
+    ry: above('elipsin yarı boyunu yaz.'),
+  },
+  /** Yalnızca karşılama pozunda pasaport tutan karakterde vardır. */
+  passport: {
+    x: share('pasaportun ortasını yaz: çizimin solundan uzaklığı'),
+    y: share('pasaportun ortasını yaz: çizimin üstünden uzaklığı'),
+    width: share('pasaportun enini yaz, çizimin eninin oranı olarak'),
+    height: share('pasaportun boyunu yaz, çizimin boyunun oranı olarak'),
+    turn: number('pasaportun eğimini derece olarak yaz. Düz duruyorsa 0.', -90, 90),
+    lean: number('pasaportun yana yatışını derece olarak yaz. Yatmıyorsa 0.', -45, 45),
+    corner: share('köşesinin yuvarlağını yaz, çizimin eninin oranı olarak'),
+  },
   pose: { alt: text(inEnglish), altTr: text(inTurkish), aspectRatio: above('çizimin en boy oranını yaz: eni bölü boyu.') },
   sound: {
     files: rule((value) => Array.isArray(value) && value.length > 0 && value.every(filled), 'ses dosyalarının adını uzantısız yaz: ["tap"].'),

@@ -90,6 +90,8 @@ export interface EmblemFile {
   box?: { x: number; y: number; width: number; height: number };
   base?: string;
   segments: Segment[];
+  /** Gövdenin içine sığan elips. Verilmezse ilk parçanın ortasıdır. */
+  core?: Pick<Segment, 'cx' | 'cy' | 'rx' | 'ry'>;
   window?: { segmentScale: number; frame: number; minWidth: number; label?: { x: number; y: number; width: number; height: number } };
   view?: { width: number; height: number };
   motions?: Record<string, MotionEntry>;
@@ -99,6 +101,8 @@ export interface PoseEntry {
   altTr: string;
   aspectRatio: number;
   file?: string;
+  /** Yalnızca `welcome` pozunda: elindeki pasaportun yeri. Ekran geçişi pasaportu oradan kaldırır. Elinde pasaport yoksa yazılmaz. */
+  passport?: { x: number; y: number; width: number; height: number; turn: number; lean: number; corner: number };
 }
 export interface CharacterFile {
   name: string;

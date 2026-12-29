@@ -360,7 +360,7 @@ The system has 143 components.
 - `CharacterStage`: The stage of Tofy: plays one of his motions once, in the right place.
 - `SpeechBubble`: The warm box, without a tail, that carries what Tofy says.
 - `Celebration`: A full-screen moment that plays once when a task or a city is finished.
-- `ScreenTransition`: Brings the new screen by sliding it like a passport page.
+- `ScreenTransition`: Brings the new screen by sliding it like a passport page. Also opens the app from its cover and ends the day.
 
 ### States
 

@@ -129,8 +129,8 @@ Two typefaces. Baloo 2 is for screen titles, section titles and card names. Atki
 <!-- ds:begin type -->
 | Token | Child | Adult | Use |
 | --- | --- | --- | --- |
-| `type.display.narrow` | Baloo 2 700, 36/1.1 | Baloo 2 700, 36/1.1 | Screen title in a container narrower than `breakpoint.lg` |
-| `type.display.wide` | Baloo 2 700, 64/1.1 | Baloo 2 700, 36/1.1 | Screen title in a container of `breakpoint.lg` or more |
+| `type.display.narrow` | Baloo 2 700, 36/1.1 | Baloo 2 700, 36/1.1 | Screen title in a container narrower than `breakpoint.md` |
+| `type.display.wide` | Baloo 2 700, 64/1.1 | Baloo 2 700, 36/1.1 | Screen title in a container of `breakpoint.md` or more |
 | `type.title.narrow` | Baloo 2 700, 28/1.1 | Baloo 2 700, 28/1.1 | Section title in a narrow container |
 | `type.title.wide` | Baloo 2 700, 44/1.1 | Baloo 2 700, 28/1.1 | Section title in a wide container |
 | `type.card.narrow` | Baloo 2 700, 22/1.2 | Baloo 2 700, 22/1.2 | Card name in a narrow container |

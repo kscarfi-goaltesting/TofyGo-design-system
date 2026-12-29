@@ -260,6 +260,46 @@
         "timingFunction": "{ref.easing.flow}"
       },
       "$description": "Basan amblem, zemindeki dev izine dönüşür"
+    },
+    "cover-lift": {
+      "$value": {
+        "duration": "{ref.duration.120}",
+        "delay": "{ref.duration.0}",
+        "timingFunction": "{ref.easing.lift}"
+      },
+      "$description": "Karakterin uzattığı pasaport elinden kalkar"
+    },
+    "cover-grow": {
+      "$value": {
+        "duration": "{ref.duration.480}",
+        "delay": "{ref.duration.120}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Pasaport büyüyüp ekranı kaplar. Kalkışın ardından başlar"
+    },
+    "cover-open": {
+      "$value": {
+        "duration": "{ref.duration.480}",
+        "delay": "{ref.duration.180}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Büyüyen pasaportun kapağı sol kenarından açılır"
+    },
+    "night-grow": {
+      "$value": {
+        "duration": "{ref.duration.360}",
+        "delay": "{ref.duration.60}",
+        "timingFunction": "{ref.easing.flow}"
+      },
+      "$description": "Gece, ekrandaki izden büyüyüp ekranı kaplar"
+    },
+    "night-reveal": {
+      "$value": {
+        "duration": "{ref.duration.150}",
+        "delay": "{ref.duration.276}",
+        "timingFunction": "{ref.easing.lift}"
+      },
+      "$description": "Gece ekranı kaplayınca yeni ekran belirir"
     }
   },
   "ease": {
