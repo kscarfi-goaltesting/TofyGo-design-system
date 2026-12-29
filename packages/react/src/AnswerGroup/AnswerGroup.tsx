@@ -31,6 +31,7 @@ export function AnswerGroup({ label, lang = 'en', options, flow: shared, onChoos
       lang={lang}
       aria-label={label}
       aria-describedby={keyboardId}
+      data-size={size}
       data-layout={layout}
       data-count={options.length}
       data-fresh={fresh}

@@ -1,5 +1,6 @@
 import { hasCharacter } from '@ds/brand';
 import { userEvent, waitFor } from '@testing-library/react-native';
+import { characterMotions } from '@ds/motion';
 import { getTokens } from '@ds/tokens/native';
 import { AccessibilityInfo, Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
@@ -51,6 +52,37 @@ describe('FeedbackBar', () => {
     // Karakterin başı kadar yukarı uzanır, aynı kadar geri çekilir.
     const { minHeight = 0, marginTop = 0 } = box();
     expect(minHeight + marginTop).toBe(empty);
+  });
+
+  it('tuttuğu yer çubuğun kendi boyudur: dar telefonda butonun satırı da içindedir, yatay telefonda çubuk incedir', async () => {
+    const { feedbackBar: bar, size, space, lineWidth } = getTokens();
+    const window = jest.spyOn(Dimensions, 'get');
+    const row = bar.character.room + space.md + lineWidth.divider;
+    for (const [width, height, tall] of [[390, 844, row + 2 * bar.padding + bar.gap + size.control.lg], [844, 390, row + 2 * bar.paddingShort]] as const) {
+      window.mockReturnValue({ width, height, scale: 3, fontScale: 1 });
+      const { container, unmount } = await render(<FeedbackBar kind={null} onAction={noop} keepSpace />);
+      expect(StyleSheet.flatten(container.queryAll((node) => typeof node.type === 'string').at(-1)!.props.style)).toMatchObject({ minHeight: tall });
+      await unmount();
+    }
+    window.mockRestore();
+  });
+
+  (hasCharacter ? it : it.skip)('dar telefonda cümlenin iki satırlık yeri kalır: karakter küçülür, o da yetmezse kenar payına girer', async () => {
+    const { feedbackBar: bar, characterStage, space } = getTokens();
+    const { start, end } = characterMotions['not-yet'].trim;
+    type Box = { width?: number; marginLeft?: number; alignSelf?: string };
+    const window = jest.spyOn(Dimensions, 'get');
+    for (const width of [360, 390]) {
+      window.mockReturnValue({ width, height: 844, scale: 3, fontScale: 1 });
+      const { container, unmount } = await render(<FeedbackBar kind="not-yet" onAction={noop} />);
+      const { width: side = 0, marginLeft = 0 } = container.queryAll((node) => typeof node.type === 'string').map((node) => StyleSheet.flatten(node.props.style) as Box | undefined).find((style) => style?.alignSelf === 'flex-end' && (style.width ?? 0) > 0)!;
+      const aside = -marginLeft - side * start;
+      expect(side).toBeGreaterThanOrEqual(characterStage.size.sm);
+      expect(aside).toBeLessThanOrEqual(space.sm);
+      expect(side * (1 - start - end) - aside + bar.textRoom).toBeLessThanOrEqual(width + 0.01);
+      await unmount();
+    }
+    window.mockRestore();
   });
 
   it('karakterin başına yer bırakır: son şık arkasında kalmaz; ekranın altında bu yeri ekran bırakır', async () => {

@@ -26,6 +26,9 @@ type Story = StoryObj<typeof meta>;
 export const List: Story = {};
 export const Grid: Story = { args: { label: 'Which one can you ride?', options: words, answer: 'bicycle', layout: 'grid' } };
 
+/** Telefonda kalan yeri dolduran kartlar, yer en azken: çizim 48 pikseldir. */
+export const Fill: Story = { args: { ...Grid.args, size: 'fill' } };
+
 /** Sorunun tamamı: şık, geri bildirim, yeniden dinleme, ipucu, cevap. */
 export const WithFeedback: Story = {
   parameters: { bleed: true },
@@ -46,7 +49,7 @@ export const WithFeedback: Story = {
 export const Overview: Story = {
   render: () => (
     <Stack gap="lg">
-      {answerOptionSizes.map((size) => (
+      {answerOptionSizes.filter((size) => size !== 'fill').map((size) => (
         <AnswerGroup key={size} label="Which one is a cat?" options={plain} answer="cat" size={size} />
       ))}
       <AnswerGroup label="Which one can you ride?" options={words} answer="bicycle" layout="grid" />

@@ -39,16 +39,18 @@ export function AnswerGroup({ label, lang = 'en', options, flow: shared, onChoos
   const side = columns ? Math.floor((width! - gap * (columns - 1)) / columns) : null;
   const tile = side === null ? { flexGrow: 1, flexBasis: least } : { width: side };
   const picture = side === null ? null : pictureSizeIn(side - 2 * t.answerOption.padding, t.answerOption);
+  // Kalan yeri şıklar paylaşır.
+  const fills = size === 'fill';
   return (
     // Şıklar birlikte belirir, teker teker gelmez: hepsi aynı anda okunabilmeli.
-    <Animated.View key={turn} ref={ref as never} testID={testID} role="radiogroup" aria-label={label} accessibilityLanguage={lang} accessibilityHint={messages.keyboard} onLayout={onLayout} style={[{ gap }, layout === 'grid' && styles.grid, wideItem, arriving, style]}>
+    <Animated.View key={turn} ref={ref as never} testID={testID} role="radiogroup" aria-label={label} accessibilityLanguage={lang} accessibilityHint={messages.keyboard} onLayout={onLayout} style={[{ gap }, layout === 'grid' && styles.grid, wideItem, fills && styles.fills, arriving, style]}>
       <SettledContext value={flow.feedback !== null && flow.settled}>
         <PictureContext value={picture}>
           {/* Şıkların yerini grup verir: grubun durduğu göze göre genişlemezler. */}
           <RowContext value={false}>
             {options.map((option) => {
               const { status, isOpen } = flow.option(option.value);
-              return <AnswerOption key={option.value} {...option} size={size} layout={layout} status={status} onChoose={isOpen ? flow.choose : undefined} style={layout === 'grid' && tile} />;
+              return <AnswerOption key={option.value} {...option} size={size} layout={layout} status={status} onChoose={isOpen ? flow.choose : undefined} style={layout === 'grid' ? tile : fills && styles.share} />;
             })}
           </RowContext>
         </PictureContext>
@@ -57,4 +59,8 @@ export function AnswerGroup({ label, lang = 'en', options, flow: shared, onChoos
   );
 }
 
-const styles = StyleSheet.create({ grid: { flexDirection: 'row', flexWrap: 'wrap' } });
+const styles = StyleSheet.create({
+  grid: { flexDirection: 'row', flexWrap: 'wrap' },
+  fills: { flexGrow: 1, alignContent: 'stretch' },
+  share: { flexGrow: 1 },
+});

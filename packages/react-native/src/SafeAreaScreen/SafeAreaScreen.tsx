@@ -1,4 +1,4 @@
-import { use, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
+import { use, useImperativeHandle, useMemo, useRef, useState, type ReactNode, type Ref, type RefObject } from 'react';
 import { ScrollView, StatusBar, StyleSheet, useWindowDimensions, View, type GestureResponderEvent, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewInstance } from 'react-native';
 import { SafeAreaInsetsContext, type EdgeInsets } from 'react-native-safe-area-context';
 import { screenEdges, surfaceThemes, type SafeAreaScreenProps as CoreSafeAreaScreenProps } from '@ds/core';
@@ -11,7 +11,7 @@ import type { NativeProps } from '../internal/native-props.ts';
 import { PinboardContext, usePinboard } from '../internal/pinned.tsx';
 import { useMergedRef } from '../internal/refs.ts';
 import { useReveal } from '../internal/reveal.ts';
-import { BarContext, PressedPartContext, RevealContext, ScreenContext, statusBar, useWindowInsets, WindowInsetsContext, type PressedPart } from '../internal/screen.ts';
+import { BarContext, PressedPartContext, RevealContext, ScreenContext, statusBar, useWindowInsets, WindowInsetsContext, type BarPlace, type Head, type PressedPart } from '../internal/screen.ts';
 
 export interface SafeAreaScreenProps extends CoreSafeAreaScreenProps, NativeProps {}
 
@@ -32,9 +32,12 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, b
   const safe = hasFooter ? 0 : kept.bottom;
   // Alttaki çubuktan karakter taşıyorsa son öğe onun başının arkasında kalmaz.
   const [headroom, leaveHeadroom] = useState(false);
-  const bottom = padding + (hasFooter && headroom ? t.space.md : safe);
+  // Yerini tutan kapalı çubuk: yeri içeriğin sonundadır.
+  const [empty, leaveRoom] = useState(0);
+  const bottom = padding + (hasFooter && headroom ? t.space.md : safe) + empty;
   const room = useMemo(() => ({ side: padding, bottom, safe }), [padding, bottom, safe]);
-  const bar = useMemo(() => ({ width: widths[width], side: padding, leaveHeadroom }), [widths, width, padding]);
+  const opened = useRef<BarPlace['onOpen']>(undefined);
+  const bar = useMemo<BarPlace>(() => ({ width: widths[width], side: padding, leaveHeadroom, leaveRoom, onOpen: (head) => opened.current?.(head) }), [widths, width, padding]);
   const ground = tone && surfaceThemes[tone];
   // Ortada duran içeriğin yanındaki pay ekranın kenarına varmaz.
   const side = useWindowDimensions().width <= widths[width] + padding * 2 ? padding : 0;
@@ -51,7 +54,7 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, b
           <View style={[styles.fill, { paddingTop: kept.top, paddingLeft: kept.left, paddingRight: kept.right }]}>
             <SafeAreaInsetsContext value={left}>
               {scroll ? (
-                <Scroller bottom={bottom}>
+                <Scroller bottom={bottom} opened={opened}>
                   {banner}
                   <View style={content}>{inside}</View>
                 </Scroller>
@@ -81,7 +84,7 @@ export function SafeAreaScreen({ children, tone, emblem, city, scroll = false, b
  * gelince kayan kutu kısalır. Basılan şık dışarıda kalırsa ekran onu bütünüyle, resmi ve kelimesiyle çubuğun üstüne kaydırır.
  * İşi biten parça için ekran kaymaz: yarısı çubuğun altında kalan mikrofon kendisi çekilir. Web'de bunu çubuğun kendisi yapar.
  */
-function useTouchedInView() {
+function useTouchedInView(opened: RefObject<BarPlace['onOpen']>) {
   const t = useTokens();
   const reduced = useReducedMotion();
   const { ref, at, clear, reveal, whenCovered } = useReveal();
@@ -89,6 +92,17 @@ function useTouchedInView() {
   /** Basılan yer, içeriğin başından. Basılan parça bilinmiyorsa buna bakılır. */
   const touched = useRef<number | null>(null);
   const pressed = useRef<PressedPart>(null);
+  const head = useRef<Head>(null);
+  const uncover = (part: PressedPart) => {
+    if (part.leave) return whenCovered(part.box, part.leave);
+    // Örtülmeyen şık yerinde kalır, örtülen yalnız örtüldüğü kadar kayar.
+    if (head.current) return whenCovered(part.box, (by) => ref.current?.scrollTo({ y: at.current + by, animated: !reduced }), head.current);
+    reveal(part.box);
+  };
+  useImperativeHandle(opened, () => (now) => {
+    head.current = now;
+    if (now && pressed.current) uncover(pressed.current);
+  });
   const handlers = {
     ref,
     onScroll: ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -113,9 +127,7 @@ function useTouchedInView() {
       // Ekran dönünce içerik yeniden dizilir, eski yer bir şey anlatmaz.
       if (layout.width !== before.width) touched.current = pressed.current = null;
       if (layout.height >= before.height) return;
-      const part = pressed.current;
-      if (part?.leave) return whenCovered(part.box, part.leave);
-      if (part) return reveal(part.box);
+      if (pressed.current) return uncover(pressed.current);
       if (touched.current === null) return;
       const below = touched.current + t.size.touch + clear - (at.current + layout.height);
       if (below > 0) ref.current?.scrollTo({ y: at.current + below, animated: !reduced });
@@ -125,9 +137,9 @@ function useTouchedInView() {
 }
 
 /** Kayarken yalnızca bu parça yenilenir. */
-function Scroller({ bottom, children }: { bottom: number; children: ReactNode }) {
+function Scroller({ bottom, opened, children }: { bottom: number; opened: RefObject<BarPlace['onOpen']>; children: ReactNode }) {
   const { scrolls, view } = useEdges(true);
-  const { reveal, pressed, at, handlers: touched } = useTouchedInView();
+  const { reveal, pressed, at, handlers: touched } = useTouchedInView(opened);
   const { focus, ring } = useScrollRing();
   const { board, scroller, throttle, onSeen, onContent, uncover } = usePinboard({ ref: touched.ref, at });
   return (

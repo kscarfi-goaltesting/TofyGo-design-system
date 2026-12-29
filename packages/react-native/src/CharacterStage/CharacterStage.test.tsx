@@ -146,8 +146,8 @@ const comesFromEdge = hasCharacter && characterMotions['pass-by'].trim.start ===
     expect(onEnd).toHaveBeenCalledWith('hello');
   });
 
-  it('kenara basan karakterin dokunma alanı bastığı karta değmez', async () => {
-    const { getByRole } = await render(<CharacterStage motion="breathe" grounded interactive />);
+  it.each([{ grounded: true }, { size: 'fill' }] as const)('kenara basan karakterin dokunma alanı bastığı karta değmez: %j', async (given) => {
+    const { getByRole } = await render(<CharacterStage motion="breathe" {...given} interactive />);
     expect(getByRole('button')).toHaveStyle({ top: 0, bottom: 8, height: 'auto' });
   });
 

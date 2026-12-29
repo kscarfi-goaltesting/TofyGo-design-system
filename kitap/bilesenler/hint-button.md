@@ -153,7 +153,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Ne zaman görünür** | İkinci denemeden sonra. `flow.isHintReady` bunu söyler, bileşen deneme saymaz. |
 | **Çubukla birlikte** | Çubuktaki "Show a hint" çubuğu kapatır, ipucu `defaultOpen` ile açık gelir. Çocuk denerken ekranda durur. |
-| **Alçak ekran** | İpucu ekranın altında kalırsa ekran ona iner. |
+| **Alçak ekran** | İpucu ekranın altında kalırsa ekran ona iner. Yatay telefonda Tofy en küçük boyuna iner, ipucu sorunun altına sığar. |
 | **Kapatma** | Aynı butonla kapanır, yazısı "Hide the hint" olur. Yeniden açmanın sınırı yoktur. |
 | **Boylar** | `md` şıkların altında, `lg` tablette. Söz de aynı boya geçer. |
 | **Dar kap** | Tofy küçülmez, söz alt satıra iner. En uzun kelime yanına sığmazsa balon Tofy’nin altına geçer. |
@@ -386,10 +386,11 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>HintButton okur: 3 bileşen token'ı</summary>
+<summary>HintButton okur: 4 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
+| `character-stage.size.sm` | 128 px | `ref.size.128` |
 | `character-stage.size.md` | 200 px | `ref.size.200` |
 | `hint-button.beside` | 24 px | `space.md` |
 | `hint-button.gap` | 16 px | `space.sm` |

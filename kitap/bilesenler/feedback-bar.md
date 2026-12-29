@@ -148,16 +148,16 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Sıra** | Önce şıkkın rengi, sonra işareti, sonra bu çubuk, en son Tofy. Hiçbiri çocuğu bekletmez. |
 | **Dokununca** | Ekrana dokunmak süren hareketi son hâline getirir. Sonraki soruya yalnızca buton geçirir. |
 | **Tofy’nin boyu** | Ayağı çubukta, başı üstündedir: ekran yükseldikçe büyür, çubuk uzamaz. 600 pikselden geniş kapta yazının yanındaki boş yere geçer. |
-| **Dar kap** | Buton sözün altına iner ve satırı doldurur. Geniş kapta sağda durur. |
+| **Dar kap** | Buton sözün altına iner ve satırı doldurur, Tofy onun kenarına basar. Söz iki satırda kalsın diye 390 px’ten dar telefonda Tofy biraz küçülür. Geniş kapta buton sağda durur. |
 | **Yatay telefon** | Ekran 600 pikselden alçaksa çubuk tek satıra iner ve incelir. Basılan şık çubuğun üstünde görünür kalır. |
-| **Örtmemek** | Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan şıkkı görünür tutar. İşi biten mikrofon için ekran kaymaz, örtülen mikrofon solar. |
+| **Örtmemek** | Basılan şık görünüyorsa ekran kımıldamaz. Çubuğun ya da Tofy’nin arkasında kalıyorsa üstüne çıkar. Web’de çubuk kayan kaba kendi boyu kadar pay bırakır. Native’de içerik kısalır, `SafeAreaScreen` basılan şıkkı görünür tutar. İşi biten mikrofon için ekran kaymaz, örtülen mikrofon solar. |
 | **Büyük yazı** | Söz Tofy’nin yanına sığmazsa altına iner. Web’de çubuk ekranın yarısını geçerse yapışmaz, sayfanın sonunda durur ve ekran ona kayar. |
 | **İpucu** | İki yol var. İpucu tek cümleyse `message` ile çubukta yazar, buton "Try again" olur. `message` verilmezse buton "Show a hint" der ve ekran HintButton’ı açar. |
 | **Sesi olmayan soru** | `hasAudio={false}` verilir. Çubuk "Not yet. Look once more." yazar, buton "Try again" olur. |
 | **Aynı sonuç** | Art arda iki "henüz değil" gelirse `playKey` değiştirilir. Çubuk ve ses baştan başlar. |
 | **Kapanınca** | Aşağı iner. Odak, geldiği şıkka döner. |
 | **Uzun metin** | Söz alt satıra iner ve çubuk uzar. İçerik onun kadar yukarı çıkar. |
-| **Boş hâl** | `kind={null}` iken çubuk çizilmez ve yer kaplamaz. Şıklar ekranın ortasında duruyorsa `keepSpace` verilir: yeri baştan ayrılır, çubuk gelince şıklar kıpırdamaz. |
+| **Boş hâl** | `kind={null}` iken çubuk çizilmez ve yer kaplamaz. Şıklar ekranın ortasında duruyorsa ya da kalan yeri dolduruyorsa `keepSpace` verilir: çubuğun boyu baştan ayrılır, gelince hiçbir şey kıpırdamaz. |
 | **Hata hâli** | Yanlış cevabın dili budur: “Not yet. Listen once more.” ve bir iş. Suçlayan söz yoktur. |
 
 ## Hareket
@@ -330,7 +330,7 @@ export default function Example() {
 | `hasAudio` | `boolean` | `true` | Sorunun sesi var mı? `false` ise "Not yet. Look once more." yazar ve buton "Try again" olur. |
 | `playKey` | `string \| number` |  | Aynı sonuç arka arkaya gelirse değişir: `flow.attempts`. Çubuk ve ses baştan başlar. |
 | `character` | `boolean` | `true` | Karakter görünmesin istenirse `false`. |
-| `keepSpace` | `boolean` | `false` | Kapalıyken de yerini tutar. Şıklar ekranın ortasında duruyorsa verilir: çubuk gelince yerlerinden oynamazlar. |
+| `keepSpace` | `boolean` | `false` | Kapalıyken de yerini tutar. Şıklar ekranın ortasında duruyorsa ya da kalan yeri dolduruyorsa verilir: çubuk gelince yerlerinden oynamazlar. |
 
 <details>
 
@@ -353,7 +353,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>FeedbackBar okur: 15 bileşen token'ı</summary>
+<summary>FeedbackBar okur: 16 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -371,11 +371,12 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `feedback-bar.padding` | 24 px | `space.md` |
 | `feedback-bar.padding-short` | 16 px | `space.sm` |
 | `feedback-bar.radius` | 24 px | `radius.card` |
+| `feedback-bar.text-room` | 280 px | `ref.size.280` |
 | `feedback-bar.text-width` | 160 px | `ref.size.160` |
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.answer` `layer.sticky` `line-width.divider` `motion.close` `motion.fade` `motion.slide` `size.content.default` `size.content.narrow` `size.icon.md` `space.xs` `space.md` `text.default` `type.body` `type.card.narrow`
+Doğrudan okuduğu anlamsal değerler: `delay.answer` `layer.sticky` `line-width.divider` `motion.close` `motion.fade` `motion.slide` `size.content.default` `size.content.narrow` `size.control.lg` `size.icon.md` `space.xs` `space.sm` `space.md` `text.default` `type.body` `type.card.narrow`
 
 ## Yakın bileşenler
 

@@ -341,6 +341,8 @@ async function screens(): Promise<Outcome> {
   /** Çubuktaki düğme: ekranda aynı adı taşıyanların sonuncusu. */
   const answer = (page: Page, name: string) => hit(page, page.getByRole('button', { name, exact: true }).last());
   const see = (page: Page, text: string | RegExp) => page.getByText(text).first().waitFor({ timeout: 8000 });
+  /** Sayfa ya da içindeki kayan kutu kaç piksel kaymış? */
+  const scrolled = (page: Page) => page.evaluate(() => Math.round(Math.max(window.scrollY, ...[...document.querySelectorAll('body *')].map((el) => el.scrollTop))));
   /** Kaydırmadan bakılınca öğenin ortası görünüyor mu? */
   const uncovered = async (page: Page, name: RegExp) => page.getByRole('button', { name }).or(page.getByRole('radio', { name })).first().evaluate((el) => { const box = el.getBoundingClientRect(); const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2); return !!hit && el.contains(hit); });
   /** Sayfa ekrandan kaç piksel uzun? Kaydıran kutu hangisiyse onunki. */
@@ -383,7 +385,7 @@ async function screens(): Promise<Outcome> {
       ['ilk yanlış', async (p) => { await press(p, /At eight/); await see(p, /Not yet/); }],
       ['yeniden dinler', (p) => answer(p, 'Listen')],
       ['ikinci yanlış', async (p) => { await p.waitForTimeout(500); await press(p, /At ten/); await p.waitForTimeout(900); }],
-      ['ipucu açık gelir', async (p) => { await answer(p, 'Show a hint'); await see(p, 'It is after eight.'); }],
+      ['ipucu açık gelir, dinle butonu ve kalan şık görünür', async (p) => { await answer(p, 'Show a hint'); await see(p, 'It is after eight.'); await p.waitForTimeout(600); for (const name of [/^Listen to/, /At nine/]) if (!(await uncovered(p, name))) throw new Error(`ipucu açılınca ${name} görünmüyor`); }],
       ['doğru şık', async (p) => { await p.waitForTimeout(500); await press(p, /At nine/); }],
       ['son soru', async (p) => { await press(p, 'Next'); await see(p, 'What do the children bring?'); await p.waitForTimeout(500); await press(p, /A hat/); }],
       ['görev biter', async (p) => { await press(p, 'Next'); await see(p, 'Task done!'); }],
@@ -391,7 +393,10 @@ async function screens(): Promise<Outcome> {
     ],
     cevap: [
       ['Tofy cevaptan önce ekranda değil', async (p) => { await see(p, 'It is raining. What do you need?'); if (await p.locator('.ds-character-stage').count()) throw new Error('Tofy cevap verilmeden ekranda'); }],
-      ['doğru şık, sahne yerinde kalır', async (p) => { await press(p, 'umbrella'); await p.getByRole('button', { name: 'Next', exact: true }).waitFor(); await scene(p, /^London: /); }],
+      // Yanlış şık alt sıradadır: çubuk en çok ona yaklaşır.
+      ['basınca ekran kaymaz, dört şık da görünür', async (p) => { await press(p, 'hat'); await see(p, /Not yet/); await p.waitForTimeout(900); const by = await scrolled(p); if (by) throw new Error(`şıkka basınca ekran ${by} px kaydı`); for (const name of [/umbrella/, /suitcase/, /hat/, /key/]) if (!(await uncovered(p, name))) throw new Error(`çubuk ${name} şıkkını örtüyor`); }],
+      ['yeniden dinler', (p) => answer(p, 'Listen')],
+      ['doğru şık, sahne yerinde kalır', async (p) => { await p.waitForTimeout(500); await press(p, 'umbrella'); await p.getByRole('button', { name: 'Next', exact: true }).waitFor(); await scene(p, /^London: /); }],
       ['geçilir', (p) => press(p, 'Next')],
     ],
     konusma: [

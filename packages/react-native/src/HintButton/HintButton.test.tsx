@@ -1,6 +1,8 @@
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, Dimensions, StyleSheet } from 'react-native';
 import { fireEvent, userEvent, waitFor } from '@testing-library/react-native';
+import { hasCharacter } from '@ds/brand';
 import { enMessages } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { RevealContext } from '../internal/screen.ts';
 import { HintButton } from './HintButton.tsx';
@@ -9,6 +11,18 @@ const hint = 'Look at the sky in the picture.';
 const label = `${enMessages.SpeechBubble.says} ${hint}`;
 
 describe('HintButton', () => {
+  (hasCharacter ? it : it.skip)('yatay telefonda karakter en küçük boyundadır, ipucu ekrana sığar', async () => {
+    const { md, sm } = getTokens().characterStage.size;
+    const window = jest.spyOn(Dimensions, 'get');
+    for (const [width, height, side] of [[390, 844, md], [844, 390, sm]] as const) {
+      window.mockReturnValue({ width, height, scale: 3, fontScale: 1 });
+      const { container, unmount } = await render(<HintButton hint={hint} defaultOpen />);
+      expect(container.queryAll(({ props }) => (StyleSheet.flatten(props.style) as { width?: number } | undefined)?.width === side).length).toBeGreaterThan(0);
+      await unmount();
+    }
+    window.mockRestore();
+  });
+
   it('basınca ipucu gelir ve duyurulur, yeniden basınca gider', async () => {
     const say = jest.spyOn(AccessibilityInfo, 'announceForAccessibilityWithOptions').mockImplementation(() => {});
     const onOpenChange = jest.fn();

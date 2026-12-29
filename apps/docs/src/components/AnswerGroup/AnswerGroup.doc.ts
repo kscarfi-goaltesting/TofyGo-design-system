@@ -25,6 +25,7 @@ export default {
   behavior: [
     { topic: 'Sıra', text: 'Birinci yanlışta "yeniden dinle", ikincide ipucu, üçüncüde cevap sakince gösterilir. Sınırlar `hintAfter` ve `revealAfter` ile değişir.' },
     { topic: 'Çizimli şıklar', text: '`layout="grid"` ile yan yana durur. Dört kart 840 px’ten dar kapta ikişer iner, daha genişinde tek sıra olur. Kart genişledikçe çizim de büyür. Yazı büyütülünce tek sütuna iner, kelime bölünmez.' },
+    { topic: 'Telefonda dört kart', text: '`size="fill"` sorudan ve alttaki çubuktan kalan yeri doldurur. Yer daraldıkça çizim 48 px’e kadar küçülür, dört kart kaydırmadan görünür. Yatay telefonda çizim kelimenin yanına geçer.' },
     { topic: 'Dil', text: '`lang` sorunun ve şıkların dilidir, varsayılanı `en`. Klavye ipucu arayüzün dilinde kalır.' },
     { topic: 'Sonuç sunucudaysa', text: '`answer` verilmez. Şık "Checking…" der, sonuç gelince `flow.resolve` çağrılır.' },
     { topic: 'Birlikte çalışma', text: '`useAnswerFlow` sonucunu hem buna hem FeedbackBar’a verin. İkisi aynı anda, doğru sırayla oynar.' },

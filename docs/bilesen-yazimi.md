@@ -397,7 +397,7 @@ Test bir kuralı anlatır ve adı Türkçe bir cümledir: "ilk yanlışta doğru
 - Dış kap `SafeAreaScreen`. Yetişkinin geniş ekranında `width="wide"`.
 - Alttaki ana iş `footer` ile verilir: `ActionBar`, `FeedbackBar` ya da `NavigationBar`.
 - Telefon ve geniş ekran düzeni aynı öğe ağacıyla kurulur, yalnızca dizilişi değişir. İki ayrı ağaç yazılırsa telefon çevrilince ekran yeniden kurulur: odak, açık bölüm ve yarım kalan yazı gider.
-- Şıklar ekranın ortasında duruyorsa `FeedbackBar`'a `keepSpace` verilir. Çubuk kapalıyken de yerini tutar, gelince şıklar kıpırdamaz.
+- Şıklar ekranın ortasında duruyorsa ya da kalan yeri dolduruyorsa (`size="fill"`) `FeedbackBar`'a `keepSpace` verilir. Çubuk kapalıyken de yerini tutar, gelince şıklar kıpırdamaz.
 - Sorudan soruya geçerken `useAnswerFlow({ questionId })` verilir, `key` gerekmez.
 - Lila ve renkli yüzeyde ikinci iş `quiet` butondur. Ana buton yine tektir.
 - Tofy'nin karesinde saydam pay vardır. `sm` Tofy'nin yanında `Stack gap="none"` kullanılır.

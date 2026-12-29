@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { hasCharacter } from '@ds/brand';
 import { enMessages, hintButtonSizes, useAnswerFlow } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
 import { HintButton } from './HintButton.tsx';
@@ -10,6 +11,17 @@ const hint = 'Look at the sky in the picture.';
 const said = `${enMessages.SpeechBubble.says} ${hint}`;
 
 describe('HintButton', () => {
+  it.skipIf(!hasCharacter)('yatay telefonda karakter en küçük boyundadır, ipucu ekrana sığar', async () => {
+    const { md, sm } = getTokens().characterStage.size;
+    for (const [width, height, side] of [[390, 844, md], [844, 390, sm]] as const) {
+      await page.viewport(width, height);
+      const { container, unmount } = await render(<HintButton hint={hint} defaultOpen />, { motion: 'reduce' });
+      expect(container.querySelector('.ds-character-stage')!.getBoundingClientRect().width).toBe(side);
+      await unmount();
+    }
+    await page.viewport(390, 844);
+  });
+
   it('basınca ipucu karakterle gelir ve bir kez duyurulur, yeniden basınca gider', async () => {
     const onOpenChange = vi.fn();
     const { getByRole, getByText, container } = await render(<HintButton hint={hint} onOpenChange={onOpenChange} />);

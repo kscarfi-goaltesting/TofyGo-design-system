@@ -2,6 +2,7 @@ import { Fragment, memo, useEffect, useEffectEvent, useRef, useState, type RefOb
 import { hasCharacter } from '@ds/brand';
 import { answerTimeline, feedbackWords, FeedbackBarTexts, PlayerContext, timing, useMessages, usePresence, useMoment, type FeedbackBarProps as CoreFeedbackBarProps } from '@ds/core';
 import { CheckCircleIcon, LightbulbIcon, NotYetIcon } from '@ds/icons';
+import { characterMotions } from '@ds/motion';
 import { Button } from '../Button/Button.tsx';
 import { Icon } from '../Icon/Icon.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
@@ -62,6 +63,21 @@ function useLastPress(): RefObject<Element | null> {
   return pressed;
 }
 
+/**
+ * Basılan parça çubuğun ya da karakterin arkasında mı? Görünüyorsa ekran kımıldamaz. Giren panel yolda olabilir, varacağı yer
+ * çubuğun dibinden sayılır. Karakterin saçı kartın iç payına girebilir, kelimeye değmez.
+ */
+function isCovered(part: Element, panel: HTMLElement, bar: Element): boolean {
+  const { left, bottom } = part.getBoundingClientRect();
+  const edge = bar.getBoundingClientRect().bottom - panel.offsetHeight;
+  const character = panel.querySelector('[data-covers]');
+  if (!character || bottom > edge) return bottom > edge;
+  const { top, right, width, height } = character.getBoundingClientRect();
+  const { trim } = characterMotions[panel.dataset.kind as 'correct' | 'not-yet'];
+  const hair = edge + top - panel.getBoundingClientRect().top + trim.top * height;
+  return left < right - trim.end * width && bottom - parseFloat(getComputedStyle(part).paddingInlineStart) > hair;
+}
+
 /** Kapanırken son içeriğiyle kalır: `kind` boşalınca yeniden çizilmez. */
 const Panel = memo(
   function Panel({ kind, onAction, character = true, pressed, ...content }: Omit<FeedbackBarProps, 'testID' | 'className' | 'id' | 'ref'> & { pressed: RefObject<Element | null> }) {
@@ -99,6 +115,7 @@ const Panel = memo(
         finished.toggleAttribute('data-covered', isCovered);
         return () => finished.removeAttribute('data-covered');
       }
+      if (!isLoose && !isCovered(from, panel.current!, bar)) return;
       (isLoose ? panel.current! : from).scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
     });
     useEffect(() => {

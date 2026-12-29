@@ -187,6 +187,38 @@ describe('SafeAreaScreen', () => {
     screen.mockRestore();
   });
 
+  it('yerini tutan çubukta basılan şık ancak çubuğun ya da karakterin arkasında kalıyorsa kayar', async () => {
+    type Box = { scrollTo: (to: object) => void; measureInWindow: (done: (x: number, y: number, width: number, height: number) => void) => void };
+    const scrollTo = jest.spyOn(ScrollView.prototype as unknown as Box, 'scrollTo').mockImplementation(() => {});
+    const phone = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 1 });
+    // Ekranın boyu çubukla değişmez: kayan kutu 0'dan 666'ya kadardır.
+    const screen = jest.spyOn(ScrollView.prototype as unknown as Box, 'measureInWindow').mockImplementation((done) => done(0, 0, 390, 666));
+    for (const [left, end, by] of [[24, 618, 0], [203, 660, 0], [203, 700, 34], [24, 660, hasCharacter ? 6 : 0]] as const) {
+      const part = createRef<HostInstance>();
+      const page = (kind: 'not-yet' | null) => (
+        <SafeAreaScreen scroll footer={<FeedbackBar kind={kind} onAction={() => {}} keepSpace />}>
+          <PressBox ref={part} radius={0} pressedFill="transparent">
+            <Text>hat</Text>
+          </PressBox>
+        </SafeAreaScreen>
+      );
+      const { getByRole, update, unmount } = await render(page(null));
+      Object.assign(part.current!, { measureInWindow: (done: (x: number, y: number, width: number, height: number) => void) => done(left, end - 160, 163, 160) });
+      await fireEvent(getByRole('button', { name: 'hat' }), 'touchStart', { nativeEvent: { changedTouches: [{ pageY: end - 20 }] } });
+      await fireEvent.press(getByRole('button', { name: 'hat' }));
+      await update(page('not-yet'));
+      const moved = (scrollTo.mock.lastCall?.[0] as { y: number } | undefined)?.y ?? 0;
+      // Karakterin arkasında kalan şık onun başı kadar daha kayar.
+      if (left < 100 && by) expect(moved).toBeGreaterThan(by);
+      else expect(moved).toBe(by);
+      scrollTo.mockClear();
+      await unmount();
+    }
+    scrollTo.mockRestore();
+    screen.mockRestore();
+    phone.mockRestore();
+  });
+
   it('söz duyulunca ekran kaymaz: çubuğun örttüğü mikrofon çekilir, sıradaki sözde geri gelir', async () => {
     type Box = { scrollTo: (to: object) => void; measureInWindow: (done: (x: number, y: number, width: number, height: number) => void) => void };
     const scrollTo = jest.spyOn(ScrollView.prototype as unknown as Box, 'scrollTo').mockImplementation(() => {});
@@ -244,8 +276,11 @@ describe('SafeAreaScreen', () => {
     }
   });
 
-  it('kayan ekranda alttaki çubuktan taşan karakter son öğeyi örtmez: içeriğin sonunda ona da yer vardır, kapalı ya da başka çubuk o yeri ancak `keepSpace` ile ister', async () => {
-    for (const [footer, room] of [[<FeedbackBar key="a" kind={null} onAction={() => {}} keepSpace />, 24], [<FeedbackBar key="d" kind={null} onAction={() => {}} />, 0], [<FeedbackBar key="e" kind="correct" onAction={() => {}} />, hasCharacter ? 24 : 0], [<ActionBar key="b"><Text>Check</Text></ActionBar>, 0], [<ActionBar key="c" keepSpace><Text>Check</Text></ActionBar>, 24]] as const) {
+  it('kayan ekranda alttaki çubuktan taşan karakter son öğeyi örtmez: içeriğin sonunda ona da yer vardır, kapalı ya da başka çubuk o yeri ancak `keepSpace` ile ister. Kapalı çubuğun kendi yeri de içeriğin sonundadır', async () => {
+    const { feedbackBar: bar, lineWidth } = getTokens();
+    // Jest'in penceresi tablet boyundadır: butonun satırı sözün satırıdır.
+    const closed = 2 * bar.padding + bar.character.room + lineWidth.divider;
+    for (const [footer, room] of [[<FeedbackBar key="a" kind={null} onAction={() => {}} keepSpace />, 24 + closed], [<FeedbackBar key="f" kind="correct" onAction={() => {}} keepSpace />, 24], [<FeedbackBar key="d" kind={null} onAction={() => {}} />, 0], [<FeedbackBar key="e" kind="correct" onAction={() => {}} />, hasCharacter ? 24 : 0], [<ActionBar key="b"><Text>Check</Text></ActionBar>, 0], [<ActionBar key="c" keepSpace><Text>Check</Text></ActionBar>, 24]] as const) {
       const screen = await render(
         <SafeAreaScreen scroll footer={footer}>
           <Text>Istanbul</Text>

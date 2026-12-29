@@ -15,7 +15,7 @@ uretildi: "Bu dosyayı node scripts/kitap.ts yazar. Elle değiştirme."
 
 | Grup | Platform | Kitle | Deneyin |
 | --- | --- | --- | --- |
-| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 4 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/answer-group--belge) |
+| [Soru](grup-soru.md) | React ve React Native | Çocuk | [Storybook'ta 5 hâl](https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/?path=/docs/answer-group--belge) |
 
 ## Ne zaman kullanılır
 
@@ -147,6 +147,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- | --- | --- | --- | --- |
 | **lg** | 56 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın | Çocuk |
 | **xl** | 64 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın |  |
+| **fill** | 56 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın |  |
 
 ## Davranış
 
@@ -154,6 +155,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- |
 | **Sıra** | Birinci yanlışta "yeniden dinle", ikincide ipucu, üçüncüde cevap sakince gösterilir. Sınırlar `hintAfter` ve `revealAfter` ile değişir. |
 | **Çizimli şıklar** | `layout="grid"` ile yan yana durur. Dört kart 840 px’ten dar kapta ikişer iner, daha genişinde tek sıra olur. Kart genişledikçe çizim de büyür. Yazı büyütülünce tek sütuna iner, kelime bölünmez. |
+| **Telefonda dört kart** | `size="fill"` sorudan ve alttaki çubuktan kalan yeri doldurur. Yer daraldıkça çizim 48 px’e kadar küçülür, dört kart kaydırmadan görünür. Yatay telefonda çizim kelimenin yanına geçer. |
 | **Dil** | `lang` sorunun ve şıkların dilidir, varsayılanı `en`. Klavye ipucu arayüzün dilinde kalır. |
 | **Sonuç sunucudaysa** | `answer` verilmez. Şık "Checking…" der, sonuç gelince `flow.resolve` çağrılır. |
 | **Birlikte çalışma** | `useAnswerFlow` sonucunu hem buna hem FeedbackBar’a verin. İkisi aynı anda, doğru sırayla oynar. |
@@ -318,7 +320,7 @@ export default function Example() {
 | `onChoose` | `(value: string) => void` |  | Şıkka basılınca değeriyle çalışır. |
 | `onResult` | `(attempts: number, correct: boolean) => void` |  | Soru bitince bir kez. |
 | `layout` | `'list' \| 'grid'` | `'list'` | Görselli şıkta yan yana durur, dar kapta ikişer iner. |
-| `size` | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `size` | `'lg' \| 'xl' \| 'fill'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. `fill` telefonda sorudan ve alttaki çubuktan kalan yeri doldurur: yer darsa çizimler küçülür, dört kart kaydırmadan görünür. Kabı esnek bir dikey dizidir (`Stack grow`). |
 | `answer` | `string` |  | Doğru şık. Sonuç sunucudan geliyorsa verilmez; o zaman `resolve` çağrılır. |
 | `hasHint` | `boolean` |  | Bu soruda ipucu var mı? Yoksa ikinci yanlışta da yeniden dinlenir. |
 | `hintAfter` | `number` |  | İpucunun geldiği yanlış sayısı. |

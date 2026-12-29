@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated';
 import { AnswerOptionTexts, letterWidth, longestWord, useMessages, type AnswerOptionProps as CoreAnswerOptionProps } from '@ds/core';
 import { wordSources } from '@ds/art/native';
 import { CheckIcon, NotYetIcon } from '@ds/icons';
-import { useWideItem } from '../internal/container.tsx';
+import { useShort, useWideItem } from '../internal/container.tsx';
 import { imageSource } from '../internal/image-source.ts';
 import { Lit, useLitTokens } from '../internal/lit.tsx';
 import { Mark } from '../internal/Mark.tsx';
@@ -12,6 +12,7 @@ import { animate, fade } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { PictureContext } from '../internal/picture.ts';
 import { PressBox } from '../internal/press.tsx';
+import { useFilled } from '../internal/room.tsx';
 import { SettledContext } from '../internal/settled.ts';
 import { StateLayer } from '../internal/StateLayer.tsx';
 import { useTextScale } from '../internal/text-scale.ts';
@@ -48,8 +49,14 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
   // Çizimin enini grup verir. Tek başına duran kart kendini ölçer: iç genişliği yazısının satırıdır.
   const given = use(PictureContext);
   const [room, setRoom] = useState(0);
-  const picture = grid ? (given ?? pictureSizeIn(room, token)) : token.artSize;
   const image = source !== undefined ? imageSource(source) : word && wordSources[word];
+  // Yatay telefon: çizim kelimenin yanına geçer, iki sıra kart ilk ekrana sığar. Uzun kelime altına iner, bölünmez.
+  const lying = useShort() && grid && image !== undefined;
+  // Boyu kabından gelen kart: kelimeden kalan yer çizimindir.
+  const fills = size === 'fill' && grid && !lying;
+  const { width: across = token.pictureWide, height = 0, ref: place, onLayout } = useFilled(fills);
+  const most = Math.min(across, token.pictureWide);
+  const picture = fills ? Math.max(token.pictureLeast, Math.min(height, most)) : lying ? token.pictureLeast : grid ? (given ?? pictureSizeIn(room, token)) : token.artSize;
 
   return (
     <PressBox
@@ -72,12 +79,13 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
           gap: token.gap,
           minHeight: token.height[size],
           paddingHorizontal: token.padding - line,
-          paddingVertical: (grid ? token.picturePadding : token.paddingBlock) - line,
+          paddingVertical: (grid && !lying ? token.picturePadding : token.paddingBlock) - line,
+          paddingBottom: (fills ? t.inner.md : grid && !lying ? token.picturePadding : token.paddingBlock) - line,
           borderWidth: line,
           borderColor: status === 'disabled' ? token.border.disabled : token.border.default,
           backgroundColor: status === 'disabled' ? token.fill.disabled : token.fill.default,
         },
-        grid && [styles.tile, image !== undefined && styles.top],
+        lying ? styles.top : grid && [styles.tile, image !== undefined && !fills && styles.top],
         wideItem,
         style,
       ]}
@@ -86,16 +94,19 @@ export function AnswerOption({ value, label, status = 'idle', onChoose, word, so
         <StateLayer visible={status !== 'idle' && status !== 'disabled'} {...state} radius={token.radius} boxLine={line} settled={settled} />
         {image && (
           // Bekleyen kart renksizdir: çizim renkli bir lekenin üstünde durur, krem parçaları silinmez.
-          <View style={[styles.art, source === undefined && !found && !missed && { borderRadius: t.radius.full, backgroundColor: t.surface.picture }]}>
-            <Image source={image} style={{ width: picture, height: picture, maxWidth: '100%' }} resizeMode="contain" accessible={false} />
+          <View ref={place} onLayout={onLayout} style={[styles.art, fills && [styles.rest, { minHeight: token.pictureLeast, maxHeight: most }]]}>
+            {/* Ölçülen kutuyu çizim uzatmaz: yer daralınca kutu da daralır. */}
+            <View style={[fills && styles.free, source === undefined && !found && !missed && { borderRadius: t.radius.full, backgroundColor: t.surface.picture }]}>
+              <Image source={image} style={{ width: picture, height: picture, maxWidth: '100%' }} resizeMode="contain" accessible={false} />
+            </View>
           </View>
         )}
         {/* Sonuç yazının yanına sığmazsa alta iner, uzun kelime onun için bölünmez. */}
         <View
           onLayout={grid && given === null ? ({ nativeEvent }) => setRoom(nativeEvent.layout.width) : undefined}
-          style={grid ? styles.caption : [styles.label, { width: Math.max(LABEL, longestWord(label) * letterWidth * token.type.fontSize) * grown }]}
+          style={lying ? styles.word : grid ? styles.caption : [styles.label, { width: Math.max(LABEL, longestWord(label) * letterWidth * token.type.fontSize) * grown }]}
         >
-          <Text accessibilityLanguage={lang} style={[token.type, { color: t.text.default }, grid && styles.center]}>
+          <Text accessibilityLanguage={lang} style={[token.type, { color: t.text.default }, grid && !lying && styles.center]}>
             {label}
           </Text>
         </View>
@@ -135,5 +146,7 @@ const styles = StyleSheet.create({
   center: { textAlign: 'center' },
   result: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
   art: { maxWidth: '100%' },
+  rest: { flexGrow: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
+  free: { position: 'absolute' },
   word: { flexShrink: 1 },
 });

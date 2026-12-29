@@ -1,5 +1,5 @@
-import { use, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Image, Pressable, StyleSheet, useWindowDimensions, View, type HostInstance, type LayoutChangeEvent } from 'react-native';
+import { use, useEffect, useEffectEvent, useMemo, useState } from 'react';
+import { AppState, Image, Platform, Pressable, StyleSheet, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 import LottieView from 'lottie-react-native';
 import { characterStages, isCharacterPose, shouldCharacterPlay, timing, CharacterStageTexts, useMessages, useCharacterStage, useMoment, useStore, type CharacterMotion, type CharacterStageProps as CoreCharacterStageProps } from '@ds/core';
@@ -16,7 +16,8 @@ import { animate, settleFrom, travel } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
 import { useCharacterTaken, useOrigin } from '../internal/origin.tsx';
 import { useMergedRef } from '../internal/refs.ts';
-import { inScene, SceneContext } from '../internal/scene.ts';
+import { useFilled } from '../internal/room.tsx';
+import { inScene, RoomContext, SceneContext } from '../internal/scene.ts';
 
 export interface CharacterStageProps extends CoreCharacterStageProps, NativeProps {}
 
@@ -152,10 +153,11 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
   const across = !full || shown === 'pass-by' || shown === 'peek-in' || (pose && widePoses.includes(pose)) ? 1 : 1 - 2 * trim.inline;
   // Kenardan bakan, karenin altından çıkar: altta kırpılacak pay yoktur.
   const down = full ? 1 - trim.peak - (shown === 'peek-in' ? 0 : trim.bottom) : 1;
-  const room = useRoom(fills);
+  const room = useFilled(fills);
+  const rest = use(RoomContext) ?? Infinity;
   const basis = wide ? 'wide' : 'narrow';
   // Kırpılan karede saydam pay yer tutmaz, figür kutusunu doldurur. Tam ekranda, kısa ekrana başlık ve buton da sığsın diye küçülür: ölçü karenin değil, pencerenin boyudur.
-  const tall = (tallest[basis] * window.height) / down;
+  const tall = Math.min(tallest[basis] * window.height, rest) / down;
   const side = fills
     ? Math.min(sizes.fill, (share[basis] * (room.width ?? window.width)) / across, room.height === undefined ? tall : room.height / down)
     : Math.min(sizes[size], size === 'xl' ? tall : Infinity);
@@ -218,7 +220,7 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
             role="button"
             aria-label={messages.greet}
             onPress={() => setGreeting({ asked, count: greets + 1 })}
-            style={[styles.fill, { borderRadius: t.radius.card }, full && !fills && { height: 'auto', bottom: t.space.xs }]}
+            style={[styles.fill, { borderRadius: t.radius.card }, full && { height: 'auto', bottom: t.space.xs }]}
           />
         )}
       </View>
@@ -226,24 +228,19 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
   );
 }
 
-/** Kalan yeri dolduran sahne kendi kutusunu ölçer. İlk kare de ölçülü çizilir, ölçü bilmeyen ortamda ekrandan tahmin edilir. */
-function useRoom(fills: boolean) {
-  const ref = useRef<HostInstance>(null);
-  const [room, setRoom] = useState<{ width?: number; height?: number }>({});
-  const take = (width: number, height: number) => setRoom((last) => (last.width === width && last.height === height ? last : { width, height }));
-  useLayoutEffect(() => {
-    const target = ref.current;
-    if (!fills || !target || !('getBoundingClientRect' in target)) return;
-    const { width, height } = target.getBoundingClientRect();
-    if (width > 0) take(width, height);
-  }, [fills]);
-  return { ...room, ref, onLayout: fills ? ({ nativeEvent: { layout } }: LayoutChangeEvent) => take(layout.width, layout.height) : undefined };
-}
-
 const styles = StyleSheet.create({
   box: { maxWidth: '100%' },
   /** Çizim düzene girmez: ayakları alt kenardadır, yer dar gelince kısalan odur. */
-  room: { alignSelf: 'stretch', flexGrow: 1, flexShrink: 1, flexBasis: 0, alignItems: 'center', justifyContent: 'flex-end' },
+  room: {
+    alignSelf: 'stretch',
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 0,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    // Telefonda taşan çizim yer tutmaz. Tarayıcıdaki önizlemede sayfayı yana kaydırırdı, bunu ancak söylenince yapmaz.
+    ...(Platform.OS === 'web' && ({ contain: 'layout' } as ViewStyle)),
+  },
   fill: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
   // Taşan saydam pay yanındaki butonun üstüne gelebilir: çizim dokunuşu tutmaz.
   view: { position: 'absolute', left: 0, right: 0, overflow: 'hidden', pointerEvents: 'none' },

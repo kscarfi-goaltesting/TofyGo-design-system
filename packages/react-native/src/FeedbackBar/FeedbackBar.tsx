@@ -11,7 +11,7 @@ import { Icon } from '../Icon/Icon.tsx';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
 import { announce, moveFocus } from '../internal/announce.ts';
-import { ContainerScope, useAtLeast, useContainer } from '../internal/container.tsx';
+import { ContainerScope, useAtLeast, useContainer, useShort } from '../internal/container.tsx';
 import { useDisplayType } from '../internal/font-line.ts';
 import { useInterrupt } from '../internal/interrupt.tsx';
 import { Leaving } from '../internal/leaving.tsx';
@@ -40,28 +40,36 @@ export function FeedbackBar({ keepSpace = false, testID, style, ref, ...content 
   const showsCharacter = hasCharacter && content.character !== false && (kind === 'correct' || kind === 'not-yet');
   const [roomy, setRoomy] = useState(showsCharacter);
   if (kind !== null && roomy !== showsCharacter) setRoomy(showsCharacter);
-  const { rise, room } = t.feedbackBar.character;
+  const { gap, padding: tallPadding, paddingShort, character: { rise, room } } = t.feedbackBar;
   const insets = use(SafeAreaInsetsContext);
-  const { padding } = t.feedbackBar;
+  const container = useContainer();
+  const short = useShort();
+  const padding = short ? paddingShort : tallPadding;
+  // Dar kapta buton alt satırdadır.
+  const action = short || container.reached.includes('md') ? 0 : gap + t.size.control.lg;
   // Karakterin başına yer: ekranın altındaki yuvada SafeAreaScreen bırakır, başka yerde çubuğun kendisi. Son şık başın arkasında kalmaz.
   // Çubuk kapalıyken yalnızca `keepSpace` ister: boş duran yer kısa telefonda ekranı kaydırırdı.
-  const leaveHeadroom = use(BarContext)?.leaveHeadroom;
+  const { leaveHeadroom, leaveRoom } = use(BarContext) ?? {};
   const above = leaveHeadroom ? 0 : t.space.md;
   const tall = keepSpace || (isMounted && roomy);
   useLayoutEffect(() => {
     leaveHeadroom?.(tall);
     return () => leaveHeadroom?.(false);
   }, [leaveHeadroom, tall]);
-  // Kapalıyken de yerini tutar: tek satırlık çubuğun boyu kadar.
-  const space = keepSpace && { minHeight: above + padding + room + Math.max(padding, insets?.bottom ?? 0) + t.lineWidth.divider };
-  const container = useContainer();
-  if (!isMounted) return space ? <View style={[styles.space, space]} /> : null;
+  // Kapalıyken de yerini tutar. Ekranın altındaki yuvada bu yeri de ekran bırakır.
+  const space = keepSpace ? above + padding + room + action + Math.max(padding, insets?.bottom ?? 0) + t.lineWidth.divider : 0;
+  const empty = isMounted ? 0 : space;
+  useLayoutEffect(() => {
+    leaveRoom?.(empty);
+    return () => leaveRoom?.(0);
+  }, [leaveRoom, empty]);
+  if (!isMounted) return empty && !leaveRoom ? <View style={[styles.space, { minHeight: empty }]} /> : null;
   return (
     // Alttan gelen çubuk ekranı uzatmasın diye taşan kısmı kesilir. Karakterin başı çubuğun üst kenarından taşar: kesilen kutu onun kadar yukarı uzanır, dokunuşu geçirir.
     <View
       ref={ref}
       onLayout={container.onLayout}
-      style={[styles.clip, roomy && { marginTop: above - rise, paddingTop: rise }, space && { minHeight: space.minHeight + (roomy ? rise - above : 0), justifyContent: 'flex-end' }, style]}
+      style={[styles.clip, roomy && { marginTop: above - rise, paddingTop: rise }, space > 0 && { minHeight: space + (roomy ? rise - above : 0), justifyContent: 'flex-end' }, style]}
     >
       <ContainerScope reached={container.reached}>
         <Animated.View testID={testID} aria-hidden={phase === 'closing'} style={[phase === 'closing' && [styles.closing, animate([slideDown, t.motion.close], [fadeOut, t.motion.fade])]]}>
@@ -84,7 +92,7 @@ const Panel = memo(
     const titleType = useDisplayType(t.type.card.narrow);
     const window = useWindowDimensions();
     // Yatay telefon: çubuk tek satıra iner ve incelir, içeriğe yer kalır.
-    const short = window.height <= t.breakpoint.sm && window.width >= t.breakpoint.sm;
+    const short = useShort();
     const spacious = useAtLeast('md');
     const vast = useAtLeast('xl');
     const wide = spacious || short;
@@ -116,20 +124,38 @@ const Panel = memo(
     }, [kind]);
     useInterrupt(!settled, () => setSettled(true));
 
-    if (!kind) return null;
-    const { title, action: label } = feedbackWords(messages, { ...content, kind });
     const token = t.feedbackBar;
-    const turn = answerTimeline(kind).steps.find((step) => step.part === 'character');
-    const delay = t.delay.answer;
     const padding = short ? token.paddingShort : token.padding;
     const { size: figure, share } = token.character;
-    // En küçük boyun altına inmez, orada yüzü okunmaz.
-    const side = Math.max(t.characterStage.size.sm, Math.min(figure[vast ? 'beside' : spacious ? 'wide' : 'narrow'], share[vast ? 'beside' : 'inRow'] * window.height));
     const motion = hasCharacter && character && (kind === 'correct' || kind === 'not-yet') ? kind : null;
     const { room } = token.character;
+    const drop = wide ? 0 : token.gap;
     const trim = motion && characterMotions[motion].trim;
+    const row = across ?? window.width;
+    const words = token.textRoom * textScale(t.type.card.narrow.fontSize, window.fontScale);
+    const body = trim ? 1 - trim.start - trim.end : 0;
+    // Dar kapta cümle iki satırda kalsın diye küçülür. En küçük boyun altına inmez, orada yüzü okunmaz.
+    const side = Math.max(t.characterStage.size.sm, Math.min(figure[vast ? 'beside' : spacious ? 'wide' : 'narrow'], share[vast ? 'beside' : 'inRow'] * window.height, trim ? (row - words) / body : Infinity));
+    // En küçük boyda söze yer kalmıyorsa karakter kenar payına girer. O pay da yetmiyorsa yerinde durur.
+    const lack = side * body + words - row;
     // Satırın iki yanında yer kalıyorsa karakter oraya çıkar: şıkların önünde durmaz, cümle içerikle aynı hizada başlar.
-    const aside = trim && spacious ? Math.min(side * (1 - trim.start - trim.end) + token.gap, Math.max(0, ((across ?? window.width) - most) / 2 - t.space.md)) : 0;
+    const aside = !trim ? 0 : spacious ? Math.min(side * body + token.gap, Math.max(0, (row - most) / 2 - t.space.md)) : lack > 0 && lack <= t.space.sm ? lack : 0;
+    // Basılan şık karakterin arkasında kalıyorsa ekran onu çıkarır, kalmıyorsa kımıldamaz.
+    const report = useEffectEvent(() => {
+      const start = Math.max(place?.side ?? token.padding, insets?.left ?? 0, (row - most) / 2);
+      place?.onOpen?.(trim ? { over: side * (1 - trim.top - trim.bottom) - room - drop - padding - t.lineWidth.divider, right: start - aside + side * body } : { over: 0, right: 0 });
+    });
+    const onOpen = place?.onOpen;
+    useEffect(() => {
+      if (!kind) return;
+      report();
+      return () => onOpen?.(null);
+    }, [kind, onOpen]);
+
+    if (!kind) return null;
+    const { title, action: label } = feedbackWords(messages, { ...content, kind });
+    const turn = answerTimeline(kind).steps.find((step) => step.part === 'character');
+    const delay = t.delay.answer;
     return (
       // Renk geldikten 100 ms sonra başlar.
       <Animated.View
@@ -150,10 +176,10 @@ const Panel = memo(
       >
         <View style={[styles.row, { gap: token.gap, maxWidth: most }, !wide && styles.wrap]}>
           {motion && trim && turn && (
-            // Karenin saydam payı kırpılır: ayaklar satıra basar, gövde butonla aynı hizada başlar. Kalan boy yukarı taşar.
+            // Karenin saydam payı kırpılır: ayaklar satıra basar, gövde butonla aynı hizada başlar. Kalan boy yukarı taşar. Dar kapta alttaki butonun kenarına basar.
             // Cevap anında tek ses vardır, sonucunki: karakter susar.
             <PlayerContext value={null}>
-              <CharacterStage motion={motion} delay={turn.start} alt="" style={{ alignSelf: 'flex-end', marginTop: room - side * (1 - trim.bottom), marginBottom: -side * trim.bottom, marginLeft: -aside - side * trim.start, marginRight: -side * trim.end, flexShrink: 0, width: side }} />
+              <CharacterStage motion={motion} delay={turn.start} alt="" style={{ alignSelf: 'flex-end', marginTop: room + drop - side * (1 - trim.bottom), marginBottom: -side * trim.bottom - drop, marginLeft: -aside - side * trim.start, marginRight: -side * trim.end, flexShrink: 0, width: side }} />
             </PlayerContext>
           )}
           {/* Sınır yazıyla birlikte büyür: büyük yazıda cümle kelime kelime inmez, karakterin altına geçer. */}

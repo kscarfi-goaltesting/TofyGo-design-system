@@ -12,7 +12,20 @@
   position: relative;
   aspect-ratio: var(--_ratio);
   border-radius: var(--ds-image-radius-card);
-  background-color: var(--ds-image-fill);
+}
+
+/* Sorudan ve şıklardan kalan yer resmindir. En çok sahnenin tamamı, en az buton kadardır; artan yer kartın altında kalır. */
+.ds-scene-card:where([data-size='fill']) {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.ds-scene-card:where([data-size='fill']) > .ds-scene-card__picture {
+  flex: 1 0 var(--ds-audio-button-size-lg);
+  max-block-size: calc(100cqi / var(--_ratio));
+  aspect-ratio: auto;
+  container: ds-scene / size;
 }
 
 /* Buton resmin alt köşesine oturur. */
@@ -29,6 +42,7 @@
   block-size: 100%;
   overflow: hidden;
   border-radius: inherit;
+  background-color: var(--ds-image-fill);
 }
 
 /*
@@ -98,5 +112,16 @@
     inline-size: 1px; /* token-dışı: görünmez, okuyucu için sıfır olamaz */
     overflow: hidden;
     clip-path: inset(50%);
+  }
+}
+
+/* Oyuğa yer kalmadı: resim butonun yanına geçer. */
+@container ds-scene (max-height: 95px) { /* token-dışı: scene-card.min-height, koşulda token okunmaz */
+  .ds-scene-card__place {
+    margin-inline-start: calc(var(--ds-audio-button-size-lg) + var(--ds-audio-button-halo-lg));
+  }
+
+  .ds-scene-card__notch {
+    display: none;
   }
 }

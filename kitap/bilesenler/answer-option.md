@@ -147,6 +147,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | --- | --- | --- | --- | --- | --- |
 | **lg** | 56 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın | Çocuk |
 | **xl** | 64 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın |  |
+| **fill** | 56 px | 16 px | 16 px | 20 px kalın, yetişkinde 18 px kalın |  |
 
 ## Davranış
 
@@ -157,7 +158,7 @@ React Native sekmesi tarayıcıdaki önizlemedir, cihazdaki görünüm değildir
 | **Uzun yazı** | İkinci satıra iner, kutu uzar. Sonuç kelimesi yazının üstüne binmez. |
 | **Koyu tema** | Bekleyen şık koyudur. Sonuçlanan şıkkın ışığı yanar: zemini açık yeşil ya da açık sarı, yazısı koyu olur. |
 | **Denenmiş şık** | Bir daha seçilmez ama okunur. Öbür şıklar açık kalır. |
-| **Boylar** | `lg` 56 px, `xl` 64 px. İkisi de çocuk parmağı içindir. |
+| **Boylar** | `lg` 56 px, `xl` 64 px. İkisi de çocuk parmağı içindir. `fill` boyunu kabından alır, çizimli kartta kelimeden kalan yer çizimindir. |
 | **Dar kap** | Kabını doldurur. Sonuç kelimesi sığmazsa yazının altına iner, ikon yerinde kalır. |
 | **Boş hâl** | Yoktur: şıkkın her zaman bir yazısı vardır. Çizim verilmezse yeri kalmaz. |
 | **Hata hâli** | Yanlış seçim “Not yet” der ve sarı görünür. Kırmızı, çarpı ve ceza yoktur. |
@@ -321,7 +322,7 @@ export default function Example() {
 | `onChoose` | `(value: string) => void` |  | Şıkka basılınca değeriyle çalışır. |
 | `word` | `'letter' \| 'apple' \| 'backpack' \| 'ball' \| 'bench' \| 'bicycle' \| 'boots' \| 'bottle' \| 'bread' \| 'bus' \| 'camera' \| 'cheese' \| 'clock' \| 'flower' \| 'hat' \| 'ice-cream' \| 'key' \| 'lamp' \| 'map' \| 'orange' \| 'suitcase' \| 'tea' \| 'ticket' \| 'umbrella'` |  | Markanın hazır çizimi: `apple`. `source` verilirse o görünür. |
 | `source` | `ImageSource` |  | Uygulamanın görseli. |
-| `size` | `'lg' \| 'xl'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. |
+| `size` | `'lg' \| 'xl' \| 'fill'` | `'lg'` | Boy. Aynı ad bütün bileşenlerde aynı basamaktır. `fill` boyunu kabından alır: çizim karta kalan yer kadardır, en az 48 px. |
 | `layout` | `'list' \| 'grid'` | `'list'` | `grid` içinde çizim üstte, yazı altta durur. `AnswerGroup` kendisi verir. |
 | `lang` | `'en' \| 'tr'` | `'en'` | Şıkkın dili. Verilmezse `en`: öğretilen dil. |
 | `tabIndex` | `number` |  | Grubun tek Tab durağı. `AnswerGroup` kendisi verir. Yalnızca React. |
@@ -348,7 +349,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 <details>
 
-<summary>AnswerOption okur: 24 bileşen token'ı</summary>
+<summary>AnswerOption okur: 25 bileşen token'ı</summary>
 
 | Token | Değer | Bağlı olduğu |
 | --- | --- | --- |
@@ -370,6 +371,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 | `answer-option.height.xl` | 64 px | `size.control.xl` |
 | `answer-option.padding` | 16 px | `space.sm` |
 | `answer-option.padding-block` | 8 px | `inner.sm` |
+| `answer-option.picture-least` | 48 px | `ref.size.48` |
 | `answer-option.picture-padding` | 20 px | `inner.xl` |
 | `answer-option.picture-share` | 0.6 |  |
 | `answer-option.picture-size` | 96 px | `ref.size.96` |
@@ -379,7 +381,7 @@ Görünümü değiştirmek için kod değil, bu değerler değişir. Kaynak: `pa
 
 </details>
 
-Doğrudan okuduğu anlamsal değerler: `delay.answer` `line-width.control` `line-width.selected` `motion.fade` `text.default` `type.helper-strong`
+Doğrudan okuduğu anlamsal değerler: `delay.answer` `inner.md` `line-width.control` `line-width.selected` `motion.fade` `text.default` `type.helper-strong`
 
 ## Yakın bileşenler
 

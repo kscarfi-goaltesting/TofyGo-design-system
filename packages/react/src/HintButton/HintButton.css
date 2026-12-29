@@ -32,3 +32,15 @@
 .ds-hint-button__hint:where([data-phase='closing']) {
   animation: ds-fade-out var(--ds-motion-close) forwards;
 }
+
+/* Yatay telefon: karakter en küçük boyuna iner, ipucu sorunun altında ekrana sığar. */
+/* stylelint-disable-next-line media-query-no-invalid -- `token(...)` derlemede değerine döner, kural çözülmeden okur. */
+@media (min-width: token(breakpoint.sm)) and (max-height: token(breakpoint.sm)) {
+  .ds-hint-button__character {
+    --_side: var(--ds-character-stage-size-sm);
+  }
+
+  .ds-hint-button__character > .ds-character-stage {
+    inline-size: var(--_side);
+  }
+}

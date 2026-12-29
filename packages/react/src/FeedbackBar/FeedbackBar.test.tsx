@@ -49,16 +49,52 @@ function Question() {
 
 describe('FeedbackBar', () => {
   it('yerini tutan çubuk gelince içerik kaymaz, boş dururken dokunmayı engellemez', async () => {
-    await page.viewport(820, 1180);
-    const bar = (kind: 'correct' | null) => <FeedbackBar kind={kind} onAction={noop} keepSpace testID="bar" />;
-    const { getByTestId, update } = await render(bar(null));
-    const box = getByTestId('bar').element();
-    const empty = box.getBoundingClientRect().height;
-    expect(getComputedStyle(box).pointerEvents).toBe('none');
-    await update(bar('correct'));
-    await expect.element(getByTestId('bar').getByRole('button', { name: 'Next' })).toBeVisible();
-    expect(Math.abs(box.getBoundingClientRect().height - empty)).toBeLessThanOrEqual(1);
+    // Dar telefonda buton alt satırdadır, yatayda çubuk incedir: yeri hepsinde aynı tutulur.
+    for (const [width, height] of [[820, 1180], [390, 844], [360, 800], [844, 390]] as const) {
+      await page.viewport(width, height);
+      for (const kind of ['correct', 'not-yet'] as const) {
+        const bar = (now: typeof kind | null) => <FeedbackBar kind={now} onAction={noop} keepSpace testID="bar" />;
+        const { getByTestId, update, unmount } = await render(bar(null));
+        const box = getByTestId('bar').element();
+        const empty = box.getBoundingClientRect().height;
+        expect(getComputedStyle(box).pointerEvents).toBe('none');
+        // Sözün yazı tipi çubuk açılmadan iner: yedek yazıyla bir an üç satıra inip ekranı kaydırmaz.
+        const { content, fontFamily } = getComputedStyle(box, '::before');
+        expect(content).toMatch(/\w/);
+        await update(bar(kind));
+        await expect.element(getByTestId('bar').getByRole('button')).toBeVisible();
+        expect(fontFamily).toBe(getComputedStyle(box.querySelector('.ds-feedback-bar__title')!).fontFamily);
+        expect(Math.abs(box.getBoundingClientRect().height - empty), `${kind} ${width}`).toBeLessThanOrEqual(1);
+        await unmount();
+      }
+    }
     await page.viewport(390, 800);
+  });
+
+  it('basılan şık görünüyorsa ekran kımıldamaz; çubuğun ya da karakterin arkasında kalıyorsa üstüne çıkar', async () => {
+    // Şıkkın altı `end`dedir. Telefonda çubuk 666'da başlar, karakterin başı 616'dadır; yatayda karakter soldadır, şık sağda.
+    const Screen = ({ end, start = 0 }: { end: number; start?: number }) => {
+      const flow = useAnswerFlow({ answer: 'cat' });
+      return (
+        <SafeAreaScreen width="wide" scroll footer={<FeedbackBar kind={flow.feedback} onAction={noop} />}>
+          <div style={{ minBlockSize: 1200, paddingBlockStart: end - 24 - 128, paddingInlineStart: `${start}%` }}>
+            <AnswerGroup label="Which one is a cat?" options={options} flow={flow} />
+          </div>
+        </SafeAreaScreen>
+      );
+    };
+    for (const [width, height, end, start, moves] of [[390, 844, 626, 0, false], [390, 844, 660, 0, hasCharacter], [390, 844, 700, 0, true], [844, 390, 296, 50, false]] as const) {
+      await page.viewport(width, height);
+      const { getByRole, unmount } = await render(<Screen end={end} start={start} />, { motion: 'reduce' });
+      window.scrollTo(0, 0);
+      const dog = getByRole('radio', { name: 'a dog' });
+      expect(Math.round(dog.element().getBoundingClientRect().bottom)).toBe(end);
+      await dog.click();
+      await expect.element(getByRole('button', { name: 'Listen' })).toHaveFocus();
+      expect(window.scrollY > 0, `${width} ${end}`).toBe(moves);
+      await unmount();
+    }
+    await page.viewport(390, 844);
   });
 
   it('sığan ekranda sayfa uzamaz: boş duran çubuk kaydırma çubuğu çıkarmaz', async () => {
@@ -247,8 +283,8 @@ describe('FeedbackBar', () => {
       expect(bottom - top).toBeGreaterThanOrEqual(96);
       expect(Math.abs(left - button.left)).toBeLessThanOrEqual(1);
       expect(top).toBeLessThan(container.querySelector('.ds-feedback-bar__panel')!.getBoundingClientRect().top);
-      // Ayaklar satıra basar: buton satırın hemen altındadır.
-      expect(Math.abs(bottom - (button.top - parseFloat(getComputedStyle(container.querySelector('.ds-feedback-bar__row')!).rowGap)))).toBeLessThanOrEqual(1);
+      // Ayaklar alttaki butonun kenarına basar.
+      expect(Math.abs(bottom - button.top)).toBeLessThanOrEqual(1);
     }
     const withCharacter = height();
     await update(<FeedbackBar kind="correct" character={false} onAction={noop} />);

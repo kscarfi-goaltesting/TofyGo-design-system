@@ -196,12 +196,16 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     await expectNoAxeProblems(container);
   });
 
-  it('kenara basan karakterin dokunma alanı bastığı karta değmez, odak halkası sahnenin yanlarında kesilmez', async () => {
-    const { container, getByRole } = await render(<CharacterStage motion="breathe" grounded interactive />);
+  it.each([
+    ['kenara basan', <CharacterStage motion="breathe" grounded interactive />],
+    ['kalan yeri dolduran', <div style={{ display: 'flex', flexDirection: 'column', blockSize: 400, inlineSize: 360 }}><CharacterStage motion="breathe" size="fill" interactive /></div>],
+  ])('%s karakterin dokunma alanı altındaki karta değmez, odak halkası sahnenin yanlarında kesilmez', async (_name, shown) => {
+    const { container, getByRole } = await render(shown);
     const stage = container.querySelector('.ds-character-stage')!.getBoundingClientRect();
     const greet = getByRole('button').element();
     const area = greet.getBoundingClientRect();
-    expect(area.top).toBeCloseTo(stage.top, 0);
+    expect(area.top).toBeGreaterThan(stage.top - 0.5);
+    expect(area.height).toBeGreaterThan(48);
     expect(stage.bottom - area.bottom).toBeCloseTo(8, 0);
     await userEvent.tab();
     expect(document.activeElement).toBe(greet);

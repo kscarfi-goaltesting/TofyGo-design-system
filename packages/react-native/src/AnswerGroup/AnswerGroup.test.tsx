@@ -2,6 +2,7 @@ import { Dimensions, StyleSheet } from 'react-native';
 import { fireEvent, userEvent } from '@testing-library/react-native';
 import { wordNames } from '@ds/art';
 import { useAnswerFlow } from '@ds/core';
+import { getTokens } from '@ds/tokens/native';
 import { render } from '../../test/render.tsx';
 import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
 import { Grid } from '../Grid/Grid.tsx';
@@ -32,6 +33,30 @@ function Question({ onNext }: { onNext?: () => void }) {
 }
 
 describe('AnswerGroup', () => {
+  (wordNames.length ? it : it.skip)('kalan yeri dolduran çizimli şıklarda çizim kutusu kadardır, 48 pikselin altına inmez; yatay telefonda kelimenin yanına geçer', async () => {
+    const { pictureLeast, pictureWide } = getTokens().answerOption;
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 390, height: 844, scale: 3, fontScale: 1 });
+    const things = [{ value: 'hat', label: 'hat', word: 'hat' }] as const;
+    const group = <AnswerGroup label="What do you need?" layout="grid" size="fill" options={things} answer="hat" testID="group" />;
+    const { getByRole, getByTestId, unmount } = await render(group);
+    const parts = () => getByRole('radio').queryAll((node) => typeof node.type === 'string');
+    const picture = () => StyleSheet.flatten(parts().find(({ props }) => props.source)!.props.style) as { width: number; height: number };
+    const place = () => parts().find(({ props }) => (StyleSheet.flatten(props.style) as { minHeight?: number } | undefined)?.minHeight === pictureLeast)!;
+    expect(getByTestId('group')).toHaveStyle({ flexGrow: 1 });
+    for (const [width, height, size] of [[131, 48, pictureLeast], [131, 97, 97], [131, 180, 131], [400, 400, pictureWide]] as const) {
+      await fireEvent(place(), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width, height } } });
+      expect(picture()).toMatchObject({ width: size, height: size });
+    }
+    // Dikey dizilişte çizim üstte, yatay telefonda solda.
+    expect(getByRole('radio')).toHaveStyle({ flexDirection: 'column' });
+    await unmount();
+    window.mockReturnValue({ width: 844, height: 390, scale: 3, fontScale: 1 });
+    const landscape = await render(group);
+    expect(landscape.getByRole('radio')).toHaveStyle({ flexDirection: 'row' });
+    expect(landscape.container.queryAll(({ props }) => props.source)[0]).toHaveStyle({ width: pictureLeast, height: pictureLeast });
+    window.mockRestore();
+  });
+
   it('ızgaranın gözünde bütün eni kaplar: şıklar yazıları kadar daralmaz', async () => {
     const { getByLabelText, getByRole } = await render(
       <Grid maxColumns={2} itemWidth="sm">

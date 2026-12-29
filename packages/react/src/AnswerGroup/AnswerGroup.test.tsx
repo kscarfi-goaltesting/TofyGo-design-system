@@ -1,5 +1,5 @@
 import { useAnswerFlow, type AnswerFlowOptions } from '@ds/core';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { FeedbackBar } from '../FeedbackBar/FeedbackBar.tsx';
@@ -21,6 +21,29 @@ const Question = (props: Omit<AnswerFlowOptions, 'answer'>) => {
 };
 
 describe('AnswerGroup', () => {
+  it('kalan yeri dolduran çizimli şıklar yere göre büyür ve küçülür; çizim 48 pikselin altına inmez, yatay telefonda kelimenin yanına geçer', async () => {
+    const things = ['umbrella', 'suitcase', 'hat', 'key'].map((value) => ({ value, label: value, source: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>' }));
+    const measure = async (room: number, inlineSize = 342) => {
+      const { container, unmount } = await render(
+        <div style={{ display: 'flex', flexDirection: 'column', inlineSize, blockSize: room }}>
+          <AnswerGroup label="It is raining. What do you need?" layout="grid" size="fill" options={things} answer="umbrella" />
+        </div>,
+      );
+      const [group, art, word] = ['.ds-answer-group', '.ds-answer-option__art', '.ds-answer-option__label'].map((part) => container.querySelector(part)!.getBoundingClientRect()) as [DOMRect, DOMRect, DOMRect];
+      const { objectFit } = getComputedStyle(container.querySelector('.ds-answer-option__art')!);
+      await unmount();
+      return { group: Math.round(group.height), art: Math.round(art.height), isWhole: objectFit === 'contain' && art.width >= art.height - 1, isBeside: art.right <= word.left };
+    };
+    await page.viewport(390, 844);
+    const [short, tall] = [await measure(100), await measure(342)];
+    expect(short).toMatchObject({ art: 48, isWhole: true, isBeside: false });
+    expect(tall).toMatchObject({ group: 342, isWhole: true, isBeside: false });
+    expect(tall.art).toBe(48 + (342 - short.group) / 2);
+    await page.viewport(844, 390);
+    expect(await measure(100, 386)).toMatchObject({ group: 144, art: 48, isWhole: true, isBeside: true });
+    await page.viewport(390, 844);
+  });
+
   it('ok tuşları yalnızca odağı taşır, Boşluk cevap verir', async () => {
     const onChoose = vi.fn();
     const { getByRole } = await render(<AnswerGroup label="Which one is a cat?" options={options} answer="cat" onChoose={onChoose} />);
