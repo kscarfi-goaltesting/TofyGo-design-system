@@ -91,6 +91,12 @@ const important = (output: string) => {
   const shown = new Set(failing.slice(0, 12).flatMap((index) => Array.from({ length: 14 }, (_, next) => index + next)));
   return [...lines.filter((_, index) => shown.has(index)), ...(shown.size ? ['…'] : []), ...lines.slice(shown.size ? -12 : -40)].map((line) => `    ${line.slice(0, 300)}`).join('\n');
 };
+/** Geçen adımın kaç şeye baktığı: betiklerin ve test koşucularının kendi özet satırları. Rapordaki sayılar buradan okunur. */
+const measured = (output: string) => {
+  const lines = output.trim().split('\n').map((line) => line.replace(/\x1b\[[0-9;]*m/g, '').trim());
+  const own = lines.filter((line) => /^(✓ [^:(]{1,40}: |\d[\d.]* öğe,|Tests:? +\d|# pass \d)/.test(line));
+  return (own.length ? own : lines.slice(-1).filter((line) => /^\d/.test(line))).map((line) => `\n    ${line.slice(0, 300)}`).join('');
+};
 for (const { id, what, run: commands, needsSite, separate } of chosen) {
   const started = performance.now();
   if (!commands.length) {
@@ -117,7 +123,7 @@ for (const { id, what, run: commands, needsSite, separate } of chosen) {
   writeFileSync(join(logs, `${id}.txt`), output);
   const seconds = ((performance.now() - started) / 1000).toFixed(0);
   if (code) failed.push(id);
-  console.log(code ? `✗ ${what} (${seconds} sn)\n${important(output)}` : `✓ ${what} (${seconds} sn)`);
+  console.log(code ? `✗ ${what} (${seconds} sn)\n${important(output)}` : `✓ ${what} (${seconds} sn)${measured(output)}`);
 }
 served?.close();
 console.log(failed.length ? `\n${failed.length} adım düştü: ${failed.join(', ')}. Günlükler: .gorsel/gunluk/` : `\n${chosen.length} adımın hepsi geçti.`);
