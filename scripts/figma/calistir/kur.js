@@ -1,0 +1,267 @@
+// Ağacı Figma düğümlerine çevirir. Bileşen kümesi de belge sayfası da bununla kurulur.
+const { icons, arts = {}, sets = {}, derived = [] } = data;
+/** Kurulan bileşen kümesi. Belge sayfasında yoktur. */
+let set;
+// Hesaplanan değerler: Figma iki değişkeni toplayamaz. Sonuç yazılır, hesabı açıklamada durur.
+{
+  const all = await figma.variables.getLocalVariableCollectionsAsync();
+  let box = all.find((c) => c.name === '4 Hesap');
+  if (derived.length && !box) {
+    box = figma.variables.createVariableCollection('4 Hesap');
+    box.renameMode(box.modes[0].modeId, 'Değer');
+    box.hiddenFromPublishing = true;
+  }
+  const own = new Map((await figma.variables.getLocalVariablesAsync('FLOAT')).map((v) => [v.name, v]));
+  for (const { name: key, value, formula } of derived) {
+    let v = own.get(key);
+    if (!v) {
+      v = figma.variables.createVariable(key, box, 'FLOAT');
+      v.scopes = [];
+      v.hiddenFromPublishing = true;
+      for (const platform of ['WEB', 'ANDROID', 'iOS']) v.setVariableCodeSyntax(platform, formula ? `calc(${formula})` : 'auto');
+    }
+    const text = formula ? `Hesap: ${formula}. Token değişince betik yeniden yazar.` : 'Ölçülen değer: kodda kaba ya da ekrana bakan bir formülden gelir, token değildir.';
+    if (v.description !== text) v.description = text;
+    if (v.valuesByMode[box.modes[0].modeId] !== value) v.setValueForMode(box.modes[0].modeId, value);
+  }
+}
+const definitions = () => set.componentPropertyDefinitions;
+const keyOf = (key) => Object.keys(definitions()).find((k) => k === key || k.startsWith(`${key}#`));
+const eq = (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b);
+const paints = new Map();
+const paintOf = async (key) => paints.get(key) ?? (paints.set(key, await paint(key)), paints.get(key));
+const partOf = async (id) => (await figma.getNodeByIdAsync(id)) ?? null;
+const padding = ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'];
+const strokes = ['strokeTopWeight', 'strokeRightWeight', 'strokeBottomWeight', 'strokeLeftWeight'];
+const radii = ['topLeftRadius', 'topRightRadius', 'bottomRightRadius', 'bottomLeftRadius'];
+const none = [[0], [0], [0], [0]];
+/** Değeri değişkene bağlar. Önceki değerle aynıysa dokunmaz. */
+const put = async (node, field, now, old) => {
+  if (eq(now, old)) return;
+  const [value, key] = now;
+  if (key) node.setBoundVariable(field, await variable(key));
+  else {
+    if (old?.[1]) node.setBoundVariable(field, null);
+    node[field] = value;
+  }
+};
+const putAll = async (node, fields, now, old) => {
+  for (const [i, field] of fields.entries()) await put(node, field, now[i], old?.[i]);
+};
+
+const make = {
+  F: () => figma.createFrame(),
+  R: () => figma.createRectangle(),
+  T: () => figma.createText(),
+};
+const colors = (await figma.variables.getLocalVariableCollectionsAsync()).find((c) => c.name === '2 Renk');
+const modeOf = (mode) => colors.modes.find((m) => m.name === (mode === 'dark' ? 'Koyu' : 'Açık')).modeId;
+const copies = new Map();
+const copyOf = async (t) => {
+  if (!copies.has(t.of)) {
+    const main = await partOf(sets[t.of]);
+    copies.set(t.of, { main, byName: new Map(main.type === 'COMPONENT_SET' ? main.children.map((c) => [c.name, c]) : []) });
+  }
+  const { main, byName } = copies.get(t.of);
+  if (main.type === 'COMPONENT') return main;
+  const found = byName.get(t.variant) ?? byName.get(`${t.variant}, state=default`);
+  if (!found) throw new Error(`${t.of} varyantı yok: ${t.variant}`);
+  return found;
+};
+const fillIn = (node, t) => {
+  const own = {};
+  const defs = node.componentProperties;
+  const at = (key) => Object.keys(defs).find((k) => k.startsWith(`${key}#`));
+  for (const [key, value] of Object.entries(t.texts ?? {})) if (at(key)) own[at(key)] = value;
+  for (const [key, value] of Object.entries(t.icons ?? {})) {
+    if (at(`${key}?`)) own[at(`${key}?`)] = true;
+    if (at(key)) own[at(key)] = icons[value];
+  }
+  for (const [key, value] of Object.entries(t.arts ?? {})) {
+    if (at(`${key}?`)) own[at(`${key}?`)] = true;
+    if (at(key)) own[at(key)] = arts[value];
+  }
+  if (Object.keys(own).length) node.setProperties(own);
+  // Kopyanın özellikleri dıştaki bileşenin panelinde de görünür. Yalnızca bileşenin içinde olur.
+  if (set) node.isExposedInstance = true;
+};
+/** Dönmüş çizimin sol üst köşesi: ortası yerinde kalır. */
+const turned = ([x, y, w, h], degrees) => {
+  const a = (degrees * Math.PI) / 180;
+  return [x + w / 2 - (Math.cos(a) * w) / 2 + (Math.sin(a) * h) / 2, y + h / 2 - (Math.sin(a) * w) / 2 - (Math.cos(a) * h) / 2];
+};
+/** Boyu değişkenden gelen kutu: önce sabit olur, sonra bağlanır. */
+const fixed = async (node, axis, field, now, old) => {
+  if (eq(now, old)) return;
+  node[`layoutSizing${axis}`] = 'FIXED';
+  await put(node, field, now, old);
+};
+/** Satır içindeki kod kalın ve bağlantı rengindedir: markanın kod yazısı yoktur. */
+const codeRange = async (node, from, to, style) => {
+  const strong = textStyles.get({ body: 'body-strong', helper: 'helper-strong' }[style] ?? style);
+  await figma.loadFontAsync(strong.fontName);
+  await node.setRangeTextStyleIdAsync(from, to, strong.id);
+  node.setRangeFills(from, to, [await paintOf('text/link')]);
+};
+/** Düğümü `t` hâline getirir. `o` düğümün bugünkü hâlidir; yalnızca değişen yazılır. */
+async function dress(node, t, o, root = false) {
+  const has = (key) => !o || !eq(t[key], o[key]);
+  if (t.t === 'F' || t.t === 'R') {
+    if (!o) node.resize(Math.max(t.b[2], 0.01), Math.max(t.b[3], 0.01));
+    if (has('fill')) node.fills = t.fill ? [await paintOf(t.fill)] : [];
+    if (has('stroke')) node.strokes = t.stroke ? [await paintOf(t.stroke)] : [];
+    if (t.stroke) {
+      if (!o) node.strokeAlign = t.n === 'focus-ring' ? 'OUTSIDE' : 'INSIDE';
+      await putAll(node, strokes, t.sw, o?.sw);
+    }
+    if (t.rad || o?.rad) await putAll(node, radii, t.rad ?? none, o ? (o.rad ?? none) : undefined);
+  }
+  if (t.t === 'F' && has('mode') && (t.mode || o)) {
+    if (t.mode) node.setExplicitVariableModeForCollection(colors, modeOf(t.mode));
+    else node.clearExplicitVariableModeForCollection(colors);
+  }
+  if (t.t === 'C' && (has('variant') || has('texts') || has('icons'))) {
+    if (o && has('variant')) node.swapComponent(await copyOf(t));
+    fillIn(node, t);
+  }
+  if (t.t === 'F') {
+    if (has('lay')) node.layoutMode = t.lay === 'H' ? 'HORIZONTAL' : 'VERTICAL';
+    if (!o) {
+      // CSS iç payı kenarın içinden sayar; pay token'a eksiksiz bağlansın diye kenar yerleşime katılmaz.
+      node.strokesIncludedInLayout = false;
+      node.primaryAxisSizingMode = 'AUTO';
+      node.counterAxisSizingMode = 'AUTO';
+    }
+    if (has('wrap') && (t.wrap || o)) node.layoutWrap = t.wrap ? 'WRAP' : 'NO_WRAP';
+    await putAll(node, padding, t.pad ?? none, o ? (o.pad ?? none) : undefined);
+    if (t.gap || o?.gap) await put(node, 'itemSpacing', t.gap ?? [0], o?.gap);
+    if (t.cgap) await put(node, 'counterAxisSpacing', t.cgap, o?.cgap);
+    if (has('main')) node.primaryAxisAlignItems = t.main ?? 'MIN';
+    if (has('cross')) node.counterAxisAlignItems = t.cross ?? 'MIN';
+    if (has('clip')) node.clipsContent = !!t.clip;
+  }
+  if (t.t === 'T') {
+    if (has('style')) await styled(node, t.style);
+    if (has('text')) node.characters = t.text;
+    if (has('fill') && t.fill) node.fills = [await paintOf(t.fill)];
+    for (const [from, to] of t.codes ?? []) await codeRange(node, from, to, t.style);
+    if (t.list) {
+      node.setRangeListOptions(0, t.text.length, { type: t.list });
+      if (t.gap) await put(node, 'paragraphSpacing', t.gap);
+    }
+    if (has('align') && (t.align || o)) node.textAlignHorizontal = t.align ?? 'LEFT';
+    if (has('deco') && (t.deco || o)) node.textDecoration = t.deco ? 'UNDERLINE' : 'NONE';
+    if (has('lines') && t.lines) {
+      node.textTruncation = 'ENDING';
+      node.maxLines = t.lines;
+    }
+  }
+  if ((t.t === 'I' || t.t === 'A') && has('fill') && t.fill) for (const shape of node.findAll((n) => n.type === 'VECTOR' && (t.t === 'A' || n.name === 'shape'))) shape.fills = [await paintOf(t.fill)];
+  if (t.op || o?.op) await put(node, 'opacity', t.op ?? [1], o?.op);
+  // Boyut kuralı
+  if (root) {
+    // Kabını dolduran bileşen Figma'da sabit enle başlar; örneği "Fill" yapılır.
+    if (t.w?.[1]) await fixed(node, 'Horizontal', 'width', t.w, o?.w);
+    else if (has('sh')) node.layoutSizingHorizontal = t.sh === 'HUG' ? 'HUG' : 'FIXED';
+    if (t.h?.[1]) await fixed(node, 'Vertical', 'height', t.h, o?.h);
+    else if (has('sv')) node.layoutSizingVertical = t.sv;
+  } else {
+    if (!o) node.name = t.n;
+    if (t.abs && has('abs')) {
+      node.layoutPositioning = 'ABSOLUTE';
+      node.constraints = { horizontal: t.abs[0], vertical: t.abs[1] };
+    }
+    if (t.t === 'T') {
+      if (has('sh') || !o) {
+        const fill = t.sh === 'FILL' && !t.abs;
+        node.textAutoResize = fill || t.sh === 'FILL' ? 'HEIGHT' : 'WIDTH_AND_HEIGHT';
+        if (fill) node.layoutSizingHorizontal = 'FILL';
+        else if (o && !t.abs) node.layoutSizingHorizontal = 'HUG';
+      }
+    } else if (t.t === 'S') {
+      if (!o) {
+        node.resize(Math.max(t.b[2], 1), Math.max(t.b[3], 1));
+        node.layoutMode = 'VERTICAL';
+        node.layoutSizingHorizontal = t.sh;
+        node.layoutSizingVertical = 'HUG';
+        node.fills = [];
+      }
+    } else if (t.t === 'C') {
+      if (has('sh')) node.layoutSizingHorizontal = t.sh;
+    } else if (t.t === 'F') {
+      if (t.w?.[1]) await fixed(node, 'Horizontal', 'width', t.w, o?.w);
+      else if (has('sh')) node.layoutSizingHorizontal = t.abs && t.sh === 'FILL' ? 'FIXED' : t.sh;
+      if (t.h?.[1]) await fixed(node, 'Vertical', 'height', t.h, o?.h);
+      else if (has('sv') && t.t === 'F') node.layoutSizingVertical = t.sv;
+    } else if (t.sh === 'FILL' && t.sv === 'FILL') {
+      if (!o) {
+        node.layoutSizingHorizontal = 'FILL';
+        node.layoutSizingVertical = 'FILL';
+      }
+    } else if (t.t !== 'R') {
+      if (has('w') && !t.w?.[1]) node.resize(t.w[0], t.h[0]);
+      if (t.w?.[1]) await put(node, 'width', t.w, o?.w);
+      if (t.h?.[1]) await put(node, 'height', t.h, o?.h);
+    }
+  }
+  for (const [key, field] of [['minW', 'minWidth'], ['maxW', 'maxWidth'], ['minH', 'minHeight'], ['maxH', 'maxHeight']])
+    if (t[key]) await put(node, field, t[key], o?.[key]);
+    else if (o?.[key]) {
+      if (o[key][1]) node.setBoundVariable(field, null);
+      node[field] = null;
+    }
+}
+async function build(t, parent, owner) {
+  let node;
+  if (t.t === 'S') {
+    // Aynı adlı slot kümede bir özelliktir: yeni açılan özellik kapatılır, düğüm var olana bağlanır.
+    const key = set && keyOf(t.of);
+    node = owner.createSlot();
+    if (key) {
+      const own = node.componentPropertyReferences.slotContentId;
+      node.componentPropertyReferences = { slotContentId: key };
+      if (own !== key && definitions()[own]) set.deleteComponentProperty(own);
+    }
+  } else if (t.t === 'C') node = (await copyOf(t)).createInstance();
+  else if (t.t === 'I' || t.t === 'A') {
+    const id = t.t === 'I' ? icons[t.of] : arts[t.of];
+    const main = id && (await partOf(id));
+    if (!main) throw new Error(`parça yok: ${t.t} ${t.of}`);
+    node = main.createInstance();
+  } else node = make[t.t]();
+  parent.appendChild(node);
+  await dress(node, t);
+  for (const kid of t.k ?? []) await build(kid, node, owner);
+  // Kopyanın yuvasına içerik: yuvada zaten duran örnek boşluk önce kalkar.
+  for (const [key, kids] of Object.entries(t.slots ?? {})) {
+    const slot = node.findOne((n) => n.type === 'SLOT' && n.name === key);
+    if (!slot) throw new Error(`${t.of}: "${key}" yuvası yok`);
+    for (const kid of kids) await build(kid, slot, owner);
+  }
+  return node;
+}
+async function patch(node, t, o, root) {
+  await dress(node, t, o, root);
+  for (const [i, kid] of (t.k ?? []).entries()) await patch(node.children[i], kid, o.k[i]);
+}
+const pairs = (node, t, list = []) => {
+  list.push([node, t]);
+  (t.k ?? []).forEach((kid, i) => pairs(node.children[i], kid, list));
+  return list;
+};
+/** Akışın dışındakiler kökün son boyuna göre yerleşir. */
+const place = (node, t) => {
+  for (const [i, kid] of (t.k ?? []).entries()) {
+    const n = node.children[i];
+    if (kid.abs) {
+      const tall = kid.t === 'R' || (kid.t === 'F' && kid.abs[1] === 'STRETCH' && !kid.h?.[1]);
+      if (tall && kid.t === 'F') n.layoutSizingVertical = 'FIXED';
+      if (tall || (kid.abs[0] === 'STRETCH' && !kid.w?.[1] && kid.t !== 'T')) n.resize(Math.max(kid.b[2], 0.01), tall ? Math.max(kid.b[3], 0.01) : n.height);
+      if (kid.turn) n.rotation = -kid.turn;
+      const [x, y] = kid.turn ? turned(kid.b, kid.turn) : kid.b;
+      n.x = x - t.b[0];
+      n.y = y - t.b[1];
+    }
+    place(n, kid);
+  }
+};

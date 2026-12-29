@@ -20,4 +20,26 @@ HTMLElement.prototype.focus = function (options) {
   const example = exampleOf(this);
   if (!example || example === touched) focus.call(this, options);
 };
+
+/**
+ * Çerçevedeki örnek, kişi ona dokunmadan dışındaki sayfayı da kaydırmaz: tarayıcı `scrollIntoView` ile bütün üst sayfaları kaydırır.
+ * Sayfanın kendi içindeki örnekleri `doc/still.ts` tutar.
+ */
+if (framed && window.parent !== window) {
+  const { scrollIntoView } = Element.prototype;
+  Element.prototype.scrollIntoView = function (this: Element, ...how) {
+    if (touched) return scrollIntoView.apply(this, how);
+    let page: Window;
+    let at: { left: number; top: number };
+    try {
+      page = window.parent;
+      at = { left: page.scrollX, top: page.scrollY };
+    } catch {
+      // Başka sitedeki sayfanın yeri okunamaz ve geri konamaz: örnek hiç kaymaz.
+      return;
+    }
+    scrollIntoView.apply(this, how);
+    page.scrollTo({ ...at, behavior: 'instant' });
+  };
+}
 export {};

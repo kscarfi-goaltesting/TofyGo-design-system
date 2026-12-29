@@ -33,6 +33,8 @@ export interface TokenRecord {
   file: string;
   /** Doğrudan gösterdiği token, mod başına */
   alias: Record<ModeKey, string | undefined>;
+  /** Birleşik token'ın parçalarının gösterdiği token'lar: `{ duration: 'ref.duration.60' }`. Yazı ve hareket birleşiktir. */
+  parts?: Record<ModeKey, Record<string, string>>;
   values: Record<ModeKey, unknown>;
   dependsOn: 'none' | 'color' | 'audience';
   /** Ölçü yazıyla birlikte büyür. Native tarafında `fontScale` ile çarpılır. */
@@ -256,10 +258,13 @@ export async function loadTokens({ brand = defaultBrand, overrides = {}, writeRe
     const layer: TokenLayer = id.startsWith('ref.') ? 'ref' : file.startsWith('component/') || (file === 'üretilen' && !/^(size|radius|type)\./.test(id)) ? 'component' : 'semantic';
     const values = {} as TokenRecord['values'];
     const alias = {} as TokenRecord['alias'];
+    const parts = {} as NonNullable<TokenRecord['parts']>;
     for (const [key, set] of perMode) {
       const [color, audience] = key.split('|') as [ColorMode, Audience];
       values[key] = settle(set[id]?.$value, set, id);
       alias[key] = aliasOf(rawOf(id, color, audience)?.$value);
+      const composite = rawOf(id, color, audience)?.$value;
+      if (isObject(composite)) parts[key] = Object.fromEntries(Object.entries(composite).flatMap(([part, v]) => (aliasOf(v) ? [[part, aliasOf(v)!]] : [])));
     }
     const text = (key: ModeKey) => JSON.stringify(values[key]);
     const byColor = colorModes.some((c) => audiences.some((a) => text(`${c}|${a}`) !== text(`light|${a}`)));
@@ -269,7 +274,7 @@ export async function loadTokens({ brand = defaultBrand, overrides = {}, writeRe
     const description = source?.$description as string | undefined;
     const withText = isObject(source?.$extensions) && source.$extensions[TEXT_EXTENSION] === true;
     if (withText && first.$type !== 'dimension') throw new TokenError(`"${id}": "${TEXT_EXTENSION}" yalnızca ölçüde kullanılır.`);
-    tokens.push({ id, type: first.$type, layer, ...(description ? { description } : {}), file, alias, values, dependsOn: byColor ? 'color' : byAudience ? 'audience' : 'none', ...(withText ? { withText } : {}), ...(nativeFiles.has(file) || (isObject(source?.$extensions) && source.$extensions[PLATFORM_EXTENSION] !== undefined) ? { outOfCss: true } : {}) });
+    tokens.push({ id, type: first.$type, layer, ...(description ? { description } : {}), file, alias, ...(Object.keys(parts).length ? { parts } : {}), values, dependsOn: byColor ? 'color' : byAudience ? 'audience' : 'none', ...(withText ? { withText } : {}), ...(nativeFiles.has(file) || (isObject(source?.$extensions) && source.$extensions[PLATFORM_EXTENSION] !== undefined) ? { outOfCss: true } : {}) });
   }
   const byId = new Map(tokens.map((t) => [t.id, t]));
   checkLayers(tokens, byId, rawOf);

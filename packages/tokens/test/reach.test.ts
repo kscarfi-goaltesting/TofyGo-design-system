@@ -86,7 +86,7 @@ for (const [what, file, raw, value] of cases)
 
     const rows = (table: TokenTable) => new Map((JSON.stringify(figmaOf(table)).match(/\{"name":"[^"]+","type":"[^"]*".*?\}\}/g) ?? []).map((row) => [/"name":"([^"]+)"/.exec(row)![1]!, row.replace(/"description":"(?:[^"\\]|\\.)*",?/, '')]));
     const [old, now] = [rows(before), rows(after)];
-    const figma = [...old].filter(([name, row]) => now.get(name) !== row).map(([name]) => name.replaceAll('/', '.'));
-    assert.ok(figma.length > 0 || what === 'eğri', 'Figma değişmedi');
+    const figma = [...old].filter(([name, row]) => now.get(name) !== row).map(([name]) => name.replaceAll('/', '.')).map((id) => (readers.has(id) ? id : id.replace(/(?:\.(?:child|adult))?\.[^.]+$/, '')));
+    assert.ok(figma.length > 0, 'Figma değişmedi');
     assert.deepEqual(figma.filter((id) => !readers.has(id)), [], 'Figma: okumayan değişken değişti');
   });
