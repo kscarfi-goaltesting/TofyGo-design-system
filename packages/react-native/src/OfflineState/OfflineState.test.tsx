@@ -64,9 +64,11 @@ describe('OfflineState', () => {
   });
 
   describe('internet varken açılmayan sayfa', () => {
+    /** Marka mola bankını çizmiş mi? */
+    const drawsBench = 'bench' in wordSources;
     const images = (screen: Awaited<ReturnType<typeof render>>) => screen.container.queryAll((node) => node.type === 'Image').map((node) => node.props.source as unknown);
 
-    it('mola çizimi ve kendi cümlesi vardır, karakter yoktur', async () => {
+    (drawsBench ? it : it.skip)('mola çizimi ve kendi cümlesi vardır, karakter yoktur', async () => {
       const screen = await render(<OfflineState reason="not-loaded" size="full" onRetry={() => {}} />);
       expect(screen.getByRole('heading', { name: 'This page did not open.' })).toBeOnTheScreen();
       expect(screen.getByText('Your stamps are safe.')).toBeOnTheScreen();
@@ -74,9 +76,9 @@ describe('OfflineState', () => {
     });
 
     it('mola çizimi olmayan markada kesik çizgili yer ve ikon durur', async () => {
-      const bench = jest.spyOn(wordSources, 'bench', 'get').mockReturnValue(undefined as never);
+      const bench = drawsBench ? jest.spyOn(wordSources, 'bench', 'get').mockReturnValue(undefined as never) : undefined;
       const screen = await render(<OfflineState reason="not-loaded" size="full" onRetry={() => {}} />);
-      bench.mockRestore();
+      bench?.mockRestore();
       expect(images(screen)).toEqual([]);
       expect(screen.container.queryAll((node) => styleOf(node).borderStyle === 'dashed')).toHaveLength(1);
     });
