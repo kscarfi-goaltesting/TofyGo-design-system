@@ -88,7 +88,7 @@ interface CoverProps {
   children: ReactNode;
 }
 
-/** Uygulamanın kapağı: dev pati izi yalnızca burada durur. Söz üstte, tek buton altta, kalan yer Tofy'nin. Geniş ekranda ve yatay telefonda söz ile buton solda durur. */
+/** Uygulamanın kapağı. Söz üstte, tek buton altta, kalan yer Tofy'nin. Geniş ekranda ve yatay telefonda söz ile buton solda durur. */
 function Cover({ title, text, action, children }: CoverProps) {
   const wide = useAtLeast('lg');
   const long = useAtLeast('sm');
@@ -103,8 +103,8 @@ function Cover({ title, text, action, children }: CoverProps) {
     </Stack>
   );
   return (
-    // Maskotu olmayan markada kapağı şehir penceresi doldurur.
-    <SafeAreaScreen tone="welcome" emblem="bottom-right" city={hasCharacter ? undefined : 'istanbul'} width="wide" scroll>
+    // Dev pati izi yalnızca kapaktadır, o da geniş ekranda: dar ekranda parmakları kesilir, pati diye okunmaz. Maskotu olmayan markada izin içinden şehir görünür.
+    <SafeAreaScreen tone="welcome" emblem={hasCharacter && !(wide && tall) ? undefined : 'bottom-right'} city={hasCharacter ? undefined : 'istanbul'} width="wide" scroll>
       {wide || (long && short) ? (
         <Stack direction="horizontal" align="stretch" gap={short ? 'md' : 'none'} padding={tall ? 'xl' : 'sm'} grow>
           <Stack align="start" justify="center" gap={short ? 'md' : 'lg'} grow>

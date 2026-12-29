@@ -345,6 +345,19 @@ async function screens(): Promise<Outcome> {
   const uncovered = async (page: Page, name: RegExp) => page.getByRole('button', { name }).or(page.getByRole('radio', { name })).first().evaluate((el) => { const box = el.getBoundingClientRect(); const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2); return !!hit && el.contains(hit); });
   /** Sayfa ekrandan kaç piksel uzun? Kaydıran kutu hangisiyse onunki. */
   const tooTall = (page: Page) => page.evaluate(() => Math.max(...[...document.querySelectorAll('*')].filter((box) => box === document.scrollingElement || /auto|scroll/.test(getComputedStyle(box).overflowY)).map((box) => box.scrollHeight - box.clientHeight)));
+  /** Ana buton kaydırmadan bütünüyle görünür: alt kenarı menünün ya da ekranın altında kalmaz. `also`: o genişlikteki akışta bakılan öbür pencereler. */
+  const onFirst = async (page: Page, name: string, also: Record<number, [number, number][]>) => {
+    const { width, height } = page.viewportSize()!;
+    const isClear = () => page.getByRole('button', { name, exact: true }).first().evaluate((el) => { const box = el.getBoundingClientRect(); return el.contains(document.elementFromPoint(box.x + box.width / 2, box.bottom - 2)); });
+    for (const [w, h] of [[width, height] as const, ...(also[width] ?? [])]) {
+      await page.setViewportSize({ width: w, height: h });
+      for (let tries = 0; !(await isClear()); tries++) {
+        if (tries === 10) throw new Error(`"${name}" ${w} × ${h} px pencerede ilk ekranda değil`);
+        await page.waitForTimeout(250);
+      }
+    }
+    await page.setViewportSize({ width, height });
+  };
   /** Sahne kartı kimin nerede konuştuğunu söyler. Yatay telefonda çizilmez: orada yer şıklarındır. */
   const scene = async (page: Page, name: RegExp) => { if (page.viewportSize()!.height >= 600) await page.getByRole('img', { name }).waitFor({ timeout: 8000 }); };
   type Step = [string, (page: Page) => Promise<unknown>];
@@ -399,11 +412,17 @@ async function screens(): Promise<Outcome> {
       ['sonraki kelime', async (p) => { await press(p, 'Next'); await see(p, 'suitcase'); }],
     ],
     'gun-sonu': [
-      ['bugünün izi', (p) => see(p, 'Today in Tokyo')],
+      ['bugünün izi, ana buton ilk ekranda', async (p) => { await see(p, 'Today in Tokyo'); await onFirst(p, 'Finish the day', { 390: [[360, 640], [768, 1024]], 1280: [[1366, 650]] }); }],
       ['gün biter, "bir tane daha" denmez', async (p) => { await press(p, 'Finish the day'); await see(p, /That.s all for today!/); if (await p.getByText(/one more|again|keep going/i).count()) throw new Error('günü uzatan söz var'); }],
       ['veda', (p) => press(p, /^Bye/)],
     ],
-    pasaport: [['pasaport', (p) => see(p, /Deniz|passport|Passport/)], ['damgayı basar', async (p) => { await press(p, 'Stamp it'); await see(p, 'New York is in!'); }], ['yolculuk', (p) => press(p, 'Journey')], ['bugün', (p) => press(p, 'Today')], ['şehre girer', (p) => press(p, 'Open Tokyo')]],
+    pasaport: [
+      ['pasaport', (p) => see(p, /Deniz|passport|Passport/)],
+      ['ana buton ilk ekranda, damgayı basar', async (p) => { await onFirst(p, 'Stamp it', { 390: [[360, 800], [768, 1024]] }); await press(p, 'Stamp it'); await see(p, 'New York is in!'); }],
+      ['yolculuk', (p) => press(p, 'Journey')],
+      ['bugün, ekranda tek pati', async (p) => { await press(p, 'Today'); await see(p, 'Writing is next.'); const marks = await p.locator('.ds-city-window, .ds-skill-progress').count(); if (marks > 1) throw new Error(`bugünün sayfasında ${marks} pati var`); }],
+      ['şehre girer', (p) => press(p, 'Open Tokyo')],
+    ],
     'ebeveyn-raporu': [
       ['haftanın cümlesi ve biten görevlerin sayısı', async (p) => { await see(p, 'Deniz can follow a short talk about a trip.'); await see(p, '14 tasks this week'); }],
       ['geçen hafta kendi cümlesi ve sayısıyla gelir', async (p) => {
@@ -1154,7 +1173,7 @@ async function brandsTogether(): Promise<Outcome> {
   return { summary: `${seen.screens} örnek ekran ${brands.length} markada yan yana çizildi: web ve native, açık ve koyu, ${seen.frames} canlı çerçeve. Her markanın yazısı ve rengi kendisinin`, problems };
 }
 
-/** Dev izin durduğu tek ekran: uygulamanın kapağı. */
+/** Dev izin durduğu tek ekran: uygulamanın kapağı, o da geniş ekranda. Telefonda parmakları kesilir, pati diye okunmaz. */
 const cover = 'ekranlar-karsilama--default';
 /** Patinin iş gördüğü yerler (karar 0019). */
 const emblemJobs = {
@@ -1168,7 +1187,7 @@ const emblemJobs = {
   'adı yazılmamış çocuk': '.ds-avatar',
   'boş durum': '.ds-empty-state',
 };
-/** Pati imzadır, duvar kâğıdı değildir: dev iz yalnızca kapakta durur, örnek ekranda patinin tek işi olur, yetişkin ekranında hiç pati yoktur. */
+/** Pati imzadır, duvar kâğıdı değildir: dev iz yalnızca geniş ekranın kapağında durur, örnek ekranda patinin tek işi olur, yetişkin ekranında hiç pati yoktur. */
 async function emblems(): Promise<Outcome> {
   const problems: string[] = [];
   const { entries } = (await (await patientFetch(`${base}/storybook/index.json`)).json()) as { entries: Record<string, { id: string; importPath: string }> };
@@ -1188,22 +1207,27 @@ async function emblems(): Promise<Outcome> {
     for (const [width, height] of [[390, 844], [1280, 900]] as const) {
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(150);
-      const marks = await page.evaluate(({ shapes, jobs }) => {
+      const look = () => page.evaluate(({ shapes, jobs }) => {
         const drawn = new Set([...document.querySelectorAll('#storybook-root path')].filter((path) => shapes.includes(path.getAttribute('d')!)).map((path) => path.closest('svg')!));
         return [...drawn]
           .filter((mark) => mark.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
           .map((mark) => ({ job: Object.entries(jobs).find(([, place]) => mark.closest(place))?.[0], giant: mark.getBoundingClientRect().width >= 160 && !mark.closest('[role="img"], [role="progressbar"], button') }));
       }, { shapes: [emblemShape.base!, EmblemIcon.paths.at(-1)!.d], jobs: emblemJobs });
+      const isCover = id === cover && width >= 840;
+      const hasGiant = () => marks.some(({ giant, job }) => giant && !job);
+      let marks = await look();
+      // Pencere daralınca native ekran yeniden çizilir: yüklü makinede bu, verilen süreden uzun sürebilir.
+      for (let tries = 0; tries < 10 && hasGiant() !== isCover; tries++) { await page.waitForTimeout(250); marks = await look(); }
       seen++;
       const at = `${names[platform]} ${id}, ${width} px`;
-      if (marks.some(({ giant, job }) => giant && !job) !== (id === cover)) problems.push(`${at}: ${id === cover ? 'kapakta dev iz yok' : 'zeminde dev iz var, o yalnızca kapaktadır'}`);
+      if (hasGiant() !== isCover) problems.push(`${at}: ${isCover ? 'kapakta dev iz yok' : 'zeminde dev iz var, o yalnızca geniş ekranın kapağındadır'}`);
       if (adult && marks.length) problems.push(`${at}: yetişkin ekranında ${marks.length} pati var`);
       if (platform !== 'storybook') continue;
       const work = new Set(marks.filter(({ giant }) => !giant).map(({ job }) => job ?? 'işi belli olmayan bir yer'));
       if (work.size > 1 || work.has('işi belli olmayan bir yer')) problems.push(`${at}: patinin tek işi olmalı, burada ${[...work].join(' ve ')}`);
     }
   }, { viewport: { width: 390, height: 844 } });
-  return { summary: `${jobs.length} ekran hâli telefonda ve bilgisayarda (${seen} görünüm, iki platform): dev iz yalnızca kapakta, patinin ekranda tek işi var, yetişkin ekranında pati yok`, problems };
+  return { summary: `${jobs.length} ekran hâli telefonda ve bilgisayarda (${seen} görünüm, iki platform): dev iz yalnızca geniş ekranın kapağında, patinin ekranda tek işi var, yetişkin ekranında pati yok`, problems };
 }
 
 /** Ekran sayfalarında parçalar numaralanır: numaralar üst üste binmez, dokunuşu engellemez, adları bileşenin sayfasına gider. Kapalıyken sayfada izi yoktur. */

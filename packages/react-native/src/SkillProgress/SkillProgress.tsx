@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { SkillProgressTexts, skillNames, timing, useMessages, useSkillProgress, useMoment, type SkillProgressProps as CoreSkillProgressProps, type Skill } from '@ds/core';
 import { ListeningIcon, ReadingIcon, SpeakingIcon, WritingIcon } from '@ds/icons';
@@ -33,6 +33,9 @@ export function SkillProgress({ skills, current, size = 'md', city, cityId, show
   const moment = useMoment();
   const t = useTokens();
   const token = t.skillProgress;
+  const { height } = useWindowDimensions();
+  // En büyüğü ekranın konusudur: boyu ekranınkine göredir.
+  const side = size === 'xl' ? Math.min(Math.max(token.size.lg, token.tallest * height), token.size.xl) : token.size[size];
   const reduced = useReducedMotion();
   const { done, filling, duration, isDone, has } = useSkillProgress({ skills, cityId });
   const print = useOrigin('print');
@@ -60,7 +63,7 @@ export function SkillProgress({ skills, current, size = 'md', city, cityId, show
       {/* Gün biterken gece bu izden büyür: geçiş yerini alınca iz söner, ekranda iki iz görünmez. */}
       <Animated.View ref={print.ref} style={[styles.emblem, print.isTaken && animate([fadeOut, t.motion.state])]}>
         <EmblemGlyph
-          size={token.size[size]}
+          size={side}
           empty={token.empty}
           full={token.full}
           waiting={next && { index: skillNames.indexOf(next), line: { color: token.next, width: token.line[size], dash: token.dash[size] } }}

@@ -10,6 +10,6 @@ export default {
     { topic: 'Yalnızca olan söylenir', text: 'Bugün bitenler tek cümledir. Bitmeyen görev ve gelinmeyen gün anılmaz.' },
     { topic: 'İz kalıcıdır', text: 'Dolan parmaklar, günler ve mürekkep eksilmez. Veda cümlesi de bunu söyler: “Your steps stay on the map.”' },
     { topic: 'Renk günü kapatır', text: 'Gece, çocuğun o gün doldurduğu izden büyür. Çocuk okumadan da günün bittiğini anlar.' },
-    { topic: 'Tek iz, tek Tofy', text: 'Pati bu ekranda yalnızca günün izidir. Telefonda Tofy vedayı bekler. Tablette butonun üstünde, geniş ekranda sağ yarıda durur ve bir kez el sallar.' },
+    { topic: 'Tek iz, tek Tofy', text: 'Pati bu ekranda yalnızca günün izidir ve ekranın konusudur: tablette telefondakinden büyüktür. Telefonda Tofy vedayı bekler. Tablette günlerin yanında butonun kenarına basar, geniş ekranda sağ yarıda durur. İkisinde de bir kez el sallar.' },
   ],
 } satisfies ScreenDoc;

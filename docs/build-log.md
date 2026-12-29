@@ -4,6 +4,10 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Şehir kutlamasında Tofy telefonda küçük kaldı.** Web'de Tofy damganın 1,2 katıydı, React Native'de 320 pikselde takılıyordu. İki görüntü yan yana konunca görüldü. Boyu artık iki platformda da damga veriyor, testi var.
+
+**Sevinen Tofy yazının üstüne sıçradı.** Pasaportta Tofy'ye duruşu kadar yer ayrılmıştı, sıçrayışı kadar değil. Duran görüntüde kusur yoktu, kare kare filmde şehrin adı örtülüyordu. Yer artık çizimin kendi sıçrayışından ölçülür; markanın çizimi değişince pay da değişir.
+
 **Kelime kartı örnekte sıfıra büzüldü.** WordCard'ın "Doğru" çiziminde kartlar 40 piksel kalmış, kelime ve resim görünmüyordu. Kartın içi genişliğini kabından alır; örneğin sırası da genişliğini karttan bekliyordu. Kartın artık kendi en küçük eni var, sahne satırın enini ölçüyor, belge denetimi eni kapanan parçada düşüyor.
 
 **Belge okura iki türlü seslendi.** Bileşen sayfalarında 68, temel sayfalarda 19 cümle "sen" diyordu, kalanı "siz". Kural yazılıydı ama kimse saymıyordu. Metin denetimi artık "sen" biçimlerini arıyor.

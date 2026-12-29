@@ -11,7 +11,7 @@ export interface SkillProgressProps extends CommonProps {
   skills: SkillSet;
   /** Sıradaki beceri. Parçasının kenarı kesik çizilir, adı kalın yazılır. Verilmezse biri öne çıkmaz. */
   current?: Skill | undefined;
-  /** 48, 96, 160 ya da 280 px. */
+  /** 48, 96 ya da 160 px. `xl` ekran boyunun üçte biridir, en çok 400 px. */
   size?: SkillProgressSize | undefined;
   /** Şehrin adı. Ekran okuyucu "London: reading and listening done" der. */
   city?: string | undefined;
