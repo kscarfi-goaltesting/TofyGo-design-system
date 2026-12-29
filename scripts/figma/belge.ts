@@ -6,7 +6,7 @@ import type { Combo } from '../../apps/docs/figma/spec.ts';
 import { serve } from '../lib/serve.ts';
 import { convert, keyOf, type Bound, type Derived, type Node } from './agac.ts';
 import { readPage, type Block, type PageText, type Rich, type SectionText } from './belge-oku.ts';
-import { idOf, idsOf, state, usedIn } from './durum.ts';
+import { idOf, idsOf, knownIn, state, usedIn } from './durum.ts';
 import { capture, openStage } from './sahne.ts';
 import { digest, outDir, root, writePayload } from './yuk.ts';
 
@@ -109,12 +109,12 @@ function gallery({ name, component }: Doc): Node[] {
     const shown = values.map((value) => ({ value, variant: keyOf({ ...base, [key]: value }) })).filter(({ variant }) => all.has(variant));
     if (shown.length < 2) return [];
     return [box(`ornek-${key}`, 'H', { gap: v('space.md'), wrap: 1, cgap: v('space.md'), fill: 'surface/canvas', rad: round('radius.inner'), pad: 'space.md' }, shown.map(({ value, variant }): Node =>
-      box('ornek-deger', 'V', { gap: v('space.xs'), sh: 'HUG' }, [{ t: 'T', n: 'ad', b: [0, 0, 100, 10], text: `${key}: ${String(value)}`, style: 'label', fill: 'text/soft', sh: 'HUG', sv: 'HUG' }, { t: 'C', n: name, b: [0, 0, 100, 10], of: name, variant, sh: 'FIXED', sv: 'HUG' }])))];
+      box('ornek-deger', 'V', { gap: v('space.xs'), sh: 'HUG' }, [{ t: 'T', n: 'ad', b: [0, 0, 100, 10], text: `${key}: ${String(value)}`, style: 'label', fill: 'text/soft', sh: 'HUG', sv: 'HUG' }, { t: 'C', n: name, b: [0, 0, 0, 10], of: name, variant, sh: 'FIXED', sv: 'HUG' }])))];
   });
 }
 function section({ id, title, blocks }: SectionText, doc: Doc) {
   const first: Node[] = [];
-  if (id === 'ornek' && doc.component) first.push(box('ornek', 'V', { fill: 'surface/canvas', rad: round('radius.inner'), pad: 'space.md', cross: 'CENTER' }, [{ t: 'C', n: doc.name, b: [0, 0, 100, 10], of: doc.name, variant: keyOf(doc.component.combos[0]!), sh: 'FIXED', sv: 'HUG' }]));
+  if (id === 'ornek' && doc.component) first.push(box('ornek', 'V', { fill: 'surface/canvas', rad: round('radius.inner'), pad: 'space.md', cross: 'CENTER' }, [{ t: 'C', n: doc.name, b: [0, 0, 0, 10], of: doc.name, variant: keyOf(doc.component.combos[0]!), sh: 'FIXED', sv: 'HUG' }]));
   const anatomy = doc.examples.get('anatomi');
   if (id === 'parcalar' && anatomy) first.push(sample(numbers(anatomy, doc.parts), 'space.lg'));
   if (id === 'cesitler') first.push(...gallery(doc));
@@ -195,6 +195,7 @@ const storybook = process.argv[option + 1]!;
 const names = process.argv.slice(2).filter((arg, i) => !arg.startsWith('--') && i + 2 !== option + 1);
 const old = process.argv.includes('--eski');
 mkdirSync(outDir, { recursive: true });
+const known = knownIn(state.bilesenler);
 const cached = <T>(file: string) => JSON.parse(readFileSync(new URL(file, outDir), 'utf8')) as T;
 if (!old) {
   const stage = await openStage();
@@ -203,7 +204,7 @@ if (!old) {
     // Metin ve örnekler birbirini beklemez.
     await Promise.all([
       (async () => {
-        for (const name of names) writeFileSync(new URL(`belge-${name}.json`, outDir), JSON.stringify(await capture(stage, name, Object.keys(state.bilesenler), true)));
+        for (const name of names) writeFileSync(new URL(`belge-${name}.json`, outDir), JSON.stringify(await capture(stage, name, [], true)));
       })(),
       (async () => {
         const pages = await Promise.all([0, 1, 2].map(() => stage.browser.newPage({ viewport: { width: 1400, height: 1000 } })));
@@ -224,7 +225,7 @@ for (const name of names) {
   if (page.missing.length) throw new Error(`${name}: okunmayan metin: ${page.missing.join(', ')}`);
   const own = new URL(`${name}.json`, outDir);
   const component = state.bilesenler[name] && existsSync(own) ? cached<Capture>(`${name}.json`) : undefined;
-  const { trees, derived, problems } = convert(shot, idOf(name));
+  const { trees, derived, problems } = convert(shot, idOf(name), known);
   const parts: Derived[] = derived;
   const examples = new Map(shot.combos.map((combo, i) => [String((combo as Combo).ornek), trees[i]!]));
   const rules = [...new Set([...examples.keys()].filter((key) => key !== 'anatomi').map((key) => key.replace(/\.(do|dont)$/, '')))];
@@ -242,7 +243,7 @@ for (const name of names) {
     derived: parts,
     ...idsOf(name, usedIn(sections.map(({ tree }) => tree))),
     sections,
-    ...(component ? { notes: notes(doc, convert(component, idOf(name)).trees) } : {}),
+    ...(component ? { notes: notes(doc, convert(component, idOf(name), known).trees) } : {}),
   };
   const { files, bytes } = writePayload(`belge-${idOf(name)}`, ['kur', 'belge'], data);
   console.log(`${name}: ${sections.length} bölüm, ${files.length} parça, ${Math.round(bytes / 1024)} KB, sorun ${problems.length}`, [...new Set(problems.map(({ path, what }) => `${path}: ${what}`))].slice(0, 6));

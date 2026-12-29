@@ -1,7 +1,8 @@
 // Figma'da ne var: kimlikler `docs/figma/durum.json` içindedir.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import type { Node } from './agac.ts';
-import { root } from './yuk.ts';
+import type { Capture } from '../../apps/docs/figma/sahne.tsx';
+import { outDir, root } from './yuk.ts';
 
 export const state = JSON.parse(readFileSync(new URL('docs/figma/durum.json', root), 'utf8')) as { ikonlar: Record<string, string>; cizimler: Record<string, string>; bilesenler: Record<string, { id: string; sayfa: string }> };
 export const idOf = (name: string) => name.replace(/(?<!^)([A-Z])/g, '-$1').toLowerCase();
@@ -35,5 +36,16 @@ export function idsOf(owner: string, used: Used) {
     icons: pick(state.ikonlar, used.icons, 'ikon'),
     arts: pick(state.cizimler, used.arts, 'çizim'),
     sets: Object.fromEntries([...used.sets].map((name) => [name, state.bilesenler[name]!.id])),
+  };
+}
+/** Kümesi `names` içinde olan bileşenin son okunan hâli. */
+export function knownIn(names: Record<string, unknown>) {
+  const cache = new Map<string, Capture | undefined>();
+  return (name: string): Capture | undefined => {
+    if (!cache.has(name)) {
+      const file = new URL(`${name}.json`, outDir);
+      cache.set(name, name in names && existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Capture) : undefined);
+    }
+    return cache.get(name);
   };
 }

@@ -1,0 +1,43 @@
+{
+ "IconButton": [
+  "variant=quiet, size=md, selected=false, loading=false, disabled=true, shape=pill, state=default",
+  "variant=quiet, size=sm, selected=false, loading=false, disabled=true, shape=pill, state=default",
+  "variant=quiet, size=xs, selected=false, loading=false, disabled=true, shape=pill, state=default",
+  "variant=secondary, size=lg, selected=false, loading=false, disabled=true, shape=pill, state=default"
+ ],
+ "CharacterStage": [
+  "motion=breathe, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=correct, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=found, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=hello, pose=empty, size=md, grounded=false, interactive=false",
+  "motion=hello, pose=loading, size=md, grounded=false, interactive=false",
+  "motion=hello, pose=loading, size=xl, grounded=false, interactive=false",
+  "motion=hello, pose=london, size=md, grounded=false, interactive=false",
+  "motion=hello, pose=new-york, size=md, grounded=false, interactive=false",
+  "motion=hello, pose=offline, size=md, grounded=false, interactive=false",
+  "motion=hello, pose=offline, size=xl, grounded=false, interactive=false",
+  "motion=hello, pose=reading, size=md, grounded=false, interactive=false",
+  "motion=hello, pose=sign, size=md, grounded=false, interactive=false",
+  "motion=hello, pose=tokyo, size=md, grounded=false, interactive=false",
+  "motion=hello, pose=welcome, size=md, grounded=false, interactive=false",
+  "motion=hello, pose=writing, size=md, grounded=false, interactive=false",
+  "motion=high-five, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=jump, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=jump, pose=london, size=lg, grounded=false, interactive=false",
+  "motion=jump, pose=new-york, size=lg, grounded=false, interactive=false",
+  "motion=jump, pose=tokyo, size=lg, grounded=false, interactive=false",
+  "motion=listen, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=not-yet, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=pass-by, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=peek-in, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=point, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=point, pose=istanbul, size=sm, grounded=false, interactive=false",
+  "motion=rest, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=rest, pose=istanbul, size=xl, grounded=false, interactive=false",
+  "motion=speak, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=stamp, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=stamp, pose=istanbul, size=xl, grounded=false, interactive=false",
+  "motion=think, pose=istanbul, size=md, grounded=false, interactive=false",
+  "motion=walk, pose=istanbul, size=md, grounded=false, interactive=false"
+ ]
+}

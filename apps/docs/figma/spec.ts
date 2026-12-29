@@ -26,10 +26,12 @@ export interface FigmaSpec {
   /** Kabını dolduran bileşenin çizildiği genişlik. Birden çoksa her biri `kap` varyantıdır. */
   width?: number | Record<string, number> | ((combo: Combo) => number);
   height?: (combo: Combo) => number | undefined;
-  /** Başka bileşenin içinde görülünce hangi özelliği nereden okunur. Verilmezse `data-` özniteliklerinden okunur. */
-  copy?: (el: HTMLElement) => { props?: Combo; text?: Record<string, string> };
-  /** Kopyada slotun içeriği hangi öğenin içindedir. */
-  slotIn?: Record<string, string>;
+  /** Kapatılabilen yazılar */
+  optionalText?: string[];
+  /** Kendi eni kadar çizilir. */
+  fit?: boolean;
+  /** Okunacak öğe. Verilmezse çizimin ilk öğesi. */
+  root?: string;
   draw: (props: Combo & Record<string, unknown>, slot: (name: string) => ReactNode) => ReactNode;
 }
 export const spec = (value: FigmaSpec) => value;

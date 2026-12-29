@@ -46,7 +46,7 @@ for (const [i, { name, svg, width, height, description }] of data.items.entries(
     }
     for (const n of c.findAll((x) => 'constraints' in x)) n.constraints = { horizontal: 'SCALE', vertical: 'SCALE' };
     c.x = (i % 8) * (data.cell + 40);
-    c.y = Math.floor(i / 8) * (data.cell + 40);
+    c.y = (data.top ?? 0) + Math.floor(i / 8) * (data.cell + 40);
     c.description = `${description}\n${run}`;
     report.ids[name] = c.id;
   } catch (error) {

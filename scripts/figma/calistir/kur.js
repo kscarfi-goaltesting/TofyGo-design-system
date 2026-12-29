@@ -120,7 +120,7 @@ async function dress(node, t, o, root = false) {
     if (t.mode) node.setExplicitVariableModeForCollection(colors, modeOf(t.mode));
     else node.clearExplicitVariableModeForCollection(colors);
   }
-  if (t.t === 'C' && (has('variant') || has('texts') || has('icons'))) {
+  if (t.t === 'C' && (has('variant') || has('texts') || has('icons') || has('arts'))) {
     if (o && has('variant')) node.swapComponent(await copyOf(t));
     fillIn(node, t);
   }
@@ -141,7 +141,16 @@ async function dress(node, t, o, root = false) {
     if (has('clip')) node.clipsContent = !!t.clip;
   }
   if (t.t === 'T') {
-    if (has('style')) await styled(node, t.style);
+    if (t.style && has('style')) await styled(node, t.style);
+    if (t.font && has('font')) {
+      const [weight, size, line, family] = t.font;
+      const name = fontOf(/Baloo/.test(family) ? 'Baloo 2' : 'Atkinson Hyperlegible Next', weight);
+      await figma.loadFontAsync(name);
+      node.fontName = name;
+      await put(node, 'fontSize', size, undefined);
+      node.lineHeight = { unit: 'PIXELS', value: line[0] };
+      await put(node, 'lineHeight', line, undefined);
+    }
     if (has('text')) node.characters = t.text;
     if (has('fill') && t.fill) node.fills = [await paintOf(t.fill)];
     for (const [from, to] of t.codes ?? []) await codeRange(node, from, to, t.style);
@@ -150,13 +159,21 @@ async function dress(node, t, o, root = false) {
       if (t.gap) await put(node, 'paragraphSpacing', t.gap);
     }
     if (has('align') && (t.align || o)) node.textAlignHorizontal = t.align ?? 'LEFT';
-    if (has('deco') && (t.deco || o)) node.textDecoration = t.deco ? 'UNDERLINE' : 'NONE';
+    if (has('deco') && (t.deco || o)) {
+      node.textDecoration = t.deco ? 'UNDERLINE' : 'NONE';
+      if (t.deco && t.deco[0]) node.textDecorationThickness = { unit: 'PIXELS', value: t.deco[0] };
+      if (t.deco && t.deco[1]) node.textDecorationOffset = { unit: 'PIXELS', value: t.deco[1] };
+    }
     if (has('lines') && t.lines) {
       node.textTruncation = 'ENDING';
       node.maxLines = t.lines;
     }
   }
-  if ((t.t === 'I' || t.t === 'A') && has('fill') && t.fill) for (const shape of node.findAll((n) => n.type === 'VECTOR' && (t.t === 'A' || n.name === 'shape'))) shape.fills = [await paintOf(t.fill)];
+  if ((t.t === 'I' || t.t === 'A') && has('fill') && t.fill) for (const shape of node.findAll((n) => n.type === 'VECTOR' && (t.t === 'A' || n.name === 'shape'))) {
+    // Yalnızca çizgisi olan şeklin çizgisi boyanır.
+    if (shape.fills.length || !shape.strokes.length) shape.fills = [await paintOf(t.fill)];
+    else shape.strokes = [await paintOf(t.fill)];
+  }
   if (t.op || o?.op) await put(node, 'opacity', t.op ?? [1], o?.op);
   // Boyut kuralı
   if (root) {
@@ -176,10 +193,14 @@ async function dress(node, t, o, root = false) {
         const fill = t.sh === 'FILL' && !t.abs;
         node.textAutoResize = fill || t.sh === 'FILL' ? 'HEIGHT' : 'WIDTH_AND_HEIGHT';
         if (fill) node.layoutSizingHorizontal = 'FILL';
+        else if (t.sh === 'FIXED') {
+          node.textAutoResize = 'HEIGHT';
+          node.resize(t.b[2], node.height);
+        }
         else if (o && !t.abs) node.layoutSizingHorizontal = 'HUG';
       }
     } else if (t.t === 'S') {
-      if (!o) {
+      if (!o || has('sh') || !eq(t.b.slice(2), o.b.slice(2))) {
         node.resize(Math.max(t.b[2], 1), Math.max(t.b[3], 1));
         node.layoutMode = 'VERTICAL';
         node.layoutSizingHorizontal = t.sh;
@@ -187,21 +208,24 @@ async function dress(node, t, o, root = false) {
         node.fills = [];
       }
     } else if (t.t === 'C') {
+      if (t.sh === 'FIXED' && t.b[2] && !o) node.resize(t.b[2], node.height);
       if (has('sh')) node.layoutSizingHorizontal = t.sh;
     } else if (t.t === 'F') {
       if (t.w?.[1]) await fixed(node, 'Horizontal', 'width', t.w, o?.w);
       else if (has('sh')) node.layoutSizingHorizontal = t.abs && t.sh === 'FILL' ? 'FIXED' : t.sh;
       if (t.h?.[1]) await fixed(node, 'Vertical', 'height', t.h, o?.h);
       else if (has('sv') && t.t === 'F') node.layoutSizingVertical = t.sv;
-    } else if (t.sh === 'FILL' && t.sv === 'FILL') {
+    } else if (t.sh === 'FILL' && t.sv === 'FILL' && !t.abs) {
       if (!o) {
         node.layoutSizingHorizontal = 'FILL';
         node.layoutSizingVertical = 'FILL';
       }
     } else if (t.t !== 'R') {
-      if (has('w') && !t.w?.[1]) node.resize(t.w[0], t.h[0]);
+      if (!o) node.unlockAspectRatio?.();
+      if ((has('w') && !t.w?.[1]) || (has('h') && !t.h?.[1])) node.resize(Math.max(t.w?.[0] ?? t.b[2], 0.01), Math.max(t.h?.[0] ?? t.b[3], 0.01));
       if (t.w?.[1]) await put(node, 'width', t.w, o?.w);
       if (t.h?.[1]) await put(node, 'height', t.h, o?.h);
+      if (t.sh === 'FILL' && !t.abs && !o) node.layoutSizingHorizontal = 'FILL';
     }
   }
   for (const [key, field] of [['minW', 'minWidth'], ['maxW', 'maxWidth'], ['minH', 'minHeight'], ['maxH', 'maxHeight']])
@@ -241,27 +265,60 @@ async function build(t, parent, owner) {
   return node;
 }
 async function patch(node, t, o, root) {
-  await dress(node, t, o, root);
-  for (const [i, kid] of (t.k ?? []).entries()) await patch(node.children[i], kid, o.k[i]);
+  // Yön değişince Figma eksenlerin boyut kuralını düşürür: kutunun ve içindekilerin kuralı yeniden yazılır.
+  const turned = t.lay !== o.lay;
+  const free = (x) => ({ ...x, sh: undefined, sv: undefined, w: undefined, h: undefined });
+  await dress(node, t, turned ? free(o) : o, root);
+  for (const [i, kid] of (t.k ?? []).entries()) await patch(node.children[i], kid, turned ? free(o.k[i]) : o.k[i]);
 }
 const pairs = (node, t, list = []) => {
   list.push([node, t]);
   (t.k ?? []).forEach((kid, i) => pairs(node.children[i], kid, list));
   return list;
 };
+/** Kabı küçülünce ters dönen ya da kayan parçayı, kabın bugünkü boyuna göre yerine koyar. */
+const upright = (node, t) => {
+  for (const [i, kid] of (t.k ?? []).entries()) {
+    const n = node.children[i];
+    if (kid.abs && !kid.turn && kid.t !== 'T') {
+      const spot = [0, 1].map((axis) => {
+        const [whole, own] = axis ? [node.height, n.height] : [node.width, n.width];
+        const start = kid.b[axis] - t.b[axis];
+        const end = t.b[axis] + t.b[axis + 2] - kid.b[axis] - kid.b[axis + 2];
+        const how = kid.abs[axis];
+        if (how === 'STRETCH') return [start, Math.max(whole - start - end, 0.01)];
+        return [how === 'MAX' ? whole - end - own : how === 'CENTER' ? (whole - own + start - end) / 2 : start, own];
+      });
+      const [[x, w], [y, h]] = spot;
+      const [[a], [, d]] = n.relativeTransform;
+      if (Math.abs(n.width - w) > 0.5 || Math.abs(n.height - h) > 0.5) n.resize(w, h);
+      if (a < 0 || d < 0) n.relativeTransform = [[1, 0, x], [0, 1, y]];
+      else if (Math.abs(n.x - x) > 0.5 || Math.abs(n.y - y) > 0.5) {
+        n.x = x;
+        n.y = y;
+      }
+    }
+    if (n.type !== 'INSTANCE') upright(n, kid);
+  }
+};
 /** Akışın dışındakiler kökün son boyuna göre yerleşir. */
-const place = (node, t) => {
+const place = async (node, t) => {
   for (const [i, kid] of (t.k ?? []).entries()) {
     const n = node.children[i];
     if (kid.abs) {
       const tall = kid.t === 'R' || (kid.t === 'F' && kid.abs[1] === 'STRETCH' && !kid.h?.[1]);
       if (tall && kid.t === 'F') n.layoutSizingVertical = 'FIXED';
       if (tall || (kid.abs[0] === 'STRETCH' && !kid.w?.[1] && kid.t !== 'T')) n.resize(Math.max(kid.b[2], 0.01), tall ? Math.max(kid.b[3], 0.01) : n.height);
+      // Kap sonradan büyüdüyse ona yaslı parça da büyümüştür: bağlı boyu yeniden verilir.
+      if (kid.t !== 'T' && !kid.turn) {
+        if (kid.w?.[1] && Math.abs(n.width - kid.b[2]) > 0.5) await put(n, 'width', kid.w);
+        if (kid.h?.[1] && Math.abs(n.height - kid.b[3]) > 0.5) await put(n, 'height', kid.h);
+      }
       if (kid.turn) n.rotation = -kid.turn;
       const [x, y] = kid.turn ? turned(kid.b, kid.turn) : kid.b;
       n.x = x - t.b[0];
       n.y = y - t.b[1];
-    }
-    place(n, kid);
+    } else if (kid.t === 'I' && Math.abs(n.rotation + (kid.turn ?? 0)) % 360 > 0.1) n.rotation = -(kid.turn ?? 0);
+    await place(n, kid);
   }
 };

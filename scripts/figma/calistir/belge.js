@@ -28,9 +28,9 @@ frame.setBoundVariable('itemSpacing', await variable('space/md'));
 frame.setBoundVariable('paddingBottom', await variable('space/xl'));
 /** Bölümün metni, örnekler hariç. Boşluk sayılmaz: satırlar başka yerden bölünür. */
 const textOf = (node) => (node.name.startsWith('ornek') ? '' : node.type === 'TEXT' ? node.characters : 'children' in node ? node.children.map(textOf).join('') : '');
-const samples = (node, t) => {
-  if (t.sample) place(node, t);
-  (t.k ?? []).forEach((kid, i) => samples(node.children[i], kid));
+const samples = async (node, t) => {
+  if (t.sample) await place(node, t);
+  for (const [i, kid] of (t.k ?? []).entries()) await samples(node.children[i], kid);
 };
 for (; index < sections.length; index++) {
   if (outOfTime()) return save(), { ...report, index, of: sections.length, done: false };
@@ -38,7 +38,7 @@ for (; index < sections.length; index++) {
   for (const old of frame.children.filter((n) => n.name === tree.n)) old.remove();
   const node = await build(tree, frame, frame);
   frame.insertChild(Math.min(index, frame.children.length - 1), node);
-  samples(node, tree);
+  await samples(node, tree);
   report.built.push(`${tree.n} ${Math.round(node.height)}`);
 }
 for (const node of frame.children) report.hashes[node.name] = digest(textOf(node).replace(/\s+/g, ''));

@@ -1,7 +1,8 @@
 // Kelime çizimleri, Tofy ve logo: Figma yükü.
 //   node scripts/figma/cizimler.ts
 import { readFileSync, readdirSync } from 'node:fs';
-import { root, writePayload } from './yuk.ts';
+import { artNames, folders } from './cizim-adlari.ts';
+import { outDir, root, writePayload } from './yuk.ts';
 
 const brand = new URL('brands/tofygo/', root);
 const read = (path: string) => readFileSync(new URL(path, brand), 'utf8');
@@ -26,8 +27,35 @@ const payloads = {
       ...svgs('character/pose').map((file) => item(`tofy-pose/${file}`, `character/pose/${file}.svg`, 256, `${Object.values(tofy.poses).find((pose) => pose.file === file)?.alt ?? ''} ${from(`character/pose/${file}.svg`)}`)),
     ],
   },
-  logo: { page: 'Logo', cell: 320, items: svgs('logo').map((file) => item(`logo/${file}`, `logo/${file}.svg`, 320, from(`logo/${file}.svg`))) },
+  logo: {
+    page: 'Logo',
+    cell: 320,
+    items: (['logo', 'logo/lockup', 'app-icon'] as const).flatMap((folder) => svgs(folder).map((file) => item(`${folders[folder]}/${file}`, `${folder}/${file}.svg`, 320, from(`${folder}/${file}.svg`)))),
+  },
+  sehirler: {
+    page: 'Çizimler',
+    cell: 320,
+    top: 1200,
+    items: (['pictures/stamp', 'pictures/printed-stamp', 'pictures/city-view', 'pictures/neighbour', 'pictures/scene', 'pictures/arrow', 'pictures/pattern'] as const).flatMap((folder) => svgs(folder).map((file) => item(`${folders[folder]}/${file}`, `${folder}/${file}.svg`, 320, from(`${folder}/${file}.svg`)))),
+  },
+  sekiller: { page: 'Çizimler', cell: 320, top: 4800, items: shapes() },
 };
+/** Dosyası olmayan şekiller (balonun ucu, karekod, yıldız): bileşenin çizdiği SVG, `bilesenler.ts` okurken saklar. */
+function shapes() {
+  const found = new Map<string, { svg: string; by: Set<string> }>();
+  for (const file of readdirSync(outDir).filter((name) => /^[A-Z]\w+\.json$/.test(name))) {
+    const { drawings = {} } = JSON.parse(readFileSync(new URL(file, outDir), 'utf8')) as { drawings?: Record<string, string> };
+    for (const [key, svg] of Object.entries(drawings)) {
+      if (artNames.has(key)) continue;
+      if (!found.has(key)) found.set(key, { svg, by: new Set() });
+      found.get(key)!.by.add(file.slice(0, -5));
+    }
+  }
+  return [...found].map(([key, { svg, by }]) => {
+    const [w, h] = [/ width="([\d.]+)"/, / height="([\d.]+)"/].map((pattern) => Number(pattern.exec(svg)![1]));
+    return { name: `sekil/${key.slice(2)}`, svg, width: w!, height: h!, description: `${[...by].sort().join(', ')} bileşeninin çizdiği şekil.` };
+  });
+}
 for (const [name, data] of Object.entries(payloads)) {
   const { files, bytes } = writePayload(name, ['cizimler'], data);
   console.log(name, data.items.length, files.length, `${Math.round(bytes / 1024)} KB`);

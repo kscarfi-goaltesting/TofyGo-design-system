@@ -1,4 +1,5 @@
 // Figma sahnesini açar ve bileşenin bütün hâllerini okur. Belge Storybook'unun derleme ayarını kullanır.
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import type { Capture } from '../../apps/docs/figma/sahne.tsx';
@@ -7,6 +8,8 @@ import { root } from './yuk.ts';
 
 const docs = new URL('apps/docs/', root);
 const require = createRequire(new URL('package.json', docs));
+/** Başka bileşenin içinde kullanıldığı için birleşim sınırına takılsa da kurulan hâller. `eksik.ts` yazar. */
+const needed = JSON.parse(readFileSync(new URL('ek.json', import.meta.url), 'utf8')) as Record<string, string[]>;
 const states = { hover: ['hover'], pressed: ['hover', 'active'], focus: ['focus', 'focus-visible'] } as const;
 
 export async function openStage() {
@@ -21,32 +24,50 @@ export async function openStage() {
   // Uzun pencere: ekranın boyuna bakan ölçüler en büyük hâlini alır.
   const page = await browser.newPage({ viewport: { width: 1400, height: 1400 } });
   page.on('pageerror', (error) => console.error(`sahne: ${error.message}`));
-  const open = async (name: string, theme = 'light', built: string[] = [], doc = false) => {
-    await page.goto(`http://127.0.0.1:${address.port}/figma/sahne.html?bilesen=${name}&tema=${theme}&kopya=${built.join()}${doc ? '&belge' : ''}`);
-    await page.waitForSelector('[data-case]', { timeout: 60_000 });
+  const open = async (name: string, theme = 'light', extra: string[] = [], doc = false) => {
+    await page.goto(`http://127.0.0.1:${address.port}/figma/sahne.html?bilesen=${name}&tema=${theme}${extra.map((key) => `&ek=${encodeURIComponent(key)}`).join('')}${doc ? '&belge' : ''}`);
+    await page.waitForFunction(() => 'about' in window || 'failed' in window, undefined, { timeout: 40_000 });
+    const failed = await page.evaluate(() => window.failed);
+    if (failed) throw new Error(failed);
     await page.evaluate(() => window.ready);
     await page.waitForFunction(() => document.querySelectorAll('.ds-art:not([data-ready])').length === 0, undefined, { timeout: 20_000 });
     await page.waitForTimeout(300);
   };
   /** Fare ve klavye durumları tarayıcının kendi sınıflarıyla verilir. */
-  const force = async (target: string | undefined, combos: Capture['combos']) => {
+  const force = async ({ target }: Capture['spec'], combos: Capture['combos']) => {
     const client = await page.context().newCDPSession(page);
     await client.send('DOM.enable');
     await client.send('CSS.enable');
-    const { root: document } = await client.send('DOM.getDocument', { depth: 0 });
+    const { root: top } = await client.send('DOM.getDocument', { depth: 0 });
     for (const [i, { state }] of combos.entries()) {
-      if (!state || state === 'default') continue;
-      const { nodeId } = await client.send('DOM.querySelector', { nodeId: document.nodeId, selector: `[data-case="${i}"] > :first-child${target ? ` ${target}` : ''}` });
-      if (!nodeId) throw new Error(`${i}. hâlde "${target}" yok`);
+      if (!state || !(state in states)) continue;
+      const { nodeId } = await client.send('DOM.querySelector', { nodeId: top.nodeId, selector: `[data-case="${i}"] [data-figma-root]${target && target !== ':scope' ? ` ${target}` : ''}` });
+      // Bu hâlde basılan parça yok: durum varsayılanla aynı kalır ve elenir.
+      if (!nodeId) continue;
       await client.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [...states[state as keyof typeof states]] });
     }
+    // Zorlanan durum `:has()` kurallarını kendiliğinden uyandırmıyor: sayfa bir kez baştan hesaplanır.
+    await page.evaluate(() => {
+      document.body.style.display = 'none';
+      void document.body.offsetHeight;
+      document.body.style.display = '';
+    });
   };
   return { browser, page, open, force, close: async () => (await browser.close(), await server.close()) };
 }
 
-export async function capture(stage: Awaited<ReturnType<typeof openStage>>, name: string, built: string[], doc = false): Promise<Capture> {
-  await stage.open(name, 'light', built, doc);
+export async function capture(stage: Awaited<ReturnType<typeof openStage>>, name: string, extra: string[] = needed[name] ?? [], doc = false): Promise<Capture> {
+  await stage.open(name, 'light', extra, doc);
   const { spec, combos } = await stage.page.evaluate(() => window.about());
-  await stage.force(spec.target, combos);
-  return stage.page.evaluate(() => window.capture());
+  await stage.force(spec, combos);
+  const shot = await stage.page.evaluate(() => window.capture());
+  if (!combos.some(({ state }) => state)) return shot;
+  // Görünüşü değiştirmeyen durum varyant olmaz.
+  const seen = new Map(combos.map((combo, i) => [JSON.stringify(combo), JSON.stringify(shot.plain[i])]));
+  const keep = combos.map((combo, i) => combo.state === 'default' || seen.get(JSON.stringify({ ...combo, state: 'default' })) !== JSON.stringify(shot.plain[i]));
+  const states = (spec.states ?? []).filter((state) => combos.some((combo, i) => keep[i] && combo.state === state));
+  const pick = <T,>(list: T[]) => list.filter((_, i) => keep[i]);
+  // Bileşenin kendi `state` prop'u (Stamp) eksendir, kalır.
+  const named = states.length || !spec.states?.length ? pick(combos) : pick(combos).map(({ state: _, ...combo }) => combo);
+  return { ...shot, spec: { ...spec, states }, combos: named, heights: pick(shot.heights), plain: pick(shot.plain), dark: pick(shot.dark), wider: pick(shot.wider), fine: pick(shot.fine), other: pick(shot.other), coarse: pick(shot.coarse) };
 }
