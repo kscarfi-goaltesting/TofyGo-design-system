@@ -167,4 +167,18 @@ describe('AudioPlayer', () => {
     expect(record).not.toBe(plain);
     await expectNoAxeProblems(container);
   });
+
+  it('krem zemin koyu temada da açık temanın renklerini taşır: buton ve söz dıştaki koyu değeri almaz', async () => {
+    const colors = async (theme: 'light' | 'dark') => {
+      const { container, unmount } = await render(
+        <div className="ds-scope" data-theme={theme}>
+          <AudioPlayer {...story} tone="record" />
+        </div>,
+      );
+      const { backgroundColor, color } = getComputedStyle(container.querySelector('.ds-audio-player__chip')!);
+      await unmount();
+      return { backgroundColor, color };
+    };
+    expect(await colors('dark')).toEqual(await colors('light'));
+  });
 });

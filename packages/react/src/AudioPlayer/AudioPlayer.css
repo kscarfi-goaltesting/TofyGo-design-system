@@ -2,23 +2,24 @@
   position: relative;
   inline-size: 100%;
   max-inline-size: var(--ds-audio-player-max-width-md);
-  --_chip: var(--ds-audio-player-chip-fill);
-  --_words: var(--ds-audio-player-words-fill);
 }
 
 .ds-audio-player:where([data-size='lg']) {
   max-inline-size: var(--ds-audio-player-max-width-lg);
 }
 
-.ds-audio-player:where([data-tone='plain']) {
-  --_chip: var(--ds-audio-player-plain-chip-fill);
-  --_words: var(--ds-audio-player-plain-words-fill);
-}
-
+/* Renkler zeminin içinde okunur: krem zemin koyu temada da açık temadadır, dıştaki koyu değer buraya inmez. */
 .ds-audio-player__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ds-audio-player-gap);
+  --_chip: var(--ds-audio-player-chip-fill);
+  --_words: var(--ds-audio-player-words-fill);
+}
+
+.ds-audio-player:where([data-tone='plain']) .ds-audio-player__body {
+  --_chip: var(--ds-audio-player-plain-chip-fill);
+  --_words: var(--ds-audio-player-plain-words-fill);
 }
 
 .ds-audio-player__controls {
