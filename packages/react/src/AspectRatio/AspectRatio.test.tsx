@@ -8,7 +8,7 @@ import { Text } from '../Text/Text.tsx';
 import { AspectRatio } from './AspectRatio.tsx';
 
 describe('AspectRatio', () => {
-  it('dört oranı da korur', async () => {
+  it('bütün oranları korur', async () => {
     const { getByTestId } = await render(imageRatios.map((ratio) => <AspectRatio key={ratio} ratio={ratio} testID={ratio}><Card>Go</Card></AspectRatio>));
     for (const ratio of imageRatios) {
       const [across, down] = ratio.split(':').map(Number) as [number, number];

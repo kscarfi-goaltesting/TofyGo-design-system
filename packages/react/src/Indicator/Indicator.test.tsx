@@ -1,4 +1,4 @@
-import { indicatorSizes, resetWarnings } from '@ds/core';
+import { indicatorSizes, indicatorTones, resetWarnings } from '@ds/core';
 import { PassportIcon } from '@ds/icons';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -93,5 +93,23 @@ describe('Indicator', () => {
         await unmount();
       }
     }
+  });
+
+  it('her tonun kendi rengi vardır, kırmızı yalnız yetişkin ekranındadır', async () => {
+    const dots = (tones: readonly (typeof indicatorTones)[number][]) => tones.map((tone) => <Indicator key={tone} label={tone} tone={tone} testID={tone} />);
+    const child = indicatorTones.filter((tone) => tone !== 'danger');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const first = await render(dots(child));
+    expect(warn).not.toHaveBeenCalled();
+    const fills = child.map((tone) => getComputedStyle(dotOf(first.getByTestId(tone).element())).backgroundColor);
+    // Bilgi ana renktedir, vurgu ile "henüz değil" aynı sarıdır.
+    expect(new Set(fills).size).toBe(child.length - 2);
+    await first.unmount();
+    await (await render(dots(['danger']))).unmount();
+    expect(warn).toHaveBeenCalled();
+    warn.mockClear();
+    resetWarnings();
+    await render(dots(['danger']), { audience: 'adult' });
+    expect(warn).not.toHaveBeenCalled();
   });
 });

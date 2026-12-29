@@ -38,12 +38,15 @@ function Circle({ number, state, size }: { number: number; state: StepState; siz
 }
 
 /** Daireler üstte bir sırada, adları altta. Yalnızca bulunulan adımın adı yazar, öbürlerini ekran okuyucu okur; kendi eni yeterse hepsininki yazar. */
-export function Stepper({ label, steps, current, done, size = 'md', testID, style, ref }: StepperProps) {
+export function Stepper({ label, steps, current, done, orientation = 'horizontal', size = 'md', testID, style, ref }: StepperProps) {
   const messages = useMessages(StepperTexts);
   const t = useTokens();
   const wideItem = useWideItem();
   const { reached, onLayout } = useContainer();
-  const wide = reached.includes('md');
+  const vertical = orientation === 'vertical';
+  /** Bütün adlar yazar: geniş kapta ve dikey dizide. */
+  const wide = vertical || reached.includes('md');
+  const grown = useTextScale(t.stepper.label[size].lineHeight);
   const token = t.stepper;
   const found = steps.findIndex((step) => step.id === current);
   if (found === -1 && !done) warnOnce(`stepper:${current}`, `Stepper: "${current}" adımlar arasında yok.`);
@@ -67,6 +70,29 @@ export function Stepper({ label, steps, current, done, size = 'md', testID, styl
       <Animated.View style={[styles.fill, { borderRadius: t.radius.bar, backgroundColor: token.lineColor.full, transform: [{ translateX: filled ? '0%' : '-100%' }, { translateX: filled ? 0 : -1 }] }, transition(t.motion.progress, 'transform')]} />
     </View>
   );
+  if (vertical)
+    return (
+      <View ref={ref} testID={testID} role="list" aria-label={label} style={[wideItem, style]}>
+        {steps.map((step, index) => {
+          const state = stepState(index, at);
+          const last = index === steps.length - 1;
+          return (
+            <View key={step.id} role="listitem" accessible aria-label={spoken(index)} style={[styles.beside, { gap: token.sideGap }]}>
+              <View style={styles.pole}>
+                <Circle number={index + 1} state={state} size={size} />
+                {!last && (
+                  <View style={[styles.drop, { width: token.line, minHeight: token.stepGap, marginVertical: token.gap, borderRadius: t.radius.bar, backgroundColor: token.lineColor.empty }]}>
+                    <Animated.View style={[styles.fill, { borderRadius: t.radius.bar, backgroundColor: token.lineColor.full, transform: [{ translateY: state === 'done' ? '0%' : '-100%' }, { translateY: state === 'done' ? 0 : -1 }] }, transition(t.motion.progress, 'transform')]} />
+                  </View>
+                )}
+              </View>
+              {/* Adın ilk satırı dairesiyle ortalanır. */}
+              <View style={[styles.words, { paddingTop: Math.max(0, (token.circle[size] - token.label[size].lineHeight * grown) / 2), paddingBottom: last ? 0 : token.stepGap }]}>{words(index)}</View>
+            </View>
+          );
+        })}
+      </View>
+    );
   return (
     <View ref={ref} testID={testID} role="list" aria-label={label} onLayout={onLayout} style={[wideItem, style]}>
       <ContainerScope reached={reached}>
@@ -99,6 +125,10 @@ const styles = StyleSheet.create({
   column: { ...equalPart, alignSelf: 'flex-start' },
   rail: { flexDirection: 'row', alignItems: 'center' },
   dot: { flexShrink: 0 },
+  beside: { flexDirection: 'row' },
+  pole: { flexShrink: 0, alignItems: 'center' },
+  drop: { flexGrow: 1, overflow: 'hidden' },
+  words: { flex: 1, minWidth: 0 },
   circle: { alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   number: { fontVariant: ['tabular-nums'] },
   mark: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },

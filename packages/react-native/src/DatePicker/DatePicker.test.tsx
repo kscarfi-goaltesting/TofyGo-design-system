@@ -35,12 +35,12 @@ describe('DatePicker', () => {
 
   it('takvimden seçilen gün alana yazılır ve panel kapanır', async () => {
     const onChange = jest.fn();
-    const { getByLabelText, getByRole, queryByText } = await render(<DatePicker label="Report day" defaultValue="2026-12-17" onChange={onChange} />, adult);
+    const { getByLabelText, getByRole, queryByRole } = await render(<DatePicker label="Report day" defaultValue="2026-12-17" onChange={onChange} />, adult);
     await user.press(getByRole('button', { name: 'Open the calendar: Report day' }));
     await waitFor(() => expect(getByRole('button', { name: 'Monday, December 21, 2026', ...hidden })).toBeTruthy());
     await user.press(getByRole('button', { name: 'Monday, December 21, 2026', ...hidden }));
     expect(onChange).toHaveBeenCalledWith('2026-12-21');
-    await waitFor(() => expect(queryByText('December 2026', hidden)).toBeNull());
+    await waitFor(() => expect(queryByRole('button', { name: 'Month: December', ...hidden })).toBeNull());
     expect(getByLabelText('Report day')).toHaveProp('value', '12/21/2026');
   });
 
@@ -57,11 +57,11 @@ describe('DatePicker', () => {
 
   it('boş bırakılabilen alan panelden silinir, kapalı alan açılmaz', async () => {
     const onChange = jest.fn();
-    const { getByRole, update, queryByText } = await render(<DatePicker label="Report day" optional defaultValue="2026-12-17" onChange={onChange} />, adult);
+    const { getByRole, update, queryByRole } = await render(<DatePicker label="Report day" optional defaultValue="2026-12-17" onChange={onChange} />, adult);
     await user.press(getByRole('button', { name: 'Open the calendar: Report day' }));
     await user.press(getByRole('button', { name: 'Clear the date', ...hidden }));
     expect(onChange).toHaveBeenCalledWith(null);
-    await waitFor(() => expect(queryByText('December 2026', hidden)).toBeNull());
+    await waitFor(() => expect(queryByRole('button', { name: 'Month: December', ...hidden })).toBeNull());
     await update(<DatePicker label="Report day" disabled />);
     expect(getByRole('button', { name: 'Open the calendar: Report day' })).toBeDisabled();
   });

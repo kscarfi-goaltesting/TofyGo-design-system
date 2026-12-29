@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CityName } from '@ds/art';
-import { avatarColors, isDrawnCity } from '@ds/core';
+import { avatarColors, avatarSizes, isDrawnCity } from '@ds/core';
 import { SuitcaseIcon } from '@ds/icons';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
 import { Avatar } from './Avatar.tsx';
@@ -89,5 +89,23 @@ describe('Avatar', () => {
     );
     expect(['sm', 'md', 'lg'].map((size) => screen.getByTestId(size).element().getBoundingClientRect().width)).toEqual([32, 48, 80]);
     expect(new Set(avatarColors.map((color) => getComputedStyle(screen.getByTestId(`renk-${color}`).element()).backgroundColor)).size).toBe(5);
+  });
+
+  it('tam daire her boyda dairedir; harfte, resimde ve çantada', async () => {
+    const screen = await render(
+      <>
+        {avatarSizes.map((size) => (
+          <Avatar key={size} name="Deniz" shape="circle" size={size} testID={size} />
+        ))}
+        <Avatar name="Mira" shape="circle" item={SuitcaseIcon} testID="item" />
+        <Avatar name="Ada" testID="rounded" />
+      </>,
+    );
+    const share = (id: string) => {
+      const box = screen.getByTestId(id).element();
+      return parseFloat(getComputedStyle(box).borderTopLeftRadius) / box.getBoundingClientRect().width;
+    };
+    for (const id of [...avatarSizes, 'item']) expect(share(id), id).toBeGreaterThanOrEqual(0.5);
+    expect(share('rounded')).toBeLessThan(0.5);
   });
 });

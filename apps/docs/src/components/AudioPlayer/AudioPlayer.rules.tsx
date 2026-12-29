@@ -31,4 +31,18 @@ export default {
     do: <AudioPlayer {...base} />,
     dont: <AudioPlayer {...base} title="seal_final_2.mp3" />,
   },
+  'record-keeps': {
+    do: (
+      <Stack gap="sm">
+        <AudioPlayer {...base} />
+        <AudioPlayer {...base} title="My story" tone="record" />
+      </Stack>
+    ),
+    dont: (
+      <Stack gap="sm">
+        <AudioPlayer {...base} tone="record" />
+        <AudioPlayer {...base} title="My story" tone="record" />
+      </Stack>
+    ),
+  },
 } satisfies RuleExamples;

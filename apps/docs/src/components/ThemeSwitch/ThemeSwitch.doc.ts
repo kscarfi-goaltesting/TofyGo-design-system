@@ -22,6 +22,7 @@ export default {
     { id: 'in-settings', do: 'Tema ayarların içinde.', dont: 'Tema sorunun yanında.', why: 'Tema bir kez seçilir. Oyunun yanında durursa çocuk oynarken ekranı karartır.' },
   ],
   behavior: [
+    { topic: 'Biçim', text: '`shape="pill"` tam yuvarlak uçludur, varsayılan `rounded` yumuşak köşelidir. Aynı ekrandaki seçiciler aynı biçimi alır.' },
     { topic: 'Değer', text: 'Temayı kendi değiştirmez ve saklamaz. Seçimi AppProvider’a `theme` olarak siz verirsiniz.' },
     { topic: 'Başlangıç', text: 'İlk açılışta `auto` verin. Kişi seçene kadar cihazın ayarı geçerlidir.' },
     { topic: 'Dar kap', text: 'Tek satıra sığmazsa ikonlar gider, yazının iki yanındaki boşluk aynı kalır. Boşluk ancak 320 px telefonda 12 px’e iner.' },

@@ -29,13 +29,13 @@ export const LongText: Story = {
     ),
   },
 };
-/** Dört oran yan yana. Yazı en basık kutuya da sığar: büyük olsa kutuyu uzatır, oranı bozardı. */
+/** Bütün oranlar: kare, yatay, dikey. Yazı en basık kutuya da sığar: büyük olsa kutuyu uzatır, oranı bozardı. */
 export const Overview: Story = {
   render: () => (
     <Grid itemWidth="sm">
       {imageRatios.map((ratio, index) => (
         <AspectRatio key={ratio} ratio={ratio}>
-          <Surface tone={(['calm', 'notice', 'success', 'play'] as const)[index]!} padding="md" rounded>
+          <Surface tone={(['calm', 'notice', 'success', 'play'] as const)[index % 4]!} padding="md" rounded>
             <Text strong>{ratio}</Text>
           </Surface>
         </AspectRatio>

@@ -43,6 +43,55 @@
   --ds-inset: 0px;
 }
 
+/* Okuyucunun duyduğu başlık yer tutmaz; görünen ad iki butondur. */
+.ds-calendar:where(:not([data-narrow])) .ds-calendar__title:has(> .ds-hidden) {
+  position: absolute;
+}
+
+/* Uzun ay adı büyük yazıda bölünmez: butonu satıra sığana kadar küçülür, sonra yıl alta iner. */
+.ds-calendar__switches {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  align-items: center;
+  justify-content: center;
+  container-type: inline-size;
+  --ds-inset: calc(2 * var(--ds-calendar-switch-padding) + var(--ds-calendar-switch-gap) + var(--ds-size-icon-sm));
+}
+
+.ds-calendar__switch {
+  display: inline-flex;
+  flex: none;
+  gap: var(--ds-calendar-switch-gap);
+  align-items: center;
+  max-inline-size: 100%;
+  min-block-size: var(--ds-calendar-switch-height);
+  margin: 0;
+  padding: 0 var(--ds-calendar-switch-padding);
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  color: inherit;
+  font: var(--ds-calendar-switch-type);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  --_radius: var(--ds-calendar-switch-radius);
+  --_pressed: var(--ds-calendar-pressed);
+}
+
+.ds-calendar__switch:where([aria-expanded='true']) {
+  background-color: var(--ds-calendar-switch-open);
+}
+
+.ds-calendar__switch-arrow {
+  display: grid;
+  transition: transform var(--ds-motion-toggle);
+}
+
+.ds-calendar__switch:where([aria-expanded='true']) .ds-calendar__switch-arrow {
+  transform: rotate(180deg);
+}
+
 .ds-calendar__weeks {
   container-type: inline-size;
   min-inline-size: 0;
@@ -95,6 +144,13 @@
 /* Uzun ay adı kutusuna sığsın. */
 .ds-calendar__parts:where([data-part='month']) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Günlerin yerinde açılır: dört satır beş haftanın boyuna yayılır, sayfa zıplamaz. */
+.ds-calendar__parts:where([data-wide]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  min-block-size: calc(6 * var(--ds-calendar-day-md));
 }
 
 .ds-calendar__grid:where([data-way]),

@@ -70,4 +70,20 @@ describe('Stepper', () => {
     );
     await expect.poll(() => width('Print the letter')).toBeGreaterThan(100);
   });
+
+  it('dikeyde adımlar alt alta dizilir; dar ekranda her adımın adı ve açıklaması görünür', async () => {
+    await page.viewport(320, 800);
+    const { getByText, container } = await render(<Stepper label="Set up" steps={steps} current="children" orientation="vertical" />);
+    for (const text of ['Name your class', 'Example: Class 4B', 'Add the children', 'Print the letter']) expect(getByText(text, { exact: true }).element().getBoundingClientRect().width, text).toBeGreaterThan(50);
+    const tops = [...container.querySelectorAll('.ds-stepper__circle')].map((circle) => circle.getBoundingClientRect().top);
+    expect(tops).toEqual([...tops].sort((a, b) => a - b));
+    expect(new Set(tops).size).toBe(steps.length);
+    // Çizgi iki dairenin arasındadır, son adımın çizgisi yoktur.
+    expect(container.querySelectorAll('.ds-stepper__line')).toHaveLength(steps.length - 1);
+    const [first, second] = container.querySelectorAll('.ds-stepper__circle');
+    const line = container.querySelector('.ds-stepper__line')!.getBoundingClientRect();
+    expect(line.top).toBeGreaterThanOrEqual(first!.getBoundingClientRect().bottom);
+    expect(line.bottom).toBeLessThanOrEqual(second!.getBoundingClientRect().top);
+    await expectNoAxeProblems(container);
+  });
 });

@@ -14,7 +14,7 @@ export default {
     { id: 'not-text', do: 'Yazı kendi yüksekliğini buluyor.', dont: 'Yazı oranlı bir kutuya hapsedilmiş.', why: 'Yazı büyütülünce kutuya sığmaz. Kap uzar ama oranın bir anlamı kalmaz.' },
   ],
   behavior: [
-    { topic: 'Oran', text: '`1:1`, `4:3`, `3:2` ve `16:9`. Varsayılan 4:3, öğretim görsellerinin oranıdır.' },
+    { topic: 'Oran', text: 'On iki hazır oran. Yatay: `5:4`, `4:3`, `3:2`, `16:10`, `16:9`, `2:1`, `21:9`. Dikey: `4:5`, `3:4`, `2:3`, `9:16`. Kare: `1:1`. Varsayılan 4:3, öğretim görsellerinin oranıdır.' },
     { topic: 'Uzun içerik', text: 'Oran en küçük boydur. İçerik sığmazsa kap uzar, hiçbir şey kesilmez.' },
     { topic: 'Dar kap', text: 'Kabının genişliğini alır, yüksekliği orandan gelir. Daralınca birlikte küçülür.' },
     { topic: 'Uzun komşu', text: 'Aynı satırda daha uzun bir kart olsa da uzamaz, oranı aynı kalır.' },

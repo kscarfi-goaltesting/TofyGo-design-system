@@ -23,6 +23,7 @@ export default {
     { id: 'show-two', do: 'İki dil yan yana.', dont: 'İki dil listenin arkasında.', why: 'Dilini arayan kişi listeyi açacak kadar okuyamayabilir. Adını görmesi yeter.' },
   ],
   behavior: [
+    { topic: 'Biçim', text: '`shape="pill"` tam yuvarlak uçludur, varsayılan `rounded` yumuşak köşelidir. Liste olarak açıldığında da aynıdır.' },
     { topic: 'Kaç dil', text: 'İki ve üç dil SegmentedControl, dört ve fazlası Select olur. Karar kendiliğinden verilir.' },
     { topic: 'Değer', text: 'Seçimi saklamaz ve uygulamanın dilini kendi değiştirmez. Kodu alıp AppProvider’a `locale` olarak siz verirsiniz.' },
     { topic: 'Çocuk ekranı', text: 'Çocuk ekranında ParentGate’in arkasında durur.' },

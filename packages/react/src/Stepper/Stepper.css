@@ -172,6 +172,65 @@
   }
 }
 
+/*
+ * Dikey dizi: daireler solda alt alta, çizgi aşağı iner. Ad ve açıklama hep görünür, bu yüzden dar sütunda da okunur.
+ * Kabın enine göre değişen yatay kurallardan sonra gelir.
+ */
+.ds-stepper[data-orientation='vertical'] {
+  & .ds-stepper__steps {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 var(--ds-stepper-side-gap);
+  }
+
+  & .ds-stepper__rail {
+    flex-direction: column;
+    grid-row: var(--_at);
+    grid-column: 1;
+  }
+
+  & .ds-stepper__line {
+    flex: 1 0 var(--ds-stepper-step-gap);
+    inline-size: var(--ds-stepper-line);
+    block-size: auto;
+    margin-block: var(--ds-stepper-gap);
+    margin-inline: 0;
+  }
+
+  & .ds-stepper__fill:not([data-visible]) {
+    transform: translateY(calc(-100% - 1px)); /* token-dışı: yuvarlama payı */
+  }
+
+  & .ds-stepper__text {
+    position: static;
+    grid-row: var(--_at);
+    grid-column: 2;
+    inline-size: auto;
+    block-size: auto;
+    /* Adın ilk satırı dairesiyle ortalanır. */
+    padding-block: max(0px, calc((var(--_circle) - 1lh) / 2)) var(--ds-stepper-step-gap);
+    padding-inline-end: 0;
+    overflow: visible;
+    clip-path: none;
+    font: var(--_label);
+  }
+
+  & .ds-stepper__step:last-child .ds-stepper__text {
+    padding-block-end: 0;
+  }
+
+  & .ds-stepper__position {
+    position: absolute;
+    inline-size: 1px; /* token-dışı: gizli yazı */
+    block-size: 1px; /* token-dışı: gizli yazı */
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  & .ds-stepper__step[data-state='ahead'] .ds-stepper__label {
+    color: var(--ds-stepper-text-ahead);
+  }
+}
+
 @media (forced-colors: active) {
   .ds-stepper__line {
     background-color: GrayText;

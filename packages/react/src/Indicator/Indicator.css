@@ -9,6 +9,57 @@
   --_size: var(--ds-indicator-size-md);
   --_count: var(--ds-indicator-count-md);
   --_gap: 0px;
+  --_fill: var(--ds-indicator-tone-primary-fill);
+  --_edge: var(--ds-indicator-tone-primary-edge);
+  --_ink: var(--ds-indicator-tone-primary-text);
+}
+
+.ds-indicator:where([data-tone='neutral']) {
+  --_fill: var(--ds-indicator-tone-neutral-fill);
+  --_edge: var(--ds-indicator-tone-neutral-edge);
+  --_ink: var(--ds-indicator-tone-neutral-text);
+}
+
+.ds-indicator:where([data-tone='secondary']) {
+  --_fill: var(--ds-indicator-tone-secondary-fill);
+  --_edge: var(--ds-indicator-tone-secondary-edge);
+  --_ink: var(--ds-indicator-tone-secondary-text);
+}
+
+.ds-indicator:where([data-tone='correct']) {
+  --_fill: var(--ds-indicator-tone-correct-fill);
+  --_edge: var(--ds-indicator-tone-correct-edge);
+  --_ink: var(--ds-indicator-tone-correct-text);
+}
+
+.ds-indicator:where([data-tone='not-yet']) {
+  --_fill: var(--ds-indicator-tone-not-yet-fill);
+  --_edge: var(--ds-indicator-tone-not-yet-edge);
+  --_ink: var(--ds-indicator-tone-not-yet-text);
+}
+
+.ds-indicator:where([data-tone='info']) {
+  --_fill: var(--ds-indicator-tone-info-fill);
+  --_edge: var(--ds-indicator-tone-info-edge);
+  --_ink: var(--ds-indicator-tone-info-text);
+}
+
+.ds-indicator:where([data-tone='accent']) {
+  --_fill: var(--ds-indicator-tone-accent-fill);
+  --_edge: var(--ds-indicator-tone-accent-edge);
+  --_ink: var(--ds-indicator-tone-accent-text);
+}
+
+.ds-indicator:where([data-tone='danger']) {
+  --_fill: var(--ds-indicator-tone-danger-fill);
+  --_edge: var(--ds-indicator-tone-danger-edge);
+  --_ink: var(--ds-indicator-tone-danger-text);
+}
+
+.ds-indicator:where([data-tone='inverse']) {
+  --_fill: var(--ds-indicator-tone-inverse-fill);
+  --_edge: var(--ds-indicator-tone-inverse-edge);
+  --_ink: var(--ds-indicator-tone-inverse-text);
 }
 
 .ds-indicator:where([data-size='sm']) {
@@ -35,18 +86,28 @@
 }
 
 .ds-indicator__dot {
+  position: relative;
   box-sizing: content-box;
   flex: none;
   inline-size: var(--_size);
   block-size: var(--_size);
   border: var(--_gap) solid var(--ds-indicator-paper);
   border-radius: var(--ds-indicator-radius);
-  background-color: var(--ds-indicator-fill);
+  background-color: var(--_fill);
   opacity: 0;
   transform: scale(var(--ds-scale-mark));
   transition:
     transform var(--ds-motion-check),
     opacity var(--ds-motion-fade);
+}
+
+/* Sarı ve açık lila zeminden ayrılmaz: noktanın içinde bir ton koyu ince kenar durur. */
+.ds-indicator__dot::after {
+  position: absolute;
+  inset: 0;
+  border: var(--ds-line-width-control) solid var(--_edge);
+  border-radius: inherit;
+  content: '';
 }
 
 .ds-indicator:where([data-visible]) .ds-indicator__dot {
@@ -67,12 +128,16 @@
   block-size: auto;
   min-block-size: var(--_count);
   padding-inline: var(--ds-indicator-padding);
-  color: var(--ds-indicator-text);
+  color: var(--_ink);
   font: var(--ds-indicator-type);
   white-space: nowrap;
 }
 
 @media (forced-colors: active) {
+  .ds-indicator__dot::after {
+    content: none;
+  }
+
   .ds-indicator__dot {
     border-color: Canvas;
     background-color: CanvasText;

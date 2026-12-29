@@ -22,8 +22,10 @@ export default {
     { id: 'long-only', do: 'Tek kelimede yalnızca dinle butonu.', dont: 'Tek kelime için koca bir çalıcı.', why: 'Bir saniyelik sesin geri alınacak yeri yoktur. Çocuk dört butonun arasında kelimeyi arar.' },
     { id: 'full-text', do: 'Metin sesin tamamı.', dont: 'Metin yalnızca bir özet.', why: 'Duymayan çocuk hikâyeyi buradan okur. Özet ona hikâyenin yarısını verir.' },
     { id: 'plain-title', do: 'Başlık hikâyenin adı.', dont: 'Başlık dosyanın adı.', why: 'Çocuk dosya adından ne dinleyeceğini anlamaz.' },
+    { id: 'record-keeps', do: 'Krem kâğıt çocuğun kendi kaydında.', dont: 'Ekrandaki her çalıcı krem kâğıtta.', why: 'Krem kâğıt sistemde "bu sende kalır" der: pasaport, defter, kayıt. Her yerde görünürse bunu söyleyemez.' },
   ],
   behavior: [
+    { topic: 'Zemin', text: '`tone="plain"` varsayılandır: beyaz kart, koyu temada koyu kart. `tone="record"` krem kayıt kâğıdıdır ve koyu temada da aydınlık kalır.' },
     { topic: 'Başlangıç', text: 'Kendiliğinden başlamaz. Ses ilk dokunuşta istenir, önceden indirilmez.' },
     { topic: 'Boş hâl', text: 'Ses henüz inmemişken çubuk ve ileri butonu kapalıdır. Ses gelince açılır.' },
     { topic: 'Başka bir ses başlayınca', text: 'Hikâye durur, yeri kaybolmaz.' },

@@ -21,6 +21,7 @@ export default {
     { id: 'label', do: 'Hangi sınıf olduğu yazıyor.', dont: 'İşaretler tek başına duruyor.', why: 'Grubun adı görünmüyorsa öğretmen hangi sınıfa baktığını bilemez.' },
   ],
   behavior: [
+    { topic: 'Biçim', text: '`shape="circle"` herkesi ve kalan sayıyı daire yapar. Tek kişi başka biçim almaz.' },
     { topic: 'Dar kap', text: 'Sığmayan işaretler alt satıra iner, hiçbiri kesilmez.' },
     { topic: 'Kalan sayı', text: '`max` verilmezse herkes görünür. Verilirse kalanlar "+3" diye yazılır.' },
     { topic: 'Uzun metin', text: 'Adlar görünmez, ekran okuyucu tek tek söyler. Adı okunması gereken yerde `ChildRow` kullanılır.' },

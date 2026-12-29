@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { indicatorSizes } from '@ds/core';
+import { indicatorSizes, indicatorTones } from '@ds/core';
 import { BellIcon, InboxIcon, MyJourneyIcon, PassportIcon } from '@ds/icons';
 import { Button, Card, Heading, Icon, IconButton, Indicator, Stack, Text } from '@ds/ui';
+import { AdultOnly } from '../../adult-only.tsx';
 import type { Meta, StoryObj } from '../../story.ts';
 
 const meta = {
@@ -39,6 +40,19 @@ export const Alone: Story = {
     </Stack>
   ),
 };
+/** Rengi neyin yeni olduğunu söyler: doğru, henüz değil, ödül. Kırmızı yalnızca yetişkin ekranındadır. */
+export const Tones: Story = {
+  render: () => (
+    <Stack direction="horizontal" gap="md" wrap>
+      {indicatorTones.map((tone) => (
+        <Indicator key={tone} tone={tone} label={`New, ${tone}`}>
+          <IconButton icon={InboxIcon} label={`Inbox, ${tone}`} variant="secondary" />
+        </Indicator>
+      ))}
+    </Stack>
+  ),
+  parameters: { audience: 'adult' },
+};
 /** Yeni bir şey yok: nokta gider, yeri kalır. */
 export const Hidden: Story = { args: { visible: false } };
 
@@ -67,7 +81,7 @@ export const Counting: Story = {
   parameters: { audience: 'adult' },
 };
 
-/** Bütün boylar ve yerler. */
+/** Bütün boylar, yerler ve renkler. */
 export const Overview: Story = {
   render: () => (
     <Stack gap="lg">
@@ -90,6 +104,24 @@ export const Overview: Story = {
           </Indicator>
         </Stack>
       ))}
+      <Stack direction="horizontal" gap="md" wrap>
+        {indicatorTones
+          .filter((tone) => tone !== 'danger')
+          .map((tone) => (
+            <Indicator key={tone} tone={tone} label={`New, ${tone}`}>
+              <IconButton icon={InboxIcon} label={`Inbox, ${tone}`} variant="secondary" />
+            </Indicator>
+          ))}
+      </Stack>
+      <AdultOnly>
+        <Stack direction="horizontal" gap="md" wrap>
+          {indicatorTones.map((tone) => (
+            <Indicator key={tone} tone={tone} count={3} label={`New messages, ${tone}`}>
+              <IconButton icon={InboxIcon} label={`Inbox, ${tone}`} variant="secondary" />
+            </Indicator>
+          ))}
+        </Stack>
+      </AdultOnly>
       <Card>
         <Stack gap="sm">
           <Heading level={3}>Cities</Heading>

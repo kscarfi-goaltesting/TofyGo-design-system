@@ -73,6 +73,17 @@
     "message": {
       "$type": "typography",
       "$value": "{type.body-strong}"
+    },
+    "plain": {
+      "$description": "Beyaz çaların içindeki parçalar: beyaz zeminde kendi tonlarıyla ayrılır",
+      "chip-fill": {
+        "$type": "color",
+        "$value": "{fill.neutral.default}"
+      },
+      "words-fill": {
+        "$type": "color",
+        "$value": "{fill.neutral.default}"
+      }
     }
   }
 }

@@ -17,6 +17,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 /** Hafta sonu seçilemez. Üstüne gelince nedeni takvimin altında yazar. */
 export const Unavailable: Story = { args: { label: 'Lesson day', isUnavailable: isWeekend, min: '2026-12-07', max: '2027-01-22' } };
+/** Ay ve yıl başlıktan seçilir. Uzaktaki bir güne oklarla tek tek gidilmez. */
+export const FarDay: Story = { args: { label: 'Birthday', defaultValue: '2016-04-23', min: '2010-01-01', max: '2026-12-31' } };
 /** Değer yokken takvim bugünün ayında açılır. */
 export const Empty: Story = { args: { defaultValue: null } };
 

@@ -130,6 +130,34 @@
     "today": {
       "$type": "color",
       "$value": "{border.selected}"
+    },
+    "switch": {
+      "$description": "Geniş biçimde ayı ve yılı açan iki buton",
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.control.sm}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{inner.sm}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{inner.xs}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.control.sm}"
+      },
+      "type": {
+        "$type": "typography",
+        "$value": "{type.control.md}"
+      },
+      "open": {
+        "$type": "color",
+        "$value": "{fill.neutral.default}",
+        "$description": "Açık olan seçicinin zemini"
+      }
     }
   }
 }

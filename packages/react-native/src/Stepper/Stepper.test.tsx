@@ -65,4 +65,10 @@ describe('Stepper', () => {
     );
     expect(styleOf(getByTestId('steps')).flexGrow).toBe(1);
   });
+
+  it('dikeyde her adımın adı ve açıklaması dar kapta da yazar', async () => {
+    const { getByText, getByLabelText } = await render(<Stepper label="Set up" steps={steps} current="children" orientation="vertical" />);
+    await fireEvent(getByLabelText('Set up'), 'layout', layout(280));
+    for (const text of ['Name your class', 'Add the children', 'Two letters are enough', 'Print the letter']) expect(getByText(text, { includeHiddenElements: true })).toBeOnTheScreen();
+  });
 });

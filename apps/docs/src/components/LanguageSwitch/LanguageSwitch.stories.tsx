@@ -30,13 +30,17 @@ export const Three: Story = { args: { languages: many.slice(0, 3) } };
 /** Dört dilden sonra hepsi yan yana sığmaz, liste olur. */
 export const Many: Story = { args: { languages: many } };
 
-/** Boylar ve iki hâl. */
+/** Hap: çevresindeki butonlar da hapsa. */
+export const Pill: Story = { args: { shape: 'pill' } };
+
+/** Boylar, iki hâl ve iki biçim. */
 export const Overview: Story = {
   render: () => (
     <Stack>
       {switcherSizes.map((size) => (
         <Live key={size} size={size} label={`Size ${size}`} languages={two} />
       ))}
+      <Live shape="pill" label="Pill" languages={two} />
       <Live label="Three languages" languages={many.slice(0, 3)} />
       <Grid itemWidth="md">
         {switcherSizes.map((size) => (

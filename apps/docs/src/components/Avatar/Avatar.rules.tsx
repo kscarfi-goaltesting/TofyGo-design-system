@@ -53,4 +53,20 @@ export default {
       </Stack>
     ),
   },
+  'one-shape': {
+    do: (
+      <Stack direction="horizontal" gap="xs">
+        <Avatar name="Deniz" shape="circle" />
+        <Avatar name="Mira" color={2} shape="circle" />
+        <Avatar name="Ada" color={3} shape="circle" />
+      </Stack>
+    ),
+    dont: (
+      <Stack direction="horizontal" gap="xs">
+        <Avatar name="Deniz" shape="circle" />
+        <Avatar name="Mira" color={2} />
+        <Avatar name="Ada" color={3} shape="circle" />
+      </Stack>
+    ),
+  },
 } satisfies RuleExamples;

@@ -20,6 +20,16 @@
       "$value": "{space.xs}",
       "$description": "Daire ile çizgi, daire ile yazı arası"
     },
+    "step-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Dikey dizide iki adımın arası: çizginin en kısa hâli"
+    },
+    "side-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Dikey dizide daire ile yazı arası"
+    },
     "text-gap": {
       "$type": "dimension",
       "$value": "{ref.size.2}"
@@ -68,7 +78,7 @@
         "$value": "{border.selected}"
       },
       "ahead": {
-        "$value": "{border.control}"
+        "$value": "{border.soft}"
       }
     },
     "ink": {

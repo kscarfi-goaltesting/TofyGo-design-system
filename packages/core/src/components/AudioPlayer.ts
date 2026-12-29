@@ -3,6 +3,8 @@ import type { AudioSource, CommonProps } from './shared.ts';
 
 export const audioPlayerSizes = ['md', 'lg'] as const;
 export type AudioPlayerSize = (typeof audioPlayerSizes)[number];
+export const audioPlayerTones = ['plain', 'record'] as const;
+export type AudioPlayerTone = (typeof audioPlayerTones)[number];
 
 /** Uzun ses ve hikâye. Tek kelime için AudioButton kullanılır. */
 export interface AudioPlayerProps extends CommonProps {
@@ -18,6 +20,11 @@ export interface AudioPlayerProps extends CommonProps {
   speeds?: readonly number[] | undefined;
   /** Sonuna gelince çalışır. */
   onEnd?: (() => void) | undefined;
+  /**
+   * Zemin. `plain` beyaz karttır, `record` krem kâğıt: hikâye ve anı köşesi için.
+   * @default 'plain'
+   */
+  tone?: AudioPlayerTone | undefined;
   /** Boy. Aynı ad bütün bileşenlerde aynı basamaktır. */
   size?: AudioPlayerSize | undefined;
 }

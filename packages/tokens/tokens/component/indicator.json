@@ -39,16 +39,113 @@
       "$type": "typography",
       "$value": "{type.control.xs}"
     },
-    "$type": "color",
-    "fill": {
-      "$value": "{fill.primary.default}"
-    },
-    "text": {
-      "$value": "{text.on-primary}"
-    },
     "paper": {
+      "$type": "color",
       "$value": "{surface.default}",
       "$description": "Kâğıt boşluğunun rengi"
+    },
+    "tone": {
+      "$type": "color",
+      "$description": "Dolgu, açık dolguyu zeminden ayıran ince kenar ve sayının rengi",
+      "neutral": {
+        "fill": {
+          "$value": "{fill.neutral.strong}"
+        },
+        "edge": {
+          "$value": "{fill.neutral.strong}"
+        },
+        "text": {
+          "$value": "{text.on-neutral-strong}"
+        }
+      },
+      "primary": {
+        "fill": {
+          "$value": "{fill.primary.default}"
+        },
+        "edge": {
+          "$value": "{fill.primary.default}"
+        },
+        "text": {
+          "$value": "{text.on-primary}"
+        }
+      },
+      "secondary": {
+        "fill": {
+          "$value": "{fill.secondary.pressed}"
+        },
+        "edge": {
+          "$value": "{border.placeholder}"
+        },
+        "text": {
+          "$value": "{text.on-secondary}"
+        }
+      },
+      "correct": {
+        "fill": {
+          "$value": "{fill.correct.default}"
+        },
+        "edge": {
+          "$value": "{border.correct}"
+        },
+        "text": {
+          "$value": "{text.on-correct}"
+        }
+      },
+      "not-yet": {
+        "fill": {
+          "$value": "{fill.not-yet.default}"
+        },
+        "edge": {
+          "$value": "{border.not-yet}"
+        },
+        "text": {
+          "$value": "{text.on-not-yet}"
+        }
+      },
+      "info": {
+        "fill": {
+          "$value": "{fill.info.default}"
+        },
+        "edge": {
+          "$value": "{fill.info.default}"
+        },
+        "text": {
+          "$value": "{text.on-info}"
+        }
+      },
+      "accent": {
+        "fill": {
+          "$value": "{fill.accent.default}"
+        },
+        "edge": {
+          "$value": "{border.not-yet}"
+        },
+        "text": {
+          "$value": "{text.on-accent}"
+        }
+      },
+      "danger": {
+        "fill": {
+          "$value": "{fill.danger.default}"
+        },
+        "edge": {
+          "$value": "{fill.danger.default}"
+        },
+        "text": {
+          "$value": "{text.on-danger}"
+        }
+      },
+      "inverse": {
+        "fill": {
+          "$value": "{fill.inverse.default}"
+        },
+        "edge": {
+          "$value": "{fill.inverse.default}"
+        },
+        "text": {
+          "$value": "{text.on-inverse}"
+        }
+      }
     }
   }
 }

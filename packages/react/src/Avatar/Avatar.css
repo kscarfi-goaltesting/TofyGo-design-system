@@ -86,8 +86,27 @@
   inset: 0;
 }
 
+/* Yuvarlak biçimde damganın kare çerçevesi dışarıda kalır; çevresinde kişinin rengi ince bir halka olur. */
+.ds-avatar:where([data-shape='circle']) {
+  --_radius: var(--ds-avatar-radius-circle);
+}
+
+.ds-avatar:where([data-shape='circle'])::before {
+  border-radius: var(--_radius);
+}
+
+.ds-avatar:where([data-shape='circle']) .ds-avatar__stamp {
+  inset: var(--_ring);
+  overflow: hidden;
+  border-radius: var(--_radius);
+}
+
+.ds-avatar:where([data-shape='circle']) .ds-avatar__stamp > * {
+  transform: scale(var(--ds-avatar-stamp-zoom));
+}
+
 /* Damga gelene kadar baş harf durur. Damganın kendi çerçevesi vardır, gelince renk çekilir. */
-.ds-avatar:has(> .ds-avatar__stamp[data-ready]) {
+.ds-avatar:where(:not([data-shape='circle'])):has(> .ds-avatar__stamp[data-ready]) {
   background-color: transparent;
 }
 

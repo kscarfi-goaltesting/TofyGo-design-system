@@ -1,8 +1,8 @@
 import { use, useState, type Ref } from 'react';
 import { StyleSheet, Text, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { CalendarTexts, commonTexts, formatDay, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, type CalendarPart, type CalendarProps as CoreCalendarProps, type DayString } from '@ds/core';
-import { ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@ds/icons';
+import { CalendarTexts, commonTexts, formatDay, monthNames, monthWeeks, useCalendarView, useLocale, useMessages, weekdayIndex, weekdayNames, type CalendarPart, type CalendarProps as CoreCalendarProps, type DayString } from '@ds/core';
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, InfoIcon } from '@ds/icons';
 import type { TypeStyle } from '@ds/tokens/native';
 import { Heading } from '../Heading/Heading.tsx';
 import { Icon } from '../Icon/Icon.tsx';
@@ -26,8 +26,10 @@ type CalendarView = ReturnType<typeof useCalendarView>;
 const from = (x: number): Keyframes => ({ from: { transform: [{ translateX: x }] }, to: { transform: [{ translateX: 0 }] } });
 /** Yeni ay geldiği yandan kayar. */
 const slides = fromTokens((t) => ({ before: from(-t.calendar.slide), after: from(t.calendar.slide) }));
-/** Dar biçimde yıl üç, ay iki sütundur: uzun ay adı kutusuna sığar. */
+/** Dar biçimde ay iki sütundur: uzun ay adı kutusuna sığar. */
 const choiceColumns = { year: 3, month: 2 };
+/** Geniş biçimde ayların ve yılların dört satırı bu kadar günün boyuna yayılır: günlerin yerinde açılır, sayfa zıplamaz. */
+const choiceDays = 6;
 
 const rowsOf = <T,>(items: readonly T[], columns: number): (T | undefined)[][] =>
   Array.from({ length: Math.ceil(items.length / columns) }, (_, row) => Array.from({ length: columns }, (_, column) => items[row * columns + column]));
@@ -46,10 +48,10 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
   // Gün kutusu 48 px, içindeki sayı 20 px'tir: kutular kabın iç boşluğuna taşınca sayılar yazıyla aynı hizada başlar ve yedi gün telefona sığar.
   const short = Math.max(0, 7 * token.day.md - width);
   const narrow = short > 2 * token.overhang;
-  const part = narrow ? view.part : 'day';
+  const { part } = view;
   const turn = (by: -1 | 1) => view.step(by);
   // Dar biçimde kaba sığdığı kadar sütun: web'deki `auto-fill` ile aynı.
-  const columns = part !== 'day' ? choiceColumns[part] : narrow ? Math.max(1, Math.floor((width + token.gap) / (token.day[size] + token.gap))) : 7;
+  const columns = part !== 'day' ? (narrow ? choiceColumns[part] : 3) : narrow ? Math.max(1, Math.floor((width + token.gap) / (token.day[size] + token.gap))) : 7;
   const [year, month] = view.cursor.split('-').map(Number) as [number, number];
   const weeks = monthWeeks(year, month).map((week) => week.map((each) => (each.inMonth ? each.day : undefined)));
   const weekdays = weekdayNames(locale, 'short');
@@ -80,14 +82,22 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
         <View style={[styles.row, { gap: narrow ? 0 : token.gap }]}>
           <IconButton icon={ChevronLeftIcon} label={part === 'day' ? messages.previousMonth : common.previous} size="md" disabled={!view.canPrevious} onPress={() => turn(-1)} />
           <View style={styles.cell} {...titleRegion}>
-            <Heading level={3} size="card" align="center">
-              {view.title}
-            </Heading>
+            {narrow ? (
+              <Heading level={3} size="card" align="center">
+                {view.title}
+              </Heading>
+            ) : (
+              // Ayın ve yılın adı iki butondur: basınca günlerin yerinde aylar ya da yıllar açılır.
+              <View style={[styles.row, styles.switches]}>
+                <Switch name={messages.month} label={monthNames(locale)[month - 1]!} open={part === 'month'} onPress={() => view.setPart(part === 'month' ? 'day' : 'month')} />
+                <Switch name={messages.year} label={String(year)} open={part === 'year'} onPress={() => view.setPart(part === 'year' ? 'day' : 'year')} />
+              </View>
+            )}
           </View>
           <IconButton icon={ChevronRightIcon} label={part === 'day' ? messages.nextMonth : common.next} size="md" disabled={!view.canNext} onPress={() => turn(1)} />
         </View>
-        <Animated.View key={`${part}-${view.title}`} style={[{ gap }, view.way && animate([slides(t)[view.way], t.motion.open], [fade, t.motion.fade])]}>
-          {!narrow && (
+        <Animated.View key={`${part}-${view.title}`} style={[{ gap: part === 'day' ? gap : token.gap }, !narrow && part !== 'day' && { minHeight: choiceDays * token.day.md }, view.way && animate([slides(t)[view.way], t.motion.open], [fade, t.motion.fade])]}>
+          {!narrow && part === 'day' && (
             // Her günün adında haftanın günü de okunur.
             <View style={styles.row} aria-hidden>
               {weekdays.map((each) => (
@@ -104,7 +114,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
                 </View>
               ))
             : rowsOf(view.choices, columns).map((row, index) => (
-                <View key={index} style={[styles.row, { gap: token.gap }]}>
+                <View key={index} style={[styles.row, !narrow && styles.stretch, { gap: token.gap }]}>
                   {row.map(
                     (each) =>
                       each && (
@@ -116,7 +126,7 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
                           closed={!each.open}
                           onPress={() => {
                             each.go();
-                            view.setPart(part === 'year' ? 'month' : 'day');
+                            view.setPart(part === 'year' && narrow ? 'month' : 'day');
                           }}
                         >
                           <PartName type={each.selected ? token.partStrong : token.part} color={each.open ? (each.selected ? token.text.selected : token.text.default) : token.text.disabled}>
@@ -136,6 +146,31 @@ export function Calendar({ label, value, defaultValue, onChange, min, max, isUna
         </View>
       )}
     </View>
+  );
+}
+
+/** Ayı ya da yılı açan buton: "December", "2026". */
+function Switch({ name, label, open, onPress }: { name: string; label: string; open: boolean; onPress: () => void }) {
+  const t = useTokens();
+  const token = t.calendar.switch;
+  const { type, lines } = useWholeWords(label, token.type);
+  return (
+    <PressBox
+      aria-label={`${name}: ${label}`}
+      aria-expanded={open}
+      onPress={onPress}
+      pressedFill={t.calendar.pressed}
+      radius={token.radius}
+      touch={{ height: token.height }}
+      style={[styles.row, styles.shrink, { gap: token.gap, minHeight: token.height, paddingHorizontal: token.padding, backgroundColor: open ? token.open : 'transparent' }]}
+    >
+      <Text {...lines} style={[type, styles.shrink, { color: t.calendar.text.default }]}>
+        {label}
+      </Text>
+      <Animated.View style={[{ transform: [{ rotate: open ? '180deg' : '0deg' }] }, transition(t.motion.toggle, 'transform')]}>
+        <Icon icon={ChevronDownIcon} tone="soft" size="sm" />
+      </Animated.View>
+    </PressBox>
   );
 }
 
@@ -248,6 +283,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center' },
   cell: { flex: 1, minWidth: 0 },
   center: { textAlign: 'center' },
+  switches: { flexWrap: 'wrap', justifyContent: 'center' },
+  stretch: { flexGrow: 1, alignItems: 'stretch' },
   shrink: { flexShrink: 1 },
   face: { alignItems: 'center', justifyContent: 'center' },
   ground: { ...StyleSheet.absoluteFill, pointerEvents: 'none' },

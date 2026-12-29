@@ -37,4 +37,11 @@ describe('AvatarGroup', () => {
     expect(group.scrollWidth).toBeLessThanOrEqual(160);
     expect(group.getBoundingClientRect().height).toBeGreaterThan(96);
   });
+
+  it('biçimi herkese ve sayının kutusuna verir', async () => {
+    const screen = await render(<AvatarGroup label="Class 4A" avatars={people} max={3} shape="circle" />, { audience: 'adult' });
+    for (const box of screen.container.querySelectorAll('.ds-avatar, .ds-avatar-group__more')) {
+      expect(parseFloat(getComputedStyle(box).borderTopLeftRadius)).toBeGreaterThanOrEqual(box.getBoundingClientRect().width / 2);
+    }
+  });
 });

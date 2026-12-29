@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { clampNumber, useFresh, warnOnce, type IndicatorProps as CoreIndicatorProps } from '@ds/core';
 import { useApp, useTokens } from '../AppProvider/context.ts';
+import { useAdultOnly } from '../internal/adult-only.ts';
 import { useFitItem } from '../internal/container.tsx';
 import { transitions } from '../internal/motion.ts';
 import { renew } from '../internal/moving.tsx';
@@ -11,12 +12,14 @@ import { useTextScale } from '../internal/text-scale.ts';
 
 export interface IndicatorProps extends CoreIndicatorProps, NativeProps {}
 
-export function Indicator({ label, children, count: given, size = 'md', visible = true, testID, style, ref }: IndicatorProps) {
+export function Indicator({ label, children, count: given, size = 'md', tone = 'primary', visible = true, testID, style, ref }: IndicatorProps) {
   const t = useTokens();
   const { audience } = useApp();
   const count = given === undefined ? undefined : clampNumber(given, { min: 0 });
   const fitItem = useFitItem();
   const token = t.indicator;
+  useAdultOnly('danger', tone === 'danger');
+  const colors = token.tone[tone === 'not-yet' ? 'notYet' : tone];
   const grown = useTextScale(token.type.fontSize);
   const line = token.type.lineHeight * useTextScale(token.type.lineHeight);
   const counted = count !== undefined && audience === 'adult';
@@ -36,14 +39,16 @@ export function Indicator({ label, children, count: given, size = 'md', visible 
       {...(shown ? { accessible: true, role: 'img' as const, 'aria-label': counted ? `${label}: ${count}` : label } : { 'aria-hidden': true })}
       style={[
         styles.dot,
-        { minWidth: side, minHeight: side, borderWidth: gap, borderColor: token.paper, borderRadius: token.radius, backgroundColor: token.fill },
+        { minWidth: side, minHeight: side, borderWidth: gap, borderColor: token.paper, borderRadius: token.radius, backgroundColor: colors.fill },
         counted && { paddingHorizontal: token.padding },
         { opacity: shown ? 1 : t.opacity.hidden, transform: [{ scale: shown ? 1 : t.scale.mark }] },
         transitions([t.motion.check, 'transform'], [t.motion.fade, 'opacity']),
       ]}
     >
+      {/* Sarı ve açık lila zeminden ayrılmaz: noktanın içinde bir ton koyu ince kenar durur. */}
+      <View style={[StyleSheet.absoluteFill, { borderWidth: t.lineWidth.control, borderColor: colors.edge, borderRadius: token.radius }]} />
       {counted && (
-        <Animated.Text key={key} style={[token.type, { color: token.text }, fresh && renew(t)]}>
+        <Animated.Text key={key} style={[token.type, { color: colors.text }, fresh && renew(t)]}>
           {seen! > 9 ? '9+' : seen}
         </Animated.Text>
       )}

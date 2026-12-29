@@ -95,6 +95,8 @@ export const BeforeSound: Story = {
     </AppProvider>
   ),
 };
+/** Krem kâğıt: hikâye köşesi ve anı sayfası için. */
+export const Record: Story = { args: { tone: 'record' } };
 export const Large: Story = { args: { size: 'lg' } };
 /** Hız istenmiyorsa buton hiç görünmez. */
 export const OneSpeed: Story = { args: { speeds: [1] } };
@@ -106,13 +108,14 @@ export const NoSound: Story = {
     </AppProvider>
   ),
 };
-/** İki boy, yazısı açık, daha dokunulmamış ve çalan hâl. */
+/** İki boy, iki zemin, yazısı açık, daha dokunulmamış ve çalan hâl. */
 export const Overview: Story = {
   render: () => (
     <Grid itemWidth="lg" gap="lg">
       {audioPlayerSizes.map((size) => (
         <Listening key={size} size={size} title={`Size ${size}`} source={`${size}.mp3`} transcript={transcript} />
       ))}
+      <Listening title="Record paper" source="record.mp3" transcript={transcript} tone="record" open />
       <Listening title="With the words" source="words.mp3" transcript={transcript} open />
       <AppProvider createAudio={silentAudio(length)}>
         <AudioPlayer title="Not touched yet" source="new.mp3" transcript={transcript} />
