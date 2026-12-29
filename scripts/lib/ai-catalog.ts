@@ -295,7 +295,7 @@ export const catalog: Record<string, [text: string, words: string]> = {
   LetterTile: ['A tile with one letter; pressed, it goes to its place in the word.', 'letter spelling tile scrabble'],
   SpellRow: ['A spelling game: the child hears a word and builds it from letters.', 'spelling letters anagram write word'],
   HiddenObject: ['A game where the child finds the named object in a city scene.', 'find object scene search game'],
-  GameCard: ['A card for choosing a game: one-color surface, paw print and the name of the game.', 'game menu choose play tile'],
+  GameCard: ['A card for choosing a game: one-color surface, the icon of the game and its name.', 'game menu choose play tile'],
   SkillProgress: ['Shows the four skills of a city with the four fingers of the paw.', 'skills progress reading listening speaking writing'],
   Stamp: ['The stamp of a finished city, or the place of a stamp not pressed yet.', 'city badge reward achievement'],
   PassportPage: ['A page of the passport: pressed stamps and the places of the next cities.', 'collection rewards stamps cities'],

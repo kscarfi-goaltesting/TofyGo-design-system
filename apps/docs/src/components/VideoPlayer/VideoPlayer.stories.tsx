@@ -28,7 +28,7 @@ const Room = ({ children }: { children: ReactNode }) =>
 
 /** On iki saniyelik örnek film. Sesi yoktur, altyazısı iki dildedir. */
 export const Default: Story = {};
-/** Kapak görseli yoksa gece zemini ve dev pati izi. */
+/** Kapak görseli yoksa düz gece zemini. */
 export const NoPoster: Story = { args: { poster: undefined } };
 /** Bulunduğu kabı doldurur: kendi ekranı olan video. */
 export const Full: Story = {

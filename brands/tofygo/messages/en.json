@@ -3,10 +3,6 @@
   "Link": {
     "external": "opens outside TofyGo"
   },
-  "VisitedDays": {
-    "visited": "{day}, paw print",
-    "todayVisited": "{day}, today, paw print"
-  },
   "CharacterStage": {
     "greet": "Say hi to Tofy"
   },

@@ -28,7 +28,7 @@ export default {
     dont: (
       <Stack gap="xs">
         <VisitedDays today={today} days={week.slice(0, 2)} total={22} />
-        <Text>Your paw print comes tonight</Text>
+        <Text>Your stamp comes tonight</Text>
       </Stack>
     ),
   },

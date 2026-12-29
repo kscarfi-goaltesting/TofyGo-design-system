@@ -42,8 +42,8 @@ export default {
   },
   accessibility: {
     keyboard: [],
-    says: ['23 days on the road', 'This week, list, 7 items', 'Monday, paw print', 'Tuesday', 'Thursday, today, paw print'],
-    notes: ['Gelinmeyen günde yalnızca günün adı okunur.', 'İz renkle birlikte koyulukla da ayrılır, gri tonda okunur.'],
+    says: ['23 days on the road', 'This week, list, 7 items', 'Monday, visited', 'Tuesday', 'Thursday, today, visited'],
+    notes: ['Gelinmeyen günde yalnızca günün adı okunur.', 'Gelinen günün damgası tiklidir: gri tonda da ayrılır.'],
   },
   related: ['DayDone', 'PassportPage', 'InkCounter', 'ReportBars'],
 } satisfies ComponentDoc;
