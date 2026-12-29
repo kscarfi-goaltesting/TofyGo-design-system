@@ -12,7 +12,7 @@ export default {
     story: 'Default',
     parts: [
       { name: 'Gezilen şehir', selector: '[data-status="done"]', text: 'Damgası basılı. Damga silinmez.' },
-      { name: 'Bulunulan şehir', selector: '[data-status="current"]', text: 'Tofy burada durur. Ekranda tek Tofy vardır.' },
+      { name: 'Bulunulan şehir', selector: '[data-status="current"]', text: 'Tofy durağın alt kenarına basar, adını örtmez. Ekranda tek Tofy vardır.' },
       { name: 'Sıradaki şehir', selector: '[data-status="next"]', text: 'Kesik çizgiyle bekler. Adı yazar.' },
       { name: 'Yol', selector: '.ds-journey-map__print', text: 'Yürünen izler beyaz, sıradakiler soluktur.' },
     ],

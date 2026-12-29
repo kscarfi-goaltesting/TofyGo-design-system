@@ -1,5 +1,6 @@
+import { poses } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
-import { enMessages, type CharacterMotion } from '@ds/core';
+import { characterMotionNames, enMessages, type CharacterMotion } from '@ds/core';
 import { characterMotions, loadCharacterStill } from '@ds/motion';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -283,6 +284,35 @@ describe.runIf(hasCharacter)('CharacterStage', () => {
     );
     const { scrollHeight, clientHeight } = container.querySelector('[data-page]')!;
     expect(scrollHeight).toBe(clientHeight);
+  });
+
+  it('tam ekranda hiçbir hareketin başı kutusunun üstünden taşmaz: zıplayan, ekranın kenarında kesilmez', async () => {
+    const { container, update } = await render(<CharacterStage motion="hello" size="xl" paused />);
+    const above: Partial<Record<CharacterMotion, number>> = {};
+    for (const motion of characterMotionNames) {
+      const { trim } = characterMotions[motion];
+      if (trim.start === 0) continue; // Kenardan gelen, karesini doldurur.
+      await update(<CharacterStage motion={motion} size="xl" paused />);
+      const [stage, frame] = ['.ds-character-stage', '.ds-character-stage__still'].map((part) => container.querySelector(part)!.getBoundingClientRect());
+      const over = stage!.top - (frame!.top + trim.top * frame!.height);
+      if (over > 1) above[motion] = Math.round(over);
+    }
+    expect(above).toEqual({});
+  });
+
+  it('kalan yeri dolduran poz ekranın enine kadar büyür, hareketi onunla aynı boydadır', async () => {
+    const { container } = await render(
+      <div style={{ inlineSize: 360, blockSize: 900, display: 'flex', flexDirection: 'column' }}>
+        <CharacterStage motion="hello" pose="welcome" size="fill" />
+      </div>,
+      { motion: 'reduce' },
+    );
+    const frame = container.querySelector('.ds-character-stage__pose')!.getBoundingClientRect();
+    const { aspectRatio } = poses.welcome;
+    const figure = Math.min(frame.width, frame.height * aspectRatio);
+    // Kollara ayrılan yer boş kalmaz: dar poz da kutunun enine yaklaşır.
+    expect(figure).toBeGreaterThan(330);
+    expect(figure).toBeLessThanOrEqual(360);
   });
 
   it('kenardan bakan karakter tam ekranda kutusunun altından taşmaz', async () => {

@@ -3,9 +3,10 @@ import { AppState, Image, Pressable, StyleSheet, useWindowDimensions, View, type
 import Animated from 'react-native-reanimated';
 import LottieView from 'lottie-react-native';
 import { characterStages, isCharacterPose, shouldCharacterPlay, timing, CharacterStageTexts, useMessages, useCharacterStage, useMoment, useStore, type CharacterMotion, type CharacterStageProps as CoreCharacterStageProps } from '@ds/core';
+import { poses } from '@ds/art';
 import { poseSources } from '@ds/art/native';
 import { hasCharacter } from '@ds/brand';
-import { characterFrame as trim, characterMotions, standIn, widePoses } from '@ds/motion';
+import { characterMotions, sceneFrame, standIn, widePoses } from '@ds/motion';
 import { characterMotionSources } from '@ds/motion/native/motions';
 import { characterStillSources } from '@ds/motion/native/stills';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
@@ -103,7 +104,8 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
   const plays = stage.phase !== 'still';
   const now = stage.phase === 'breathing' && rested === turn ? played : stage.motion;
   // Bütün çizimler sahnenin asıl hareketindeki boyda ve yerdedir.
-  const scene = use(SceneContext) ?? played;
+  const outer = use(SceneContext);
+  const scene = outer ?? played;
   /** Damga ve zıplama karakteri küçük çizer: sahne değişince karakter eski boyunda başlar, yenisine oturur. */
   const [stood, setStood] = useState({ scene, before: scene });
   if (stood.scene !== scene) setStood({ scene, before: stood.scene });
@@ -145,23 +147,27 @@ function Stage({ motion: wanted, pose: wantedPose, size = 'md', grounded, playKe
   const { size: sizes, tallest, share } = t.characterStage;
   const fills = size === 'fill';
   const full = size === 'xl' || fills || grounded;
+  // Dokununca gelen selam pencereyi değiştirmez: ölçü, uygulamanın istediği harekettendir.
+  const trim = sceneFrame(outer ?? motion, fills && pose ? poses[pose].aspectRatio : undefined);
   const across = !full || shown === 'pass-by' || shown === 'peek-in' || (pose && widePoses.includes(pose)) ? 1 : 1 - 2 * trim.inline;
   // Kenardan bakan, karenin altından çıkar: altta kırpılacak pay yoktur.
-  const down = full ? 1 - trim.top - (shown === 'peek-in' ? 0 : trim.bottom) : 1;
+  const down = full ? 1 - trim.peak - (shown === 'peek-in' ? 0 : trim.bottom) : 1;
   const room = useRoom(fills);
   const basis = wide ? 'wide' : 'narrow';
-  // Kırpılan karede saydam pay yer tutmaz, figür kutusunu doldurur. Tam ekranda, kısa ekrana başlık ve buton da sığsın diye küçülür.
+  // Kırpılan karede saydam pay yer tutmaz, figür kutusunu doldurur. Tam ekranda, kısa ekrana başlık ve buton da sığsın diye küçülür: ölçü karenin değil, pencerenin boyudur.
+  const tall = (tallest[basis] * window.height) / down;
   const side = fills
-    ? Math.min(sizes.fill, (share[basis] * (room.width ?? window.width)) / across, (room.height ?? tallest[basis] * window.height) / down)
-    : Math.min(sizes[size], size === 'xl' ? tallest[basis] * window.height : Infinity);
+    ? Math.min(sizes.fill, (share[basis] * (room.width ?? window.width)) / across, room.height === undefined ? tall : room.height / down)
+    : Math.min(sizes[size], size === 'xl' ? tall : Infinity);
   // Kare kutuya göre ölçülür: dar kapta kutuyla birlikte daralır. Saydam payı yandan taşar, bu pencere onu keser; üstü ve altı serbesttir.
-  const view = full ? ({ top: `${(-100 * trim.top) / down}%`, height: `${100 / down}%` } as const) : styles.fill;
+  // Kalan yeri dolduranda yan da serbesttir: selam veren kol pozdan geniş açılırsa kutudan biraz taşar.
+  const view = full ? ({ top: `${(-100 * trim.peak) / down}%`, height: `${100 / down}%`, overflow: fills ? 'visible' : 'hidden' } as const) : styles.fill;
   const frame = full ? ({ left: `${50 - 50 / across}%`, width: `${100 / across}%`, height: '100%' } as const) : styles.fill;
   const resize = useMemo(() => {
     const from = standIn(stood.before, stood.scene);
     return from && travel({ away: [{ translateX: `${(100 * from.x) / across}%` }, { translateY: `${100 * from.y}%` }, { scale: from.scale }], home: [{ translateX: '0%' }, { translateY: '0%' }, { scale: 1 }] });
   }, [stood, across]);
-  const place = full ? styles.fill : ({ position: 'absolute', left: 0, right: 0, top: `${100 * trim.top}%`, bottom: `${100 * trim.bottom}%` } as const);
+  const place = { position: 'absolute', left: 0, right: 0, top: `${(100 * (trim.top - (full ? trim.peak : 0))) / down}%`, bottom: full ? 0 : `${100 * trim.bottom}%` } as const;
   return (
     <View
       ref={useMergedRef(room.ref, ref)}
@@ -230,7 +236,8 @@ const styles = StyleSheet.create({
   /** Çizim düzene girmez: ayakları alt kenardadır, yer dar gelince kısalan odur. */
   room: { alignSelf: 'stretch', flexGrow: 1, flexShrink: 1, flexBasis: 0, alignItems: 'center', justifyContent: 'flex-end' },
   fill: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' },
-  view: { position: 'absolute', left: 0, right: 0, overflow: 'hidden' },
+  // Taşan saydam pay yanındaki butonun üstüne gelebilir: çizim dokunuşu tutmaz.
+  view: { position: 'absolute', left: 0, right: 0, overflow: 'hidden', pointerEvents: 'none' },
   layer: { position: 'absolute', top: 0 },
   waiting: { opacity: 0 },
 });

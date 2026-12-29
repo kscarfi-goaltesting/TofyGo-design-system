@@ -11,7 +11,7 @@ import { Stamp } from '../Stamp/Stamp.tsx';
 import { TaskStars } from '../TaskStars/TaskStars.tsx';
 import { Text } from '../Text/Text.tsx';
 import { CharacterStage } from '../CharacterStage/CharacterStage.tsx';
-import { frame } from '../internal/character-trim.ts';
+import { frameOf } from '../internal/character-trim.ts';
 import { cx } from '../internal/cx.ts';
 import { usePlaying } from '../internal/playing.ts';
 import { useReducedMotion } from '../internal/reduced-motion.ts';
@@ -90,7 +90,7 @@ function Show({ kind, title, stars, city, ink, taskNumber, actionLabel, onAction
           <PlayerContext value={null}>
             {isCity && city && <Stamp city={city} size="xl" state={past('stamp') ? 'stamped' : 'empty'} animated={playing} />}
             {hasCharacter && (
-              <div className="ds-celebration__character" style={frame}>
+              <div className="ds-celebration__character" style={frameOf(motion)}>
                 {/* Nefes de sonda kalan kare de damgadaki ya da zıplamadaki karakterin boyundadır. */}
                 <SceneContext value={motion}>
                   {playing || reduced || held ? <CharacterStage motion={waits ? 'breathe' : motion} pose={waits ? undefined : souvenir} size={size} /> : <CharacterStage motion={last} pose={souvenir} size={size} paused />}

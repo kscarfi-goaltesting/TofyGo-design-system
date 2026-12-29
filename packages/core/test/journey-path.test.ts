@@ -3,6 +3,8 @@ import { isWalked, journeyRoad, printsPerRoad, characterSpot, type Road } from '
 
 const counts = [1, 2, 3, 4, 5, 6, 7, 8, 9, 12];
 const roads = counts.flatMap((count) => (['tall', 'wide'] as const).map((shape): [string, Road] => [`${shape}, ${count} durak`, journeyRoad(count, shape)]));
+/** İki markanın çizimi: birinin ayağı karenin dibine daha yakındır. Sonuncusunda karakter yoktur, yeri amblem gösterir. */
+const drawings = [['ayağı yukarıda', { top: 0.152, bottom: 0.084 }], ['ayağı dipte', { top: 0.145, bottom: 0.049 }], ['karakteri yok', undefined]] as const;
 const far = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
 
 describe('haritanın yolu', () => {
@@ -50,9 +52,21 @@ describe('haritanın yolu', () => {
     });
   });
 
-  describe('damgalı durakta karakter', () => {
+  it.each(['tall', 'wide'] as const)('%s yolda karakter her çizimde aynı boydadır; ayağı durağın alt kenarına basar, adına inmez', (shape) => {
+    for (const [name, trim] of drawings) {
+      const road = journeyRoad(3, shape, trim);
+      const { top, bottom } = trim ?? drawings[0][1];
+      expect(road.character * (1 - top - bottom), name).toBeCloseTo(shape === 'tall' ? 110 : 147);
+      const { y } = characterSpot(road, { at: 1, to: null, step: 0, reached: 0, ratio: 0 }, printsPerRoad);
+      const here = road.stops[1]!;
+      if (trim) expect(y + road.character * (0.5 - bottom), name).toBeCloseTo(here.y + road.stop / 2);
+      else expect(y, name).toBe(here.y);
+    }
+  });
+
+  describe.each(drawings)('damgalı durakta karakter, %s', (_, trim) => {
     /** Karakterin karesinde çizilen beden: iki yanı, üstü ve altı saydamdır. */
-    const body = { side: 0.25, top: 0.37, bottom: 0.42 };
+    const body = { side: 0.25, top: 0.5 - (trim ?? drawings[0][1]).top, bottom: 0.5 - (trim ?? drawings[0][1]).bottom };
     /** Ad durağın altında başlar; en çok durağın 1,75 katı genişler. */
     const nameWidth = 1.75;
     const [textGap, line, least] = [8, 27, 96];
@@ -64,7 +78,7 @@ describe('haritanın yolu', () => {
 
     it.each(screens)('$width px yol, $text kat yazı, $lines satır ad: yola, damgaya ve hiçbir ada değmez', ({ width, text, lines }) => {
       for (const count of counts) {
-        const road = journeyRoad(count, 'tall');
+        const road = journeyRoad(count, 'tall', trim);
         const scale = width / road.width;
         // Tam figür ekranda 96 px'in altına inmez.
         const side = Math.max(least / scale, road.character);
@@ -86,7 +100,7 @@ describe('haritanın yolu', () => {
 
     it('geniş yolda uzun ada ve yola değmez', () => {
       for (const count of counts) {
-        const road = journeyRoad(count, 'wide');
+        const road = journeyRoad(count, 'wide', trim);
         const side = road.character;
         road.stops.forEach((_, index) => {
           const { x, y } = characterSpot(road, { at: index, to: null, step: 0, reached: count, ratio: 0 }, printsPerRoad);

@@ -1,4 +1,6 @@
 import { page, userEvent } from 'vitest/browser';
+import { hasCharacter } from '@ds/brand';
+import { characterMotions } from '@ds/motion';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { canForceColors, withForcedColors } from '../../test/forced.ts';
 import { expectNoAxeProblems, render } from '../../test/render.tsx';
@@ -178,6 +180,20 @@ describe('JourneyMap', () => {
         expect(second!.height).toBeLessThan(second!.line * 1.5);
         await unmount();
       }
+    });
+
+    it.runIf(hasCharacter).each([320, 390, 768, 1280])('%i px: bulunulan durakta karakterin ayağı durağın alt kenarına basar, adını örtmez', async (width) => {
+      await page.viewport(width, 800);
+      const { container } = await render(<JourneyMap label="Your journey" stops={more} current="tokyo" />, { motion: 'reduce' });
+      await document.fonts.ready;
+      const [frame] = boxes(container, '.ds-journey-map__character');
+      const { top, bottom } = characterMotions.breathe.trim;
+      const [head, feet] = [frame!.top + top * frame!.height, frame!.bottom - bottom * frame!.height];
+      const place = boxes(container, '.ds-journey-map__place')[2]!;
+      const name = boxes(container, '.ds-journey-map__name')[2]!;
+      expect(feet).toBeLessThanOrEqual(name.top);
+      expect(Math.abs(feet - place.bottom)).toBeLessThanOrEqual(8);
+      expect(feet - head).toBeGreaterThan(place.height * 0.8);
     });
 
     it('yazı iki katına çıkınca son ad kesilmez, harita uzar', async () => {

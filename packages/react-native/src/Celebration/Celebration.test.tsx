@@ -2,8 +2,9 @@ import { cityNames, type CityName } from '@ds/art';
 import { hasCharacter } from '@ds/brand';
 import { celebrationMotion, celebrationTimeline, enMessages, isCharacterPose } from '@ds/core';
 import { characterMotions } from '@ds/motion';
+import { getTokens } from '@ds/tokens/native';
 import { act, fireEvent, userEvent } from '@testing-library/react-native';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, Dimensions, StyleSheet } from 'react-native';
 import { render } from '../../test/render.tsx';
 import { Text } from '../Text/Text.tsx';
 import { Celebration } from './Celebration.tsx';
@@ -88,6 +89,18 @@ describe('Celebration', () => {
     await update(task(2));
     await skip(getByText('Task done!'));
     expect(stands('correct')).toBe(hasCharacter);
+  });
+
+  (hasCharacter ? it : it.skip)('şehirde karakterin boyunu damga verir, sahnenin kendi boyu onu küçültmez', async () => {
+    const window = jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 1280, height: 800, scale: 2, fontScale: 1 });
+    const { getByRole } = await render(<Celebration kind="city" city="london" title="We were here!" onAction={() => {}} />, { motion: 'reduce' });
+    const styleOf = (node: ReturnType<typeof getByRole>) => StyleSheet.flatten(node.props.style);
+    const stage = getByRole('img', { name: enMessages.CharacterStage[isCharacterPose('london') ? 'london' : celebrationMotion('city')] });
+    const share = (width: unknown, of: number) => (typeof width === 'number' ? width : (parseFloat(String(width)) / 100) * of);
+    const room = share(styleOf(stage.parent!).width, Number(styleOf(stage.parent!.parent!).maxWidth));
+    const { stamp, tallest, character } = getTokens().celebration;
+    expect(Math.min(room, share(styleOf(stage).width, room))).toBeCloseTo(character.wide * Math.min(stamp.wide, tallest.wide * 800));
+    window.mockRestore();
   });
 
   it('şehirde damga vardır, yıldız yoktur', async () => {

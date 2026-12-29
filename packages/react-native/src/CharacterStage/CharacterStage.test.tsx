@@ -1,5 +1,5 @@
 import { hasCharacter } from '@ds/brand';
-import { enMessages, type CharacterMotion } from '@ds/core';
+import { characterMotionNames, enMessages, type CharacterMotion } from '@ds/core';
 import { characterMotions } from '@ds/motion';
 import { characterStillSources } from '@ds/motion/native/stills';
 import { getTokens } from '@ds/tokens/native';
@@ -177,6 +177,20 @@ const comesFromEdge = hasCharacter && characterMotions['pass-by'].trim.start ===
     // Öbür duruşların altındaki saydam pay kutunun dışında kalır.
     await update(<CharacterStage motion="hello" size="xl" paused />);
     expect(below()).toBeGreaterThan(1);
+  });
+
+  it('tam ekranda hiçbir hareketin başı kutusunun üstünden taşmaz: zıplayan, ekranın kenarında kesilmez', async () => {
+    const { container, update } = await render(<CharacterStage motion="hello" size="xl" paused />);
+    const above: Partial<Record<CharacterMotion, number>> = {};
+    for (const motion of characterMotionNames) {
+      const { trim } = characterMotions[motion];
+      if (trim.start === 0) continue; // Kenardan gelen, karesini doldurur.
+      await update(<CharacterStage motion={motion} size="xl" paused />);
+      const { top, height } = styleOf(container.queryAll((node) => styleOf(node).overflow === 'hidden' && typeof styleOf(node).top === 'string')[0]!);
+      const over = -(Number.parseFloat(String(top)) + trim.top * Number.parseFloat(String(height)));
+      if (over > 0.01) above[motion] = over;
+    }
+    expect(above).toEqual({});
   });
 
   it('kenara basan karakterin saydam payı yer tutmaz: kutusu karesinden kısadır', async () => {
