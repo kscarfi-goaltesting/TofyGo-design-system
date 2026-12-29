@@ -1040,6 +1040,8 @@
 
 .doc-poses > li {
   display: grid;
+  /* Dar sütunda karakter sütuna göre küçülür. */
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: start;
   gap: var(--ds-space-xs);
@@ -1049,6 +1051,63 @@
 
 .doc-bad-character {
   transform: scale(1.35, 0.7);
+}
+
+/* Tofy'nin boyları yarı ölçekte: hepsinin ayağı aynı çizgiye basar. */
+.doc-bears {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  row-gap: var(--ds-space-md);
+}
+
+.doc-bears > li {
+  display: grid;
+  justify-items: center;
+  inline-size: calc(var(--side) / 2);
+  max-inline-size: 100%;
+  font: var(--ds-type-helper);
+}
+
+.doc-bears img {
+  inline-size: 100%;
+  block-size: auto;
+  /* Çizimin altındaki saydam pay kadar iner. */
+  margin-block-end: -8%;
+}
+
+.doc-bears strong {
+  inline-size: 100%;
+  padding-block-start: var(--ds-space-xs);
+  border-block-start: var(--ds-line-width-control) solid var(--ds-border-control);
+  text-align: center;
+}
+
+/* Üç cihaz aynı ölçekte: sütunların oranı ekranların eninden gelir. */
+.doc-fill {
+  display: grid;
+  gap: var(--ds-space-md) var(--ds-space-xs);
+  align-items: end;
+  grid-template-columns: 360fr 390fr; /* token-dışı: cihazların eni */
+}
+
+.doc-fill > :last-child {
+  grid-column: 1 / -1;
+}
+
+.doc-fill > figure {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+@container doc (min-width: token(breakpoint.md)) {
+  .doc-fill {
+    grid-template-columns: 360fr 390fr 834fr; /* token-dışı: cihazların eni */
+  }
+
+  .doc-fill > :last-child {
+    grid-column: auto;
+  }
 }
 
 .doc-emblems {
