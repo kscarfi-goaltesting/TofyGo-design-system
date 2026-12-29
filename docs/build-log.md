@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Testler, yayınlanandan başka bir kodu deniyordu.** React Aria'nın kullanılmayan dalları yalnızca paket derlenirken ayıklanıyordu. Bileşen testleri ve Storybook ise ayıklanmamış hâli çalıştırıyordu: ayıklama bir şeyi bozsa hiçbiri düşmezdi. Ayıklama listesi tek dosyaya alındı, üçü de onu kullanıyor. Kural: derlemede değişen kod, denemede de değişmiş hâliyle koşar.
+
 **Görsel ağırlığını ölçen denetim hep geçiyordu.** `content-length` başlığını okuyordu; yerel sunucu o başlığı hiç göndermez, toplam 0 çıkıyordu. Şimdi inen dosyanın kendisi ölçülüyor. Kural: üst sınır arayan ölçüm, sonucun sıfırdan büyük olduğunu da ister.
 
 **Yolculuk haritası sağdan sola yazıda yana kaydı.** Duraklar soldan ölçülüyor ama hücrenin başına, yani sağa yaslanıyordu; harita 73 px taşıyordu. Harita bir çizimdir, yönü yazıyla değişmez: yerler artık her yazıda soldan başlar. Bütün hikâyeler iki yönde tarandı, başka taşma yok.

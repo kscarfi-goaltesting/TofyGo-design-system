@@ -186,6 +186,8 @@ export const TagInput = {
   duplicate: (tags: readonly string[]) => `Already on the list: ${tags.join(', ')}`,
   full: (max: number) => `You can add up to ${num(max)}.`,
   remove: (tag: string) => `Remove ${tag}`,
+  /** Klavyeyle etikete gelince. */
+  removeKey: 'Press Delete to remove it.',
 };
 
 export const LanguageSwitch = { label: 'Language' };

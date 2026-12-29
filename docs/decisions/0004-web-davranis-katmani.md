@@ -8,7 +8,11 @@
 - Toast'un hazır parçası `UNSTABLE_` ön ekliydi, Slider'ınki dikey kaydırmada değeri değiştiriyordu. İkisi de aşağıdaki tabloda yazıyor.
 - Tarayıcının kendi `details` benzeri davranışı (`hidden="until-found"`) kapalı bölümde sayfa içi aramayı da çalıştırıyor.
 
-React Aria'da kalanlar: Dialog, Sheet, Popover, Tooltip, DropdownMenu, ContextMenu, Select, Combobox, Calendar, DatePicker, TimePicker ve TagInput. Boyut tahminleri aşağıda eski hâliyle duruyor; gerçek ölçü `pnpm verify` çıktısındadır.
+React Aria'da kalanlar: Dialog, Sheet, Popover, Tooltip, DropdownMenu, ContextMenu, Select, Combobox, Calendar, DatePicker, TimePicker ve TagInput'un öneri listesi. Boyut tahminleri aşağıda eski hâliyle duruyor; gerçek ölçü `pnpm verify` çıktısındadır.
+
+**29 Aralık 2026:** TagInput'un etiket listesi de bizim gezinme yardımcımızla (`internal/roving.ts`) yazıldı. React Aria'nın ızgarası yalnızca bu bileşen için pakete giriyordu ve 4,6 KB tutuyordu. Klavye, ekran okuyucu ve odak davranışı aynıdır.
+
+React Aria'nın hiç kullanmadığımız dalları derlemeden önce ayıklanır: `packages/react/build/behaviors.ts`. Yayınlanan paket, bileşen testleri ve Storybook aynı listeyi kullanır.
 
 ## Sorun
 

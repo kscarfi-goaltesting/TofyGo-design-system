@@ -1,7 +1,6 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent } from 'react';
 import { ComboBox as AriaCombobox, Input } from 'react-aria-components/ComboBox';
 import { ListBox } from 'react-aria-components/ListBox';
-import { Button, Tag, TagGroup, TagList } from 'react-aria-components/TagGroup';
 import { searchItems, TagInputTexts, useMessages, useTagInput, useMoment, type TagInputProps as CoreTagInputProps } from '@ds/core';
 import { CloseIcon } from '@ds/icons';
 import { Icon } from '../Icon/Icon.tsx';
@@ -10,10 +9,58 @@ import { FieldBox, FieldShell, useField, useWrongStatus } from '../internal/fiel
 import { useAfterPress, useFormField } from '../internal/form-field.ts';
 import { useFormProps } from '../internal/form-props.ts';
 import { optionRows } from '../internal/option-list.tsx';
+import { usePress } from '../internal/press.ts';
+import { useRoving } from '../internal/roving.ts';
 import { OptionLayer, OptionStatus, useFieldBox } from '../internal/typed-options.tsx';
 import type { WebFieldProps, WebProps } from '../internal/web-props.ts';
 
 export interface TagInputProps extends CoreTagInputProps, WebProps<HTMLInputElement>, WebFieldProps {}
+
+/** Etiket ve kaldırma butonu. Ses kaldırma sonucundadır, dokunuş ayrıca ses vermez. */
+function Tag({ tag, onRemove, ...row }: { tag: string; onRemove: () => void } & ComponentProps<'div'>) {
+  const messages = useMessages(TagInputTexts);
+  const { props } = usePress({ onPress: onRemove, moment: null });
+  return (
+    <div
+      {...row}
+      role="row"
+      aria-label={tag}
+      className="ds-tag-input__tag"
+      onKeyDown={(event) => {
+        // Basılı tutulan tuş listeyi boşaltmaz: her basış bir etikettir.
+        if ((event.key !== 'Delete' && event.key !== 'Backspace') || event.repeat) return;
+        event.preventDefault();
+        onRemove();
+      }}
+    >
+      <span role="gridcell">
+        <span className="ds-tag-input__text">{tag}</span>
+        <button {...props} type="button" tabIndex={-1} aria-label={messages.remove(tag)} className="ds-tag-input__remove ds-press">
+          <Icon icon={CloseIcon} tone="inherit" />
+        </button>
+      </span>
+    </div>
+  );
+}
+
+/** Kaldırılabilen etiketler tek Tab durağıdır, ok tuşlarıyla gezilir. */
+function Tags({ label, tags, onRemove }: { label: string; tags: readonly string[]; onRemove: (tag: string) => void }) {
+  const messages = useMessages(TagInputTexts);
+  const { onKeyDown, item } = useRoving({ count: tags.length });
+  const hint = useId();
+  return (
+    <>
+      <div role="grid" aria-label={label} className="ds-tag-input__tags" onKeyDown={onKeyDown}>
+        {tags.map((tag, index) => (
+          <Tag key={tag} tag={tag} aria-describedby={hint} onRemove={() => onRemove(tag)} {...item(index)} />
+        ))}
+      </div>
+      <span id={hint} hidden>
+        {messages.removeKey}
+      </span>
+    </>
+  );
+}
 
 export function TagInput({ value, defaultValue, onChange, suggestions, max, placeholder, size = 'md', disabled: off, readOnly, name, form, required, testID, className, id, ref, ...given }: TagInputProps) {
   const field = useFormProps({ ...given, id, name, onChange });
@@ -99,16 +146,18 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
   const row = { className: 'ds-tag-input', 'data-size': size, 'data-filled': filled || undefined, 'data-removable': (filled && !disabled && !readOnly) || undefined, 'data-resting': (filled && !writing && text === '') || undefined };
   const values = name && !disabled && tags.map((tag) => <input key={tag} type="hidden" name={name} form={form} value={tag} />);
 
+  const fixed = tags.map((tag) => (
+    <li key={tag} className="ds-tag-input__tag" data-fixed="" data-disabled={disabled || undefined}>
+      <span className="ds-tag-input__text">{tag}</span>
+    </li>
+  ));
+
   if (readOnly)
     return (
       <FieldShell {...shell} ids={ids} group className={className}>
         <FieldBox size={size} status={field.status} disabled={disabled} readOnly multiline tags>
           <ul {...row} ref={inputRef as never} id={ids.control} data-testid={testID} tabIndex={-1} role="list" aria-labelledby={ids.label} aria-describedby={aria['aria-describedby']}>
-            {tags.map((tag) => (
-              <li key={tag} className="ds-tag-input__tag" data-fixed="">
-                <span className="ds-tag-input__text">{tag}</span>
-              </li>
-            ))}
+            {fixed}
           </ul>
           {values}
         </FieldBox>
@@ -139,21 +188,11 @@ export function TagInput({ value, defaultValue, onChange, suggestions, max, plac
     >
       <FieldBox size={size} status={shell.status} disabled={disabled} multiline tags>
         <div {...row}>
-          {filled && (
-            <TagGroup aria-label={field.label} className="ds-tag-input__tags" onRemove={(keys) => [...keys].forEach((key) => !disabled && drop(String(key)))}>
-              <TagList className="ds-tag-input__tags">
-                {tags.map((tag) => (
-                  <Tag key={tag} id={tag} textValue={tag} className="ds-tag-input__tag" isDisabled={disabled} data-fixed={disabled ? '' : undefined}>
-                    <span className="ds-tag-input__text">{tag}</span>
-                    {!disabled && (
-                      <Button slot="remove" excludeFromTabOrder aria-label={messages.remove(tag)} aria-labelledby="" className="ds-tag-input__remove ds-press">
-                        <Icon icon={CloseIcon} tone="inherit" />
-                      </Button>
-                    )}
-                  </Tag>
-                ))}
-              </TagList>
-            </TagGroup>
+          {filled && !disabled && <Tags label={field.label} tags={tags} onRemove={drop} />}
+          {filled && disabled && (
+            <ul role="list" aria-label={field.label} className="ds-tag-input__tags">
+              {fixed}
+            </ul>
           )}
           {suggestions ? (
             <AriaCombobox
