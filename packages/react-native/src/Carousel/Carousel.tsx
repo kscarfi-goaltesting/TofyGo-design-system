@@ -1,12 +1,12 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { use, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { FlatList, Platform, StyleSheet, Text, View, type HostInstance, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { carouselIndexAt, CarouselTexts, commonTexts, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@ds/core';
+import { carouselFit, carouselIndexAt, CarouselTexts, commonTexts, useCarousel, useMessages, type CarouselProps as CoreCarouselProps } from '@ds/core';
 import { ChevronLeftIcon, ChevronRightIcon } from '@ds/icons';
 import { IconButton } from '../IconButton/IconButton.tsx';
 import { useReducedMotion, useTokens } from '../AppProvider/context.ts';
 import { announce } from '../internal/announce.ts';
-import { RowContext } from '../internal/container.tsx';
+import { RowContext, SideContext } from '../internal/container.tsx';
 import { noRing, useScrollRing } from '../internal/focus-ring.tsx';
 import { transition, transitions } from '../internal/motion.ts';
 import type { NativeProps } from '../internal/native-props.ts';
@@ -31,9 +31,12 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   const [width, setWidth] = useState(0);
   /** Kartların telefonda kapladığı uzunluk. */
   const [room, setRoom] = useState(0);
-  const card = Math.min(token.item, items.length > 1 ? width - token.peek : width);
+  const { card, perView } = carouselFit({ count: items.length, room: width, item: token.item, least: token.least, gap: token.gap, peek: token.peek });
   const step = card + token.gap;
-  const perView = width > 0 ? Math.max(1, Math.floor((width + token.gap) / step)) : 1;
+  // Ekranın kenarına kadar uzanır; yanında başka parça varsa ya da bir kartın içindeyse yalnızca odak çizgisine yer açar.
+  const edge = use(SideContext);
+  const alone = use(RowContext) === false;
+  const side = Math.max(token.bleed, alone ? edge : 0);
   const { index, last, canPrevious, canNext, go } = useCarousel({ count: items.length, perView, index: value, defaultIndex: defaultValue, onIndexChange: onChange });
   /** Parmak kaydırırken önünden geçilen kart. Uygulamaya ancak durunca söylenir. */
   const [passing, setPassing] = useState<number | null>(null);
@@ -47,7 +50,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   const end = Math.max(0, items.length * step - token.gap - width);
   const to = Math.min(index * step, end);
   // Android kaydırma emrini kartlardan önce işler. Kap büyürken verilen emir eski kartlara göre kısalır, yer açılınca yeniden verilir.
-  const isLaid = room + 1 >= to + width + 2 * token.bleed;
+  const isLaid = room + 1 >= to + width + 2 * side;
 
   const indexNow = () => carouselIndexAt(offset.current, step, items.length, perView, end);
   /** Kaydırma susunca bir kez çalışır. Yeni kayma öncekinin saatini de durdurur, yoksa eski saat yeni hedefi siler. */
@@ -82,8 +85,8 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
     if (target.current === null) setPassing(indexNow());
     waitForRest(STILL);
   };
-  // Kayan alan odak çizgisinin payı kadar dışarı taşar, altı kabın hizasındadır.
-  const { focus, ring } = useScrollRing({ top: -token.bleed, left: -token.bleed, right: -token.bleed, bottom: 0, borderRadius: t.radius.card });
+  // Kayan alan dışarı taşar, altı kabın hizasındadır.
+  const { focus, ring } = useScrollRing({ top: -token.bleed, left: -side, right: -side, bottom: 0, borderRadius: t.radius.card });
   const saying = (item: Item, position: number) => `${item.label}, ${messages.position(position + 1, items.length)}`;
   const move = (to: number) => {
     setPassing(null);
@@ -93,7 +96,7 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
   };
   return (
     <View ref={ref} testID={testID} role="region" aria-label={label} style={[styles.root, { gap: token.controlsGap - token.bleed }, style]}>
-      {/* Genişlik payın dışında ölçülür: kayan alan odak çizgisi için dört yana taşar. */}
+      {/* Genişlik payın dışında ölçülür: kayan alan dışarı taşar. */}
       <View onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}>
         {/* Liste kartlarıyla birlikte doğar: boş listeye verilen kaydırma emri Android'de kaybolur, ilk kart açık kalırdı. */}
         {width > 0 && (
@@ -123,8 +126,8 @@ export function Carousel({ label, items, value, defaultValue, onChange, testID, 
               target.current = null;
             }}
             scrollEventThrottle={16}
-            style={[noRing, { margin: -token.bleed, marginBottom: 0 }]}
-            contentContainerStyle={{ gap: token.gap, padding: token.bleed }}
+            style={[noRing, { marginTop: -token.bleed, marginHorizontal: -side }]}
+            contentContainerStyle={{ gap: token.gap, paddingVertical: token.bleed, paddingHorizontal: side }}
           />
         )}
         {ring}

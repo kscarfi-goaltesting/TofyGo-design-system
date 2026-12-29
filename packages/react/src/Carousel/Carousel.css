@@ -11,14 +11,14 @@
   isolation: isolate;
   display: flex;
   gap: var(--ds-carousel-gap);
-  margin: calc(-1 * var(--ds-carousel-bleed));
-  margin-block-end: 0;
-  padding: var(--ds-carousel-bleed);
+  margin: calc(-1 * var(--ds-carousel-bleed)) calc(-1 * var(--_side)) 0;
+  padding: var(--ds-carousel-bleed) var(--_side);
   overflow: auto hidden;
   overscroll-behavior-inline: contain;
-  scroll-padding-inline: var(--ds-carousel-bleed);
+  scroll-padding-inline: var(--_side);
   scroll-snap-type: inline mandatory;
   scrollbar-width: none;
+  --_side: max(var(--ds-carousel-bleed), var(--_edge, 0px));
 }
 
 .ds-carousel__track:focus-visible {
@@ -34,14 +34,11 @@
   display: grid;
   flex: none;
   grid-template-columns: minmax(0, 1fr);
-  inline-size: min(var(--ds-carousel-item), 100% - var(--ds-carousel-peek));
+  /* Kap ölçülene kadar dar kaptaki boyudur. */
+  inline-size: var(--_card, min(var(--ds-carousel-item), 100% - var(--ds-carousel-peek)));
   scroll-snap-align: start;
   /* Hızlı çekiş tek kart geçirir. */
   scroll-snap-stop: always;
-}
-
-.ds-carousel__slide:only-child {
-  inline-size: min(var(--ds-carousel-item), 100%);
 }
 
 .ds-carousel__controls {

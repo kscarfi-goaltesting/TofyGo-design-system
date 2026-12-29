@@ -6,6 +6,11 @@
       "$value": "{ref.size.320}",
       "$description": "Kartın en çok genişliği"
     },
+    "least": {
+      "$type": "dimension",
+      "$value": "{ref.size.240}",
+      "$description": "Bütün kartlar yan yana sığsın diye kart en çok buna kadar daralır"
+    },
     "peek": {
       "$type": "dimension",
       "$value": "{ref.size.40}",
@@ -18,7 +23,7 @@
     "bleed": {
       "$type": "dimension",
       "$value": "{ref.size.8}",
-      "$description": "Odak çizgisi kesilmesin diye kayan alanın dört yanına taşan pay"
+      "$description": "Odak çizgisi kesilmesin diye kayan alanın dört yanına taşan pay. Ekranı boydan boya dolduran sıra iki yanda ekranın kenarına kadar taşar"
     },
     "controls-gap": {
       "$type": "dimension",

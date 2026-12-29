@@ -6,6 +6,33 @@ export function carouselLast(count: number, perView = 1): number {
   return Math.max(0, count - Math.max(1, Math.floor(perView)));
 }
 
+/** Kartların dizileceği yer ve ölçüleri, piksel. */
+export interface CarouselRoom {
+  count: number;
+  /** Kayan alanın eni, iki yandaki payı dışında. */
+  room: number;
+  /** Kartın en çok eni. */
+  item: number;
+  /** Hepsi sığsın diye kart en çok buna kadar daralır. */
+  least: number;
+  gap: number;
+  /** Dar kapta sıradaki karta kalan yer, aradaki boşlukla birlikte. */
+  peek: number;
+}
+
+/**
+ * Kartın eni ve aynı anda tam görünen kart sayısı. Dar kapta tek kart ile sıradakinin ucu görünür. Geniş kapta kesilen kartın en az
+ * yarısı görünür: kalan yer azsa kartlar daralır, kenarda ince bir şerit kalmaz. Hepsi sığıyorsa hepsi açık durur.
+ */
+export function carouselFit({ count, room, item, least, gap, peek }: CarouselRoom): { card: number; perView: number } {
+  /** Bu kadar kart görünürken birinin payı. Yarım kart da kendinden önceki boşluğu alır. */
+  const share = (shown: number) => Math.floor((room - (Math.ceil(shown) - 1) * gap) / shown);
+  if (count < 2) return { card: Math.min(item, room), perView: 1 };
+  if (share(count) >= least) return { card: Math.min(item, share(count)), perView: count };
+  const perView = Math.floor((room + gap) / (item + gap));
+  return perView < 2 ? { card: Math.min(item, room - peek), perView: 1 } : { card: Math.min(item, share(perView + 0.5)), perView };
+}
+
 /**
  * Kaydırılan uzaklıktan en yakın öğe. `step`: bir öğenin genişliği ile aradaki boşluk.
  * `end`: kaydırmanın bittiği uzaklık. Geniş kapta son öğe başa gelmeden kaydırma biter; orada durulan yer son öğedir.

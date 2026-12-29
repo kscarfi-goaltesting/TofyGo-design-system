@@ -26,8 +26,8 @@ export default {
   ],
   behavior: [
     { topic: 'İlerleme', text: 'Kendiliğinden ilerlemez. Son kartta durur, başa sarmaz.' },
-    { topic: 'Dar kap', text: 'Bir kart ve sıradakinin 40 px’lik ucu görünür.' },
-    { topic: 'Geniş kap', text: 'Kart en çok 320 px olur, sığdığı kadarı yan yana durur. Hepsi sığarsa butonlar kalkar.' },
+    { topic: 'Dar kap', text: 'Bir kart ve sıradakinin 40 px’lik ucu görünür. Ekranı boydan boya dolduran sıra kenar boşluğunda değil ekranın kenarında kesilir.' },
+    { topic: 'Geniş kap', text: 'Kart en çok 320 px olur, sığdığı kadarı yan yana durur. Kesilen kartın en az yarısı görünür. Hepsi 240 px’le sığıyorsa hepsi açılır, butonlar kalkar.' },
     { topic: 'Çok kart', text: 'Sekizden çok durakta noktalar yerine "3 / 12" yazar.' },
     { topic: 'Değer', text: '`onChange` kart durunca bir kez gelir, geçerken önünden geçilenler söylenmez.' },
     { topic: 'Ses', text: 'Butonlar dokunma sesi verir, kaydırma sessizdir.' },
