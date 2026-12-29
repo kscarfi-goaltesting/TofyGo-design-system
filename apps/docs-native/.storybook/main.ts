@@ -19,7 +19,7 @@ const config: StorybookConfig = {
   storySorts,
   addons: [],
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
-  features: { sidebarOnboardingChecklist: false, changeDetection: false },
+  features: { sidebarOnboardingChecklist: false },
   typescript: { reactDocgen: false },
   staticDirs: shellFiles(brand),
   managerHead: async (head) => `${head}${await shellHead(brand)}`,

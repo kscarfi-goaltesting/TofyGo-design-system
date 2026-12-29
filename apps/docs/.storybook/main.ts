@@ -21,7 +21,7 @@ const config: StorybookConfig = {
   storySorts,
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
-  features: { sidebarOnboardingChecklist: false, changeDetection: false },
+  features: { sidebarOnboardingChecklist: false },
   // Prop bilgisi tek yerden, tiplerden okunur: `arg-types.ts`.
   typescript: { reactDocgen: false },
   docs: { defaultName: 'Belge' },

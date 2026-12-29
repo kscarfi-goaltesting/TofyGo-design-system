@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef } from 'react';
+import { useEffect, useEffectEvent, useRef, type ComponentRef } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import lottie from 'lottie-web/build/player/lottie_light.js';
 
@@ -13,7 +13,7 @@ interface LottieViewProps {
 
 /** `lottie-react-native` yerine geçer, yalnızca tarayıcıdaki önizlemede. Cihazda gerçek paket çalışır. */
 export default function LottieView({ source, loop = true, autoPlay = false, style, onAnimationLoaded, onAnimationFinish }: LottieViewProps) {
-  const box = useRef<View>(null);
+  const box = useRef<ComponentRef<typeof View>>(null);
   const loaded = useEffectEvent(() => onAnimationLoaded?.());
   const finished = useEffectEvent((cancelled: boolean) => onAnimationFinish?.(cancelled));
   useEffect(() => {
