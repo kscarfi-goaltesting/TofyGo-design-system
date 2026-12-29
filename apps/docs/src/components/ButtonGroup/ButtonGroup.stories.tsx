@@ -14,6 +14,16 @@ const textSize = [
   </Button>,
 ];
 
+/** 320 px'lik telefonda da yan yana duran en yalın hâl. */
+const plain = [
+  <Button key="smaller" variant="secondary">
+    Smaller
+  </Button>,
+  <Button key="bigger" variant="secondary">
+    Bigger
+  </Button>,
+];
+
 const reading = [
   <ToggleButton key="captions" icon={SubtitlesIcon} defaultSelected>
     Captions
@@ -32,7 +42,7 @@ const meta = {
   id: 'button-group',
   title: 'Bileşenler/Eylem/ButtonGroup',
   component: ButtonGroup,
-  args: { label: 'Text size', children: textSize },
+  args: { label: 'Text size', children: plain },
   parameters: { center: true, audit: { ignore: ['gap'], why: 'Bitişik grup tek parça bir kontroldür, araları bilerek 2 px. Her butonun kendi 48 px alanı tamdır' } },
 } satisfies Meta<typeof ButtonGroup>;
 export default meta;
@@ -52,7 +62,7 @@ export const Spaced: Story = {
     </Stack>
   ),
 };
-export const Vertical: Story = { args: { orientation: 'vertical' } };
+export const Vertical: Story = { args: { orientation: 'vertical', children: textSize } };
 /** Her buton kendi başına açılır. */
 export const Selected: Story = { args: { label: 'Reading help', children: reading } };
 /** Kapalı buton yerini bırakmaz, grubun biçimi bozulmaz. */
@@ -90,7 +100,7 @@ export const WithMenu: Story = {
   },
   parameters: { audience: 'adult' },
 };
-export const FullWidth: Story = { args: { fullWidth: true } };
+export const FullWidth: Story = { args: { fullWidth: true, children: textSize } };
 /** Satıra sığmayan bitişik grup bir bütün olarak alt alta iner. */
 export const Narrow: Story = {
   args: {

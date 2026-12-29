@@ -18,7 +18,8 @@ export type SceneName = (typeof sceneNames)[number];
 export type WordName = (typeof wordNames)[number];
 export type LogoName = (typeof logoNames)[number];
 export type LockupName = (typeof lockupNames)[number];
-export type NeighbourName = (typeof neighbourNames)[number];
+/** Hiç komşu çizmeyen markada her ad yazılabilir: bileşen o zaman yalnızca yeri gösterir. */
+export type NeighbourName = [(typeof neighbourNames)[number]] extends [never] ? string : (typeof neighbourNames)[number];
 export type PoseName = (typeof poseNames)[number];
 export type PatternName = (typeof patternNames)[number];
 export type WindowName = (typeof windowNames)[number];
