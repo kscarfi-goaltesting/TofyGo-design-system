@@ -138,6 +138,8 @@ export function InScreen({ id }: { id: string }) {
   const shown = tries[turn] ?? tries[0];
   if (!shown) return <p className="doc-lineage__none">Örnek ekranların hiçbirinde görünmez.</p>;
   const absent = way?.brief || turn >= tries.length;
+  // Tek yolu olan parça, yavaş cihazda ekranın kurulmasını bekler. Sıradaki yolu olan çabuk vazgeçer.
+  const wait = tries.length > 1 ? patience : patience * 6;
   const device = way?.wide ? devices.desktop : devices.phone;
   const find = (frame: HTMLIFrameElement) => {
     const steps = [...(way?.press ?? [])];
@@ -164,8 +166,8 @@ export function InScreen({ id }: { id: string }) {
         found = seen();
       }
       setMarks(found);
-      if (!found.length && looks >= patience && turn < tries.length) setTurn(turn + 1);
-      else if (looks < patience * 2) window.setTimeout(look, every);
+      if (!found.length && looks >= wait && turn < tries.length) setTurn(turn + 1);
+      else if (looks < (found.length ? patience : wait) * 2) window.setTimeout(look, every);
     };
     look();
   };
