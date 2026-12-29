@@ -13,7 +13,36 @@ keywords:
 
 <figure><img src=".gitbook/assets/sema/surumler/numara.svg" alt="Büyük, küçük ve yama sürüm"></figure>
 
-Bütün paketler bugün `2.0.1` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v2.0.1); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
+Bütün paketler bugün `2.1.0` numarasını taşır ve birlikte yayımlanır. Dosyaları [sürüm sayfasındadır](https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v2.1.0); [kurulum](baslangic/kurulum.md) onları adresiyle ekler.
+
+## 2.1.0
+
+Tofy büyüdü, pati izi zeminlerden kalktı, seçilen 23 öneri sisteme girdi. Hiçbir ad kalkmadı, 2.0.1 ile yazılan kod çalışır. Ekranda üç şey kendiliğinden değişir:
+
+- **Tofy büyüdü.** Dört boyu da daha geniş yer tutar. Dar bir kutuya koyduysanız oraya bir bakın.
+- **Konuşurken Tofy gelir.** [SpeakButton](bilesenler/speak-button.md) kayıttayken yanında dinler. İstemezseniz `character={false}` verin.
+- **Yetişkin ekranındaki tanıtım balonunda Tofy yok.** Balon tek başına durur.
+
+Yeni bileşenler:
+
+- [StampPress](bilesenler/stamp-press.md): damgayı çocuk basar, yerini de o seçer.
+- [SceneCard](bilesenler/scene-card.md): sorunun kiminle ve nerede geçtiğini gösterir.
+- [PagePreview](bilesenler/page-preview.md): yazdırılacak kâğıdın küçüğü.
+- [FoldCard](bilesenler/fold-card.md): işi biten kart tek satıra katlanır.
+
+Var olanlara eklenenler:
+
+| Bileşen | Yeni |
+| --- | --- |
+| [CharacterStage](bilesenler/character-stage.md) | `size="fill"` kalan yeri alır, `grounded` ayağını alttaki kenara bastırır |
+| [WordCard](bilesenler/word-card.md) | `parts` ve `spokenPart` ile hece hece okunur |
+| [ScreenTransition](bilesenler/screen-transition.md) | `kind="cover"` pasaportu açar, `kind="night"` günü kapatır |
+| [Table](bilesenler/table.md) | `stickyHeader`, `narrow="rows"` ve hücrede `mark` |
+| [ReportBars](bilesenler/report-bars.md) | `selected`, `detail` ve `marks="count"` |
+| [PageHeader](bilesenler/page-header.md) | `sticky`, `note` ve `character` |
+| [OfflineState](bilesenler/offline-state.md) | `reason="not-loaded"` |
+
+Dev pati izi artık yalnız kapaktadır, bir ekranda tek işte görünür. Bunu [lint kuralı](baslangic/kurulum.md) `one-emblem` da söyler.
 
 ## 2.0.1
 

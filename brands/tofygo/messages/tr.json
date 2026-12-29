@@ -3,10 +3,6 @@
   "Link": {
     "external": "TofyGo dışında açılır"
   },
-  "VisitedDays": {
-    "visited": "{day}, pati izi",
-    "todayVisited": "{day}, bugün, pati izi"
-  },
   "CharacterStage": {
     "greet": "Tofy’ye selam ver"
   },

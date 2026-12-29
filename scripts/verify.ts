@@ -47,6 +47,7 @@ const steps: Step[] = [
   { id: 'denetci', what: 'Denetçi bilerek bozulmuş örnekleri yakalıyor', run: [node('scripts/audit.ts', '--self-test')] },
   { id: 'site', what: 'Site: kitap ve iki Storybook', run: [node('scripts/build-site.ts', '--out', site)] },
   { id: 'kitap', what: 'Kitap: kırık bağlantı, taşma, erişilebilirlik', needsSite: true, run: [node('apps/kitap/src/denetim.ts', '--base', '{site}', '--hepsi', '--jobs', values.jobs)] },
+  { id: 'kitap-resim', what: 'Kitabın resimleri bugünkü bileşenleri ve ekranları gösteriyor', needsSite: true, run: [node('apps/kitap/src/gorseller.ts', '--denetle', '--site', site)] },
   { id: 'axe-web', what: 'Web: axe dört modda, taşma, dokunma alanı, %200 yazı', needsSite: true, run: [audit('{site}/storybook'), audit('{site}/storybook', ...everyMode)] },
   { id: 'axe-belge', what: 'Belge sayfaları: hata, kırık bağlantı, axe, taşma', needsSite: true, run: [node('scripts/audit-docs.ts', '--base', '{site}/storybook', '--jobs', values.jobs)] },
   { id: 'axe-native', what: 'React Native önizlemesi: aynı denetim', needsSite: true, run: shared([[audit('{site}/native', '--native')], [audit('{site}/native', '--native', ...everyMode)]]) },

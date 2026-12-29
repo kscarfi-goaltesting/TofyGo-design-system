@@ -182,6 +182,9 @@
   block-size: var(--_tall);
   transform-origin: 50% 50%;
   pointer-events: none;
+  /* Kapağın derinliği. Karelerin içinde `perspective(var(…))` yazılırsa Chromium canlı oynatırken dönüşü çizmez. */
+  perspective: calc(var(--_wide) * 2.5);
+  perspective-origin: 0 50%;
   /* Karakterin parmakları tek karede kaybolmaz. */
   --_seen: ds-fade;
   --_seen-time: var(--ds-motion-state);
@@ -213,6 +216,8 @@
   border-start-end-radius: var(--_corner);
   background-color: var(--ds-screen-transition-cover-fill);
   transform-origin: 0 50%;
+  /* Kendi son boyunda çizilir: yoksa küçükken çizilip büyütülür, amblem bulanır. */
+  will-change: transform;
   animation: ds-screen-transition-open var(--ds-motion-cover-open) forwards;
 }
 
@@ -253,12 +258,8 @@
 }
 
 @keyframes ds-screen-transition-open {
-  from {
-    transform: perspective(calc(var(--_wide) * 2.5)) rotateY(0deg);
-  }
-
   to {
-    transform: perspective(calc(var(--_wide) * 2.5)) rotateY(-90deg);
+    transform: rotateY(-90deg);
   }
 }
 

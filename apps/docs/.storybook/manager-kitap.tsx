@@ -1,3 +1,5 @@
+/** @jsxRuntime automatic */
+// Storybook kabuğu JSX'i eski biçimde, sayfada `React` adını arayarak derler. Üstteki satır bu dosyayı kabuğun kendi React'ine bağlar.
 import { BookIcon } from '@ds/icons';
 import { Button } from 'storybook/internal/components';
 import { useStorybookState } from 'storybook/manager-api';

@@ -1,6 +1,6 @@
 {
   "name": "@ds/art",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "private": true,
   "description": "Markanın çizimleri, değiştirilmeden: logo, şehir damgaları ve sahneleri, kelime çizimleri, fontlar. Dosyalar markadan üretilir.",
   "license": "UNLICENSED",

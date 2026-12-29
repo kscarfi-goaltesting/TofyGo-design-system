@@ -1301,7 +1301,75 @@ async function waves(): Promise<Outcome> {
   return { summary: `${sounds.length} sesin dalgası aynı çizgide; okunan süre, vuruş sayısı ve işaretlerin yeri sesle aynı. Çalarken imleç yürüyor, hareket azaltılınca yalnızca satır belli`, problems };
 }
 
-const tests: Record<string, () => Promise<Outcome>> = { kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, amblem: emblems, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, markalar: brandsTogether, studyo: studio, rontgen: numbered, dalga: waves, cubuk: toolbar, uzun: stress };
+/** Öbür denetimler hikâyeyi çerçevesiz açar. Ziyaretçi ise kabuktan girer: menü, araç çubuğu ve ortada sayfa. */
+async function shells(): Promise<Outcome> {
+  const problems: string[] = [];
+  const doors = brandIds().flatMap((id) => (['storybook', 'native'] as const).map((platform) => `${id === defaultBrand ? '' : `marka/${id}/`}${platform}`));
+  const kinds = [{ width: 1280, height: 900 }, { width: 390, height: 844 }];
+  await each(doors.flatMap((door) => kinds.map((size) => ({ door, size }))), async ({ door, size }, page) => {
+    const say = (what: string) => problems.push(`${door}, ${size.width} px: ${what}`);
+    const heard = (error: Error) => say(error.message.split('\n')[0]!);
+    page.on('pageerror', heard);
+    await page.setViewportSize(size);
+    await page.goto(`${base}/${door}/?path=/story/button--primary`);
+    const inside = await page.frameLocator('#storybook-preview-iframe').locator('.ds-button, [role=button]').first().waitFor({ timeout: 30_000 }).then(() => true, () => false);
+    if (!inside) say('ortadaki sayfa açılmadı');
+    // Telefon eninde menü bir çekmecededir.
+    if (inside && size.width > 600 && !(await page.locator('#storybook-explorer-tree [data-item-id]').count())) say('menü boş');
+    if (inside && door === 'storybook' && size.width > 600) {
+      const href = await page.getByRole('link', { name: 'Kitap', exact: true }).first().getAttribute('href', { timeout: 5000 }).catch(() => null);
+      if (!href?.endsWith('bilesenler/button/')) say(`araç çubuğundaki "Kitap" bu bileşene gitmiyor: ${href}`);
+    }
+    page.off('pageerror', heard);
+  });
+  // Araç çubuğundan seçilen marka kendi derlemesinden, bir çerçevede gelir: ekran o çerçeveyi, çerçeve de pencereyi doldurur.
+  const others = brandIds().filter((id) => id !== defaultBrand);
+  await each(others.flatMap((id) => (['storybook', 'native'] as const).map((platform) => ({ id, platform }))), async ({ id, platform }, page) => {
+    await page.setViewportSize(kinds[1]!);
+    await page.goto(story(platform, 'ekranlar-karsilama--default', `brand:${id}`));
+    const tall = await page.locator('iframe').first().evaluate((frame) => frame.getBoundingClientRect().height, null, { timeout: 30_000 }).catch(() => 0);
+    if (Math.abs(tall - kinds[1]!.height) > 1) problems.push(`${names[platform]}: araç çubuğundan ${id} seçilince ekran ${Math.round(tall)} px boyunda, pencere ${kinds[1]!.height}`);
+  });
+  return { summary: `${doors.length} kabuk iki ende açılıyor: menü dolu, ortada sayfa var, hata yok. "Kitap" açık bileşenin sayfasına gidiyor. Araç çubuğundan seçilen ${others.length} marka pencereyi dolduruyor`, problems };
+}
+/** Hareketin duran karesi doğru, canlı karesi yanlış olabilir: tarayıcı oynatırken başka bir yoldan çizer. Bu yüzden ekranın kendisi filme alınır. */
+async function opening(): Promise<Outcome> {
+  const problems: string[] = [];
+  const rows = tokenRows();
+  await each(['storybook', 'native'] as const satisfies Platform[], async (platform, page) => {
+    await open(page, story(platform, 'ekranlar-karsilama--default'));
+    const [fill, shade, paper] = (['fill', 'shade', 'paper'] as const).map((name) => {
+      const { light } = rows.get(`screen-transition.cover.${name}`)!.value as { light: string };
+      return [1, 3, 5].map((at) => parseInt(light.slice(at, at + 2), 16));
+    }) as [number[], number[], number[]];
+    /** Kapak döndükçe koyulaşır: rengi iki rengin arasındadır. */
+    const on = (dot: number[]) => (dot.every((value, at) => Math.abs(value - paper[at]!) < 14) ? 'paper' : dot.every((value, at) => value > Math.min(fill[at]!, shade[at]!) - 14 && value < Math.max(fill[at]!, shade[at]!) + 14) ? 'cover' : 'other');
+    const film = await page.context().newCDPSession(page);
+    let seen = false;
+    // Yüklü makinede kare atlanabilir. Düz kalan kapak ise hiçbir denemede açık görünmez.
+    for (let turn = 0; turn < 3 && !seen; turn++) {
+      if (turn) await open(page, story(platform, 'ekranlar-karsilama--default'));
+      const frames: Buffer[] = [];
+      const keep = ({ data, sessionId }: { data: string; sessionId: number }) => { frames.push(Buffer.from(data, 'base64')); void film.send('Page.screencastFrameAck', { sessionId }).catch(() => undefined); };
+      film.on('Page.screencastFrame', keep);
+      await film.send('Page.startScreencast', { format: 'png', everyNthFrame: 1 });
+      await page.getByRole('button', { name: 'Open it' }).click();
+      await page.getByText('Where first?').first().waitFor({ timeout: 8000 });
+      await page.waitForTimeout(900);
+      await film.send('Page.stopScreencast');
+      film.off('Page.screencastFrame', keep);
+      seen = frames.some((frame) => {
+        const { width, height, data } = PNG.sync.read(frame);
+        const row = Array.from({ length: width }, (_, x) => { const at = (Math.round(height * 0.3) * width + x) * 4; return on([data[at]!, data[at + 1]!, data[at + 2]!]); });
+        const share = (from: number, to: number, what: string) => row.slice(Math.round(width * from), Math.round(width * to)).filter((ink) => ink === what).length / (width * (to - from));
+        return share(0, 0.35, 'cover') > 0.05 && share(0.7, 1, 'paper') > 0.8;
+      });
+    }
+    if (!seen) problems.push(`${names[platform]}: pasaport açılırken hiçbir karede solda kapak, sağda sayfa birlikte görünmedi`);
+  }, { viewport: { width: 390, height: 844 } });
+  return { summary: 'Pasaportun kapağı iki platformda canlı karelerde sol kenarından açılıyor', problems };
+}
+const tests: Record<string, () => Promise<Outcome>> = { kabuk: shells, kapak: opening, kapsam: coverage, token, boylar: sizes, renk: sight, ekranlar: screens, amblem: emblems, klavye: keyboard, sayfalar: pages, ilkekran: firstScreen, parcalar: parts, olculer: measures, iz: trace, harita: atlas, markalar: brandsTogether, studyo: studio, rontgen: numbered, dalga: waves, cubuk: toolbar, uzun: stress };
 const left = values.haric?.split(',') ?? [];
 const chosen = (values.only?.split(',') ?? Object.keys(tests)).filter((id) => !left.includes(id));
 const results: Record<string, Outcome> = {};

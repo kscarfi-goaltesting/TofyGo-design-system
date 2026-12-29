@@ -4,6 +4,18 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Storybook hiç açılmıyordu, denetimler geçiyordu.** Araç çubuğuna eklenen "Kitap" butonu kabuğu düşürdü, menünün yerine hata sayfası geldi. Kabuk JSX'i eski biçimde derler ve sayfada `React` adını arar. Hiçbir denetim görmedi, çünkü hepsi hikâyeyi çerçevesiz açıyordu. Bağımsız gözden geçirme buldu. Kabul denetimi artık her markanın iki kabuğunu kapıdan girerek açıyor.
+
+**Pasaportun kapağı web'de açılmıyordu.** Kapak düz büyüyor, sonra tek karede yeni ekran geliyordu. Hareketi durdurup bakınca kare doğruydu, bu yüzden görülmedi. Chromium, karelerin içindeki `perspective(var(…))` değerini canlı oynatırken çizmiyor. Derinlik artık kitabın kendi özelliğinde durur. Yeni denetim ekranı filme alır ve aynı karede solda kapak, sağda sayfa arar.
+
+**Araç çubuğundan seçilen marka eziliyordu.** Ekran boyunu çerçeveden, çerçeve de ekrandan alıyordu: ikisi de 240 pikselde kaldı. Tek başına açılan hikâyede çerçeve artık pencerenin kendisidir.
+
+**Kitaba hata sayfasının resmi girdi.** Tofy sayfasının Storybook'taki adresi değişmişti, çeken betik eski adresi açtı. Gelen hata yazısı "Yap" ve "Yapma" resmi diye kaydedildi. Betik adresi artık iki sitenin ortak kuralından okuyor ve hata sayfasında duruyor.
+
+**Kitabın resimleri eskimişti.** Ekranlar değişti, resimleri sona bırakıldı. Kitapta kaldırılan patiler duruyordu ve bunu söyleyen bir denetim yoktu. Yeni adım bütün kapakları bugünkü hâlleriyle karşılaştırır, eskiyeni adıyla yazar.
+
+**Ekran okuyucu olmayan bir patiyi okuyordu.** Haftanın günleri tikli damgaya dönmüştü, cümle "pati izi" olarak kalmıştı. Çizim değişince okunan söz de aranır.
+
 **Kalan yeri dolduran Tofy sayfayı boşuna uzattı.** Çizimin altında saydam bir pay vardır ve kutunun dışına taşar. Tofy sayfanın en altındaysa tarayıcı bu payı içerik sayıyor, sayfa 32 piksel kayıyordu. Pay artık sayfanın boyuna katılmıyor; testi önce düştü, sonra geçti.
 
 **Ses sorusunda kelime ortasından bölündü.** Dar kartta karakter kendi enini koruyor, sütunu ve butonları karttan taşırıyordu. Karakter artık karta sığacak kadar küçülür. Belgenin parça çizimi de bölünen kelimeyi görür ve o ende durmaz.

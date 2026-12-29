@@ -154,7 +154,5 @@ function search(css: string, seconds: number): void {
   console.log(`Son ${best} bayt`);
 }
 
-if (import.meta.main && process.argv[2] === '--ara') {
-  const { minified } = await import('./css.ts');
-  search(await minified(), Number(process.argv[3] ?? 60));
-}
+// `css.ts` bu dosyayı da çağırır. Burada beklenirse ikisi birbirini bekler, komut hiçbir şey yapmadan biter.
+if (import.meta.main && process.argv[2] === '--ara') void import('./css.ts').then(async ({ minified }) => search(await minified(), Number(process.argv[3] ?? 60)));

@@ -146,6 +146,7 @@ const rows: Record<string, Row> = {
   'skill-progress': [0, 18, 208],
   stamp: [-31, 14, 270],
   'passport-page': [-37, 12, 432],
+  'stamp-press': [43, 127, 270, { picture: 'bilesen/stamp-press/own-hand-yap' }],
   'journey-map': [-76, 12, 510],
   'city-window': [-5, 25, 368],
   'visited-days': [12, -29, 330],
