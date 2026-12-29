@@ -1,4 +1,4 @@
-import { use, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { use, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View, type HostInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { emblemShape, hasCharacter } from '@ds/brand';
@@ -84,6 +84,9 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
   const left = useRef<Origins>(null);
   /** Menü giden ekranda da var: gelen ekranınki yerinde durur. Yoksa sayfasıyla birlikte kayar, giden sayfanın butonunu örtmez. */
   const [barred, setBarred] = useState(0);
+  /** Yeni ekranında karakter olan son geçiş. Giden ekrandaki eşi hemen çekilir: sayfa kayarken ekranda iki karakter görünmez. */
+  const [met, setMet] = useState(0);
+  const onCharacter = useCallback(() => setMet(run), [run]);
   /** Karakter geçti, zemini açılıyor. Yeni ekran altında hazırdır, dokunuşu o alır. */
   const [isLifted, setLifted] = useState(false);
   const isLifting = isLifted && !playing;
@@ -178,7 +181,7 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
             <View style={[styles.screen, styles.plain]}>
               <CharacterHoldContext value>
                 <Leaving>
-                  <OriginArea ref={left} taken={look === 'night' ? 'print' : isWalk || look === 'fade' ? 'character' : undefined}>
+                  <OriginArea ref={left} taken={look === 'night' ? 'print' : isWalk || look === 'fade' || (isPage && met === run) ? 'character' : undefined}>
                     <SteadyContext value={isPage ? animate([against.leave, t.motion.screen]) : undefined}>{leaving.children}</SteadyContext>
                   </OriginArea>
                 </Leaving>
@@ -221,7 +224,7 @@ export function ScreenTransition({ screenKey, children, direction, kind, onEnd, 
           <View ref={screen} tabIndex={run > 0 ? -1 : undefined} style={[styles.screen, styles.plain]}>
             <CharacterHoldContext value={isWalk}>
               <Leaving when={false}>
-                <OriginArea>
+                <OriginArea onCharacter={onCharacter}>
                   <SteadyContext value={isPage && barred === run ? animate([against.enter, t.motion.screen]) : undefined}>{now.children}</SteadyContext>
                 </OriginArea>
               </Leaving>

@@ -13,16 +13,32 @@ interface Origin {
 /** Bir ekranın kendini bildiren parçaları, ekrandaki sırayla. */
 export type Origins = ReadonlySet<Origin>;
 
-const OriginContext = createContext<{ areas: readonly Set<Origin>[]; taken: Taken | undefined }>({ areas: [], taken: undefined });
+interface Around {
+  areas: readonly Set<Origin>[];
+  taken: Taken | undefined;
+  /** Ekranda duran karakter kendini haber verir. */
+  onCharacter: (() => void) | undefined;
+}
+const OriginContext = createContext<Around>({ areas: [], taken: undefined, onCharacter: undefined });
 
-/** Bir ekranın çevresinde durur, içindeki parçaları toplar. `taken`: geçişin yerini aldığı parça. Geçiş geçişin içinde durabilir: içtekinin parçasını dıştaki de bilir. */
-export function OriginArea({ ref, taken, children }: { ref?: Ref<Origins> | undefined; taken?: Taken | undefined; children: ReactNode }) {
+interface OriginAreaProps {
+  ref?: Ref<Origins> | undefined;
+  /** Geçişin yerini aldığı parça. */
+  taken?: Taken | undefined;
+  /** Bu ekranda bir karakter var: baştan ya da sonradan gelir. */
+  onCharacter?: (() => void) | undefined;
+  children: ReactNode;
+}
+
+/** Bir ekranın çevresinde durur, içindeki parçaları toplar. Geçiş geçişin içinde durabilir: içtekinin parçasını ve karakterini dıştaki de bilir. */
+export function OriginArea({ ref, taken, onCharacter, children }: OriginAreaProps) {
   const around = use(OriginContext);
   const [parts] = useState(() => new Set<Origin>());
   const areas = useMemo(() => [...around.areas, parts], [around.areas, parts]);
   const held = taken ?? around.taken;
+  const met = useMemo(() => (onCharacter && around.onCharacter ? () => [onCharacter, around.onCharacter].forEach((tell) => tell?.()) : (onCharacter ?? around.onCharacter)), [onCharacter, around.onCharacter]);
   useImperativeHandle(ref, () => parts, [parts]);
-  return <OriginContext value={useMemo(() => ({ areas, taken: held }), [areas, held])}>{children}</OriginContext>;
+  return <OriginContext value={useMemo(() => ({ areas, taken: held, onCharacter: met }), [areas, held, met])}>{children}</OriginContext>;
 }
 
 /** Parça kendini bildirir: geçiş onu bulur, ekran `ref` ve ölçüm yazmaz. Web'de aynı işi sınıf adı görür. */
@@ -41,8 +57,12 @@ export function useOrigin(name: OriginName | null): { ref: RefCallback<HostInsta
   return { ref, isTaken: name !== null && taken === name };
 }
 
-/** Geçişte yürüyen karakter ekrandakinin yerini aldı mı? */
-export const useCharacterTaken = (): boolean => use(OriginContext).taken === 'character';
+/** Karakter ekranda durduğunu haber verir. Yerini geçişte yürüyen ya da yeni ekrandaki karakter aldıysa `true`. */
+export function useCharacterTaken(): boolean {
+  const { taken, onCharacter } = use(OriginContext);
+  useLayoutEffect(() => onCharacter?.(), [onCharacter]);
+  return taken === 'character';
+}
 
 /** Ekranda bu parça var mı? */
 export const hasOrigin = (parts: Origins | null, wanted: OriginName): boolean => [...(parts ?? [])].some(({ name }) => name === wanted);

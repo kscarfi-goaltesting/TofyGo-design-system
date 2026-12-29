@@ -144,8 +144,8 @@
   opacity: 0;
 }
 
-/* Karakter sayfadan kalkıp yola çıkar ya da yeni ekranda belirir: giden sayfadaki eşi hemen çekilir, ekranda iki karakter görünmez. */
-.ds-screen-transition:where([data-playing='walk'], [data-playing='fade']) > :where([data-leaving]) .ds-character-stage {
+/* Karakter sayfadan kalkıp yola çıkar ya da yeni ekranda da vardır: giden sayfadaki eşi hemen çekilir, ekranda iki karakter görünmez. */
+.ds-screen-transition:where([data-playing='walk'], [data-playing='fade'], [data-playing='page']:has(> .ds-screen-transition__screen:not([data-leaving]) .ds-character-stage)) > :where([data-leaving]) .ds-character-stage {
   visibility: hidden;
 }
 

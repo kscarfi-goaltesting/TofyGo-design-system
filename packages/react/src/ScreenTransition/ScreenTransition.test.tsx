@@ -119,6 +119,24 @@ describe('ScreenTransition', () => {
     expect(container.querySelector('[data-leaving]')!.textContent).toContain('Count 1');
   });
 
+  it.runIf(hasCharacter)('sayfa kayarken tek karakter görünür: yeni ekranda da varsa gidendeki hemen çekilir, yoksa sayfasıyla gider', async () => {
+    const at = (key: string, inside?: ReactNode) => (
+      <ScreenTransition screenKey={key}>
+        <h1>Screen {key}</h1>
+        {inside}
+      </ScreenTransition>
+    );
+    const { container, update } = await render(at('one', <CharacterStage alt="" />));
+    const seen = () => [...container.querySelectorAll('.ds-character-stage')].map((stage) => getComputedStyle(stage).visibility);
+    await update(at('two'));
+    expect(seen()).toEqual(['visible']);
+    await expect.poll(() => container.querySelector('[data-leaving]')).toBeNull();
+    await update(at('three', <CharacterStage alt="" />));
+    await expect.poll(() => container.querySelector('[data-leaving]')).toBeNull();
+    await update(at('four', <CharacterStage alt="" />));
+    expect(seen()).toEqual(['hidden', 'visible']);
+  });
+
   it('dar kapta yeni şehre karakterle geçilir, geniş kapta sayfa kayar', async () => {
     const at = (key: string, width: number) => (
       <div style={{ width }}>
