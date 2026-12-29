@@ -1,6 +1,6 @@
 # Kabul listesi
 
-Kullanıcının 23-25 Aralık 2026'da yazdığı istekler. İş, bu listenin, [görev dosyasının](BRIEF.md) ve [son turun](SON-TUR.md) her maddesi uçtan uca denenince biter. Sonuç sütunu yalnızca gerçekten çalıştırılan denemeden sonra dolar.
+Kullanıcının 23-28 Aralık 2026'da yazdığı istekler. İş, bu listenin, [görev dosyasının](BRIEF.md), [son turun](SON-TUR.md) ve [seçilen önerilerin](#seçilen-öneriler) her maddesi uçtan uca denenince biter. Sonuç sütunu yalnızca gerçekten çalıştırılan denemeden sonra dolar.
 
 ## Yetki
 
@@ -12,23 +12,23 @@ Kullanıcının 23-25 Aralık 2026'da yazdığı istekler. İş, bu listenin, [g
 
 | No | İstek | Nasıl denenir | Sonuç |
 |---|---|---|---|
-| 1 | Eksiksiz bir değişken sistemi. Her şey token'a bağlı, token ile yönetiliyor, büyüyebilir | `packages/tokens/test/reach.test.ts`: renk, boşluk, köşe, yazı, süre, ses ve titreşimden birer değer değişir, CSS, native, Figma ve Storybook'a ulaşır | ✅ 2.130 token, üç katman, sekiz mod. Ham değer 0. Yedi türün yedisi de her çıktıya ulaştı |
-| 2 | Leeward'daki bütün bileşenler, ayrıca gereken diğerleri. Token yapısında Leeward incelenmiş | [Galeri karşılaştırması](son-tur/galeri-karsilastirmasi.md): iki kaynağın her adı bir bileşene ya da gerekçeye bağlı | ✅ 140 bileşen: web'de 137, telefonda 139. Leeward'ın 12 bankacılık kalıbı bilerek alınmadı |
+| 1 | Eksiksiz bir değişken sistemi. Her şey token'a bağlı, token ile yönetiliyor, büyüyebilir | `packages/tokens/test/reach.test.ts`: renk, boşluk, köşe, yazı, süre, ses ve titreşimden birer değer değişir, CSS, native, Figma ve Storybook'a ulaşır | ✅ 2.239 token, üç katman, sekiz mod. Ham değer 0. Yedi türün yedisi de her çıktıya ulaştı |
+| 2 | Leeward'daki bütün bileşenler, ayrıca gereken diğerleri. Token yapısında Leeward incelenmiş | [Galeri karşılaştırması](son-tur/galeri-karsilastirmasi.md): iki kaynağın her adı bir bileşene ya da gerekçeye bağlı | ✅ 144 bileşen: web'de 141, telefonda 143. Leeward'ın 12 bankacılık kalıbı bilerek alınmadı |
 | 3 | React ve React Native'de eksiksiz kütüphane. Kod blokları hazır ve sorunsuz | `pnpm test:install`: paketler boş Vite, Expo ve düz React Native projesine kurulur, her örnek derlenir, README'nin ilk kodu tarayıcıda açılır | ✅ Boş Vite, Expo ve düz React Native projesine kuruldu. Her örnek kurulan paketle derlendi, soru ekranı tarayıcıda oynandı. Web'de kurulan paket kaynakla öğe öğe aynı |
-| 4 | Responsive hata yok | `scripts/audit.ts`: 320, 375, 390, 600, 840, 1280 ve 1920 px, %200 yazı; `scripts/every.ts`: uzun metin, tek harf, boş veri | ✅ Her hikâye yedi genişlikte ve %200 yazıda taşmadan sığıyor. Uzun cümle, bölünmeyen 47 harf, boş veri ve 99 öğeyle 588 denemede taşma ve çökme yok |
-| 5 | Erişilebilirlik ve renk körlüğü sorunu yok | axe dört renk modunda; gri ton ve üç renk körlüğü benzetiminde durumlar ayrılır; klavye turu | ✅ Web'de 828, React Native önizlemesinde 838 hikâyede, dört renk modunda axe ihlali 0. Belgenin 172 sayfası da temiz. 4.600 karşılaştırmada durumlar renksiz de ayrılıyor. Elle ekran okuyucu denenmedi |
+| 4 | Responsive hata yok | `scripts/audit.ts`: 320, 375, 390, 600, 840, 1280 ve 1920 px, %200 yazı; `scripts/every.ts`: uzun metin, tek harf, boş veri | ✅ Her hikâye yedi genişlikte ve %200 yazıda taşmadan sığıyor. Uzun cümle, bölünmeyen 47 harf, boş veri ve 99 öğeyle 608 denemede taşma ve çökme yok |
+| 5 | Erişilebilirlik ve renk körlüğü sorunu yok | axe dört renk modunda; gri ton ve üç renk körlüğü benzetiminde durumlar ayrılır; klavye turu | ✅ Web'de 875, React Native önizlemesinde 885 hikâyede, dört renk modunda axe ihlali 0. Belgenin 176 sayfası da temiz. 4.616 karşılaştırmada durumlar renksiz de ayrılıyor. Elle ekran okuyucu denenmedi |
 | 6 | Dark mode | Her hikâye iki temada, kontrast çözücü her çiftte | ✅ Her hikâye iki temada. 1.430 kontrast ölçümü geçiyor. İç içe tema ve açılan katman da denetleniyor |
 | 7 | TofyGo'nun kurumsal kimliği. Uymayan hiçbir şey yok | Lint ve marka denetçisi: gölge, gradyan, ince ikon, yasak kelime 0; kırmızı yalnızca yetişkinin gördüğü `danger` | ✅ Lint 0 bulgu. Ham renk, gölge, gradyan, emoji ve yasak kelime her gönderimde aranıyor. Kırmızı çocuk ekranında kullanılınca kütüphane uyarır ([0014](decisions/0014-kirmizi-danger.md)) |
-| 8 | Animasyonlar ve karakterler arayüzün içinde. Duolingo gibi eğlenceli. Duolingo'nun tasarım sistemi karşılaştırılmış | Örnek ekranlar iki platformda baştan sona oynanır. [Karşılaştırma](benchmark-duolingo.md) | ✅ 13 örnek ekran iki platformda, dik ve yatay telefonda, tablette ve bilgisayarda, açık ve koyuda baştan sona oynandı: 996 adım, taşma yok |
+| 8 | Animasyonlar ve karakterler arayüzün içinde. Duolingo gibi eğlenceli. Duolingo'nun tasarım sistemi karşılaştırılmış | Örnek ekranlar iki platformda baştan sona oynanır. [Karşılaştırma](benchmark-duolingo.md) | ✅ 13 örnek ekran iki platformda, dik ve yatay telefonda, tablette ve bilgisayarda, açık ve koyuda baştan sona oynandı: 1.176 adım, taşma yok, ekranda hiç iki Tofy yok |
 | 9 | Bütün animasyonların çalışan SVG ve Lottie dosyası var | Her dosya oynatıcıda açılır, kareleri iskeletle karşılaştırılır | ✅ 16 karakter ve 3 amblem hareketi, Lottie ve SVG. 9.624 an iskeletle karşılaştırıldı: 512 × 512 pikselde en çok 226 piksel fark, gözle görülmez |
 | 10 | Animasyon kuralları kodlarıyla birlikte sistemde | Hareket sayfası | ✅ Eğriler, süre bütçesi ve tarifler; kod tek tıkla kopyalanır |
-| 11 | Bileşen animasyonları, bütün sürümler ve boylar | Her bileşen sayfasında çeşit tablosu ve hareket bölümü. Hareketi olmayanın gerekçesi yazılı | ✅ 140 sayfanın hepsinde. [Hareketi olmayanlar](son-tur/hareket-kararlari.md) |
+| 11 | Bileşen animasyonları, bütün sürümler ve boylar | Her bileşen sayfasında çeşit tablosu ve hareket bölümü. Hareketi olmayanın gerekçesi yazılı | ✅ 144 sayfanın hepsinde. [Hareketi olmayanlar](son-tur/hareket-kararlari.md) |
 | 12 | Boylar bütün kütüphanede tutarlı | Aynı boydaki kontroller piksel piksel aynı yükseklikte | ✅ 11 kontrol, iki platformda 96 ölçüm: aynı boy aynı yükseklikte (32, 40, 48, 56, 64 px) |
-| 13 | Tasarım dili ödül alacak düzeyde | Awwwards ve Red Dot ölçüleriyle puan, her puana ekran görüntüsü | ⚠️ Kendi jüri gezim, 45 alan: belge sitesi 7,8, arayüz 7,2, ses 7,5. Farkı kapatacak 32 öneri [öneriler sayfasında](https://kscarfi-goaltesting.github.io/TofyGo-design-system/oneriler/). İnsan tasarımcı bakmadı |
-| 14 | Web'de ve mobilde sorunsuz | Aynı hikâyeler iki kütüphanede. Android ve iPhone simülatörü | ⚠️ Android emülatöründe son kodla 837 hikâye, 167 dar ekran ve 15 dokunma denemesi: hata 0. iPhone simülatöründe son tur 26 Aralık'ta temizdi; sonraki değişiklikler orada denenmedi. Gerçek telefon denenmedi |
-| 15 | Do ve Don't, UX ve geliştirici belgesi kusursuz, görselli ve herkesin anlayacağı dilde | Her sayfada bütün bölümler, en az üç doğru-yanlış çifti, gerçek bileşenle | ✅ 140 sayfanın hepsinde 13 bölüm, 451 doğru-yanlış çifti, 902 numaralı parça, token'ıyla aynı çıkan 761 ölçü etiketi |
-| 16 | Bileşen ve ikon mikro etkileşimleri. Kolay kullanım | Durum anlatan ikonlar canlı. Kod tek tıkla kopyalanır | ✅ 63 ikonun kendi hareketi var. 548 kod kutusu dosyanın aynısını kopyaladı |
-| 17 | Performanslı, yükleme süresini artırmıyor | Boyut sınırları `pnpm verify` içinde | ⚠️ Web'de Button 5,4 KB, soru ekranı 34,4 KB. Bütün kütüphane 222,2 KB: görev dosyasının 110 KB hedefi tutmadı, sınır bileşen sayısıyla büyüyor. Telefon uygulamasına kütüphane 1,2 MB kod ve 4,3 MB çizim ekler |
+| 13 | Tasarım dili ödül alacak düzeyde | Awwwards ve Red Dot ölçüleriyle puan, her puana ekran görüntüsü | ⚠️ Kendi jüri gezim, 45 alan: belge sitesi 7,8, arayüz 7,2, ses 7,5. Puan, seçilen 23 öneri girmeden önce verildi, yeniden puanlanmadı. İnsan tasarımcı bakmadı |
+| 14 | Web'de ve mobilde sorunsuz | Aynı hikâyeler iki kütüphanede. Android ve iPhone simülatörü | ✅ Android emülatöründe ve iPhone simülatöründe son kodla 884'er hikâye ve 15'er dokunma denemesi: hata 0. Android'de 178 dar ekran da temiz. Gerçek telefon denenmedi |
+| 15 | Do ve Don't, UX ve geliştirici belgesi kusursuz, görselli ve herkesin anlayacağı dilde | Her sayfada bütün bölümler, en az üç doğru-yanlış çifti, gerçek bileşenle | ✅ 144 sayfanın hepsinde 13 bölüm, 464 doğru-yanlış çifti, 938 numaralı parça, token'ıyla aynı çıkan 756 ölçü etiketi |
+| 16 | Bileşen ve ikon mikro etkileşimleri. Kolay kullanım | Durum anlatan ikonlar canlı. Kod tek tıkla kopyalanır | ✅ 63 ikonun kendi hareketi var. 564 kod kutusu dosyanın aynısını kopyaladı |
+| 17 | Performanslı, yükleme süresini artırmıyor | Boyut sınırları `pnpm verify` içinde | ⚠️ Web'de Button 5,5 KB, soru ekranı 38,2 KB. Bütün kütüphane 229,4 KB: görev dosyasının 110 KB hedefi tutmadı, sınır bileşen sayısıyla büyüyor. Telefon uygulamasına kütüphane 1,4 MB kod ve 4,3 MB çizim ekler |
 | 18 | Solar ikonları. Yetmediğinde Solar gibi ikon üreten bir düzen | `pnpm icons:new` örnek ikonla denenir | ✅ 227 ikon. Yeni ikon komutu ve denetleyicisi testte koşuyor |
 | 19 | GitBook düzeninde kitap ve Storybook aynı sitede açık | Yayından sonra açık adres tarayıcıda denenir | ✅ Kitap, iki Storybook ve öneriler sayfası açık adreste, telefon ve masaüstü eninde denendi: [koşular](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/workflows/denetim.yml?query=branch%3Amain) |
 | 20 | Uçtan uca son deneme ve rapor | Bu tablo dolu | ✅ Bu tablo ve [rapor](rapor.md) |
@@ -43,14 +43,14 @@ Kullanıcının 23-25 Aralık 2026'da yazdığı istekler. İş, bu listenin, [g
 |---|---|---|
 | Faz ve durma noktası dili kalkar, matristeki `phase` dahil | Kural dosyaları, kararlar ve belge taranır | ✅ Güncel dosyalarda yok. Yalnızca görev dosyası kendi metninde anıyor |
 | Üretilen dosyalar kaynağıyla aynı | `node scripts/verify.ts --only taze` | ✅ Her gönderimde koşar |
-| Kitabın kaynağı depoda, kitap ve site derlenir | `node scripts/verify.ts --only tip,kitap,site` | ✅ 216 sayfa: kırık bağlantı, taşma ve erişilebilirlik ihlali 0 |
+| Kitabın kaynağı depoda, kitap ve site derlenir | `node scripts/verify.ts --only tip,kitap,site` | ✅ 221 sayfa: kırık bağlantı, taşma ve erişilebilirlik ihlali 0 |
 | Siteyi yayınlayan iş akışı | "Denetim ve yayın" | ✅ Kitap, iki Storybook ve öneriler sayfası açık adreste, telefon ve masaüstü eninde denendi: [koşular](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/workflows/denetim.yml?query=branch%3Amain) |
-| Görsel karşılaştırmanın referansı | `gorsel-referans` dalı | ✅ 1.320 görüntü. Referansları ben seçtim, siz henüz onaylamadınız |
+| Görsel karşılaştırmanın referansı | `gorsel-referans` dalı | ✅ 1.408 görüntü. Referansları ben seçtim, siz henüz onaylamadınız |
 | 375 × 667'de `FeedbackBar` kartı örtmez, %200 yazı dahil | `node scripts/acceptance.ts --only cubuk` | ✅ Dokuz ayarda seçilen kart, kelimesi ve durum sözü görünür |
 | Durum yazısı gelince kelimeler kaymaz | İki platformda `AnswerGroup` testi | ✅ Yazının yeri baştan ayrılır |
 | 1280 px'te soru, cevap ve pasaport ekranı dolu | Ekranlar dört genişlikte, gözle | ✅ Geniş ekranın kendi düzeni var |
 | Kopyalanan kodda dosya yolu çıkmaz | `node scripts/audit-docs.ts` | ✅ Yol görünen sayfa denetimi düşürür |
-| Ses sayfasında bütün grup başlıkları görünür | Aynı denetim | ✅ 172 sayfada başlık sırası doğru |
+| Ses sayfasında bütün grup başlıkları görünür | Aynı denetim | ✅ 176 sayfada başlık sırası doğru |
 
 ### Kırmızı danger
 
@@ -70,7 +70,7 @@ Kullanıcının 23-25 Aralık 2026'da yazdığı istekler. İş, bu listenin, [g
 | Adlar iş söyler, marka söylemez | `packages/brand/test/neutral.test.ts` | ✅ `packages/` içinde marka adı yok |
 | Marka tek klasör, eksik değer derlemeyi durdurur | `packages/brand/test/`: eksik ya da kontrastı yetmeyen her değer denenir | ✅ Neyin eksik olduğu adıyla yazılır |
 | Karakteri olmayan markada bileşen eksik görünmez | Kerte'nin bütün hikâyeleri, `pnpm verify` içindeki boş marka adımı | ✅ Kerte'nin maskotu yok, bütün hikâyeleri maskotsuz çizilir. Kılavuzla kurulan ve hiç çizimi olmayan marka da bütün bileşen testlerinden geçer |
-| Her marka kendi çıktısını üretir, 15 KB sınırı marka başına | `pnpm size`, marka paketleri | ✅ TofyGo 13,2 KB, Kerte ve Pırpır 13,1 KB |
+| Her marka kendi çıktısını üretir, 15 KB sınırı marka başına | `pnpm size`, marka paketleri | ✅ TofyGo 14 KB, Kerte 14 ve Pırpır 14 KB |
 | Kullanılmayan token kalmaz | `used.test.ts`, `packages/tokens` | ✅ Okunmayan token testi düşürür |
 | İki deneme markası, bileşen kodunda fark yok | Markaları ekleyen iki commit | ✅ Yalnızca `brands/kerte` ve `brands/pirpir` eklendi |
 | Bütün örnek ekranlar üç markada; dört mod, erişilebilirlik ve taşma | `node scripts/verify.ts --only marka-axe`, `acceptance.ts --only markalar` | ✅ 13 örnek ekran üç markada, iki platformda, açık ve koyuda çizildi. Kerte ve Pırpır'ın bütün hikâyelerinde de axe ihlali ve taşma 0 |
@@ -83,11 +83,11 @@ Kullanıcının 23-25 Aralık 2026'da yazdığı istekler. İş, bu listenin, [g
 
 | İstek | Nasıl denenir | Sonuç |
 |---|---|---|
-| Her bileşen için karne satırı | [Karne](son-tur/bilesen-karnesi.md), `node scripts/tables.ts` | ✅ 140 satır, boş hücre yok |
+| Her bileşen için karne satırı | [Karne](son-tur/bilesen-karnesi.md), `node scripts/tables.ts` | ✅ 144 satır, boş hücre yok |
 | Hikâyesi olmayan durum düşürür | `node scripts/verify.ts --only belge` | ✅ Sözleşmedeki her durum hikâyede aranır |
 | Hap biçim, bütün boy, çeşit ve durumda | 20 bileşenin hikâyeleri, `node scripts/tables.ts` | ✅ [0017](decisions/0017-hap-bicim.md). Pırpır baştan sona hap |
 | Galeri listeleri eşleştirilir | [Karşılaştırma](son-tur/galeri-karsilastirmasi.md) | ✅ 20 bileşen eklendi. İki siteyi bu ortamın ağı açmıyor, birincisinin açık kaynaklı verisi okundu |
-| Android ve iPhone simülatöründe çalışır | "Native" iş akışı | ⚠️ Android emülatöründe son kodla 837 hikâye, 167 dar ekran ve 15 dokunma denemesi: hata 0. iPhone simülatöründe son tur 26 Aralık'ta temizdi; sonraki değişiklikler orada denenmedi. Gerçek telefon denenmedi |
+| Android ve iPhone simülatöründe çalışır | "Native" iş akışı | ✅ Android emülatöründe ve iPhone simülatöründe son kodla 884'er hikâye ve 15'er dokunma denemesi: hata 0. Android'de 178 dar ekran da temiz. Gerçek telefon denenmedi |
 
 ### Hareket
 
@@ -110,7 +110,7 @@ Kullanıcının 23-25 Aralık 2026'da yazdığı istekler. İş, bu listenin, [g
 | Konuşma akışının sekiz adımı | `SpeakButton`, Konuşma ekranı, çekirdeğin konuşma testleri | ✅ Gerçek mikrofonla denenmedi |
 | Üç kanal ayrı, kapalı başlar, dene butonu, sessiz moda saygı | `SoundSettings`, `SoundWelcome` testleri | ✅ Sessiz mod gerçek telefonda denenmedi |
 | 54 sesin eşleşmesi | [Tablo](son-tur/ses-eslesmesi.md), kaynaktan üretilir | ✅ Boş satır yok |
-| `.m4a` dosyaları iOS, Android ve tarayıcılarda açılır | Üç tarayıcı motoru, emülatör ve simülatör | ⚠️ 54 dosya Chromium, Firefox ve Safari'nin motorunda ve Android emülatöründe açıldı. iPhone simülatöründe gerçek bir ses çaldı, dosyaların hepsi denenmedi |
+| `.m4a` dosyaları iOS, Android ve tarayıcılarda açılır | Üç tarayıcı motoru, emülatör ve simülatör | ✅ 54 dosyanın hepsi Chromium, Firefox ve Safari'nin motorunda, Android emülatöründe ve iPhone simülatöründe açıldı |
 | Müzik: başlat, durdur, geçiş, kelimede 12 dB kıs, arka planda sus | Müzik oynatıcısının testleri | ✅ Kesintisiz döngü gerçek telefonda dinlenmedi |
 | Klon kendi sesini takar ya da sessiz kalır | Pırpır kendi sesiyle, Kerte sessiz | ✅ İkisi de bütün testlerden geçer |
 | Ses ve titreşim stüdyosu | Belgedeki "Ses ve titreşim" sayfası | ✅ 42 an aynı eksende oynar |
@@ -120,12 +120,12 @@ Kullanıcının 23-25 Aralık 2026'da yazdığı istekler. İş, bu listenin, [g
 
 | İstek | Nasıl denenir | Sonuç |
 |---|---|---|
-| İlk ekranda canlı örnek ve ne zaman kullanılacağı | `acceptance.ts --only ilkekran` | ✅ 140 sayfada, telefon ve masaüstünde |
-| Parça ve ölçü çizimi, durum tablosu, doğru ve yanlış, gerçek ekran, iki platformun kodu | `acceptance.ts --only parcalar,olculer,sayfalar` | ✅ 140 sayfanın hepsinde 13 bölüm, 451 doğru-yanlış çifti, 902 numaralı parça, token'ıyla aynı çıkan 761 ölçü etiketi |
+| İlk ekranda canlı örnek ve ne zaman kullanılacağı | `acceptance.ts --only ilkekran` | ✅ 144 sayfada, telefon ve masaüstünde |
+| Parça ve ölçü çizimi, durum tablosu, doğru ve yanlış, gerçek ekran, iki platformun kodu | `acceptance.ts --only parcalar,olculer,sayfalar` | ✅ 144 sayfanın hepsinde 13 bölüm, 464 doğru-yanlış çifti, 938 numaralı parça, token'ıyla aynı çıkan 756 ölçü etiketi |
 | Token izi, iki yönlü | `acceptance.ts --only iz` | ✅ Parçadan ham değere, token'dan bileşenlere |
-| Atomik harita koddan üretilir | `acceptance.ts --only harita` | ✅ 379 ad. Seçilen parçanın bağları koddakiyle aynı |
+| Atomik harita koddan üretilir | `acceptance.ts --only harita` | ✅ 391 ad. Seçilen parçanın bağları koddakiyle aynı |
 | "Yeni marka çıkarma" kılavuzu, üç marka yan yana | [Kılavuz](../kitap/baslangic/yeni-marka.md) | ✅ Adımları test uygular |
-| Kod örnekleri boş projede çalışır, testte derlenir | Kurulum denemesi, `apps/kitap/test/kod.test.ts` | ✅ Kitaptaki 517 kod kutusu kütüphanenin tipleriyle derlenir. Bileşen örnekleri ayrıca boş web, Expo ve düz React Native projesinde kurulan paketle derlenir |
+| Kod örnekleri boş projede çalışır, testte derlenir | Kurulum denemesi, `apps/kitap/test/kod.test.ts` | ✅ Kitaptaki 537 kod kutusu kütüphanenin tipleriyle derlenir. Bileşen örnekleri ayrıca boş web, Expo ve düz React Native projesinde kurulan paketle derlenir |
 | `AGENTS.md`, `llms.txt` ve MCP aynı bilgiyi verir | `node scripts/ai.ts --check` | ✅ Üçü aynı kaynaktan üretilir |
 | README: gerçek görsel, bir dakikada başlangıç, üretilen sayılar | `node scripts/readme.ts --check`, GitHub'da gözle | ✅ GitHub'da açık ve koyu temada, masaüstü ve telefon eninde bakıldı: taşan ya da açılmayan görsel yok |
 
@@ -135,9 +135,41 @@ Kullanıcının 23-25 Aralık 2026'da yazdığı istekler. İş, bu listenin, [g
 |---|---|---|
 | Kapılar geçmeden yayın yok, altlıkta sürüm ve commit | "Denetim ve yayın", `node scripts/live.ts` | ✅ Bir kapı düşerse canlıda son sağlam sürüm kalır. Altlıkta sürüm ve gönderim yazar, canlı denetim gönderimi karşılaştırır |
 | GitHub sürümü, paketler boş web ve telefon projesinde | "Sürüm" iş akışı, `pnpm test:install` | ✅ Boş Vite, Expo ve düz React Native projesine kuruldu. Her örnek kurulan paketle derlendi, soru ekranı tarayıcıda oynandı. Web'de kurulan paket kaynakla öğe öğe aynı |
-| Bütün adımlar, eşik gevşetilmeden, aynı commit'te | `pnpm verify`, GitHub'da | ✅ 26 adımın hepsi aynı gönderimde geçti: [koşular](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/workflows/denetim.yml?query=branch%3Amain). Eşiklerden yalnızca stil payı büyüdü, nedeni [0018](decisions/0018-boyut-butcesi.md) içinde |
-| Boyut sınırları korunur, aşan yazılır | `pnpm size` | ⚠️ Dokuz sınırın hepsi tutuyor. Stil payı bileşen başına 0,43 KB'tan 0,44 KB'a çıktı, ölçümü [0018](decisions/0018-boyut-butcesi.md) içinde |
-| Görsel ve deneyim önerileri | [`/oneriler/`](https://kscarfi-goaltesting.github.io/TofyGo-design-system/oneriler/) | ✅ 32 öneri, üçü büyük fikir. Kodları `oneriler` dalında, ana sisteme uygulanmadı |
+| Bütün adımlar, eşik gevşetilmeden, aynı commit'te | `pnpm verify`, GitHub'da | ✅ 27 adımın hepsi aynı gönderimde geçti: [koşular](https://github.com/kscarfi-goaltesting/TofyGo-design-system/actions/workflows/denetim.yml?query=branch%3Amain). Eşiklerden yalnızca stil payı büyüdü, nedeni [0018](decisions/0018-boyut-butcesi.md) içinde |
+| Boyut sınırları korunur, aşan yazılır | `pnpm size` | ⚠️ Dokuz sınırın hepsi tutuyor. Stil payı bileşen başına 0,43 KB'tan son turda 0,44, bu turda 0,47 KB'a çıktı, ölçümü [0018](decisions/0018-boyut-butcesi.md) içinde |
+| Görsel ve deneyim önerileri | [`/oneriler/`](https://kscarfi-goaltesting.github.io/TofyGo-design-system/oneriler/) | ✅ 32 öneri, üçü büyük fikir. 23'ü seçildi ve [ana sisteme girdi](#seçilen-öneriler), kalan dokuzu sayfada numarasıyla duruyor |
+
+## Seçilen öneriler
+
+28 Aralık'ta seçilen 23 öneri ile iki istek: pati izinin dengesi ve Tofy'nin boyu. Bağımsız bir göz her önerinin sözünü ekranda aradı. Eksik kalanlar tamamlandı, kusurlar [bulgulara](son-tur/bulgular.md#seçilen-önerilerden-sonra) yazıldı.
+
+| No | İstek | Nasıl denenir | Sonuç |
+|---|---|---|---|
+| 1 | Damgayı sen bas | Karşılama ve Pasaport ekranı; fare, dokunma ve klavye | ✅ Damga dokunulan yere iner. Kısa basış dokulu, uzun basış dolu iz verir, kaydıran parmak basmaz ([0021](decisions/0021-damgayi-cocuk-basar.md)) |
+| 4 | Sesin bir sahibi olsun | Soru ve Cevap ekranı dört genişlikte | ✅ Konuşan ve bulunduğu şehir ses butonuyla aynı kartta. Ses çalarken konuşan büyür, cevabı göstermez |
+| 5 | Dinleyen Tofy | Konuşma ekranı baştan sona | ✅ Kayıt başlayınca mikrofonun yanında dinler, mikrofon yerinden oynamaz. 320 px'lik telefonda sığmadığı için gelmez |
+| 6 | Gece patiden iner | Gün sonu ekranı kare kare | ✅ Gece, basılan butonun üstünden iner; veda 0,5 saniyede görünür. Karakteri olmayan markada sade geçiş |
+| 7 | Pasaport gerçekten açılsın | `acceptance.ts --only kapak`: ekran filme alınır | ✅ Kapak sol kenarından açılır, iki platformda canlı karelerde görülür |
+| 8 | Tofy ekranla birlikte büyüsün | Karşılama yedi genişlikte | ✅ Telefonda 490, tablette 750, bilgisayarda 625 piksel boyunda. Ayağı butonun kenarına basar |
+| 12 | Görerek bul | Kitabın bileşen duvarı üç genişlikte ve betiksiz | ✅ 144 bileşen resmiyle durur; arama, çocuk ve yetişkin süzgeci, liste görünümü çalışır |
+| 13 | Kalabalık sınıfta buton kaybolmaz | 28 çocukluk sınıf, telefon ve bilgisayar | ✅ Seçim sayısı, görev butonu ve sütun adları üstte kalır. Telefonda satır 72 piksele iner |
+| 14 | Çubuğa bas, adları gör | Öğretmen paneli, fare ve klavye | ✅ Adlar alfabe sırasında, son hikâyeleriyle; kelime sorusunda kelimeleriyle. 1280 × 800 pikselde kaydırmadan sığar |
+| 15 | Kaydet, katılma kartını al | Sınıf formu baştan sona | ✅ Form tek satıra katlanır, altından kare kod ve sınıf kodu çıkar. Odak satırla birlikte gider |
+| 16 | Rapor tek cümleyle açılsın | Ebeveyn raporu dört genişlikte | ✅ Haftanın cümlesi başlığın altında büyük durur, tablette rapor kaydırmadan biter |
+| 17 | Görev çocuğun kendi kelimeleriyle gider | Görev penceresi, seçimden "On its way"e | ✅ Kelimeler hap olarak gelir, biri çıkınca kart sayısı azalır, verilen görev satırda kalır |
+| 18 | Ekranın röntgeni | `acceptance.ts --only rontgen` | ✅ "Parçaları göster" 13 ekranda parçaları yerinde numaralar, ada basınca bileşenin sayfası açılır |
+| 19 | Atölyenin kapısı | `apps/kitap/src/denetim.ts`, `acceptance.ts --only kabuk` | ✅ Altı kart sayfada denenir. Kitap ile Storybook birbirinin aynı sayfasına gider |
+| 20 | Arama cevabı gösterir | Klavyeyle arama ve kopyalama | ✅ Bileşenin resmi, rengin karesi, ikonun kendisi görünür. Renk kodu yazınca token'ı bulur |
+| 23 | Kelime kartın içinde hecelensin | Konuşma ekranı, ikinci yanlıştan sonra | ✅ Duyulan hece sarı olur, kartın boyu değişmez, ekran okuyucu bütün kelimeyi okur |
+| 24 | Uzun yol görünür | `SpellRow` ve `Sortable`, uzak taş | ✅ Taş kalkar, ötekilerin üstünden geçer, 400 ms'de oturur. Sesi yerine varınca gelir |
+| 26 | Silmeden önce sayılar görünsün | Ayarlar ekranı ve silme penceresi | ✅ Neyin gideceği üç satırda yazar, ekran okuyucu üçünü de okur. Odak güvenli seçenektedir |
+| 27 | Yazdırmadan önce kâğıdı gör | Öğretmen paneli, "To print" | ✅ Her kartta basılacak ilk sayfa durur, kelime kartları sınıfın kelimeleriyle dolar |
+| 29 | Ekran okudukça kurulur | Kitabın ilk ekran sayfası | ✅ Yandaki telefona her adımda o adımın parçası gelir. Telefonda her adımın altında resmi durur |
+| 30 | Aynı ekran, yedi cevap | Kitapta durum seçimi, klavye | ✅ Yedi bileşen aynı sınıf ekranında gerçekten açılır |
+| 31 | Her ses izini göstersin | `acceptance.ts --only dalga`, `node scripts/peaks.ts --check` | ✅ 38 sesin dalgası dosyadan üretilir, çalarken imleç yürür |
+| 32 | Açılmayan sayfaya mola bankı | Pasaport ekranının açılmayan hâli | ✅ Boş bank ve tek iş durur, damgaların güvende olduğu yazar |
+| | **Pati izi dengeli olsun** | `one-emblem` lint kuralı, `acceptance.ts --only amblem` | ✅ Dev iz yalnızca kapakta. Bir ekranda patinin tek işi olur, yetişkin ekranında hiç yoktur ([0019](decisions/0019-amblemin-yeri.md)) |
+| | **Tofy büyüsün, arayüze katılsın** | Örnek ekranlar yedi genişlikte | ✅ Dört boyu da büyüdü. Kalan yeri doldurur, ayağı bir kenara basar, işi itmez ([0020](decisions/0020-karakterin-boyu.md)) |
 
 ## Kaynak bağlantılar
 

@@ -1,7 +1,7 @@
 import { brand } from '@ds/brand';
 import { iconMeta } from '@ds/icons/meta';
 import manifest from '@ds/motion/manifest.json';
-import { repository, version } from '../../../../docs/yayin.json';
+import { repository, site, version } from '../../../../docs/yayin.json';
 import { ArrowRightIcon } from '@ds/icons';
 import { Icon, Surface, CharacterStage } from '@ds/react';
 import { kebab, rows, useTokenMeta } from '../doc/data.ts';
@@ -10,6 +10,7 @@ import { DocLink, Hero, Page, Section } from '../doc/layout.tsx';
 import { Snippet } from '../doc/motion.tsx';
 import { groupTones } from '../doc/page.tsx';
 import { FirstScreen } from '../doc/first-screen.tsx';
+import { bookRoot } from '../doc/urls.ts';
 import metro from '../doc/first-screen/metro.config.cjs?raw';
 import nativeRoot from '../doc/first-screen/native-root.tsx?highlight';
 import webRoot from '../doc/first-screen/web-root.tsx?highlight';
@@ -67,6 +68,13 @@ export function StartPage() {
           }
         >
           <p>Sekiz yaş ve üstü çocukların İngilizce yolculuğu için tek tasarım dili. React ve React Native için aynı bileşenler.</p>
+          <p>
+            Burada bileşeni canlı dener, kodunu kopyalarsınız. Ne zaman ve nasıl kullanıldığını{' '}
+            <a className="doc-link" href={bookRoot(location.pathname, site)} target="_top">
+              kitapta
+            </a>{' '}
+            okursunuz.
+          </p>
         </Hero>
       }
     >

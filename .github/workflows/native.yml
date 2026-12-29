@@ -178,8 +178,8 @@ jobs:
     runs-on: ${{ inputs.makine || 'macos-26-intel' }}
     timeout-minutes: 60
     env:
-      # Yavaş makinede Maestro'nun simülatördeki yardımcısı geç açılır.
-      MAESTRO_DRIVER_STARTUP_TIMEOUT: 300000
+      # Yavaş makinede Maestro'nun simülatördeki yardımcısı geç açılır: beş dakika iki denemede de yetmediği oldu.
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: 600000
     steps:
       - uses: actions/checkout@v7
         with:
