@@ -21,8 +21,8 @@ export interface PassportProps extends Pick<PassportPageProps, 'newStamp' | 'onP
   stamps: readonly (PassportStamp & Partial<StampPlace>)[];
   /** Çocuğun bastığı sayfa: her damga kendi yerinde, ikişer. Verilmezse damgalar sıraya dizilir. */
   paired?: boolean | undefined;
-  /** Sayfadaki yer sayısı. Çocuk basmadan önce boş yerler çizilmez ama kâğıt onların yerini de tutar: ölçü damgalardan çıkmaz. */
-  places?: number | undefined;
+  /** Çocuk daha basmadı: basacağı yerin dışındaki boş yerler silik durur, adları yazılmaz. Sayfa boş görünmez, iş yine tektir. */
+  waiting?: boolean | undefined;
   size: 'md' | 'lg';
   /** Kâğıt yatıştı mı? Yeni damga ondan sonra iner. */
   settled: boolean;
@@ -37,18 +37,21 @@ export interface PassportProps extends Pick<PassportPageProps, 'newStamp' | 'onP
   tabIndex?: number | undefined;
 }
 
+/** Sevincin en yüksek ve en geniş anı: duran karesi sıçrayışın tepesidir. Karakterin yeri buna göre baştan ayrılır. */
+const leap = hasCharacter ? characterMotions.jump.trim : undefined;
+
 /** Pasaportun sayfası. PassportPage ve StampPress aynı kâğıdı kullanır: damga basılınca hiçbir şey yerinden oynamaz. */
-export function Passport({ head, labelledBy, stamps, paired = false, places = stamps.length, newStamp, onPressStamp, size, settled, over, work, cheers, pose, tabIndex, testID, className, id, ref }: PassportProps) {
+export function Passport({ head, labelledBy, stamps, paired = false, waiting = false, newStamp, onPressStamp, size, settled, over, work, cheers, pose, tabIndex, testID, className, id, ref }: PassportProps) {
   const nameOf = useCityName();
   const page = useRef<HTMLElement>(null);
   // Boyu CSS verir. Burada yalnızca çizim seçilir: en büyük boyda baskının dokusu görünür.
   // Dört damgaya kadar sayfa tablette de dolar: damgalar ikişer durur ve büyür.
-  const few = places <= 4;
+  const few = stamps.length <= 4;
   const art = useNarrowBox(page, few ? '--ds-passport-page-wide-few' : '--ds-passport-page-wide') ? size : 'xl';
   return (
     <section ref={useMergedRef(page, ref)} id={id} className={cx('ds-passport-page', className)} data-size={size} data-testid={testID} tabIndex={tabIndex} aria-labelledby={labelledBy}>
       <Surface tone="record" padding="lg" rounded>
-        <div className="ds-passport-page__frame" data-few={few || undefined} data-paired={paired || undefined} data-work={work ? true : undefined} style={paired ? ({ '--_rows': stampRows(places), '--_fall': stampRoom } as CSSProperties) : undefined}>
+        <div className="ds-passport-page__frame" data-few={few || undefined} data-paired={paired || undefined} data-work={work ? true : undefined} style={paired ? ({ '--_rows': stampRows(stamps.length), '--_fall': stampRoom } as CSSProperties) : undefined}>
           <div className="ds-passport-page__head">{head}</div>
           <div className="ds-passport-page__sheet">
             <ul className="ds-passport-page__stamps">
@@ -56,6 +59,7 @@ export function Passport({ head, labelledBy, stamps, paired = false, places = st
                 const { drop, shift } = { ...stampSpot(index), ...spot };
                 const isNew = stamped && city === newStamp;
                 const printed = stamped && (settled || !isNew);
+                const isLater = waiting && !stamped && !mark;
                 const face = (
                   <>
                     <span className="ds-passport-page__stamp" style={{ '--_turn': stampTurn(city, mark?.turn), '--_wet': mark?.ink } as CSSProperties}>
@@ -80,7 +84,7 @@ export function Passport({ head, labelledBy, stamps, paired = false, places = st
                   </>
                 );
                 return (
-                  <li key={city} className="ds-passport-page__spot" style={{ '--_drop': drop, '--_shift': shift, gridArea: paired ? `${stampRow(seat) + 1} / ${stampColumn(seat) + 1}` : undefined } as CSSProperties}>
+                  <li key={city} className="ds-passport-page__spot" data-later={isLater || undefined} aria-hidden={isLater || undefined} style={{ '--_drop': drop, '--_shift': shift, gridArea: paired ? `${stampRow(seat) + 1} / ${stampColumn(seat) + 1}` : undefined } as CSSProperties}>
                     {stamped && onPressStamp ? <Press onPress={() => onPressStamp(city)}>{face}</Press> : <div className="ds-passport-page__print">{face}</div>}
                   </li>
                 );
@@ -91,8 +95,8 @@ export function Passport({ head, labelledBy, stamps, paired = false, places = st
           {work && (
             <div className="ds-passport-page__work">
               <div className="ds-passport-page__job">{work}</div>
-              {hasCharacter && (
-                <div className="ds-passport-page__character" style={{ ...trimOf('breathe', 'jump'), '--_arms': trimIn('jump', 'breathe').end - characterMotions.jump.trim.end } as CSSProperties}>
+              {leap && (
+                <div className="ds-passport-page__character" style={{ ...trimOf('breathe', 'jump'), '--_top': leap.top, '--_arms': trimIn('jump', 'breathe').end - leap.end } as CSSProperties}>
                   {/* Bekleyen ve sevinen karakter aynı boydadır. */}
                   <SceneContext value="jump">
                     <CharacterStage motion={cheers ?? 'breathe'} pose={pose} alt="" />

@@ -13,7 +13,8 @@ export default {
     parts: [
       { name: 'Söz', selector: '.ds-stamp-press__words', text: 'Üç kısa adım: dokun, tut, bırak. Damga basılınca yerini şehrin adı alır.' },
       { name: 'Eldeki damga', selector: '.ds-stamp-press__stamp', text: 'Çocuğun tuttuğu damga. Üstünde markanın amblemi vardır.' },
-      { name: 'İneceği yer', selector: '.ds-stamp[data-state="empty"]', text: 'Damga bırakılınca buraya basar. Altında şehrin adı yazar.' },
+      { name: 'İneceği yer', selector: '.ds-passport-page__spot:not([data-later]) .ds-stamp[data-state="empty"]', text: 'Damga bırakılınca buraya basar. Altında şehrin adı yazar.' },
+      { name: 'Öbür yerler', selector: '.ds-passport-page__spot[data-later]', text: 'Damga basılana kadar silik durur, adları yazılmaz.' },
       { name: 'Basılmış damgalar', selector: '.ds-stamp[data-state="stamped"]', text: 'Önceki izler yerlerinde durur, üstlerine basılamaz.' },
       { name: 'Buton', selector: '.ds-passport-page__job', text: 'Yeri ve süreyi kendisi seçer. Damga basılınca yerine sıradaki iş gelir.' },
       { name: 'Tofy', selector: '.ds-passport-page__character', text: 'Butonun yanında bekler. Damga basılınca bir kez sevinir, sonra o şehrin eşyasıyla durur.' },
@@ -37,7 +38,8 @@ export default {
     { topic: 'Dar kap', text: 'İki damga her ende yan yana durur ve birlikte küçülür. İz aynı yerde kalır.' },
     { topic: 'Yatay ekran', text: 'Buton ve Tofy damgaların yanına geçer, sayfanın öbür kenarına yaslanır. Yatay telefonda iki sıra damga ilk ekrana sığar.' },
     { topic: 'Uzun metin', text: 'Sözler alt satıra iner. Kâğıt yerini uzun olana göre ayırır, damga basılınca kıpırdamaz. Büyük yazıda Tofy butonun üstüne çıkar.' },
-    { topic: 'Boş hâl', text: 'İlk şehirde sayfa boştur, damga ilk yerde bekler. Kâğıt bütün yerleri baştan tutar: öbür boş yerler basınca görünür, sayfa kıpırdamaz.' },
+    { topic: 'Sevinç', text: 'Tofy sıçrayınca hiçbir yazıya değmez. Yeri baştan, sıçrayışının tepesine göre ayrılır.' },
+    { topic: 'Boş hâl', text: 'İlk şehirde damga ilk yerde bekler. Öbür boş yerler silik durur, adları yazılmaz: çocuğun işi tektir. Basınca belirirler, sayfa kıpırdamaz.' },
     { topic: 'Hata hâli', text: 'Yoktur: her basış bir iz verir ve süre dolmaz. Damgalar gelmediyse sayfanın yerine `OfflineState` konur, `reason="not-loaded"` ile.' },
   ],
   motion: {

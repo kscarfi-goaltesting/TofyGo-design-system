@@ -57,7 +57,7 @@ function Sheet({ city, stamps, value, onStamp, children, ...page }: StampPressPr
       size="lg"
       stamps={press.sheet}
       paired
-      places={stamps.length}
+      waiting={!mark}
       newStamp={fresh ? city : undefined}
       settled
       // Zıplayışın duran karesi havadadır: hareketi azaltan çocukta karakter yerinde sevinir.
