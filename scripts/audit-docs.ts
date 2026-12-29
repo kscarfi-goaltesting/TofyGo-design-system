@@ -301,8 +301,11 @@ const drawings = (page: Page) =>
       for (let up: Element | null = el; up && up !== root.parentElement; up = up.parentElement) {
         // Karakterin sahnesinden yalnızca çizimin saydam payı taşar.
         const { overflowX, overflowY } = up.matches('.ds-character-stage') ? { overflowX: 'clip', overflowY: 'clip' } : getComputedStyle(up);
-        if (overflowX === 'visible' && overflowY === 'visible') continue;
         const own = up.getBoundingClientRect();
+        // Alttan kesilen parça (çubuğun arkasındaki karakter) kesildiği yerde biter; belgenin ölçüsüyle aynı (`shownOf`).
+        const cut = Number(/^inset\((?:-?[\d.]+px ){2}([\d.]+)px/.exec(getComputedStyle(up).clipPath)?.[1] ?? 0);
+        if (cut) bottom = Math.min(bottom, own.bottom - cut * (own.height / ((up as HTMLElement).offsetHeight || own.height)));
+        if (overflowX === 'visible' && overflowY === 'visible') continue;
         if (overflowX !== 'visible') [left, right] = [Math.max(left, own.left), Math.min(right, own.right)];
         if (overflowY !== 'visible') [top, bottom] = [Math.max(top, own.top), Math.min(bottom, own.bottom)];
         hidden ||= own.width < 3 || own.height < 3;

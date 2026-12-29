@@ -16,6 +16,7 @@ type Story = StoryObj<typeof meta>;
 const headRoom: NonNullable<Story['decorators']> = (Story) => (
   <Stack gap="xl">
     <Stack>{null}</Stack>
+    <Stack>{null}</Stack>
     {Story()}
   </Stack>
 );
