@@ -147,8 +147,9 @@
   }
 }
 
-/* Denetim: renk son harf oturunca gelir. Kelime tamamsa soldan sağa bir dalga geçer. */
+/* Denetim: renk son harf oturunca gelir. Kelime tamamsa soldan sağa bir dalga geçer. Geçiş kapalıdır: Safari'de hareketin önüne geçer, rengi beklemeden açar. */
 .ds-letter :where(.ds-state[data-visible]) {
+  transition: none;
   animation: ds-fade var(--ds-motion-state) var(--_delay) backwards;
 }
 

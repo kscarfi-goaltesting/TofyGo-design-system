@@ -4,6 +4,8 @@ Yapılan hatalar, nasıl yakalandıkları ve ne değiştiği. En yeni üstte.
 
 ## Seçilen öneriler (28-29 Aralık)
 
+**Safari harfin rengini beklemeden açtı.** Sonucun rengi, harf yuvasına inince gelen gecikmeli bir harekettir. Aynı katmanda ortak bir geçiş de vardı. Safari geçişi hareketin önüne koyar, Chromium koymaz: renk Safari'de harf daha yoldayken geliyordu. Geçiş o anda artık kapalı. Bütün stiller aynı kalıp için tarandı: bir de ses dalgasında var, orada beklenen bir an yok.
+
 **Doğru örnek yarım duruyordu.** Tarih aralığı seçicinin "Doğru" çizimi dar bir karttaydı. Açık panel geniş düzenini kurdu, takvimin yarısı kartın dışında kaldı. Sayfa denetimi parçaların ve ölçülerin çizimine bakıyor, kuralların çizimine bakmıyordu. İki çizim artık alt alta geniş durur, denetim "Doğru" çizimde kesik yazı da arar.
 
 **Halka düzeltmesi ölçerken işlemiyordu.** Belge, parçaların yerini bulurken bileşeni bir an saydam yapar. Yeni ölçü yalnızca görünen halkayı sayıyordu, o anda hiçbir halka görünmüyordu. Numara butonun halkasına 5 piksel bindi. Saydamlığa artık yalnızca parçanın kendi içinde bakılır.
