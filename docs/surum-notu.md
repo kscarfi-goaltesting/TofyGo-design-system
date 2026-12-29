@@ -1,5 +1,7 @@
 **3.0.0: kenarlar yumuşadı, haber bileşenleri renk ve süre aldı, iki bileşen kalktı.**
 
+**3.0.1 telefondaki dikey `Stepper`’ı düzeltir.** 3.0.0’da adımların arası ekran boyu kadar açılıyordu. Web paketinin kodu aynıdır. TofyGo paketleri artık lisans metnini de taşır: tüm hakları saklıdır.
+
 `Footer`, `CityWindow` ve `city` prop’u kalktı. Kullanıyorsanız aşağıdaki tabloya bakın. Öbür adların hepsi yerinde. Ekranda dört şey kendiliğinden değişir:
 
 - **Kenarlar yumuşak.** Kart, şık ve sessiz buton açık lila bir çizgi alır. Giriş alanının kenarı da açıldı ama 3:1 oranını korur.

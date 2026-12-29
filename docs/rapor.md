@@ -10,7 +10,7 @@
 | Storybook | https://kscarfi-goaltesting.github.io/TofyGo-design-system/storybook/ |
 | React Native önizlemesi | https://kscarfi-goaltesting.github.io/TofyGo-design-system/native/ |
 | Öneriler | https://kscarfi-goaltesting.github.io/TofyGo-design-system/oneriler/ |
-| Kurulabilir paketler | https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v3.0.0 |
+| Kurulabilir paketler | https://github.com/kscarfi-goaltesting/TofyGo-design-system/releases/tag/v3.0.1 |
 | Emülatör ve simülatör görüntüleri | https://github.com/kscarfi-goaltesting/TofyGo-design-system/tree/native-goruntuler |
 
 ## Sonuç
@@ -183,6 +183,7 @@ Hepsi düzeltildi, ayrıntıları [hata günlüğünde](build-log.md). Size söy
 - **"Sınırı yükseltmeyeceğim" dedim, stil sınırını 48 KB'tan 50 KB'a çıkardım.** Bugün sınırlar bileşen sayısına bağlı.
 - **Denetimler geçerken Storybook açılmıyordu.** Önerileri kurarken eklediğim bir buton kabuğu bozdu; yayına çıkmadan bağımsız gözden geçirme yakaladı. Denetim artık kapıdan giriyor.
 - **2.0.0'ın web paketi hatalı çıktı.** Dar ekranda taşma, yanlış odak halkası ve geçmeyen tablet düzeni vardı. Storybook doğruydu, kurulan paket değildi. 2.0.1 ile düzeldi.
+- **3.0.0'da dikey `Stepper` telefonda bozuk çıktı.** Adımların arası ekran boyu kadar açılıyordu. Sürümü emülatör görüntüsünü beklemeden çıkardığım için kaçtı. 3.0.1 ile düzeldi.
 - **İlk sürümdeki paketlerde hatalar vardı.** Form sıfırlama çalışmıyordu, dinle butonu gerçek sesle susuyordu, Android'de açıklamalı liste satırı ekran boyu uzuyordu.
 - **Kitaptaki örnek ses kodu iki kez yanlıştı.** İlk hâli iPhone'da kelimeyi ikinci kez çalmayabiliyordu; düzeltmem Android'de ikinci dinlemeyi yaklaşık bir saat bozdu, çünkü Android'de denemeden yayımladım. Kodu 25 Aralık 02.00'den önce kopyaladıysanız yeniden alın.
 - **Proje adı iki kez npm'e gitti.** En başta adın boş olup olmadığına altı sorguyla baktım. Geliştirici denemesinde de ilk kurulumda npm'in güvenlik denetimi açık kalmıştı; paket listesi `@tofygo` adlarıyla gitmiş olabilir. Gizli bir bilgi gitmedi.
