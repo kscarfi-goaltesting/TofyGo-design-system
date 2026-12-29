@@ -21,7 +21,7 @@ import { basePath } from '../../../scripts/lib/site.ts';
 import { firstStory, screens } from '../../../scripts/kitap.ts';
 import { bookPath } from '../../docs/src/doc/urls.ts';
 import { stops, type Stop } from './canli/kurulum/adimlar.ts';
-import { brandsPage } from './markalar.ts';
+import { allBrands, brandsPage } from './markalar.ts';
 import { pictureLimit } from './gorsel-siniri.ts';
 import { colorsIn, png8 } from './png8.ts';
 import { cardOf, cardStep, type Screen } from './sayfalar.ts';
@@ -224,11 +224,17 @@ async function poster(page: Page, story: string, theme: Theme, native: boolean, 
       const root = document.querySelector<HTMLElement>('#storybook-root')!;
       return root.innerText.trim() || [...root.querySelectorAll('svg, img, canvas')].some((part) => part.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
     }, null, { timeout: 2500 }).catch(() => undefined);
+    // Başlığı baştan görünen bekleme ekranında yukarıdaki koşul hemen tutar: bekleyen Tofy ayrıca beklenir.
+    if (story.endsWith('--loading')) await page.waitForTimeout(1400);
     await settle(page);
     await healthy(page, story);
     // Ekranı kaplayan bileşen pencere yükselince Tofy'yi büyütür ve daha çok yer ister: boyu oturana kadar yeniden ölçülür.
     for (let shown = min, turn = 0; turn < 4; turn++) {
-      const height = Math.min(max, await page.evaluate(() => document.documentElement.scrollHeight));
+      // Öğesine bağlı balon sabit durur ve sayfanın boyuna girmez. Pencerenin altına değen katman pencereyi doldurur, boyu o vermez.
+      const height = Math.min(max, await page.evaluate(() => Math.ceil(Math.max(document.documentElement.scrollHeight, ...[...document.querySelectorAll('#storybook-root *')].flatMap((part) => {
+        const { bottom } = part.getBoundingClientRect();
+        return bottom > innerHeight + 1 && getComputedStyle(part).position === 'fixed' ? [bottom + 24] : [];
+      })))));
       if (height <= shown) break;
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(200);
@@ -357,8 +363,8 @@ for (const theme of themes) {
     if (!web && kind('kural')) jobs.push({ name: `${id} kurallar ${theme}`, files: ruleFiles(name, id, theme), native: true, run: (page) => nativeRules(page, name, id, audience.includes('child') ? 'child' : 'adult', theme) });
     if (!kind('kapak')) continue;
     const story = `${id}--${firstStory(name)}`;
-    // Ekranı kaplayan bu üç bileşenin boyu pencereden gelir.
-    const least = ['KeyboardAwareForm', 'LoadingState', 'PullToRefresh'].includes(name) ? 360 : 120;
+    // Ekranı kaplayan bu dört bileşenin boyu pencereden gelir.
+    const least = ['AppOpening', 'KeyboardAwareForm', 'LoadingState', 'PullToRefresh'].includes(name) ? 360 : 120;
     if (web) cover(story, false, theme, [least, 640]);
     if (native) cover(story, true, theme, [least, 640]);
   }
@@ -376,6 +382,10 @@ for (const theme of themes) {
     }
 }
 if (options.eksik) jobs.splice(0, jobs.length, ...jobs.filter(({ files }) => files.some((file) => !existsSync(assets + file) && !existsSync(assets + file.replace('-native', '').replace(/(-koyu)?\.png$/, '-dar$1.png')))));
+// Bazı resimler kitaptaki canlı telefondan ve öbür markaların derlemesinden gelir. Eksikse işin sonunda değil, baştan söylenir.
+for (const [job, file] of [['ilk ekran', 'varlik/canli/telefon.html'], ['üç marka', `marka/${allBrands[1]}/storybook/iframe.html`]] as const)
+  if (!options.onizleme && jobs.some(({ name }) => name.startsWith(job)) && !existsSync(resolve(root, options.site, file)))
+    throw new Error(`${options.site} içinde ${file} yok. Önce: node scripts/build-site.ts --out ${options.site}`);
 // Bir sekme web'de, öteki native'de başlar: Storybook'lar arasında gidip gelinmez.
 jobs.sort((a, b) => Number(a.native ?? false) - Number(b.native ?? false));
 

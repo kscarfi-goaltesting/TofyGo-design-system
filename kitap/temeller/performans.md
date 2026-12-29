@@ -73,7 +73,7 @@ Telefonda kod, çizim ve font uygulamayla birlikte kurulur, ekran açılırken a
 | Boş Expo uygulamasına eklenen | Kod | Çizim, hareket, font |
 | --- | --- | --- |
 | İstenen paketler: Reanimated, SVG, Lottie ve öbürleri | 1,7 MB | 0 MB |
-| TofyGo kütüphanesi | 1,2 MB | 4,3 MB |
+| TofyGo kütüphanesi | 1,4 MB | 4,3 MB |
 
 Boş uygulamanın kodu 1,4 MB. Sayılar Android paketindeki sıkıştırılmamış dosyalardır. Çizim ancak ekrana gelince açılır.
 

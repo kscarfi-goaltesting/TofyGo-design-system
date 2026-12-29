@@ -44,6 +44,8 @@ themeButton?.addEventListener('click', () => {
 night.addEventListener('change', () => retheme());
 
 // ─── Canlı örnek ───────────────────────────────────────────────────
+/** Takvim, uzun liste ve onay penceresi bu boyda kesilmeden durur. */
+const layerRoom = 520;
 /** Görseli durur; dokununca, üstüne gelince ya da klavyeyle açılınca çerçevesi yüklenir. */
 function open(box: HTMLElement, focus: boolean): void {
   if (box.dataset.hal) return;
@@ -63,12 +65,24 @@ async function ready(box: HTMLElement, frame: HTMLIFrameElement, focus: boolean)
   const page = frame.contentDocument;
   for (let turn = 0; turn < 100 && page && !one('#storybook-root', page)?.childElementCount; turn++) await new Promise((done) => setTimeout(done, 100));
   if (page?.body) {
+    let room = 120;
     const fit = () => {
       const height = page.getElementById('storybook-root')?.getBoundingClientRect().height ?? 0;
       const style = getComputedStyle(page.body);
-      if (height) frame.style.blockSize = `${Math.ceil(Math.max(120, height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)))}px`;
+      // Öğesine bağlı balon sabit durur ve sayfanın boyuna girmez: altı da sığar. Pencereyi dolduran katman sayılmaz.
+      for (const part of all('#storybook-root *', page)) {
+        const { bottom } = part.getBoundingClientRect();
+        if (Math.abs(bottom - frame.clientHeight) > 1 && getComputedStyle(part).position === 'fixed') room = Math.max(room, bottom + 16);
+      }
+      if (height) frame.style.blockSize = `${Math.ceil(Math.max(room, height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)))}px`;
     };
     new ResizeObserver(fit).observe(one('#storybook-root', page) ?? page.body);
+    // Açılan liste ve pencere boyunu çerçeveden alır, alçak çerçevede kesilir. Yeri ilk açılışta genişler ve geri kapanmaz: okurun sayfası her dokunuşta oynamaz.
+    new MutationObserver(() => {
+      if (room >= layerRoom || !one(`:scope > :not(#storybook-root) :is(${['dialog', 'alertdialog', 'listbox', 'menu'].map((role) => `[role=${role}]`).join()})`, page.body)) return;
+      room = layerRoom;
+      fit();
+    }).observe(page.body, { childList: true, subtree: true });
     fit();
   }
   box.dataset.hal = 'hazir';
