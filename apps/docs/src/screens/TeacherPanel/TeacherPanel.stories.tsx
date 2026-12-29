@@ -29,16 +29,17 @@ const meta = {
   args: {
     className: 'Class 4B',
     subject: 'Reading',
+    invite: { code: 'RIVER 27', link: 'https://example.com/join/4B' },
     children: [
       child('a', 'Ada', 'The blue boat', 'island seal'),
       child('b', 'Bora', 'The school trip', 'ticket'),
       child('c', 'Ceren', 'The blue boat'),
       child('d', 'Deniz', 'The school trip', 'museum map'),
       child('e', 'Efe', 'At the market', 'please bread'),
-      child('f', 'Leyla', 'The blue boat'),
+      child('f', 'Leyla', 'The blue boat', 'letter'),
     ],
     questionTypes: [
-      { id: 'context', label: 'Words in context', childIds: ['a', 'b', 'd', 'e', 'f'], nextLesson: 'Guess a word from the sentence around it.' },
+      { id: 'context', label: 'Words in context', showsWords: true, childIds: ['a', 'b', 'd', 'e', 'f'], nextLesson: 'Guess a word from the sentence around it.' },
       { id: 'inference', label: 'Between the lines', childIds: ['a', 'c', 'd', 'e'], nextLesson: 'Find the clue between two sentences.' },
       { id: 'main', label: 'Main idea', childIds: ['b', 'c', 'f'], nextLesson: 'Tell the story in one sentence.' },
       { id: 'detail', label: 'Detail', childIds: ['d', 'e'], nextLesson: 'Find the line that has the answer.' },
@@ -97,7 +98,7 @@ export const FullClass: Story = {
       child('28', 'Zeynep Nur', 'At the market', 'bread'),
     ],
     questionTypes: [
-      { id: 'context', label: 'Words in context', childIds: ['1', '4', '5', '8', '9', '12', '14', '16', '18', '22', '24', '27'], nextLesson: 'Guess a word from the sentence around it.' },
+      { id: 'context', label: 'Words in context', showsWords: true, childIds: ['1', '4', '5', '8', '9', '12', '14', '16', '18', '22', '24', '27'], nextLesson: 'Guess a word from the sentence around it.' },
       { id: 'inference', label: 'Between the lines', childIds: ['3', '6', '9', '10', '13', '17', '20', '25', '28'], nextLesson: 'Find the clue between two sentences.' },
       { id: 'main', label: 'Main idea', childIds: ['2', '7', '11', '15', '19', '23'], nextLesson: 'Tell the story in one sentence.' },
       { id: 'detail', label: 'Detail', childIds: ['5', '12', '26'], nextLesson: 'Find the line that has the answer.' },
@@ -106,5 +107,5 @@ export const FullClass: Story = {
     goodNews: 'Everyone finished a story this week.',
   },
 };
-/** Yeni açılan sınıf: verilecek görev de, göreve basılacak buton da yoktur. */
+/** Yeni açılan sınıf: verilecek görev yoktur, listenin yerinde katılma kodu durur. */
 export const NewClass: Story = { args: { children: [], questionTypes: [], goodNews: undefined } };

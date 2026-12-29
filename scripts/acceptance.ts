@@ -343,6 +343,8 @@ async function screens(): Promise<Outcome> {
   const see = (page: Page, text: string | RegExp) => page.getByText(text).first().waitFor({ timeout: 8000 });
   /** Kaydırmadan bakılınca öğenin ortası görünüyor mu? */
   const uncovered = async (page: Page, name: RegExp) => page.getByRole('button', { name }).or(page.getByRole('radio', { name })).first().evaluate((el) => { const box = el.getBoundingClientRect(); const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2); return !!hit && el.contains(hit); });
+  /** Sayfa ekrandan kaç piksel uzun? Kaydıran kutu hangisiyse onunki. */
+  const tooTall = (page: Page) => page.evaluate(() => Math.max(...[...document.querySelectorAll('*')].filter((box) => box === document.scrollingElement || /auto|scroll/.test(getComputedStyle(box).overflowY)).map((box) => box.scrollHeight - box.clientHeight)));
   /** Sahne kartı kimin nerede konuştuğunu söyler. Yatay telefonda çizilmez: orada yer şıklarındır. */
   const scene = async (page: Page, name: RegExp) => { if (page.viewportSize()!.height >= 600) await page.getByRole('img', { name }).waitFor({ timeout: 8000 }); };
   type Step = [string, (page: Page) => Promise<unknown>];
@@ -478,6 +480,14 @@ sinif: [
       ['öykü çalar', async (p) => { await answer(p, 'Play'); await p.getByRole('button', { name: 'Pause', exact: true }).waitFor(); }],
     ],
     'aile-hesabi': [
+      ['başlık, üç adım ve buton tek bloktur, blok ekranın ortasındadır', async (p) => {
+        const boxOf = async (part: Locator) => (await part.first().boundingBox())!;
+        const [title, first, last, start] = [await boxOf(p.getByRole('heading', { name: 'Family account' })), await boxOf(p.getByText('Your sign-in')), await boxOf(p.getByText('Colors, language and reports.')), await boxOf(p.getByRole('button', { name: 'Start', exact: true }))];
+        const above = Math.round(Math.min(title.y, first.y));
+        const below = Math.round(p.viewportSize()!.height - start.y - start.height);
+        const between = Math.round(start.y - last.y - last.height);
+        if (between > 64 || Math.abs(above - below) > 48) throw new Error(`blok dağınık: üstte ${above}, altta ${below}, son adımla buton arasında ${between} px boş`);
+      }],
       ['ana buton ilk ekrandadır, kapı bir yetişkin ister', async (p) => { if (!(await uncovered(p, /^Start$/))) throw new Error('"Start" ilk ekranda görünmüyor'); await press(p, 'Start'); await see(p, 'The family account is for a grown-up.'); }],
       ['doğru cevap kurulumu açar', async (p) => {
         const [, a, b] = /(\d+)\s×\s(\d+)/.exec(await p.getByText(/^What is/).first().innerText())!;
@@ -540,7 +550,26 @@ sinif: [
       ['kelime tek dokunuşla çıkar', async (p) => { await hit(p, p.getByText('museum', { exact: true }).last()); await see(p, 'Cards with this word'); }],
       ['görev verilir, çocuğun satırında yazar', async (p) => { await answer(p, 'Give the task'); await see(p, /^On its way$/); }],
       ['çubuğa basılır, o soruda yardım isteyenler gelir', async (p) => { await p.waitForTimeout(600); await press(p, 'Report'); await press(p, /^Main idea/); await see(p, 'Tell the story in one sentence.'); await see(p, 'Give a task to 3 children'); }],
+      ['kelime sorusunda çocukların kelimeleri de yazar', async (p) => { await press(p, /^Words in context/); await see(p, 'island, seal'); }],
       ['sayfa basılır, sonucu kartında yazar', async (p) => { await press(p, 'To print'); await press(p, /^Print, Word cards/); await see(p, /^Sent to the printer$/); await p.getByRole('button', { name: /^Print again, Word cards/ }).waitFor(); }],
+      ['rapor 1280 × 800 ekrana kaydırmadan sığar, kalabalık sınıfta da', async (p) => {
+        if (p.viewportSize()!.width !== 1280) return;
+        for (const name of ['default', 'full-class']) {
+          await open(p, p.url().replace(/--[\w-]+/, `--${name}`));
+          await watch(p);
+          await press(p, 'Report');
+          await see(p, 'island, seal');
+          const rest = await tooTall(p);
+          if (rest > 0) throw new Error(`"${name}" ekrandan ${rest} px uzun`);
+        }
+      }],
+      ['yeni sınıfta listenin yerinde kare kod, kod ve kopyalama butonu durur', async (p) => {
+        await open(p, p.url().replace(/--[\w-]+/, '--new-class'));
+        await watch(p);
+        await see(p, 'RIVER 27');
+        await p.getByRole('img', { name: 'Scan to join Class 4B' }).waitFor();
+        if (!(await uncovered(p, /^Copy the code$/))) throw new Error('"Copy the code" ilk ekranda görünmüyor');
+      }],
     ],
   };
   let steps = 0;
