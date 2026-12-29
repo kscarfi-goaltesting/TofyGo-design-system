@@ -5,7 +5,7 @@ Sekiz yaş ve üstü çocukların İngilizce yolculuğu için tek tasarım dili:
 <p align="center">
   <picture>
     <source srcset="docs/gorsel/tanitim-koyu.webp" media="(prefers-color-scheme: dark)">
-    <img src="docs/gorsel/tanitim.webp" alt="Gerçek ekranlar: öğretmen paneli, pasaport ve doğru cevap" width="960">
+    <img src="docs/gorsel/tanitim.webp" alt="Gerçek ekranlar: öğretmen paneli, karşılama ve cevaplanan soru" width="960">
   </picture>
 </p>
 

@@ -336,4 +336,61 @@ Son turun kusur defteri. Her satır önce ölçüldü, sonra düzeltildi. Aynı 
 | 319 | Dialog, Sheet, Popover, Tooltip ve listeler, React | Dokunmatik cihazda açılır açılmaz kapanan pencere kalkmıyor: görünmeden sayfada duruyor, odak da içinde kalıyor. React Aria kapanışın sonunu geçişten anlıyor, geçiş iptal olunca hiç öğrenemiyor | Yeni deneme yük altında bir kez düştü; pencereyi açılışın her anında kapatınca ilk iki karede her seferinde takıldı | düzeldi: ortak katman iptal olan geçişi görür ve kapanışı kendisi bitirir. On bir deneme eski kodla düşüyor, yenisiyle geçiyor |
 | 320 | Sonuç çubuğu, React; Dialog, Sheet, menü, haber, şerit, sonuç çubuğu ve ekran geçişi, React Native | Ekrandan giden parçadaki buton klavyeyle ya da ekran okuyucuyla ikinci kez basılabiliyor. Sonuç çubuğunda iki Enter bir soruyu atlatıyor, haberde sıradaki haberi de götürüyor | Sürüm notuna "React Native etkilenmedi" yazdıktan sonra bunu denedim: yedi deneme düştü. Aynı tabloyu web'de koşunca sonuç çubuğu da düştü | düzeldi: basan her öğenin ortak parçası giden parçanın içindeyse basmaz. Tablo iki platformda da denemede durur (`leaving.test.tsx`) |
 
+## Seçilen önerilerden sonra
+
+Öneriler ana sisteme girince üç bağımsız göz ekranlara, önerilerin sözüne ve belgeye baktı.
+
+| No | Nerede | Ne oluyor | Nasıl görülür | Durum |
+|---|---|---|---|---|
+| 321 | Karşılama, "Open it" anı, web | Pasaportun kapağı açılmıyor: düz büyüyor, tek karede yeni sayfaya kesiliyor | Ekranı filme al, ortadaki kareye bak | düzeldi: derinlik kitabın kendi özelliğinde. Yakalayan: `acceptance.ts --only kapak`, canlı kareleri okur |
+| 322 | Cevap ekranı, telefon, iki platform | Sahne kartı şıkları aşağı itmiş: çubuk alt sırayı örtüyor | 390 × 664 ve 844 × 390 px, alt sıradan bir şık seç | düzeldi: telefonda sahne dinle butonunun yanında bir şeride iner, dört kart kalan yeri paylaşır, çubuğun yeri baştan ayrılır. Basınca ekran 390×844, 390×664, 360×640 ve 844×390'da kaymaz. Yakalayan: `soru` ve `cevap` akışlarının “basınca ekran kaymaz, dört şık da görünür” adımı |
+| 323 | Storybook, araç çubuğundan seçilen marka | Kerte ve Pırpır ekranları 240 piksele eziliyor, altı bembeyaz | Marka seçip bir örnek ekran aç | düzeldi: çerçeve pencerenin boyunda. Yakalayan: `acceptance.ts --only kabuk` |
+| 324 | Oyunlar, başlıktaki Tofy | Başlık işi aşağı itiyor, 1280 × 800 px'te raf ekranın altında kalıyor | Oyunlar ekranını üç genişlikte aç | düzeldi: Tofy ayaklarını ilk kart sırasına basar, satırı uzatmaz. Raf üç genişlikte de ilk ekranda. Yakalayan: `oyunlar` akışı |
+| 325 | HiddenObject | Tofy yokken ona ayrılan yer boş duruyor, kelimeler aşağı kayıyor | Hidden Objects, 820, 1280 ve 844 × 390 px | düzeldi: Tofy nesne bulununca resmin boş köşesine basar, boş satır kalktı. Yakalayan: `HiddenObject` testleri, iki platform |
+| 326 | Soru ekranı ve Spell Sprint, yatay telefon | İpucu açılınca dinle butonu, oyunda harfler ekranın dışında | 844 × 390 px | düzeldi: yatay telefonda ipucu sorunun altında açılır, dinle butonu ve kalan şık görünür. Spell Sprint'te resim oyunun adının altına geçti, harfler ilk ekranda. Yakalayan: `soru` akışının ipucu adımı ve `oyunlar` akışının “harfler ilk ekrandadır” adımı |
+| 327 | Karşılama ve Pasaport, damga basıldıktan sonra | Sıçrayan Tofy şehrin adını ve cümlenin sonunu örtüyor | 390 ve 1280 px, damgayı bas | düzeldi: Tofy'nin yeri sıçrayışının tepesine kadar ayrılır. Yakalayan: `StampPress` testi, iki platform |
+| 328 | Aile hesabı, ilk ekran | Pati kalkınca kurumuş: başlık, üç satır, buton ve boş renk | Üç genişlikte ilk ekran | düzeldi: başlık, üç adım ve buton ortada tek blok. Yakalayan: `aile-hesabi` akışının denge adımı |
+| 329 | Oyunlar, yükleniyor ve çevrimdışı | Boş sayfanın ortasında küçücük bir işaret, Tofy yok | 820 ve 1280 px, iki hâl | düzeldi: üç hâl de tam ekran, bağlantı kopunca Tofy gelir. Yakalayan: `oyunlar` akışı |
+| 330 | Pasaport, Bugün sayfası | Aynı ekranda iki pati: pencere ve beceri izi | 820 ve 1280 px | düzeldi: şehir penceresinin yanında becerinin ikonu durur, ekranda tek pati var |
+| 331 | Karşılama, telefon | Tofy en çok görülen boyda büyümemiş, başlıkla kafası arası boş | 390 × 844 px | düzeldi: 377 pikselden 469 piksele. Boy artık pencereden ölçülür, resmin boş kenarından değil |
+| 332 | Gün sonu, dikey tablet | Oran ters: günün işareti küçük, Tofy ekranın yarısı | 820 × 1180 px | düzeldi: iz ortada 342 piksel, Tofy günlerin yanında 240 piksel |
+| 333 | Bugün sayfası, "Writing is next." kartı, telefon | Tofy kartın içinde havada duruyor | 390 × 844 px | düzeldi: kart kalktı, Tofy kalan yeri doldurup butonun kenarına basar: 145 pikselden 237 piksele |
+| 334 | Öğretmen paneli, yeni sınıf | Çıkmaz sokak: kodla katılırlar diyor, kod da buton da yok | Çocuğu olmayan sınıf | düzeldi: listenin yerinde kare kod, sınıfın kodu ve kopyalama butonu |
+| 335 | Pırpır, Pasaport, harita ve kutlama | Karakterin çizimi üç yerde sığmıyor | 390 ve 1280 px | düzeldi: ölçüler markanın kendi çiziminden okunur, Fırıl'ın kolu ve başı kesilmiyor |
+| 336 | Kerte ve Pırpır, Oyunlar | Gizli nesne sahnesi ile video kapağında TofyGo'nun İstanbul'u duruyor | İki markada Oyunlar ekranı | düzeldi: örnekler markanın kendi sahnesini ve o sahnede duran nesneleri kullanır |
+| 337 | Pasaport, damga basma | Bekleyen damga üstteki tarihe yapışık | 390 ve 820 px | düzeldi: bekleyen damga ilk boş yerin altından başlar. Yakalayan: `StampPress` testi |
+| 338 | Karşılama, kapağın dev izi | Telefonda ve tablette pati olarak okunmuyor | 390 ve 820 px | düzeldi: dev iz yalnızca geniş ekranın kapağında. Yakalayan: `amblem` denetimi |
+| 339 | Oyunlar, video rafı | Üçüncü karttan ince bir şerit görünüyor, hata gibi duruyor | 820 px | düzeldi: hepsi sığmıyorsa sıradaki kartın yarısı görünür. Yakalayan: `Carousel` testleri, iki platform |
+| 340 | Karşılama, "Press your stamp" | Sayfa boş: tek damga sol üstte, öbür yerler basınca beliriyor | 820 ve 1280 px | düzeldi: öbür üç şehrin yeri baştan silik kesik çizgiyle durur, basınca sayfa kıpırdamaz |
+| 341 | İki Storybook'un kabuğu | Menü ve araç çubuğu yerine "Something went wrong" | `/storybook/` ve `/native/` adresini kapıdan aç | düzeldi: kabuğun butonu kendi JSX ayarını taşıyor. Yakalayan: `acceptance.ts --only kabuk` |
+| 342 | Öğretmen paneli, "Words in context" | Çocukların kelimeleri yazmıyor, yalnızca hikâyeleri var | Report sayfasında kelime satırına bas | düzeldi: kelimeler hikâyenin yanında, telefonda adın altında |
+| 343 | Öğretmen paneli, Report, 1280 × 800 px | Sayfa 33 px kayıyor, tek ekran sözü tutmuyor | Beş ad açıkken sayfanın boyu | düzeldi: üç aralık kısaldı. Yakalayan: `ogretmen-paneli` akışı 1280 × 800 pikselde taşmayı ölçer |
+| 344 | VisitedDays, ekran okuyucu | Gidilen güne "pati izi" deniyor, ekranda tikli damga var | Erişilebilirlik ağacı | düzeldi: "visited", Türkçesi "geldin" |
+| 345 | Sürüm notu | "Hiçbir ad kalkmadı" diyor, 27 bileşen token'ı kalkmış | v2.0.1 ile bugünkü token listesini karşılaştır | düzeldi: söz bileşen, prop ve işlev adlarına daraldı, kalkan token'lar tabloda |
+| 346 | PagePreview, React Native | `size` prop'unun native testi yok | Test dosyası | düzeldi: iki platformda aynı test |
+| 347 | Storybook'un kabuğu | 341. satırla aynı kusur, kitaptaki bütün Atölye bağlantılarını da kapatıyor | Kitaptan bir Atölye bağlantısı | düzeldi, 341. satırla birlikte |
+| 348 | Kitap, Tofy sayfası | Doğru ve yanlış resimlerinin yerinde Storybook'un hata yazısı | `/temeller/tofy/` | düzeldi: betik adresi iki sitenin ortak kuralından okur, hata sayfasında durur |
+| 349 | Kitabın resimleri | Turdan önceki patili hâli gösteriyorlar | Ana sayfa, ekranlar, bileşen duvarı | düzeldi: 2.450 resmin hepsi son kodla yeniden çekildi. Bayat kapağı GitHub'daki `kitap-resim` denetimi yakalar |
+| 350 | WordCard sayfası, doğru ve yanlış | Dört kart boş bir hapa çökmüş | Storybook, 390 ve 1280 px | düzeldi: kartın kendi en küçük eni var, sahne satırın enini ölçer. Yakalayan: belge denetimi, eni kapanan parçada düşer |
+| 351 | "Parçaları göster", Pasaport ekranı | StampPress adlandırılmıyor, iki numara aynı başlığa gidiyor | Yeni damga hâlinde düğmeye bas | düzeldi: iç içe parçada en açıklayıcı ad seçilir, aynı başlığa iki numara gitmez |
+| 352 | ScreenTransition sayfası | Kapak, gece ve şehir geçişi yalnızca yazıyla anlatılıyor | Örnek ve Hareket bölümleri | düzeldi: dört geçiş yan yana durur ve yerinde oynar |
+| 353 | Kitap, açılır katman grubu | Kartlar açılan parçayı değil kapalı butonu gösteriyor | `/bilesenler/grup-acilir-katman/` | düzeldi: bölüm sayfaları duvardaki kesimi taşıyor. Yakalayan: `duvar.test.ts` |
+| 354 | Kitap, arama | "sarı" yazınca markanın sarısı çıkmıyor | Arama kutusu | düzeldi: rengin adı değerinden okunuyor. Yakalayan: `ara.test.ts`, üç markanın renkleri |
+| 355 | Kitap, bileşen duvarı | Aranan kelime Geri tuşunda kayboluyor | Ara, bir bileşene gir, geri dön | düzeldi: söz adreste duruyor. Yakalayan: kitabın tarayıcı denetimi |
+| 356 | Kitap ana sayfası ve Tofy sayfası | Aynı ekranda birden çok Tofy, ikisi aynı hareketi yapıyor | 1280 × 800 px | düzeldi: kitapta tek Tofy konuşuyor. Yakalayan: kitabın denetimi aynı penceredeki Tofy sayısını izler |
+| 357 | Kitap ana sayfası, Metin kartı | Tofy 55 piksel, kitabın kendi alt sınırı 96 | 390 ve 820 px | düzeldi: her ende büyük Tofy, ayağı kartın kenarında |
+| 358 | Kitap ana sayfası, "Kendiniz deneyin" | Telefonda ne yapılacağını söyleyen cümle gizli | 390 px | düzeldi: sözün ilk yarısı telefonda da yazıyor |
+| 359 | Kitap ve Storybook metinleri | "Siz" diye yazılan belgede en az 33 satır "sen" diyor | Dialog, Tooltip, Label sayfaları | düzeldi: iki sitede 87 cümle. Yakalayan: metin denetimi, "sen" diyen cümlede düşer |
+| 360 | Storybook, Başlangıç | Köşeden taşan dev pati duruyor | Sayfanın başı | düzeldi: Storybook'un ilk sayfası izsiz. Dev iz yalnızca uygulamanın ve kitabın kapağında |
+| 361 | Kitap, arama | 27 sonuçtan 12'si görünüyor, kalanı söylenmiyor | "buton" ara | düzeldi: son satır kalanı getiriyor. Yakalayan: `canli.test.ts` |
+| 362 | Kitap, ilk ekran sayfası | "Bu sayfada" listesinde numaralı adımlar yok, son satır sığmıyor | 1280 × 800 px | düzeldi: dört adım listede, okunan satır görünür yerde kalıyor. Yakalayan: `kitap.test.ts` |
+| 363 | Kitap, ilk ekran sayfası | Metin Tofy'nin eski yerini anlatıyor | "Cevap anında ne olur" bölümü | düzeldi: "çubuğun üstünde" yazıyor |
+| 364 | Kitap, yapışkan telefon | Hızlı kaydırınca konsola yakalanmamış hata düşüyor | Tarayıcının konsolu | düzeldi: kesilen geçişin sözü karşılanıyor. Yakalayan: kitabın denetimi sayfayı hızla kaydırır |
+| 365 | Kitap ile Atölye arasındaki geçiş | Hareket ve metin sayfaları Storybook'un köküne gidiyor | `/hareket/` ve `/metin/` | düzeldi: eşi olmayan sayfa en yakın konuyu açıyor. Yakalayan: `kitap.test.ts` |
+| 366 | Kitap, bölüm adları | Aynı ad iki sayfaya gidiyor, aynı sayfanın iki adı var | Menü ile ana sayfa kartları | düzeldi: bölümün adı menüde, başlıkta ve kartta aynı. Yakalayan: `kitap.test.ts` |
+| 367 | ReportBars sayfası | Yetişkin bileşeninde patili çizim seçilebiliyor | Canlı örneğin seçenekleri | düzeldi: eski seçenek örnekte ve kitapta seçilmiyor, tabloda yerine ne yazılacağı söyleniyor |
+| 368 | Kitap ana sayfası, Token kartı | Odak çerçevesi renk kodunun yarısını örtüyor | 390 px, klavye | düzeldi: değer halkanın altından başlıyor. Yakalayan: kitabın denetimi üstüne binen pikseli ölçer |
+| 369 | Kitap ana sayfası, "Canlı aç" | Açılan çerçevenin adı hangi ekran olduğunu söylemiyor | Erişilebilirlik ağacı | düzeldi: çerçeve içindeki ekranın adını taşıyor. Yakalayan: `kitap.test.ts` |
+| 370 | Kitap ana sayfası, betiksiz | Basılacak bir şey yokken "Oynata basın" yazıyor | JavaScript kapalı | düzeldi: parça inene kadar "Storybook'ta deneyin." yazıyor |
+
 Bileşenlerin tek tek düzeltmeleri [bilesen-karnesi.md](bilesen-karnesi.md) içindedir.
