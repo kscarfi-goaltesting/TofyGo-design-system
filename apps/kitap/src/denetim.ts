@@ -239,12 +239,14 @@ for (const colorScheme of ['light', 'dark'] as const) {
 // Bileşen duvarı: seçim adreste durur, geri tuşu döner. İlk ekranın görselleri hafiftir, betik yoksa duvarın tamamı görünür.
 for (const width of [390, 820, 1280]) {
   const page = await browser.newPage({ viewport: { width, height: 844 } });
-  const pictures: Promise<number>[] = [];
+  const pictures = new Map<string, Promise<number>>();
   page.on('response', (answer) => {
-    if (answer.url().endsWith('.png')) pictures.push(answer.body().then(({ length }) => length));
+    if (answer.url().endsWith('.png')) pictures.set(answer.url(), answer.body().then(({ length }) => length));
   });
   await page.goto(`${home}bilesenler/`, { waitUntil: 'networkidle' });
-  const weight = (await Promise.all(pictures)).reduce((sum, size) => sum + size, 0);
+  // Chromium sıradaki görseli yaklaşmadan ister: hızlı ağda 1250, yavaş ağda 2500 piksel önceden. Sonuç makineye göre değişmesin diye hep hızlı ağınki sayılır.
+  const near = await page.evaluate(() => [...document.images].filter((image) => image.checkVisibility() && image.getBoundingClientRect().top < innerHeight + 1250).map(({ currentSrc }) => currentSrc));
+  const weight = (await Promise.all([...pictures].filter(([address]) => near.includes(address)).map(([, size]) => size))).reduce((sum, size) => sum + size, 0);
   // Yalnızca ilk ekran ölçülür: sonraki sayfaya geçilince görselin gövdesi okunamaz.
   page.removeAllListeners('response');
   if (!weight) problems.push(`duvar ${width}: ilk ekranda hiç görsel yok`);

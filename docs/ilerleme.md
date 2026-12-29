@@ -2,12 +2,14 @@
 
 Yeni oturum buradan devam eder.
 
-**Şu an:** Sistem yayında ve [son tur](SON-TUR.md) uygulandı. Ne istendi, nasıl denendi, sonuç ne: [kabul listesi](kabul-listesi.md). Yapılamayanlar ve elinizde bakılacaklar: [rapor](rapor.md).
+**Şu an:** Sistem yayında. [Son turdan](SON-TUR.md) sonra seçilen 23 öneri de sisteme girdi, pati izi zeminlerden kalktı, Tofy büyüdü. Ne istendi, nasıl denendi, sonuç ne: [kabul listesi](kabul-listesi.md). Yapılamayanlar ve elinizde bakılacaklar: [rapor](rapor.md).
 
 | İş | Nerede |
 |---|---|
 | Kararlar | [docs/decisions](decisions/) |
-| Son turda bulunan ve kapanan kusurlar | [bulgular](son-tur/bulgular.md) |
+| Pati izi nerede durur, Tofy ne kadar büyüktür | [0019](decisions/0019-amblemin-yeri.md) ve [0020](decisions/0020-karakterin-boyu.md) |
+| Seçilen ve bekleyen öneriler | [Öneriler sayfası](https://kscarfi-goaltesting.github.io/TofyGo-design-system/oneriler/); kaynağı `oneriler` dalında |
+| Bulunan ve kapanan kusurlar | [bulgular](son-tur/bulgular.md) |
 | Her bileşenin yedi ölçüyle sonucu | [karne](son-tur/bilesen-karnesi.md) |
 | Hangi bileşen neden var, hangisi neden yok | [galeri karşılaştırması](son-tur/galeri-karsilastirmasi.md) |
 | Hangi an hangi sesi çalar, ne hissettirir | [ses eşleşmesi](son-tur/ses-eslesmesi.md) |
