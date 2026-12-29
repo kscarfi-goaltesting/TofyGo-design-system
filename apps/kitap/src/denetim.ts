@@ -20,7 +20,7 @@ const need = createRequire(`${root}/packages/react/package.json`);
 const axe = readFileSync(need.resolve('axe-core/axe.min.js'), 'utf8');
 
 /** Her sayfa türünden örnekler. `alert` ve `button-group` ilk ekrana en zor sığan bileşen sayfalarıdır. */
-const samples = ['', 'baslangic/', 'baslangic/kurulum/', 'baslangic/ilk-ekran/', 'baslangic/sik-sorulanlar/', 'temeller/', 'temeller/ilkeler/', 'temeller/renk/', 'temeller/cizimler/', 'temeller/token-listesi/', 'temeller/tofy-hareketleri/', 'hareket/', 'hareket/damga/', 'bilesenler/', 'bilesenler/grup-soru/', 'bilesenler/button/', 'bilesenler/answer-group/', 'bilesenler/alert/', 'bilesenler/button-group/', 'bilesenler/table/', 'temeller/ikonlar/', 'ekranlar/', 'ekranlar/soru/', 'metin/yasak-sozler/', 'yapay-zeka/', 'katki/', 'surumler/', 'olmayan-sayfa/'];
+const samples = ['', 'bilesenler/grup-acilir-katman/', 'baslangic/', 'baslangic/kurulum/', 'baslangic/ilk-ekran/', 'baslangic/sik-sorulanlar/', 'temeller/', 'temeller/ilkeler/', 'temeller/renk/', 'temeller/cizimler/', 'temeller/token-listesi/', 'temeller/tofy-hareketleri/', 'hareket/', 'hareket/damga/', 'bilesenler/', 'bilesenler/grup-soru/', 'bilesenler/button/', 'bilesenler/answer-group/', 'bilesenler/alert/', 'bilesenler/button-group/', 'bilesenler/table/', 'temeller/ikonlar/', 'ekranlar/', 'ekranlar/soru/', 'metin/yasak-sozler/', 'yapay-zeka/', 'katki/', 'surumler/', 'olmayan-sayfa/'];
 const paths = options.hepsi ? [...read().pages.map(({ slug }) => slug), 'olmayan-sayfa/'] : samples;
 
 const served = options.base ? undefined : await serve(resolve(root, options.site), 0, basePath);

@@ -1,0 +1,116 @@
+/* Adım adım kurulan ekran. Sağ sütunda telefon yapışır, içindekiler onun altına iner. */
+.telefon {
+  display: none;
+}
+
+/* Yeni satırın çubuğu kutunun kenarında durur. Kod kutusu koyu temadadır, renk oradan gelir. */
+.satir[data-yeni] {
+  position: relative;
+}
+
+.satir[data-yeni]::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--ds-space-md) * -1);
+  inline-size: calc(var(--ds-space-xs) / 2);
+  background-color: var(--ds-fill-primary-default);
+  content: '';
+}
+
+/* Çubuğun ne dediğini kutunun başlığı söyler. */
+.kod__yeni {
+  margin-inline-start: var(--ds-space-xs);
+  padding-inline-start: var(--ds-space-xs);
+  border-inline-start: calc(var(--ds-space-xs) / 2) solid var(--ds-fill-primary-default);
+  white-space: nowrap;
+}
+
+/* Ekranın resmi sayfanın kendi butonları sanılmasın: yandaki telefon gibi çerçevesi vardır. */
+.govde .gorsel[data-tur='ekran'] > img {
+  border: var(--ds-line-width-divider) solid var(--ds-border-divider);
+  border-radius: var(--ds-radius-card);
+}
+
+/* token-dışı: `breakpoint.lg`, kitabın sağ sütunuyla aynı sınır. Rem ile yazılır ki yazı büyüyünce ikisi birlikte dara dönsün. */
+@container ana (width >= 52.5rem) {
+  .ic:has(> .telefon) {
+    --k-icindekiler: 15rem; /* token-dışı: 320 px'lik ekranın dörtte üçü */
+    --telefon: 30rem; /* token-dışı: 320 × 640 ekranın dörtte üçü */
+
+    /* Geniş pencerede telefon kodun yanında kalır, sayfanın öbür ucuna gitmez. */
+    grid-template-columns: minmax(0, calc(var(--k-olcu) + var(--ds-space-xl) * 2)) var(--k-icindekiler);
+    column-gap: var(--ds-space-md);
+    padding-inline-end: var(--ds-space-md);
+  }
+
+  .ic:has(> .telefon) > .govde {
+    padding-inline-end: 0;
+  }
+
+  /* Ekran zaten yandadır, metnin içinde ikincisi durmaz. Sözünü ekran okuyucu yine duyar. */
+  .ic:has(> .telefon) :is(.gorsel[data-tur='ekran'], [data-simdi]) {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .ic:has(> .telefon) .gorsel[data-tur='ekran']:has(figcaption) > img {
+    display: none;
+  }
+
+  .telefon,
+  .ic:has(> .telefon) .icindekiler {
+    grid-area: 1 / 2;
+    align-self: start;
+  }
+
+  .telefon {
+    position: sticky;
+    inset-block-start: calc(var(--k-ust) + var(--ds-space-md));
+    display: block;
+    margin-block-start: var(--ds-space-xl);
+  }
+
+  .telefon__kutu {
+    position: relative;
+    overflow: hidden;
+    block-size: var(--telefon);
+    border-radius: var(--ds-radius-card);
+    background-color: var(--ds-surface-canvas);
+  }
+
+  .telefon__kutu > iframe {
+    inline-size: calc(100% / 0.75);
+    block-size: calc(100% / 0.75);
+    border: 0;
+    transform: scale(0.75);
+    transform-origin: 0 0;
+  }
+
+  .telefon__kutu::after {
+    position: absolute;
+    inset: 0;
+    border: var(--ds-line-width-divider) solid var(--ds-border-divider);
+    border-radius: inherit;
+    content: '';
+  }
+
+  .telefon > p {
+    min-block-size: 3.25rem; /* token-dışı: iki satırlık söz; değişince liste oynamaz */
+    padding: var(--ds-space-xs) var(--ds-space-xs) 0;
+    color: var(--ds-text-soft);
+    font: var(--ds-type-helper);
+  }
+
+  .ic:has(> .telefon) .icindekiler {
+    --alt: calc(var(--telefon) + 3.25rem + var(--ds-space-sm)); /* token-dışı: telefon, altındaki söz ve ara */
+
+    inset-block-start: calc(var(--k-ust) + var(--ds-space-md) + var(--alt));
+    max-block-size: calc(100dvh - var(--k-ust) - var(--ds-space-md) - var(--alt)); /* token-dışı: telefonun altında kalan yer */
+    margin-block-start: calc(var(--ds-space-xl) + var(--alt));
+    padding-block-start: 0;
+  }
+}

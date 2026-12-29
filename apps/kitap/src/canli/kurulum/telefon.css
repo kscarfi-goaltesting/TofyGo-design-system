@@ -1,0 +1,67 @@
+/* Telefonun içi. Her parçanın adı vardır: ekran değişince aynı parça yerinde kalır, yenisi gelir, kalkan gider. */
+html,
+body {
+  block-size: 100%;
+  margin: 0;
+}
+
+/* Cevap önceki ekranda verilmişti: parçalar son hâliyle gelir. */
+[data-oturmus] *,
+[data-oturmus] *::before,
+[data-oturmus] *::after {
+  animation-delay: 0s !important;
+  animation-duration: 0s !important;
+  transition: none !important;
+}
+
+.ds-lesson-progress {
+  view-transition-name: ilerleme;
+}
+
+.ds-scene-card {
+  view-transition-name: sahne;
+}
+
+.ds-question-header {
+  view-transition-name: soru;
+}
+
+.ds-answer-group {
+  view-transition-name: siklar;
+}
+
+.ds-feedback-bar {
+  view-transition-name: cubuk;
+}
+
+::view-transition-group(*),
+::view-transition-image-pair(*) {
+  animation-duration: 280ms; /* token-dışı: `motion.slide` süresi; kısaltmadan süre okunamaz */
+}
+
+/* stylelint-disable selector-no-unmatchable -- geçişin sahte öğeleri `:only-child` alır: eşi olmayan parça yeni gelmiş ya da kalkmıştır */
+::view-transition-new(*):only-child {
+  animation: telefon-gel var(--ds-motion-slide) both;
+}
+
+::view-transition-old(*):only-child {
+  animation: telefon-gel var(--ds-motion-slide) reverse both;
+}
+
+/* stylelint-enable selector-no-unmatchable */
+
+@keyframes telefon-gel {
+  from {
+    opacity: var(--ds-opacity-hidden);
+    transform: translateY(var(--ds-space-xl));
+  }
+}
+
+/* Hareketi azaltan okurda parça kaymadan belirir. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

@@ -1,6 +1,7 @@
 // Kitabın görsellerini açık Storybook'tan alır. Çizim elle yapılmaz: yap/yapma örneği gerçek bileşendir.
 //   node apps/kitap/src/gorseller.ts                          hepsi
 //   node apps/kitap/src/gorseller.ts button temel-renk        yalnızca bunlar
+//   node apps/kitap/src/gorseller.ts ilk-ekran                "30 dakikada soru ekranı" adımlarının resimleri
 //   --site dist-site                                          derlenmiş site (önce: node scripts/build-site.ts)
 //   --onizleme                                                derleme yerine açık önizleme (6006 ve 6007): yeni hikâyenin kapağı derleme beklemez
 //   --yalniz kapak|kural|parca|sahne|marka                    yalnızca bir tür
@@ -17,6 +18,7 @@ import { components, root } from '../../../scripts/lib/components.ts';
 import { serve } from '../../../scripts/lib/serve.ts';
 import { basePath } from '../../../scripts/lib/site.ts';
 import { firstStory, screens } from '../../../scripts/kitap.ts';
+import { stops, type Stop } from './canli/kurulum/adimlar.ts';
 import { brandsPage } from './markalar.ts';
 import { pictureLimit } from './gorsel-siniri.ts';
 import { colorsIn, png8 } from './png8.ts';
@@ -290,6 +292,27 @@ async function brandsTogether(page: Page, theme: Theme): Promise<void> {
 /** `files` işin yazdığı dosyalardır: `--eksik` onlara bakar. */
 type Job = { name: string; files: string[]; native?: boolean; run: (page: Page) => Promise<void> };
 /** Bileşenin doğru ve yanlış çizimleri. */
+/** "Şimdi böyle" resmi kitaptaki telefondan çekilir: "30 dakikada soru ekranı" sayfasındaki kodun o adımda kurduğu ekran. Kitap önce derlenmiş olmalıdır. */
+async function builtStep(page: Page, at: number, { name, from, to }: NonNullable<Stop['picture']>, theme: Theme): Promise<void> {
+  const width = 342; // token-dışı: telefonda yazı sütununun eni
+  await page.setViewportSize({ width, height: 760 });
+  await page.goto(`${served.url}/varlik/canli/telefon.html?durak=${at}&tema=${theme}`);
+  const edge = async (selector: string) => (await page.locator(selector).boundingBox({ timeout: 15_000 }))!;
+  await page.locator(to).waitFor({ timeout: 15_000 });
+  await page.waitForTimeout(900);
+  // Alttaki çubuk şıkların hemen altına gelir: pencere ikisi kadar uzundur.
+  if (to === '.ds-feedback-bar') {
+    const options = await edge(from);
+    await page.setViewportSize({ width, height: Math.ceil(options.y + options.height + (await edge(to)).height + 72) });
+    await page.waitForTimeout(300);
+  }
+  await settle(page);
+  const [top, last] = [(await edge(from)).y - 16, await edge(to)];
+  const bottom = to === '.ds-feedback-bar' ? page.viewportSize()!.height : last.y + last.height + 16;
+  await save(page, () => page.screenshot({ animations: 'disabled', clip: { x: 0, y: Math.max(0, top), width, height: bottom - Math.max(0, top) } }), `temel/baslangic/${named(`ilk-ekran-${name}`, theme)}`);
+  await page.setViewportSize({ width: 800, height: 900 });
+}
+
 const ruleFiles = (name: string, id: string, theme: Theme) => docs.get(name)!.rules.flatMap((rule) => ['yap', 'yapma'].map((side) => `bilesen/${id}/${named(`${rule.id}-${side}`, theme)}`));
 const wanted = (id: string) => only.length === 0 || only.includes(id);
 const kind = (name: string) => !options.yalniz || options.yalniz === name;
@@ -310,6 +333,8 @@ for (const theme of themes) {
   if (kind('sahne'))
     for (const id of Object.keys(foundations).filter((page) => wanted(`temel-${page}`)))
       jobs.push({ name: `temel-${id} ${theme}`, files: foundations[id]!.flatMap(({ names }) => names.filter(Boolean).map((shot) => `temel/${id}/${named(shot, theme)}`)), run: (page) => foundation(page, id, theme) });
+  if (kind('sahne') && wanted('ilk-ekran'))
+    for (const [at, { picture }] of stops.entries()) if (picture) jobs.push({ name: `ilk ekran, ${picture.name} ${theme}`, files: [`temel/baslangic/${named(`ilk-ekran-${picture.name}`, theme)}`], run: (page) => builtStep(page, at, picture, theme) });
   if (kind('marka') && wanted('marka')) jobs.push({ name: `üç marka ${theme}`, files: [`marka/${named('uc-marka', theme)}`], run: (page) => brandsTogether(page, theme) });
   if (kind('kapak'))
     for (const screen of screens().filter(({ id }) => wanted(id))) {

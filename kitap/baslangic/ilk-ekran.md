@@ -15,7 +15,7 @@ Sonunda elinizde bu ekran olacak: ilerleme, soru, üç şık ve cevap anı.
 <figure><picture><source srcset="../.gitbook/assets/temel/baslangic/ilk-ekran-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/baslangic/ilk-ekran.png" alt="Which one is a dog? sorusu cevaplandı: A dog yeşil ve işaretli, altta Tofy, Yes! That’s the one. ve Next butonu"></picture></figure>
 
 {% hint style="info" %}
-Başlamadan önce [kurulumu](kurulum.md) bitirin.
+Başlamadan önce [kurulumu](kurulum.md) bitirin. Adımlar React içindir. React Native’de yalnızca paketin adı değişir: `@tofygo/react-native`.
 {% endhint %}
 
 {% stepper %}
@@ -25,12 +25,21 @@ Başlamadan önce [kurulumu](kurulum.md) bitirin.
 
 Her sorunun bir kimliği, cevabı ve ipucu vardır. İpucu nereye bakılacağını söyler, cevabı söylemez.
 
+{% code title="questions.ts" %}
 ```tsx
-const questions = [
+export const options = [
+  { value: 'cat', label: 'A cat' },
+  { value: 'dog', label: 'A dog' },
+  { value: 'bird', label: 'A bird' },
+];
+export const questions = [
   { id: 'q1', title: 'Which one is a dog?', answer: 'dog', hint: 'It says woof.' },
   { id: 'q2', title: 'Which one can fly?', answer: 'bird', hint: 'It has two wings.' },
 ];
 ```
+{% endcode %}
+
+Şimdi böyle: ekran henüz boş.
 
 {% endstep %}
 
@@ -40,13 +49,26 @@ const questions = [
 
 `SafeAreaScreen` çentiğin ve alt çubuğun payını bırakır. `QuestionHeader` ekranın başlığıdır. Yazısı, harfleri kolay ayırt edilen yazıdır.
 
+{% code title="QuestionScreen.tsx" %}
 ```tsx
-<SafeAreaScreen scroll>
-  <LessonProgress value={0} total={2} />
-  <QuestionHeader>Which one is a dog?</QuestionHeader>
-  <AnswerGroup label="Which one is a dog?" options={options} />
-</SafeAreaScreen>
+import { AnswerGroup, LessonProgress, QuestionHeader, SafeAreaScreen } from '@tofygo/react';
+import { options, questions } from './questions';
+
+export default function QuestionScreen() {
+  const question = questions[0]!;
+
+  return (
+    <SafeAreaScreen scroll>
+      <LessonProgress value={0} total={questions.length} />
+      <QuestionHeader>{question.title}</QuestionHeader>
+      <AnswerGroup label={question.title} options={options} />
+    </SafeAreaScreen>
+  );
+}
 ```
+{% endcode %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/baslangic/ilk-ekran-soru-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/baslangic/ilk-ekran-soru.png" alt="İlerleme çubuğu, Which one is a dog? sorusu ve üç şık: A cat, A dog, A bird"></picture><figcaption><p>Şimdi böyle: ilerleme, soru ve üç şık geldi.</p></figcaption></figure>
 
 {% endstep %}
 
@@ -56,11 +78,27 @@ const questions = [
 
 `useAnswerFlow` doğru sırayı bilir: yeniden dinle, ipucu, cevap. Siz yalnızca doğru şıkkı söylersiniz. `questionId` değişince akış baştan başlar.
 
+{% code title="QuestionScreen.tsx" %}
 ```tsx
-const flow = useAnswerFlow({ questionId: question.id, answer: question.answer });
+import { AnswerGroup, LessonProgress, QuestionHeader, SafeAreaScreen, useAnswerFlow } from '@tofygo/react';
+import { options, questions } from './questions';
 
-<AnswerGroup flow={flow} label={question.title} options={options} />
+export default function QuestionScreen() {
+  const question = questions[0]!;
+  const flow = useAnswerFlow({ questionId: question.id, answer: question.answer });
+
+  return (
+    <SafeAreaScreen scroll>
+      <LessonProgress value={flow.isFinished ? 1 : 0} total={questions.length} />
+      <QuestionHeader>{question.title}</QuestionHeader>
+      <AnswerGroup label={question.title} options={options} flow={flow} />
+    </SafeAreaScreen>
+  );
+}
 ```
+{% endcode %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/baslangic/ilk-ekran-cevap-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/baslangic/ilk-ekran-cevap.png" alt="A dog yeşil ve işaretli, ilerleme çubuğunun yarısı dolu"></picture><figcaption><p>Şimdi böyle: doğru şık kendini belli etti, ilerleme saydı.</p></figcaption></figure>
 
 {% endstep %}
 
@@ -70,11 +108,43 @@ const flow = useAnswerFlow({ questionId: question.id, answer: question.answer })
 
 `FeedbackBar` ekranın altında durur. `flow.isFinished` doğruysa soru bitmiştir, sıradaki gelir. Değilse `flow.proceed` çocuğu soruya döndürür.
 
+{% code title="QuestionScreen.tsx" %}
 ```tsx
-const next = () => (flow.isFinished ? setIndex(index + 1) : flow.proceed());
+import { useState } from 'react';
+import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, useAnswerFlow } from '@tofygo/react';
+import { options, questions } from './questions';
 
-<FeedbackBar kind={flow.feedback} playKey={flow.attempts} hasAudio={false} onAction={next} />
+export default function QuestionScreen() {
+  const [index, setIndex] = useState(0);
+  const question = questions[index]!;
+  const flow = useAnswerFlow({ questionId: question.id, answer: question.answer });
+
+  // Doğru cevaptan sonra sıradaki soru gelir. "Henüz değil"de çocuk yeniden dener.
+  const next = () => (flow.isFinished ? setIndex((index + 1) % questions.length) : flow.proceed());
+
+  return (
+    <SafeAreaScreen
+      scroll
+      footer={
+        <FeedbackBar
+          kind={flow.feedback}
+          playKey={flow.attempts}
+          hasAudio={false}
+          message={flow.feedback === 'hint' ? question.hint : undefined}
+          onAction={next}
+        />
+      }
+    >
+      <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} />
+      <QuestionHeader>{question.title}</QuestionHeader>
+      <AnswerGroup label={question.title} options={options} flow={flow} />
+    </SafeAreaScreen>
+  );
+}
 ```
+{% endcode %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/baslangic/ilk-ekran-cubuk-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/baslangic/ilk-ekran-cubuk.png" alt="Şıkların altında cevap çubuğu: Tofy, Yes! That’s the one. ve Next butonu"></picture><figcaption><p>Şimdi böyle: cevap çubuğu alttan geldi.</p></figcaption></figure>
 
 Bu sorunun sesi yok. `hasAudio={false}` çubuğa bunu söyler: “Listen” yerine “Try again” yazar.
 
@@ -187,9 +257,73 @@ export default function QuestionScreen() {
 
 Örnek, son sorudan sonra başa döner. Uygulamada orada [Celebration](../bilesenler/celebration.md) gösterin.
 
-{% hint style="info" %}
-**Sorunun sesi varsa** `useAudio` ekleyin ve `hasAudio` satırını silin. Tam hâli [Soru ekranı](../ekranlar/soru.md) sayfasında, bütün kancalar [Kancalar](kancalar.md) sayfasında.
-{% endhint %}
+## Sesi ve sahneyi ekleyin
+
+Çocuk şimdi duyduğunu anlar. `SceneCard` şehri ve konuşanı gösterir, dinle butonu onun köşesindedir. Kart cevabı göstermez.
+
+{% code title="questions.ts" %}
+```tsx
+export const options = [
+  { value: 'cat', label: 'A cat' },
+  { value: 'dog', label: 'A dog' },
+  { value: 'bird', label: 'A bird' },
+];
+// max.mp3: "This is Max. He is my dog. He loves bread."
+export const questions = [
+  { id: 'q1', title: 'Who is Max?', answer: 'dog', hint: 'He says woof.', audio: '/max.mp3' },
+  { id: 'q2', title: 'Who is Lulu?', answer: 'bird', hint: 'She has two wings.', audio: '/lulu.mp3' },
+];
+```
+{% endcode %}
+
+`useAudio` konuşmayı çalar. Çubuktaki “Listen” aynı sesi baştan başlatır. `hasAudio` satırı bu yüzden kalkar.
+
+{% code title="QuestionScreen.tsx" %}
+```tsx
+import { useState } from 'react';
+import { AnswerGroup, FeedbackBar, LessonProgress, QuestionHeader, SafeAreaScreen, SceneCard, useAnswerFlow, useAudio } from '@tofygo/react';
+import { options, questions } from './questions';
+
+export default function QuestionScreen() {
+  const [index, setIndex] = useState(0);
+  const question = questions[index]!;
+  const flow = useAnswerFlow({ questionId: question.id, answer: question.answer });
+  const talk = useAudio(question.audio);
+
+  // İlk "henüz değil"den sonra konuşma baştan çalar, sonra çocuk yeniden dener.
+  const next = () => {
+    if (flow.isFinished) return setIndex((index + 1) % questions.length);
+    if (flow.feedback === 'not-yet') talk.replay();
+    flow.proceed();
+  };
+
+  return (
+    <SafeAreaScreen
+      scroll
+      footer={
+        <FeedbackBar
+          kind={flow.feedback}
+          playKey={flow.attempts}
+          message={flow.feedback === 'hint' ? question.hint : undefined}
+          onAction={next}
+        />
+      }
+    >
+      <LessonProgress value={index + (flow.isFinished ? 1 : 0)} total={questions.length} />
+      <SceneCard city="istanbul" speaker="woman-with-bread" audio={talk} />
+      <QuestionHeader>{question.title}</QuestionHeader>
+      <AnswerGroup label={question.title} options={options} flow={flow} />
+    </SafeAreaScreen>
+  );
+}
+```
+{% endcode %}
+
+<figure><picture><source srcset="../.gitbook/assets/temel/baslangic/ilk-ekran-sahne-koyu.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/temel/baslangic/ilk-ekran-sahne.png" alt="İstanbul sahnesinde elinde ekmekle konuşan kadın, köşede dinle butonu, altında Who is Max? sorusu"></picture><figcaption><p>Şimdi böyle: sahne, konuşan kadın ve dinle butonu geldi.</p></figcaption></figure>
+
+- Ses dosyaları sizindir. Web’de sitenin herkese açık klasöründe durur.
+- React Native’de `audio: require('./max.mp3')` yazın ve çalıcıyı bağlayın: [Ses, video ve mikrofon](ses-ve-video.md).
+- Çıkış butonu ve bitiş anıyla tam ekran [Soru ekranı](../ekranlar/soru.md) sayfasında, bütün kancalar [Kancalar](kancalar.md) sayfasında.
 
 ## Cevap anında ne olur
 

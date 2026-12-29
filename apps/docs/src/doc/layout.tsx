@@ -5,15 +5,15 @@ import { Icon, Surface } from '@ds/react';
 import { site } from '../../../../docs/yayin.json';
 import { goTo, sectionUrl, useArrival } from './anchor.ts';
 import { plainCode } from './tables.tsx';
-import { bookPath, pageUrl } from './urls.ts';
+import { bookPath, bookRoot, pageUrl } from './urls.ts';
 
 /** Uzun bileşen adı dar ekranda büyük harften önce bölünür: KeyboardAware / Form. */
 const breakable = (title: string) => title.split(/(?<=[a-z])(?=[A-Z])/).flatMap((part, index) => (index === 0 ? [part] : [<wbr key={part} />, part]));
 
-/** Açık sayfanın kitaptaki eşi. Site derlemesinde kitap bir üst klasördedir; geliştirirken yayındaki kitaba gider. */
+/** Açık sayfanın kitaptaki eşi. Site derlemesinde kitap yandadır; geliştirirken yayındaki kitaba gider. */
 const bookUrl = (): string | null => {
   const path = bookPath(new URLSearchParams(location.search).get('id') ?? '');
-  return path && `${import.meta.env.DEV ? `${site}/` : '../'}${path}`;
+  return path && `${import.meta.env.DEV ? `${site}/` : bookRoot(location.pathname)}${path}`;
 };
 
 export interface HeroProps {

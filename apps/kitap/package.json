@@ -14,13 +14,20 @@
     "@ds/core": "workspace:*",
     "@ds/icons": "workspace:*",
     "@ds/motion": "workspace:*",
-    "@ds/tokens": "workspace:*"
+    "@ds/player": "workspace:*",
+    "@ds/react": "workspace:*",
+    "@ds/tokens": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
   },
   "devDependencies": {
     "@types/markdown-it": "catalog:",
     "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "esbuild": "catalog:",
     "markdown-it": "catalog:",
+    "postcss": "catalog:",
     "shiki": "catalog:",
     "typescript": "catalog:"
   }
